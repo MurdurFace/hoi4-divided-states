@@ -1,0 +1,89 @@
+"""Shared helpers for the Divided States tools."""
+from __future__ import annotations
+
+import os
+import re
+import tomllib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+MOD = ROOT / "mod"
+MANIFEST = DATA / "generated_files.txt"
+VANILLA_TAGS = DATA / "vanilla_tags.txt"
+LOCAL_CONFIG = ROOT / "local.toml"
+
+STEAM_GUESSES = [
+    r"C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV",
+    r"C:\Program Files\Steam\steamapps\common\Hearts of Iron IV",
+    r"D:\SteamLibrary\steamapps\common\Hearts of Iron IV",
+    r"E:\SteamLibrary\steamapps\common\Hearts of Iron IV",
+    os.path.expanduser("~/.steam/steam/steamapps/common/Hearts of Iron IV"),
+    os.path.expanduser("~/Library/Application Support/Steam/steamapps/common/Hearts of Iron IV"),
+]
+
+IDEOLOGIES = ["democratic", "neutrality", "fascism", "communism"]
+
+
+def load_table() -> dict:
+    with open(DATA / "nations.toml", "rb") as fh:
+        return tomllib.load(fh)
+
+
+def local_config() -> dict:
+    if LOCAL_CONFIG.exists():
+        with open(LOCAL_CONFIG, "rb") as fh:
+            return tomllib.load(fh)
+    return {}
+
+
+def game_dir() -> Path:
+    """Locate the game install: HOI4_DIR env var, then local.toml, then common Steam paths."""
+    candidates = [os.environ.get("HOI4_DIR"), local_config().get("game_dir"), *STEAM_GUESSES]
+    for c in candidates:
+        if c and (Path(c) / "history" / "states").is_dir():
+            return Path(c)
+    raise SystemExit(
+        "Could not find Hearts of Iron IV. Set HOI4_DIR or put game_dir = \"...\" in local.toml."
+    )
+
+
+def user_dir() -> Path:
+    """Locate the game's user data folder (where the launcher looks for .mod files)."""
+    home = Path.home()
+    candidates = [
+        os.environ.get("HOI4_USER_DIR"),
+        local_config().get("user_dir"),
+        home / "Documents" / "Paradox Interactive" / "Hearts of Iron IV",
+        home / "OneDrive" / "Documents" / "Paradox Interactive" / "Hearts of Iron IV",
+        home / ".local" / "share" / "Paradox Interactive" / "Hearts of Iron IV",
+    ]
+    for c in candidates:
+        if c and Path(c).is_dir():
+            return Path(c)
+    raise SystemExit(
+        "Could not find the game's user folder. Set HOI4_USER_DIR or user_dir in local.toml."
+    )
+
+
+def enabled_nations(table: dict) -> dict:
+    return {tag: n for tag, n in table.get("nations", {}).items() if n.get("enabled", True)}
+
+
+def read_vanilla_tags(game: Path) -> set[str]:
+    tags: set[str] = set()
+    for f in (game / "common" / "country_tags").glob("*.txt"):
+        for line in f.read_text(encoding="utf-8-sig", errors="replace").splitlines():
+            m = re.match(r"\s*([A-Z][A-Z0-9]{2})\s*=", line)
+            if m:
+                tags.add(m.group(1))
+    return tags
+
+
+def state_files(game: Path) -> dict[int, Path]:
+    out: dict[int, Path] = {}
+    for f in (game / "history" / "states").glob("*.txt"):
+        m = re.match(r"\s*(\d+)", f.name)
+        if m:
+            out[int(m.group(1))] = f
+    return out

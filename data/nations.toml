@@ -1,0 +1,65 @@
+# Source of truth for every state-nation. tools/generate.py turns this into mod files.
+# Edit here, then run:  python tools/generate.py
+
+[settings]
+mod_name = "Divided States"
+mod_version = "0.1.0"
+supported_game_version = "1.20.*"
+file_prefix = "dsa"            # prefix for generated file names, avoids clashing with base game files
+former_owner = "USA"           # states are taken from this tag
+keep_former_cores = false      # true = the old USA keeps its cores alongside the new nation's
+
+[defaults]
+graphical_culture = "western_european_gfx"
+graphical_culture_2d = "western_european_2d"
+ruling_party = "democratic"    # democratic | neutrality | fascism | communism
+elections_allowed = true
+last_election = "1932.11.8"
+popularities = { democratic = 70, neutrality = 20, fascism = 5, communism = 5 }
+stability = 0.6
+war_support = 0.2
+research_slots = 3
+convoys = 10
+manpower_per_division = 1500000   # one starting division per this much population
+min_divisions = 1
+max_divisions = 6
+technologies = [
+    "infantry_weapons",
+    "infantry_weapons1",
+    "tech_support",
+    "tech_engineers",
+    "tech_recon",
+    "gw_artillery",
+    "tech_trucks",
+    "fuel_silos",
+    "fuel_refining",
+    "basic_train",
+]
+
+# Country names by ruling ideology. {name} is the nation's name; override per nation with [nations.TAG.names].
+[defaults.names]
+democratic = "Republic of {name}"
+neutrality = "State of {name}"
+fascism = "{name} National State"
+communism = "{name} Workers' Republic"
+
+# ---------------------------------------------------------------------------
+# Nations. Key is the 3-character country tag (checked against base game tags).
+#   states   = base game state IDs this nation owns at start
+#   capital  = one of those state IDs
+#   color    = map colour, RGB
+#   enabled  = false keeps the entry in the table without generating it
+# Optional: divisions, ruling_party, vanilla_tag = true (reuse a tag the base game already defines)
+# ---------------------------------------------------------------------------
+
+[nations.TEX]
+name = "Texas"
+adjective = "Texan"
+states = [375]
+capital = 375
+color = [191, 10, 48]
+enabled = true
+
+[nations.TEX.names]
+democratic = "Republic of Texas"
+neutrality = "Lone Star State"

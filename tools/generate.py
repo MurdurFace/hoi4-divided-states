@@ -1,0 +1,228 @@
+"""Generate the repetitive mod files from data/nations.toml.
+
+Usage:  python tools/generate.py
+
+Reads the base game's state files from your install, so re-run it after a game patch.
+Only files listed in data/generated_files.txt are ever deleted or overwritten;
+hand-written content elsewhere in mod/ is left alone.
+"""
+from __future__ import annotations
+
+import re
+import struct
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import (  # noqa: E402
+    IDEOLOGIES, MANIFEST, MOD, ROOT, VANILLA_TAGS,
+    enabled_nations, game_dir, load_table, read_vanilla_tags, state_files,
+)
+
+BOM = "﻿"
+written: list[Path] = []
+
+
+def emit(rel: str, text: str | bytes, bom: bool = False) -> None:
+    path = MOD / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if isinstance(text, bytes):
+        path.write_bytes(text)
+    else:
+        path.write_text((BOM if bom else "") + text, encoding="utf-8", newline="\n")
+    written.append(path)
+
+
+def clean_previous() -> None:
+    if not MANIFEST.exists():
+        return
+    for line in MANIFEST.read_text(encoding="utf-8").splitlines():
+        p = ROOT / line.strip()
+        if line.strip() and p.is_file() and MOD in p.parents:
+            p.unlink()
+
+
+def merged(defaults: dict, nation: dict) -> dict:
+    out = dict(defaults)
+    out.update(nation)
+    names = dict(defaults.get("names", {}))
+    names.update(nation.get("names", {}))
+    out["names"] = names
+    return out
+
+
+# ---------------------------------------------------------------- states ----
+
+def parse_state(text: str) -> dict:
+    vps = [(int(p), int(v)) for p, v in re.findall(r"victory_points\s*=\s*\{\s*(\d+)\s+(\d+)", text)]
+    provs = re.search(r"provinces\s*=\s*\{([^}]*)\}", text)
+    manpower = re.search(r"manpower\s*=\s*(\d+)", text)
+    return {
+        "vps": sorted(vps, key=lambda x: -x[1]),
+        "provinces": [int(x) for x in provs.group(1).split()] if provs else [],
+        "manpower": int(manpower.group(1)) if manpower else 0,
+    }
+
+
+def patch_state(raw: bytes, former: str, tag: str, keep_cores: bool) -> bytes:
+    text = raw.decode("latin-1")  # byte-preserving round trip; base files are not all valid UTF-8
+    text, n = re.subn(rf"(\bowner\s*=\s*){former}\b", rf"\g<1>{tag}", text)
+    if n == 0:
+        raise SystemExit(f"State file has no 'owner = {former}' to replace for {tag}")
+    if keep_cores:
+        text = re.sub(rf"(\badd_core_of\s*=\s*){former}\b", rf"\g<1>{former}\n\t\tadd_core_of = {tag}", text, count=1)
+    else:
+        text, c = re.subn(rf"(\badd_core_of\s*=\s*){former}\b", rf"\g<1>{tag}", text)
+        if c == 0:
+            text = re.sub(rf"(\bowner\s*=\s*{tag}\b)", rf"\g<1>\n\t\tadd_core_of = {tag}", text, count=1)
+    return text.encode("latin-1")
+
+
+# ----------------------------------------------------------------- flags ----
+
+def tga(width: int, height: int, pixel) -> bytes:
+    """Uncompressed 32-bit TGA, the format the game expects for flags."""
+    header = struct.pack("<BBBHHBHHHHBB", 0, 0, 2, 0, 0, 0, 0, 0, width, height, 32, 8)
+    rows = bytearray()
+    for y in range(height - 1, -1, -1):  # bottom-up
+        for x in range(width):
+            r, g, b = pixel(x / width, y / height)
+            rows += bytes((b, g, r, 255))
+    return header + bytes(rows)
+
+
+def placeholder_flag(color: list[int]):
+    """Plain field in the nation's colour with a white band, until a real flag is supplied."""
+    def pixel(u: float, v: float):
+        return (255, 255, 255) if 0.38 <= v < 0.62 else tuple(color)
+    return pixel
+
+
+FLAG_SIZES = {"": (82, 52), "medium/": (41, 26), "small/": (10, 7)}
+
+
+# ------------------------------------------------------------------ main ----
+
+def main() -> None:
+    table = load_table()
+    settings, defaults = table["settings"], table["defaults"]
+    prefix, former = settings["file_prefix"], settings["former_owner"]
+    nations = {t: merged(defaults, n) for t, n in enabled_nations(table).items()}
+    game = game_dir()
+    vanilla_states = state_files(game)
+
+    clean_previous()
+
+    VANILLA_TAGS.write_text("\n".join(sorted(read_vanilla_tags(game))) + "\n", encoding="utf-8")
+
+    emit("descriptor.mod", (
+        f'version="{settings["mod_version"]}"\n'
+        'tags={\n\t"Alternative History"\n\t"National Focuses"\n}\n'
+        f'name="{settings["mod_name"]}"\n'
+        f'supported_version="{settings["supported_game_version"]}"\n'
+    ))
+
+    tag_lines, loc, name_blocks, bookmark_entries = [], [], [], []
+
+    for tag, n in nations.items():
+        name, adj = n["name"], n["adjective"]
+        fname = re.sub(r"[^A-Za-z0-9 ]", "", name)
+
+        # State ownership
+        info = {}
+        for sid in n["states"]:
+            src = vanilla_states.get(sid)
+            if src is None:
+                raise SystemExit(f"{tag}: state {sid} not found in the game install")
+            raw = src.read_bytes()
+            info[sid] = parse_state(raw.decode("latin-1"))
+            emit(f"history/states/{src.name}", patch_state(raw, former, tag, settings["keep_former_cores"]))
+
+        # Country definition
+        if not n.get("vanilla_tag"):
+            tag_lines.append(f'{tag} = "countries/{fname}.txt"')
+            r, g, b = n["color"]
+            emit(f"common/countries/{fname}.txt", (
+                f'graphical_culture = {n["graphical_culture"]}\n'
+                f'graphical_culture_2d = {n["graphical_culture_2d"]}\n\n'
+                f"color = rgb {{ {r} {g} {b} }}\n"
+            ))
+
+        # Starting army
+        manpower = sum(i["manpower"] for i in info.values())
+        count = n.get("divisions") or max(n["min_divisions"], min(n["max_divisions"], manpower // n["manpower_per_division"]))
+        spots = [p for sid in n["states"] for p, _ in info[sid]["vps"]] or info[n["capital"]]["provinces"][:1]
+        template = f"{adj} Guard"
+        units = "".join(
+            f'\tdivision = {{\n\t\tname = "{i + 1}. {adj} Guard Division"\n\t\tlocation = {spots[i % len(spots)]}\n'
+            f'\t\tdivision_template = "{template}"\n\t\tstart_experience_factor = 0.1\n\t\tstart_equipment_factor = 0.8\n\t}}\n'
+            for i in range(count)
+        )
+        regiments = "".join(f"\t\tinfantry = {{ x = {x} y = {y} }}\n" for x in range(2) for y in range(3))
+        emit(f"history/units/{tag}_1936.txt", (
+            f'division_template = {{\n\tname = "{template}"\n\tregiments = {{\n{regiments}\t}}\n}}\n\n'
+            f"units = {{\n{units}}}\n"
+        ), bom=True)
+
+        # Country history
+        pops = "".join(f"\t{k} = {v}\n" for k, v in n["popularities"].items())
+        techs = "".join(f"\t{t} = 1\n" for t in n["technologies"])
+        emit(f"history/countries/{tag} - {fname}.txt", (
+            f"capital = {n['capital']}\n\n"
+            f'oob = "{tag}_1936"\n\n'
+            f"set_research_slots = {n['research_slots']}\n"
+            f"set_stability = {n['stability']}\n"
+            f"set_war_support = {n['war_support']}\n"
+            f"set_convoys = {n['convoys']}\n\n"
+            f"set_technology = {{\n{techs}}}\n\n"
+            f"set_politics = {{\n\truling_party = {n['ruling_party']}\n"
+            f'\tlast_election = "{n["last_election"]}"\n\telection_frequency = 48\n'
+            f"\telections_allowed = {'yes' if n['elections_allowed'] else 'no'}\n}}\n\n"
+            f"set_popularities = {{\n{pops}}}\n"
+        ), bom=True)
+
+        # Names
+        for ideo in IDEOLOGIES:
+            full = n["names"][ideo].format(name=name)
+            loc += [f' {tag}_{ideo}: "{full}"', f' {tag}_{ideo}_DEF: "the {full}"', f' {tag}_{ideo}_ADJ: "{adj}"']
+        loc += [f' {tag}: "{name}"', f' {tag}_DEF: "{name}"', f' {tag}_ADJ: "{adj}"',
+                f' {tag}_{prefix.upper()}_BOOKMARK_DESC: "{name} stands alone. The Union is gone, and every former state must find its own way."']
+
+        # Flags: placeholders for now. Real flag art is a later step.
+        for sub, (w, h) in FLAG_SIZES.items():
+            emit(f"gfx/flags/{sub}{tag}.tga", tga(w, h, placeholder_flag(n["color"])))
+
+        bookmark_entries.append(
+            f'\t\t"{tag}" = {{\n\t\t\thistory = "{tag}_{prefix.upper()}_BOOKMARK_DESC"\n'
+            f"\t\t\tideology = {n['ruling_party']}\n\t\t\tideas = {{ }}\n\t\t\tfocuses = {{ }}\n\t\t}}\n"
+        )
+
+    if tag_lines:
+        emit(f"common/country_tags/{prefix}_countries.txt", "\n".join(tag_lines) + "\n")
+
+    first = next(iter(nations))
+    key = prefix.upper()
+    emit(f"common/bookmarks/{prefix}_bookmark.txt", (
+        "bookmarks = {\n\tbookmark = {\n"
+        f'\t\tname = "{key}_BOOKMARK_NAME"\n\t\tdesc = "{key}_BOOKMARK_DESC"\n'
+        '\t\tdate = 1936.1.1.12\n\t\tpicture = "GFX_select_date_1936"\n'
+        f'\t\tdefault_country = "{first}"\n\n'
+        + "".join(bookmark_entries)
+        + f'\t\t"---" = {{\n\t\t\thistory = "{key}_BOOKMARK_OTHER_DESC"\n\t\t}}\n\n'
+        "\t\teffect = {\n\t\t\trandomize_weather = 22345\n\t\t}\n\t}\n}\n"
+    ))
+    loc += [
+        f' {key}_BOOKMARK_NAME: "{settings["mod_name"]}"',
+        f' {key}_BOOKMARK_DESC: "The Depression broke the Union. In 1936 every state is a nation of its own."',
+        f' {key}_BOOKMARK_OTHER_DESC: "Pick any state from the map."',
+    ]
+    emit(f"localisation/english/{prefix}_l_english.yml", "l_english:\n" + "\n".join(loc) + "\n", bom=True)
+
+    MANIFEST.write_text(
+        "\n".join(sorted(p.relative_to(ROOT).as_posix() for p in written)) + "\n", encoding="utf-8"
+    )
+    print(f"Generated {len(written)} files for {len(nations)} nation(s) from {game}")
+
+
+if __name__ == "__main__":
+    main()

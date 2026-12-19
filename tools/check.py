@@ -1,0 +1,112 @@
+"""Sanity checks that catch most crash-on-launch mistakes. Needs no game install.
+
+Usage:  python tools/check.py      (exit code 1 if anything is wrong)
+"""
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import IDEOLOGIES, MOD, ROOT, VANILLA_TAGS, enabled_nations, load_table  # noqa: E402
+
+errors: list[str] = []
+
+
+def err(msg: str) -> None:
+    errors.append(msg)
+
+
+def strip_script(text: str) -> str:
+    text = re.sub(r'"[^"\n]*"', '""', text)
+    return re.sub(r"#.*", "", text)
+
+
+def check_braces() -> None:
+    for f in MOD.rglob("*.txt"):
+        text = strip_script(f.read_text(encoding="utf-8-sig", errors="replace"))
+        depth = 0
+        for ch in text:
+            depth += ch == "{"
+            depth -= ch == "}"
+            if depth < 0:
+                break
+        if depth != 0:
+            err(f"{f.relative_to(ROOT)}: unbalanced braces")
+
+
+def check_localisation() -> set[str]:
+    keys: set[str] = set()
+    for f in (MOD / "localisation").rglob("*.yml"):
+        raw = f.read_bytes()
+        rel = f.relative_to(ROOT)
+        if not raw.startswith(b"\xef\xbb\xbf"):
+            err(f"{rel}: must be saved as UTF-8 with BOM")
+        lines = raw.decode("utf-8-sig").splitlines()
+        if not lines or not re.match(r"l_\w+:\s*$", lines[0]):
+            err(f"{rel}: first line must be a language header such as 'l_english:'")
+        for i, line in enumerate(lines[1:], start=2):
+            if not line.strip() or line.strip().startswith("#"):
+                continue
+            m = re.match(r'\s+([\w.\-]+):\d*\s+"(.*)"\s*$', line)
+            if not m:
+                err(f"{rel}:{i}: malformed line")
+            elif m.group(1) in keys:
+                err(f"{rel}:{i}: duplicate key {m.group(1)}")
+            else:
+                keys.add(m.group(1))
+    return keys
+
+
+def check_nations(loc_keys: set[str]) -> None:
+    table = load_table()
+    nations = enabled_nations(table)
+    vanilla = set(VANILLA_TAGS.read_text(encoding="utf-8").split()) if VANILLA_TAGS.exists() else set()
+    if not vanilla:
+        err("data/vanilla_tags.txt is missing - run tools/generate.py")
+    claimed: dict[int, str] = {}
+    for tag, n in nations.items():
+        if not re.fullmatch(r"[A-Z][A-Z0-9]{2}", tag):
+            err(f"{tag}: tags must be 3 characters, capitals and digits")
+        if tag in vanilla and not n.get("vanilla_tag"):
+            err(f"{tag}: already used by the base game - pick another tag or set vanilla_tag = true")
+        if n.get("vanilla_tag") and tag not in vanilla:
+            err(f"{tag}: vanilla_tag = true but the base game has no such tag")
+        for field in ("name", "adjective", "states", "capital", "color"):
+            if field not in n:
+                err(f"{tag}: missing '{field}'")
+        if n.get("capital") not in n.get("states", []):
+            err(f"{tag}: capital must be one of its states")
+        for sid in n.get("states", []):
+            if sid in claimed:
+                err(f"state {sid} is claimed by both {claimed[sid]} and {tag}")
+            claimed[sid] = tag
+            if not list((MOD / "history" / "states").glob(f"{sid}-*.txt")) and \
+               not list((MOD / "history" / "states").glob(f"{sid} *.txt")):
+                err(f"{tag}: no generated state file for state {sid} - run tools/generate.py")
+        for sub in ("", "medium/", "small/"):
+            if not (MOD / "gfx" / "flags" / f"{sub}{tag}.tga").exists():
+                err(f"{tag}: missing flag gfx/flags/{sub}{tag}.tga")
+        for ideo in IDEOLOGIES:
+            for suffix in ("", "_DEF", "_ADJ"):
+                if f"{tag}_{ideo}{suffix}" not in loc_keys:
+                    err(f"{tag}: missing name text {tag}_{ideo}{suffix}")
+        if not list((MOD / "history" / "countries").glob(f"{tag} - *.txt")):
+            err(f"{tag}: missing history/countries file")
+
+
+def main() -> None:
+    if not (MOD / "descriptor.mod").exists():
+        err("mod/descriptor.mod is missing - run tools/generate.py")
+    check_braces()
+    check_nations(check_localisation())
+    if errors:
+        print("\n".join(errors))
+        print(f"\n{len(errors)} problem(s) found")
+        sys.exit(1)
+    print("All checks passed")
+
+
+if __name__ == "__main__":
+    main()
