@@ -1,0 +1,191 @@
+# Washington, D.C.: the Federal Remnant (FED)
+
+Status: **design draft for review.** Nothing here is built yet.
+Real history is marked **Real**, with **(unverified)** where it comes from memory and still needs a source.
+Everything else is invented for the mod and must fit [docs/lore.md](../lore.md).
+
+## 1. The fantasy
+
+Washington is the hardest start in the mod and the only nation that can rebuild the United States as the
+United States. It begins as one city with a famous name, a stranded federal bureaucracy, a handful of troops
+and no money, surrounded by states that would like its buildings and do not want its authority back.
+
+A skilled player can survive 1936, earn back legitimacy state by state, and finish the war years as the
+restored Union. A careless one is annexed by Maryland before the first winter. The AI should almost never manage it.
+
+## 2. Starting situation, 1 January 1936
+
+### Map
+- **One province, one state.** Province 3957 (Washington: coastal, urban, a supply hub and rail junction,
+  worth 40 victory points in the base game) is split out of state 361 into a new state, "District of Columbia".
+  The rest of state 361 stays with Maryland. No map image editing is needed.
+- This split is part of the "reach 48" roadmap step that already splits Maryland and Delaware.
+
+### The government
+In the lore, Hoover leaves office when the money runs out in December 1935, after refusing to sign the
+ordinance that dissolved the Union. What stays behind is a caretaker government that most of the continent
+no longer recognises:
+- **Real:** Vice President Charles Curtis, Hoover's running mate in 1932, died on 8 February 1936 **(unverified)**.
+  In the mod he is the nominal Acting President for the first five weeks, and his death opens a succession crisis.
+- **Real:** Chief Justice Charles Evans Hughes (on the Court 1930 to 1941) **(unverified)**, the most respected
+  federal figure still in the city.
+- **Real:** General Malin Craig became Army Chief of Staff in October 1935, succeeding Douglas MacArthur **(unverified)**.
+- A rump Congress: the members who did not go home. Too few for a quorum.
+
+### Military
+- **Real, from the Maryland dossier:** the District's National Guard answered to the President, not a governor,
+  and was under an acting commander, Col. John W. Oehmann. Fort Washington held a battalion of the 12th Infantry.
+- Start with 2 weak divisions: a Guard brigade and the War Department's headquarters troops.
+- Bolling Field and the Naval Gun Factory at the Navy Yard **(unverified)** give tiny air and naval research
+  footholds that no other state has.
+
+### Assets other states want
+- The **federal records and seals**: needed to give any reunification legal standing.
+- The **Naval Gun Factory and the War Department's staff**: a research and command bonus.
+- The **capital itself**: 40 victory points and the symbolic claim.
+
+### Starting national spirits
+| Spirit | Effect | Basis |
+| --- | --- | --- |
+| Capital Without a Country | No civilian factories of its own, very low manpower, consumer goods cost does not apply, large penalty to political power until removed | The city of about 487,000 had no economy beyond government employment (Maryland dossier) |
+| The Unpaid Army | Low army morale and organisation, high chance of desertion events | Lore: the Treasury could not pay the Army in 1935 |
+| Blood on Pennsylvania Avenue | Stability penalty and a lasting opinion penalty with every state; cannot be removed by suppression, only by the reconciliation focuses | Real: the Army cleared the Bonus Army in July 1932. Lore: the second march in May 1933 ended in deaths |
+| Disfranchised City | Low war support; the democratic path must enfranchise residents before its later focuses | Real: no resident of the capital could vote for any office (Maryland dossier) |
+| Hostile Neighbours | Maryland and Virginia start with claims on the District | Real: Maryland ceded the land in 1791 and Virginia's part was given back in 1846 (Maryland dossier, both marked unverified) |
+
+## 3. Core mechanics
+
+### 3.1 Federal Legitimacy (0 to 100)
+One number, shown in a decision category, for how far the continent accepts Washington as the government of the
+United States. It drives almost everything else.
+- **Starts at 10.**
+- **Raised by:** focuses, holding sessions of Congress, honouring federal debts, winning wars against states that
+  attacked Washington, states joining the Compact, foreign recognition, and keeping the capital through 1936.
+- **Lowered by:** losing territory, using force against a state that had not attacked first, broken promises to
+  member states, coups, and atrocities.
+- **Thresholds** unlock new decisions: 25 (envoys), 40 (the Compact), 60 (federal taxation of members),
+  80 (proclaim the restored Union).
+
+### 3.2 The Union Compact
+The peaceful road. Other nations can join Washington as **member states**, using the game's subject system with a
+custom autonomy ladder:
+
+| Level | What the member keeps |
+| --- | --- |
+| Associated State | Its own army and laws; joins Washington's faction |
+| Member State | Its own government; pays a share of industry; Washington controls foreign policy |
+| Federated State | Integrated: annexed into the restored Union with cores intact |
+
+Members move down the ladder over time if legitimacy stays high and up (toward independence) if it falls.
+A member can secede back to independence at the Associated level.
+
+**Multiplayer:** when another player's nation is invited, that player gets an event and decides. A member state
+stays fully playable as a subject inside Washington's faction until it is federated, and federation of a
+player-controlled state needs that player's consent. Nobody loses their country to a decision they did not make.
+
+### 3.3 Federal Pay
+Washington has no tax base. It pays its way with a small treasury value that decides whether the Army is paid:
+- **Income:** member state contributions, customs from controlled ports, foreign loans (with strings attached).
+- **Spending:** army upkeep and debt service.
+- An unpaid Army raises the chance of mutiny and coup events and blocks the military path's best focuses.
+
+### 3.4 Federal claims
+Washington cannot simply declare war on its neighbours. It gains the right to by:
+- **Restore Federal Property:** a claim on a state that holds a former federal base (Fort Knox, Norfolk,
+  San Diego, Fort Leavenworth and others from the dossiers).
+- **Answer an Appeal:** a state in civil war, or a minority government, asks for federal help.
+- **Retaliation:** any state that attacks Washington or a member state gives a free war goal.
+Wars of choice cost legitimacy; wars of defence earn it.
+
+## 4. Focus tree outline
+
+Three acts. Each act is gated by legitimacy or a date, so a player cannot rush to the end.
+
+### Act I: Survive (1936)
+- **Curtis Takes the Oath** → the succession crisis when he dies in February. The choice of successor sets the path:
+  - The rump Congress elects a Speaker as Acting President → **Constitutional** path.
+  - The Chief Justice is asked to preside over a caretaker council → **Constitutional** path with a legitimacy bonus and slower start.
+  - General Craig, or a recalled MacArthur, declares a military administration → **Army** path.
+  - The veterans' and federal workers' councils take the city → **Commune** path.
+  - The plotters of 1934 find a general → **Directorate** path (see section 5).
+- **Hold the City:** fortify the Potomac bridges, buy time with Maryland, win the first test of strength.
+- **Pay the Troops:** the first Federal Pay decisions and the first foreign loan.
+- **Reckoning with the Bonus Marches:** amnesty, inquiry, or denial. This is how "Blood on Pennsylvania Avenue" is removed.
+
+### Act II: Reassert (1937 to 1939)
+- **Constitutional branch:** reconvene Congress with delegates from member states, enfranchise the District,
+  draft the Articles of Reunion, open the Compact to all states.
+- **Army branch:** reclaim federal bases one by one, rebuild the General Staff, the Army of the Republic.
+  Faster, more war, lower legitimacy ceiling.
+- **Shared:** recover the gold (held at the mints and assay offices in other states, not in Washington **(unverified)**),
+  a federal currency to replace state scrip, recognition from Britain and others.
+
+### Act III: Reunion (1939 onward)
+- **The Restored Union:** at 80 legitimacy, controlling Washington and enough of the country (section 6),
+  proclaim the United States again.
+- After reunification: a short "Reconstruction" tree for integrating federated states, settling the
+  1930s grievances and facing the world war.
+
+## 5. Ideology paths
+
+Decided: all four paths are playable. The Directorate and Commune follow the portrayal rules in docs/lore.md:
+they are written critically, their costs are real, and violence against civilians is never a resource.
+
+| Path | Ideology | Leader candidates | Character |
+| --- | --- | --- | --- |
+| Constitutional | Democratic | A rump-Congress Speaker; Charles Evans Hughes as caretaker | Slow, legitimacy-driven, best end state, needs the Compact to work |
+| Army | Non-aligned | Malin Craig; Douglas MacArthur | Fast, warlike, legitimacy capped at 80 until it hands power back |
+| Directorate | Fascist | **Research needed.** Basis: the alleged 1934 "Business Plot", which Smedley Butler said he was recruited for and refused **(unverified)** | Reunification by force and decree; huge legitimacy costs, high instability |
+| Commune | Communist | **Research needed.** Basis: the communist-led Workers Ex-Servicemen's League inside the 1932 Bonus Army **(unverified)** | Reunification by revolution; cannot use the Compact, uses uprisings in other states instead |
+
+Real figures who could serve as advisors: Patrick Hurley (Hoover's Secretary of War), Ogden Mills (Treasury),
+Henry Stimson (State), and Pelham Glassford, the police chief who sided with the veterans in 1932
+**(all unverified)**.
+
+## 6. Winning: the restored United States
+
+Proclaiming the Union is a decision, not a focus, so it can happen whenever the conditions are met:
+- Legitimacy 80 or more.
+- Control Washington.
+- Control, directly or through federated members, a majority of the 48 states including at least three of the
+  seven largest (New York, Pennsylvania, Ohio, Illinois, Michigan, California, Texas).
+
+**Effect:** the nation becomes the United States of America (reusing the base game's USA name, flag and
+leader portraits where they still fit), gains cores on all 48 states, and unlocks the Reconstruction tree.
+Remaining member states federate on a timer.
+
+Other nations can reunify the country by conquest, but only Washington can do it as the United States with
+cores everywhere. A conquering Texas or California would form its own successor with a different name.
+
+## 7. How hard it should be
+
+Targets for testing, not promises:
+- **AI Washington:** survives 1936 in most games, reaches 40 legitimacy in some, reunifies in very few (under 5 percent).
+- **A competent player:** survives reliably, reaches the Compact by 1938, reunifies in roughly a third of solo games.
+- **In multiplayer:** reunification needs other players to join or be beaten, so it should be a campaign-long effort.
+
+Tuning levers: starting legitimacy, the costs of the starting spirits, how fast members move down the ladder,
+the AI's willingness to join, and the strength of Maryland's and Virginia's claims.
+
+## 8. Effects on the other nations
+
+- **Every state** gets an "Attitude to Washington" opinion and two or three events: the envoy arrives, the invitation
+  to the Compact, the decision to recognise or reject.
+- **Maryland and Virginia** get custom events and the option to seize the city early, at a cost.
+- **The shared state focus tree** (roadmap step 4) needs a branch for "Join the Compact" and one for
+  "Reject Washington", so every state has a real choice.
+- **Foreign powers:** recognition decisions for Britain, Canada and Mexico when their phases arrive.
+
+## 9. What has to change elsewhere
+
+- **Lore:** add the caretaker government and Curtis's role (section 2) to docs/lore.md.
+- **Map step:** the Maryland split must create three states: Maryland, Delaware and the District (one province).
+- **Generator:** support a nation that owns a newly created state.
+- **Research:** a full D.C. dossier on the standard template, focused on the caretaker figures, the Bonus Army,
+  the 1934 plot, and the federal institutions in the city.
+
+## 10. Open questions
+
+1. Should Curtis's death be fixed in February 1936 as in real history, or should he be the leader long enough for players to know him?
+2. Is MacArthur in Washington at the start (in real history he left for the Philippines in late 1935), or recalled by event?
+3. Does the Army path need to hand power back to reach the best ending, or can a military government rule the restored Union?

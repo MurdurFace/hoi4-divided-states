@@ -71,6 +71,8 @@ def patch_state(raw: bytes, former: str, tag: str, keep_cores: bool) -> bytes:
         raise SystemExit(f"State file has no 'owner = {former}' to replace for {tag}")
     if keep_cores:
         text = re.sub(rf"(\badd_core_of\s*=\s*){former}\b", rf"\g<1>{former}\n\t\tadd_core_of = {tag}", text, count=1)
+    elif re.search(rf"\badd_core_of\s*=\s*{tag}\b", text):
+        text = re.sub(rf"[ \t]*\badd_core_of\s*=\s*{former}\b[ \t]*\r?\n", "", text)
     else:
         text, c = re.subn(rf"(\badd_core_of\s*=\s*){former}\b", rf"\g<1>{tag}", text)
         if c == 0:
@@ -101,6 +103,25 @@ def placeholder_flag(color: list[int]):
 FLAG_SIZES = {"": (82, 52), "medium/": (41, 26), "small/": (10, 7)}
 
 
+def auto_color(index: int) -> list[int]:
+    """Spread hues by the golden ratio so neighbouring entries in the table get clearly different colours."""
+    import colorsys
+    h = (index * 0.618034) % 1.0
+    s = 0.55 + 0.25 * ((index * 7) % 3) / 2
+    v = 0.60 + 0.25 * ((index * 5) % 3) / 2
+    return [round(c * 255) for c in colorsys.hsv_to_rgb(h, s, v)]
+
+
+def leader_block(n: dict) -> str:
+    """Starting leader from the table. No portrait yet: the game falls back to a generic one."""
+    if not n.get("leader"):
+        return ""
+    return (
+        f"\ncreate_country_leader = {{\n\tname = \"{n['leader']}\"\n\tdesc = \"\"\n"
+        f"\tideology = {n.get('leader_ideology', 'liberalism')}\n\ttraits = {{ }}\n}}\n"
+    )
+
+
 # ------------------------------------------------------------------ main ----
 
 def main() -> None:
@@ -113,7 +134,7 @@ def main() -> None:
 
     clean_previous()
 
-    VANILLA_TAGS.write_text("\n".join(sorted(read_vanilla_tags(game))) + "\n", encoding="utf-8")
+    VANILLA_TAGS.write_text("\n".join(sorted(read_vanilla_tags(game))) + "\n", encoding="utf-8", newline="\n")
 
     emit("descriptor.mod", (
         f'version="{settings["mod_version"]}"\n'
@@ -122,10 +143,11 @@ def main() -> None:
         f'supported_version="{settings["supported_game_version"]}"\n'
     ))
 
-    tag_lines, loc, name_blocks, bookmark_entries = [], [], [], []
+    tag_lines, loc, bookmark_entries = [], [], []
+    any_featured = any(n.get("featured") for n in nations.values())
 
-    for tag, n in nations.items():
-        name, adj = n["name"], n["adjective"]
+    for index, (tag, n) in enumerate(nations.items()):
+        name = n["name"]
         fname = re.sub(r"[^A-Za-z0-9 ]", "", name)
 
         # State ownership
@@ -137,6 +159,12 @@ def main() -> None:
             raw = src.read_bytes()
             info[sid] = parse_state(raw.decode("latin-1"))
             emit(f"history/states/{src.name}", patch_state(raw, former, tag, settings["keep_former_cores"]))
+
+        # Territories reusing a base game country keep its history, names and flag: only the land changes hands.
+        if n.get("content") == "states_only":
+            continue
+        adj = n["adjective"]
+        n["color"] = n.get("color") or auto_color(index)
 
         # Country definition
         if not n.get("vanilla_tag"):
@@ -179,6 +207,7 @@ def main() -> None:
             f'\tlast_election = "{n["last_election"]}"\n\telection_frequency = 48\n'
             f"\telections_allowed = {'yes' if n['elections_allowed'] else 'no'}\n}}\n\n"
             f"set_popularities = {{\n{pops}}}\n"
+            + leader_block(n)
         ), bom=True)
 
         # Names
@@ -192,6 +221,8 @@ def main() -> None:
         for sub, (w, h) in FLAG_SIZES.items():
             emit(f"gfx/flags/{sub}{tag}.tga", tga(w, h, placeholder_flag(n["color"])))
 
+        if any_featured and not n.get("featured"):
+            continue  # still playable by clicking it on the map
         bookmark_entries.append(
             f'\t\t"{tag}" = {{\n\t\t\thistory = "{tag}_{prefix.upper()}_BOOKMARK_DESC"\n'
             f"\t\t\tideology = {n['ruling_party']}\n\t\t\tideas = {{ }}\n\t\t\tfocuses = {{ }}\n\t\t}}\n"
@@ -200,7 +231,7 @@ def main() -> None:
     if tag_lines:
         emit(f"common/country_tags/{prefix}_countries.txt", "\n".join(tag_lines) + "\n")
 
-    first = next(iter(nations))
+    first = next(t for t, n in nations.items() if n.get("featured") or not any_featured)
     key = prefix.upper()
     emit(f"common/bookmarks/{prefix}_bookmark.txt", (
         "bookmarks = {\n\tbookmark = {\n"
@@ -219,7 +250,7 @@ def main() -> None:
     emit(f"localisation/english/{prefix}_l_english.yml", "l_english:\n" + "\n".join(loc) + "\n", bom=True)
 
     MANIFEST.write_text(
-        "\n".join(sorted(p.relative_to(ROOT).as_posix() for p in written)) + "\n", encoding="utf-8"
+        "\n".join(sorted(p.relative_to(ROOT).as_posix() for p in written)) + "\n", encoding="utf-8", newline="\n"
     )
     print(f"Generated {len(written)} files for {len(nations)} nation(s) from {game}")
 

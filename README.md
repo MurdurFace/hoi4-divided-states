@@ -33,10 +33,29 @@ After a game patch, re-run `generate.py` so the state files pick up the base gam
 
 Every player needs identical files. Play from a tagged release, not from a working copy.
 
-## Roadmap
+## Scope
+
+The first release covers the **lower 48 states** only. Everything else is a later expansion.
+
+| Phase | Area | Status |
+| --- | --- | --- |
+| 1 | Lower 48 states | In progress. Research done (`docs/research/us/`). |
+| 2 | Alaska and Hawaii | Research done; content later. |
+| 3 | Canada | Not started. |
+| 4 | Mexico | Not started. |
+| 5 | Caribbean: Puerto Rico, Cuba, Hispaniola, the British, French and Dutch islands, and the US Virgin Islands | Not started. Puerto Rico research done. |
+| 6 | Pacific territories: Guam, Wake, American Samoa and the Hawaiian outlying islands | Research done; content later. |
+
+Until their phase arrives, places outside the lower 48 that the USA held in 1936 start as independent countries with no custom content (the base game already defines Hawaii, Puerto Rico, Guam and Samoa). Canada, Mexico and the Caribbean stay as in the base game.
+
+**The base game map has 42 regions for the lower 48.** All six New England states are one region, and Maryland's region also covers Delaware and Washington, D.C. Reaching 48 means splitting those two regions into new states, and Washington, D.C. becomes its own one-province state as well. No map image editing is needed, because the split follows existing provinces, but it adds new state files and building positions.
+
+## Roadmap for the first release
 
 1. Pipeline proof: one state (Texas) independent and playable.
-2. MVP: every state playable with the generic focus tree, flags and starting armies.
-3. Balance pass and one shared custom focus tree for all states.
-4. Unique focus trees per state.
-5. Optional: split the merged states (New England, Maryland/Delaware), Workshop release.
+2. MVP: all 42 mainland regions playable with the generic focus tree, flags and starting armies.
+3. Split New England and Maryland to reach 48, and split out Washington, D.C. for the federal remnant.
+4. Balance pass, including the inherited US Army and Navy, and one shared custom focus tree for all states.
+5. Unique focus trees, starting with the states marked "full custom tree" in their dossiers.
+   Washington, D.C. (the federal remnant that can rebuild the Union) is a priority here: see `docs/design/FED.md`.
+6. Workshop release.

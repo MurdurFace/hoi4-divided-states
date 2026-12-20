@@ -51,7 +51,7 @@ Newton Baker (the likely compromise nominee). Either would need more explaining 
 - **Army:** regular units went to whichever state they were stationed in and could pay them. Officers mostly followed their home states.
 - **Navy:** ships stayed with their home ports. **Real:** in 1936 the battleships and carriers of the Battle Force were based at San Pedro and San Diego; Pearl Harbor was a submarine and support base, and the fleet did not move there until 1940. So California inherits the battle fleet; Virginia (Norfolk), Washington (Bremerton), Pennsylvania (Philadelphia), New York and New England (yards and older ships) and Hawaii (the base and submarines) take the rest. This is the main balance lever and will be set from the research on 1936 stations.
 - **Gold and the Treasury:** held by whoever controls the vaults; Fort Knox was not yet in use. A source of early disputes.
-- **Washington, D.C.:** part of the Maryland map region. A caretaker "Federal District" remnant is a possible later addition, not in the MVP.
+- **Washington, D.C.:** what is left of the federal government stays in the city as a caretaker administration that few states recognise: Vice President Charles Curtis as nominal Acting President (he really died on 8 February 1936, unverified), the Chief Justice, the War Department and a rump Congress without a quorum. It is a playable nation (tag FED), the hardest start in the mod and the only one that can restore the United States as the United States. Design: [docs/design/FED.md](design/FED.md).
 - **Territories:** Hawaii, Alaska, Puerto Rico, Guam, Samoa and the Canal Zone are on their own.
 - **The Philippines:** already separate in the base game; becomes fully independent.
 
@@ -68,6 +68,13 @@ The American collapse takes both neighbours' main export market and source of cr
   and 1936; regional bosses such as Cedillo in San Luis Potosí and Garrido Canabal in Tabasco ran private
   armies; Catholic rebels were active again; Yucatán had a separatist history. **Invented:** the struggle becomes
   a civil war, the regional bosses pick sides or go their own way, and the centre holds only the capital region.
+
+## The Caribbean (later expansion, not yet written)
+
+The collapse also cuts the Caribbean off from its largest market and from US Marines and customs
+receivers. The story for Cuba, Haiti, the Dominican Republic, Puerto Rico, the US Virgin Islands and the
+European colonies will be written when that phase starts. Until then they follow the base game, except that
+Puerto Rico and the US Virgin Islands are no longer under US rule.
 
 ## Rules for researchers
 

@@ -73,7 +73,10 @@ def check_nations(loc_keys: set[str]) -> None:
             err(f"{tag}: already used by the base game - pick another tag or set vanilla_tag = true")
         if n.get("vanilla_tag") and tag not in vanilla:
             err(f"{tag}: vanilla_tag = true but the base game has no such tag")
-        for field in ("name", "adjective", "states", "capital", "color"):
+        states_only = n.get("content") == "states_only"
+        if states_only and not n.get("vanilla_tag"):
+            err(f"{tag}: content = \"states_only\" needs a base game tag (vanilla_tag = true)")
+        for field in ("name", "states", "capital") + (() if states_only else ("adjective",)):
             if field not in n:
                 err(f"{tag}: missing '{field}'")
         if n.get("capital") not in n.get("states", []):
@@ -85,6 +88,8 @@ def check_nations(loc_keys: set[str]) -> None:
             if not list((MOD / "history" / "states").glob(f"{sid}-*.txt")) and \
                not list((MOD / "history" / "states").glob(f"{sid} *.txt")):
                 err(f"{tag}: no generated state file for state {sid} - run tools/generate.py")
+        if states_only:
+            continue
         for sub in ("", "medium/", "small/"):
             if not (MOD / "gfx" / "flags" / f"{sub}{tag}.tga").exists():
                 err(f"{tag}: missing flag gfx/flags/{sub}{tag}.tga")
