@@ -9,6 +9,7 @@ Working title. Targets game version 1.20.
 | Folder | What it holds |
 | --- | --- |
 | `data/nations.toml` | The table of state-nations. Edit this to add or change a nation. |
+| `data/splits.toml` | Base game states split into new ones (New England into six, Maryland into Maryland, Delaware and D.C.). |
 | `tools/` | Scripts: `generate.py` builds mod files from the table, `check.py` validates them, `install_dev.py` links the mod into the game. |
 | `mod/` | What the game loads. Generated files and hand-written content live side by side. |
 | `docs/` | Conventions for hand-written content. |
@@ -55,6 +56,8 @@ Until their phase arrives, places outside the lower 48 that the USA held in 1936
 1. Pipeline proof: one state (Texas) independent and playable.
 2. MVP: all 42 mainland regions playable with the generic focus tree, flags and starting armies.
 3. Split New England and Maryland to reach 48, and split out Washington, D.C. for the federal remnant.
+   Built (untested in game): `data/splits.toml` defines the new states; the generator writes their state files,
+   building positions (`map/buildings.txt`) and names.
 4. Balance pass, including the inherited US Army and Navy, and one shared custom focus tree for all states.
 5. Unique focus trees, starting with the states marked "full custom tree" in their dossiers.
    Washington, D.C. (the federal remnant that can rebuild the Union) is a priority here: see `docs/design/FED.md`.

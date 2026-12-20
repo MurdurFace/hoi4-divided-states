@@ -1,0 +1,117 @@
+# Base game states split into several new states. tools/generate.py applies these before ownership.
+#
+# Each [[split]] replaces one base game state (parent). The first part keeps the parent's ID and file name;
+# the others take new IDs, which must continue the base game's numbering with no gaps.
+#
+# Per part:
+#   provinces  = province IDs; across the parts every parent province must appear exactly once
+#   capital    = province used to place the state's building models on the map
+#   population = 1930 census figure. Manpower is the parent's manpower shared out in proportion to it;
+#                a part with in_parent = false was not counted in the parent and gets its population as is.
+#   buildings  = state-level buildings (factories, dockyards, air base...). The parent's totals are shared out
+#                by hand here. Province-level buildings (naval bases, bunkers) follow their province automatically.
+#   resources  = strategic resources
+#   victory_points = extra ones; the parent's victory points follow their province automatically.
+#
+# Province assignment was made from the game map against real state borders (the Connecticut River and the
+# Hudson-Mohawk confluence as landmarks). Provinces are large, so border provinces are approximate.
+# Populations: docs/research/us/NWE.md section 1 and docs/research/us/MRY.md section 1.
+
+[[split]]
+parent = 357   # New England
+
+[[split.part]]
+id = 357
+name = "Massachusetts"
+provinces = [718, 715, 6732, 908, 3710, 3906, 905]
+capital = 6732
+population = 4249614
+state_category = "large_city"
+buildings = { industrial_complex = 2, arms_factory = 1, dockyard = 2, air_base = 6 }
+resources = { steel = 6 }
+
+[[split.part]]
+id = 1082
+name = "Maine"
+provinces = [10247, 4287, 12221, 1282, 10318, 12202, 12459, 1338, 1619, 7462, 6719, 3732]
+capital = 7462
+population = 797423
+state_category = "town"
+buildings = { dockyard = 1 }
+
+[[split.part]]
+id = 1083
+name = "New Hampshire"
+provinces = [10481, 733, 3715, 3712]
+capital = 733
+population = 465293
+state_category = "town"
+victory_points = { 733 = 1 }
+
+[[split.part]]
+id = 1084
+name = "Vermont"
+provinces = [13158, 7629, 4445, 9675]
+capital = 7629
+population = 359611
+state_category = "rural"
+victory_points = { 7629 = 1 }
+
+[[split.part]]
+id = 1085
+name = "Rhode Island"
+provinces = [9832]
+capital = 9832
+population = 687497
+state_category = "town"
+buildings = { industrial_complex = 1, air_base = 2 }
+
+[[split.part]]
+id = 1086
+name = "Connecticut"
+provinces = [9850, 9847, 6909, 11830]
+capital = 9850
+population = 1606903
+state_category = "city"
+buildings = { industrial_complex = 2, dockyard = 1, air_base = 2 }
+resources = { steel = 6 }
+victory_points = { 9850 = 3 }
+
+[[split]]
+parent = 361   # Maryland, with Delaware and Washington, D.C.
+
+[[split.part]]
+id = 361
+name = "Maryland"
+provinces = [6823, 6929, 6984, 11892, 6892]
+capital = 6984
+population = 1631526
+state_category = "city"
+buildings = { industrial_complex = 4, dockyard = 1, air_base = 4 }
+
+[[split.part]]
+id = 1087
+name = "Delaware"
+provinces = [9758, 9786]
+capital = 9758
+population = 238380
+in_parent = false   # the base game's Maryland manpower already equals Maryland plus D.C. without Delaware
+state_category = "town"
+buildings = { industrial_complex = 1 }
+victory_points = { 9758 = 1 }
+
+[[split.part]]
+id = 1088
+name = "District of Columbia"
+provinces = [3957]
+capital = 3957
+population = 486868
+state_category = "city"
+buildings = { air_base = 2 }   # Bolling Field. No factories: see docs/design/FED.md
+
+[split_names]
+# Names for victory points the splits add
+9850 = "Hartford"
+733 = "Concord"
+7629 = "Montpelier"
+9758 = "Wilmington"

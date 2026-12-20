@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import splits  # noqa: E402
 from common import (  # noqa: E402
     IDEOLOGIES, MANIFEST, MOD, ROOT, VANILLA_TAGS,
     enabled_nations, game_dir, load_table, read_vanilla_tags, state_files,
@@ -103,12 +104,14 @@ def placeholder_flag(color: list[int]):
 FLAG_SIZES = {"": (82, 52), "medium/": (41, 26), "small/": (10, 7)}
 
 
-def auto_color(index: int) -> list[int]:
-    """Spread hues by the golden ratio so neighbouring entries in the table get clearly different colours."""
+def auto_color(tag: str) -> list[int]:
+    """A stable colour per tag, so adding or reordering nations never recolours the others."""
     import colorsys
-    h = (index * 0.618034) % 1.0
-    s = 0.55 + 0.25 * ((index * 7) % 3) / 2
-    v = 0.60 + 0.25 * ((index * 5) % 3) / 2
+    import zlib
+    n = zlib.crc32(tag.encode())
+    h = ((n % 1000) * 0.618034) % 1.0
+    s = 0.55 + 0.25 * ((n >> 10) % 3) / 2
+    v = 0.60 + 0.25 * ((n >> 12) % 3) / 2
     return [round(c * 255) for c in colorsys.hsv_to_rgb(h, s, v)]
 
 
@@ -143,28 +146,38 @@ def main() -> None:
         f'supported_version="{settings["supported_game_version"]}"\n'
     ))
 
+    # Split states first: their files replace or add to the base game's, and ownership is applied on top.
+    split_states, buildings_txt, split_loc = splits.apply(game, vanilla_states)
+    state_text = {sid: (src.name, src.read_bytes()) for sid, src in vanilla_states.items()}
+    state_text.update({sid: (fname, text.encode("latin-1")) for sid, (fname, text) in split_states.items()})
+    pending_states = {sid: state_text[sid] for sid in split_states}
+    if buildings_txt:
+        emit("map/buildings.txt", buildings_txt)
+    if split_loc:
+        emit(f"localisation/english/replace/{prefix}_states_l_english.yml",
+             "l_english:\n" + "\n".join(split_loc) + "\n", bom=True)
+
     tag_lines, loc, bookmark_entries = [], [], []
     any_featured = any(n.get("featured") for n in nations.values())
 
-    for index, (tag, n) in enumerate(nations.items()):
+    for tag, n in nations.items():
         name = n["name"]
         fname = re.sub(r"[^A-Za-z0-9 ]", "", name)
 
         # State ownership
         info = {}
         for sid in n["states"]:
-            src = vanilla_states.get(sid)
-            if src is None:
-                raise SystemExit(f"{tag}: state {sid} not found in the game install")
-            raw = src.read_bytes()
+            if sid not in state_text:
+                raise SystemExit(f"{tag}: state {sid} not found in the game install or data/splits.toml")
+            sname, raw = state_text[sid]
             info[sid] = parse_state(raw.decode("latin-1"))
-            emit(f"history/states/{src.name}", patch_state(raw, former, tag, settings["keep_former_cores"]))
+            pending_states[sid] = (sname, patch_state(raw, former, tag, settings["keep_former_cores"]))
 
         # Territories reusing a base game country keep its history, names and flag: only the land changes hands.
         if n.get("content") == "states_only":
             continue
         adj = n["adjective"]
-        n["color"] = n.get("color") or auto_color(index)
+        n["color"] = n.get("color") or auto_color(tag)
 
         # Country definition
         if not n.get("vanilla_tag"):
@@ -227,6 +240,9 @@ def main() -> None:
             f'\t\t"{tag}" = {{\n\t\t\thistory = "{tag}_{prefix.upper()}_BOOKMARK_DESC"\n'
             f"\t\t\tideology = {n['ruling_party']}\n\t\t\tideas = {{ }}\n\t\t\tfocuses = {{ }}\n\t\t}}\n"
         )
+
+    for sname, raw in pending_states.values():
+        emit(f"history/states/{sname}", raw)
 
     if tag_lines:
         emit(f"common/country_tags/{prefix}_countries.txt", "\n".join(tag_lines) + "\n")

@@ -1,0 +1,272 @@
+"""Split base game states into new ones, as described in data/splits.toml.
+
+Produces, for the generator:
+  - the text of every part's state history file (the first part reuses the parent's file name, so it replaces it)
+  - a rewritten map/buildings.txt with building positions for the new states
+  - localisation for the new state names and victory points
+
+Standard library only. The province bitmap is read directly to tell which province a building sits in.
+"""
+from __future__ import annotations
+
+import re
+import struct
+import tomllib
+from pathlib import Path
+
+from common import DATA
+
+
+def load_splits() -> dict:
+    path = DATA / "splits.toml"
+    if not path.exists():
+        return {"split": [], "split_names": {}}
+    with open(path, "rb") as fh:
+        return tomllib.load(fh)
+
+
+# ---------------------------------------------------------------- map data ----
+
+class ProvinceMap:
+    """Answers 'which province is at map position (x, z)' from provinces.bmp and definition.csv."""
+
+    def __init__(self, game: Path):
+        colour_to_id = {}
+        for line in (game / "map" / "definition.csv").read_text(encoding="latin-1").splitlines():
+            parts = line.split(";")
+            if len(parts) > 4 and parts[0].isdigit():
+                colour_to_id[(int(parts[1]), int(parts[2]), int(parts[3]))] = int(parts[0])
+        self.colour_to_id = colour_to_id
+        raw = (game / "map" / "provinces.bmp").read_bytes()
+        offset = struct.unpack_from("<I", raw, 10)[0]
+        self.width, height = struct.unpack_from("<ii", raw, 18)
+        bpp = struct.unpack_from("<H", raw, 28)[0]
+        if bpp != 24 or height <= 0:
+            raise SystemExit("provinces.bmp is not the expected 24-bit bottom-up bitmap")
+        self.height = height
+        self.row = (self.width * 3 + 3) & ~3
+        self.raw, self.offset = raw, offset
+
+    def at(self, x: float, z: float) -> int | None:
+        # Bottom-up bitmap: row 0 is the bottom of the map, which matches the game's z axis.
+        xi = min(max(int(x), 0), self.width - 1)
+        zi = min(max(int(z), 0), self.height - 1)
+        i = self.offset + zi * self.row + xi * 3
+        b, g, r = self.raw[i], self.raw[i + 1], self.raw[i + 2]
+        return self.colour_to_id.get((r, g, b))
+
+
+def unit_positions(game: Path) -> dict[int, tuple[float, float, float]]:
+    """A representative point (x, height, z) per province, from map/unitstacks.txt."""
+    out = {}
+    for line in (game / "map" / "unitstacks.txt").read_text(encoding="latin-1").splitlines():
+        p = line.split(";")
+        if len(p) > 4 and p[1] == "0":
+            out[int(p[0])] = (float(p[2]), float(p[3]), float(p[4]))
+    return out
+
+
+# ------------------------------------------------------------ state parsing ----
+
+def block(text: str, key: str) -> str | None:
+    """Contents of the first `key = { ... }` block, braces balanced."""
+    m = re.search(rf"\b{key}\s*=\s*\{{", text)
+    if not m:
+        return None
+    depth, i = 1, m.end()
+    while depth and i < len(text):
+        depth += text[i] == "{"
+        depth -= text[i] == "}"
+        i += 1
+    return text[m.end():i - 1]
+
+
+def strip_comments(text: str) -> str:
+    return re.sub(r"#[^\n]*", "", text)
+
+
+def parse_parent(text: str) -> dict:
+    clean = strip_comments(text)
+    history = block(clean, "history") or ""
+    if re.search(r"\d{4}\.\d+\.\d+\s*=", history):
+        raise SystemExit("Splitting a state with dated history entries is not supported yet")
+    buildings = block(history, "buildings") or ""
+    province_buildings = {
+        int(pid): body.strip() for pid, body in re.findall(r"\b(\d+)\s*=\s*\{([^{}]*)\}", buildings)
+    }
+    infra = re.search(r"infrastructure\s*=\s*(\d+)", buildings)
+    get = lambda pat: (re.search(pat, clean) or [None, None])[1]  # noqa: E731
+    return {
+        "owner": re.search(r"owner\s*=\s*(\w+)", history).group(1),
+        "cores": re.findall(r"add_core_of\s*=\s*(\w+)", history),
+        "claims": re.findall(r"add_claim_by\s*=\s*(\w+)", history),
+        "vps": {int(p): int(v) for p, v in re.findall(r"victory_points\s*=\s*\{\s*(\d+)\s+(\d+)", history)},
+        "infrastructure": int(infra.group(1)) if infra else 1,
+        "province_buildings": province_buildings,
+        "provinces": [int(x) for x in (block(clean, "provinces") or "").split()],
+        "manpower": int(get(r"manpower\s*=\s*(\d+)")),
+        "local_supplies": get(r"local_supplies\s*=\s*([\d.]+)"),
+        "max_factor": get(r"buildings_max_level_factor\s*=\s*([\d.]+)"),
+    }
+
+
+def state_text(part: dict, parent: dict, manpower: int) -> str:
+    lines = [f"state={{", f"\tid={part['id']}", f'\tname="STATE_{part["id"]}"', f"\tmanpower = {manpower}",
+             f"\tstate_category = {part['state_category']}", ""]
+    if part.get("resources"):
+        lines += ["\tresources={"] + [f"\t\t{k}={v}" for k, v in part["resources"].items()] + ["\t}", ""]
+    lines += ["\thistory={", f"\t\towner = {parent['owner']}"]
+    for c in dict.fromkeys(parent["cores"]):
+        lines.append(f"\t\tadd_core_of = {c}")
+    for c in dict.fromkeys(parent["claims"]):
+        lines.append(f"\t\tadd_claim_by = {c}")
+    lines += ["\t\tbuildings = {", f"\t\t\tinfrastructure = {parent['infrastructure']}"]
+    lines += [f"\t\t\t{k} = {v}" for k, v in part.get("buildings", {}).items()]
+    for pid in part["provinces"]:
+        if pid in parent["province_buildings"]:
+            body = " ".join(parent["province_buildings"][pid].split())
+            lines.append(f"\t\t\t{pid} = {{ {body} }}")
+    lines.append("\t\t}")
+    vps = {p: v for p, v in parent["vps"].items() if p in part["provinces"]}
+    vps.update({int(p): v for p, v in part.get("victory_points", {}).items()})
+    for p, v in sorted(vps.items(), key=lambda kv: -kv[1]):
+        lines.append(f"\t\tvictory_points = {{ {p} {v} }}")
+    lines += ["\t}", "", "\tprovinces={", "\t\t" + " ".join(map(str, part["provinces"])), "\t}"]
+    if parent["max_factor"]:
+        lines.append(f"\tbuildings_max_level_factor={parent['max_factor']}")
+    if parent["local_supplies"]:
+        lines.append(f"\tlocal_supplies={parent['local_supplies']}")
+    lines.append("}")
+    return "\n".join(lines) + "\n"
+
+
+# ----------------------------------------------------------------- the split ----
+
+def apply(game: Path, vanilla_states: dict[int, Path]) -> tuple[dict[int, tuple[str, str]], str | None, list[str]]:
+    """Returns ({state_id: (file name, text)}, new buildings.txt or None, localisation lines)."""
+    config = load_splits()
+    splits = config.get("split", [])
+    if not splits:
+        return {}, None, []
+
+    next_id = max(vanilla_states) + 1
+    states: dict[int, tuple[str, str]] = {}
+    loc: list[str] = []
+    part_of: dict[int, int] = {}      # province -> part state id
+    split_parents: dict[int, dict] = {}
+
+    for sp in splits:
+        pid = sp["parent"]
+        src = vanilla_states.get(pid)
+        if src is None:
+            raise SystemExit(f"Split parent state {pid} not found in the game install")
+        parent = parse_parent(src.read_text(encoding="latin-1"))
+        parts = sp["part"]
+        if parts[0]["id"] != pid:
+            raise SystemExit(f"Split of {pid}: the first part must keep the parent's ID")
+        listed = [p for part in parts for p in part["provinces"]]
+        if sorted(listed) != sorted(parent["provinces"]):
+            missing = set(parent["provinces"]) - set(listed)
+            extra = set(listed) - set(parent["provinces"])
+            dupes = {p for p in listed if listed.count(p) > 1}
+            raise SystemExit(f"Split of {pid}: provinces do not match the parent. "
+                             f"Missing {sorted(missing)}, not in parent {sorted(extra)}, listed twice {sorted(dupes)}")
+        counted = sum(p["population"] for p in parts if p.get("in_parent", True))
+        for part in parts:
+            if part is not parts[0]:
+                if part["id"] != next_id:
+                    raise SystemExit(f"Split of {pid}: part '{part['name']}' must have ID {next_id} "
+                                     "(new state IDs continue the base game's numbering with no gaps)")
+                next_id += 1
+            if part["capital"] not in part["provinces"]:
+                raise SystemExit(f"Split of {pid}: capital of '{part['name']}' is not one of its provinces")
+            manpower = (round(parent["manpower"] * part["population"] / counted)
+                        if part.get("in_parent", True) else part["population"])
+            fname = src.name if part is parts[0] else f"{part['id']}-{part['name']}.txt"
+            states[part["id"]] = (fname, state_text(part, parent, manpower))
+            loc.append(f' STATE_{part["id"]}: "{part["name"]}"')
+            for p in part["provinces"]:
+                part_of[p] = part["id"]
+        split_parents[pid] = {"parts": parts, "parent": parent}
+
+    for prov, name in config.get("split_names", {}).items():
+        loc.append(f' VICTORY_POINTS_{prov}: "{name}"')
+
+    return states, rewrite_buildings(game, split_parents, part_of), loc
+
+
+# Building types whose map positions belong to the state as a whole (one set per state, such as factory slots).
+# Everything else in map/buildings.txt is placed per province (bunkers, supply nodes, naval bases, harbours).
+STATE_LEVEL = {
+    "air_base", "anti_air_building", "arms_factory", "dockyard", "fuel_silo", "industrial_complex",
+    "nuclear_reactor_spawn", "radar_station", "rocket_site_spawn", "stronghold_network", "synthetic_refinery",
+    "mega_gun_emplacement", "dam_spawn", "locks_spawn",
+}
+
+
+def rewrite_buildings(game: Path, split_parents: dict, part_of: dict[int, int]) -> str:
+    """Re-home each split parent's building positions. Province-level entries go to the part that owns the
+    province they sit in; each part gets its own set of state-level entries, moved to its capital."""
+    pmap = ProvinceMap(game)
+    upos = unit_positions(game)
+    src = (game / "map" / "buildings.txt").read_text(encoding="latin-1").splitlines()
+    out: list[str] = []
+    by_parent: dict[int, list[list[str]]] = {}
+    for line in src:
+        f = line.split(";")
+        if len(f) >= 6 and f[0].isdigit() and int(f[0]) in split_parents:
+            by_parent.setdefault(int(f[0]), []).append(f)
+        else:
+            out.append(line)
+
+    for pid, entries in by_parent.items():
+        parts = split_parents[pid]["parts"]
+        parent_provs = split_parents[pid]["parent"]["provinces"]
+        groups: dict[str, list[list[str]]] = {}
+        for f in entries:
+            groups.setdefault(f[1], []).append(f)
+        # Province-level entries resolve by the land province they name (floating harbours) or sit on.
+        # Any left over out at sea go to whichever part owns the nearest entry that resolved on land.
+        anchors = []
+        for r in (r for t_, rows in groups.items() if t_ not in STATE_LEVEL for r in rows):
+            p = pmap.at(float(r[2]), float(r[4]))
+            if p in parent_provs:
+                anchors.append((float(r[2]), float(r[4]), part_of[p]))
+        for btype, rows in groups.items():
+            if btype not in STATE_LEVEL:
+                for r in rows:
+                    x, z = float(r[2]), float(r[4])
+                    p = pmap.at(x, z)
+                    named = int(r[6]) if len(r) > 6 and r[6].strip().isdigit() else None
+                    if named in parent_provs:   # floating harbours name their land province here
+                        owner = part_of[named]
+                    elif p in parent_provs:
+                        owner = part_of[p]
+                    elif anchors:
+                        owner = min(anchors, key=lambda a: (a[0] - x) ** 2 + (a[1] - z) ** 2)[2]
+                    else:
+                        owner = part_of[province_of(pmap, upos, parent_provs, x, z)]
+                    out.append(";".join([str(owner)] + r[1:]))
+            else:
+                cx = sum(float(r[2]) for r in rows) / len(rows)
+                cz = sum(float(r[4]) for r in rows) / len(rows)
+                home = part_of[province_of(pmap, upos, parent_provs, cx, cz)]
+                for part in parts:
+                    if part["id"] == home:
+                        out += [";".join([str(home)] + r[1:]) for r in rows]
+                        continue
+                    tx, ty, tz = upos.get(part["capital"]) or upos[next(p for p in part["provinces"] if p in upos)]
+                    for r in rows:
+                        x = float(r[2]) - cx + tx
+                        z = float(r[4]) - cz + tz
+                        out.append(";".join([str(part["id"]), r[1], f"{x:.2f}", f"{ty:.2f}", f"{z:.2f}"] + r[5:]))
+    return "\n".join(out) + "\n"
+
+
+def province_of(pmap: ProvinceMap, upos: dict, candidates: list[int], x: float, z: float) -> int:
+    """The candidate province at (x, z), or the nearest one if the point falls just outside them."""
+    p = pmap.at(x, z)
+    if p in candidates:
+        return p
+    known = [c for c in candidates if c in upos]
+    return min(known, key=lambda c: (upos[c][0] - x) ** 2 + (upos[c][2] - z) ** 2)
