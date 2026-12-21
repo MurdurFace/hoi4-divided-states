@@ -89,7 +89,15 @@ def build(c) -> None:
         # What winning a war gives: the stake state (territory with a map split), a building (prize, and territory
         # without a split) or water rights (water). Before 0.5's splits every dispute war ended in a white peace
         # with only spirits changing hands.
-        if "stake" in d:
+        if isinstance(d.get("stake"), dict):
+            # A pair of stakes (docs/design/regions.md section 7, decision 3): each party holds one region and
+            # presses for the other's.
+            pair = d["stake"]
+            if d["kind"] != "territory" or sorted(pair) != sorted((a, b)) or any(
+                    t in c.nations and pair[t] not in c.nations[t]["states"] for t in pair):
+                c.errors.append(f"{where}: a pair of stakes must name both parties, each with a state it owns, "
+                                "in a territory dispute")
+        elif "stake" in d:
             if d["kind"] != "territory" or not any(d["stake"] in c.nations[t]["states"] for t in (a, b) if t in c.nations):
                 c.errors.append(f"{where}: stake must be a territory dispute's state, owned by one of the parties")
         elif d["kind"] != "water" and d.get("prize", "industrial_complex") not in PRIZES:
@@ -117,14 +125,19 @@ def build(c) -> None:
     def states(tag: str) -> list[int]:
         return c.nations[tag]["states"]
 
+    def stake_of(did: str, them: str) -> int | None:
+        """The state at stake when pressing against `them`: the single stake, or `them`'s half of a pair."""
+        stake = disputes[did].get("stake")
+        return stake.get(them) if isinstance(stake, dict) else stake
+
     def target(did: str, them: str) -> list[int]:
         """The states a dispute is fought over: its stake if it has one, otherwise all of the other party's."""
-        stake = disputes[did].get("stake")
+        stake = stake_of(did, them)
         return [stake] if stake else states(them)
 
     def holds(did: str, them: str) -> str:
         """Trigger: `them` holds the stake (always true for a dispute with no stake)."""
-        stake = disputes[did].get("stake")
+        stake = stake_of(did, them)
         return f"{them} = {{ owns_state = {stake} }}" if stake else ""
 
     def log(what: str) -> str:
@@ -153,7 +166,8 @@ def build(c) -> None:
     def spoils(did: str, winner: str, loser: str) -> str:
         d, days = disputes[did], s["outcome_days"]
         if "stake" in d:
-            return f"if = {{ limit = {{ {loser} = {{ owns_state = {d['stake']} }} }} {winner} = {{ transfer_state = {d['stake']} }} }}"
+            st = stake_of(did, loser)
+            return f"if = {{ limit = {{ {loser} = {{ owns_state = {st} }} }} {winner} = {{ transfer_state = {st} }} }}"
         if d["kind"] == "water":
             return (f"{winner} = {{ add_timed_idea = {{ idea = {WATER_WON} days = {days} }} }} "
                     f"{loser} = {{ add_timed_idea = {{ idea = {WATER_LOST} days = {days} }} }}")
@@ -166,6 +180,9 @@ def build(c) -> None:
     def stakes(did: str) -> str:
         """What the winner of a war takes, for decision text."""
         d = disputes[did]
+        if isinstance(d.get("stake"), dict):
+            x, y = (d["stake"][t] for t in d["parties"])
+            return f"The loser gives up its stake: [{x}.GetName] or [{y}.GetName]."
         if "stake" in d:
             return f"The winner takes [{d['stake']}.GetName]."
         if d["kind"] == "water":

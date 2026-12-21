@@ -1,7 +1,7 @@
 # Base game states split into several new states. tools/generate.py applies these before ownership.
 #
 # Each [[split]] replaces one base game state (parent). The first part keeps the parent's ID and file name;
-# the others take new IDs, which must continue the base game's numbering with no gaps.
+# the others take new IDs, which must continue the base game's numbering with no gaps (in any order in this file).
 #
 # Per part:
 #   provinces  = province IDs; across the parts every parent province must appear exactly once
@@ -83,22 +83,21 @@ parent = 361   # Maryland, with Delaware and Washington, D.C.
 [[split.part]]
 id = 361
 name = "Maryland"
-provinces = [6823, 6929, 6984, 11892, 6892]
+provinces = [6823, 6929, 6984, 6892]
 capital = 6984
-population = 1631526
+population = 1481342   # Maryland and D.C. less Southern Maryland
 state_category = "city"
 buildings = { industrial_complex = 4, dockyard = 1, air_base = 4 }
 
 [[split.part]]
 id = 1087
-name = "Delaware"
-provinces = [9758, 9786]
-capital = 9758
-population = 238380
+name = "Kent and Sussex"
+provinces = [9786]
+capital = 9786
+population = 77348     # [MRY] section 12; Dover stays Delaware's capital (docs/design/regions.md section 9)
 in_parent = false   # the base game's Maryland manpower already equals Maryland plus D.C. without Delaware
-state_category = "town"
-buildings = { industrial_complex = 1 }
-victory_points = { 9758 = 1 }
+state_category = "rural"
+victory_points = { 9786 = 1 }
 
 [[split.part]]
 id = 1088
@@ -108,6 +107,24 @@ capital = 3957
 population = 486868
 state_category = "city"
 buildings = { air_base = 2 }   # Bolling Field. No factories: see docs/design/FED.md
+
+[[split.part]]
+id = 1092
+name = "Wilmington and New Castle"
+provinces = [9758]
+capital = 9758
+population = 161032   # [MRY] section 12; the stake of the Twelve-Mile Circle and the Lower Delaware
+in_parent = false
+state_category = "town"
+buildings = { industrial_complex = 1 }
+
+[[split.part]]
+id = 1093
+name = "Southern Maryland"
+provinces = [11892]
+capital = 11892
+population = 150184   # [MRY] section 12 (the figure includes Montgomery, which lies in the D.C. province); the Oyster Wars' Potomac shore
+state_category = "rural"
 
 # Splits for territory disputes (data/disputes.toml `stake`, docs/design/dynamics.md section 3.1): the disputed ground
 # becomes its own state, so a war over it is a border war that leaves both nations standing. Provinces were chosen
@@ -121,7 +138,7 @@ id = 261
 name = "Ohio"
 provinces = [659, 827, 831, 882, 971, 3829, 3853, 3872, 4442, 4601, 6855, 6874, 6890, 7528, 9760, 9775, 9808, 9825, 11760, 11776, 11791, 11890, 13154]
 capital = 6855
-population = 6355979   # Ohio's 6,646,697 [OHI] less Toledo
+population = 6131528   # Ohio's 6,646,697 [OHI] less Toledo
 state_category = "metropolis"
 buildings = { industrial_complex = 5, arms_factory = 1 }
 resources = { steel = 28, aluminium = 9 }
@@ -131,7 +148,7 @@ id = 1089
 name = "Toledo"
 provinces = [689, 3685]
 capital = 689
-population = 290718    # the city alone, 1930 [OHI]
+population = 515169    # Lucas, Wood, Ottawa, Fulton, Williams, Defiance and Henry, 1930 [OHI] section 12; provinces 689 and 3685 cover the whole corner
 state_category = "city"
 buildings = { industrial_complex = 1 }
 victory_points = { 689 = 3 }
@@ -164,11 +181,11 @@ parent = 373   # Missouri, with Kansas City cut out for the Kansas City dispute
 [[split.part]]
 id = 373
 name = "Missouri"
-provinces = [1441, 1523, 1534, 1564, 1621, 4449, 4540, 4569, 7449, 7607, 10333, 10370, 10391, 10516, 12346, 12361, 12463]
-capital = 4569
-population = 3229621   # Missouri's 3,629,367 [MSO] less Kansas City
-state_category = "large_city"
-buildings = { industrial_complex = 4 }
+provinces = [1441, 1523, 1534, 1564, 1621, 7449, 7607, 10333, 10370, 10391, 10516, 12346, 12361, 12463]
+capital = 12361
+population = 1845071   # Missouri's 3,629,367 [MSO] less Kansas City, St. Louis and the Bootheel
+state_category = "city"
+buildings = { industrial_complex = 1 }
 resources = { aluminium = 12, coal = 5 }
 
 [[split.part]]
@@ -176,9 +193,447 @@ id = 1091
 name = "Kansas City"
 provinces = [10717]
 capital = 10717
-population = 399746    # 1930 [MSO]
+population = 470454    # Jackson County, 1930 [MSO]: province 10717 covers the county, not the city alone (regions.md section 9)
 state_category = "city"
 buildings = { industrial_complex = 1 }
+
+[[split.part]]
+id = 1094
+name = "St. Louis"
+provinces = [4569]
+capital = 4569
+population = 1085470   # [MSO] section 12; the city and county, St. Charles and Jefferson
+state_category = "large_city"
+buildings = { industrial_complex = 3 }
+
+[[split.part]]
+id = 1095
+name = "The Bootheel"
+provinces = [4540, 4449]
+capital = 4449
+population = 228372   # [MSO] section 12; the stake of Arkansas's Bootheel claim
+state_category = "rural"
+victory_points = { 4449 = 1 }
+
+# Stake regions for the 0.7 regional map (docs/design/regions.md sections 6 and 9): every territory dispute gets its
+# disputed region as a state. Provinces were placed from the province map against 1930 county lines with a
+# latitude and longitude fit; border provinces are approximate. The rest of each parent stays one part until the
+# large-state regions are built. Populations: each dossier's section 12.
+
+[[split]]
+parent = 374   # Oklahoma, with Red River Country cut out for the Red River (paired with the Red River Valley)
+
+[[split.part]]
+id = 374
+name = "Oklahoma"
+provinces = [1618, 1806, 2043, 5103, 7762, 7904, 9822, 10702, 10798, 11802, 12624]
+capital = 5103
+population = 1745159
+state_category = "city"
+buildings = { industrial_complex = 2, air_base = 1 }
+resources = { oil = 30, aluminium = 20 }
+
+[[split.part]]
+id = 1096
+name = "Red River Country"
+provinces = [4919, 11743, 8025, 7945, 6803]
+capital = 11743
+population = 650881   # [OKL] section 12; Fort Sill, the Healdton field
+state_category = "town"
+buildings = { air_base = 1 }
+resources = { oil = 10 }
+victory_points = { 11743 = 1 }
+
+[[split]]
+parent = 375   # Texas, with the Red River Valley cut out for the Red River (paired with Red River Country)
+
+[[split.part]]
+id = 375
+name = "Texas"
+provinces = [805, 1500, 1915, 1927, 1954, 1998, 2019, 2042, 2055, 3960, 3972, 4577, 4884, 4955, 5022, 5038, 5061, 6785, 6798, 6968, 6987, 7628, 7836, 7981, 8064, 9773, 9908, 9920, 10337, 10504, 10740, 10778, 10861, 10894, 12301, 12341, 12369, 12410, 12486, 12728, 12782, 12848, 12875, 12893]
+capital = 3960
+population = 5418327
+state_category = "metropolis"
+buildings = { industrial_complex = 8, air_base = 3 }
+resources = { oil = 190, aluminium = 50, coal = 11 }
+
+[[split.part]]
+id = 1097
+name = "The Red River Valley"
+provinces = [5001, 9829, 2082, 5085, 3875]
+capital = 5085
+population = 406388   # [TEX] section 12; the Wichita Falls and Burkburnett fields
+state_category = "town"
+buildings = { industrial_complex = 1 }
+resources = { oil = 20 }
+victory_points = { 5085 = 1 }
+
+[[split]]
+parent = 376   # New Mexico, with Raton (paired with Southern Colorado) and Little Texas (Texas's old claim) cut out
+
+[[split.part]]
+id = 376
+name = "New Mexico"
+provinces = [1972, 3883, 4975, 5044, 10642, 10645, 10914, 12552, 12791]
+capital = 4975
+population = 258346
+state_category = "rural"
+buildings = { industrial_complex = 1 }
+resources = { aluminium = 30, coal = 2 }
+
+[[split.part]]
+id = 1098
+name = "Raton and the North-East"
+provinces = [2102, 12684]
+capital = 2102
+population = 86427   # [NMX] section 12; Dawson coking coal
+state_category = "rural"
+resources = { coal = 3 }
+victory_points = { 2102 = 1 }
+
+[[split.part]]
+id = 1099
+name = "Little Texas"
+provinces = [10867, 12720, 8070, 3867]
+capital = 8070
+population = 78544   # [NMX] section 12; the Lea and Eddy oil
+state_category = "rural"
+resources = { oil = 8 }
+victory_points = { 8070 = 1 }
+
+[[split]]
+parent = 382   # Colorado, with Southern Colorado cut out for Raton Pass (paired with Raton and the North-East)
+
+[[split.part]]
+id = 382
+name = "Colorado"
+provinces = [868, 1658, 1738, 1809, 1827, 3869, 6887, 7684, 7780, 7999, 10535, 10588, 11772, 12570, 12642]
+capital = 1827
+population = 941694
+state_category = "town"
+buildings = { industrial_complex = 1 }
+resources = { oil = 14, coal = 4 }
+
+[[split.part]]
+id = 1100
+name = "Southern Colorado"
+provinces = [12627, 9792]
+capital = 12627
+population = 94097   # [CLR] section 12; the Trinidad and Walsenburg coal
+state_category = "rural"
+resources = { coal = 3 }
+victory_points = { 12627 = 1 }
+
+[[split]]
+parent = 362   # Virginia, with the Potomac shore cut out for the Oyster Wars (paired with Southern Maryland)
+
+[[split.part]]
+id = 362
+name = "Virginia"
+provinces = [788, 865, 951, 1506, 3823, 3917, 3925, 7558, 9779, 9931, 10343, 10412, 10439, 11738, 11841, 11873]
+capital = 10412
+population = 2211126
+state_category = "large_city"
+buildings = { industrial_complex = 2, dockyard = 4, air_base = 5, fuel_silo = 1 }
+resources = { coal = 11 }
+
+[[split.part]]
+id = 1101
+name = "Northern Virginia and the Potomac Shore"
+provinces = [873, 6846]
+capital = 873
+population = 210725   # [VIR] section 12; Fort Myer and Fort Belvoir
+state_category = "town"
+buildings = { air_base = 1 }
+victory_points = { 873 = 1 }
+
+[[split]]
+parent = 368   # Tennessee, with Chattanooga cut out for the 35th parallel
+
+[[split.part]]
+id = 368
+name = "Tennessee"
+provinces = [913, 1987, 7615, 7791, 7797, 8014, 8083, 10281, 10615, 10657, 10824, 12501, 12670]
+capital = 12501
+population = 2439510
+state_category = "city"
+buildings = { industrial_complex = 2 }
+resources = { steel = 60, coal = 5 }
+
+[[split.part]]
+id = 1102
+name = "Chattanooga and the Line"
+provinces = [10909, 1758]
+capital = 10909
+population = 177046   # [TEN] section 12
+state_category = "town"
+buildings = { industrial_complex = 1 }
+victory_points = { 10909 = 1 }
+
+[[split]]
+parent = 816   # West Virginia, with the Eastern Panhandle cut out for Virginia's debt and partition claim
+
+[[split.part]]
+id = 816
+name = "West Virginia"
+provinces = [801, 3941, 3975, 4627, 6850, 6971, 7466, 7588, 7646, 9923, 10441]
+capital = 7588
+population = 1617152
+state_category = "town"
+buildings = { industrial_complex = 2, air_base = 3 }
+resources = { coal = 88 }
+
+[[split.part]]
+id = 1103
+name = "The Eastern Panhandle"
+provinces = [11888, 6958]
+capital = 11888
+population = 112053   # [WVA] section 12
+state_category = "rural"
+victory_points = { 11888 = 1 }
+
+[[split]]
+parent = 365   # Georgia, with the coast cut out for the Savannah River (paired with Beaufort and the Lower Savannah)
+
+[[split.part]]
+id = 365
+name = "Georgia"
+provinces = [638, 968, 1433, 5090, 7118, 7583, 7612, 9949, 9996, 10394, 10437, 10465, 10492, 12325, 12384, 12470, 12498]
+capital = 12384
+population = 2747305
+state_category = "city"
+buildings = { industrial_complex = 3, air_base = 2 }
+
+[[split.part]]
+id = 1104
+name = "Savannah and the Coast"
+provinces = [11975, 1480]
+capital = 11975
+population = 161201   # [GRG] section 12
+state_category = "town"
+victory_points = { 11975 = 1 }
+
+[[split]]
+parent = 364   # South Carolina, with the lower Savannah cut out for the Savannah River (paired with Savannah and the Coast)
+
+[[split.part]]
+id = 364
+name = "South Carolina"
+provinces = [1485, 4491, 4653, 7012, 7134, 7202, 7527, 10029, 10047, 11927]
+capital = 7012
+population = 1609973
+state_category = "city"
+buildings = { industrial_complex = 2 }
+
+[[split.part]]
+id = 1105
+name = "Beaufort and the Lower Savannah"
+provinces = [1547, 3994]
+capital = 1547
+population = 128792   # [SCA] section 12; province 3994 also carries Aiken, not counted here
+state_category = "rural"
+victory_points = { 1547 = 1 }
+
+[[split]]
+parent = 369   # Kentucky, with Western Kentucky cut out for the Ohio River line (paired with Southern Indiana)
+
+[[split.part]]
+id = 369
+name = "Kentucky"
+provinces = [1445, 1582, 4452, 4988, 6696, 7547, 9727, 12568, 12637, 12709]
+capital = 6696
+population = 1883197
+state_category = "city"
+buildings = { industrial_complex = 3, air_base = 4 }
+resources = { coal = 38 }
+
+[[split.part]]
+id = 1106
+name = "Western Kentucky"
+provinces = [10586, 4402, 10727, 6974]
+capital = 10586
+population = 731392   # [KTY] section 12; the western coalfield
+state_category = "town"
+resources = { coal = 18 }
+victory_points = { 10586 = 1 }
+
+[[split]]
+parent = 396   # Indiana, with the Ohio shore cut out for the Ohio River line (paired with Western Kentucky)
+
+[[split.part]]
+id = 396
+name = "Indiana"
+provinces = [870, 1595, 4437, 4531, 6713, 7551, 9653, 9654, 9796, 9810, 11637, 12437]
+capital = 1595
+population = 2537236
+state_category = "large_city"
+buildings = { industrial_complex = 4 }
+resources = { coal = 8 }
+
+[[split.part]]
+id = 1107
+name = "Southern Indiana and the Ohio Shore"
+provinces = [11635, 11621, 1881, 10448, 4527]
+capital = 11635
+population = 701267   # [IDN] section 12; Evansville's plants and coal
+state_category = "town"
+buildings = { industrial_complex = 1 }
+resources = { coal = 6 }
+victory_points = { 11635 = 1 }
+
+[[split]]
+parent = 395   # Illinois, with Metro East cut out opposite St. Louis
+
+[[split.part]]
+id = 395
+name = "Illinois"
+provinces = [720, 954, 1527, 1604, 1655, 4508, 4590, 6737, 7611, 7626, 7831, 9450, 9682, 10339, 10393, 10457, 10461, 11589, 12312, 12365, 12368, 12497, 12697]
+capital = 9450
+population = 7329049
+state_category = "megalopolis"
+buildings = { industrial_complex = 10, arms_factory = 1, air_base = 2 }
+resources = { coal = 30 }
+
+[[split.part]]
+id = 1108
+name = "Metro East"
+provinces = [12305]
+capital = 12305
+population = 301605   # [ILL] section 12; Granite City, Wood River, Scott Field
+state_category = "town"
+buildings = { industrial_complex = 1, air_base = 1 }
+resources = { coal = 4 }
+victory_points = { 12305 = 1 }
+
+[[split]]
+parent = 379   # Nevada, with Eastern Nevada cut out for Deseret's old lines
+
+[[split.part]]
+id = 379
+name = "Nevada"
+provinces = [1862, 4521, 4607, 4736, 4799, 4816, 7756, 7827, 10422, 12134, 12399, 12425]
+capital = 4799
+population = 75686
+state_category = "rural"
+resources = { steel = 70, tungsten = 32, aluminium = 25 }
+
+[[split.part]]
+id = 1109
+name = "Eastern Nevada"
+provinces = [10591, 7879]
+capital = 10591
+population = 15372   # [NEV] section 12; White Pine and Lincoln (Elko is in province 7756, left in Nevada)
+state_category = "rural"
+victory_points = { 10591 = 1 }
+
+[[split]]
+parent = 366   # Florida, with West Florida cut out for Alabama's old claim
+
+[[split.part]]
+id = 366
+name = "Florida"
+provinces = [866, 1556, 1572, 1584, 1843, 1913, 7388, 9834, 10407, 10489, 12353, 12381, 12439, 12752]
+capital = 1843
+population = 1296417
+state_category = "city"
+buildings = { industrial_complex = 3, air_base = 6 }
+
+[[split.part]]
+id = 1110
+name = "West Florida"
+provinces = [10352, 10380]
+capital = 10352
+population = 171794   # [FLA] section 12; the naval flight school at Pensacola
+state_category = "rural"
+buildings = { air_base = 2 }
+victory_points = { 10352 = 1 }
+
+[[split]]
+parent = 359   # New Jersey, with South Jersey cut out for Pennsylvania's old claim
+
+[[split.part]]
+id = 359
+name = "New Jersey"
+provinces = [3693, 3863, 6882, 9801, 11782]
+capital = 6882
+population = 3457182
+state_category = "large_city"
+buildings = { industrial_complex = 6, air_base = 4 }
+
+[[split.part]]
+id = 1111
+name = "South Jersey"
+provinces = [11900, 11740, 9864]
+capital = 11900
+population = 584152   # [NJE] section 12; Camden's yards and plants
+state_category = "town"
+buildings = { industrial_complex = 1 }
+victory_points = { 11900 = 1 }
+
+[[split]]
+parent = 387   # Idaho, with the panhandle cut out for the State of Lincoln
+
+[[split.part]]
+id = 387
+name = "Idaho"
+provinces = [1789, 7845, 9616, 9695, 10556, 10602, 10672, 12535, 12607]
+capital = 9616
+population = 325092
+state_category = "rural"
+resources = { steel = 6, chromium = 1, tungsten = 18 }
+
+[[split.part]]
+id = 1112
+name = "Lincoln"
+provinces = [1832, 12124, 4778, 3781]
+capital = 4778
+population = 119940   # [IDA] section 12; the Coeur d'Alene district
+state_category = "rural"
+resources = { steel = 12 }
+victory_points = { 4778 = 1 }
+
+[[split]]
+parent = 370   # Mississippi, with the river counties cut out for the Share Our Wealth claim
+
+[[split.part]]
+id = 370
+name = "Mississippi"
+provinces = [1615, 4464, 4510, 4565, 4650, 7464, 7668, 8110, 10753, 11717, 12328, 12429]
+capital = 4464
+population = 1878092
+state_category = "city"
+buildings = { industrial_complex = 1, air_base = 3 }
+
+[[split.part]]
+id = 1113
+name = "River Counties"
+provinces = [10449, 10410]
+capital = 10410
+population = 131729   # [MSP] section 12
+state_category = "rural"
+victory_points = { 10410 = 1 }
+
+[[split]]
+parent = 386   # Washington, with the Lower Columbia cut out for Oregon's Clark County claim
+
+[[split.part]]
+id = 386
+name = "Washington"
+provinces = [1320, 1690, 4296, 4398, 4747, 7315, 7386, 7414, 7442, 10155, 10157, 10198, 10242, 10327, 10687, 10690, 10693, 12155, 12214, 12673]
+capital = 7315
+population = 1484421
+state_category = "large_town"
+buildings = { arms_factory = 1, industrial_complex = 1, dockyard = 1, air_base = 4 }
+
+[[split.part]]
+id = 1114
+name = "Lower Columbia"
+provinces = [10271, 7255]
+capital = 10271
+population = 78975   # [WSH] section 12; Vancouver Barracks and Pearson Field
+state_category = "rural"
+buildings = { air_base = 1 }
+victory_points = { 10271 = 1 }
 
 [split_names]
 # Names for victory points the splits add
@@ -187,3 +642,24 @@ buildings = { industrial_complex = 1 }
 7629 = "Montpelier"
 9758 = "Wilmington"
 689 = "Toledo"
+11743 = "Lawton"
+5085 = "Wichita Falls"
+2102 = "Raton"
+8070 = "Roswell"
+12627 = "Trinidad"
+873 = "Alexandria"
+10909 = "Chattanooga"
+11888 = "Martinsburg"
+11975 = "Savannah"
+1547 = "Beaufort"
+10586 = "Paducah"
+11635 = "Evansville"
+12305 = "East St. Louis"
+10591 = "Ely"
+10352 = "Pensacola"
+11900 = "Camden"
+4778 = "Lewiston"
+10410 = "Vicksburg"
+10271 = "Vancouver"
+4449 = "Cape Girardeau"
+9786 = "Dover"
