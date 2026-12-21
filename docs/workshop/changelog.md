@@ -21,8 +21,9 @@ Paste the newest entry into the Workshop change notes box when uploading.
   generic division for everyone and the base game's Guard divisions, several of which sat in the wrong state.
   Armies now differ a lot: Texas fields two brigades and two cavalry regiments, Nevada one police company.
 - Every state can call out its militia: two poorly armed divisions for political power, manpower and a year of
-  "Militia Under Arms". Every neighbour hears of it and may answer in kind. The AI musters when it is in a standoff,
-  at war, or next to a state that already has.
+  "Militia Under Arms". Every neighbour hears of it and may answer in kind. A state can muster three times in all,
+  answers included, for 40, 80 and 120 political power. The AI musters only when it is in a standoff, at war, or
+  next to a state that already has.
 
 ## 0.4.0 — movements and the federal remnant
 
