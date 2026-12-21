@@ -159,8 +159,11 @@ def build(c) -> None:
         for us, them in ((a, b), (b, a)):
             open_ = (f"country_exists = {them} NOT = {{ has_global_flag = {flag(did, 'settled')} }} "
                      f"NOT = {{ has_global_flag = {flag(did, 'war')} }}")
+            # Weights are high on purpose: at 1 to 6 the AI sat on 100+ political power for a year and pressed
+            # almost nothing. A banked surplus makes it likelier still.
             grade = 2 if d["grade"] == "A" else 1
-            peace = f"modifier = {{ factor = 0.2 has_war = yes }}"
+            peace = (f"modifier = {{ factor = 0.2 has_war = yes }} "
+                     f"modifier = {{ factor = 1.5 has_political_power > 150 }}")
             name = f"{flag(did, 'press')}_{us}"
             dec += [f"\t{name} = {{", "\t\ticon = generic_political_discourse", f"\t\tallowed = {{ tag = {us} }}",
                     f"\t\tvisible = {{ {open_} NOT = {{ has_country_flag = {flag(did, 'press')} }} }}",
@@ -168,8 +171,8 @@ def build(c) -> None:
                     f"\t\tcost = {s['press_cost']}", "\t\tfire_only_once = no",
                     "\t\tcomplete_effect = {", f"\t\t\t{press(did, us, them)}",
                     f"\t\t\t{them} = {{ country_event = {{ id = {ns}.{i * 10 + 1} }} }}", "\t\t}",
-                    f"\t\tai_will_do = {{ base = {grade} modifier = {{ factor = 2 {strength(them, '>', 1.2)} }} "
-                    f"modifier = {{ factor = 0.2 {strength(them, '<', 0.8)} }} "
+                    f"\t\tai_will_do = {{ base = {grade * 8} modifier = {{ factor = 1.5 {strength(them, '>', 1.2)} }} "
+                    f"modifier = {{ factor = 0.3 {strength(them, '<', 0.7)} }} "
                     f"modifier = {{ factor = 0.3 is_in_faction_with = {them} }} {peace} }}", "\t}"]
             c.loc += [f' {name}: "Press Our Claim: {d["name"]}"',
                       f' {name}_desc: "{d["desc"]} We will claim what is ours and make [{them}.GetName] answer for it."']
@@ -184,8 +187,8 @@ def build(c) -> None:
                     f"\t\t\tset_global_flag = {{ flag = {flag(did, 'young')} value = 1 days = {s['standoff_days']} }}",
                     f"\t\t\tadd_timed_idea = {{ idea = {STANDOFF} days = 365 }}",
                     f"\t\t\t{them} = {{ country_event = {{ id = {ns}.{i * 10 + 2} }} }}", "\t\t}",
-                    f"\t\tai_will_do = {{ base = {grade * 2} modifier = {{ factor = 2 {strength(them, '>', 1.3)} }} "
-                    f"modifier = {{ factor = 0 {strength(them, '<', 0.9)} }} {peace} }}", "\t}"]
+                    f"\t\tai_will_do = {{ base = {grade * 10} modifier = {{ factor = 2 {strength(them, '>', 1.3)} }} "
+                    f"modifier = {{ factor = 0 {strength(them, '<', 0.8)} }} {peace} }}", "\t}"]
             c.loc += [f' {name}: "Guard on the Line: {d["name"]}"',
                       f' {name}_desc: "Send the Guard to the border and dare [{them}.GetName] to do something about it. '
                       f'If they hold their ground too, after {s["standoff_days"]} days the quarrel can become a war."']
@@ -207,8 +210,8 @@ def build(c) -> None:
                     f"\t\t\tif = {{ limit = {{ has_idea = {STANDOFF} }} remove_ideas = {STANDOFF} }}",
                     f"\t\t\t{them} = {{ if = {{ limit = {{ has_idea = {STANDOFF} }} remove_ideas = {STANDOFF} }} }}",
                     f"\t\t\tdeclare_war_on = {{ target = {them} type = take_state_focus generator = {{ {wargoal} }} }}", "\t\t}",
-                    f"\t\tai_will_do = {{ base = {grade * 3} modifier = {{ factor = 2 {strength(them, '>', 1.3)} }} "
-                    f"modifier = {{ factor = 0 {strength(them, '<', 1.0)} }} modifier = {{ factor = 0.1 has_war = yes }} }}", "\t}"]
+                    f"\t\tai_will_do = {{ base = {grade * 15} modifier = {{ factor = 2 {strength(them, '>', 1.3)} }} "
+                    f"modifier = {{ factor = 0 {strength(them, '<', 0.9)} }} modifier = {{ factor = 0.1 has_war = yes }} }}", "\t}"]
             c.loc += [f' {name}: "Settle It by Force: {d["name"]}"',
                       f' {name}_desc: "The standoff has gone on long enough. We will take what we claim from [{them}.GetName]. '
                       f'After {s["truce_days"]} days of war we will be offered terms; a side close to collapse may concede the dispute."']
@@ -219,7 +222,7 @@ def build(c) -> None:
                     f"\t\tavailable = {{ NOT = {{ has_war_with = {them} }} }}",
                     f"\t\tcost = {s['compact_cost']}", "\t\tfire_only_once = no", f"\t\tdays_re_enable = {s['compact_cooldown']}",
                     "\t\tcomplete_effect = {", f"\t\t\t{them} = {{ country_event = {{ id = {ns}.{i * 10 + 3} }} }}", "\t\t}",
-                    f"\t\tai_will_do = {{ base = 1 modifier = {{ factor = 4 {strength(them, '<', 0.8)} }} "
+                    f"\t\tai_will_do = {{ base = 1 modifier = {{ factor = 3 {strength(them, '<', 0.7)} }} "
                     f"modifier = {{ factor = 0.3 {strength(them, '>', 1.3)} }} }}", "\t}"]
             c.loc += [f' {name}: "Offer a Compact: {d["name"]}"',
                       f' {name}_desc: "Propose an interstate compact to [{them}.GetName]: both sides drop their claims and the dispute is closed for five years."']
@@ -232,7 +235,7 @@ def build(c) -> None:
                     f"\t\t\tif = {{ limit = {{ is_faction_leader = yes }} remove_from_faction = {them} }}",
                     f"\t\t\telse_if = {{ limit = {{ {them} = {{ is_faction_leader = yes }} }} leave_faction = yes }}",
                     f"\t\t\telse = {{ leave_faction = yes }}", "\t\t}",
-                    f"\t\tai_will_do = {{ base = {grade} modifier = {{ factor = 0 {strength(them, '<', 1.0)} }} }}", "\t}"]
+                    f"\t\tai_will_do = {{ base = {grade * 5} modifier = {{ factor = 0 {strength(them, '<', 1.0)} }} }}", "\t}"]
             c.loc += [f' {name}: "Break with the Bloc: {d["name"]}"',
                       f' {name}_desc: "No bloc is worth giving way to [{them}.GetName]. If we lead it, they are out; if not, we are."']
     dec.append("}")
@@ -257,7 +260,7 @@ def build(c) -> None:
         ev.append(event(e + 1, "press", [
             option(f"{ns}.{e + 1}.a", "base = 50 modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.6 } }",
                    vs(did, lambda us, them, did=did: press(did, us, them)), "add_war_support = 0.02"),
-            option(f"{ns}.{e + 1}.b", "base = 35", f"FROM = {{ country_event = {{ id = {ns}.{e + 3} }} }}"),
+            option(f"{ns}.{e + 1}.b", "base = 20", f"FROM = {{ country_event = {{ id = {ns}.{e + 3} }} }}"),
             option(f"{ns}.{e + 1}.c", "base = 10 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.5 } }",
                    vs(did, lambda us, them, did=did: win(did, them, us)))]))
         c.loc += [f' {ns}.{e + 1}.t: "{n}: [From.GetName] Presses a Claim"',
@@ -279,10 +282,10 @@ def build(c) -> None:
                   f' {ns}.{e + 2}.b: "Pull back. It is not worth a war."']
         # .3 FROM offers a compact
         ev.append(event(e + 3, "compact", [
-            option(f"{ns}.{e + 3}.a", "base = 50 modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } "
+            option(f"{ns}.{e + 3}.a", "base = 30 modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } "
                    "modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.7 } }",
                    f"{flag(did, 'settle')} = yes", "add_stability = 0.02", "FROM = { add_stability = 0.02 }"),
-            option(f"{ns}.{e + 3}.b", "base = 40")]))
+            option(f"{ns}.{e + 3}.b", "base = 50")]))
         c.loc += [f' {ns}.{e + 3}.t: "{n}: A Compact Offered"',
                   f' {ns}.{e + 3}.d: "[From.GetNameDefCap] proposes a compact: both sides drop their claims, and {n.removeprefix("The ")} is closed for five years."',
                   f' {ns}.{e + 3}.a: "Sign it."',
