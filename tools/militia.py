@@ -36,7 +36,9 @@ def build(c) -> None:
     regiments = " ".join(s["template"].split())
     make_template = (f"if = {{ limit = {{ NOT = {{ has_country_flag = {p}_militia_template }} }} "
                      f"set_country_flag = {p}_militia_template "
-                     f'division_template = {{ name = "{s["template_name"]}" {regiments} }} }}')
+                     # Obsolete, so the AI cannot train more from it: in the fifth observer run it went on recruiting
+                     # militia through ordinary production, past the three-muster cap. create_unit still uses it.
+                     f'division_template = {{ name = "{s["template_name"]}" obsolete = yes {regiments} }} }}')
 
     def raise_units(n: int) -> str:
         unit = (f'division = "name = \\"{s["template_name"]}\\" division_template = \\"{s["template_name"]}\\" '

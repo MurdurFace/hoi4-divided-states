@@ -249,7 +249,7 @@ def build(c) -> None:
                     f"\t\tai_will_do = {{ base = 1 modifier = {{ factor = 3 {strength(them, '<', 0.7)} }} "
                     f"modifier = {{ factor = 0.3 {strength(them, '>', 1.3)} }} }}", "\t}"]
             c.loc += [f' {name}: "Offer a Compact: {d["name"]}"',
-                      f' {name}_desc: "Propose an interstate compact to [{them}.GetName]: both sides drop their claims and the dispute is closed for five years."']
+                      f' {name}_desc: "Propose an interstate compact to [{them}.GetName]: both sides drop their claims and the dispute is closed for three years."']
 
             name = f"{p}_dsp_{did}_break_{us}"
             dec += [f"\t{name} = {{", "\t\ticon = generic_break_treaty", f"\t\tallowed = {{ tag = {us} }}",
@@ -313,7 +313,7 @@ def build(c) -> None:
                    "add_stability = 0.02", "FROM = { add_stability = 0.02 }"),
             option(f"{ns}.{e + 3}.b", "base = 50")]))
         c.loc += [f' {ns}.{e + 3}.t: "{n}: A Compact Offered"',
-                  f' {ns}.{e + 3}.d: "[From.GetNameDefCap] proposes a compact: both sides drop their claims, and {n.removeprefix("The ")} is closed for five years."',
+                  f' {ns}.{e + 3}.d: "[From.GetNameDefCap] proposes a compact: both sides drop their claims, and {n.removeprefix("The ")} is closed for three years."',
                   f' {ns}.{e + 3}.a: "Sign it."',
                   f' {ns}.{e + 3}.b: "We will not sign away our rights."']
 
