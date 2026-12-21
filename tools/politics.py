@@ -181,16 +181,18 @@ def build(c) -> None:
             f'who would not obey, against the courts. With no Union above us there is no one to stop it now."']
     hard = strong(HARD_MOVEMENTS, 40)
     steps = [
-        ("martial_law", f"NOT = {{ check_variable = {{ {EMERG} > 0 }} }}", 50,
+        ("martial_law", f"NOT = {{ check_variable = {{ {EMERG} > 0 }} }} NOT = {{ has_country_flag = {p}_emergency_ended }}", 50,
          [f"add_ideas = {MARTIAL}", f"set_variable = {{ var = {EMERG} value = 1 }}",
+          f"set_country_flag = {{ flag = {p}_martial_law_held days = {s['emergency_cooldown_days']} }}",
           f"set_country_flag = {{ flag = {young('martial_law')} days = {s['martial_law_days']} }}",
           "add_popularity = { ideology = democratic popularity = -0.03 }", weaken(TARGETED, 5)],
          f"base = 0 modifier = {{ add = 4 has_stability < 0.55 }} modifier = {{ add = 4 {hard} }} "
          f"modifier = {{ add = 2 has_government = neutrality }} modifier = {{ factor = 0 has_stability > 0.7 }}",
          "Declare Martial Law",
          "Put the Guard on the streets and the strike leaders in the stockade. The county courts will not interfere."),
-        ("lift_martial_law", f"check_variable = {{ {EMERG} = 1 }}", 0,
+        ("lift_martial_law", f"check_variable = {{ {EMERG} = 1 }} NOT = {{ has_country_flag = {p}_martial_law_held }}", 0,
          [f"remove_ideas = {MARTIAL}", f"set_variable = {{ var = {EMERG} value = 0 }}", "add_stability = -0.03",
+          f"set_country_flag = {{ flag = {p}_emergency_ended days = {s['emergency_cooldown_days']} }}",
           "add_popularity = { ideology = democratic popularity = 0.02 }"],
          f"base = 0 modifier = {{ add = 3 has_stability > 0.65 NOT = {{ {hard} }} }}",
          "Lift Martial Law", "Send the Guard home and let the courts sit again. Some will call it weakness."),
@@ -204,6 +206,7 @@ def build(c) -> None:
          "Govern by executive order and put every board under the governor. Elections can wait until the emergency is over."),
         ("restore_rule", f"check_variable = {{ {EMERG} = 2 }}", 0,
          [f"remove_ideas = {DECREE}", f"set_variable = {{ var = {EMERG} value = 0 }}", "add_stability = -0.08",
+          f"set_country_flag = {{ flag = {p}_emergency_ended days = {s['emergency_cooldown_days']} }}",
           "add_popularity = { ideology = democratic popularity = 0.05 }"],
          f"base = 0 modifier = {{ add = 2 has_stability > 0.7 NOT = {{ {hard} }} }}",
          "Restore Constitutional Government", "Return the boards to the legislature and the courts to the judges."),
