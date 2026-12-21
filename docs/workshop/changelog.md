@@ -13,7 +13,8 @@ Paste the newest entry into the Workshop change notes box when uploading.
     concede the dispute to save itself. Both are checked weekly.
   - The winner and loser each get a spirit for two years. A dispute settled by compact stays closed for five years;
     one won or lost by force can be pressed again after two, when the humiliation wears off.
-  - Ending a dispute war makes peace with every bloc ally that joined it, so no ally is left fighting alone.
+  - Ending a dispute war makes peace between everyone who joined it on either side, so no ally is left fighting.
+  - A state that capitulates in a dispute war loses the dispute instead of being annexed.
 - The AI presses and fights disputes it expects to win, and backs down from ones it expects to lose.
 - Every state now starts with its own 1936 National Guard from the research files, regiment by regiment: Guard
   brigades and regiments with their field artillery, and Guard cavalry where it existed. This replaces the same

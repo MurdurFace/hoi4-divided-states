@@ -82,12 +82,13 @@ def build(c) -> None:
         return f"if = {{ limit = {{ tag = {a} }} {body(a, b)} }} else = {{ {body(b, a)} }}"
 
     def end_war(winner: str, loser: str) -> str:
-        """White peace between the parties and every bloc ally that joined either side."""
+        """White peace between everyone on the winner's side (it and its bloc) and everyone on the loser's.
+        Allies fighting allies count too: in the fourth observer run Colorado, Wyoming's ally, fought on against
+        Nebraska's allies after the North Platte was settled, and pulled Wyoming back in."""
         return (f"{winner} = {{ white_peace = {{ tag = {loser} }} }} "
-                f"every_country = {{ limit = {{ has_war_with = {winner} is_in_faction_with = {loser} }} "
-                f"{winner} = {{ white_peace = {{ tag = PREV }} }} }} "
-                f"every_country = {{ limit = {{ has_war_with = {loser} is_in_faction_with = {winner} }} "
-                f"white_peace = {{ tag = {loser} }} }}")
+                f"every_country = {{ limit = {{ OR = {{ tag = {winner} is_in_faction_with = {winner} }} }} "
+                f"every_country = {{ limit = {{ has_war_with = PREV OR = {{ tag = {loser} is_in_faction_with = {loser} }} }} "
+                f"white_peace = {{ tag = PREV }} }} }}")
 
     def win(did: str, winner: str, loser: str) -> str:
         return (f"{winner} = {{ add_timed_idea = {{ idea = {WON} days = {s['outcome_days']} }} }} "
@@ -147,10 +148,22 @@ def build(c) -> None:
     c.emit(f"common/scripted_effects/{p}_disputes_effects.txt", "\n".join(eff))
     c.check_script("\n".join(eff), "tools/disputes.py effects")
 
+    # A one-state nation goes from little surrender progress to capitulation in one step when its capital falls,
+    # so the weekly concession offer never comes (Maine, South Carolina and Georgia were annexed that way). A
+    # capitulation in a dispute war therefore ends it as a lost dispute before a peace conference can annex.
+    capitulate = []
+    for did, d in disputes.items():
+        a, b = d["parties"]
+
+        def lose(us: str, them: str, did=did) -> str:
+            return f"if = {{ limit = {{ has_war_with = {them} }} {end_war(them, us)} {win(did, them, us)} }}"
+        capitulate.append(f"\t\t\tif = {{ limit = {{ has_global_flag = {flag(did, 'war')} OR = {{ tag = {a} tag = {b} }} }} {vs(did, lose)} }}")
+
     parties = sorted({t for d in disputes.values() for t in d["parties"]})
     c.emit(f"common/on_actions/{p}_disputes.txt",
            "on_actions = {\n"
            + (f"\ton_startup = {{\n\t\teffect = {{\n" + "\n".join(startup) + "\n\t\t}\n\t}\n" if startup else "")
+           + "\ton_capitulation_immediate = {\n\t\teffect = {\n" + "\n".join(capitulate) + "\n\t\t}\n\t}\n"
            + 
            f"\ton_weekly = {{\n\t\teffect = {{\n\t\t\tif = {{ limit = {{ OR = {{ {' '.join(f'tag = {t}' for t in parties)} }} }} "
            f"{p}_disputes_weekly = yes }}\n\t\t}}\n\t}}\n"
