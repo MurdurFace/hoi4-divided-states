@@ -2,7 +2,7 @@
 
 Paste the newest entry into the Workshop change notes box when uploading.
 
-## 0.4.0 — movements and the federal remnant (draft, untested)
+## 0.4.0 — movements and the federal remnant
 
 - Wyoming's governor, Leslie Miller, now has his portrait (45 of 49 leaders).
 - Starting spirits reviewed for every state: about eighty corrections to facts, dates and wording against the research
