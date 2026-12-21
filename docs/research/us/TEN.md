@@ -325,6 +325,10 @@ Everything in this section is invented for the mod and builds on the facts cited
 68. https://time.com/archive/6755716/tennessee-city-county-crowd (Time, 17 August 1936, on the primary)
 69. https://www.knoxfocus.com/?p=1044 (regional history column on McKellar, chapter 12)
 70. https://www.airandspaceforces.com/article/0202andrews/ (Andrews and GHQ Air Force)
+71. Richard L. Forstall, *Population of Counties by Decennial Census: 1900 to 1990*, US Bureau of the Census, 1995, Tennessee table: https://www.census.gov/population/cencounts/tn190090.txt (the original link is dead; read from the Internet Archive copy, http://web.archive.org/web/2010/http://www.census.gov/population/cencounts/tn190090.txt). 1930 column used for every county figure in section 12.
+72. https://tngenweb.org/maps/tngrand3.htm (TNGenWeb transcription of the county lists of the three grand divisions in the 1858 Code, the 1932 Code, sections 148 to 150, the 1955 Code and the 1991 Code)
+73. Federal Writers' Project, *Tennessee: A Guide to the State* (first published December 1939; third printing 1949), full text at https://archive.org/details/in.ernet.dli.2015.75272 (the three Grand Divisions as "three separate States within common boundaries", and the six physiographic regions, pp. 7 to 8)
+74. https://en.wikipedia.org/wiki/Grand_Divisions_of_Tennessee and https://en.wikipedia.org/wiki/East_Tennessee (statutory basis, later changes, and the counties often counted in East Tennessee though legally Middle)
 
 ## Earlier verification pass (19 December 2026)
 Items 2, 4 and 5 below are superseded by the final Verification section. Independent check of 19 December 2026. Each claim was checked by opening the cited page or a second source. Web search was unavailable for most of this pass (shared allowance exhausted) and page fetching stopped before the last few lookups, so some items could not be taken further.
@@ -410,3 +414,35 @@ Second independent check, 20 December 2026. Each claim was checked by opening th
 - The McKellar and Crump split of 1936 is now confirmed, so the Organization path offering "Crump or McKellar" as head of state could treat them as rivals at the August Primary event.
 - Crump's Democratic National Committee seat (1936) has no meaning without national parties.
 - Hull is 64 and Lytle Brown 63 at game start; both are short-lived choices.
+
+## 12. Regions
+Regions pass, 21 December 2026, for docs/design/regions.md. County figures are the 1930 census as tabulated by the Census Bureau [71]; Tennessee had 95 counties in 1930 (James County had been dissolved into Hamilton in 1919 and has no 1930 figure) [71].
+
+### Sections recognised in the 1930s
+- **The three Grand Divisions** are the state's sections, and they are fixed in law: the Acts of 1835 to 1836 first named them, and the Code in force in 1936 (the 1932 Code, sections 148 to 150) lists the counties of each: 32 in East, 41 in Middle and 22 in West Tennessee [72][74]. The 1939 state guide calls them "three separate States within common boundaries", coinciding with three distinct cultural and political units [73]; the three stars of the flag stand for them [47], and they divide the Republican East from the Democratic Middle and West [6][49].
+- **County lists differed from today's** in three places. Under the 1932 Code Marion and Sequatchie were in Middle Tennessee (in the 1858 Code both had been East) and Cumberland had moved to East; Marion went back to East in the 1955 Code; Perry was in West Tennessee until it was moved to Middle, which Wikipedia dates to 1965 [72][74]. This section uses the 1932 lists.
+- **Physiographic regions**: the guide gives six: the Unaka and Smoky Mountains, the Great Valley of East Tennessee, the Cumberland Plateau with the Sequatchie Valley (these three in East Tennessee), the Highland Rim and the Central Basin (Middle Tennessee), and the West Tennessee plateau and Mississippi bottoms [73]. The plateau and the Sequatchie Valley do not follow the legal line: physically East Tennessee, partly Middle by statute.
+- **Chattanooga** is treated in every source found as a city of East Tennessee [73][74]. No source records "the Chattanooga country" or a separate south-eastern section in the 1930s **(none found)**.
+
+### Regions
+| Region | Counties | 1930 population | Share of state | Main city (1930) | Industry and resources | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| West Tennessee | Benton, Carroll, Chester, Crockett, Decatur, Dyer, Fayette, Gibson, Hardeman, Hardin, Haywood, Henderson, Henry, Lake, Lauderdale, Madison, McNairy, Obion, Perry, Shelby, Tipton, Weakley (22) | 795,144 | 30.4% | Memphis (253,143) [4] | The world's largest spot cotton and hardwood markets [57]; the Crump machine [10][11]; the Ford plant at Memphis **(1936 status unverified)** [31] | **Confirmed**: the statutory West Tennessee of 1932 |
+| Middle Tennessee | Bedford, Cannon, Cheatham, Clay, Coffee, Davidson, DeKalb, Dickson, Fentress, Franklin, Giles, Grundy, Hickman, Houston, Humphreys, Jackson, Lawrence, Lewis, Lincoln, Macon, Marshall, Maury, Montgomery, Moore, Overton, Pickett, Putnam, Robertson, Rutherford, Sequatchie, Smith, Stewart, Sumner, Trousdale, Van Buren, Warren, Wayne, White, Williamson, Wilson (40) | 865,326 | 33.1% | Nashville (capital, 153,866) [4] | DuPont at Old Hickory [31]; Maury County phosphate [5][60]; the NC&StL Railway [36]; Nashville Bridge [31]; the Wilder and Davidson coal mines in Fentress and Overton [27]; Highlander in Grundy County [24] | **Confirmed**: statutory Middle Tennessee less Marion |
+| East Tennessee | Anderson, Bledsoe, Blount, Bradley, Campbell, Carter, Claiborne, Cocke, Cumberland, Grainger, Greene, Hamblen, Hancock, Hawkins, Jefferson, Johnson, Knox, Loudon, McMinn, Meigs, Monroe, Morgan, Polk, Rhea, Roane, Scott, Sevier, Sullivan, Unicoi, Union, Washington (31) | 779,040 | 29.8% | Knoxville (105,802) [4] | Alcoa in Blount County [29]; Tennessee Eastman at Kingsport [30]; Bemberg rayon at Elizabethton [5]; Ducktown copper in Polk County [60]; the Harriman hosiery mill [28] | **Confirmed**: statutory East Tennessee less Hamilton |
+| Chattanooga and the Line | Hamilton, Marion (2) | 177,046 | 6.8% | Chattanooga (119,798) [4] | Foundries and boiler works **(unverified)**; Hales Bar Dam in Marion County and the Tennessee Electric Power Company [32]; the 109th Cavalry's headquarters from October 1936 [39] | **Kept as the 35th parallel Stake; not a recognised section** (see below) |
+
+Total 2,616,556, which matches the state's 1930 census total in section 1 [5] and the county table [71].
+
+**Chattanooga and the Line** remains **design**. The sources treat Chattanooga as East Tennessee [73][74], and in 1936 Marion County was legally in Middle Tennessee [72], so the region cuts across both a grand division line and the usual idea of East Tennessee. Nothing in the sources argues against a city-and-hinterland region, but nothing records one either; it is justified only by the dispute, which concerns the Tennessee River bend near Chattanooga that the 1818 survey left to Tennessee (Georgia dossier, reference 5). It is kept intact as the stake. Hamilton alone held 159,497 people; adding Marion takes in Hales Bar and the river below the city.
+
+The three grand-division regions are the best-supported regional split of any state in this pass: they are statutory, named in the 1939 guide and on the flag, and they match the political map [6][47][72][73].
+
+### Border counties
+- **Marion** (17,549): legally Middle Tennessee in 1936 [72], physically the Sequatchie Valley and the river below Chattanooga [73]. Placed in the Chattanooga stake for the river.
+- **Sequatchie** (4,047): legally Middle Tennessee in 1936 and today, often counted as East [72][74]. Kept in Middle; it could join the Chattanooga region if that needs a second province.
+- **Bradley** (22,870) and **Polk** (15,686): on the Georgia line east of Chattanooga, so also on the 35th parallel. Kept in East Tennessee because Georgia's grievance is the river bend, not the whole line (Georgia dossier, reference 5); Bradley could be added to the stake (making 199,916).
+- **Perry** (7,147): east of the Tennessee River but legally West Tennessee in 1936 [72]. Placed in West Tennessee by the statute, against the proposal's "between the Tennessee and the Mississippi"; Hardin and Benton also cross or touch the river.
+- **Fentress and Overton** (11,036 and 18,079): plateau coal counties legally in Middle Tennessee [72]. The proposal put "the Cumberland Plateau coal" in East Tennessee; by the legal line the Wilder and Davidson mines [27] are in Middle Tennessee. Fentress is often regarded as East Tennessee today [74].
+- **Cumberland and Bledsoe** (11,440 and 7,128): plateau counties legally East since 1932 [72].
+- The base state has 15 provinces; province counts per region were not checked.

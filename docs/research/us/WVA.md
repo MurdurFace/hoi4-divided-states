@@ -677,6 +677,14 @@ debt is still being paid [6].
 74. e-WV, "Scotts Run": https://wvencyclopedia.org/entries/185
 75. West Virginia Archives and History, "Homer Adams Holt" (governors pages): https://archive.wvculture.org/History/government/governors/homeholt.html
 76. Mountain Messenger (Lewisburg) article on Deatherage, seen only as a search-result summary: https://mountainmessenger.com/?p=76233
+77. Richard L. Forstall, US Census Bureau, "Population of Counties by Decennial Census: 1900 to 1990" (1995), 1930 column; copy held by NBER: https://data.nber.org/census/population/cencounts/1900-90.txt
+78. Wikipedia, "Eastern panhandle of West Virginia": https://en.wikipedia.org/wiki/Eastern_panhandle_of_West_Virginia
+79. Wikipedia, "Northern panhandle of West Virginia": https://en.wikipedia.org/wiki/Northern_panhandle_of_West_Virginia
+80. Wikipedia, "Potomac Highlands": https://en.wikipedia.org/wiki/Potomac_Highlands
+81. Wikipedia, "North Central West Virginia": https://en.wikipedia.org/wiki/North_Central_West_Virginia
+82. Wikipedia, "Southern West Virginia": https://en.wikipedia.org/wiki/Southern_West_Virginia
+83. Wikipedia, "Virginia v. West Virginia (1871)": https://en.wikipedia.org/wiki/Virginia_v._West_Virginia_(1871)
+84. Wikipedia town pages, historical population tables (1930 figures): Martinsburg https://en.wikipedia.org/wiki/Martinsburg,_West_Virginia ; Beckley https://en.wikipedia.org/wiki/Beckley,_West_Virginia
 
 ### Gaps to fill in a follow-up pass
 - Adjutant General in January 1936 (searched twice, not found; Pierce held it 1929 to 1933 and 1941 to
@@ -714,3 +722,50 @@ Independent fact-check, December 2026. Each claim was re-checked against the sou
 20. T. G. Nutter's 1929 library case with Kimbrough and the 1948 Montgomery pool case [44]: confirmed. Sterilisation act of 5 March 1929 and 98 operations to 1956 [70]: confirmed.
 
 Design and lore check: governor in January 1936 is Kump, as really in office; the 1935 deputy sheriff act is handled as a design choice; no New Deal agency or law is used in section 10; entrenchment paths (Operators' State, segregation option) carry stated costs and are to be written from the side of those affected. Judgement calls left for review: the "Free State of Kanawha" naming option; the Deatherage event, which stays conditional on his residence being verified; real-history mentions of the Writers' Project and federal labour law in sections 4 to 6 are kept as real history, not as design. All 11 template sections are present.
+
+## 12. Regions
+
+Regions pass, 21 December 2026, for [docs/design/regions.md](../../design/regions.md). County figures are the 1930
+census as compiled in the Census Bureau's county series [77]. All 55 counties are assigned below; their sum is
+1,729,205, exactly the state total [6][77].
+
+**Recognised sections.** The **Northern Panhandle** is
+Hancock, Brooke, Ohio and Marshall, with Wetzel included by most West Virginians and Tyler by some [79]. The
+**Eastern Panhandle** is either Berkeley, Jefferson and Morgan alone or those three with Hampshire, Hardy, Mineral,
+Grant and Pendleton [78]; the upper Potomac five are also called the **Potomac Highlands** [80]. In 1871 the Supreme
+Court held that Berkeley and Jefferson, the two counties whose transfer Virginia contested, belonged to West
+Virginia [83]; the later debt suits concerned the whole state [6]. **Southern West Virginia** is the coal country
+from Kanawha and Cabell south to McDowell and east to Greenbrier and Monroe [82]. **North Central West Virginia** is Monongalia, Marion, Harrison, Taylor and Doddridge,
+sometimes with Barbour, Lewis, Upshur, Preston, Randolph and Wetzel [81]. These sources describe present usage;
+whether "North Central" and "Southern West Virginia" were current names in the 1930s was not checked
+**(unverified)**. "The Monongahela Country" is not a name found in any source and stays **design**.
+
+| Region | Counties | 1930 population | Share of state | Main city (1930 population) | Industry and resources | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| The Northern Panhandle | Hancock, Brooke, Ohio, Marshall, Wetzel | 187,416 | 10.8% | Wheeling (61,659) [9] | Weirton Steel and Wheeling Steel, tinplate, Ohio River traffic [9][30][31] | **Confirmed**, with Wetzel added as most definitions do [79]. |
+| The Eastern Panhandle | Berkeley, Jefferson, Morgan, Hampshire, Mineral, Hardy, Grant, Pendleton | 112,053 | 6.5% | Martinsburg (14,857) [84] | The B&O main line [6]; orchards and farming **(unverified)** | **Confirmed.** The broad definition [78][80]. Berkeley and Jefferson, the counties of the 1871 case [83], are both inside, so the stake holds. |
+| The Monongahela Country | Monongalia, Marion, Harrison, Taylor, Preston, Barbour, Tucker, Randolph, Upshur, Lewis, Doddridge, Gilmer, Tyler, Pleasants, Ritchie, Wood, Wirt, Calhoun | 470,049 | 27.2% | Parkersburg (29,623) [11]; Clarksburg (28,866) [10] | Northern coal (Fairmont field, Scotts Run) [12][74]; Hazel-Atlas glass at Clarksburg [10]; the B&O main line through Grafton and Clarksburg to Parkersburg [6][10] | **Confirmed** as a grouping: North Central West Virginia [81] with the Mid-Ohio Valley counties round Parkersburg. Name **design**. |
+| Kanawha and the Southern Coalfields | Kanawha, Cabell, Wayne, Lincoln, Putnam, Mason, Jackson, Roane, Clay, Braxton, Webster, Nicholas, Boone, Logan, Mingo, McDowell, Wyoming, Mercer, Raleigh, Fayette, Summers, Monroe, Greenbrier, Pocahontas | 959,687 | 55.5% | Huntington (75,572) [7]; Charleston (60,408), the capital [8] | The Kanawha chemical works (Union Carbide, Du Pont at Belle), the idle Naval Ordnance Plant, Huntington's C&O shops and nickel works, the southern coalfields and the mine-war counties [7][22][23][32][33][64][65] | **Confirmed.** Matches Southern West Virginia [82] with the central counties of the Elk and Gauley added. |
+
+**Notes on the figures.** The Monongahela Country's largest city is Parkersburg, not Clarksburg as regions.md
+gives it, by 757 people; Clarksburg is the more central choice and either will do. The southern region holds 55.5
+percent of the state, Charleston and Huntington together; four regions cannot split it further without breaking
+the cap. Beckley, which the dossier lacked, had 9,357 people in 1930 [84].
+
+**Border counties.**
+- **Wetzel and Tyler.** Wetzel is usually counted in the Northern Panhandle [79] and goes there; Tyler, included
+  only sometimes, goes with Parkersburg's Ohio River counties.
+- **Wood, Pleasants, Ritchie, Wirt, Calhoun.** The Mid-Ohio Valley and the Little Kanawha, tied to Parkersburg.
+  Not North Central by name [81], but joined to Clarksburg by the B&O's Parkersburg line [6]. A Kanawha placement
+  would make the southern region larger still.
+- **Jackson and Roane.** Between Parkersburg and Charleston; placed with Charleston.
+- **Gilmer.** Little Kanawha headwaters next to Lewis; placed north. **Braxton, Webster, Clay, Nicholas** sit on
+  the Elk and Gauley, which drain to the Kanawha; placed south.
+- **Randolph and Tucker.** Sometimes counted in the Potomac Highlands [80], but on the Monongahela side of the
+  divide; placed in the Monongahela Country. Randolph holds Elkins, Governor Kump's home town [2].
+- **Pocahontas.** Also sometimes Potomac Highlands [80], but Greenbrier Valley country; placed south with Greenbrier
+  and Monroe.
+- **Mineral, Hampshire, Hardy, Grant, Pendleton.** In the broad Eastern Panhandle only [78]. Kept there: without
+  them the stake region is three small counties of 52,216 people, likely a single province.
+- **Greenbrier, Monroe and Summers.** Farming rather than coal, but counted in Southern West Virginia [82]; placed
+  south.

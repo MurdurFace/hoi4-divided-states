@@ -273,6 +273,14 @@ Everything in this section is invented for the mod and follows docs/lore.md: no 
 56. https://en.wikipedia.org/wiki/1936_United_States_Senate_election_in_Mississippi
 57. https://en.wikipedia.org/wiki/List_of_United_States_senators_from_Mississippi
 58. https://www.history.navy.mil/research/histories/ship-histories/danfs/j/john-s-mccain-dl-3.html (Navy history office entry; seen only as a search summary giving 1936 for McCain's aviator designation, page itself would not load)
+59. US Census Bureau, "Mississippi: Population of Counties by Decennial Census, 1900 to 1990", compiled by Richard L. Forstall (1995), 1930 column; archived copy: https://web.archive.org/web/2010/http://www.census.gov/population/cencounts/ms190090.txt
+60. Mississippi Encyclopedia, "Delta", by Charles Reagan Wilson (2017): https://mississippiencyclopedia.org/entries/delta/
+61. Mississippi Encyclopedia, "Piney Woods", by Charles Reagan Wilson (2017): https://mississippiencyclopedia.org/entries/piney-woods/
+62. Wikipedia, "Natchez District": https://en.wikipedia.org/wiki/Natchez_District
+63. Wikipedia, "Pine Belt (Mississippi)": https://en.wikipedia.org/wiki/Pine_Belt_(Mississippi)
+64. Wikipedia, "Mississippi Gulf Coast": https://en.wikipedia.org/wiki/Mississippi_Gulf_Coast
+65. Wikipedia, "Mississippi Delta" (county list, all or part): https://en.wikipedia.org/wiki/Mississippi_Delta
+66. Wikipedia city articles, historical population tables (1930 figures): https://en.wikipedia.org/wiki/Greenville,_Mississippi ; https://en.wikipedia.org/wiki/Vicksburg,_Mississippi ; https://en.wikipedia.org/wiki/Hattiesburg,_Mississippi ; https://en.wikipedia.org/wiki/Jackson,_Mississippi ; https://en.wikipedia.org/wiki/Meridian,_Mississippi ; https://en.wikipedia.org/wiki/Laurel,_Mississippi ; https://en.wikipedia.org/wiki/Natchez,_Mississippi ; https://en.wikipedia.org/wiki/Biloxi,_Mississippi ; https://en.wikipedia.org/wiki/Gulfport,_Mississippi ; https://en.wikipedia.org/wiki/Greenwood,_Mississippi ; https://en.wikipedia.org/wiki/Clarksdale,_Mississippi ; https://en.wikipedia.org/wiki/McComb,_Mississippi ; https://en.wikipedia.org/wiki/Columbus,_Mississippi ; https://en.wikipedia.org/wiki/Tupelo,_Mississippi
 
 ## Verification
 Independent fact-check pass, 20 December 2026. Sources were reopened directly; the web-search budget ran out after two searches, so most checks are against the cited pages plus the new sources 56 to 58.
@@ -301,3 +309,37 @@ Independent fact-check pass, 20 December 2026. Sources were reopened directly; t
 23. Not checked in this pass (left as they were): census and city figures, Choctaw numbers, Parchman figures, annual lynching counts for 1930 to 1935, the 1890 constitution details, the Blue Book items in section 4, and everything already marked unverified.
 
 Lore check of section 10: no New Deal agency or law is used as a design element; Conner is leader on 1 January with White's real handover as an event, which matches the governors rule and is raised as lore question 1; entrenchment carries costs and no mechanic rewards repression. Judgement calls are listed as lore questions 3 to 6. All 11 template sections are present.
+
+## 12. Regions
+Regions pass, 21 December 2026, for the regional map in docs/design/regions.md. County populations are the 1930
+census figures as compiled by the Census Bureau [59]; city figures are from each city's historical population table [66].
+
+### Recognised sections in the 1930s
+- **The Delta** (the Yazoo-Mississippi Delta): the alluvial plain between the Mississippi and the loess bluffs, planter country. The state encyclopedia names ten core counties (Bolivar, Coahoma, Humphreys, Issaquena, Leflore, Quitman, Sharkey, Sunflower, Tunica, Washington) and nine more with alluvial land that "have been part of the Delta's human history" (Carroll, DeSoto, Grenada, Holmes, Panola, Tallahatchie, Tate, Warren, Yazoo) [60][65]. The writer David Cohn put its limits at the Peabody Hotel in Memphis and Catfish Row in Vicksburg [60]; the date of his remark was not checked **(unverified)**.
+- **The Hills**: the white small-farm counties of the north and centre, set against the Delta in the Democratic primaries; Bilbo's following was in the hills and the piney woods, Harrison's in the Delta and the towns (section 5) [8][9][61].
+- **The Piney Woods**: the longleaf pine belt of the south-east, lumber and turpentine country around Hattiesburg and Laurel, already cut over and in decline by the late 1920s [61]. The modern "Pine Belt" is a nine-county core (Covington, Forrest, Greene, Jefferson Davis, Jones, Lamar, Marion, Perry, Wayne) [63].
+- **The Coast**: Hancock, Harrison and Jackson on the Sound, with Pearl River, Stone and George sometimes added as the counties south of the 31st parallel [64].
+- **The Natchez District** (the old river counties of the south-west): the planter counties around Natchez, which in 1830 held 65 percent of the state's slaves and 78 percent of its assessed property [62]. Which seven counties the 1830 figure covers was not checked **(unverified)**. "River Counties" as a region name is a design label; I could not find it as a 1930s term **(unverified)**.
+
+### Regions
+| Region | Counties | 1930 population | Share of state | Main city (1930) | Industry and resources | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| The Delta | Bolivar, Coahoma, Humphreys, Issaquena, Leflore, Quitman, Sharkey, Sunflower, Tallahatchie, Tunica, Washington (11) | 418,003 | 20.8% | Greenville (14,807); Greenwood 11,123, Clarksdale 10,043 | Plantation cotton; Delta & Pine Land at Scott [50]; Parchman [32]; the 1927 levee camps [44] | **Confirmed.** The ten core counties plus Tallahatchie, whose west is Delta bottomland [60][65] |
+| River Counties (**Stake**) | Adams, Amite, Claiborne, Franklin, Jefferson, Warren, Wilkinson (7) | 131,729 | 6.6% | Vicksburg (22,943); Natchez 13,422 | River ports at Vicksburg and Natchez; the 155th Infantry at Vicksburg [20]; Armstrong Tire at Natchez later [3] | **Confirmed** as the Natchez District core [62], kept whole for the Share Our Wealth stake. The stake itself remains **design** |
+| Hills and Capital | Alcorn, Attala, Benton, Calhoun, Carroll, Chickasaw, Choctaw, Clay, Copiah, DeSoto, Grenada, Hinds, Holmes, Itawamba, Kemper, Lafayette, Lauderdale, Leake, Lee, Lowndes, Madison, Marshall, Monroe, Montgomery, Neshoba, Newton, Noxubee, Oktibbeha, Panola, Pontotoc, Prentiss, Rankin, Scott, Tate, Tippah, Tishomingo, Union, Webster, Winston, Yalobusha, Yazoo (41) | 1,025,588 | 51.0% | Jackson (48,282); Meridian 31,954, Columbus 10,743 | The capital; Meridian, a major railway junction [61]; Key Field [26]; hill cotton; the Choctaw counties [42]; hosiery at Durant [3] | **Confirmed**, but large: half the state's people. See the note below |
+| Piney Woods and Coast | Clarke, Covington, Forrest, George, Greene, Hancock, Harrison, Jackson, Jasper, Jefferson Davis, Jones, Lamar, Lawrence, Lincoln, Marion, Pearl River, Perry, Pike, Simpson, Smith, Stone, Walthall, Wayne (23) | 434,501 | 21.6% | Hattiesburg (18,601); Laurel 18,017, Biloxi 14,850, Gulfport 12,547, McComb 10,057 | Lumber and naval stores [61]; the port of Gulfport [29]; Pascagoula (Ingalls from 1938) [28]; Camp Shelby [22]; Reliance at Columbia [3] | **Confirmed**, widened west to the Pike and Lincoln pine country and north to the Clarke, Jasper, Smith and Simpson belt |
+
+The four regions sum to 2,009,821, the state's 1930 total [5][59]. The county figures agree with that total exactly.
+
+The city figures above also confirm the 1930 city list in section 1, which was marked unverified [7]: Jackson, Meridian, Vicksburg, Hattiesburg, Laurel, Biloxi, Greenville, Natchez, Gulfport and Greenwood all match [66].
+
+**Note on Hills and Capital.** With a cap of four regions, everything that is not Delta, river or pine land falls into one region, which holds 51 percent of the people. If it proves too large on the map, the natural line inside it is between the north-east hills and Black Prairie (Alcorn to Noxubee, around Tupelo and Columbus) and the central counties around Jackson and Meridian. That would need a fifth region, which section 7 of regions.md does not allow for Mississippi.
+
+### Border counties
+- **Warren**: the Mississippi Encyclopedia counts it among the Delta fringe and Cohn ends the Delta at Vicksburg [60]. Kept in River Counties because Vicksburg is the stake region's main city and the proposal names it there.
+- **Issaquena and Sharkey**: core Delta counties [60] that touch Warren. Kept in the Delta; either could join River Counties if the province lines run that way.
+- **Holmes, Yazoo, Carroll, Grenada, Panola, DeSoto, Tate**: each has a Delta strip on its west side [60][65], but their county seats and most of their land lie on or beyond the bluffs. Placed in Hills and Capital.
+- **Tallahatchie**: split by the bluffs; placed in the Delta because most of it is bottomland [65] **(unverified for the population split)**.
+- **Copiah, Lincoln, Pike**: between the Natchez District and the pine belt. Copiah went to Hills and Capital (it borders Hinds), Lincoln and Pike to the Piney Woods (McComb and Brookhaven are pine and railway towns). Any of them could be added to River Counties if that region needs a third province.
+- **Clarke, Jasper, Smith, Simpson**: longleaf country north of the nine-county Pine Belt core [63]; they could equally sit with Meridian and Jackson in Hills and Capital.
+- **Pearl River, Stone, George**: inland, but counted with the Coast by the 31st-parallel definition [64]; all in the same region here, so the choice does not matter.

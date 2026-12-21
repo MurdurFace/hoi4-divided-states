@@ -306,6 +306,12 @@ Everything in this section is invented for the mod and follows docs/lore.md [60]
 61. Harold Groves, Wikipedia: https://en.wikipedia.org/wiki/Harold_Groves
 62. "Fleet Admiral William Daniel Leahy", Naval History and Heritage Command: https://www.history.navy.mil/research/histories/biographies-list/bios-l/leahy-william-d/fleet-admiral-leahy.html ; and photograph NH 49862 (Vice Admiral Leahy as Commander, Battleships, Battle Force, September 1935): https://www.history.navy.mil/our-collections/photography/numerical-list-of-images/nhhc-series/nh-series/NH-49000/NH-49862.html
 63. Wisconsin session law, 1931 special session, Chapter 20 (unemployment reserves and compensation, approved 27 January 1932): https://docs.legis.wisconsin.gov/1931/related/acts/31ssact020.pdf ; and "Wisconsin Unemployment Insurance", Encyclopedia.com: https://encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/wisconsin-unemployment-insurance
+64. United States Census Bureau, Richard L. Forstall (ed.), "Wisconsin: Population of Counties by Decennial Census, 1900 to 1990" (1995), the 1930 column read for every county (archived copy, read directly): https://web.archive.org/web/2019/https://www.census.gov/population/cencounts/wi190090.txt
+65. P. G. Beck and M. C. Forster, *Six Rural Problem Areas: Relief, Resources, Rehabilitation*, Federal Emergency Relief Administration Research Monograph I (1935), list of counties in the Lake States Cut-Over area, p. 147 (read directly; the scan's text is rough): https://fraser.stlouisfed.org/files/docs/publications/wpa/researchMonographs/1935_wpa_researchMonograph_1.pdf
+66. Driftless Area, Wikipedia: https://en.wikipedia.org/wiki/Driftless_Area
+67. Fox Cities and Fox River (Green Bay tributary), Wikipedia: https://en.wikipedia.org/wiki/Fox_Cities and https://en.wikipedia.org/wiki/Fox_River_(Green_Bay_tributary)
+68. Door Peninsula, Wikipedia: https://en.wikipedia.org/wiki/Door_Peninsula
+69. Wikipedia city articles, historical population tables, for the 1930 figures of Superior, Green Bay, Oshkosh, Appleton, Sheboygan, Manitowoc, Wausau, La Crosse, Eau Claire, Racine and Kenosha (read directly), for example https://en.wikipedia.org/wiki/Superior,_Wisconsin
 
 ## Verification
 Independent check, 20 December 2026, by fresh web searches and by opening each cited page directly. This replaces an earlier, interrupted check.
@@ -340,3 +346,39 @@ Lore check (section 10): no New Deal agency or law appears in the design; real N
 - Leahy and MacArthur are also claimable by other dossiers (Iowa and California; Arkansas and the Philippines).
 
 Template check: all 11 sections are present.
+
+## 12. Regions
+Regions pass for docs/design/regions.md, December 2026. County figures are the 1930 census column of the Census Bureau's county tables [64]; all 71 counties of 1930 are assigned once and the regions sum to the state total of 2,939,006 [5][64]. Menominee County did not yet exist: the Menominee reservation then lay inside Shawano and Oconto counties **(unverified split between the two)**.
+
+**Recognised sections in the 1930s.**
+- *The cut-over* (the north woods): the logged-out north, the state's poorest region [54]. The federal relief administration fixed its extent in 1935 as 18 counties, about the northern third of the state: Ashland, Bayfield, Burnett, Douglas, Florence, Forest, Iron, Langlade, Lincoln, Marinette, Oconto, Oneida, Price, Rusk, Sawyer, Taylor, Vilas and Washburn [65]. This is the best period definition found for any section in this pass.
+- *The Milwaukee lakeshore*, the engineering belt of Milwaukee, West Allis, Racine and Kenosha [58][40].
+- *The Fox River Valley*, the paper towns from Lake Winnebago to Green Bay (Appleton, Neenah, Menasha, Kaukauna in Outagamie, Winnebago and Calumet counties) [55][67], with the *Door Peninsula* beyond Green Bay [68].
+- *The lead region* of the south-west (Grant, Iowa, Lafayette), in the unglaciated *Driftless Area* that covers all or part of 19 south-western and western counties [66][53].
+- *Dairy Wisconsin*, the farm south and west where the 1933 milk strikes were fought [9][54].
+
+| Region | Counties | 1930 population | Share of state | Main city (1930) | Industry and resources | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| Milwaukee and the Lakeshore | Milwaukee, Waukesha, Racine, Kenosha, Sheboygan, Ozaukee, Washington, Walworth (8) | 1,077,353 | 36.7% | Milwaukee (578,249) [5] | Allis-Chalmers, Nash, Harley-Davidson, Heil; Kohler at Sheboygan; Racine (67,542), Kenosha (50,262), Sheboygan (39,251) [39][41][42][25][27][69] | **Confirmed**, with three counties added |
+| Green Bay and the Door | Brown, Door, Kewaunee, Manitowoc, Outagamie, Winnebago, Calumet, Fond du Lac, Waupaca (9) | 412,798 | 14.0% | Green Bay (37,415 [5]; 37,407 [69]) | The Green Bay islands, all in Door County [47]; Fox Valley paper [55]; the Manitowoc yard (Manitowoc 22,963) [44][69]; Oshkosh (40,108) and Appleton (25,267) [69] | **Confirmed** |
+| The North | Douglas, Bayfield, Ashland, Iron, Vilas, Oneida, Forest, Florence, Marinette, Oconto, Langlade, Lincoln, Price, Sawyer, Washburn, Burnett, Rusk, Taylor, Shawano (19) | 347,967 | 11.8% | Superior (36,133) [69] | Gogebic Range ore in Iron County (969,522 tons in 1936) [45]; the ore harbour at Superior [55]; timber and failed cut-over farms [54][65]; the Menominee reservation [52] | **Confirmed** |
+| South and West | Dane, Rock, Green, Lafayette, Grant, Iowa, Jefferson, Dodge, Columbia, Sauk, Richland, Crawford, Vernon, La Crosse, Monroe, Juneau, Adams, Marquette, Green Lake, Waushara, Portage, Wood, Marathon, Clark, Jackson, Trempealeau, Buffalo, Pepin, Pierce, St. Croix, Polk, Barron, Dunn, Eau Claire, Chippewa (35) | 1,100,888 | 37.5% | Madison (57,899, capital) [5] | Dairy and the milk strikes [9]; south-western lead and zinc [53]; Camp McCoy (Monroe County) [38]; La Crosse (39,614), Eau Claire (26,287), Wausau (23,758) [69] | **Confirmed**; it joins the dairy south, the Driftless west and central Wisconsin |
+
+Sum of the four: 2,939,006, matching the state total [64].
+
+**County figures, 1930** [64]. Milwaukee and the Lakeshore: Milwaukee 725,263; Racine 90,217; Sheboygan 71,235; Kenosha 63,277; Waukesha 52,358; Walworth 31,058; Washington 26,551; Ozaukee 17,394. Green Bay and the Door: Winnebago 76,622; Brown 70,249; Outagamie 62,790; Fond du Lac 59,883; Manitowoc 58,674; Waupaca 33,513; Door 18,182; Calumet 16,848; Kewaunee 16,037. The North: Douglas 46,583; Marinette 33,530; Shawano 33,516; Oconto 26,386; Langlade 21,544; Lincoln 21,072; Ashland 21,054; Taylor 17,685; Price 17,284; Rusk 16,081; Oneida 15,899; Bayfield 15,006; Forest 11,118; Washburn 11,103; Burnett 10,233; Iron 9,933; Sawyer 8,878; Vilas 7,294; Florence 3,768. South and West: Dane 112,737; Rock 74,206; Marathon 70,629; La Crosse 54,455; Dodge 52,092; Eau Claire 41,087; Grant 38,469; Wood 37,865; Chippewa 37,342; Jefferson 36,785; Barron 34,301; Clark 34,165; Portage 33,827; Sauk 32,030; Columbia 30,503; Monroe 28,739; Vernon 28,537; Dunn 27,037; Polk 26,567; St. Croix 25,455; Trempealeau 23,910; Green 21,870; Pierce 21,043; Iowa 20,039; Richland 19,525; Lafayette 18,649; Juneau 17,264; Crawford 16,781; Jackson 16,468; Buffalo 15,330; Waushara 14,427; Green Lake 13,913; Marquette 9,388; Adams 8,003; Pepin 7,450.
+
+**Verdicts.**
+- *Milwaukee and the Lakeshore*: the proposal's five counties stay. Ozaukee and Washington (Milwaukee's northern neighbours) and Walworth (the south-eastern corner) are added; no other region has a claim on them.
+- *Green Bay and the Door*: the bay, the peninsula and the Fox Valley, as proposed [67][68]. The islands decided in *Wisconsin v. Michigan* (Plum, Detroit, Washington, Hog and Rock) are all off the tip of Door County [47], so this region can carry the Green Bay dispute's Wisconsin-side stake, as section 6 of regions.md suggests. Oshkosh is larger than Green Bay [69]; Green Bay keeps the name because the dispute is about its bay.
+- *The North* is the 1935 cut-over [65] plus Shawano, added only because the proposal puts the Menominee lands here and the 1930 census found the state's largest Indian population in Shawano County [52]. Shawano is not in the cut-over list and its southern townships are farm country; if the Menominee lands are not needed in this region, Shawano belongs with Green Bay. Marinette and Oconto, on the bay shore, are cut-over counties [65] and go north rather than to Green Bay.
+- *South and West* matches dairy Wisconsin and the Driftless Area [66], as proposed. It is the largest region and the least uniform: the south-western lead district, the western Mississippi counties around La Crosse and Eau Claire, and central Wisconsin (Marathon, Wood, Portage) are separate sections in all but name. The cap of four keeps them together.
+
+**Border counties.**
+- *Shawano*: see above.
+- *Marinette and Oconto*: cut-over by the 1935 list [65] but on the bay shore facing Green Bay and Michigan's Menominee; placed north.
+- *Langlade, Lincoln, Taylor*: cut-over counties [65] on the southern edge of the north; placed north. *Marathon* (Wausau), next to them, is not in the list and goes south and west.
+- *Sheboygan*: lakeshore industry (Kohler) [27]; placed with Milwaukee, though Manitowoc next door goes with Green Bay.
+- *Fond du Lac and Waupaca*: on Lake Winnebago and the Wolf River, closer to the Fox Valley than to Madison; placed with Green Bay. *Green Lake* and *Waushara* go south and west.
+- *Walworth, Jefferson and Dodge*: south-eastern dairy counties; Walworth placed with Milwaukee, Jefferson and Dodge with the south.
+- *Polk, Barron and Chippewa*: on the edge of the cut-over but not in the 1935 list [65]; placed south and west.

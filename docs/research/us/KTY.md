@@ -684,6 +684,15 @@ conference, which the lore supplies for 1935) when Chandler calls the special se
 71. https://en.wikipedia.org/wiki/1st_Armored_Division_(United_States)
 72. https://en.wikipedia.org/wiki/Disfranchisement_after_the_Reconstruction_era
 73. https://en.wikipedia.org/wiki/Corbin,_Kentucky_race_riot_of_1919
+74. Richard L. Forstall, US Census Bureau, "Population of Counties by Decennial Census: 1900 to 1990" (1995), 1930 column; copy held by NBER: https://data.nber.org/census/population/cencounts/1900-90.txt
+75. Kentucky Geological Survey, "Physiographic Map of Kentucky" (archived page; regions after McGrain, *The Geologic Story of Kentucky*): https://www.uky.edu/KGS/geoky/physiographic.htm
+76. https://en.wikipedia.org/wiki/Bluegrass_region
+77. https://en.wikipedia.org/wiki/Knobs_region
+78. https://en.wikipedia.org/wiki/Jackson_Purchase
+79. https://en.wikipedia.org/wiki/Northern_Kentucky
+80. https://en.wikipedia.org/wiki/Western_Kentucky_University (renamed Western Kentucky State Teachers College in 1930)
+81. https://en.wikipedia.org/wiki/Eastern_Kentucky_University (renamed Eastern Kentucky State Teachers College in 1930)
+82. Wikipedia town pages, historical population tables (1930 figures): Owensboro https://en.wikipedia.org/wiki/Owensboro,_Kentucky ; Bowling Green https://en.wikipedia.org/wiki/Bowling_Green,_Kentucky ; Frankfort https://en.wikipedia.org/wiki/Frankfort,_Kentucky ; Henderson https://en.wikipedia.org/wiki/Henderson,_Kentucky ; Hopkinsville https://en.wikipedia.org/wiki/Hopkinsville,_Kentucky ; Middlesboro https://en.wikipedia.org/wiki/Middlesboro,_Kentucky ; Somerset https://en.wikipedia.org/wiki/Somerset,_Kentucky
 
 **Known gaps for a follow-up pass:** Guard strength and troop stations in 1936; the adjutant general's
 biography; who commanded Fort Knox on 1 January 1936 and what vehicles the 1st Cavalry held; the month the
@@ -740,3 +749,57 @@ dossier already flags; (d) making the September 1935 Guard deployment "Laffoon's
 changes its real cause (the Wagner Act) and should be agreed with the lore owner; (e) the 13th Cavalry event
 assumes the regiment was still in Kansas on 1 January 1936, which is unverified. All 11 template sections
 are present.
+
+## 12. Regions
+
+Regions pass, 21 December 2026, for [docs/design/regions.md](../../design/regions.md). County figures are the 1930
+census as compiled in the Census Bureau's county series [74]. All 120 counties are assigned below; their sum is
+2,614,589, exactly the state total [6][74].
+
+**Recognised sections.** The Kentucky Geological Survey divides the state into the **Bluegrass**, the **Knobs**
+(the arc of hills round the Bluegrass), the **Eastern Kentucky Coal Field** on the Cumberland Plateau, the
+**Pennyroyal** (or Pennyrile, the Mississippian plateau of the south and west), the **Western Kentucky Coal Field**,
+and the **Jackson Purchase** west of the Tennessee River [75][77][78]. The Bluegrass is the central and northern
+limestone country round Frankfort, Paris, Richmond and Stanford [76]. **Northern Kentucky** is Boone, Kenton and
+Campbell, often with Bracken, Grant, Gallatin and Pendleton [79]. In 1930 the state's two regional teachers'
+colleges took the names Western Kentucky State Teachers College (at Bowling Green) and Eastern Kentucky State
+Teachers College (at Richmond) [80][81], which shows "Western Kentucky" and "Eastern Kentucky" in official use in the
+period, with Bowling Green counted as western.
+
+The proposed regions leave the Pennyroyal, the Knobs and the Lake Cumberland country unassigned. They are placed
+here by those period names: the Pennyroyal west of Lake Cumberland goes to Western Kentucky, the plateau edge and
+Lake Cumberland counties to the east, the Knobs rim to the Bluegrass, and the Knobs south of Louisville to
+Louisville.
+
+| Region | Counties | 1930 population | Share of state | Main city (1930 population) | Industry and resources | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| Louisville and the Falls | Jefferson, Oldham, Bullitt, Hardin, Meade, Spencer, Nelson, Larue | 432,825 | 16.6% | Louisville (307,745) [7] | The L&N and its South Louisville shops, tobacco, distilling, the Ford plant, Fort Knox and the mechanised cavalry [28][29][53][54][56][57] | **Redrawn.** Meade added because Fort Knox covers parts of Bullitt, Hardin and Meade [28]; Spencer, Nelson and Larue added from the Knobs south of Louisville [77]. |
+| The Bluegrass and Northern Kentucky | Fayette, Franklin, Scott, Woodford, Jessamine, Bourbon, Clark, Madison, Garrard, Boyle, Mercer, Anderson, Shelby, Henry, Trimble, Carroll, Gallatin, Owen, Grant, Boone, Kenton, Campbell, Pendleton, Bracken, Harrison, Nicholas, Robertson, Mason, Fleming, Bath, Montgomery, Lincoln, Washington, Marion, Casey | 651,188 | 24.9% | Covington (65,252) [8]; Lexington (45,736) [9]; Frankfort (11,626), the capital [82] | Horses and burley, distilling, Newport's rolling mills, Cincinnati's Kentucky bank [12][39][51] | **Confirmed**, with the Knobs rim counties (Casey, Lincoln, Boyle, Garrard, Marion, Washington) [77] added. |
+| The Eastern Coalfield | Boyd, Greenup, Carter, Elliott, Lawrence, Johnson, Martin, Floyd, Pike, Magoffin, Morgan, Wolfe, Lee, Breathitt, Knott, Letcher, Perry, Leslie, Clay, Owsley, Jackson, Laurel, Knox, Whitley, Bell, Harlan, McCreary, Rockcastle, Estill, Powell, Menifee, Rowan, Lewis, Pulaski, Wayne, Clinton, Russell | 799,184 | 30.6% | Ashland (29,074) [11]; Middlesboro (10,350) [82] | Eastern field coal and "Bloody Harlan", Armco's Ashland works, Ashland Oil, L&N coal branches [11][32][51][57] | **Redrawn.** The coal-field counties plus the plateau edge (Rockcastle, Estill, Powell, Menifee, Rowan, Lewis) and the Lake Cumberland counties (Pulaski, Wayne, Clinton, Russell), which lie outside the coal field strictly drawn. |
+| Western Kentucky | Ballard, Carlisle, Hickman, Fulton, Graves, Calloway, Marshall, McCracken, Livingston, Lyon, Crittenden, Caldwell, Trigg, Christian, Todd, Logan, Simpson, Warren, Allen, Barren, Monroe, Metcalfe, Cumberland, Adair, Green, Taylor, Hart, Edmonson, Butler, Grayson, Breckinridge, Hancock, Ohio, Daviess, McLean, Muhlenberg, Hopkins, Webster, Union, Henderson | 731,392 | 28.0% | Paducah (33,541) [10]; Owensboro (22,765), Bowling Green (12,348), Henderson (11,668), Hopkinsville (10,746) [82] | Western field coal, the Illinois Central shops at Paducah, dark tobacco and the Black Patch [10][48][51] | **Redrawn.** The Purchase and the Western Coal Field as proposed, with the Pennyroyal added up to Bowling Green and Lake Cumberland's western shore. Stake intact: Henderson and the Ohio shore opposite Indiana are inside, and so is the Kentucky Bend (Fulton County). |
+
+**Notes on the figures.** Covington, not Lexington, is the largest city in the Bluegrass region; Lexington remains
+the natural centre and Frankfort the capital. Owensboro and Frankfort, missing from the snapshot, had 22,765 and
+11,626 people in 1930 [82]. The Louisville region is small in area; whether it reaches two provinces depends on the
+map and was not checked.
+
+**Border counties.**
+- **Hardin, Meade, Bullitt.** The Fort Knox counties [28], placed with Louisville. Hardin and Meade also lie on the
+  edge of the Pennyroyal and could go west.
+- **Nelson and Larue.** Knobs counties south of Louisville [77]; placed with Louisville. The Bluegrass is the
+  alternative.
+- **Shelby, Henry, Trimble, Oldham.** Outer Bluegrass counties between Louisville and Frankfort. Oldham goes to
+  Louisville as regions.md proposes; the other three stay Bluegrass.
+- **Breckinridge and Grayson.** On the edge of the Western Coal Field, closer to Louisville by river and rail;
+  placed in Western Kentucky.
+- **Taylor, Green, Adair, Cumberland, Metcalfe, Monroe.** Pennyroyal counties east of Bowling Green; placed west.
+  Taylor and Adair touch the Knobs and could go to the Bluegrass.
+- **Casey, Lincoln, Boyle, Garrard, Marion, Washington.** The Knobs rim of the Bluegrass [77]; placed in the
+  Bluegrass.
+- **Pulaski, Wayne, Clinton, Russell.** Lake Cumberland and the plateau's western foot; Somerset (5,508 [82]) is
+  the only town of size. Placed east with the mountain counties; Western Kentucky is the alternative.
+- **Rockcastle, Estill, Powell, Menifee, Rowan, Lewis, Bath, Fleming.** The eastern Knobs between the Bluegrass and
+  the plateau. The first six go east, Bath and Fleming stay Bluegrass.
+- **Madison.** Richmond and its eastern teachers' college sit on the Bluegrass edge [81]; placed in the Bluegrass.
+- **Boyd and Greenup.** Ashland's steel and refinery, on the Ohio rather than in the mountains, but tied to the
+  eastern field by rail and river; placed east as regions.md proposes.

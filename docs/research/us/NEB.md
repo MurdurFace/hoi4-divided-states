@@ -269,6 +269,13 @@ Everything in this section is invented for the mod and follows docs/lore.md. Eac
 69. Wikipedia, Omaha race riot of 1919: https://en.wikipedia.org/wiki/Omaha_race_riot_of_1919
 70. Wikipedia, Greek Town riot: https://en.wikipedia.org/wiki/Greek_Town_riot
 71. Utah Rails, Presidents and CEOs of Union Pacific Railroad: https://utahrails.net/up/up-presidents.html ; Trains, The Big Boy Men (Jeffers's birth and career): https://trains.com/?p=163124 (search summaries)
+72. US Bureau of the Census, Population Division, "Nebraska: Population of Counties by Decennial Census, 1900 to 1990", compiled by Richard L. Forstall, 1995 (1930 column; archived copy): https://web.archive.org/web/2010/http://www.census.gov/population/cencounts/ne190090.txt
+73. Wikipedia, "Nebraska Panhandle" (eleven counties): https://en.wikipedia.org/wiki/Nebraska_Panhandle
+74. Wikipedia, "Sandhills (Nebraska)": https://en.wikipedia.org/wiki/Sandhills_(Nebraska)
+75. Wikipedia, "Scottsbluff, Nebraska" (1930 census, 8,465): https://en.wikipedia.org/wiki/Scottsbluff,_Nebraska
+76. Wikipedia, "North Platte, Nebraska" (1930 census, 12,061): https://en.wikipedia.org/wiki/North_Platte,_Nebraska
+77. Wikipedia, "Norfolk, Nebraska" (1930 census, 10,717): https://en.wikipedia.org/wiki/Norfolk,_Nebraska
+78. Wikipedia, "Grand Island, Nebraska" (1930 census, 18,041): https://en.wikipedia.org/wiki/Grand_Island,_Nebraska
 
 ## Verification
 Independent fact-check of the 15 highest-impact claims, December 2026, by fresh lookups of the pages named.
@@ -289,3 +296,42 @@ Independent fact-check of the 15 highest-impact claims, December 2026, by fresh 
 15. Will Brown lynching 28 September 1919, Mayor Smith hanged and cut down alive, about 1,600 troops, 120 indicted and none imprisoned; Greek Town riot 21 February 1909 (about 30 buildings, 59 of 3,000 Greeks remaining); Omaha mayor Towl 1933 to 1936: confirmed; sources [66], [69] and [70] were cited but missing from the list and have been added.
 
 Design section against docs/lore.md: no New Deal agency or law is used (federally funded Kingsley Dam is correctly recast as unstarted); Cochran is the real January 1936 governor; the Near North Side and Courthouse Square events follow the portrayal rules. Judgement calls left for review: "Cochran rules by decree" has no real legal basis and is an alt-history framing; the label "Nonpartisan League of Nebraska" borrows the name of a real 1910s farmer movement that had a Nebraska branch, which could confuse readers; the Charles B. Hudson fascist candidate remains unconfirmed and should not be used. All 11 template sections are present.
+
+## 12. Regions
+
+Regions pass, 21 December 2026, for the regional map in docs/design/regions.md. County figures are the 1930 column of
+the Census Bureau's county table [72].
+
+**Recognised sections in the 1930s.** Nebraska divides by its rivers and by east and west. **Eastern Nebraska** is
+Omaha and Lincoln with the Missouri River and Elkhorn valley counties around them; the Farm Holiday began among
+north-eastern farmers [40] and the strike held only around Omaha and Sioux City [39]. The **Platte valley** carries
+the Union Pacific from Fremont through Grand Island, Kearney and North Platte [50][63]; the **Republican valley**
+along the Kansas line suffered the 1935 flood [44]. The **Sandhills** of the north-centre, just over a quarter of
+the state, are cattle-ranching country [74]. The **Panhandle** is the eleven western counties (Banner, Box Butte,
+Cheyenne, Dawes, Deuel, Garden, Kimball, Morrill, Scotts Bluff, Sheridan and Sioux) [73], with the irrigated North
+Platte valley around Scottsbluff at its heart and its resentment of the east (section 5) [21].
+
+| Region | Counties | 1930 population | Share of state | Main city (1930) | Industry and resources | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| Omaha, Lincoln and the East | Douglas, Sarpy, Washington, Dodge, Burt, Cuming, Thurston, Dakota, Dixon, Cedar, Knox, Wayne, Pierce, Antelope, Madison, Stanton, Platte, Colfax, Butler, Saunders, Lancaster, Seward, Saline, Cass, Otoe, Johnson, Nemaha, Richardson, Pawnee, Gage, Jefferson | 780,737 | 56.7% | Omaha (214,006); Lincoln (75,933, capital) | The stockyards and the Big Four packers, Union Pacific headquarters, the Burlington's Havelock shops, Cushman, the Seventh Corps Area at Omaha, Fort Crook, the Omaha and Winnebago reservations [12][13][15][30][42][43][63] | **Confirmed.** The six named counties are the core; the line west of them is drawn on the Elkhorn valley in the north and the Big Blue in the south **(design)** |
+| Platte and Republican Valleys | Adams, Arthur, Blaine, Boone, Boyd, Brown, Buffalo, Chase, Cherry, Clay, Custer, Dawson, Dundy, Fillmore, Franklin, Frontier, Furnas, Garfield, Gosper, Grant, Greeley, Hall, Hamilton, Harlan, Hayes, Hitchcock, Holt, Hooker, Howard, Kearney, Keith, Keya Paha, Lincoln, Logan, Loup, McPherson, Merrick, Nance, Nuckolls, Perkins, Phelps, Polk, Red Willow, Rock, Sherman, Thayer, Thomas, Valley, Webster, Wheeler, York | 494,189 | 35.9% | Grand Island (18,041) | Grain and cattle, the Union Pacific division point at North Platte (12,061), the Republican flood country, Sherman County's farm radicals, Kingsley Dam's site in Keith County [44][45][50][41][78][76] | **Confirmed** |
+| The Panhandle | Banner, Box Butte, Cheyenne, Dawes, Deuel, Garden, Kimball, Morrill, Scotts Bluff, Sheridan, Sioux | 103,037 | 7.5% | Scottsbluff (8,465) | Irrigated sugar beet on the North Platte, Carpenter's refinery at Scottsbluff, Fort Robinson [21][33][45] | **Confirmed.** The **Stake** of the North Platte; the five North Platte valley counties (Scotts Bluff, Morrill, Garden, Sioux, Banner) hold 50,036 of its people |
+
+Total 1,377,963, which matches the state's 1930 census total [72][10][14]. The east holds 57 percent of the people
+on about a quarter of the land; that is the state's real shape, not an artefact of the line. If a fourth region is
+wanted, the sources support splitting Omaha and the north-east from Lincoln and the south-east, but that would put
+the capital and the largest city in different regions and is not recommended.
+
+Scottsbluff's 1930 population is now sourced [75], so the **(unverified)** mark on the Panhandle's main city in
+docs/design/regions.md can go. North Platte (12,061) [76] is larger, but it lies outside the Panhandle by every
+definition [73].
+
+**Border counties:**
+- **Keith:** Ogallala and the Kingsley Dam site on the North Platte [45]; it is outside the eleven-county Panhandle [73], so it stays in the Platte region even though it shares the river.
+- **Deuel, Cheyenne and Kimball:** on the South Platte and Lodgepole Creek rather than the North Platte, but in the Panhandle by definition [73] and on the Union Pacific towards Cheyenne; kept in the stake region.
+- **Sheridan, Dawes and Box Butte:** the northern Panhandle (Rushville, Chadron, Alliance, Fort Robinson) is partly Sandhills [74]; kept in the Panhandle by definition.
+- **Platte County (Columbus):** the lower Platte valley on the Union Pacific between Fremont and Grand Island; placed in the East as part of Omaha's trade area. It could equally open the Platte region.
+- **Knox and Antelope:** the north-east's outer edge on the Elkhorn and the Missouri; placed in the East with Norfolk (10,717) [77] and the Santee and Ponca lands [15].
+- **York, Fillmore and Thayer against Seward, Saline and Jefferson:** the south-central line follows the Big Blue valley, which drains to Kansas and towards the east; the counties west of it went with the Republican and Platte valleys **(design)**.
+
+Province counts per region were not checked against the 13 provinces of state 384.

@@ -311,6 +311,14 @@ Everything in this section is invented for the mod and follows docs/lore.md [71]
 78. https://en.wikipedia.org/wiki/List_of_mayors_of_Reading,_Pennsylvania
 79. https://en.wikipedia.org/wiki/William_G._Price_Jr.
 80. Contemporary press report of martial law at Johnstown, 21 June 1937: https://paperspast.natlib.govt.nz/newspapers/NA19370621.2.42
+81. US Bureau of the Census, "Pennsylvania: Population of Counties by Decennial Census, 1900 to 1990", compiled by Richard L. Forstall (1995), 1930 column: http://web.archive.org/web/2015/http://www.census.gov/population/cencounts/pa190090.txt (archived copy; the census.gov address no longer resolves)
+82. https://en.wikipedia.org/wiki/Western_Pennsylvania
+83. https://en.wikipedia.org/wiki/Coal_Region
+84. https://en.wikipedia.org/wiki/History_of_anthracite_coal_mining_in_Pennsylvania
+85. Catalogue record of *The Western Pennsylvania Historical Magazine*, vol. 1 (January 1918) onward, Historical Society of Western Pennsylvania, Pittsburgh: https://catalog.crl.edu/Record/90c1ca10-9214-5939-9969-45c9f2c78efb/Description (seen through a search summary)
+86. https://explorepahistory.com/story.php?storyId=11 ("Overview: Mining Anthracite"; seen through a search summary)
+87. https://en.wikipedia.org/wiki/Conemaugh_River
+88. 1930 census figures from the historical population tables of https://en.wikipedia.org/wiki/Harrisburg,_Pennsylvania , https://en.wikipedia.org/wiki/Altoona,_Pennsylvania , https://en.wikipedia.org/wiki/Johnstown,_Pennsylvania and https://en.wikipedia.org/wiki/Bethlehem,_Pennsylvania
 
 ## Verification
 Independent check, 20 December 2026. Fifteen high-impact claims (some grouped) were re-checked against freshly opened pages, not the dossier's own notes.
@@ -339,3 +347,89 @@ Not re-checked in this pass and still carrying their marks: dates for Vann, Musm
 Lore check (docs/lore.md): the governor is the one really in office in January 1936; no New Deal agency or law is used as existing in section 10. One clear conflict was fixed: the Business Plot was aimed at Roosevelt, so it is now flagged as not having happened in the lore. Judgement calls left for the designers: (a) the branch name "The Little Commonwealth Deal" echoes a New Deal that never existed; (b) Earle, Guffey and Pew all rose in real history through or against Roosevelt's programme (Earle ran in 1934 on his coat-tails, Pew entered politics fighting the federal petroleum code), so each needs an anti-Hoover or home-grown reason in game text; (c) the UMW of Murray and Kennedy revived in 1933 under federal labour law that does not exist in the lore, so its 1936 strength is an assumption; (d) the section 5 note that Washington threatened to cut off relief money describes real federal relief that the lore removes; (e) Arnold's and Stark's Washington posts in late 1935 assume a functioning War and Navy Department; (f) the Old Guard branch gives "strong short-term industry" alongside recommissioned company police, and the bonus should be tied to budgets and tariffs, not to the policing, to stay inside the rule that violence against civilians is never a resource.
 
 Template check: all 11 sections are present.
+
+## 12. Regions
+Regions pass of 21 December 2026, for docs/design/regions.md. Four regions, the cap for Pennsylvania. County
+figures are the 1930 census [81]; the 67 counties sum to 9,631,350, the state's 1930 total [2], with no
+difference. Provinces are larger than most counties, so the drawn borders will be approximate.
+
+**Recognised sections in the 1930s.** The Federal Writers' Project guide to Pennsylvania (1940) could not be read
+in this pass (the scanned copies are lending-only), so the sections below rest on period institutions, the
+dossier and modern references:
+- **Western Pennsylvania.** A section with its own historical society and, from January 1918, its own quarterly,
+  *The Western Pennsylvania Historical Magazine*, published at Pittsburgh [85]. The modern definition is 26
+  counties: Allegheny, Armstrong, Beaver, Bedford, Blair, Butler, Cambria, Cameron, Clarion, Clearfield, Crawford,
+  Elk, Erie, Fayette, Forest, Greene, Indiana, Jefferson, Lawrence, McKean, Mercer, Somerset, Venango, Warren,
+  Washington and Westmoreland [82]. The same source says the region has kept "a distinct identity since the
+  colonial-era Province of Pennsylvania", cut off from Philadelphia by the mountains, and that Erie has "far more
+  similarities with Buffalo and southwestern New York" than with Pittsburgh [82].
+- **The anthracite region.** Four fields: the Northern (Luzerne, Lackawanna, Susquehanna, Wayne), the Western
+  Middle (Northumberland, Columbia, Schuylkill), the Eastern Middle (mainly Luzerne, into Schuylkill, Carbon and
+  Columbia) and the Southern (Carbon, Schuylkill, Lebanon, Dauphin) [84]. The usual core is Carbon, Lackawanna,
+  Luzerne, Northumberland and Schuylkill [83]. The dossier already records the 1930s collapse and the bootleg
+  mining of Schuylkill and the northern field [9]. A state history site puts the region's share at over 95
+  percent of the Western Hemisphere's anthracite, with no year given [86], so the 1930s share of US output stays
+  **(unverified)**.
+- **The Lehigh Valley.** Allentown, Bethlehem and Easton grew as the coal field's outlet: the Lehigh Canal carried
+  anthracite to Philadelphia, the Lehigh Valley Railroad opened in 1855, and anthracite iron-making began at the
+  Lehigh Crane works in 1840 [84]. That history is the case for joining the valley to the coal counties.
+- **Philadelphia and the Delaware Valley.** The port, the Navy Yard and the river yards, with Camden and
+  Wilmington in the same Fourth Naval District [35][39].
+- **The middle.** The dossier's picture of Pittsburgh and the west against Philadelphia and the east, with
+  Harrisburg and the rural "T" between them, is still **(unverified)** as a 1930s characterisation (section 5).
+  The Pennsylvania Dutch country (Lancaster, Lebanon, Berks and the counties around them) and the northern tier
+  are recognised names today, but no 1930s source for either was read in this pass **(unverified)**.
+
+| Region | Counties | 1930 population | Share of state | Main city (1930) | Industry and resources | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| Philadelphia and the South-East | Philadelphia, Delaware, Chester, Bucks, Montgomery, Berks | 2,952,102 | 30.7% | Philadelphia 1,950,961 [2]; also Reading 111,171 [2] | The Navy Yard and Naval Aircraft Factory [35][37]; Frankford Arsenal [38]; Sun Ship and Sun Oil at Chester and Marcus Hook [58]; Baldwin at Eddystone [65]; Budd [67]; Reading hosiery [9] | **Confirmed** |
+| Pittsburgh and the West | Allegheny, Beaver, Butler, Armstrong, Westmoreland, Washington, Fayette, Greene, Somerset, Cambria, Indiana, Jefferson, Clarion, Elk, McKean, Warren, Forest, Venango, Crawford, Mercer, Lawrence, Erie | 3,502,524 | 36.4% | Pittsburgh 669,817 [2]; also Erie 115,967 [2] and Johnstown 66,993 [88] | Mon Valley steel and bituminous coal [9][66]; Westinghouse at East Pittsburgh [68]; Alcoa at New Kensington [69]; Bethlehem's works at Johnstown [9][66]; the lake port at Erie [2]; Bradford oil **(unverified)** | **Redrawn**: Johnstown's county comes in from the heartland |
+| The Anthracite and the Lehigh | Lackawanna, Luzerne, Schuylkill, Carbon, Northumberland, Columbia, Lehigh, Northampton, Monroe, Pike, Wayne, Susquehanna, Wyoming | 1,687,407 | 17.5% | Scranton 143,433 [2]; also Allentown 92,563, Wilkes-Barre 86,626 [2] and Bethlehem 57,892 [88] | Anthracite and bootleg mining [9][84]; Bethlehem Steel [66]; Mack Trucks at Allentown **(unverified)** | **Confirmed**, with the rest of the coal field and the north-eastern counties added |
+| The Keystone Heartland | Dauphin, Cumberland, Perry, Juniata, Mifflin, Huntingdon, Blair, Bedford, Fulton, Franklin, Adams, York, Lancaster, Lebanon, Centre, Clearfield, Clinton, Lycoming, Union, Snyder, Montour, Sullivan, Bradford, Tioga, Potter, Cameron | 1,489,317 | 15.5% | Harrisburg (capital) 80,339 [88]; Altoona, 82,054, is larger [88] | The Altoona railway shops [9]; Indiantown Gap and the 28th Division's headquarters [12]; Carlisle Barracks [41]; the Middletown air depot [40]; farming [9] | **Redrawn**: Johnstown out; the "heartland" framing stays **(unverified)** |
+
+**Notes on each region.**
+- *Philadelphia and the South-East* is the design's six counties unchanged. It is not itself a stake; it is the
+  base for Pennsylvania's claims on Delaware and south Jersey (section 8) [39].
+- *Pittsburgh and the West* is the 26-county Western Pennsylvania [82] less Blair, Bedford, Clearfield and
+  Cameron, which go to the heartland (see below). It is the largest region, larger than Philadelphia's, because
+  Allegheny alone had 1,374,410 people [81].
+- *The Anthracite and the Lehigh* takes the whole of the four fields except the southern tip in Lebanon and
+  Dauphin [84], plus Monroe and Pike between the coal and the Delaware. The design listed only five counties.
+- *The Keystone Heartland* is what is left: the Susquehanna valley, the ridge-and-valley counties, the Pennsylvania
+  Dutch farm counties west of Berks and the northern tier. It holds the capital, the railway shops and the Guard,
+  but no 1930s source names it as one section, so the framing stays **(unverified)** as the dossier says.
+
+**Johnstown.** The open question in regions.md is settled for the west. Johnstown lies where the Stonycreek and
+the Little Conemaugh form the Conemaugh [52], which joins the Loyalhanna at Saltsburg to form the Kiskiminetas
+[87], a river of the Pittsburgh system; Cambria is in every definition of Western Pennsylvania [82]; and its
+economy was Bethlehem steel and bituminous coal, the west's own industries [9][66]. The heartland keeps Altoona,
+the railway town.
+
+**Border counties.**
+- **Cambria (Johnstown):** see above. Placed in the west.
+- **Blair (Altoona) and Bedford:** in the modern Western Pennsylvania list [82], but Altoona is a railway shop town [9], not a
+  steel town. Placed in the heartland with the
+  rest of the Juniata country.
+- **Clearfield and Cameron:** also in the western list [82], on the West Branch of the Susquehanna **(unverified
+  for Cameron)**; Clearfield is bituminous country **(unverified)**. Placed in the heartland.
+- **McKean and Elk:** in the western list [82]; McKean holds the Bradford oil field **(unverified)**, which goes
+  with Venango's oil country. Placed in the west, though both could be called northern tier.
+- **Erie:** more like Buffalo than Pittsburgh [82], but the state's only lake port, and joined to Pittsburgh by
+  Crawford and Mercer. Placed in the west, as the design has it.
+- **Somerset and Indiana:** bituminous counties **(unverified)** next to Westmoreland and Cambria. Placed in the west.
+- **Lancaster and York:** the two most populous heartland counties (196,882 and 167,135 [81]), Pennsylvania Dutch
+  farm country close to Philadelphia. The design keeps the south-east to six counties, so both stay in the
+  heartland; moving them would make the south-east larger than the west.
+- **Berks (Reading):** Pennsylvania Dutch like Lancaster, but the design puts it in the south-east for its
+  hosiery mills and socialist city government [9][28][29]. Placed in the south-east.
+- **Lebanon and Dauphin:** the anthracite field's southern tip reaches both [84], but Lebanon holds Indiantown Gap
+  and Dauphin the capital. Placed in the heartland.
+- **Northumberland and Columbia:** the Western Middle field [84], next to the heartland's Susquehanna counties.
+  Placed in the anthracite region.
+- **Monroe and Pike:** the Poconos between the coal field, the Lehigh Valley and the Delaware. Placed in the
+  anthracite region, as nothing else touches them.
+- **Wayne, Susquehanna and Wyoming:** the edge of the Northern field [84] and Scranton's hinterland. Placed in the
+  anthracite region; Bradford and the rest of the northern tier go to the heartland.
+
+**Sources for the county figures:** the Census Bureau's county table, 1930 column [81]; city figures from [2]
+and the city pages in [88].

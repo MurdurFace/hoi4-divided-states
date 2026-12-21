@@ -247,6 +247,14 @@ Everything in this section is invented for the mod and follows docs/lore.md. Bra
 62. Wikipedia, "James Douglas Jr." (James Stuart Douglas): https://en.wikipedia.org/wiki/James_Douglas_Jr.
 63. Wikipedia, "25th Infantry Regiment (United States)": https://en.wikipedia.org/wiki/25th_Infantry_Regiment_(United_States)
 
+Added in the regions pass (section 12), all opened and read:
+
+64. U.S. Bureau of the Census, "Population of Counties by Decennial Census: 1900 to 1990", Arizona, compiled by Richard L. Forstall (1995); 1930 column, read through the Internet Archive copy: https://web.archive.org/web/2015/http://www.census.gov/population/cencounts/az190090.txt
+65. Wikipedia town articles, historical population tables (1930 figures): https://en.wikipedia.org/wiki/Prescott,_Arizona , https://en.wikipedia.org/wiki/Flagstaff,_Arizona , https://en.wikipedia.org/wiki/Winslow,_Arizona , https://en.wikipedia.org/wiki/Yuma,_Arizona , https://en.wikipedia.org/wiki/Kingman,_Arizona , https://en.wikipedia.org/wiki/Globe,_Arizona , https://en.wikipedia.org/wiki/Nogales,_Arizona , https://en.wikipedia.org/wiki/Mesa,_Arizona
+66. Wikipedia, "Arizona Strip": https://en.wikipedia.org/wiki/Arizona_Strip
+67. Wikipedia, "Salt River Valley": https://en.wikipedia.org/wiki/Salt_River_Valley
+68. Federal Writers' Project, *Arizona: A State Guide* (1940), "Natural Setting" and tours; full text at the Internet Archive: https://archive.org/details/arizonastateguid00writmiss
+
 Sources wanted for a second pass (not consulted): Arizona Memory Project and Arizona State Library (Guard annual reports, adjutant general biographies); 1930 census Arizona volume (race and city tables); Densho Encyclopedia (1934 Salt River Valley campaign); Journal of Arizona History; Arizona Department of Emergency and Military Affairs history pages.
 
 ## Verification
@@ -276,3 +284,61 @@ Independent pass, 20 December 2026. Each claim was checked by opening the cited 
 22. Phoenix 1942 riot figures and the Papago Park escape of 23 Dec 1944: confirmed [22].
 
 Lore and template check: all 11 template sections are present. Section 10 uses no New Deal agencies or laws and keeps Moeur, the real January 1936 governor. Two small fixes were made there (the Gila bargain's counterparty; cost rules on the Bisbee event). Judgement calls left for the designers: whether *The Copper Collar* should give a stability bonus for company rule; whether a "Loyalty League" fascist path named after the 1917 vigilantes can be written critically enough; whether *The Arizona Navy* joke spirit sits comfortably beside the Guard's use against a neighbour; and whether Greenway, whose national standing owed much to the Roosevelts, is prominent enough without them.
+
+## 12. Regions
+Regions pass, 21 December 2026, for the regional map in docs/design/regions.md. County populations are the 1930
+census figures as compiled by the Census Bureau [64]; Arizona had 14 counties in 1930 (La Paz was cut from Yuma
+later and shows no 1930 figure) [64]. City figures are from [9][10][11][12][23] and each town's historical
+population table [65].
+
+### Recognised sections in the 1930s
+- **The three natural divisions of the WPA guide (1940)**: the Colorado Plateau in the north; the mountain region,
+  which the guide lists as the lower half of Mohave County, all of Yavapai, Gila, Greenlee, Graham, Cochise and Santa
+  Cruz, the western halves of Pima and Pinal and the north-west of Maricopa, "rich in mineral resources, principally
+  gold, silver, and copper"; and the irrigated plains district, mostly in the south, containing the Gila and Salt
+  River valleys [68].
+- **The Salt River Valley**: the Phoenix country, the guide's usual name for it [68]; "Valley of the Sun" began to
+  replace it as a popular name in the early 1930s [67].
+- **The Arizona Strip**: the land between the Utah line and the Grand Canyon, which the guide says is historically
+  and culturally linked with Mormon Utah [68]. About 64 percent of it lies in Mohave County and the rest in Coconino
+  [66].
+- **The Mogollon Rim**: the pine-forested edge of the plateau [68].
+- **Northern and southern Arizona**: both used as plain section names in the guide [68].
+
+### Regions
+| Region | Counties | 1930 population | Share of state | Main city (1930) | Industry and resources | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| Salt River Valley | Maricopa, Pinal (2) | 173,051 | 39.7% | Phoenix (48,118) [9]; Mesa 3,711 [65] | The Salt River Project and Roosevelt Dam [44]; Goodyear's cotton land [41]; irrigated farming [68]; the capital | **Confirmed** |
+| Tucson and the Copper Border | Cochise, Gila, Graham, Greenlee, Pima, Santa Cruz (6) | 157,633 | 36.2% | Tucson (32,506) [10]; Douglas 9,828 [12], Bisbee 8,023 [11], Globe 7,157, Nogales 6,006 [65] | Copper at Bisbee, Douglas, Clifton-Morenci, Globe-Miami and Ajo [12][31][52]; Fort Huachuca [45]; the border towns [12] | **Confirmed**, with Graham added: the proposal left it out, and the guide counts it in the mountain copper region with its neighbours [68] |
+| Colorado River | Mohave, Yuma (2) | 23,388 | 5.4% | Yuma (4,892) [65]; Kingman 2,275 [65] | Parker Dam and the 1934 stand-off [29][49]; the Arizona abutment of Hoover Dam [43]; the Yuma irrigation project [68] | **Confirmed**, but small. The **Stake** is intact. See the Arizona Strip note below |
+| Northern Plateau | Apache, Coconino, Navajo, Yavapai (4) | 81,501 | 18.7% | Prescott (5,517) [65]; Jerome 4,932 [23], Winslow 3,917, Flagstaff 3,891 [65] | Jerome copper [23]; plateau timber [68]; the Navajo and Hopi country [24]; Lowell Observatory [39] | **Confirmed** as to counties; main city **redrawn** from Flagstaff to Prescott |
+
+The four regions sum to 435,573, the state's 1930 total [5][64]. The county figures agree with that total exactly.
+
+**Tucson's size** is now sourced: 32,506 in 1930 [10], which settles the unverified figure in section 1.
+
+**Main city of the Northern Plateau**: the proposal's Flagstaff (marked **design**) was the smallest of the four
+towns: Prescott 5,517, Jerome 4,932, Winslow 3,917, Flagstaff 3,891 [23][65]. Prescott, the Yavapai county seat and
+the old territorial capital **(unverified as a 1930s fact here)**, is the better pick.
+
+**The Colorado River region** holds only 5.4 percent of the state. It is kept because it carries the Parker Dam
+stake. Parker lay in Yuma County in 1930, since La Paz County did not yet exist [64]; that the dam's Arizona abutment
+is in that part of Yuma County is **(unverified)**.
+
+**The Arizona Strip**: the proposal puts the Strip, and Utah's Deseret claim on it, in the Northern Plateau. By county
+lines most of the Strip (Mohave's share, about 64 percent [66]) falls in the Colorado River region instead. The fix is
+to draw the line at the Grand Canyon: the part of Mohave County north of the river goes to the Northern Plateau with
+Coconino's share, and the rest of Mohave stays with the Colorado River. The Strip's 1930 population was not found
+**(unverified)**; it was small, so the totals above barely move.
+
+### Border counties
+- **Yavapai**: placed in the Northern Plateau as the proposal has it, but the guide puts all of it in the mountain
+  copper region [68], and Jerome was a copper town [23]. It could join Tucson and the Copper Border, which would leave
+  the plateau with 53,031 people and Winslow as its largest town.
+- **Gila**: the Globe-Miami copper camps [31], and also the site of Roosevelt Dam **(unverified)**, the Salt River
+  Project's storage [44]. Placed with the copper border.
+- **Pinal**: half mountain and half plains in the guide's account [68], with copper camps **(unverified)** and cotton
+  land. Placed in the Salt River Valley.
+- **Graham**: the upper Gila valley farms and the mountain region [68]. Placed with the copper border, next to
+  Greenlee.
+- **Mohave**: split by the Grand Canyon as described above.

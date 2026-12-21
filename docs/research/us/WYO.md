@@ -303,6 +303,14 @@ Sources added in the verification pass
 57. WyoHistory.org, "The Wyoming State Flag and the Women Who Made It Fly": https://www.wyohistory.org/encyclopedia/wyoming-state-flag-and-women-who-made-it-fly
 58. Wyoming Almanac, "Wyoming Adopts the Sales Tax": https://wyomingalmanac.com/?p=870
 
+Sources added in the regions pass
+59. US Bureau of the Census, Population Division, "Wyoming: Population of Counties by Decennial Census, 1900 to 1990", compiled by Richard L. Forstall, 1995 (1930 column; archived copy): https://web.archive.org/web/2010/http://www.census.gov/population/cencounts/wy190090.txt
+60. *Sheridan Press*, 5 March 1939, "'Absaroka' the 49th State", map of the proposed state (Wikimedia Commons scan, read as an image): https://commons.wikimedia.org/wiki/File:Absaroka_map_from_contemporary_newspaper.jpg
+61. SweetwaterNOW, "The Plot to Divide Wyoming" (10 Wyoming, 4 Montana and 12 South Dakota counties; the Bighorn and Teton ranges and Yellowstone inside): https://www.sweetwaternow.com/the-plot-to-divide-wyoming/
+62. *South Dakota Magazine*, "The State of Absaroka": https://southdakotamagazine.com/2011/07/29/absaroka/
+63. *Cody Enterprise*, column "Do you remember the state of Absaroka?" (Park County's slight part in the movement): https://www.codyenterprise.com/news/opinion/article_d0a8ed60-7be6-11ed-9364-dffb7bee07e9.html
+64. Wikipedia, "Bighorn Basin": https://en.wikipedia.org/wiki/Big_Horn_Basin
+
 ## Verification
 
 Independent check, December 2026. Each line: claim, outcome.
@@ -327,3 +335,46 @@ Independent check, December 2026. Each line: claim, outcome.
 18. Miller's 1935 sales tax: confirmed; was unverified, now sourced [58].
 
 Design section against docs/lore.md: the governor is Miller, who really held office in January 1936; no New Deal agency or law is used as an in-world institution (the Absaroka New Deal grievance is recorded as real history and explicitly replaced in the lore); O'Mahoney and Ross are given non-New Deal reasons to matter; the Equal Rights branch follows the portrayal rules (both directions, entrenchment costs modelled, no rewards from violence). No clear violations found. Judgement calls: the fascist slot is a Fort Warren "military district" with no named leader, which avoids inventing a person but leaves the slot empty; "no Reclamation money" is consistent with the lore because federal spending stops at game start, though Reclamation itself predates the New Deal. All 11 template sections are present.
+
+## 12. Regions
+
+Regions pass, 21 December 2026, for the regional map in docs/design/regions.md. County figures are the 1930 column of
+the Census Bureau's county table [59]; city figures are from section 1.
+
+**Recognised sections in the 1930s.** The state's working divide was between the Union Pacific corridor across the
+south (Cheyenne, Laramie, Rawlins, Rock Springs, Evanston) and the ranching north, which complained that "all of the
+state money and attention" went south and produced Absaroka [45]. Inside the north, the **Bighorn Basin**
+(Big Horn, Park, Washakie and Hot Springs counties; Cody, Powell, Worland, Thermopolis) [64] and the Powder River
+country around Sheridan, Buffalo and Gillette are the named sections. The North Platte valley runs from Carbon
+County through Casper to Goshen and the Nebraska line [16]. The Wind River country (Fremont County) holds
+the reservation [47]. The Union Pacific coal towns of Sweetwater County formed their own world [19][39].
+
+**Absaroka's counties.** Sources give the plan as 10 Wyoming, 4 Montana and 12 South Dakota counties, with the
+Bighorn and Teton ranges and Yellowstone inside [61], and say its line "cut a straight line through northern
+Wyoming" [62]. The Sheridan Press map of 5 March 1939 [60] shows exactly ten Wyoming counties north of that line:
+**Park** (Cody, with Yellowstone), **Teton** (Jackson), **Big Horn** (Lovell, Greybull, Basin), **Washakie**
+(Worland), **Hot Springs** (Thermopolis), **Sheridan**, **Johnson** (Buffalo), **Campbell** (Gillette), **Crook**
+(Sundance, Moorcroft) and **Weston** (Newcastle). Fremont, Natrona and Niobrara are outside it. Sheridan was the
+centre of the agitation and the proposed capital, and Park County people took little part [63][45]. These ten
+counties held 69,434 people in 1930, plus 200 in the Wyoming part of Yellowstone [59].
+
+| Region | Counties | 1930 population | Share of state | Main city (1930) | Industry and resources | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| Cheyenne and Laramie | Laramie, Albany | 38,886 | 17.2% | Cheyenne (17,361, capital) | The capital, Fort Francis E. Warren, the Union Pacific shops and the university at Laramie [15][17][32] | **Confirmed** |
+| Casper and the North Platte | Natrona, Converse, Platte, Goshen, Carbon, Niobrara | 68,980 | 30.6% | Casper (16,619) | Salt Creek and Teapot Dome oil, the Casper and Parco refineries, the Sunrise iron mine, Goshen's irrigated beet land on the North Platte [16][37][38][40] | **Confirmed**, with Niobrara (Lusk) added |
+| Absaroka | Sheridan, Johnson, Campbell, Big Horn, Park, Washakie, Hot Springs, Crook, Weston, Teton, and the Wyoming part of Yellowstone National Park | 69,634 | 30.9% | Sheridan (8,538) | Ranching, the Sheridan coal mines, the Lovell beet factory, Yellowstone and the Tetons [18][20][36] | **Redrawn.** Crook, Weston and Teton added to follow the 1939 map [60]; Teton moves here from the western region |
+| Rock Springs and the West | Sweetwater, Uinta, Lincoln, Sublette, Fremont | 48,065 | 21.3% | Rock Springs (8,440) | The Union Pacific coal mines, the Wind River reservation, the Mormon border belt **(unverified)** [19][39][47] | **Redrawn.** Teton out (to Absaroka); Sublette, missing from the proposal, added |
+
+Total 225,565, which matches the state's 1930 census total [59][2]. The **Stake** region of the North Platte is
+confirmed: every Wyoming county on the river (Carbon, Natrona, Converse, Platte, Goshen) is in it.
+
+**Border counties:**
+- **Teton:** in Absaroka on the 1939 map [60] and named among its ranges [61], though Jackson Hole looks to Idaho and the west by road. It has only 2,003 people and may share a province with Yellowstone; following the map keeps Absaroka historical.
+- **Crook and Weston:** the Black Hills side of Wyoming, in Absaroka on the map [60]; without them the region would stop at the Powder River, which the movement's own line did not.
+- **Fremont:** Lander, Riverton and Wind River lie just outside the Absaroka line [60]; the railway runs to Casper, but the county is placed with the west, as proposed, to keep the reservation and the Wind River valley together.
+- **Carbon:** Rawlins is a Union Pacific town like Rock Springs, but the North Platte rises through Saratoga and Seminoe in Carbon County, so it stays with the stake region.
+- **Niobrara:** Lusk sits outside Absaroka and between Casper and the Nebraska line; placed with Casper.
+- **Sublette:** the upper Green River ranch county (created 1921), placed with the west by geography.
+
+Province counts per region were not checked against the 13 provinces of state 381; Cheyenne and Laramie is two
+counties and may be only one or two provinces.

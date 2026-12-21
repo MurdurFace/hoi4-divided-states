@@ -384,6 +384,13 @@ Web
 59. 1936 Northeastern United States flood: https://en.wikipedia.org/wiki/1936_Northeastern_United_States_flood
 60. Bethlehem Fairfield Shipyard: https://en.wikipedia.org/wiki/Bethlehem_Fairfield_Shipyard
 61. Mount Vernon Conference (1785 compact): https://en.wikipedia.org/wiki/Mount_Vernon_Conference
+62. Richard L. Forstall, US Census Bureau, "Population of Counties by Decennial Census: 1900 to 1990" (1995), 1930 column; copy held by NBER: https://data.nber.org/census/population/cencounts/1900-90.txt
+63. Federal Writers' Project, *Maryland: A Guide to the Old Line State* (1940), scanned text: https://archive.org/details/marylandaguideto012121mbp
+64. Federal Writers' Project, *Delaware: A Guide to the First State* (1938), scanned text: https://archive.org/details/in.ernet.dli.2015.152223
+65. Wikipedia, "Southern Maryland": https://en.wikipedia.org/wiki/Southern_Maryland ; "Western Maryland": https://en.wikipedia.org/wiki/Western_Maryland ; "Eastern Shore of Maryland": https://en.wikipedia.org/wiki/Eastern_Shore_of_Maryland
+66. Wikipedia, "Maryland-National Capital Park and Planning Commission" (formed 1927 for Montgomery and Prince George's): https://en.wikipedia.org/wiki/Maryland-National_Capital_Park_and_Planning_Commission ; "Washington Suburban Sanitary Commission" (1918): https://en.wikipedia.org/wiki/Washington_Suburban_Sanitary_Commission
+67. Wikipedia town pages, historical population tables (1930 figures): Salisbury https://en.wikipedia.org/wiki/Salisbury,_Maryland ; Hagerstown https://en.wikipedia.org/wiki/Hagerstown,_Maryland ; Frederick https://en.wikipedia.org/wiki/Frederick,_Maryland ; Dover https://en.wikipedia.org/wiki/Dover,_Delaware ; Middletown https://en.wikipedia.org/wiki/Middletown,_Delaware ; Odessa https://en.wikipedia.org/wiki/Odessa,_Delaware ; Townsend https://en.wikipedia.org/wiki/Townsend,_Delaware
+68. Wikipedia, "Chesapeake and Delaware Canal": https://en.wikipedia.org/wiki/Chesapeake_%26_Delaware_Canal
 
 ## Verification
 
@@ -422,3 +429,69 @@ Lore check of section 10:
 - Portrayal rules: entrenchment has modelled costs, no reward from violence, no invented atrocities, critical framing stated. No violation found.
 
 Template check: all 11 sections are present.
+
+## 12. Regions
+
+Regions pass, 21 December 2026, for [docs/design/regions.md](../../design/regions.md). County figures are the 1930
+census as compiled in the Census Bureau's county series [62]. The county sums match the state totals exactly:
+Maryland 1,631,526 [3][62] and Delaware 238,380 [25][62]. The District of Columbia stays one region of its own
+and is not counted here.
+
+### Maryland
+
+**Recognised sections.** The Federal Writers' Project guide of 1940 divides the state into "four principal
+regions": southern Maryland and the Eastern Shore on the Coastal Plain, the north-central region on the Piedmont,
+and mountainous Western Maryland [63]. The guide counts the tobacco country of Prince George's and southern Anne
+Arundel as southern Maryland, and pairs "the Eastern Shore and southern Maryland" as the counties where Black
+Marylanders still lived as oyster shuckers, crab pickers and farm hands [63]. Present usage is narrower: the state
+defines Southern Maryland as Calvert, Charles and St. Mary's; Western Maryland is usually Washington, Allegany and
+Garrett, with Frederick sometimes added; the Eastern Shore is normally nine counties [65]. The four proposed regions
+are the guide's four, with Baltimore standing for the north-central region.
+
+| Region | Counties | 1930 population | Share of state | Main city (1930 population) | Industry and resources | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| Baltimore and Annapolis | Baltimore City, Baltimore, Anne Arundel, Harford, Howard, Carroll | 1,068,356 | 65.5% | Baltimore (804,874) [3]; Annapolis is the capital (1930 figure not checked) | Sparrows Point steel and shipyard, Martin at Middle River, the port and the B&O, Edgewood, Aberdeen, Fort Meade [37][38][40][41][42][46][50] | **Confirmed.** Carroll, not named in regions.md, is added: it is Piedmont farmland in Baltimore's orbit and belongs to the guide's north-central region [63]. |
+| Southern Maryland | Prince George's, Montgomery, Charles, St. Mary's, Calvert | 150,184 | 9.2% | No town of size; the largest was not checked **(unverified)** | Tobacco [63]; Potomac and Bay oyster grounds [56]; the Indian Head powder works [54] | **Confirmed**, with Montgomery added (see border counties). Stays the Oyster Wars stake. |
+| The Eastern Shore | Cecil, Kent, Queen Anne's, Talbot, Caroline, Dorchester, Wicomico, Somerset, Worcester | 193,658 | 11.9% | Salisbury (10,997) [67] | Oysters, crabs, canning and truck farming [63] | **Confirmed.** The nine counties as normally counted [65]. Salisbury's figure is now sourced, so its **(unverified)** mark in regions.md can go. |
+| Western Maryland | Frederick, Washington, Allegany, Garrett | 219,328 | 13.4% | Cumberland (37,747) [3]; Hagerstown (30,851) [67] | The artificial silk works at Cumberland [11] (Celanese **(unverified)**); Fairchild at Hagerstown [45]; the B&O and Western Maryland lines [46]; Georges Creek coal **(unverified)** | **Confirmed.** Frederick (Frederick city 14,434 [67]) is a border county. |
+
+**The stake.** The Oyster Wars were fought on the Bay as well as the Potomac [56]. Southern Maryland holds
+Maryland's whole Potomac shore, from the District line down to Point Lookout, so it stays the right stake; the
+Eastern Shore remains the alternative named in regions.md. No source found argues against it.
+
+**Border counties.**
+- **Montgomery.** Piedmont country, part of the guide's north-central region by soil [63], so Baltimore and
+  Annapolis or Western Maryland would also fit. Placed in Southern Maryland because Montgomery and Prince George's
+  were already run together as the Maryland suburbs of Washington, under the Washington Suburban Sanitary
+  Commission from 1918 and the Maryland-National Capital Park and Planning Commission from 1927 [66], and because
+  it carries the stake region up the whole Maryland bank of the Potomac. It holds 49,206 of the region's people;
+  without it Southern Maryland has 100,978 (6.2 percent of the state).
+- **Prince George's.** In the 1940 guide's southern Maryland (tobacco country) [63], outside the present state
+  definition [65]. Placed in Southern Maryland: it faces Alexandria across the Potomac.
+- **Anne Arundel.** Its southern half is tobacco country [63], but Annapolis and the Baltimore side tie it north.
+  Kept with Baltimore as regions.md proposes, so the capital sits in the capital region.
+- **Frederick.** Often left out of Western Maryland today [65]. Kept there for Hagerstown, the B&O line west and
+  the Catoctin and South Mountain ridges; the alternative is Baltimore and Annapolis.
+- **Cecil.** At the head of the Bay on the Baltimore to Wilmington railway, but normally counted with the Eastern
+  Shore [65]. Kept there.
+
+### Delaware
+
+**Recognised sections.** The 1938 guide speaks of "lower Delaware" and of Kent and Sussex as "the lower counties",
+the name the three counties carried under Penn, and sets the Piedmont country of northern New Castle, with
+Pennsylvania's plants, against the southern flora of lower Delaware [64]. The Chesapeake and Delaware Canal crosses
+New Castle County from Delaware City to the Elk River [68]. A 1930s use of "below the canal" as a regional name was
+not found **(unverified)**.
+
+| Region | Counties | 1930 population | Share of state | Main city (1930 population) | Industry and resources | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| Wilmington and New Castle | New Castle | 161,032 | 67.6% | Wilmington (106,597) [25] | DuPont, Hercules and Atlas Powder [27]; Wilmington shipbuilding and railcar building **(unverified)** | **Confirmed.** Stake of the Twelve-Mile Circle and the Lower Delaware. |
+| Kent and Sussex | Kent, Sussex | 77,348 | 32.4% | Dover (4,800), the state capital [64][67] | Farming and orchards [64]; Sussex poultry **(unverified)** | **Confirmed.** Dover's figure is now sourced, so its **(unverified)** mark in regions.md can go. |
+
+The capital, Dover, lies in Kent and Sussex, not in the Wilmington region. Under regions.md section 4 Delaware's
+capital region is therefore Kent and Sussex, and the disputed region is the industrial one.
+
+**Border.** The figures put all of New Castle County in the northern region. A line on the canal itself would move
+the county's southern hundreds (Appoquinimink, Blackbird and the southern part of St. Georges **(unverified)**) to
+Kent and Sussex. Their 1930 total was not found **(unverified)**; the three towns there, Middletown (1,247), Odessa
+(385) and Townsend (421), had 2,053 between them [67]. The province border will decide which way that strip goes.

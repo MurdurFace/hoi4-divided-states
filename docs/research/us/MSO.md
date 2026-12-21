@@ -285,6 +285,12 @@ Everything in this section is invented for the mod and follows docs/lore.md. No 
 64. Missouri's at-large congressional district: https://en.wikipedia.org/wiki/Missouri%27s_at-large_congressional_district
 65. American Legion: https://en.wikipedia.org/wiki/American_Legion
 66. Museum of Missouri Military History, Harold Brown collection: https://missourioverthere.org/explore/collections/brown-harold-collection ; Park's order of 2 December 1936: https://missourioverthere.org/explore/collections/brown-harold-collection/guy-b-park-general-order-december-2-1936
+67. US Census Bureau, "Missouri: Population of Counties by Decennial Census, 1900 to 1990", compiled by Richard L. Forstall (1995), 1930 column (St. Louis city listed separately from St. Louis County); archived copy: https://web.archive.org/web/2010/http://www.census.gov/population/cencounts/mo190090.txt
+68. Little Dixie (Missouri), citing the 1948 Missouri Historical Review definition of 13 counties: https://en.wikipedia.org/wiki/Little_Dixie_(Missouri)
+69. Ozarks: https://en.wikipedia.org/wiki/Ozarks
+70. Tri-State district (Joplin lead and zinc): https://en.wikipedia.org/wiki/Tri-State_district
+71. City articles, historical population tables (1930 figures): https://en.wikipedia.org/wiki/St._Joseph,_Missouri ; https://en.wikipedia.org/wiki/Springfield,_Missouri ; https://en.wikipedia.org/wiki/Joplin,_Missouri ; https://en.wikipedia.org/wiki/University_City,_Missouri ; https://en.wikipedia.org/wiki/Jefferson_City,_Missouri ; https://en.wikipedia.org/wiki/Cape_Girardeau,_Missouri ; https://en.wikipedia.org/wiki/Sikeston,_Missouri ; https://en.wikipedia.org/wiki/Kennett,_Missouri ; https://en.wikipedia.org/wiki/Caruthersville,_Missouri ; https://en.wikipedia.org/wiki/Poplar_Bluff,_Missouri ; https://en.wikipedia.org/wiki/Hannibal,_Missouri ; https://en.wikipedia.org/wiki/Sedalia,_Missouri ; https://en.wikipedia.org/wiki/Moberly,_Missouri ; https://en.wikipedia.org/wiki/Columbia,_Missouri ; https://en.wikipedia.org/wiki/Kansas_City,_Missouri
+72. Missouri Attorney General, opinion of 24 February 1950 to Kirkland (Kansas City's limits extended north into Clay County as of 1 January 1950), seen as a search summary only: https://ago.mo.gov/wp-content/uploads/attachments/049_1950_0224_Kirkland.pdf ; with Kansas City Public Library, "Kansas City vs. North Kansas City: 1940s Political Tussle for (More) Space on the Map": https://www.kclibrary.org/blog/kansas-city-vs-north-kansas-city-1940s-political-tussle-more-space-map
 
 Leads not read, for a second pass: Missouri State Archives, Adjutant General record group finding aid (https://www.sos.mo.gov/CMSImages/Archives/resources/findingaids/RG133.02.pdf); Truman Library, Missouri National Guard records (https://www.trumanlibrary.gov/guard.htm); National Guard Bureau annual reports (nationalguard.mil, Historical Publications); State Historical Society of Missouri German-American research guide (https://shsmo.org/research/guides/german-american).
 
@@ -336,3 +342,55 @@ Lore check (docs/lore.md): Park is the real January 1936 governor; no New Deal a
 - Section 5 mentions Roosevelt's real vote shares and section 3 the real federal relief context as history, labelled as contrast; left in place.
 
 All 11 template sections are present.
+
+## 12. Regions
+Regions pass, 21 December 2026, for the regional map in docs/design/regions.md. County populations are the 1930
+census figures as compiled by the Census Bureau [67]; city figures are from each city's historical population table [2][71].
+
+### Kansas City
+Kansas City (state 1091) is already split off and stays as it is. In `data/splits.toml` it is one province (10717)
+carrying the city's own 1930 population, 399,746 [2][71], not a set of counties. In 1930 the city lay inside Jackson
+County: its limits were first extended north into Clay County as of 1 January 1950 [72]. That no part of the city
+lay outside Jackson County before then is **(unverified)**, since the 1950 sources speak of that annexation and not of
+any earlier one. So Kansas City's piece holds part of one county, Jackson. The rest of Jackson County (70,708 people,
+Independence and the county outside the city limits) is counted below in North and Central Missouri, and the rest of
+the state comes to 3,229,621, the figure in `data/splits.toml`. If province 10717 also covers Clay, Platte or eastern
+Jackson on the map, those people should move with it; which counties the province covers was not checked **(unverified)**.
+
+### Recognised sections in the 1930s
+- **The "three Missouris"**: St. Louis, Kansas City and "outstate" rural Missouri, which resented both (section 5) [20][21].
+- **Little Dixie**: the Southern-settled counties along the Missouri River and north to the Mississippi. The Missouri Historical Review defined it in 1948 as Audrain, Boone, Callaway, Chariton, Howard, Lincoln, Pike, Marion, Monroe, Ralls, Randolph, Saline and Shelby [68].
+- **The Bootheel**: strictly Dunklin, New Madrid and Pemiscot, but used locally for the whole south-eastern lowland, taking in parts of Butler, Mississippi, Ripley, Scott and Stoddard and the southern edges of Cape Girardeau and Bollinger [29]. Plantation cotton arrived only in the 1920s [29].
+- **The Ozarks**: the southern half of the state, a name in use since the 1820s [69].
+- **The Lead Belt**: the Southeast Missouri lead district, spread over Bollinger, Crawford, Dent, Iron, Jefferson, Madison, Perry, Reynolds, St. Francois, Ste. Genevieve, Shannon and Washington, with the Old Lead Belt around Bonne Terre and Desloge [32].
+- **The Tri-State district**: Joplin's lead and zinc field, shared with Kansas and Oklahoma [70].
+
+### Regions
+Shares are given of the whole state and, in brackets, of Missouri without Kansas City.
+
+| Region | Counties | 1930 population | Share of state | Main city (1930) | Industry and resources | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| St. Louis | St. Louis city, St. Louis County, St. Charles, Jefferson (4) | 1,085,470 | 29.9% (33.6%) | St. Louis (821,960); University City 25,809 | The seventh manufacturing city [12]; Curtiss-Wright at Lambert Field [46]; Monsanto, Anheuser-Busch [12][50]; Jefferson Barracks [53] | **Confirmed** |
+| The Bootheel (**Stake**) | Butler, Cape Girardeau, Dunklin, Mississippi, New Madrid, Pemiscot, Scott, Stoddard (8) | 228,372 | 6.3% (7.1%) | Cape Girardeau (16,227); Poplar Bluff 7,551, Sikeston 5,676, Caruthersville 4,781, Kennett 4,128 | Plantation cotton on tenant labour [29]; the 1939 roadside demonstration [27] | **Confirmed**, kept whole for the Bootheel dispute |
+| Ozarks and the Lead Belt | Barry, Barton, Benton, Bollinger, Camden, Carter, Cedar, Christian, Crawford, Dade, Dallas, Dent, Douglas, Franklin, Gasconade, Greene, Hickory, Howell, Iron, Jasper, Laclede, Lawrence, Madison, Maries, McDonald, Miller, Morgan, Newton, Oregon, Ozark, Perry, Phelps, Polk, Pulaski, Reynolds, Ripley, Shannon, St. Francois, Ste. Genevieve, Stone, Taney, Texas, Washington, Wayne, Webster, Wright (46) | 775,355 | 21.4% (24.0%) | Springfield (57,527); Joplin 33,454 | The Old Lead Belt and St. Joseph Lead [32]; Joplin lead and zinc [70]; Bagnell Dam [45]; hill farms; Fort Leonard Wood from 1940 [60] | **Confirmed** |
+| North and Central Missouri | Adair, Andrew, Atchison, Audrain, Bates, Boone, Buchanan, Caldwell, Callaway, Carroll, Cass, Chariton, Clark, Clay, Clinton, Cole, Cooper, Daviess, DeKalb, Gentry, Grundy, Harrison, Henry, Holt, Howard, Jackson (outside Kansas City), Johnson, Knox, Lafayette, Lewis, Lincoln, Linn, Livingston, Macon, Marion, Mercer, Moniteau, Monroe, Montgomery, Nodaway, Osage, Pettis, Pike, Platte, Putnam, Ralls, Randolph, Ray, Saline, Schuyler, Scotland, Shelby, St. Clair, Sullivan, Vernon, Warren, Worth (57) | 1,140,424 | 31.4% (35.3%) | Jefferson City (21,596), the capital; St. Joseph 80,935, Hannibal 22,761, Sedalia 20,806, Columbia 14,967, Moberly 13,772 | Corn, hogs, cattle and mules [29][31]; the Moberly and Macon coal [34]; Hirth's Missouri Farmers Association [20] | **Confirmed**, and extended to the west-central prairie and the rest of Jackson County, which the proposal did not name |
+| Kansas City (1091, unchanged) | Part of Jackson | 399,746 | 11.0% | Kansas City (399,746) | See section 3 | Unchanged |
+
+The five parts sum to 3,629,367, the state's 1930 total [2][67]. The county figures agree with that total exactly
+(Jackson County's 470,454 is split as 399,746 for the city and 70,708 for the rest).
+
+The city figures fill the gap in section 1: after Kansas City came St. Joseph 80,935, Springfield 57,527, Joplin 33,454
+and University City 25,809 [71], the order the dossier gave. Jefferson City had 21,596 [71]. St. Joseph, not the
+capital, is the largest city of North and Central Missouri.
+
+### Border counties
+- **Jefferson**: in the St. Louis region as proposed, though its southern part is in the lead district [32].
+- **Franklin**: on the edge of the St. Louis area and of the Ozarks; placed in the Ozarks with its Gasconade neighbours. It could join St. Louis if that region needs room.
+- **Cape Girardeau**: only its southern edge is in the lowlands [29]; the county is kept in the Bootheel, as proposed, so the region has a town of any size. Without it the main city would be Poplar Bluff or Sikeston.
+- **Butler**: partly lowland [29], with Poplar Bluff on the edge of the Ozarks; placed in the Bootheel.
+- **Bollinger, Ripley**: partly lowland [29] but mostly hills; placed in the Ozarks.
+- **Ste. Genevieve, Perry**: Mississippi river counties and part of the lead district [32]; placed in the Ozarks and the Lead Belt.
+- **Barton, Vernon, Bates**: prairie counties of the south-west and west. Barton (with the Mindenmines coal strike of 1934 [34]) went with Joplin to the Ozarks; Vernon and Bates went north with the west-central prairie.
+- **Benton, Morgan, Camden, Miller**: the Lake of the Ozarks [45]; all four placed in the Ozarks.
+- **Lincoln, Pike, Warren, Montgomery**: the counties nearest St. Louis on the north side of the Missouri; Lincoln and Pike are Little Dixie [68]. All four placed in North and Central; Warren and St. Charles's other neighbours could join St. Louis.
+- **Clay, Platte, Cass**: Kansas City's Missouri hinterland; placed in North and Central (see the Kansas City note above).

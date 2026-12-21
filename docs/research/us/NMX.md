@@ -263,6 +263,14 @@ Added in the verification pass:
 62. Leonard Wood (children, including Osborne Cutler Wood): https://en.wikipedia.org/wiki/Leonard_Wood
 63. Window Rock, Arizona: https://en.wikipedia.org/wiki/Window_Rock,_Arizona
 
+Added in the regions pass (section 12), opened and read unless noted:
+
+64. U.S. Bureau of the Census, "Population of Counties by Decennial Census: 1900 to 1990", New Mexico, compiled by Richard L. Forstall (1995); 1930 column, read through the Internet Archive copy: https://web.archive.org/web/2015/http://www.census.gov/population/cencounts/nm190090.txt
+65. Wikipedia city articles, historical population tables (1930 figures): https://en.wikipedia.org/wiki/Las_Cruces,_New_Mexico , https://en.wikipedia.org/wiki/Raton,_New_Mexico , https://en.wikipedia.org/wiki/Las_Vegas,_New_Mexico , https://en.wikipedia.org/wiki/Clovis,_New_Mexico , https://en.wikipedia.org/wiki/Tucumcari,_New_Mexico , https://en.wikipedia.org/wiki/Silver_City,_New_Mexico , https://en.wikipedia.org/wiki/Deming,_New_Mexico
+66. Wikipedia, "Llano Estacado" (opened), and "Texico, New Mexico" (seen through a search summary only): https://en.wikipedia.org/wiki/Llano_Estacado , https://en.wikipedia.org/wiki/Texico,_New_Mexico
+67. Wikipedia, "Mesilla Valley": https://en.wikipedia.org/wiki/Mesilla_Valley
+68. Wikipedia, "El Paso, Texas" (history section, El Paso and Northeastern Railway): https://en.wikipedia.org/wiki/El_Paso,_Texas
+
 ## Verification
 Independent check, 20 December 2026. Pages were opened directly; the search allowance ran out after three searches, so several follow-ups (adjutant general in 1936, Sage, the Aztec trial) could not be pursued.
 
@@ -294,3 +302,61 @@ Lore check (docs/lore.md):
 - Judgement calls for the lore owner: (a) Hatch's and Chávez's Senate seats and Dempsey's House seat all date from after July 1932, and Chávez was appointed only after Cutting's death; the dossier assumes these stand. (b) Cutting's 1935 death is kept as real. (c) Goddard's return to Roswell in autumn 1934 depends on private Guggenheim money surviving the worse Depression of this timeline. (d) Thomas Dodge as council chairman to 1936 is real, but the council's dealings in those years were with Collier's Indian Office, so his position here needs its own explanation. (e) The spirit "Martial Law in the Coalfield" implies a continuing occupation in 1936; in real history the Guard left in early 1934, so a continuing garrison is an invention and should be labelled as one. (f) The deportation direction of the coalfield branch presumes some body able to deport after the federal immigration service is gone.
 
 Template check: all 11 sections are present (1 Snapshot, 2 People, 3 Economy, 4 Military, 5 Politics and tensions, 6 Timeline, 7 Identity, 8 Neighbours, 9 Sensitive history, 10 Design proposals, 11 Sources). Still missing inside section 2: a confirmed chief of army, the 3 to 5 generals and the high command candidates the template asks for, and any fascist leader.
+
+## 12. Regions
+Regions pass, 21 December 2026, for the regional map in docs/design/regions.md. County populations are the 1930
+census figures as compiled by the Census Bureau [64]; New Mexico had 31 counties in 1930 (Los Alamos and Cibola came
+later, and show no 1930 figure in that table) [64]. City figures are from [6][7][8][9][10][11] and each city's
+historical population table [65].
+
+### Recognised sections in the 1930s
+- **The Rio Grande valley and the Hispano north**: Santa Fe, Taos and Rio Arriba, with Albuquerque below them, the
+  old core of the province [5][47]. The colonial names Río Arriba and Río Abajo for the upper and lower valley are
+  well known, but no source for them was opened in this pass **(unverified)**.
+- **The eastern plains and the Llano Estacado**: the Staked Plains reach from north-west Texas into eastern New Mexico
+  [66]. Their towns face Texas across the line: Texico in Curry County is named for both states and is the twin of
+  Farwell, Texas (seen through a search summary [66]).
+- **The Pecos valley**: Roswell and Carlsbad [8][11].
+- **"Little Texas"** for the south-east: no source using the name was found in this pass, in either a search or the
+  pages read, so it stays **(unverified)**. The section itself is real; the name is not yet proven.
+- **The Mesilla Valley**: the Rio Grande valley from Radium Springs down to the west side of El Paso, the farm land of
+  the Elephant Butte project [67][41].
+- **The north-east**: the Raton coal country and the Santa Fe main line [38], and the north-eastern counties of the
+  Dust Bowl **(unverified)**.
+
+### Regions
+| Region | Counties | 1930 population | Share of state | Main city (1930) | Industry and resources | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| Rio Grande Heartland | Bernalillo, Catron, McKinley, Rio Arriba, Sandoval, San Juan, Santa Fe, Socorro, Taos, Torrance, Valencia (11) | 185,608 | 43.8% | Albuquerque (26,570) [6]; Santa Fe 11,176 [7], Gallup 5,992 [9] | The capital; Albuquerque's railway shops **(unverified)** and sanatoria [6]; Gallup coal at Gamerco [39]; the Pueblos and the eastern Navajo country [43][26] | **Confirmed**, filled out with Catron, Sandoval, San Juan, Socorro and Torrance, which the proposal did not name |
+| Raton and the North-East | Colfax, Guadalupe, Harding, Mora, Quay, San Miguel, Union (7) | 86,427 | 20.4% | Raton (6,090) [65]; Las Vegas 4,719 (the city only; the adjoining town is not included) [65], Tucumcari 4,143 [65] | Dawson coking coal, Phelps Dodge [38]; the Santa Fe line over Raton Pass **(unverified)**; ranching | **Confirmed**, with Harding and Guadalupe added. The **Stake** is intact: Colfax holds Raton Pass and Dawson |
+| Little Texas | Chaves, Curry, De Baca, Eddy, Lea, Lincoln, Roosevelt (7) | 78,544 | 18.6% | Roswell (11,173) [8]; Clovis 8,027 [65], Carlsbad 3,708 [11], Hobbs 598 [10] | Hobbs oil [10]; Carlsbad potash [11]; Goddard's Roswell workshop [33]; plains farming and ranching | **Confirmed** as a section, with De Baca and Lincoln added; the name stays **(unverified)**. The **Stake** is intact |
+| Lower Rio Grande | Doña Ana, Grant, Hidalgo, Luna, Otero, Sierra (6) | 72,738 | 17.2% | Las Cruces (5,811) [65]; Silver City 3,519, Deming 3,377 [65] | Elephant Butte and the irrigated Mesilla Valley [41][67]; Chino copper [40]; Columbus, raided in 1916 [27] | **Confirmed**, with Otero added. The **Stake** is intact |
+
+The four regions sum to 423,317, the state's 1930 total [5][64]. The county figures agree with that total exactly.
+
+The proposal named 21 of the 31 counties. The other ten (Catron, De Baca, Guadalupe, Harding, Lincoln, Otero,
+Sandoval, San Juan, Socorro, Torrance) were placed by drainage and neighbours, as listed below.
+
+Lea County counted only 6,144 people in 1930, after the Hobbs boom had collapsed [10][64]; the oil region's weight in
+1936 is in its wells, not its people.
+
+The ladder of stakes for Texas's claim (Little Texas, then Raton and the North-East, then the heartland) fits the
+counties: Little Texas and the Lower Rio Grande both border Texas, Raton and the North-East borders the Texas
+Panhandle through Union and Quay, and the heartland does not touch Texas at all.
+
+### Border counties
+- **Socorro and Catron**: the middle Rio Grande and the western mountains. Placed in the heartland because Socorro
+  sits on the valley above Elephant Butte; both could join the Lower Rio Grande, which would then reach the dam's
+  whole reservoir.
+- **Otero**: the Tularosa basin and Alamogordo, reached from El Paso by the El Paso and Northeastern, chartered in
+  1897 to carry the resources of south-eastern New Mexico [68]. Placed in the Lower Rio Grande; it could go to Little
+  Texas.
+- **Lincoln**: mountain ranching country east of the Tularosa basin, draining towards the Pecos at Roswell
+  **(unverified)**. Placed in Little Texas; it could go to the heartland.
+- **Guadalupe and De Baca**: both on the Pecos. De Baca (Fort Sumner) went to Little Texas with the lower Pecos;
+  Guadalupe (Santa Rosa) went to Raton and the North-East with the plains north of it.
+- **Quay and Curry**: Curry was cut from Quay and Roosevelt in 1909 (county histories seen through a search summary
+  **(unverified)**). Quay went north-east with Tucumcari, Curry to Little Texas with Clovis.
+- **Torrance**: the Estancia valley east of the Manzanos. Placed in the heartland; it could go north-east.
+- **San Miguel**: Las Vegas is Hispano country tied to Santa Fe, but the proposal puts it in the north-east, and it
+  stays there.

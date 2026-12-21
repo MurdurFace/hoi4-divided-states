@@ -384,6 +384,13 @@ Everything in this section is invented for the mod. It follows docs/lore.md: Hoo
 84. https://en.wikipedia.org/wiki/Morris_B._Payne
 85. https://en.wikipedia.org/wiki/Edward_C._Kalbfus
 86. https://en.wikipedia.org/wiki/1936_United_States_Senate_elections
+87. US Bureau of the Census, "Population of Counties by Decennial Census, 1900 to 1990", compiled by Richard L. Forstall (1995), 1930 columns for Massachusetts, Maine, New Hampshire and Connecticut: http://web.archive.org/web/2015/http://www.census.gov/population/cencounts/ma190090.txt , .../me190090.txt , .../nh190090.txt and .../ct190090.txt (archived copies; the census.gov addresses no longer resolve)
+88. Federal Writers' Project, *Massachusetts: A Guide to Its Places and People* (Houghton Mifflin, 1937), full text at https://archive.org/details/massachusettsgui00federich (searched as OCR text)
+89. Federal Writers' Project, *Maine: A Guide 'Down East'* (Houghton Mifflin, 1937), full text at https://archive.org/details/maineguidedownea00federich (searched as OCR text)
+90. Federal Writers' Project, *New Hampshire: A Guide to the Granite State* (Houghton Mifflin, 1938), full text at https://archive.org/details/newhampshireguid00federich (searched as OCR text)
+91. Federal Writers' Project, *Connecticut: A Guide to Its Roads, Lore, and People* (Houghton Mifflin, 1938), full text at https://archive.org/details/connecticut00federich (searched as OCR text)
+92. https://en.wikipedia.org/wiki/Plymouth_Colony
+93. 1930 census figures from the historical population tables of https://en.wikipedia.org/wiki/Portland,_Maine , https://en.wikipedia.org/wiki/Bangor,_Maine , https://en.wikipedia.org/wiki/Lewiston,_Maine , https://en.wikipedia.org/wiki/Augusta,_Maine , https://en.wikipedia.org/wiki/Biddeford,_Maine , https://en.wikipedia.org/wiki/Kittery,_Maine , https://en.wikipedia.org/wiki/Manchester,_New_Hampshire , https://en.wikipedia.org/wiki/Nashua,_New_Hampshire , https://en.wikipedia.org/wiki/Concord,_New_Hampshire , https://en.wikipedia.org/wiki/Portsmouth,_New_Hampshire , https://en.wikipedia.org/wiki/Dover,_New_Hampshire , https://en.wikipedia.org/wiki/Brockton,_Massachusetts , https://en.wikipedia.org/wiki/Pittsfield,_Massachusetts , https://en.wikipedia.org/wiki/Stamford,_Connecticut and https://en.wikipedia.org/wiki/New_London,_Connecticut
 
 ## Verification
 
@@ -417,3 +424,136 @@ Lore and portrayal check of section 10:
 - Portrayal rules: the fascist path lists its costs and the Guard-against-strikers option is barred from giving rewards; no violation found.
 - Judgement calls for the designer: (a) Vermont's old-age pension and unemployment compensation laws under Smith were in reality passed in the wake of the federal Social Security Act and may not belong in the lore at all; (b) the Fore River cruiser Vincennes and the later destroyer classes named as ship-name sources were funded by federal programmes after 1933 and might not exist; (c) the Council of Governors mechanic replays the real 1936 results, in which Green and Bridges left for the US Senate, so their departures need another reason; (d) Walsh and Lodge are prominent as (future) US senators and need regional offices; (e) Conner and Kalbfus are both out-of-state officers under the home-state rule; (f) the Nye Committee reference in section 8 assumes the committee was sitting under Hoover.
 - Template: all 11 sections are present.
+
+## 12. Regions
+Regions pass of 21 December 2026, for docs/design/regions.md, which splits New England into its six states and
+then splits four of them. Vermont (359,611 in 1930) and Rhode Island (687,497) stay whole [4]. County figures are
+the 1930 census [87]; each state's counties sum exactly to its 1930 total [4], as noted under each state. The
+nearest period sources are the Federal Writers' Project guides of 1937 and 1938 [88][89][90][91].
+
+### Massachusetts (MAS), three regions
+The 14 counties sum to 4,249,614, the state total [4], with no difference.
+
+**Recognised sections in the 1930s.** The 1937 guide [88] uses "the Greater Boston district" (for the area the
+Boston Elevated served) and the Metropolitan District Commission's reservations; the North Shore and South Shore;
+Cape Cod; the Old Colony (the Old Colony Historical Society at Taunton, the Old Colony railroad and coach lines);
+the "upland region of Central Massachusetts"; and western Massachusetts, with Springfield "The Metropolis of
+Western Massachusetts" and Pittsfield "the commercial gateway to western Massachusetts", the Connecticut Valley
+and the Berkshires [88]. The Old Colony is Plymouth Colony's territory, roughly Plymouth, Barnstable and Bristol
+counties [92]. "South Coast" does not occur in the guide; it is a later name **(date of first use unverified)**.
+
+| Region | Counties | 1930 population | Share of state | Main city (1930) | Industry and resources | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| Greater Boston | Suffolk, Middlesex, Essex, Norfolk | 2,611,926 | 61.5% | Boston 781,188 [4]; also Cambridge 113,643, Somerville 103,908, Lynn 102,320 and Lowell 100,234 [4] | The port and the Boston Navy Yard [64]; Fore River at Quincy [50]; General Electric's River Works at Lynn [88]; Raytheon [40]; shoes at Lynn and Haverhill and mills at Lowell and Lawrence [88] | **Confirmed** |
+| South Coast | Bristol, Plymouth, Barnstable, Dukes, Nantucket | 567,837 | 13.4% | Fall River 115,274 [4]; also New Bedford 112,597 [4] and Brockton 63,797 [93] | Mill towns such as Fall River [18], with New Bedford's mills **(unverified)**; fishing at New Bedford **(unverified)**; Brockton, "City of Shoes" [88]; Cape Cod's resorts [88] | **Confirmed**; "the Old Colony" is the period name |
+| Central and Western Massachusetts | Worcester, Hampden, Hampshire, Franklin, Berkshire | 1,069,851 | 25.2% | Worcester 195,311 [4]; Springfield 149,900 [4]; Pittsfield 49,677 [93] | The Springfield Armory [43]; the Connecticut Valley's power and mills, Holyoke and Turners Falls [88]; General Electric at Pittsfield **(unverified)** | **Confirmed** as a merger of two sections |
+
+- *Greater Boston* matches the guide's Greater Boston district and the Metropolitan District.
+- *South Coast* is the Old Colony plus the islands. The line is supported; the name is anachronistic, and "the Old
+  Colony" would suit a 1936 map better. Dukes and Nantucket, which regions.md does not list, are added here.
+- *Central and Western Massachusetts* joins two sections the guide keeps apart: Worcester County's "Central
+  Massachusetts" and the western counties. The join is forced by the three-region cap for seven provinces, as
+  regions.md says. Worcester, not Springfield, is the larger city.
+
+Border counties:
+- **Plymouth:** Brockton and the South Shore towns look to Boston; the southern half is Old Colony country with
+  Plymouth itself. Placed in the South Coast.
+- **Norfolk:** Quincy, the Fore River yard and the Blue Hills are Greater Boston, though the southern towns are
+  South Shore. Placed in Greater Boston, which keeps the yard there.
+- **Worcester:** central, not western, in 1930s usage [88]; its Blackstone valley towns run towards Providence.
+  Placed with the west under the cap.
+- **Middlesex and Essex:** Lowell, Lawrence and Haverhill are mill cities of the Merrimack, not Boston proper, but
+  both counties reach into the Boston district. Placed in Greater Boston.
+
+### Maine (MNE), three regions
+The 16 counties sum to 797,423, the state total [4], with no difference.
+
+**Recognised sections in the 1930s.** The 1937 guide [89] does not divide the state formally. It speaks of
+southern, central, eastern and northern Maine; of Aroostook, settled by farmers "from southern Maine", where
+potatoes became the great crop; of the Penobscot Bay region; and of the pulp towns, "Winslow, Millinocket, Rumford,
+and Woodland", that "owe their growth almost wholly to the pulp industry" [89]. The guide's own subtitle, "Down
+East", is used for the whole state.
+
+| Region | Counties | 1930 population | Share of state | Main city (1930) | Industry and resources | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| Kittery and York | York | 72,934 | 9.1% | Kittery 4,400 [93], the navy yard town; the county's largest city is Biddeford, 17,633 [93] | The Portsmouth Navy Yard on its Piscataqua islands, "established in 1806" [89][66]; mills at Biddeford and Saco [58] | **Confirmed**; the stake stays intact |
+| Casco Bay and the Androscoggin | Cumberland, Sagadahoc, Androscoggin, Kennebec, Oxford, Franklin, Somerset, Lincoln | 409,510 | 51.4% | Portland 70,810 [93]; also Lewiston 34,948 and Augusta (capital) 17,198 [93] | Bath Iron Works [52]; the Lewiston-Auburn shoe towns [45]; pulp and paper at Rumford and Winslow [89] | **Confirmed**, with Oxford, Franklin, Somerset and Lincoln added |
+| Penobscot and Aroostook | Penobscot, Hancock, Waldo, Washington, Piscataquis, Aroostook, Knox | 314,979 | 39.5% | Bangor 28,749 [89][93] | Pulp and paper at Millinocket (Great Northern Paper), Bucksport and Woodland [89]; Aroostook potatoes [89]; Penobscot Bay limestone and cement [89] | **Confirmed**; Bangor and the paper and potato economy now sourced |
+
+- *Kittery and York* is the whole of York County, since the county table cannot split it. Kittery itself was a
+  town of 4,400 whose village interests "center largely around the Portsmouth Navy Yard" [89].
+- *Casco Bay and the Androscoggin* takes the four counties regions.md names plus the four it leaves out: Oxford
+  and Franklin up the Androscoggin, Somerset up the Kennebec, and Lincoln on the coast next to Sagadahoc.
+- *Penobscot and Aroostook* adds Knox, which regions.md leaves out; Rockland and the islands are on Penobscot Bay.
+  Bangor is the largest city of these counties and the paper and potato economy is confirmed by the guide [89],
+  so the region's **(unverified)** marks in regions.md can be lifted.
+
+Border counties:
+- **York:** the stake. Biddeford and Saco belong to Portland's southern Maine as much as to Kittery, but the
+  county is kept whole and small so that the dispute region is clean.
+- **Kennebec:** Augusta and Waterville sit between the Casco Bay towns and the Penobscot. Placed with Casco Bay,
+  keeping the capital there.
+- **Somerset:** the upper Kennebec and the Moosehead woods, which reach towards Piscataquis. Placed with Casco Bay
+  for the Kennebec valley.
+- **Knox and Lincoln:** neighbouring coastal counties split between the two regions at the Penobscot Bay shore.
+  Knox goes east, Lincoln west.
+
+### New Hampshire (NHA), two regions
+The 10 counties sum to 465,293, the state total [4], with no difference.
+
+**Recognised sections in the 1930s.** The 1938 guide [90] says "New Hampshire divides naturally into six
+geographical districts": the North Country ("wholly embraced within Coos County"), the White Mountain Region, the
+Lakes District, the Connecticut Valley, the Merrimack Valley and the Eastern Slope. The Eastern Slope runs from the
+Lakes District and the Merrimack highlands to the sea, with Rochester, Somersworth and Dover on the eastern rivers
+and "At Portsmouth, on the seacoast, is the State's only harbor"; the Merrimack Valley holds Manchester, Nashua
+and the capital at Concord [90].
+
+| Region | Counties | 1930 population | Share of state | Main city (1930) | Industry and resources | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| Seacoast | Rockingham, Strafford | 92,330 | 19.8% | Portsmouth 14,495 [93]; Dover 13,573 [93] | The state's only harbour [90]; the river mill towns of Dover, Rochester and Somersworth [90]; the navy yard lies across the river in Kittery [66] | **Confirmed**, as the Eastern Slope |
+| Merrimack and the North | Hillsborough, Merrimack, Belknap, Carroll, Cheshire, Coos, Grafton, Sullivan | 372,963 | 80.2% | Manchester 76,834 [93]; also Nashua 31,463 and Concord (capital) 25,228 [93] | Amoskeag's mills at Manchester, closed on 24 December 1935 [44]; Claremont and Keene in the Connecticut Valley [90]; lumber in the North Country [90] | **Confirmed** |
+
+- *Seacoast* is the guide's Eastern Slope by county. It is the claimant's side of the Piscataqua for the
+  Portsmouth Navy Yard dispute.
+- *Merrimack and the North* gathers the other five districts. With four provinces nothing smaller is sensible.
+
+Border counties:
+- **Rockingham:** its western towns (Derry, Salem) lie towards the Merrimack and Lawrence **(unverified as a 1930s
+  tie)**. Placed in the Seacoast whole.
+- **Strafford:** Dover, Rochester and Somersworth are named in the guide's Eastern Slope [90]. Placed in the
+  Seacoast.
+- **Carroll and Belknap:** the Lakes District and the eastern White Mountains, which the guide places north of the
+  Eastern Slope [90]. Placed in the north.
+
+### Connecticut (CNT), two regions
+The 8 counties sum to 1,606,903, the state total [4], with no difference.
+
+**Recognised sections in the 1930s.** The 1938 guide [91] divides the state into the Central Lowland (the
+Connecticut Valley) and "the Eastern and Western Highlands", with the shore and its harbours as a further band. It
+records Fairfield County as New York's commuter belt: at Stamford (46,346 [93]) "104 passenger trains daily carry
+large numbers of commuters to New York and back", and "throughout this area a large proportion of the residents
+are commuters to New York" [91]. Eastern Connecticut is the textile and upland farm country, and the Naugatuck
+Valley the brass country, with the Scovill, American Brass and Chase companies [91].
+
+| Region | Counties | 1930 population | Share of state | Main city (1930) | Industry and resources | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| Hartford and the Valley | Hartford, Tolland, Litchfield | 532,312 | 33.1% | Hartford 164,072 [4] | Pratt & Whitney and Hamilton Standard at East Hartford [32][55][91]; Colt [47]; insurance **(unverified)** | **Redrawn**: the lower Naugatuck goes to the Shore with New Haven County |
+| The Shore | New Haven, Fairfield, New London, Windham, Middlesex | 1,074,591 | 66.9% | New Haven 162,655 [4]; also Bridgeport 146,716 and Waterbury 99,902 [4] | Winchester at New Haven and Remington at Bridgeport [47]; Sikorsky at Stratford [42]; Electric Boat and the submarine base at Groton and New London [54][67]; the Waterbury brass mills [91] | **Confirmed** |
+
+- *Hartford and the Valley*: regions.md gives it "the Naugatuck", but Waterbury and the lower Naugatuck valley
+  are in New Haven County, so by county they fall in the Shore. Only the upper valley (Torrington, in Litchfield)
+  stays with Hartford. If the province map puts Waterbury's province with Hartford, Waterbury's 99,902 people [4]
+  move with it.
+- *The Shore* is the larger region by two to one, because it holds New Haven, Bridgeport and Waterbury. It carries
+  both the arms and shipbuilding of the coast and New York's commuter belt.
+
+Border counties:
+- **New Haven (Waterbury):** see above. Placed in the Shore.
+- **Middlesex:** Middletown lies in the Central Lowland, settled "midway between Hartford and Saybrook" [91], so it
+  could go with Hartford. Placed in the Shore for the lower river and the coast, as regions.md has it.
+- **Windham:** eastern uplands and mill towns [91], drained to Norwich and the Thames. Placed in the Shore with New
+  London.
+- **Tolland:** eastern uplands next to Windham, but in Hartford's orbit. Placed with Hartford.
+
+**Sources for the county figures:** the Census Bureau's county tables, 1930 columns [87]; city figures from [4]
+and the city pages in [93].

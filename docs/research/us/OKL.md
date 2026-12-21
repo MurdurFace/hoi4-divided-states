@@ -250,6 +250,18 @@ Everything in this section is invented for the mod and follows docs/lore.md. No 
 60. Wikipedia, "Roy Hoffman (general)": https://en.wikipedia.org/wiki/Roy_Hoffman_(general)
 61. Wikipedia, "Henry W. Butner": https://en.wikipedia.org/wiki/Henry_W._Butner
 
+Added in the regions pass (section 12), all opened and read:
+
+62. U.S. Bureau of the Census, "Population of Counties by Decennial Census: 1900 to 1990", Oklahoma, compiled by Richard L. Forstall (1995); 1930 and 1940 columns, read through the Internet Archive copy: https://web.archive.org/web/2015/http://www.census.gov/population/cencounts/ok190090.txt
+63. Wikipedia city articles, historical population tables (1930 figures): https://en.wikipedia.org/wiki/Lawton,_Oklahoma , https://en.wikipedia.org/wiki/Ardmore,_Oklahoma , https://en.wikipedia.org/wiki/McAlester,_Oklahoma , https://en.wikipedia.org/wiki/Shawnee,_Oklahoma , https://en.wikipedia.org/wiki/Norman,_Oklahoma , https://en.wikipedia.org/wiki/Ponca_City,_Oklahoma , https://en.wikipedia.org/wiki/Bartlesville,_Oklahoma , https://en.wikipedia.org/wiki/Okmulgee,_Oklahoma , https://en.wikipedia.org/wiki/Altus,_Oklahoma , https://en.wikipedia.org/wiki/Duncan,_Oklahoma , https://en.wikipedia.org/wiki/Durant,_Oklahoma , https://en.wikipedia.org/wiki/Woodward,_Oklahoma , https://en.wikipedia.org/wiki/Guymon,_Oklahoma
+64. OHS Encyclopedia, "Little Dixie" (William H. Mullins): https://www.okhistory.org/publications/enc/entry?entry=LI013
+65. Wikipedia, "Little Dixie (Oklahoma)": https://en.wikipedia.org/wiki/Little_Dixie_(Oklahoma)
+66. Wikipedia, "Oklahoma Panhandle": https://en.wikipedia.org/wiki/Oklahoma_Panhandle
+67. Wikipedia, "Greer County, Texas": https://en.wikipedia.org/wiki/Greer_County,_Texas
+68. Wikipedia, "Cherokee Outlet": https://en.wikipedia.org/wiki/Cherokee_Outlet
+69. Federal Writers' Project, *Oklahoma: A Guide to the Sooner State* (1941); full text at the Internet Archive: https://archive.org/details/oklahomaguidetos00writrich
+70. Wikipedia, "List of regions of Oklahoma": https://en.wikipedia.org/wiki/List_of_regions_of_Oklahoma
+
 Base game figures: Hearts of Iron IV, history/states/374-Oklahoma.txt.
 
 ## Verification
@@ -285,3 +297,73 @@ Could not confirm in this pass: McPherren's life dates and the reason his comman
 
 Lore check: Marland was the real governor in January 1936. No New Deal agency or law is used in section 10; Key's federal relief post is already excluded. A note was added that the 1935 oil compact depended on Congress. Judgement calls for the design lead: (a) Hurley really left the War Department in March 1933, but in the lore Hoover's second term runs to late 1935, so his 1936 position needs deciding; (b) Josh Lee and Gomer Smith rose on New Deal-era pension and relief politics and need a state-level reason to matter; (c) the 1936 welfare questions followed the federal Social Security Act and must be rewritten as state measures; (d) the "Blue Cards of Picher" event rests on an unverified item; (e) the swastika-patch event should be worded with care for the Native origin of the symbol.
 
+
+## 12. Regions
+Regions pass, 21 December 2026, for the regional map in docs/design/regions.md. County populations are the 1930
+census figures as compiled by the Census Bureau [62]; Oklahoma had its present 77 counties. City figures are from
+[10][11][27][28] and each city's historical population table [63].
+
+### Recognised sections in the 1930s
+- **The old twin territories**: the line between Oklahoma Territory in the west and Indian Territory in the east was
+  still the deepest division, and the WPA guide (1941) uses "Indian Territory" and "eastern Oklahoma" for the hill
+  country where older customs survived [69]. Indian Territory was the area of the Sequoyah proposal [18].
+- **The Panhandle, or No Man's Land**: Cimarron, Texas and Beaver counties; the Public Land Strip with no government
+  until 1890, briefly self-organised as Cimarron Territory in 1887 [66]. The guide calls it short-grass country [69].
+- **The Cherokee Strip (Cherokee Outlet)**: the 60-mile-wide band along the Kansas line between 96° and 100° W,
+  opened to settlement in 1893 [68][69]. Both names are used throughout the guide, which calls Enid the wheat and milling centre for
+  north-western Oklahoma [69].
+- **Old Greer County**: claimed by Texas until the Supreme Court gave it to the United States on 16 March 1896; it
+  became Greer, Jackson, Harmon and the south-west of Beckham [67].
+- **Little Dixie**: the south-east, defined by the Oklahoma Historical Society as the thirteen counties of the old
+  Third Congressional District (Atoka, Bryan, Carter, Choctaw, Johnston, Latimer, Le Flore, Love, McCurtain,
+  Marshall, Murray, Pittsburg, Pushmataha), Democratic, cotton-growing and with a coal belt [64]. The district dates
+  from 1914 [65], but the name does not appear in the 1941 WPA guide [69], so its use in 1936 stays **(unverified)**.
+- Modern tourism names (Green Country, Choctaw Country, Frontier Country and others [70]) are later and are not used
+  here.
+
+### Regions
+| Region | Counties | 1930 population | Share of state | Main city (1930) | Industry and resources | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| Panhandle and Wheat Belt | Alfalfa, Beaver, Blaine, Cimarron, Custer, Dewey, Ellis, Garfield, Grant, Harper, Kay, Major, Noble, Roger Mills, Texas, Woods, Woodward (17) | 309,991 | 12.9% | Enid (26,399) [28]; Ponca City 16,136, Woodward 5,056, Guymon 2,181 [63] | Wheat and Enid's elevators [28][69]; Champlin at Enid and Continental Oil at Ponca City [8][28]; the Dust Bowl [7][47] | **Redrawn** (extended). The proposal named five counties; the rest of the Cherokee Strip and the western plains counties join them |
+| Central Oklahoma | Canadian, Cleveland, Garvin, Grady, Kingfisher, Lincoln, Logan, McClain, Oklahoma, Payne, Pontotoc, Pottawatomie, Seminole (13) | 668,441 | 27.9% | Oklahoma City (185,389) [10]; Shawnee 23,283, Norman 9,603 [63] | The capital; the Oklahoma City field [46]; the Seminole field [8]; meatpacking and stockyards [10] | **Confirmed**, with Garvin and Pontotoc added |
+| Tulsa and Sequoyah | Adair, Cherokee, Craig, Creek, Delaware, Haskell, Hughes, Mayes, McIntosh, Muskogee, Nowata, Okfuskee, Okmulgee, Osage, Ottawa, Pawnee, Rogers, Sequoyah, Tulsa, Wagoner, Washington (21) | 766,727 | 32.0% | Tulsa (141,258) [11]; Muskogee 32,026 [27], Okmulgee 17,097, Bartlesville 14,763 [63] | Glenn Pool, Burbank and the Osage fields [8]; Phillips at Bartlesville [35]; the Picher lead and zinc field [9]; Spartan Aircraft [34] | **Redrawn** (narrowed). It holds the Cherokee and Creek nations, the Osage and the Quapaw corner; the Choctaw and Chickasaw lands, also part of the Sequoyah proposal [18], go to Red River Country. The largest region by people |
+| Red River Country | Atoka, Beckham, Bryan, Caddo, Carter, Choctaw, Coal, Comanche, Cotton, Greer, Harmon, Jackson, Jefferson, Johnston, Kiowa, Latimer, Le Flore, Love, Marshall, McCurtain, Murray, Pittsburg, Pushmataha, Stephens, Tillman, Washita (26) | 650,881 | 27.2% | Lawton (12,121) [63]; Ardmore 15,741, McAlester 11,804, Altus 8,439, Duncan 8,363, Durant 7,463 [63] | Fort Sill [48]; the Healdton field [8]; Halliburton at Duncan [45]; cotton [64]; the McAlester coal belt [64] | **Redrawn** (extended east). The whole Oklahoma bank of the Red River, Harmon to McCurtain, and all of Little Dixie. The **Stake** is intact and now covers every Red River county, with Old Greer County inside it |
+
+The four regions sum to 2,396,040, the state's 1930 total [20][62]. The county figures agree with that total
+exactly.
+
+**Red River Country** was proposed as the southern tier from Greer County to Bryan (18 counties, 446,324 people).
+Two things argue for running it on to the Arkansas line: Choctaw and McCurtain counties also front the Red River, so
+a stake that stopped at Bryan would leave part of the disputed bank out; and the Historical Society treats Bryan,
+Carter, Love and Marshall as one section with the south-eastern coal and cotton counties [64]. The eight counties
+added (Atoka, Choctaw, Coal, Latimer, Le Flore, McCurtain, Pittsburg, Pushmataha) hold 204,557 people. The
+alternative is to give them to Tulsa and Sequoyah as Five Tribes country, which would make that region 971,284 and
+leave Red River Country at 446,324.
+
+Ardmore (15,741) was larger than Lawton (12,121) in 1930 [63]. The proposal's choice of Lawton rests on Fort Sill
+[48], a fair reason, but Ardmore is the larger city and sits on the Healdton field.
+
+**Greer County** is no longer unverified: the 1896 award, and the counties made from it, are sourced [67]. Greer,
+Harmon, Jackson and Beckham together held 92,017 people in 1930 [62]; Beckham was only partly Old Greer [67].
+
+**The Panhandle's loss**: the three Panhandle counties fell from 30,960 in 1930 to 22,198 in 1940, 28.3 percent,
+by the census table [62]. That is steeper than the 15 to 18 percent quoted in section 3 from [7], which may measure a
+wider area or a shorter span. The Panhandle article gives 21,598 for 1940 [66], which does not match the census
+table's three county figures.
+
+### Border counties
+- **Kay and Noble**: Cherokee Strip wheat counties [68], but Ponca City is an oil town with Continental Oil [8].
+  Placed in the Panhandle and Wheat Belt; Kay could go with Tulsa and Sequoyah.
+- **Pawnee**: partly in the Cherokee Strip's eastern end **(unverified)**, but next to Osage and Tulsa. Placed in Tulsa and Sequoyah.
+- **Payne**: shares the Cushing field with Creek County **(unverified)** and holds Stillwater. Placed in Central
+  Oklahoma.
+- **Custer, Blaine, Dewey, Roger Mills**: the old Cheyenne and Arapaho lands of the western plains. Placed in the
+  Panhandle and Wheat Belt; Custer and Blaine could go to Central Oklahoma.
+- **Washita and Caddo**: second-tier counties of the south-west. Placed in Red River Country with Lawton.
+- **Grady, Garvin, Pontotoc**: Chickasaw Nation lands that look to Oklahoma City (Chickasha, Pauls Valley, Ada).
+  Placed in Central Oklahoma; they could go to Red River Country.
+- **Seminole and Hughes**: the Seminole field and the Seminole and Creek nations. Seminole went to Central Oklahoma
+  for the oil field, as the proposal has it; Hughes went to Tulsa and Sequoyah.
+- **Haskell**: Choctaw Nation, counted in Little Dixie only after 1966 [64]. Placed in Tulsa and Sequoyah with
+  Muskogee.
+- **Le Flore and Latimer**: Little Dixie [64], next to Sequoyah County and Fort Smith. Placed in Red River Country.

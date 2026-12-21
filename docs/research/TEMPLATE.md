@@ -76,3 +76,15 @@ Must follow docs/lore.md (the shared account of how and when the three countries
 
 ## 11. Sources
 Numbered list of links. Prefer state and provincial historical associations, encyclopedias, census tables and archives.
+
+## 12. Regions
+Added after the first passes, for the regional map in docs/design/regions.md. Goes after the Verification section;
+new sources continue the numbering of section 11 and are appended there.
+- The state's recognised sections in the 1930s (the names people used, such as "the Bluegrass" or "Egypt"), with
+  sources.
+- A table, one row per proposed region: Region | Counties (every county, by name) | 1930 population (summed from
+  the county figures) | Share of state | Main city (1930 population) | Industry and resources | Verdict.
+- Verdict is **confirmed** (the sources support the line), **redrawn** (say what moved and why) or **merged** (the
+  sources do not support a separate region).
+- Border counties: any county that could sit in either of two regions, and why it went where it did.
+- Sources for the county figures, normally the 1930 census tables or each county's historical population table.

@@ -260,6 +260,13 @@ Pages marked (search summary) were seen only as search result extracts in this s
 64. https://www.jta.org/archive/records-linking-pelley-with-reich-officials-seized-dies-reveals (headline only, article not read)
 65. https://en.wikipedia.org/wiki/Manus_MacCloskey
 66. https://en.wikipedia.org/wiki/Lumbee
+67. Richard L. Forstall, US Census Bureau, "Population of Counties by Decennial Census: 1900 to 1990" (1995), 1930 column; copy held by NBER: https://data.nber.org/census/population/cencounts/1900-90.txt (read directly)
+68. Federal Writers' Project, *North Carolina: A Guide to the Old North State* (1939), scanned text: https://archive.org/details/northcarolinagui00fede (read directly)
+69. https://www.ncpedia.org/tobacco-belts (search summary)
+70. https://en.wikipedia.org/wiki/Research_Triangle
+71. https://en.wikipedia.org/wiki/Piedmont_Triad and its talk page https://en.wikipedia.org/wiki/Talk:Piedmont_Triad (search summary)
+72. https://en.wikipedia.org/wiki/Piedmont_Crescent
+73. Wikipedia town pages, historical population tables (1930 figures): Wilmington https://en.wikipedia.org/wiki/Wilmington,_North_Carolina ; High Point https://en.wikipedia.org/wiki/High_Point,_North_Carolina ; Gastonia https://en.wikipedia.org/wiki/Gastonia,_North_Carolina ; Rocky Mount https://en.wikipedia.org/wiki/Rocky_Mount,_North_Carolina ; Fayetteville https://en.wikipedia.org/wiki/Fayetteville,_North_Carolina ; Greenville https://en.wikipedia.org/wiki/Greenville,_North_Carolina
 
 Base game numbers: `history/states/363-North Carolina.txt` in the Hearts of Iron IV install.
 
@@ -294,3 +301,62 @@ Independent check, 19 December 2026. The search allowance was exhausted after on
 Lore check of section 10: governor correct for January 1936; no New Deal agency is assumed. One clear violation fixed (event 7 depended on the Indian Reorganization Act). Judgement calls for the reviewer: (a) McDonald and Frank Graham were New Deal men in real life and are kept on other grounds; (b) Daniels as elder statesman or navy minister, given 1898; (c) Butner was at Fort Sill, Oklahoma, on 1 January 1936, so his arrival in North Carolina depends on the "officers went home" rule; (d) there are five starting spirits against the template's two to four; (e) eight scripted events against the template's three to six.
 
 All 11 template sections are present.
+
+## 12. Regions
+
+Regions pass, 21 December 2026, for [docs/design/regions.md](../../design/regions.md). County figures are the 1930
+census as compiled in the Census Bureau's county series [67]. All 100 counties are assigned below; their sum is
+3,170,276, exactly the state total [4][5][67].
+
+**Recognised sections.** The Federal Writers' Project guide of 1939 describes the state's "three great natural
+divisions: the Mountain Region, the Piedmont Plateau, and the Coastal Plain" [68]. The fall line between the Coastal
+Plain and the Piedmont runs "from Northampton and Halifax Counties on the Virginia border" south-west "through Anson
+County" on the South Carolina line [68]. The guide's opening essay treats the three as political worlds as well:
+the plantation East, the industrial Piedmont of the "New South", and the Mountain Region still divided by memories
+of the Civil War [68]. Within the Coastal Plain it names the Sandhill section (Southern Pines, Pinehurst) [68].
+Within the Piedmont it names no subdivisions, but it does name the **Old Bright Belt** of bright-leaf tobacco,
+spreading from the Slade farm near Purley on the Danville to Yanceyville road, and calls Winston-Salem's leaf "Old Belt flue-cured tobacco" [68]; the state's
+tobacco belts (Old Belt, Middle Belt, Eastern Belt, Border Belt) are a recognised division of the farm country
+[69].
+
+**The Piedmont split.** No 1930s source found divides the Piedmont into two named sections, so the split stays
+**design**. It does follow a real economic line. The northern Piedmont was tobacco country and the home of
+cigarette making (Reynolds at Winston-Salem, Durham) and of High Point's furniture [29][32][68][69]; the
+south-western Piedmont round Charlotte was the cotton-mill belt (Gaston's Loray Mill, Cannon at Kannapolis) on Duke
+Power's Catawba stations [23][31][33]. The line is not clean: Burlington Mills and the Greensboro denim mills were
+textile works in the north [30]. Both names in regions.md are anachronistic for 1936. "The Triangle" dates from the
+1950s and Research Triangle Park [70]; no date was found for "the Triad", which local usage traces to the post-war
+years at the earliest [71] **(unverified)**; "Piedmont Crescent" is a modern planners' term for the whole urban
+belt [72]. The regions are kept, the line drawn county by county below, and period names suggested:
+"Charlotte and the Mill Country" and "The Tobacco Piedmont" (or "Raleigh and the Old Belt").
+
+| Region | Counties | 1930 population | Share of state | Main city (1930 population) | Industry and resources | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| The Mountains | Alleghany, Ashe, Watauga, Avery, Mitchell, Yancey, Madison, Buncombe, Haywood, Henderson, Transylvania, Jackson, Swain, Macon, Graham, Clay, Cherokee, McDowell, Polk | 363,867 | 11.5% | Asheville (50,193) [4] | Tourism, timber, mica and feldspar **(unverified)**; the Qualla Boundary [62]; Pelley's Silver Shirts at Asheville [17] | **Confirmed.** The Mountain Region [68], with McDowell and Polk added from below the Blue Ridge crest. |
+| Charlotte and the Mill Crescent | Mecklenburg, Gaston, Cabarrus, Cleveland, Lincoln, Catawba, Iredell, Rowan, Union, Stanly, Anson, Montgomery, Rutherford, Burke, Caldwell, Alexander | 700,092 | 22.1% | Charlotte (82,675) [4]; Gastonia (17,093) [73] | Cotton mills (Loray, Cannon), Duke Power's Catawba hydro stations, the Alcoa smelter at Badin **(dates unverified)** [23][31][33] | **Redrawn.** Grown from three counties to the sixteen of the south-western Piedmont and its foothills. Name anachronistic (see above). |
+| Triad and Triangle | Forsyth, Guilford, Durham, Wake, Davidson, Randolph, Alamance, Orange, Chatham, Lee, Rockingham, Caswell, Person, Granville, Vance, Warren, Franklin, Stokes, Surry, Yadkin, Davie, Wilkes | 926,022 | 29.2% | Winston-Salem (75,274), Greensboro (53,569), Durham (52,037), Raleigh (37,379, capital) [4]; High Point (36,745) [73] | Cigarettes (Reynolds, Durham), Old Belt tobacco markets, High Point furniture, Burlington Mills [29][30][32][68] | **Redrawn.** Grown from four counties to the twenty-two of the northern Piedmont and the Old Belt. Name anachronistic (see above). |
+| Coastal Plain | Northampton, Halifax, Nash, Edgecombe, Wilson, Johnston, Harnett, Cumberland, Hoke, Moore, Richmond, Scotland, Robeson, Sampson, Wayne, Greene, Pitt, Martin, Bertie, Hertford, Gates, Chowan, Perquimans, Pasquotank, Camden, Currituck, Dare, Tyrrell, Washington, Hyde, Beaufort, Pamlico, Craven, Jones, Lenoir, Duplin, Onslow, Carteret, Pender, New Hanover, Brunswick, Columbus, Bladen | 1,180,295 | 37.2% | Wilmington (32,270) [73]; Rocky Mount (21,412), Fayetteville (13,049) [73] | Eastern Belt tobacco, cotton and peanuts, the Coast Line's headquarters and shops, the port of Wilmington, Fort Bragg [28][34][39][69] | **Confirmed.** Everything east of the fall line [68], with the Sandhills. Wilmington's figure is now sourced. |
+
+**Notes on the figures.** The Coastal Plain is the largest region by people (37.2 percent) and the Robeson County
+Indians [61] and much of the state's Black population live in it **(unverified)**. The capital, Raleigh, sits
+in the northern Piedmont region, at the fall line.
+
+**Border counties.**
+- **Wake and Johnston.** The fall line crosses Wake at Raleigh [68]; Wake goes to the Piedmont region with its
+  capital, Johnston to the Coastal Plain.
+- **Northampton, Halifax, Nash.** The fall line's northern end [68]; placed in the Coastal Plain. Rocky Mount
+  straddles Nash and Edgecombe.
+- **Franklin, Warren, Vance, Granville.** Old Belt tobacco counties on the Virginia line [69]; placed in the
+  northern Piedmont rather than the plain.
+- **Moore, Richmond, Scotland, Hoke, Harnett.** The Sandhills and the inner plain round Fort Bragg; placed in the
+  Coastal Plain. Richmond County's Rockingham mills could pull it to Charlotte.
+- **Lee and Chatham.** Piedmont counties on the edge of the Sandhills; placed in the northern Piedmont.
+- **Anson and Montgomery.** The fall line ends in Anson [68]; both go with Stanly and Charlotte on the Pee Dee
+  side.
+- **Rowan, Iredell, Davidson.** The middle of the Piedmont, where the mill belt meets the furniture and tobacco
+  towns. Rowan (Salisbury) and Iredell (Statesville) go to Charlotte; Davidson (Lexington, Thomasville) to the
+  north.
+- **Wilkes, Surry, Caldwell, Burke, Rutherford.** Foothill counties below the Blue Ridge. Surry and Wilkes go north
+  (Mount Airy is an Old and Middle Belt market town [69]), Caldwell, Burke and Rutherford to Charlotte. All five could be counted
+  with the Mountains.
+- **McDowell and Polk.** Mountain counties east of the crest; placed with the Mountains, could go to Charlotte.

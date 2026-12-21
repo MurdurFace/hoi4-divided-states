@@ -592,6 +592,13 @@ Everything in this section is invented for the mod and follows docs/lore.md.
 67. https://en.wikipedia.org/wiki/87th_Infantry_Brigade_(United_States)
 68. https://history.state.gov/historicaldocuments/frus1932v02/d334 (Foreign Relations of the United States, 1932, vol. II: letter of 1 August 1932 from Italian-American organisations)
 69. The New York National Guardsman, December 1936, at https://museum.dmna.ny.gov (item on Mundy's appointment; seen through a search summary, issue file not opened)
+70. US Bureau of the Census, "New York: Population of Counties by Decennial Census, 1900 to 1990", compiled by Richard L. Forstall (1995), 1930 column: http://web.archive.org/web/2015/http://www.census.gov/population/cencounts/ny190090.txt (archived copy; the census.gov address no longer resolves)
+71. Federal Writers' Project, *New York: A Guide to the Empire State* (Oxford University Press, 1940), full text at https://archive.org/details/in.ernet.dli.2015.180091 (searched as OCR text)
+72. https://en.wikipedia.org/wiki/Western_New_York
+73. https://en.wikipedia.org/wiki/Central_New_York
+74. https://en.wikipedia.org/wiki/Southern_Tier
+75. https://en.wikipedia.org/wiki/North_Country_(New_York)
+76. 1930 census figures from the historical population tables of https://en.wikipedia.org/wiki/Binghamton,_New_York , https://en.wikipedia.org/wiki/Troy,_New_York , https://en.wikipedia.org/wiki/Elmira,_New_York , https://en.wikipedia.org/wiki/Watertown,_New_York and https://en.wikipedia.org/wiki/Plattsburgh,_New_York
 
 ## Verification (earlier pass, 19 December 2026)
 Independent fact-check, 19 December 2026. Pages were opened directly unless noted; the shared web-search
@@ -671,3 +678,95 @@ Lore check (section 10 against docs/lore.md):
 - Portrayal rules: both directions playable, entrenchment carries lasting costs, violence gives no reward, nothing invented, no slurs. No violation found.
 
 Template check: all 11 numbered sections are present, in template order.
+
+## 12. Regions
+Regions pass of 21 December 2026, for docs/design/regions.md. Four regions, the cap for New York. County figures
+are the 1930 census [70]; they sum to 12,588,066, the state's 1930 total [5], with no difference. Every one of the
+62 counties is assigned below. Provinces are larger than counties, so the drawn borders will be approximate.
+
+**Recognised sections in the 1930s.** The Federal Writers' Project guide of 1940 [71] is the nearest source to the
+period, and it uses a settled vocabulary:
+- **The city against "the upstate area".** The guide frames state politics as "opposition between the metropolis
+  and the upstate area" and notes that the apportionment of 1894 kept New York City, with more than half the
+  people, from controlling the legislature [71]. This is the one division the dossier already supported [4][20].
+- **The Hudson Valley, the Mohawk Valley and the Capital District.** The guide calls the land along the
+  Hudson-Mohawk route "the wealthiest, most populous, and most thoroughly industrialized section of the State", and
+  uses "Capital District" for the Albany, Troy and Schenectady country [71].
+- **Central New York.** Used for the Syracuse and Utica belt along the canal, the Military Tract and the Finger
+  Lakes ("The Finger Lakes lie in north-south valleys in central New York"); on US 20 west of Sangerfield the guide
+  says "the 'big city' is Utica or Syracuse" [71]. Modern definitions vary: Onondaga, Cayuga, Oswego and Madison
+  form the core, with Oneida and Herkimer often counted as the Mohawk Valley instead [73].
+- **The Southern Tier.** The counties along the Pennsylvania line served by the Erie Railroad, which the guide
+  says was "as valuable an asset to the southern tier of counties as the Erie Canal was to the central part of
+  the State"; Binghamton is the "largest Southern Tier city", and Cattaraugus, Allegany and Broome are named as
+  Southern Tier counties [71]. The state's modern list has 14 counties, from Chautauqua to Delaware and Schoharie,
+  so the Tier runs across both the western and central regions [74].
+- **The North Country.** The St. Lawrence, Black River and Champlain country, with Watertown, Ogdensburg and the
+  paper towns; a three-volume *History of the North Country* by Harry F. Landon appeared in 1932 [71]. The guide
+  even lists Glens Falls (Warren County) among "North Country towns" [71]. The modern state list is Clinton,
+  Essex, Franklin, Hamilton, Jefferson, Lewis and St. Lawrence [75].
+- **Western New York, the Niagara Frontier and the Genesee country.** In the guide "western New York" plainly
+  takes in Rochester and Canandaigua: Rochester's Society for the Preservation of Landmarks in Western New York
+  bought a house in 1937, and Oliver Phelps, buried at Canandaigua, "laid the foundations for the settlement of
+  western New York" [71]. "Niagara Frontier" is Buffalo and the Niagara river, and "the Genesee country" is
+  Rochester's hinterland [71]. Today the term runs from five to seventeen counties, with Rochester only in the
+  widest definition [72], but the 1930s usage supports putting Rochester in the west.
+
+So the three upstate regions are groupings, but each is built from sections that were named in the 1930s. The
+line between west and centre follows the old Phelps and Gorham and Holland Purchase lands against the Military
+Tract, roughly at Seneca Lake [71]; the exact course of the 1786 pre-emption line through the border counties was
+not checked **(unverified)**.
+
+| Region | Counties | 1930 population | Share of state | Main city (1930) | Industry and resources | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| New York City and Long Island | New York, Kings, Queens, Bronx, Richmond, Nassau, Suffolk | 7,394,554 | 58.7% | New York City 6,930,446 [5] | The port; garments, printing and food, with about three quarters of the state's plants [6]; the Navy Yard [15]; Grumman and Seversky on Long Island [42][43][44] | **Confirmed** |
+| Hudson Valley and Capital District | Westchester, Rockland, Putnam, Orange, Dutchess, Ulster, Sullivan, Greene, Columbia, Albany, Rensselaer, Schenectady, Saratoga, Washington, Warren, Montgomery, Fulton, Schoharie | 1,740,015 | 13.8% | Albany (capital) 127,412 [5]; Yonkers, 134,646, is larger [5] | General Electric and the American Locomotive Company at Schenectady [54][71]; the Watervliet Arsenal [71]; collars and shirts at Troy (72,763 [76]) [71]; brick-making in the Hudson Valley [71] | **Confirmed** |
+| Central New York, the Southern Tier and the North Country | Onondaga, Oneida, Herkimer, Madison, Cayuga, Oswego, Cortland, Tompkins, Seneca, Schuyler, Steuben, Chemung, Tioga, Broome, Chenango, Otsego, Delaware, Jefferson, Lewis, St. Lawrence, Franklin, Clinton, Essex, Hamilton | 1,620,293 | 12.9% | Syracuse 209,326 [5]; also Utica 101,740 [5] and Binghamton 76,662 [76] | Knit underwear at Utica [71]; Remington Arms at Ilion [71]; IBM and Endicott-Johnson at Endicott [71]; the Aluminum Company of America's works at Massena [71]; paper at Watertown [71]; dairying in the Black River and Chenango valleys [71] | **Confirmed**, as a grouping of three named sections |
+| Western New York | Erie, Niagara, Chautauqua, Cattaraugus, Allegany, Orleans, Genesee, Wyoming, Livingston, Monroe, Ontario, Wayne, Yates | 1,833,204 | 14.6% | Buffalo 573,076 [5]; Rochester 328,132 [5] | Bethlehem Steel at Lackawanna and Republic Steel at Buffalo [71]; Curtiss-Wright and Bell at Buffalo [40][41]; Niagara power [71]; Eastman Kodak and Bausch and Lomb at Rochester [71]; fruit [71] | **Confirmed**, Rochester included |
+
+The 1940 guide [71] confirms several firms that section 3 marks unverified: Bethlehem's Lackawanna plant, Republic
+Steel at Buffalo, Eastman Kodak and Bausch and Lomb, IBM at Endicott, the American Locomotive Company, the
+Watervliet Arsenal, Remington at Ilion and the Massena aluminium works. It mentions Savage Arms at Utica only for
+the First World War, so its 1936 output stays **(unverified)**.
+
+**Notes on each region.**
+- *New York City and Long Island* carries the planned free-city movement: the five boroughs with Nassau and
+  Suffolk. Fernando Wood's 1861 "Tri-Insula" proposal is the precedent [34]; the Bronx was then mostly part of
+  Westchester, so the 1930s city is the better unit. Westchester stays out, as the design intends.
+- *Hudson Valley and Capital District* runs from the city line to Lake George and the Washington County hills. The design's "Westchester to
+  Albany" holds; the lower Mohawk (Schenectady, Montgomery, Fulton) and Schoharie are added because they look to
+  Albany and Schenectady.
+- *Central New York, the Southern Tier and the North Country* is the largest region by area and the least
+  coherent: three sections that no 1930s source treats as one. It is kept because the cap of four leaves no room
+  for a fifth, and because all three lie east of the Genesee country and share the dairy farming the guide describes [71].
+  If a later pass allows it, the North Country is the first candidate to stand alone.
+- *Western New York* is supported by the period usage. Steuben is left out of it (see below), so the west is the
+  Holland Purchase and the Genesee country north of the Southern Tier.
+
+**Border counties.**
+- **Westchester:** Yonkers and the commuter towns belong to the metropolis economically, but the county was never
+  part of the city and the design keeps the stake region at the five boroughs and Long Island. Placed in the Hudson
+  Valley.
+- **Rockland and Orange:** in the city's orbit but on the Hudson's west shore; placed in the Hudson Valley.
+- **Montgomery and Fulton:** Mohawk Valley counties (Amsterdam, Gloversville) between Schenectady and Utica.
+  Placed with the Capital District; Herkimer and Oneida go to the centre, following the guide's "western Mohawk
+  Valley, with Utica as a center" [71].
+- **Schoharie, Delaware and Otsego:** all three are on the modern Southern Tier list [74]. Schoharie, next to
+  Albany and Schenectady counties, is placed with the Capital District; Delaware and Otsego (Cooperstown) go to the
+  centre.
+- **Warren and Washington:** the guide counts Glens Falls among North Country towns [71], but both counties sit on
+  the upper Hudson and the road and rail line to Albany. Placed in the Hudson Valley.
+- **Clinton and Essex:** North Country by every definition [75], but reached from Albany by the Hudson-Champlain
+  route [71]. Placed in the centre with the rest of the North Country, which keeps that section whole. Plattsburgh
+  had 13,349 people in 1930 [76].
+- **Steuben and Chemung:** Southern Tier counties [74] that the widest definition of Western New York also takes in
+  [72]. Both are placed in the centre with the rest of the Tier (Elmira 47,397 [76]); this also evens the two
+  upstate halves.
+- **Wayne, Ontario and Yates:** Finger Lakes counties, which the guide places in central New York [71], but also
+  Phelps and Gorham land in Rochester's orbit, with Canandaigua as the old land office town [71]. Placed in the
+  west. Seneca, Cayuga, Tompkins and Schuyler go to the centre.
+- **Chautauqua, Cattaraugus and Allegany:** Southern Tier counties [71][74] but Holland Purchase land in Buffalo's
+  orbit. Placed in the west.
+
+**Sources for the county figures:** the Census Bureau's county table, 1930 column [70]; city figures from [5] and
+the city pages in [76].

@@ -263,6 +263,12 @@ Everything in this section is invented for the mod and follows docs/lore.md: Hoo
 65. https://scencyclopedia.org/sce/?p=6296 (South Carolina Encyclopedia, "Ball, William Watts"; read through search excerpts) and https://www.southcarolinapublicradio.org/show/south-carolina-from-a-to-z/2024-08-07/d-is-for-dozier-james-cordie-1885-1974 (Dozier's promotion to brigadier general)
 66. https://schistory.net/campcroft/mgcroft.html and https://scencyclopedia.org/sce/?p=3009 (South Carolina Encyclopedia, "Camp Croft"; search excerpts) and https://www.arlingtoncemetery.net/?p=57355 (Croft's career, post and death)
 67. https://en.wikipedia.org/wiki/1926_South_Carolina_gubernatorial_election (four-year term and bar on consecutive terms)
+68. Richard L. Forstall, *Population of Counties by Decennial Census: 1900 to 1990*, US Bureau of the Census, 1995, South Carolina table: https://www.census.gov/population/cencounts/sc190090.txt (the original link is dead; read from the Internet Archive copy, http://web.archive.org/web/2010/http://www.census.gov/population/cencounts/sc190090.txt). 1930 column used for every county figure in section 12.
+69. Federal Writers' Project, *South Carolina: A Guide to the Palmetto State* (Oxford University Press, 1941), full text at https://archive.org/details/southcarolinagui00inwrit (fall line and the Up Country and Low Country, pp. 8 to 9; the Pee Dee section and Florence's tobacco market; the city entries give 1930 census populations, including Beaufort 2,776, Florence 14,774 and Sumter 11,780; cites the separate 1938 guide *Beaufort and the Sea Islands*)
+70. https://en.wikipedia.org/wiki/Pee_Dee (modern county definitions of the Pee Dee)
+71. https://en.wikipedia.org/wiki/Lowcountry (modern and historic definitions of the Lowcountry)
+72. https://en.wikipedia.org/wiki/Midlands_of_South_Carolina and https://en.wikipedia.org/wiki/Upstate_South_Carolina (modern county definitions)
+73. https://www.scencyclopedia.org/sce/regions/ (South Carolina Encyclopedia's four regions: Lowcountry, Midlands, Peedee, Upstate)
 
 ### Gaps for a second pass
 - Any real communist or fascist organiser in the state, 1930 to 1936; Klan and Silver Shirt activity.
@@ -313,3 +319,38 @@ Not rechecked in this pass: population and census figures, the 1930 census racia
 
 ### Template check
 All 11 template sections are present, with every sub-heading of section 2 filled or explicitly marked not found.
+
+## 12. Regions
+Regions pass, 21 December 2026, for docs/design/regions.md. County figures are the 1930 census as tabulated by the Census Bureau [68]; city figures are 1930 census counts [6][7][69].
+
+### Sections recognised in the 1930s
+- **Up Country and Low Country.** The division people actually used. The 1941 state guide calls the fall line, running from Chesterfield County on the North Carolina line to Aiken County on the Georgia line, the chief physical feature of the state, and says it separates two regions commonly known as the Up Country and the Low Country, which differ in custom, history and livelihood [69]. Most manufacturing sat in the Up Country because of its swift rivers [69]. This matches the dossier's Piedmont against lowcountry quarrel (section 5) [42][50].
+- **The Pee Dee.** A named section in the 1930s: the guide speaks of adapting tobacco to "the Pee Dee section" from Florence County, of the Pee Dee region's food, and of Florence as the heart of the tobacco section with its Pee Dee Fair [69]. Tobacco markets had opened between the fall line and the coast at Lake City, Florence and other towns [69]. Modern definitions always include Chesterfield, Darlington, Dillon, Florence, Marion and Marlboro, usually Horry, Georgetown and Williamsburg, and rarely Clarendon, Lee and Sumter [70].
+- **Beaufort and the Sea Islands.** Treated as a district of its own: the Federal Writers' Project published a separate guide, *Beaufort and the Sea Islands*, in 1938 [69].
+- **The Sand Hills** along the fall line, described as the least productive farmland in the state [69].
+- **The Midlands.** Not a 1930s term as far as this pass could find: the 1941 guide never uses it, describing Columbia simply as almost exactly in the centre of the state, and it uses "middle country" only for the eighteenth-century township belt between the tidewater and the fall line [69]. Today the Midlands is one of the four regions in the South Carolina Encyclopedia, alongside the Lowcountry, the Peedee and the Upstate [73]. When the name came into use was not established **(unverified)**.
+- **Lowcountry today** usually means Charleston, Dorchester, Beaufort, Georgetown, Colleton, Hampton, Berkeley, Jasper and Williamsburg; historically it meant everything below the fall line [71]. The Upstate today is the ten counties of the I-85 corridor and was historically the Upcountry [72].
+
+### Regions
+| Region | Counties | 1930 population | Share of state | Main city (1930) | Industry and resources | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| The Upcountry | Abbeville, Anderson, Cherokee, Chester, Edgefield, Fairfield, Greenville, Greenwood, Lancaster, Laurens, McCormick, Newberry, Oconee, Pickens, Saluda, Spartanburg, Union, York (18) | 766,088 | 44.1% | Greenville (29,154); Spartanburg 28,723 | The textile belt: Greenville, Spartanburg, Anderson, Ware Shoals, Honea Path, Springs at Fort Mill and Lancaster [39][42][43]; the Catawba near Rock Hill [13] | **Confirmed**, widened to every county above the fall line |
+| The Midlands and Pee Dee | Aiken, Calhoun, Chesterfield, Clarendon, Darlington, Dillon, Florence, Horry, Kershaw, Lee, Lexington, Marion, Marlboro, Orangeburg, Richland, Sumter (16) | 644,991 | 37.1% | Columbia (capital, 51,581); Florence 14,774, Sumter 11,780 | Capital; Pacific Mills; Camp Jackson; Horse Creek Valley mills in Aiken County; Sonoco at Hartsville; bright-leaf tobacco around Florence [25][34][40][42][44][69] | **Confirmed as a working region; the join is still design** (see below) |
+| Charleston and the Santee | Berkeley, Charleston, Dorchester, Georgetown, Williamsburg (5) | 198,894 | 11.4% | Charleston (62,265) | Port, Navy Yard and dry dock, Fort Moultrie, the Citadel, the Santee Cooper project [29][30][33][35][45][47] | **Confirmed**, with Williamsburg added |
+| Beaufort and the Lower Savannah | Allendale, Bamberg, Barnwell, Beaufort, Colleton, Hampton, Jasper (7) | 128,792 | 7.4% | Beaufort (2,776) [69] | Parris Island recruit depot [37]; the Barnwell Ring's home county [9]; Sea Island farming | **Confirmed** as the Savannah **Stake**, widened inland |
+
+Total 1,738,765, which matches the state's 1930 census total in section 1 [5][6] and in the county table [68].
+
+**The Midlands and Pee Dee.** The sources record two sections here, not one: Columbia's hinterland (384,239 people in Richland, Lexington, Kershaw, Aiken, Calhoun, Orangeburg, Sumter, Lee and Clarendon) and the Pee Dee tobacco country (260,752 in Chesterfield, Darlington, Dillon, Florence, Marion, Marlboro and Horry). With a cap of four regions and the Beaufort stake to keep, joining them is the least damaging choice, since neither Charleston nor the Upcountry has a better claim to the Pee Dee. The join remains **design**. "Midlands" is the modern name; "Columbia and the Pee Dee" would be closer to 1930s usage, if the designers want a period name.
+
+**Beaufort and the Lower Savannah.** Beaufort, Jasper, Hampton and Colleton alone came to 74,867, about 4 percent of the state, with a main town of 2,776. Allendale, Barnwell and Bamberg, the lower Savannah and Salkehatchie counties between Aiken and the coast, were added to give the stake region some weight; they are not part of any recognised 1930s section named "Lower Savannah" **(unverified: no period use of the name was found)**. If the designers prefer a pure coastal region, drop those three into the Midlands and Pee Dee (which would become 698,916). Nothing in the sources argues against a separate Beaufort region; the 1938 guide suggests the opposite [69].
+
+### Border counties
+- **Aiken** (47,403): the fall line crosses it, and its Horse Creek Valley mills (Graniteville) are Up Country industry in character [69]. Placed with the Midlands because the proposal names it there and Aiken town is below the fall line. Could go to the Upcountry or, with Barnwell, to the Savannah region.
+- **Fairfield, Saluda, Edgefield and Newberry** (23,287, 18,148, 19,326 and 34,681): Piedmont counties close to Columbia. Placed in the Upcountry because they lie above the fall line [69]; Columbia's pull would argue for the Midlands.
+- **Kershaw** (32,070) and **Chesterfield** (34,334): the fall line crosses both [69]. Kershaw went with Columbia, Chesterfield with the Pee Dee, where modern definitions always put it [70].
+- **Williamsburg** (34,914): usually counted in the Pee Dee and also in the Lowcountry [70][71]. Placed with Charleston as part of the coastal Santee country.
+- **Orangeburg** (63,864) and **Clarendon** (30,036): both would border the Santee Cooper reservoirs; placed with Columbia, as modern definitions do [72].
+- **Colleton** (25,821): part of the Lowcountry today [71]; placed with Beaufort because the proposal names it there and it keeps the stake region contiguous with Charleston.
+- **Allendale, Barnwell, Bamberg** (13,294, 21,221, 19,410): see above.
+- Province counts were not checked: the base state has 12 provinces, so each region needs at least two of them on the map, which may matter for the Beaufort region.

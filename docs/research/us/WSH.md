@@ -313,6 +313,10 @@ Everything in this section is invented for the mod and follows docs/lore.md. Eac
 68. Wikipedia, George C. Marshall: https://en.wikipedia.org/wiki/George_C._Marshall
 69. Wikipedia, Christian Party (United States, 1930s), and 1936 United States presidential election in Washington: https://en.wikipedia.org/wiki/Christian_Party_(United_States,_1930s) and https://en.wikipedia.org/wiki/1936_United_States_presidential_election_in_Washington_(state)
 70. Wikipedia, James Sakamoto: https://en.wikipedia.org/wiki/James_Sakamoto
+71. US Census Bureau, "Washington: Population of Counties by Decennial Census, 1900 to 1990", compiled by Richard L. Forstall (1995), 1930 column (archived copy): https://web.archive.org/web/2019/https://www.census.gov/population/cencounts/wa190090.txt
+72. Harry F. Giles, *The Beauties of the State of Washington: A Book for Tourists* (Washington State Bureau of Statistics and Immigration, Olympia, 1915), Project Gutenberg: https://www.gutenberg.org/ebooks/30139
+73. Inland Northwest, Wikipedia (Columbia Territory, Lincoln and later proposals): https://en.wikipedia.org/wiki/Inland_Northwest
+74. Wikipedia census tables, 1930 figures: https://en.wikipedia.org/wiki/Vancouver,_Washington ; https://en.wikipedia.org/wiki/Longview,_Washington ; https://en.wikipedia.org/wiki/Kelso,_Washington ; https://en.wikipedia.org/wiki/Yakima,_Washington ; https://en.wikipedia.org/wiki/Wenatchee,_Washington ; https://en.wikipedia.org/wiki/Ellensburg,_Washington ; https://en.wikipedia.org/wiki/Walla_Walla,_Washington ; https://en.wikipedia.org/wiki/Aberdeen,_Washington ; https://en.wikipedia.org/wiki/Centralia,_Washington ; https://en.wikipedia.org/wiki/Spokane,_Washington
 
 ## Verification
 Independent check, December 2026. Each line: claim, outcome, source.
@@ -341,3 +345,32 @@ Independent check, December 2026. Each line: claim, outcome, source.
 23. James Sakamoto, dates and JACL founding role: confirmed, dates and 1936 to 1938 national presidency added [70].
 
 Design section against docs/lore.md: no New Deal agencies or laws are used as live mechanics; the governor is the one really in office in January 1936; the sensitive-history paths model costs for entrenchment and give no reward for removal or vigilantism. Judgement calls left for review: (a) the destroyers on the ways at Bremerton (Cushing, Perkins, Patterson, Jarvis) were ordered in 1933 to 1935 and may have been paid for from federal recovery funds that the lore removes, so the "Yard at Bremerton" spirit and "complete the destroyers" focus may need the ships dropped or reframed; (b) the dam event's "take the land" option still yields the dam itself, which is consistent with the rule only if the land seizure carries real penalties; (c) Bone and Schwellenbach hold Senate seats won after the point of divergence, which is plausible in the lore but should be stated as such in the text.
+
+## 12. Regions
+
+Regions pass for docs/design/regions.md. County populations are the 1930 census figures as compiled by the Census Bureau [71]; the 39 counties sum to 1,563,396, the state total [2][71]. Each county is counted whole in one region.
+
+**Recognised sections.** The Federal Writers' Project guide of 1941 could not be read in this pass. The state's own tourist book of 1915 [72], twenty years before game start, divides Washington into *Puget Sound* (with the islands and the Olympic Peninsula), the *Harbor Country* of Grays Harbor and Willapa Bay, the *Columbia River*, and the *Inland Empire*, which it subdivides into the *Yakima Valley*, the *Wenatchee Valley* and Lake Chelan, the *Okanogan Highlands*, the *Spokane Country*, the *Wheat Plateau* (the Big Bend and Palouse) and the *Walla Walla Country* [72]. It also speaks of *southwest Washington* for the coast harbours [72]. The proposed regions follow these lines: the Columbia Basin region is the irrigated valleys of the 1915 Inland Empire and the Inland Empire region is its Spokane, wheat and Walla Walla countries. The wider Inland Empire was the base of the Lincoln proposals (1901 and later, joining eastern Washington to the Idaho Panhandle) and of a late-1920s scheme reaching into western Montana [73]; the dossier's section 7 can drop its **(unverified)** mark on the bare fact of those proposals, though no 1930s campaign was found.
+
+| Region | Counties | 1930 population | Share of state | Main city (1930) | Industry and resources | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| Puget Sound | Clallam, Grays Harbor, Island, Jefferson, King, Kitsap, Lewis, Mason, Pacific, Pierce, San Juan, Skagit, Snohomish, Thurston, Whatcom | 1,024,924 | 65.6% | Seattle (365,583) [2]; Tacoma about 106,800 [2]; Aberdeen 21,723 [74] | The ports and the Alaska trade, Boeing, Pacific Car and Foundry, the Bremerton navy yard, Fort Lewis, the Tacoma smelter, Douglas fir and the Grays Harbor mills, Olympia the capital [23][36][37][43][44][48][49][50][57] | **confirmed**, with the coast and Lewis County named |
+| Lower Columbia (**Stake**) | Clark, Cowlitz, Skamania, Wahkiakum | 78,975 | 5.1% | Vancouver (15,766) [74]; Longview 10,652, Kelso 6,260 [74] | Vancouver Barracks and Pearson Field, the Longview mills, the Columbia river trade opposite Portland [39][40] | **confirmed**, with Wahkiakum added |
+| Columbia Basin | Benton, Chelan, Douglas, Franklin, Grant, Kittitas, Klickitat, Okanogan, Yakima | 185,850 | 11.9% | Yakima (22,101) [74]; Wenatchee 11,627 [74] | Apples and irrigation in the Yakima, Wenatchee and Okanogan valleys, the 1933 Yakima Valley farm battle, Grand Coulee under construction, Roslyn coal **(unverified)** [52][57][59] | **confirmed**, with Douglas, Okanogan, Benton, Franklin and Klickitat added |
+| Inland Empire | Adams, Asotin, Columbia, Ferry, Garfield, Lincoln, Pend Oreille, Spokane, Stevens, Walla Walla, Whitman | 273,647 | 17.5% | Spokane (about 115,500) [2]; Walla Walla 15,976 [74] | Dry-farmed wheat of the Big Bend and Palouse, Spokane's railways and trade, Fort George Wright and the Guard air squadron, the north-east timber [32][38][57] | **confirmed** |
+
+The stake region holds. Oregon's claim, as the Oregon dossier puts it, is Clark County at the minimum and the Washington bank of the lower Columbia at most (Oregon dossier, sources 29 and 30). Clark, Skamania, Cowlitz and Wahkiakum are that bank from the Gorge to the estuary. Pacific County also fronts the Columbia's mouth, but its towns are on Willapa Bay in the 1915 book's Harbor Country [72], so it stays with the coast.
+
+Size. Puget Sound holds two thirds of the state. That reflects the census, not the drawing: King and Pierce alone had 627,359 people.
+
+**Border counties.**
+- *Lewis* (Puget Sound or Lower Columbia): Centralia and Chehalis are lumber towns on the main line between Puget Sound and the Columbia; put with Puget Sound to keep the stake to the river counties. Moving it would add 40,034 people to the stake.
+- *Pacific* (Puget Sound or Lower Columbia): see above.
+- *Wahkiakum* (Lower Columbia or Puget Sound): a river county between Cowlitz and the estuary, added to the stake.
+- *Klickitat* (Lower Columbia or Columbia Basin): Columbia Gorge frontage, but east of the Cascades with Goldendale's wheat; placed in the Basin.
+- *Kittitas* (Puget Sound or Basin): Ellensburg (4,621 [74]) and Roslyn lie east of Snoqualmie Pass; placed in the Basin, as proposed.
+- *Okanogan and Douglas* (Basin or Inland Empire): apple and Wenatchee country; placed in the Basin. The 1915 book lists the Okanogan Highlands separately [72].
+- *Adams and Franklin* (Basin or Inland Empire): Adams is Big Bend wheat, so Inland Empire; Franklin (Pasco) is on the Columbia with Benton, so the Basin.
+- *Walla Walla, Columbia, Garfield, Asotin* (Inland Empire or Basin): the Walla Walla Country and Snake River wheat; placed with Spokane.
+
+Sources for the county figures: the Census Bureau's county series [71], checked against the state total in [2]; town figures from each place's census table on Wikipedia [74] and the dossier's city list [2].

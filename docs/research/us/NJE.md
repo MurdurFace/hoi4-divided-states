@@ -289,6 +289,9 @@ Everything in this section is invented for the mod and follows docs/lore.md: Hoo
 66. https://en.wikipedia.org/wiki/J._Parnell_Thomas
 67. Interwar commander list from an earlier revision of the Wikipedia article on the 44th Infantry Division, as mirrored at https://kaweah.freedombox.rocks/kiwix/wikipedia_en_all_maxi_2023-10/US_44th_Infantry_Division (seen as a search summary; the current article no longer carries the list); Price's command also in https://dvrbs.camdenhistory.com/people/camdenpeople-winfieldsprice.htm
 68. https://newspapers.ushmm.org/historical-article/1941-sheriff-closes-camp-nordland-in-sudden-raid-64820 (seen as a search summary of a Pittsburgh Press report of 31 May 1941)
+69. US Bureau of the Census, "New Jersey: Population of Counties by Decennial Census, 1900 to 1990", compiled by Richard L. Forstall (1995), 1930 column: http://web.archive.org/web/2015/http://www.census.gov/population/cencounts/nj190090.txt (archived copy; the census.gov address no longer resolves)
+70. Federal Writers' Project, *New Jersey: A Guide to Its Present and Past* (Viking Press, 1939), full text at https://archive.org/details/newjerseyaguide00fedemiss (searched as OCR text)
+71. 1930 census figures from the historical population tables of https://en.wikipedia.org/wiki/Fort_Lee,_New_Jersey , https://en.wikipedia.org/wiki/Edgewater,_New_Jersey , https://en.wikipedia.org/wiki/Cliffside_Park,_New_Jersey , https://en.wikipedia.org/wiki/Atlantic_City,_New_Jersey , https://en.wikipedia.org/wiki/New_Brunswick,_New_Jersey and https://en.wikipedia.org/wiki/Hoboken,_New_Jersey
 
 Not yet consulted and recommended for a second pass: the *Manual of the Legislature of New Jersey* for 1936 (seat counts, officers), the Adjutant General's annual report for 1935 or 1936 (Guard strength, 44th Division commander, Naval Militia), the WPA guide to New Jersey (Rutgers RUcore), the 1930 census population volume for New Jersey, and the New Jersey State Library's digitised governors' messages (dspace.njstatelib.org).
 
@@ -330,3 +333,78 @@ Independent fact-check pass. Each claim was re-read at its source or searched af
 - Zwillman as an advisor needs care under "nothing presented as admirable"; the dossier already says so.
 
 **Template check.** All 11 sections are present.
+
+## 12. Regions
+Regions pass of 21 December 2026, for docs/design/regions.md. Four regions. County figures are the 1930 census
+[69]; the 21 counties sum to 4,041,334, the state's 1930 total [3], with no difference. The base game state has
+only 8 provinces [1], so each region will be about two provinces and the drawn lines will follow counties only
+roughly.
+
+**Recognised sections in the 1930s.** The Federal Writers' Project guide of 1939 [70] gives the state a two-way
+shape, not a three-way one:
+- **North Jersey and South Jersey.** The guide traces the split to East and West Jersey: the eastern province
+  "was to become the urban manufacturing area", the western province is "now 'South Jersey'", and "fusion has
+  never been completed" since 1702. It adds that "North Jersey" is "a geographical designation with little
+  sentiment", while "South Jersey" is spoken of "almost as a Virginian speaks of the Old Dominion" [70]. The
+  guide's two metropolitan maps are titled "North Jersey" and "South Jersey" [70]. Period bodies used the same
+  names: the North Jersey District Water Supply Commission, the CIO's North Jersey Council of 1937 and the South
+  Jersey Farmers' Exchange at Woodstown, serving Salem, Gloucester and Cumberland [70]. This matches the
+  dossier's north-south fault line [44].
+- **Two commuter spheres.** "In more recent years the State has become the home of tens of thousands of people
+  who work in New York or Philadelphia", reading those cities' newspapers [70].
+- **No "Central Jersey".** The phrase does not occur in the guide. "Central New Jersey" appears only twice, in
+  passing: once for the old race track at Mount Holly (Burlington County) and once for the roads that meet at
+  Perth Amboy's Victory Bridge [70]. A central region is therefore a transition belt between the two spheres, not
+  a named section.
+- **The Pine Barrens and the Shore.** The guide treats the pine forest of "more than 3,000 square miles in the
+  south" and the resort coast as distinct country [70]; both fall inside the southern and central regions below.
+
+| Region | Counties | 1930 population | Share of state | Main city (1930) | Industry and resources | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| The Hudson Waterfront | Hudson | 690,730 | 17.1% | Jersey City 316,715 [4]; also Bayonne 88,979 [4] and Hoboken 59,261 [71] | Federal Shipbuilding at Kearny [49]; Elco at Bayonne [43]; the railway terminals on the Hudson shore **(unverified)**; Hague's machine [10] | **Confirmed**; the stake stays intact |
+| Newark and North Jersey | Essex, Union, Passaic, Bergen, Morris, Sussex, Warren | 1,993,422 | 49.3% | Newark 442,337 [4]; also Paterson 138,513 and Elizabeth 114,589 [4] | Port Newark [46]; the Bayway refinery at Linden [45]; Wright Aeronautical at Paterson [41]; Picatinny Arsenal and Hercules Powder in Morris [40][50]; Morris iron and Sterling Hill zinc [43]; Edison at West Orange [14] | **Confirmed**, with Warren added |
+| Trenton and the Raritan | Mercer, Middlesex, Somerset, Hunterdon, Monmouth, Ocean, Burlington | 773,030 | 19.1% | Trenton (capital) 123,356 [4]; also New Brunswick 34,555 [71] | Fort Monmouth [42]; Lakehurst [58]; Camp Dix [57]; Raritan Bay and Arthur Kill industry at Perth Amboy [70]; Roebling wire rope at Trenton **(unverified)** | **Confirmed** as a transition belt, with Somerset and Hunterdon added; not a named section |
+| South Jersey | Camden, Gloucester, Salem, Cumberland, Atlantic, Cape May | 584,152 | 14.5% | Camden 118,700 [4]; also Atlantic City 66,198 [71] | New York Shipbuilding [48] and RCA Victor [51] at Camden; farming and canning [3]; the Maurice River oyster beds [70]; the Atlantic City resort trade and Johnson's machine [15] | **Confirmed**; the second-step stake stays intact |
+
+**Notes on each region.**
+- *The Hudson Waterfront* is the stake of New York's claim. The guide treats Jersey City as "a North Jersey
+  gateway" from Dutch times [70], so the stake is a slice of North Jersey rather than a section of its own; it is
+  kept because Hudson is a county of its own, with Hague's machine and the yards, and because it carries the
+  dispute. regions.md also gives it "the Bergen shore". The county table counts Bergen whole in North Jersey; if
+  the province map puts the Palisades boroughs into the stake, Edgewater (4,089), Fort Lee (8,759) and Cliffside
+  Park (15,267) would move with them, 28,115 people in all [71].
+- *Newark and North Jersey* is half the state. That is the real weight of the New York-facing north, and the
+  reason New York's claim on Newark is kept out of the stake (regions.md section 5). Warren, which regions.md does
+  not list, is added here.
+- *Trenton and the Raritan* is supported only as the ground between the spheres: the capital, the Raritan
+  industrial towns, the shore and the military belt. Somerset and Hunterdon, which regions.md does not list, sit
+  in the Raritan basin and are added here. The guide's one use of "central New Jersey" for Mount Holly backs
+  keeping Burlington in this region.
+- *South Jersey* matches the guide's South Jersey closely and is the Philadelphia-facing stake of Pennsylvania's
+  claim [PEN][39].
+
+**Border counties.**
+- **Bergen:** New York's claim names it (NYK section 8), and the George Washington Bridge lands at Fort Lee [44].
+  But it was a county of residential suburbs looking to Hackensack and Paterson as much as to the river, and
+  putting it in the stake would add 364,977 people to a region meant to be small. Placed in North Jersey, with the
+  Palisades boroughs noted above.
+- **Union:** Elizabeth and Linden face the Arthur Kill and Staten Island, so the county belongs to the New York
+  harbour economy, but it is part of Newark's industrial belt. Placed in North Jersey.
+- **Warren:** Phillipsburg faces Easton across the Delaware and the Lehigh Valley **(unverified as a 1930s
+  tie)**; the county otherwise belongs to the north-west hills with Sussex. Placed in North Jersey.
+- **Middlesex:** Perth Amboy's refineries and the Arthur Kill look to New York harbour [70], New Brunswick to the
+  Raritan valley. Placed in the central region.
+- **Monmouth:** New York commuters and the northern shore resorts, with Fort Monmouth. Placed in the central
+  region; it is the likeliest county to move north if the province map demands it.
+- **Mercer:** Trenton faces Pennsylvania across the river, and the county is West Jersey land **(unverified)**.
+  Placed in the central region as the capital.
+- **Burlington:** West Jersey land and in Philadelphia's orbit, so Pennsylvania's south Jersey claim could reach
+  for it, but the guide calls Mount Holly central New Jersey [70] and Camp Dix belongs with the military belt.
+  Placed in the central region.
+- **Ocean:** Pine Barrens and shore, more like the south, but Lakehurst ties it to the military belt. Placed in the
+  central region.
+- **Atlantic:** Atlantic City is its own world under Johnson's machine [15], which the guide describes as the political
+  and commercial centre of the eastern part of South Jersey [70]. Placed in South Jersey.
+
+**Sources for the county figures:** the Census Bureau's county table, 1930 column [69]; city figures from [4] and
+the city pages in [71].

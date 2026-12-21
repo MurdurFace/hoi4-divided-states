@@ -305,6 +305,11 @@ Web
 54. Contemporary wire report on the Langer-Olson dispute, July 1934 (Georgia Historic Newspapers, page 2, 26 July 1934): https://gahistoricnewspapers.galileo.usg.edu/lccn/sn89053747/1934-07-26/ed-1/seq-2
 55. Prairie Public, Dakota Datebook, "Charles C. Talbott": https://news.prairiepublic.org/show/dakota-datebook-archive/2022-05-02/charles-c-talbott
 56. University of Maryland, Recovering Democracy Archives, "The Garrison Dam Agreement Signing (21 May 1948)": https://recoveringdemocracyarchives.umd.edu/rda-context/?ID=608
+57. US Census Bureau, "North Dakota: Population of Counties by Decennial Census, 1900 to 1990", compiled by Richard L. Forstall (1995), 1930 column; archived copy: https://web.archive.org/web/2010/http://www.census.gov/population/cencounts/nd190090.txt
+58. North Dakota Studies, "Section 1: The Three Regions of North Dakota" (Red River Valley, Drift Prairie, Missouri Plateau): https://www.ndstudies.gov/gr8/node/455
+59. ND GenWeb, Stark County histories, quoting *North Dakota: A Guide to the Northern Prairie State* (Federal Writers' Project; the transcription gives the 1950 edition) on Dickinson as the shipping point "in the central Missouri Slope area": https://ndgenweb.com/stark/histories.html
+60. Wikipedia, "Red River Valley": https://en.wikipedia.org/wiki/Red_River_Valley
+61. North Dakota Geological Survey, "No Ordinary Plain: North Dakota's Physiography and Landforms" (Missouri Slope upland west of the river, Coteau Slope east of it), seen as a search summary only: https://www.dmr.nd.gov/dmr/ndgs/landforms
 
 Notes on source quality: [19], [34], [47], [48] and [49] were seen only as search result summaries, not read in full. [13] was seen only for the session dates.
 
@@ -344,3 +349,41 @@ Independent fact-check pass, each claim re-checked against the cited page or a f
 20. Garrison Dam: 152,360 acres, 94% of farmland, about 1,700 moved, $5,105,625 in 1947 raised to $7.5 million in 1949: **confirmed** [52]; Gillette's signing date **confirmed** as 21 May 1948 [56], unverified marks removed.
 
 Lore check (section 10): no New Deal agency or law is used in the design; the January 1936 governor (Welford) is the real one; the reservation dam path follows the portrayal rules (costs modelled, no reward for removal). Judgement calls left for the lead designer: (a) Langer's real 1934 conviction rested on solicitations from employees paid with federal relief money; in the lore that money could only have come from Hoover-era relief loans to the states (the July 1932 relief act predates the divergence), so the prosecution is plausible but should be framed that way; (b) the "Union State of Dakota (Coughlinite)" name depends on Coughlin and Lemke forming the Union Party in 1936, which the lore does not rule out but which is a post-divergence event; (c) Sarles is no longer adjutant general in January 1936, so in the "Governor Will Not Leave" event he should appear as a senior Guard officer, not as the commander. Template check: all 11 sections present.
+
+## 12. Regions
+Regions pass, 21 December 2026, for the regional map in docs/design/regions.md. regions.md has no proposal for North
+Dakota yet, so **the four regions below are my proposal**, drawn from the sources here. County populations are the
+1930 census figures as compiled by the Census Bureau [57]; city figures are the 1930 census table in section 1 [5].
+
+### Recognised sections in the 1930s
+- **The Red River Valley** ("the Valley"): the flat, rich bed of glacial Lake Agassiz along the Minnesota line, the state's best wheat land, with Fargo and Grand Forks [58][60].
+- **The Drift Prairie**: the glaciated middle of the state between the Valley and the Missouri Escarpment [58]. This is a geographers' name; whether it was in popular use in the 1930s was not checked **(unverified)**.
+- **The Missouri Plateau, or Missouri Slope**: the high, dry ranching and lignite country west and south of the Missouri, with the Badlands [58][61]. The Federal Writers' Project guide to the state called Dickinson the shipping point of "the central Missouri Slope area" [59], which dates the name to the guide's era.
+- **The German-Russian triangle**: the south-central counties settled by Germans from Russia [21]. The term itself may be later than 1936 **(unverified)**.
+- **West against east**: the drought-struck west and its ranches against the Red River Valley, and "Imperial Cass" against the farms, as section 5 records [45][14]; the phrase "Imperial Cass" remains **(unverified)**.
+
+### Proposed regions
+| Region | Counties | 1930 population | Share of state | Main city (1930) | Industry and resources | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| The Red River Valley | Barnes, Cass, Cavalier, Grand Forks, Griggs, Nelson, Pembina, Ransom, Richland, Sargent, Steele, Traill, Walsh (13) | 226,806 | 33.3% | Fargo (28,619); Grand Forks 17,112, Valley City 5,268 | Wheat; the State Mill and Elevator at Grand Forks [45]; the 164th Infantry's headquarters at Fargo [41] | **Proposed** (this pass) |
+| The North and the Drift Prairie | Benson, Bottineau, Burke, Divide, Eddy, Foster, McHenry, McLean, Mountrail, Pierce, Ramsey, Renville, Rolette, Sheridan, Towner, Ward, Wells, Williams (18) | 233,037 | 34.2% | Minot (16,099); Devils Lake 5,451, Williston 5,106 | Wheat; the Great Northern and Soo lines **(unverified)**; Camp Grafton at Devils Lake [51]; Turtle Mountain [23]; the United Farmers League in the north-west [34][35] | **Proposed** (this pass) |
+| Bismarck and the South-Central | Burleigh, Dickey, Emmons, Kidder, LaMoure, Logan, McIntosh, Stutsman (8) | 106,471 | 15.6% | Bismarck (11,090), the capital; Jamestown 8,187 | The capital and the Bank of North Dakota [44]; Fort Lincoln [50]; the German-Russian counties [21] | **Proposed** (this pass) |
+| The Missouri Slope | Adams, Billings, Bowman, Dunn, Golden Valley, Grant, Hettinger, McKenzie, Mercer, Morton, Oliver, Sioux, Slope, Stark (14) | 114,531 | 16.8% | Mandan (5,037); Dickinson 5,025 | Ranching and dry wheat; lignite **(unverified for mines and tonnage)**; Standing Rock [21]; the Badlands [58] | **Proposed** (this pass) |
+
+The four regions sum to 680,845, the state's 1930 total [1][57]. The county figures agree with that total exactly.
+
+Why four and why these lines: the three physical regions [58] give the east-west frame, but the Drift Prairie alone would
+hold half the state, and the capital would sit on its edge. Splitting it north and south gives the Great Northern and
+Soo country around Minot its own region and puts Bismarck at the head of a region, with the German-Russian counties
+south of it. The Missouri River is the line between Bismarck's region and the Slope, so Mandan faces Bismarck across
+the river as two regions. With 12 provinces in the state, four regions average three provinces each.
+
+### Border counties
+- **Barnes, Ransom, Sargent, Griggs, Steele, Nelson, Cavalier**: only their eastern parts are valley floor [60]; placed in the Red River Valley because they trade with Fargo and Grand Forks. Barnes, Griggs and Nelson could go to the Drift Prairie.
+- **Stutsman (Jamestown)**: Drift Prairie [58] on the Northern Pacific; placed with Bismarck to give the capital region a second town.
+- **Foster, Eddy, Wells**: between Jamestown and Devils Lake; placed in the north. They could go south with Stutsman.
+- **McLean**: north and east of the Missouri, opposite Mercer and Oliver; placed in the north. It could join Bismarck.
+- **Morton (Mandan)**: west of the river and so on the Slope [61], but Mandan is Bismarck's twin. It could join the capital region if the province holds both towns.
+- **Williams and McKenzie**: Williston lies north of the Missouri and McKenzie south and west of it; they sit in different regions here, along the river.
+- **Mercer, Oliver**: the lignite and German-Russian counties west of the river [21]; placed on the Slope.
+- **Fort Berthold**: the reservation spans McLean, Mountrail, Dunn, McKenzie and Mercer **(unverified for the exact counties)**, so it falls in two regions.

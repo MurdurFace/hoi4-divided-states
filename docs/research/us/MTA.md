@@ -330,6 +330,12 @@ Everything in this section is invented and follows docs/lore.md.
 - [58] National Mining Hall of Fame, "Cornelius Francis Kelley" (read as a search summary; the page itself returned an error): https://www.mininghalloffame.org/hall-of-fame/cornelius-francis-kelley
 - [59] Spokesman-Review, "78 Montanans pardoned for World War I sedition", 4 May 2006: https://www.spokesman.com/stories/2006/may/04/78-montanans-pardoned-for-world-war-i-sedition ; see also University of Montana, "When Speech Wasn't Free": https://archive.umt.edu/montanan/f06/speech.shtml
 - [60] Library of Congress, Chronicling America title record, *The Western News* (Hamilton): https://www.loc.gov/item/sn84036207/
+- [61] US Bureau of the Census, Population Division, "Montana: Population of Counties by Decennial Census, 1900 to 1990", compiled by Richard L. Forstall, 1995 (1930 column; archived copy): https://web.archive.org/web/2010/http://www.census.gov/population/cencounts/mt190090.txt
+- [62] *Sheridan Press*, 5 March 1939, "'Absaroka' the 49th State", map of the proposed state (Wikimedia Commons scan, read as an image): https://commons.wikimedia.org/wiki/File:Absaroka_map_from_contemporary_newspaper.jpg
+- [63] SweetwaterNOW, "The Plot to Divide Wyoming" (10 Wyoming, 4 Montana and 12 South Dakota counties): https://www.sweetwaternow.com/the-plot-to-divide-wyoming/
+- [64] *South Dakota Magazine*, "The State of Absaroka" (the map "took a square chunk out of southeastern Montana"): https://southdakotamagazine.com/2011/07/29/absaroka/
+- [65] Wikipedia, "Hi-Line (Montana)": https://en.wikipedia.org/wiki/Hi-Line_(Montana)
+- [66] Wikipedia, "Eastern Montana": https://en.wikipedia.org/wiki/Eastern_Montana
 
 **Gaps for a second pass (search was unavailable):**
 - Adjutant general and 163rd Infantry commander in January 1936; Guard strength in 1936; commander and strength of the 1st Battalion, 4th Infantry at Fort Missoula.
@@ -371,3 +377,46 @@ Independent fact-check, 20 December 2026. Fifteen high-impact claims checked aga
 **Lore check (section 10).** No New Deal agency or law is treated as existing; the Indian Reorganization Act, CCC, PWA and Fort Peck are all explicitly absent, and the Fort Peck focus is a state project. Holt is correctly the governor in office in January 1936. The portrayal rules are followed: the "Open the Reservations" path carries costs and no rewards, and sedition or internment produce no rewards. No clear violations found. Judgement calls for the lore owner: (a) the invented reason for Walsh's March 1933 train death; (b) whether Montana is one of the two states whose Guard faced federal troops in 1934; (c) making Wheeler a leader of the 1932 walkout; (d) the Council of Defense option being limited to fascist and non-aligned paths, which narrows "both directions playable" for that one system.
 
 **Template check.** All 11 template sections are present.
+
+## 12. Regions
+
+Regions pass, 21 December 2026, for the regional map in docs/design/regions.md. County figures are the 1930 column of
+the Census Bureau's county table [61]; city figures are from section 1.
+
+**Recognised sections in the 1930s.** The deepest line is the Continental Divide: the mining and timber west against
+the farming and ranching east (section 7). "Eastern Montana" is loosely defined, from everything east of the Divide
+to the eastern third of the state, and the country just east of the Divide is often called Central Montana [66].
+The **Hi-Line** is the Great Northern main line across the north, Havre to Whitefish by way of Shelby and Cut Bank,
+and by extension the wheat and farm-radical country it serves [65][38]. The Yellowstone valley carries the Northern
+Pacific through Livingston, Billings and Miles City [38][9]. The Bitterroot and the Flathead are the valleys of the
+timber west [10][50]. Absaroka (1935 to 1939) is the one named breakaway that touched the state [44].
+
+**Absaroka in Montana.** Sources give the plan as 10 Wyoming, 4 Montana and 12 South Dakota counties [63], and say
+its map "took a square chunk out of southeastern Montana" [64]. The Sheridan Press map of 5 March 1939 [62] shows
+the Montana part bounded by a straight line running east from about Hardin: it takes in **Big Horn** (Hardin, Lodge
+Grass and the Crow reservation), **Powder River** (Broadus) and **Carter** counties, with the straight northern line
+cutting across the south of Rosebud County. The fourth Montana county is therefore most likely **Rosebud**
+**(unverified)**: the map does not label it, and the line may also clip the southern edge of Custer. Together the
+four counties held 23,935 people in 1930 (Big Horn 8,543, Rosebud 7,347, Carter 4,136, Powder River 3,909) [61],
+about a sixth of the Billings region. Absaroka is a claim on part of a region, not on a whole one.
+
+| Region | Counties | 1930 population | Share of state | Main city (1930) | Industry and resources | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| Butte and the Copper Country | Silver Bow, Deer Lodge, Lewis and Clark, Jefferson, Powell, Granite, Beaverhead, Madison, Broadwater, Gallatin | 136,673 | 25.4% | Butte (39,532); Helena (11,803, capital) | Anaconda's mines at Butte and smelter at Anaconda, the East Helena smelter, the capital, Gallatin valley farming [7][11][36] | **Confirmed.** The four named counties are the core; the six unnamed south-western counties are added so every county has a region |
+| The Timber West | Missoula, Ravalli, Flathead, Lincoln, Lake, Sanders, Mineral | 75,245 | 14.0% | Missoula (14,657) | The Bonner mill, Fort Missoula, the Rocky Mountain Laboratory at Hamilton, the Flathead reservation [10][32][33][50] | **Redrawn.** Glacier moved to the Hi-Line (it lies east of the Divide on the Great Northern line [65]); Lake, Sanders and Mineral added |
+| Great Falls and the Hi-Line | Cascade, Glacier, Toole, Liberty, Hill, Blaine, Phillips, Valley, Roosevelt, Daniels, Sheridan, Pondera, Teton, Chouteau, Judith Basin, Fergus, Petroleum, Garfield, McCone, Meagher | 180,414 | 33.6% | Great Falls (28,822) | The refinery and the Missouri dams at Great Falls, packing, Hi-Line wheat, the small northern oil fields **(unverified)**, Fort Peck's site, Plentywood's farm radicals [8][20][21][41] | **Confirmed**, with Glacier added and central Montana (Fergus, Judith Basin, Meagher, Petroleum, Garfield) included |
+| Billings and the South-East | Yellowstone, Carbon, Stillwater, Sweet Grass, Park, Big Horn, Rosebud, Treasure, Custer, Powder River, Carter, Fallon, Prairie, Wibaux, Dawson, Richland, Musselshell, Golden Valley, Wheatland, and the Montana part of Yellowstone National Park (52 people) | 145,274 | 27.0% | Billings (16,386) | Beet sugar at Billings, coal at Red Lodge, Bearcreek and Roundup, Stillwater chromium, the Crow and Northern Cheyenne lands, the Absaroka counties [9][48][52][62] | **Confirmed** |
+
+Total 537,606, which matches the state's 1930 census total [61][6]. Butte and Helena share one region; if the
+capital is to sit in its own region the line could run between Lewis and Clark and Jefferson, at the cost of a very
+small Helena region.
+
+**Border counties:**
+- **Glacier:** on the Hi-Line and east of the Divide, home of the Blackfeet reservation and the Cut Bank oil field **(unverified)**; placed with Great Falls rather than the timber west, which is the one change to the proposed lines.
+- **Flathead:** the Hi-Line railway ends at Whitefish [65], but the county is west of the Divide and timber country; kept in the Timber West.
+- **Gallatin and Park:** Bozeman and Livingston sit between the copper country and the Yellowstone valley. Gallatin went with Butte (south-western farming and the Madison and Jefferson valleys); Park went with Billings, since Livingston is on the Northern Pacific's Yellowstone line [38]. Either could swap.
+- **Meagher and Wheatland:** central Montana ranch counties; Meagher went with Great Falls (its nearest city), Wheatland (Harlowton, the Milwaukee's electrified division point [38]) with Billings.
+- **Richland and Dawson:** the lower Yellowstone around Sidney and Glendive is in the north-east corner but tied by river and railway to the Yellowstone valley; both went with Billings. Richland could equally join the north-eastern farm counties.
+- **Rosebud and Custer:** whole counties in the Billings region; only the south of Rosebud (and possibly a strip of Custer) lay inside the Absaroka line [62].
+
+Province counts per region were not checked against the 23 provinces of state 388.

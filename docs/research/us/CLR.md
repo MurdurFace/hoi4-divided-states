@@ -314,6 +314,14 @@ Everything in this section is invented for the mod and follows docs/lore.md. Eac
 77. Major General Maurice Rose Memorial, "Interwar Years": https://rosemonument.org/interwar-years
 78. Colorado Adjutant General, biennial reports 1932-34, 1934-36 and 1936-38, Colorado State Publications Library: https://spl.cde.state.co.us/artemis/milserials/mil11internet/mil11193436internet.pdf (and the 1932-34 and 1936-38 files in the same series)
 
+Added in the regions pass (section 12), all opened and read:
+
+79. U.S. Bureau of the Census, "Population of Counties by Decennial Census: 1900 to 1990", Colorado, compiled by Richard L. Forstall (1995); 1930 column, read through the Internet Archive copy: https://web.archive.org/web/2015/http://www.census.gov/population/cencounts/co190090.txt
+80. Wikipedia city articles, historical population tables (1930 figures): https://en.wikipedia.org/wiki/Trinidad,_Colorado , https://en.wikipedia.org/wiki/Grand_Junction,_Colorado , https://en.wikipedia.org/wiki/Greeley,_Colorado , https://en.wikipedia.org/wiki/Fort_Collins,_Colorado , https://en.wikipedia.org/wiki/Boulder,_Colorado , https://en.wikipedia.org/wiki/Alamosa,_Colorado , https://en.wikipedia.org/wiki/Walsenburg,_Colorado , https://en.wikipedia.org/wiki/Durango,_Colorado
+81. Wikipedia, "Colorado Western Slope": https://en.wikipedia.org/wiki/Colorado_Western_Slope
+82. Wikipedia, "San Luis Valley": https://en.wikipedia.org/wiki/San_Luis_Valley
+83. Federal Writers' Project, *Colorado: A Guide to the Highest State* (1941), "The Land" and agriculture essays; full text at the Internet Archive: https://archive.org/details/dli.ernet.157325
+
 Sources tried and not reachable in this pass (HTTP 403): Colorado Encyclopedia articles on Edwin C. Johnson, the Great Depression in Colorado and the Ku Klux Klan in Colorado (coloradoencyclopedia.org); History Colorado (historycolorado.org). These are the first places to go to clear the unverified marks.
 
 ## Verification
@@ -341,3 +349,60 @@ Independent fact-check pass, December 2026. Each line is one claim, checked agai
 Design check against docs/lore.md: the governor in January 1936 is correct (Johnson); no New Deal agency or law appears in the design section (Colorado-Big Thompson and works money are explicitly excluded). One clear fix: the "Shadow of Ludlow" spirit could be removed by repression, which turned force against civilians into a reward; it now lifts only through reconciliation. Judgement calls left for review: the "September Primary" event lists Roche as a candidate though she did not run in 1936; the "Colorado First" emergency-rule path builds on a real ten-day martial law; using Morley requires an invented return from Indiana.
 
 Template check: all 11 sections are present.
+
+## 12. Regions
+Regions pass, 21 December 2026, for the regional map in docs/design/regions.md. County populations are the 1930
+census figures as compiled by the Census Bureau [79]; Colorado had 63 counties in 1930 (Broomfield came later).
+City figures are from [41][42][43] and each city's historical population table [80].
+
+### Recognised sections in the 1930s
+- **The Front Range strip**: the WPA guide (1941) describes a band about thirty miles wide along the foothills from
+  Wyoming to New Mexico where two-thirds of Coloradans lived, holding every city of 10,000 or more except Grand
+  Junction: Fort Collins, Greeley, Boulder, Denver, Colorado Springs, Pueblo and Trinidad [83].
+- **The South Platte and Arkansas valleys**: the two irrigated river valleys of the plains, where most of the state's
+  eighteen beet sugar refineries stood; the Arkansas valley was also melon country (Rocky Ford) [83].
+- **The Eastern Plains**: dry-land wheat and ranching; the south-east in the Dust Bowl [57][83].
+- **The Western Slope**: west of the Continental Divide, a name the guide uses throughout [83]. Commonly counted as
+  Delta, Dolores, Eagle, Garfield, Grand, Gunnison, Hinsdale, La Plata, Mesa, Moffat, Montezuma, Montrose, Ouray,
+  Pitkin, Rio Blanco, Routt, San Juan, San Miguel and Summit, with parts of Archuleta, Mineral and Saguache [81].
+- **The San Luis Valley**: Alamosa, Conejos, Costilla, Rio Grande and Saguache [82], "the center of Spanish-American
+  culture in the State" in the guide's words [83], settled from New Mexico from the 1850s [82].
+- **The southern coalfield**: Las Animas and Huerfano, the Ludlow country [10][66].
+
+### Regions
+| Region | Counties | 1930 population | Share of state | Main city (1930) | Industry and resources | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| Denver and the North | Adams, Arapahoe, Boulder, Clear Creek, Denver, Douglas, Elbert, Gilpin, Jackson, Jefferson, Kit Carson, Larimer, Logan, Morgan, Park, Phillips, Sedgwick, Washington, Weld, Yuma (20) | 582,672 | 56.3% | Denver (287,861) [41]; Greeley 12,203, Fort Collins 11,489, Boulder 11,223 [80] | The capital; Gates, Gardner-Denver and the railway shops [24][25][26]; Coors at Golden [53]; South Platte beet sugar [23][83]; the northern coalfield [15] | **Confirmed**, with the north-eastern plains of the South Platte added |
+| Pueblo and the Arkansas Valley | Baca, Bent, Chaffee, Cheyenne, Crowley, Custer, El Paso, Fremont, Kiowa, Lake, Lincoln, Otero, Prowers, Pueblo, Teller (15) | 233,943 | 22.6% | Pueblo (50,096) [42]; Colorado Springs 33,237 [43] | The Minnequa steel works [10]; Cripple Creek gold [46]; Arkansas valley beets and melons [83]; the Dust Bowl south-east [57]; the Kansas water suit [69] | **Redrawn** (one county). Lake County (Leadville) joins from the Western Slope, because it lies east of the Divide on the Arkansas headwaters [81] |
+| Southern Colorado | Alamosa, Conejos, Costilla, Huerfano, Las Animas, Mineral, Rio Grande, Saguache (8) | 94,097 | 9.1% | Trinidad (11,732) [80]; Walsenburg 5,503, Alamosa 5,107 [80] | The southern coalfield [10][66]; the San Luis Valley's irrigated farms and Hispano villages [82][83]; Raton Pass and the 1936 border line [3][73] | **Confirmed**. The **Stake** is intact: Las Animas holds the Colorado side of Raton Pass |
+| Western Slope | Archuleta, Delta, Dolores, Eagle, Garfield, Grand, Gunnison, Hinsdale, La Plata, Mesa, Moffat, Montezuma, Montrose, Ouray, Pitkin, Rio Blanco, Routt, San Juan, San Miguel, Summit (20) | 125,079 | 12.1% | Grand Junction (10,247) [80]; Durango 5,400 [80] | Climax molybdenum, which straddles Lake and Summit counties [55]; the Moffat line [56][26]; the Colorado River headwaters [28] | **Redrawn** (one county). Leadville moves out; the region keeps Climax through Summit County |
+
+The four regions sum to 1,035,791, the state's 1930 total [39][79]. The county figures agree with that total
+exactly.
+
+**Denver and the North** holds 56 percent of the state. That matches the guide's account of the Front Range strip
+[83] and cannot be avoided without cutting Denver's own hinterland; the other three regions are the sections the
+sources name.
+
+**Climax and Leadville**: the proposal put "Climax and Leadville" on the Western Slope. Leadville and Lake County lie
+on the Arkansas side of the Divide and are not counted in the Western Slope [81]. The Climax mine sits on Fremont
+Pass astride the Divide, in both Lake and Summit counties [55], so the Western Slope can keep the molybdenum through
+Summit. When provinces are drawn, the province holding Climax should stay with the Western Slope.
+
+### Border counties
+- **Lake (Leadville)**: Arkansas headwaters [81], mining country like the Western Slope. Placed in Pueblo and the
+  Arkansas Valley, as explained above.
+- **Summit**: Western Slope [81] and half of Climax [55]. Placed in the Western Slope.
+- **Jackson (North Park)**: east of the Divide on the North Platte, so not Western Slope by the usual definition [81],
+  though cut off from Denver by the Front Range **(unverified as to 1936 roads)**. Placed in Denver and the North.
+- **Park (South Park)**: the South Platte headwaters. Placed in Denver and the North; it could go with Teller and the
+  Arkansas.
+- **El Paso and Teller**: Colorado Springs and Cripple Creek. Placed with Pueblo, as the proposal has it; Colorado
+  Springs could equally look to Denver.
+- **Kit Carson, Lincoln, Cheyenne**: the central plains between the two river valleys. Kit Carson went north with the
+  Republican and South Platte country, Lincoln and Cheyenne south with the Arkansas. Each could go the other way.
+- **Huerfano**: the southern coalfield, but on Arkansas drainage next to Pueblo. Placed in Southern Colorado with
+  Walsenburg's mines.
+- **Saguache and Mineral**: partly San Luis Valley and partly Western Slope [81][82]. Placed in Southern Colorado.
+- **Archuleta (Pagosa Springs)**: partly Western Slope [81], next to New Mexico. Placed in the Western Slope; it could
+  join Southern Colorado.

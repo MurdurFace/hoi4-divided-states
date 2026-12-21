@@ -316,6 +316,10 @@ Web sources read in this session
 72. GlobalSecurity.org, "South Dakota Army National Guard" (seen as a search summary only): https://www.globalsecurity.org/military//agency/army/arng-sd.htm
 73. Wikipedia, "Homestake Mining Company": https://en.wikipedia.org/wiki/Homestake_Mining_Company
 74. Wikipedia, "South Dakota National Guard": https://en.wikipedia.org/wiki/South_Dakota_National_Guard
+75. US Census Bureau, "South Dakota: Population of Counties by Decennial Census, 1900 to 1990", compiled by Richard L. Forstall (1995), 1930 column; archived copy: https://web.archive.org/web/2010/http://www.census.gov/population/cencounts/sd190090.txt
+76. Wikipedia, "West River (South Dakota)": https://en.wikipedia.org/wiki/West_River_(South_Dakota)
+77. Wikipedia, "East River (South Dakota)" (county list; Pierre on the east bank): https://en.wikipedia.org/wiki/East_River_(South_Dakota)
+78. Wikipedia, "Black Hills" (northern, central and southern Hills by county): https://en.wikipedia.org/wiki/Black_Hills
 
 Located but not readable in this session (start here on a second pass)
 - Charles Rambow, "The Ku Klux Klan in the 1920s: A Concentration on the Black Hills", *South Dakota History* 4:1 (1973): https://www.sdhspress.com/journal/south-dakota-history-4-1/the-ku-klux-klan-in-the-1920s-a-concentration-on-the-black-hills/vol-04-no-1-the-ku-klux-klan-in-the-1920s.pdf
@@ -364,3 +368,47 @@ Design and template checks
 - Judgement call: section 10 says Berry's 1932 win "survives the divergence", but the 1932 election page credits Roosevelt's landslide in the state as a major factor. With Baker as nominee in the lore, Berry's win is plausible but should be framed as a farm-revolt vote that outran the national ticket.
 - Judgement call: sections 5 and 6 still record the real 1935 and 1936 IRA constitutions as real history, each with a lore note; the design section does not use them.
 - Judgement call: Treaty of 1868 branch has an entrenchment path (closing agencies, selling reservation land) with costs and no economic reward, consistent with the portrayal rules.
+
+## 12. Regions
+Regions pass, 21 December 2026, for the regional map in docs/design/regions.md. regions.md has no proposal for South
+Dakota yet, so **the four regions below are my proposal**, drawn from the sources here. County populations are the
+1930 census figures as compiled by the Census Bureau [75]; city figures are from section 1 [8] to [15].
+
+### Recognised sections in the 1930s
+- **East River and West River**: the Missouri divides the state into a farming east and a ranching west with the reservations and the Black Hills, and the two differ socially and politically [7][76][77]. The Homestake ore tax was argued in those terms in the mid-1930s, and a Black Hills paper complained that the west was "never given a square deal" [54]. Pierre is on the east bank, so Hughes County is East River [77].
+- **The Black Hills**: the northern Hills (Lawrence and Meade), the central Hills (Pennington, west of Rapid City) and the southern Hills (Custer and Fall River) [78]; gold at Lead, Rapid City, Mount Rushmore and the Absaroka movement [15][46][47][54].
+- **The reservations west of the river**: the former Great Sioux Reservation, broken up in 1889, with Pine Ridge and Rosebud among the five reservations [7][58][59].
+- **The south-east and the north-east**: Sioux Falls and the corn and hog country of the Sioux and lower James valleys against the wheat and railway towns of the north-east (Aberdeen, Watertown, Huron) [7][8][9][11][13]. These two are my labels for parts of East River; I found no source naming them as sections in the 1930s **(unverified)**.
+
+### Proposed regions
+| Region | Counties | 1930 population | Share of state | Main city (1930) | Industry and resources | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| Sioux Falls and the South-East | Aurora, Bon Homme, Brookings, Brule, Charles Mix, Clay, Davison, Douglas, Hanson, Hutchinson, Jerauld, Kingsbury, Lake, Lincoln, McCook, Miner, Minnehaha, Moody, Sanborn, Turner, Union, Yankton (22) | 288,393 | 41.6% | Sioux Falls (33,362); Mitchell 10,942 | Corn and hogs [7]; John Morrell's packing plant [8]; the 147th Field Artillery at Vermillion [36]; WNAX at Yankton [26] | **Proposed** (this pass) |
+| The North-East and the James Valley | Beadle, Brown, Buffalo, Campbell, Clark, Codington, Day, Deuel, Edmunds, Faulk, Grant, Hamlin, Hand, Hyde, Marshall, McPherson, Potter, Roberts, Spink, Sully, Walworth (21) | 229,367 | 33.1% | Aberdeen (16,465); Huron 10,946, Watertown 10,214 | Wheat; the Milwaukee Road at Aberdeen and the Chicago and North Western at Huron [9][11]; the State Fair [11] | **Proposed** (this pass) |
+| Pierre and the West River | Armstrong, Bennett, Corson, Dewey, Gregory, Haakon, Harding, Hughes, Jackson, Jones, Lyman, Mellette, Perkins, Shannon, Stanley, Todd, Tripp, Washabaugh, Washington, Ziebach (20) | 106,925 | 15.4% | Pierre (3,659), the capital | Range cattle and sheep [7]; Pine Ridge and Rosebud [58][59]; the Chicago and North Western bridge at Pierre [14] | **Proposed** (this pass) |
+| The Black Hills | Butte, Custer, Fall River, Lawrence, Meade, Pennington (6) | 68,164 | 9.8% | Rapid City (10,464); Lead 5,733 | The Homestake gold mine [46]; the state cement plant [10]; Fort Meade and the 4th Cavalry [41][42]; the 109th Engineers and Camp Rapid [37][40]; Mount Rushmore [47] | **Proposed** (this pass); the region for the Absaroka movement [54] |
+
+The four regions sum to 692,849, the state's 1930 total [7][75]. The county figures agree with that total exactly.
+The census still listed unorganised counties in 1930 (Armstrong, Washabaugh, Washington; Shannon and Todd were also
+unorganised **(unverified)**), each with its own figure [75]; all lie west of the river and sit in the West River region.
+
+West River as a whole (the West River region less Hughes, plus the Black Hills) held 168,080 people, 24.3 percent of
+the state in 1930 [75], in line with the "one-quarter to one-third" usually given [76].
+
+Why these lines: the Missouri is the one division every source names [7][76][77], and the Black Hills are distinct
+within West River and carry the Absaroka movement [54], so West River gives two regions. East River holds three
+quarters of the people and splits naturally between Sioux Falls and the railway towns of the north-east. The capital
+is the awkward piece: Pierre is East River [77] but a small town facing the West River across its bridge [14]. Putting
+Hughes with West River gives that thin region a capital and keeps the nation's capital off the edge of a large farm
+region. The alternative is to put Hughes with the North-East and give the West River region no town larger than a
+few thousand.
+
+### Border counties
+- **Hughes (Pierre)**: East River [77], placed with West River (see above).
+- **Butte (Belle Fourche)**: not among the Black Hills counties of [78], but it adjoins the northern Hills; placed in the Black Hills. It could go to West River.
+- **Meade**: Fort Meade and Sturgis are in the Hills, but most of the county is plains to the east [78]; kept whole in the Black Hills.
+- **Harding, Perkins**: north-western range counties; placed in West River, though the Absaroka map of twelve South Dakota counties may have taken some of them [54] (which twelve is **(unverified)**).
+- **Gregory, Tripp**: West River farm counties next to Rosebud; placed in West River. They trade south-east and could join that region.
+- **Brookings, Kingsbury, Miner, Sanborn, Jerauld**: on the line between the two East River regions; placed in the South-East. Brookings and Kingsbury could go north with Watertown and Huron.
+- **Beadle (Huron)**: placed in the North-East with the Chicago and North Western towns; it could be the northern edge of the South-East.
+- **Buffalo, Hyde, Hand, Sully**: thinly settled East River counties near Pierre; placed in the North-East. Sully and Hyde could join Hughes in the capital's region.
