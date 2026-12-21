@@ -3,7 +3,7 @@
 Every state nation gets a Militia decision: raise militia divisions for political power and manpower, and a year of
 "Militia Under Arms". Each neighbouring state nation is told (event dsa_militia.1) and may answer in kind, which is
 how one state's muster becomes an arms race. Answering does not alert further neighbours, so the chain stops there.
-create_unit needs the template to exist, so the first muster adds it (flag dsa_militia_template).
+create_unit needs the template to exist, so a muster adds it whenever the country lacks it.
 """
 from __future__ import annotations
 
@@ -34,12 +34,12 @@ def build(c) -> None:
         c.errors.append(f"tools/militia.py: spirit {SPIRIT} is missing from data/ideas/")
 
     regiments = " ".join(s["template"].split())
-    make_template = (f"if = {{ limit = {{ NOT = {{ has_country_flag = {p}_militia_template }} }} "
-                     f"set_country_flag = {p}_militia_template "
-                     # In the fifth observer run the AI went on training militia through ordinary production, past the
-                     # three-muster cap. The effect ignores obsolete = yes (the saved template has no such field), so
-                     # priority 0, the lowest, is what keeps the AI from choosing it. create_unit still uses it.
-                     f'division_template = {{ name = "{s["template_name"]}" priority = 0 {regiments} }} }}')
+    # Checked by name, not by a flag set once: the AI can delete or rework a template, and create_unit then fails.
+    # Priority 0 (to stop the AI training more militia) made the AI scrap the template and retrain the divisions
+    # in the eighth observer run: 85 musters and answers left 18 militia divisions. So the AI may train a few
+    # extra militia from it; that is the lesser problem.
+    make_template = (f'if = {{ limit = {{ NOT = {{ has_template = "{s["template_name"]}" }} }} '
+                     f'division_template = {{ name = "{s["template_name"]}" {regiments} }} }}')
 
     def raise_units(n: int) -> str:
         unit = (f'division = "name = \\"{s["template_name"]}\\" division_template = \\"{s["template_name"]}\\" '

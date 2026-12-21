@@ -150,10 +150,14 @@ def build(c) -> None:
         return ("The winner takes a dockyard from the loser's yards." if d.get("prize") == "dockyard"
                 else "The winner takes a factory from the loser.")
 
-    def win(did: str, winner: str, loser: str) -> str:
+    def win(did: str, winner: str, loser: str, war: bool = False) -> str:
+        # Spoils only for a war's end (armistice, concession, capitulation). In the eighth observer run they also
+        # came with giving way to a claim or backing down from a standoff, so Kansas City and the Upper Peninsula
+        # changed hands in 1936 without a shot fired.
+        how = "by war" if war else "without war"
         return (f"{winner} = {{ add_timed_idea = {{ idea = {WON} days = {s['outcome_days']} }} }} "
                 f"{loser} = {{ add_timed_idea = {{ idea = {LOST} days = {s['outcome_days']} }} }} "
-                f"{spoils(did, winner, loser)} {log(f'{did} won {winner} lost {loser}')} {flag(did, 'settle')} = yes")
+                f"{spoils(did, winner, loser) if war else ''} {log(f'{did} won {how} {winner} lost {loser}')} {flag(did, 'settle')} = yes")
 
     def press(did: str, us: str, them: str) -> str:
         claims = " ".join(f"if = {{ limit = {{ NOT = {{ owns_state = {sid} }} }} add_state_claim = {sid} }}" for sid in target(did, them))
@@ -217,7 +221,7 @@ def build(c) -> None:
         a, b = d["parties"]
 
         def lose(us: str, them: str, did=did) -> str:
-            return f"if = {{ limit = {{ has_war_with = {them} }} {log(f'{did} capitulated {us}')} {end_war(them, us)} {win(did, them, us)} }}"
+            return f"if = {{ limit = {{ has_war_with = {them} }} {log(f'{did} capitulated {us}')} {end_war(them, us)} {win(did, them, us, war=True)} }}"
         capitulate.append(f"\t\t\tif = {{ limit = {{ has_global_flag = {flag(did, 'war')} OR = {{ tag = {a} tag = {b} }} }} {vs(did, lose)} }}")
 
     parties = sorted({t for d in disputes.values() for t in d["parties"]})
@@ -387,9 +391,9 @@ def build(c) -> None:
         # .4 to the attacker: terms after truce_days. The side nearer surrender loses the dispute.
         def terms(us: str, them: str, did=did) -> str:
             return (f"if = {{ limit = {{ {them} = {{ surrender_progress > 0.1 }} surrender_progress < 0.1 }} "
-                    f"{end_war(us, them)} {win(did, us, them)} }} "
+                    f"{end_war(us, them)} {win(did, us, them, war=True)} }} "
                     f"else_if = {{ limit = {{ surrender_progress > 0.1 {them} = {{ surrender_progress < 0.1 }} }} "
-                    f"{end_war(them, us)} {win(did, them, us)} }} "
+                    f"{end_war(them, us)} {win(did, them, us, war=True)} }} "
                     f"else = {{ {end_war(us, them)} {flag(did, 'settle')} = yes }}")
         ev.append(event(e + 4, "truce", [
             option(f"{ns}.{e + 4}.a", "base = 60 modifier = { factor = 2 surrender_progress > 0.1 }", vs(did, terms)),
@@ -404,7 +408,7 @@ def build(c) -> None:
 
         # .5 to a side close to surrender: concede the dispute to save the state.
         def concede(us: str, them: str, did=did) -> str:
-            return f"{end_war(them, us)} {win(did, them, us)}"
+            return f"{end_war(them, us)} {win(did, them, us, war=True)}"
         ev.append(event(e + 5, "concede", [
             option(f"{ns}.{e + 5}.a", "base = 60 modifier = { factor = 3 surrender_progress > 0.5 }", vs(did, concede)),
             # Refusing holds for 60 days, so a state that would not concede early is asked again as the front breaks.
