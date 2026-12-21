@@ -69,10 +69,9 @@ Until their phase arrives, places outside the lower 48 that the USA held in 1936
    Built (untested in game): `data/splits.toml` defines the new states; the generator writes their state files,
    building positions (`map/buildings.txt`) and names.
 4. Balance pass, including the inherited US Army and Navy, and one shared custom focus tree for all states.
-5. Unique focus trees, starting with the states marked "full custom tree" in their dossiers.
-   Washington, D.C. (the federal remnant that can rebuild the Union) comes first, planned for 0.7: see
-   `docs/design/FED.md`, and `docs/design/dynamics.md` section 10 for the order after it.
-6. Workshop release.
+5. Unique focus trees and the remaining systems, release by release from 0.7 to 1.0: see
+   [docs/roadmap.md](docs/roadmap.md).
+6. Workshop release (since 0.2.0).
 
 ## Contributing and licence
 
