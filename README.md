@@ -11,6 +11,7 @@ Working title. Targets game version 1.20.
 | `data/nations.toml` | The table of state-nations. Edit this to add or change a nation. |
 | `data/blocs.toml` | The sixteen regional blocs, each nation's tier, home and alternative bloc, and hand-assigned traits. |
 | `data/focus/`, `data/ideas/`, `data/events/` | Focus trees, national spirits and events, turned into game script by `tools/content.py` and checked against the game's documentation. |
+| `data/flags.toml`, `assets/flags/` | Which 1936 flag each nation flies, and the converted images. `tools/import_flags.py` downloads them from Wikimedia Commons (public domain only; needs Pillow) and records sources in `assets/flags/SOURCES.md`. |
 | `data/splits.toml` | Base game states split into new ones (New England into six, Maryland into Maryland, Delaware and D.C.). |
 | `tools/` | Scripts: `generate.py` builds mod files from the table, `check.py` validates them, `install_dev.py` links the mod into the game. |
 | `mod/` | What the game loads. Generated files and hand-written content live side by side. |

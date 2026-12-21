@@ -109,10 +109,50 @@ def check_nations(loc_keys: set[str]) -> None:
             err(f"{tag}: missing history/countries file")
 
 
+# Leader ideologies by party, from the base game's common/ideologies/00_ideologies.txt (version 1.20).
+LEADER_IDEOLOGIES = {
+    "democratic": {"conservatism", "liberalism", "socialism", "populism"},
+    "neutrality": {"despotism", "oligarchism", "anarchism", "moderatism", "centrism"},
+    "fascism": {"nazism", "gen_nazism", "fascism_ideology", "falangism", "rexism"},
+    "communism": {"marxism", "leninism", "stalinism", "anti_revisionism", "anarchist_communism"},
+}
+
+
+def check_flags() -> None:
+    """Flags must be uncompressed 32-bit TGA at the sizes the game uses."""
+    import struct
+    sizes = {"": (82, 52), "medium": (41, 26), "small": (10, 7)}
+    for sub, (w, h) in sizes.items():
+        for f in (MOD / "gfx" / "flags" / sub).glob("*.tga"):
+            raw = f.read_bytes()
+            kind, fw, fh, bpp = raw[2], *struct.unpack_from("<HH", raw, 12), raw[16]
+            if kind != 2 or bpp != 32 or (fw, fh) != (w, h):
+                err(f"{f.relative_to(ROOT)}: expected an uncompressed 32-bit {w}x{h} TGA, got type {kind}, {bpp}-bit {fw}x{fh}")
+
+
+def check_politics() -> None:
+    table = load_table()
+    defaults = table["defaults"]
+    for tag, n in enabled_nations(table).items():
+        if n.get("content") == "states_only":
+            continue
+        party = n.get("ruling_party", defaults["ruling_party"])
+        pops = n.get("popularities", defaults["popularities"])
+        if sum(pops.values()) != 100:
+            err(f"{tag}: popularities add up to {sum(pops.values())}, not 100")
+        if pops.get(party, 0) <= 0:
+            err(f"{tag}: the ruling party {party} has no popularity")
+        ideo = n.get("leader_ideology")
+        if n.get("leader") and ideo not in LEADER_IDEOLOGIES.get(party, set()):
+            err(f"{tag}: leader ideology {ideo} does not belong to the ruling party {party}")
+
+
 def main() -> None:
     if not (MOD / "descriptor.mod").exists():
         err("mod/descriptor.mod is missing - run tools/generate.py")
     check_braces()
+    check_flags()
+    check_politics()
     check_byte_order_marks()
     check_nations(check_localisation())
     if errors:

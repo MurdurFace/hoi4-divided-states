@@ -7,7 +7,8 @@ mod_version = "0.1.0"
 supported_game_version = "1.20.*"
 file_prefix = "dsa"            # prefix for generated file names, avoids clashing with base game files
 former_owner = "USA"           # states are taken from this tag
-keep_former_cores = false      # true = the old USA keeps its cores alongside the new nation's
+keep_former_cores = false
+forces_exclude = ["PAN"]       # the Canal Zone garrison does not pass to Panama      # true = the old USA keeps its cores alongside the new nation's
 
 [defaults]
 graphical_culture = "western_european_gfx"
@@ -35,7 +36,14 @@ technologies = [
     "fuel_silos",
     "fuel_refining",
     "basic_train",
+    "marines",
 ]
+# Raw history script added to every generated nation (tank technology differs with the No Step Back expansion;
+# the inherited cavalry division's armoured recon needs it).
+history_script = """
+if = { limit = { NOT = { has_dlc = "No Step Back" } } set_technology = { gwtank = 1 } }
+if = { limit = { has_dlc = "No Step Back" } set_technology = { gwtank_chassis = 1 basic_light_tank_chassis = 1 } }
+"""
 
 # Country names by ruling ideology. {name} is the nation's name; override per nation with [nations.TAG.names].
 [defaults.names]
@@ -65,6 +73,9 @@ capital = 261
 leader = "Martin L. Davey"
 leader_ideology = "liberalism"
 featured = true
+popularities = { democratic = 70, neutrality = 12, fascism = 9, communism = 9 }
+stability = 0.55
+war_support = 0.22
 
 [nations.OHI.names]
 democratic = "State of Ohio"
@@ -79,6 +90,9 @@ states = [357]
 capital = 357
 leader = "James Michael Curley"
 leader_ideology = "liberalism"
+popularities = { democratic = 64, neutrality = 24, fascism = 6, communism = 6 }
+stability = 0.58
+war_support = 0.2
 
 [nations.MAS.names]
 democratic = "Commonwealth of Massachusetts"
@@ -93,6 +107,9 @@ states = [1082]
 capital = 1082
 leader = "Louis J. Brann"
 leader_ideology = "liberalism"
+popularities = { democratic = 76, neutrality = 14, fascism = 5, communism = 5 }
+stability = 0.62
+war_support = 0.2
 
 [nations.MNE.names]
 democratic = "State of Maine"
@@ -107,6 +124,9 @@ states = [1083]
 capital = 1083
 leader = "H. Styles Bridges"
 leader_ideology = "conservatism"
+popularities = { democratic = 78, neutrality = 13, fascism = 5, communism = 4 }
+stability = 0.64
+war_support = 0.2
 
 [nations.NHA.names]
 democratic = "State of New Hampshire"
@@ -121,6 +141,9 @@ states = [1084]
 capital = 1084
 leader = "Charles M. Smith"
 leader_ideology = "conservatism"
+popularities = { democratic = 80, neutrality = 12, fascism = 4, communism = 4 }
+stability = 0.65
+war_support = 0.2
 
 [nations.VMT.names]
 democratic = "State of Vermont"
@@ -135,6 +158,9 @@ states = [1085]
 capital = 1085
 leader = "Theodore F. Green"
 leader_ideology = "liberalism"
+popularities = { democratic = 64, neutrality = 26, fascism = 5, communism = 5 }
+stability = 0.58
+war_support = 0.2
 
 [nations.RIS.names]
 democratic = "State of Rhode Island"
@@ -149,6 +175,9 @@ states = [1086]
 capital = 1086
 leader = "Wilbur L. Cross"
 leader_ideology = "liberalism"
+popularities = { democratic = 74, neutrality = 13, fascism = 6, communism = 7 }
+stability = 0.62
+war_support = 0.2
 
 [nations.CNT.names]
 democratic = "State of Connecticut"
@@ -164,6 +193,9 @@ capital = 358
 leader = "Herbert H. Lehman"
 leader_ideology = "liberalism"
 featured = true
+popularities = { democratic = 70, neutrality = 14, fascism = 6, communism = 10 }
+stability = 0.58
+war_support = 0.2
 
 [nations.NYK.names]
 democratic = "Empire State of New York"
@@ -178,6 +210,9 @@ states = [359]
 capital = 359
 leader = "Harold G. Hoffman"
 leader_ideology = "conservatism"
+popularities = { democratic = 60, neutrality = 30, fascism = 5, communism = 5 }
+stability = 0.6
+war_support = 0.2
 
 [nations.NJE.names]
 democratic = "State of New Jersey"
@@ -193,6 +228,9 @@ capital = 360
 leader = "George H. Earle III"
 leader_ideology = "liberalism"
 featured = true
+popularities = { democratic = 72, neutrality = 14, fascism = 6, communism = 8 }
+stability = 0.56
+war_support = 0.22
 
 [nations.PEN.names]
 democratic = "Commonwealth of Pennsylvania"
@@ -207,6 +245,9 @@ states = [361]
 capital = 361
 leader = "Harry W. Nice"
 leader_ideology = "conservatism"
+popularities = { democratic = 70, neutrality = 18, fascism = 6, communism = 6 }
+stability = 0.6
+war_support = 0.2
 
 [nations.MRY.names]
 democratic = "Free State of Maryland"
@@ -221,6 +262,9 @@ states = [1087]
 capital = 1087
 leader = "C. Douglass Buck"
 leader_ideology = "conservatism"
+popularities = { democratic = 70, neutrality = 20, fascism = 5, communism = 5 }
+stability = 0.62
+war_support = 0.2
 
 [nations.DEL.names]
 democratic = "State of Delaware"
@@ -240,6 +284,9 @@ elections_allowed = false
 divisions = 2
 color = [40, 60, 130]
 featured = true
+popularities = { democratic = 50, neutrality = 40, fascism = 6, communism = 4 }
+stability = 0.35
+war_support = 0.3
 
 [nations.FED.names]
 democratic = "Provisional Government of the United States"
@@ -253,7 +300,11 @@ adjective = "Virginian"
 states = [362]
 capital = 362
 leader = "George C. Peery"
-leader_ideology = "conservatism"
+leader_ideology = "oligarchism"
+ruling_party = "neutrality"
+popularities = { democratic = 35, neutrality = 55, fascism = 7, communism = 3 }
+stability = 0.68
+war_support = 0.22
 
 [nations.VIR.names]
 democratic = "Commonwealth of Virginia"
@@ -268,6 +319,9 @@ states = [363]
 capital = 363
 leader = "J. C. B. Ehringhaus"
 leader_ideology = "conservatism"
+popularities = { democratic = 56, neutrality = 34, fascism = 6, communism = 4 }
+stability = 0.62
+war_support = 0.2
 
 [nations.NCA.names]
 democratic = "State of North Carolina"
@@ -282,6 +336,9 @@ states = [364]
 capital = 364
 leader = "Olin D. Johnston"
 leader_ideology = "liberalism"
+popularities = { democratic = 54, neutrality = 36, fascism = 7, communism = 3 }
+stability = 0.58
+war_support = 0.22
 
 [nations.SCA.names]
 democratic = "State of South Carolina"
@@ -295,7 +352,11 @@ adjective = "Georgian"
 states = [365]
 capital = 365
 leader = "Eugene Talmadge"
-leader_ideology = "conservatism"
+leader_ideology = "despotism"
+ruling_party = "neutrality"
+popularities = { democratic = 30, neutrality = 58, fascism = 9, communism = 3 }
+stability = 0.6
+war_support = 0.25
 
 [nations.GRG.names]
 democratic = "State of Georgia"
@@ -310,6 +371,9 @@ states = [366]
 capital = 366
 leader = "David Sholtz"
 leader_ideology = "liberalism"
+popularities = { democratic = 58, neutrality = 32, fascism = 7, communism = 3 }
+stability = 0.58
+war_support = 0.2
 
 [nations.FLA.names]
 democratic = "State of Florida"
@@ -324,6 +388,9 @@ states = [367]
 capital = 367
 leader = "Bibb Graves"
 leader_ideology = "liberalism"
+popularities = { democratic = 54, neutrality = 36, fascism = 6, communism = 4 }
+stability = 0.55
+war_support = 0.22
 
 [nations.ALA.names]
 democratic = "State of Alabama"
@@ -338,6 +405,9 @@ states = [368]
 capital = 368
 leader = "Hill McAlister"
 leader_ideology = "conservatism"
+popularities = { democratic = 58, neutrality = 32, fascism = 6, communism = 4 }
+stability = 0.6
+war_support = 0.22
 
 [nations.TEN.names]
 democratic = "State of Tennessee"
@@ -352,6 +422,9 @@ states = [369]
 capital = 369
 leader = "A. B. Chandler"
 leader_ideology = "liberalism"
+popularities = { democratic = 58, neutrality = 30, fascism = 5, communism = 7 }
+stability = 0.56
+war_support = 0.24
 
 [nations.KTY.names]
 democratic = "Commonwealth of Kentucky"
@@ -366,6 +439,9 @@ states = [370]
 capital = 370
 leader = "Mike Conner"
 leader_ideology = "conservatism"
+popularities = { democratic = 50, neutrality = 42, fascism = 6, communism = 2 }
+stability = 0.52
+war_support = 0.22
 
 [nations.MSP.names]
 democratic = "State of Mississippi"
@@ -382,7 +458,9 @@ capital = 371
 leader = "Huey P. Long"
 leader_ideology = "despotism"
 ruling_party = "neutrality"
-popularities = { neutrality = 55, democratic = 35, fascism = 5, communism = 5 }
+popularities = { democratic = 35, neutrality = 55, fascism = 5, communism = 5 }
+stability = 0.65
+war_support = 0.3
 
 [nations.LOU.names]
 democratic = "State of Louisiana"
@@ -397,6 +475,9 @@ states = [372]
 capital = 372
 leader = "J. Marion Futrell"
 leader_ideology = "conservatism"
+popularities = { democratic = 54, neutrality = 36, fascism = 5, communism = 5 }
+stability = 0.5
+war_support = 0.2
 
 [nations.ARK.names]
 democratic = "State of Arkansas"
@@ -411,6 +492,9 @@ states = [373]
 capital = 373
 leader = "Guy B. Park"
 leader_ideology = "liberalism"
+popularities = { democratic = 60, neutrality = 30, fascism = 5, communism = 5 }
+stability = 0.62
+war_support = 0.2
 
 [nations.MSO.names]
 democratic = "State of Missouri"
@@ -425,6 +509,9 @@ states = [374]
 capital = 374
 leader = "E. W. Marland"
 leader_ideology = "liberalism"
+popularities = { democratic = 58, neutrality = 30, fascism = 6, communism = 6 }
+stability = 0.52
+war_support = 0.28
 
 [nations.OKL.names]
 democratic = "State of Oklahoma"
@@ -441,6 +528,9 @@ leader = "James V. Allred"
 leader_ideology = "liberalism"
 color = [191, 10, 48]
 featured = true
+popularities = { democratic = 58, neutrality = 32, fascism = 7, communism = 3 }
+stability = 0.62
+war_support = 0.28
 
 [nations.TEX.names]
 democratic = "Republic of Texas"
@@ -455,6 +545,9 @@ states = [376]
 capital = 376
 leader = "Clyde Tingley"
 leader_ideology = "liberalism"
+popularities = { democratic = 72, neutrality = 16, fascism = 5, communism = 7 }
+stability = 0.55
+war_support = 0.22
 
 [nations.NMX.names]
 democratic = "State of New Mexico"
@@ -469,6 +562,9 @@ states = [377]
 capital = 377
 leader = "B. B. Moeur"
 leader_ideology = "liberalism"
+popularities = { democratic = 72, neutrality = 15, fascism = 6, communism = 7 }
+stability = 0.56
+war_support = 0.25
 
 [nations.ARZ.names]
 democratic = "State of Arizona"
@@ -484,6 +580,9 @@ capital = 378
 leader = "Frank F. Merriam"
 leader_ideology = "conservatism"
 featured = true
+popularities = { democratic = 70, neutrality = 12, fascism = 8, communism = 10 }
+stability = 0.55
+war_support = 0.24
 
 [nations.CAL.names]
 democratic = "California Republic"
@@ -498,6 +597,9 @@ states = [379]
 capital = 379
 leader = "Richard Kirman"
 leader_ideology = "liberalism"
+popularities = { democratic = 74, neutrality = 16, fascism = 5, communism = 5 }
+stability = 0.62
+war_support = 0.2
 
 [nations.NEV.names]
 democratic = "State of Nevada"
@@ -512,6 +614,9 @@ states = [380]
 capital = 380
 leader = "Henry H. Blood"
 leader_ideology = "liberalism"
+popularities = { democratic = 78, neutrality = 12, fascism = 5, communism = 5 }
+stability = 0.65
+war_support = 0.18
 
 [nations.UTA.names]
 democratic = "State of Utah"
@@ -526,6 +631,9 @@ states = [381]
 capital = 381
 leader = "Leslie A. Miller"
 leader_ideology = "liberalism"
+popularities = { democratic = 76, neutrality = 14, fascism = 5, communism = 5 }
+stability = 0.62
+war_support = 0.22
 
 [nations.WYO.names]
 democratic = "State of Wyoming"
@@ -540,6 +648,9 @@ states = [382]
 capital = 382
 leader = "Edwin C. Johnson"
 leader_ideology = "conservatism"
+popularities = { democratic = 72, neutrality = 15, fascism = 7, communism = 6 }
+stability = 0.56
+war_support = 0.24
 
 [nations.CLR.names]
 democratic = "State of Colorado"
@@ -554,6 +665,9 @@ states = [383]
 capital = 383
 leader = "Alf Landon"
 leader_ideology = "conservatism"
+popularities = { democratic = 74, neutrality = 14, fascism = 7, communism = 5 }
+stability = 0.58
+war_support = 0.22
 
 [nations.KNS.names]
 democratic = "Free State of Kansas"
@@ -568,6 +682,9 @@ states = [384]
 capital = 384
 leader = "Roy L. Cochran"
 leader_ideology = "liberalism"
+popularities = { democratic = 74, neutrality = 14, fascism = 5, communism = 7 }
+stability = 0.52
+war_support = 0.2
 
 [nations.NEB.names]
 democratic = "State of Nebraska"
@@ -582,6 +699,9 @@ states = [385]
 capital = 385
 leader = "Charles H. Martin"
 leader_ideology = "conservatism"
+popularities = { democratic = 68, neutrality = 16, fascism = 8, communism = 8 }
+stability = 0.55
+war_support = 0.25
 
 [nations.ORE.names]
 democratic = "State of Oregon"
@@ -596,6 +716,9 @@ states = [386]
 capital = 386
 leader = "Clarence D. Martin"
 leader_ideology = "liberalism"
+popularities = { democratic = 68, neutrality = 12, fascism = 8, communism = 12 }
+stability = 0.54
+war_support = 0.22
 
 [nations.WSH.names]
 democratic = "State of Washington"
@@ -610,6 +733,9 @@ states = [387]
 capital = 387
 leader = "C. Ben Ross"
 leader_ideology = "liberalism"
+popularities = { democratic = 72, neutrality = 16, fascism = 6, communism = 6 }
+stability = 0.55
+war_support = 0.25
 
 [nations.IDA.names]
 democratic = "State of Idaho"
@@ -624,6 +750,9 @@ states = [388]
 capital = 388
 leader = "W. Elmer Holt"
 leader_ideology = "liberalism"
+popularities = { democratic = 70, neutrality = 15, fascism = 5, communism = 10 }
+stability = 0.55
+war_support = 0.22
 
 [nations.MTA.names]
 democratic = "State of Montana"
@@ -638,6 +767,9 @@ states = [389]
 capital = 389
 leader = "Walter Welford"
 leader_ideology = "conservatism"
+popularities = { democratic = 60, neutrality = 30, fascism = 3, communism = 7 }
+stability = 0.48
+war_support = 0.22
 
 [nations.NDK.names]
 democratic = "State of North Dakota"
@@ -652,6 +784,9 @@ states = [390]
 capital = 390
 leader = "Tom Berry"
 leader_ideology = "liberalism"
+popularities = { democratic = 72, neutrality = 14, fascism = 6, communism = 8 }
+stability = 0.52
+war_support = 0.2
 
 [nations.SDK.names]
 democratic = "State of South Dakota"
@@ -666,6 +801,9 @@ states = [391]
 capital = 391
 leader = "Floyd B. Olson"
 leader_ideology = "socialism"
+popularities = { democratic = 72, neutrality = 8, fascism = 6, communism = 14 }
+stability = 0.58
+war_support = 0.2
 
 [nations.MIN.names]
 democratic = "Commonwealth of Minnesota"
@@ -680,6 +818,9 @@ states = [392]
 capital = 392
 leader = "Clyde L. Herring"
 leader_ideology = "liberalism"
+popularities = { democratic = 70, neutrality = 16, fascism = 6, communism = 8 }
+stability = 0.5
+war_support = 0.22
 
 [nations.IOW.names]
 democratic = "State of Iowa"
@@ -695,6 +836,9 @@ capital = 393
 leader = "Frank D. Fitzgerald"
 leader_ideology = "conservatism"
 featured = true
+popularities = { democratic = 66, neutrality = 12, fascism = 12, communism = 10 }
+stability = 0.5
+war_support = 0.22
 
 [nations.MCH.names]
 democratic = "State of Michigan"
@@ -709,6 +853,9 @@ states = [394]
 capital = 394
 leader = "Philip F. La Follette"
 leader_ideology = "socialism"
+popularities = { democratic = 76, neutrality = 8, fascism = 6, communism = 10 }
+stability = 0.62
+war_support = 0.2
 
 [nations.WSC.names]
 democratic = "Commonwealth of Wisconsin"
@@ -724,6 +871,9 @@ capital = 395
 leader = "Henry Horner"
 leader_ideology = "liberalism"
 featured = true
+popularities = { democratic = 60, neutrality = 26, fascism = 6, communism = 8 }
+stability = 0.58
+war_support = 0.2
 
 [nations.ILL.names]
 democratic = "State of Illinois"
@@ -738,6 +888,9 @@ states = [396]
 capital = 396
 leader = "Paul V. McNutt"
 leader_ideology = "liberalism"
+popularities = { democratic = 62, neutrality = 26, fascism = 7, communism = 5 }
+stability = 0.6
+war_support = 0.22
 
 [nations.IDN.names]
 democratic = "State of Indiana"
@@ -752,6 +905,9 @@ states = [816]
 capital = 816
 leader = "H. Guy Kump"
 leader_ideology = "liberalism"
+popularities = { democratic = 66, neutrality = 20, fascism = 5, communism = 9 }
+stability = 0.52
+war_support = 0.24
 
 [nations.WVA.names]
 democratic = "State of West Virginia"
@@ -767,6 +923,9 @@ adjective = "Alaskan"
 states = [463, 650]
 capital = 463
 divisions = 1
+popularities = { democratic = 70, neutrality = 22, fascism = 4, communism = 4 }
+stability = 0.55
+war_support = 0.2
 
 [nations.ALK.names]
 democratic = "Commonwealth of Alaska"

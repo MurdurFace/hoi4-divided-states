@@ -15,6 +15,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import content  # noqa: E402
+import forces  # noqa: E402
 import splits  # noqa: E402
 from common import (  # noqa: E402
     IDEOLOGIES, MANIFEST, MOD, ROOT, VANILLA_TAGS,
@@ -140,6 +141,42 @@ def name_list_body(game: Path, source_tag: str) -> str:
     return text[m.end():i - 1]
 
 
+def emit_territory_forces(game: Path, tag: str, n: dict, federal) -> None:
+    """A territory that keeps its base game country gets that country's history plus the federal forces
+    based on its soil, and the technology their templates need."""
+    army = federal.army.get(tag)
+    if not (army or tag in federal.naval or tag in federal.air):
+        return
+    src = next((game / "history" / "countries").glob(f"{tag} - *.txt"))
+    extra = ["", "# Federal forces based in the territory when the Union dissolved (tools/forces.py)",
+             "set_technology = { tech_support = 1 tech_engineers = 1 tech_recon = 1 gw_artillery = 1 marines = 1 }"]
+    if n.get("history_script"):
+        extra.append(n["history_script"].strip())
+    if army:
+        extra.append(f'oob = "{tag}_1936"')
+        emit(f"history/units/{tag}_1936.txt",
+             "".join(f"division_template = {{{body}}}\n\n" for body in army["templates"].values())
+             + "units = {\n" + "\n".join(army["divisions"]) + "\n}\n")
+    if tag in federal.naval or tag in federal.air:
+        extra.append(federal.history_blocks(tag))
+    emit(f"history/countries/{src.name}", src.read_bytes().decode("utf-8-sig") + "\n".join(extra) + "\n")
+
+
+def print_force_summary(federal) -> None:
+    import re as _re
+    rows = []
+    for tag in sorted(set(federal.army) | set(federal.naval) | set(federal.air)):
+        div = len(federal.army.get(tag, {}).get("divisions", []))
+        ships = sum(len(_re.findall(r"\bship\s*=", f)) for f in federal.naval.get(tag, {}).get("mtg", []))
+        planes = sum(int(a) for w in federal.air.get(tag, {}).get("bba", []) for a in _re.findall(r"amount\s*=\s*(\d+)", w))
+        rows.append(f"  {tag}: {div} divisions, {ships} ships, {planes} aircraft")
+    print("Federal forces inherited:\n" + "\n".join(rows))
+    if federal.dropped:
+        print(f"Federal forces dropped ({len(federal.dropped)}, outside the mod's nations):")
+        for d in federal.dropped:
+            print("  " + d)
+
+
 def leader_block(n: dict) -> str:
     """Starting leader from the table. No portrait yet: the game falls back to a generic one."""
     if not n.get("leader"):
@@ -180,6 +217,33 @@ def main() -> None:
         emit(f"localisation/english/replace/{prefix}_states_l_english.yml",
              "l_english:\n" + "\n".join(split_loc) + "\n", bom=True)
 
+    # Who owns each state and province at game start, for sharing out the federal forces (tools/forces.py).
+    state_owner: dict[int, str | None] = {}
+    for sid, (_, raw) in state_text.items():
+        m = re.search(r"\bowner\s*=\s*(\w+)", raw.decode("latin-1"))
+        state_owner[sid] = m.group(1) if m else None
+    for tag, n in nations.items():
+        for sid in n["states"]:
+            state_owner[sid] = tag
+    province_owner: dict[int, str | None] = {}
+    for sid, (_, raw) in state_text.items():
+        provs = re.search(r"provinces\s*=\s*\{([^}]*)\}", raw.decode("latin-1"))
+        for p in (provs.group(1).split() if provs else []):
+            province_owner[int(p)] = state_owner[sid]
+    receivers = set(nations) - set(settings.get("forces_exclude", []))
+    federal = forces.ForceSplit(game, province_owner, receivers)
+    federal.run(state_owner)
+    naval_bases = {int(p) for _, raw in state_text.values()
+                   for p in re.findall(r"\b(\d+)\s*=\s*\{[^{}]*\bnaval_base\s*=\s*[1-9]", raw.decode("latin-1"))}
+    force_problems = federal.verify()
+    for tag, kinds in federal.naval.items():
+        for fleet in kinds["mtg"] + kinds["legacy"]:
+            base = int(re.search(r"naval_base\s*=\s*(\d+)", fleet).group(1))
+            if base not in naval_bases:
+                force_problems.append(f"{tag}: a fleet is based at province {base}, which has no naval base")
+    if force_problems:
+        raise SystemExit("Federal force problems:\n  " + "\n  ".join(force_problems))
+
     tag_lines, loc, bookmark_entries = [], [], []
     any_featured = any(n.get("featured") for n in nations.values())
 
@@ -196,8 +260,10 @@ def main() -> None:
             info[sid] = parse_state(raw.decode("latin-1"))
             pending_states[sid] = (sname, patch_state(raw, former, tag, settings["keep_former_cores"]))
 
-        # Territories reusing a base game country keep its history, names and flag: only the land changes hands.
+        # Territories reusing a base game country keep its history, names and flag: only the land changes hands,
+        # plus any federal forces based there.
         if n.get("content") == "states_only":
+            emit_territory_forces(game, tag, n, federal)
             continue
         adj = n["adjective"]
         n["color"] = n.get("color") or auto_color(tag)
@@ -216,17 +282,21 @@ def main() -> None:
         manpower = sum(i["manpower"] for i in info.values())
         count = n.get("divisions") or max(n["min_divisions"], min(n["max_divisions"], manpower // n["manpower_per_division"]))
         spots = [p for sid in n["states"] for p, _ in info[sid]["vps"]] or info[n["capital"]]["provinces"][:1]
+        # Federal divisions based here count towards the state's army; state Guard divisions make up the rest.
+        received = federal.army.get(tag, {"templates": {}, "divisions": []})
+        count = max(n["min_divisions"] - len(received["divisions"]), count - len(received["divisions"]), 0)
         template = f"{adj} Guard"
         units = "".join(
             f'\tdivision = {{\n\t\tname = "{i + 1}. {adj} Guard Division"\n\t\tlocation = {spots[i % len(spots)]}\n'
             f'\t\tdivision_template = "{template}"\n\t\tstart_experience_factor = 0.1\n\t\tstart_equipment_factor = 0.8\n\t}}\n'
             for i in range(count)
-        )
+        ) + "".join(d + "\n" for d in received["divisions"])
         regiments = "".join(f"\t\tinfantry = {{ x = {x} y = {y} }}\n" for x in range(2) for y in range(3))
         emit(f"history/units/{tag}_1936.txt", (
-            f'division_template = {{\n\tname = "{template}"\n\tregiments = {{\n{regiments}\t}}\n}}\n\n'
-            f"units = {{\n{units}}}\n"
-        ), bom=True)
+            (f'division_template = {{\n\tname = "{template}"\n\tregiments = {{\n{regiments}\t}}\n}}\n\n' if count else "")
+            + "".join(f"division_template = {{{body}}}\n\n" for body in received["templates"].values())
+            + f"units = {{\n{units}}}\n"
+        ))
 
         # Country history
         pops = "".join(f"\t{k} = {v}\n" for k, v in n["popularities"].items())
@@ -245,7 +315,10 @@ def main() -> None:
             f"\telections_allowed = {'yes' if n['elections_allowed'] else 'no'}\n}}\n\n"
             f"set_popularities = {{\n{pops}}}\n"
             + leader_block(n)
-        ), bom=True)
+            + ("\n" + n["history_script"].strip() + "\n" if n.get("history_script") else "")
+            + ("\n# Inherited federal ship and aircraft designs\n" + federal.history_blocks(tag) + "\n"
+               if tag in federal.naval or tag in federal.air else "")
+        ))
 
         # Names
         for ideo in IDEOLOGIES:
@@ -254,9 +327,10 @@ def main() -> None:
         loc += [f' {tag}: "{name}"', f' {tag}_DEF: "{name}"', f' {tag}_ADJ: "{adj}"',
                 f' {tag}_{prefix.upper()}_BOOKMARK_DESC: "{name} stands alone. The Union is gone, and every former state must find its own way."']
 
-        # Flags: placeholders for now. Real flag art is a later step.
+        # Flags: the 1936 flag from assets/flags/ (tools/import_flags.py), or a placeholder if there is none.
         for sub, (w, h) in FLAG_SIZES.items():
-            emit(f"gfx/flags/{sub}{tag}.tga", tga(w, h, placeholder_flag(n["color"])))
+            art = ROOT / "assets" / "flags" / sub / f"{tag}.tga"
+            emit(f"gfx/flags/{sub}{tag}.tga", art.read_bytes() if art.exists() else tga(w, h, placeholder_flag(n["color"])))
 
         if any_featured and not n.get("featured"):
             continue  # still playable by clicking it on the map
@@ -284,6 +358,15 @@ def main() -> None:
     for sname, raw in pending_states.values():
         emit(f"history/states/{sname}", raw)
 
+    # Naval and air orders of battle for every nation that inherited ships or aircraft.
+    for tag, kinds in federal.naval.items():
+        for kind, fleets in kinds.items():
+            emit(f"history/units/{tag}_1936_naval_{kind}.txt", "units = {\n" + "\n".join(fleets) + "\n}\n")
+    for tag, kinds in federal.air.items():
+        for kind, wings in kinds.items():
+            emit(f"history/units/{tag}_1936_air_{kind}.txt", "air_wings = {\n" + "\n".join(wings) + "\n}\n")
+    print_force_summary(federal)
+
     if tag_lines:
         emit(f"common/country_tags/{prefix}_countries.txt", "\n".join(tag_lines) + "\n")
 
@@ -292,12 +375,18 @@ def main() -> None:
     emit(f"common/bookmarks/{prefix}_bookmark.txt", (
         "bookmarks = {\n\tbookmark = {\n"
         f'\t\tname = "{key}_BOOKMARK_NAME"\n\t\tdesc = "{key}_BOOKMARK_DESC"\n'
-        '\t\tdate = 1936.1.1.12\n\t\tpicture = "GFX_select_date_1936"\n'
+        '\t\tdate = 1936.1.1.12\n\t\tpicture = "GFX_select_date_1936"\n\t\tdefault = yes\n'
         f'\t\tdefault_country = "{first}"\n\n'
         + "".join(bookmark_entries)
         + f'\t\t"---" = {{\n\t\t\thistory = "{key}_BOOKMARK_OTHER_DESC"\n\t\t}}\n\n'
         "\t\teffect = {\n\t\t\trandomize_weather = 22345\n\t\t}\n\t}\n}\n"
     ))
+    # The base game's own start dates list the USA, which no longer exists. Replace their files with empty ones
+    # so only this mod's start date is offered.
+    for f in (game / "common" / "bookmarks").glob("*.txt"):
+        emit(f"common/bookmarks/{f.name}",
+             f"# Emptied by {settings['mod_name']}: the base game's start dates list the USA, which no longer exists.\n")
+
     loc += [
         f' {key}_BOOKMARK_NAME: "{settings["mod_name"]}"',
         f' {key}_BOOKMARK_DESC: "The Depression broke the Union. In 1936 every state is a nation of its own."',
