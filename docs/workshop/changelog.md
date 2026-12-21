@@ -2,6 +2,13 @@
 
 Paste the newest entry into the Workshop change notes box when uploading.
 
+## 0.6.0 — agendas (draft, untested)
+
+- Every state now has an agenda from its research file: survive, restore the Union, expand, build a bloc or join
+  one, shown as a spirit. It decides how its AI treats its neighbours, its bloc and Washington, and how hard it
+  presses its disputes. A coup can turn a state that meant to follow its bloc into one that strikes out alone, and
+  a state that collapses in a dispute war gives up expanding.
+
 ## 0.5.0 — disputes, divisions and changing governments
 
 - Nineteen disputes between neighbouring states, from the research files: the Red River, Parker Dam, Raton Pass,

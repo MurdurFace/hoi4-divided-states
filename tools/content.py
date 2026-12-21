@@ -484,6 +484,8 @@ class Content:
         divisions.build(self)
         import politics
         politics.build(self)
+        import agendas
+        agendas.build(self)
         self.build_events()
         self.build_focus_trees()
         self.check_starting_spirits()

@@ -26,6 +26,13 @@ from common import DATA, ROOT
 
 WON, LOST, STANDOFF = "dsa_dispute_won_spirit", "dsa_dispute_lost_spirit", "dsa_border_standoff_spirit"
 KINDS = {"territory", "prize", "water"}
+# Agendas (tools/agendas.py): expanders press and fight harder, survivors and restorers settle.
+BOLD = ("modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } "
+        "modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } "
+        "modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore }")
+MEEK = ("modifier = { factor = 2 has_country_flag = dsa_agenda_survive } "
+        "modifier = { factor = 2 has_country_flag = dsa_agenda_restore } "
+        "modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand }")
 WATER_WON, WATER_LOST = "dsa_water_rights_won_spirit", "dsa_water_rights_lost_spirit"
 PRIZES = {"industrial_complex", "dockyard"}
 
@@ -232,7 +239,7 @@ def build(c) -> None:
         a, b = d["parties"]
 
         def lose(us: str, them: str, did=did) -> str:
-            return f"if = {{ limit = {{ has_war_with = {them} }} {log(f'{did} capitulated {us}')} {end_war(them, us)} {win(did, them, us, war=True)} }}"
+            return f"if = {{ limit = {{ has_war_with = {them} }} {log(f'{did} capitulated {us}')} dsa_agenda_after_collapse = yes {end_war(them, us)} {win(did, them, us, war=True)} }}"
         capitulate.append(f"\t\t\tif = {{ limit = {{ has_global_flag = {flag(did, 'war')} OR = {{ tag = {a} tag = {b} }} }} {vs(did, lose)} }}")
 
     parties = sorted({t for d in disputes.values() for t in d["parties"]})
@@ -263,7 +270,7 @@ def build(c) -> None:
             # almost nothing. A banked surplus makes it likelier still.
             grade = 2 if d["grade"] == "A" else 1
             peace = (f"modifier = {{ factor = 0.2 has_war = yes }} "
-                     f"modifier = {{ factor = 1.5 has_political_power > 150 }}")
+                     f"modifier = {{ factor = 1.5 has_political_power > 150 }} {BOLD}")
             name = f"{flag(did, 'press')}_{us}"
             if budget(us):   # a tier 5 state never presses first; it can still answer a claim (event .1)
               dec += [f"\t{name} = {{", "\t\ticon = generic_political_discourse", f"\t\tallowed = {{ tag = {us} }}",
@@ -314,7 +321,7 @@ def build(c) -> None:
                     f"\t\t\t{them} = {{ if = {{ limit = {{ has_idea = {STANDOFF} }} remove_ideas = {STANDOFF} }} }}",
                     f"\t\t\tdeclare_war_on = {{ target = {them} type = take_state_focus generator = {{ {wargoal} }} }}", "\t\t}",
                     f"\t\tai_will_do = {{ base = {grade * 4} modifier = {{ factor = 2 {strength(them, '>', 1.3)} }} "
-                    f"modifier = {{ factor = 0 {strength(them, '<', 0.9)} }} modifier = {{ factor = 0.1 has_war = yes }} }}", "\t}"]
+                    f"modifier = {{ factor = 0 {strength(them, '<', 0.9)} }} modifier = {{ factor = 0.1 has_war = yes }} {BOLD} }}", "\t}"]
             c.loc += [f' {name}: "Settle It by Force: {d["name"]}"',
                       f' {name}_desc: "The standoff has gone on long enough. We will take what we claim from [{them}.GetName]. '
                       f'After {s["truce_days"]} days of war we will be offered terms; a side close to collapse may concede the dispute. '
@@ -329,7 +336,7 @@ def build(c) -> None:
                     f"\t\tcost = {s['compact_cost']}", "\t\tfire_only_once = no", f"\t\tdays_re_enable = {s['compact_cooldown']}",
                     "\t\tcomplete_effect = {", f"\t\t\t{them} = {{ country_event = {{ id = {ns}.{i * 10 + 3} }} }}", "\t\t}",
                     f"\t\tai_will_do = {{ base = 1 modifier = {{ factor = 3 {strength(them, '<', 0.7)} }} "
-                    f"modifier = {{ factor = 0.3 {strength(them, '>', 1.3)} }} }}", "\t}"]
+                    f"modifier = {{ factor = 0.3 {strength(them, '>', 1.3)} }} {MEEK} }}", "\t}"]
             c.loc += [f' {name}: "Offer a Compact: {d["name"]}"',
                       f' {name}_desc: "Propose an interstate compact to [{them}.GetName]: both sides drop their claims and the dispute is closed for three years."']
 
@@ -374,7 +381,7 @@ def build(c) -> None:
             option(f"{ns}.{e + 1}.b", "base = 20", f"FROM = {{ country_event = {{ id = {ns}.{e + 3} }} }}"),
             # Giving way, backing down and accepting compacts were lowered after the eighth observer run: in 1939 and
             # 1940 most reopened disputes were given up within hours of the claim, and only two of ten became wars.
-            option(f"{ns}.{e + 1}.c", "base = 5 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.5 } }",
+            option(f"{ns}.{e + 1}.c", "base = 5 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.5 } } " + MEEK,
                    vs(did, lambda us, them, did=did: win(did, them, us)))]))
         c.loc += [f' {ns}.{e + 1}.t: "{n}: [From.GetName] Presses a Claim"',
                   f' {ns}.{e + 1}.d: "{d["desc"]} Now [From.GetNameDef] has laid formal claim to what is ours and demands an answer."',
@@ -387,7 +394,7 @@ def build(c) -> None:
                    "modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } }",
                    vs(did, lambda us, them, did=did: press(did, us, them)),
                    f"add_timed_idea = {{ idea = {STANDOFF} days = 365 }}"),
-            option(f"{ns}.{e + 2}.b", "base = 15 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.6 } }", vs(did, lambda us, them, did=did: win(did, them, us)))]))
+            option(f"{ns}.{e + 2}.b", "base = 15 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.6 } } " + MEEK, vs(did, lambda us, them, did=did: win(did, them, us)))]))
         c.loc += [f' {ns}.{e + 2}.t: "{n}: Guard on the Line"',
                   f' {ns}.{e + 2}.d: "[From.GetNameDefCap] has sent its Guard to the border over {n.removeprefix("The ")}. '
                   f'Our officers on the spot ask for orders. If we hold, this may come to shooting."',
@@ -396,7 +403,7 @@ def build(c) -> None:
         # .3 FROM offers a compact
         ev.append(event(e + 3, "compact", [
             option(f"{ns}.{e + 3}.a", "base = 20 modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } "
-                   "modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.7 } }",
+                   "modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.7 } } " + MEEK,
                    f"{flag(did, 'settle')} = yes",
                    f"set_global_flag = {{ flag = {flag(did, 'settled')} value = 1 days = {s['compact_days']} }}",
                    "add_stability = 0.02", "FROM = { add_stability = 0.02 }"),
