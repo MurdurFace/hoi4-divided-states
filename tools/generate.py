@@ -115,6 +115,20 @@ def auto_color(tag: str) -> list[int]:
     return [round(c * 255) for c in colorsys.hsv_to_rgb(h, s, v)]
 
 
+def name_list_body(game: Path, source_tag: str) -> str:
+    """The body of a base game country's name list (given names and surnames for generated characters)."""
+    text = (game / "common" / "names" / "00_names.txt").read_text(encoding="utf-8-sig", errors="replace")
+    m = re.search(rf"^{source_tag}\s*=\s*\{{", text, re.M)
+    if not m:
+        raise SystemExit(f"No name list for {source_tag} in the base game")
+    depth, i = 1, m.end()
+    while depth and i < len(text):
+        depth += text[i] == "{"
+        depth -= text[i] == "}"
+        i += 1
+    return text[m.end():i - 1]
+
+
 def leader_block(n: dict) -> str:
     """Starting leader from the table. No portrait yet: the game falls back to a generic one."""
     if not n.get("leader"):
@@ -240,6 +254,13 @@ def main() -> None:
             f'\t\t"{tag}" = {{\n\t\t\thistory = "{tag}_{prefix.upper()}_BOOKMARK_DESC"\n'
             f"\t\t\tideology = {n['ruling_party']}\n\t\t\tideas = {{ }}\n\t\t\tfocuses = {{ }}\n\t\t}}\n"
         )
+
+    # Name lists for generated generals and advisors. Every new nation borrows the base game's American list
+    # for now; per-state lists from the research dossiers can replace it later.
+    if tag_lines:
+        body = name_list_body(game, former)
+        emit(f"common/names/{prefix}_names.txt",
+             "".join(f"{line.split(' ')[0]} = {{{body}}}\n\n" for line in tag_lines), bom=True)
 
     for sname, raw in pending_states.values():
         emit(f"history/states/{sname}", raw)

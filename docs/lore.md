@@ -42,6 +42,7 @@ Newton Baker (the likely compromise nominee). Either would need more explaining 
 | May 1933 | **Real:** a second Bonus March reaches Washington. **Invented:** it is met with force again, and this time there are deaths. Several governors announce their Guard will not be federalised. |
 | 1934 | **Real:** general strikes in San Francisco, Minneapolis and Toledo, and a textile strike across the South. **Invented:** federal troops are sent in, and in two states the Guard stands against them. The midterms return a Congress that will pass nothing the President will sign. |
 | 1935 | Invented. States begin holding back federal tax receipts to fund their own relief. The Treasury cannot pay the Army. Regional governors' conferences start coordinating currency, trade and defence. **Real:** governors were already using their Guards like armies (Oklahoma against Texas at the Red River in 1931, Louisiana under Long, martial law in the Texas oil fields). |
+| Sep 1935 | **Real:** Huey Long is shot in the Louisiana State Capitol on 8 September and dies on 10 September [LOU dossier]. **Invented:** he survives his wounds. When the Senate stops meeting he returns to Baton Rouge as the real ruler of Louisiana, with Governor O. K. Allen as his front man, and Share Our Wealth becomes the most aggressive movement on the continent. |
 | Autumn 1935 | Invented. Congress adjourns without passing appropriations. A convention of the states meets and cannot agree on a new compact. |
 | Dec 1935 | Invented. The convention passes the only measure it can: an ordinance returning sovereignty to the states. Hoover refuses to sign and leaves office when the money runs out. |
 | 1 Jan 1936 | Game start. **Real echo:** in February 1936 Los Angeles police really were posted at California's borders to turn back migrants. |
@@ -75,6 +76,13 @@ The collapse also cuts the Caribbean off from its largest market and from US Mar
 receivers. The story for Cuba, Haiti, the Dominican Republic, Puerto Rico, the US Virgin Islands and the
 European colonies will be written when that phase starts. Until then they follow the base game, except that
 Puerto Rico and the US Virgin Islands are no longer under US rule.
+
+## Decided points
+
+- **Huey Long survives** (see the timeline). Louisiana starts under his machine, with Long as its leader.
+- **Movements are a shared system**: cross-state movements have a strength in every state and spread between
+  them. Design: [design/blocs.md](design/blocs.md).
+- **A Southern bloc may adopt a Confederate revival path**, written under the portrayal rules below.
 
 ## Rules for researchers
 
