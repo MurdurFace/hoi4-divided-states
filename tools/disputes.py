@@ -321,7 +321,9 @@ def build(c) -> None:
             name = f"{p}_dsp_{did}_compact_{us}"
             dec += [f"\t{name} = {{", "\t\ticon = generic_civil_support", f"\t\tallowed = {{ tag = {us} }}",
                     f"\t\tvisible = {{ {open_} OR = {{ has_country_flag = {flag(did, 'press')} {them} = {{ has_country_flag = {flag(did, 'press')} }} }} }}",
-                    f"\t\tavailable = {{ NOT = {{ has_war_with = {them} }} }}",
+                    # Not in a standoff's first days: in the ninth observer run four of five held standoffs were
+                    # ended by a compact within a day, so the test of nerve never ran and 1939 and 1940 had no wars.
+                    f"\t\tavailable = {{ NOT = {{ has_war_with = {them} }} NOT = {{ has_global_flag = {flag(did, 'young')} }} }}",
                     f"\t\tcost = {s['compact_cost']}", "\t\tfire_only_once = no", f"\t\tdays_re_enable = {s['compact_cooldown']}",
                     "\t\tcomplete_effect = {", f"\t\t\t{them} = {{ country_event = {{ id = {ns}.{i * 10 + 3} }} }}", "\t\t}",
                     f"\t\tai_will_do = {{ base = 1 modifier = {{ factor = 3 {strength(them, '<', 0.7)} }} "
