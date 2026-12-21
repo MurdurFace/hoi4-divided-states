@@ -7,7 +7,9 @@ country flag and shown as a spirit, and it drives:
   - AI weights in the dispute decisions and events (tools/disputes.py reads the flags);
   - changes of agenda: a coup or a suspended constitution turns a joiner into an expander (tools/politics.py), and
     capitulating in a dispute war turns an expander into a survivor (tools/disputes.py).
-The fifth agenda of the design, seek a patron, comes with the foreign patrons.
+A sixth agenda, seek a patron, is never a starting one: a coup or suspended constitution that brings in a government
+sharing the ideology of a patron the state has a channel to (data/patrons.toml) sets it, and tools/patrons.py weights
+the patron ladder and writes its AI strategies.
 """
 from __future__ import annotations
 
@@ -15,7 +17,8 @@ import tomllib
 
 from common import DATA
 
-AGENDAS = ("survive", "restore", "expand", "build_bloc", "join_bloc")
+AGENDAS = ("survive", "restore", "expand", "build_bloc", "join_bloc", "patron")
+START = AGENDAS[:5]   # "patron" (seek a patron, section 9) is never a starting agenda
 
 
 def flag(agenda: str) -> str:
@@ -40,8 +43,8 @@ def build(c) -> None:
         if tag not in c.nations:
             continue
         a = n.get("agenda")
-        if a not in AGENDAS:
-            c.errors.append(f"data/blocs.toml: {tag} needs an agenda, one of {', '.join(AGENDAS)}")
+        if a not in START:
+            c.errors.append(f"data/blocs.toml: {tag} needs an agenda, one of {', '.join(START)}")
             continue
         agenda[tag] = a
     for a in AGENDAS:
@@ -63,7 +66,9 @@ def build(c) -> None:
                  f"add_ideas = {spirit(a)} mark_focus_tree_layout_dirty = yes {log(f'agenda {a} for [ROOT.GetTag]')} }}", "}\n"]
         eff.append("\n".join(body))
     # A coup or a suspended constitution in a state that meant to follow its bloc makes it strike out alone.
-    eff.append(f"dsa_agenda_after_seizure = {{\n\tif = {{ limit = {{ has_country_flag = {flag('join_bloc')} }} "
+    # A new government that shares a patron's ideology, with a channel to it, looks abroad (section 9).
+    eff.append(f"dsa_agenda_after_seizure = {{\n\tif = {{ limit = {{ {p}_patron_fits = yes NOT = {{ has_country_flag = {flag('restore')} }} }} "
+               f"{setter('patron')} }}\n\telse_if = {{ limit = {{ has_country_flag = {flag('join_bloc')} }} "
                f"{setter('expand')} }}\n}}\n")
     # A state that collapsed in a dispute war gives up its ambitions.
     eff.append(f"dsa_agenda_after_collapse = {{\n\tif = {{ limit = {{ has_country_flag = {flag('expand')} }} "

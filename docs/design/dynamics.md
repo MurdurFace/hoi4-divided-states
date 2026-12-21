@@ -477,6 +477,24 @@ conflict and not an escape from it.
   portrayal rules in docs/lore.md as the movements do, and nothing presents alignment with Germany as anything
   other than what it was.
 
+### 9.5 Built in 0.6 (untested in game)
+
+`data/patrons.toml` and `tools/patrons.py`. The six patrons of section 9.1 with their channel states (the New
+England dossier's channel is given to Massachusetts; Hawaii is left out, not being a state nation). Each step of
+the ladder is a decision for a channel state (25, 50, 50 and 75 political power) and an event for the patron, who
+answers for itself. A consulate gives both sides an opinion bonus, and after 1938 a patron of another ideology
+refuses one. A trade agreement gives the state 50 political power and a civilian factory, and the patron 25. A
+military mission sends 1,500 rifles and a land doctrine research bonus. Alignment puts the state in the patron's
+faction if the patron leads one (Britain only while it is at war), or, for Britain, makes a democracy still under
+the Great Collapse its puppet. The mission and alignment give every neighbouring state of another ideology a
+`topple_government` war goal on the client; alignment also gives Washington 3 legitimacy and an event offering a
+war goal of its own. Patrons befriend clients from the consulate and protect them from the mission. The state AI
+weights the ladder only with the "seek a patron" agenda or a government that is not democratic and shares the
+patron's ideology (Britain also takes a threatened democracy that wants to survive); restorers never climb it. The
+agenda is set when a coup or a suspended constitution brings in such a government in a state with a channel to a
+patron of that ideology. Not built: the patrons' great-power ideology checks beyond the four base ideologies, and
+any Mexican oil quarrel.
+
 ## 10. Build order and targets
 
 **0.5:** `data/disputes.toml` with the grade A and B disputes and the shared divisions; the map splits for
