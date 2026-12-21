@@ -1,6 +1,6 @@
 # Movements
 
-Status: **first version built, untested in game.** Data: [data/movements.toml](../../data/movements.toml).
+Status: **first version built, balanced in AI observer games (0.4.0).** Data: [data/movements.toml](../../data/movements.toml).
 Code: [tools/movements.py](../../tools/movements.py). Background: [blocs.md](blocs.md) section 3.
 
 Movements are the cross-state political networks of the 1930s: Share Our Wealth, Father Coughlin's Social Justice
