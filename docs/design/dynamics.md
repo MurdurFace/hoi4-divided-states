@@ -374,7 +374,10 @@ built yet: "seek a patron".
   second, at +3 each and +0.1 a month per recognising state, 17 recognised by September 1936 and Washington reached
   100 in October. A recognition is now worth +1 and 0.02 a month. A state that recognises Washington after the
   Compact is convened is invited at once (it invited only once before, so the Compact stayed at four members), and a
-  state answering a claim from another recognising state can send it to Washington straight away.
+  state answering a claim from another recognising state can send it to Washington straight away. In the third run the
+  Compact still stayed at five, because 13 of the 17 recognising states sat in other blocs and states that declined
+  were never asked again. Washington now re-invites recognising states outside any bloc once a year, and the
+  proclamation counts recognition, not membership: legitimacy 80 with 16 states recognising Washington or 16 held.
 - **A rival restorer: Columbus** (decision 1). Ohio's Columbus Restoration (**design**, [OHI]) becomes a
   playable second road back to the Union, built in 0.6. Ohio claims to be the lawful successor to the Union's forms
   and competes with Washington for the same recognitions: a state that recognises one cannot recognise the other.

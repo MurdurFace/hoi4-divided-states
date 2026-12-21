@@ -27,6 +27,8 @@ Paste the newest entry into the Workshop change notes box when uploading.
   to take one too. A coup that brings in a government sharing a patron's ideology can set a state to seek one.
 - A war between states that no dispute started ends after a year, and a state that collapses in one is not
   annexed.
+- Washington invites the states that recognise it into the Union Compact again once a year, and proclaims the
+  restored Union when 16 states recognise it (or it holds 16), not when 16 have joined the Compact.
 
 ## 0.5.0 — disputes, divisions and changing governments
 
