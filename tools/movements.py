@@ -76,8 +76,12 @@ def build(c) -> None:
                         f"\telse = {{ subtract_from_variable = {{ var = {v} value = {s['recovery_fade']} }} }}"]
         monthly += [f"\tif = {{",
                     f"\t\tlimit = {{ check_variable = {{ {v} > {s['spread_threshold'] - 1} }} }}",
+                    # Spread only into neighbours where the movement is at least spread_gap weaker, so it evens out
+                    # across a region and does not push states that are already strong further up.
+                    f"\t\tset_temp_variable = {{ var = spread_cap value = {v} }}",
+                    f"\t\tsubtract_from_temp_variable = {{ var = spread_cap value = {s['spread_gap']} }}",
                     f"\t\tevery_neighbor_country = {{",
-                    f"\t\t\tlimit = {{ {p}_is_state_nation = yes }}",
+                    f"\t\t\tlimit = {{ {p}_is_state_nation = yes check_variable = {{ {v} < spread_cap }} }}",
                     f"\t\t\tadd_to_variable = {{ var = {v} value = {s['spread_amount']} }}",
                     f"\t\t\tclamp_variable = {{ var = {v} min = 0 max = 100 }}",
                     f"\t\t}}", f"\t}}",
@@ -174,7 +178,7 @@ def build(c) -> None:
                 "\t\t}",
                 "\t\tai_will_do = {",
                 "\t\t\tbase = 0",
-                f"\t\t\tmodifier = {{ add = 3 has_government = {ideo} }}",
+                f"\t\t\tmodifier = {{ add = 3 has_government = {ideo} check_variable = {{ {v} < {s['ai_court_below']} }} }}",
                 "\t\t}",
                 "\t}"]
         c.loc += [f' {p}_crack_down_{mid}: "Crack Down on {m["name"]}"',

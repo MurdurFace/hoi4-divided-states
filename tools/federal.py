@@ -41,6 +41,11 @@ def build(c, union_states: list[int]) -> None:
                f"\t\tset_temp_variable = {{ var = members value = num_faction_members }}\n"
                f"\t\tmultiply_temp_variable = {{ var = members value = {s['member_gain']} }}\n"
                f"\t\tadd_to_variable = {{ var = {legit} value = members }}\n\t}}\n"
+               f"\tset_temp_variable = {{ var = recognising value = 0 }}\n"
+               f"\tevery_country = {{ limit = {{ has_country_flag = {p}_recognises_washington }} "
+               f"add_to_temp_variable = {{ var = recognising value = 1 }} }}\n"
+               f"\tmultiply_temp_variable = {{ var = recognising value = {s['recognition_gain']} }}\n"
+               f"\tadd_to_variable = {{ var = {legit} value = recognising }}\n"
                f"\tclamp_variable = {{ var = {legit} min = 0 max = 100 }}\n}}\n"]
     c.emit(f"common/scripted_effects/{p}_federal_effects.txt", "\n".join(effects))
 
