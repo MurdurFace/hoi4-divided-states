@@ -2,7 +2,7 @@
 
 A Hearts of Iron IV mod where every US state is its own playable nation, built to stay stable in multiplayer.
 
-**Play it:** [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3860129801)
+**Play it:** [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3860129801) · **Source:** [github.com/MurdurFace/hoi4-divided-states](https://github.com/MurdurFace/hoi4-divided-states)
 
 Working title. Targets game version 1.20.
 
