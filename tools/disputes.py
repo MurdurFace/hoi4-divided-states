@@ -53,6 +53,11 @@ def build(c) -> None:
     ns = f"{p}_dispute"
     research = ROOT / "docs" / "research" / "us"
 
+    CLAIMS = f"{p}_claims_pressed"   # open claims a country is pressing, counted against its tier's budget
+
+    def budget(tag: str) -> int:
+        return s["claim_budget"][c.blocs["nations"].get(tag, {}).get("tier", 5) - 1]
+
     # --------------------------------------------------------------- checks ----
     for did, d in disputes.items():
         where = f"data/disputes.toml: {did}"
@@ -77,6 +82,8 @@ def build(c) -> None:
                 c.errors.append(f"{where}: stake must be a territory dispute's state, owned by one of the parties")
         elif d["kind"] != "water" and d.get("prize", "industrial_complex") not in PRIZES:
             c.errors.append(f"{where}: prize must be one of {sorted(PRIZES)}")
+        if d.get("start_pressed") and budget(d["start_pressed"]) == 0:
+            c.errors.append(f"{where}: start_pressed is a tier 5 state, which has no claims to press (claim_budget)")
         if d.get("start_pressed") and d["start_pressed"] not in (a, b):
             c.errors.append(f"{where}: start_pressed must be one of the parties")
     for idea in (WON, LOST, STANDOFF, WATER_WON, WATER_LOST):
@@ -162,7 +169,7 @@ def build(c) -> None:
     def press(did: str, us: str, them: str) -> str:
         claims = " ".join(f"if = {{ limit = {{ NOT = {{ owns_state = {sid} }} }} add_state_claim = {sid} }}" for sid in target(did, them))
         return (f"if = {{ limit = {{ NOT = {{ has_country_flag = {flag(did, 'press')} }} }} "
-                f"set_country_flag = {flag(did, 'press')} {claims} }}")
+                f"set_country_flag = {flag(did, 'press')} add_to_variable = {{ var = {CLAIMS} value = 1 }} {claims} }}")
 
     def strength(them: str, op: str, ratio: float) -> str:
         return f"strength_ratio = {{ tag = {them} ratio {op} {ratio} }}"
@@ -178,6 +185,8 @@ def build(c) -> None:
         for us, them in ((a, b), (b, a)):
             unclaim = " ".join(f"remove_state_claim = {sid}" for sid in target(did, them))
             lines.append(f"\tif = {{ limit = {{ country_exists = {us} }} {us} = {{ "
+                         + f"if = {{ limit = {{ has_country_flag = {flag(did, 'press')} }} subtract_from_variable = {{ var = {CLAIMS} value = 1 }} "
+                         + f"clamp_variable = {{ var = {CLAIMS} min = 0 }} }} "
                          + " ".join(f"clr_country_flag = {flag(did, f)}" for f in ("press", "attacker", "asked", "no_surrender"))
                          + f" {unclaim} if = {{ limit = {{ has_idea = {STANDOFF} }} remove_ideas = {STANDOFF} }} }} }}")
         lines.append("}\n")
@@ -254,17 +263,20 @@ def build(c) -> None:
             peace = (f"modifier = {{ factor = 0.2 has_war = yes }} "
                      f"modifier = {{ factor = 1.5 has_political_power > 150 }}")
             name = f"{flag(did, 'press')}_{us}"
-            dec += [f"\t{name} = {{", "\t\ticon = generic_political_discourse", f"\t\tallowed = {{ tag = {us} }}",
+            if budget(us):   # a tier 5 state never presses first; it can still answer a claim (event .1)
+              dec += [f"\t{name} = {{", "\t\ticon = generic_political_discourse", f"\t\tallowed = {{ tag = {us} }}",
                     f"\t\tvisible = {{ {open_} NOT = {{ has_country_flag = {flag(did, 'press')} }} {holds(did, them)} }}",
-                    f"\t\tavailable = {{ NOT = {{ has_war_with = {them} }} }}",
+                    f"\t\tavailable = {{ NOT = {{ has_war_with = {them} }} "
+                    f"NOT = {{ check_variable = {{ {CLAIMS} > {budget(us) - 1} }} }} }}",
                     f"\t\tcost = {s['press_cost']}", "\t\tfire_only_once = no",
                     "\t\tcomplete_effect = {", f"\t\t\t{press(did, us, them)}",
                     f"\t\t\t{them} = {{ country_event = {{ id = {ns}.{i * 10 + 1} }} }}", "\t\t}",
                     f"\t\tai_will_do = {{ base = {grade * 8} modifier = {{ factor = 1.5 {strength(them, '>', 1.2)} }} "
                     f"modifier = {{ factor = 0.3 {strength(them, '<', 0.7)} }} "
                     f"modifier = {{ factor = 0.3 is_in_faction_with = {them} }} {peace} }}", "\t}"]
-            c.loc += [f' {name}: "Press Our Claim: {d["name"]}"',
-                      f' {name}_desc: "{d["desc"]} We will claim what is ours and make [{them}.GetName] answer for it."']
+              c.loc += [f' {name}: "Press Our Claim: {d["name"]}"',
+                        f' {name}_desc: "{d["desc"]} We will claim what is ours and make [{them}.GetName] answer for it. '
+                        f'A state of our size can press {budget(us)} claim{"s" if budget(us) > 1 else ""} at a time."']
 
             name = f"{p}_dsp_{did}_standoff_{us}"
             dec += [f"\t{name} = {{", "\t\ticon = generic_fortification", f"\t\tallowed = {{ tag = {us} }}",
