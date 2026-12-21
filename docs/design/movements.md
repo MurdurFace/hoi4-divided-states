@@ -33,9 +33,24 @@ A "Movements" decision category lists every movement's strength in the state. Fo
 - **Crack down** (50 political power): strength falls by 20, stability by 3%. Usable again after 90 days.
 - **Court** (25 political power): strength rises by 15 and its ideology gains 3% popularity. Usable again after 90 days.
 
+## Links to the shared focus tree
+
+Each ideology path draws on its own movements and works against its enemies (8 points each):
+
+| Focus | Effect |
+| --- | --- |
+| Reconvene the Legislature | strengthens the democratic movements |
+| A State Bill of Rights | weakens the fascist movements |
+| Emergency Powers | strengthens the non-aligned movements |
+| Silence the Opposition | weakens the democratic and communist movements |
+| The Veterans' Legions | strengthens the fascist movements |
+| Rallies and Rough Squads | weakens the communist movements |
+| The Unemployed Councils | strengthens the communist movements |
+| The Councils Take the Capitol | weakens the fascist movements |
+
 ## Not built yet
 
-- Focuses and events that add to or draw on movement strength (Long's broadcasts, Coughlin's radio hour).
+- State-specific focuses and events that add to or draw on one movement (Long's broadcasts, Coughlin's radio hour).
 - Movements as a route into a bloc (a state where Share Our Wealth is strong leaning towards Louisiana's league).
 - Movement leaders as advisors.
 - Balance: all rates are starting values for test games.

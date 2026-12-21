@@ -95,6 +95,21 @@ def build(c) -> None:
                     f"\t}}"]
     monthly += [f"\t{p}_movements_update_drift = yes", "}\n"]
     eff.append("\n".join(monthly))
+    # Strengthen or weaken every movement of one ideology: used by the shared tree's political paths.
+    amount = s.get("path_amount", 8)
+    names = {"democratic": "democratic", "neutrality": "non-aligned", "fascism": "fascist", "communism": "communist"}
+    for ideo in IDEOLOGIES:
+        mids = [mid for mid, m in movements.items() if m["ideology"] == ideo]
+        if not mids:
+            continue
+        for verb, op in (("boost", "add_to_variable"), ("suppress", "subtract_from_variable")):
+            body = " ".join(f"{op} = {{ var = {var(mid)} value = {amount} }} clamp_variable = {{ var = {var(mid)} min = 0 max = 100 }}"
+                            for mid in mids)
+            eff.append(f"{p}_movements_{verb}_{ideo} = {{\n\tcustom_effect_tooltip = {p}_tt_movements_{verb}_{ideo}\n"
+                       f"\thidden_effect = {{ {body} {p}_movements_update_drift = yes }}\n}}\n")
+            listed = ", ".join(movements[mid]["name"] for mid in mids)
+            word = "Strengthens" if verb == "boost" else "Weakens"
+            c.loc.append(f' {p}_tt_movements_{verb}_{ideo}: "{word} the {names[ideo]} movements here by {amount}: {listed}."')
     c.emit(f"common/scripted_effects/{p}_movements_effects.txt", "\n".join(eff))
     for block in eff[1:]:
         c.check_script(block.split("=", 1)[1], "tools/movements.py effects")

@@ -48,3 +48,4 @@ Downloaded from Wikimedia Commons by tools/import_portraits.py. Public domain on
 | WSC | Philip F. La Follette | [Philip La Follette (1935) Edit.jpg](https://commons.wikimedia.org/wiki/File:Philip_La_Follette_(1935)_Edit.jpg) | Public domain |
 | WSH | Clarence D. Martin | [Clarence Daniel Martin.jpg](https://commons.wikimedia.org/wiki/File:Clarence_Daniel_Martin.jpg) | Public domain |
 | WVA | H. Guy Kump | [H. Guy Kump (West Virginia Governor).jpg](https://commons.wikimedia.org/wiki/File:H._Guy_Kump_(West_Virginia_Governor).jpg) | Public domain |
+| WYO | Leslie A. Miller | [Gov Leslie Miller Headshot.png](https://commons.wikimedia.org/wiki/File:Gov_Leslie_Miller_Headshot.png) | Public domain |

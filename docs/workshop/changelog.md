@@ -4,6 +4,7 @@ Paste the newest entry into the Workshop change notes box when uploading.
 
 ## 0.4.0 — movements and the federal remnant (draft, untested)
 
+- Wyoming's governor, Leslie Miller, now has his portrait (45 of 49 leaders).
 - Twelve cross-state movements, each with a strength in every state: Share Our Wealth, Social Justice, Farmer-Labor,
   Production for Use, the Townsend clubs, the industrial unions, the business federation, the veterans' leagues,
   the far right, the Communist left, civil rights and Technocracy.
@@ -12,6 +13,7 @@ Paste the newest entry into the Workshop change notes box when uploading.
   - Each pushes popularity towards its ideology, shown in one "Movements" modifier.
   - At 75 or more, a movement may demand power; the government concedes or refuses.
   - A new Movements decision category lets each state crack down on or court every movement.
+  - The shared tree's political paths strengthen their own movements and weaken their enemies'.
 - Washington, D.C. now has federal legitimacy (0 to 100), shown in a Federal Legitimacy decision category.
   - It rises each month, through federal decisions (sessions of Congress, envoys, honouring the debt, paying the
     army) and when states recognise Washington; it falls when they reject it.
