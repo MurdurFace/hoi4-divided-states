@@ -13,13 +13,13 @@ Paste the newest entry into the Workshop change notes box when uploading.
   Production for Use, the Townsend clubs, the industrial unions, the business federation, the veterans' leagues,
   the far right, the Communist left, civil rights and Technocracy.
   - Protest movements grow while the Depression lasts and fade once it ends; any movement at 40 or more spreads to
-    neighbouring states.
+    neighbouring states where it is weaker.
   - Each pushes popularity towards its ideology, shown in one "Movements" modifier.
   - At 75 or more, a movement may demand power; the government concedes or refuses.
   - A new Movements decision category lets each state crack down on or court every movement.
   - The shared tree's political paths strengthen their own movements and weaken their enemies'.
 - Washington, D.C. now has federal legitimacy (0 to 100), shown in a Federal Legitimacy decision category.
-  - It rises each month (faster once Washington is stable), through federal decisions (sessions of Congress, envoys, honouring the debt, paying the
+  - It rises each month (faster once Washington is stable, and more for each state that recognises it), through federal decisions (sessions of Congress, envoys, honouring the debt, paying the
     army) and when states recognise Washington; it falls when they reject it.
   - At 40, Washington can convene the Union Compact and invite every state that recognised it.
   - At 80, with 16 Compact members or 16 states held, it can proclaim the restored United States of America, with a

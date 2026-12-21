@@ -67,6 +67,10 @@ United States. It drives almost everything else.
   attacked Washington, states joining the Compact, foreign recognition, and keeping the capital through 1936.
 - **Lowered by:** losing territory, using force against a state that had not attacked first, broken promises to
   member states, coups, and atrocities.
+- **Built (0.4.0):** +0.2 a month, +0.2 more while stability is above 40%, +0.1 a month for each state that has
+  recognised Washington, and +0.05 for each Compact member. Sessions of Congress (+6) can be held every 360 days
+  and envoys (+3) sent every 240. In the first observer run, with those at 180 and 120 days and no gain from
+  recognition, the AI reached 94 by 1942 with four states recognising it.
 - **Thresholds** unlock new decisions: 25 (envoys), 40 (the Compact), 60 (federal taxation of members),
   80 (proclaim the restored Union).
 

@@ -13,7 +13,7 @@ in every state**, seeded from the dossiers, and the strengths change every month
 | --- | --- |
 | **The Depression** | While a state still has the Great Collapse or the Slump Easing spirit, the protest movements (Share Our Wealth, Social Justice, the Townsend clubs, the far right, the Communist left, the veterans) grow by 0.3. |
 | **Recovery** | Once the slump has ended in a state, those movements fade by 0.2 a month. |
-| **Spread** | A movement at 40 or more in a state adds 0.5 a month to it in every neighbouring state nation. This is how Long's clubs spread out of Louisiana. |
+| **Spread** | A movement at 40 or more in a state adds 0.5 a month to it in every neighbouring state nation where it is at least 10 weaker. This is how Long's clubs spread out of Louisiana. The gap keeps neighbours from pushing each other up to 100: in the first observer run, without it, most movements in most states reached 100 by 1940. |
 | **Limits** | Strength stays between 0 and 100. |
 
 ## What strength does
@@ -32,6 +32,9 @@ in every state**, seeded from the dossiers, and the strengths change every month
 A "Movements" decision category lists every movement's strength in the state. For each movement at 15 or more:
 - **Crack down** (50 political power): strength falls by 20, stability by 3%. Usable again after 90 days.
 - **Court** (25 political power): strength rises by 15 and its ideology gains 3% popularity. Usable again after 90 days.
+
+The AI cracks down on a movement of another ideology once it reaches 50, and courts a movement of its own
+ideology only while it is below 40.
 
 ## Links to the shared focus tree
 
