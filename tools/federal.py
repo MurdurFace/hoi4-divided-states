@@ -98,7 +98,7 @@ def build(c, union_states: list[int]) -> None:
     dec += [f"\t{compact} = {{", "\t\ticon = generic_form_nation", f"\t\tallowed = {{ tag = {FED} }}",
             f"\t\tavailable = {{ check_variable = {{ {legit} > {s['compact_threshold'] - 1} }} is_in_faction = no }}",
             "\t\tcost = 50", "\t\tfire_only_once = yes",
-            "\t\tcomplete_effect = {", f"\t\t\tcreate_faction = {p.upper()}_UNION_COMPACT", f"\t\t\t{invites}", "\t\t}",
+            "\t\tcomplete_effect = {", f"\t\t\tcreate_faction = {p.upper()}_UNION_COMPACT", f"\t\t\tset_country_flag = {p}_compact_convened", f"\t\t\t{invites}", "\t\t}",
             "\t\tai_will_do = { base = 20 }", "\t}"]
     c.loc += [f' {compact}: "Convene the Union Compact"',
               f' {compact}_desc: "Invite every state that has recognised Washington into a compact for common defence and a common government, under the old flag."',
@@ -149,7 +149,11 @@ def build(c, union_states: list[int]) -> None:
             f"clr_country_flag = {p}_rejects_washington if = {{ limit = {{ has_idea = {p}_sovereign_mandate_spirit }} "
             f"remove_ideas = {p}_sovereign_mandate_spirit }} }} else = {{ add_political_power = -{s['recognise_cost']} }}",
             f"\t\t\tset_country_flag = {p}_recognises_washington",
-            f"\t\t\t{FED} = {{ add_political_power = 25 }}", f"\t\t\t{p}_fed_recognised = yes", "\t\t}",
+            f"\t\t\t{FED} = {{ add_political_power = 25 }}", f"\t\t\t{p}_fed_recognised = yes",
+            # The Compact invites only once, when convened: in the second 0.6 run it stayed at four members while
+            # thirteen more states recognised Washington. Now a state that recognises it later is invited at once.
+            f"\t\t\tif = {{ limit = {{ is_in_faction = no {FED} = {{ is_faction_leader = yes has_country_flag = {p}_compact_convened }} }} "
+            f"country_event = {{ id = {p}_compact.1 days = 1 }} }}", "\t\t}",
             # The AI takes any decision with a weight above zero, so every survive and join state recognised Washington
             # within five days in the first 0.6 run. Now only restorers do it freely; others need a neighbour pressing
             # a claim on them (a case to send to Washington), and expanders never do.
