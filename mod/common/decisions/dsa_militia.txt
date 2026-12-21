@@ -1,0 +1,20 @@
+dsa_militia_category = {
+	dsa_call_out_the_militia = {
+		icon = generic_military
+		available = { NOT = { has_idea = dsa_militia_under_arms_spirit } has_manpower > 15999 }
+		cost = 40
+		fire_only_once = no
+		days_re_enable = 365
+		complete_effect = {
+			if = { limit = { NOT = { has_country_flag = dsa_militia_template } } set_country_flag = dsa_militia_template division_template = { name = "State Militia" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } } } } create_unit = { division = "name = \"State Militia\" division_template = \"State Militia\" start_experience_factor = 0.05 start_equipment_factor = 0.5" owner = ROOT } create_unit = { division = "name = \"State Militia\" division_template = \"State Militia\" start_experience_factor = 0.05 start_equipment_factor = 0.5" owner = ROOT } add_manpower = -16000 add_timed_idea = { idea = dsa_militia_under_arms_spirit days = 365 }
+			every_neighbor_country = { limit = { dsa_is_state_nation = yes } country_event = { id = dsa_militia.1 days = 1 } }
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 8 has_idea = dsa_border_standoff_spirit }
+			modifier = { factor = 5 has_war = yes }
+			modifier = { factor = 3 any_neighbor_country = { has_idea = dsa_militia_under_arms_spirit } }
+			modifier = { factor = 0.5 has_stability < 0.4 }
+		}
+	}
+}

@@ -1,0 +1,93 @@
+"""Calling out the militia (docs/design/dynamics.md section 3.6), generated from data/militia.toml.
+
+Every state nation gets a Militia decision: raise militia divisions for political power and manpower, and a year of
+"Militia Under Arms". Each neighbouring state nation is told (event dsa_militia.1) and may answer in kind, which is
+how one state's muster becomes an arms race. Answering does not alert further neighbours, so the chain stops there.
+create_unit needs the template to exist, so the first muster adds it (flag dsa_militia_template).
+"""
+from __future__ import annotations
+
+import tomllib
+
+from common import DATA
+
+SPIRIT = "dsa_militia_under_arms_spirit"
+STANDOFF = "dsa_border_standoff_spirit"
+
+
+def settings() -> dict | None:
+    path = DATA / "militia.toml"
+    if not path.exists():
+        return None
+    with open(path, "rb") as fh:
+        return tomllib.load(fh)["settings"]
+
+
+def build(c) -> None:
+    s = settings()
+    if not s:
+        return
+    p = c.prefix
+    ns = f"{p}_militia"
+    if SPIRIT not in c.known_ideas:
+        c.errors.append(f"tools/militia.py: spirit {SPIRIT} is missing from data/ideas/")
+
+    regiments = " ".join(s["template"].split())
+    make_template = (f"if = {{ limit = {{ NOT = {{ has_country_flag = {p}_militia_template }} }} "
+                     f"set_country_flag = {p}_militia_template "
+                     f'division_template = {{ name = "{s["template_name"]}" {regiments} }} }}')
+
+    def raise_units(n: int) -> str:
+        unit = (f'division = "name = \\"{s["template_name"]}\\" division_template = \\"{s["template_name"]}\\" '
+                f'start_experience_factor = {s["experience"]} start_equipment_factor = {s["equipment"]}"')
+        return " ".join([make_template] + [f"create_unit = {{ {unit} owner = ROOT }}"] * n
+                        + [f"add_manpower = -{s['manpower'] * n}",
+                           f"add_timed_idea = {{ idea = {SPIRIT} days = {s['spirit_days']} }}"])
+
+    cat = f"{p}_militia_category"
+    c.emit(f"common/decisions/categories/{p}_militia.txt",
+           f"{cat} = {{\n\ticon = GFX_decision_category_generic_fortification\n\tallowed = {{ {p}_is_state_nation = yes }}\n}}\n")
+    c.loc += [f' {cat}: "Militia"',
+              f' {cat}_desc: "The Guard alone cannot hold the borders. Every state can call out its militia, and every neighbour will see it."']
+
+    dec = f"{p}_call_out_the_militia"
+    text = "\n".join([
+        f"{cat} = {{", f"\t{dec} = {{", "\t\ticon = generic_military",
+        f"\t\tavailable = {{ NOT = {{ has_idea = {SPIRIT} }} has_manpower > {s['manpower'] * s['divisions'] - 1} }}",
+        f"\t\tcost = {s['cost']}", "\t\tfire_only_once = no", f"\t\tdays_re_enable = {s['cooldown']}",
+        "\t\tcomplete_effect = {",
+        f"\t\t\t{raise_units(s['divisions'])}",
+        f"\t\t\tevery_neighbor_country = {{ limit = {{ {p}_is_state_nation = yes }} country_event = {{ id = {ns}.1 days = 1 }} }}",
+        "\t\t}",
+        # The AI musters when it is in a standoff or at war, or a neighbour already has; rarely otherwise.
+        "\t\tai_will_do = {", "\t\t\tbase = 1",
+        f"\t\t\tmodifier = {{ factor = 8 has_idea = {STANDOFF} }}",
+        "\t\t\tmodifier = { factor = 5 has_war = yes }",
+        f"\t\t\tmodifier = {{ factor = 3 any_neighbor_country = {{ has_idea = {SPIRIT} }} }}",
+        "\t\t\tmodifier = { factor = 0.5 has_stability < 0.4 }", "\t\t}", "\t}", "}"])
+    c.emit(f"common/decisions/{p}_militia.txt", text + "\n")
+    c.check_script(text, "tools/militia.py decisions")
+    c.loc += [f' {dec}: "Call Out the Militia"',
+              f' {dec}_desc: "Raise {s["divisions"]} militia divisions from the unemployed and the county rifle clubs. '
+              f'Every neighbouring state will hear of it and may answer in kind."']
+
+    ev = "\n".join([
+        f"add_namespace = {ns}\n", "country_event = {", f"\tid = {ns}.1", f"\ttitle = {ns}.1.t", f"\tdesc = {ns}.1.d",
+        "\tpicture = GFX_report_event_generic_military_parade", "\tis_triggered_only = yes",
+        "\toption = {", f"\t\tname = {ns}.1.a",
+        "\t\tai_chance = { base = 25 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.8 } } "
+        f"modifier = {{ factor = 3 has_idea = {STANDOFF} }} modifier = {{ factor = 0 has_idea = {SPIRIT} }} "
+        f"modifier = {{ factor = 0 has_manpower < {s['manpower'] * s['answer_divisions']} }} }}",
+        f"\t\ttrigger = {{ NOT = {{ has_idea = {SPIRIT} }} }}",
+        f"\t\t{raise_units(s['answer_divisions'])}", "\t}",
+        "\toption = {", f"\t\tname = {ns}.1.b", "\t\tai_chance = { base = 35 }", "\t\tadd_war_support = 0.02", "\t}",
+        "\toption = {", f"\t\tname = {ns}.1.c", "\t\tai_chance = { base = 40 }", "\t\tadd_stability = 0.01", "\t}",
+        "}\n"])
+    c.emit(f"events/{ns}.txt", ev)
+    c.check_script(ev, "tools/militia.py events")
+    c.known_events.add(f"{ns}.1")
+    c.loc += [f' {ns}.1.t: "[From.GetNameDefCap] Calls Out Its Militia"',
+              f' {ns}.1.d: "[From.GetNameDefCap] has called out its militia. Men with rifles are drilling on the courthouse lawns a day\'s march from our border, and our own people are asking what we mean to do about it."',
+              f' {ns}.1.a: "Answer in kind."',
+              f' {ns}.1.b: "Protest, loudly."',
+              f' {ns}.1.c: "Keep calm. It is their business."']

@@ -1,0 +1,25 @@
+add_namespace = dsa_militia
+
+country_event = {
+	id = dsa_militia.1
+	title = dsa_militia.1.t
+	desc = dsa_militia.1.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	option = {
+		name = dsa_militia.1.a
+		ai_chance = { base = 25 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.8 } } modifier = { factor = 3 has_idea = dsa_border_standoff_spirit } modifier = { factor = 0 has_idea = dsa_militia_under_arms_spirit } modifier = { factor = 0 has_manpower < 8000 } }
+		trigger = { NOT = { has_idea = dsa_militia_under_arms_spirit } }
+		if = { limit = { NOT = { has_country_flag = dsa_militia_template } } set_country_flag = dsa_militia_template division_template = { name = "State Militia" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } } } } create_unit = { division = "name = \"State Militia\" division_template = \"State Militia\" start_experience_factor = 0.05 start_equipment_factor = 0.5" owner = ROOT } add_manpower = -8000 add_timed_idea = { idea = dsa_militia_under_arms_spirit days = 365 }
+	}
+	option = {
+		name = dsa_militia.1.b
+		ai_chance = { base = 35 }
+		add_war_support = 0.02
+	}
+	option = {
+		name = dsa_militia.1.c
+		ai_chance = { base = 40 }
+		add_stability = 0.01
+	}
+}
