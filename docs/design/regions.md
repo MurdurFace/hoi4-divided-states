@@ -82,15 +82,15 @@ Phase 1 covers every state in a territory dispute and the largest states. Each t
 | Region | Covers | Main city | Why | Evidence |
 | --- | --- | --- | --- | --- |
 | Gulf Coast and East Texas | Harris, Galveston, Jefferson (Beaumont, Port Arthur), the piney woods, the East Texas field (Rusk, Gregg, Smith) | Houston (292,352) | The port, the refineries and the 1931 to 1935 oil war in one block | [TEX][5][41][38][21][39][65][12][40] |
-| Red River and the Plains | The Red River counties from Bowie (Texarkana) west through Grayson and Wichita Falls; the Panhandle (Amarillo) | Amarillo | **Stake** of the Red River (OKL) and of Texarkana (ARK); Oklahoma claims "the Texas Panhandle and the Red River's south bank" | [TEX][45], [OKL][51]; claim [OKL] section 8; Texarkana [ARK][6]; Dust Bowl [TEX][7] |
+| The Red River Valley | The eleven counties on the Red River, from Bowie (Texarkana) through Grayson (Denison), Wichita Falls and west to Hardeman | Wichita Falls (43,690) | **Stake** of the Red River (OKL) and of Texarkana (ARK) | [TEX][45] section 12, [OKL][51]; Texarkana [ARK][6] |
 | Dallas, Fort Worth and Central Texas | Dallas, Fort Worth, Waco, Austin and the blackland prairie | Dallas (260,475) | The commercial core and the capital | [TEX][5][51] |
 | San Antonio and the South | San Antonio, the Hill Country, Corpus Christi, the lower Rio Grande valley | San Antonio (231,542) | The army and air schools, the Hill Country Germans, the Spanish-speaking valley | [TEX][5][28][29][57] |
-| El Paso and the Trans-Pecos | West of the Pecos: El Paso, Hudspeth, the Big Bend | El Paso (102,421) | **Stake** of the Rio Grande and Elephant Butte; Fort Bliss | [TEX][5][56] and section 4; claim [NMX][41] |
+| West Texas | The Panhandle, the South Plains, the Abilene and San Angelo country, the Permian Basin and the Trans-Pecos | El Paso (102,421) | Wheat, cotton, cattle and gas; Fort Bliss; the Rio Grande and Elephant Butte water | [TEX][5][7][56][78][79] and section 4; claim [NMX][41] |
 
 Texas gets five regions, one of two exceptions to the cap, because the dossier records a three-city rivalry
 (Houston, Dallas, San Antonio) [TEX][51] that four regions would merge. The Permian Basin is **(unverified)**.
 
-Research, 1930 census ([TEX] section 12): Gulf Coast and East Texas 1,512,415; Red River and the Plains 1,358,757 (redrawn: takes the rest of West Texas; fallback moves 25 Permian and Concho counties, 162,612, to the Trans-Pecos); Dallas, Fort Worth and Central Texas 1,736,392; San Antonio and the South 1,045,141; El Paso and the Trans-Pecos 172,010. Wichita Falls (43,690) edged Amarillo (43,132).
+Research, 1930 census ([TEX] section 12): Gulf Coast and East Texas 1,512,415; The Red River Valley 406,388; Dallas, Fort Worth and Central Texas 1,736,392; San Antonio and the South 1,045,141; West Texas 1,124,379. The stake was shrunk to the river counties after review (decision 7), so West Texas, with the Trans-Pecos, is its own region.
 
 ### New Mexico (NMX), base state 376
 
@@ -635,7 +635,7 @@ River and was moved west so the capital heads a region. The Black Hills are clai
 
 | Dispute | Grade | Stake region | Holder |
 | --- | --- | --- | --- |
-| The Red River | A | Red River Country (OKL) or Red River and the Plains (TEX), whichever the presser lacks | OKL / TEX |
+| The Red River | A | Red River Country (OKL) or the Red River Valley (TEX), whichever the presser lacks | OKL / TEX |
 | Raton Pass | A | Raton and the North-East (NMX) or Southern Colorado (CLR) | NMX / CLR |
 | The Oyster Wars | A | Southern Maryland (MRY) or Northern Virginia and the Potomac Shore (VIR) | MRY / VIR |
 | The Twelve-Mile Circle | B | Wilmington and New Castle | DEL |
@@ -756,8 +756,8 @@ every dispute stake survived. Points that need a decision before building:
    political base, Bilbo's hill farmers, around the capital), Georgia's Atlanta and the Piedmont (the rail hub,
    the fall-line cities and Fort Benning, balanced politically by South Georgia's county unit vote) and West
    Virginia's Kanawha (the capital, the chemical valley and the mine-war counties) each hold together and stay.
-   Texas's Red River and the Plains is the exception: as the stake of a river-bank dispute it now carries all of
-   West Texas, the Panhandle and the Permian oil, which makes the prize far larger than the grievance.
+   Texas's Red River stake was the exception: it had grown to all of West Texas. Settled: the stake is now the
+   eleven Red River counties (406,388), and West Texas with the Trans-Pecos is its own region.
 2. **Delaware's capital region** is Kent and Sussex (Dover), not the region carrying both disputes.
 3. **Anachronistic names** to replace: Acadiana, the Midlands, the Triangle and Triad, Lansing's "Southern Tier",
    South Coast (the Old Colony), Central Jersey.

@@ -358,6 +358,7 @@ Added in the regions pass (section 12), all opened and read:
 77. Wikipedia, "Texas Panhandle": https://en.wikipedia.org/wiki/Texas_Panhandle
 78. Federal Writers' Project, *Texas: A Guide to the Lone Star State* (1940), "Natural Setting" and tours; full text at the Internet Archive: https://archive.org/details/texasguidetolone00writrich
 79. Wikipedia, "West Texas Chamber of Commerce": https://en.wikipedia.org/wiki/West_Texas_Chamber_of_Commerce
+80. Wikipedia county articles, "Historical population" tables, for Bowie, Red River, Lamar, Fannin, Grayson, Cooke, Montague, Clay, Wichita, Wilbarger and Hardeman counties: https://en.wikipedia.org/wiki/Bowie_County,_Texas and the matching article for each
 
 To consult in a second pass (Handbook of Texas, Texas State Historical Association; automated access was refused, so nothing here was used):
 - https://www.tshaonline.org/handbook/entries/allred-james-burr-v
@@ -458,6 +459,20 @@ The proposal's three-city rivalry [51] holds: Houston, Dallas and San Antonio ea
 guide's natural regions [78] match the five-way split closely. One difference: the guide's Blacklands run from the Red
 River to San Antonio, so the line between the Central and Southern regions along the Balcones escarpment is a choice
 of where Austin's and San Antonio's hinterlands meet, not a natural boundary.
+
+### Redrawn after review: the Red River stake
+The design note now judges regions by significance, not size, and a stake region should be what its dispute is
+about. As drawn above, the Red River stake carried all of West Texas, which made the prize far larger than a
+river-bank grievance. So the plains are split off and the stake shrinks to the counties that front the river:
+
+| Region | Counties | 1930 population | Share of state | Main city (1930) | Industry and resources | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| The Red River Valley | Bowie 48,563, Red River 30,923, Lamar 48,529, Fannin 41,163, Grayson 65,843, Cooke 24,136, Montague 19,159, Clay 14,545, Wichita 74,416, Wilbarger 24,579, Hardeman 14,532 (11) | 406,388 | 7.0% | Wichita Falls (43,690) [74]; Texarkana 16,602, Sherman 15,713, Denison 13,850 [74] | The Denison bridge of 1931 [45]; Texarkana, the Arkansas stake [ARK]; Wichita Falls oil **(unverified)** | **Redrawn**: the **Stake**, every Texas county on the Red River from Texarkana to the 100th meridian [80] |
+| West Texas | The other 91 counties of the old Red River and the Plains, and the nine of the Trans-Pecos (100) | 1,124,379 | 19.3% | El Paso (102,421) [5]; Amarillo 43,132, San Angelo 25,308, Abilene 23,175, Lubbock 20,520 [74] | Panhandle wheat and South Plains cotton [78]; Panhandle gas and the Permian Basin **(unverified)**; Fort Bliss (section 4); the Rio Grande water (section 8) | **Redrawn**: the West Texas of the West Texas Chamber of Commerce [79] with Hill's Trans-Pecos [76] |
+
+The five regions still sum to 5,824,715. West Texas is 1,358,757 less the Red River Valley's 406,388, plus the
+Trans-Pecos's 172,010. The Rio Grande is a water dispute and needs no stake region of its own. Oklahoma's wider claim
+to the Panhandle (section 8) is a later step, not the stake.
 
 ### Border counties
 - **Bowie, Red River, Lamar**: pine and prairie country that the modern scheme counts as north-east Texas [75].
