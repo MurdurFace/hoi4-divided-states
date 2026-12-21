@@ -314,6 +314,7 @@ and switches on a short branch of the shared tree:
 | **Expand** | Presses its disputes up the ladder, uses grade C claims | TEX, UTA, ARZ, CAL, WSH, PEN, VIR, TEN, MCH |
 | **Build a bloc** | Convenes its bloc, absorbs members over time, manages the fault line | MAS (New England), NYK, ILL, MIN, OKL, LOU, CLR, MSO, KNS, IDN, WSC, GRG, NMX |
 | **Join a bloc** | Joins its home bloc and follows the leader | NEB, IOW, NCA, ALA, MTA, ORE, NJE, RIS, CNT, MNE |
+| **Seek a patron** | Climbs the foreign ladder of section 9 | None at the start. A state takes it on when its government's ideology matches a patron's, or when it is losing and isolated (survive states first) |
 
 An agenda can change: a coup or emergency rule in a "join" state can make it "expand"; losing a war can turn
 "expand" into "survive"; a bloc leader whose bloc breaks may turn to expansion.
@@ -354,7 +355,72 @@ bloc (the Toledo Strip inside a Great Lakes Council, the Arkansas River inside a
 bloc crisis the leader must settle, and an unsettled one can split the bloc. Shared-division disputes are the first
 crisis inside most Southern and Plains blocs.
 
-## 9. Build order and targets
+## 9. Foreign patrons
+
+The shared tree already has fascist, communist and authoritarian paths, but nothing outside North America takes
+any interest in the states, so no state looks abroad. A divided America is the biggest prize of the decade for
+every great power, and the dossiers record a channel into most states. This section gives states a sixth agenda,
+**seek a patron**, and gives the patrons a reason to answer.
+
+### 9.1 The patrons and their channels
+
+| Patron | What it wants | Channels the dossiers record |
+| --- | --- | --- |
+| **Britain** (with Canada) | Democracies that trade with it, and a divided America kept friendly and out of the Pacific | British American Tobacco's Louisville company and Bingham, Kentucky's own publisher, ambassador in London [KTY]; Courtaulds' American Viscose works at Roanoke [VIR]; Lancashire and British buyers for Southern cotton and leaf [MSP][NCA][SCA] **(unverified in part)**; Britain as the largest holder of securities traded in New York [NYK] **(unverified)**; the long Canadian border [MTA][NDK][IDA][WSC] |
+| **Germany** | Fascist states, and an America too divided to intervene in Europe | Opel, wholly owned by General Motors since 1931, building trucks for the German army [MCH]; Goodyear-Zeppelin at Akron [OHI]; the Bund's national base and camps [NYK][NJE][PEN], its western district [CAL] and Chicago's party cells [ILL]; the Boston consulate behind the Christian Front [NWE]; Pelley's Asheville operation [NCA]. Several German-descended populations rejected the Bund [MSO][WSC], so the channel is narrower than the census suggests |
+| **Japan** | The Pacific coast neutral, above all the battle fleet California inherits | The largest mainland Japanese American community, beside the fleet anchorage [CAL]; the Seattle consulate and community [WSH]; Portland and Hood River [ORE]; the consulate general in Honolulu [HAW] |
+| **The Soviet Union** | Any state that takes the communist path | The party's national leadership in New York [NYK]; California's leaders moving between the state and Moscow [CAL]; the Birmingham district and its "Black Belt self-determination" line [ALA]; the Finnish communities [MIN] |
+| **Mexico** | The Southwest's Mexican communities protected, and the oil border settled | Over a thousand miles of border and consulates in every main Texas city [TEX]; Arizona's border towns and the repatriations [ARZ]; California's consulates and Baja landholdings [CAL]. Mexico nationalises its oil in March 1938 (outside the dossiers; to be checked), which gives it a natural quarrel with Texas |
+| **Italy** (minor) | Prestige among Italian Americans | Fascist clubs and press in New York [NYK], and probably New Jersey and Philadelphia **(unverified)** [NJE][PEN] |
+
+### 9.2 The ladder
+
+Like the dispute ladder (section 3.3), each step is a decision for the state and an event for the patron. A human
+playing a great power answers its own events, so no state is ever taken into a faction or a subject relationship
+without its patron's consent, and no human state without its own.
+
+1. **Open a consulate.** Opinion and a small trade bonus. Patrons whose ideology differs refuse after 1938.
+2. **A trade agreement.** The patron gets the state's goods (Texas oil, Michigan trucks, Southern cotton and
+   leaf); the state gets political power and civilian factories while the Depression lasts.
+3. **A military mission.** Equipment and a research bonus from the patron. This is the first step the neighbours
+   and Washington react to (section 9.3).
+4. **Alignment**, in one of two forms:
+   - **Join the patron's faction** (the Allies, the Axis or the Comintern). The state keeps its independence but is
+     drawn into its patron's wars: an Axis state is at war with Britain when Britain is at war with Germany.
+   - **Accept a protectorate.** The state becomes the patron's subject. The precedent is Newfoundland, a
+     Depression-bankrupt dominion that gave up responsible government in 1934 for a commission appointed from
+     London (outside the dossiers; to be checked before any text uses it). Safety, at the price of real independence. Britain only offers it to democracies, and a state can
+     only ask while its economy is still in the Great Collapse.
+
+### 9.3 The Monroe reaction
+
+A foreign patron should make a state stronger and more endangered at once, which is what makes this a source of
+conflict and not an escape from it.
+
+- When a state accepts a military mission or aligns, every neighbouring state gets a war goal on it, and the
+  dispute rules on limited wars (section 3.3) do not apply to that war goal.
+- Washington gains legitimacy for each state that aligns abroad, and gets a decision to "liberate" it with a war
+  goal of its own. States that fear foreign meddling get a reason to join the Union Compact, which the observer
+  runs showed they lack.
+- States that share the patron's ideology are not threatened: a fascist neighbour of an Axis state may follow it.
+
+### 9.4 What it needs first, and the risks
+
+- **Governments that change.** Patrons answer ideology, and in every observer run the map stayed almost entirely
+  democratic. Elections, emergency rule and coups (section 4) must come first.
+- **Great-power AI.** Germany, Japan, Britain and the Soviet Union ignore the states today. Each needs ai_strategy
+  entries to befriend and protect its clients, generated from the patron table.
+- **Balance.** Allied protection would make a small state untouchable. Britain only takes a democracy into the
+  Allies once it is itself at war (from September 1939 in most games); before that the only British route is the
+  protectorate, which costs independence.
+- **The world war.** Axis and Allied states in North America turn the European war into an American one. That is
+  exciting, but it can also drag the United Kingdom's AI into an Atlantic campaign it handles badly. It needs its
+  own observer runs.
+- **Portrayal.** The fascist channels are real organisations with real victims. The patron decisions follow the
+  portrayal rules in docs/lore.md as the movements do, and nothing presents alignment with Germany as anything
+  other than what it was.
+
+## 10. Build order and targets
 
 **0.5:** `data/disputes.toml` with the grade A and B disputes and the shared divisions; the map splits for
 territory disputes; the escalation ladder and settlements; claims and war goals within the tier budget; AI strategy
@@ -378,7 +444,8 @@ splits (every dispute war is fought over the other party's whole state for now),
 emergency rule and coups.
 
 **0.6:** agendas and their shared-tree branches; bloc acceptance and fault lines; Washington's arbitration; the
-Columbus Restoration; grade C claims.
+Columbus Restoration; grade C claims. Foreign patrons (section 9): the patron table, the ladder, the Monroe reaction and great-power
+AI strategies, after elections and coups.
 
 **Later:** secession movements inside states, which the dossiers already record: Jefferson [ORE][CAL], Absaroka
 [WYO][SDK][MTA], Lincoln [IDA], Superior [MCH], Franklin [TEN], Chicago and "Egypt" [ILL], Sequoyah [OKL] and New
@@ -391,7 +458,7 @@ York City [NYK].
 - At least a third of grade A and B disputes settled by compact or arbitration rather than war.
 - Washington reaches 40 in some runs and 80 in very few ([FED.md](FED.md)).
 
-## 10. Decisions
+## 11. Decisions
 
 Each open question was settled in favour of the more dynamic option.
 
