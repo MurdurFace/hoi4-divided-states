@@ -1,0 +1,580 @@
+# Regions: a finer map inside the states
+
+Status: **design, for review; nothing built.** Proposed for the release after 0.6, so the 0.6 observer runs stay
+readable. Sources are the US dossiers, cited by tag and reference number as elsewhere ([TEX][37] is reference 37 of
+docs/research/us/TEX.md). Anything a dossier marks unverified is marked **(unverified)** here too, and a split
+proposed without a dossier behind it is labelled **design**. Check each region against its dossier before it goes
+into game data.
+
+## 1. The problem
+
+Every nation in the mod is one base game state (three split ones aside), so its country and its state are the same
+block of provinces. That causes four problems:
+
+- **Disputes cannot move land.** Only Toledo, the Upper Peninsula and Kansas City exist as separate states, so
+  every other territory dispute, all nine grade C claims among them, is fought over the rival's whole state and
+  handed out as a factory ([dynamics.md](dynamics.md) section 3.3).
+- **A war has no front.** A one-state nation capitulates the moment its capital falls. The capitulation guards
+  in the dispute and state-war code exist because of that.
+- **The map looks wrong zoomed in.** The game shows state names and outlines when zoomed in. Here those match the
+  countries exactly until something changes hands, so the state layer looks like old country borders that never
+  move.
+- **Big states are flat.** California, Texas and New York have one capital, one factory pool and one victory
+  point group, so nothing inside them can be fought over, won or lost.
+
+## 2. The proposal
+
+Split each state into **one to four regions** inside its traditional borders. A region is a new map state built
+from the base game's provinces.
+
+- **The outer borders do not change.** The nations are the 1936 states; their dossiers, legitimacy, elections and
+  disputes all hang on those lines.
+- **Real sections only.** A region is a section a dossier records: a city and its hinterland, a coal or oil
+  field, a panhandle, a river valley, upstate and downstate. Where no dossier supports a split the state stays
+  whole, or the split is labelled **design**.
+- **Every disputed area gets its own region,** so that a dispute's `stake` can be set for every territory dispute
+  and every grade C claim, as for Toledo today.
+- **Small states stay whole.** Rhode Island, Delaware and states of three provinces or fewer keep one region.
+- **Two to four regions for a large state, rarely more,** and none smaller than two provinces, so the AI's front
+  lines stay sensible.
+
+The 54 base game states that make up the nations cover 843 provinces, a median of 15 per state: California 57,
+Texas 49, Pennsylvania 35, New York 34 and Massachusetts 32 at the top, and New Jersey and Maryland at 8.
+
+## 3. How it would be built
+
+- **Data:** each split goes into `data/splits.toml` as Toledo's did: a parent state, its parts, each part's
+  province list, capital province, 1930 census population, buildings, resources and victory points.
+  `tools/splits.py` already writes the state files, building positions and names, and shares out manpower by
+  population. `data/nations.toml` lists each nation's new states.
+- **Province lists:** drawn from the province map with `tools/splits.py`'s `ProvinceMap` (adjacency and centroids),
+  against county lines and the cities each region names, and checked on the map before commit. Provinces are large,
+  so border provinces are approximate, as the New England split already notes.
+- **Figures:** region populations from the 1930 census by county, cited. Factories, dockyards and resources are the
+  parent's totals shared out by where the dossier puts the industry (Pittsburgh's steel, the Mahoning Valley,
+  Detroit's plants, the East Texas field). Nothing is added, so a nation's total stays the base game's.
+- **Victory points:** the parent's victory points follow their province automatically. Each region's main city
+  becomes a victory point if it is not one already.
+
+## 4. What changes elsewhere
+
+- **Disputes:** every territory dispute without a stake gets one (section 5's tables name it). The prize rule for
+  stakeless wars stays for prize and water disputes only.
+- **Capitals and capitulation:** a nation keeps its capital in its capital region. Losing an outer region no
+  longer ends the war; the dispute truce (60 days) and the year limit on other state wars still close wars.
+- **Thresholds counted in states:** Washington's and Columbus's proclamations count controlled states
+  (`proclaim_states` 16 and 8). With roughly three times as many states those must be raised, or counted in nations.
+- **Guard and militia:** the starting Guard is placed over every victory point of the nation's states
+  (`tools/generate.py`), so it spreads over the regions with no change. Militia musters spawn in the capital.
+- **Focus rewards** that build in `capital_scope` or `random_owned_controlled_state` work unchanged.
+- **Saves:** a new map means a new game. Acceptable before 1.0.
+- **Observer runs:** expect one or two to retune wars and capitulations.
+
+## 5. Proposed regions
+
+Phase 1 covers every state in a territory dispute and the largest states. Each table covers the whole state.
+
+#### The West and South-West
+
+### Texas (TEX), base state 375
+
+| Region | Covers | Main city | Why | Evidence |
+| --- | --- | --- | --- | --- |
+| Gulf Coast and East Texas | Harris, Galveston, Jefferson (Beaumont, Port Arthur), the piney woods, the East Texas field (Rusk, Gregg, Smith) | Houston (292,352) | The port, the refineries and the 1931 to 1935 oil war in one block | [TEX][5][41][38][21][39][65][12][40] |
+| Red River and the Plains | The Red River counties from Bowie (Texarkana) west through Grayson and Wichita Falls; the Panhandle (Amarillo) | Amarillo | **Stake** of the Red River (OKL) and of Texarkana (ARK); Oklahoma claims "the Texas Panhandle and the Red River's south bank" | [TEX][45], [OKL][51]; claim [OKL] section 8; Texarkana [ARK][6]; Dust Bowl [TEX][7] |
+| Central and South Texas | Dallas, Fort Worth, Waco, Austin, San Antonio, the Hill Country, Corpus Christi, the lower Rio Grande valley | Dallas (260,475) | The core and the capital; the army and air schools at San Antonio | [TEX][5][51][28][29][57] |
+| El Paso and the Trans-Pecos | West of the Pecos: El Paso, Hudspeth, the Big Bend | El Paso (102,421) | **Stake** of the Rio Grande and Elephant Butte; Fort Bliss | [TEX][5][56] and section 4; claim [NMX][41] |
+
+Open: four regions are few for Texas. The dossier records a three-city rivalry [TEX][51], so a fifth region (San
+Antonio and the south) is worth an exception to the cap. The Permian Basin is **(unverified)**.
+
+### New Mexico (NMX), base state 376
+
+| Region | Covers | Main city | Why | Evidence |
+| --- | --- | --- | --- | --- |
+| Rio Grande Heartland | Santa Fe, Taos, Rio Arriba, Bernalillo, Valencia, McKinley (Gallup), the Pueblo and Navajo country | Albuquerque (26,570) | The capital, the largest city, the Hispano north, the Gallup coalfield | [NMX][6][7][39][56][57][59][43] |
+| Raton and the North-East | Colfax (Raton, Dawson), Union, Mora, San Miguel (Las Vegas), Quay | Raton | **Stake** of Raton Pass (CLR); Dawson coking coal | [CLR][3][73]; [NMX][38] |
+| Little Texas | The Pecos valley and the Llano Estacado: Chaves, Eddy, Lea, Curry, Roosevelt | Roswell (11,173) | Oil and potash country that looked east; the first **stake** of Texas's 1836 claim | [NMX][8][5][10][11] and section 8; the name **(unverified)** |
+| Lower Rio Grande | Sierra (Elephant Butte), Doña Ana (Las Cruces), Grant (Chino), Luna, Hidalgo | Las Cruces | **Stake** of the Rio Grande and Elephant Butte water (TEX) | [NMX][41][42][40][27] |
+
+Open: Texas's claim runs "to Santa Fe" [TEX][55]. Suggested: it takes Little Texas and Raton first and the
+heartland last, as a ladder of stakes.
+
+### Oklahoma (OKL), base state 374
+
+| Region | Covers | Main city | Why | Evidence |
+| --- | --- | --- | --- | --- |
+| Panhandle and Wheat Belt | Cimarron, Texas, Beaver, Woodward, Garfield (Enid) | Enid (26,399) | Dust Bowl country that lost 15 to 18 percent of its people | [OKL][28][7][47] and section 8 |
+| Central Oklahoma | Oklahoma County, the Seminole field, Shawnee, Norman | Oklahoma City (185,389) | The capital, the oil under the Capitol, Marland's 1936 martial law | [OKL][10][8][46][15] |
+| Tulsa and Sequoyah | The north-east: Tulsa, Osage, Bartlesville, Muskogee, Picher, the Five Tribes country | Tulsa (141,258) | The oil capital and the Tri-State mines; the State of Sequoyah | [OKL][11][27][9][8][34][18] |
+| Red River Country | The southern tier from Greer County to Bryan: Lawton, Ardmore, the Healdton field | Lawton | **Stake** of the Red River and Greer County (TEX); Fort Sill | [OKL][51][48][39][8]; Greer County **(unverified)** |
+
+### Colorado (CLR), base state 382
+
+| Region | Covers | Main city | Why | Evidence |
+| --- | --- | --- | --- | --- |
+| Denver and the North | Denver, Boulder, Golden, the Weld and Larimer beet counties, the northern coalfield | Denver (287,861) | The capital, manufacturing, beet sugar | [CLR][41][24][25][53][23][15][21] |
+| Pueblo and the Arkansas Valley | Pueblo, El Paso County (Colorado Springs, Cripple Creek), the Arkansas valley and south-eastern plains | Pueblo (50,096) | The only steel mill in the West; the Arkansas River quarrel with Kansas | [CLR][42][43][10][46][69][57] |
+| Southern Colorado | Las Animas (Trinidad), Huerfano, the San Luis Valley | Trinidad | Colorado's side of Raton Pass; the Ludlow coalfield; the Hispano valley | [CLR][3][73][22][37][66][10] |
+| Western Slope | West of the Divide: Grand Junction, Climax and Leadville, the Moffat line | Grand Junction | Molybdenum and the headwaters of the Colorado | [CLR][55][56][26][29] |
+
+### Utah (UTA), base state 380
+
+| Region | Covers | Main city | Why | Evidence |
+| --- | --- | --- | --- | --- |
+| Ogden and the North | Weber, Box Elder, Cache, Davis | Ogden (40,272) | The railway junction and the beet country | [UTA][29][90][53][21] |
+| Salt Lake and Utah Valley | Salt Lake, Tooele, Utah (Provo, Ironton), Summit | Salt Lake City (140,267) | The capital and the church, Bingham, the only blast furnace | [UTA][30][28][25][26][4] |
+| Carbon County and the Uinta | Carbon, Emery, Duchesne, Uintah, Grand, San Juan | Price | The immigrant coal camps; the Ute reservation | [UTA][40][43][68][69][46] |
+| Southern Utah | Iron, Washington, Sevier, Millard and south | Cedar City | Mormon farming south; Short Creek | [UTA][81]; the region is **design** |
+
+Open: Utah is a claimant, not a stake, and could stay at three regions.
+
+### Nevada (NEV), base state 379
+
+| Region | Covers | Main city | Why | Evidence |
+| --- | --- | --- | --- | --- |
+| Reno and the Truckee | Washoe, Ormsby (Carson City), Storey, Douglas, Lyon, Churchill | Reno (18,529) | The political and financial centre; the Truckee and Tahoe dispute | [NEV][3][13][40] and section 8 |
+| Humboldt and the Mining Centre | Western Elko, Humboldt, Pershing, Lander, Eureka, Nye, Esmeralda, Mineral (Hawthorne) | Elko | The ranch, railway and mining belt and the naval depot | [NEV][3][5][31][23] |
+| Eastern Nevada | White Pine (Ely), Lincoln (Pioche, Panaca), eastern Elko | Ely | **Stake** of Deseret (UTA): the 1866 strip from Utah Territory, Mormon towns, Kennecott copper | [NEV][5][35][30]; claim [UTA][37] |
+| Clark County | Las Vegas, Boulder City, the dam, the Moapa valley | Las Vegas (5,165) | The dam; no railway north | [NEV][4][5][24][32] |
+
+### Idaho (IDA), base state 387
+
+| Region | Covers | Main city | Why | Evidence |
+| --- | --- | --- | --- | --- |
+| Lincoln (the Panhandle) | The ten northern counties: the Coeur d'Alene district, the Clearwater, Nez Perce (Lewiston) | Lewiston (9,403) | **Stake** of the State of Lincoln (WSH); Spokane's hinterland with no railway south | [IDA][65][15][17][42][43][45][31] and section 8 |
+| Boise and the South-West | Ada, Canyon, Valley (Stibnite), Twin Falls and the Magic Valley | Boise (21,544) | The capital, Basque and irrigated country | [IDA][12][18][16][46][67][44] |
+| Upper Snake and the South-East | Bannock (Pocatello), Bonneville (Idaho Falls), Teton, Bear Lake, Oneida | Pocatello (16,471) | The Latter-day Saint belt; the first step of Utah's Deseret claim | [IDA][13][14][48][38][49][60]; [UTA][37] |
+
+### Washington (WSH), base state 386
+
+| Region | Covers | Main city | Why | Evidence |
+| --- | --- | --- | --- | --- |
+| Puget Sound | King, Pierce, Kitsap, Snohomish, Whatcom and the coast | Seattle (365,583) | The ports, Boeing, the navy yard, Fort Lewis | [WSH][2][48][49][43][44][36][37][23] |
+| Lower Columbia | Clark (Vancouver), Skamania, Cowlitz | Vancouver | **Stake** of Clark County and Vancouver Barracks (ORE) | [WSH][39][40]; [ORE][29][30] |
+| Columbia Basin | Yakima, Kittitas, Chelan, Grant (Grand Coulee) | Yakima | Apples, irrigation and the unfinished dam | [WSH][57][52][53][59] |
+| Inland Empire | Spokane, the Palouse, the north-east | Spokane | East of the Cascades; the claimant's base for Lincoln | [WSH][2][8][52][32] |
+
+### Oregon (ORE), base state 385
+
+| Region | Covers | Main city | Why | Evidence |
+| --- | --- | --- | --- | --- |
+| Portland and the Lower Columbia | Multnomah, Washington, Columbia, Clatsop (Astoria) | Portland (301,815) | A third of the state; the port and the 1934 strike | [ORE][3][65][38][39][42][61][62] |
+| Willamette Valley | Marion (Salem), Lane (Eugene), Linn, Benton, Polk, Yamhill | Salem (26,266) | The capital and the farm valley | [ORE][4][3][10][35] |
+| Jefferson | Curry, Josephine, Jackson (Medford), Klamath | Klamath Falls | The counties Salem ignored; the State of Jefferson | [ORE][59][34][35] |
+| Eastern Oregon | East of the Cascades: Bend, Pendleton, Malheur | Bend | Wheat, cattle and pine | [ORE] section 5, [34][35] |
+
+### Florida (FLA), base state 366
+
+| Region | Covers | Main city | Why | Evidence |
+| --- | --- | --- | --- | --- |
+| West Florida | West of the Apalachicola: Escambia, Santa Rosa, Okaloosa, Jackson, Gulf | Pensacola (31,579) | **Stake** of West Florida (ALA); the naval flight school | [FLA][2][47][18][46][53] and section 8; [ALA][59] |
+| North Florida | Duval to Leon: Jacksonville, Tallahassee, the rural north | Jacksonville (129,549) | The railway gateway and the over-represented north | [FLA][3][10][33] |
+| Tampa Bay and Central | Hillsborough, Pinellas, Polk, Orange | Tampa (101,161) | Cigar workers, phosphate, citrus | [FLA][3][11][12][37][25][51] |
+| South Florida and the Keys | Dade, Palm Beach, Monroe, Okeechobee | Miami (110,637) | Pan American's gateway; the wrecked Keys line | [FLA][3][38][35][41][4] |
+
+### Alabama (ALA), base state 367
+
+| Region | Covers | Main city | Why | Evidence |
+| --- | --- | --- | --- | --- |
+| Birmingham District | Jefferson, Etowah (Gadsden), Calhoun (Anniston), Walker, Tuscaloosa | Birmingham (259,678) | The South's integrated steel district and its coal | [ALA][4][7][41][42][43] |
+| Tennessee Valley | Madison (Huntsville), Lauderdale, Colbert (Muscle Shoals), Morgan (Decatur) | Huntsville | Wilson Dam and the nitrate plants: the **prize** of Muscle Shoals (TEN) | [ALA][44][1][9][58][55] |
+| Black Belt and Montgomery | Montgomery, Dallas (Selma), Tallapoosa, Macon, the Wiregrass | Montgomery (66,079) | The capital and the planter Black Belt; Maxwell Field | [ALA][6][36][37][24][26] |
+| Mobile and the Gulf | Mobile, Baldwin, Escambia (Atmore) | Mobile (68,202) | The only port; the base of the West Florida claim | [ALA][5][46][11][59] |
+
+### Arkansas (ARK), base state 372
+
+| Region | Covers | Main city | Why | Evidence |
+| --- | --- | --- | --- | --- |
+| Central Arkansas | Pulaski, Saline (Bauxite), Garland (Hot Springs) | Little Rock (81,679) | The capital, nearly all US bauxite, the Hot Springs machine | [ARK][27][30][26][21][22][25] |
+| The Delta | Mississippi, Poinsett, Craighead, Phillips, Jefferson (Pine Bluff), the Grand Prairie | Pine Bluff (20,800) | Plantation cotton, the Southern Tenant Farmers' Union; the base of the Bootheel claim | [ARK][29][3][50][60][4][54][67] |
+| South Arkansas | Union (El Dorado), Ouachita, Ashley, Miller (Texarkana) | El Dorado (16,421) | Oil and timber tied to north Louisiana | [ARK][31][52][55][6] and section 8 |
+| Ozarks and the West | Sebastian (Fort Smith), Washington (Fayetteville), Polk, the uplands | Fort Smith (31,429) | Hill farmers, coal, the radical west | [ARK][28][57][34][15][66] |
+
+### Missouri (MSO), base state 373; Kansas City (1091) is already split off
+
+| Region | Covers | Main city | Why | Evidence |
+| --- | --- | --- | --- | --- |
+| St. Louis | St. Louis city and county, St. Charles, Jefferson | St. Louis (821,960) | The seventh manufacturing city; the split metro facing Illinois | [MSO][2][12] and sections 3 and 8 |
+| The Bootheel | Pemiscot, Dunklin, New Madrid, Mississippi, Scott, Stoddard; Cape Girardeau | Cape Girardeau | **Stake** of the Bootheel (ARK); plantation cotton | [MSO][29]; [ARK][71]; claim **design** [ARK] |
+| Ozarks and the Lead Belt | St. Francois, Springfield, Joplin, the Lake of the Ozarks | Springfield | Lead, zinc, hill farms, Bagnell Dam | [MSO][32][45][31]; [OKL][9] |
+| North and Central Missouri | Jefferson City, St. Joseph, Little Dixie, the Moberly and Macon coal | Jefferson City (capital) | Outstate Missouri and Hirth's farmers | [MSO][20][21][34] |
+
+With Kansas City that makes five parts. Figures other than St. Louis and Kansas City are **(unverified)**.
+
+### Louisiana (LOU), base state 371
+
+| Region | Covers | Main city | Why | Evidence |
+| --- | --- | --- | --- | --- |
+| New Orleans and the River Mouth | Orleans, Jefferson, St. Bernard, Plaquemines | New Orleans (458,762) | The port, Perez's parishes and the sulphur | [LOU][24][44][28][50][2][10][46] |
+| Baton Rouge and the Florida Parishes | East Baton Rouge and the parishes east of the river to the Pearl | Baton Rouge (30,729) | The capital and the Standard Oil refinery | [LOU][26][33][2][42][57]; "Florida Parishes" **(unverified)** |
+| Acadiana and the South-West | Lafayette, St. Martin, Vermilion, Acadia, Calcasieu, Terrebonne, Lafourche | Lafayette | The French-speaking parishes; rice and coastal oil | [LOU][61][33][32] |
+| North Louisiana | Caddo (Shreveport), Ouachita (Monroe), Rapides (Alexandria) | Shreveport (76,655) | The Protestant north; gas, Barksdale, Delta Air | [LOU][25][52]; the divide **(unverified)** |
+
+### Mississippi (MSP), base state 370
+
+| Region | Covers | Main city | Why | Evidence |
+| --- | --- | --- | --- | --- |
+| The Delta | Bolivar, Washington (Greenville), Leflore, Coahoma, Sunflower | Greenville | Planter country and the 1927 levee camps | [MSP][8][9][50][44][49] |
+| River Counties | Warren (Vicksburg), Adams (Natchez), the south-west | Vicksburg | **Stake** of the Share Our Wealth claim, Louisiana's way in "toward Natchez" | [MSP] section 8; [LOU] section 8 **design** |
+| Hills and Capital | Jackson, Meridian, the northern and eastern hills, the Choctaw counties | Jackson (capital) | Bilbo's hill-farmer base | [MSP][7][8][5] |
+| Piney Woods and Coast | Hattiesburg, Laurel, Gulfport, Biloxi, Pascagoula | Hattiesburg | Lumber, the coast and its factories | [MSP][29][3] and section 8 |
+
+Mississippi city figures are **(unverified)** in the dossier [MSP][7].
+
+#### The East and the South
+
+### Pennsylvania (PEN), base state 360
+
+| Region | Covers | Main city | Why | Evidence |
+| --- | --- | --- | --- | --- |
+| Philadelphia and the South-East | Philadelphia, Delaware, Chester, Bucks, Montgomery and Berks counties; Chester, Marcus Hook, Reading | Philadelphia (1,950,961 in 1930) | The port, the Navy Yard and the shipyards; one economy with Camden and Wilmington | [PEN][2][35][58][39]; Reading hosiery [9], Socialist Reading [28][29] |
+| Pittsburgh and the West | Allegheny, the Mon Valley, Beaver (Aliquippa), Westmoreland, the south-western bituminous counties, Erie | Pittsburgh (669,817) | Steel, bituminous coal and the river junction; Erie is the lake port | [PEN][2][9][59][66][68][69] |
+| The Anthracite and the Lehigh | Lackawanna, Luzerne, Schuylkill, Lehigh, Northampton; Scranton, Wilkes-Barre, Allentown, Bethlehem | Scranton (143,433) | The anthracite field, bootleg mining, Bethlehem Steel | [PEN][2][9][66]; the field's share of US anthracite **(unverified)** |
+| The Keystone Heartland | The central counties and the northern tier: Harrisburg, Altoona, Johnstown, State College, Indiantown Gap | Harrisburg (capital) | The rural middle between east and west; the railway shops and the Guard's camp | [PEN][9][12]; the framing **(unverified)** [PEN] section 5 |
+
+Open: whether Johnstown (Bethlehem's Cambria works) goes west or to the heartland. Base game victory points:
+Philadelphia 20, Pittsburgh 15 [PEN][1].
+
+### New York (NYK), base state 358
+
+| Region | Covers | Main city | Why | Evidence |
+| --- | --- | --- | --- | --- |
+| New York City and Long Island | The five boroughs, Nassau, Suffolk | New York City (6,930,446) | Half the state's people and most of its plants; the Navy Yard and the Long Island aircraft makers | [NYK][5][6][15][42][43][44] |
+| Hudson Valley and Capital District | Westchester to Albany; Schenectady, Troy, Watervliet | Albany (capital, 127,412) | The Hudson corridor and the capital; General Electric at Schenectady | [NYK][5][6][54]; Watervliet **(unverified)** |
+| Central New York and the Southern Tier | Syracuse, Utica, Ilion, Binghamton, Endicott, the Finger Lakes, the North Country | Syracuse (209,326) | The upstate interior along the canal | [NYK][5][6]; firms **(unverified)**; split from the west is **design** |
+| Western New York | Buffalo, Lackawanna, Niagara, Rochester | Buffalo (573,076) | Steel, Curtiss and Bell aircraft, the Great Lakes port | [NYK][5][6][57][40][41] |
+
+Open: the dossier supports only the city against upstate [NYK][4][20]; the three upstate regions are **design**.
+
+### New Jersey (NJE), base state 359
+
+| Region | Covers | Main city | Why | Evidence |
+| --- | --- | --- | --- | --- |
+| The Hudson Waterfront | Hudson County (Jersey City, Hoboken, Bayonne, Kearny) and the Bergen shore | Jersey City (316,715) | **Stake** of New York's Hudson waterfront claim; Hague's machine; Federal Shipbuilding | [NJE][4][10][13][43][44][46][49]; claim [NYK] section 8 |
+| Newark and North Jersey | Essex, Union, Passaic, Morris, Sussex and inland Bergen; Newark, Paterson, Elizabeth, Picatinny | Newark (442,337) | The New York-facing industrial north | [NJE][4][40][41][45]; the north-south split [NJE][44] |
+| Trenton and the Raritan | Mercer, Middlesex, Monmouth, Ocean, Burlington; Fort Monmouth, Lakehurst, Camp Dix | Trenton (capital, 123,356) | The capital and the military belt between the two spheres | [NJE][4][5][36][42][52][57][58]; a separate central region is **design** |
+| South Jersey | Camden, Gloucester, Salem, Cumberland, Atlantic, Cape May | Camden (118,700) | The Philadelphia-facing south; **stake** of Pennsylvania's south Jersey claim | [NJE][4][48][51][3][43]; [PEN][39] |
+
+Open: New York's claim also names Newark and Port Newark [NYK] section 8; they are kept out of the stake because
+they would take most of the state's industry.
+
+### Delaware (DEL), split from Maryland as state 1087; no dossier of its own
+
+| Region | Covers | Main city | Why | Evidence |
+| --- | --- | --- | --- | --- |
+| Wilmington and New Castle | New Castle County north of the canal, and the river inside the Twelve-Mile Circle | Wilmington (106,597) | The industrial north; **stake** of both the Lower Delaware (PEN) and the Twelve-Mile Circle (NJE) | [MRY][25][27]; circle [NJE][64]; claim [PEN][39] |
+| Kent and Sussex | The rural south below the canal | Dover **(unverified)** | The rural, southern-leaning lower counties | [MRY] section 1 **(unverified)** |
+
+Open: one region carries two disputes. Delaware totals 238,380 [MRY][25]; it may be too small to split at all.
+
+### Maryland (MRY), base state 361
+
+| Region | Covers | Main city | Why | Evidence |
+| --- | --- | --- | --- | --- |
+| Baltimore and Annapolis | Baltimore City and County, Anne Arundel, Harford, Howard; Sparrows Point, Middle River, Fort Meade, Aberdeen | Baltimore (804,874); Annapolis (capital) | Steel, ships, Martin aircraft, the proving grounds | [MRY][3][34][37][38][40][41][42][44][51] |
+| Southern Maryland | Prince George's, Charles, St. Mary's, Calvert | none of size | **Stake** of the Oyster Wars: the Potomac's north shore | [MRY][56][61]; the region is **design** |
+| The Eastern Shore | Cecil to Somerset and Worcester; Salisbury | Salisbury **(unverified)** | The Bay fisheries and the "Two Marylands" | [MRY][55][57] |
+| Western Maryland | Frederick, Washington, Allegany, Garrett; Hagerstown, Cumberland | Cumberland (37,747) | Fairchild, Celanese, the B&O line west | [MRY][3][11][45][46][59] |
+
+Open: the Oyster Wars were fought on the Bay as well as the Potomac [MRY][56]; the Eastern Shore is the
+alternative stake. No region can be named after Washington, which belongs to the Federal District.
+
+### Virginia (VIR), base state 362
+
+| Region | Covers | Main city | Why | Evidence |
+| --- | --- | --- | --- | --- |
+| Hampton Roads and the Eastern Shore | Norfolk, Portsmouth, Newport News, Hampton, Accomack, Northampton | Norfolk (129,710) | The naval base, the shipyards and the coal piers | [VIR][8][18][21][28][31][34][35] |
+| Northern Virginia and the Potomac Shore | Arlington, Alexandria, Fort Myer, Fort Belvoir, the Northern Neck | Alexandria **(unverified)** | **Stake** of the Oyster Wars; the south bank opposite Washington | [VIR][29][30][46]; the region is **design** |
+| Richmond, the Piedmont and Southside | Richmond, Petersburg, Lynchburg, Danville | Richmond (capital, 182,929) | Tobacco, the Dan River mills, the plantation Southside | [VIR][8][1][55][13][44][65] |
+| The Valley and the South-West | The Shenandoah Valley, Roanoke, Covington, the coal counties, Winchester | Roanoke (69,206) | Mountain Republicans, the N&W shops, rayon, coal | [VIR][8][1][55][34][36][11][4] |
+
+The dossier names four sections (Tidewater and Southside, the Piedmont, the Valley, the mountain south-west)
+[VIR][1][55]; cutting the Potomac shore out of Tidewater is **design**, for the stake.
+
+### West Virginia (WVA), base state 816
+
+| Region | Covers | Main city | Why | Evidence |
+| --- | --- | --- | --- | --- |
+| The Northern Panhandle | Hancock, Brooke, Ohio, Marshall; Wheeling, Weirton | Wheeling (61,659) | Steel and tinplate facing Pittsburgh | [WVA][9][30][31] |
+| The Eastern Panhandle | Berkeley, Jefferson, Morgan and the Potomac highlands; Martinsburg | Martinsburg | **Stake** of Virginia's partition and debt claim | [WVA][6][72]; as a subject **(unverified)** |
+| The Monongahela Country | Morgantown, Fairmont, Clarksburg, Parkersburg | Clarksburg (28,866) | Northern coal, Hazel-Atlas glass, the B&O | [WVA][10][11][12][53][6]; the grouping is **design** |
+| Kanawha and the Southern Coalfields | Charleston, Huntington, Logan, Mingo, McDowell, Mercer, Raleigh, Fayette | Charleston (capital, 60,408) | The chemical valley, the mine-war counties, the outlet to Hampton Roads | [WVA][7][8][22][23][24][32][33][65] |
+
+### Kentucky (KTY), base state 369
+
+| Region | Covers | Main city | Why | Evidence |
+| --- | --- | --- | --- | --- |
+| Louisville and the Falls | Jefferson, Hardin (Fort Knox), Bullitt, Oldham | Louisville (307,745) | The one large city: the L&N, tobacco, distilling, the mechanised cavalry | [KTY][7][54][56][57][28][29][62] |
+| The Bluegrass and Northern Kentucky | Lexington, Frankfort, Covington, Newport | Lexington (45,736); Frankfort (capital) | Horse and burley country; Cincinnati's Kentucky bank | [KTY][8][9][12][39][51] |
+| The Eastern Coalfield | The Cumberland Plateau: Harlan, Bell, the Big Sandy, Ashland | Ashland (29,074) | "Bloody Harlan", Armco steel | [KTY][11][32][34][36][51] |
+| Western Kentucky | The western coalfield and the Purchase: Henderson, Owensboro, Paducah, the Kentucky Bend | Paducah (33,541) | **Stake** of the Ohio River line near Henderson | [KTY][10][51] |
+
+### Indiana (IDN), base state 396
+
+| Region | Covers | Main city | Why | Evidence |
+| --- | --- | --- | --- | --- |
+| The Calumet | Lake and Porter counties: Gary, East Chicago, Hammond, Whiting | Gary (100,426) | Gary Works, Inland Steel, the Whiting refinery; part of greater Chicago | [IDN][2][3][38][39][40]; [ILL] section 8 |
+| Northern Indiana | South Bend, Fort Wayne, Elkhart, Auburn | South Bend (104,193) | Studebaker, Auburn-Cord | [IDN][2][35][41]; split from the Calumet is **design** |
+| Central Indiana | Indianapolis, Anderson, Muncie, Terre Haute, the Wabash coal counties | Indianapolis (capital, 364,161) | The capital, Allison, GM at Anderson; the martial-law coalfield | [IDN][2][4][5][10][26][27][36][37][75] |
+| Southern Indiana and the Ohio Shore | Evansville, New Albany, Jeffersonville, Bloomington, Bedford | Evansville (102,249) | River towns facing Kentucky; the Indiana side of the Henderson line | [IDN][2][43][44][49] |
+
+Open: Kentucky's stake could be either its Western Kentucky or Indiana's Ohio shore; the dispute is Kentucky's
+claim to the far bank, so the Indiana region is the stake if Kentucky presses and Western Kentucky if Indiana does.
+
+### Illinois (ILL), base state 395
+
+| Region | Covers | Main city | Why | Evidence |
+| --- | --- | --- | --- | --- |
+| Chicago and Cook | Cook and the collar counties (Lake, DuPage, Will); Chicago, Cicero, Joliet | Chicago (3,376,438; 44 percent of the state) | The metropolis against downstate | [ILL][7][8][3][50][53] |
+| The Prairie and Coal Belt | Rockford, Rock Island, Peoria, Springfield, Decatur, Rantoul; Taylorville, Pana, Gillespie | Springfield (capital) | Downstate farm and coal country, the mine war, Caterpillar, the Rock Island Arsenal | [ILL][9][18][19][24][25][51][52] |
+| Metro East | Madison and St. Clair counties: East St. Louis, Granite City, Wood River, Belleville | East St. Louis **(unverified size)** | **Stake** of the St. Louis dispute; Western Cartridge, Scott Field | [ILL][49][20]; [MSO] |
+| Egypt | The southern tip: Williamson, Franklin, Marion, Cairo | Marion or Cairo **(unverified)** | The culturally Southern "Egypt"; the southern coalfield | [ILL][48][55] |
+
+### Tennessee (TEN), base state 368
+
+| Region | Covers | Main city | Why | Evidence |
+| --- | --- | --- | --- | --- |
+| West Tennessee | Between the Tennessee and the Mississippi; Memphis, Jackson, Millington | Memphis (253,143) | Cotton and the Crump machine | [TEN][4][5][10][11][57]; the grand divisions [47][48] |
+| Middle Tennessee | The Nashville Basin and Highland Rim; Old Hickory, the Maury phosphate | Nashville (capital, 153,866) | The second grand division, the state's Democratic core | [TEN][4][31][5][60][49] |
+| East Tennessee | Knoxville, Alcoa, Kingsport, Elizabethton, Ducktown, the Cumberland Plateau coal | Knoxville (105,802) | The Republican mountain east; aluminium and chemicals | [TEN][4][29][30][5][60][27][33][49] |
+| Chattanooga and the Line | Hamilton and Marion counties, Hales Bar | Chattanooga (119,798) | **Stake** of the 35th parallel: Georgia's lost bend of the Tennessee | [TEN][4][32]; claim [GRG][5]; separating it from East Tennessee is **design** |
+
+The real disputed strip is about a mile wide [GRG][5]; any region used as its stake is larger. The dossier
+proposes victory points of Memphis 10, Nashville 10, Chattanooga 5, Knoxville 5 [TEN] section 3.
+
+### Georgia (GRG), base state 365
+
+| Region | Covers | Main city | Why | Evidence |
+| --- | --- | --- | --- | --- |
+| Atlanta and the Piedmont | Fulton, DeKalb, Cobb; Macon, Columbus (Fort Benning), Augusta, Athens | Atlanta (270,366) | The rail hub of the South, the mills, the Infantry School | [GRG][4][6][7][35][36][38][39][31][49] |
+| North-West Georgia | Dade, Walker, Floyd, Whitfield; Rome, Dalton | Rome **(unverified)** | Mill towns; the Georgia side of the 35th parallel | [GRG][36][5][38]; the region is **design** |
+| South Georgia | The coastal plain: Albany, Valdosta, Waycross | Albany **(unverified)** | Cotton, tenancy, the county unit vote's rural base | [GRG][8][9][38]; the split is **design** |
+| Savannah and the Coast | Chatham, Bryan, Liberty, McIntosh, Glynn; Savannah, Brunswick | Savannah (85,024) | **Stake** of the Savannah River islands and mouth; the ports | [GRG][5][6][7][41] |
+
+### South Carolina (SCA), base state 364
+
+| Region | Covers | Main city | Why | Evidence |
+| --- | --- | --- | --- | --- |
+| The Upcountry | Greenville, Spartanburg, Anderson, York, Lancaster | Greenville (29,154) | The textile belt and its mill villages | [SCA][6][7][42][43][50] |
+| The Midlands and Pee Dee | Richland, Lexington, Aiken, Florence, Hartsville, Sumter | Columbia (capital, 51,581) | The capital, Pacific Mills, tobacco | [SCA][6][42][44][50]; joining the Pee Dee to the Midlands is **design** |
+| Charleston and the Santee | Charleston, Berkeley, Georgetown, Dorchester | Charleston (62,265) | The port, the Navy Yard, Santee Cooper | [SCA][6][7][29][30][35][45][47][61] |
+| Beaufort and the Lower Savannah | Beaufort, Jasper, Hampton, Colleton; Parris Island | Beaufort **(unverified)** | **Stake** of the Savannah River mouth and islands; the Marine depot | [SCA][37]; [GRG][5] |
+
+The dossier records only the Piedmont and the lowcountry; the four-way split is partly **design**.
+
+Muscle Shoals is in Alabama, a few miles south of the Tennessee line [TEN][34][59], so its region belongs to
+Alabama's table, not Tennessee's.
+
+#### The Pacific, the North and New England
+
+### California (CAL), base state 378
+
+| Region | Covers | Main city | Why | Evidence |
+| --- | --- | --- | --- | --- |
+| Bay Area | San Francisco, Alameda, Contra Costa, Marin, San Mateo, Santa Clara, Solano (Mare Island, Benicia, Hamilton Field) | San Francisco (634,394) | The union port and the northern naval yards | [CAL][2][15][43][44][46][114] |
+| Central Valley and the North | The Sacramento and San Joaquin valleys (Sacramento, Stockton, Fresno, Kern with its oil fields), the north coast, the Jefferson counties | Sacramento (93,750, capital) | City against valley: the farm vote, the cotton strikes, the Central Valley Project, the Jefferson revolt | [CAL][2][11][59][61][67][88] |
+| Southern California | Los Angeles, Long Beach, Orange, San Diego, Ventura, Santa Barbara, the Riverside and San Bernardino basin, Imperial | Los Angeles (1,238,048) | The open-shop south: the fleet anchorage, the aircraft makers, the oil fields | [CAL][2][25][40][41][45][55][56][57][58][59][70] |
+| Eastern Border | Lake Tahoe and the Truckee, the eastern Sierra, Owens Valley, the Mojave, the California bank of the Colorado at Parker Dam | Bishop **design** | The region facing both water disputes and the 1936 border posts | [CAL][64][101][117]; [NEV][36][40] |
+
+Open: the Eastern Border faces two neighbours (Nevada and Arizona). A fifth region would split it at Owens Valley
+into "Tahoe and the Sierra" and "the Colorado Desert". No regional population figures in the dossier.
+
+### Massachusetts (MAS), state 357 after the New England split (7 provinces)
+
+| Region | Covers | Main city | Why | Evidence |
+| --- | --- | --- | --- | --- |
+| Greater Boston | Suffolk, Middlesex, Essex, Norfolk | Boston (781,188) | The port, the Fore River yard, the Boston Navy Yard | [NWE][4][40][50][51] |
+| South Coast | Bristol, Plymouth, Barnstable (Fall River, New Bedford, Cape Cod) | Fall River (115,274) | Mill and fishing towns | [NWE][4][18] |
+| Central and Western Massachusetts | Worcester, Hampden, Hampshire, Franklin, Berkshire | Springfield (149,900) | The Springfield Armory and the valley arms trade; Worcester (195,311) | [NWE][4][43][46]; joining Worcester to the valley is **design** |
+
+The agent proposed Worcester as a fourth region; with seven provinces three is the limit.
+
+### Maine (MNE), state 1082 (12 provinces)
+
+| Region | Covers | Main city | Why | Evidence |
+| --- | --- | --- | --- | --- |
+| Kittery and York | York County with Seavey's Island | Kittery **design** | **Stake** of the Portsmouth Navy Yard (NHA) | [NWE][66] |
+| Casco Bay and the Androscoggin | Cumberland, Sagadahoc, Androscoggin, Kennebec | Portland | Bath Iron Works, the shoe towns, the capital | [NWE][45][52][53] |
+| Penobscot and Aroostook | Penobscot, Hancock, Waldo, Washington, Piscataquis, Aroostook | Bangor **(unverified)** | Paper, timber and potatoes **(unverified)** | [NWE] section 3 |
+
+### New Hampshire (NHA), state 1083 (4 provinces)
+
+| Region | Covers | Main city | Why | Evidence |
+| --- | --- | --- | --- | --- |
+| Seacoast | Rockingham, Strafford | Portsmouth | The claimant's side of the Piscataqua | [NWE][66] |
+| Merrimack and the North | Hillsborough, Merrimack and the north | Manchester | Amoskeag's mill city and Concord | [NWE][44] |
+
+### Connecticut (CNT) (4 provinces)
+
+| Region | Covers | Main city | Why | Evidence |
+| --- | --- | --- | --- | --- |
+| Hartford and the Valley | Hartford, Tolland, Litchfield, the Naugatuck | Hartford (164,072) | Pratt & Whitney, Colt, insurance | [NWE][4][32][47][55] |
+| The Shore | New Haven, Fairfield, New London, Windham, Middlesex | New Haven (162,655) | Winchester, Remington, Sikorsky, Electric Boat; New York's orbit | [NWE][4][42][47][48][54][67] |
+
+Vermont (4 provinces) and Rhode Island (1) stay whole.
+
+### Michigan (MCH), base state 393; the Upper Peninsula (1090) is already split off
+
+| Region | Covers | Main city | Why | Evidence |
+| --- | --- | --- | --- | --- |
+| Detroit | Wayne, Oakland, Macomb | Detroit (1,568,662) | The auto metropolis, the Rouge, Great Lakes Steel | [MCH][2][29][47][48][52][66] |
+| Flint, Saginaw and the North | Genesee, Saginaw, Bay, Midland, the Thumb, the northern Lower Peninsula | Flint (156,492) | GM's heartland and Dow | [MCH][2][32][46][49] |
+| West Michigan | Kent, Ottawa, Muskegon, Kalamazoo | Grand Rapids (168,592) | The Dutch west and Vandenberg's city | [MCH][2][30][55] |
+| Lansing and the Southern Tier | Ingham, Jackson, Calhoun, Hillsdale, Lenawee, Monroe | Lansing (78,397, capital) | The capital and the counties facing Toledo | [MCH][2][57] |
+
+The dossier records only Detroit against outstate and the Upper Peninsula; the rest is **design**.
+
+### Ohio (OHI), base state 261; Toledo (1089) is already split off
+
+| Region | Covers | Main city | Why | Evidence |
+| --- | --- | --- | --- | --- |
+| Cleveland and Akron | Cuyahoga, Lake, Lorain, Ashtabula, Summit, Portage, Medina | Cleveland (900,429) | The lake yards, White Motor, Akron rubber | [OHI][7][20][23][47][63] |
+| Mahoning Valley and Canton | Mahoning, Trumbull, Columbiana, Stark | Youngstown (170,002) | The Little Steel valley | [OHI][7][14][15] |
+| Cincinnati, Dayton and the West | Hamilton, the Miami valley, the north-western farm counties, Lima | Cincinnati (451,160) | Wright Field and Delco; the German Catholic north-west | [OHI][7][30][33][41][48][49] |
+| Columbus and the South-East | Franklin and the Hocking coalfield to the river at Portsmouth and Marietta | Columbus (290,564, capital) | Fort Hayes and the coal counties | [OHI][7][32][37][60] |
+
+### Wisconsin (WSC), base state 394
+
+| Region | Covers | Main city | Why | Evidence |
+| --- | --- | --- | --- | --- |
+| Milwaukee and the Lakeshore | Milwaukee, Waukesha, Racine, Kenosha, Sheboygan | Milwaukee (578,249) | Allis-Chalmers, Nash, Harley, Kohler | [WSC][5][7][27][39][40][41][42][58] |
+| Green Bay and the Door | Brown, Door with the disputed islands, the Fox Valley, Manitowoc | Green Bay (37,415) | The Green Bay islands; paper; the Manitowoc yard | [WSC][5][44][47][55] |
+| The North | The cutover, the Gogebic Range, Superior, the Menominee lands | Superior | The ore (969,522 tons in 1936) and the poorest counties | [WSC][45][52][54][55] |
+| South and West | Dane, La Crosse, the dairy south-west, the lead-zinc district | Madison (57,899, capital) | Dairy Wisconsin and the milk strikes | [WSC][5][9][53][54] |
+
+The Green Bay dispute's stake is the Upper Peninsula today; with regions it could be the Door instead, or both.
+
+### Minnesota (MIN), base state 391
+
+| Region | Covers | Main city | Why | Evidence |
+| --- | --- | --- | --- | --- |
+| Twin Cities | Hennepin, Ramsey and the suburbs, Fort Snelling | Minneapolis (464,356); St. Paul (271,606, capital) | The milling, rail and labour metropolis | [MIN][3][38][46][47][48] |
+| Iron Range and Arrowhead | St. Louis, Lake, Cook, Itasca, Crow Wing | Duluth (101,463) | The ore, the immigrant left, the grievance against the steel trust | [MIN][3][30][41][42][43][44][45] |
+| Southern Farm Belt | Rochester, Austin, Mankato, Winona | Rochester **(unverified)** | Hormel, the Mayo clinic, the Farm Holiday country | [MIN][2][5][25][44] |
+| Central and Red River | St. Cloud, Camp Ripley, Red Lake and White Earth, the Red River valley | St. Cloud **(unverified)** | The farm north-west and the Ojibwe lands | [MIN][36][37][60][61] |
+
+The Iron Range is a grievance in [blocs.md](blocs.md), not an entry in `data/disputes.toml`; the region would let it
+become one.
+
+### Iowa (IOW), base state 392
+
+| Region | Covers | Main city | Why | Evidence |
+| --- | --- | --- | --- | --- |
+| Central Iowa | Polk and the centre, Fort Des Moines, Camp Dodge, the southern coal towns | Des Moines (142,559, capital) | The capital, insurance, Maytag | [IOW][3][26][31][45][46] |
+| Eastern Iowa | The Mississippi and Cedar valleys: Davenport, Cedar Rapids, Waterloo, Dubuque | Davenport (60,751) | Deere, Rath, Collins, Quaker | [IOW][5][6][7][9][40][42] |
+| Western Iowa | The Missouri slope: Sioux City, Council Bluffs, Plymouth County | Sioux City (79,183) | Packing, the Union Pacific, Le Mars 1933 | [IOW][4][8][19][34][41][65] |
+
+### North Carolina (NCA), base state 363
+
+| Region | Covers | Main city | Why | Evidence |
+| --- | --- | --- | --- | --- |
+| The Mountains | West of the Blue Ridge, the Qualla Boundary | Asheville (50,193) | Republican mountains, the Cherokee, Pelley's headquarters | [NCA][4][6][7][17][62] |
+| Charlotte and the Mill Crescent | Mecklenburg, Gaston, Cabarrus | Charlotte (82,675) | Duke Power, Cannon, the Loray strike | [NCA][4][23][31][33] |
+| Triad and Triangle | Forsyth, Guilford, Durham, Wake | Raleigh (37,379, capital); Winston-Salem (75,274) | Tobacco, furniture, Burlington Mills | [NCA][4][16][29][30][32] |
+| Coastal Plain | East of the fall line: Wilmington, Rocky Mount, Fayetteville and Fort Bragg | Wilmington | Tobacco farms, the Coast Line, the port | [NCA][28][34][37][47][61] |
+
+Splitting the Piedmont in two is **design**.
+
+### Kansas (KNS), base state 383
+
+| Region | Covers | Main city | Why | Evidence |
+| --- | --- | --- | --- | --- |
+| Kansas City, Kansas | Wyandotte, Johnson, Leavenworth, Atchison | Kansas City, Kansas (121,857) | The Kansas half of the split city, facing Missouri's | [KNS][12][15] |
+| Topeka and the East | Shawnee, Douglas, Riley (Fort Riley), Lyon, the south-east coalfield | Topeka (64,120, capital) | The capital, the Santa Fe shops, the Cavalry School | [KNS][11][16][30][39][41] |
+| Wichita and the Oil Country | Sedgwick, Butler, Reno, Sumner | Wichita (111,110) | The air capital and the Butler County oil | [KNS][14][33][34][35] |
+| Western Kansas | West of about Salina: the upper Arkansas valley, Hugoton | Dodge City **design** | The Dust Bowl and the Kansas bank of the Arkansas River | [KNS][20][24][31][32]; [CLR][69] |
+
+### Nebraska (NEB), base state 384
+
+| Region | Covers | Main city | Why | Evidence |
+| --- | --- | --- | --- | --- |
+| Omaha, Lincoln and the East | Douglas, Sarpy, Lancaster, Gage, Otoe, Richardson | Omaha (214,006); Lincoln (75,933, capital) | Packing, the Union Pacific, the Seventh Corps Area, the capital | [NEB][12][13][30][42][43][47][63] |
+| Platte and Republican Valleys | Central Nebraska and the Sandhills: Grand Island, Hastings, Kearney, North Platte | Grand Island (18,041) | The farm interior; the 1935 flood | [NEB][11][38][44][50] |
+| The Panhandle | Scotts Bluff, Morrill and west | Scottsbluff **(unverified)** | **Stake** of the North Platte: irrigation that depends on Wyoming | [NEB][21][24][26] |
+
+### Wyoming (WYO), base state 381
+
+| Region | Covers | Main city | Why | Evidence |
+| --- | --- | --- | --- | --- |
+| Cheyenne and Laramie | Laramie and Albany counties, Fort Warren | Cheyenne (17,361, capital) | The capital and the Union Pacific's eastern tier | [WYO][15][17][33][42] |
+| Casper and the North Platte | Natrona, Converse, Platte, Goshen, Carbon | Casper (16,619) | **Stake** of the North Platte; oil and the only iron | [WYO][16][37][38][40][54] |
+| Absaroka | Sheridan, Johnson, Campbell, the Big Horn Basin | Sheridan (8,538) | The 1935 Absaroka breakaway | [WYO][18][20][45] |
+| Rock Springs and the West | Sweetwater, Uinta, Lincoln, Teton, Fremont | Rock Springs (8,440) | The coal camps, the Mormon border belt **(unverified)**, Wind River | [WYO][19][39][47] |
+
+### Montana (MTA), base state 388
+
+| Region | Covers | Main city | Why | Evidence |
+| --- | --- | --- | --- | --- |
+| Butte and the Copper Country | Silver Bow, Deer Lodge, Lewis and Clark, Jefferson | Butte (39,532); Helena (capital) | The Company's mines and smelter | [MTA][7][11][36] |
+| The Timber West | Missoula, Ravalli, Flathead, Lincoln, Glacier | Missoula (14,657) | Fort Missoula, the Bonner mill | [MTA][10][32][33][50] |
+| Great Falls and the Hi-Line | Cascade, the Great Northern counties, Fort Peck | Great Falls (28,822) | The refinery and hydro; the north-eastern farm radicals | [MTA][8][20][21][22][30][38] |
+| Billings and the South-East | Yellowstone, Carbon, Stillwater, Custer, the Crow and Northern Cheyenne lands | Billings (16,386) | Coal and chromium; the counties Absaroka claims | [MTA][9][44][48][52] |
+
+### Arizona (ARZ), base state 377
+
+| Region | Covers | Main city | Why | Evidence |
+| --- | --- | --- | --- | --- |
+| Salt River Valley | Maricopa, Pinal | Phoenix (48,118, capital) | The Salt River Project and the cotton lands | [ARZ][9][41][44] |
+| Tucson and the Copper Border | Pima, Cochise, Santa Cruz, Gila, Greenlee | Tucson **(unverified size)** | The copper camps and the Mexican border | [ARZ][10][11][12][13][23][31][45] |
+| Colorado River | Mohave, Yuma, the Colorado River reservation | Yuma | **Stake** of Parker Dam; the Arizona abutment of Hoover Dam | [ARZ][26][29][37][43][49] |
+| Northern Plateau | Coconino, Yavapai, Navajo, Apache, the Arizona Strip | Flagstaff **design** | The plateau and reservations, Jerome copper; Utah's Deseret claim on the Strip | [ARZ][23][24][25][36][39]; [UTA] |
+
+### Not yet proposed
+
+North and South Dakota (12 provinces each) were not in this pass; their dossiers record east and west river
+divides and the Black Hills, and they come next. Vermont, Rhode Island, the Federal District and the overseas
+territories (Alaska, Hawaii, Guam, Samoa, Puerto Rico, the Canal Zone) stay as they are.
+
+## 6. Stakes for every territory dispute
+
+| Dispute | Grade | Stake region | Holder |
+| --- | --- | --- | --- |
+| The Red River | A | Red River Country (OKL) or Red River and the Plains (TEX), whichever the presser lacks | OKL / TEX |
+| Raton Pass | A | Raton and the North-East (NMX) or Southern Colorado (CLR) | NMX / CLR |
+| The Oyster Wars | A | Southern Maryland (MRY) or Northern Virginia and the Potomac Shore (VIR) | MRY / VIR |
+| The Twelve-Mile Circle | B | Wilmington and New Castle | DEL |
+| The Toledo Strip | B | Toledo (1089, unchanged) | OHI |
+| The Green Bay islands | B | The Upper Peninsula (1090, unchanged), or Green Bay and the Door | MCH / WSC |
+| The 35th parallel | B | Chattanooga and the Line | TEN |
+| West Virginia's debt and partition | B | The Eastern Panhandle | WVA |
+| The Savannah River | B | Savannah and the Coast (GRG) or Beaufort and the Lower Savannah (SCA) | GRG / SCA |
+| The Ohio River line | B | Western Kentucky or Southern Indiana and the Ohio Shore | KTY / IDN |
+| The split cities | B | Kansas City (1091, unchanged); Metro East (ILL) or St. Louis (MSO) | MSO / KNS / ILL |
+| The Republic's Borders | C | Little Texas, then Raton and the North-East | NMX |
+| Deseret's Old Lines | C | Eastern Nevada | NEV |
+| West Florida | C | West Florida | FLA |
+| The Lower Delaware | C | Wilmington and New Castle; South Jersey as a second step | DEL / NJE |
+| The Hudson Waterfront | C | The Hudson Waterfront | NJE |
+| The State of Lincoln | C | Lincoln (the Panhandle) | IDA |
+| The Share Our Wealth Sphere | C | River Counties | MSP |
+| The Missouri Bootheel | C | The Bootheel | MSO |
+| Clark County | C | Lower Columbia | WSH |
+
+Where a dispute runs both ways the stake is the region the side pressing it does not hold. `data/disputes.toml`'s
+`stake` would become a pair, one per party, for those.
+
+## 7. Open questions
+
+1. **Texas needs five regions.** Four puts Dallas and San Antonio together against a three-city rivalry the
+   dossier records [TEX][51]. Allow five for Texas, and perhaps California (to split the Eastern Border)?
+2. **Delaware carries two disputes in one region** (the Twelve-Mile Circle and the Lower Delaware), at 238,380
+   people [MRY][25]. Keep one region, or split it at the canal and accept a small rural south?
+3. **Stakes that run both ways** (Red River, Raton, Oyster Wars, Savannah, Ohio River, St. Louis): a pair of stakes
+   per dispute, or one fixed stake held by the side the dossier says has the grievance?
+4. **New disputes the regions make possible:** Absaroka (WYO and MTA), Jefferson (ORE and CAL), Sequoyah (OKL),
+   the Iron Range (MIN), Egypt (ILL) and New York City's free-city idea are in the dossiers and in
+   [dynamics.md](dynamics.md)'s "later" list of secession movements. Regions are their precondition; which come
+   with the map?
+5. **Thresholds counted in states** (section 4): raise them, or count nations?
+6. **Many splits are design.** New York's three upstate regions, Michigan beyond Detroit, the Piedmont in North
+   Carolina and South Carolina's four-way split go beyond what their dossiers record. Accept them as design, or
+   research the sections first?
+
+## 8. Next steps
+
+1. Review this note and settle section 7.
+2. Add a `regions` pass to the dossier checklist: county populations from the 1930 census for each region, and
+   each region's industry, with sources.
+3. Build the dispute stakes first (section 6), then the large states, one release, with an observer run after.
+4. North and South Dakota.
