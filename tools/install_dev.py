@@ -18,7 +18,8 @@ def main() -> None:
     descriptor = (MOD / "descriptor.mod").read_text(encoding="utf-8")
     target = user_dir() / "mod" / f"{settings['file_prefix']}_dev.mod"
     target.parent.mkdir(exist_ok=True)
-    target.write_text(descriptor + f'path="{MOD.as_posix()}"\n', encoding="utf-8")
+    # The launcher strips descriptor.mod's final newline, so add one before appending.
+    target.write_text(descriptor.rstrip("\n") + f'\npath="{MOD.as_posix()}"\n', encoding="utf-8")
     print(f"Wrote {target}")
 
 
