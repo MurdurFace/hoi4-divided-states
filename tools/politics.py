@@ -103,7 +103,9 @@ def build(c) -> None:
     ev = [f"add_namespace = {ns}\n"]
 
     # ------------------------------------------------------------ elections ----
-    # .1 general election, .2 primary. The winner is drawn in immediate and kept in a flag for the options.
+    # .1 general election, .2 primary. The winner is drawn first by hidden events .3 and .4 and kept in a flag for
+    # the options: the game picks an event's valid options before its immediate block runs, so drawing it there left
+    # no valid option (28 "No valid option for event" errors and no elections in the tenth observer run).
     def weights() -> str:
         parts = []
         for ideo in IDEOLOGIES:
@@ -129,10 +131,13 @@ def build(c) -> None:
         descs = "\n".join(f"\tdesc = {{ text = {ns}.{eid}.d_{i} trigger = {{ has_country_flag = {p}_won_{i} }} }}" for i in IDEOLOGIES)
         ev.append("\n".join(["country_event = {", f"\tid = {ns}.{eid}", f"\ttitle = {ns}.{eid}.t", descs,
                              "\tpicture = GFX_report_event_generic_rally", "\tis_triggered_only = yes",
-                             "\ttrigger = { has_elections = yes }",
-                             "\timmediate = {", "\t\thidden_effect = {",
-                             *[f"\t\t\tclr_country_flag = {p}_won_{i}" for i in IDEOLOGIES], weights(), "\t\t}", "\t}",
                              *opts, "}\n"]))
+        ev.append("\n".join(["country_event = {", f"\tid = {ns}.{eid + 2}", "\thidden = yes", "\tis_triggered_only = yes",
+                             "\ttrigger = { has_elections = yes }",
+                             "\timmediate = {",
+                             *[f"\t\tclr_country_flag = {p}_won_{i}" for i in IDEOLOGIES], weights(),
+                             f"\t\tcountry_event = {{ id = {ns}.{eid} }}", "\t}",
+                             "\toption = {", f"\t\tname = {ns}.{eid + 2}.a", "\t}", "}\n"]))
     loc += [f' {ns}.1.t: "Election Day in [ROOT.GetName]"',
             f' {ns}.1.d_democratic: "The polls have closed and the count is in: the voters have chosen one of the old parties to govern [ROOT.GetNameDef], under the constitution as it stands."',
             f' {ns}.1.d_neutrality: "The polls have closed and the count is in: the voters have turned to a strong governor who promises order, relief and an end to talk. The parties of the old Union have lost the statehouse."',
@@ -158,7 +163,7 @@ def build(c) -> None:
 
     startup = []
     for tag, dates in elections.items():
-        eid = 2 if tag in primaries else 1
+        eid = 4 if tag in primaries else 3
         sched = " ".join(f"country_event = {{ id = {ns}.{eid} days = {(day(d) - START).days} }}" for d in dates)
         startup.append(f"\t\t\tif = {{ limit = {{ country_exists = {tag} }} {tag} = {{ {sched} }} }}")
 
@@ -307,7 +312,7 @@ def build(c) -> None:
     text = "\n".join(ev)
     c.emit(f"events/{ns}.txt", text)
     c.check_script(text, "tools/politics.py events")
-    c.known_events.update(f"{ns}.{k}" for k in (1, 2, 11, 20))
+    c.known_events.update(f"{ns}.{k}" for k in (1, 2, 3, 4, 11, 20))
     c.emit(f"common/on_actions/{p}_politics.txt",
            "on_actions = {\n"
            "\ton_startup = {\n\t\teffect = {\n" + "\n".join(startup) + "\n\t\t}\n\t}\n"
