@@ -1,6 +1,6 @@
 # Dynamics: disputes, politics and agendas
 
-Status: **design draft for review (planned for 0.5 and 0.6).** Builds on [blocs.md](blocs.md),
+Status: **design draft, open questions decided (planned for 0.5 and 0.6).** Builds on [blocs.md](blocs.md),
 [movements.md](movements.md) and [FED.md](FED.md). Sources are the US dossiers, cited by tag as elsewhere
 ([OKL] is docs/research/us/OKL.md). Anything a dossier marks unverified is marked **(unverified)** here too, and
 anything a dossier offers only as a design proposal (its section 10) is labelled **design**. Check each item
@@ -58,8 +58,22 @@ line, a dam, a bridge, a Guard division. So disputes come in three kinds:
 | **Prize** | A dam, base, port, vault, shared division or depot inside some state | Whoever controls that game state holds it; a settlement can transfer units, buildings or a modifier instead |
 | **Water** | A river's flow | Monthly modifiers on both sides (farm output, power, stability) that a compact or a war changes |
 
-Which game state holds each prize, and whether a strip such as the Toledo Strip needs its own state, has to be
-checked against the map before scripting.
+**Territory disputes get their own game states where the provinces allow it** (decision 2). A war over the Toledo
+Strip should be a border war for the Toledo Strip, not for all of Ohio: small stakes make wars worth starting,
+can be won or lost in a season, and leave both nations alive. The split uses the same tool as the New England and
+Maryland splits (`data/splits.toml`): new states cut along existing provinces, with no map image editing. First
+candidates, to be checked province by province:
+
+| Area | Taken from | Disputed with | Basis |
+| --- | --- | --- | --- |
+| The Toledo area | Ohio (state 261, 25 provinces) | MCH | The Toledo Strip [MCH][OHI] |
+| The Idaho panhandle ("Lincoln") | Idaho (state 387, 13 provinces) | WSH, MTA | The Lincoln secession idea [IDA] |
+| The Upper Peninsula | Michigan (state 393, 28 provinces) | WSC | The Green Bay islands and the Superior idea [WSC][MCH] |
+| Kansas City, Missouri side | Missouri | KNS | The metro cut by the state line [KNS][MSO] |
+
+Where the land in question is smaller than a province (the Twelve-Mile Circle is a river line; the Red River
+bridges are crossings), the dispute is a prize instead. Which game state holds each prize has to be checked against
+the map before scripting.
 
 ### 3.2 Data
 
@@ -93,8 +107,10 @@ Each dispute shows in a "Disputes" decision category for both parties.
    Parker Dam. Both lose political power each month while it lasts, war support rises on both sides, and an event
    chain runs: back down, hold, or escalate.
 4. **War goal.** A party that escalates a standoff gets a war goal through a direct effect, which works between
-   democracies and below world-tension limits. Using it costs stability and, if the target recognises Washington,
-   Washington's legitimacy reacts (section 7).
+   democracies and below world-tension limits (decision 4). The war goal covers only the states at stake in that
+   dispute. Using it costs stability and, if the target recognises Washington, Washington's legitimacy reacts
+   (section 7). No standoff can escalate to a war goal before 1 July 1937, matching the standards' target that no
+   state is annexed before mid-1937, unless the other party has already escalated.
 
 Settlements close a dispute at any step before war:
 
@@ -249,9 +265,16 @@ fight (a short civil war with the base game's mechanics). Candidates with a basi
 
 ### 4.4 Starting governments
 
-I recommend no more non-democratic starts for now. The emergency-rule ladder lets the states with the strongest
-records (Georgia, Louisiana, Oklahoma, Indiana) move on their own in the first year or two. Indiana is the one
-case for a different start: martial law was still in force at Terre Haute on 1 January 1936, lifted a month later [IDN].
+No more non-democratic starts. Instead, **states with martial law in force on 1 January 1936 start on the first
+step of the emergency-rule ladder** (decision 3), so the first choice of the game is whether to climb or step down:
+
+- **Indiana** starts with martial law at Terre Haute in force [IDN]. In early February 1936, the month it was really
+  lifted, an event asks McNutt's government to lift it or keep it. Keeping it opens the dossier's path where McNutt
+  suspends the term limit and rules through the Legion and the Guard (**design**, [IDN]).
+- The check script lists any other state whose dossier records martial law in force at game start, so the rule
+  covers them too.
+
+Georgia, Louisiana and Oklahoma, with the strongest records, can climb the ladder in the first year.
 
 ## 5. Agendas
 
@@ -285,8 +308,18 @@ An agenda can change: a coup or emergency rule in a "join" state can make it "ex
   answers an event setting the terms; a settled dispute adds legitimacy. This gives states a concrete reason to
   recognise Washington, which the observer run showed they lacked.
 - **Wars between recognising states** cost Washington legitimacy unless it intervenes.
-- **A rival restorer.** Ohio's Columbus Restoration (**design**, [OHI]) is a second road back to the Union that
-  competes with Washington's (open question 1).
+- **A rival restorer: Columbus** (decision 1). Ohio's Columbus Restoration (**design**, [OHI]) becomes a
+  playable second road back to the Union, built in 0.6. Ohio claims to be the lawful successor to the Union's forms
+  and competes with Washington for the same recognitions: a state that recognises one cannot recognise the other.
+  - Ohio has its own restoration legitimacy, raised by its decisions and its recognitions, and convenes its own
+    compact around the Fifth Corps Area.
+  - Ohio can proclaim a restored Union under its own name, without the claim on every state of the old Union that
+    only Washington's proclamation carries.
+  - When either proclaims while the other still stands, the other gets a crisis: submit, merge (Washington as the
+    capital of an Ohio-led Union, or Ohio as the first state of Washington's), or refuse, which gives both war
+    goals on each other. A war between two Unions is the mod's largest possible conflict.
+  - Balance: Ohio is tier 1 and Washington tier 5, so Ohio's restoration starts slower (it needs more
+    recognitions) and every state that recognises Columbus first denies Washington.
 
 ## 8. Blocs that break
 
@@ -297,12 +330,12 @@ crisis inside most Southern and Plains blocs.
 
 ## 9. Build order and targets
 
-**0.5:** `data/disputes.toml` with the grade A and B disputes and the shared divisions; the escalation ladder and
-settlements; claims and war goals within the tier budget; AI strategy generated from disputes; elections on real
-dates; the emergency-rule ladder and coups.
+**0.5:** `data/disputes.toml` with the grade A and B disputes and the shared divisions; the map splits for
+territory disputes; the escalation ladder and settlements; claims and war goals within the tier budget; AI strategy
+generated from disputes; elections on real dates; the emergency-rule ladder (with Indiana's start) and coups.
 
-**0.6:** agendas and their shared-tree branches; bloc acceptance and fault lines; Washington's arbitration; grade C
-claims.
+**0.6:** agendas and their shared-tree branches; bloc acceptance and fault lines; Washington's arbitration; the
+Columbus Restoration; grade C claims.
 
 **Later:** secession movements inside states, which the dossiers already record: Jefferson [ORE][CAL], Absaroka
 [WYO][SDK][MTA], Lincoln [IDA], Superior [MCH], Franklin [TEN], Chicago and "Egypt" [ILL], Sequoyah [OKL] and New
@@ -315,14 +348,23 @@ York City [NYK].
 - At least a third of grade A and B disputes settled by compact or arbitration rather than war.
 - Washington reaches 40 in some runs and 80 in very few ([FED.md](FED.md)).
 
-## 10. Open questions
+## 10. Decisions
 
-1. **Ohio as a rival restorer.** Should Ohio's Columbus Restoration be playable in 0.6, or stay a flavour path?
-2. **Map splits for disputes.** Several disputed areas (the Toledo Strip, the Twelve-Mile Circle, the Idaho
-   panhandle) are not separate game states. Split them, or treat them as prizes?
-3. **Indiana's start.** Start Indiana under martial law (non-aligned), or let the ladder get it there?
-4. **War goals between democracies.** Granting war goals by direct effect bypasses the base game's tension rules.
-   Is that the right call, or should a standoff instead raise a "regional tension" value that unlocks normal
-   justification?
-5. **Expansions.** Several faction and justification features depend on paid expansions (the standards' open
-   question 3). The ladder should work with the base game alone.
+Each open question was settled in favour of the more dynamic option.
+
+1. **Ohio's Columbus Restoration is playable** (0.6), as a rival to Washington's restoration that competes for the
+   same recognitions and can end in merger or a war between two Unions (section 7). Two restorers turn
+   "restore the Union" from a slow solo project into a contest the other states choose sides in.
+2. **Territory disputes get their own map states** where the provinces allow it (section 3.1). Small,
+   self-contained stakes make limited border wars possible, where otherwise every war risks a whole nation.
+3. **Indiana starts on the emergency-rule ladder** with martial law in force, and decides in February 1936 whether
+   to lift it (section 4.4). The game opens with a real political choice, and the rule covers any state whose
+   dossier records martial law in force at game start.
+4. **War goals come by direct effect** from a standoff that escalates, bypassing world tension, but only for the
+   states at stake, at a cost, and not before 1 July 1937 unless the other party escalated first (section 3.3).
+   Waiting for world tension would leave the continent at peace until the European war.
+5. **Everything works with the base game alone; owned expansions add to it.** Disputes, the ladder, elections,
+   coups and restoration use only base-game effects (claims, war goals, civil wars, factions). Where an
+   expansion's feature does the job better, such as faction goals and upgrades or intelligence operations, the
+   script uses it behind an expansion check. Expansion checks must be tested in multiplayer, since the standards
+   forbid anything that can differ between machines.
