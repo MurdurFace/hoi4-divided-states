@@ -294,6 +294,16 @@ Fact-check pass.
 78. Wikipedia, "David M. Shoup", https://en.wikipedia.org/wiki/David_M._Shoup (read)
 79. Wikipedia, "Flossie Bailey", https://en.wikipedia.org/wiki/Flossie_Bailey, and African American Registry, https://aaregistry.org/story/flossie-bailey-activist-born (search summary)
 
+Regions pass.
+80. United States Census Bureau, Richard L. Forstall (ed.), "Indiana: Population of Counties by Decennial Census, 1900 to 1990" (1995), the 1930 column read for every county (archived copy, read directly): https://web.archive.org/web/2019/https://www.census.gov/population/cencounts/in190090.txt
+81. Wikipedia, "Calumet Region", https://en.wikipedia.org/wiki/Calumet_Region (read)
+82. Wikipedia, "Northwest Indiana", https://en.wikipedia.org/wiki/Northwest_Indiana (read)
+83. Wikipedia, "Southern Indiana", https://en.wikipedia.org/wiki/Southern_Indiana (read; county list)
+84. Wikipedia, "Geography of Indiana" (northern, central and southern Indiana), https://en.wikipedia.org/wiki/Geography_of_Indiana (read)
+85. Wikipedia, "Wabash Valley", https://en.wikipedia.org/wiki/Wabash_Valley (read)
+86. Wikipedia, "Michiana", https://en.wikipedia.org/wiki/Michiana (read; the 1934 naming contest)
+87. Wikipedia city articles, historical population tables, for the 1930 figures of Gary, Hammond, East Chicago, Michigan City, Elkhart, Anderson, Muncie, Kokomo, Richmond, Lafayette, New Albany, Jeffersonville, Bloomington, Bedford and Vincennes (read), for example https://en.wikipedia.org/wiki/Hammond,_Indiana
+
 ### Gaps
 - Guard strength in 1936 (the National Guard Bureau annual reports at nationalguard.mil have state tables and were not opened); brigade, regimental and squadron commanders; the Guard commander at Terre Haute; the regular garrison commander at Fort Benjamin Harrison (the Army Register or Bower's history of the fort would give it); Straub's birth and death dates.
 - Terre Haute: the exact day martial law was lifted, the number of strikers, tear gas, and whether Hapgood was arrested there. All should be in Bailey's article [60].
@@ -329,3 +339,40 @@ Independent fact-check, December 2026. Each claim was checked against the source
 
 Design section against docs/lore.md: no New Deal agency or law is used (the federal labour board and federal relief appear only as things absent in the lore); McNutt is the governor really in office in January 1936; the entrenchment path carries lasting costs and is written critically, and no mechanic turns violence into a reward. Judgement calls left for the lead: bringing home federal officers such as Spruance (born in Maryland, raised in Indiana) under the "home state" rule; whether Willkie should appear at all given his fame came from fighting a New Deal agency.
 All 11 template sections are present.
+
+## 12. Regions
+Regions pass for docs/design/regions.md, December 2026. County figures are the 1930 census column of the Census Bureau's county tables [80]; all 92 counties of 1930 are assigned once and the regions sum to the state total of 3,238,503 [2][80]. The WPA's *Indiana: A Guide to the Hoosier State* (1941) was access-restricted and could not be read.
+
+**Recognised sections.**
+- *Northern, central and southern Indiana*, the state's three customary divisions, each about a third: northern Indiana 26 counties, central Indiana 33, southern Indiana the rest [84]. Southern Indiana is the Upland South side of the state, settled first, with the Ohio as its southern border; its Wikipedia article lists 34 counties though its text says 33 [83].
+- *The Calumet Region*, or simply "the Region": the industrial lakeshore of northern Lake and Porter counties and western La Porte, named for the Grand and Little Calumet rivers, physically part of greater Chicago and the last part of Indiana to be settled [81][82]. The Kankakee Marsh cut it off from the rest of the state [81][84].
+- *Michiana*, South Bend and its hinterland on both sides of the Michigan line, a name chosen in a South Bend merchants' contest in 1934 [86], so it was new but current in 1936; and the *Maumee Valley* round Fort Wayne in the north-east [84].
+- *The Wabash Valley*, centred on Terre Haute, and the south-western coalfield (Sullivan, Vigo, Vermillion and neighbouring counties), where McNutt declared martial law in eleven counties [85][4][5].
+- *The Ohio River towns*: Evansville, New Albany and Jeffersonville [44][43].
+
+| Region | Counties | 1930 population | Share of state | Main city (1930) | Industry and resources | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| The Calumet | Lake, Porter (2) | 284,131 | 8.8% | Gary (100,426 [3]; 100,666 [87]) | Gary Works, Inland Steel's Indiana Harbor Works, the Whiting refinery [38][39][40]; Hammond (65,559), East Chicago (54,784) [87] | **Confirmed** |
+| Northern Indiana | La Porte, St. Joseph, Elkhart, Lagrange, Steuben, Starke, Marshall, Kosciusko, Noble, De Kalb, Jasper, Newton, Pulaski, Fulton, Whitley, Allen, White, Cass, Miami, Wabash, Huntington, Wells, Adams (23) | 811,192 | 25.0% | South Bend (104,193); largest Fort Wayne (114,946) [2] | Studebaker at South Bend, Auburn-Cord [35][41]; Fort Wayne's plants **(unverified)**; Elkhart (32,949), Michigan City (26,735) [87]; Amish and Mennonite north **(unverified)** | **Confirmed**; the split from the Calumet is now sourced |
+| Central Indiana | Marion, Hamilton, Boone, Hendricks, Morgan, Johnson, Shelby, Hancock, Madison, Delaware, Grant, Howard, Tipton, Clinton, Carroll, Tippecanoe, Benton, Warren, Fountain, Montgomery, Parke, Vermillion, Vigo, Clay, Putnam, Owen, Sullivan, Greene, Randolph, Jay, Blackford, Henry, Wayne, Rush, Fayette, Union (36) | 1,441,913 | 44.5% | Indianapolis (364,161, capital) [2] | The capital, Allison, Marmon-Herrington, Fort Benjamin Harrison [36][37][18]; General Motors at Anderson (39,804) [10][87]; Muncie (46,548), Kokomo (32,843), Richmond (32,493), Lafayette (26,240) [87]; Terre Haute (62,810) and the martial-law coal counties [27][4] | **Confirmed** |
+| Southern Indiana and the Ohio Shore | Vanderburgh, Posey, Gibson, Warrick, Spencer, Perry, Pike, Dubois, Knox, Daviess, Martin, Crawford, Harrison, Floyd, Clark, Scott, Washington, Orange, Lawrence, Monroe, Brown, Jackson, Bartholomew, Jennings, Jefferson, Switzerland, Ohio, Dearborn, Ripley, Decatur, Franklin (31) | 701,267 | 21.7% | Evansville (102,249) [2] | Evansville and the river towns, New Albany (25,819), Jeffersonville (11,946) [43][87]; limestone at Bloomington (18,227) and Bedford (13,208) [49][87]; the southern end of the coalfield; Vincennes (17,564) [87] | **Confirmed**, the Ohio line stake intact |
+
+Sum of the four: 3,238,503, matching the state total [80].
+
+**County figures, 1930** [80]. The Calumet: Lake 261,310; Porter 22,821. Northern Indiana: St. Joseph 160,033; Allen 146,743; Elkhart 68,875; La Porte 60,490; Cass 34,518; Huntington 29,073; Miami 29,032; Kosciusko 27,488; Wabash 25,170; Marshall 25,077; De Kalb 24,911; Noble 22,404; Adams 19,957; Wells 18,411; Whitley 15,931; White 15,831; Fulton 15,038; Lagrange 13,780; Jasper 13,388; Steuben 13,386; Pulaski 11,195; Starke 10,620; Newton 9,841. Central Indiana: Marion 422,666; Vigo 98,861; Madison 82,888; Delaware 67,270; Wayne 54,809; Grant 51,066; Tippecanoe 47,535; Howard 46,696; Henry 35,238; Greene 31,481; Sullivan 28,133; Clinton 27,329; Montgomery 26,980; Shelby 26,552; Clay 26,479; Randolph 24,859; Hamilton 23,444; Vermillion 23,238; Boone 22,290; Johnson 21,706; Jay 20,846; Putnam 20,448; Hendricks 19,725; Morgan 19,424; Rush 19,412; Fayette 19,243; Fountain 17,971; Hancock 16,605; Parke 16,561; Tipton 15,208; Carroll 15,049; Blackford 13,617; Benton 11,886; Owen 11,351; Warren 9,167; Union 5,880. Southern Indiana and the Ohio Shore: Vanderburgh 113,320; Knox 43,813; Monroe 35,974; Lawrence 35,583; Floyd 34,655; Clark 30,764; Gibson 29,202; Daviess 25,832; Bartholomew 24,864; Jackson 23,731; Dearborn 21,056; Dubois 20,553; Jefferson 19,182; Warrick 18,230; Ripley 18,078; Posey 17,853; Orange 17,459; Decatur 17,308; Harrison 17,254; Spencer 16,713; Perry 16,625; Pike 16,361; Washington 16,285; Franklin 14,498; Jennings 11,800; Crawford 10,160; Switzerland 8,432; Scott 6,664; Brown 5,168; Ohio 3,747.
+
+**Verdicts.**
+- *The Calumet*: Lake and Porter, as proposed, are the counties sources call the Calumet Region [81][84]. Western La Porte (Michigan City) is also Calumet [81]; the county goes north because its centre and east look to South Bend (it is in Michiana [86]).
+- *Northern Indiana*: the proposal marked its split from the Calumet as design. The sources support it: the Calumet is a distinct, separately named section cut off by the Kankakee Marsh [81][84], while the rest of the northern third is Michiana and the Maumee Valley [84][86]. Fort Wayne, not South Bend, is the largest city; either can be the region's main victory point.
+- *Central Indiana*: Indianapolis with its ring, the east-central factory towns (Anderson, Muncie, Kokomo, Richmond) and the Wabash Valley round Terre Haute [84][85], as proposed. The coalfield under martial law crosses the line into the south (Knox, Pike, Gibson, Warrick, Daviess); which eleven counties were under martial law was not found **(unverified)**, so the "martial-law coalfield" spans two regions.
+- *Southern Indiana and the Ohio Shore*: the southern third [83] less Greene, Sullivan and Owen, which go to Central with the Terre Haute coal counties. It holds every Indiana county on the Ohio from Posey to Dearborn (13 counties), so the Ohio line stake against Western Kentucky is whole.
+
+**Border counties.**
+- *La Porte*: Calumet in the west, Michiana in the east [81][86]; placed north.
+- *Jasper and Newton*: Kankakee and prairie counties in today's Chicago region [82]; placed north rather than in the Calumet, keeping the Calumet to the steel counties.
+- *Grant, Cass, Miami and Carroll*: on the northern-central line. The geography article counts Marion (Grant) with Fort Wayne's north-east [84]; it is placed central with the gas-belt towns. Cass and Miami go north, Carroll central with Lafayette.
+- *Benton and Warren*: west-central prairie, placed central with Lafayette.
+- *Greene, Sullivan and Owen*: listed as southern Indiana [83] but part of the Terre Haute coal and Wabash Valley country [85][4]; placed central.
+- *Knox*: Vincennes, in the Wabash Valley [85] and the southern list [83]; placed south.
+- *Bartholomew, Decatur and Franklin*: southern by the list [83] but on the edge of the Indianapolis orbit; placed south.
+- *Wayne, Fayette and Union*: east-central (Richmond); placed central.

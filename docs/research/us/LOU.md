@@ -363,6 +363,13 @@ All fetched and read in this session unless noted. Several are Wikipedia article
 71. History of the Louisiana State Police (Louisiana State Police): https://lsp.org/about/history/
 72. 3rd Operations Group (Wikipedia; 3rd Attack Group stations, squadrons, aircraft): https://en.wikipedia.org/wiki/3rd_Operations_Group
 65. Base game state file, Hearts of Iron IV: history/states/371-Louisiana.txt (manpower 2,101,592; oil 29; infrastructure 3; 2 civilian factories; air base 5; naval base 5 and 10 victory points at province 7552).
+73. US Census Bureau, "Louisiana: Population of Counties by Decennial Census, 1900 to 1990", compiled by Richard L. Forstall (1995), 1930 column; archived copy: https://web.archive.org/web/2010/http://www.census.gov/population/cencounts/la190090.txt
+74. Florida Parishes (Wikipedia): https://en.wikipedia.org/wiki/Florida_Parishes
+75. Acadiana (Wikipedia; origin of the name in 1946 and 1963, the 22 parishes of the 1971 resolution): https://en.wikipedia.org/wiki/Acadiana
+76. Southwest Louisiana (Wikipedia; the five parishes) and Calcasieu Parish (Wikipedia; "Imperial Calcasieu"): https://en.wikipedia.org/wiki/Southwest_Louisiana ; https://en.wikipedia.org/wiki/Calcasieu_Parish,_Louisiana
+77. Central Louisiana (Wikipedia): https://en.wikipedia.org/wiki/Central_Louisiana
+78. North Louisiana (Wikipedia; the north-central hill country): https://en.wikipedia.org/wiki/North_Louisiana
+79. City articles, historical population tables (Wikipedia; 1930 figures): https://en.wikipedia.org/wiki/Monroe,_Louisiana ; https://en.wikipedia.org/wiki/Alexandria,_Louisiana ; https://en.wikipedia.org/wiki/Lake_Charles,_Louisiana ; https://en.wikipedia.org/wiki/Lafayette,_Louisiana ; https://en.wikipedia.org/wiki/New_Iberia,_Louisiana ; https://en.wikipedia.org/wiki/Houma,_Louisiana ; https://en.wikipedia.org/wiki/Hammond,_Louisiana
 
 ## Verification
 Independent fact-check pass, 20 December 2026. Pages were opened directly; two web searches ran before the shared search allowance ran out, so a few items stayed open. Sources 66 to 72 were added in this pass (they sit out of numerical order above source 65).
@@ -399,3 +406,35 @@ Lore and template check:
 - Portrayal rules: the Closed Ballot spirit and the entrenchment branch are written as costs only, and no mechanic rewards violence. No change needed.
 - Judgement calls for the project owner: (a) Long alive at start departs from real history and the lore gives no reason for it; (b) a scripted shooting event naming Carl Weiss, whose guilt is disputed; (c) the Senate nomination, Rose Long's Senate seat and Overton and Ellender as US senators assume a federal Congress that the lore has dissolved by 1 January 1936, so these roles need rewording as state offices or dropping; (d) the January primary on 21 January 1936 was scheduled under the old order and the lore does not say whether it still happens; (e) inheriting both Barksdale groups for a tier 3 nation is a balance choice; (f) Gerald L. K. Smith as fascist leader rests on his later career rather than his January 1936 position.
 
+
+## 12. Regions
+Regions pass, 21 December 2026, for the regional map in docs/design/regions.md. Parish populations are the 1930
+census figures as compiled by the Census Bureau [73]; city figures are from each city's historical population table [24][25][26][79].
+
+### Recognised sections in the 1930s
+- **New Orleans and the downriver parishes**: the city, Jefferson across the river and Perez's St. Bernard and Plaquemines [24][28].
+- **The Florida Parishes**: the eight parishes east of the Mississippi and north of the lakes (East Baton Rouge, East Feliciana, West Feliciana, St. Helena, Livingston, Tangipahoa, St. Tammany, Washington), named for their history as part of West Florida and the Republic of 1810, and outside the Louisiana Purchase [74][57]. The name is old and well attested, so the **(unverified)** mark on it in regions.md can go.
+- **French Louisiana, the Acadian parishes**: the French-speaking south and south-west (section 1) [61]. The name **Acadiana is anachronistic for 1936**: it first appears in a Crowley newspaper in 1946, was popularised by a Lafayette television station from 1963, and was fixed at 22 parishes by a legislative resolution in 1971 [75]. A period name such as "the Acadian parishes" or "French Louisiana" would suit the game better; I found no source for which of them people used in the 1930s **(unverified)**.
+- **Imperial Calcasieu**: the old Calcasieu Parish of the south-west, later divided into five parishes (Calcasieu, Cameron, Beauregard, Allen, Jefferson Davis) [76].
+- **North Louisiana**, with **Central Louisiana** around Alexandria as a section of its own in modern usage [77][78]; the north-central hill country of Winn, Lincoln, Jackson and their neighbours [78] was Long's home ground (Winn Parish) [3]. The Catholic south against Protestant north divide remains **(unverified)** as stated in section 1.
+
+### Regions
+| Region | Parishes | 1930 population | Share of state | Main city (1930) | Industry and resources | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| New Orleans and the River Mouth | Jefferson, Orleans, Plaquemines, St. Bernard, St. Charles, St. John the Baptist (6) | 541,103 | 25.7% | New Orleans (458,762) | The port and the fruit fleets [46][59]; Higgins [14]; Freeport sulphur at Port Sulphur [50]; the Bonnet Carré Spillway in St. Charles [60] | **Confirmed**, extended upriver by St. Charles and St. John the Baptist |
+| Baton Rouge and the Florida Parishes | Ascension, East Baton Rouge, East Feliciana, Iberville, Livingston, Pointe Coupee, St. Helena, St. James, St. Tammany, Tangipahoa, Washington, West Baton Rouge, West Feliciana (13) | 309,476 | 14.7% | Baton Rouge (30,729); Hammond 6,072 | The capital; the Standard Oil refinery [33]; the 1935 Square Deal rising [42] | **Redrawn**: the eight Florida Parishes [74] plus five river parishes (Ascension, Iberville, Pointe Coupee, St. James, West Baton Rouge) |
+| Acadiana and the South-West | Acadia, Allen, Assumption, Avoyelles, Beauregard, Calcasieu, Cameron, Evangeline, Iberia, Jefferson Davis, Lafayette, Lafourche, St. Landry, St. Martin, St. Mary, Terrebonne, Vermilion (17) | 487,513 | 23.2% | Lafayette (14,635); Lake Charles 15,791, New Iberia 8,003, Houma 6,531 | Rice, sugar cane, the Jennings and Cameron oil [33]; Wedell-Williams at Patterson [51] | **Confirmed**, with the name caveat above |
+| North Louisiana | Bienville, Bossier, Caddo, Caldwell, Catahoula, Claiborne, Concordia, De Soto, East Carroll, Franklin, Grant, Jackson, La Salle, Lincoln, Madison, Morehouse, Natchitoches, Ouachita, Rapides, Red River, Richland, Sabine, Tensas, Union, Vernon, Webster, West Carroll, Winn (28) | 763,501 | 36.3% | Shreveport (76,655); Monroe 26,028, Alexandria 23,025 | Gas and United Gas [25]; Caddo Lake oil [33]; Barksdale [15]; Delta Air at Monroe [52]; Camp Beauregard [48]; Red River and Ouachita cotton | **Confirmed**; it absorbs Central Louisiana, which modern sources treat as a fifth section [77] |
+
+The four regions sum to 2,101,593, the state's 1930 total [11][73]. The parish figures agree with that total exactly.
+
+Lake Charles was larger than Lafayette in 1930 (15,791 against 14,635) [79]; Lafayette stays the main city of its region only as the centre of French Louisiana. These figures also settle the gap in section 1: Monroe 26,028, Alexandria 23,025 and Lake Charles 15,791 [79].
+
+### Border parishes
+- **Ascension, Iberville, Pointe Coupee, St. James, West Baton Rouge**: French and sugar parishes, all in the 1971 Acadiana list [75], none of them Florida Parishes [74]. Placed with Baton Rouge so that the capital region holds both banks of the river at the capital and the river corridor up from New Orleans. If the region should be the Florida Parishes alone, they go to Acadiana, which would then hold about 577,000 people and Baton Rouge about 220,000 [73].
+- **St. Charles, St. John the Baptist**: also in the 1971 Acadiana list [75], but they are the river parishes next to Jefferson. Placed with New Orleans.
+- **Lafourche, Terrebonne, Assumption**: the bayou parishes south-west of New Orleans; French-speaking [61], so they follow the proposal into Acadiana.
+- **Avoyelles**: French-speaking and in the Acadiana list [61][75], but counted in Central Louisiana by modern planning bodies [77]. Placed in Acadiana.
+- **Allen, Beauregard**: Imperial Calcasieu [76] but pine country; Allen had French speakers [61], Beauregard is more like the west-central hills. Both kept with Calcasieu here; Beauregard could go north with Vernon and Sabine.
+- **Rapides, Grant, Vernon**: Central Louisiana [77]. Kept in North Louisiana because the cap is four regions; they are the first to move if the north is too large on the map.
+- **Concordia**: faces Natchez across the river [77]; it matters to Mississippi's River Counties stake and the Share Our Wealth claim.

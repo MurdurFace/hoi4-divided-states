@@ -246,6 +246,14 @@ Everything in this section is invented for the mod and follows docs/lore.md [48]
 53. Lucian Truscott, biography by Jim Sudmeier (single secondary source for the 1934 to 1936 student years): https://jimsudmeier.com/lucian-truscott/
 54. Clarence R. Huebner, Wikipedia: https://en.wikipedia.org/wiki/Clarence_R._Huebner
 55. Walter Beech, Wikipedia: https://en.wikipedia.org/wiki/Walter_Beech and Kansapedia: https://www.kansashistory.gov/kansapedia/walter-h-beech/11977
+56. US Bureau of the Census, Population Division, "Kansas: Population of Counties by Decennial Census, 1900 to 1990", compiled by Richard L. Forstall, 1995 (1930 column; archived copy): https://web.archive.org/web/2010/http://www.census.gov/population/cencounts/ks190090.txt
+57. Kansas Geological Survey, GeoKansas, "Physiographic Regions" (the western third of the state is High Plains): https://geokansas.ku.edu/physiographic-regions (read as a search summary)
+58. Kansas Historical Society, Kansapedia, "Coal Mining in Southeast Kansas" (the "Little Balkans"): https://www.kansashistory.gov/kansapedia/coal-mining-in-southeast-kansas/19849
+59. Kansas Historical Society, "Former Mining Communities of the Cherokee-Crawford Coal Field" (title only, seen in search results): https://www.kansashistory.gov/p/former-mining-communities-of-the-cherokee-crawford-coal-field/13222
+60. Wikipedia, "Dodge City, Kansas" (1930 census, 10,059): https://en.wikipedia.org/wiki/Dodge_City,_Kansas
+61. Wikipedia, "Salina, Kansas" (1930 census, 20,155): https://en.wikipedia.org/wiki/Salina,_Kansas
+62. Wikipedia, "Hutchinson, Kansas" (1930 census, 27,085): https://en.wikipedia.org/wiki/Hutchinson,_Kansas
+63. Wikipedia, "Pittsburg, Kansas" (1930 census, 18,145): https://en.wikipedia.org/wiki/Pittsburg,_Kansas
 
 ## Verification
 Independent pass, 20 December 2026. Pages were opened directly; the shared search budget ran out after two searches, so a few items rest on one source.
@@ -275,3 +283,44 @@ Independent pass, 20 December 2026. Pages were opened directly; the shared searc
 23. Leavenworth and Cavalry School commandants in January 1936: could not confirm. Brees added for Leavenworth with an unverified start date [51]; Guy V. Henry Jr. added for Riley as unverified.
 24. Template: all 11 sections present. Photo availability is still covered only by a blanket note in section 2, not per person.
 25. Lore check of section 10: no New Deal agencies or laws are used; the governor is the one really in office; the Winrod and segregation paths carry costs and no rewards. Judgement calls: (a) Browder as communist leader although not resident; (b) Capper and Woodring have lost their federal roles (Senate, War Department) and are used on their state standing only; (c) Eisenhower's 1935 Philippines posting is assumed to survive the divergence; (d) Truscott is claimed by presence at Leavenworth although Oklahoma is his home state; (e) Landon winning in November 1932, after the July 1932 divergence, is kept under the governors rule.
+
+## 12. Regions
+
+Regions pass, 21 December 2026, for the regional map in docs/design/regions.md. County figures are the 1930 column of
+the Census Bureau's county table [56].
+
+**Recognised sections in the 1930s.** Kansans named their state by its landscapes and its corners. **Western
+Kansas** is the High Plains, the western third of the state [57], wheat country that was inside the Dust Bowl and
+set itself against Topeka and the eastern cities (section 5) [20][24]. Its south-west holds the Hugoton gas field
+[32] and the Kansas bank of the Arkansas River, long quarrelled over with Colorado **(unverified)** (section 8). The **Flint Hills** and **Smoky
+Hills** are the ranching and wheat uplands of the centre [57]. South-central Kansas around Wichita is the oil and
+aircraft country [14][33]. The **Little Balkans** is the south-east coalfield of Crawford and Cherokee counties
+around Pittsburg, named for its immigrant miners [58][59][30], with the Tri-State lead and zinc district in the
+same corner. **Kansas City, Kansas** and its neighbours are the Kansas half of the split metropolis [15].
+
+| Region | Counties | 1930 population | Share of state | Main city (1930) | Industry and resources | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| Kansas City, Kansas | Wyandotte, Johnson, Leavenworth, Atchison | 235,008 | 12.5% | Kansas City, Kansas (121,857) | Packing **(unverified)**, the rail terminals, Fort Leavenworth and the Command and General Staff School [12][15][47] | **Confirmed** |
+| Topeka and the East | Shawnee, Douglas, Jefferson, Jackson, Brown, Doniphan, Nemaha, Marshall, Pottawatomie, Wabaunsee, Riley, Geary, Clay, Washington, Republic, Cloud, Ottawa, Saline, Dickinson, Morris, Chase, Lyon, Osage, Franklin, Miami, Linn, Anderson, Coffey, Allen, Bourbon, Woodson, Wilson, Neosho, Crawford, Cherokee, Labette, Montgomery, Chautauqua, Elk, Greenwood | 850,999 | 45.2% | Topeka (64,120, capital) | The capital and the Santa Fe shops, Fort Riley and the Cavalry School, Lawrence and Haskell, the Flint Hills, the Pittsburg coalfield (Pittsburg 18,145) and the Tri-State lead and zinc corner [11][16][30][39][44][63] | **Confirmed**, but see the note on the south-east below |
+| Wichita and the Oil Country | Sedgwick, Butler, Reno, Sumner, Harvey, Kingman, Harper, Cowley, McPherson, Marion | 380,826 | 20.2% | Wichita (111,110) | Stearman, Beech, Cessna and Coleman at Wichita, the Butler County oil, Hutchinson (27,085) [14][33][34][35][62] | **Confirmed**, with Harvey, Kingman, Harper, Cowley, McPherson and Marion added |
+| Western Kansas | Barber, Barton, Cheyenne, Clark, Comanche, Decatur, Edwards, Ellis, Ellsworth, Finney, Ford, Gove, Graham, Grant, Gray, Greeley, Hamilton, Haskell, Hodgeman, Jewell, Kearny, Kiowa, Lane, Lincoln, Logan, Meade, Mitchell, Morton, Ness, Norton, Osborne, Pawnee, Phillips, Pratt, Rawlins, Rice, Rooks, Rush, Russell, Scott, Seward, Sheridan, Sherman, Smith, Stafford, Stanton, Stevens, Thomas, Trego, Wallace, Wichita | 414,166 | 22.0% | Dodge City (10,059) | Wheat, the Dust Bowl, the Hugoton gas and helium field, the upper Arkansas valley [20][32][40] | **Confirmed.** The proposal marked it **design**; the High Plains and the Dust Bowl make it a real section [57][20]. Dodge City is the largest town in it [60], so its **design** mark can go |
+
+Total 1,880,999, which matches the state's 1930 census total [56]. The line between Western Kansas and the two
+eastern regions runs west of Salina, Hutchinson and Wichita's outer counties: Jewell, Mitchell, Lincoln, Ellsworth,
+Rice, Stafford, Pratt and Barber are the easternmost western counties.
+
+**The south-east.** The eleven south-eastern counties (Crawford, Cherokee, Labette, Montgomery, Neosho, Bourbon,
+Allen, Wilson, Chautauqua, Elk, Woodson) held 276,719 people, a third of the Topeka region. The Little Balkans
+[58] is as well attested a section as any in the state, with its own history of strikes and Guard deployments
+(section 5) [30][41]. The four-region cap and the Kansas City stake leave no room for it, so it stays inside Topeka
+and the East; if Kansas ever gets a fifth region, this is the one the sources support.
+
+**Border counties:**
+- **Saline (Salina, 20,155) [61]:** the hinge of north-central Kansas. Read literally, "west of about Salina" leaves Salina itself in the east, so Saline, Ottawa, Cloud and Republic went with Topeka. Moving them to the west would make Salina the western region's main city and bring the region to about 486,000.
+- **Rice and Barton:** Lyons and Great Bend sit on the Arkansas between Hutchinson and Dodge City; placed in the west with the wheat counties rather than with Wichita.
+- **McPherson, Harvey and Marion:** the Mennonite and wheat counties north of Wichita; placed with Wichita as its hinterland. Marion could go with the Flint Hills and Topeka.
+- **Cowley:** Winfield and Arkansas City, with oil; placed with Wichita, though it borders Chautauqua's south-eastern hill country.
+- **Greenwood and Chase:** Flint Hills ranch counties with oil in Greenwood; placed with Topeka and the East.
+- **Johnson:** a farm county in 1930 (27,179) but on Kansas City's edge; kept in the Kansas City region as proposed.
+
+Province counts per region were not checked against the 15 provinces of state 383.

@@ -331,6 +331,9 @@ Everything in this section is invented for the mod and follows docs/lore.md. Eac
 49. Vincent Saint John: https://en.wikipedia.org/wiki/Vincent_Saint_John
 50. Frank Crowe: https://en.wikipedia.org/wiki/Frank_Crowe
 51. Baby Face Nelson (Reno, Graham and McKay, the Frisch abduction): https://en.wikipedia.org/wiki/Baby_Face_Nelson
+52. US Census Bureau, "Nevada: Population of Counties by Decennial Census, 1900 to 1990", compiled by Richard L. Forstall (1995), 1930 column (archived copy): https://web.archive.org/web/2019/https://www.census.gov/population/cencounts/nv190090.txt
+53. Panaca, Nevada, Wikipedia (Mormon colony of 1864, in Washington County, Utah, until the 1866 boundary change): https://en.wikipedia.org/wiki/Panaca,_Nevada
+54. Wikipedia census tables, 1930 figures: https://en.wikipedia.org/wiki/Sparks,_Nevada ; https://en.wikipedia.org/wiki/Elko,_Nevada ; https://en.wikipedia.org/wiki/Ely,_Nevada ; https://en.wikipedia.org/wiki/Carson_City,_Nevada ; https://en.wikipedia.org/wiki/Fallon,_Nevada ; https://en.wikipedia.org/wiki/Winnemucca,_Nevada ; https://en.wikipedia.org/wiki/Lovelock,_Nevada
 
 Pages tried without success (errors): Online Nevada Encyclopedia entry on George Wingfield; National Governors Association entry on Kirman; Wikipedia entries guessed for the Reno National Bank, the Bank Club, Bill Graham, Norman Biltz and Tungsten, Nevada. Primary and state sources still wanted: Nevada State Library and Archives, the Nevada Historical Society Quarterly, the 1930 census volume for Nevada, and the Nevada National Guard's own history office.
 
@@ -375,3 +378,29 @@ Lore check (section 10):
 - Judgement calls left for the designers: (a) McCarran and Scrugham both won office on 8 November 1932, after the point of divergence, and McCarran by only 1,692 votes; the lore's split Democratic vote could plausibly have re-elected Oddie. (b) Kirman's own 1934 election is post-divergence but is covered by the lore's governors rule. (c) Whether the dam would really be finished on schedule when the Treasury cannot pay the Army in 1935. (d) Pittman as President pro tempore depends on a Democratic Senate after 1932, which the lore does not settle; the dossier already treats him only as senior senator. (e) The real Parker Dam stand-off ended through the Roosevelt-era Interior Department; the event "Arizona Mobilises on the River" should not refer to that settlement. (f) Thomas W. Miller in the fascist-candidate list is a convicted fraudster and Legion founder with no fascist record; using him there is a characterisation of a real person that the dossier itself calls a stretch.
 
 Template check: all 11 sections present.
+
+## 12. Regions
+
+Regions pass for docs/design/regions.md. County populations are the 1930 census figures as compiled by the Census Bureau [52]; the 17 counties (Ormsby County, now Carson City, included) sum to 91,058, the state total [2][52]. Each county is counted whole in one region.
+
+**Recognised sections in the 1930s.** No period guide to the state's sections could be read in this pass (the 1940 Federal Writers' Project guide is held only as a restricted loan copy online). The divisions below rest on the dossier's own sources: *western Nevada*, Reno and the Truckee Meadows with Carson City and the Comstock, which faced San Francisco and Sacramento [3][32]; the *northern* railway and ranch belt along the Southern Pacific and Western Pacific through Winnemucca and Elko [3][32]; the *central* mining camps of Tonopah and Goldfield, long past their peak [5]; *eastern Nevada*, the White Pine copper district at Ely, Ruth and McGill [30] and the Mormon towns of Lincoln County, of which Panaca was settled from Utah in 1864 and counted as part of Washington County, Utah, until the 1866 boundary change [53]; and *southern Nevada*, Las Vegas and the dam, with no railway north inside the state [4][24][32]. The names "northern", "central", "eastern" and "southern Nevada" as 1930s usage are **(unverified)** beyond these descriptions.
+
+| Region | Counties | 1930 population | Share of state | Main city (1930) | Industry and resources | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| Reno and the Truckee | Churchill, Douglas, Lyon, Ormsby (Carson City), Storey, Washoe | 40,771 | 44.8% | Reno (18,529) [3]; Sparks 4,508, Fallon 1,911, Carson City 1,596 [54] | Gambling, divorce and banking, the Southern Pacific shops at Sparks, the Truckee and Tahoe water, the Pyramid Lake reservation, Fallon's irrigated farms [3][13][40] | **confirmed** |
+| Humboldt and the Mining Centre | Elko, Esmeralda, Eureka, Humboldt, Lander, Mineral, Nye, Pershing | 26,383 | 29.0% | Elko (3,217) [54]; Winnemucca 1,989, Lovelock 1,294 [54] | Cattle and sheep, the two northern main lines, Tonopah and Goldfield, the Getchell gold claims, the Hawthorne naval depot, the Pershing County tungsten **(unverified)** [5][23][31][32] | **confirmed**, with all of Elko County counted here (see below) |
+| Eastern Nevada (**Stake**) | Lincoln, White Pine | 15,372 | 16.9% | Ely (3,045) [54] | Kennecott copper at Ruth and McGill, the Nevada Northern railway, the Mormon farm towns of Panaca and Alamo country [30][32][53] | **confirmed** |
+| Clark County | Clark | 8,532 | 9.4% | Las Vegas (5,165) [4] | Boulder Dam and Boulder City, the Union Pacific, the Moapa valley [4][24] | **confirmed** |
+
+The stake region holds. Ely and Pioche both lie east of the 115th meridian, in the strip Nevada took from Utah Territory in 1866 [5], and Panaca was a Utah settlement until that change [53], so White Pine and Lincoln together carry Deseret's claim (Utah dossier, source 37) without stretching it.
+
+Elko County. The proposal splits Elko between the centre ("western Elko") and the east ("eastern Elko"). A county cannot be split in the census table, so its 9,960 people are counted whole in Humboldt and the Mining Centre: the town of Elko, Carlin and the ranch valleys lie west of the 1866 line and on the main railway. The province or provinces east of about Wells (Wells, Montello, the Utah line) may still be drawn into Eastern Nevada on the map; their population could not be separated from the county figure and is not moved; its size is **(unverified)**.
+
+**Border counties.**
+- *Elko* (Centre or East): see above.
+- *Mineral* (Reno or Centre): Hawthorne is reached from the Reno side, but the county is mining and depot country; kept in the Centre as proposed.
+- *Churchill* (Reno or Centre): Fallon's farms take Truckee water through the Newlands canals **(unverified)**, so it stays with Reno.
+- *Nye* (Centre or Clark): Tonopah, the county seat, ties it to the centre; its southern tip (Beatty, Pahrump) looks to Las Vegas.
+- *Lincoln* (East or Clark): Mormon farm towns and Pioche face Utah, and Clark County was cut out of Lincoln only in 1909 **(date unverified)**; kept in the East, where the stake needs it.
+
+Sources for the county figures: the Census Bureau's county series [52], checked against the state total in [2]; town figures from each place's census table on Wikipedia [3][4][54].

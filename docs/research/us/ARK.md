@@ -290,6 +290,13 @@ Judgement calls against docs/lore.md (left as written, for the design lead): Lon
 77. Wikipedia, "1936 United States Senate election in Arkansas". https://en.wikipedia.org/wiki/1936_United_States_Senate_election_in_Arkansas
 78. Wikipedia, "J. Carroll Cone". https://en.wikipedia.org/wiki/J._Carroll_Cone
 79. Wikipedia, "1938 Arkansas gubernatorial election" (primary 9 August 1938). https://en.wikipedia.org/wiki/1938_Arkansas_gubernatorial_election
+80. US Census Bureau, "Arkansas: Population of Counties by Decennial Census, 1900 to 1990", compiled by Richard L. Forstall (1995), 1930 column; archived copy: https://web.archive.org/web/2010/http://www.census.gov/population/cencounts/ar190090.txt
+81. Wikipedia, "Arkansas Delta" (15 whole counties and 10 in part). https://en.wikipedia.org/wiki/Arkansas_Delta
+82. Wikipedia, "Arkansas River Valley". https://en.wikipedia.org/wiki/Arkansas_River_Valley
+83. Wikipedia, "Ouachita Mountains". https://en.wikipedia.org/wiki/Ouachita_Mountains
+84. Wikipedia, "Ozarks". https://en.wikipedia.org/wiki/Ozarks
+85. Wikipedia, "South Arkansas". https://en.wikipedia.org/wiki/South_Arkansas
+86. Wikipedia city articles, historical population tables (1930 figures): https://en.wikipedia.org/wiki/Jonesboro,_Arkansas ; https://en.wikipedia.org/wiki/Blytheville,_Arkansas ; https://en.wikipedia.org/wiki/Helena,_Arkansas ; https://en.wikipedia.org/wiki/Texarkana,_Arkansas ; https://en.wikipedia.org/wiki/Fayetteville,_Arkansas ; https://en.wikipedia.org/wiki/Camden,_Arkansas ; https://en.wikipedia.org/wiki/Russellville,_Arkansas
 
 ### Gaps for a second pass
 - The exact day of the August 1936 Democratic primary (11 or 14 August), from a contemporary newspaper or official returns.
@@ -332,3 +339,42 @@ Independent checking pass, 20 December 2026. Web search was unavailable (shared 
 22. State Police created by Act 120 of 19 March 1935 with about thirteen men; Camp Pike established 18 July 1917, to the Guard 1921, renamed 1937; state flag history: confirmed [23][9][11].
 23. Could not confirm (source unavailable, left as cited): Arley Woodrow and the state Communist Party [49]; Barton's details [59]; Peacher and other peonage cases as told in [61]; Act 33 of 1935 [49]; Wilson and Crain at Lee Wilson & Company [60].
 24. Lore check: governor matches January 1936; no New Deal agency or law is used in section 10 (the Reconstruction Finance Corporation dates from January 1932, before the divergence); portrayal rules are followed (entrenchment carries lasting costs, nothing converts coercion into rewards, critical wording). Judgement calls are listed in section 10. All 11 template sections are present.
+
+## 12. Regions
+Regions pass, 21 December 2026, for the regional map in docs/design/regions.md. County populations are the 1930
+census figures as compiled by the Census Bureau [80]; city figures are from each city's historical population table [26][27][28][29][30][31][86].
+
+### Recognised sections in the 1930s
+- **The Delta**: the Mississippi alluvial plain of the east, with its own sub-regions: the St. Francis Basin, Crowley's Ridge, the White River Lowlands, the Grand Prairie and the Arkansas River Lowlands. Fifteen counties lie wholly in it (Arkansas, Chicot, Clay, Craighead, Crittenden, Cross, Desha, Drew, Greene, Lee, Mississippi, Monroe, Phillips, Poinsett, St. Francis) and ten in part (Jackson, Lawrence, Prairie, Randolph, White, Pulaski, Lincoln, Jefferson, Lonoke, Woodruff) [81]. The Grand Prairie rice country around Stuttgart dates from 1904 [67].
+- **The Ozarks**: the northern uplands, a name in use since the 1820s [84].
+- **The Arkansas River Valley**: Logan and Sebastian wholly, and parts of Conway, Franklin, Johnson, Perry, Pope and Yell; the coal field lies here [82][57].
+- **The Ouachitas**: the western mountains (Polk, Montgomery, Scott, Garland) with their southern foothills, the Athens Piedmont, running through Clark, Howard, Pike and Sevier [83].
+- **South Arkansas** (the timberlands of the Gulf Coastal Plain): the lower fifteen counties, oil and pine [85][52][55].
+- **Central Arkansas**: Little Rock and its neighbours, a modern name; I found no 1930s source for it as a section **(unverified)**.
+
+The names above are geographic and are attested as such; which of them people used in everyday 1930s speech was not checked against period sources **(unverified)**.
+
+### Regions
+| Region | Counties | 1930 population | Share of state | Main city (1930) | Industry and resources | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| Central Arkansas | Faulkner, Garland, Grant, Hot Spring, Perry, Pulaski, Saline, White (8) | 291,702 | 15.7% | Little Rock (81,679); Hot Springs 20,238, North Little Rock 19,418 | Nearly all US bauxite, in Saline and Pulaski [22]; Hot Springs [26]; Camp Pike [9]; the 154th at Little Rock [8] | **Confirmed**, filled out with Faulkner, Grant, Hot Spring, Perry and White |
+| The Delta | Arkansas, Chicot, Clay, Craighead, Crittenden, Cross, Desha, Drew, Greene, Jackson, Jefferson, Lawrence, Lee, Lincoln, Lonoke, Mississippi, Monroe, Phillips, Poinsett, Prairie, Randolph, St. Francis, Woodruff (23) | 693,131 | 37.4% | Pine Bluff (20,800); Jonesboro 10,326, Blytheville 10,098, Helena 8,316 | Plantation cotton; Lee Wilson & Company [60]; the Southern Tenant Farmers' Union [3]; Grand Prairie rice [67] | **Confirmed**; the base of the Bootheel claim, with Clay, Greene, Craighead and Mississippi on the Missouri line |
+| South Arkansas | Ashley, Bradley, Calhoun, Clark, Cleveland, Columbia, Dallas, Hempstead, Howard, Lafayette, Little River, Miller, Nevada, Ouachita, Pike, Sevier, Union (17) | 377,688 | 20.4% | El Dorado (16,421); Texarkana 10,764, Camden 7,273 | The El Dorado and Smackover oil and Lion Oil [52][59]; Crossett, Fordyce and Dierks timber and the Camden paper mill [55]; the 142nd Field Artillery at Texarkana [6] | **Confirmed** |
+| Ozarks and the West | Baxter, Benton, Boone, Carroll, Cleburne, Conway, Crawford, Franklin, Fulton, Independence, Izard, Johnson, Logan, Madison, Marion, Montgomery, Newton, Polk, Pope, Scott, Searcy, Sebastian, Sharp, Stone, Van Buren, Washington, Yell (27) | 491,961 | 26.5% | Fort Smith (31,429); Fayetteville 7,394, Russellville 5,628 | The Arkansas valley coal field [57]; Fort Smith's factories [28]; Commonwealth College at Mena [15]; Tontitown [66] | **Confirmed**, as a merger of three sections: the Ozarks, the River Valley and the Ouachitas [82][83][84] |
+
+The four regions sum to 1,854,482, the state's 1930 total [10][80]. The county figures agree with that total exactly.
+
+The city figures fill the gap noted in section 1: Texarkana (Arkansas side) 10,764, Jonesboro 10,326, Blytheville 10,098 [86].
+
+The Delta is the largest region by people, at 37 percent. The proposal's main city, Pine Bluff, sits on its south-western edge (Jefferson is only partly Delta [81]); Jonesboro or Blytheville would be more central to the cotton and union country of the north-east.
+
+### Border counties
+- **Jefferson (Pine Bluff)**: partly Delta [81] and close to Little Rock. Kept in the Delta as the proposal has it, because it is the region's largest town; it could go to Central Arkansas, which would then pass the Delta's main city to Jonesboro.
+- **Lonoke**: the western Grand Prairie and the England food riot of 1931 [45][81]; placed in the Delta. Next to Pulaski, so it could equally be Central Arkansas.
+- **White**: partly Delta [81], but Searcy looks to Little Rock. Placed in Central Arkansas.
+- **Drew and Ashley**: Drew is counted wholly Delta [81] but Monticello is timber country; Ashley has Delta land in its east but Crossett Lumber in its west [55]. Drew went to the Delta and Ashley to South Arkansas, as the proposal has it.
+- **Lawrence, Randolph, Independence, Jackson**: on the line where the Ozarks meet the Delta [81][84]. Lawrence, Randolph and Jackson are partly Delta and went to the Delta; Independence (Batesville) went to the Ozarks.
+- **Clark, Howard, Pike, Sevier**: the Ouachita foothills [83]. Placed in South Arkansas with the coastal plain; they could join Ozarks and the West.
+- **Garland and Hot Spring**: Ouachita country [83], but Hot Springs is tied to Little Rock politically and as a resort [26]. Placed in Central Arkansas, as the proposal has it.
+- **Perry, Conway, Yell, Pope**: the River Valley [82]. Perry went to Central Arkansas, the others to Ozarks and the West.
+- **Polk, Montgomery, Scott**: the Ouachitas proper [83], placed with Fort Smith in Ozarks and the West.

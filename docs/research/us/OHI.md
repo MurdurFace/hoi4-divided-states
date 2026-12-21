@@ -269,6 +269,18 @@ Everything in this section is invented for the mod and follows docs/lore.md. No 
 66. https://en.wikipedia.org/wiki/Fifth_Corps_Area
 67. https://en.wikipedia.org/wiki/1936_Republican_National_Convention
 68. https://en.wikipedia.org/wiki/Union_Party_(United_States)
+69. United States Census Bureau, Richard L. Forstall (ed.), "Ohio: Population of Counties by Decennial Census, 1900 to 1990" (1995), the 1930 column read for every county (archived copy, read directly): https://web.archive.org/web/2019/https://www.census.gov/population/cencounts/oh190090.txt
+70. https://en.wikipedia.org/wiki/Connecticut_Western_Reserve
+71. https://en.wikipedia.org/wiki/Firelands
+72. https://en.wikipedia.org/wiki/Virginia_Military_District
+73. https://en.wikipedia.org/wiki/Northwest_Ohio and https://en.wikipedia.org/wiki/Great_Black_Swamp
+74. https://en.wikipedia.org/wiki/Miami_Valley
+75. https://en.wikipedia.org/wiki/Appalachian_Ohio
+76. https://en.wikipedia.org/wiki/Mahoning_Valley and https://en.wikipedia.org/wiki/Northeast_Ohio
+77. https://en.wikipedia.org/wiki/Columbus_metropolitan_area,_Ohio (Central Ohio) and https://en.wikipedia.org/wiki/Hocking_River (the Hocking Valley)
+78. https://en.wikipedia.org/wiki/Toledo_Strip
+79. Wikipedia city articles, historical population tables, for the 1930 figures of Akron, Canton, Warren, Dayton, Lima, Springfield, Hamilton, Portsmouth, Marietta, Zanesville, Steubenville, Mansfield, Sandusky and Lorain (read directly), for example https://en.wikipedia.org/wiki/Lorain,_Ohio
+80. Divided States repository, `data/splits.toml` (the existing Toledo split, state 1089).
 
 ### Gaps for a second pass
 - 1930 census detail: race, foreign-born share, state rank; the official city table.
@@ -321,3 +333,46 @@ Independent check, 19 December 2026. Each claim was checked by opening the cited
 - Judgement call: Davey's 1934 campaign theme was the running of federally funded relief. Section 10 already recasts this as a fight over who pays for relief at all.
 - Judgement call: King, Eichelberger, LeMay and Beightler were all serving outside Ohio on 1 January 1936 and reach it only through the home-state rule; Robins, Naylor and Cole were physically in Ohio but are not Ohioans. King's bureau post dates from April 1933, after the point of divergence.
 - Judgement call: the scripted *November Election* keeps the real 3 November 1936 date and candidates, which fits the two-year state term.
+
+## 12. Regions
+Regions pass for docs/design/regions.md, December 2026. County figures are the 1930 census column of the Census Bureau's county tables [69]; every county of 1930 is assigned once, and the four regions plus Lucas County sum to the state total of 6,646,697 [39][69]. Toledo is already its own map state (1089) and stays as it is [80]. The WPA's *Ohio Guide* (1940) was access-restricted and could not be read, so no 1930s guidebook supports this section directly.
+
+**The Toledo piece.** The existing split gives Toledo two provinces and the city's 1930 population, 290,718, but names no counties [80]. This pass treats it as Lucas County (347,709 in 1930) [69], the county Ohio created for the Toledo Strip in 1835 [78]. On that basis the rest of Ohio is 6,298,988, not the 6,355,979 in `data/splits.toml` (state less city) [80]. Wood and Ottawa, Toledo's neighbours to the south and east, are counted in the West below; if the two Toledo provinces in fact reach into them, move them **(unverified: the province map was not checked)**.
+
+**Recognised sections.** Ohio's sections were named by its land grants and its valleys, and those names were all in use long before 1936:
+- *The Western Reserve*, Connecticut's old reserve in the north-east: all of Ashtabula, Cuyahoga, Erie, Huron, Geauga, Lake, Lorain, Medina, Portage and Trumbull, and parts of Ashland, Mahoning, Ottawa, Summit and Wayne [70]. Its western end, the *Firelands*, is nearly all of Erie and Huron [71].
+- *The Mahoning Valley*, Youngstown and Warren (Mahoning and Trumbull), with Columbiana added in broader use [76].
+- *The Virginia Military District* between the Scioto and the Little Miami: all of Adams, Brown, Clinton, Clermont, Highland, Fayette, Madison and Union, and parts of twelve more [72].
+- *The Miami Valley*, the Dayton country: Montgomery, Greene, Preble, Clark, Miami, Darke, Champaign, Shelby, Logan, Butler, Warren, Mercer and Auglaize in its media definition [74].
+- *The Black Swamp*, the drained swamp of the north-west, now usually Defiance, Fulton, Henry, Paulding, Putnam, Van Wert and Williams [73].
+- *The Hocking Valley* coalfield through Fairfield, Hocking and Athens [77], part of the south-eastern hill country that the Appalachian Regional Commission later (from 1965) called Appalachian Ohio, 32 counties in its definition [75]. "Appalachian Ohio" is a later term and is not used here as a 1930s name.
+- *Central Ohio*, the Columbus country (Franklin and its ring) [77].
+
+| Region | Counties | 1930 population | Share of state | Main city (1930) | Industry and resources | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| Cleveland and Akron | Cuyahoga, Lake, Geauga, Ashtabula, Lorain, Medina, Summit, Portage, Erie, Huron, Wayne, Ashland, Richland (13) | 2,068,226 | 31.1% | Cleveland (900,429) [7] | Lake yards at Cleveland and Lorain, White Motor, the Fisher Body plant; Akron rubber (Akron 255,040) [47][20][23][79]; Lorain (44,512), Mansfield (33,525), Sandusky (24,022) [79] | **Confirmed**, extended to the whole Reserve west of Trumbull and to three north-central counties |
+| Mahoning Valley and Canton | Mahoning, Trumbull, Columbiana, Stark, Carroll, Jefferson (6) | 771,837 | 11.6% | Youngstown (170,002) [7] | Little Steel: Republic and Youngstown Sheet and Tube; Canton (104,906), Warren (41,062); Steubenville (35,422) steel **(unverified)** [14][15][79] | **Confirmed**, with Carroll and Jefferson added |
+| Cincinnati, Dayton and the West | Hamilton, Butler, Warren, Clermont, Brown, Clinton; Montgomery, Greene, Clark, Miami, Darke, Preble, Champaign, Shelby, Logan, Mercer, Auglaize; Allen, Hardin, Hancock, Van Wert, Paulding, Putnam, Defiance, Williams, Fulton, Henry, Wood, Ottawa, Sandusky, Seneca, Wyandot, Crawford (33) | 1,956,467 | 29.4% | Cincinnati (451,160) [7] | Wright Field and Delco at Dayton (200,982) [30][49]; Waco at Troy [46]; Lima locomotives (Lima 42,287) [48][79]; Springfield (68,743), Hamilton (52,176) [79]; the German Catholic north-western farm counties [41] | **Confirmed**, but it joins three separate sections |
+| Columbus and the South-East | Franklin, Delaware, Union, Madison, Pickaway, Fairfield, Licking, Knox, Morrow, Marion, Fayette, Ross, Pike, Scioto, Adams, Highland, Jackson, Lawrence, Gallia, Meigs, Vinton, Hocking, Athens, Perry, Muskingum, Morgan, Washington, Noble, Monroe, Guernsey, Belmont, Harrison, Coshocton, Tuscarawas, Holmes (35) | 1,502,458 | 22.6% | Columbus (290,564, capital) [7] | The capital, Fort Hayes, the penitentiary [32][50]; the south-eastern coalfields and the Guard's strike duty there [60]; Portsmouth (42,560), Zanesville (36,440), Marietta (14,285) on the rivers [79] | **Confirmed** |
+| *Toledo (1089, existing)* | Lucas (assumed) | 347,709 | 5.2% | Toledo (290,718) [7] | Willys-Overland, Electric Auto-Lite [45][12] | Unchanged |
+
+Sum of the five: 6,646,697, matching the state total [69].
+
+**County figures, 1930** [69]. Cleveland and Akron: Cuyahoga 1,201,455; Summit 344,131; Lorain 109,206; Ashtabula 68,361; Richland 65,902; Wayne 47,024; Portage 42,682; Erie 42,133; Lake 41,674; Huron 33,700; Medina 29,677; Ashland 26,867; Geauga 15,414. Mahoning Valley and Canton: Mahoning 236,142; Stark 221,784; Trumbull 123,063; Jefferson 88,307; Columbiana 86,484; Carroll 16,057. Cincinnati, Dayton and the West: Hamilton 589,356; Montgomery 273,481; Butler 114,084; Clark 90,936; Allen 69,419; Miami 51,301; Wood 50,320; Seneca 47,941; Hancock 40,404; Sandusky 39,731; Darke 38,009; Crawford 35,345; Greene 33,259; Clermont 29,786; Logan 28,981; Auglaize 28,034; Hardin 27,635; Warren 27,348; Van Wert 26,273; Mercer 25,096; Putnam 25,074; Shelby 24,924; Williams 24,316; Ottawa 24,109; Champaign 24,103; Fulton 23,477; Defiance 22,714; Henry 22,524; Preble 22,455; Clinton 21,547; Brown 20,148; Wyandot 19,036; Paulding 15,301. Columbus and the South-East: Franklin 361,055; Belmont 94,719; Scioto 81,221; Tuscarawas 68,193; Muskingum 67,398; Licking 59,962; Ross 45,181; Marion 45,420; Lawrence 44,541; Athens 44,175; Fairfield 44,010; Washington 42,437; Guernsey 41,486; Perry 31,445; Knox 29,338; Coshocton 28,976; Pickaway 27,238; Delaware 26,016; Highland 25,416; Jackson 25,040; Meigs 23,961; Gallia 23,050; Fayette 20,755; Hocking 20,407; Adams 20,381; Madison 20,253; Union 19,192; Harrison 18,844; Monroe 18,426; Holmes 16,726; Noble 14,961; Morrow 14,489; Pike 13,876; Morgan 13,583; Vinton 10,287. Toledo: Lucas 347,709.
+
+**Verdicts.**
+- *Cleveland and Akron* is the Western Reserve less Trumbull, which goes with the Mahoning Valley [70][76]. The proposal's seven counties stay; Geauga, Erie and Huron (the rest of the Reserve and the Firelands [70][71]) and Wayne, Ashland and Richland (north-central counties counted in broad definitions of Northeast Ohio [76]) are added.
+- *Mahoning Valley and Canton* is the valley with Columbiana [76] and Stark, as proposed. Carroll is added as Canton's hinterland, and Jefferson (Steubenville) as the upper Ohio River steel town, a link the dossier does not yet source **(unverified)**.
+- *Cincinnati, Dayton and the West* is the weakest of the four. It joins Cincinnati, the Miami Valley [74] and the north-western Black Swamp farm counties [73], three sections the sources treat separately, and it runs some 200 miles from the Ohio River to the Michigan line. With four regions allowed and Toledo already split, it cannot be divided further. The proposal's named parts (Hamilton, the Miami Valley, the north-western farm counties, Lima) are all here.
+- *Columbus and the South-East* joins Central Ohio [77] to the coalfields and river counties of the south-east [75][77], as proposed. It also takes the eastern coal counties along the National Road (Belmont, Guernsey, Harrison) and Tuscarawas, Coshocton and Holmes, which belong to the same hill country [75]; their coal output was not checked **(unverified)**.
+
+**Border counties.**
+- *Wood and Ottawa*: Toledo's suburbs and the Lake Erie shore; in the West unless the Toledo provinces cover them (see above).
+- *Erie and Huron*: Firelands and Western Reserve [71], so placed with Cleveland, but Sandusky faces west as much as east; they could join the West.
+- *Richland and Ashland*: Mansfield is in broad Northeast Ohio [76] but sits between Cleveland and Columbus; placed with Cleveland. Either could go to Columbus.
+- *Wayne and Holmes*: Wayne (Wooster) is partly Reserve [70] and goes with Cleveland and Akron; Holmes, its neighbour, is hill country and goes south-east.
+- *Jefferson*: steel on the river (Canton side) or coal with Belmont (south-east side); placed with the steel valley.
+- *Tuscarawas and Carroll*: Carroll is in the modern Canton area [76] and goes with Canton; Tuscarawas is East Central Ohio hill country [75] and goes south-east.
+- *Brown, Clermont and Clinton*: Virginia Military District counties [72] tied to Cincinnati; placed west. *Adams and Highland*, also in the District, look to Portsmouth and the hills and go south-east.
+- *Marion and Morrow*: placed with Columbus (they are in its modern combined area [77]); Marion could go west with the farm counties.
+- *Crawford, Wyandot, Seneca and Hardin*: north-western farm counties [41] placed west; Crawford could go with Cleveland.

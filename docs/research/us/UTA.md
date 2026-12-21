@@ -336,6 +336,10 @@ Everything in this section is invented for the mod and follows docs/lore.md [65]
 95. Utah State Archives, series 6347, National Guard strength reports: https://archives.utah.gov/research/inventories/6347.html ; camp strength figures from undated inter-war items in Utah Digital Newspapers (search summaries only): https://newspapers.lib.utah.edu/details?id=8764237
 96. Utah State Archives, Governor Maw: https://archives.utah.gov/?p=8550 (returned HTTP 403 in the verification pass)
 97. "Japanese Life in Utah", Utah Historical Society, History To Go (1910 and 1920 counts; 1,059 departures in the 1930s): https://historytogo.utah.gov/japanese-life-utah/
+98. US Census Bureau, "Utah: Population of Counties by Decennial Census, 1900 to 1990", compiled by Richard L. Forstall (1995), 1930 column (archived copy): https://web.archive.org/web/2019/https://www.census.gov/population/cencounts/ut190090.txt
+99. Nancy D. Taniguchi, "Old King Coal: A Long, Colorful Story", *Beehive History* 16, Utah Historical Society, History To Go: https://historytogo.utah.gov/old-king-coal
+100. Utah's Dixie, Wikipedia: https://en.wikipedia.org/wiki/Utah%27s_Dixie
+101. Wikipedia census tables, 1930 figures: https://en.wikipedia.org/wiki/Price,_Utah ; https://en.wikipedia.org/wiki/Cedar_City,_Utah ; https://en.wikipedia.org/wiki/Richfield,_Utah ; https://en.wikipedia.org/wiki/St._George,_Utah ; https://en.wikipedia.org/wiki/Manti,_Utah ; https://en.wikipedia.org/wiki/Nephi,_Utah ; https://en.wikipedia.org/wiki/Eureka,_Utah ; https://en.wikipedia.org/wiki/Vernal,_Utah
 Pages tried without success in the second pass: Utah History Encyclopedia entries on the National Guard, the United Mine Workers and African Americans (uen.org, not found); the Utah Guard's monthly "History Highlight" files (certificate error); the Census Bureau's archived Utah race table (empty); a guessed Wikipedia page for Harman Peery. Best next sources: the Papanikolas article [68], the 1965 Utah Historical Quarterly article on Camp Williams, Roberts's history of the Utah National Guard, and the 1930 census volume for Utah.
 
 ## Verification
@@ -362,3 +366,29 @@ Independent fact-check pass, December 2026. Each claim was re-checked against th
 20. Sylvester Q. Cannon, Presiding Bishop 4 June 1925 to 6 April 1938, MIT mining engineer: confirmed [76].
 
 Lore check of section 10: no New Deal agency or law is used as a working part of the design (the Indian Reorganization Act and WPA appear only as things that do not happen); Blood, really governor in January 1936, is the starting leader; the sensitive events (Strangers at Delta, the Carbon County Guard option, Shirts on State Street, the voting bar) carry costs and no reward for repression. Judgement calls left for the lead: Thomas keeping the 1932 Senate seat after the divergence; the church welfare plan starting earlier than 1936 in the Bishop's Storehouse spirit; Eccles's February 1933 Senate testimony surviving under a Hoover second term; any alt-history use of Williams for the authoritarian slot. All 11 template sections are present.
+
+## 12. Regions
+
+Regions pass for docs/design/regions.md. County populations are the 1930 census figures as compiled by the Census Bureau [98]; the 29 counties sum to 507,847, the state total [3][98]. Each county is counted whole in one region.
+
+**Recognised sections in the 1930s.** The Federal Writers' Project guide of 1941 could not be read in this pass (restricted loan copy only), so the names rest on narrower sources. *Cache Valley* around Logan and the Ogden and Bear River country to the north [29][90]; *Salt Lake Valley* and *Utah Valley* (Provo, Ironton) [28][30]; the *coal belt* of Carbon and Emery counties opened by the Denver and Rio Grande Western, with Italian, Greek, South Slav, Finnish, Japanese and Mexican miners in its camps [99][40][43]; the *Uinta Basin*, the Ute reservation country reached from Price [46]; and *Dixie*, the warm south-west corner around St. George in Washington County [100]. The Sanpete and Sevier valleys between them are the old Mormon farm heartland usually called *central Utah* **(name as 1930s usage unverified)**.
+
+| Region | Counties | 1930 population | Share of state | Main city (1930) | Industry and resources | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| Ogden and the North | Box Elder, Cache, Davis, Morgan, Rich, Weber | 115,836 | 22.8% | Ogden (40,272) [29]; Logan 9,979 [90] | The Union Pacific and Southern Pacific junction, the sugar factories at Garland and Brigham City, Browning [21][29][53] | **confirmed**, with Morgan and Rich added |
+| Salt Lake and Utah Valley | Salt Lake, Summit, Tooele, Utah, Wasatch | 267,699 | 52.7% | Salt Lake City (140,267) [30]; Provo 14,766 [28] | The capital and the church, Bingham Canyon copper and the Garfield smelter, Park City silver, the Ironton blast furnace, the D&RGW shops [25][26][28][50] | **confirmed**, with Wasatch added |
+| Carbon County and the Uinta | Carbon, Daggett, Duchesne, Emery, Grand, San Juan, Uintah | 47,858 | 9.4% | Price (4,084) [101]; Vernal 1,744 [101] | Coal (Utah Fuel Company), the immigrant camps and the 1933 strikes, the Uintah and Ouray reservation, the Posey War country of San Juan [40][41][43][45][46][68][99] | **confirmed**, with Daggett added |
+| Central and Southern Utah | Beaver, Garfield, Iron, Juab, Kane, Millard, Piute, Sanpete, Sevier, Washington, Wayne | 76,454 | 15.1% | Cedar City (3,615) [101]; Richfield 3,067, St. George 2,434, Nephi 2,573 [101] | Mormon farming and stock raising, Iron County ore for Ironton **(unverified)**, the Tintic mines at Eureka (3,041 people in 1930) [101], Dixie [100], the Short Creek community on the Arizona line [81] | **redrawn** from **design**: renamed and widened to take in Juab and Sanpete |
+
+The fourth region was **design**. Its southern half (Iron, Washington, Kane and the Dixie name) is well attested [100]; what the proposal left open was where "and south" begins. Counting whole counties, every county south of Utah Valley and west of the coal belt falls into it, including Sanpete (16,022), the largest, and Juab, whose Tintic district is a Salt Lake mining interest but whose county seat, Nephi, is a farm town. On the open question in section 5 of regions.md: the region holds 15% of the state and a recognisable country, so this pass keeps four regions. Folded into Salt Lake and Utah Valley instead, that region would hold 68% of the state.
+
+**Border counties.**
+- *Juab* (Salt Lake or South): Eureka's Tintic mines look to the Salt Lake smelters, Nephi to Sanpete; placed South.
+- *Wasatch* (Salt Lake or Uinta): the Heber valley is reached from Provo; placed with Salt Lake.
+- *Summit* (Salt Lake or North): Park City's mines tie it to Salt Lake; placed there, as proposed.
+- *Morgan and Rich* (North or Salt Lake): small farm counties on the Weber and Bear rivers, reached from Ogden and Logan.
+- *Daggett* (Uinta or North): 411 people north of the Uinta Mountains, cut off from the basin in winter **(unverified)**; placed with the Uinta Basin counties to its south.
+- *Grand and San Juan* (Uinta or South): south-eastern canyon country, reached by the D&RGW at Thompson and from the coal towns; placed with Carbon, as proposed.
+- *Emery* (Carbon or South): Castle Valley farming as much as coal, but in the coal belt [99]; placed with Carbon.
+
+Sources for the county figures: the Census Bureau's county series [98], checked against the state total in [3]; town figures from each place's census table on Wikipedia [28][29][30][90][101].

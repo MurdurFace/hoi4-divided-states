@@ -375,6 +375,12 @@ Everything in this section is invented for the mod and follows docs/lore.md: Hoo
 69. Wikipedia, "Frederick D. Patterson": https://en.wikipedia.org/wiki/Frederick_D._Patterson
 70. Encyclopedia of Alabama, "Lister Hill": https://encyclopediaofalabama.org/article/lister-hill/
 71. Base game file, `history/states/367-Alabama.txt` (manpower, buildings, resources, victory points). (Cited as [65] in earlier drafts; no in-text citation used that number.)
+72. Richard L. Forstall, *Population of Counties by Decennial Census: 1900 to 1990*, US Bureau of the Census, 1995, Alabama table: https://www.census.gov/population/cencounts/al190090.txt (the original link is dead; read from the Internet Archive copy, http://web.archive.org/web/2010/http://www.census.gov/population/cencounts/al190090.txt). 1930 column used for every county figure in section 12.
+73. Encyclopedia of Alabama, "Black Belt Region in Alabama": https://encyclopediaofalabama.org/article/black-belt-region-in-alabama/
+74. Encyclopedia of Alabama, "Wiregrass Region": https://encyclopediaofalabama.org/article/wiregrass-region/
+75. Encyclopedia of Alabama, "Cultural Geography of Alabama": https://encyclopediaofalabama.org/article/cultural-geography-of-alabama/
+76. Wikipedia historical population tables: https://en.wikipedia.org/wiki/Decatur,_Alabama , https://en.wikipedia.org/wiki/Florence,_Alabama and https://en.wikipedia.org/wiki/Huntsville,_Alabama (1930 census: Decatur 15,593, Florence 11,729, Huntsville 11,554)
+77. https://en.wikipedia.org/wiki/North_Alabama (the nine counties of the Tennessee Valley region and wider definitions of north Alabama; read through a search summary only)
 
 Follow-up reading not consulted directly: Robin D. G. Kelley, *Hammer and Hoe: Alabama Communists during the Great Depression* (1990), for Communist Party leaders and dates; the Alabama Department of Archives and History for the 1936 adjutant general and Guard strength; the 1930 census Alabama bulletin for city populations below the top four.
 
@@ -422,3 +428,39 @@ Lore check (docs/lore.md):
 - Judgement calls for the lore owner: whether Alabama is one of the two states whose Guard stood against federal troops in 1934 (Graves was not yet governor); whether Hugo Black and Bankhead "come home" as advisors when their national standing was partly made in the New Deal years; whether Chennault and the Tactical School faculty stay; whether Connor may be offered as a 1938 candidate (alt-history); the "White Legion" name, which remains unconfirmed.
 
 Template check: all 11 sections are present.
+
+## 12. Regions
+Regions pass, 21 December 2026, for docs/design/regions.md. County figures are the 1930 census as tabulated by the Census Bureau [72]; Alabama had its present 67 counties in 1930.
+
+### Sections recognised in the 1930s
+- **North Alabama and the hill counties**: Graves's base and the old Unionist country, remembered in the "Free State of Winston" [1][58]. Folk geographers divide the state into a northern Midland region and a Lower South region, settled by different peoples [75].
+- **The Tennessee Valley**: the river counties of the north, with more mixed farming than the Black Belt [75], Wilson Dam and the nitrate plants at Muscle Shoals [44], and the mills of Huntsville and Florence, where the 1934 textile strike began [55]. The valley region is usually given as nine counties [77] **(the full list was not read; the nine used here are the usual ones, unverified)**.
+- **The Birmingham District**: the iron and steel district fed by the Warrior coal field; the state's four coal fields are the Warrior, the Cahaba, the Coosa and the Plateau, and early mining was in Bibb, Jefferson, Shelby, St. Clair, Tuscaloosa and Walker counties [41][42]. This confirms the coal-field names that section 3 marked unverified.
+- **The Black Belt**: named for its dark prairie soils and "in use for more than a century"; traditionally 17 counties (Barbour, Bullock, Butler, Choctaw, Crenshaw, Dallas, Greene, Hale, Lowndes, Macon, Marengo, Montgomery, Perry, Pike, Russell, Sumter, Wilcox), the most populous part of the state from 1820 to 1870 and the poorest since [73][75].
+- **The Wiregrass**: nine south-eastern counties (Barbour, Coffee, Covington, Crenshaw, Dale, Geneva, Henry, Houston, Pike), named for the native grass; cotton until the boll weevil swept the region by 1919, then peanuts, which rose from 41 million pounds in 1910 to 155 million in 1935, and Enterprise's boll weevil monument of 1919 [74].
+- **Mobile and the Gulf**: Catholic and maritime, looking to the Gulf (section 5) [1][9][58].
+
+### Regions
+| Region | Counties | 1930 population | Share of state | Main city (1930) | Industry and resources | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| Birmingham District | Bibb, Blount, Calhoun, Cherokee, Cleburne, Cullman, DeKalb, Etowah, Fayette, Jefferson, Lamar, Marion, Shelby, St. Clair, Talladega, Tuscaloosa, Walker, Winston (18) | 1,012,486 | 38.3% | Birmingham (259,678); Gadsden 24,042 [4][7] | TCI, Sloss-Sheffield, Woodward, US Pipe [41]; the Warrior and Cahaba coal [42]; Goodyear and Gulf States Steel at Gadsden [43]; Fort McClellan at Anniston [35] | **Confirmed**, widened to the northern hill counties |
+| Tennessee Valley | Colbert, Franklin, Jackson, Lauderdale, Lawrence, Limestone, Madison, Marshall, Morgan (9) | 347,415 | 13.1% | Decatur (15,593); Florence 11,729, Huntsville 11,554 [76] | Wilson Dam and the nitrate plants: the **prize** of Muscle Shoals [44]; Huntsville and Florence mills [55]; Ingalls barge yard at Decatur [47] | **Confirmed**; main city queried (see below) |
+| Black Belt and Montgomery | Autauga, Barbour, Bullock, Butler, Chambers, Chilton, Choctaw, Clay, Coffee, Coosa, Covington, Crenshaw, Dale, Dallas, Elmore, Geneva, Greene, Hale, Henry, Houston, Lee, Lowndes, Macon, Marengo, Montgomery, Perry, Pickens, Pike, Randolph, Russell, Sumter, Tallapoosa, Wilcox (33) | 1,013,852 | 38.3% | Montgomery (capital, 66,079) [6] | Cotton tenancy [40]; Maxwell Field and the Tactical School [36][37]; Tuskegee [50]; the Sharecroppers' Union in Tallapoosa County [26]; Alabama Power's Coosa and Tallapoosa dams [45]; Wiregrass peanuts [74] | **Confirmed**, with the Wiregrass folded in |
+| Mobile and the Gulf | Baldwin, Clarke, Conecuh, Escambia, Mobile, Monroe, Washington (7) | 272,495 | 10.3% | Mobile (68,202) [5] | The port and the State Docks, ADDSCO's yard [5][46]; timber; the Poarch Creek community near Atmore [11] | **Confirmed**, widened inland |
+
+Total 2,646,248, which matches the state's 1930 census total in section 1 [3] and the county table [72].
+
+**Black Belt and Montgomery** holds two recognised sections, the Black Belt and the Wiregrass, plus the east Alabama hill counties round Tallapoosa. The Wiregrass counties alone held 284,267 people. Under the cap of four the join is unavoidable: the Wiregrass has no other neighbour among the four regions except Mobile, and the region itself runs on into southern Georgia and northern Florida [74], not towards the port. If a fifth region were ever allowed, the Wiregrass would be the first to split off. All 17 traditional Black Belt counties are in this region [73].
+
+**Tennessee Valley main city.** The design note names Huntsville. In 1930 Decatur (15,593) was the largest town in the valley, ahead of Florence (11,729) and Huntsville (11,554) [76], although Madison was the most populous of the nine counties (64,623). Decatur, on the river and the railway, or Florence, next to Wilson Dam, would fit the Muscle Shoals prize better; Huntsville is defensible as the seat of the largest county.
+
+### Border counties
+- **Tuscaloosa** (64,153): Black Warrior coal and the university town; in the district as the proposal has it, and an early coal county [42].
+- **Calhoun and Etowah** (55,611 and 63,399): the Anniston and Gadsden iron and rubber towns, linked to Birmingham by industry, though they lie in the Coosa valley; kept in the district as proposed.
+- **Cullman, Winston, Marion, Fayette, Lamar, Blount** and **DeKalb, Cherokee, Cleburne, Talladega**: hill counties outside the district proper. They have no better home among the four regions; Cullman and DeKalb (41,051 and 40,104) could go to the Tennessee Valley instead.
+- **Chilton, Coosa, Clay, Randolph** (24,579, 12,460, 17,768, 26,861): hill counties between Birmingham and Montgomery. Placed with Montgomery; Chilton is in today's Birmingham metropolitan area [75] and all four could move to the district, which would make the two big regions about 1,094,000 and 932,000.
+- **Pickens** (24,902): not in the traditional Black Belt but in two modern lists [73]; placed with the Black Belt rather than the district.
+- **Choctaw** (20,513): traditional Black Belt [73], kept there, though it borders Washington and Clarke in the Mobile region.
+- **Clarke, Monroe, Conecuh** (26,016, 30,070, 25,429): piney-woods counties on the lower Alabama and Tombigbee, outside the traditional Black Belt though some modern lists include Clarke and Conecuh [73]. Added to the Mobile region to give it a hinterland.
+- **Covington** (41,356): Wiregrass [74], kept with Montgomery, though it borders Escambia and the Florida line.
+- The base state has 16 provinces; province counts per region were not checked.

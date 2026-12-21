@@ -344,6 +344,10 @@ Read in this session
 72. 1935 Pacific Northwest lumber strike, Wikipedia: https://en.wikipedia.org/wiki/1935_Pacific_Northwest_lumber_strike
 73. National Governors Association, Clarence A. Bottolfsen (birth year 1891; via search summary, with the University of Idaho manuscript guide): https://www.nga.org/governor/clarence-a-bottolfsen/ and https://lib.uidaho.edu/special-collections/Manuscripts/mg011.htm
 74. Revolution's Newsstand, item on the 1935 Teton County pea strike (partisan secondary source, search summary only): https://revolutionsnewsstand.com/2026/07/10/96385/
+75. US Census Bureau, "Idaho: Population of Counties by Decennial Census, 1900 to 1990", compiled by Richard L. Forstall (1995), 1930 column (archived copy): https://web.archive.org/web/2019/https://www.census.gov/population/cencounts/id190090.txt
+76. Federal Writers' Project, *Idaho: A Guide in Word and Picture* (Caxton, 1937), full text at the Internet Archive: https://archive.org/details/idahoguideinword00federich
+77. Magic Valley, Wikipedia: https://en.wikipedia.org/wiki/Magic_Valley
+78. Inland Northwest, Wikipedia (the Lincoln and Columbia proposals): https://en.wikipedia.org/wiki/Inland_Northwest ; Salmon, Idaho, Wikipedia (1930 census): https://en.wikipedia.org/wiki/Salmon,_Idaho
 
 Gaps for a second pass (search was unavailable for most of this run)
 - National Guard strength, station list and regimental commanders for 1936 (Idaho adjutant general's biennial report; National Guard Bureau annual report).
@@ -381,3 +385,27 @@ Independent check, December 2026, by fresh searches and by reopening the cited p
 Design check against docs/lore.md: governor (Ross) is the one really in office in January 1936; no New Deal agency or law is used, and the Silver Purchase Act, federal relief works and the Indian Reorganization Act are explicitly written out. One change made: the *Clear the Camps* focus no longer grants "output stability" from deportations; it now ends the strike with a stability effect only and no production, factory or manpower gain, to respect the rule that expulsion is never a resource. Judgement calls left in place: the *Pea Fields* event keeps "deport the leaders" as a selectable option (it is the real outcome and carries costs); the *Martial Law Districts* mechanic gives quick strike-ending power with a drift away from democracy rather than a material cost.
 
 Template check: all 11 sections present.
+
+## 12. Regions
+
+Regions pass for docs/design/regions.md. County populations are the 1930 census figures as compiled by the Census Bureau [75]. The 44 counties sum to 445,031, one fewer than the state total of 445,032 printed in the same table [75]; the one-person gap is in the compiled source and was not traced to a county. Each county is counted whole in one region.
+
+**Recognised sections in the 1930s.** The Federal Writers' Project guide of 1937 [76] treats the state as separate countries: the *Panhandle* or *northern Idaho*, which it says "belongs topographically to eastern Washington" and is closer in kinship to Spokane than to Boise [76]; the *Boise Valley* and the neighbouring Payette valleys of *western Idaho*, the orchard and irrigated country from the Sawtooth foothills to the Oregon line [76]; Owyhee County's desert of ghost towns in the *south-west* [76]; and the *upper Snake River Valley*, which US 191 follows from Warm River to Blackfoot [76]. The Twin Falls country was the *Magic Valley* of the Carey Act and Minidoka projects [77]; whether that name was current by 1936 is **(unverified)**. The Panhandle as a unit is old: a Columbia Territory centred on Lewiston in the 1860s, and the 1901 State of Lincoln, which joined the ten northernmost counties to eastern Washington [65][78].
+
+| Region | Counties | 1930 population | Share of state | Main city (1930) | Industry and resources | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| Lincoln (the Panhandle) (**Stake**) | Benewah, Bonner, Boundary, Clearwater, Idaho, Kootenai, Latah, Lewis, Nez Perce, Shoshone | 119,940 | 27.0% | Lewiston (9,403) [15]; Coeur d'Alene 8,297 [17] | The Coeur d'Alene district (Bunker Hill smelter, Sunshine silver), Potlatch timber and the Lewiston mill, the Palouse wheat of Latah, the Nez Perce reservation [42][43][45] | **confirmed** |
+| Boise and the South-West | Ada, Adams, Blaine, Boise, Camas, Canyon, Cassia, Elmore, Gem, Gooding, Jerome, Lincoln, Minidoka, Owyhee, Payette, Twin Falls, Valley, Washington | 184,056 | 41.4% | Boise (21,544, capital) [12]; Twin Falls 8,787 [16]; Nampa 8,206 [18] | The capital, Morrison-Knudsen, Amalgamated Sugar at Nampa **(unverified)**, Basque sheep country, the Twin Falls tract under Milner Dam, Stibnite's undeveloped tungsten and antimony in Valley County [12][16][44][46][67] | **confirmed**, with the Magic Valley, Wood River and the west-central counties named |
+| Upper Snake and the South-East | Bannock, Bear Lake, Bingham, Bonneville, Butte, Caribou, Clark, Custer, Franklin, Fremont, Jefferson, Lemhi, Madison, Oneida, Power, Teton | 141,035 | 31.7% | Pocatello (16,471) [13]; Idaho Falls 9,429 [14] | The Oregon Short Line junction and shops at Pocatello, potatoes and sugar beet, the Teton pea fields, American Falls Dam, the Latter-day Saint towns from Franklin to Rexburg [13][14][38][48][49] | **confirmed**, with Lemhi and Custer added |
+
+The stake region needs no change. The ten counties are the standard definition of the Panhandle [65], the guide sets them apart from the rest of the state in its own words [76], and the Salmon River country divides them from the south [65].
+
+**Border counties.**
+- *Idaho County* (Panhandle or South-West): the largest county, reaching south of the Salmon River into the central mountains, but Grangeville and its people are on the Camas Prairie, tied to Lewiston. It is one of the ten [65], so it stays with the stake.
+- *Adams* (Panhandle or South-West): Council and New Meadows are reached by the railway from Weiser, not from the north; placed South-West.
+- *Lemhi and Custer* (South-West or South-East): the Salmon River mountain counties (Salmon had 1,371 people [78]). Their roads and the railway to Salmon run in from the east and from Montana, and Mackay's branch line comes up from the Snake plain **(unverified)**, so they go to the South-East.
+- *Blaine* (South-West or South-East): Hailey and the Wood River valley are reached by the branch from Shoshone in Lincoln County **(unverified)**; placed South-West with the Magic Valley.
+- *Cassia and Minidoka* (South-West or South-East): Burley, Rupert and Oakley are Latter-day Saint settlements, which argues for the South-East, but they are part of the Minidoka and Twin Falls irrigation country [77]; placed South-West. Moving both would shift 21,519 people.
+- *Power* (South-West or South-East): American Falls and its reservoir; placed with Pocatello.
+
+Sources for the county figures: the Census Bureau's county series [75]; town figures from each place's census table on Wikipedia [12][13][14][15][16][17][18][78].

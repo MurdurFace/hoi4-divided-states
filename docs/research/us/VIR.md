@@ -280,6 +280,8 @@ Everything in this section is invented and follows docs/lore.md.
 70. https://en.wikipedia.org/wiki/Homer_L._Ferguson
 71. https://en.wikipedia.org/wiki/Robert_Olds
 72. https://en.wikipedia.org/wiki/176th_Infantry_Regiment_(United_States)
+73. Richard L. Forstall, US Census Bureau, "Population of Counties by Decennial Census: 1900 to 1990" (1995), 1930 column, counties and independent cities; copy held by NBER: https://data.nber.org/census/population/cencounts/1900-90.txt
+74. Federal Writers' Project, *Virginia: A Guide to the Old Dominion* (1940; scanned copy catalogued as 1941): https://archive.org/details/in.ernet.dli.2015.156317
 
 ## Verification
 Independent check, 20 December 2026. Each claim was re-read against the cited page or a fresh search.
@@ -319,3 +321,59 @@ Judgement calls left for the designer:
 - Starting Virginia as non-aligned rather than democratic should be decided once for all poll-tax states.
 
 **Template check.** All 11 sections are present, in order.
+
+## 12. Regions
+
+Regions pass, 21 December 2026, for [docs/design/regions.md](../../design/regions.md). County and city figures
+are the 1930 census as compiled in the Census Bureau's county series [73]. Virginia then had 100 counties and 24
+independent cities, each counted separately; all 124 are assigned below, and their sum is 2,421,851, exactly the
+state total [10][73].
+
+**Recognised sections.** The Federal Writers' Project guide of 1940 [74] uses these names:
+- **Tidewater**, "the name generally given to" the coastal plain from the Potomac to the North Carolina line, out to
+  the fall line at Richmond, Petersburg and Fredericksburg.
+- **The Eastern Shore** (Accomac and Northampton, the potato counties), **the Peninsula** between the York and the
+  James, the **Middle Peninsula**, and the **Northern Neck** between the Potomac and the Rappahannock.
+- **Southside**, the tobacco country south of the Appomattox below Petersburg.
+- **Middle Virginia** and **the Piedmont** as farming divisions; **northern Virginia** for the hunt country.
+- **The Valley** (the Shenandoah Valley, "Granary of the Confederacy") and **the Southwest**, with its coal field on
+  the Appalachian Plateau.
+
+The dossier's four sections (Tidewater and Southside, the Piedmont, the Valley, the mountain south-west) [1][55]
+fit these names. The proposed regions merge Southside, Middle Virginia and the Piedmont around Richmond, and cut
+Tidewater in three: Hampton Roads, the northern necks, and the upper James around Richmond.
+
+| Region | Counties and cities | 1930 population | Share of state | Main city (1930 population) | Industry and resources | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| Hampton Roads and the Eastern Shore | Cities: Norfolk, Portsmouth, South Norfolk, Suffolk, Newport News, Hampton, Williamsburg. Counties: Norfolk, Princess Anne, Nansemond, Isle of Wight, Elizabeth City, Warwick, York, James City, Gloucester, Mathews, Accomack, Northampton | 433,902 | 17.9% | Norfolk (129,710) [73] | The Norfolk Navy Yard and naval base, Newport News Shipbuilding, the coal piers, Langley Field and NACA, Fort Monroe [18][21][22][27][28][31][34][35] | **Confirmed.** Gloucester and Mathews added from the Middle Peninsula (see border counties). |
+| Northern Virginia and the Potomac Shore | Cities: Alexandria, Fredericksburg. Counties: Arlington, Fairfax, Loudoun, Prince William, Fauquier, Stafford, King George, Spotsylvania, Westmoreland, Northumberland, Lancaster, Richmond, Essex, Middlesex | 210,725 | 8.7% | Alexandria (24,149) [73] | Fort Myer, Fort Belvoir, Quantico [29][30][32]; the Potomac and Bay oyster grounds [46]; farming and the hunt country [74] | **Confirmed** as the stake. "Northern Virginia" and "the Northern Neck" are both period names [74]; joining them in one region is still **design**. Alexandria's figure is now sourced. |
+| Richmond, the Piedmont and Southside | Cities: Richmond, Petersburg, Hopewell, Lynchburg, Danville, Martinsville, Charlottesville. Counties: Henrico, Chesterfield, Hanover, Caroline, King William, King and Queen, New Kent, Charles City, Goochland, Powhatan, Louisa, Fluvanna, Orange, Culpeper, Madison, Rappahannock, Greene, Albemarle, Nelson, Amherst, Bedford, Campbell, Appomattox, Buckingham, Cumberland, Prince Edward, Amelia, Nottoway, Dinwiddie, Prince George, Surry, Sussex, Southampton, Greensville, Brunswick, Lunenburg, Mecklenburg, Charlotte, Halifax, Pittsylvania, Henry, Patrick, Franklin | 1,022,275 | 42.2% | Richmond (182,929), the capital [73] | Cigarettes and tobacco at Richmond and Petersburg, the Dan River mills, the railway junction at Richmond, Southside tobacco farming [13][44][65][74] | **Confirmed.** Three period sections in one region (Southside, Middle Virginia, the Piedmont); the largest region by people. |
+| The Valley and the South-West | Cities: Winchester, Harrisonburg, Staunton, Buena Vista, Clifton Forge, Radford, Roanoke, Bristol. Counties: Frederick, Clarke, Warren, Shenandoah, Page, Rockingham, Augusta, Highland, Bath, Rockbridge, Alleghany, Botetourt, Craig, Roanoke, Montgomery, Giles, Pulaski, Floyd, Carroll, Grayson, Wythe, Bland, Smyth, Washington, Tazewell, Russell, Buchanan, Dickenson, Wise, Lee, Scott | 754,949 | 31.2% | Roanoke (69,206) [73] | The N&W shops at Roanoke, American Viscose rayon, Industrial Rayon at Covington, the south-west coal field, salt at Saltville [1][34][36][74] | **Confirmed.** |
+
+Covington was not an independent city in 1930 and is counted in Alleghany County [73]. The 1930 figures the
+snapshot left unverified are Petersburg 28,564, Alexandria 24,149 and Danville 22,247 [73].
+
+**The stake.** The region keeps the whole Virginia bank of the Potomac from Loudoun down to Smith Point, the shore
+opposite Maryland's Southern Maryland stake, so the pair in regions.md section 6 faces itself across the river.
+Nothing found argues against it.
+
+**Border counties.**
+- **Gloucester and Mathews** (Middle Peninsula). Could join the Northern Neck region, but they face Yorktown and
+  Hampton Roads across the York and Mobjack Bay. Placed in Hampton Roads.
+- **Essex and Middlesex** (Middle Peninsula). On the Rappahannock opposite the Northern Neck. Placed in the Potomac
+  Shore region with the Northern Neck; Richmond is the alternative.
+- **King William and King and Queen** (Middle Peninsula). Placed with Richmond: West Point, at the head of the York
+  in King William, was Richmond's old outlet to the Bay by rail **(unverified for the 1930s)**.
+- **Spotsylvania and Fredericksburg.** On the fall line between Washington and Richmond; placed in the northern
+  region so that it holds the Rappahannock crossing. Could go to Richmond.
+- **Fauquier and Loudoun.** Piedmont counties, but the guide's "northern Virginia" hunt country [74]. Placed north.
+- **Culpeper, Rappahannock, Madison, Orange.** Northern Piedmont counties that could follow Fauquier north; kept with
+  the Piedmont and Richmond.
+- **Clarke, Frederick and Warren.** In the Valley by geography and placed there, though Clarke and Loudoun share
+  the hunt country.
+- **Isle of Wight, Nansemond and Southampton.** The peanut country of lower Tidewater [74]. Isle of Wight and
+  Nansemond (with Suffolk) go to Hampton Roads; Southampton, a Southside county, to Richmond.
+- **Surry.** Across the James from Jamestown; placed with Richmond and Southside, could go to Hampton Roads.
+- **Franklin, Bedford and Floyd.** Franklin and Bedford are Piedmont counties in Roanoke's trade area; kept with
+  the Piedmont. Floyd, on the Blue Ridge plateau, goes with the South-West.
+- **Alleghany and Clifton Forge.** Valley and Ridge country with the Covington rayon mills; placed in the Valley.

@@ -258,6 +258,16 @@ Everything in this section is invented for the mod and follows docs/lore.md [66]
 68. National Park Service, "Fort Snelling Upper Post, 1929 to 1941": https://www.nps.gov/miss/learn/historyculture/up1929.htm . Note: Lt. Col. Hobson appears in March 1936 Fort Snelling conference records held by the University of Wisconsin digital collections: https://search.library.wisc.edu/digital/AX463HCPH6DI6I8F/text/AHXHJAPTTFGYVV8K
 69. Veterans' Memorial Hall (Duluth), "The History of the Duluth Naval Reserve": https://www.vets-hall.org/stories/uss-paducah
 70. US Air Force official biography, "General Lauris Norstad": https://www.af.mil/About-Us/Biographies/Display/Article/106085/general-lauris-norstad
+71. US Bureau of the Census, Population Division, "Minnesota: Population of Counties by Decennial Census, 1900 to 1990", compiled by Richard L. Forstall, 1995 (1930 column; archived copy): https://web.archive.org/web/2010/http://www.census.gov/population/cencounts/mn190090.txt
+72. Wikipedia, "Arrowhead Region": https://en.wikipedia.org/wiki/Arrowhead_Region
+73. Wikipedia, "Iron Range": https://en.wikipedia.org/wiki/Iron_Range
+74. Wikipedia, "Rochester, Minnesota" (1930 census, 20,621): https://en.wikipedia.org/wiki/Rochester,_Minnesota
+75. Wikipedia, "St. Cloud, Minnesota" (1930 census, 21,000): https://en.wikipedia.org/wiki/St._Cloud,_Minnesota
+76. Wikipedia, "Winona, Minnesota" (1930 census, 20,850): https://en.wikipedia.org/wiki/Winona,_Minnesota
+77. Wikipedia, "Hibbing, Minnesota" (1930 census, 15,666): https://en.wikipedia.org/wiki/Hibbing,_Minnesota
+78. Wikipedia, "Virginia, Minnesota" (1930 census, 11,963): https://en.wikipedia.org/wiki/Virginia,_Minnesota
+79. Wikipedia, "Mankato, Minnesota" (1930 census, 14,039): https://en.wikipedia.org/wiki/Mankato,_Minnesota
+80. Wikipedia, "Austin, Minnesota" (1930 census, 12,276): https://en.wikipedia.org/wiki/Austin,_Minnesota
 
 **Gaps for a follow-up pass:** legislature seat counts for 1935; 1930 populations of cities below the top three;
 total Guard strength and the full 1936 order of battle (the Adjutant General's biennial report for 1934 to 1936
@@ -294,3 +304,51 @@ Independent fact-check pass, December 2026. Each claim was re-read against its s
 23. Duluth lynchings: 15 June 1920, three named victims, rioting convictions only, Mason pardoned 2020, anti-lynching law April 1921, the Francises [58]: confirmed; mob size corrected to an estimated 1,000 to 10,000.
 
 Template check: all 11 sections are present. Lore check (section 10): no New Deal agency or law is used (the CCC and the Armory's federal grant are explicitly noted as absent); the governor is Olson, really in office in January 1936; the sensitive-history side branch offers both directions, with lasting costs on the exclusion path and no reward for violence. Judgement calls left for the lore owner: making Minnesota one of the lore's two states where the Guard faced federal troops in 1934; putting the Fort Snelling regulars on the state payroll in 1935, before the lore's December 1935 dissolution; and framing Farmer-Labor as the Minnesota arm of the 1932 third ticket.
+
+## 12. Regions
+
+Regions pass, 21 December 2026, for the regional map in docs/design/regions.md. County figures are the 1930 column of
+the Census Bureau's county table [71]; city figures are from section 1 and [74] to [80].
+
+**Recognised sections in the 1930s.** **The Range**, or Iron Range, is the mining country of the north-east: the
+Mesabi (largely in Itasca and St. Louis counties), the Vermilion (St. Louis and Lake), the Cuyuna (largely in Crow
+Wing) and the Gunflint (the far north of Cook County) [73][41]. The **Arrowhead** is the wider north-eastern
+triangle: Carlton, Cook, Lake and St. Louis at its core, with Aitkin, Itasca and Koochiching often included; the
+name was in use by 1927, when "The Arrowhead Country" appeared on an American Legion medal at Hibbing, after a 1924
+naming contest [72]. The **North Shore** of Lake Superior and the head of the lakes at Duluth belong to it.
+The **Twin Cities** are Minneapolis and St. Paul and their suburbs. The **Red River Valley** is the wheat
+country of the western border, and the north holds the Ojibwe lands of Red Lake and White Earth [60][61].
+Southern Minnesota is the dairy and corn country of Hormel, the Mayo Clinic and the Farm Holiday [25][44].
+
+**The Iron Range as a movement.** There was no historical Iron Range secession: the grievance was the Range's
+immigrant left against the steel trust that owned the mines and against Twin Cities control (section 5) [41][30].
+The counties that were the Range in 1936 are **St. Louis** (Hibbing 15,666, Virginia 11,963, Eveleth, Chisholm and
+Ely) [77][78][73], **Itasca** (the western Mesabi), **Lake** (the eastern Vermilion and the Two Harbors ore docks
+[44]) and **Crow Wing** (the Cuyuna, around Deerwood and Brainerd) [73]. Together they held 264,515 people in
+1930, of whom 101,463 lived in Duluth, the port city that handled the ore but was never "the Range" itself [71][3].
+Cook's Gunflint range was not a producer in 1936 **(unverified)**. Aitkin lies between the Cuyuna and the Mesabi and
+touches the Cuyuna's eastern edge [73]; it is included to keep the region in one piece.
+
+| Region | Counties | 1930 population | Share of state | Main city (1930) | Industry and resources | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| Twin Cities | Hennepin, Ramsey, Anoka, Washington, Dakota, Scott, Carver | 913,318 | 35.6% | Minneapolis (464,356); St. Paul (271,606, capital) | Flour milling, grain, the railway headquarters, Honeywell, Minneapolis-Moline, Fort Snelling, the 1934 strike [21][38][46][47][48] | **Confirmed.** Hennepin and Ramsey hold 804,506; the five suburban counties are the later seven-county metropolitan area, used here as a convenient line **(unverified)** as a 1930s usage |
+| Iron Range and Arrowhead | St. Louis, Lake, Cook, Itasca, Crow Wing, Carlton, Koochiching, Aitkin | 317,269 | 12.4% | Duluth (101,463) | Mesabi, Vermilion and Cuyuna ore, the Duluth Works at Morgan Park, the ore docks at Duluth and Two Harbors [41][42][44][45] | **Redrawn.** Carlton and Koochiching (core and usual Arrowhead counties [72]) and Aitkin (joining the Cuyuna to the Mesabi) added |
+| Southern Farm Belt | Goodhue, Wabasha, Winona, Houston, Fillmore, Olmsted, Dodge, Rice, Steele, Waseca, Mower, Freeborn, Faribault, Blue Earth, Le Sueur, Nicollet, Sibley, Brown, Watonwan, Martin, Jackson, Cottonwood, Redwood, Murray, Nobles, Rock, Pipestone, Lincoln, Lyon, Yellow Medicine, Lac qui Parle | 624,049 | 24.3% | Rochester (20,621) | Hormel at Austin (12,276), the Mayo Clinic, Winona (20,850) and Mankato (14,039), dairy and corn, the Farm Holiday [5][25][44][50][76][79][80] | **Confirmed.** The line is the Minnesota River; Rochester's figure is now sourced [74] |
+| Central and Red River | Stearns, Benton, Sherburne, Wright, Meeker, McLeod, Renville, Kandiyohi, Chippewa, Swift, Pope, Stevens, Big Stone, Traverse, Grant, Douglas, Otter Tail, Wilkin, Clay, Norman, Polk, Red Lake, Pennington, Marshall, Kittson, Roseau, Lake of the Woods, Beltrami, Clearwater, Mahnomen, Becker, Hubbard, Wadena, Todd, Morrison, Cass, Mille Lacs, Kanabec, Isanti, Chisago, Pine | 709,317 | 27.7% | St. Cloud (21,000) | Red River wheat, Camp Ripley near Little Falls, Red Lake and White Earth, the Northwest Angle [36][54][60][61] | **Confirmed.** St. Cloud's figure is now sourced [75] |
+
+Total 2,563,953, which matches the state's 1930 census total [71][2]. The **(unverified)** marks on Rochester and
+St. Cloud in docs/design/regions.md can go. Note that Winona (20,850) [76] was slightly larger than Rochester in
+1930, as the ranking in section 1 says; Rochester remains the better main city for the Mayo Clinic, but Winona is
+the larger town.
+
+**Border counties:**
+- **Crow Wing:** Brainerd and the Cuyuna. It is Iron Range by its mines [73] but only Arrowhead by the broadest definition [72]; placed with the Range so the Cuyuna stays with the other ranges.
+- **Aitkin:** see above; without it Crow Wing would not touch the rest of the region.
+- **Koochiching:** International Falls and the border forest; a usual Arrowhead county [72], placed there.
+- **Pine, Kanabec, Chisago and Isanti:** the east-central counties between the Twin Cities and Duluth; placed in the central region. Pine could join the Arrowhead.
+- **Wright, Sherburne and Chisago:** the metropolitan fringe, outside the seven-county line; placed in the central region with St. Cloud.
+- **Nicollet and Sibley:** north and west of the Minnesota River where it bends at Mankato, but in Mankato's farm country; placed in the south. McLeod and Renville, north of the river further on, went to the central region **(design)**.
+- **Lac qui Parle and Yellow Medicine:** on the south and west bank of the upper Minnesota; placed in the south with the south-western farm counties.
+- **Lake of the Woods:** includes the Northwest Angle [54]; placed with the north-west and Red Lake.
+
+Province counts per region were not checked against the 20 provinces of state 391.

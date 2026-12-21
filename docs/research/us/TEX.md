@@ -349,6 +349,16 @@ Added in the verification pass (66 and 69 to 72 opened and read; 67 and 68 seen 
 71. https://en.wikipedia.org/wiki/Grovey_v._Townsend
 72. https://en.wikipedia.org/wiki/Porvenir_massacre_(1918)
 
+Added in the regions pass (section 12), all opened and read:
+
+73. U.S. Bureau of the Census, "Population of Counties by Decennial Census: 1900 to 1990", Texas, compiled by Richard L. Forstall (1995); 1930 column, read through the Internet Archive copy: https://web.archive.org/web/2015/http://www.census.gov/population/cencounts/tx190090.txt
+74. Wikipedia city articles, historical population tables (1930 figures): https://en.wikipedia.org/wiki/Amarillo,_Texas , https://en.wikipedia.org/wiki/Wichita_Falls,_Texas , https://en.wikipedia.org/wiki/Beaumont,_Texas , https://en.wikipedia.org/wiki/Port_Arthur,_Texas , https://en.wikipedia.org/wiki/Galveston,_Texas , https://en.wikipedia.org/wiki/Austin,_Texas , https://en.wikipedia.org/wiki/Waco,_Texas , https://en.wikipedia.org/wiki/Corpus_Christi,_Texas , https://en.wikipedia.org/wiki/Laredo,_Texas , https://en.wikipedia.org/wiki/Brownsville,_Texas , https://en.wikipedia.org/wiki/Abilene,_Texas , https://en.wikipedia.org/wiki/San_Angelo,_Texas , https://en.wikipedia.org/wiki/Lubbock,_Texas , https://en.wikipedia.org/wiki/Texarkana,_Texas , https://en.wikipedia.org/wiki/Sherman,_Texas , https://en.wikipedia.org/wiki/Denison,_Texas , https://en.wikipedia.org/wiki/Tyler,_Texas
+75. Wikipedia, "List of regions of Texas" (the Comptroller's thirteen regions and county lists): https://en.wikipedia.org/wiki/List_of_regions_of_Texas
+76. Wikipedia, "Trans-Pecos": https://en.wikipedia.org/wiki/Trans-Pecos
+77. Wikipedia, "Texas Panhandle": https://en.wikipedia.org/wiki/Texas_Panhandle
+78. Federal Writers' Project, *Texas: A Guide to the Lone Star State* (1940), "Natural Setting" and tours; full text at the Internet Archive: https://archive.org/details/texasguidetolone00writrich
+79. Wikipedia, "West Texas Chamber of Commerce": https://en.wikipedia.org/wiki/West_Texas_Chamber_of_Commerce
+
 To consult in a second pass (Handbook of Texas, Texas State Historical Association; automated access was refused, so nothing here was used):
 - https://www.tshaonline.org/handbook/entries/allred-james-burr-v
 - https://www.tshaonline.org/handbook/entries/texas-national-guard
@@ -394,3 +404,80 @@ Lore and portrayal check of section 10:
   6. Chennault (raised in Louisiana), Eaker and Simpson were all stationed outside Texas in January 1936. They qualify only under the lore's "officers mostly followed their home states" rule, and Chennault may be claimed by Louisiana.
 
 Template check: all 11 sections are present, in order.
+
+## 12. Regions
+Regions pass, 21 December 2026, for the regional map in docs/design/regions.md. County populations are the 1930
+census figures as compiled by the Census Bureau [73]; city figures are from [5] for the five largest cities and from
+each city's historical population table for the rest [74].
+
+### Recognised sections in the 1930s
+- **The natural regions of the WPA guide (1940)**: the Coastal Prairie with the port cities (Galveston, Houston,
+  Texas City, Corpus Christi, Beaumont, Port Arthur); the Timber Belt of longleaf, shortleaf and loblolly pine, reaching
+  almost to the Red River; the Rio Grande Plain with the Lower Rio Grande Valley, "known chiefly for its winter gardens
+  and citrus fruit"; the Blacklands from the Red River southward, holding Fort Worth, Dallas, Waco, Austin and San
+  Antonio; the Central Hilly Region and the Central Plains; the Western High Plains (the Llano Estacado), divided into
+  the Panhandle High Plains and the South Plains; the Edwards Plateau; and Trans-Pecos Texas [78].
+- **The Panhandle**: the 26 northernmost counties on the latitude of Oklahoma [77]; the WPA guide uses the name
+  throughout [78]. Dust Bowl country [7][77].
+- **West Texas**: a recognised section with its own regional body, the West Texas Chamber of Commerce, founded at
+  Fort Worth in December 1918 and active until 1988 [79]. The WPA guide places Anson "in the Abilene district" of west Texas
+  and lists West Texas museums at Lubbock and San Angelo [78]. The chamber's exact area in the 1930s was not found **(unverified)**.
+- **East Texas**: the pine country and, from 1930, the East Texas oil field [38][78].
+- **The Trans-Pecos**: Texas west of the Pecos, defined by the geologist Robert T. Hill in 1887; nine counties
+  (Brewster, Culberson, El Paso, Hudspeth, Jeff Davis, Pecos, Presidio, Reeves, Terrell) [76]. The WPA guide calls
+  it "a triangular area as large as West Virginia" [78].
+- **The Hill Country** and **South Texas** both appear in the WPA guide as names [78]. The Permian Basin appears
+  only as a geological term [78]; as the name of an oil region in 1936 it stays **(unverified)**.
+- **Modern planning regions**: the Comptroller's thirteen regions [75] were used as the starting grouping for the
+  county lists below, then adjusted to the proposal. They are a modern scheme, not a 1930s one.
+
+### Regions
+| Region | Counties | 1930 population | Share of state | Main city (1930) | Industry and resources | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| Gulf Coast and East Texas | Anderson, Angelina, Austin, Brazoria, Camp, Cass, Chambers, Cherokee, Colorado, Delta, Fort Bend, Franklin, Galveston, Gregg, Hardin, Harris, Harrison, Henderson, Hopkins, Houston, Jasper, Jefferson, Liberty, Marion, Matagorda, Montgomery, Morris, Nacogdoches, Newton, Orange, Panola, Polk, Rains, Rusk, Sabine, San Augustine, San Jacinto, Shelby, Smith, Titus, Trinity, Tyler, Upshur, Van Zandt, Walker, Waller, Wharton, Wood (48) | 1,512,415 | 26.0% | Houston (292,352) [5]; Beaumont 57,732, Galveston 52,938, Port Arthur 50,902, Tyler 17,113 [74] | The port of Houston and the ship channel refineries [41]; Humble Oil and Hughes Tool [39][40]; the East Texas field in Rusk, Gregg, Smith and Upshur [38]; Kirby Lumber in the pine belt [12] | **Confirmed**. The WPA guide's Coastal Prairie and Timber Belt [78] |
+| Red River and the Plains | Andrews, Archer, Armstrong, Bailey, Baylor, Borden, Bowie, Briscoe, Brown, Callahan, Carson, Castro, Childress, Clay, Cochran, Coke, Coleman, Collingsworth, Comanche, Concho, Cooke, Cottle, Crane, Crockett, Crosby, Dallam, Dawson, Deaf Smith, Dickens, Donley, Eastland, Ector, Fannin, Fisher, Floyd, Foard, Gaines, Garza, Glasscock, Gray, Grayson, Hale, Hall, Hansford, Hardeman, Hartley, Haskell, Hemphill, Hockley, Howard, Hutchinson, Irion, Jack, Jones, Kent, King, Knox, Lamar, Lamb, Lipscomb, Loving, Lubbock, Lynn, Martin, McCulloch, Menard, Midland, Mitchell, Montague, Moore, Motley, Nolan, Ochiltree, Oldham, Parmer, Potter, Randall, Reagan, Red River, Roberts, Runnels, Schleicher, Scurry, Shackelford, Sherman, Stephens, Sterling, Stonewall, Sutton, Swisher, Taylor, Terry, Throckmorton, Tom Green, Upton, Ward, Wheeler, Wichita, Wilbarger, Winkler, Yoakum, Young (102) | 1,358,757 | 23.3% | Amarillo (43,132) [74]; Wichita Falls 43,690, San Angelo 25,308, Abilene 23,175, Lubbock 20,520, Texarkana 16,602, Sherman 15,713, Denison 13,850 [74] | Panhandle wheat and South Plains cotton [78]; the Dust Bowl [7][77]; Panhandle gas, Wichita Falls oil and the Permian Basin field **(unverified)**; the Denison bridge of 1931 [45] | **Redrawn** (extended). The proposal named only the Red River counties and the Panhandle; the rest of West Texas (South Plains, Rolling Plains, the Abilene and San Angelo country and the Permian Basin east of the Pecos) was unassigned and joins here. The **Stake** is intact: every Texas county on the Red River, Bowie to the Panhandle, is in it |
+| Dallas, Fort Worth and Central Texas | Bastrop, Bell, Bosque, Brazos, Burleson, Burnet, Caldwell, Collin, Coryell, Dallas, Denton, Ellis, Erath, Falls, Fayette, Freestone, Grimes, Hamilton, Hays, Hill, Hood, Hunt, Johnson, Kaufman, Lampasas, Lee, Leon, Limestone, Madison, McLennan, Milam, Mills, Navarro, Palo Pinto, Parker, Robertson, Rockwall, San Saba, Somervell, Tarrant, Travis, Washington, Williamson, Wise (44) | 1,736,392 | 29.8% | Dallas (260,475) [5]; Fort Worth 163,447 [5], Austin 53,120, Waco 52,848 [74] | Blackland cotton [78]; the commercial core and the Centennial [51]; the capital; the 36th Division's headquarters at Fort Worth [20] | **Confirmed**. The largest region by people |
+| San Antonio and the South | Aransas, Atascosa, Bandera, Bee, Bexar, Blanco, Brooks, Calhoun, Cameron, Comal, DeWitt, Dimmit, Duval, Edwards, Frio, Gillespie, Goliad, Gonzales, Guadalupe, Hidalgo, Jackson, Jim Hogg, Jim Wells, Karnes, Kendall, Kenedy, Kerr, Kimble, Kinney, Kleberg, La Salle, Lavaca, Live Oak, Llano, Mason, Maverick, McMullen, Medina, Nueces, Real, Refugio, San Patricio, Starr, Uvalde, Val Verde, Victoria, Webb, Willacy, Wilson, Zapata, Zavala (51) | 1,045,141 | 17.9% | San Antonio (231,542) [5]; Laredo 32,618, Corpus Christi 27,741, Brownsville 22,021 [74] | Fort Sam Houston, Kelly and Randolph fields [28][29][30]; the Hill Country Germans [57]; the Lower Rio Grande Valley's winter vegetables and citrus [78]; Edwards Plateau ranching [78] | **Confirmed** |
+| El Paso and the Trans-Pecos | Brewster, Culberson, El Paso, Hudspeth, Jeff Davis, Pecos, Presidio, Reeves, Terrell (9) | 172,010 | 3.0% | El Paso (102,421) [5] | Fort Bliss (section 4); the Rio Grande and Elephant Butte water (section 8); the Chamizal [56]; silver at Shafter [78] | **Confirmed**, as Hill's nine-county Trans-Pecos [76]. The **Stake** is intact. El Paso County holds 131,597 of its 172,010 people |
+
+The five regions sum to 5,824,715, the state's 1930 total [5][73]. The 254 county figures agree with that total
+exactly. Wikipedia's Dallas article gives 269,475 for 1930; its 1930 census article [5] and the dossier give
+260,475, which is used here.
+
+Wichita Falls (43,690) was slightly larger than Amarillo (43,132) in 1930 [74]. The proposal names Amarillo as the
+main city of Red River and the Plains; either works, but Wichita Falls sits on the Red River stake itself.
+
+Red River and the Plains is now the largest region by area and county count (102 of 254). If it takes too many
+provinces, the Permian Basin and Concho valley counties east of the Pecos (Andrews, Borden, Coke, Concho, Crane,
+Crockett, Dawson, Ector, Gaines, Glasscock, Howard, Irion, Loving, Martin, McCulloch, Menard, Midland, Reagan,
+Schleicher, Sterling, Sutton, Tom Green, Upton, Ward and Winkler; 162,612 people) can move to the Trans-Pecos region,
+making it a West Texas region of 334,622 and leaving Red River and the Plains at 1,196,145. Neither stake is touched
+by that move.
+
+The proposal's three-city rivalry [51] holds: Houston, Dallas and San Antonio each anchor a region, and the WPA
+guide's natural regions [78] match the five-way split closely. One difference: the guide's Blacklands run from the Red
+River to San Antonio, so the line between the Central and Southern regions along the Balcones escarpment is a choice
+of where Austin's and San Antonio's hinterlands meet, not a natural boundary.
+
+### Border counties
+- **Bowie, Red River, Lamar**: pine and prairie country that the modern scheme counts as north-east Texas [75].
+  Placed in Red River and the Plains because they front the Red River and Bowie holds Texarkana, the Arkansas stake.
+  This makes the region a long strip from Texarkana to the Panhandle.
+- **Fannin, Grayson, Cooke**: Blacklands counties tied to Dallas [75][78]. Placed in Red River and the Plains as the
+  proposal asks; Grayson holds Denison and the 1931 bridge [45].
+- **Delta, Hopkins, Titus, Franklin**: between the Red River tier and the pine belt. They do not touch the river, so
+  they stay in Gulf Coast and East Texas.
+- **Pecos, Reeves, Terrell**: Trans-Pecos by Hill's definition [76], though the modern scheme counts them in West
+  Texas [75] and Pecos County's oil belongs to the Permian Basin **(unverified)**. Placed in the Trans-Pecos.
+- **Brown, Coleman, Comanche, Eastland, Jack, Runnels, Stephens, Young**: the Central Plains and Cross Timbers [78],
+  between Fort Worth and Abilene. Placed in Red River and the Plains with the rest of the modern North-West region
+  [75]; they could join Dallas, Fort Worth and Central Texas.
+- **Crockett, Sutton, Schleicher, Menard, McCulloch**: Edwards Plateau ranch country [78]. Placed with San Angelo in
+  Red River and the Plains; they could go to San Antonio and the South.
+- **Kimble, Mason, Llano, Blanco**: Hill Country counties, placed in San Antonio and the South with the German
+  settlements [57]. **Burnet** went to Central Texas with Austin.
+- **Fayette, Bastrop, Caldwell, Hays**: German and Czech farm counties between Austin and San Antonio (Schulenburg
+  lies in Fayette [57]). Placed in Central Texas with Austin.
+- **Victoria, Calhoun, Jackson, Lavaca**: coastal counties between Houston and Corpus Christi. Placed in San Antonio
+  and the South with the Coastal Bend [75]; **Wharton, Matagorda, Colorado** went to the Gulf Coast.
+- **Walker, Montgomery** (Gulf Coast) and **Brazos, Grimes** (Central): the line north of Houston.

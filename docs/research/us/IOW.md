@@ -270,6 +270,9 @@ Everything in this section is invented for the mod and follows docs/lore.md. Eac
 66. Otago Daily Times, 29 April 1933, wire report (Papers Past, seen in search results): https://paperspast.natlib.govt.nz/newspapers/ODT19330429.2.67
 67. The Generals of WWII, "Grahl, Charles Harry": https://generals.dk/general/Grahl/Charles_Harry/USA.html
 68. The Generals of WWII, "Hollar, Gordon Cloyd" (seen in search summary): https://generals.dk/general/Hollar/Gordon_Cloyd/USA.html
+69. US Bureau of the Census, Population Division, "Iowa: Population of Counties by Decennial Census, 1900 to 1990", compiled by Richard L. Forstall, 1995 (1930 column; archived copy; the file spells the county "Pottawattami"): https://web.archive.org/web/2010/http://www.census.gov/population/cencounts/ia190090.txt
+70. Iowa Geological Survey, "Northwest Iowa Plains" (with the Loess Hills, the Des Moines Lobe, the Southern Iowa Drift Plain and the Iowan Surface): https://iowageologicalsurvey.uiowa.edu/iowa-geology/landforms-iowa/northwest-iowa-plains
+71. Wikipedia, "Siouxland" (name coined by Frederick Manfred in 1946): https://en.wikipedia.org/wiki/Siouxland
 
 ## Verification
 Independent check, December 2026. Sources 55 to 68 were missing from the list (cited in the text but never listed) and have been added from pages opened in this pass.
@@ -296,3 +299,38 @@ Independent check, December 2026. Sources 55 to 68 were missing from the list (c
 - Highway Safety Patrol beginning patrols on 28 July 1935 with about 50 patrolmen: confirmed [64].
 - Template: all 11 sections present.
 - Lore check of section 10: no New Deal agencies or laws used; Herring is the January 1936 governor; the rights branch models costs for entrenchment and the unrest mechanic never rewards repression. Judgement calls left for review: the "ever-normal granary" capstone recasts an idea that became federal law in 1938 as a state institution; Herring's real martial law of April 1933 sits after the point of divergence while the lore says Plains governors sided with the farmers, so the Le Mars spirit should present the crackdown as contested; the women's auxiliary training centre at Fort Des Moines is a 1942 federal idea used as a late focus.
+
+## 12. Regions
+
+Regions pass, 21 December 2026, for the regional map in docs/design/regions.md. County figures are the 1930 column of
+the Census Bureau's county table [69]; city figures are from section 1.
+
+**Recognised sections in the 1930s.** Iowa had fewer named sections than most states; people placed themselves by
+river and by city. The two river fronts are the clearest: the Mississippi towns of the east (Dubuque, Clinton,
+Davenport, Muscatine, Burlington, Keokuk) and the Missouri towns of the west (Sioux City and Council Bluffs) [41][8].
+The Cedar valley carries Waterloo and Cedar Rapids [6][7]. The southern coalfield was the state's mining country,
+already declining by 1927, when the Consolidation company town of Buxton in Monroe County closed its last mine [26]. North-west Iowa is a distinct landscape,
+higher, drier and less timbered than the rest, with the Loess Hills along the Missouri and the Des Moines Lobe
+across the north-centre [70]. "Siouxland" for the Sioux City country is later: Frederick Manfred coined it in 1946
+[71], so it is not used here. The farm revolt drew its own map: the Cow War in Cedar County in the east, and the
+Farm Holiday blockades and the Le Mars attack in the north-west (section 5) [19][20][65].
+
+| Region | Counties | 1930 population | Share of state | Main city (1930) | Industry and resources | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| Central Iowa | Polk, Dallas, Warren, Madison, Story, Boone, Jasper, Marshall, Poweshiek, Tama, Grundy, Hardin, Hamilton, Webster, Wright, Franklin, Cerro Gordo, Worth, Winnebago, Hancock, Kossuth, Emmet, Palo Alto, Pocahontas, Humboldt, Calhoun, Greene, Guthrie, Adair, Union, Clarke, Lucas, Marion, Mahaska, Keokuk, Wapello, Monroe, Appanoose, Wayne, Decatur, Ringgold, Davis | 1,004,502 | 40.7% | Des Moines (142,559, capital) | The capital and insurance, Fort Des Moines and Camp Dodge, Maytag at Newton, the southern coalfield (Appanoose, Monroe, Wapello, Mahaska, Lucas, Wayne and Davis, held to be the coal counties **(unverified)** as a list, had 146,180 people), the Meskwaki Settlement in Tama County [3][26][27][31][46] | **Confirmed**, extended north to the Minnesota line to cover north-central Iowa |
+| Eastern Iowa | Allamakee, Winneshiek, Howard, Chickasaw, Mitchell, Floyd, Butler, Bremer, Fayette, Clayton, Dubuque, Delaware, Buchanan, Black Hawk, Benton, Linn, Jones, Jackson, Clinton, Cedar, Scott, Muscatine, Johnson, Iowa, Washington, Louisa, Des Moines, Henry, Jefferson, Van Buren, Lee | 871,332 | 35.3% | Davenport (60,751) | Deere and Rath at Waterloo, Collins and Quaker Oats at Cedar Rapids (56,097), Dubuque (41,679), the Mississippi towns [5][6][7][9][40][42] | **Confirmed** |
+| Western Iowa | Lyon, Osceola, Dickinson, Clay, O'Brien, Sioux, Plymouth, Cherokee, Buena Vista, Sac, Ida, Woodbury, Monona, Crawford, Carroll, Harrison, Shelby, Audubon, Pottawattamie, Cass, Mills, Montgomery, Adams, Fremont, Page, Taylor | 595,105 | 24.1% | Sioux City (79,183) | Packing at Sioux City, the Union Pacific at Council Bluffs (42,048), the Farm Holiday blockades and Le Mars 1933, martial law in Plymouth and Crawford [4][8][19][41][49][65] | **Confirmed** |
+
+Total 2,470,939, which matches the state's 1930 census total [69][2]. All three proposed regions are real
+sections; only their edges are drawn here. Each is large enough to split further, but Iowa has no dispute stake
+and three regions keep its fronts simple.
+
+**Border counties:**
+- **Carroll, Audubon, Adams and Taylor:** on the edge of the Missouri slope; placed in the west because their trade and railways run to Council Bluffs and Omaha rather than Des Moines **(design)**.
+- **Ringgold:** south-west Iowa by position, but placed in the centre with the southern-tier counties east of it **(design)**.
+- **Emmet, Palo Alto, Kossuth and Pocahontas:** the Des Moines Lobe lake and prairie country [70]; placed in the centre with Fort Dodge and Mason City rather than the north-west.
+- **Cerro Gordo and Worth:** Mason City drains to the Cedar but is the hub of north-central Iowa; kept in the centre. Mitchell, Floyd and Butler, upstream on the Cedar from Waterloo, went east.
+- **Tama, Grundy, Poweshiek and Keokuk:** the line between the Cedar and Iowa valleys and the centre; placed in the centre so Eastern Iowa ends at Benton, Iowa and Washington counties **(design)**.
+- **Wapello and Davis:** Ottumwa sits in the southern coal country **(unverified)**; placed in the centre with the coal counties, as proposed. Jefferson and Van Buren went east with the Mississippi towns of the south-east corner.
+
+Province counts per region were not checked against the 16 provinces of state 392.

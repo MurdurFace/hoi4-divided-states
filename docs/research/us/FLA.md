@@ -313,6 +313,10 @@ Several facts above came through search-result summaries of these pages and not 
 73. https://vanfleetfoundation.org/?p=9396 (Van Fleet Foundation biography; the San Diego posting is also given on his Find a Grave memorial)
 74. https://www.presidency.ucsb.edu/documents/address-rollins-college-florida-receiving-honorary-degree (address at Rollins College, 23 March 1936)
 75. https://www.facingsouth.org/kkk-vs-labor-sampler (Southern Exposure, 1980, on the Norman disappearance and the grand jury)
+76. Richard L. Forstall, *Population of Counties by Decennial Census: 1900 to 1990*, US Bureau of the Census, 1995, Florida table: https://www.census.gov/population/cencounts/fl190090.txt (the original link is dead; read from the Internet Archive copy, http://web.archive.org/web/2010/http://www.census.gov/population/cencounts/fl190090.txt). The source of [3]; 1930 column used for every county figure in section 12.
+77. https://en.wikipedia.org/wiki/Big_Bend_(Florida) (Middle Florida as the area between the Apalachicola and Suwannee rivers) and https://cms.leoncountyfl.gov/leadingtheway/History (Leon County: Tallahassee as the hub of Middle Florida, Pensacola the principal city of West Florida, St. Augustine of East Florida)
+78. https://en.wikipedia.org/wiki/North_Florida (no official boundaries; county list in its navigation box)
+79. https://myfloridahistory.org/node/2223 and https://en.wikipedia.org/wiki/Florida_State_Fair (the South Florida Fair at Tampa, founded 1904, later the South Florida Fair and Gasparilla Carnival)
 
 Further reading not opened in this session: Robert P. Ingalls, "The Tampa Flogging Case", Florida Historical Quarterly 56 (1977), https://stars.library.ucf.edu/fhq/vol56/iss1/4 ; State Archives of Florida governors' guide, https://floridamemory.com/learn/research-tools/guides/governors/sholtz.php
 
@@ -352,3 +356,35 @@ Lore check of section 10:
 - Judgement calls left for the designers: (a) Mary McLeod Bethune is kept on her pre-1936 standing, which seems sound; (b) "Wings of Gold" and the Panhandle bombing range rest on federal measures of 1935 (the naval aviation cadet programme and an Air Corps range set up in June 1935), a year in which the lore has Washington unable to pay the Army; (c) the Brighton reservation's government cattle herd of 1934 came from federal relief stock; (d) the Keys relief camps are removed, so the hurricane event should not mention veteran deaths; (e) Camp Blanding would be named for a general still in command; (f) Shoemaker's backstory mentions endorsing New Deal candidates; (g) using Lowry as a fascist leader is an extrapolation from his later politics and must stay labelled as such.
 
 Template check: all eleven sections are present, in order.
+
+## 12. Regions
+Regions pass, 21 December 2026, for docs/design/regions.md. County figures are the 1930 census as tabulated by the Census Bureau [76], the same figures as [3]. Florida had its present 67 counties by 1930 (Gilchrist, Gulf, Indian River and Martin were all created in 1925) [76].
+
+### Sections recognised in the 1930s
+- **West Florida**: the old name for everything west of the Apalachicola River, with Pensacola as its principal city [77]; the Republic of West Florida of 1810 gives it a separate tradition [60], and Alabama's interest in it is the West Florida dispute (section 8). The strongest regional identity in the state.
+- **Middle Florida**: the plantation country between the Apalachicola and Suwannee rivers, with Tallahassee as its hub [77]. A nineteenth-century name; how far it was still in use in the 1930s was not established **(unverified)**.
+- **East Florida**: historically St. Augustine's half of the colony [77]; by the 1930s the north-east was Jacksonville's railway and port hinterland [3][39].
+- **North against the peninsula**: the political division of the period, with apportionment by county keeping power in the rural north while the peninsula held the people [10] (section 5).
+- **South Florida** had a wider meaning than today: Tampa's fair, founded in 1904, was the South Florida Fair, later the South Florida Fair and Gasparilla Carnival [79]. The modern three-way North, Central and South Florida has no official boundaries [78]; when "Central Florida" settled as a name for the Orlando and Tampa citrus belt was not established **(unverified)**.
+- Economic sections the dossier already records: the **Bone Valley** phosphate district of Polk and Hillsborough [37], the citrus belt [42], the Lake Okeechobee sugar country **(unverified)**, and the **Keys** [4][41].
+
+### Regions
+| Region | Counties | 1930 population | Share of state | Main city (1930) | Industry and resources | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| West Florida | Bay, Calhoun, Escambia, Gulf, Holmes, Jackson, Okaloosa, Santa Rosa, Walton, Washington (10) | 171,794 | 11.7% | Pensacola (31,579) [2] | Naval Air Station Pensacola [47]; the Valparaiso field that became Eglin [49]; the du Pont trust's St. Joe Paper mill at Port St. Joe (opened 1938) [18]; timber | **Confirmed** as the West Florida **Stake**, widened to every county west of the Apalachicola |
+| North Florida | Alachua, Baker, Bradford, Clay, Columbia, Dixie, Duval, Flagler, Franklin, Gadsden, Gilchrist, Hamilton, Jefferson, Lafayette, Leon, Levy, Liberty, Madison, Marion, Nassau, Putnam, St. Johns, Suwannee, Taylor, Union, Wakulla (26) | 476,562 | 32.5% | Jacksonville (129,549); Tallahassee (capital) | Railway gateway and port of Jacksonville, the Florida East Coast Railway's base at St. Augustine [39]; the plantation country round Tallahassee [65]; Camp Blanding in Clay County (1939) [50] | **Confirmed** |
+| Tampa Bay and Central | Brevard, Citrus, DeSoto, Hardee, Hernando, Highlands, Hillsborough, Lake, Manatee, Orange, Osceola, Pasco, Pinellas, Polk, Sarasota, Seminole, Sumter, Volusia (18) | 540,240 | 36.8% | Tampa (101,161); St. Petersburg 40,425, Orlando 27,330 [2] | Ybor City cigars [11]; Bone Valley phosphate [37]; citrus [42]; Tampa Shipbuilding [43]; Daytona Beach, Sholtz's home town [6] | **Confirmed** |
+| South Florida and the Keys | Broward, Charlotte, Collier, Dade, Glades, Hendry, Indian River, Lee, Martin, Monroe, Okeechobee, Palm Beach, St. Lucie (13) | 279,615 | 19.0% | Miami (110,637); West Palm Beach 26,610, Key West 12,831 [2] | Pan American's Miami gateway [38]; the wrecked Key West Extension [39][41]; winter tourism [14]; sugar at Clewiston **(unverified)** | **Confirmed** |
+
+Total 1,468,211, which matches the state's 1930 census total in section 1 [2][3] and the county table [76].
+
+The four regions follow real lines: West Florida is a historic section with a fixed river boundary, and North Florida joins Middle Florida to Jacksonville's north-east, which is the "rural north" of the period's politics [10]. The split of the peninsula into Tampa Bay and Central and South Florida is the modern framing [78], not a 1930s one, but it follows the three big cities [2] and the economic districts above, so no region needs redrawing. The largest county was Duval (155,503), only just ahead of Hillsborough (153,519) and Dade (142,955) [3], so the three peninsula and north-east regions are evenly matched in their cities.
+
+### Border counties
+- **Franklin and Liberty** (6,283 and 4,067): Panhandle counties, but east of the Apalachicola, so in Middle Florida and North Florida, not West Florida [77]. Gulf and Calhoun are west of the river and go with West Florida. The proposal's "Jackson, Gulf" eastern edge is kept.
+- **Marion** (Ocala, 29,578) and **Levy** (12,456): in today's North Florida list [78]; Marion's citrus and horse country could also sit in Central Florida. Kept in the north.
+- **Volusia** (Daytona Beach, 42,757): an east-coast county on the Florida East Coast line; placed in Central Florida, where modern usage puts it. It could go to North Florida with St. Johns and Flagler.
+- **Brevard and Indian River** (13,283 and 6,724): the Indian River citrus coast. Brevard went to Central Florida, Indian River with St. Lucie and Martin to South Florida.
+- **Lee and Charlotte** (Fort Myers, 14,990 and 4,013): the south-west coast, placed in South Florida; Charlotte could go to Central Florida with Sarasota and DeSoto.
+- **Okeechobee, Glades, Hendry**: the lake and sugar country, placed in South Florida as the proposal names Okeechobee there; Highlands (9,192) went to Central Florida.
+- The base state has 16 provinces; province counts per region were not checked.
