@@ -5,6 +5,10 @@ Paste the newest entry into the Workshop change notes box when uploading.
 ## 0.4.0 — movements and the federal remnant (draft, untested)
 
 - Wyoming's governor, Leslie Miller, now has his portrait (45 of 49 leaders).
+- Starting spirits reviewed for every state: about eighty corrections to facts, dates and wording against the research
+  files. Spirits tied to disfranchisement and repression are now plain costs with no bonus, and those for Texas and
+  Louisiana now cost as much as their neighbours'. Starts that were too harsh are eased: Rhode Island, Pennsylvania,
+  South Carolina, Missouri and Tennessee.
 - Twelve cross-state movements, each with a strength in every state: Share Our Wealth, Social Justice, Farmer-Labor,
   Production for Use, the Townsend clubs, the industrial unions, the business federation, the veterans' leagues,
   the far right, the Communist left, civil rights and Technocracy.
