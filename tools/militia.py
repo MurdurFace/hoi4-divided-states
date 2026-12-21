@@ -71,6 +71,7 @@ def build(c) -> None:
             f"\t\tavailable = {{ NOT = {{ has_idea = {SPIRIT} }} has_manpower > {s['manpower'] * s['divisions'] - 1} }}",
             f"\t\tcost = {cost}", "\t\tfire_only_once = no",
             "\t\tcomplete_effect = {",
+            f'\t\t\tlog = "DSA-LOG [GetDateText] militia muster {k + 1} by [ROOT.GetTag]"',
             f"\t\t\t{raise_units(s['divisions'])}",
             f"\t\t\tevery_neighbor_country = {{ limit = {{ {p}_is_state_nation = yes }} country_event = {{ id = {ns}.1 days = 1 }} }}",
             "\t\t}",
@@ -101,6 +102,7 @@ def build(c) -> None:
         # Checked again here: several neighbours can muster on one day, and the option's trigger is read when the
         # events arrive, before any answer has added the spirit.
         f"\t\tif = {{ limit = {{ NOT = {{ has_idea = {SPIRIT} }} NOT = {{ check_variable = {{ {COUNT} > {len(costs) - 1} }} }} }} "
+        f'log = "DSA-LOG [GetDateText] militia answer to [FROM.GetTag] by [ROOT.GetTag]" '
         f"{raise_units(s['answer_divisions'])} }}", "\t}",
         "\toption = {", f"\t\tname = {ns}.1.b", "\t\tai_chance = { base = 35 }", "\t\tadd_war_support = 0.02", "\t}",
         "\toption = {", f"\t\tname = {ns}.1.c", "\t\tai_chance = { base = 40 }", "\t\tadd_stability = 0.01", "\t}",

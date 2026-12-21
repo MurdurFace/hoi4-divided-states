@@ -19,6 +19,7 @@ carries dsa_dsp_<id>_attacker. Events are numbered dsa_dispute.<n*10 + k> for th
 from __future__ import annotations
 
 import datetime
+import re
 import tomllib
 
 from common import DATA, ROOT
@@ -27,6 +28,18 @@ WON, LOST, STANDOFF = "dsa_dispute_won_spirit", "dsa_dispute_lost_spirit", "dsa_
 KINDS = {"territory", "prize", "water"}
 WATER_WON, WATER_LOST = "dsa_water_rights_won_spirit", "dsa_water_rights_lost_spirit"
 PRIZES = {"industrial_complex", "dockyard"}
+
+
+def add_decision_logs(lines: list[str], log) -> list[str]:
+    """Put a log line naming the decision at the top of every complete_effect."""
+    out, name = [], ""
+    for line in lines:
+        m = re.match(r"\t(\w+) = \{$", line)
+        name = m.group(1) if m else name
+        out.append(line)
+        if line.strip() == "complete_effect = {":
+            out.append(f"\t\t\t{log(f'decision {name}')}")
+    return out
 
 
 def build(c) -> None:
@@ -93,6 +106,10 @@ def build(c) -> None:
         stake = disputes[did].get("stake")
         return f"{them} = {{ owns_state = {stake} }}" if stake else ""
 
+    def log(what: str) -> str:
+        """A line in game.log for the observer runs: grep it for "DSA-LOG". The game date is filled in by the game."""
+        return f'log = "DSA-LOG [GetDateText] {what}"'
+
     def flag(did: str, what: str) -> str:
         return f"{p}_dsp_{did}_{what}"
 
@@ -136,7 +153,7 @@ def build(c) -> None:
     def win(did: str, winner: str, loser: str) -> str:
         return (f"{winner} = {{ add_timed_idea = {{ idea = {WON} days = {s['outcome_days']} }} }} "
                 f"{loser} = {{ add_timed_idea = {{ idea = {LOST} days = {s['outcome_days']} }} }} "
-                f"{spoils(did, winner, loser)} {flag(did, 'settle')} = yes")
+                f"{spoils(did, winner, loser)} {log(f'{did} won {winner} lost {loser}')} {flag(did, 'settle')} = yes")
 
     def press(did: str, us: str, them: str) -> str:
         claims = " ".join(f"if = {{ limit = {{ NOT = {{ owns_state = {sid} }} }} add_state_claim = {sid} }}" for sid in target(did, them))
@@ -170,7 +187,7 @@ def build(c) -> None:
         def check(us: str, them: str, did=did, i=i) -> str:
             return (
                 # The war ended some other way (a capitulation, an annexation, a peace conference): close the dispute.
-                f"if = {{ limit = {{ NOT = {{ has_war_with = {them} }} }} {flag(did, 'settle')} = yes }} "
+                f"if = {{ limit = {{ NOT = {{ has_war_with = {them} }} }} {log(f'{did} war ended outside the dispute {us} {them}')} {flag(did, 'settle')} = yes }} "
                 f"else = {{ "
                 f"if = {{ limit = {{ has_country_flag = {flag(did, 'attacker')} NOT = {{ has_global_flag = {flag(did, 'truce_wait')} }} }} "
                 f"set_global_flag = {{ flag = {flag(did, 'truce_wait')} value = 1 days = 14 }} country_event = {{ id = {ns}.{i * 10 + 4} }} }} "
@@ -200,7 +217,7 @@ def build(c) -> None:
         a, b = d["parties"]
 
         def lose(us: str, them: str, did=did) -> str:
-            return f"if = {{ limit = {{ has_war_with = {them} }} {end_war(them, us)} {win(did, them, us)} }}"
+            return f"if = {{ limit = {{ has_war_with = {them} }} {log(f'{did} capitulated {us}')} {end_war(them, us)} {win(did, them, us)} }}"
         capitulate.append(f"\t\t\tif = {{ limit = {{ has_global_flag = {flag(did, 'war')} OR = {{ tag = {a} tag = {b} }} }} {vs(did, lose)} }}")
 
     parties = sorted({t for d in disputes.values() for t in d["parties"]})
@@ -308,6 +325,7 @@ def build(c) -> None:
             c.loc += [f' {name}: "Break with the Bloc: {d["name"]}"',
                       f' {name}_desc: "No bloc is worth giving way to [{them}.GetName]. If we lead it, they are out; if not, we are."']
     dec.append("}")
+    dec = add_decision_logs(dec, log)
     c.emit(f"common/decisions/{p}_disputes.txt", "\n".join(dec) + "\n")
     c.check_script("\n".join(dec), "tools/disputes.py decisions")
 
@@ -318,9 +336,13 @@ def build(c) -> None:
         return "\n".join(["country_event = {", f"\tid = {ns}.{eid}", f"\ttitle = {ns}.{eid}.t", f"\tdesc = {ns}.{eid}.d",
                           f"\tpicture = {pictures[kind]}", "\tis_triggered_only = yes", *options, "}\n"])
 
+    ids = list(disputes)
+
     def option(key: str, chance: str, *effects: str) -> str:
+        num = int(key.split(".")[1])
+        what = f"{ids[num // 10 - 1]} event {num % 10} option {key.rsplit('.', 1)[1]} by [ROOT.GetTag]"
         return "\n".join(["\toption = {", f"\t\tname = {key}", f"\t\tai_chance = {{ {chance} }}",
-                          *[f"\t\t{e}" for e in effects], "\t}"])
+                          f"\t\t{log(what)}", *[f"\t\t{e}" for e in effects], "\t}"])
 
     for i, (did, d) in enumerate(disputes.items(), 1):
         n = d["name"]
