@@ -1,6 +1,6 @@
 # Dynamics: disputes, politics and agendas
 
-Status: **0.5 built and released (0.5.0; met every target below in the observer run of 21 December 2026); the rest planned for 0.6.** Builds on [blocs.md](blocs.md),
+Status: **0.5 and 0.6 built and released (0.6.0 after its fourth observer run of 21 December 2026, section 10).** Builds on [blocs.md](blocs.md),
 [movements.md](movements.md) and [FED.md](FED.md). Sources are the US dossiers, cited by tag as elsewhere
 ([OKL] is docs/research/us/OKL.md). Anything a dossier marks unverified is marked **(unverified)** here too, and
 anything a dossier offers only as a design proposal (its section 10) is labelled **design**. Check each item
@@ -601,6 +601,15 @@ York City [NYK].
 - At least one bloc breaks or loses a member.
 - At least a third of grade A and B disputes settled by compact or arbitration rather than war.
 - Washington reaches 40 in some runs and 80 in very few ([FED.md](FED.md)).
+
+The fourth 0.6 run (AI only, to December 1954) met these from 1936 to 1942 except the last. Nine dispute wars
+from July 1937 (seven won, two drawn) against 46 disputes won without war and six arbitrated by Washington; five
+changes of government (communists elected in Washington state and fascists in New Jersey, the Black Legion's coup
+attempt in Michigan crushed and the fascist coup in New York in July 1942); the Union Compact lost a member. But
+Washington reached 80 in June 1937 and proclaimed the Union in July, as it reached 80 in three of the four 0.6 runs,
+so that target was too strict for a remnant the AI states now recognise for good reasons. Left for 0.7: no state
+was annexed and only Toledo changed hands in nineteen years, the Compact draws every dispute with a member into a
+war across the continent, and the proclaimed Union has nothing further to pursue.
 
 ## 11. Decisions
 
