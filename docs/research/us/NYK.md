@@ -599,6 +599,44 @@ Everything in this section is invented for the mod and follows docs/lore.md.
 74. https://en.wikipedia.org/wiki/Southern_Tier
 75. https://en.wikipedia.org/wiki/North_Country_(New_York)
 76. 1930 census figures from the historical population tables of https://en.wikipedia.org/wiki/Binghamton,_New_York , https://en.wikipedia.org/wiki/Troy,_New_York , https://en.wikipedia.org/wiki/Elmira,_New_York , https://en.wikipedia.org/wiki/Watertown,_New_York and https://en.wikipedia.org/wiki/Plattsburgh,_New_York
+77. https://en.wikipedia.org/wiki/Allegany_Reservation (historical population table and area)
+78. https://en.wikipedia.org/wiki/Cattaraugus_Reservation (with https://en.wikipedia.org/wiki/Cattaraugus_Reservation,_Erie_County,_New_York)
+79. https://en.wikipedia.org/wiki/Tonawanda_Reservation (area by county portion; the page's population figures are inconsistent)
+80. https://en.wikipedia.org/wiki/Tuscarora_Reservation
+81. https://en.wikipedia.org/wiki/Onondaga_Reservation
+82. https://en.wikipedia.org/wiki/St._Regis_Mohawk_Reservation
+83. https://en.wikipedia.org/wiki/Oil_Springs_Reservation
+84. US Bureau of the Census, *The Indian Population of the United States and Alaska* (1937), chapter 2, "Indians by Stock and Tribe": https://www2.census.gov/library/publications/decennial/1930/population-indians/1930sr-indians-ch02.pdf (read as OCR text)
+85. https://en.wikipedia.org/wiki/Seneca_Nation_of_Indians
+86. https://en.wikipedia.org/wiki/Salamanca,_New_York
+87. https://en.wikipedia.org/wiki/Treaty_of_Canandaigua
+88. https://en.wikipedia.org/wiki/Indian_Citizenship_Act
+89. https://www.onondaganation.org/history/timeline/
+90. https://en.wikipedia.org/wiki/Deskaheh
+91. https://en.wikipedia.org/wiki/Haudenosaunee_passport
+92. https://en.wikipedia.org/wiki/Clinton_Rickard
+93. https://blogs.loc.gov/law/2024/07/fight-for-the-line-idla-annual-border-crossing/ (Library of Congress, In Custodia Legis blog)
+94. https://en.wikipedia.org/wiki/Jay_Treaty
+95. https://en.wikipedia.org/wiki/Six_Nations_of_the_Grand_River
+96. https://www.haudenosauneeconfederacy.com/who-we-are/
+97. https://en.wikipedia.org/wiki/Tadodaho
+98. https://www.srmt-nsn.gov/about/history-of-tribal-government (Saint Regis Mohawk Tribe)
+99. https://en.wikipedia.org/wiki/Akwesasne
+100. https://en.wikipedia.org/wiki/Second_Treaty_of_Buffalo_Creek
+101. https://en.wikipedia.org/wiki/Fourth_Treaty_of_Buffalo_Creek
+102. https://treaties.okstate.edu/treaties/treaty-with-the-seneca-tonawanda-band-1857-0767 (treaty text, Oklahoma State University)
+103. *United States v. Boylan*, 265 F. 165 (2d Cir. 1920), unofficial text at https://hallapproved.com/us/cases/ca2/1920/8831112
+104. https://en.wikipedia.org/wiki/Oneida_Indian_Nation
+105. https://en.wikipedia.org/wiki/Aboriginal_title_in_New_York
+106. https://en.wikipedia.org/wiki/Cayuga_people
+107. https://en.wikipedia.org/wiki/Mohawk_people (section "Mohawk ironworkers in New York")
+108. Kassidy Jacobs, "Little Caughnawaga and Ironwork", Ionkwaká:raton / Sharing Our Stories (photos from the Kanien'kehá:ka Onkwawén:na Raotitióhkwa Language and Cultural Center, Kahnawake): https://copper-soybean-j5px.squarespace.com/historyandculture/littlecaughnawagaandironwork
+109. https://en.wikipedia.org/wiki/Thomas_Indian_School
+110. Joe Stahlman, "Close to Home", *Journal of Folklore and Education* (2022): https://jfepublications.org/article/close-to-home/
+111. https://www.nps.gov/places/allegany-council-house.htm (National Park Service)
+112. https://en.wikipedia.org/wiki/Arthur_C._Parker
+113. https://en.wikipedia.org/wiki/Tuscarora_people
+114. https://blogs.loc.gov/law/2022/07/land-claims-cases-of-indigenous-nations-in-new-york/ (Library of Congress)
 
 ## Verification (earlier pass, 19 December 2026)
 Independent fact-check, 19 December 2026. Pages were opened directly unless noted; the shared web-search
@@ -770,3 +808,192 @@ the First World War, so its 1936 output stays **(unverified)**.
 
 **Sources for the county figures:** the Census Bureau's county table, 1930 column [70]; city figures from [5] and
 the city pages in [76].
+
+## 13. Native nations: the Haudenosaunee
+Research pass of 21 December 2026, for docs/design/regions.md section 8, which plans the Haudenosaunee as a
+diplomatic movement with no tag at start. Real history to 1 January 1936 unless marked **Alt-history**. It adds to
+the material at [37][38][39] in sections 5, 7, 9 and 10 and does not repeat it. Several Haudenosaunee governments do
+not accept the census as a count of their citizens [81], so every population figure below is a floor, not a total.
+
+### The nations and their land in New York
+The Confederacy's own account names five founding nations, Mohawk, Oneida, Onondaga, Cayuga and Seneca, each with
+its own council and chiefs chosen by the clan mothers, with the Onondaga as Keepers of the Fire [96]. The Tuscarora,
+who came north from the Carolinas, were accepted as the sixth nation in 1722 under Oneida sponsorship [113].
+
+| Territory | Nation and government | County | Region (section 12) | 1930 population | Area |
+| --- | --- | --- | --- | --- | --- |
+| Allegany | Seneca Nation (elected) | Cattaraugus | Western New York | 972 [77] | 43.7 sq mi, 36.4 of it land [77]; includes almost all of the city of Salamanca [77] |
+| Cattaraugus | Seneca Nation (elected); Thomas Indian School | Erie, Chautauqua, Cattaraugus | Western New York | not found | 34.4 sq mi [78] |
+| Oil Spring | Seneca Nation, almost uninhabited | Allegany, Cattaraugus | Western New York | not found | about 1 sq mi [83] |
+| Tonawanda | Tonawanda Band of Seneca (chiefs) | Genesee, Erie, Niagara | Western New York | not found | about 11.9 sq mi summed from the county portions [79]; about 7,549 acres **(unverified, search summary only)** |
+| Tuscarora | Tuscarora Nation | Niagara | Western New York | 402 [80] | 9.3 sq mi [80] |
+| Onondaga | Onondaga Nation; the Confederacy's council fire | Onondaga | Central, Southern Tier and North Country | 611 [81] | 9.3 sq mi [81] |
+| Oneida | Oneida, 32 acres | Madison (city of Oneida) | Central, Southern Tier and North Country | not found | 32 acres [103] |
+| St. Regis (Akwesasne) | Mohawk; elected chiefs and life chiefs | Franklin | Central, Southern Tier and North Country | 945 (US side) [82] | 21.0 sq mi on the US side [82] |
+
+Areas are modern census figures. Two later losses mean the 1936 land was a little larger: about 10,000 Seneca acres
+were taken for the Kinzua Dam in the 1960s [85], and 550 Tuscarora acres for the Niagara power reservoir, first
+generating in 1962 [113]. The Cayuga hold no reservation in New York: the state bought all their land except a parcel
+on Cayuga Lake on 27 July 1795 and later the rest [105][106]; some Cayuga live at Cattaraugus among the Seneca and the
+Lower and Upper Cayuga are at Grand River in Ontario [106]. The Oneida are mostly in Wisconsin (2,107 of 2,436 in
+1910, against 211 in New York [84]), and the 32 acres survived only because a federal court in 1920 voided a
+partition sale and restored the ejected families to possession [103].
+
+The census admits its own tribal counts are poor. It enumerated 6,866 Iroquois nationally in 1930, down from 7,837 in
+1910, but New York Indians "not reported by tribe" rose from 886 to 1,875; in Cattaraugus County 80 were returned
+as Iroquois and 883 with no tribe, so the Bureau judged the real Iroquois population "practically the same" as in
+1910 [84]. Cattaraugus and Tonawanda reservation totals for 1930 were not found, and the state's Haudenosaunee
+total is therefore **(unverified)**: the 1910 New York figures by nation sum to roughly 4,700 to 5,000 (the
+Mohawk figure is illegible in the scan, and the 1,219 St. Regis are not split by country) [84]. The Shinnecock and Unkechaug on
+Long Island (section 1) are Algonquian nations, not part of the Confederacy.
+
+### Government
+- **The Grand Council at Onondaga.** The Tadodaho chairs the Grand Council and keeps its fire; he is chosen by the
+  other 49 hereditary chiefs (hodiyanéshu), who are themselves chosen, and can be removed, by the clan mothers [97].
+  Who was Tadodaho on 1 January 1936 was not found **(unverified)**. A George Thomas held the title until his death,
+  which the Onondaga Nation dates to 1965 [89], and a 1928 court record seen only through a search summary calls a
+  George Thomas "Head Chief of the Six Nations"; whether he was Tadodaho in 1936 is **(unverified)**.
+- **The Seneca Nation (Allegany, Cattaraugus, Oil Spring).** A constitutional convention of 1848 replaced the
+  chiefs with an elected government: 16 councillors, a president, treasurer and clerk, and peacemaker courts,
+  elected every two years in November, with the presidency rotating between the two reservations [85]. A new
+  council house at Jimerson Town on the Allegany reservation was its meeting place from 1926; Seneca women first
+  tried to vote in Nation elections there in 1935 and were refused, winning the vote only in 1964 [111]. The
+  president in January 1936 was not found **(unverified)**.
+- **The Tonawanda Band.** The Tonawanda rejected the 1848 constitution, kept a council of life chiefs chosen by
+  heritage, and became a separate band after the 1857 treaty [79][101].
+- **The Tuscarora** were governed by a sachem council [113]; its form in 1936 is **(unverified)**. Clinton Rickard
+  (below) was one of its chiefs [92].
+- **St. Regis (Akwesasne).** A community meeting chose three trustees and a clerk in 1802 and the state recognised
+  them; over the century the trustees became elected "chiefs" with annual elections, while the life chiefs,
+  chosen in the traditional way, kept control of internal affairs, and in 1888 the Mohawk formally rekindled their
+  fire in the Confederacy [98]. So by 1936 Akwesasne had a state-recognised elected council beside a traditional
+  one, and a third, Canadian elected council north of the line under the Indian Act [99].
+- **Grand River, Ontario.** The Six Nations reserve near Brantford is what remains (about 46,000 acres, some 8
+  percent) of the 550,000 acres granted by the Haldimand Proclamation of 25 October 1784 [95]. On 17 September 1924
+  the Governor General ordered its Confederacy council replaced by an elected council under the Indian Act, and on
+  7 October the RCMP dissolved the hereditary council and took its records and wampum (the last detail is uncited
+  on the source page) [90][95]. The Confederacy chiefs kept a presence on the reserve beside the elected council [95].
+
+### Sovereignty and treaties
+- **Canandaigua, 11 November 1794.** Signed by fifty royaner and war chiefs and by Timothy Pickering for Washington:
+  perpetual peace, recognition of Oneida, Onondaga and Cayuga lands and of the Seneca boundary, a promise that the
+  United States would never "claim or disturb" them, and goods worth 4,500 dollars a year, which the Haudenosaunee
+  insist on receiving as cloth [87]. The cloth annuity was still paid; the land guarantee was not kept against the
+  state [87].
+- **The Nonintercourse Acts.** From 1790 federal law voided any purchase of Indian land without federal approval
+  [114]. New York ignored this and bought land directly until 1846 [105]; that is the legal heart of every later
+  claim, including the Everett Report's six million acres [37][38]. At Albany on 25 February 1922 the Onondaga chief
+  Jesse Lyons spoke for the claim when Everett presented it [38].
+- **Citizenship, 1924.** The Indian Citizenship Act, signed 2 June 1924 and sponsored by Homer P. Snyder of New
+  York, made all Indians born in the United States citizens [88]. The Onondaga called acceptance "treason", cited
+  Canandaigua, and on 30 December 1924 their chiefs asked Coolidge to repeal it [88]; the Onondaga Nation still
+  counts the Act among the laws the Haudenosaunee rejected [89].
+- **Deskaheh (Levi General, 15 March 1873 to 27 June 1925)**, a Cayuga hereditary chief and speaker of the Grand
+  River council, carried the case against Canada to London in 1921 (Churchill sent it back to Ottawa) and to
+  Geneva, sailing on 14 July 1923 [90]. The Netherlands forwarded the petition to the League's secretariat, and
+  Ireland, Panama, Persia, Japan and Estonia reportedly backed it, but he was never allowed to address the League
+  and left a proclamation at its offices on 3 January 1925 [90]. He travelled on a passport issued by the
+  Haudenosaunee [91] (the encyclopedia entry on him dates the first such passport to the 1921 London trip [90]).
+  His appeal was against Canada, not the United States. He died at Clinton Rickard's house on the Tuscarora
+  reservation after his medicine man was refused entry at the border [90]. Regions.md's "(unverified)" on the 1923
+  League appeal can be lifted: confirmed [90].
+- **The border.** Article III of the Jay Treaty (1794) let "Indians dwelling on either side" pass the line freely
+  [94]. The 1924 Immigration Act led border officers to turn back and deport Mohawk crossers [93]. Paul Diabo, a
+  Kahnawake ironworker ordered deported from Philadelphia, won his habeas case in 1927 on Article III [93], upheld on
+  appeal in 1928 (*McCandless v. United States*, seen only through a search summary); on 2 April 1928 a law let Indigenous people cross without a passport, given proof of blood
+  quantum [93]. The Indian Defense League marked it with a parade from Canada to Niagara Falls on 14 July 1928, the
+  first annual border crossing [93].
+- **New York against Washington.** Rickard opposed the 1930 Snell Bill to put the Six Nations under state control:
+  "We have always had a better chance of obtaining justice from Washington than from the state" [92]. With the
+  Seneca refusal of a state settlement in 1931 [39], that sets the balance of opinion on 1 January 1936.
+- **The 1934 Act (lore).** In real history the Haudenosaunee and the St. Regis Mohawk rejected the Indian
+  Reorganization Act in 1935 [89][98] and the Oneida voted 12 to 57 against it on 17 June 1936 [104]. Under
+  docs/lore.md the Act never passes, so none of these votes happen; the opposition they show is to imposed
+  constitutions, and it belongs in the movement as a refusal of New York's terms instead.
+
+### People
+- **Clinton Rickard** (19 May 1882 to 14 June 1971), Tuscarora chief, "Loud Voice" [92]. Founded the Indian Defense
+  League of America in December 1926 with members of the Six Nations [93] (with David Hill Jr. and Sophie Martin
+  [92]; the Deskaheh page says 1925 [90]). Its first aim was free passage across the border [93]. A 1914 photograph
+  is on the encyclopedia page; copyright status not checked [92].
+- **Deskaheh**, above [90]: dead by 1936 but the movement's martyr; period photographs exist, status not checked.
+- **Alice Lee Jemison** (1901 to 1964), Seneca journalist, already in section 5 [39].
+- **Jesse Lyons**, Onondaga chief who spoke for the Everett claim in 1922 [38]; dates not found.
+- **Arthur C. Parker** (5 April 1881 to 1 January 1955), of Seneca descent, adopted into the Seneca in 1903, the
+  New York State Museum's first archaeologist (1906), a founder of the Society of American Indians (1911),
+  director of the Rochester Museum of Arts and Sciences from 1924 or 1925, and first president of the Society for
+  American Archaeology in 1935 [112]. A natural advisor; a portrait is on the encyclopedia page, status not checked.
+- Not found: the Tadodaho, the Seneca Nation president and the St. Regis chiefs in office on 1 January 1936. Per
+  regions.md's rule, these slots stay empty until a record names them.
+
+### Economy
+- **Salamanca.** The city (9,577 people in 1930 [86]) stands almost wholly on Allegany land [77], built under
+  99-year leases arranged by the railroads and confirmed by Congress in 1875 and 1890, with nominal rents for the
+  land only; they ran out in 1991 [85][86]. The Erie and the Buffalo, Rochester and Pittsburgh railways had
+  facilities there [86]. So in 1936 the Seneca Nation is landlord to a white city that pays it almost nothing.
+- **High steel.** Mohawk men from Kahnawake and Akwesasne worked as ironworkers wherever the trade went; 33 of the
+  75 killed in the Quebec Bridge collapse of 29 August 1907 were from Kahnawake [108]. New York had the most work,
+  and a Mohawk community of up to about 800, "Little Caughnawaga" in Boerum Hill, Brooklyn, lived there from the
+  1920s to the 1960s [108][107]; Mohawk crews worked on the Empire State Building and the George Washington Bridge
+  [107][108]. Most came from Kahnawake in Quebec, not St. Regis [107][108], and a start in the 1910s is not
+  supported by these sources **(unverified)**.
+- **Farming** on the reservations is likely but no 1930s source was opened **(unverified)**.
+
+### Sensitive history
+- **Land.** New York bought Haudenosaunee land in a long series of state treaties without the federal approval the
+  law required: from the Oneida, 5,000,000 acres at Fort Schuyler in 1788 for 5,500 dollars and a 600-dollar
+  annuity; from the Cayuga, all but a parcel in 1795; from the Onondaga, the land round their lake in 1793 [105].
+  In the Second Treaty of Buffalo Creek (15 January 1838) the Seneca signed away all four remaining reservations to
+  the Ogden Land Company and agreed to move west; Quakers charged fraud and some Tonawanda said only a minority had
+  signed [100]. A compromise of 1842 returned Allegany and Cattaraugus but not Buffalo Creek or Tonawanda [100].
+  The Tonawanda refused to leave, and by a treaty of 5 November 1857 bought back most of their land from Ogden and
+  Fellows with 256,000 dollars of the money set aside for their removal, at no more than 20 dollars an acre
+  [101][102]. The Everett Report and its rejection are in section 9 [37][38].
+- **The Thomas Indian School** on the Cattaraugus reservation near Irving was founded by missionaries in 1855
+  (opened 1856, English only from the start), taken over by the state about 1875 and renamed in 1905 [109][110].
+  It was a state, not federal, institution. Testimony from the 1880s described whippings, cold baths and solitary
+  confinement; a superintendent accused of sexual abuse was declared insane and never tried; in the 1920s children
+  remembered bad food, and later superintendents punished children for speaking their languages [110]. It was put
+  under the state's Department of Charities in 1927 (archive entry, search summary only) and closed in 1957 [109].
+  Onondaga children were also sent away to boarding schools from the 1890s [89].
+
+### Design notes (alt-history)
+Everything here is a proposal and follows docs/lore.md and regions.md section 8.
+- **Who they deal with.** Real opinion in 1936 favoured Washington over Albany [92][39], so the movement starts
+  leaning towards a restored Union (FED) and away from New York. Recognition by New York is possible but costs New
+  York the Salamanca question; Britain or Canada is the Deskaheh route [90], weakened because the 1924 Grand River
+  takeover [95] was Canada's own doing.
+- **What collapses on 1 January 1936.** The Canandaigua cloth annuity [87], the federal guardianship that won the
+  Oneida case [103], and US border control under the 1928 law [93] all lapse. A Six Nations Question event can offer
+  New York the duties Washington held: pay the annuity, honour the Jay Treaty crossing, accept the Everett findings.
+- **Map.** No region: the largest territory is about 44 square miles [77] and the eight are spread over two of New
+  York's four regions. The movement's strength should sit in Western New York (five territories, and Salamanca)
+  and in the North Country (Akwesasne, across the border from Ontario and Quebec).
+- **Contradictions and cautions.** (a) regions.md says recognition "from New York, a restored Union or Britain";
+  the 1930 evidence makes New York the least likely partner, so it should be the hardest. (b) The design treats
+  the Haudenosaunee as one actor, but there were rival governments: the elected Seneca Nation against the Tonawanda
+  chiefs [79][85], and three councils at Akwesasne [98][99]. A single "movement" must allow them to split. (c) The
+  Mohawk ironworkers in New York City were mostly Canadian subjects from Kahnawake [107][108], so a high-steel
+  mechanic belongs to Canada's Kahnawake as much as to New York. (d) NYK section 1 lists the Cayuga among nations
+  "on reservations upstate"; they had no reservation in New York [105][106]. (e) Leaders must not be invented while
+  the 1936 Tadodaho and Seneca president are unknown.
+
+### Verification
+1. 1930 populations: Allegany 972, Onondaga 611, Tuscarora 402, St. Regis 945 from encyclopedia census tables
+   [77][80][81][82]; Cattaraugus, Tonawanda and Oneida not found.
+2. Census caveat on 1930 Iroquois counts (6,866; 1,875 unreported by tribe): confirmed from the census report [84].
+3. Canandaigua terms, 11 November 1794: confirmed [87]. Citizenship Act, 2 June 1924, and the Onondaga letter of
+   30 December 1924: confirmed [88].
+4. Deskaheh's Geneva journey (sailed 14 July 1923, never heard, left 3 January 1925) and death at Rickard's house:
+   confirmed [90]. Passport year: 1923 in [91], 1921 in [90].
+5. Grand River elected council, 1924 (17 September order, 7 October dissolution): confirmed [90][95]; the RCMP
+   seizure is uncited on [90].
+6. Indian Defense League: December 1926 [93], 1926 [92], 1925 [90]; 1926 used. The 2 April 1928 law and the
+   14 July 1928 crossing: confirmed from one source [93]; the statute itself was not opened.
+7. Seneca Nation constitution of 1848 and its structure: confirmed [85]. Women's attempt to vote, 1935: confirmed [111].
+8. St. Regis trustees from 1802 and the 1888 rekindling: confirmed from the tribe's own site [98].
+9. Buffalo Creek treaties, the 1857 repurchase terms and Boylan (1920): confirmed [100][101][102][103].
+10. Salamanca leases (1875, 1890, nominal rents, ended 1991): confirmed [85][86]; rent levels in 1936 not found.
+11. Thomas Indian School dates and conditions: confirmed [109][110]; the 1927 transfer rests on a search summary.
+12. Not confirmed: the 1936 Tadodaho, Seneca president and St. Regis chiefs; Tonawanda acreage; reservation farming;
+    Mohawk ironwork in New York before the 1920s.
