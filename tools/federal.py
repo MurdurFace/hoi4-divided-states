@@ -46,6 +46,8 @@ def build(c, union_states: list[int]) -> None:
                f"\tset_temp_variable = {{ var = recognising value = 0 }}\n"
                f"\tevery_country = {{ limit = {{ has_country_flag = {p}_recognises_washington }} "
                f"add_to_temp_variable = {{ var = recognising value = 1 }} }}\n"
+               # Kept for the proclamation, which counts recognising states (see proclaim below).
+               f"\tset_variable = {{ var = {p}_fed_recognisers value = recognising }}\n"
                f"\tmultiply_temp_variable = {{ var = recognising value = {s['recognition_gain']} }}\n"
                f"\tadd_to_variable = {{ var = {legit} value = recognising }}\n"
                f"\tclamp_variable = {{ var = {legit} min = 0 max = 100 }}\n"
@@ -78,7 +80,7 @@ def build(c, union_states: list[int]) -> None:
     c.loc += [f' {cat}: "Federal Legitimacy"',
               f' {cat}_desc: "How far the continent accepts Washington as the government of the United States: '
               f'[?{legit}|0] out of 100. At {s["compact_threshold"]} the Union Compact can be convened; at '
-              f'{s["proclaim_threshold"]}, with {s["proclaim_members"]} members or {s["proclaim_states"]} states held, '
+              f'{s["proclaim_threshold"]}, with {s["proclaim_recognising"]} states recognising it or {s["proclaim_states"]} states held, '
               f'the Union can be proclaimed again."']
     dec = [f"{cat} = {{"]
     for d in decisions:
@@ -112,13 +114,18 @@ def build(c, union_states: list[int]) -> None:
             "\t\tai_will_do = { base = 20 }", "\t}"]
     c.loc += [f' {compact}: "Convene the Union Compact"',
               f' {compact}_desc: "Invite every state that has recognised Washington into a compact for common defence and a common government, under the old flag."',
-              f' {p.upper()}_UNION_COMPACT: "Union Compact"']
+              f' {p.upper()}_UNION_COMPACT: "Union Compact"',
+              f' {p}_fed_recognisers_tt: "At least {s["proclaim_recognising"]} states recognise Washington (now [?{p}_fed_recognisers|0])"']
 
     proclaim = f"{p}_fed_proclaim_the_union"
     dec += [f"\t{proclaim} = {{", "\t\ticon = generic_form_nation", f"\t\tallowed = {{ tag = {FED} }}",
             "\t\tavailable = {",
             f"\t\t\tcheck_variable = {{ {legit} > {s['proclaim_threshold'] - 1} }}",
-            f"\t\t\tOR = {{ num_faction_members > {s['proclaim_members'] - 1} num_of_controlled_states > {s['proclaim_states'] - 1} }}",
+            # It used to need 16 Compact members, but in the third 0.6 run 13 of the 17 states that recognised Washington sat
+            # in other blocs and could not join, so the Compact stayed at five. Now recognition is what counts.
+            f"\t\t\tOR = {{ custom_trigger_tooltip = {{ tooltip = {p}_fed_recognisers_tt "
+            f"check_variable = {{ {p}_fed_recognisers > {s['proclaim_recognising'] - 1} }} }} "
+            f"num_of_controlled_states > {s['proclaim_states'] - 1} }}",
             "\t\t}",
             "\t\tcost = 100", "\t\tfire_only_once = yes",
             "\t\tcomplete_effect = {",
