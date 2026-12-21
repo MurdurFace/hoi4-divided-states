@@ -1,0 +1,2966 @@
+dsa_disputes_category = {
+	dsa_dsp_red_river_press_OKL = {
+		icon = generic_political_discourse
+		allowed = { tag = OKL }
+		visible = { country_exists = TEX NOT = { has_global_flag = dsa_dsp_red_river_settled } NOT = { has_global_flag = dsa_dsp_red_river_war } NOT = { has_country_flag = dsa_dsp_red_river_press } }
+		available = { NOT = { has_war_with = TEX } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_red_river_press } } set_country_flag = dsa_dsp_red_river_press add_state_claim = 375 }
+			TEX = { country_event = { id = dsa_dispute.11 } }
+		}
+		ai_will_do = { base = 2 modifier = { factor = 2 strength_ratio = { tag = TEX ratio > 1.2 } } modifier = { factor = 0.2 strength_ratio = { tag = TEX ratio < 0.8 } } modifier = { factor = 0.3 is_in_faction_with = TEX } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_red_river_standoff_OKL = {
+		icon = generic_fortification
+		allowed = { tag = OKL }
+		visible = { country_exists = TEX NOT = { has_global_flag = dsa_dsp_red_river_settled } NOT = { has_global_flag = dsa_dsp_red_river_war } has_country_flag = dsa_dsp_red_river_press NOT = { has_global_flag = dsa_dsp_red_river_standoff } }
+		available = { NOT = { has_war_with = TEX } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			set_global_flag = dsa_dsp_red_river_standoff
+			set_global_flag = { flag = dsa_dsp_red_river_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			TEX = { country_event = { id = dsa_dispute.12 } }
+		}
+		ai_will_do = { base = 4 modifier = { factor = 2 strength_ratio = { tag = TEX ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = TEX ratio < 0.9 } } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_red_river_escalate_OKL = {
+		icon = generic_military
+		allowed = { tag = OKL }
+		visible = { country_exists = TEX NOT = { has_global_flag = dsa_dsp_red_river_settled } NOT = { has_global_flag = dsa_dsp_red_river_war } has_global_flag = dsa_dsp_red_river_standoff }
+		available = {
+			NOT = { has_global_flag = dsa_dsp_red_river_young }
+			date > 1937.7.1
+			NOT = { is_in_faction_with = TEX }
+			NOT = { has_war_with = TEX }
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			clr_global_flag = dsa_dsp_red_river_standoff
+			set_global_flag = dsa_dsp_red_river_war
+			set_global_flag = { flag = dsa_dsp_red_river_truce_wait value = 1 days = 120 }
+			set_country_flag = dsa_dsp_red_river_attacker
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_red_river_press } } set_country_flag = dsa_dsp_red_river_press add_state_claim = 375 }
+			if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit }
+			TEX = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } }
+			declare_war_on = { target = TEX type = take_state_focus generator = { 375 } }
+		}
+		ai_will_do = { base = 6 modifier = { factor = 2 strength_ratio = { tag = TEX ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = TEX ratio < 1.0 } } modifier = { factor = 0.1 has_war = yes } }
+	}
+	dsa_dsp_red_river_compact_OKL = {
+		icon = generic_civil_support
+		allowed = { tag = OKL }
+		visible = { country_exists = TEX NOT = { has_global_flag = dsa_dsp_red_river_settled } NOT = { has_global_flag = dsa_dsp_red_river_war } OR = { has_country_flag = dsa_dsp_red_river_press TEX = { has_country_flag = dsa_dsp_red_river_press } } }
+		available = { NOT = { has_war_with = TEX } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			TEX = { country_event = { id = dsa_dispute.13 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 4 strength_ratio = { tag = TEX ratio < 0.8 } } modifier = { factor = 0.3 strength_ratio = { tag = TEX ratio > 1.3 } } }
+	}
+	dsa_dsp_red_river_break_OKL = {
+		icon = generic_break_treaty
+		allowed = { tag = OKL }
+		visible = { country_exists = TEX NOT = { has_global_flag = dsa_dsp_red_river_settled } NOT = { has_global_flag = dsa_dsp_red_river_war } has_global_flag = dsa_dsp_red_river_standoff is_in_faction_with = TEX }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { is_faction_leader = yes } remove_from_faction = TEX }
+			else_if = { limit = { TEX = { is_faction_leader = yes } } leave_faction = yes }
+			else = { leave_faction = yes }
+		}
+		ai_will_do = { base = 2 modifier = { factor = 0 strength_ratio = { tag = TEX ratio < 1.0 } } }
+	}
+	dsa_dsp_red_river_press_TEX = {
+		icon = generic_political_discourse
+		allowed = { tag = TEX }
+		visible = { country_exists = OKL NOT = { has_global_flag = dsa_dsp_red_river_settled } NOT = { has_global_flag = dsa_dsp_red_river_war } NOT = { has_country_flag = dsa_dsp_red_river_press } }
+		available = { NOT = { has_war_with = OKL } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_red_river_press } } set_country_flag = dsa_dsp_red_river_press add_state_claim = 374 }
+			OKL = { country_event = { id = dsa_dispute.11 } }
+		}
+		ai_will_do = { base = 2 modifier = { factor = 2 strength_ratio = { tag = OKL ratio > 1.2 } } modifier = { factor = 0.2 strength_ratio = { tag = OKL ratio < 0.8 } } modifier = { factor = 0.3 is_in_faction_with = OKL } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_red_river_standoff_TEX = {
+		icon = generic_fortification
+		allowed = { tag = TEX }
+		visible = { country_exists = OKL NOT = { has_global_flag = dsa_dsp_red_river_settled } NOT = { has_global_flag = dsa_dsp_red_river_war } has_country_flag = dsa_dsp_red_river_press NOT = { has_global_flag = dsa_dsp_red_river_standoff } }
+		available = { NOT = { has_war_with = OKL } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			set_global_flag = dsa_dsp_red_river_standoff
+			set_global_flag = { flag = dsa_dsp_red_river_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			OKL = { country_event = { id = dsa_dispute.12 } }
+		}
+		ai_will_do = { base = 4 modifier = { factor = 2 strength_ratio = { tag = OKL ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = OKL ratio < 0.9 } } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_red_river_escalate_TEX = {
+		icon = generic_military
+		allowed = { tag = TEX }
+		visible = { country_exists = OKL NOT = { has_global_flag = dsa_dsp_red_river_settled } NOT = { has_global_flag = dsa_dsp_red_river_war } has_global_flag = dsa_dsp_red_river_standoff }
+		available = {
+			NOT = { has_global_flag = dsa_dsp_red_river_young }
+			date > 1937.7.1
+			NOT = { is_in_faction_with = OKL }
+			NOT = { has_war_with = OKL }
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			clr_global_flag = dsa_dsp_red_river_standoff
+			set_global_flag = dsa_dsp_red_river_war
+			set_global_flag = { flag = dsa_dsp_red_river_truce_wait value = 1 days = 120 }
+			set_country_flag = dsa_dsp_red_river_attacker
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_red_river_press } } set_country_flag = dsa_dsp_red_river_press add_state_claim = 374 }
+			if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit }
+			OKL = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } }
+			declare_war_on = { target = OKL type = take_state_focus generator = { 374 } }
+		}
+		ai_will_do = { base = 6 modifier = { factor = 2 strength_ratio = { tag = OKL ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = OKL ratio < 1.0 } } modifier = { factor = 0.1 has_war = yes } }
+	}
+	dsa_dsp_red_river_compact_TEX = {
+		icon = generic_civil_support
+		allowed = { tag = TEX }
+		visible = { country_exists = OKL NOT = { has_global_flag = dsa_dsp_red_river_settled } NOT = { has_global_flag = dsa_dsp_red_river_war } OR = { has_country_flag = dsa_dsp_red_river_press OKL = { has_country_flag = dsa_dsp_red_river_press } } }
+		available = { NOT = { has_war_with = OKL } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			OKL = { country_event = { id = dsa_dispute.13 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 4 strength_ratio = { tag = OKL ratio < 0.8 } } modifier = { factor = 0.3 strength_ratio = { tag = OKL ratio > 1.3 } } }
+	}
+	dsa_dsp_red_river_break_TEX = {
+		icon = generic_break_treaty
+		allowed = { tag = TEX }
+		visible = { country_exists = OKL NOT = { has_global_flag = dsa_dsp_red_river_settled } NOT = { has_global_flag = dsa_dsp_red_river_war } has_global_flag = dsa_dsp_red_river_standoff is_in_faction_with = OKL }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { is_faction_leader = yes } remove_from_faction = OKL }
+			else_if = { limit = { OKL = { is_faction_leader = yes } } leave_faction = yes }
+			else = { leave_faction = yes }
+		}
+		ai_will_do = { base = 2 modifier = { factor = 0 strength_ratio = { tag = OKL ratio < 1.0 } } }
+	}
+	dsa_dsp_parker_dam_press_ARZ = {
+		icon = generic_political_discourse
+		allowed = { tag = ARZ }
+		visible = { country_exists = CAL NOT = { has_global_flag = dsa_dsp_parker_dam_settled } NOT = { has_global_flag = dsa_dsp_parker_dam_war } NOT = { has_country_flag = dsa_dsp_parker_dam_press } }
+		available = { NOT = { has_war_with = CAL } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_parker_dam_press } } set_country_flag = dsa_dsp_parker_dam_press add_state_claim = 378 }
+			CAL = { country_event = { id = dsa_dispute.21 } }
+		}
+		ai_will_do = { base = 2 modifier = { factor = 2 strength_ratio = { tag = CAL ratio > 1.2 } } modifier = { factor = 0.2 strength_ratio = { tag = CAL ratio < 0.8 } } modifier = { factor = 0.3 is_in_faction_with = CAL } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_parker_dam_standoff_ARZ = {
+		icon = generic_fortification
+		allowed = { tag = ARZ }
+		visible = { country_exists = CAL NOT = { has_global_flag = dsa_dsp_parker_dam_settled } NOT = { has_global_flag = dsa_dsp_parker_dam_war } has_country_flag = dsa_dsp_parker_dam_press NOT = { has_global_flag = dsa_dsp_parker_dam_standoff } }
+		available = { NOT = { has_war_with = CAL } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			set_global_flag = dsa_dsp_parker_dam_standoff
+			set_global_flag = { flag = dsa_dsp_parker_dam_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			CAL = { country_event = { id = dsa_dispute.22 } }
+		}
+		ai_will_do = { base = 4 modifier = { factor = 2 strength_ratio = { tag = CAL ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = CAL ratio < 0.9 } } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_parker_dam_escalate_ARZ = {
+		icon = generic_military
+		allowed = { tag = ARZ }
+		visible = { country_exists = CAL NOT = { has_global_flag = dsa_dsp_parker_dam_settled } NOT = { has_global_flag = dsa_dsp_parker_dam_war } has_global_flag = dsa_dsp_parker_dam_standoff }
+		available = {
+			NOT = { has_global_flag = dsa_dsp_parker_dam_young }
+			date > 1937.7.1
+			NOT = { is_in_faction_with = CAL }
+			NOT = { has_war_with = CAL }
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			clr_global_flag = dsa_dsp_parker_dam_standoff
+			set_global_flag = dsa_dsp_parker_dam_war
+			set_global_flag = { flag = dsa_dsp_parker_dam_truce_wait value = 1 days = 120 }
+			set_country_flag = dsa_dsp_parker_dam_attacker
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_parker_dam_press } } set_country_flag = dsa_dsp_parker_dam_press add_state_claim = 378 }
+			if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit }
+			CAL = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } }
+			declare_war_on = { target = CAL type = take_state_focus generator = { 378 } }
+		}
+		ai_will_do = { base = 6 modifier = { factor = 2 strength_ratio = { tag = CAL ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = CAL ratio < 1.0 } } modifier = { factor = 0.1 has_war = yes } }
+	}
+	dsa_dsp_parker_dam_compact_ARZ = {
+		icon = generic_civil_support
+		allowed = { tag = ARZ }
+		visible = { country_exists = CAL NOT = { has_global_flag = dsa_dsp_parker_dam_settled } NOT = { has_global_flag = dsa_dsp_parker_dam_war } OR = { has_country_flag = dsa_dsp_parker_dam_press CAL = { has_country_flag = dsa_dsp_parker_dam_press } } }
+		available = { NOT = { has_war_with = CAL } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			CAL = { country_event = { id = dsa_dispute.23 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 4 strength_ratio = { tag = CAL ratio < 0.8 } } modifier = { factor = 0.3 strength_ratio = { tag = CAL ratio > 1.3 } } }
+	}
+	dsa_dsp_parker_dam_break_ARZ = {
+		icon = generic_break_treaty
+		allowed = { tag = ARZ }
+		visible = { country_exists = CAL NOT = { has_global_flag = dsa_dsp_parker_dam_settled } NOT = { has_global_flag = dsa_dsp_parker_dam_war } has_global_flag = dsa_dsp_parker_dam_standoff is_in_faction_with = CAL }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { is_faction_leader = yes } remove_from_faction = CAL }
+			else_if = { limit = { CAL = { is_faction_leader = yes } } leave_faction = yes }
+			else = { leave_faction = yes }
+		}
+		ai_will_do = { base = 2 modifier = { factor = 0 strength_ratio = { tag = CAL ratio < 1.0 } } }
+	}
+	dsa_dsp_parker_dam_press_CAL = {
+		icon = generic_political_discourse
+		allowed = { tag = CAL }
+		visible = { country_exists = ARZ NOT = { has_global_flag = dsa_dsp_parker_dam_settled } NOT = { has_global_flag = dsa_dsp_parker_dam_war } NOT = { has_country_flag = dsa_dsp_parker_dam_press } }
+		available = { NOT = { has_war_with = ARZ } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_parker_dam_press } } set_country_flag = dsa_dsp_parker_dam_press add_state_claim = 377 }
+			ARZ = { country_event = { id = dsa_dispute.21 } }
+		}
+		ai_will_do = { base = 2 modifier = { factor = 2 strength_ratio = { tag = ARZ ratio > 1.2 } } modifier = { factor = 0.2 strength_ratio = { tag = ARZ ratio < 0.8 } } modifier = { factor = 0.3 is_in_faction_with = ARZ } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_parker_dam_standoff_CAL = {
+		icon = generic_fortification
+		allowed = { tag = CAL }
+		visible = { country_exists = ARZ NOT = { has_global_flag = dsa_dsp_parker_dam_settled } NOT = { has_global_flag = dsa_dsp_parker_dam_war } has_country_flag = dsa_dsp_parker_dam_press NOT = { has_global_flag = dsa_dsp_parker_dam_standoff } }
+		available = { NOT = { has_war_with = ARZ } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			set_global_flag = dsa_dsp_parker_dam_standoff
+			set_global_flag = { flag = dsa_dsp_parker_dam_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			ARZ = { country_event = { id = dsa_dispute.22 } }
+		}
+		ai_will_do = { base = 4 modifier = { factor = 2 strength_ratio = { tag = ARZ ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = ARZ ratio < 0.9 } } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_parker_dam_escalate_CAL = {
+		icon = generic_military
+		allowed = { tag = CAL }
+		visible = { country_exists = ARZ NOT = { has_global_flag = dsa_dsp_parker_dam_settled } NOT = { has_global_flag = dsa_dsp_parker_dam_war } has_global_flag = dsa_dsp_parker_dam_standoff }
+		available = {
+			NOT = { has_global_flag = dsa_dsp_parker_dam_young }
+			date > 1937.7.1
+			NOT = { is_in_faction_with = ARZ }
+			NOT = { has_war_with = ARZ }
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			clr_global_flag = dsa_dsp_parker_dam_standoff
+			set_global_flag = dsa_dsp_parker_dam_war
+			set_global_flag = { flag = dsa_dsp_parker_dam_truce_wait value = 1 days = 120 }
+			set_country_flag = dsa_dsp_parker_dam_attacker
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_parker_dam_press } } set_country_flag = dsa_dsp_parker_dam_press add_state_claim = 377 }
+			if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit }
+			ARZ = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } }
+			declare_war_on = { target = ARZ type = take_state_focus generator = { 377 } }
+		}
+		ai_will_do = { base = 6 modifier = { factor = 2 strength_ratio = { tag = ARZ ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = ARZ ratio < 1.0 } } modifier = { factor = 0.1 has_war = yes } }
+	}
+	dsa_dsp_parker_dam_compact_CAL = {
+		icon = generic_civil_support
+		allowed = { tag = CAL }
+		visible = { country_exists = ARZ NOT = { has_global_flag = dsa_dsp_parker_dam_settled } NOT = { has_global_flag = dsa_dsp_parker_dam_war } OR = { has_country_flag = dsa_dsp_parker_dam_press ARZ = { has_country_flag = dsa_dsp_parker_dam_press } } }
+		available = { NOT = { has_war_with = ARZ } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			ARZ = { country_event = { id = dsa_dispute.23 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 4 strength_ratio = { tag = ARZ ratio < 0.8 } } modifier = { factor = 0.3 strength_ratio = { tag = ARZ ratio > 1.3 } } }
+	}
+	dsa_dsp_parker_dam_break_CAL = {
+		icon = generic_break_treaty
+		allowed = { tag = CAL }
+		visible = { country_exists = ARZ NOT = { has_global_flag = dsa_dsp_parker_dam_settled } NOT = { has_global_flag = dsa_dsp_parker_dam_war } has_global_flag = dsa_dsp_parker_dam_standoff is_in_faction_with = ARZ }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { is_faction_leader = yes } remove_from_faction = ARZ }
+			else_if = { limit = { ARZ = { is_faction_leader = yes } } leave_faction = yes }
+			else = { leave_faction = yes }
+		}
+		ai_will_do = { base = 2 modifier = { factor = 0 strength_ratio = { tag = ARZ ratio < 1.0 } } }
+	}
+	dsa_dsp_raton_pass_press_NMX = {
+		icon = generic_political_discourse
+		allowed = { tag = NMX }
+		visible = { country_exists = CLR NOT = { has_global_flag = dsa_dsp_raton_pass_settled } NOT = { has_global_flag = dsa_dsp_raton_pass_war } NOT = { has_country_flag = dsa_dsp_raton_pass_press } }
+		available = { NOT = { has_war_with = CLR } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_raton_pass_press } } set_country_flag = dsa_dsp_raton_pass_press add_state_claim = 382 }
+			CLR = { country_event = { id = dsa_dispute.31 } }
+		}
+		ai_will_do = { base = 2 modifier = { factor = 2 strength_ratio = { tag = CLR ratio > 1.2 } } modifier = { factor = 0.2 strength_ratio = { tag = CLR ratio < 0.8 } } modifier = { factor = 0.3 is_in_faction_with = CLR } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_raton_pass_standoff_NMX = {
+		icon = generic_fortification
+		allowed = { tag = NMX }
+		visible = { country_exists = CLR NOT = { has_global_flag = dsa_dsp_raton_pass_settled } NOT = { has_global_flag = dsa_dsp_raton_pass_war } has_country_flag = dsa_dsp_raton_pass_press NOT = { has_global_flag = dsa_dsp_raton_pass_standoff } }
+		available = { NOT = { has_war_with = CLR } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			set_global_flag = dsa_dsp_raton_pass_standoff
+			set_global_flag = { flag = dsa_dsp_raton_pass_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			CLR = { country_event = { id = dsa_dispute.32 } }
+		}
+		ai_will_do = { base = 4 modifier = { factor = 2 strength_ratio = { tag = CLR ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = CLR ratio < 0.9 } } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_raton_pass_escalate_NMX = {
+		icon = generic_military
+		allowed = { tag = NMX }
+		visible = { country_exists = CLR NOT = { has_global_flag = dsa_dsp_raton_pass_settled } NOT = { has_global_flag = dsa_dsp_raton_pass_war } has_global_flag = dsa_dsp_raton_pass_standoff }
+		available = {
+			NOT = { has_global_flag = dsa_dsp_raton_pass_young }
+			date > 1937.7.1
+			NOT = { is_in_faction_with = CLR }
+			NOT = { has_war_with = CLR }
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			clr_global_flag = dsa_dsp_raton_pass_standoff
+			set_global_flag = dsa_dsp_raton_pass_war
+			set_global_flag = { flag = dsa_dsp_raton_pass_truce_wait value = 1 days = 120 }
+			set_country_flag = dsa_dsp_raton_pass_attacker
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_raton_pass_press } } set_country_flag = dsa_dsp_raton_pass_press add_state_claim = 382 }
+			if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit }
+			CLR = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } }
+			declare_war_on = { target = CLR type = take_state_focus generator = { 382 } }
+		}
+		ai_will_do = { base = 6 modifier = { factor = 2 strength_ratio = { tag = CLR ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = CLR ratio < 1.0 } } modifier = { factor = 0.1 has_war = yes } }
+	}
+	dsa_dsp_raton_pass_compact_NMX = {
+		icon = generic_civil_support
+		allowed = { tag = NMX }
+		visible = { country_exists = CLR NOT = { has_global_flag = dsa_dsp_raton_pass_settled } NOT = { has_global_flag = dsa_dsp_raton_pass_war } OR = { has_country_flag = dsa_dsp_raton_pass_press CLR = { has_country_flag = dsa_dsp_raton_pass_press } } }
+		available = { NOT = { has_war_with = CLR } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			CLR = { country_event = { id = dsa_dispute.33 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 4 strength_ratio = { tag = CLR ratio < 0.8 } } modifier = { factor = 0.3 strength_ratio = { tag = CLR ratio > 1.3 } } }
+	}
+	dsa_dsp_raton_pass_break_NMX = {
+		icon = generic_break_treaty
+		allowed = { tag = NMX }
+		visible = { country_exists = CLR NOT = { has_global_flag = dsa_dsp_raton_pass_settled } NOT = { has_global_flag = dsa_dsp_raton_pass_war } has_global_flag = dsa_dsp_raton_pass_standoff is_in_faction_with = CLR }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { is_faction_leader = yes } remove_from_faction = CLR }
+			else_if = { limit = { CLR = { is_faction_leader = yes } } leave_faction = yes }
+			else = { leave_faction = yes }
+		}
+		ai_will_do = { base = 2 modifier = { factor = 0 strength_ratio = { tag = CLR ratio < 1.0 } } }
+	}
+	dsa_dsp_raton_pass_press_CLR = {
+		icon = generic_political_discourse
+		allowed = { tag = CLR }
+		visible = { country_exists = NMX NOT = { has_global_flag = dsa_dsp_raton_pass_settled } NOT = { has_global_flag = dsa_dsp_raton_pass_war } NOT = { has_country_flag = dsa_dsp_raton_pass_press } }
+		available = { NOT = { has_war_with = NMX } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_raton_pass_press } } set_country_flag = dsa_dsp_raton_pass_press add_state_claim = 376 }
+			NMX = { country_event = { id = dsa_dispute.31 } }
+		}
+		ai_will_do = { base = 2 modifier = { factor = 2 strength_ratio = { tag = NMX ratio > 1.2 } } modifier = { factor = 0.2 strength_ratio = { tag = NMX ratio < 0.8 } } modifier = { factor = 0.3 is_in_faction_with = NMX } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_raton_pass_standoff_CLR = {
+		icon = generic_fortification
+		allowed = { tag = CLR }
+		visible = { country_exists = NMX NOT = { has_global_flag = dsa_dsp_raton_pass_settled } NOT = { has_global_flag = dsa_dsp_raton_pass_war } has_country_flag = dsa_dsp_raton_pass_press NOT = { has_global_flag = dsa_dsp_raton_pass_standoff } }
+		available = { NOT = { has_war_with = NMX } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			set_global_flag = dsa_dsp_raton_pass_standoff
+			set_global_flag = { flag = dsa_dsp_raton_pass_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			NMX = { country_event = { id = dsa_dispute.32 } }
+		}
+		ai_will_do = { base = 4 modifier = { factor = 2 strength_ratio = { tag = NMX ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = NMX ratio < 0.9 } } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_raton_pass_escalate_CLR = {
+		icon = generic_military
+		allowed = { tag = CLR }
+		visible = { country_exists = NMX NOT = { has_global_flag = dsa_dsp_raton_pass_settled } NOT = { has_global_flag = dsa_dsp_raton_pass_war } has_global_flag = dsa_dsp_raton_pass_standoff }
+		available = {
+			NOT = { has_global_flag = dsa_dsp_raton_pass_young }
+			date > 1937.7.1
+			NOT = { is_in_faction_with = NMX }
+			NOT = { has_war_with = NMX }
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			clr_global_flag = dsa_dsp_raton_pass_standoff
+			set_global_flag = dsa_dsp_raton_pass_war
+			set_global_flag = { flag = dsa_dsp_raton_pass_truce_wait value = 1 days = 120 }
+			set_country_flag = dsa_dsp_raton_pass_attacker
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_raton_pass_press } } set_country_flag = dsa_dsp_raton_pass_press add_state_claim = 376 }
+			if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit }
+			NMX = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } }
+			declare_war_on = { target = NMX type = take_state_focus generator = { 376 } }
+		}
+		ai_will_do = { base = 6 modifier = { factor = 2 strength_ratio = { tag = NMX ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = NMX ratio < 1.0 } } modifier = { factor = 0.1 has_war = yes } }
+	}
+	dsa_dsp_raton_pass_compact_CLR = {
+		icon = generic_civil_support
+		allowed = { tag = CLR }
+		visible = { country_exists = NMX NOT = { has_global_flag = dsa_dsp_raton_pass_settled } NOT = { has_global_flag = dsa_dsp_raton_pass_war } OR = { has_country_flag = dsa_dsp_raton_pass_press NMX = { has_country_flag = dsa_dsp_raton_pass_press } } }
+		available = { NOT = { has_war_with = NMX } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			NMX = { country_event = { id = dsa_dispute.33 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 4 strength_ratio = { tag = NMX ratio < 0.8 } } modifier = { factor = 0.3 strength_ratio = { tag = NMX ratio > 1.3 } } }
+	}
+	dsa_dsp_raton_pass_break_CLR = {
+		icon = generic_break_treaty
+		allowed = { tag = CLR }
+		visible = { country_exists = NMX NOT = { has_global_flag = dsa_dsp_raton_pass_settled } NOT = { has_global_flag = dsa_dsp_raton_pass_war } has_global_flag = dsa_dsp_raton_pass_standoff is_in_faction_with = NMX }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { is_faction_leader = yes } remove_from_faction = NMX }
+			else_if = { limit = { NMX = { is_faction_leader = yes } } leave_faction = yes }
+			else = { leave_faction = yes }
+		}
+		ai_will_do = { base = 2 modifier = { factor = 0 strength_ratio = { tag = NMX ratio < 1.0 } } }
+	}
+	dsa_dsp_oyster_wars_press_MRY = {
+		icon = generic_political_discourse
+		allowed = { tag = MRY }
+		visible = { country_exists = VIR NOT = { has_global_flag = dsa_dsp_oyster_wars_settled } NOT = { has_global_flag = dsa_dsp_oyster_wars_war } NOT = { has_country_flag = dsa_dsp_oyster_wars_press } }
+		available = { NOT = { has_war_with = VIR } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_oyster_wars_press } } set_country_flag = dsa_dsp_oyster_wars_press add_state_claim = 362 }
+			VIR = { country_event = { id = dsa_dispute.41 } }
+		}
+		ai_will_do = { base = 2 modifier = { factor = 2 strength_ratio = { tag = VIR ratio > 1.2 } } modifier = { factor = 0.2 strength_ratio = { tag = VIR ratio < 0.8 } } modifier = { factor = 0.3 is_in_faction_with = VIR } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_oyster_wars_standoff_MRY = {
+		icon = generic_fortification
+		allowed = { tag = MRY }
+		visible = { country_exists = VIR NOT = { has_global_flag = dsa_dsp_oyster_wars_settled } NOT = { has_global_flag = dsa_dsp_oyster_wars_war } has_country_flag = dsa_dsp_oyster_wars_press NOT = { has_global_flag = dsa_dsp_oyster_wars_standoff } }
+		available = { NOT = { has_war_with = VIR } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			set_global_flag = dsa_dsp_oyster_wars_standoff
+			set_global_flag = { flag = dsa_dsp_oyster_wars_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			VIR = { country_event = { id = dsa_dispute.42 } }
+		}
+		ai_will_do = { base = 4 modifier = { factor = 2 strength_ratio = { tag = VIR ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = VIR ratio < 0.9 } } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_oyster_wars_escalate_MRY = {
+		icon = generic_military
+		allowed = { tag = MRY }
+		visible = { country_exists = VIR NOT = { has_global_flag = dsa_dsp_oyster_wars_settled } NOT = { has_global_flag = dsa_dsp_oyster_wars_war } has_global_flag = dsa_dsp_oyster_wars_standoff }
+		available = {
+			NOT = { has_global_flag = dsa_dsp_oyster_wars_young }
+			date > 1937.7.1
+			NOT = { is_in_faction_with = VIR }
+			NOT = { has_war_with = VIR }
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			clr_global_flag = dsa_dsp_oyster_wars_standoff
+			set_global_flag = dsa_dsp_oyster_wars_war
+			set_global_flag = { flag = dsa_dsp_oyster_wars_truce_wait value = 1 days = 120 }
+			set_country_flag = dsa_dsp_oyster_wars_attacker
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_oyster_wars_press } } set_country_flag = dsa_dsp_oyster_wars_press add_state_claim = 362 }
+			if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit }
+			VIR = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } }
+			declare_war_on = { target = VIR type = take_state_focus generator = { 362 } }
+		}
+		ai_will_do = { base = 6 modifier = { factor = 2 strength_ratio = { tag = VIR ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = VIR ratio < 1.0 } } modifier = { factor = 0.1 has_war = yes } }
+	}
+	dsa_dsp_oyster_wars_compact_MRY = {
+		icon = generic_civil_support
+		allowed = { tag = MRY }
+		visible = { country_exists = VIR NOT = { has_global_flag = dsa_dsp_oyster_wars_settled } NOT = { has_global_flag = dsa_dsp_oyster_wars_war } OR = { has_country_flag = dsa_dsp_oyster_wars_press VIR = { has_country_flag = dsa_dsp_oyster_wars_press } } }
+		available = { NOT = { has_war_with = VIR } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			VIR = { country_event = { id = dsa_dispute.43 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 4 strength_ratio = { tag = VIR ratio < 0.8 } } modifier = { factor = 0.3 strength_ratio = { tag = VIR ratio > 1.3 } } }
+	}
+	dsa_dsp_oyster_wars_break_MRY = {
+		icon = generic_break_treaty
+		allowed = { tag = MRY }
+		visible = { country_exists = VIR NOT = { has_global_flag = dsa_dsp_oyster_wars_settled } NOT = { has_global_flag = dsa_dsp_oyster_wars_war } has_global_flag = dsa_dsp_oyster_wars_standoff is_in_faction_with = VIR }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { is_faction_leader = yes } remove_from_faction = VIR }
+			else_if = { limit = { VIR = { is_faction_leader = yes } } leave_faction = yes }
+			else = { leave_faction = yes }
+		}
+		ai_will_do = { base = 2 modifier = { factor = 0 strength_ratio = { tag = VIR ratio < 1.0 } } }
+	}
+	dsa_dsp_oyster_wars_press_VIR = {
+		icon = generic_political_discourse
+		allowed = { tag = VIR }
+		visible = { country_exists = MRY NOT = { has_global_flag = dsa_dsp_oyster_wars_settled } NOT = { has_global_flag = dsa_dsp_oyster_wars_war } NOT = { has_country_flag = dsa_dsp_oyster_wars_press } }
+		available = { NOT = { has_war_with = MRY } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_oyster_wars_press } } set_country_flag = dsa_dsp_oyster_wars_press add_state_claim = 361 }
+			MRY = { country_event = { id = dsa_dispute.41 } }
+		}
+		ai_will_do = { base = 2 modifier = { factor = 2 strength_ratio = { tag = MRY ratio > 1.2 } } modifier = { factor = 0.2 strength_ratio = { tag = MRY ratio < 0.8 } } modifier = { factor = 0.3 is_in_faction_with = MRY } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_oyster_wars_standoff_VIR = {
+		icon = generic_fortification
+		allowed = { tag = VIR }
+		visible = { country_exists = MRY NOT = { has_global_flag = dsa_dsp_oyster_wars_settled } NOT = { has_global_flag = dsa_dsp_oyster_wars_war } has_country_flag = dsa_dsp_oyster_wars_press NOT = { has_global_flag = dsa_dsp_oyster_wars_standoff } }
+		available = { NOT = { has_war_with = MRY } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			set_global_flag = dsa_dsp_oyster_wars_standoff
+			set_global_flag = { flag = dsa_dsp_oyster_wars_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			MRY = { country_event = { id = dsa_dispute.42 } }
+		}
+		ai_will_do = { base = 4 modifier = { factor = 2 strength_ratio = { tag = MRY ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = MRY ratio < 0.9 } } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_oyster_wars_escalate_VIR = {
+		icon = generic_military
+		allowed = { tag = VIR }
+		visible = { country_exists = MRY NOT = { has_global_flag = dsa_dsp_oyster_wars_settled } NOT = { has_global_flag = dsa_dsp_oyster_wars_war } has_global_flag = dsa_dsp_oyster_wars_standoff }
+		available = {
+			NOT = { has_global_flag = dsa_dsp_oyster_wars_young }
+			date > 1937.7.1
+			NOT = { is_in_faction_with = MRY }
+			NOT = { has_war_with = MRY }
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			clr_global_flag = dsa_dsp_oyster_wars_standoff
+			set_global_flag = dsa_dsp_oyster_wars_war
+			set_global_flag = { flag = dsa_dsp_oyster_wars_truce_wait value = 1 days = 120 }
+			set_country_flag = dsa_dsp_oyster_wars_attacker
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_oyster_wars_press } } set_country_flag = dsa_dsp_oyster_wars_press add_state_claim = 361 }
+			if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit }
+			MRY = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } }
+			declare_war_on = { target = MRY type = take_state_focus generator = { 361 } }
+		}
+		ai_will_do = { base = 6 modifier = { factor = 2 strength_ratio = { tag = MRY ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = MRY ratio < 1.0 } } modifier = { factor = 0.1 has_war = yes } }
+	}
+	dsa_dsp_oyster_wars_compact_VIR = {
+		icon = generic_civil_support
+		allowed = { tag = VIR }
+		visible = { country_exists = MRY NOT = { has_global_flag = dsa_dsp_oyster_wars_settled } NOT = { has_global_flag = dsa_dsp_oyster_wars_war } OR = { has_country_flag = dsa_dsp_oyster_wars_press MRY = { has_country_flag = dsa_dsp_oyster_wars_press } } }
+		available = { NOT = { has_war_with = MRY } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			MRY = { country_event = { id = dsa_dispute.43 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 4 strength_ratio = { tag = MRY ratio < 0.8 } } modifier = { factor = 0.3 strength_ratio = { tag = MRY ratio > 1.3 } } }
+	}
+	dsa_dsp_oyster_wars_break_VIR = {
+		icon = generic_break_treaty
+		allowed = { tag = VIR }
+		visible = { country_exists = MRY NOT = { has_global_flag = dsa_dsp_oyster_wars_settled } NOT = { has_global_flag = dsa_dsp_oyster_wars_war } has_global_flag = dsa_dsp_oyster_wars_standoff is_in_faction_with = MRY }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { is_faction_leader = yes } remove_from_faction = MRY }
+			else_if = { limit = { MRY = { is_faction_leader = yes } } leave_faction = yes }
+			else = { leave_faction = yes }
+		}
+		ai_will_do = { base = 2 modifier = { factor = 0 strength_ratio = { tag = MRY ratio < 1.0 } } }
+	}
+	dsa_dsp_twelve_mile_circle_press_NJE = {
+		icon = generic_political_discourse
+		allowed = { tag = NJE }
+		visible = { country_exists = DEL NOT = { has_global_flag = dsa_dsp_twelve_mile_circle_settled } NOT = { has_global_flag = dsa_dsp_twelve_mile_circle_war } NOT = { has_country_flag = dsa_dsp_twelve_mile_circle_press } }
+		available = { NOT = { has_war_with = DEL } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_twelve_mile_circle_press } } set_country_flag = dsa_dsp_twelve_mile_circle_press add_state_claim = 1087 }
+			DEL = { country_event = { id = dsa_dispute.51 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 2 strength_ratio = { tag = DEL ratio > 1.2 } } modifier = { factor = 0.2 strength_ratio = { tag = DEL ratio < 0.8 } } modifier = { factor = 0.3 is_in_faction_with = DEL } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_twelve_mile_circle_standoff_NJE = {
+		icon = generic_fortification
+		allowed = { tag = NJE }
+		visible = { country_exists = DEL NOT = { has_global_flag = dsa_dsp_twelve_mile_circle_settled } NOT = { has_global_flag = dsa_dsp_twelve_mile_circle_war } has_country_flag = dsa_dsp_twelve_mile_circle_press NOT = { has_global_flag = dsa_dsp_twelve_mile_circle_standoff } }
+		available = { NOT = { has_war_with = DEL } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			set_global_flag = dsa_dsp_twelve_mile_circle_standoff
+			set_global_flag = { flag = dsa_dsp_twelve_mile_circle_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			DEL = { country_event = { id = dsa_dispute.52 } }
+		}
+		ai_will_do = { base = 2 modifier = { factor = 2 strength_ratio = { tag = DEL ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = DEL ratio < 0.9 } } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_twelve_mile_circle_escalate_NJE = {
+		icon = generic_military
+		allowed = { tag = NJE }
+		visible = { country_exists = DEL NOT = { has_global_flag = dsa_dsp_twelve_mile_circle_settled } NOT = { has_global_flag = dsa_dsp_twelve_mile_circle_war } has_global_flag = dsa_dsp_twelve_mile_circle_standoff }
+		available = {
+			NOT = { has_global_flag = dsa_dsp_twelve_mile_circle_young }
+			date > 1937.7.1
+			NOT = { is_in_faction_with = DEL }
+			NOT = { has_war_with = DEL }
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			clr_global_flag = dsa_dsp_twelve_mile_circle_standoff
+			set_global_flag = dsa_dsp_twelve_mile_circle_war
+			set_global_flag = { flag = dsa_dsp_twelve_mile_circle_truce_wait value = 1 days = 120 }
+			set_country_flag = dsa_dsp_twelve_mile_circle_attacker
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_twelve_mile_circle_press } } set_country_flag = dsa_dsp_twelve_mile_circle_press add_state_claim = 1087 }
+			if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit }
+			DEL = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } }
+			declare_war_on = { target = DEL type = take_state_focus generator = { 1087 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 2 strength_ratio = { tag = DEL ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = DEL ratio < 1.0 } } modifier = { factor = 0.1 has_war = yes } }
+	}
+	dsa_dsp_twelve_mile_circle_compact_NJE = {
+		icon = generic_civil_support
+		allowed = { tag = NJE }
+		visible = { country_exists = DEL NOT = { has_global_flag = dsa_dsp_twelve_mile_circle_settled } NOT = { has_global_flag = dsa_dsp_twelve_mile_circle_war } OR = { has_country_flag = dsa_dsp_twelve_mile_circle_press DEL = { has_country_flag = dsa_dsp_twelve_mile_circle_press } } }
+		available = { NOT = { has_war_with = DEL } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			DEL = { country_event = { id = dsa_dispute.53 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 4 strength_ratio = { tag = DEL ratio < 0.8 } } modifier = { factor = 0.3 strength_ratio = { tag = DEL ratio > 1.3 } } }
+	}
+	dsa_dsp_twelve_mile_circle_break_NJE = {
+		icon = generic_break_treaty
+		allowed = { tag = NJE }
+		visible = { country_exists = DEL NOT = { has_global_flag = dsa_dsp_twelve_mile_circle_settled } NOT = { has_global_flag = dsa_dsp_twelve_mile_circle_war } has_global_flag = dsa_dsp_twelve_mile_circle_standoff is_in_faction_with = DEL }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { is_faction_leader = yes } remove_from_faction = DEL }
+			else_if = { limit = { DEL = { is_faction_leader = yes } } leave_faction = yes }
+			else = { leave_faction = yes }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 0 strength_ratio = { tag = DEL ratio < 1.0 } } }
+	}
+	dsa_dsp_twelve_mile_circle_press_DEL = {
+		icon = generic_political_discourse
+		allowed = { tag = DEL }
+		visible = { country_exists = NJE NOT = { has_global_flag = dsa_dsp_twelve_mile_circle_settled } NOT = { has_global_flag = dsa_dsp_twelve_mile_circle_war } NOT = { has_country_flag = dsa_dsp_twelve_mile_circle_press } }
+		available = { NOT = { has_war_with = NJE } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_twelve_mile_circle_press } } set_country_flag = dsa_dsp_twelve_mile_circle_press add_state_claim = 359 }
+			NJE = { country_event = { id = dsa_dispute.51 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 2 strength_ratio = { tag = NJE ratio > 1.2 } } modifier = { factor = 0.2 strength_ratio = { tag = NJE ratio < 0.8 } } modifier = { factor = 0.3 is_in_faction_with = NJE } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_twelve_mile_circle_standoff_DEL = {
+		icon = generic_fortification
+		allowed = { tag = DEL }
+		visible = { country_exists = NJE NOT = { has_global_flag = dsa_dsp_twelve_mile_circle_settled } NOT = { has_global_flag = dsa_dsp_twelve_mile_circle_war } has_country_flag = dsa_dsp_twelve_mile_circle_press NOT = { has_global_flag = dsa_dsp_twelve_mile_circle_standoff } }
+		available = { NOT = { has_war_with = NJE } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			set_global_flag = dsa_dsp_twelve_mile_circle_standoff
+			set_global_flag = { flag = dsa_dsp_twelve_mile_circle_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			NJE = { country_event = { id = dsa_dispute.52 } }
+		}
+		ai_will_do = { base = 2 modifier = { factor = 2 strength_ratio = { tag = NJE ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = NJE ratio < 0.9 } } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_twelve_mile_circle_escalate_DEL = {
+		icon = generic_military
+		allowed = { tag = DEL }
+		visible = { country_exists = NJE NOT = { has_global_flag = dsa_dsp_twelve_mile_circle_settled } NOT = { has_global_flag = dsa_dsp_twelve_mile_circle_war } has_global_flag = dsa_dsp_twelve_mile_circle_standoff }
+		available = {
+			NOT = { has_global_flag = dsa_dsp_twelve_mile_circle_young }
+			date > 1937.7.1
+			NOT = { is_in_faction_with = NJE }
+			NOT = { has_war_with = NJE }
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			clr_global_flag = dsa_dsp_twelve_mile_circle_standoff
+			set_global_flag = dsa_dsp_twelve_mile_circle_war
+			set_global_flag = { flag = dsa_dsp_twelve_mile_circle_truce_wait value = 1 days = 120 }
+			set_country_flag = dsa_dsp_twelve_mile_circle_attacker
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_twelve_mile_circle_press } } set_country_flag = dsa_dsp_twelve_mile_circle_press add_state_claim = 359 }
+			if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit }
+			NJE = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } }
+			declare_war_on = { target = NJE type = take_state_focus generator = { 359 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 2 strength_ratio = { tag = NJE ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = NJE ratio < 1.0 } } modifier = { factor = 0.1 has_war = yes } }
+	}
+	dsa_dsp_twelve_mile_circle_compact_DEL = {
+		icon = generic_civil_support
+		allowed = { tag = DEL }
+		visible = { country_exists = NJE NOT = { has_global_flag = dsa_dsp_twelve_mile_circle_settled } NOT = { has_global_flag = dsa_dsp_twelve_mile_circle_war } OR = { has_country_flag = dsa_dsp_twelve_mile_circle_press NJE = { has_country_flag = dsa_dsp_twelve_mile_circle_press } } }
+		available = { NOT = { has_war_with = NJE } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			NJE = { country_event = { id = dsa_dispute.53 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 4 strength_ratio = { tag = NJE ratio < 0.8 } } modifier = { factor = 0.3 strength_ratio = { tag = NJE ratio > 1.3 } } }
+	}
+	dsa_dsp_twelve_mile_circle_break_DEL = {
+		icon = generic_break_treaty
+		allowed = { tag = DEL }
+		visible = { country_exists = NJE NOT = { has_global_flag = dsa_dsp_twelve_mile_circle_settled } NOT = { has_global_flag = dsa_dsp_twelve_mile_circle_war } has_global_flag = dsa_dsp_twelve_mile_circle_standoff is_in_faction_with = NJE }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { is_faction_leader = yes } remove_from_faction = NJE }
+			else_if = { limit = { NJE = { is_faction_leader = yes } } leave_faction = yes }
+			else = { leave_faction = yes }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 0 strength_ratio = { tag = NJE ratio < 1.0 } } }
+	}
+	dsa_dsp_toledo_strip_press_MCH = {
+		icon = generic_political_discourse
+		allowed = { tag = MCH }
+		visible = { country_exists = OHI NOT = { has_global_flag = dsa_dsp_toledo_strip_settled } NOT = { has_global_flag = dsa_dsp_toledo_strip_war } NOT = { has_country_flag = dsa_dsp_toledo_strip_press } }
+		available = { NOT = { has_war_with = OHI } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_toledo_strip_press } } set_country_flag = dsa_dsp_toledo_strip_press add_state_claim = 261 }
+			OHI = { country_event = { id = dsa_dispute.61 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 2 strength_ratio = { tag = OHI ratio > 1.2 } } modifier = { factor = 0.2 strength_ratio = { tag = OHI ratio < 0.8 } } modifier = { factor = 0.3 is_in_faction_with = OHI } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_toledo_strip_standoff_MCH = {
+		icon = generic_fortification
+		allowed = { tag = MCH }
+		visible = { country_exists = OHI NOT = { has_global_flag = dsa_dsp_toledo_strip_settled } NOT = { has_global_flag = dsa_dsp_toledo_strip_war } has_country_flag = dsa_dsp_toledo_strip_press NOT = { has_global_flag = dsa_dsp_toledo_strip_standoff } }
+		available = { NOT = { has_war_with = OHI } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			set_global_flag = dsa_dsp_toledo_strip_standoff
+			set_global_flag = { flag = dsa_dsp_toledo_strip_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			OHI = { country_event = { id = dsa_dispute.62 } }
+		}
+		ai_will_do = { base = 2 modifier = { factor = 2 strength_ratio = { tag = OHI ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = OHI ratio < 0.9 } } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_toledo_strip_escalate_MCH = {
+		icon = generic_military
+		allowed = { tag = MCH }
+		visible = { country_exists = OHI NOT = { has_global_flag = dsa_dsp_toledo_strip_settled } NOT = { has_global_flag = dsa_dsp_toledo_strip_war } has_global_flag = dsa_dsp_toledo_strip_standoff }
+		available = {
+			NOT = { has_global_flag = dsa_dsp_toledo_strip_young }
+			date > 1937.7.1
+			NOT = { is_in_faction_with = OHI }
+			NOT = { has_war_with = OHI }
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			clr_global_flag = dsa_dsp_toledo_strip_standoff
+			set_global_flag = dsa_dsp_toledo_strip_war
+			set_global_flag = { flag = dsa_dsp_toledo_strip_truce_wait value = 1 days = 120 }
+			set_country_flag = dsa_dsp_toledo_strip_attacker
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_toledo_strip_press } } set_country_flag = dsa_dsp_toledo_strip_press add_state_claim = 261 }
+			if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit }
+			OHI = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } }
+			declare_war_on = { target = OHI type = take_state_focus generator = { 261 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 2 strength_ratio = { tag = OHI ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = OHI ratio < 1.0 } } modifier = { factor = 0.1 has_war = yes } }
+	}
+	dsa_dsp_toledo_strip_compact_MCH = {
+		icon = generic_civil_support
+		allowed = { tag = MCH }
+		visible = { country_exists = OHI NOT = { has_global_flag = dsa_dsp_toledo_strip_settled } NOT = { has_global_flag = dsa_dsp_toledo_strip_war } OR = { has_country_flag = dsa_dsp_toledo_strip_press OHI = { has_country_flag = dsa_dsp_toledo_strip_press } } }
+		available = { NOT = { has_war_with = OHI } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			OHI = { country_event = { id = dsa_dispute.63 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 4 strength_ratio = { tag = OHI ratio < 0.8 } } modifier = { factor = 0.3 strength_ratio = { tag = OHI ratio > 1.3 } } }
+	}
+	dsa_dsp_toledo_strip_break_MCH = {
+		icon = generic_break_treaty
+		allowed = { tag = MCH }
+		visible = { country_exists = OHI NOT = { has_global_flag = dsa_dsp_toledo_strip_settled } NOT = { has_global_flag = dsa_dsp_toledo_strip_war } has_global_flag = dsa_dsp_toledo_strip_standoff is_in_faction_with = OHI }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { is_faction_leader = yes } remove_from_faction = OHI }
+			else_if = { limit = { OHI = { is_faction_leader = yes } } leave_faction = yes }
+			else = { leave_faction = yes }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 0 strength_ratio = { tag = OHI ratio < 1.0 } } }
+	}
+	dsa_dsp_toledo_strip_press_OHI = {
+		icon = generic_political_discourse
+		allowed = { tag = OHI }
+		visible = { country_exists = MCH NOT = { has_global_flag = dsa_dsp_toledo_strip_settled } NOT = { has_global_flag = dsa_dsp_toledo_strip_war } NOT = { has_country_flag = dsa_dsp_toledo_strip_press } }
+		available = { NOT = { has_war_with = MCH } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_toledo_strip_press } } set_country_flag = dsa_dsp_toledo_strip_press add_state_claim = 393 }
+			MCH = { country_event = { id = dsa_dispute.61 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 2 strength_ratio = { tag = MCH ratio > 1.2 } } modifier = { factor = 0.2 strength_ratio = { tag = MCH ratio < 0.8 } } modifier = { factor = 0.3 is_in_faction_with = MCH } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_toledo_strip_standoff_OHI = {
+		icon = generic_fortification
+		allowed = { tag = OHI }
+		visible = { country_exists = MCH NOT = { has_global_flag = dsa_dsp_toledo_strip_settled } NOT = { has_global_flag = dsa_dsp_toledo_strip_war } has_country_flag = dsa_dsp_toledo_strip_press NOT = { has_global_flag = dsa_dsp_toledo_strip_standoff } }
+		available = { NOT = { has_war_with = MCH } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			set_global_flag = dsa_dsp_toledo_strip_standoff
+			set_global_flag = { flag = dsa_dsp_toledo_strip_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			MCH = { country_event = { id = dsa_dispute.62 } }
+		}
+		ai_will_do = { base = 2 modifier = { factor = 2 strength_ratio = { tag = MCH ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = MCH ratio < 0.9 } } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_toledo_strip_escalate_OHI = {
+		icon = generic_military
+		allowed = { tag = OHI }
+		visible = { country_exists = MCH NOT = { has_global_flag = dsa_dsp_toledo_strip_settled } NOT = { has_global_flag = dsa_dsp_toledo_strip_war } has_global_flag = dsa_dsp_toledo_strip_standoff }
+		available = {
+			NOT = { has_global_flag = dsa_dsp_toledo_strip_young }
+			date > 1937.7.1
+			NOT = { is_in_faction_with = MCH }
+			NOT = { has_war_with = MCH }
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			clr_global_flag = dsa_dsp_toledo_strip_standoff
+			set_global_flag = dsa_dsp_toledo_strip_war
+			set_global_flag = { flag = dsa_dsp_toledo_strip_truce_wait value = 1 days = 120 }
+			set_country_flag = dsa_dsp_toledo_strip_attacker
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_toledo_strip_press } } set_country_flag = dsa_dsp_toledo_strip_press add_state_claim = 393 }
+			if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit }
+			MCH = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } }
+			declare_war_on = { target = MCH type = take_state_focus generator = { 393 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 2 strength_ratio = { tag = MCH ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = MCH ratio < 1.0 } } modifier = { factor = 0.1 has_war = yes } }
+	}
+	dsa_dsp_toledo_strip_compact_OHI = {
+		icon = generic_civil_support
+		allowed = { tag = OHI }
+		visible = { country_exists = MCH NOT = { has_global_flag = dsa_dsp_toledo_strip_settled } NOT = { has_global_flag = dsa_dsp_toledo_strip_war } OR = { has_country_flag = dsa_dsp_toledo_strip_press MCH = { has_country_flag = dsa_dsp_toledo_strip_press } } }
+		available = { NOT = { has_war_with = MCH } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			MCH = { country_event = { id = dsa_dispute.63 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 4 strength_ratio = { tag = MCH ratio < 0.8 } } modifier = { factor = 0.3 strength_ratio = { tag = MCH ratio > 1.3 } } }
+	}
+	dsa_dsp_toledo_strip_break_OHI = {
+		icon = generic_break_treaty
+		allowed = { tag = OHI }
+		visible = { country_exists = MCH NOT = { has_global_flag = dsa_dsp_toledo_strip_settled } NOT = { has_global_flag = dsa_dsp_toledo_strip_war } has_global_flag = dsa_dsp_toledo_strip_standoff is_in_faction_with = MCH }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { is_faction_leader = yes } remove_from_faction = MCH }
+			else_if = { limit = { MCH = { is_faction_leader = yes } } leave_faction = yes }
+			else = { leave_faction = yes }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 0 strength_ratio = { tag = MCH ratio < 1.0 } } }
+	}
+	dsa_dsp_green_bay_press_WSC = {
+		icon = generic_political_discourse
+		allowed = { tag = WSC }
+		visible = { country_exists = MCH NOT = { has_global_flag = dsa_dsp_green_bay_settled } NOT = { has_global_flag = dsa_dsp_green_bay_war } NOT = { has_country_flag = dsa_dsp_green_bay_press } }
+		available = { NOT = { has_war_with = MCH } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_green_bay_press } } set_country_flag = dsa_dsp_green_bay_press add_state_claim = 393 }
+			MCH = { country_event = { id = dsa_dispute.71 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 2 strength_ratio = { tag = MCH ratio > 1.2 } } modifier = { factor = 0.2 strength_ratio = { tag = MCH ratio < 0.8 } } modifier = { factor = 0.3 is_in_faction_with = MCH } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_green_bay_standoff_WSC = {
+		icon = generic_fortification
+		allowed = { tag = WSC }
+		visible = { country_exists = MCH NOT = { has_global_flag = dsa_dsp_green_bay_settled } NOT = { has_global_flag = dsa_dsp_green_bay_war } has_country_flag = dsa_dsp_green_bay_press NOT = { has_global_flag = dsa_dsp_green_bay_standoff } }
+		available = { NOT = { has_war_with = MCH } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			set_global_flag = dsa_dsp_green_bay_standoff
+			set_global_flag = { flag = dsa_dsp_green_bay_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			MCH = { country_event = { id = dsa_dispute.72 } }
+		}
+		ai_will_do = { base = 2 modifier = { factor = 2 strength_ratio = { tag = MCH ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = MCH ratio < 0.9 } } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_green_bay_escalate_WSC = {
+		icon = generic_military
+		allowed = { tag = WSC }
+		visible = { country_exists = MCH NOT = { has_global_flag = dsa_dsp_green_bay_settled } NOT = { has_global_flag = dsa_dsp_green_bay_war } has_global_flag = dsa_dsp_green_bay_standoff }
+		available = {
+			NOT = { has_global_flag = dsa_dsp_green_bay_young }
+			date > 1937.7.1
+			NOT = { is_in_faction_with = MCH }
+			NOT = { has_war_with = MCH }
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			clr_global_flag = dsa_dsp_green_bay_standoff
+			set_global_flag = dsa_dsp_green_bay_war
+			set_global_flag = { flag = dsa_dsp_green_bay_truce_wait value = 1 days = 120 }
+			set_country_flag = dsa_dsp_green_bay_attacker
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_green_bay_press } } set_country_flag = dsa_dsp_green_bay_press add_state_claim = 393 }
+			if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit }
+			MCH = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } }
+			declare_war_on = { target = MCH type = take_state_focus generator = { 393 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 2 strength_ratio = { tag = MCH ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = MCH ratio < 1.0 } } modifier = { factor = 0.1 has_war = yes } }
+	}
+	dsa_dsp_green_bay_compact_WSC = {
+		icon = generic_civil_support
+		allowed = { tag = WSC }
+		visible = { country_exists = MCH NOT = { has_global_flag = dsa_dsp_green_bay_settled } NOT = { has_global_flag = dsa_dsp_green_bay_war } OR = { has_country_flag = dsa_dsp_green_bay_press MCH = { has_country_flag = dsa_dsp_green_bay_press } } }
+		available = { NOT = { has_war_with = MCH } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			MCH = { country_event = { id = dsa_dispute.73 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 4 strength_ratio = { tag = MCH ratio < 0.8 } } modifier = { factor = 0.3 strength_ratio = { tag = MCH ratio > 1.3 } } }
+	}
+	dsa_dsp_green_bay_break_WSC = {
+		icon = generic_break_treaty
+		allowed = { tag = WSC }
+		visible = { country_exists = MCH NOT = { has_global_flag = dsa_dsp_green_bay_settled } NOT = { has_global_flag = dsa_dsp_green_bay_war } has_global_flag = dsa_dsp_green_bay_standoff is_in_faction_with = MCH }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { is_faction_leader = yes } remove_from_faction = MCH }
+			else_if = { limit = { MCH = { is_faction_leader = yes } } leave_faction = yes }
+			else = { leave_faction = yes }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 0 strength_ratio = { tag = MCH ratio < 1.0 } } }
+	}
+	dsa_dsp_green_bay_press_MCH = {
+		icon = generic_political_discourse
+		allowed = { tag = MCH }
+		visible = { country_exists = WSC NOT = { has_global_flag = dsa_dsp_green_bay_settled } NOT = { has_global_flag = dsa_dsp_green_bay_war } NOT = { has_country_flag = dsa_dsp_green_bay_press } }
+		available = { NOT = { has_war_with = WSC } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_green_bay_press } } set_country_flag = dsa_dsp_green_bay_press add_state_claim = 394 }
+			WSC = { country_event = { id = dsa_dispute.71 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 2 strength_ratio = { tag = WSC ratio > 1.2 } } modifier = { factor = 0.2 strength_ratio = { tag = WSC ratio < 0.8 } } modifier = { factor = 0.3 is_in_faction_with = WSC } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_green_bay_standoff_MCH = {
+		icon = generic_fortification
+		allowed = { tag = MCH }
+		visible = { country_exists = WSC NOT = { has_global_flag = dsa_dsp_green_bay_settled } NOT = { has_global_flag = dsa_dsp_green_bay_war } has_country_flag = dsa_dsp_green_bay_press NOT = { has_global_flag = dsa_dsp_green_bay_standoff } }
+		available = { NOT = { has_war_with = WSC } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			set_global_flag = dsa_dsp_green_bay_standoff
+			set_global_flag = { flag = dsa_dsp_green_bay_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			WSC = { country_event = { id = dsa_dispute.72 } }
+		}
+		ai_will_do = { base = 2 modifier = { factor = 2 strength_ratio = { tag = WSC ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = WSC ratio < 0.9 } } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_green_bay_escalate_MCH = {
+		icon = generic_military
+		allowed = { tag = MCH }
+		visible = { country_exists = WSC NOT = { has_global_flag = dsa_dsp_green_bay_settled } NOT = { has_global_flag = dsa_dsp_green_bay_war } has_global_flag = dsa_dsp_green_bay_standoff }
+		available = {
+			NOT = { has_global_flag = dsa_dsp_green_bay_young }
+			date > 1937.7.1
+			NOT = { is_in_faction_with = WSC }
+			NOT = { has_war_with = WSC }
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			clr_global_flag = dsa_dsp_green_bay_standoff
+			set_global_flag = dsa_dsp_green_bay_war
+			set_global_flag = { flag = dsa_dsp_green_bay_truce_wait value = 1 days = 120 }
+			set_country_flag = dsa_dsp_green_bay_attacker
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_green_bay_press } } set_country_flag = dsa_dsp_green_bay_press add_state_claim = 394 }
+			if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit }
+			WSC = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } }
+			declare_war_on = { target = WSC type = take_state_focus generator = { 394 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 2 strength_ratio = { tag = WSC ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = WSC ratio < 1.0 } } modifier = { factor = 0.1 has_war = yes } }
+	}
+	dsa_dsp_green_bay_compact_MCH = {
+		icon = generic_civil_support
+		allowed = { tag = MCH }
+		visible = { country_exists = WSC NOT = { has_global_flag = dsa_dsp_green_bay_settled } NOT = { has_global_flag = dsa_dsp_green_bay_war } OR = { has_country_flag = dsa_dsp_green_bay_press WSC = { has_country_flag = dsa_dsp_green_bay_press } } }
+		available = { NOT = { has_war_with = WSC } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			WSC = { country_event = { id = dsa_dispute.73 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 4 strength_ratio = { tag = WSC ratio < 0.8 } } modifier = { factor = 0.3 strength_ratio = { tag = WSC ratio > 1.3 } } }
+	}
+	dsa_dsp_green_bay_break_MCH = {
+		icon = generic_break_treaty
+		allowed = { tag = MCH }
+		visible = { country_exists = WSC NOT = { has_global_flag = dsa_dsp_green_bay_settled } NOT = { has_global_flag = dsa_dsp_green_bay_war } has_global_flag = dsa_dsp_green_bay_standoff is_in_faction_with = WSC }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { is_faction_leader = yes } remove_from_faction = WSC }
+			else_if = { limit = { WSC = { is_faction_leader = yes } } leave_faction = yes }
+			else = { leave_faction = yes }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 0 strength_ratio = { tag = WSC ratio < 1.0 } } }
+	}
+	dsa_dsp_muscle_shoals_press_TEN = {
+		icon = generic_political_discourse
+		allowed = { tag = TEN }
+		visible = { country_exists = ALA NOT = { has_global_flag = dsa_dsp_muscle_shoals_settled } NOT = { has_global_flag = dsa_dsp_muscle_shoals_war } NOT = { has_country_flag = dsa_dsp_muscle_shoals_press } }
+		available = { NOT = { has_war_with = ALA } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_muscle_shoals_press } } set_country_flag = dsa_dsp_muscle_shoals_press add_state_claim = 367 }
+			ALA = { country_event = { id = dsa_dispute.81 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 2 strength_ratio = { tag = ALA ratio > 1.2 } } modifier = { factor = 0.2 strength_ratio = { tag = ALA ratio < 0.8 } } modifier = { factor = 0.3 is_in_faction_with = ALA } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_muscle_shoals_standoff_TEN = {
+		icon = generic_fortification
+		allowed = { tag = TEN }
+		visible = { country_exists = ALA NOT = { has_global_flag = dsa_dsp_muscle_shoals_settled } NOT = { has_global_flag = dsa_dsp_muscle_shoals_war } has_country_flag = dsa_dsp_muscle_shoals_press NOT = { has_global_flag = dsa_dsp_muscle_shoals_standoff } }
+		available = { NOT = { has_war_with = ALA } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			set_global_flag = dsa_dsp_muscle_shoals_standoff
+			set_global_flag = { flag = dsa_dsp_muscle_shoals_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			ALA = { country_event = { id = dsa_dispute.82 } }
+		}
+		ai_will_do = { base = 2 modifier = { factor = 2 strength_ratio = { tag = ALA ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = ALA ratio < 0.9 } } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_muscle_shoals_escalate_TEN = {
+		icon = generic_military
+		allowed = { tag = TEN }
+		visible = { country_exists = ALA NOT = { has_global_flag = dsa_dsp_muscle_shoals_settled } NOT = { has_global_flag = dsa_dsp_muscle_shoals_war } has_global_flag = dsa_dsp_muscle_shoals_standoff }
+		available = {
+			NOT = { has_global_flag = dsa_dsp_muscle_shoals_young }
+			date > 1937.7.1
+			NOT = { is_in_faction_with = ALA }
+			NOT = { has_war_with = ALA }
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			clr_global_flag = dsa_dsp_muscle_shoals_standoff
+			set_global_flag = dsa_dsp_muscle_shoals_war
+			set_global_flag = { flag = dsa_dsp_muscle_shoals_truce_wait value = 1 days = 120 }
+			set_country_flag = dsa_dsp_muscle_shoals_attacker
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_muscle_shoals_press } } set_country_flag = dsa_dsp_muscle_shoals_press add_state_claim = 367 }
+			if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit }
+			ALA = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } }
+			declare_war_on = { target = ALA type = take_state_focus generator = { 367 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 2 strength_ratio = { tag = ALA ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = ALA ratio < 1.0 } } modifier = { factor = 0.1 has_war = yes } }
+	}
+	dsa_dsp_muscle_shoals_compact_TEN = {
+		icon = generic_civil_support
+		allowed = { tag = TEN }
+		visible = { country_exists = ALA NOT = { has_global_flag = dsa_dsp_muscle_shoals_settled } NOT = { has_global_flag = dsa_dsp_muscle_shoals_war } OR = { has_country_flag = dsa_dsp_muscle_shoals_press ALA = { has_country_flag = dsa_dsp_muscle_shoals_press } } }
+		available = { NOT = { has_war_with = ALA } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			ALA = { country_event = { id = dsa_dispute.83 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 4 strength_ratio = { tag = ALA ratio < 0.8 } } modifier = { factor = 0.3 strength_ratio = { tag = ALA ratio > 1.3 } } }
+	}
+	dsa_dsp_muscle_shoals_break_TEN = {
+		icon = generic_break_treaty
+		allowed = { tag = TEN }
+		visible = { country_exists = ALA NOT = { has_global_flag = dsa_dsp_muscle_shoals_settled } NOT = { has_global_flag = dsa_dsp_muscle_shoals_war } has_global_flag = dsa_dsp_muscle_shoals_standoff is_in_faction_with = ALA }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { is_faction_leader = yes } remove_from_faction = ALA }
+			else_if = { limit = { ALA = { is_faction_leader = yes } } leave_faction = yes }
+			else = { leave_faction = yes }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 0 strength_ratio = { tag = ALA ratio < 1.0 } } }
+	}
+	dsa_dsp_muscle_shoals_press_ALA = {
+		icon = generic_political_discourse
+		allowed = { tag = ALA }
+		visible = { country_exists = TEN NOT = { has_global_flag = dsa_dsp_muscle_shoals_settled } NOT = { has_global_flag = dsa_dsp_muscle_shoals_war } NOT = { has_country_flag = dsa_dsp_muscle_shoals_press } }
+		available = { NOT = { has_war_with = TEN } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_muscle_shoals_press } } set_country_flag = dsa_dsp_muscle_shoals_press add_state_claim = 368 }
+			TEN = { country_event = { id = dsa_dispute.81 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 2 strength_ratio = { tag = TEN ratio > 1.2 } } modifier = { factor = 0.2 strength_ratio = { tag = TEN ratio < 0.8 } } modifier = { factor = 0.3 is_in_faction_with = TEN } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_muscle_shoals_standoff_ALA = {
+		icon = generic_fortification
+		allowed = { tag = ALA }
+		visible = { country_exists = TEN NOT = { has_global_flag = dsa_dsp_muscle_shoals_settled } NOT = { has_global_flag = dsa_dsp_muscle_shoals_war } has_country_flag = dsa_dsp_muscle_shoals_press NOT = { has_global_flag = dsa_dsp_muscle_shoals_standoff } }
+		available = { NOT = { has_war_with = TEN } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			set_global_flag = dsa_dsp_muscle_shoals_standoff
+			set_global_flag = { flag = dsa_dsp_muscle_shoals_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			TEN = { country_event = { id = dsa_dispute.82 } }
+		}
+		ai_will_do = { base = 2 modifier = { factor = 2 strength_ratio = { tag = TEN ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = TEN ratio < 0.9 } } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_muscle_shoals_escalate_ALA = {
+		icon = generic_military
+		allowed = { tag = ALA }
+		visible = { country_exists = TEN NOT = { has_global_flag = dsa_dsp_muscle_shoals_settled } NOT = { has_global_flag = dsa_dsp_muscle_shoals_war } has_global_flag = dsa_dsp_muscle_shoals_standoff }
+		available = {
+			NOT = { has_global_flag = dsa_dsp_muscle_shoals_young }
+			date > 1937.7.1
+			NOT = { is_in_faction_with = TEN }
+			NOT = { has_war_with = TEN }
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			clr_global_flag = dsa_dsp_muscle_shoals_standoff
+			set_global_flag = dsa_dsp_muscle_shoals_war
+			set_global_flag = { flag = dsa_dsp_muscle_shoals_truce_wait value = 1 days = 120 }
+			set_country_flag = dsa_dsp_muscle_shoals_attacker
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_muscle_shoals_press } } set_country_flag = dsa_dsp_muscle_shoals_press add_state_claim = 368 }
+			if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit }
+			TEN = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } }
+			declare_war_on = { target = TEN type = take_state_focus generator = { 368 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 2 strength_ratio = { tag = TEN ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = TEN ratio < 1.0 } } modifier = { factor = 0.1 has_war = yes } }
+	}
+	dsa_dsp_muscle_shoals_compact_ALA = {
+		icon = generic_civil_support
+		allowed = { tag = ALA }
+		visible = { country_exists = TEN NOT = { has_global_flag = dsa_dsp_muscle_shoals_settled } NOT = { has_global_flag = dsa_dsp_muscle_shoals_war } OR = { has_country_flag = dsa_dsp_muscle_shoals_press TEN = { has_country_flag = dsa_dsp_muscle_shoals_press } } }
+		available = { NOT = { has_war_with = TEN } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			TEN = { country_event = { id = dsa_dispute.83 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 4 strength_ratio = { tag = TEN ratio < 0.8 } } modifier = { factor = 0.3 strength_ratio = { tag = TEN ratio > 1.3 } } }
+	}
+	dsa_dsp_muscle_shoals_break_ALA = {
+		icon = generic_break_treaty
+		allowed = { tag = ALA }
+		visible = { country_exists = TEN NOT = { has_global_flag = dsa_dsp_muscle_shoals_settled } NOT = { has_global_flag = dsa_dsp_muscle_shoals_war } has_global_flag = dsa_dsp_muscle_shoals_standoff is_in_faction_with = TEN }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { is_faction_leader = yes } remove_from_faction = TEN }
+			else_if = { limit = { TEN = { is_faction_leader = yes } } leave_faction = yes }
+			else = { leave_faction = yes }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 0 strength_ratio = { tag = TEN ratio < 1.0 } } }
+	}
+	dsa_dsp_thirty_fifth_parallel_press_GRG = {
+		icon = generic_political_discourse
+		allowed = { tag = GRG }
+		visible = { country_exists = TEN NOT = { has_global_flag = dsa_dsp_thirty_fifth_parallel_settled } NOT = { has_global_flag = dsa_dsp_thirty_fifth_parallel_war } NOT = { has_country_flag = dsa_dsp_thirty_fifth_parallel_press } }
+		available = { NOT = { has_war_with = TEN } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_thirty_fifth_parallel_press } } set_country_flag = dsa_dsp_thirty_fifth_parallel_press add_state_claim = 368 }
+			TEN = { country_event = { id = dsa_dispute.91 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 2 strength_ratio = { tag = TEN ratio > 1.2 } } modifier = { factor = 0.2 strength_ratio = { tag = TEN ratio < 0.8 } } modifier = { factor = 0.3 is_in_faction_with = TEN } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_thirty_fifth_parallel_standoff_GRG = {
+		icon = generic_fortification
+		allowed = { tag = GRG }
+		visible = { country_exists = TEN NOT = { has_global_flag = dsa_dsp_thirty_fifth_parallel_settled } NOT = { has_global_flag = dsa_dsp_thirty_fifth_parallel_war } has_country_flag = dsa_dsp_thirty_fifth_parallel_press NOT = { has_global_flag = dsa_dsp_thirty_fifth_parallel_standoff } }
+		available = { NOT = { has_war_with = TEN } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			set_global_flag = dsa_dsp_thirty_fifth_parallel_standoff
+			set_global_flag = { flag = dsa_dsp_thirty_fifth_parallel_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			TEN = { country_event = { id = dsa_dispute.92 } }
+		}
+		ai_will_do = { base = 2 modifier = { factor = 2 strength_ratio = { tag = TEN ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = TEN ratio < 0.9 } } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_thirty_fifth_parallel_escalate_GRG = {
+		icon = generic_military
+		allowed = { tag = GRG }
+		visible = { country_exists = TEN NOT = { has_global_flag = dsa_dsp_thirty_fifth_parallel_settled } NOT = { has_global_flag = dsa_dsp_thirty_fifth_parallel_war } has_global_flag = dsa_dsp_thirty_fifth_parallel_standoff }
+		available = {
+			NOT = { has_global_flag = dsa_dsp_thirty_fifth_parallel_young }
+			date > 1937.7.1
+			NOT = { is_in_faction_with = TEN }
+			NOT = { has_war_with = TEN }
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			clr_global_flag = dsa_dsp_thirty_fifth_parallel_standoff
+			set_global_flag = dsa_dsp_thirty_fifth_parallel_war
+			set_global_flag = { flag = dsa_dsp_thirty_fifth_parallel_truce_wait value = 1 days = 120 }
+			set_country_flag = dsa_dsp_thirty_fifth_parallel_attacker
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_thirty_fifth_parallel_press } } set_country_flag = dsa_dsp_thirty_fifth_parallel_press add_state_claim = 368 }
+			if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit }
+			TEN = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } }
+			declare_war_on = { target = TEN type = take_state_focus generator = { 368 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 2 strength_ratio = { tag = TEN ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = TEN ratio < 1.0 } } modifier = { factor = 0.1 has_war = yes } }
+	}
+	dsa_dsp_thirty_fifth_parallel_compact_GRG = {
+		icon = generic_civil_support
+		allowed = { tag = GRG }
+		visible = { country_exists = TEN NOT = { has_global_flag = dsa_dsp_thirty_fifth_parallel_settled } NOT = { has_global_flag = dsa_dsp_thirty_fifth_parallel_war } OR = { has_country_flag = dsa_dsp_thirty_fifth_parallel_press TEN = { has_country_flag = dsa_dsp_thirty_fifth_parallel_press } } }
+		available = { NOT = { has_war_with = TEN } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			TEN = { country_event = { id = dsa_dispute.93 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 4 strength_ratio = { tag = TEN ratio < 0.8 } } modifier = { factor = 0.3 strength_ratio = { tag = TEN ratio > 1.3 } } }
+	}
+	dsa_dsp_thirty_fifth_parallel_break_GRG = {
+		icon = generic_break_treaty
+		allowed = { tag = GRG }
+		visible = { country_exists = TEN NOT = { has_global_flag = dsa_dsp_thirty_fifth_parallel_settled } NOT = { has_global_flag = dsa_dsp_thirty_fifth_parallel_war } has_global_flag = dsa_dsp_thirty_fifth_parallel_standoff is_in_faction_with = TEN }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { is_faction_leader = yes } remove_from_faction = TEN }
+			else_if = { limit = { TEN = { is_faction_leader = yes } } leave_faction = yes }
+			else = { leave_faction = yes }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 0 strength_ratio = { tag = TEN ratio < 1.0 } } }
+	}
+	dsa_dsp_thirty_fifth_parallel_press_TEN = {
+		icon = generic_political_discourse
+		allowed = { tag = TEN }
+		visible = { country_exists = GRG NOT = { has_global_flag = dsa_dsp_thirty_fifth_parallel_settled } NOT = { has_global_flag = dsa_dsp_thirty_fifth_parallel_war } NOT = { has_country_flag = dsa_dsp_thirty_fifth_parallel_press } }
+		available = { NOT = { has_war_with = GRG } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_thirty_fifth_parallel_press } } set_country_flag = dsa_dsp_thirty_fifth_parallel_press add_state_claim = 365 }
+			GRG = { country_event = { id = dsa_dispute.91 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 2 strength_ratio = { tag = GRG ratio > 1.2 } } modifier = { factor = 0.2 strength_ratio = { tag = GRG ratio < 0.8 } } modifier = { factor = 0.3 is_in_faction_with = GRG } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_thirty_fifth_parallel_standoff_TEN = {
+		icon = generic_fortification
+		allowed = { tag = TEN }
+		visible = { country_exists = GRG NOT = { has_global_flag = dsa_dsp_thirty_fifth_parallel_settled } NOT = { has_global_flag = dsa_dsp_thirty_fifth_parallel_war } has_country_flag = dsa_dsp_thirty_fifth_parallel_press NOT = { has_global_flag = dsa_dsp_thirty_fifth_parallel_standoff } }
+		available = { NOT = { has_war_with = GRG } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			set_global_flag = dsa_dsp_thirty_fifth_parallel_standoff
+			set_global_flag = { flag = dsa_dsp_thirty_fifth_parallel_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			GRG = { country_event = { id = dsa_dispute.92 } }
+		}
+		ai_will_do = { base = 2 modifier = { factor = 2 strength_ratio = { tag = GRG ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = GRG ratio < 0.9 } } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_thirty_fifth_parallel_escalate_TEN = {
+		icon = generic_military
+		allowed = { tag = TEN }
+		visible = { country_exists = GRG NOT = { has_global_flag = dsa_dsp_thirty_fifth_parallel_settled } NOT = { has_global_flag = dsa_dsp_thirty_fifth_parallel_war } has_global_flag = dsa_dsp_thirty_fifth_parallel_standoff }
+		available = {
+			NOT = { has_global_flag = dsa_dsp_thirty_fifth_parallel_young }
+			date > 1937.7.1
+			NOT = { is_in_faction_with = GRG }
+			NOT = { has_war_with = GRG }
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			clr_global_flag = dsa_dsp_thirty_fifth_parallel_standoff
+			set_global_flag = dsa_dsp_thirty_fifth_parallel_war
+			set_global_flag = { flag = dsa_dsp_thirty_fifth_parallel_truce_wait value = 1 days = 120 }
+			set_country_flag = dsa_dsp_thirty_fifth_parallel_attacker
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_thirty_fifth_parallel_press } } set_country_flag = dsa_dsp_thirty_fifth_parallel_press add_state_claim = 365 }
+			if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit }
+			GRG = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } }
+			declare_war_on = { target = GRG type = take_state_focus generator = { 365 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 2 strength_ratio = { tag = GRG ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = GRG ratio < 1.0 } } modifier = { factor = 0.1 has_war = yes } }
+	}
+	dsa_dsp_thirty_fifth_parallel_compact_TEN = {
+		icon = generic_civil_support
+		allowed = { tag = TEN }
+		visible = { country_exists = GRG NOT = { has_global_flag = dsa_dsp_thirty_fifth_parallel_settled } NOT = { has_global_flag = dsa_dsp_thirty_fifth_parallel_war } OR = { has_country_flag = dsa_dsp_thirty_fifth_parallel_press GRG = { has_country_flag = dsa_dsp_thirty_fifth_parallel_press } } }
+		available = { NOT = { has_war_with = GRG } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			GRG = { country_event = { id = dsa_dispute.93 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 4 strength_ratio = { tag = GRG ratio < 0.8 } } modifier = { factor = 0.3 strength_ratio = { tag = GRG ratio > 1.3 } } }
+	}
+	dsa_dsp_thirty_fifth_parallel_break_TEN = {
+		icon = generic_break_treaty
+		allowed = { tag = TEN }
+		visible = { country_exists = GRG NOT = { has_global_flag = dsa_dsp_thirty_fifth_parallel_settled } NOT = { has_global_flag = dsa_dsp_thirty_fifth_parallel_war } has_global_flag = dsa_dsp_thirty_fifth_parallel_standoff is_in_faction_with = GRG }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { is_faction_leader = yes } remove_from_faction = GRG }
+			else_if = { limit = { GRG = { is_faction_leader = yes } } leave_faction = yes }
+			else = { leave_faction = yes }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 0 strength_ratio = { tag = GRG ratio < 1.0 } } }
+	}
+	dsa_dsp_rio_grande_press_NMX = {
+		icon = generic_political_discourse
+		allowed = { tag = NMX }
+		visible = { country_exists = TEX NOT = { has_global_flag = dsa_dsp_rio_grande_settled } NOT = { has_global_flag = dsa_dsp_rio_grande_war } NOT = { has_country_flag = dsa_dsp_rio_grande_press } }
+		available = { NOT = { has_war_with = TEX } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_rio_grande_press } } set_country_flag = dsa_dsp_rio_grande_press add_state_claim = 375 }
+			TEX = { country_event = { id = dsa_dispute.101 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 2 strength_ratio = { tag = TEX ratio > 1.2 } } modifier = { factor = 0.2 strength_ratio = { tag = TEX ratio < 0.8 } } modifier = { factor = 0.3 is_in_faction_with = TEX } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_rio_grande_standoff_NMX = {
+		icon = generic_fortification
+		allowed = { tag = NMX }
+		visible = { country_exists = TEX NOT = { has_global_flag = dsa_dsp_rio_grande_settled } NOT = { has_global_flag = dsa_dsp_rio_grande_war } has_country_flag = dsa_dsp_rio_grande_press NOT = { has_global_flag = dsa_dsp_rio_grande_standoff } }
+		available = { NOT = { has_war_with = TEX } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			set_global_flag = dsa_dsp_rio_grande_standoff
+			set_global_flag = { flag = dsa_dsp_rio_grande_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			TEX = { country_event = { id = dsa_dispute.102 } }
+		}
+		ai_will_do = { base = 2 modifier = { factor = 2 strength_ratio = { tag = TEX ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = TEX ratio < 0.9 } } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_rio_grande_escalate_NMX = {
+		icon = generic_military
+		allowed = { tag = NMX }
+		visible = { country_exists = TEX NOT = { has_global_flag = dsa_dsp_rio_grande_settled } NOT = { has_global_flag = dsa_dsp_rio_grande_war } has_global_flag = dsa_dsp_rio_grande_standoff }
+		available = {
+			NOT = { has_global_flag = dsa_dsp_rio_grande_young }
+			date > 1937.7.1
+			NOT = { is_in_faction_with = TEX }
+			NOT = { has_war_with = TEX }
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			clr_global_flag = dsa_dsp_rio_grande_standoff
+			set_global_flag = dsa_dsp_rio_grande_war
+			set_global_flag = { flag = dsa_dsp_rio_grande_truce_wait value = 1 days = 120 }
+			set_country_flag = dsa_dsp_rio_grande_attacker
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_rio_grande_press } } set_country_flag = dsa_dsp_rio_grande_press add_state_claim = 375 }
+			if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit }
+			TEX = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } }
+			declare_war_on = { target = TEX type = take_state_focus generator = { 375 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 2 strength_ratio = { tag = TEX ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = TEX ratio < 1.0 } } modifier = { factor = 0.1 has_war = yes } }
+	}
+	dsa_dsp_rio_grande_compact_NMX = {
+		icon = generic_civil_support
+		allowed = { tag = NMX }
+		visible = { country_exists = TEX NOT = { has_global_flag = dsa_dsp_rio_grande_settled } NOT = { has_global_flag = dsa_dsp_rio_grande_war } OR = { has_country_flag = dsa_dsp_rio_grande_press TEX = { has_country_flag = dsa_dsp_rio_grande_press } } }
+		available = { NOT = { has_war_with = TEX } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			TEX = { country_event = { id = dsa_dispute.103 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 4 strength_ratio = { tag = TEX ratio < 0.8 } } modifier = { factor = 0.3 strength_ratio = { tag = TEX ratio > 1.3 } } }
+	}
+	dsa_dsp_rio_grande_break_NMX = {
+		icon = generic_break_treaty
+		allowed = { tag = NMX }
+		visible = { country_exists = TEX NOT = { has_global_flag = dsa_dsp_rio_grande_settled } NOT = { has_global_flag = dsa_dsp_rio_grande_war } has_global_flag = dsa_dsp_rio_grande_standoff is_in_faction_with = TEX }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { is_faction_leader = yes } remove_from_faction = TEX }
+			else_if = { limit = { TEX = { is_faction_leader = yes } } leave_faction = yes }
+			else = { leave_faction = yes }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 0 strength_ratio = { tag = TEX ratio < 1.0 } } }
+	}
+	dsa_dsp_rio_grande_press_TEX = {
+		icon = generic_political_discourse
+		allowed = { tag = TEX }
+		visible = { country_exists = NMX NOT = { has_global_flag = dsa_dsp_rio_grande_settled } NOT = { has_global_flag = dsa_dsp_rio_grande_war } NOT = { has_country_flag = dsa_dsp_rio_grande_press } }
+		available = { NOT = { has_war_with = NMX } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_rio_grande_press } } set_country_flag = dsa_dsp_rio_grande_press add_state_claim = 376 }
+			NMX = { country_event = { id = dsa_dispute.101 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 2 strength_ratio = { tag = NMX ratio > 1.2 } } modifier = { factor = 0.2 strength_ratio = { tag = NMX ratio < 0.8 } } modifier = { factor = 0.3 is_in_faction_with = NMX } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_rio_grande_standoff_TEX = {
+		icon = generic_fortification
+		allowed = { tag = TEX }
+		visible = { country_exists = NMX NOT = { has_global_flag = dsa_dsp_rio_grande_settled } NOT = { has_global_flag = dsa_dsp_rio_grande_war } has_country_flag = dsa_dsp_rio_grande_press NOT = { has_global_flag = dsa_dsp_rio_grande_standoff } }
+		available = { NOT = { has_war_with = NMX } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			set_global_flag = dsa_dsp_rio_grande_standoff
+			set_global_flag = { flag = dsa_dsp_rio_grande_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			NMX = { country_event = { id = dsa_dispute.102 } }
+		}
+		ai_will_do = { base = 2 modifier = { factor = 2 strength_ratio = { tag = NMX ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = NMX ratio < 0.9 } } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_rio_grande_escalate_TEX = {
+		icon = generic_military
+		allowed = { tag = TEX }
+		visible = { country_exists = NMX NOT = { has_global_flag = dsa_dsp_rio_grande_settled } NOT = { has_global_flag = dsa_dsp_rio_grande_war } has_global_flag = dsa_dsp_rio_grande_standoff }
+		available = {
+			NOT = { has_global_flag = dsa_dsp_rio_grande_young }
+			date > 1937.7.1
+			NOT = { is_in_faction_with = NMX }
+			NOT = { has_war_with = NMX }
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			clr_global_flag = dsa_dsp_rio_grande_standoff
+			set_global_flag = dsa_dsp_rio_grande_war
+			set_global_flag = { flag = dsa_dsp_rio_grande_truce_wait value = 1 days = 120 }
+			set_country_flag = dsa_dsp_rio_grande_attacker
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_rio_grande_press } } set_country_flag = dsa_dsp_rio_grande_press add_state_claim = 376 }
+			if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit }
+			NMX = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } }
+			declare_war_on = { target = NMX type = take_state_focus generator = { 376 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 2 strength_ratio = { tag = NMX ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = NMX ratio < 1.0 } } modifier = { factor = 0.1 has_war = yes } }
+	}
+	dsa_dsp_rio_grande_compact_TEX = {
+		icon = generic_civil_support
+		allowed = { tag = TEX }
+		visible = { country_exists = NMX NOT = { has_global_flag = dsa_dsp_rio_grande_settled } NOT = { has_global_flag = dsa_dsp_rio_grande_war } OR = { has_country_flag = dsa_dsp_rio_grande_press NMX = { has_country_flag = dsa_dsp_rio_grande_press } } }
+		available = { NOT = { has_war_with = NMX } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			NMX = { country_event = { id = dsa_dispute.103 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 4 strength_ratio = { tag = NMX ratio < 0.8 } } modifier = { factor = 0.3 strength_ratio = { tag = NMX ratio > 1.3 } } }
+	}
+	dsa_dsp_rio_grande_break_TEX = {
+		icon = generic_break_treaty
+		allowed = { tag = TEX }
+		visible = { country_exists = NMX NOT = { has_global_flag = dsa_dsp_rio_grande_settled } NOT = { has_global_flag = dsa_dsp_rio_grande_war } has_global_flag = dsa_dsp_rio_grande_standoff is_in_faction_with = NMX }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { is_faction_leader = yes } remove_from_faction = NMX }
+			else_if = { limit = { NMX = { is_faction_leader = yes } } leave_faction = yes }
+			else = { leave_faction = yes }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 0 strength_ratio = { tag = NMX ratio < 1.0 } } }
+	}
+	dsa_dsp_arkansas_river_press_KNS = {
+		icon = generic_political_discourse
+		allowed = { tag = KNS }
+		visible = { country_exists = CLR NOT = { has_global_flag = dsa_dsp_arkansas_river_settled } NOT = { has_global_flag = dsa_dsp_arkansas_river_war } NOT = { has_country_flag = dsa_dsp_arkansas_river_press } }
+		available = { NOT = { has_war_with = CLR } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_arkansas_river_press } } set_country_flag = dsa_dsp_arkansas_river_press add_state_claim = 382 }
+			CLR = { country_event = { id = dsa_dispute.111 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 2 strength_ratio = { tag = CLR ratio > 1.2 } } modifier = { factor = 0.2 strength_ratio = { tag = CLR ratio < 0.8 } } modifier = { factor = 0.3 is_in_faction_with = CLR } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_arkansas_river_standoff_KNS = {
+		icon = generic_fortification
+		allowed = { tag = KNS }
+		visible = { country_exists = CLR NOT = { has_global_flag = dsa_dsp_arkansas_river_settled } NOT = { has_global_flag = dsa_dsp_arkansas_river_war } has_country_flag = dsa_dsp_arkansas_river_press NOT = { has_global_flag = dsa_dsp_arkansas_river_standoff } }
+		available = { NOT = { has_war_with = CLR } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			set_global_flag = dsa_dsp_arkansas_river_standoff
+			set_global_flag = { flag = dsa_dsp_arkansas_river_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			CLR = { country_event = { id = dsa_dispute.112 } }
+		}
+		ai_will_do = { base = 2 modifier = { factor = 2 strength_ratio = { tag = CLR ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = CLR ratio < 0.9 } } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_arkansas_river_escalate_KNS = {
+		icon = generic_military
+		allowed = { tag = KNS }
+		visible = { country_exists = CLR NOT = { has_global_flag = dsa_dsp_arkansas_river_settled } NOT = { has_global_flag = dsa_dsp_arkansas_river_war } has_global_flag = dsa_dsp_arkansas_river_standoff }
+		available = {
+			NOT = { has_global_flag = dsa_dsp_arkansas_river_young }
+			date > 1937.7.1
+			NOT = { is_in_faction_with = CLR }
+			NOT = { has_war_with = CLR }
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			clr_global_flag = dsa_dsp_arkansas_river_standoff
+			set_global_flag = dsa_dsp_arkansas_river_war
+			set_global_flag = { flag = dsa_dsp_arkansas_river_truce_wait value = 1 days = 120 }
+			set_country_flag = dsa_dsp_arkansas_river_attacker
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_arkansas_river_press } } set_country_flag = dsa_dsp_arkansas_river_press add_state_claim = 382 }
+			if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit }
+			CLR = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } }
+			declare_war_on = { target = CLR type = take_state_focus generator = { 382 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 2 strength_ratio = { tag = CLR ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = CLR ratio < 1.0 } } modifier = { factor = 0.1 has_war = yes } }
+	}
+	dsa_dsp_arkansas_river_compact_KNS = {
+		icon = generic_civil_support
+		allowed = { tag = KNS }
+		visible = { country_exists = CLR NOT = { has_global_flag = dsa_dsp_arkansas_river_settled } NOT = { has_global_flag = dsa_dsp_arkansas_river_war } OR = { has_country_flag = dsa_dsp_arkansas_river_press CLR = { has_country_flag = dsa_dsp_arkansas_river_press } } }
+		available = { NOT = { has_war_with = CLR } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			CLR = { country_event = { id = dsa_dispute.113 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 4 strength_ratio = { tag = CLR ratio < 0.8 } } modifier = { factor = 0.3 strength_ratio = { tag = CLR ratio > 1.3 } } }
+	}
+	dsa_dsp_arkansas_river_break_KNS = {
+		icon = generic_break_treaty
+		allowed = { tag = KNS }
+		visible = { country_exists = CLR NOT = { has_global_flag = dsa_dsp_arkansas_river_settled } NOT = { has_global_flag = dsa_dsp_arkansas_river_war } has_global_flag = dsa_dsp_arkansas_river_standoff is_in_faction_with = CLR }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { is_faction_leader = yes } remove_from_faction = CLR }
+			else_if = { limit = { CLR = { is_faction_leader = yes } } leave_faction = yes }
+			else = { leave_faction = yes }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 0 strength_ratio = { tag = CLR ratio < 1.0 } } }
+	}
+	dsa_dsp_arkansas_river_press_CLR = {
+		icon = generic_political_discourse
+		allowed = { tag = CLR }
+		visible = { country_exists = KNS NOT = { has_global_flag = dsa_dsp_arkansas_river_settled } NOT = { has_global_flag = dsa_dsp_arkansas_river_war } NOT = { has_country_flag = dsa_dsp_arkansas_river_press } }
+		available = { NOT = { has_war_with = KNS } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_arkansas_river_press } } set_country_flag = dsa_dsp_arkansas_river_press add_state_claim = 383 }
+			KNS = { country_event = { id = dsa_dispute.111 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 2 strength_ratio = { tag = KNS ratio > 1.2 } } modifier = { factor = 0.2 strength_ratio = { tag = KNS ratio < 0.8 } } modifier = { factor = 0.3 is_in_faction_with = KNS } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_arkansas_river_standoff_CLR = {
+		icon = generic_fortification
+		allowed = { tag = CLR }
+		visible = { country_exists = KNS NOT = { has_global_flag = dsa_dsp_arkansas_river_settled } NOT = { has_global_flag = dsa_dsp_arkansas_river_war } has_country_flag = dsa_dsp_arkansas_river_press NOT = { has_global_flag = dsa_dsp_arkansas_river_standoff } }
+		available = { NOT = { has_war_with = KNS } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			set_global_flag = dsa_dsp_arkansas_river_standoff
+			set_global_flag = { flag = dsa_dsp_arkansas_river_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			KNS = { country_event = { id = dsa_dispute.112 } }
+		}
+		ai_will_do = { base = 2 modifier = { factor = 2 strength_ratio = { tag = KNS ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = KNS ratio < 0.9 } } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_arkansas_river_escalate_CLR = {
+		icon = generic_military
+		allowed = { tag = CLR }
+		visible = { country_exists = KNS NOT = { has_global_flag = dsa_dsp_arkansas_river_settled } NOT = { has_global_flag = dsa_dsp_arkansas_river_war } has_global_flag = dsa_dsp_arkansas_river_standoff }
+		available = {
+			NOT = { has_global_flag = dsa_dsp_arkansas_river_young }
+			date > 1937.7.1
+			NOT = { is_in_faction_with = KNS }
+			NOT = { has_war_with = KNS }
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			clr_global_flag = dsa_dsp_arkansas_river_standoff
+			set_global_flag = dsa_dsp_arkansas_river_war
+			set_global_flag = { flag = dsa_dsp_arkansas_river_truce_wait value = 1 days = 120 }
+			set_country_flag = dsa_dsp_arkansas_river_attacker
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_arkansas_river_press } } set_country_flag = dsa_dsp_arkansas_river_press add_state_claim = 383 }
+			if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit }
+			KNS = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } }
+			declare_war_on = { target = KNS type = take_state_focus generator = { 383 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 2 strength_ratio = { tag = KNS ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = KNS ratio < 1.0 } } modifier = { factor = 0.1 has_war = yes } }
+	}
+	dsa_dsp_arkansas_river_compact_CLR = {
+		icon = generic_civil_support
+		allowed = { tag = CLR }
+		visible = { country_exists = KNS NOT = { has_global_flag = dsa_dsp_arkansas_river_settled } NOT = { has_global_flag = dsa_dsp_arkansas_river_war } OR = { has_country_flag = dsa_dsp_arkansas_river_press KNS = { has_country_flag = dsa_dsp_arkansas_river_press } } }
+		available = { NOT = { has_war_with = KNS } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			KNS = { country_event = { id = dsa_dispute.113 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 4 strength_ratio = { tag = KNS ratio < 0.8 } } modifier = { factor = 0.3 strength_ratio = { tag = KNS ratio > 1.3 } } }
+	}
+	dsa_dsp_arkansas_river_break_CLR = {
+		icon = generic_break_treaty
+		allowed = { tag = CLR }
+		visible = { country_exists = KNS NOT = { has_global_flag = dsa_dsp_arkansas_river_settled } NOT = { has_global_flag = dsa_dsp_arkansas_river_war } has_global_flag = dsa_dsp_arkansas_river_standoff is_in_faction_with = KNS }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { is_faction_leader = yes } remove_from_faction = KNS }
+			else_if = { limit = { KNS = { is_faction_leader = yes } } leave_faction = yes }
+			else = { leave_faction = yes }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 0 strength_ratio = { tag = KNS ratio < 1.0 } } }
+	}
+	dsa_dsp_columbia_press_ORE = {
+		icon = generic_political_discourse
+		allowed = { tag = ORE }
+		visible = { country_exists = WSH NOT = { has_global_flag = dsa_dsp_columbia_settled } NOT = { has_global_flag = dsa_dsp_columbia_war } NOT = { has_country_flag = dsa_dsp_columbia_press } }
+		available = { NOT = { has_war_with = WSH } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_columbia_press } } set_country_flag = dsa_dsp_columbia_press add_state_claim = 386 }
+			WSH = { country_event = { id = dsa_dispute.121 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 2 strength_ratio = { tag = WSH ratio > 1.2 } } modifier = { factor = 0.2 strength_ratio = { tag = WSH ratio < 0.8 } } modifier = { factor = 0.3 is_in_faction_with = WSH } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_columbia_standoff_ORE = {
+		icon = generic_fortification
+		allowed = { tag = ORE }
+		visible = { country_exists = WSH NOT = { has_global_flag = dsa_dsp_columbia_settled } NOT = { has_global_flag = dsa_dsp_columbia_war } has_country_flag = dsa_dsp_columbia_press NOT = { has_global_flag = dsa_dsp_columbia_standoff } }
+		available = { NOT = { has_war_with = WSH } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			set_global_flag = dsa_dsp_columbia_standoff
+			set_global_flag = { flag = dsa_dsp_columbia_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			WSH = { country_event = { id = dsa_dispute.122 } }
+		}
+		ai_will_do = { base = 2 modifier = { factor = 2 strength_ratio = { tag = WSH ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = WSH ratio < 0.9 } } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_columbia_escalate_ORE = {
+		icon = generic_military
+		allowed = { tag = ORE }
+		visible = { country_exists = WSH NOT = { has_global_flag = dsa_dsp_columbia_settled } NOT = { has_global_flag = dsa_dsp_columbia_war } has_global_flag = dsa_dsp_columbia_standoff }
+		available = {
+			NOT = { has_global_flag = dsa_dsp_columbia_young }
+			date > 1937.7.1
+			NOT = { is_in_faction_with = WSH }
+			NOT = { has_war_with = WSH }
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			clr_global_flag = dsa_dsp_columbia_standoff
+			set_global_flag = dsa_dsp_columbia_war
+			set_global_flag = { flag = dsa_dsp_columbia_truce_wait value = 1 days = 120 }
+			set_country_flag = dsa_dsp_columbia_attacker
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_columbia_press } } set_country_flag = dsa_dsp_columbia_press add_state_claim = 386 }
+			if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit }
+			WSH = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } }
+			declare_war_on = { target = WSH type = take_state_focus generator = { 386 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 2 strength_ratio = { tag = WSH ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = WSH ratio < 1.0 } } modifier = { factor = 0.1 has_war = yes } }
+	}
+	dsa_dsp_columbia_compact_ORE = {
+		icon = generic_civil_support
+		allowed = { tag = ORE }
+		visible = { country_exists = WSH NOT = { has_global_flag = dsa_dsp_columbia_settled } NOT = { has_global_flag = dsa_dsp_columbia_war } OR = { has_country_flag = dsa_dsp_columbia_press WSH = { has_country_flag = dsa_dsp_columbia_press } } }
+		available = { NOT = { has_war_with = WSH } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			WSH = { country_event = { id = dsa_dispute.123 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 4 strength_ratio = { tag = WSH ratio < 0.8 } } modifier = { factor = 0.3 strength_ratio = { tag = WSH ratio > 1.3 } } }
+	}
+	dsa_dsp_columbia_break_ORE = {
+		icon = generic_break_treaty
+		allowed = { tag = ORE }
+		visible = { country_exists = WSH NOT = { has_global_flag = dsa_dsp_columbia_settled } NOT = { has_global_flag = dsa_dsp_columbia_war } has_global_flag = dsa_dsp_columbia_standoff is_in_faction_with = WSH }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { is_faction_leader = yes } remove_from_faction = WSH }
+			else_if = { limit = { WSH = { is_faction_leader = yes } } leave_faction = yes }
+			else = { leave_faction = yes }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 0 strength_ratio = { tag = WSH ratio < 1.0 } } }
+	}
+	dsa_dsp_columbia_press_WSH = {
+		icon = generic_political_discourse
+		allowed = { tag = WSH }
+		visible = { country_exists = ORE NOT = { has_global_flag = dsa_dsp_columbia_settled } NOT = { has_global_flag = dsa_dsp_columbia_war } NOT = { has_country_flag = dsa_dsp_columbia_press } }
+		available = { NOT = { has_war_with = ORE } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_columbia_press } } set_country_flag = dsa_dsp_columbia_press add_state_claim = 385 }
+			ORE = { country_event = { id = dsa_dispute.121 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 2 strength_ratio = { tag = ORE ratio > 1.2 } } modifier = { factor = 0.2 strength_ratio = { tag = ORE ratio < 0.8 } } modifier = { factor = 0.3 is_in_faction_with = ORE } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_columbia_standoff_WSH = {
+		icon = generic_fortification
+		allowed = { tag = WSH }
+		visible = { country_exists = ORE NOT = { has_global_flag = dsa_dsp_columbia_settled } NOT = { has_global_flag = dsa_dsp_columbia_war } has_country_flag = dsa_dsp_columbia_press NOT = { has_global_flag = dsa_dsp_columbia_standoff } }
+		available = { NOT = { has_war_with = ORE } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			set_global_flag = dsa_dsp_columbia_standoff
+			set_global_flag = { flag = dsa_dsp_columbia_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			ORE = { country_event = { id = dsa_dispute.122 } }
+		}
+		ai_will_do = { base = 2 modifier = { factor = 2 strength_ratio = { tag = ORE ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = ORE ratio < 0.9 } } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_columbia_escalate_WSH = {
+		icon = generic_military
+		allowed = { tag = WSH }
+		visible = { country_exists = ORE NOT = { has_global_flag = dsa_dsp_columbia_settled } NOT = { has_global_flag = dsa_dsp_columbia_war } has_global_flag = dsa_dsp_columbia_standoff }
+		available = {
+			NOT = { has_global_flag = dsa_dsp_columbia_young }
+			date > 1937.7.1
+			NOT = { is_in_faction_with = ORE }
+			NOT = { has_war_with = ORE }
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			clr_global_flag = dsa_dsp_columbia_standoff
+			set_global_flag = dsa_dsp_columbia_war
+			set_global_flag = { flag = dsa_dsp_columbia_truce_wait value = 1 days = 120 }
+			set_country_flag = dsa_dsp_columbia_attacker
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_columbia_press } } set_country_flag = dsa_dsp_columbia_press add_state_claim = 385 }
+			if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit }
+			ORE = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } }
+			declare_war_on = { target = ORE type = take_state_focus generator = { 385 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 2 strength_ratio = { tag = ORE ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = ORE ratio < 1.0 } } modifier = { factor = 0.1 has_war = yes } }
+	}
+	dsa_dsp_columbia_compact_WSH = {
+		icon = generic_civil_support
+		allowed = { tag = WSH }
+		visible = { country_exists = ORE NOT = { has_global_flag = dsa_dsp_columbia_settled } NOT = { has_global_flag = dsa_dsp_columbia_war } OR = { has_country_flag = dsa_dsp_columbia_press ORE = { has_country_flag = dsa_dsp_columbia_press } } }
+		available = { NOT = { has_war_with = ORE } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			ORE = { country_event = { id = dsa_dispute.123 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 4 strength_ratio = { tag = ORE ratio < 0.8 } } modifier = { factor = 0.3 strength_ratio = { tag = ORE ratio > 1.3 } } }
+	}
+	dsa_dsp_columbia_break_WSH = {
+		icon = generic_break_treaty
+		allowed = { tag = WSH }
+		visible = { country_exists = ORE NOT = { has_global_flag = dsa_dsp_columbia_settled } NOT = { has_global_flag = dsa_dsp_columbia_war } has_global_flag = dsa_dsp_columbia_standoff is_in_faction_with = ORE }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { is_faction_leader = yes } remove_from_faction = ORE }
+			else_if = { limit = { ORE = { is_faction_leader = yes } } leave_faction = yes }
+			else = { leave_faction = yes }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 0 strength_ratio = { tag = ORE ratio < 1.0 } } }
+	}
+	dsa_dsp_virginia_debt_press_VIR = {
+		icon = generic_political_discourse
+		allowed = { tag = VIR }
+		visible = { country_exists = WVA NOT = { has_global_flag = dsa_dsp_virginia_debt_settled } NOT = { has_global_flag = dsa_dsp_virginia_debt_war } NOT = { has_country_flag = dsa_dsp_virginia_debt_press } }
+		available = { NOT = { has_war_with = WVA } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_virginia_debt_press } } set_country_flag = dsa_dsp_virginia_debt_press add_state_claim = 816 }
+			WVA = { country_event = { id = dsa_dispute.131 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 2 strength_ratio = { tag = WVA ratio > 1.2 } } modifier = { factor = 0.2 strength_ratio = { tag = WVA ratio < 0.8 } } modifier = { factor = 0.3 is_in_faction_with = WVA } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_virginia_debt_standoff_VIR = {
+		icon = generic_fortification
+		allowed = { tag = VIR }
+		visible = { country_exists = WVA NOT = { has_global_flag = dsa_dsp_virginia_debt_settled } NOT = { has_global_flag = dsa_dsp_virginia_debt_war } has_country_flag = dsa_dsp_virginia_debt_press NOT = { has_global_flag = dsa_dsp_virginia_debt_standoff } }
+		available = { NOT = { has_war_with = WVA } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			set_global_flag = dsa_dsp_virginia_debt_standoff
+			set_global_flag = { flag = dsa_dsp_virginia_debt_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			WVA = { country_event = { id = dsa_dispute.132 } }
+		}
+		ai_will_do = { base = 2 modifier = { factor = 2 strength_ratio = { tag = WVA ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = WVA ratio < 0.9 } } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_virginia_debt_escalate_VIR = {
+		icon = generic_military
+		allowed = { tag = VIR }
+		visible = { country_exists = WVA NOT = { has_global_flag = dsa_dsp_virginia_debt_settled } NOT = { has_global_flag = dsa_dsp_virginia_debt_war } has_global_flag = dsa_dsp_virginia_debt_standoff }
+		available = {
+			NOT = { has_global_flag = dsa_dsp_virginia_debt_young }
+			date > 1937.7.1
+			NOT = { is_in_faction_with = WVA }
+			NOT = { has_war_with = WVA }
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			clr_global_flag = dsa_dsp_virginia_debt_standoff
+			set_global_flag = dsa_dsp_virginia_debt_war
+			set_global_flag = { flag = dsa_dsp_virginia_debt_truce_wait value = 1 days = 120 }
+			set_country_flag = dsa_dsp_virginia_debt_attacker
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_virginia_debt_press } } set_country_flag = dsa_dsp_virginia_debt_press add_state_claim = 816 }
+			if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit }
+			WVA = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } }
+			declare_war_on = { target = WVA type = take_state_focus generator = { 816 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 2 strength_ratio = { tag = WVA ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = WVA ratio < 1.0 } } modifier = { factor = 0.1 has_war = yes } }
+	}
+	dsa_dsp_virginia_debt_compact_VIR = {
+		icon = generic_civil_support
+		allowed = { tag = VIR }
+		visible = { country_exists = WVA NOT = { has_global_flag = dsa_dsp_virginia_debt_settled } NOT = { has_global_flag = dsa_dsp_virginia_debt_war } OR = { has_country_flag = dsa_dsp_virginia_debt_press WVA = { has_country_flag = dsa_dsp_virginia_debt_press } } }
+		available = { NOT = { has_war_with = WVA } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			WVA = { country_event = { id = dsa_dispute.133 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 4 strength_ratio = { tag = WVA ratio < 0.8 } } modifier = { factor = 0.3 strength_ratio = { tag = WVA ratio > 1.3 } } }
+	}
+	dsa_dsp_virginia_debt_break_VIR = {
+		icon = generic_break_treaty
+		allowed = { tag = VIR }
+		visible = { country_exists = WVA NOT = { has_global_flag = dsa_dsp_virginia_debt_settled } NOT = { has_global_flag = dsa_dsp_virginia_debt_war } has_global_flag = dsa_dsp_virginia_debt_standoff is_in_faction_with = WVA }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { is_faction_leader = yes } remove_from_faction = WVA }
+			else_if = { limit = { WVA = { is_faction_leader = yes } } leave_faction = yes }
+			else = { leave_faction = yes }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 0 strength_ratio = { tag = WVA ratio < 1.0 } } }
+	}
+	dsa_dsp_virginia_debt_press_WVA = {
+		icon = generic_political_discourse
+		allowed = { tag = WVA }
+		visible = { country_exists = VIR NOT = { has_global_flag = dsa_dsp_virginia_debt_settled } NOT = { has_global_flag = dsa_dsp_virginia_debt_war } NOT = { has_country_flag = dsa_dsp_virginia_debt_press } }
+		available = { NOT = { has_war_with = VIR } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_virginia_debt_press } } set_country_flag = dsa_dsp_virginia_debt_press add_state_claim = 362 }
+			VIR = { country_event = { id = dsa_dispute.131 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 2 strength_ratio = { tag = VIR ratio > 1.2 } } modifier = { factor = 0.2 strength_ratio = { tag = VIR ratio < 0.8 } } modifier = { factor = 0.3 is_in_faction_with = VIR } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_virginia_debt_standoff_WVA = {
+		icon = generic_fortification
+		allowed = { tag = WVA }
+		visible = { country_exists = VIR NOT = { has_global_flag = dsa_dsp_virginia_debt_settled } NOT = { has_global_flag = dsa_dsp_virginia_debt_war } has_country_flag = dsa_dsp_virginia_debt_press NOT = { has_global_flag = dsa_dsp_virginia_debt_standoff } }
+		available = { NOT = { has_war_with = VIR } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			set_global_flag = dsa_dsp_virginia_debt_standoff
+			set_global_flag = { flag = dsa_dsp_virginia_debt_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			VIR = { country_event = { id = dsa_dispute.132 } }
+		}
+		ai_will_do = { base = 2 modifier = { factor = 2 strength_ratio = { tag = VIR ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = VIR ratio < 0.9 } } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_virginia_debt_escalate_WVA = {
+		icon = generic_military
+		allowed = { tag = WVA }
+		visible = { country_exists = VIR NOT = { has_global_flag = dsa_dsp_virginia_debt_settled } NOT = { has_global_flag = dsa_dsp_virginia_debt_war } has_global_flag = dsa_dsp_virginia_debt_standoff }
+		available = {
+			NOT = { has_global_flag = dsa_dsp_virginia_debt_young }
+			date > 1937.7.1
+			NOT = { is_in_faction_with = VIR }
+			NOT = { has_war_with = VIR }
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			clr_global_flag = dsa_dsp_virginia_debt_standoff
+			set_global_flag = dsa_dsp_virginia_debt_war
+			set_global_flag = { flag = dsa_dsp_virginia_debt_truce_wait value = 1 days = 120 }
+			set_country_flag = dsa_dsp_virginia_debt_attacker
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_virginia_debt_press } } set_country_flag = dsa_dsp_virginia_debt_press add_state_claim = 362 }
+			if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit }
+			VIR = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } }
+			declare_war_on = { target = VIR type = take_state_focus generator = { 362 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 2 strength_ratio = { tag = VIR ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = VIR ratio < 1.0 } } modifier = { factor = 0.1 has_war = yes } }
+	}
+	dsa_dsp_virginia_debt_compact_WVA = {
+		icon = generic_civil_support
+		allowed = { tag = WVA }
+		visible = { country_exists = VIR NOT = { has_global_flag = dsa_dsp_virginia_debt_settled } NOT = { has_global_flag = dsa_dsp_virginia_debt_war } OR = { has_country_flag = dsa_dsp_virginia_debt_press VIR = { has_country_flag = dsa_dsp_virginia_debt_press } } }
+		available = { NOT = { has_war_with = VIR } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			VIR = { country_event = { id = dsa_dispute.133 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 4 strength_ratio = { tag = VIR ratio < 0.8 } } modifier = { factor = 0.3 strength_ratio = { tag = VIR ratio > 1.3 } } }
+	}
+	dsa_dsp_virginia_debt_break_WVA = {
+		icon = generic_break_treaty
+		allowed = { tag = WVA }
+		visible = { country_exists = VIR NOT = { has_global_flag = dsa_dsp_virginia_debt_settled } NOT = { has_global_flag = dsa_dsp_virginia_debt_war } has_global_flag = dsa_dsp_virginia_debt_standoff is_in_faction_with = VIR }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { is_faction_leader = yes } remove_from_faction = VIR }
+			else_if = { limit = { VIR = { is_faction_leader = yes } } leave_faction = yes }
+			else = { leave_faction = yes }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 0 strength_ratio = { tag = VIR ratio < 1.0 } } }
+	}
+	dsa_dsp_north_platte_press_NEB = {
+		icon = generic_political_discourse
+		allowed = { tag = NEB }
+		visible = { country_exists = WYO NOT = { has_global_flag = dsa_dsp_north_platte_settled } NOT = { has_global_flag = dsa_dsp_north_platte_war } NOT = { has_country_flag = dsa_dsp_north_platte_press } }
+		available = { NOT = { has_war_with = WYO } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_north_platte_press } } set_country_flag = dsa_dsp_north_platte_press add_state_claim = 381 }
+			WYO = { country_event = { id = dsa_dispute.141 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 2 strength_ratio = { tag = WYO ratio > 1.2 } } modifier = { factor = 0.2 strength_ratio = { tag = WYO ratio < 0.8 } } modifier = { factor = 0.3 is_in_faction_with = WYO } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_north_platte_standoff_NEB = {
+		icon = generic_fortification
+		allowed = { tag = NEB }
+		visible = { country_exists = WYO NOT = { has_global_flag = dsa_dsp_north_platte_settled } NOT = { has_global_flag = dsa_dsp_north_platte_war } has_country_flag = dsa_dsp_north_platte_press NOT = { has_global_flag = dsa_dsp_north_platte_standoff } }
+		available = { NOT = { has_war_with = WYO } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			set_global_flag = dsa_dsp_north_platte_standoff
+			set_global_flag = { flag = dsa_dsp_north_platte_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			WYO = { country_event = { id = dsa_dispute.142 } }
+		}
+		ai_will_do = { base = 2 modifier = { factor = 2 strength_ratio = { tag = WYO ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = WYO ratio < 0.9 } } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_north_platte_escalate_NEB = {
+		icon = generic_military
+		allowed = { tag = NEB }
+		visible = { country_exists = WYO NOT = { has_global_flag = dsa_dsp_north_platte_settled } NOT = { has_global_flag = dsa_dsp_north_platte_war } has_global_flag = dsa_dsp_north_platte_standoff }
+		available = {
+			NOT = { has_global_flag = dsa_dsp_north_platte_young }
+			date > 1937.7.1
+			NOT = { is_in_faction_with = WYO }
+			NOT = { has_war_with = WYO }
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			clr_global_flag = dsa_dsp_north_platte_standoff
+			set_global_flag = dsa_dsp_north_platte_war
+			set_global_flag = { flag = dsa_dsp_north_platte_truce_wait value = 1 days = 120 }
+			set_country_flag = dsa_dsp_north_platte_attacker
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_north_platte_press } } set_country_flag = dsa_dsp_north_platte_press add_state_claim = 381 }
+			if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit }
+			WYO = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } }
+			declare_war_on = { target = WYO type = take_state_focus generator = { 381 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 2 strength_ratio = { tag = WYO ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = WYO ratio < 1.0 } } modifier = { factor = 0.1 has_war = yes } }
+	}
+	dsa_dsp_north_platte_compact_NEB = {
+		icon = generic_civil_support
+		allowed = { tag = NEB }
+		visible = { country_exists = WYO NOT = { has_global_flag = dsa_dsp_north_platte_settled } NOT = { has_global_flag = dsa_dsp_north_platte_war } OR = { has_country_flag = dsa_dsp_north_platte_press WYO = { has_country_flag = dsa_dsp_north_platte_press } } }
+		available = { NOT = { has_war_with = WYO } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			WYO = { country_event = { id = dsa_dispute.143 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 4 strength_ratio = { tag = WYO ratio < 0.8 } } modifier = { factor = 0.3 strength_ratio = { tag = WYO ratio > 1.3 } } }
+	}
+	dsa_dsp_north_platte_break_NEB = {
+		icon = generic_break_treaty
+		allowed = { tag = NEB }
+		visible = { country_exists = WYO NOT = { has_global_flag = dsa_dsp_north_platte_settled } NOT = { has_global_flag = dsa_dsp_north_platte_war } has_global_flag = dsa_dsp_north_platte_standoff is_in_faction_with = WYO }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { is_faction_leader = yes } remove_from_faction = WYO }
+			else_if = { limit = { WYO = { is_faction_leader = yes } } leave_faction = yes }
+			else = { leave_faction = yes }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 0 strength_ratio = { tag = WYO ratio < 1.0 } } }
+	}
+	dsa_dsp_north_platte_press_WYO = {
+		icon = generic_political_discourse
+		allowed = { tag = WYO }
+		visible = { country_exists = NEB NOT = { has_global_flag = dsa_dsp_north_platte_settled } NOT = { has_global_flag = dsa_dsp_north_platte_war } NOT = { has_country_flag = dsa_dsp_north_platte_press } }
+		available = { NOT = { has_war_with = NEB } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_north_platte_press } } set_country_flag = dsa_dsp_north_platte_press add_state_claim = 384 }
+			NEB = { country_event = { id = dsa_dispute.141 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 2 strength_ratio = { tag = NEB ratio > 1.2 } } modifier = { factor = 0.2 strength_ratio = { tag = NEB ratio < 0.8 } } modifier = { factor = 0.3 is_in_faction_with = NEB } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_north_platte_standoff_WYO = {
+		icon = generic_fortification
+		allowed = { tag = WYO }
+		visible = { country_exists = NEB NOT = { has_global_flag = dsa_dsp_north_platte_settled } NOT = { has_global_flag = dsa_dsp_north_platte_war } has_country_flag = dsa_dsp_north_platte_press NOT = { has_global_flag = dsa_dsp_north_platte_standoff } }
+		available = { NOT = { has_war_with = NEB } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			set_global_flag = dsa_dsp_north_platte_standoff
+			set_global_flag = { flag = dsa_dsp_north_platte_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			NEB = { country_event = { id = dsa_dispute.142 } }
+		}
+		ai_will_do = { base = 2 modifier = { factor = 2 strength_ratio = { tag = NEB ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = NEB ratio < 0.9 } } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_north_platte_escalate_WYO = {
+		icon = generic_military
+		allowed = { tag = WYO }
+		visible = { country_exists = NEB NOT = { has_global_flag = dsa_dsp_north_platte_settled } NOT = { has_global_flag = dsa_dsp_north_platte_war } has_global_flag = dsa_dsp_north_platte_standoff }
+		available = {
+			NOT = { has_global_flag = dsa_dsp_north_platte_young }
+			date > 1937.7.1
+			NOT = { is_in_faction_with = NEB }
+			NOT = { has_war_with = NEB }
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			clr_global_flag = dsa_dsp_north_platte_standoff
+			set_global_flag = dsa_dsp_north_platte_war
+			set_global_flag = { flag = dsa_dsp_north_platte_truce_wait value = 1 days = 120 }
+			set_country_flag = dsa_dsp_north_platte_attacker
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_north_platte_press } } set_country_flag = dsa_dsp_north_platte_press add_state_claim = 384 }
+			if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit }
+			NEB = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } }
+			declare_war_on = { target = NEB type = take_state_focus generator = { 384 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 2 strength_ratio = { tag = NEB ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = NEB ratio < 1.0 } } modifier = { factor = 0.1 has_war = yes } }
+	}
+	dsa_dsp_north_platte_compact_WYO = {
+		icon = generic_civil_support
+		allowed = { tag = WYO }
+		visible = { country_exists = NEB NOT = { has_global_flag = dsa_dsp_north_platte_settled } NOT = { has_global_flag = dsa_dsp_north_platte_war } OR = { has_country_flag = dsa_dsp_north_platte_press NEB = { has_country_flag = dsa_dsp_north_platte_press } } }
+		available = { NOT = { has_war_with = NEB } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			NEB = { country_event = { id = dsa_dispute.143 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 4 strength_ratio = { tag = NEB ratio < 0.8 } } modifier = { factor = 0.3 strength_ratio = { tag = NEB ratio > 1.3 } } }
+	}
+	dsa_dsp_north_platte_break_WYO = {
+		icon = generic_break_treaty
+		allowed = { tag = WYO }
+		visible = { country_exists = NEB NOT = { has_global_flag = dsa_dsp_north_platte_settled } NOT = { has_global_flag = dsa_dsp_north_platte_war } has_global_flag = dsa_dsp_north_platte_standoff is_in_faction_with = NEB }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { is_faction_leader = yes } remove_from_faction = NEB }
+			else_if = { limit = { NEB = { is_faction_leader = yes } } leave_faction = yes }
+			else = { leave_faction = yes }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 0 strength_ratio = { tag = NEB ratio < 1.0 } } }
+	}
+	dsa_dsp_savannah_river_press_GRG = {
+		icon = generic_political_discourse
+		allowed = { tag = GRG }
+		visible = { country_exists = SCA NOT = { has_global_flag = dsa_dsp_savannah_river_settled } NOT = { has_global_flag = dsa_dsp_savannah_river_war } NOT = { has_country_flag = dsa_dsp_savannah_river_press } }
+		available = { NOT = { has_war_with = SCA } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_savannah_river_press } } set_country_flag = dsa_dsp_savannah_river_press add_state_claim = 364 }
+			SCA = { country_event = { id = dsa_dispute.151 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 2 strength_ratio = { tag = SCA ratio > 1.2 } } modifier = { factor = 0.2 strength_ratio = { tag = SCA ratio < 0.8 } } modifier = { factor = 0.3 is_in_faction_with = SCA } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_savannah_river_standoff_GRG = {
+		icon = generic_fortification
+		allowed = { tag = GRG }
+		visible = { country_exists = SCA NOT = { has_global_flag = dsa_dsp_savannah_river_settled } NOT = { has_global_flag = dsa_dsp_savannah_river_war } has_country_flag = dsa_dsp_savannah_river_press NOT = { has_global_flag = dsa_dsp_savannah_river_standoff } }
+		available = { NOT = { has_war_with = SCA } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			set_global_flag = dsa_dsp_savannah_river_standoff
+			set_global_flag = { flag = dsa_dsp_savannah_river_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			SCA = { country_event = { id = dsa_dispute.152 } }
+		}
+		ai_will_do = { base = 2 modifier = { factor = 2 strength_ratio = { tag = SCA ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = SCA ratio < 0.9 } } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_savannah_river_escalate_GRG = {
+		icon = generic_military
+		allowed = { tag = GRG }
+		visible = { country_exists = SCA NOT = { has_global_flag = dsa_dsp_savannah_river_settled } NOT = { has_global_flag = dsa_dsp_savannah_river_war } has_global_flag = dsa_dsp_savannah_river_standoff }
+		available = {
+			NOT = { has_global_flag = dsa_dsp_savannah_river_young }
+			date > 1937.7.1
+			NOT = { is_in_faction_with = SCA }
+			NOT = { has_war_with = SCA }
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			clr_global_flag = dsa_dsp_savannah_river_standoff
+			set_global_flag = dsa_dsp_savannah_river_war
+			set_global_flag = { flag = dsa_dsp_savannah_river_truce_wait value = 1 days = 120 }
+			set_country_flag = dsa_dsp_savannah_river_attacker
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_savannah_river_press } } set_country_flag = dsa_dsp_savannah_river_press add_state_claim = 364 }
+			if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit }
+			SCA = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } }
+			declare_war_on = { target = SCA type = take_state_focus generator = { 364 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 2 strength_ratio = { tag = SCA ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = SCA ratio < 1.0 } } modifier = { factor = 0.1 has_war = yes } }
+	}
+	dsa_dsp_savannah_river_compact_GRG = {
+		icon = generic_civil_support
+		allowed = { tag = GRG }
+		visible = { country_exists = SCA NOT = { has_global_flag = dsa_dsp_savannah_river_settled } NOT = { has_global_flag = dsa_dsp_savannah_river_war } OR = { has_country_flag = dsa_dsp_savannah_river_press SCA = { has_country_flag = dsa_dsp_savannah_river_press } } }
+		available = { NOT = { has_war_with = SCA } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			SCA = { country_event = { id = dsa_dispute.153 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 4 strength_ratio = { tag = SCA ratio < 0.8 } } modifier = { factor = 0.3 strength_ratio = { tag = SCA ratio > 1.3 } } }
+	}
+	dsa_dsp_savannah_river_break_GRG = {
+		icon = generic_break_treaty
+		allowed = { tag = GRG }
+		visible = { country_exists = SCA NOT = { has_global_flag = dsa_dsp_savannah_river_settled } NOT = { has_global_flag = dsa_dsp_savannah_river_war } has_global_flag = dsa_dsp_savannah_river_standoff is_in_faction_with = SCA }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { is_faction_leader = yes } remove_from_faction = SCA }
+			else_if = { limit = { SCA = { is_faction_leader = yes } } leave_faction = yes }
+			else = { leave_faction = yes }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 0 strength_ratio = { tag = SCA ratio < 1.0 } } }
+	}
+	dsa_dsp_savannah_river_press_SCA = {
+		icon = generic_political_discourse
+		allowed = { tag = SCA }
+		visible = { country_exists = GRG NOT = { has_global_flag = dsa_dsp_savannah_river_settled } NOT = { has_global_flag = dsa_dsp_savannah_river_war } NOT = { has_country_flag = dsa_dsp_savannah_river_press } }
+		available = { NOT = { has_war_with = GRG } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_savannah_river_press } } set_country_flag = dsa_dsp_savannah_river_press add_state_claim = 365 }
+			GRG = { country_event = { id = dsa_dispute.151 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 2 strength_ratio = { tag = GRG ratio > 1.2 } } modifier = { factor = 0.2 strength_ratio = { tag = GRG ratio < 0.8 } } modifier = { factor = 0.3 is_in_faction_with = GRG } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_savannah_river_standoff_SCA = {
+		icon = generic_fortification
+		allowed = { tag = SCA }
+		visible = { country_exists = GRG NOT = { has_global_flag = dsa_dsp_savannah_river_settled } NOT = { has_global_flag = dsa_dsp_savannah_river_war } has_country_flag = dsa_dsp_savannah_river_press NOT = { has_global_flag = dsa_dsp_savannah_river_standoff } }
+		available = { NOT = { has_war_with = GRG } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			set_global_flag = dsa_dsp_savannah_river_standoff
+			set_global_flag = { flag = dsa_dsp_savannah_river_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			GRG = { country_event = { id = dsa_dispute.152 } }
+		}
+		ai_will_do = { base = 2 modifier = { factor = 2 strength_ratio = { tag = GRG ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = GRG ratio < 0.9 } } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_savannah_river_escalate_SCA = {
+		icon = generic_military
+		allowed = { tag = SCA }
+		visible = { country_exists = GRG NOT = { has_global_flag = dsa_dsp_savannah_river_settled } NOT = { has_global_flag = dsa_dsp_savannah_river_war } has_global_flag = dsa_dsp_savannah_river_standoff }
+		available = {
+			NOT = { has_global_flag = dsa_dsp_savannah_river_young }
+			date > 1937.7.1
+			NOT = { is_in_faction_with = GRG }
+			NOT = { has_war_with = GRG }
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			clr_global_flag = dsa_dsp_savannah_river_standoff
+			set_global_flag = dsa_dsp_savannah_river_war
+			set_global_flag = { flag = dsa_dsp_savannah_river_truce_wait value = 1 days = 120 }
+			set_country_flag = dsa_dsp_savannah_river_attacker
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_savannah_river_press } } set_country_flag = dsa_dsp_savannah_river_press add_state_claim = 365 }
+			if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit }
+			GRG = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } }
+			declare_war_on = { target = GRG type = take_state_focus generator = { 365 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 2 strength_ratio = { tag = GRG ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = GRG ratio < 1.0 } } modifier = { factor = 0.1 has_war = yes } }
+	}
+	dsa_dsp_savannah_river_compact_SCA = {
+		icon = generic_civil_support
+		allowed = { tag = SCA }
+		visible = { country_exists = GRG NOT = { has_global_flag = dsa_dsp_savannah_river_settled } NOT = { has_global_flag = dsa_dsp_savannah_river_war } OR = { has_country_flag = dsa_dsp_savannah_river_press GRG = { has_country_flag = dsa_dsp_savannah_river_press } } }
+		available = { NOT = { has_war_with = GRG } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			GRG = { country_event = { id = dsa_dispute.153 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 4 strength_ratio = { tag = GRG ratio < 0.8 } } modifier = { factor = 0.3 strength_ratio = { tag = GRG ratio > 1.3 } } }
+	}
+	dsa_dsp_savannah_river_break_SCA = {
+		icon = generic_break_treaty
+		allowed = { tag = SCA }
+		visible = { country_exists = GRG NOT = { has_global_flag = dsa_dsp_savannah_river_settled } NOT = { has_global_flag = dsa_dsp_savannah_river_war } has_global_flag = dsa_dsp_savannah_river_standoff is_in_faction_with = GRG }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { is_faction_leader = yes } remove_from_faction = GRG }
+			else_if = { limit = { GRG = { is_faction_leader = yes } } leave_faction = yes }
+			else = { leave_faction = yes }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 0 strength_ratio = { tag = GRG ratio < 1.0 } } }
+	}
+	dsa_dsp_portsmouth_yard_press_NHA = {
+		icon = generic_political_discourse
+		allowed = { tag = NHA }
+		visible = { country_exists = MNE NOT = { has_global_flag = dsa_dsp_portsmouth_yard_settled } NOT = { has_global_flag = dsa_dsp_portsmouth_yard_war } NOT = { has_country_flag = dsa_dsp_portsmouth_yard_press } }
+		available = { NOT = { has_war_with = MNE } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_portsmouth_yard_press } } set_country_flag = dsa_dsp_portsmouth_yard_press add_state_claim = 1082 }
+			MNE = { country_event = { id = dsa_dispute.161 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 2 strength_ratio = { tag = MNE ratio > 1.2 } } modifier = { factor = 0.2 strength_ratio = { tag = MNE ratio < 0.8 } } modifier = { factor = 0.3 is_in_faction_with = MNE } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_portsmouth_yard_standoff_NHA = {
+		icon = generic_fortification
+		allowed = { tag = NHA }
+		visible = { country_exists = MNE NOT = { has_global_flag = dsa_dsp_portsmouth_yard_settled } NOT = { has_global_flag = dsa_dsp_portsmouth_yard_war } has_country_flag = dsa_dsp_portsmouth_yard_press NOT = { has_global_flag = dsa_dsp_portsmouth_yard_standoff } }
+		available = { NOT = { has_war_with = MNE } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			set_global_flag = dsa_dsp_portsmouth_yard_standoff
+			set_global_flag = { flag = dsa_dsp_portsmouth_yard_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			MNE = { country_event = { id = dsa_dispute.162 } }
+		}
+		ai_will_do = { base = 2 modifier = { factor = 2 strength_ratio = { tag = MNE ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = MNE ratio < 0.9 } } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_portsmouth_yard_escalate_NHA = {
+		icon = generic_military
+		allowed = { tag = NHA }
+		visible = { country_exists = MNE NOT = { has_global_flag = dsa_dsp_portsmouth_yard_settled } NOT = { has_global_flag = dsa_dsp_portsmouth_yard_war } has_global_flag = dsa_dsp_portsmouth_yard_standoff }
+		available = {
+			NOT = { has_global_flag = dsa_dsp_portsmouth_yard_young }
+			date > 1937.7.1
+			NOT = { is_in_faction_with = MNE }
+			NOT = { has_war_with = MNE }
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			clr_global_flag = dsa_dsp_portsmouth_yard_standoff
+			set_global_flag = dsa_dsp_portsmouth_yard_war
+			set_global_flag = { flag = dsa_dsp_portsmouth_yard_truce_wait value = 1 days = 120 }
+			set_country_flag = dsa_dsp_portsmouth_yard_attacker
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_portsmouth_yard_press } } set_country_flag = dsa_dsp_portsmouth_yard_press add_state_claim = 1082 }
+			if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit }
+			MNE = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } }
+			declare_war_on = { target = MNE type = take_state_focus generator = { 1082 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 2 strength_ratio = { tag = MNE ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = MNE ratio < 1.0 } } modifier = { factor = 0.1 has_war = yes } }
+	}
+	dsa_dsp_portsmouth_yard_compact_NHA = {
+		icon = generic_civil_support
+		allowed = { tag = NHA }
+		visible = { country_exists = MNE NOT = { has_global_flag = dsa_dsp_portsmouth_yard_settled } NOT = { has_global_flag = dsa_dsp_portsmouth_yard_war } OR = { has_country_flag = dsa_dsp_portsmouth_yard_press MNE = { has_country_flag = dsa_dsp_portsmouth_yard_press } } }
+		available = { NOT = { has_war_with = MNE } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			MNE = { country_event = { id = dsa_dispute.163 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 4 strength_ratio = { tag = MNE ratio < 0.8 } } modifier = { factor = 0.3 strength_ratio = { tag = MNE ratio > 1.3 } } }
+	}
+	dsa_dsp_portsmouth_yard_break_NHA = {
+		icon = generic_break_treaty
+		allowed = { tag = NHA }
+		visible = { country_exists = MNE NOT = { has_global_flag = dsa_dsp_portsmouth_yard_settled } NOT = { has_global_flag = dsa_dsp_portsmouth_yard_war } has_global_flag = dsa_dsp_portsmouth_yard_standoff is_in_faction_with = MNE }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { is_faction_leader = yes } remove_from_faction = MNE }
+			else_if = { limit = { MNE = { is_faction_leader = yes } } leave_faction = yes }
+			else = { leave_faction = yes }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 0 strength_ratio = { tag = MNE ratio < 1.0 } } }
+	}
+	dsa_dsp_portsmouth_yard_press_MNE = {
+		icon = generic_political_discourse
+		allowed = { tag = MNE }
+		visible = { country_exists = NHA NOT = { has_global_flag = dsa_dsp_portsmouth_yard_settled } NOT = { has_global_flag = dsa_dsp_portsmouth_yard_war } NOT = { has_country_flag = dsa_dsp_portsmouth_yard_press } }
+		available = { NOT = { has_war_with = NHA } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_portsmouth_yard_press } } set_country_flag = dsa_dsp_portsmouth_yard_press add_state_claim = 1083 }
+			NHA = { country_event = { id = dsa_dispute.161 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 2 strength_ratio = { tag = NHA ratio > 1.2 } } modifier = { factor = 0.2 strength_ratio = { tag = NHA ratio < 0.8 } } modifier = { factor = 0.3 is_in_faction_with = NHA } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_portsmouth_yard_standoff_MNE = {
+		icon = generic_fortification
+		allowed = { tag = MNE }
+		visible = { country_exists = NHA NOT = { has_global_flag = dsa_dsp_portsmouth_yard_settled } NOT = { has_global_flag = dsa_dsp_portsmouth_yard_war } has_country_flag = dsa_dsp_portsmouth_yard_press NOT = { has_global_flag = dsa_dsp_portsmouth_yard_standoff } }
+		available = { NOT = { has_war_with = NHA } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			set_global_flag = dsa_dsp_portsmouth_yard_standoff
+			set_global_flag = { flag = dsa_dsp_portsmouth_yard_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			NHA = { country_event = { id = dsa_dispute.162 } }
+		}
+		ai_will_do = { base = 2 modifier = { factor = 2 strength_ratio = { tag = NHA ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = NHA ratio < 0.9 } } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_portsmouth_yard_escalate_MNE = {
+		icon = generic_military
+		allowed = { tag = MNE }
+		visible = { country_exists = NHA NOT = { has_global_flag = dsa_dsp_portsmouth_yard_settled } NOT = { has_global_flag = dsa_dsp_portsmouth_yard_war } has_global_flag = dsa_dsp_portsmouth_yard_standoff }
+		available = {
+			NOT = { has_global_flag = dsa_dsp_portsmouth_yard_young }
+			date > 1937.7.1
+			NOT = { is_in_faction_with = NHA }
+			NOT = { has_war_with = NHA }
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			clr_global_flag = dsa_dsp_portsmouth_yard_standoff
+			set_global_flag = dsa_dsp_portsmouth_yard_war
+			set_global_flag = { flag = dsa_dsp_portsmouth_yard_truce_wait value = 1 days = 120 }
+			set_country_flag = dsa_dsp_portsmouth_yard_attacker
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_portsmouth_yard_press } } set_country_flag = dsa_dsp_portsmouth_yard_press add_state_claim = 1083 }
+			if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit }
+			NHA = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } }
+			declare_war_on = { target = NHA type = take_state_focus generator = { 1083 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 2 strength_ratio = { tag = NHA ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = NHA ratio < 1.0 } } modifier = { factor = 0.1 has_war = yes } }
+	}
+	dsa_dsp_portsmouth_yard_compact_MNE = {
+		icon = generic_civil_support
+		allowed = { tag = MNE }
+		visible = { country_exists = NHA NOT = { has_global_flag = dsa_dsp_portsmouth_yard_settled } NOT = { has_global_flag = dsa_dsp_portsmouth_yard_war } OR = { has_country_flag = dsa_dsp_portsmouth_yard_press NHA = { has_country_flag = dsa_dsp_portsmouth_yard_press } } }
+		available = { NOT = { has_war_with = NHA } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			NHA = { country_event = { id = dsa_dispute.163 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 4 strength_ratio = { tag = NHA ratio < 0.8 } } modifier = { factor = 0.3 strength_ratio = { tag = NHA ratio > 1.3 } } }
+	}
+	dsa_dsp_portsmouth_yard_break_MNE = {
+		icon = generic_break_treaty
+		allowed = { tag = MNE }
+		visible = { country_exists = NHA NOT = { has_global_flag = dsa_dsp_portsmouth_yard_settled } NOT = { has_global_flag = dsa_dsp_portsmouth_yard_war } has_global_flag = dsa_dsp_portsmouth_yard_standoff is_in_faction_with = NHA }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { is_faction_leader = yes } remove_from_faction = NHA }
+			else_if = { limit = { NHA = { is_faction_leader = yes } } leave_faction = yes }
+			else = { leave_faction = yes }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 0 strength_ratio = { tag = NHA ratio < 1.0 } } }
+	}
+	dsa_dsp_ohio_river_press_KTY = {
+		icon = generic_political_discourse
+		allowed = { tag = KTY }
+		visible = { country_exists = IDN NOT = { has_global_flag = dsa_dsp_ohio_river_settled } NOT = { has_global_flag = dsa_dsp_ohio_river_war } NOT = { has_country_flag = dsa_dsp_ohio_river_press } }
+		available = { NOT = { has_war_with = IDN } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_ohio_river_press } } set_country_flag = dsa_dsp_ohio_river_press add_state_claim = 396 }
+			IDN = { country_event = { id = dsa_dispute.171 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 2 strength_ratio = { tag = IDN ratio > 1.2 } } modifier = { factor = 0.2 strength_ratio = { tag = IDN ratio < 0.8 } } modifier = { factor = 0.3 is_in_faction_with = IDN } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_ohio_river_standoff_KTY = {
+		icon = generic_fortification
+		allowed = { tag = KTY }
+		visible = { country_exists = IDN NOT = { has_global_flag = dsa_dsp_ohio_river_settled } NOT = { has_global_flag = dsa_dsp_ohio_river_war } has_country_flag = dsa_dsp_ohio_river_press NOT = { has_global_flag = dsa_dsp_ohio_river_standoff } }
+		available = { NOT = { has_war_with = IDN } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			set_global_flag = dsa_dsp_ohio_river_standoff
+			set_global_flag = { flag = dsa_dsp_ohio_river_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			IDN = { country_event = { id = dsa_dispute.172 } }
+		}
+		ai_will_do = { base = 2 modifier = { factor = 2 strength_ratio = { tag = IDN ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = IDN ratio < 0.9 } } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_ohio_river_escalate_KTY = {
+		icon = generic_military
+		allowed = { tag = KTY }
+		visible = { country_exists = IDN NOT = { has_global_flag = dsa_dsp_ohio_river_settled } NOT = { has_global_flag = dsa_dsp_ohio_river_war } has_global_flag = dsa_dsp_ohio_river_standoff }
+		available = {
+			NOT = { has_global_flag = dsa_dsp_ohio_river_young }
+			date > 1937.7.1
+			NOT = { is_in_faction_with = IDN }
+			NOT = { has_war_with = IDN }
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			clr_global_flag = dsa_dsp_ohio_river_standoff
+			set_global_flag = dsa_dsp_ohio_river_war
+			set_global_flag = { flag = dsa_dsp_ohio_river_truce_wait value = 1 days = 120 }
+			set_country_flag = dsa_dsp_ohio_river_attacker
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_ohio_river_press } } set_country_flag = dsa_dsp_ohio_river_press add_state_claim = 396 }
+			if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit }
+			IDN = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } }
+			declare_war_on = { target = IDN type = take_state_focus generator = { 396 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 2 strength_ratio = { tag = IDN ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = IDN ratio < 1.0 } } modifier = { factor = 0.1 has_war = yes } }
+	}
+	dsa_dsp_ohio_river_compact_KTY = {
+		icon = generic_civil_support
+		allowed = { tag = KTY }
+		visible = { country_exists = IDN NOT = { has_global_flag = dsa_dsp_ohio_river_settled } NOT = { has_global_flag = dsa_dsp_ohio_river_war } OR = { has_country_flag = dsa_dsp_ohio_river_press IDN = { has_country_flag = dsa_dsp_ohio_river_press } } }
+		available = { NOT = { has_war_with = IDN } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			IDN = { country_event = { id = dsa_dispute.173 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 4 strength_ratio = { tag = IDN ratio < 0.8 } } modifier = { factor = 0.3 strength_ratio = { tag = IDN ratio > 1.3 } } }
+	}
+	dsa_dsp_ohio_river_break_KTY = {
+		icon = generic_break_treaty
+		allowed = { tag = KTY }
+		visible = { country_exists = IDN NOT = { has_global_flag = dsa_dsp_ohio_river_settled } NOT = { has_global_flag = dsa_dsp_ohio_river_war } has_global_flag = dsa_dsp_ohio_river_standoff is_in_faction_with = IDN }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { is_faction_leader = yes } remove_from_faction = IDN }
+			else_if = { limit = { IDN = { is_faction_leader = yes } } leave_faction = yes }
+			else = { leave_faction = yes }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 0 strength_ratio = { tag = IDN ratio < 1.0 } } }
+	}
+	dsa_dsp_ohio_river_press_IDN = {
+		icon = generic_political_discourse
+		allowed = { tag = IDN }
+		visible = { country_exists = KTY NOT = { has_global_flag = dsa_dsp_ohio_river_settled } NOT = { has_global_flag = dsa_dsp_ohio_river_war } NOT = { has_country_flag = dsa_dsp_ohio_river_press } }
+		available = { NOT = { has_war_with = KTY } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_ohio_river_press } } set_country_flag = dsa_dsp_ohio_river_press add_state_claim = 369 }
+			KTY = { country_event = { id = dsa_dispute.171 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 2 strength_ratio = { tag = KTY ratio > 1.2 } } modifier = { factor = 0.2 strength_ratio = { tag = KTY ratio < 0.8 } } modifier = { factor = 0.3 is_in_faction_with = KTY } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_ohio_river_standoff_IDN = {
+		icon = generic_fortification
+		allowed = { tag = IDN }
+		visible = { country_exists = KTY NOT = { has_global_flag = dsa_dsp_ohio_river_settled } NOT = { has_global_flag = dsa_dsp_ohio_river_war } has_country_flag = dsa_dsp_ohio_river_press NOT = { has_global_flag = dsa_dsp_ohio_river_standoff } }
+		available = { NOT = { has_war_with = KTY } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			set_global_flag = dsa_dsp_ohio_river_standoff
+			set_global_flag = { flag = dsa_dsp_ohio_river_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			KTY = { country_event = { id = dsa_dispute.172 } }
+		}
+		ai_will_do = { base = 2 modifier = { factor = 2 strength_ratio = { tag = KTY ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = KTY ratio < 0.9 } } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_ohio_river_escalate_IDN = {
+		icon = generic_military
+		allowed = { tag = IDN }
+		visible = { country_exists = KTY NOT = { has_global_flag = dsa_dsp_ohio_river_settled } NOT = { has_global_flag = dsa_dsp_ohio_river_war } has_global_flag = dsa_dsp_ohio_river_standoff }
+		available = {
+			NOT = { has_global_flag = dsa_dsp_ohio_river_young }
+			date > 1937.7.1
+			NOT = { is_in_faction_with = KTY }
+			NOT = { has_war_with = KTY }
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			clr_global_flag = dsa_dsp_ohio_river_standoff
+			set_global_flag = dsa_dsp_ohio_river_war
+			set_global_flag = { flag = dsa_dsp_ohio_river_truce_wait value = 1 days = 120 }
+			set_country_flag = dsa_dsp_ohio_river_attacker
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_ohio_river_press } } set_country_flag = dsa_dsp_ohio_river_press add_state_claim = 369 }
+			if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit }
+			KTY = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } }
+			declare_war_on = { target = KTY type = take_state_focus generator = { 369 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 2 strength_ratio = { tag = KTY ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = KTY ratio < 1.0 } } modifier = { factor = 0.1 has_war = yes } }
+	}
+	dsa_dsp_ohio_river_compact_IDN = {
+		icon = generic_civil_support
+		allowed = { tag = IDN }
+		visible = { country_exists = KTY NOT = { has_global_flag = dsa_dsp_ohio_river_settled } NOT = { has_global_flag = dsa_dsp_ohio_river_war } OR = { has_country_flag = dsa_dsp_ohio_river_press KTY = { has_country_flag = dsa_dsp_ohio_river_press } } }
+		available = { NOT = { has_war_with = KTY } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			KTY = { country_event = { id = dsa_dispute.173 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 4 strength_ratio = { tag = KTY ratio < 0.8 } } modifier = { factor = 0.3 strength_ratio = { tag = KTY ratio > 1.3 } } }
+	}
+	dsa_dsp_ohio_river_break_IDN = {
+		icon = generic_break_treaty
+		allowed = { tag = IDN }
+		visible = { country_exists = KTY NOT = { has_global_flag = dsa_dsp_ohio_river_settled } NOT = { has_global_flag = dsa_dsp_ohio_river_war } has_global_flag = dsa_dsp_ohio_river_standoff is_in_faction_with = KTY }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { is_faction_leader = yes } remove_from_faction = KTY }
+			else_if = { limit = { KTY = { is_faction_leader = yes } } leave_faction = yes }
+			else = { leave_faction = yes }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 0 strength_ratio = { tag = KTY ratio < 1.0 } } }
+	}
+	dsa_dsp_kansas_city_press_KNS = {
+		icon = generic_political_discourse
+		allowed = { tag = KNS }
+		visible = { country_exists = MSO NOT = { has_global_flag = dsa_dsp_kansas_city_settled } NOT = { has_global_flag = dsa_dsp_kansas_city_war } NOT = { has_country_flag = dsa_dsp_kansas_city_press } }
+		available = { NOT = { has_war_with = MSO } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_kansas_city_press } } set_country_flag = dsa_dsp_kansas_city_press add_state_claim = 373 }
+			MSO = { country_event = { id = dsa_dispute.181 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 2 strength_ratio = { tag = MSO ratio > 1.2 } } modifier = { factor = 0.2 strength_ratio = { tag = MSO ratio < 0.8 } } modifier = { factor = 0.3 is_in_faction_with = MSO } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_kansas_city_standoff_KNS = {
+		icon = generic_fortification
+		allowed = { tag = KNS }
+		visible = { country_exists = MSO NOT = { has_global_flag = dsa_dsp_kansas_city_settled } NOT = { has_global_flag = dsa_dsp_kansas_city_war } has_country_flag = dsa_dsp_kansas_city_press NOT = { has_global_flag = dsa_dsp_kansas_city_standoff } }
+		available = { NOT = { has_war_with = MSO } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			set_global_flag = dsa_dsp_kansas_city_standoff
+			set_global_flag = { flag = dsa_dsp_kansas_city_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			MSO = { country_event = { id = dsa_dispute.182 } }
+		}
+		ai_will_do = { base = 2 modifier = { factor = 2 strength_ratio = { tag = MSO ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = MSO ratio < 0.9 } } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_kansas_city_escalate_KNS = {
+		icon = generic_military
+		allowed = { tag = KNS }
+		visible = { country_exists = MSO NOT = { has_global_flag = dsa_dsp_kansas_city_settled } NOT = { has_global_flag = dsa_dsp_kansas_city_war } has_global_flag = dsa_dsp_kansas_city_standoff }
+		available = {
+			NOT = { has_global_flag = dsa_dsp_kansas_city_young }
+			date > 1937.7.1
+			NOT = { is_in_faction_with = MSO }
+			NOT = { has_war_with = MSO }
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			clr_global_flag = dsa_dsp_kansas_city_standoff
+			set_global_flag = dsa_dsp_kansas_city_war
+			set_global_flag = { flag = dsa_dsp_kansas_city_truce_wait value = 1 days = 120 }
+			set_country_flag = dsa_dsp_kansas_city_attacker
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_kansas_city_press } } set_country_flag = dsa_dsp_kansas_city_press add_state_claim = 373 }
+			if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit }
+			MSO = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } }
+			declare_war_on = { target = MSO type = take_state_focus generator = { 373 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 2 strength_ratio = { tag = MSO ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = MSO ratio < 1.0 } } modifier = { factor = 0.1 has_war = yes } }
+	}
+	dsa_dsp_kansas_city_compact_KNS = {
+		icon = generic_civil_support
+		allowed = { tag = KNS }
+		visible = { country_exists = MSO NOT = { has_global_flag = dsa_dsp_kansas_city_settled } NOT = { has_global_flag = dsa_dsp_kansas_city_war } OR = { has_country_flag = dsa_dsp_kansas_city_press MSO = { has_country_flag = dsa_dsp_kansas_city_press } } }
+		available = { NOT = { has_war_with = MSO } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			MSO = { country_event = { id = dsa_dispute.183 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 4 strength_ratio = { tag = MSO ratio < 0.8 } } modifier = { factor = 0.3 strength_ratio = { tag = MSO ratio > 1.3 } } }
+	}
+	dsa_dsp_kansas_city_break_KNS = {
+		icon = generic_break_treaty
+		allowed = { tag = KNS }
+		visible = { country_exists = MSO NOT = { has_global_flag = dsa_dsp_kansas_city_settled } NOT = { has_global_flag = dsa_dsp_kansas_city_war } has_global_flag = dsa_dsp_kansas_city_standoff is_in_faction_with = MSO }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { is_faction_leader = yes } remove_from_faction = MSO }
+			else_if = { limit = { MSO = { is_faction_leader = yes } } leave_faction = yes }
+			else = { leave_faction = yes }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 0 strength_ratio = { tag = MSO ratio < 1.0 } } }
+	}
+	dsa_dsp_kansas_city_press_MSO = {
+		icon = generic_political_discourse
+		allowed = { tag = MSO }
+		visible = { country_exists = KNS NOT = { has_global_flag = dsa_dsp_kansas_city_settled } NOT = { has_global_flag = dsa_dsp_kansas_city_war } NOT = { has_country_flag = dsa_dsp_kansas_city_press } }
+		available = { NOT = { has_war_with = KNS } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_kansas_city_press } } set_country_flag = dsa_dsp_kansas_city_press add_state_claim = 383 }
+			KNS = { country_event = { id = dsa_dispute.181 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 2 strength_ratio = { tag = KNS ratio > 1.2 } } modifier = { factor = 0.2 strength_ratio = { tag = KNS ratio < 0.8 } } modifier = { factor = 0.3 is_in_faction_with = KNS } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_kansas_city_standoff_MSO = {
+		icon = generic_fortification
+		allowed = { tag = MSO }
+		visible = { country_exists = KNS NOT = { has_global_flag = dsa_dsp_kansas_city_settled } NOT = { has_global_flag = dsa_dsp_kansas_city_war } has_country_flag = dsa_dsp_kansas_city_press NOT = { has_global_flag = dsa_dsp_kansas_city_standoff } }
+		available = { NOT = { has_war_with = KNS } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			set_global_flag = dsa_dsp_kansas_city_standoff
+			set_global_flag = { flag = dsa_dsp_kansas_city_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			KNS = { country_event = { id = dsa_dispute.182 } }
+		}
+		ai_will_do = { base = 2 modifier = { factor = 2 strength_ratio = { tag = KNS ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = KNS ratio < 0.9 } } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_kansas_city_escalate_MSO = {
+		icon = generic_military
+		allowed = { tag = MSO }
+		visible = { country_exists = KNS NOT = { has_global_flag = dsa_dsp_kansas_city_settled } NOT = { has_global_flag = dsa_dsp_kansas_city_war } has_global_flag = dsa_dsp_kansas_city_standoff }
+		available = {
+			NOT = { has_global_flag = dsa_dsp_kansas_city_young }
+			date > 1937.7.1
+			NOT = { is_in_faction_with = KNS }
+			NOT = { has_war_with = KNS }
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			clr_global_flag = dsa_dsp_kansas_city_standoff
+			set_global_flag = dsa_dsp_kansas_city_war
+			set_global_flag = { flag = dsa_dsp_kansas_city_truce_wait value = 1 days = 120 }
+			set_country_flag = dsa_dsp_kansas_city_attacker
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_kansas_city_press } } set_country_flag = dsa_dsp_kansas_city_press add_state_claim = 383 }
+			if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit }
+			KNS = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } }
+			declare_war_on = { target = KNS type = take_state_focus generator = { 383 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 2 strength_ratio = { tag = KNS ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = KNS ratio < 1.0 } } modifier = { factor = 0.1 has_war = yes } }
+	}
+	dsa_dsp_kansas_city_compact_MSO = {
+		icon = generic_civil_support
+		allowed = { tag = MSO }
+		visible = { country_exists = KNS NOT = { has_global_flag = dsa_dsp_kansas_city_settled } NOT = { has_global_flag = dsa_dsp_kansas_city_war } OR = { has_country_flag = dsa_dsp_kansas_city_press KNS = { has_country_flag = dsa_dsp_kansas_city_press } } }
+		available = { NOT = { has_war_with = KNS } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			KNS = { country_event = { id = dsa_dispute.183 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 4 strength_ratio = { tag = KNS ratio < 0.8 } } modifier = { factor = 0.3 strength_ratio = { tag = KNS ratio > 1.3 } } }
+	}
+	dsa_dsp_kansas_city_break_MSO = {
+		icon = generic_break_treaty
+		allowed = { tag = MSO }
+		visible = { country_exists = KNS NOT = { has_global_flag = dsa_dsp_kansas_city_settled } NOT = { has_global_flag = dsa_dsp_kansas_city_war } has_global_flag = dsa_dsp_kansas_city_standoff is_in_faction_with = KNS }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { is_faction_leader = yes } remove_from_faction = KNS }
+			else_if = { limit = { KNS = { is_faction_leader = yes } } leave_faction = yes }
+			else = { leave_faction = yes }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 0 strength_ratio = { tag = KNS ratio < 1.0 } } }
+	}
+	dsa_dsp_truckee_press_NEV = {
+		icon = generic_political_discourse
+		allowed = { tag = NEV }
+		visible = { country_exists = CAL NOT = { has_global_flag = dsa_dsp_truckee_settled } NOT = { has_global_flag = dsa_dsp_truckee_war } NOT = { has_country_flag = dsa_dsp_truckee_press } }
+		available = { NOT = { has_war_with = CAL } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_truckee_press } } set_country_flag = dsa_dsp_truckee_press add_state_claim = 378 }
+			CAL = { country_event = { id = dsa_dispute.191 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 2 strength_ratio = { tag = CAL ratio > 1.2 } } modifier = { factor = 0.2 strength_ratio = { tag = CAL ratio < 0.8 } } modifier = { factor = 0.3 is_in_faction_with = CAL } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_truckee_standoff_NEV = {
+		icon = generic_fortification
+		allowed = { tag = NEV }
+		visible = { country_exists = CAL NOT = { has_global_flag = dsa_dsp_truckee_settled } NOT = { has_global_flag = dsa_dsp_truckee_war } has_country_flag = dsa_dsp_truckee_press NOT = { has_global_flag = dsa_dsp_truckee_standoff } }
+		available = { NOT = { has_war_with = CAL } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			set_global_flag = dsa_dsp_truckee_standoff
+			set_global_flag = { flag = dsa_dsp_truckee_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			CAL = { country_event = { id = dsa_dispute.192 } }
+		}
+		ai_will_do = { base = 2 modifier = { factor = 2 strength_ratio = { tag = CAL ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = CAL ratio < 0.9 } } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_truckee_escalate_NEV = {
+		icon = generic_military
+		allowed = { tag = NEV }
+		visible = { country_exists = CAL NOT = { has_global_flag = dsa_dsp_truckee_settled } NOT = { has_global_flag = dsa_dsp_truckee_war } has_global_flag = dsa_dsp_truckee_standoff }
+		available = {
+			NOT = { has_global_flag = dsa_dsp_truckee_young }
+			date > 1937.7.1
+			NOT = { is_in_faction_with = CAL }
+			NOT = { has_war_with = CAL }
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			clr_global_flag = dsa_dsp_truckee_standoff
+			set_global_flag = dsa_dsp_truckee_war
+			set_global_flag = { flag = dsa_dsp_truckee_truce_wait value = 1 days = 120 }
+			set_country_flag = dsa_dsp_truckee_attacker
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_truckee_press } } set_country_flag = dsa_dsp_truckee_press add_state_claim = 378 }
+			if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit }
+			CAL = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } }
+			declare_war_on = { target = CAL type = take_state_focus generator = { 378 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 2 strength_ratio = { tag = CAL ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = CAL ratio < 1.0 } } modifier = { factor = 0.1 has_war = yes } }
+	}
+	dsa_dsp_truckee_compact_NEV = {
+		icon = generic_civil_support
+		allowed = { tag = NEV }
+		visible = { country_exists = CAL NOT = { has_global_flag = dsa_dsp_truckee_settled } NOT = { has_global_flag = dsa_dsp_truckee_war } OR = { has_country_flag = dsa_dsp_truckee_press CAL = { has_country_flag = dsa_dsp_truckee_press } } }
+		available = { NOT = { has_war_with = CAL } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			CAL = { country_event = { id = dsa_dispute.193 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 4 strength_ratio = { tag = CAL ratio < 0.8 } } modifier = { factor = 0.3 strength_ratio = { tag = CAL ratio > 1.3 } } }
+	}
+	dsa_dsp_truckee_break_NEV = {
+		icon = generic_break_treaty
+		allowed = { tag = NEV }
+		visible = { country_exists = CAL NOT = { has_global_flag = dsa_dsp_truckee_settled } NOT = { has_global_flag = dsa_dsp_truckee_war } has_global_flag = dsa_dsp_truckee_standoff is_in_faction_with = CAL }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { is_faction_leader = yes } remove_from_faction = CAL }
+			else_if = { limit = { CAL = { is_faction_leader = yes } } leave_faction = yes }
+			else = { leave_faction = yes }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 0 strength_ratio = { tag = CAL ratio < 1.0 } } }
+	}
+	dsa_dsp_truckee_press_CAL = {
+		icon = generic_political_discourse
+		allowed = { tag = CAL }
+		visible = { country_exists = NEV NOT = { has_global_flag = dsa_dsp_truckee_settled } NOT = { has_global_flag = dsa_dsp_truckee_war } NOT = { has_country_flag = dsa_dsp_truckee_press } }
+		available = { NOT = { has_war_with = NEV } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_truckee_press } } set_country_flag = dsa_dsp_truckee_press add_state_claim = 379 }
+			NEV = { country_event = { id = dsa_dispute.191 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 2 strength_ratio = { tag = NEV ratio > 1.2 } } modifier = { factor = 0.2 strength_ratio = { tag = NEV ratio < 0.8 } } modifier = { factor = 0.3 is_in_faction_with = NEV } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_truckee_standoff_CAL = {
+		icon = generic_fortification
+		allowed = { tag = CAL }
+		visible = { country_exists = NEV NOT = { has_global_flag = dsa_dsp_truckee_settled } NOT = { has_global_flag = dsa_dsp_truckee_war } has_country_flag = dsa_dsp_truckee_press NOT = { has_global_flag = dsa_dsp_truckee_standoff } }
+		available = { NOT = { has_war_with = NEV } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			set_global_flag = dsa_dsp_truckee_standoff
+			set_global_flag = { flag = dsa_dsp_truckee_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			NEV = { country_event = { id = dsa_dispute.192 } }
+		}
+		ai_will_do = { base = 2 modifier = { factor = 2 strength_ratio = { tag = NEV ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = NEV ratio < 0.9 } } modifier = { factor = 0.2 has_war = yes } }
+	}
+	dsa_dsp_truckee_escalate_CAL = {
+		icon = generic_military
+		allowed = { tag = CAL }
+		visible = { country_exists = NEV NOT = { has_global_flag = dsa_dsp_truckee_settled } NOT = { has_global_flag = dsa_dsp_truckee_war } has_global_flag = dsa_dsp_truckee_standoff }
+		available = {
+			NOT = { has_global_flag = dsa_dsp_truckee_young }
+			date > 1937.7.1
+			NOT = { is_in_faction_with = NEV }
+			NOT = { has_war_with = NEV }
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			clr_global_flag = dsa_dsp_truckee_standoff
+			set_global_flag = dsa_dsp_truckee_war
+			set_global_flag = { flag = dsa_dsp_truckee_truce_wait value = 1 days = 120 }
+			set_country_flag = dsa_dsp_truckee_attacker
+			if = { limit = { NOT = { has_country_flag = dsa_dsp_truckee_press } } set_country_flag = dsa_dsp_truckee_press add_state_claim = 379 }
+			if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit }
+			NEV = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } }
+			declare_war_on = { target = NEV type = take_state_focus generator = { 379 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 2 strength_ratio = { tag = NEV ratio > 1.3 } } modifier = { factor = 0 strength_ratio = { tag = NEV ratio < 1.0 } } modifier = { factor = 0.1 has_war = yes } }
+	}
+	dsa_dsp_truckee_compact_CAL = {
+		icon = generic_civil_support
+		allowed = { tag = CAL }
+		visible = { country_exists = NEV NOT = { has_global_flag = dsa_dsp_truckee_settled } NOT = { has_global_flag = dsa_dsp_truckee_war } OR = { has_country_flag = dsa_dsp_truckee_press NEV = { has_country_flag = dsa_dsp_truckee_press } } }
+		available = { NOT = { has_war_with = NEV } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			NEV = { country_event = { id = dsa_dispute.193 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 4 strength_ratio = { tag = NEV ratio < 0.8 } } modifier = { factor = 0.3 strength_ratio = { tag = NEV ratio > 1.3 } } }
+	}
+	dsa_dsp_truckee_break_CAL = {
+		icon = generic_break_treaty
+		allowed = { tag = CAL }
+		visible = { country_exists = NEV NOT = { has_global_flag = dsa_dsp_truckee_settled } NOT = { has_global_flag = dsa_dsp_truckee_war } has_global_flag = dsa_dsp_truckee_standoff is_in_faction_with = NEV }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			if = { limit = { is_faction_leader = yes } remove_from_faction = NEV }
+			else_if = { limit = { NEV = { is_faction_leader = yes } } leave_faction = yes }
+			else = { leave_faction = yes }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 0 strength_ratio = { tag = NEV ratio < 1.0 } } }
+	}
+}

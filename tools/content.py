@@ -84,6 +84,8 @@ SCRIPT_WORDS = {
     "long_name", "trigger", "resource", "state", "ai_chance", "custom_effect_tooltip", "effect_tooltip",
     "hidden_effect", "has_country_flag", "set_country_flag", "infrastructure",
     "democratic", "neutrality", "fascism", "communism",   # popularity comparisons, e.g. democratic > 0.25
+    # event structure, and parameters of strength_ratio, add_timed_idea and declare_war_on
+    "add_namespace", "title", "desc", "picture", "is_triggered_only", "ratio", "idea", "generator",
     # decision and event structure, and parameters of documented effects
     "chance", "min", "max", "cost", "days_re_enable", "days_remove", "fire_only_once", "icon", "visible", "available",
     "allowed", "complete_effect", "remove_effect", "ai_will_do", "immediate", "option", "flag", "compare",
@@ -473,6 +475,8 @@ class Content:
         self.build_ideas()
         union = sorted({sid for tag, n in self.nations.items() if tag != "ALK" for sid in n["states"]})
         federal.build(self, union)
+        import disputes
+        disputes.build(self)
         self.build_events()
         self.build_focus_trees()
         self.check_starting_spirits()
