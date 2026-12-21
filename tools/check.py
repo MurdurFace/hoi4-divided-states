@@ -36,6 +36,14 @@ def check_braces() -> None:
             err(f"{f.relative_to(ROOT)}: unbalanced braces")
 
 
+def check_byte_order_marks() -> None:
+    """Localisation must start with a byte-order mark; script files must not (the game rejects it in
+    common/ideas, and no base game file in common/ has one)."""
+    for f in MOD.rglob("*.txt"):
+        if f.read_bytes().startswith(b"\xef\xbb\xbf"):
+            err(f"{f.relative_to(ROOT)}: script files must not start with a byte-order mark")
+
+
 def check_localisation() -> set[str]:
     keys: set[str] = set()
     for f in (MOD / "localisation").rglob("*.yml"):
@@ -105,6 +113,7 @@ def main() -> None:
     if not (MOD / "descriptor.mod").exists():
         err("mod/descriptor.mod is missing - run tools/generate.py")
     check_braces()
+    check_byte_order_marks()
     check_nations(check_localisation())
     if errors:
         print("\n".join(errors))

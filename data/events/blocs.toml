@@ -1,0 +1,60 @@
+# Events for forming regional blocs. FROM is the country that sent the event.
+# A human player always answers these; ai_chance only steers the AI.
+
+namespace = "dsa_bloc"
+
+[[event]]
+n = 1
+title = "An Invitation from [From.GetName]"
+desc = "Delegates from [From.GetName] have called a regional conference and invite us to join their new league. Membership means a common defence and an open market with our neighbours. It also means that some decisions about our future will be made in another capital."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Send our delegates and sign."
+trigger = """
+is_in_faction = no
+FROM = { is_faction_leader = yes }
+"""
+ai_chance = 70
+effect = "FROM = { add_to_faction = ROOT }"
+
+[[event.option]]
+name = "We will stand on our own."
+ai_chance = 30
+effect = "add_political_power = 25"
+
+[[event]]
+n = 2
+title = "[From.GetName] Asks to Join"
+desc = "[From.GetName] has sent delegates asking to be admitted to our league. Another member means another border to defend, and another voice at the table."
+picture = "GFX_report_event_generic_handshake"
+
+[[event.option]]
+name = "Admit them."
+trigger = """
+is_faction_leader = yes
+FROM = { is_in_faction = no }
+"""
+ai_chance = 75
+effect = "add_to_faction = FROM"
+
+[[event.option]]
+name = "The league is full."
+ai_chance = 25
+effect = "add_political_power = 10"
+
+[[event]]
+n = 3
+title = "[From.GetName] Seeks Our Protection"
+desc = "[From.GetName] cannot defend itself against its larger neighbours and asks us to guarantee its independence. If we agree, an attack on them will be an attack on us."
+picture = "GFX_report_event_generic_defensive_preparations"
+
+[[event.option]]
+name = "Extend our guarantee."
+ai_chance = 70
+effect = "give_guarantee = FROM"
+
+[[event.option]]
+name = "We cannot take that risk."
+ai_chance = 30
+effect = "add_political_power = 10"

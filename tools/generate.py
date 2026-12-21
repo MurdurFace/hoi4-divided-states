@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import content  # noqa: E402
 import splits  # noqa: E402
 from common import (  # noqa: E402
     IDEOLOGIES, MANIFEST, MOD, ROOT, VANILLA_TAGS,
@@ -22,16 +23,26 @@ from common import (  # noqa: E402
 
 BOM = "﻿"
 written: list[Path] = []
+pending: dict[Path, bytes] = {}
 
 
 def emit(rel: str, text: str | bytes, bom: bool = False) -> None:
+    """Queue a file. Nothing touches the mod folder until write_all(), after every check has passed."""
     path = MOD / rel
-    path.parent.mkdir(parents=True, exist_ok=True)
-    if isinstance(text, bytes):
-        path.write_bytes(text)
-    else:
-        path.write_text((BOM if bom else "") + text, encoding="utf-8", newline="\n")
-    written.append(path)
+    # The game requires a byte-order mark on localisation files and rejects it in some script folders
+    # (common/ideas fails to load with one), so the rule is decided here by file type, not by the caller.
+    bom = path.suffix == ".yml"
+    data = text if isinstance(text, bytes) else ((BOM if bom else "") + text).encode("utf-8")
+    pending[path] = data
+    if path not in written:
+        written.append(path)
+
+
+def write_all() -> None:
+    clean_previous()
+    for path, data in pending.items():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
 
 
 def clean_previous() -> None:
@@ -149,8 +160,6 @@ def main() -> None:
     game = game_dir()
     vanilla_states = state_files(game)
 
-    clean_previous()
-
     VANILLA_TAGS.write_text("\n".join(sorted(read_vanilla_tags(game))) + "\n", encoding="utf-8", newline="\n")
 
     emit("descriptor.mod", (
@@ -225,7 +234,8 @@ def main() -> None:
         emit(f"history/countries/{tag} - {fname}.txt", (
             f"capital = {n['capital']}\n\n"
             f'oob = "{tag}_1936"\n\n'
-            f"set_research_slots = {n['research_slots']}\n"
+            + (f"add_ideas = {{ {' '.join(n['starting_ideas'])} }}\n\n" if n.get("starting_ideas") else "")
+            + f"set_research_slots = {n['research_slots']}\n"
             f"set_stability = {n['stability']}\n"
             f"set_war_support = {n['war_support']}\n"
             f"set_convoys = {n['convoys']}\n\n"
@@ -262,6 +272,15 @@ def main() -> None:
         emit(f"common/names/{prefix}_names.txt",
              "".join(f"{line.split(' ')[0]} = {{{body}}}\n\n" for line in tag_lines), bom=True)
 
+    # Focus trees, national spirits, events and the bloc system (tools/content.py).
+    built = content.Content(game, emit, prefix,
+                            {t: n for t, n in nations.items() if n.get("content") != "states_only"}, state_text)
+    built.build()
+    for w in built.warnings:
+        print("warning:", w)
+    if built.errors:
+        raise SystemExit("Content problems:\n  " + "\n  ".join(built.errors))
+
     for sname, raw in pending_states.values():
         emit(f"history/states/{sname}", raw)
 
@@ -286,6 +305,7 @@ def main() -> None:
     ]
     emit(f"localisation/english/{prefix}_l_english.yml", "l_english:\n" + "\n".join(loc) + "\n", bom=True)
 
+    write_all()
     MANIFEST.write_text(
         "\n".join(sorted(p.relative_to(ROOT).as_posix() for p in written)) + "\n", encoding="utf-8", newline="\n"
     )

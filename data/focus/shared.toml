@@ -1,0 +1,1256 @@
+# The shared focus tree: used by every state until it has a unique tree. Design rules: docs/standards.md.
+# Branches that depend on what a state has (oil, a navy yard, farm unrest, a political machine...) are shown
+# only to the states that have it, through allow_branch and the dsa_trait_* triggers built from data/blocs.toml.
+#
+# Fields: id, name, desc, icon, x, y, cost (in weeks; 10 = 70 days), requires (all of), requires_any (one of),
+# exclusive, filters, allow_branch, available, bypass, reward, ai (base weight) or ai_raw.
+#
+# Layout: politics x 0-14, economy x 17-31, military x 34-46, foreign policy x 49-62.
+
+[tree]
+id = "dsa_shared_tree"
+assign = "dsa_uses_shared_tree = yes"
+initial = "dsa_the_union_is_gone"
+
+[loc]
+dsa_tt_compact_pending = "Washington's federal legitimacy and the Union Compact are not built yet. This choice is recorded for when they are."
+dsa_tt_bloc_backlash = "Neighbours who keep the old order will remember this."
+
+# =================================================================== POLITICS ====
+
+[[focus]]
+id = "dsa_the_union_is_gone"
+name = "The Union Is Gone"
+desc = "The convention has dissolved the Union and the money has run out in Washington. Whatever happens next, it will be decided here."
+icon = "GFX_goal_generic_national_unity"
+x = 7
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 50
+add_stability = 0.05
+"""
+
+# ---- Democratic: constitutional government ----
+
+[[focus]]
+id = "dsa_reconvene_the_legislature"
+name = "Reconvene the Legislature"
+desc = "Call the legislature into emergency session and govern under the state constitution, as if the federal one had never been needed."
+icon = "GFX_focus_ARG_defense_and_democracy"
+x = 1
+y = 1
+requires = ["dsa_the_union_is_gone"]
+exclusive = ["dsa_emergency_powers", "dsa_veterans_legions", "dsa_unemployed_councils"]
+filters = ["POLITICAL"]
+available = """
+OR = {
+	has_government = democratic
+	democratic > 0.25
+}
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = democratic }
+"""
+reward = """
+add_popularity = { ideology = democratic popularity = 0.10 }
+add_stability = 0.05
+"""
+
+[[focus]]
+id = "dsa_honest_elections"
+name = "Honest Elections"
+desc = "Ballots counted in public, poll books opened to inspection, and the machine's precinct captains kept away from the counting tables."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 1
+y = 2
+requires = ["dsa_reconvene_the_legislature"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_political_power = 50
+add_popularity = { ideology = democratic popularity = 0.05 }
+"""
+
+[[focus]]
+id = "dsa_state_bill_of_rights"
+name = "A State Bill of Rights"
+desc = "The federal Bill of Rights died with the Union. The legislature writes its protections into the state constitution, so no governor can suspend them."
+icon = "GFX_focus_CHL_endorse_the_constitution"
+x = 1
+y = 3
+requires = ["dsa_honest_elections"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 5
+reward = "add_stability = 0.10"
+
+[[focus]]
+id = "dsa_public_relief_commission"
+name = "Public Relief Commission"
+desc = "An elected commission takes over relief from the counties and the charities, and publishes what it spends."
+icon = "GFX_goal_generic_consumer_goods"
+x = 1
+y = 4
+requires = ["dsa_state_bill_of_rights"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 5
+reward = """
+add_political_power = 50
+add_stability = 0.05
+"""
+
+[[focus]]
+id = "dsa_civil_service_reform"
+name = "Civil Service Reform"
+desc = "State jobs filled by examination instead of by the party. The machine loses its patronage; the state gains clerks who can do the work."
+icon = "GFX_goal_generic_construction"
+x = 1
+y = 5
+requires = ["dsa_public_relief_commission"]
+filters = ["POLITICAL"]
+ai = 5
+reward = "add_political_power = 100"
+
+[[focus]]
+id = "dsa_constitutional_government"
+name = "Constitutional Government"
+desc = "Courts that sit, a legislature that votes and elections held on time. In a continent of emergencies, that is an advantage."
+icon = "GFX_goal_generic_political_pressure"
+x = 1
+y = 6
+requires = ["dsa_civil_service_reform"]
+filters = ["POLITICAL", "STABILITY"]
+available = """
+OR = {
+	has_government = democratic
+	democratic > 0.5
+}
+"""
+ai = 5
+reward = """
+if = {
+	limit = { NOT = { has_government = democratic } }
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+}
+add_ideas = dsa_democratic_commonwealth_spirit
+"""
+
+[[focus]]
+id = "dsa_restore_the_franchise"
+name = "Restore the Franchise"
+desc = "Abolish the poll tax and the white primary and register Black citizens to vote. The old guard will fight it in the courthouses and in the streets, and neighbouring states that keep the old order will see us as a threat."
+icon = "GFX_focus_ARG_alvears_democracy"
+x = 3
+y = 4
+requires = ["dsa_state_bill_of_rights"]
+filters = ["POLITICAL"]
+allow_branch = "dsa_trait_jim_crow = yes"
+ai = 2
+reward = """
+add_ideas = dsa_franchise_restored_spirit
+add_stability = -0.05
+custom_effect_tooltip = dsa_tt_bloc_backlash
+"""
+
+# ---- Non-aligned: the governor's emergency ----
+
+[[focus]]
+id = "dsa_emergency_powers"
+name = "Emergency Powers"
+desc = "The governor declares a state of emergency and takes the powers the crisis seems to demand. The legislature, frightened, agrees."
+icon = "GFX_goal_generic_political_pressure"
+x = 5
+y = 1
+requires = ["dsa_the_union_is_gone"]
+exclusive = ["dsa_reconvene_the_legislature", "dsa_veterans_legions", "dsa_unemployed_councils"]
+filters = ["POLITICAL"]
+available = """
+OR = {
+	has_government = neutrality
+	neutrality > 0.20
+}
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = neutrality }
+"""
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.10 }
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_rule_by_proclamation"
+name = "Rule by Proclamation"
+desc = "Proclamations replace statutes. Decisions that took a session now take an afternoon, and nobody asks who was consulted."
+icon = "GFX_goal_generic_propaganda"
+x = 5
+y = 2
+requires = ["dsa_emergency_powers"]
+filters = ["POLITICAL"]
+ai = 5
+reward = "add_ideas = dsa_rule_by_proclamation_spirit"
+
+[[focus]]
+id = "dsa_the_loyal_guard"
+name = "The Loyal Guard"
+desc = "Guard commanders who answer to the governor personally are promoted; those who answer to the legislature are retired."
+icon = "GFX_focus_BRA_national_guard"
+x = 5
+y = 3
+requires = ["dsa_rule_by_proclamation"]
+filters = ["POLITICAL", "ARMY_XP"]
+ai = 5
+reward = """
+army_experience = 25
+add_stability = 0.05
+"""
+
+[[focus]]
+id = "dsa_silence_the_opposition"
+name = "Silence the Opposition"
+desc = "Opposition papers lose their newsprint, meetings lose their halls, and a few organisers lose their liberty. It is quieter now."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 5
+y = 4
+requires = ["dsa_the_loyal_guard"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_political_power = 50
+add_popularity = { ideology = democratic popularity = -0.10 }
+"""
+
+[[focus]]
+id = "dsa_governor_without_term"
+name = "A Governor Without a Term"
+desc = "The election is postponed for the duration of the emergency. The emergency has no end date."
+icon = "GFX_goal_generic_neutrality_focus"
+x = 5
+y = 5
+requires = ["dsa_silence_the_opposition"]
+filters = ["POLITICAL"]
+available = """
+OR = {
+	has_government = neutrality
+	neutrality > 0.40
+}
+"""
+ai = 5
+reward = "set_politics = { ruling_party = neutrality elections_allowed = no }"
+
+[[focus]]
+id = "dsa_the_strong_state"
+name = "The Strong State"
+desc = "One governor, one Guard, one machine reaching every county seat. Order has been restored, on the governor's terms."
+icon = "GFX_goal_generic_fortify_city"
+x = 5
+y = 6
+requires = ["dsa_governor_without_term"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+if = {
+	limit = { has_idea = dsa_rule_by_proclamation_spirit }
+	remove_ideas = dsa_rule_by_proclamation_spirit
+}
+add_ideas = dsa_strong_state_spirit
+"""
+
+# ---- Fascist: national restoration ----
+
+[[focus]]
+id = "dsa_veterans_legions"
+name = "The Veterans' Legions"
+desc = "Unpaid veterans, idle Guardsmen and frightened businessmen form uniformed leagues that promise order, and blame the unrest on radicals, immigrants and Black citizens."
+icon = "GFX_focus_CHL_mobilize_the_veteran_legionaries"
+x = 9
+y = 1
+requires = ["dsa_the_union_is_gone"]
+exclusive = ["dsa_reconvene_the_legislature", "dsa_emergency_powers", "dsa_unemployed_councils"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = fascism }
+"""
+reward = "add_popularity = { ideology = fascism popularity = 0.10 }"
+
+[[focus]]
+id = "dsa_rallies_and_rough_squads"
+name = "Rallies and Rough Squads"
+desc = "Torchlight parades by night and beatings by day. Picket lines and union halls are the first targets."
+icon = "GFX_goal_generic_propaganda"
+x = 9
+y = 2
+requires = ["dsa_veterans_legions"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = fascism popularity = 0.10 }
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_the_emergency_council"
+name = "The Emergency Council"
+desc = "With the legions in the streets, the legislature hands power to an emergency council of its leaders and a few generals. Elections are suspended."
+icon = "GFX_focus_CZE_unify_the_fascist_parties"
+x = 9
+y = 3
+requires = ["dsa_rallies_and_rough_squads"]
+filters = ["POLITICAL"]
+available = """
+OR = {
+	has_government = fascism
+	fascism > 0.35
+}
+"""
+ai = 5
+reward = """
+set_politics = { ruling_party = fascism elections_allowed = no }
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_purge_the_legislature"
+name = "Purge the Legislature"
+desc = "Members who opposed the council are expelled, and some are arrested. The ones who remain vote as they are told."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 9
+y = 4
+requires = ["dsa_the_emergency_council"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_political_power = 100
+add_stability = -0.10
+add_popularity = { ideology = democratic popularity = -0.10 }
+"""
+
+[[focus]]
+id = "dsa_corporate_assembly"
+name = "The Corporate Assembly"
+desc = "Unions are dissolved into a state labour front and strikes become crimes. Employers get the order they asked for; workers get wages set by decree."
+icon = "GFX_focus_ITA_generic_fascist_workers"
+x = 9
+y = 5
+requires = ["dsa_purge_the_legislature"]
+filters = ["POLITICAL", "INDUSTRY"]
+ai = 5
+reward = "add_ideas = dsa_national_labour_front_spirit"
+
+[[focus]]
+id = "dsa_the_national_state"
+name = "The National State"
+desc = "The council declares a new national state founded on order, obedience and the army. Its enemies, real and invented, have been named."
+icon = "GFX_goal_generic_army_doctrines"
+x = 9
+y = 6
+requires = ["dsa_corporate_assembly"]
+filters = ["POLITICAL", "WAR_SUPPORT"]
+ai = 5
+reward = """
+add_war_support = 0.10
+army_experience = 25
+add_political_power = 50
+"""
+
+# ---- Communist: workers' councils ----
+
+[[focus]]
+id = "dsa_unemployed_councils"
+name = "The Unemployed Councils"
+desc = "Councils of the jobless stop evictions, march on relief offices and organise the breadlines. Communists lead many of them."
+icon = "GFX_focus_ITA_workers_unions"
+x = 13
+y = 1
+requires = ["dsa_the_union_is_gone"]
+exclusive = ["dsa_reconvene_the_legislature", "dsa_emergency_powers", "dsa_veterans_legions"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = communism }
+"""
+reward = "add_popularity = { ideology = communism popularity = 0.10 }"
+
+[[focus]]
+id = "dsa_the_general_strike"
+name = "The General Strike"
+desc = "Docks, mills and railways stop together. For a week the strike committee, not the governor, decides what moves in the state."
+icon = "GFX_goal_generic_political_pressure"
+x = 13
+y = 2
+requires = ["dsa_unemployed_councils"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.10 }
+add_stability = -0.10
+"""
+
+[[focus]]
+id = "dsa_councils_take_the_capitol"
+name = "The Councils Take the Capitol"
+desc = "Workers' councils occupy the capitol and declare themselves the government. The old officials flee to their farms, or to the neighbouring state."
+icon = "GFX_focus_NOR_a_resurgent_labor_movement"
+x = 13
+y = 3
+requires = ["dsa_the_general_strike"]
+filters = ["POLITICAL"]
+available = """
+OR = {
+	has_government = communism
+	communism > 0.35
+}
+"""
+ai = 5
+reward = "set_politics = { ruling_party = communism elections_allowed = no }"
+
+[[focus]]
+id = "dsa_workers_militias"
+name = "Workers' Militias"
+desc = "Factory and dock committees are armed to defend the revolution. They are many, eager and badly trained."
+icon = "GFX_goal_generic_allies_build_infantry"
+x = 13
+y = 4
+requires = ["dsa_councils_take_the_capitol"]
+filters = ["POLITICAL", "MANPOWER"]
+ai = 5
+reward = "add_ideas = dsa_workers_militias_spirit"
+
+[[focus]]
+id = "dsa_collectivise_the_factories"
+name = "Collectivise the Factories"
+desc = "Mills and plants pass to elected councils under a state plan. Owners who resist are dispossessed; many have already left."
+icon = "GFX_goal_generic_soviet_construction"
+x = 13
+y = 5
+requires = ["dsa_workers_militias"]
+filters = ["POLITICAL", "INDUSTRY"]
+ai = 5
+reward = """
+add_ideas = dsa_workers_commonwealth_spirit
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_a_workers_commonwealth"
+name = "A Workers' Commonwealth"
+desc = "The councils proclaim a commonwealth of workers and farmers, and look across the state lines for others to join it."
+icon = "GFX_goal_generic_war_with_comintern"
+x = 13
+y = 6
+requires = ["dsa_collectivise_the_factories"]
+filters = ["POLITICAL", "RESEARCH"]
+ai = 5
+reward = """
+add_political_power = 100
+add_tech_bonus = { name = dsa_a_workers_commonwealth bonus = 0.5 uses = 1 category = industry }
+"""
+
+# ==================================================================== ECONOMY ====
+
+[[focus]]
+id = "dsa_the_great_collapse"
+name = "Taking Stock of the Collapse"
+desc = "Closed banks, idle mills and towns living on scrip and charity. Before the state can recover, it has to know what it has left."
+icon = "GFX_goal_generic_production"
+x = 24
+y = 0
+cost = 5
+filters = ["INDUSTRY"]
+ai = 20
+reward = "add_political_power = 50"
+
+[[focus]]
+id = "dsa_issue_state_scrip"
+name = "Issue State Scrip"
+desc = "The state treasury prints its own paper to pay wages and contractors. It keeps the economy moving, and it worries the bankers."
+icon = "GFX_focus_CHL_devalue_the_peso_export"
+x = 22
+y = 1
+requires = ["dsa_the_great_collapse"]
+exclusive = ["dsa_hold_to_gold"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = "add_ideas = dsa_state_scrip_spirit"
+
+[[focus]]
+id = "dsa_hold_to_gold"
+name = "Hold to Gold"
+desc = "The treasury pays only in gold or notes backed by it. Creditors and trading partners trust it; the unemployed wait longer for work."
+icon = "GFX_focus_GER_the_swiss_gold"
+x = 26
+y = 1
+requires = ["dsa_the_great_collapse"]
+exclusive = ["dsa_issue_state_scrip"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = "add_ideas = dsa_hard_money_spirit"
+
+[[focus]]
+id = "dsa_charter_a_state_bank"
+name = "Charter a State Bank"
+desc = "A state-chartered bank holds public deposits and lends to builders and manufacturers when private banks will not."
+icon = "GFX_focus_CHL_strengthen_the_central_bank"
+x = 24
+y = 2
+requires_any = ["dsa_issue_state_scrip", "dsa_hold_to_gold"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = "add_ideas = dsa_state_bank_spirit"
+
+[[focus]]
+id = "dsa_emergency_relief"
+name = "Emergency Relief"
+desc = "Soup kitchens, relief rolls and seed loans paid for by the state. There will be no help from Washington, so it has to come from here."
+icon = "GFX_goal_generic_consumer_goods"
+x = 19
+y = 1
+requires = ["dsa_the_great_collapse"]
+filters = ["STABILITY"]
+ai = 15
+reward = """
+if = {
+	limit = { has_idea = dsa_great_collapse_spirit }
+	swap_ideas = { remove_idea = dsa_great_collapse_spirit add_idea = dsa_collapse_easing_spirit }
+}
+add_stability = 0.05
+"""
+
+[[focus]]
+id = "dsa_public_works"
+name = "Public Works"
+desc = "Roads, bridges and levees built by men who would otherwise be on relief, paid by the state."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 18
+y = 2
+requires = ["dsa_emergency_relief"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+capital_scope = {
+	add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+}
+random_owned_controlled_state = {
+	limit = {
+		NOT = { is_capital = yes }
+		free_building_slots = { building = infrastructure size > 0 }
+	}
+	add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_farm_relief"
+name = "Farm Relief"
+desc = "A moratorium on foreclosures, cooperative grain pools and seed loans. The farm strikes end when farmers can keep their land."
+icon = "GFX_focus_DEN_schleswigian_farmers"
+x = 18
+y = 3
+requires = ["dsa_emergency_relief"]
+filters = ["STABILITY"]
+allow_branch = "dsa_trait_farm_unrest = yes"
+ai = 15
+reward = """
+add_ideas = dsa_farm_cooperatives_spirit
+add_stability = 0.05
+"""
+
+[[focus]]
+id = "dsa_the_slump_ends"
+name = "The Slump Ends"
+desc = "The banks lend, the mills hire and the relief rolls shrink. The Depression is over in this state, whatever it is doing elsewhere."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 20
+y = 4
+requires = ["dsa_emergency_relief", "dsa_reopen_the_mills"]
+filters = ["STABILITY", "INDUSTRY"]
+ai = 15
+reward = """
+if = {
+	limit = { has_idea = dsa_collapse_easing_spirit }
+	remove_ideas = dsa_collapse_easing_spirit
+}
+if = {
+	limit = { has_idea = dsa_great_collapse_spirit }
+	remove_ideas = dsa_great_collapse_spirit
+}
+add_stability = 0.05
+"""
+
+[[focus]]
+id = "dsa_machine_patronage"
+name = "Feed the Organisation"
+desc = "The machine already runs the counties. Hand it the relief rolls and the state contracts, and it will deliver order and votes."
+icon = "GFX_focus_ARG_support_radical_nationalism"
+x = 21
+y = 2
+requires = ["dsa_the_great_collapse"]
+filters = ["POLITICAL"]
+allow_branch = "dsa_trait_machine = yes"
+ai = 10
+reward = "add_ideas = dsa_patronage_spirit"
+
+[[focus]]
+id = "dsa_reopen_the_mills"
+name = "Reopen the Mills"
+desc = "State loans and state orders bring idle plants back to work."
+icon = "GFX_goal_generic_construct_civ_factory"
+x = 24
+y = 3
+requires = ["dsa_charter_a_state_bank"]
+filters = ["INDUSTRY"]
+ai = 15
+reward = """
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = industrial_complex size > 0 } }
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = industrial_complex size > 0 } }
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_industrial_expansion"
+name = "Industrial Expansion"
+desc = "New plant on new land, with the state clearing the sites and laying the sidings."
+icon = "GFX_goal_generic_construction2"
+x = 22
+y = 4
+requires = ["dsa_reopen_the_mills"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_ports_and_yards"
+name = "Ports and Yards"
+desc = "The shipyards that built for the federal navy can build for the state, if the state pays."
+icon = "GFX_goal_generic_construct_naval_dockyard"
+x = 22
+y = 5
+requires = ["dsa_industrial_expansion"]
+filters = ["INDUSTRY"]
+allow_branch = "dsa_trait_dockyard = yes"
+ai = 10
+reward = """
+random_owned_controlled_state = {
+	limit = {
+		is_coastal = yes
+		free_building_slots = { building = dockyard size > 1 }
+	}
+	add_building_construction = { type = dockyard level = 2 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_state_arsenal"
+name = "A State Arsenal"
+desc = "The state needs its own rifles, shells and trucks. Contracts go to plants that can switch to arms."
+icon = "GFX_goal_generic_construct_mil_factory"
+x = 26
+y = 4
+requires = ["dsa_reopen_the_mills"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = arms_factory size > 0 } }
+	add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+}
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = arms_factory size > 0 } }
+	add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_coal_and_steel"
+name = "Coal and Steel"
+desc = "Blast furnaces relit and ore trains running. Steel is the one thing every neighbour will buy."
+icon = "GFX_focus_IRQ_found_the_state_company_for_iron_and_steel"
+x = 26
+y = 5
+requires = ["dsa_state_arsenal"]
+filters = ["INDUSTRY"]
+allow_branch = "dsa_trait_steel = yes"
+ai = 10
+reward = """
+random_owned_controlled_state = {
+	limit = { has_resources_amount = { resource = steel amount > 0 } }
+	add_resource = { type = steel amount = 6 }
+}
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = arms_factory size > 0 } }
+	add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_arsenal_of_the_state"
+name = "Arsenal of the State"
+desc = "A war industry that can arm the state without buying from its neighbours, or arm its allies."
+icon = "GFX_goal_generic_construct_military"
+x = 24
+y = 5
+requires = ["dsa_industrial_expansion", "dsa_state_arsenal"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+}
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = arms_factory size > 0 } }
+	add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_state_university_research"
+name = "The State University"
+desc = "The university's engineers and chemists are put on state contracts. Federal research grants are gone; state ones replace them."
+icon = "GFX_goal_generic_scientific_exchange"
+x = 28
+y = 3
+requires = ["dsa_charter_a_state_bank"]
+filters = ["RESEARCH"]
+ai = 10
+reward = "add_research_slot = 1"
+
+[[focus]]
+id = "dsa_engineering_institutes"
+name = "Engineering Institutes"
+desc = "Technical schools train the machinists, radio men and engineers that a modern state needs."
+icon = "GFX_goal_generic_radar"
+x = 28
+y = 4
+requires = ["dsa_state_university_research"]
+filters = ["RESEARCH"]
+ai = 10
+reward = "add_tech_bonus = { name = dsa_engineering_institutes bonus = 0.5 uses = 2 category = industry category = electronics }"
+
+[[focus]]
+id = "dsa_mining_boom"
+name = "Reopen the Mines"
+desc = "Mines closed by the slump reopen to sell copper, lead, coal and silver to whichever state will pay."
+icon = "GFX_focus_CONGO_bakwanga_mine"
+x = 30
+y = 3
+requires = ["dsa_charter_a_state_bank"]
+filters = ["INDUSTRY"]
+allow_branch = "dsa_trait_mining = yes"
+ai = 10
+reward = "add_ideas = dsa_mining_boom_spirit"
+
+[[focus]]
+id = "dsa_black_gold"
+name = "Black Gold"
+desc = "With no federal quotas, the state sets its own production limits for its oil fields. Pump more and sell more, or hold the price."
+icon = "GFX_focus_INS_work_with_oil_barons"
+x = 30
+y = 4
+requires = ["dsa_charter_a_state_bank"]
+filters = ["INDUSTRY"]
+allow_branch = "dsa_trait_oil = yes"
+ai = 15
+reward = """
+random_owned_controlled_state = {
+	limit = { has_resources_amount = { resource = oil amount > 0 } }
+	add_resource = { type = oil amount = 6 }
+}
+"""
+
+[[focus]]
+id = "dsa_state_refineries"
+name = "State Refineries"
+desc = "Refining at home instead of shipping crude to someone else's refineries."
+icon = "GFX_goal_generic_oil_refinery"
+x = 30
+y = 5
+requires = ["dsa_black_gold"]
+filters = ["INDUSTRY"]
+allow_branch = "dsa_trait_oil = yes"
+ai = 10
+reward = """
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = synthetic_refinery size > 0 } }
+	add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+}
+"""
+
+# =================================================================== MILITARY ====
+
+[[focus]]
+id = "dsa_the_guard_answers_to_the_state"
+name = "The Guard Answers to the State"
+desc = "The National Guard was always the state's militia. Now it is the state's army, and the only one it has."
+icon = "GFX_focus_BRA_national_guard"
+x = 40
+y = 0
+cost = 5
+filters = ["ARMY_XP"]
+ai = 20
+reward = """
+army_experience = 10
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_state_army_act"
+name = "The State Army Act"
+desc = "The legislature authorises a standing army and a limited draft to fill it."
+icon = "GFX_goal_generic_allies_build_infantry"
+x = 38
+y = 1
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["MANPOWER"]
+ai = 10
+reward = "add_ideas = limited_conscription"
+
+[[focus]]
+id = "dsa_recruit_the_regulars"
+name = "Recruit the Regulars"
+desc = "Former Regular Army officers and sergeants, stranded by the collapse, are offered commissions and pay."
+icon = "GFX_goal_generic_army_doctrines"
+x = 42
+y = 1
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = "army_experience = 30"
+
+[[focus]]
+id = "dsa_small_arms_contracts"
+name = "Small Arms Contracts"
+desc = "Rifles and machine guns from whatever plants and arsenals the state can reach."
+icon = "GFX_goal_generic_small_arms"
+x = 36
+y = 2
+requires = ["dsa_state_army_act"]
+filters = ["RESEARCH"]
+ai = 10
+reward = "add_tech_bonus = { name = dsa_small_arms_contracts bonus = 1.0 uses = 1 category = infantry_weapons }"
+
+[[focus]]
+id = "dsa_field_artillery"
+name = "Field Artillery"
+desc = "The Guard's old French guns are not enough. New pieces, and men trained to use them."
+icon = "GFX_goal_generic_army_artillery"
+x = 36
+y = 3
+requires = ["dsa_small_arms_contracts"]
+filters = ["RESEARCH"]
+ai = 10
+reward = "add_tech_bonus = { name = dsa_field_artillery bonus = 1.0 uses = 1 category = artillery }"
+
+[[focus]]
+id = "dsa_motor_transport"
+name = "Motor Transport"
+desc = "Trucks from the auto plants, if the state can get them, instead of horses and railways."
+icon = "GFX_goal_generic_army_motorized"
+x = 36
+y = 4
+requires = ["dsa_field_artillery"]
+filters = ["RESEARCH"]
+ai = 10
+reward = "add_tech_bonus = { name = dsa_motor_transport bonus = 1.0 uses = 1 category = motorized_equipment }"
+
+[[focus]]
+id = "dsa_border_fortifications"
+name = "Border Fortifications"
+desc = "Blockhouses and wire on the roads and bridges into the state. Every neighbour is a possible enemy now."
+icon = "GFX_goal_generic_defence"
+x = 38
+y = 2
+requires = ["dsa_state_army_act"]
+filters = ["MANPOWER"]
+ai = 10
+reward = """
+random_owned_controlled_state = {
+	add_building_construction = {
+		type = bunker
+		level = 2
+		instant_build = yes
+		province = { all_provinces = yes limit_to_border = yes }
+	}
+}
+"""
+
+[[focus]]
+id = "dsa_militia_reserve"
+name = "The Militia Reserve"
+desc = "Every man of military age is enrolled in a reserve that drills on Sundays and can be called up within a week."
+icon = "GFX_focus_AUS_properly_trained_militias"
+x = 38
+y = 3
+requires = ["dsa_border_fortifications"]
+filters = ["MANPOWER"]
+ai = 10
+reward = "add_ideas = dsa_militia_reserve_spirit"
+
+[[focus]]
+id = "dsa_state_air_service"
+name = "A State Air Service"
+desc = "Guard observation squadrons, a few airmail pilots and whatever aircraft were left at the airfields."
+icon = "GFX_goal_generic_build_airforce"
+x = 40
+y = 2
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["AIR_XP"]
+ai = 10
+reward = """
+air_experience = 25
+capital_scope = {
+	add_building_construction = { type = air_base level = 2 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_pursuit_squadrons"
+name = "Pursuit Squadrons"
+desc = "Fighters to keep a neighbour's bombers off the state's cities."
+icon = "GFX_goal_generic_air_fighter"
+x = 40
+y = 3
+requires = ["dsa_state_air_service"]
+filters = ["RESEARCH"]
+ai = 10
+reward = "add_tech_bonus = { name = dsa_pursuit_squadrons bonus = 1.0 uses = 1 category = light_fighter }"
+
+[[focus]]
+id = "dsa_attack_squadrons"
+name = "Attack Squadrons"
+desc = "Aircraft that can find an enemy column on the road and stop it."
+icon = "GFX_goal_generic_CAS"
+x = 40
+y = 4
+requires = ["dsa_pursuit_squadrons"]
+filters = ["RESEARCH"]
+ai = 10
+reward = "add_tech_bonus = { name = dsa_attack_squadrons bonus = 1.0 uses = 1 category = cas_bomber category = tactical_bomber }"
+
+[[focus]]
+id = "dsa_doctrine_board"
+name = "The Doctrine Board"
+desc = "Officers from the old General Staff and the Guard argue out how a state army should fight. They agree on very little, and write it down."
+icon = "GFX_goal_generic_army_doctrines"
+x = 42
+y = 2
+requires = ["dsa_recruit_the_regulars"]
+filters = ["RESEARCH"]
+ai = 10
+reward = """
+add_doctrine_cost_reduction = {
+	name = dsa_doctrine_board
+	cost_reduction = 0.5
+	uses = 1
+	category = land_doctrine
+}
+"""
+
+[[focus]]
+id = "dsa_federal_installations"
+name = "Seize the Federal Installations"
+desc = "The forts, arsenals and depots the federal government left behind are ours now: their stores, their workshops and their men."
+icon = "GFX_goal_generic_occupy_states_ongoing_war"
+x = 44
+y = 2
+requires = ["dsa_recruit_the_regulars"]
+filters = ["ARMY_XP"]
+allow_branch = "dsa_trait_federal_installation = yes"
+ai = 15
+reward = """
+army_experience = 25
+add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 }
+add_equipment_to_stockpile = { type = support_equipment amount = 200 }
+"""
+
+[[focus]]
+id = "dsa_state_navy"
+name = "A State Navy"
+desc = "A handful of ships, a navy yard and the men who stayed with them."
+icon = "GFX_goal_generic_build_navy"
+x = 46
+y = 1
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["NAVY_XP"]
+allow_branch = "dsa_trait_coastal = yes"
+ai = 10
+reward = "navy_experience = 25"
+
+[[focus]]
+id = "dsa_coastal_defence"
+name = "Coastal Defence"
+desc = "Guns at the harbour mouth and mines in the channel. No neighbour's fleet will sail in uninvited."
+icon = "GFX_goal_generic_navy_doctrines_tactics"
+x = 46
+y = 2
+requires = ["dsa_state_navy"]
+filters = ["RESEARCH"]
+allow_branch = "dsa_trait_coastal = yes"
+ai = 10
+reward = """
+add_doctrine_cost_reduction = {
+	name = dsa_coastal_defence
+	cost_reduction = 0.5
+	uses = 1
+	category = naval_doctrine
+}
+"""
+
+[[focus]]
+id = "dsa_light_forces"
+name = "Light Forces"
+desc = "Destroyers and cruisers that a single state can afford to build and crew."
+icon = "GFX_goal_generic_navy_cruiser"
+x = 46
+y = 3
+requires = ["dsa_coastal_defence"]
+filters = ["RESEARCH"]
+allow_branch = "dsa_trait_coastal = yes"
+ai = 10
+reward = "add_tech_bonus = { name = dsa_light_forces bonus = 1.0 uses = 1 category = dd_tech category = ca_tech }"
+
+[[focus]]
+id = "dsa_submarine_flotilla"
+name = "A Submarine Flotilla"
+desc = "Submarines, the cheapest way to make a larger navy think twice."
+icon = "GFX_goal_generic_navy_submarine"
+x = 46
+y = 4
+requires = ["dsa_light_forces"]
+filters = ["RESEARCH"]
+allow_branch = "dsa_trait_coastal = yes"
+ai = 10
+reward = "add_tech_bonus = { name = dsa_submarine_flotilla bonus = 1.0 uses = 1 category = ss_tech }"
+
+# ============================================================= FOREIGN POLICY ====
+
+[[focus]]
+id = "dsa_a_sovereign_state"
+name = "A Sovereign State"
+desc = "The state now has borders, neighbours and a foreign policy. It needs friends, and it needs to know who its enemies are."
+icon = "GFX_goal_generic_improve_relations"
+x = 55
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_convene_the_conference"
+name = "Convene the Regional Conference"
+desc = "Invite the governors of the region to a conference in our capital, and propose a league for common defence and trade, with us at its head."
+icon = "GFX_goal_generic_major_alliance"
+x = 50
+y = 1
+requires = ["dsa_a_sovereign_state"]
+exclusive = ["dsa_armed_neutrality"]
+filters = ["POLITICAL"]
+allow_branch = "dsa_is_bloc_leader = yes"
+available = "is_in_faction = no"
+ai = 25
+reward = "dsa_convene_home_bloc = yes"
+
+[[focus]]
+id = "dsa_joint_guard_command"
+name = "A Joint Guard Command"
+desc = "Merge the Guard staffs of the member states under one command, starting with the divisions they already shared."
+icon = "GFX_goal_generic_military_deal"
+x = 49
+y = 2
+requires = ["dsa_convene_the_conference"]
+filters = ["ARMY_XP"]
+available = "is_faction_leader = yes"
+ai = 10
+reward = """
+army_experience = 25
+every_country = {
+	limit = {
+		is_in_faction_with = ROOT
+		NOT = { tag = ROOT }
+	}
+	army_experience = 10
+}
+"""
+
+[[focus]]
+id = "dsa_a_common_market"
+name = "A Common Market"
+desc = "No tariffs at the state lines inside the league, and one set of railway rates."
+icon = "GFX_goal_generic_trade"
+x = 51
+y = 2
+requires = ["dsa_convene_the_conference"]
+filters = ["POLITICAL", "STABILITY"]
+available = "is_faction_leader = yes"
+ai = 10
+reward = """
+add_political_power = 50
+every_country = {
+	limit = {
+		is_in_faction_with = ROOT
+		NOT = { tag = ROOT }
+	}
+	add_stability = 0.03
+}
+"""
+
+[[focus]]
+id = "dsa_send_delegates"
+name = "Send Delegates to the Conference"
+desc = "Our region's league has been founded. Send delegates and ask to be admitted."
+icon = "GFX_goal_generic_alliance"
+x = 53
+y = 1
+requires = ["dsa_a_sovereign_state"]
+exclusive = ["dsa_armed_neutrality"]
+filters = ["POLITICAL"]
+allow_branch = "dsa_has_home_bloc = yes"
+available = """
+is_in_faction = no
+dsa_home_bloc_formed = yes
+"""
+ai = 20
+reward = "dsa_request_home_bloc = yes"
+
+[[focus]]
+id = "dsa_look_to_another_league"
+name = "Look to Another League"
+desc = "Our natural partners are not the only ones. Another league may offer better terms, or better protection."
+icon = "GFX_goal_generic_intelligence_exchange"
+x = 55
+y = 1
+requires = ["dsa_a_sovereign_state"]
+exclusive = ["dsa_armed_neutrality"]
+filters = ["POLITICAL"]
+allow_branch = "dsa_has_alt_bloc = yes"
+available = """
+is_in_faction = no
+dsa_alt_bloc_formed = yes
+"""
+ai = 5
+reward = "dsa_request_alt_bloc = yes"
+
+[[focus]]
+id = "dsa_seek_a_protector"
+name = "Seek a Protector"
+desc = "We are too small to stand alone. Ask the strongest state in our region to guarantee our independence."
+icon = "GFX_goal_generic_defence"
+x = 54
+y = 2
+requires = ["dsa_a_sovereign_state"]
+filters = ["POLITICAL"]
+allow_branch = """
+dsa_small_state = yes
+dsa_has_home_bloc = yes
+"""
+ai = 15
+reward = "dsa_request_protection = yes"
+
+[[focus]]
+id = "dsa_open_the_state_lines"
+name = "Open the State Lines"
+desc = "Lift the emergency tariffs and border checks on goods from friendly neighbours. Trade is the cheapest form of security."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 56
+y = 2
+requires = ["dsa_a_sovereign_state"]
+filters = ["STABILITY"]
+ai = 10
+reward = """
+add_political_power = 25
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_armed_neutrality"
+name = "Armed Neutrality"
+desc = "We will join no league and threaten no neighbour, and we will defend our borders against anyone who thinks otherwise."
+icon = "GFX_goal_generic_neutrality_focus"
+x = 58
+y = 1
+requires = ["dsa_a_sovereign_state"]
+exclusive = ["dsa_convene_the_conference", "dsa_send_delegates", "dsa_look_to_another_league"]
+filters = ["POLITICAL"]
+ai = 2
+reward = "add_ideas = dsa_armed_neutrality_spirit"
+
+[[focus]]
+id = "dsa_old_claims"
+name = "Old Claims"
+desc = "Disputed rivers, old charters and towns across the line that were ours in our grandfathers' time. The surveys are dusted off."
+icon = "GFX_goal_generic_more_territorial_claims"
+x = 58
+y = 2
+requires = ["dsa_a_sovereign_state"]
+filters = ["WAR_SUPPORT"]
+available = "date > 1937.1.1"
+ai = 3
+reward = "add_ideas = dsa_prepared_claims_spirit"
+
+[[focus]]
+id = "dsa_answer_washington"
+name = "Answer Washington"
+desc = "The caretaker government in Washington still calls itself the government of the United States. Every state must decide what that claim is worth."
+icon = "GFX_focus_ARG_pan_american_cooperation"
+x = 61
+y = 1
+requires = ["dsa_a_sovereign_state"]
+filters = ["POLITICAL"]
+allow_branch = "NOT = { tag = FED }"
+ai = 10
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_recognise_washington"
+name = "Recognise the Provisional Government"
+desc = "Send an envoy to Washington and recognise the caretaker government as the lawful successor to the Union, whatever we think of its chances."
+icon = "GFX_focus_ARG_american_allyship"
+x = 60
+y = 2
+requires = ["dsa_answer_washington"]
+exclusive = ["dsa_reject_washington"]
+filters = ["POLITICAL"]
+allow_branch = "NOT = { tag = FED }"
+ai = 3
+reward = """
+set_country_flag = dsa_recognises_washington
+if = {
+	limit = { country_exists = FED }
+	FED = { add_political_power = 25 }
+}
+custom_effect_tooltip = dsa_tt_compact_pending
+"""
+
+[[focus]]
+id = "dsa_reject_washington"
+name = "Reject Federal Authority"
+desc = "The Union was dissolved by the states that made it. Washington is a city in Maryland, not a government."
+icon = "GFX_focus_AST_defying_american_interference"
+x = 62
+y = 2
+requires = ["dsa_answer_washington"]
+exclusive = ["dsa_recognise_washington"]
+filters = ["POLITICAL"]
+allow_branch = "NOT = { tag = FED }"
+ai = 7
+reward = """
+set_country_flag = dsa_rejects_washington
+add_ideas = dsa_sovereign_mandate_spirit
+custom_effect_tooltip = dsa_tt_compact_pending
+"""
