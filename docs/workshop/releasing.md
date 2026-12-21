@@ -1,5 +1,8 @@
 # Releasing to the Steam Workshop
 
+Workshop item: <https://steamcommunity.com/sharedfiles/filedetails/?id=3860129801> (ID 3860129801, recorded as
+`workshop_id` in `data/nations.toml`).
+
 The upload is done from the Paradox Launcher, under your own Steam account. Everything before and after it is
 scripted. Launcher menu names change between versions, so the wording below may differ slightly on screen.
 
@@ -15,8 +18,13 @@ scripted. Launcher menu names change between versions, so the wording below may 
 1. Close Hearts of Iron IV and open the Paradox Launcher.
 2. Go to the mods section and choose the option to upload a mod (in launcher version 2 it is under the mod
    tools, labelled "Upload mod" or similar).
-3. Select **Divided States**. Its description, tags and thumbnail come from `mod/descriptor.mod` and
-   `mod/thumbnail.png`.
+3. Select **Divided States** and choose **Steam Workshop** as the destination. Its tags and thumbnail come from
+   `mod/descriptor.mod` and `mod/thumbnail.png`; paste `docs/workshop/description.txt` into the description box
+   (the bracket codes show as plain text there and are formatted by Steam).
+   **Leave the launcher's "mod version" field empty.** In launcher version 2026.15 that field is written into the
+   descriptor as the Workshop item ID (`remote_file_id`), so a version number there makes the launcher try to
+   update a Workshop item that does not exist, and Steam answers "File was not found" (k_EResultFileNotFound).
+   The mod's version comes from the descriptor anyway.
 4. Paste the top entry of `docs/workshop/changelog.md` as the change notes, and start the upload.
 5. The first time you publish to the Workshop, Steam asks you to accept the Workshop legal agreement on its
    website. Until you do, the item stays hidden.

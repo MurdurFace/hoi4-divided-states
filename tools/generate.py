@@ -156,7 +156,13 @@ def find_workshop_id(settings: dict) -> str:
         pass
     for c in candidates:
         if c.exists():
-            m = re.search(r'remote_file_id\s*=\s*"?(\d+)"?', c.read_text(encoding="utf-8", errors="replace"))
+            text = c.read_text(encoding="utf-8", errors="replace")
+            bad = re.search(r'remote_file_id\s*=\s*"([^"]*)"', text)
+            if bad and not bad.group(1).isdigit():
+                print(f"warning: {c.name} has remote_file_id=\"{bad.group(1)}\", which is not a Workshop ID (they are "
+                      "all digits). It is dropped; the launcher must not be given anything in its Workshop ID field "
+                      "on a first upload.")
+            m = re.search(r'remote_file_id\s*=\s*"?(\d+)"?', text)
             if m:
                 print(f"Workshop ID {m.group(1)} found in {c.name}: add workshop_id = \"{m.group(1)}\" to "
                       "[settings] in data/nations.toml so it is kept for good.")
