@@ -674,8 +674,8 @@ the loser of a war gives up its own region. Where the build differs from the tab
   region's main city, so it stays with Nevada.
 - **Twelve-Mile Circle:** Wilmington does not touch New Jersey by land; the war is fought across the river.
 - **Not built yet:** the Hudson Waterfront has no stake, because Jersey City, Hoboken, Newark and Elizabeth share one
-  province (6882), so the stake would hand New York most of New Jersey's industry; it keeps its factory prize until
-  that is decided. Metro East and St. Louis are built, but no dispute uses them: the St. Louis quarrel is not in
+  province (6882), so the stake would hand New York most of New Jersey's industry. Settled (21 December 2026): it
+  stays without a stake and keeps its factory prize. Metro East and St. Louis are built, but no dispute uses them: the St. Louis quarrel is not in
   `data/disputes.toml` yet. Green Bay keeps the Upper Peninsula as its stake.
 - **Corrections from section 9:** Toledo's population is now the north-west corner's 515,169 and Kansas City's
   Jackson County's 470,454.
