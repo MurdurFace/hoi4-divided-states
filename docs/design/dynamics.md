@@ -557,8 +557,9 @@ Also built (0.5.0, untested in game):
   AI climbs only with low stability and a strong non-democratic movement. Indiana starts with martial law at Terre
   Haute and decides on 3 February 1936 whether to lift it.
 - **Coups**: the thirteen candidates of section 4.3 (the left's general strikes are left for later). From 1937 a coup
-  can come with a 10 percent monthly chance when stability is under 0.6 and a named movement is at 30, or for the
-  unpaid soldiers when stability is under 0.5. The government gives in, buys off the officers for 100 political power,
+  can come with a 10 percent monthly chance when stability is under 0.65 and a named movement is at 30, or for the
+  unpaid soldiers when stability is under 0.55 (0.6 and 0.5 until the third 0.6 run, where only Michigan ever
+  qualified). The government gives in, buys off the officers for 100 political power,
   or fights: the loyal Guard wins three times in five. Three years before the next.
 
 Not built yet: the check that lists every state whose dossier records martial law in force at the start (only

@@ -25,7 +25,8 @@ in every state**, seeded from the dossiers, and the strengths change every month
   far right and the veterans' leagues: fascist; the Communist left: communist; Farmer-Labor and production for use:
   democratic) that reaches 75 in a state whose government is of another ideology has a one-in-ten chance each month
   of demanding power. The government concedes (the ruling party changes) or refuses (stability falls by 10% and the
-  movement loses 15). A human player always decides.
+  movement loses 15). A human player always decides. The far right and the Communist left demand at 55, because
+  across two 0.6 observer runs neither passed about 58 and no demand ever fired.
 
 ## What a government can do
 
