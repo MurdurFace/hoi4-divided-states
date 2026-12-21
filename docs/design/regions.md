@@ -24,7 +24,7 @@ block of provinces. That causes four problems:
 
 ## 2. The proposal
 
-Split each state into **one to four regions** inside its traditional borders. A region is a new map state built
+Split each state into **one to four regions** (five for Texas and California) inside its traditional borders. A region is a new map state built
 from the base game's provinces.
 
 - **The outer borders do not change.** The nations are the 1936 states; their dossiers, legitimacy, elections and
@@ -35,7 +35,7 @@ from the base game's provinces.
 - **Every disputed area gets its own region,** so that a dispute's `stake` can be set for every territory dispute
   and every grade C claim, as for Toledo today.
 - **Small states stay whole.** Rhode Island, Delaware and states of three provinces or fewer keep one region.
-- **Two to four regions for a large state, rarely more,** and none smaller than two provinces, so the AI's front
+- **Two to four regions for a large state, five for Texas and California only,** and none smaller than two provinces, so the AI's front
   lines stay sensible.
 
 The 54 base game states that make up the nations cover 843 provinces, a median of 15 per state: California 57,
@@ -82,11 +82,12 @@ Phase 1 covers every state in a territory dispute and the largest states. Each t
 | --- | --- | --- | --- | --- |
 | Gulf Coast and East Texas | Harris, Galveston, Jefferson (Beaumont, Port Arthur), the piney woods, the East Texas field (Rusk, Gregg, Smith) | Houston (292,352) | The port, the refineries and the 1931 to 1935 oil war in one block | [TEX][5][41][38][21][39][65][12][40] |
 | Red River and the Plains | The Red River counties from Bowie (Texarkana) west through Grayson and Wichita Falls; the Panhandle (Amarillo) | Amarillo | **Stake** of the Red River (OKL) and of Texarkana (ARK); Oklahoma claims "the Texas Panhandle and the Red River's south bank" | [TEX][45], [OKL][51]; claim [OKL] section 8; Texarkana [ARK][6]; Dust Bowl [TEX][7] |
-| Central and South Texas | Dallas, Fort Worth, Waco, Austin, San Antonio, the Hill Country, Corpus Christi, the lower Rio Grande valley | Dallas (260,475) | The core and the capital; the army and air schools at San Antonio | [TEX][5][51][28][29][57] |
+| Dallas, Fort Worth and Central Texas | Dallas, Fort Worth, Waco, Austin and the blackland prairie | Dallas (260,475) | The commercial core and the capital | [TEX][5][51] |
+| San Antonio and the South | San Antonio, the Hill Country, Corpus Christi, the lower Rio Grande valley | San Antonio (231,542) | The army and air schools, the Hill Country Germans, the Spanish-speaking valley | [TEX][5][28][29][57] |
 | El Paso and the Trans-Pecos | West of the Pecos: El Paso, Hudspeth, the Big Bend | El Paso (102,421) | **Stake** of the Rio Grande and Elephant Butte; Fort Bliss | [TEX][5][56] and section 4; claim [NMX][41] |
 
-Open: four regions are few for Texas. The dossier records a three-city rivalry [TEX][51], so a fifth region (San
-Antonio and the south) is worth an exception to the cap. The Permian Basin is **(unverified)**.
+Texas gets five regions, one of two exceptions to the cap, because the dossier records a three-city rivalry
+(Houston, Dallas, San Antonio) [TEX][51] that four regions would merge. The Permian Basin is **(unverified)**.
 
 ### New Mexico (NMX), base state 376
 
@@ -375,10 +376,11 @@ Alabama's table, not Tennessee's.
 | Bay Area | San Francisco, Alameda, Contra Costa, Marin, San Mateo, Santa Clara, Solano (Mare Island, Benicia, Hamilton Field) | San Francisco (634,394) | The union port and the northern naval yards | [CAL][2][15][43][44][46][114] |
 | Central Valley and the North | The Sacramento and San Joaquin valleys (Sacramento, Stockton, Fresno, Kern with its oil fields), the north coast, the Jefferson counties | Sacramento (93,750, capital) | City against valley: the farm vote, the cotton strikes, the Central Valley Project, the Jefferson revolt | [CAL][2][11][59][61][67][88] |
 | Southern California | Los Angeles, Long Beach, Orange, San Diego, Ventura, Santa Barbara, the Riverside and San Bernardino basin, Imperial | Los Angeles (1,238,048) | The open-shop south: the fleet anchorage, the aircraft makers, the oil fields | [CAL][2][25][40][41][45][55][56][57][58][59][70] |
-| Eastern Border | Lake Tahoe and the Truckee, the eastern Sierra, Owens Valley, the Mojave, the California bank of the Colorado at Parker Dam | Bishop **design** | The region facing both water disputes and the 1936 border posts | [CAL][64][101][117]; [NEV][36][40] |
+| Tahoe and the Sierra | Lake Tahoe and the Truckee, the eastern Sierra, Owens Valley and the Pine Creek tungsten | Bishop **design** | The Nevada front: the Truckee and Tahoe water and Nevada's Honey Lake claim | [CAL][101]; [NEV][36][40] |
+| The Colorado Desert | The Mojave and the California bank of the Colorado at Parker Dam | Needles **design** | The Arizona front: Parker Dam, which Arizona's Guard has already blocked; the 1936 border posts | [CAL][64][117] |
 
-Open: the Eastern Border faces two neighbours (Nevada and Arizona). A fifth region would split it at Owens Valley
-into "Tahoe and the Sierra" and "the Colorado Desert". No regional population figures in the dossier.
+California gets five regions, the other exception to the cap, so each eastern neighbour (Nevada and Arizona) faces
+its own region. No regional population figures in the dossier.
 
 ### Massachusetts (MAS), state 357 after the New England split (7 provinces)
 
@@ -556,8 +558,7 @@ Where a dispute runs both ways the stake is the region the side pressing it does
 
 ## 7. Open questions
 
-1. **Texas needs five regions.** Four puts Dallas and San Antonio together against a three-city rivalry the
-   dossier records [TEX][51]. Allow five for Texas, and perhaps California (to split the Eastern Border)?
+1. **Settled: Texas and California get five regions.** Every other state keeps the cap of four.
 2. **Delaware carries two disputes in one region** (the Twelve-Mile Circle and the Lower Delaware), at 238,380
    people [MRY][25]. Keep one region, or split it at the canal and accept a small rural south?
 3. **Stakes that run both ways** (Red River, Raton, Oyster Wars, Savannah, Ohio River, St. Louis): a pair of stakes
