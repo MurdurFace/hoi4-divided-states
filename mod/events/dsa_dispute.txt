@@ -1,0 +1,1882 @@
+add_namespace = dsa_dispute
+
+country_event = {
+	id = dsa_dispute.11
+	title = dsa_dispute.11.t
+	desc = dsa_dispute.11.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.11.a
+		ai_chance = { base = 50 modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.6 } } }
+		if = { limit = { tag = OKL } if = { limit = { NOT = { has_country_flag = dsa_dsp_red_river_press } } set_country_flag = dsa_dsp_red_river_press add_state_claim = 375 } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_red_river_press } } set_country_flag = dsa_dsp_red_river_press add_state_claim = 374 } }
+		add_war_support = 0.02
+	}
+	option = {
+		name = dsa_dispute.11.b
+		ai_chance = { base = 35 }
+		FROM = { country_event = { id = dsa_dispute.13 } }
+	}
+	option = {
+		name = dsa_dispute.11.c
+		ai_chance = { base = 10 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.5 } } }
+		if = { limit = { tag = OKL } TEX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } OKL = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_red_river_settle = yes } else = { OKL = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } TEX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_red_river_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.12
+	title = dsa_dispute.12.t
+	desc = dsa_dispute.12.d
+	picture = GFX_report_event_generic_defensive_preparations
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.12.a
+		ai_chance = { base = 60 modifier = { factor = 0.2 strength_ratio = { tag = FROM ratio < 0.6 } } modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } }
+		if = { limit = { tag = OKL } if = { limit = { NOT = { has_country_flag = dsa_dsp_red_river_press } } set_country_flag = dsa_dsp_red_river_press add_state_claim = 375 } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_red_river_press } } set_country_flag = dsa_dsp_red_river_press add_state_claim = 374 } }
+		add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+	}
+	option = {
+		name = dsa_dispute.12.b
+		ai_chance = { base = 25 }
+		if = { limit = { tag = OKL } TEX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } OKL = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_red_river_settle = yes } else = { OKL = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } TEX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_red_river_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.13
+	title = dsa_dispute.13.t
+	desc = dsa_dispute.13.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.13.a
+		ai_chance = { base = 50 modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.7 } } }
+		dsa_dsp_red_river_settle = yes
+		add_stability = 0.02
+		FROM = { add_stability = 0.02 }
+	}
+	option = {
+		name = dsa_dispute.13.b
+		ai_chance = { base = 40 }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.14
+	title = dsa_dispute.14.t
+	desc = dsa_dispute.14.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.14.a
+		ai_chance = { base = 60 modifier = { factor = 2 surrender_progress > 0.1 } }
+		if = { limit = { tag = OKL } if = { limit = { TEX = { surrender_progress > 0.1 } surrender_progress < 0.1 } white_peace = { tag = TEX } OKL = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } TEX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_red_river_settle = yes } else_if = { limit = { surrender_progress > 0.1 TEX = { surrender_progress < 0.1 } } TEX = { white_peace = { tag = OKL } } TEX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } OKL = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_red_river_settle = yes } else = { white_peace = { tag = TEX } dsa_dsp_red_river_settle = yes } } else = { if = { limit = { OKL = { surrender_progress > 0.1 } surrender_progress < 0.1 } white_peace = { tag = OKL } TEX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } OKL = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_red_river_settle = yes } else_if = { limit = { surrender_progress > 0.1 OKL = { surrender_progress < 0.1 } } OKL = { white_peace = { tag = TEX } } OKL = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } TEX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_red_river_settle = yes } else = { white_peace = { tag = OKL } dsa_dsp_red_river_settle = yes } }
+	}
+	option = {
+		name = dsa_dispute.14.b
+		ai_chance = { base = 40 }
+		set_global_flag = { flag = dsa_dsp_red_river_truce_wait value = 1 days = 90 }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.15
+	title = dsa_dispute.15.t
+	desc = dsa_dispute.15.d
+	picture = GFX_report_event_generic_soldiers_surrendering
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.15.a
+		ai_chance = { base = 70 }
+		if = { limit = { tag = OKL } TEX = { white_peace = { tag = OKL } } TEX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } OKL = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_red_river_settle = yes } else = { OKL = { white_peace = { tag = TEX } } OKL = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } TEX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_red_river_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.15.b
+		ai_chance = { base = 30 }
+		set_country_flag = dsa_dsp_red_river_no_surrender
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = dsa_dispute.21
+	title = dsa_dispute.21.t
+	desc = dsa_dispute.21.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.21.a
+		ai_chance = { base = 50 modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.6 } } }
+		if = { limit = { tag = ARZ } if = { limit = { NOT = { has_country_flag = dsa_dsp_parker_dam_press } } set_country_flag = dsa_dsp_parker_dam_press add_state_claim = 378 } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_parker_dam_press } } set_country_flag = dsa_dsp_parker_dam_press add_state_claim = 377 } }
+		add_war_support = 0.02
+	}
+	option = {
+		name = dsa_dispute.21.b
+		ai_chance = { base = 35 }
+		FROM = { country_event = { id = dsa_dispute.23 } }
+	}
+	option = {
+		name = dsa_dispute.21.c
+		ai_chance = { base = 10 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.5 } } }
+		if = { limit = { tag = ARZ } CAL = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } ARZ = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_parker_dam_settle = yes } else = { ARZ = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } CAL = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_parker_dam_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.22
+	title = dsa_dispute.22.t
+	desc = dsa_dispute.22.d
+	picture = GFX_report_event_generic_defensive_preparations
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.22.a
+		ai_chance = { base = 60 modifier = { factor = 0.2 strength_ratio = { tag = FROM ratio < 0.6 } } modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } }
+		if = { limit = { tag = ARZ } if = { limit = { NOT = { has_country_flag = dsa_dsp_parker_dam_press } } set_country_flag = dsa_dsp_parker_dam_press add_state_claim = 378 } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_parker_dam_press } } set_country_flag = dsa_dsp_parker_dam_press add_state_claim = 377 } }
+		add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+	}
+	option = {
+		name = dsa_dispute.22.b
+		ai_chance = { base = 25 }
+		if = { limit = { tag = ARZ } CAL = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } ARZ = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_parker_dam_settle = yes } else = { ARZ = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } CAL = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_parker_dam_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.23
+	title = dsa_dispute.23.t
+	desc = dsa_dispute.23.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.23.a
+		ai_chance = { base = 50 modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.7 } } }
+		dsa_dsp_parker_dam_settle = yes
+		add_stability = 0.02
+		FROM = { add_stability = 0.02 }
+	}
+	option = {
+		name = dsa_dispute.23.b
+		ai_chance = { base = 40 }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.24
+	title = dsa_dispute.24.t
+	desc = dsa_dispute.24.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.24.a
+		ai_chance = { base = 60 modifier = { factor = 2 surrender_progress > 0.1 } }
+		if = { limit = { tag = ARZ } if = { limit = { CAL = { surrender_progress > 0.1 } surrender_progress < 0.1 } white_peace = { tag = CAL } ARZ = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } CAL = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_parker_dam_settle = yes } else_if = { limit = { surrender_progress > 0.1 CAL = { surrender_progress < 0.1 } } CAL = { white_peace = { tag = ARZ } } CAL = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } ARZ = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_parker_dam_settle = yes } else = { white_peace = { tag = CAL } dsa_dsp_parker_dam_settle = yes } } else = { if = { limit = { ARZ = { surrender_progress > 0.1 } surrender_progress < 0.1 } white_peace = { tag = ARZ } CAL = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } ARZ = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_parker_dam_settle = yes } else_if = { limit = { surrender_progress > 0.1 ARZ = { surrender_progress < 0.1 } } ARZ = { white_peace = { tag = CAL } } ARZ = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } CAL = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_parker_dam_settle = yes } else = { white_peace = { tag = ARZ } dsa_dsp_parker_dam_settle = yes } }
+	}
+	option = {
+		name = dsa_dispute.24.b
+		ai_chance = { base = 40 }
+		set_global_flag = { flag = dsa_dsp_parker_dam_truce_wait value = 1 days = 90 }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.25
+	title = dsa_dispute.25.t
+	desc = dsa_dispute.25.d
+	picture = GFX_report_event_generic_soldiers_surrendering
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.25.a
+		ai_chance = { base = 70 }
+		if = { limit = { tag = ARZ } CAL = { white_peace = { tag = ARZ } } CAL = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } ARZ = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_parker_dam_settle = yes } else = { ARZ = { white_peace = { tag = CAL } } ARZ = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } CAL = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_parker_dam_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.25.b
+		ai_chance = { base = 30 }
+		set_country_flag = dsa_dsp_parker_dam_no_surrender
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = dsa_dispute.31
+	title = dsa_dispute.31.t
+	desc = dsa_dispute.31.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.31.a
+		ai_chance = { base = 50 modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.6 } } }
+		if = { limit = { tag = NMX } if = { limit = { NOT = { has_country_flag = dsa_dsp_raton_pass_press } } set_country_flag = dsa_dsp_raton_pass_press add_state_claim = 382 } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_raton_pass_press } } set_country_flag = dsa_dsp_raton_pass_press add_state_claim = 376 } }
+		add_war_support = 0.02
+	}
+	option = {
+		name = dsa_dispute.31.b
+		ai_chance = { base = 35 }
+		FROM = { country_event = { id = dsa_dispute.33 } }
+	}
+	option = {
+		name = dsa_dispute.31.c
+		ai_chance = { base = 10 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.5 } } }
+		if = { limit = { tag = NMX } CLR = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NMX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_raton_pass_settle = yes } else = { NMX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } CLR = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_raton_pass_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.32
+	title = dsa_dispute.32.t
+	desc = dsa_dispute.32.d
+	picture = GFX_report_event_generic_defensive_preparations
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.32.a
+		ai_chance = { base = 60 modifier = { factor = 0.2 strength_ratio = { tag = FROM ratio < 0.6 } } modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } }
+		if = { limit = { tag = NMX } if = { limit = { NOT = { has_country_flag = dsa_dsp_raton_pass_press } } set_country_flag = dsa_dsp_raton_pass_press add_state_claim = 382 } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_raton_pass_press } } set_country_flag = dsa_dsp_raton_pass_press add_state_claim = 376 } }
+		add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+	}
+	option = {
+		name = dsa_dispute.32.b
+		ai_chance = { base = 25 }
+		if = { limit = { tag = NMX } CLR = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NMX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_raton_pass_settle = yes } else = { NMX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } CLR = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_raton_pass_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.33
+	title = dsa_dispute.33.t
+	desc = dsa_dispute.33.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.33.a
+		ai_chance = { base = 50 modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.7 } } }
+		dsa_dsp_raton_pass_settle = yes
+		add_stability = 0.02
+		FROM = { add_stability = 0.02 }
+	}
+	option = {
+		name = dsa_dispute.33.b
+		ai_chance = { base = 40 }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.34
+	title = dsa_dispute.34.t
+	desc = dsa_dispute.34.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.34.a
+		ai_chance = { base = 60 modifier = { factor = 2 surrender_progress > 0.1 } }
+		if = { limit = { tag = NMX } if = { limit = { CLR = { surrender_progress > 0.1 } surrender_progress < 0.1 } white_peace = { tag = CLR } NMX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } CLR = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_raton_pass_settle = yes } else_if = { limit = { surrender_progress > 0.1 CLR = { surrender_progress < 0.1 } } CLR = { white_peace = { tag = NMX } } CLR = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NMX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_raton_pass_settle = yes } else = { white_peace = { tag = CLR } dsa_dsp_raton_pass_settle = yes } } else = { if = { limit = { NMX = { surrender_progress > 0.1 } surrender_progress < 0.1 } white_peace = { tag = NMX } CLR = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NMX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_raton_pass_settle = yes } else_if = { limit = { surrender_progress > 0.1 NMX = { surrender_progress < 0.1 } } NMX = { white_peace = { tag = CLR } } NMX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } CLR = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_raton_pass_settle = yes } else = { white_peace = { tag = NMX } dsa_dsp_raton_pass_settle = yes } }
+	}
+	option = {
+		name = dsa_dispute.34.b
+		ai_chance = { base = 40 }
+		set_global_flag = { flag = dsa_dsp_raton_pass_truce_wait value = 1 days = 90 }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.35
+	title = dsa_dispute.35.t
+	desc = dsa_dispute.35.d
+	picture = GFX_report_event_generic_soldiers_surrendering
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.35.a
+		ai_chance = { base = 70 }
+		if = { limit = { tag = NMX } CLR = { white_peace = { tag = NMX } } CLR = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NMX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_raton_pass_settle = yes } else = { NMX = { white_peace = { tag = CLR } } NMX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } CLR = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_raton_pass_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.35.b
+		ai_chance = { base = 30 }
+		set_country_flag = dsa_dsp_raton_pass_no_surrender
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = dsa_dispute.41
+	title = dsa_dispute.41.t
+	desc = dsa_dispute.41.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.41.a
+		ai_chance = { base = 50 modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.6 } } }
+		if = { limit = { tag = MRY } if = { limit = { NOT = { has_country_flag = dsa_dsp_oyster_wars_press } } set_country_flag = dsa_dsp_oyster_wars_press add_state_claim = 362 } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_oyster_wars_press } } set_country_flag = dsa_dsp_oyster_wars_press add_state_claim = 361 } }
+		add_war_support = 0.02
+	}
+	option = {
+		name = dsa_dispute.41.b
+		ai_chance = { base = 35 }
+		FROM = { country_event = { id = dsa_dispute.43 } }
+	}
+	option = {
+		name = dsa_dispute.41.c
+		ai_chance = { base = 10 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.5 } } }
+		if = { limit = { tag = MRY } VIR = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MRY = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_oyster_wars_settle = yes } else = { MRY = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } VIR = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_oyster_wars_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.42
+	title = dsa_dispute.42.t
+	desc = dsa_dispute.42.d
+	picture = GFX_report_event_generic_defensive_preparations
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.42.a
+		ai_chance = { base = 60 modifier = { factor = 0.2 strength_ratio = { tag = FROM ratio < 0.6 } } modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } }
+		if = { limit = { tag = MRY } if = { limit = { NOT = { has_country_flag = dsa_dsp_oyster_wars_press } } set_country_flag = dsa_dsp_oyster_wars_press add_state_claim = 362 } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_oyster_wars_press } } set_country_flag = dsa_dsp_oyster_wars_press add_state_claim = 361 } }
+		add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+	}
+	option = {
+		name = dsa_dispute.42.b
+		ai_chance = { base = 25 }
+		if = { limit = { tag = MRY } VIR = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MRY = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_oyster_wars_settle = yes } else = { MRY = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } VIR = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_oyster_wars_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.43
+	title = dsa_dispute.43.t
+	desc = dsa_dispute.43.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.43.a
+		ai_chance = { base = 50 modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.7 } } }
+		dsa_dsp_oyster_wars_settle = yes
+		add_stability = 0.02
+		FROM = { add_stability = 0.02 }
+	}
+	option = {
+		name = dsa_dispute.43.b
+		ai_chance = { base = 40 }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.44
+	title = dsa_dispute.44.t
+	desc = dsa_dispute.44.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.44.a
+		ai_chance = { base = 60 modifier = { factor = 2 surrender_progress > 0.1 } }
+		if = { limit = { tag = MRY } if = { limit = { VIR = { surrender_progress > 0.1 } surrender_progress < 0.1 } white_peace = { tag = VIR } MRY = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } VIR = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_oyster_wars_settle = yes } else_if = { limit = { surrender_progress > 0.1 VIR = { surrender_progress < 0.1 } } VIR = { white_peace = { tag = MRY } } VIR = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MRY = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_oyster_wars_settle = yes } else = { white_peace = { tag = VIR } dsa_dsp_oyster_wars_settle = yes } } else = { if = { limit = { MRY = { surrender_progress > 0.1 } surrender_progress < 0.1 } white_peace = { tag = MRY } VIR = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MRY = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_oyster_wars_settle = yes } else_if = { limit = { surrender_progress > 0.1 MRY = { surrender_progress < 0.1 } } MRY = { white_peace = { tag = VIR } } MRY = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } VIR = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_oyster_wars_settle = yes } else = { white_peace = { tag = MRY } dsa_dsp_oyster_wars_settle = yes } }
+	}
+	option = {
+		name = dsa_dispute.44.b
+		ai_chance = { base = 40 }
+		set_global_flag = { flag = dsa_dsp_oyster_wars_truce_wait value = 1 days = 90 }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.45
+	title = dsa_dispute.45.t
+	desc = dsa_dispute.45.d
+	picture = GFX_report_event_generic_soldiers_surrendering
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.45.a
+		ai_chance = { base = 70 }
+		if = { limit = { tag = MRY } VIR = { white_peace = { tag = MRY } } VIR = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MRY = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_oyster_wars_settle = yes } else = { MRY = { white_peace = { tag = VIR } } MRY = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } VIR = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_oyster_wars_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.45.b
+		ai_chance = { base = 30 }
+		set_country_flag = dsa_dsp_oyster_wars_no_surrender
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = dsa_dispute.51
+	title = dsa_dispute.51.t
+	desc = dsa_dispute.51.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.51.a
+		ai_chance = { base = 50 modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.6 } } }
+		if = { limit = { tag = NJE } if = { limit = { NOT = { has_country_flag = dsa_dsp_twelve_mile_circle_press } } set_country_flag = dsa_dsp_twelve_mile_circle_press add_state_claim = 1087 } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_twelve_mile_circle_press } } set_country_flag = dsa_dsp_twelve_mile_circle_press add_state_claim = 359 } }
+		add_war_support = 0.02
+	}
+	option = {
+		name = dsa_dispute.51.b
+		ai_chance = { base = 35 }
+		FROM = { country_event = { id = dsa_dispute.53 } }
+	}
+	option = {
+		name = dsa_dispute.51.c
+		ai_chance = { base = 10 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.5 } } }
+		if = { limit = { tag = NJE } DEL = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NJE = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_twelve_mile_circle_settle = yes } else = { NJE = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } DEL = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_twelve_mile_circle_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.52
+	title = dsa_dispute.52.t
+	desc = dsa_dispute.52.d
+	picture = GFX_report_event_generic_defensive_preparations
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.52.a
+		ai_chance = { base = 60 modifier = { factor = 0.2 strength_ratio = { tag = FROM ratio < 0.6 } } modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } }
+		if = { limit = { tag = NJE } if = { limit = { NOT = { has_country_flag = dsa_dsp_twelve_mile_circle_press } } set_country_flag = dsa_dsp_twelve_mile_circle_press add_state_claim = 1087 } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_twelve_mile_circle_press } } set_country_flag = dsa_dsp_twelve_mile_circle_press add_state_claim = 359 } }
+		add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+	}
+	option = {
+		name = dsa_dispute.52.b
+		ai_chance = { base = 25 }
+		if = { limit = { tag = NJE } DEL = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NJE = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_twelve_mile_circle_settle = yes } else = { NJE = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } DEL = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_twelve_mile_circle_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.53
+	title = dsa_dispute.53.t
+	desc = dsa_dispute.53.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.53.a
+		ai_chance = { base = 50 modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.7 } } }
+		dsa_dsp_twelve_mile_circle_settle = yes
+		add_stability = 0.02
+		FROM = { add_stability = 0.02 }
+	}
+	option = {
+		name = dsa_dispute.53.b
+		ai_chance = { base = 40 }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.54
+	title = dsa_dispute.54.t
+	desc = dsa_dispute.54.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.54.a
+		ai_chance = { base = 60 modifier = { factor = 2 surrender_progress > 0.1 } }
+		if = { limit = { tag = NJE } if = { limit = { DEL = { surrender_progress > 0.1 } surrender_progress < 0.1 } white_peace = { tag = DEL } NJE = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } DEL = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_twelve_mile_circle_settle = yes } else_if = { limit = { surrender_progress > 0.1 DEL = { surrender_progress < 0.1 } } DEL = { white_peace = { tag = NJE } } DEL = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NJE = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_twelve_mile_circle_settle = yes } else = { white_peace = { tag = DEL } dsa_dsp_twelve_mile_circle_settle = yes } } else = { if = { limit = { NJE = { surrender_progress > 0.1 } surrender_progress < 0.1 } white_peace = { tag = NJE } DEL = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NJE = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_twelve_mile_circle_settle = yes } else_if = { limit = { surrender_progress > 0.1 NJE = { surrender_progress < 0.1 } } NJE = { white_peace = { tag = DEL } } NJE = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } DEL = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_twelve_mile_circle_settle = yes } else = { white_peace = { tag = NJE } dsa_dsp_twelve_mile_circle_settle = yes } }
+	}
+	option = {
+		name = dsa_dispute.54.b
+		ai_chance = { base = 40 }
+		set_global_flag = { flag = dsa_dsp_twelve_mile_circle_truce_wait value = 1 days = 90 }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.55
+	title = dsa_dispute.55.t
+	desc = dsa_dispute.55.d
+	picture = GFX_report_event_generic_soldiers_surrendering
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.55.a
+		ai_chance = { base = 70 }
+		if = { limit = { tag = NJE } DEL = { white_peace = { tag = NJE } } DEL = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NJE = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_twelve_mile_circle_settle = yes } else = { NJE = { white_peace = { tag = DEL } } NJE = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } DEL = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_twelve_mile_circle_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.55.b
+		ai_chance = { base = 30 }
+		set_country_flag = dsa_dsp_twelve_mile_circle_no_surrender
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = dsa_dispute.61
+	title = dsa_dispute.61.t
+	desc = dsa_dispute.61.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.61.a
+		ai_chance = { base = 50 modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.6 } } }
+		if = { limit = { tag = MCH } if = { limit = { NOT = { has_country_flag = dsa_dsp_toledo_strip_press } } set_country_flag = dsa_dsp_toledo_strip_press add_state_claim = 261 } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_toledo_strip_press } } set_country_flag = dsa_dsp_toledo_strip_press add_state_claim = 393 } }
+		add_war_support = 0.02
+	}
+	option = {
+		name = dsa_dispute.61.b
+		ai_chance = { base = 35 }
+		FROM = { country_event = { id = dsa_dispute.63 } }
+	}
+	option = {
+		name = dsa_dispute.61.c
+		ai_chance = { base = 10 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.5 } } }
+		if = { limit = { tag = MCH } OHI = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MCH = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_toledo_strip_settle = yes } else = { MCH = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } OHI = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_toledo_strip_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.62
+	title = dsa_dispute.62.t
+	desc = dsa_dispute.62.d
+	picture = GFX_report_event_generic_defensive_preparations
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.62.a
+		ai_chance = { base = 60 modifier = { factor = 0.2 strength_ratio = { tag = FROM ratio < 0.6 } } modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } }
+		if = { limit = { tag = MCH } if = { limit = { NOT = { has_country_flag = dsa_dsp_toledo_strip_press } } set_country_flag = dsa_dsp_toledo_strip_press add_state_claim = 261 } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_toledo_strip_press } } set_country_flag = dsa_dsp_toledo_strip_press add_state_claim = 393 } }
+		add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+	}
+	option = {
+		name = dsa_dispute.62.b
+		ai_chance = { base = 25 }
+		if = { limit = { tag = MCH } OHI = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MCH = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_toledo_strip_settle = yes } else = { MCH = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } OHI = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_toledo_strip_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.63
+	title = dsa_dispute.63.t
+	desc = dsa_dispute.63.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.63.a
+		ai_chance = { base = 50 modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.7 } } }
+		dsa_dsp_toledo_strip_settle = yes
+		add_stability = 0.02
+		FROM = { add_stability = 0.02 }
+	}
+	option = {
+		name = dsa_dispute.63.b
+		ai_chance = { base = 40 }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.64
+	title = dsa_dispute.64.t
+	desc = dsa_dispute.64.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.64.a
+		ai_chance = { base = 60 modifier = { factor = 2 surrender_progress > 0.1 } }
+		if = { limit = { tag = MCH } if = { limit = { OHI = { surrender_progress > 0.1 } surrender_progress < 0.1 } white_peace = { tag = OHI } MCH = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } OHI = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_toledo_strip_settle = yes } else_if = { limit = { surrender_progress > 0.1 OHI = { surrender_progress < 0.1 } } OHI = { white_peace = { tag = MCH } } OHI = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MCH = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_toledo_strip_settle = yes } else = { white_peace = { tag = OHI } dsa_dsp_toledo_strip_settle = yes } } else = { if = { limit = { MCH = { surrender_progress > 0.1 } surrender_progress < 0.1 } white_peace = { tag = MCH } OHI = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MCH = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_toledo_strip_settle = yes } else_if = { limit = { surrender_progress > 0.1 MCH = { surrender_progress < 0.1 } } MCH = { white_peace = { tag = OHI } } MCH = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } OHI = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_toledo_strip_settle = yes } else = { white_peace = { tag = MCH } dsa_dsp_toledo_strip_settle = yes } }
+	}
+	option = {
+		name = dsa_dispute.64.b
+		ai_chance = { base = 40 }
+		set_global_flag = { flag = dsa_dsp_toledo_strip_truce_wait value = 1 days = 90 }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.65
+	title = dsa_dispute.65.t
+	desc = dsa_dispute.65.d
+	picture = GFX_report_event_generic_soldiers_surrendering
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.65.a
+		ai_chance = { base = 70 }
+		if = { limit = { tag = MCH } OHI = { white_peace = { tag = MCH } } OHI = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MCH = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_toledo_strip_settle = yes } else = { MCH = { white_peace = { tag = OHI } } MCH = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } OHI = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_toledo_strip_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.65.b
+		ai_chance = { base = 30 }
+		set_country_flag = dsa_dsp_toledo_strip_no_surrender
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = dsa_dispute.71
+	title = dsa_dispute.71.t
+	desc = dsa_dispute.71.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.71.a
+		ai_chance = { base = 50 modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.6 } } }
+		if = { limit = { tag = WSC } if = { limit = { NOT = { has_country_flag = dsa_dsp_green_bay_press } } set_country_flag = dsa_dsp_green_bay_press add_state_claim = 393 } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_green_bay_press } } set_country_flag = dsa_dsp_green_bay_press add_state_claim = 394 } }
+		add_war_support = 0.02
+	}
+	option = {
+		name = dsa_dispute.71.b
+		ai_chance = { base = 35 }
+		FROM = { country_event = { id = dsa_dispute.73 } }
+	}
+	option = {
+		name = dsa_dispute.71.c
+		ai_chance = { base = 10 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.5 } } }
+		if = { limit = { tag = WSC } MCH = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WSC = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_green_bay_settle = yes } else = { WSC = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MCH = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_green_bay_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.72
+	title = dsa_dispute.72.t
+	desc = dsa_dispute.72.d
+	picture = GFX_report_event_generic_defensive_preparations
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.72.a
+		ai_chance = { base = 60 modifier = { factor = 0.2 strength_ratio = { tag = FROM ratio < 0.6 } } modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } }
+		if = { limit = { tag = WSC } if = { limit = { NOT = { has_country_flag = dsa_dsp_green_bay_press } } set_country_flag = dsa_dsp_green_bay_press add_state_claim = 393 } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_green_bay_press } } set_country_flag = dsa_dsp_green_bay_press add_state_claim = 394 } }
+		add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+	}
+	option = {
+		name = dsa_dispute.72.b
+		ai_chance = { base = 25 }
+		if = { limit = { tag = WSC } MCH = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WSC = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_green_bay_settle = yes } else = { WSC = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MCH = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_green_bay_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.73
+	title = dsa_dispute.73.t
+	desc = dsa_dispute.73.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.73.a
+		ai_chance = { base = 50 modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.7 } } }
+		dsa_dsp_green_bay_settle = yes
+		add_stability = 0.02
+		FROM = { add_stability = 0.02 }
+	}
+	option = {
+		name = dsa_dispute.73.b
+		ai_chance = { base = 40 }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.74
+	title = dsa_dispute.74.t
+	desc = dsa_dispute.74.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.74.a
+		ai_chance = { base = 60 modifier = { factor = 2 surrender_progress > 0.1 } }
+		if = { limit = { tag = WSC } if = { limit = { MCH = { surrender_progress > 0.1 } surrender_progress < 0.1 } white_peace = { tag = MCH } WSC = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MCH = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_green_bay_settle = yes } else_if = { limit = { surrender_progress > 0.1 MCH = { surrender_progress < 0.1 } } MCH = { white_peace = { tag = WSC } } MCH = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WSC = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_green_bay_settle = yes } else = { white_peace = { tag = MCH } dsa_dsp_green_bay_settle = yes } } else = { if = { limit = { WSC = { surrender_progress > 0.1 } surrender_progress < 0.1 } white_peace = { tag = WSC } MCH = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WSC = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_green_bay_settle = yes } else_if = { limit = { surrender_progress > 0.1 WSC = { surrender_progress < 0.1 } } WSC = { white_peace = { tag = MCH } } WSC = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MCH = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_green_bay_settle = yes } else = { white_peace = { tag = WSC } dsa_dsp_green_bay_settle = yes } }
+	}
+	option = {
+		name = dsa_dispute.74.b
+		ai_chance = { base = 40 }
+		set_global_flag = { flag = dsa_dsp_green_bay_truce_wait value = 1 days = 90 }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.75
+	title = dsa_dispute.75.t
+	desc = dsa_dispute.75.d
+	picture = GFX_report_event_generic_soldiers_surrendering
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.75.a
+		ai_chance = { base = 70 }
+		if = { limit = { tag = WSC } MCH = { white_peace = { tag = WSC } } MCH = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WSC = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_green_bay_settle = yes } else = { WSC = { white_peace = { tag = MCH } } WSC = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MCH = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_green_bay_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.75.b
+		ai_chance = { base = 30 }
+		set_country_flag = dsa_dsp_green_bay_no_surrender
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = dsa_dispute.81
+	title = dsa_dispute.81.t
+	desc = dsa_dispute.81.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.81.a
+		ai_chance = { base = 50 modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.6 } } }
+		if = { limit = { tag = TEN } if = { limit = { NOT = { has_country_flag = dsa_dsp_muscle_shoals_press } } set_country_flag = dsa_dsp_muscle_shoals_press add_state_claim = 367 } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_muscle_shoals_press } } set_country_flag = dsa_dsp_muscle_shoals_press add_state_claim = 368 } }
+		add_war_support = 0.02
+	}
+	option = {
+		name = dsa_dispute.81.b
+		ai_chance = { base = 35 }
+		FROM = { country_event = { id = dsa_dispute.83 } }
+	}
+	option = {
+		name = dsa_dispute.81.c
+		ai_chance = { base = 10 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.5 } } }
+		if = { limit = { tag = TEN } ALA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } TEN = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_muscle_shoals_settle = yes } else = { TEN = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } ALA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_muscle_shoals_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.82
+	title = dsa_dispute.82.t
+	desc = dsa_dispute.82.d
+	picture = GFX_report_event_generic_defensive_preparations
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.82.a
+		ai_chance = { base = 60 modifier = { factor = 0.2 strength_ratio = { tag = FROM ratio < 0.6 } } modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } }
+		if = { limit = { tag = TEN } if = { limit = { NOT = { has_country_flag = dsa_dsp_muscle_shoals_press } } set_country_flag = dsa_dsp_muscle_shoals_press add_state_claim = 367 } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_muscle_shoals_press } } set_country_flag = dsa_dsp_muscle_shoals_press add_state_claim = 368 } }
+		add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+	}
+	option = {
+		name = dsa_dispute.82.b
+		ai_chance = { base = 25 }
+		if = { limit = { tag = TEN } ALA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } TEN = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_muscle_shoals_settle = yes } else = { TEN = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } ALA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_muscle_shoals_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.83
+	title = dsa_dispute.83.t
+	desc = dsa_dispute.83.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.83.a
+		ai_chance = { base = 50 modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.7 } } }
+		dsa_dsp_muscle_shoals_settle = yes
+		add_stability = 0.02
+		FROM = { add_stability = 0.02 }
+	}
+	option = {
+		name = dsa_dispute.83.b
+		ai_chance = { base = 40 }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.84
+	title = dsa_dispute.84.t
+	desc = dsa_dispute.84.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.84.a
+		ai_chance = { base = 60 modifier = { factor = 2 surrender_progress > 0.1 } }
+		if = { limit = { tag = TEN } if = { limit = { ALA = { surrender_progress > 0.1 } surrender_progress < 0.1 } white_peace = { tag = ALA } TEN = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } ALA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_muscle_shoals_settle = yes } else_if = { limit = { surrender_progress > 0.1 ALA = { surrender_progress < 0.1 } } ALA = { white_peace = { tag = TEN } } ALA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } TEN = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_muscle_shoals_settle = yes } else = { white_peace = { tag = ALA } dsa_dsp_muscle_shoals_settle = yes } } else = { if = { limit = { TEN = { surrender_progress > 0.1 } surrender_progress < 0.1 } white_peace = { tag = TEN } ALA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } TEN = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_muscle_shoals_settle = yes } else_if = { limit = { surrender_progress > 0.1 TEN = { surrender_progress < 0.1 } } TEN = { white_peace = { tag = ALA } } TEN = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } ALA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_muscle_shoals_settle = yes } else = { white_peace = { tag = TEN } dsa_dsp_muscle_shoals_settle = yes } }
+	}
+	option = {
+		name = dsa_dispute.84.b
+		ai_chance = { base = 40 }
+		set_global_flag = { flag = dsa_dsp_muscle_shoals_truce_wait value = 1 days = 90 }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.85
+	title = dsa_dispute.85.t
+	desc = dsa_dispute.85.d
+	picture = GFX_report_event_generic_soldiers_surrendering
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.85.a
+		ai_chance = { base = 70 }
+		if = { limit = { tag = TEN } ALA = { white_peace = { tag = TEN } } ALA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } TEN = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_muscle_shoals_settle = yes } else = { TEN = { white_peace = { tag = ALA } } TEN = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } ALA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_muscle_shoals_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.85.b
+		ai_chance = { base = 30 }
+		set_country_flag = dsa_dsp_muscle_shoals_no_surrender
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = dsa_dispute.91
+	title = dsa_dispute.91.t
+	desc = dsa_dispute.91.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.91.a
+		ai_chance = { base = 50 modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.6 } } }
+		if = { limit = { tag = GRG } if = { limit = { NOT = { has_country_flag = dsa_dsp_thirty_fifth_parallel_press } } set_country_flag = dsa_dsp_thirty_fifth_parallel_press add_state_claim = 368 } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_thirty_fifth_parallel_press } } set_country_flag = dsa_dsp_thirty_fifth_parallel_press add_state_claim = 365 } }
+		add_war_support = 0.02
+	}
+	option = {
+		name = dsa_dispute.91.b
+		ai_chance = { base = 35 }
+		FROM = { country_event = { id = dsa_dispute.93 } }
+	}
+	option = {
+		name = dsa_dispute.91.c
+		ai_chance = { base = 10 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.5 } } }
+		if = { limit = { tag = GRG } TEN = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } GRG = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_thirty_fifth_parallel_settle = yes } else = { GRG = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } TEN = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_thirty_fifth_parallel_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.92
+	title = dsa_dispute.92.t
+	desc = dsa_dispute.92.d
+	picture = GFX_report_event_generic_defensive_preparations
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.92.a
+		ai_chance = { base = 60 modifier = { factor = 0.2 strength_ratio = { tag = FROM ratio < 0.6 } } modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } }
+		if = { limit = { tag = GRG } if = { limit = { NOT = { has_country_flag = dsa_dsp_thirty_fifth_parallel_press } } set_country_flag = dsa_dsp_thirty_fifth_parallel_press add_state_claim = 368 } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_thirty_fifth_parallel_press } } set_country_flag = dsa_dsp_thirty_fifth_parallel_press add_state_claim = 365 } }
+		add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+	}
+	option = {
+		name = dsa_dispute.92.b
+		ai_chance = { base = 25 }
+		if = { limit = { tag = GRG } TEN = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } GRG = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_thirty_fifth_parallel_settle = yes } else = { GRG = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } TEN = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_thirty_fifth_parallel_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.93
+	title = dsa_dispute.93.t
+	desc = dsa_dispute.93.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.93.a
+		ai_chance = { base = 50 modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.7 } } }
+		dsa_dsp_thirty_fifth_parallel_settle = yes
+		add_stability = 0.02
+		FROM = { add_stability = 0.02 }
+	}
+	option = {
+		name = dsa_dispute.93.b
+		ai_chance = { base = 40 }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.94
+	title = dsa_dispute.94.t
+	desc = dsa_dispute.94.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.94.a
+		ai_chance = { base = 60 modifier = { factor = 2 surrender_progress > 0.1 } }
+		if = { limit = { tag = GRG } if = { limit = { TEN = { surrender_progress > 0.1 } surrender_progress < 0.1 } white_peace = { tag = TEN } GRG = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } TEN = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_thirty_fifth_parallel_settle = yes } else_if = { limit = { surrender_progress > 0.1 TEN = { surrender_progress < 0.1 } } TEN = { white_peace = { tag = GRG } } TEN = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } GRG = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_thirty_fifth_parallel_settle = yes } else = { white_peace = { tag = TEN } dsa_dsp_thirty_fifth_parallel_settle = yes } } else = { if = { limit = { GRG = { surrender_progress > 0.1 } surrender_progress < 0.1 } white_peace = { tag = GRG } TEN = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } GRG = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_thirty_fifth_parallel_settle = yes } else_if = { limit = { surrender_progress > 0.1 GRG = { surrender_progress < 0.1 } } GRG = { white_peace = { tag = TEN } } GRG = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } TEN = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_thirty_fifth_parallel_settle = yes } else = { white_peace = { tag = GRG } dsa_dsp_thirty_fifth_parallel_settle = yes } }
+	}
+	option = {
+		name = dsa_dispute.94.b
+		ai_chance = { base = 40 }
+		set_global_flag = { flag = dsa_dsp_thirty_fifth_parallel_truce_wait value = 1 days = 90 }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.95
+	title = dsa_dispute.95.t
+	desc = dsa_dispute.95.d
+	picture = GFX_report_event_generic_soldiers_surrendering
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.95.a
+		ai_chance = { base = 70 }
+		if = { limit = { tag = GRG } TEN = { white_peace = { tag = GRG } } TEN = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } GRG = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_thirty_fifth_parallel_settle = yes } else = { GRG = { white_peace = { tag = TEN } } GRG = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } TEN = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_thirty_fifth_parallel_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.95.b
+		ai_chance = { base = 30 }
+		set_country_flag = dsa_dsp_thirty_fifth_parallel_no_surrender
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = dsa_dispute.101
+	title = dsa_dispute.101.t
+	desc = dsa_dispute.101.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.101.a
+		ai_chance = { base = 50 modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.6 } } }
+		if = { limit = { tag = NMX } if = { limit = { NOT = { has_country_flag = dsa_dsp_rio_grande_press } } set_country_flag = dsa_dsp_rio_grande_press add_state_claim = 375 } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_rio_grande_press } } set_country_flag = dsa_dsp_rio_grande_press add_state_claim = 376 } }
+		add_war_support = 0.02
+	}
+	option = {
+		name = dsa_dispute.101.b
+		ai_chance = { base = 35 }
+		FROM = { country_event = { id = dsa_dispute.103 } }
+	}
+	option = {
+		name = dsa_dispute.101.c
+		ai_chance = { base = 10 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.5 } } }
+		if = { limit = { tag = NMX } TEX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NMX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_rio_grande_settle = yes } else = { NMX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } TEX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_rio_grande_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.102
+	title = dsa_dispute.102.t
+	desc = dsa_dispute.102.d
+	picture = GFX_report_event_generic_defensive_preparations
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.102.a
+		ai_chance = { base = 60 modifier = { factor = 0.2 strength_ratio = { tag = FROM ratio < 0.6 } } modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } }
+		if = { limit = { tag = NMX } if = { limit = { NOT = { has_country_flag = dsa_dsp_rio_grande_press } } set_country_flag = dsa_dsp_rio_grande_press add_state_claim = 375 } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_rio_grande_press } } set_country_flag = dsa_dsp_rio_grande_press add_state_claim = 376 } }
+		add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+	}
+	option = {
+		name = dsa_dispute.102.b
+		ai_chance = { base = 25 }
+		if = { limit = { tag = NMX } TEX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NMX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_rio_grande_settle = yes } else = { NMX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } TEX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_rio_grande_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.103
+	title = dsa_dispute.103.t
+	desc = dsa_dispute.103.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.103.a
+		ai_chance = { base = 50 modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.7 } } }
+		dsa_dsp_rio_grande_settle = yes
+		add_stability = 0.02
+		FROM = { add_stability = 0.02 }
+	}
+	option = {
+		name = dsa_dispute.103.b
+		ai_chance = { base = 40 }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.104
+	title = dsa_dispute.104.t
+	desc = dsa_dispute.104.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.104.a
+		ai_chance = { base = 60 modifier = { factor = 2 surrender_progress > 0.1 } }
+		if = { limit = { tag = NMX } if = { limit = { TEX = { surrender_progress > 0.1 } surrender_progress < 0.1 } white_peace = { tag = TEX } NMX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } TEX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_rio_grande_settle = yes } else_if = { limit = { surrender_progress > 0.1 TEX = { surrender_progress < 0.1 } } TEX = { white_peace = { tag = NMX } } TEX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NMX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_rio_grande_settle = yes } else = { white_peace = { tag = TEX } dsa_dsp_rio_grande_settle = yes } } else = { if = { limit = { NMX = { surrender_progress > 0.1 } surrender_progress < 0.1 } white_peace = { tag = NMX } TEX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NMX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_rio_grande_settle = yes } else_if = { limit = { surrender_progress > 0.1 NMX = { surrender_progress < 0.1 } } NMX = { white_peace = { tag = TEX } } NMX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } TEX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_rio_grande_settle = yes } else = { white_peace = { tag = NMX } dsa_dsp_rio_grande_settle = yes } }
+	}
+	option = {
+		name = dsa_dispute.104.b
+		ai_chance = { base = 40 }
+		set_global_flag = { flag = dsa_dsp_rio_grande_truce_wait value = 1 days = 90 }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.105
+	title = dsa_dispute.105.t
+	desc = dsa_dispute.105.d
+	picture = GFX_report_event_generic_soldiers_surrendering
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.105.a
+		ai_chance = { base = 70 }
+		if = { limit = { tag = NMX } TEX = { white_peace = { tag = NMX } } TEX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NMX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_rio_grande_settle = yes } else = { NMX = { white_peace = { tag = TEX } } NMX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } TEX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_rio_grande_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.105.b
+		ai_chance = { base = 30 }
+		set_country_flag = dsa_dsp_rio_grande_no_surrender
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = dsa_dispute.111
+	title = dsa_dispute.111.t
+	desc = dsa_dispute.111.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.111.a
+		ai_chance = { base = 50 modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.6 } } }
+		if = { limit = { tag = KNS } if = { limit = { NOT = { has_country_flag = dsa_dsp_arkansas_river_press } } set_country_flag = dsa_dsp_arkansas_river_press add_state_claim = 382 } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_arkansas_river_press } } set_country_flag = dsa_dsp_arkansas_river_press add_state_claim = 383 } }
+		add_war_support = 0.02
+	}
+	option = {
+		name = dsa_dispute.111.b
+		ai_chance = { base = 35 }
+		FROM = { country_event = { id = dsa_dispute.113 } }
+	}
+	option = {
+		name = dsa_dispute.111.c
+		ai_chance = { base = 10 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.5 } } }
+		if = { limit = { tag = KNS } CLR = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } KNS = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_arkansas_river_settle = yes } else = { KNS = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } CLR = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_arkansas_river_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.112
+	title = dsa_dispute.112.t
+	desc = dsa_dispute.112.d
+	picture = GFX_report_event_generic_defensive_preparations
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.112.a
+		ai_chance = { base = 60 modifier = { factor = 0.2 strength_ratio = { tag = FROM ratio < 0.6 } } modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } }
+		if = { limit = { tag = KNS } if = { limit = { NOT = { has_country_flag = dsa_dsp_arkansas_river_press } } set_country_flag = dsa_dsp_arkansas_river_press add_state_claim = 382 } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_arkansas_river_press } } set_country_flag = dsa_dsp_arkansas_river_press add_state_claim = 383 } }
+		add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+	}
+	option = {
+		name = dsa_dispute.112.b
+		ai_chance = { base = 25 }
+		if = { limit = { tag = KNS } CLR = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } KNS = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_arkansas_river_settle = yes } else = { KNS = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } CLR = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_arkansas_river_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.113
+	title = dsa_dispute.113.t
+	desc = dsa_dispute.113.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.113.a
+		ai_chance = { base = 50 modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.7 } } }
+		dsa_dsp_arkansas_river_settle = yes
+		add_stability = 0.02
+		FROM = { add_stability = 0.02 }
+	}
+	option = {
+		name = dsa_dispute.113.b
+		ai_chance = { base = 40 }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.114
+	title = dsa_dispute.114.t
+	desc = dsa_dispute.114.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.114.a
+		ai_chance = { base = 60 modifier = { factor = 2 surrender_progress > 0.1 } }
+		if = { limit = { tag = KNS } if = { limit = { CLR = { surrender_progress > 0.1 } surrender_progress < 0.1 } white_peace = { tag = CLR } KNS = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } CLR = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_arkansas_river_settle = yes } else_if = { limit = { surrender_progress > 0.1 CLR = { surrender_progress < 0.1 } } CLR = { white_peace = { tag = KNS } } CLR = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } KNS = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_arkansas_river_settle = yes } else = { white_peace = { tag = CLR } dsa_dsp_arkansas_river_settle = yes } } else = { if = { limit = { KNS = { surrender_progress > 0.1 } surrender_progress < 0.1 } white_peace = { tag = KNS } CLR = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } KNS = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_arkansas_river_settle = yes } else_if = { limit = { surrender_progress > 0.1 KNS = { surrender_progress < 0.1 } } KNS = { white_peace = { tag = CLR } } KNS = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } CLR = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_arkansas_river_settle = yes } else = { white_peace = { tag = KNS } dsa_dsp_arkansas_river_settle = yes } }
+	}
+	option = {
+		name = dsa_dispute.114.b
+		ai_chance = { base = 40 }
+		set_global_flag = { flag = dsa_dsp_arkansas_river_truce_wait value = 1 days = 90 }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.115
+	title = dsa_dispute.115.t
+	desc = dsa_dispute.115.d
+	picture = GFX_report_event_generic_soldiers_surrendering
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.115.a
+		ai_chance = { base = 70 }
+		if = { limit = { tag = KNS } CLR = { white_peace = { tag = KNS } } CLR = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } KNS = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_arkansas_river_settle = yes } else = { KNS = { white_peace = { tag = CLR } } KNS = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } CLR = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_arkansas_river_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.115.b
+		ai_chance = { base = 30 }
+		set_country_flag = dsa_dsp_arkansas_river_no_surrender
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = dsa_dispute.121
+	title = dsa_dispute.121.t
+	desc = dsa_dispute.121.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.121.a
+		ai_chance = { base = 50 modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.6 } } }
+		if = { limit = { tag = ORE } if = { limit = { NOT = { has_country_flag = dsa_dsp_columbia_press } } set_country_flag = dsa_dsp_columbia_press add_state_claim = 386 } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_columbia_press } } set_country_flag = dsa_dsp_columbia_press add_state_claim = 385 } }
+		add_war_support = 0.02
+	}
+	option = {
+		name = dsa_dispute.121.b
+		ai_chance = { base = 35 }
+		FROM = { country_event = { id = dsa_dispute.123 } }
+	}
+	option = {
+		name = dsa_dispute.121.c
+		ai_chance = { base = 10 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.5 } } }
+		if = { limit = { tag = ORE } WSH = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } ORE = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_columbia_settle = yes } else = { ORE = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WSH = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_columbia_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.122
+	title = dsa_dispute.122.t
+	desc = dsa_dispute.122.d
+	picture = GFX_report_event_generic_defensive_preparations
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.122.a
+		ai_chance = { base = 60 modifier = { factor = 0.2 strength_ratio = { tag = FROM ratio < 0.6 } } modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } }
+		if = { limit = { tag = ORE } if = { limit = { NOT = { has_country_flag = dsa_dsp_columbia_press } } set_country_flag = dsa_dsp_columbia_press add_state_claim = 386 } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_columbia_press } } set_country_flag = dsa_dsp_columbia_press add_state_claim = 385 } }
+		add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+	}
+	option = {
+		name = dsa_dispute.122.b
+		ai_chance = { base = 25 }
+		if = { limit = { tag = ORE } WSH = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } ORE = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_columbia_settle = yes } else = { ORE = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WSH = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_columbia_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.123
+	title = dsa_dispute.123.t
+	desc = dsa_dispute.123.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.123.a
+		ai_chance = { base = 50 modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.7 } } }
+		dsa_dsp_columbia_settle = yes
+		add_stability = 0.02
+		FROM = { add_stability = 0.02 }
+	}
+	option = {
+		name = dsa_dispute.123.b
+		ai_chance = { base = 40 }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.124
+	title = dsa_dispute.124.t
+	desc = dsa_dispute.124.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.124.a
+		ai_chance = { base = 60 modifier = { factor = 2 surrender_progress > 0.1 } }
+		if = { limit = { tag = ORE } if = { limit = { WSH = { surrender_progress > 0.1 } surrender_progress < 0.1 } white_peace = { tag = WSH } ORE = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WSH = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_columbia_settle = yes } else_if = { limit = { surrender_progress > 0.1 WSH = { surrender_progress < 0.1 } } WSH = { white_peace = { tag = ORE } } WSH = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } ORE = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_columbia_settle = yes } else = { white_peace = { tag = WSH } dsa_dsp_columbia_settle = yes } } else = { if = { limit = { ORE = { surrender_progress > 0.1 } surrender_progress < 0.1 } white_peace = { tag = ORE } WSH = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } ORE = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_columbia_settle = yes } else_if = { limit = { surrender_progress > 0.1 ORE = { surrender_progress < 0.1 } } ORE = { white_peace = { tag = WSH } } ORE = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WSH = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_columbia_settle = yes } else = { white_peace = { tag = ORE } dsa_dsp_columbia_settle = yes } }
+	}
+	option = {
+		name = dsa_dispute.124.b
+		ai_chance = { base = 40 }
+		set_global_flag = { flag = dsa_dsp_columbia_truce_wait value = 1 days = 90 }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.125
+	title = dsa_dispute.125.t
+	desc = dsa_dispute.125.d
+	picture = GFX_report_event_generic_soldiers_surrendering
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.125.a
+		ai_chance = { base = 70 }
+		if = { limit = { tag = ORE } WSH = { white_peace = { tag = ORE } } WSH = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } ORE = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_columbia_settle = yes } else = { ORE = { white_peace = { tag = WSH } } ORE = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WSH = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_columbia_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.125.b
+		ai_chance = { base = 30 }
+		set_country_flag = dsa_dsp_columbia_no_surrender
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = dsa_dispute.131
+	title = dsa_dispute.131.t
+	desc = dsa_dispute.131.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.131.a
+		ai_chance = { base = 50 modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.6 } } }
+		if = { limit = { tag = VIR } if = { limit = { NOT = { has_country_flag = dsa_dsp_virginia_debt_press } } set_country_flag = dsa_dsp_virginia_debt_press add_state_claim = 816 } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_virginia_debt_press } } set_country_flag = dsa_dsp_virginia_debt_press add_state_claim = 362 } }
+		add_war_support = 0.02
+	}
+	option = {
+		name = dsa_dispute.131.b
+		ai_chance = { base = 35 }
+		FROM = { country_event = { id = dsa_dispute.133 } }
+	}
+	option = {
+		name = dsa_dispute.131.c
+		ai_chance = { base = 10 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.5 } } }
+		if = { limit = { tag = VIR } WVA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } VIR = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_virginia_debt_settle = yes } else = { VIR = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WVA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_virginia_debt_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.132
+	title = dsa_dispute.132.t
+	desc = dsa_dispute.132.d
+	picture = GFX_report_event_generic_defensive_preparations
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.132.a
+		ai_chance = { base = 60 modifier = { factor = 0.2 strength_ratio = { tag = FROM ratio < 0.6 } } modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } }
+		if = { limit = { tag = VIR } if = { limit = { NOT = { has_country_flag = dsa_dsp_virginia_debt_press } } set_country_flag = dsa_dsp_virginia_debt_press add_state_claim = 816 } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_virginia_debt_press } } set_country_flag = dsa_dsp_virginia_debt_press add_state_claim = 362 } }
+		add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+	}
+	option = {
+		name = dsa_dispute.132.b
+		ai_chance = { base = 25 }
+		if = { limit = { tag = VIR } WVA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } VIR = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_virginia_debt_settle = yes } else = { VIR = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WVA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_virginia_debt_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.133
+	title = dsa_dispute.133.t
+	desc = dsa_dispute.133.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.133.a
+		ai_chance = { base = 50 modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.7 } } }
+		dsa_dsp_virginia_debt_settle = yes
+		add_stability = 0.02
+		FROM = { add_stability = 0.02 }
+	}
+	option = {
+		name = dsa_dispute.133.b
+		ai_chance = { base = 40 }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.134
+	title = dsa_dispute.134.t
+	desc = dsa_dispute.134.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.134.a
+		ai_chance = { base = 60 modifier = { factor = 2 surrender_progress > 0.1 } }
+		if = { limit = { tag = VIR } if = { limit = { WVA = { surrender_progress > 0.1 } surrender_progress < 0.1 } white_peace = { tag = WVA } VIR = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WVA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_virginia_debt_settle = yes } else_if = { limit = { surrender_progress > 0.1 WVA = { surrender_progress < 0.1 } } WVA = { white_peace = { tag = VIR } } WVA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } VIR = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_virginia_debt_settle = yes } else = { white_peace = { tag = WVA } dsa_dsp_virginia_debt_settle = yes } } else = { if = { limit = { VIR = { surrender_progress > 0.1 } surrender_progress < 0.1 } white_peace = { tag = VIR } WVA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } VIR = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_virginia_debt_settle = yes } else_if = { limit = { surrender_progress > 0.1 VIR = { surrender_progress < 0.1 } } VIR = { white_peace = { tag = WVA } } VIR = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WVA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_virginia_debt_settle = yes } else = { white_peace = { tag = VIR } dsa_dsp_virginia_debt_settle = yes } }
+	}
+	option = {
+		name = dsa_dispute.134.b
+		ai_chance = { base = 40 }
+		set_global_flag = { flag = dsa_dsp_virginia_debt_truce_wait value = 1 days = 90 }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.135
+	title = dsa_dispute.135.t
+	desc = dsa_dispute.135.d
+	picture = GFX_report_event_generic_soldiers_surrendering
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.135.a
+		ai_chance = { base = 70 }
+		if = { limit = { tag = VIR } WVA = { white_peace = { tag = VIR } } WVA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } VIR = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_virginia_debt_settle = yes } else = { VIR = { white_peace = { tag = WVA } } VIR = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WVA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_virginia_debt_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.135.b
+		ai_chance = { base = 30 }
+		set_country_flag = dsa_dsp_virginia_debt_no_surrender
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = dsa_dispute.141
+	title = dsa_dispute.141.t
+	desc = dsa_dispute.141.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.141.a
+		ai_chance = { base = 50 modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.6 } } }
+		if = { limit = { tag = NEB } if = { limit = { NOT = { has_country_flag = dsa_dsp_north_platte_press } } set_country_flag = dsa_dsp_north_platte_press add_state_claim = 381 } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_north_platte_press } } set_country_flag = dsa_dsp_north_platte_press add_state_claim = 384 } }
+		add_war_support = 0.02
+	}
+	option = {
+		name = dsa_dispute.141.b
+		ai_chance = { base = 35 }
+		FROM = { country_event = { id = dsa_dispute.143 } }
+	}
+	option = {
+		name = dsa_dispute.141.c
+		ai_chance = { base = 10 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.5 } } }
+		if = { limit = { tag = NEB } WYO = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NEB = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_north_platte_settle = yes } else = { NEB = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WYO = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_north_platte_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.142
+	title = dsa_dispute.142.t
+	desc = dsa_dispute.142.d
+	picture = GFX_report_event_generic_defensive_preparations
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.142.a
+		ai_chance = { base = 60 modifier = { factor = 0.2 strength_ratio = { tag = FROM ratio < 0.6 } } modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } }
+		if = { limit = { tag = NEB } if = { limit = { NOT = { has_country_flag = dsa_dsp_north_platte_press } } set_country_flag = dsa_dsp_north_platte_press add_state_claim = 381 } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_north_platte_press } } set_country_flag = dsa_dsp_north_platte_press add_state_claim = 384 } }
+		add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+	}
+	option = {
+		name = dsa_dispute.142.b
+		ai_chance = { base = 25 }
+		if = { limit = { tag = NEB } WYO = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NEB = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_north_platte_settle = yes } else = { NEB = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WYO = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_north_platte_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.143
+	title = dsa_dispute.143.t
+	desc = dsa_dispute.143.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.143.a
+		ai_chance = { base = 50 modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.7 } } }
+		dsa_dsp_north_platte_settle = yes
+		add_stability = 0.02
+		FROM = { add_stability = 0.02 }
+	}
+	option = {
+		name = dsa_dispute.143.b
+		ai_chance = { base = 40 }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.144
+	title = dsa_dispute.144.t
+	desc = dsa_dispute.144.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.144.a
+		ai_chance = { base = 60 modifier = { factor = 2 surrender_progress > 0.1 } }
+		if = { limit = { tag = NEB } if = { limit = { WYO = { surrender_progress > 0.1 } surrender_progress < 0.1 } white_peace = { tag = WYO } NEB = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WYO = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_north_platte_settle = yes } else_if = { limit = { surrender_progress > 0.1 WYO = { surrender_progress < 0.1 } } WYO = { white_peace = { tag = NEB } } WYO = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NEB = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_north_platte_settle = yes } else = { white_peace = { tag = WYO } dsa_dsp_north_platte_settle = yes } } else = { if = { limit = { NEB = { surrender_progress > 0.1 } surrender_progress < 0.1 } white_peace = { tag = NEB } WYO = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NEB = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_north_platte_settle = yes } else_if = { limit = { surrender_progress > 0.1 NEB = { surrender_progress < 0.1 } } NEB = { white_peace = { tag = WYO } } NEB = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WYO = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_north_platte_settle = yes } else = { white_peace = { tag = NEB } dsa_dsp_north_platte_settle = yes } }
+	}
+	option = {
+		name = dsa_dispute.144.b
+		ai_chance = { base = 40 }
+		set_global_flag = { flag = dsa_dsp_north_platte_truce_wait value = 1 days = 90 }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.145
+	title = dsa_dispute.145.t
+	desc = dsa_dispute.145.d
+	picture = GFX_report_event_generic_soldiers_surrendering
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.145.a
+		ai_chance = { base = 70 }
+		if = { limit = { tag = NEB } WYO = { white_peace = { tag = NEB } } WYO = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NEB = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_north_platte_settle = yes } else = { NEB = { white_peace = { tag = WYO } } NEB = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WYO = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_north_platte_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.145.b
+		ai_chance = { base = 30 }
+		set_country_flag = dsa_dsp_north_platte_no_surrender
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = dsa_dispute.151
+	title = dsa_dispute.151.t
+	desc = dsa_dispute.151.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.151.a
+		ai_chance = { base = 50 modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.6 } } }
+		if = { limit = { tag = GRG } if = { limit = { NOT = { has_country_flag = dsa_dsp_savannah_river_press } } set_country_flag = dsa_dsp_savannah_river_press add_state_claim = 364 } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_savannah_river_press } } set_country_flag = dsa_dsp_savannah_river_press add_state_claim = 365 } }
+		add_war_support = 0.02
+	}
+	option = {
+		name = dsa_dispute.151.b
+		ai_chance = { base = 35 }
+		FROM = { country_event = { id = dsa_dispute.153 } }
+	}
+	option = {
+		name = dsa_dispute.151.c
+		ai_chance = { base = 10 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.5 } } }
+		if = { limit = { tag = GRG } SCA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } GRG = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_savannah_river_settle = yes } else = { GRG = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } SCA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_savannah_river_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.152
+	title = dsa_dispute.152.t
+	desc = dsa_dispute.152.d
+	picture = GFX_report_event_generic_defensive_preparations
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.152.a
+		ai_chance = { base = 60 modifier = { factor = 0.2 strength_ratio = { tag = FROM ratio < 0.6 } } modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } }
+		if = { limit = { tag = GRG } if = { limit = { NOT = { has_country_flag = dsa_dsp_savannah_river_press } } set_country_flag = dsa_dsp_savannah_river_press add_state_claim = 364 } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_savannah_river_press } } set_country_flag = dsa_dsp_savannah_river_press add_state_claim = 365 } }
+		add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+	}
+	option = {
+		name = dsa_dispute.152.b
+		ai_chance = { base = 25 }
+		if = { limit = { tag = GRG } SCA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } GRG = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_savannah_river_settle = yes } else = { GRG = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } SCA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_savannah_river_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.153
+	title = dsa_dispute.153.t
+	desc = dsa_dispute.153.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.153.a
+		ai_chance = { base = 50 modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.7 } } }
+		dsa_dsp_savannah_river_settle = yes
+		add_stability = 0.02
+		FROM = { add_stability = 0.02 }
+	}
+	option = {
+		name = dsa_dispute.153.b
+		ai_chance = { base = 40 }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.154
+	title = dsa_dispute.154.t
+	desc = dsa_dispute.154.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.154.a
+		ai_chance = { base = 60 modifier = { factor = 2 surrender_progress > 0.1 } }
+		if = { limit = { tag = GRG } if = { limit = { SCA = { surrender_progress > 0.1 } surrender_progress < 0.1 } white_peace = { tag = SCA } GRG = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } SCA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_savannah_river_settle = yes } else_if = { limit = { surrender_progress > 0.1 SCA = { surrender_progress < 0.1 } } SCA = { white_peace = { tag = GRG } } SCA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } GRG = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_savannah_river_settle = yes } else = { white_peace = { tag = SCA } dsa_dsp_savannah_river_settle = yes } } else = { if = { limit = { GRG = { surrender_progress > 0.1 } surrender_progress < 0.1 } white_peace = { tag = GRG } SCA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } GRG = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_savannah_river_settle = yes } else_if = { limit = { surrender_progress > 0.1 GRG = { surrender_progress < 0.1 } } GRG = { white_peace = { tag = SCA } } GRG = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } SCA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_savannah_river_settle = yes } else = { white_peace = { tag = GRG } dsa_dsp_savannah_river_settle = yes } }
+	}
+	option = {
+		name = dsa_dispute.154.b
+		ai_chance = { base = 40 }
+		set_global_flag = { flag = dsa_dsp_savannah_river_truce_wait value = 1 days = 90 }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.155
+	title = dsa_dispute.155.t
+	desc = dsa_dispute.155.d
+	picture = GFX_report_event_generic_soldiers_surrendering
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.155.a
+		ai_chance = { base = 70 }
+		if = { limit = { tag = GRG } SCA = { white_peace = { tag = GRG } } SCA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } GRG = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_savannah_river_settle = yes } else = { GRG = { white_peace = { tag = SCA } } GRG = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } SCA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_savannah_river_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.155.b
+		ai_chance = { base = 30 }
+		set_country_flag = dsa_dsp_savannah_river_no_surrender
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = dsa_dispute.161
+	title = dsa_dispute.161.t
+	desc = dsa_dispute.161.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.161.a
+		ai_chance = { base = 50 modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.6 } } }
+		if = { limit = { tag = NHA } if = { limit = { NOT = { has_country_flag = dsa_dsp_portsmouth_yard_press } } set_country_flag = dsa_dsp_portsmouth_yard_press add_state_claim = 1082 } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_portsmouth_yard_press } } set_country_flag = dsa_dsp_portsmouth_yard_press add_state_claim = 1083 } }
+		add_war_support = 0.02
+	}
+	option = {
+		name = dsa_dispute.161.b
+		ai_chance = { base = 35 }
+		FROM = { country_event = { id = dsa_dispute.163 } }
+	}
+	option = {
+		name = dsa_dispute.161.c
+		ai_chance = { base = 10 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.5 } } }
+		if = { limit = { tag = NHA } MNE = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NHA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_portsmouth_yard_settle = yes } else = { NHA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MNE = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_portsmouth_yard_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.162
+	title = dsa_dispute.162.t
+	desc = dsa_dispute.162.d
+	picture = GFX_report_event_generic_defensive_preparations
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.162.a
+		ai_chance = { base = 60 modifier = { factor = 0.2 strength_ratio = { tag = FROM ratio < 0.6 } } modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } }
+		if = { limit = { tag = NHA } if = { limit = { NOT = { has_country_flag = dsa_dsp_portsmouth_yard_press } } set_country_flag = dsa_dsp_portsmouth_yard_press add_state_claim = 1082 } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_portsmouth_yard_press } } set_country_flag = dsa_dsp_portsmouth_yard_press add_state_claim = 1083 } }
+		add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+	}
+	option = {
+		name = dsa_dispute.162.b
+		ai_chance = { base = 25 }
+		if = { limit = { tag = NHA } MNE = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NHA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_portsmouth_yard_settle = yes } else = { NHA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MNE = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_portsmouth_yard_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.163
+	title = dsa_dispute.163.t
+	desc = dsa_dispute.163.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.163.a
+		ai_chance = { base = 50 modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.7 } } }
+		dsa_dsp_portsmouth_yard_settle = yes
+		add_stability = 0.02
+		FROM = { add_stability = 0.02 }
+	}
+	option = {
+		name = dsa_dispute.163.b
+		ai_chance = { base = 40 }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.164
+	title = dsa_dispute.164.t
+	desc = dsa_dispute.164.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.164.a
+		ai_chance = { base = 60 modifier = { factor = 2 surrender_progress > 0.1 } }
+		if = { limit = { tag = NHA } if = { limit = { MNE = { surrender_progress > 0.1 } surrender_progress < 0.1 } white_peace = { tag = MNE } NHA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MNE = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_portsmouth_yard_settle = yes } else_if = { limit = { surrender_progress > 0.1 MNE = { surrender_progress < 0.1 } } MNE = { white_peace = { tag = NHA } } MNE = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NHA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_portsmouth_yard_settle = yes } else = { white_peace = { tag = MNE } dsa_dsp_portsmouth_yard_settle = yes } } else = { if = { limit = { NHA = { surrender_progress > 0.1 } surrender_progress < 0.1 } white_peace = { tag = NHA } MNE = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NHA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_portsmouth_yard_settle = yes } else_if = { limit = { surrender_progress > 0.1 NHA = { surrender_progress < 0.1 } } NHA = { white_peace = { tag = MNE } } NHA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MNE = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_portsmouth_yard_settle = yes } else = { white_peace = { tag = NHA } dsa_dsp_portsmouth_yard_settle = yes } }
+	}
+	option = {
+		name = dsa_dispute.164.b
+		ai_chance = { base = 40 }
+		set_global_flag = { flag = dsa_dsp_portsmouth_yard_truce_wait value = 1 days = 90 }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.165
+	title = dsa_dispute.165.t
+	desc = dsa_dispute.165.d
+	picture = GFX_report_event_generic_soldiers_surrendering
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.165.a
+		ai_chance = { base = 70 }
+		if = { limit = { tag = NHA } MNE = { white_peace = { tag = NHA } } MNE = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NHA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_portsmouth_yard_settle = yes } else = { NHA = { white_peace = { tag = MNE } } NHA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MNE = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_portsmouth_yard_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.165.b
+		ai_chance = { base = 30 }
+		set_country_flag = dsa_dsp_portsmouth_yard_no_surrender
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = dsa_dispute.171
+	title = dsa_dispute.171.t
+	desc = dsa_dispute.171.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.171.a
+		ai_chance = { base = 50 modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.6 } } }
+		if = { limit = { tag = KTY } if = { limit = { NOT = { has_country_flag = dsa_dsp_ohio_river_press } } set_country_flag = dsa_dsp_ohio_river_press add_state_claim = 396 } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_ohio_river_press } } set_country_flag = dsa_dsp_ohio_river_press add_state_claim = 369 } }
+		add_war_support = 0.02
+	}
+	option = {
+		name = dsa_dispute.171.b
+		ai_chance = { base = 35 }
+		FROM = { country_event = { id = dsa_dispute.173 } }
+	}
+	option = {
+		name = dsa_dispute.171.c
+		ai_chance = { base = 10 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.5 } } }
+		if = { limit = { tag = KTY } IDN = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } KTY = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_ohio_river_settle = yes } else = { KTY = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } IDN = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_ohio_river_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.172
+	title = dsa_dispute.172.t
+	desc = dsa_dispute.172.d
+	picture = GFX_report_event_generic_defensive_preparations
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.172.a
+		ai_chance = { base = 60 modifier = { factor = 0.2 strength_ratio = { tag = FROM ratio < 0.6 } } modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } }
+		if = { limit = { tag = KTY } if = { limit = { NOT = { has_country_flag = dsa_dsp_ohio_river_press } } set_country_flag = dsa_dsp_ohio_river_press add_state_claim = 396 } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_ohio_river_press } } set_country_flag = dsa_dsp_ohio_river_press add_state_claim = 369 } }
+		add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+	}
+	option = {
+		name = dsa_dispute.172.b
+		ai_chance = { base = 25 }
+		if = { limit = { tag = KTY } IDN = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } KTY = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_ohio_river_settle = yes } else = { KTY = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } IDN = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_ohio_river_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.173
+	title = dsa_dispute.173.t
+	desc = dsa_dispute.173.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.173.a
+		ai_chance = { base = 50 modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.7 } } }
+		dsa_dsp_ohio_river_settle = yes
+		add_stability = 0.02
+		FROM = { add_stability = 0.02 }
+	}
+	option = {
+		name = dsa_dispute.173.b
+		ai_chance = { base = 40 }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.174
+	title = dsa_dispute.174.t
+	desc = dsa_dispute.174.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.174.a
+		ai_chance = { base = 60 modifier = { factor = 2 surrender_progress > 0.1 } }
+		if = { limit = { tag = KTY } if = { limit = { IDN = { surrender_progress > 0.1 } surrender_progress < 0.1 } white_peace = { tag = IDN } KTY = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } IDN = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_ohio_river_settle = yes } else_if = { limit = { surrender_progress > 0.1 IDN = { surrender_progress < 0.1 } } IDN = { white_peace = { tag = KTY } } IDN = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } KTY = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_ohio_river_settle = yes } else = { white_peace = { tag = IDN } dsa_dsp_ohio_river_settle = yes } } else = { if = { limit = { KTY = { surrender_progress > 0.1 } surrender_progress < 0.1 } white_peace = { tag = KTY } IDN = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } KTY = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_ohio_river_settle = yes } else_if = { limit = { surrender_progress > 0.1 KTY = { surrender_progress < 0.1 } } KTY = { white_peace = { tag = IDN } } KTY = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } IDN = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_ohio_river_settle = yes } else = { white_peace = { tag = KTY } dsa_dsp_ohio_river_settle = yes } }
+	}
+	option = {
+		name = dsa_dispute.174.b
+		ai_chance = { base = 40 }
+		set_global_flag = { flag = dsa_dsp_ohio_river_truce_wait value = 1 days = 90 }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.175
+	title = dsa_dispute.175.t
+	desc = dsa_dispute.175.d
+	picture = GFX_report_event_generic_soldiers_surrendering
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.175.a
+		ai_chance = { base = 70 }
+		if = { limit = { tag = KTY } IDN = { white_peace = { tag = KTY } } IDN = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } KTY = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_ohio_river_settle = yes } else = { KTY = { white_peace = { tag = IDN } } KTY = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } IDN = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_ohio_river_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.175.b
+		ai_chance = { base = 30 }
+		set_country_flag = dsa_dsp_ohio_river_no_surrender
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = dsa_dispute.181
+	title = dsa_dispute.181.t
+	desc = dsa_dispute.181.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.181.a
+		ai_chance = { base = 50 modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.6 } } }
+		if = { limit = { tag = KNS } if = { limit = { NOT = { has_country_flag = dsa_dsp_kansas_city_press } } set_country_flag = dsa_dsp_kansas_city_press add_state_claim = 373 } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_kansas_city_press } } set_country_flag = dsa_dsp_kansas_city_press add_state_claim = 383 } }
+		add_war_support = 0.02
+	}
+	option = {
+		name = dsa_dispute.181.b
+		ai_chance = { base = 35 }
+		FROM = { country_event = { id = dsa_dispute.183 } }
+	}
+	option = {
+		name = dsa_dispute.181.c
+		ai_chance = { base = 10 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.5 } } }
+		if = { limit = { tag = KNS } MSO = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } KNS = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_kansas_city_settle = yes } else = { KNS = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MSO = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_kansas_city_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.182
+	title = dsa_dispute.182.t
+	desc = dsa_dispute.182.d
+	picture = GFX_report_event_generic_defensive_preparations
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.182.a
+		ai_chance = { base = 60 modifier = { factor = 0.2 strength_ratio = { tag = FROM ratio < 0.6 } } modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } }
+		if = { limit = { tag = KNS } if = { limit = { NOT = { has_country_flag = dsa_dsp_kansas_city_press } } set_country_flag = dsa_dsp_kansas_city_press add_state_claim = 373 } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_kansas_city_press } } set_country_flag = dsa_dsp_kansas_city_press add_state_claim = 383 } }
+		add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+	}
+	option = {
+		name = dsa_dispute.182.b
+		ai_chance = { base = 25 }
+		if = { limit = { tag = KNS } MSO = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } KNS = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_kansas_city_settle = yes } else = { KNS = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MSO = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_kansas_city_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.183
+	title = dsa_dispute.183.t
+	desc = dsa_dispute.183.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.183.a
+		ai_chance = { base = 50 modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.7 } } }
+		dsa_dsp_kansas_city_settle = yes
+		add_stability = 0.02
+		FROM = { add_stability = 0.02 }
+	}
+	option = {
+		name = dsa_dispute.183.b
+		ai_chance = { base = 40 }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.184
+	title = dsa_dispute.184.t
+	desc = dsa_dispute.184.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.184.a
+		ai_chance = { base = 60 modifier = { factor = 2 surrender_progress > 0.1 } }
+		if = { limit = { tag = KNS } if = { limit = { MSO = { surrender_progress > 0.1 } surrender_progress < 0.1 } white_peace = { tag = MSO } KNS = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MSO = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_kansas_city_settle = yes } else_if = { limit = { surrender_progress > 0.1 MSO = { surrender_progress < 0.1 } } MSO = { white_peace = { tag = KNS } } MSO = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } KNS = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_kansas_city_settle = yes } else = { white_peace = { tag = MSO } dsa_dsp_kansas_city_settle = yes } } else = { if = { limit = { KNS = { surrender_progress > 0.1 } surrender_progress < 0.1 } white_peace = { tag = KNS } MSO = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } KNS = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_kansas_city_settle = yes } else_if = { limit = { surrender_progress > 0.1 KNS = { surrender_progress < 0.1 } } KNS = { white_peace = { tag = MSO } } KNS = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MSO = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_kansas_city_settle = yes } else = { white_peace = { tag = KNS } dsa_dsp_kansas_city_settle = yes } }
+	}
+	option = {
+		name = dsa_dispute.184.b
+		ai_chance = { base = 40 }
+		set_global_flag = { flag = dsa_dsp_kansas_city_truce_wait value = 1 days = 90 }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.185
+	title = dsa_dispute.185.t
+	desc = dsa_dispute.185.d
+	picture = GFX_report_event_generic_soldiers_surrendering
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.185.a
+		ai_chance = { base = 70 }
+		if = { limit = { tag = KNS } MSO = { white_peace = { tag = KNS } } MSO = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } KNS = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_kansas_city_settle = yes } else = { KNS = { white_peace = { tag = MSO } } KNS = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MSO = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_kansas_city_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.185.b
+		ai_chance = { base = 30 }
+		set_country_flag = dsa_dsp_kansas_city_no_surrender
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = dsa_dispute.191
+	title = dsa_dispute.191.t
+	desc = dsa_dispute.191.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.191.a
+		ai_chance = { base = 50 modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.6 } } }
+		if = { limit = { tag = NEV } if = { limit = { NOT = { has_country_flag = dsa_dsp_truckee_press } } set_country_flag = dsa_dsp_truckee_press add_state_claim = 378 } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_truckee_press } } set_country_flag = dsa_dsp_truckee_press add_state_claim = 379 } }
+		add_war_support = 0.02
+	}
+	option = {
+		name = dsa_dispute.191.b
+		ai_chance = { base = 35 }
+		FROM = { country_event = { id = dsa_dispute.193 } }
+	}
+	option = {
+		name = dsa_dispute.191.c
+		ai_chance = { base = 10 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.5 } } }
+		if = { limit = { tag = NEV } CAL = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NEV = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_truckee_settle = yes } else = { NEV = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } CAL = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_truckee_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.192
+	title = dsa_dispute.192.t
+	desc = dsa_dispute.192.d
+	picture = GFX_report_event_generic_defensive_preparations
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.192.a
+		ai_chance = { base = 60 modifier = { factor = 0.2 strength_ratio = { tag = FROM ratio < 0.6 } } modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } }
+		if = { limit = { tag = NEV } if = { limit = { NOT = { has_country_flag = dsa_dsp_truckee_press } } set_country_flag = dsa_dsp_truckee_press add_state_claim = 378 } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_truckee_press } } set_country_flag = dsa_dsp_truckee_press add_state_claim = 379 } }
+		add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+	}
+	option = {
+		name = dsa_dispute.192.b
+		ai_chance = { base = 25 }
+		if = { limit = { tag = NEV } CAL = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NEV = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_truckee_settle = yes } else = { NEV = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } CAL = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_truckee_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.193
+	title = dsa_dispute.193.t
+	desc = dsa_dispute.193.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.193.a
+		ai_chance = { base = 50 modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.7 } } }
+		dsa_dsp_truckee_settle = yes
+		add_stability = 0.02
+		FROM = { add_stability = 0.02 }
+	}
+	option = {
+		name = dsa_dispute.193.b
+		ai_chance = { base = 40 }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.194
+	title = dsa_dispute.194.t
+	desc = dsa_dispute.194.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.194.a
+		ai_chance = { base = 60 modifier = { factor = 2 surrender_progress > 0.1 } }
+		if = { limit = { tag = NEV } if = { limit = { CAL = { surrender_progress > 0.1 } surrender_progress < 0.1 } white_peace = { tag = CAL } NEV = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } CAL = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_truckee_settle = yes } else_if = { limit = { surrender_progress > 0.1 CAL = { surrender_progress < 0.1 } } CAL = { white_peace = { tag = NEV } } CAL = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NEV = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_truckee_settle = yes } else = { white_peace = { tag = CAL } dsa_dsp_truckee_settle = yes } } else = { if = { limit = { NEV = { surrender_progress > 0.1 } surrender_progress < 0.1 } white_peace = { tag = NEV } CAL = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NEV = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_truckee_settle = yes } else_if = { limit = { surrender_progress > 0.1 NEV = { surrender_progress < 0.1 } } NEV = { white_peace = { tag = CAL } } NEV = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } CAL = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_truckee_settle = yes } else = { white_peace = { tag = NEV } dsa_dsp_truckee_settle = yes } }
+	}
+	option = {
+		name = dsa_dispute.194.b
+		ai_chance = { base = 40 }
+		set_global_flag = { flag = dsa_dsp_truckee_truce_wait value = 1 days = 90 }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.195
+	title = dsa_dispute.195.t
+	desc = dsa_dispute.195.d
+	picture = GFX_report_event_generic_soldiers_surrendering
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.195.a
+		ai_chance = { base = 70 }
+		if = { limit = { tag = NEV } CAL = { white_peace = { tag = NEV } } CAL = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NEV = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_truckee_settle = yes } else = { NEV = { white_peace = { tag = CAL } } NEV = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } CAL = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } dsa_dsp_truckee_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.195.b
+		ai_chance = { base = 30 }
+		set_country_flag = dsa_dsp_truckee_no_surrender
+		add_war_support = 0.05
+	}
+}

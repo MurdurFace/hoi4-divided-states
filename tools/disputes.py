@@ -1,0 +1,338 @@
+"""Disputes between state nations (docs/design/dynamics.md section 3), generated from data/disputes.toml.
+
+Each dispute has two parties and an escalation ladder that either party can climb:
+  press      claim the other party's state and demand an answer (event .1: counter-claim, offer a compact, give way)
+  standoff   put the Guard on the line (event .2: hold the line or back down)
+  escalate   after standoff_days, and not before earliest_war, declare war over the dispute
+  compact    offer a settlement at any point short of war (event .3)
+  break      leave, or expel the other party from, a shared bloc so the standoff can go on
+At war, the attacker is offered terms after truce_days (event .4: white peace, the side nearer surrender loses the
+dispute) and either side close to surrender may concede it (event .5); refusing both can end in annexation.
+A settled dispute stays closed for five years. Winning or losing leaves a timed spirit on each side.
+
+State lives in flags: dsa_dsp_<id>_press (country, on each side that has pressed), and the global flags
+dsa_dsp_<id>_standoff, _young (standoff too recent to escalate), _war, _truce_wait and _settled; the attacker
+carries dsa_dsp_<id>_attacker. Events are numbered dsa_dispute.<n*10 + k> for the n-th dispute.
+"""
+from __future__ import annotations
+
+import datetime
+import tomllib
+
+from common import DATA, ROOT
+
+WON, LOST, STANDOFF = "dsa_dispute_won_spirit", "dsa_dispute_lost_spirit", "dsa_border_standoff_spirit"
+KINDS = {"territory", "prize", "water"}
+SETTLED_DAYS = 1825
+
+
+def build(c) -> None:
+    path = DATA / "disputes.toml"
+    if not path.exists():
+        return
+    with open(path, "rb") as fh:
+        data = tomllib.load(fh)
+    s, disputes = data["settings"], data["disputes"]
+    p = c.prefix
+    ns = f"{p}_dispute"
+    research = ROOT / "docs" / "research" / "us"
+
+    # --------------------------------------------------------------- checks ----
+    for did, d in disputes.items():
+        where = f"data/disputes.toml: {did}"
+        a, b = d["parties"]
+        for t in (a, b):
+            if t not in c.nations:
+                c.errors.append(f"{where}: party {t} is not a generated nation")
+        if a == b:
+            c.errors.append(f"{where}: both parties are {a}")
+        if d["kind"] not in KINDS or d["grade"] not in ("A", "B"):
+            c.errors.append(f"{where}: kind must be one of {sorted(KINDS)} and grade A or B")
+        if not d.get("sources"):
+            c.errors.append(f"{where}: no sources")
+        for src in d.get("sources", []):
+            if not (research / f"{src}.md").exists():
+                c.errors.append(f"{where}: source dossier docs/research/us/{src}.md does not exist")
+        if d.get("start_pressed") and d["start_pressed"] not in (a, b):
+            c.errors.append(f"{where}: start_pressed must be one of the parties")
+    for idea in (WON, LOST, STANDOFF):
+        if idea not in c.known_ideas:
+            c.errors.append(f"tools/disputes.py: spirit {idea} is missing from data/ideas/disputes.toml")
+    if any(t not in c.nations for d in disputes.values() for t in d["parties"]):
+        return
+    datetime.date(*map(int, s["earliest_war"].split(".")))   # fails loudly on a malformed date
+
+    pictures = {"press": "GFX_report_event_generic_read_write", "standoff": "GFX_report_event_generic_defensive_preparations",
+                "compact": "GFX_report_event_generic_sign_treaty1", "truce": "GFX_report_event_generic_handshake",
+                "concede": "GFX_report_event_generic_soldiers_surrendering"}
+    for pic in pictures.values():
+        if c.refs.gfx and pic not in c.refs.gfx:
+            c.errors.append(f"tools/disputes.py: event picture {pic} does not exist in the game")
+
+    def states(tag: str) -> list[int]:
+        return c.nations[tag]["states"]
+
+    def flag(did: str, what: str) -> str:
+        return f"{p}_dsp_{did}_{what}"
+
+    def vs(did: str, body) -> str:
+        """Run body(us, them) for whichever party ROOT is."""
+        a, b = disputes[did]["parties"]
+        return f"if = {{ limit = {{ tag = {a} }} {body(a, b)} }} else = {{ {body(b, a)} }}"
+
+    def win(did: str, winner: str, loser: str) -> str:
+        return (f"{winner} = {{ add_timed_idea = {{ idea = {WON} days = {s['outcome_days']} }} }} "
+                f"{loser} = {{ add_timed_idea = {{ idea = {LOST} days = {s['outcome_days']} }} }} {flag(did, 'settle')} = yes")
+
+    def press(did: str, us: str, them: str) -> str:
+        claims = " ".join(f"add_state_claim = {sid}" for sid in states(them))
+        return (f"if = {{ limit = {{ NOT = {{ has_country_flag = {flag(did, 'press')} }} }} "
+                f"set_country_flag = {flag(did, 'press')} {claims} }}")
+
+    def strength(them: str, op: str, ratio: float) -> str:
+        return f"strength_ratio = {{ tag = {them} ratio {op} {ratio} }}"
+
+    # ------------------------------------------------------------ effects ----
+    eff = ["# Generated by tools/disputes.py from data/disputes.toml. Do not edit.\n"]
+    for did, d in disputes.items():
+        a, b = d["parties"]
+        lines = [f"{flag(did, 'settle')} = {{"]
+        for g in ("standoff", "young", "war", "truce_wait"):
+            lines.append(f"\tclr_global_flag = {flag(did, g)}")
+        lines.append(f"\tset_global_flag = {{ flag = {flag(did, 'settled')} value = 1 days = {SETTLED_DAYS} }}")
+        for us, them in ((a, b), (b, a)):
+            unclaim = " ".join(f"remove_state_claim = {sid}" for sid in states(them))
+            lines.append(f"\tif = {{ limit = {{ country_exists = {us} }} {us} = {{ "
+                         + " ".join(f"clr_country_flag = {flag(did, f)}" for f in ("press", "attacker", "asked", "no_surrender"))
+                         + f" {unclaim} if = {{ limit = {{ has_idea = {STANDOFF} }} remove_ideas = {STANDOFF} }} }} }}")
+        lines.append("}\n")
+        eff.append("\n".join(lines))
+
+    monthly = [f"{p}_disputes_monthly = {{"]
+    for i, (did, d) in enumerate(disputes.items(), 1):
+        a, b = d["parties"]
+
+        def check(us: str, them: str, did=did, i=i) -> str:
+            return (
+                # The war ended some other way (a capitulation, an annexation, a peace conference): close the dispute.
+                f"if = {{ limit = {{ NOT = {{ has_war_with = {them} }} }} {flag(did, 'settle')} = yes }} "
+                f"else = {{ "
+                f"if = {{ limit = {{ has_country_flag = {flag(did, 'attacker')} NOT = {{ has_global_flag = {flag(did, 'truce_wait')} }} }} "
+                f"set_global_flag = {{ flag = {flag(did, 'truce_wait')} value = 1 days = 30 }} country_event = {{ id = {ns}.{i * 10 + 4} }} }} "
+                f"if = {{ limit = {{ surrender_progress > {s['sue_progress']} "
+                f"NOT = {{ has_country_flag = {flag(did, 'no_surrender')} }} NOT = {{ has_country_flag = {flag(did, 'asked')} }} }} "
+                f"set_country_flag = {{ flag = {flag(did, 'asked')} days = 30 }} country_event = {{ id = {ns}.{i * 10 + 5} }} }} }}")
+        monthly.append(f"\tif = {{ limit = {{ has_global_flag = {flag(did, 'war')} OR = {{ tag = {a} tag = {b} }} }} {vs(did, check)} }}")
+    monthly.append("}\n")
+    eff.append("\n".join(monthly))
+
+    startup = [f"{p}_disputes_startup = {{"]
+    for did, d in disputes.items():
+        if d.get("start_pressed"):
+            us = d["start_pressed"]
+            them = d["parties"][1] if us == d["parties"][0] else d["parties"][0]
+            startup.append(f"\tif = {{ limit = {{ country_exists = {us} country_exists = {them} }} {us} = {{ {press(did, us, them)} }} }}")
+    startup.append("}\n")
+    eff.append("\n".join(startup))
+    c.emit(f"common/scripted_effects/{p}_disputes_effects.txt", "\n".join(eff))
+    c.check_script("\n".join(eff), "tools/disputes.py effects")
+
+    parties = sorted({t for d in disputes.values() for t in d["parties"]})
+    c.emit(f"common/on_actions/{p}_disputes.txt",
+           "on_actions = {\n"
+           f"\ton_startup = {{\n\t\teffect = {{\n\t\t\t{p}_disputes_startup = yes\n\t\t}}\n\t}}\n"
+           f"\ton_monthly = {{\n\t\teffect = {{\n\t\t\tif = {{ limit = {{ OR = {{ {' '.join(f'tag = {t}' for t in parties)} }} }} "
+           f"{p}_disputes_monthly = yes }}\n\t\t}}\n\t}}\n"
+           "}\n")
+
+    # ----------------------------------------------------------- decisions ----
+    cat = f"{p}_disputes_category"
+    c.emit(f"common/decisions/categories/{p}_disputes.txt",
+           f"{cat} = {{\n\ticon = GFX_decision_category_generic_foreign_policy\n"
+           f"\tallowed = {{ OR = {{ {' '.join(f'tag = {t}' for t in parties)} }} }}\n}}\n")
+    c.loc += [f' {cat}: "Disputes"',
+              f' {cat}_desc: "Old quarrels with our neighbours that no Congress or Supreme Court will settle now. '
+              f'Press a claim, put the Guard on the line, offer a compact or, after {s["earliest_war"].replace(".", "-")}, go to war over it."']
+    dec = [f"{cat} = {{"]
+    for i, (did, d) in enumerate(disputes.items(), 1):
+        a, b = d["parties"]
+        for us, them in ((a, b), (b, a)):
+            open_ = (f"country_exists = {them} NOT = {{ has_global_flag = {flag(did, 'settled')} }} "
+                     f"NOT = {{ has_global_flag = {flag(did, 'war')} }}")
+            grade = 2 if d["grade"] == "A" else 1
+            peace = f"modifier = {{ factor = 0.2 has_war = yes }}"
+            name = f"{flag(did, 'press')}_{us}"
+            dec += [f"\t{name} = {{", "\t\ticon = generic_political_discourse", f"\t\tallowed = {{ tag = {us} }}",
+                    f"\t\tvisible = {{ {open_} NOT = {{ has_country_flag = {flag(did, 'press')} }} }}",
+                    f"\t\tavailable = {{ NOT = {{ has_war_with = {them} }} }}",
+                    f"\t\tcost = {s['press_cost']}", "\t\tfire_only_once = no",
+                    "\t\tcomplete_effect = {", f"\t\t\t{press(did, us, them)}",
+                    f"\t\t\t{them} = {{ country_event = {{ id = {ns}.{i * 10 + 1} }} }}", "\t\t}",
+                    f"\t\tai_will_do = {{ base = {grade} modifier = {{ factor = 2 {strength(them, '>', 1.2)} }} "
+                    f"modifier = {{ factor = 0.2 {strength(them, '<', 0.8)} }} "
+                    f"modifier = {{ factor = 0.3 is_in_faction_with = {them} }} {peace} }}", "\t}"]
+            c.loc += [f' {name}: "Press Our Claim: {d["name"]}"',
+                      f' {name}_desc: "{d["desc"]} We will claim what is ours and make [{them}.GetName] answer for it."']
+
+            name = f"{p}_dsp_{did}_standoff_{us}"
+            dec += [f"\t{name} = {{", "\t\ticon = generic_fortification", f"\t\tallowed = {{ tag = {us} }}",
+                    f"\t\tvisible = {{ {open_} has_country_flag = {flag(did, 'press')} NOT = {{ has_global_flag = {flag(did, 'standoff')} }} }}",
+                    f"\t\tavailable = {{ NOT = {{ has_war_with = {them} }} }}",
+                    f"\t\tcost = {s['standoff_cost']}", "\t\tfire_only_once = no",
+                    "\t\tcomplete_effect = {",
+                    f"\t\t\tset_global_flag = {flag(did, 'standoff')}",
+                    f"\t\t\tset_global_flag = {{ flag = {flag(did, 'young')} value = 1 days = {s['standoff_days']} }}",
+                    f"\t\t\tadd_timed_idea = {{ idea = {STANDOFF} days = 365 }}",
+                    f"\t\t\t{them} = {{ country_event = {{ id = {ns}.{i * 10 + 2} }} }}", "\t\t}",
+                    f"\t\tai_will_do = {{ base = {grade * 2} modifier = {{ factor = 2 {strength(them, '>', 1.3)} }} "
+                    f"modifier = {{ factor = 0 {strength(them, '<', 0.9)} }} {peace} }}", "\t}"]
+            c.loc += [f' {name}: "Guard on the Line: {d["name"]}"',
+                      f' {name}_desc: "Send the Guard to the border and dare [{them}.GetName] to do something about it. '
+                      f'If they hold their ground too, after {s["standoff_days"]} days the quarrel can become a war."']
+
+            name = f"{p}_dsp_{did}_escalate_{us}"
+            wargoal = " ".join(str(sid) for sid in states(them))
+            dec += [f"\t{name} = {{", "\t\ticon = generic_military", f"\t\tallowed = {{ tag = {us} }}",
+                    f"\t\tvisible = {{ {open_} has_global_flag = {flag(did, 'standoff')} }}",
+                    "\t\tavailable = {", f"\t\t\tNOT = {{ has_global_flag = {flag(did, 'young')} }}",
+                    f"\t\t\tdate > {s['earliest_war']}",
+                    f"\t\t\tNOT = {{ is_in_faction_with = {them} }}", f"\t\t\tNOT = {{ has_war_with = {them} }}", "\t\t}",
+                    f"\t\tcost = {s['escalate_cost']}", "\t\tfire_only_once = no",
+                    "\t\tcomplete_effect = {",
+                    f"\t\t\tclr_global_flag = {flag(did, 'standoff')}",
+                    f"\t\t\tset_global_flag = {flag(did, 'war')}",
+                    f"\t\t\tset_global_flag = {{ flag = {flag(did, 'truce_wait')} value = 1 days = {s['truce_days']} }}",
+                    f"\t\t\tset_country_flag = {flag(did, 'attacker')}",
+                    f"\t\t\t{press(did, us, them)}",
+                    f"\t\t\tif = {{ limit = {{ has_idea = {STANDOFF} }} remove_ideas = {STANDOFF} }}",
+                    f"\t\t\t{them} = {{ if = {{ limit = {{ has_idea = {STANDOFF} }} remove_ideas = {STANDOFF} }} }}",
+                    f"\t\t\tdeclare_war_on = {{ target = {them} type = take_state_focus generator = {{ {wargoal} }} }}", "\t\t}",
+                    f"\t\tai_will_do = {{ base = {grade * 3} modifier = {{ factor = 2 {strength(them, '>', 1.3)} }} "
+                    f"modifier = {{ factor = 0 {strength(them, '<', 1.0)} }} modifier = {{ factor = 0.1 has_war = yes }} }}", "\t}"]
+            c.loc += [f' {name}: "Settle It by Force: {d["name"]}"',
+                      f' {name}_desc: "The standoff has gone on long enough. We will take what we claim from [{them}.GetName]. '
+                      f'After {s["truce_days"]} days of war we will be offered terms; a side close to collapse may concede the dispute."']
+
+            name = f"{p}_dsp_{did}_compact_{us}"
+            dec += [f"\t{name} = {{", "\t\ticon = generic_civil_support", f"\t\tallowed = {{ tag = {us} }}",
+                    f"\t\tvisible = {{ {open_} OR = {{ has_country_flag = {flag(did, 'press')} {them} = {{ has_country_flag = {flag(did, 'press')} }} }} }}",
+                    f"\t\tavailable = {{ NOT = {{ has_war_with = {them} }} }}",
+                    f"\t\tcost = {s['compact_cost']}", "\t\tfire_only_once = no", f"\t\tdays_re_enable = {s['compact_cooldown']}",
+                    "\t\tcomplete_effect = {", f"\t\t\t{them} = {{ country_event = {{ id = {ns}.{i * 10 + 3} }} }}", "\t\t}",
+                    f"\t\tai_will_do = {{ base = 1 modifier = {{ factor = 4 {strength(them, '<', 0.8)} }} "
+                    f"modifier = {{ factor = 0.3 {strength(them, '>', 1.3)} }} }}", "\t}"]
+            c.loc += [f' {name}: "Offer a Compact: {d["name"]}"',
+                      f' {name}_desc: "Propose an interstate compact to [{them}.GetName]: both sides drop their claims and the dispute is closed for five years."']
+
+            name = f"{p}_dsp_{did}_break_{us}"
+            dec += [f"\t{name} = {{", "\t\ticon = generic_break_treaty", f"\t\tallowed = {{ tag = {us} }}",
+                    f"\t\tvisible = {{ {open_} has_global_flag = {flag(did, 'standoff')} is_in_faction_with = {them} }}",
+                    "\t\tcost = 25", "\t\tfire_only_once = no",
+                    "\t\tcomplete_effect = {",
+                    f"\t\t\tif = {{ limit = {{ is_faction_leader = yes }} remove_from_faction = {them} }}",
+                    f"\t\t\telse_if = {{ limit = {{ {them} = {{ is_faction_leader = yes }} }} leave_faction = yes }}",
+                    f"\t\t\telse = {{ leave_faction = yes }}", "\t\t}",
+                    f"\t\tai_will_do = {{ base = {grade} modifier = {{ factor = 0 {strength(them, '<', 1.0)} }} }}", "\t}"]
+            c.loc += [f' {name}: "Break with the Bloc: {d["name"]}"',
+                      f' {name}_desc: "No bloc is worth giving way to [{them}.GetName]. If we lead it, they are out; if not, we are."']
+    dec.append("}")
+    c.emit(f"common/decisions/{p}_disputes.txt", "\n".join(dec) + "\n")
+    c.check_script("\n".join(dec), "tools/disputes.py decisions")
+
+    # -------------------------------------------------------------- events ----
+    ev = [f"add_namespace = {ns}\n"]
+
+    def event(eid: int, kind: str, options: list[str]) -> str:
+        return "\n".join(["country_event = {", f"\tid = {ns}.{eid}", f"\ttitle = {ns}.{eid}.t", f"\tdesc = {ns}.{eid}.d",
+                          f"\tpicture = {pictures[kind]}", "\tis_triggered_only = yes", *options, "}\n"])
+
+    def option(key: str, chance: str, *effects: str) -> str:
+        return "\n".join(["\toption = {", f"\t\tname = {key}", f"\t\tai_chance = {{ {chance} }}",
+                          *[f"\t\t{e}" for e in effects], "\t}"])
+
+    for i, (did, d) in enumerate(disputes.items(), 1):
+        n = d["name"]
+        e = i * 10
+        # .1 FROM pressed a claim on ROOT
+        ev.append(event(e + 1, "press", [
+            option(f"{ns}.{e + 1}.a", "base = 50 modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.6 } }",
+                   vs(did, lambda us, them, did=did: press(did, us, them)), "add_war_support = 0.02"),
+            option(f"{ns}.{e + 1}.b", "base = 35", f"FROM = {{ country_event = {{ id = {ns}.{e + 3} }} }}"),
+            option(f"{ns}.{e + 1}.c", "base = 10 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.5 } }",
+                   vs(did, lambda us, them, did=did: win(did, them, us)))]))
+        c.loc += [f' {ns}.{e + 1}.t: "{n}: [From.GetName] Presses a Claim"',
+                  f' {ns}.{e + 1}.d: "{d["desc"]} Now [From.GetNameDef] has laid formal claim to what is ours and demands an answer."',
+                  f' {ns}.{e + 1}.a: "Our claim is the older one."',
+                  f' {ns}.{e + 1}.b: "Propose a compact."',
+                  f' {ns}.{e + 1}.c: "Let them have it."']
+        # .2 FROM put the Guard on the line
+        ev.append(event(e + 2, "standoff", [
+            option(f"{ns}.{e + 2}.a", "base = 60 modifier = { factor = 0.2 strength_ratio = { tag = FROM ratio < 0.6 } } "
+                   "modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } }",
+                   vs(did, lambda us, them, did=did: press(did, us, them)),
+                   f"add_timed_idea = {{ idea = {STANDOFF} days = 365 }}"),
+            option(f"{ns}.{e + 2}.b", "base = 25", vs(did, lambda us, them, did=did: win(did, them, us)))]))
+        c.loc += [f' {ns}.{e + 2}.t: "{n}: Guard on the Line"',
+                  f' {ns}.{e + 2}.d: "[From.GetNameDefCap] has sent its Guard to the border over {n.removeprefix("The ")}. '
+                  f'Our officers on the spot ask for orders. If we hold, this may come to shooting."',
+                  f' {ns}.{e + 2}.a: "Hold the line."',
+                  f' {ns}.{e + 2}.b: "Pull back. It is not worth a war."']
+        # .3 FROM offers a compact
+        ev.append(event(e + 3, "compact", [
+            option(f"{ns}.{e + 3}.a", "base = 50 modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } "
+                   "modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.7 } }",
+                   f"{flag(did, 'settle')} = yes", "add_stability = 0.02", "FROM = { add_stability = 0.02 }"),
+            option(f"{ns}.{e + 3}.b", "base = 40")]))
+        c.loc += [f' {ns}.{e + 3}.t: "{n}: A Compact Offered"',
+                  f' {ns}.{e + 3}.d: "[From.GetNameDefCap] proposes a compact: both sides drop their claims, and {n.removeprefix("The ")} is closed for five years."',
+                  f' {ns}.{e + 3}.a: "Sign it."',
+                  f' {ns}.{e + 3}.b: "We will not sign away our rights."']
+
+        # .4 to the attacker: terms after truce_days. The side nearer surrender loses the dispute.
+        def terms(us: str, them: str, did=did) -> str:
+            return (f"if = {{ limit = {{ {them} = {{ surrender_progress > 0.1 }} surrender_progress < 0.1 }} "
+                    f"white_peace = {{ tag = {them} }} {win(did, us, them)} }} "
+                    f"else_if = {{ limit = {{ surrender_progress > 0.1 {them} = {{ surrender_progress < 0.1 }} }} "
+                    f"{them} = {{ white_peace = {{ tag = {us} }} }} {win(did, them, us)} }} "
+                    f"else = {{ white_peace = {{ tag = {them} }} {flag(did, 'settle')} = yes }}")
+        ev.append(event(e + 4, "truce", [
+            option(f"{ns}.{e + 4}.a", "base = 60 modifier = { factor = 2 surrender_progress > 0.1 }", vs(did, terms)),
+            option(f"{ns}.{e + 4}.b", "base = 40",
+                   f"set_global_flag = {{ flag = {flag(did, 'truce_wait')} value = 1 days = {s['truce_retry_days']} }}")]))
+        c.loc += [f' {ns}.{e + 4}.t: "{n}: Terms Offered"',
+                  f' {ns}.{e + 4}.d: "The war over {n.removeprefix("The ")} has gone on for months. Mediators propose an armistice on '
+                  f'the lines as they stand: whichever side is closer to breaking gives up the dispute, and if neither is, both '
+                  f'drop their claims."',
+                  f' {ns}.{e + 4}.a: "Accept the armistice."',
+                  f' {ns}.{e + 4}.b: "Fight on."']
+
+        # .5 to a side close to surrender: concede the dispute to save the state.
+        def concede(us: str, them: str, did=did) -> str:
+            return f"{them} = {{ white_peace = {{ tag = {us} }} }} {win(did, them, us)}"
+        ev.append(event(e + 5, "concede", [
+            option(f"{ns}.{e + 5}.a", "base = 70", vs(did, concede)),
+            option(f"{ns}.{e + 5}.b", "base = 30", f"set_country_flag = {flag(did, 'no_surrender')}", "add_war_support = 0.05")]))
+        c.loc += [f' {ns}.{e + 5}.t: "{n}: The Front Is Breaking"',
+                  f' {ns}.{e + 5}.d: "Our lines will not hold much longer. If we give up {n.removeprefix("The ")} now, the enemy will make peace. '
+                  f'If we fight on, we may lose everything."',
+                  f' {ns}.{e + 5}.a: "Concede the dispute."',
+                  f' {ns}.{e + 5}.b: "Never."']
+        c.known_events.update(f"{ns}.{e + k}" for k in range(1, 6))
+    c.emit(f"events/{ns}.txt", "\n".join(ev))
+    c.check_script("\n".join(ev), "tools/disputes.py events")
+
+    # ---------------------------------------------------------- AI strategy ----
+    ai = ["# Generated by tools/disputes.py from data/disputes.toml. Do not edit.\n"]
+    for did, d in disputes.items():
+        a, b = d["parties"]
+        for us, them in ((a, b), (b, a)):
+            ai.append("\n".join([
+                f"{p}_dsp_{did}_{us}_antagonize = {{", f"\tallowed = {{ original_tag = {us} }}",
+                f"\tenable = {{ has_country_flag = {flag(did, 'press')} }}",
+                f"\tabort = {{ NOT = {{ has_country_flag = {flag(did, 'press')} }} }}",
+                f'\tai_strategy = {{ type = antagonize id = "{them}" value = 100 }}', "}\n",
+                f"{p}_dsp_{did}_{us}_conquer = {{", f"\tallowed = {{ original_tag = {us} }}",
+                f"\tenable = {{ has_global_flag = {flag(did, 'war')} has_war_with = {them} }}",
+                f"\tabort = {{ NOT = {{ has_war_with = {them} }} }}",
+                f'\tai_strategy = {{ type = conquer id = "{them}" value = 150 }}', "}\n"]))
+    c.emit(f"common/ai_strategy/{p}_disputes.txt", "\n".join(ai))

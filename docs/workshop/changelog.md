@@ -2,6 +2,17 @@
 
 Paste the newest entry into the Workshop change notes box when uploading.
 
+## 0.5.0 — disputes between states (draft, untested)
+
+- Nineteen disputes between neighbouring states, from the research files: the Red River, Parker Dam, Raton Pass,
+  the Oyster Wars, the Toledo Strip, Muscle Shoals, the Columbia, Kansas City and others.
+  - Each appears in a new Disputes decision category for both states: press a claim, put the Guard on the line,
+    offer a compact, or break with a shared bloc.
+  - After 60 days of standoff, and not before July 1937, a dispute can become a war.
+  - After 120 days of war the attacker is offered an armistice, and a side close to collapse can concede the dispute.
+  - The winner and loser each get a spirit for two years, and a settled dispute stays closed for five.
+- The AI presses and fights disputes it expects to win, and backs down from ones it expects to lose.
+
 ## 0.4.0 — movements and the federal remnant
 
 - Wyoming's governor, Leslie Miller, now has his portrait (45 of 49 leaders).

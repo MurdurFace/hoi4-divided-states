@@ -1,0 +1,200 @@
+# Disputes between state nations (docs/design/dynamics.md section 3). tools/disputes.py turns this into the
+# Disputes decision category, its events, the truce rules and AI strategy.
+#
+# [disputes.ID]
+#   name     shown in game
+#   parties  the two nations; either may press the dispute
+#   kind     territory | prize | water  (all are fought over the other party's state for now: every mainland
+#            nation is one map state, so the truce rules keep most wars short of annexation)
+#   grade    A: armed confrontation on record; B: litigated or live in 1936 (grade C claims come later)
+#   sources  dossiers in docs/research/us/ that record it; the generator refuses a dispute without one
+#   since    year the quarrel dates from (optional; only where a dossier gives it)
+#   start_pressed  optional: the party already pressing its claim on 1 January 1936
+#   desc     one or two sentences, in our own words, for the decision and events
+#
+# Facts and citations: docs/design/dynamics.md section 3.4.
+
+[settings]
+press_cost = 50
+standoff_cost = 25
+escalate_cost = 50
+compact_cost = 25
+compact_cooldown = 180        # days before the same state can propose a compact again
+standoff_days = 60            # a standoff must last this long before it can become a war
+earliest_war = "1937.7.1"     # no dispute war before this date (the standards: no annexation before mid-1937)
+truce_days = 120              # after this many days of war, the attacker is offered terms
+truce_retry_days = 90         # how long a refused truce holds before terms are offered again
+sue_progress = 0.5            # a side this close to surrender is offered the chance to concede the dispute
+outcome_days = 730            # how long the victory or defeat spirit lasts
+
+# ------------------------------------------------------------------------------ grade A ----
+
+[disputes.red_river]
+name = "The Red River"
+parties = ["OKL", "TEX"]
+kind = "territory"
+grade = "A"
+sources = ["OKL", "TEX"]
+since = 1931
+desc = "Oklahoma claims both banks of the Red River under the treaty line of 1819. In 1931 the two states put their Guards at either end of the toll bridge, and Oklahoma's governor ruled the crossing under martial law."
+
+[disputes.parker_dam]
+name = "Parker Dam"
+parties = ["ARZ", "CAL"]
+kind = "prize"
+grade = "A"
+sources = ["ARZ", "CAL"]
+since = 1934
+start_pressed = "ARZ"         # the Guard was sent in November 1934; the quarrel is live on 1 January 1936
+desc = "California's water district is building a dam on the Colorado with one end on Arizona soil. Arizona never ratified the river compact, and its governor has already sent the Guard, under martial law, to stop the work."
+
+[disputes.raton_pass]
+name = "Raton Pass"
+parties = ["NMX", "CLR"]
+kind = "territory"
+grade = "A"
+sources = ["CLR"]
+since = 1936
+desc = "Colorado's governor shut the southern border to migrants and put the Guard on Raton Pass under martial law. New Mexico calls it an act of hostility and threatens to close its markets to Colorado."
+
+[disputes.oyster_wars]
+name = "The Oyster Wars"
+parties = ["MRY", "VIR"]
+kind = "water"
+grade = "A"
+sources = ["MRY", "VIR"]
+since = 1865
+desc = "Maryland and Virginia watermen have shot at each other over the Potomac and Chesapeake oyster beds for seventy years, under a compact of 1785 that no one now enforces."
+
+# ------------------------------------------------------------------------------ grade B ----
+
+[disputes.twelve_mile_circle]
+name = "The Twelve-Mile Circle"
+parties = ["NJE", "DEL"]
+kind = "territory"
+grade = "B"
+sources = ["NJE"]
+since = 1934
+desc = "The Supreme Court gave Delaware the river inside the Twelve-Mile Circle, up to New Jersey's shore, as recently as 1934. New Jersey never accepted it, and there is no Court now."
+
+[disputes.toledo_strip]
+name = "The Toledo Strip"
+parties = ["MCH", "OHI"]
+kind = "territory"
+grade = "B"
+sources = ["MCH", "OHI"]
+since = 1835
+desc = "Michigan lost Toledo to Ohio a century ago, and the line through Lake Erie was never settled. With no Congress to arbitrate, the old quarrel is open again."
+
+[disputes.green_bay]
+name = "The Green Bay Islands"
+parties = ["WSC", "MCH"]
+kind = "territory"
+grade = "B"
+sources = ["WSC", "MCH"]
+since = 1926
+desc = "Michigan's suit over the islands of Green Bay was waiting on a final ruling when the Union fell. The Court never ruled, and both states now claim the islands."
+
+[disputes.muscle_shoals]
+name = "Muscle Shoals"
+parties = ["TEN", "ALA"]
+kind = "prize"
+grade = "B"
+sources = ["TEN", "ALA"]
+since = 1931
+desc = "Wilson Dam and the nitrate plants at Muscle Shoals were federal property, idle since Hoover vetoed running them in 1931. The dam is in Alabama; the power is wanted in Tennessee."
+
+[disputes.thirty_fifth_parallel]
+name = "The 35th Parallel"
+parties = ["GRG", "TEN"]
+kind = "territory"
+grade = "B"
+sources = ["GRG"]
+since = 1818
+desc = "An 1818 survey put the line about a mile south of the 35th parallel and cut Georgia off from the Tennessee River. Georgia has disputed it ever since."
+
+[disputes.rio_grande]
+name = "The Rio Grande"
+parties = ["NMX", "TEX"]
+kind = "water"
+grade = "B"
+sources = ["NMX", "TEX"]
+since = 1905
+desc = "The Rio Grande is shared with Colorado upstream and Texas downstream, and no compact has ever divided it. Whoever controls the water behind Elephant Butte controls the farms below it."
+
+[disputes.arkansas_river]
+name = "The Arkansas River"
+parties = ["KNS", "CLR"]
+kind = "water"
+grade = "B"
+sources = ["CLR", "KNS"]
+since = 1902
+desc = "Kansas has sued Colorado over the Arkansas River since 1902, claiming that Colorado's ditches drink the river before it reaches Kansas farms."
+
+[disputes.columbia]
+name = "The Columbia"
+parties = ["ORE", "WSH"]
+kind = "prize"
+grade = "B"
+sources = ["ORE", "WSH"]
+desc = "The Columbia divides Oregon from Washington: the Bonneville site, the salmon, the forts at the bar, and Vancouver Barracks across from Portland on the Washington bank."
+
+[disputes.virginia_debt]
+name = "Virginia's Debt and the Partition"
+parties = ["VIR", "WVA"]
+kind = "territory"
+grade = "B"
+sources = ["VIR", "WVA"]
+since = 1863
+desc = "West Virginia still owes Virginia part of the debt set by the Supreme Court in 1915, and Virginia never forgot the partition of 1863. West Virginia's coal reaches the sea only through Virginia's piers."
+
+[disputes.north_platte]
+name = "The North Platte"
+parties = ["NEB", "WYO"]
+kind = "water"
+grade = "B"
+sources = ["NEB", "WYO"]
+since = 1922
+desc = "Nebraska's panhandle farms depend on water stored upstream in Wyoming. With no Supreme Court, the old decrees on the North Platte and the Laramie bind no one."
+
+[disputes.savannah_river]
+name = "The Savannah River"
+parties = ["GRG", "SCA"]
+kind = "territory"
+grade = "B"
+sources = ["GRG", "SCA"]
+since = 1797
+desc = "The 1797 Treaty of Beaufort set the line on the Savannah River, and the two states were still contesting its islands and mouth before the Supreme Court in the 1920s."
+
+[disputes.portsmouth_yard]
+name = "The Portsmouth Navy Yard"
+parties = ["NHA", "MNE"]
+kind = "prize"
+grade = "B"
+sources = ["NWE"]
+desc = "New Hampshire has long claimed Seavey's Island and the Navy's submarine yard on it, which sits on the Maine side of the Piscataqua."
+
+[disputes.ohio_river]
+name = "The Ohio River Line"
+parties = ["KTY", "IDN"]
+kind = "territory"
+grade = "B"
+sources = ["KTY", "IDN"]
+since = 1792
+desc = "Kentucky's border runs along the far bank of the Ohio as it lay in 1792, so the river is Kentucky's, and so is a strip of land near Henderson on the Indiana side."
+
+[disputes.kansas_city]
+name = "Kansas City"
+parties = ["KNS", "MSO"]
+kind = "territory"
+grade = "B"
+sources = ["KNS", "MSO"]
+desc = "One city in two states: the stockyards, the banks and the rail terminals are on the Missouri side, the people who work in them often on the Kansas side."
+
+[disputes.truckee]
+name = "The Truckee and Lake Tahoe"
+parties = ["NEV", "CAL"]
+kind = "water"
+grade = "B"
+sources = ["NEV"]
+desc = "The Truckee runs out of Lake Tahoe in California into Nevada. Diversion at Derby Dam has already lowered Pyramid Lake and ruined the Paiutes' fishery, and every acre-foot is now a border question."
