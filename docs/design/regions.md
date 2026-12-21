@@ -660,6 +660,28 @@ River and was moved west so the capital heads a region. The Black Hills are clai
 Where a dispute runs both ways each side presses for the other's region. `data/disputes.toml`'s `stake` becomes a
 pair, one region per party, for those six.
 
+**Built (21 December 2026, untested in game).** The stake regions are states 1092 to 1114 in `data/splits.toml`; the
+rest of each parent stays one state until the large-state regions are built. Each was placed from the province map
+against 1930 county lines (a latitude and longitude fit on the base game's cities and the straight state borders) and
+checked on a rendered map. `data/disputes.toml` takes a pair of stakes, `{ TAG = state, TAG = state }`, for the
+Red River, Raton Pass, the Oyster Wars (now a territory dispute, no longer water), the Savannah and the Ohio line;
+the loser of a war gives up its own region. Where the build differs from the tables above:
+
+- **One-province stakes.** Wilmington and New Castle (9758), Kent and Sussex (9786), Southern Maryland (11892),
+  Metro East (12305) and St. Louis (4569) are one province each, like Kansas City: the map has no more there. Southern
+  Maryland touches the rest of Maryland only through the District of Columbia.
+- **Eastern Nevada** is two provinces (10591 and 7879), not three: province 7756 holds Elko itself, the Humboldt
+  region's main city, so it stays with Nevada.
+- **Twelve-Mile Circle:** Wilmington does not touch New Jersey by land; the war is fought across the river.
+- **Not built yet:** the Hudson Waterfront has no stake, because Jersey City, Hoboken, Newark and Elizabeth share one
+  province (6882), so the stake would hand New York most of New Jersey's industry; it keeps its factory prize until
+  that is decided. Metro East and St. Louis are built, but no dispute uses them: the St. Louis quarrel is not in
+  `data/disputes.toml` yet. Green Bay keeps the Upper Peninsula as its stake.
+- **Corrections from section 9:** Toledo's population is now the north-west corner's 515,169 and Kansas City's
+  Jackson County's 470,454.
+- **Tool changes:** `tools/splits.py` accepts new state IDs in any order in the file (so Maryland's and Missouri's
+  splits could gain parts) and keeps nested province buildings (it had dropped Norfolk's naval base).
+
 ## 7. Decisions
 
 Settled on 2026-12-21.
@@ -866,4 +888,5 @@ answers; none is decided.
    needed); California gets a sixth region, the Far North, for Jefferson; Montana gets no Absaroka region.
 3. Research the Native nations (section 8): a Navajo dossier first, then the Five Tribes, the Lakota and the
    Haudenosaunee sections of their states' dossiers.
-4. Build the dispute stakes first (section 6), then the large states, one release, with an observer run after.
+4. Build the dispute stakes first (section 6; built, see there), then the large states, one release, with an observer
+   run after.
