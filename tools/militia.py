@@ -82,7 +82,9 @@ def build(c) -> None:
         f"modifier = {{ factor = 3 has_idea = {STANDOFF} }} modifier = {{ factor = 0 has_idea = {SPIRIT} }} "
         f"modifier = {{ factor = 0 has_manpower < {s['manpower'] * s['answer_divisions']} }} }}",
         f"\t\ttrigger = {{ NOT = {{ has_idea = {SPIRIT} }} }}",
-        f"\t\t{raise_units(s['answer_divisions'])}", "\t}",
+        # Checked again here: several neighbours can muster on one day, and the option's trigger is read when the
+        # events arrive, before any answer has added the spirit.
+        f"\t\tif = {{ limit = {{ NOT = {{ has_idea = {SPIRIT} }} }} {raise_units(s['answer_divisions'])} }}", "\t}",
         "\toption = {", f"\t\tname = {ns}.1.b", "\t\tai_chance = { base = 35 }", "\t\tadd_war_support = 0.02", "\t}",
         "\toption = {", f"\t\tname = {ns}.1.c", "\t\tai_chance = { base = 40 }", "\t\tadd_stability = 0.01", "\t}",
         "}\n"])
