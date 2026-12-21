@@ -48,8 +48,9 @@ directly from your Steam screenshot library.
 
 ## Later uploads (updates the same item)
 
-Same steps, but in the launcher choose to update the existing item instead of creating one. Subscribers get the
-update automatically the next time Steam updates mods.
+Same steps. The launcher's ID field now comes prefilled with the Workshop ID (3860129801) from the descriptor:
+**leave it as it is**, which makes the upload update the existing item. Do not type the version number into that
+field or any other launcher field. Subscribers get the update automatically the next time Steam updates mods.
 
 **Do not update in the middle of a multiplayer campaign.** An update can break saves, and players on different
 versions cannot join the same game until everyone has restarted Steam and the launcher.
