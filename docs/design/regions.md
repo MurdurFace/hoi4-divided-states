@@ -690,8 +690,8 @@ in a dossier, are marked **(unverified)**.
 The treaties were made with the United States, not with the states. When the federal government stops on
 1 January 1936, the Indian Office's agents, schools, rations and annuities stop with it, and no one holds the treaty
 obligations. The state governments that inherit the reservations were usually the hostile party: Arizona barred
-reservation residents from voting [ARZ][51], and the five Oklahoma tribal governments had been dissolved around
-1906 [OKL]. So every Native nation faces the same choice in 1936: deal with its state, look to a restored Union to
+reservation residents from voting [ARZ][51], and the five Oklahoma tribal governments had been curtailed in 1906 to
+presidentially appointed chiefs [OKL] section 13. So every Native nation faces the same choice in 1936: deal with its state, look to a restored Union to
 honour the treaties, seek a foreign patron, or govern itself.
 
 ### Which can start as a nation
@@ -702,15 +702,18 @@ Only one case meets that test.
 **The Navajo (Diné): a nation at start, proposed.**
 - The largest single reservation and a population that was the clear majority in its own country, with a tribal
   council sitting since 1923, chaired by Thomas Dodge in January 1936 [ARZ][24][25][61].
-- A working economy without Washington: about two million sheep and goats in 1931, half of Navajo cash income
-  [NMX][26], and the oil leases the council was set up to sign **(unverified)**.
+- A working economy without Washington: about two million sheep in 1931, half of Navajo cash income
+  [NMX][26], and the oil leases the council was set up to sign [DIN] section 1.
 - Remote and barely governed by the states, which makes independence at the collapse believable.
 - Its country crosses Arizona, New Mexico and Utah, so it settles "the Navajo question" as one unit [NMX] section 8.
 - Weaknesses to model: the grazing crisis (the range carried a quarter of the herds [NMX][26]), a council created
   by the Interior Department and contested at home **(unverified)**, almost no industry, and the Hopi reservation
   inside its borders (the Hopi and Navajo land dispute is real **(unverified)** and must not be written away).
 - Map: a new region in north-eastern Arizona (from the Northern Plateau's Navajo and Apache counties) and a small one
-  in north-western New Mexico (from the Rio Grande Heartland's McKinley and San Juan counties). The provinces there
+  in north-western New Mexico (from the Rio Grande Heartland's McKinley and San Juan counties). The research found
+  that county lines fit badly: the Western Navajo and Leupp agencies are in Coconino County, the south of Navajo and
+  Apache counties is the Fort Apache reservation, and Gallup is off the reservation and stays with New Mexico
+  [DIN] section 12. Draw the region by provinces on the reservation, not by counties. The provinces there
   are coarse, so this may be one to three provinces. The Hopi mesas could be their own small state inside it if the
   map allows **(unverified)**.
 
@@ -719,7 +722,7 @@ Only one case meets that test.
   minority in their own former nations **(unverified share)**. Their claim is strong (the 1905 Sequoyah referendum,
   56,279 to 9,073 [OKL][18]) but it is a claim to recover, not a government in place.
 - **The Lakota** (South Dakota): large reservations, but cut up by homesteading and dependent on federal rations
-  **(unverified)**; the Black Hills are in settler hands.
+  [SDK] section 13; the Black Hills are in settler hands.
 - **The Haudenosaunee** (New York): sovereignty never surrendered [NYK][37][38], but the land is small reservations
   far apart.
 - **The Pueblos, Red Lake Ojibwe, Seminole and Miccosukee and others**: too small or scattered for a nation.
@@ -729,8 +732,8 @@ Only one case meets that test.
 | Nation | Form | Region | What it does | Evidence |
 | --- | --- | --- | --- | --- |
 | The Five Tribes | Secession movement, replacing the planned Sequoyah movement | A Sequoyah region redrawn around the Cherokee, Muscogee, Seminole, Chickasaw and Choctaw nations (the research found the old proposal spread over three regions) | Grows with unrest in Oklahoma; can revive the 1905 constitution and release Sequoyah as a nation | [OKL][18] and section 12 |
-| The Lakota | Secession movement with a claim | West River reservations in South Dakota; a claim on the Black Hills | The 1868 treaty and the Black Hills claim; collides with Absaroka over the same hills | [SDK][7][58][59]; claim filed 1923 **(unverified)** |
-| The Haudenosaunee | Diplomatic movement, no tag at start | The Iroquois reservations inside New York's regions | Seeks recognition from New York, a restored Union or Britain (an appeal to the Crown, as Deskaheh took to the League of Nations in 1923 **(unverified)**); the dossier's Six Nations Question event | [NYK][37][38][39] |
+| The Lakota | Secession movement with a claim | West River reservations in South Dakota; a claim on the Black Hills | The 1868 treaty and the Black Hills claim; collides with Absaroka over the same hills | [SDK][7][58][59]; claim filed 7 May 1923 [SDK] section 13 |
+| The Haudenosaunee | Diplomatic movement, no tag at start | The Iroquois reservations inside New York's regions | Seeks recognition from New York, a restored Union or Britain (Deskaheh took the Grand River appeal to Geneva in 1923, though against Canada); the dossier's Six Nations Question event | [NYK][37][38][39] and section 13 |
 | The Pueblos, Red Lake, the Seminole and Miccosukee, the O'odham and others | State decisions | Inside their state's regions | Honour the treaty, grant autonomy, or take the land, with the portrayal rules' costs | [NMX][43]; [MIN][54][61]; [FLA][13]; [ARZ] section 1 |
 
 ### A treaty question for every state
@@ -747,6 +750,33 @@ recognition of Washington a real choice for Native nations and a condition in it
 - Native nations are written as governments with interests, not as scenery or as a resource for another nation's
   focus tree.
 - Each needs a dossier or a dossier section with sources before it is built, starting with the Navajo.
+
+### Findings from the Native research (21 December 2026)
+
+The Navajo dossier ([DIN]) and section 13 of the OKL, SDK and NYK dossiers were written for this section. Questions
+they leave for the design, none decided:
+
+- **Navajo.** Without Collier, do the six agencies merge, and where is the capital? The dossier proposes no merger
+  and Fort Defiance, since Window Rock was a Collier choice of 1933 [DIN] section 10. Thomas Dodge chaired the
+  council to 30 March 1936; does he still resign? Does Hoover's Congress pass the boundary act of 14 June 1934
+  (the 1930 and 1933 additions were signed under Hoover)? Should the Hopi be a small separate state? The Navajo
+  are a clear majority on the reservation but not in the five counties around it.
+- **The Five Tribes.** On 1 January 1936 the Cherokee had no chief in office and the Seminole one barely held, so the
+  Sequoyah nation cannot simply take "the chiefs in office". Candidates on record: Ben Dwight (Choctaw), Roley
+  Canard (Creek) and W. W. Hastings (Cherokee, out of Congress since January 1935); Douglas H. Johnston (Chickasaw)
+  was 79 and opposed Sequoyah in 1905 [OKL] section 13. The Tulsa and Sequoyah region leaves out Seminole County
+  (Wewoka, the Seminole core) and the Chickasaw lands around Ada, both in Central Oklahoma. Natives were 7.2
+  percent of the region's people in 1930.
+- **The Lakota.** The movement's home region, Pierre and the West River, holds Pierre, the state capital, which
+  lies east of the Missouri and outside the 1868 line; the region's people are about five-sixths settlers, and the
+  Black Hills had 522 Native residents [SDK] section 13. Either the Lakota movement takes a region drawn on the
+  West River reservations without Pierre, or Pierre moves to an East River region. The 1868 treaty's unceded
+  territory also covers Absaroka's Wyoming and Montana counties, so the collision with Absaroka is wider than the
+  Hills. The Dakota reservations east of the Missouri belong to the state treaty decision, not to this movement.
+- **The Haudenosaunee.** In 1936 there was no single government: the elected Seneca Nation, the Tonawanda chiefs and
+  three councils at Akwesasne stood beside the Grand Council at Onondaga. A restored Union is the likeliest patron,
+  since New York tried to take control of the Six Nations in 1930 and Canada had replaced the Grand River council
+  in 1924 [NYK] section 13. The territories are too small for a region.
 
 ## 9. Findings from the research pass
 
