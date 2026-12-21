@@ -77,8 +77,10 @@ def build(c) -> None:
                 c.errors.append(f"{where}: party {t} is not a generated nation")
         if a == b:
             c.errors.append(f"{where}: both parties are {a}")
-        if d["kind"] not in KINDS or d["grade"] not in ("A", "B"):
-            c.errors.append(f"{where}: kind must be one of {sorted(KINDS)} and grade A or B")
+        if d["kind"] not in KINDS or d["grade"] not in ("A", "B", "C"):
+            c.errors.append(f"{where}: kind must be one of {sorted(KINDS)} and grade A, B or C")
+        if (d["grade"] == "C") != ("by" in d) or d.get("by", a) not in (a, b):
+            c.errors.append(f"{where}: a grade C claim, and only one, needs `by`, one of the parties")
         if not d.get("sources"):
             c.errors.append(f"{where}: no sources")
         for src in d.get("sources", []):
@@ -277,9 +279,14 @@ def build(c) -> None:
             peace = (f"modifier = {{ factor = 0.2 has_war = yes }} "
                      f"modifier = {{ factor = 1.5 has_political_power > 150 }} {BOLD}")
             name = f"{flag(did, 'press')}_{us}"
-            if budget(us):   # a tier 5 state never presses first; it can still answer a claim (event .1)
+            # A grade C claim: only its claimant presses it, and only as an expander or under a government that is
+            # not democratic (docs/design/dynamics.md section 3.3).
+            old = ""
+            if d["grade"] == "C":
+                old = "OR = { has_country_flag = dsa_agenda_expand NOT = { has_government = democratic } }"
+            if budget(us) and d.get("by", us) == us:   # a tier 5 state never presses first; it can answer (event .1)
               dec += [f"\t{name} = {{", "\t\ticon = generic_political_discourse", f"\t\tallowed = {{ tag = {us} }}",
-                    f"\t\tvisible = {{ {open_} NOT = {{ has_country_flag = {flag(did, 'press')} }} {holds(did, them)} }}",
+                    f"\t\tvisible = {{ {open_} NOT = {{ has_country_flag = {flag(did, 'press')} }} {holds(did, them)} {old} }}",
                     f"\t\tavailable = {{ NOT = {{ has_war_with = {them} }} "
                     f"NOT = {{ check_variable = {{ {CLAIMS} > {budget(us) - 1} }} }} }}",
                     f"\t\tcost = {s['press_cost']}", "\t\tfire_only_once = no",

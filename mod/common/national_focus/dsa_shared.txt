@@ -1630,4 +1630,267 @@ focus_tree = {
 		}
 	}
 
+	focus = {
+		id = dsa_ag_weather_the_storm
+		icon = GFX_goal_generic_neutrality_focus
+		x = 66
+		y = 0
+		cost = 7
+		allow_branch = {
+			has_country_flag = dsa_agenda_survive
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_ag_ask_for_protection
+		icon = GFX_goal_generic_defence
+		x = 65
+		y = 1
+		cost = 7
+		prerequisite = { focus = dsa_ag_weather_the_storm }
+		allow_branch = {
+			has_country_flag = dsa_agenda_survive
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			dsa_request_protection = yes
+			add_war_support = 0.03
+		}
+	}
+
+	focus = {
+		id = dsa_ag_home_guard_reserves
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 67
+		y = 1
+		cost = 7
+		prerequisite = { focus = dsa_ag_weather_the_storm }
+		allow_branch = {
+			has_country_flag = dsa_agenda_survive
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			add_manpower = 2000
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = dsa_ag_keep_the_unions_forms
+		icon = GFX_focus_CHL_endorse_the_constitution
+		x = 70
+		y = 0
+		cost = 7
+		allow_branch = {
+			has_country_flag = dsa_agenda_restore
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = dsa_ag_envoys_to_the_restoration
+		icon = GFX_goal_generic_improve_relations
+		x = 69
+		y = 1
+		cost = 7
+		prerequisite = { focus = dsa_ag_keep_the_unions_forms }
+		allow_branch = {
+			has_country_flag = dsa_agenda_restore
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			if = { limit = { has_country_flag = dsa_recognises_washington } dsa_fed_recognised = yes }
+			else_if = { limit = { has_country_flag = dsa_recognises_columbus OHI = { has_country_flag = dsa_columbus_restoration } } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+			else = { add_political_power = 50 }
+		}
+	}
+
+	focus = {
+		id = dsa_ag_the_old_courts_sit
+		icon = GFX_focus_ARG_the_clean_election
+		x = 71
+		y = 1
+		cost = 7
+		prerequisite = { focus = dsa_ag_keep_the_unions_forms }
+		allow_branch = {
+			has_country_flag = dsa_agenda_restore
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = dsa_ag_our_rightful_borders
+		icon = GFX_goal_generic_more_territorial_claims
+		x = 74
+		y = 0
+		cost = 7
+		allow_branch = {
+			has_country_flag = dsa_agenda_expand
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = dsa_ag_a_war_chest
+		icon = GFX_goal_generic_dangerous_deal
+		x = 73
+		y = 1
+		cost = 7
+		prerequisite = { focus = dsa_ag_our_rightful_borders }
+		allow_branch = {
+			has_country_flag = dsa_agenda_expand
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			add_political_power = 75
+		}
+	}
+
+	focus = {
+		id = dsa_ag_mobilise_the_guard
+		icon = GFX_goal_generic_army_doctrines
+		x = 75
+		y = 1
+		cost = 7
+		prerequisite = { focus = dsa_ag_our_rightful_borders }
+		allow_branch = {
+			has_country_flag = dsa_agenda_expand
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			army_experience = 15
+			add_manpower = 2000
+		}
+	}
+
+	focus = {
+		id = dsa_ag_lead_the_region
+		icon = GFX_goal_generic_major_alliance
+		x = 78
+		y = 0
+		cost = 7
+		allow_branch = {
+			has_country_flag = dsa_agenda_build_bloc
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = dsa_ag_a_common_market
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 77
+		y = 1
+		cost = 7
+		prerequisite = { focus = dsa_ag_lead_the_region }
+		allow_branch = {
+			has_country_flag = dsa_agenda_build_bloc
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 0 } }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_ag_a_joint_command
+		icon = GFX_goal_generic_military_deal
+		x = 79
+		y = 1
+		cost = 7
+		prerequisite = { focus = dsa_ag_lead_the_region }
+		allow_branch = {
+			has_country_flag = dsa_agenda_build_bloc
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = dsa_ag_look_to_our_neighbours
+		icon = GFX_goal_generic_alliance
+		x = 82
+		y = 0
+		cost = 7
+		allow_branch = {
+			has_country_flag = dsa_agenda_join_bloc
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			add_political_power = 25
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = dsa_ag_seek_admission
+		icon = GFX_goal_generic_improve_relations
+		x = 81
+		y = 1
+		cost = 7
+		prerequisite = { focus = dsa_ag_look_to_our_neighbours }
+		allow_branch = {
+			has_country_flag = dsa_agenda_join_bloc
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			dsa_request_home_bloc = yes
+		}
+	}
+
+	focus = {
+		id = dsa_ag_trade_with_the_bloc
+		icon = GFX_goal_generic_trade
+		x = 83
+		y = 1
+		cost = 7
+		prerequisite = { focus = dsa_ag_look_to_our_neighbours }
+		allow_branch = {
+			has_country_flag = dsa_agenda_join_bloc
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 0 } }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
 }

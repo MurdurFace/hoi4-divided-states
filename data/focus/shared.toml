@@ -5,7 +5,7 @@
 # Fields: id, name, desc, icon, x, y, cost (in weeks; 10 = 70 days), requires (all of), requires_any (one of),
 # exclusive, filters, allow_branch, available, bypass, reward, ai (base weight) or ai_raw.
 #
-# Layout: politics x 0-14, economy x 17-31, military x 34-46, foreign policy x 49-62.
+# Layout: politics x 0-14, economy x 17-31, military x 34-46, foreign policy x 49-62, agendas x 65-83.
 
 [tree]
 id = "dsa_shared_tree"
@@ -1273,4 +1273,257 @@ set_country_flag = dsa_rejects_washington
 add_ideas = dsa_sovereign_mandate_spirit
 dsa_fed_rejected = yes
 custom_effect_tooltip = dsa_tt_reject_washington
+"""
+
+# ==================================================================== AGENDAS ====
+# One short branch per agenda (docs/design/dynamics.md section 5), shown only to a state holding that agenda's flag
+# (set at the start and when the agenda changes by tools/agendas.py, which also redraws the tree). Each branch has
+# its own columns in x 65-83, since the generator refuses two focuses in one place.
+
+[[focus]]
+id = "dsa_ag_weather_the_storm"
+name = "Weather the Storm"
+desc = "We are too small to win and too poor to buy our way out. Keep the state running, the books balanced and the Guard at home."
+icon = "GFX_goal_generic_neutrality_focus"
+x = 66
+y = 0
+cost = 7
+filters = ["POLITICAL"]
+allow_branch = "has_country_flag = dsa_agenda_survive"
+ai = 20
+reward = """
+add_stability = 0.05
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_ag_ask_for_protection"
+name = "Ask for Protection"
+desc = "Our bloc's leader can guarantee what we cannot defend. Ask, and accept the price."
+icon = "GFX_goal_generic_defence"
+x = 65
+y = 1
+cost = 7
+requires = ["dsa_ag_weather_the_storm"]
+filters = ["POLITICAL"]
+allow_branch = "has_country_flag = dsa_agenda_survive"
+ai = 20
+reward = """
+dsa_request_protection = yes
+add_war_support = 0.03
+"""
+
+[[focus]]
+id = "dsa_ag_home_guard_reserves"
+name = "Home Guard Reserves"
+desc = "Every county raises a reserve company: not an army, but enough to make an invader count the cost."
+icon = "GFX_goal_generic_allies_build_infantry"
+x = 67
+y = 1
+cost = 7
+requires = ["dsa_ag_weather_the_storm"]
+filters = ["POLITICAL"]
+allow_branch = "has_country_flag = dsa_agenda_survive"
+ai = 20
+reward = """
+add_manpower = 2000
+army_experience = 10
+"""
+
+[[focus]]
+id = "dsa_ag_keep_the_unions_forms"
+name = "Keep the Union's Forms"
+desc = "The Union's laws stay on our books, its courts keep sitting and its flag stays on the capitol. When the Union comes back, we will be ready."
+icon = "GFX_focus_CHL_endorse_the_constitution"
+x = 70
+y = 0
+cost = 7
+filters = ["POLITICAL"]
+allow_branch = "has_country_flag = dsa_agenda_restore"
+ai = 20
+reward = """
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_ag_envoys_to_the_restoration"
+name = "Envoys to the Restoration"
+desc = "Send our best people to the restoration we recognise, and make it plain that this state stands with it."
+icon = "GFX_goal_generic_improve_relations"
+x = 69
+y = 1
+cost = 7
+requires = ["dsa_ag_keep_the_unions_forms"]
+filters = ["POLITICAL"]
+allow_branch = "has_country_flag = dsa_agenda_restore"
+ai = 20
+reward = """
+if = { limit = { has_country_flag = dsa_recognises_washington } dsa_fed_recognised = yes }
+else_if = { limit = { has_country_flag = dsa_recognises_columbus OHI = { has_country_flag = dsa_columbus_restoration } } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+else = { add_political_power = 50 }
+"""
+
+[[focus]]
+id = "dsa_ag_the_old_courts_sit"
+name = "The Old Courts Sit"
+desc = "Federal judges who stayed are asked to keep hearing cases under state commission, so the law does not stop at the old Union's death."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 71
+y = 1
+cost = 7
+requires = ["dsa_ag_keep_the_unions_forms"]
+filters = ["POLITICAL"]
+allow_branch = "has_country_flag = dsa_agenda_restore"
+ai = 20
+reward = """
+add_stability = 0.05
+"""
+
+[[focus]]
+id = "dsa_ag_our_rightful_borders"
+name = "Our Rightful Borders"
+desc = "Every line on the map was drawn by a Congress that no longer exists. Ours will be drawn by us."
+icon = "GFX_goal_generic_more_territorial_claims"
+x = 74
+y = 0
+cost = 7
+filters = ["POLITICAL"]
+allow_branch = "has_country_flag = dsa_agenda_expand"
+ai = 20
+reward = """
+add_war_support = 0.05
+"""
+
+[[focus]]
+id = "dsa_ag_a_war_chest"
+name = "A War Chest"
+desc = "Claims cost money and patience. Set aside both before we press them."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 73
+y = 1
+cost = 7
+requires = ["dsa_ag_our_rightful_borders"]
+filters = ["POLITICAL"]
+allow_branch = "has_country_flag = dsa_agenda_expand"
+ai = 20
+reward = """
+add_political_power = 75
+"""
+
+[[focus]]
+id = "dsa_ag_mobilise_the_guard"
+name = "Mobilise the Guard"
+desc = "Call the Guard to summer camp early and keep it there. A claim is only as good as the men behind it."
+icon = "GFX_goal_generic_army_doctrines"
+x = 75
+y = 1
+cost = 7
+requires = ["dsa_ag_our_rightful_borders"]
+filters = ["POLITICAL"]
+allow_branch = "has_country_flag = dsa_agenda_expand"
+ai = 20
+reward = """
+army_experience = 15
+add_manpower = 2000
+"""
+
+[[focus]]
+id = "dsa_ag_lead_the_region"
+name = "Lead the Region"
+desc = "Our neighbours look to us for markets, credit and protection. It is time we acted the part."
+icon = "GFX_goal_generic_major_alliance"
+x = 78
+y = 0
+cost = 7
+filters = ["POLITICAL"]
+allow_branch = "has_country_flag = dsa_agenda_build_bloc"
+ai = 20
+reward = """
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_ag_a_common_market"
+name = "A Common Market"
+desc = "Open our markets to the bloc and let its trade run through our cities."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 77
+y = 1
+cost = 7
+requires = ["dsa_ag_lead_the_region"]
+filters = ["POLITICAL"]
+allow_branch = "has_country_flag = dsa_agenda_build_bloc"
+ai = 20
+reward = """
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = industrial_complex size > 0 } }
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_ag_a_joint_command"
+name = "A Joint Command"
+desc = "Staff officers from every member under one roof, planning one defence."
+icon = "GFX_goal_generic_military_deal"
+x = 79
+y = 1
+cost = 7
+requires = ["dsa_ag_lead_the_region"]
+filters = ["POLITICAL"]
+allow_branch = "has_country_flag = dsa_agenda_build_bloc"
+ai = 20
+reward = """
+army_experience = 15
+"""
+
+[[focus]]
+id = "dsa_ag_look_to_our_neighbours"
+name = "Look to Our Neighbours"
+desc = "Our future lies with the states around us, not alone."
+icon = "GFX_goal_generic_alliance"
+x = 82
+y = 0
+cost = 7
+filters = ["POLITICAL"]
+allow_branch = "has_country_flag = dsa_agenda_join_bloc"
+ai = 20
+reward = """
+add_political_power = 25
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_ag_seek_admission"
+name = "Seek Admission"
+desc = "Send delegates to our bloc's leader and ask to be let in."
+icon = "GFX_goal_generic_improve_relations"
+x = 81
+y = 1
+cost = 7
+requires = ["dsa_ag_look_to_our_neighbours"]
+filters = ["POLITICAL"]
+allow_branch = "has_country_flag = dsa_agenda_join_bloc"
+ai = 20
+reward = """
+dsa_request_home_bloc = yes
+"""
+
+[[focus]]
+id = "dsa_ag_trade_with_the_bloc"
+name = "Trade with the Bloc"
+desc = "Our farms and mills sell to our neighbours. Make the trade easier and build for it."
+icon = "GFX_goal_generic_trade"
+x = 83
+y = 1
+cost = 7
+requires = ["dsa_ag_look_to_our_neighbours"]
+filters = ["POLITICAL"]
+allow_branch = "has_country_flag = dsa_agenda_join_bloc"
+ai = 20
+reward = """
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = industrial_complex size > 0 } }
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
 """

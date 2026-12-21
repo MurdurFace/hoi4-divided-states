@@ -1,0 +1,56 @@
+add_namespace = dsa_columbus
+
+country_event = {
+	id = dsa_columbus.1
+	title = dsa_columbus.1.t
+	desc = dsa_columbus.1.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_columbus.1.a
+		ai_chance = { base = 60 modifier = { factor = 0.3 has_country_flag = dsa_agenda_build_bloc } }
+		trigger = { is_in_faction = no OHI = { is_faction_leader = yes } }
+		OHI = { add_to_faction = ROOT }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		log = "DSA-LOG [GetDateText] joined the Columbus Compact [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_columbus.1.b
+		ai_chance = { base = 40 }
+	}
+}
+
+country_event = {
+	id = dsa_columbus.2
+	title = dsa_columbus.2.t
+	desc = dsa_columbus.2.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_columbus.2.a
+		ai_chance = { base = 1 }
+	}
+}
+
+country_event = {
+	id = dsa_columbus.3
+	title = dsa_columbus.3.t
+	desc = dsa_columbus.3.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_columbus.3.a
+		ai_chance = { base = 20 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.5 } } }
+		if = { limit = { is_faction_leader = yes } dismantle_faction = yes } else_if = { limit = { is_in_faction = yes } leave_faction = yes }
+		FROM = { add_to_faction = ROOT }
+		if = { limit = { tag = OHI } clr_country_flag = dsa_columbus_restoration }
+		log = "DSA-LOG [GetDateText] submitted to the other restoration [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_columbus.3.b
+		ai_chance = { base = 40 }
+		create_wargoal = { type = topple_government target = FROM }
+		FROM = { create_wargoal = { type = topple_government target = ROOT } }
+		log = "DSA-LOG [GetDateText] refused the other restoration [ROOT.GetTag]"
+	}
+}

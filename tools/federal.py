@@ -116,6 +116,9 @@ def build(c, union_states: list[int]) -> None:
             f"\t\t\tevery_state = {{ limit = {{ {p}_is_union_state = yes }} add_core_of = ROOT }}",
             "\t\t\tadd_stability = 0.10", "\t\t\tadd_war_support = 0.10",
             f"\t\t\tevery_country = {{ limit = {{ {p}_is_state_nation = yes NOT = {{ tag = {FED} }} }} country_event = {{ id = {p}_compact.2 }} }}",
+            # Ohio's rival restoration must answer (tools/columbus.py).
+            f"\t\t\tif = {{ limit = {{ country_exists = OHI OHI = {{ has_country_flag = {p}_columbus_restoration }} "
+            f"NOT = {{ is_in_faction_with = OHI }} }} OHI = {{ country_event = {{ id = {p}_columbus.3 days = 2 }} }} }}",
             "\t\t}", "\t\tai_will_do = { base = 50 }", "\t}"]
     c.loc += [f' {proclaim}: "Proclaim the Restored Union"',
               f' {proclaim}_desc: "With the Compact behind us and the continent\'s consent, Washington declares the United States of America restored, with a claim to every state of the old Union."']
@@ -133,7 +136,8 @@ def build(c, union_states: list[int]) -> None:
     rec = f"{p}_recognise_washington_decision"
     wdec = [f"{wcat} = {{", f"\t{rec} = {{", "\t\ticon = generic_political_discourse",
             f"\t\tvisible = {{ NOT = {{ has_country_flag = {p}_recognises_washington }} }}",
-            f"\t\tavailable = {{ country_exists = {FED} NOT = {{ has_country_flag = {p}_defied_washington }} }}",
+            f"\t\tavailable = {{ country_exists = {FED} NOT = {{ has_country_flag = {p}_defied_washington }} "
+            f"NOT = {{ has_country_flag = {p}_recognises_columbus }} }}",
             f"\t\tcustom_cost_trigger = {{ OR = {{ AND = {{ has_country_flag = {p}_rejects_washington "
             f"has_political_power > {2 * s['recognise_cost'] - 1} }} AND = {{ NOT = {{ has_country_flag = {p}_rejects_washington }} "
             f"has_political_power > {s['recognise_cost'] - 1} }} }} }}",
@@ -149,7 +153,7 @@ def build(c, union_states: list[int]) -> None:
             # The AI takes any decision with a weight above zero, so every survive and join state recognised Washington
             # within five days in the first 0.6 run. Now only restorers do it freely; others need a neighbour pressing
             # a claim on them (a case to send to Washington), and expanders never do.
-            "\t\tai_will_do = { base = 0 modifier = { add = 5 has_country_flag = dsa_agenda_restore } "
+            "\t\tai_will_do = { base = 0 modifier = { add = 5 has_country_flag = dsa_agenda_restore NOT = { tag = OHI } } "
             f"modifier = {{ add = 2 has_country_flag = {p}_pressed_upon OR = {{ has_country_flag = dsa_agenda_survive "
             "has_country_flag = dsa_agenda_join_bloc has_country_flag = dsa_agenda_build_bloc } } "
             "modifier = { factor = 0 has_country_flag = dsa_agenda_expand } }", "\t}", "}"]
