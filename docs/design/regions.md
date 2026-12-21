@@ -236,10 +236,10 @@ Research, 1930 census ([MSO] section 12): St. Louis 1,085,470; The Bootheel 228,
 | --- | --- | --- | --- | --- |
 | New Orleans and the River Mouth | Orleans, Jefferson, St. Bernard, Plaquemines | New Orleans (458,762) | The port, Perez's parishes and the sulphur | [LOU][24][44][28][50][2][10][46] |
 | Baton Rouge and the Florida Parishes | East Baton Rouge and the parishes east of the river to the Pearl | Baton Rouge (30,729) | The capital and the Standard Oil refinery | [LOU][26][33][2][42][57]; "Florida Parishes" **(unverified)** |
-| Acadiana and the South-West | Lafayette, St. Martin, Vermilion, Acadia, Calcasieu, Terrebonne, Lafourche | Lafayette | The French-speaking parishes; rice and coastal oil | [LOU][61][33][32] |
+| The Acadian Parishes | Lafayette, St. Martin, Vermilion, Acadia, Calcasieu, Terrebonne, Lafourche | Lafayette | The French-speaking parishes; rice and coastal oil | [LOU][61][33][32] |
 | North Louisiana | Caddo (Shreveport), Ouachita (Monroe), Rapides (Alexandria) | Shreveport (76,655) | The Protestant north; gas, Barksdale, Delta Air | [LOU][25][52]; the divide **(unverified)** |
 
-Research, 1930 census ([LOU] section 12): New Orleans and the River Mouth 541,103; Baton Rouge and the Florida Parishes 309,476 (redrawn: adds five river parishes that could go to Acadiana instead); Acadiana and the South-West 487,513 ("Acadiana" dates from 1946 to 1971 and needs a period name; Lake Charles is its largest town); North Louisiana 763,501.
+Research, 1930 census ([LOU] section 12): New Orleans and the River Mouth 541,103; Baton Rouge and the Florida Parishes 309,476 (redrawn: adds five river parishes that could go to Acadiana instead); The Acadian Parishes 487,513 (renamed: "Acadiana" dates from 1946 to 1971; Lake Charles is its largest town); North Louisiana 763,501.
 
 ### Mississippi (MSP), base state 370
 
@@ -414,7 +414,7 @@ Research, 1930 census ([GRG] section 12): Atlanta and the Piedmont 1,491,750 (51
 | Region | Covers | Main city | Why | Evidence |
 | --- | --- | --- | --- | --- |
 | The Upcountry | Greenville, Spartanburg, Anderson, York, Lancaster | Greenville (29,154) | The textile belt and its mill villages | [SCA][6][7][42][43][50] |
-| The Midlands and Pee Dee | Richland, Lexington, Aiken, Florence, Hartsville, Sumter | Columbia (capital, 51,581) | The capital, Pacific Mills, tobacco | [SCA][6][42][44][50]; joining the Pee Dee to the Midlands is **design** |
+| Columbia and the Pee Dee | Richland, Lexington, Aiken, Florence, Hartsville, Sumter | Columbia (capital, 51,581) | The capital, Pacific Mills, tobacco | [SCA][6][42][44][50]; joining the Pee Dee to Columbia is **design** |
 | Charleston and the Santee | Charleston, Berkeley, Georgetown, Dorchester | Charleston (62,265) | The port, the Navy Yard, Santee Cooper | [SCA][6][7][29][30][35][45][47][61] |
 | Beaufort and the Lower Savannah | Beaufort, Jasper, Hampton, Colleton; Parris Island | Beaufort **(unverified)** | **Stake** of the Savannah River mouth and islands; the Marine depot | [SCA][37]; [GRG][5] |
 
@@ -423,7 +423,7 @@ The dossier records only the Piedmont and the lowcountry; the four-way split is 
 Muscle Shoals is in Alabama, a few miles south of the Tennessee line [TEN][34][59], so its region belongs to
 Alabama's table, not Tennessee's.
 
-Research, 1930 census ([SCA] section 12): The Upcountry 766,088 (everything above the fall line, the 1930s Up Country); The Midlands and Pee Dee 644,991 ("Midlands" is later; "Columbia and the Pee Dee" fits the period); Charleston and the Santee 198,894; Beaufort and the Lower Savannah 128,792 (adds Allendale, Barnwell and Bamberg).
+Research, 1930 census ([SCA] section 12): The Upcountry 766,088 (everything above the fall line, the 1930s Up Country); Columbia and the Pee Dee 644,991 (renamed: "Midlands" is later); Charleston and the Santee 198,894; Beaufort and the Lower Savannah 128,792 (adds Allendale, Barnwell and Bamberg).
 
 #### The Pacific, the North and New England
 
@@ -447,12 +447,12 @@ Research, 1930 census ([CAL] section 12): Bay Area 1,492,890; Central Valley and
 | Region | Covers | Main city | Why | Evidence |
 | --- | --- | --- | --- | --- |
 | Greater Boston | Suffolk, Middlesex, Essex, Norfolk | Boston (781,188) | The port, the Fore River yard, the Boston Navy Yard | [NWE][4][40][50][51] |
-| South Coast | Bristol, Plymouth, Barnstable (Fall River, New Bedford, Cape Cod) | Fall River (115,274) | Mill and fishing towns | [NWE][4][18] |
+| The Old Colony | Bristol, Plymouth, Barnstable (Fall River, New Bedford, Cape Cod) | Fall River (115,274) | Mill and fishing towns | [NWE][4][18] |
 | Central and Western Massachusetts | Worcester, Hampden, Hampshire, Franklin, Berkshire | Springfield (149,900) | The Springfield Armory and the valley arms trade; Worcester (195,311) | [NWE][4][43][46]; joining Worcester to the valley is **design** |
 
 The agent proposed Worcester as a fourth region; with seven provinces three is the limit.
 
-Research, 1930 census ([NWE] section 12): Greater Boston 2,611,926; South Coast 567,837 ("the Old Colony" is the 1930s name); Central and Western Massachusetts 1,069,851 (Worcester is the larger city).
+Research, 1930 census ([NWE] section 12): Greater Boston 2,611,926; The Old Colony 567,837 (the 1930s name for the south-east; South Coast is later); Central and Western Massachusetts 1,069,851 (Worcester is the larger city).
 
 ### Maine (MNE), state 1082 (12 provinces)
 
@@ -491,11 +491,11 @@ Research, 1930 census ([NWE] section 12): Hartford and the Valley 532,312; The S
 | Detroit | Wayne, Oakland, Macomb | Detroit (1,568,662) | The auto metropolis, the Rouge, Great Lakes Steel | [MCH][2][29][47][48][52][66] |
 | Flint, Saginaw and the North | Genesee, Saginaw, Bay, Midland, the Thumb, the northern Lower Peninsula | Flint (156,492) | GM's heartland and Dow | [MCH][2][32][46][49] |
 | West Michigan | Kent, Ottawa, Muskegon, Kalamazoo | Grand Rapids (168,592) | The Dutch west and Vandenberg's city | [MCH][2][30][55] |
-| Lansing and the Southern Tier | Ingham, Jackson, Calhoun, Hillsdale, Lenawee, Monroe | Lansing (78,397, capital) | The capital and the counties facing Toledo | [MCH][2][57] |
+| Lansing and Southern Michigan | Ingham, Jackson, Calhoun, Hillsdale, Lenawee, Monroe | Lansing (78,397, capital) | The capital and the counties facing Toledo | [MCH][2][57] |
 
 The dossier records only Detroit against outstate and the Upper Peninsula; the rest is **design**.
 
-Research, 1930 census ([MCH] section 12): Detroit 2,177,343; Flint, Saginaw and the North 880,582 (the north alone, 228,283, is the first to split off if ever allowed); West Michigan 805,614; Lansing and the Southern Tier 660,110 ("Southern Tier" is a New York term: rename). The Upper Peninsula holds 318,676.
+Research, 1930 census ([MCH] section 12): Detroit 2,177,343; Flint, Saginaw and the North 880,582 (the north alone, 228,283, is the first to split off if ever allowed); West Michigan 805,614; Lansing and Southern Michigan 660,110 (renamed: "Southern Tier" is a New York term). The Upper Peninsula holds 318,676.
 
 ### Ohio (OHI), base state 261; Toledo (1089) is already split off
 
@@ -550,13 +550,13 @@ Research, 1930 census ([IOW] section 12): Central Iowa 1,004,502; Eastern Iowa 8
 | Region | Covers | Main city | Why | Evidence |
 | --- | --- | --- | --- | --- |
 | The Mountains | West of the Blue Ridge, the Qualla Boundary | Asheville (50,193) | Republican mountains, the Cherokee, Pelley's headquarters | [NCA][4][6][7][17][62] |
-| Charlotte and the Mill Crescent | Mecklenburg, Gaston, Cabarrus | Charlotte (82,675) | Duke Power, Cannon, the Loray strike | [NCA][4][23][31][33] |
-| Triad and Triangle | Forsyth, Guilford, Durham, Wake | Raleigh (37,379, capital); Winston-Salem (75,274) | Tobacco, furniture, Burlington Mills | [NCA][4][16][29][30][32] |
+| Charlotte and the Mill Country | Mecklenburg, Gaston, Cabarrus | Charlotte (82,675) | Duke Power, Cannon, the Loray strike | [NCA][4][23][31][33] |
+| The Tobacco Piedmont | Forsyth, Guilford, Durham, Wake | Raleigh (37,379, capital); Winston-Salem (75,274) | Tobacco, furniture, Burlington Mills | [NCA][4][16][29][30][32] |
 | Coastal Plain | East of the fall line: Wilmington, Rocky Mount, Fayetteville and Fort Bragg | Wilmington | Tobacco farms, the Coast Line, the port | [NCA][28][34][37][47][61] |
 
 Splitting the Piedmont in two is **design**.
 
-Research, 1930 census ([NCA] section 12): The Mountains 363,867; Charlotte and the Mill Crescent 700,092; Triad and Triangle 926,022; Coastal Plain 1,180,295 (Wilmington 32,270). The 1939 guide has only three divisions; the Piedmont split follows the line between cotton mills and tobacco but stays design, and both names are anachronistic (suggested: "Charlotte and the Mill Country", "The Tobacco Piedmont").
+Research, 1930 census ([NCA] section 12): The Mountains 363,867; Charlotte and the Mill Country 700,092; The Tobacco Piedmont 926,022; Coastal Plain 1,180,295 (Wilmington 32,270). The 1939 guide has only three divisions; the Piedmont split follows the line between cotton mills and tobacco but stays design, and both names are anachronistic (suggested: "Charlotte and the Mill Country", "The Tobacco Piedmont").
 
 ### Kansas (KNS), base state 383
 
@@ -758,9 +758,11 @@ every dispute stake survived. Points that need a decision before building:
    Virginia's Kanawha (the capital, the chemical valley and the mine-war counties) each hold together and stay.
    Texas's Red River stake was the exception: it had grown to all of West Texas. Settled: the stake is now the
    eleven Red River counties (406,388), and West Texas with the Trans-Pecos is its own region.
-2. **Delaware's capital region** is Kent and Sussex (Dover), not the region carrying both disputes.
-3. **Anachronistic names** to replace: Acadiana, the Midlands, the Triangle and Triad, Lansing's "Southern Tier",
-   South Coast (the Old Colony), Central Jersey.
+2. **Delaware's capital stays at Dover.** Settled: Kent and Sussex is the capital region, so losing Wilmington to a
+   dispute costs Delaware its industry but not its existence.
+3. **Names later than 1936 are replaced.** Settled: The Acadian Parishes (was Acadiana), Columbia and the Pee Dee (the
+   Midlands), The Tobacco Piedmont (Triad and Triangle), Charlotte and the Mill Country (the Mill Crescent), Lansing
+   and Southern Michigan (the Southern Tier), The Old Colony (South Coast). Trenton and the Raritan keeps its name.
 4. **Map checks still to do:** which counties Toledo's and Kansas City's provinces cover, the Arizona Strip line at the
    Grand Canyon, eastern Elko for Eastern Nevada, and whether the small stake regions (Beaufort, Chattanooga, the
    Colorado River) get at least two provinces.
