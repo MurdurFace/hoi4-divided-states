@@ -320,6 +320,35 @@ Web sources read in this session
 76. Wikipedia, "West River (South Dakota)": https://en.wikipedia.org/wiki/West_River_(South_Dakota)
 77. Wikipedia, "East River (South Dakota)" (county list; Pierre on the east bank): https://en.wikipedia.org/wiki/East_River_(South_Dakota)
 78. Wikipedia, "Black Hills" (northern, central and southern Hills by county): https://en.wikipedia.org/wiki/Black_Hills
+79. Richmond L. Clow, "Tribal Populations in Transition: Sioux Reservations and Federal Policy, 1934-1965", *South Dakota History* 19:3, South Dakota State Historical Society: https://www.sdhspress.com/journal/south-dakota-history-19-3/tribal-populations-in-transition-sioux-reservations-and-federal-policy-1934-1965/vol-19-no-3-tribal-populations-in-transition.pdf
+80. US Supreme Court, *United States v. Sioux Nation of Indians*, 448 U.S. 371 (1980), Legal Information Institute text: https://www.law.cornell.edu/supremecourt/text/448/371
+81. Theodore H. Haas, *Ten Years of Tribal Government under I.R.A.* (US Indian Service, 1947), Table A (IRA elections, votes and populations): https://thorpe.law.ou.edu/IRA/IRAbook/tribalgovpt1tblA.htm
+82. Haas, *Ten Years of Tribal Government under I.R.A.*, Table B (constitutions and charters approved): https://thorpe.law.ou.edu/IRA/IRAbook/tblB2.htm
+83. Haas, *Ten Years of Tribal Government under I.R.A.*, Table D (tribes not under the IRA): https://thorpe.law.ou.edu/IRA/IRAbook/nonIRAtbl.htm
+84. US Census Bureau, *The Indian Population of the United States and Alaska* (1937), chapter 1, Table 8, "Indian population by counties: 1890 to 1930", South Dakota page (read from the scan): https://www2.census.gov/library/publications/decennial/1930/population-indians/1930sr-indians-ch01.pdf
+85. Constitution and By-laws of the Oglala Sioux Tribe of the Pine Ridge Reservation, approved 15 January 1936, with certification of adoption: https://thorpe.law.ou.edu/IRA/ogcons.html
+86. South Dakota State Archives, Indian Archives Project, "Great Sioux Reservation" guide: https://history.sd.gov/Archives/forms/indian%20archives/Indian%20Archives%20Project/greatsioux.pdf
+87. South Dakota State Archives, Indian Archives Project, "Pine Ridge Agency" guide (lists the 1936 constitution in its holdings): https://history.sd.gov/Archives/forms/indian%20archives/Indian%20Archives%20Project/pineridge.pdf
+88. South Dakota Department of Tribal Relations, "Oglala Sioux Tribe": https://sdtribalrelations.sd.gov/tribes/Oglala-Sioux-Tribe.aspx
+89. Wikipedia, "Great Sioux Reservation": https://en.wikipedia.org/wiki/Great_Sioux_Reservation
+90. Treaty with the Sioux and Arapaho, 1868 (Fort Laramie), Avalon Project, Yale Law School: https://avalon.law.yale.edu/19th_century/nt001.asp
+91. Wikipedia, "Treaty of Fort Laramie (1868)": https://en.wikipedia.org/wiki/Treaty_of_Fort_Laramie_(1868)
+92. Wikipedia, "Cheyenne River Indian Reservation": https://en.wikipedia.org/wiki/Cheyenne_River_Indian_Reservation
+93. Wikipedia, "Standing Rock Indian Reservation": https://en.wikipedia.org/wiki/Standing_Rock_Indian_Reservation
+94. Wikipedia, "Lower Brule Indian Reservation": https://en.wikipedia.org/wiki/Lower_Brule_Indian_Reservation
+95. Wikipedia, "Crow Creek Indian Reservation": https://en.wikipedia.org/wiki/Crow_Creek_Indian_Reservation
+96. Wikipedia, "Yankton Indian Reservation": https://en.wikipedia.org/wiki/Yankton_Indian_Reservation
+97. Wikipedia, "Lake Traverse Indian Reservation": https://en.wikipedia.org/wiki/Lake_Traverse_Indian_Reservation
+98. Wikipedia, "Flandreau Santee Sioux Tribe": https://en.wikipedia.org/wiki/Flandreau_Santee_Sioux_Tribe
+99. Wikipedia, "Bennett County, South Dakota": https://en.wikipedia.org/wiki/Bennett_County,_South_Dakota
+100. Theodore Roosevelt, Proclamation 526, "Opening Sioux Lands, the Rosebud Reservation, South Dakota", 13 May 1904, American Presidency Project: https://www.presidency.ucsb.edu/documents/proclamation-526-opening-sioux-lands-the-rosebud-reservation-south-dakota
+101. North Dakota Studies (State Historical Society of North Dakota), "1910 Opening of Standing Rock Reservation": https://www.ndstudies.gov/gr8/node/176
+102. Wikipedia, "Luther Standing Bear": https://en.wikipedia.org/wiki/Luther_Standing_Bear
+103. Henry M. Teller, Report of the Secretary of the Interior (1883), on Courts of Indian Offenses, Teaching American History: https://teachingamericanhistory.org/document/courts-of-indian-offenses/
+104. US National Library of Medicine, Native Voices timeline, "1883: Courts of Indian Offenses established": https://www.nlm.nih.gov/nativevoices/timeline/364.html
+105. Wikipedia, "Rapid City Indian School": https://en.wikipedia.org/wiki/Rapid_City_Indian_School
+106. South Dakota Public Broadcasting, "Report on Native American boarding schools identifies 30 South Dakota sites", 11 May 2022: https://listen.sdpb.org/politics/2022-05-11/report-on-native-american-boarding-schools-identifies-30-south-dakota-sites
+107. David J. Wishart, "Reservations", *Encyclopedia of the Great Plains*: https://plainshumanities.unl.edu/encyclopedia/doc/egp.na.096.html
 
 Located but not readable in this session (start here on a second pass)
 - Charles Rambow, "The Ku Klux Klan in the 1920s: A Concentration on the Black Hills", *South Dakota History* 4:1 (1973): https://www.sdhspress.com/journal/south-dakota-history-4-1/the-ku-klux-klan-in-the-1920s-a-concentration-on-the-black-hills/vol-04-no-1-the-ku-klux-klan-in-the-1920s.pdf
@@ -412,3 +441,163 @@ few thousand.
 - **Brookings, Kingsbury, Miner, Sanborn, Jerauld**: on the line between the two East River regions; placed in the South-East. Brookings and Kingsbury could go north with Watertown and Huron.
 - **Beadle (Huron)**: placed in the North-East with the Chicago and North Western towns; it could be the northern edge of the South-East.
 - **Buffalo, Hyde, Hand, Sully**: thinly settled East River counties near Pierre; placed in the North-East. Sully and Hyde could join Hughes in the capital's region.
+
+## 13. Native nations: the Lakota
+Research pass, 21 December 2026, for the Lakota secession movement in docs/design/regions.md section 8. Real history
+as of 1 January 1936 unless marked **Alt-history**. New sources are [79] to [107] in section 11. "Lakota" is used for
+the western (Teton) bands; the reservations east of the Missouri are Dakota and Nakota (Yankton, Yanktonai, Santee,
+Sisseton and Wahpeton) [92][95][96][97][98].
+
+### The reservations
+In 1930 the census counted **21,833 Indians in South Dakota, 3.2 percent of the state** (this replaces the
+"roughly 22,000 **(unverified)**" in section 1) [84]. The census gives Indians by county, not by reservation; the
+Indian Service counted enrolled members per agency for the IRA elections of 1934 and 1935, and those counts include
+members living off the reservation [81]. Both are given. Areas are modern figures unless stated; 1936 acreages
+were not found.
+
+| Reservation | People and bands | Counties in 1930 (Indians / total population) [84][75] | Agency count, 1934 to 1935 [81] | Area | Opened to settlers |
+| --- | --- | --- | --- | --- | --- |
+| Pine Ridge | Oglala Lakota [58] | Shannon 3,115 / 4,058; Washington 1,501 / 1,827 (both unorganised, inside the reservation); Bennett 1,246 / 4,590; Washabaugh 866 / 2,474 (shared with Rosebud); a strip of Sheridan County, Nebraska, added in 1904 [58] | 8,370 | about 1.7 million acres today [86][88][107] | Bennett County opened by the Act of 27 May 1910 and organised in 1912; open settlement ended by a secretarial order of 10 June 1936 [99] |
+| Rosebud | Sicangu (Brulé) Lakota [59] | Todd 2,775 / 5,898 (unorganised, inside the reservation); Mellette 1,471 / 5,293; Tripp 473; Gregory 415 [59][84] | 6,362 | 1,970 square miles of reservation and trust land today [59] | Gregory County, about 382,000 acres, proclaimed 13 May 1904 [100]; Tripp County by the Act of 2 March 1907 and the 1908 lottery (114,769 applicants for about 6,000 claims); a further act of 1910 [59] |
+| Cheyenne River | Minneconjou, Sans Arc (Itazipco), Two Kettle (Oohenunpa) and Blackfoot (Sihasapa) Lakota [92] | Dewey 1,650 / 6,476; Ziebach 830 / 4,039; Armstrong 57 / 80 [84] | 3,288 | 4,267 square miles today [92] | Sale of unallotted land authorised in 1908, opened by Taft's proclamation of 1909 [92]; settlement from 1910 [101] |
+| Standing Rock (South Dakota part) | Hunkpapa and Sihasapa Lakota, Yanktonai Dakota [93] | Corson 1,850 / 9,535; slivers of Dewey and Ziebach [84][93] | 2,098 in South Dakota, 1,677 in North Dakota | 3,572 square miles in both states today [93] | Act of 29 May 1908; the council had agreed to 29 townships (668,160 acres), about half of what Congress wanted; opened 1910 [101] |
+| Lower Brule | Lower Brule (Sicangu) Lakota [94] | Lyman 353 / 6,335; Stanley 113 [84][94] | 603 | 207 square miles today [94] | not found |
+| Crow Creek | Mdewakanton Dakota, sent there after the Minnesota war of 1862, with Yanktonai [95] | Buffalo 721 / 1,931; parts of Hughes and Hyde [84][95] | 953 | about 125,600 acres today [95] | not found |
+| Yankton | Ihanktonwan (Yankton) Dakota, treaty of 1858 [96] | Charles Mix 1,544 / 16,703 [84] | 2,018 | eastern 60 percent of Charles Mix County within its boundary [96] | not found **(unverified)** that most of it was sold in the 1890s |
+| Lake Traverse (Sisseton) | Sisseton and Wahpeton Dakota, treaty of 22 April 1867 [97] | Roberts 982 / 15,782; Marshall 359; Day 204; also Grant and Codington, and two North Dakota counties [84][97] | 2,658 | 108,589 acres today [97] | not found |
+| Flandreau | Santee (Mdewakanton) Dakota [98] | Moody 219 / 9,603 [84] | 345 | 2,500 acres [98] | not a treaty reservation **(unverified)** |
+
+- **Where the people were.** The 1930 figures put **16,918 Indians (77 percent of the state's) in the Pierre and the
+  West River region** of section 12, where they were 15.8 percent of its 106,925 people; **522 in the Black Hills
+  region** (0.8 percent of its population, 300 of them in Pennington County); and about 4,400 east of the river [84]
+  (my sums). Indians were a majority only in Shannon (77 percent), Washington (82) and tiny Armstrong, and close to
+  half in Todd (47) [84][75].
+- **How much land was lost.** The 1868 reservation lost the Black Hills, 7.7 million acres, in 1877 [58]. The 1889 act
+  split the rest into five reservations and opened about 9 million acres, half of what remained [89]. Allotment then
+  gave families individual holdings (160 acres under the Dawes Act, 320 at Standing Rock) [58][93], and the surplus
+  acts of 1904 to 1910 sold the unallotted land of Gregory, Tripp, Mellette, Bennett and the northern Cheyenne River
+  and Standing Rock country to homesteaders [59][92][99][100][101]. The result was a checkerboard of Indian and white
+  land [107]. A total for land in Indian hands in 1936 was not found **(unverified)**.
+
+### Tribal government in 1936
+- **Before the IRA.** The agency superintendent governed; the tribes had councils and claims bodies of their own. The
+  **Black Hills Treaty Council**, loosely organised "for decades", was the most important claims organisation; any
+  descendant of a band at the 1868 treaty could join, and it had sixteen hundred members on the western reservations
+  by 1937 [79]. The **Wounded Knee survivors' association** sought compensation, and a bill for it was before the 74th
+  Congress (H.R. 11778) [79]. At Yankton the **business and claims committee** served as the government [79].
+  Reservation business councils before 1934 at Pine Ridge and elsewhere are **(unverified)**: no source opened here
+  describes them.
+- **The IRA votes (real history).** Cheyenne River (653 to 459), Lower Brule, Flandreau, Pine Ridge (1,169 to 1,095),
+  Rosebud (843 to 424), Yankton and Standing Rock voted to accept the Act, all on 27 October 1934 except Lower Brule
+  (15 December); Crow Creek (87 to 246, 15 December) and Sisseton (266 to 335, 6 April 1935) rejected it [81]. Only
+  five adopted IRA constitutions: Rosebud, Cheyenne River, Lower Brule, Pine Ridge and Flandreau [79][82]. Clow counts
+  Yankton and Standing Rock as rejecting the IRA [79]; Haas shows both voting to accept but never organising, and
+  Sisseton organising only in 1946 [81][83].
+- **The constitutions (real history).** Rosebud approved 20 December 1935 by Haas [82] but 23 November 1935 by the
+  Rosebud page [59] (probably vote and approval dates; **(unverified)** which is which); Cheyenne River 27 December
+  1935; Lower Brule 27 November 1935 by Haas [82] but ratified 11 July 1936 by its page [94]; Flandreau 24 April 1936
+  [82][98]. **The Oglala Sioux constitution of 15 January 1936 [58] is confirmed**: adopted 1,348 to 1,041 in a vote
+  of 14 December 1935 and approved by Secretary Ickes on 15 January 1936 [85][87][88]. It set up a council from
+  eight farm-district communities, one member per 300 people, with a president and vice president elected at large,
+  and amendments subject to the Secretary's approval [85]. So on 1 January 1936 the Oglala had voted but the
+  constitution was not yet in force.
+- **The split.** Opponents said agency staff pressed relief workers to campaign for the Act; treaty and claims groups
+  feared the new councils would take over the claims and argued that old debts should be settled first [79].
+- **Named people from the records.** Sam La Point of Rosebud spoke for the IRA at the 1934 Senate hearings; Eugene
+  Little of Rosebud and Spotted Owl of Pine Ridge spoke for the Black Hills Treaty Council in 1937; Walter Bull Man of
+  Rosebud blamed the IRA for hunger; J. E. High Hawk of Cheyenne River and Sampson Renville and Simon J. Kirk of
+  Sisseton testified in the 1940s [79]. Their offices and dates of birth were not found. **The council presidents or
+  chairmen in office on 1 January 1936 were not found** for any reservation, nor the first Oglala president of 1936.
+- **Lore note.** With no Collier and no IRA, the votes of 1934 and 1935 never happen. On 1 January 1936 every
+  reservation has an unpaid agency superintendent, whatever councils it had before 1934, and the treaty and claims
+  groups, who were the IRA's opponents and now hold the field.
+
+### The treaty and the Black Hills
+- **The 1868 line.** Article 2 of the Fort Laramie treaty (signed from 29 April to 6 November 1868) set the reservation
+  from the Missouri where the 46th parallel crosses it, along the northern line of Nebraska, west to the 104th
+  meridian, north to the 46th parallel and back east, for the Indians' "absolute and undisturbed use and occupation"
+  [90][91]. Article 12 required three-quarters of adult men to sign any cession; Article 16 made the country north of
+  the North Platte and east of the Bighorn summits "unceded Indian territory" [80][90].
+- **In modern map terms.** The reservation is all of South Dakota west of the Missouri: every county of the Pierre and
+  the West River region except Hughes (Pierre is on the east bank [77]) and all six Black Hills counties [86][89]. It
+  also took in part of Nebraska [89]; which part (the land north of the Niobrara added to Nebraska later) is
+  **(unverified)**. The 46th parallel runs a little north of the North Dakota line, so a strip of southern North Dakota
+  is inside **(unverified)**. Wyoming and Montana were not reservation land, but the Article 16 unceded territory
+  covers north-eastern Wyoming and south-eastern Montana [90][91].
+- **The taking.** The Act of 15 August 1876 stopped all subsistence until the Sioux ceded the Hills; the Act of
+  28 February 1877 (19 Stat. 254) took them, without the three-quarters signatures, leaving the bands "completely
+  dependent for survival on rations" [57][80].
+- **The claim (confirms the 1923 date).** A special jurisdictional act of 3 June 1920 let the Sioux sue, and they filed
+  in the Court of Claims in 1923 [80], on **7 May 1923** [79]. In January 1936 it was pending. The court dismissed it
+  in 1942 and the Supreme Court denied review in 1943 [80] (Clow dates the final ruling 1944 [79]; [80] is preferred).
+  The tribes' lawyer who began it is named Richard Case on [57]; his first name is **(unverified)**.
+
+### Economy and conditions
+- **Rations and leases.** Rations had been the basis of life since 1877 [80]. In the 1920s the western reservations
+  lived on lease rents and land sales more than wages: at Standing Rock in 1926, $112 of $167 income per head was
+  unearned [79]. Families sold cattle in the war boom and leased the empty range to white operators, many of whom
+  defaulted after 1920 [79].
+- **Depression and drought.** Pine Ridge families were eating their horses in the winter of 1926 to 1927. Relief cases
+  on five reservations rose from 530 people before 1929 to 1,953 in 1933; the Red Cross fed Pine Ridge after the crash;
+  Yankton income per head fell to $1.28 in 1933, down 98 percent from 1926 [79]. By 1937 Pine Ridge had no horses left
+  and people carried firewood on their backs; the winter of 1936 to 1937 and influenza killed many [79].
+- **Work relief (real history, absent in the lore).** Indian Emergency Conservation Work, the CCC Indian Division,
+  gave many Sioux their first wages; by 1939 and 1940, 95 percent of Rosebud people received some federal relief [79].
+  In the lore none of it exists: the reservations enter 1936 on falling rations and lapsed leases.
+
+### People
+- **Henry Standing Bear** (about 1874 to 17 October 1953), Oglala, Carlisle from 1883, a founder of the Society of
+  American Indians, organiser of the Crazy Horse Memorial Association from 1933. An 1883 photograph exists [61].
+- **Luther Standing Bear** (December 1868, Rosebud, to 20 February 1939, Huntington Beach), Carlisle 1879, author of
+  *My People the Sioux* (1928) and *Land of the Spotted Eagle* (1933), back at Pine Ridge in 1931 after twenty years;
+  living and acting in California in the 1930s, co-founder of the Indian Actors Association in 1936. Portraits exist
+  [102].
+- **Nicholas Black Elk** (1 December 1863 to 19 August 1950), wounded at Wounded Knee, Catholic from 1904 and a
+  catechist, *Black Elk Speaks* (1932), from 1934 a Lakota show in the Black Hills [62]. Photographs exist.
+- **Ben Reifel** (born 1906, Rosebud), Indian Service officer at Pine Ridge and Pierre (section 2) [63].
+- **Dewey Beard**, Wounded Knee survivor, and the treaty councilmen above [56][79].
+- Photo licences for all of these are **(unverified)**.
+
+### Sensitive history
+- **Wounded Knee** (29 December 1890) and the **Canton asylum** are in section 9 [56][60].
+- **Religion.** Secretary Teller's report of 1883 called for ending the Sun Dance and the influence of medicine men,
+  with jail or cut rations as punishment [103]; Courts of Indian Offenses prosecuted ceremonies, and leaders were
+  imprisoned [104]. When enforcement ended is **(unverified)** (general knowledge says a 1934 circular from Collier,
+  which in the lore is never issued).
+- **Boarding schools.** South Dakota had 30 boarding schools, the fourth most of any state [106]. The Rapid City Indian
+  School (1898 to 1933, then the Sioux Sanatorium) recorded at least 45 child deaths [105][106]. Children's names
+  belong to those records, not to invented events.
+- **Allotment** is above: land sold under acts the tribes did not approve, then leased for little.
+
+### Design notes (alt-history)
+- **Regions.** The movement lives in **Pierre and the West River**, which holds all five western reservations and
+  77 percent of the state's Indians, but Native people are only about one in six of that region [84]. Its claim
+  region is **The Black Hills**, with almost no Native residents [84]. Crow Creek, Yankton, Sisseton and Flandreau lie
+  in the two East River regions and are Dakota, not Lakota [95][96][97][98]: state decisions, not this movement.
+- **Contradiction 1: the capital.** Section 12 put Hughes County and Pierre in the West River region. If the movement
+  wins and the region is released, South Dakota loses its capital, and Pierre was never treaty land (east bank)
+  [77][90]. Options: move Hughes to the North-East (the alternative section 12 already names), or release a nation that
+  takes the region but cedes Hughes back by event.
+- **Contradiction 2: the majority.** Releasing the whole region hands about 90,000 settlers and their ranches to a
+  Lakota government [75][84]. Winning should carry the treaty council's terms for them (leases, land titles) and
+  West River unrest, per the portrayal rules.
+- **What winning means.** A Lakota government (the name and leaders from the treaty councils on record [79]) holding
+  the West River reservations with cores there, and the 1868 line as its claim. Ideology: the treaty councils were
+  "philosophically conservative" [79], so non-aligned fits better than any revolutionary label (design judgement).
+- **Absaroka.** The collision is wider than the Hills: Article 16's unceded territory covers Absaroka's Wyoming and
+  Montana counties too [90][54]. Movements.md's rule (the first nation to exist takes the second-host demand, the other
+  gets a grade C claim) still works; the Lakota could also get a weak claim on Absaroka's Wyoming region.
+- **Other hosts.** Standing Rock and Pine Ridge cross into North Dakota and Nebraska [93][58]; regions.md section 8 lists
+  South Dakota only.
+- **Washington.** The claim is in the Court of Claims in Washington [80], so a restored Union can promise to hear it,
+  which fits regions.md's treaty question.
+
+### Verification
+1. 1930 Indian population 21,833, and every county figure, read from the census scan [84]. Confirmed.
+2. IRA votes, dates and agency counts [81]; constitution dates [82][83]. Confirmed as printed; the Rosebud and Lower
+   Brule dates disagree between sources.
+3. Oglala constitution: vote of 14 December 1935, 1,348 to 1,041, approved 15 January 1936 [85][87][88]. Confirmed.
+4. Black Hills claim filed 1923 [80], on 7 May 1923 [79]; dismissed 1942, review denied 1943 [80]. Confirmed; regions.md's
+   **(unverified)** can be removed.
+5. 1868 boundary and Articles 12 and 16 [90]. Confirmed; the North Dakota strip and the Nebraska area remain unverified.
+6. Not found: council heads on 1 January 1936, land in Indian hands in 1936, 1936 acreages, photo licences.
