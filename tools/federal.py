@@ -35,7 +35,8 @@ def build(c, union_states: list[int]) -> None:
                f"{p}_fed_recognised = {{\n\t{add(s['recognised'])}\n}}\n",
                f"{p}_fed_rejected = {{\n\t{add(s['rejected'])}\n}}\n",
                f"{p}_fed_monthly = {{\n"
-               f"\tif = {{ limit = {{ has_stability > 0.4 }} add_to_variable = {{ var = {legit} value = {s['monthly_gain']} }} }}\n"
+               f"\tadd_to_variable = {{ var = {legit} value = {s['monthly_gain']} }}\n"
+               f"\tif = {{ limit = {{ has_stability > {s['stable_above']} }} add_to_variable = {{ var = {legit} value = {s['stable_gain']} }} }}\n"
                f"\tif = {{ limit = {{ is_faction_leader = yes }}\n"
                f"\t\tset_temp_variable = {{ var = members value = num_faction_members }}\n"
                f"\t\tmultiply_temp_variable = {{ var = members value = {s['member_gain']} }}\n"
