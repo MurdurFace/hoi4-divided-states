@@ -163,7 +163,7 @@ def frame(title: str, subtitle: str, body: Image.Image) -> Image.Image:
     d.text((W // 2, 46), title, font=font(42), fill=INK, anchor="mm")
     d.text((W // 2, 92), subtitle, font=font(20), fill=GOLD, anchor="mm")
     d.line([(60, 118), (W - 60, 118)], fill=GOLD, width=2)
-    img.paste(body, ((W - body.width) // 2, 130))
+    img.paste(body, ((W - body.width) // 2, 130 + max(0, (H - 140 - body.height) // 2)))
     return img
 
 
@@ -202,8 +202,14 @@ def main() -> None:
 
     # 3. The governors
     people = [(t, n) for t, n in nations.items() if (ROOT / "assets" / "portraits" / f"{t}.tga").exists()]
-    cols = 11
     pw, ph = 118, 159
+
+    def fit_for(n: int) -> float:
+        rows_ = -(-len(people) // n)
+        return min((W - 80) / (n * (pw + 14)), (H - 150) / (rows_ * (ph + 34)), 1.0)
+
+    # The column count (7 to 15) that makes the portraits largest; a gap in the last row costs a little.
+    cols = max(range(7, 16), key=lambda n: fit_for(n) - 0.01 * ((-len(people)) % n))
     rows = (len(people) + cols - 1) // cols
     body = Image.new("RGB", (cols * (pw + 14), rows * (ph + 34)), PAPER)
     d = ImageDraw.Draw(body)
@@ -214,8 +220,9 @@ def main() -> None:
         d.text((x + pw // 2, y + ph + 9), short_name(n["leader"]),
                font=f, fill=INK, anchor="mm")
         d.text((x + pw // 2, y + ph + 23), n["name"].replace("District of Columbia", "D.C."), font=f, fill=GOLD, anchor="mm")
-    if body.height > H - 150:
-        body = body.resize((int(body.width * (H - 150) / body.height), H - 150), Image.LANCZOS)
+    fit = min((W - 80) / body.width, (H - 150) / body.height, 1.0)
+    if fit < 1:
+        body = body.resize((int(body.width * fit), int(body.height * fit)), Image.LANCZOS)
     frame("Real 1936 Governments", "Every state starts under the governor in office on 1 January 1936", body).save(
         OUT / "governors.jpg", quality=88)
 
