@@ -201,14 +201,16 @@ Every state starts with one to six generic "Guard" divisions sized by population
 inherited federal units), and most have exactly one, all on the same template. Armies that small and that alike give
 the AI's `strength_ratio` weights little to go on and give states no reason to arm. Two changes fix that.
 
-- **The Guard muster (0.5).** On 1 January 1936 every state fields its own share of the 1936 National Guard, from
+- **The Guard muster (built in 0.5.0, untested in game).** On 1 January 1936 every state fields its own share of the 1936 National Guard, from
   `data/guard.toml`, one cited entry per state like `data/forces.toml`, in place of the population formula. Units
   are State Guard regiments and brigades (under-strength infantry, a little artillery), plus Guard cavalry where the
-  dossier records it. A state
-  whose Guard division the base game already places there is not given it twice. For a multi-state division
-  (section 3.5) each state gets its own regiments, and the headquarters state keeps the division's name.
-- **Calling out the militia (0.5).** A Militia decision raises two militia divisions (poorly armed infantry) for
-  manpower, political power and a year of "Militia Under Arms" (less stability and factory output, more war
+  dossier records it. The base game's 18 Guard divisions, which it places by corps area (Pennsylvania's 28th in
+  Maryland, the 41st in California), are dropped. For a multi-state division (section 3.5) each state gets its own
+  regiments, and the headquarters state's brigades carry the division's name. Coast artillery, engineers, tank
+  companies and naval militia are not modelled yet. Starting armies fall from 658 battalions to 455 and now differ:
+  Texas has 37, New York 41, Nevada and New Hampshire 2 each.
+- **Calling out the militia (built in 0.5.0, untested in game).** A Militia decision raises two militia divisions
+  (poorly armed infantry) for manpower, political power and a year of "Militia Under Arms" (less stability and factory output, more war
   support). It is cheaper during a standoff. Each neighbouring state is told and answers: raise its own militia,
   protest, or keep calm. This is the arms race: one state's muster gives its neighbours a reason to muster, and a
   state with more men on the line is likelier to press, hold and escalate its disputes.

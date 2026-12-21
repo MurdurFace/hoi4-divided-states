@@ -12,6 +12,10 @@ Paste the newest entry into the Workshop change notes box when uploading.
   - After 120 days of war the attacker is offered an armistice, and a side close to collapse can concede the dispute.
   - The winner and loser each get a spirit for two years, and a settled dispute stays closed for five.
 - The AI presses and fights disputes it expects to win, and backs down from ones it expects to lose.
+- Every state now starts with its own 1936 National Guard from the research files, regiment by regiment: Guard
+  brigades and regiments with their field artillery, and Guard cavalry where it existed. This replaces the same
+  generic division for everyone and the base game's Guard divisions, several of which sat in the wrong state.
+  Armies now differ a lot: Texas fields two brigades and two cavalry regiments, Nevada one police company.
 - Every state can call out its militia: two poorly armed divisions for political power, manpower and a year of
   "Militia Under Arms". Every neighbour hears of it and may answer in kind. The AI musters when it is in a standoff,
   at war, or next to a state that already has.
