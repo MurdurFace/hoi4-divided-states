@@ -436,6 +436,7 @@ Research, 1930 census ([SCA] section 12): The Upcountry 766,088 (everything abov
 | Southern California | Los Angeles, Long Beach, Orange, San Diego, Ventura, Santa Barbara, the Riverside and San Bernardino basin, Imperial | Los Angeles (1,238,048) | The open-shop south: the fleet anchorage, the aircraft makers, the oil fields | [CAL][2][25][40][41][45][55][56][57][58][59][70] |
 | Tahoe and the Sierra | Lake Tahoe and the Truckee, the eastern Sierra, Owens Valley and the Pine Creek tungsten | Bishop **design** | The Nevada front: the Truckee and Tahoe water and Nevada's Honey Lake claim | [CAL][101]; [NEV][36][40] |
 | The Colorado Desert | The Mojave and the California bank of the Colorado at Parker Dam | Needles **design** | The Arizona front: Parker Dam, which Arizona's Guard has already blocked; the 1936 border posts | [CAL][64][117] |
+| The Far North | Del Norte, Siskiyou, Modoc | Yreka | California's half of the Jefferson movement, which named Yreka its provisional capital in 1941; taken out of Central Valley and the North | [CAL][88]; [ORE][59] |
 
 California gets five regions, the other exception to the cap, so each eastern neighbour (Nevada and Arizona) faces
 its own region. No regional population figures in the dossier.
@@ -663,7 +664,8 @@ pair, one region per party, for those six.
 
 Settled on 2026-12-21.
 
-1. **Texas and California get five regions.** Every other state keeps the cap of four.
+1. **Texas and California get five regions.** Every other state keeps the cap of four. California later gained a
+   sixth, the Far North, for the Jefferson movement ([movements.md](movements.md), "Secession movements (0.7)").
 2. **Delaware splits in two at the canal.** Wilmington and New Castle carries both of its disputes.
 3. **Disputes that run both ways get a pair of stakes**, one region per party (Red River, Raton, the Oyster Wars,
    the Savannah, the Ohio line, St. Louis).
@@ -790,8 +792,7 @@ every dispute stake survived. Points that need a decision before building:
 1. Settle the findings in section 9.
 2. Design the six new secession movements, each tied to its regions. Drafted in [movements.md](movements.md),
    "Secession movements (0.7)": Sequoyah keeps the Tulsa and Sequoyah region as drawn (section 8's redraw is not
-   needed), and two border questions wait on a decision (a Far North region for Jefferson in California, and no
-   Absaroka region in Montana).
+   needed); California gets a sixth region, the Far North, for Jefferson; Montana gets no Absaroka region.
 3. Research the Native nations (section 8): a Navajo dossier first, then the Five Tribes, the Lakota and the
    Haudenosaunee sections of their states' dossiers.
 4. Build the dispute stakes first (section 6), then the large states, one release, with an observer run after.
