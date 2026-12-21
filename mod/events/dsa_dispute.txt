@@ -112,6 +112,66 @@ country_event = {
 }
 
 country_event = {
+	id = dsa_dispute.16
+	title = dsa_dispute.16.t
+	desc = dsa_dispute.16.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.16.a
+		ai_chance = { base = 25 modifier = { factor = 2 OKL = { strength_ratio = { tag = TEX ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] red_river event 6 option a by [ROOT.GetTag]"
+		TEX = { country_event = { id = dsa_dispute.17 days = 1 } }
+		log = "DSA-LOG [GetDateText] red_river bloc ruling for OKL by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.16.b
+		ai_chance = { base = 25 modifier = { factor = 2 TEX = { strength_ratio = { tag = OKL ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] red_river event 6 option b by [ROOT.GetTag]"
+		OKL = { country_event = { id = dsa_dispute.17 days = 1 } }
+		log = "DSA-LOG [GetDateText] red_river bloc ruling for TEX by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.16.c
+		ai_chance = { base = 35 modifier = { factor = 2 has_country_flag = dsa_agenda_build_bloc } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] red_river event 6 option c by [ROOT.GetTag]"
+		dsa_dsp_red_river_settle = yes
+		set_global_flag = { flag = dsa_dsp_red_river_settled value = 1 days = 1095 }
+		add_political_power = -50
+		log = "DSA-LOG [GetDateText] red_river bloc compact ordered by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.16.stay
+		ai_chance = { base = 15 modifier = { factor = 2 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] red_river event 6 option stay by [ROOT.GetTag]"
+		add_stability = -0.02
+		log = "DSA-LOG [GetDateText] red_river bloc leader stayed out [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_dispute.17
+	title = dsa_dispute.17.t
+	desc = dsa_dispute.17.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.17.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 2 has_country_flag = dsa_agenda_join_bloc } }
+		log = "DSA-LOG [GetDateText] red_river event 7 option a by [ROOT.GetTag]"
+		if = { limit = { tag = OKL } TEX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } OKL = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] red_river won without war TEX lost OKL" dsa_dsp_red_river_settle = yes } else = { OKL = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } TEX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] red_river won without war OKL lost TEX" dsa_dsp_red_river_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.17.b
+		ai_chance = { base = 50 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] red_river event 7 option b by [ROOT.GetTag]"
+		log = "DSA-LOG [GetDateText] red_river left the bloc [ROOT.GetTag]"
+		leave_faction = yes
+		FROM = { if = { limit = { has_country_flag = dsa_agenda_build_bloc num_faction_members < 2 } dsa_set_agenda_expand = yes } }
+	}
+}
+
+country_event = {
 	id = dsa_dispute.21
 	title = dsa_dispute.21.t
 	desc = dsa_dispute.21.d
@@ -219,6 +279,66 @@ country_event = {
 		log = "DSA-LOG [GetDateText] parker_dam event 5 option b by [ROOT.GetTag]"
 		set_country_flag = { flag = dsa_dsp_parker_dam_no_surrender value = 1 days = 60 }
 		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = dsa_dispute.26
+	title = dsa_dispute.26.t
+	desc = dsa_dispute.26.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.26.a
+		ai_chance = { base = 25 modifier = { factor = 2 ARZ = { strength_ratio = { tag = CAL ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] parker_dam event 6 option a by [ROOT.GetTag]"
+		CAL = { country_event = { id = dsa_dispute.27 days = 1 } }
+		log = "DSA-LOG [GetDateText] parker_dam bloc ruling for ARZ by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.26.b
+		ai_chance = { base = 25 modifier = { factor = 2 CAL = { strength_ratio = { tag = ARZ ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] parker_dam event 6 option b by [ROOT.GetTag]"
+		ARZ = { country_event = { id = dsa_dispute.27 days = 1 } }
+		log = "DSA-LOG [GetDateText] parker_dam bloc ruling for CAL by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.26.c
+		ai_chance = { base = 35 modifier = { factor = 2 has_country_flag = dsa_agenda_build_bloc } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] parker_dam event 6 option c by [ROOT.GetTag]"
+		dsa_dsp_parker_dam_settle = yes
+		set_global_flag = { flag = dsa_dsp_parker_dam_settled value = 1 days = 1095 }
+		add_political_power = -50
+		log = "DSA-LOG [GetDateText] parker_dam bloc compact ordered by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.26.stay
+		ai_chance = { base = 15 modifier = { factor = 2 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] parker_dam event 6 option stay by [ROOT.GetTag]"
+		add_stability = -0.02
+		log = "DSA-LOG [GetDateText] parker_dam bloc leader stayed out [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_dispute.27
+	title = dsa_dispute.27.t
+	desc = dsa_dispute.27.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.27.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 2 has_country_flag = dsa_agenda_join_bloc } }
+		log = "DSA-LOG [GetDateText] parker_dam event 7 option a by [ROOT.GetTag]"
+		if = { limit = { tag = ARZ } CAL = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } ARZ = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] parker_dam won without war CAL lost ARZ" dsa_dsp_parker_dam_settle = yes } else = { ARZ = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } CAL = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] parker_dam won without war ARZ lost CAL" dsa_dsp_parker_dam_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.27.b
+		ai_chance = { base = 50 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] parker_dam event 7 option b by [ROOT.GetTag]"
+		log = "DSA-LOG [GetDateText] parker_dam left the bloc [ROOT.GetTag]"
+		leave_faction = yes
+		FROM = { if = { limit = { has_country_flag = dsa_agenda_build_bloc num_faction_members < 2 } dsa_set_agenda_expand = yes } }
 	}
 }
 
@@ -334,6 +454,66 @@ country_event = {
 }
 
 country_event = {
+	id = dsa_dispute.36
+	title = dsa_dispute.36.t
+	desc = dsa_dispute.36.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.36.a
+		ai_chance = { base = 25 modifier = { factor = 2 NMX = { strength_ratio = { tag = CLR ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] raton_pass event 6 option a by [ROOT.GetTag]"
+		CLR = { country_event = { id = dsa_dispute.37 days = 1 } }
+		log = "DSA-LOG [GetDateText] raton_pass bloc ruling for NMX by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.36.b
+		ai_chance = { base = 25 modifier = { factor = 2 CLR = { strength_ratio = { tag = NMX ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] raton_pass event 6 option b by [ROOT.GetTag]"
+		NMX = { country_event = { id = dsa_dispute.37 days = 1 } }
+		log = "DSA-LOG [GetDateText] raton_pass bloc ruling for CLR by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.36.c
+		ai_chance = { base = 35 modifier = { factor = 2 has_country_flag = dsa_agenda_build_bloc } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] raton_pass event 6 option c by [ROOT.GetTag]"
+		dsa_dsp_raton_pass_settle = yes
+		set_global_flag = { flag = dsa_dsp_raton_pass_settled value = 1 days = 1095 }
+		add_political_power = -50
+		log = "DSA-LOG [GetDateText] raton_pass bloc compact ordered by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.36.stay
+		ai_chance = { base = 15 modifier = { factor = 2 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] raton_pass event 6 option stay by [ROOT.GetTag]"
+		add_stability = -0.02
+		log = "DSA-LOG [GetDateText] raton_pass bloc leader stayed out [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_dispute.37
+	title = dsa_dispute.37.t
+	desc = dsa_dispute.37.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.37.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 2 has_country_flag = dsa_agenda_join_bloc } }
+		log = "DSA-LOG [GetDateText] raton_pass event 7 option a by [ROOT.GetTag]"
+		if = { limit = { tag = NMX } CLR = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NMX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] raton_pass won without war CLR lost NMX" dsa_dsp_raton_pass_settle = yes } else = { NMX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } CLR = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] raton_pass won without war NMX lost CLR" dsa_dsp_raton_pass_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.37.b
+		ai_chance = { base = 50 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] raton_pass event 7 option b by [ROOT.GetTag]"
+		log = "DSA-LOG [GetDateText] raton_pass left the bloc [ROOT.GetTag]"
+		leave_faction = yes
+		FROM = { if = { limit = { has_country_flag = dsa_agenda_build_bloc num_faction_members < 2 } dsa_set_agenda_expand = yes } }
+	}
+}
+
+country_event = {
 	id = dsa_dispute.41
 	title = dsa_dispute.41.t
 	desc = dsa_dispute.41.d
@@ -441,6 +621,66 @@ country_event = {
 		log = "DSA-LOG [GetDateText] oyster_wars event 5 option b by [ROOT.GetTag]"
 		set_country_flag = { flag = dsa_dsp_oyster_wars_no_surrender value = 1 days = 60 }
 		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = dsa_dispute.46
+	title = dsa_dispute.46.t
+	desc = dsa_dispute.46.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.46.a
+		ai_chance = { base = 25 modifier = { factor = 2 MRY = { strength_ratio = { tag = VIR ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] oyster_wars event 6 option a by [ROOT.GetTag]"
+		VIR = { country_event = { id = dsa_dispute.47 days = 1 } }
+		log = "DSA-LOG [GetDateText] oyster_wars bloc ruling for MRY by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.46.b
+		ai_chance = { base = 25 modifier = { factor = 2 VIR = { strength_ratio = { tag = MRY ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] oyster_wars event 6 option b by [ROOT.GetTag]"
+		MRY = { country_event = { id = dsa_dispute.47 days = 1 } }
+		log = "DSA-LOG [GetDateText] oyster_wars bloc ruling for VIR by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.46.c
+		ai_chance = { base = 35 modifier = { factor = 2 has_country_flag = dsa_agenda_build_bloc } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] oyster_wars event 6 option c by [ROOT.GetTag]"
+		dsa_dsp_oyster_wars_settle = yes
+		set_global_flag = { flag = dsa_dsp_oyster_wars_settled value = 1 days = 1095 }
+		add_political_power = -50
+		log = "DSA-LOG [GetDateText] oyster_wars bloc compact ordered by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.46.stay
+		ai_chance = { base = 15 modifier = { factor = 2 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] oyster_wars event 6 option stay by [ROOT.GetTag]"
+		add_stability = -0.02
+		log = "DSA-LOG [GetDateText] oyster_wars bloc leader stayed out [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_dispute.47
+	title = dsa_dispute.47.t
+	desc = dsa_dispute.47.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.47.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 2 has_country_flag = dsa_agenda_join_bloc } }
+		log = "DSA-LOG [GetDateText] oyster_wars event 7 option a by [ROOT.GetTag]"
+		if = { limit = { tag = MRY } VIR = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MRY = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] oyster_wars won without war VIR lost MRY" dsa_dsp_oyster_wars_settle = yes } else = { MRY = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } VIR = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] oyster_wars won without war MRY lost VIR" dsa_dsp_oyster_wars_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.47.b
+		ai_chance = { base = 50 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] oyster_wars event 7 option b by [ROOT.GetTag]"
+		log = "DSA-LOG [GetDateText] oyster_wars left the bloc [ROOT.GetTag]"
+		leave_faction = yes
+		FROM = { if = { limit = { has_country_flag = dsa_agenda_build_bloc num_faction_members < 2 } dsa_set_agenda_expand = yes } }
 	}
 }
 
@@ -556,6 +796,66 @@ country_event = {
 }
 
 country_event = {
+	id = dsa_dispute.56
+	title = dsa_dispute.56.t
+	desc = dsa_dispute.56.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.56.a
+		ai_chance = { base = 25 modifier = { factor = 2 NJE = { strength_ratio = { tag = DEL ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] twelve_mile_circle event 6 option a by [ROOT.GetTag]"
+		DEL = { country_event = { id = dsa_dispute.57 days = 1 } }
+		log = "DSA-LOG [GetDateText] twelve_mile_circle bloc ruling for NJE by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.56.b
+		ai_chance = { base = 25 modifier = { factor = 2 DEL = { strength_ratio = { tag = NJE ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] twelve_mile_circle event 6 option b by [ROOT.GetTag]"
+		NJE = { country_event = { id = dsa_dispute.57 days = 1 } }
+		log = "DSA-LOG [GetDateText] twelve_mile_circle bloc ruling for DEL by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.56.c
+		ai_chance = { base = 35 modifier = { factor = 2 has_country_flag = dsa_agenda_build_bloc } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] twelve_mile_circle event 6 option c by [ROOT.GetTag]"
+		dsa_dsp_twelve_mile_circle_settle = yes
+		set_global_flag = { flag = dsa_dsp_twelve_mile_circle_settled value = 1 days = 1095 }
+		add_political_power = -50
+		log = "DSA-LOG [GetDateText] twelve_mile_circle bloc compact ordered by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.56.stay
+		ai_chance = { base = 15 modifier = { factor = 2 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] twelve_mile_circle event 6 option stay by [ROOT.GetTag]"
+		add_stability = -0.02
+		log = "DSA-LOG [GetDateText] twelve_mile_circle bloc leader stayed out [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_dispute.57
+	title = dsa_dispute.57.t
+	desc = dsa_dispute.57.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.57.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 2 has_country_flag = dsa_agenda_join_bloc } }
+		log = "DSA-LOG [GetDateText] twelve_mile_circle event 7 option a by [ROOT.GetTag]"
+		if = { limit = { tag = NJE } DEL = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NJE = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] twelve_mile_circle won without war DEL lost NJE" dsa_dsp_twelve_mile_circle_settle = yes } else = { NJE = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } DEL = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] twelve_mile_circle won without war NJE lost DEL" dsa_dsp_twelve_mile_circle_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.57.b
+		ai_chance = { base = 50 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] twelve_mile_circle event 7 option b by [ROOT.GetTag]"
+		log = "DSA-LOG [GetDateText] twelve_mile_circle left the bloc [ROOT.GetTag]"
+		leave_faction = yes
+		FROM = { if = { limit = { has_country_flag = dsa_agenda_build_bloc num_faction_members < 2 } dsa_set_agenda_expand = yes } }
+	}
+}
+
+country_event = {
 	id = dsa_dispute.61
 	title = dsa_dispute.61.t
 	desc = dsa_dispute.61.d
@@ -663,6 +963,66 @@ country_event = {
 		log = "DSA-LOG [GetDateText] toledo_strip event 5 option b by [ROOT.GetTag]"
 		set_country_flag = { flag = dsa_dsp_toledo_strip_no_surrender value = 1 days = 60 }
 		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = dsa_dispute.66
+	title = dsa_dispute.66.t
+	desc = dsa_dispute.66.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.66.a
+		ai_chance = { base = 25 modifier = { factor = 2 MCH = { strength_ratio = { tag = OHI ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] toledo_strip event 6 option a by [ROOT.GetTag]"
+		OHI = { country_event = { id = dsa_dispute.67 days = 1 } }
+		log = "DSA-LOG [GetDateText] toledo_strip bloc ruling for MCH by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.66.b
+		ai_chance = { base = 25 modifier = { factor = 2 OHI = { strength_ratio = { tag = MCH ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] toledo_strip event 6 option b by [ROOT.GetTag]"
+		MCH = { country_event = { id = dsa_dispute.67 days = 1 } }
+		log = "DSA-LOG [GetDateText] toledo_strip bloc ruling for OHI by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.66.c
+		ai_chance = { base = 35 modifier = { factor = 2 has_country_flag = dsa_agenda_build_bloc } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] toledo_strip event 6 option c by [ROOT.GetTag]"
+		dsa_dsp_toledo_strip_settle = yes
+		set_global_flag = { flag = dsa_dsp_toledo_strip_settled value = 1 days = 1095 }
+		add_political_power = -50
+		log = "DSA-LOG [GetDateText] toledo_strip bloc compact ordered by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.66.stay
+		ai_chance = { base = 15 modifier = { factor = 2 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] toledo_strip event 6 option stay by [ROOT.GetTag]"
+		add_stability = -0.02
+		log = "DSA-LOG [GetDateText] toledo_strip bloc leader stayed out [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_dispute.67
+	title = dsa_dispute.67.t
+	desc = dsa_dispute.67.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.67.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 2 has_country_flag = dsa_agenda_join_bloc } }
+		log = "DSA-LOG [GetDateText] toledo_strip event 7 option a by [ROOT.GetTag]"
+		if = { limit = { tag = MCH } OHI = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MCH = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] toledo_strip won without war OHI lost MCH" dsa_dsp_toledo_strip_settle = yes } else = { MCH = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } OHI = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] toledo_strip won without war MCH lost OHI" dsa_dsp_toledo_strip_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.67.b
+		ai_chance = { base = 50 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] toledo_strip event 7 option b by [ROOT.GetTag]"
+		log = "DSA-LOG [GetDateText] toledo_strip left the bloc [ROOT.GetTag]"
+		leave_faction = yes
+		FROM = { if = { limit = { has_country_flag = dsa_agenda_build_bloc num_faction_members < 2 } dsa_set_agenda_expand = yes } }
 	}
 }
 
@@ -778,6 +1138,66 @@ country_event = {
 }
 
 country_event = {
+	id = dsa_dispute.76
+	title = dsa_dispute.76.t
+	desc = dsa_dispute.76.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.76.a
+		ai_chance = { base = 25 modifier = { factor = 2 WSC = { strength_ratio = { tag = MCH ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] green_bay event 6 option a by [ROOT.GetTag]"
+		MCH = { country_event = { id = dsa_dispute.77 days = 1 } }
+		log = "DSA-LOG [GetDateText] green_bay bloc ruling for WSC by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.76.b
+		ai_chance = { base = 25 modifier = { factor = 2 MCH = { strength_ratio = { tag = WSC ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] green_bay event 6 option b by [ROOT.GetTag]"
+		WSC = { country_event = { id = dsa_dispute.77 days = 1 } }
+		log = "DSA-LOG [GetDateText] green_bay bloc ruling for MCH by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.76.c
+		ai_chance = { base = 35 modifier = { factor = 2 has_country_flag = dsa_agenda_build_bloc } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] green_bay event 6 option c by [ROOT.GetTag]"
+		dsa_dsp_green_bay_settle = yes
+		set_global_flag = { flag = dsa_dsp_green_bay_settled value = 1 days = 1095 }
+		add_political_power = -50
+		log = "DSA-LOG [GetDateText] green_bay bloc compact ordered by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.76.stay
+		ai_chance = { base = 15 modifier = { factor = 2 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] green_bay event 6 option stay by [ROOT.GetTag]"
+		add_stability = -0.02
+		log = "DSA-LOG [GetDateText] green_bay bloc leader stayed out [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_dispute.77
+	title = dsa_dispute.77.t
+	desc = dsa_dispute.77.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.77.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 2 has_country_flag = dsa_agenda_join_bloc } }
+		log = "DSA-LOG [GetDateText] green_bay event 7 option a by [ROOT.GetTag]"
+		if = { limit = { tag = WSC } MCH = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WSC = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] green_bay won without war MCH lost WSC" dsa_dsp_green_bay_settle = yes } else = { WSC = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MCH = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] green_bay won without war WSC lost MCH" dsa_dsp_green_bay_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.77.b
+		ai_chance = { base = 50 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] green_bay event 7 option b by [ROOT.GetTag]"
+		log = "DSA-LOG [GetDateText] green_bay left the bloc [ROOT.GetTag]"
+		leave_faction = yes
+		FROM = { if = { limit = { has_country_flag = dsa_agenda_build_bloc num_faction_members < 2 } dsa_set_agenda_expand = yes } }
+	}
+}
+
+country_event = {
 	id = dsa_dispute.81
 	title = dsa_dispute.81.t
 	desc = dsa_dispute.81.d
@@ -885,6 +1305,66 @@ country_event = {
 		log = "DSA-LOG [GetDateText] muscle_shoals event 5 option b by [ROOT.GetTag]"
 		set_country_flag = { flag = dsa_dsp_muscle_shoals_no_surrender value = 1 days = 60 }
 		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = dsa_dispute.86
+	title = dsa_dispute.86.t
+	desc = dsa_dispute.86.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.86.a
+		ai_chance = { base = 25 modifier = { factor = 2 TEN = { strength_ratio = { tag = ALA ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] muscle_shoals event 6 option a by [ROOT.GetTag]"
+		ALA = { country_event = { id = dsa_dispute.87 days = 1 } }
+		log = "DSA-LOG [GetDateText] muscle_shoals bloc ruling for TEN by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.86.b
+		ai_chance = { base = 25 modifier = { factor = 2 ALA = { strength_ratio = { tag = TEN ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] muscle_shoals event 6 option b by [ROOT.GetTag]"
+		TEN = { country_event = { id = dsa_dispute.87 days = 1 } }
+		log = "DSA-LOG [GetDateText] muscle_shoals bloc ruling for ALA by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.86.c
+		ai_chance = { base = 35 modifier = { factor = 2 has_country_flag = dsa_agenda_build_bloc } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] muscle_shoals event 6 option c by [ROOT.GetTag]"
+		dsa_dsp_muscle_shoals_settle = yes
+		set_global_flag = { flag = dsa_dsp_muscle_shoals_settled value = 1 days = 1095 }
+		add_political_power = -50
+		log = "DSA-LOG [GetDateText] muscle_shoals bloc compact ordered by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.86.stay
+		ai_chance = { base = 15 modifier = { factor = 2 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] muscle_shoals event 6 option stay by [ROOT.GetTag]"
+		add_stability = -0.02
+		log = "DSA-LOG [GetDateText] muscle_shoals bloc leader stayed out [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_dispute.87
+	title = dsa_dispute.87.t
+	desc = dsa_dispute.87.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.87.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 2 has_country_flag = dsa_agenda_join_bloc } }
+		log = "DSA-LOG [GetDateText] muscle_shoals event 7 option a by [ROOT.GetTag]"
+		if = { limit = { tag = TEN } ALA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } TEN = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] muscle_shoals won without war ALA lost TEN" dsa_dsp_muscle_shoals_settle = yes } else = { TEN = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } ALA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] muscle_shoals won without war TEN lost ALA" dsa_dsp_muscle_shoals_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.87.b
+		ai_chance = { base = 50 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] muscle_shoals event 7 option b by [ROOT.GetTag]"
+		log = "DSA-LOG [GetDateText] muscle_shoals left the bloc [ROOT.GetTag]"
+		leave_faction = yes
+		FROM = { if = { limit = { has_country_flag = dsa_agenda_build_bloc num_faction_members < 2 } dsa_set_agenda_expand = yes } }
 	}
 }
 
@@ -1000,6 +1480,66 @@ country_event = {
 }
 
 country_event = {
+	id = dsa_dispute.96
+	title = dsa_dispute.96.t
+	desc = dsa_dispute.96.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.96.a
+		ai_chance = { base = 25 modifier = { factor = 2 GRG = { strength_ratio = { tag = TEN ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] thirty_fifth_parallel event 6 option a by [ROOT.GetTag]"
+		TEN = { country_event = { id = dsa_dispute.97 days = 1 } }
+		log = "DSA-LOG [GetDateText] thirty_fifth_parallel bloc ruling for GRG by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.96.b
+		ai_chance = { base = 25 modifier = { factor = 2 TEN = { strength_ratio = { tag = GRG ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] thirty_fifth_parallel event 6 option b by [ROOT.GetTag]"
+		GRG = { country_event = { id = dsa_dispute.97 days = 1 } }
+		log = "DSA-LOG [GetDateText] thirty_fifth_parallel bloc ruling for TEN by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.96.c
+		ai_chance = { base = 35 modifier = { factor = 2 has_country_flag = dsa_agenda_build_bloc } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] thirty_fifth_parallel event 6 option c by [ROOT.GetTag]"
+		dsa_dsp_thirty_fifth_parallel_settle = yes
+		set_global_flag = { flag = dsa_dsp_thirty_fifth_parallel_settled value = 1 days = 1095 }
+		add_political_power = -50
+		log = "DSA-LOG [GetDateText] thirty_fifth_parallel bloc compact ordered by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.96.stay
+		ai_chance = { base = 15 modifier = { factor = 2 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] thirty_fifth_parallel event 6 option stay by [ROOT.GetTag]"
+		add_stability = -0.02
+		log = "DSA-LOG [GetDateText] thirty_fifth_parallel bloc leader stayed out [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_dispute.97
+	title = dsa_dispute.97.t
+	desc = dsa_dispute.97.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.97.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 2 has_country_flag = dsa_agenda_join_bloc } }
+		log = "DSA-LOG [GetDateText] thirty_fifth_parallel event 7 option a by [ROOT.GetTag]"
+		if = { limit = { tag = GRG } TEN = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } GRG = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] thirty_fifth_parallel won without war TEN lost GRG" dsa_dsp_thirty_fifth_parallel_settle = yes } else = { GRG = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } TEN = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] thirty_fifth_parallel won without war GRG lost TEN" dsa_dsp_thirty_fifth_parallel_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.97.b
+		ai_chance = { base = 50 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] thirty_fifth_parallel event 7 option b by [ROOT.GetTag]"
+		log = "DSA-LOG [GetDateText] thirty_fifth_parallel left the bloc [ROOT.GetTag]"
+		leave_faction = yes
+		FROM = { if = { limit = { has_country_flag = dsa_agenda_build_bloc num_faction_members < 2 } dsa_set_agenda_expand = yes } }
+	}
+}
+
+country_event = {
 	id = dsa_dispute.101
 	title = dsa_dispute.101.t
 	desc = dsa_dispute.101.d
@@ -1107,6 +1647,66 @@ country_event = {
 		log = "DSA-LOG [GetDateText] rio_grande event 5 option b by [ROOT.GetTag]"
 		set_country_flag = { flag = dsa_dsp_rio_grande_no_surrender value = 1 days = 60 }
 		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = dsa_dispute.106
+	title = dsa_dispute.106.t
+	desc = dsa_dispute.106.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.106.a
+		ai_chance = { base = 25 modifier = { factor = 2 NMX = { strength_ratio = { tag = TEX ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] rio_grande event 6 option a by [ROOT.GetTag]"
+		TEX = { country_event = { id = dsa_dispute.107 days = 1 } }
+		log = "DSA-LOG [GetDateText] rio_grande bloc ruling for NMX by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.106.b
+		ai_chance = { base = 25 modifier = { factor = 2 TEX = { strength_ratio = { tag = NMX ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] rio_grande event 6 option b by [ROOT.GetTag]"
+		NMX = { country_event = { id = dsa_dispute.107 days = 1 } }
+		log = "DSA-LOG [GetDateText] rio_grande bloc ruling for TEX by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.106.c
+		ai_chance = { base = 35 modifier = { factor = 2 has_country_flag = dsa_agenda_build_bloc } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] rio_grande event 6 option c by [ROOT.GetTag]"
+		dsa_dsp_rio_grande_settle = yes
+		set_global_flag = { flag = dsa_dsp_rio_grande_settled value = 1 days = 1095 }
+		add_political_power = -50
+		log = "DSA-LOG [GetDateText] rio_grande bloc compact ordered by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.106.stay
+		ai_chance = { base = 15 modifier = { factor = 2 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] rio_grande event 6 option stay by [ROOT.GetTag]"
+		add_stability = -0.02
+		log = "DSA-LOG [GetDateText] rio_grande bloc leader stayed out [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_dispute.107
+	title = dsa_dispute.107.t
+	desc = dsa_dispute.107.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.107.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 2 has_country_flag = dsa_agenda_join_bloc } }
+		log = "DSA-LOG [GetDateText] rio_grande event 7 option a by [ROOT.GetTag]"
+		if = { limit = { tag = NMX } TEX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NMX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] rio_grande won without war TEX lost NMX" dsa_dsp_rio_grande_settle = yes } else = { NMX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } TEX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] rio_grande won without war NMX lost TEX" dsa_dsp_rio_grande_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.107.b
+		ai_chance = { base = 50 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] rio_grande event 7 option b by [ROOT.GetTag]"
+		log = "DSA-LOG [GetDateText] rio_grande left the bloc [ROOT.GetTag]"
+		leave_faction = yes
+		FROM = { if = { limit = { has_country_flag = dsa_agenda_build_bloc num_faction_members < 2 } dsa_set_agenda_expand = yes } }
 	}
 }
 
@@ -1222,6 +1822,66 @@ country_event = {
 }
 
 country_event = {
+	id = dsa_dispute.116
+	title = dsa_dispute.116.t
+	desc = dsa_dispute.116.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.116.a
+		ai_chance = { base = 25 modifier = { factor = 2 KNS = { strength_ratio = { tag = CLR ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] arkansas_river event 6 option a by [ROOT.GetTag]"
+		CLR = { country_event = { id = dsa_dispute.117 days = 1 } }
+		log = "DSA-LOG [GetDateText] arkansas_river bloc ruling for KNS by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.116.b
+		ai_chance = { base = 25 modifier = { factor = 2 CLR = { strength_ratio = { tag = KNS ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] arkansas_river event 6 option b by [ROOT.GetTag]"
+		KNS = { country_event = { id = dsa_dispute.117 days = 1 } }
+		log = "DSA-LOG [GetDateText] arkansas_river bloc ruling for CLR by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.116.c
+		ai_chance = { base = 35 modifier = { factor = 2 has_country_flag = dsa_agenda_build_bloc } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] arkansas_river event 6 option c by [ROOT.GetTag]"
+		dsa_dsp_arkansas_river_settle = yes
+		set_global_flag = { flag = dsa_dsp_arkansas_river_settled value = 1 days = 1095 }
+		add_political_power = -50
+		log = "DSA-LOG [GetDateText] arkansas_river bloc compact ordered by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.116.stay
+		ai_chance = { base = 15 modifier = { factor = 2 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] arkansas_river event 6 option stay by [ROOT.GetTag]"
+		add_stability = -0.02
+		log = "DSA-LOG [GetDateText] arkansas_river bloc leader stayed out [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_dispute.117
+	title = dsa_dispute.117.t
+	desc = dsa_dispute.117.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.117.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 2 has_country_flag = dsa_agenda_join_bloc } }
+		log = "DSA-LOG [GetDateText] arkansas_river event 7 option a by [ROOT.GetTag]"
+		if = { limit = { tag = KNS } CLR = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } KNS = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] arkansas_river won without war CLR lost KNS" dsa_dsp_arkansas_river_settle = yes } else = { KNS = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } CLR = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] arkansas_river won without war KNS lost CLR" dsa_dsp_arkansas_river_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.117.b
+		ai_chance = { base = 50 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] arkansas_river event 7 option b by [ROOT.GetTag]"
+		log = "DSA-LOG [GetDateText] arkansas_river left the bloc [ROOT.GetTag]"
+		leave_faction = yes
+		FROM = { if = { limit = { has_country_flag = dsa_agenda_build_bloc num_faction_members < 2 } dsa_set_agenda_expand = yes } }
+	}
+}
+
+country_event = {
 	id = dsa_dispute.121
 	title = dsa_dispute.121.t
 	desc = dsa_dispute.121.d
@@ -1329,6 +1989,66 @@ country_event = {
 		log = "DSA-LOG [GetDateText] columbia event 5 option b by [ROOT.GetTag]"
 		set_country_flag = { flag = dsa_dsp_columbia_no_surrender value = 1 days = 60 }
 		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = dsa_dispute.126
+	title = dsa_dispute.126.t
+	desc = dsa_dispute.126.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.126.a
+		ai_chance = { base = 25 modifier = { factor = 2 ORE = { strength_ratio = { tag = WSH ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] columbia event 6 option a by [ROOT.GetTag]"
+		WSH = { country_event = { id = dsa_dispute.127 days = 1 } }
+		log = "DSA-LOG [GetDateText] columbia bloc ruling for ORE by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.126.b
+		ai_chance = { base = 25 modifier = { factor = 2 WSH = { strength_ratio = { tag = ORE ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] columbia event 6 option b by [ROOT.GetTag]"
+		ORE = { country_event = { id = dsa_dispute.127 days = 1 } }
+		log = "DSA-LOG [GetDateText] columbia bloc ruling for WSH by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.126.c
+		ai_chance = { base = 35 modifier = { factor = 2 has_country_flag = dsa_agenda_build_bloc } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] columbia event 6 option c by [ROOT.GetTag]"
+		dsa_dsp_columbia_settle = yes
+		set_global_flag = { flag = dsa_dsp_columbia_settled value = 1 days = 1095 }
+		add_political_power = -50
+		log = "DSA-LOG [GetDateText] columbia bloc compact ordered by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.126.stay
+		ai_chance = { base = 15 modifier = { factor = 2 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] columbia event 6 option stay by [ROOT.GetTag]"
+		add_stability = -0.02
+		log = "DSA-LOG [GetDateText] columbia bloc leader stayed out [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_dispute.127
+	title = dsa_dispute.127.t
+	desc = dsa_dispute.127.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.127.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 2 has_country_flag = dsa_agenda_join_bloc } }
+		log = "DSA-LOG [GetDateText] columbia event 7 option a by [ROOT.GetTag]"
+		if = { limit = { tag = ORE } WSH = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } ORE = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] columbia won without war WSH lost ORE" dsa_dsp_columbia_settle = yes } else = { ORE = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WSH = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] columbia won without war ORE lost WSH" dsa_dsp_columbia_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.127.b
+		ai_chance = { base = 50 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] columbia event 7 option b by [ROOT.GetTag]"
+		log = "DSA-LOG [GetDateText] columbia left the bloc [ROOT.GetTag]"
+		leave_faction = yes
+		FROM = { if = { limit = { has_country_flag = dsa_agenda_build_bloc num_faction_members < 2 } dsa_set_agenda_expand = yes } }
 	}
 }
 
@@ -1444,6 +2164,66 @@ country_event = {
 }
 
 country_event = {
+	id = dsa_dispute.136
+	title = dsa_dispute.136.t
+	desc = dsa_dispute.136.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.136.a
+		ai_chance = { base = 25 modifier = { factor = 2 VIR = { strength_ratio = { tag = WVA ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] virginia_debt event 6 option a by [ROOT.GetTag]"
+		WVA = { country_event = { id = dsa_dispute.137 days = 1 } }
+		log = "DSA-LOG [GetDateText] virginia_debt bloc ruling for VIR by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.136.b
+		ai_chance = { base = 25 modifier = { factor = 2 WVA = { strength_ratio = { tag = VIR ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] virginia_debt event 6 option b by [ROOT.GetTag]"
+		VIR = { country_event = { id = dsa_dispute.137 days = 1 } }
+		log = "DSA-LOG [GetDateText] virginia_debt bloc ruling for WVA by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.136.c
+		ai_chance = { base = 35 modifier = { factor = 2 has_country_flag = dsa_agenda_build_bloc } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] virginia_debt event 6 option c by [ROOT.GetTag]"
+		dsa_dsp_virginia_debt_settle = yes
+		set_global_flag = { flag = dsa_dsp_virginia_debt_settled value = 1 days = 1095 }
+		add_political_power = -50
+		log = "DSA-LOG [GetDateText] virginia_debt bloc compact ordered by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.136.stay
+		ai_chance = { base = 15 modifier = { factor = 2 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] virginia_debt event 6 option stay by [ROOT.GetTag]"
+		add_stability = -0.02
+		log = "DSA-LOG [GetDateText] virginia_debt bloc leader stayed out [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_dispute.137
+	title = dsa_dispute.137.t
+	desc = dsa_dispute.137.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.137.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 2 has_country_flag = dsa_agenda_join_bloc } }
+		log = "DSA-LOG [GetDateText] virginia_debt event 7 option a by [ROOT.GetTag]"
+		if = { limit = { tag = VIR } WVA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } VIR = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] virginia_debt won without war WVA lost VIR" dsa_dsp_virginia_debt_settle = yes } else = { VIR = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WVA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] virginia_debt won without war VIR lost WVA" dsa_dsp_virginia_debt_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.137.b
+		ai_chance = { base = 50 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] virginia_debt event 7 option b by [ROOT.GetTag]"
+		log = "DSA-LOG [GetDateText] virginia_debt left the bloc [ROOT.GetTag]"
+		leave_faction = yes
+		FROM = { if = { limit = { has_country_flag = dsa_agenda_build_bloc num_faction_members < 2 } dsa_set_agenda_expand = yes } }
+	}
+}
+
+country_event = {
 	id = dsa_dispute.141
 	title = dsa_dispute.141.t
 	desc = dsa_dispute.141.d
@@ -1551,6 +2331,66 @@ country_event = {
 		log = "DSA-LOG [GetDateText] north_platte event 5 option b by [ROOT.GetTag]"
 		set_country_flag = { flag = dsa_dsp_north_platte_no_surrender value = 1 days = 60 }
 		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = dsa_dispute.146
+	title = dsa_dispute.146.t
+	desc = dsa_dispute.146.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.146.a
+		ai_chance = { base = 25 modifier = { factor = 2 NEB = { strength_ratio = { tag = WYO ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] north_platte event 6 option a by [ROOT.GetTag]"
+		WYO = { country_event = { id = dsa_dispute.147 days = 1 } }
+		log = "DSA-LOG [GetDateText] north_platte bloc ruling for NEB by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.146.b
+		ai_chance = { base = 25 modifier = { factor = 2 WYO = { strength_ratio = { tag = NEB ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] north_platte event 6 option b by [ROOT.GetTag]"
+		NEB = { country_event = { id = dsa_dispute.147 days = 1 } }
+		log = "DSA-LOG [GetDateText] north_platte bloc ruling for WYO by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.146.c
+		ai_chance = { base = 35 modifier = { factor = 2 has_country_flag = dsa_agenda_build_bloc } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] north_platte event 6 option c by [ROOT.GetTag]"
+		dsa_dsp_north_platte_settle = yes
+		set_global_flag = { flag = dsa_dsp_north_platte_settled value = 1 days = 1095 }
+		add_political_power = -50
+		log = "DSA-LOG [GetDateText] north_platte bloc compact ordered by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.146.stay
+		ai_chance = { base = 15 modifier = { factor = 2 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] north_platte event 6 option stay by [ROOT.GetTag]"
+		add_stability = -0.02
+		log = "DSA-LOG [GetDateText] north_platte bloc leader stayed out [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_dispute.147
+	title = dsa_dispute.147.t
+	desc = dsa_dispute.147.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.147.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 2 has_country_flag = dsa_agenda_join_bloc } }
+		log = "DSA-LOG [GetDateText] north_platte event 7 option a by [ROOT.GetTag]"
+		if = { limit = { tag = NEB } WYO = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NEB = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] north_platte won without war WYO lost NEB" dsa_dsp_north_platte_settle = yes } else = { NEB = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WYO = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] north_platte won without war NEB lost WYO" dsa_dsp_north_platte_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.147.b
+		ai_chance = { base = 50 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] north_platte event 7 option b by [ROOT.GetTag]"
+		log = "DSA-LOG [GetDateText] north_platte left the bloc [ROOT.GetTag]"
+		leave_faction = yes
+		FROM = { if = { limit = { has_country_flag = dsa_agenda_build_bloc num_faction_members < 2 } dsa_set_agenda_expand = yes } }
 	}
 }
 
@@ -1666,6 +2506,66 @@ country_event = {
 }
 
 country_event = {
+	id = dsa_dispute.156
+	title = dsa_dispute.156.t
+	desc = dsa_dispute.156.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.156.a
+		ai_chance = { base = 25 modifier = { factor = 2 GRG = { strength_ratio = { tag = SCA ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] savannah_river event 6 option a by [ROOT.GetTag]"
+		SCA = { country_event = { id = dsa_dispute.157 days = 1 } }
+		log = "DSA-LOG [GetDateText] savannah_river bloc ruling for GRG by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.156.b
+		ai_chance = { base = 25 modifier = { factor = 2 SCA = { strength_ratio = { tag = GRG ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] savannah_river event 6 option b by [ROOT.GetTag]"
+		GRG = { country_event = { id = dsa_dispute.157 days = 1 } }
+		log = "DSA-LOG [GetDateText] savannah_river bloc ruling for SCA by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.156.c
+		ai_chance = { base = 35 modifier = { factor = 2 has_country_flag = dsa_agenda_build_bloc } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] savannah_river event 6 option c by [ROOT.GetTag]"
+		dsa_dsp_savannah_river_settle = yes
+		set_global_flag = { flag = dsa_dsp_savannah_river_settled value = 1 days = 1095 }
+		add_political_power = -50
+		log = "DSA-LOG [GetDateText] savannah_river bloc compact ordered by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.156.stay
+		ai_chance = { base = 15 modifier = { factor = 2 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] savannah_river event 6 option stay by [ROOT.GetTag]"
+		add_stability = -0.02
+		log = "DSA-LOG [GetDateText] savannah_river bloc leader stayed out [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_dispute.157
+	title = dsa_dispute.157.t
+	desc = dsa_dispute.157.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.157.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 2 has_country_flag = dsa_agenda_join_bloc } }
+		log = "DSA-LOG [GetDateText] savannah_river event 7 option a by [ROOT.GetTag]"
+		if = { limit = { tag = GRG } SCA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } GRG = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] savannah_river won without war SCA lost GRG" dsa_dsp_savannah_river_settle = yes } else = { GRG = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } SCA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] savannah_river won without war GRG lost SCA" dsa_dsp_savannah_river_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.157.b
+		ai_chance = { base = 50 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] savannah_river event 7 option b by [ROOT.GetTag]"
+		log = "DSA-LOG [GetDateText] savannah_river left the bloc [ROOT.GetTag]"
+		leave_faction = yes
+		FROM = { if = { limit = { has_country_flag = dsa_agenda_build_bloc num_faction_members < 2 } dsa_set_agenda_expand = yes } }
+	}
+}
+
+country_event = {
 	id = dsa_dispute.161
 	title = dsa_dispute.161.t
 	desc = dsa_dispute.161.d
@@ -1773,6 +2673,66 @@ country_event = {
 		log = "DSA-LOG [GetDateText] portsmouth_yard event 5 option b by [ROOT.GetTag]"
 		set_country_flag = { flag = dsa_dsp_portsmouth_yard_no_surrender value = 1 days = 60 }
 		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = dsa_dispute.166
+	title = dsa_dispute.166.t
+	desc = dsa_dispute.166.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.166.a
+		ai_chance = { base = 25 modifier = { factor = 2 NHA = { strength_ratio = { tag = MNE ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] portsmouth_yard event 6 option a by [ROOT.GetTag]"
+		MNE = { country_event = { id = dsa_dispute.167 days = 1 } }
+		log = "DSA-LOG [GetDateText] portsmouth_yard bloc ruling for NHA by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.166.b
+		ai_chance = { base = 25 modifier = { factor = 2 MNE = { strength_ratio = { tag = NHA ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] portsmouth_yard event 6 option b by [ROOT.GetTag]"
+		NHA = { country_event = { id = dsa_dispute.167 days = 1 } }
+		log = "DSA-LOG [GetDateText] portsmouth_yard bloc ruling for MNE by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.166.c
+		ai_chance = { base = 35 modifier = { factor = 2 has_country_flag = dsa_agenda_build_bloc } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] portsmouth_yard event 6 option c by [ROOT.GetTag]"
+		dsa_dsp_portsmouth_yard_settle = yes
+		set_global_flag = { flag = dsa_dsp_portsmouth_yard_settled value = 1 days = 1095 }
+		add_political_power = -50
+		log = "DSA-LOG [GetDateText] portsmouth_yard bloc compact ordered by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.166.stay
+		ai_chance = { base = 15 modifier = { factor = 2 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] portsmouth_yard event 6 option stay by [ROOT.GetTag]"
+		add_stability = -0.02
+		log = "DSA-LOG [GetDateText] portsmouth_yard bloc leader stayed out [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_dispute.167
+	title = dsa_dispute.167.t
+	desc = dsa_dispute.167.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.167.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 2 has_country_flag = dsa_agenda_join_bloc } }
+		log = "DSA-LOG [GetDateText] portsmouth_yard event 7 option a by [ROOT.GetTag]"
+		if = { limit = { tag = NHA } MNE = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NHA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] portsmouth_yard won without war MNE lost NHA" dsa_dsp_portsmouth_yard_settle = yes } else = { NHA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MNE = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] portsmouth_yard won without war NHA lost MNE" dsa_dsp_portsmouth_yard_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.167.b
+		ai_chance = { base = 50 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] portsmouth_yard event 7 option b by [ROOT.GetTag]"
+		log = "DSA-LOG [GetDateText] portsmouth_yard left the bloc [ROOT.GetTag]"
+		leave_faction = yes
+		FROM = { if = { limit = { has_country_flag = dsa_agenda_build_bloc num_faction_members < 2 } dsa_set_agenda_expand = yes } }
 	}
 }
 
@@ -1888,6 +2848,66 @@ country_event = {
 }
 
 country_event = {
+	id = dsa_dispute.176
+	title = dsa_dispute.176.t
+	desc = dsa_dispute.176.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.176.a
+		ai_chance = { base = 25 modifier = { factor = 2 KTY = { strength_ratio = { tag = IDN ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] ohio_river event 6 option a by [ROOT.GetTag]"
+		IDN = { country_event = { id = dsa_dispute.177 days = 1 } }
+		log = "DSA-LOG [GetDateText] ohio_river bloc ruling for KTY by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.176.b
+		ai_chance = { base = 25 modifier = { factor = 2 IDN = { strength_ratio = { tag = KTY ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] ohio_river event 6 option b by [ROOT.GetTag]"
+		KTY = { country_event = { id = dsa_dispute.177 days = 1 } }
+		log = "DSA-LOG [GetDateText] ohio_river bloc ruling for IDN by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.176.c
+		ai_chance = { base = 35 modifier = { factor = 2 has_country_flag = dsa_agenda_build_bloc } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] ohio_river event 6 option c by [ROOT.GetTag]"
+		dsa_dsp_ohio_river_settle = yes
+		set_global_flag = { flag = dsa_dsp_ohio_river_settled value = 1 days = 1095 }
+		add_political_power = -50
+		log = "DSA-LOG [GetDateText] ohio_river bloc compact ordered by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.176.stay
+		ai_chance = { base = 15 modifier = { factor = 2 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] ohio_river event 6 option stay by [ROOT.GetTag]"
+		add_stability = -0.02
+		log = "DSA-LOG [GetDateText] ohio_river bloc leader stayed out [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_dispute.177
+	title = dsa_dispute.177.t
+	desc = dsa_dispute.177.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.177.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 2 has_country_flag = dsa_agenda_join_bloc } }
+		log = "DSA-LOG [GetDateText] ohio_river event 7 option a by [ROOT.GetTag]"
+		if = { limit = { tag = KTY } IDN = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } KTY = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] ohio_river won without war IDN lost KTY" dsa_dsp_ohio_river_settle = yes } else = { KTY = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } IDN = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] ohio_river won without war KTY lost IDN" dsa_dsp_ohio_river_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.177.b
+		ai_chance = { base = 50 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] ohio_river event 7 option b by [ROOT.GetTag]"
+		log = "DSA-LOG [GetDateText] ohio_river left the bloc [ROOT.GetTag]"
+		leave_faction = yes
+		FROM = { if = { limit = { has_country_flag = dsa_agenda_build_bloc num_faction_members < 2 } dsa_set_agenda_expand = yes } }
+	}
+}
+
+country_event = {
 	id = dsa_dispute.181
 	title = dsa_dispute.181.t
 	desc = dsa_dispute.181.d
@@ -1999,6 +3019,66 @@ country_event = {
 }
 
 country_event = {
+	id = dsa_dispute.186
+	title = dsa_dispute.186.t
+	desc = dsa_dispute.186.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.186.a
+		ai_chance = { base = 25 modifier = { factor = 2 KNS = { strength_ratio = { tag = MSO ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] kansas_city event 6 option a by [ROOT.GetTag]"
+		MSO = { country_event = { id = dsa_dispute.187 days = 1 } }
+		log = "DSA-LOG [GetDateText] kansas_city bloc ruling for KNS by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.186.b
+		ai_chance = { base = 25 modifier = { factor = 2 MSO = { strength_ratio = { tag = KNS ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] kansas_city event 6 option b by [ROOT.GetTag]"
+		KNS = { country_event = { id = dsa_dispute.187 days = 1 } }
+		log = "DSA-LOG [GetDateText] kansas_city bloc ruling for MSO by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.186.c
+		ai_chance = { base = 35 modifier = { factor = 2 has_country_flag = dsa_agenda_build_bloc } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] kansas_city event 6 option c by [ROOT.GetTag]"
+		dsa_dsp_kansas_city_settle = yes
+		set_global_flag = { flag = dsa_dsp_kansas_city_settled value = 1 days = 1095 }
+		add_political_power = -50
+		log = "DSA-LOG [GetDateText] kansas_city bloc compact ordered by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.186.stay
+		ai_chance = { base = 15 modifier = { factor = 2 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] kansas_city event 6 option stay by [ROOT.GetTag]"
+		add_stability = -0.02
+		log = "DSA-LOG [GetDateText] kansas_city bloc leader stayed out [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_dispute.187
+	title = dsa_dispute.187.t
+	desc = dsa_dispute.187.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.187.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 2 has_country_flag = dsa_agenda_join_bloc } }
+		log = "DSA-LOG [GetDateText] kansas_city event 7 option a by [ROOT.GetTag]"
+		if = { limit = { tag = KNS } MSO = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } KNS = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] kansas_city won without war MSO lost KNS" dsa_dsp_kansas_city_settle = yes } else = { KNS = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MSO = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] kansas_city won without war KNS lost MSO" dsa_dsp_kansas_city_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.187.b
+		ai_chance = { base = 50 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] kansas_city event 7 option b by [ROOT.GetTag]"
+		log = "DSA-LOG [GetDateText] kansas_city left the bloc [ROOT.GetTag]"
+		leave_faction = yes
+		FROM = { if = { limit = { has_country_flag = dsa_agenda_build_bloc num_faction_members < 2 } dsa_set_agenda_expand = yes } }
+	}
+}
+
+country_event = {
 	id = dsa_dispute.191
 	title = dsa_dispute.191.t
 	desc = dsa_dispute.191.d
@@ -2106,5 +3186,65 @@ country_event = {
 		log = "DSA-LOG [GetDateText] truckee event 5 option b by [ROOT.GetTag]"
 		set_country_flag = { flag = dsa_dsp_truckee_no_surrender value = 1 days = 60 }
 		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = dsa_dispute.196
+	title = dsa_dispute.196.t
+	desc = dsa_dispute.196.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.196.a
+		ai_chance = { base = 25 modifier = { factor = 2 NEV = { strength_ratio = { tag = CAL ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] truckee event 6 option a by [ROOT.GetTag]"
+		CAL = { country_event = { id = dsa_dispute.197 days = 1 } }
+		log = "DSA-LOG [GetDateText] truckee bloc ruling for NEV by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.196.b
+		ai_chance = { base = 25 modifier = { factor = 2 CAL = { strength_ratio = { tag = NEV ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] truckee event 6 option b by [ROOT.GetTag]"
+		NEV = { country_event = { id = dsa_dispute.197 days = 1 } }
+		log = "DSA-LOG [GetDateText] truckee bloc ruling for CAL by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.196.c
+		ai_chance = { base = 35 modifier = { factor = 2 has_country_flag = dsa_agenda_build_bloc } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] truckee event 6 option c by [ROOT.GetTag]"
+		dsa_dsp_truckee_settle = yes
+		set_global_flag = { flag = dsa_dsp_truckee_settled value = 1 days = 1095 }
+		add_political_power = -50
+		log = "DSA-LOG [GetDateText] truckee bloc compact ordered by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.196.stay
+		ai_chance = { base = 15 modifier = { factor = 2 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] truckee event 6 option stay by [ROOT.GetTag]"
+		add_stability = -0.02
+		log = "DSA-LOG [GetDateText] truckee bloc leader stayed out [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_dispute.197
+	title = dsa_dispute.197.t
+	desc = dsa_dispute.197.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.197.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 2 has_country_flag = dsa_agenda_join_bloc } }
+		log = "DSA-LOG [GetDateText] truckee event 7 option a by [ROOT.GetTag]"
+		if = { limit = { tag = NEV } CAL = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NEV = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] truckee won without war CAL lost NEV" dsa_dsp_truckee_settle = yes } else = { NEV = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } CAL = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] truckee won without war NEV lost CAL" dsa_dsp_truckee_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.197.b
+		ai_chance = { base = 50 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] truckee event 7 option b by [ROOT.GetTag]"
+		log = "DSA-LOG [GetDateText] truckee left the bloc [ROOT.GetTag]"
+		leave_faction = yes
+		FROM = { if = { limit = { has_country_flag = dsa_agenda_build_bloc num_faction_members < 2 } dsa_set_agenda_expand = yes } }
 	}
 }

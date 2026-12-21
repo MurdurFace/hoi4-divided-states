@@ -196,6 +196,10 @@ class Content:
                     parts.append(f"AND = {{ tag = {t} {blocs[bid]['leader']} = {{ {inner} }} }}")
             return "OR = {\n\t\t" + "\n\t\t".join(parts) + "\n\t}" if parts else "always = no"
 
+        # For bloc events: the receiver's ruling ideology differs from the sender's (FROM).
+        ideos = ("democratic", "neutrality", "fascism", "communism")
+        trig(f"{self.prefix}_ideology_differs_from_from", "OR = { " + " ".join(
+            f"AND = {{ has_government = {i} FROM = {{ NOT = {{ has_government = {i} }} }} }}" for i in ideos) + " }")
         trig(f"{self.prefix}_home_bloc_formed", per_tag("home", "is_faction_leader = yes"))
         trig(f"{self.prefix}_alt_bloc_formed", per_tag("alt", "is_faction_leader = yes"))
         self.emit(f"common/scripted_triggers/{self.prefix}_generated_triggers.txt", "\n".join(out))
@@ -293,7 +297,10 @@ class Content:
                     if opt.get("trigger"):
                         lines += ["\t\ttrigger = {", script(opt["trigger"], 3), "\t\t}"]
                     if opt.get("ai_chance") is not None:
-                        lines.append(f"\t\tai_chance = {{ base = {opt['ai_chance']} }}")
+                        ch = opt["ai_chance"]
+                        # A number is a flat weight; a string is the weight's body, with modifiers.
+                        lines.append(f"\t\tai_chance = {{ base = {ch} }}" if isinstance(ch, int)
+                                     else "\t\tai_chance = {\n" + script(ch, 3) + "\n\t\t}")
                     if opt.get("effect"):
                         lines.append(script(opt["effect"], 2))
                         self.check_script(opt["effect"], f"event {eid}")

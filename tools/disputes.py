@@ -102,7 +102,8 @@ def build(c) -> None:
 
     pictures = {"press": "GFX_report_event_generic_read_write", "standoff": "GFX_report_event_generic_defensive_preparations",
                 "compact": "GFX_report_event_generic_sign_treaty1", "truce": "GFX_report_event_generic_handshake",
-                "concede": "GFX_report_event_generic_soldiers_surrendering"}
+                "concede": "GFX_report_event_generic_soldiers_surrendering",
+                "crisis": "GFX_report_event_generic_conference"}
     for pic in pictures.values():
         if c.refs.gfx and pic not in c.refs.gfx:
             c.errors.append(f"tools/disputes.py: event picture {pic} does not exist in the game")
@@ -279,7 +280,11 @@ def build(c) -> None:
                     f"NOT = {{ check_variable = {{ {CLAIMS} > {budget(us) - 1} }} }} }}",
                     f"\t\tcost = {s['press_cost']}", "\t\tfire_only_once = no",
                     "\t\tcomplete_effect = {", f"\t\t\t{press(did, us, them)}",
-                    f"\t\t\t{them} = {{ country_event = {{ id = {ns}.{i * 10 + 1} }} }}", "\t\t}",
+                    f"\t\t\t{them} = {{ country_event = {{ id = {ns}.{i * 10 + 1} }} }}",
+                    # Two ordinary members of one bloc: the leader must rule (docs/design/dynamics.md section 8).
+                    f"\t\t\tif = {{ limit = {{ is_in_faction_with = {them} is_faction_leader = no {them} = {{ is_faction_leader = no }} }} "
+                    f"every_country = {{ limit = {{ is_faction_leader = yes is_in_faction_with = ROOT }} "
+                    f"country_event = {{ id = {ns}.{i * 10 + 6} days = 2 }} }} }}", "\t\t}",
                     f"\t\tai_will_do = {{ base = {grade * 8} modifier = {{ factor = 1.5 {strength(them, '>', 1.2)} }} "
                     f"modifier = {{ factor = 0.3 {strength(them, '<', 0.7)} }} "
                     f"modifier = {{ factor = 0.3 is_in_faction_with = {them} }} {peace} }}", "\t}"]
@@ -444,7 +449,46 @@ def build(c) -> None:
                   f'If we fight on, we may lose everything."',
                   f' {ns}.{e + 5}.a: "Concede the dispute."',
                   f' {ns}.{e + 5}.b: "Never."']
-        c.known_events.update(f"{ns}.{e + k}" for k in range(1, 6))
+        # .6 to a bloc leader whose members are quarrelling: rule for one, order a compact, or stay out of it.
+        a, b = d["parties"]
+        ruled = ("modifier = { factor = 2 has_country_flag = dsa_agenda_build_bloc } "
+                 "modifier = { factor = 2 has_country_flag = dsa_agenda_restore }")
+        ev.append(event(e + 6, "crisis", [
+            option(f"{ns}.{e + 6}.a", f"base = 25 modifier = {{ factor = 2 {a} = {{ {strength(b, '>', 1.3)} }} }}",
+                   f"{b} = {{ country_event = {{ id = {ns}.{e + 7} days = 1 }} }}", log(f"{did} bloc ruling for {a} by [ROOT.GetTag]")),
+            option(f"{ns}.{e + 6}.b", f"base = 25 modifier = {{ factor = 2 {b} = {{ {strength(a, '>', 1.3)} }} }}",
+                   f"{a} = {{ country_event = {{ id = {ns}.{e + 7} days = 1 }} }}", log(f"{did} bloc ruling for {b} by [ROOT.GetTag]")),
+            option(f"{ns}.{e + 6}.c", f"base = 35 {ruled}",
+                   f"{flag(did, 'settle')} = yes",
+                   f"set_global_flag = {{ flag = {flag(did, 'settled')} value = 1 days = {s['compact_days']} }}",
+                   "add_political_power = -50", log(f"{did} bloc compact ordered by [ROOT.GetTag]")),
+            option(f"{ns}.{e + 6}.stay", "base = 15 modifier = { factor = 2 has_country_flag = dsa_agenda_expand }",
+                   "add_stability = -0.02", log(f"{did} bloc leader stayed out [ROOT.GetTag]"))]))
+        c.loc += [f' {ns}.{e + 6}.t: "{n}: A Quarrel Inside the Bloc"',
+                  f' {ns}.{e + 6}.d: "{d["desc"]} Now [{a}.GetName] and [{b}.GetName], both members of our bloc, are at each '
+                  f'other\'s throats over it, and both look to us. Whatever we decide, one of them will not forgive it."',
+                  f' {ns}.{e + 6}.a: "Rule for [{a}.GetName]."',
+                  f' {ns}.{e + 6}.b: "Rule for [{b}.GetName]."',
+                  f' {ns}.{e + 6}.c: "Impose a compact on both."',
+                  f' {ns}.{e + 6}.stay: "It is their quarrel, not ours."']
+
+        # .7 to the member the leader ruled against: abide by it, or leave the bloc.
+        def abide(us: str, them: str, did=did) -> str:
+            return win(did, them, us)
+        ev.append(event(e + 7, "crisis", [
+            option(f"{ns}.{e + 7}.a", "base = 50 " + MEEK + " modifier = { factor = 2 has_country_flag = dsa_agenda_join_bloc }",
+                   vs(did, abide)),
+            option(f"{ns}.{e + 7}.b", "base = 50 " + BOLD,
+                   log(f"{did} left the bloc [ROOT.GetTag]"), "leave_faction = yes",
+                   # A bloc builder left with no one to lead turns to expansion (section 5).
+                   "FROM = { if = { limit = { has_country_flag = dsa_agenda_build_bloc num_faction_members < 2 } "
+                   "dsa_set_agenda_expand = yes } }")]))
+        c.loc += [f' {ns}.{e + 7}.t: "{n}: The Bloc Rules Against Us"',
+                  f' {ns}.{e + 7}.d: "[From.GetNameDefCap] has heard both sides over {n.removeprefix("The ")} and found for our rival. '
+                  f'We can abide by the ruling and keep our place in the bloc, or walk out and settle this ourselves."',
+                  f' {ns}.{e + 7}.a: "Abide by the ruling."',
+                  f' {ns}.{e + 7}.b: "Leave the bloc."']
+        c.known_events.update(f"{ns}.{e + k}" for k in range(1, 8))
     c.emit(f"events/{ns}.txt", "\n".join(ev))
     c.check_script("\n".join(ev), "tools/disputes.py events")
 
