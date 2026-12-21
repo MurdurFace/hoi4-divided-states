@@ -632,6 +632,32 @@ Proposed in the research pass ([NDK] and [SDK] section 12), from the sources:
 River and was moved west so the capital heads a region. The Black Hills are claimed by both Absaroka and the Lakota
 (section 8). Vermont, Rhode Island, the Federal District and the overseas territories stay as they are.
 
+### Built (21 December 2026, untested in game)
+
+The regions above are states 1115 to 1218 in `data/splits.toml`, 104 new states on top of the 23 stake regions;
+each nation's capital stays in the region that keeps the parent state's ID. Provinces were assigned to the region
+whose cities lie nearest (a latitude and longitude fit on the base game's cities and the straight state borders),
+corrected by hand where a city's province went astray, and checked on a rendered map. Factories, dockyards and air
+bases are each state's totals shared out by population, weighted towards the industry a region is named for;
+resources go to the region the dossier puts them in, or by province count where it is silent. Each region's main
+city is a victory point if the region had none. Where the build differs from the tables:
+
+- **Merged, because one province holds both:** Kansas City, Kansas joins Topeka and the East (the map puts Kansas
+  City, Lawrence and the base game's Topeka in one province); Kittery and York joins Casco Bay (York County shares
+  Portland's province); the Hudson Waterfront joins Newark and North Jersey (province 6882). Kansas has three
+  regions, Maine two and New Jersey three.
+- **One-province regions:** The Northern Panhandle (WVA), the Seacoast (NHA), Baltimore and Annapolis and the
+  Eastern Shore (MRY): the map has no more there. Hampton Roads is in three pieces across the water.
+- **Widened to two provinces:** Greater Boston, Detroit, Milwaukee, the Calumet, Louisville, Reno, Clark County,
+  the Salt River Valley, the Black Hills and Hartford each take a neighbouring province.
+- **Populations adjusted:** North and Central Missouri loses the 70,708 of Jackson County outside Kansas City;
+  Cincinnati, Dayton and the West loses the 167,460 of Toledo's six outer counties; Central Valley and the North
+  loses the Far North's 38,257 (Del Norte 4,739, Siskiyou 25,480, Modoc 8,038; the last two from Wikipedia's census
+  tables, unverified).
+- **Not changed:** Vermont, Rhode Island, Delaware's two parts and the Federal District stay as they are. No dispute
+  takes one of the new regions as its stake: the remaining stakeless disputes are prize and water disputes, and
+  the Hudson Waterfront stays stakeless.
+
 ## 6. Stakes for every territory dispute
 
 | Dispute | Grade | Stake region | Holder |
@@ -888,5 +914,6 @@ answers; none is decided.
    needed); California gets a sixth region, the Far North, for Jefferson; Montana gets no Absaroka region.
 3. Research the Native nations (section 8): a Navajo dossier first, then the Five Tribes, the Lakota and the
    Haudenosaunee sections of their states' dossiers.
-4. Build the dispute stakes first (section 6; built, see there), then the large states, one release, with an observer
-   run after.
+4. Build the dispute stakes first (section 6; built, see there), then the large states (built, see the end of
+   section 5), one release, with an observer run after.
+5. Open: no dispute uses Metro East or St. Louis yet; the St. Louis quarrel needs an entry in `data/disputes.toml`.
