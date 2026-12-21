@@ -571,12 +571,82 @@ Settled on 2026-12-21.
    secession movements in [dynamics.md](dynamics.md) and need their own design before they are built.
 5. **The proclamation thresholds count member nations**, not map states, so 16 and 8 stay as tuned.
 6. **Design splits are researched first.** Every split marked **design** is confirmed or redrawn by the regions pass
-   on the dossiers (section 8) before it goes into game data.
+   on the dossiers (section 9) before it goes into game data.
 
-## 8. Next steps
+## 8. Native nations
+
+Proposed on 2026-12-21; needs its own research pass before anything is built. Facts from general knowledge, not yet
+in a dossier, are marked **(unverified)**.
+
+### The premise
+
+The treaties were made with the United States, not with the states. When the federal government stops on
+1 January 1936, the Indian Office's agents, schools, rations and annuities stop with it, and no one holds the treaty
+obligations. The state governments that inherit the reservations were usually the hostile party: Arizona barred
+reservation residents from voting [ARZ][51], and the five Oklahoma tribal governments had been dissolved around
+1906 [OKL]. So every Native nation faces the same choice in 1936: deal with its state, look to a restored Union to
+honour the treaties, seek a foreign patron, or govern itself.
+
+### Which can start as a nation
+
+A nation at start must hold provinces of its own on 1 January 1936 and survive the loss of federal money at once.
+Only one case meets that test.
+
+**The Navajo (Diné): a nation at start, proposed.**
+- The largest single reservation and a population that was the clear majority in its own country, with a tribal
+  council sitting since 1923, chaired by Thomas Dodge in January 1936 [ARZ][24][25][61].
+- A working economy without Washington: about two million sheep and goats in 1931, half of Navajo cash income
+  [NMX][26], and the oil leases the council was set up to sign **(unverified)**.
+- Remote and barely governed by the states, which makes independence at the collapse believable.
+- Its country crosses Arizona, New Mexico and Utah, so it settles "the Navajo question" as one unit [NMX] section 8.
+- Weaknesses to model: the grazing crisis (the range carried a quarter of the herds [NMX][26]), a council created
+  by the Interior Department and contested at home **(unverified)**, almost no industry, and the Hopi reservation
+  inside its borders (the Hopi and Navajo land dispute is real **(unverified)** and must not be written away).
+- Map: a new region in north-eastern Arizona (from the Northern Plateau's Navajo and Apache counties) and a small one
+  in north-western New Mexico (from the Rio Grande Heartland's McKinley and San Juan counties). The provinces there
+  are coarse, so this may be one to three provinces. The Hopi mesas could be their own small state inside it if the
+  map allows **(unverified)**.
+
+**Why the others do not start as nations:**
+- **The Five Tribes** (Oklahoma): their governments were dissolved and their land allotted, and by 1930 they were a
+  minority in their own former nations **(unverified share)**. Their claim is strong (the 1905 Sequoyah referendum,
+  56,279 to 9,073 [OKL][18]) but it is a claim to recover, not a government in place.
+- **The Lakota** (South Dakota): large reservations, but cut up by homesteading and dependent on federal rations
+  **(unverified)**; the Black Hills are in settler hands.
+- **The Haudenosaunee** (New York): sovereignty never surrendered [NYK][37][38], but the land is small reservations
+  far apart.
+- **The Pueblos, Red Lake Ojibwe, Seminole and Miccosukee and others**: too small or scattered for a nation.
+
+### Movements and decisions
+
+| Nation | Form | Region | What it does | Evidence |
+| --- | --- | --- | --- | --- |
+| The Five Tribes | Secession movement, replacing the planned Sequoyah movement | A Sequoyah region redrawn around the Cherokee, Muscogee, Seminole, Chickasaw and Choctaw nations (the research found the old proposal spread over three regions) | Grows with unrest in Oklahoma; can revive the 1905 constitution and release Sequoyah as a nation | [OKL][18] and section 12 |
+| The Lakota | Secession movement with a claim | West River reservations in South Dakota; a claim on the Black Hills | The 1868 treaty and the Black Hills claim; collides with Absaroka over the same hills | [SDK][7][58][59]; claim filed 1923 **(unverified)** |
+| The Haudenosaunee | Diplomatic movement, no tag at start | The Iroquois reservations inside New York's regions | Seeks recognition from New York, a restored Union or Britain (an appeal to the Crown, as Deskaheh took to the League of Nations in 1923 **(unverified)**); the dossier's Six Nations Question event | [NYK][37][38][39] |
+| The Pueblos, Red Lake, the Seminole and Miccosukee, the O'odham and others | State decisions | Inside their state's regions | Honour the treaty, grant autonomy, or take the land, with the portrayal rules' costs | [NMX][43]; [MIN][54][61]; [FLA][13]; [ARZ] section 1 |
+
+### A treaty question for every state
+
+Every state with reservations gets the same early decision: take over the treaty obligations, grant self-government,
+or seize the land and its leases. Seizure follows docs/lore.md's portrayal rules: it costs stability, relations and
+manpower and is never the efficient choice. Washington's restoration can promise to honour the treaties, which makes
+recognition of Washington a real choice for Native nations and a condition in its arbitration.
+
+### Rules
+
+- Leaders, councils and names come from records, never invented; the South Dakota dossier already sets this rule
+  [SDK].
+- Native nations are written as governments with interests, not as scenery or as a resource for another nation's
+  focus tree.
+- Each needs a dossier or a dossier section with sources before it is built, starting with the Navajo.
+
+## 9. Next steps
 
 1. Add a `regions` pass to the dossier checklist and run it: county populations from the 1930 census for each
    region, each region's industry and sections, with sources. Confirm or redraw every **design** split.
 2. Propose regions for North and South Dakota.
 3. Design the six new secession movements, each tied to its regions.
-4. Build the dispute stakes first (section 6), then the large states, one release, with an observer run after.
+4. Research the Native nations (section 8): a Navajo dossier first, then the Five Tribes, the Lakota and the
+   Haudenosaunee sections of their states' dossiers.
+5. Build the dispute stakes first (section 6), then the large states, one release, with an observer run after.
