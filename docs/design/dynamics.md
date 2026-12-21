@@ -1,0 +1,328 @@
+# Dynamics: disputes, politics and agendas
+
+Status: **design draft for review (planned for 0.5 and 0.6).** Builds on [blocs.md](blocs.md),
+[movements.md](movements.md) and [FED.md](FED.md). Sources are the US dossiers, cited by tag as elsewhere
+([OKL] is docs/research/us/OKL.md). Anything a dossier marks unverified is marked **(unverified)** here too, and
+anything a dossier offers only as a design proposal (its section 10) is labelled **design**. Check each item
+against its dossier before it goes into game text.
+
+## 1. The problem
+
+An observer run of 0.4.0 (AI only, 1936 to February 1942) produced a map that did not move:
+
+- **No wars between states.** Every border was where it started.
+- **No change of government.** The three states that started non-aligned (Virginia, Georgia, Louisiana) were the
+  only ones still not democratic in 1942; average democratic popularity rose from 64 to 94 percent.
+- **Every bloc formed and none broke.** All sixteen regional blocs and the Union Compact existed by 1942, so every
+  state sat inside a defensive faction.
+- **Washington reached 94 legitimacy** with four states recognising it, and a Compact of one.
+
+Part of this was movement tuning, fixed in 0.4.0. The rest is structural:
+
+1. Democracies in the base game cannot justify war goals until world tension is high, and the AI rarely attacks
+   another democracy. Nearly every state is a democracy and nothing changes that.
+2. There are no claims or war goals anywhere in the mod. "Old Claims" in the shared tree only makes justifying
+   cheaper.
+3. The AI has no strategy files for these nations, so it has no rivals, targets or protectors.
+4. Blocs accept 70 to 75 percent of invitations and have no way to break ([blocs.md](blocs.md) section 5 describes
+   fault lines; they are not built).
+
+## 2. Goals and rules
+
+The aim: by the late 1930s the continent should hold a few states fighting to stay independent, a few pushing to
+restore the Union, a few expanding, and a few building blocs, chosen by each state's real situation and politics,
+and able to change during the game.
+
+Rules that hold throughout (from [standards.md](../standards.md) and [lore.md](../lore.md)):
+
+- **Real quarrels first.** Every claim traces to a dispute in a dossier. Design-only claims exist, but only for
+  states whose agenda or government makes them plausible, and they are weaker.
+- **Multiplayer first.** Every step that targets another nation gives that nation's player a choice. Nothing
+  removes a player's nation or changes its government without an event they answer.
+- **Costs.** Pressing a claim, ruling by martial law and seizing power all cost something lasting.
+- **Portrayal rules.** Emergency rule and coups are written as what they were: governors using the Guard against
+  strikers, voters and officials. Violence against civilians is never a resource.
+- **Budget by tier.** Claims and war goals stay within the standards' budget (tier 1 to 5: 2, 2, 1, 1, 0 free
+  claims), so a minnow never starts with a war goal and a giant cannot collect many.
+
+## 3. Disputes
+
+### 3.1 Kinds of dispute
+
+HOI4 claims and war goals work on whole game states, and most real quarrels were over something smaller: a river
+line, a dam, a bridge, a Guard division. So disputes come in three kinds:
+
+| Kind | What is at stake | How it resolves |
+| --- | --- | --- |
+| **Territory** | A whole game state, or a region we split out as one | Claim, war goal, cession by treaty |
+| **Prize** | A dam, base, port, vault, shared division or depot inside some state | Whoever controls that game state holds it; a settlement can transfer units, buildings or a modifier instead |
+| **Water** | A river's flow | Monthly modifiers on both sides (farm output, power, stability) that a compact or a war changes |
+
+Which game state holds each prize, and whether a strip such as the Toledo Strip needs its own state, has to be
+checked against the map before scripting.
+
+### 3.2 Data
+
+A new `data/disputes.toml`, one entry per dispute, turned into decisions, events, claims and AI strategy by the
+generator, as movements and blocs are now:
+
+```toml
+[disputes.red_river]
+name = "The Red River"
+kind = "territory"            # territory | prize | water
+parties = ["OKL", "TEX"]      # first is the usual claimant; either may press it
+states = []                   # game state IDs at stake (to be checked against the map)
+grade = "A"                   # A: armed confrontation on record; B: litigated or live; C: design only
+sources = ["OKL", "TEX"]      # dossiers that record it; the check script refuses an entry without one
+since = 1931
+desc = "..."
+```
+
+The check script refuses a dispute with no source dossier, and a grade A or B dispute whose dossiers do not
+mention it.
+
+### 3.3 The escalation ladder
+
+Each dispute shows in a "Disputes" decision category for both parties.
+
+1. **Grievance.** The dispute exists and is listed. No effect.
+2. **Press the claim** (decision or focus; political power and a little stability). Adds a claim on the state at
+   stake, or for a prize or water dispute a "pressing" flag. The other party gets an event: protest (opinion),
+   offer talks, or counter-press.
+3. **Standoff.** Either party can send the Guard to the line, as Oklahoma did at the Red River and Arizona at
+   Parker Dam. Both lose political power each month while it lasts, war support rises on both sides, and an event
+   chain runs: back down, hold, or escalate.
+4. **War goal.** A party that escalates a standoff gets a war goal through a direct effect, which works between
+   democracies and below world-tension limits. Using it costs stability and, if the target recognises Washington,
+   Washington's legitimacy reacts (section 7).
+
+Settlements close a dispute at any step before war:
+
+- **Compact.** Both sign; both get a lasting benefit (the real interstate compacts were exactly this). Available
+  for most water and prize disputes.
+- **Arbitration by Washington.** Both parties must recognise Washington. The dispute closes on terms set by an
+  event Washington's player answers, and Washington gains legitimacy (section 7).
+- **Purchase or lease.** For prizes: political power, factories or equipment for the prize.
+- **Cession.** The holder gives up the state or prize, with a large opinion and stability cost.
+
+Grade A disputes start at the grievance step with history already behind them (for example, a starting opinion
+penalty), grade B ones start at grievance, and grade C ones only appear for states with an expansion agenda or a
+non-democratic government.
+
+### 3.4 Candidate disputes
+
+**Grade A: armed confrontation already on record**
+
+| Dispute | Parties | Kind | Basis |
+| --- | --- | --- | --- |
+| The Red River | OKL, TEX | Territory / prize (the bridges) | The Red River Bridge War, July 1931: Murray declared martial law and posted the Guard at both ends; Oklahoma claims both banks under the 1819 line [OKL][TEX]. Greer County and riverbed oil **(unverified)** |
+| Parker Dam and the lower Colorado | ARZ, CAL (NEV for Hoover Dam) | Prize, water | Arizona refused the 1922 Compact; Moeur declared martial law at the dam site and sent about 100 Guardsmen and the ferry "Arizona Navy"; *US v. Arizona*, 1935 [ARZ][NEV][CAL]. The dossiers disagree on the date: November 1934 [ARZ], 1935 [CAL] |
+| Raton Pass | CLR, NMX | Territory (the border) | Governor Johnson declared martial law on the southern border on 18 April 1936 and the Guard manned a checkpoint at Raton Pass; New Mexico threatened a boycott; revoked 29/30 April [CLR]. Falls inside the game, so it can be a dated event |
+| California's border posts | CAL against ARZ, NEV, ORE | Incident | From 3 February 1936 Los Angeles police held 16 crossings to turn back migrants; the state attorney general called it illegal and it ended after about two months [CAL]; also in [lore.md](../lore.md). A dated event in which the neighbours answer |
+| The Oyster Wars | MRY, VIR | Water (fisheries), territory (the Potomac) | An armed fisheries conflict from 1865 to 1959 under the 1785 compact [MRY][VIR] |
+
+**Grade B: litigated or live in 1936**
+
+| Dispute | Parties | Kind | Basis |
+| --- | --- | --- | --- |
+| The Twelve-Mile Circle | NJE, DEL | Territory (river line) | *New Jersey v. Delaware*, ruled 5 February 1934, decree 1935: "a fresh, live grievance" [NJE] |
+| The Toledo Strip and Lake Erie line | MCH, OHI | Territory | The land was settled in 1836; the water line stayed disputed until 1973 [MCH][OHI] |
+| The Green Bay islands | WSC, MCH | Territory | The Supreme Court ruled on 16 March 1936; in our timeline the ruling never comes and the case stays open [WSC] |
+| Muscle Shoals | TEN, ALA | Prize | Wilson Dam and the nitrate plants, idle federal property; Hoover vetoed public operation on 3 March 1931 [TEN][ALA] |
+| The 35th parallel | GRG, TEN | Territory, water | An 1818 survey put the line about a mile south of the parallel and cut Georgia off from the Tennessee River [GRG] |
+| The Rio Grande and Elephant Butte | NMX, TEX, CLR | Water | Unsettled until the 1938 Rio Grande Compact; Elephant Butte water also owed to Mexico [NMX] |
+| The Arkansas River | KNS, CLR | Water | Kansas sued in 1902, ruling 1907, a second round ended 1943, compact 1949 [CLR][KNS] |
+| The Columbia and Vancouver Barracks | ORE, WSH | Prize, water | Bonneville, the salmon, forts on both banks; Vancouver Barracks and Pearson Field on the Washington side [ORE][WSH] |
+| West Virginia's debt and partition | VIR, WVA | Territory, money | The Virginia debt of $12,393,929.50 set in 1915 and paid until 1939 [WVA]; Virginia's 1863 partition grievance; West Virginia coal reaches the sea only through Virginia's piers [VIR][WVA] |
+| The North Platte and the Laramie | NEB, WYO, CLR | Water | Nebraska's suit against Wyoming **(unverified)**; Laramie River with Colorado, 1922 and 1932 [NEB][WYO] |
+| The Savannah River | GRG, SCA | Territory (islands, mouth) | The 1797 Treaty of Beaufort line, at the Supreme Court in 1923 [GRG][SCA] |
+| The Portsmouth Navy Yard | NHA, MNE | Prize | New Hampshire's claim to Seavey's Island [NWE] |
+| The Ohio River line | KTY against IDN, OHI | Territory | The 1792 far-bank line gives Kentucky the river; about two miles of Kentucky land near Henderson on the Indiana side [KTY][IDN] |
+| The split cities | MSO with KNS (Kansas City), MSO with ILL (St. Louis) | Territory | Each metro is cut by a state line [MSO][KNS] |
+| The Truckee and Lake Tahoe | NEV, CAL | Water | The Derby diversion and Pyramid Lake [NEV] |
+
+**Grade C: old claims and prizes, only for expansion agendas or non-democratic governments**
+
+| Claim | By | Basis |
+| --- | --- | --- |
+| The 1836 Republic's borders, to Santa Fe | TEX | The Republic's claims, sold in 1850 [TEX] |
+| Deseret to its 1849 lines | UTA | **Design**: starting with Nevada, the Arizona Strip and the Mormon counties of Idaho and Wyoming [UTA] |
+| West Florida and Pensacola | ALA | Mobile taken from Spanish West Florida in 1812 to 1813 [ALA]; the 1869 purchase offer **(unverified)** |
+| Delaware and south Jersey | PEN | **Design**, via the Fourth Naval District [PEN] |
+| The Hudson waterfront | NYK | **Design** [NYK][NJE] |
+| The Idaho panhandle ("Lincoln") | WSH | The Lincoln secession idea [IDA]; claims **design** [WSH] |
+| A Share Our Wealth sphere over Arkansas and Mississippi | LOU | **Design**, "no historical legal claim" [LOU] |
+| Texarkana and the Missouri Bootheel | ARK | **Design** [ARK] |
+| Clark County, Washington | ORE | **Design** [ORE] |
+
+### 3.5 Shared Guard divisions
+
+Multi-state divisions are the most immediate prizes: each is a ready-made alliance and a ready-made quarrel
+([blocs.md](blocs.md) section 7, item 4). Each becomes a prize dispute whose settlements are "share it under a
+joint command" (only inside one bloc), "split it" (each takes its own units) or "claim it" (the headquarters state
+keeps it and the rest get a grievance).
+
+| Division | States | Note |
+| --- | --- | --- |
+| 29th | MRY, VIR, FED | Headquartered in Washington under a Maryland general [VIR][MRY] |
+| 30th ("Old Hickory") | GRG, NCA, SCA, TEN | Headquartered at Macon under a Georgia general; the [NCA] dossier proposes "Who Commands Old Hickory?" |
+| 31st | FLA, ALA, LOU, MSP | Headquarters at Bartow, "a prize the four states will quarrel over" [FLA]; breaks up when Blanding leaves on 30 January 1936 [ALA] |
+| 32nd | MCH, WSC | [MCH][WSC] |
+| 34th | MIN, IOW, NDK, SDK | [MIN] |
+| 35th | MSO, KNS, NEB | The three "already quarrelled over who commanded it" [MSO] |
+| 38th | IDN, KTY, WVA | Trains at Fort Knox [KTY][IDN] |
+| 41st | WSH, ORE, IDA, MTA, WYO | [ORE][MTA] |
+| 44th | NJE, NYK | Half belongs to New York (**design** framing) [NJE] |
+| 45th | OKL, CLR, ARZ, NMX | The Southwest Defence Pact's glue [ARZ][NMX] |
+
+Inherited regulars are prizes too: the mechanised regiment at Fort Knox, whose other half (the 13th Cavalry) may
+sit in Kansas **(unverified)** [KTY]; the unpaid brigade at Fort Warren [WYO]; the 4th Cavalry at Fort Meade [SDK];
+the stranded regulars around Washington [MRY].
+
+## 4. Politics that change
+
+### 4.1 Elections on real dates
+
+Most states held statewide elections in 1936, 1938 and 1940. An election event fires on the dossier's date in each
+democratic state. The winner is weighted by party popularity and by movement strength (a Farmer-Labor slate in
+Minnesota, a Share Our Wealth slate in a Southern primary, a business slate where the federation is strong). The
+player sees the result and chooses how to respond: accept it, or (only with the emergency-rule ladder below)
+postpone it at a cost.
+
+In the one-party South the Democratic primary was the real election, so there the event is a primary fought between
+factions (machine against reform, planters against populists), mapped onto movements rather than parties.
+
+Dates as the dossiers give them (check each before scripting):
+
+| Pattern | States |
+| --- | --- |
+| Two-year terms: governor in November 1936, 1938 and 1940 | NEB, NMX, the six New England states [NWE] (Maine voted in September **(unverified)**), NYK, OHI, TEN, TEX, WSC, SDK, KNS, MCH, MIN, NDK, ARK, ARZ, CLR, GRG, IDA, IOW |
+| Four-year terms, governor elected November 1936 (next 1940) | UTA, WSH, WVA, IDN, ILL, MSO, NCA, FLA, MTA |
+| Four-year terms, next governor November 1938 | NEV, ORE, PEN, SCA, WYO, MRY, CAL, OKL, ALA |
+| Odd years | NJE (three-year term: 1937, 1940), VIR (1937), KTY (1939), MSP (1939), LOU (primary January 1940) |
+
+Southern primaries fall earlier in the year: Texas 25 July 1936 [TEX], Arkansas 11 August 1936 [ARK], Tennessee
+6 August 1936 [TEN], Georgia 9 September 1936 decided by county unit votes [GRG], Florida 2 June 1936 [FLA].
+
+### 4.2 Emergency rule
+
+The dossiers are full of governors using the Guard and martial law as instruments of rule. That record is the
+historical basis for pushing states away from democracy without inventing it:
+
+| State | Record |
+| --- | --- |
+| GRG | Talmadge ruled by executive order; martial law over the Highway Board in 1933; the treasurer and comptroller removed by force on 24 February 1936; 4,000 Guardsmen and internment of pickets in the 1934 textile strike [GRG] |
+| LOU | Partial martial law and the seizure of the New Orleans registrar's office, 1934; martial law in Baton Rouge with criticism of officials forbidden, January 1935; state boards over local government; the 1938 city election cancelled [LOU] |
+| OKL | Murray's 30 or more martial-law declarations; Marland's martial law around the Capitol to drill on state land, 1936 [OKL] |
+| IDN | The 1933 Reorganization Act put every board under the governor; martial law at Terre Haute from July 1935, still in force at game start and lifted in early February 1936 [IDN] |
+| SCA | Johnston declared the Highway Department in insurrection and occupied it with machine guns, October to December 1935 [SCA] |
+| NDK | Langer refused to leave office, declared martial law and signed a "Declaration of Independence" in July 1934; the Guard did not back him [NDK] |
+| IDA | Ross's repeated martial law, including the Teton pea strike of 1935 and Pierce in August 1936 [IDA] |
+| RIS | The 1935 "Bloodless Revolution": the state Supreme Court vacated and the boards purged [NWE] |
+| Others | Martial law in the East Texas oilfield, 1931 [TEX]; Minneapolis, 1934 [MIN]; Omaha, 1935 [NEB]; Gallup, 1933 [NMX]; Colorado's border, 1936 [CLR]; machine rule in Memphis [TEN], Kansas City [MSO], Jersey City [NJE] and Virginia [VIR] |
+
+Mechanic: a three-step **emergency rule** ladder in states with such a record (a trait in `data/blocs.toml`, as
+`machine` is now):
+
+1. **Martial law** in a region (decision): stability up for a time, democratic popularity and the democratic
+   movements down, a monthly cost while it lasts.
+2. **Rule by decree**: elections can be postponed; the next election event becomes a choice to hold it or not.
+3. **Suspend the constitution**: the government becomes non-aligned (or fascist where the far right is strong),
+   with lasting penalties and a grievance for every neighbour that recognises Washington.
+
+The AI climbs the ladder only in states with the trait, low stability and a strong non-democratic movement.
+
+### 4.3 Coups
+
+A coup event can fire when a state's veterans' leagues or far right are strong, stability is low and its Guard or
+inherited regulars are unpaid. The government's player chooses how to answer: give in, buy off the officers, or
+fight (a short civil war with the base game's mechanics). Candidates with a basis in the dossiers:
+
+- **The far right:** the Black Legion in Michigan and Ohio [MCH][OHI]; the Silver Legion at Asheville, Spokane and
+  in Minnesota [NCA][WSH][MIN]; the White Shirts' 1938 "revolution" plan at Chattanooga [TEN]; the Black Shirts in
+  Georgia [GRG]; Winrod's Defenders in Kansas [KNS]; the Christian Front in New York and New England [NYK][NWE].
+  The Butler testimony concerned a plot against Roosevelt, so in our timeline it did not happen [PEN].
+- **Unpaid soldiers:** Fort Warren [WYO], Fort Meade [SDK], the regulars around Washington [MRY], with the
+  dossiers' proposed military directorates.
+- **The left** (councils and general strikes rather than coups): Teamsters Local 574 in Minneapolis [MIN],
+  Communist-run Sheridan County in Montana [MTA], the miners' unions in West Virginia and Kentucky [WVA][KTY].
+
+### 4.4 Starting governments
+
+I recommend no more non-democratic starts for now. The emergency-rule ladder lets the states with the strongest
+records (Georgia, Louisiana, Oklahoma, Indiana) move on their own in the first year or two. Indiana is the one
+case for a different start: martial law was still in force at Terre Haute on 1 January 1936, lifted a month later [IDN].
+
+## 5. Agendas
+
+Each state gets one agenda in `data/blocs.toml`, taken from its dossier's posture, which sets the AI's weights
+and switches on a short branch of the shared tree:
+
+| Agenda | What the AI does | States (from the dossiers) |
+| --- | --- | --- |
+| **Survive** | Seeks a protector or armed neutrality, settles disputes cheaply, builds forts | NEV, IDA, WYO, SDK, NDK, MSP, ARK, FLA, DEL, NHA, VMT, SCA, KTY (armed neutrality on the 1861 model), WVA (an outlet to the sea) |
+| **Restore the Union** | Recognises Washington, joins the Compact, arbitrates | FED; MRY (Washington's protector); OHI (its "Columbus Restoration" casts Ohio as the lawful successor to the Union's forms, **design**) |
+| **Expand** | Presses its disputes up the ladder, uses grade C claims | TEX, UTA, ARZ, CAL, WSH, PEN, VIR, TEN, MCH |
+| **Build a bloc** | Convenes its bloc, absorbs members over time, manages the fault line | MAS (New England), NYK, ILL, MIN, OKL, LOU, CLR, MSO, KNS, IDN, WSC, GRG, NMX |
+| **Join a bloc** | Joins its home bloc and follows the leader | NEB, IOW, NCA, ALA, MTA, ORE, NJE, RIS, CNT, MNE |
+
+An agenda can change: a coup or emergency rule in a "join" state can make it "expand"; losing a war can turn
+"expand" into "survive"; a bloc leader whose bloc breaks may turn to expansion.
+
+## 6. AI
+
+- **Strategy entries from data.** The generator writes an AI strategy file for every state from its disputes and
+  agenda: conquer or antagonise the other party in its grade A and B disputes when its agenda is "expand";
+  protect and befriend its likely protector when "survive"; befriend Washington when "restore"; befriend its bloc
+  partners when building or joining a bloc.
+- **Bloc acceptance** depends on agenda, ideology, opinion and shared movements, not a flat 70 to 75 percent.
+- **AI focus weights** for agenda branches, so the default path matches the dossier's posture (the standards'
+  checklist asks for exactly this).
+
+## 7. Washington's part
+
+- **Arbitration.** A dispute between two states that recognise Washington can be sent to it. Washington's player
+  answers an event setting the terms; a settled dispute adds legitimacy. This gives states a concrete reason to
+  recognise Washington, which the observer run showed they lacked.
+- **Wars between recognising states** cost Washington legitimacy unless it intervenes.
+- **A rival restorer.** Ohio's Columbus Restoration (**design**, [OHI]) is a second road back to the Union that
+  competes with Washington's (open question 1).
+
+## 8. Blocs that break
+
+Build [blocs.md](blocs.md) section 5's fault lines on top of disputes: a dispute between two members of the same
+bloc (the Toledo Strip inside a Great Lakes Council, the Arkansas River inside a Rocky Mountain Union) becomes a
+bloc crisis the leader must settle, and an unsettled one can split the bloc. Shared-division disputes are the first
+crisis inside most Southern and Plains blocs.
+
+## 9. Build order and targets
+
+**0.5:** `data/disputes.toml` with the grade A and B disputes and the shared divisions; the escalation ladder and
+settlements; claims and war goals within the tier budget; AI strategy generated from disputes; elections on real
+dates; the emergency-rule ladder and coups.
+
+**0.6:** agendas and their shared-tree branches; bloc acceptance and fault lines; Washington's arbitration; grade C
+claims.
+
+**Later:** secession movements inside states, which the dossiers already record: Jefferson [ORE][CAL], Absaroka
+[WYO][SDK][MTA], Lincoln [IDA], Superior [MCH], Franklin [TEN], Chicago and "Egypt" [ILL], Sequoyah [OKL] and New
+York City [NYK].
+
+**Targets for an observer run, 1936 to 1942** (alongside the standards' existing targets):
+- Two to five wars between states, none before mid-1937 in most runs.
+- Three to eight changes of government, at least one by election and one by force.
+- At least one bloc breaks or loses a member.
+- At least a third of grade A and B disputes settled by compact or arbitration rather than war.
+- Washington reaches 40 in some runs and 80 in very few ([FED.md](FED.md)).
+
+## 10. Open questions
+
+1. **Ohio as a rival restorer.** Should Ohio's Columbus Restoration be playable in 0.6, or stay a flavour path?
+2. **Map splits for disputes.** Several disputed areas (the Toledo Strip, the Twelve-Mile Circle, the Idaho
+   panhandle) are not separate game states. Split them, or treat them as prizes?
+3. **Indiana's start.** Start Indiana under martial law (non-aligned), or let the ladder get it there?
+4. **War goals between democracies.** Granting war goals by direct effect bypasses the base game's tension rules.
+   Is that the right call, or should a standoff instead raise a "regional tension" value that unlocks normal
+   justification?
+5. **Expansions.** Several faction and justification features depend on paid expansions (the standards' open
+   question 3). The ladder should work with the base game alone.
