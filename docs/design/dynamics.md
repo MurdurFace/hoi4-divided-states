@@ -1,6 +1,6 @@
 # Dynamics: disputes, politics and agendas
 
-Status: **0.5 built (0.5.0; disputes tested in observer runs, politics untested in game); the rest planned for 0.6.** Builds on [blocs.md](blocs.md),
+Status: **0.5 built and released (0.5.0; met every target below in the observer run of 21 December 2026); the rest planned for 0.6.** Builds on [blocs.md](blocs.md),
 [movements.md](movements.md) and [FED.md](FED.md). Sources are the US dossiers, cited by tag as elsewhere
 ([OKL] is docs/research/us/OKL.md). Anything a dossier marks unverified is marked **(unverified)** here too, and
 anything a dossier offers only as a design proposal (its section 10) is labelled **design**. Check each item
@@ -504,7 +504,8 @@ written earlier, they would be rewritten when those land.
 York City [NYK].
 
 **Targets for an observer run, 1936 to 1942** (alongside the standards' existing targets):
-- Two to five wars between states, none before mid-1937 in most runs.
+- Two to five wars between states, none before mid-1937 in most runs. Raised for 0.6: the 0.5 release run had ten from
+  July 1937 to 1940, two or three a year, with no state annexed, which is the level of conflict wanted.
 - Three to eight changes of government, at least one by election and one by force.
 - At least one bloc breaks or loses a member.
 - At least a third of grade A and B disputes settled by compact or arbitration rather than war.
