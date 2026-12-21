@@ -11,6 +11,10 @@ Paste the newest entry into the Workshop change notes box when uploading.
 - Blocs can break. When two members of a bloc quarrel over a dispute, the bloc's leader must rule for one, impose a
   compact or stay out of it, and a member ruled against may walk out. Whether a state accepts a bloc's invitation
   now depends on its agenda, the two governments' ideologies and how they regard each other.
+- Washington can arbitrate. Two states that recognise it can send a dispute there, and Washington awards it or
+  splits the difference; the loser may abide or defy it. When two states that recognise Washington go to war,
+  Washington can impose an armistice or lose legitimacy by standing aside. States can now recognise Washington by
+  decision at any time, and their agenda decides how keen they are.
 
 ## 0.5.0 — disputes, divisions and changing governments
 

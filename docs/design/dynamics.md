@@ -348,6 +348,16 @@ yet: the agenda branches of the shared tree, bloc acceptance by agenda, the bloc
   answers an event setting the terms; a settled dispute adds legitimacy. This gives states a concrete reason to
   recognise Washington, which the observer run showed they lacked.
 - **Wars between recognising states** cost Washington legitimacy unless it intervenes.
+
+  Built in 0.6 (untested in game): a state that recognises Washington can send an open, pressed dispute with
+  another such state to Washington for 25 political power (`Send It to Washington`). Washington awards it to either
+  side or splits the difference (`dsa_arbitration.<n>1`), and the AI leans to the weaker side and to the split. The
+  side ruled against (`.<n>2`) abides, losing without war, or defies Washington and withdraws its recognition. When
+  two recognising states go to war over a dispute, Washington (`.<n>3`) imposes an armistice for 50 political power
+  or stands aside. Legitimacy: +3 for an award that holds or a split, −3 for a defiance, +2 for a mediation, −3 for
+  standing aside (`data/federal.toml`). States can also recognise Washington by decision outside the shared tree
+  (50 political power, double after rejecting it), weighted by agenda, and the Compact invitation is weighted by
+  agenda too. In the 0.5 release run one state of 48 recognised Washington.
 - **A rival restorer: Columbus** (decision 1). Ohio's Columbus Restoration (**design**, [OHI]) becomes a
   playable second road back to the Union, built in 0.6. Ohio claims to be the lawful successor to the Union's forms
   and competes with Washington for the same recognitions: a state that recognises one cannot recognise the other.

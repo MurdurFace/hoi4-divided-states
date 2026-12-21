@@ -58,6 +58,9 @@ def build(c) -> None:
     s, disputes = data["settings"], data["disputes"]
     p = c.prefix
     ns = f"{p}_dispute"
+    ans = f"{p}_arbitration"     # Washington's arbitration and mediation (docs/design/dynamics.md section 7)
+    REC = f"{p}_recognises_washington"
+    fed = "FED" in c.nations
     research = ROOT / "docs" / "research" / "us"
 
     CLAIMS = f"{p}_claims_pressed"   # open claims a country is pressing, counted against its tier's budget
@@ -103,7 +106,8 @@ def build(c) -> None:
     pictures = {"press": "GFX_report_event_generic_read_write", "standoff": "GFX_report_event_generic_defensive_preparations",
                 "compact": "GFX_report_event_generic_sign_treaty1", "truce": "GFX_report_event_generic_handshake",
                 "concede": "GFX_report_event_generic_soldiers_surrendering",
-                "crisis": "GFX_report_event_generic_conference"}
+                "crisis": "GFX_report_event_generic_conference",
+                "court": "GFX_report_event_generic_parliament"}
     for pic in pictures.values():
         if c.refs.gfx and pic not in c.refs.gfx:
             c.errors.append(f"tools/disputes.py: event picture {pic} does not exist in the game")
@@ -324,7 +328,9 @@ def build(c) -> None:
                     f"\t\t\t{press(did, us, them)}",
                     f"\t\t\tif = {{ limit = {{ has_idea = {STANDOFF} }} remove_ideas = {STANDOFF} }}",
                     f"\t\t\t{them} = {{ if = {{ limit = {{ has_idea = {STANDOFF} }} remove_ideas = {STANDOFF} }} }}",
-                    f"\t\t\tdeclare_war_on = {{ target = {them} type = take_state_focus generator = {{ {wargoal} }} }}", "\t\t}",
+                    f"\t\t\tdeclare_war_on = {{ target = {them} type = take_state_focus generator = {{ {wargoal} }} }}",
+                    *([f"\t\t\tif = {{ limit = {{ has_country_flag = {REC} {them} = {{ has_country_flag = {REC} }} country_exists = FED }} "
+                       f"FED = {{ country_event = {{ id = {ans}.{i * 10 + 3} days = 3 }} }} }}"] if fed else []), "\t\t}",
                     f"\t\tai_will_do = {{ base = {grade * 4} modifier = {{ factor = 2 {strength(them, '>', 1.3)} }} "
                     f"modifier = {{ factor = 0 {strength(them, '<', 0.9)} }} modifier = {{ factor = 0.1 has_war = yes }} {BOLD} }}", "\t}"]
             c.loc += [f' {name}: "Settle It by Force: {d["name"]}"',
@@ -345,6 +351,23 @@ def build(c) -> None:
             c.loc += [f' {name}: "Offer a Compact: {d["name"]}"',
                       f' {name}_desc: "Propose an interstate compact to [{them}.GetName]: both sides drop their claims and the dispute is closed for three years."']
 
+            if fed:
+                name = f"{p}_dsp_{did}_arbitrate_{us}"
+                dec += [f"\t{name} = {{", "\t\ticon = generic_civil_support", f"\t\tallowed = {{ tag = {us} }}",
+                        f"\t\tvisible = {{ {open_} country_exists = FED has_country_flag = {REC} "
+                        f"OR = {{ has_country_flag = {flag(did, 'press')} {them} = {{ has_country_flag = {flag(did, 'press')} }} }} }}",
+                        f"\t\tavailable = {{ {them} = {{ has_country_flag = {REC} }} NOT = {{ has_war_with = {them} }} "
+                        f"NOT = {{ has_global_flag = {flag(did, 'arbitration')} }} }}",
+                        f"\t\tcost = {s['arbitrate_cost']}", "\t\tfire_only_once = no",
+                        "\t\tcomplete_effect = {",
+                        f"\t\t\tset_global_flag = {{ flag = {flag(did, 'arbitration')} value = 1 days = 180 }}",
+                        f"\t\t\tFED = {{ country_event = {{ id = {ans}.{i * 10 + 1} days = 1 }} }}", "\t\t}",
+                        f"\t\tai_will_do = {{ base = 4 modifier = {{ factor = 3 {strength(them, '<', 0.8)} }} "
+                        f"modifier = {{ factor = 0.3 {strength(them, '>', 1.3)} }} {MEEK} }}", "\t}"]
+                c.loc += [f' {name}: "Send It to Washington: {d["name"]}"',
+                          f' {name}_desc: "Both we and [{them}.GetName] recognise the Provisional Government. Ask Washington to '
+                          f'arbitrate, as the Supreme Court once did between states. Its award ends the dispute, if the loser abides by it."']
+
             name = f"{p}_dsp_{did}_break_{us}"
             dec += [f"\t{name} = {{", "\t\ticon = generic_break_treaty", f"\t\tallowed = {{ tag = {us} }}",
                     f"\t\tvisible = {{ {open_} has_global_flag = {flag(did, 'standoff')} is_in_faction_with = {them} }}",
@@ -364,7 +387,9 @@ def build(c) -> None:
     # -------------------------------------------------------------- events ----
     ev = [f"add_namespace = {ns}\n"]
 
-    def event(eid: int, kind: str, options: list[str]) -> str:
+    arb = [f"add_namespace = {ans}\n"]
+
+    def event(eid: int, kind: str, options: list[str], ns: str = ns) -> str:
         return "\n".join(["country_event = {", f"\tid = {ns}.{eid}", f"\ttitle = {ns}.{eid}.t", f"\tdesc = {ns}.{eid}.d",
                           f"\tpicture = {pictures[kind]}", "\tis_triggered_only = yes", *options, "}\n"])
 
@@ -489,8 +514,65 @@ def build(c) -> None:
                   f' {ns}.{e + 7}.a: "Abide by the ruling."',
                   f' {ns}.{e + 7}.b: "Leave the bloc."']
         c.known_events.update(f"{ns}.{e + k}" for k in range(1, 8))
+
+        if not fed:
+            continue
+        # Arbitration: .1 to Washington, award to either side or split it; .2 to the side ruled against.
+        lean = ("modifier = { factor = 1.5 has_country_flag = dsa_agenda_restore } ")
+        def award(winner: str, loser: str, k: str, e=e, did=did) -> str:
+            return option(f"{ans}.{e + 1}.{k}", f"base = 30 modifier = {{ factor = 1.5 {winner} = {{ {strength(loser, '<', 0.8)} }} }}",
+                          f"{loser} = {{ country_event = {{ id = {ans}.{e + 2} days = 1 }} }}",
+                          log(f"{did} Washington awarded to {winner}"))
+        arb.append(event(e + 1, "court", [
+            award(a, b, "a"), award(b, a, "b"),
+            option(f"{ans}.{e + 1}.c", "base = 40 " + lean,
+                   f"{flag(did, 'settle')} = yes",
+                   f"set_global_flag = {{ flag = {flag(did, 'settled')} value = 1 days = {s['compact_days']} }}",
+                   f"{a} = {{ add_stability = 0.02 }}", f"{b} = {{ add_stability = 0.02 }}",
+                   f"{p}_fed_arbitrated = yes", log(f"{did} Washington split the difference"))], ans))
+        c.loc += [f' {ans}.{e + 1}.t: "{n}: A Case for Washington"',
+                  f' {ans}.{e + 1}.d: "{d["desc"]} [{a}.GetName] and [{b}.GetName] both recognise us, and one of them has asked '
+                  f'us to settle it, as the Supreme Court once settled quarrels between states. Our award is only as good as '
+                  f'their willingness to abide by it, and every award that holds makes us more of a government."',
+                  f' {ans}.{e + 1}.a: "Award it to [{a}.GetName]."',
+                  f' {ans}.{e + 1}.b: "Award it to [{b}.GetName]."',
+                  f' {ans}.{e + 1}.c: "Split the difference: both drop their claims."']
+
+        def ruled(us: str, them: str, did=did) -> str:
+            return win(did, them, us)
+        arb.append(event(e + 2, "court", [
+            option(f"{ans}.{e + 2}.a", "base = 60 " + MEEK + " modifier = { factor = 0.5 has_war_support > 0.6 }",
+                   vs(did, ruled), f"{p}_fed_arbitrated = yes"),
+            option(f"{ans}.{e + 2}.b", "base = 30 " + BOLD,
+                   f"{p}_fed_defied = yes", "add_stability = -0.03",
+                   f"clr_country_flag = {REC}", log(f"{did} defied Washington [ROOT.GetTag]"))], ans))
+        c.loc += [f' {ans}.{e + 2}.t: "{n}: Washington Rules Against Us"',
+                  f' {ans}.{e + 2}.d: "The Provisional Government has heard the case over {n.removeprefix("The ")} and found for '
+                  f'our rival. Abiding by the award ends the dispute on their terms. Defying it keeps the quarrel open, and '
+                  f'tells the continent what our recognition of Washington was worth."',
+                  f' {ans}.{e + 2}.a: "Abide by the award."',
+                  f' {ans}.{e + 2}.b: "Defy Washington."']
+
+        # .3 to Washington: two states that recognise it have gone to war. Mediating stops it; standing aside costs.
+        arb.append(event(e + 3, "court", [
+            option(f"{ans}.{e + 3}.a", "base = 60 modifier = { factor = 0 has_political_power < 50 }",
+                   "add_political_power = -50",
+                   f"if = {{ limit = {{ {a} = {{ has_war_with = {b} }} }} {end_war(a, b)} {flag(did, 'settle')} = yes "
+                   f"set_global_flag = {{ flag = {flag(did, 'settled')} value = 1 days = {s['compact_days']} }} {p}_fed_mediated = yes }}",
+                   log(f"{did} Washington mediated")),
+            option(f"{ans}.{e + 3}.b", "base = 20", f"{p}_fed_stood_aside = yes", log(f"{did} Washington stood aside"))], ans))
+        c.loc += [f' {ans}.{e + 3}.t: "{n}: War Between Our Friends"',
+                  f' {ans}.{e + 3}.d: "[{a}.GetName] and [{b}.GetName] both recognise us as the government of the Union, '
+                  f'and now they are at war over {n.removeprefix("The ")}. If we cannot stop it, what does our recognition mean? '
+                  f'Our envoys can impose an armistice and close the dispute, at a price."',
+                  f' {ans}.{e + 3}.a: "Send envoys and impose an armistice."',
+                  f' {ans}.{e + 3}.b: "We cannot police every border."']
+        c.known_events.update(f"{ans}.{e + k}" for k in range(1, 4))
     c.emit(f"events/{ns}.txt", "\n".join(ev))
     c.check_script("\n".join(ev), "tools/disputes.py events")
+    if fed:
+        c.emit(f"events/{ans}.txt", "\n".join(arb))
+        c.check_script("\n".join(arb), "tools/disputes.py arbitration events")
 
     # ---------------------------------------------------------- AI strategy ----
     ai = ["# Generated by tools/disputes.py from data/disputes.toml. Do not edit.\n"]
