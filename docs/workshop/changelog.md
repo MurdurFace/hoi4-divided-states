@@ -2,7 +2,7 @@
 
 Paste the newest entry into the Workshop change notes box when uploading.
 
-## 0.5.0 — disputes, divisions and changing governments (draft, untested)
+## 0.5.0 — disputes, divisions and changing governments
 
 - Nineteen disputes between neighbouring states, from the research files: the Red River, Parker Dam, Raton Pass,
   the Oyster Wars, the Toledo Strip, Muscle Shoals, the Columbia, Kansas City and others.
@@ -41,6 +41,8 @@ Paste the newest entry into the Workshop change notes box when uploading.
 - Coups: the Black Legion, the Silver Legion, the White Shirts, the Christian Front and others, and unpaid soldiers at
   Fort Warren, Fort Meade and around Washington, can move against a weak government. Give in, buy off the officers,
   or call out the loyal Guard.
+- Fixed: timed flags set by the mod were never seen by the game, so waiting periods did not apply. In 0.4.0 this
+  let a movement demand power again without waiting.
 
 ## 0.4.0 — movements and the federal remnant
 
