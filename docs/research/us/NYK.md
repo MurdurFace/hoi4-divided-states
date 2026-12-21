@@ -39,8 +39,8 @@ from direct page reads where possible and are otherwise marked unverified or "no
   general knowledge, the largest groups were Italian, Russian and Polish Jewish, Irish, German and Polish
   (the last concentrated in Buffalo), with a Jewish population of very roughly 2 million in New York City and
   a Black population of about 413,000 statewide (about 3 percent), concentrated in Harlem **(unverified)**.
-  Indigenous nations: the Haudenosaunee (Seneca, Tonawanda Seneca, Tuscarora, Onondaga, Oneida, Cayuga, and
-  Mohawk at St. Regis/Akwesasne) on reservations upstate, and the Shinnecock and Unkechaug on Long Island;
+  Indigenous nations: the Haudenosaunee (Seneca, Tonawanda Seneca, Tuscarora, Onondaga, Oneida and Mohawk at
+  St. Regis/Akwesasne) on reservations upstate, the Cayuga holding no land in New York (section 13), and the Shinnecock and Unkechaug on Long Island;
   population figures not found **(unverified list)**. Languages: English dominant; Yiddish, Italian, German and
   Polish in daily use and in a large foreign-language press (see *Il Progresso* and the *Forward* below).
 

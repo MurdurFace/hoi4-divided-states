@@ -230,7 +230,7 @@ Sequoyah movement.
 | Host and region | Oklahoma: Tulsa and Sequoyah (the Cherokee and Muscogee nations, the Osage and the Quapaw corner) |
 | Starting strength | OKL 20 |
 | Its own grievance | +0.5 a month while Oklahoma is under martial law or later emergency rule (Murray's 30-odd martial law declarations are the memory it runs on), counted in addition to the general rule; −20 at once if Oklahoma takes the treaty question's self-government option, +20 at once if it takes the land ([regions.md](regions.md) section 8). |
-| If it wins | **SEQ**, the State of Sequoyah, capital Muskogee (the 1905 convention's city; the constitution named Fort Gibson in the same county [OKL][18]). Its government is the Five Tribes' leaders with the old Indian Territory coalition behind them. Leaders from the record: the principal chiefs in office in 1936 (to be sourced in the Five Tribes section of the OKL dossier, step 2 of the 0.7 work). |
+| If it wins | **SEQ**, the State of Sequoyah, capital Muskogee (the 1905 convention's city; the constitution named Fort Gibson in the same county [OKL][18]). Its government is the Five Tribes' leaders with the old Indian Territory coalition behind them. Leaders from the record: not "the chiefs in office", since on 1 January 1936 the Cherokee had none; candidates are Ben Dwight (Choctaw), Roley Canard (Creek) and W. W. Hastings (Cherokee) [OKL] section 13. |
 | Evidence | The 1905 convention at Muskogee, its constitution and the referendum, 56,279 to 9,073 for a separate Indian-governed state; Congress refused and merged the territories in 1907 [OKL][18]. Allotment stripped the nations of about 27 million acres [OKL][26]. The OKL dossier's "Sequoyah Reborn or Refused" proposal: recognise tribal governments within Oklahoma, allow a separate Sequoyah, or refuse [OKL] section 10. |
 
 Design notes:
@@ -245,7 +245,8 @@ Design notes:
   governor's appointee [OKL][18]). The movement is written that way: a Native-led government for the old Indian
   Territory, not an ethnic state, and never as scenery for Oklahoma's tree ([regions.md](regions.md) section 8,
   rules).
-- **The Osage** were not one of the Five Tribes and Osage County was not in Indian Territory **(unverified)**. The
+- **The Osage** were not one of the Five Tribes, and their reservation was part of Oklahoma Territory under the 1890
+  Organic Act [OKL] section 13. The
   province map is too coarse to leave it out, so Osage County goes with the region; the Osage get their own entry in
   Oklahoma's treaty question.
 - **Cost to Oklahoma.** The region holds Tulsa, 32 percent of the state's people and most of its oil [OKL] section
