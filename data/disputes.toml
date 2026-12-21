@@ -4,8 +4,13 @@
 # [disputes.ID]
 #   name     shown in game
 #   parties  the two nations; either may press the dispute
-#   kind     territory | prize | water  (all are fought over the other party's state for now: every mainland
-#            nation is one map state, so the truce rules keep most wars short of annexation)
+#   kind     territory | prize | water
+#   stake    optional, territory only: a state cut out by data/splits.toml. The war is fought over it alone and the
+#            winner takes it; only the side that does not hold it can press and escalate
+#   prize    optional, for prize and territory disputes with no stake: the building that moves from the loser to
+#            the winner of a war (industrial_complex, the default, or dockyard). Water disputes give water rights.
+#            A dispute with no stake is still fought over the other party's whole state, but the truce rules end
+#            it short of annexation
 #   grade    A: armed confrontation on record; B: litigated or live in 1936 (grade C claims come later)
 #   sources  dossiers in docs/research/us/ that record it; the generator refuses a dispute without one
 #   since    year the quarrel dates from (optional; only where a dossier gives it)
@@ -83,6 +88,7 @@ desc = "The Supreme Court gave Delaware the river inside the Twelve-Mile Circle,
 name = "The Toledo Strip"
 parties = ["MCH", "OHI"]
 kind = "territory"
+stake = 1089             # Toledo, cut out of Ohio by data/splits.toml
 grade = "B"
 sources = ["MCH", "OHI"]
 since = 1835
@@ -92,10 +98,11 @@ desc = "Michigan lost Toledo to Ohio a century ago, and the line through Lake Er
 name = "The Green Bay Islands"
 parties = ["WSC", "MCH"]
 kind = "territory"
+stake = 1090             # the Upper Peninsula, cut out of Michigan
 grade = "B"
 sources = ["WSC", "MCH"]
 since = 1926
-desc = "Michigan's suit over the islands of Green Bay was waiting on a final ruling when the Union fell. The Court never ruled, and both states now claim the islands."
+desc = "Michigan's suit over the islands of Green Bay was waiting on a final ruling when the Union fell. The Court never ruled, and both states now claim the islands. In Wisconsin the talk is of taking the whole Upper Peninsula with them."
 
 [disputes.muscle_shoals]
 name = "Muscle Shoals"
@@ -172,6 +179,7 @@ desc = "The 1797 Treaty of Beaufort set the line on the Savannah River, and the 
 name = "The Portsmouth Navy Yard"
 parties = ["NHA", "MNE"]
 kind = "prize"
+prize = "dockyard"
 grade = "B"
 sources = ["NWE"]
 desc = "New Hampshire has long claimed Seavey's Island and the Navy's submarine yard on it, which sits on the Maine side of the Piscataqua."
@@ -189,6 +197,7 @@ desc = "Kentucky's border runs along the far bank of the Ohio as it lay in 1792,
 name = "Kansas City"
 parties = ["KNS", "MSO"]
 kind = "territory"
+stake = 1091             # Kansas City, Missouri, cut out of Missouri
 grade = "B"
 sources = ["KNS", "MSO"]
 desc = "One city in two states: the stockyards, the banks and the rail terminals are on the Missouri side, the people who work in them often on the Kansas side."

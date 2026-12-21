@@ -25,6 +25,8 @@ from common import DATA, ROOT
 
 WON, LOST, STANDOFF = "dsa_dispute_won_spirit", "dsa_dispute_lost_spirit", "dsa_border_standoff_spirit"
 KINDS = {"territory", "prize", "water"}
+WATER_WON, WATER_LOST = "dsa_water_rights_won_spirit", "dsa_water_rights_lost_spirit"
+PRIZES = {"industrial_complex", "dockyard"}
 
 
 def build(c) -> None:
@@ -54,9 +56,17 @@ def build(c) -> None:
         for src in d.get("sources", []):
             if not (research / f"{src}.md").exists():
                 c.errors.append(f"{where}: source dossier docs/research/us/{src}.md does not exist")
+        # What winning a war gives: the stake state (territory with a map split), a building (prize, and territory
+        # without a split) or water rights (water). Before 0.5's splits every dispute war ended in a white peace
+        # with only spirits changing hands.
+        if "stake" in d:
+            if d["kind"] != "territory" or not any(d["stake"] in c.nations[t]["states"] for t in (a, b) if t in c.nations):
+                c.errors.append(f"{where}: stake must be a territory dispute's state, owned by one of the parties")
+        elif d["kind"] != "water" and d.get("prize", "industrial_complex") not in PRIZES:
+            c.errors.append(f"{where}: prize must be one of {sorted(PRIZES)}")
         if d.get("start_pressed") and d["start_pressed"] not in (a, b):
             c.errors.append(f"{where}: start_pressed must be one of the parties")
-    for idea in (WON, LOST, STANDOFF):
+    for idea in (WON, LOST, STANDOFF, WATER_WON, WATER_LOST):
         if idea not in c.known_ideas:
             c.errors.append(f"tools/disputes.py: spirit {idea} is missing from data/ideas/disputes.toml")
     if any(t not in c.nations for d in disputes.values() for t in d["parties"]):
@@ -72,6 +82,16 @@ def build(c) -> None:
 
     def states(tag: str) -> list[int]:
         return c.nations[tag]["states"]
+
+    def target(did: str, them: str) -> list[int]:
+        """The states a dispute is fought over: its stake if it has one, otherwise all of the other party's."""
+        stake = disputes[did].get("stake")
+        return [stake] if stake else states(them)
+
+    def holds(did: str, them: str) -> str:
+        """Trigger: `them` holds the stake (always true for a dispute with no stake)."""
+        stake = disputes[did].get("stake")
+        return f"{them} = {{ owns_state = {stake} }}" if stake else ""
 
     def flag(did: str, what: str) -> str:
         return f"{p}_dsp_{did}_{what}"
@@ -90,12 +110,36 @@ def build(c) -> None:
                 f"every_country = {{ limit = {{ has_war_with = PREV OR = {{ tag = {loser} is_in_faction_with = {loser} }} }} "
                 f"white_peace = {{ tag = PREV }} }} }}")
 
+    def spoils(did: str, winner: str, loser: str) -> str:
+        d, days = disputes[did], s["outcome_days"]
+        if "stake" in d:
+            return f"if = {{ limit = {{ {loser} = {{ owns_state = {d['stake']} }} }} {winner} = {{ transfer_state = {d['stake']} }} }}"
+        if d["kind"] == "water":
+            return (f"{winner} = {{ add_timed_idea = {{ idea = {WATER_WON} days = {days} }} }} "
+                    f"{loser} = {{ add_timed_idea = {{ idea = {WATER_LOST} days = {days} }} }}")
+        b = d.get("prize", "industrial_complex")
+        where = (f"random_owned_controlled_state = {{ limit = {{ is_coastal = yes }}" if b == "dockyard" else "capital_scope = {")
+        return (f"{loser} = {{ random_owned_state = {{ limit = {{ {b} > 0 }} remove_building = {{ type = {b} level = 1 }} }} }} "
+                f"{winner} = {{ {where} add_extra_state_shared_building_slots = 1 "
+                f"add_building_construction = {{ type = {b} level = 1 instant_build = yes }} }} }}")
+
+    def stakes(did: str) -> str:
+        """What the winner of a war takes, for decision text."""
+        d = disputes[did]
+        if "stake" in d:
+            return f"The winner takes [{d['stake']}.GetName]."
+        if d["kind"] == "water":
+            return "The winner takes the water rights, and the loser's fields go dry."
+        return ("The winner takes a dockyard from the loser's yards." if d.get("prize") == "dockyard"
+                else "The winner takes a factory from the loser.")
+
     def win(did: str, winner: str, loser: str) -> str:
         return (f"{winner} = {{ add_timed_idea = {{ idea = {WON} days = {s['outcome_days']} }} }} "
-                f"{loser} = {{ add_timed_idea = {{ idea = {LOST} days = {s['outcome_days']} }} }} {flag(did, 'settle')} = yes")
+                f"{loser} = {{ add_timed_idea = {{ idea = {LOST} days = {s['outcome_days']} }} }} "
+                f"{spoils(did, winner, loser)} {flag(did, 'settle')} = yes")
 
     def press(did: str, us: str, them: str) -> str:
-        claims = " ".join(f"add_state_claim = {sid}" for sid in states(them))
+        claims = " ".join(f"if = {{ limit = {{ NOT = {{ owns_state = {sid} }} }} add_state_claim = {sid} }}" for sid in target(did, them))
         return (f"if = {{ limit = {{ NOT = {{ has_country_flag = {flag(did, 'press')} }} }} "
                 f"set_country_flag = {flag(did, 'press')} {claims} }}")
 
@@ -111,7 +155,7 @@ def build(c) -> None:
             lines.append(f"\tclr_global_flag = {flag(did, g)}")
         lines.append(f"\tset_global_flag = {{ flag = {flag(did, 'settled')} value = 1 days = {s['rematch_days']} }}")
         for us, them in ((a, b), (b, a)):
-            unclaim = " ".join(f"remove_state_claim = {sid}" for sid in states(them))
+            unclaim = " ".join(f"remove_state_claim = {sid}" for sid in target(did, them))
             lines.append(f"\tif = {{ limit = {{ country_exists = {us} }} {us} = {{ "
                          + " ".join(f"clr_country_flag = {flag(did, f)}" for f in ("press", "attacker", "asked", "no_surrender"))
                          + f" {unclaim} if = {{ limit = {{ has_idea = {STANDOFF} }} remove_ideas = {STANDOFF} }} }} }}")
@@ -190,7 +234,7 @@ def build(c) -> None:
                      f"modifier = {{ factor = 1.5 has_political_power > 150 }}")
             name = f"{flag(did, 'press')}_{us}"
             dec += [f"\t{name} = {{", "\t\ticon = generic_political_discourse", f"\t\tallowed = {{ tag = {us} }}",
-                    f"\t\tvisible = {{ {open_} NOT = {{ has_country_flag = {flag(did, 'press')} }} }}",
+                    f"\t\tvisible = {{ {open_} NOT = {{ has_country_flag = {flag(did, 'press')} }} {holds(did, them)} }}",
                     f"\t\tavailable = {{ NOT = {{ has_war_with = {them} }} }}",
                     f"\t\tcost = {s['press_cost']}", "\t\tfire_only_once = no",
                     "\t\tcomplete_effect = {", f"\t\t\t{press(did, us, them)}",
@@ -218,9 +262,9 @@ def build(c) -> None:
                       f'If they hold their ground too, after {s["standoff_days"]} days the quarrel can become a war."']
 
             name = f"{p}_dsp_{did}_escalate_{us}"
-            wargoal = " ".join(str(sid) for sid in states(them))
+            wargoal = " ".join(str(sid) for sid in target(did, them))
             dec += [f"\t{name} = {{", "\t\ticon = generic_military", f"\t\tallowed = {{ tag = {us} }}",
-                    f"\t\tvisible = {{ {open_} has_global_flag = {flag(did, 'standoff')} }}",
+                    f"\t\tvisible = {{ {open_} has_global_flag = {flag(did, 'standoff')} {holds(did, them)} }}",
                     "\t\tavailable = {", f"\t\t\tNOT = {{ has_global_flag = {flag(did, 'young')} }}",
                     f"\t\t\tdate > {s['earliest_war']}",
                     f"\t\t\tNOT = {{ is_in_faction_with = {them} }}", f"\t\t\tNOT = {{ has_war_with = {them} }}", "\t\t}",
@@ -238,7 +282,8 @@ def build(c) -> None:
                     f"modifier = {{ factor = 0 {strength(them, '<', 0.9)} }} modifier = {{ factor = 0.1 has_war = yes }} }}", "\t}"]
             c.loc += [f' {name}: "Settle It by Force: {d["name"]}"',
                       f' {name}_desc: "The standoff has gone on long enough. We will take what we claim from [{them}.GetName]. '
-                      f'After {s["truce_days"]} days of war we will be offered terms; a side close to collapse may concede the dispute."']
+                      f'After {s["truce_days"]} days of war we will be offered terms; a side close to collapse may concede the dispute. '
+                      f'{stakes(did)}"']
 
             name = f"{p}_dsp_{did}_compact_{us}"
             dec += [f"\t{name} = {{", "\t\ticon = generic_civil_support", f"\t\tallowed = {{ tag = {us} }}",
