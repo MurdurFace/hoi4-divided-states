@@ -1,0 +1,667 @@
+add_namespace = dsa_politics
+
+country_event = {
+	id = dsa_politics.1
+	title = dsa_politics.1.t
+	desc = { text = dsa_politics.1.d_democratic trigger = { has_country_flag = dsa_won_democratic } }
+	desc = { text = dsa_politics.1.d_neutrality trigger = { has_country_flag = dsa_won_neutrality } }
+	desc = { text = dsa_politics.1.d_fascism trigger = { has_country_flag = dsa_won_fascism } }
+	desc = { text = dsa_politics.1.d_communism trigger = { has_country_flag = dsa_won_communism } }
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	trigger = { has_elections = yes }
+	immediate = {
+		hidden_effect = {
+			clr_country_flag = dsa_won_democratic
+			clr_country_flag = dsa_won_neutrality
+			clr_country_flag = dsa_won_fascism
+			clr_country_flag = dsa_won_communism
+		random_list = {
+			1 = { modifier = { add = 1 democratic > 0.1 } modifier = { add = 3 democratic > 0.2 } modifier = { add = 5 democratic > 0.3 } modifier = { add = 7 democratic > 0.4 } modifier = { add = 9 democratic > 0.5 } modifier = { add = 11 democratic > 0.6 } modifier = { add = 13 democratic > 0.7 } modifier = { add = 15 democratic > 0.8 } modifier = { add = 17 democratic > 0.9 } modifier = { factor = 1.5 has_government = democratic } modifier = { factor = 0 democratic < 0.1 } set_country_flag = { flag = dsa_won_democratic days = 30 } }
+			1 = { modifier = { add = 1 neutrality > 0.1 } modifier = { add = 3 neutrality > 0.2 } modifier = { add = 5 neutrality > 0.3 } modifier = { add = 7 neutrality > 0.4 } modifier = { add = 9 neutrality > 0.5 } modifier = { add = 11 neutrality > 0.6 } modifier = { add = 13 neutrality > 0.7 } modifier = { add = 15 neutrality > 0.8 } modifier = { add = 17 neutrality > 0.9 } modifier = { factor = 1.5 has_government = neutrality } modifier = { factor = 0 neutrality < 0.1 } set_country_flag = { flag = dsa_won_neutrality days = 30 } }
+			1 = { modifier = { add = 1 fascism > 0.1 } modifier = { add = 3 fascism > 0.2 } modifier = { add = 5 fascism > 0.3 } modifier = { add = 7 fascism > 0.4 } modifier = { add = 9 fascism > 0.5 } modifier = { add = 11 fascism > 0.6 } modifier = { add = 13 fascism > 0.7 } modifier = { add = 15 fascism > 0.8 } modifier = { add = 17 fascism > 0.9 } modifier = { factor = 1.5 has_government = fascism } modifier = { factor = 0 fascism < 0.1 } set_country_flag = { flag = dsa_won_fascism days = 30 } }
+			1 = { modifier = { add = 1 communism > 0.1 } modifier = { add = 3 communism > 0.2 } modifier = { add = 5 communism > 0.3 } modifier = { add = 7 communism > 0.4 } modifier = { add = 9 communism > 0.5 } modifier = { add = 11 communism > 0.6 } modifier = { add = 13 communism > 0.7 } modifier = { add = 15 communism > 0.8 } modifier = { add = 17 communism > 0.9 } modifier = { factor = 1.5 has_government = communism } modifier = { factor = 0 communism < 0.1 } set_country_flag = { flag = dsa_won_communism days = 30 } }
+		}
+		}
+	}
+	option = {
+		name = dsa_politics.1.hold
+		trigger = { has_country_flag = dsa_won_democratic has_government = democratic }
+		log = "DSA-LOG [GetDateText] election general returned [ROOT.GetTag] democratic"
+		add_stability = 0.03
+	}
+	option = {
+		name = dsa_politics.1.democratic
+		trigger = { has_country_flag = dsa_won_democratic NOT = { has_government = democratic } }
+		ai_chance = { base = 30 }
+		log = "DSA-LOG [GetDateText] election general won by democratic in [ROOT.GetTag]"
+		set_politics = { ruling_party = democratic elections_allowed = yes } dsa_movements_update_drift = yes
+		add_stability = -0.03
+	}
+	option = {
+		name = dsa_politics.1.hold
+		trigger = { has_country_flag = dsa_won_neutrality has_government = neutrality }
+		log = "DSA-LOG [GetDateText] election general returned [ROOT.GetTag] neutrality"
+		add_stability = 0.03
+	}
+	option = {
+		name = dsa_politics.1.neutrality
+		trigger = { has_country_flag = dsa_won_neutrality NOT = { has_government = neutrality } }
+		ai_chance = { base = 30 }
+		log = "DSA-LOG [GetDateText] election general won by neutrality in [ROOT.GetTag]"
+		set_politics = { ruling_party = neutrality elections_allowed = yes } dsa_movements_update_drift = yes
+		add_stability = -0.03
+	}
+	option = {
+		name = dsa_politics.1.hold
+		trigger = { has_country_flag = dsa_won_fascism has_government = fascism }
+		log = "DSA-LOG [GetDateText] election general returned [ROOT.GetTag] fascism"
+		add_stability = 0.03
+	}
+	option = {
+		name = dsa_politics.1.fascism
+		trigger = { has_country_flag = dsa_won_fascism NOT = { has_government = fascism } }
+		ai_chance = { base = 30 }
+		log = "DSA-LOG [GetDateText] election general won by fascism in [ROOT.GetTag]"
+		set_politics = { ruling_party = fascism elections_allowed = yes } dsa_movements_update_drift = yes
+		add_stability = -0.03
+	}
+	option = {
+		name = dsa_politics.1.hold
+		trigger = { has_country_flag = dsa_won_communism has_government = communism }
+		log = "DSA-LOG [GetDateText] election general returned [ROOT.GetTag] communism"
+		add_stability = 0.03
+	}
+	option = {
+		name = dsa_politics.1.communism
+		trigger = { has_country_flag = dsa_won_communism NOT = { has_government = communism } }
+		ai_chance = { base = 30 }
+		log = "DSA-LOG [GetDateText] election general won by communism in [ROOT.GetTag]"
+		set_politics = { ruling_party = communism elections_allowed = yes } dsa_movements_update_drift = yes
+		add_stability = -0.03
+	}
+	option = {
+		name = dsa_politics.1.postpone
+		trigger = { check_variable = { dsa_emergency > 1 } OR = { AND = { has_country_flag = dsa_won_democratic NOT = { has_government = democratic } } AND = { has_country_flag = dsa_won_neutrality NOT = { has_government = neutrality } } AND = { has_country_flag = dsa_won_fascism NOT = { has_government = fascism } } AND = { has_country_flag = dsa_won_communism NOT = { has_government = communism } } } }
+		ai_chance = { base = 70 }
+		log = "DSA-LOG [GetDateText] election general postponed by [ROOT.GetTag]"
+		add_political_power = -50
+		add_stability = -0.05
+		add_popularity = { ideology = democratic popularity = -0.05 }
+	}
+}
+
+country_event = {
+	id = dsa_politics.2
+	title = dsa_politics.2.t
+	desc = { text = dsa_politics.2.d_democratic trigger = { has_country_flag = dsa_won_democratic } }
+	desc = { text = dsa_politics.2.d_neutrality trigger = { has_country_flag = dsa_won_neutrality } }
+	desc = { text = dsa_politics.2.d_fascism trigger = { has_country_flag = dsa_won_fascism } }
+	desc = { text = dsa_politics.2.d_communism trigger = { has_country_flag = dsa_won_communism } }
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	trigger = { has_elections = yes }
+	immediate = {
+		hidden_effect = {
+			clr_country_flag = dsa_won_democratic
+			clr_country_flag = dsa_won_neutrality
+			clr_country_flag = dsa_won_fascism
+			clr_country_flag = dsa_won_communism
+		random_list = {
+			1 = { modifier = { add = 1 democratic > 0.1 } modifier = { add = 3 democratic > 0.2 } modifier = { add = 5 democratic > 0.3 } modifier = { add = 7 democratic > 0.4 } modifier = { add = 9 democratic > 0.5 } modifier = { add = 11 democratic > 0.6 } modifier = { add = 13 democratic > 0.7 } modifier = { add = 15 democratic > 0.8 } modifier = { add = 17 democratic > 0.9 } modifier = { factor = 1.5 has_government = democratic } modifier = { factor = 0 democratic < 0.1 } set_country_flag = { flag = dsa_won_democratic days = 30 } }
+			1 = { modifier = { add = 1 neutrality > 0.1 } modifier = { add = 3 neutrality > 0.2 } modifier = { add = 5 neutrality > 0.3 } modifier = { add = 7 neutrality > 0.4 } modifier = { add = 9 neutrality > 0.5 } modifier = { add = 11 neutrality > 0.6 } modifier = { add = 13 neutrality > 0.7 } modifier = { add = 15 neutrality > 0.8 } modifier = { add = 17 neutrality > 0.9 } modifier = { factor = 1.5 has_government = neutrality } modifier = { factor = 0 neutrality < 0.1 } set_country_flag = { flag = dsa_won_neutrality days = 30 } }
+			1 = { modifier = { add = 1 fascism > 0.1 } modifier = { add = 3 fascism > 0.2 } modifier = { add = 5 fascism > 0.3 } modifier = { add = 7 fascism > 0.4 } modifier = { add = 9 fascism > 0.5 } modifier = { add = 11 fascism > 0.6 } modifier = { add = 13 fascism > 0.7 } modifier = { add = 15 fascism > 0.8 } modifier = { add = 17 fascism > 0.9 } modifier = { factor = 1.5 has_government = fascism } modifier = { factor = 0 fascism < 0.1 } set_country_flag = { flag = dsa_won_fascism days = 30 } }
+			1 = { modifier = { add = 1 communism > 0.1 } modifier = { add = 3 communism > 0.2 } modifier = { add = 5 communism > 0.3 } modifier = { add = 7 communism > 0.4 } modifier = { add = 9 communism > 0.5 } modifier = { add = 11 communism > 0.6 } modifier = { add = 13 communism > 0.7 } modifier = { add = 15 communism > 0.8 } modifier = { add = 17 communism > 0.9 } modifier = { factor = 1.5 has_government = communism } modifier = { factor = 0 communism < 0.1 } set_country_flag = { flag = dsa_won_communism days = 30 } }
+		}
+		}
+	}
+	option = {
+		name = dsa_politics.2.hold
+		trigger = { has_country_flag = dsa_won_democratic has_government = democratic }
+		log = "DSA-LOG [GetDateText] election primary returned [ROOT.GetTag] democratic"
+		add_stability = 0.03
+	}
+	option = {
+		name = dsa_politics.2.democratic
+		trigger = { has_country_flag = dsa_won_democratic NOT = { has_government = democratic } }
+		ai_chance = { base = 30 }
+		log = "DSA-LOG [GetDateText] election primary won by democratic in [ROOT.GetTag]"
+		set_politics = { ruling_party = democratic elections_allowed = yes } dsa_movements_update_drift = yes
+		add_stability = -0.03
+	}
+	option = {
+		name = dsa_politics.2.hold
+		trigger = { has_country_flag = dsa_won_neutrality has_government = neutrality }
+		log = "DSA-LOG [GetDateText] election primary returned [ROOT.GetTag] neutrality"
+		add_stability = 0.03
+	}
+	option = {
+		name = dsa_politics.2.neutrality
+		trigger = { has_country_flag = dsa_won_neutrality NOT = { has_government = neutrality } }
+		ai_chance = { base = 30 }
+		log = "DSA-LOG [GetDateText] election primary won by neutrality in [ROOT.GetTag]"
+		set_politics = { ruling_party = neutrality elections_allowed = yes } dsa_movements_update_drift = yes
+		add_stability = -0.03
+	}
+	option = {
+		name = dsa_politics.2.hold
+		trigger = { has_country_flag = dsa_won_fascism has_government = fascism }
+		log = "DSA-LOG [GetDateText] election primary returned [ROOT.GetTag] fascism"
+		add_stability = 0.03
+	}
+	option = {
+		name = dsa_politics.2.fascism
+		trigger = { has_country_flag = dsa_won_fascism NOT = { has_government = fascism } }
+		ai_chance = { base = 30 }
+		log = "DSA-LOG [GetDateText] election primary won by fascism in [ROOT.GetTag]"
+		set_politics = { ruling_party = fascism elections_allowed = yes } dsa_movements_update_drift = yes
+		add_stability = -0.03
+	}
+	option = {
+		name = dsa_politics.2.hold
+		trigger = { has_country_flag = dsa_won_communism has_government = communism }
+		log = "DSA-LOG [GetDateText] election primary returned [ROOT.GetTag] communism"
+		add_stability = 0.03
+	}
+	option = {
+		name = dsa_politics.2.communism
+		trigger = { has_country_flag = dsa_won_communism NOT = { has_government = communism } }
+		ai_chance = { base = 30 }
+		log = "DSA-LOG [GetDateText] election primary won by communism in [ROOT.GetTag]"
+		set_politics = { ruling_party = communism elections_allowed = yes } dsa_movements_update_drift = yes
+		add_stability = -0.03
+	}
+	option = {
+		name = dsa_politics.2.postpone
+		trigger = { check_variable = { dsa_emergency > 1 } OR = { AND = { has_country_flag = dsa_won_democratic NOT = { has_government = democratic } } AND = { has_country_flag = dsa_won_neutrality NOT = { has_government = neutrality } } AND = { has_country_flag = dsa_won_fascism NOT = { has_government = fascism } } AND = { has_country_flag = dsa_won_communism NOT = { has_government = communism } } } }
+		ai_chance = { base = 70 }
+		log = "DSA-LOG [GetDateText] election primary postponed by [ROOT.GetTag]"
+		add_political_power = -50
+		add_stability = -0.05
+		add_popularity = { ideology = democratic popularity = -0.05 }
+	}
+}
+
+country_event = {
+	id = dsa_politics.11
+	title = dsa_politics.11.t
+	desc = dsa_politics.11.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+	option = {
+		name = dsa_politics.11.a
+		ai_chance = { base = 60 }
+		add_war_support = 0.03
+	}
+	option = {
+		name = dsa_politics.11.b
+		ai_chance = { base = 40 }
+		add_stability = 0.01
+	}
+}
+
+country_event = {
+	id = dsa_politics.20
+	title = dsa_politics.20.t
+	desc = dsa_politics.20.d
+	picture = GFX_report_event_generic_strike
+	is_triggered_only = yes
+	trigger = { check_variable = { dsa_emergency = 1 } }
+	option = {
+		name = dsa_politics.20.a
+		ai_chance = { base = 75 }
+		log = "DSA-LOG [GetDateText] emergency start lifted by [ROOT.GetTag]"
+		remove_ideas = dsa_martial_law_spirit
+		set_variable = { var = dsa_emergency value = 0 }
+		add_stability = 0.02
+		add_popularity = { ideology = democratic popularity = 0.02 }
+	}
+	option = {
+		name = dsa_politics.20.b
+		ai_chance = { base = 25 }
+		log = "DSA-LOG [GetDateText] emergency start kept by [ROOT.GetTag]"
+		clr_country_flag = dsa_martial_law_young
+	}
+}
+
+country_event = {
+	id = dsa_politics.30
+	title = dsa_politics.30.t
+	desc = dsa_politics.30.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	option = {
+		name = dsa_politics.30.a
+		ai_chance = { base = 15 }
+		set_country_flag = { flag = dsa_coup_cooldown days = 1095 }
+		set_politics = { ruling_party = fascism elections_allowed = no } dsa_movements_update_drift = yes add_timed_idea = { idea = dsa_government_by_coup_spirit days = 730 } log = "DSA-LOG [GetDateText] coup by fascism in MCH"
+		add_stability = -0.05
+	}
+	option = {
+		name = dsa_politics.30.b
+		trigger = { has_political_power > 99 }
+		ai_chance = { base = 45 }
+		set_country_flag = { flag = dsa_coup_cooldown days = 1095 }
+		log = "DSA-LOG [GetDateText] coup bought off in MCH"
+		add_political_power = -100
+		subtract_from_variable = { var = dsa_mv_far_right value = 10 } clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 } subtract_from_variable = { var = dsa_mv_veterans_legions value = 10 } clamp_variable = { var = dsa_mv_veterans_legions min = 0 max = 100 }
+		add_stability = -0.02
+	}
+	option = {
+		name = dsa_politics.30.c
+		ai_chance = { base = 40 }
+		set_country_flag = { flag = dsa_coup_cooldown days = 1095 }
+		random_list = {
+			60 = { log = "DSA-LOG [GetDateText] coup crushed in MCH" subtract_from_variable = { var = dsa_mv_far_right value = 20 } clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 } subtract_from_variable = { var = dsa_mv_veterans_legions value = 20 } clamp_variable = { var = dsa_mv_veterans_legions min = 0 max = 100 } add_stability = -0.08 add_war_support = 0.03 }
+			40 = { set_politics = { ruling_party = fascism elections_allowed = no } dsa_movements_update_drift = yes add_timed_idea = { idea = dsa_government_by_coup_spirit days = 730 } log = "DSA-LOG [GetDateText] coup by fascism in MCH" add_stability = -0.10 }
+		}
+	}
+}
+
+country_event = {
+	id = dsa_politics.31
+	title = dsa_politics.31.t
+	desc = dsa_politics.31.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	option = {
+		name = dsa_politics.31.a
+		ai_chance = { base = 15 }
+		set_country_flag = { flag = dsa_coup_cooldown days = 1095 }
+		set_politics = { ruling_party = fascism elections_allowed = no } dsa_movements_update_drift = yes add_timed_idea = { idea = dsa_government_by_coup_spirit days = 730 } log = "DSA-LOG [GetDateText] coup by fascism in OHI"
+		add_stability = -0.05
+	}
+	option = {
+		name = dsa_politics.31.b
+		trigger = { has_political_power > 99 }
+		ai_chance = { base = 45 }
+		set_country_flag = { flag = dsa_coup_cooldown days = 1095 }
+		log = "DSA-LOG [GetDateText] coup bought off in OHI"
+		add_political_power = -100
+		subtract_from_variable = { var = dsa_mv_far_right value = 10 } clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 } subtract_from_variable = { var = dsa_mv_veterans_legions value = 10 } clamp_variable = { var = dsa_mv_veterans_legions min = 0 max = 100 }
+		add_stability = -0.02
+	}
+	option = {
+		name = dsa_politics.31.c
+		ai_chance = { base = 40 }
+		set_country_flag = { flag = dsa_coup_cooldown days = 1095 }
+		random_list = {
+			60 = { log = "DSA-LOG [GetDateText] coup crushed in OHI" subtract_from_variable = { var = dsa_mv_far_right value = 20 } clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 } subtract_from_variable = { var = dsa_mv_veterans_legions value = 20 } clamp_variable = { var = dsa_mv_veterans_legions min = 0 max = 100 } add_stability = -0.08 add_war_support = 0.03 }
+			40 = { set_politics = { ruling_party = fascism elections_allowed = no } dsa_movements_update_drift = yes add_timed_idea = { idea = dsa_government_by_coup_spirit days = 730 } log = "DSA-LOG [GetDateText] coup by fascism in OHI" add_stability = -0.10 }
+		}
+	}
+}
+
+country_event = {
+	id = dsa_politics.32
+	title = dsa_politics.32.t
+	desc = dsa_politics.32.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	option = {
+		name = dsa_politics.32.a
+		ai_chance = { base = 15 }
+		set_country_flag = { flag = dsa_coup_cooldown days = 1095 }
+		set_politics = { ruling_party = fascism elections_allowed = no } dsa_movements_update_drift = yes add_timed_idea = { idea = dsa_government_by_coup_spirit days = 730 } log = "DSA-LOG [GetDateText] coup by fascism in NCA"
+		add_stability = -0.05
+	}
+	option = {
+		name = dsa_politics.32.b
+		trigger = { has_political_power > 99 }
+		ai_chance = { base = 45 }
+		set_country_flag = { flag = dsa_coup_cooldown days = 1095 }
+		log = "DSA-LOG [GetDateText] coup bought off in NCA"
+		add_political_power = -100
+		subtract_from_variable = { var = dsa_mv_far_right value = 10 } clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+		add_stability = -0.02
+	}
+	option = {
+		name = dsa_politics.32.c
+		ai_chance = { base = 40 }
+		set_country_flag = { flag = dsa_coup_cooldown days = 1095 }
+		random_list = {
+			60 = { log = "DSA-LOG [GetDateText] coup crushed in NCA" subtract_from_variable = { var = dsa_mv_far_right value = 20 } clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 } add_stability = -0.08 add_war_support = 0.03 }
+			40 = { set_politics = { ruling_party = fascism elections_allowed = no } dsa_movements_update_drift = yes add_timed_idea = { idea = dsa_government_by_coup_spirit days = 730 } log = "DSA-LOG [GetDateText] coup by fascism in NCA" add_stability = -0.10 }
+		}
+	}
+}
+
+country_event = {
+	id = dsa_politics.33
+	title = dsa_politics.33.t
+	desc = dsa_politics.33.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	option = {
+		name = dsa_politics.33.a
+		ai_chance = { base = 15 }
+		set_country_flag = { flag = dsa_coup_cooldown days = 1095 }
+		set_politics = { ruling_party = fascism elections_allowed = no } dsa_movements_update_drift = yes add_timed_idea = { idea = dsa_government_by_coup_spirit days = 730 } log = "DSA-LOG [GetDateText] coup by fascism in WSH"
+		add_stability = -0.05
+	}
+	option = {
+		name = dsa_politics.33.b
+		trigger = { has_political_power > 99 }
+		ai_chance = { base = 45 }
+		set_country_flag = { flag = dsa_coup_cooldown days = 1095 }
+		log = "DSA-LOG [GetDateText] coup bought off in WSH"
+		add_political_power = -100
+		subtract_from_variable = { var = dsa_mv_far_right value = 10 } clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+		add_stability = -0.02
+	}
+	option = {
+		name = dsa_politics.33.c
+		ai_chance = { base = 40 }
+		set_country_flag = { flag = dsa_coup_cooldown days = 1095 }
+		random_list = {
+			60 = { log = "DSA-LOG [GetDateText] coup crushed in WSH" subtract_from_variable = { var = dsa_mv_far_right value = 20 } clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 } add_stability = -0.08 add_war_support = 0.03 }
+			40 = { set_politics = { ruling_party = fascism elections_allowed = no } dsa_movements_update_drift = yes add_timed_idea = { idea = dsa_government_by_coup_spirit days = 730 } log = "DSA-LOG [GetDateText] coup by fascism in WSH" add_stability = -0.10 }
+		}
+	}
+}
+
+country_event = {
+	id = dsa_politics.34
+	title = dsa_politics.34.t
+	desc = dsa_politics.34.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	option = {
+		name = dsa_politics.34.a
+		ai_chance = { base = 15 }
+		set_country_flag = { flag = dsa_coup_cooldown days = 1095 }
+		set_politics = { ruling_party = fascism elections_allowed = no } dsa_movements_update_drift = yes add_timed_idea = { idea = dsa_government_by_coup_spirit days = 730 } log = "DSA-LOG [GetDateText] coup by fascism in MIN"
+		add_stability = -0.05
+	}
+	option = {
+		name = dsa_politics.34.b
+		trigger = { has_political_power > 99 }
+		ai_chance = { base = 45 }
+		set_country_flag = { flag = dsa_coup_cooldown days = 1095 }
+		log = "DSA-LOG [GetDateText] coup bought off in MIN"
+		add_political_power = -100
+		subtract_from_variable = { var = dsa_mv_far_right value = 10 } clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+		add_stability = -0.02
+	}
+	option = {
+		name = dsa_politics.34.c
+		ai_chance = { base = 40 }
+		set_country_flag = { flag = dsa_coup_cooldown days = 1095 }
+		random_list = {
+			60 = { log = "DSA-LOG [GetDateText] coup crushed in MIN" subtract_from_variable = { var = dsa_mv_far_right value = 20 } clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 } add_stability = -0.08 add_war_support = 0.03 }
+			40 = { set_politics = { ruling_party = fascism elections_allowed = no } dsa_movements_update_drift = yes add_timed_idea = { idea = dsa_government_by_coup_spirit days = 730 } log = "DSA-LOG [GetDateText] coup by fascism in MIN" add_stability = -0.10 }
+		}
+	}
+}
+
+country_event = {
+	id = dsa_politics.35
+	title = dsa_politics.35.t
+	desc = dsa_politics.35.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	option = {
+		name = dsa_politics.35.a
+		ai_chance = { base = 15 }
+		set_country_flag = { flag = dsa_coup_cooldown days = 1095 }
+		set_politics = { ruling_party = fascism elections_allowed = no } dsa_movements_update_drift = yes add_timed_idea = { idea = dsa_government_by_coup_spirit days = 730 } log = "DSA-LOG [GetDateText] coup by fascism in TEN"
+		add_stability = -0.05
+	}
+	option = {
+		name = dsa_politics.35.b
+		trigger = { has_political_power > 99 }
+		ai_chance = { base = 45 }
+		set_country_flag = { flag = dsa_coup_cooldown days = 1095 }
+		log = "DSA-LOG [GetDateText] coup bought off in TEN"
+		add_political_power = -100
+		subtract_from_variable = { var = dsa_mv_far_right value = 10 } clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 } subtract_from_variable = { var = dsa_mv_veterans_legions value = 10 } clamp_variable = { var = dsa_mv_veterans_legions min = 0 max = 100 }
+		add_stability = -0.02
+	}
+	option = {
+		name = dsa_politics.35.c
+		ai_chance = { base = 40 }
+		set_country_flag = { flag = dsa_coup_cooldown days = 1095 }
+		random_list = {
+			60 = { log = "DSA-LOG [GetDateText] coup crushed in TEN" subtract_from_variable = { var = dsa_mv_far_right value = 20 } clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 } subtract_from_variable = { var = dsa_mv_veterans_legions value = 20 } clamp_variable = { var = dsa_mv_veterans_legions min = 0 max = 100 } add_stability = -0.08 add_war_support = 0.03 }
+			40 = { set_politics = { ruling_party = fascism elections_allowed = no } dsa_movements_update_drift = yes add_timed_idea = { idea = dsa_government_by_coup_spirit days = 730 } log = "DSA-LOG [GetDateText] coup by fascism in TEN" add_stability = -0.10 }
+		}
+	}
+}
+
+country_event = {
+	id = dsa_politics.36
+	title = dsa_politics.36.t
+	desc = dsa_politics.36.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	option = {
+		name = dsa_politics.36.a
+		ai_chance = { base = 15 }
+		set_country_flag = { flag = dsa_coup_cooldown days = 1095 }
+		set_politics = { ruling_party = fascism elections_allowed = no } dsa_movements_update_drift = yes add_timed_idea = { idea = dsa_government_by_coup_spirit days = 730 } log = "DSA-LOG [GetDateText] coup by fascism in GRG"
+		add_stability = -0.05
+	}
+	option = {
+		name = dsa_politics.36.b
+		trigger = { has_political_power > 99 }
+		ai_chance = { base = 45 }
+		set_country_flag = { flag = dsa_coup_cooldown days = 1095 }
+		log = "DSA-LOG [GetDateText] coup bought off in GRG"
+		add_political_power = -100
+		subtract_from_variable = { var = dsa_mv_far_right value = 10 } clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+		add_stability = -0.02
+	}
+	option = {
+		name = dsa_politics.36.c
+		ai_chance = { base = 40 }
+		set_country_flag = { flag = dsa_coup_cooldown days = 1095 }
+		random_list = {
+			60 = { log = "DSA-LOG [GetDateText] coup crushed in GRG" subtract_from_variable = { var = dsa_mv_far_right value = 20 } clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 } add_stability = -0.08 add_war_support = 0.03 }
+			40 = { set_politics = { ruling_party = fascism elections_allowed = no } dsa_movements_update_drift = yes add_timed_idea = { idea = dsa_government_by_coup_spirit days = 730 } log = "DSA-LOG [GetDateText] coup by fascism in GRG" add_stability = -0.10 }
+		}
+	}
+}
+
+country_event = {
+	id = dsa_politics.37
+	title = dsa_politics.37.t
+	desc = dsa_politics.37.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	option = {
+		name = dsa_politics.37.a
+		ai_chance = { base = 15 }
+		set_country_flag = { flag = dsa_coup_cooldown days = 1095 }
+		set_politics = { ruling_party = fascism elections_allowed = no } dsa_movements_update_drift = yes add_timed_idea = { idea = dsa_government_by_coup_spirit days = 730 } log = "DSA-LOG [GetDateText] coup by fascism in KNS"
+		add_stability = -0.05
+	}
+	option = {
+		name = dsa_politics.37.b
+		trigger = { has_political_power > 99 }
+		ai_chance = { base = 45 }
+		set_country_flag = { flag = dsa_coup_cooldown days = 1095 }
+		log = "DSA-LOG [GetDateText] coup bought off in KNS"
+		add_political_power = -100
+		subtract_from_variable = { var = dsa_mv_far_right value = 10 } clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+		add_stability = -0.02
+	}
+	option = {
+		name = dsa_politics.37.c
+		ai_chance = { base = 40 }
+		set_country_flag = { flag = dsa_coup_cooldown days = 1095 }
+		random_list = {
+			60 = { log = "DSA-LOG [GetDateText] coup crushed in KNS" subtract_from_variable = { var = dsa_mv_far_right value = 20 } clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 } add_stability = -0.08 add_war_support = 0.03 }
+			40 = { set_politics = { ruling_party = fascism elections_allowed = no } dsa_movements_update_drift = yes add_timed_idea = { idea = dsa_government_by_coup_spirit days = 730 } log = "DSA-LOG [GetDateText] coup by fascism in KNS" add_stability = -0.10 }
+		}
+	}
+}
+
+country_event = {
+	id = dsa_politics.38
+	title = dsa_politics.38.t
+	desc = dsa_politics.38.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	option = {
+		name = dsa_politics.38.a
+		ai_chance = { base = 15 }
+		set_country_flag = { flag = dsa_coup_cooldown days = 1095 }
+		set_politics = { ruling_party = fascism elections_allowed = no } dsa_movements_update_drift = yes add_timed_idea = { idea = dsa_government_by_coup_spirit days = 730 } log = "DSA-LOG [GetDateText] coup by fascism in NYK"
+		add_stability = -0.05
+	}
+	option = {
+		name = dsa_politics.38.b
+		trigger = { has_political_power > 99 }
+		ai_chance = { base = 45 }
+		set_country_flag = { flag = dsa_coup_cooldown days = 1095 }
+		log = "DSA-LOG [GetDateText] coup bought off in NYK"
+		add_political_power = -100
+		subtract_from_variable = { var = dsa_mv_far_right value = 10 } clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 } subtract_from_variable = { var = dsa_mv_veterans_legions value = 10 } clamp_variable = { var = dsa_mv_veterans_legions min = 0 max = 100 }
+		add_stability = -0.02
+	}
+	option = {
+		name = dsa_politics.38.c
+		ai_chance = { base = 40 }
+		set_country_flag = { flag = dsa_coup_cooldown days = 1095 }
+		random_list = {
+			60 = { log = "DSA-LOG [GetDateText] coup crushed in NYK" subtract_from_variable = { var = dsa_mv_far_right value = 20 } clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 } subtract_from_variable = { var = dsa_mv_veterans_legions value = 20 } clamp_variable = { var = dsa_mv_veterans_legions min = 0 max = 100 } add_stability = -0.08 add_war_support = 0.03 }
+			40 = { set_politics = { ruling_party = fascism elections_allowed = no } dsa_movements_update_drift = yes add_timed_idea = { idea = dsa_government_by_coup_spirit days = 730 } log = "DSA-LOG [GetDateText] coup by fascism in NYK" add_stability = -0.10 }
+		}
+	}
+}
+
+country_event = {
+	id = dsa_politics.39
+	title = dsa_politics.39.t
+	desc = dsa_politics.39.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	option = {
+		name = dsa_politics.39.a
+		ai_chance = { base = 15 }
+		set_country_flag = { flag = dsa_coup_cooldown days = 1095 }
+		set_politics = { ruling_party = fascism elections_allowed = no } dsa_movements_update_drift = yes add_timed_idea = { idea = dsa_government_by_coup_spirit days = 730 } log = "DSA-LOG [GetDateText] coup by fascism in MAS"
+		add_stability = -0.05
+	}
+	option = {
+		name = dsa_politics.39.b
+		trigger = { has_political_power > 99 }
+		ai_chance = { base = 45 }
+		set_country_flag = { flag = dsa_coup_cooldown days = 1095 }
+		log = "DSA-LOG [GetDateText] coup bought off in MAS"
+		add_political_power = -100
+		subtract_from_variable = { var = dsa_mv_far_right value = 10 } clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 } subtract_from_variable = { var = dsa_mv_veterans_legions value = 10 } clamp_variable = { var = dsa_mv_veterans_legions min = 0 max = 100 }
+		add_stability = -0.02
+	}
+	option = {
+		name = dsa_politics.39.c
+		ai_chance = { base = 40 }
+		set_country_flag = { flag = dsa_coup_cooldown days = 1095 }
+		random_list = {
+			60 = { log = "DSA-LOG [GetDateText] coup crushed in MAS" subtract_from_variable = { var = dsa_mv_far_right value = 20 } clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 } subtract_from_variable = { var = dsa_mv_veterans_legions value = 20 } clamp_variable = { var = dsa_mv_veterans_legions min = 0 max = 100 } add_stability = -0.08 add_war_support = 0.03 }
+			40 = { set_politics = { ruling_party = fascism elections_allowed = no } dsa_movements_update_drift = yes add_timed_idea = { idea = dsa_government_by_coup_spirit days = 730 } log = "DSA-LOG [GetDateText] coup by fascism in MAS" add_stability = -0.10 }
+		}
+	}
+}
+
+country_event = {
+	id = dsa_politics.40
+	title = dsa_politics.40.t
+	desc = dsa_politics.40.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	option = {
+		name = dsa_politics.40.a
+		ai_chance = { base = 15 }
+		set_country_flag = { flag = dsa_coup_cooldown days = 1095 }
+		set_politics = { ruling_party = neutrality elections_allowed = no } dsa_movements_update_drift = yes add_timed_idea = { idea = dsa_government_by_coup_spirit days = 730 } log = "DSA-LOG [GetDateText] coup by neutrality in WYO"
+		add_stability = -0.05
+	}
+	option = {
+		name = dsa_politics.40.b
+		trigger = { has_political_power > 99 }
+		ai_chance = { base = 45 }
+		set_country_flag = { flag = dsa_coup_cooldown days = 1095 }
+		log = "DSA-LOG [GetDateText] coup bought off in WYO"
+		add_political_power = -100
+
+		add_stability = -0.02
+	}
+	option = {
+		name = dsa_politics.40.c
+		ai_chance = { base = 40 }
+		set_country_flag = { flag = dsa_coup_cooldown days = 1095 }
+		random_list = {
+			60 = { log = "DSA-LOG [GetDateText] coup crushed in WYO"  add_stability = -0.08 add_war_support = 0.03 }
+			40 = { set_politics = { ruling_party = neutrality elections_allowed = no } dsa_movements_update_drift = yes add_timed_idea = { idea = dsa_government_by_coup_spirit days = 730 } log = "DSA-LOG [GetDateText] coup by neutrality in WYO" add_stability = -0.10 }
+		}
+	}
+}
+
+country_event = {
+	id = dsa_politics.41
+	title = dsa_politics.41.t
+	desc = dsa_politics.41.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	option = {
+		name = dsa_politics.41.a
+		ai_chance = { base = 15 }
+		set_country_flag = { flag = dsa_coup_cooldown days = 1095 }
+		set_politics = { ruling_party = neutrality elections_allowed = no } dsa_movements_update_drift = yes add_timed_idea = { idea = dsa_government_by_coup_spirit days = 730 } log = "DSA-LOG [GetDateText] coup by neutrality in SDK"
+		add_stability = -0.05
+	}
+	option = {
+		name = dsa_politics.41.b
+		trigger = { has_political_power > 99 }
+		ai_chance = { base = 45 }
+		set_country_flag = { flag = dsa_coup_cooldown days = 1095 }
+		log = "DSA-LOG [GetDateText] coup bought off in SDK"
+		add_political_power = -100
+
+		add_stability = -0.02
+	}
+	option = {
+		name = dsa_politics.41.c
+		ai_chance = { base = 40 }
+		set_country_flag = { flag = dsa_coup_cooldown days = 1095 }
+		random_list = {
+			60 = { log = "DSA-LOG [GetDateText] coup crushed in SDK"  add_stability = -0.08 add_war_support = 0.03 }
+			40 = { set_politics = { ruling_party = neutrality elections_allowed = no } dsa_movements_update_drift = yes add_timed_idea = { idea = dsa_government_by_coup_spirit days = 730 } log = "DSA-LOG [GetDateText] coup by neutrality in SDK" add_stability = -0.10 }
+		}
+	}
+}
+
+country_event = {
+	id = dsa_politics.42
+	title = dsa_politics.42.t
+	desc = dsa_politics.42.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	option = {
+		name = dsa_politics.42.a
+		ai_chance = { base = 15 }
+		set_country_flag = { flag = dsa_coup_cooldown days = 1095 }
+		set_politics = { ruling_party = neutrality elections_allowed = no } dsa_movements_update_drift = yes add_timed_idea = { idea = dsa_government_by_coup_spirit days = 730 } log = "DSA-LOG [GetDateText] coup by neutrality in MRY"
+		add_stability = -0.05
+	}
+	option = {
+		name = dsa_politics.42.b
+		trigger = { has_political_power > 99 }
+		ai_chance = { base = 45 }
+		set_country_flag = { flag = dsa_coup_cooldown days = 1095 }
+		log = "DSA-LOG [GetDateText] coup bought off in MRY"
+		add_political_power = -100
+
+		add_stability = -0.02
+	}
+	option = {
+		name = dsa_politics.42.c
+		ai_chance = { base = 40 }
+		set_country_flag = { flag = dsa_coup_cooldown days = 1095 }
+		random_list = {
+			60 = { log = "DSA-LOG [GetDateText] coup crushed in MRY"  add_stability = -0.08 add_war_support = 0.03 }
+			40 = { set_politics = { ruling_party = neutrality elections_allowed = no } dsa_movements_update_drift = yes add_timed_idea = { idea = dsa_government_by_coup_spirit days = 730 } log = "DSA-LOG [GetDateText] coup by neutrality in MRY" add_stability = -0.10 }
+		}
+	}
+}

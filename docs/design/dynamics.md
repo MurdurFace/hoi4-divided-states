@@ -1,6 +1,6 @@
 # Dynamics: disputes, politics and agendas
 
-Status: **disputes partly built (0.5.0, untested in game); the rest planned for 0.5 and 0.6.** Builds on [blocs.md](blocs.md),
+Status: **0.5 built (0.5.0; disputes tested in observer runs, politics untested in game); the rest planned for 0.6.** Builds on [blocs.md](blocs.md),
 [movements.md](movements.md) and [FED.md](FED.md). Sources are the US dossiers, cited by tag as elsewhere
 ([OKL] is docs/research/us/OKL.md). Anything a dossier marks unverified is marked **(unverified)** here too, and
 anything a dossier offers only as a design proposal (its section 10) is labelled **design**. Check each item
@@ -447,8 +447,39 @@ weights follow `strength_ratio`, and an ai_strategy file has each party antagoni
 to conquer it while at war. Parker Dam starts pressed by Arizona. The Toledo, Upper Peninsula and Kansas City splits
 are stakes: only the side without the state can press and escalate, the war goal is that state alone, and the winner
 takes it. Every other dispute war wins a building or water rights (section 3.1); in the sixth observer run every war
-ended in a white peace with only spirits changing hands. Not built yet: the shared Guard divisions, the tier budget, elections,
-emergency rule and coups.
+ended in a white peace with only spirits changing hands. A state presses at most as many claims at once as its tier
+allows (2, 2, 1, 1, 0); a tier 5 state never presses first but can answer a claim.
+
+Also built (0.5.0, untested in game):
+- **Shared divisions** ([data/shared_divisions.toml](../../data/shared_divisions.toml), `tools/divisions.py`): the ten
+  divisions of section 3.5, each with its 1936 headquarters state from the dossiers (29th Maryland, 30th Georgia, 31st
+  Florida, 32nd Michigan, 34th Iowa, 35th Nebraska, 38th Indiana, 41st Oregon, 44th New Jersey, 45th Oklahoma). The
+  headquarters state can claim it (a staff spirit, army experience and command power; a two-year grievance for the
+  others, who may decline it at a small stability cost); any member can put it under a joint command while every
+  living member is in one bloc (checked monthly: it lapses if one leaves, and the division is open again); any member
+  can split it, which closes the question. "Fight for it" is the grievance feeding the disputes and blocs, not a
+  separate war.
+- **Elections** ([data/politics.toml](../../data/politics.toml), `tools/politics.py`): an event on every date in
+  section 4.1, scheduled at start-up, a primary event in the eleven one-party Southern states. The winner is drawn by
+  weight, about the square of each ideology's popularity in tenths, times 1.5 for the party in power; movements count
+  through the popularity they drift. On the eighth observer run's popularities that gives three to five changes of
+  government by election from 1936 to 1940. Winning never ends elections. Delaware's dates are not in the table above
+  and are marked unverified. A new government gets the game's generated leader for its party.
+- **Emergency rule**: the three steps of section 4.2 as decisions for the thirteen states with the new
+  `emergency_rule` trait (GRG, LOU, OKL, IDN, SCA, NDK, IDA, RIS, TEX, MIN, NEB, NMX, CLR), each step lasting 90 or 180
+  days before the next. Martial law weakens the movements it was used against (Farmer-Labor, the industrial unions,
+  civil rights, the Communist left). Rule by decree lets the government postpone an election that would remove it.
+  Suspending the constitution keeps the governor, makes him non-aligned or fascist (fascist where the far right is at
+  40 or the fascist vote over 25 percent), ends elections, and tells every neighbour that recognises Washington. The
+  AI climbs only with low stability and a strong non-democratic movement. Indiana starts with martial law at Terre
+  Haute and decides on 3 February 1936 whether to lift it.
+- **Coups**: the thirteen candidates of section 4.3 (the left's general strikes are left for later). From 1937 a coup
+  can come with a 10 percent monthly chance when stability is under 0.6 and a named movement is at 30, or for the
+  unpaid soldiers when stability is under 0.5. The government gives in, buys off the officers for 100 political power,
+  or fights: the loyal Guard wins three times in five. Three years before the next.
+
+Not built yet: the check that lists every state whose dossier records martial law in force at the start (only
+Indiana is listed by hand), the left's councils and general strikes, and named leaders for new governments.
 
 **0.6:** agendas and their shared-tree branches; bloc acceptance and fault lines; Washington's arbitration; the
 Columbus Restoration; grade C claims. Foreign patrons (section 9): the patron table, the ladder, the Monroe reaction and great-power
