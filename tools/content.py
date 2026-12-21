@@ -84,6 +84,9 @@ SCRIPT_WORDS = {
     "long_name", "trigger", "resource", "state", "ai_chance", "custom_effect_tooltip", "effect_tooltip",
     "hidden_effect", "has_country_flag", "set_country_flag", "infrastructure",
     "democratic", "neutrality", "fascism", "communism",   # popularity comparisons, e.g. democratic > 0.25
+    # decision and event structure, and parameters of documented effects
+    "chance", "min", "max", "cost", "days_re_enable", "days_remove", "fire_only_once", "icon", "visible", "available",
+    "allowed", "complete_effect", "remove_effect", "ai_will_do", "immediate", "option", "flag", "compare",
 }
 
 
@@ -464,7 +467,12 @@ class Content:
                     and not n["portrait"].startswith(f"GFX_portrait_{self.prefix}_"):
                 self.errors.append(f"data/nations.toml: {tag} portrait {n['portrait']} does not exist in the game")
         self.build_bloc_system()
+        import federal
+        import movements
+        movements.build(self)
         self.build_ideas()
+        union = sorted({sid for tag, n in self.nations.items() if tag != "ALK" for sid in n["states"]})
+        federal.build(self, union)
         self.build_events()
         self.build_focus_trees()
         self.check_starting_spirits()

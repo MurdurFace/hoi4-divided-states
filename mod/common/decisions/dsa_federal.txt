@@ -1,0 +1,83 @@
+dsa_federal_category = {
+	dsa_fed_session_of_congress = {
+		icon = generic_political_address
+		allowed = { tag = FED }
+		cost = 75
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			add_to_variable = { var = dsa_fed_legitimacy value = 6 }
+			clamp_variable = { var = dsa_fed_legitimacy min = 0 max = 100 }
+		}
+		ai_will_do = { base = 5 }
+	}
+	dsa_fed_envoys_to_the_states = {
+		icon = generic_speech
+		allowed = { tag = FED }
+		cost = 50
+		fire_only_once = no
+		days_re_enable = 120
+		complete_effect = {
+			add_to_variable = { var = dsa_fed_legitimacy value = 3 }
+			clamp_variable = { var = dsa_fed_legitimacy min = 0 max = 100 }
+		}
+		ai_will_do = { base = 5 }
+	}
+	dsa_fed_honour_the_debt = {
+		icon = generic_fundraising
+		allowed = { tag = FED }
+		available = { check_variable = { dsa_fed_legitimacy > 14 } }
+		cost = 100
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = dsa_fed_legitimacy value = 8 }
+			clamp_variable = { var = dsa_fed_legitimacy min = 0 max = 100 }
+			add_stability = -0.05
+		}
+		ai_will_do = { base = 5 }
+	}
+	dsa_fed_pay_the_army = {
+		icon = generic_army_support
+		allowed = { tag = FED }
+		available = { check_variable = { dsa_fed_legitimacy > 19 } }
+		visible = { has_idea = dsa_fed_unpaid_army_spirit }
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = dsa_fed_legitimacy value = 3 }
+			clamp_variable = { var = dsa_fed_legitimacy min = 0 max = 100 }
+			remove_ideas = dsa_fed_unpaid_army_spirit
+		}
+		ai_will_do = { base = 5 }
+	}
+	dsa_fed_convene_the_compact = {
+		icon = generic_form_nation
+		allowed = { tag = FED }
+		available = { check_variable = { dsa_fed_legitimacy > 39 } is_in_faction = no }
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			create_faction = DSA_UNION_COMPACT
+			every_country = { limit = { dsa_is_state_nation = yes has_country_flag = dsa_recognises_washington is_in_faction = no NOT = { tag = FED } } country_event = { id = dsa_compact.1 } }
+		}
+		ai_will_do = { base = 20 }
+	}
+	dsa_fed_proclaim_the_union = {
+		icon = generic_form_nation
+		allowed = { tag = FED }
+		available = {
+			check_variable = { dsa_fed_legitimacy > 79 }
+			OR = { num_faction_members > 15 num_of_controlled_states > 15 }
+		}
+		cost = 100
+		fire_only_once = yes
+		complete_effect = {
+			set_cosmetic_tag = DSA_RESTORED_USA
+			every_state = { limit = { dsa_is_union_state = yes } add_core_of = ROOT }
+			add_stability = 0.10
+			add_war_support = 0.10
+			every_country = { limit = { dsa_is_state_nation = yes NOT = { tag = FED } } country_event = { id = dsa_compact.2 } }
+		}
+		ai_will_do = { base = 50 }
+	}
+}

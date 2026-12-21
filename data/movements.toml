@@ -1,0 +1,350 @@
+# Cross-state movements (docs/design/movements.md). tools/movements.py turns this into game script.
+#
+# [movements.ID]
+#   name       shown in game
+#   ideology   which popularity it pushes: democratic | neutrality | fascism | communism
+#   protest    true = grows while the Depression lasts in a state, fades once it ends
+#   demands    true = at 75 or more it may demand power for its ideology
+#   default    starting strength in states not listed below
+#   desc       one or two sentences for the decision category
+# [strength.TAG] starting strengths by movement id, overriding the defaults. Values are judgements from each state's
+# dossier (sections 2, 5 and 8) and docs/design/blocs.md section 8; they are starting points for balance testing.
+
+[settings]
+drift_per_point = 0.0003     # daily popularity drift per point of strength
+spread_threshold = 40        # a movement this strong spreads to neighbouring states
+spread_amount = 0.5          # monthly gain in each neighbouring state
+depression_growth = 0.3      # monthly growth of protest movements while the Depression lasts
+recovery_fade = 0.2          # monthly fade of protest movements once it ends
+demand_threshold = 75
+demand_chance = 10           # percent chance each month
+crackdown_cost = 50
+crackdown_amount = 20
+court_cost = 25
+court_amount = 15
+decision_cooldown = 90       # days
+
+[movements.share_our_wealth]
+name = "Share Our Wealth"
+ideology = "neutrality"
+protest = true
+demands = true
+default = 5
+desc = "Huey Long's clubs promise every family a homestead, a car and a radio, paid for by capping great fortunes. The Kingfish runs them as he runs Louisiana."
+
+[movements.social_justice]
+name = "Social Justice"
+ideology = "neutrality"
+protest = true
+demands = true
+default = 6
+desc = "Father Coughlin's radio sermons from Detroit reach millions of Catholic households: against the bankers, against the Communists, and increasingly against the Jews."
+
+[movements.farmer_labor]
+name = "Farmer-Labor"
+ideology = "democratic"
+protest = false
+demands = true
+default = 5
+desc = "The farm and labour left of the Upper Midwest: Farmer-Labor, the Progressives and the Nonpartisan League, who want a cooperative commonwealth by the ballot box."
+
+[movements.production_for_use]
+name = "Production for Use"
+ideology = "democratic"
+protest = false
+demands = true
+default = 2
+desc = "Upton Sinclair's EPIC and Washington's Commonwealth Builders: put the idle to work in state-owned farms and factories that produce for use, not profit."
+
+[movements.townsend]
+name = "Townsend Clubs"
+ideology = "democratic"
+protest = true
+demands = false
+default = 8
+desc = "Two hundred dollars a month for everyone over sixty. The pension movement has clubs in every county and votes in every election."
+
+[movements.industrial_unions]
+name = "Industrial Unions"
+ideology = "communism"
+protest = false
+demands = false
+default = 8
+desc = "Miners, auto, rubber, steel and longshore workers organising by industry, not by craft. Sit-downs and general strikes are their weapons; most are not Communists, some are."
+
+[movements.business_federation]
+name = "Business Federation"
+ideology = "democratic"
+protest = false
+demands = false
+default = 8
+desc = "Employers' associations, bankers and the du Pont network: sound money, low taxes, no unions, and private guards when the law will not oblige."
+
+[movements.veterans_legions]
+name = "Veterans' Leagues"
+ideology = "fascism"
+protest = true
+demands = true
+default = 10
+desc = "Unpaid veterans and idle Guardsmen in uniformed leagues that promise order. Whoever pays them, commands them."
+
+[movements.far_right]
+name = "The Far Right"
+ideology = "fascism"
+protest = true
+demands = true
+default = 6
+desc = "The Silver Legion, the Black Legion, Klan remnants and German American Bund circles: small, violent, and blaming radicals, immigrants, Jews and Black Americans for the collapse."
+
+[movements.communist_left]
+name = "The Communist Left"
+ideology = "communism"
+protest = true
+demands = true
+default = 4
+desc = "The Communist Party, the unemployed councils and the tenant unions: a small, disciplined movement that thrives where the slump is worst."
+
+[movements.civil_rights]
+name = "Civil Rights"
+ideology = "democratic"
+protest = false
+demands = false
+default = 6
+desc = "Black churches, the NAACP and the interracial tenant unions: the opposition to segregation and disfranchisement, and the strongest argument for restoring the franchise."
+
+[movements.technocracy]
+name = "Technocracy"
+ideology = "neutrality"
+protest = true
+demands = false
+default = 2
+desc = "Engineers who would replace politicians and prices with energy accounting, and a continental Technate run by experts."
+
+# ------------------------------------------------------------------ starting strengths ----
+
+[strength.LOU]
+share_our_wealth = 70
+civil_rights = 12
+
+[strength.ARK]
+share_our_wealth = 30
+communist_left = 12
+civil_rights = 18
+
+[strength.MSP]
+share_our_wealth = 30
+civil_rights = 14
+
+[strength.ALA]
+share_our_wealth = 20
+communist_left = 14
+far_right = 20
+industrial_unions = 25
+civil_rights = 16
+
+[strength.GRG]
+share_our_wealth = 15
+far_right = 22
+civil_rights = 14
+
+[strength.TEX]
+share_our_wealth = 15
+business_federation = 35
+far_right = 15
+veterans_legions = 16
+
+[strength.OKL]
+share_our_wealth = 18
+farmer_labor = 15
+veterans_legions = 15
+
+[strength.FLA]
+far_right = 15
+industrial_unions = 15
+
+[strength.TEN]
+share_our_wealth = 12
+civil_rights = 12
+
+[strength.NCA]
+far_right = 20
+industrial_unions = 22
+
+[strength.SCA]
+far_right = 15
+industrial_unions = 20
+
+[strength.VIR]
+business_federation = 20
+far_right = 15
+civil_rights = 15
+
+[strength.KTY]
+industrial_unions = 35
+communist_left = 10
+
+[strength.WVA]
+industrial_unions = 45
+communist_left = 10
+
+[strength.MCH]
+social_justice = 55
+far_right = 28
+industrial_unions = 40
+communist_left = 15
+
+[strength.OHI]
+social_justice = 20
+far_right = 22
+industrial_unions = 40
+communist_left = 12
+
+[strength.ILL]
+social_justice = 15
+industrial_unions = 30
+communist_left = 18
+
+[strength.IDN]
+far_right = 18
+industrial_unions = 25
+
+[strength.PEN]
+social_justice = 15
+industrial_unions = 40
+business_federation = 25
+communist_left = 12
+
+[strength.NYK]
+social_justice = 20
+industrial_unions = 30
+business_federation = 35
+communist_left = 22
+far_right = 12
+
+[strength.NJE]
+social_justice = 15
+industrial_unions = 25
+far_right = 15
+
+[strength.MAS]
+social_justice = 30
+industrial_unions = 25
+
+[strength.RIS]
+social_justice = 20
+industrial_unions = 25
+
+[strength.CNT]
+industrial_unions = 20
+communist_left = 8
+
+[strength.MNE]
+social_justice = 10
+far_right = 10
+
+[strength.NHA]
+social_justice = 10
+far_right = 8
+
+[strength.VMT]
+far_right = 8
+
+[strength.DEL]
+business_federation = 45
+
+[strength.MRY]
+industrial_unions = 18
+civil_rights = 15
+
+[strength.FED]
+veterans_legions = 35
+civil_rights = 18
+communist_left = 12
+
+[strength.MIN]
+farmer_labor = 60
+communist_left = 18
+far_right = 12
+industrial_unions = 25
+
+[strength.WSC]
+farmer_labor = 45
+communist_left = 10
+far_right = 10
+
+[strength.NDK]
+farmer_labor = 45
+
+[strength.SDK]
+farmer_labor = 30
+
+[strength.IOW]
+farmer_labor = 35
+
+[strength.NEB]
+farmer_labor = 25
+
+[strength.MTA]
+farmer_labor = 22
+industrial_unions = 30
+communist_left = 10
+
+[strength.KNS]
+farmer_labor = 15
+far_right = 15
+business_federation = 15
+
+[strength.MSO]
+social_justice = 12
+industrial_unions = 15
+
+[strength.CAL]
+production_for_use = 50
+townsend = 45
+industrial_unions = 35
+communist_left = 15
+far_right = 12
+technocracy = 10
+business_federation = 20
+
+[strength.WSH]
+production_for_use = 45
+townsend = 20
+industrial_unions = 35
+communist_left = 15
+far_right = 15
+
+[strength.ORE]
+production_for_use = 20
+townsend = 20
+industrial_unions = 25
+
+[strength.IDA]
+townsend = 15
+farmer_labor = 12
+
+[strength.NEV]
+townsend = 15
+industrial_unions = 15
+
+[strength.UTA]
+townsend = 12
+industrial_unions = 15
+
+[strength.ARZ]
+industrial_unions = 25
+
+[strength.NMX]
+industrial_unions = 15
+farmer_labor = 10
+
+[strength.CLR]
+industrial_unions = 25
+far_right = 15
+townsend = 15
+
+[strength.WYO]
+veterans_legions = 15
+
+[strength.ALK]
+industrial_unions = 12

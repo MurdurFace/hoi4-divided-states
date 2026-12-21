@@ -17,6 +17,7 @@ Working title. Targets game version 1.20.
 | `data/portraits.toml`, `assets/portraits/` | Leader portraits from public-domain photos, imported by `tools/import_portraits.py` (needs Pillow; sources in `assets/portraits/SOURCES.md`). |
 | `data/ideas/start_*.toml` | Each state's starting national spirits, drafted from its dossier. |
 | `assets/workshop/` | Promotional images for the Workshop page, rendered by `tools/make_workshop_images.py`. |
+| `data/movements.toml`, `data/federal.toml` | The cross-state movements, and Washington's legitimacy and Union Compact (`tools/movements.py`, `tools/federal.py`). |
 | `data/splits.toml` | Base game states split into new ones (New England into six, Maryland into Maryland, Delaware and D.C.). |
 | `tools/` | Scripts: `generate.py` builds mod files from the table, `check.py` validates them, `install_dev.py` links the mod into the game. |
 | `mod/` | What the game loads. Generated files and hand-written content live side by side. |
