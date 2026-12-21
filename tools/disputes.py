@@ -129,9 +129,11 @@ def build(c) -> None:
         """White peace between everyone on the winner's side (it and its bloc) and everyone on the loser's.
         Allies fighting allies count too: in the fourth observer run Colorado, Wyoming's ally, fought on against
         Nebraska's allies after the North Platte was settled, and pulled Wyoming back in."""
+        # Guarantors count as part of a side too: in the tenth observer run Colorado joined Wyoming's North Platte
+        # war, was left at war with Nebraska's bloc when Wyoming conceded, and was annexed.
         return (f"{winner} = {{ white_peace = {{ tag = {loser} }} }} "
-                f"every_country = {{ limit = {{ OR = {{ tag = {winner} is_in_faction_with = {winner} }} }} "
-                f"every_country = {{ limit = {{ has_war_with = PREV OR = {{ tag = {loser} is_in_faction_with = {loser} }} }} "
+                f"every_country = {{ limit = {{ OR = {{ tag = {winner} is_in_faction_with = {winner} has_guaranteed = {winner} }} }} "
+                f"every_country = {{ limit = {{ has_war_with = PREV OR = {{ tag = {loser} is_in_faction_with = {loser} has_guaranteed = {loser} }} }} "
                 f"white_peace = {{ tag = PREV }} }} }}")
 
     def spoils(did: str, winner: str, loser: str) -> str:
