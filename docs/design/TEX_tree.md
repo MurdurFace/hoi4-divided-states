@@ -182,9 +182,11 @@ State, The Second Republic (from the Centennial), The Second Republic's Constitu
 A One-Party Republic (the entrenched version of Solid One-Party State), West Point of the Air, One School System,
 The Lone Star Division, The Bankers' Pool.
 
-A One-Party Republic is a deliberate exception to "every negative spirit has a way out": the dossier asks the
-entrenchment path to carry lasting costs (TEX section 10, spirit 3), and Open the Primary, the only focus that could
-lift it, sits on the exclusive reform path. The focus tooltip says so before the player takes it.
+**Approved exception to [standards.md](../standards.md) section 6.** A One-Party Republic is permanent, against the
+rule that "every negative spirit has a way out"; the user approved keeping it so on 21 December 2026. The reasons: the
+dossier asks the entrenchment path to carry lasting costs (TEX section 10, spirit 3), and Entrench the White
+Primary's tooltip warns that no focus removes the spirit before the player takes it. Open the Primary, the only
+focus that could lift it, sits on the exclusive reform path.
 
 Changes to the starting spirits in data/ideas/start_TEX.toml: Solid One-Party State is removed by Open the Primary
 instead of the shared Restore the Franchise; The Hot Oil Problem by the three oil choices instead of the shared
