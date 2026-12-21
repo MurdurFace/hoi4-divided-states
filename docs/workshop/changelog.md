@@ -9,7 +9,8 @@ Paste the newest entry into the Workshop change notes box when uploading.
   - Each appears in a new Disputes decision category for both states: press a claim, put the Guard on the line,
     offer a compact, or break with a shared bloc.
   - After 60 days of standoff, and not before July 1937, a dispute can become a war.
-  - After 120 days of war the attacker is offered an armistice, and a side close to collapse can concede the dispute.
+  - After 60 days of war the attacker is offered an armistice, and a side a quarter of the way to surrender can
+    concede the dispute to save itself. Both are checked weekly.
   - The winner and loser each get a spirit for two years. A dispute settled by compact stays closed for five years;
     one won or lost by force can be pressed again after two, when the humiliation wears off.
   - Ending a dispute war makes peace with every bloc ally that joined it, so no ally is left fighting alone.

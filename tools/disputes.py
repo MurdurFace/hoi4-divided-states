@@ -117,7 +117,8 @@ def build(c) -> None:
         lines.append("}\n")
         eff.append("\n".join(lines))
 
-    monthly = [f"{p}_disputes_monthly = {{"]
+    # Checked weekly: a one-state nation can collapse between two weekly checks.
+    weekly = [f"{p}_disputes_weekly = {{"]
     for i, (did, d) in enumerate(disputes.items(), 1):
         a, b = d["parties"]
 
@@ -127,13 +128,13 @@ def build(c) -> None:
                 f"if = {{ limit = {{ NOT = {{ has_war_with = {them} }} }} {flag(did, 'settle')} = yes }} "
                 f"else = {{ "
                 f"if = {{ limit = {{ has_country_flag = {flag(did, 'attacker')} NOT = {{ has_global_flag = {flag(did, 'truce_wait')} }} }} "
-                f"set_global_flag = {{ flag = {flag(did, 'truce_wait')} value = 1 days = 30 }} country_event = {{ id = {ns}.{i * 10 + 4} }} }} "
+                f"set_global_flag = {{ flag = {flag(did, 'truce_wait')} value = 1 days = 14 }} country_event = {{ id = {ns}.{i * 10 + 4} }} }} "
                 f"if = {{ limit = {{ surrender_progress > {s['sue_progress']} "
                 f"NOT = {{ has_country_flag = {flag(did, 'no_surrender')} }} NOT = {{ has_country_flag = {flag(did, 'asked')} }} }} "
-                f"set_country_flag = {{ flag = {flag(did, 'asked')} days = 30 }} country_event = {{ id = {ns}.{i * 10 + 5} }} }} }}")
-        monthly.append(f"\tif = {{ limit = {{ has_global_flag = {flag(did, 'war')} OR = {{ tag = {a} tag = {b} }} }} {vs(did, check)} }}")
-    monthly.append("}\n")
-    eff.append("\n".join(monthly))
+                f"set_country_flag = {{ flag = {flag(did, 'asked')} days = 14 }} country_event = {{ id = {ns}.{i * 10 + 5} }} }} }}")
+        weekly.append(f"\tif = {{ limit = {{ has_global_flag = {flag(did, 'war')} OR = {{ tag = {a} tag = {b} }} }} {vs(did, check)} }}")
+    weekly.append("}\n")
+    eff.append("\n".join(weekly))
 
     # on_startup has no country scope, so the start-up claims are written into it directly (a scripted effect
     # called there fails with "Invalid Scope").
@@ -151,8 +152,8 @@ def build(c) -> None:
            "on_actions = {\n"
            + (f"\ton_startup = {{\n\t\teffect = {{\n" + "\n".join(startup) + "\n\t\t}\n\t}\n" if startup else "")
            + 
-           f"\ton_monthly = {{\n\t\teffect = {{\n\t\t\tif = {{ limit = {{ OR = {{ {' '.join(f'tag = {t}' for t in parties)} }} }} "
-           f"{p}_disputes_monthly = yes }}\n\t\t}}\n\t}}\n"
+           f"\ton_weekly = {{\n\t\teffect = {{\n\t\t\tif = {{ limit = {{ OR = {{ {' '.join(f'tag = {t}' for t in parties)} }} }} "
+           f"{p}_disputes_weekly = yes }}\n\t\t}}\n\t}}\n"
            "}\n")
 
     # ----------------------------------------------------------- decisions ----
@@ -220,7 +221,7 @@ def build(c) -> None:
                     f"\t\t\tif = {{ limit = {{ has_idea = {STANDOFF} }} remove_ideas = {STANDOFF} }}",
                     f"\t\t\t{them} = {{ if = {{ limit = {{ has_idea = {STANDOFF} }} remove_ideas = {STANDOFF} }} }}",
                     f"\t\t\tdeclare_war_on = {{ target = {them} type = take_state_focus generator = {{ {wargoal} }} }}", "\t\t}",
-                    f"\t\tai_will_do = {{ base = {grade * 15} modifier = {{ factor = 2 {strength(them, '>', 1.3)} }} "
+                    f"\t\tai_will_do = {{ base = {grade * 4} modifier = {{ factor = 2 {strength(them, '>', 1.3)} }} "
                     f"modifier = {{ factor = 0 {strength(them, '<', 0.9)} }} modifier = {{ factor = 0.1 has_war = yes }} }}", "\t}"]
             c.loc += [f' {name}: "Settle It by Force: {d["name"]}"',
                       f' {name}_desc: "The standoff has gone on long enough. We will take what we claim from [{them}.GetName]. '
@@ -325,8 +326,10 @@ def build(c) -> None:
         def concede(us: str, them: str, did=did) -> str:
             return f"{end_war(them, us)} {win(did, them, us)}"
         ev.append(event(e + 5, "concede", [
-            option(f"{ns}.{e + 5}.a", "base = 70", vs(did, concede)),
-            option(f"{ns}.{e + 5}.b", "base = 30", f"set_country_flag = {flag(did, 'no_surrender')}", "add_war_support = 0.05")]))
+            option(f"{ns}.{e + 5}.a", "base = 60 modifier = { factor = 3 surrender_progress > 0.5 }", vs(did, concede)),
+            # Refusing holds for 60 days, so a state that would not concede early is asked again as the front breaks.
+            option(f"{ns}.{e + 5}.b", "base = 40",
+                   f"set_country_flag = {{ flag = {flag(did, 'no_surrender')} days = 60 }}", "add_war_support = 0.05")]))
         c.loc += [f' {ns}.{e + 5}.t: "{n}: The Front Is Breaking"',
                   f' {ns}.{e + 5}.d: "Our lines will not hold much longer. If we give up {n.removeprefix("The ")} now, the enemy will make peace. '
                   f'If we fight on, we may lose everything."',
