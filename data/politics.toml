@@ -1,0 +1,172 @@
+# Politics that change (docs/design/dynamics.md section 4): elections on real dates, the emergency-rule ladder and
+# coups. tools/politics.py turns this into events, decisions and on_actions.
+
+[settings]
+# Elections: each ideology's weight is about the square of its popularity in tenths (a party at 70 percent outweighs
+# one at 20 by 49 to 4), times incumbency. In the eighth observer run's popularities that gives three to five changes
+# of government by election from 1936 to 1940.
+incumbency = 1.5
+postpone_cost = 50              # political power to postpone an election under rule by decree
+# Emergency rule: days a step must last before the next can be taken.
+martial_law_days = 90
+decree_days = 180
+# Coups: checked monthly from this date, at this chance, when the conditions in [coups.TAG] hold.
+coups_from = "1937.1.1"
+coup_chance = 10                # percent a month
+coup_stability = 0.6            # below this
+coup_movement = 30              # a listed movement at or above this
+coup_cooldown_days = 1095
+
+# ------------------------------------------------------------------------------------------- elections ----
+# Governors' elections, from the table in docs/design/dynamics.md section 4.1 (dossier citations there). General
+# elections fall on the federal election days, 3 November 1936, 8 November 1938 and 5 November 1940; odd-year ones
+# on 2 November 1937 and 7 November 1939. primary = true where the Democratic primary was the real election; there
+# the dossier's 1936 primary date is used, and the November date in later years where no primary date was found.
+
+[elections]
+NEB = ["1936.11.3", "1938.11.8", "1940.11.5"]
+NMX = ["1936.11.3", "1938.11.8", "1940.11.5"]
+MNE = ["1936.9.14", "1938.9.12", "1940.9.9"]   # Maine voted in September (unverified) [NWE]
+NHA = ["1936.11.3", "1938.11.8", "1940.11.5"]
+VMT = ["1936.11.3", "1938.11.8", "1940.11.5"]
+MAS = ["1936.11.3", "1938.11.8", "1940.11.5"]
+RIS = ["1936.11.3", "1938.11.8", "1940.11.5"]
+CNT = ["1936.11.3", "1938.11.8", "1940.11.5"]
+NYK = ["1936.11.3", "1938.11.8", "1940.11.5"]
+OHI = ["1936.11.3", "1938.11.8", "1940.11.5"]
+TEN = ["1936.8.6", "1938.11.8", "1940.11.5"]
+TEX = ["1936.7.25", "1938.11.8", "1940.11.5"]
+WSC = ["1936.11.3", "1938.11.8", "1940.11.5"]
+SDK = ["1936.11.3", "1938.11.8", "1940.11.5"]
+KNS = ["1936.11.3", "1938.11.8", "1940.11.5"]
+MCH = ["1936.11.3", "1938.11.8", "1940.11.5"]
+MIN = ["1936.11.3", "1938.11.8", "1940.11.5"]
+NDK = ["1936.11.3", "1938.11.8", "1940.11.5"]
+ARK = ["1936.8.11", "1938.11.8", "1940.11.5"]
+ARZ = ["1936.11.3", "1938.11.8", "1940.11.5"]
+CLR = ["1936.11.3", "1938.11.8", "1940.11.5"]
+GRG = ["1936.9.9", "1938.11.8", "1940.11.5"]   # decided by county unit votes [GRG]
+IDA = ["1936.11.3", "1938.11.8", "1940.11.5"]
+IOW = ["1936.11.3", "1938.11.8", "1940.11.5"]
+UTA = ["1936.11.3", "1940.11.5"]
+WSH = ["1936.11.3", "1940.11.5"]
+WVA = ["1936.11.3", "1940.11.5"]
+IDN = ["1936.11.3", "1940.11.5"]
+ILL = ["1936.11.3", "1940.11.5"]
+MSO = ["1936.11.3", "1940.11.5"]
+NCA = ["1936.11.3", "1940.11.5"]
+FLA = ["1936.6.2", "1940.11.5"]
+MTA = ["1936.11.3", "1940.11.5"]
+DEL = ["1936.11.3", "1940.11.5"]               # not in the design table; a four-year term (unverified)
+NEV = ["1938.11.8"]
+ORE = ["1938.11.8"]
+PEN = ["1938.11.8"]
+SCA = ["1938.11.8"]
+WYO = ["1938.11.8"]
+MRY = ["1938.11.8"]
+CAL = ["1938.11.8"]
+OKL = ["1938.11.8"]
+ALA = ["1938.11.8"]
+NJE = ["1937.11.2", "1940.11.5"]               # a three-year term [NJE]
+VIR = ["1937.11.2"]
+KTY = ["1939.11.7"]
+MSP = ["1939.11.7"]
+LOU = ["1940.1.16"]                            # the primary [LOU]
+
+[primaries]
+states = ["ALA", "ARK", "FLA", "GRG", "LOU", "MSP", "NCA", "SCA", "TEN", "TEX", "VIR"]
+
+# -------------------------------------------------------------------------------------- emergency rule ----
+# States with the emergency_rule trait in data/blocs.toml can climb the ladder: martial law, rule by decree,
+# suspending the constitution. start_martial_law lists states with martial law in force on 1 January 1936, which
+# start on the first step and get an event, on the given day, asking whether to lift it.
+
+[start_martial_law.IDN]
+event_date = "1936.2.3"   # "early February 1936"; no source gives the day [IDN]
+place = "Terre Haute"
+sources = ["IDN"]
+
+# ---------------------------------------------------------------------------------------------- coups ----
+# Candidates with a basis in the dossiers (docs/design/dynamics.md section 4.3).
+#   faction    who moves, as shown in game
+#   ideology   the government they would install: fascism, or neutrality for a military directorate
+#   movements  any of these at coup_movement or above makes a coup possible; empty means soldiers who are not paid,
+#              where low stability alone is enough
+
+[coups.MCH]
+faction = "the Black Legion"
+ideology = "fascism"
+movements = ["far_right", "veterans_legions"]
+sources = ["MCH"]
+
+[coups.OHI]
+faction = "the Black Legion"
+ideology = "fascism"
+movements = ["far_right", "veterans_legions"]
+sources = ["OHI"]
+
+[coups.NCA]
+faction = "the Silver Legion"
+ideology = "fascism"
+movements = ["far_right"]
+sources = ["NCA"]
+
+[coups.WSH]
+faction = "the Silver Legion"
+ideology = "fascism"
+movements = ["far_right"]
+sources = ["WSH"]
+
+[coups.MIN]
+faction = "the Silver Legion"
+ideology = "fascism"
+movements = ["far_right"]
+sources = ["MIN"]
+
+[coups.TEN]
+faction = "the White Shirts"
+ideology = "fascism"
+movements = ["far_right", "veterans_legions"]
+sources = ["TEN"]
+
+[coups.GRG]
+faction = "the Black Shirts"
+ideology = "fascism"
+movements = ["far_right"]
+sources = ["GRG"]
+
+[coups.KNS]
+faction = "Winrod's Defenders"
+ideology = "fascism"
+movements = ["far_right"]
+sources = ["KNS"]
+
+[coups.NYK]
+faction = "the Christian Front"
+ideology = "fascism"
+movements = ["far_right", "veterans_legions"]
+sources = ["NYK"]
+
+[coups.MAS]
+faction = "the Christian Front"
+ideology = "fascism"
+movements = ["far_right", "veterans_legions"]
+sources = ["NWE"]
+
+[coups.WYO]
+faction = "the unpaid garrison of Fort Warren"
+ideology = "neutrality"
+movements = []
+sources = ["WYO"]
+
+[coups.SDK]
+faction = "the unpaid troopers of Fort Meade"
+ideology = "neutrality"
+movements = []
+sources = ["SDK"]
+
+[coups.MRY]
+faction = "the stranded regulars around Washington"
+ideology = "neutrality"
+movements = []
+sources = ["MRY"]

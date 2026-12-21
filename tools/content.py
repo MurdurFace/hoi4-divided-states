@@ -20,7 +20,7 @@ from pathlib import Path
 from common import DATA
 
 RESOURCES = ["oil", "steel", "aluminium", "rubber", "tungsten", "chromium"]
-HAND_TRAITS = ["farm_unrest", "machine", "federal_installation", "jim_crow", "mining"]
+HAND_TRAITS = ["farm_unrest", "machine", "federal_installation", "jim_crow", "mining", "emergency_rule"]
 
 
 def load(path: Path) -> dict:
@@ -482,6 +482,8 @@ class Content:
         militia.build(self)
         import divisions
         divisions.build(self)
+        import politics
+        politics.build(self)
         self.build_events()
         self.build_focus_trees()
         self.check_starting_spirits()

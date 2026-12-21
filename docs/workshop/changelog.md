@@ -2,7 +2,7 @@
 
 Paste the newest entry into the Workshop change notes box when uploading.
 
-## 0.5.0 — disputes between states (draft, untested)
+## 0.5.0 — disputes, divisions and changing governments (draft, untested)
 
 - Nineteen disputes between neighbouring states, from the research files: the Red River, Parker Dam, Raton Pass,
   the Oyster Wars, the Toledo Strip, Muscle Shoals, the Columbia, Kansas City and others.
@@ -27,6 +27,18 @@ Paste the newest entry into the Workshop change notes box when uploading.
   "Militia Under Arms". Every neighbour hears of it and may answer in kind. A state can muster three times in all,
   answers included, for 40, 80 and 120 political power. The AI musters only when it is in a standoff, at war, or
   next to a state that already has.
+- Big states can press two dispute claims at once, middling ones one, and the smallest none of their own, though
+  they can still answer a neighbour's claim.
+- The ten Guard divisions that states shared in 1936, from the 29th to the 45th, are now prizes. The headquarters
+  state can claim one, members of one bloc can share it under a joint command, or any member can split it for good.
+- Elections on their real dates: every state's governor's race from 1936 to 1940, and the Democratic primary in the
+  one-party South. The more popular an ideology, the likelier it wins, so a strong movement can carry a state.
+- Emergency rule for thirteen states whose governors really ruled by martial law: declare martial law, rule by
+  decree (and postpone elections), or suspend the constitution. Indiana starts with martial law at Terre Haute and
+  must decide in February 1936 whether to lift it.
+- Coups: the Black Legion, the Silver Legion, the White Shirts, the Christian Front and others, and unpaid soldiers at
+  Fort Warren, Fort Meade and around Washington, can move against a weak government. Give in, buy off the officers,
+  or call out the loyal Guard.
 
 ## 0.4.0 — movements and the federal remnant
 
