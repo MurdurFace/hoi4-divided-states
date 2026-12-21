@@ -8,6 +8,9 @@ Paste the newest entry into the Workshop change notes box when uploading.
   one, shown as a spirit. It decides how its AI treats its neighbours, its bloc and Washington, and how hard it
   presses its disputes. A coup can turn a state that meant to follow its bloc into one that strikes out alone, and
   a state that collapses in a dispute war gives up expanding.
+- Blocs can break. When two members of a bloc quarrel over a dispute, the bloc's leader must rule for one, impose a
+  compact or stay out of it, and a member ruled against may walk out. Whether a state accepts a bloc's invitation
+  now depends on its agenda, the two governments' ideologies and how they regard each other.
 
 ## 0.5.0 — disputes, divisions and changing governments
 

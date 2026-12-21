@@ -368,6 +368,14 @@ bloc (the Toledo Strip inside a Great Lakes Council, the Arkansas River inside a
 bloc crisis the leader must settle, and an unsettled one can split the bloc. Shared-division disputes are the first
 crisis inside most Southern and Plains blocs.
 
+Built in 0.6 (untested in game): when an ordinary member presses a dispute claim on another member of its bloc, the
+bloc's leader gets a crisis event (`dsa_dispute.<n>6`): rule for one side, impose a compact for 50 political power,
+or stay out of it. The member ruled against (`.<n>7`) abides, losing the dispute without war, or leaves the bloc,
+which frees it to escalate; a bloc builder left leading no one turns to "expand". Bloc invitations, requests and
+protection now depend on the answering state's agenda, on whether the two governments share an ideology, and on
+opinion (`data/events/blocs.toml`); they were a flat 70 to 75 percent. Not built: shared movements in acceptance,
+and the other fault lines of [blocs.md](blocs.md) section 5 (a larger neighbour's pull, ideology, resources).
+
 ## 9. Foreign patrons
 
 The shared tree already has fascist, communist and authoritarian paths, but nothing outside North America takes
