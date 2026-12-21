@@ -37,6 +37,7 @@ Paste the newest entry into the Workshop change notes box when uploading.
 - Emergency rule for thirteen states whose governors really ruled by martial law: declare martial law, rule by
   decree (and postpone elections), or suspend the constitution. Indiana starts with martial law at Terre Haute and
   must decide in February 1936 whether to lift it.
+  Martial law stays at least a year once declared, and cannot be declared again for a year after it ends.
 - Coups: the Black Legion, the Silver Legion, the White Shirts, the Christian Front and others, and unpaid soldiers at
   Fort Warren, Fort Meade and around Washington, can move against a weak government. Give in, buy off the officers,
   or call out the loyal Guard.
