@@ -54,7 +54,7 @@ class GameRefs:
                          for n in self.effects | self.triggers | self.modifiers if "<" in n]
         gfx = set()
         for f in (game / "interface").glob("*.gfx"):
-            gfx.update(re.findall(r'name\s*=\s*"(GFX_[A-Za-z0-9_]+)"', f.read_text(encoding="utf-8-sig", errors="replace")))
+            gfx.update(re.findall(r'name\s*=\s*"?(GFX_[A-Za-z0-9_]+)"?', f.read_text(encoding="utf-8-sig", errors="replace")))
         self.gfx = gfx
 
     def is_modifier(self, name: str) -> bool:
@@ -383,6 +383,9 @@ class Content:
     # ------------------------------------------------------------------ build ----
 
     def build(self) -> None:
+        for tag, n in self.nations.items():
+            if n.get("portrait") and n["portrait"] not in self.refs.gfx:
+                self.errors.append(f"data/nations.toml: {tag} portrait {n['portrait']} does not exist in the game")
         self.build_bloc_system()
         self.build_ideas()
         self.build_events()

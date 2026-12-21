@@ -99,6 +99,21 @@ def value(body: str, key: str) -> str | None:
     return m.group(1).strip('"') if m else None
 
 
+def take_ship(fleet: str, name: str) -> tuple[str, str] | None:
+    """Find `ship = { name = "<name>" ... }` in a fleet's text; return (ship text, fleet without it)."""
+    i = fleet.find(f'name = "{name}"')
+    if i < 0:
+        return None
+    start = fleet.rfind("ship", 0, i)
+    j = fleet.index("{", start)
+    depth, k = 1, j + 1
+    while depth:
+        depth += fleet[k] == "{"
+        depth -= fleet[k] == "}"
+        k += 1
+    return fleet[start:k], fleet[:start] + fleet[k:]
+
+
 # -------------------------------------------------------------------- split ----
 
 class ForceSplit:
@@ -226,6 +241,69 @@ class ForceSplit:
                        (lambda m: f'set_air_oob = "{tag}_1936_air_{m.group(1)}"') if has_air else (lambda m: ""), s)
             out.append(s)
         return "\n\n".join(out)
+
+    # corrections ------------------------------------------------------------------
+    def apply_corrections(self, corr: dict) -> list[str]:
+        """Apply data/forces.toml: move ships and divisions, add missing units. Returns problems."""
+        problems = []
+        for m in corr.get("move_ship", []):
+            if m["to"] not in self.receivers:
+                problems.append(f"move_ship {m['ship']}: {m['to']} is not a nation of the mod")
+                continue
+            moved = False
+            for kind in ("mtg", "legacy"):
+                ship = None
+                for tag, kinds in self.naval.items():
+                    for i, fleet in enumerate(kinds[kind]):
+                        found = take_ship(fleet, m["ship"])
+                        if found:
+                            ship, rest = found
+                            kinds[kind][i] = rest
+                            break
+                    if ship:
+                        break
+                if not ship:
+                    continue
+                moved = True
+                ship = re.sub(r"owner\s*=\s*\w+", f"owner = {m['to']}", ship)
+                self.naval.setdefault(m["to"], {"mtg": [], "legacy": []})[kind].append(
+                    f'\tfleet = {{\n\t\tname = "{m["task_force"]}"\n\t\tnaval_base = {m["location"]}\n'
+                    f'\t\ttask_force = {{\n\t\t\tname = "{m["task_force"]}"\n\t\t\tlocation = {m["location"]}\n\t\t\t{ship}\n\t\t}}\n\t}}')
+            if not moved:
+                problems.append(f"move_ship: {m['ship']} not found among the inherited ships")
+        # A fleet left without ships would crash the game at start: remove it.
+        for kinds in self.naval.values():
+            for kind in kinds:
+                kinds[kind] = [f for f in kinds[kind] if re.search(r"\bship\s*=\s*\{", f)]
+
+        for m in corr.get("move_division", []):
+            src = next((tag for tag, a in self.army.items()
+                        if any(f'name = "{m["name"]}"' in d for d in a["divisions"])), None)
+            if not src or m["to"] not in self.receivers:
+                problems.append(f"move_division: {m['name']} not found, or {m['to']} is not a nation of the mod")
+                continue
+            a = self.army[src]
+            div = next(d for d in a["divisions"] if f'name = "{m["name"]}"' in d)
+            a["divisions"].remove(div)
+            tmpl = re.search(r'division_template\s*=\s*"([^"]+)"', div).group(1)
+            div = re.sub(r"location\s*=\s*\d+", f"location = {m['location']}", div)
+            dest = self.army.setdefault(m["to"], {"templates": {}, "divisions": []})
+            dest["templates"][tmpl] = a["templates"][tmpl]
+            dest["divisions"].append(div)
+
+        templates = corr.get("templates", {})
+        for m in corr.get("add_division", []):
+            if m["to"] not in self.receivers or m["template"] not in templates:
+                problems.append(f"add_division {m['name']}: unknown nation or template")
+                continue
+            dest = self.army.setdefault(m["to"], {"templates": {}, "divisions": []})
+            body = "\n".join("\t" + ln for ln in templates[m["template"]]["body"].strip().splitlines())
+            dest["templates"][m["template"]] = "\n" + body + "\n"
+            dest["divisions"].append(
+                f'\tdivision = {{\n\t\tname = "{m["name"]}"\n\t\tlocation = {m["location"]}\n'
+                f'\t\tdivision_template = "{m["template"]}"\n\t\tstart_experience_factor = {m.get("experience", 0.2)}\n'
+                f'\t\tstart_equipment_factor = {m.get("equipment", 0.3)}\n\t}}')
+        return problems
 
     def verify(self) -> list[str]:
         """Every ship and aircraft must use a design its new owner creates, and every ship's hull must be

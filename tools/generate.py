@@ -9,6 +9,7 @@ hand-written content elsewhere in mod/ is left alone.
 from __future__ import annotations
 
 import re
+import tomllib
 import struct
 import sys
 from pathlib import Path
@@ -18,7 +19,7 @@ import content  # noqa: E402
 import forces  # noqa: E402
 import splits  # noqa: E402
 from common import (  # noqa: E402
-    IDEOLOGIES, MANIFEST, MOD, ROOT, VANILLA_TAGS,
+    DATA, IDEOLOGIES, MANIFEST, MOD, ROOT, VANILLA_TAGS,
     enabled_nations, game_dir, load_table, read_vanilla_tags, state_files,
 )
 
@@ -178,12 +179,13 @@ def print_force_summary(federal) -> None:
 
 
 def leader_block(n: dict) -> str:
-    """Starting leader from the table. No portrait yet: the game falls back to a generic one."""
+    """Starting leader from the table. Without a portrait the game falls back to a generic one."""
     if not n.get("leader"):
         return ""
     return (
         f"\ncreate_country_leader = {{\n\tname = \"{n['leader']}\"\n\tdesc = \"\"\n"
-        f"\tideology = {n.get('leader_ideology', 'liberalism')}\n\ttraits = {{ }}\n}}\n"
+        + (f"\tpicture = {n['portrait']}\n" if n.get("portrait") else "")
+        + f"\tideology = {n.get('leader_ideology', 'liberalism')}\n\ttraits = {{ }}\n}}\n"
     )
 
 
@@ -233,6 +235,12 @@ def main() -> None:
     receivers = set(nations) - set(settings.get("forces_exclude", []))
     federal = forces.ForceSplit(game, province_owner, receivers)
     federal.run(state_owner)
+    corrections = DATA / "forces.toml"
+    if corrections.exists():
+        with open(corrections, "rb") as fh:
+            problems = federal.apply_corrections(tomllib.load(fh))
+        if problems:
+            raise SystemExit("data/forces.toml problems:\n  " + "\n  ".join(problems))
     naval_bases = {int(p) for _, raw in state_text.values()
                    for p in re.findall(r"\b(\d+)\s*=\s*\{[^{}]*\bnaval_base\s*=\s*[1-9]", raw.decode("latin-1"))}
     force_problems = federal.verify()
