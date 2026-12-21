@@ -220,6 +220,7 @@ def build(c) -> None:
           f"if = {{ limit = {{ OR = {{ check_variable = {{ {mv('far_right')} > 39 }} fascism > 0.25 }} }} "
           f"set_country_leader_ideology = fascism_ideology {govern('fascism', False)} }} "
           f"else = {{ set_country_leader_ideology = despotism {govern('neutrality', False)} }}",
+          "dsa_agenda_after_seizure = yes",
           f"every_neighbor_country = {{ limit = {{ has_country_flag = {p}_recognises_washington }} country_event = {{ id = {ns}.11 days = 1 }} }}"],
          f"base = 0 modifier = {{ add = 4 has_stability < 0.45 }} modifier = {{ add = 4 {strong(HARD_MOVEMENTS, 60)} }} "
          f"modifier = {{ add = 2 has_government = neutrality }} modifier = {{ factor = 0 has_stability > 0.6 }}",
@@ -292,7 +293,7 @@ def build(c) -> None:
                        f"random_list = {{ {s['coup_chance']} = {{ country_event = {{ id = {ns}.{eid} }} }} "
                        f"{100 - s['coup_chance']} = {{ }} }} }}")
         cool = f"set_country_flag = {{ flag = {p}_coup_cooldown value = 1 days = {s['coup_cooldown_days']} }}"
-        take = (f"{govern(ideo, False)} add_timed_idea = {{ idea = {JUNTA} days = 730 }} "
+        take = (f"{govern(ideo, False)} add_timed_idea = {{ idea = {JUNTA} days = 730 }} dsa_agenda_after_seizure = yes "
                 f"{log(f'coup by {ideo} in {tag}')}")
         ev.append("\n".join([
             "country_event = {", f"\tid = {ns}.{eid}", f"\ttitle = {ns}.{eid}.t", f"\tdesc = {ns}.{eid}.d",
