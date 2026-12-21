@@ -17,6 +17,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import content  # noqa: E402
 import forces  # noqa: E402
+import guard  # noqa: E402
 import splits  # noqa: E402
 from common import (  # noqa: E402
     DATA, IDEOLOGIES, MANIFEST, MOD, ROOT, VANILLA_TAGS,
@@ -275,6 +276,10 @@ def main() -> None:
             problems = federal.apply_corrections(tomllib.load(fh))
         if problems:
             raise SystemExit("data/forces.toml problems:\n  " + "\n  ".join(problems))
+    guard_data = guard.load()
+    problems = guard.check(guard_data, nations)
+    if problems:
+        raise SystemExit("data/guard.toml problems:\n  " + "\n  ".join(problems))
     naval_bases = {int(p) for _, raw in state_text.values()
                    for p in re.findall(r"\b(\d+)\s*=\s*\{[^{}]*\bnaval_base\s*=\s*[1-9]", raw.decode("latin-1"))}
     force_problems = federal.verify()
@@ -349,19 +354,26 @@ def main() -> None:
         spots = [p for sid in n["states"] for p, _ in info[sid]["vps"]] or info[n["capital"]]["provinces"][:1]
         # Federal divisions based here count towards the state's army; state Guard divisions make up the rest.
         received = federal.army.get(tag, {"templates": {}, "divisions": []})
-        count = max(n["min_divisions"] - len(received["divisions"]), count - len(received["divisions"]), 0)
-        template = f"{adj} Guard"
-        units = "".join(
-            f'\tdivision = {{\n\t\tname = "{i + 1}. {adj} Guard Division"\n\t\tlocation = {spots[i % len(spots)]}\n'
-            f'\t\tdivision_template = "{template}"\n\t\tstart_experience_factor = 0.1\n\t\tstart_equipment_factor = 0.8\n\t}}\n'
-            for i in range(count)
-        ) + "".join(d + "\n" for d in received["divisions"])
-        regiments = "".join(f"\t\tinfantry = {{ x = {x} y = {y} }}\n" for x in range(2) for y in range(3))
-        emit(f"history/units/{tag}_1936.txt", (
-            (f'division_template = {{\n\tname = "{template}"\n\tregiments = {{\n{regiments}\t}}\n}}\n\n' if count else "")
-            + "".join(f"division_template = {{{body}}}\n\n" for body in received["templates"].values())
-            + f"units = {{\n{units}}}\n"
-        ))
+        if tag in guard_data.get("guard", {}):
+            # The state's own Guard from data/guard.toml replaces the formula and the base game's Guard divisions.
+            kept = [d for d in received["divisions"] if guard.NG_MARK not in d]
+            used = {t for d in kept for t in re.findall(r'division_template\s*=\s*"([^"]+)"', d)}
+            templates, units, _ = guard.army(guard_data, tag, adj, spots)
+            templates += "".join(f"division_template = {{{body}}}\n\n"
+                                 for name, body in received["templates"].items() if name in used)
+            units += "".join(d + "\n" for d in kept)
+        else:
+            count = max(n["min_divisions"] - len(received["divisions"]), count - len(received["divisions"]), 0)
+            template = f"{adj} Guard"
+            units = "".join(
+                f'\tdivision = {{\n\t\tname = "{i + 1}. {adj} Guard Division"\n\t\tlocation = {spots[i % len(spots)]}\n'
+                f'\t\tdivision_template = "{template}"\n\t\tstart_experience_factor = 0.1\n\t\tstart_equipment_factor = 0.8\n\t}}\n'
+                for i in range(count)
+            ) + "".join(d + "\n" for d in received["divisions"])
+            regiments = "".join(f"\t\tinfantry = {{ x = {x} y = {y} }}\n" for x in range(2) for y in range(3))
+            templates = ((f'division_template = {{\n\tname = "{template}"\n\tregiments = {{\n{regiments}\t}}\n}}\n\n' if count else "")
+                         + "".join(f"division_template = {{{body}}}\n\n" for body in received["templates"].values()))
+        emit(f"history/units/{tag}_1936.txt", templates + f"units = {{\n{units}}}\n")
 
         # Country history
         pops = "".join(f"\t{k} = {v}\n" for k, v in n["popularities"].items())
