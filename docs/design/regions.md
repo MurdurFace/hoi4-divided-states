@@ -788,7 +788,10 @@ every dispute stake survived. Points that need a decision before building:
 ## 10. Next steps
 
 1. Settle the findings in section 9.
-2. Design the six new secession movements, each tied to its regions.
+2. Design the six new secession movements, each tied to its regions. Drafted in [movements.md](movements.md),
+   "Secession movements (0.7)": Sequoyah keeps the Tulsa and Sequoyah region as drawn (section 8's redraw is not
+   needed), and two border questions wait on a decision (a Far North region for Jefferson in California, and no
+   Absaroka region in Montana).
 3. Research the Native nations (section 8): a Navajo dossier first, then the Five Tribes, the Lakota and the
    Haudenosaunee sections of their states' dossiers.
 4. Build the dispute stakes first (section 6), then the large states, one release, with an observer run after.
