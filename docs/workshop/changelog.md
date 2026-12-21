@@ -8,7 +8,8 @@ Paste the newest entry into the Workshop change notes box when uploading.
   the Oyster Wars, the Toledo Strip, Muscle Shoals, the Columbia, Kansas City and others.
   - Each appears in a new Disputes decision category for both states: press a claim, put the Guard on the line,
     offer a compact, or break with a shared bloc.
-  - After 60 days of standoff, and not before July 1937, a dispute can become a war.
+  - After 60 days of standoff, and not before July 1937, a dispute can become a war. Neither side can offer a compact
+    during those 60 days.
   - After 60 days of war the attacker is offered an armistice, and a side a quarter of the way to surrender can
     concede the dispute to save itself. Both are checked weekly.
   - A war wins something. Toledo, the Upper Peninsula and Kansas City, Missouri are now states of their own, and
