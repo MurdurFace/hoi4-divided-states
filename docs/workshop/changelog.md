@@ -2,7 +2,7 @@
 
 Paste the newest entry into the Workshop change notes box when uploading.
 
-## 0.6.0 — agendas (draft, untested)
+## 0.6.0 — agendas, arbitration and foreign patrons
 
 - Every state now has an agenda from its research file: survive, restore the Union, expand, build a bloc or join
   one, shown as a spirit. It decides how its AI treats its neighbours, its bloc and Washington, and how hard it
