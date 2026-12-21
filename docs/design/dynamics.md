@@ -367,7 +367,9 @@ and an event: hold or back down), and after 60 days of standoff and not before 1
 `take_state_focus` war goal. A compact can be offered at any point short of war, and a party in a bloc with the other
 can leave or expel it. After 120 days of war the attacker is offered an armistice: the side nearer surrender loses
 the dispute, or both drop their claims. A side near surrender can concede the dispute. Refusing both can still end in
-annexation. A settled dispute stays closed for five years. The winner and loser get timed spirits for two years. AI
+annexation. A compact closes a dispute for five years; a dispute won or lost reopens after two, when the loser's
+spirit wears off. Ending a dispute war makes peace with every bloc ally that joined either side. The winner and
+loser get timed spirits for two years. AI
 weights follow `strength_ratio`, and an ai_strategy file has each party antagonise the other while pressing and try
 to conquer it while at war. Parker Dam starts pressed by Arizona. Not built yet: the shared Guard divisions, the map
 splits (every dispute war is fought over the other party's whole state for now), the tier budget, elections,

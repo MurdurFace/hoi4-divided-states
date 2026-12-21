@@ -8,7 +8,9 @@ Each dispute has two parties and an escalation ladder that either party can clim
   break      leave, or expel the other party from, a shared bloc so the standoff can go on
 At war, the attacker is offered terms after truce_days (event .4: white peace, the side nearer surrender loses the
 dispute) and either side close to surrender may concede it (event .5); refusing both can end in annexation.
-A settled dispute stays closed for five years. Winning or losing leaves a timed spirit on each side.
+A dispute settled by compact stays closed for compact_days; one won, lost or abandoned reopens after rematch_days,
+when the loser's humiliation wears off. Winning or losing leaves a timed spirit on each side. Ending a dispute war
+makes peace between everyone who joined it on either side, so allies do not fight on alone.
 
 State lives in flags: dsa_dsp_<id>_press (country, on each side that has pressed), and the global flags
 dsa_dsp_<id>_standoff, _young (standoff too recent to escalate), _war, _truce_wait and _settled; the attacker
@@ -23,7 +25,6 @@ from common import DATA, ROOT
 
 WON, LOST, STANDOFF = "dsa_dispute_won_spirit", "dsa_dispute_lost_spirit", "dsa_border_standoff_spirit"
 KINDS = {"territory", "prize", "water"}
-SETTLED_DAYS = 1825
 
 
 def build(c) -> None:
@@ -80,6 +81,14 @@ def build(c) -> None:
         a, b = disputes[did]["parties"]
         return f"if = {{ limit = {{ tag = {a} }} {body(a, b)} }} else = {{ {body(b, a)} }}"
 
+    def end_war(winner: str, loser: str) -> str:
+        """White peace between the parties and every bloc ally that joined either side."""
+        return (f"{winner} = {{ white_peace = {{ tag = {loser} }} }} "
+                f"every_country = {{ limit = {{ has_war_with = {winner} is_in_faction_with = {loser} }} "
+                f"{winner} = {{ white_peace = {{ tag = PREV }} }} }} "
+                f"every_country = {{ limit = {{ has_war_with = {loser} is_in_faction_with = {winner} }} "
+                f"white_peace = {{ tag = {loser} }} }}")
+
     def win(did: str, winner: str, loser: str) -> str:
         return (f"{winner} = {{ add_timed_idea = {{ idea = {WON} days = {s['outcome_days']} }} }} "
                 f"{loser} = {{ add_timed_idea = {{ idea = {LOST} days = {s['outcome_days']} }} }} {flag(did, 'settle')} = yes")
@@ -99,7 +108,7 @@ def build(c) -> None:
         lines = [f"{flag(did, 'settle')} = {{"]
         for g in ("standoff", "young", "war", "truce_wait"):
             lines.append(f"\tclr_global_flag = {flag(did, g)}")
-        lines.append(f"\tset_global_flag = {{ flag = {flag(did, 'settled')} value = 1 days = {SETTLED_DAYS} }}")
+        lines.append(f"\tset_global_flag = {{ flag = {flag(did, 'settled')} value = 1 days = {s['rematch_days']} }}")
         for us, them in ((a, b), (b, a)):
             unclaim = " ".join(f"remove_state_claim = {sid}" for sid in states(them))
             lines.append(f"\tif = {{ limit = {{ country_exists = {us} }} {us} = {{ "
@@ -126,21 +135,22 @@ def build(c) -> None:
     monthly.append("}\n")
     eff.append("\n".join(monthly))
 
-    startup = [f"{p}_disputes_startup = {{"]
+    # on_startup has no country scope, so the start-up claims are written into it directly (a scripted effect
+    # called there fails with "Invalid Scope").
+    startup = []
     for did, d in disputes.items():
         if d.get("start_pressed"):
             us = d["start_pressed"]
             them = d["parties"][1] if us == d["parties"][0] else d["parties"][0]
-            startup.append(f"\tif = {{ limit = {{ country_exists = {us} country_exists = {them} }} {us} = {{ {press(did, us, them)} }} }}")
-    startup.append("}\n")
-    eff.append("\n".join(startup))
+            startup.append(f"\t\t\tif = {{ limit = {{ country_exists = {us} country_exists = {them} }} {us} = {{ {press(did, us, them)} }} }}")
     c.emit(f"common/scripted_effects/{p}_disputes_effects.txt", "\n".join(eff))
     c.check_script("\n".join(eff), "tools/disputes.py effects")
 
     parties = sorted({t for d in disputes.values() for t in d["parties"]})
     c.emit(f"common/on_actions/{p}_disputes.txt",
            "on_actions = {\n"
-           f"\ton_startup = {{\n\t\teffect = {{\n\t\t\t{p}_disputes_startup = yes\n\t\t}}\n\t}}\n"
+           + (f"\ton_startup = {{\n\t\teffect = {{\n" + "\n".join(startup) + "\n\t\t}\n\t}\n" if startup else "")
+           + 
            f"\ton_monthly = {{\n\t\teffect = {{\n\t\t\tif = {{ limit = {{ OR = {{ {' '.join(f'tag = {t}' for t in parties)} }} }} "
            f"{p}_disputes_monthly = yes }}\n\t\t}}\n\t}}\n"
            "}\n")
@@ -284,7 +294,9 @@ def build(c) -> None:
         ev.append(event(e + 3, "compact", [
             option(f"{ns}.{e + 3}.a", "base = 30 modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } "
                    "modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.7 } }",
-                   f"{flag(did, 'settle')} = yes", "add_stability = 0.02", "FROM = { add_stability = 0.02 }"),
+                   f"{flag(did, 'settle')} = yes",
+                   f"set_global_flag = {{ flag = {flag(did, 'settled')} value = 1 days = {s['compact_days']} }}",
+                   "add_stability = 0.02", "FROM = { add_stability = 0.02 }"),
             option(f"{ns}.{e + 3}.b", "base = 50")]))
         c.loc += [f' {ns}.{e + 3}.t: "{n}: A Compact Offered"',
                   f' {ns}.{e + 3}.d: "[From.GetNameDefCap] proposes a compact: both sides drop their claims, and {n.removeprefix("The ")} is closed for five years."',
@@ -294,10 +306,10 @@ def build(c) -> None:
         # .4 to the attacker: terms after truce_days. The side nearer surrender loses the dispute.
         def terms(us: str, them: str, did=did) -> str:
             return (f"if = {{ limit = {{ {them} = {{ surrender_progress > 0.1 }} surrender_progress < 0.1 }} "
-                    f"white_peace = {{ tag = {them} }} {win(did, us, them)} }} "
+                    f"{end_war(us, them)} {win(did, us, them)} }} "
                     f"else_if = {{ limit = {{ surrender_progress > 0.1 {them} = {{ surrender_progress < 0.1 }} }} "
-                    f"{them} = {{ white_peace = {{ tag = {us} }} }} {win(did, them, us)} }} "
-                    f"else = {{ white_peace = {{ tag = {them} }} {flag(did, 'settle')} = yes }}")
+                    f"{end_war(them, us)} {win(did, them, us)} }} "
+                    f"else = {{ {end_war(us, them)} {flag(did, 'settle')} = yes }}")
         ev.append(event(e + 4, "truce", [
             option(f"{ns}.{e + 4}.a", "base = 60 modifier = { factor = 2 surrender_progress > 0.1 }", vs(did, terms)),
             option(f"{ns}.{e + 4}.b", "base = 40",
@@ -311,7 +323,7 @@ def build(c) -> None:
 
         # .5 to a side close to surrender: concede the dispute to save the state.
         def concede(us: str, them: str, did=did) -> str:
-            return f"{them} = {{ white_peace = {{ tag = {us} }} }} {win(did, them, us)}"
+            return f"{end_war(them, us)} {win(did, them, us)}"
         ev.append(event(e + 5, "concede", [
             option(f"{ns}.{e + 5}.a", "base = 70", vs(did, concede)),
             option(f"{ns}.{e + 5}.b", "base = 30", f"set_country_flag = {flag(did, 'no_surrender')}", "add_war_support = 0.05")]))
