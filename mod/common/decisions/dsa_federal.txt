@@ -75,6 +75,7 @@ dsa_federal_category = {
 		fire_only_once = yes
 		complete_effect = {
 			set_cosmetic_tag = DSA_RESTORED_USA
+			set_country_flag = dsa_union_proclaimed
 			every_state = { limit = { dsa_is_union_state = yes } add_core_of = ROOT }
 			add_stability = 0.10
 			add_war_support = 0.10
@@ -82,5 +83,20 @@ dsa_federal_category = {
 			if = { limit = { country_exists = OHI OHI = { has_country_flag = dsa_columbus_restoration } NOT = { is_in_faction_with = OHI } } OHI = { country_event = { id = dsa_columbus.3 days = 2 } } }
 		}
 		ai_will_do = { base = 50 }
+	}
+	dsa_fed_offer_admission = {
+		icon = generic_form_nation
+		allowed = { tag = FED }
+		visible = { has_country_flag = dsa_union_proclaimed }
+		available = { check_variable = { dsa_fed_legitimacy > 79 } any_country = { dsa_is_state_nation = yes NOT = { tag = FED } has_war = no is_subject = no NOT = { has_country_flag = dsa_admission_declined } NOT = { has_country_flag = dsa_columbus_restoration } OR = { AND = { is_in_faction_with = FED has_country_flag = { flag = dsa_compact_member days > 730 } } has_country_flag = { flag = dsa_recognises_washington days > 1095 } } OR = { AND = { FED = { has_government = democratic } has_government = democratic } AND = { FED = { has_government = fascism } has_government = fascism } AND = { FED = { has_government = communism } has_government = communism } AND = { FED = { NOT = { has_government = democratic } } has_government = neutrality } } } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 365
+		complete_effect = {
+			add_to_variable = { var = dsa_fed_legitimacy value = -15 }
+			clamp_variable = { var = dsa_fed_legitimacy min = 0 max = 100 }
+			if = { limit = { any_country = { dsa_is_state_nation = yes NOT = { tag = FED } has_war = no is_subject = no NOT = { has_country_flag = dsa_admission_declined } NOT = { has_country_flag = dsa_columbus_restoration } OR = { AND = { is_in_faction_with = FED has_country_flag = { flag = dsa_compact_member days > 730 } } has_country_flag = { flag = dsa_recognises_washington days > 1095 } } OR = { AND = { FED = { has_government = democratic } has_government = democratic } AND = { FED = { has_government = fascism } has_government = fascism } AND = { FED = { has_government = communism } has_government = communism } AND = { FED = { NOT = { has_government = democratic } } has_government = neutrality } } has_country_flag = dsa_agenda_restore } } random_country = { limit = { dsa_is_state_nation = yes NOT = { tag = FED } has_war = no is_subject = no NOT = { has_country_flag = dsa_admission_declined } NOT = { has_country_flag = dsa_columbus_restoration } OR = { AND = { is_in_faction_with = FED has_country_flag = { flag = dsa_compact_member days > 730 } } has_country_flag = { flag = dsa_recognises_washington days > 1095 } } OR = { AND = { FED = { has_government = democratic } has_government = democratic } AND = { FED = { has_government = fascism } has_government = fascism } AND = { FED = { has_government = communism } has_government = communism } AND = { FED = { NOT = { has_government = democratic } } has_government = neutrality } } has_country_flag = dsa_agenda_restore } country_event = { id = dsa_compact.3 days = 1 } } } else = { random_country = { limit = { dsa_is_state_nation = yes NOT = { tag = FED } has_war = no is_subject = no NOT = { has_country_flag = dsa_admission_declined } NOT = { has_country_flag = dsa_columbus_restoration } OR = { AND = { is_in_faction_with = FED has_country_flag = { flag = dsa_compact_member days > 730 } } has_country_flag = { flag = dsa_recognises_washington days > 1095 } } OR = { AND = { FED = { has_government = democratic } has_government = democratic } AND = { FED = { has_government = fascism } has_government = fascism } AND = { FED = { has_government = communism } has_government = communism } AND = { FED = { NOT = { has_government = democratic } } has_government = neutrality } } } country_event = { id = dsa_compact.3 days = 1 } } }
+		}
+		ai_will_do = { base = 20 }
 	}
 }

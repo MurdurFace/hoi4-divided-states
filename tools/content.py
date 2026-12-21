@@ -90,6 +90,7 @@ SCRIPT_WORDS = {
     # decision and event structure, and parameters of documented effects
     "chance", "min", "max", "cost", "days_re_enable", "days_remove", "fire_only_once", "icon", "visible", "available",
     "allowed", "complete_effect", "remove_effect", "ai_will_do", "immediate", "option", "flag", "compare",
+    "transfer_troops", "targeted_alliance", "enemy", "hostility_reason",   # annex_country and add_to_war
 }
 
 
