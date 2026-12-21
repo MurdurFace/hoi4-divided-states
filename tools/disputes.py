@@ -408,7 +408,7 @@ def build(c) -> None:
                     f"{end_war(us, them)} {win(did, us, them, war=True)} }} "
                     f"else_if = {{ limit = {{ surrender_progress > 0.1 {them} = {{ surrender_progress < 0.1 }} }} "
                     f"{end_war(them, us)} {win(did, them, us, war=True)} }} "
-                    f"else = {{ {end_war(us, them)} {flag(did, 'settle')} = yes }}")
+                    f"else = {{ {end_war(us, them)} {log(f'{did} drawn {us} {them}')} {flag(did, 'settle')} = yes }}")
         ev.append(event(e + 4, "truce", [
             option(f"{ns}.{e + 4}.a", "base = 60 modifier = { factor = 2 surrender_progress > 0.1 }", vs(did, terms)),
             option(f"{ns}.{e + 4}.b", "base = 40",
