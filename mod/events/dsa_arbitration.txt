@@ -1,0 +1,1521 @@
+add_namespace = dsa_arbitration
+
+country_event = {
+	id = dsa_arbitration.11
+	title = dsa_arbitration.11.t
+	desc = dsa_arbitration.11.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.11.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 OKL = { strength_ratio = { tag = TEX ratio < 0.8 } } } }
+		log = "DSA-LOG [GetDateText] red_river event 1 option a by [ROOT.GetTag]"
+		TEX = { country_event = { id = dsa_arbitration.12 days = 1 } }
+		log = "DSA-LOG [GetDateText] red_river Washington awarded to OKL"
+	}
+	option = {
+		name = dsa_arbitration.11.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 TEX = { strength_ratio = { tag = OKL ratio < 0.8 } } } }
+		log = "DSA-LOG [GetDateText] red_river event 1 option b by [ROOT.GetTag]"
+		OKL = { country_event = { id = dsa_arbitration.12 days = 1 } }
+		log = "DSA-LOG [GetDateText] red_river Washington awarded to TEX"
+	}
+	option = {
+		name = dsa_arbitration.11.c
+		ai_chance = { base = 40 modifier = { factor = 1.5 has_country_flag = dsa_agenda_restore }  }
+		log = "DSA-LOG [GetDateText] red_river event 1 option c by [ROOT.GetTag]"
+		dsa_dsp_red_river_settle = yes
+		set_global_flag = { flag = dsa_dsp_red_river_settled value = 1 days = 1095 }
+		OKL = { add_stability = 0.02 }
+		TEX = { add_stability = 0.02 }
+		dsa_fed_arbitrated = yes
+		log = "DSA-LOG [GetDateText] red_river Washington split the difference"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.12
+	title = dsa_arbitration.12.t
+	desc = dsa_arbitration.12.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.12.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		log = "DSA-LOG [GetDateText] red_river event 2 option a by [ROOT.GetTag]"
+		if = { limit = { tag = OKL } TEX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } OKL = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] red_river won without war TEX lost OKL" dsa_dsp_red_river_settle = yes } else = { OKL = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } TEX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] red_river won without war OKL lost TEX" dsa_dsp_red_river_settle = yes }
+		dsa_fed_arbitrated = yes
+	}
+	option = {
+		name = dsa_arbitration.12.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] red_river event 2 option b by [ROOT.GetTag]"
+		dsa_fed_defied = yes
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_washington
+		log = "DSA-LOG [GetDateText] red_river defied Washington [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.13
+	title = dsa_arbitration.13.t
+	desc = dsa_arbitration.13.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.13.a
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 50 } }
+		log = "DSA-LOG [GetDateText] red_river event 3 option a by [ROOT.GetTag]"
+		add_political_power = -50
+		if = { limit = { OKL = { has_war_with = TEX } } OKL = { white_peace = { tag = TEX } } every_country = { limit = { OR = { tag = OKL is_in_faction_with = OKL has_guaranteed = OKL } } every_country = { limit = { has_war_with = PREV OR = { tag = TEX is_in_faction_with = TEX has_guaranteed = TEX } } white_peace = { tag = PREV } } } dsa_dsp_red_river_settle = yes set_global_flag = { flag = dsa_dsp_red_river_settled value = 1 days = 1095 } dsa_fed_mediated = yes }
+		log = "DSA-LOG [GetDateText] red_river Washington mediated"
+	}
+	option = {
+		name = dsa_arbitration.13.b
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] red_river event 3 option b by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] red_river Washington stood aside"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.21
+	title = dsa_arbitration.21.t
+	desc = dsa_arbitration.21.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.21.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 ARZ = { strength_ratio = { tag = CAL ratio < 0.8 } } } }
+		log = "DSA-LOG [GetDateText] parker_dam event 1 option a by [ROOT.GetTag]"
+		CAL = { country_event = { id = dsa_arbitration.22 days = 1 } }
+		log = "DSA-LOG [GetDateText] parker_dam Washington awarded to ARZ"
+	}
+	option = {
+		name = dsa_arbitration.21.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 CAL = { strength_ratio = { tag = ARZ ratio < 0.8 } } } }
+		log = "DSA-LOG [GetDateText] parker_dam event 1 option b by [ROOT.GetTag]"
+		ARZ = { country_event = { id = dsa_arbitration.22 days = 1 } }
+		log = "DSA-LOG [GetDateText] parker_dam Washington awarded to CAL"
+	}
+	option = {
+		name = dsa_arbitration.21.c
+		ai_chance = { base = 40 modifier = { factor = 1.5 has_country_flag = dsa_agenda_restore }  }
+		log = "DSA-LOG [GetDateText] parker_dam event 1 option c by [ROOT.GetTag]"
+		dsa_dsp_parker_dam_settle = yes
+		set_global_flag = { flag = dsa_dsp_parker_dam_settled value = 1 days = 1095 }
+		ARZ = { add_stability = 0.02 }
+		CAL = { add_stability = 0.02 }
+		dsa_fed_arbitrated = yes
+		log = "DSA-LOG [GetDateText] parker_dam Washington split the difference"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.22
+	title = dsa_arbitration.22.t
+	desc = dsa_arbitration.22.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.22.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		log = "DSA-LOG [GetDateText] parker_dam event 2 option a by [ROOT.GetTag]"
+		if = { limit = { tag = ARZ } CAL = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } ARZ = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] parker_dam won without war CAL lost ARZ" dsa_dsp_parker_dam_settle = yes } else = { ARZ = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } CAL = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] parker_dam won without war ARZ lost CAL" dsa_dsp_parker_dam_settle = yes }
+		dsa_fed_arbitrated = yes
+	}
+	option = {
+		name = dsa_arbitration.22.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] parker_dam event 2 option b by [ROOT.GetTag]"
+		dsa_fed_defied = yes
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_washington
+		log = "DSA-LOG [GetDateText] parker_dam defied Washington [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.23
+	title = dsa_arbitration.23.t
+	desc = dsa_arbitration.23.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.23.a
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 50 } }
+		log = "DSA-LOG [GetDateText] parker_dam event 3 option a by [ROOT.GetTag]"
+		add_political_power = -50
+		if = { limit = { ARZ = { has_war_with = CAL } } ARZ = { white_peace = { tag = CAL } } every_country = { limit = { OR = { tag = ARZ is_in_faction_with = ARZ has_guaranteed = ARZ } } every_country = { limit = { has_war_with = PREV OR = { tag = CAL is_in_faction_with = CAL has_guaranteed = CAL } } white_peace = { tag = PREV } } } dsa_dsp_parker_dam_settle = yes set_global_flag = { flag = dsa_dsp_parker_dam_settled value = 1 days = 1095 } dsa_fed_mediated = yes }
+		log = "DSA-LOG [GetDateText] parker_dam Washington mediated"
+	}
+	option = {
+		name = dsa_arbitration.23.b
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] parker_dam event 3 option b by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] parker_dam Washington stood aside"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.31
+	title = dsa_arbitration.31.t
+	desc = dsa_arbitration.31.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.31.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 NMX = { strength_ratio = { tag = CLR ratio < 0.8 } } } }
+		log = "DSA-LOG [GetDateText] raton_pass event 1 option a by [ROOT.GetTag]"
+		CLR = { country_event = { id = dsa_arbitration.32 days = 1 } }
+		log = "DSA-LOG [GetDateText] raton_pass Washington awarded to NMX"
+	}
+	option = {
+		name = dsa_arbitration.31.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 CLR = { strength_ratio = { tag = NMX ratio < 0.8 } } } }
+		log = "DSA-LOG [GetDateText] raton_pass event 1 option b by [ROOT.GetTag]"
+		NMX = { country_event = { id = dsa_arbitration.32 days = 1 } }
+		log = "DSA-LOG [GetDateText] raton_pass Washington awarded to CLR"
+	}
+	option = {
+		name = dsa_arbitration.31.c
+		ai_chance = { base = 40 modifier = { factor = 1.5 has_country_flag = dsa_agenda_restore }  }
+		log = "DSA-LOG [GetDateText] raton_pass event 1 option c by [ROOT.GetTag]"
+		dsa_dsp_raton_pass_settle = yes
+		set_global_flag = { flag = dsa_dsp_raton_pass_settled value = 1 days = 1095 }
+		NMX = { add_stability = 0.02 }
+		CLR = { add_stability = 0.02 }
+		dsa_fed_arbitrated = yes
+		log = "DSA-LOG [GetDateText] raton_pass Washington split the difference"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.32
+	title = dsa_arbitration.32.t
+	desc = dsa_arbitration.32.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.32.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		log = "DSA-LOG [GetDateText] raton_pass event 2 option a by [ROOT.GetTag]"
+		if = { limit = { tag = NMX } CLR = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NMX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] raton_pass won without war CLR lost NMX" dsa_dsp_raton_pass_settle = yes } else = { NMX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } CLR = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] raton_pass won without war NMX lost CLR" dsa_dsp_raton_pass_settle = yes }
+		dsa_fed_arbitrated = yes
+	}
+	option = {
+		name = dsa_arbitration.32.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] raton_pass event 2 option b by [ROOT.GetTag]"
+		dsa_fed_defied = yes
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_washington
+		log = "DSA-LOG [GetDateText] raton_pass defied Washington [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.33
+	title = dsa_arbitration.33.t
+	desc = dsa_arbitration.33.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.33.a
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 50 } }
+		log = "DSA-LOG [GetDateText] raton_pass event 3 option a by [ROOT.GetTag]"
+		add_political_power = -50
+		if = { limit = { NMX = { has_war_with = CLR } } NMX = { white_peace = { tag = CLR } } every_country = { limit = { OR = { tag = NMX is_in_faction_with = NMX has_guaranteed = NMX } } every_country = { limit = { has_war_with = PREV OR = { tag = CLR is_in_faction_with = CLR has_guaranteed = CLR } } white_peace = { tag = PREV } } } dsa_dsp_raton_pass_settle = yes set_global_flag = { flag = dsa_dsp_raton_pass_settled value = 1 days = 1095 } dsa_fed_mediated = yes }
+		log = "DSA-LOG [GetDateText] raton_pass Washington mediated"
+	}
+	option = {
+		name = dsa_arbitration.33.b
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] raton_pass event 3 option b by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] raton_pass Washington stood aside"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.41
+	title = dsa_arbitration.41.t
+	desc = dsa_arbitration.41.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.41.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 MRY = { strength_ratio = { tag = VIR ratio < 0.8 } } } }
+		log = "DSA-LOG [GetDateText] oyster_wars event 1 option a by [ROOT.GetTag]"
+		VIR = { country_event = { id = dsa_arbitration.42 days = 1 } }
+		log = "DSA-LOG [GetDateText] oyster_wars Washington awarded to MRY"
+	}
+	option = {
+		name = dsa_arbitration.41.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 VIR = { strength_ratio = { tag = MRY ratio < 0.8 } } } }
+		log = "DSA-LOG [GetDateText] oyster_wars event 1 option b by [ROOT.GetTag]"
+		MRY = { country_event = { id = dsa_arbitration.42 days = 1 } }
+		log = "DSA-LOG [GetDateText] oyster_wars Washington awarded to VIR"
+	}
+	option = {
+		name = dsa_arbitration.41.c
+		ai_chance = { base = 40 modifier = { factor = 1.5 has_country_flag = dsa_agenda_restore }  }
+		log = "DSA-LOG [GetDateText] oyster_wars event 1 option c by [ROOT.GetTag]"
+		dsa_dsp_oyster_wars_settle = yes
+		set_global_flag = { flag = dsa_dsp_oyster_wars_settled value = 1 days = 1095 }
+		MRY = { add_stability = 0.02 }
+		VIR = { add_stability = 0.02 }
+		dsa_fed_arbitrated = yes
+		log = "DSA-LOG [GetDateText] oyster_wars Washington split the difference"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.42
+	title = dsa_arbitration.42.t
+	desc = dsa_arbitration.42.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.42.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		log = "DSA-LOG [GetDateText] oyster_wars event 2 option a by [ROOT.GetTag]"
+		if = { limit = { tag = MRY } VIR = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MRY = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] oyster_wars won without war VIR lost MRY" dsa_dsp_oyster_wars_settle = yes } else = { MRY = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } VIR = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] oyster_wars won without war MRY lost VIR" dsa_dsp_oyster_wars_settle = yes }
+		dsa_fed_arbitrated = yes
+	}
+	option = {
+		name = dsa_arbitration.42.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] oyster_wars event 2 option b by [ROOT.GetTag]"
+		dsa_fed_defied = yes
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_washington
+		log = "DSA-LOG [GetDateText] oyster_wars defied Washington [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.43
+	title = dsa_arbitration.43.t
+	desc = dsa_arbitration.43.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.43.a
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 50 } }
+		log = "DSA-LOG [GetDateText] oyster_wars event 3 option a by [ROOT.GetTag]"
+		add_political_power = -50
+		if = { limit = { MRY = { has_war_with = VIR } } MRY = { white_peace = { tag = VIR } } every_country = { limit = { OR = { tag = MRY is_in_faction_with = MRY has_guaranteed = MRY } } every_country = { limit = { has_war_with = PREV OR = { tag = VIR is_in_faction_with = VIR has_guaranteed = VIR } } white_peace = { tag = PREV } } } dsa_dsp_oyster_wars_settle = yes set_global_flag = { flag = dsa_dsp_oyster_wars_settled value = 1 days = 1095 } dsa_fed_mediated = yes }
+		log = "DSA-LOG [GetDateText] oyster_wars Washington mediated"
+	}
+	option = {
+		name = dsa_arbitration.43.b
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] oyster_wars event 3 option b by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] oyster_wars Washington stood aside"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.51
+	title = dsa_arbitration.51.t
+	desc = dsa_arbitration.51.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.51.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 NJE = { strength_ratio = { tag = DEL ratio < 0.8 } } } }
+		log = "DSA-LOG [GetDateText] twelve_mile_circle event 1 option a by [ROOT.GetTag]"
+		DEL = { country_event = { id = dsa_arbitration.52 days = 1 } }
+		log = "DSA-LOG [GetDateText] twelve_mile_circle Washington awarded to NJE"
+	}
+	option = {
+		name = dsa_arbitration.51.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 DEL = { strength_ratio = { tag = NJE ratio < 0.8 } } } }
+		log = "DSA-LOG [GetDateText] twelve_mile_circle event 1 option b by [ROOT.GetTag]"
+		NJE = { country_event = { id = dsa_arbitration.52 days = 1 } }
+		log = "DSA-LOG [GetDateText] twelve_mile_circle Washington awarded to DEL"
+	}
+	option = {
+		name = dsa_arbitration.51.c
+		ai_chance = { base = 40 modifier = { factor = 1.5 has_country_flag = dsa_agenda_restore }  }
+		log = "DSA-LOG [GetDateText] twelve_mile_circle event 1 option c by [ROOT.GetTag]"
+		dsa_dsp_twelve_mile_circle_settle = yes
+		set_global_flag = { flag = dsa_dsp_twelve_mile_circle_settled value = 1 days = 1095 }
+		NJE = { add_stability = 0.02 }
+		DEL = { add_stability = 0.02 }
+		dsa_fed_arbitrated = yes
+		log = "DSA-LOG [GetDateText] twelve_mile_circle Washington split the difference"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.52
+	title = dsa_arbitration.52.t
+	desc = dsa_arbitration.52.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.52.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		log = "DSA-LOG [GetDateText] twelve_mile_circle event 2 option a by [ROOT.GetTag]"
+		if = { limit = { tag = NJE } DEL = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NJE = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] twelve_mile_circle won without war DEL lost NJE" dsa_dsp_twelve_mile_circle_settle = yes } else = { NJE = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } DEL = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] twelve_mile_circle won without war NJE lost DEL" dsa_dsp_twelve_mile_circle_settle = yes }
+		dsa_fed_arbitrated = yes
+	}
+	option = {
+		name = dsa_arbitration.52.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] twelve_mile_circle event 2 option b by [ROOT.GetTag]"
+		dsa_fed_defied = yes
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_washington
+		log = "DSA-LOG [GetDateText] twelve_mile_circle defied Washington [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.53
+	title = dsa_arbitration.53.t
+	desc = dsa_arbitration.53.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.53.a
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 50 } }
+		log = "DSA-LOG [GetDateText] twelve_mile_circle event 3 option a by [ROOT.GetTag]"
+		add_political_power = -50
+		if = { limit = { NJE = { has_war_with = DEL } } NJE = { white_peace = { tag = DEL } } every_country = { limit = { OR = { tag = NJE is_in_faction_with = NJE has_guaranteed = NJE } } every_country = { limit = { has_war_with = PREV OR = { tag = DEL is_in_faction_with = DEL has_guaranteed = DEL } } white_peace = { tag = PREV } } } dsa_dsp_twelve_mile_circle_settle = yes set_global_flag = { flag = dsa_dsp_twelve_mile_circle_settled value = 1 days = 1095 } dsa_fed_mediated = yes }
+		log = "DSA-LOG [GetDateText] twelve_mile_circle Washington mediated"
+	}
+	option = {
+		name = dsa_arbitration.53.b
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] twelve_mile_circle event 3 option b by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] twelve_mile_circle Washington stood aside"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.61
+	title = dsa_arbitration.61.t
+	desc = dsa_arbitration.61.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.61.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 MCH = { strength_ratio = { tag = OHI ratio < 0.8 } } } }
+		log = "DSA-LOG [GetDateText] toledo_strip event 1 option a by [ROOT.GetTag]"
+		OHI = { country_event = { id = dsa_arbitration.62 days = 1 } }
+		log = "DSA-LOG [GetDateText] toledo_strip Washington awarded to MCH"
+	}
+	option = {
+		name = dsa_arbitration.61.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 OHI = { strength_ratio = { tag = MCH ratio < 0.8 } } } }
+		log = "DSA-LOG [GetDateText] toledo_strip event 1 option b by [ROOT.GetTag]"
+		MCH = { country_event = { id = dsa_arbitration.62 days = 1 } }
+		log = "DSA-LOG [GetDateText] toledo_strip Washington awarded to OHI"
+	}
+	option = {
+		name = dsa_arbitration.61.c
+		ai_chance = { base = 40 modifier = { factor = 1.5 has_country_flag = dsa_agenda_restore }  }
+		log = "DSA-LOG [GetDateText] toledo_strip event 1 option c by [ROOT.GetTag]"
+		dsa_dsp_toledo_strip_settle = yes
+		set_global_flag = { flag = dsa_dsp_toledo_strip_settled value = 1 days = 1095 }
+		MCH = { add_stability = 0.02 }
+		OHI = { add_stability = 0.02 }
+		dsa_fed_arbitrated = yes
+		log = "DSA-LOG [GetDateText] toledo_strip Washington split the difference"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.62
+	title = dsa_arbitration.62.t
+	desc = dsa_arbitration.62.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.62.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		log = "DSA-LOG [GetDateText] toledo_strip event 2 option a by [ROOT.GetTag]"
+		if = { limit = { tag = MCH } OHI = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MCH = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] toledo_strip won without war OHI lost MCH" dsa_dsp_toledo_strip_settle = yes } else = { MCH = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } OHI = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] toledo_strip won without war MCH lost OHI" dsa_dsp_toledo_strip_settle = yes }
+		dsa_fed_arbitrated = yes
+	}
+	option = {
+		name = dsa_arbitration.62.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] toledo_strip event 2 option b by [ROOT.GetTag]"
+		dsa_fed_defied = yes
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_washington
+		log = "DSA-LOG [GetDateText] toledo_strip defied Washington [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.63
+	title = dsa_arbitration.63.t
+	desc = dsa_arbitration.63.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.63.a
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 50 } }
+		log = "DSA-LOG [GetDateText] toledo_strip event 3 option a by [ROOT.GetTag]"
+		add_political_power = -50
+		if = { limit = { MCH = { has_war_with = OHI } } MCH = { white_peace = { tag = OHI } } every_country = { limit = { OR = { tag = MCH is_in_faction_with = MCH has_guaranteed = MCH } } every_country = { limit = { has_war_with = PREV OR = { tag = OHI is_in_faction_with = OHI has_guaranteed = OHI } } white_peace = { tag = PREV } } } dsa_dsp_toledo_strip_settle = yes set_global_flag = { flag = dsa_dsp_toledo_strip_settled value = 1 days = 1095 } dsa_fed_mediated = yes }
+		log = "DSA-LOG [GetDateText] toledo_strip Washington mediated"
+	}
+	option = {
+		name = dsa_arbitration.63.b
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] toledo_strip event 3 option b by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] toledo_strip Washington stood aside"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.71
+	title = dsa_arbitration.71.t
+	desc = dsa_arbitration.71.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.71.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 WSC = { strength_ratio = { tag = MCH ratio < 0.8 } } } }
+		log = "DSA-LOG [GetDateText] green_bay event 1 option a by [ROOT.GetTag]"
+		MCH = { country_event = { id = dsa_arbitration.72 days = 1 } }
+		log = "DSA-LOG [GetDateText] green_bay Washington awarded to WSC"
+	}
+	option = {
+		name = dsa_arbitration.71.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 MCH = { strength_ratio = { tag = WSC ratio < 0.8 } } } }
+		log = "DSA-LOG [GetDateText] green_bay event 1 option b by [ROOT.GetTag]"
+		WSC = { country_event = { id = dsa_arbitration.72 days = 1 } }
+		log = "DSA-LOG [GetDateText] green_bay Washington awarded to MCH"
+	}
+	option = {
+		name = dsa_arbitration.71.c
+		ai_chance = { base = 40 modifier = { factor = 1.5 has_country_flag = dsa_agenda_restore }  }
+		log = "DSA-LOG [GetDateText] green_bay event 1 option c by [ROOT.GetTag]"
+		dsa_dsp_green_bay_settle = yes
+		set_global_flag = { flag = dsa_dsp_green_bay_settled value = 1 days = 1095 }
+		WSC = { add_stability = 0.02 }
+		MCH = { add_stability = 0.02 }
+		dsa_fed_arbitrated = yes
+		log = "DSA-LOG [GetDateText] green_bay Washington split the difference"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.72
+	title = dsa_arbitration.72.t
+	desc = dsa_arbitration.72.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.72.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		log = "DSA-LOG [GetDateText] green_bay event 2 option a by [ROOT.GetTag]"
+		if = { limit = { tag = WSC } MCH = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WSC = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] green_bay won without war MCH lost WSC" dsa_dsp_green_bay_settle = yes } else = { WSC = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MCH = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] green_bay won without war WSC lost MCH" dsa_dsp_green_bay_settle = yes }
+		dsa_fed_arbitrated = yes
+	}
+	option = {
+		name = dsa_arbitration.72.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] green_bay event 2 option b by [ROOT.GetTag]"
+		dsa_fed_defied = yes
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_washington
+		log = "DSA-LOG [GetDateText] green_bay defied Washington [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.73
+	title = dsa_arbitration.73.t
+	desc = dsa_arbitration.73.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.73.a
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 50 } }
+		log = "DSA-LOG [GetDateText] green_bay event 3 option a by [ROOT.GetTag]"
+		add_political_power = -50
+		if = { limit = { WSC = { has_war_with = MCH } } WSC = { white_peace = { tag = MCH } } every_country = { limit = { OR = { tag = WSC is_in_faction_with = WSC has_guaranteed = WSC } } every_country = { limit = { has_war_with = PREV OR = { tag = MCH is_in_faction_with = MCH has_guaranteed = MCH } } white_peace = { tag = PREV } } } dsa_dsp_green_bay_settle = yes set_global_flag = { flag = dsa_dsp_green_bay_settled value = 1 days = 1095 } dsa_fed_mediated = yes }
+		log = "DSA-LOG [GetDateText] green_bay Washington mediated"
+	}
+	option = {
+		name = dsa_arbitration.73.b
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] green_bay event 3 option b by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] green_bay Washington stood aside"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.81
+	title = dsa_arbitration.81.t
+	desc = dsa_arbitration.81.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.81.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 TEN = { strength_ratio = { tag = ALA ratio < 0.8 } } } }
+		log = "DSA-LOG [GetDateText] muscle_shoals event 1 option a by [ROOT.GetTag]"
+		ALA = { country_event = { id = dsa_arbitration.82 days = 1 } }
+		log = "DSA-LOG [GetDateText] muscle_shoals Washington awarded to TEN"
+	}
+	option = {
+		name = dsa_arbitration.81.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 ALA = { strength_ratio = { tag = TEN ratio < 0.8 } } } }
+		log = "DSA-LOG [GetDateText] muscle_shoals event 1 option b by [ROOT.GetTag]"
+		TEN = { country_event = { id = dsa_arbitration.82 days = 1 } }
+		log = "DSA-LOG [GetDateText] muscle_shoals Washington awarded to ALA"
+	}
+	option = {
+		name = dsa_arbitration.81.c
+		ai_chance = { base = 40 modifier = { factor = 1.5 has_country_flag = dsa_agenda_restore }  }
+		log = "DSA-LOG [GetDateText] muscle_shoals event 1 option c by [ROOT.GetTag]"
+		dsa_dsp_muscle_shoals_settle = yes
+		set_global_flag = { flag = dsa_dsp_muscle_shoals_settled value = 1 days = 1095 }
+		TEN = { add_stability = 0.02 }
+		ALA = { add_stability = 0.02 }
+		dsa_fed_arbitrated = yes
+		log = "DSA-LOG [GetDateText] muscle_shoals Washington split the difference"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.82
+	title = dsa_arbitration.82.t
+	desc = dsa_arbitration.82.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.82.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		log = "DSA-LOG [GetDateText] muscle_shoals event 2 option a by [ROOT.GetTag]"
+		if = { limit = { tag = TEN } ALA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } TEN = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] muscle_shoals won without war ALA lost TEN" dsa_dsp_muscle_shoals_settle = yes } else = { TEN = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } ALA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] muscle_shoals won without war TEN lost ALA" dsa_dsp_muscle_shoals_settle = yes }
+		dsa_fed_arbitrated = yes
+	}
+	option = {
+		name = dsa_arbitration.82.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] muscle_shoals event 2 option b by [ROOT.GetTag]"
+		dsa_fed_defied = yes
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_washington
+		log = "DSA-LOG [GetDateText] muscle_shoals defied Washington [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.83
+	title = dsa_arbitration.83.t
+	desc = dsa_arbitration.83.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.83.a
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 50 } }
+		log = "DSA-LOG [GetDateText] muscle_shoals event 3 option a by [ROOT.GetTag]"
+		add_political_power = -50
+		if = { limit = { TEN = { has_war_with = ALA } } TEN = { white_peace = { tag = ALA } } every_country = { limit = { OR = { tag = TEN is_in_faction_with = TEN has_guaranteed = TEN } } every_country = { limit = { has_war_with = PREV OR = { tag = ALA is_in_faction_with = ALA has_guaranteed = ALA } } white_peace = { tag = PREV } } } dsa_dsp_muscle_shoals_settle = yes set_global_flag = { flag = dsa_dsp_muscle_shoals_settled value = 1 days = 1095 } dsa_fed_mediated = yes }
+		log = "DSA-LOG [GetDateText] muscle_shoals Washington mediated"
+	}
+	option = {
+		name = dsa_arbitration.83.b
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] muscle_shoals event 3 option b by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] muscle_shoals Washington stood aside"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.91
+	title = dsa_arbitration.91.t
+	desc = dsa_arbitration.91.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.91.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 GRG = { strength_ratio = { tag = TEN ratio < 0.8 } } } }
+		log = "DSA-LOG [GetDateText] thirty_fifth_parallel event 1 option a by [ROOT.GetTag]"
+		TEN = { country_event = { id = dsa_arbitration.92 days = 1 } }
+		log = "DSA-LOG [GetDateText] thirty_fifth_parallel Washington awarded to GRG"
+	}
+	option = {
+		name = dsa_arbitration.91.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 TEN = { strength_ratio = { tag = GRG ratio < 0.8 } } } }
+		log = "DSA-LOG [GetDateText] thirty_fifth_parallel event 1 option b by [ROOT.GetTag]"
+		GRG = { country_event = { id = dsa_arbitration.92 days = 1 } }
+		log = "DSA-LOG [GetDateText] thirty_fifth_parallel Washington awarded to TEN"
+	}
+	option = {
+		name = dsa_arbitration.91.c
+		ai_chance = { base = 40 modifier = { factor = 1.5 has_country_flag = dsa_agenda_restore }  }
+		log = "DSA-LOG [GetDateText] thirty_fifth_parallel event 1 option c by [ROOT.GetTag]"
+		dsa_dsp_thirty_fifth_parallel_settle = yes
+		set_global_flag = { flag = dsa_dsp_thirty_fifth_parallel_settled value = 1 days = 1095 }
+		GRG = { add_stability = 0.02 }
+		TEN = { add_stability = 0.02 }
+		dsa_fed_arbitrated = yes
+		log = "DSA-LOG [GetDateText] thirty_fifth_parallel Washington split the difference"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.92
+	title = dsa_arbitration.92.t
+	desc = dsa_arbitration.92.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.92.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		log = "DSA-LOG [GetDateText] thirty_fifth_parallel event 2 option a by [ROOT.GetTag]"
+		if = { limit = { tag = GRG } TEN = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } GRG = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] thirty_fifth_parallel won without war TEN lost GRG" dsa_dsp_thirty_fifth_parallel_settle = yes } else = { GRG = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } TEN = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] thirty_fifth_parallel won without war GRG lost TEN" dsa_dsp_thirty_fifth_parallel_settle = yes }
+		dsa_fed_arbitrated = yes
+	}
+	option = {
+		name = dsa_arbitration.92.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] thirty_fifth_parallel event 2 option b by [ROOT.GetTag]"
+		dsa_fed_defied = yes
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_washington
+		log = "DSA-LOG [GetDateText] thirty_fifth_parallel defied Washington [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.93
+	title = dsa_arbitration.93.t
+	desc = dsa_arbitration.93.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.93.a
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 50 } }
+		log = "DSA-LOG [GetDateText] thirty_fifth_parallel event 3 option a by [ROOT.GetTag]"
+		add_political_power = -50
+		if = { limit = { GRG = { has_war_with = TEN } } GRG = { white_peace = { tag = TEN } } every_country = { limit = { OR = { tag = GRG is_in_faction_with = GRG has_guaranteed = GRG } } every_country = { limit = { has_war_with = PREV OR = { tag = TEN is_in_faction_with = TEN has_guaranteed = TEN } } white_peace = { tag = PREV } } } dsa_dsp_thirty_fifth_parallel_settle = yes set_global_flag = { flag = dsa_dsp_thirty_fifth_parallel_settled value = 1 days = 1095 } dsa_fed_mediated = yes }
+		log = "DSA-LOG [GetDateText] thirty_fifth_parallel Washington mediated"
+	}
+	option = {
+		name = dsa_arbitration.93.b
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] thirty_fifth_parallel event 3 option b by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] thirty_fifth_parallel Washington stood aside"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.101
+	title = dsa_arbitration.101.t
+	desc = dsa_arbitration.101.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.101.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 NMX = { strength_ratio = { tag = TEX ratio < 0.8 } } } }
+		log = "DSA-LOG [GetDateText] rio_grande event 1 option a by [ROOT.GetTag]"
+		TEX = { country_event = { id = dsa_arbitration.102 days = 1 } }
+		log = "DSA-LOG [GetDateText] rio_grande Washington awarded to NMX"
+	}
+	option = {
+		name = dsa_arbitration.101.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 TEX = { strength_ratio = { tag = NMX ratio < 0.8 } } } }
+		log = "DSA-LOG [GetDateText] rio_grande event 1 option b by [ROOT.GetTag]"
+		NMX = { country_event = { id = dsa_arbitration.102 days = 1 } }
+		log = "DSA-LOG [GetDateText] rio_grande Washington awarded to TEX"
+	}
+	option = {
+		name = dsa_arbitration.101.c
+		ai_chance = { base = 40 modifier = { factor = 1.5 has_country_flag = dsa_agenda_restore }  }
+		log = "DSA-LOG [GetDateText] rio_grande event 1 option c by [ROOT.GetTag]"
+		dsa_dsp_rio_grande_settle = yes
+		set_global_flag = { flag = dsa_dsp_rio_grande_settled value = 1 days = 1095 }
+		NMX = { add_stability = 0.02 }
+		TEX = { add_stability = 0.02 }
+		dsa_fed_arbitrated = yes
+		log = "DSA-LOG [GetDateText] rio_grande Washington split the difference"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.102
+	title = dsa_arbitration.102.t
+	desc = dsa_arbitration.102.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.102.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		log = "DSA-LOG [GetDateText] rio_grande event 2 option a by [ROOT.GetTag]"
+		if = { limit = { tag = NMX } TEX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NMX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] rio_grande won without war TEX lost NMX" dsa_dsp_rio_grande_settle = yes } else = { NMX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } TEX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] rio_grande won without war NMX lost TEX" dsa_dsp_rio_grande_settle = yes }
+		dsa_fed_arbitrated = yes
+	}
+	option = {
+		name = dsa_arbitration.102.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] rio_grande event 2 option b by [ROOT.GetTag]"
+		dsa_fed_defied = yes
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_washington
+		log = "DSA-LOG [GetDateText] rio_grande defied Washington [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.103
+	title = dsa_arbitration.103.t
+	desc = dsa_arbitration.103.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.103.a
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 50 } }
+		log = "DSA-LOG [GetDateText] rio_grande event 3 option a by [ROOT.GetTag]"
+		add_political_power = -50
+		if = { limit = { NMX = { has_war_with = TEX } } NMX = { white_peace = { tag = TEX } } every_country = { limit = { OR = { tag = NMX is_in_faction_with = NMX has_guaranteed = NMX } } every_country = { limit = { has_war_with = PREV OR = { tag = TEX is_in_faction_with = TEX has_guaranteed = TEX } } white_peace = { tag = PREV } } } dsa_dsp_rio_grande_settle = yes set_global_flag = { flag = dsa_dsp_rio_grande_settled value = 1 days = 1095 } dsa_fed_mediated = yes }
+		log = "DSA-LOG [GetDateText] rio_grande Washington mediated"
+	}
+	option = {
+		name = dsa_arbitration.103.b
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] rio_grande event 3 option b by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] rio_grande Washington stood aside"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.111
+	title = dsa_arbitration.111.t
+	desc = dsa_arbitration.111.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.111.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 KNS = { strength_ratio = { tag = CLR ratio < 0.8 } } } }
+		log = "DSA-LOG [GetDateText] arkansas_river event 1 option a by [ROOT.GetTag]"
+		CLR = { country_event = { id = dsa_arbitration.112 days = 1 } }
+		log = "DSA-LOG [GetDateText] arkansas_river Washington awarded to KNS"
+	}
+	option = {
+		name = dsa_arbitration.111.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 CLR = { strength_ratio = { tag = KNS ratio < 0.8 } } } }
+		log = "DSA-LOG [GetDateText] arkansas_river event 1 option b by [ROOT.GetTag]"
+		KNS = { country_event = { id = dsa_arbitration.112 days = 1 } }
+		log = "DSA-LOG [GetDateText] arkansas_river Washington awarded to CLR"
+	}
+	option = {
+		name = dsa_arbitration.111.c
+		ai_chance = { base = 40 modifier = { factor = 1.5 has_country_flag = dsa_agenda_restore }  }
+		log = "DSA-LOG [GetDateText] arkansas_river event 1 option c by [ROOT.GetTag]"
+		dsa_dsp_arkansas_river_settle = yes
+		set_global_flag = { flag = dsa_dsp_arkansas_river_settled value = 1 days = 1095 }
+		KNS = { add_stability = 0.02 }
+		CLR = { add_stability = 0.02 }
+		dsa_fed_arbitrated = yes
+		log = "DSA-LOG [GetDateText] arkansas_river Washington split the difference"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.112
+	title = dsa_arbitration.112.t
+	desc = dsa_arbitration.112.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.112.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		log = "DSA-LOG [GetDateText] arkansas_river event 2 option a by [ROOT.GetTag]"
+		if = { limit = { tag = KNS } CLR = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } KNS = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] arkansas_river won without war CLR lost KNS" dsa_dsp_arkansas_river_settle = yes } else = { KNS = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } CLR = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] arkansas_river won without war KNS lost CLR" dsa_dsp_arkansas_river_settle = yes }
+		dsa_fed_arbitrated = yes
+	}
+	option = {
+		name = dsa_arbitration.112.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] arkansas_river event 2 option b by [ROOT.GetTag]"
+		dsa_fed_defied = yes
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_washington
+		log = "DSA-LOG [GetDateText] arkansas_river defied Washington [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.113
+	title = dsa_arbitration.113.t
+	desc = dsa_arbitration.113.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.113.a
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 50 } }
+		log = "DSA-LOG [GetDateText] arkansas_river event 3 option a by [ROOT.GetTag]"
+		add_political_power = -50
+		if = { limit = { KNS = { has_war_with = CLR } } KNS = { white_peace = { tag = CLR } } every_country = { limit = { OR = { tag = KNS is_in_faction_with = KNS has_guaranteed = KNS } } every_country = { limit = { has_war_with = PREV OR = { tag = CLR is_in_faction_with = CLR has_guaranteed = CLR } } white_peace = { tag = PREV } } } dsa_dsp_arkansas_river_settle = yes set_global_flag = { flag = dsa_dsp_arkansas_river_settled value = 1 days = 1095 } dsa_fed_mediated = yes }
+		log = "DSA-LOG [GetDateText] arkansas_river Washington mediated"
+	}
+	option = {
+		name = dsa_arbitration.113.b
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] arkansas_river event 3 option b by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] arkansas_river Washington stood aside"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.121
+	title = dsa_arbitration.121.t
+	desc = dsa_arbitration.121.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.121.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 ORE = { strength_ratio = { tag = WSH ratio < 0.8 } } } }
+		log = "DSA-LOG [GetDateText] columbia event 1 option a by [ROOT.GetTag]"
+		WSH = { country_event = { id = dsa_arbitration.122 days = 1 } }
+		log = "DSA-LOG [GetDateText] columbia Washington awarded to ORE"
+	}
+	option = {
+		name = dsa_arbitration.121.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 WSH = { strength_ratio = { tag = ORE ratio < 0.8 } } } }
+		log = "DSA-LOG [GetDateText] columbia event 1 option b by [ROOT.GetTag]"
+		ORE = { country_event = { id = dsa_arbitration.122 days = 1 } }
+		log = "DSA-LOG [GetDateText] columbia Washington awarded to WSH"
+	}
+	option = {
+		name = dsa_arbitration.121.c
+		ai_chance = { base = 40 modifier = { factor = 1.5 has_country_flag = dsa_agenda_restore }  }
+		log = "DSA-LOG [GetDateText] columbia event 1 option c by [ROOT.GetTag]"
+		dsa_dsp_columbia_settle = yes
+		set_global_flag = { flag = dsa_dsp_columbia_settled value = 1 days = 1095 }
+		ORE = { add_stability = 0.02 }
+		WSH = { add_stability = 0.02 }
+		dsa_fed_arbitrated = yes
+		log = "DSA-LOG [GetDateText] columbia Washington split the difference"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.122
+	title = dsa_arbitration.122.t
+	desc = dsa_arbitration.122.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.122.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		log = "DSA-LOG [GetDateText] columbia event 2 option a by [ROOT.GetTag]"
+		if = { limit = { tag = ORE } WSH = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } ORE = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] columbia won without war WSH lost ORE" dsa_dsp_columbia_settle = yes } else = { ORE = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WSH = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] columbia won without war ORE lost WSH" dsa_dsp_columbia_settle = yes }
+		dsa_fed_arbitrated = yes
+	}
+	option = {
+		name = dsa_arbitration.122.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] columbia event 2 option b by [ROOT.GetTag]"
+		dsa_fed_defied = yes
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_washington
+		log = "DSA-LOG [GetDateText] columbia defied Washington [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.123
+	title = dsa_arbitration.123.t
+	desc = dsa_arbitration.123.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.123.a
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 50 } }
+		log = "DSA-LOG [GetDateText] columbia event 3 option a by [ROOT.GetTag]"
+		add_political_power = -50
+		if = { limit = { ORE = { has_war_with = WSH } } ORE = { white_peace = { tag = WSH } } every_country = { limit = { OR = { tag = ORE is_in_faction_with = ORE has_guaranteed = ORE } } every_country = { limit = { has_war_with = PREV OR = { tag = WSH is_in_faction_with = WSH has_guaranteed = WSH } } white_peace = { tag = PREV } } } dsa_dsp_columbia_settle = yes set_global_flag = { flag = dsa_dsp_columbia_settled value = 1 days = 1095 } dsa_fed_mediated = yes }
+		log = "DSA-LOG [GetDateText] columbia Washington mediated"
+	}
+	option = {
+		name = dsa_arbitration.123.b
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] columbia event 3 option b by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] columbia Washington stood aside"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.131
+	title = dsa_arbitration.131.t
+	desc = dsa_arbitration.131.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.131.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 VIR = { strength_ratio = { tag = WVA ratio < 0.8 } } } }
+		log = "DSA-LOG [GetDateText] virginia_debt event 1 option a by [ROOT.GetTag]"
+		WVA = { country_event = { id = dsa_arbitration.132 days = 1 } }
+		log = "DSA-LOG [GetDateText] virginia_debt Washington awarded to VIR"
+	}
+	option = {
+		name = dsa_arbitration.131.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 WVA = { strength_ratio = { tag = VIR ratio < 0.8 } } } }
+		log = "DSA-LOG [GetDateText] virginia_debt event 1 option b by [ROOT.GetTag]"
+		VIR = { country_event = { id = dsa_arbitration.132 days = 1 } }
+		log = "DSA-LOG [GetDateText] virginia_debt Washington awarded to WVA"
+	}
+	option = {
+		name = dsa_arbitration.131.c
+		ai_chance = { base = 40 modifier = { factor = 1.5 has_country_flag = dsa_agenda_restore }  }
+		log = "DSA-LOG [GetDateText] virginia_debt event 1 option c by [ROOT.GetTag]"
+		dsa_dsp_virginia_debt_settle = yes
+		set_global_flag = { flag = dsa_dsp_virginia_debt_settled value = 1 days = 1095 }
+		VIR = { add_stability = 0.02 }
+		WVA = { add_stability = 0.02 }
+		dsa_fed_arbitrated = yes
+		log = "DSA-LOG [GetDateText] virginia_debt Washington split the difference"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.132
+	title = dsa_arbitration.132.t
+	desc = dsa_arbitration.132.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.132.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		log = "DSA-LOG [GetDateText] virginia_debt event 2 option a by [ROOT.GetTag]"
+		if = { limit = { tag = VIR } WVA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } VIR = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] virginia_debt won without war WVA lost VIR" dsa_dsp_virginia_debt_settle = yes } else = { VIR = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WVA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] virginia_debt won without war VIR lost WVA" dsa_dsp_virginia_debt_settle = yes }
+		dsa_fed_arbitrated = yes
+	}
+	option = {
+		name = dsa_arbitration.132.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] virginia_debt event 2 option b by [ROOT.GetTag]"
+		dsa_fed_defied = yes
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_washington
+		log = "DSA-LOG [GetDateText] virginia_debt defied Washington [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.133
+	title = dsa_arbitration.133.t
+	desc = dsa_arbitration.133.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.133.a
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 50 } }
+		log = "DSA-LOG [GetDateText] virginia_debt event 3 option a by [ROOT.GetTag]"
+		add_political_power = -50
+		if = { limit = { VIR = { has_war_with = WVA } } VIR = { white_peace = { tag = WVA } } every_country = { limit = { OR = { tag = VIR is_in_faction_with = VIR has_guaranteed = VIR } } every_country = { limit = { has_war_with = PREV OR = { tag = WVA is_in_faction_with = WVA has_guaranteed = WVA } } white_peace = { tag = PREV } } } dsa_dsp_virginia_debt_settle = yes set_global_flag = { flag = dsa_dsp_virginia_debt_settled value = 1 days = 1095 } dsa_fed_mediated = yes }
+		log = "DSA-LOG [GetDateText] virginia_debt Washington mediated"
+	}
+	option = {
+		name = dsa_arbitration.133.b
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] virginia_debt event 3 option b by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] virginia_debt Washington stood aside"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.141
+	title = dsa_arbitration.141.t
+	desc = dsa_arbitration.141.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.141.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 NEB = { strength_ratio = { tag = WYO ratio < 0.8 } } } }
+		log = "DSA-LOG [GetDateText] north_platte event 1 option a by [ROOT.GetTag]"
+		WYO = { country_event = { id = dsa_arbitration.142 days = 1 } }
+		log = "DSA-LOG [GetDateText] north_platte Washington awarded to NEB"
+	}
+	option = {
+		name = dsa_arbitration.141.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 WYO = { strength_ratio = { tag = NEB ratio < 0.8 } } } }
+		log = "DSA-LOG [GetDateText] north_platte event 1 option b by [ROOT.GetTag]"
+		NEB = { country_event = { id = dsa_arbitration.142 days = 1 } }
+		log = "DSA-LOG [GetDateText] north_platte Washington awarded to WYO"
+	}
+	option = {
+		name = dsa_arbitration.141.c
+		ai_chance = { base = 40 modifier = { factor = 1.5 has_country_flag = dsa_agenda_restore }  }
+		log = "DSA-LOG [GetDateText] north_platte event 1 option c by [ROOT.GetTag]"
+		dsa_dsp_north_platte_settle = yes
+		set_global_flag = { flag = dsa_dsp_north_platte_settled value = 1 days = 1095 }
+		NEB = { add_stability = 0.02 }
+		WYO = { add_stability = 0.02 }
+		dsa_fed_arbitrated = yes
+		log = "DSA-LOG [GetDateText] north_platte Washington split the difference"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.142
+	title = dsa_arbitration.142.t
+	desc = dsa_arbitration.142.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.142.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		log = "DSA-LOG [GetDateText] north_platte event 2 option a by [ROOT.GetTag]"
+		if = { limit = { tag = NEB } WYO = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NEB = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] north_platte won without war WYO lost NEB" dsa_dsp_north_platte_settle = yes } else = { NEB = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WYO = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] north_platte won without war NEB lost WYO" dsa_dsp_north_platte_settle = yes }
+		dsa_fed_arbitrated = yes
+	}
+	option = {
+		name = dsa_arbitration.142.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] north_platte event 2 option b by [ROOT.GetTag]"
+		dsa_fed_defied = yes
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_washington
+		log = "DSA-LOG [GetDateText] north_platte defied Washington [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.143
+	title = dsa_arbitration.143.t
+	desc = dsa_arbitration.143.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.143.a
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 50 } }
+		log = "DSA-LOG [GetDateText] north_platte event 3 option a by [ROOT.GetTag]"
+		add_political_power = -50
+		if = { limit = { NEB = { has_war_with = WYO } } NEB = { white_peace = { tag = WYO } } every_country = { limit = { OR = { tag = NEB is_in_faction_with = NEB has_guaranteed = NEB } } every_country = { limit = { has_war_with = PREV OR = { tag = WYO is_in_faction_with = WYO has_guaranteed = WYO } } white_peace = { tag = PREV } } } dsa_dsp_north_platte_settle = yes set_global_flag = { flag = dsa_dsp_north_platte_settled value = 1 days = 1095 } dsa_fed_mediated = yes }
+		log = "DSA-LOG [GetDateText] north_platte Washington mediated"
+	}
+	option = {
+		name = dsa_arbitration.143.b
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] north_platte event 3 option b by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] north_platte Washington stood aside"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.151
+	title = dsa_arbitration.151.t
+	desc = dsa_arbitration.151.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.151.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 GRG = { strength_ratio = { tag = SCA ratio < 0.8 } } } }
+		log = "DSA-LOG [GetDateText] savannah_river event 1 option a by [ROOT.GetTag]"
+		SCA = { country_event = { id = dsa_arbitration.152 days = 1 } }
+		log = "DSA-LOG [GetDateText] savannah_river Washington awarded to GRG"
+	}
+	option = {
+		name = dsa_arbitration.151.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 SCA = { strength_ratio = { tag = GRG ratio < 0.8 } } } }
+		log = "DSA-LOG [GetDateText] savannah_river event 1 option b by [ROOT.GetTag]"
+		GRG = { country_event = { id = dsa_arbitration.152 days = 1 } }
+		log = "DSA-LOG [GetDateText] savannah_river Washington awarded to SCA"
+	}
+	option = {
+		name = dsa_arbitration.151.c
+		ai_chance = { base = 40 modifier = { factor = 1.5 has_country_flag = dsa_agenda_restore }  }
+		log = "DSA-LOG [GetDateText] savannah_river event 1 option c by [ROOT.GetTag]"
+		dsa_dsp_savannah_river_settle = yes
+		set_global_flag = { flag = dsa_dsp_savannah_river_settled value = 1 days = 1095 }
+		GRG = { add_stability = 0.02 }
+		SCA = { add_stability = 0.02 }
+		dsa_fed_arbitrated = yes
+		log = "DSA-LOG [GetDateText] savannah_river Washington split the difference"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.152
+	title = dsa_arbitration.152.t
+	desc = dsa_arbitration.152.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.152.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		log = "DSA-LOG [GetDateText] savannah_river event 2 option a by [ROOT.GetTag]"
+		if = { limit = { tag = GRG } SCA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } GRG = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] savannah_river won without war SCA lost GRG" dsa_dsp_savannah_river_settle = yes } else = { GRG = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } SCA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] savannah_river won without war GRG lost SCA" dsa_dsp_savannah_river_settle = yes }
+		dsa_fed_arbitrated = yes
+	}
+	option = {
+		name = dsa_arbitration.152.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] savannah_river event 2 option b by [ROOT.GetTag]"
+		dsa_fed_defied = yes
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_washington
+		log = "DSA-LOG [GetDateText] savannah_river defied Washington [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.153
+	title = dsa_arbitration.153.t
+	desc = dsa_arbitration.153.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.153.a
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 50 } }
+		log = "DSA-LOG [GetDateText] savannah_river event 3 option a by [ROOT.GetTag]"
+		add_political_power = -50
+		if = { limit = { GRG = { has_war_with = SCA } } GRG = { white_peace = { tag = SCA } } every_country = { limit = { OR = { tag = GRG is_in_faction_with = GRG has_guaranteed = GRG } } every_country = { limit = { has_war_with = PREV OR = { tag = SCA is_in_faction_with = SCA has_guaranteed = SCA } } white_peace = { tag = PREV } } } dsa_dsp_savannah_river_settle = yes set_global_flag = { flag = dsa_dsp_savannah_river_settled value = 1 days = 1095 } dsa_fed_mediated = yes }
+		log = "DSA-LOG [GetDateText] savannah_river Washington mediated"
+	}
+	option = {
+		name = dsa_arbitration.153.b
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] savannah_river event 3 option b by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] savannah_river Washington stood aside"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.161
+	title = dsa_arbitration.161.t
+	desc = dsa_arbitration.161.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.161.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 NHA = { strength_ratio = { tag = MNE ratio < 0.8 } } } }
+		log = "DSA-LOG [GetDateText] portsmouth_yard event 1 option a by [ROOT.GetTag]"
+		MNE = { country_event = { id = dsa_arbitration.162 days = 1 } }
+		log = "DSA-LOG [GetDateText] portsmouth_yard Washington awarded to NHA"
+	}
+	option = {
+		name = dsa_arbitration.161.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 MNE = { strength_ratio = { tag = NHA ratio < 0.8 } } } }
+		log = "DSA-LOG [GetDateText] portsmouth_yard event 1 option b by [ROOT.GetTag]"
+		NHA = { country_event = { id = dsa_arbitration.162 days = 1 } }
+		log = "DSA-LOG [GetDateText] portsmouth_yard Washington awarded to MNE"
+	}
+	option = {
+		name = dsa_arbitration.161.c
+		ai_chance = { base = 40 modifier = { factor = 1.5 has_country_flag = dsa_agenda_restore }  }
+		log = "DSA-LOG [GetDateText] portsmouth_yard event 1 option c by [ROOT.GetTag]"
+		dsa_dsp_portsmouth_yard_settle = yes
+		set_global_flag = { flag = dsa_dsp_portsmouth_yard_settled value = 1 days = 1095 }
+		NHA = { add_stability = 0.02 }
+		MNE = { add_stability = 0.02 }
+		dsa_fed_arbitrated = yes
+		log = "DSA-LOG [GetDateText] portsmouth_yard Washington split the difference"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.162
+	title = dsa_arbitration.162.t
+	desc = dsa_arbitration.162.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.162.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		log = "DSA-LOG [GetDateText] portsmouth_yard event 2 option a by [ROOT.GetTag]"
+		if = { limit = { tag = NHA } MNE = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NHA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] portsmouth_yard won without war MNE lost NHA" dsa_dsp_portsmouth_yard_settle = yes } else = { NHA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MNE = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] portsmouth_yard won without war NHA lost MNE" dsa_dsp_portsmouth_yard_settle = yes }
+		dsa_fed_arbitrated = yes
+	}
+	option = {
+		name = dsa_arbitration.162.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] portsmouth_yard event 2 option b by [ROOT.GetTag]"
+		dsa_fed_defied = yes
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_washington
+		log = "DSA-LOG [GetDateText] portsmouth_yard defied Washington [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.163
+	title = dsa_arbitration.163.t
+	desc = dsa_arbitration.163.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.163.a
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 50 } }
+		log = "DSA-LOG [GetDateText] portsmouth_yard event 3 option a by [ROOT.GetTag]"
+		add_political_power = -50
+		if = { limit = { NHA = { has_war_with = MNE } } NHA = { white_peace = { tag = MNE } } every_country = { limit = { OR = { tag = NHA is_in_faction_with = NHA has_guaranteed = NHA } } every_country = { limit = { has_war_with = PREV OR = { tag = MNE is_in_faction_with = MNE has_guaranteed = MNE } } white_peace = { tag = PREV } } } dsa_dsp_portsmouth_yard_settle = yes set_global_flag = { flag = dsa_dsp_portsmouth_yard_settled value = 1 days = 1095 } dsa_fed_mediated = yes }
+		log = "DSA-LOG [GetDateText] portsmouth_yard Washington mediated"
+	}
+	option = {
+		name = dsa_arbitration.163.b
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] portsmouth_yard event 3 option b by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] portsmouth_yard Washington stood aside"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.171
+	title = dsa_arbitration.171.t
+	desc = dsa_arbitration.171.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.171.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 KTY = { strength_ratio = { tag = IDN ratio < 0.8 } } } }
+		log = "DSA-LOG [GetDateText] ohio_river event 1 option a by [ROOT.GetTag]"
+		IDN = { country_event = { id = dsa_arbitration.172 days = 1 } }
+		log = "DSA-LOG [GetDateText] ohio_river Washington awarded to KTY"
+	}
+	option = {
+		name = dsa_arbitration.171.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 IDN = { strength_ratio = { tag = KTY ratio < 0.8 } } } }
+		log = "DSA-LOG [GetDateText] ohio_river event 1 option b by [ROOT.GetTag]"
+		KTY = { country_event = { id = dsa_arbitration.172 days = 1 } }
+		log = "DSA-LOG [GetDateText] ohio_river Washington awarded to IDN"
+	}
+	option = {
+		name = dsa_arbitration.171.c
+		ai_chance = { base = 40 modifier = { factor = 1.5 has_country_flag = dsa_agenda_restore }  }
+		log = "DSA-LOG [GetDateText] ohio_river event 1 option c by [ROOT.GetTag]"
+		dsa_dsp_ohio_river_settle = yes
+		set_global_flag = { flag = dsa_dsp_ohio_river_settled value = 1 days = 1095 }
+		KTY = { add_stability = 0.02 }
+		IDN = { add_stability = 0.02 }
+		dsa_fed_arbitrated = yes
+		log = "DSA-LOG [GetDateText] ohio_river Washington split the difference"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.172
+	title = dsa_arbitration.172.t
+	desc = dsa_arbitration.172.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.172.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		log = "DSA-LOG [GetDateText] ohio_river event 2 option a by [ROOT.GetTag]"
+		if = { limit = { tag = KTY } IDN = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } KTY = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] ohio_river won without war IDN lost KTY" dsa_dsp_ohio_river_settle = yes } else = { KTY = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } IDN = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] ohio_river won without war KTY lost IDN" dsa_dsp_ohio_river_settle = yes }
+		dsa_fed_arbitrated = yes
+	}
+	option = {
+		name = dsa_arbitration.172.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] ohio_river event 2 option b by [ROOT.GetTag]"
+		dsa_fed_defied = yes
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_washington
+		log = "DSA-LOG [GetDateText] ohio_river defied Washington [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.173
+	title = dsa_arbitration.173.t
+	desc = dsa_arbitration.173.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.173.a
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 50 } }
+		log = "DSA-LOG [GetDateText] ohio_river event 3 option a by [ROOT.GetTag]"
+		add_political_power = -50
+		if = { limit = { KTY = { has_war_with = IDN } } KTY = { white_peace = { tag = IDN } } every_country = { limit = { OR = { tag = KTY is_in_faction_with = KTY has_guaranteed = KTY } } every_country = { limit = { has_war_with = PREV OR = { tag = IDN is_in_faction_with = IDN has_guaranteed = IDN } } white_peace = { tag = PREV } } } dsa_dsp_ohio_river_settle = yes set_global_flag = { flag = dsa_dsp_ohio_river_settled value = 1 days = 1095 } dsa_fed_mediated = yes }
+		log = "DSA-LOG [GetDateText] ohio_river Washington mediated"
+	}
+	option = {
+		name = dsa_arbitration.173.b
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] ohio_river event 3 option b by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] ohio_river Washington stood aside"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.181
+	title = dsa_arbitration.181.t
+	desc = dsa_arbitration.181.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.181.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 KNS = { strength_ratio = { tag = MSO ratio < 0.8 } } } }
+		log = "DSA-LOG [GetDateText] kansas_city event 1 option a by [ROOT.GetTag]"
+		MSO = { country_event = { id = dsa_arbitration.182 days = 1 } }
+		log = "DSA-LOG [GetDateText] kansas_city Washington awarded to KNS"
+	}
+	option = {
+		name = dsa_arbitration.181.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 MSO = { strength_ratio = { tag = KNS ratio < 0.8 } } } }
+		log = "DSA-LOG [GetDateText] kansas_city event 1 option b by [ROOT.GetTag]"
+		KNS = { country_event = { id = dsa_arbitration.182 days = 1 } }
+		log = "DSA-LOG [GetDateText] kansas_city Washington awarded to MSO"
+	}
+	option = {
+		name = dsa_arbitration.181.c
+		ai_chance = { base = 40 modifier = { factor = 1.5 has_country_flag = dsa_agenda_restore }  }
+		log = "DSA-LOG [GetDateText] kansas_city event 1 option c by [ROOT.GetTag]"
+		dsa_dsp_kansas_city_settle = yes
+		set_global_flag = { flag = dsa_dsp_kansas_city_settled value = 1 days = 1095 }
+		KNS = { add_stability = 0.02 }
+		MSO = { add_stability = 0.02 }
+		dsa_fed_arbitrated = yes
+		log = "DSA-LOG [GetDateText] kansas_city Washington split the difference"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.182
+	title = dsa_arbitration.182.t
+	desc = dsa_arbitration.182.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.182.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		log = "DSA-LOG [GetDateText] kansas_city event 2 option a by [ROOT.GetTag]"
+		if = { limit = { tag = KNS } MSO = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } KNS = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] kansas_city won without war MSO lost KNS" dsa_dsp_kansas_city_settle = yes } else = { KNS = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MSO = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] kansas_city won without war KNS lost MSO" dsa_dsp_kansas_city_settle = yes }
+		dsa_fed_arbitrated = yes
+	}
+	option = {
+		name = dsa_arbitration.182.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] kansas_city event 2 option b by [ROOT.GetTag]"
+		dsa_fed_defied = yes
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_washington
+		log = "DSA-LOG [GetDateText] kansas_city defied Washington [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.183
+	title = dsa_arbitration.183.t
+	desc = dsa_arbitration.183.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.183.a
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 50 } }
+		log = "DSA-LOG [GetDateText] kansas_city event 3 option a by [ROOT.GetTag]"
+		add_political_power = -50
+		if = { limit = { KNS = { has_war_with = MSO } } KNS = { white_peace = { tag = MSO } } every_country = { limit = { OR = { tag = KNS is_in_faction_with = KNS has_guaranteed = KNS } } every_country = { limit = { has_war_with = PREV OR = { tag = MSO is_in_faction_with = MSO has_guaranteed = MSO } } white_peace = { tag = PREV } } } dsa_dsp_kansas_city_settle = yes set_global_flag = { flag = dsa_dsp_kansas_city_settled value = 1 days = 1095 } dsa_fed_mediated = yes }
+		log = "DSA-LOG [GetDateText] kansas_city Washington mediated"
+	}
+	option = {
+		name = dsa_arbitration.183.b
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] kansas_city event 3 option b by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] kansas_city Washington stood aside"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.191
+	title = dsa_arbitration.191.t
+	desc = dsa_arbitration.191.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.191.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 NEV = { strength_ratio = { tag = CAL ratio < 0.8 } } } }
+		log = "DSA-LOG [GetDateText] truckee event 1 option a by [ROOT.GetTag]"
+		CAL = { country_event = { id = dsa_arbitration.192 days = 1 } }
+		log = "DSA-LOG [GetDateText] truckee Washington awarded to NEV"
+	}
+	option = {
+		name = dsa_arbitration.191.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 CAL = { strength_ratio = { tag = NEV ratio < 0.8 } } } }
+		log = "DSA-LOG [GetDateText] truckee event 1 option b by [ROOT.GetTag]"
+		NEV = { country_event = { id = dsa_arbitration.192 days = 1 } }
+		log = "DSA-LOG [GetDateText] truckee Washington awarded to CAL"
+	}
+	option = {
+		name = dsa_arbitration.191.c
+		ai_chance = { base = 40 modifier = { factor = 1.5 has_country_flag = dsa_agenda_restore }  }
+		log = "DSA-LOG [GetDateText] truckee event 1 option c by [ROOT.GetTag]"
+		dsa_dsp_truckee_settle = yes
+		set_global_flag = { flag = dsa_dsp_truckee_settled value = 1 days = 1095 }
+		NEV = { add_stability = 0.02 }
+		CAL = { add_stability = 0.02 }
+		dsa_fed_arbitrated = yes
+		log = "DSA-LOG [GetDateText] truckee Washington split the difference"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.192
+	title = dsa_arbitration.192.t
+	desc = dsa_arbitration.192.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.192.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		log = "DSA-LOG [GetDateText] truckee event 2 option a by [ROOT.GetTag]"
+		if = { limit = { tag = NEV } CAL = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NEV = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] truckee won without war CAL lost NEV" dsa_dsp_truckee_settle = yes } else = { NEV = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } CAL = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] truckee won without war NEV lost CAL" dsa_dsp_truckee_settle = yes }
+		dsa_fed_arbitrated = yes
+	}
+	option = {
+		name = dsa_arbitration.192.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] truckee event 2 option b by [ROOT.GetTag]"
+		dsa_fed_defied = yes
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_washington
+		log = "DSA-LOG [GetDateText] truckee defied Washington [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.193
+	title = dsa_arbitration.193.t
+	desc = dsa_arbitration.193.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.193.a
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 50 } }
+		log = "DSA-LOG [GetDateText] truckee event 3 option a by [ROOT.GetTag]"
+		add_political_power = -50
+		if = { limit = { NEV = { has_war_with = CAL } } NEV = { white_peace = { tag = CAL } } every_country = { limit = { OR = { tag = NEV is_in_faction_with = NEV has_guaranteed = NEV } } every_country = { limit = { has_war_with = PREV OR = { tag = CAL is_in_faction_with = CAL has_guaranteed = CAL } } white_peace = { tag = PREV } } } dsa_dsp_truckee_settle = yes set_global_flag = { flag = dsa_dsp_truckee_settled value = 1 days = 1095 } dsa_fed_mediated = yes }
+		log = "DSA-LOG [GetDateText] truckee Washington mediated"
+	}
+	option = {
+		name = dsa_arbitration.193.b
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] truckee event 3 option b by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] truckee Washington stood aside"
+	}
+}
