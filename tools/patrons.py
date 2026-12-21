@@ -209,3 +209,27 @@ def build(c) -> None:
             strategy(f"{p}_patron_{t}_seeks_{tag}", t, f"has_country_flag = dsa_agenda_patron country_exists = {tag}",
                      "befriend", tag, 100)
     c.emit(f"common/ai_strategy/{p}_patrons.txt", "\n".join(ai))
+
+    # --------------------------------------------------- joining by diplomacy ----
+    # Alignment used to happen only through step 4, but in the third 0.6 run South Carolina, three steps up the
+    # British ladder and at war with Georgia, asked to join the Allies through ordinary diplomacy and Washington never
+    # heard of it. Now a state that joins a patron's faction by any route gets the step-4 consequences. The base game
+    # fires on_join_faction for join requests only (ROOT the joiner, FROM the leader), not for add_to_faction, so the
+    # ladder's own step 4 is not counted twice.
+    joins = []
+    for tag, pt in patrons.items():
+        eff = [f"set_country_flag = {flag(tag, 4)}",
+               f"add_opinion_modifier = {{ target = FROM modifier = {p}_patron_client }}",
+               f"every_neighbor_country = {{ limit = {{ {p}_is_state_nation = yes NOT = {{ is_in_faction_with = ROOT }} }} "
+               f"create_wargoal = {{ type = topple_government target = ROOT expire = 180 }} }}",
+               log(f"patron alignment joined {tag} by diplomacy [ROOT.GetTag]")]
+        if fed:
+            eff.append(f"if = {{ limit = {{ country_exists = FED }} FED = {{ add_to_variable = {{ var = {p}_fed_legitimacy "
+                       f"value = {s['fed_aligned']} }} clamp_variable = {{ var = {p}_fed_legitimacy min = 0 max = 100 }} "
+                       f"country_event = {{ id = {ns}.91 days = 2 }} }} }}")
+        joins.append(f"\t\t\tif = {{ limit = {{ {p}_is_state_nation = yes FROM = {{ tag = {tag} }} "
+                     f"NOT = {{ has_country_flag = {flag(tag, 4)} }} }}\n"
+                     + "".join(f"\t\t\t\t{e}\n" for e in eff) + "\t\t\t}\n")
+    text = ("on_actions = {\n\ton_join_faction = {\n\t\teffect = {\n" + "".join(joins) + "\t\t}\n\t}\n}\n")
+    c.emit(f"common/on_actions/{p}_patrons.txt", text)
+    c.check_script("".join(joins), "tools/patrons.py on_actions")

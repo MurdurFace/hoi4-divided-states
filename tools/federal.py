@@ -104,12 +104,21 @@ def build(c, union_states: list[int]) -> None:
             c.warnings.append(f"data/federal.toml: {d['id']} removes {d['removes']}, which is not (yet) a known spirit")
 
     compact = f"{p}_fed_convene_the_compact"
+    # The Compact used to be a plain create_faction, whose base-game rules hand the lead to a stronger member: in the
+    # third 0.6 run Indiana took it in January 1939, elected a non-aligned government in November 1940 and the
+    # democratic members, Washington among them, left. Now it comes from a template whose leader never changes.
+    tmpl = f"faction_template_{p}_union_compact"
+    c.emit(f"common/factions/templates/{p}_factions.txt",
+           f"{tmpl} = {{\n\tname = {p.upper()}_UNION_COMPACT\n\tmanifest = faction_manifest_strength_in_unity\n"
+           "\ticon = GFX_faction_logo_generic\n\tvisible = { always = no }\n"
+           "\tgoals = {\n\t\tfaction_goal_a_military_base\n\t\tfaction_goal_the_atomic_race\n\t}\n"
+           "\tdefault_rules = {\n\t\tchange_leader_rule_never\n\t}\n}\n")
     invites = (f"every_country = {{ limit = {{ {p}_is_state_nation = yes has_country_flag = {p}_recognises_washington "
                f"is_in_faction = no NOT = {{ tag = {FED} }} }} country_event = {{ id = {p}_compact.1 }} }}")
     dec += [f"\t{compact} = {{", "\t\ticon = generic_form_nation", f"\t\tallowed = {{ tag = {FED} }}",
             f"\t\tavailable = {{ check_variable = {{ {legit} > {s['compact_threshold'] - 1} }} is_in_faction = no }}",
-            "\t\tcost = 50", "\t\tfire_only_once = yes",
-            "\t\tcomplete_effect = {", f"\t\t\tcreate_faction = {p.upper()}_UNION_COMPACT", f"\t\t\tset_country_flag = {p}_compact_convened",
+            "\t\tcost = 50", "\t\tfire_only_once = no",
+            "\t\tcomplete_effect = {", f"\t\t\tcreate_faction_from_template = {tmpl}", f"\t\t\tset_country_flag = {p}_compact_convened",
             f"\t\t\tset_country_flag = {{ flag = {p}_compact_reinvite_wait value = 1 days = {s['reinvite_days']} }}", f"\t\t\t{invites}", "\t\t}",
             "\t\tai_will_do = { base = 20 }", "\t}"]
     c.loc += [f' {compact}: "Convene the Union Compact"',

@@ -378,6 +378,10 @@ built yet: "seek a patron".
   Compact still stayed at five, because 13 of the 17 recognising states sat in other blocs and states that declined
   were never asked again. Washington now re-invites recognising states outside any bloc once a year, and the
   proclamation counts recognition, not membership: legitimacy 80 with 16 states recognising Washington or 16 held.
+  The Compact also lost Washington itself in that run: the base game's rules handed its lead to Indiana in January
+  1939, and when Indiana elected a non-aligned government in November 1940 the democratic members left. It is now
+  created from a faction template whose leader never changes, and Washington can convene it again if it ever finds
+  itself outside a faction.
 - **A rival restorer: Columbus** (decision 1). Ohio's Columbus Restoration (**design**, [OHI]) becomes a
   playable second road back to the Union, built in 0.6. Ohio claims to be the lawful successor to the Union's forms
   and competes with Washington for the same recognitions: a state that recognises one cannot recognise the other.
@@ -454,6 +458,9 @@ without its patron's consent, and no human state without its own.
      Depression-bankrupt dominion that gave up responsible government in 1934 for a commission appointed from
      London (outside the dossiers; to be checked before any text uses it). Safety, at the price of real independence. Britain only offers it to democracies, and a state can
      only ask while its economy is still in the Great Collapse.
+   - A state that joins a patron's faction through the base game's diplomacy, without the ladder, counts as aligned
+     all the same: in the third 0.6 run South Carolina asked its way into the Allies after the military mission, and
+     neither its neighbours nor Washington reacted. Now the same consequences follow (`on_join_faction`).
 
 ### 9.3 The Monroe reaction
 
