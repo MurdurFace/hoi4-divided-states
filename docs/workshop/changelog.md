@@ -21,6 +21,10 @@ Paste the newest entry into the Workshop change notes box when uploading.
 - Old claims: Texas to Santa Fe, Deseret, West Florida, the State of Lincoln and five more. Only a state set on
   expansion, or one whose government is not democratic, can press them.
 - The shared tree has a short branch for each agenda, shown only to the states that hold it.
+- Foreign patrons. A state with ties abroad (Britain, Germany, Japan, the Soviet Union, Mexico or Italy) can open a
+  consulate, sign a trade agreement, invite a military mission and finally align, each step needing the patron's
+  consent. A military mission or alignment gives the state's neighbours a war goal on it, and Washington the chance
+  to take one too. A coup that brings in a government sharing a patron's ideology can set a state to seek one.
 
 ## 0.5.0 — disputes, divisions and changing governments
 
