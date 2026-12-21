@@ -4,8 +4,10 @@ Status: **first version built, untested in game.** Source: [data/focus/shared.to
 spirits in [data/ideas/shared.toml](../../data/ideas/shared.toml), bloc events in
 [data/events/blocs.toml](../../data/events/blocs.toml). Rules: [standards.md](../standards.md).
 
-Every state and Washington use this tree until they get a unique one. It has 76 focuses; any one state sees
-between about 60 and 70, because some branches only appear for states that have the matching trait.
+Every state and Washington use this tree until they get a unique one. Its focuses are written as the game's shared
+focuses, so a state tree can keep whole branches of it: Texas is the first ([TEX_tree.md](TEX_tree.md), section 5).
+It has 76 focuses; any one state sees between about 60 and 70, because some branches only appear for states that
+have the matching trait.
 
 ## Layout
 

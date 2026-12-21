@@ -2,6 +2,16 @@
 
 Paste the newest entry into the Workshop change notes box when uploading.
 
+## 0.7.0 (draft, untested)
+
+- Texas has its own focus tree, the first state to leave the shared one. The Second Republic is proclaimed on 2
+  March 1936, and four Texas paths follow: Allred's reform, the Ferguson organisation and later O'Daniel, the
+  Regulars of Kirby and Muse, and a long labour road through San Antonio and the Gulf docks. Texas decides who rules
+  the East Texas field, holds the Centennial Exposition, builds an air arm on the flying schools at San Antonio, and
+  chooses between pressing the old Republic's claims and settling the Red River with Oklahoma and the Chamizal with
+  Mexico, which those nations accept or refuse. It keeps the shared recovery, Guard, bloc, Washington and agenda
+  branches.
+
 ## 0.6.0 — agendas, arbitration and foreign patrons
 
 - Every state now has an agenda from its research file: survive, restore the Union, expand, build a bloc or join
