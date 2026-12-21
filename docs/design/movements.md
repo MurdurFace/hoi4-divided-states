@@ -185,9 +185,9 @@ demand in South Dakota goes to whichever nation exists first, and the other gets
 23,935 people and about a sixth of the Billings region [MTA][44][62]. The province map has two provinces in
 Montana's south-eastern corner (7760 and 10587, by position) that could carry them as a fifth Montana region, the
 Absaroka Counties. That breaks the cap of four (decision 1) for a region that matters only to this movement.
-**Recommended: no Montana region.** Montana's Absaroka strength is not tracked; ABS gets a grade C claim
+**Settled (21 December 2026): no Montana region.** Montana's Absaroka strength is not tracked; ABS gets a grade C claim
 ("Absaroka's Montana Counties") on Billings and the South-East, which it can press only if it holds the Black Hills
-as well, and Montana keeps its counter-claim on the Sheridan country [MTA] section 8. Open for decision.
+as well, and Montana keeps its counter-claim on the Sheridan country [MTA] section 8.
 
 #### Jefferson (ORE, CAL)
 
@@ -210,14 +210,12 @@ stay closer to the half-serious end, as the CAL dossier's review warns.
 **California's border.** California's three Jefferson counties are inside Central Valley and the North, its largest
 region by area. Without a region of their own the movement has nothing to take in California. By position the
 northernmost row of California provinces (3644, 6482, 6665 and 4331, west to east) lies between about 41° and 42°N,
-which is where Del Norte, Siskiyou and Modoc are. Two ways to settle it:
-- **Recommended:** a sixth California region, the Far North (Del Norte, Siskiyou, Modoc; about 38,000 people in 1930
-  **(unverified: not yet summed from the census table [CAL][130])**; capital Yreka; three or four provinces), as a second exception to the cap, justified the way
-  stake regions are: it is the thing the movement is about. Central Valley and the North keeps Shasta and everything
-  south.
-- Or: Jefferson lives in Oregon only. California's counties become a grade C claim of JEF on Central Valley and the
-  North, which is far larger than the movement ever claimed, so the claim would be pressed only against a weakened
-  California.
+which is where Del Norte, Siskiyou and Modoc are. **Settled (21 December 2026):** California gets a sixth region,
+the Far North (Del Norte, Siskiyou, Modoc; about 38,000 people in 1930 **(unverified: not yet summed from the census
+table [CAL][130])**; capital Yreka; three or four provinces), as a second exception to the cap, justified the way
+stake regions are: it is the thing the movement is about. Central Valley and the North keeps Shasta and everything
+south. The alternative, Jefferson in Oregon only with a grade C claim on all of Central Valley and the North, was
+turned down because that claim is far larger than the movement ever made.
 
 #### Sequoyah (OKL)
 
@@ -291,10 +289,9 @@ Design notes:
 - The 1861 precedent was about joining the South; the 1936 movement is about Chicago. Its trigger is the machine
   winning, which ties it to the dossier's Springfield and City Hall contest. A Horner government that keeps the
   machine out keeps Egypt quiet.
-- **The name.** "Egypt" sits next to the base game's Egypt in every diplomacy list. Recommended: keep "Egypt" as the
+- **The name.** "Egypt" sits next to the base game's Egypt in every diplomacy list. Settled (21 December 2026): keep "Egypt" as the
   region's name and call the nation **Egypt** with the adjective "Egyptian", as the 1930s papers and clubs did
-  [ILL][65], and rely on the flag to tell them apart. The alternative is "Southern Illinois", which is clearer and
-  duller. Open for decision.
+  [ILL][65], and rely on the flag to tell them apart. "Southern Illinois" was the clearer, duller alternative.
 - The Klan's 1923 to 1925 campaign in Williamson County is unsourced [ILL] section 5 and stays out of the movement's
   text until it is; under the portrayal rules it could only appear as what the movement must not become.
 
@@ -326,8 +323,8 @@ Design notes:
 
 | Movement | Region | Change to regions.md |
 | --- | --- | --- |
-| Absaroka | Absaroka (WYO), The Black Hills (SDK) | none; Montana gets no region (recommended) |
-| Jefferson | Jefferson (ORE); the Far North (CAL) | a sixth California region, recommended |
+| Absaroka | Absaroka (WYO), The Black Hills (SDK) | none; Montana gets no region (settled) |
+| Jefferson | Jefferson (ORE); the Far North (CAL) | a sixth California region, the Far North (settled) |
 | Sequoyah | Tulsa and Sequoyah (OKL) | none: section 8's redraw is not needed, and the Red River stake keeps Bryan County |
 | The Iron Range | Iron Range and Arrowhead (MIN) | none |
 | Egypt | Egypt (ILL) | none |
