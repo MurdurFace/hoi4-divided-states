@@ -480,6 +480,8 @@ class Content:
         disputes.build(self)
         import militia
         militia.build(self)
+        import divisions
+        divisions.build(self)
         self.build_events()
         self.build_focus_trees()
         self.check_starting_spirits()
