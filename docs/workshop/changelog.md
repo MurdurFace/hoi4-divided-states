@@ -11,7 +11,7 @@ Paste the newest entry into the Workshop change notes box when uploading.
   - After 60 days of standoff, and not before July 1937, a dispute can become a war.
   - After 60 days of war the attacker is offered an armistice, and a side a quarter of the way to surrender can
     concede the dispute to save itself. Both are checked weekly.
-  - The winner and loser each get a spirit for two years. A dispute settled by compact stays closed for five years;
+  - The winner and loser each get a spirit for two years. A dispute settled by compact stays closed for three years;
     one won or lost by force can be pressed again after two, when the humiliation wears off.
   - Ending a dispute war makes peace between everyone who joined it on either side, so no ally is left fighting.
   - A state that capitulates in a dispute war loses the dispute instead of being annexed.

@@ -433,7 +433,7 @@ other party's state, and an event: counter-claim, offer a compact or give way), 
 and an event: hold or back down), and after 60 days of standoff and not before 1 July 1937, war with a
 `take_state_focus` war goal. A compact can be offered at any point short of war, and a party in a bloc with the other
 can leave or expel it. After 60 days of war the attacker is offered an armistice (checked weekly): the side nearer surrender loses
-the dispute, or both drop their claims. A side a quarter of the way to surrender can concede the dispute; a refusal holds for 60 days. A compact closes a dispute for five years; a dispute won or lost reopens after two, when the loser's
+the dispute, or both drop their claims. A side a quarter of the way to surrender can concede the dispute; a refusal holds for 60 days. A compact closes a dispute for three years (five froze the map through 1939); a dispute won or lost reopens after two, when the loser's
 spirit wears off. Ending a dispute war makes peace between both sides' blocs, allies against allies included. A capitulation in a
 dispute war (a one-state nation goes from little surrender progress to collapse when its capital falls) ends it as a
 lost dispute through `on_capitulation_immediate`, before a peace conference can annex. The winner and

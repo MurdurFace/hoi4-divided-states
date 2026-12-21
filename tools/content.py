@@ -76,7 +76,7 @@ class GameRefs:
 SCRIPT_WORDS = {
     "limit", "if", "else", "else_if", "AND", "OR", "NOT", "ROOT", "FROM", "PREV", "THIS", "capital_scope",
     "type", "level", "instant_build", "province", "all_provinces", "limit_to_border", "limit_to_coastal",
-    "name", "bonus", "uses", "category", "cost_reduction", "ideology", "popularity", "ruling_party",
+    "name", "obsolete", "bonus", "uses", "category", "cost_reduction", "ideology", "popularity", "ruling_party",
     "elections_allowed", "id", "days", "hours", "amount", "building", "size", "value", "var", "remove_idea",
     "add_idea", "target", "modifier", "factor", "base", "add", "tooltip", "text", "free_building_slots",
     "random_owned_controlled_state", "every_owned_state", "random_owned_state", "every_country", "any_country",
