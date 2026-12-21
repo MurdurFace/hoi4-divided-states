@@ -356,8 +356,12 @@ yet: the agenda branches of the shared tree, bloc acceptance by agenda, the bloc
   two recognising states go to war over a dispute, Washington (`.<n>3`) imposes an armistice for 50 political power
   or stands aside. Legitimacy: +3 for an award that holds or a split, −3 for a defiance, +2 for a mediation, −3 for
   standing aside (`data/federal.toml`). States can also recognise Washington by decision outside the shared tree
-  (50 political power, double after rejecting it), weighted by agenda, and the Compact invitation is weighted by
-  agenda too. In the 0.5 release run one state of 48 recognised Washington.
+  (50 political power, double after rejecting it or defying an award, and not for a year after defying one). The AI
+  recognises freely only with the "restore" agenda; a survive, join or build state does it only while a neighbour
+  presses a claim on it, and an expander never does. The Compact invitation is weighted by agenda too. In the 0.5
+  release run one state of 48 recognised Washington; in the first 0.6 run, with a weight for every survive and join
+  state and +5 legitimacy each, 26 did within five days and Washington proclaimed the Union in March 1936. A
+  recognition is now worth +3.
 - **A rival restorer: Columbus** (decision 1). Ohio's Columbus Restoration (**design**, [OHI]) becomes a
   playable second road back to the Union, built in 0.6. Ohio claims to be the lawful successor to the Union's forms
   and competes with Washington for the same recognitions: a state that recognises one cannot recognise the other.

@@ -133,7 +133,7 @@ def build(c, union_states: list[int]) -> None:
     rec = f"{p}_recognise_washington_decision"
     wdec = [f"{wcat} = {{", f"\t{rec} = {{", "\t\ticon = generic_political_discourse",
             f"\t\tvisible = {{ NOT = {{ has_country_flag = {p}_recognises_washington }} }}",
-            f"\t\tavailable = {{ country_exists = {FED} }}",
+            f"\t\tavailable = {{ country_exists = {FED} NOT = {{ has_country_flag = {p}_defied_washington }} }}",
             f"\t\tcustom_cost_trigger = {{ OR = {{ AND = {{ has_country_flag = {p}_rejects_washington "
             f"has_political_power > {2 * s['recognise_cost'] - 1} }} AND = {{ NOT = {{ has_country_flag = {p}_rejects_washington }} "
             f"has_political_power > {s['recognise_cost'] - 1} }} }} }}",
@@ -146,11 +146,13 @@ def build(c, union_states: list[int]) -> None:
             f"remove_ideas = {p}_sovereign_mandate_spirit }} }} else = {{ add_political_power = -{s['recognise_cost']} }}",
             f"\t\t\tset_country_flag = {p}_recognises_washington",
             f"\t\t\t{FED} = {{ add_political_power = 25 }}", f"\t\t\t{p}_fed_recognised = yes", "\t\t}",
-            "\t\tai_will_do = { base = 0 modifier = { add = 6 has_country_flag = dsa_agenda_restore } "
-            "modifier = { add = 3 has_country_flag = dsa_agenda_survive } "
-            "modifier = { add = 2 has_idea = dsa_border_standoff_spirit } "
-            "modifier = { add = 1 has_country_flag = dsa_agenda_join_bloc } "
-            "modifier = { factor = 0.2 has_country_flag = dsa_agenda_expand } }", "\t}", "}"]
+            # The AI takes any decision with a weight above zero, so every survive and join state recognised Washington
+            # within five days in the first 0.6 run. Now only restorers do it freely; others need a neighbour pressing
+            # a claim on them (a case to send to Washington), and expanders never do.
+            "\t\tai_will_do = { base = 0 modifier = { add = 5 has_country_flag = dsa_agenda_restore } "
+            f"modifier = {{ add = 2 has_country_flag = {p}_pressed_upon OR = {{ has_country_flag = dsa_agenda_survive "
+            "has_country_flag = dsa_agenda_join_bloc has_country_flag = dsa_agenda_build_bloc } } "
+            "modifier = { factor = 0 has_country_flag = dsa_agenda_expand } }", "\t}", "}"]
     c.emit(f"common/decisions/{p}_washington.txt", "\n".join(wdec) + "\n")
     c.check_script("\n".join(wdec), "tools/federal.py state decisions")
     c.loc += [f' {wcat}: "Washington"',
@@ -158,7 +160,7 @@ def build(c, union_states: list[int]) -> None:
               f'States that recognise it can send their quarrels there to be settled, and may be invited into its Union Compact."',
               f' {rec}: "Recognise the Provisional Government"',
               f' {rec}_desc: "Send an envoy to Washington and recognise the caretaker government as the lawful successor to the Union. '
-              f'A state that rejected it before pays twice as much to change its mind."',
+              f'A state that rejected it, or defied its award, pays twice as much to change its mind, and must wait a year after defying it."',
               f' {rec}_cost: "£pol_power {s["recognise_cost"]} (or {2 * s["recognise_cost"]} after rejecting it)"']
 
     # Events: the Compact invitation, and news of the proclamation.

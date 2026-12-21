@@ -284,7 +284,8 @@ def build(c) -> None:
                     f"NOT = {{ check_variable = {{ {CLAIMS} > {budget(us) - 1} }} }} }}",
                     f"\t\tcost = {s['press_cost']}", "\t\tfire_only_once = no",
                     "\t\tcomplete_effect = {", f"\t\t\t{press(did, us, them)}",
-                    f"\t\t\t{them} = {{ country_event = {{ id = {ns}.{i * 10 + 1} }} }}",
+                    f"\t\t\t{them} = {{ country_event = {{ id = {ns}.{i * 10 + 1} }} "
+                    f"set_country_flag = {{ flag = {p}_pressed_upon value = 1 days = 365 }} }}",
                     # Two ordinary members of one bloc: the leader must rule (docs/design/dynamics.md section 8).
                     f"\t\t\tif = {{ limit = {{ is_in_faction_with = {them} is_faction_leader = no {them} = {{ is_faction_leader = no }} }} "
                     f"every_country = {{ limit = {{ is_faction_leader = yes is_in_faction_with = ROOT }} "
@@ -545,7 +546,9 @@ def build(c) -> None:
                    vs(did, ruled), f"{p}_fed_arbitrated = yes"),
             option(f"{ans}.{e + 2}.b", "base = 30 " + BOLD,
                    f"{p}_fed_defied = yes", "add_stability = -0.03",
-                   f"clr_country_flag = {REC}", log(f"{did} defied Washington [ROOT.GetTag]"))], ans))
+                   f"clr_country_flag = {REC}", f"set_country_flag = {p}_rejects_washington",
+                   f"set_country_flag = {{ flag = {p}_defied_washington value = 1 days = 365 }}",
+                   log(f"{did} defied Washington [ROOT.GetTag]"))], ans))
         c.loc += [f' {ans}.{e + 2}.t: "{n}: Washington Rules Against Us"',
                   f' {ans}.{e + 2}.d: "The Provisional Government has heard the case over {n.removeprefix("The ")} and found for '
                   f'our rival. Abiding by the award ends the dispute on their terms. Defying it keeps the quarrel open, and '
