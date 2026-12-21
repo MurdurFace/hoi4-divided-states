@@ -31,6 +31,10 @@ Paste the newest entry into the Workshop change notes box when uploading.
   restored Union when 16 states recognise it (or it holds 16), not when 16 have joined the Compact.
 - The far right and the Communist left demand power at 55 strength, down from 75, and coups can come when stability
   is under 65%, up from 60%.
+- Washington always leads the Union Compact, which another member could take over before, and can convene it again
+  if it is left outside a faction.
+- A state that joins its patron's alliance through ordinary diplomacy is treated as aligned, so its neighbours get
+  war goals and Washington hears of it, as when it climbs the whole ladder.
 
 ## 0.5.0 — disputes, divisions and changing governments
 
