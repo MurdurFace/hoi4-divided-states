@@ -447,6 +447,20 @@ emergency rule and coups.
 Columbus Restoration; grade C claims. Foreign patrons (section 9): the patron table, the ladder, the Monroe reaction and great-power
 AI strategies, after elections and coups.
 
+**Unique focus trees, from 0.7** (README roadmap step 5; [standards.md](../standards.md) section 4: 80 to 120
+focuses each). They come after 0.6 because a unique tree mostly replaces the shared tree's political, economic and
+foreign branches with ones built on the systems above (disputes, movements, elections and coups, agendas, patrons);
+written earlier, they would be rewritten when those land.
+- **0.7: Washington, D.C.** [FED.md](FED.md) already holds much of its design, and its tree hooks into legitimacy,
+  the Union Compact and 0.6's arbitration.
+- **Then one or two states a release**, the most game-changing starts first: Texas (the Oil Compact), Louisiana
+  (the Long machine; its dossier does not ask for a full tree, but no start is more distinctive), Georgia
+  (Talmadge), Ohio (the Columbus Restoration) and California (the Pacific fleet).
+- **The rest of the 24 states whose dossiers ask for a full custom tree:** Alabama, Hawaii, Illinois, Indiana,
+  Kentucky, Michigan, Minnesota, Missouri, Montana, New England, New Jersey, New York, Oklahoma, Pennsylvania,
+  Tennessee, Utah, Virginia, Washington, West Virginia and Wisconsin. Contributors can write any of these in
+  parallel ([CONTRIBUTING.md](../../CONTRIBUTING.md)).
+
 **Later:** secession movements inside states, which the dossiers already record: Jefferson [ORE][CAL], Absaroka
 [WYO][SDK][MTA], Lincoln [IDA], Superior [MCH], Franklin [TEN], Chicago and "Egypt" [ILL], Sequoyah [OKL] and New
 York City [NYK].
