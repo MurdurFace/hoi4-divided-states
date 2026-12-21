@@ -1,6 +1,6 @@
 # Regions: a finer map inside the states
 
-Status: **design, for review; nothing built.** Proposed for the release after 0.6, so the 0.6 observer runs stay
+Status: **design, decisions settled (section 7); nothing built.** Proposed for the release after 0.6, so the 0.6 observer runs stay
 readable. Sources are the US dossiers, cited by tag and reference number as elsewhere ([TEX][37] is reference 37 of
 docs/research/us/TEX.md). Anything a dossier marks unverified is marked **(unverified)** here too, and a split
 proposed without a dossier behind it is labelled **design**. Check each region against its dossier before it goes
@@ -63,7 +63,8 @@ Texas 49, Pennsylvania 35, New York 34 and Massachusetts 32 at the top, and New 
 - **Capitals and capitulation:** a nation keeps its capital in its capital region. Losing an outer region no
   longer ends the war; the dispute truce (60 days) and the year limit on other state wars still close wars.
 - **Thresholds counted in states:** Washington's and Columbus's proclamations count controlled states
-  (`proclaim_states` 16 and 8). With roughly three times as many states those must be raised, or counted in nations.
+  (`proclaim_states` 16 and 8). With roughly three times as many states they will count member nations instead, so
+  the balance tuned in the 0.6 observer runs carries over.
 - **Guard and militia:** the starting Guard is placed over every victory point of the nation's states
   (`tools/generate.py`), so it spreads over the regions with no change. Militia musters spawn in the capital.
 - **Focus rewards** that build in `capital_scope` or `random_owned_controlled_state` work unchanged.
@@ -267,7 +268,8 @@ they would take most of the state's industry.
 | Wilmington and New Castle | New Castle County north of the canal, and the river inside the Twelve-Mile Circle | Wilmington (106,597) | The industrial north; **stake** of both the Lower Delaware (PEN) and the Twelve-Mile Circle (NJE) | [MRY][25][27]; circle [NJE][64]; claim [PEN][39] |
 | Kent and Sussex | The rural south below the canal | Dover **(unverified)** | The rural, southern-leaning lower counties | [MRY] section 1 **(unverified)** |
 
-Open: one region carries two disputes. Delaware totals 238,380 [MRY][25]; it may be too small to split at all.
+Delaware splits at the canal. Wilmington and New Castle is the stake of both the Twelve-Mile Circle and the Lower
+Delaware; Pennsylvania's claim goes on to South Jersey as its second step. Delaware totals 238,380 [MRY][25].
 
 ### Maryland (MRY), base state 361
 
@@ -320,8 +322,8 @@ The dossier names four sections (Tidewater and Southside, the Piedmont, the Vall
 | Central Indiana | Indianapolis, Anderson, Muncie, Terre Haute, the Wabash coal counties | Indianapolis (capital, 364,161) | The capital, Allison, GM at Anderson; the martial-law coalfield | [IDN][2][4][5][10][26][27][36][37][75] |
 | Southern Indiana and the Ohio Shore | Evansville, New Albany, Jeffersonville, Bloomington, Bedford | Evansville (102,249) | River towns facing Kentucky; the Indiana side of the Henderson line | [IDN][2][43][44][49] |
 
-Open: Kentucky's stake could be either its Western Kentucky or Indiana's Ohio shore; the dispute is Kentucky's
-claim to the far bank, so the Indiana region is the stake if Kentucky presses and Western Kentucky if Indiana does.
+The Ohio line runs both ways (section 6): Indiana's Ohio shore is the stake when Kentucky presses, Western Kentucky
+when Indiana does.
 
 ### Illinois (ILL), base state 395
 
@@ -553,29 +555,28 @@ territories (Alaska, Hawaii, Guam, Samoa, Puerto Rico, the Canal Zone) stay as t
 | The Missouri Bootheel | C | The Bootheel | MSO |
 | Clark County | C | Lower Columbia | WSH |
 
-Where a dispute runs both ways the stake is the region the side pressing it does not hold. `data/disputes.toml`'s
-`stake` would become a pair, one per party, for those.
+Where a dispute runs both ways each side presses for the other's region. `data/disputes.toml`'s `stake` becomes a
+pair, one region per party, for those six.
 
-## 7. Open questions
+## 7. Decisions
 
-1. **Settled: Texas and California get five regions.** Every other state keeps the cap of four.
-2. **Delaware carries two disputes in one region** (the Twelve-Mile Circle and the Lower Delaware), at 238,380
-   people [MRY][25]. Keep one region, or split it at the canal and accept a small rural south?
-3. **Stakes that run both ways** (Red River, Raton, Oyster Wars, Savannah, Ohio River, St. Louis): a pair of stakes
-   per dispute, or one fixed stake held by the side the dossier says has the grievance?
-4. **New disputes the regions make possible:** Absaroka (WYO and MTA), Jefferson (ORE and CAL), Sequoyah (OKL),
-   the Iron Range (MIN), Egypt (ILL) and New York City's free-city idea are in the dossiers and in
-   [dynamics.md](dynamics.md)'s "later" list of secession movements. Regions are their precondition; which come
-   with the map?
-5. **Thresholds counted in states** (section 4): raise them, or count nations?
-6. **Many splits are design.** New York's three upstate regions, Michigan beyond Detroit, the Piedmont in North
-   Carolina and South Carolina's four-way split go beyond what their dossiers record. Accept them as design, or
-   research the sections first?
+Settled on 2026-12-21.
+
+1. **Texas and California get five regions.** Every other state keeps the cap of four.
+2. **Delaware splits in two at the canal.** Wilmington and New Castle carries both of its disputes.
+3. **Disputes that run both ways get a pair of stakes**, one region per party (Red River, Raton, the Oyster Wars,
+   the Savannah, the Ohio line, St. Louis).
+4. **All six new secession movements come with the map:** Absaroka (WYO and MTA), Jefferson (ORE and CAL), Sequoyah
+   (OKL), the Iron Range (MIN), Egypt (ILL) and New York City as a free city. They join the "later" list of
+   secession movements in [dynamics.md](dynamics.md) and need their own design before they are built.
+5. **The proclamation thresholds count member nations**, not map states, so 16 and 8 stay as tuned.
+6. **Design splits are researched first.** Every split marked **design** is confirmed or redrawn by the regions pass
+   on the dossiers (section 8) before it goes into game data.
 
 ## 8. Next steps
 
-1. Review this note and settle section 7.
-2. Add a `regions` pass to the dossier checklist: county populations from the 1930 census for each region, and
-   each region's industry, with sources.
-3. Build the dispute stakes first (section 6), then the large states, one release, with an observer run after.
-4. North and South Dakota.
+1. Add a `regions` pass to the dossier checklist and run it: county populations from the 1930 census for each
+   region, each region's industry and sections, with sources. Confirm or redraw every **design** split.
+2. Propose regions for North and South Dakota.
+3. Design the six new secession movements, each tied to its regions.
+4. Build the dispute stakes first (section 6), then the large states, one release, with an observer run after.
