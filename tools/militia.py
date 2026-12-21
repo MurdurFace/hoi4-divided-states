@@ -12,6 +12,7 @@ import tomllib
 from common import DATA
 
 SPIRIT = "dsa_militia_under_arms_spirit"
+COUNT = "dsa_militia_musters"   # musters so far, answers included; capped by len(costs) in data/militia.toml
 STANDOFF = "dsa_border_standoff_spirit"
 
 
@@ -44,7 +45,8 @@ def build(c) -> None:
         # scope state" otherwise), with the country as PREV, as the base game's own uses do.
         spawn = "capital_scope = { " + " ".join([f"create_unit = {{ {unit} owner = PREV }}"] * n) + " }"
         return " ".join([make_template, spawn]
-                        + [f"add_manpower = -{s['manpower'] * n}",
+                        + [f"add_to_variable = {{ var = {COUNT} value = 1 }}",
+                           f"add_manpower = -{s['manpower'] * n}",
                            f"add_timed_idea = {{ idea = {SPIRIT} days = {s['spirit_days']} }}"])
 
     cat = f"{p}_militia_category"
@@ -53,26 +55,37 @@ def build(c) -> None:
     c.loc += [f' {cat}: "Militia"',
               f' {cat}_desc: "The Guard alone cannot hold the borders. Every state can call out its militia, and every neighbour will see it."']
 
-    dec = f"{p}_call_out_the_militia"
-    text = "\n".join([
-        f"{cat} = {{", f"\t{dec} = {{", "\t\ticon = generic_military",
-        f"\t\tavailable = {{ NOT = {{ has_idea = {SPIRIT} }} has_manpower > {s['manpower'] * s['divisions'] - 1} }}",
-        f"\t\tcost = {s['cost']}", "\t\tfire_only_once = no", f"\t\tdays_re_enable = {s['cooldown']}",
-        "\t\tcomplete_effect = {",
-        f"\t\t\t{raise_units(s['divisions'])}",
-        f"\t\t\tevery_neighbor_country = {{ limit = {{ {p}_is_state_nation = yes }} country_event = {{ id = {ns}.1 days = 1 }} }}",
-        "\t\t}",
-        # The AI musters when it is in a standoff or at war, or a neighbour already has; rarely otherwise.
-        "\t\tai_will_do = {", "\t\t\tbase = 1",
-        f"\t\t\tmodifier = {{ factor = 8 has_idea = {STANDOFF} }}",
-        "\t\t\tmodifier = { factor = 5 has_war = yes }",
-        f"\t\t\tmodifier = {{ factor = 3 any_neighbor_country = {{ has_idea = {SPIRIT} }} }}",
-        "\t\t\tmodifier = { factor = 0.5 has_stability < 0.4 }", "\t\t}", "\t}", "}"])
+    # One decision per muster, so each can cost more than the last (a decision's cost is a fixed number). In the
+    # fourth observer run a yearly muster with no cap reached 153 militia divisions by mid-1938, eight in one state.
+    costs = s["costs"]
+    blocks = [f"{cat} = {{"]
+    for k, cost in enumerate(costs):
+        dec = f"{p}_call_out_the_militia" + (f"_{k + 1}" if k else "")
+        blocks += [
+            f"\t{dec} = {{", "\t\ticon = generic_military",
+            f"\t\tvisible = {{ " + (f"check_variable = {{ {COUNT} = {k} }}" if k else
+                                     f"NOT = {{ check_variable = {{ {COUNT} > 0 }} }}") + " }",
+            f"\t\tavailable = {{ NOT = {{ has_idea = {SPIRIT} }} has_manpower > {s['manpower'] * s['divisions'] - 1} }}",
+            f"\t\tcost = {cost}", "\t\tfire_only_once = no",
+            "\t\tcomplete_effect = {",
+            f"\t\t\t{raise_units(s['divisions'])}",
+            f"\t\t\tevery_neighbor_country = {{ limit = {{ {p}_is_state_nation = yes }} country_event = {{ id = {ns}.1 days = 1 }} }}",
+            "\t\t}",
+            # The AI musters only when threatened: in a standoff, at war, or next to a state that has mustered.
+            "\t\tai_will_do = {", "\t\t\tbase = 0",
+            f"\t\t\tmodifier = {{ add = 8 has_idea = {STANDOFF} }}",
+            "\t\t\tmodifier = { add = 5 has_war = yes }",
+            f"\t\t\tmodifier = {{ add = 3 any_neighbor_country = {{ has_idea = {SPIRIT} }} }}",
+            "\t\t\tmodifier = { factor = 0.5 has_stability < 0.4 }", "\t\t}", "\t}"]
+        nth = ["", "Again", "a Third Time"][k] if k < 3 else f"({k + 1})"
+        c.loc += [f' {dec}: "Call Out the Militia{(" " + nth) if nth else ""}"',
+                  f' {dec}_desc: "Raise {s["divisions"]} militia divisions from the unemployed and the county rifle clubs. '
+                  f'Every neighbouring state will hear of it and may answer in kind. A state can call out its militia '
+                  f'{len(costs)} times in all, counting answers to its neighbours, and each time costs more."']
+    blocks.append("}")
+    text = "\n".join(blocks)
     c.emit(f"common/decisions/{p}_militia.txt", text + "\n")
     c.check_script(text, "tools/militia.py decisions")
-    c.loc += [f' {dec}: "Call Out the Militia"',
-              f' {dec}_desc: "Raise {s["divisions"]} militia divisions from the unemployed and the county rifle clubs. '
-              f'Every neighbouring state will hear of it and may answer in kind."']
 
     ev = "\n".join([
         f"add_namespace = {ns}\n", "country_event = {", f"\tid = {ns}.1", f"\ttitle = {ns}.1.t", f"\tdesc = {ns}.1.d",
@@ -81,10 +94,11 @@ def build(c) -> None:
         "\t\tai_chance = { base = 25 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.8 } } "
         f"modifier = {{ factor = 3 has_idea = {STANDOFF} }} modifier = {{ factor = 0 has_idea = {SPIRIT} }} "
         f"modifier = {{ factor = 0 has_manpower < {s['manpower'] * s['answer_divisions']} }} }}",
-        f"\t\ttrigger = {{ NOT = {{ has_idea = {SPIRIT} }} }}",
+        f"\t\ttrigger = {{ NOT = {{ has_idea = {SPIRIT} }} NOT = {{ check_variable = {{ {COUNT} > {len(costs) - 1} }} }} }}",
         # Checked again here: several neighbours can muster on one day, and the option's trigger is read when the
         # events arrive, before any answer has added the spirit.
-        f"\t\tif = {{ limit = {{ NOT = {{ has_idea = {SPIRIT} }} }} {raise_units(s['answer_divisions'])} }}", "\t}",
+        f"\t\tif = {{ limit = {{ NOT = {{ has_idea = {SPIRIT} }} NOT = {{ check_variable = {{ {COUNT} > {len(costs) - 1} }} }} }} "
+        f"{raise_units(s['answer_divisions'])} }}", "\t}",
         "\toption = {", f"\t\tname = {ns}.1.b", "\t\tai_chance = { base = 35 }", "\t\tadd_war_support = 0.02", "\t}",
         "\toption = {", f"\t\tname = {ns}.1.c", "\t\tai_chance = { base = 40 }", "\t\tadd_stability = 0.01", "\t}",
         "}\n"])

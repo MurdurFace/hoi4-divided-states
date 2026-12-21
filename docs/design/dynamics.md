@@ -211,7 +211,8 @@ the AI's `strength_ratio` weights little to go on and give states no reason to a
   Texas has 37, New York 41, Nevada and New Hampshire 2 each.
 - **Calling out the militia (built in 0.5.0, untested in game).** A Militia decision raises two militia divisions
   (poorly armed infantry) for manpower, political power and a year of "Militia Under Arms" (less stability and factory output, more war
-  support). It is cheaper during a standoff. Each neighbouring state is told and answers: raise its own militia,
+  support). A state can muster three times in all, answers included, for 40, 80 and 120 political power: uncapped,
+  the fourth observer run reached 153 militia divisions by mid-1938. Each neighbouring state is told and answers: raise its own militia,
   protest, or keep calm. This is the arms race: one state's muster gives its neighbours a reason to muster, and a
   state with more men on the line is likelier to press, hold and escalate its disputes.
 - **Regional units (0.6).** Named templates built from base-game unit types where a dossier supports them: the
