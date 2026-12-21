@@ -208,7 +208,7 @@ def build(c) -> None:
                 f"set_global_flag = {{ flag = {flag(did, 'truce_wait')} value = 1 days = 14 }} country_event = {{ id = {ns}.{i * 10 + 4} }} }} "
                 f"if = {{ limit = {{ surrender_progress > {s['sue_progress']} "
                 f"NOT = {{ has_country_flag = {flag(did, 'no_surrender')} }} NOT = {{ has_country_flag = {flag(did, 'asked')} }} }} "
-                f"set_country_flag = {{ flag = {flag(did, 'asked')} days = 14 }} country_event = {{ id = {ns}.{i * 10 + 5} }} }} }}")
+                f"set_country_flag = {{ flag = {flag(did, 'asked')} value = 1 days = 14 }} country_event = {{ id = {ns}.{i * 10 + 5} }} }} }}")
         weekly.append(f"\tif = {{ limit = {{ has_global_flag = {flag(did, 'war')} OR = {{ tag = {a} tag = {b} }} }} {vs(did, check)} }}")
     weekly.append("}\n")
     eff.append("\n".join(weekly))
@@ -431,7 +431,7 @@ def build(c) -> None:
             option(f"{ns}.{e + 5}.a", "base = 60 modifier = { factor = 3 surrender_progress > 0.5 }", vs(did, concede)),
             # Refusing holds for 60 days, so a state that would not concede early is asked again as the front breaks.
             option(f"{ns}.{e + 5}.b", "base = 40",
-                   f"set_country_flag = {{ flag = {flag(did, 'no_surrender')} days = 60 }}", "add_war_support = 0.05")]))
+                   f"set_country_flag = {{ flag = {flag(did, 'no_surrender')} value = 1 days = 60 }}", "add_war_support = 0.05")]))
         c.loc += [f' {ns}.{e + 5}.t: "{n}: The Front Is Breaking"',
                   f' {ns}.{e + 5}.d: "Our lines will not hold much longer. If we give up {n.removeprefix("The ")} now, the enemy will make peace. '
                   f'If we fight on, we may lose everything."',

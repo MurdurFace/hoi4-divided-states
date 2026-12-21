@@ -200,7 +200,7 @@ def build(c) -> None:
         ev.append("\n".join([
             "country_event = {", f"\tid = {eid}", f"\ttitle = {eid}.t", f"\tdesc = {eid}.d",
             "\tpicture = GFX_report_event_generic_rally", "\tis_triggered_only = yes",
-            f"\timmediate = {{ set_country_flag = {{ flag = {p}_movement_demand_pending days = 120 }} }}",
+            f"\timmediate = {{ set_country_flag = {{ flag = {p}_movement_demand_pending value = 1 days = 120 }} }}",
             "\toption = {", f"\t\tname = {eid}.a", "\t\tai_chance = { base = 30 }",
             f"\t\tset_politics = {{ ruling_party = {ideo} elections_allowed = {ELECTIONS[ideo]} }}",
             "\t}",
