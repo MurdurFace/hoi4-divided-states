@@ -782,7 +782,9 @@ Alongside section 10's targets for 1936 to 1942, which stay:
 
 Chosen on 21 December 2026: **A3** (only the loser may reopen a dispute decided by war, after five years), **B1**
 (subject at the second defeat from 1940, annexation from the third), **C1** (members stand aside unless Washington
-calls them) and **D1** alone (admission by consent; no subject stage, no war of reunion, nothing new for Columbus).
+calls them) and **D1** alone (admission by consent; no subject stage, no war of reunion, nothing new for Columbus). Also
+decided: a stake ladder keeps its exception to A3, so a winner that took one rung may press for the next after
+`rematch_days` while the loser still holds one.
 
 ### 12.7 Built in 0.7 (untested in game)
 
