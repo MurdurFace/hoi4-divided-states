@@ -203,6 +203,7 @@ def build(c) -> None:
             "\toption = {", f"\t\tname = {eid}.b", "\t\tai_chance = { base = 70 }",
             "\t\tadd_stability = -0.10",
             f"\t\tsubtract_from_variable = {{ var = {var(mid)} value = 15 }}",
+            f"\t\tclamp_variable = {{ var = {var(mid)} min = 0 max = 100 }}",
             f"\t\t{p}_movements_update_drift = yes",
             "\t}", "}\n"]))
         c.loc += [f' {eid}.t: "{m["name"]} Demands Power"',
