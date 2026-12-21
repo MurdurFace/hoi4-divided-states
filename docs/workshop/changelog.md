@@ -25,6 +25,8 @@ Paste the newest entry into the Workshop change notes box when uploading.
   consulate, sign a trade agreement, invite a military mission and finally align, each step needing the patron's
   consent. A military mission or alignment gives the state's neighbours a war goal on it, and Washington the chance
   to take one too. A coup that brings in a government sharing a patron's ideology can set a state to seek one.
+- A war between states that no dispute started ends after a year, and a state that collapses in one is not
+  annexed.
 
 ## 0.5.0 — disputes, divisions and changing governments
 

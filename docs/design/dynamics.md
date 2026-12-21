@@ -498,6 +498,13 @@ agenda is set when a coup or a suspended constitution brings in such a governmen
 patron of that ideology. Not built: the patrons' great-power ideology checks beyond the four base ideologies, and
 any Mexican oil quarrel.
 
+After the second 0.6 run, where Michigan went from consulate to military mission in two months and Illinois fought
+it from early 1938 to 1941: a patron step can be asked 180 days after the last was granted, the Monroe war goals
+expire after 180 days unused and Washington's after a year, and any war between states that no dispute started ends
+in a white peace for both sides after a year (`war_limit_days` in `data/disputes.toml`, timed from the game's
+`on_declare_war`). A state that capitulates in such a war gets a white peace with every state it was fighting, as in
+a dispute war, so no state is annexed outside the disputes either.
+
 ## 10. Build order and targets
 
 **0.5:** `data/disputes.toml` with the grade A and B disputes and the shared divisions; the map splits for
