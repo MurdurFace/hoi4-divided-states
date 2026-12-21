@@ -2,6 +2,19 @@
 
 Paste the newest entry into the Workshop change notes box when uploading.
 
+## 0.7.0 (draft, untested)
+
+- A dispute won by war stays won: the winner never presses it again and the loser can only reopen it after five
+  years. In 0.6 every dispute reopened after two years, so the same wars were fought again and again.
+- A territory dispute can be fought over a ladder of regions, one war at a time, ready for the regional map.
+- From 1940 a state that collapses in war a second time can be made the winner's subject state, and from the third
+  time annexed. A player's state is only ever annexed if its player accepts.
+- The Union Compact no longer goes to war across the continent when one of its members fights a border war. The
+  other members stand aside, and Washington chooses: demand an armistice, bring the whole Compact in, or leave the
+  two to settle it.
+- Once the Union is proclaimed, Washington can offer one state a year admission to the restored Union, spending its
+  legitimacy, and the state decides whether to enter.
+
 ## 0.6.0 — agendas, arbitration and foreign patrons
 
 - Every state now has an agenda from its research file: survive, restore the Union, expand, build a bloc or join

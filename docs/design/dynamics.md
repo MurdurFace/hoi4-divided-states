@@ -634,8 +634,9 @@ Each open question was settled in favour of the more dynamic option.
 
 ## 12. Consolidation (0.7)
 
-Status: **design, waiting on the choices in section 12.6; nothing built.** Built on branch `dev-0-7-consolidation`
-alongside the regional map ([regions.md](regions.md)), which is built on its own branch; the two meet in `stake`.
+Status: **choices made (A3, B1, C1, D1; section 12.6) and built (0.7.0 draft, untested in game; section 12.7).**
+Built on branch `dev-0-7-consolidation` alongside the regional map ([regions.md](regions.md)), which is built on its
+own branch; the two meet in `stake`.
 
 ### 12.1 What the fourth 0.6 run showed
 
@@ -778,3 +779,40 @@ Alongside section 10's targets for 1936 to 1942, which stay:
 | B | What repeated defeat brings from 1940 | B1: subject at the second, annexation from the third |
 | C | Compact members' dispute wars | C1: members stand aside unless Washington calls them, with an armistice demand |
 | D | Reunion after the proclamation | D1 and D4: admission by consent paid in legitimacy, for Columbus too |
+
+Chosen on 21 December 2026: **A3** (only the loser may reopen a dispute decided by war, after five years), **B1**
+(subject at the second defeat from 1940, annexation from the third), **C1** (members stand aside unless Washington
+calls them) and **D1** alone (admission by consent; no subject stage, no war of reunion, nothing new for Columbus).
+
+### 12.7 Built in 0.7 (untested in game)
+
+- **Stake ladders** (`tools/disputes.py`): `stake` in `data/disputes.toml` takes one state or a list. Pressing claims,
+  and escalating declares war over, the first stake on the list the other side holds; the winner takes that one, and
+  a side can press only while the other holds a stake. No dispute has a list yet; the regional map's stakes add them.
+- **Decided by war** (A3): a dispute won by war (armistice, concession or capitulation) is never pressed again by the
+  winner (`dsa_dsp_<id>_satisfied`), and by the loser only after `revenge_days` (1825; `dsa_dsp_<id>_humbled`). One
+  exception keeps ladders alive: when the winner took a rung and the loser still holds one, the winner may press for
+  the next after `rematch_days`, as before. A draw, a compact, an award or a claim given way to reopens as in 0.6.
+- **Repeated defeat** (B1): from `defeats_from` (1940.1.1) every capitulation in a war between states, a dispute war
+  or any other, adds to `dsa_defeats`. The capitulation guard still makes peace at once; then, from `subject_at` (2),
+  the winner (in a war outside the disputes, a neighbouring state at war with the loser) is sent `dsa_terms.1`: make
+  it a subject (while it has fewer than `max_subjects`, 2), annex it from `annex_at` (3), or let it go. The loser
+  answers: a subject leaves its bloc, joins the winner's faction and starts its count again (`dsa_terms.2`); a state
+  to be annexed accepts the union, or, if a human plays it, may submit as a subject instead (`dsa_terms.3`). The AI
+  winner takes a subject three times in four at the second defeat, annexation twice in three at the third, and a
+  third as often against a loser much stronger than itself.
+- **The Compact stands aside** (C1): when a dispute war starts with a Compact member as a party, every other member,
+  Washington included, makes peace with the other side at once and again each week (`dsa_dsp_<id>_release`), and
+  Washington is sent "A Member at War" (`dsa_arbitration.<n>4`): demand an armistice of the attacker for
+  `armistice_cost` (50) political power, bring the whole Compact in for `defend_cost` (100), which stops the release
+  (`add_to_war`; +3 legitimacy if the member wins, −5 if it loses), or leave them to it (−3). The attacker answers the
+  demand (`.<n>5`): accept, closing the dispute as a compact would (+2), or refuse (−3). The AI demands an armistice
+  three times in four with the political power for it, and brings the Compact in mostly against an attacker that is
+  not democratic. The 0.6 mediation event stays for two recognising states outside the Compact.
+- **Admission by consent** (D1, `tools/federal.py`): after the proclamation Washington can "Offer Admission to the
+  Union" once a year (`admit_cooldown`) at 80 legitimacy or more, spending 15 whether or not the offer is accepted. It
+  goes to a state at peace and no one's subject that has been in the Compact for two years or recognised Washington
+  for three, and shares Washington's ideology (any non-aligned state if Washington is not democratic); restorers
+  first. The state accepts (annexed into the Union with its troops) or declines and is not asked for two years
+  (`dsa_compact.3`). The AI accepts about three times in five with the "restore" agenda, three in ten with "survive"
+  or "join a bloc", one in twenty otherwise, twice as often under 0.3 stability.
