@@ -370,7 +370,8 @@ def build(c) -> None:
                         "\t\tcomplete_effect = {",
                         f"\t\t\tset_global_flag = {{ flag = {flag(did, 'arbitration')} value = 1 days = 180 }}",
                         f"\t\t\tFED = {{ country_event = {{ id = {ans}.{i * 10 + 1} days = 1 }} }}", "\t\t}",
-                        f"\t\tai_will_do = {{ base = 4 modifier = {{ factor = 3 {strength(them, '<', 0.8)} }} "
+                        # Base 4 until the second 0.6 run, where it was used once in 1936 and 1937.
+                        f"\t\tai_will_do = {{ base = 10 modifier = {{ factor = 3 {strength(them, '<', 0.8)} }} "
                         f"modifier = {{ factor = 0.3 {strength(them, '>', 1.3)} }} {MEEK} }}", "\t}"]
                 c.loc += [f' {name}: "Send It to Washington: {d["name"]}"',
                           f' {name}_desc: "Both we and [{them}.GetName] recognise the Provisional Government. Ask Washington to '
@@ -420,12 +421,20 @@ def build(c) -> None:
             # Giving way, backing down and accepting compacts were lowered after the eighth observer run: in 1939 and
             # 1940 most reopened disputes were given up within hours of the claim, and only two of ten became wars.
             option(f"{ns}.{e + 1}.c", "base = 5 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.5 } } " + MEEK,
-                   vs(did, lambda us, them, did=did: win(did, them, us)))]))
+                   vs(did, lambda us, them, did=did: win(did, them, us))),
+            # Answer the claim by sending it to Washington, when both sides recognise it. Most 1936 claims were given
+            # way to within days in the second 0.6 run, before anyone thought of arbitration.
+            *([option(f"{ns}.{e + 1}.arb", "base = 20 modifier = { factor = 2 strength_ratio = { tag = FROM ratio < 0.8 } } " + MEEK,
+                      f"trigger = {{ country_exists = FED has_country_flag = {REC} FROM = {{ has_country_flag = {REC} }} "
+                      f"NOT = {{ has_global_flag = {flag(did, 'arbitration')} }} }}",
+                      f"set_global_flag = {{ flag = {flag(did, 'arbitration')} value = 1 days = 180 }}",
+                      f"FED = {{ country_event = {{ id = {ans}.{e + 1} days = 1 }} }}")] if fed else [])]))
         c.loc += [f' {ns}.{e + 1}.t: "{n}: [From.GetName] Presses a Claim"',
                   f' {ns}.{e + 1}.d: "{d["desc"]} Now [From.GetNameDef] has laid formal claim to what is ours and demands an answer."',
                   f' {ns}.{e + 1}.a: "Our claim is the older one."',
                   f' {ns}.{e + 1}.b: "Propose a compact."',
-                  f' {ns}.{e + 1}.c: "Let them have it."']
+                  f' {ns}.{e + 1}.c: "Let them have it."',
+                  f' {ns}.{e + 1}.arb: "We will put it to Washington."']
         # .2 FROM put the Guard on the line
         ev.append(event(e + 2, "standoff", [
             option(f"{ns}.{e + 2}.a", "base = 60 modifier = { factor = 0.2 strength_ratio = { tag = FROM ratio < 0.6 } } "

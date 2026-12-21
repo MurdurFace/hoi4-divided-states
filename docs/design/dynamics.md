@@ -370,8 +370,11 @@ built yet: "seek a patron".
   recognises freely only with the "restore" agenda; a survive, join or build state does it only while a neighbour
   presses a claim on it, and an expander never does. The Compact invitation is weighted by agenda too. In the 0.5
   release run one state of 48 recognised Washington; in the first 0.6 run, with a weight for every survive and join
-  state and +5 legitimacy each, 26 did within five days and Washington proclaimed the Union in March 1936. A
-  recognition is now worth +3.
+  state and +5 legitimacy each, 26 did within five days and Washington proclaimed the Union in March 1936. In the
+  second, at +3 each and +0.1 a month per recognising state, 17 recognised by September 1936 and Washington reached
+  100 in October. A recognition is now worth +1 and 0.02 a month. A state that recognises Washington after the
+  Compact is convened is invited at once (it invited only once before, so the Compact stayed at four members), and a
+  state answering a claim from another recognising state can send it to Washington straight away.
 - **A rival restorer: Columbus** (decision 1). Ohio's Columbus Restoration (**design**, [OHI]) becomes a
   playable second road back to the Union, built in 0.6. Ohio claims to be the lawful successor to the Union's forms
   and competes with Washington for the same recognitions: a state that recognises one cannot recognise the other.
