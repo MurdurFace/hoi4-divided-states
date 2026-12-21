@@ -673,6 +673,10 @@ Settled on 2026-12-21.
 5. **The proclamation thresholds count member nations**, not map states, so 16 and 8 stay as tuned.
 6. **Design splits are researched first.** Every split marked **design** is confirmed or redrawn by the regions pass
    on the dossiers before it goes into game data. Done: see section 9.
+7. **Regions are judged by significance, not size:** a region exists because it matters politically, militarily or
+   economically (a political base, a capital, industry, a base or a dispute stake), and its buildings and victory
+   points follow that significance, not its population. A large region that is one coherent interest stays whole;
+   a stake region should be the thing the dispute is about.
 
 ## 8. Native nations
 
@@ -748,9 +752,12 @@ Every dossier now has a section 12 with every 1930 county assigned to a region a
 matches the census total (Idaho is one person short). Most regions were confirmed, some redrawn, none merged, and
 every dispute stake survived. Points that need a decision before building:
 
-1. **Oversized regions:** Mississippi's Hills and Capital (51 percent), Georgia's Atlanta and the Piedmont (51),
-   West Virginia's Kanawha (55), Texas's Red River and the Plains (now all of West Texas). Accept, or redraw inside
-   the cap.
+1. **Size is not a reason to redraw** (decision 7). Judged on significance, Mississippi's Hills and Capital (one
+   political base, Bilbo's hill farmers, around the capital), Georgia's Atlanta and the Piedmont (the rail hub,
+   the fall-line cities and Fort Benning, balanced politically by South Georgia's county unit vote) and West
+   Virginia's Kanawha (the capital, the chemical valley and the mine-war counties) each hold together and stay.
+   Texas's Red River and the Plains is the exception: as the stake of a river-bank dispute it now carries all of
+   West Texas, the Panhandle and the Permian oil, which makes the prize far larger than the grievance.
 2. **Delaware's capital region** is Kent and Sussex (Dover), not the region carrying both disputes.
 3. **Anachronistic names** to replace: Acadiana, the Midlands, the Triangle and Triad, Lansing's "Southern Tier",
    South Coast (the Old Colony), Central Jersey.
