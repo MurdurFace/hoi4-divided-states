@@ -631,3 +631,150 @@ Each open question was settled in favour of the more dynamic option.
    expansion's feature does the job better, such as faction goals and upgrades or intelligence operations, the
    script uses it behind an expansion check. Expansion checks must be tested in multiplayer, since the standards
    forbid anything that can differ between machines.
+
+## 12. Consolidation (0.7)
+
+Status: **design, waiting on the choices in section 12.6; nothing built.** Built on branch `dev-0-7-consolidation`
+alongside the regional map ([regions.md](regions.md)), which is built on its own branch; the two meet in `stake`.
+
+### 12.1 What the fourth 0.6 run showed
+
+The fourth 0.6 run (AI only, 1936 to December 1954) kept 1936 to 1942 as wanted and then stood still for twelve
+years:
+
+- **Nothing consolidates.** No state was annexed and only Toledo changed hands (to Michigan, November 1938). Wars
+  were won again and again to no effect: Michigan beat Wisconsin over Green Bay three times, Pennsylvania took a
+  dockyard from Delaware twice, and New Jersey and New York capitulated in five wars between 1944 and 1951 and came
+  back each time. The capitulation guard (section 10) turns every collapse into a lost dispute and a white peace.
+- **The Compact makes every member's quarrel continental.** Its fifteen members run from New Hampshire to Oregon.
+  In the autumn of 1938 Washington state escalated the Columbia against Oregon and Michigan the Toledo Strip against
+  Ohio, both Compact members, and all fourteen members and Washington joined: about fifty pairs of states at war.
+  The same happened over Share Our Wealth (Louisiana against Mississippi, 1942), West Florida (Alabama against
+  Florida, which brought in the Oil Compact, 1945), the Columbia again in 1943, 1952 and 1953, and Deseret in 1954.
+  A member against a member cannot happen: escalation already needs the two to leave a shared bloc first.
+- **The proclaimed Union has nowhere to go.** Washington proclaimed in July 1937 and sat at 100 legitimacy almost to
+  1954 with cores on every state and nothing that used them. Legitimacy past the proclamation buys nothing.
+
+What is wanted: about two to three dispute wars a year, each of which changes something that lasts, and no runaway
+conqueror. The answers below keep the 1936 to 1939 guards and let consequences grow from 1940.
+
+### 12.2 Wars that settle something
+
+**Stakes move, and a stake can be a ladder.** A territory dispute with a `stake` already hands the stake state to
+the winner (section 10). Today only three disputes have one, because only three states are split; the regional map
+gives every territory dispute and grade C claim a stake region ([regions.md](regions.md) section 4). This branch
+makes `stake` accept a list as well as one state: the war is fought over the first stake the defender still holds,
+and the winner takes that one only. Texas's claim to the 1836 borders can then run Little Texas, Raton and the Rio
+Grande heartland one war at a time, as regions.md proposes. A single number keeps working, so the regions branch's
+data merges unchanged. Prize and water disputes keep their building and water rights.
+
+**A dispute decided by war stays decided** (choice A). Today any dispute won, lost or abandoned reopens after two
+years (`rematch_days`), which is why Wisconsin could lose Green Bay three times. Options:
+
+- **A1, closed for good** (recommended). A dispute won by war (armistice, concession or capitulation) never opens
+  again, except that a stake ladder moves on to its next rung after `rematch_days`. A dispute settled without war
+  (given way, backed down, awarded, compact) reopens as now. With about 45 wars to 1954 against 28 disputes and
+  their extra rungs, the quarrels thin out by the late 1940s, which is what consolidation looks like.
+- **A2, closed for ten years**, then either side may press it again.
+- **A3, revenge only.** Only the loser may press it again, after five years; the winner is satisfied.
+
+**Defeat accumulates** (choice B). Each state counts its capitulations in dispute wars and other state wars from
+1 January 1940 (`dsa_defeats`). Before 1940 nothing changes: the guard turns every capitulation into a lost dispute.
+From 1940, at the threshold, the winner is sent "Terms for [loser]" in place of the automatic white peace:
+
+- **Make it a subject.** The loser becomes the winner's puppet (the base game's subject), leaves its bloc, and
+  joins the winner's faction if there is one. It keeps its government, its decisions and its player. A subject that
+  later wins its independence back starts its count again.
+- **Annex it.** The loser's states pass to the winner, the base game's annexation. Never offered against a state a
+  human plays: a player's state can be made a subject but is only annexed if its player accepts in the event they
+  are sent ("Accept the union" or "Submit as a subject").
+- **Be generous.** A lost dispute and a white peace, as now.
+
+Options for the threshold and the outcome:
+
+- **B1, subject at the second defeat, annexation from the third** (recommended). New Jersey and New York would
+  have become subjects in 1945 and 1946 and been annexable from 1947. The AI winner chooses subject three times in
+  four at the second, annexation twice in three at the third, and less often against a much larger loser.
+- **B2, annexation from the second defeat.** Faster consolidation; more risk of a snowballing winner.
+- **B3, forced into the winner's bloc only.** The loser joins the winner's faction (leaving its own), and the map
+  never changes colour. Gentlest, but blocs consolidate rather than states.
+
+Whatever is chosen, a winner can hold at most two subjects from terms at once, so a single strong state cannot
+swallow its region in a decade. Washington as a winner is offered the same terms, and a state it annexes joins the
+proclaimed Union.
+
+### 12.3 The Compact and its members' wars
+
+A dispute war is a border war between two states and their neighbours' blocs. The Union Compact is a continental
+faction with one leader who never changes, so the base game calls all fifteen members into any war against one of
+them (choice C). Options:
+
+- **C1, members stand aside unless Washington calls them** (recommended). When a dispute war starts and either
+  party is in the Compact, every other member, Washington included, makes peace with the other side within the week
+  (the same white peace the dispute's end uses, checked weekly so a member that is called in again is taken out
+  again). Washington is sent "A Member at War":
+  - **Demand an armistice** (50 political power). The attacker is sent the demand: accept, and the dispute closes
+    as by compact and Washington gains as for a mediation; or refuse, and Washington loses legitimacy as for
+    standing aside and the war goes on between the two. The AI attacker accepts in proportion to the Compact's
+    strength against its own.
+  - **Defend the member** (100 political power). Washington and every member join the war on the member's side
+    (`add_to_war`), as in 0.6 but chosen. Legitimacy +3 if the member wins, −5 if it loses. The AI defends rarely:
+    against a fascist, communist or foreign-aligned attacker, or one at war with Washington before.
+  - **Leave it to them.** The member fights alone; legitimacy −3, as standing aside costs now.
+
+  The existing "War Between Our Friends" event stays for two recognising states outside the Compact.
+- **C2, the Compact is a shield.** No dispute with a member can become a war: escalation is replaced by a binding
+  award from Washington, and a party that refuses it (an outsider, or a member that leaves the Compact) may then
+  escalate against the member alone, with the Compact standing aside. Quiet, but fifteen states would almost never
+  fight, which works against both two to three wars a year and consolidation.
+- **C3, members stand aside, no event.** C1's release without Washington's choice. Simplest; Washington does
+  nothing with its Compact.
+
+### 12.4 After the proclamation
+
+Proclaiming the Union gives Washington cores on every state and then nothing to do. The answer is reunion, by
+consent first and by force only against states that have refused it (choice D; more than one may be chosen).
+
+- **D1, admission by consent, paid in legitimacy** (recommended). After the proclamation Washington's legitimacy
+  becomes something it spends. "Offer Admission to the Union" (365-day cooldown, 15 legitimacy, needs 80) invites
+  one state that has been in the Compact for two years, or recognised Washington for three, has no war with
+  Washington's members and shares its ideology group (democratic with democratic; any non-aligned or same-ideology
+  government otherwise). The state answers: accept, and it is annexed into the Union with its states, cores and
+  Guard; or decline, and it is not asked for two years. The AI accepts at about 60 percent with the "restore"
+  agenda, 30 with "survive" or "join a bloc", 5 with "build" or "expand", higher when it is losing a war or under
+  0.3 stability. Washington gains about 25 legitimacy a year from its Compact of fifteen and its decisions, so the
+  cooldown, not legitimacy, sets the pace of one state a year, so the Union might hold six to twelve states by 1954 in an AI game. A player decides for their own state.
+- **D2, the ladder of [FED.md](FED.md) section 3.2.** Admission goes through a subject stage: an accepting state
+  first becomes a Member State (Washington's puppet, its own government and army kept), and after two years as one,
+  with legitimacy at 80, Washington can federate it (annexation) by decision, which the member's player must
+  accept. Slower and closer to FED.md; it needs the base game's puppet rules to sit well with the Compact faction.
+- **D3, a war of reunion.** From 1940 Washington can declare a war of reunion on a neighbour of its Union that
+  rejected it, defied an award or attacked a member (30 legitimacy, one at a time, two years between). The war is
+  exempt from the year limit, and a capitulation in it ends with annexation (or a subject, if the loser is a human
+  player and refuses union), the one place outside choice B where a state can be conquered. Legitimacy then falls by
+  10 if the war is lost.
+- **D4, Columbus the same way.** If Ohio proclaims, it gets D1 (or D2) for its own compact, paid in its own
+  legitimacy, and admitted states join the Restored Union. Columbus claims no state that has not consented, so it
+  gets no war of reunion. The two-Union crisis (section 7) is unchanged.
+
+### 12.5 Targets for the 0.7 observer runs
+
+Alongside section 10's targets for 1936 to 1942, which stay:
+
+- Two to three dispute wars a year over the run, and from 1940 at least half of them change something that
+  lasts: a stake, a subject, an annexation or a dispute closed for good.
+- At least two stakes change hands by 1942 (with the regional map), and at least one state is a subject or
+  annexed by 1950.
+- No Compact member's dispute war brings in more than its two parties, their blocs and, if it chose to defend,
+  Washington's Compact.
+- A proclaimed Union admits between three and twelve states by 1954, and no single state other than the Union
+  holds more than eight of the 48.
+
+### 12.6 Choices for the user
+
+| | Question | Recommended |
+| --- | --- | --- |
+| A | What happens to a dispute won by war | A1: closed for good, except that a stake ladder moves to its next rung |
+| B | What repeated defeat brings from 1940 | B1: subject at the second, annexation from the third |
+| C | Compact members' dispute wars | C1: members stand aside unless Washington calls them, with an armistice demand |
+| D | Reunion after the proclamation | D1 and D4: admission by consent paid in legitimacy, for Columbus too |
