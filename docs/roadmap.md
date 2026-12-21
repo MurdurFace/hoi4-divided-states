@@ -1,0 +1,116 @@
+# Roadmap: 0.7 to 1.0
+
+Status: **agreed 21 December 2026**, after the 0.6.0 release. It replaces the release order in the
+README's "Roadmap for the first release" and in [design/dynamics.md](design/dynamics.md) section 10, which put
+Washington's tree in 0.7.
+
+**1.0 means the lower 48 are finished as a game:** every system the design notes promise is built and balanced,
+Washington and ten states have their own trees, every other state meets the shared-tree standard
+(below), and the whole passes observer and multiplayer tests. Alaska, Hawaii, Canada, Mexico, the Caribbean and
+the Pacific stay later expansions, as the README's scope table says.
+
+**The ten state trees before 1.0:** Texas (0.7), Louisiana (0.8), Georgia and Ohio (0.9), New York and Pennsylvania
+(0.10), Illinois and Michigan (0.11), California and Virginia (1.0). The first five are the most game-changing starts
+(dynamics.md section 10); the next five are the tier 1 and 2 states whose dossiers ask for a full tree, so every
+regional power has its own by 1.0. Version numbers run 0.9, 0.10, 0.11, then 1.0.
+
+Each release follows the same pattern: build on branches, merge into `dev/0.x.0`, observer runs until the targets
+hold, then release. Targets are in [standards.md](standards.md) section 3 and [design/dynamics.md](design/dynamics.md)
+section 10.
+
+## 0.7: the regional map (in progress)
+
+Built on four branches, none tested in game yet:
+
+| Work | Branch | Design |
+| --- | --- | --- |
+| Large states split into regions; dispute stakes cut out of the map as regions | `claude/dev-0-7-0-8bfab5` | [design/regions.md](design/regions.md) |
+| Six secession movements (Absaroka, Jefferson, Sequoyah, Iron Range, Egypt, New York City); the Navajo as a nation; Native research | same | [design/movements.md](design/movements.md), regions.md section 8 |
+| Consolidation: wars settle disputes, defeat accumulates from 1940, the Compact stands aside from members' border wars, admission to the Union by consent | `claude/dev-0-7-consolidation-2c1237` | dynamics.md section 12 |
+| The first unique tree: Texas, and `shared_focus` support in the generator | `claude/dev-0-7-texas-tree-b7fce7` | design/TEX_tree.md |
+| Mexico and Canada research (dossiers and a foreign disputes design, nothing built) | `claude/dev-0-7-mexico-canada-f00503` | design/foreign.md |
+
+**To finish:** merge the branches into `dev/0.7.0`; observer runs. **New targets:** zero to two secessions per run;
+some annexation or subjugation after 1940 but no state holding more than a quarter of the lower 48 by 1945; dispute
+wars still two to three a year; the Compact no longer turning border wars continental. Watch the world-war fronts
+between states in the Allies and the Axis, which the one-year limit does not cover.
+
+## 0.8: Washington and its neighbours
+
+- **Washington's own tree and nation** ([design/FED.md](design/FED.md)): the D.C. research dossier FED.md section 9
+  asks for; the three acts (Survive, Reassert, Reunion) with the succession crisis and its five paths; Federal Pay;
+  federal claims (federal property, appeals, retaliation); the autonomy ladder for Compact members; a short
+  Reconstruction tree after the proclamation, which builds on 0.7's admission by consent. Its leaders, advisors and
+  generals to the standards. FED.md's three open questions settled first.
+- **Foreign disputes with Mexico and Canada**, from 0.7's research: the mod's own war goals (the base game's target
+  the empty USA tag), Canada acting through Britain, and Mexico's Cárdenas-Calles struggle as the lore has it.
+- **Balance questions left by 0.6** (regions.md section 10, questions 4 and 5): extremist movements growing where
+  they are out of power, so demands for power can happen; Washington's legitimacy pace against FED.md section 7's
+  targets (the AI reunifying in under 5 percent of games).
+- **Louisiana's tree** (the Long machine and Share Our Wealth).
+
+## 0.9: people and politics
+
+- **Real leaders after a change of government**, for every state and ideology, from the dossiers (standards section
+  8). Today the game invents them. This is the largest research task left: leaders, about six advisors and three to
+  six generals per state.
+- **Historical events**: three to six per state from each dossier's timeline (standards section 7), as a shared
+  event library driven by data, so states without a unique tree get them too.
+- **The left's own road to power**: councils and general strikes, alongside the coups.
+- **Movements in politics**: the shared tree's political paths drawing on movement strength; movement leaders as
+  advisors; movements pulling a state towards a bloc (Share Our Wealth states towards Louisiana's league).
+- **Bloc charters** ([design/blocs.md](design/blocs.md) section 7.2): articles a founder chooses (customs union,
+  joint Guard command, shared currency, mutual defence), and the remaining fault lines (a larger neighbour's pull,
+  resources).
+- **The last four governor portraits.**
+- **Georgia's and Ohio's trees** (Talmadge; the Columbus Restoration).
+
+## 0.10: the industrial North
+
+- **New York's and Pennsylvania's trees**: the two largest states, with machine politics, the industrial unions and
+  the Atlantic yards.
+- **The shared mechanics their trees lean on** where the shared library still lacks them (standards section 9:
+  machine politics, inherited federal installations), so other states gain them too.
+- An observer run with the two largest states on their own trees, to check that no tier 1 state runs away.
+
+## 0.11: the Great Lakes
+
+- **Illinois's and Michigan's trees**: Chicago and downstate, the Black Legion, the auto plants, the Upper
+  Peninsula and the Great Lakes Council.
+- **Follow-ups from the observer runs** of 0.8 to 0.10, before the final balance pass.
+
+## 1.0: the lower 48, finished
+
+- **California's and Virginia's trees** (the Pacific fleet; the Byrd machine and Norfolk), the last two of the ten.
+- **The shared-tree standard** (below) met by every state without a unique tree.
+- **A full balance pass**: at least five observer runs to 1945 meeting standards section 3 (no state annexed before
+  mid-1937; every tier 4 and 5 state past 1938 in half the runs; no state over a quarter of the lower 48 by 1940),
+  dynamics.md section 10 and FED.md section 7.
+- **A multiplayer test** with several players: no desyncs, no event deciding for a player.
+- **Settle standards section 13's open questions**, and the game rule for historical or random AI if wanted.
+- **Workshop page**: in-game screenshots, images, the description rewritten for 1.0; README and CONTRIBUTING brought
+  up to date.
+
+## After 1.0
+
+- **The other unique trees** the dossiers ask for, one or two a release or by contributors in parallel: Alabama,
+  Indiana, Kentucky, Minnesota, Missouri, Montana, New England, New Jersey, Oklahoma, Tennessee, Utah, Washington,
+  West Virginia and Wisconsin.
+- **More secession movements**: Lincoln, Superior, Franklin and Chicago (movements.md, "Not in this release").
+- **Arbitration by Columbus.**
+- **The README's later phases**, Alaska and Hawaii first (their research is done): then Canada and Mexico as full
+  nations, the Caribbean, the Pacific territories.
+
+## The shared-tree standard
+
+Writing a unique tree for every state is not realistic before 1.0, so a state on the shared tree is finished when
+it has, from its dossier: two to four starting spirits with ways out (done since 0.3); its agenda, disputes and
+movements (done); real leaders for each ideology it can reach, advisors and generals (0.9); three to six historical
+events (0.9); and no errors in an observer run. The full checklist in [standards.md](standards.md) section 12 stays
+the bar for unique trees.
+
+## Decided
+
+1. **Ten state trees plus Washington before 1.0** (Washington plus five was the alternative), which adds 0.10 and 0.11.
+2. **Washington's tree in 0.8**, with people and politics in 0.9.
+3. **Alaska and Hawaii after 1.0.**
