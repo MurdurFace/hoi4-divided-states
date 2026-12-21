@@ -61,19 +61,24 @@ line, a dam, a bridge, a Guard division. So disputes come in three kinds:
 **Territory disputes get their own game states where the provinces allow it** (decision 2). A war over the Toledo
 Strip should be a border war for the Toledo Strip, not for all of Ohio: small stakes make wars worth starting,
 can be won or lost in a season, and leave both nations alive. The split uses the same tool as the New England and
-Maryland splits (`data/splits.toml`): new states cut along existing provinces, with no map image editing. First
-candidates, to be checked province by province:
+Maryland splits (`data/splits.toml`): new states cut along existing provinces, with no map image editing. Built in
+0.5 (each part touches the claimant by land, and what is left of the parent stays in one piece):
 
-| Area | Taken from | Disputed with | Basis |
-| --- | --- | --- | --- |
-| The Toledo area | Ohio (state 261, 25 provinces) | MCH | The Toledo Strip [MCH][OHI] |
-| The Idaho panhandle ("Lincoln") | Idaho (state 387, 13 provinces) | WSH, MTA | The Lincoln secession idea [IDA] |
-| The Upper Peninsula | Michigan (state 393, 28 provinces) | WSC | The Green Bay islands and the Superior idea [WSC][MCH] |
-| Kansas City, Missouri side | Missouri | KNS | The metro cut by the state line [KNS][MSO] |
+| State | Provinces | Taken from | Disputed with | Basis |
+| --- | --- | --- | --- | --- |
+| Toledo (1089) | 689, 3685 | Ohio (state 261) | MCH | The Toledo Strip [MCH][OHI] |
+| Upper Peninsula (1090) | 709, 751, 4854, 5205, 10599 | Michigan (state 393) | WSC | The Green Bay islands and the Superior idea [WSC][MCH] |
+| Kansas City (1091) | 10717 | Missouri (state 373) | KNS | The metro cut by the state line [KNS][MSO] |
+
+The Idaho panhandle ("Lincoln") [IDA] was a candidate too, but no dispute is fought over it yet; it waits for the
+secession movements (section 10, "Later"). The Upper Peninsula's population is a rough figure: the Michigan dossier
+gives none.
 
 Where the land in question is smaller than a province (the Twelve-Mile Circle is a river line; the Red River
-bridges are crossings), the dispute is a prize instead. Which game state holds each prize has to be checked against
-the map before scripting.
+bridges are crossings), the war is fought over the other party's state, and the truce rules end it short of
+annexation. What a war wins: the stake state if there is one; for prize disputes and territory disputes with no
+split, one building moved from the loser to the winner (a dockyard for the Portsmouth yard, a civilian factory
+otherwise); for water disputes, "Water Rights Secured" and "Dry Ditches" for two years.
 
 ### 3.2 Data
 
@@ -439,8 +444,10 @@ dispute war (a one-state nation goes from little surrender progress to collapse 
 lost dispute through `on_capitulation_immediate`, before a peace conference can annex. The winner and
 loser get timed spirits for two years. AI
 weights follow `strength_ratio`, and an ai_strategy file has each party antagonise the other while pressing and try
-to conquer it while at war. Parker Dam starts pressed by Arizona. Not built yet: the shared Guard divisions, the map
-splits (every dispute war is fought over the other party's whole state for now), the tier budget, elections,
+to conquer it while at war. Parker Dam starts pressed by Arizona. The Toledo, Upper Peninsula and Kansas City splits
+are stakes: only the side without the state can press and escalate, the war goal is that state alone, and the winner
+takes it. Every other dispute war wins a building or water rights (section 3.1); in the sixth observer run every war
+ended in a white peace with only spirits changing hands. Not built yet: the shared Guard divisions, the tier budget, elections,
 emergency rule and coups.
 
 **0.6:** agendas and their shared-tree branches; bloc acceptance and fault lines; Washington's arbitration; the

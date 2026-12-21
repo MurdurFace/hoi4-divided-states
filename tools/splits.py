@@ -88,8 +88,15 @@ def strip_comments(text: str) -> str:
 def parse_parent(text: str) -> dict:
     clean = strip_comments(text)
     history = block(clean, "history") or ""
-    if re.search(r"\d{4}\.\d+\.\d+\s*=", history):
-        raise SystemExit("Splitting a state with dated history entries is not supported yet")
+    # Dated entries (the base game's 1939 start) are dropped: the mod has only its 1936 bookmark, and
+    # tools/forces.py ignores them for the same reason. Ohio and Michigan carry one each.
+    for m in reversed(list(re.finditer(r"\d{4}\.\d+\.\d+\s*=\s*\{", history))):
+        depth, k = 1, m.end()
+        while depth and k < len(history):
+            depth += history[k] == "{"
+            depth -= history[k] == "}"
+            k += 1
+        history = history[:m.start()] + history[k:]
     buildings = block(history, "buildings") or ""
     province_buildings = {
         int(pid): body.strip() for pid, body in re.findall(r"\b(\d+)\s*=\s*\{([^{}]*)\}", buildings)

@@ -11,6 +11,9 @@ Paste the newest entry into the Workshop change notes box when uploading.
   - After 60 days of standoff, and not before July 1937, a dispute can become a war.
   - After 60 days of war the attacker is offered an armistice, and a side a quarter of the way to surrender can
     concede the dispute to save itself. Both are checked weekly.
+  - A war wins something. Toledo, the Upper Peninsula and Kansas City, Missouri are now states of their own, and
+    winning the Toledo Strip, Green Bay or Kansas City dispute takes that state. Other wars move a factory (a
+    dockyard for the Portsmouth Navy Yard) from the loser to the winner, or the water rights for two years.
   - The winner and loser each get a spirit for two years. A dispute settled by compact stays closed for three years;
     one won or lost by force can be pressed again after two, when the humiliation wears off.
   - Ending a dispute war makes peace between everyone who joined it on either side, so no ally is left fighting.
