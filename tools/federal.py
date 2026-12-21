@@ -48,7 +48,16 @@ def build(c, union_states: list[int]) -> None:
                f"add_to_temp_variable = {{ var = recognising value = 1 }} }}\n"
                f"\tmultiply_temp_variable = {{ var = recognising value = {s['recognition_gain']} }}\n"
                f"\tadd_to_variable = {{ var = {legit} value = recognising }}\n"
-               f"\tclamp_variable = {{ var = {legit} min = 0 max = 100 }}\n}}\n"]
+               f"\tclamp_variable = {{ var = {legit} min = 0 max = 100 }}\n"
+               # The Compact used to invite each state once, when convened, so in the third 0.6 run it stayed at five
+               # members from October 1936 while legitimacy passed the proclamation threshold. Now Washington asks
+               # again once a year every state that recognises it, is in no bloc and has not just declined.
+               f"\tif = {{ limit = {{ is_faction_leader = yes has_country_flag = {p}_compact_convened "
+               f"NOT = {{ has_country_flag = {p}_compact_reinvite_wait }} }}\n"
+               f"\t\tset_country_flag = {{ flag = {p}_compact_reinvite_wait value = 1 days = {s['reinvite_days']} }}\n"
+               f"\t\tevery_country = {{ limit = {{ {p}_is_state_nation = yes has_country_flag = {p}_recognises_washington "
+               f"is_in_faction = no NOT = {{ tag = {FED} }} NOT = {{ has_country_flag = {p}_compact_declined }} }} "
+               f"country_event = {{ id = {p}_compact.1 days = 1 }} }}\n\t}}\n}}\n"]
     c.emit(f"common/scripted_effects/{p}_federal_effects.txt", "\n".join(effects))
 
     trig = (f"{p}_is_union_state = {{\n\tOR = {{\n"
@@ -98,7 +107,8 @@ def build(c, union_states: list[int]) -> None:
     dec += [f"\t{compact} = {{", "\t\ticon = generic_form_nation", f"\t\tallowed = {{ tag = {FED} }}",
             f"\t\tavailable = {{ check_variable = {{ {legit} > {s['compact_threshold'] - 1} }} is_in_faction = no }}",
             "\t\tcost = 50", "\t\tfire_only_once = yes",
-            "\t\tcomplete_effect = {", f"\t\t\tcreate_faction = {p.upper()}_UNION_COMPACT", f"\t\t\tset_country_flag = {p}_compact_convened", f"\t\t\t{invites}", "\t\t}",
+            "\t\tcomplete_effect = {", f"\t\t\tcreate_faction = {p.upper()}_UNION_COMPACT", f"\t\t\tset_country_flag = {p}_compact_convened",
+            f"\t\t\tset_country_flag = {{ flag = {p}_compact_reinvite_wait value = 1 days = {s['reinvite_days']} }}", f"\t\t\t{invites}", "\t\t}",
             "\t\tai_will_do = { base = 20 }", "\t}"]
     c.loc += [f' {compact}: "Convene the Union Compact"',
               f' {compact}_desc: "Invite every state that has recognised Washington into a compact for common defence and a common government, under the old flag."',
@@ -183,7 +193,8 @@ def build(c, union_states: list[int]) -> None:
                      f"\t\ttrigger = {{ is_in_faction = no {FED} = {{ is_faction_leader = yes }} }}",
                      f"\t\t{FED} = {{ add_to_faction = ROOT }}", f"\t\t{add(s['joined'])}", "\t}",
                      "\toption = {", f"\t\tname = {p}_compact.1.b", "\t\tai_chance = { base = 50 }",
-                     f"\t\t{add(s['declined'])}", "\t}", "}\n"]),
+                     f"\t\t{add(s['declined'])}",
+                     f"\t\tset_country_flag = {{ flag = {p}_compact_declined value = 1 days = {s['declined_days']} }}", "\t}", "}\n"]),
           "\n".join(["country_event = {", f"\tid = {p}_compact.2", f"\ttitle = {p}_compact.2.t", f"\tdesc = {p}_compact.2.d",
                      "\tpicture = GFX_report_event_generic_parliament", "\tis_triggered_only = yes",
                      "\toption = {", f"\t\tname = {p}_compact.2.a", "\t}", "}\n"])]
