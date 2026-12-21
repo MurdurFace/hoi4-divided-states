@@ -1,0 +1,60 @@
+# Releasing to the Steam Workshop
+
+The upload is done from the Paradox Launcher, under your own Steam account. Everything before and after it is
+scripted. Launcher menu names change between versions, so the wording below may differ slightly on screen.
+
+## Before each upload
+
+1. Raise `mod_version` in `data/nations.toml` (for example 0.2.0 to 0.3.0).
+2. Add an entry for that version at the top of `docs/workshop/changelog.md`.
+3. Commit everything.
+4. Run `python tools/release.py`. It regenerates the mod, runs every check, and says **Ready** or lists what to fix.
+
+## First upload (creates the Workshop item)
+
+1. Close Hearts of Iron IV and open the Paradox Launcher.
+2. Go to the mods section and choose the option to upload a mod (in launcher version 2 it is under the mod
+   tools, labelled "Upload mod" or similar).
+3. Select **Divided States**. Its description, tags and thumbnail come from `mod/descriptor.mod` and
+   `mod/thumbnail.png`.
+4. Paste the top entry of `docs/workshop/changelog.md` as the change notes, and start the upload.
+5. The first time you publish to the Workshop, Steam asks you to accept the Workshop legal agreement on its
+   website. Until you do, the item stays hidden.
+6. Open the new item on Steam (Workshop, Your Files) and:
+   - set **Visibility** to **Unlisted** (only people with the link can see it) or **Friends only**;
+   - paste the contents of `docs/workshop/description.txt` as the description (it is written in Steam's own
+     formatting);
+   - copy the item's ID from its address: the number after `?id=`.
+7. Put that ID in `data/nations.toml` as `workshop_id = "<the number>"` and commit. Without it, the next upload
+   would create a second Workshop item. (The generator also picks the ID up from the launcher if you forget,
+   and prints a reminder.)
+8. Tag the release: `git tag v0.2.0` then `git push origin v0.2.0`.
+
+## Later uploads (updates the same item)
+
+Same steps, but in the launcher choose to update the existing item instead of creating one. Subscribers get the
+update automatically the next time Steam updates mods.
+
+**Do not update in the middle of a multiplayer campaign.** An update can break saves, and players on different
+versions cannot join the same game until everyone has restarted Steam and the launcher.
+
+## For your group
+
+Share the item's link. Each player subscribes, then in the launcher creates a playset with the same mods in the
+same order, for example:
+1. Divided States
+2. Player-Led Peace Conferences
+3. State Transfer Tool MP Updated
+4. (UPDATED) 50 Building Slots
+
+None of these mods replace each other's files, so the order between them does not matter, but every player
+should use the same list. Each player must also be on the same game version (1.20.x).
+
+Unsubscribe from other mods that change the United States or the map, such as North America Divided, or leave
+them out of the playset.
+
+## Local development copy
+
+Your launcher also lists the local development copy (from `tools/install_dev.py`) under the same name. When
+playing with the group, use the subscribed Workshop copy so your files match everyone else's; disable or delete
+`dsa_dev.mod` in the game's mod folder if the launcher shows two entries.

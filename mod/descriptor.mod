@@ -1,7 +1,9 @@
-version="0.1.0"
+version="0.2.0"
 tags={
 	"Alternative History"
 	"National Focuses"
+	"Map"
 }
 name="Divided States"
+picture="thumbnail.png"
 supported_version="1.20.*"

@@ -142,6 +142,28 @@ def name_list_body(game: Path, source_tag: str) -> str:
     return text[m.end():i - 1]
 
 
+def find_workshop_id(settings: dict) -> str:
+    """The Steam Workshop ID must survive regeneration, or the next upload creates a duplicate page.
+    Taken from data/nations.toml (workshop_id), or else from the remote_file_id the launcher writes into a
+    descriptor after the first upload."""
+    if settings.get("workshop_id"):
+        return str(settings["workshop_id"])
+    candidates = [MOD / "descriptor.mod"]
+    try:
+        from common import user_dir
+        candidates.append(user_dir() / "mod" / f"{settings['file_prefix']}_dev.mod")
+    except SystemExit:
+        pass
+    for c in candidates:
+        if c.exists():
+            m = re.search(r'remote_file_id\s*=\s*"?(\d+)"?', c.read_text(encoding="utf-8", errors="replace"))
+            if m:
+                print(f"Workshop ID {m.group(1)} found in {c.name}: add workshop_id = \"{m.group(1)}\" to "
+                      "[settings] in data/nations.toml so it is kept for good.")
+                return m.group(1)
+    return ""
+
+
 def emit_territory_forces(game: Path, tag: str, n: dict, federal) -> None:
     """A territory that keeps its base game country gets that country's history plus the federal forces
     based on its soil, and the technology their templates need."""
@@ -201,12 +223,18 @@ def main() -> None:
 
     VANILLA_TAGS.write_text("\n".join(sorted(read_vanilla_tags(game))) + "\n", encoding="utf-8", newline="\n")
 
+    workshop_id = find_workshop_id(settings)
     emit("descriptor.mod", (
         f'version="{settings["mod_version"]}"\n'
-        'tags={\n\t"Alternative History"\n\t"National Focuses"\n}\n'
+        'tags={\n\t"Alternative History"\n\t"National Focuses"\n\t"Map"\n}\n'
         f'name="{settings["mod_name"]}"\n'
+        'picture="thumbnail.png"\n'
         f'supported_version="{settings["supported_game_version"]}"\n'
+        + (f'remote_file_id="{workshop_id}"\n' if workshop_id else "")
     ))
+    thumb = ROOT / "assets" / "thumbnail.png"
+    if thumb.exists():
+        emit("thumbnail.png", thumb.read_bytes())
 
     # Split states first: their files replace or add to the base game's, and ownership is applied on top.
     split_states, buildings_txt, split_loc = splits.apply(game, vanilla_states)

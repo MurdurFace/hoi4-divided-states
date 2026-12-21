@@ -33,9 +33,10 @@ If the game is not in a standard Steam location, copy `local.example.toml` to `l
 
 After a game patch, re-run `generate.py` so the state files pick up the base game's changes, then check the result in game.
 
-## Multiplayer
+## Multiplayer and releases
 
-Every player needs identical files. Play from a tagged release, not from a working copy.
+Every player needs identical files, so play from the Steam Workshop release, not from a working copy.
+To publish a release: `docs/workshop/releasing.md` (checks with `python tools/release.py`). Page text and change notes are in `docs/workshop/`.
 
 ## Scope
 
@@ -65,3 +66,9 @@ Until their phase arrives, places outside the lower 48 that the USA held in 1936
 5. Unique focus trees, starting with the states marked "full custom tree" in their dossiers.
    Washington, D.C. (the federal remnant that can rebuild the Union) is a priority here: see `docs/design/FED.md`.
 6. Workshop release.
+
+## Contributing and licence
+
+Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). The research dossiers are working drafts ([docs/research/README.md](docs/research/README.md)).
+
+Tools are MIT-licensed; the mod's original writing and design are CC BY-NC-SA 4.0; game-derived files belong to Paradox Interactive and the flags are public domain. Details: [LICENSE.md](LICENSE.md). Divided States is a fan-made mod, not affiliated with or endorsed by Paradox Interactive.
