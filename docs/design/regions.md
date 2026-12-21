@@ -787,7 +787,48 @@ every dispute stake survived. Points that need a decision before building:
    Absaroka is ten Wyoming counties plus three or four in Montana; the Iron Range had no historical secession, only
    the grievance; Egypt is 27 counties.
 
-## 10. Next steps
+## 10. Questions from the 0.6 observer runs
+
+Open for 0.7. They come from the fourth 0.6 observer run (AI only, 1 January 1936 to December 1954, after the 0.6.0
+release), with the three earlier 0.6 runs where they agree. Each is a question with the evidence and the possible
+answers; none is decided.
+
+1. **The map never consolidates. What should a won dispute change?** In nineteen years no state was annexed and
+   only Toledo changed hands (to Michigan, November 1938). The capitulation guard and the one-year limit on state
+   wars keep 1936 to 1942 stable, as intended, but disputes are then won by war again and again with no lasting
+   effect: Michigan won the Green Bay islands three times and Pennsylvania the Lower Delaware twice. Possible
+   answers:
+   - a dispute won by war transfers its stake region (straightforward once the regions of section 6 exist);
+   - a state that capitulates a second or third time can be annexed;
+   - a dispute won by war stays closed for good instead of reopening after two years.
+2. **The Union Compact turns every dispute with a member into a continental war. Should it?** In the autumn of 1938
+   Washington state escalated the Columbia against Oregon, and Michigan the Toledo Strip against Ohio. Both defenders
+   were Compact members, so all 14 members and Washington joined: about 50 pairs of states at war. It still ended
+   within months, and Washington state even won the Columbia against the whole Compact. Possible answers:
+   - Compact members are not called into dispute wars;
+   - Washington arbitrates, or imposes an armistice, instead of fighting;
+   - a dispute between a member and an outsider goes to Washington first.
+3. **The proclaimed Union has nothing to pursue. What comes after the proclamation?** Washington proclaimed the
+   Union in July 1937, held 100 legitimacy almost to 1954, and never used its cores on every state. Possible answers:
+   - a reunification path after the proclamation: federation by consent, reintegration events, and a war goal on
+     states that reject it;
+   - Compact members join the Union by decision.
+4. **Demands for power never fire. Should extremist movements grow faster out of power, or are elections and coups
+   enough?** In three 0.6 runs no demand fired, even after the threshold for the far right and the Communist left
+   was lowered to 55. Extremist movements peak around 42 to 45 where they are out of power (the Communist left in
+   Oregon and New York, the veterans in Maryland). In the fourth run both extremist governments came by election
+   (Washington state communist in 1936, New Jersey fascist in 1940), and one more by coup (the fascists in New York,
+   July 1942).
+5. **Washington reaches 80 legitimacy too often. Retune it, or accept it?** It reached 80 in three of the four 0.6
+   runs, against the design target of "80 in very few" ([dynamics.md](dynamics.md) section 10). Possible answers:
+   retune legitimacy so that a proclamation is rare, or accept that one is likely and give the game after it more to
+   do (question 3).
+6. **Mexico and Canada never act. Should they have disputes?** The mod gives them no claims or war goals on any
+   state, and the base game's AI will not attack without one: Mexico starts non-aligned and Canada is in the Allies.
+   Possible answers: foreign disputes, such as Mexico and Texas over the Rio Grande, El Paso's Chamizal tract and the
+   revanchism of 1848, and perhaps one for Canada.
+
+## 11. Next steps
 
 1. Settle the findings in section 9.
 2. Design the six new secession movements, each tied to its regions. Drafted in [movements.md](movements.md),
