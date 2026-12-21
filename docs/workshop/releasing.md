@@ -38,6 +38,14 @@ scripted. Launcher menu names change between versions, so the wording below may 
    and prints a reminder.)
 8. Tag the release: `git tag v0.2.0` then `git push origin v0.2.0`.
 
+## Images on the Workshop page
+
+`python tools/make_workshop_images.py` renders promotional images from the mod's own data into
+`assets/workshop/` (a map of the states, a map of the blocs, and a gallery of the starting governors). Upload
+them on the item's Steam page with **Add/edit images & videos**. In-game screenshots (a state's focus tree, the
+map at game start, a bloc forming) are worth adding too; Steam lets you upload screenshots taken in game
+directly from your Steam screenshot library.
+
 ## Later uploads (updates the same item)
 
 Same steps, but in the launcher choose to update the existing item instead of creating one. Subscribers get the

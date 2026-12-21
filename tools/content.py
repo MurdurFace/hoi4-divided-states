@@ -105,6 +105,10 @@ class Content:
         self.loc: list[str] = []
         self.known_ideas: set[str] = set()
         self.known_events: set[str] = set()
+        self.start_ideas: dict[str, list[str]] = {}    # tag -> spirits it starts with (from start_for)
+        self.removals: dict[str, list[str]] = {}       # focus id -> spirits that focus removes (from removed_by)
+        self.idea_meta: dict[str, dict] = {}
+        self.focus_branch: dict[str, str] = {}         # focus id -> its allow_branch script, for reachability checks
 
     # ---------------------------------------------------------------- traits ----
 
@@ -217,7 +221,18 @@ class Content:
             blocks = []
             for idea in data.get("idea", []):
                 iid = idea["id"]
+                if iid in self.known_ideas:
+                    self.errors.append(f"data/ideas/{stem}.toml: spirit id {iid} is defined twice")
                 self.known_ideas.add(iid)
+                self.idea_meta[iid] = {"file": stem, **idea}
+                for tag in idea.get("start_for", []):
+                    if tag not in self.nations:
+                        self.errors.append(f"data/ideas/{stem}.toml: {iid} starts for {tag}, which is not a generated nation")
+                    self.start_ideas.setdefault(tag, []).append(iid)
+                for fid in idea.get("removed_by", []):
+                    self.removals.setdefault(fid, []).append(iid)
+                if idea.get("kind") not in (None, "positive", "negative", "mixed"):
+                    self.errors.append(f"data/ideas/{stem}.toml: {iid} kind must be positive, negative or mixed")
                 pic = idea.get("picture")
                 if pic and f"GFX_idea_{pic}" not in self.refs.gfx:
                     self.errors.append(f"data/ideas/{stem}.toml: {iid} picture GFX_idea_{pic} does not exist")
@@ -251,17 +266,24 @@ class Content:
                 eid = f"{ns}.{ev['n']}"
                 self.known_events.add(eid)
                 pic = ev.get("picture", "GFX_report_event_generic_sign_treaty1")
-                if pic not in self.refs.gfx:
+                if not ev.get("hidden") and pic not in self.refs.gfx:
                     self.errors.append(f"data/events/{stem}.toml: {eid} picture {pic} does not exist")
-                lines = [f"country_event = {{", f"\tid = {eid}", f"\ttitle = {eid}.t", f"\tdesc = {eid}.d",
-                         f"\tpicture = {pic}", "\tis_triggered_only = yes"]
+                hidden = ev.get("hidden", False)
+                lines = [f"country_event = {{", f"\tid = {eid}"]
+                if hidden:
+                    lines.append("\thidden = yes")
+                else:
+                    lines += [f"\ttitle = {eid}.t", f"\tdesc = {eid}.d", f"\tpicture = {pic}"]
+                    self.loc += [f' {eid}.t: "{ev["title"]}"', f' {eid}.d: "{ev["desc"]}"']
+                lines.append("\tis_triggered_only = yes")
                 if ev.get("trigger"):
                     lines += ["\ttrigger = {", script(ev["trigger"], 2), "\t}"]
-                self.loc += [f' {eid}.t: "{ev["title"]}"', f' {eid}.d: "{ev["desc"]}"']
                 for i, opt in enumerate(ev["option"]):
                     key = f"{eid}.{'abcdefgh'[i]}"
-                    self.loc.append(f' {key}: "{opt["name"]}"')
-                    lines += ["\toption = {", f"\t\tname = {key}"]
+                    lines.append("\toption = {")
+                    if opt.get("name"):
+                        self.loc.append(f' {key}: "{opt["name"]}"')
+                        lines.append(f"\t\tname = {key}")
                     if opt.get("trigger"):
                         lines += ["\t\ttrigger = {", script(opt["trigger"], 3), "\t\t}"]
                     if opt.get("ai_chance") is not None:
@@ -273,6 +295,14 @@ class Content:
                 lines.append("}\n")
                 out.append("\n".join(lines))
             self.emit(f"events/{self.prefix}_{stem}.txt", "\n".join(out), bom=True)
+            # Hooks into the game's on_actions (for example on_startup); merged with the base game's, not replacing them.
+            hooks = data.get("on_action", [])
+            if hooks:
+                blocks = []
+                for h in hooks:
+                    self.check_script(h["effect"], f"data/events/{stem}.toml on_action {h['hook']}")
+                    blocks.append(f"\t{h['hook']} = {{\n\t\teffect = {{\n{script(h['effect'], 3)}\n\t\t}}\n\t}}")
+                self.emit(f"common/on_actions/{self.prefix}_{stem}.txt", "on_actions = {\n" + "\n".join(blocks) + "\n}\n")
 
     # ------------------------------------------------------------- focus trees ----
 
@@ -360,8 +390,11 @@ class Content:
                     lines += ["\t\tai_will_do = {", script(f["ai_raw"], 3), "\t\t}"]
                 else:
                     lines.append(f"\t\tai_will_do = {{ base = {f.get('ai', 1)} }}")
-                lines += ["\t\tcompletion_reward = {", script(f.get("reward", "add_political_power = 25"), 3), "\t\t}",
-                          "\t}", ""]
+                self.focus_branch[fid] = f.get("allow_branch", "")
+                reward = script(f.get("reward", "add_political_power = 25"), 3)
+                for iid in self.removals.get(fid, []):
+                    reward += f"\n\t\t\tif = {{ limit = {{ has_idea = {iid} }} remove_ideas = {iid} }}"
+                lines += ["\t\tcompletion_reward = {", reward, "\t\t}", "\t}", ""]
                 self.loc += [f' {fid}: "{f["name"]}"', f' {fid}_desc: "{f["desc"]}"']
             lines.append("}")
             self.emit(f"common/national_focus/{self.prefix}_{stem}.txt", "\n".join(lines) + "\n", bom=True)
@@ -369,6 +402,49 @@ class Content:
                 self.loc.append(f' {k}: "{v}"')
 
     # ----------------------------------------------------------------- checks ----
+
+    def check_starting_spirits(self) -> None:
+        """Every negative starting spirit needs a way out (docs/standards.md section 6): a focus that removes it
+        and that each nation starting with it can actually see."""
+        trait_sets = {t: self.traits(t) for t in self.nations if t in self.blocs["nations"]}
+        members = self.blocs["nations"]
+        leaders = {b["leader"] for b in self.blocs["blocs"].values()}
+        for iid, meta in self.idea_meta.items():
+            where = f"data/ideas/{meta['file']}.toml: {iid}"
+            for fid in meta.get("removed_by", []):
+                if fid not in self.focus_branch:
+                    self.errors.append(f"{where} is removed by unknown focus {fid}")
+            if not meta.get("start_for"):
+                continue
+            if meta.get("kind") in ("negative", "mixed") and not meta.get("removed_by"):
+                self.errors.append(f"{where} is {meta['kind']} but has no removed_by focus (every negative spirit needs a way out)")
+            for tag in meta.get("start_for", []):
+                ok = [fid for fid in meta.get("removed_by", []) if fid in self.focus_branch
+                      and self.branch_visible(self.focus_branch[fid], tag, trait_sets.get(tag, set()), members.get(tag, {}), leaders)]
+                if meta.get("removed_by") and not ok:
+                    self.errors.append(f"{where}: none of its removing focuses are visible to {tag}")
+        for tag, ideas in self.start_ideas.items():
+            if len(ideas) > 4:
+                self.warnings.append(f"{tag} starts with {len(ideas)} state spirits; the standards ask for two to four")
+
+    def branch_visible(self, branch: str, tag: str, traits: set[str], member: dict, leaders: set[str]) -> bool:
+        """A simple reading of the shared tree's allow_branch conditions."""
+        if not branch.strip():
+            return True
+        for tr in re.findall(rf"{self.prefix}_trait_(\w+)\s*=\s*yes", branch):
+            if tr not in traits:
+                return False
+        if f"{self.prefix}_is_bloc_leader = yes" in branch and tag not in leaders:
+            return False
+        if f"{self.prefix}_has_home_bloc = yes" in branch and (not member.get("home") or tag in leaders):
+            return False
+        if f"{self.prefix}_has_alt_bloc = yes" in branch and not member.get("alt"):
+            return False
+        if f"{self.prefix}_small_state = yes" in branch and member.get("tier", 0) < 4:
+            return False
+        if re.search(r"NOT\s*=\s*\{\s*tag\s*=\s*" + tag, branch):
+            return False
+        return True
 
     def check_script(self, raw: str, where: str) -> None:
         if raw.count("{") != raw.count("}"):
@@ -384,12 +460,14 @@ class Content:
 
     def build(self) -> None:
         for tag, n in self.nations.items():
-            if n.get("portrait") and n["portrait"] not in self.refs.gfx:
+            if n.get("portrait") and n["portrait"] not in self.refs.gfx \
+                    and not n["portrait"].startswith(f"GFX_portrait_{self.prefix}_"):
                 self.errors.append(f"data/nations.toml: {tag} portrait {n['portrait']} does not exist in the game")
         self.build_bloc_system()
         self.build_ideas()
         self.build_events()
         self.build_focus_trees()
+        self.check_starting_spirits()
         if self.loc:
             self.emit(f"localisation/english/{self.prefix}_content_l_english.yml",
                       "l_english:\n" + "\n".join(self.loc) + "\n", bom=True)
