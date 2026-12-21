@@ -3248,3 +3248,1542 @@ country_event = {
 		FROM = { if = { limit = { has_country_flag = dsa_agenda_build_bloc num_faction_members < 2 } dsa_set_agenda_expand = yes } }
 	}
 }
+
+country_event = {
+	id = dsa_dispute.201
+	title = dsa_dispute.201.t
+	desc = dsa_dispute.201.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.201.a
+		ai_chance = { base = 50 modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.6 } } }
+		log = "DSA-LOG [GetDateText] texas_republic event 1 option a by [ROOT.GetTag]"
+		if = { limit = { tag = TEX } if = { limit = { NOT = { has_country_flag = dsa_dsp_texas_republic_press } } set_country_flag = dsa_dsp_texas_republic_press add_to_variable = { var = dsa_claims_pressed value = 1 } if = { limit = { NOT = { owns_state = 376 } } add_state_claim = 376 } } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_texas_republic_press } } set_country_flag = dsa_dsp_texas_republic_press add_to_variable = { var = dsa_claims_pressed value = 1 } if = { limit = { NOT = { owns_state = 375 } } add_state_claim = 375 } } }
+		add_war_support = 0.02
+	}
+	option = {
+		name = dsa_dispute.201.b
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] texas_republic event 1 option b by [ROOT.GetTag]"
+		FROM = { country_event = { id = dsa_dispute.203 } }
+	}
+	option = {
+		name = dsa_dispute.201.c
+		ai_chance = { base = 5 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.5 } } modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] texas_republic event 1 option c by [ROOT.GetTag]"
+		if = { limit = { tag = TEX } NMX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } TEX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] texas_republic won without war NMX lost TEX" dsa_dsp_texas_republic_settle = yes } else = { TEX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NMX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] texas_republic won without war TEX lost NMX" dsa_dsp_texas_republic_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.202
+	title = dsa_dispute.202.t
+	desc = dsa_dispute.202.d
+	picture = GFX_report_event_generic_defensive_preparations
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.202.a
+		ai_chance = { base = 60 modifier = { factor = 0.2 strength_ratio = { tag = FROM ratio < 0.6 } } modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } }
+		log = "DSA-LOG [GetDateText] texas_republic event 2 option a by [ROOT.GetTag]"
+		if = { limit = { tag = TEX } if = { limit = { NOT = { has_country_flag = dsa_dsp_texas_republic_press } } set_country_flag = dsa_dsp_texas_republic_press add_to_variable = { var = dsa_claims_pressed value = 1 } if = { limit = { NOT = { owns_state = 376 } } add_state_claim = 376 } } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_texas_republic_press } } set_country_flag = dsa_dsp_texas_republic_press add_to_variable = { var = dsa_claims_pressed value = 1 } if = { limit = { NOT = { owns_state = 375 } } add_state_claim = 375 } } }
+		add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+	}
+	option = {
+		name = dsa_dispute.202.b
+		ai_chance = { base = 15 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.6 } } modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] texas_republic event 2 option b by [ROOT.GetTag]"
+		if = { limit = { tag = TEX } NMX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } TEX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] texas_republic won without war NMX lost TEX" dsa_dsp_texas_republic_settle = yes } else = { TEX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NMX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] texas_republic won without war TEX lost NMX" dsa_dsp_texas_republic_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.203
+	title = dsa_dispute.203.t
+	desc = dsa_dispute.203.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.203.a
+		ai_chance = { base = 20 modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.7 } } modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] texas_republic event 3 option a by [ROOT.GetTag]"
+		dsa_dsp_texas_republic_settle = yes
+		set_global_flag = { flag = dsa_dsp_texas_republic_settled value = 1 days = 1095 }
+		add_stability = 0.02
+		FROM = { add_stability = 0.02 }
+	}
+	option = {
+		name = dsa_dispute.203.b
+		ai_chance = { base = 50 }
+		log = "DSA-LOG [GetDateText] texas_republic event 3 option b by [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_dispute.204
+	title = dsa_dispute.204.t
+	desc = dsa_dispute.204.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.204.a
+		ai_chance = { base = 60 modifier = { factor = 2 surrender_progress > 0.1 } }
+		log = "DSA-LOG [GetDateText] texas_republic event 4 option a by [ROOT.GetTag]"
+		if = { limit = { tag = TEX } if = { limit = { NMX = { surrender_progress > 0.1 } surrender_progress < 0.1 } TEX = { white_peace = { tag = NMX } } every_country = { limit = { OR = { tag = TEX is_in_faction_with = TEX has_guaranteed = TEX } } every_country = { limit = { has_war_with = PREV OR = { tag = NMX is_in_faction_with = NMX has_guaranteed = NMX } } white_peace = { tag = PREV } } } TEX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NMX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } NMX = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } TEX = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] texas_republic won by war TEX lost NMX" dsa_dsp_texas_republic_settle = yes } else_if = { limit = { surrender_progress > 0.1 NMX = { surrender_progress < 0.1 } } NMX = { white_peace = { tag = TEX } } every_country = { limit = { OR = { tag = NMX is_in_faction_with = NMX has_guaranteed = NMX } } every_country = { limit = { has_war_with = PREV OR = { tag = TEX is_in_faction_with = TEX has_guaranteed = TEX } } white_peace = { tag = PREV } } } NMX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } TEX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } TEX = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } NMX = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] texas_republic won by war NMX lost TEX" dsa_dsp_texas_republic_settle = yes } else = { TEX = { white_peace = { tag = NMX } } every_country = { limit = { OR = { tag = TEX is_in_faction_with = TEX has_guaranteed = TEX } } every_country = { limit = { has_war_with = PREV OR = { tag = NMX is_in_faction_with = NMX has_guaranteed = NMX } } white_peace = { tag = PREV } } } log = "DSA-LOG [GetDateText] texas_republic drawn TEX NMX" dsa_dsp_texas_republic_settle = yes } } else = { if = { limit = { TEX = { surrender_progress > 0.1 } surrender_progress < 0.1 } NMX = { white_peace = { tag = TEX } } every_country = { limit = { OR = { tag = NMX is_in_faction_with = NMX has_guaranteed = NMX } } every_country = { limit = { has_war_with = PREV OR = { tag = TEX is_in_faction_with = TEX has_guaranteed = TEX } } white_peace = { tag = PREV } } } NMX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } TEX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } TEX = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } NMX = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] texas_republic won by war NMX lost TEX" dsa_dsp_texas_republic_settle = yes } else_if = { limit = { surrender_progress > 0.1 TEX = { surrender_progress < 0.1 } } TEX = { white_peace = { tag = NMX } } every_country = { limit = { OR = { tag = TEX is_in_faction_with = TEX has_guaranteed = TEX } } every_country = { limit = { has_war_with = PREV OR = { tag = NMX is_in_faction_with = NMX has_guaranteed = NMX } } white_peace = { tag = PREV } } } TEX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NMX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } NMX = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } TEX = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] texas_republic won by war TEX lost NMX" dsa_dsp_texas_republic_settle = yes } else = { NMX = { white_peace = { tag = TEX } } every_country = { limit = { OR = { tag = NMX is_in_faction_with = NMX has_guaranteed = NMX } } every_country = { limit = { has_war_with = PREV OR = { tag = TEX is_in_faction_with = TEX has_guaranteed = TEX } } white_peace = { tag = PREV } } } log = "DSA-LOG [GetDateText] texas_republic drawn NMX TEX" dsa_dsp_texas_republic_settle = yes } }
+	}
+	option = {
+		name = dsa_dispute.204.b
+		ai_chance = { base = 40 }
+		log = "DSA-LOG [GetDateText] texas_republic event 4 option b by [ROOT.GetTag]"
+		set_global_flag = { flag = dsa_dsp_texas_republic_truce_wait value = 1 days = 60 }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.205
+	title = dsa_dispute.205.t
+	desc = dsa_dispute.205.d
+	picture = GFX_report_event_generic_soldiers_surrendering
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.205.a
+		ai_chance = { base = 60 modifier = { factor = 3 surrender_progress > 0.5 } }
+		log = "DSA-LOG [GetDateText] texas_republic event 5 option a by [ROOT.GetTag]"
+		if = { limit = { tag = TEX } NMX = { white_peace = { tag = TEX } } every_country = { limit = { OR = { tag = NMX is_in_faction_with = NMX has_guaranteed = NMX } } every_country = { limit = { has_war_with = PREV OR = { tag = TEX is_in_faction_with = TEX has_guaranteed = TEX } } white_peace = { tag = PREV } } } NMX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } TEX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } TEX = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } NMX = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] texas_republic won by war NMX lost TEX" dsa_dsp_texas_republic_settle = yes } else = { TEX = { white_peace = { tag = NMX } } every_country = { limit = { OR = { tag = TEX is_in_faction_with = TEX has_guaranteed = TEX } } every_country = { limit = { has_war_with = PREV OR = { tag = NMX is_in_faction_with = NMX has_guaranteed = NMX } } white_peace = { tag = PREV } } } TEX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NMX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } NMX = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } TEX = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] texas_republic won by war TEX lost NMX" dsa_dsp_texas_republic_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.205.b
+		ai_chance = { base = 40 }
+		log = "DSA-LOG [GetDateText] texas_republic event 5 option b by [ROOT.GetTag]"
+		set_country_flag = { flag = dsa_dsp_texas_republic_no_surrender value = 1 days = 60 }
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = dsa_dispute.206
+	title = dsa_dispute.206.t
+	desc = dsa_dispute.206.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.206.a
+		ai_chance = { base = 25 modifier = { factor = 2 TEX = { strength_ratio = { tag = NMX ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] texas_republic event 6 option a by [ROOT.GetTag]"
+		NMX = { country_event = { id = dsa_dispute.207 days = 1 } }
+		log = "DSA-LOG [GetDateText] texas_republic bloc ruling for TEX by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.206.b
+		ai_chance = { base = 25 modifier = { factor = 2 NMX = { strength_ratio = { tag = TEX ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] texas_republic event 6 option b by [ROOT.GetTag]"
+		TEX = { country_event = { id = dsa_dispute.207 days = 1 } }
+		log = "DSA-LOG [GetDateText] texas_republic bloc ruling for NMX by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.206.c
+		ai_chance = { base = 35 modifier = { factor = 2 has_country_flag = dsa_agenda_build_bloc } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] texas_republic event 6 option c by [ROOT.GetTag]"
+		dsa_dsp_texas_republic_settle = yes
+		set_global_flag = { flag = dsa_dsp_texas_republic_settled value = 1 days = 1095 }
+		add_political_power = -50
+		log = "DSA-LOG [GetDateText] texas_republic bloc compact ordered by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.206.stay
+		ai_chance = { base = 15 modifier = { factor = 2 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] texas_republic event 6 option stay by [ROOT.GetTag]"
+		add_stability = -0.02
+		log = "DSA-LOG [GetDateText] texas_republic bloc leader stayed out [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_dispute.207
+	title = dsa_dispute.207.t
+	desc = dsa_dispute.207.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.207.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 2 has_country_flag = dsa_agenda_join_bloc } }
+		log = "DSA-LOG [GetDateText] texas_republic event 7 option a by [ROOT.GetTag]"
+		if = { limit = { tag = TEX } NMX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } TEX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] texas_republic won without war NMX lost TEX" dsa_dsp_texas_republic_settle = yes } else = { TEX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NMX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] texas_republic won without war TEX lost NMX" dsa_dsp_texas_republic_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.207.b
+		ai_chance = { base = 50 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] texas_republic event 7 option b by [ROOT.GetTag]"
+		log = "DSA-LOG [GetDateText] texas_republic left the bloc [ROOT.GetTag]"
+		leave_faction = yes
+		FROM = { if = { limit = { has_country_flag = dsa_agenda_build_bloc num_faction_members < 2 } dsa_set_agenda_expand = yes } }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.211
+	title = dsa_dispute.211.t
+	desc = dsa_dispute.211.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.211.a
+		ai_chance = { base = 50 modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.6 } } }
+		log = "DSA-LOG [GetDateText] deseret event 1 option a by [ROOT.GetTag]"
+		if = { limit = { tag = UTA } if = { limit = { NOT = { has_country_flag = dsa_dsp_deseret_press } } set_country_flag = dsa_dsp_deseret_press add_to_variable = { var = dsa_claims_pressed value = 1 } if = { limit = { NOT = { owns_state = 379 } } add_state_claim = 379 } } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_deseret_press } } set_country_flag = dsa_dsp_deseret_press add_to_variable = { var = dsa_claims_pressed value = 1 } if = { limit = { NOT = { owns_state = 380 } } add_state_claim = 380 } } }
+		add_war_support = 0.02
+	}
+	option = {
+		name = dsa_dispute.211.b
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] deseret event 1 option b by [ROOT.GetTag]"
+		FROM = { country_event = { id = dsa_dispute.213 } }
+	}
+	option = {
+		name = dsa_dispute.211.c
+		ai_chance = { base = 5 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.5 } } modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] deseret event 1 option c by [ROOT.GetTag]"
+		if = { limit = { tag = UTA } NEV = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } UTA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] deseret won without war NEV lost UTA" dsa_dsp_deseret_settle = yes } else = { UTA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NEV = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] deseret won without war UTA lost NEV" dsa_dsp_deseret_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.212
+	title = dsa_dispute.212.t
+	desc = dsa_dispute.212.d
+	picture = GFX_report_event_generic_defensive_preparations
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.212.a
+		ai_chance = { base = 60 modifier = { factor = 0.2 strength_ratio = { tag = FROM ratio < 0.6 } } modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } }
+		log = "DSA-LOG [GetDateText] deseret event 2 option a by [ROOT.GetTag]"
+		if = { limit = { tag = UTA } if = { limit = { NOT = { has_country_flag = dsa_dsp_deseret_press } } set_country_flag = dsa_dsp_deseret_press add_to_variable = { var = dsa_claims_pressed value = 1 } if = { limit = { NOT = { owns_state = 379 } } add_state_claim = 379 } } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_deseret_press } } set_country_flag = dsa_dsp_deseret_press add_to_variable = { var = dsa_claims_pressed value = 1 } if = { limit = { NOT = { owns_state = 380 } } add_state_claim = 380 } } }
+		add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+	}
+	option = {
+		name = dsa_dispute.212.b
+		ai_chance = { base = 15 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.6 } } modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] deseret event 2 option b by [ROOT.GetTag]"
+		if = { limit = { tag = UTA } NEV = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } UTA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] deseret won without war NEV lost UTA" dsa_dsp_deseret_settle = yes } else = { UTA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NEV = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] deseret won without war UTA lost NEV" dsa_dsp_deseret_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.213
+	title = dsa_dispute.213.t
+	desc = dsa_dispute.213.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.213.a
+		ai_chance = { base = 20 modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.7 } } modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] deseret event 3 option a by [ROOT.GetTag]"
+		dsa_dsp_deseret_settle = yes
+		set_global_flag = { flag = dsa_dsp_deseret_settled value = 1 days = 1095 }
+		add_stability = 0.02
+		FROM = { add_stability = 0.02 }
+	}
+	option = {
+		name = dsa_dispute.213.b
+		ai_chance = { base = 50 }
+		log = "DSA-LOG [GetDateText] deseret event 3 option b by [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_dispute.214
+	title = dsa_dispute.214.t
+	desc = dsa_dispute.214.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.214.a
+		ai_chance = { base = 60 modifier = { factor = 2 surrender_progress > 0.1 } }
+		log = "DSA-LOG [GetDateText] deseret event 4 option a by [ROOT.GetTag]"
+		if = { limit = { tag = UTA } if = { limit = { NEV = { surrender_progress > 0.1 } surrender_progress < 0.1 } UTA = { white_peace = { tag = NEV } } every_country = { limit = { OR = { tag = UTA is_in_faction_with = UTA has_guaranteed = UTA } } every_country = { limit = { has_war_with = PREV OR = { tag = NEV is_in_faction_with = NEV has_guaranteed = NEV } } white_peace = { tag = PREV } } } UTA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NEV = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } NEV = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } UTA = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] deseret won by war UTA lost NEV" dsa_dsp_deseret_settle = yes } else_if = { limit = { surrender_progress > 0.1 NEV = { surrender_progress < 0.1 } } NEV = { white_peace = { tag = UTA } } every_country = { limit = { OR = { tag = NEV is_in_faction_with = NEV has_guaranteed = NEV } } every_country = { limit = { has_war_with = PREV OR = { tag = UTA is_in_faction_with = UTA has_guaranteed = UTA } } white_peace = { tag = PREV } } } NEV = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } UTA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } UTA = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } NEV = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] deseret won by war NEV lost UTA" dsa_dsp_deseret_settle = yes } else = { UTA = { white_peace = { tag = NEV } } every_country = { limit = { OR = { tag = UTA is_in_faction_with = UTA has_guaranteed = UTA } } every_country = { limit = { has_war_with = PREV OR = { tag = NEV is_in_faction_with = NEV has_guaranteed = NEV } } white_peace = { tag = PREV } } } log = "DSA-LOG [GetDateText] deseret drawn UTA NEV" dsa_dsp_deseret_settle = yes } } else = { if = { limit = { UTA = { surrender_progress > 0.1 } surrender_progress < 0.1 } NEV = { white_peace = { tag = UTA } } every_country = { limit = { OR = { tag = NEV is_in_faction_with = NEV has_guaranteed = NEV } } every_country = { limit = { has_war_with = PREV OR = { tag = UTA is_in_faction_with = UTA has_guaranteed = UTA } } white_peace = { tag = PREV } } } NEV = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } UTA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } UTA = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } NEV = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] deseret won by war NEV lost UTA" dsa_dsp_deseret_settle = yes } else_if = { limit = { surrender_progress > 0.1 UTA = { surrender_progress < 0.1 } } UTA = { white_peace = { tag = NEV } } every_country = { limit = { OR = { tag = UTA is_in_faction_with = UTA has_guaranteed = UTA } } every_country = { limit = { has_war_with = PREV OR = { tag = NEV is_in_faction_with = NEV has_guaranteed = NEV } } white_peace = { tag = PREV } } } UTA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NEV = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } NEV = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } UTA = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] deseret won by war UTA lost NEV" dsa_dsp_deseret_settle = yes } else = { NEV = { white_peace = { tag = UTA } } every_country = { limit = { OR = { tag = NEV is_in_faction_with = NEV has_guaranteed = NEV } } every_country = { limit = { has_war_with = PREV OR = { tag = UTA is_in_faction_with = UTA has_guaranteed = UTA } } white_peace = { tag = PREV } } } log = "DSA-LOG [GetDateText] deseret drawn NEV UTA" dsa_dsp_deseret_settle = yes } }
+	}
+	option = {
+		name = dsa_dispute.214.b
+		ai_chance = { base = 40 }
+		log = "DSA-LOG [GetDateText] deseret event 4 option b by [ROOT.GetTag]"
+		set_global_flag = { flag = dsa_dsp_deseret_truce_wait value = 1 days = 60 }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.215
+	title = dsa_dispute.215.t
+	desc = dsa_dispute.215.d
+	picture = GFX_report_event_generic_soldiers_surrendering
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.215.a
+		ai_chance = { base = 60 modifier = { factor = 3 surrender_progress > 0.5 } }
+		log = "DSA-LOG [GetDateText] deseret event 5 option a by [ROOT.GetTag]"
+		if = { limit = { tag = UTA } NEV = { white_peace = { tag = UTA } } every_country = { limit = { OR = { tag = NEV is_in_faction_with = NEV has_guaranteed = NEV } } every_country = { limit = { has_war_with = PREV OR = { tag = UTA is_in_faction_with = UTA has_guaranteed = UTA } } white_peace = { tag = PREV } } } NEV = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } UTA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } UTA = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } NEV = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] deseret won by war NEV lost UTA" dsa_dsp_deseret_settle = yes } else = { UTA = { white_peace = { tag = NEV } } every_country = { limit = { OR = { tag = UTA is_in_faction_with = UTA has_guaranteed = UTA } } every_country = { limit = { has_war_with = PREV OR = { tag = NEV is_in_faction_with = NEV has_guaranteed = NEV } } white_peace = { tag = PREV } } } UTA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NEV = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } NEV = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } UTA = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] deseret won by war UTA lost NEV" dsa_dsp_deseret_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.215.b
+		ai_chance = { base = 40 }
+		log = "DSA-LOG [GetDateText] deseret event 5 option b by [ROOT.GetTag]"
+		set_country_flag = { flag = dsa_dsp_deseret_no_surrender value = 1 days = 60 }
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = dsa_dispute.216
+	title = dsa_dispute.216.t
+	desc = dsa_dispute.216.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.216.a
+		ai_chance = { base = 25 modifier = { factor = 2 UTA = { strength_ratio = { tag = NEV ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] deseret event 6 option a by [ROOT.GetTag]"
+		NEV = { country_event = { id = dsa_dispute.217 days = 1 } }
+		log = "DSA-LOG [GetDateText] deseret bloc ruling for UTA by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.216.b
+		ai_chance = { base = 25 modifier = { factor = 2 NEV = { strength_ratio = { tag = UTA ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] deseret event 6 option b by [ROOT.GetTag]"
+		UTA = { country_event = { id = dsa_dispute.217 days = 1 } }
+		log = "DSA-LOG [GetDateText] deseret bloc ruling for NEV by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.216.c
+		ai_chance = { base = 35 modifier = { factor = 2 has_country_flag = dsa_agenda_build_bloc } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] deseret event 6 option c by [ROOT.GetTag]"
+		dsa_dsp_deseret_settle = yes
+		set_global_flag = { flag = dsa_dsp_deseret_settled value = 1 days = 1095 }
+		add_political_power = -50
+		log = "DSA-LOG [GetDateText] deseret bloc compact ordered by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.216.stay
+		ai_chance = { base = 15 modifier = { factor = 2 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] deseret event 6 option stay by [ROOT.GetTag]"
+		add_stability = -0.02
+		log = "DSA-LOG [GetDateText] deseret bloc leader stayed out [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_dispute.217
+	title = dsa_dispute.217.t
+	desc = dsa_dispute.217.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.217.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 2 has_country_flag = dsa_agenda_join_bloc } }
+		log = "DSA-LOG [GetDateText] deseret event 7 option a by [ROOT.GetTag]"
+		if = { limit = { tag = UTA } NEV = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } UTA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] deseret won without war NEV lost UTA" dsa_dsp_deseret_settle = yes } else = { UTA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NEV = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] deseret won without war UTA lost NEV" dsa_dsp_deseret_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.217.b
+		ai_chance = { base = 50 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] deseret event 7 option b by [ROOT.GetTag]"
+		log = "DSA-LOG [GetDateText] deseret left the bloc [ROOT.GetTag]"
+		leave_faction = yes
+		FROM = { if = { limit = { has_country_flag = dsa_agenda_build_bloc num_faction_members < 2 } dsa_set_agenda_expand = yes } }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.221
+	title = dsa_dispute.221.t
+	desc = dsa_dispute.221.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.221.a
+		ai_chance = { base = 50 modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.6 } } }
+		log = "DSA-LOG [GetDateText] west_florida event 1 option a by [ROOT.GetTag]"
+		if = { limit = { tag = ALA } if = { limit = { NOT = { has_country_flag = dsa_dsp_west_florida_press } } set_country_flag = dsa_dsp_west_florida_press add_to_variable = { var = dsa_claims_pressed value = 1 } if = { limit = { NOT = { owns_state = 366 } } add_state_claim = 366 } } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_west_florida_press } } set_country_flag = dsa_dsp_west_florida_press add_to_variable = { var = dsa_claims_pressed value = 1 } if = { limit = { NOT = { owns_state = 367 } } add_state_claim = 367 } } }
+		add_war_support = 0.02
+	}
+	option = {
+		name = dsa_dispute.221.b
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] west_florida event 1 option b by [ROOT.GetTag]"
+		FROM = { country_event = { id = dsa_dispute.223 } }
+	}
+	option = {
+		name = dsa_dispute.221.c
+		ai_chance = { base = 5 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.5 } } modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] west_florida event 1 option c by [ROOT.GetTag]"
+		if = { limit = { tag = ALA } FLA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } ALA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] west_florida won without war FLA lost ALA" dsa_dsp_west_florida_settle = yes } else = { ALA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } FLA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] west_florida won without war ALA lost FLA" dsa_dsp_west_florida_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.222
+	title = dsa_dispute.222.t
+	desc = dsa_dispute.222.d
+	picture = GFX_report_event_generic_defensive_preparations
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.222.a
+		ai_chance = { base = 60 modifier = { factor = 0.2 strength_ratio = { tag = FROM ratio < 0.6 } } modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } }
+		log = "DSA-LOG [GetDateText] west_florida event 2 option a by [ROOT.GetTag]"
+		if = { limit = { tag = ALA } if = { limit = { NOT = { has_country_flag = dsa_dsp_west_florida_press } } set_country_flag = dsa_dsp_west_florida_press add_to_variable = { var = dsa_claims_pressed value = 1 } if = { limit = { NOT = { owns_state = 366 } } add_state_claim = 366 } } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_west_florida_press } } set_country_flag = dsa_dsp_west_florida_press add_to_variable = { var = dsa_claims_pressed value = 1 } if = { limit = { NOT = { owns_state = 367 } } add_state_claim = 367 } } }
+		add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+	}
+	option = {
+		name = dsa_dispute.222.b
+		ai_chance = { base = 15 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.6 } } modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] west_florida event 2 option b by [ROOT.GetTag]"
+		if = { limit = { tag = ALA } FLA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } ALA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] west_florida won without war FLA lost ALA" dsa_dsp_west_florida_settle = yes } else = { ALA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } FLA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] west_florida won without war ALA lost FLA" dsa_dsp_west_florida_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.223
+	title = dsa_dispute.223.t
+	desc = dsa_dispute.223.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.223.a
+		ai_chance = { base = 20 modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.7 } } modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] west_florida event 3 option a by [ROOT.GetTag]"
+		dsa_dsp_west_florida_settle = yes
+		set_global_flag = { flag = dsa_dsp_west_florida_settled value = 1 days = 1095 }
+		add_stability = 0.02
+		FROM = { add_stability = 0.02 }
+	}
+	option = {
+		name = dsa_dispute.223.b
+		ai_chance = { base = 50 }
+		log = "DSA-LOG [GetDateText] west_florida event 3 option b by [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_dispute.224
+	title = dsa_dispute.224.t
+	desc = dsa_dispute.224.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.224.a
+		ai_chance = { base = 60 modifier = { factor = 2 surrender_progress > 0.1 } }
+		log = "DSA-LOG [GetDateText] west_florida event 4 option a by [ROOT.GetTag]"
+		if = { limit = { tag = ALA } if = { limit = { FLA = { surrender_progress > 0.1 } surrender_progress < 0.1 } ALA = { white_peace = { tag = FLA } } every_country = { limit = { OR = { tag = ALA is_in_faction_with = ALA has_guaranteed = ALA } } every_country = { limit = { has_war_with = PREV OR = { tag = FLA is_in_faction_with = FLA has_guaranteed = FLA } } white_peace = { tag = PREV } } } ALA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } FLA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } FLA = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } ALA = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] west_florida won by war ALA lost FLA" dsa_dsp_west_florida_settle = yes } else_if = { limit = { surrender_progress > 0.1 FLA = { surrender_progress < 0.1 } } FLA = { white_peace = { tag = ALA } } every_country = { limit = { OR = { tag = FLA is_in_faction_with = FLA has_guaranteed = FLA } } every_country = { limit = { has_war_with = PREV OR = { tag = ALA is_in_faction_with = ALA has_guaranteed = ALA } } white_peace = { tag = PREV } } } FLA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } ALA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } ALA = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } FLA = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] west_florida won by war FLA lost ALA" dsa_dsp_west_florida_settle = yes } else = { ALA = { white_peace = { tag = FLA } } every_country = { limit = { OR = { tag = ALA is_in_faction_with = ALA has_guaranteed = ALA } } every_country = { limit = { has_war_with = PREV OR = { tag = FLA is_in_faction_with = FLA has_guaranteed = FLA } } white_peace = { tag = PREV } } } log = "DSA-LOG [GetDateText] west_florida drawn ALA FLA" dsa_dsp_west_florida_settle = yes } } else = { if = { limit = { ALA = { surrender_progress > 0.1 } surrender_progress < 0.1 } FLA = { white_peace = { tag = ALA } } every_country = { limit = { OR = { tag = FLA is_in_faction_with = FLA has_guaranteed = FLA } } every_country = { limit = { has_war_with = PREV OR = { tag = ALA is_in_faction_with = ALA has_guaranteed = ALA } } white_peace = { tag = PREV } } } FLA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } ALA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } ALA = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } FLA = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] west_florida won by war FLA lost ALA" dsa_dsp_west_florida_settle = yes } else_if = { limit = { surrender_progress > 0.1 ALA = { surrender_progress < 0.1 } } ALA = { white_peace = { tag = FLA } } every_country = { limit = { OR = { tag = ALA is_in_faction_with = ALA has_guaranteed = ALA } } every_country = { limit = { has_war_with = PREV OR = { tag = FLA is_in_faction_with = FLA has_guaranteed = FLA } } white_peace = { tag = PREV } } } ALA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } FLA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } FLA = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } ALA = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] west_florida won by war ALA lost FLA" dsa_dsp_west_florida_settle = yes } else = { FLA = { white_peace = { tag = ALA } } every_country = { limit = { OR = { tag = FLA is_in_faction_with = FLA has_guaranteed = FLA } } every_country = { limit = { has_war_with = PREV OR = { tag = ALA is_in_faction_with = ALA has_guaranteed = ALA } } white_peace = { tag = PREV } } } log = "DSA-LOG [GetDateText] west_florida drawn FLA ALA" dsa_dsp_west_florida_settle = yes } }
+	}
+	option = {
+		name = dsa_dispute.224.b
+		ai_chance = { base = 40 }
+		log = "DSA-LOG [GetDateText] west_florida event 4 option b by [ROOT.GetTag]"
+		set_global_flag = { flag = dsa_dsp_west_florida_truce_wait value = 1 days = 60 }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.225
+	title = dsa_dispute.225.t
+	desc = dsa_dispute.225.d
+	picture = GFX_report_event_generic_soldiers_surrendering
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.225.a
+		ai_chance = { base = 60 modifier = { factor = 3 surrender_progress > 0.5 } }
+		log = "DSA-LOG [GetDateText] west_florida event 5 option a by [ROOT.GetTag]"
+		if = { limit = { tag = ALA } FLA = { white_peace = { tag = ALA } } every_country = { limit = { OR = { tag = FLA is_in_faction_with = FLA has_guaranteed = FLA } } every_country = { limit = { has_war_with = PREV OR = { tag = ALA is_in_faction_with = ALA has_guaranteed = ALA } } white_peace = { tag = PREV } } } FLA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } ALA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } ALA = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } FLA = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] west_florida won by war FLA lost ALA" dsa_dsp_west_florida_settle = yes } else = { ALA = { white_peace = { tag = FLA } } every_country = { limit = { OR = { tag = ALA is_in_faction_with = ALA has_guaranteed = ALA } } every_country = { limit = { has_war_with = PREV OR = { tag = FLA is_in_faction_with = FLA has_guaranteed = FLA } } white_peace = { tag = PREV } } } ALA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } FLA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } FLA = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } ALA = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] west_florida won by war ALA lost FLA" dsa_dsp_west_florida_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.225.b
+		ai_chance = { base = 40 }
+		log = "DSA-LOG [GetDateText] west_florida event 5 option b by [ROOT.GetTag]"
+		set_country_flag = { flag = dsa_dsp_west_florida_no_surrender value = 1 days = 60 }
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = dsa_dispute.226
+	title = dsa_dispute.226.t
+	desc = dsa_dispute.226.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.226.a
+		ai_chance = { base = 25 modifier = { factor = 2 ALA = { strength_ratio = { tag = FLA ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] west_florida event 6 option a by [ROOT.GetTag]"
+		FLA = { country_event = { id = dsa_dispute.227 days = 1 } }
+		log = "DSA-LOG [GetDateText] west_florida bloc ruling for ALA by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.226.b
+		ai_chance = { base = 25 modifier = { factor = 2 FLA = { strength_ratio = { tag = ALA ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] west_florida event 6 option b by [ROOT.GetTag]"
+		ALA = { country_event = { id = dsa_dispute.227 days = 1 } }
+		log = "DSA-LOG [GetDateText] west_florida bloc ruling for FLA by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.226.c
+		ai_chance = { base = 35 modifier = { factor = 2 has_country_flag = dsa_agenda_build_bloc } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] west_florida event 6 option c by [ROOT.GetTag]"
+		dsa_dsp_west_florida_settle = yes
+		set_global_flag = { flag = dsa_dsp_west_florida_settled value = 1 days = 1095 }
+		add_political_power = -50
+		log = "DSA-LOG [GetDateText] west_florida bloc compact ordered by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.226.stay
+		ai_chance = { base = 15 modifier = { factor = 2 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] west_florida event 6 option stay by [ROOT.GetTag]"
+		add_stability = -0.02
+		log = "DSA-LOG [GetDateText] west_florida bloc leader stayed out [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_dispute.227
+	title = dsa_dispute.227.t
+	desc = dsa_dispute.227.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.227.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 2 has_country_flag = dsa_agenda_join_bloc } }
+		log = "DSA-LOG [GetDateText] west_florida event 7 option a by [ROOT.GetTag]"
+		if = { limit = { tag = ALA } FLA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } ALA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] west_florida won without war FLA lost ALA" dsa_dsp_west_florida_settle = yes } else = { ALA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } FLA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] west_florida won without war ALA lost FLA" dsa_dsp_west_florida_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.227.b
+		ai_chance = { base = 50 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] west_florida event 7 option b by [ROOT.GetTag]"
+		log = "DSA-LOG [GetDateText] west_florida left the bloc [ROOT.GetTag]"
+		leave_faction = yes
+		FROM = { if = { limit = { has_country_flag = dsa_agenda_build_bloc num_faction_members < 2 } dsa_set_agenda_expand = yes } }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.231
+	title = dsa_dispute.231.t
+	desc = dsa_dispute.231.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.231.a
+		ai_chance = { base = 50 modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.6 } } }
+		log = "DSA-LOG [GetDateText] lower_delaware event 1 option a by [ROOT.GetTag]"
+		if = { limit = { tag = PEN } if = { limit = { NOT = { has_country_flag = dsa_dsp_lower_delaware_press } } set_country_flag = dsa_dsp_lower_delaware_press add_to_variable = { var = dsa_claims_pressed value = 1 } if = { limit = { NOT = { owns_state = 1087 } } add_state_claim = 1087 } } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_lower_delaware_press } } set_country_flag = dsa_dsp_lower_delaware_press add_to_variable = { var = dsa_claims_pressed value = 1 } if = { limit = { NOT = { owns_state = 360 } } add_state_claim = 360 } } }
+		add_war_support = 0.02
+	}
+	option = {
+		name = dsa_dispute.231.b
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] lower_delaware event 1 option b by [ROOT.GetTag]"
+		FROM = { country_event = { id = dsa_dispute.233 } }
+	}
+	option = {
+		name = dsa_dispute.231.c
+		ai_chance = { base = 5 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.5 } } modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] lower_delaware event 1 option c by [ROOT.GetTag]"
+		if = { limit = { tag = PEN } DEL = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } PEN = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] lower_delaware won without war DEL lost PEN" dsa_dsp_lower_delaware_settle = yes } else = { PEN = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } DEL = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] lower_delaware won without war PEN lost DEL" dsa_dsp_lower_delaware_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.232
+	title = dsa_dispute.232.t
+	desc = dsa_dispute.232.d
+	picture = GFX_report_event_generic_defensive_preparations
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.232.a
+		ai_chance = { base = 60 modifier = { factor = 0.2 strength_ratio = { tag = FROM ratio < 0.6 } } modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } }
+		log = "DSA-LOG [GetDateText] lower_delaware event 2 option a by [ROOT.GetTag]"
+		if = { limit = { tag = PEN } if = { limit = { NOT = { has_country_flag = dsa_dsp_lower_delaware_press } } set_country_flag = dsa_dsp_lower_delaware_press add_to_variable = { var = dsa_claims_pressed value = 1 } if = { limit = { NOT = { owns_state = 1087 } } add_state_claim = 1087 } } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_lower_delaware_press } } set_country_flag = dsa_dsp_lower_delaware_press add_to_variable = { var = dsa_claims_pressed value = 1 } if = { limit = { NOT = { owns_state = 360 } } add_state_claim = 360 } } }
+		add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+	}
+	option = {
+		name = dsa_dispute.232.b
+		ai_chance = { base = 15 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.6 } } modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] lower_delaware event 2 option b by [ROOT.GetTag]"
+		if = { limit = { tag = PEN } DEL = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } PEN = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] lower_delaware won without war DEL lost PEN" dsa_dsp_lower_delaware_settle = yes } else = { PEN = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } DEL = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] lower_delaware won without war PEN lost DEL" dsa_dsp_lower_delaware_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.233
+	title = dsa_dispute.233.t
+	desc = dsa_dispute.233.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.233.a
+		ai_chance = { base = 20 modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.7 } } modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] lower_delaware event 3 option a by [ROOT.GetTag]"
+		dsa_dsp_lower_delaware_settle = yes
+		set_global_flag = { flag = dsa_dsp_lower_delaware_settled value = 1 days = 1095 }
+		add_stability = 0.02
+		FROM = { add_stability = 0.02 }
+	}
+	option = {
+		name = dsa_dispute.233.b
+		ai_chance = { base = 50 }
+		log = "DSA-LOG [GetDateText] lower_delaware event 3 option b by [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_dispute.234
+	title = dsa_dispute.234.t
+	desc = dsa_dispute.234.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.234.a
+		ai_chance = { base = 60 modifier = { factor = 2 surrender_progress > 0.1 } }
+		log = "DSA-LOG [GetDateText] lower_delaware event 4 option a by [ROOT.GetTag]"
+		if = { limit = { tag = PEN } if = { limit = { DEL = { surrender_progress > 0.1 } surrender_progress < 0.1 } PEN = { white_peace = { tag = DEL } } every_country = { limit = { OR = { tag = PEN is_in_faction_with = PEN has_guaranteed = PEN } } every_country = { limit = { has_war_with = PREV OR = { tag = DEL is_in_faction_with = DEL has_guaranteed = DEL } } white_peace = { tag = PREV } } } PEN = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } DEL = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } DEL = { random_owned_state = { limit = { dockyard > 0 } remove_building = { type = dockyard level = 1 } } } PEN = { random_owned_controlled_state = { limit = { is_coastal = yes } add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] lower_delaware won by war PEN lost DEL" dsa_dsp_lower_delaware_settle = yes } else_if = { limit = { surrender_progress > 0.1 DEL = { surrender_progress < 0.1 } } DEL = { white_peace = { tag = PEN } } every_country = { limit = { OR = { tag = DEL is_in_faction_with = DEL has_guaranteed = DEL } } every_country = { limit = { has_war_with = PREV OR = { tag = PEN is_in_faction_with = PEN has_guaranteed = PEN } } white_peace = { tag = PREV } } } DEL = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } PEN = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } PEN = { random_owned_state = { limit = { dockyard > 0 } remove_building = { type = dockyard level = 1 } } } DEL = { random_owned_controlled_state = { limit = { is_coastal = yes } add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] lower_delaware won by war DEL lost PEN" dsa_dsp_lower_delaware_settle = yes } else = { PEN = { white_peace = { tag = DEL } } every_country = { limit = { OR = { tag = PEN is_in_faction_with = PEN has_guaranteed = PEN } } every_country = { limit = { has_war_with = PREV OR = { tag = DEL is_in_faction_with = DEL has_guaranteed = DEL } } white_peace = { tag = PREV } } } log = "DSA-LOG [GetDateText] lower_delaware drawn PEN DEL" dsa_dsp_lower_delaware_settle = yes } } else = { if = { limit = { PEN = { surrender_progress > 0.1 } surrender_progress < 0.1 } DEL = { white_peace = { tag = PEN } } every_country = { limit = { OR = { tag = DEL is_in_faction_with = DEL has_guaranteed = DEL } } every_country = { limit = { has_war_with = PREV OR = { tag = PEN is_in_faction_with = PEN has_guaranteed = PEN } } white_peace = { tag = PREV } } } DEL = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } PEN = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } PEN = { random_owned_state = { limit = { dockyard > 0 } remove_building = { type = dockyard level = 1 } } } DEL = { random_owned_controlled_state = { limit = { is_coastal = yes } add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] lower_delaware won by war DEL lost PEN" dsa_dsp_lower_delaware_settle = yes } else_if = { limit = { surrender_progress > 0.1 PEN = { surrender_progress < 0.1 } } PEN = { white_peace = { tag = DEL } } every_country = { limit = { OR = { tag = PEN is_in_faction_with = PEN has_guaranteed = PEN } } every_country = { limit = { has_war_with = PREV OR = { tag = DEL is_in_faction_with = DEL has_guaranteed = DEL } } white_peace = { tag = PREV } } } PEN = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } DEL = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } DEL = { random_owned_state = { limit = { dockyard > 0 } remove_building = { type = dockyard level = 1 } } } PEN = { random_owned_controlled_state = { limit = { is_coastal = yes } add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] lower_delaware won by war PEN lost DEL" dsa_dsp_lower_delaware_settle = yes } else = { DEL = { white_peace = { tag = PEN } } every_country = { limit = { OR = { tag = DEL is_in_faction_with = DEL has_guaranteed = DEL } } every_country = { limit = { has_war_with = PREV OR = { tag = PEN is_in_faction_with = PEN has_guaranteed = PEN } } white_peace = { tag = PREV } } } log = "DSA-LOG [GetDateText] lower_delaware drawn DEL PEN" dsa_dsp_lower_delaware_settle = yes } }
+	}
+	option = {
+		name = dsa_dispute.234.b
+		ai_chance = { base = 40 }
+		log = "DSA-LOG [GetDateText] lower_delaware event 4 option b by [ROOT.GetTag]"
+		set_global_flag = { flag = dsa_dsp_lower_delaware_truce_wait value = 1 days = 60 }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.235
+	title = dsa_dispute.235.t
+	desc = dsa_dispute.235.d
+	picture = GFX_report_event_generic_soldiers_surrendering
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.235.a
+		ai_chance = { base = 60 modifier = { factor = 3 surrender_progress > 0.5 } }
+		log = "DSA-LOG [GetDateText] lower_delaware event 5 option a by [ROOT.GetTag]"
+		if = { limit = { tag = PEN } DEL = { white_peace = { tag = PEN } } every_country = { limit = { OR = { tag = DEL is_in_faction_with = DEL has_guaranteed = DEL } } every_country = { limit = { has_war_with = PREV OR = { tag = PEN is_in_faction_with = PEN has_guaranteed = PEN } } white_peace = { tag = PREV } } } DEL = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } PEN = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } PEN = { random_owned_state = { limit = { dockyard > 0 } remove_building = { type = dockyard level = 1 } } } DEL = { random_owned_controlled_state = { limit = { is_coastal = yes } add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] lower_delaware won by war DEL lost PEN" dsa_dsp_lower_delaware_settle = yes } else = { PEN = { white_peace = { tag = DEL } } every_country = { limit = { OR = { tag = PEN is_in_faction_with = PEN has_guaranteed = PEN } } every_country = { limit = { has_war_with = PREV OR = { tag = DEL is_in_faction_with = DEL has_guaranteed = DEL } } white_peace = { tag = PREV } } } PEN = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } DEL = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } DEL = { random_owned_state = { limit = { dockyard > 0 } remove_building = { type = dockyard level = 1 } } } PEN = { random_owned_controlled_state = { limit = { is_coastal = yes } add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] lower_delaware won by war PEN lost DEL" dsa_dsp_lower_delaware_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.235.b
+		ai_chance = { base = 40 }
+		log = "DSA-LOG [GetDateText] lower_delaware event 5 option b by [ROOT.GetTag]"
+		set_country_flag = { flag = dsa_dsp_lower_delaware_no_surrender value = 1 days = 60 }
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = dsa_dispute.236
+	title = dsa_dispute.236.t
+	desc = dsa_dispute.236.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.236.a
+		ai_chance = { base = 25 modifier = { factor = 2 PEN = { strength_ratio = { tag = DEL ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] lower_delaware event 6 option a by [ROOT.GetTag]"
+		DEL = { country_event = { id = dsa_dispute.237 days = 1 } }
+		log = "DSA-LOG [GetDateText] lower_delaware bloc ruling for PEN by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.236.b
+		ai_chance = { base = 25 modifier = { factor = 2 DEL = { strength_ratio = { tag = PEN ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] lower_delaware event 6 option b by [ROOT.GetTag]"
+		PEN = { country_event = { id = dsa_dispute.237 days = 1 } }
+		log = "DSA-LOG [GetDateText] lower_delaware bloc ruling for DEL by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.236.c
+		ai_chance = { base = 35 modifier = { factor = 2 has_country_flag = dsa_agenda_build_bloc } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] lower_delaware event 6 option c by [ROOT.GetTag]"
+		dsa_dsp_lower_delaware_settle = yes
+		set_global_flag = { flag = dsa_dsp_lower_delaware_settled value = 1 days = 1095 }
+		add_political_power = -50
+		log = "DSA-LOG [GetDateText] lower_delaware bloc compact ordered by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.236.stay
+		ai_chance = { base = 15 modifier = { factor = 2 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] lower_delaware event 6 option stay by [ROOT.GetTag]"
+		add_stability = -0.02
+		log = "DSA-LOG [GetDateText] lower_delaware bloc leader stayed out [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_dispute.237
+	title = dsa_dispute.237.t
+	desc = dsa_dispute.237.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.237.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 2 has_country_flag = dsa_agenda_join_bloc } }
+		log = "DSA-LOG [GetDateText] lower_delaware event 7 option a by [ROOT.GetTag]"
+		if = { limit = { tag = PEN } DEL = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } PEN = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] lower_delaware won without war DEL lost PEN" dsa_dsp_lower_delaware_settle = yes } else = { PEN = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } DEL = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] lower_delaware won without war PEN lost DEL" dsa_dsp_lower_delaware_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.237.b
+		ai_chance = { base = 50 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] lower_delaware event 7 option b by [ROOT.GetTag]"
+		log = "DSA-LOG [GetDateText] lower_delaware left the bloc [ROOT.GetTag]"
+		leave_faction = yes
+		FROM = { if = { limit = { has_country_flag = dsa_agenda_build_bloc num_faction_members < 2 } dsa_set_agenda_expand = yes } }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.241
+	title = dsa_dispute.241.t
+	desc = dsa_dispute.241.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.241.a
+		ai_chance = { base = 50 modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.6 } } }
+		log = "DSA-LOG [GetDateText] hudson_waterfront event 1 option a by [ROOT.GetTag]"
+		if = { limit = { tag = NYK } if = { limit = { NOT = { has_country_flag = dsa_dsp_hudson_waterfront_press } } set_country_flag = dsa_dsp_hudson_waterfront_press add_to_variable = { var = dsa_claims_pressed value = 1 } if = { limit = { NOT = { owns_state = 359 } } add_state_claim = 359 } } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_hudson_waterfront_press } } set_country_flag = dsa_dsp_hudson_waterfront_press add_to_variable = { var = dsa_claims_pressed value = 1 } if = { limit = { NOT = { owns_state = 358 } } add_state_claim = 358 } } }
+		add_war_support = 0.02
+	}
+	option = {
+		name = dsa_dispute.241.b
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] hudson_waterfront event 1 option b by [ROOT.GetTag]"
+		FROM = { country_event = { id = dsa_dispute.243 } }
+	}
+	option = {
+		name = dsa_dispute.241.c
+		ai_chance = { base = 5 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.5 } } modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] hudson_waterfront event 1 option c by [ROOT.GetTag]"
+		if = { limit = { tag = NYK } NJE = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NYK = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] hudson_waterfront won without war NJE lost NYK" dsa_dsp_hudson_waterfront_settle = yes } else = { NYK = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NJE = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] hudson_waterfront won without war NYK lost NJE" dsa_dsp_hudson_waterfront_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.242
+	title = dsa_dispute.242.t
+	desc = dsa_dispute.242.d
+	picture = GFX_report_event_generic_defensive_preparations
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.242.a
+		ai_chance = { base = 60 modifier = { factor = 0.2 strength_ratio = { tag = FROM ratio < 0.6 } } modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } }
+		log = "DSA-LOG [GetDateText] hudson_waterfront event 2 option a by [ROOT.GetTag]"
+		if = { limit = { tag = NYK } if = { limit = { NOT = { has_country_flag = dsa_dsp_hudson_waterfront_press } } set_country_flag = dsa_dsp_hudson_waterfront_press add_to_variable = { var = dsa_claims_pressed value = 1 } if = { limit = { NOT = { owns_state = 359 } } add_state_claim = 359 } } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_hudson_waterfront_press } } set_country_flag = dsa_dsp_hudson_waterfront_press add_to_variable = { var = dsa_claims_pressed value = 1 } if = { limit = { NOT = { owns_state = 358 } } add_state_claim = 358 } } }
+		add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+	}
+	option = {
+		name = dsa_dispute.242.b
+		ai_chance = { base = 15 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.6 } } modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] hudson_waterfront event 2 option b by [ROOT.GetTag]"
+		if = { limit = { tag = NYK } NJE = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NYK = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] hudson_waterfront won without war NJE lost NYK" dsa_dsp_hudson_waterfront_settle = yes } else = { NYK = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NJE = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] hudson_waterfront won without war NYK lost NJE" dsa_dsp_hudson_waterfront_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.243
+	title = dsa_dispute.243.t
+	desc = dsa_dispute.243.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.243.a
+		ai_chance = { base = 20 modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.7 } } modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] hudson_waterfront event 3 option a by [ROOT.GetTag]"
+		dsa_dsp_hudson_waterfront_settle = yes
+		set_global_flag = { flag = dsa_dsp_hudson_waterfront_settled value = 1 days = 1095 }
+		add_stability = 0.02
+		FROM = { add_stability = 0.02 }
+	}
+	option = {
+		name = dsa_dispute.243.b
+		ai_chance = { base = 50 }
+		log = "DSA-LOG [GetDateText] hudson_waterfront event 3 option b by [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_dispute.244
+	title = dsa_dispute.244.t
+	desc = dsa_dispute.244.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.244.a
+		ai_chance = { base = 60 modifier = { factor = 2 surrender_progress > 0.1 } }
+		log = "DSA-LOG [GetDateText] hudson_waterfront event 4 option a by [ROOT.GetTag]"
+		if = { limit = { tag = NYK } if = { limit = { NJE = { surrender_progress > 0.1 } surrender_progress < 0.1 } NYK = { white_peace = { tag = NJE } } every_country = { limit = { OR = { tag = NYK is_in_faction_with = NYK has_guaranteed = NYK } } every_country = { limit = { has_war_with = PREV OR = { tag = NJE is_in_faction_with = NJE has_guaranteed = NJE } } white_peace = { tag = PREV } } } NYK = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NJE = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } NJE = { random_owned_state = { limit = { dockyard > 0 } remove_building = { type = dockyard level = 1 } } } NYK = { random_owned_controlled_state = { limit = { is_coastal = yes } add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] hudson_waterfront won by war NYK lost NJE" dsa_dsp_hudson_waterfront_settle = yes } else_if = { limit = { surrender_progress > 0.1 NJE = { surrender_progress < 0.1 } } NJE = { white_peace = { tag = NYK } } every_country = { limit = { OR = { tag = NJE is_in_faction_with = NJE has_guaranteed = NJE } } every_country = { limit = { has_war_with = PREV OR = { tag = NYK is_in_faction_with = NYK has_guaranteed = NYK } } white_peace = { tag = PREV } } } NJE = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NYK = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } NYK = { random_owned_state = { limit = { dockyard > 0 } remove_building = { type = dockyard level = 1 } } } NJE = { random_owned_controlled_state = { limit = { is_coastal = yes } add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] hudson_waterfront won by war NJE lost NYK" dsa_dsp_hudson_waterfront_settle = yes } else = { NYK = { white_peace = { tag = NJE } } every_country = { limit = { OR = { tag = NYK is_in_faction_with = NYK has_guaranteed = NYK } } every_country = { limit = { has_war_with = PREV OR = { tag = NJE is_in_faction_with = NJE has_guaranteed = NJE } } white_peace = { tag = PREV } } } log = "DSA-LOG [GetDateText] hudson_waterfront drawn NYK NJE" dsa_dsp_hudson_waterfront_settle = yes } } else = { if = { limit = { NYK = { surrender_progress > 0.1 } surrender_progress < 0.1 } NJE = { white_peace = { tag = NYK } } every_country = { limit = { OR = { tag = NJE is_in_faction_with = NJE has_guaranteed = NJE } } every_country = { limit = { has_war_with = PREV OR = { tag = NYK is_in_faction_with = NYK has_guaranteed = NYK } } white_peace = { tag = PREV } } } NJE = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NYK = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } NYK = { random_owned_state = { limit = { dockyard > 0 } remove_building = { type = dockyard level = 1 } } } NJE = { random_owned_controlled_state = { limit = { is_coastal = yes } add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] hudson_waterfront won by war NJE lost NYK" dsa_dsp_hudson_waterfront_settle = yes } else_if = { limit = { surrender_progress > 0.1 NYK = { surrender_progress < 0.1 } } NYK = { white_peace = { tag = NJE } } every_country = { limit = { OR = { tag = NYK is_in_faction_with = NYK has_guaranteed = NYK } } every_country = { limit = { has_war_with = PREV OR = { tag = NJE is_in_faction_with = NJE has_guaranteed = NJE } } white_peace = { tag = PREV } } } NYK = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NJE = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } NJE = { random_owned_state = { limit = { dockyard > 0 } remove_building = { type = dockyard level = 1 } } } NYK = { random_owned_controlled_state = { limit = { is_coastal = yes } add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] hudson_waterfront won by war NYK lost NJE" dsa_dsp_hudson_waterfront_settle = yes } else = { NJE = { white_peace = { tag = NYK } } every_country = { limit = { OR = { tag = NJE is_in_faction_with = NJE has_guaranteed = NJE } } every_country = { limit = { has_war_with = PREV OR = { tag = NYK is_in_faction_with = NYK has_guaranteed = NYK } } white_peace = { tag = PREV } } } log = "DSA-LOG [GetDateText] hudson_waterfront drawn NJE NYK" dsa_dsp_hudson_waterfront_settle = yes } }
+	}
+	option = {
+		name = dsa_dispute.244.b
+		ai_chance = { base = 40 }
+		log = "DSA-LOG [GetDateText] hudson_waterfront event 4 option b by [ROOT.GetTag]"
+		set_global_flag = { flag = dsa_dsp_hudson_waterfront_truce_wait value = 1 days = 60 }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.245
+	title = dsa_dispute.245.t
+	desc = dsa_dispute.245.d
+	picture = GFX_report_event_generic_soldiers_surrendering
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.245.a
+		ai_chance = { base = 60 modifier = { factor = 3 surrender_progress > 0.5 } }
+		log = "DSA-LOG [GetDateText] hudson_waterfront event 5 option a by [ROOT.GetTag]"
+		if = { limit = { tag = NYK } NJE = { white_peace = { tag = NYK } } every_country = { limit = { OR = { tag = NJE is_in_faction_with = NJE has_guaranteed = NJE } } every_country = { limit = { has_war_with = PREV OR = { tag = NYK is_in_faction_with = NYK has_guaranteed = NYK } } white_peace = { tag = PREV } } } NJE = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NYK = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } NYK = { random_owned_state = { limit = { dockyard > 0 } remove_building = { type = dockyard level = 1 } } } NJE = { random_owned_controlled_state = { limit = { is_coastal = yes } add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] hudson_waterfront won by war NJE lost NYK" dsa_dsp_hudson_waterfront_settle = yes } else = { NYK = { white_peace = { tag = NJE } } every_country = { limit = { OR = { tag = NYK is_in_faction_with = NYK has_guaranteed = NYK } } every_country = { limit = { has_war_with = PREV OR = { tag = NJE is_in_faction_with = NJE has_guaranteed = NJE } } white_peace = { tag = PREV } } } NYK = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NJE = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } NJE = { random_owned_state = { limit = { dockyard > 0 } remove_building = { type = dockyard level = 1 } } } NYK = { random_owned_controlled_state = { limit = { is_coastal = yes } add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] hudson_waterfront won by war NYK lost NJE" dsa_dsp_hudson_waterfront_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.245.b
+		ai_chance = { base = 40 }
+		log = "DSA-LOG [GetDateText] hudson_waterfront event 5 option b by [ROOT.GetTag]"
+		set_country_flag = { flag = dsa_dsp_hudson_waterfront_no_surrender value = 1 days = 60 }
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = dsa_dispute.246
+	title = dsa_dispute.246.t
+	desc = dsa_dispute.246.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.246.a
+		ai_chance = { base = 25 modifier = { factor = 2 NYK = { strength_ratio = { tag = NJE ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] hudson_waterfront event 6 option a by [ROOT.GetTag]"
+		NJE = { country_event = { id = dsa_dispute.247 days = 1 } }
+		log = "DSA-LOG [GetDateText] hudson_waterfront bloc ruling for NYK by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.246.b
+		ai_chance = { base = 25 modifier = { factor = 2 NJE = { strength_ratio = { tag = NYK ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] hudson_waterfront event 6 option b by [ROOT.GetTag]"
+		NYK = { country_event = { id = dsa_dispute.247 days = 1 } }
+		log = "DSA-LOG [GetDateText] hudson_waterfront bloc ruling for NJE by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.246.c
+		ai_chance = { base = 35 modifier = { factor = 2 has_country_flag = dsa_agenda_build_bloc } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] hudson_waterfront event 6 option c by [ROOT.GetTag]"
+		dsa_dsp_hudson_waterfront_settle = yes
+		set_global_flag = { flag = dsa_dsp_hudson_waterfront_settled value = 1 days = 1095 }
+		add_political_power = -50
+		log = "DSA-LOG [GetDateText] hudson_waterfront bloc compact ordered by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.246.stay
+		ai_chance = { base = 15 modifier = { factor = 2 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] hudson_waterfront event 6 option stay by [ROOT.GetTag]"
+		add_stability = -0.02
+		log = "DSA-LOG [GetDateText] hudson_waterfront bloc leader stayed out [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_dispute.247
+	title = dsa_dispute.247.t
+	desc = dsa_dispute.247.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.247.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 2 has_country_flag = dsa_agenda_join_bloc } }
+		log = "DSA-LOG [GetDateText] hudson_waterfront event 7 option a by [ROOT.GetTag]"
+		if = { limit = { tag = NYK } NJE = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NYK = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] hudson_waterfront won without war NJE lost NYK" dsa_dsp_hudson_waterfront_settle = yes } else = { NYK = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NJE = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] hudson_waterfront won without war NYK lost NJE" dsa_dsp_hudson_waterfront_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.247.b
+		ai_chance = { base = 50 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] hudson_waterfront event 7 option b by [ROOT.GetTag]"
+		log = "DSA-LOG [GetDateText] hudson_waterfront left the bloc [ROOT.GetTag]"
+		leave_faction = yes
+		FROM = { if = { limit = { has_country_flag = dsa_agenda_build_bloc num_faction_members < 2 } dsa_set_agenda_expand = yes } }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.251
+	title = dsa_dispute.251.t
+	desc = dsa_dispute.251.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.251.a
+		ai_chance = { base = 50 modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.6 } } }
+		log = "DSA-LOG [GetDateText] lincoln event 1 option a by [ROOT.GetTag]"
+		if = { limit = { tag = WSH } if = { limit = { NOT = { has_country_flag = dsa_dsp_lincoln_press } } set_country_flag = dsa_dsp_lincoln_press add_to_variable = { var = dsa_claims_pressed value = 1 } if = { limit = { NOT = { owns_state = 387 } } add_state_claim = 387 } } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_lincoln_press } } set_country_flag = dsa_dsp_lincoln_press add_to_variable = { var = dsa_claims_pressed value = 1 } if = { limit = { NOT = { owns_state = 386 } } add_state_claim = 386 } } }
+		add_war_support = 0.02
+	}
+	option = {
+		name = dsa_dispute.251.b
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] lincoln event 1 option b by [ROOT.GetTag]"
+		FROM = { country_event = { id = dsa_dispute.253 } }
+	}
+	option = {
+		name = dsa_dispute.251.c
+		ai_chance = { base = 5 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.5 } } modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] lincoln event 1 option c by [ROOT.GetTag]"
+		if = { limit = { tag = WSH } IDA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WSH = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] lincoln won without war IDA lost WSH" dsa_dsp_lincoln_settle = yes } else = { WSH = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } IDA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] lincoln won without war WSH lost IDA" dsa_dsp_lincoln_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.252
+	title = dsa_dispute.252.t
+	desc = dsa_dispute.252.d
+	picture = GFX_report_event_generic_defensive_preparations
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.252.a
+		ai_chance = { base = 60 modifier = { factor = 0.2 strength_ratio = { tag = FROM ratio < 0.6 } } modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } }
+		log = "DSA-LOG [GetDateText] lincoln event 2 option a by [ROOT.GetTag]"
+		if = { limit = { tag = WSH } if = { limit = { NOT = { has_country_flag = dsa_dsp_lincoln_press } } set_country_flag = dsa_dsp_lincoln_press add_to_variable = { var = dsa_claims_pressed value = 1 } if = { limit = { NOT = { owns_state = 387 } } add_state_claim = 387 } } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_lincoln_press } } set_country_flag = dsa_dsp_lincoln_press add_to_variable = { var = dsa_claims_pressed value = 1 } if = { limit = { NOT = { owns_state = 386 } } add_state_claim = 386 } } }
+		add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+	}
+	option = {
+		name = dsa_dispute.252.b
+		ai_chance = { base = 15 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.6 } } modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] lincoln event 2 option b by [ROOT.GetTag]"
+		if = { limit = { tag = WSH } IDA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WSH = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] lincoln won without war IDA lost WSH" dsa_dsp_lincoln_settle = yes } else = { WSH = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } IDA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] lincoln won without war WSH lost IDA" dsa_dsp_lincoln_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.253
+	title = dsa_dispute.253.t
+	desc = dsa_dispute.253.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.253.a
+		ai_chance = { base = 20 modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.7 } } modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] lincoln event 3 option a by [ROOT.GetTag]"
+		dsa_dsp_lincoln_settle = yes
+		set_global_flag = { flag = dsa_dsp_lincoln_settled value = 1 days = 1095 }
+		add_stability = 0.02
+		FROM = { add_stability = 0.02 }
+	}
+	option = {
+		name = dsa_dispute.253.b
+		ai_chance = { base = 50 }
+		log = "DSA-LOG [GetDateText] lincoln event 3 option b by [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_dispute.254
+	title = dsa_dispute.254.t
+	desc = dsa_dispute.254.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.254.a
+		ai_chance = { base = 60 modifier = { factor = 2 surrender_progress > 0.1 } }
+		log = "DSA-LOG [GetDateText] lincoln event 4 option a by [ROOT.GetTag]"
+		if = { limit = { tag = WSH } if = { limit = { IDA = { surrender_progress > 0.1 } surrender_progress < 0.1 } WSH = { white_peace = { tag = IDA } } every_country = { limit = { OR = { tag = WSH is_in_faction_with = WSH has_guaranteed = WSH } } every_country = { limit = { has_war_with = PREV OR = { tag = IDA is_in_faction_with = IDA has_guaranteed = IDA } } white_peace = { tag = PREV } } } WSH = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } IDA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } IDA = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } WSH = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] lincoln won by war WSH lost IDA" dsa_dsp_lincoln_settle = yes } else_if = { limit = { surrender_progress > 0.1 IDA = { surrender_progress < 0.1 } } IDA = { white_peace = { tag = WSH } } every_country = { limit = { OR = { tag = IDA is_in_faction_with = IDA has_guaranteed = IDA } } every_country = { limit = { has_war_with = PREV OR = { tag = WSH is_in_faction_with = WSH has_guaranteed = WSH } } white_peace = { tag = PREV } } } IDA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WSH = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } WSH = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } IDA = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] lincoln won by war IDA lost WSH" dsa_dsp_lincoln_settle = yes } else = { WSH = { white_peace = { tag = IDA } } every_country = { limit = { OR = { tag = WSH is_in_faction_with = WSH has_guaranteed = WSH } } every_country = { limit = { has_war_with = PREV OR = { tag = IDA is_in_faction_with = IDA has_guaranteed = IDA } } white_peace = { tag = PREV } } } log = "DSA-LOG [GetDateText] lincoln drawn WSH IDA" dsa_dsp_lincoln_settle = yes } } else = { if = { limit = { WSH = { surrender_progress > 0.1 } surrender_progress < 0.1 } IDA = { white_peace = { tag = WSH } } every_country = { limit = { OR = { tag = IDA is_in_faction_with = IDA has_guaranteed = IDA } } every_country = { limit = { has_war_with = PREV OR = { tag = WSH is_in_faction_with = WSH has_guaranteed = WSH } } white_peace = { tag = PREV } } } IDA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WSH = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } WSH = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } IDA = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] lincoln won by war IDA lost WSH" dsa_dsp_lincoln_settle = yes } else_if = { limit = { surrender_progress > 0.1 WSH = { surrender_progress < 0.1 } } WSH = { white_peace = { tag = IDA } } every_country = { limit = { OR = { tag = WSH is_in_faction_with = WSH has_guaranteed = WSH } } every_country = { limit = { has_war_with = PREV OR = { tag = IDA is_in_faction_with = IDA has_guaranteed = IDA } } white_peace = { tag = PREV } } } WSH = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } IDA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } IDA = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } WSH = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] lincoln won by war WSH lost IDA" dsa_dsp_lincoln_settle = yes } else = { IDA = { white_peace = { tag = WSH } } every_country = { limit = { OR = { tag = IDA is_in_faction_with = IDA has_guaranteed = IDA } } every_country = { limit = { has_war_with = PREV OR = { tag = WSH is_in_faction_with = WSH has_guaranteed = WSH } } white_peace = { tag = PREV } } } log = "DSA-LOG [GetDateText] lincoln drawn IDA WSH" dsa_dsp_lincoln_settle = yes } }
+	}
+	option = {
+		name = dsa_dispute.254.b
+		ai_chance = { base = 40 }
+		log = "DSA-LOG [GetDateText] lincoln event 4 option b by [ROOT.GetTag]"
+		set_global_flag = { flag = dsa_dsp_lincoln_truce_wait value = 1 days = 60 }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.255
+	title = dsa_dispute.255.t
+	desc = dsa_dispute.255.d
+	picture = GFX_report_event_generic_soldiers_surrendering
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.255.a
+		ai_chance = { base = 60 modifier = { factor = 3 surrender_progress > 0.5 } }
+		log = "DSA-LOG [GetDateText] lincoln event 5 option a by [ROOT.GetTag]"
+		if = { limit = { tag = WSH } IDA = { white_peace = { tag = WSH } } every_country = { limit = { OR = { tag = IDA is_in_faction_with = IDA has_guaranteed = IDA } } every_country = { limit = { has_war_with = PREV OR = { tag = WSH is_in_faction_with = WSH has_guaranteed = WSH } } white_peace = { tag = PREV } } } IDA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WSH = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } WSH = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } IDA = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] lincoln won by war IDA lost WSH" dsa_dsp_lincoln_settle = yes } else = { WSH = { white_peace = { tag = IDA } } every_country = { limit = { OR = { tag = WSH is_in_faction_with = WSH has_guaranteed = WSH } } every_country = { limit = { has_war_with = PREV OR = { tag = IDA is_in_faction_with = IDA has_guaranteed = IDA } } white_peace = { tag = PREV } } } WSH = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } IDA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } IDA = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } WSH = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] lincoln won by war WSH lost IDA" dsa_dsp_lincoln_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.255.b
+		ai_chance = { base = 40 }
+		log = "DSA-LOG [GetDateText] lincoln event 5 option b by [ROOT.GetTag]"
+		set_country_flag = { flag = dsa_dsp_lincoln_no_surrender value = 1 days = 60 }
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = dsa_dispute.256
+	title = dsa_dispute.256.t
+	desc = dsa_dispute.256.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.256.a
+		ai_chance = { base = 25 modifier = { factor = 2 WSH = { strength_ratio = { tag = IDA ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] lincoln event 6 option a by [ROOT.GetTag]"
+		IDA = { country_event = { id = dsa_dispute.257 days = 1 } }
+		log = "DSA-LOG [GetDateText] lincoln bloc ruling for WSH by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.256.b
+		ai_chance = { base = 25 modifier = { factor = 2 IDA = { strength_ratio = { tag = WSH ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] lincoln event 6 option b by [ROOT.GetTag]"
+		WSH = { country_event = { id = dsa_dispute.257 days = 1 } }
+		log = "DSA-LOG [GetDateText] lincoln bloc ruling for IDA by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.256.c
+		ai_chance = { base = 35 modifier = { factor = 2 has_country_flag = dsa_agenda_build_bloc } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] lincoln event 6 option c by [ROOT.GetTag]"
+		dsa_dsp_lincoln_settle = yes
+		set_global_flag = { flag = dsa_dsp_lincoln_settled value = 1 days = 1095 }
+		add_political_power = -50
+		log = "DSA-LOG [GetDateText] lincoln bloc compact ordered by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.256.stay
+		ai_chance = { base = 15 modifier = { factor = 2 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] lincoln event 6 option stay by [ROOT.GetTag]"
+		add_stability = -0.02
+		log = "DSA-LOG [GetDateText] lincoln bloc leader stayed out [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_dispute.257
+	title = dsa_dispute.257.t
+	desc = dsa_dispute.257.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.257.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 2 has_country_flag = dsa_agenda_join_bloc } }
+		log = "DSA-LOG [GetDateText] lincoln event 7 option a by [ROOT.GetTag]"
+		if = { limit = { tag = WSH } IDA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WSH = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] lincoln won without war IDA lost WSH" dsa_dsp_lincoln_settle = yes } else = { WSH = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } IDA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] lincoln won without war WSH lost IDA" dsa_dsp_lincoln_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.257.b
+		ai_chance = { base = 50 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] lincoln event 7 option b by [ROOT.GetTag]"
+		log = "DSA-LOG [GetDateText] lincoln left the bloc [ROOT.GetTag]"
+		leave_faction = yes
+		FROM = { if = { limit = { has_country_flag = dsa_agenda_build_bloc num_faction_members < 2 } dsa_set_agenda_expand = yes } }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.261
+	title = dsa_dispute.261.t
+	desc = dsa_dispute.261.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.261.a
+		ai_chance = { base = 50 modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.6 } } }
+		log = "DSA-LOG [GetDateText] share_our_wealth event 1 option a by [ROOT.GetTag]"
+		if = { limit = { tag = LOU } if = { limit = { NOT = { has_country_flag = dsa_dsp_share_our_wealth_press } } set_country_flag = dsa_dsp_share_our_wealth_press add_to_variable = { var = dsa_claims_pressed value = 1 } if = { limit = { NOT = { owns_state = 370 } } add_state_claim = 370 } } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_share_our_wealth_press } } set_country_flag = dsa_dsp_share_our_wealth_press add_to_variable = { var = dsa_claims_pressed value = 1 } if = { limit = { NOT = { owns_state = 371 } } add_state_claim = 371 } } }
+		add_war_support = 0.02
+	}
+	option = {
+		name = dsa_dispute.261.b
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] share_our_wealth event 1 option b by [ROOT.GetTag]"
+		FROM = { country_event = { id = dsa_dispute.263 } }
+	}
+	option = {
+		name = dsa_dispute.261.c
+		ai_chance = { base = 5 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.5 } } modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] share_our_wealth event 1 option c by [ROOT.GetTag]"
+		if = { limit = { tag = LOU } MSP = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } LOU = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] share_our_wealth won without war MSP lost LOU" dsa_dsp_share_our_wealth_settle = yes } else = { LOU = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MSP = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] share_our_wealth won without war LOU lost MSP" dsa_dsp_share_our_wealth_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.262
+	title = dsa_dispute.262.t
+	desc = dsa_dispute.262.d
+	picture = GFX_report_event_generic_defensive_preparations
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.262.a
+		ai_chance = { base = 60 modifier = { factor = 0.2 strength_ratio = { tag = FROM ratio < 0.6 } } modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } }
+		log = "DSA-LOG [GetDateText] share_our_wealth event 2 option a by [ROOT.GetTag]"
+		if = { limit = { tag = LOU } if = { limit = { NOT = { has_country_flag = dsa_dsp_share_our_wealth_press } } set_country_flag = dsa_dsp_share_our_wealth_press add_to_variable = { var = dsa_claims_pressed value = 1 } if = { limit = { NOT = { owns_state = 370 } } add_state_claim = 370 } } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_share_our_wealth_press } } set_country_flag = dsa_dsp_share_our_wealth_press add_to_variable = { var = dsa_claims_pressed value = 1 } if = { limit = { NOT = { owns_state = 371 } } add_state_claim = 371 } } }
+		add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+	}
+	option = {
+		name = dsa_dispute.262.b
+		ai_chance = { base = 15 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.6 } } modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] share_our_wealth event 2 option b by [ROOT.GetTag]"
+		if = { limit = { tag = LOU } MSP = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } LOU = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] share_our_wealth won without war MSP lost LOU" dsa_dsp_share_our_wealth_settle = yes } else = { LOU = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MSP = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] share_our_wealth won without war LOU lost MSP" dsa_dsp_share_our_wealth_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.263
+	title = dsa_dispute.263.t
+	desc = dsa_dispute.263.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.263.a
+		ai_chance = { base = 20 modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.7 } } modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] share_our_wealth event 3 option a by [ROOT.GetTag]"
+		dsa_dsp_share_our_wealth_settle = yes
+		set_global_flag = { flag = dsa_dsp_share_our_wealth_settled value = 1 days = 1095 }
+		add_stability = 0.02
+		FROM = { add_stability = 0.02 }
+	}
+	option = {
+		name = dsa_dispute.263.b
+		ai_chance = { base = 50 }
+		log = "DSA-LOG [GetDateText] share_our_wealth event 3 option b by [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_dispute.264
+	title = dsa_dispute.264.t
+	desc = dsa_dispute.264.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.264.a
+		ai_chance = { base = 60 modifier = { factor = 2 surrender_progress > 0.1 } }
+		log = "DSA-LOG [GetDateText] share_our_wealth event 4 option a by [ROOT.GetTag]"
+		if = { limit = { tag = LOU } if = { limit = { MSP = { surrender_progress > 0.1 } surrender_progress < 0.1 } LOU = { white_peace = { tag = MSP } } every_country = { limit = { OR = { tag = LOU is_in_faction_with = LOU has_guaranteed = LOU } } every_country = { limit = { has_war_with = PREV OR = { tag = MSP is_in_faction_with = MSP has_guaranteed = MSP } } white_peace = { tag = PREV } } } LOU = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MSP = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } MSP = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } LOU = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] share_our_wealth won by war LOU lost MSP" dsa_dsp_share_our_wealth_settle = yes } else_if = { limit = { surrender_progress > 0.1 MSP = { surrender_progress < 0.1 } } MSP = { white_peace = { tag = LOU } } every_country = { limit = { OR = { tag = MSP is_in_faction_with = MSP has_guaranteed = MSP } } every_country = { limit = { has_war_with = PREV OR = { tag = LOU is_in_faction_with = LOU has_guaranteed = LOU } } white_peace = { tag = PREV } } } MSP = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } LOU = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } LOU = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } MSP = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] share_our_wealth won by war MSP lost LOU" dsa_dsp_share_our_wealth_settle = yes } else = { LOU = { white_peace = { tag = MSP } } every_country = { limit = { OR = { tag = LOU is_in_faction_with = LOU has_guaranteed = LOU } } every_country = { limit = { has_war_with = PREV OR = { tag = MSP is_in_faction_with = MSP has_guaranteed = MSP } } white_peace = { tag = PREV } } } log = "DSA-LOG [GetDateText] share_our_wealth drawn LOU MSP" dsa_dsp_share_our_wealth_settle = yes } } else = { if = { limit = { LOU = { surrender_progress > 0.1 } surrender_progress < 0.1 } MSP = { white_peace = { tag = LOU } } every_country = { limit = { OR = { tag = MSP is_in_faction_with = MSP has_guaranteed = MSP } } every_country = { limit = { has_war_with = PREV OR = { tag = LOU is_in_faction_with = LOU has_guaranteed = LOU } } white_peace = { tag = PREV } } } MSP = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } LOU = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } LOU = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } MSP = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] share_our_wealth won by war MSP lost LOU" dsa_dsp_share_our_wealth_settle = yes } else_if = { limit = { surrender_progress > 0.1 LOU = { surrender_progress < 0.1 } } LOU = { white_peace = { tag = MSP } } every_country = { limit = { OR = { tag = LOU is_in_faction_with = LOU has_guaranteed = LOU } } every_country = { limit = { has_war_with = PREV OR = { tag = MSP is_in_faction_with = MSP has_guaranteed = MSP } } white_peace = { tag = PREV } } } LOU = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MSP = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } MSP = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } LOU = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] share_our_wealth won by war LOU lost MSP" dsa_dsp_share_our_wealth_settle = yes } else = { MSP = { white_peace = { tag = LOU } } every_country = { limit = { OR = { tag = MSP is_in_faction_with = MSP has_guaranteed = MSP } } every_country = { limit = { has_war_with = PREV OR = { tag = LOU is_in_faction_with = LOU has_guaranteed = LOU } } white_peace = { tag = PREV } } } log = "DSA-LOG [GetDateText] share_our_wealth drawn MSP LOU" dsa_dsp_share_our_wealth_settle = yes } }
+	}
+	option = {
+		name = dsa_dispute.264.b
+		ai_chance = { base = 40 }
+		log = "DSA-LOG [GetDateText] share_our_wealth event 4 option b by [ROOT.GetTag]"
+		set_global_flag = { flag = dsa_dsp_share_our_wealth_truce_wait value = 1 days = 60 }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.265
+	title = dsa_dispute.265.t
+	desc = dsa_dispute.265.d
+	picture = GFX_report_event_generic_soldiers_surrendering
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.265.a
+		ai_chance = { base = 60 modifier = { factor = 3 surrender_progress > 0.5 } }
+		log = "DSA-LOG [GetDateText] share_our_wealth event 5 option a by [ROOT.GetTag]"
+		if = { limit = { tag = LOU } MSP = { white_peace = { tag = LOU } } every_country = { limit = { OR = { tag = MSP is_in_faction_with = MSP has_guaranteed = MSP } } every_country = { limit = { has_war_with = PREV OR = { tag = LOU is_in_faction_with = LOU has_guaranteed = LOU } } white_peace = { tag = PREV } } } MSP = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } LOU = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } LOU = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } MSP = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] share_our_wealth won by war MSP lost LOU" dsa_dsp_share_our_wealth_settle = yes } else = { LOU = { white_peace = { tag = MSP } } every_country = { limit = { OR = { tag = LOU is_in_faction_with = LOU has_guaranteed = LOU } } every_country = { limit = { has_war_with = PREV OR = { tag = MSP is_in_faction_with = MSP has_guaranteed = MSP } } white_peace = { tag = PREV } } } LOU = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MSP = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } MSP = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } LOU = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] share_our_wealth won by war LOU lost MSP" dsa_dsp_share_our_wealth_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.265.b
+		ai_chance = { base = 40 }
+		log = "DSA-LOG [GetDateText] share_our_wealth event 5 option b by [ROOT.GetTag]"
+		set_country_flag = { flag = dsa_dsp_share_our_wealth_no_surrender value = 1 days = 60 }
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = dsa_dispute.266
+	title = dsa_dispute.266.t
+	desc = dsa_dispute.266.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.266.a
+		ai_chance = { base = 25 modifier = { factor = 2 LOU = { strength_ratio = { tag = MSP ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] share_our_wealth event 6 option a by [ROOT.GetTag]"
+		MSP = { country_event = { id = dsa_dispute.267 days = 1 } }
+		log = "DSA-LOG [GetDateText] share_our_wealth bloc ruling for LOU by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.266.b
+		ai_chance = { base = 25 modifier = { factor = 2 MSP = { strength_ratio = { tag = LOU ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] share_our_wealth event 6 option b by [ROOT.GetTag]"
+		LOU = { country_event = { id = dsa_dispute.267 days = 1 } }
+		log = "DSA-LOG [GetDateText] share_our_wealth bloc ruling for MSP by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.266.c
+		ai_chance = { base = 35 modifier = { factor = 2 has_country_flag = dsa_agenda_build_bloc } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] share_our_wealth event 6 option c by [ROOT.GetTag]"
+		dsa_dsp_share_our_wealth_settle = yes
+		set_global_flag = { flag = dsa_dsp_share_our_wealth_settled value = 1 days = 1095 }
+		add_political_power = -50
+		log = "DSA-LOG [GetDateText] share_our_wealth bloc compact ordered by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.266.stay
+		ai_chance = { base = 15 modifier = { factor = 2 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] share_our_wealth event 6 option stay by [ROOT.GetTag]"
+		add_stability = -0.02
+		log = "DSA-LOG [GetDateText] share_our_wealth bloc leader stayed out [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_dispute.267
+	title = dsa_dispute.267.t
+	desc = dsa_dispute.267.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.267.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 2 has_country_flag = dsa_agenda_join_bloc } }
+		log = "DSA-LOG [GetDateText] share_our_wealth event 7 option a by [ROOT.GetTag]"
+		if = { limit = { tag = LOU } MSP = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } LOU = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] share_our_wealth won without war MSP lost LOU" dsa_dsp_share_our_wealth_settle = yes } else = { LOU = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MSP = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] share_our_wealth won without war LOU lost MSP" dsa_dsp_share_our_wealth_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.267.b
+		ai_chance = { base = 50 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] share_our_wealth event 7 option b by [ROOT.GetTag]"
+		log = "DSA-LOG [GetDateText] share_our_wealth left the bloc [ROOT.GetTag]"
+		leave_faction = yes
+		FROM = { if = { limit = { has_country_flag = dsa_agenda_build_bloc num_faction_members < 2 } dsa_set_agenda_expand = yes } }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.271
+	title = dsa_dispute.271.t
+	desc = dsa_dispute.271.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.271.a
+		ai_chance = { base = 50 modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.6 } } }
+		log = "DSA-LOG [GetDateText] bootheel event 1 option a by [ROOT.GetTag]"
+		if = { limit = { tag = ARK } if = { limit = { NOT = { has_country_flag = dsa_dsp_bootheel_press } } set_country_flag = dsa_dsp_bootheel_press add_to_variable = { var = dsa_claims_pressed value = 1 } if = { limit = { NOT = { owns_state = 373 } } add_state_claim = 373 } if = { limit = { NOT = { owns_state = 1091 } } add_state_claim = 1091 } } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_bootheel_press } } set_country_flag = dsa_dsp_bootheel_press add_to_variable = { var = dsa_claims_pressed value = 1 } if = { limit = { NOT = { owns_state = 372 } } add_state_claim = 372 } } }
+		add_war_support = 0.02
+	}
+	option = {
+		name = dsa_dispute.271.b
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] bootheel event 1 option b by [ROOT.GetTag]"
+		FROM = { country_event = { id = dsa_dispute.273 } }
+	}
+	option = {
+		name = dsa_dispute.271.c
+		ai_chance = { base = 5 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.5 } } modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] bootheel event 1 option c by [ROOT.GetTag]"
+		if = { limit = { tag = ARK } MSO = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } ARK = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] bootheel won without war MSO lost ARK" dsa_dsp_bootheel_settle = yes } else = { ARK = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MSO = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] bootheel won without war ARK lost MSO" dsa_dsp_bootheel_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.272
+	title = dsa_dispute.272.t
+	desc = dsa_dispute.272.d
+	picture = GFX_report_event_generic_defensive_preparations
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.272.a
+		ai_chance = { base = 60 modifier = { factor = 0.2 strength_ratio = { tag = FROM ratio < 0.6 } } modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } }
+		log = "DSA-LOG [GetDateText] bootheel event 2 option a by [ROOT.GetTag]"
+		if = { limit = { tag = ARK } if = { limit = { NOT = { has_country_flag = dsa_dsp_bootheel_press } } set_country_flag = dsa_dsp_bootheel_press add_to_variable = { var = dsa_claims_pressed value = 1 } if = { limit = { NOT = { owns_state = 373 } } add_state_claim = 373 } if = { limit = { NOT = { owns_state = 1091 } } add_state_claim = 1091 } } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_bootheel_press } } set_country_flag = dsa_dsp_bootheel_press add_to_variable = { var = dsa_claims_pressed value = 1 } if = { limit = { NOT = { owns_state = 372 } } add_state_claim = 372 } } }
+		add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+	}
+	option = {
+		name = dsa_dispute.272.b
+		ai_chance = { base = 15 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.6 } } modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] bootheel event 2 option b by [ROOT.GetTag]"
+		if = { limit = { tag = ARK } MSO = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } ARK = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] bootheel won without war MSO lost ARK" dsa_dsp_bootheel_settle = yes } else = { ARK = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MSO = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] bootheel won without war ARK lost MSO" dsa_dsp_bootheel_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.273
+	title = dsa_dispute.273.t
+	desc = dsa_dispute.273.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.273.a
+		ai_chance = { base = 20 modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.7 } } modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] bootheel event 3 option a by [ROOT.GetTag]"
+		dsa_dsp_bootheel_settle = yes
+		set_global_flag = { flag = dsa_dsp_bootheel_settled value = 1 days = 1095 }
+		add_stability = 0.02
+		FROM = { add_stability = 0.02 }
+	}
+	option = {
+		name = dsa_dispute.273.b
+		ai_chance = { base = 50 }
+		log = "DSA-LOG [GetDateText] bootheel event 3 option b by [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_dispute.274
+	title = dsa_dispute.274.t
+	desc = dsa_dispute.274.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.274.a
+		ai_chance = { base = 60 modifier = { factor = 2 surrender_progress > 0.1 } }
+		log = "DSA-LOG [GetDateText] bootheel event 4 option a by [ROOT.GetTag]"
+		if = { limit = { tag = ARK } if = { limit = { MSO = { surrender_progress > 0.1 } surrender_progress < 0.1 } ARK = { white_peace = { tag = MSO } } every_country = { limit = { OR = { tag = ARK is_in_faction_with = ARK has_guaranteed = ARK } } every_country = { limit = { has_war_with = PREV OR = { tag = MSO is_in_faction_with = MSO has_guaranteed = MSO } } white_peace = { tag = PREV } } } ARK = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MSO = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } MSO = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } ARK = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] bootheel won by war ARK lost MSO" dsa_dsp_bootheel_settle = yes } else_if = { limit = { surrender_progress > 0.1 MSO = { surrender_progress < 0.1 } } MSO = { white_peace = { tag = ARK } } every_country = { limit = { OR = { tag = MSO is_in_faction_with = MSO has_guaranteed = MSO } } every_country = { limit = { has_war_with = PREV OR = { tag = ARK is_in_faction_with = ARK has_guaranteed = ARK } } white_peace = { tag = PREV } } } MSO = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } ARK = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } ARK = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } MSO = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] bootheel won by war MSO lost ARK" dsa_dsp_bootheel_settle = yes } else = { ARK = { white_peace = { tag = MSO } } every_country = { limit = { OR = { tag = ARK is_in_faction_with = ARK has_guaranteed = ARK } } every_country = { limit = { has_war_with = PREV OR = { tag = MSO is_in_faction_with = MSO has_guaranteed = MSO } } white_peace = { tag = PREV } } } log = "DSA-LOG [GetDateText] bootheel drawn ARK MSO" dsa_dsp_bootheel_settle = yes } } else = { if = { limit = { ARK = { surrender_progress > 0.1 } surrender_progress < 0.1 } MSO = { white_peace = { tag = ARK } } every_country = { limit = { OR = { tag = MSO is_in_faction_with = MSO has_guaranteed = MSO } } every_country = { limit = { has_war_with = PREV OR = { tag = ARK is_in_faction_with = ARK has_guaranteed = ARK } } white_peace = { tag = PREV } } } MSO = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } ARK = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } ARK = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } MSO = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] bootheel won by war MSO lost ARK" dsa_dsp_bootheel_settle = yes } else_if = { limit = { surrender_progress > 0.1 ARK = { surrender_progress < 0.1 } } ARK = { white_peace = { tag = MSO } } every_country = { limit = { OR = { tag = ARK is_in_faction_with = ARK has_guaranteed = ARK } } every_country = { limit = { has_war_with = PREV OR = { tag = MSO is_in_faction_with = MSO has_guaranteed = MSO } } white_peace = { tag = PREV } } } ARK = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MSO = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } MSO = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } ARK = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] bootheel won by war ARK lost MSO" dsa_dsp_bootheel_settle = yes } else = { MSO = { white_peace = { tag = ARK } } every_country = { limit = { OR = { tag = MSO is_in_faction_with = MSO has_guaranteed = MSO } } every_country = { limit = { has_war_with = PREV OR = { tag = ARK is_in_faction_with = ARK has_guaranteed = ARK } } white_peace = { tag = PREV } } } log = "DSA-LOG [GetDateText] bootheel drawn MSO ARK" dsa_dsp_bootheel_settle = yes } }
+	}
+	option = {
+		name = dsa_dispute.274.b
+		ai_chance = { base = 40 }
+		log = "DSA-LOG [GetDateText] bootheel event 4 option b by [ROOT.GetTag]"
+		set_global_flag = { flag = dsa_dsp_bootheel_truce_wait value = 1 days = 60 }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.275
+	title = dsa_dispute.275.t
+	desc = dsa_dispute.275.d
+	picture = GFX_report_event_generic_soldiers_surrendering
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.275.a
+		ai_chance = { base = 60 modifier = { factor = 3 surrender_progress > 0.5 } }
+		log = "DSA-LOG [GetDateText] bootheel event 5 option a by [ROOT.GetTag]"
+		if = { limit = { tag = ARK } MSO = { white_peace = { tag = ARK } } every_country = { limit = { OR = { tag = MSO is_in_faction_with = MSO has_guaranteed = MSO } } every_country = { limit = { has_war_with = PREV OR = { tag = ARK is_in_faction_with = ARK has_guaranteed = ARK } } white_peace = { tag = PREV } } } MSO = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } ARK = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } ARK = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } MSO = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] bootheel won by war MSO lost ARK" dsa_dsp_bootheel_settle = yes } else = { ARK = { white_peace = { tag = MSO } } every_country = { limit = { OR = { tag = ARK is_in_faction_with = ARK has_guaranteed = ARK } } every_country = { limit = { has_war_with = PREV OR = { tag = MSO is_in_faction_with = MSO has_guaranteed = MSO } } white_peace = { tag = PREV } } } ARK = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MSO = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } MSO = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } ARK = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] bootheel won by war ARK lost MSO" dsa_dsp_bootheel_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.275.b
+		ai_chance = { base = 40 }
+		log = "DSA-LOG [GetDateText] bootheel event 5 option b by [ROOT.GetTag]"
+		set_country_flag = { flag = dsa_dsp_bootheel_no_surrender value = 1 days = 60 }
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = dsa_dispute.276
+	title = dsa_dispute.276.t
+	desc = dsa_dispute.276.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.276.a
+		ai_chance = { base = 25 modifier = { factor = 2 ARK = { strength_ratio = { tag = MSO ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] bootheel event 6 option a by [ROOT.GetTag]"
+		MSO = { country_event = { id = dsa_dispute.277 days = 1 } }
+		log = "DSA-LOG [GetDateText] bootheel bloc ruling for ARK by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.276.b
+		ai_chance = { base = 25 modifier = { factor = 2 MSO = { strength_ratio = { tag = ARK ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] bootheel event 6 option b by [ROOT.GetTag]"
+		ARK = { country_event = { id = dsa_dispute.277 days = 1 } }
+		log = "DSA-LOG [GetDateText] bootheel bloc ruling for MSO by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.276.c
+		ai_chance = { base = 35 modifier = { factor = 2 has_country_flag = dsa_agenda_build_bloc } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] bootheel event 6 option c by [ROOT.GetTag]"
+		dsa_dsp_bootheel_settle = yes
+		set_global_flag = { flag = dsa_dsp_bootheel_settled value = 1 days = 1095 }
+		add_political_power = -50
+		log = "DSA-LOG [GetDateText] bootheel bloc compact ordered by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.276.stay
+		ai_chance = { base = 15 modifier = { factor = 2 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] bootheel event 6 option stay by [ROOT.GetTag]"
+		add_stability = -0.02
+		log = "DSA-LOG [GetDateText] bootheel bloc leader stayed out [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_dispute.277
+	title = dsa_dispute.277.t
+	desc = dsa_dispute.277.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.277.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 2 has_country_flag = dsa_agenda_join_bloc } }
+		log = "DSA-LOG [GetDateText] bootheel event 7 option a by [ROOT.GetTag]"
+		if = { limit = { tag = ARK } MSO = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } ARK = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] bootheel won without war MSO lost ARK" dsa_dsp_bootheel_settle = yes } else = { ARK = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MSO = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] bootheel won without war ARK lost MSO" dsa_dsp_bootheel_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.277.b
+		ai_chance = { base = 50 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] bootheel event 7 option b by [ROOT.GetTag]"
+		log = "DSA-LOG [GetDateText] bootheel left the bloc [ROOT.GetTag]"
+		leave_faction = yes
+		FROM = { if = { limit = { has_country_flag = dsa_agenda_build_bloc num_faction_members < 2 } dsa_set_agenda_expand = yes } }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.281
+	title = dsa_dispute.281.t
+	desc = dsa_dispute.281.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.281.a
+		ai_chance = { base = 50 modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.6 } } }
+		log = "DSA-LOG [GetDateText] clark_county event 1 option a by [ROOT.GetTag]"
+		if = { limit = { tag = ORE } if = { limit = { NOT = { has_country_flag = dsa_dsp_clark_county_press } } set_country_flag = dsa_dsp_clark_county_press add_to_variable = { var = dsa_claims_pressed value = 1 } if = { limit = { NOT = { owns_state = 386 } } add_state_claim = 386 } } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_clark_county_press } } set_country_flag = dsa_dsp_clark_county_press add_to_variable = { var = dsa_claims_pressed value = 1 } if = { limit = { NOT = { owns_state = 385 } } add_state_claim = 385 } } }
+		add_war_support = 0.02
+	}
+	option = {
+		name = dsa_dispute.281.b
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] clark_county event 1 option b by [ROOT.GetTag]"
+		FROM = { country_event = { id = dsa_dispute.283 } }
+	}
+	option = {
+		name = dsa_dispute.281.c
+		ai_chance = { base = 5 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.5 } } modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] clark_county event 1 option c by [ROOT.GetTag]"
+		if = { limit = { tag = ORE } WSH = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } ORE = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] clark_county won without war WSH lost ORE" dsa_dsp_clark_county_settle = yes } else = { ORE = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WSH = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] clark_county won without war ORE lost WSH" dsa_dsp_clark_county_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.282
+	title = dsa_dispute.282.t
+	desc = dsa_dispute.282.d
+	picture = GFX_report_event_generic_defensive_preparations
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.282.a
+		ai_chance = { base = 60 modifier = { factor = 0.2 strength_ratio = { tag = FROM ratio < 0.6 } } modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } }
+		log = "DSA-LOG [GetDateText] clark_county event 2 option a by [ROOT.GetTag]"
+		if = { limit = { tag = ORE } if = { limit = { NOT = { has_country_flag = dsa_dsp_clark_county_press } } set_country_flag = dsa_dsp_clark_county_press add_to_variable = { var = dsa_claims_pressed value = 1 } if = { limit = { NOT = { owns_state = 386 } } add_state_claim = 386 } } } else = { if = { limit = { NOT = { has_country_flag = dsa_dsp_clark_county_press } } set_country_flag = dsa_dsp_clark_county_press add_to_variable = { var = dsa_claims_pressed value = 1 } if = { limit = { NOT = { owns_state = 385 } } add_state_claim = 385 } } }
+		add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+	}
+	option = {
+		name = dsa_dispute.282.b
+		ai_chance = { base = 15 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.6 } } modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] clark_county event 2 option b by [ROOT.GetTag]"
+		if = { limit = { tag = ORE } WSH = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } ORE = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] clark_county won without war WSH lost ORE" dsa_dsp_clark_county_settle = yes } else = { ORE = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WSH = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] clark_county won without war ORE lost WSH" dsa_dsp_clark_county_settle = yes }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.283
+	title = dsa_dispute.283.t
+	desc = dsa_dispute.283.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.283.a
+		ai_chance = { base = 20 modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.7 } } modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] clark_county event 3 option a by [ROOT.GetTag]"
+		dsa_dsp_clark_county_settle = yes
+		set_global_flag = { flag = dsa_dsp_clark_county_settled value = 1 days = 1095 }
+		add_stability = 0.02
+		FROM = { add_stability = 0.02 }
+	}
+	option = {
+		name = dsa_dispute.283.b
+		ai_chance = { base = 50 }
+		log = "DSA-LOG [GetDateText] clark_county event 3 option b by [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_dispute.284
+	title = dsa_dispute.284.t
+	desc = dsa_dispute.284.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.284.a
+		ai_chance = { base = 60 modifier = { factor = 2 surrender_progress > 0.1 } }
+		log = "DSA-LOG [GetDateText] clark_county event 4 option a by [ROOT.GetTag]"
+		if = { limit = { tag = ORE } if = { limit = { WSH = { surrender_progress > 0.1 } surrender_progress < 0.1 } ORE = { white_peace = { tag = WSH } } every_country = { limit = { OR = { tag = ORE is_in_faction_with = ORE has_guaranteed = ORE } } every_country = { limit = { has_war_with = PREV OR = { tag = WSH is_in_faction_with = WSH has_guaranteed = WSH } } white_peace = { tag = PREV } } } ORE = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WSH = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } WSH = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } ORE = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] clark_county won by war ORE lost WSH" dsa_dsp_clark_county_settle = yes } else_if = { limit = { surrender_progress > 0.1 WSH = { surrender_progress < 0.1 } } WSH = { white_peace = { tag = ORE } } every_country = { limit = { OR = { tag = WSH is_in_faction_with = WSH has_guaranteed = WSH } } every_country = { limit = { has_war_with = PREV OR = { tag = ORE is_in_faction_with = ORE has_guaranteed = ORE } } white_peace = { tag = PREV } } } WSH = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } ORE = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } ORE = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } WSH = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] clark_county won by war WSH lost ORE" dsa_dsp_clark_county_settle = yes } else = { ORE = { white_peace = { tag = WSH } } every_country = { limit = { OR = { tag = ORE is_in_faction_with = ORE has_guaranteed = ORE } } every_country = { limit = { has_war_with = PREV OR = { tag = WSH is_in_faction_with = WSH has_guaranteed = WSH } } white_peace = { tag = PREV } } } log = "DSA-LOG [GetDateText] clark_county drawn ORE WSH" dsa_dsp_clark_county_settle = yes } } else = { if = { limit = { ORE = { surrender_progress > 0.1 } surrender_progress < 0.1 } WSH = { white_peace = { tag = ORE } } every_country = { limit = { OR = { tag = WSH is_in_faction_with = WSH has_guaranteed = WSH } } every_country = { limit = { has_war_with = PREV OR = { tag = ORE is_in_faction_with = ORE has_guaranteed = ORE } } white_peace = { tag = PREV } } } WSH = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } ORE = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } ORE = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } WSH = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] clark_county won by war WSH lost ORE" dsa_dsp_clark_county_settle = yes } else_if = { limit = { surrender_progress > 0.1 ORE = { surrender_progress < 0.1 } } ORE = { white_peace = { tag = WSH } } every_country = { limit = { OR = { tag = ORE is_in_faction_with = ORE has_guaranteed = ORE } } every_country = { limit = { has_war_with = PREV OR = { tag = WSH is_in_faction_with = WSH has_guaranteed = WSH } } white_peace = { tag = PREV } } } ORE = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WSH = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } WSH = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } ORE = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] clark_county won by war ORE lost WSH" dsa_dsp_clark_county_settle = yes } else = { WSH = { white_peace = { tag = ORE } } every_country = { limit = { OR = { tag = WSH is_in_faction_with = WSH has_guaranteed = WSH } } every_country = { limit = { has_war_with = PREV OR = { tag = ORE is_in_faction_with = ORE has_guaranteed = ORE } } white_peace = { tag = PREV } } } log = "DSA-LOG [GetDateText] clark_county drawn WSH ORE" dsa_dsp_clark_county_settle = yes } }
+	}
+	option = {
+		name = dsa_dispute.284.b
+		ai_chance = { base = 40 }
+		log = "DSA-LOG [GetDateText] clark_county event 4 option b by [ROOT.GetTag]"
+		set_global_flag = { flag = dsa_dsp_clark_county_truce_wait value = 1 days = 60 }
+	}
+}
+
+country_event = {
+	id = dsa_dispute.285
+	title = dsa_dispute.285.t
+	desc = dsa_dispute.285.d
+	picture = GFX_report_event_generic_soldiers_surrendering
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.285.a
+		ai_chance = { base = 60 modifier = { factor = 3 surrender_progress > 0.5 } }
+		log = "DSA-LOG [GetDateText] clark_county event 5 option a by [ROOT.GetTag]"
+		if = { limit = { tag = ORE } WSH = { white_peace = { tag = ORE } } every_country = { limit = { OR = { tag = WSH is_in_faction_with = WSH has_guaranteed = WSH } } every_country = { limit = { has_war_with = PREV OR = { tag = ORE is_in_faction_with = ORE has_guaranteed = ORE } } white_peace = { tag = PREV } } } WSH = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } ORE = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } ORE = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } WSH = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] clark_county won by war WSH lost ORE" dsa_dsp_clark_county_settle = yes } else = { ORE = { white_peace = { tag = WSH } } every_country = { limit = { OR = { tag = ORE is_in_faction_with = ORE has_guaranteed = ORE } } every_country = { limit = { has_war_with = PREV OR = { tag = WSH is_in_faction_with = WSH has_guaranteed = WSH } } white_peace = { tag = PREV } } } ORE = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WSH = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } } WSH = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } ORE = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } log = "DSA-LOG [GetDateText] clark_county won by war ORE lost WSH" dsa_dsp_clark_county_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.285.b
+		ai_chance = { base = 40 }
+		log = "DSA-LOG [GetDateText] clark_county event 5 option b by [ROOT.GetTag]"
+		set_country_flag = { flag = dsa_dsp_clark_county_no_surrender value = 1 days = 60 }
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = dsa_dispute.286
+	title = dsa_dispute.286.t
+	desc = dsa_dispute.286.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.286.a
+		ai_chance = { base = 25 modifier = { factor = 2 ORE = { strength_ratio = { tag = WSH ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] clark_county event 6 option a by [ROOT.GetTag]"
+		WSH = { country_event = { id = dsa_dispute.287 days = 1 } }
+		log = "DSA-LOG [GetDateText] clark_county bloc ruling for ORE by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.286.b
+		ai_chance = { base = 25 modifier = { factor = 2 WSH = { strength_ratio = { tag = ORE ratio > 1.3 } } } }
+		log = "DSA-LOG [GetDateText] clark_county event 6 option b by [ROOT.GetTag]"
+		ORE = { country_event = { id = dsa_dispute.287 days = 1 } }
+		log = "DSA-LOG [GetDateText] clark_county bloc ruling for WSH by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.286.c
+		ai_chance = { base = 35 modifier = { factor = 2 has_country_flag = dsa_agenda_build_bloc } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] clark_county event 6 option c by [ROOT.GetTag]"
+		dsa_dsp_clark_county_settle = yes
+		set_global_flag = { flag = dsa_dsp_clark_county_settled value = 1 days = 1095 }
+		add_political_power = -50
+		log = "DSA-LOG [GetDateText] clark_county bloc compact ordered by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_dispute.286.stay
+		ai_chance = { base = 15 modifier = { factor = 2 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] clark_county event 6 option stay by [ROOT.GetTag]"
+		add_stability = -0.02
+		log = "DSA-LOG [GetDateText] clark_county bloc leader stayed out [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_dispute.287
+	title = dsa_dispute.287.t
+	desc = dsa_dispute.287.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_dispute.287.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 2 has_country_flag = dsa_agenda_join_bloc } }
+		log = "DSA-LOG [GetDateText] clark_county event 7 option a by [ROOT.GetTag]"
+		if = { limit = { tag = ORE } WSH = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } ORE = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] clark_county won without war WSH lost ORE" dsa_dsp_clark_county_settle = yes } else = { ORE = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WSH = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] clark_county won without war ORE lost WSH" dsa_dsp_clark_county_settle = yes }
+	}
+	option = {
+		name = dsa_dispute.287.b
+		ai_chance = { base = 50 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+		log = "DSA-LOG [GetDateText] clark_county event 7 option b by [ROOT.GetTag]"
+		log = "DSA-LOG [GetDateText] clark_county left the bloc [ROOT.GetTag]"
+		leave_faction = yes
+		FROM = { if = { limit = { has_country_flag = dsa_agenda_build_bloc num_faction_members < 2 } dsa_set_agenda_expand = yes } }
+	}
+}

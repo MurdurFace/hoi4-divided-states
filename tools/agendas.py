@@ -60,7 +60,7 @@ def build(c) -> None:
         body += [f"\tif = {{ limit = {{ has_country_flag = {flag(o)} }} clr_country_flag = {flag(o)} remove_ideas = {spirit(o)} }}"
                  for o in AGENDAS if o != a]
         body += [f"\tif = {{ limit = {{ NOT = {{ has_country_flag = {flag(a)} }} }} set_country_flag = {flag(a)} "
-                 f"add_ideas = {spirit(a)} {log(f'agenda {a} for [ROOT.GetTag]')} }}", "}\n"]
+                 f"add_ideas = {spirit(a)} mark_focus_tree_layout_dirty = yes {log(f'agenda {a} for [ROOT.GetTag]')} }}", "}\n"]
         eff.append("\n".join(body))
     # A coup or a suspended constitution in a state that meant to follow its bloc makes it strike out alone.
     eff.append(f"dsa_agenda_after_seizure = {{\n\tif = {{ limit = {{ has_country_flag = {flag('join_bloc')} }} "
@@ -73,7 +73,7 @@ def build(c) -> None:
     c.check_script(text, "tools/agendas.py effects")
 
     # on_startup has no country scope, so each state is set inline.
-    start = [f"\t\t\tif = {{ limit = {{ country_exists = {tag} }} {tag} = {{ set_country_flag = {flag(a)} add_ideas = {spirit(a)} }} }}"
+    start = [f"\t\t\tif = {{ limit = {{ country_exists = {tag} }} {tag} = {{ set_country_flag = {flag(a)} add_ideas = {spirit(a)} mark_focus_tree_layout_dirty = yes }} }}"
              for tag, a in sorted(agenda.items())]
     c.emit(f"common/on_actions/{p}_agendas.txt",
            "on_actions = {\n\ton_startup = {\n\t\teffect = {\n" + "\n".join(start) + "\n\t\t}\n\t}\n}\n")

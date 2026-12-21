@@ -483,6 +483,8 @@ class Content:
         self.build_ideas()
         union = sorted({sid for tag, n in self.nations.items() if tag != "ALK" for sid in n["states"]})
         federal.build(self, union)
+        import columbus
+        columbus.build(self)
         import disputes
         disputes.build(self)
         import militia

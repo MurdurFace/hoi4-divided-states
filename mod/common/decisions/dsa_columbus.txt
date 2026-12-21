@@ -1,0 +1,91 @@
+dsa_columbus_category = {
+	dsa_col_begin = {
+		icon = generic_form_nation
+		allowed = { tag = OHI }
+		visible = { NOT = { has_country_flag = dsa_columbus_restoration } }
+		available = { date > 1936.6.1 has_country_flag = dsa_agenda_restore }
+		cost = 100
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = dsa_columbus_restoration
+			set_variable = { var = dsa_col_legitimacy value = 5 }
+			if = { limit = { has_country_flag = dsa_recognises_washington } clr_country_flag = dsa_recognises_washington dsa_fed_rejected = yes }
+			log = "DSA-LOG [GetDateText] Columbus Restoration begun by [ROOT.GetTag]"
+		}
+		ai_will_do = { base = 10 }
+	}
+	dsa_col_constitutional_convention = {
+		icon = generic_political_address
+		allowed = { tag = OHI }
+		visible = { has_country_flag = dsa_columbus_restoration }
+		cost = 75
+		fire_only_once = no
+		days_re_enable = 360
+		complete_effect = {
+			add_to_variable = { var = dsa_col_legitimacy value = 6 }
+			clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 }
+		}
+		ai_will_do = { base = 5 }
+	}
+	dsa_col_fifth_corps_area = {
+		icon = generic_military
+		allowed = { tag = OHI }
+		visible = { has_country_flag = dsa_columbus_restoration }
+		cost = 50
+		fire_only_once = no
+		days_re_enable = 240
+		complete_effect = {
+			add_to_variable = { var = dsa_col_legitimacy value = 3 }
+			clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 }
+		}
+		ai_will_do = { base = 5 }
+	}
+	dsa_col_envoys_from_columbus = {
+		icon = generic_speech
+		allowed = { tag = OHI }
+		visible = { has_country_flag = dsa_columbus_restoration }
+		cost = 50
+		fire_only_once = no
+		days_re_enable = 240
+		complete_effect = {
+			add_to_variable = { var = dsa_col_legitimacy value = 3 }
+			clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 }
+		}
+		ai_will_do = { base = 5 }
+	}
+	dsa_col_convene = {
+		icon = generic_form_nation
+		allowed = { tag = OHI }
+		visible = { has_country_flag = dsa_columbus_restoration }
+		available = { check_variable = { dsa_col_legitimacy > 39 } OR = { is_in_faction = no is_faction_leader = yes } }
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			if = { limit = { is_in_faction = no } create_faction = DSA_COLUMBUS_COMPACT }
+			every_country = { limit = { has_country_flag = dsa_recognises_columbus is_in_faction = no NOT = { tag = OHI } } country_event = { id = dsa_columbus.1 } }
+			log = "DSA-LOG [GetDateText] Columbus Compact convened by [ROOT.GetTag]"
+		}
+		ai_will_do = { base = 20 }
+	}
+	dsa_col_proclaim = {
+		icon = generic_form_nation
+		allowed = { tag = OHI }
+		visible = { has_country_flag = dsa_columbus_restoration }
+		available = {
+			check_variable = { dsa_col_legitimacy > 79 }
+			OR = { num_faction_members > 7 num_of_controlled_states > 7 }
+		}
+		cost = 100
+		fire_only_once = yes
+		complete_effect = {
+			set_cosmetic_tag = DSA_COLUMBUS_UNION
+			add_stability = 0.10
+			add_war_support = 0.05
+			set_country_flag = dsa_columbus_proclaimed
+			every_country = { limit = { dsa_is_state_nation = yes NOT = { tag = OHI } } country_event = { id = dsa_columbus.2 } }
+			if = { limit = { country_exists = FED NOT = { is_in_faction_with = FED } } FED = { country_event = { id = dsa_columbus.3 days = 2 } } }
+			log = "DSA-LOG [GetDateText] Union proclaimed in Columbus by [ROOT.GetTag]"
+		}
+		ai_will_do = { base = 50 }
+	}
+}

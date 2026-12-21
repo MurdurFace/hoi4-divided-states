@@ -15,6 +15,12 @@ Paste the newest entry into the Workshop change notes box when uploading.
   splits the difference; the loser may abide or defy it. When two states that recognise Washington go to war,
   Washington can impose an armistice or lose legitimacy by standing aside. States can now recognise Washington by
   decision at any time, and their agenda decides how keen they are.
+- Ohio can proclaim the Columbus Restoration, a rival road back to the Union. States recognise Columbus or
+  Washington, not both. Ohio can convene its own compact and proclaim a restored Union, and when either restoration
+  proclaims, the other must merge into it or go to war with it.
+- Old claims: Texas to Santa Fe, Deseret, West Florida, the State of Lincoln and five more. Only a state set on
+  expansion, or one whose government is not democratic, can press them.
+- The shared tree has a short branch for each agenda, shown only to the states that hold it.
 
 ## 0.5.0 — disputes, divisions and changing governments
 
