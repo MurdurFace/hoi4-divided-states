@@ -763,9 +763,24 @@ every dispute stake survived. Points that need a decision before building:
 3. **Names later than 1936 are replaced.** Settled: The Acadian Parishes (was Acadiana), Columbia and the Pee Dee (the
    Midlands), The Tobacco Piedmont (Triad and Triangle), Charlotte and the Mill Country (the Mill Crescent), Lansing
    and Southern Michigan (the Southern Tier), The Old Colony (South Coast). Trenton and the Raritan keeps its name.
-4. **Map checks still to do:** which counties Toledo's and Kansas City's provinces cover, the Arizona Strip line at the
-   Grand Canyon, eastern Elko for Eastern Nevada, and whether the small stake regions (Beaufort, Chattanooga, the
-   Colorado River) get at least two provinces.
+4. **Map checks done** against the base game's provinces.bmp and rivers.bmp (21 December 2026). Province IDs are
+   the base game's; county coverage is read from the map by eye, so it is approximate:
+   - **Toledo (1089)** is provinces 689 and 3685, the whole north-west corner, not Lucas County alone: about Lucas,
+     Wood, Ottawa, Fulton, Williams, Defiance and Henry, 515,169 in 1930 [OHI] section 12, with Paulding and
+     Sandusky on the edge. Toledo's population in `data/splits.toml` should use that set.
+   - **Kansas City (1091)** is province 10717, which covers Jackson County and the counties south and east of it,
+     not the city alone. Use Jackson County's 470,454 at least, not the city's 399,746.
+   - **The Arizona Strip** is province 850 on its own, north of the Colorado: it goes to the Northern Plateau for
+     Utah's claim. The Colorado River region is 11814 and 8115 (two provinces).
+   - **Eastern Nevada** is 10591 (Ely) and 7879 (Lincoln); eastern Elko is 7756, which joins it (three provinces).
+   - **The Red River Valley** is 5001, 9829, 2082, 5085 and 3875, the provinces on the Red River east of the 100th
+     meridian (five).
+   - **Chattanooga and the Line** is 10909 (Chattanooga) and 1758 (the Sequatchie and plateau counties, Marion
+     among them), two provinces; East Tennessee keeps 7791, 10657, 913 and 8014.
+   - **Beaufort and the Lower Savannah** is 1547 alone unless it takes 3994, the province along the Savannah from
+     Aiken to Allendale. Proposed: it takes 3994, which matches the research's added counties and moves Aiken with
+     them (two provinces).
+   - **The Bootheel** is 4540, with 4449 (Cape Girardeau) as its second province.
 5. **Movements redrawn by the research:** Sequoyah spans three regions (section 8 redraws it around the Five Tribes);
    Absaroka is ten Wyoming counties plus three or four in Montana; the Iron Range had no historical secession, only
    the grievance; Egypt is 27 counties.
