@@ -96,7 +96,11 @@ def build(c) -> None:
                         f"clamp_variable = {{ var = {mv(m)} min = 0 max = 100 }}" for m in mids)
 
     def govern(ideo: str, elections_allowed: bool) -> str:
-        return (f"set_politics = {{ ruling_party = {ideo} elections_allowed = {'yes' if elections_allowed else 'no'} }} "
+        # Popularity first: in the tenth observer run North Dakota suspended its constitution, with no error logged,
+        # and stayed democratic with elections allowed. Its neutrality party had next to no support, and a party is
+        # given some before it is put in power (unconfirmed as the cause).
+        return (f"if = {{ limit = {{ {ideo} < 0.3 }} add_popularity = {{ ideology = {ideo} popularity = 0.3 }} }} "
+                f"set_politics = {{ ruling_party = {ideo} elections_allowed = {'yes' if elections_allowed else 'no'} }} "
                 f"{p}_movements_update_drift = yes")
 
     loc = c.loc
