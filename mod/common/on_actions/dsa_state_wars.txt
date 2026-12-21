@@ -1,0 +1,17 @@
+on_actions = {
+	on_declare_war = {
+		effect = {
+			if = { limit = { dsa_is_state_nation = yes FROM = { dsa_is_state_nation = yes } NOT = { dsa_in_dispute_war = yes } NOT = { has_country_flag = dsa_state_war_marker } } set_country_flag = dsa_state_war_marker set_country_flag = { flag = dsa_state_war_clock value = 1 days = 365 } log = "DSA-LOG [GetDateText] war outside the disputes declared by [ROOT.GetTag] on [FROM.GetTag]" }
+		}
+	}
+	on_capitulation_immediate = {
+		effect = {
+			if = { limit = { dsa_is_state_nation = yes NOT = { dsa_in_dispute_war = yes } any_country = { dsa_is_state_nation = yes has_war_with = ROOT } } log = "DSA-LOG [GetDateText] capitulated outside the disputes [ROOT.GetTag]" every_country = { limit = { dsa_is_state_nation = yes has_war_with = ROOT } white_peace = { tag = ROOT } } }
+		}
+	}
+	on_weekly = {
+		effect = {
+			if = { limit = { has_country_flag = dsa_state_war_marker } dsa_state_wars_weekly = yes }
+		}
+	}
+}

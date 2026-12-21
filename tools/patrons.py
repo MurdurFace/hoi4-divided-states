@@ -76,9 +76,11 @@ def build(c) -> None:
         cap = name[0].upper() + name[1:]
         pend = f"{p}_patron_{tag}_pending"
         refused = f"{p}_patron_{tag}_refused"
+        wait = f"{p}_patron_{tag}_wait"
         for step in range(1, 5):
             did = f"{p}_patron_{tag}_{STEPS[step - 1]}"
             avail = [f"country_exists = {tag}", f"NOT = {{ has_country_flag = {pend} }}", f"NOT = {{ has_country_flag = {refused} }}",
+                     f"NOT = {{ has_country_flag = {wait} }}",
                      f"NOT = {{ has_war_with = {tag} }}"]
             if step > 1:
                 avail.append(f"has_country_flag = {flag(tag, step - 1)}")
@@ -110,7 +112,10 @@ def build(c) -> None:
             c.loc += [f' {did}: "{title}"', f' {did}_desc: "{desc}"']
 
             # The patron's answer (ROOT the patron, FROM the state).
-            yes = [f"FROM = {{ clr_country_flag = {pend} set_country_flag = {flag(tag, step)} }}"]
+            # 180 days between steps: in the second 0.6 run Michigan went from consulate to military mission in two
+            # months, the trade agreement and the mission a day apart.
+            yes = [f"FROM = {{ clr_country_flag = {pend} set_country_flag = {flag(tag, step)} "
+                   f"set_country_flag = {{ flag = {wait} value = 1 days = {s['step_days']} }} }}"]
             if step == 1:
                 yes += [f"FROM = {{ add_opinion_modifier = {{ target = ROOT modifier = {p}_patron_consulate }} }}",
                         f"add_opinion_modifier = {{ target = FROM modifier = {p}_patron_consulate }}"]
@@ -121,7 +126,7 @@ def build(c) -> None:
                         "level = 1 instant_build = yes } } }"]
             else:
                 monroe = (f"FROM = {{ every_neighbor_country = {{ limit = {{ {p}_is_state_nation = yes NOT = {{ {shares(tag)} }} }} "
-                          f"create_wargoal = {{ type = topple_government target = PREV }} }} }}")
+                          f"create_wargoal = {{ type = topple_government target = PREV expire = 180 }} }} }}")
                 yes.append(monroe)
                 if step == 3:
                     yes += [f"FROM = {{ add_equipment_to_stockpile = {{ type = infantry_equipment amount = {s['mission_rifles']} producer = {tag} }} "
@@ -176,7 +181,7 @@ def build(c) -> None:
                              "\tpicture = GFX_report_event_generic_parliament", "\tis_triggered_only = yes",
                              "\toption = {", f"\t\tname = {ns}.91.a",
                              "\t\tai_chance = { base = 40 modifier = { factor = 0 has_political_power < 25 } }",
-                             "\t\tadd_political_power = -25", "\t\tcreate_wargoal = { type = topple_government target = FROM }",
+                             "\t\tadd_political_power = -25", "\t\tcreate_wargoal = { type = topple_government target = FROM expire = 365 }",
                              f"\t\t{log('Washington took a war goal on [FROM.GetTag]')}", "\t}",
                              "\toption = {", f"\t\tname = {ns}.91.b", "\t\tai_chance = { base = 60 }", "\t}", "}\n"]))
         c.loc += [f' {ns}.91.t: "A Foreign Flag over [From.GetName]"',
