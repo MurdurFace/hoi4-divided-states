@@ -356,7 +356,9 @@ def build(c) -> None:
             option(f"{ns}.{e + 1}.a", "base = 50 modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.6 } }",
                    vs(did, lambda us, them, did=did: press(did, us, them)), "add_war_support = 0.02"),
             option(f"{ns}.{e + 1}.b", "base = 20", f"FROM = {{ country_event = {{ id = {ns}.{e + 3} }} }}"),
-            option(f"{ns}.{e + 1}.c", "base = 10 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.5 } }",
+            # Giving way, backing down and accepting compacts were lowered after the eighth observer run: in 1939 and
+            # 1940 most reopened disputes were given up within hours of the claim, and only two of ten became wars.
+            option(f"{ns}.{e + 1}.c", "base = 5 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.5 } }",
                    vs(did, lambda us, them, did=did: win(did, them, us)))]))
         c.loc += [f' {ns}.{e + 1}.t: "{n}: [From.GetName] Presses a Claim"',
                   f' {ns}.{e + 1}.d: "{d["desc"]} Now [From.GetNameDef] has laid formal claim to what is ours and demands an answer."',
@@ -369,7 +371,7 @@ def build(c) -> None:
                    "modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } }",
                    vs(did, lambda us, them, did=did: press(did, us, them)),
                    f"add_timed_idea = {{ idea = {STANDOFF} days = 365 }}"),
-            option(f"{ns}.{e + 2}.b", "base = 25", vs(did, lambda us, them, did=did: win(did, them, us)))]))
+            option(f"{ns}.{e + 2}.b", "base = 15 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.6 } }", vs(did, lambda us, them, did=did: win(did, them, us)))]))
         c.loc += [f' {ns}.{e + 2}.t: "{n}: Guard on the Line"',
                   f' {ns}.{e + 2}.d: "[From.GetNameDefCap] has sent its Guard to the border over {n.removeprefix("The ")}. '
                   f'Our officers on the spot ask for orders. If we hold, this may come to shooting."',
@@ -377,7 +379,7 @@ def build(c) -> None:
                   f' {ns}.{e + 2}.b: "Pull back. It is not worth a war."']
         # .3 FROM offers a compact
         ev.append(event(e + 3, "compact", [
-            option(f"{ns}.{e + 3}.a", "base = 30 modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } "
+            option(f"{ns}.{e + 3}.a", "base = 20 modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } "
                    "modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.7 } }",
                    f"{flag(did, 'settle')} = yes",
                    f"set_global_flag = {{ flag = {flag(did, 'settled')} value = 1 days = {s['compact_days']} }}",
