@@ -90,7 +90,11 @@ SCRIPT_WORDS = {
     # decision and event structure, and parameters of documented effects
     "chance", "min", "max", "cost", "days_re_enable", "days_remove", "fire_only_once", "icon", "visible", "available",
     "allowed", "complete_effect", "remove_effect", "ai_will_do", "immediate", "option", "flag", "compare",
+    "country", "relation", "active",   # diplomatic_relation
 }
+# Search filters the base game defines for focuses (FOCUS_FILTER_<name>).
+FOCUS_FILTERS = {"POLITICAL", "RESEARCH", "INDUSTRY", "STABILITY", "WAR_SUPPORT", "MANPOWER", "ANNEXATION",
+                 "ARMY_XP", "NAVY_XP", "AIR_XP", "HISTORICAL", "INTERNAL_AFFAIRS", "INTERNATIONAL_TRADE"}
 
 
 def script_keys(raw: str) -> set[str]:
@@ -115,6 +119,7 @@ class Content:
         self.removals: dict[str, list[str]] = {}       # focus id -> spirits that focus removes (from removed_by)
         self.idea_meta: dict[str, dict] = {}
         self.focus_branch: dict[str, str] = {}         # focus id -> its allow_branch script, for reachability checks
+        self.tree_of: dict[str, set[str]] = {}         # tag -> the focuses in the tree it uses (hidden ones left out)
 
     # ---------------------------------------------------------------- traits ----
 
@@ -173,7 +178,8 @@ class Content:
 
         valid = [t for t in tags if t in members]
         trig(f"{self.prefix}_is_state_nation", tag_or(valid))
-        trig(f"{self.prefix}_uses_shared_tree", tag_or(valid))
+        own_tree = {d["tree"]["tag"] for _, d in self.focus_trees()[1]}
+        trig(f"{self.prefix}_uses_shared_tree", tag_or(t for t in valid if t not in own_tree))
         for tier in range(1, 6):
             trig(f"{self.prefix}_tier_{tier}", tag_or(t for t in valid if members[t].get("tier") == tier))
         trig(f"{self.prefix}_small_state", tag_or(t for t in valid if members[t].get("tier", 0) >= 4))
@@ -319,100 +325,244 @@ class Content:
 
     # ------------------------------------------------------------- focus trees ----
 
-    def build_focus_trees(self) -> None:
+    def focus_trees(self) -> tuple[tuple[str, dict] | None, list[tuple[str, dict]]]:
+        """The shared tree (data/focus/shared.toml) and the state trees (any file whose [tree] names a tag)."""
+        shared, states = None, []
         for stem, data in load_dir("focus"):
-            tree = data["tree"]
-            focuses = data.get("focus", [])
-            ids = [f["id"] for f in focuses]
-            byid = {f["id"]: f for f in focuses}
-            where = f"data/focus/{stem}.toml"
-            for clash in set(ids) & self.known_ideas:
-                self.errors.append(f"{where}: focus {clash} has the same id as a national spirit (they share localisation)")
-            for d in {i for i in ids if ids.count(i) > 1}:
-                self.errors.append(f"{where}: focus id {d} is used twice")
-            # Mutual exclusion is written on both sides, as the game expects.
-            excl = {i: set(byid[i].get("exclusive", [])) for i in ids}
-            for i in ids:
-                for j in list(excl[i]):
-                    if j not in byid:
-                        self.errors.append(f"{where}: {i} is exclusive with unknown focus {j}")
-                    else:
-                        excl[j].add(i)
-            spots = {}
-            for f in focuses:
-                fid = f["id"]
-                for p in f.get("requires", []) + f.get("requires_any", []):
-                    if p not in byid:
-                        self.errors.append(f"{where}: {fid} requires unknown focus {p}")
-                pos = (f["x"], f["y"])
-                if pos in spots:
-                    self.errors.append(f"{where}: {fid} and {spots[pos]} share position {pos}")
-                spots[pos] = fid
-                if f["icon"] not in self.refs.gfx:
-                    self.errors.append(f"{where}: {fid} icon {f['icon']} does not exist")
-                for key in ("reward", "available", "bypass", "allow_branch"):
-                    if f.get(key):
-                        self.check_script(f[key], f"{where} {fid}.{key}")
-                for idea in re.findall(r"(?:add_ideas|remove_ideas|add_idea|remove_idea)\s*=\s*(\w+)", f.get("reward", "")):
-                    if idea not in self.known_ideas and idea not in LAW_IDEAS:
-                        self.errors.append(f"{where}: {fid} uses idea {idea}, which is not defined in data/ideas")
-                for ev in re.findall(r"id\s*=\s*([\w]+\.\d+)", f.get("reward", "")):
-                    if ev not in self.known_events:
-                        self.errors.append(f"{where}: {fid} fires event {ev}, which is not defined in data/events")
-            # Cycle check on prerequisites
-            seen, stack = set(), set()
+            if data["tree"].get("tag"):
+                states.append((stem, data))
+            else:
+                shared = (stem, data)
+        return shared, states
 
-            def visit(n):
-                if n in stack:
-                    self.errors.append(f"{where}: prerequisite loop through {n}")
-                    return
-                if n in seen or n not in byid:
-                    return
-                stack.add(n)
-                for p in byid[n].get("requires", []) + byid[n].get("requires_any", []):
-                    visit(p)
-                stack.discard(n)
-                seen.add(n)
-            for i in ids:
-                visit(i)
-
-            lines = ["focus_tree = {", f"\tid = {tree['id']}", "\tcountry = {", "\t\tfactor = 0",
-                     "\t\tmodifier = {", "\t\t\tadd = 10", script(tree["assign"], 3), "\t\t}", "\t}",
-                     "\tdefault = no", "\treset_on_civilwar = no",
-                     f"\tinitial_show_position = {{ focus = {tree['initial']} }}", ""]
-            for f in focuses:
-                fid = f["id"]
-                lines += ["\tfocus = {", f"\t\tid = {fid}", f"\t\ticon = {f['icon']}",
-                          f"\t\tx = {f['x']}", f"\t\ty = {f['y']}", f"\t\tcost = {f.get('cost', 10)}"]
-                for p in f.get("requires", []):
-                    lines.append(f"\t\tprerequisite = {{ focus = {p} }}")
-                if f.get("requires_any"):
-                    lines.append("\t\tprerequisite = { " + " ".join(f"focus = {p}" for p in f["requires_any"]) + " }")
-                if excl[fid]:
-                    lines.append("\t\tmutually_exclusive = { " + " ".join(f"focus = {e}" for e in sorted(excl[fid])) + " }")
-                if f.get("allow_branch"):
-                    lines += ["\t\tallow_branch = {", script(f["allow_branch"], 3), "\t\t}"]
-                if f.get("available"):
-                    lines += ["\t\tavailable = {", script(f["available"], 3), "\t\t}"]
-                if f.get("bypass"):
-                    lines += ["\t\tbypass = {", script(f["bypass"], 3), "\t\t}"]
-                filters = " ".join(f"FOCUS_FILTER_{x}" for x in f.get("filters", []))
-                if filters:
-                    lines.append(f"\t\tsearch_filters = {{ {filters} }}")
-                if f.get("ai_raw"):
-                    lines += ["\t\tai_will_do = {", script(f["ai_raw"], 3), "\t\t}"]
+    def check_focuses(self, where: str, focuses: list[dict], known: dict[str, dict]) -> dict[str, set[str]]:
+        """Checks one file's focuses; `known` holds every focus they may refer to. Returns the mutual exclusions,
+        written on both sides as the game expects."""
+        ids = [f["id"] for f in focuses]
+        byid = {f["id"]: f for f in focuses}
+        for clash in set(ids) & self.known_ideas:
+            self.errors.append(f"{where}: focus {clash} has the same id as a national spirit (they share localisation)")
+        for d in {i for i in ids if ids.count(i) > 1}:
+            self.errors.append(f"{where}: focus id {d} is used twice")
+        excl = {i: set(byid[i].get("exclusive", [])) for i in ids}
+        for i in ids:
+            for j in list(excl[i]):
+                if j not in byid:
+                    self.errors.append(f"{where}: {i} is exclusive with unknown focus {j}")
                 else:
-                    lines.append(f"\t\tai_will_do = {{ base = {f.get('ai', 1)} }}")
-                self.focus_branch[fid] = f.get("allow_branch", "")
-                reward = script(f.get("reward", "add_political_power = 25"), 3)
-                for iid in self.removals.get(fid, []):
-                    reward += f"\n\t\t\tif = {{ limit = {{ has_idea = {iid} }} remove_ideas = {iid} }}"
-                lines += ["\t\tcompletion_reward = {", reward, "\t\t}", "\t}", ""]
-                self.loc += [f' {fid}: "{f["name"]}"', f' {fid}_desc: "{f["desc"]}"']
+                    excl[j].add(i)
+        for f in focuses:
+            fid = f["id"]
+            for p in f.get("requires", []) + f.get("requires_any", []):
+                if p not in known:
+                    self.errors.append(f"{where}: {fid} requires unknown focus {p}")
+            if f["icon"] not in self.refs.gfx:
+                self.errors.append(f"{where}: {fid} icon {f['icon']} does not exist")
+            for flt in set(f.get("filters", [])) - FOCUS_FILTERS:
+                self.errors.append(f"{where}: {fid} has unknown search filter {flt}")
+            for key in ("reward", "available", "bypass", "allow_branch"):
+                if f.get(key):
+                    self.check_script(f[key], f"{where} {fid}.{key}")
+            for idea in re.findall(r"(?:add_ideas|remove_ideas|add_idea|remove_idea|has_idea)\s*=\s*(\w+)", f.get("reward", "")):
+                if idea not in self.known_ideas and idea not in LAW_IDEAS:
+                    self.errors.append(f"{where}: {fid} uses idea {idea}, which is not defined in data/ideas")
+            for ev in re.findall(r"id\s*=\s*([\w]+\.\d+)", f.get("reward", "")):
+                if ev not in self.known_events:
+                    self.errors.append(f"{where}: {fid} fires event {ev}, which is not defined in data/events")
+        seen, stack = set(), set()
+
+        def visit(n):
+            if n in stack:
+                self.errors.append(f"{where}: prerequisite loop through {n}")
+                return
+            if n in seen or n not in known:
+                return
+            stack.add(n)
+            for p in known[n].get("requires", []) + known[n].get("requires_any", []):
+                visit(p)
+            stack.discard(n)
+            seen.add(n)
+        for i in ids:
+            visit(i)
+        return excl
+
+    def focus_block(self, f: dict, excl: set[str], keyword: str, depth: int, branch: str, offsets: list[tuple[str, int]]) -> list[str]:
+        t = "\t" * depth
+        fid = f["id"]
+        lines = [f"{t}{keyword} = {{", f"{t}\tid = {fid}", f"{t}\ticon = {f['icon']}",
+                 f"{t}\tx = {f['x']}", f"{t}\ty = {f['y']}"]
+        for tag, dx in offsets:
+            lines.append(f"{t}\toffset = {{ x = {dx} y = 0 trigger = {{ tag = {tag} }} }}")
+        lines.append(f"{t}\tcost = {f.get('cost', 10)}")
+        for p in f.get("requires", []):
+            lines.append(f"{t}\tprerequisite = {{ focus = {p} }}")
+        if f.get("requires_any"):
+            lines.append(f"{t}\tprerequisite = {{ " + " ".join(f"focus = {p}" for p in f["requires_any"]) + " }")
+        if excl:
+            lines.append(f"{t}\tmutually_exclusive = {{ " + " ".join(f"focus = {e}" for e in sorted(excl)) + " }")
+        if branch.strip():
+            lines += [f"{t}\tallow_branch = {{", script(branch, depth + 2), f"{t}\t}}"]
+        if f.get("available"):
+            lines += [f"{t}\tavailable = {{", script(f["available"], depth + 2), f"{t}\t}}"]
+        if f.get("bypass"):
+            lines += [f"{t}\tbypass = {{", script(f["bypass"], depth + 2), f"{t}\t}}"]
+        filters = " ".join(f"FOCUS_FILTER_{x}" for x in f.get("filters", []))
+        if filters:
+            lines.append(f"{t}\tsearch_filters = {{ {filters} }}")
+        if f.get("ai_raw"):
+            lines += [f"{t}\tai_will_do = {{", script(f["ai_raw"], depth + 2), f"{t}\t}}"]
+        else:
+            lines.append(f"{t}\tai_will_do = {{ base = {f.get('ai', 1)} }}")
+        reward = script(f.get("reward", "add_political_power = 25"), depth + 2)
+        for iid in self.removals.get(fid, []):
+            reward += f"\n{t}\t\tif = {{ limit = {{ has_idea = {iid} }} remove_ideas = {iid} }}"
+        lines += [f"{t}\tcompletion_reward = {{", reward, f"{t}\t}}", f"{t}}}", ""]
+        self.loc += [f' {fid}: "{f["name"]}"', f' {fid}_desc: "{f["desc"]}"']
+        return lines
+
+    def tree_header(self, tree: dict, assign: str) -> list[str]:
+        return ["focus_tree = {", f"\tid = {tree['id']}", "\tcountry = {", "\t\tfactor = 0",
+                "\t\tmodifier = {", "\t\t\tadd = 10", script(assign, 3), "\t\t}", "\t}",
+                "\tdefault = no", "\treset_on_civilwar = no",
+                f"\tinitial_show_position = {{ focus = {tree['initial']} }}", ""]
+
+    def check_positions(self, where: str, placed: list[tuple[str, int, int]]) -> None:
+        spots = {}
+        for fid, x, y in placed:
+            if (x, y) in spots:
+                self.errors.append(f"{where}: {fid} and {spots[(x, y)]} share position {(x, y)}")
+            spots[(x, y)] = fid
+
+    def build_focus_trees(self) -> None:
+        """The shared tree is written as shared focuses (the game's own way of using one branch in several trees),
+        and its focus tree pulls in their roots. A state tree pulls in the shared roots it keeps, moved aside by an
+        offset if asked, hides the shared focuses it replaces, and adds its own (docs/design/TEX_tree.md section 5)."""
+        shared_file, state_files = self.focus_trees()
+        if not shared_file:
+            self.errors.append("data/focus: no shared tree")
+            return
+        stem, data = shared_file
+        where = f"data/focus/{stem}.toml"
+        shared = data.get("focus", [])
+        sbyid = {f["id"]: f for f in shared}
+        sexcl = self.check_focuses(where, shared, sbyid)
+        roots = [f["id"] for f in shared if not f.get("requires") and not f.get("requires_any")]
+
+        memo: dict[str, set[str]] = {}
+
+        def ancestors_roots(fid):
+            if fid not in memo:
+                f = sbyid[fid]
+                ps = f.get("requires", []) + f.get("requires_any", [])
+                memo[fid] = {fid} if not ps else set().union(*(ancestors_roots(p) for p in ps if p in sbyid))
+            return memo[fid]
+        root_of = {}
+        for f in shared:
+            rs = ancestors_roots(f["id"])
+            if len(rs) != 1:
+                self.errors.append(f"{where}: {f['id']} descends from {len(rs)} roots; a shared branch must have one")
+            else:
+                root_of[f["id"]] = next(iter(rs))
+        subtree = {r: [fid for fid, rr in root_of.items() if rr == r] for r in roots}
+        self.check_positions(where, [(f["id"], f["x"], f["y"]) for f in shared])
+
+        # What each state tree does to the shared focuses.
+        hidden_by: dict[str, list[str]] = {}
+        offsets: dict[str, list[tuple[str, int]]] = {}
+        state_trees = []
+        for sstem, sdata in state_files:
+            swhere = f"data/focus/{sstem}.toml"
+            tree = sdata["tree"]
+            tag = tree["tag"]
+            if tag not in self.nations:
+                self.errors.append(f"{swhere}: tree for {tag}, which is not a generated nation")
+            include = sdata.get("include", [])
+            for inc in include:
+                if inc["root"] not in subtree:
+                    self.errors.append(f"{swhere}: {inc['root']} is not a root of the shared tree")
+                    continue
+                if inc.get("dx"):
+                    for fid in subtree[inc["root"]]:
+                        offsets.setdefault(fid, []).append((tag, inc["dx"]))
+            for fid in tree.get("hide", []):
+                if fid not in sbyid:
+                    self.errors.append(f"{swhere}: hides unknown shared focus {fid}")
+                else:
+                    hidden_by.setdefault(fid, []).append(tag)
+            state_trees.append((sstem, sdata, swhere))
+
+        # The shared focuses, then the shared tree.
+        out = [f"# Generated by tools/content.py from {where}: the shared focuses, used by the shared tree and by",
+               "# state trees. Do not edit.", ""]
+        for f in shared:
+            branch = f.get("allow_branch", "")
+            if f["id"] in hidden_by:
+                branch = (branch.strip() + "\n" if branch.strip() else "") + \
+                    "NOT = { " + " ".join(f"tag = {t}" for t in sorted(hidden_by[f["id"]])) + " }"
+            self.focus_branch[f["id"]] = f.get("allow_branch", "")
+            out += self.focus_block(f, sexcl[f["id"]], "shared_focus", 0, branch, offsets.get(f["id"], []))
+        self.emit(f"common/national_focus/{self.prefix}_00_shared_focuses.txt", "\n".join(out) + "\n")
+        tree = data["tree"]
+        lines = self.tree_header(tree, tree["assign"]) + [f"\tshared_focus = {r}" for r in roots] + ["}"]
+        self.emit(f"common/national_focus/{self.prefix}_{stem}.txt", "\n".join(lines) + "\n")
+        for k, v in data.get("loc", {}).items():
+            self.loc.append(f' {k}: "{v}"')
+        self.tree_of = {t: set(sbyid) for t in self.nations}
+
+        # The state trees.
+        for sstem, sdata, swhere in state_trees:
+            tree = sdata["tree"]
+            tag = tree["tag"]
+            own = sdata.get("focus", [])
+            hidden = set(tree.get("hide", []))
+            included = [inc for inc in sdata.get("include", []) if inc["root"] in subtree]
+            kept = {}
+            for inc in included:
+                for fid in subtree[inc["root"]]:
+                    kept[fid] = inc.get("dx", 0)
+            # A shared focus is gone if it is hidden, or every way to it runs through a hidden one.
+            gone = set()
+            changed = True
+            while changed:
+                changed = False
+                for fid in kept:
+                    f = sbyid[fid]
+                    if fid in gone:
+                        continue
+                    if fid in hidden or any(p in gone for p in f.get("requires", [])) or \
+                            (f.get("requires_any") and all(p in gone for p in f["requires_any"])):
+                        gone.add(fid)
+                        changed = True
+            visible = {fid: dx for fid, dx in kept.items() if fid not in gone}
+            known = {**{fid: sbyid[fid] for fid in visible}, **{f["id"]: f for f in own}}
+            for f in own:
+                for p in f.get("requires", []) + f.get("requires_any", []):
+                    if p in sbyid and p not in visible:
+                        self.errors.append(f"{swhere}: {f['id']} requires {p}, which {tag} does not see")
+                if f["id"] in sbyid:
+                    self.errors.append(f"{swhere}: {f['id']} has the id of a shared focus")
+            excl = self.check_focuses(swhere, own, known)
+            self.check_positions(swhere, [(f["id"], f["x"], f["y"]) for f in own] +
+                                 [(fid, sbyid[fid]["x"] + dx, sbyid[fid]["y"]) for fid, dx in visible.items()])
+            lines = self.tree_header(tree, f"tag = {tag}")
+            lines += [f"\tshared_focus = {inc['root']}" for inc in included] + [""]
+            for f in own:
+                self.focus_branch[f["id"]] = f.get("allow_branch", "")
+                lines += self.focus_block(f, excl[f["id"]], "focus", 1, f.get("allow_branch", ""), [])
             lines.append("}")
-            self.emit(f"common/national_focus/{self.prefix}_{stem}.txt", "\n".join(lines) + "\n", bom=True)
-            for k, v in data.get("loc", {}).items():
+            self.emit(f"common/national_focus/{self.prefix}_{sstem}.txt", "\n".join(lines) + "\n")
+            for k, v in sdata.get("loc", {}).items():
                 self.loc.append(f' {k}: "{v}"')
+            opinion = sdata.get("opinion", {})
+            if opinion:
+                self.emit(f"common/opinion_modifiers/{self.prefix}_{sstem}.txt", "opinion_modifiers = {\n" + "".join(
+                    f"\t{k} = {{\n\t\tvalue = {v}\n\t}}\n" for k, v in opinion.items()) + "}\n")
+                for k in set(opinion) - set(sdata.get("loc", {})):
+                    self.loc.append(f' {k}: "{tag}: {k.removeprefix(self.prefix + "_").replace("_", " ")}"')
+            used = set(re.findall(r"modifier\s*=\s*(\w+)", "\n".join(f.get("reward", "") for f in own)))
+            for m in used - set(opinion):
+                self.errors.append(f"{swhere}: opinion modifier {m} is not in its [opinion] table")
+            self.tree_of[tag] = set(visible) | {f["id"] for f in own}
 
     # ----------------------------------------------------------------- checks ----
 
@@ -432,7 +582,7 @@ class Content:
             if meta.get("kind") in ("negative", "mixed") and not meta.get("removed_by"):
                 self.errors.append(f"{where} is {meta['kind']} but has no removed_by focus (every negative spirit needs a way out)")
             for tag in meta.get("start_for", []):
-                ok = [fid for fid in meta.get("removed_by", []) if fid in self.focus_branch
+                ok = [fid for fid in meta.get("removed_by", []) if fid in self.tree_of.get(tag, ())
                       and self.branch_visible(self.focus_branch[fid], tag, trait_sets.get(tag, set()), members.get(tag, {}), leaders)]
                 if meta.get("removed_by") and not ok:
                     self.errors.append(f"{where}: none of its removing focuses are visible to {tag}")

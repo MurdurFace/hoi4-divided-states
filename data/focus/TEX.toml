@@ -1,0 +1,1169 @@
+# The Texas focus tree, the first state tree. Design, sources and layout: docs/design/TEX_tree.md, citing
+# docs/research/us/TEX.md. Rules: docs/standards.md.
+#
+# A state tree keeps branches of the shared tree (data/focus/shared.toml) and adds its own:
+#   [tree]      id, tag (the state that uses it), initial (focus the view opens on), hide (shared focuses this state
+#               does not see; everything that depends only on them goes too)
+#   [[include]] root (a shared focus with no prerequisite; its whole branch comes with it) and dx (columns to move
+#               the branch right, so the state's own branches fit beside it)
+#   [opinion]   opinion modifiers used by this tree's focuses and events: name = value
+#   [[focus]]   the state's own focuses, with the same fields as the shared tree; they may require shared focuses.
+#
+# Columns as Texas sees them: the Second Republic 0-15, the Centennial 17-21, the kept economy 22-35 (moved 4) with
+# Black Gold 36-40, the kept military 44-56 (moved 10) with the army 57-60 and the air 61-63, the kept foreign
+# policy 66-79 (moved 17) with the claims and the border 81-87, the agendas 90-108 (moved 25).
+
+[tree]
+id = "dsa_tex_tree"
+tag = "TEX"
+initial = "dsa_tex_second_of_march"
+hide = [
+	"dsa_black_gold",            # replaced by Black Gold: the East Texas field
+	"dsa_state_refineries",
+	"dsa_state_air_service",     # replaced by West Point of the Air (takes Pursuit and Attack Squadrons with it)
+	"dsa_old_claims",            # replaced by The Republic's Borders
+]
+
+[[include]]
+root = "dsa_the_great_collapse"
+dx = 4
+
+[[include]]
+root = "dsa_the_guard_answers_to_the_state"
+dx = 10
+
+[[include]]
+root = "dsa_a_sovereign_state"
+dx = 17
+
+[[include]]
+root = "dsa_ag_weather_the_storm"
+dx = 25
+
+[[include]]
+root = "dsa_ag_keep_the_unions_forms"
+dx = 25
+
+[[include]]
+root = "dsa_ag_our_rightful_borders"
+dx = 25
+
+[[include]]
+root = "dsa_ag_lead_the_region"
+dx = 25
+
+[[include]]
+root = "dsa_ag_look_to_our_neighbours"
+dx = 25
+
+[opinion]
+dsa_tex_bridge_commission = 25
+dsa_tex_sabine_closed = 15
+dsa_tex_oil_compact = 10
+dsa_tex_good_neighbour = 25
+dsa_tex_chamizal_award = 50
+dsa_tex_chamizal_held = -25
+
+[loc]
+dsa_tt_tex_disputes = "Our claims are pressed through the §YDisputes§! decisions. No focus takes territory."
+dsa_tt_tex_oil_choice = "Replaces §YThe Hot Oil Problem§!."
+dsa_tt_tex_offer_okl = "Oklahoma decides whether to accept."
+dsa_tt_tex_offer_mex = "Mexico decides whether to accept."
+dsa_tt_tex_lasting = "§RNo focus removes this spirit.§!"
+dsa_tex_bridge_commission = "Red River Bridge Commission"
+dsa_tex_sabine_closed = "Closed the Sabine crossings to hot oil"
+dsa_tex_oil_compact = "Oil Compact quotas"
+dsa_tex_good_neighbour = "Legation in Mexico City"
+dsa_tex_chamizal_award = "Chamizal boundary commission"
+dsa_tex_chamizal_held = "Held the Chamizal"
+
+# ============================================================== THE SECOND REPUBLIC ====
+
+[[focus]]
+id = "dsa_tex_second_of_march"
+name = "The Second of March"
+desc = "A hundred years ago to the day, delegates at Washington-on-the-Brazos declared Texas independent. The Union that Texas joined in 1845 is gone, and the governor proclaims the Republic again on the anniversary."
+icon = "GFX_goal_generic_national_unity"
+x = 7
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 50
+add_stability = 0.05
+"""
+
+# ---- Reform: Allred, Maverick and the LULAC founders ----
+
+[[focus]]
+id = "dsa_tex_allred_programme"
+name = "The Allred Programme"
+desc = "James Allred prosecuted the Ferguson pardon mill as attorney general and won the governorship promising to clean house. With the Republic proclaimed, he means to build it on law rather than favours."
+icon = "GFX_focus_ARG_defense_and_democracy"
+x = 1
+y = 1
+cost = 7
+requires = ["dsa_tex_second_of_march"]
+exclusive = ["dsa_tex_ferguson_organisation", "dsa_tex_southern_committee", "dsa_tex_finck_strike"]
+filters = ["POLITICAL"]
+available = """
+OR = {
+	has_government = democratic
+	democratic > 0.25
+}
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = democratic }
+"""
+reward = """
+add_popularity = { ideology = democratic popularity = 0.10 }
+dsa_movements_boost_democratic = yes
+"""
+
+[[focus]]
+id = "dsa_tex_public_safety"
+name = "The Department of Public Safety"
+desc = "The Rangers and the Highway Patrol are one department now, with a budget, a headquarters in Austin and men hired on merit. A Ranger's commission is no longer a reward for carrying a county."
+icon = "GFX_goal_generic_political_pressure"
+x = 1
+y = 2
+cost = 7
+requires = ["dsa_tex_allred_programme"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 5
+reward = """
+add_stability = 0.05
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_tex_end_the_pardon_mill"
+name = "End the Pardon Mill"
+desc = "Nearly four thousand pardons in two Ferguson terms taught Texans that justice could be bought in Austin. The voters take the pardon power away from the governor and give it to a board."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 1
+y = 3
+requires = ["dsa_tex_public_safety"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 5
+reward = """
+add_stability = 0.05
+add_popularity = { ideology = neutrality popularity = -0.05 }
+dsa_movements_suppress_neutrality = yes
+"""
+
+[[focus]]
+id = "dsa_tex_rangers_under_law"
+name = "Rangers Under Law"
+desc = "At Porvenir in 1918 Rangers shot fifteen unarmed men and boys, and J. T. Canales's inquiry the next year convicted no one. A Ranger who kills will now answer to a grand jury like anyone else."
+icon = "GFX_focus_CHL_endorse_the_constitution"
+x = 1
+y = 4
+requires = ["dsa_tex_end_the_pardon_mill"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 5
+reward = """
+add_stability = 0.05
+add_popularity = { ideology = democratic popularity = 0.05 }
+"""
+
+[[focus]]
+id = "dsa_tex_open_the_primary"
+name = "Open the Primary"
+desc = "Dr. Nixon of El Paso won in the Supreme Court twice, and in 1935 the party shut him out again by convention rule. The Republic ends the white primary and the poll tax. Courthouse rings will resist, and neighbours who keep the old order will take it as a threat."
+icon = "GFX_focus_ARG_alvears_democracy"
+x = 3
+y = 5
+requires = ["dsa_tex_rangers_under_law"]
+filters = ["POLITICAL"]
+ai = 4
+reward = """
+add_ideas = dsa_franchise_restored_spirit
+add_stability = -0.05
+custom_effect_tooltip = dsa_tt_bloc_backlash
+"""
+
+[[focus]]
+id = "dsa_tex_one_school_system"
+name = "One School System"
+desc = "LULAC sued Del Rio's school board in 1930 over its separate 'Mexican school'. The Republic closes such schools and sends their pupils to the schools in town."
+icon = "GFX_focus_ARG_universidad_de_buenos_aires"
+x = 3
+y = 6
+requires = ["dsa_tex_open_the_primary"]
+filters = ["RESEARCH", "STABILITY"]
+ai = 4
+reward = """
+add_ideas = dsa_tex_one_school_spirit
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_tex_constitution"
+name = "The Constitution of the Second Republic"
+desc = "A convention at Austin writes the Republic's constitution: an elected legislature, courts that sit, and a governor with a term. It is the slow way to govern, and the hardest to undo."
+icon = "GFX_focus_AFG_revive_the_1923_constitution"
+x = 1
+y = 5
+requires = ["dsa_tex_rangers_under_law"]
+filters = ["POLITICAL", "STABILITY"]
+available = """
+OR = {
+	has_government = democratic
+	democratic > 0.5
+}
+"""
+ai = 5
+reward = """
+if = {
+	limit = { NOT = { has_government = democratic } }
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+}
+add_ideas = dsa_tex_constitution_spirit
+"""
+
+# ---- Fergusonism: Ma and Pa, then a flour salesman with a radio band ----
+
+[[focus]]
+id = "dsa_tex_ferguson_organisation"
+name = "The Ferguson Organisation"
+desc = "Pa Ferguson was impeached and barred from office, so Ma ran in his place and won twice. Their organisation lives on favours, pardons and the votes of tenant farmers who think Austin forgot them."
+icon = "GFX_goal_generic_political_pressure"
+x = 5
+y = 1
+cost = 7
+requires = ["dsa_tex_second_of_march"]
+exclusive = ["dsa_tex_allred_programme", "dsa_tex_southern_committee", "dsa_tex_finck_strike"]
+filters = ["POLITICAL"]
+available = """
+OR = {
+	has_government = neutrality
+	neutrality > 0.20
+}
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = neutrality }
+"""
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.10 }
+dsa_movements_boost_neutrality = yes
+"""
+
+[[focus]]
+id = "dsa_tex_pardons_and_patronage"
+name = "Pardons and Patronage"
+desc = "Pardons for friends, highway contracts for supporters and jobs for the faithful. The organisation pays its debts, and the state pays for it."
+icon = "GFX_focus_ARG_support_radical_nationalism"
+x = 5
+y = 2
+cost = 7
+requires = ["dsa_tex_ferguson_organisation"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_political_power = 100
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_tex_discharge_the_rangers"
+name = "Discharge the Rangers"
+desc = "In January 1933 Ma Ferguson dismissed every serving Ranger, because they had backed her opponent. The organisation's own men take the commissions again, and crime in the oil towns rises."
+icon = "GFX_goal_generic_propaganda"
+x = 5
+y = 3
+requires = ["dsa_tex_pardons_and_patronage"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_political_power = 50
+add_stability = -0.05
+dsa_movements_suppress_democratic = yes
+"""
+
+[[focus]]
+id = "dsa_tex_lone_star_organisation"
+name = "The Lone Star Organisation"
+desc = "The organisation stops pretending to share power with the legislature. The governor rules, the counties deliver, and elections can wait for calmer times."
+icon = "GFX_focus_generic_military_dictatorship"
+x = 5
+y = 4
+requires = ["dsa_tex_discharge_the_rangers"]
+filters = ["POLITICAL"]
+available = """
+OR = {
+	has_government = neutrality
+	neutrality > 0.40
+}
+"""
+ai = 5
+reward = """
+set_politics = { ruling_party = neutrality elections_allowed = no }
+add_ideas = dsa_strong_state_spirit
+"""
+
+[[focus]]
+id = "dsa_tex_hillbilly_flour_hour"
+name = "The Hillbilly Flour Hour"
+desc = "Every noon a Fort Worth flour salesman and his band play on the radio, and half the state listens. W. Lee O'Daniel has never held office, and the organisation thinks he could win any race he enters."
+icon = "GFX_focus_generic_radio_communication"
+x = 5
+y = 5
+requires = ["dsa_tex_lone_star_organisation"]
+filters = ["POLITICAL"]
+available = "date > 1938.1.1"
+ai = 5
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.10 }
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_tex_pensions"
+name = "Pensions and No Sales Tax"
+desc = "O'Daniel promises pensions for the old and no sales tax for anyone. The crowds love it; the legislature cannot find the money."
+icon = "GFX_goal_generic_consumer_goods"
+x = 5
+y = 6
+requires = ["dsa_tex_hillbilly_flour_hour"]
+filters = ["STABILITY"]
+ai = 5
+reward = "add_ideas = dsa_tex_pensions_spirit"
+
+# ---- The Regulars: the business right turned authoritarian ----
+
+[[focus]]
+id = "dsa_tex_southern_committee"
+name = "The Southern Committee"
+desc = "John Henry Kirby lends his name and Vance Muse runs the office. Their Southern Committee to Uphold the Constitution is paid for by outside industrial money and campaigns with leaflets that attack Black Texans and Jews."
+icon = "GFX_goal_generic_propaganda"
+x = 9
+y = 1
+cost = 7
+requires = ["dsa_tex_second_of_march"]
+exclusive = ["dsa_tex_allred_programme", "dsa_tex_ferguson_organisation", "dsa_tex_finck_strike"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = fascism }
+"""
+reward = """
+add_popularity = { ideology = fascism popularity = 0.10 }
+dsa_movements_boost_fascism = yes
+"""
+
+[[focus]]
+id = "dsa_tex_break_the_dock_unions"
+name = "Break the Dock Unions"
+desc = "The longshoremen struck the Gulf ports in 1935 and again in 1936. Strikebreakers and special deputies are sent to the Houston docks, and the union halls are closed. The ports are quiet; they are not busier."
+icon = "GFX_focus_generic_strike_at_democracy1"
+x = 9
+y = 2
+cost = 7
+requires = ["dsa_tex_southern_committee"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_stability = -0.05
+add_popularity = { ideology = communism popularity = -0.03 }
+dsa_movements_suppress_communism = yes
+"""
+
+[[focus]]
+id = "dsa_tex_christian_american_association"
+name = "The Christian American Association"
+desc = "Muse's association and its paper, The Christian American, give the movement a name and a creed: no unions, no mixing of the races, and no government that might change either."
+icon = "GFX_focus_generic_strike_at_democracy2"
+x = 9
+y = 3
+requires = ["dsa_tex_break_the_dock_unions"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = fascism popularity = 0.10 }
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_tex_regulars_take_austin"
+name = "The Regulars Take Austin"
+desc = "With the Guard's officers bought or neutral, the Regulars occupy the capitol and dissolve the legislature. Those who protest are arrested; the newspapers that protest are closed."
+icon = "GFX_focus_generic_strike_at_democracy3"
+x = 9
+y = 4
+requires = ["dsa_tex_christian_american_association"]
+filters = ["POLITICAL"]
+available = """
+OR = {
+	has_government = fascism
+	fascism > 0.35
+}
+"""
+ai = 5
+reward = """
+set_politics = { ruling_party = fascism elections_allowed = no }
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_tex_entrench_the_white_primary"
+name = "Entrench the White Primary"
+desc = "The party rule upheld in 1935 is written into the Republic's founding law, and the poll tax is doubled. Black and Mexican Texans are shut out of every election that counts, and many of them leave. The Republic pays for it in men, in workers and in its neighbours' trust."
+icon = "GFX_focus_usa_honor_the_confederacy"
+x = 11
+y = 5
+requires = ["dsa_tex_regulars_take_austin"]
+filters = ["POLITICAL"]
+ai = 2
+reward = """
+if = {
+	limit = { has_idea = dsa_tex_one_party_state_spirit }
+	remove_ideas = dsa_tex_one_party_state_spirit
+}
+add_ideas = dsa_tex_one_party_republic_spirit
+add_political_power = 50
+custom_effect_tooltip = dsa_tt_tex_lasting
+custom_effect_tooltip = dsa_tt_bloc_backlash
+"""
+
+[[focus]]
+id = "dsa_tex_christian_american_state"
+name = "The Christian American State"
+desc = "The Christian American State of Texas arms its supporters and drills its Guard for the wars it expects. Its rulers promise order; what they deliver is a state that fears its own people."
+icon = "GFX_goal_generic_army_doctrines"
+x = 9
+y = 5
+requires = ["dsa_tex_regulars_take_austin"]
+filters = ["WAR_SUPPORT", "ARMY_XP"]
+ai = 5
+reward = """
+add_war_support = 0.10
+army_experience = 25
+"""
+
+# ---- The Workers' and Farmers' Republic: a long road for a small party ----
+
+[[focus]]
+id = "dsa_tex_finck_strike"
+name = "Remember the Finck Strike"
+desc = "In 1933 the women of the Finck cigar factory in San Antonio walked out, and a sixteen-year-old named Emma Tenayuca was arrested on their picket line. The party has a few hundred members in Texas; it has a story to tell."
+icon = "GFX_focus_ITA_workers_unions"
+x = 13
+y = 1
+cost = 7
+requires = ["dsa_tex_second_of_march"]
+exclusive = ["dsa_tex_allred_programme", "dsa_tex_ferguson_organisation", "dsa_tex_southern_committee"]
+filters = ["POLITICAL"]
+available = """
+OR = {
+	has_government = communism
+	communism > 0.05
+}
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = communism }
+"""
+reward = """
+add_popularity = { ideology = communism popularity = 0.05 }
+dsa_movements_boost_communism = yes
+"""
+
+[[focus]]
+id = "dsa_tex_west_side_unemployed"
+name = "The Unemployed of the West Side"
+desc = "San Antonio's West Side is crowded, poor and Mexican, and no relief reaches it. Organisers sign up the unemployed by the block and march them to city hall."
+icon = "GFX_focus_generic_red_flags"
+x = 13
+y = 2
+requires = ["dsa_tex_finck_strike"]
+filters = ["POLITICAL"]
+ai = 5
+reward = "add_popularity = { ideology = communism popularity = 0.05 }"
+
+[[focus]]
+id = "dsa_tex_gulf_docks"
+name = "The Gulf Docks"
+desc = "The dock strikes of 1935 and 1936 left the longshoremen angry and organised. The party sends its best speakers to Houston and Galveston."
+icon = "GFX_focus_FIN_finnish_federation_of_trade_unions"
+x = 13
+y = 3
+requires = ["dsa_tex_west_side_unemployed"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.10 }
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_tex_pecan_shellers"
+name = "The Pecan Shellers Walk Out"
+desc = "A pay cut sends as many as twelve thousand pecan shellers, most of them Mexican women, out of San Antonio's sheds, and Tenayuca chairs their strike committee. The police jail a thousand of them, and the strike holds."
+icon = "GFX_focus_generic_strike_at_democracy1"
+x = 13
+y = 4
+requires = ["dsa_tex_gulf_docks"]
+filters = ["POLITICAL"]
+available = "date > 1938.1.1"
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.10 }
+add_stability = -0.10
+"""
+
+[[focus]]
+id = "dsa_tex_workers_and_farmers_republic"
+name = "The Texas Workers' and Farmers' Republic"
+desc = "A general strike spreads from the docks to the sheds and the refineries, and the councils proclaim a workers' and farmers' republic in Austin. Its first decrees close the courthouses of the old order; its first enemies are the Guard officers who will not serve it."
+icon = "GFX_focus_GER_proletarian_dictatorship"
+x = 13
+y = 5
+requires = ["dsa_tex_pecan_shellers"]
+filters = ["POLITICAL"]
+available = """
+OR = {
+	has_government = communism
+	communism > 0.35
+}
+"""
+ai = 5
+reward = """
+set_politics = { ruling_party = communism elections_allowed = no }
+dsa_movements_suppress_fascism = yes
+"""
+
+[[focus]]
+id = "dsa_tex_seize_the_ship_channel"
+name = "Seize the Ship Channel"
+desc = "The refineries along the Houston ship channel are taken from their owners and run by councils of their workers. Output falls while the engineers who stayed learn to answer to the men they once supervised."
+icon = "GFX_focus_IRQ_nationalize_the_anglo_iraqi_oil_company"
+x = 13
+y = 6
+requires = ["dsa_tex_workers_and_farmers_republic"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+add_ideas = dsa_workers_commonwealth_spirit
+add_stability = -0.05
+"""
+
+# ===================================================================== THE CENTENNIAL ====
+
+[[focus]]
+id = "dsa_tex_centennial_exposition"
+name = "The Centennial Exposition"
+desc = "Dallas won the exposition with the largest offer, nearly eight million dollars, and Fair Park is rising on the old fairground. With no federal money coming, the state and the city must pay for it all, and the Republic means it to be seen."
+icon = "GFX_focus_ARG_the_buenos_aires_conference"
+x = 18
+y = 0
+cost = 7
+filters = ["STABILITY"]
+available = """
+date < 1937.1.1
+has_political_power > 50
+"""
+ai = 15
+reward = """
+add_political_power = -50
+add_ideas = dsa_tex_second_republic_spirit
+"""
+
+[[focus]]
+id = "dsa_tex_hall_of_negro_life"
+name = "The Hall of Negro Life"
+desc = "Black Texans built and filled one hall of the exposition with their history and their work, and it draws some of the largest crowds of the fair. Keeping it open after the fair is a statement, and everyone knows it."
+icon = "GFX_focus_AST_department_of_aboriginal_affairs"
+x = 17
+y = 1
+requires = ["dsa_tex_centennial_exposition"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = democratic popularity = 0.05 }
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_tex_three_cities"
+name = "Houston, Dallas and San Antonio"
+desc = "Three cities bid against each other for the Centennial, and each still thinks it should be the capital of the Republic. Set them building instead of quarrelling."
+icon = "GFX_goal_generic_construct_civ_factory"
+x = 18
+y = 2
+requires = ["dsa_tex_centennial_exposition"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_tex_lone_star_flag"
+name = "The Lone Star Flag"
+desc = "Texas had no lawful flag from 1879 until 1933, when the legislature readopted the Republic's flag of 1839 and gave it a pledge. Now it flies over a republic again."
+icon = "GFX_focus_generic_blue_flags"
+x = 20
+y = 0
+cost = 5
+filters = ["STABILITY"]
+ai = 10
+reward = """
+add_stability = 0.03
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_tex_san_jacinto_day"
+name = "San Jacinto Day"
+desc = "On 21 April 1836 Houston's army routed Santa Anna's at San Jacinto in eighteen minutes. The Republic makes the anniversary a day of parades, and of drill."
+icon = "GFX_goal_generic_cavalry"
+x = 20
+y = 1
+requires = ["dsa_tex_lone_star_flag"]
+filters = ["WAR_SUPPORT"]
+ai = 10
+reward = "add_war_support = 0.05"
+
+[[focus]]
+id = "dsa_tex_sage_of_uvalde"
+name = "The Sage of Uvalde"
+desc = "John Nance Garner was Speaker of the House when the Union fell, and he came home to Uvalde. Austin sends for the old man's advice and his friends in every county."
+icon = "GFX_focus_JAP_mitsumasa_yonais_premiership"
+x = 20
+y = 2
+requires = ["dsa_tex_san_jacinto_day"]
+filters = ["POLITICAL"]
+ai = 10
+reward = "add_political_power = 100"
+
+[[focus]]
+id = "dsa_tex_panhandle_dust"
+name = "The Panhandle Dust"
+desc = "The Panhandle lies in the Dust Bowl, and its farm families are loading their trucks for California. The state buys seed, forgives taxes and asks them to stay."
+icon = "GFX_focus_DEN_schleswigian_farmers"
+x = 21
+y = 2
+requires = ["dsa_emergency_relief"]
+filters = ["STABILITY", "MANPOWER"]
+ai = 10
+reward = """
+add_stability = 0.05
+add_manpower = 2000
+"""
+
+[[focus]]
+id = "dsa_tex_jones_pool"
+name = "Jesse Jones's Bankers' Pool"
+desc = "In 1931 Jesse Jones locked Houston's bankers in a room until they agreed to save two failing banks. The state bank asks him to do it again, for the builders."
+icon = "GFX_focus_CHL_strengthen_the_central_bank"
+x = 30
+y = 2
+requires = ["dsa_charter_a_state_bank"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = "add_timed_idea = { idea = dsa_tex_jones_pool_spirit days = 365 }"
+
+# ======================================================================== BLACK GOLD ====
+
+[[focus]]
+id = "dsa_tex_east_texas_field"
+name = "The East Texas Field"
+desc = "Dad Joiner's Daisy Bradford No. 3 came in in October 1930, and within a year Rusk County alone was pumping nine hundred thousand barrels a day. It is the largest oil field in the country, and nobody controls it."
+icon = "GFX_focus_INS_work_with_oil_barons"
+x = 38
+y = 3
+requires = ["dsa_charter_a_state_bank"]
+filters = ["INDUSTRY"]
+ai = 15
+reward = """
+add_political_power = 25
+random_owned_controlled_state = {
+	limit = { has_resources_amount = { resource = oil amount > 0 } }
+	add_resource = { type = oil amount = 10 }
+}
+"""
+
+[[focus]]
+id = "dsa_tex_railroad_commission"
+name = "Rule of the Railroad Commission"
+desc = "Ernest Thompson's commission sets the allowable for every field, and the state backs it with inspectors who are paid enough not to take bribes. The majors and the treasury are pleased; the independents are not."
+icon = "GFX_goal_generic_oil_refinery"
+x = 36
+y = 4
+requires = ["dsa_tex_east_texas_field"]
+exclusive = ["dsa_tex_open_the_field", "dsa_tex_the_majors"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 15
+reward = """
+add_ideas = dsa_tex_prorationing_spirit
+custom_effect_tooltip = dsa_tt_tex_oil_choice
+"""
+
+[[focus]]
+id = "dsa_tex_open_the_field"
+name = "Open the Field"
+desc = "The independents and the royalty owners have always said the oil belongs to whoever drills it. Repeal the allowable, dismiss the inspectors and let the wells run."
+icon = "GFX_focus_generic_offshore_oil_rig"
+x = 38
+y = 4
+requires = ["dsa_tex_east_texas_field"]
+exclusive = ["dsa_tex_railroad_commission", "dsa_tex_the_majors"]
+filters = ["INDUSTRY"]
+ai = 3
+reward = """
+add_ideas = dsa_tex_open_production_spirit
+custom_effect_tooltip = dsa_tt_tex_oil_choice
+"""
+
+[[focus]]
+id = "dsa_tex_the_majors"
+name = "Humble and the Majors"
+desc = "Humble Oil of Houston is half-owned by Standard Oil of New Jersey, and the other majors answer to offices further away still. Let them run the field, and take their capital for new plant."
+icon = "GFX_focus_IRQ_anglo_iraqi_oil_expansion"
+x = 40
+y = 4
+requires = ["dsa_tex_east_texas_field"]
+exclusive = ["dsa_tex_railroad_commission", "dsa_tex_open_the_field"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+add_ideas = dsa_tex_outside_capital_spirit
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = industrial_complex size > 0 } }
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+custom_effect_tooltip = dsa_tt_tex_oil_choice
+"""
+
+[[focus]]
+id = "dsa_tex_close_the_sabine"
+name = "Close the Sabine Crossings"
+desc = "Hot oil runs across the Sabine and the Red River in tank cars and night trucks, and undercuts every neighbour's price. Rangers on the crossings will stop it, and Louisiana, Oklahoma and New Mexico will notice."
+icon = "GFX_focus_AFG_border_guards"
+x = 36
+y = 5
+requires_any = ["dsa_tex_railroad_commission", "dsa_tex_the_majors"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_political_power = -25
+every_country = {
+	limit = {
+		OR = { tag = LOU tag = OKL tag = NMX }
+		exists = yes
+	}
+	add_opinion_modifier = { target = ROOT modifier = dsa_tex_sabine_closed }
+}
+"""
+
+[[focus]]
+id = "dsa_tex_ship_channel_refineries"
+name = "Refineries on the Ship Channel"
+desc = "The Houston ship channel is already lined with refineries. The state helps build more, and the roads and sidings to serve them."
+icon = "GFX_goal_generic_oil_refinery"
+x = 38
+y = 5
+requires_any = ["dsa_tex_railroad_commission", "dsa_tex_open_the_field", "dsa_tex_the_majors"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = synthetic_refinery size > 0 } }
+	add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+}
+capital_scope = {
+	add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_tex_hughes_tool"
+name = "Hughes Tool"
+desc = "Hughes Tool of Houston makes the roller-cutter bit that drills half the world's wells. Its engineers and machinists are put on state contracts."
+icon = "GFX_goal_generic_production"
+x = 40
+y = 5
+requires = ["dsa_tex_east_texas_field"]
+filters = ["RESEARCH"]
+ai = 10
+reward = "add_tech_bonus = { name = dsa_tex_hughes_tool bonus = 0.5 uses = 2 category = industry }"
+
+[[focus]]
+id = "dsa_tex_oil_pays_the_state"
+name = "Oil Pays the State"
+desc = "Petroleum taxes already pay more than half of what the state spends. A Republic that collects them honestly can do without most other taxes."
+icon = "GFX_goal_generic_trade"
+x = 38
+y = 6
+requires = ["dsa_tex_ship_channel_refineries"]
+filters = ["POLITICAL"]
+ai = 10
+reward = "add_ideas = dsa_tex_oil_pays_spirit"
+
+# =============================================================== ARMY OF THE REPUBLIC ====
+
+[[focus]]
+id = "dsa_tex_lone_star_division"
+name = "The Lone Star Division"
+desc = "The 36th Division is all Texan: four infantry regiments, an artillery brigade, engineers and medics, who meet once a summer at Camp Hulen. The Republic calls it up to drill as a division."
+icon = "GFX_goal_generic_allies_build_infantry"
+x = 58
+y = 1
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = """
+army_experience = 15
+add_timed_idea = { idea = dsa_tex_lone_star_division_spirit days = 365 }
+"""
+
+[[focus]]
+id = "dsa_tex_fort_sam_houston"
+name = "The Regulars at Fort Sam Houston"
+desc = "Most of the 2nd Division sat on one post at San Antonio, the readiest division in the old Army. Its officers and sergeants train the Guard now."
+icon = "GFX_goal_generic_army_doctrines"
+x = 58
+y = 2
+requires = ["dsa_tex_lone_star_division"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = "army_experience = 25"
+
+[[focus]]
+id = "dsa_tex_fort_bliss_cavalry"
+name = "The Fort Bliss Cavalry"
+desc = "The 1st Cavalry Division at Fort Bliss and the Guard's 56th Cavalry Brigade know the border country better than anyone. Keep the horse regiments and train them to scout and raid."
+icon = "GFX_goal_generic_cavalry"
+x = 57
+y = 3
+requires = ["dsa_tex_fort_sam_houston"]
+exclusive = ["dsa_tex_motorise"]
+filters = ["RESEARCH", "ARMY_XP"]
+ai = 10
+reward = """
+army_experience = 15
+add_tech_bonus = { name = dsa_tex_fort_bliss_cavalry bonus = 1.0 uses = 1 category = recon_tech }
+"""
+
+[[focus]]
+id = "dsa_tex_motorise"
+name = "Motorise on Texas Fuel"
+desc = "No state has more oil to burn. Put the infantry in trucks and let the horses go to the ranches."
+icon = "GFX_focus_generic_truck"
+x = 59
+y = 3
+requires = ["dsa_tex_fort_sam_houston"]
+exclusive = ["dsa_tex_fort_bliss_cavalry"]
+filters = ["RESEARCH"]
+ai = 5
+reward = """
+add_tech_bonus = { name = dsa_tex_motorise bonus = 1.0 uses = 1 category = motorized_equipment }
+add_equipment_to_stockpile = { type = motorized_equipment amount = 300 }
+"""
+
+[[focus]]
+id = "dsa_tex_camp_bullis_trials"
+name = "The Camp Bullis Trials"
+desc = "The 2nd Division tried out a three-regiment division at Camp Bullis. The Republic finishes the trials and writes its own field manual from them."
+icon = "GFX_goal_generic_position_armies"
+x = 58
+y = 4
+requires_any = ["dsa_tex_fort_bliss_cavalry", "dsa_tex_motorise"]
+filters = ["ARMY_XP"]
+available = "date > 1937.1.1"
+ai = 10
+reward = """
+add_doctrine_cost_reduction = {
+	name = dsa_tex_camp_bullis_trials
+	cost_reduction = 0.5
+	uses = 1
+	category = land_doctrine
+}
+"""
+
+[[focus]]
+id = "dsa_tex_camp_mabry"
+name = "Camp Mabry Depot"
+desc = "Camp Mabry in Austin is the Guard's headquarters and depot. Its stores are inventoried, its rifles reissued and its workshops set to repair."
+icon = "GFX_goal_generic_small_arms"
+x = 60
+y = 2
+requires = ["dsa_tex_lone_star_division"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = "add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 }"
+
+[[focus]]
+id = "dsa_tex_second_texas_navy"
+name = "A Second Texas Navy"
+desc = "The first Republic had a navy: Commodore Moore's sloop Austin fought the Mexican fleet off Campeche in 1843. Chester Nimitz of Fredericksburg is asked to build another, from nothing, at Houston."
+icon = "GFX_goal_generic_construct_naval_dockyard"
+x = 57
+y = 2
+requires = ["dsa_state_navy"]
+filters = ["INDUSTRY", "NAVY_XP"]
+available = "date > 1938.1.1"
+ai = 5
+reward = """
+navy_experience = 25
+random_owned_controlled_state = {
+	limit = {
+		is_coastal = yes
+		free_building_slots = { building = dockyard size > 0 }
+	}
+	add_building_construction = { type = dockyard level = 1 instant_build = yes }
+}
+"""
+
+# =============================================================== WEST POINT OF THE AIR ====
+
+[[focus]]
+id = "dsa_tex_111th_observation"
+name = "The 111th Observation Squadron"
+desc = "The Guard's own air unit flies Douglas observation planes out of Houston. It is small, but it is ours, and its pilots know the state from the air."
+icon = "GFX_goal_generic_build_airforce"
+x = 62
+y = 1
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["AIR_XP"]
+ai = 10
+reward = "air_experience = 15"
+
+[[focus]]
+id = "dsa_tex_west_point_of_the_air"
+name = "The West Point of the Air"
+desc = "Randolph Field gave every new Army pilot his primary and basic training, and Kelly Field finished them. Both are in San Antonio, with their trainers, their instructors and their cadets."
+icon = "GFX_focus_AST_no1_flying_training_school"
+x = 62
+y = 2
+requires = ["dsa_tex_111th_observation"]
+filters = ["AIR_XP"]
+ai = 15
+reward = """
+add_ideas = dsa_tex_west_point_spirit
+capital_scope = {
+	add_building_construction = { type = air_base level = 2 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_tex_chennault_pursuit"
+name = "Chennault's Pursuit School"
+desc = "Claire Chennault teaches that fighters, warned in time, can stop the bombers. His pursuit doctrine becomes the Republic's."
+icon = "GFX_goal_generic_air_fighter"
+x = 61
+y = 3
+requires = ["dsa_tex_west_point_of_the_air"]
+exclusive = ["dsa_tex_eaker_bombers"]
+filters = ["RESEARCH", "AIR_XP"]
+ai = 10
+reward = """
+add_tech_bonus = { name = dsa_tex_chennault_pursuit bonus = 1.0 uses = 1 category = light_fighter }
+add_doctrine_cost_reduction = {
+	name = dsa_tex_chennault_pursuit
+	cost_reduction = 0.5
+	uses = 1
+	category = air_doctrine
+}
+"""
+
+[[focus]]
+id = "dsa_tex_eaker_bombers"
+name = "Eaker and the Bombers"
+desc = "Ira Eaker flies across a continent on instruments alone and believes the bomber will decide the next war. The Republic's air arm is built around his bombers."
+icon = "GFX_goal_generic_air_bomber"
+x = 63
+y = 3
+requires = ["dsa_tex_west_point_of_the_air"]
+exclusive = ["dsa_tex_chennault_pursuit"]
+filters = ["RESEARCH", "AIR_XP"]
+ai = 5
+reward = """
+add_tech_bonus = { name = dsa_tex_eaker_bombers bonus = 1.0 uses = 1 category = tactical_bomber }
+add_doctrine_cost_reduction = {
+	name = dsa_tex_eaker_bombers
+	cost_reduction = 0.5
+	uses = 1
+	category = air_doctrine
+}
+"""
+
+[[focus]]
+id = "dsa_tex_blind_flying"
+name = "Blind Flying at Kelly Field"
+desc = "William Ocker and Charles Crane worked out how to fly by instruments at Kelly Field and wrote the first course to teach it. Every Republic pilot takes it."
+icon = "GFX_focus_generic_air_research_boost"
+x = 62
+y = 4
+requires_any = ["dsa_tex_chennault_pursuit", "dsa_tex_eaker_bombers"]
+filters = ["AIR_XP"]
+ai = 10
+reward = "air_experience = 25"
+
+[[focus]]
+id = "dsa_tex_aircraft_plant"
+name = "An Aircraft Plant at Fort Worth"
+desc = "Howard Hughes's tool company already has an aircraft division. The Republic offers land at Fort Worth, and contracts, for a plant to build the planes its school trains men to fly."
+icon = "GFX_focus_generic_aircraft_production"
+x = 62
+y = 5
+requires = ["dsa_tex_blind_flying"]
+filters = ["INDUSTRY", "RESEARCH"]
+available = "date > 1938.1.1"
+ai = 10
+reward = """
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = arms_factory size > 0 } }
+	add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+}
+if = {
+	limit = { has_completed_focus = dsa_tex_eaker_bombers }
+	add_tech_bonus = { name = dsa_tex_aircraft_plant bonus = 0.5 uses = 1 category = tactical_bomber }
+}
+else = {
+	add_tech_bonus = { name = dsa_tex_aircraft_plant bonus = 0.5 uses = 1 category = light_fighter }
+}
+"""
+
+# ===================================================== THE REPUBLIC'S CLAIMS AND THE BORDER ====
+
+[[focus]]
+id = "dsa_tex_oil_compact_quotas"
+name = "The Oil Compact Quotas"
+desc = "Thompson has argued for years that the oil states should set their quotas together. With Texas at the head of the Oil Compact, the conference agrees a share for every member's fields."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 67
+y = 2
+requires = ["dsa_convene_the_conference"]
+filters = ["POLITICAL"]
+available = "is_faction_leader = yes"
+ai = 15
+reward = """
+add_political_power = 25
+every_country = {
+	limit = {
+		is_in_faction_with = ROOT
+		NOT = { tag = ROOT }
+	}
+	add_stability = 0.03
+	add_opinion_modifier = { target = ROOT modifier = dsa_tex_oil_compact }
+}
+"""
+
+[[focus]]
+id = "dsa_tex_republics_borders"
+name = "The Republic's Borders"
+desc = "The first Republic claimed the Rio Grande to its source, Santa Fe included, and a strip of the plains to the north, and sold the claim to the Union in 1850 for ten million dollars. The Union that paid is gone."
+icon = "GFX_goal_generic_more_territorial_claims"
+x = 82
+y = 1
+requires = ["dsa_a_sovereign_state"]
+filters = ["ANNEXATION"]
+available = "date > 1937.1.1"
+ai = 5
+reward = """
+add_ideas = dsa_prepared_claims_spirit
+custom_effect_tooltip = dsa_tt_tex_disputes
+"""
+
+[[focus]]
+id = "dsa_tex_santa_fe_expedition"
+name = "Remember the Santa Fe Expedition"
+desc = "In 1841 President Lamar sent an expedition to take Santa Fe, and it ended in surrender and a march to Mexico City in chains. The Republic means to do better this time."
+icon = "GFX_goal_generic_territory_or_war"
+x = 81
+y = 2
+requires = ["dsa_tex_republics_borders"]
+exclusive = ["dsa_tex_bridge_at_denison"]
+filters = ["WAR_SUPPORT", "ARMY_XP"]
+ai_raw = """
+base = 3
+modifier = { factor = 3 has_country_flag = dsa_agenda_expand }
+"""
+reward = """
+add_war_support = 0.05
+army_experience = 15
+"""
+
+[[focus]]
+id = "dsa_tex_bridge_at_denison"
+name = "The Bridge at Denison"
+desc = "In 1931 Texas barricaded the free bridge at Denison and Oklahoma's governor came to the river with his Guard. Offer Oklahoma a bridge commission and a pledge that neither Guard will cross the Red River again."
+icon = "GFX_goal_generic_improve_relations"
+x = 83
+y = 2
+requires = ["dsa_tex_republics_borders"]
+exclusive = ["dsa_tex_santa_fe_expedition"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+if = {
+	limit = { country_exists = OKL }
+	OKL = { country_event = { id = dsa_tex.1 days = 1 } }
+}
+custom_effect_tooltip = dsa_tt_tex_offer_okl
+"""
+
+[[focus]]
+id = "dsa_tex_thousand_miles_of_border"
+name = "A Thousand Miles of Border"
+desc = "Texas shares more than a thousand miles of river with Mexico, and Mexico keeps consuls in every Texas city. The Republic opens its own legation in Mexico City."
+icon = "GFX_focus_mex_jefe_maximo"
+x = 86
+y = 1
+requires = ["dsa_a_sovereign_state"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_political_power = 25
+if = {
+	limit = { country_exists = MEX }
+	MEX = { add_opinion_modifier = { target = ROOT modifier = dsa_tex_good_neighbour } }
+}
+"""
+
+[[focus]]
+id = "dsa_tex_honour_the_award"
+name = "Honour the 1911 Award"
+desc = "The river moved after 1864 and left the Chamizal tract on the El Paso side. An arbitration in 1911 gave part of it to Mexico, and Washington refused to accept it. The Republic offers to honour the award and settle the line."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 85
+y = 2
+requires = ["dsa_tex_thousand_miles_of_border"]
+exclusive = ["dsa_tex_hold_the_chamizal"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_political_power = -25
+if = {
+	limit = { country_exists = MEX }
+	MEX = { country_event = { id = dsa_tex.4 days = 1 } }
+}
+custom_effect_tooltip = dsa_tt_tex_offer_mex
+"""
+
+[[focus]]
+id = "dsa_tex_hold_the_chamizal"
+name = "Hold the Chamizal"
+desc = "Washington never gave up the Chamizal, and neither will Austin. El Paso's streets stay where they are."
+icon = "GFX_goal_generic_defence"
+x = 87
+y = 2
+requires = ["dsa_tex_thousand_miles_of_border"]
+exclusive = ["dsa_tex_honour_the_award"]
+filters = ["WAR_SUPPORT"]
+ai = 5
+reward = """
+add_war_support = 0.05
+if = {
+	limit = { country_exists = MEX }
+	MEX = { add_opinion_modifier = { target = ROOT modifier = dsa_tex_chamizal_held } }
+}
+"""
