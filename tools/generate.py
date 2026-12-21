@@ -286,6 +286,29 @@ def main() -> None:
     if force_problems:
         raise SystemExit("Federal force problems:\n  " + "\n  ".join(force_problems))
 
+    # Leader portraits from assets/portraits/ (tools/import_portraits.py): a sprite per photo, used automatically by
+    # any leader without an explicit portrait.
+    sprites = []
+    for tag, n in nations.items():
+        photo = ROOT / "assets" / "portraits" / f"{tag}.tga"
+        if photo.exists() and n.get("leader") and not n.get("portrait"):
+            emit(f"gfx/leaders/{prefix}/{tag}.tga", photo.read_bytes())
+            n["portrait"] = f"GFX_portrait_{prefix}_{tag}"
+            sprites.append(f'\tspriteType = {{\n\t\tname = "{n["portrait"]}"\n'
+                           f'\t\ttexturefile = "gfx/leaders/{prefix}/{tag}.tga"\n\t}}')
+    if sprites:
+        emit(f"interface/{prefix}_portraits.gfx", "spriteTypes = {\n" + "\n".join(sprites) + "\n}\n")
+
+    # Focus trees, national spirits, events and the bloc system (tools/content.py). Built before the nations,
+    # because each nation's history needs the starting spirits it defines.
+    built = content.Content(game, emit, prefix,
+                            {t: n for t, n in nations.items() if n.get("content") != "states_only"}, state_text)
+    built.build()
+    for w in built.warnings:
+        print("warning:", w)
+    if built.errors:
+        raise SystemExit("Content problems:\n  " + "\n  ".join(built.errors))
+
     tag_lines, loc, bookmark_entries = [], [], []
     any_featured = any(n.get("featured") for n in nations.values())
 
@@ -346,7 +369,8 @@ def main() -> None:
         emit(f"history/countries/{tag} - {fname}.txt", (
             f"capital = {n['capital']}\n\n"
             f'oob = "{tag}_1936"\n\n'
-            + (f"add_ideas = {{ {' '.join(n['starting_ideas'])} }}\n\n" if n.get("starting_ideas") else "")
+            + (f"add_ideas = {{ {' '.join(n.get('starting_ideas', []) + built.start_ideas.get(tag, []))} }}\n\n"
+               if n.get("starting_ideas") or built.start_ideas.get(tag) else "")
             + f"set_research_slots = {n['research_slots']}\n"
             f"set_stability = {n['stability']}\n"
             f"set_war_support = {n['war_support']}\n"
@@ -387,15 +411,6 @@ def main() -> None:
         body = name_list_body(game, former)
         emit(f"common/names/{prefix}_names.txt",
              "".join(f"{line.split(' ')[0]} = {{{body}}}\n\n" for line in tag_lines), bom=True)
-
-    # Focus trees, national spirits, events and the bloc system (tools/content.py).
-    built = content.Content(game, emit, prefix,
-                            {t: n for t, n in nations.items() if n.get("content") != "states_only"}, state_text)
-    built.build()
-    for w in built.warnings:
-        print("warning:", w)
-    if built.errors:
-        raise SystemExit("Content problems:\n  " + "\n  ".join(built.errors))
 
     for sname, raw in pending_states.values():
         emit(f"history/states/{sname}", raw)

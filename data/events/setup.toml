@@ -1,0 +1,28 @@
+# Hidden setup run just after game start.
+
+namespace = "dsa_setup"
+
+# The base game's on_startup gives the "Monroe Doctrine" spirit (USA_monroe_doctrine_idea, from Trial of
+# Allegiance) to every country in the Americas except the USA. It stands for US protection of the hemisphere;
+# with no USA in this mod, the mod's own nations should not carry it. Latin American countries keep it.
+# This runs one day after start, because the order of on_startup effects between files is not guaranteed.
+[[event]]
+n = 1
+hidden = true
+
+[[event.option]]
+effect = """
+if = {
+	limit = { has_idea = USA_monroe_doctrine_idea }
+	remove_ideas = USA_monroe_doctrine_idea
+}
+"""
+
+[[on_action]]
+hook = "on_startup"
+effect = """
+every_country = {
+	limit = { dsa_is_state_nation = yes }
+	country_event = { id = dsa_setup.1 days = 1 }
+}
+"""
