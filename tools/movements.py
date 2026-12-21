@@ -91,7 +91,7 @@ def build(c) -> None:
             continue
         monthly += [f"\tif = {{",
                     f"\t\tlimit = {{",
-                    f"\t\t\tcheck_variable = {{ {var(mid)} > {s['demand_threshold'] - 1} }}",
+                    f"\t\t\tcheck_variable = {{ {var(mid)} > {m.get('demand_threshold', s['demand_threshold']) - 1} }}",
                     f"\t\t\tNOT = {{ has_government = {m['ideology']} }}",
                     f"\t\t\tNOT = {{ has_country_flag = {p}_movement_demand_pending }}",
                     f"\t\t}}",

@@ -29,6 +29,8 @@ Paste the newest entry into the Workshop change notes box when uploading.
   annexed.
 - Washington invites the states that recognise it into the Union Compact again once a year, and proclaims the
   restored Union when 16 states recognise it (or it holds 16), not when 16 have joined the Compact.
+- The far right and the Communist left demand power at 55 strength, down from 75, and coups can come when stability
+  is under 65%, up from 60%.
 
 ## 0.5.0 — disputes, divisions and changing governments
 
