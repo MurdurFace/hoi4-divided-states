@@ -226,10 +226,7 @@ mills, as the dossier suggests (8 to 12). Claims and war goals: none.
 
 ## 7. Layout
 
-Montani Semper Liberi 0 to 14, the Memory of Blair Mountain 17 to 21, Equal Before the Law 23 to 27, the kept economy
-moved right by 13 (31 to 43) with Chemical Valley 45 to 53, the kept military moved right by 19 (55 to 65) with the
-Mountaineers 67 to 73, the kept foreign policy moved right by 28 (77 to 90) with A Road to the Sea 93 to 99, the
-agendas moved right by 37 (102 to 120).
+Placed by `tools/focus_layout.py` ([focus_layout.md](focus_layout.md)): 48 columns by 13 rows.
 
 ## 8. Shared mechanics
 

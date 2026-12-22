@@ -257,11 +257,7 @@ bonuses: 7 (tier 3 budget 7). Free war goals or claims: none; one prepared-claim
 
 ## 7. Layout
 
-Columns as Louisiana sees them, left to right, with every pair on a row at least two columns apart: the
-Commonwealth 0 to 15, Who Is a Citizen 17 to 21, Share Our Wealth 23 to 31, the kept economy moved right by 15
-(33 to 45) with the river and the port beside it (47 to 53), the kept military moved right by 21 (57 to 67) with
-Barksdale (69 to 73) and the Guard and the boats (75 to 79) beside it, the kept foreign policy moved right by 32
-(81 to 94) with the river mouth and the league (96 to 100), and the agendas moved right by 39 (104 to 122).
+Placed by `tools/focus_layout.py` ([focus_layout.md](focus_layout.md)): 48 columns by 13 rows.
 
 ## 8. Decided
 

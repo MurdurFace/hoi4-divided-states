@@ -249,10 +249,7 @@ delegates, league and protector focuses and five opinion focuses, high.
 
 ## 7. Layout
 
-Columns as Montana sees them: The Succession of Accidents 0 to 14, The Company 16 to 22, Water and the Dry Land 24 to
-30, Montana Remembers 32 to 38, the kept economy moved right by 22 (40 to 52), the kept military moved right by 19 (55
-to 65; the hidden air service and navy hold 59 and 65) with the Mountain Army (67 to 73) and Great Falls Field (75), the kept foreign policy moved right by 31 (80 to 93) with the Northern Route (95 to 103), and the agendas moved
-right by 41 (106 to 124).
+Placed by `tools/focus_layout.py` ([focus_layout.md](focus_layout.md)): 43 columns by 15 rows.
 
 ## 8. Where Montana meets the other trees
 

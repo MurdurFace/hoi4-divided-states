@@ -257,11 +257,7 @@ none; one prepared-claims spirit. Defence: medium (Armed Neutrality, Guard the B
 
 ## 7. Layout
 
-Columns as Kentucky sees them, with every pair on a row at least two columns apart: United We Stand 0 to 14, Which Side
-Are You On? 17 to 21, the Colour Line 23 to 27, the kept economy moved right by 13 (31 to 43; the hidden machine focus
-holds 34) with Bourbon, Burley and the River 45 to 53, the kept military moved right by 19 (55 to 65; the hidden navy
-holds 65) with Iron Horses at Fort Knox 67 to 75, the kept foreign policy moved right by 28 (77 to 90) with the Neutral
-Commonwealth 92 to 100, and the agendas moved right by 37 (102 to 120).
+Placed by `tools/focus_layout.py` ([focus_layout.md](focus_layout.md)): 45 columns by 13 rows.
 
 ## 8. Shared mechanics
 

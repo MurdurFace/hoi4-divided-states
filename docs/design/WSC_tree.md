@@ -255,10 +255,7 @@ armour, artillery, air doctrine, and motorised from the Knucklehead). Free war g
 
 ## 7. Layout
 
-The same frame as Indiana and Illinois: One Party or Four 0 to 15, The Other Wisconsin 17 to 21, Dairyland and the
-Lakeshore 24 to 29, the kept economy moved right by 14 (32 to 44) with The Works Authority 46 to 54, the kept military
-moved right by 20 (56 to 66) with Mitchell's Air Service 68 to 71 and the Red Arrow 73 to 79, the kept foreign policy
-moved right by 35 (84 to 97) with The Lakes and the Range 100 to 106, and the agendas moved right by 46 (111 to 129).
+Placed by `tools/focus_layout.py` ([focus_layout.md](focus_layout.md)): 52 columns by 13 rows.
 
 ## 8. Where Wisconsin meets other trees
 

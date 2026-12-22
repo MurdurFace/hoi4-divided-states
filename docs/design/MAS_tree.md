@@ -256,11 +256,8 @@ live claim (NWE section 8).
 
 ## 7. Layout
 
-Columns as Massachusetts sees them, left to right, with every pair on a row at least two columns apart: Beacon Hill 0
-to 14, the Bay State 17 to 21, the kept economy moved right by 6 (24 to 36) with Mill and Machine (38 to 48), the
-kept military moved right by 15 (51 to 61) with the Yankee Division and Yards Without a Fleet (63 to 69), the kept
-foreign policy moved right by 23 (72 to 85) with the Confederation (87 to 91), and the agendas moved right by 29 (94
-to 112). States: 357 Greater Boston, 1175 the Old Colony, 1176 Central and Western Massachusetts.
+Placed by `tools/focus_layout.py` ([focus_layout.md](focus_layout.md)): 55 columns by 10 rows. States: 357 Greater Boston, 1175 the
+Old Colony, 1176 Central and Western Massachusetts.
 
 ## 8. Changes elsewhere
 

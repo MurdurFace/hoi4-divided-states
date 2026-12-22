@@ -266,11 +266,7 @@ Infantry School faculty: 7 (tier 3 budget 7). Free war goals or claims: none; on
 
 ## 7. Layout
 
-Columns as Georgia sees them, left to right, with every pair on a row at least two columns apart: the Governor's
-State 0 to 15, the Colour Line 17 to 21, the Mills and the Fields 23 to 31, the kept economy moved right by 15 (33 to
-45) with Pine and Port beside it (47 to 53), the kept military moved right by 21 (57 to 67) with Home of the Infantry
-(69 to 77), the kept foreign policy moved right by 32 (81 to 94) with Capital of the South (96 to 101), and the agendas
-moved right by 41 (106 to 124).
+Placed by `tools/focus_layout.py` ([focus_layout.md](focus_layout.md)): 48 columns by 14 rows.
 
 ## 8. Decisions taken in this design
 

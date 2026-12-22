@@ -315,12 +315,7 @@ and the distillers are pressed through the existing dispute decisions.
 
 ## 7. Layout
 
-Columns as Michigan sees them, left to right, with every pair on a row at least two columns apart: Lansing 0 to 14,
-the Grand Ledge Administrator 16 to 20, Royal Oak and Highland Park 22 to 27, the Sit-Down 30 to 36, the kept economy
-moved right by 21 (39 to 51) with the Motor City beside it (53 to 59), Two Peninsulas 61 to 65, the kept military moved
-right by 32 (68 to 78; the navy is hidden for Michigan but the layout check still counts its column) with Selfridge
-Field (80 to 84) and the Red Arrow (86 to 90), the kept foreign policy moved right by 44 (93 to 106) with Tuebor (110 to
-120), and the agendas moved right by 56 (121 to 139).
+Placed by `tools/focus_layout.py` ([focus_layout.md](focus_layout.md)): 53 columns by 13 rows.
 
 ## 8. Where Michigan meets Illinois
 

@@ -243,10 +243,7 @@ budget. Claims: none by focus; Old Claims and the disputes decisions press the R
 
 ## 7. Layout
 
-Statehouse War 0 to 15, Red Earth 16 to 23, Black Blizzards 25 to 31, the kept economy moved right by 16 (34 to 46)
-with The Oil Republic (48 to 56), the kept military moved right by 22 (58 to 68) with Post Field (70 to 74) and
-Thunderbirds and Fort Sill (76 to 82), the kept foreign policy moved right by 37 (86 to 99) with The Red River (101 to
-110), the agendas moved right by 48 (113 to 131).
+Placed by `tools/focus_layout.py` ([focus_layout.md](focus_layout.md)): 56 columns by 10 rows.
 
 ## 8. Where Oklahoma meets other trees
 

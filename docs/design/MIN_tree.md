@@ -285,12 +285,7 @@ Defensive bonuses: To the Last Man and the kept border fortifications, medium. S
 
 ## 7. Layout
 
-Columns as Minnesota sees them, left to right, with every pair on a row at least two columns apart: After Olson 0 to
-15, The North Star 17 to 23, The Range 25 to 32, the kept economy moved right by 17 (35 to 47; its hidden mining, oil and
-port focuses still hold their columns) with Mill City beside it (49 to 55), the kept military moved right by 22 (58 to
-68; the hidden air service and navy hold 62 and 68) with Guard of the North (70 to 76) and Holman Field (78 to 82), the
-kept foreign policy moved right by 36 (85 to 98) with the Cooperative Commonwealth (100 to 108), and the agendas moved
-right by 46 (111 to 129).
+Placed by `tools/focus_layout.py` ([focus_layout.md](focus_layout.md)): 54 columns by 12 rows.
 
 ## 8. Where Minnesota meets the other trees
 
