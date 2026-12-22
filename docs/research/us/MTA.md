@@ -85,9 +85,9 @@ For every person: dates, 1936 role, why they fit, and whether a public-domain ph
 12. **Reid Robinson**, a young Butte Miners' Union officer who became international president of Mine Mill in 1936 **(unverified)**; not confirmed in this session.
 
 ### Army
-- **Chief of army:** the Adjutant General. The holder in January 1936 was **not found**; general knowledge suggests Erastus H. Williams **(unverified)**. A fresh search found a Major Erastus H. Williams of Bozeman among the regiment's officers in 1917, but no source naming him adjutant general; the 1943 directory names no holder before Mahan. Confirmed successors: Brigadier General **John W. Mahan** (15 February 1937 to 3 December 1940), **Frederick A. Lange** (7 December 1940 to 31 July 1941), **Everett M. Birely** (1 August 1941 to 15 September 1942), Lieutenant Colonel **Spencer H. Mitchell** (from 10 February 1943). [31]
+- **Chief of army:** the Adjutant General. The holder in January 1936 was **not found** (searched again in the characters pass, December 2026, without result); general knowledge suggests Erastus H. Williams **(unverified)**. A fresh search found a Major Erastus H. Williams of Bozeman among the regiment's officers in 1917, but no source naming him adjutant general; the 1943 directory names no holder before Mahan. Confirmed successors: Brigadier General **John W. Mahan** (15 February 1937 to 3 December 1940), **Frederick A. Lange** (7 December 1940 to 31 July 1941), **Everett M. Birely** (1 August 1941 to 15 September 1942), Lieutenant Colonel **Spencer H. Mitchell** (from 10 February 1943). [31]
 - **Generals:** Montana had no general officer of its own beyond the adjutant general. The real officer pool is the 163rd Infantry. Ranks below are as of the 1943 directory; their 1936 ranks would be one or two grades lower and were **not found**. Dates of birth were **not found** for any of them. [31]
-  - **Everett M. Birely**, Billings: colonel commanding the 163rd Infantry, later adjutant general.
+  - **Everett M. Birely**, Billings: colonel commanding the 163rd Infantry, later adjutant general. Born 26 September 1887, died 13 December 1962; lieutenant colonel only from 1 March 1938 and colonel from 29 December 1939, commanding the 163rd in 1939 to 1940, so a junior field officer in 1936 [67].
   - **Archie P. Poore**, Livingston: lieutenant colonel, 1st Battalion.
   - **Carl E. Hammerness**, Glasgow: lieutenant colonel, 2nd Battalion.
   - **Charles R. Dawley**, Great Falls: lieutenant colonel, 3rd Battalion.
@@ -336,6 +336,7 @@ Everything in this section is invented and follows docs/lore.md.
 - [64] *South Dakota Magazine*, "The State of Absaroka" (the map "took a square chunk out of southeastern Montana"): https://southdakotamagazine.com/2011/07/29/absaroka/
 - [65] Wikipedia, "Hi-Line (Montana)": https://en.wikipedia.org/wiki/Hi-Line_(Montana)
 - [66] Wikipedia, "Eastern Montana": https://en.wikipedia.org/wiki/Eastern_Montana
+- [67] The Generals of WWII, "Birely, Everett Manning": https://generals.dk/general/Birely/Everett_Manning/USA.html
 
 **Gaps for a second pass (search was unavailable):**
 - Adjutant general and 163rd Infantry commander in January 1936; Guard strength in 1936; commander and strength of the 1st Battalion, 4th Infantry at Fort Missoula.

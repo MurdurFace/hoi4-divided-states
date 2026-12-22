@@ -79,7 +79,7 @@ Photo note: state governors, federal officers and Guard generals of this period 
 
 ### Navy and air
 Florida has a real claim to both through Pensacola.
-- **Navy chief:** not found. The 1936 commandant of Naval Air Station Pensacola would be the natural choice; the name was not confirmed in this session. Governor Sholtz himself was a wartime Navy ensign [5].
+- **Navy chief:** **Rufus Fairchild Zogbaum Jr.** (birth date not found; died 30 August 1956), Naval Academy class of 1901, naval aviator, Navy Cross for commanding the destroyer USS Stevens in the First World War, commandant of Naval Air Station Pensacola August 1931 to December 1932 and again July 1934 to May 1936, so in post on the start date; succeeded by Rear Admiral Charles A. Blakely (May 1936 to July 1937), then William F. Halsey (July 1937 to May 1938) [80][81]. He retired as a rear admiral in 1936 [81]. Not a Floridian: he is the senior naval officer the lore leaves in the state. Governor Sholtz himself was a wartime Navy ensign [5].
 - **Air chief:** **Roy S. Geiger** (1885 to 1947), born at Middleburg, Florida, Stetson law graduate (1907), head of Marine Corps aviation November 1931 to May 1935 and from June 1935 commander of Aircraft One, Fleet Marine Force, at Quantico; later commanded at Guadalcanal and Okinawa [36]. His 1936 rank was not stated in the source (lieutenant colonel or colonel **(unverified)**).
 - **Air commanders / aces:** Spessard Holland, DSC as an observer in 1918 [16]. Pensacola flight instructors of 1936 not researched.
 - **Jacqueline Cochran**, the racing pilot, was born on 11 May 1906 at Pensacola by most accounts (some say DeFuniak Springs) [68]; a possible later aviation figure.
@@ -317,6 +317,8 @@ Several facts above came through search-result summaries of these pages and not 
 77. https://en.wikipedia.org/wiki/Big_Bend_(Florida) (Middle Florida as the area between the Apalachicola and Suwannee rivers) and https://cms.leoncountyfl.gov/leadingtheway/History (Leon County: Tallahassee as the hub of Middle Florida, Pensacola the principal city of West Florida, St. Augustine of East Florida)
 78. https://en.wikipedia.org/wiki/North_Florida (no official boundaries; county list in its navigation box)
 79. https://myfloridahistory.org/node/2223 and https://en.wikipedia.org/wiki/Florida_State_Fair (the South Florida Fair at Tampa, founded 1904, later the South Florida Fair and Gasparilla Carnival)
+80. https://www.ggarchives.com/MIL/USN/Brochures/NavalAirTrainingCenter-Pensacola-1944.html (US Navy brochure, 1944, "Story of the Naval Air Training Center, Pensacola", list of Naval Air Station commandants)
+81. https://navylog.navymemorial.org/node/4470621 (US Navy Memorial, Navy Log entry for Rufus Fairchild Zogbaum Jr.)
 
 Further reading not opened in this session: Robert P. Ingalls, "The Tampa Flogging Case", Florida Historical Quarterly 56 (1977), https://stars.library.ucf.edu/fhq/vol56/iss1/4 ; State Archives of Florida governors' guide, https://floridamemory.com/learn/research-tools/guides/governors/sholtz.php
 

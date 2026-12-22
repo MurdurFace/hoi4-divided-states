@@ -77,7 +77,7 @@ Photo note: Kirman, Pittman, McCarran, Scrugham, Oddie, Balzar and Wingfield all
 
 Nevada had almost no military establishment, so this list is short by necessity.
 
-- **Chief of army: Jay H. White**, the Adjutant General, appointed by Governor Balzar in 1927 to rebuild a Guard that had not existed since 1906, and kept on after Balzar's death in 1934 [22]. Rank in 1936 and life dates: **not found**.
+- **Chief of army: Jay H. White**, the Adjutant General, appointed by Governor Balzar in 1927 to rebuild a Guard that had not existed since 1906, and kept on after Balzar's death in 1934 [22]. Jay Henry White, born 1 November 1875, died 24 August 1959; lieutenant colonel from 23 March 1928 (National Guard of the United States from 2 July 1934), Adjutant General until 12 November 1947 and state director of Selective Service from 18 October 1940; a major general by the end, date not given [55]. A further search for Nevada-born Regular Army officers and for the 1936 commanders of the 40th Military Police Company and the Hawthorne depot found nothing usable: **not found**.
 - **Generals:** no Nevadan held general officer rank in 1936 as far as this pass could find. Candidates with real commissions:
   - **James G. Scrugham**, lieutenant colonel, US Army, 1918 [11].
   - **Thomas W. Miller**, rose from private to lieutenant colonel of infantry, 1917 to 1919 [21].
@@ -336,6 +336,7 @@ Everything in this section is invented for the mod and follows docs/lore.md. Eac
 54. Wikipedia census tables, 1930 figures: https://en.wikipedia.org/wiki/Sparks,_Nevada ; https://en.wikipedia.org/wiki/Elko,_Nevada ; https://en.wikipedia.org/wiki/Ely,_Nevada ; https://en.wikipedia.org/wiki/Carson_City,_Nevada ; https://en.wikipedia.org/wiki/Fallon,_Nevada ; https://en.wikipedia.org/wiki/Winnemucca,_Nevada ; https://en.wikipedia.org/wiki/Lovelock,_Nevada
 
 Pages tried without success (errors): Online Nevada Encyclopedia entry on George Wingfield; National Governors Association entry on Kirman; Wikipedia entries guessed for the Reno National Bank, the Bank Club, Bill Graham, Norman Biltz and Tungsten, Nevada. Primary and state sources still wanted: Nevada State Library and Archives, the Nevada Historical Society Quarterly, the 1930 census volume for Nevada, and the Nevada National Guard's own history office.
+55. generals.dk, "Major-General Jay Henry White (1875-1959)": https://generals.dk/general/White/Jay_Henry/USA.html
 
 ## Verification
 

@@ -41,6 +41,7 @@ are normally public domain, but each needs confirming before use **(unverified)*
 - **Communist:** the party was marginal. The Encyclopedia of the Great Plains says it tried to capture the Nebraska Farm Holiday organisation and, for all the noise, had limited influence [39]. Nearest real candidates:
   - **Ella Reeve "Mother" Bloor** (8 July 1862 to 10 August 1951), Communist Party central committee member from 1932 to 1948 who toured the Midwest organising farmers [59]. She was the main speaker at Loup City on 14 June 1934 (Flag Day), was convicted with six others of inciting a riot and was jailed [37][38]. Her Wikipedia biography does not mention the episode; the Nebraska Public Media account does. An outsider, 73 in 1936, but the best-known communist with a real Nebraska record.
   - **Burt Sell**, Nebraska Farm Holiday organiser from Sherman County, beaten at Loup City and tried alongside Bloor [38]. Dates not found. A resident radical farm leader and the more honest choice for a home-grown left government.
+  - Characters pass, December 2026: a search for the party's Nebraska or Omaha organiser in 1935 to 1936, and for Sell's dates, found nothing usable: **not found**. A Nebraskaland account places Sell at Arcadia **(unverified)**. The communist slot uses a collective name after the party organisation [39].
 
 ### Party names
 - Democratic: Nebraska Democratic Party (in office under Cochran); Republican Party of Nebraska as the in-ideology opposition. Short forms "Democrats" and "Republicans".

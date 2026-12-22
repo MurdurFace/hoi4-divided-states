@@ -74,7 +74,7 @@ accordingly and listed under "Gaps" at the end.
 - **Chief of army:** Brigadier General **Ralph M. Immell**, Adjutant General from 1 June 1923 to 11 May 1946 (1894 to 1969) [8]. Note for the start date: in real history he was on leave from the office from 1935 until February 1936 to run a New Deal relief agency in the state, so on 1 January 1936 he held the title but was not doing the job; the lore removes that agency, so the design keeps him at his desk (section 10) [8]. In 1933 he ran the Guard's response to the milk strikes, offering 2,500 men and tear gas; Progressives demanded an inquiry, which lapsed when Governor Schmedeman took responsibility [8]. In the Second World War he administered Morocco, Algiers and Naples and retired a major general [8].
 - **Generals (National Guard):**
   - **Irving A. Fish** (born Racine 25 August 1881, died Milwaukee 22 April 1948). Milwaukee lawyer; Guard officer from 1903; Mexican border 1916; took the 120th Field Artillery to France and came home a colonel; commanded the 57th Field Artillery Brigade from December 1926; brigadier general 6 July 1927; major general and commander of the 32nd Division from 22 December 1938 to March 1942 [16][15]. Brigadier general in 1936 by inference from those dates. The senior Wisconsin field commander.
-  - **Paul B. Clemens**, brigadier general commanding the 64th Infantry Brigade in summer 1934 [14]. Dates and 1936 status not found.
+  - **Paul B. Clemens** (Paul Bernard Clemens, born 4 September 1882, died 31 October 1960), brigadier general commanding the 64th Infantry Brigade in summer 1934 [14]. Colonel commanding the 128th Infantry 1922 to 1929; brigadier general, Wisconsin National Guard, 2 February 1929; commanded the 64th Infantry Brigade from 2 February 1929 to 16 January 1942, so on the start date; later commanded the 32nd Division from 28 May 1946 [70]. The senior Wisconsin infantry commander.
   - **Forrest H. Himes**, colonel, 127th Infantry (1934) [14]. Dates not found.
   - **John C. P. Hanley**, colonel, 105th Cavalry, Milwaukee (1934) [14]. Dates not found.
   - **George W. Rickeman**, colonel, 121st Field Artillery (1934) [14]. Dates not found.
@@ -237,7 +237,7 @@ Everything in this section is invented for the mod and follows docs/lore.md [60]
 
 ### Gaps
 - Not searched (budget exhausted): the 1920s Klan; railways and ports; Guard strength; Chicago diversion case; statewide Black population; tribal populations by nation; Oneida and Ojibwe land loss and boarding schools; 1941 Allis-Chalmers strike; A. O. Smith, Falk, Harnischfeger, Bucyrus-Erie, J. I. Case, Oshkosh; lead and zinc output; unemployment figures.
-- People lacking dates: Froboese, Blair, Meta Berger, Singler, Duncan, Hofmann, Josey, Dammann, Loomis, Clemens, Himes, Hanley, Rickeman, Holden, Commons, Groves, Charles C. West, the Harley and Davidson founders, Charles Nash.
+- People lacking dates: Froboese, Blair, Meta Berger, Singler, Duncan, Hofmann, Josey, Dammann, Loomis, Himes, Hanley, Rickeman, Holden, Commons, Groves, Charles C. West, the Harley and Davidson founders, Charles Nash.
 - Photo rights were not checked for anyone.
 - The 1930 city and foreign-stock figures came from OCR extracts of Blue Book tables and need a clean re-read.
 - Province IDs for Madison, Racine, Kenosha, Green Bay, Superior and Manitowoc were not identified.
@@ -312,6 +312,7 @@ Everything in this section is invented for the mod and follows docs/lore.md [60]
 67. Fox Cities and Fox River (Green Bay tributary), Wikipedia: https://en.wikipedia.org/wiki/Fox_Cities and https://en.wikipedia.org/wiki/Fox_River_(Green_Bay_tributary)
 68. Door Peninsula, Wikipedia: https://en.wikipedia.org/wiki/Door_Peninsula
 69. Wikipedia city articles, historical population tables, for the 1930 figures of Superior, Green Bay, Oshkosh, Appleton, Sheboygan, Manitowoc, Wausau, La Crosse, Eau Claire, Racine and Kenosha (read directly), for example https://en.wikipedia.org/wiki/Superior,_Wisconsin
+70. Paul Bernard Clemens, The Generals of WWII (generals.dk): https://generals.dk/general/Clemens/Paul_Bernard/USA.html
 
 ## Verification
 Independent check, 20 December 2026, by fresh web searches and by opening each cited page directly. This replaces an earlier, interrupted check.

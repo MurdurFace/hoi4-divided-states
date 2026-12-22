@@ -197,8 +197,13 @@ treat every entry as needing a licence check before a portrait is made.
     1932 [36]. The state's most senior soldier, aged 67 and retired; residence in 1936 not found.
   - **Louis A. Johnson**, lieutenant colonel, reserve [19].
   - **William Eubanks**, colonel of the Guard appointed by the governor to command state forces at Blair
-    Mountain on 30 August 1921 [22]; dates and 1936 status not found.
-  - The 1936 commanders of the 150th and 201st Infantry were **not found**.
+    Mountain on 30 August 1921 [22]. He is **William E. Eubank** (about 1880, Charlottesville, Virginia, to
+    October 1950, Huntington), who organised a militia company at Welch in 1914, served on the Mexican border
+    and in France, reorganised the 150th Infantry for Governor Morgan in 1921 and was its colonel from its
+    federal recognition on 1 March 1923 until he took it to Camp Shelby in 1941; he declined promotion to
+    brigadier general and the 75th Brigade to stay with the regiment, and retired in 1942 [85]. So he commands
+    the 150th Infantry in 1936. Birth date not found (age 70 at death [85]).
+  - The 1936 commander of the 201st Infantry was **not found** (searched again in December 2026).
 - **High command candidates:** Hines [36]; Mason Patrick (below) [38]; Governor Kump himself was a wartime
   JAG captain and Holt a second lieutenant [3][4], useful only as flavour.
 
@@ -685,6 +690,7 @@ debt is still being paid [6].
 82. Wikipedia, "Southern West Virginia": https://en.wikipedia.org/wiki/Southern_West_Virginia
 83. Wikipedia, "Virginia v. West Virginia (1871)": https://en.wikipedia.org/wiki/Virginia_v._West_Virginia_(1871)
 84. Wikipedia town pages, historical population tables (1930 figures): Martinsburg https://en.wikipedia.org/wiki/Martinsburg,_West_Virginia ; Beckley https://en.wikipedia.org/wiki/Beckley,_West_Virginia
+85. Welch Daily News, 23 October 1950, obituary of Col. William E. Eubank, transcribed by West Virginia Archives and History (page timing out in December 2026; read via search summary): https://archive.wvculture.org/history/military/eubankwilliam01.html
 
 ### Gaps to fill in a follow-up pass
 - Adjutant General in January 1936 (searched twice, not found; Pierce held it 1929 to 1933 and 1941 to

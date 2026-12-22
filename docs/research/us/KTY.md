@@ -147,8 +147,14 @@ below as **(unverified)** for portrait purposes until checked.
 - **Henry H. Denhardt**, brigadier general, retired December 1935 [17][18]; see above.
 - **Ellerbe W. Carter**, Kentucky National Guard general who commanded the long Harlan County deployment at
   the end of the decade [20] (the Guard's page spells him "Ellerby Carter" and calls him only "General").
-  His 1936 rank and post (believed to be colonel commanding the 138th Field Artillery in Louisville) are
-  **(unverified)**.
+  generals.dk gives his full name as **Ellerbe Winn Carter** (23 March 1884 to 11 October 1972),
+  brigadier general of the Kentucky National Guard from 5 March 1923 and of the National Guard of the
+  United States from 25 July 1934, later commanding the 63rd and 57th Field Artillery Brigades (1941) and
+  the 7th Division's artillery (1942 to 1943) [83]. So he was a brigadier general in January 1936; his
+  command that month (believed to be the Guard's field artillery) is **(unverified)**.
+- **Colonel Roy W. Easley** (13 February 1891 to 25 November 1985), colonel of the Kentucky National Guard
+  commanding the 149th Infantry, Kentucky's infantry regiment, from 6 December 1935 to July 1941; then the
+  75th Infantry Brigade and assistant commander of the 38th Division [84].
 - **Captain Bacon R. Moore**, listed first among the officers of the 38th Tank Company at Harrodsburg when
   it was federally recognised on 5 July 1932, and still its captain in January 1937 [24]. A junior officer,
   but the only Guard tank officer in the state.
@@ -171,8 +177,10 @@ below as **(unverified)** for portrait purposes until checked.
 - **Kentucky-born regulars.** **Simon Bolivar Buckner Jr.** (18 July 1886, Munfordville, to 18 June 1945),
   lieutenant colonel, Commandant of Cadets at West Point until 1936, son of a Confederate general who was
   also governor of Kentucky; later commanded Tenth Army and was killed on Okinawa [59]. The strongest
-  candidate for a field marshal slot under the "officers followed their home states" rule. Others to check:
-  Franklin C. Sibert of Bowling Green **(unverified)**.
+  candidate for a field marshal slot under the "officers followed their home states" rule. **Franklin C.
+  Sibert** (3 January 1891, Bowling Green, to 24 June 1980), infantry officer who commanded a battalion of
+  the 29th Infantry in 1934 and then held infantry posts at Fort Benning and on the Infantry Board; later
+  a corps commander in the Pacific [85]. His exact post on 1 January 1936 is not stated.
 - **High command candidates:** McClain (organisation), Denhardt (internal security), Carter (artillery),
   Buckner (training and infantry).
 
@@ -693,6 +701,9 @@ conference, which the lore supplies for 1935) when Chandler calls the special se
 80. https://en.wikipedia.org/wiki/Western_Kentucky_University (renamed Western Kentucky State Teachers College in 1930)
 81. https://en.wikipedia.org/wiki/Eastern_Kentucky_University (renamed Eastern Kentucky State Teachers College in 1930)
 82. Wikipedia town pages, historical population tables (1930 figures): Owensboro https://en.wikipedia.org/wiki/Owensboro,_Kentucky ; Bowling Green https://en.wikipedia.org/wiki/Bowling_Green,_Kentucky ; Frankfort https://en.wikipedia.org/wiki/Frankfort,_Kentucky ; Henderson https://en.wikipedia.org/wiki/Henderson,_Kentucky ; Hopkinsville https://en.wikipedia.org/wiki/Hopkinsville,_Kentucky ; Middlesboro https://en.wikipedia.org/wiki/Middlesboro,_Kentucky ; Somerset https://en.wikipedia.org/wiki/Somerset,_Kentucky
+83. The Generals of WWII, Ellerbe Winn Carter: https://generals.dk/general/Carter/Ellerbe_Winn/USA.html
+84. The Generals of WWII, Roy Woodson Easley: https://generals.dk/general/Easley/Roy_Woodson/USA.html
+85. Wikipedia, Franklin C. Sibert: https://en.wikipedia.org/wiki/Franklin_C._Sibert
 
 **Known gaps for a follow-up pass:** Guard strength and troop stations in 1936; the adjutant general's
 biography; who commanded Fort Knox on 1 January 1936 and what vehicles the 1st Cavalry held; the month the
