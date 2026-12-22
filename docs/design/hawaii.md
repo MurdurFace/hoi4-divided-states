@@ -112,7 +112,7 @@ homestead act of 1921 ([HAW] 5). It would be slow, and the ali'i and the compani
   the right to stay from people who are not Native Hawaiian, in steps the player chooses one at a time: registration,
   loss of land and office, then deportation. **Invented:** the dossier records no such movement in 1936.
   - *What it promises:* an end to the famine and an island people alone on their islands.
-  - *What happens:* fields and docks empty, food and civilian output fall, and recruits go with them. Most of the people
+  - *What happens:* fields and docks empty, food and civilian output fall, and recruits go with them. A great many of the people
     ordered out were born in Hawaii and have no other home, and the events say so. The unions rise. Japan demands
     protection for its subjects, and the crisis can end in war or in Japanese ships at Pearl Harbor.
   - *How it ends:* the player can stop at any step, but what was lost does not come back. Finishing it is a real ending: a
