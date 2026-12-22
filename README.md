@@ -48,6 +48,8 @@ The plan to 1.0 is in [docs/roadmap.md](docs/roadmap.md), and what each release 
   larger neighbour's pull. Every state has an agenda (survive, restore the Union, expand, build a bloc, join one).
   Washington earns legitimacy, convenes a Union Compact and can proclaim the restored Union, while Ohio's Columbus
   Restoration offers a rival road back. States can also court a foreign patron.
+- **Federations and giants**: from 1940 a league can become one nation, if its members agree, and states league together or
+  arm when a neighbour outgrows them.
 - **The real 1936 forces**: every state's National Guard regiment by regiment, and the Army, Navy and air units
   shared out by where they were based.
 - **Research dossiers** behind every state, in [docs/research/](docs/research/README.md).
@@ -68,6 +70,7 @@ Most of `mod/` is generated from data files by Python tools. Edit `data/` or `to
 | `data/movements.toml`, `data/secessions.toml`, `data/strikes.toml` | Cross-state movements, secession movements and the nations they create, and general strikes. |
 | `data/machines.toml`, `data/installations.toml` | Machine politics and the inherited federal installations. |
 | `data/charters.toml`, `data/patrons.toml` | Bloc charters and fault lines, and foreign patrons. |
+| `data/federation.toml` | Leagues that become nations, and what makes a state a giant. |
 | `data/federal.toml`, `data/washington.toml`, `data/columbus.toml` | Washington's legitimacy and Union Compact, its pay, claims and autonomy ladder, and Ohio's Columbus Restoration. |
 | `data/splits.toml` | Base game states split into new states and regions. |
 | `data/forces.toml`, `data/guard.toml`, `data/shared_divisions.toml`, `data/militia.toml` | Corrections to the inherited US forces, each state's 1936 Guard, the Guard divisions states shared, and calling out the militia. |

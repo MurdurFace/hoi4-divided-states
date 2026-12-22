@@ -108,7 +108,7 @@ FOCUS_FILTERS = {"POLITICAL", "RESEARCH", "INDUSTRY", "STABILITY", "WAR_SUPPORT"
 
 
 # What makes a state grow: the AI of a state with its own tree leans towards these (Content.growth_focuses).
-GROWTH = ((5, re.compile(r"type = (?:industrial_complex|arms_factory|dockyard)\b")),
+GROWTH = ((3, re.compile(r"type = (?:industrial_complex|arms_factory|dockyard)\b")),
           (2, re.compile(r"add_tech_bonus|add_research_slot")))
 
 
@@ -433,6 +433,9 @@ class Content:
             lines += [f"{t}\tavailable = {{", script(f["available"], depth + 2), f"{t}\t}}"]
         if f.get("bypass"):
             lines += [f"{t}\tbypass = {{", script(f["bypass"], depth + 2), f"{t}\t}}"]
+        # In the 0.10a run Indiana capitulated in a dispute war in March 1938. The game cancelled its focus, its AI took a
+        # continuous focus, and it never came back to the tree.
+        lines.append(f"{t}\tavailable_if_capitulated = yes")
         filters = " ".join(f"FOCUS_FILTER_{x}" for x in f.get("filters", []))
         if filters:
             lines.append(f"{t}\tsearch_filters = {{ {filters} }}")
@@ -454,8 +457,10 @@ class Content:
 
         A state with its own tree sees about 125 focuses where the shared tree shows about 77, and the AI finishes some
         45 of either by 1944. In the 0.9e run the four states with trees had 3.2 factories from focuses and the
-        others 7.1, so their AI leans towards these. Focuses in a mutually exclusive choice keep their own weights:
-        which path a state takes is for its tree to say."""
+        others 7.1, so their AI leans towards these. Which side of a mutually exclusive choice a state takes is for its
+        tree to say, so a choice is raised only when every side of it leads to the same thing, and then by the same
+        factor. (Until the 0.10a run no choice was raised, and scrip or gold, the way to the state bank and most of the
+        factories, came so late that five states with trees had no factory from a focus by the end of 1942.)"""
         factor: dict[str, int] = {}
         for n, pattern in GROWTH:   # the largest first
             todo = [fid for fid, f in focuses.items() if pattern.search(f.get("reward", ""))]
@@ -465,7 +470,7 @@ class Content:
                     continue
                 factor[fid] = n
                 todo += focuses[fid].get("requires", []) + focuses[fid].get("requires_any", [])
-        return {fid: n for fid, n in factor.items() if not excl.get(fid)}
+        return {fid: n for fid, n in factor.items() if all(factor.get(e) == n for e in excl.get(fid, ()))}
 
     def tree_header(self, tree: dict, assign: str) -> list[str]:
         return ["focus_tree = {", f"\tid = {tree['id']}", "\tcountry = {", "\t\tfactor = 0",
@@ -713,6 +718,8 @@ class Content:
         divisions.build(self)
         import charters
         charters.build(self)
+        import federation
+        federation.build(self)
         import politics
         politics.build(self)
         import strikes

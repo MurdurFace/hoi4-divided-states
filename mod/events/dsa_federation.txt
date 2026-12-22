@@ -1,0 +1,114 @@
+add_namespace = dsa_federation
+
+country_event = {
+	id = dsa_federation.1
+	title = dsa_federation.1.t
+	desc = dsa_federation.1.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = dsa_federation.1.a
+		trigger = { has_war = no is_in_faction_with = FROM FROM = { exists = yes is_faction_leader = yes has_war = no } OR = { AND = { OR = { has_government = democratic has_government = neutrality } FROM = { OR = { has_government = democratic has_government = neutrality } } } AND = { has_government = fascism FROM = { has_government = fascism } } AND = { has_government = communism FROM = { has_government = communism } } } }
+		ai_chance = { base = 11 modifier = { factor = 2 has_country_flag = dsa_agenda_join_bloc } modifier = { factor = 1.6 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.5 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.4 has_country_flag = dsa_agenda_build_bloc } modifier = { factor = 0.2 has_country_flag = dsa_agenda_expand } modifier = { factor = 1.5 has_opinion = { target = FROM value > 25 } } modifier = { factor = 0.3 has_opinion = { target = FROM value < 0 } } modifier = { factor = 0.3 OR = { dsa_tier_1 = yes dsa_tier_2 = yes } } modifier = { factor = 1.5 has_stability < 0.4 } modifier = { factor = 2.5 has_country_flag = dsa_threatened } modifier = { factor = 0.7 FROM = { has_country_flag = dsa_giant } } modifier = { factor = 1.2 dsa_charter_values_1 = yes } modifier = { factor = 1.2 dsa_charter_values_2 = yes } modifier = { factor = 1.2 dsa_charter_values_3 = yes } }
+		log = "DSA-LOG [GetDateText] entered the federation of [FROM.GetTag] [ROOT.GetTag]"
+		every_owned_state = { limit = { is_core_of = ROOT } add_core_of = FROM }
+		FROM = { save_event_target_as = dsa_the_federation dsa_federation_grows = yes }
+		every_country = { limit = { is_ai = no dsa_is_state_nation = yes NOT = { tag = ROOT } } country_event = { id = dsa_federation.3 } }
+		FROM = { annex_country = { target = ROOT transfer_troops = yes } }
+	}
+	option = {
+		name = dsa_federation.1.b
+		ai_chance = { base = 40 }
+		set_country_flag = { flag = dsa_federation_declined value = 1 days = 540 }
+		log = "DSA-LOG [GetDateText] refused the federation of [FROM.GetTag] [ROOT.GetTag]"
+		FROM = { country_event = { id = dsa_federation.2 days = 1 } }
+	}
+	option = {
+		name = dsa_federation.1.c
+		trigger = { is_in_faction_with = FROM has_war = no }
+		ai_chance = { base = 3 modifier = { factor = 3 has_country_flag = dsa_agenda_expand } modifier = { factor = 1.5 dsa_charter_resents_1 = yes } modifier = { factor = 1.5 dsa_charter_resents_2 = yes } modifier = { factor = 1.5 dsa_charter_resents_3 = yes } modifier = { factor = 0 has_country_flag = dsa_threatened } }
+		leave_faction = yes
+		log = "DSA-LOG [GetDateText] left the league over its federation [ROOT.GetTag]"
+		FROM = { country_event = { id = dsa_federation.2 days = 1 } }
+	}
+}
+
+country_event = {
+	id = dsa_federation.2
+	title = dsa_federation.2.t
+	desc = dsa_federation.2.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_federation.2.a
+		ai_chance = { base = 1 }
+	}
+}
+
+country_event = {
+	id = dsa_federation.3
+	title = dsa_federation.3.t
+	desc = dsa_federation.3.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_federation.3.a
+		ai_chance = { base = 1 }
+	}
+}
+
+country_event = {
+	id = dsa_federation.4
+	title = dsa_federation.4.t
+	desc = dsa_federation.4.d
+	picture = GFX_report_event_generic_defensive_preparations
+	is_triggered_only = yes
+	option = {
+		name = dsa_federation.4.a
+		trigger = { is_in_faction = no OR = { dsa_home_bloc_formed = yes dsa_alt_bloc_formed = yes } }
+		ai_chance = { base = 50 modifier = { factor = 1.5 has_country_flag = dsa_agenda_join_bloc } modifier = { factor = 0.4 has_country_flag = dsa_agenda_expand } }
+		if = { limit = { dsa_home_bloc_formed = yes } dsa_request_home_bloc = yes }
+		else_if = { limit = { dsa_alt_bloc_formed = yes } dsa_request_alt_bloc = yes }
+	}
+	option = {
+		name = dsa_federation.4.b
+		trigger = { country_exists = FED NOT = { tag = FED } is_in_faction = no NOT = { has_country_flag = dsa_fears_FED } NOT = { has_country_flag = dsa_recognises_washington } NOT = { has_country_flag = dsa_rejects_washington } NOT = { has_country_flag = dsa_recognises_columbus } NOT = { has_country_flag = dsa_columbus_restoration } }
+		ai_chance = { base = 30 modifier = { factor = 3 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.4 has_country_flag = dsa_agenda_expand } }
+		set_country_flag = dsa_recognises_washington
+		dsa_fed_recognised = yes
+		log = "DSA-LOG [GetDateText] recognised Washington against a giant [ROOT.GetTag]"
+		if = { limit = { FED = { is_faction_leader = yes has_country_flag = dsa_compact_convened } } country_event = { id = dsa_compact.1 days = 1 } }
+	}
+	option = {
+		name = dsa_federation.4.c
+		trigger = { is_faction_leader = yes any_neighbor_country = { dsa_is_state_nation = yes has_country_flag = dsa_threatened is_in_faction = no } }
+		ai_chance = { base = 60 }
+		every_neighbor_country = { limit = { dsa_is_state_nation = yes has_country_flag = dsa_threatened is_in_faction = no NOT = { has_war_with = ROOT } } ROOT = { give_guarantee = PREV } }
+		log = "DSA-LOG [GetDateText] stands guard over its neighbours [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_federation.4.e
+		ai_chance = { base = 40 }
+		add_timed_idea = { idea = dsa_under_the_shadow_spirit days = 365 }
+	}
+}
+
+country_event = {
+	id = dsa_federation.5
+	title = dsa_federation.5.t
+	desc = dsa_federation.5.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_federation.5.a
+		trigger = { dsa_league_free = yes has_war = no FROM = { is_faction_leader = yes } }
+		ai_chance = { base = 30 modifier = { factor = 1.6 has_country_flag = dsa_agenda_join_bloc } modifier = { factor = 1.2 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.6 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.4 has_country_flag = dsa_agenda_build_bloc } modifier = { factor = 0.3 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.4 dsa_ideology_differs_from_from = yes } modifier = { factor = 1.5 has_opinion = { target = FROM value > 25 } } modifier = { factor = 0.4 has_opinion = { target = FROM value < -10 } } modifier = { factor = 2 has_country_flag = dsa_threatened } modifier = { factor = 1.3 dsa_charter_from_draws_1 = yes } modifier = { factor = 0.7 dsa_charter_from_repels_1 = yes } modifier = { factor = 1.3 dsa_charter_from_draws_2 = yes } modifier = { factor = 0.7 dsa_charter_from_repels_2 = yes } modifier = { factor = 1.3 dsa_charter_from_draws_3 = yes } modifier = { factor = 0.7 dsa_charter_from_repels_3 = yes } }
+		if = { limit = { is_faction_leader = yes } dismantle_faction = yes }
+		FROM = { add_to_faction = ROOT }
+		log = "DSA-LOG [GetDateText] joined the league of [FROM.GetTag] at its reopened conference [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_federation.5.b
+		ai_chance = { base = 40 }
+	}
+}

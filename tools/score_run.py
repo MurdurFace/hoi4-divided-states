@@ -101,12 +101,18 @@ class Run:
         return best
 
     def wars(self) -> list[tuple[datetime.date, str]]:
-        """Dispute wars, from the autosave where each one's war flag appears, and declared wars outside the disputes."""
+        """Dispute wars, from the autosave where each one's war flag appears or the log line that ends it, declared wars
+        outside the disputes, and secession wars."""
         out, before = [], set()
         for r in self.rows:
             now = {f.removesuffix("_war") for f in r["dispute_globals"].split() if f.endswith("_war")}
             out += [(r["d"], w) for w in sorted(now - before)]
             before = now
+        # A war can start and end between two autosaves, and then only the log shows it.
+        for d, x in self.log:
+            m = re.match(r"(\w+) (?:won by war|drawn)", x)
+            if m and m[1] in GRADES and not any(w == m[1] and 0 <= (d - start).days <= 240 for start, w in out):
+                out.append((d, m[1]))
         seen = set()
         for d, x in self.log:
             m = re.match(r"war outside the disputes declared by (\w+) on (\w+)", x)
@@ -116,6 +122,9 @@ class Run:
             m = re.match(r"secession (\w+) (\w+) refuses", x)
             if m:
                 out.append((d, f"{m[1]} rising"))
+            m = re.match(r"secession (\w+) (\w+) goes to war to reclaim", x)
+            if m:
+                out.append((d, f"{m[2]} to reclaim {m[1]}"))
         return sorted(out)
 
     def governments(self) -> list[tuple[datetime.date, str, str, str]]:
@@ -219,6 +228,15 @@ def judge(r: Run) -> list[tuple[str, str, bool | None, str]]:
             fed[new] += 1
     share = fed["FED"] / sum(HOME.values())
     add("Washington does not reunify the country", "nearly all", from_start and r.reached(WINDOW[0]), share < 0.9, f"holds {share:.0%} at the end")
+    # Consolidation (docs/design/federation.md section 6).
+    late = D(1945, 1, 1)
+    joined = [m[2] for _, x in r.log for m in [re.match(r"entered the federation of (\w+) (\w+)", x)] if m]
+    add("Two to fourteen states enter a federation by 1945", "most", from_start and r.reached(late) and r.has_log, 2 <= len(joined) <= 14,
+        f"{len(joined)}: {', '.join(joined) or 'none'}; proposed {sum(x.startswith('federation proposed') for _, x in r.log)} times")
+    left = len(set(HOME) - set(dead))
+    add("Fifteen to thirty-two states left in 1945", "most", from_start and r.reached(late), 15 <= left <= 32, f"{left}")
+    tag, share = r.largest(D(1945, 1, 31))
+    add("No state holds a quarter of the lower 48 by 1945", "most", from_start and r.reached(late), share <= 0.25, f"{tag} {share:.0%}")
     risings = [w for _, w in wars if w.endswith("rising")]
     add("Two secession wars at most", "most", from_start and r.reached(WINDOW[0]) and r.has_log, len(risings) <= 2, ", ".join(risings) or "none")
     unexplained = [t for t in dead if t != "FED" and not any(re.search(r"annex", x) and re.search(rf"\b{t}\b", x) for _, x in r.log)]

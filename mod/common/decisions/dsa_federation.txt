@@ -1,0 +1,28 @@
+dsa_charter_category = {
+	dsa_propose_federation = {
+		icon = generic_form_nation
+		visible = { has_country_flag = dsa_charter_founded is_faction_leader = yes NOT = { tag = FED } date > 1940.1.1 }
+		available = { has_war = no any_country = { dsa_is_state_nation = yes NOT = { tag = ROOT } NOT = { tag = FED } is_in_faction_with = ROOT has_war = no is_subject = no has_country_flag = { flag = dsa_league_member days > 365 } NOT = { has_country_flag = dsa_federation_asked } NOT = { has_country_flag = dsa_federation_declined } OR = { AND = { OR = { has_government = democratic has_government = neutrality } ROOT = { OR = { has_government = democratic has_government = neutrality } } } AND = { has_government = fascism ROOT = { has_government = fascism } } AND = { has_government = communism ROOT = { has_government = communism } } } } }
+		cost = 100
+		fire_only_once = no
+		days_re_enable = 365
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] federation proposed by [ROOT.GetTag]"
+			every_country = { limit = { dsa_is_state_nation = yes NOT = { tag = ROOT } NOT = { tag = FED } is_in_faction_with = ROOT has_war = no is_subject = no has_country_flag = { flag = dsa_league_member days > 365 } NOT = { has_country_flag = dsa_federation_asked } NOT = { has_country_flag = dsa_federation_declined } OR = { AND = { OR = { has_government = democratic has_government = neutrality } ROOT = { OR = { has_government = democratic has_government = neutrality } } } AND = { has_government = fascism ROOT = { has_government = fascism } } AND = { has_government = communism ROOT = { has_government = communism } } } } set_country_flag = { flag = dsa_federation_asked value = 1 days = 355 } country_event = { id = dsa_federation.1 days = 2 } }
+		}
+		ai_will_do = { base = 15 modifier = { factor = 2 has_country_flag = dsa_threatened } modifier = { factor = 1.5 has_country_flag = dsa_agenda_build_bloc } modifier = { factor = 0.5 has_stability < 0.4 } }
+	}
+	dsa_reopen_conference = {
+		icon = generic_civil_support
+		visible = { has_country_flag = dsa_charter_founded is_faction_leader = yes NOT = { tag = FED } date > 1938.1.1 }
+		available = { has_war = no any_country = { dsa_is_state_nation = yes NOT = { tag = ROOT } NOT = { tag = FED } dsa_league_free = yes has_war = no is_subject = no NOT = { has_country_flag = dsa_conference_invited } any_neighbor_country = { OR = { tag = ROOT is_in_faction_with = ROOT } } } }
+		cost = 50
+		fire_only_once = no
+		days_re_enable = 365
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] conference reopened by [ROOT.GetTag]"
+			every_country = { limit = { dsa_is_state_nation = yes NOT = { tag = ROOT } NOT = { tag = FED } dsa_league_free = yes has_war = no is_subject = no NOT = { has_country_flag = dsa_conference_invited } any_neighbor_country = { OR = { tag = ROOT is_in_faction_with = ROOT } } } set_country_flag = { flag = dsa_conference_invited value = 1 days = 365 } country_event = { id = dsa_federation.5 days = 2 } }
+		}
+		ai_will_do = { base = 10 modifier = { factor = 2 has_country_flag = dsa_threatened } modifier = { factor = 1.5 has_country_flag = dsa_agenda_build_bloc } }
+	}
+}

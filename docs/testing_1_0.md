@@ -17,12 +17,13 @@ Then restart the game, so that it loads the rebuilt mod.
 
 ## Part 1: observer runs
 
-Five runs to January 1945, all on the same version. A run that breaks something is fixed and does not count.
+Five runs to January 1945, all on the same version. A run that breaks something is fixed and does not count. The 0.10a run
+does not count: federations, giants and several fixes came after it.
 
 1. Start a new 1936 game, not Ironman (the recorder reads plain-text saves), with monthly autosaves.
-2. Start the recorder, with a new name for each run: `python3 tools/observe.py 0.10a`
+2. Start the recorder, with a new name for each run: `python3 tools/observe.py 0.10b`
 3. In the console: `observe`, then speed 5.
-4. Score it at any time, during the run too: `python3 tools/score_run.py 0.10a`. With no name it scores every run
+4. Score it at any time, during the run too: `python3 tools/score_run.py 0.10b`. With no name it scores every run
    together, which is what decides 1.0.
 
 What the scorer marks, and how many runs must meet it:
@@ -44,6 +45,9 @@ What the scorer marks, and how many runs must meet it:
 | Every annexation has a line in the log | all | New Mexico in 0.9e |
 | No state's AI falls far behind the others in its tree | all | tools/audit_trees.py |
 | No Divided States errors in error.log | all | |
+| Two to fourteen states enter a federation by 1945 | most | design/federation.md |
+| Fifteen to thirty-two of the lower 48's nations left in 1945 | most | design/federation.md |
+| No state holds a quarter of the lower 48 by 1945 | most | design/federation.md |
 
 Washington reaching 80 legitimacy is not scored: dynamics section 10 records that the target was too strict.
 
@@ -59,6 +63,14 @@ The scorer cannot see these. The first run is the first time most of this is on 
 - **Texas** has named leaders, advisors and generals for the first time.
 - **Growth.** In the 0.9e run states with their own tree had 3.2 factories from focuses by October 1943 and the others
   7.1. Their AI now leans towards industry. The strongest states should not fall behind Wyoming.
+
+- **Federations** ([design/federation.md](design/federation.md)). From 1940, the first league to become one nation: its new
+  name and flag, the member's land and troops, and what its neighbours do next.
+
+### A game played to win
+
+An observer run cannot show whether the giants rule holds a player back. Play one strong state (New York or Texas) and
+expand as fast as you can to about 1943: do the neighbours league together, arm and federate, and is it still fun?
 
 ## Part 2: a multiplayer game
 
