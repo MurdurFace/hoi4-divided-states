@@ -134,13 +134,14 @@ def audit(tag: str, ctx: dict) -> dict:
         elif leaders[party]:
             r["hard"].append(f"[no_leader] gives a reason for {party}, which has a leader")
     r["advisors"], r["chiefs"], r["generals"], r["admirals"] = pol, sorted(chiefs), generals, admirals
-    if pol < 4:
+    short = chars.get("short", {})
+    if pol < 4 and "advisors" not in short:
         r["soft"].append(f"{pol} political advisors (about six)")
-    if "army" not in chiefs:
+    if "army" not in chiefs and "army_chief" not in short:
         r["soft"].append("no army chief")
-    if generals < 3 and "generals" not in chars.get("short", {}):
+    if generals < 3 and "generals" not in short:
         r["soft"].append(f"{generals} generals (three to six)")
-    for key, why in chars.get("short", {}).items():
+    for key, why in short.items():
         r["notes"].append(f"short of {key}: {why}")
 
     # Historical events.
