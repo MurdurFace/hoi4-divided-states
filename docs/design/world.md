@@ -1,6 +1,6 @@
 # The World Without America
 
-Status: **agreed on 22 December 2026 for 1.1; only the repair of section 6, step 1, is built.** The choices, all settled, are in section 8. How the game works
+Status: **agreed on 22 December 2026 for 1.1 and 1.2; only the repair of section 6, step 1, is built.** The choices, all settled, are in section 8. How the game works
 today was checked against the game files (1.20) and the seven 0.10 observer runs. Everything about how it should behave is
 **design**. The history behind each country still has to be researched and sourced (section 7).
 
@@ -119,8 +119,8 @@ smaller than a state's focus tree.
    founds a faction with No Compromise, No Surrender, which is dismantled. Its start gives it no other colony and no
    guarantees. This is a repair, not part of the expansion.
 2. **1.1, the Pacific:** section 4's triggers, then Japan, the Philippines and China.
-3. **1.1, Europe:** Britain, France, Germany and the Soviet Union.
-4. **1.1 or 1.2, the Americas:** Canada, Mexico, Brazil, Argentina, Cuba and Panama.
+3. **1.2, Europe:** Britain, France, Germany and the Soviet Union.
+4. **1.2, the Americas:** Canada, Mexico, Brazil, Argentina, Cuba and Panama.
 
 Each stage gets its own observer runs. Proposed targets, to be settled before the first:
 

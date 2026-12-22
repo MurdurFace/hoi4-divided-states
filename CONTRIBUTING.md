@@ -9,8 +9,8 @@ read this page before opening a pull request.
   `error.log` (in `Documents/Paradox Interactive/Hearts of Iron IV/logs/`).
 - **Correct the research.** The dossiers in `docs/research/` are drafts; claims marked **(unverified)** need a
   source. A correction with a link to a reliable source is one of the most useful contributions there is.
-- **Write a state's tree.** Ten states will have their own trees at 1.0. The roadmap lists the states whose
-  dossiers ask for one next ([docs/roadmap.md](docs/roadmap.md), "After 1.0"). Open an issue first to say which
+- **Write a state's tree.** Twenty-three states still use the shared tree. The plan for them is in the
+  roadmap ([docs/roadmap.md](docs/roadmap.md), "After 1.0", release 1.5). Open an issue first to say which
   state you are taking on, so two people don't write the same one.
 - **Improve the tools.** The generator and checks in `tools/`.
 
