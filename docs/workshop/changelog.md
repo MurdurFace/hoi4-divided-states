@@ -2,6 +2,21 @@
 
 Paste the newest entry into the Workshop change notes box when uploading.
 
+## 0.11.0 (draft, untested)
+
+- Michigan has its own focus tree: 79 focuses of its own beside the kept economy, Guard and foreign branches. Four
+  political paths (Frank Murphy's People's Governor, Henry Ford's Peninsular State, Royal Oak's Christian Corporate
+  State under Harry Bennett, Weinstone's plant committees), Fitzgerald's own governorship, the Sit-Down (keep the Guard
+  between the sides, the companies' way or the plant committees, then settle with Chrysler and Ford), the radio priest
+  and the Black Legion, the Motor City (Knudsen, the Rouge, Dow, Packard, the tank arsenal and Willow Run), the Upper
+  Peninsula's ore and copper and the Soo Locks, Selfridge Field and the Red Arrow, and Tuebor: the Toledo Strip, Green
+  Bay, the Chicago diversion, the Windsor crossing, the distillers' claims and Michigan's place in the Great Lakes
+  Council. A fourth starting spirit, Hooded Men. Michigan still answers Ohio's Lake Erie commission, and can offer its
+  own.
+- Michigan's history events for the Poole murder, General Wilson's death, Flint, the Overpass and Coughlin's
+  broadcasts now belong to its tree, with a new event for the November 1936 election; Flint ends as the Sit-Down
+  choice says. Frank Murphy can now lead Michigan, and Homer Martin and Arthur Lupp join its people.
+
 ## 0.9.0 (draft, untested)
 
 - Historical events for every state without a tree of its own: 245 events across 44 states, from each dossier's
