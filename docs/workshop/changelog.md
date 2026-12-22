@@ -62,6 +62,8 @@ inside its tree. Twenty-five states and Washington now have one.
 - A state with its own tree that changes government by election or coup now gets one of its own people as leader.
 - An AI state now goes to war to reclaim a region that seceded, once it is strong enough.
 - Fixed: a state at war abroad could join a league or the Union Compact and pull every member into its war.
+- Washington can proclaim the Union once a third of the remaining states recognise it (16 at most), and can admit a state
+  that is at war with the same enemies.
 - Only the loser can reopen a dispute settled without war. The winner used to press the same claim every two years.
 - Every state with its own focus tree, and Washington, now has it stacked: about half as wide or less, and deeper.
 - Fixed: an AI state that capitulated could stop taking focuses for good.

@@ -76,6 +76,13 @@ def build(c, union_states: list[int]) -> None:
                f"add_to_temp_variable = {{ var = recognising value = 1 }} }}\n"
                # Kept for the proclamation, which counts recognising states (see proclaim below).
                f"\tset_variable = {{ var = {p}_fed_recognisers value = recognising }}\n"
+               # A third of the states still standing, rounded up: a fixed 16 moved out of reach as leagues federated.
+               f"\tset_temp_variable = {{ var = needed value = 1 }}\n"
+               f"\tevery_country = {{ limit = {{ {p}_is_state_nation = yes }} add_to_temp_variable = {{ var = needed value = 1 }} }}\n"
+               f"\tdivide_temp_variable = {{ var = needed value = 3 }}\n"
+               f"\tround_temp_variable = needed\n"
+               f"\tclamp_temp_variable = {{ var = needed min = 1 max = {s['proclaim_recognising']} }}\n"
+               f"\tset_variable = {{ var = {p}_fed_recognisers_needed value = needed }}\n"
                f"\tmultiply_temp_variable = {{ var = recognising value = {s['recognition_gain']} }}\n"
                f"\tadd_to_variable = {{ var = {legit} value = recognising }}\n"
                f"\tclamp_variable = {{ var = {legit} min = 0 max = 100 }}\n"
@@ -91,13 +98,18 @@ def build(c, union_states: list[int]) -> None:
     c.emit(f"common/scripted_effects/{p}_federal_effects.txt", "\n".join(effects))
 
     trig = (f"{p}_is_union_state = {{\n\tOR = {{\n"
-            + "".join(f"\t\tstate = {sid}\n" for sid in sorted(union_states)) + "\t}\n}\n")
+            + "".join(f"\t\tstate = {sid}\n" for sid in sorted(union_states)) + "\t}\n}\n"
+            # A state may enter the Union in wartime if the Union is in the same war. Any other war would vanish with it.
+            + f"{p}_may_enter_union = {{\n\thas_capitulated = no\n\tNOT = {{ has_war_with = {FED} }}\n\tOR = {{\n\t\thas_war = no\n"
+              f"\t\tAND = {{\n\t\t\tNOT = {{ {p}_in_dispute_war = yes }}\n\t\t\tNOT = {{ any_enemy_country = {{ NOT = {{ has_war_with = {FED} }} "
+              f"NOT = {{ any_allied_country = {{ has_war_with = {FED} }} }} }} }}\n\t\t}}\n\t}}\n}}\n")
     c.emit(f"common/scripted_triggers/{p}_federal_triggers.txt", trig)
 
     c.emit(f"common/on_actions/{p}_federal.txt",
            "on_actions = {\n"
            f"\ton_startup = {{\n\t\teffect = {{\n\t\t\tif = {{ limit = {{ country_exists = {FED} }}\n"
-           f"\t\t\t\t{FED} = {{ set_variable = {{ var = {legit} value = {s['start']} }} }}\n\t\t\t}}\n\t\t}}\n\t}}\n"
+           f"\t\t\t\t{FED} = {{ set_variable = {{ var = {legit} value = {s['start']} }} "
+           f"set_variable = {{ var = {p}_fed_recognisers_needed value = {s['proclaim_recognising']} }} }}\n\t\t\t}}\n\t\t}}\n\t}}\n"
            f"\ton_monthly = {{\n\t\teffect = {{\n\t\t\tif = {{ limit = {{ tag = {FED} }} {p}_fed_monthly = yes }}\n\t\t}}\n\t}}\n"
            "}\n")
 
@@ -108,7 +120,7 @@ def build(c, union_states: list[int]) -> None:
     c.loc += [f' {cat}: "Federal Legitimacy"',
               f' {cat}_desc: "How far the continent accepts Washington as the government of the United States: '
               f'[?{legit}|0] out of 100. At {s["compact_threshold"]} the Union Compact can be convened; at '
-              f'{s["proclaim_threshold"]}, with {s["proclaim_recognising"]} states recognising it or {s["proclaim_states"]} states held, '
+              f'{s["proclaim_threshold"]}, with a third of the states still standing recognising it (never more than {s["proclaim_recognising"]}) or {s["proclaim_states"]} states held, '
               f'the Union can be proclaimed again."']
     dec = [f"{cat} = {{"]
     for d in decisions:
@@ -161,7 +173,7 @@ def build(c, union_states: list[int]) -> None:
     c.loc += [f' {compact}: "Convene the Union Compact"',
               f' {compact}_desc: "Invite every state that has recognised Washington into a compact for common defence and a common government, under the old flag."',
               f' {p.upper()}_UNION_COMPACT: "Union Compact"',
-              f' {p}_fed_recognisers_tt: "At least {s["proclaim_recognising"]} states recognise Washington (now [?{p}_fed_recognisers|0])"']
+              f' {p}_fed_recognisers_tt: "At least [?{p}_fed_recognisers_needed|0] states, a third of those still standing ({s["proclaim_recognising"]} at most), recognise Washington (now [?{p}_fed_recognisers|0])"']
 
     proclaim = f"{p}_fed_proclaim_the_union"
     dec += [f"\t{proclaim} = {{", "\t\ticon = generic_form_nation", f"\t\tallowed = {{ tag = {FED} }}",
@@ -170,7 +182,7 @@ def build(c, union_states: list[int]) -> None:
             # It used to need 16 Compact members, but in the third 0.6 run 13 of the 17 states that recognised Washington sat
             # in other blocs and could not join, so the Compact stayed at five. Now recognition is what counts.
             f"\t\t\tOR = {{ custom_trigger_tooltip = {{ tooltip = {p}_fed_recognisers_tt "
-            f"check_variable = {{ {p}_fed_recognisers > {s['proclaim_recognising'] - 1} }} }} "
+            f"check_variable = {{ var = {p}_fed_recognisers value = {p}_fed_recognisers_needed compare = greater_than_or_equals }} }} "
             f"num_of_controlled_states > {s['proclaim_states'] - 1} }}",
             "\t\t}",
             f"\t\tcost = {s['proclaim_cost']}", "\t\tfire_only_once = yes",
@@ -190,7 +202,7 @@ def build(c, union_states: list[int]) -> None:
     # legitimacy to offer one state a year admission to the Union, and the state decides.
     same = " ".join(f"AND = {{ {FED} = {{ has_government = {i} }} has_government = {i} }}" for i in ("democratic", "fascism", "communism"))
     # Washington's own Member States (tools/washington.py) are eligible too: the ladder's last step.
-    eligible = (f"{p}_is_state_nation = yes NOT = {{ tag = {FED} }} has_war = no OR = {{ is_subject = no is_subject_of = {FED} }} "
+    eligible = (f"{p}_is_state_nation = yes NOT = {{ tag = {FED} }} {p}_may_enter_union = yes OR = {{ is_subject = no is_subject_of = {FED} }} "
                 f"NOT = {{ has_country_flag = {p}_admission_declined }} NOT = {{ has_country_flag = {p}_columbus_restoration }} "
                 f"OR = {{ AND = {{ is_in_faction_with = {FED} has_country_flag = {{ flag = {p}_compact_member days > {s['admit_member_days']} }} }} "
                 f"has_country_flag = {{ flag = {p}_recognises_washington days > {s['admit_recognised_days']} }} }} "
@@ -217,7 +229,8 @@ def build(c, union_states: list[int]) -> None:
     c.loc += [f' {admit}: "Offer Admission to the Union"',
               f' {admit}_desc: "Invite a state that has stood with us in the Compact for {s["admit_member_days"] // 365} years, or '
               f'recognised us for {s["admit_recognised_days"] // 365}, to enter the restored Union as a state of it again. It costs '
-              f'{s["admit_cost"]} legitimacy whether or not they accept, and can be offered once a year."']
+              f'{s["admit_cost"]} legitimacy whether or not they accept, and can be offered every {s["admit_cooldown"]} days. A state at war can '
+              f'enter if we are fighting the same enemies."']
     dec.append("}")
     c.emit(f"common/decisions/{p}_federal.txt", "\n".join(dec) + "\n")
     c.check_script("\n".join(dec), "tools/federal.py decisions")
@@ -292,7 +305,7 @@ def build(c, union_states: list[int]) -> None:
           # Admission to the Union (dsa_fed_offer_admission). FROM is Washington.
           "\n".join(["country_event = {", f"\tid = {p}_compact.3", f"\ttitle = {p}_compact.3.t", f"\tdesc = {p}_compact.3.d",
                      "\tpicture = GFX_report_event_generic_parliament", "\tis_triggered_only = yes",
-                     f"\ttrigger = {{ country_exists = {FED} has_war = no OR = {{ is_subject = no is_subject_of = {FED} }} }}",
+                     f"\ttrigger = {{ country_exists = {FED} {p}_may_enter_union = yes OR = {{ is_subject = no is_subject_of = {FED} }} }}",
                      "\toption = {", f"\t\tname = {p}_compact.3.a",
                      "\t\tai_chance = { base = 2 modifier = { add = 58 has_country_flag = dsa_agenda_restore } "
                      "modifier = { add = 15 OR = { has_country_flag = dsa_agenda_survive has_country_flag = dsa_agenda_join_bloc } } "

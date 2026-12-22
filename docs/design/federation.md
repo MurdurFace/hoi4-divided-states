@@ -100,7 +100,13 @@ Both had the league founding rule above. In 0.10c 16 states federated and 32 wer
 federated and 40 were left. Oklahoma refused Texas three times in 0.10d, and Missouri twice. Nothing was changed: the two
 runs fall on either side of the targets. If the next run also ends near 40, raise the weight for entering.
 
-## 9. Open
+## 9. The 0.10e run
+
+13 states federated and 37 were left in January 1945. More federations would not have fixed that, as the target allows 14:
+Washington admitted nobody. It now proclaims with a third of the remaining states behind it, and can admit a state in
+wartime (dynamics.md section 12.7).
+
+## 10. Open
 
 - Flags for the federations.
 - Whether a federation should be able to break up again. Today it cannot.
