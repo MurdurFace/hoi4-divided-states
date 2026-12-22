@@ -203,6 +203,7 @@ def build(c) -> None:
             f"\timmediate = {{ set_country_flag = {{ flag = {p}_movement_demand_pending value = 1 days = 120 }} }}",
             "\toption = {", f"\t\tname = {eid}.a", "\t\tai_chance = { base = 30 }",
             f"\t\tset_politics = {{ ruling_party = {ideo} elections_allowed = {ELECTIONS[ideo]} }}",
+            f"\t\t{p}_promote_real_leader = yes",   # the state's real leader for the new party (tools/characters.py)
             "\t}",
             "\toption = {", f"\t\tname = {eid}.b", "\t\tai_chance = { base = 70 }",
             "\t\tadd_stability = -0.10",
