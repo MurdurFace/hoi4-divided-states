@@ -1,0 +1,402 @@
+# Events for the Utah focus tree (data/focus/UTA.toml; docs/design/UTA_tree.md section 4). FROM is the country that
+# sent the event. Eight historical events are dated from game start; six of them (1 to 6) moved here from the history
+# library, whose Utah file is gone, keeping their numbers. The offer goes to Nevada, whose player always decides;
+# ai_chance only steers the AI. Movement strengths are the variables dsa_mv_<id> (docs/design/movements.md).
+
+namespace = "dsa_uta"
+
+[[on_action]]
+hook = "on_startup"
+effect = """
+if = {
+	limit = { country_exists = UTA }
+	UTA = {
+		country_event = { id = dsa_uta.1 days = 96 }
+		country_event = { id = dsa_uta.2 days = 182 }
+		country_event = { id = dsa_uta.7 days = 239 }
+		country_event = { id = dsa_uta.8 days = 298 }
+		country_event = { id = dsa_uta.3 days = 776 }
+		country_event = { id = dsa_uta.4 days = 851 }
+		country_event = { id = dsa_uta.5 days = 1155 }
+		country_event = { id = dsa_uta.6 days = 1308 }
+	}
+}
+"""
+
+# ---- The Church Security Plan: 6 April 1936 (UTA section 6; sources 77, 78). From the history library ----
+
+[[event]]
+n = 1
+title = "The Church Security Plan"
+desc = "At the April general conference the Church's leaders have presented a Church Security Plan to the stake and ward leaders: the storehouses, farms and work projects that have kept the wards fed will become one system, run from Salt Lake City. Harold B. Lee, who opened a bishop's storehouse in the Pioneer Stake in 1932, is giving up his seat on the city commission to manage it. The government must decide what its own relief is to be beside it."
+picture = "GFX_report_event_generic_conference"
+trigger = "NOT = { has_government = communism }"
+
+[[event.option]]
+name = "Let the Church carry relief. The state keeps its books balanced."
+ai_chance = 60
+effect = """
+add_political_power = 25
+add_stability = 0.02
+add_to_variable = { var = dsa_mv_industrial_unions value = 3 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_townsend value = 3 }
+clamp_variable = { var = dsa_mv_townsend min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "The state will build its own relief, for Saint and Gentile alike."
+ai_chance = 40
+effect = """
+add_political_power = -50
+add_stability = 0.02
+add_to_variable = { var = dsa_mv_townsend value = -3 }
+clamp_variable = { var = dsa_mv_townsend min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- Kennecott takes all of Utah Copper: 1936 (UTA sections 5 and 6; sources 25, 26). From the history library ----
+
+[[event]]
+n = 2
+title = "Kennecott Closes the Books"
+desc = "Kennecott Copper has taken in the last of Utah Copper's assets. It has controlled the company since 1923; now Bingham's copper, the richest thing in the state, belongs outright to a corporation in New York."
+picture = "GFX_report_event_generic_stock_traders"
+trigger = """
+NOT = { has_government = communism }
+NOT = { has_completed_focus = dsa_uta_take_bingham }
+"""
+
+[[event.option]]
+name = "Accept it. Kennecott pays the wages."
+ai_chance = 60
+effect = """
+add_political_power = 25
+add_to_variable = { var = dsa_mv_industrial_unions value = 4 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Tax the transfer, and let New York fight it in our courts."
+ai_chance = 40
+effect = """
+add_political_power = -25
+add_stability = 0.02
+add_to_variable = { var = dsa_mv_business_federation value = -5 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- Mayor Erwin resigns: February 1938 (UTA section 6; source 91). From the history library ----
+
+[[event]]
+n = 3
+title = "Vice and Graft in Salt Lake City"
+desc = "E. B. Erwin has resigned as mayor of Salt Lake City after two years in office. A grand jury looking into vice and graft in the city has its eye on him, on his police chief Harry L. Finch and on an attorney, R. O. Pearce. The government must decide how hard to press."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Put the state's own prosecutors on the case."
+ai_chance = 50
+effect = """
+add_political_power = -25
+add_stability = 0.02
+"""
+
+[[event.option]]
+name = "It is the city's scandal. Let the county attorney handle it."
+ai_chance = 50
+effect = "add_stability = -0.02"
+
+# ---- The loading plant at Ogden: 1938 (UTA sections 4 and 6; sources 74, 75). From the history library ----
+
+[[event]]
+n = 4
+title = "Shells at Sunset"
+desc = "The old ordnance depot at Sunset, near Ogden, full of surplus shells from the World War, has opened a loading plant for ammunition with about a hundred workers. It holds the only stock of artillery ammunition in Utah, and the Ogden Chamber of Commerce wants it made into a real arsenal."
+picture = "GFX_report_event_generic_factory"
+
+[[event.option]]
+name = "Make it an arsenal."
+ai_chance = 55
+effect = """
+if = {
+	limit = { has_country_flag = dsa_uta_arsenal_woken }
+	add_political_power = -25
+}
+else = { add_political_power = -50 }
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = arms_factory size > 0 } }
+	add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+}
+"""
+
+[[event.option]]
+name = "A hundred men is enough. The money is needed elsewhere."
+ai_chance = 45
+effect = """
+add_political_power = 25
+add_war_support = -0.02
+"""
+
+# ---- Junior colleges and housing: 1939 (UTA section 6; source 1). From the history library ----
+
+[[event]]
+n = 5
+title = "Colleges and Houses"
+desc = "The legislature has sent the governor bills to found junior colleges and to build low-income housing. A pay-as-you-go budget has no room for either without a new tax or a loan."
+picture = "GFX_report_event_generic_parliament"
+trigger = "has_government = democratic"
+
+[[event.option]]
+name = "Veto them. We pay as we go."
+ai_chance = """
+base = 55
+modifier = { factor = 1.5 has_idea = dsa_uta_hold_the_line_spirit }
+modifier = { factor = 0.5 has_idea = dsa_uta_ogden_plan_spirit }
+"""
+effect = """
+add_political_power = 25
+add_stability = -0.02
+add_to_variable = { var = dsa_mv_townsend value = 3 }
+clamp_variable = { var = dsa_mv_townsend min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Sign them, and find the money."
+ai_chance = 45
+effect = """
+add_political_power = -50
+add_stability = 0.03
+"""
+
+# ---- Brewster's petition and the march on the Capitol: 1939 (UTA section 9; source 82). From the history library ----
+
+[[event]]
+n = 6
+title = "A March on the Capitol"
+desc = "Sheldon Brewster, a Salt Lake estate agent, brought the city commission about a thousand signatures asking it to set aside one district for the city's Black residents. The commission refused, and Brewster has been pressing Black homeowners to sell and move of their own accord. This morning Black residents and their supporters marched on the Capitol."
+picture = "GFX_report_event_gathering_protest"
+trigger = "NOT = { has_government = fascism }"
+
+[[event.option]]
+name = "Receive the marchers and denounce Brewster's campaign."
+ai_chance = 50
+effect = """
+add_political_power = -25
+add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_far_right value = -3 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Who sells a house to whom is private business."
+ai_chance = 50
+effect = """
+add_stability = -0.02
+add_to_variable = { var = dsa_mv_civil_rights value = 3 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_far_right value = 3 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- Governor Dern is dead: 27 August 1936 (UTA sections 2 and 6; source 9) ----
+
+[[event]]
+n = 7
+title = "Governor Dern Is Dead"
+desc = "George Dern, governor of Utah for eight years, has died of the influenza that took hold of him this summer. He was sixty-three. He came to Utah as a bookkeeper at the Mercur gold mines, was twice elected governor though he belonged to no ward, and fought the federal government for the Colorado. The Gentiles of Salt Lake City have lost their best man."
+picture = "GFX_report_event_generic_funeral"
+
+[[event.option]]
+name = "A state funeral, from the Capitol rotunda."
+ai_chance = 60
+effect = """
+set_country_flag = dsa_uta_dern_dead
+if = {
+	limit = { has_country_flag = dsa_uta_george_dern_arrived }
+	retire_character = dsa_uta_george_dern
+}
+add_political_power = -25
+add_stability = 0.02
+"""
+
+[[event.option]]
+name = "His family wants a quiet funeral. Let them have it."
+ai_chance = 40
+effect = """
+set_country_flag = dsa_uta_dern_dead
+if = {
+	limit = { has_country_flag = dsa_uta_george_dern_arrived }
+	retire_character = dsa_uta_george_dern
+}
+add_political_power = 25
+"""
+
+# ---- An editorial in the Deseret News: late October 1936 (UTA sections 2, 5 and 10; sources 13, 57) ----
+
+[[event]]
+n = 8
+title = "An Editorial in the Deseret News"
+desc = "Ten days before the election, the Church's newspaper has told the members plainly how the First Presidency thinks they should vote: against the Democrats and their programme, which President Grant calls socialism. The members are Democrats in their great majority. Tonight every ward in Utah is arguing whether a Latter-day Saint may vote against his prophet's counsel."
+picture = "GFX_report_event_usa_election_generic"
+trigger = """
+NOT = { has_government = neutrality }
+NOT = { has_government = communism }
+"""
+
+[[event.option]]
+name = "The members follow their leaders."
+ai_chance = """
+base = 30
+modifier = { factor = 3 has_country_flag = dsa_uta_ward_teachers }
+modifier = { factor = 2 has_idea = dsa_uta_security_plan_spirit }
+"""
+effect = """
+add_popularity = { ideology = neutrality popularity = 0.08 }
+add_stability = -0.03
+"""
+
+[[event.option]]
+name = "The members vote as they please, as they always have."
+ai_chance = """
+base = 70
+modifier = { factor = 0.3 has_country_flag = dsa_uta_ward_teachers }
+"""
+effect = "add_popularity = { ideology = democratic popularity = 0.05 }"
+
+# ---- The March on Price (from Back the Operators; UTA section 5; sources 68, 69) ----
+
+[[event]]
+n = 9
+title = "The March on Price"
+desc = "About four hundred miners and their wives have walked down the canyon from Helper to the courthouse at Price to free their jailed leaders. The sheriff has his deputies on the steps, the city fire hose is coupled, and the Guard's riot squad has its tear gas ready. Somebody has to give the order."
+picture = "GFX_report_event_generic_riot"
+
+[[event.option]]
+name = "Hold the courthouse. The riot squad clears the square."
+ai_chance = 50
+effect = "add_timed_idea = { idea = dsa_uta_march_on_price_spirit days = 365 }"
+
+[[event.option]]
+name = "Release the leaders on bail, and send the riot squad home."
+ai_chance = 50
+effect = """
+add_political_power = -50
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- The felony law (from The Short Creek Question; UTA sections 5 and 9; sources 66, 81) ----
+
+[[event]]
+n = 10
+title = "The Felony Law"
+desc = "Washington County's attorney asks whether the state wants the 1935 statute used against the plural families at Short Creek. Arizona has already sent two of their men to prison at Florence. The families say they live by the faith their grandparents were persecuted for; the Church, which gave up plural marriage in 1890, says they are no part of it."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "The law is the law. Prosecute."
+ai_chance = 50
+effect = """
+add_political_power = 25
+add_stability = 0.03
+add_to_variable = { var = dsa_mv_civil_rights value = -3 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Leave the families alone."
+ai_chance = 50
+effect = """
+add_political_power = -25
+if = {
+	limit = { has_completed_focus = dsa_uta_commonwealth_of_deseret }
+	add_stability = -0.03
+}
+"""
+
+# ---- Trustees for the Rio Grande (from the Treasure House; UTA sections 3 and 10; sources 50, 51) ----
+
+[[event]]
+n = 11
+title = "Trustees for the Rio Grande"
+desc = "Wilson McCarthy, the Utah judge whom Hoover put on the Reconstruction Finance Corporation, is co-trustee of the bankrupt Denver and Rio Grande Western with Henry Swan of Denver. He tells the government the line can be run from Salt Lake City, where its shops are, if Utah will buy out enough of the bondholders. Denver would rather keep it and pay Utah for the right of way."
+picture = "GFX_report_event_generic_train"
+
+[[event.option]]
+name = "Buy the bonds. The Rio Grande is a Utah road."
+ai_chance = 50
+effect = """
+add_political_power = -75
+if = {
+	limit = { 1124 = { is_owned_and_controlled_by = ROOT } }
+	1124 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+"""
+
+[[event.option]]
+name = "Make a bargain with Denver."
+ai_chance = 50
+effect = """
+add_political_power = 25
+if = {
+	limit = { country_exists = CLR }
+	CLR = { add_opinion_modifier = { target = ROOT modifier = dsa_uta_rio_grande_deal } }
+}
+"""
+
+# ---- Deseret's lines renounced (offer to Nevada, with replies) ----
+
+[[event]]
+n = 12
+title = "Utah Renounces Deseret's Lines"
+desc = "Salt Lake City offers a compact: Utah gives up for good any claim to the old lines of the State of Deseret, and the two states keep the railway and the waters across the border open to each other. Eastern Nevada's Mormon counties look east all the same, but a renunciation in writing is worth having."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "Sign the compact."
+trigger = "country_exists = UTA"
+ai_chance = """
+base = 70
+modifier = { factor = 0 has_war_with = UTA }
+"""
+effect = """
+dsa_dsp_deseret_settle = yes
+set_global_flag = { flag = dsa_dsp_deseret_settled value = 1 days = 1095 }
+add_opinion_modifier = { target = UTA modifier = dsa_uta_deseret_memory }
+UTA = { country_event = { id = dsa_uta.13 days = 1 } }
+"""
+
+[[event.option]]
+name = "We need no promise from Salt Lake City."
+ai_chance = 30
+effect = "UTA = { country_event = { id = dsa_uta.14 days = 1 } }"
+
+[[event]]
+n = 13
+title = "Nevada Signs the Compact"
+desc = "Carson City has signed. Deseret's old lines are a matter for the historians, and the border with Nevada is a border between neighbours."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "The desert is wide enough for both of us."
+effect = "add_stability = 0.02"
+
+[[event]]
+n = 14
+title = "Nevada Refuses the Compact"
+desc = "[From.GetName] has refused our renunciation of Deseret's lines. Carson City wants no favours from Salt Lake City, and the question stays open."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "We offered."
+effect = "add_political_power = 10"

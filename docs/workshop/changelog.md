@@ -96,6 +96,10 @@ Paste the newest entry into the Workshop change notes box when uploading.
   Party, Moran's Christian Front or the mill towns; the mills, the yards, Springfield Armory, and the Hartford Compact.
 - New Jersey has its own tree: Hoffman, the Clean Government reformers, Hague's Organization, the Bund and the Klan, or
   the Workers' Alliance; the yards at Camden and Kearny, Picatinny, Lakehurst, and compacts with both neighbours.
+- Utah has its own tree: the Capitol against the Church's Commonwealth of Deseret, the welfare plan, Bingham's
+  copper, Browning's guns and Deseret's old lines. Its 0.9 events now belong to it.
+- Washington state has its own tree: Martin against Beck, the Silver Legion and the Federation, Grand Coulee, the
+  waterfront, Bremerton, the three posts and Boeing. Its 0.9 events now belong to it.
 
 ## 0.9.0 - people and politics
 
