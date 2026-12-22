@@ -79,10 +79,9 @@ between states about 1941; Washington's tree.
 
 ## Part 4: decisions
 
-Five questions wait in [decisions_for_1_0.md](decisions_for_1_0.md), each with a recommendation.
+Settled on 22 December 2026 and recorded in [standards.md](standards.md) section 13. Nothing is left to decide here.
 
 ## When it is done
 
-1.0 is ready when the scorer passes over five runs to 1945, the multiplayer list is ticked, the decisions are recorded
-in standards section 13, and `python3 tools/release.py` says READY with the version raised. A target that fails is
-either fixed, or changed in its own document with the reason.
+1.0 is ready when the scorer passes over five runs to 1945, the multiplayer list is ticked, and
+`python3 tools/release.py` says READY with the version raised. A target that fails is either fixed, or changed in its own document with the reason.

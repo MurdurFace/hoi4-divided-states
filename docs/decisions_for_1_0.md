@@ -1,10 +1,8 @@
 # Decisions for 1.0
 
-Status: **for the user to decide.** [roadmap.md](roadmap.md) asks 1.0 to settle the open questions in
-[standards.md](standards.md) section 13, and the game rule for historical or random AI if wanted. Nothing here is
-decided yet. Each question gives the options, what the code does now, and a recommendation; an answer of one line
-each (for example "1a, 2b, 3a, 4 closed, 5 no") is enough, and the answers then go into standards.md section 13 as
-settled.
+Status: **decided by the user on 22 December 2026**: 1a, 2a, 3a, 4 closed, and 5a after 1.0, as recommended below.
+The answers are recorded in [standards.md](standards.md) section 13. This document keeps the options and the reasons.
+The points at the end are still open.
 
 Checked against `dev/0.10.0` on 22 December 2026.
 

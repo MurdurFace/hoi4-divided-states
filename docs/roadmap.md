@@ -170,8 +170,8 @@ Pennsylvania's tree with the inherited federal installations ([design/PEN_tree.m
   One plan covers the runs, the multiplayer game and the screenshots: [testing_1_0.md](testing_1_0.md), with a recorder
   (`tools/observe.py`) and a scorer (`tools/score_run.py`).
 - **A multiplayer test** with several players: no desyncs, no event deciding for a player.
-- **Settle standards section 13's open questions**, and the game rule for historical or random AI if wanted: each is written up
-  with a recommendation in [decisions_for_1_0.md](decisions_for_1_0.md).
+- **Standards section 13's questions**: settled on 22 December 2026, with the reasons in
+  [decisions_for_1_0.md](decisions_for_1_0.md).
 - **Workshop page**: in-game screenshots, images, the description rewritten for 1.0; README and CONTRIBUTING brought
   up to date.
 
@@ -181,6 +181,8 @@ Pennsylvania's tree with the inherited federal installations ([design/PEN_tree.m
   untested in game: Alabama, Tennessee, Kentucky, West Virginia, Indiana, Wisconsin, Minnesota, Montana, Missouri,
   Oklahoma, Massachusetts (the New England tree, as the Confederation's leader), New Jersey, Utah and Washington
   state. Each has its design in design/<TAG>_tree.md, with its open items.
+- **Historical or random AI**, switched by the base game's "historical focuses" setting, in the first release after
+  1.0 ([decisions_for_1_0.md](decisions_for_1_0.md), question 5). It needs its own balance run and multiplayer check.
 - **More secession movements**: Lincoln, Superior, Franklin and Chicago (movements.md, "Not in this release").
 - **Arbitration by Columbus.**
 - **The README's later phases**, Alaska and Hawaii first (their research is done): then Canada and Mexico as full

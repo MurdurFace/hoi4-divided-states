@@ -200,12 +200,16 @@ Every tree covers these five areas. Names and content vary; the areas do not.
 - [ ] Observer test run: no errors from this nation; behaves within the balance targets.
 - [ ] Multiplayer test: no desyncs, no player-hostile forced outcomes.
 
-## 13. Open questions
+## 13. Settled questions
 
-1. **How equal should states be?** The draft keeps real inequality and balances through catch-up and niches.
-   A flatter start (raising weak states' factories) is the alternative.
-2. **Should the AI follow history by default?** A game rule could let the host choose historical or random AI paths.
-3. **Expansion requirements.** Should mod content require any of the game's paid expansions, or work with the
-   base game alone, with expansion features as extras?
-4. **Shared tree first, or one unique tree first?** Building the shared tree first gives every state content
-   soonest; building one unique tree first (Texas or Washington) tests these standards on real content.
+Decided by the user on 22 December 2026. The options and reasons are in
+[decisions_for_1_0.md](decisions_for_1_0.md).
+
+1. **States keep the real inequality of 1936**, balanced by catch-up and niches. A flatter start is looked at again
+   only if the 1.0 balance runs miss the survival target for tiers 4 and 5 (section 3).
+2. **The AI follows each state's history by default**, through its weights and the game's own chances, not a script.
+3. **The base game alone is enough.** No content requires a paid expansion. An owned expansion's feature may add to
+   the mod behind an expansion check, and each new check is tested in multiplayer.
+4. **The shared tree came first** (0.2), then Texas's (0.7) and the other unique trees. Closed.
+5. **A choice of historical or random AI waits until after 1.0.** It will use the base game's "historical focuses"
+   setting, not a rule of the mod's own.

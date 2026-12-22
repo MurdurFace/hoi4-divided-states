@@ -183,7 +183,7 @@ it less likely to walk out, because each has an exit cost.
    The leader's loss is the member itself, and a bloc builder left leading no one turns to expansion, as with the
    dispute crises.
 5. **Only base-game features.** Spirits, flags, events and decisions, no faction goals or upgrades from the paid
-   expansions (standards open question 3 stays open).
+   expansions (standards section 13, point 3).
 
 **Fault lines built with the charters** (section 5's "a larger neighbour's pull" and "resources"):
 - **A larger neighbour's pull.** A member whose other bloc (home or alternative) is led by a state of a stronger tier
@@ -206,8 +206,8 @@ politics session's movements work); the shared tree's leader focuses "A Joint Gu
 are still separate from the articles of the same names. A state tree that creates its bloc with its own
 `create_faction` rather than `dsa_convene_home_bloc` gets no charter unless it calls `dsa_charter_convention`.
 
-Some of the game's faction features depend on paid expansions; which ones we rely on is still an open question
-in [standards.md](../standards.md).
+Some of the game's faction features depend on paid expansions. The mod relies on none of them
+([standards.md](../standards.md) section 13, point 3).
 
 ## 8. Overlay on each state's tree
 
