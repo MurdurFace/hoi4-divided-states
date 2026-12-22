@@ -1,0 +1,45 @@
+# Movements that ask for rights, not for the government (docs/design/movements.md, "Rights and self-government").
+# tools/rights.py turns each [movements.ID] into monthly growth, a demand event and its answers. ID is a movement in
+# data/movements.toml. Starting values, to be tuned on the observer runs.
+
+[settings]
+growth_from = 10               # a movement at least this strong grows while its demand is unmet...
+growth = 0.4                   # ...by this much a month...
+growth_cap = 60                # ...up to here
+chance = 10                    # percent a month that a movement strong enough makes its demand
+refuse_days = 540              # before a refused demand is made again
+suppress_days = 730            # and before a suppressed one is
+refuse_growth = 5
+suppress_amount = 15
+
+[movements.civil_rights]
+demand_at = 25
+picture = "GFX_report_event_generic_rally"
+refused = "dsa_rights_refused_spirit"
+suppressed = "dsa_rights_suppressed_spirit"
+
+# One demand per kind of state, the first whose states match. `settled` is the spirit a grant gives; a state that has it
+# is never asked, however it came by it. `removes` are starting spirits the grant ends.
+[[movements.civil_rights.demand]]
+states = ["ALA", "ARK", "FLA", "GRG", "LOU", "MSP", "NCA", "SCA", "TEN", "TEX", "VIR"]
+settled = "dsa_franchise_restored_spirit"
+removes = ["dsa_vir_poll_tax_and_registrar_spirit", "dsa_fla_white_primary_spirit", "dsa_sca_half_a_people_disfranchised_spirit"]
+title = "The Vote"
+desc = "Ministers, teachers and tenant farmers have come to the capitol in their Sunday clothes with a petition. Black citizens pay this state's taxes and serve on its road gangs, and are kept from its ballot box by poll taxes, registrars and the white primary. They ask for the vote. Everyone in the building knows what it cost some of them to sign."
+grant = "Open the rolls."
+refuse = "Thank them, and do nothing."
+suppress = "Find out who signed."
+ai = { democratic = [15, 70, 15], neutrality = [8, 72, 20], fascism = [0, 40, 60], communism = [85, 15, 0] }
+sources = "[VIR] 9, [SCA] 9, [TEX] 9, [FLA] 9: disfranchisement by poll tax, test and party rule"
+
+[[movements.civil_rights.demand]]
+states = "others"
+settled = "dsa_fair_employment_spirit"
+removes = []
+title = "Work and a Fair Door"
+desc = "The NAACP branches, the Black churches and a committee of union men have brought the governor one list between them: relief paid at the same rate to everyone, jobs in the plants that now hire only white men, and an end to the hotels, theaters and schools that turn Black citizens away. The state already has laws on some of this. Nobody enforces them."
+grant = "Enforce the law, and write a better one."
+refuse = "Refer it to a committee."
+suppress = "Have the leaders arrested."
+ai = { democratic = [40, 58, 2], neutrality = [20, 70, 10], fascism = [0, 45, 55], communism = [90, 10, 0] }
+sources = "[PEN] 9 (hotels, theatres, pools and schools), [NJE] 9, [IDN] 9"
