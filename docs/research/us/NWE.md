@@ -124,6 +124,81 @@ Compiled from general knowledge of the region's Yankee, Irish, French-Canadian, 
 - **Male given names (30):** John, William, James, Joseph, Thomas, Edward, Charles, George, Francis, Patrick, Michael, Daniel, Timothy, Cornelius, Henry, Frederick, Walter, Arthur, Robert, Leverett, Josiah, Ebenezer, Nathaniel, Elihu, Armand, Lucien, Napoleon, Anthony, Manuel, Stanley.
 - **Surnames (30):** Adams, Lowell, Cabot, Saltonstall, Putnam, Winthrop, Bradford, Chase, Hale, Sullivan, Murphy, O'Brien, Fitzgerald, Kelly, Donovan, McCarthy, Callahan, Sweeney, Gagnon, Pelletier, Bouchard, Levesque, Thibodeau, Russo, DiMaggio, Silva, Medeiros, Kowalski, Cohen, Levine.
 
+### Massachusetts (MAS)
+
+State-level pass of 21 December 2026, for data/characters/MAS.toml. Regional people assigned here: Curley, Saltonstall, Lodge, O'Brien, Moran, Hood, O'Connell, Walsh, Hurley, Needham, Bush, Garand. Fox Conner is already defined for Mississippi, his home state, and is not used here.
+
+- **Fascist leader: Francis P. Moran** (born South Boston 1909, died West Roxbury 1971), eldest of eleven children of County Mayo immigrants; by mid-1939 director of the isolationist Committee for the Defense of American Constitutional Rights at the Copley Square Hotel, then New England leader of the Christian Front and a contact of the German consul Herbert Scholz; enlisted in the Army in late 1943 [94][22]. Aged 26 in 1936; a leader only if the movement takes power.
+- **Communist leader: Otis A. Hood**, Communist candidate for governor in November 1936 (6,026 votes, 0.28 percent) and again in 1938 [33]; a perennial party candidate [28]. Dates not found.
+- **Charles F. Hurley** (24 Nov 1893, Cambridge, to 24 Mar 1946), State Treasurer and Receiver-General January 1931 to January 1937, governor 1937 to 1939 [95].
+- **John C. Garand** (1 Jan 1888, St. Rémi, Quebec, to 16 Feb 1974), engineer at Springfield Armory from 4 November 1919 to 1953 [96][43].
+- **Adjutant General: William I. Rose** (8 Sep 1898, Worcester, to 9 Jun 1954), Adjutant General of Massachusetts 15 December 1934 to 7 January 1937 (in rank a lieutenant colonel), directed the Guard in the spring 1936 floods; then the 51st Infantry Brigade; in 1942 led Task Force 6814 and the 26th Division to New Caledonia [97][98].
+- **Brigadier General Roger W. Eckfeldt** (31 Oct 1891 to 30 Oct 1985), 51st Field Artillery Brigade, 26th Division, 16 November 1934 to 16 November 1939; commanded the division 1941 to 1943 [99].
+- **Charles H. Cole** (30 Oct 1871, South Boston, to 13 Nov 1952), commanded the 52nd Brigade of the 26th Division in France in 1918; Adjutant General 1914 to 1916 and again 1937 to 1939; Democratic candidate for governor 1928; no office in early 1936 [100][97].
+- **Erland F. Fish** (7 Dec 1883 to 18 Feb 1942), commanded the 26th Division 1930 to 1934, state senator 1925 to 1937 and Senate President 1933 to 1934 [101]. His Guard status in 1936 was not found, so he is not used.
+- Navy: the commandant of the Boston Navy Yard and First Naval District in 1936: not found.
+
+### Connecticut (CNT)
+
+Regional people assigned here: Cross, McLevy, Rentschler, Sikorsky, Payne.
+
+- **J. Henry Roraback** (5 Apr 1870, Sheffield, MA, to 19 May 1937), chairman of the Connecticut Republican Party from 1912 and national committeeman from 1920, president of the Connecticut Light and Power Company; the Old Guard boss under whom Republicans held the governorship 1915 to 1931; in poor health by 1936 and dead by his own hand in May 1937 [102].
+- **Jasper McLevy** ran for governor as a Socialist in November 1936 and took 20,993 votes (3.11 percent) [107].
+- **Communist leader: Isadore Wofsy**, Communist candidate for governor in 1936 (1,225 votes, 0.18 percent) [107]. Dates not found.
+- **Frederick B. Rentschler** (8 Nov 1887, Hamilton, Ohio, to 25 Apr 1956), president of United Aircraft, headquartered at Hartford, from 1934 until his death [103].
+- **Raymond E. Baldwin** (31 Aug 1893 to 4 Oct 1986), Republican, state representative for Stratford 1931 to 1935 and House majority leader 1933, Stratford town chairman 1935 to 1937; governor from 1939 [108].
+- **Maurice F. McAuliffe** (17 Jun 1875, Hartford, to December 1944), Bishop of Hartford from 1934 [109].
+- **Adjutant General: William F. Ladd** (14 Feb 1896, Spencer, MA, to 26 Feb 1980), Adjutant General 1930 to 1939; a pilot trained in 1918, commander of the 118th Observation Squadron from 1925, described as the first air officer in the country to be an adjutant general [104][105].
+- **Brigadier General James A. Haggerty** (born 10 May 1878; death not found), 85th Infantry Brigade, 43rd Division, 21 March 1925 to 15 July 1940 [106].
+- **Fascist leader:** not found. Joseph Tone, Cross's labour commissioner, is named in a Perkins oral history, but his dates and term were not found **(unverified)**. Submarine Base New London's commander in 1936: not found.
+
+### Maine (MNE)
+
+Regional person assigned here: Brann. The Maine Klan's King Kleagle, F. Eugene Farnsworth, died in 1926 [117], so no fascist leader is available.
+
+- **Non-aligned leader: Percival P. Baxter** (22 Nov 1876 to 12 Jun 1969), governor 1921 to 1925, open enemy of the Klan, who in 1928 called his successor Brewster a Klansman; distrusted the federal government [112]. His 1936 activity was not found.
+- **Communist leader: Winfred V. Tabbutt**, Communist candidate for governor in 1938 (287 votes in the results table) [116]. Dates and 1936 role not found.
+- **Lewis O. Barrows** (7 Jun 1893 to 30 Jan 1967), Executive Council 1927 to 1933, Secretary of State from 1935, governor from 6 January 1937 [110].
+- **Owen Brewster** (22 Feb 1888 to 25 Dec 1961), governor 1925 to 1929 with open Klan support, congressman 1935 to 1941 [111].
+- **Frederick Hale** (7 Oct 1874 to 28 Sep 1963), senator 1917 to 1941, chairman of Naval Affairs 1923 to 1933 and of Appropriations 1932 to 1933, opponent of the New Deal and of the Klan faction [113].
+- **Wallace H. White Jr.** (6 Aug 1877, Lewiston, to 31 Mar 1952), senator from 1931, re-elected 1936 [114].
+- **Adjutant General: James W. Hanson** (31 Aug 1879 to 15 Oct 1943), Adjutant General of Maine 1 November 1922 to 17 February 1941 [115].
+- 86th Infantry Brigade commander in 1936, Portsmouth Navy Yard commandant, Bath Iron Works' William S. Newell's dates: not found.
+
+### Rhode Island (RIS)
+
+Regional people assigned here: Green, Quinn, Kalbfus.
+
+- **Non-aligned leader: Thomas P. McCoy**, Pawtucket boss and leader of the Blackstone Valley Democrats, one of the makers of the 1935 takeover; Green made him budget director and comptroller and fired him in April 1935 over utility policy and patronage; elected mayor of Pawtucket in 1936 and re-elected 1938 [118][119]. Dates **(unverified)**.
+- **Communist leader: James P. Reid**, Communist candidate for governor in 1936 (481 votes) [120]. Dates not found.
+- **J. Howard McGrath** (28 Nov 1903, Woonsocket, to 2 Sep 1966), US Attorney for Rhode Island 1934 to 1940 [121].
+- **Peter G. Gerry** (18 Sep 1879 to 31 Oct 1957), Democratic senator 1917 to 1929 and 1935 to 1947 [122].
+- **Francis P. Keough** (30 Dec 1890, New Britain, CT, to 8 Dec 1961), Bishop of Providence 1934 to 1947 [123].
+- Adjutant General and Guard brigade commanders in 1936: not found.
+
+### New Hampshire (NHA)
+
+Regional person assigned here: Bridges.
+
+- **Non-aligned leader: John G. Winant** (23 Feb 1889 to 3 Nov 1947), liberal Republican governor 1925 to 1927 and 1931 to 1935, called a "Republican New Dealer"; in reality chairman of the federal Social Security Board 1935 to 1937, a post that does not exist in the lore, so he is at home in Concord [125].
+- **Francis P. Murphy** (16 Aug 1877 to 19 Dec 1958), founder (1922) of the J. F. McElwain shoe company, by 1936 twelve plants and the largest employer in the state; Executive Council from 1933; governor 1937 to 1941 [82][124].
+- **Charles W. Tobey** (22 Jul 1880 to 24 Jul 1953), governor 1929 to 1931, congressman 1933 to 1939 [126].
+- **Fred H. Brown** (12 Apr 1879 to 3 Feb 1955), Democratic governor 1923 to 1925, senator 1933 to 1939 [127].
+- Communist and fascist leaders: not found (the only minor 1936 candidate for governor was Farmer-Labor) [124]. Adjutant General in 1936: not found (Charles F. Bowen held the post only from 1939) [128].
+
+### Vermont (VMT)
+
+Regional people assigned here: Smith, Aiken.
+
+- **Non-aligned leader: Redfield Proctor Jr.** (13 Apr 1879 to 5 Feb 1957), governor 1923 to 1925, executive and later president of the family's Vermont Marble Company, the interest Aiken fought [129][31]; Reserve colonel commanding the 322nd Engineers.
+- **Communist leader: Fred Gardner**, Communist candidate for governor in 1936 (463 votes) [133]. Dates not found.
+- **Warren R. Austin** (12 Nov 1877 to 25 Dec 1962), senator from 1931, opponent of the New Deal [134].
+- **Ernest W. Gibson** (29 Dec 1871 to 20 Jun 1940), congressman 1923 to 1933, senator from November 1933 [135].
+- **Ralph E. Flanders** (28 Sep 1880 to 19 Feb 1970), president of Jones & Lamson Machine Company, Springfield, from 1933 and of the American Society of Mechanical Engineers 1935 to 1936 [132].
+- **Adjutant General: Herbert T. Johnson** (27 Jan 1872 to 4 Nov 1942), Adjutant General 1917 to 1941; Spanish-American War captain [130].
+- **Colonel Leonard F. Wing** (12 Nov 1893 to 19 Dec 1945), commanded the 172nd Infantry from 1933, the 86th Brigade from 1937 and the 43rd Division from 1943; Rutland lawyer and Republican state chairman 1925 to 1929 [131].
+- Fascist leader: not found.
+
 ## 3. Economy
 
 - **Main industries and employers:**
@@ -391,6 +466,48 @@ Everything in this section is invented for the mod. It follows docs/lore.md: Hoo
 91. Federal Writers' Project, *Connecticut: A Guide to Its Roads, Lore, and People* (Houghton Mifflin, 1938), full text at https://archive.org/details/connecticut00federich (searched as OCR text)
 92. https://en.wikipedia.org/wiki/Plymouth_Colony
 93. 1930 census figures from the historical population tables of https://en.wikipedia.org/wiki/Portland,_Maine , https://en.wikipedia.org/wiki/Bangor,_Maine , https://en.wikipedia.org/wiki/Lewiston,_Maine , https://en.wikipedia.org/wiki/Augusta,_Maine , https://en.wikipedia.org/wiki/Biddeford,_Maine , https://en.wikipedia.org/wiki/Kittery,_Maine , https://en.wikipedia.org/wiki/Manchester,_New_Hampshire , https://en.wikipedia.org/wiki/Nashua,_New_Hampshire , https://en.wikipedia.org/wiki/Concord,_New_Hampshire , https://en.wikipedia.org/wiki/Portsmouth,_New_Hampshire , https://en.wikipedia.org/wiki/Dover,_New_Hampshire , https://en.wikipedia.org/wiki/Brockton,_Massachusetts , https://en.wikipedia.org/wiki/Pittsfield,_Massachusetts , https://en.wikipedia.org/wiki/Stamford,_Connecticut and https://en.wikipedia.org/wiki/New_London,_Connecticut
+94. https://www.dotnews.com/?p=61548 (Dorchester Reporter on Francis P. Moran)
+95. https://en.wikipedia.org/wiki/Charles_F._Hurley
+96. https://en.wikipedia.org/wiki/John_Garand
+97. https://en.wikipedia.org/wiki/Adjutant_General_of_Massachusetts
+98. https://en.wikipedia.org/wiki/William_I._Rose_(general)
+99. https://generals.dk/general/Eckfeldt/Roger_Weed/USA.html
+100. https://en.wikipedia.org/wiki/Charles_H._Cole
+101. https://en.wikipedia.org/wiki/Erland_F._Fish
+102. https://en.wikipedia.org/wiki/J._Henry_Roraback
+103. https://en.wikipedia.org/wiki/Frederick_Rentschler
+104. https://en.wikipedia.org/wiki/Connecticut_Adjutant_General
+105. https://en.wikipedia.org/wiki/William_F._Ladd
+106. https://generals.dk/general/Haggerty/James_Ambrose/USA.html
+107. https://en.wikipedia.org/wiki/1936_Connecticut_gubernatorial_election
+108. https://en.wikipedia.org/wiki/Raymond_E._Baldwin
+109. https://en.wikipedia.org/wiki/Maurice_F._McAuliffe
+110. https://en.wikipedia.org/wiki/Lewis_O._Barrows
+111. https://en.wikipedia.org/wiki/Owen_Brewster
+112. https://en.wikipedia.org/wiki/Percival_P._Baxter
+113. https://en.wikipedia.org/wiki/Frederick_Hale_(American_politician)
+114. https://en.wikipedia.org/wiki/Wallace_H._White_Jr.
+115. https://generals.dk/general/Hanson/James_Walter/USA.html
+116. https://en.wikipedia.org/wiki/1938_Maine_gubernatorial_election
+117. https://en.wikipedia.org/wiki/F._Eugene_Farnsworth
+118. https://smallstatebighistory.com/?p=3347 (on McCoy and Green, 1935)
+119. https://navigator.rihs.org/rhode-island-a-bibliography-of-its-history/the-real-mccoy-in-the-bloodless-revolution-of-1935/ (Matthew J. Smith, Rhode Island History 32, 1973)
+120. https://en.wikipedia.org/wiki/1936_Rhode_Island_gubernatorial_election
+121. https://en.wikipedia.org/wiki/J._Howard_McGrath
+122. https://en.wikipedia.org/wiki/Peter_G._Gerry
+123. https://en.wikipedia.org/wiki/Francis_Patrick_Keough
+124. https://en.wikipedia.org/wiki/1936_New_Hampshire_gubernatorial_election
+125. https://en.wikipedia.org/wiki/John_Gilbert_Winant
+126. https://en.wikipedia.org/wiki/Charles_W._Tobey
+127. https://en.wikipedia.org/wiki/Fred_H._Brown
+128. https://generals.dk/general/Bowen/Charles_Francis/USA.html
+129. https://en.wikipedia.org/wiki/Redfield_Proctor_Jr.
+130. https://en.wikipedia.org/wiki/Herbert_Thomas_Johnson
+131. https://en.wikipedia.org/wiki/Leonard_F._Wing
+132. https://en.wikipedia.org/wiki/Ralph_Flanders
+133. https://en.wikipedia.org/wiki/1936_Vermont_gubernatorial_election
+134. https://en.wikipedia.org/wiki/Warren_Austin
+135. https://en.wikipedia.org/wiki/Ernest_Willard_Gibson
 
 ## Verification
 

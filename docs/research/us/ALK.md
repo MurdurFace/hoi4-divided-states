@@ -93,7 +93,7 @@ Photo note: Troy (a 1935 photograph), Parks, Dimond (portraits of about 1922 and
 
 There is almost nothing to draw on, and that is the truth of the place.
 
-- **Chief of army:** the commanding officer of Chilkoot Barracks on 1 January 1936. Name **not found**.
+- **Chief of army:** the commanding officer of Chilkoot Barracks on 1 January 1936. Name **not found**. A further search in the characters pass (December 2026) of the post's history pages also gave no name: still **not found**.
 - **Generals:** none resident. Candidates, with caveats:
   - **George A. Parks**, a captain of engineers in 1917 to 1918 [13]; usable as a militia organiser, not a field commander.
   - **Simon Bolivar Buckner Jr.** (18 Jul 1886 to 18 Jun 1945) really built Alaska's defences from July 1940, as colonel, then brigadier general (1 September 1940), major general (1941) and lieutenant general (1943) [30][37]. In 1936 he was a lieutenant colonel and a Kentuckian, who in September 1936 became executive officer of the 23rd Infantry at Fort Sam Houston, Texas (promoted colonel in January 1937) [37]. Under the lore's rule that officers follow their home states he belongs to Kentucky. He could be offered to Alaska only as a hired foreign officer in a late event.

@@ -81,7 +81,7 @@ Slots still to fill from Idaho sources: a newspaper editor (the *Idaho Statesman
   - **Ralph Breshears**, colonel commanding the Ada County battalion of the State Guard in 1942; 1936 role **not found**. [36]
   - **Chase A. Clark**, former state Judge Advocate General and wartime machine-gun lieutenant [22]: a political general at most.
   - **C. A. Bottolfsen**, veteran and Legion commander [23]: likewise.
-  - Regimental commanders of the 116th Cavalry, 148th Field Artillery and 116th Engineers in 1936: **not found**.
+  - Regimental commanders of the 116th Cavalry, 148th Field Artillery and 116th Engineers in 1936: **not found**. A further search in the characters pass (December 2026) for the 116th Cavalry's 1936 colonel also gave no name: still **not found**.
 - **High command candidates:** McConnel (organisation, later conscription director) [29]; the unnamed colonels above. Idaho-born Regular Army officers of field grade in 1936: **not found**.
 
 ### Navy and air

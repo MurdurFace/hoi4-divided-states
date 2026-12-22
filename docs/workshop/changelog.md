@@ -2,6 +2,14 @@
 
 Paste the newest entry into the Workshop change notes box when uploading.
 
+## 0.9.0 (draft, untested)
+
+- Every state without its own tree now has real people: its 1936 governor, a real leader for each kind of
+  government it can plausibly turn to, advisors drawn from its bosses, editors, union men, clergy and businessmen,
+  and generals from its Guard and the Regular officers who came home. When an election, a coup, a movement's demand
+  or a political focus changes the government, the state's own leader for the new party takes office. Where history
+  offers no one (most often a fascist or communist), the game still names a leader of its own.
+
 ## 0.8.0 (draft, untested)
 
 - Louisiana has its own focus tree, the second state to leave the shared one. Huey Long, back from the Capitol

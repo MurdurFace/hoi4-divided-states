@@ -77,6 +77,12 @@ domain as US government works; state and party figures need a per-image check. N
     follower, Salvatore Arena, was shot on a train returning from the Garibaldi memorial on Staten Island on
     4 July 1932; that is the complainants' account and the outcome of the case was not found [68]. The
     federation's founding year (1930) is **(unverified)**. Life dates not found.
+  - **Generoso Pope** (1 April 1891, Arpaise, Benevento, to 28 April 1950, New York City), owner of Colonial
+    Sand & Stone and from 1928 of *Il Progresso Italo-Americano*, a conservative Tammany Democrat and in the
+    1930s the most powerful pro-Mussolini voice among Italian Americans; he broke with Mussolini in 1941 [29].
+    Kuhn lived and worked in Detroit until he took over the Bund in March 1936 (see MCH), so under the
+    one-state rule he belongs to Michigan; Pope, a resident New Yorker of real wealth and following, is the
+    best available head of a fascist-leaning New York, though he led no party.
   - Later: **John F. Cassidy**, leader of the Christian Front (founded New York City, November 1938), and
     **Joe McWilliams** of the breakaway Christian Mobilizers (1939) [31]. Dates not found.
   A fascist New York is firmly alt-history and should be the hardest path to reach.
