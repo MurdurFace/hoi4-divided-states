@@ -398,6 +398,8 @@ built yet: "seek a patron".
     (a player gets the game's peace conference). If Ohio wins it takes Washington's place: its Union is proclaimed,
     with cores on every state of the old Union. Until the fourth 0.9 run this war ended in the white peace of any
     capitulation between states, and Washington lost it in three months and kept its legitimacy and its Union.
+    The stalemate rule (section 9) leaves this war alone, since its front can sit still for months (seven in the
+    fifth 0.9 run, which the rule ended in a white peace); the two-year backstop still applies.
   - Balance: Ohio is tier 1 and Washington tier 5, so Ohio's restoration starts slower (it needs more
     recognitions) and every state that recognises Columbus first denies Washington.
 

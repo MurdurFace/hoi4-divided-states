@@ -15,7 +15,7 @@ dsa_state_wars_weekly = {
 		set_temp_variable = { var = held value = num_of_controlled_states } every_country = { limit = { is_in_faction_with = ROOT } add_to_temp_variable = { var = held value = num_of_controlled_states } }
 		if = { limit = { check_variable = { var = dsa_state_war_ground value = held compare = equals } } add_to_variable = { var = dsa_state_war_stalled value = 7 } }
 		else = { set_variable = { var = dsa_state_war_ground value = held } set_variable = { var = dsa_state_war_stalled value = 0 } }
-		if = { limit = { check_variable = { var = dsa_state_war_stalled value = 179 compare = greater_than } }
+		if = { limit = { check_variable = { var = dsa_state_war_stalled value = 179 compare = greater_than } NOT = { dsa_in_restorations_war = yes } }
 			clr_country_flag = dsa_state_war_marker clr_country_flag = dsa_state_war_clock
 			log = "DSA-LOG [GetDateText] stalemate ended the war of [ROOT.GetTag]" every_country = { limit = { dsa_is_state_nation = yes has_war_with = ROOT NOT = { dsa_in_dispute_war = yes } } every_country = { limit = { OR = { tag = PREV is_in_faction_with = PREV } } every_country = { limit = { dsa_is_state_nation = yes has_war_with = PREV NOT = { dsa_in_dispute_war = yes } } white_peace = { tag = PREV } if = { limit = { has_war_with = PREV } start_peace_conference = { tag = PREV score_factor = 0 winner_scope = LIMITED loser_scope = LIMITED } } } } } every_country = { limit = { OR = { tag = ROOT is_in_faction_with = ROOT has_guaranteed = ROOT } } every_country = { limit = { dsa_is_state_nation = yes has_war_with = PREV } white_peace = { tag = PREV } if = { limit = { has_war_with = PREV } start_peace_conference = { tag = PREV score_factor = 0 winner_scope = LIMITED loser_scope = LIMITED } } } }
 		}
