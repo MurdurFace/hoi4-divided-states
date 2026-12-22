@@ -189,7 +189,7 @@ map files, and two mods that change the same file cannot both load.
 
 | Release | Theme | What is in it |
 | --- | --- | --- |
-| **1.0.1** | Repairs | The two fixes made after 0.10g and the independent Philippines, all built and not yet run; the five counted runs and the multiplayer test ([testing_1_0.md](testing_1_0.md)); a stronger Civil Rights movement |
+| **1.0.1** | Repairs, and the first players' requests | The two fixes made after 0.10g and the independent Philippines, all built and not yet run; the five counted runs and the multiplayer test ([testing_1_0.md](testing_1_0.md)); a stronger Civil Rights movement; more units, new decisions, better focus rewards and nations formed by conquest (below) |
 | **1.1** | The World Without America: the Pacific | Japan, the Philippines and China ([design/world.md](design/world.md)); five movements for rights and self-government |
 | **1.2** | Canada | Ten playable provinces, then twelve breakaways and free cities in updates to it, all with their own trees ([design/canada.md](design/canada.md)) |
 | **1.3** | The long game | Something to do after 1945 |
@@ -198,6 +198,20 @@ map files, and two mods that change the same file cannot both load.
 | **1.6** | The other half of the map | Focuses for the 23 states still on the shared tree |
 | **1.7** | New breakaways | Superior, Franklin, Lincoln and Chicago; federations that can split |
 | **2.0** | The Caribbean | Puerto Rico, Cuba, Hispaniola and the Canal |
+
+**1.0.1, the first players' requests.** From friends playing solo on 1.0.0, Virginia among their states. Built before the five
+counted runs, so that the balance is tested once.
+
+- **More units to command.** Most states start with one. Guard regiments stand alone instead of in pairs (`data/guard.toml`),
+  and every state gets one or two small local militia units (**invented**), so that nearly all start with about three.
+- **Three decisions for every state:** Raise a Regiment (political power and manpower for a partly equipped unit, dearer as
+  the army grows), Call for Volunteers (manpower by population, with a minimum, for war support) and Address the
+  Legislature (political power for stability). The AI uses them sparingly.
+- **Focuses that leave something behind.** 214 of 2,005 paid only one-off political power or manpower, with at most a little
+  stability, war support or experience. The shared tree's 15 are dealt with; the 199 in the state trees remain. Rewards are
+  spirits that grow in steps (`tools/growth.py`), weekly manpower, or a push to a movement.
+- **Nations formed by conquest.** A federation needs its members' consent today. Holding enough of a league's home regions
+  should also let a state proclaim its nation, more slowly and with more unrest.
 
 **1.0.1 and 1.1, movements for rights and self-government** ([design/movements.md](design/movements.md), "Planned: rights and
 self-government"). Minority groups are in many trees and events, but only Civil Rights and Sequoyah speak for them in the
