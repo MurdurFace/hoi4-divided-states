@@ -1,0 +1,274 @@
+"""Score observer runs against the 1.0 targets.
+
+Usage: python3 tools/score_run.py [run name or folder ...]     (default: every run in ~/.cache/divided-states/runs)
+
+Reads what tools/observe.py wrote and marks each target: pass, FAIL, or "-" when the run stopped before it can be
+judged. With several runs it also says whether the target holds in as many of them as the documents ask for. The
+targets come from docs/standards.md section 3, docs/design/dynamics.md section 10 and docs/design/FED.md section 7.
+"""
+from __future__ import annotations
+
+import csv
+import datetime
+import re
+import statistics
+import sys
+import tomllib
+from collections import Counter
+from pathlib import Path
+
+DATA = Path(__file__).resolve().parent.parent / "data"
+RUNS = Path.home() / ".cache/divided-states/runs"
+OUTSIDE = {"ALK", "HAW", "PAN", "PUE", "SAM", "GUM"}   # not of the lower 48
+NOISE = re.compile(r"supported_version|super_heavy|st_give_state|st_take_state|include_locked|IRQ_kamil_shabib|TUR_nuri_demirag")
+D = datetime.date
+WINDOW = D(1942, 1, 1), D(1943, 1, 1)   # the dynamics targets run to 1942: judged from the first, counted to the second
+
+
+def date(text: str) -> datetime.date:
+    y, m, d = (int(x) for x in text.split(".")[:3])
+    return D(y, m, d)
+
+
+def load(name: str) -> dict:
+    with open(DATA / name, "rb") as fh:
+        return tomllib.load(fh)
+
+
+NATIONS = {t: n for t, n in load("nations.toml")["nations"].items()}
+HOME = {t: len(n["states"]) for t, n in NATIONS.items() if t not in OUTSIDE}
+TIERS = {t: n.get("tier") for t, n in load("blocs.toml")["nations"].items() if t not in OUTSIDE}
+GRADES = {k: v.get("grade") for k, v in load("disputes.toml")["disputes"].items()}
+
+
+class Run:
+    def __init__(self, folder: Path):
+        self.name = folder.name
+        self.rows = [r | {"d": date(r["date"])} for r in self.table(folder / "summary.csv")]
+        if not self.rows:
+            raise SystemExit(f"{folder}: no summary.csv, or an empty one")
+        self.states = [r | {"d": date(r["date"])} for r in self.table(folder / "states.csv")]
+        self.blocs = [r | {"d": date(r["date"])} for r in self.table(folder / "blocs.csv")]
+        self.start, self.end = self.rows[0]["d"], self.rows[-1]["d"]
+        self.log, self.has_log = [], (folder / "game.log").exists()
+        if self.has_log:
+            for line in (folder / "game.log").read_text(encoding="utf-8", errors="replace").splitlines():
+                m = re.match(r"\[[\d:]+\]\[([\d.]+)\]: DSA-LOG\s+(?:\d+:\d+, )?\d+ \w+,? \d+ (.*)", line)
+                if m:
+                    day = date(m[1])
+                    if self.log and day < self.log[-1][0] - datetime.timedelta(days=60):
+                        self.log = []   # the game was restarted or an earlier save loaded: what came before is another run
+                    self.log.append((day, m[2].strip()))
+        err = folder / "error.log"
+        self.errors = None if not err.exists() else [
+            x for x in err.read_text(encoding="utf-8", errors="replace").splitlines()
+            if re.search(r"dsa_|DSA_|Divided", x) and not NOISE.search(x)]
+
+    @staticmethod
+    def table(path: Path) -> list[dict]:
+        if not path.exists():
+            return []
+        with path.open(newline="") as fh:
+            return list(csv.DictReader(fh))
+
+    def reached(self, day: datetime.date) -> bool:
+        return self.end >= day
+
+    def dead(self) -> dict[str, datetime.date]:
+        """Each annexed nation of the lower 48 and the date of the first autosave without it."""
+        out: dict[str, datetime.date] = {}
+        for r in self.rows:
+            for t in r["annexed_nations"].split():
+                if t not in OUTSIDE:
+                    out.setdefault(t, r["d"])
+        return out
+
+    def largest(self, by: datetime.date) -> tuple[str, float]:
+        """The largest share of the lower 48's regions any nation held in an autosave up to a date."""
+        best = ("", 0.0)
+        total = sum(HOME.values())
+        for r in self.rows:
+            if r["d"] > by:
+                break
+            held = Counter(HOME)
+            for change in r["states_changed_hands"].split():
+                old, new = change.split("->")
+                if old in HOME:
+                    held[old] -= 1
+                    held[new] += 1
+            tag, n = held.most_common(1)[0]
+            best = max(best, (tag, n / total), key=lambda x: x[1])
+        return best
+
+    def wars(self) -> list[tuple[datetime.date, str]]:
+        """Dispute wars, from the autosave where each one's war flag appears, and declared wars outside the disputes."""
+        out, before = [], set()
+        for r in self.rows:
+            now = {f.removesuffix("_war") for f in r["dispute_globals"].split() if f.endswith("_war")}
+            out += [(r["d"], w) for w in sorted(now - before)]
+            before = now
+        seen = set()
+        for d, x in self.log:
+            m = re.match(r"war outside the disputes declared by (\w+) on (\w+)", x)
+            if m and {m[1], m[2]} <= set(NATIONS) and frozenset(m.groups()) not in seen:
+                seen.add(frozenset(m.groups()))
+                out.append((d, f"{m[1]} on {m[2]}"))
+            m = re.match(r"secession (\w+) (\w+) refuses", x)
+            if m:
+                out.append((d, f"{m[1]} rising"))
+        return sorted(out)
+
+    def governments(self) -> list[tuple[datetime.date, str, str, str]]:
+        """Changes of ruling party between autosaves, and how: election, force, or a focus or event."""
+        last: dict[str, tuple[datetime.date, str]] = {}
+        out = []
+        for r in self.states:
+            tag, party = r["tag"], r["ruling_party"]
+            if tag not in HOME and tag != "FED" or not r["alive"] or not party:
+                continue
+            if tag in last and last[tag][1] != party:
+                since = last[tag][0]
+                near = [x for d, x in self.log if since <= d <= r["d"] and re.search(rf"\b{tag}\b", x)]
+                how = "force" if any(re.match(r"coup by|strike councils", x) for x in near) else \
+                    "election" if any(x.startswith("election") for x in near) else "focus or event"
+                out.append((r["d"], tag, party, how))
+            last[tag] = (r["d"], party)
+        return out
+
+    def bloc_losses(self) -> list[str]:
+        """Living members gone from a bloc between two autosaves."""
+        dead, prev, out = self.dead(), {}, []
+        for d in sorted({b["d"] for b in self.blocs}):
+            now = {b["faction"]: set(b["members"].split()) for b in self.blocs if b["d"] == d and b["size"] != "0"}
+            for name, members in prev.items():
+                for t in sorted(members - now.get(name, set())):
+                    if t in NATIONS and not (t in dead and dead[t] <= d) and len(members & set(NATIONS)) > 1:
+                        out.append(f"{t} {d.year}")
+            prev = now
+        return out
+
+    def outcomes(self) -> Counter:
+        """How the grade A and B disputes were closed, up to the end of the window."""
+        found: list[tuple[datetime.date, str, str]] = []
+        kinds = ((r"won by war|drawn|war ended outside", "war"), (r"won without war", "conceded"),
+                 (r"Washington (?:awarded|split|mediated)|bloc ruling", "arbitration"), (r"bloc compact ordered", "compact"))
+        for d, x in self.log:
+            did = x.split(" ")[0]
+            if GRADES.get(did) in ("A", "B"):
+                for pattern, kind in kinds:
+                    if re.search(pattern, x):
+                        found.append((d, did, kind))
+        before: set[str] = set()
+        for r in self.rows:
+            now = {f.removesuffix("_settled") for f in r["dispute_globals"].split() if f.endswith("_settled")}
+            for did in now - before:
+                if GRADES.get(did) in ("A", "B") and r is not self.rows[0] and \
+                        not any(x == did and 0 <= (r["d"] - d).days <= 120 for d, x, _ in found):
+                    found.append((r["d"], did, "compact"))
+            before = now
+        return Counter(kind for d, _, kind in found if d < WINDOW[1])
+
+
+def alive_past_1938(r: Run) -> set[str]:
+    return {t for t, tier in TIERS.items() if tier in (4, 5) and t != "FED"
+            and not (t in r.dead() and r.dead()[t] < D(1939, 1, 1))}
+
+
+def judge(r: Run) -> list[tuple[str, str, bool | None, str]]:
+    """(target, how many runs it is asked of, did this run meet it, detail)"""
+    out = []
+
+    def add(what: str, need: str, ready: bool, ok: bool, detail: str) -> None:
+        out.append((what, need, bool(ok) if ready else None, detail))
+    dead, wars, gov = r.dead(), r.wars(), r.governments()
+    mid37, from_start = D(1937, 7, 1), r.start < D(1937, 1, 1)
+    early = [f"{t} {d}" for t, d in dead.items() if d < mid37]
+    add("No state annexed before July 1937", "most", from_start and r.reached(mid37), not early, ", ".join(early) or "none")
+    weak = {t for t, n in TIERS.items() if n in (4, 5) and t != "FED"}
+    lost = weak - alive_past_1938(r)
+    add("Tier 4 and 5 states alive past 1938", "each half", from_start and r.reached(D(1939, 1, 1)), not lost, f"lost: {', '.join(sorted(lost)) or 'none'}")
+    tag, share = r.largest(D(1940, 1, 31))
+    add("No state holds a quarter of the lower 48 by 1940", "most", from_start and r.reached(D(1940, 1, 1)), share <= 0.25, f"{tag} {share:.0%}")
+    early = [w for d, w in wars if d < mid37]
+    add("No war between states before July 1937", "most", from_start and r.reached(mid37), not early, ", ".join(early) or "none")
+    until = min(r.end, WINDOW[1])
+    years = max((until - mid37).days / 365, 0.1)
+    n = sum(d < WINDOW[1] for d, _ in wars)
+    add("About two or three wars a year from mid-1937 to 1942", "most", from_start and r.reached(WINDOW[0]), 1.0 <= n / years <= 3.5,
+        f"{n} wars, {n / years:.1f} a year")
+    g = [x for x in gov if x[0] < WINDOW[1]]
+    how = Counter(x[3] for x in g)
+    add("Three to eight changes of government, one by election and one by force", "most", from_start and r.reached(WINDOW[0]) and r.has_log,
+        3 <= len(g) <= 8 and how["election"] and how["force"], f"{len(g)}: " + ", ".join(f"{t} {p[:4]} ({h})" for _, t, p, h in g))
+    losses = r.bloc_losses()
+    add("A bloc breaks or loses a member", "most", from_start and r.reached(WINDOW[0]), bool(losses), ", ".join(losses[:8]) or "none")
+    o = r.outcomes()
+    peaceful, total = o["compact"] + o["arbitration"], sum(o.values())
+    add("A third of A and B disputes settled by compact or arbitration", "most", from_start and r.reached(WINDOW[0]) and r.has_log and total > 0,
+        total and peaceful / total >= 1 / 3, ", ".join(f"{k} {v}" for k, v in o.items()) or "none closed")
+    legit = [float(x["fed_legitimacy"]) for x in r.rows if x["fed_legitimacy"]]
+    top = max(legit, default=0)
+    add("Washington survives 1936", "most", from_start and r.reached(D(1937, 1, 1)), not ("FED" in dead and dead["FED"] < D(1937, 1, 1)),
+        f"gone {dead['FED']}" if "FED" in dead else "alive")
+    add("Washington reaches 40 legitimacy", "some", (from_start and r.reached(WINDOW[0])) or top >= 40, top >= 40, f"highest {top:.0f}")
+    fed = Counter(HOME)
+    for change in r.rows[-1]["states_changed_hands"].split():
+        old, new = change.split("->")
+        if old in HOME:
+            fed[old] -= 1
+            fed[new] += 1
+    share = fed["FED"] / sum(HOME.values())
+    add("Washington does not reunify the country", "nearly all", from_start and r.reached(WINDOW[0]), share < 0.9, f"holds {share:.0%} at the end")
+    risings = [w for _, w in wars if w.endswith("rising")]
+    add("Two secession wars at most", "most", from_start and r.reached(WINDOW[0]) and r.has_log, len(risings) <= 2, ", ".join(risings) or "none")
+    unexplained = [t for t in dead if t != "FED" and not any(re.search(r"annex", x) and re.search(rf"\b{t}\b", x) for _, x in r.log)]
+    add("Every annexation is explained in the log", "all", from_start and r.has_log and bool(dead), not unexplained, ", ".join(unexplained) or "all explained")
+    last = {x["tag"]: int(x.get("focuses") or 0) for x in r.states if x["d"] == r.end and x["alive"] and x["tag"] in HOME}
+    middle = statistics.median(last.values()) if last else 0
+    slow = sorted(t for t, k in last.items() if k < middle * 0.6)
+    add("No state's AI is stuck in its focus tree", "all", bool(last) and r.reached(D(1938, 1, 1)), not slow,
+        f"median {middle:.0f} focuses; behind: " + (", ".join(f"{t} {last[t]}" for t in slow) or "none"))
+    e = r.errors or []
+    add("No Divided States errors in error.log", "all", r.errors is not None, not e, f"{len(e)} lines" + (f", first: {e[0][:140]}" if e else ""))
+    return out
+
+
+NEED = {"most": 0.5, "some": 0.0, "nearly all": 0.95, "all": 1.0}
+
+
+def main() -> None:
+    if sys.argv[1:2] in (["-h"], ["--help"]):
+        print(__doc__)
+        return
+    folders = [Path(a) if Path(a).is_dir() else RUNS / a for a in sys.argv[1:]] or sorted(p for p in RUNS.glob("*") if p.is_dir())
+    if not folders:
+        raise SystemExit(f"No runs in {RUNS}. Record one with tools/observe.py.")
+    runs = [Run(f) for f in folders]
+    results = []
+    for r in runs:
+        print(f"\n{r.name}: {r.start} to {r.end}, {len(r.rows)} autosaves" + ("" if r.has_log else ", no game.log"))
+        res = judge(r)
+        results.append(res)
+        for what, _, ok, detail in res:
+            print(f"  {'-   ' if ok is None else 'pass' if ok else 'FAIL'}  {what}: {detail}")
+    if len(runs) < 2:
+        print("\n1.0 asks for five runs to 1945; one run cannot settle a target that is asked of most runs.")
+        return
+    print(f"\nAll {len(runs)} runs" + ("" if sum(r.reached(D(1944, 12, 1)) for r in runs) >= 5 else " (1.0 asks for five to 1945)"))
+    for i, (what, need, _, _) in enumerate(results[0]):
+        marks = [res[i][2] for res in results if res[i][2] is not None]
+        if not marks:
+            verdict = "-   "
+        elif need == "each half":
+            judged = [r for r, res in zip(runs, results) if res[i][2] is not None]
+            count = Counter(t for r in judged for t in alive_past_1938(r))
+            bad = [t for t, n in TIERS.items() if n in (4, 5) and t != "FED" and count[t] < len(judged) / 2]
+            verdict, what = ("FAIL" if bad else "pass"), what + (f" (under half: {', '.join(bad)})" if bad else "")
+        else:
+            share = sum(marks) / len(marks)
+            verdict = "pass" if (share > NEED[need] if need in ("most", "some") else share >= NEED[need]) else "FAIL"
+        print(f"  {verdict}  {what}: {sum(marks)} of {len(marks)} runs, asked of {"half, state by state" if need == "each half" else need}")
+
+
+if __name__ == "__main__":
+    main()
