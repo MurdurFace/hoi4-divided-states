@@ -11,7 +11,8 @@ from __future__ import annotations
 
 def build(c) -> None:
     p = c.prefix
-    # on_startup runs after the history files. The last line records the result, so that a run shows whether it worked.
+    # on_startup runs after the history files. The log lines record the result, so that a
+    # run shows whether it worked, and whether base game content that asks for USA to exist can still fire.
     text = """on_actions = {
 	on_startup = {
 		effect = {
@@ -21,6 +22,8 @@ def build(c) -> None:
 				if = { limit = { is_subject = no is_in_faction = no } log = "DSA-LOG [GetDateText] the Philippines are independent" }
 				else = { log = "DSA-LOG [GetDateText] the Philippines are still bound to another country" }
 			}
+			if = { limit = { country_exists = USA } log = "DSA-LOG [GetDateText] the old USA counts as existing" }
+			else = { log = "DSA-LOG [GetDateText] the old USA does not count as existing" }
 		}
 	}
 }

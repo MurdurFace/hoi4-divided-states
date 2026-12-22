@@ -88,9 +88,9 @@ road back an effect outside America.
 
 | Country | Pressure | Choices |
 | --- | --- | --- |
-| **Japan** | No American fleet in its way and no single embargo to fear, but the oil and scrap it bought must now come from separate states | Court California and buy its neutrality; strike south early; or destroy the fleet at San Pedro before someone unites the coast |
-| **The Philippines** | Independent ten years early, with an army still being formed | Seek British protection, bargain with Tokyo, arm alone, or ask an American state for help |
-| **China** | The likeliest western backer is gone | Lean on the Soviets, on Britain, or on private American money and volunteers |
+| **Japan** | Its rival is gone, but so are its oil, cotton and silk trades. California holds both the oil and the fleet; Texas and Louisiana sold the cotton; New York bought the silk [JAP] 7 | Buy California's oil and neutrality; trade cotton for silk; press the Dutch for oil; and strike south once Europe is at war. An attack on California comes only late, after a refused treaty |
+| **The Philippines** | Independent ten years early. America took 80% of its exports and nearly all its sugar in 1935, and held its reserves [PHI] 4, 7 | Take over the Scouts and the forts; find a new buyer for the harvest; sound out London, as Quezon really did in 1937; or come to terms with Tokyo |
+| **China** | Its best customer and banker is gone now, and the backer it would need by 1941 will never come [CHI] 7 | Sell the silver hoard; choose a patron (Germany until it turns to Japan, the Soviets from 1937, or Britain); or raise money and airmen among the Chinese of the American states |
 
 **Second: Europe.**
 
@@ -110,6 +110,9 @@ road back an effect outside America.
 | **Brazil and Argentina** | No Monroe Doctrine, and two rivals for first place | Lead the continent, or sell bases to the highest bidder |
 | **Cuba and Panama** | The guarantor is gone, and the Canal has no protector | Neutrality, a new protector, or a scramble for the Canal |
 
+The dossiers for the first three ([Japan](../research/foreign/JAP.md), [China](../research/foreign/CHI.md), [the
+Philippines](../research/foreign/PHI.md)) each propose an opening event and four decisions in section 9.
+
 Each country needs three things: AI strategies, one opening event about the collapse, and two to four decisions. That is far
 smaller than a state's focus tree.
 
@@ -118,7 +121,14 @@ smaller than a state's focus tree.
 1. **1.0.1:** free the Philippines at the start (`tools/world.py`; built, not yet run in the game). The base game's `USA` also
    founds a faction with No Compromise, No Surrender, which is dismantled. Its start gives it no other colony and no
    guarantees. This is a repair, not part of the expansion.
-2. **1.1, the Pacific:** section 4's triggers, then Japan, the Philippines and China.
+2. **1.1, the Pacific:** section 4's triggers, then Japan, the Philippines and China. The dossiers add this work:
+   - **Whether `USA` counts as existing** with no land decides what still fires. The first run's log will say
+     (`tools/world.py`). If it does, Japan's AI still turns on `USA` once it takes `JAP_strike_the_southern_road`
+     (`strike_usa`), and China's still courts it (`CHI_befriend_america`). Both then need strategies that cancel them.
+   - **Japan's southern war needs triggers of ours.** Its historical AI plan takes that focus on a fixed schedule, so freeing
+     the Philippines changes whom it fights, not when.
+   - **Independence closes 17 focuses** of the Philippines' defence branch, which the AI's historical plan heads into. The
+     Garrison Question ([PHI] 9) gives the same things by another road.
 3. **1.4, Europe:** Britain, France, Germany and the Soviet Union.
 4. **1.4, the Americas:** Mexico, Brazil, Argentina, Cuba and Panama.
 
@@ -145,8 +155,8 @@ Pacific fleets.
 - **The AI at sea.** Japan crossing the Pacific to fight California may be beyond it. Neutrality has to be a real outcome,
   not only the step before a war.
 - **Patches.** The countries' files change with each expansion, so the list in section 2 has to be rebuilt after a patch.
-- **Research.** Only Canada and Mexico have dossiers. Japan, Britain, Germany, China and the Philippines need short ones on
-  their dealings with America from 1929 to 1941. What section 5 says of them is a starting point, not a finding.
+- **Research.** Canada, Mexico, Japan, China and the Philippines have dossiers. Britain, France, Germany and the Soviet Union
+  need short ones on their dealings with America from 1929 to 1941. What section 5 says of those four is a starting point, not a finding.
 
 ## 8. Choices
 
@@ -159,3 +169,11 @@ Settled on 22 December 2026, each as recommended.
 | W3 | Where do the Philippines stand on 1 January 1936? | (a) independent and alone; (b) independent, with a treaty with California | **(a)**, as lore.md has it |
 | W4 | Does a restored Union change the world? | (a) no; (b) yes, the powers react to it | **(b)** |
 | W5 | One release or several? | (a) all in 1.1; (b) the Pacific in 1.1 and the rest after | **(b)**, since the first stage proves the approach |
+
+Raised by the Pacific dossiers, and **open**:
+
+| | Question | Options | Recommended |
+| --- | --- | --- | --- |
+| W6 | Who gets the American fleet, gunboats and garrisons in Asia? | (a) California; (b) whoever pays: the men start unpaid, and California, the Philippines and China are each asked; (c) they vanish | **(b)**: it gives three countries a first decision about the same men, and California no free ships |
+| W7 | China's silver, when the lore removes Roosevelt's law of 1934 | (a) keep the law; (b) China still took its silver into state hands in 1935, for its own reasons, and starts with a hoard and no buyer | **(b)**: it keeps the lore and the base game's start |
+| W8 | The Philippine Commonwealth, when the lore removes Roosevelt's act of 1934 | (a) keep the act; (b) the earlier act of January 1933, which Congress really passed over Hoover's veto, stands. Manila really declined it that October; here it accepts an amended text | **(b)** |
