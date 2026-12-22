@@ -58,6 +58,8 @@ Paste the newest entry into the Workshop change notes box when uploading.
 - Michigan's history events for the Poole murder, General Wilson's death, Flint, the Overpass and Coughlin's
   broadcasts now belong to its tree, with a new event for the November 1936 election; Flint ends as the Sit-Down
   choice says. Frank Murphy can now lead Michigan, and Homer Martin and Arthur Lupp join its people.
+- Washington no longer invites a state into the Union Compact while it is at war with another state, which pulled
+  the whole Compact into that state's war.
 
 ## 0.9.0 - people and politics
 
