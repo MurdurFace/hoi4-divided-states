@@ -330,7 +330,7 @@ def build_leaders(c, s: dict, movements: dict, leaders: list, var) -> None:
         for ch in d.get("character", []):
             elsewhere[ch["id"]] = stem
             elsewhere[ch["name"]] = stem
-    blocks, startup = [], []
+    blocks = []
     for ch in leaders:
         cid, tag, mid = ch["id"], ch["tag"], ch["movement"]
         where = f"data/movements.toml: leader {cid}"
@@ -372,9 +372,8 @@ def build_leaders(c, s: dict, movements: dict, leaders: list, var) -> None:
         c.loc += [f' {cid}: "{ch["name"]}"',
                   f' {cid}_desc: "{movements[mid]["name"]}. Available while the movement is at {s["leader_at"]} or more here; '
                   f'appointing them strengthens it by {s["leader_boost"]}."']
-        startup.append(f"\t\t\tif = {{ limit = {{ country_exists = {tag} }} {tag} = {{ recruit_character = {cid} }} }}")
+        # Recruited in the nation's history file: the game recruits only there. In the first 0.9 run the on_startup
+        # recruitment logged an error for each of the eleven leaders.
+        c.character_history.setdefault(tag, []).append(f"recruit_character = {cid}")
     c.emit(f"common/characters/{p}_movement_leaders.txt", "characters = {\n" + "\n\n".join(blocks) + "\n}\n", bom=True)
-    text = "\n".join(startup)
-    c.check_script(text, "tools/movements.py leaders")
-    c.emit(f"common/on_actions/{p}_movement_leaders.txt",
-           "on_actions = {\n\ton_startup = {\n\t\teffect = {\n" + text + "\n\t\t}\n\t}\n}\n")
+
