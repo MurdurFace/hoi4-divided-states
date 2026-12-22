@@ -1,0 +1,336 @@
+# Events for the Minnesota focus tree (data/focus/MIN.toml; docs/design/MIN_tree.md section 4). FROM is the country
+# that sent the event. Six historical events are dated from game start; four of them (3 to 6) moved here from the
+# history library (data/history/MIN.toml, its events 1, 2, 3 and 5), which keeps the two episodes the tree does not
+# write. The offer comes from a focus and goes to Canada, whose player always decides; ai_chance only steers the AI.
+# Movement strengths are the variables dsa_mv_<id> (docs/design/movements.md).
+
+namespace = "dsa_min"
+
+[[on_action]]
+hook = "on_startup"
+effect = """
+if = {
+	limit = { country_exists = MIN }
+	MIN = {
+		country_event = { id = dsa_min.1 days = 45 }
+		country_event = { id = dsa_min.3 days = 227 }
+		country_event = { id = dsa_min.2 days = 234 }
+		country_event = { id = dsa_min.4 days = 258 }
+		country_event = { id = dsa_min.5 days = 344 }
+		country_event = { id = dsa_min.6 days = 940 }
+	}
+}
+"""
+
+# ---- The Liggett verdict: early 1936 (MIN dossier sections 5 and 9; source 52). Adapted: the dossier gives no trial date ----
+
+[[event]]
+n = 1
+title = "The Liggett Verdict"
+desc = "Walter Liggett printed that the Farmer-Labor leadership was in business with Kid Cann's Minneapolis underworld, and on 9 December he was machine-gunned in the alley behind his home, in front of his wife and daughter. His widow named Isadore Blumenfeld. The jury has acquitted him, and no one else has been charged. The governor's enemies say the party buried the case."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "The jury has spoken. The matter is closed."
+ai_chance = 50
+effect = """
+add_political_power = 25
+add_ideas = dsa_min_underworld_spirit
+"""
+
+[[event.option]]
+name = "Open a special prosecution, wherever it leads."
+ai_chance = 50
+effect = """
+add_political_power = -50
+add_stability = 0.02
+add_to_variable = { var = dsa_mv_farmer_labor value = -3 }
+clamp_variable = { var = dsa_mv_farmer_labor min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- The governor goes to Rochester: 22 August 1936 (MIN dossier sections 1, 2 and 6; sources 5, 10, 12) ----
+
+[[event]]
+n = 2
+title = "The Governor Goes to Rochester"
+desc = "Floyd Olson died this morning at the Mayo Clinic in Rochester, aged forty-four. He governed Minnesota for five and a half years, through the farm revolt and the street war of 1934, and the state that stopped waiting for Washington was his. Lieutenant Governor Hjalmar Petersen has taken the oath. The convention must decide who carries the party in November."
+picture = "GFX_report_event_generic_funeral"
+
+[[event.option]]
+name = "Petersen serves out the term. Benson carries the party in November."
+trigger = "has_country_leader = { character = dsa_min_floyd_olson }"
+ai_chance = 70
+effect = """
+set_country_flag = dsa_min_olson_dead
+set_country_flag = dsa_min_benson_nominated
+if = {
+	limit = { has_character = dsa_min_hjalmar_petersen }
+	remove_advisor_role = { character = dsa_min_hjalmar_petersen slot = political_advisor }
+	add_country_leader_role = {
+		character = dsa_min_hjalmar_petersen
+		promote_leader = yes
+		country_leader = {
+			ideology = liberalism
+			expire = "1968.1.1.1"
+			traits = { }
+		}
+	}
+}
+retire_character = dsa_min_floyd_olson
+if = { limit = { has_idea = dsa_min_skipper_spirit } remove_ideas = dsa_min_skipper_spirit }
+add_to_variable = { var = dsa_mv_farmer_labor value = 3 }
+clamp_variable = { var = dsa_mv_farmer_labor min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Petersen takes the oath, and asks the convention for the nomination himself."
+trigger = "has_country_leader = { character = dsa_min_floyd_olson }"
+ai_chance = 30
+effect = """
+set_country_flag = dsa_min_olson_dead
+set_country_flag = dsa_min_petersen_nominated
+if = {
+	limit = { has_character = dsa_min_hjalmar_petersen }
+	remove_advisor_role = { character = dsa_min_hjalmar_petersen slot = political_advisor }
+	add_country_leader_role = {
+		character = dsa_min_hjalmar_petersen
+		promote_leader = yes
+		country_leader = {
+			ideology = liberalism
+			expire = "1968.1.1.1"
+			traits = { }
+		}
+	}
+}
+retire_character = dsa_min_floyd_olson
+if = { limit = { has_idea = dsa_min_skipper_spirit } remove_ideas = dsa_min_skipper_spirit }
+add_stability = 0.02
+add_to_variable = { var = dsa_mv_farmer_labor value = -3 }
+clamp_variable = { var = dsa_mv_farmer_labor min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "The state mourns him, whoever governs it now."
+trigger = "NOT = { has_country_leader = { character = dsa_min_floyd_olson } }"
+ai_chance = 100
+effect = """
+set_country_flag = dsa_min_olson_dead
+if = {
+	limit = { has_character = dsa_min_floyd_olson }
+	retire_character = dsa_min_floyd_olson
+}
+if = { limit = { has_idea = dsa_min_skipper_spirit } remove_ideas = dsa_min_skipper_spirit }
+add_stability = 0.02
+"""
+
+# ---- Local 544: August 1936 (MIN dossier sections 5 and 6; source 21). From the history library ----
+
+[[event]]
+n = 3
+title = "Local 544"
+desc = "The Teamsters' leadership, which threw out the Minneapolis drivers' Local 574 last year, has taken it back under a new number, Local 544. The men who led the strikes of 1934, Vincent Dunne and his brothers, Carl Skoglund and Farrell Dobbs, remain at its head. The employers ask the government to say plainly that it will not treat with Trotskyists."
+picture = "GFX_report_event_generic_handshake"
+trigger = "NOT = { has_government = fascism }"
+
+[[event.option]]
+name = "Welcome them. A recognised union keeps the peace."
+ai_chance = 50
+effect = """
+add_political_power = -25
+add_to_variable = { var = dsa_mv_industrial_unions value = 4 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_business_federation value = -3 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Keep the Dunnes at arm's length."
+ai_chance = 50
+effect = """
+add_stability = -0.02
+add_to_variable = { var = dsa_mv_communist_left value = 3 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_business_federation value = 3 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- Secret meetings in Minneapolis: September 1936 (MIN dossier sections 2 and 6; sources 26, 27). From the history library ----
+
+[[event]]
+n = 4
+title = "Secret Meetings in Minneapolis"
+desc = "A young reporter for the Minneapolis Journal, Eric Sevareid, has been inside the secret meetings of William Pelley's Silver Shirts, and his articles are running this week. The Legion boasts six thousand members in Minnesota and eight hundred in Minneapolis. Readers want to know what the government means to do about an order that meets in secret against its neighbours."
+picture = "GFX_report_event_generic_read_write"
+trigger = "NOT = { has_government = fascism }"
+
+[[event.option]]
+name = "Ban their meetings and uniforms."
+ai_chance = 50
+effect = """
+add_political_power = -50
+add_stability = -0.02
+add_to_variable = { var = dsa_mv_far_right value = -6 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Let the newspapers do their work."
+ai_chance = 50
+effect = """
+add_political_power = 10
+add_to_variable = { var = dsa_mv_far_right value = -2 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- Associated Industries: December 1936 (MIN dossier sections 5 and 6; source 24). From the history library ----
+
+[[event]]
+n = 5
+title = "Associated Industries"
+desc = "Albert Strong, who founded the Citizens Alliance in 1903 and led the employers through the street fighting of 1934, died last month. Now the Alliance has taken a new name, Associated Industries, and announced that it accepts collective bargaining. Its officers ask the government for a seat at the table in return."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Give the employers their seat."
+ai_chance = """
+base = 50
+modifier = { factor = 2 has_government = fascism }
+"""
+effect = """
+add_stability = 0.03
+add_political_power = -20
+add_to_variable = { var = dsa_mv_business_federation value = 4 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_industrial_unions value = -2 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+if = {
+	limit = { has_character = dsa_min_albert_strong }
+	retire_character = dsa_min_albert_strong
+}
+"""
+
+[[event.option]]
+name = "They lost in 1934. They can bargain like anyone else."
+ai_chance = 50
+effect = """
+add_political_power = 25
+add_to_variable = { var = dsa_mv_farmer_labor value = 3 }
+clamp_variable = { var = dsa_mv_farmer_labor min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_business_federation value = -3 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+if = {
+	limit = { has_character = dsa_min_albert_strong }
+	retire_character = dsa_min_albert_strong
+}
+"""
+
+# ---- The Union Defense Guard: 29 July 1938 (MIN dossier sections 2 and 6; source 26). From the history library ----
+
+[[event]]
+n = 6
+title = "The Union Defense Guard"
+desc = "Roy Zachary, the Silver Shirts' national organiser, told a rally in Minneapolis tonight that Teamsters Local 544 must be smashed, and he means to hold another in a few days. Local 544 has answered by forming a Union Defense Guard of its own members. Two private forces now face each other in the city."
+picture = "GFX_report_event_generic_rally"
+
+[[event.option]]
+name = "Forbid Zachary's next rally."
+trigger = "NOT = { has_government = fascism }"
+ai_chance = 50
+effect = """
+add_political_power = -40
+add_to_variable = { var = dsa_mv_far_right value = -5 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_industrial_unions value = 2 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Ban the rallies and the defence guard alike."
+trigger = "NOT = { has_government = fascism }"
+ai_chance = 50
+effect = """
+add_stability = -0.02
+add_to_variable = { var = dsa_mv_far_right value = -2 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_industrial_unions value = -3 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_communist_left value = 3 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Zachary speaks for the government. Disarm the drivers."
+trigger = "has_government = fascism"
+ai_chance = 100
+effect = """
+add_political_power = 25
+add_stability = -0.05
+add_to_variable = { var = dsa_mv_industrial_unions value = -5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_communist_left value = 5 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- A boundary waters commission (offer to Canada, with replies) ----
+
+[[event]]
+n = 7
+title = "Minnesota Proposes a Boundary Waters Commission"
+desc = "St. Paul offers a joint commission on the Roseau, the Red and the Lake of the Woods, to take the American seat on the old international commission and settle the spring floods and the lake levels with Manitoba. In return it asks that the question be closed."
+picture = "GFX_report_event_generic_sign_treaty3"
+
+[[event.option]]
+name = "Sign the commission."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 70
+modifier = { factor = 0 has_war_with = FROM }
+"""
+effect = """
+dsa_fx_western_waters_settle = yes
+set_global_flag = { flag = dsa_fx_western_waters_settled value = 1 days = 1095 }
+add_stability = 0.02
+add_opinion_modifier = { target = FROM modifier = dsa_min_waters_treaty_op }
+FROM = {
+	add_stability = 0.02
+	add_opinion_modifier = { target = ROOT modifier = dsa_min_waters_treaty_op }
+	country_event = { id = dsa_min.8 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "Ottawa does not sit down with a state."
+ai_chance = 30
+effect = "FROM = { country_event = { id = dsa_min.9 days = 1 } }"
+
+[[event]]
+n = 8
+title = "Canada Signs the Boundary Waters Commission"
+desc = "[From.GetName] has signed. The commission will sit at Winnipeg and St. Paul in turn, the spring floods have a court to answer to, and the boundary waters are settled for a generation."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "Good neighbours on the Red."
+effect = "add_stability = 0.02"
+
+[[event]]
+n = 9
+title = "Canada Refuses the Commission"
+desc = "[From.GetName] has refused to sit on a commission with a state government. The floods will come again in the spring, and the question stays open."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "The river will not wait for Ottawa."
+effect = "add_political_power = 10"
