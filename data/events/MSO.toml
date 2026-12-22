@@ -1,0 +1,417 @@
+# Events for the Missouri focus tree (data/focus/MSO.toml; docs/design/MSO_tree.md section 4). FROM is the country
+# that sent the event. Eight historical events are dated from game start; six of them (1, 2, 4, 6, 7, 8) moved here
+# from the 0.9 history library, whose Missouri file is gone. The offers come from focuses and go to another nation,
+# whose player always decides; ai_chance only steers the AI. Movement strengths are the variables dsa_mv_<id>
+# (docs/design/movements.md).
+
+namespace = "dsa_mso"
+
+[[on_action]]
+hook = "on_startup"
+effect = """
+if = {
+	limit = { country_exists = MSO }
+	MSO = {
+		country_event = { id = dsa_mso.1 days = 201 }
+		country_event = { id = dsa_mso.2 days = 196 }
+		country_event = { id = dsa_mso.3 days = 227 }
+		country_event = { id = dsa_mso.4 days = 390 }
+		country_event = { id = dsa_mso.5 days = 314 }
+		country_event = { id = dsa_mso.6 days = 1107 }
+		country_event = { id = dsa_mso.7 days = 1230 }
+		country_event = { id = dsa_mso.8 days = 1419 }
+	}
+}
+"""
+
+# ---- Grasshopper summer: 20 July 1936 (MSO dossier section 6; source 31). From the history library ----
+
+[[event]]
+n = 1
+title = "Grasshopper Summer"
+desc = "For the third time in seven years the rains have failed, and now the grasshoppers have come. County agents report nearly a million acres stripped to the stalk. The farmers who held on through 1930 and 1934 are asking Jefferson City for seed, feed and time on their notes, and there is no one else to ask."
+picture = "GFX_report_event_aggressive_farmers"
+
+[[event.option]]
+name = "Buy seed and feed for the stricken counties."
+ai_chance = 60
+effect = """
+add_political_power = -50
+add_stability = 0.02
+add_to_variable = { var = dsa_mv_farmer_labor value = -3 }
+clamp_variable = { var = dsa_mv_farmer_labor min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "The treasury is bare. The counties must look after their own."
+ai_chance = 40
+effect = """
+add_stability = -0.03
+add_to_variable = { var = dsa_mv_share_our_wealth value = 4 }
+clamp_variable = { var = dsa_mv_share_our_wealth min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_farmer_labor value = 4 }
+clamp_variable = { var = dsa_mv_farmer_labor min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- Gaines against the University: 15 July 1936 (MSO dossier sections 6 and 9; source 59). From the history library ----
+
+[[event]]
+n = 2
+title = "Gaines against the University"
+desc = "Lloyd Gaines, a graduate of Lincoln University, was refused a place at the University of Missouri law school last year because he is Black. His suit, argued by Charles Hamilton Houston for the NAACP, has come to trial. The state's lawyers offer to pay his fees at a law school in some other state. Houston answers that Missouri owes its own citizens a legal education in Missouri."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Admit him to the law school at Columbia."
+trigger = "NOT = { has_completed_focus = dsa_mso_hold_the_line }"
+ai_chance = """
+base = 30
+modifier = { factor = 10 has_country_flag = dsa_mso_doors_open }
+"""
+effect = """
+add_stability = -0.03
+add_political_power = -25
+add_to_variable = { var = dsa_mv_civil_rights value = 6 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Offer to pay his fees elsewhere, as the lawyers propose."
+trigger = "NOT = { has_country_flag = dsa_mso_doors_open }"
+ai_chance = 70
+effect = """
+add_political_power = -15
+add_to_variable = { var = dsa_mv_civil_rights value = 4 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- The Boss falls ill: 15 August 1936 (MSO dossier sections 2, 6 and 10; source 5) ----
+
+[[event]]
+n = 3
+title = "The Boss Falls Ill"
+desc = "Tom Pendergast came home from the party convention a sick man, and the doctors have put him in hospital. For the first time in ten years nobody is sitting at the desk at 1908 Main Street. Henry McElroy says the Organization will go on as before. The county chairmen are not so sure, and some of them have begun to call on the governor instead."
+picture = "GFX_report_event_generic_parliament"
+trigger = """
+NOT = { has_government = communism }
+OR = {
+	has_idea = dsa_mso_boss_in_kansas_city_spirit
+	dsa_machine_active = yes
+}
+"""
+
+[[event.option]]
+name = "The Organization closes ranks under McElroy."
+ai_chance = """
+base = 50
+modifier = { factor = 3 has_government = neutrality }
+modifier = { factor = 2 has_government = fascism }
+"""
+effect = """
+add_timed_idea = { idea = dsa_mso_boss_grip_spirit days = 365 }
+dsa_machine_feed = yes
+"""
+
+[[event.option]]
+name = "The Boss's grip slackens, and Jefferson City takes back its own business."
+ai_chance = """
+base = 50
+modifier = { factor = 2 has_completed_focus = dsa_mso_nurseryman }
+modifier = { factor = 0.2 has_government = neutrality }
+"""
+effect = """
+add_political_power = 25
+dsa_machine_starve = yes
+"""
+
+# ---- The river comes up: 25 January 1937 (MSO dossier section 6; source 34). From the history library ----
+
+[[event]]
+n = 4
+title = "The River Comes Up"
+desc = "The Ohio and the Mississippi are both in flood, and the river towns are asking for help. The adjutant general proposes sending the 203rd Coast Artillery to the river towns to evacuate families and guard the levees. Every man he sends is a man not drilling this winter."
+picture = "GFX_report_event_generic_ruins"
+
+[[event.option]]
+name = "Send the 203rd to the river."
+ai_chance = 70
+effect = """
+add_stability = 0.03
+army_experience = -5
+add_political_power = -25
+"""
+
+[[event.option]]
+name = "The towns have their levees. Keep the regiment at drill."
+ai_chance = 30
+effect = """
+add_stability = -0.04
+army_experience = 5
+"""
+
+# ---- Ghost votes in Kansas City: 10 November 1936 (MSO dossier sections 5 and 10; sources 5, 6, 19) ----
+
+[[event]]
+n = 5
+title = "Ghost Votes in Kansas City"
+desc = "The November returns are in, and in several Kansas City wards more votes were cast than there are grown men and women living there. Precinct workers who objected were beaten at the polls. The courts in Jefferson City can open the ballot boxes, if the government wants them opened."
+picture = "GFX_report_event_election_vote"
+trigger = """
+NOT = { has_government = communism }
+NOT = { has_government = fascism }
+"""
+
+[[event.option]]
+name = "Open the boxes and prosecute in the state courts."
+ai_chance = """
+base = 40
+modifier = { factor = 2 has_completed_focus = dsa_mso_nurseryman }
+modifier = { factor = 0 has_country_flag = dsa_mso_rolls_padded }
+"""
+effect = """
+add_political_power = -50
+dsa_machine_expose = yes
+"""
+
+[[event.option]]
+name = "Let the returns stand."
+ai_chance = """
+base = 40
+modifier = { factor = 5 has_country_flag = dsa_mso_rolls_padded }
+"""
+effect = """
+add_timed_idea = { idea = dsa_mso_ghost_vote_spirit days = 365 }
+dsa_machine_feed = yes
+"""
+
+[[event.option]]
+name = "Throw out the Kansas City returns altogether."
+trigger = "NOT = { has_country_flag = dsa_mso_rolls_padded }"
+ai_chance = 20
+effect = """
+add_stability = -0.05
+add_popularity = { ideology = democratic popularity = 0.05 }
+"""
+
+# ---- Camped on the highway: 12 January 1939 (MSO dossier sections 6 and 9; sources 27, 29). From the history library ----
+
+[[event]]
+n = 6
+title = "Camped on the Highway"
+desc = "The planters of the Bootheel have evicted their sharecroppers, Black and white, in the middle of winter. Under a plan drawn up by the preacher Owen Whitfield, the families have carried their goods to the shoulders of Highways 60 and 61 and camped there in the cold, where every passing motorist can see them. Whitfield himself has had to stay away for fear of his life. The county health officers want the camps cleared."
+picture = "GFX_report_event_gathering_protest"
+
+[[event.option]]
+name = "Clear the roadside on health grounds."
+ai_chance = """
+base = 50
+modifier = { factor = 0.2 has_country_flag = dsa_mso_tenant_security }
+"""
+effect = """
+add_stability = -0.03
+add_to_variable = { var = dsa_mv_civil_rights value = 3 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_share_our_wealth value = 3 }
+clamp_variable = { var = dsa_mv_share_our_wealth min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_communist_left value = 3 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Find them land and shelter, and make the planters pay their share."
+ai_chance = 50
+effect = """
+add_political_power = -50
+add_stability = 0.02
+add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_business_federation value = -3 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "The tenancy law holds: the planters take the families back for the season."
+trigger = "has_country_flag = dsa_mso_tenant_security"
+ai_chance = 100
+effect = """
+add_political_power = -25
+add_stability = 0.04
+add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_communist_left value = -3 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- The Boss is indicted: 15 May 1939 (MSO dossier sections 5 and 6; sources 5, 17). From the history library ----
+
+[[event]]
+n = 7
+title = "The Boss Is Indicted"
+desc = "Henry McElroy has resigned as city manager of Kansas City after thirteen years, and the auditors are finding what his 'country bookkeeping' hid, down to the ransom for his daughter paid back out of city funds. Now the special prosecutor has indicted Tom Pendergast himself for evading his taxes. The Boss's lawyers say he will plead guilty. The question is whether the prosecution stops with him."
+picture = "GFX_report_event_generic_parliament"
+trigger = "has_government = democratic"
+
+[[event.option]]
+name = "Take the plea, and go through the whole organization anyway."
+ai_chance = """
+base = 50
+modifier = { factor = 3 has_completed_focus = dsa_mso_special_prosecutor }
+"""
+effect = """
+add_political_power = -50
+add_stability = 0.03
+add_to_variable = { var = dsa_mv_business_federation value = -3 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+dsa_machine_expose = yes
+dsa_machine_starve = yes
+"""
+
+[[event.option]]
+name = "Take the plea and close the books. Kansas City must still be governed."
+ai_chance = 50
+effect = """
+add_political_power = 50
+add_stability = -0.03
+dsa_machine_feed = yes
+"""
+
+# ---- Smog over St. Louis: 20 November 1939 (MSO dossier section 6; source 12). From the history library ----
+
+[[event]]
+n = 8
+title = "Smog over St. Louis"
+desc = "For three weeks a smog has lain over St. Louis, and the city blames the soft coal that comes across the river from Illinois, the coal its furnaces burn. The city fathers want it banned. Any other coal will cost every householder and factory more, and the Illinois mines will not thank us."
+picture = "GFX_report_event_generic_factory"
+
+[[event.option]]
+name = "Back the ban on soft coal."
+ai_chance = 50
+effect = """
+add_stability = 0.03
+add_political_power = -40
+add_to_variable = { var = dsa_mv_business_federation value = -3 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+if = {
+	limit = { country_exists = ILL }
+	ILL = { add_opinion_modifier = { target = ROOT modifier = dsa_mso_coal_ban } }
+}
+"""
+
+[[event.option]]
+name = "Cheap coal keeps the city working. No ban."
+ai_chance = 50
+effect = """
+add_stability = -0.03
+add_to_variable = { var = dsa_mv_business_federation value = 3 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- A Kansas City compact: offer to Kansas (MSO dossier section 8; kansas_city in data/disputes.toml) ----
+
+[[event]]
+n = 9
+title = "Missouri Proposes a Kansas City Compact"
+desc = "Jefferson City offers a compact over Kansas City: a joint commission for the terminals and the stockyards of both Kansas Cities, open passage across State Line Road, and the boundary left where it runs. Our claim to the Missouri side would be laid aside. Some in Topeka call it the best bargain we will get; others say the city was always Kansas's to take."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Sign the compact."
+ai_chance = """
+base = 50
+modifier = { factor = 2 has_country_flag = dsa_agenda_survive }
+modifier = { factor = 0.3 has_country_flag = dsa_agenda_expand }
+modifier = { factor = 2 is_in_faction_with = MSO }
+modifier = { factor = 0 has_war_with = MSO }
+"""
+effect = """
+dsa_dsp_kansas_city_settle = yes
+set_global_flag = { flag = dsa_dsp_kansas_city_settled value = 1 days = 1095 }
+add_opinion_modifier = { target = MSO modifier = dsa_mso_kc_compact }
+MSO = { add_opinion_modifier = { target = ROOT modifier = dsa_mso_kc_compact } }
+MSO = { country_event = { id = dsa_mso.10 days = 1 } }
+"""
+
+[[event.option]]
+name = "Kansas City is one city, and it should be Kansan."
+ai_chance = 50
+effect = "MSO = { country_event = { id = dsa_mso.11 days = 1 } }"
+
+[[event]]
+n = 10
+title = "The Kansas City Compact Signed"
+desc = "Topeka has signed. The terminal commission meets on State Line Road, with one chairman from each side, and the city that sits in two states will be governed as one market."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "Good neighbours on State Line Road."
+effect = "add_stability = 0.02"
+
+[[event]]
+n = 11
+title = "Kansas Refuses the Compact"
+desc = "[From.GetName] has refused our compact. Topeka means to keep its claim to Kansas City open."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Then the line will be held."
+effect = "add_war_support = 0.02"
+
+# ---- A Bootheel boundary commission: offer to Arkansas (MSO dossier section 8; bootheel in data/disputes.toml) ----
+
+[[event]]
+n = 12
+title = "Missouri Proposes a Bootheel Boundary Commission"
+desc = "Jefferson City proposes a boundary commission to confirm the line around the Bootheel as it has run since 1821, with free passage for cotton, gins and croppers on both sides. Our claim to the Bootheel would be laid aside. The planters on our side of the line would sell to Missouri's gins as freely as to our own."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Accept the commission."
+ai_chance = """
+base = 50
+modifier = { factor = 2 has_country_flag = dsa_agenda_survive }
+modifier = { factor = 0.3 has_country_flag = dsa_agenda_expand }
+modifier = { factor = 2 is_in_faction_with = MSO }
+modifier = { factor = 0 has_war_with = MSO }
+"""
+effect = """
+dsa_dsp_bootheel_settle = yes
+set_global_flag = { flag = dsa_dsp_bootheel_settled value = 1 days = 1095 }
+add_opinion_modifier = { target = MSO modifier = dsa_mso_bootheel_commission_op }
+MSO = { add_opinion_modifier = { target = ROOT modifier = dsa_mso_bootheel_commission_op } }
+MSO = { country_event = { id = dsa_mso.13 days = 1 } }
+"""
+
+[[event.option]]
+name = "The Bootheel belongs in Arkansas."
+ai_chance = 50
+effect = "MSO = { country_event = { id = dsa_mso.14 days = 1 } }"
+
+[[event]]
+n = 13
+title = "The Bootheel Line Confirmed"
+desc = "Little Rock has accepted the commission. The line around the Bootheel stands, and the cotton crosses it freely."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "The cotton country is one country again."
+effect = "add_stability = 0.02"
+
+[[event]]
+n = 14
+title = "Arkansas Refuses the Commission"
+desc = "[From.GetName] has refused our boundary commission. Little Rock keeps its claim to the Bootheel open."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Then the 140th will watch the line."
+effect = "add_war_support = 0.02"
