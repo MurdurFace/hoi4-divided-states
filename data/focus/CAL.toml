@@ -1,0 +1,1592 @@
+# The California focus tree. Design, sources and layout: docs/design/CAL_tree.md, citing docs/research/us/CAL.md. Rules:
+# docs/standards.md. The format is described at the top of data/focus/TEX.toml. The fleet's yards and bases, the
+# Presidio, Benicia and March Field run on the shared installations mechanic (tools/installations.py,
+# data/installations.toml; docs/design/installations.md): the dsa_fi_open_* effects. Parker Dam and the Colorado are
+# the disputes of data/disputes.toml and data/foreign.toml.
+#
+# Columns as California sees them: Sacramento 0-14, Bloody Thursday 16-20, Route 66 22-26, Who Is a Californian? 28-32,
+# Water and Power 34-40, the kept economy 42-54 (moved 24) with Production for Use 56-60, Black Gold of the Coast 62-66
+# and the Studios 68-70, the kept military 74-84 (moved 38; the hidden air and navy keep columns 78 and 84) with the
+# Sunshine Division 86-90, the Pacific Fleet 92-98 and Wings over the Coast 100-106, the kept foreign policy 109-122
+# (moved 60) with the Pacific 124-130, the agendas 133-151 (moved 68). Neighbours on a row stand at least two columns
+# apart. States: 378 the Central Valley and the North (Sacramento), 1170 the Bay Area, 1171 Southern California,
+# 1172 Tahoe and the Sierra, 1173 the Colorado Desert, 1174 the Far North.
+
+[tree]
+id = "dsa_cal_tree"
+tag = "CAL"
+initial = "dsa_cal_california_republic"
+hide = [
+	"dsa_black_gold",            # replaced by Black Gold of the Coast (takes State Refineries with it)
+	"dsa_state_air_service",     # replaced by Wings over the Coast (takes Pursuit and Attack Squadrons with it)
+	"dsa_state_navy",            # replaced by the Pacific Fleet (takes the rest of the navy branch with it)
+	"dsa_old_claims",            # replaced by the Pacific
+]
+
+[[include]]
+root = "dsa_the_great_collapse"
+dx = 24
+
+[[include]]
+root = "dsa_the_guard_answers_to_the_state"
+dx = 38
+
+[[include]]
+root = "dsa_a_sovereign_state"
+dx = 60
+
+[[include]]
+root = "dsa_ag_weather_the_storm"
+dx = 68
+
+[[include]]
+root = "dsa_ag_keep_the_unions_forms"
+dx = 68
+
+[[include]]
+root = "dsa_ag_our_rightful_borders"
+dx = 68
+
+[[include]]
+root = "dsa_ag_lead_the_region"
+dx = 68
+
+[[include]]
+root = "dsa_ag_look_to_our_neighbours"
+dx = 68
+
+[opinion]
+dsa_cal_exclusion = -25
+dsa_cal_state_lines_closed = -15
+dsa_cal_indigent_act_repealed = 10
+dsa_cal_coastwide = 15
+dsa_cal_land_laws_repealed = 15
+dsa_cal_trains_ended = 15
+dsa_cal_parker_compact = 25
+dsa_cal_dam_guarded = -15
+dsa_cal_colorado_treaty_op = 25
+dsa_cal_fortieth = 15
+dsa_cal_pearl_harbor_op = 15
+dsa_cal_pacific_understanding_op = 25
+dsa_cal_watch_on_the_pacific_op = -15
+dsa_cal_pacific_navy_op = 10
+
+[loc]
+dsa_tt_cal_merriam_steps_aside = "§YFrank F. Merriam§! steps aside."
+dsa_tt_cal_merriam_exile = "§YFrank F. Merriam§! leaves the state."
+dsa_tt_cal_disputes = "Our claim is pressed through the §YDisputes§! decisions. No focus takes territory."
+dsa_tt_cal_offer_arz = "Arizona decides whether to accept. If it does, Parker Dam is settled as by compact."
+dsa_tt_cal_offer_mex = "Whoever holds Mexicali decides whether to accept. If it does, the Colorado is settled by treaty."
+dsa_tt_cal_golden_gate = "When the Golden Gate Bridge opens, the celebration costs no political power."
+dsa_tt_cal_members_opinion = "Every member of our league gains §G+10§! opinion of us."
+dsa_tt_cal_lasting = "§RNo focus removes this spirit except repealing the land laws or ending the repatriation trains.§!"
+dsa_tt_cal_salinas = "Changes how the §YLettuce Strike at Salinas§! can end."
+dsa_cal_exclusion = "Drives out our people"
+dsa_cal_state_lines_closed = "Closed the state lines"
+dsa_cal_indigent_act_repealed = "Repealed the Indigent Act"
+dsa_cal_coastwide = "Coastwide agreement"
+dsa_cal_land_laws_repealed = "Repealed the alien land laws"
+dsa_cal_trains_ended = "Ended the repatriation trains"
+dsa_cal_parker_compact = "Parker Dam compact"
+dsa_cal_dam_guarded = "Guards Parker Dam"
+dsa_cal_colorado_treaty_op = "Colorado River treaty"
+dsa_cal_fortieth = "The Fortieth Division's districts"
+dsa_cal_pearl_harbor_op = "The fleet's forward base"
+dsa_cal_pacific_understanding_op = "Pacific understanding"
+dsa_cal_watch_on_the_pacific_op = "Watches the Pacific"
+dsa_cal_pacific_navy_op = "A Pacific navy"
+
+# ============================================================== SACRAMENTO ====
+
+[[focus]]
+id = "dsa_cal_california_republic"
+name = "The California Republic"
+desc = "Since 1911 the state flag has carried the words California Republic, after the settlers at Sonoma who raised a bear flag in June 1846 and held their republic for twenty-five days. The Union is gone. The words on the flag are now the name of a nation, and Sacramento must decide what kind."
+icon = "GFX_goal_generic_national_unity"
+x = 7
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 50
+add_stability = 0.05
+"""
+
+# ---- The Republic's Government (democratic): Merriam, Warren and Olson ----
+
+[[focus]]
+id = "dsa_cal_merriams_republicans"
+name = "Merriam's Republicans"
+desc = "Frank Merriam inherited the governor's chair when Rolph died in the middle of the waterfront strike, and kept it in November 1934 with under half the vote. He is a Long Beach conservative who raised taxes anyway. Most Californians voted against him, and he governs all the same."
+icon = "GFX_focus_CHL_endorse_the_constitution"
+x = 1
+y = 1
+cost = 7
+requires = ["dsa_cal_california_republic"]
+exclusive = ["dsa_cal_california_first", "dsa_cal_associated_farmers", "dsa_cal_waterfront_left"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 20
+modifier = { factor = 3 has_government = democratic }
+"""
+reward = """
+add_popularity = { ideology = democratic popularity = 0.10 }
+dsa_movements_boost_democratic = yes
+"""
+
+[[focus]]
+id = "dsa_cal_revenue_act"
+name = "The Revenue Act"
+desc = "In 1935 the governor pushed through a tax rise of nearly 107 million dollars: a state income tax for the first time, and a sales tax of three cents on the dollar. His own party's right wing has not forgiven him. Without it the state would have nothing to govern with."
+icon = "GFX_focus_CHL_strengthen_the_central_bank"
+x = 1
+y = 2
+requires = ["dsa_cal_merriams_republicans"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_political_power = 75
+add_stability = -0.02
+subtract_from_variable = { var = dsa_mv_business_federation value = 3 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_cal_tidelands_veto"
+name = "The Tidelands Veto"
+desc = "The legislature passed a bill to open the state's tidelands to drilling on terms Standard Oil liked, and the governor vetoed it. The oil men contributed to his campaign. They are learning that the governor of a republic is a harder man to buy than a governor of a state."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 1
+y = 3
+requires = ["dsa_cal_revenue_act"]
+filters = ["STABILITY"]
+ai = 10
+reward = """
+add_stability = 0.03
+subtract_from_variable = { var = dsa_mv_business_federation value = 5 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_cal_district_attorney"
+name = "The District Attorney"
+desc = "Earl Warren has been district attorney of Alameda County since 1925 and Republican state chairman since 1934, and his office is known for convictions that stick. Los Angeles, under Mayor Shaw, is known for something else. Give the state's lawyers his methods and let them follow the money south."
+icon = "GFX_goal_generic_political_pressure"
+x = 1
+y = 4
+requires = ["dsa_cal_tidelands_veto"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 10
+reward = """
+add_political_power = 50
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_cal_republic_constitution"
+name = "The Constitution of the Republic"
+desc = "A convention at Sacramento writes the republic's charter on the old state constitution: Johnson's initiative, referendum and recall kept, the legislature kept, and the governor answerable to the voters every four years. California governs itself, and means to show the other states how."
+icon = "GFX_focus_AFG_revive_the_1923_constitution"
+x = 1
+y = 5
+requires = ["dsa_cal_district_attorney"]
+filters = ["POLITICAL", "STABILITY"]
+available = """
+OR = {
+	has_government = democratic
+	democratic > 0.5
+}
+"""
+ai = 20
+reward = """
+if = {
+	limit = { NOT = { has_government = democratic } }
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+}
+add_ideas = dsa_cal_republic_spirit
+"""
+
+[[focus]]
+id = "dsa_cal_olson_takes_sacramento"
+name = "Olson Takes Sacramento"
+desc = "Culbert Olson came into the state senate with the EPIC slate of 1934 and has chaired the Democratic Party ever since. In November 1938 he beats Merriam by more than two hundred thousand votes, the first Democrat to win the office since 1894. Sinclair's people expect their programme; the growers expect the worst."
+icon = "GFX_focus_generic_election"
+x = 1
+y = 6
+requires = ["dsa_cal_republic_constitution"]
+exclusive = ["dsa_cal_warren_republican"]
+filters = ["POLITICAL"]
+available = "date > 1938.11.8"
+ai = 20
+reward = """
+remove_advisor_role = { character = dsa_cal_culbert_olson slot = political_advisor }
+add_country_leader_role = {
+	character = dsa_cal_culbert_olson
+	promote_leader = yes
+	country_leader = {
+		ideology = liberalism
+		expire = "1965.1.1.1"
+		traits = { }
+	}
+}
+if = {
+	limit = { has_character = dsa_cal_frank_merriam }
+	retire_character = dsa_cal_frank_merriam
+}
+custom_effect_tooltip = dsa_tt_cal_merriam_steps_aside
+add_ideas = dsa_cal_first_democrat_spirit
+add_to_variable = { var = dsa_mv_production_for_use value = 10 }
+clamp_variable = { var = dsa_mv_production_for_use min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_cal_warren_republican"
+name = "A Warren Republican"
+desc = "The Republicans need a man the voters did not reject in 1934. The district attorney from Oakland has never lost a race and belongs to no faction, and the party offers him the governorship in Merriam's place."
+icon = "GFX_focus_ARG_alvears_democracy"
+x = 3
+y = 6
+requires = ["dsa_cal_republic_constitution"]
+exclusive = ["dsa_cal_olson_takes_sacramento"]
+filters = ["POLITICAL"]
+available = "date > 1938.11.8"
+ai = 5
+reward = """
+remove_advisor_role = { character = dsa_cal_earl_warren slot = political_advisor }
+add_country_leader_role = {
+	character = dsa_cal_earl_warren
+	promote_leader = yes
+	country_leader = {
+		ideology = conservatism
+		expire = "1965.1.1.1"
+		traits = { }
+	}
+}
+if = {
+	limit = { has_character = dsa_cal_frank_merriam }
+	retire_character = dsa_cal_frank_merriam
+}
+custom_effect_tooltip = dsa_tt_cal_merriam_steps_aside
+add_ideas = dsa_cal_law_and_order_spirit
+add_to_variable = { var = dsa_mv_business_federation value = 5 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- California First (non-aligned): Hiram Johnson and the Commonwealth ----
+
+[[focus]]
+id = "dsa_cal_california_first"
+name = "California First"
+desc = "Hiram Johnson broke the Southern Pacific's hold on Sacramento in 1911 and has sat in the Senate since 1917, a Progressive who answered to no party and broke with Hoover in 1932. The Senate he sat in is gone. His friends ask why a man who always put California first should not govern it again."
+icon = "GFX_goal_generic_neutrality_focus"
+x = 5
+y = 1
+cost = 7
+requires = ["dsa_cal_california_republic"]
+exclusive = ["dsa_cal_merriams_republicans", "dsa_cal_associated_farmers", "dsa_cal_waterfront_left"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 3
+modifier = { factor = 5 has_government = neutrality }
+"""
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.10 }
+dsa_movements_boost_neutrality = yes
+"""
+
+[[focus]]
+id = "dsa_cal_initiative_and_recall"
+name = "The Initiative and the Recall"
+desc = "Johnson gave California the initiative, the referendum and the recall, so that the voters could make a law or unmake a governor without the legislature's leave. Put the republic's great questions to the ballot, over the heads of the parties."
+icon = "GFX_focus_generic_vote"
+x = 5
+y = 2
+requires = ["dsa_cal_california_first"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 10
+reward = """
+add_political_power = 25
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_cal_haights_commonwealth"
+name = "Haight's Commonwealth"
+desc = "Raymond Haight, a Los Angeles lawyer, ran for governor in 1934 on the Commonwealth and Progressive tickets and took more than three hundred thousand votes, most of them from San Joaquin farmers who trusted neither Merriam nor Sinclair. His party is the beginning of a government above the parties."
+icon = "GFX_focus_DEN_schleswigian_farmers"
+x = 5
+y = 3
+requires = ["dsa_cal_initiative_and_recall"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.05 }
+dsa_cal_raymond_haight_arrives = yes
+"""
+
+[[focus]]
+id = "dsa_cal_senator_comes_home"
+name = "The Senator Comes Home"
+desc = "Johnson was re-elected in 1934 with nearly ninety-five votes in every hundred, having won both parties' primaries. He is a senator without a Senate now, and nearly seventy. He comes home to Sacramento, where he was born."
+icon = "GFX_goal_generic_political_pressure"
+x = 5
+y = 4
+requires = ["dsa_cal_haights_commonwealth"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+dsa_cal_hiram_johnson_arrives = yes
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_cal_commonwealth"
+name = "The Commonwealth of California"
+desc = "The legislature hands the government to a Commonwealth council under Johnson for the length of the emergency, and the parties' conventions are adjourned. Merriam goes home to Long Beach. Johnson promises the voters their initiative back when the danger has passed."
+icon = "GFX_focus_mex_jefe_maximo"
+x = 5
+y = 5
+requires = ["dsa_cal_senator_comes_home"]
+filters = ["POLITICAL"]
+available = """
+date > 1937.1.1
+OR = {
+	has_government = neutrality
+	neutrality > 0.3
+}
+"""
+ai = 10
+reward = """
+set_politics = { ruling_party = neutrality elections_allowed = no }
+dsa_cal_hiram_johnson_arrives = yes
+promote_character = dsa_cal_hiram_johnson
+if = {
+	limit = { has_character = dsa_cal_frank_merriam }
+	retire_character = dsa_cal_frank_merriam
+}
+custom_effect_tooltip = dsa_tt_cal_merriam_steps_aside
+add_ideas = dsa_cal_commonwealth_spirit
+"""
+
+[[focus]]
+id = "dsa_cal_no_entangling_leagues"
+name = "No Entangling Leagues"
+desc = "Johnson fought the League of Nations in 1919 and every foreign entanglement since. California will guard its own coast and its own passes, and will not send its sons to settle the quarrels of other states."
+icon = "GFX_goal_generic_defence"
+x = 5
+y = 6
+requires = ["dsa_cal_commonwealth"]
+filters = ["MANPOWER"]
+ai = 10
+reward = "add_ideas = dsa_cal_fortress_california_spirit"
+
+# ---- The Golden State (fascist): the growers, the Red Squad and the Bund, written critically ----
+
+[[focus]]
+id = "dsa_cal_associated_farmers"
+name = "The Associated Farmers"
+desc = "The growers founded the Associated Farmers at Fresno in March 1934, with money from the Southern Pacific, Pacific Gas and Electric and the sugar companies. It keeps files on more than a thousand people and turns out deputies and vigilantes whenever the pickers strike. The government now asks its help."
+icon = "GFX_focus_generic_strike_at_democracy1"
+x = 9
+y = 1
+cost = 7
+requires = ["dsa_cal_california_republic"]
+exclusive = ["dsa_cal_merriams_republicans", "dsa_cal_california_first", "dsa_cal_waterfront_left"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 1
+modifier = { factor = 10 has_government = fascism }
+"""
+reward = """
+add_popularity = { ideology = fascism popularity = 0.10 }
+dsa_movements_boost_fascism = yes
+"""
+
+[[focus]]
+id = "dsa_cal_red_squad"
+name = "The Red Squad"
+desc = "Chief Davis's Red Squad breaks up radical meetings in Los Angeles, and a police commissioner has said that beating radicals and wrecking their halls is to be encouraged. The government gives it state warrants and asks no questions about the bruises."
+icon = "GFX_focus_generic_strike_at_democracy2"
+x = 9
+y = 2
+requires = ["dsa_cal_associated_farmers"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_to_variable = { var = dsa_mv_far_right value = 10 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+subtract_from_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_cal_citizen_deputies"
+name = "The Citizen Deputies"
+desc = "Every strike in the valleys now brings out the sheriff's citizen deputies, growers' sons and foremen with badges and pick handles, and the Highway Patrol rides with the growers' convoys. The pickers, most of them Mexican and Filipino, learn that the law in the fields is whoever owns them."
+icon = "GFX_focus_CHL_mobilize_the_veteran_legionaries"
+x = 9
+y = 3
+requires = ["dsa_cal_red_squad"]
+exclusive = ["dsa_cal_disband_the_deputies"]
+filters = ["POLITICAL", "ARMY_XP"]
+ai = 5
+reward = """
+add_popularity = { ideology = fascism popularity = 0.05 }
+add_to_variable = { var = dsa_mv_far_right value = 5 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+subtract_from_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+army_experience = 10
+custom_effect_tooltip = dsa_tt_cal_salinas
+"""
+
+[[focus]]
+id = "dsa_cal_land_laws_enforced"
+name = "The Land Laws Enforced"
+desc = "The alien land laws are enforced to the letter: Japanese farmers lose the land they lease through their children's names, and the county welfare offices buy Mexican families one-way tickets south, citizens among them. The valleys lose the people who farmed them. Tokyo and Mexico City protest, and are ignored."
+icon = "GFX_focus_generic_strike_at_democracy3"
+x = 9
+y = 4
+requires = ["dsa_cal_citizen_deputies"]
+exclusive = ["dsa_cal_repeal_the_land_laws", "dsa_cal_end_the_repatriation_trains"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_stability = -0.05
+add_ideas = dsa_cal_exclusion_spirit
+custom_effect_tooltip = dsa_tt_cal_lasting
+every_country = {
+	limit = { OR = { tag = JAP tag = MEX } }
+	add_opinion_modifier = { target = ROOT modifier = dsa_cal_exclusion }
+}
+"""
+
+[[focus]]
+id = "dsa_cal_national_state"
+name = "The California National State"
+desc = "The growers thought they could use the uniformed men from the Deutsches Haus as they used the deputies. Hermann Schwinn of the Bund's western district thought the same of them. When the Silver Shirts and the Bund's guards take the capitol, the police stand aside, and Merriam leaves for Nevada that night."
+icon = "GFX_focus_ITA_generic_fascist_workers"
+x = 9
+y = 5
+requires = ["dsa_cal_land_laws_enforced"]
+filters = ["POLITICAL"]
+available = """
+date > 1937.6.1
+OR = {
+	has_government = fascism
+	fascism > 0.3
+}
+"""
+ai = 5
+reward = """
+set_politics = { ruling_party = fascism elections_allowed = no }
+dsa_cal_hermann_schwinn_arrives = yes
+promote_character = dsa_cal_hermann_schwinn
+if = {
+	limit = { has_character = dsa_cal_frank_merriam }
+	retire_character = dsa_cal_frank_merriam
+}
+custom_effect_tooltip = dsa_tt_cal_merriam_exile
+add_ideas = dsa_cal_national_state_spirit
+"""
+
+[[focus]]
+id = "dsa_cal_silver_legion"
+name = "The Silver Legion"
+desc = "In 1934 a congressional committee heard that the San Diego Silver Shirts meant to seize City Hall and were looking for stolen Army rifles. Willard Kemp's men are given the rifles now, from the Guard's armouries, and the name of a militia."
+icon = "GFX_focus_CZE_unify_the_fascist_parties"
+x = 9
+y = 6
+requires = ["dsa_cal_national_state"]
+filters = ["ARMY_XP", "MANPOWER"]
+ai = 5
+reward = """
+army_experience = 15
+add_manpower = 3000
+add_stability = -0.05
+"""
+
+# ---- The Pacific Workers' Commonwealth (communist): the waterfront and the fields ----
+
+[[focus]]
+id = "dsa_cal_waterfront_left"
+name = "The Waterfront Left"
+desc = "Harry Bridges chaired the strike committee of 1934, and the longshoremen won. The employers call him a Communist; he says he is not, and the party says it does not matter. On the San Francisco waterfront nothing moves without the union's leave, and the party means to be where the union is."
+icon = "GFX_focus_generic_red_flags"
+x = 13
+y = 1
+cost = 7
+requires = ["dsa_cal_california_republic"]
+exclusive = ["dsa_cal_merriams_republicans", "dsa_cal_california_first", "dsa_cal_associated_farmers"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 2
+modifier = { factor = 5 has_government = communism }
+"""
+reward = """
+add_popularity = { ideology = communism popularity = 0.05 }
+dsa_movements_boost_communism = yes
+"""
+
+[[focus]]
+id = "dsa_cal_secretary_returns"
+name = "The Secretary Returns"
+desc = "William Schneiderman has come back from a year in the Soviet Union to be the party's state secretary, and Anita Whitney, of an old San Francisco family and once convicted under the syndicalism law, is its chair. They have a few hundred members and a plan to lead a movement that is not theirs."
+icon = "GFX_focus_generic_soviet_politics"
+x = 13
+y = 2
+requires = ["dsa_cal_waterfront_left"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+dsa_cal_william_schneiderman_arrives = yes
+add_popularity = { ideology = communism popularity = 0.05 }
+"""
+
+[[focus]]
+id = "dsa_cal_cannery_workers"
+name = "The Cannery and Agricultural Workers"
+desc = "The Cannery and Agricultural Workers' Industrial Union led twenty-four strikes and 37,500 pickers in 1933, until the growers shot into its meeting at Pixley and the state jailed Pat Chambers and Caroline Decker. The organisers go back into the fields."
+icon = "GFX_focus_generic_workers_and_farmers_rise"
+x = 13
+y = 3
+requires = ["dsa_cal_secretary_returns"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.05 }
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_cal_second_general_strike"
+name = "The Second General Strike"
+desc = "In July 1934 a hundred and fifty thousand workers stopped San Francisco for four days. This time the Labor Council does not call it off, and the strike spreads down the coast to San Pedro and up the valley to the canneries."
+icon = "GFX_focus_NOR_a_resurgent_labor_movement"
+x = 13
+y = 4
+requires = ["dsa_cal_cannery_workers"]
+filters = ["POLITICAL"]
+available = "date > 1937.1.1"
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.10 }
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_cal_pacific_workers_commonwealth"
+name = "The Pacific Workers' Commonwealth"
+desc = "The strike committees take the ports and then the capitol, and Schneiderman's party, which built none of them, proclaims a Pacific Workers' Commonwealth in their name. Merriam escapes to Reno. Whether the longshoremen will take orders from the party is another question."
+icon = "GFX_focus_generic_red_flags"
+x = 13
+y = 5
+requires = ["dsa_cal_second_general_strike"]
+filters = ["POLITICAL"]
+available = """
+date > 1938.1.1
+OR = {
+	has_government = communism
+	communism > 0.3
+}
+"""
+ai = 5
+reward = """
+set_politics = { ruling_party = communism elections_allowed = no }
+dsa_cal_william_schneiderman_arrives = yes
+promote_character = dsa_cal_william_schneiderman
+if = {
+	limit = { has_character = dsa_cal_frank_merriam }
+	retire_character = dsa_cal_frank_merriam
+}
+custom_effect_tooltip = dsa_tt_cal_merriam_exile
+"""
+
+[[focus]]
+id = "dsa_cal_union_runs_the_ports"
+name = "The Union Runs the Ports"
+desc = "The docks, the canneries and the oil fields pass to their workers' councils. The shipping lines move to Vancouver and the bankers to Phoenix, and the growers burn what they cannot ship."
+icon = "GFX_focus_GER_proletarian_dictatorship"
+x = 13
+y = 6
+requires = ["dsa_cal_pacific_workers_commonwealth"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+add_ideas = dsa_workers_commonwealth_spirit
+add_stability = -0.05
+"""
+
+# ============================================================== BLOODY THURSDAY ====
+
+[[focus]]
+id = "dsa_cal_bloody_thursday"
+name = "Bloody Thursday"
+desc = "On 5 July 1934 the San Francisco police killed two men on the waterfront, Howard Sperry and Nick Bordoise, and the governor sent in the Guard that night. The union won its arbitration in October. The employers have not forgotten, and neither has the waterfront."
+icon = "GFX_focus_NOR_a_resurgent_labor_movement"
+x = 18
+y = 0
+filters = ["POLITICAL"]
+ai = 15
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_cal_recognise_the_longshoremen"
+name = "Recognise the Longshoremen"
+desc = "The arbitration gave the union most of what it asked, the hiring hall above all. Make it law: the union hires, the employers pay, and the Guard stays out of the waterfront."
+icon = "GFX_focus_ITA_workers_unions"
+x = 17
+y = 1
+requires = ["dsa_cal_bloody_thursday"]
+exclusive = ["dsa_cal_industrial_association"]
+filters = ["STABILITY", "INDUSTRY"]
+ai_raw = """
+base = 10
+modifier = { factor = 0.2 has_government = fascism }
+"""
+reward = """
+add_political_power = -50
+add_ideas = dsa_cal_hiring_halls_spirit
+add_to_variable = { var = dsa_mv_industrial_unions value = 10 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+subtract_from_variable = { var = dsa_mv_business_federation value = 5 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_cal_industrial_association"
+name = "The Industrial Association"
+desc = "The employers' Industrial Association opened the port with strikebreakers in 1934, and its agents rode with the police on the raids of 17 July. Give it the waterfront back: open shop, company hiring, and the Guard at the pier gates."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 19
+y = 1
+requires = ["dsa_cal_bloody_thursday"]
+exclusive = ["dsa_cal_recognise_the_longshoremen"]
+filters = ["INDUSTRY"]
+ai_raw = """
+base = 4
+modifier = { factor = 5 has_government = fascism }
+modifier = { factor = 0 has_government = communism }
+"""
+reward = """
+add_political_power = 50
+add_ideas = dsa_cal_open_shop_spirit
+subtract_from_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_business_federation value = 5 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_cal_coastwide_agreement"
+name = "A Coastwide Agreement"
+desc = "In 1934 the longshoremen shut every port from Seattle to San Diego at once. One agreement for the whole coast, signed in Portland and Seattle as well as in San Francisco, would end the fight in every port together."
+icon = "GFX_goal_generic_improve_relations"
+x = 18
+y = 2
+requires_any = ["dsa_cal_recognise_the_longshoremen", "dsa_cal_industrial_association"]
+filters = ["STABILITY", "INTERNATIONAL_TRADE"]
+ai = 10
+reward = """
+add_stability = 0.03
+every_country = {
+	limit = { OR = { tag = ORE tag = WSH } }
+	add_opinion_modifier = { target = ROOT modifier = dsa_cal_coastwide }
+}
+"""
+
+# ============================================================== ROUTE 66 ====
+
+[[focus]]
+id = "dsa_cal_route_66"
+name = "Route 66"
+desc = "A quarter of a million people have come over the passes from Oklahoma, Texas, Arkansas and Missouri since the dust began to blow, and more come every week down Route 66 and up Highway 99. The valleys need pickers. Los Angeles wants the borders shut."
+icon = "GFX_focus_generic_immigration"
+x = 24
+y = 0
+filters = ["POLITICAL"]
+ai = 15
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_cal_close_the_state_lines"
+name = "Close the State Lines"
+desc = "Chief Davis sent 136 Los Angeles policemen to sixteen crossings in February, and the attorney general called it illegal. Make it lawful: the Highway Patrol on every road from Arizona, Nevada and Oregon, and no one without means let in."
+icon = "GFX_focus_AFG_border_guards"
+x = 23
+y = 1
+requires = ["dsa_cal_route_66"]
+exclusive = ["dsa_cal_camps_for_the_migrants"]
+filters = ["STABILITY"]
+ai_raw = """
+base = 4
+modifier = { factor = 5 has_government = fascism }
+"""
+reward = """
+add_ideas = dsa_cal_border_patrol_spirit
+every_country = {
+	limit = { OR = { tag = ARZ tag = NEV tag = ORE tag = OKL tag = TEX tag = ARK } }
+	add_opinion_modifier = { target = ROOT modifier = dsa_cal_state_lines_closed }
+}
+add_to_variable = { var = dsa_mv_far_right value = 5 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_cal_camps_for_the_migrants"
+name = "Camps for the Migrants"
+desc = "Two hundred thousand people follow the crops from the Imperial Valley to the Sacramento, sleeping in ditch-bank camps. The State Relief Administration builds camps with water, latrines and a school tent, paid for with state bonds, and lets the newcomers stay."
+icon = "GFX_focus_generic_low_cost_housing"
+x = 25
+y = 1
+requires = ["dsa_cal_route_66"]
+exclusive = ["dsa_cal_close_the_state_lines"]
+filters = ["STABILITY", "MANPOWER"]
+ai = 10
+reward = """
+add_political_power = -50
+add_ideas = dsa_cal_migrant_camps_spirit
+"""
+
+[[focus]]
+id = "dsa_cal_repeal_the_indigent_act"
+name = "Repeal the Indigent Act"
+desc = "It is a misdemeanour under state law to bring a poor man who lives elsewhere into California, even one's own brother. Repeal it, and tell the neighbouring states that their people are not criminals for crossing a line."
+icon = "GFX_goal_generic_improve_relations"
+x = 24
+y = 2
+requires_any = ["dsa_cal_close_the_state_lines", "dsa_cal_camps_for_the_migrants"]
+filters = ["STABILITY"]
+ai = 8
+reward = """
+add_political_power = -25
+every_country = {
+	limit = { OR = { tag = ARZ tag = NEV tag = ORE tag = OKL tag = TEX tag = ARK } }
+	add_opinion_modifier = { target = ROOT modifier = dsa_cal_indigent_act_repealed }
+}
+"""
+
+# ============================================================== WHO IS A CALIFORNIAN? ====
+
+[[focus]]
+id = "dsa_cal_repeal_the_land_laws"
+name = "Repeal the Alien Land Laws"
+desc = "Governor Johnson signed the first alien land law in 1913, and the voters closed its loopholes in 1920 by three to one. Repeal both. The Native Sons of the Golden West will call it treason, and the Japanese consul general, who protested in 1913, will call it overdue."
+icon = "GFX_focus_generic_land_reclamation"
+x = 28
+y = 0
+exclusive = ["dsa_cal_land_laws_enforced"]
+filters = ["STABILITY"]
+ai = 5
+reward = """
+add_political_power = -75
+add_stability = -0.03
+if = {
+	limit = { country_exists = JAP }
+	JAP = { add_opinion_modifier = { target = ROOT modifier = dsa_cal_land_laws_repealed } }
+}
+"""
+
+[[focus]]
+id = "dsa_cal_end_the_repatriation_trains"
+name = "End the Repatriation Trains"
+desc = "Since 1930 the Los Angeles relief offices have paid for train tickets to Mexico, and a fifth of the state's Mexicans had gone by 1932, many of the children born here. Stop the trains, and tell the counties that a citizen is a citizen whatever his parents' language."
+icon = "GFX_focus_generic_railroad"
+x = 30
+y = 0
+exclusive = ["dsa_cal_land_laws_enforced"]
+filters = ["STABILITY"]
+ai = 8
+reward = """
+add_political_power = -50
+if = {
+	limit = { country_exists = MEX }
+	MEX = { add_opinion_modifier = { target = ROOT modifier = dsa_cal_trains_ended } }
+}
+"""
+
+[[focus]]
+id = "dsa_cal_disband_the_deputies"
+name = "Disband the Growers' Deputies"
+desc = "Revoke the badges of the growers' deputies, close the Associated Farmers' blacklist and repeal the criminal syndicalism law that sent Anita Whitney and the cannery organisers to court. The Southern Pacific will remember it."
+icon = "GFX_focus_generic_sympathetic_judges"
+x = 32
+y = 0
+exclusive = ["dsa_cal_citizen_deputies"]
+filters = ["STABILITY"]
+ai = 8
+reward = """
+add_political_power = -50
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+subtract_from_variable = { var = dsa_mv_business_federation value = 5 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+custom_effect_tooltip = dsa_tt_cal_salinas
+"""
+
+[[focus]]
+id = "dsa_cal_equal_before_the_law"
+name = "Equal before the Law"
+desc = "In 1931 the parents of Lemon Grove sued their school board for sending their children to a separate building, and won. Write the ruling into the law for every school and every county: no separate schools, no separate rights."
+icon = "GFX_focus_CHL_endorse_the_constitution"
+x = 30
+y = 1
+requires = ["dsa_cal_repeal_the_land_laws", "dsa_cal_end_the_repatriation_trains", "dsa_cal_disband_the_deputies"]
+filters = ["STABILITY", "MANPOWER"]
+ai = 8
+reward = "add_ideas = dsa_cal_equal_before_the_law_spirit"
+
+[[focus]]
+id = "dsa_cal_claims_of_1928"
+name = "The Claims of 1928"
+desc = "The treaties of 1851 were never ratified, and in 1928 Congress let California sue the United States for the lost lands on behalf of 23,542 enrolled California Indians. The defendant no longer exists. The claim is the republic's to pay, or to refuse."
+icon = "GFX_goal_generic_consumer_goods"
+x = 32
+y = 1
+filters = ["STABILITY"]
+ai = 5
+reward = """
+add_political_power = -75
+add_stability = 0.03
+"""
+
+# ============================================================== WATER AND POWER ====
+
+[[focus]]
+id = "dsa_cal_central_valley_project"
+name = "The Central Valley Project"
+desc = "The legislature passed the Central Valley Project Act in August 1933 and the voters confirmed it that December, for 170 million dollars in bonds that nobody would buy. With no Bureau of Reclamation to take it over, the republic must sell its own bonds and build the dams on the Sacramento and the canals to the San Joaquin."
+icon = "GFX_focus_generic_land_reclamation"
+x = 35
+y = 0
+cost = 15
+filters = ["INDUSTRY", "STABILITY"]
+ai = 15
+reward = """
+add_political_power = -50
+add_stability = 0.05
+if = {
+	limit = { 378 = { is_owned_and_controlled_by = ROOT } }
+	378 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_cal_bay_bridges"
+name = "The Bay Bridges"
+desc = "The Bay Bridge to Oakland was begun in 1933 on a loan from the Reconstruction Finance Corporation, and the Golden Gate on district bonds that only Giannini's bank would buy. Both are half done. Finish them, and the Bay Area becomes one city."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 37
+y = 0
+filters = ["INDUSTRY"]
+ai = 15
+reward = """
+if = {
+	limit = { 1170 = { is_owned_and_controlled_by = ROOT } }
+	1170 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+custom_effect_tooltip = dsa_tt_cal_golden_gate
+"""
+
+[[focus]]
+id = "dsa_cal_roads_for_the_far_north"
+name = "Roads for the Far North"
+desc = "Siskiyou, Del Norte and Modoc say Sacramento takes their taxes and builds nothing north of Redding. Build the roads up the Klamath and over to the coast before somebody up there thinks of a state of their own."
+icon = "GFX_focus_generic_road_investment"
+x = 36
+y = 1
+requires = ["dsa_cal_bay_bridges"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 8
+reward = """
+if = {
+	limit = { 1174 = { is_owned_and_controlled_by = ROOT } }
+	1174 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+subtract_from_variable = { var = dsa_mv_jefferson value = 10 }
+clamp_variable = { var = dsa_mv_jefferson min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_cal_parker_dam"
+name = "Parker Dam"
+desc = "The Metropolitan Water District began Parker Dam on the Colorado in 1934, with one end on Arizona's bank. Governor Moeur sent his Guard to stop the work, and there is no Supreme Court left to tell him to withdraw. Southern California's water depends on what Sacramento does next."
+icon = "GFX_focus_generic_hydroelectric_energy"
+x = 39
+y = 0
+filters = ["POLITICAL"]
+ai = 15
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_cal_talk_with_phoenix"
+name = "Talk with Phoenix"
+desc = "Arizona never signed the river compact and wants water of its own. Offer Phoenix a share of the dam's power and a canal of its own in return for its consent, and a commission of both states to run the river."
+icon = "GFX_goal_generic_improve_relations"
+x = 38
+y = 1
+requires = ["dsa_cal_parker_dam"]
+exclusive = ["dsa_cal_guard_the_dam"]
+filters = ["POLITICAL"]
+available = """
+country_exists = ARZ
+NOT = { has_war_with = ARZ }
+NOT = { has_global_flag = dsa_dsp_parker_dam_settled }
+"""
+ai = 15
+reward = """
+ARZ = { country_event = { id = dsa_cal.9 days = 1 } }
+custom_effect_tooltip = dsa_tt_cal_offer_arz
+"""
+
+[[focus]]
+id = "dsa_cal_guard_the_dam"
+name = "Guard the Dam"
+desc = "Arizona's Guardsmen came to the river under martial law. California's can come too. The dam will be finished, and the men on the east bank can watch it being finished."
+icon = "GFX_goal_generic_more_territorial_claims"
+x = 40
+y = 1
+requires = ["dsa_cal_parker_dam"]
+exclusive = ["dsa_cal_talk_with_phoenix"]
+filters = ["WAR_SUPPORT"]
+ai = 5
+reward = """
+add_war_support = 0.03
+army_experience = 5
+if = {
+	limit = { country_exists = ARZ }
+	ARZ = { add_opinion_modifier = { target = ROOT modifier = dsa_cal_dam_guarded } }
+}
+custom_effect_tooltip = dsa_tt_cal_disputes
+"""
+
+[[focus]]
+id = "dsa_cal_colorado_treaty"
+name = "A Colorado Treaty"
+desc = "The Imperial Valley drinks through the Alamo Canal, which runs through Mexico, and the river talks of 1930 failed. Offer whoever holds Mexicali a treaty on the Colorado's water, and an end to the quarrel over the Los Angeles company's lands there."
+icon = "GFX_focus_generic_treaty"
+x = 39
+y = 2
+requires_any = ["dsa_cal_talk_with_phoenix", "dsa_cal_guard_the_dam"]
+filters = ["POLITICAL", "INTERNATIONAL_TRADE"]
+available = """
+any_country = { owns_state = 484 NOT = { tag = ROOT } NOT = { has_war_with = ROOT } }
+NOT = { has_global_flag = dsa_fx_colorado_settled }
+"""
+ai = 10
+reward = """
+every_country = {
+	limit = { owns_state = 484 NOT = { tag = ROOT } }
+	country_event = { id = dsa_cal.12 days = 1 }
+}
+custom_effect_tooltip = dsa_tt_cal_offer_mex
+"""
+
+# ============================================================== PRODUCTION FOR USE ====
+
+[[focus]]
+id = "dsa_cal_end_poverty"
+name = "End Poverty in California"
+desc = "Upton Sinclair's plan won the Democratic nomination in 1934 and nearly a million readers for his paper. It lost the election, not the argument: with no relief from Washington, the idle farms and idle factories are still there, and so are the idle men."
+icon = "GFX_focus_generic_workers"
+x = 58
+y = 1
+requires = ["dsa_the_great_collapse"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_cal_production_for_use"
+name = "Production for Use"
+desc = "A state land authority to take over idle farms, a production authority to run idle factories as cooperatives, and a state money to pay the people who work in them. The banks and the studios fought it in 1934 with everything they had. They will fight it again."
+icon = "GFX_focus_generic_self_management"
+x = 57
+y = 2
+requires = ["dsa_cal_end_poverty"]
+exclusive = ["dsa_cal_bank_of_america_programme"]
+filters = ["INDUSTRY", "STABILITY"]
+ai_raw = """
+base = 5
+modifier = { factor = 3 has_completed_focus = dsa_cal_waterfront_left }
+modifier = { factor = 0 has_government = fascism }
+"""
+reward = """
+add_political_power = -50
+add_ideas = dsa_cal_production_for_use_spirit
+add_to_variable = { var = dsa_mv_production_for_use value = 10 }
+clamp_variable = { var = dsa_mv_production_for_use min = 0 max = 100 }
+subtract_from_variable = { var = dsa_mv_business_federation value = 10 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_cal_bank_of_america_programme"
+name = "The Bank of America Programme"
+desc = "A. P. Giannini's Bank of America has more than four hundred branches in the state and bought the Golden Gate bonds when nobody else would. He financed Merriam against Sinclair. Let the bank lend the republic back to work, at a profit."
+icon = "GFX_focus_CHL_strengthen_the_central_bank"
+x = 59
+y = 2
+requires = ["dsa_cal_end_poverty"]
+exclusive = ["dsa_cal_production_for_use"]
+filters = ["INDUSTRY", "INTERNATIONAL_TRADE"]
+ai_raw = """
+base = 10
+modifier = { factor = 0 has_government = communism }
+"""
+reward = """
+add_ideas = dsa_cal_bank_of_america_spirit
+add_to_variable = { var = dsa_mv_business_federation value = 5 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+subtract_from_variable = { var = dsa_mv_production_for_use value = 5 }
+clamp_variable = { var = dsa_mv_production_for_use min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_cal_land_colonies"
+name = "The Land Colonies"
+desc = "The land authority settles the unemployed on idle farms as cooperative colonies, with seed and tools from the state. The growers call them Soviet farms. The families on them call them the first work they have had in years."
+icon = "GFX_focus_generic_farmland"
+x = 57
+y = 3
+requires = ["dsa_cal_production_for_use"]
+filters = ["STABILITY", "MANPOWER"]
+ai = 8
+reward = """
+add_stability = 0.03
+add_manpower = 3000
+"""
+
+[[focus]]
+id = "dsa_cal_thirty_every_thursday"
+name = "Thirty Dollars Every Thursday"
+desc = "Dr Townsend's clubs want two hundred dollars a month for everyone over sixty, and the Ham and Eggs men thirty dollars every Thursday in state warrants. Pay a pension in warrants the state will redeem, smaller than either, and take the movement's wind away."
+icon = "GFX_focus_generic_welfare"
+x = 59
+y = 3
+requires_any = ["dsa_cal_production_for_use", "dsa_cal_bank_of_america_programme"]
+filters = ["STABILITY"]
+ai = 8
+reward = """
+add_ideas = dsa_cal_pension_warrants_spirit
+subtract_from_variable = { var = dsa_mv_townsend value = 10 }
+clamp_variable = { var = dsa_mv_townsend min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ============================================================== BLACK GOLD OF THE COAST ====
+
+[[focus]]
+id = "dsa_cal_black_gold_of_the_coast"
+name = "Black Gold of the Coast"
+desc = "Long Beach, Huntington Beach, Santa Fe Springs and Dominguez put out more than two hundred million barrels last year, and the derricks stand in back gardens from Signal Hill to the sea. The oil is the one thing California has more of than it needs."
+icon = "GFX_focus_generic_offshore_oil_rig"
+x = 64
+y = 3
+requires = ["dsa_charter_a_state_bank"]
+filters = ["INDUSTRY"]
+ai = 15
+reward = """
+if = {
+	limit = { 1171 = { is_owned_and_controlled_by = ROOT } }
+	1171 = { add_resource = { type = oil amount = 8 } }
+}
+"""
+
+[[focus]]
+id = "dsa_cal_elk_hills"
+name = "The Elk Hills Reserve"
+desc = "The Navy kept the Elk Hills field in Kern County in the ground against the day the fleet would need it. The fleet is California's, and so is the field."
+icon = "GFX_focus_INS_work_with_oil_barons"
+x = 65
+y = 4
+requires = ["dsa_cal_black_gold_of_the_coast"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+if = {
+	limit = { 378 = { is_owned_and_controlled_by = ROOT } }
+	378 = { add_resource = { type = oil amount = 6 } }
+}
+"""
+
+[[focus]]
+id = "dsa_cal_hundred_octane"
+name = "The Hundred-Octane Programme"
+desc = "Jimmy Doolittle runs Shell's aviation department and has talked the company into making hundred-octane fuel, which no air force yet asks for. California's will."
+icon = "GFX_goal_generic_oil_refinery"
+x = 63
+y = 4
+requires = ["dsa_cal_black_gold_of_the_coast"]
+filters = ["INDUSTRY", "AIR_XP"]
+ai = 10
+reward = """
+air_experience = 10
+if = {
+	limit = {
+		1171 = {
+			is_owned_and_controlled_by = ROOT
+			free_building_slots = { building = synthetic_refinery size > 0 }
+		}
+	}
+	1171 = { add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes } }
+}
+else = {
+	random_owned_controlled_state = {
+		limit = { free_building_slots = { building = synthetic_refinery size > 0 } }
+		add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+	}
+}
+"""
+
+[[focus]]
+id = "dsa_cal_pine_creek"
+name = "Tungsten at Pine Creek"
+desc = "The Atolia diggings are nearly worked out, but the Pine Creek mine near Bishop has lain idle on a mountain of tungsten ore. Help the new owners develop it, and the republic has a metal every armourer wants."
+icon = "GFX_focus_generic_tungsten"
+x = 66
+y = 3
+requires = ["dsa_charter_a_state_bank"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+if = {
+	limit = { 1172 = { is_owned_and_controlled_by = ROOT } }
+	1172 = { add_resource = { type = tungsten amount = 4 } }
+}
+"""
+
+# ============================================================== THE STUDIOS ====
+
+[[focus]]
+id = "dsa_cal_the_studios"
+name = "The Studios"
+desc = "In 1934 Louis B. Mayer docked his staff's pay to fight Sinclair, and the studios made newsreels of tramps pouring over the border to vote for him. It was the first campaign of its kind. The republic can hire the same men to tell its own story."
+icon = "GFX_goal_generic_propaganda"
+x = 69
+y = 1
+requires = ["dsa_the_great_collapse"]
+filters = ["WAR_SUPPORT"]
+ai = 10
+reward = "add_war_support = 0.05"
+
+[[focus]]
+id = "dsa_cal_lewis_network"
+name = "The Lewis Network"
+desc = "Since 1933 Leon Lewis, a Los Angeles lawyer, has run informants inside the city's Nazi and Silver Shirt groups with money from the studio heads, and has uncovered at least one plot to murder local officials. Give his network the state's warrant."
+icon = "GFX_goal_generic_intelligence_exchange"
+x = 69
+y = 2
+requires = ["dsa_cal_the_studios"]
+filters = ["POLITICAL"]
+available = "NOT = { has_government = fascism }"
+ai = 10
+reward = """
+add_political_power = 25
+subtract_from_variable = { var = dsa_mv_far_right value = 10 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ============================================================== THE SUNSHINE DIVISION ====
+
+[[focus]]
+id = "dsa_cal_barrows_division"
+name = "Barrows's Division"
+desc = "David Barrows was president of the University of California before he commanded the 40th Division, and he led it onto the San Francisco waterfront in 1934. The Sunshine Division wears a gold sun on blue. Its regiments are thin and its rifles old."
+icon = "GFX_goal_generic_allies_build_infantry"
+x = 86
+y = 1
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["ARMY_XP"]
+ai = 15
+reward = """
+army_experience = 15
+add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 producer = CAL }
+"""
+
+[[focus]]
+id = "dsa_cal_presidio"
+name = "The Presidio"
+desc = "The Ninth Corps Area kept its headquarters at the Presidio of San Francisco, with the 30th Infantry in its barracks and the plans for the defence of the whole West Coast in its safes. Pay the garrison and open the gates."
+icon = "GFX_goal_generic_position_armies"
+x = 88
+y = 1
+requires = ["dsa_recruit_the_regulars"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = """
+dsa_fi_open_presidio_of_san_francisco = yes
+army_experience = 15
+"""
+
+[[focus]]
+id = "dsa_cal_eleventh_cavalry"
+name = "The Eleventh Cavalry"
+desc = "The 11th Cavalry rode the Mexican border from the Presidio of Monterey. Lieutenant Colonel George Patton, whose father was district attorney of Los Angeles County, is on staff duty in Hawaii, and would come home to lead it."
+icon = "GFX_goal_generic_cavalry"
+x = 88
+y = 2
+requires = ["dsa_cal_presidio"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = """
+dsa_cal_george_patton_arrives = yes
+army_experience = 10
+"""
+
+[[focus]]
+id = "dsa_cal_harbour_defences"
+name = "The Harbour Defences"
+desc = "The 6th Coast Artillery holds the Golden Gate from Fort Winfield Scott, and the 3rd holds Fort MacArthur at San Pedro and Fort Rosecrans at San Diego, both at caretaker strength. Man the batteries and mount new guns."
+icon = "GFX_focus_generic_coastal_fort"
+x = 90
+y = 1
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = """
+if = {
+	limit = { 1170 = { is_owned_and_controlled_by = ROOT } }
+	1170 = { add_building_construction = { type = coastal_bunker level = 2 province = 9671 instant_build = yes } }
+}
+if = {
+	limit = { 1171 = { is_owned_and_controlled_by = ROOT } }
+	1171 = { add_building_construction = { type = coastal_bunker level = 2 province = 9814 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_cal_benicia_arsenal"
+name = "Benicia Arsenal"
+desc = "Benicia on the Carquinez Strait has been the Army's ordnance depot for the West since 1851. It makes nothing, but its magazines hold the rifles and the shells of every post from Seattle to San Diego."
+icon = "GFX_goal_generic_small_arms"
+x = 90
+y = 2
+requires = ["dsa_cal_harbour_defences"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = """
+dsa_fi_open_benicia_arsenal = yes
+add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 producer = CAL }
+"""
+
+# ============================================================== THE PACIFIC FLEET ====
+
+[[focus]]
+id = "dsa_cal_battle_force"
+name = "The Battle Force"
+desc = "By 1934 the anchorage at San Pedro held sixteen battleships and carriers, fourteen cruisers and sixteen support ships, the battle line of the old United States Fleet. It is California's now: the strongest navy in North America, and the most expensive."
+icon = "GFX_goal_generic_navy_battleship"
+x = 95
+y = 1
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["NAVY_XP"]
+ai = 20
+reward = "navy_experience = 25"
+
+[[focus]]
+id = "dsa_cal_keep_the_battle_line"
+name = "Keep the Battle Line"
+desc = "Keep every battleship in commission, the California at their head, and pay for the oil and the crews out of the state's own revenue. No other state can challenge us at sea, and every one of them knows it."
+icon = "GFX_focus_generic_navy_battleship2"
+x = 93
+y = 2
+requires = ["dsa_cal_battle_force"]
+exclusive = ["dsa_cal_lay_up_the_battleships"]
+filters = ["NAVY_XP"]
+ai_raw = """
+base = 15
+modifier = { factor = 0.5 has_completed_focus = dsa_cal_no_entangling_leagues }
+"""
+reward = """
+add_political_power = -75
+add_ideas = dsa_cal_battle_line_spirit
+"""
+
+[[focus]]
+id = "dsa_cal_lay_up_the_battleships"
+name = "Lay Up the Old Battleships"
+desc = "San Diego already keeps scores of destroyers laid up in reserve. Put the oldest battleships beside them, with skeleton crews and their guns greased, and keep the carriers and the cruisers at sea. The money goes to the valleys."
+icon = "GFX_goal_generic_construct_naval_dockyard"
+x = 97
+y = 2
+requires = ["dsa_cal_battle_force"]
+exclusive = ["dsa_cal_keep_the_battle_line"]
+filters = ["POLITICAL"]
+ai = 8
+reward = """
+add_political_power = 100
+add_ideas = dsa_cal_reserve_fleet_spirit
+"""
+
+[[focus]]
+id = "dsa_cal_mare_island"
+name = "Mare Island"
+desc = "Mare Island Navy Yard at Vallejo built the cruisers Chicago and San Francisco and the submarine Nautilus, and has the submarines Pompano and Sturgeon on its ways. Pay its men, and it will build and repair for California."
+icon = "GFX_goal_generic_construct_naval_dockyard"
+x = 93
+y = 3
+requires_any = ["dsa_cal_keep_the_battle_line", "dsa_cal_lay_up_the_battleships"]
+filters = ["INDUSTRY", "NAVY_XP"]
+ai = 15
+reward = """
+dsa_fi_open_mare_island_navy_yard = yes
+navy_experience = 10
+"""
+
+[[focus]]
+id = "dsa_cal_destroyer_base"
+name = "The Destroyer Base"
+desc = "The destroyer base at San Diego has kept a reserve of laid-up destroyers since 1922, and North Island beside it is home to the carriers' air groups. Open the base, and the reserve can be brought back to life."
+icon = "GFX_focus_generic_destroyer"
+x = 95
+y = 3
+requires_any = ["dsa_cal_keep_the_battle_line", "dsa_cal_lay_up_the_battleships"]
+filters = ["NAVY_XP"]
+ai = 15
+reward = """
+dsa_fi_open_san_diego_naval_base = yes
+navy_experience = 15
+"""
+
+[[focus]]
+id = "dsa_cal_fleet_marine_force"
+name = "The Fleet Marine Force"
+desc = "General McDougal brought the Fleet Marine Force's headquarters to San Diego in August 1935, with the 2nd Marine Brigade. They train to land on beaches. California has a long coast and islands beyond it."
+icon = "GFX_goal_generic_amphibious_assault"
+x = 95
+y = 4
+requires = ["dsa_cal_destroyer_base"]
+filters = ["ARMY_XP", "NAVY_XP"]
+ai = 10
+reward = """
+army_experience = 10
+navy_experience = 10
+add_manpower = 2000
+"""
+
+[[focus]]
+id = "dsa_cal_reeves_carriers"
+name = "Reeves's Carriers"
+desc = "Admiral Reeves learned to fly with the Langley's pilots, commanded the carriers and wrote the tactics that sent them out ahead of the battle line. Lexington and Saratoga anchor at San Pedro; Ranger is new. Build the navy around them."
+icon = "GFX_goal_generic_navy_carrier"
+x = 97
+y = 3
+requires_any = ["dsa_cal_keep_the_battle_line", "dsa_cal_lay_up_the_battleships"]
+filters = ["RESEARCH", "NAVY_XP"]
+ai = 12
+reward = """
+add_tech_bonus = { name = dsa_cal_reeves_carriers bonus = 1.0 uses = 1 category = cv_tech }
+add_doctrine_cost_reduction = {
+	name = dsa_cal_reeves_carriers
+	cost_reduction = 0.5
+	uses = 1
+	category = naval_doctrine
+}
+"""
+
+[[focus]]
+id = "dsa_cal_admiral_from_ukiah"
+name = "The Admiral from Ukiah"
+desc = "William Standley was born at Ukiah, commanded the battleship California, and has been Chief of Naval Operations since 1933. He was at the naval conference in London when the Union fell. A native son, he comes home to the fleet."
+icon = "GFX_goal_generic_navy_doctrines_tactics"
+x = 97
+y = 4
+requires = ["dsa_cal_reeves_carriers"]
+filters = ["NAVY_XP"]
+ai = 10
+reward = """
+dsa_cal_william_standley_arrives = yes
+navy_experience = 10
+"""
+
+# ============================================================== WINGS OVER THE COAST ====
+
+[[focus]]
+id = "dsa_cal_march_field"
+name = "March Field"
+desc = "March Field at Riverside holds the 1st Wing: the 17th Pursuit Group and the 19th and 7th Bombardment Groups, with Martin bombers and Boeing pursuits on the line. The pilots are waiting to learn who pays them."
+icon = "GFX_goal_generic_air_bomber"
+x = 102
+y = 1
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["AIR_XP"]
+ai = 15
+reward = """
+dsa_fi_open_march_field = yes
+air_experience = 25
+"""
+
+[[focus]]
+id = "dsa_cal_douglas"
+name = "Douglas at Santa Monica"
+desc = "Donald Douglas's works at Santa Monica build the DC-2 and the new DC-3 airliners, the B-18 bomber and the TBD torpedo plane. His engineers can build anything with wings that the republic can pay for."
+icon = "GFX_goal_generic_air_bomber"
+x = 100
+y = 2
+requires = ["dsa_cal_march_field"]
+filters = ["RESEARCH"]
+ai = 10
+reward = "add_tech_bonus = { name = dsa_cal_douglas bonus = 1.0 uses = 1 category = tactical_bomber }"
+
+[[focus]]
+id = "dsa_cal_consolidated"
+name = "Consolidated at San Diego"
+desc = "Consolidated moved from Buffalo to San Diego in September 1935, for the weather and the bay. Its first production flying boat goes into the water this year, and can patrol a thousand miles out to sea."
+icon = "GFX_goal_generic_air_naval_bomber"
+x = 102
+y = 2
+requires = ["dsa_cal_march_field"]
+filters = ["RESEARCH"]
+ai = 10
+reward = "add_tech_bonus = { name = dsa_cal_consolidated bonus = 1.0 uses = 1 category = naval_bomber }"
+
+[[focus]]
+id = "dsa_cal_northrop"
+name = "Northrop at El Segundo"
+desc = "Jack Northrop's company at El Segundo, backed by Douglas, has flown an attack plane and a dive bomber for the Army and the Navy. Both are now California's to order."
+icon = "GFX_goal_generic_CAS"
+x = 104
+y = 2
+requires = ["dsa_cal_march_field"]
+filters = ["RESEARCH"]
+ai = 10
+reward = "add_tech_bonus = { name = dsa_cal_northrop bonus = 1.0 uses = 1 category = cas_bomber }"
+
+[[focus]]
+id = "dsa_cal_arroyo_seco"
+name = "The Arroyo Seco"
+desc = "On 31 October 1936 three young men from von Karman's laboratory, Frank Malina, Jack Parsons and Edward Forman, fired a rocket motor in the dry wash of the Arroyo Seco above Pasadena. It ran for a few seconds, and they want money to make it run longer."
+icon = "GFX_goal_generic_secret_weapon"
+x = 102
+y = 3
+requires_any = ["dsa_cal_douglas", "dsa_cal_consolidated", "dsa_cal_northrop"]
+filters = ["RESEARCH"]
+available = "date > 1936.10.31"
+ai = 8
+reward = "add_tech_bonus = { name = dsa_cal_arroyo_seco bonus = 1.0 uses = 1 category = rocketry }"
+
+[[focus]]
+id = "dsa_cal_radiation_laboratory"
+name = "The Radiation Laboratory"
+desc = "Ernest Lawrence's cyclotrons at Berkeley smash atoms for the physicists of the whole world, and Robert Oppenheimer works beside him. The university has just made his laboratory a department of its own."
+icon = "GFX_focus_generic_nuclear_development"
+x = 104
+y = 4
+requires = ["dsa_state_university_research"]
+filters = ["RESEARCH"]
+available = "date > 1936.7.1"
+ai = 8
+reward = """
+dsa_cal_ernest_lawrence_arrives = yes
+add_tech_bonus = { name = dsa_cal_radiation_laboratory bonus = 1.0 uses = 1 category = nuclear }
+"""
+
+# ============================================================== THE PACIFIC ====
+
+[[focus]]
+id = "dsa_cal_fortieths_districts"
+name = "The Fortieth's Districts"
+desc = "The 40th Division was raised from California, Nevada and Utah, and its Nevada and Utah companies still carry its sun on their shoulders. Remind Carson City and Salt Lake City whose division they belong to."
+icon = "GFX_goal_generic_military_deal"
+x = 124
+y = 1
+requires = ["dsa_a_sovereign_state"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 10
+reward = """
+every_country = {
+	limit = { OR = { tag = NEV tag = UTA } }
+	add_opinion_modifier = { target = ROOT modifier = dsa_cal_fortieth }
+}
+"""
+
+[[focus]]
+id = "dsa_cal_pearl_harbor"
+name = "Pearl Harbor"
+desc = "Hawaii is the fleet's forward base, two thousand miles out, with the only dry dock in mid-ocean. Whoever governs it needs the fleet's custom as much as the fleet needs its harbour."
+icon = "GFX_focus_generic_western_pacific"
+x = 126
+y = 1
+requires = ["dsa_a_sovereign_state"]
+filters = ["NAVY_XP", "INTERNATIONAL_TRADE"]
+available = "country_exists = HAW"
+ai = 10
+reward = """
+HAW = { add_opinion_modifier = { target = ROOT modifier = dsa_cal_pearl_harbor_op } }
+navy_experience = 10
+"""
+
+[[focus]]
+id = "dsa_cal_pacific_understanding"
+name = "A Pacific Understanding"
+desc = "California has the largest Japanese community on the continent, the fishing village on Terminal Island beside the fleet, and the trade of Yokohama. Tokyo asks only that the battle line stay in harbour. Offer the consul general an understanding on the Pacific."
+icon = "GFX_focus_generic_western_pacific_agreement"
+x = 128
+y = 1
+requires = ["dsa_a_sovereign_state"]
+exclusive = ["dsa_cal_watch_on_the_pacific"]
+filters = ["INTERNATIONAL_TRADE"]
+available = "country_exists = JAP"
+ai = 5
+reward = """
+JAP = { add_opinion_modifier = { target = ROOT modifier = dsa_cal_pacific_understanding_op } }
+add_war_support = -0.03
+"""
+
+[[focus]]
+id = "dsa_cal_watch_on_the_pacific"
+name = "Watch on the Pacific"
+desc = "A Japanese naval officer posing as a language student bought the fleet's gunnery secrets from a former yeoman at San Pedro and sailed home before he could be arrested. The Japanese families of Terminal Island had nothing to do with it. Watch the officers in Tokyo, not the fishermen in San Pedro."
+icon = "GFX_goal_generic_intelligence_exchange"
+x = 130
+y = 1
+requires = ["dsa_a_sovereign_state"]
+exclusive = ["dsa_cal_pacific_understanding"]
+filters = ["NAVY_XP", "WAR_SUPPORT"]
+ai = 12
+reward = """
+if = {
+	limit = { country_exists = JAP }
+	JAP = { add_opinion_modifier = { target = ROOT modifier = dsa_cal_watch_on_the_pacific_op } }
+}
+navy_experience = 10
+add_war_support = 0.03
+"""
+
+[[focus]]
+id = "dsa_cal_pacific_navy"
+name = "A Pacific Navy"
+desc = "The 1934 strike showed that the ports of the coast stand or fall together. So do their navies. Offer every member of the league a share in the fleet's bases and a voice in where it sails."
+icon = "GFX_goal_generic_major_alliance"
+x = 124
+y = 2
+requires = ["dsa_convene_the_conference"]
+filters = ["NAVY_XP", "INTERNATIONAL_TRADE"]
+ai = 10
+reward = """
+navy_experience = 15
+every_country = {
+	limit = { is_in_faction_with = ROOT NOT = { tag = ROOT } }
+	add_opinion_modifier = { target = ROOT modifier = dsa_cal_pacific_navy_op }
+}
+custom_effect_tooltip = dsa_tt_cal_members_opinion
+"""
