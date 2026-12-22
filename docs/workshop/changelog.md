@@ -2,6 +2,11 @@
 
 Paste the newest entry into the Workshop change notes box when uploading.
 
+## 1.0.1 (draft)
+
+- The Philippines are independent from the start. They were still a colony of the old United States, which holds no land,
+  so a Japanese attack on Manila was a war on a country that no longer exists.
+
 ## 1.0.0 - the lower 48
 
 **Twenty-one more focus trees**, each with its own politics, economy, army and quarrels. The state's 0.9 events now play out
