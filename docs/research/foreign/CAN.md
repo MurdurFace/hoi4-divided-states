@@ -15,6 +15,12 @@ the US Commerce Department's 1936 survey of direct investment, and Wikipedia for
 Base-game facts come from the game files (version 1.20) and the parent session's adjacency check; the Alaska
 adjacency and the Southern Ontario to Ohio contact were computed for this dossier from provinces.bmp.
 
+> **Corrections, 22 December 2026.** The province dossiers in [docs/research/ca](../ca/) checked parts of this file and overrule it where they differ:
+> Quebec's population in 1931 was 2,874,255. Métis and Inuit were not under the Indian Act. The detective killed at Regina was Charles Millar.
+> Alderdice was born in Belfast. Walwyn took office in Newfoundland on 16 January 1936, so Anderson was governor on 1 January.
+> The Union Nationale was an alliance until 20 June 1936, when it became one party. The ruling against Ontario's Power Act is dated November 1936
+> by the Dictionary of Canadian Biography and 1937 by Wikipedia. British Columbia had its own police force.
+
 ## 1. Snapshot, January 1936
 - **Map regions (game state IDs), and the real provinces they cover.** The base game gives Canada 23 states. The
   province each covers is read from the state names and victory points; the boundaries are approximate.
