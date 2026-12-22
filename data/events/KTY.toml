@@ -1,0 +1,480 @@
+# Events for the Kentucky focus tree (data/focus/KTY.toml; docs/design/KTY_tree.md section 4). FROM is the country that
+# sent the event. The six episodes of the old history library (data/history/KTY.toml) are here now: events 1, 4, 5, 6,
+# 7 and 8. Seven are dated from game start (2, 3, 4, 5, 6, 7 and 10); the others come from focuses. The offers go to
+# other nations, whose players always decide; ai_chance only steers the AI. Movement strengths are the variables
+# dsa_mv_<movement> (docs/design/movements.md).
+
+namespace = "dsa_kty"
+
+[[on_action]]
+hook = "on_startup"
+effect = """
+if = {
+	limit = { country_exists = KTY }
+	KTY = {
+		country_event = { id = dsa_kty.2 days = 19 }
+		country_event = { id = dsa_kty.4 days = 218 }
+		country_event = { id = dsa_kty.3 days = 314 }
+		country_event = { id = dsa_kty.5 days = 389 }
+		country_event = { id = dsa_kty.10 days = 1369 }
+		country_event = { id = dsa_kty.6 days = 1652 }
+		country_event = { id = dsa_kty.7 days = 2343 }
+	}
+}
+"""
+
+# ---- One Hundred and Thirty-Three Boards: from the focus (KTY section 6, early 1936; source 2) ----
+
+[[event]]
+n = 1
+title = "One Hundred and Thirty-Three Boards"
+desc = "The governor's reorganisation bill is before the legislature. It would sweep one hundred and thirty-three boards and commissions into twenty-two, repeal the sales tax, raise the whiskey and other excises and give Kentucky its first income tax. The old boards are full of his enemies' appointees, and they and their friends in the legislature will fight for every seat."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Push the whole bill through, whatever it costs."
+ai_chance = 60
+effect = """
+add_political_power = -60
+add_stability = 0.03
+add_to_variable = { var = dsa_mv_business_federation value = -3 }
+"""
+
+[[event.option]]
+name = "Cut the boards and keep the sales tax."
+ai_chance = 40
+effect = """
+add_political_power = -20
+add_stability = -0.02
+add_to_variable = { var = dsa_mv_share_our_wealth value = 3 }
+add_to_variable = { var = dsa_mv_business_federation value = 2 }
+"""
+
+# ---- The General and the Injunction: 20 January 1936 (KTY sections 2, 5 and 10; sources 4, 17) ----
+
+[[event]]
+n = 2
+title = "The General and the Injunction"
+desc = "On primary day last year Adjutant General Denhardt sent the Guard into Harlan County in defiance of a court's restraining order, and Governor Laffoon pardoned him and the others before he left office. The court's friends want the officers prosecuted anyway. Denhardt himself retired when the new governor came in, and would serve again if asked."
+picture = "GFX_report_event_generic_army"
+
+[[event.option]]
+name = "Charge the officers. The Guard obeys the courts."
+ai_chance = 40
+effect = """
+add_political_power = -50
+add_popularity = { ideology = democratic popularity = 0.03 }
+"""
+
+[[event.option]]
+name = "Let Laffoon's pardons stand and say no more about it."
+ai_chance = 50
+effect = """
+add_political_power = 25
+add_stability = -0.02
+"""
+
+[[event.option]]
+name = "Bring the general back to the high command."
+ai_chance = 10
+effect = """
+dsa_kty_henry_denhardt_arrives = yes
+set_country_flag = dsa_kty_denhardt_recalled
+add_popularity = { ideology = fascism popularity = 0.03 }
+"""
+
+# ---- The Denhardt Affair: November 1936 (KTY sections 2 and 6; source 17) ----
+
+[[event]]
+n = 3
+title = "The Denhardt Affair"
+desc = "General Denhardt, recalled to the high command this year, has been charged with the murder of Verna Garr Taylor. A general under indictment cannot sit in the high command, whatever a jury at New Castle decides."
+picture = "GFX_report_event_generic_read_write"
+trigger = """
+has_country_flag = dsa_kty_denhardt_recalled
+has_character = dsa_kty_henry_denhardt
+"""
+
+[[event.option]]
+name = "Dismiss him, and let the court try him like any other man."
+ai_chance = 60
+effect = """
+retire_character = dsa_kty_henry_denhardt
+add_stability = -0.02
+"""
+
+[[event.option]]
+name = "Accept his resignation with thanks for his service."
+ai_chance = 40
+effect = """
+retire_character = dsa_kty_henry_denhardt
+add_political_power = -25
+add_popularity = { ideology = fascism popularity = 0.02 }
+"""
+
+# ---- The Warrant from Owensboro: 6 August 1936 (KTY sections 6 and 9; source 44) ----
+
+[[event]]
+n = 4
+title = "The Warrant from Owensboro"
+desc = "A death warrant from Owensboro is on the governor's desk. Rainey Bethea, a young Black man, was tried at Owensboro in a hearing that lasted about three hours, and the sentence is hanging in public. Five Black lawyers from Louisville, Charles W. Anderson Jr. among them, have tried to appeal. If the sentence stands, the crowd at the gallows will be counted in thousands."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Commute the sentence and order the case reviewed."
+ai_chance = 30
+effect = """
+add_political_power = -50
+add_to_variable = { var = dsa_mv_civil_rights value = 4 }
+add_to_variable = { var = dsa_mv_far_right value = 4 }
+"""
+
+[[event.option]]
+name = "Sign the warrant, but the hanging is to be held out of public view."
+ai_chance = 40
+effect = """
+add_political_power = -25
+add_to_variable = { var = dsa_mv_civil_rights value = 2 }
+"""
+
+[[event.option]]
+name = "Sign the warrant as it stands."
+ai_chance = 30
+effect = """
+add_stability = -0.03
+add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+add_to_variable = { var = dsa_mv_far_right value = 3 }
+"""
+
+# ---- The River Rises: 24 January 1937 (KTY section 6; sources 7, 10, 20, 54) ----
+
+[[event]]
+n = 5
+title = "The River Rises"
+desc = "The Ohio is still rising. At Louisville much of the city is already under water and the evacuation runs into the tens of thousands; at Paducah some twenty-seven thousand people are leaving their homes. In Frankfort the penitentiary is flooding with nearly three thousand men inside. The Guard cannot be everywhere at once."
+picture = "GFX_report_event_generic_ruins"
+
+[[event.option]]
+name = "Call out the whole Guard and spend whatever it takes."
+ai_chance = 50
+effect = """
+add_political_power = -60
+add_stability = 0.02
+army_experience = 5
+"""
+
+[[event.option]]
+name = "Save Louisville first. The rest must wait their turn."
+ai_chance = 25
+effect = """
+add_political_power = -20
+add_stability = -0.04
+"""
+
+[[event.option]]
+name = "Ask Indiana and Ohio to send boats."
+trigger = "OR = { country_exists = IDN country_exists = OHI }"
+ai_chance = 25
+effect = """
+add_political_power = -25
+every_country = {
+	limit = { OR = { tag = IDN tag = OHI } NOT = { has_war_with = ROOT } }
+	country_event = { id = dsa_kty.25 days = 1 }
+}
+"""
+
+# ---- An Armored Force at Fort Knox: 10 July 1940 (KTY section 6; sources 28, 29, 71) ----
+
+[[event]]
+n = 6
+title = "An Armored Force at Fort Knox"
+desc = "The officers of the mechanised brigade at Fort Knox have put their case to the government: expand the brigade into a full armoured division, with a school of its own to train the crews. It would make Fort Knox the centre of the state's army. It would also take money and steel that the factories want."
+picture = "GFX_report_event_tank_factory"
+trigger = """
+NOT = { has_completed_focus = dsa_kty_first_armored_division }
+controls_state = 1158
+"""
+
+[[event.option]]
+name = "Raise the division and found the school."
+ai_chance = 60
+effect = """
+army_experience = 15
+add_political_power = -50
+"""
+
+[[event.option]]
+name = "The brigade will serve. We cannot afford a division."
+ai_chance = 40
+effect = """
+add_political_power = 25
+add_war_support = -0.02
+"""
+
+# ---- Louisville Goes to War: 1942 (KTY section 6; sources 7, 53, 58) ----
+
+[[event]]
+n = 7
+title = "Louisville Goes to War"
+desc = "The Ford assembly plant in Louisville could build military vehicles by the thousand, the Rubbertown chemical works could make synthetic rubber, and an aircraft plant could build transports. It will take the state's money and the state's orders, and the goods the plants make now would stop."
+picture = "GFX_report_event_generic_factory"
+trigger = "has_war = yes"
+
+[[event.option]]
+name = "Turn the plants over to war work."
+ai_chance = 60
+effect = """
+add_political_power = -50
+random_owned_controlled_state = { add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+add_stability = -0.02
+"""
+
+[[event.option]]
+name = "Leave the plants as they are."
+ai_chance = 40
+effect = """
+add_political_power = 25
+add_war_support = -0.03
+"""
+
+# ---- A State Police for Kentucky: from the focus (KTY sections 4 and 6; sources 32, 52) ----
+
+[[event]]
+n = 8
+title = "A State Police for Kentucky"
+desc = "Kentucky is to have a state police on the Pennsylvania model, built from the old Highway Patrol. In the coalfields the law is still the county sheriff, and many of his deputies take their pay from the mine companies. How far the new force reaches into the counties is the government's to decide."
+picture = "GFX_report_event_generic_army"
+
+[[event.option]]
+name = "A state police in every county, the coalfields first."
+ai_chance = 50
+effect = """
+add_political_power = -40
+add_stability = 0.03
+add_to_variable = { var = dsa_mv_industrial_unions value = 3 }
+"""
+
+[[event.option]]
+name = "Let the sheriffs keep their counties."
+ai_chance = 50
+effect = """
+add_political_power = 30
+add_stability = -0.02
+"""
+
+# ---- The Colonel from London: from Brown and Williamson (KTY sections 3, 8 and 10; source 56) ----
+
+[[event]]
+n = 9
+title = "The Colonel from London"
+desc = "A director of British American Tobacco has come from London to see the governor. His company's Louisville factory wants a guarantee that it will not be seized or taxed out of the state, and in return London will lend against next year's leaf crop and buy Kentucky burley ahead of anyone's."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "Give the guarantee and take the credit."
+ai_chance = 60
+effect = """
+add_timed_idea = { idea = dsa_kty_british_credit_spirit days = 730 }
+if = {
+	limit = { country_exists = ENG }
+	ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_kty_london_credit } }
+}
+"""
+
+[[event.option]]
+name = "Kentucky borrows from no one."
+ai_chance = 40
+effect = """
+add_political_power = 25
+add_war_support = 0.02
+"""
+
+# ---- The Term Runs Out: 1 October 1939 (KTY sections 1, 2 and 6; sources 4, 13, 66) ----
+
+[[event]]
+n = 10
+title = "The Term Runs Out"
+desc = "Kentucky's governors may serve one term, and Chandler's ends this winter. Lieutenant Governor Keen Johnson, the careful editor from Richmond, has the Democratic nomination; Judge King Swope of Lexington runs again for the Republicans. Chandler's friends say a convention could still let him stand."
+picture = "GFX_report_event_usa_election_generic"
+trigger = """
+has_government = democratic
+has_character = dsa_kty_happy_chandler
+NOT = { has_country_flag = dsa_kty_term_lifted }
+"""
+
+[[event.option]]
+name = "Keen Johnson takes the oath."
+ai_chance = 60
+effect = """
+add_country_leader_role = {
+	character = dsa_kty_keen_johnson
+	promote_leader = yes
+	country_leader = { ideology = liberalism }
+}
+retire_character = dsa_kty_happy_chandler
+custom_effect_tooltip = dsa_tt_kty_chandler_home
+add_stability = 0.02
+"""
+
+[[event.option]]
+name = "Judge Swope carries the state for the Republicans."
+ai_chance = 25
+effect = """
+dsa_kty_king_swope_arrives = yes
+promote_character = dsa_kty_king_swope
+retire_character = dsa_kty_happy_chandler
+custom_effect_tooltip = dsa_tt_kty_chandler_home
+add_stability = -0.02
+"""
+
+[[event.option]]
+name = "Call the convention and let Chandler stand again."
+ai_chance = 15
+effect = """
+set_country_flag = dsa_kty_term_lifted
+add_stability = -0.10
+add_popularity = { ideology = democratic popularity = -0.05 }
+"""
+
+# ---- Offers to the neighbours (KTY sections 4, 6, 8 and 10; sources 2, 28, 31, 51) ----
+
+[[event]]
+n = 20
+title = "Kentucky Asks for the 13th Cavalry"
+desc = "The 13th Cavalry was to have joined the mechanised brigade at Fort Knox this year. Frankfort proposes a bargain: Kansas sends the regiment's officers and machines to the brigade they were meant for, and Kentucky pays their keep and trains Kansas's Guard officers at Fort Knox."
+picture = "GFX_report_event_generic_army"
+
+[[event.option]]
+name = "Strike the bargain."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 50
+modifier = { factor = 0.5 dsa_ideology_differs_from_from = yes }
+modifier = { factor = 0.3 has_war_with = FROM }
+"""
+effect = """
+add_political_power = 50
+army_experience = -5
+add_opinion_modifier = { target = FROM modifier = dsa_kty_cavalry_bargain }
+FROM = {
+	army_experience = 15
+	add_opinion_modifier = { target = ROOT modifier = dsa_kty_cavalry_bargain }
+	country_event = { id = dsa_kty.30 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "The regiment stays at Fort Riley."
+ai_chance = 50
+effect = """
+add_war_support = 0.02
+FROM = { country_event = { id = dsa_kty.31 days = 1 } }
+"""
+
+[[event]]
+n = 23
+title = "Kentucky Seeks Virginia's Counsel"
+desc = "Governor Chandler has come to Richmond to see Harry Byrd, his political teacher. Kentucky proposes that the two Commonwealths keep the peace on their mountain border and consult before either joins a league."
+picture = "GFX_report_event_generic_handshake"
+
+[[event.option]]
+name = "Virginia and Kentucky stand together."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 60
+modifier = { factor = 0.5 dsa_ideology_differs_from_from = yes }
+modifier = { factor = 0.3 has_war_with = FROM }
+"""
+effect = """
+diplomatic_relation = { country = FROM relation = non_aggression_pact active = yes }
+add_opinion_modifier = { target = FROM modifier = dsa_kty_byrd_pact }
+FROM = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_kty_byrd_pact }
+	country_event = { id = dsa_kty.30 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "Richmond keeps its own counsel."
+ai_chance = 40
+effect = "FROM = { country_event = { id = dsa_kty.31 days = 1 } }"
+
+[[event]]
+n = 24
+title = "Kentucky Proposes an Ohio River Commission"
+desc = "Kentucky's line runs along the far bank of the Ohio as it lay in 1792, and the channel has moved since. Frankfort proposes a joint commission to survey the line, settle the islands and the strip near Henderson, and a pledge that neither Guard crosses the river while it sits."
+picture = "GFX_report_event_generic_sign_treaty3"
+
+[[event.option]]
+name = "Agree to the commission."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 60
+modifier = { factor = 1.5 has_country_flag = dsa_agenda_survive }
+modifier = { factor = 0.5 dsa_ideology_differs_from_from = yes }
+modifier = { factor = 0.3 has_war_with = FROM }
+"""
+effect = """
+diplomatic_relation = { country = FROM relation = non_aggression_pact active = yes }
+add_opinion_modifier = { target = FROM modifier = dsa_kty_river_commission_op }
+set_global_flag = { flag = dsa_dsp_ohio_river_settled value = 1 days = 1095 }
+FROM = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_kty_river_commission_op }
+	country_event = { id = dsa_kty.30 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "The river is where it runs now."
+ai_chance = 40
+effect = """
+add_war_support = 0.02
+FROM = { country_event = { id = dsa_kty.31 days = 1 } }
+"""
+
+[[event]]
+n = 25
+title = "Kentucky Asks for Boats"
+desc = "The Ohio has put most of Louisville and Paducah under water. Frankfort asks for every boat and every Guard company we can spare for the rescue on the Kentucky side."
+picture = "GFX_report_event_generic_ruins"
+
+[[event.option]]
+name = "Send the boats."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 60
+modifier = { factor = 0.3 has_war_with = FROM }
+"""
+effect = """
+add_political_power = -25
+FROM = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_kty_flood_boats }
+	add_stability = 0.02
+	country_event = { id = dsa_kty.30 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "Our own river towns need them."
+ai_chance = 40
+effect = "FROM = { country_event = { id = dsa_kty.31 days = 1 } }"
+
+[[event]]
+n = 30
+title = "Kentucky's Request Is Granted"
+desc = "[From.GetName] has agreed to what Frankfort asked. The governor sends his thanks."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "Good neighbours."
+effect = "add_stability = 0.01"
+
+[[event]]
+n = 31
+title = "Kentucky's Request Is Refused"
+desc = "[From.GetName] has refused what Frankfort asked. The governor says Kentucky will remember who stood with it."
+picture = "GFX_report_event_generic_sign_treaty2"
+
+[[event.option]]
+name = "Then we manage alone."
+effect = "add_war_support = 0.01"

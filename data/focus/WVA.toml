@@ -1,0 +1,1294 @@
+# The West Virginia focus tree. Design, sources and layout: docs/design/WVA_tree.md, citing docs/research/us/WVA.md.
+# Rules: docs/standards.md. The format is described at the top of data/focus/TEX.toml.
+#
+# Columns as West Virginia sees them: Montani Semper Liberi 0-14, the Memory of Blair Mountain 17-21, Equal Before the
+# Law 23-27, the kept economy 31-43 (moved 13) with Chemical Valley and the Arsenal 45-53, the kept military 55-65
+# (moved 19) with the Mountaineers 67-73, the kept foreign policy 77-90 (moved 28) with A Road to the Sea 93-99, the
+# agendas 102-120 (moved 37). Neighbours on a row stand at least two columns apart.
+
+[tree]
+id = "dsa_wva_tree"
+tag = "WVA"
+initial = "dsa_wva_montani_semper_liberi"
+hide = [
+	"dsa_old_claims",            # replaced by A Road to the Sea and the Virginia debt
+]
+
+[[include]]
+root = "dsa_the_great_collapse"
+dx = 13
+
+[[include]]
+root = "dsa_the_guard_answers_to_the_state"
+dx = 19
+
+[[include]]
+root = "dsa_a_sovereign_state"
+dx = 28
+
+[[include]]
+root = "dsa_ag_weather_the_storm"
+dx = 37
+
+[[include]]
+root = "dsa_ag_keep_the_unions_forms"
+dx = 37
+
+[[include]]
+root = "dsa_ag_our_rightful_borders"
+dx = 37
+
+[[include]]
+root = "dsa_ag_lead_the_region"
+dx = 37
+
+[[include]]
+root = "dsa_ag_look_to_our_neighbours"
+dx = 37
+
+[opinion]
+dsa_wva_richmond_op = 15
+dsa_wva_tug_fork_op = 15
+dsa_wva_debt_paid_op = 15
+dsa_wva_debt_settled_op = 25
+dsa_wva_debt_repudiated_op = -25
+dsa_wva_coal_piers_op = 25
+dsa_wva_pittsburgh_op = 15
+dsa_wva_envoys_op = 10
+dsa_wva_greenbrier_op = 10
+dsa_wva_cyclone_op = 10
+dsa_wva_nickel_op = 15
+dsa_wva_davis_op = 10
+
+[loc]
+dsa_tt_wva_kump_elkins = "§YH. Guy Kump§! goes home to Elkins."
+dsa_tt_wva_kump_exile = "§YH. Guy Kump§! leaves Charleston."
+dsa_tt_wva_holt_favoured = "In the §YNovember Election§! of 1936 Homer Holt is likelier to carry the state, and his victory brings a further §G+3%§! stability."
+dsa_tt_wva_offer_debt = "Virginia decides whether to accept. If it does, the debt is closed and Virginia's partition claim is settled as by compact for three years."
+dsa_tt_wva_offer_piers = "Virginia decides whether to open its coal piers to us."
+dsa_tt_wva_columbus = "We recognise Ohio's Columbus Restoration as the keeper of the Union's forms. We cannot then recognise Washington."
+dsa_tt_wva_entrench_cost = "If §YEntrenchment§! is held, it is removed and stability falls by a further §R5%§!."
+dsa_tt_wva_march = "What happens at Lens Creek depends on how we answered the coalfields."
+dsa_wva_richmond_op = "Richmond's example"
+dsa_wva_tug_fork_op = "The Tug Fork locals"
+dsa_wva_debt_paid_op = "Paid the old debt"
+dsa_wva_debt_settled_op = "Settled the old debt"
+dsa_wva_debt_repudiated_op = "Repudiated the old debt"
+dsa_wva_coal_piers_op = "The coal piers agreement"
+dsa_wva_pittsburgh_op = "The Pittsburgh district"
+dsa_wva_envoys_op = "Envoys from Charleston"
+dsa_wva_greenbrier_op = "White Sulphur Springs conference"
+dsa_wva_cyclone_op = "The Cyclone Division"
+dsa_wva_nickel_op = "Huntington's nickel works"
+dsa_wva_davis_op = "A friend of London"
+
+# ============================================================== MONTANI SEMPER LIBERI ====
+
+[[focus]]
+id = "dsa_wva_montani_semper_liberi"
+name = "Montani Semper Liberi"
+desc = "West Virginia was made by counties that would not follow Virginia out of the Union in 1861. Now the Union has gone out from under them. Mountaineers are always free, says the seal; the state means to find out what that is worth."
+icon = "GFX_goal_generic_national_unity"
+x = 7
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 50
+add_stability = 0.05
+"""
+
+# ---- The Statehouse (democratic): Kump and Holt ----
+
+[[focus]]
+id = "dsa_wva_statehouse_democrats"
+name = "The Statehouse Democrats"
+desc = "Governor Kump balanced the books when Washington could not, with no help from anyone and against the advice of his own party's labour wing. The Statehouse Democrats mean to keep governing the same way."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 1
+y = 1
+cost = 5
+requires = ["dsa_wva_montani_semper_liberi"]
+exclusive = ["dsa_wva_the_legion", "dsa_wva_operators_associations", "dsa_wva_mine_workers_union"]
+filters = ["POLITICAL"]
+available = """
+OR = {
+	has_government = democratic
+	democratic > 0.25
+}
+"""
+ai_raw = """
+base = 20
+modifier = { factor = 3 has_government = democratic }
+"""
+reward = """
+add_popularity = { ideology = democratic popularity = 0.10 }
+dsa_movements_boost_democratic = yes
+"""
+
+[[focus]]
+id = "dsa_wva_little_brain_trust"
+name = "The Little Brain Trust"
+desc = "John Sly and his colleagues from the university at Morgantown wrote the governor's tax programme. Give them offices in the Capitol and let them write the rest."
+icon = "GFX_focus_ARG_universidad_de_buenos_aires"
+x = 1
+y = 2
+requires = ["dsa_wva_statehouse_democrats"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 15
+reward = """
+add_political_power = 50
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_wva_state_roads_and_schools"
+name = "State Roads and State Schools"
+desc = "The counties cannot pay their teachers or mend their roads under the tax limit. Charleston will pay for both, out of the sales tax, and decide how both are run."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 1
+y = 3
+requires = ["dsa_wva_little_brain_trust"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 15
+reward = "add_ideas = dsa_wva_statehouse_state_spirit"
+
+[[focus]]
+id = "dsa_wva_the_attorney_general"
+name = "The Attorney General"
+desc = "Homer Holt defended the tax limit in court and has stood by the governor through every session since 1933. Kump cannot succeed himself. The Statehouse has its candidate."
+icon = "GFX_goal_generic_political_pressure"
+x = 1
+y = 4
+requires = ["dsa_wva_state_roads_and_schools"]
+filters = ["POLITICAL"]
+ai = 15
+reward = """
+add_stability = 0.03
+set_country_flag = dsa_wva_holt_favoured
+custom_effect_tooltip = dsa_tt_wva_holt_favoured
+"""
+
+[[focus]]
+id = "dsa_wva_short_ballot"
+name = "The Short Ballot"
+desc = "Too many offices are elected and too few answer to anyone. A short ballot puts the departments under the governor and lets the voters judge him for all of them."
+icon = "GFX_focus_AFG_revive_the_1923_constitution"
+x = 1
+y = 5
+requires = ["dsa_wva_the_attorney_general"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 15
+reward = """
+set_politics = { ruling_party = democratic elections_allowed = yes }
+add_ideas = dsa_wva_mountain_state_constitution_spirit
+"""
+
+[[focus]]
+id = "dsa_wva_richmonds_example"
+name = "Richmond's Example"
+desc = "Kump took his advice on public finance from Harry Byrd and Governor Pollard before he took the oath. Virginia pays as it goes, and so will West Virginia."
+icon = "GFX_goal_generic_improve_relations"
+x = 0
+y = 6
+requires = ["dsa_wva_short_ballot"]
+exclusive = ["dsa_wva_neelys_terms"]
+filters = ["POLITICAL", "INTERNATIONAL_TRADE"]
+ai = 10
+reward = """
+add_political_power = 50
+if = {
+	limit = { country_exists = VIR }
+	VIR = { add_opinion_modifier = { target = ROOT modifier = dsa_wva_richmond_op } }
+}
+"""
+
+[[focus]]
+id = "dsa_wva_neelys_terms"
+name = "Neely's Terms"
+desc = "Senator Neely of Fairmont has come home from a Senate that no longer sits, with the unions behind him. He will keep the party together if the Statehouse stops treating the miners as its enemy."
+icon = "GFX_focus_ITA_workers_unions"
+x = 2
+y = 6
+requires = ["dsa_wva_short_ballot"]
+exclusive = ["dsa_wva_richmonds_example"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 5
+reward = """
+add_political_power = -50
+add_stability = 0.05
+add_to_variable = { var = dsa_mv_industrial_unions value = 10 }
+"""
+
+# ---- The Legion (non-aligned): Louis Johnson ----
+
+[[focus]]
+id = "dsa_wva_the_legion"
+name = "The Legion"
+desc = "Every county seat has its American Legion post, and every post has men who went to France and came home to a state that could not pay them. They trust no party. Some of them would trust a commander."
+icon = "GFX_focus_CHL_mobilize_the_veteran_legionaries"
+x = 5
+y = 1
+cost = 5
+requires = ["dsa_wva_montani_semper_liberi"]
+exclusive = ["dsa_wva_statehouse_democrats", "dsa_wva_operators_associations", "dsa_wva_mine_workers_union"]
+filters = ["POLITICAL"]
+available = """
+OR = {
+	has_government = neutrality
+	neutrality > 0.20
+}
+"""
+ai_raw = """
+base = 3
+modifier = { factor = 5 has_government = neutrality }
+"""
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.10 }
+dsa_movements_boost_neutrality = yes
+"""
+
+[[focus]]
+id = "dsa_wva_national_commander"
+name = "The National Commander"
+desc = "Louis Johnson of Clarksburg was national commander of the Legion in 1932 and 1933, a lawyer, a former majority leader and a lieutenant colonel in France. There is no War Department for him to serve now."
+icon = "GFX_focus_CHL_mobilize_the_veteran_legionaries"
+x = 5
+y = 2
+requires = ["dsa_wva_the_legion"]
+filters = ["POLITICAL", "WAR_SUPPORT"]
+ai = 10
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.05 }
+add_war_support = 0.05
+"""
+
+[[focus]]
+id = "dsa_wva_veterans_first"
+name = "Veterans First"
+desc = "State jobs, road contracts and relief go first to the men who served. The posts will see to it that the veterans know who arranged it."
+icon = "GFX_goal_generic_allies_build_infantry"
+x = 5
+y = 3
+requires = ["dsa_wva_national_commander"]
+filters = ["POLITICAL", "MANPOWER"]
+ai = 10
+reward = """
+add_political_power = 25
+add_stability = 0.03
+add_manpower = 1000
+"""
+
+[[focus]]
+id = "dsa_wva_above_the_parties"
+name = "Above the Parties"
+desc = "The Statehouse and the labour wing have fought each other since 1933. The Legion says the state needs neither faction, only discipline and a man who has commanded."
+icon = "GFX_goal_generic_political_pressure"
+x = 5
+y = 4
+requires = ["dsa_wva_veterans_first"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.05 }
+add_popularity = { ideology = democratic popularity = -0.05 }
+"""
+
+[[focus]]
+id = "dsa_wva_the_mountain_state"
+name = "The Mountain State"
+desc = "The posts march on Charleston on the same morning, and the Guard's colonels, most of them Legion men, do not stop them. Kump goes home to Elkins. Louis Johnson governs the Mountain State above the parties, which is to say without them."
+icon = "GFX_focus_mex_jefe_maximo"
+x = 5
+y = 5
+requires = ["dsa_wva_above_the_parties"]
+filters = ["POLITICAL"]
+available = """
+OR = {
+	has_government = neutrality
+	neutrality > 0.4
+}
+"""
+ai = 10
+reward = """
+set_politics = { ruling_party = neutrality elections_allowed = no }
+dsa_wva_louis_johnson_arrives = yes
+promote_character = dsa_wva_louis_johnson
+if = {
+	limit = { has_character = dsa_wva_guy_kump }
+	retire_character = dsa_wva_guy_kump
+}
+custom_effect_tooltip = dsa_tt_wva_kump_elkins
+add_ideas = dsa_wva_legions_state_spirit
+"""
+
+[[focus]]
+id = "dsa_wva_free_state_of_kanawha"
+name = "The Free State of Kanawha"
+desc = "In August 1861 the convention at Wheeling voted to call the new state Kanawha; only in December did it become West Virginia. Johnson's men like the old name. It belongs to no one else."
+icon = "GFX_goal_generic_propaganda"
+x = 5
+y = 6
+requires = ["dsa_wva_the_mountain_state"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 10
+reward = """
+add_stability = 0.05
+add_political_power = 50
+"""
+
+# ---- The State Authority (fascist), written critically ----
+
+[[focus]]
+id = "dsa_wva_operators_associations"
+name = "The Operators' Associations"
+desc = "The coal operators' associations paid the deputies and the guards who held the southern fields after 1921. Their men in Charleston say the state should do what the associations have done in Logan County: keep order, and keep the union out."
+icon = "GFX_focus_ITA_generic_fascist_workers"
+x = 9
+y = 1
+cost = 5
+requires = ["dsa_wva_montani_semper_liberi"]
+exclusive = ["dsa_wva_statehouse_democrats", "dsa_wva_the_legion", "dsa_wva_mine_workers_union"]
+filters = ["POLITICAL"]
+available = """
+OR = {
+	has_government = fascism
+	fascism > 0.10
+}
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 10 has_government = fascism }
+"""
+reward = """
+add_popularity = { ideology = fascism popularity = 0.05 }
+dsa_movements_boost_fascism = yes
+"""
+
+[[focus]]
+id = "dsa_wva_chafins_deputies"
+name = "Chafin's Deputies"
+desc = "In 1921 the Logan County sheriff put nearly two thousand men on Blair Mountain, paid for by the operators. The associations want that kind of force in every coal county again, with the state's badge on it."
+icon = "GFX_focus_generic_strike_at_democracy1"
+x = 9
+y = 2
+requires = ["dsa_wva_operators_associations"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_popularity = { ideology = fascism popularity = 0.05 }
+add_stability = -0.03
+add_to_variable = { var = dsa_mv_industrial_unions value = -5 }
+"""
+
+[[focus]]
+id = "dsa_wva_guard_agencies"
+name = "The Guard Agencies"
+desc = "In 1912 the Baldwin-Felts agency sent some three hundred guards into the Kanawha field to evict strikers' families. The agencies are ready to do the same work for a government that asks."
+icon = "GFX_focus_generic_military_dictatorship"
+x = 9
+y = 3
+requires = ["dsa_wva_chafins_deputies"]
+filters = ["POLITICAL", "WAR_SUPPORT"]
+ai = 10
+reward = """
+add_war_support = 0.10
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_wva_state_authority"
+name = "The West Virginia State Authority"
+desc = "Deputies and agency guards occupy the Capitol on the Kanawha. The governor is put on a train. The operators' committee calls itself the State Authority and says it will govern until order is restored, which it does not expect to happen soon."
+icon = "GFX_focus_generic_strike_at_democracy3"
+x = 9
+y = 4
+requires = ["dsa_wva_guard_agencies"]
+filters = ["POLITICAL"]
+available = """
+OR = {
+	has_government = fascism
+	fascism > 0.30
+}
+"""
+ai = 10
+reward = """
+set_politics = { ruling_party = fascism elections_allowed = no }
+dsa_wva_state_authority_council_arrives = yes
+promote_character = dsa_wva_state_authority_council
+if = {
+	limit = { has_character = dsa_wva_guy_kump }
+	retire_character = dsa_wva_guy_kump
+}
+custom_effect_tooltip = dsa_tt_wva_kump_exile
+add_ideas = dsa_wva_state_authority_spirit
+"""
+
+[[focus]]
+id = "dsa_wva_company_police"
+name = "Company Police for the State"
+desc = "The company police are sworn in as the state's police, and the company towns are given the powers of municipalities. A miner who quarrels with his foreman now quarrels with the law."
+icon = "GFX_focus_generic_strike_at_democracy2"
+x = 9
+y = 5
+requires = ["dsa_wva_state_authority"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_political_power = 100
+add_stability = -0.05
+add_popularity = { ideology = democratic popularity = -0.10 }
+"""
+
+[[focus]]
+id = "dsa_wva_treason_laws"
+name = "The Treason Laws"
+desc = "After Blair Mountain the state indicted hundreds of miners for murder and for treason against West Virginia, and the juries would not convict. The Authority writes the laws again without the juries."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 9
+y = 6
+requires = ["dsa_wva_company_police"]
+filters = ["POLITICAL", "WAR_SUPPORT"]
+ai = 10
+reward = """
+add_war_support = 0.05
+add_stability = -0.05
+add_popularity = { ideology = communism popularity = -0.05 }
+"""
+
+# ---- The Miners' Commonwealth (communist): Keeney ----
+
+[[focus]]
+id = "dsa_wva_mine_workers_union"
+name = "The West Virginia Mine Workers"
+desc = "In March 1931 Frank Keeney founded a union of the state's own miners, and more than twenty thousand joined within weeks. Its Kanawha strike was beaten by evictions and hunger. Its members are still in the camps."
+icon = "GFX_focus_generic_red_flags"
+x = 13
+y = 1
+cost = 5
+requires = ["dsa_wva_montani_semper_liberi"]
+exclusive = ["dsa_wva_statehouse_democrats", "dsa_wva_the_legion", "dsa_wva_operators_associations"]
+filters = ["POLITICAL"]
+available = """
+OR = {
+	has_government = communism
+	communism > 0.05
+}
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 10 has_government = communism }
+"""
+reward = """
+add_popularity = { ideology = communism popularity = 0.05 }
+dsa_movements_boost_communism = yes
+"""
+
+[[focus]]
+id = "dsa_wva_independent_labor_party"
+name = "The Independent Labor Party"
+desc = "Keeney's men met in convention at Charleston and founded a Labor Party of their own. Revive it, and put a miner's name on every ballot in the coal counties."
+icon = "GFX_focus_FIN_finnish_federation_of_trade_unions"
+x = 13
+y = 2
+requires = ["dsa_wva_mine_workers_union"]
+filters = ["POLITICAL"]
+ai = 10
+reward = "add_popularity = { ideology = communism popularity = 0.05 }"
+
+[[focus]]
+id = "dsa_wva_scotts_run"
+name = "Scotts Run"
+desc = "The camps along Scotts Run near Morgantown are the poorest place in the state. The National Miners Union worked the northern field in 1931, and the men there have nothing left to lose."
+icon = "GFX_focus_NOR_a_resurgent_labor_movement"
+x = 13
+y = 3
+requires = ["dsa_wva_independent_labor_party"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_popularity = { ideology = communism popularity = 0.10 }
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_wva_blizzard_rides_again"
+name = "Blizzard Rides Again"
+desc = "Bill Blizzard led the march on Logan in 1921 and was tried for treason against the state and acquitted. The miners still call him the general."
+icon = "GFX_focus_ITA_workers_unions"
+x = 13
+y = 4
+requires = ["dsa_wva_scotts_run"]
+filters = ["POLITICAL"]
+available = "date > 1937.1.1"
+ai = 10
+reward = """
+add_popularity = { ideology = communism popularity = 0.05 }
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_wva_miners_commonwealth"
+name = "The Miners' Commonwealth"
+desc = "The camps come out from the Kanawha to the Monongahela, the railwaymen with them, and the delegates meet in Charleston. Kump leaves the Capitol. Frank Keeney, who was beaten in 1931, chairs the commonwealth's council."
+icon = "GFX_focus_GER_proletarian_dictatorship"
+x = 13
+y = 5
+requires = ["dsa_wva_blizzard_rides_again"]
+filters = ["POLITICAL"]
+available = """
+date > 1938.1.1
+OR = {
+	has_government = communism
+	communism > 0.30
+}
+"""
+ai = 10
+reward = """
+set_politics = { ruling_party = communism elections_allowed = no }
+dsa_wva_frank_keeney_arrives = yes
+promote_character = dsa_wva_frank_keeney
+if = {
+	limit = { has_character = dsa_wva_guy_kump }
+	retire_character = dsa_wva_guy_kump
+}
+custom_effect_tooltip = dsa_tt_wva_kump_exile
+"""
+
+[[focus]]
+id = "dsa_wva_burn_the_scrip"
+name = "Burn the Scrip"
+desc = "The company stores and their scrip are abolished, and the mines, mills and chemical works owned in New York and Pittsburgh are taken over by their workers. The coal comes up more slowly, and the owners' friends abroad remember."
+icon = "GFX_focus_ITA_workers_unions"
+x = 13
+y = 6
+requires = ["dsa_wva_miners_commonwealth"]
+filters = ["POLITICAL", "INDUSTRY"]
+ai = 10
+reward = """
+add_ideas = dsa_workers_commonwealth_spirit
+add_stability = -0.05
+"""
+
+# ============================================================== THE MEMORY OF BLAIR MOUNTAIN ====
+
+[[focus]]
+id = "dsa_wva_blair_mountain"
+name = "The Memory of Blair Mountain"
+desc = "Paint Creek, Matewan, the killing of Sid Hatfield on the courthouse steps, ten thousand miners marching on Logan, and aircraft dropping bombs for the operators. Fifteen years on, the southern fields are still held by guards, and the miners have not forgotten."
+icon = "GFX_focus_NOR_a_resurgent_labor_movement"
+x = 19
+y = 0
+filters = ["STABILITY"]
+ai = 15
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_wva_open_the_southern_fields"
+name = "Open the Southern Fields"
+desc = "Let the union organise Logan, Mingo and McDowell under the protection of the state police, and let the guards go home. The operators will say it is the end of them. It was not the end of the operators in the north."
+icon = "GFX_focus_ITA_workers_unions"
+x = 17
+y = 1
+requires = ["dsa_wva_blair_mountain"]
+exclusive = ["dsa_wva_deputy_act", "dsa_wva_operators_fields"]
+filters = ["STABILITY", "INDUSTRY"]
+ai_raw = """
+base = 5
+modifier = { factor = 0.1 has_government = fascism }
+modifier = { factor = 3 has_completed_focus = dsa_wva_neelys_terms }
+"""
+reward = """
+add_political_power = -75
+add_ideas = dsa_wva_organised_fields_spirit
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+"""
+
+[[focus]]
+id = "dsa_wva_deputy_act"
+name = "Enforce the Deputy Act"
+desc = "The law of March 1935 forbids a deputy sheriff to take pay from anyone but the county. It has never been enforced. Enforce it, and the operators' private police lose their badges."
+icon = "GFX_focus_AFG_border_guards"
+x = 19
+y = 1
+requires = ["dsa_wva_blair_mountain"]
+exclusive = ["dsa_wva_open_the_southern_fields", "dsa_wva_operators_fields"]
+filters = ["STABILITY"]
+ai_raw = """
+base = 15
+modifier = { factor = 0.1 has_government = fascism }
+"""
+reward = """
+add_political_power = -50
+add_ideas = dsa_wva_sheriffs_own_spirit
+"""
+
+[[focus]]
+id = "dsa_wva_operators_fields"
+name = "The Operators' Fields"
+desc = "Leave the southern fields to the associations and their guards. Union men will be evicted from the company houses and blacklisted at every mine on the line. The coal will come up under guard, and the families who can leave for Ohio will."
+icon = "GFX_focus_generic_strike_at_democracy1"
+x = 21
+y = 1
+requires = ["dsa_wva_blair_mountain"]
+exclusive = ["dsa_wva_open_the_southern_fields", "dsa_wva_deputy_act"]
+filters = ["STABILITY"]
+ai_raw = """
+base = 3
+modifier = { factor = 10 has_government = fascism }
+"""
+reward = """
+add_political_power = 50
+add_ideas = dsa_wva_operators_state_spirit
+"""
+
+[[focus]]
+id = "dsa_wva_wages_in_cash"
+name = "Wages in Cash"
+desc = "A miner paid in scrip can spend it only at the company store, at the company's prices. Make the companies pay in money the state honours."
+icon = "GFX_goal_generic_consumer_goods"
+x = 17
+y = 2
+requires_any = ["dsa_wva_open_the_southern_fields", "dsa_wva_deputy_act"]
+filters = ["STABILITY"]
+ai = 10
+reward = """
+add_political_power = -25
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_wva_tug_fork_locals"
+name = "The Tug Fork Locals"
+desc = "The coalfield does not stop at the Tug Fork, and neither does the union. Let our locals meet Kentucky's, and let Frankfort know Charleston is a friend."
+icon = "GFX_focus_ITA_workers_unions"
+x = 17
+y = 3
+requires = ["dsa_wva_wages_in_cash"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 10
+reward = """
+if = {
+	limit = { country_exists = KTY }
+	KTY = { add_opinion_modifier = { target = ROOT modifier = dsa_wva_tug_fork_op } }
+}
+"""
+
+[[focus]]
+id = "dsa_wva_mine_safety"
+name = "A Mine Safety Law"
+desc = "Three hundred and sixty-two men died at Monongah in 1907, and until 1912 no state's mines killed more men than ours. Give the mine inspectors the power to close a mine."
+icon = "GFX_focus_CONGO_bakwanga_mine"
+x = 19
+y = 2
+requires = ["dsa_wva_blair_mountain"]
+filters = ["STABILITY", "MANPOWER"]
+ai = 10
+reward = """
+add_stability = 0.03
+add_manpower = 500
+"""
+
+[[focus]]
+id = "dsa_wva_abolish_the_guard_system"
+name = "Abolish the Guard System"
+desc = "No private guard may carry arms in West Virginia, and no company may evict a family without a court's order. The agencies' men are told to leave the state."
+icon = "GFX_goal_generic_political_pressure"
+x = 21
+y = 2
+requires_any = ["dsa_wva_open_the_southern_fields", "dsa_wva_deputy_act", "dsa_wva_operators_fields"]
+filters = ["STABILITY"]
+available = "NOT = { has_government = fascism }"
+ai = 10
+reward = """
+add_political_power = -50
+remove_ideas = dsa_wva_operators_state_spirit
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+"""
+
+[[focus]]
+id = "dsa_wva_march_on_logan"
+name = "The March on Logan"
+desc = "The miners are gathering again at Lens Creek, as they did in August 1921, and they say they will march on Logan. Whether they go as organisers or as an army depends on what the state has done for them since."
+icon = "GFX_focus_NOR_a_resurgent_labor_movement"
+x = 19
+y = 3
+requires_any = ["dsa_wva_open_the_southern_fields", "dsa_wva_deputy_act", "dsa_wva_operators_fields"]
+filters = ["STABILITY"]
+available = "date > 1937.1.1"
+ai = 10
+reward = """
+country_event = { id = dsa_wva.9 days = 1 }
+custom_effect_tooltip = dsa_tt_wva_march
+"""
+
+# ============================================================== EQUAL BEFORE THE LAW ====
+
+[[focus]]
+id = "dsa_wva_equal_before_the_law"
+name = "Equal Before the Law"
+desc = "Black West Virginians vote and sit in the legislature, and a Black delegate wrote the state's law against lynching. Their children still go to separate schools, as the constitution of 1872 requires."
+icon = "GFX_focus_AST_department_of_aboriginal_affairs"
+x = 25
+y = 0
+filters = ["STABILITY"]
+ai = 10
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_wva_enforce_capehart"
+name = "Enforce the Capehart Act"
+desc = "Delegate Capehart's act of 1921 makes a county pay when a mob kills a prisoner in its keeping. Greenbrier County refused to pay for the men taken from the Lewisburg jail in 1931 until a judge made it. Make every county understand the law will be enforced."
+icon = "GFX_focus_ARG_alvears_democracy"
+x = 23
+y = 1
+requires = ["dsa_wva_equal_before_the_law"]
+filters = ["STABILITY"]
+available = "NOT = { has_government = fascism }"
+ai = 15
+reward = """
+add_political_power = -25
+add_stability = 0.02
+add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+"""
+
+[[focus]]
+id = "dsa_wva_open_every_library"
+name = "Open Every Library"
+desc = "In 1929 T. G. Nutter won the ruling that a public library is not a school and may not turn away Black readers. Make every public building in the state follow it."
+icon = "GFX_focus_ARG_universidad_de_buenos_aires"
+x = 23
+y = 2
+requires = ["dsa_wva_enforce_capehart"]
+filters = ["STABILITY"]
+ai = 10
+reward = """
+add_stability = 0.02
+add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+"""
+
+[[focus]]
+id = "dsa_wva_open_the_schools"
+name = "Open the Schools"
+desc = "Amend the constitution, and let every child in West Virginia go to the nearest school. West Virginia State, Bluefield State and Storer will take any student who qualifies, and so will the university at Morgantown."
+icon = "GFX_focus_ARG_universidad_de_buenos_aires"
+x = 23
+y = 3
+requires = ["dsa_wva_open_every_library"]
+filters = ["RESEARCH", "STABILITY"]
+available = "NOT = { has_government = fascism }"
+ai = 8
+reward = """
+add_to_variable = { var = dsa_mv_civil_rights value = 15 }
+add_stability = -0.05
+if = {
+	limit = { has_idea = dsa_wva_entrenchment_spirit }
+	remove_ideas = dsa_wva_entrenchment_spirit
+	add_stability = -0.05
+}
+custom_effect_tooltip = dsa_tt_wva_entrench_cost
+add_ideas = dsa_wva_open_schools_spirit
+"""
+
+[[focus]]
+id = "dsa_wva_silicosis_law"
+name = "A Silicosis Law"
+desc = "At Gauley Bridge men drilled through silica rock without masks or water, most of them Black migrants from the South, and hundreds died of it. Make silicosis a disease the law recognises, and make the companies pay for it."
+icon = "GFX_goal_generic_consumer_goods"
+x = 25
+y = 2
+requires = ["dsa_wva_equal_before_the_law"]
+filters = ["STABILITY"]
+ai = 10
+reward = """
+add_political_power = -50
+add_stability = 0.03
+add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+"""
+
+[[focus]]
+id = "dsa_wva_repeal_sterilisation"
+name = "Repeal the Sterilisation Act"
+desc = "Since 1929 the state may sterilise people in its institutions without their consent. Repeal the act."
+icon = "GFX_focus_ARG_alvears_democracy"
+x = 25
+y = 3
+requires = ["dsa_wva_silicosis_law"]
+filters = ["STABILITY"]
+available = "NOT = { has_government = fascism }"
+ai = 8
+reward = """
+add_political_power = -25
+add_stability = 0.02
+"""
+
+[[focus]]
+id = "dsa_wva_entrenchment"
+name = "Entrenchment"
+desc = "Write the colour line into every statute: separate schools, separate libraries, separate pools, and the county courthouse to enforce them. The families who can leave for Cleveland and Pittsburgh will. No efficient state comes of it."
+icon = "GFX_focus_generic_strike_at_democracy1"
+x = 27
+y = 1
+requires = ["dsa_wva_equal_before_the_law"]
+filters = ["STABILITY"]
+available = "NOT = { has_completed_focus = dsa_wva_open_the_schools }"
+ai_raw = """
+base = 1
+modifier = { factor = 5 has_government = fascism }
+"""
+reward = """
+add_political_power = 50
+add_to_variable = { var = dsa_mv_civil_rights value = -15 }
+add_ideas = dsa_wva_entrenchment_spirit
+"""
+
+# ============================================================== CHEMICAL VALLEY AND THE ARSENAL ====
+
+[[focus]]
+id = "dsa_wva_ordnance_plant"
+name = "The Ordnance Plant"
+desc = "The Navy built a gun and armour works at South Charleston for the war of 1917, finished it too late, and shut it in 1922. Its shops have stood empty ever since. They are the state's now."
+icon = "GFX_goal_generic_construct_mil_factory"
+x = 45
+y = 4
+requires = ["dsa_reopen_the_mills"]
+filters = ["INDUSTRY"]
+ai = 20
+reward = "816 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }"
+
+[[focus]]
+id = "dsa_wva_armour_plate"
+name = "Armour Plate"
+desc = "Lease half the ordnance plant to the steel men for armour plate, and rehabilitate the gun shops in the other half."
+icon = "GFX_goal_generic_construct_mil_factory"
+x = 45
+y = 5
+requires = ["dsa_wva_ordnance_plant"]
+filters = ["INDUSTRY"]
+available = "date > 1939.1.1"
+ai = 15
+reward = "816 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }"
+
+[[focus]]
+id = "dsa_wva_carbide"
+name = "Carbide at South Charleston"
+desc = "Union Carbide's chemists at South Charleston make chemicals from natural gas that nobody else in the world was making fifteen years ago. Fund their laboratory, and the state shares in what they find."
+icon = "GFX_goal_generic_scientific_exchange"
+x = 47
+y = 4
+requires = ["dsa_reopen_the_mills"]
+filters = ["RESEARCH", "INDUSTRY"]
+ai = 15
+reward = "add_tech_bonus = { name = dsa_wva_carbide bonus = 0.5 uses = 1 category = industry }"
+
+[[focus]]
+id = "dsa_wva_du_pont_belle"
+name = "Du Pont at Belle"
+desc = "Du Pont's works at Belle has made ammonia from coal since 1926. Ammonia makes fertiliser, and it makes explosives."
+icon = "GFX_goal_generic_army_artillery"
+x = 47
+y = 5
+requires = ["dsa_wva_carbide"]
+filters = ["RESEARCH"]
+ai = 10
+reward = "add_tech_bonus = { name = dsa_wva_belle bonus = 0.5 uses = 1 category = artillery }"
+
+[[focus]]
+id = "dsa_wva_rubber_from_the_valley"
+name = "Rubber from the Valley"
+desc = "The valley's chemists have the gas, the coal and the know-how. Build a synthetic rubber plant on the Kanawha, and stop buying rubber across borders that may close."
+icon = "GFX_goal_generic_oil_refinery"
+x = 47
+y = 6
+requires = ["dsa_wva_du_pont_belle"]
+filters = ["INDUSTRY"]
+available = "date > 1941.1.1"
+ai = 10
+reward = "816 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes } }"
+
+[[focus]]
+id = "dsa_wva_weirton"
+name = "Weirton"
+desc = "Ernest Weir built Weirton Steel and the town around it, and runs both. His tinplate mill is the largest thing in the panhandle, and his men struck against his company union in 1933."
+icon = "GFX_focus_IRQ_found_the_state_company_for_iron_and_steel"
+x = 49
+y = 4
+requires = ["dsa_reopen_the_mills"]
+filters = ["INDUSTRY"]
+ai = 15
+reward = """
+1156 = { add_resource = { type = steel amount = 6 } }
+country_event = { id = dsa_wva.8 days = 7 }
+"""
+
+[[focus]]
+id = "dsa_wva_wheeling_steel"
+name = "Wheeling Steel"
+desc = "Wheeling Steel has rolled sheet and pipe on the Ohio since 1920. Fire its furnaces with Monongahela coal and sell its steel to the state's own works."
+icon = "GFX_focus_IRQ_found_the_state_company_for_iron_and_steel"
+x = 49
+y = 5
+requires = ["dsa_wva_weirton"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = "1156 = { add_resource = { type = steel amount = 4 } }"
+
+[[focus]]
+id = "dsa_wva_nickel_at_huntington"
+name = "Nickel at Huntington"
+desc = "International Nickel's works at Huntington makes alloys from Canadian ore, the stuff of armour and engine parts. Keep the ore coming from Ontario and the alloys in the state."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 51
+y = 4
+requires = ["dsa_reopen_the_mills"]
+filters = ["RESEARCH", "INTERNATIONAL_TRADE"]
+ai = 10
+reward = """
+add_tech_bonus = { name = dsa_wva_nickel bonus = 0.5 uses = 1 category = armor }
+if = {
+	limit = { country_exists = CAN }
+	CAN = { add_opinion_modifier = { target = ROOT modifier = dsa_wva_nickel_op } }
+}
+"""
+
+[[focus]]
+id = "dsa_wva_flood_walls"
+name = "Flood Walls on the Ohio"
+desc = "The river has taken Wheeling and Huntington and will take them again. Build walls along the Ohio at the state's expense, and the river towns can rebuild behind them."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 53
+y = 4
+requires = ["dsa_reopen_the_mills"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+816 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+1156 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+"""
+
+[[focus]]
+id = "dsa_wva_hallanans_oil"
+name = "Hallanan's Oil"
+desc = "West Virginia's wells gave nearly six million barrels in 1928 and half as much four years later. Walter Hallanan, oilman and former tax commissioner, says they would give more if anyone drilled them."
+icon = "GFX_goal_generic_oil_refinery"
+x = 45
+y = 3
+requires = ["dsa_charter_a_state_bank"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = "1157 = { add_resource = { type = oil amount = 1 } }"
+
+# ============================================================== THE MOUNTAINEERS ====
+
+[[focus]]
+id = "dsa_wva_camp_dawson"
+name = "Camp Dawson"
+desc = "The state bought the ground on the Cheat River in 1909 and made it the Guard's training camp again in 1928. Enlarge it until it can train a division."
+icon = "GFX_goal_generic_army_doctrines"
+x = 67
+y = 1
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["ARMY_XP"]
+ai = 15
+reward = "army_experience = 15"
+
+[[focus]]
+id = "dsa_wva_the_150th"
+name = "The 150th at Welch"
+desc = "Colonel Eubank has commanded the 150th Infantry since 1923 and turned down a brigade to keep it. Its companies come from the southern counties, and they have been called out against miners before."
+icon = "GFX_goal_generic_allies_build_infantry"
+x = 69
+y = 1
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = """
+army_experience = 10
+add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 }
+"""
+
+[[focus]]
+id = "dsa_wva_first_west_virginia"
+name = "The First West Virginia"
+desc = "The 201st Infantry at Morgantown traces itself to Morgan Morgan's militia company of 1735. Fill its ranks from the northern counties."
+icon = "GFX_goal_generic_allies_build_infantry"
+x = 71
+y = 1
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["ARMY_XP", "MANPOWER"]
+ai = 10
+reward = """
+army_experience = 10
+add_manpower = 1000
+"""
+
+[[focus]]
+id = "dsa_wva_cyclone_division"
+name = "The Cyclone Division"
+desc = "The 150th belongs on paper to the 38th Division, with Indiana's brigade and Kentucky's regiments, and it has trained at Camp Knox. Keep the division's staff talking."
+icon = "GFX_goal_generic_military_deal"
+x = 73
+y = 1
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["ARMY_XP", "INTERNATIONAL_TRADE"]
+ai = 10
+reward = """
+army_experience = 10
+every_country = {
+	limit = { OR = { tag = IDN tag = KTY } }
+	add_opinion_modifier = { target = ROOT modifier = dsa_wva_cyclone_op }
+}
+"""
+
+[[focus]]
+id = "dsa_wva_mountaineers"
+name = "Mountaineers"
+desc = "Every hollow is a fortress and every ridge a wall. Train the Guard to fight in its own mountains, and no neighbour will find West Virginia easy to take."
+icon = "GFX_goal_generic_defence"
+x = 68
+y = 2
+requires = ["dsa_wva_camp_dawson"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = "add_ideas = dsa_wva_mountaineers_spirit"
+
+[[focus]]
+id = "dsa_wva_public_safety"
+name = "The Department of Public Safety"
+desc = "The state police were created in 1919 in answer to the coalfield wars, and fought on the operators' side at Blair Mountain. Colonel Shingleton has reorganised the department since 1933, after an inquiry into its corruption. Make it the state's and nobody else's."
+icon = "GFX_focus_AFG_border_guards"
+x = 70
+y = 2
+requires = ["dsa_wva_the_150th"]
+filters = ["STABILITY", "ARMY_XP"]
+ai = 10
+reward = """
+add_stability = 0.03
+army_experience = 5
+"""
+
+[[focus]]
+id = "dsa_wva_patricks_air_service"
+name = "Patrick's Air Service"
+desc = "General Mason Patrick of Lewisburg was the first Chief of the Air Corps. Let him lay out the state's air service from Charleston's municipal field."
+icon = "GFX_goal_generic_build_airforce"
+x = 72
+y = 2
+requires = ["dsa_state_air_service"]
+filters = ["AIR_XP"]
+ai = 10
+reward = """
+816 = { add_building_construction = { type = air_base level = 1 instant_build = yes } }
+air_experience = 15
+"""
+
+[[focus]]
+id = "dsa_wva_chief_of_staff"
+name = "The Chief of Staff"
+desc = "John Hines of White Sulphur Springs commanded a corps in France and was Chief of Staff of the Army. He is old and retired, and there is no one in the state who knows more about armies."
+icon = "GFX_goal_generic_army_doctrines"
+x = 69
+y = 3
+requires = ["dsa_wva_mountaineers"]
+filters = ["ARMY_XP", "RESEARCH"]
+ai = 10
+reward = """
+army_experience = 15
+add_tech_bonus = { name = dsa_wva_chief_of_staff bonus = 0.25 uses = 1 category = land_doctrine }
+"""
+
+# ============================================================== A ROAD TO THE SEA ====
+
+[[focus]]
+id = "dsa_wva_road_to_the_sea"
+name = "A Road to the Sea"
+desc = "Every ton of West Virginia's coal reaches the sea on the Chesapeake and Ohio, the Norfolk and Western or the Virginian, and all three end at Virginia's piers. We still owe Virginia money from before 1861."
+icon = "GFX_goal_generic_trade"
+x = 96
+y = 1
+requires = ["dsa_a_sovereign_state"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 15
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_wva_pay_richmond"
+name = "Pay Richmond in Full"
+desc = "In 1915 the Supreme Court held that we owe Virginia more than twelve million dollars as our share of the old state's debt. Pay what is left now, in one sum, and owe Richmond nothing."
+icon = "GFX_focus_CHL_strengthen_the_central_bank"
+x = 93
+y = 2
+requires = ["dsa_wva_road_to_the_sea"]
+exclusive = ["dsa_wva_debt_settlement", "dsa_wva_repudiate_the_debt"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 15
+reward = """
+add_political_power = -100
+if = {
+	limit = { country_exists = VIR }
+	VIR = { add_opinion_modifier = { target = ROOT modifier = dsa_wva_debt_paid_op } }
+}
+"""
+
+[[focus]]
+id = "dsa_wva_debt_settlement"
+name = "A Debt Settlement"
+desc = "Offer Richmond a settlement: what is left of the debt in coal and rail freight rather than money, and in return Virginia gives up its old claim to Berkeley and Jefferson."
+icon = "GFX_goal_generic_improve_relations"
+x = 96
+y = 2
+requires = ["dsa_wva_road_to_the_sea"]
+exclusive = ["dsa_wva_pay_richmond", "dsa_wva_repudiate_the_debt"]
+filters = ["INTERNATIONAL_TRADE"]
+available = "country_exists = VIR"
+bypass = "has_global_flag = dsa_dsp_virginia_debt_settled"
+ai = 10
+reward = """
+VIR = { country_event = { id = dsa_wva.10 days = 1 } }
+custom_effect_tooltip = dsa_tt_wva_offer_debt
+"""
+
+[[focus]]
+id = "dsa_wva_repudiate_the_debt"
+name = "Repudiate the Debt"
+desc = "The court that gave the judgment no longer sits, and Virginia is a foreign country. Stop the payments. Richmond will be angry, and Richmond holds the piers."
+icon = "GFX_focus_AST_defying_american_interference"
+x = 99
+y = 2
+requires = ["dsa_wva_road_to_the_sea"]
+exclusive = ["dsa_wva_pay_richmond", "dsa_wva_debt_settlement"]
+filters = ["INTERNATIONAL_TRADE", "WAR_SUPPORT"]
+available = "date > 1937.1.1"
+ai = 5
+reward = """
+add_political_power = 50
+add_war_support = 0.03
+if = {
+	limit = { country_exists = VIR }
+	VIR = { add_opinion_modifier = { target = ROOT modifier = dsa_wva_debt_repudiated_op } }
+}
+"""
+
+[[focus]]
+id = "dsa_wva_hold_the_panhandle"
+name = "Hold the Eastern Panhandle"
+desc = "Virginia contested Berkeley and Jefferson after the war and lost in the Supreme Court in 1871. Put the Guard along the Virginia line, and let Richmond see it."
+icon = "GFX_goal_generic_fortify_city"
+x = 93
+y = 3
+requires = ["dsa_wva_road_to_the_sea"]
+filters = ["ARMY_XP", "WAR_SUPPORT"]
+ai = 8
+reward = """
+army_experience = 10
+add_war_support = 0.03
+"""
+
+[[focus]]
+id = "dsa_wva_coal_piers"
+name = "The Coal Piers"
+desc = "With the debt behind us, ask Richmond for what West Virginia needs most: the right to send its coal to the piers at Hampton Roads on the same terms as Virginia's own, whatever else divides the two states."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 95
+y = 3
+requires_any = ["dsa_wva_pay_richmond", "dsa_wva_debt_settlement"]
+filters = ["INTERNATIONAL_TRADE"]
+available = "country_exists = VIR"
+ai = 10
+reward = """
+VIR = { country_event = { id = dsa_wva.11 days = 1 } }
+custom_effect_tooltip = dsa_tt_wva_offer_piers
+"""
+
+[[focus]]
+id = "dsa_wva_greenbrier_conference"
+name = "A Conference at White Sulphur Springs"
+desc = "The Greenbrier at White Sulphur Springs has rooms for every governor on the continent and nothing to remind any of them of home. Invite the neighbours to a conference there, at the state's expense."
+icon = "GFX_focus_ARG_the_buenos_aires_conference"
+x = 97
+y = 3
+requires = ["dsa_wva_road_to_the_sea"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 10
+reward = """
+add_political_power = -50
+every_neighbor_country = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_wva_greenbrier_op }
+}
+"""
+
+[[focus]]
+id = "dsa_wva_davis_comes_home"
+name = "Davis Comes Home"
+desc = "John W. Davis of Clarksburg sat in Congress for the state, was Solicitor General and ambassador in London, and ran for President in 1924. He practises law in New York now. Ask him to come home and speak for West Virginia abroad."
+icon = "GFX_focus_ARG_american_allyship"
+x = 99
+y = 3
+requires = ["dsa_wva_road_to_the_sea"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 10
+reward = """
+dsa_wva_john_w_davis_arrives = yes
+if = {
+	limit = { country_exists = ENG }
+	ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_wva_davis_op } }
+}
+"""
+
+[[focus]]
+id = "dsa_wva_pittsburgh_district"
+name = "The Pittsburgh District"
+desc = "Weirton and Wheeling belong to the Pittsburgh steel district in all but name. Keep the roads and the river open to Pennsylvania, and let Harrisburg know where the panhandle's interests lie."
+icon = "GFX_goal_generic_trade"
+x = 95
+y = 4
+requires = ["dsa_wva_road_to_the_sea"]
+filters = ["INTERNATIONAL_TRADE", "INDUSTRY"]
+ai = 10
+reward = """
+if = {
+	limit = { country_exists = PEN }
+	PEN = { add_opinion_modifier = { target = ROOT modifier = dsa_wva_pittsburgh_op } }
+}
+1156 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+"""
+
+[[focus]]
+id = "dsa_wva_envoys_down_the_river"
+name = "Envoys Down the River"
+desc = "Ohio, Kentucky and Indiana share the river with us and buy our coal. Send envoys down the Ohio to every capital on its banks."
+icon = "GFX_goal_generic_improve_relations"
+x = 97
+y = 4
+requires = ["dsa_wva_road_to_the_sea"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 10
+reward = """
+every_country = {
+	limit = { OR = { tag = OHI tag = KTY tag = IDN } }
+	add_opinion_modifier = { target = ROOT modifier = dsa_wva_envoys_op }
+}
+"""
+
+[[focus]]
+id = "dsa_wva_delegates_to_columbus"
+name = "Delegates to Columbus"
+desc = "Ohio has proclaimed a restoration of the Union at Columbus, without Washington's caretakers. Ohio buys our coal and shares our river. Send delegates."
+icon = "GFX_focus_ARG_the_buenos_aires_conference"
+x = 99
+y = 4
+requires = ["dsa_wva_road_to_the_sea"]
+filters = ["INTERNATIONAL_TRADE"]
+available = """
+country_exists = OHI
+OHI = { has_country_flag = dsa_columbus_restoration }
+NOT = { has_country_flag = dsa_recognises_washington }
+NOT = { has_country_flag = dsa_recognises_columbus }
+"""
+bypass = "has_country_flag = dsa_recognises_columbus"
+ai = 5
+reward = """
+dsa_col_recognise = yes
+custom_effect_tooltip = dsa_tt_wva_columbus
+"""

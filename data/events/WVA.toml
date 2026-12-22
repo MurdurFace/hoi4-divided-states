@@ -1,0 +1,446 @@
+# Events for the West Virginia focus tree (data/focus/WVA.toml; docs/design/WVA_tree.md section 4). FROM is the country
+# that sent the event. The five episodes of the old history library (data/history/WVA.toml) are here now: events 1 to
+# 5. Seven are dated from game start (1 to 7); the others come from focuses. The offers go to Virginia, whose player
+# always decides; ai_chance only steers the AI. Movement strengths are the variables dsa_mv_<movement>
+# (docs/design/movements.md).
+
+namespace = "dsa_wva"
+
+[[on_action]]
+hook = "on_startup"
+effect = """
+if = {
+	limit = { country_exists = WVA }
+	WVA = {
+		country_event = { id = dsa_wva.6 days = 45 }
+		country_event = { id = dsa_wva.1 days = 78 }
+		country_event = { id = dsa_wva.7 days = 307 }
+		country_event = { id = dsa_wva.2 days = 387 }
+		country_event = { id = dsa_wva.3 days = 1216 }
+		country_event = { id = dsa_wva.4 days = 1277 }
+		country_event = { id = dsa_wva.5 days = 2677 }
+	}
+}
+"""
+
+# ---- The Ohio at Wheeling: 19 March 1936 (WVA section 6; source 71). Formerly history 1. ----
+
+[[event]]
+n = 1
+title = "The Ohio at Wheeling"
+desc = "The Ohio crested at Wheeling this morning at some fifty-five feet, fifteen over flood stage and four above the record of 1913. Wheeling Island is under water and so is much of the lower city; thirteen are dead in Wheeling alone, and the Potomac is over its banks at Harpers Ferry. The governor will tour the damage within the week, and the city asks what the state will send."
+picture = "GFX_report_event_generic_ruins"
+
+[[event.option]]
+name = "Send the Guard and open the treasury to the river towns."
+ai_chance = 60
+effect = """
+add_political_power = -50
+add_stability = 0.03
+"""
+
+[[event.option]]
+name = "The tax limit leaves us nothing. The cities must rebuild themselves."
+ai_chance = 40
+effect = """
+add_stability = -0.04
+add_political_power = 20
+"""
+
+# ---- Refugees at Huntington: January 1937 (WVA section 6; source 7). Formerly history 2. ----
+
+[[event]]
+n = 2
+title = "Refugees at Huntington"
+desc = "The Ohio is over its banks again, less than a year after Wheeling. In Huntington twenty-five thousand of the forty thousand people in the flooded districts have fled their homes, and five are dead. The talk in the city is of a flood wall along the river, and of who will pay for it."
+picture = "GFX_report_event_generic_ruins"
+
+[[event.option]]
+name = "Build the flood wall at the state's expense."
+ai_chance = 50
+effect = """
+add_political_power = -60
+random_owned_controlled_state = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+"""
+
+[[event.option]]
+name = "Feed and house the refugees, and leave the wall for later."
+ai_chance = 50
+effect = """
+add_political_power = -25
+add_stability = -0.02
+"""
+
+# ---- Strike in the Southern Field: 1939 (WVA section 6; source 4). Formerly history 3. ----
+
+[[event]]
+n = 3
+title = "Strike in the Southern Field"
+desc = "Some twenty-five hundred miners in Fayette, Raleigh, Mercer and McDowell counties are out on strike. The state can help the strikers and their families, but there is a price that can be put on that help: that the men go back to work without a union contract."
+picture = "GFX_report_event_generic_strike"
+trigger = """
+NOT = { has_government = communism }
+NOT = { has_completed_focus = dsa_wva_open_the_southern_fields }
+"""
+
+[[event.option]]
+name = "Relief for those who go back without a contract, and none for the rest."
+ai_chance = 50
+effect = """
+add_stability = -0.02
+add_political_power = 20
+add_to_variable = { var = dsa_mv_industrial_unions value = -4 }
+add_to_variable = { var = dsa_mv_communist_left value = 3 }
+add_to_variable = { var = dsa_mv_business_federation value = 3 }
+"""
+
+[[event.option]]
+name = "Feed the camps, contract or no contract."
+ai_chance = 50
+effect = """
+add_political_power = -40
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+add_to_variable = { var = dsa_mv_business_federation value = -4 }
+"""
+
+# ---- The Last Instalment: 1939 (WVA sections 6 and 8; source 6). Formerly history 4. ----
+
+[[event]]
+n = 4
+title = "The Last Instalment"
+desc = "In 1915 the Supreme Court held that West Virginia owed Virginia more than twelve million dollars as its share of the old state's debt from before the war of 1861. The last instalment now falls due. The court that gave the judgment no longer sits, and some in the legislature say the money is better spent at home."
+picture = "GFX_report_event_generic_sign_treaty1"
+trigger = "has_idea = dsa_wva_virginia_debt_spirit"
+
+[[event.option]]
+name = "Pay it, and be done with the old debt for good."
+ai_chance = 70
+effect = """
+add_political_power = -40
+add_stability = 0.02
+remove_ideas = dsa_wva_virginia_debt_spirit
+if = {
+	limit = { country_exists = VIR }
+	VIR = { add_opinion_modifier = { target = ROOT modifier = dsa_wva_debt_paid_op } }
+}
+"""
+
+[[event.option]]
+name = "Keep the money. Virginia can whistle for it."
+ai_chance = 30
+effect = """
+add_political_power = 40
+add_war_support = 0.02
+add_stability = -0.02
+remove_ideas = dsa_wva_virginia_debt_spirit
+if = {
+	limit = { country_exists = VIR }
+	VIR = { add_opinion_modifier = { target = ROOT modifier = dsa_wva_debt_repudiated_op } }
+}
+"""
+
+# ---- Lewis Calls Them Out: 1942 to 1945 (WVA section 6; source 42). Formerly history 5. ----
+
+[[event]]
+n = 5
+title = "Lewis Calls Them Out"
+desc = "The mines, the railways, the mills and the chemical plants have been running flat out for the war. Now John L. Lewis has called the coal miners out in defiance of the government. Without coal the plants cannot run."
+picture = "GFX_report_event_worker_protests"
+trigger = """
+has_war = yes
+NOT = { has_government = communism }
+"""
+
+[[event.option]]
+name = "Meet his terms. The war needs coal more than it needs a fight."
+ai_chance = 50
+effect = """
+add_political_power = -40
+add_war_support = 0.02
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+add_to_variable = { var = dsa_mv_business_federation value = -3 }
+"""
+
+[[event.option]]
+name = "Seize the mines and order the men back."
+ai_chance = 50
+effect = """
+add_stability = -0.04
+add_war_support = 0.03
+add_to_variable = { var = dsa_mv_industrial_unions value = -5 }
+add_to_variable = { var = dsa_mv_communist_left value = 3 }
+"""
+
+# ---- The Gauley Bridge Inquiry: early 1936 (WVA sections 5, 9 and 10, dossier event 1; sources 16, 24) ----
+
+[[event]]
+n = 6
+title = "The Gauley Bridge Inquiry"
+desc = "From 1930 men drilled a tunnel through silica rock at Gauley Bridge for a Union Carbide subsidiary, dry and without masks, most of them Black migrants from the South. The company admits to a hundred and nine dead; others count four or five times as many. There is no Congress to hold hearings now. If anyone is to ask what happened, it will be the legislature in Charleston, and the attorney general's office has taken the company's side before."
+picture = "GFX_report_event_generic_factory"
+
+[[event.option]]
+name = "A full inquiry, and compensation for the families."
+ai_chance = 40
+effect = """
+add_political_power = -60
+add_stability = 0.02
+add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+add_to_variable = { var = dsa_mv_industrial_unions value = 3 }
+add_to_variable = { var = dsa_mv_business_federation value = -3 }
+"""
+
+[[event.option]]
+name = "A quiet settlement with the company, and no hearings."
+ai_chance = 45
+effect = """
+add_political_power = -20
+add_to_variable = { var = dsa_mv_business_federation value = 2 }
+"""
+
+[[event.option]]
+name = "The courts have settled it. Let it lie."
+ai_chance = 15
+effect = """
+add_political_power = 25
+add_stability = -0.03
+add_to_variable = { var = dsa_mv_civil_rights value = -5 }
+add_to_variable = { var = dsa_mv_communist_left value = 2 }
+"""
+
+# ---- The November Election: 3 November 1936 (WVA sections 2 and 6, dossier event 2; sources 4, 14, 46) ----
+
+[[event]]
+n = 7
+title = "The November Election"
+desc = "Governor Kump may not succeed himself, and the state goes to the polls without a Washington to look to. The Statehouse men stand by Attorney General Homer Holt, who defended the tax limit in court. Senator Neely, home from a Senate that no longer sits, wants the office for the labour wing. For the Republicans Chapman Revercomb, a Charleston lawyer, sought the nomination."
+picture = "GFX_report_event_usa_election_generic"
+trigger = """
+has_government = democratic
+has_character = dsa_wva_guy_kump
+"""
+
+[[event.option]]
+name = "Homer Holt carries the state for the Statehouse."
+ai_chance = """
+base = 55
+modifier = { factor = 2 has_country_flag = dsa_wva_holt_favoured }
+"""
+effect = """
+add_country_leader_role = {
+	character = dsa_wva_homer_holt
+	promote_leader = yes
+	country_leader = { ideology = liberalism }
+}
+retire_character = dsa_wva_guy_kump
+custom_effect_tooltip = dsa_tt_wva_kump_elkins
+add_stability = 0.02
+if = {
+	limit = { has_country_flag = dsa_wva_holt_favoured }
+	add_stability = 0.03
+}
+"""
+
+[[event.option]]
+name = "Neely and the labour wing take the Capitol."
+ai_chance = 30
+effect = """
+add_country_leader_role = {
+	character = dsa_wva_matthew_neely
+	promote_leader = yes
+	country_leader = { ideology = liberalism }
+}
+retire_character = dsa_wva_guy_kump
+custom_effect_tooltip = dsa_tt_wva_kump_elkins
+add_political_power = -25
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+"""
+
+[[event.option]]
+name = "The Republicans win with Revercomb."
+ai_chance = 15
+effect = """
+dsa_wva_chapman_revercomb_arrives = yes
+promote_character = dsa_wva_chapman_revercomb
+retire_character = dsa_wva_guy_kump
+custom_effect_tooltip = dsa_tt_wva_kump_elkins
+add_stability = -0.02
+add_to_variable = { var = dsa_mv_business_federation value = 3 }
+"""
+
+# ---- Weirton Walks Out: from the focus (WVA sections 2 and 5, dossier event 4; source 31) ----
+
+[[event]]
+n = 8
+title = "Weirton Walks Out"
+desc = "In 1933 some ten thousand steelworkers struck at Weirton against the company union Ernest Weir had imposed. They are out again. Weir owns the mill and most of the town, and says he will deal with his own men in his own way."
+picture = "GFX_report_event_generic_strike"
+
+[[event.option]]
+name = "Send a state arbitrator, and make both sides take his award."
+ai_chance = 45
+effect = """
+add_political_power = -40
+add_stability = 0.02
+add_to_variable = { var = dsa_mv_industrial_unions value = 3 }
+"""
+
+[[event.option]]
+name = "Send the state police to keep the mill open."
+ai_chance = 25
+effect = """
+add_stability = -0.03
+add_to_variable = { var = dsa_mv_industrial_unions value = -3 }
+add_to_variable = { var = dsa_mv_communist_left value = 2 }
+add_to_variable = { var = dsa_mv_business_federation value = 2 }
+"""
+
+[[event.option]]
+name = "Weirton is Weir's town. Leave it to him."
+ai_chance = 30
+effect = """
+add_political_power = 20
+add_stability = -0.02
+add_to_variable = { var = dsa_mv_business_federation value = 3 }
+"""
+
+# ---- The March on Logan: from the focus (WVA sections 5 and 10, dossier event 5; sources 22, 23) ----
+
+[[event]]
+n = 9
+title = "The March on Logan"
+desc = "The miners are gathering at Lens Creek again, as they did in August 1921, when ten thousand of them marched on Logan County and fought the sheriff's army on Blair Mountain. This time they say they will march to Logan courthouse. What they find there depends on what the state has done for them since."
+picture = "GFX_report_event_worker_protests"
+
+[[event.option]]
+name = "They march as organisers, and the state police walk with them."
+trigger = "has_completed_focus = dsa_wva_open_the_southern_fields"
+ai_chance = 100
+effect = """
+add_stability = 0.05
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+"""
+
+[[event.option]]
+name = "The county's own deputies meet them, and the march passes off peacefully."
+trigger = "has_completed_focus = dsa_wva_deputy_act"
+ai_chance = 100
+effect = """
+add_stability = 0.03
+add_political_power = 25
+"""
+
+[[event.option]]
+name = "Turn them back at the county line, whatever it takes."
+trigger = "has_completed_focus = dsa_wva_operators_fields"
+ai_chance = 60
+effect = """
+add_stability = -0.08
+add_war_support = 0.03
+add_to_variable = { var = dsa_mv_industrial_unions value = -5 }
+add_to_variable = { var = dsa_mv_communist_left value = 5 }
+"""
+
+[[event.option]]
+name = "Break with the operators. Let the miners through."
+trigger = "has_completed_focus = dsa_wva_operators_fields"
+ai_chance = 40
+effect = """
+add_political_power = -50
+remove_ideas = dsa_wva_operators_state_spirit
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+add_to_variable = { var = dsa_mv_business_federation value = -5 }
+"""
+
+# ---- A Debt Settlement: offer to Virginia (WVA section 8; source 6) ----
+
+[[event]]
+n = 10
+title = "West Virginia Offers a Debt Settlement"
+desc = "Charleston still owes part of the old debt the Supreme Court fixed in 1915. It offers to pay what is left in coal and rail freight rather than money, if Richmond gives up for good its old claim to Berkeley and Jefferson counties."
+picture = "GFX_report_event_generic_sign_treaty3"
+
+[[event.option]]
+name = "Accept the settlement."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 60
+modifier = { factor = 0.5 dsa_ideology_differs_from_from = yes }
+modifier = { factor = 0.3 has_war_with = FROM }
+"""
+effect = """
+add_political_power = 25
+add_opinion_modifier = { target = FROM modifier = dsa_wva_debt_settled_op }
+set_global_flag = { flag = dsa_dsp_virginia_debt_settled value = 1 days = 1095 }
+FROM = {
+	remove_ideas = dsa_wva_virginia_debt_spirit
+	add_opinion_modifier = { target = ROOT modifier = dsa_wva_debt_settled_op }
+	country_event = { id = dsa_wva.30 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "Virginia wants its money, and its counties."
+ai_chance = 40
+effect = """
+add_war_support = 0.02
+FROM = { country_event = { id = dsa_wva.31 days = 1 } }
+"""
+
+# ---- The Coal Piers: offer to Virginia (WVA sections 3 and 8; source 6) ----
+
+[[event]]
+n = 11
+title = "West Virginia Asks for the Coal Piers"
+desc = "All three of West Virginia's coal railways end at our piers at Hampton Roads. Charleston asks that its coal be loaded there on the same terms as our own, and offers a pledge that neither state's Guard will cross the line while the agreement stands."
+picture = "GFX_report_event_generic_sign_treaty3"
+
+[[event.option]]
+name = "Open the piers to them."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 55
+modifier = { factor = 1.5 has_opinion = { target = FROM value > 20 } }
+modifier = { factor = 0.5 dsa_ideology_differs_from_from = yes }
+modifier = { factor = 0.3 has_war_with = FROM }
+"""
+effect = """
+add_political_power = 25
+diplomatic_relation = { country = FROM relation = non_aggression_pact active = yes }
+add_opinion_modifier = { target = FROM modifier = dsa_wva_coal_piers_op }
+FROM = {
+	add_ideas = dsa_wva_outlet_to_the_sea_spirit
+	add_opinion_modifier = { target = ROOT modifier = dsa_wva_coal_piers_op }
+	country_event = { id = dsa_wva.30 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "The piers are for Virginia's coal."
+ai_chance = 45
+effect = """
+add_political_power = 10
+FROM = { country_event = { id = dsa_wva.31 days = 1 } }
+"""
+
+# ---- Replies ----
+
+[[event]]
+n = 30
+title = "Richmond Agrees"
+desc = "[From.GetName] has agreed to what Charleston asked. The governor sends his thanks."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "Good neighbours."
+effect = "add_stability = 0.01"
+
+[[event]]
+n = 31
+title = "Richmond Refuses"
+desc = "[From.GetName] has refused what Charleston asked. The governor says the mountains will remember."
+picture = "GFX_report_event_generic_sign_treaty2"
+
+[[event.option]]
+name = "Then we manage alone."
+effect = "add_war_support = 0.01"
