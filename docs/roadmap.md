@@ -18,7 +18,7 @@ Each release follows the same pattern: build on branches, merge into `dev/0.x.0`
 hold, then release. Targets are in [standards.md](standards.md) section 3 and [design/dynamics.md](design/dynamics.md)
 section 10.
 
-## 0.7: the regional map (in progress)
+## 0.7: the regional map (released 21 December 2026)
 
 Built on four branches and merged into `dev/0.7.0` on 21 December 2026, none tested in game yet:
 
