@@ -72,7 +72,7 @@ For every person: dates, 1936 role, why they fit, and whether a public-domain ph
 ### Army
 - **Chief of army:** the Adjutant General of Wyoming, **R. L. (Rhodolph) Esmay**, in the post since 1929 (and earlier 1921 to 1923); he had pushed from 1931 to move Guard training from Pole Mountain to Guernsey, later became a lieutenant general and director of Selective Service, and served the Wyoming Guard for about 35 years as adjutant general. Birth and death dates were not confirmed in this pass. [54][55]
 - **115th Cavalry commanders:** Colonel Roche S. Mentzer commanded the regiment until he died of a heart attack during a twelve-day mounted march in the summer of 1933 [29]. His successor, the colonel in command in 1936, was **not found**.
-- **Fort Francis E. Warren:** the post held the 4th Infantry Brigade of the 2nd Division, with the 1st and 20th Infantry Regiments, from 28 June 1927 [30][31]. The brigade commander (a brigadier general) and the two regimental colonels in January 1936 were **not found**. These are the best source of real generals for the tag and should be the first thing a follow-up search looks for.
+- **Fort Francis E. Warren:** the post held the 4th Infantry Brigade of the 2nd Division, with the 1st and 20th Infantry Regiments, from 28 June 1927 [30][31]. The brigade commander (a brigadier general) and the two regimental colonels in January 1936 were **not found**. These are the best source of real generals for the tag. A search in the characters pass (December 2026) found only the next commander: Brigadier General Ernest Dichmann Peek commanded the 4th Infantry Brigade and the post from July 1937 to October 1939 [65] **(unverified; seen only in a search summary)**; the 1936 commander and the 115th Cavalry colonel after Mentzer remain **not found**, as do Esmay's dates.
 - **Usable names with a Wyoming tie:** Paul R. Greever (first lieutenant, 89th Division, combat veteran) [12]; Leslie Miller himself (Marine, 1918 to 1919) [1]; Lester Hunt (Army Reserve dental officer, a major by the end of his life) [8]; Milward Simpson (infantry second lieutenant) [28]. None is a general; they suit militia-officer or "political general" slots.
 - **Notable officers who passed through the post** (dates not given by the source, so do not assume 1936): Billy Mitchell, Mark Clark and Benjamin O. Davis Sr. [32].
 - **High command candidates:** **not found** beyond the above.
@@ -310,6 +310,7 @@ Sources added in the regions pass
 62. *South Dakota Magazine*, "The State of Absaroka": https://southdakotamagazine.com/2011/07/29/absaroka/
 63. *Cody Enterprise*, column "Do you remember the state of Absaroka?" (Park County's slight part in the movement): https://www.codyenterprise.com/news/opinion/article_d0a8ed60-7be6-11ed-9364-dffb7bee07e9.html
 64. Wikipedia, "Bighorn Basin": https://en.wikipedia.org/wiki/Big_Horn_Basin
+65. generals.dk, "Brigadier-General Ernest Dichmann Peek": https://generals.dk/general/Peek/Ernest_Dichmann/USA.html (read through a search summary only)
 
 ## Verification
 

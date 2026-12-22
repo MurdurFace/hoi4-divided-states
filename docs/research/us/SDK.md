@@ -86,7 +86,7 @@ For every person: dates, 1936 role, why they fit, and whether a public-domain ph
   - **Leslie Jensen** (1892 to 1964): captain of the 147th in France; he commanded the regiment as a lieutenant colonel in 1941 and served as a colonel in the Pacific. His exact Guard rank in January 1936 is **(unverified)**. [20][36]
   - **Eugene I. Foster**, colonel commanding the 147th from 17 June 1939 to June 1941; 1936 rank **not found** [36].
   - Commander of the 109th Engineers in 1936: **not found**.
-  - Commander of the 4th Cavalry at Fort Meade in January 1936: **not found**. This Regular Army colonel is the most important missing name for the tag.
+  - Commander of the 4th Cavalry at Fort Meade in January 1936: **not found**. This Regular Army colonel is the most important missing name for the tag. A further search (December 2026, characters pass) found only that **Colonel Robert C. Rodgers** commanded the 4th Cavalry and Fort Meade from 4 January 1938 to 5 October 1940, too late for 1936 [108]. The 1936 colonel and the Adjutant General on 1 January 1936: still **not found**.
 - **High command candidates:** Royal C. Johnson (decorated infantry officer, legislator) [32]; Francis Case (Marine veteran, reserve officer) [25]; Ben Reifel (reserve lieutenant, rose to lieutenant colonel 1942 to 1946) [63].
 
 ### Navy and air
@@ -349,6 +349,7 @@ Web sources read in this session
 105. Wikipedia, "Rapid City Indian School": https://en.wikipedia.org/wiki/Rapid_City_Indian_School
 106. South Dakota Public Broadcasting, "Report on Native American boarding schools identifies 30 South Dakota sites", 11 May 2022: https://listen.sdpb.org/politics/2022-05-11/report-on-native-american-boarding-schools-identifies-30-south-dakota-sites
 107. David J. Wishart, "Reservations", *Encyclopedia of the Great Plains*: https://plainshumanities.unl.edu/encyclopedia/doc/egp.na.096.html
+108. Generals of World War II, "Robert Clive Rodgers": https://www.generals.dk/general/Rodgers/Robert_Clive/USA.html
 
 Located but not readable in this session (start here on a second pass)
 - Charles Rambow, "The Ku Klux Klan in the 1920s: A Concentration on the Black Hills", *South Dakota History* 4:1 (1973): https://www.sdhspress.com/journal/south-dakota-history-4-1/the-ku-klux-klan-in-the-1920s-a-concentration-on-the-black-hills/vol-04-no-1-the-ku-klux-klan-in-the-1920s.pdf

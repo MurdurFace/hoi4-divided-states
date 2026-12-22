@@ -56,12 +56,12 @@ Other real parties: Republicans (Osro Cobb was the 1936 nominee for governor [18
 12. **Robert E. Lee Wilson Jr.** and **James Crain**, who took over Lee Wilson & Company of Mississippi County on the founder's death in 1933: more than 65,000 acres and a wholly owned company town [60]. Planter interest. Dates not found.
 
 ### Army
-- **Chief of army: Brigadier General Ebenezer L. Compere**, Adjutant General of Arkansas 1929 to 1937 [7]. No biography found (dates, home town and war record not found). His successor from 1937 was Brigadier General Daniel B. Byrd [7].
+- **Chief of army: Brigadier General Ebenezer Lattimore Compere** (26 February 1880 to February 1963; birthplace not found), Adjutant General of Arkansas 1929 to 1937 [7][87]. Guard colonel from 26 June 1917, commanded the 154th Infantry in the war (1917 to 1919) and briefly the 77th Infantry Brigade in April 1918, then the 153rd Infantry 1920 to 1921; brigadier general from 29 April 1929; after 1937 he commanded the 142nd Field Artillery, was Adjutant General again 1940 to 1944 and state director of Selective Service from 1941 [87]. Not to be confused with the Baptist missionary Ebenezer Lee Compere (1833 to 1895). His successor from 1937 was Brigadier General Daniel B. Byrd [7].
 - **Brehon Burke Somervell** (9 May 1892 to 13 February 1955), born in Little Rock; Regular Army engineer, lieutenant colonel from 1 August 1935; later commanding general of Army Service Forces, 1942 to 1945 [32]. His real 1936 post (New York City works administrator) was a New Deal job; in the mod he is an engineer officer returning to his home state. The obvious logistics genius. Photo likely.
 - **William Orlando Darby** (8 February 1911 to 30 April 1945), born in Fort Smith; second lieutenant June 1933, first lieutenant 13 June 1936; founder of the 1st Ranger Battalion in the war [36]. A junior officer in 1936; late-game general or commando specialist. Photo likely.
 - **Sidney Sanders McMath** (14 June 1912 to 4 October 2003), born at Magnolia; University of Arkansas law graduate in 1936 with a Marine reserve commission, later led the 3rd Marine Regiment in the Pacific [42]. Late-game officer and politician.
 - **Douglas MacArthur** (born 26 January 1880 at Little Rock Barracks) [27][68]. Arkansas is only his birthplace: his family ties were to Milwaukee, and from 21 December 1935 he was Military Advisor to the Philippine Commonwealth [68]. Arkansas has a weak claim on him; offer him as an optional event ("the general born in the Arsenal") rather than a starting general, and coordinate with whichever nation the mod assigns him.
-- **Regimental commanders of the 153rd Infantry, 142nd Field Artillery and 206th Coast Artillery in 1936:** not found.
+- **Regimental commanders of the 153rd Infantry, 142nd Field Artillery and 206th Coast Artillery in 1936:** not found (searched again December 2026; Wikipedia names a Colonel Lucien Abraham among the 153rd's notable commanders without dates **(unverified)** for 1936).
 - **High command candidates:** Somervell (logistics) [32]; Compere (army administration) [7]; Barton (reserve colonel, supply and fuel) [59].
 
 ### Navy and air
@@ -297,6 +297,7 @@ Judgement calls against docs/lore.md (left as written, for the design lead): Lon
 84. Wikipedia, "Ozarks". https://en.wikipedia.org/wiki/Ozarks
 85. Wikipedia, "South Arkansas". https://en.wikipedia.org/wiki/South_Arkansas
 86. Wikipedia city articles, historical population tables (1930 figures): https://en.wikipedia.org/wiki/Jonesboro,_Arkansas ; https://en.wikipedia.org/wiki/Blytheville,_Arkansas ; https://en.wikipedia.org/wiki/Helena,_Arkansas ; https://en.wikipedia.org/wiki/Texarkana,_Arkansas ; https://en.wikipedia.org/wiki/Fayetteville,_Arkansas ; https://en.wikipedia.org/wiki/Camden,_Arkansas ; https://en.wikipedia.org/wiki/Russellville,_Arkansas
+87. Generals.dk, "Ebenezer Lattimore Compere". https://generals.dk/general/Compere/Ebenezer_Lattimore/USA.html
 
 ### Gaps for a second pass
 - The exact day of the August 1936 Democratic primary (11 or 14 August), from a contemporary newspaper or official returns.

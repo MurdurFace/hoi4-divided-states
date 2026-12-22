@@ -95,13 +95,14 @@ def build(c) -> None:
         return " ".join(f"subtract_from_variable = {{ var = {mv(m)} value = {amount} }} "
                         f"clamp_variable = {{ var = {mv(m)} min = 0 max = 100 }}" for m in mids)
 
-    def govern(ideo: str, elections_allowed: bool) -> str:
+    def govern(ideo: str, elections_allowed: bool, promote: bool = True) -> str:
         # Popularity first: in the tenth observer run North Dakota suspended its constitution, with no error logged,
         # and stayed democratic with elections allowed. Its neutrality party had next to no support, and a party is
-        # given some before it is put in power (unconfirmed as the cause).
+        # given some before it is put in power (unconfirmed as the cause). The state's real leader for the new party
+        # then takes office (tools/characters.py), unless the governor keeps it (promote = False).
         return (f"if = {{ limit = {{ {ideo} < 0.3 }} add_popularity = {{ ideology = {ideo} popularity = 0.3 }} }} "
                 f"set_politics = {{ ruling_party = {ideo} elections_allowed = {'yes' if elections_allowed else 'no'} }} "
-                f"{p}_movements_update_drift = yes")
+                f"{p}_movements_update_drift = yes" + (f" {p}_promote_real_leader = yes" if promote else ""))
 
     loc = c.loc
     ev = [f"add_namespace = {ns}\n"]
@@ -218,8 +219,8 @@ def build(c) -> None:
          [f"remove_ideas = {DECREE}", f"add_ideas = {SUSPENDED}", f"set_variable = {{ var = {EMERG} value = 3 }}",
           # The governor stays: his ideology moves first, so the new ruling party's leader is him.
           f"if = {{ limit = {{ OR = {{ check_variable = {{ {mv('far_right')} > 39 }} fascism > 0.25 }} }} "
-          f"set_country_leader_ideology = fascism_ideology {govern('fascism', False)} }} "
-          f"else = {{ set_country_leader_ideology = despotism {govern('neutrality', False)} }}",
+          f"set_country_leader_ideology = fascism_ideology {govern('fascism', False, promote=False)} }} "
+          f"else = {{ set_country_leader_ideology = despotism {govern('neutrality', False, promote=False)} }}",
           "dsa_agenda_after_seizure = yes",
           f"every_neighbor_country = {{ limit = {{ has_country_flag = {p}_recognises_washington }} country_event = {{ id = {ns}.11 days = 1 }} }}"],
          f"base = 0 modifier = {{ add = 4 has_stability < 0.45 }} modifier = {{ add = 4 {strong(HARD_MOVEMENTS, 60)} }} "

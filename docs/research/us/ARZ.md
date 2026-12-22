@@ -61,7 +61,8 @@ being filled from memory. A second pass with search available should target thos
 - **Maj. Franklin Pomeroy**, 158th Infantry, led the Guard detachment at Parker Dam in 1934 [37]. 1936 rank **(unverified)**.
 - **Col. J. Prugh Herndon** and **Col. Earle O. Sandlin**, named as notable commanders of the 158th Infantry [37]; their dates of command and 1936 ranks are **(unverified)**.
 - **Col. Charles Wilfred Harris**, Guard officer credited with the rifle-team flag that became the state flag [14]; whether he was alive and serving in 1936 is **(unverified)**.
-- Regular Army: the commander of the 25th Infantry at Fort Huachuca in January 1936 was not found.
+- Regular Army: **Col. John F. Franklin** commanded the 25th Infantry and was post commander at Fort Huachuca when Pershing and Dawes reviewed the regiment in March 1935; his predecessor in 1933 to 1934 was Col. Robert Souter Knox [69]. Whether Franklin still held the command on 1 January 1936, and his dates, were not found **(unverified)**.
+- **Col. J. Prugh Herndon** commanded the 158th Infantry in the 1941 Louisiana maneuvers, in Panama from January 1942 and at Lone Tree Hill in 1944 [70]; his rank and post in 1936 and his dates were not found **(unverified)**. Searches in December 2026 for the 1936 commander of the 158th and for the adjutant general before Tuthill found nothing.
 - High command candidates: Carl Hayden (Guard captain 1903, wartime major) [16]; Rawghlie Stanford (Philippine veteran) [19]. Otherwise not found.
 
 ### Navy and air
@@ -254,6 +255,8 @@ Added in the regions pass (section 12), all opened and read:
 66. Wikipedia, "Arizona Strip": https://en.wikipedia.org/wiki/Arizona_Strip
 67. Wikipedia, "Salt River Valley": https://en.wikipedia.org/wiki/Salt_River_Valley
 68. Federal Writers' Project, *Arizona: A State Guide* (1940), "Natural Setting" and tours; full text at the Internet Archive: https://archive.org/details/arizonastateguid00writmiss
+69. Fort Huachuca Museum, *Huachuca Illustrated*, vol. 3, "Buffalo Soldiers at Fort Huachuca, 1930 to 1939" (1999), section "1935 Inspection by General Pershing" and photograph captions: https://home.army.mil/huachuca/2416/6577/8856/Vol_3_1999_Buffalo_Soldiers_1930-1939.pdf
+70. National WWII Museum, "'Cuidado!' The 158th Infantry 'Bushmasters' in the Pacific": https://www.nationalww2museum.org/war/articles/cuidado-158th-infantry-bushmasters-pacific
 
 Sources wanted for a second pass (not consulted): Arizona Memory Project and Arizona State Library (Guard annual reports, adjutant general biographies); 1930 census Arizona volume (race and city tables); Densho Encyclopedia (1934 Salt River Valley campaign); Journal of Arizona History; Arizona Department of Emergency and Military Affairs history pages.
 
