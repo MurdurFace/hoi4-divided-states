@@ -171,7 +171,7 @@ Pennsylvania's tree with the inherited federal installations ([design/PEN_tree.m
   (`tools/observe.py`) and a scorer (`tools/score_run.py`).
 - **Federations and giants** ([design/federation.md](design/federation.md)): leagues that become nations by consent from 1940, and
   states that league together or arm when a neighbour outgrows them. Built on 22 December 2026 after the 0.10a run, where
-  the map settled by 1942; untested in game.
+  the map settled by 1942; first run in 0.10b, where five states federated.
 - **A multiplayer test** with several players: no desyncs, no event deciding for a player.
 - **Standards section 13's questions**: settled on 22 December 2026, with the reasons in
   [decisions_for_1_0.md](decisions_for_1_0.md).

@@ -108,8 +108,15 @@ FOCUS_FILTERS = {"POLITICAL", "RESEARCH", "INDUSTRY", "STABILITY", "WAR_SUPPORT"
 
 
 # What makes a state grow: the AI of a state with its own tree leans towards these (Content.growth_focuses).
-GROWTH = ((3, re.compile(r"type = (?:industrial_complex|arms_factory|dockyard)\b")),
+# At 3, own trees gave 10 factories on average by mid-1944 in the 0.10b run, over the budget (docs/design/shared_tree.md).
+GROWTH = ((2, re.compile(r"type = (?:industrial_complex|arms_factory|dockyard)\b")),
           (2, re.compile(r"add_tech_bonus|add_research_slot")))
+
+# The way to a league, for a state with its own tree that would lead one. In the 0.10b run four leagues were founded by
+# 1940 where the 0.10a run had thirteen, and Washington's Compact took twenty states. On paper both builds found them
+# at the same rate (about 44% of leaders by 1940), so it was left to chance. Now a leader outside a faction leans to it.
+LEAGUE = ("dsa_a_sovereign_state", "dsa_convene_the_conference")
+LEAGUE_FACTOR = 5
 
 
 def script_keys(raw: str) -> set[str]:
@@ -557,9 +564,10 @@ class Content:
                 branch = (branch.strip() + "\n" if branch.strip() else "") + \
                     "NOT = { " + " ".join(f"tag = {t}" for t in sorted(hidden_by[f["id"]])) + " }"
             self.focus_branch[f["id"]] = f.get("allow_branch", "")
-            out += self.focus_block(f, sexcl[f["id"]], "shared_focus", 0, branch, offsets.get(f["id"], []),
-                                    (growth[f["id"]], f"NOT = {{ {self.prefix}_uses_shared_tree = yes }} NOT = {{ tag = FED }}")
-                                    if f["id"] in growth else None)
+            own_tree = f"NOT = {{ {self.prefix}_uses_shared_tree = yes }} NOT = {{ tag = FED }}"
+            lean = (growth[f["id"]], own_tree) if f["id"] in growth else \
+                (LEAGUE_FACTOR, f"{self.prefix}_is_bloc_leader = yes is_in_faction = no {own_tree}") if f["id"] in LEAGUE else None
+            out += self.focus_block(f, sexcl[f["id"]], "shared_focus", 0, branch, offsets.get(f["id"], []), lean)
         self.emit(f"common/national_focus/{self.prefix}_00_shared_focuses.txt", "\n".join(out) + "\n")
         tree = data["tree"]
         lines = self.tree_header(tree, tree["assign"]) + [f"\tshared_focus = {r}" for r in roots] + ["}"]

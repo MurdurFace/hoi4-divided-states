@@ -1,6 +1,6 @@
 # Federations and giants
 
-Status: **built for 0.10 on 22 December 2026, untested in game.** Data in [data/federation.toml](../../data/federation.toml),
+Status: **built for 0.10 on 22 December 2026, first run in the game in 0.10b (section 7).** Data in [data/federation.toml](../../data/federation.toml),
 generator in `tools/federation.py`, spirits in `data/ideas/federation.toml`.
 
 ## 1. The problem
@@ -83,7 +83,18 @@ raise `declined_days`. If nothing federates, look first at whether leaders have 
 
 What an observer run cannot show is whether this holds back a player. That needs a game played to win.
 
-## 7. Open
+## 7. The 0.10b run
+
+The rules worked, on too few leagues. Ten proposals to January 1945: Maine, New Hampshire, Rhode Island and Vermont
+entered Massachusetts' federation and the Navajo entered Arizona's. Washington admitted Maryland, Indiana, Oregon and
+South Dakota and held 9% of the lower 48. Massachusetts and Washington became giants. 41 nations were left, over the
+target of 15 to 32.
+
+Four leagues had been founded by 1940, against thirteen in 0.10a, and the Compact took twenty states. On paper both
+builds found leagues at the same rate (44% of leaders by 1940). Now the AI of a state with its own tree that could lead
+a league leans to the two focuses that found one (94% on paper).
+
+## 8. Open
 
 - Flags for the federations.
 - Whether a federation should be able to break up again. Today it cannot.

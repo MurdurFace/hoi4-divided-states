@@ -119,7 +119,7 @@ class Run:
             if m and {m[1], m[2]} <= set(NATIONS) and frozenset(m.groups()) not in seen:
                 seen.add(frozenset(m.groups()))
                 out.append((d, f"{m[1]} on {m[2]}"))
-            m = re.match(r"secession (\w+) (\w+) refuses", x)
+            m = re.match(r"secession (\w+) \d+ rises against (\w+)", x)   # a refusal alone is not a war
             if m:
                 out.append((d, f"{m[1]} rising"))
             m = re.match(r"secession (\w+) (\w+) goes to war to reclaim", x)
