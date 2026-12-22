@@ -4,6 +4,8 @@ Paste the newest entry into the Workshop change notes box when uploading.
 
 ## 0.10.0 (draft, untested)
 
+- Alabama has its own focus tree: Graves's coalition against the Big Mules, the 1901 constitution torn up or made
+  worse, Birmingham's cold furnaces and TCI, Muscle Shoals, the Tactical School at Maxwell, Scottsboro and Tuskegee.
 - New York has its own focus tree. Four roads out of a divided Albany: Lehman's Empire State, ending in a choice
   between keeping the banker governor and handing the state to La Guardia's Fusion; Tammany back from the dead under
   Al Smith, closing Dewey's office and governing through authorities; Generoso Pope's National State, which costs the
