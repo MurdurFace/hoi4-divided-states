@@ -23,6 +23,7 @@ OUTSIDE = {"ALK", "HAW", "PAN", "PUE", "SAM", "GUM"}   # not of the lower 48
 NOISE = re.compile(r"supported_version|super_heavy|st_give_state|st_take_state|include_locked|IRQ_kamil_shabib|TUR_nuri_demirag")
 D = datetime.date
 WINDOW = D(1942, 1, 1), D(1943, 1, 1)   # the dynamics targets run to 1942: judged from the first, counted to the second
+LAST = D(1945, 1, 31)                      # the last day any target looks at
 
 
 def date(text: str) -> datetime.date:
@@ -49,6 +50,10 @@ class Run:
             raise SystemExit(f"{folder}: no summary.csv, or an empty one")
         self.states = [r | {"d": date(r["date"])} for r in self.table(folder / "states.csv")]
         self.blocs = [r | {"d": date(r["date"])} for r in self.table(folder / "blocs.csv")]
+        # The targets are for January 1945. A run left going longer is judged on that month, not on where it ended;
+        # only error.log is read to the end.
+        self.stopped = self.rows[-1]["d"]
+        self.rows, self.states, self.blocs = ([r for r in t if r["d"] <= LAST] for t in (self.rows, self.states, self.blocs))
         self.start, self.end = self.rows[0]["d"], self.rows[-1]["d"]
         self.log, self.has_log = [], (folder / "game.log").exists()
         if self.has_log:
@@ -59,6 +64,7 @@ class Run:
                     if self.log and day < self.log[-1][0] - datetime.timedelta(days=60):
                         self.log = []   # the game was restarted or an earlier save loaded: what came before is another run
                     self.log.append((day, m[2].strip()))
+            self.log = [(d, x) for d, x in self.log if d <= LAST]
         err = folder / "error.log"
         self.errors = None if not err.exists() else [
             x for x in err.read_text(encoding="utf-8", errors="replace").splitlines()
@@ -175,6 +181,17 @@ class Run:
                         not any(x == did and 0 <= (r["d"] - d).days <= 120 for d, x, _ in found):
                     found.append((r["d"], did, "compact"))
             before = now
+        # An award is logged when made, and again a day later as won without war (accepted) or defied. It is one
+        # settlement if accepted, and none if defied.
+        for d, x in self.log:
+            did = x.split(" ")[0]
+            if "Washington awarded to" in x and (d, did, "arbitration") in found:
+                after = [(e, y) for e, y in self.log if y.startswith(did + " ") and 0 <= (e - d).days <= 2]
+                won = next((e for e, y in after if "won without war " + x.split()[-1] in y), None)
+                if any("defied Washington" in y for _, y in after):
+                    found.remove((d, did, "arbitration"))
+                elif won and (won, did, "conceded") in found:
+                    found.remove((won, did, "conceded"))
         return Counter(kind for d, _, kind in found if d < WINDOW[1])
 
 
@@ -232,7 +249,7 @@ def judge(r: Run) -> list[tuple[str, str, bool | None, str]]:
     # Consolidation (docs/design/federation.md section 6).
     late = D(1945, 1, 1)
     joined = [m[2] for _, x in r.log for m in [re.match(r"entered the federation of (\w+) (\w+)", x)] if m]
-    add("Two to fourteen states enter a federation by 1945", "most", from_start and r.reached(late) and r.has_log, 2 <= len(joined) <= 14,
+    add("At least two states enter a federation by 1945", "most", from_start and r.reached(late) and r.has_log, len(joined) >= 2,
         f"{len(joined)}: {', '.join(joined) or 'none'}; proposed {sum(x.startswith('federation proposed') for _, x in r.log)} times")
     left = len(set(HOME) - set(dead))
     add("Fifteen to thirty-two states left in 1945", "most", from_start and r.reached(late), 15 <= left <= 32, f"{left}")
@@ -265,7 +282,8 @@ def main() -> None:
     runs = [Run(f) for f in folders]
     results = []
     for r in runs:
-        print(f"\n{r.name}: {r.start} to {r.end}, {len(r.rows)} autosaves" + ("" if r.has_log else ", no game.log"))
+        print(f"\n{r.name}: {r.start} to {r.end}, {len(r.rows)} autosaves" + ("" if r.has_log else ", no game.log")
+              + (f"; ran on to {r.stopped}, not scored" if r.stopped > r.end else ""))
         res = judge(r)
         results.append(res)
         for what, _, ok, detail in res:

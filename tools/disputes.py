@@ -299,7 +299,7 @@ def build(c) -> None:
     for did, d in disputes.items():
         a, b = d["parties"]
         lines = [f"{flag(did, 'settle')} = {{"]
-        for g in ("standoff", "young", "war", "truce_wait", "defended", "compact_war"):
+        for g in ("standoff", "young", "war", "truce_wait", "defended", "compact_war", "in_court"):
             lines.append(f"\tclr_global_flag = {flag(did, g)}")
         if fed:
             # A member that left the Compact for its dispute war is marked for readmission when the dispute is
@@ -627,7 +627,7 @@ def build(c) -> None:
                         f"NOT = {{ has_global_flag = {flag(did, 'arbitration')} }} }}",
                         f"\t\tcost = {s['arbitrate_cost']}", "\t\tfire_only_once = no",
                         "\t\tcomplete_effect = {",
-                        f"\t\t\tset_global_flag = {{ flag = {flag(did, 'arbitration')} value = 1 days = 180 }}",
+                        f"\t\t\tset_global_flag = {{ flag = {flag(did, 'arbitration')} value = 1 days = 180 }} set_global_flag = {flag(did, 'in_court')}",
                         f"\t\t\tFED = {{ country_event = {{ id = {ans}.{i * 10 + 1} days = 1 }} }}", "\t\t}",
                         # Base 4 until the second 0.6 run, where it was used once in 1936 and 1937.
                         f"\t\tai_will_do = {{ base = 10 modifier = {{ factor = 3 {strength(them, '<', 0.8)} }} "
@@ -657,9 +657,10 @@ def build(c) -> None:
 
     arb = [f"add_namespace = {ans}\n"]
 
-    def event(eid: int, kind: str, options: list[str], ns: str = ns) -> str:
+    def event(eid: int, kind: str, options: list[str], ns: str = ns, trigger: str = "") -> str:
         return "\n".join(["country_event = {", f"\tid = {ns}.{eid}", f"\ttitle = {ns}.{eid}.t", f"\tdesc = {ns}.{eid}.d",
-                          f"\tpicture = {pictures[kind]}", "\tis_triggered_only = yes", *options, "}\n"])
+                          f"\tpicture = {pictures[kind]}", "\tis_triggered_only = yes",
+                          *([f"\ttrigger = {{ {trigger} }}"] if trigger else []), *options, "}\n"])
 
     ids = list(disputes)
 
@@ -687,7 +688,7 @@ def build(c) -> None:
             *([option(f"{ns}.{e + 1}.arb", "base = 20 modifier = { factor = 2 strength_ratio = { tag = FROM ratio < 0.8 } } " + MEEK,
                       f"trigger = {{ country_exists = FED has_country_flag = {REC} FROM = {{ has_country_flag = {REC} }} "
                       f"NOT = {{ has_global_flag = {flag(did, 'arbitration')} }} }}",
-                      f"set_global_flag = {{ flag = {flag(did, 'arbitration')} value = 1 days = 180 }}",
+                      f"set_global_flag = {{ flag = {flag(did, 'arbitration')} value = 1 days = 180 }} set_global_flag = {flag(did, 'in_court')}",
                       f"FED = {{ country_event = {{ id = {ans}.{e + 1} days = 1 }} }}")] if fed else [])]))
         c.loc += [f' {ns}.{e + 1}.t: "{n}: [From.GetName] Presses a Claim"',
                   f' {ns}.{e + 1}.d: "{d["desc"]} Now [From.GetNameDef] has laid formal claim to what is ours and demands an answer."',
@@ -814,13 +815,16 @@ def build(c) -> None:
             return option(f"{ans}.{e + 1}.{k}", f"base = 30 modifier = {{ factor = 1.5 {winner} = {{ {strength(loser, '<', 0.8)} }} }}",
                           f"{loser} = {{ country_event = {{ id = {ans}.{e + 2} days = 1 }} }}",
                           log(f"{did} Washington awarded to {winner}"))
+        # A case is dropped when the parties settle first. Until the 0.10f run the award still came, so Raton Pass was
+        # given up to Colorado on 25 May 1938 and awarded to New Mexico the next day.
+        in_court = f"has_global_flag = {flag(did, 'in_court')}"
         arb.append(event(e + 1, "court", [
             award(a, b, "a"), award(b, a, "b"),
             option(f"{ans}.{e + 1}.c", "base = 40 " + lean,
                    f"{flag(did, 'settle')} = yes",
                    f"set_global_flag = {{ flag = {flag(did, 'settled')} value = 1 days = {s['compact_days']} }}",
                    f"{a} = {{ add_stability = 0.02 }}", f"{b} = {{ add_stability = 0.02 }}",
-                   f"{p}_fed_arbitrated = yes", log(f"{did} Washington split the difference"))], ans))
+                   f"{p}_fed_arbitrated = yes", log(f"{did} Washington split the difference"))], ans, in_court))
         c.loc += [f' {ans}.{e + 1}.t: "{n}: A Case for Washington"',
                   f' {ans}.{e + 1}.d: "{d["desc"]} [{a}.GetName] and [{b}.GetName] both recognise us, and one of them has asked '
                   f'us to settle it, as the Supreme Court once settled quarrels between states. Our award is only as good as '
@@ -838,7 +842,8 @@ def build(c) -> None:
                    f"{p}_fed_defied = yes", "add_stability = -0.03",
                    f"clr_country_flag = {REC}", f"set_country_flag = {p}_rejects_washington",
                    f"set_country_flag = {{ flag = {p}_defied_washington value = 1 days = 365 }}",
-                   log(f"{did} defied Washington [ROOT.GetTag]"))], ans))
+                   f"clr_global_flag = {flag(did, 'in_court')}",
+                   log(f"{did} defied Washington [ROOT.GetTag]"))], ans, in_court))
         c.loc += [f' {ans}.{e + 2}.t: "{n}: Washington Rules Against Us"',
                   f' {ans}.{e + 2}.d: "The Provisional Government has heard the case over {n.removeprefix("The ")} and found for '
                   f'our rival. Abiding by the award ends the dispute on their terms. Defying it keeps the quarrel open, and '

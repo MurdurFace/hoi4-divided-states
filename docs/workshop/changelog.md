@@ -65,6 +65,7 @@ inside its tree. Twenty-five states and Washington now have one.
 - Washington can proclaim the Union once a third of the remaining states recognise it (16 at most), and can admit a state
   that is at war with the same enemies.
 - Only the loser can reopen a dispute settled without war. The winner used to press the same claim every two years.
+- A quarrel the two states settle while Washington is still deciding it is no longer settled a second time by the award.
 - Every state with its own focus tree, and Washington, now has it stacked: about half as wide or less, and deeper.
 - Fixed: an AI state that capitulated could stop taking focuses for good.
 - The AI of states with their own trees now leans towards industry. In 0.9 those states grew about half as fast as the rest.

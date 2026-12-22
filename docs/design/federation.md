@@ -74,9 +74,13 @@ and the war ends as a rising does. A player still gets the war goal.
 
 | Target | Runs |
 | --- | --- |
-| Two to fourteen states enter a federation by 1945 | most |
+| At least two states enter a federation by 1945 | most |
 | Fifteen to thirty-two of the lower 48's nations left in 1945 | most |
 | No state holds a quarter of the lower 48 by 1945 | most |
+
+The first target had an upper limit of fourteen until the 0.10f run. The lower 48 start as 51 nations, so 32 left
+means at least 19 gone, and in the 0.10b to 0.10f runs no more than four a run went any other way than by federating.
+The floor of fifteen left is what guards against too much merging.
 
 If the map empties too fast, lower the base weight for entering (`dsa_federation.1.a` in `tools/federation.py`) or
 raise `declined_days`. If nothing federates, look first at whether leaders have the 100 political power.
@@ -106,7 +110,20 @@ runs fall on either side of the targets. If the next run also ends near 40, rais
 Washington admitted nobody. It now proclaims with a third of the remaining states behind it, and can admit a state in
 wartime (dynamics.md section 12.7).
 
-## 10. Open
+## 10. The 0.10f run
+
+21 states federated and 28 were left in January 1945. Ohio won the restorations' war and annexed Washington in April 1939,
+so the rules changed after 0.10e were not tested by 1945.
+
+The run was left going to September 1960. 24 nations were left in 1950, 21 in 1955 and 18 in 1960, when Washington State
+held a fifth of the lower 48 after taking Arizona in. No war between states was found after early 1954. Washington came
+back in August 1945 on the Iron Range, when Minnesota put down the rising there, most likely in the peace, since the
+proclamation gives it a core on every state. It then admitted four states, all in peacetime. Nothing was changed for that.
+
+## 11. Open
+
+- By 1960 three leagues were called the Union Compact, and the save listed Washington in two of them and in the Allies.
+  The cause is not known. It begins in 1949, after the period the targets cover.
 
 - Flags for the federations.
 - Whether a federation should be able to break up again. Today it cannot.
