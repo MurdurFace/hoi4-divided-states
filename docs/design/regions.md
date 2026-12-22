@@ -1,8 +1,8 @@
 # Regions: a finer map inside the states
 
-Status: **design, decisions settled (section 7); nothing built.** Proposed for the release after 0.6, so the 0.6 observer runs stay
-readable. Sources are the US dossiers, cited by tag and reference number as elsewhere ([TEX][37] is reference 37 of
-docs/research/us/TEX.md). Anything a dossier marks unverified is marked **(unverified)** here too, and a split
+Status: **built in 0.7** (the regions and the dispute stakes); the Native nations (section 8) and the secession
+movements are not built and come in 0.8. Sources are the US dossiers, cited by tag and reference number as elsewhere
+([TEX][37] is reference 37 of docs/research/us/TEX.md). Anything a dossier marks unverified is marked **(unverified)** here too, and a split
 proposed without a dossier behind it is labelled **design**. Check each region against its dossier before it goes
 into game data.
 
