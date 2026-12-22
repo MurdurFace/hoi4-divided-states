@@ -5,8 +5,9 @@
 #   name     shown in game
 #   parties  the two nations; either may press the dispute
 #   kind     territory | prize | water
-#   stake    optional, territory only: a state cut out by data/splits.toml. The war is fought over it alone and the
-#            winner takes it; only the side that does not hold it can press and escalate
+#   stake    optional, territory only: a state cut out by data/splits.toml, or a list of them (a ladder). The war is
+#            fought over the first stake on the list the defender holds, and the winner takes that one alone; a side
+#            can press and escalate only while the other holds a stake
 #   prize    optional, for prize and territory disputes with no stake: the building that moves from the loser to
 #            the winner of a war (industrial_complex, the default, or dockyard). Water disputes give water rights.
 #            A dispute with no stake is still fought over the other party's whole state, but the truce rules end
@@ -34,11 +35,25 @@ truce_retry_days = 60         # how long a refused truce holds before terms are 
 sue_progress = 0.25           # a side this far towards surrender is offered the chance to concede the dispute
 outcome_days = 730            # how long the victory or defeat spirit lasts
 rematch_days = 730            # a dispute won, lost or abandoned can be pressed again after this long
+revenge_days = 1825           # a dispute decided by war: the winner never presses it again, the loser only after this
+                              # long (both after two years until the fourth 0.6 run, where Wisconsin lost Green Bay three times)
 claim_budget = [2, 2, 1, 1, 0]  # claims a state may press at once, by power tier 1 to 5 (docs/standards.md section 3).
                               # Answering a claim with a counter-claim is always allowed; a tier 5 state never presses first
 war_limit_days = 365          # a war between states that is not a dispute war ends in a white peace after this long
                               # (Illinois and Michigan fought from early 1938 to 1941 in the second 0.6 run)
 compact_days = 1095           # a dispute settled by compact stays closed this long (five years froze the map in 1939)
+
+# Repeated defeat (docs/design/dynamics.md section 12.2). From defeats_from, each capitulation in a war between states
+# counts; at subject_at the winner may make the loser its subject, from annex_at annex it (a human player's state only
+# if its player accepts). A winner holds at most max_subjects subjects.
+defeats_from = "1940.1.1"
+subject_at = 2
+annex_at = 3
+max_subjects = 2
+
+# A Union Compact member's dispute war (section 12.3): the other members stand aside, and Washington chooses.
+armistice_cost = 50           # political power for Washington to demand an armistice of the attacker
+defend_cost = 100             # political power for Washington to bring the whole Compact in on the member's side
 
 # ------------------------------------------------------------------------------ grade A ----
 

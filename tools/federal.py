@@ -35,7 +35,8 @@ def build(c, union_states: list[int]) -> None:
                f"{p}_fed_recognised = {{\n\t{add(s['recognised'])}\n}}\n",
                f"{p}_fed_rejected = {{\n\t{add(s['rejected'])}\n}}\n",
                # Arbitration and mediation (tools/disputes.py, docs/design/dynamics.md section 7).
-               *[f"{p}_fed_{k} = {{\n\t{add(s[k])}\n}}\n" for k in ("arbitrated", "defied", "mediated", "stood_aside")],
+               *[f"{p}_fed_{k} = {{\n\t{add(s[k])}\n}}\n" for k in ("arbitrated", "defied", "mediated", "stood_aside",
+                                                                     "defended_won", "defended_lost")],
                f"{p}_fed_monthly = {{\n"
                f"\tadd_to_variable = {{ var = {legit} value = {s['monthly_gain']} }}\n"
                f"\tif = {{ limit = {{ has_stability > {s['stable_above']} }} add_to_variable = {{ var = {legit} value = {s['stable_gain']} }} }}\n"
@@ -138,7 +139,7 @@ def build(c, union_states: list[int]) -> None:
             "\t\t}",
             "\t\tcost = 100", "\t\tfire_only_once = yes",
             "\t\tcomplete_effect = {",
-            f"\t\t\tset_cosmetic_tag = {usa}",
+            f"\t\t\tset_cosmetic_tag = {usa}", f"\t\t\tset_country_flag = {p}_union_proclaimed",
             f"\t\t\tevery_state = {{ limit = {{ {p}_is_union_state = yes }} add_core_of = ROOT }}",
             "\t\t\tadd_stability = 0.10", "\t\t\tadd_war_support = 0.10",
             f"\t\t\tevery_country = {{ limit = {{ {p}_is_state_nation = yes NOT = {{ tag = {FED} }} }} country_event = {{ id = {p}_compact.2 }} }}",
@@ -148,6 +149,33 @@ def build(c, union_states: list[int]) -> None:
             "\t\t}", "\t\tai_will_do = { base = 50 }", "\t}"]
     c.loc += [f' {proclaim}: "Proclaim the Restored Union"',
               f' {proclaim}_desc: "With the Compact behind us and the continent\'s consent, Washington declares the United States of America restored, with a claim to every state of the old Union."']
+    # Admission by consent (docs/design/dynamics.md section 12.4). In the fourth 0.6 run Washington proclaimed in July
+    # 1937 and sat at 100 legitimacy until 1954 with nothing to spend it on. Now, once proclaimed, it spends
+    # legitimacy to offer one state a year admission to the Union, and the state decides.
+    same = " ".join(f"AND = {{ {FED} = {{ has_government = {i} }} has_government = {i} }}" for i in ("democratic", "fascism", "communism"))
+    eligible = (f"{p}_is_state_nation = yes NOT = {{ tag = {FED} }} has_war = no is_subject = no "
+                f"NOT = {{ has_country_flag = {p}_admission_declined }} NOT = {{ has_country_flag = {p}_columbus_restoration }} "
+                f"OR = {{ AND = {{ is_in_faction_with = {FED} has_country_flag = {{ flag = {p}_compact_member days > {s['admit_member_days']} }} }} "
+                f"has_country_flag = {{ flag = {p}_recognises_washington days > {s['admit_recognised_days']} }} }} "
+                f"OR = {{ {same} AND = {{ {FED} = {{ NOT = {{ has_government = democratic }} }} has_government = neutrality }} }}")
+    admit = f"{p}_fed_offer_admission"
+    offer = f"country_event = {{ id = {p}_compact.3 days = 1 }}"
+    dec += [f"\t{admit} = {{", "\t\ticon = generic_form_nation", f"\t\tallowed = {{ tag = {FED} }}",
+            f"\t\tvisible = {{ has_country_flag = {p}_union_proclaimed }}",
+            f"\t\tavailable = {{ check_variable = {{ {legit} > {s['admit_threshold'] - 1} }} any_country = {{ {eligible} }} }}",
+            "\t\tcost = 25", "\t\tfire_only_once = no", f"\t\tdays_re_enable = {s['admit_cooldown']}",
+            "\t\tcomplete_effect = {",
+            f"\t\t\tadd_to_variable = {{ var = {legit} value = -{s['admit_cost']} }}",
+            f"\t\t\tclamp_variable = {{ var = {legit} min = 0 max = 100 }}",
+            # Restorers first, then anyone eligible.
+            f"\t\t\tif = {{ limit = {{ any_country = {{ {eligible} has_country_flag = dsa_agenda_restore }} }} "
+            f"random_country = {{ limit = {{ {eligible} has_country_flag = dsa_agenda_restore }} {offer} }} }} "
+            f"else = {{ random_country = {{ limit = {{ {eligible} }} {offer} }} }}",
+            "\t\t}", "\t\tai_will_do = { base = 20 }", "\t}"]
+    c.loc += [f' {admit}: "Offer Admission to the Union"',
+              f' {admit}_desc: "Invite a state that has stood with us in the Compact for {s["admit_member_days"] // 365} years, or '
+              f'recognised us for {s["admit_recognised_days"] // 365}, to enter the restored Union as a state of it again. It costs '
+              f'{s["admit_cost"]} legitimacy whether or not they accept, and can be offered once a year."']
     dec.append("}")
     c.emit(f"common/decisions/{p}_federal.txt", "\n".join(dec) + "\n")
     c.check_script("\n".join(dec), "tools/federal.py decisions")
@@ -207,22 +235,45 @@ def build(c, union_states: list[int]) -> None:
                      "modifier = { factor = 0.3 has_country_flag = dsa_agenda_expand } "
                      "modifier = { factor = 0.3 has_country_flag = dsa_agenda_build_bloc } }",
                      f"\t\ttrigger = {{ is_in_faction = no {FED} = {{ is_faction_leader = yes }} }}",
-                     f"\t\t{FED} = {{ add_to_faction = ROOT }}", f"\t\t{add(s['joined'])}", "\t}",
+                     f"\t\t{FED} = {{ add_to_faction = ROOT }}", f"\t\t{add(s['joined'])}",
+                     # Counted for admission to the Union (dsa_fed_offer_admission).
+                     f"\t\tset_country_flag = {p}_compact_member", "\t}",
                      "\toption = {", f"\t\tname = {p}_compact.1.b", "\t\tai_chance = { base = 50 }",
                      f"\t\t{add(s['declined'])}",
                      f"\t\tset_country_flag = {{ flag = {p}_compact_declined value = 1 days = {s['declined_days']} }}", "\t}", "}\n"]),
           "\n".join(["country_event = {", f"\tid = {p}_compact.2", f"\ttitle = {p}_compact.2.t", f"\tdesc = {p}_compact.2.d",
                      "\tpicture = GFX_report_event_generic_parliament", "\tis_triggered_only = yes",
-                     "\toption = {", f"\t\tname = {p}_compact.2.a", "\t}", "}\n"])]
+                     "\toption = {", f"\t\tname = {p}_compact.2.a", "\t}", "}\n"]),
+          # Admission to the Union (dsa_fed_offer_admission). FROM is Washington.
+          "\n".join(["country_event = {", f"\tid = {p}_compact.3", f"\ttitle = {p}_compact.3.t", f"\tdesc = {p}_compact.3.d",
+                     "\tpicture = GFX_report_event_generic_parliament", "\tis_triggered_only = yes",
+                     f"\ttrigger = {{ country_exists = {FED} has_war = no is_subject = no }}",
+                     "\toption = {", f"\t\tname = {p}_compact.3.a",
+                     "\t\tai_chance = { base = 2 modifier = { add = 58 has_country_flag = dsa_agenda_restore } "
+                     "modifier = { add = 15 OR = { has_country_flag = dsa_agenda_survive has_country_flag = dsa_agenda_join_bloc } } "
+                     "modifier = { factor = 2 has_stability < 0.3 } }",
+                     f'\t\tlog = "DSA-LOG [GetDateText] admitted to the Union [ROOT.GetTag]"',
+                     f"\t\t{FED} = {{ annex_country = {{ target = ROOT transfer_troops = yes }} }}", "\t}",
+                     "\toption = {", f"\t\tname = {p}_compact.3.b", "\t\tai_chance = { base = 40 }",
+                     f'\t\tlog = "DSA-LOG [GetDateText] declined admission to the Union [ROOT.GetTag]"',
+                     f"\t\tset_country_flag = {{ flag = {p}_admission_declined value = 1 days = {s['admit_declined_days']} }}", "\t}",
+                     "}\n"])]
     c.emit(f"events/{p}_compact.txt", "\n".join(ev))
-    c.known_events.update({f"{p}_compact.1", f"{p}_compact.2"})
+    c.known_events.update({f"{p}_compact.1", f"{p}_compact.2", f"{p}_compact.3"})
     c.loc += [f' {p}_compact.1.t: "The Union Compact"',
               f' {p}_compact.1.d: "Washington has convened a Union Compact of the states that recognise it, and invites us to join: a common defence, a common market and, one day, a common government again. Joining binds us to Washington\'s wars and its hopes."',
               f' {p}_compact.1.a: "Join the Compact."',
               f' {p}_compact.1.b: "Not yet."',
               f' {p}_compact.2.t: "The Union Proclaimed in Washington"',
               f' {p}_compact.2.d: "Washington has declared the United States of America restored and claims every state of the old Union as its own. Some will celebrate. Others will fight."',
-              f' {p}_compact.2.a: "So it begins again."']
+              f' {p}_compact.2.a: "So it begins again."',
+              f' {p}_compact.3.t: "Admission to the Union"',
+              f' {p}_compact.3.d: "Washington invites us to enter the restored United States as a state of it again: our '
+              f'counties, our Guard and our people under the old flag and a single government. Our legislature and our '
+              f'governor would answer to Washington, as they did before 1936. Those who never wanted the Union broken will '
+              f'call it coming home; others will call it the end of the state."',
+              f' {p}_compact.3.a: "Enter the Union."',
+              f' {p}_compact.3.b: "Not now."']
 
     # The restored Union's name and flag (the 48-star flag the Federal District already flies).
     names = {"": "United States of America"}

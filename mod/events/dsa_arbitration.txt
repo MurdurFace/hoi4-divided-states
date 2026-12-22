@@ -83,6 +83,58 @@ country_event = {
 }
 
 country_event = {
+	id = dsa_arbitration.14
+	title = dsa_arbitration.14.t
+	desc = dsa_arbitration.14.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.14.a
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 50 } }
+		log = "DSA-LOG [GetDateText] red_river event 4 option a by [ROOT.GetTag]"
+		add_political_power = -50
+		if = { limit = { OKL = { has_country_flag = dsa_dsp_red_river_attacker } } OKL = { country_event = { id = dsa_arbitration.15 days = 1 } } } else = { TEX = { country_event = { id = dsa_arbitration.15 days = 1 } } }
+		log = "DSA-LOG [GetDateText] red_river Washington demanded an armistice"
+	}
+	option = {
+		name = dsa_arbitration.14.b
+		ai_chance = { base = 5 modifier = { factor = 6 any_country = { has_country_flag = dsa_dsp_red_river_attacker NOT = { has_government = democratic } } } modifier = { factor = 0 has_political_power < 100 } }
+		log = "DSA-LOG [GetDateText] red_river event 4 option b by [ROOT.GetTag]"
+		add_political_power = -100
+		set_global_flag = dsa_dsp_red_river_defended if = { limit = { OKL = { is_in_faction_with = FED } } every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = OKL } NOT = { tag = TEX } NOT = { has_war_with = TEX } } add_to_war = { targeted_alliance = OKL enemy = TEX hostility_reason = asked_to_join } } } else = { every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = OKL } NOT = { tag = TEX } NOT = { has_war_with = OKL } } add_to_war = { targeted_alliance = TEX enemy = OKL hostility_reason = asked_to_join } } }
+		log = "DSA-LOG [GetDateText] red_river Washington brought in the Compact"
+	}
+	option = {
+		name = dsa_arbitration.14.c
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] red_river event 4 option c by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] red_river Washington left the members to it"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.15
+	title = dsa_arbitration.15.t
+	desc = dsa_arbitration.15.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.15.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_war_support < 0.5 } modifier = { factor = 2 surrender_progress > 0.05 } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] red_river event 5 option a by [ROOT.GetTag]"
+		if = { limit = { tag = OKL } if = { limit = { has_war_with = TEX } OKL = { white_peace = { tag = TEX } } every_country = { limit = { OR = { tag = OKL is_in_faction_with = OKL has_guaranteed = OKL } } every_country = { limit = { has_war_with = PREV OR = { tag = TEX is_in_faction_with = TEX has_guaranteed = TEX } } white_peace = { tag = PREV } } } } dsa_dsp_red_river_settle = yes set_global_flag = { flag = dsa_dsp_red_river_settled value = 1 days = 1095 } dsa_fed_mediated = yes } else = { if = { limit = { has_war_with = OKL } TEX = { white_peace = { tag = OKL } } every_country = { limit = { OR = { tag = TEX is_in_faction_with = TEX has_guaranteed = TEX } } every_country = { limit = { has_war_with = PREV OR = { tag = OKL is_in_faction_with = OKL has_guaranteed = OKL } } white_peace = { tag = PREV } } } } dsa_dsp_red_river_settle = yes set_global_flag = { flag = dsa_dsp_red_river_settled value = 1 days = 1095 } dsa_fed_mediated = yes }
+	}
+	option = {
+		name = dsa_arbitration.15.b
+		ai_chance = { base = 50 }
+		log = "DSA-LOG [GetDateText] red_river event 5 option b by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] red_river refused Washington's armistice [ROOT.GetTag]"
+	}
+}
+
+country_event = {
 	id = dsa_arbitration.21
 	title = dsa_arbitration.21.t
 	desc = dsa_arbitration.21.d
@@ -161,6 +213,58 @@ country_event = {
 		log = "DSA-LOG [GetDateText] parker_dam event 3 option b by [ROOT.GetTag]"
 		dsa_fed_stood_aside = yes
 		log = "DSA-LOG [GetDateText] parker_dam Washington stood aside"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.24
+	title = dsa_arbitration.24.t
+	desc = dsa_arbitration.24.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.24.a
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 50 } }
+		log = "DSA-LOG [GetDateText] parker_dam event 4 option a by [ROOT.GetTag]"
+		add_political_power = -50
+		if = { limit = { ARZ = { has_country_flag = dsa_dsp_parker_dam_attacker } } ARZ = { country_event = { id = dsa_arbitration.25 days = 1 } } } else = { CAL = { country_event = { id = dsa_arbitration.25 days = 1 } } }
+		log = "DSA-LOG [GetDateText] parker_dam Washington demanded an armistice"
+	}
+	option = {
+		name = dsa_arbitration.24.b
+		ai_chance = { base = 5 modifier = { factor = 6 any_country = { has_country_flag = dsa_dsp_parker_dam_attacker NOT = { has_government = democratic } } } modifier = { factor = 0 has_political_power < 100 } }
+		log = "DSA-LOG [GetDateText] parker_dam event 4 option b by [ROOT.GetTag]"
+		add_political_power = -100
+		set_global_flag = dsa_dsp_parker_dam_defended if = { limit = { ARZ = { is_in_faction_with = FED } } every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = ARZ } NOT = { tag = CAL } NOT = { has_war_with = CAL } } add_to_war = { targeted_alliance = ARZ enemy = CAL hostility_reason = asked_to_join } } } else = { every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = ARZ } NOT = { tag = CAL } NOT = { has_war_with = ARZ } } add_to_war = { targeted_alliance = CAL enemy = ARZ hostility_reason = asked_to_join } } }
+		log = "DSA-LOG [GetDateText] parker_dam Washington brought in the Compact"
+	}
+	option = {
+		name = dsa_arbitration.24.c
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] parker_dam event 4 option c by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] parker_dam Washington left the members to it"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.25
+	title = dsa_arbitration.25.t
+	desc = dsa_arbitration.25.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.25.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_war_support < 0.5 } modifier = { factor = 2 surrender_progress > 0.05 } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] parker_dam event 5 option a by [ROOT.GetTag]"
+		if = { limit = { tag = ARZ } if = { limit = { has_war_with = CAL } ARZ = { white_peace = { tag = CAL } } every_country = { limit = { OR = { tag = ARZ is_in_faction_with = ARZ has_guaranteed = ARZ } } every_country = { limit = { has_war_with = PREV OR = { tag = CAL is_in_faction_with = CAL has_guaranteed = CAL } } white_peace = { tag = PREV } } } } dsa_dsp_parker_dam_settle = yes set_global_flag = { flag = dsa_dsp_parker_dam_settled value = 1 days = 1095 } dsa_fed_mediated = yes } else = { if = { limit = { has_war_with = ARZ } CAL = { white_peace = { tag = ARZ } } every_country = { limit = { OR = { tag = CAL is_in_faction_with = CAL has_guaranteed = CAL } } every_country = { limit = { has_war_with = PREV OR = { tag = ARZ is_in_faction_with = ARZ has_guaranteed = ARZ } } white_peace = { tag = PREV } } } } dsa_dsp_parker_dam_settle = yes set_global_flag = { flag = dsa_dsp_parker_dam_settled value = 1 days = 1095 } dsa_fed_mediated = yes }
+	}
+	option = {
+		name = dsa_arbitration.25.b
+		ai_chance = { base = 50 }
+		log = "DSA-LOG [GetDateText] parker_dam event 5 option b by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] parker_dam refused Washington's armistice [ROOT.GetTag]"
 	}
 }
 
@@ -247,6 +351,58 @@ country_event = {
 }
 
 country_event = {
+	id = dsa_arbitration.34
+	title = dsa_arbitration.34.t
+	desc = dsa_arbitration.34.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.34.a
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 50 } }
+		log = "DSA-LOG [GetDateText] raton_pass event 4 option a by [ROOT.GetTag]"
+		add_political_power = -50
+		if = { limit = { NMX = { has_country_flag = dsa_dsp_raton_pass_attacker } } NMX = { country_event = { id = dsa_arbitration.35 days = 1 } } } else = { CLR = { country_event = { id = dsa_arbitration.35 days = 1 } } }
+		log = "DSA-LOG [GetDateText] raton_pass Washington demanded an armistice"
+	}
+	option = {
+		name = dsa_arbitration.34.b
+		ai_chance = { base = 5 modifier = { factor = 6 any_country = { has_country_flag = dsa_dsp_raton_pass_attacker NOT = { has_government = democratic } } } modifier = { factor = 0 has_political_power < 100 } }
+		log = "DSA-LOG [GetDateText] raton_pass event 4 option b by [ROOT.GetTag]"
+		add_political_power = -100
+		set_global_flag = dsa_dsp_raton_pass_defended if = { limit = { NMX = { is_in_faction_with = FED } } every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = NMX } NOT = { tag = CLR } NOT = { has_war_with = CLR } } add_to_war = { targeted_alliance = NMX enemy = CLR hostility_reason = asked_to_join } } } else = { every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = NMX } NOT = { tag = CLR } NOT = { has_war_with = NMX } } add_to_war = { targeted_alliance = CLR enemy = NMX hostility_reason = asked_to_join } } }
+		log = "DSA-LOG [GetDateText] raton_pass Washington brought in the Compact"
+	}
+	option = {
+		name = dsa_arbitration.34.c
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] raton_pass event 4 option c by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] raton_pass Washington left the members to it"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.35
+	title = dsa_arbitration.35.t
+	desc = dsa_arbitration.35.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.35.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_war_support < 0.5 } modifier = { factor = 2 surrender_progress > 0.05 } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] raton_pass event 5 option a by [ROOT.GetTag]"
+		if = { limit = { tag = NMX } if = { limit = { has_war_with = CLR } NMX = { white_peace = { tag = CLR } } every_country = { limit = { OR = { tag = NMX is_in_faction_with = NMX has_guaranteed = NMX } } every_country = { limit = { has_war_with = PREV OR = { tag = CLR is_in_faction_with = CLR has_guaranteed = CLR } } white_peace = { tag = PREV } } } } dsa_dsp_raton_pass_settle = yes set_global_flag = { flag = dsa_dsp_raton_pass_settled value = 1 days = 1095 } dsa_fed_mediated = yes } else = { if = { limit = { has_war_with = NMX } CLR = { white_peace = { tag = NMX } } every_country = { limit = { OR = { tag = CLR is_in_faction_with = CLR has_guaranteed = CLR } } every_country = { limit = { has_war_with = PREV OR = { tag = NMX is_in_faction_with = NMX has_guaranteed = NMX } } white_peace = { tag = PREV } } } } dsa_dsp_raton_pass_settle = yes set_global_flag = { flag = dsa_dsp_raton_pass_settled value = 1 days = 1095 } dsa_fed_mediated = yes }
+	}
+	option = {
+		name = dsa_arbitration.35.b
+		ai_chance = { base = 50 }
+		log = "DSA-LOG [GetDateText] raton_pass event 5 option b by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] raton_pass refused Washington's armistice [ROOT.GetTag]"
+	}
+}
+
+country_event = {
 	id = dsa_arbitration.41
 	title = dsa_arbitration.41.t
 	desc = dsa_arbitration.41.d
@@ -325,6 +481,58 @@ country_event = {
 		log = "DSA-LOG [GetDateText] oyster_wars event 3 option b by [ROOT.GetTag]"
 		dsa_fed_stood_aside = yes
 		log = "DSA-LOG [GetDateText] oyster_wars Washington stood aside"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.44
+	title = dsa_arbitration.44.t
+	desc = dsa_arbitration.44.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.44.a
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 50 } }
+		log = "DSA-LOG [GetDateText] oyster_wars event 4 option a by [ROOT.GetTag]"
+		add_political_power = -50
+		if = { limit = { MRY = { has_country_flag = dsa_dsp_oyster_wars_attacker } } MRY = { country_event = { id = dsa_arbitration.45 days = 1 } } } else = { VIR = { country_event = { id = dsa_arbitration.45 days = 1 } } }
+		log = "DSA-LOG [GetDateText] oyster_wars Washington demanded an armistice"
+	}
+	option = {
+		name = dsa_arbitration.44.b
+		ai_chance = { base = 5 modifier = { factor = 6 any_country = { has_country_flag = dsa_dsp_oyster_wars_attacker NOT = { has_government = democratic } } } modifier = { factor = 0 has_political_power < 100 } }
+		log = "DSA-LOG [GetDateText] oyster_wars event 4 option b by [ROOT.GetTag]"
+		add_political_power = -100
+		set_global_flag = dsa_dsp_oyster_wars_defended if = { limit = { MRY = { is_in_faction_with = FED } } every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = MRY } NOT = { tag = VIR } NOT = { has_war_with = VIR } } add_to_war = { targeted_alliance = MRY enemy = VIR hostility_reason = asked_to_join } } } else = { every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = MRY } NOT = { tag = VIR } NOT = { has_war_with = MRY } } add_to_war = { targeted_alliance = VIR enemy = MRY hostility_reason = asked_to_join } } }
+		log = "DSA-LOG [GetDateText] oyster_wars Washington brought in the Compact"
+	}
+	option = {
+		name = dsa_arbitration.44.c
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] oyster_wars event 4 option c by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] oyster_wars Washington left the members to it"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.45
+	title = dsa_arbitration.45.t
+	desc = dsa_arbitration.45.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.45.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_war_support < 0.5 } modifier = { factor = 2 surrender_progress > 0.05 } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] oyster_wars event 5 option a by [ROOT.GetTag]"
+		if = { limit = { tag = MRY } if = { limit = { has_war_with = VIR } MRY = { white_peace = { tag = VIR } } every_country = { limit = { OR = { tag = MRY is_in_faction_with = MRY has_guaranteed = MRY } } every_country = { limit = { has_war_with = PREV OR = { tag = VIR is_in_faction_with = VIR has_guaranteed = VIR } } white_peace = { tag = PREV } } } } dsa_dsp_oyster_wars_settle = yes set_global_flag = { flag = dsa_dsp_oyster_wars_settled value = 1 days = 1095 } dsa_fed_mediated = yes } else = { if = { limit = { has_war_with = MRY } VIR = { white_peace = { tag = MRY } } every_country = { limit = { OR = { tag = VIR is_in_faction_with = VIR has_guaranteed = VIR } } every_country = { limit = { has_war_with = PREV OR = { tag = MRY is_in_faction_with = MRY has_guaranteed = MRY } } white_peace = { tag = PREV } } } } dsa_dsp_oyster_wars_settle = yes set_global_flag = { flag = dsa_dsp_oyster_wars_settled value = 1 days = 1095 } dsa_fed_mediated = yes }
+	}
+	option = {
+		name = dsa_arbitration.45.b
+		ai_chance = { base = 50 }
+		log = "DSA-LOG [GetDateText] oyster_wars event 5 option b by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] oyster_wars refused Washington's armistice [ROOT.GetTag]"
 	}
 }
 
@@ -411,6 +619,58 @@ country_event = {
 }
 
 country_event = {
+	id = dsa_arbitration.54
+	title = dsa_arbitration.54.t
+	desc = dsa_arbitration.54.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.54.a
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 50 } }
+		log = "DSA-LOG [GetDateText] twelve_mile_circle event 4 option a by [ROOT.GetTag]"
+		add_political_power = -50
+		if = { limit = { NJE = { has_country_flag = dsa_dsp_twelve_mile_circle_attacker } } NJE = { country_event = { id = dsa_arbitration.55 days = 1 } } } else = { DEL = { country_event = { id = dsa_arbitration.55 days = 1 } } }
+		log = "DSA-LOG [GetDateText] twelve_mile_circle Washington demanded an armistice"
+	}
+	option = {
+		name = dsa_arbitration.54.b
+		ai_chance = { base = 5 modifier = { factor = 6 any_country = { has_country_flag = dsa_dsp_twelve_mile_circle_attacker NOT = { has_government = democratic } } } modifier = { factor = 0 has_political_power < 100 } }
+		log = "DSA-LOG [GetDateText] twelve_mile_circle event 4 option b by [ROOT.GetTag]"
+		add_political_power = -100
+		set_global_flag = dsa_dsp_twelve_mile_circle_defended if = { limit = { NJE = { is_in_faction_with = FED } } every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = NJE } NOT = { tag = DEL } NOT = { has_war_with = DEL } } add_to_war = { targeted_alliance = NJE enemy = DEL hostility_reason = asked_to_join } } } else = { every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = NJE } NOT = { tag = DEL } NOT = { has_war_with = NJE } } add_to_war = { targeted_alliance = DEL enemy = NJE hostility_reason = asked_to_join } } }
+		log = "DSA-LOG [GetDateText] twelve_mile_circle Washington brought in the Compact"
+	}
+	option = {
+		name = dsa_arbitration.54.c
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] twelve_mile_circle event 4 option c by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] twelve_mile_circle Washington left the members to it"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.55
+	title = dsa_arbitration.55.t
+	desc = dsa_arbitration.55.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.55.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_war_support < 0.5 } modifier = { factor = 2 surrender_progress > 0.05 } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] twelve_mile_circle event 5 option a by [ROOT.GetTag]"
+		if = { limit = { tag = NJE } if = { limit = { has_war_with = DEL } NJE = { white_peace = { tag = DEL } } every_country = { limit = { OR = { tag = NJE is_in_faction_with = NJE has_guaranteed = NJE } } every_country = { limit = { has_war_with = PREV OR = { tag = DEL is_in_faction_with = DEL has_guaranteed = DEL } } white_peace = { tag = PREV } } } } dsa_dsp_twelve_mile_circle_settle = yes set_global_flag = { flag = dsa_dsp_twelve_mile_circle_settled value = 1 days = 1095 } dsa_fed_mediated = yes } else = { if = { limit = { has_war_with = NJE } DEL = { white_peace = { tag = NJE } } every_country = { limit = { OR = { tag = DEL is_in_faction_with = DEL has_guaranteed = DEL } } every_country = { limit = { has_war_with = PREV OR = { tag = NJE is_in_faction_with = NJE has_guaranteed = NJE } } white_peace = { tag = PREV } } } } dsa_dsp_twelve_mile_circle_settle = yes set_global_flag = { flag = dsa_dsp_twelve_mile_circle_settled value = 1 days = 1095 } dsa_fed_mediated = yes }
+	}
+	option = {
+		name = dsa_arbitration.55.b
+		ai_chance = { base = 50 }
+		log = "DSA-LOG [GetDateText] twelve_mile_circle event 5 option b by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] twelve_mile_circle refused Washington's armistice [ROOT.GetTag]"
+	}
+}
+
+country_event = {
 	id = dsa_arbitration.61
 	title = dsa_arbitration.61.t
 	desc = dsa_arbitration.61.d
@@ -489,6 +749,58 @@ country_event = {
 		log = "DSA-LOG [GetDateText] toledo_strip event 3 option b by [ROOT.GetTag]"
 		dsa_fed_stood_aside = yes
 		log = "DSA-LOG [GetDateText] toledo_strip Washington stood aside"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.64
+	title = dsa_arbitration.64.t
+	desc = dsa_arbitration.64.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.64.a
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 50 } }
+		log = "DSA-LOG [GetDateText] toledo_strip event 4 option a by [ROOT.GetTag]"
+		add_political_power = -50
+		if = { limit = { MCH = { has_country_flag = dsa_dsp_toledo_strip_attacker } } MCH = { country_event = { id = dsa_arbitration.65 days = 1 } } } else = { OHI = { country_event = { id = dsa_arbitration.65 days = 1 } } }
+		log = "DSA-LOG [GetDateText] toledo_strip Washington demanded an armistice"
+	}
+	option = {
+		name = dsa_arbitration.64.b
+		ai_chance = { base = 5 modifier = { factor = 6 any_country = { has_country_flag = dsa_dsp_toledo_strip_attacker NOT = { has_government = democratic } } } modifier = { factor = 0 has_political_power < 100 } }
+		log = "DSA-LOG [GetDateText] toledo_strip event 4 option b by [ROOT.GetTag]"
+		add_political_power = -100
+		set_global_flag = dsa_dsp_toledo_strip_defended if = { limit = { MCH = { is_in_faction_with = FED } } every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = MCH } NOT = { tag = OHI } NOT = { has_war_with = OHI } } add_to_war = { targeted_alliance = MCH enemy = OHI hostility_reason = asked_to_join } } } else = { every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = MCH } NOT = { tag = OHI } NOT = { has_war_with = MCH } } add_to_war = { targeted_alliance = OHI enemy = MCH hostility_reason = asked_to_join } } }
+		log = "DSA-LOG [GetDateText] toledo_strip Washington brought in the Compact"
+	}
+	option = {
+		name = dsa_arbitration.64.c
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] toledo_strip event 4 option c by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] toledo_strip Washington left the members to it"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.65
+	title = dsa_arbitration.65.t
+	desc = dsa_arbitration.65.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.65.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_war_support < 0.5 } modifier = { factor = 2 surrender_progress > 0.05 } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] toledo_strip event 5 option a by [ROOT.GetTag]"
+		if = { limit = { tag = MCH } if = { limit = { has_war_with = OHI } MCH = { white_peace = { tag = OHI } } every_country = { limit = { OR = { tag = MCH is_in_faction_with = MCH has_guaranteed = MCH } } every_country = { limit = { has_war_with = PREV OR = { tag = OHI is_in_faction_with = OHI has_guaranteed = OHI } } white_peace = { tag = PREV } } } } dsa_dsp_toledo_strip_settle = yes set_global_flag = { flag = dsa_dsp_toledo_strip_settled value = 1 days = 1095 } dsa_fed_mediated = yes } else = { if = { limit = { has_war_with = MCH } OHI = { white_peace = { tag = MCH } } every_country = { limit = { OR = { tag = OHI is_in_faction_with = OHI has_guaranteed = OHI } } every_country = { limit = { has_war_with = PREV OR = { tag = MCH is_in_faction_with = MCH has_guaranteed = MCH } } white_peace = { tag = PREV } } } } dsa_dsp_toledo_strip_settle = yes set_global_flag = { flag = dsa_dsp_toledo_strip_settled value = 1 days = 1095 } dsa_fed_mediated = yes }
+	}
+	option = {
+		name = dsa_arbitration.65.b
+		ai_chance = { base = 50 }
+		log = "DSA-LOG [GetDateText] toledo_strip event 5 option b by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] toledo_strip refused Washington's armistice [ROOT.GetTag]"
 	}
 }
 
@@ -575,6 +887,58 @@ country_event = {
 }
 
 country_event = {
+	id = dsa_arbitration.74
+	title = dsa_arbitration.74.t
+	desc = dsa_arbitration.74.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.74.a
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 50 } }
+		log = "DSA-LOG [GetDateText] green_bay event 4 option a by [ROOT.GetTag]"
+		add_political_power = -50
+		if = { limit = { WSC = { has_country_flag = dsa_dsp_green_bay_attacker } } WSC = { country_event = { id = dsa_arbitration.75 days = 1 } } } else = { MCH = { country_event = { id = dsa_arbitration.75 days = 1 } } }
+		log = "DSA-LOG [GetDateText] green_bay Washington demanded an armistice"
+	}
+	option = {
+		name = dsa_arbitration.74.b
+		ai_chance = { base = 5 modifier = { factor = 6 any_country = { has_country_flag = dsa_dsp_green_bay_attacker NOT = { has_government = democratic } } } modifier = { factor = 0 has_political_power < 100 } }
+		log = "DSA-LOG [GetDateText] green_bay event 4 option b by [ROOT.GetTag]"
+		add_political_power = -100
+		set_global_flag = dsa_dsp_green_bay_defended if = { limit = { WSC = { is_in_faction_with = FED } } every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = WSC } NOT = { tag = MCH } NOT = { has_war_with = MCH } } add_to_war = { targeted_alliance = WSC enemy = MCH hostility_reason = asked_to_join } } } else = { every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = WSC } NOT = { tag = MCH } NOT = { has_war_with = WSC } } add_to_war = { targeted_alliance = MCH enemy = WSC hostility_reason = asked_to_join } } }
+		log = "DSA-LOG [GetDateText] green_bay Washington brought in the Compact"
+	}
+	option = {
+		name = dsa_arbitration.74.c
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] green_bay event 4 option c by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] green_bay Washington left the members to it"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.75
+	title = dsa_arbitration.75.t
+	desc = dsa_arbitration.75.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.75.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_war_support < 0.5 } modifier = { factor = 2 surrender_progress > 0.05 } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] green_bay event 5 option a by [ROOT.GetTag]"
+		if = { limit = { tag = WSC } if = { limit = { has_war_with = MCH } WSC = { white_peace = { tag = MCH } } every_country = { limit = { OR = { tag = WSC is_in_faction_with = WSC has_guaranteed = WSC } } every_country = { limit = { has_war_with = PREV OR = { tag = MCH is_in_faction_with = MCH has_guaranteed = MCH } } white_peace = { tag = PREV } } } } dsa_dsp_green_bay_settle = yes set_global_flag = { flag = dsa_dsp_green_bay_settled value = 1 days = 1095 } dsa_fed_mediated = yes } else = { if = { limit = { has_war_with = WSC } MCH = { white_peace = { tag = WSC } } every_country = { limit = { OR = { tag = MCH is_in_faction_with = MCH has_guaranteed = MCH } } every_country = { limit = { has_war_with = PREV OR = { tag = WSC is_in_faction_with = WSC has_guaranteed = WSC } } white_peace = { tag = PREV } } } } dsa_dsp_green_bay_settle = yes set_global_flag = { flag = dsa_dsp_green_bay_settled value = 1 days = 1095 } dsa_fed_mediated = yes }
+	}
+	option = {
+		name = dsa_arbitration.75.b
+		ai_chance = { base = 50 }
+		log = "DSA-LOG [GetDateText] green_bay event 5 option b by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] green_bay refused Washington's armistice [ROOT.GetTag]"
+	}
+}
+
+country_event = {
 	id = dsa_arbitration.81
 	title = dsa_arbitration.81.t
 	desc = dsa_arbitration.81.d
@@ -653,6 +1017,58 @@ country_event = {
 		log = "DSA-LOG [GetDateText] muscle_shoals event 3 option b by [ROOT.GetTag]"
 		dsa_fed_stood_aside = yes
 		log = "DSA-LOG [GetDateText] muscle_shoals Washington stood aside"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.84
+	title = dsa_arbitration.84.t
+	desc = dsa_arbitration.84.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.84.a
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 50 } }
+		log = "DSA-LOG [GetDateText] muscle_shoals event 4 option a by [ROOT.GetTag]"
+		add_political_power = -50
+		if = { limit = { TEN = { has_country_flag = dsa_dsp_muscle_shoals_attacker } } TEN = { country_event = { id = dsa_arbitration.85 days = 1 } } } else = { ALA = { country_event = { id = dsa_arbitration.85 days = 1 } } }
+		log = "DSA-LOG [GetDateText] muscle_shoals Washington demanded an armistice"
+	}
+	option = {
+		name = dsa_arbitration.84.b
+		ai_chance = { base = 5 modifier = { factor = 6 any_country = { has_country_flag = dsa_dsp_muscle_shoals_attacker NOT = { has_government = democratic } } } modifier = { factor = 0 has_political_power < 100 } }
+		log = "DSA-LOG [GetDateText] muscle_shoals event 4 option b by [ROOT.GetTag]"
+		add_political_power = -100
+		set_global_flag = dsa_dsp_muscle_shoals_defended if = { limit = { TEN = { is_in_faction_with = FED } } every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = TEN } NOT = { tag = ALA } NOT = { has_war_with = ALA } } add_to_war = { targeted_alliance = TEN enemy = ALA hostility_reason = asked_to_join } } } else = { every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = TEN } NOT = { tag = ALA } NOT = { has_war_with = TEN } } add_to_war = { targeted_alliance = ALA enemy = TEN hostility_reason = asked_to_join } } }
+		log = "DSA-LOG [GetDateText] muscle_shoals Washington brought in the Compact"
+	}
+	option = {
+		name = dsa_arbitration.84.c
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] muscle_shoals event 4 option c by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] muscle_shoals Washington left the members to it"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.85
+	title = dsa_arbitration.85.t
+	desc = dsa_arbitration.85.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.85.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_war_support < 0.5 } modifier = { factor = 2 surrender_progress > 0.05 } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] muscle_shoals event 5 option a by [ROOT.GetTag]"
+		if = { limit = { tag = TEN } if = { limit = { has_war_with = ALA } TEN = { white_peace = { tag = ALA } } every_country = { limit = { OR = { tag = TEN is_in_faction_with = TEN has_guaranteed = TEN } } every_country = { limit = { has_war_with = PREV OR = { tag = ALA is_in_faction_with = ALA has_guaranteed = ALA } } white_peace = { tag = PREV } } } } dsa_dsp_muscle_shoals_settle = yes set_global_flag = { flag = dsa_dsp_muscle_shoals_settled value = 1 days = 1095 } dsa_fed_mediated = yes } else = { if = { limit = { has_war_with = TEN } ALA = { white_peace = { tag = TEN } } every_country = { limit = { OR = { tag = ALA is_in_faction_with = ALA has_guaranteed = ALA } } every_country = { limit = { has_war_with = PREV OR = { tag = TEN is_in_faction_with = TEN has_guaranteed = TEN } } white_peace = { tag = PREV } } } } dsa_dsp_muscle_shoals_settle = yes set_global_flag = { flag = dsa_dsp_muscle_shoals_settled value = 1 days = 1095 } dsa_fed_mediated = yes }
+	}
+	option = {
+		name = dsa_arbitration.85.b
+		ai_chance = { base = 50 }
+		log = "DSA-LOG [GetDateText] muscle_shoals event 5 option b by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] muscle_shoals refused Washington's armistice [ROOT.GetTag]"
 	}
 }
 
@@ -739,6 +1155,58 @@ country_event = {
 }
 
 country_event = {
+	id = dsa_arbitration.94
+	title = dsa_arbitration.94.t
+	desc = dsa_arbitration.94.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.94.a
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 50 } }
+		log = "DSA-LOG [GetDateText] thirty_fifth_parallel event 4 option a by [ROOT.GetTag]"
+		add_political_power = -50
+		if = { limit = { GRG = { has_country_flag = dsa_dsp_thirty_fifth_parallel_attacker } } GRG = { country_event = { id = dsa_arbitration.95 days = 1 } } } else = { TEN = { country_event = { id = dsa_arbitration.95 days = 1 } } }
+		log = "DSA-LOG [GetDateText] thirty_fifth_parallel Washington demanded an armistice"
+	}
+	option = {
+		name = dsa_arbitration.94.b
+		ai_chance = { base = 5 modifier = { factor = 6 any_country = { has_country_flag = dsa_dsp_thirty_fifth_parallel_attacker NOT = { has_government = democratic } } } modifier = { factor = 0 has_political_power < 100 } }
+		log = "DSA-LOG [GetDateText] thirty_fifth_parallel event 4 option b by [ROOT.GetTag]"
+		add_political_power = -100
+		set_global_flag = dsa_dsp_thirty_fifth_parallel_defended if = { limit = { GRG = { is_in_faction_with = FED } } every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = GRG } NOT = { tag = TEN } NOT = { has_war_with = TEN } } add_to_war = { targeted_alliance = GRG enemy = TEN hostility_reason = asked_to_join } } } else = { every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = GRG } NOT = { tag = TEN } NOT = { has_war_with = GRG } } add_to_war = { targeted_alliance = TEN enemy = GRG hostility_reason = asked_to_join } } }
+		log = "DSA-LOG [GetDateText] thirty_fifth_parallel Washington brought in the Compact"
+	}
+	option = {
+		name = dsa_arbitration.94.c
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] thirty_fifth_parallel event 4 option c by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] thirty_fifth_parallel Washington left the members to it"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.95
+	title = dsa_arbitration.95.t
+	desc = dsa_arbitration.95.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.95.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_war_support < 0.5 } modifier = { factor = 2 surrender_progress > 0.05 } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] thirty_fifth_parallel event 5 option a by [ROOT.GetTag]"
+		if = { limit = { tag = GRG } if = { limit = { has_war_with = TEN } GRG = { white_peace = { tag = TEN } } every_country = { limit = { OR = { tag = GRG is_in_faction_with = GRG has_guaranteed = GRG } } every_country = { limit = { has_war_with = PREV OR = { tag = TEN is_in_faction_with = TEN has_guaranteed = TEN } } white_peace = { tag = PREV } } } } dsa_dsp_thirty_fifth_parallel_settle = yes set_global_flag = { flag = dsa_dsp_thirty_fifth_parallel_settled value = 1 days = 1095 } dsa_fed_mediated = yes } else = { if = { limit = { has_war_with = GRG } TEN = { white_peace = { tag = GRG } } every_country = { limit = { OR = { tag = TEN is_in_faction_with = TEN has_guaranteed = TEN } } every_country = { limit = { has_war_with = PREV OR = { tag = GRG is_in_faction_with = GRG has_guaranteed = GRG } } white_peace = { tag = PREV } } } } dsa_dsp_thirty_fifth_parallel_settle = yes set_global_flag = { flag = dsa_dsp_thirty_fifth_parallel_settled value = 1 days = 1095 } dsa_fed_mediated = yes }
+	}
+	option = {
+		name = dsa_arbitration.95.b
+		ai_chance = { base = 50 }
+		log = "DSA-LOG [GetDateText] thirty_fifth_parallel event 5 option b by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] thirty_fifth_parallel refused Washington's armistice [ROOT.GetTag]"
+	}
+}
+
+country_event = {
 	id = dsa_arbitration.101
 	title = dsa_arbitration.101.t
 	desc = dsa_arbitration.101.d
@@ -817,6 +1285,58 @@ country_event = {
 		log = "DSA-LOG [GetDateText] rio_grande event 3 option b by [ROOT.GetTag]"
 		dsa_fed_stood_aside = yes
 		log = "DSA-LOG [GetDateText] rio_grande Washington stood aside"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.104
+	title = dsa_arbitration.104.t
+	desc = dsa_arbitration.104.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.104.a
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 50 } }
+		log = "DSA-LOG [GetDateText] rio_grande event 4 option a by [ROOT.GetTag]"
+		add_political_power = -50
+		if = { limit = { NMX = { has_country_flag = dsa_dsp_rio_grande_attacker } } NMX = { country_event = { id = dsa_arbitration.105 days = 1 } } } else = { TEX = { country_event = { id = dsa_arbitration.105 days = 1 } } }
+		log = "DSA-LOG [GetDateText] rio_grande Washington demanded an armistice"
+	}
+	option = {
+		name = dsa_arbitration.104.b
+		ai_chance = { base = 5 modifier = { factor = 6 any_country = { has_country_flag = dsa_dsp_rio_grande_attacker NOT = { has_government = democratic } } } modifier = { factor = 0 has_political_power < 100 } }
+		log = "DSA-LOG [GetDateText] rio_grande event 4 option b by [ROOT.GetTag]"
+		add_political_power = -100
+		set_global_flag = dsa_dsp_rio_grande_defended if = { limit = { NMX = { is_in_faction_with = FED } } every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = NMX } NOT = { tag = TEX } NOT = { has_war_with = TEX } } add_to_war = { targeted_alliance = NMX enemy = TEX hostility_reason = asked_to_join } } } else = { every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = NMX } NOT = { tag = TEX } NOT = { has_war_with = NMX } } add_to_war = { targeted_alliance = TEX enemy = NMX hostility_reason = asked_to_join } } }
+		log = "DSA-LOG [GetDateText] rio_grande Washington brought in the Compact"
+	}
+	option = {
+		name = dsa_arbitration.104.c
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] rio_grande event 4 option c by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] rio_grande Washington left the members to it"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.105
+	title = dsa_arbitration.105.t
+	desc = dsa_arbitration.105.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.105.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_war_support < 0.5 } modifier = { factor = 2 surrender_progress > 0.05 } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] rio_grande event 5 option a by [ROOT.GetTag]"
+		if = { limit = { tag = NMX } if = { limit = { has_war_with = TEX } NMX = { white_peace = { tag = TEX } } every_country = { limit = { OR = { tag = NMX is_in_faction_with = NMX has_guaranteed = NMX } } every_country = { limit = { has_war_with = PREV OR = { tag = TEX is_in_faction_with = TEX has_guaranteed = TEX } } white_peace = { tag = PREV } } } } dsa_dsp_rio_grande_settle = yes set_global_flag = { flag = dsa_dsp_rio_grande_settled value = 1 days = 1095 } dsa_fed_mediated = yes } else = { if = { limit = { has_war_with = NMX } TEX = { white_peace = { tag = NMX } } every_country = { limit = { OR = { tag = TEX is_in_faction_with = TEX has_guaranteed = TEX } } every_country = { limit = { has_war_with = PREV OR = { tag = NMX is_in_faction_with = NMX has_guaranteed = NMX } } white_peace = { tag = PREV } } } } dsa_dsp_rio_grande_settle = yes set_global_flag = { flag = dsa_dsp_rio_grande_settled value = 1 days = 1095 } dsa_fed_mediated = yes }
+	}
+	option = {
+		name = dsa_arbitration.105.b
+		ai_chance = { base = 50 }
+		log = "DSA-LOG [GetDateText] rio_grande event 5 option b by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] rio_grande refused Washington's armistice [ROOT.GetTag]"
 	}
 }
 
@@ -903,6 +1423,58 @@ country_event = {
 }
 
 country_event = {
+	id = dsa_arbitration.114
+	title = dsa_arbitration.114.t
+	desc = dsa_arbitration.114.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.114.a
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 50 } }
+		log = "DSA-LOG [GetDateText] arkansas_river event 4 option a by [ROOT.GetTag]"
+		add_political_power = -50
+		if = { limit = { KNS = { has_country_flag = dsa_dsp_arkansas_river_attacker } } KNS = { country_event = { id = dsa_arbitration.115 days = 1 } } } else = { CLR = { country_event = { id = dsa_arbitration.115 days = 1 } } }
+		log = "DSA-LOG [GetDateText] arkansas_river Washington demanded an armistice"
+	}
+	option = {
+		name = dsa_arbitration.114.b
+		ai_chance = { base = 5 modifier = { factor = 6 any_country = { has_country_flag = dsa_dsp_arkansas_river_attacker NOT = { has_government = democratic } } } modifier = { factor = 0 has_political_power < 100 } }
+		log = "DSA-LOG [GetDateText] arkansas_river event 4 option b by [ROOT.GetTag]"
+		add_political_power = -100
+		set_global_flag = dsa_dsp_arkansas_river_defended if = { limit = { KNS = { is_in_faction_with = FED } } every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = KNS } NOT = { tag = CLR } NOT = { has_war_with = CLR } } add_to_war = { targeted_alliance = KNS enemy = CLR hostility_reason = asked_to_join } } } else = { every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = KNS } NOT = { tag = CLR } NOT = { has_war_with = KNS } } add_to_war = { targeted_alliance = CLR enemy = KNS hostility_reason = asked_to_join } } }
+		log = "DSA-LOG [GetDateText] arkansas_river Washington brought in the Compact"
+	}
+	option = {
+		name = dsa_arbitration.114.c
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] arkansas_river event 4 option c by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] arkansas_river Washington left the members to it"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.115
+	title = dsa_arbitration.115.t
+	desc = dsa_arbitration.115.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.115.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_war_support < 0.5 } modifier = { factor = 2 surrender_progress > 0.05 } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] arkansas_river event 5 option a by [ROOT.GetTag]"
+		if = { limit = { tag = KNS } if = { limit = { has_war_with = CLR } KNS = { white_peace = { tag = CLR } } every_country = { limit = { OR = { tag = KNS is_in_faction_with = KNS has_guaranteed = KNS } } every_country = { limit = { has_war_with = PREV OR = { tag = CLR is_in_faction_with = CLR has_guaranteed = CLR } } white_peace = { tag = PREV } } } } dsa_dsp_arkansas_river_settle = yes set_global_flag = { flag = dsa_dsp_arkansas_river_settled value = 1 days = 1095 } dsa_fed_mediated = yes } else = { if = { limit = { has_war_with = KNS } CLR = { white_peace = { tag = KNS } } every_country = { limit = { OR = { tag = CLR is_in_faction_with = CLR has_guaranteed = CLR } } every_country = { limit = { has_war_with = PREV OR = { tag = KNS is_in_faction_with = KNS has_guaranteed = KNS } } white_peace = { tag = PREV } } } } dsa_dsp_arkansas_river_settle = yes set_global_flag = { flag = dsa_dsp_arkansas_river_settled value = 1 days = 1095 } dsa_fed_mediated = yes }
+	}
+	option = {
+		name = dsa_arbitration.115.b
+		ai_chance = { base = 50 }
+		log = "DSA-LOG [GetDateText] arkansas_river event 5 option b by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] arkansas_river refused Washington's armistice [ROOT.GetTag]"
+	}
+}
+
+country_event = {
 	id = dsa_arbitration.121
 	title = dsa_arbitration.121.t
 	desc = dsa_arbitration.121.d
@@ -981,6 +1553,58 @@ country_event = {
 		log = "DSA-LOG [GetDateText] columbia event 3 option b by [ROOT.GetTag]"
 		dsa_fed_stood_aside = yes
 		log = "DSA-LOG [GetDateText] columbia Washington stood aside"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.124
+	title = dsa_arbitration.124.t
+	desc = dsa_arbitration.124.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.124.a
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 50 } }
+		log = "DSA-LOG [GetDateText] columbia event 4 option a by [ROOT.GetTag]"
+		add_political_power = -50
+		if = { limit = { ORE = { has_country_flag = dsa_dsp_columbia_attacker } } ORE = { country_event = { id = dsa_arbitration.125 days = 1 } } } else = { WSH = { country_event = { id = dsa_arbitration.125 days = 1 } } }
+		log = "DSA-LOG [GetDateText] columbia Washington demanded an armistice"
+	}
+	option = {
+		name = dsa_arbitration.124.b
+		ai_chance = { base = 5 modifier = { factor = 6 any_country = { has_country_flag = dsa_dsp_columbia_attacker NOT = { has_government = democratic } } } modifier = { factor = 0 has_political_power < 100 } }
+		log = "DSA-LOG [GetDateText] columbia event 4 option b by [ROOT.GetTag]"
+		add_political_power = -100
+		set_global_flag = dsa_dsp_columbia_defended if = { limit = { ORE = { is_in_faction_with = FED } } every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = ORE } NOT = { tag = WSH } NOT = { has_war_with = WSH } } add_to_war = { targeted_alliance = ORE enemy = WSH hostility_reason = asked_to_join } } } else = { every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = ORE } NOT = { tag = WSH } NOT = { has_war_with = ORE } } add_to_war = { targeted_alliance = WSH enemy = ORE hostility_reason = asked_to_join } } }
+		log = "DSA-LOG [GetDateText] columbia Washington brought in the Compact"
+	}
+	option = {
+		name = dsa_arbitration.124.c
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] columbia event 4 option c by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] columbia Washington left the members to it"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.125
+	title = dsa_arbitration.125.t
+	desc = dsa_arbitration.125.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.125.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_war_support < 0.5 } modifier = { factor = 2 surrender_progress > 0.05 } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] columbia event 5 option a by [ROOT.GetTag]"
+		if = { limit = { tag = ORE } if = { limit = { has_war_with = WSH } ORE = { white_peace = { tag = WSH } } every_country = { limit = { OR = { tag = ORE is_in_faction_with = ORE has_guaranteed = ORE } } every_country = { limit = { has_war_with = PREV OR = { tag = WSH is_in_faction_with = WSH has_guaranteed = WSH } } white_peace = { tag = PREV } } } } dsa_dsp_columbia_settle = yes set_global_flag = { flag = dsa_dsp_columbia_settled value = 1 days = 1095 } dsa_fed_mediated = yes } else = { if = { limit = { has_war_with = ORE } WSH = { white_peace = { tag = ORE } } every_country = { limit = { OR = { tag = WSH is_in_faction_with = WSH has_guaranteed = WSH } } every_country = { limit = { has_war_with = PREV OR = { tag = ORE is_in_faction_with = ORE has_guaranteed = ORE } } white_peace = { tag = PREV } } } } dsa_dsp_columbia_settle = yes set_global_flag = { flag = dsa_dsp_columbia_settled value = 1 days = 1095 } dsa_fed_mediated = yes }
+	}
+	option = {
+		name = dsa_arbitration.125.b
+		ai_chance = { base = 50 }
+		log = "DSA-LOG [GetDateText] columbia event 5 option b by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] columbia refused Washington's armistice [ROOT.GetTag]"
 	}
 }
 
@@ -1067,6 +1691,58 @@ country_event = {
 }
 
 country_event = {
+	id = dsa_arbitration.134
+	title = dsa_arbitration.134.t
+	desc = dsa_arbitration.134.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.134.a
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 50 } }
+		log = "DSA-LOG [GetDateText] virginia_debt event 4 option a by [ROOT.GetTag]"
+		add_political_power = -50
+		if = { limit = { VIR = { has_country_flag = dsa_dsp_virginia_debt_attacker } } VIR = { country_event = { id = dsa_arbitration.135 days = 1 } } } else = { WVA = { country_event = { id = dsa_arbitration.135 days = 1 } } }
+		log = "DSA-LOG [GetDateText] virginia_debt Washington demanded an armistice"
+	}
+	option = {
+		name = dsa_arbitration.134.b
+		ai_chance = { base = 5 modifier = { factor = 6 any_country = { has_country_flag = dsa_dsp_virginia_debt_attacker NOT = { has_government = democratic } } } modifier = { factor = 0 has_political_power < 100 } }
+		log = "DSA-LOG [GetDateText] virginia_debt event 4 option b by [ROOT.GetTag]"
+		add_political_power = -100
+		set_global_flag = dsa_dsp_virginia_debt_defended if = { limit = { VIR = { is_in_faction_with = FED } } every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = VIR } NOT = { tag = WVA } NOT = { has_war_with = WVA } } add_to_war = { targeted_alliance = VIR enemy = WVA hostility_reason = asked_to_join } } } else = { every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = VIR } NOT = { tag = WVA } NOT = { has_war_with = VIR } } add_to_war = { targeted_alliance = WVA enemy = VIR hostility_reason = asked_to_join } } }
+		log = "DSA-LOG [GetDateText] virginia_debt Washington brought in the Compact"
+	}
+	option = {
+		name = dsa_arbitration.134.c
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] virginia_debt event 4 option c by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] virginia_debt Washington left the members to it"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.135
+	title = dsa_arbitration.135.t
+	desc = dsa_arbitration.135.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.135.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_war_support < 0.5 } modifier = { factor = 2 surrender_progress > 0.05 } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] virginia_debt event 5 option a by [ROOT.GetTag]"
+		if = { limit = { tag = VIR } if = { limit = { has_war_with = WVA } VIR = { white_peace = { tag = WVA } } every_country = { limit = { OR = { tag = VIR is_in_faction_with = VIR has_guaranteed = VIR } } every_country = { limit = { has_war_with = PREV OR = { tag = WVA is_in_faction_with = WVA has_guaranteed = WVA } } white_peace = { tag = PREV } } } } dsa_dsp_virginia_debt_settle = yes set_global_flag = { flag = dsa_dsp_virginia_debt_settled value = 1 days = 1095 } dsa_fed_mediated = yes } else = { if = { limit = { has_war_with = VIR } WVA = { white_peace = { tag = VIR } } every_country = { limit = { OR = { tag = WVA is_in_faction_with = WVA has_guaranteed = WVA } } every_country = { limit = { has_war_with = PREV OR = { tag = VIR is_in_faction_with = VIR has_guaranteed = VIR } } white_peace = { tag = PREV } } } } dsa_dsp_virginia_debt_settle = yes set_global_flag = { flag = dsa_dsp_virginia_debt_settled value = 1 days = 1095 } dsa_fed_mediated = yes }
+	}
+	option = {
+		name = dsa_arbitration.135.b
+		ai_chance = { base = 50 }
+		log = "DSA-LOG [GetDateText] virginia_debt event 5 option b by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] virginia_debt refused Washington's armistice [ROOT.GetTag]"
+	}
+}
+
+country_event = {
 	id = dsa_arbitration.141
 	title = dsa_arbitration.141.t
 	desc = dsa_arbitration.141.d
@@ -1145,6 +1821,58 @@ country_event = {
 		log = "DSA-LOG [GetDateText] north_platte event 3 option b by [ROOT.GetTag]"
 		dsa_fed_stood_aside = yes
 		log = "DSA-LOG [GetDateText] north_platte Washington stood aside"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.144
+	title = dsa_arbitration.144.t
+	desc = dsa_arbitration.144.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.144.a
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 50 } }
+		log = "DSA-LOG [GetDateText] north_platte event 4 option a by [ROOT.GetTag]"
+		add_political_power = -50
+		if = { limit = { NEB = { has_country_flag = dsa_dsp_north_platte_attacker } } NEB = { country_event = { id = dsa_arbitration.145 days = 1 } } } else = { WYO = { country_event = { id = dsa_arbitration.145 days = 1 } } }
+		log = "DSA-LOG [GetDateText] north_platte Washington demanded an armistice"
+	}
+	option = {
+		name = dsa_arbitration.144.b
+		ai_chance = { base = 5 modifier = { factor = 6 any_country = { has_country_flag = dsa_dsp_north_platte_attacker NOT = { has_government = democratic } } } modifier = { factor = 0 has_political_power < 100 } }
+		log = "DSA-LOG [GetDateText] north_platte event 4 option b by [ROOT.GetTag]"
+		add_political_power = -100
+		set_global_flag = dsa_dsp_north_platte_defended if = { limit = { NEB = { is_in_faction_with = FED } } every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = NEB } NOT = { tag = WYO } NOT = { has_war_with = WYO } } add_to_war = { targeted_alliance = NEB enemy = WYO hostility_reason = asked_to_join } } } else = { every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = NEB } NOT = { tag = WYO } NOT = { has_war_with = NEB } } add_to_war = { targeted_alliance = WYO enemy = NEB hostility_reason = asked_to_join } } }
+		log = "DSA-LOG [GetDateText] north_platte Washington brought in the Compact"
+	}
+	option = {
+		name = dsa_arbitration.144.c
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] north_platte event 4 option c by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] north_platte Washington left the members to it"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.145
+	title = dsa_arbitration.145.t
+	desc = dsa_arbitration.145.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.145.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_war_support < 0.5 } modifier = { factor = 2 surrender_progress > 0.05 } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] north_platte event 5 option a by [ROOT.GetTag]"
+		if = { limit = { tag = NEB } if = { limit = { has_war_with = WYO } NEB = { white_peace = { tag = WYO } } every_country = { limit = { OR = { tag = NEB is_in_faction_with = NEB has_guaranteed = NEB } } every_country = { limit = { has_war_with = PREV OR = { tag = WYO is_in_faction_with = WYO has_guaranteed = WYO } } white_peace = { tag = PREV } } } } dsa_dsp_north_platte_settle = yes set_global_flag = { flag = dsa_dsp_north_platte_settled value = 1 days = 1095 } dsa_fed_mediated = yes } else = { if = { limit = { has_war_with = NEB } WYO = { white_peace = { tag = NEB } } every_country = { limit = { OR = { tag = WYO is_in_faction_with = WYO has_guaranteed = WYO } } every_country = { limit = { has_war_with = PREV OR = { tag = NEB is_in_faction_with = NEB has_guaranteed = NEB } } white_peace = { tag = PREV } } } } dsa_dsp_north_platte_settle = yes set_global_flag = { flag = dsa_dsp_north_platte_settled value = 1 days = 1095 } dsa_fed_mediated = yes }
+	}
+	option = {
+		name = dsa_arbitration.145.b
+		ai_chance = { base = 50 }
+		log = "DSA-LOG [GetDateText] north_platte event 5 option b by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] north_platte refused Washington's armistice [ROOT.GetTag]"
 	}
 }
 
@@ -1231,6 +1959,58 @@ country_event = {
 }
 
 country_event = {
+	id = dsa_arbitration.154
+	title = dsa_arbitration.154.t
+	desc = dsa_arbitration.154.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.154.a
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 50 } }
+		log = "DSA-LOG [GetDateText] savannah_river event 4 option a by [ROOT.GetTag]"
+		add_political_power = -50
+		if = { limit = { GRG = { has_country_flag = dsa_dsp_savannah_river_attacker } } GRG = { country_event = { id = dsa_arbitration.155 days = 1 } } } else = { SCA = { country_event = { id = dsa_arbitration.155 days = 1 } } }
+		log = "DSA-LOG [GetDateText] savannah_river Washington demanded an armistice"
+	}
+	option = {
+		name = dsa_arbitration.154.b
+		ai_chance = { base = 5 modifier = { factor = 6 any_country = { has_country_flag = dsa_dsp_savannah_river_attacker NOT = { has_government = democratic } } } modifier = { factor = 0 has_political_power < 100 } }
+		log = "DSA-LOG [GetDateText] savannah_river event 4 option b by [ROOT.GetTag]"
+		add_political_power = -100
+		set_global_flag = dsa_dsp_savannah_river_defended if = { limit = { GRG = { is_in_faction_with = FED } } every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = GRG } NOT = { tag = SCA } NOT = { has_war_with = SCA } } add_to_war = { targeted_alliance = GRG enemy = SCA hostility_reason = asked_to_join } } } else = { every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = GRG } NOT = { tag = SCA } NOT = { has_war_with = GRG } } add_to_war = { targeted_alliance = SCA enemy = GRG hostility_reason = asked_to_join } } }
+		log = "DSA-LOG [GetDateText] savannah_river Washington brought in the Compact"
+	}
+	option = {
+		name = dsa_arbitration.154.c
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] savannah_river event 4 option c by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] savannah_river Washington left the members to it"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.155
+	title = dsa_arbitration.155.t
+	desc = dsa_arbitration.155.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.155.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_war_support < 0.5 } modifier = { factor = 2 surrender_progress > 0.05 } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] savannah_river event 5 option a by [ROOT.GetTag]"
+		if = { limit = { tag = GRG } if = { limit = { has_war_with = SCA } GRG = { white_peace = { tag = SCA } } every_country = { limit = { OR = { tag = GRG is_in_faction_with = GRG has_guaranteed = GRG } } every_country = { limit = { has_war_with = PREV OR = { tag = SCA is_in_faction_with = SCA has_guaranteed = SCA } } white_peace = { tag = PREV } } } } dsa_dsp_savannah_river_settle = yes set_global_flag = { flag = dsa_dsp_savannah_river_settled value = 1 days = 1095 } dsa_fed_mediated = yes } else = { if = { limit = { has_war_with = GRG } SCA = { white_peace = { tag = GRG } } every_country = { limit = { OR = { tag = SCA is_in_faction_with = SCA has_guaranteed = SCA } } every_country = { limit = { has_war_with = PREV OR = { tag = GRG is_in_faction_with = GRG has_guaranteed = GRG } } white_peace = { tag = PREV } } } } dsa_dsp_savannah_river_settle = yes set_global_flag = { flag = dsa_dsp_savannah_river_settled value = 1 days = 1095 } dsa_fed_mediated = yes }
+	}
+	option = {
+		name = dsa_arbitration.155.b
+		ai_chance = { base = 50 }
+		log = "DSA-LOG [GetDateText] savannah_river event 5 option b by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] savannah_river refused Washington's armistice [ROOT.GetTag]"
+	}
+}
+
+country_event = {
 	id = dsa_arbitration.161
 	title = dsa_arbitration.161.t
 	desc = dsa_arbitration.161.d
@@ -1309,6 +2089,58 @@ country_event = {
 		log = "DSA-LOG [GetDateText] portsmouth_yard event 3 option b by [ROOT.GetTag]"
 		dsa_fed_stood_aside = yes
 		log = "DSA-LOG [GetDateText] portsmouth_yard Washington stood aside"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.164
+	title = dsa_arbitration.164.t
+	desc = dsa_arbitration.164.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.164.a
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 50 } }
+		log = "DSA-LOG [GetDateText] portsmouth_yard event 4 option a by [ROOT.GetTag]"
+		add_political_power = -50
+		if = { limit = { NHA = { has_country_flag = dsa_dsp_portsmouth_yard_attacker } } NHA = { country_event = { id = dsa_arbitration.165 days = 1 } } } else = { MNE = { country_event = { id = dsa_arbitration.165 days = 1 } } }
+		log = "DSA-LOG [GetDateText] portsmouth_yard Washington demanded an armistice"
+	}
+	option = {
+		name = dsa_arbitration.164.b
+		ai_chance = { base = 5 modifier = { factor = 6 any_country = { has_country_flag = dsa_dsp_portsmouth_yard_attacker NOT = { has_government = democratic } } } modifier = { factor = 0 has_political_power < 100 } }
+		log = "DSA-LOG [GetDateText] portsmouth_yard event 4 option b by [ROOT.GetTag]"
+		add_political_power = -100
+		set_global_flag = dsa_dsp_portsmouth_yard_defended if = { limit = { NHA = { is_in_faction_with = FED } } every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = NHA } NOT = { tag = MNE } NOT = { has_war_with = MNE } } add_to_war = { targeted_alliance = NHA enemy = MNE hostility_reason = asked_to_join } } } else = { every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = NHA } NOT = { tag = MNE } NOT = { has_war_with = NHA } } add_to_war = { targeted_alliance = MNE enemy = NHA hostility_reason = asked_to_join } } }
+		log = "DSA-LOG [GetDateText] portsmouth_yard Washington brought in the Compact"
+	}
+	option = {
+		name = dsa_arbitration.164.c
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] portsmouth_yard event 4 option c by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] portsmouth_yard Washington left the members to it"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.165
+	title = dsa_arbitration.165.t
+	desc = dsa_arbitration.165.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.165.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_war_support < 0.5 } modifier = { factor = 2 surrender_progress > 0.05 } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] portsmouth_yard event 5 option a by [ROOT.GetTag]"
+		if = { limit = { tag = NHA } if = { limit = { has_war_with = MNE } NHA = { white_peace = { tag = MNE } } every_country = { limit = { OR = { tag = NHA is_in_faction_with = NHA has_guaranteed = NHA } } every_country = { limit = { has_war_with = PREV OR = { tag = MNE is_in_faction_with = MNE has_guaranteed = MNE } } white_peace = { tag = PREV } } } } dsa_dsp_portsmouth_yard_settle = yes set_global_flag = { flag = dsa_dsp_portsmouth_yard_settled value = 1 days = 1095 } dsa_fed_mediated = yes } else = { if = { limit = { has_war_with = NHA } MNE = { white_peace = { tag = NHA } } every_country = { limit = { OR = { tag = MNE is_in_faction_with = MNE has_guaranteed = MNE } } every_country = { limit = { has_war_with = PREV OR = { tag = NHA is_in_faction_with = NHA has_guaranteed = NHA } } white_peace = { tag = PREV } } } } dsa_dsp_portsmouth_yard_settle = yes set_global_flag = { flag = dsa_dsp_portsmouth_yard_settled value = 1 days = 1095 } dsa_fed_mediated = yes }
+	}
+	option = {
+		name = dsa_arbitration.165.b
+		ai_chance = { base = 50 }
+		log = "DSA-LOG [GetDateText] portsmouth_yard event 5 option b by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] portsmouth_yard refused Washington's armistice [ROOT.GetTag]"
 	}
 }
 
@@ -1395,6 +2227,58 @@ country_event = {
 }
 
 country_event = {
+	id = dsa_arbitration.174
+	title = dsa_arbitration.174.t
+	desc = dsa_arbitration.174.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.174.a
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 50 } }
+		log = "DSA-LOG [GetDateText] ohio_river event 4 option a by [ROOT.GetTag]"
+		add_political_power = -50
+		if = { limit = { KTY = { has_country_flag = dsa_dsp_ohio_river_attacker } } KTY = { country_event = { id = dsa_arbitration.175 days = 1 } } } else = { IDN = { country_event = { id = dsa_arbitration.175 days = 1 } } }
+		log = "DSA-LOG [GetDateText] ohio_river Washington demanded an armistice"
+	}
+	option = {
+		name = dsa_arbitration.174.b
+		ai_chance = { base = 5 modifier = { factor = 6 any_country = { has_country_flag = dsa_dsp_ohio_river_attacker NOT = { has_government = democratic } } } modifier = { factor = 0 has_political_power < 100 } }
+		log = "DSA-LOG [GetDateText] ohio_river event 4 option b by [ROOT.GetTag]"
+		add_political_power = -100
+		set_global_flag = dsa_dsp_ohio_river_defended if = { limit = { KTY = { is_in_faction_with = FED } } every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = KTY } NOT = { tag = IDN } NOT = { has_war_with = IDN } } add_to_war = { targeted_alliance = KTY enemy = IDN hostility_reason = asked_to_join } } } else = { every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = KTY } NOT = { tag = IDN } NOT = { has_war_with = KTY } } add_to_war = { targeted_alliance = IDN enemy = KTY hostility_reason = asked_to_join } } }
+		log = "DSA-LOG [GetDateText] ohio_river Washington brought in the Compact"
+	}
+	option = {
+		name = dsa_arbitration.174.c
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] ohio_river event 4 option c by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] ohio_river Washington left the members to it"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.175
+	title = dsa_arbitration.175.t
+	desc = dsa_arbitration.175.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.175.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_war_support < 0.5 } modifier = { factor = 2 surrender_progress > 0.05 } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] ohio_river event 5 option a by [ROOT.GetTag]"
+		if = { limit = { tag = KTY } if = { limit = { has_war_with = IDN } KTY = { white_peace = { tag = IDN } } every_country = { limit = { OR = { tag = KTY is_in_faction_with = KTY has_guaranteed = KTY } } every_country = { limit = { has_war_with = PREV OR = { tag = IDN is_in_faction_with = IDN has_guaranteed = IDN } } white_peace = { tag = PREV } } } } dsa_dsp_ohio_river_settle = yes set_global_flag = { flag = dsa_dsp_ohio_river_settled value = 1 days = 1095 } dsa_fed_mediated = yes } else = { if = { limit = { has_war_with = KTY } IDN = { white_peace = { tag = KTY } } every_country = { limit = { OR = { tag = IDN is_in_faction_with = IDN has_guaranteed = IDN } } every_country = { limit = { has_war_with = PREV OR = { tag = KTY is_in_faction_with = KTY has_guaranteed = KTY } } white_peace = { tag = PREV } } } } dsa_dsp_ohio_river_settle = yes set_global_flag = { flag = dsa_dsp_ohio_river_settled value = 1 days = 1095 } dsa_fed_mediated = yes }
+	}
+	option = {
+		name = dsa_arbitration.175.b
+		ai_chance = { base = 50 }
+		log = "DSA-LOG [GetDateText] ohio_river event 5 option b by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] ohio_river refused Washington's armistice [ROOT.GetTag]"
+	}
+}
+
+country_event = {
 	id = dsa_arbitration.181
 	title = dsa_arbitration.181.t
 	desc = dsa_arbitration.181.d
@@ -1473,6 +2357,58 @@ country_event = {
 		log = "DSA-LOG [GetDateText] kansas_city event 3 option b by [ROOT.GetTag]"
 		dsa_fed_stood_aside = yes
 		log = "DSA-LOG [GetDateText] kansas_city Washington stood aside"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.184
+	title = dsa_arbitration.184.t
+	desc = dsa_arbitration.184.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.184.a
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 50 } }
+		log = "DSA-LOG [GetDateText] kansas_city event 4 option a by [ROOT.GetTag]"
+		add_political_power = -50
+		if = { limit = { KNS = { has_country_flag = dsa_dsp_kansas_city_attacker } } KNS = { country_event = { id = dsa_arbitration.185 days = 1 } } } else = { MSO = { country_event = { id = dsa_arbitration.185 days = 1 } } }
+		log = "DSA-LOG [GetDateText] kansas_city Washington demanded an armistice"
+	}
+	option = {
+		name = dsa_arbitration.184.b
+		ai_chance = { base = 5 modifier = { factor = 6 any_country = { has_country_flag = dsa_dsp_kansas_city_attacker NOT = { has_government = democratic } } } modifier = { factor = 0 has_political_power < 100 } }
+		log = "DSA-LOG [GetDateText] kansas_city event 4 option b by [ROOT.GetTag]"
+		add_political_power = -100
+		set_global_flag = dsa_dsp_kansas_city_defended if = { limit = { KNS = { is_in_faction_with = FED } } every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = KNS } NOT = { tag = MSO } NOT = { has_war_with = MSO } } add_to_war = { targeted_alliance = KNS enemy = MSO hostility_reason = asked_to_join } } } else = { every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = KNS } NOT = { tag = MSO } NOT = { has_war_with = KNS } } add_to_war = { targeted_alliance = MSO enemy = KNS hostility_reason = asked_to_join } } }
+		log = "DSA-LOG [GetDateText] kansas_city Washington brought in the Compact"
+	}
+	option = {
+		name = dsa_arbitration.184.c
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] kansas_city event 4 option c by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] kansas_city Washington left the members to it"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.185
+	title = dsa_arbitration.185.t
+	desc = dsa_arbitration.185.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.185.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_war_support < 0.5 } modifier = { factor = 2 surrender_progress > 0.05 } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] kansas_city event 5 option a by [ROOT.GetTag]"
+		if = { limit = { tag = KNS } if = { limit = { has_war_with = MSO } KNS = { white_peace = { tag = MSO } } every_country = { limit = { OR = { tag = KNS is_in_faction_with = KNS has_guaranteed = KNS } } every_country = { limit = { has_war_with = PREV OR = { tag = MSO is_in_faction_with = MSO has_guaranteed = MSO } } white_peace = { tag = PREV } } } } dsa_dsp_kansas_city_settle = yes set_global_flag = { flag = dsa_dsp_kansas_city_settled value = 1 days = 1095 } dsa_fed_mediated = yes } else = { if = { limit = { has_war_with = KNS } MSO = { white_peace = { tag = KNS } } every_country = { limit = { OR = { tag = MSO is_in_faction_with = MSO has_guaranteed = MSO } } every_country = { limit = { has_war_with = PREV OR = { tag = KNS is_in_faction_with = KNS has_guaranteed = KNS } } white_peace = { tag = PREV } } } } dsa_dsp_kansas_city_settle = yes set_global_flag = { flag = dsa_dsp_kansas_city_settled value = 1 days = 1095 } dsa_fed_mediated = yes }
+	}
+	option = {
+		name = dsa_arbitration.185.b
+		ai_chance = { base = 50 }
+		log = "DSA-LOG [GetDateText] kansas_city event 5 option b by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] kansas_city refused Washington's armistice [ROOT.GetTag]"
 	}
 }
 
@@ -1559,6 +2495,58 @@ country_event = {
 }
 
 country_event = {
+	id = dsa_arbitration.194
+	title = dsa_arbitration.194.t
+	desc = dsa_arbitration.194.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.194.a
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 50 } }
+		log = "DSA-LOG [GetDateText] truckee event 4 option a by [ROOT.GetTag]"
+		add_political_power = -50
+		if = { limit = { NEV = { has_country_flag = dsa_dsp_truckee_attacker } } NEV = { country_event = { id = dsa_arbitration.195 days = 1 } } } else = { CAL = { country_event = { id = dsa_arbitration.195 days = 1 } } }
+		log = "DSA-LOG [GetDateText] truckee Washington demanded an armistice"
+	}
+	option = {
+		name = dsa_arbitration.194.b
+		ai_chance = { base = 5 modifier = { factor = 6 any_country = { has_country_flag = dsa_dsp_truckee_attacker NOT = { has_government = democratic } } } modifier = { factor = 0 has_political_power < 100 } }
+		log = "DSA-LOG [GetDateText] truckee event 4 option b by [ROOT.GetTag]"
+		add_political_power = -100
+		set_global_flag = dsa_dsp_truckee_defended if = { limit = { NEV = { is_in_faction_with = FED } } every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = NEV } NOT = { tag = CAL } NOT = { has_war_with = CAL } } add_to_war = { targeted_alliance = NEV enemy = CAL hostility_reason = asked_to_join } } } else = { every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = NEV } NOT = { tag = CAL } NOT = { has_war_with = NEV } } add_to_war = { targeted_alliance = CAL enemy = NEV hostility_reason = asked_to_join } } }
+		log = "DSA-LOG [GetDateText] truckee Washington brought in the Compact"
+	}
+	option = {
+		name = dsa_arbitration.194.c
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] truckee event 4 option c by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] truckee Washington left the members to it"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.195
+	title = dsa_arbitration.195.t
+	desc = dsa_arbitration.195.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.195.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_war_support < 0.5 } modifier = { factor = 2 surrender_progress > 0.05 } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] truckee event 5 option a by [ROOT.GetTag]"
+		if = { limit = { tag = NEV } if = { limit = { has_war_with = CAL } NEV = { white_peace = { tag = CAL } } every_country = { limit = { OR = { tag = NEV is_in_faction_with = NEV has_guaranteed = NEV } } every_country = { limit = { has_war_with = PREV OR = { tag = CAL is_in_faction_with = CAL has_guaranteed = CAL } } white_peace = { tag = PREV } } } } dsa_dsp_truckee_settle = yes set_global_flag = { flag = dsa_dsp_truckee_settled value = 1 days = 1095 } dsa_fed_mediated = yes } else = { if = { limit = { has_war_with = NEV } CAL = { white_peace = { tag = NEV } } every_country = { limit = { OR = { tag = CAL is_in_faction_with = CAL has_guaranteed = CAL } } every_country = { limit = { has_war_with = PREV OR = { tag = NEV is_in_faction_with = NEV has_guaranteed = NEV } } white_peace = { tag = PREV } } } } dsa_dsp_truckee_settle = yes set_global_flag = { flag = dsa_dsp_truckee_settled value = 1 days = 1095 } dsa_fed_mediated = yes }
+	}
+	option = {
+		name = dsa_arbitration.195.b
+		ai_chance = { base = 50 }
+		log = "DSA-LOG [GetDateText] truckee event 5 option b by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] truckee refused Washington's armistice [ROOT.GetTag]"
+	}
+}
+
+country_event = {
 	id = dsa_arbitration.201
 	title = dsa_arbitration.201.t
 	desc = dsa_arbitration.201.d
@@ -1637,6 +2625,58 @@ country_event = {
 		log = "DSA-LOG [GetDateText] texas_republic event 3 option b by [ROOT.GetTag]"
 		dsa_fed_stood_aside = yes
 		log = "DSA-LOG [GetDateText] texas_republic Washington stood aside"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.204
+	title = dsa_arbitration.204.t
+	desc = dsa_arbitration.204.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.204.a
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 50 } }
+		log = "DSA-LOG [GetDateText] texas_republic event 4 option a by [ROOT.GetTag]"
+		add_political_power = -50
+		if = { limit = { TEX = { has_country_flag = dsa_dsp_texas_republic_attacker } } TEX = { country_event = { id = dsa_arbitration.205 days = 1 } } } else = { NMX = { country_event = { id = dsa_arbitration.205 days = 1 } } }
+		log = "DSA-LOG [GetDateText] texas_republic Washington demanded an armistice"
+	}
+	option = {
+		name = dsa_arbitration.204.b
+		ai_chance = { base = 5 modifier = { factor = 6 any_country = { has_country_flag = dsa_dsp_texas_republic_attacker NOT = { has_government = democratic } } } modifier = { factor = 0 has_political_power < 100 } }
+		log = "DSA-LOG [GetDateText] texas_republic event 4 option b by [ROOT.GetTag]"
+		add_political_power = -100
+		set_global_flag = dsa_dsp_texas_republic_defended if = { limit = { TEX = { is_in_faction_with = FED } } every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = TEX } NOT = { tag = NMX } NOT = { has_war_with = NMX } } add_to_war = { targeted_alliance = TEX enemy = NMX hostility_reason = asked_to_join } } } else = { every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = TEX } NOT = { tag = NMX } NOT = { has_war_with = TEX } } add_to_war = { targeted_alliance = NMX enemy = TEX hostility_reason = asked_to_join } } }
+		log = "DSA-LOG [GetDateText] texas_republic Washington brought in the Compact"
+	}
+	option = {
+		name = dsa_arbitration.204.c
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] texas_republic event 4 option c by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] texas_republic Washington left the members to it"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.205
+	title = dsa_arbitration.205.t
+	desc = dsa_arbitration.205.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.205.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_war_support < 0.5 } modifier = { factor = 2 surrender_progress > 0.05 } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] texas_republic event 5 option a by [ROOT.GetTag]"
+		if = { limit = { tag = TEX } if = { limit = { has_war_with = NMX } TEX = { white_peace = { tag = NMX } } every_country = { limit = { OR = { tag = TEX is_in_faction_with = TEX has_guaranteed = TEX } } every_country = { limit = { has_war_with = PREV OR = { tag = NMX is_in_faction_with = NMX has_guaranteed = NMX } } white_peace = { tag = PREV } } } } dsa_dsp_texas_republic_settle = yes set_global_flag = { flag = dsa_dsp_texas_republic_settled value = 1 days = 1095 } dsa_fed_mediated = yes } else = { if = { limit = { has_war_with = TEX } NMX = { white_peace = { tag = TEX } } every_country = { limit = { OR = { tag = NMX is_in_faction_with = NMX has_guaranteed = NMX } } every_country = { limit = { has_war_with = PREV OR = { tag = TEX is_in_faction_with = TEX has_guaranteed = TEX } } white_peace = { tag = PREV } } } } dsa_dsp_texas_republic_settle = yes set_global_flag = { flag = dsa_dsp_texas_republic_settled value = 1 days = 1095 } dsa_fed_mediated = yes }
+	}
+	option = {
+		name = dsa_arbitration.205.b
+		ai_chance = { base = 50 }
+		log = "DSA-LOG [GetDateText] texas_republic event 5 option b by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] texas_republic refused Washington's armistice [ROOT.GetTag]"
 	}
 }
 
@@ -1723,6 +2763,58 @@ country_event = {
 }
 
 country_event = {
+	id = dsa_arbitration.214
+	title = dsa_arbitration.214.t
+	desc = dsa_arbitration.214.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.214.a
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 50 } }
+		log = "DSA-LOG [GetDateText] deseret event 4 option a by [ROOT.GetTag]"
+		add_political_power = -50
+		if = { limit = { UTA = { has_country_flag = dsa_dsp_deseret_attacker } } UTA = { country_event = { id = dsa_arbitration.215 days = 1 } } } else = { NEV = { country_event = { id = dsa_arbitration.215 days = 1 } } }
+		log = "DSA-LOG [GetDateText] deseret Washington demanded an armistice"
+	}
+	option = {
+		name = dsa_arbitration.214.b
+		ai_chance = { base = 5 modifier = { factor = 6 any_country = { has_country_flag = dsa_dsp_deseret_attacker NOT = { has_government = democratic } } } modifier = { factor = 0 has_political_power < 100 } }
+		log = "DSA-LOG [GetDateText] deseret event 4 option b by [ROOT.GetTag]"
+		add_political_power = -100
+		set_global_flag = dsa_dsp_deseret_defended if = { limit = { UTA = { is_in_faction_with = FED } } every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = UTA } NOT = { tag = NEV } NOT = { has_war_with = NEV } } add_to_war = { targeted_alliance = UTA enemy = NEV hostility_reason = asked_to_join } } } else = { every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = UTA } NOT = { tag = NEV } NOT = { has_war_with = UTA } } add_to_war = { targeted_alliance = NEV enemy = UTA hostility_reason = asked_to_join } } }
+		log = "DSA-LOG [GetDateText] deseret Washington brought in the Compact"
+	}
+	option = {
+		name = dsa_arbitration.214.c
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] deseret event 4 option c by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] deseret Washington left the members to it"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.215
+	title = dsa_arbitration.215.t
+	desc = dsa_arbitration.215.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.215.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_war_support < 0.5 } modifier = { factor = 2 surrender_progress > 0.05 } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] deseret event 5 option a by [ROOT.GetTag]"
+		if = { limit = { tag = UTA } if = { limit = { has_war_with = NEV } UTA = { white_peace = { tag = NEV } } every_country = { limit = { OR = { tag = UTA is_in_faction_with = UTA has_guaranteed = UTA } } every_country = { limit = { has_war_with = PREV OR = { tag = NEV is_in_faction_with = NEV has_guaranteed = NEV } } white_peace = { tag = PREV } } } } dsa_dsp_deseret_settle = yes set_global_flag = { flag = dsa_dsp_deseret_settled value = 1 days = 1095 } dsa_fed_mediated = yes } else = { if = { limit = { has_war_with = UTA } NEV = { white_peace = { tag = UTA } } every_country = { limit = { OR = { tag = NEV is_in_faction_with = NEV has_guaranteed = NEV } } every_country = { limit = { has_war_with = PREV OR = { tag = UTA is_in_faction_with = UTA has_guaranteed = UTA } } white_peace = { tag = PREV } } } } dsa_dsp_deseret_settle = yes set_global_flag = { flag = dsa_dsp_deseret_settled value = 1 days = 1095 } dsa_fed_mediated = yes }
+	}
+	option = {
+		name = dsa_arbitration.215.b
+		ai_chance = { base = 50 }
+		log = "DSA-LOG [GetDateText] deseret event 5 option b by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] deseret refused Washington's armistice [ROOT.GetTag]"
+	}
+}
+
+country_event = {
 	id = dsa_arbitration.221
 	title = dsa_arbitration.221.t
 	desc = dsa_arbitration.221.d
@@ -1801,6 +2893,58 @@ country_event = {
 		log = "DSA-LOG [GetDateText] west_florida event 3 option b by [ROOT.GetTag]"
 		dsa_fed_stood_aside = yes
 		log = "DSA-LOG [GetDateText] west_florida Washington stood aside"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.224
+	title = dsa_arbitration.224.t
+	desc = dsa_arbitration.224.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.224.a
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 50 } }
+		log = "DSA-LOG [GetDateText] west_florida event 4 option a by [ROOT.GetTag]"
+		add_political_power = -50
+		if = { limit = { ALA = { has_country_flag = dsa_dsp_west_florida_attacker } } ALA = { country_event = { id = dsa_arbitration.225 days = 1 } } } else = { FLA = { country_event = { id = dsa_arbitration.225 days = 1 } } }
+		log = "DSA-LOG [GetDateText] west_florida Washington demanded an armistice"
+	}
+	option = {
+		name = dsa_arbitration.224.b
+		ai_chance = { base = 5 modifier = { factor = 6 any_country = { has_country_flag = dsa_dsp_west_florida_attacker NOT = { has_government = democratic } } } modifier = { factor = 0 has_political_power < 100 } }
+		log = "DSA-LOG [GetDateText] west_florida event 4 option b by [ROOT.GetTag]"
+		add_political_power = -100
+		set_global_flag = dsa_dsp_west_florida_defended if = { limit = { ALA = { is_in_faction_with = FED } } every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = ALA } NOT = { tag = FLA } NOT = { has_war_with = FLA } } add_to_war = { targeted_alliance = ALA enemy = FLA hostility_reason = asked_to_join } } } else = { every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = ALA } NOT = { tag = FLA } NOT = { has_war_with = ALA } } add_to_war = { targeted_alliance = FLA enemy = ALA hostility_reason = asked_to_join } } }
+		log = "DSA-LOG [GetDateText] west_florida Washington brought in the Compact"
+	}
+	option = {
+		name = dsa_arbitration.224.c
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] west_florida event 4 option c by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] west_florida Washington left the members to it"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.225
+	title = dsa_arbitration.225.t
+	desc = dsa_arbitration.225.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.225.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_war_support < 0.5 } modifier = { factor = 2 surrender_progress > 0.05 } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] west_florida event 5 option a by [ROOT.GetTag]"
+		if = { limit = { tag = ALA } if = { limit = { has_war_with = FLA } ALA = { white_peace = { tag = FLA } } every_country = { limit = { OR = { tag = ALA is_in_faction_with = ALA has_guaranteed = ALA } } every_country = { limit = { has_war_with = PREV OR = { tag = FLA is_in_faction_with = FLA has_guaranteed = FLA } } white_peace = { tag = PREV } } } } dsa_dsp_west_florida_settle = yes set_global_flag = { flag = dsa_dsp_west_florida_settled value = 1 days = 1095 } dsa_fed_mediated = yes } else = { if = { limit = { has_war_with = ALA } FLA = { white_peace = { tag = ALA } } every_country = { limit = { OR = { tag = FLA is_in_faction_with = FLA has_guaranteed = FLA } } every_country = { limit = { has_war_with = PREV OR = { tag = ALA is_in_faction_with = ALA has_guaranteed = ALA } } white_peace = { tag = PREV } } } } dsa_dsp_west_florida_settle = yes set_global_flag = { flag = dsa_dsp_west_florida_settled value = 1 days = 1095 } dsa_fed_mediated = yes }
+	}
+	option = {
+		name = dsa_arbitration.225.b
+		ai_chance = { base = 50 }
+		log = "DSA-LOG [GetDateText] west_florida event 5 option b by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] west_florida refused Washington's armistice [ROOT.GetTag]"
 	}
 }
 
@@ -1887,6 +3031,58 @@ country_event = {
 }
 
 country_event = {
+	id = dsa_arbitration.234
+	title = dsa_arbitration.234.t
+	desc = dsa_arbitration.234.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.234.a
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 50 } }
+		log = "DSA-LOG [GetDateText] lower_delaware event 4 option a by [ROOT.GetTag]"
+		add_political_power = -50
+		if = { limit = { PEN = { has_country_flag = dsa_dsp_lower_delaware_attacker } } PEN = { country_event = { id = dsa_arbitration.235 days = 1 } } } else = { DEL = { country_event = { id = dsa_arbitration.235 days = 1 } } }
+		log = "DSA-LOG [GetDateText] lower_delaware Washington demanded an armistice"
+	}
+	option = {
+		name = dsa_arbitration.234.b
+		ai_chance = { base = 5 modifier = { factor = 6 any_country = { has_country_flag = dsa_dsp_lower_delaware_attacker NOT = { has_government = democratic } } } modifier = { factor = 0 has_political_power < 100 } }
+		log = "DSA-LOG [GetDateText] lower_delaware event 4 option b by [ROOT.GetTag]"
+		add_political_power = -100
+		set_global_flag = dsa_dsp_lower_delaware_defended if = { limit = { PEN = { is_in_faction_with = FED } } every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = PEN } NOT = { tag = DEL } NOT = { has_war_with = DEL } } add_to_war = { targeted_alliance = PEN enemy = DEL hostility_reason = asked_to_join } } } else = { every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = PEN } NOT = { tag = DEL } NOT = { has_war_with = PEN } } add_to_war = { targeted_alliance = DEL enemy = PEN hostility_reason = asked_to_join } } }
+		log = "DSA-LOG [GetDateText] lower_delaware Washington brought in the Compact"
+	}
+	option = {
+		name = dsa_arbitration.234.c
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] lower_delaware event 4 option c by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] lower_delaware Washington left the members to it"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.235
+	title = dsa_arbitration.235.t
+	desc = dsa_arbitration.235.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.235.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_war_support < 0.5 } modifier = { factor = 2 surrender_progress > 0.05 } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] lower_delaware event 5 option a by [ROOT.GetTag]"
+		if = { limit = { tag = PEN } if = { limit = { has_war_with = DEL } PEN = { white_peace = { tag = DEL } } every_country = { limit = { OR = { tag = PEN is_in_faction_with = PEN has_guaranteed = PEN } } every_country = { limit = { has_war_with = PREV OR = { tag = DEL is_in_faction_with = DEL has_guaranteed = DEL } } white_peace = { tag = PREV } } } } dsa_dsp_lower_delaware_settle = yes set_global_flag = { flag = dsa_dsp_lower_delaware_settled value = 1 days = 1095 } dsa_fed_mediated = yes } else = { if = { limit = { has_war_with = PEN } DEL = { white_peace = { tag = PEN } } every_country = { limit = { OR = { tag = DEL is_in_faction_with = DEL has_guaranteed = DEL } } every_country = { limit = { has_war_with = PREV OR = { tag = PEN is_in_faction_with = PEN has_guaranteed = PEN } } white_peace = { tag = PREV } } } } dsa_dsp_lower_delaware_settle = yes set_global_flag = { flag = dsa_dsp_lower_delaware_settled value = 1 days = 1095 } dsa_fed_mediated = yes }
+	}
+	option = {
+		name = dsa_arbitration.235.b
+		ai_chance = { base = 50 }
+		log = "DSA-LOG [GetDateText] lower_delaware event 5 option b by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] lower_delaware refused Washington's armistice [ROOT.GetTag]"
+	}
+}
+
+country_event = {
 	id = dsa_arbitration.241
 	title = dsa_arbitration.241.t
 	desc = dsa_arbitration.241.d
@@ -1965,6 +3161,58 @@ country_event = {
 		log = "DSA-LOG [GetDateText] hudson_waterfront event 3 option b by [ROOT.GetTag]"
 		dsa_fed_stood_aside = yes
 		log = "DSA-LOG [GetDateText] hudson_waterfront Washington stood aside"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.244
+	title = dsa_arbitration.244.t
+	desc = dsa_arbitration.244.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.244.a
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 50 } }
+		log = "DSA-LOG [GetDateText] hudson_waterfront event 4 option a by [ROOT.GetTag]"
+		add_political_power = -50
+		if = { limit = { NYK = { has_country_flag = dsa_dsp_hudson_waterfront_attacker } } NYK = { country_event = { id = dsa_arbitration.245 days = 1 } } } else = { NJE = { country_event = { id = dsa_arbitration.245 days = 1 } } }
+		log = "DSA-LOG [GetDateText] hudson_waterfront Washington demanded an armistice"
+	}
+	option = {
+		name = dsa_arbitration.244.b
+		ai_chance = { base = 5 modifier = { factor = 6 any_country = { has_country_flag = dsa_dsp_hudson_waterfront_attacker NOT = { has_government = democratic } } } modifier = { factor = 0 has_political_power < 100 } }
+		log = "DSA-LOG [GetDateText] hudson_waterfront event 4 option b by [ROOT.GetTag]"
+		add_political_power = -100
+		set_global_flag = dsa_dsp_hudson_waterfront_defended if = { limit = { NYK = { is_in_faction_with = FED } } every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = NYK } NOT = { tag = NJE } NOT = { has_war_with = NJE } } add_to_war = { targeted_alliance = NYK enemy = NJE hostility_reason = asked_to_join } } } else = { every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = NYK } NOT = { tag = NJE } NOT = { has_war_with = NYK } } add_to_war = { targeted_alliance = NJE enemy = NYK hostility_reason = asked_to_join } } }
+		log = "DSA-LOG [GetDateText] hudson_waterfront Washington brought in the Compact"
+	}
+	option = {
+		name = dsa_arbitration.244.c
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] hudson_waterfront event 4 option c by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] hudson_waterfront Washington left the members to it"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.245
+	title = dsa_arbitration.245.t
+	desc = dsa_arbitration.245.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.245.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_war_support < 0.5 } modifier = { factor = 2 surrender_progress > 0.05 } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] hudson_waterfront event 5 option a by [ROOT.GetTag]"
+		if = { limit = { tag = NYK } if = { limit = { has_war_with = NJE } NYK = { white_peace = { tag = NJE } } every_country = { limit = { OR = { tag = NYK is_in_faction_with = NYK has_guaranteed = NYK } } every_country = { limit = { has_war_with = PREV OR = { tag = NJE is_in_faction_with = NJE has_guaranteed = NJE } } white_peace = { tag = PREV } } } } dsa_dsp_hudson_waterfront_settle = yes set_global_flag = { flag = dsa_dsp_hudson_waterfront_settled value = 1 days = 1095 } dsa_fed_mediated = yes } else = { if = { limit = { has_war_with = NYK } NJE = { white_peace = { tag = NYK } } every_country = { limit = { OR = { tag = NJE is_in_faction_with = NJE has_guaranteed = NJE } } every_country = { limit = { has_war_with = PREV OR = { tag = NYK is_in_faction_with = NYK has_guaranteed = NYK } } white_peace = { tag = PREV } } } } dsa_dsp_hudson_waterfront_settle = yes set_global_flag = { flag = dsa_dsp_hudson_waterfront_settled value = 1 days = 1095 } dsa_fed_mediated = yes }
+	}
+	option = {
+		name = dsa_arbitration.245.b
+		ai_chance = { base = 50 }
+		log = "DSA-LOG [GetDateText] hudson_waterfront event 5 option b by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] hudson_waterfront refused Washington's armistice [ROOT.GetTag]"
 	}
 }
 
@@ -2051,6 +3299,58 @@ country_event = {
 }
 
 country_event = {
+	id = dsa_arbitration.254
+	title = dsa_arbitration.254.t
+	desc = dsa_arbitration.254.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.254.a
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 50 } }
+		log = "DSA-LOG [GetDateText] lincoln event 4 option a by [ROOT.GetTag]"
+		add_political_power = -50
+		if = { limit = { WSH = { has_country_flag = dsa_dsp_lincoln_attacker } } WSH = { country_event = { id = dsa_arbitration.255 days = 1 } } } else = { IDA = { country_event = { id = dsa_arbitration.255 days = 1 } } }
+		log = "DSA-LOG [GetDateText] lincoln Washington demanded an armistice"
+	}
+	option = {
+		name = dsa_arbitration.254.b
+		ai_chance = { base = 5 modifier = { factor = 6 any_country = { has_country_flag = dsa_dsp_lincoln_attacker NOT = { has_government = democratic } } } modifier = { factor = 0 has_political_power < 100 } }
+		log = "DSA-LOG [GetDateText] lincoln event 4 option b by [ROOT.GetTag]"
+		add_political_power = -100
+		set_global_flag = dsa_dsp_lincoln_defended if = { limit = { WSH = { is_in_faction_with = FED } } every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = WSH } NOT = { tag = IDA } NOT = { has_war_with = IDA } } add_to_war = { targeted_alliance = WSH enemy = IDA hostility_reason = asked_to_join } } } else = { every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = WSH } NOT = { tag = IDA } NOT = { has_war_with = WSH } } add_to_war = { targeted_alliance = IDA enemy = WSH hostility_reason = asked_to_join } } }
+		log = "DSA-LOG [GetDateText] lincoln Washington brought in the Compact"
+	}
+	option = {
+		name = dsa_arbitration.254.c
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] lincoln event 4 option c by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] lincoln Washington left the members to it"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.255
+	title = dsa_arbitration.255.t
+	desc = dsa_arbitration.255.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.255.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_war_support < 0.5 } modifier = { factor = 2 surrender_progress > 0.05 } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] lincoln event 5 option a by [ROOT.GetTag]"
+		if = { limit = { tag = WSH } if = { limit = { has_war_with = IDA } WSH = { white_peace = { tag = IDA } } every_country = { limit = { OR = { tag = WSH is_in_faction_with = WSH has_guaranteed = WSH } } every_country = { limit = { has_war_with = PREV OR = { tag = IDA is_in_faction_with = IDA has_guaranteed = IDA } } white_peace = { tag = PREV } } } } dsa_dsp_lincoln_settle = yes set_global_flag = { flag = dsa_dsp_lincoln_settled value = 1 days = 1095 } dsa_fed_mediated = yes } else = { if = { limit = { has_war_with = WSH } IDA = { white_peace = { tag = WSH } } every_country = { limit = { OR = { tag = IDA is_in_faction_with = IDA has_guaranteed = IDA } } every_country = { limit = { has_war_with = PREV OR = { tag = WSH is_in_faction_with = WSH has_guaranteed = WSH } } white_peace = { tag = PREV } } } } dsa_dsp_lincoln_settle = yes set_global_flag = { flag = dsa_dsp_lincoln_settled value = 1 days = 1095 } dsa_fed_mediated = yes }
+	}
+	option = {
+		name = dsa_arbitration.255.b
+		ai_chance = { base = 50 }
+		log = "DSA-LOG [GetDateText] lincoln event 5 option b by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] lincoln refused Washington's armistice [ROOT.GetTag]"
+	}
+}
+
+country_event = {
 	id = dsa_arbitration.261
 	title = dsa_arbitration.261.t
 	desc = dsa_arbitration.261.d
@@ -2129,6 +3429,58 @@ country_event = {
 		log = "DSA-LOG [GetDateText] share_our_wealth event 3 option b by [ROOT.GetTag]"
 		dsa_fed_stood_aside = yes
 		log = "DSA-LOG [GetDateText] share_our_wealth Washington stood aside"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.264
+	title = dsa_arbitration.264.t
+	desc = dsa_arbitration.264.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.264.a
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 50 } }
+		log = "DSA-LOG [GetDateText] share_our_wealth event 4 option a by [ROOT.GetTag]"
+		add_political_power = -50
+		if = { limit = { LOU = { has_country_flag = dsa_dsp_share_our_wealth_attacker } } LOU = { country_event = { id = dsa_arbitration.265 days = 1 } } } else = { MSP = { country_event = { id = dsa_arbitration.265 days = 1 } } }
+		log = "DSA-LOG [GetDateText] share_our_wealth Washington demanded an armistice"
+	}
+	option = {
+		name = dsa_arbitration.264.b
+		ai_chance = { base = 5 modifier = { factor = 6 any_country = { has_country_flag = dsa_dsp_share_our_wealth_attacker NOT = { has_government = democratic } } } modifier = { factor = 0 has_political_power < 100 } }
+		log = "DSA-LOG [GetDateText] share_our_wealth event 4 option b by [ROOT.GetTag]"
+		add_political_power = -100
+		set_global_flag = dsa_dsp_share_our_wealth_defended if = { limit = { LOU = { is_in_faction_with = FED } } every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = LOU } NOT = { tag = MSP } NOT = { has_war_with = MSP } } add_to_war = { targeted_alliance = LOU enemy = MSP hostility_reason = asked_to_join } } } else = { every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = LOU } NOT = { tag = MSP } NOT = { has_war_with = LOU } } add_to_war = { targeted_alliance = MSP enemy = LOU hostility_reason = asked_to_join } } }
+		log = "DSA-LOG [GetDateText] share_our_wealth Washington brought in the Compact"
+	}
+	option = {
+		name = dsa_arbitration.264.c
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] share_our_wealth event 4 option c by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] share_our_wealth Washington left the members to it"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.265
+	title = dsa_arbitration.265.t
+	desc = dsa_arbitration.265.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.265.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_war_support < 0.5 } modifier = { factor = 2 surrender_progress > 0.05 } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] share_our_wealth event 5 option a by [ROOT.GetTag]"
+		if = { limit = { tag = LOU } if = { limit = { has_war_with = MSP } LOU = { white_peace = { tag = MSP } } every_country = { limit = { OR = { tag = LOU is_in_faction_with = LOU has_guaranteed = LOU } } every_country = { limit = { has_war_with = PREV OR = { tag = MSP is_in_faction_with = MSP has_guaranteed = MSP } } white_peace = { tag = PREV } } } } dsa_dsp_share_our_wealth_settle = yes set_global_flag = { flag = dsa_dsp_share_our_wealth_settled value = 1 days = 1095 } dsa_fed_mediated = yes } else = { if = { limit = { has_war_with = LOU } MSP = { white_peace = { tag = LOU } } every_country = { limit = { OR = { tag = MSP is_in_faction_with = MSP has_guaranteed = MSP } } every_country = { limit = { has_war_with = PREV OR = { tag = LOU is_in_faction_with = LOU has_guaranteed = LOU } } white_peace = { tag = PREV } } } } dsa_dsp_share_our_wealth_settle = yes set_global_flag = { flag = dsa_dsp_share_our_wealth_settled value = 1 days = 1095 } dsa_fed_mediated = yes }
+	}
+	option = {
+		name = dsa_arbitration.265.b
+		ai_chance = { base = 50 }
+		log = "DSA-LOG [GetDateText] share_our_wealth event 5 option b by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] share_our_wealth refused Washington's armistice [ROOT.GetTag]"
 	}
 }
 
@@ -2215,6 +3567,58 @@ country_event = {
 }
 
 country_event = {
+	id = dsa_arbitration.274
+	title = dsa_arbitration.274.t
+	desc = dsa_arbitration.274.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.274.a
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 50 } }
+		log = "DSA-LOG [GetDateText] bootheel event 4 option a by [ROOT.GetTag]"
+		add_political_power = -50
+		if = { limit = { ARK = { has_country_flag = dsa_dsp_bootheel_attacker } } ARK = { country_event = { id = dsa_arbitration.275 days = 1 } } } else = { MSO = { country_event = { id = dsa_arbitration.275 days = 1 } } }
+		log = "DSA-LOG [GetDateText] bootheel Washington demanded an armistice"
+	}
+	option = {
+		name = dsa_arbitration.274.b
+		ai_chance = { base = 5 modifier = { factor = 6 any_country = { has_country_flag = dsa_dsp_bootheel_attacker NOT = { has_government = democratic } } } modifier = { factor = 0 has_political_power < 100 } }
+		log = "DSA-LOG [GetDateText] bootheel event 4 option b by [ROOT.GetTag]"
+		add_political_power = -100
+		set_global_flag = dsa_dsp_bootheel_defended if = { limit = { ARK = { is_in_faction_with = FED } } every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = ARK } NOT = { tag = MSO } NOT = { has_war_with = MSO } } add_to_war = { targeted_alliance = ARK enemy = MSO hostility_reason = asked_to_join } } } else = { every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = ARK } NOT = { tag = MSO } NOT = { has_war_with = ARK } } add_to_war = { targeted_alliance = MSO enemy = ARK hostility_reason = asked_to_join } } }
+		log = "DSA-LOG [GetDateText] bootheel Washington brought in the Compact"
+	}
+	option = {
+		name = dsa_arbitration.274.c
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] bootheel event 4 option c by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] bootheel Washington left the members to it"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.275
+	title = dsa_arbitration.275.t
+	desc = dsa_arbitration.275.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.275.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_war_support < 0.5 } modifier = { factor = 2 surrender_progress > 0.05 } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] bootheel event 5 option a by [ROOT.GetTag]"
+		if = { limit = { tag = ARK } if = { limit = { has_war_with = MSO } ARK = { white_peace = { tag = MSO } } every_country = { limit = { OR = { tag = ARK is_in_faction_with = ARK has_guaranteed = ARK } } every_country = { limit = { has_war_with = PREV OR = { tag = MSO is_in_faction_with = MSO has_guaranteed = MSO } } white_peace = { tag = PREV } } } } dsa_dsp_bootheel_settle = yes set_global_flag = { flag = dsa_dsp_bootheel_settled value = 1 days = 1095 } dsa_fed_mediated = yes } else = { if = { limit = { has_war_with = ARK } MSO = { white_peace = { tag = ARK } } every_country = { limit = { OR = { tag = MSO is_in_faction_with = MSO has_guaranteed = MSO } } every_country = { limit = { has_war_with = PREV OR = { tag = ARK is_in_faction_with = ARK has_guaranteed = ARK } } white_peace = { tag = PREV } } } } dsa_dsp_bootheel_settle = yes set_global_flag = { flag = dsa_dsp_bootheel_settled value = 1 days = 1095 } dsa_fed_mediated = yes }
+	}
+	option = {
+		name = dsa_arbitration.275.b
+		ai_chance = { base = 50 }
+		log = "DSA-LOG [GetDateText] bootheel event 5 option b by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] bootheel refused Washington's armistice [ROOT.GetTag]"
+	}
+}
+
+country_event = {
 	id = dsa_arbitration.281
 	title = dsa_arbitration.281.t
 	desc = dsa_arbitration.281.d
@@ -2293,5 +3697,57 @@ country_event = {
 		log = "DSA-LOG [GetDateText] clark_county event 3 option b by [ROOT.GetTag]"
 		dsa_fed_stood_aside = yes
 		log = "DSA-LOG [GetDateText] clark_county Washington stood aside"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.284
+	title = dsa_arbitration.284.t
+	desc = dsa_arbitration.284.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.284.a
+		ai_chance = { base = 60 modifier = { factor = 0 has_political_power < 50 } }
+		log = "DSA-LOG [GetDateText] clark_county event 4 option a by [ROOT.GetTag]"
+		add_political_power = -50
+		if = { limit = { ORE = { has_country_flag = dsa_dsp_clark_county_attacker } } ORE = { country_event = { id = dsa_arbitration.285 days = 1 } } } else = { WSH = { country_event = { id = dsa_arbitration.285 days = 1 } } }
+		log = "DSA-LOG [GetDateText] clark_county Washington demanded an armistice"
+	}
+	option = {
+		name = dsa_arbitration.284.b
+		ai_chance = { base = 5 modifier = { factor = 6 any_country = { has_country_flag = dsa_dsp_clark_county_attacker NOT = { has_government = democratic } } } modifier = { factor = 0 has_political_power < 100 } }
+		log = "DSA-LOG [GetDateText] clark_county event 4 option b by [ROOT.GetTag]"
+		add_political_power = -100
+		set_global_flag = dsa_dsp_clark_county_defended if = { limit = { ORE = { is_in_faction_with = FED } } every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = ORE } NOT = { tag = WSH } NOT = { has_war_with = WSH } } add_to_war = { targeted_alliance = ORE enemy = WSH hostility_reason = asked_to_join } } } else = { every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = ORE } NOT = { tag = WSH } NOT = { has_war_with = ORE } } add_to_war = { targeted_alliance = WSH enemy = ORE hostility_reason = asked_to_join } } }
+		log = "DSA-LOG [GetDateText] clark_county Washington brought in the Compact"
+	}
+	option = {
+		name = dsa_arbitration.284.c
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] clark_county event 4 option c by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] clark_county Washington left the members to it"
+	}
+}
+
+country_event = {
+	id = dsa_arbitration.285
+	title = dsa_arbitration.285.t
+	desc = dsa_arbitration.285.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_arbitration.285.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_war_support < 0.5 } modifier = { factor = 2 surrender_progress > 0.05 } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+		log = "DSA-LOG [GetDateText] clark_county event 5 option a by [ROOT.GetTag]"
+		if = { limit = { tag = ORE } if = { limit = { has_war_with = WSH } ORE = { white_peace = { tag = WSH } } every_country = { limit = { OR = { tag = ORE is_in_faction_with = ORE has_guaranteed = ORE } } every_country = { limit = { has_war_with = PREV OR = { tag = WSH is_in_faction_with = WSH has_guaranteed = WSH } } white_peace = { tag = PREV } } } } dsa_dsp_clark_county_settle = yes set_global_flag = { flag = dsa_dsp_clark_county_settled value = 1 days = 1095 } dsa_fed_mediated = yes } else = { if = { limit = { has_war_with = ORE } WSH = { white_peace = { tag = ORE } } every_country = { limit = { OR = { tag = WSH is_in_faction_with = WSH has_guaranteed = WSH } } every_country = { limit = { has_war_with = PREV OR = { tag = ORE is_in_faction_with = ORE has_guaranteed = ORE } } white_peace = { tag = PREV } } } } dsa_dsp_clark_county_settle = yes set_global_flag = { flag = dsa_dsp_clark_county_settled value = 1 days = 1095 } dsa_fed_mediated = yes }
+	}
+	option = {
+		name = dsa_arbitration.285.b
+		ai_chance = { base = 50 }
+		log = "DSA-LOG [GetDateText] clark_county event 5 option b by [ROOT.GetTag]"
+		dsa_fed_stood_aside = yes
+		log = "DSA-LOG [GetDateText] clark_county refused Washington's armistice [ROOT.GetTag]"
 	}
 }
