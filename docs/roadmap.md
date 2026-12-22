@@ -184,27 +184,41 @@ two fixes, after 0.10g, have not been run in the game. [testing_1_0.md](testing_
 
 ## After 1.0
 
-Set on 22 December 2026, after the 1.0.0 release. It all stays one mod: the regions share the same countries, events and map
-files, and two mods that change the same file cannot both load.
+Agreed on 22 December 2026, after the 1.0.0 release. It all stays one mod: the regions share the same countries, events and
+map files, and two mods that change the same file cannot both load.
 
-- **1.0.1, repairs:** run the two fixes made after 0.10g, the five counted runs and the multiplayer test
-  ([testing_1_0.md](testing_1_0.md)), and free the Philippines, which were still a colony of the vanished `USA` (done, not yet run).
-- **1.1, the World Without America** ([design/world.md](design/world.md)): how other countries react to the collapse, the
-  Pacific first. Agreed, not built. It takes the place of Canada and Mexico as full nations: Mexico's own civil
-  war is enough, and its AI needs to understand the states.
-- **Then Alaska and Hawaii,** which matter more once Japan has a policy in the Pacific.
+| Release | Theme | What is in it |
+| --- | --- | --- |
+| **1.0.1** | Repairs | The two fixes made after 0.10g and the independent Philippines, all built and not yet run; the five counted runs and the multiplayer test ([testing_1_0.md](testing_1_0.md)) |
+| **1.1** | The World Without America: the Pacific | Japan, the Philippines and China ([design/world.md](design/world.md)) |
+| **1.2** | The World Without America: the rest | Britain, France, Germany, the Soviet Union, Canada, Mexico's AI and Latin America; historical or random AI |
+| **1.3** | The long game | Something to do after 1945 |
+| **1.4** | Alaska, Hawaii and the Pacific islands | Their research is done, and they matter more once Japan has a policy in the Pacific |
+| **1.5** | The other half of the map | Focuses for the 23 states still on the shared tree |
+| **1.6** | New breakaways | Superior, Franklin, Lincoln and Chicago; federations that can split |
+| **2.0** | The Caribbean | Puerto Rico, Cuba, Hispaniola and the Canal |
 
-Also waiting, in no order:
+**1.2, historical or random AI,** is switched by the base game's "historical focuses" setting
+([decisions_for_1_0.md](decisions_for_1_0.md), question 5). It needs its own balance run and multiplayer check.
 
-- **The other fourteen unique trees** the dossiers ask for were built early, on 22 December 2026, and ship in 0.10,
-  untested in game: Alabama, Tennessee, Kentucky, West Virginia, Indiana, Wisconsin, Minnesota, Montana, Missouri,
-  Oklahoma, Massachusetts (the New England tree, as the Confederation's leader), New Jersey, Utah and Washington
-  state. Each has its design in design/<TAG>_tree.md, with its open items.
-- **Historical or random AI**, switched by the base game's "historical focuses" setting, in the first release after
-  1.0 ([decisions_for_1_0.md](decisions_for_1_0.md), question 5). It needs its own balance run and multiplayer check.
-- **More secession movements**: Lincoln, Superior, Franklin and Chicago (movements.md, "Not in this release").
-- **Arbitration by Columbus.**
-- **The README's later phases** that remain: the Caribbean and the Pacific territories.
+**1.3, the long game.** Not designed yet. The 0.10f run was left going to September 1960, and it shows the problem: no war
+between states was found after early 1954, and Kansas, on the shared tree, ran out of focuses in February 1944. It comes before
+Alaska and Hawaii because every player who carries on past 1945 meets it. To be designed with it:
+
+- what a player who has already won a region still has to fear and to want;
+- focuses that last, for states on the shared tree first;
+- whether Columbus, having beaten Washington, can admit states and arbitrate (both left out so far);
+- the three leagues called the Union Compact in 0.10f ([design/federation.md](design/federation.md) section 12).
+
+**1.5, by region.** Twenty-three trees would be slow to build, and many of these states are absorbed early. So the plan is about
+four regional branches on the shared tree (New England, the Plains, the Mountain West and the Deep South), and trees of their own
+for the strongest few, such as Connecticut, Maryland and Florida.
+
+**In every release:** a batch of portraits, which nearly every tree's notes still ask for, and small items from those notes, such
+as the forts and arsenals missing from the installations list.
+
+**Not planned:** Canada and Mexico as full nations, navigable Great Lakes, and a ship-by-ship fleet list. The wartime removal of
+Japanese Americans needs its own careful review before anyone writes it.
 
 ## The shared-tree standard
 

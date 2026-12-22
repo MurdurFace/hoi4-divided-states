@@ -115,11 +115,11 @@ and change notes are in `docs/workshop/`.
 | Phase | Area | Status |
 | --- | --- | --- |
 | 1 | Lower 48 states | Playable since 0.2. Finished at 1.0 ([docs/roadmap.md](docs/roadmap.md)). |
-| 2 | Alaska and Hawaii | Research done; content after 1.0. |
-| 3 | Canada | Research done for the foreign disputes; part of [the World Without America](docs/design/world.md), agreed for 1.1 or later. |
+| 2 | Alaska and Hawaii | Research done; content in 1.4 ([docs/roadmap.md](docs/roadmap.md), "After 1.0"). |
+| 3 | Canada | Research done for the foreign disputes; part of [the World Without America](docs/design/world.md), agreed for 1.2. |
 | 4 | Mexico | Research done for the foreign disputes; keeps the base game's civil war, its AI is part of the same plan. |
-| 5 | Caribbean: Puerto Rico, Cuba, Hispaniola, the British, French and Dutch islands, and the US Virgin Islands | Not started. Puerto Rico research done. |
-| 6 | Pacific territories: Guam, Wake, American Samoa and the Hawaiian outlying islands | Research done; content later. |
+| 5 | Caribbean: Puerto Rico, Cuba, Hispaniola, the British, French and Dutch islands, and the US Virgin Islands | Planned for 2.0. Puerto Rico research done. |
+| 6 | Pacific territories: Guam, Wake, American Samoa and the Hawaiian outlying islands | Research done; content in 1.4. |
 
 Until their phase arrives, places outside the lower 48 that the USA held in 1936 start as independent countries
 with no custom content. Canada, Mexico and the Caribbean are the base game's, apart from the disputes with the
