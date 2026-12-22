@@ -167,6 +167,13 @@ def apply(game: Path, vanilla_states: dict[int, Path]) -> tuple[dict[int, tuple[
         return {}, None, []
 
     first_new = max(vanilla_states) + 1
+    # Provinces on the sea, from definition.csv's coastal column. Lake shores do not count: in the first 0.7 run the
+    # game crashed on day one with a dockyard in Western New York, whose only shore is Lake Erie.
+    coastal = set()
+    for line in (game / "map" / "definition.csv").read_text(encoding="latin-1").splitlines():
+        cols = line.split(";")
+        if len(cols) > 5 and cols[0].isdigit() and cols[5].strip().lower() == "true":
+            coastal.add(int(cols[0]))
     new_ids: list[tuple[int, str]] = []   # (id, name) of every part after the first, checked once all are read
     states: dict[int, tuple[str, str]] = {}
     loc: list[str] = []
@@ -195,6 +202,8 @@ def apply(game: Path, vanilla_states: dict[int, Path]) -> tuple[dict[int, tuple[
                 new_ids.append((part["id"], part["name"]))
             if part["capital"] not in part["provinces"]:
                 raise SystemExit(f"Split of {pid}: capital of '{part['name']}' is not one of its provinces")
+            if part.get("buildings", {}).get("dockyard") and not coastal & set(part["provinces"]):
+                raise SystemExit(f"Split of {pid}: '{part['name']}' has a dockyard but no province on the sea")
             manpower = (round(parent["manpower"] * part["population"] / counted)
                         if part.get("in_parent", True) else part["population"])
             fname = src.name if part is parts[0] else f"{part['id']}-{part['name']}.txt"
