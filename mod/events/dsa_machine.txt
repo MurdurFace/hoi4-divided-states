@@ -1,0 +1,83 @@
+add_namespace = dsa_machine
+
+country_event = {
+	id = dsa_machine.1
+	title = dsa_machine.1.t
+	desc = { text = dsa_machine.1.d_MSO trigger = { tag = MSO } }
+	desc = { text = dsa_machine.1.d_NJE trigger = { tag = NJE } }
+	desc = { text = dsa_machine.1.d_NYK trigger = { tag = NYK } }
+	desc = { text = dsa_machine.1.d_TEN trigger = { tag = TEN } }
+	desc = { text = dsa_machine.1.d trigger = { NOT = { OR = { tag = MSO tag = NJE tag = NYK tag = TEN } } } }
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	trigger = { has_country_flag = dsa_machine_on }
+	immediate = { set_country_flag = { flag = dsa_machine_demand_cooldown value = 1 days = 365 } }
+	option = {
+		name = dsa_machine.1.a
+		ai_chance = { base = 60 modifier = { factor = 0.1 has_country_flag = dsa_machine_reformers } modifier = { factor = 2 has_country_flag = dsa_machine_rules } }
+		add_political_power = 25
+		dsa_machine_feed = yes
+		add_to_variable = { var = dsa_machine_exposure value = 5 } clamp_variable = { var = dsa_machine_exposure min = 0 max = 100 }
+		dsa_machine_update = yes
+		log = "DSA-LOG [GetDateText] machine demand granted in [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_machine.1.b
+		ai_chance = { base = 40 modifier = { factor = 3 has_country_flag = dsa_machine_reformers } }
+		add_stability = -0.03
+		hidden_effect = { subtract_from_variable = { var = dsa_machine value = 5 } clamp_variable = { var = dsa_machine min = 0 max = 100 } dsa_machine_check = yes dsa_machine_update = yes }
+		custom_effect_tooltip = dsa_tt_machine_refused
+		log = "DSA-LOG [GetDateText] machine demand refused in [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_machine.1.c
+		trigger = { has_country_flag = dsa_machine_reformers }
+		ai_chance = { base = 30 }
+		add_political_power = -25
+		dsa_machine_expose = yes
+		dsa_machine_expose = yes
+		log = "DSA-LOG [GetDateText] machine demand leaked in [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_machine.2
+	title = dsa_machine.2.t
+	desc = { text = dsa_machine.2.d_MSO trigger = { tag = MSO } }
+	desc = { text = dsa_machine.2.d_NJE trigger = { tag = NJE } }
+	desc = { text = dsa_machine.2.d_NYK trigger = { tag = NYK } }
+	desc = { text = dsa_machine.2.d_TEN trigger = { tag = TEN } }
+	desc = { text = dsa_machine.2.d trigger = { NOT = { OR = { tag = MSO tag = NJE tag = NYK tag = TEN } } } }
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_machine.2.a
+		ai_chance = { base = 50 modifier = { factor = 2 has_country_flag = dsa_machine_reformers } }
+		add_stability = -0.08
+		log = "DSA-LOG [GetDateText] machine fight-back ridden out in [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_machine.2.b
+		ai_chance = { base = 50 modifier = { factor = 0.2 has_country_flag = dsa_machine_reformers } }
+		add_political_power = 50
+		hidden_effect = { add_to_variable = { var = dsa_machine value = 15 } clamp_variable = { var = dsa_machine min = 0 max = 100 } set_variable = { var = dsa_machine_exposure value = 0 } clr_country_flag = dsa_machine_reformers dsa_machine_update = yes }
+		custom_effect_tooltip = dsa_tt_machine_deal
+		log = "DSA-LOG [GetDateText] machine deal struck in [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_machine.3
+	title = dsa_machine.3.t
+	desc = { text = dsa_machine.3.d_MSO trigger = { tag = MSO } }
+	desc = { text = dsa_machine.3.d_NJE trigger = { tag = NJE } }
+	desc = { text = dsa_machine.3.d_NYK trigger = { tag = NYK } }
+	desc = { text = dsa_machine.3.d_TEN trigger = { tag = TEN } }
+	desc = { text = dsa_machine.3.d trigger = { NOT = { OR = { tag = MSO tag = NJE tag = NYK tag = TEN } } } }
+	picture = GFX_report_event_election_vote
+	is_triggered_only = yes
+	option = {
+		name = dsa_machine.3.a
+		add_stability = 0.02
+	}
+}
