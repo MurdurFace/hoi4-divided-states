@@ -1,0 +1,1324 @@
+# The Kentucky focus tree. Design, sources and layout: docs/design/KTY_tree.md, citing docs/research/us/KTY.md. Rules:
+# docs/standards.md. The format is described at the top of data/focus/TEX.toml.
+#
+# Columns as Kentucky sees them: United We Stand 0-14, Which Side Are You On? 17-21, the Colour Line 23-27, the kept
+# economy 31-43 (moved 13; the hidden machine focus holds 34) with Bourbon, Burley and the River 45-53, the kept
+# military 55-65 (moved 19; the hidden navy holds 65) with Iron Horses at Fort Knox 67-75, the kept foreign policy
+# 77-90 (moved 28) with the Neutral Commonwealth 92-100, the agendas 102-120 (moved 37). Neighbours on a row stand at
+# least two columns apart.
+#
+# Machine politics (tools/machines.py, data/machines.toml): The Courthouse Rings begins the Laffoon and Rhea
+# organisation, Rhea's Highway Commission feeds it, the Sage of Russellville makes it the government, the Highway
+# Commission (democratic) reforms it, and the fascist and communist takeovers break it.
+
+[tree]
+id = "dsa_kty_tree"
+tag = "KTY"
+initial = "dsa_kty_united_we_stand"
+hide = [
+	"dsa_machine_patronage",     # replaced by the Organisation's own path
+	"dsa_armed_neutrality",      # replaced by The Neutrality of 1861
+	"dsa_old_claims",            # replaced by The River Is Kentucky's
+]
+
+[[include]]
+root = "dsa_the_great_collapse"
+dx = 13
+
+[[include]]
+root = "dsa_the_guard_answers_to_the_state"
+dx = 19
+
+[[include]]
+root = "dsa_a_sovereign_state"
+dx = 28
+
+[[include]]
+root = "dsa_ag_weather_the_storm"
+dx = 37
+
+[[include]]
+root = "dsa_ag_keep_the_unions_forms"
+dx = 37
+
+[[include]]
+root = "dsa_ag_our_rightful_borders"
+dx = 37
+
+[[include]]
+root = "dsa_ag_lead_the_region"
+dx = 37
+
+[[include]]
+root = "dsa_ag_look_to_our_neighbours"
+dx = 37
+
+[opinion]
+dsa_kty_colonels = 10
+dsa_kty_tug_fork = 15
+dsa_kty_upper_south_op = 15
+dsa_kty_ohio_valley_op = 15
+dsa_kty_byrd_pact = 25
+dsa_kty_cincinnati = 10
+dsa_kty_river_commission_op = 25
+dsa_kty_cavalry_bargain = 25
+dsa_kty_flood_boats = 15
+dsa_kty_vault = -10
+dsa_kty_london_credit = 15
+
+[loc]
+dsa_tt_kty_chandler_home = "§YA. B. Chandler§! leaves the governor's office and goes home."
+dsa_tt_kty_chandler_exile = "§YA. B. Chandler§! leaves the state."
+dsa_tt_kty_one_term = "In the autumn of 1939 the term runs out: the lieutenant governor or the Republicans will take the office."
+dsa_tt_kty_term_lifted = "The one-term rule no longer binds the governor."
+dsa_tt_kty_knox_claim = "Washington's property register still lists §YFort Knox§!, and from 1937 the bullion there."
+dsa_tt_kty_offer_kns = "Kansas decides whether to accept."
+dsa_tt_kty_offer_vir = "Virginia decides whether to accept."
+dsa_tt_kty_offer_idn = "Indiana decides whether to accept. If it does, the Ohio River Line is settled as by compact for three years."
+dsa_tt_kty_disputes = "Our claim is pressed through the §YDisputes§! decisions. No focus takes territory."
+dsa_tt_kty_lasting = "§RNo focus removes this spirit.§!"
+dsa_tt_kty_entrench_cost = "If §YEntrenchment§! is held, it is removed and stability falls by a further §R5%§!."
+dsa_tt_kty_armored_event = "The question of an armoured division in 1940 is already answered."
+dsa_tt_kty_columbus = "We recognise Ohio's Columbus Restoration as the keeper of the Union's forms. We cannot then recognise Washington."
+dsa_kty_colonels = "Kentucky Colonels"
+dsa_kty_tug_fork = "Brothers across the Tug Fork"
+dsa_kty_upper_south_op = "The Upper South"
+dsa_kty_ohio_valley_op = "The Ohio Valley"
+dsa_kty_byrd_pact = "Byrd's counsel"
+dsa_kty_cincinnati = "Cincinnati's Kentucky bank"
+dsa_kty_river_commission_op = "Ohio River commission"
+dsa_kty_cavalry_bargain = "The 13th Cavalry bargain"
+dsa_kty_flood_boats = "Boats for the flood"
+dsa_kty_vault = "Kept the vault at Fort Knox"
+dsa_kty_london_credit = "Credit against the leaf crop"
+
+# ============================================================== UNITED WE STAND ====
+
+[[focus]]
+id = "dsa_kty_united_we_stand"
+name = "United We Stand"
+desc = "The seal of the Commonwealth shows a frontiersman and a statesman clasping hands above the words United We Stand, Divided We Fall. The Union has fallen, and Frankfort governs two and a half million people with no one above it."
+icon = "GFX_goal_generic_national_unity"
+x = 7
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 50
+add_stability = 0.05
+"""
+
+# ---- Chandler's Commonwealth (democratic) ----
+
+[[focus]]
+id = "dsa_kty_chandlers_commonwealth"
+name = "Chandler's Commonwealth"
+desc = "Happy Chandler beat the Laffoon men in the run-off and the Republicans in November, and took the oath at thirty-seven. He means to cut the government down to a size Kentucky can pay for, and he means to do it this session."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 1
+y = 1
+cost = 5
+requires = ["dsa_kty_united_we_stand"]
+exclusive = ["dsa_kty_the_organisation", "dsa_kty_law_and_order_league", "dsa_kty_national_miners_union"]
+filters = ["POLITICAL"]
+available = """
+OR = {
+	has_government = democratic
+	democratic > 0.25
+}
+"""
+ai_raw = """
+base = 20
+modifier = { factor = 3 has_government = democratic }
+"""
+reward = """
+add_popularity = { ideology = democratic popularity = 0.10 }
+dsa_movements_boost_democratic = yes
+"""
+
+[[focus]]
+id = "dsa_kty_reorganization_act"
+name = "One Hundred and Thirty-Three Boards"
+desc = "One hundred and thirty-three boards and commissions, most of them full of the last governor's appointees, are to be swept into twenty-two departments that answer to the governor. The bill goes to the General Assembly with the tax question attached."
+icon = "GFX_focus_CHL_endorse_the_constitution"
+x = 1
+y = 2
+cost = 5
+requires = ["dsa_kty_chandlers_commonwealth"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 20
+reward = """
+country_event = { id = dsa_kty.1 days = 1 }
+"""
+
+[[focus]]
+id = "dsa_kty_pay_the_warrants"
+name = "Pay Off the Warrants"
+desc = "In 1932 the state paid two dollars in every five with interest-bearing warrants, because it had no cash. Retire them, a county at a time, and let the treasury stop paying interest on its own bills."
+icon = "GFX_focus_CHL_strengthen_the_central_bank"
+x = 1
+y = 3
+requires = ["dsa_kty_reorganization_act"]
+filters = ["STABILITY"]
+ai = 15
+reward = """
+add_political_power = 75
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_kty_highway_commission"
+name = "The Highway Commission"
+desc = "Whoever holds the highway commission holds the jobs, the contracts and the county chairmen. Laffoon took it from Ben Johnson and gave it to Rhea. Take it back for the state, and build roads where the mountains need them rather than where the votes are."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 1
+y = 4
+requires = ["dsa_kty_pay_the_warrants"]
+filters = ["POLITICAL", "INDUSTRY"]
+ai = 15
+reward = """
+1159 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+dsa_machine_reform = yes
+"""
+
+[[focus]]
+id = "dsa_kty_commonwealth_constitution"
+name = "A Constitution for the Commonwealth"
+desc = "The constitution of 1891 was written for a state of the Union. A convention at Frankfort writes it again for a Commonwealth that stands alone, with a governor who can govern and a legislature that meets when it is needed."
+icon = "GFX_focus_AFG_revive_the_1923_constitution"
+x = 1
+y = 5
+requires = ["dsa_kty_highway_commission"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 15
+reward = """
+set_politics = { ruling_party = democratic elections_allowed = yes }
+add_ideas = dsa_kty_commonwealth_constitution_spirit
+"""
+
+[[focus]]
+id = "dsa_kty_a_second_term"
+name = "A Second Term"
+desc = "Kentucky's governors may serve one term and no more. The convention can strike that line out, and Chandler is young. His enemies say it is the oldest trick there is; his friends say the work is not done."
+icon = "GFX_focus_mex_jefe_maximo"
+x = 0
+y = 6
+requires = ["dsa_kty_commonwealth_constitution"]
+exclusive = ["dsa_kty_one_term_and_home"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_political_power = 50
+add_popularity = { ideology = democratic popularity = -0.03 }
+set_country_flag = dsa_kty_term_lifted
+custom_effect_tooltip = dsa_tt_kty_term_lifted
+"""
+
+[[focus]]
+id = "dsa_kty_one_term_and_home"
+name = "One Term and Home"
+desc = "The rule stays. In four years the people will choose another governor, and Chandler will go home having done what he said he would."
+icon = "GFX_focus_ARG_alvears_democracy"
+x = 2
+y = 6
+requires = ["dsa_kty_commonwealth_constitution"]
+exclusive = ["dsa_kty_a_second_term"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 10
+reward = """
+add_stability = 0.05
+custom_effect_tooltip = dsa_tt_kty_one_term
+"""
+
+[[focus]]
+id = "dsa_kty_senator_comes_home"
+name = "The Senator Comes Home"
+desc = "Alben Barkley sat in the Senate for nine years, and there is no Senate now. The best-known politician in Kentucky has come home to Paducah with his federal men and his own ideas about who should lead the party."
+icon = "GFX_goal_generic_political_pressure"
+x = 3
+y = 2
+requires = ["dsa_kty_chandlers_commonwealth"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_popularity = { ideology = democratic popularity = 0.05 }
+add_political_power = -25
+"""
+
+# ---- The Organisation (non-aligned): Rhea, Laffoon and the courthouse rings ----
+
+[[focus]]
+id = "dsa_kty_the_organisation"
+name = "The Organisation"
+desc = "Ruby Laffoon is gone from the mansion, but his men are still in every courthouse, and Tom Rhea, the Sage of Russellville, has been to every Democratic convention since 1912. They lost the run-off by twenty-six thousand votes. They have not lost the counties."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 5
+y = 1
+cost = 5
+requires = ["dsa_kty_united_we_stand"]
+exclusive = ["dsa_kty_chandlers_commonwealth", "dsa_kty_law_and_order_league", "dsa_kty_national_miners_union"]
+filters = ["POLITICAL"]
+available = """
+OR = {
+	has_government = neutrality
+	neutrality > 0.20
+}
+"""
+ai_raw = """
+base = 3
+modifier = { factor = 5 has_government = neutrality }
+"""
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.10 }
+dsa_movements_boost_neutrality = yes
+"""
+
+[[focus]]
+id = "dsa_kty_courthouse_rings"
+name = "The Courthouse Rings"
+desc = "The county judge, the sheriff and the clerk decide who gets relief, who gets a road job and who gets a pardon. Let them decide for the Organisation again, and the counties will deliver."
+icon = "GFX_focus_mex_jefe_maximo"
+x = 5
+y = 2
+requires = ["dsa_kty_the_organisation"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_political_power = 25
+dsa_machine_begin = yes
+"""
+
+[[focus]]
+id = "dsa_kty_rhea_highway_commission"
+name = "Rhea's Highway Commission"
+desc = "Rhea ran the highway commission for Laffoon and made it the strongest machine in the state. Give it back to him: the roads will go where the Organisation's friends live, and they will be built."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 5
+y = 3
+requires = ["dsa_kty_courthouse_rings"]
+filters = ["POLITICAL", "INDUSTRY"]
+ai = 10
+reward = """
+add_political_power = 50
+1106 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+dsa_machine_feed = yes
+"""
+
+[[focus]]
+id = "dsa_kty_two_thousand_colonels"
+name = "Two Thousand Colonels"
+desc = "Governor Laffoon made two thousand three hundred and sixty-eight Kentucky Colonels. The commission costs the state nothing, and it flatters every visitor who leaves Frankfort with one."
+icon = "GFX_goal_generic_improve_relations"
+x = 7
+y = 3
+requires = ["dsa_kty_courthouse_rings"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 8
+reward = """
+add_political_power = 25
+every_neighbor_country = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_kty_colonels }
+}
+"""
+
+[[focus]]
+id = "dsa_kty_coalition_of_1934"
+name = "The Coalition of 1934"
+desc = "In 1934 Laffoon and Rhea passed the sales tax with Republican votes, and in 1935 they backed the Republican against Chandler. The Organisation has never minded which party its friends belong to."
+icon = "GFX_goal_generic_political_pressure"
+x = 5
+y = 4
+requires = ["dsa_kty_rhea_highway_commission"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 10
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.05 }
+add_popularity = { ideology = democratic popularity = -0.05 }
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_kty_sage_of_russellville"
+name = "The Sage of Russellville"
+desc = "The Organisation's legislators, the county judges and the colonels of the Guard who owe Laffoon their commissions all come to Frankfort on the same day. Chandler goes home. Thomas Rhea takes the governor's chair he was promised in 1935."
+icon = "GFX_focus_mex_jefe_maximo"
+x = 5
+y = 5
+requires = ["dsa_kty_coalition_of_1934"]
+filters = ["POLITICAL"]
+available = """
+OR = {
+	has_government = neutrality
+	neutrality > 0.4
+}
+"""
+ai = 10
+reward = """
+set_politics = { ruling_party = neutrality elections_allowed = no }
+dsa_kty_thomas_rhea_arrives = yes
+promote_character = dsa_kty_thomas_rhea
+if = {
+	limit = { has_character = dsa_kty_happy_chandler }
+	retire_character = dsa_kty_happy_chandler
+}
+custom_effect_tooltip = dsa_tt_kty_chandler_home
+add_ideas = dsa_kty_organisation_commonwealth_spirit
+dsa_machine_rule = yes
+"""
+
+[[focus]]
+id = "dsa_kty_laffoons_sales_tax"
+name = "Laffoon's Sales Tax"
+desc = "Three cents on the dollar at every counter in the state, passed in 1934 with the Guard outside the mansion. It pays the warrants and the Organisation's payroll, and it falls hardest on those who have least."
+icon = "GFX_focus_CHL_devalue_the_peso_export"
+x = 5
+y = 6
+requires = ["dsa_kty_sage_of_russellville"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_political_power = 75
+add_stability = -0.03
+add_to_variable = { var = dsa_mv_share_our_wealth value = 3 }
+"""
+
+# ---- The State Guard Government (fascist), written critically ----
+
+[[focus]]
+id = "dsa_kty_law_and_order_league"
+name = "The Law and Order League"
+desc = "In the coal counties and the courthouse towns there are men who say Kentucky needs no legislature, only order: deputies who answer to no court, a Guard that answers to no judge. They call themselves a league for law and order. The law they mean is their own."
+icon = "GFX_focus_generic_military_dictatorship"
+x = 9
+y = 1
+cost = 5
+requires = ["dsa_kty_united_we_stand"]
+exclusive = ["dsa_kty_chandlers_commonwealth", "dsa_kty_the_organisation", "dsa_kty_national_miners_union"]
+filters = ["POLITICAL"]
+available = """
+OR = {
+	has_government = fascism
+	fascism > 0.10
+}
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 10 has_government = fascism }
+"""
+reward = """
+add_popularity = { ideology = fascism popularity = 0.05 }
+dsa_movements_boost_fascism = yes
+"""
+
+[[focus]]
+id = "dsa_kty_operators_deputies"
+name = "The Operators' Deputies"
+desc = "The Harlan County Coal Operators' Association paid the sheriff's deputies, and the deputies evicted union families, raided their homes and broke up their meetings. The League means to make that the order of the whole state."
+icon = "GFX_focus_ITA_generic_fascist_workers"
+x = 9
+y = 2
+requires = ["dsa_kty_law_and_order_league"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_popularity = { ideology = fascism popularity = 0.05 }
+add_stability = -0.03
+add_to_variable = { var = dsa_mv_industrial_unions value = -5 }
+"""
+
+[[focus]]
+id = "dsa_kty_guard_against_the_courts"
+name = "The Guard Against the Courts"
+desc = "On primary day in 1935 the adjutant general sent the Guard into Harlan County in defiance of a court's order, and the governor pardoned him for it. The League remembers that a court cannot stop a regiment."
+icon = "GFX_focus_BRA_national_guard"
+x = 9
+y = 3
+requires = ["dsa_kty_operators_deputies"]
+filters = ["POLITICAL", "WAR_SUPPORT"]
+ai = 10
+reward = """
+add_war_support = 0.10
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_kty_state_guard_government"
+name = "The State Guard Government"
+desc = "The League's officers take the Capitol at Frankfort with Guardsmen and deputised mine guards. The governor is escorted out of the state. The legislature is adjourned without a date, and the courts are told what they may hear."
+icon = "GFX_focus_generic_strike_at_democracy3"
+x = 9
+y = 4
+requires = ["dsa_kty_guard_against_the_courts"]
+filters = ["POLITICAL"]
+available = """
+OR = {
+	has_government = fascism
+	fascism > 0.30
+}
+"""
+ai = 10
+reward = """
+set_politics = { ruling_party = fascism elections_allowed = no }
+dsa_kty_league_leaders_arrives = yes
+promote_character = dsa_kty_league_leaders
+if = {
+	limit = { has_character = dsa_kty_happy_chandler }
+	retire_character = dsa_kty_happy_chandler
+}
+custom_effect_tooltip = dsa_tt_kty_chandler_exile
+add_ideas = dsa_kty_state_guard_government_spirit
+dsa_machine_break = yes
+"""
+
+[[focus]]
+id = "dsa_kty_close_the_assembly"
+name = "Close the General Assembly"
+desc = "The General Assembly is dissolved and its members sent home; those who object are arrested for sedition. Charles Anderson of Louisville, the first Black member it ever seated, is among the first to lose his seat."
+icon = "GFX_focus_generic_strike_at_democracy2"
+x = 9
+y = 5
+requires = ["dsa_kty_state_guard_government"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_political_power = 100
+add_stability = -0.05
+add_popularity = { ideology = democratic popularity = -0.10 }
+"""
+
+[[focus]]
+id = "dsa_kty_oath_at_fort_knox"
+name = "The Oath at Fort Knox"
+desc = "The officers at Fort Knox are made to swear an oath to the League. Some sign, some resign, and some leave for the river at night. The regime keeps the combat cars and loses the men who knew best how to use them."
+icon = "GFX_goal_generic_army_doctrines"
+x = 9
+y = 6
+requires = ["dsa_kty_close_the_assembly"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = """
+army_experience = 15
+add_stability = -0.03
+"""
+
+# ---- The Miners' and Farmers' Commonwealth (communist) ----
+
+[[focus]]
+id = "dsa_kty_national_miners_union"
+name = "The National Miners Union"
+desc = "When the United Mine Workers collapsed in Harlan in 1931, the National Miners Union came in with ten locals and soup kitchens in Harlan, Bell and Knox. Its strike of January 1932 failed. The men who joined it did not forget why they had."
+icon = "GFX_focus_generic_red_flags"
+x = 13
+y = 1
+cost = 5
+requires = ["dsa_kty_united_we_stand"]
+exclusive = ["dsa_kty_chandlers_commonwealth", "dsa_kty_the_organisation", "dsa_kty_law_and_order_league"]
+filters = ["POLITICAL"]
+available = """
+OR = {
+	has_government = communism
+	communism > 0.05
+}
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 10 has_government = communism }
+"""
+reward = """
+add_popularity = { ideology = communism popularity = 0.05 }
+dsa_movements_boost_communism = yes
+"""
+
+[[focus]]
+id = "dsa_kty_soup_kitchens"
+name = "The Soup Kitchens"
+desc = "Open the kitchens again in the coal camps, where the operators' commissaries will not give credit to a union man. A bowl of beans is a better argument than a pamphlet."
+icon = "GFX_goal_generic_consumer_goods"
+x = 13
+y = 2
+requires = ["dsa_kty_national_miners_union"]
+filters = ["POLITICAL"]
+ai = 10
+reward = "add_popularity = { ideology = communism popularity = 0.05 }"
+
+[[focus]]
+id = "dsa_kty_harry_simms"
+name = "Harry Simms"
+desc = "Harry Simms of the Young Communist League was not a Kentuckian, and a deputy sheriff shot him in February 1932. The union's men carry his name into every camp where the deputies still ride."
+icon = "GFX_focus_FIN_finnish_federation_of_trade_unions"
+x = 13
+y = 3
+requires = ["dsa_kty_soup_kitchens"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_popularity = { ideology = communism popularity = 0.10 }
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_kty_dreiser_hearings"
+name = "The Dreiser Hearings"
+desc = "In 1931 Theodore Dreiser's committee of writers heard the miners' evidence, and Bell County indicted the writers for criminal syndicalism. Print the testimony again, and let every county read what was said."
+icon = "GFX_goal_generic_propaganda"
+x = 13
+y = 4
+requires = ["dsa_kty_harry_simms"]
+filters = ["POLITICAL"]
+available = "date > 1937.1.1"
+ai = 10
+reward = """
+add_popularity = { ideology = communism popularity = 0.05 }
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_kty_miners_and_farmers_commonwealth"
+name = "The Miners' and Farmers' Commonwealth"
+desc = "The coal camps come out, the tobacco tenants come with them, and the council of their delegates meets at Frankfort. The governor leaves the state. The council says Kentucky will be run by those who dig its coal and grow its leaf."
+icon = "GFX_focus_GER_proletarian_dictatorship"
+x = 13
+y = 5
+requires = ["dsa_kty_dreiser_hearings"]
+filters = ["POLITICAL"]
+available = """
+date > 1938.1.1
+OR = {
+	has_government = communism
+	communism > 0.30
+}
+"""
+ai = 10
+reward = """
+set_politics = { ruling_party = communism elections_allowed = no }
+dsa_kty_miners_and_farmers_council_arrives = yes
+promote_character = dsa_kty_miners_and_farmers_council
+if = {
+	limit = { has_character = dsa_kty_happy_chandler }
+	retire_character = dsa_kty_happy_chandler
+}
+custom_effect_tooltip = dsa_tt_kty_chandler_exile
+dsa_machine_break = yes
+"""
+
+[[focus]]
+id = "dsa_kty_councils_run_the_mines"
+name = "The Councils Run the Mines"
+desc = "The operators' association is dissolved and its mines taken over by the pit committees. The deputies are disarmed; many of them leave for Virginia and Tennessee. The coal comes up slowly, and it comes up under the miners' own rules."
+icon = "GFX_focus_ITA_workers_unions"
+x = 13
+y = 6
+requires = ["dsa_kty_miners_and_farmers_commonwealth"]
+filters = ["POLITICAL", "INDUSTRY"]
+ai = 10
+reward = """
+add_ideas = dsa_workers_commonwealth_spirit
+add_stability = -0.05
+"""
+
+# ============================================================== WHICH SIDE ARE YOU ON? ====
+
+[[focus]]
+id = "dsa_kty_bloody_harlan"
+name = "Bloody Harlan"
+desc = "Since the wage cut of 1931 Harlan County has been a war: the ambush at Evarts, the tear gas at the rally, the evictions, a county attorney blown up in his car last September. The governor must decide whose side the state is on."
+icon = "GFX_focus_NOR_a_resurgent_labor_movement"
+x = 19
+y = 0
+filters = ["STABILITY"]
+ai = 15
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_kty_guard_for_the_miners"
+name = "The Guard for the Miners"
+desc = "In September 1935 the Guard went into Harlan on the miners' side for the first time. Send it in again, with orders to protect the organisers and to arrest any deputy who raises a gun at a meeting."
+icon = "GFX_focus_BRA_national_guard"
+x = 17
+y = 1
+requires = ["dsa_kty_bloody_harlan"]
+exclusive = ["dsa_kty_coal_commission", "dsa_kty_operators_peace"]
+filters = ["STABILITY", "INDUSTRY"]
+ai_raw = """
+base = 20
+modifier = { factor = 0.1 has_government = fascism }
+"""
+reward = """
+add_political_power = -75
+add_ideas = dsa_kty_union_in_harlan_spirit
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+"""
+
+[[focus]]
+id = "dsa_kty_coal_commission"
+name = "A Coal Commission"
+desc = "Neither the operators nor the union will trust the other's word. Let a state commission set the wage scale and the rules in the camps, and let both sides bring their complaints to it instead of to the woods."
+icon = "GFX_focus_IRQ_found_the_state_company_for_iron_and_steel"
+x = 19
+y = 1
+requires = ["dsa_kty_bloody_harlan"]
+exclusive = ["dsa_kty_guard_for_the_miners", "dsa_kty_operators_peace"]
+filters = ["STABILITY", "INDUSTRY"]
+ai = 10
+reward = """
+add_political_power = -50
+add_ideas = dsa_kty_coal_commission_spirit
+"""
+
+[[focus]]
+id = "dsa_kty_operators_peace"
+name = "The Operators' Peace"
+desc = "Back the operators' association and garrison the coal counties. The union men will be evicted from the company houses and the meetings broken up. The mines will work, after a fashion, while the families who can leave do."
+icon = "GFX_focus_generic_strike_at_democracy1"
+x = 21
+y = 1
+requires = ["dsa_kty_bloody_harlan"]
+exclusive = ["dsa_kty_guard_for_the_miners", "dsa_kty_coal_commission"]
+filters = ["STABILITY"]
+ai_raw = """
+base = 3
+modifier = { factor = 10 has_government = fascism }
+"""
+reward = """
+add_political_power = 50
+add_ideas = dsa_kty_garrisoned_coalfield_spirit
+"""
+
+[[focus]]
+id = "dsa_kty_disarm_the_deputies"
+name = "Disarm the Deputies"
+desc = "The sheriff's deputies in the coal counties are mine guards on company pay. Strike their commissions, take their rifles, and let the county pay its own officers or go without."
+icon = "GFX_goal_generic_political_pressure"
+x = 17
+y = 2
+requires_any = ["dsa_kty_guard_for_the_miners", "dsa_kty_coal_commission"]
+filters = ["STABILITY"]
+ai = 15
+reward = """
+add_political_power = -25
+add_stability = 0.03
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+"""
+
+[[focus]]
+id = "dsa_kty_across_the_tug_fork"
+name = "Across the Tug Fork"
+desc = "The miners on the Kentucky bank of the Tug Fork and the miners on the West Virginia bank work one coalfield for one union. Let the locals on both banks meet, and let Charleston know Frankfort is a friend."
+icon = "GFX_focus_ITA_workers_unions"
+x = 17
+y = 3
+requires = ["dsa_kty_disarm_the_deputies"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 10
+reward = """
+if = {
+	limit = { country_exists = WVA }
+	WVA = { add_opinion_modifier = { target = ROOT modifier = dsa_kty_tug_fork } }
+}
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+"""
+
+[[focus]]
+id = "dsa_kty_state_police"
+name = "A State Police"
+desc = "Kentucky has a highway patrol and no state police. Pennsylvania built one to take order in its coalfields away from the companies. Kentucky can do the same, if it decides how far into the counties the new force will reach."
+icon = "GFX_focus_AFG_border_guards"
+x = 21
+y = 2
+requires_any = ["dsa_kty_guard_for_the_miners", "dsa_kty_coal_commission", "dsa_kty_operators_peace"]
+filters = ["STABILITY"]
+ai = 10
+reward = """
+remove_ideas = dsa_kty_garrisoned_coalfield_spirit
+country_event = { id = dsa_kty.8 days = 1 }
+"""
+
+[[focus]]
+id = "dsa_kty_western_field"
+name = "The Western Field"
+desc = "The Western coalfield has seen less shooting than Harlan and more idle tipples. Open new seams near the Green River and barge the coal down to the Ohio."
+icon = "GFX_focus_CONGO_bakwanga_mine"
+x = 19
+y = 2
+requires = ["dsa_kty_bloody_harlan"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = "1106 = { add_resource = { type = coal amount = 6 } }"
+
+# ============================================================== THE COLOUR LINE ====
+
+[[focus]]
+id = "dsa_kty_the_day_law"
+name = "The Day Law"
+desc = "Since 1904 it has been a crime in Kentucky to teach white and Black students in the same school; the law was written to close Berea College to its Black students. Kentucky never took the vote from its Black citizens, and Louisville has just sent Charles Anderson to the House."
+icon = "GFX_focus_AST_department_of_aboriginal_affairs"
+x = 25
+y = 0
+filters = ["STABILITY"]
+ai = 10
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_kty_end_public_hanging"
+name = "End Public Hanging"
+desc = "Kentucky still hangs men in public for some crimes, before crowds in the thousands. Charles Anderson and the Louisville lawyers want it ended, and the bill is ready."
+icon = "GFX_focus_ARG_alvears_democracy"
+x = 23
+y = 1
+requires = ["dsa_kty_the_day_law"]
+filters = ["STABILITY"]
+available = "NOT = { has_government = fascism }"
+ai = 15
+reward = """
+add_political_power = -25
+add_stability = 0.03
+add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+"""
+
+[[focus]]
+id = "dsa_kty_tuition_aid"
+name = "Out-of-State Tuition"
+desc = "Kentucky will not admit Black graduate students to its universities. Anderson asks that it at least pay their tuition at universities outside the state, five thousand dollars a year to begin."
+icon = "GFX_focus_ARG_universidad_de_buenos_aires"
+x = 23
+y = 2
+requires = ["dsa_kty_end_public_hanging"]
+filters = ["RESEARCH"]
+ai = 10
+reward = """
+add_political_power = -25
+add_stability = 0.02
+add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+"""
+
+[[focus]]
+id = "dsa_kty_open_the_universities"
+name = "Open the State Universities"
+desc = "Repeal the Day Law, and open the University of Kentucky and the teachers' colleges to every Kentuckian who qualifies. Berea can take back the students the law drove out thirty years ago."
+icon = "GFX_focus_ARG_universidad_de_buenos_aires"
+x = 23
+y = 3
+requires = ["dsa_kty_tuition_aid"]
+filters = ["RESEARCH", "STABILITY"]
+available = "NOT = { has_government = fascism }"
+ai = 8
+reward = """
+add_to_variable = { var = dsa_mv_civil_rights value = 15 }
+add_stability = -0.05
+if = {
+	limit = { has_idea = dsa_kty_entrenchment_spirit }
+	remove_ideas = dsa_kty_entrenchment_spirit
+	add_stability = -0.05
+}
+custom_effect_tooltip = dsa_tt_kty_entrench_cost
+add_ideas = dsa_kty_open_universities_spirit
+"""
+
+[[focus]]
+id = "dsa_kty_black_guard_units"
+name = "Black Units in the Guard"
+desc = "The Kentucky Guard has never enlisted a Black company. Anderson asks for one, and the men are ready to serve."
+icon = "GFX_goal_generic_allies_build_infantry"
+x = 25
+y = 2
+requires = ["dsa_kty_end_public_hanging"]
+filters = ["MANPOWER"]
+available = "NOT = { has_government = fascism }"
+ai = 10
+reward = """
+add_manpower = 1000
+add_stability = -0.02
+add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+"""
+
+[[focus]]
+id = "dsa_kty_equal_teacher_pay"
+name = "Equal Pay for Teachers"
+desc = "A Black teacher in Kentucky is paid less than a white teacher with the same certificate in the same county. Make the scale one scale."
+icon = "GFX_goal_generic_consumer_goods"
+x = 25
+y = 3
+requires = ["dsa_kty_black_guard_units"]
+filters = ["STABILITY"]
+ai = 10
+reward = """
+add_political_power = -50
+add_stability = 0.03
+add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+"""
+
+[[focus]]
+id = "dsa_kty_entrenchment"
+name = "Entrenchment"
+desc = "Write the colour line into every statute: the Day Law in the colleges, the separate coach on the railways, the covenant in the deed. The families who can leave for Cincinnati, Chicago and Detroit will. No efficient state comes of it."
+icon = "GFX_focus_generic_strike_at_democracy1"
+x = 27
+y = 1
+requires = ["dsa_kty_the_day_law"]
+filters = ["STABILITY"]
+available = "NOT = { has_completed_focus = dsa_kty_open_the_universities }"
+ai_raw = """
+base = 1
+modifier = { factor = 5 has_government = fascism }
+"""
+reward = """
+add_political_power = 50
+add_to_variable = { var = dsa_mv_civil_rights value = -15 }
+add_ideas = dsa_kty_entrenchment_spirit
+"""
+
+# ============================================================== BOURBON, BURLEY AND THE RIVER ====
+
+[[focus]]
+id = "dsa_kty_stills_fire_again"
+name = "The Stills Fire Again"
+desc = "Prohibition is over and the distilleries of Louisville, Bardstown and Frankfort are firing again. Every barrel that leaves a rickhouse pays the state's excise, and Kentucky's whiskey has no rival on the continent."
+icon = "GFX_goal_generic_trade"
+x = 45
+y = 3
+requires = ["dsa_charter_a_state_bank"]
+filters = ["INDUSTRY", "INTERNATIONAL_TRADE"]
+ai = 15
+reward = "add_ideas = dsa_kty_whiskey_excise_spirit"
+
+[[focus]]
+id = "dsa_kty_seventh_street_road"
+name = "The Seventh Street Road"
+desc = "South-west of Louisville, along the Seventh Street Road, the distillers are building rickhouses and bottling plants as fast as they can raise the money, just past the reach of the city's taxes."
+icon = "GFX_goal_generic_construct_civ_factory"
+x = 45
+y = 4
+requires = ["dsa_kty_stills_fire_again"]
+filters = ["INDUSTRY"]
+ai = 15
+reward = "1158 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }"
+
+[[focus]]
+id = "dsa_kty_burley_pool"
+name = "The Burley Pool"
+desc = "Burley sold for four dollars and sixty-one cents a hundredweight, half what it fetched in 1930. Let the state buy into a growers' pool and hold the leaf off the floors until the buyers pay a living price."
+icon = "GFX_focus_DEN_schleswigian_farmers"
+x = 47
+y = 3
+requires = ["dsa_charter_a_state_bank"]
+filters = ["STABILITY"]
+ai = 10
+reward = """
+add_political_power = -50
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_kty_brown_and_williamson"
+name = "Brown and Williamson"
+desc = "Brown and Williamson's cigarette factory in Louisville has belonged to British American Tobacco of London since 1927. Its owners want to know whether their plant is safe in a sovereign Kentucky, and they have a proposal."
+icon = "GFX_focus_ARG_american_allyship"
+x = 47
+y = 4
+requires = ["dsa_kty_burley_pool"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 10
+reward = "country_event = { id = dsa_kty.9 days = 1 }"
+
+[[focus]]
+id = "dsa_kty_armco_ashland"
+name = "Armco at Ashland"
+desc = "The American Rolling Mill Company's works at Ashland cover seven hundred acres on the Ohio. Keep the furnaces lit with Kentucky coal, and the state has steel of its own."
+icon = "GFX_focus_IRQ_found_the_state_company_for_iron_and_steel"
+x = 49
+y = 4
+requires = ["dsa_reopen_the_mills"]
+filters = ["INDUSTRY"]
+ai = 15
+reward = "1159 = { add_resource = { type = steel amount = 4 } }"
+
+[[focus]]
+id = "dsa_kty_ashland_oil"
+name = "Ashland Oil"
+desc = "Paul Blazer's Ashland Oil and Refining refines the oil from the eastern wells. It is not Texas, but it is fuel the state does not have to buy across a border."
+icon = "GFX_goal_generic_oil_refinery"
+x = 49
+y = 5
+requires = ["dsa_kty_armco_ashland"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = "1159 = { add_resource = { type = oil amount = 2 } }"
+
+[[focus]]
+id = "dsa_kty_louisville_and_nashville"
+name = "The Louisville and Nashville"
+desc = "The L&N runs from its shops in South Louisville to Nashville and up every coal hollow in the east. Its traffic is the state's traffic. Lay new track into the coalfield and double the line out of the Falls."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 51
+y = 4
+requires = ["dsa_reopen_the_mills"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+1158 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+1159 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+"""
+
+[[focus]]
+id = "dsa_kty_ford_plant"
+name = "The Ford Plant"
+desc = "Ford has an assembly plant in Louisville. Turn part of it over to trucks for the Guard."
+icon = "GFX_focus_generic_truck"
+x = 51
+y = 5
+requires = ["dsa_kty_louisville_and_nashville"]
+filters = ["INDUSTRY", "ARMY_XP"]
+available = "date > 1938.1.1"
+ai = 10
+reward = "add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 150 }"
+
+[[focus]]
+id = "dsa_kty_rubbertown"
+name = "Rubbertown"
+desc = "Rubber is a resource Kentucky does not have and cannot buy at war. Build synthetic rubber plants along the river at Louisville."
+icon = "GFX_goal_generic_oil_refinery"
+x = 51
+y = 6
+requires = ["dsa_kty_ford_plant"]
+filters = ["INDUSTRY"]
+available = "date > 1941.1.1"
+ai = 10
+reward = "1158 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes } }"
+
+# ============================================================== IRON HORSES AT FORT KNOX ====
+
+[[focus]]
+id = "dsa_kty_fort_knox_is_kentuckys"
+name = "Fort Knox Is Kentucky's"
+desc = "The Army's payroll stopped with the Union, and the 1st Cavalry's combat cars are still in their sheds at Fort Knox. Pay the men at the gate, open the post, and tell Washington it belongs to the Commonwealth."
+icon = "GFX_goal_generic_cavalry"
+x = 67
+y = 1
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["ARMY_XP"]
+ai = 20
+reward = """
+army_experience = 15
+dsa_fi_open_fort_knox = yes
+custom_effect_tooltip = dsa_tt_kty_knox_claim
+"""
+
+[[focus]]
+id = "dsa_kty_pay_the_regulars"
+name = "Pay the Regulars"
+desc = "The officers of the mechanised regiment are not Kentuckians, and they stay because Frankfort pays them. Give them commissions in the Commonwealth's service and a pension they can count on."
+icon = "GFX_goal_generic_army_motorized"
+x = 67
+y = 2
+requires = ["dsa_kty_fort_knox_is_kentuckys"]
+filters = ["ARMY_XP"]
+ai = 15
+reward = """
+add_political_power = -75
+add_ideas = dsa_kty_iron_horses_spirit
+"""
+
+[[focus]]
+id = "dsa_kty_send_for_van_voorhis"
+name = "Send for Van Voorhis"
+desc = "Daniel Van Voorhis brought the mechanised force to Camp Knox in 1931 and is now chief of staff of a division in Hawaii with no army behind it. Offer him the post he built."
+icon = "GFX_goal_generic_army_doctrines"
+x = 69
+y = 2
+requires = ["dsa_kty_fort_knox_is_kentuckys"]
+filters = ["ARMY_XP", "RESEARCH"]
+ai = 15
+reward = """
+add_political_power = -50
+dsa_kty_daniel_van_voorhis_arrives = yes
+"""
+
+[[focus]]
+id = "dsa_kty_armour_school"
+name = "An Armour School"
+desc = "Found a school at Fort Knox for the crews, the mechanics and the officers of mechanised troops, and write the manuals there. The Army meant to do it some day; Kentucky can do it now."
+icon = "GFX_goal_generic_army_doctrines"
+x = 67
+y = 3
+requires = ["dsa_kty_pay_the_regulars"]
+filters = ["RESEARCH", "ARMY_XP"]
+ai = 15
+reward = """
+add_tech_bonus = { name = dsa_kty_armour_school bonus = 0.5 uses = 1 category = armor }
+add_tech_bonus = { name = dsa_kty_armour_school_doctrine bonus = 0.25 uses = 1 category = land_doctrine }
+"""
+
+[[focus]]
+id = "dsa_kty_harrodsburg_tankers"
+name = "The Harrodsburg Tankers"
+desc = "The 38th Tank Company at Harrodsburg is the only tank unit in the Kentucky Guard, under Captain Bacon Moore. Give it real tanks and men enough to train a battalion."
+icon = "GFX_goal_generic_army_motorized"
+x = 69
+y = 3
+requires = ["dsa_kty_fort_knox_is_kentuckys"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = """
+army_experience = 10
+add_equipment_to_stockpile = { type = light_tank_equipment_1 amount = 20 }
+"""
+
+[[focus]]
+id = "dsa_kty_first_armored_division"
+name = "The First Armored Division"
+desc = "Expand the mechanised brigade at Fort Knox into a full armoured division, with its own artillery, engineers and infantry in trucks. It is the most expensive formation the state will ever raise."
+icon = "GFX_goal_generic_army_motorized"
+x = 68
+y = 4
+requires = ["dsa_kty_armour_school", "dsa_kty_harrodsburg_tankers"]
+filters = ["ARMY_XP", "RESEARCH"]
+available = "date > 1939.1.1"
+ai = 15
+reward = """
+army_experience = 25
+add_tech_bonus = { name = dsa_kty_first_armored bonus = 0.5 uses = 1 category = armor }
+custom_effect_tooltip = dsa_tt_kty_armored_event
+"""
+
+[[focus]]
+id = "dsa_kty_149th_and_138th"
+name = "The 149th and the 138th"
+desc = "The 149th Infantry and the 138th Field Artillery are the Guard's own regiments, from St. Matthews and Louisville. They spent the flood years and the Harlan years on state duty. Fill them up and arm them properly."
+icon = "GFX_goal_generic_allies_build_infantry"
+x = 71
+y = 1
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = """
+army_experience = 10
+add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 }
+"""
+
+[[focus]]
+id = "dsa_kty_godman_and_bowman"
+name = "Godman and Bowman Fields"
+desc = "Godman Field at Fort Knox was the first airfield in the state, and the Air Corps Reserve flies from Bowman Field at Louisville. Lengthen the runways and give the state's air service a home."
+icon = "GFX_goal_generic_build_airforce"
+x = 71
+y = 2
+requires = ["dsa_kty_149th_and_138th", "dsa_state_air_service"]
+filters = ["AIR_XP"]
+ai = 10
+reward = """
+1158 = { add_building_construction = { type = air_base level = 1 instant_build = yes } }
+air_experience = 15
+"""
+
+[[focus]]
+id = "dsa_kty_kansas_horses"
+name = "Kansas Wants Its Horses Back"
+desc = "The 13th Cavalry was to come from Fort Riley and join the brigade at Fort Knox this year. Kansas has the regiment; Kentucky has the brigade it was meant for. Offer Topeka a bargain for its officers and its machines."
+icon = "GFX_goal_generic_military_deal"
+x = 73
+y = 2
+requires = ["dsa_kty_fort_knox_is_kentuckys"]
+filters = ["ARMY_XP", "INTERNATIONAL_TRADE"]
+available = "country_exists = KNS"
+ai = 10
+reward = """
+KNS = { country_event = { id = dsa_kty.20 days = 1 } }
+custom_effect_tooltip = dsa_tt_kty_offer_kns
+"""
+
+[[focus]]
+id = "dsa_kty_vault_at_fort_knox"
+name = "The Vault at Fort Knox"
+desc = "The Treasury had plans for a bullion vault on the Fort Knox reservation. Build it for the Commonwealth: granite, steel and the mechanised cavalry at the door. Banks and states with gold to keep will find no safer place on the continent."
+icon = "GFX_focus_GER_the_swiss_gold"
+x = 75
+y = 2
+requires = ["dsa_kty_fort_knox_is_kentuckys"]
+filters = ["INTERNATIONAL_TRADE"]
+available = "date > 1937.1.1"
+ai = 10
+reward = """
+add_ideas = dsa_kty_depository_spirit
+if = {
+	limit = { country_exists = FED }
+	FED = { add_opinion_modifier = { target = ROOT modifier = dsa_kty_vault } }
+}
+custom_effect_tooltip = dsa_tt_kty_knox_claim
+"""
+
+# ============================================================== THE NEUTRAL COMMONWEALTH ====
+
+[[focus]]
+id = "dsa_kty_seven_neighbours"
+name = "Seven Neighbours"
+desc = "Ohio, Indiana and Illinois across the river, Missouri across the Mississippi, Tennessee to the south, Virginia and West Virginia to the east. Kentucky borders more states than almost any other, and every one of them wants something from it."
+icon = "GFX_goal_generic_neutrality_focus"
+x = 96
+y = 1
+requires = ["dsa_a_sovereign_state"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 15
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_kty_neutrality_of_1861"
+name = "The Neutrality of 1861"
+desc = "In May 1861 Governor Magoffin refused Lincoln's call for troops and proclaimed Kentucky neutral, and for four months neither army crossed its border. Proclaim it again: the Commonwealth will join no league and let no army through."
+icon = "GFX_goal_generic_neutrality_focus"
+x = 93
+y = 2
+requires = ["dsa_kty_seven_neighbours"]
+exclusive = ["dsa_kty_upper_south", "dsa_kty_ohio_valley"]
+filters = ["INTERNATIONAL_TRADE", "WAR_SUPPORT"]
+available = "is_in_faction = no"
+ai = 8
+reward = "add_ideas = dsa_kty_armed_neutrality_spirit"
+
+[[focus]]
+id = "dsa_kty_upper_south"
+name = "The Upper South"
+desc = "Chandler's mentor is Harry Byrd of Virginia, and Kentucky's people came over the mountains from Virginia and settled next to Tennessee. A conservative Upper South, built on pay-as-you-go government, would be a bloc worth belonging to."
+icon = "GFX_goal_generic_alliance"
+x = 96
+y = 2
+requires = ["dsa_kty_seven_neighbours"]
+exclusive = ["dsa_kty_neutrality_of_1861", "dsa_kty_ohio_valley"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 8
+reward = """
+every_country = {
+	limit = { OR = { tag = VIR tag = TEN } }
+	add_opinion_modifier = { target = ROOT modifier = dsa_kty_upper_south_op }
+}
+"""
+
+[[focus]]
+id = "dsa_kty_ohio_valley"
+name = "The Ohio Valley"
+desc = "Indiana's Guard trains at Fort Knox and shares the 38th Division with us, and Covington and Newport are Cincinnati's Kentucky bank. The river joins more than it divides."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 99
+y = 2
+requires = ["dsa_kty_seven_neighbours"]
+exclusive = ["dsa_kty_neutrality_of_1861", "dsa_kty_upper_south"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 15
+reward = """
+every_country = {
+	limit = { OR = { tag = IDN tag = OHI } }
+	add_opinion_modifier = { target = ROOT modifier = dsa_kty_ohio_valley_op }
+}
+"""
+
+[[focus]]
+id = "dsa_kty_guard_the_bridges"
+name = "Guard the Bridges"
+desc = "The bridges at Louisville, Covington, Newport and Paducah are the only ways an army could cross the Ohio without boats. Put a Guard company at each and let every neighbour see them."
+icon = "GFX_goal_generic_defence"
+x = 93
+y = 3
+requires = ["dsa_kty_neutrality_of_1861"]
+filters = ["ARMY_XP", "WAR_SUPPORT"]
+ai = 10
+reward = """
+army_experience = 10
+add_war_support = 0.05
+"""
+
+[[focus]]
+id = "dsa_kty_byrds_counsel"
+name = "Byrd's Counsel"
+desc = "Send the governor to Richmond to sit down with his old mentor. Virginia and Kentucky have the same idea of how a state should be run, and neither wants the other's Guard on its border."
+icon = "GFX_goal_generic_improve_relations"
+x = 96
+y = 3
+requires = ["dsa_kty_upper_south"]
+filters = ["INTERNATIONAL_TRADE"]
+available = "country_exists = VIR"
+ai = 10
+reward = """
+VIR = { country_event = { id = dsa_kty.23 days = 1 } }
+custom_effect_tooltip = dsa_tt_kty_offer_vir
+"""
+
+[[focus]]
+id = "dsa_kty_cincinnatis_kentucky_bank"
+name = "Cincinnati's Kentucky Bank"
+desc = "Covington and Newport live by Cincinnati's trade, its jobs and its bridges. Keep the bridges open and the tolls low, and let Columbus know it has a friend across the water."
+icon = "GFX_goal_generic_trade"
+x = 99
+y = 3
+requires = ["dsa_kty_ohio_valley"]
+filters = ["INTERNATIONAL_TRADE", "INDUSTRY"]
+ai = 10
+reward = """
+if = {
+	limit = { country_exists = OHI }
+	OHI = { add_opinion_modifier = { target = ROOT modifier = dsa_kty_cincinnati } }
+}
+369 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+"""
+
+[[focus]]
+id = "dsa_kty_river_is_kentuckys"
+name = "The River Is Kentucky's"
+desc = "Kentucky's line runs along the far bank of the Ohio as the river lay in 1792. The river is ours, and so is the land near Henderson that the channel has left on the Indiana side."
+icon = "GFX_goal_generic_more_territorial_claims"
+x = 95
+y = 4
+requires = ["dsa_kty_seven_neighbours"]
+exclusive = ["dsa_kty_river_commission"]
+filters = ["WAR_SUPPORT"]
+available = """
+date > 1937.1.1
+NOT = { has_global_flag = dsa_dsp_ohio_river_settled }
+"""
+ai_raw = """
+base = 3
+modifier = { factor = 3 has_country_flag = dsa_agenda_expand }
+"""
+reward = """
+add_ideas = dsa_prepared_claims_spirit
+custom_effect_tooltip = dsa_tt_kty_disputes
+"""
+
+[[focus]]
+id = "dsa_kty_river_commission"
+name = "An Ohio River Commission"
+desc = "Offer Indianapolis a commission to mark the line on the river once and for all, with the islands and the Henderson strip settled by survey, and a pledge that neither Guard will cross while it sits."
+icon = "GFX_goal_generic_improve_relations"
+x = 97
+y = 4
+requires = ["dsa_kty_seven_neighbours"]
+exclusive = ["dsa_kty_river_is_kentuckys"]
+filters = ["INTERNATIONAL_TRADE"]
+available = "country_exists = IDN"
+bypass = "has_global_flag = dsa_dsp_ohio_river_settled"
+ai = 10
+reward = """
+IDN = { country_event = { id = dsa_kty.24 days = 1 } }
+custom_effect_tooltip = dsa_tt_kty_offer_idn
+"""
+
+[[focus]]
+id = "dsa_kty_delegates_to_columbus"
+name = "Delegates to Columbus"
+desc = "Ohio has proclaimed a restoration of the Union at Columbus, without Washington's caretakers. Kentucky shared a corps area with Ohio for fifteen years. Send delegates."
+icon = "GFX_focus_ARG_the_buenos_aires_conference"
+x = 99
+y = 4
+requires = ["dsa_kty_seven_neighbours"]
+filters = ["INTERNATIONAL_TRADE"]
+available = """
+country_exists = OHI
+OHI = { has_country_flag = dsa_columbus_restoration }
+NOT = { has_country_flag = dsa_recognises_washington }
+NOT = { has_country_flag = dsa_recognises_columbus }
+"""
+bypass = "has_country_flag = dsa_recognises_columbus"
+ai = 5
+reward = """
+dsa_col_recognise = yes
+custom_effect_tooltip = dsa_tt_kty_columbus
+"""

@@ -1,0 +1,419 @@
+add_namespace = dsa_kty
+
+country_event = {
+	id = dsa_kty.1
+	title = dsa_kty.1.t
+	desc = dsa_kty.1.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_kty.1.a
+		ai_chance = { base = 60 }
+		add_political_power = -60
+		add_stability = 0.03
+		add_to_variable = { var = dsa_mv_business_federation value = -3 }
+	}
+	option = {
+		name = dsa_kty.1.b
+		ai_chance = { base = 40 }
+		add_political_power = -20
+		add_stability = -0.02
+		add_to_variable = { var = dsa_mv_share_our_wealth value = 3 }
+		add_to_variable = { var = dsa_mv_business_federation value = 2 }
+	}
+}
+
+country_event = {
+	id = dsa_kty.2
+	title = dsa_kty.2.t
+	desc = dsa_kty.2.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+	option = {
+		name = dsa_kty.2.a
+		ai_chance = { base = 40 }
+		add_political_power = -50
+		add_popularity = { ideology = democratic popularity = 0.03 }
+	}
+	option = {
+		name = dsa_kty.2.b
+		ai_chance = { base = 50 }
+		add_political_power = 25
+		add_stability = -0.02
+	}
+	option = {
+		name = dsa_kty.2.c
+		ai_chance = { base = 10 }
+		dsa_kty_henry_denhardt_arrives = yes
+		set_country_flag = dsa_kty_denhardt_recalled
+		add_popularity = { ideology = fascism popularity = 0.03 }
+	}
+}
+
+country_event = {
+	id = dsa_kty.3
+	title = dsa_kty.3.t
+	desc = dsa_kty.3.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = dsa_kty_denhardt_recalled
+		has_character = dsa_kty_henry_denhardt
+	}
+	option = {
+		name = dsa_kty.3.a
+		ai_chance = { base = 60 }
+		retire_character = dsa_kty_henry_denhardt
+		add_stability = -0.02
+	}
+	option = {
+		name = dsa_kty.3.b
+		ai_chance = { base = 40 }
+		retire_character = dsa_kty_henry_denhardt
+		add_political_power = -25
+		add_popularity = { ideology = fascism popularity = 0.02 }
+	}
+}
+
+country_event = {
+	id = dsa_kty.4
+	title = dsa_kty.4.t
+	desc = dsa_kty.4.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_kty.4.a
+		ai_chance = { base = 30 }
+		add_political_power = -50
+		add_to_variable = { var = dsa_mv_civil_rights value = 4 }
+		add_to_variable = { var = dsa_mv_far_right value = 4 }
+	}
+	option = {
+		name = dsa_kty.4.b
+		ai_chance = { base = 40 }
+		add_political_power = -25
+		add_to_variable = { var = dsa_mv_civil_rights value = 2 }
+	}
+	option = {
+		name = dsa_kty.4.c
+		ai_chance = { base = 30 }
+		add_stability = -0.03
+		add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+		add_to_variable = { var = dsa_mv_far_right value = 3 }
+	}
+}
+
+country_event = {
+	id = dsa_kty.5
+	title = dsa_kty.5.t
+	desc = dsa_kty.5.d
+	picture = GFX_report_event_generic_ruins
+	is_triggered_only = yes
+	option = {
+		name = dsa_kty.5.a
+		ai_chance = { base = 50 }
+		add_political_power = -60
+		add_stability = 0.02
+		army_experience = 5
+	}
+	option = {
+		name = dsa_kty.5.b
+		ai_chance = { base = 25 }
+		add_political_power = -20
+		add_stability = -0.04
+	}
+	option = {
+		name = dsa_kty.5.c
+		trigger = {
+			OR = { country_exists = IDN country_exists = OHI }
+		}
+		ai_chance = { base = 25 }
+		add_political_power = -25
+		every_country = {
+			limit = { OR = { tag = IDN tag = OHI } NOT = { has_war_with = ROOT } }
+			country_event = { id = dsa_kty.25 days = 1 }
+		}
+	}
+}
+
+country_event = {
+	id = dsa_kty.6
+	title = dsa_kty.6.t
+	desc = dsa_kty.6.d
+	picture = GFX_report_event_tank_factory
+	is_triggered_only = yes
+	trigger = {
+		NOT = { has_completed_focus = dsa_kty_first_armored_division }
+		controls_state = 1158
+	}
+	option = {
+		name = dsa_kty.6.a
+		ai_chance = { base = 60 }
+		army_experience = 15
+		add_political_power = -50
+	}
+	option = {
+		name = dsa_kty.6.b
+		ai_chance = { base = 40 }
+		add_political_power = 25
+		add_war_support = -0.02
+	}
+}
+
+country_event = {
+	id = dsa_kty.7
+	title = dsa_kty.7.t
+	desc = dsa_kty.7.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	trigger = {
+		has_war = yes
+	}
+	option = {
+		name = dsa_kty.7.a
+		ai_chance = { base = 60 }
+		add_political_power = -50
+		random_owned_controlled_state = { add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		add_stability = -0.02
+	}
+	option = {
+		name = dsa_kty.7.b
+		ai_chance = { base = 40 }
+		add_political_power = 25
+		add_war_support = -0.03
+	}
+}
+
+country_event = {
+	id = dsa_kty.8
+	title = dsa_kty.8.t
+	desc = dsa_kty.8.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+	option = {
+		name = dsa_kty.8.a
+		ai_chance = { base = 50 }
+		add_political_power = -40
+		add_stability = 0.03
+		add_to_variable = { var = dsa_mv_industrial_unions value = 3 }
+	}
+	option = {
+		name = dsa_kty.8.b
+		ai_chance = { base = 50 }
+		add_political_power = 30
+		add_stability = -0.02
+	}
+}
+
+country_event = {
+	id = dsa_kty.9
+	title = dsa_kty.9.t
+	desc = dsa_kty.9.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = dsa_kty.9.a
+		ai_chance = { base = 60 }
+		add_timed_idea = { idea = dsa_kty_british_credit_spirit days = 730 }
+		if = {
+			limit = { country_exists = ENG }
+			ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_kty_london_credit } }
+		}
+	}
+	option = {
+		name = dsa_kty.9.b
+		ai_chance = { base = 40 }
+		add_political_power = 25
+		add_war_support = 0.02
+	}
+}
+
+country_event = {
+	id = dsa_kty.10
+	title = dsa_kty.10.t
+	desc = dsa_kty.10.d
+	picture = GFX_report_event_usa_election_generic
+	is_triggered_only = yes
+	trigger = {
+		has_government = democratic
+		has_character = dsa_kty_happy_chandler
+		NOT = { has_country_flag = dsa_kty_term_lifted }
+	}
+	option = {
+		name = dsa_kty.10.a
+		ai_chance = { base = 60 }
+		add_country_leader_role = {
+			character = dsa_kty_keen_johnson
+			promote_leader = yes
+			country_leader = { ideology = liberalism }
+		}
+		retire_character = dsa_kty_happy_chandler
+		custom_effect_tooltip = dsa_tt_kty_chandler_home
+		add_stability = 0.02
+	}
+	option = {
+		name = dsa_kty.10.b
+		ai_chance = { base = 25 }
+		dsa_kty_king_swope_arrives = yes
+		promote_character = dsa_kty_king_swope
+		retire_character = dsa_kty_happy_chandler
+		custom_effect_tooltip = dsa_tt_kty_chandler_home
+		add_stability = -0.02
+	}
+	option = {
+		name = dsa_kty.10.c
+		ai_chance = { base = 15 }
+		set_country_flag = dsa_kty_term_lifted
+		add_stability = -0.10
+		add_popularity = { ideology = democratic popularity = -0.05 }
+	}
+}
+
+country_event = {
+	id = dsa_kty.20
+	title = dsa_kty.20.t
+	desc = dsa_kty.20.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+	option = {
+		name = dsa_kty.20.a
+		trigger = {
+			FROM = { exists = yes }
+		}
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.5 dsa_ideology_differs_from_from = yes }
+			modifier = { factor = 0.3 has_war_with = FROM }
+		}
+		add_political_power = 50
+		army_experience = -5
+		add_opinion_modifier = { target = FROM modifier = dsa_kty_cavalry_bargain }
+		FROM = {
+			army_experience = 15
+			add_opinion_modifier = { target = ROOT modifier = dsa_kty_cavalry_bargain }
+			country_event = { id = dsa_kty.30 days = 1 }
+		}
+	}
+	option = {
+		name = dsa_kty.20.b
+		ai_chance = { base = 50 }
+		add_war_support = 0.02
+		FROM = { country_event = { id = dsa_kty.31 days = 1 } }
+	}
+}
+
+country_event = {
+	id = dsa_kty.23
+	title = dsa_kty.23.t
+	desc = dsa_kty.23.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_kty.23.a
+		trigger = {
+			FROM = { exists = yes }
+		}
+		ai_chance = {
+			base = 60
+			modifier = { factor = 0.5 dsa_ideology_differs_from_from = yes }
+			modifier = { factor = 0.3 has_war_with = FROM }
+		}
+		diplomatic_relation = { country = FROM relation = non_aggression_pact active = yes }
+		add_opinion_modifier = { target = FROM modifier = dsa_kty_byrd_pact }
+		FROM = {
+			add_opinion_modifier = { target = ROOT modifier = dsa_kty_byrd_pact }
+			country_event = { id = dsa_kty.30 days = 1 }
+		}
+	}
+	option = {
+		name = dsa_kty.23.b
+		ai_chance = { base = 40 }
+		FROM = { country_event = { id = dsa_kty.31 days = 1 } }
+	}
+}
+
+country_event = {
+	id = dsa_kty.24
+	title = dsa_kty.24.t
+	desc = dsa_kty.24.d
+	picture = GFX_report_event_generic_sign_treaty3
+	is_triggered_only = yes
+	option = {
+		name = dsa_kty.24.a
+		trigger = {
+			FROM = { exists = yes }
+		}
+		ai_chance = {
+			base = 60
+			modifier = { factor = 1.5 has_country_flag = dsa_agenda_survive }
+			modifier = { factor = 0.5 dsa_ideology_differs_from_from = yes }
+			modifier = { factor = 0.3 has_war_with = FROM }
+		}
+		diplomatic_relation = { country = FROM relation = non_aggression_pact active = yes }
+		add_opinion_modifier = { target = FROM modifier = dsa_kty_river_commission_op }
+		set_global_flag = { flag = dsa_dsp_ohio_river_settled value = 1 days = 1095 }
+		FROM = {
+			add_opinion_modifier = { target = ROOT modifier = dsa_kty_river_commission_op }
+			country_event = { id = dsa_kty.30 days = 1 }
+		}
+	}
+	option = {
+		name = dsa_kty.24.b
+		ai_chance = { base = 40 }
+		add_war_support = 0.02
+		FROM = { country_event = { id = dsa_kty.31 days = 1 } }
+	}
+}
+
+country_event = {
+	id = dsa_kty.25
+	title = dsa_kty.25.t
+	desc = dsa_kty.25.d
+	picture = GFX_report_event_generic_ruins
+	is_triggered_only = yes
+	option = {
+		name = dsa_kty.25.a
+		trigger = {
+			FROM = { exists = yes }
+		}
+		ai_chance = {
+			base = 60
+			modifier = { factor = 0.3 has_war_with = FROM }
+		}
+		add_political_power = -25
+		FROM = {
+			add_opinion_modifier = { target = ROOT modifier = dsa_kty_flood_boats }
+			add_stability = 0.02
+			country_event = { id = dsa_kty.30 days = 1 }
+		}
+	}
+	option = {
+		name = dsa_kty.25.b
+		ai_chance = { base = 40 }
+		FROM = { country_event = { id = dsa_kty.31 days = 1 } }
+	}
+}
+
+country_event = {
+	id = dsa_kty.30
+	title = dsa_kty.30.t
+	desc = dsa_kty.30.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = dsa_kty.30.a
+		add_stability = 0.01
+	}
+}
+
+country_event = {
+	id = dsa_kty.31
+	title = dsa_kty.31.t
+	desc = dsa_kty.31.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+	option = {
+		name = dsa_kty.31.a
+		add_war_support = 0.01
+	}
+}
