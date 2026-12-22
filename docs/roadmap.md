@@ -20,7 +20,7 @@ section 10.
 
 ## 0.7: the regional map (in progress)
 
-Built on four branches, none tested in game yet:
+Built on four branches and merged into `dev/0.7.0` on 21 December 2026, none tested in game yet:
 
 | Work | Branch | Design |
 | --- | --- | --- |
@@ -30,7 +30,7 @@ Built on four branches, none tested in game yet:
 | The first unique tree: Texas, and `shared_focus` support in the generator | `claude/dev-0-7-texas-tree-b7fce7` | design/TEX_tree.md |
 | Mexico and Canada research (dossiers and a foreign disputes design, nothing built) | `claude/dev-0-7-mexico-canada-f00503` | design/foreign.md |
 
-**To finish:** merge the branches into `dev/0.7.0`; observer runs. **New targets:** zero to two secessions per run;
+**To finish:** observer runs. **New targets:** zero to two secessions per run;
 some annexation or subjugation after 1940 but no state holding more than a quarter of the lower 48 by 1945; dispute
 wars still two to three a year; the Compact no longer turning border wars continental. Watch the world-war fronts
 between states in the Allies and the Axis, which the one-year limit does not cover.
