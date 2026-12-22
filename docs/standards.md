@@ -158,7 +158,7 @@ Every tree covers these five areas. Names and content vary; the areas do not.
 | The Guard question (who commands the Guard, and what it will do) | Every state |
 | Farm unrest | Plains and Midwest states |
 | Machine politics (a boss behind the governor) | Missouri, New Jersey, Tennessee, Illinois and others |
-| Inherited federal installations (bases, yards, arsenals) | Every state that holds one |
+| Inherited federal installations (bases, yards, arsenals) | Every state that holds one; see [design/installations.md](design/installations.md) |
 
 - Custom interface screens only when a mechanic cannot be shown with decisions and spirits.
 
