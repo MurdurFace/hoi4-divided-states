@@ -1,0 +1,185 @@
+# Events for the New York focus tree (data/focus/NYK.toml; docs/design/NYK_tree.md section 4). FROM is the country
+# that sent the event. Two historical events, moved here from data/history/NYK.toml (its events 3 and 4), are dated
+# from game start; the others come from focuses. The harbour compact goes to New Jersey, whose player always decides;
+# ai_chance only steers the AI. Movement strengths are the variables dsa_mv_<id> (docs/design/movements.md); the
+# machine effects are in tools/machines.py (docs/design/machines.md).
+
+namespace = "dsa_nyk"
+
+[[on_action]]
+hook = "on_startup"
+effect = """
+if = {
+	limit = { country_exists = NYK }
+	NYK = {
+		country_event = { id = dsa_nyk.1 days = 169 }
+		country_event = { id = dsa_nyk.2 days = 196 }
+	}
+}
+"""
+
+# ---- The People against Luciano: 18 June 1936 (NYK dossier sections 5 and 6; source 46) ----
+
+[[event]]
+n = 1
+title = "The People against Luciano"
+desc = "Lucky Luciano has been sentenced to thirty to fifty years. It is the first great prize for Thomas Dewey, the young special prosecutor the governor set on the Manhattan rackets last year. Dewey wants more men and more money to go after the rest of the rackets, and the men who protect them. Tammany's district leaders have begun to ask who is next."
+picture = "GFX_report_event_generic_parliament"
+trigger = "NOT = { has_completed_focus = dsa_nyk_close_the_prosecutors_office }"
+
+[[event.option]]
+name = "Give Dewey what he asks. Clean out the rackets."
+ai_chance = 55
+effect = """
+add_political_power = -50
+add_stability = 0.03
+dsa_machine_expose = yes
+dsa_machine_expose = yes
+"""
+
+[[event.option]]
+name = "One conviction makes the point. Wind the office down."
+trigger = "NOT = { has_completed_focus = dsa_nyk_special_prosecutor }"
+ai_chance = 45
+effect = """
+add_political_power = 25
+add_stability = -0.02
+dsa_machine_feed = yes
+"""
+
+# ---- A Party for Labor: summer 1936 (NYK dossier sections 5 and 6; source 22) ----
+
+[[event]]
+n = 2
+title = "A Party for Labor"
+desc = "The leaders of the garment unions, David Dubinsky of the Ladies' Garment Workers and Sidney Hillman of the Amalgamated, have met at the Brevoort Hotel and founded the American Labor Party, with Luigi Antonini as its first state chairman. They will run their own line on the ballot, and they ask the governing party whether it wants their votes as partners or as rivals."
+picture = "GFX_report_event_gathering_protest"
+trigger = "has_government = democratic"
+
+[[event.option]]
+name = "Partners. Give them a place in the government."
+ai_chance = 55
+effect = """
+add_political_power = -25
+add_popularity = { ideology = democratic popularity = 0.03 }
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+subtract_from_variable = { var = dsa_mv_business_federation value = 4 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Rivals. We do not share our ticket with the unions."
+ai_chance = 45
+effect = """
+add_political_power = 25
+add_to_variable = { var = dsa_mv_industrial_unions value = 2 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_communist_left value = 3 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- Harlem Again: a year after Shelve the Report (invented; after the 1943 riot, NYK section 6, unverified) ----
+
+[[event]]
+n = 3
+title = "Harlem Again"
+desc = "A rumour that the police have killed a boy, the same rumour as last time, has brought Harlem into the streets again. Shop windows are going in along 125th Street. The report that said why it happened the first time is still in its drawer."
+picture = "GFX_report_event_generic_riot"
+trigger = "has_idea = dsa_nyk_shelved_report_spirit"
+
+[[event.option]]
+name = "Send in the police, and clear the streets."
+ai_chance = 50
+effect = """
+add_stability = -0.05
+add_to_variable = { var = dsa_mv_communist_left value = 3 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Take the report out of the drawer. Promise what it asked."
+ai_chance = 50
+effect = """
+add_political_power = -50
+remove_ideas = dsa_nyk_shelved_report_spirit
+"""
+
+# ---- The Free City: a month after The Assembly's Terms (NYK dossier section 5; source 34) ----
+
+[[event]]
+n = 4
+title = "The Free City"
+desc = "Fernando Wood wanted New York City to leave the Union in 1861 and stand alone as a free city, Tri-Insula. City Hall's friends have dug the speech out of the library, and the Tammany clubs and the Fusion men are reading it aloud together, which nobody can remember happening before."
+picture = "GFX_report_event_generic_rally"
+trigger = "has_idea = dsa_nyk_city_disarmed_spirit"
+
+[[event.option]]
+name = "The city is New York's. Hold it."
+ai_chance = 60
+effect = """
+add_war_support = 0.02
+add_stability = -0.03
+"""
+
+[[event.option]]
+name = "Give City Hall back its charter."
+ai_chance = 40
+effect = """
+add_political_power = -75
+remove_ideas = dsa_nyk_city_disarmed_spirit
+"""
+
+# ---- A harbour compact (offer from A Harbour Compact; the Hudson Waterfront dispute, data/disputes.toml) ----
+
+[[event]]
+n = 5
+title = "New York Proposes a Harbour Compact"
+desc = "Albany proposes to settle the harbour by compact: one authority for the piers, the rail yards and the tunnels on both shores, a line down the middle of the Hudson that both states sign, and an end to New York's claims on the Jersey waterfront. The railroads say it should have been done years ago. Hague's men say they will want to see the patronage clauses."
+picture = "GFX_report_event_generic_handshake"
+
+[[event.option]]
+name = "Sign the compact."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 60
+modifier = { factor = 2 has_country_flag = dsa_agenda_survive }
+modifier = { factor = 0.3 has_country_flag = dsa_agenda_expand }
+modifier = { factor = 0 has_war_with = FROM }
+"""
+effect = """
+set_global_flag = { flag = dsa_dsp_hudson_waterfront_settled value = 1 days = 1095 }
+add_opinion_modifier = { target = FROM modifier = dsa_nyk_harbour_partners }
+FROM = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_nyk_harbour_partners }
+	country_event = { id = dsa_nyk.6 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "Our shore is our own. We will not share it with New York."
+ai_chance = 40
+effect = "FROM = { country_event = { id = dsa_nyk.7 days = 1 } }"
+
+[[event]]
+n = 6
+title = "New Jersey Signs the Harbour Compact"
+desc = "Trenton has signed. One authority will run the harbour on both shores, and the line down the Hudson is drawn by both states' hands."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "One harbour, two states."
+effect = "add_stability = 0.02"
+
+[[event]]
+n = 7
+title = "New Jersey Refuses the Harbour Compact"
+desc = "Trenton will not sign. The Jersey waterfront stays in dispute, and the ships go on paying two sets of fees."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Then the harbour stays divided."
+effect = "add_war_support = 0.03"

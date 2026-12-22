@@ -1,0 +1,165 @@
+add_namespace = dsa_nyk
+
+country_event = {
+	id = dsa_nyk.1
+	title = dsa_nyk.1.t
+	desc = dsa_nyk.1.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = {
+		NOT = { has_completed_focus = dsa_nyk_close_the_prosecutors_office }
+	}
+	option = {
+		name = dsa_nyk.1.a
+		ai_chance = { base = 55 }
+		add_political_power = -50
+		add_stability = 0.03
+		dsa_machine_expose = yes
+		dsa_machine_expose = yes
+	}
+	option = {
+		name = dsa_nyk.1.b
+		trigger = {
+			NOT = { has_completed_focus = dsa_nyk_special_prosecutor }
+		}
+		ai_chance = { base = 45 }
+		add_political_power = 25
+		add_stability = -0.02
+		dsa_machine_feed = yes
+	}
+}
+
+country_event = {
+	id = dsa_nyk.2
+	title = dsa_nyk.2.t
+	desc = dsa_nyk.2.d
+	picture = GFX_report_event_gathering_protest
+	is_triggered_only = yes
+	trigger = {
+		has_government = democratic
+	}
+	option = {
+		name = dsa_nyk.2.a
+		ai_chance = { base = 55 }
+		add_political_power = -25
+		add_popularity = { ideology = democratic popularity = 0.03 }
+		add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+		clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+		subtract_from_variable = { var = dsa_mv_business_federation value = 4 }
+		clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+		dsa_movements_update_drift = yes
+	}
+	option = {
+		name = dsa_nyk.2.b
+		ai_chance = { base = 45 }
+		add_political_power = 25
+		add_to_variable = { var = dsa_mv_industrial_unions value = 2 }
+		clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+		add_to_variable = { var = dsa_mv_communist_left value = 3 }
+		clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+		dsa_movements_update_drift = yes
+	}
+}
+
+country_event = {
+	id = dsa_nyk.3
+	title = dsa_nyk.3.t
+	desc = dsa_nyk.3.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+	trigger = {
+		has_idea = dsa_nyk_shelved_report_spirit
+	}
+	option = {
+		name = dsa_nyk.3.a
+		ai_chance = { base = 50 }
+		add_stability = -0.05
+		add_to_variable = { var = dsa_mv_communist_left value = 3 }
+		clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+		dsa_movements_update_drift = yes
+	}
+	option = {
+		name = dsa_nyk.3.b
+		ai_chance = { base = 50 }
+		add_political_power = -50
+		remove_ideas = dsa_nyk_shelved_report_spirit
+	}
+}
+
+country_event = {
+	id = dsa_nyk.4
+	title = dsa_nyk.4.t
+	desc = dsa_nyk.4.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	trigger = {
+		has_idea = dsa_nyk_city_disarmed_spirit
+	}
+	option = {
+		name = dsa_nyk.4.a
+		ai_chance = { base = 60 }
+		add_war_support = 0.02
+		add_stability = -0.03
+	}
+	option = {
+		name = dsa_nyk.4.b
+		ai_chance = { base = 40 }
+		add_political_power = -75
+		remove_ideas = dsa_nyk_city_disarmed_spirit
+	}
+}
+
+country_event = {
+	id = dsa_nyk.5
+	title = dsa_nyk.5.t
+	desc = dsa_nyk.5.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_nyk.5.a
+		trigger = {
+			FROM = { exists = yes }
+		}
+		ai_chance = {
+			base = 60
+			modifier = { factor = 2 has_country_flag = dsa_agenda_survive }
+			modifier = { factor = 0.3 has_country_flag = dsa_agenda_expand }
+			modifier = { factor = 0 has_war_with = FROM }
+		}
+		set_global_flag = { flag = dsa_dsp_hudson_waterfront_settled value = 1 days = 1095 }
+		add_opinion_modifier = { target = FROM modifier = dsa_nyk_harbour_partners }
+		FROM = {
+			add_opinion_modifier = { target = ROOT modifier = dsa_nyk_harbour_partners }
+			country_event = { id = dsa_nyk.6 days = 1 }
+		}
+	}
+	option = {
+		name = dsa_nyk.5.b
+		ai_chance = { base = 40 }
+		FROM = { country_event = { id = dsa_nyk.7 days = 1 } }
+	}
+}
+
+country_event = {
+	id = dsa_nyk.6
+	title = dsa_nyk.6.t
+	desc = dsa_nyk.6.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = dsa_nyk.6.a
+		add_stability = 0.02
+	}
+}
+
+country_event = {
+	id = dsa_nyk.7
+	title = dsa_nyk.7.t
+	desc = dsa_nyk.7.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_nyk.7.a
+		add_war_support = 0.03
+	}
+}
