@@ -40,6 +40,7 @@ You need Hearts of Iron IV (the generator reads the game's own files) and Python
 ```
 python tools/generate.py      # build mod/ from data/ and your game install
 python tools/check.py         # validate; this also runs on every push and pull request
+python tools/check_script.py  # check how the script uses the game's effects and triggers; needs the game
 python tools/install_dev.py   # once: make the local copy appear in the launcher
 ```
 

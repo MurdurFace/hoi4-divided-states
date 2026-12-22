@@ -33,6 +33,10 @@ def main() -> None:
     if chk.returncode:
         problems.append("tools/check.py failed:\n" + chk.stdout[-2000:])
 
+    script = run([sys.executable, "tools/check_script.py"])
+    if script.returncode:
+        problems.append("tools/check_script.py failed:\n" + (script.stdout + script.stderr)[-2000:])
+
     tags = run(["git", "tag", "--list", "v*"]).stdout.split()
     if f"v{version}" in tags:
         problems.append(f"Version {version} was already released (git tag v{version}); raise mod_version in data/nations.toml")

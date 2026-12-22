@@ -244,11 +244,12 @@ border beside it (81 to 87), and the agendas moved right by 25 (90 to 108).
 
 ## 7. Not in this tree, written down for later
 
-- **Events from TEX section 10** (hot oil on the Sabine, New London, the pecan shellers, Pappy O'Daniel, the
-  Grovey petition, the mob events) and **the Allowable mechanic** belong in a Texas events and decisions pass.
+- **Dated events:** the Exposition, New London, the San Antonio auditorium, Beaumont and Texas City were built for 0.10
+  ([data/history/TEX.toml](../../data/history/TEX.toml)). The rest of TEX section 10 (hot oil on the Sabine, the Grovey
+  petition) and **the Allowable mechanic** belong in a Texas events and decisions pass.
   This tree adds only the two cross-nation offer events (Denison, the Chamizal).
-- **Real leaders after a change of government** (Ferguson, O'Daniel, Stevenson; a committee for the fascist and
-  communist paths) need character definitions and portraits; the paths leave the leader to the game for now.
+- **Real leaders after a change of government** were built for 0.10 ([data/characters/TEX.toml](../../data/characters/TEX.toml)):
+  Ferguson, then O'Daniel; Vance Muse; Homer Brooks. They still need portraits.
 - **The Centennial Year still has no expiry** except through the Exposition focus; a dated removal belongs with
   the events pass.
 - **Disputes (consolidation session).** The Bridge at Denison would be better as a real settlement of the
