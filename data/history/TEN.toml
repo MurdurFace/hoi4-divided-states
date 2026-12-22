@@ -1,0 +1,189 @@
+# Historical events for Tennessee, from docs/research/us/TEN.md section 6 (design: docs/design/events.md).
+# Elections, primaries and Senate appointments are left to tools/politics.py, and Browning's quarrel with Crump
+# over the Shelby vote with them. Left out: the 109th Cavalry's change of command, the power company's Supreme Court
+# case, the Guard's induction, the Army's camps and manoeuvres, Holston, Milan and Oak Ridge (the Union's and the
+# war's), and the 1943 poll tax repeal (struck down by the court, better left to the franchise focus branch).
+
+tag = "TEN"
+
+# ---- The great flood at Memphis: January 1937 ----
+
+[[event]]
+n = 1
+date = "1937-01-22"
+spread = 10
+source = "TEN section 6, January 1937: the great flood; the Guard on relief duty around Memphis [38]; section 4: the 117th Infantry on flood relief around Memphis in January 1937 [38]"
+adapted = "No federal relief or Army engineers; the Guard is all the state has."
+title = "The River at Memphis"
+desc = "The great flood has reached the country around Memphis. The 117th Infantry is already on relief duty there, and more of the Guard could follow, if the state will pay for it."
+picture = "GFX_report_event_generic_ruins"
+
+[[event.option]]
+name = "Send the whole Guard west and pay for it from the treasury."
+ai_chance = 60
+effect = """
+add_political_power = -50
+add_stability = 0.02
+army_experience = 5
+"""
+
+[[event.option]]
+name = "The 117th will do. Memphis has money of its own."
+ai_chance = 40
+effect = """
+add_political_power = 20
+add_stability = -0.03
+"""
+
+# ---- Trouble at Alcoa: 7 July 1937 ----
+
+[[event]]
+n = 2
+date = "1937-07-07"
+source = "TEN section 6, 7 to 14 July 1937: strike at Alcoa; company police clash with strikers; Browning sends the Guard; section 4: the 1st Battalion, 117th Infantry, on riot duty at Alcoa [29][38]"
+adapted = "The governor need not be Browning, so the text names no one; with no federal labour law the strikers have no board to appeal to."
+trigger = "NOT = { has_government = communism }"
+title = "Trouble at Alcoa"
+desc = "The aluminium workers at Alcoa in Blount County have struck, and the company's police have clashed with the strikers. The 1st Battalion of the 117th Infantry can be at the works within a day. What it is sent to do is for the governor to say."
+picture = "GFX_report_event_generic_strike"
+
+[[event.option]]
+name = "Send the battalion, to keep the peace and nothing more."
+ai_chance = 50
+movements = { industrial_unions = 3 }
+effect = """
+add_political_power = -25
+add_stability = -0.02
+"""
+
+[[event.option]]
+name = "Send the battalion to open the gates for the company."
+ai_chance = 30
+movements = { industrial_unions = -4, communist_left = 3, business_federation = 3 }
+effect = """
+add_stability = -0.03
+add_war_support = 0.02
+"""
+
+[[event.option]]
+name = "Call both sides to Nashville and mediate."
+ai_chance = 20
+movements = { industrial_unions = 5, business_federation = -4 }
+effect = "add_political_power = -50"
+
+# ---- A letter from Chattanooga: December 1938 ----
+
+[[event]]
+n = 3
+date = "1938-12-15"
+spread = 10
+source = "TEN section 6, December 1938: Christians announces his revolution in Chattanooga; section 2: the Crusader White Shirts, 10,000 claimed members with no sign of meetings, the plan to cut Chattanooga's power and seize the town [22][23]"
+adapted = "The real plan was timed to a visit by President Roosevelt, who is never president here; the dossier suggests no occasion is needed, and the text gives none."
+trigger = "NOT = { has_government = fascism }"
+title = "A Letter from Chattanooga"
+desc = "George W. Christians, a Chattanooga grouting contractor who leads the Crusader White Shirts, has announced a revolution. He talks of cutting the city's power and seizing the town, and of personal leadership, force and nationalism. He once claimed ten thousand members; a reporter who went looking found no sign of a meeting. The Chattanooga police ask what they should do with him."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Arrest him for sedition and make an example of him."
+ai_chance = 50
+movements = { far_right = -4 }
+effect = """
+add_political_power = -25
+add_stability = 0.01
+"""
+
+[[event.option]]
+name = "He is a crank with a letterhead. Let the papers laugh at him."
+ai_chance = 50
+movements = { far_right = 3 }
+effect = "add_political_power = 15"
+
+# ---- Elbert Williams: 23 June 1940 ----
+
+[[event]]
+n = 4
+date = "1940-06-23"
+source = "TEN section 6, June 1940: Elbert Williams murdered at Brownsville; section 9 and verification: a founder of the Brownsville NAACP branch (12 June 1939), taken from his home on 20 June 1940 by a group led by the sheriff, Tip Hunter, after members tried to register to vote; his body found in the Hatchie River three days later; no prosecution [52]"
+adapted = "The real inquiries were state and federal; here only the state's remains."
+trigger = "NOT = { has_government = fascism }"
+title = "The Body in the Hatchie River"
+desc = "The body of Elbert Williams has been taken from the Hatchie River near Brownsville. Three days ago he was taken from his home by a group led by the sheriff, Tip Hunter. Williams was a founder of the Brownsville branch of the NAACP, whose members had tried to register to vote. The branch asks the state to investigate the sheriff."
+picture = "GFX_report_event_generic_funeral"
+
+[[event.option]]
+name = "Send state investigators to Brownsville and bring charges."
+ai_chance = 40
+movements = { civil_rights = 6, far_right = 4 }
+effect = """
+add_political_power = -50
+add_stability = -0.02
+"""
+
+[[event.option]]
+name = "Leave it to the county."
+ai_chance = 60
+movements = { civil_rights = 4, far_right = 2 }
+effect = "add_stability = -0.02"
+
+# ---- Columbia: 26 February 1946 ----
+
+[[event]]
+n = 5
+date = "1946-02-26"
+source = "TEN section 6, 25 to 28 February 1946: at Columbia a white mob gathers after a fight in a shop, Black residents arm to defend their district, four policemen are wounded; at dawn on 26 February the Highway Patrol wrecks the Black business street and arrests more than a hundred; two prisoners shot dead in custody on 28 February [54][66]"
+adapted = "The event fires on the morning of 26 February, when the patrol is in the town and the state can still restrain it."
+trigger = "NOT = { has_government = fascism }"
+title = "Columbia"
+desc = "After a fight in a shop in Columbia yesterday a white mob gathered, and the Black residents armed to defend their district. Four policemen were wounded in the night. At dawn the Highway Patrol went into the Black business street; the reports say it has wrecked the shops and arrested more than a hundred people. The patrol's commanders ask for orders."
+picture = "GFX_report_event_generic_riot"
+
+[[event.option]]
+name = "Pull the patrol back, protect the prisoners, and send the Guard to keep the mob out."
+ai_chance = 40
+movements = { civil_rights = 5, far_right = 5 }
+effect = """
+add_political_power = -50
+add_stability = -0.02
+"""
+
+[[event.option]]
+name = "Let the patrol finish what it started."
+ai_chance = 60
+movements = { civil_rights = 6, far_right = 3 }
+effect = "add_stability = -0.04"
+
+# ---- The Battle of Athens: 1 August 1946 ----
+
+[[event]]
+n = 6
+date = "1946-08-01"
+source = "TEN section 6, 1 to 2 August 1946: at Athens, McMinn County, returned servicemen besiege the jail to recover ballot boxes from the Cantrell machine, an ally of Crump, and win the county [55]; section 9: the shooting of Black voter Tom Gillespie at Athens [55]"
+adapted = "Fires only where county machines can still steal a count, that is under an elected government."
+trigger = """
+OR = {
+	has_government = democratic
+	has_government = neutrality
+}
+"""
+title = "The Battle of Athens"
+desc = "In McMinn County the ballot boxes are in the jail at Athens, held by the Cantrell machine, and returned servicemen have laid siege to the jail to take them back. A Black voter, Tom Gillespie, has been shot. The machine's men ask for the Guard."
+picture = "GFX_report_event_generic_riot"
+
+[[event.option]]
+name = "Hold the Guard back and let the veterans have an honest count."
+ai_chance = 50
+movements = { veterans_legions = 5 }
+effect = """
+add_political_power = -30
+add_stability = -0.02
+"""
+
+[[event.option]]
+name = "Send the Guard to restore the county's officers."
+ai_chance = 50
+movements = { veterans_legions = 3, far_right = 2 }
+effect = """
+add_stability = -0.03
+add_political_power = 25
+"""

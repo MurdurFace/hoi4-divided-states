@@ -1,0 +1,194 @@
+# Historical events for California, from docs/research/us/CAL.md section 6, with detail from sections 2, 3, 5 and
+# 10 (design: docs/design/events.md).
+# Elections are left to tools/politics.py, and the Los Angeles recall of 1938 with them. Left out: fleet and corps
+# area changes of command, the 40th Division's induction, the federal Supreme Court ruling of 1941, Executive Order
+# 9066 (a federal act), and the wartime Zoot Suit Riots and Port Chicago explosion, which depend on the war.
+
+tag = "CAL"
+
+# ---- The border patrol: 3 February 1936 ----
+
+[[event]]
+n = 1
+date = "1936-02-03"
+source = "CAL section 6 and 5, 3 Feb 1936: Chief Davis sends 136 Los Angeles police to 16 entry points on the Arizona, Nevada and Oregon lines; the attorney general calls it illegal; withdrawn after about two months [117][70][60]"
+adapted = "The borders are now national frontiers, so the question is whether the state adopts, tolerates or ends a city police force's private border guard."
+title = "The Border Patrol"
+desc = "Chief James Davis of the Los Angeles police has sent 136 of his officers to sixteen crossings on the Arizona, Nevada and Oregon lines, hundreds of miles outside the city, to turn back poor migrants from the Plains. They are sweeping up people already in the state as well. Attorney General Webb calls it illegal, the papers outside Los Angeles mock it, and the civil liberties lawyers are drafting their suits."
+picture = "GFX_report_event_generic_defensive_preparations"
+
+[[event.option]]
+name = "Make it the state's policy. Send the Highway Patrol to join them."
+ai_chance = 30
+movements = { far_right = 4 }
+effect = """
+add_stability = 0.02
+add_political_power = -25
+add_manpower = -5000
+"""
+
+[[event.option]]
+name = "Say nothing and let the courts sort it out."
+ai_chance = 40
+movements = { far_right = 2 }
+effect = "add_stability = -0.01"
+
+[[event.option]]
+name = "Order the police home. They have no business on the state line."
+ai_chance = 30
+movements = { far_right = -3 }
+effect = """
+add_political_power = -40
+add_stability = -0.02
+"""
+
+# ---- The yeoman and the language student: March 1936 ----
+
+[[event]]
+n = 2
+date = "1936-03-15"
+spread = 10
+source = "CAL section 6, March to July 1936: former Navy yeoman Harry Thompson arrested (March) and convicted (July, 15 years) for selling fleet information at San Pedro to Japanese naval officer Toshio Miyazaki, who fled to Japan [118]"
+adapted = "The fleet at San Pedro is California's now, so the spy was selling the state's secrets and the answer is the state's to give."
+title = "The Yeoman and the Language Student"
+desc = "Harry Thompson, a former yeoman of the fleet, has been arrested for selling information about the ships at San Pedro to a Japanese naval officer, Toshio Miyazaki, who has already fled to Japan. Thompson will be tried this summer. Plainly no one at San Pedro was watching. Japanese Californians, who had nothing to do with it, fear the case will be turned against them."
+picture = "GFX_report_event_merchant_ship_01"
+
+[[event.option]]
+name = "Build a naval intelligence office, and protest to Tokyo."
+ai_chance = 50
+effect = """
+add_political_power = -50
+add_war_support = 0.03
+"""
+
+[[event.option]]
+name = "Try the man and keep the matter quiet."
+ai_chance = 40
+effect = """
+add_political_power = 15
+add_war_support = -0.02
+"""
+
+[[event.option]]
+name = "Let the papers make of it what they will."
+ai_chance = 10
+movements = { far_right = 4 }
+effect = """
+add_war_support = 0.02
+add_stability = -0.03
+"""
+
+# ---- Lettuce strike at Salinas: September 1936 ----
+
+[[event]]
+n = 3
+date = "1936-09-04"
+source = "CAL section 6, 4 Sep to 3 Nov 1936: Salinas lettuce strike; about 3,200 shed workers out; Henry Sanborn coordinates the growers; tear gas on 15 and 16 Sep; citizen deputies called on 17 Sep; Sanborn's reports to Merriam of a Communist invasion false; ends after 61 days with no contract [115]"
+adapted = "No national labour board exists to condemn the police afterwards; the governor's answer to Sanborn's reports is the only check."
+trigger = "NOT = { has_government = communism }"
+title = "Lettuce Strike at Salinas"
+desc = "About 3,200 lettuce shed workers of the Fruit and Vegetable Workers Union are out at Salinas after talks with the Grower-Shipper Vegetable Association failed. The growers have brought in a reserve officer, Colonel Henry Sanborn, to run their side, and his reports to the governor say that Communists are marching on the town. Nobody else has seen them. The sheriff and the mayor are talking of deputising every man between eighteen and forty-five."
+picture = "GFX_report_event_aggressive_farmers"
+
+[[event.option]]
+name = "Believe the colonel and back the citizen deputies."
+ai_chance = 35
+movements = { industrial_unions = -4, communist_left = 3, far_right = 3 }
+effect = """
+add_stability = -0.03
+add_war_support = 0.02
+"""
+
+[[event.option]]
+name = "Send the Guard to keep the peace between them."
+ai_chance = 40
+effect = """
+add_political_power = -25
+add_stability = -0.01
+army_experience = 5
+"""
+
+[[event.option]]
+name = "Press the growers to sign with the union."
+ai_chance = 25
+movements = { industrial_unions = 5, business_federation = -5 }
+effect = "add_political_power = -50"
+
+# ---- The Golden Gate Bridge: 27 May 1937 ----
+
+[[event]]
+n = 4
+date = "1937-05-27"
+source = "CAL section 6 and 3, 27 May 1937: Golden Gate Bridge opens; begun 5 January 1933, paid for by district bonds bought by Giannini [63][27]"
+title = "The Golden Gate Bridge Opens"
+desc = "The Golden Gate Bridge is open. Begun in January 1933, it was paid for by district bonds that nobody would buy until A. P. Giannini's Bank of America took them. Last November the Bay Bridge opened across to Oakland. San Francisco wants a celebration, and the engineers want to know what the state will build next."
+picture = "GFX_report_event_generic_construction_site"
+
+[[event.option]]
+name = "A holiday for all California."
+ai_chance = 50
+effect = """
+add_stability = 0.03
+add_political_power = -40
+"""
+
+[[event.option]]
+name = "Put the crews straight onto the next road."
+ai_chance = 50
+effect = """
+add_political_power = -50
+random_owned_controlled_state = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+"""
+
+# ---- Free Tom Mooney: 1939 ----
+
+[[event]]
+n = 5
+date = "1939-01-20"
+spread = 45
+source = "CAL section 6 and 5, 1939: Tom Mooney, convicted for the 1916 Preparedness Day bombing, pardoned by Olson [10][76]"
+adapted = "The dossier dates the pardon only to 1939. The event does not name the governor, since the election of 1938 may have gone either way."
+trigger = "NOT = { has_government = communism }"
+title = "Free Tom Mooney"
+desc = "Tom Mooney, the labour organiser convicted for the Preparedness Day bombing in San Francisco in 1916, is still in San Quentin. His release has been the standing demand of the left for twenty years. A pardon lies on the governor's desk, and the unions and the employers both wait to see whether it is signed."
+picture = "GFX_report_event_gathering_protest"
+
+[[event.option]]
+name = "Sign the pardon."
+ai_chance = 50
+movements = { industrial_unions = 5, communist_left = -2, business_federation = -4, far_right = 2 }
+effect = "add_political_power = -40"
+
+[[event.option]]
+name = "The courts have spoken. Mooney stays."
+ai_chance = 50
+movements = { industrial_unions = -3, communist_left = 4 }
+effect = "add_stability = -0.02"
+
+# ---- The State of Jefferson: 27 November 1941 ----
+
+[[event]]
+n = 6
+date = "1941-11-27"
+source = "CAL section 6 and 8, 27 Nov 1941: Siskiyou, Del Norte and Modoc counties join four Oregon counties in a mock secession, stopping traffic on US 99 near Yreka; Judge John Childs named governor on 4 December [88]"
+adapted = "Oregon is a separate nation now, so a movement that straddles the line is a frontier question as well as a local protest."
+title = "The State of Jefferson"
+desc = "Men from Siskiyou, Del Norte and Modoc counties, joined by four counties across the line in Oregon, have stopped traffic on Highway 99 near Yreka and declared a State of Jefferson. They mean to name a governor of their own, Judge John Childs, next week. Whether it is a protest or a joke depends on who is asked, but the far north has its grievances, and Oregon's southern counties share them."
+picture = "GFX_report_event_generic_rally"
+
+[[event.option]]
+name = "Send a commission north, and money for its roads."
+ai_chance = 60
+effect = """
+add_political_power = -40
+random_owned_controlled_state = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+"""
+
+[[event.option]]
+name = "Let them have their fun. Sacramento will not dignify it."
+ai_chance = 40
+effect = """
+add_stability = -0.02
+add_political_power = 10
+"""

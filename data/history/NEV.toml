@@ -1,0 +1,179 @@
+# Historical events for Nevada, from docs/research/us/NEV.md section 6 (design: docs/design/events.md).
+# Elections are left to tools/politics.py. Left out: the Civil Aeronautics Act (federal), the Tonopah range transfer,
+# Camp Williston, the Las Vegas airfield, Basic Magnesium and Gabbs, the 1942 air bases, the federal ban on
+# prostitution near bases and Hawthorne's wartime expansion (the Union's war), the Senate successions of 1942 and 1945,
+# and USS Nevada at Bikini (a California ship under the lore).
+# The dam is called Hoover Dam throughout, as the dossier asks.
+
+tag = "NEV"
+
+# ---- The contractors hand over the keys: 1 March 1936 ----
+
+[[event]]
+n = 1
+date = "1936-03-01"
+source = "NEV section 6, 1 March 1936: Six Companies hands the completed dam over, two years early [24]; section 10: with no federal government the handover has nobody to receive it"
+adapted = "The federal government that let the contract in 1931 is gone, so the contractors bring the keys to Carson City. The offer from Los Angeles follows the dossier's design proposal."
+title = "The Contractors Hand Over the Keys"
+desc = "Six Companies has finished Hoover Dam two years early and wants to hand it over, with its last payment. The government that let the contract in 1931 no longer exists. The contractors' men are in Carson City with the keys, and Los Angeles has offered to pay them in our place if it may take a lien on the works."
+picture = "GFX_report_event_generic_construction_site"
+
+[[event.option]]
+name = "Pay the contractors and take the dam."
+ai_chance = 50
+effect = """
+add_political_power = -75
+add_stability = 0.02
+add_war_support = 0.02
+"""
+
+[[event.option]]
+name = "Let Los Angeles pay, and take its lien."
+ai_chance = 35
+effect = """
+add_political_power = 25
+add_war_support = -0.03
+"""
+
+[[event.option]]
+name = "The dam stands on Nevada soil. Take it and pay nobody."
+ai_chance = 15
+movements = { business_federation = -5 }
+effect = """
+add_war_support = 0.03
+add_stability = -0.03
+"""
+
+# ---- Getchell Mine, Inc.: 1936 ----
+
+[[event]]
+n = 2
+date = "1936-05-01"
+spread = 60
+trigger = "NOT = { has_government = communism }"
+source = "NEV section 6, 1936: Getchell Mine, Inc. organised by Noble Getchell and George Wingfield [31]; section 3: claims 35 miles north-east of Winnemucca located 1934 [31]; section 2 and 5: Wingfield's banks fail in 1932 [12]"
+adapted = "Dated only to the year; the day is a guess within 1936. Wingfield's request for a free hand is the state's choice to grant, in keeping with the starting spirit The Wingfield Wreck."
+title = "Wingfield's Gold"
+desc = "Noble Getchell and George Wingfield have organised Getchell Mine, Inc. to work the gold claims located in 1934, 35 miles north-east of Winnemucca. Wingfield's banks failed in 1932 and took the state's machine down with them; now he is rebuilding on gold, and he asks the government for a free hand."
+picture = "GFX_report_event_generic_stock_traders"
+
+[[event.option]]
+name = "Give him his charter and his free hand."
+ai_chance = 55
+movements = { business_federation = 4 }
+effect = """
+add_political_power = 25
+add_stability = -0.02
+"""
+
+[[event.option]]
+name = "A charter, with the state's inspectors on the claims."
+ai_chance = 45
+movements = { business_federation = -3 }
+effect = """
+add_political_power = -25
+add_stability = 0.02
+"""
+
+# ---- The Wai-Pai-Shone cooperative: 1936 ----
+
+[[event]]
+n = 3
+date = "1936-08-01"
+spread = 60
+source = "NEV section 6 and 9, 1936: Alida Bowler organises the Wai-Pai-Shone craft cooperative at the Stewart Indian School; the school's regime and enrolment of 400 to 500 [38]"
+adapted = "Dated only to the year; the day is a guess within 1936. Bowler's real superintendency came with the federal policy of 1934, which the lore removes; as the dossier asks, the school starts under the old regime and she is a reformer the state may appoint. The federal school is now the state's."
+title = "The Stewart School"
+desc = "Alida Bowler, a reformer, asks the government to let Washoe, Paiute and Shoshone families form a craft cooperative, the Wai-Pai-Shone, at the Stewart Indian School, and to end the ban on Native languages there. Four to five hundred children board at the school, in uniform, their hair cut, working the laundry, kitchen and farm without pay."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Appoint her superintendent. Allow the cooperative and the languages."
+ai_chance = 50
+movements = { civil_rights = 4 }
+effect = "add_political_power = -25"
+
+[[event.option]]
+name = "The school will stay as it is."
+ai_chance = 50
+effect = "add_stability = -0.02"
+
+# ---- The generators turn: 11 September 1936 ----
+
+[[event]]
+n = 4
+date = "1936-09-11"
+source = "NEV section 6, 11 September 1936: first power generated at the dam; the first three generators on the Nevada side run by the end of the year [24]"
+adapted = "The power contracts were federal; here Nevada decides where the power goes."
+title = "The Generators Turn"
+desc = "The first generator at Hoover Dam turned today on the Nevada side, and two more will run before the year is out. Where the power goes is now the government's question: to Las Vegas and whatever industry can be brought there, or west to Southern California for cash."
+picture = "GFX_report_event_generic_factory"
+
+[[event.option]]
+name = "Keep the power for Nevada."
+ai_chance = 50
+effect = """
+add_political_power = -50
+random_owned_controlled_state = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+"""
+
+[[event.option]]
+name = "Sell it to California, and fill the treasury."
+ai_chance = 50
+effect = """
+add_political_power = 50
+add_war_support = -0.02
+"""
+
+# ---- Two short lines abandoned: 1938 ----
+
+[[event]]
+n = 5
+date = "1938-04-01"
+spread = 60
+source = "NEV section 6, 1938: the Nevada Central and Eureka Nevada railways abandoned [32]"
+adapted = "Dated only to the year; the day is a guess within 1938. With no federal regulator, abandonment is between the owners and the state."
+title = "The Short Lines Close"
+desc = "The Nevada Central and the Eureka Nevada, two of the short lines still running in the state, are to be abandoned. The towns along them say that without the railways they are finished."
+picture = "GFX_report_event_generic_train"
+
+[[event.option]]
+name = "The state will buy the lines and run them."
+ai_chance = 45
+effect = """
+add_political_power = -50
+add_stability = 0.02
+"""
+
+[[event.option]]
+name = "Let them go. Trucks can carry what is left."
+ai_chance = 55
+effect = "add_stability = -0.02"
+
+# ---- The Senator is resting: 10 November 1940 ----
+
+[[event]]
+n = 6
+date = "1940-11-10"
+trigger = "OR = { has_government = democratic has_government = neutrality }"
+source = "NEV section 6, 5 to 10 November 1940: Key Pittman suffers a heart attack before election day and dies on 10 November; the party had hidden his condition [10]"
+adapted = "With no Senate, Pittman is the state's senior statesman rather than a senator, and his re-election is left out; the concealment of his illness stands."
+title = "The Senator Is Resting"
+desc = "Key Pittman is dead. He suffered a heart attack five days ago, and those around him gave out that he was only resting. Nevada has lost its senior statesman, the man who wrote the Pittman Act and argued Nevada's case for silver, and the papers are asking who knew how ill he was."
+picture = "GFX_report_event_generic_funeral"
+
+[[event.option]]
+name = "Bury him with honours, and ask no questions."
+ai_chance = 60
+effect = """
+add_political_power = -25
+add_stability = 0.02
+"""
+
+[[event.option]]
+name = "Find out who hid it, and why the people were not told."
+ai_chance = 40
+effect = """
+add_political_power = 25
+add_stability = -0.03
+"""

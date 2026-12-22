@@ -1,0 +1,185 @@
+# Historical events for Montana, from docs/research/us/MTA.md section 6 (design: docs/design/events.md).
+# Elections and primaries are left to tools/politics.py. Left out: Fort Peck Dam and its 1938 slide (a federal
+# project never begun in the lore), Wheeler's fight over the court plan (federal), the Guard's induction, the
+# Fort Missoula internment camp, the First Special Service Force, the Lend-Lease route and the 163rd in the
+# Pacific (federal or the war abroad), and Thorkelson's campaign in Congress.
+
+tag = "MTA"
+
+# ---- The ground stops shaking at Helena: 30 April 1936 ----
+
+[[event]]
+n = 1
+date = "1936-04-30"
+source = "MTA section 6, 30 April 1936: end of the recorded Helena aftershock sequence [35]; section 5: four dead, over 4 million dollars of damage, the new high school wrecked, the county hospital destroyed, about 1,800 tremors [35]"
+adapted = "With no federal relief, rebuilding the capital falls on the state's own treasury."
+title = "The Ground Is Still at Helena"
+desc = "For the first time since October the ground under Helena has been quiet for days on end. The earthquakes killed four people, did more than four million dollars of damage and wrecked the new high school and the county hospital; some eighteen hundred tremors have been counted since. The capital wants to know who will pay to rebuild it."
+picture = "GFX_report_event_generic_ruins"
+
+[[event.option]]
+name = "The state rebuilds its capital, whatever it costs."
+ai_chance = 50
+effect = """
+add_political_power = -50
+add_stability = 0.03
+random_owned_controlled_state = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+"""
+
+[[event.option]]
+name = "Helena and Lewis and Clark County must rebuild for themselves."
+ai_chance = 50
+effect = """
+add_political_power = 15
+add_stability = -0.02
+"""
+
+# ---- The Producers News closes: March 1937 ----
+
+[[event]]
+n = 2
+date = "1937-03-15"
+spread = 10
+source = "MTA section 6, March 1937: the Producers News closes [20]; section 2: started at Plentywood by Charles Taylor for the Nonpartisan League in 1918, made the leading rural communist paper by the party editor Erik Bert from 1931 at the cost of its local readers [20][57]"
+adapted = "Dated only to the month. Whether anyone saves the paper becomes a choice for the government, as the dossier's design note proposes."
+trigger = "NOT = { has_government = fascism }"
+title = "The Last Issue at Plentywood"
+desc = "The Producers News of Plentywood has printed its last issue. Charles Taylor started it for the Nonpartisan League in 1918 and made it the voice of the Sheridan County farmers who elected him to the state senate. Since the party sent its own editor in 1931 it has been the leading rural Communist paper in the country, and it has lost the local readers who once kept it alive."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "A newspaper lives or dies by its readers."
+ai_chance = 50
+movements = { communist_left = -3, farmer_labor = 2 }
+effect = "add_political_power = 15"
+
+[[event.option]]
+name = "Help the Farmers Union start a paper of its own on the Hi-Line."
+ai_chance = 40
+movements = { farmer_labor = 4, communist_left = -2 }
+effect = "add_political_power = -40"
+
+[[event.option]]
+name = "The workers' state will not let the farmers' paper die."
+trigger = "has_government = communism"
+ai_chance = 10
+movements = { communist_left = 5 }
+effect = "add_political_power = -50"
+
+# ---- The drought breaks: 1937 ----
+
+[[event]]
+n = 3
+date = "1937-06-15"
+spread = 45
+source = "MTA section 6, 1937: the drought breaks [12]; section 3: drought from 1917, a fifth of the farms abandoned, the state with nothing more to give in 1931 [12][39][8]"
+adapted = "Dated only to the year; set in the growing season. With no federal farm aid, the choice of how to treat the first good harvest in years is the state's."
+title = "Rain on the Dry Land"
+desc = "The rain has come back to eastern Montana. After twenty years of drought, grasshoppers and failed crops, the wheat stands green again. The farmers who held on want seed and feed loans to plant every acre they have left. The treasury, which told the legislature six years ago that it had nothing more to give, would like something back from them at last."
+picture = "GFX_report_event_generic_calm_farmers"
+
+[[event.option]]
+name = "Seed and feed loans for every farm that held on."
+ai_chance = 50
+movements = { farmer_labor = -2 }
+effect = """
+add_political_power = -50
+add_stability = 0.03
+"""
+
+[[event.option]]
+name = "Collect the back taxes while the crop is in."
+ai_chance = 50
+movements = { farmer_labor = 5 }
+effect = """
+add_political_power = 40
+add_stability = -0.02
+"""
+
+# ---- The Council for Progressive Political Action: 1938 ----
+
+[[event]]
+n = 4
+date = "1938-05-01"
+spread = 60
+source = "MTA section 6, 1938: the AFL, CIO and Farmers Union form the Montana Council for Progressive Political Action [39]"
+adapted = "Dated only to the year."
+trigger = """
+OR = {
+	has_government = democratic
+	has_government = neutrality
+}
+"""
+title = "Miners and Farmers Together"
+desc = "The craft unions of the AFL, the industrial unions of the CIO and the Farmers Union have formed one body, the Montana Council for Progressive Political Action. The miners of Butte and the farmers of the dry land mean to speak with one voice, in a state where the Company has long decided which laws Helena may pass."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Meet the Council and hear its programme."
+ai_chance = 50
+movements = { farmer_labor = 4, industrial_unions = 3, business_federation = -3 }
+effect = "add_political_power = -25"
+
+[[event.option]]
+name = "The Company pays the wages. Keep faith with it."
+ai_chance = 50
+movements = { business_federation = 4, industrial_unions = -2, farmer_labor = 2 }
+effect = "add_stability = -0.02"
+
+# ---- Absaroka: 1939 ----
+
+[[event]]
+n = 5
+date = "1939-03-15"
+spread = 30
+source = "MTA section 6, 1939: the Absaroka statehood stunt in Wyoming claims four Montana counties [44]; section 7: led from Sheridan, Wyoming, by ranchers who believed their capitals ignored them [44]"
+adapted = "Dated only to the year; set in the spring, near the Sheridan Press map of 5 March 1939 [62]. Wyoming is a separate nation, so the claim crosses a border."
+title = "The State of Absaroka"
+desc = "From Sheridan, across the Wyoming line, comes word of a new state called Absaroka, to be made of northern Wyoming, western South Dakota and four counties of south-eastern Montana. Its backers are ranchers who say their capitals have forgotten them. It is mostly talk, but the ranchers of Big Horn and Powder River counties are listening."
+picture = "GFX_report_event_generic_rally"
+
+[[event.option]]
+name = "Show the south-east it is not forgotten. Start on its roads."
+ai_chance = 50
+effect = """
+add_political_power = -50
+random_owned_controlled_state = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+"""
+
+[[event.option]]
+name = "Post the Guard along the Wyoming line."
+ai_chance = 20
+effect = """
+add_political_power = -25
+add_war_support = 0.03
+"""
+
+[[event.option]]
+name = "Cowboys and newspapermen. Let them have their fun."
+ai_chance = 30
+effect = """
+add_political_power = 15
+add_stability = -0.02
+"""
+
+# ---- The Smith Mine disaster: 27 February 1943 ----
+
+[[event]]
+n = 6
+date = "1943-02-27"
+source = "MTA section 6, 27 February 1943: the Smith Mine explosion at Bearcreek kills 74 miners and one rescuer, the worst coal disaster in the state's history [48]"
+title = "Explosion at Bearcreek"
+desc = "An explosion has torn through the Smith Mine at Bearcreek. Seventy-four miners are dead, and one of the men who went down after them. It is the worst disaster in the history of Montana's coal fields. Helena must decide whether to pass a mine safety law with state inspectors, or to hold an inquiry and keep the coal coming."
+picture = "GFX_report_event_generic_funeral"
+
+[[event.option]]
+name = "Pass the safety law and hire the inspectors."
+ai_chance = 50
+movements = { industrial_unions = 3, business_federation = -3 }
+effect = "add_political_power = -50"
+
+[[event.option]]
+name = "Hold an inquiry, and keep the pits working."
+ai_chance = 50
+movements = { industrial_unions = 5 }
+effect = "add_stability = -0.04"

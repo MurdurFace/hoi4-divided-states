@@ -1,0 +1,90 @@
+# Historical events for Vermont, from docs/research/us/NWE.md sections 3, 6 and 9 (design: docs/design/events.md).
+# Elections (Aiken's election in 1936) are left to tools/politics.py. The 1938 hurricane and the 1937 Governors'
+# Conference are left out because the dossier does not tie them to Vermont specifically; Aiken's revolt against the
+# Proctor interests is undated. Three events, the most the dossier supports.
+
+tag = "VMT"
+dossier = "NWE"
+
+# ---- The flood and the Central Vermont: March 1936 ----
+
+[[event]]
+n = 1
+date = "1936-03-19"
+source = "NWE section 6, 12 to 21 March 1936: the great flood on melting snow across the Northeast [49]; section 3: the Central Vermont railroad damaged in the 1936 flood [49]"
+adapted = "No federal relief; whether the line is repaired is Montpelier's choice."
+title = "The Central Vermont Washed Out"
+desc = "Two storms on the melting snow have flooded the valleys, and the Central Vermont railroad has been badly damaged. The company asks Montpelier to help pay for the repairs."
+picture = "GFX_report_event_generic_train"
+
+[[event.option]]
+name = "The state will pay to put the line back."
+ai_chance = 60
+effect = """
+add_political_power = -50
+random_owned_controlled_state = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+"""
+
+[[event.option]]
+name = "The railroad must mend its own track."
+ai_chance = 40
+effect = """
+add_political_power = 15
+add_stability = -0.03
+"""
+
+# ---- The end of the Eugenics Survey: 1936 ----
+
+[[event]]
+n = 2
+date = "1936-06-15"
+spread = 60
+source = "NWE section 9: the Eugenics Survey of Vermont ran from 1925 to 1936 under Henry F. Perkins; Vermont passed a sterilisation law in 1931; at least 250 Vermonters, most of them women, were sterilised, the burden falling on the poor, the disabled, French Canadians and children [81]"
+adapted = "Dated to the year only. The survey's end is a fixed fact; the choice offered is what happens to the 1931 law it brought about."
+title = "The Eugenics Survey Closes"
+desc = "The Eugenics Survey of Vermont has closed its office after eleven years under Professor Henry Perkins of the university. The sterilisation law it helped pass in 1931 remains. Most of those sterilised under it are women, and its burden falls on the poor, the disabled, French Canadians and children, while families are broken up by the institutions and foster homes. Some in the legislature now ask whether the law should stand."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Repeal the sterilisation law."
+ai_chance = 60
+movements = { civil_rights = 3 }
+effect = """
+add_political_power = -50
+add_stability = 0.02
+"""
+
+[[event.option]]
+name = "Leave the law on the books."
+ai_chance = 40
+movements = { far_right = 3 }
+effect = "add_stability = -0.02"
+
+# ---- The banker governor charged: December 1936 ----
+
+[[event]]
+n = 3
+date = "1936-12-15"
+spread = 10
+source = "NWE section 6, December 1936: Governor Smith of Vermont charged over the Marble Savings Bank cover-up; later acquitted [14]; section 5: a 251,000 dollar theft at his Rutland bank concealed in 1932, exposed in 1935 [14]"
+adapted = "The trigger keeps it to the government whose courts and governor were in office; Smith's acquittal is left to the player's choice of how hard to press."
+trigger = "has_government = democratic"
+title = "The Governor Is Charged"
+desc = "Charles Smith, governor until January, has been charged over the theft at the Marble Savings Bank in Rutland, his own bank, where 251,000 dollars went missing in 1932 and the loss was hidden for three years. The prosecutors ask how hard the state means to press the case against a man who still sits in the governor's chair."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Press the case. No man is above the law in Vermont."
+ai_chance = 50
+effect = """
+add_political_power = -40
+add_stability = 0.02
+"""
+
+[[event.option]]
+name = "Let the court take its course, and say nothing."
+ai_chance = 50
+effect = """
+add_political_power = 20
+add_stability = -0.03
+"""
