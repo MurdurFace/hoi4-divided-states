@@ -1,6 +1,6 @@
 # Canada: playable provinces, breakaways and free cities
 
-Status: **agreed on 22 December 2026 for 1.2; nothing here is built.** Section 7 has the choices; only K3 is open. Facts cited as
+Status: **agreed on 22 December 2026 for 1.2; nothing here is built.** Section 7 has the choices, all settled. Facts cited as
 [CAN] are from [docs/research/foreign/CAN.md](../research/foreign/CAN.md), by section. Anything marked (unverified) is
 general knowledge and needs a source first.
 
@@ -85,22 +85,26 @@ Quebec City, so both states must be split.
 ## 6. Order of work
 
 1. **Try the start** on the map: ten provinces, one test run.
-2. **Research** a dossier for each province, to the standard of the American ones. The present dossier was written for
-   border disputes.
-3. **First release:** all ten playable on the shared tree with their own spirits, leaders, events and disputes, and full
-   trees for four: Quebec, Alberta, Ontario and British Columbia. The list should follow what the user's friends want to
-   play.
-4. **Second release:** the breakaways, the free cities and trees for the rest.
+2. **Research** a dossier for each province, to the standard of the American ones, with a section for each breakaway and
+   city inside it. The present dossier was written for border disputes. Each opens with a page in plain language: what
+   the place was in 1936, what people there argued about, and what an outsider gets wrong. The user wants to learn
+   Canada from this work, so that page is written to be read on its own.
+3. **1.2: the provinces.** All ten playable, each with its own focus tree, spirits, leaders, events and disputes.
+4. **1.2 updates: the breakaways and the free cities,** each with its own tree, added a few at a time. A breakaway's or
+   a city's tree can be smaller than a province's, since it starts later in the game.
+
+That is 22 trees, close to the number the American states have, so it is the largest release since 1.0. Trees are written
+in groups that share a history: the Prairies, the Atlantic, Quebec with Montreal, Ontario with its cities, the Pacific.
 
 **Canadian readers.** Nobody on the project knows Canada from the inside. Friends who do should read each province's text
 before release, above all Quebec's, with a French speaker for its names. What they say is a check on tone, not a source.
 
 ## 7. Choices
 
-K1 and K2 were settled on 22 December 2026.
+Settled on 22 December 2026.
 
 | | Question | Options | Chosen |
 | --- | --- | --- | --- |
 | K1 | How does Canada start? | (a) whole, and breaks up by event; (b) provinces as subjects of Ottawa; (c) provinces fully independent | **(b)**: with (a) nobody can choose a province in the lobby, and (c) skips the best part of the story |
 | K2 | When? | (a) after the Pacific release, as 1.2; (b) after the long game | **(a)** |
-| K3 | Which four trees first? | Quebec, Alberta, Ontario, British Columbia, or the friends' home provinces | **Open:** the friends are to be asked. Until then, the four named here |
+| K3 | Who gets a focus tree? | (a) four provinces first; (b) every province, breakaway and free city | **(b)**, the user's choice |
