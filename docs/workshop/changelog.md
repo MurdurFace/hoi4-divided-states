@@ -72,6 +72,10 @@ Paste the newest entry into the Workshop change notes box when uploading.
   The poll tax costs manpower and research until reform repeals it. Pay as you go or bonds for the roads, Newport
   News's empty ways, the Navy Yard, Langley, Quantico, Fort Monroe and Fort Myer, and compacts for the oyster beds and
   West Virginia's coal. Its 0.9 events now belong to the tree.
+- Tennessee has its own focus tree: Browning, the fusion ticket or Crump's organisation in Nashville, the poll tax
+  repealed or made permanent, Cove Creek built with no TVA, Muscle Shoals shared, bought or claimed, Hull's open door.
+- Alabama has its own focus tree: Graves's coalition against the Big Mules, the 1901 constitution torn up or made
+  worse, Birmingham's cold furnaces and TCI, Muscle Shoals, the Tactical School at Maxwell, Scottsboro and Tuskegee.
 
 ## 0.9.0 - people and politics
 
