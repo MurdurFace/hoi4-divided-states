@@ -91,7 +91,8 @@ ended those too.
   joint Guard command, shared currency, mutual defence), and the remaining fault lines (a larger neighbour's pull,
   resources).
 - **The last four governor portraits.**
-- **Georgia's and Ohio's trees** (Talmadge; the Columbus Restoration).
+- **Georgia's and Ohio's trees** (Talmadge; the Columbus Restoration). Georgia's is designed in
+  [design/GRG_tree.md](design/GRG_tree.md) and built on `claude/dev-0-9-grg-tree-193ea0`, untested in game.
 
 ## 0.10: the industrial North
 
