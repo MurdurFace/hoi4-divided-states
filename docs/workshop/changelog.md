@@ -2,6 +2,28 @@
 
 Paste the newest entry into the Workshop change notes box when uploading.
 
+## 0.8.0 (draft, untested)
+
+- Mexico and Canada have disputes with the states at last, fifteen of them, in a new "Across the Border" decision
+  category: the Chamizal, the lower Rio Grande and the Juárez water with Texas and New Mexico, the Colorado and the
+  Mexicali lands with California, the Gadsden Strip and the Mesilla as old claims for a fascist or communist Mexico,
+  and for Canada the Chicago diversion, the Trail smelter, the Fraser sockeye, the St Lawrence power, the distillers'
+  claims, the western boundary waters, Lake Memphremagog and Maine's old Aroostook claim. They use the mod's own war
+  goals; the base game's aimed at a United States that no longer exists.
+- Canada cannot go to war itself. A state that threatens it asks Britain first, which can stand by Canada and bring
+  the Allies in, settle the matter from London in the Americans' favour, as it did over Alaska in 1903, or send it to
+  a joint commission. Canada may refuse London's terms and insist on the commission.
+- Until 1940 whoever holds Mexicali holds the Imperial Valley's water: a Mexican standoff over the Colorado leaves
+  California's fields dry. From 1940 the lever passes upstream.
+- A Compact member at war with Mexico or Canada leaves the Compact for the war, and Washington chooses whether to
+  bring the whole Compact in. No foreign war ends in a subject or an annexation.
+- Mexico's quarrel between Cárdenas and Calles becomes a civil war in April 1936: Calles will not go into exile, the
+  north-west rises for him, and Cedillo raises San Luis Potosí and the north-east. The disputes on the border pass
+  to whichever Mexico holds the border state.
+- Mexico's oil: the strike of May 1936 can lead to an early expropriation with no Washington to object, and Texas,
+  New York and New Jersey, the oil companies' homes, protest, demand compensation or accept it.
+- Texas's "Honour the 1911 Award" now closes the Chamizal dispute, and "Hold the Chamizal" sets Mexico pressing it.
+
 ## 0.7.0 - the regional map, consolidation and Texas
 
 - The large states are split into regions: 37 more of the base game's states, from California and Texas to New York
