@@ -807,7 +807,8 @@ decided: a stake ladder keeps its exception to A3, so a winner that took one run
   and escalating declares war over, the first stake on the list the other side holds; the winner takes that one, and
   a side can press only while the other holds a stake. No dispute has a list yet; the regional map's stakes add them.
 - **Decided by war** (A3): a dispute won by war (armistice, concession or capitulation) is never pressed again by the
-  winner (`dsa_dsp_<id>_satisfied`), and by the loser only after `revenge_days` (1825; `dsa_dsp_<id>_humbled`). One
+  winner (`dsa_dsp_<id>_satisfied`), and by the loser only after `revenge_days` (1095, three years, since the first
+  0.8 run, where five years left no dispute war from 1939 to 1943; `dsa_dsp_<id>_humbled`). One
   exception keeps ladders alive: when the winner took a rung and the loser still holds one, the winner may press for
   the next after `rematch_days`, as before. A draw, a compact, an award or a claim given way to reopens as in 0.6.
 - **Repeated defeat** (B1): from `defeats_from` (1940.1.1) every capitulation in a war between states, a dispute war

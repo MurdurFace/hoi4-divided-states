@@ -56,6 +56,9 @@ Paste the newest entry into the Workshop change notes box when uploading.
 - Mexico's oil: the strike of May 1936 can lead to an early expropriation with no Washington to object, and Texas,
   New York and New Jersey, the oil companies' homes, protest, demand compensation or accept it.
 - Texas's "Honour the 1911 Award" now closes the Chamizal dispute, and "Hold the Chamizal" sets Mexico pressing it.
+- Washington's envoys now ask one state that has not recognised it to do so, which it answers by its agenda. In 0.7
+  Washington could wait years for the sixteenth recognition it needs to proclaim the Union.
+- The loser of a dispute war can press it again after three years, not five.
 
 ## 0.7.0 - the regional map, consolidation and Texas
 
