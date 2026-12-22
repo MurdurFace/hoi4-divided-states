@@ -1,0 +1,205 @@
+add_namespace = dsa_mas
+
+country_event = {
+	id = dsa_mas.1
+	title = dsa_mas.1.t
+	desc = dsa_mas.1.d
+	picture = GFX_report_event_generic_defensive_preparations
+	is_triggered_only = yes
+	option = {
+		name = dsa_mas.1.a
+		ai_chance = { base = 60 }
+		add_political_power = -50
+		add_stability = 0.03
+		set_country_flag = dsa_mas_flood_relief
+	}
+	option = {
+		name = dsa_mas.1.b
+		ai_chance = { base = 40 }
+		add_stability = -0.03
+		add_political_power = 15
+		add_to_variable = { var = dsa_mv_social_justice value = 4 }
+		clamp_variable = { var = dsa_mv_social_justice min = 0 max = 100 }
+		dsa_movements_update_drift = yes
+	}
+}
+
+country_event = {
+	id = dsa_mas.2
+	title = dsa_mas.2.t
+	desc = dsa_mas.2.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	trigger = {
+		NOT = { has_government = fascism }
+	}
+	option = {
+		name = dsa_mas.2.a
+		ai_chance = { base = 50 }
+		add_political_power = -50
+		add_stability = -0.02
+		if = {
+			limit = { has_completed_focus = dsa_mas_radio_parishes }
+			add_stability = -0.03
+		}
+		add_to_variable = { var = dsa_mv_far_right value = -6 }
+		add_to_variable = { var = dsa_mv_social_justice value = -3 }
+		clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+		clamp_variable = { var = dsa_mv_social_justice min = 0 max = 100 }
+		dsa_movements_update_drift = yes
+	}
+	option = {
+		name = dsa_mas.2.b
+		ai_chance = { base = 50 }
+		add_political_power = 25
+		add_to_variable = { var = dsa_mv_far_right value = 5 }
+		add_to_variable = { var = dsa_mv_social_justice value = 3 }
+		clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+		clamp_variable = { var = dsa_mv_social_justice min = 0 max = 100 }
+		dsa_movements_update_drift = yes
+	}
+}
+
+country_event = {
+	id = dsa_mas.3
+	title = dsa_mas.3.t
+	desc = dsa_mas.3.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	trigger = {
+		NOT = { has_government = fascism }
+	}
+	option = {
+		name = dsa_mas.3.a
+		ai_chance = { base = 60 }
+		add_political_power = -40
+		add_war_support = 0.02
+		add_to_variable = { var = dsa_mv_far_right value = -6 }
+		clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+		dsa_movements_update_drift = yes
+	}
+	option = {
+		name = dsa_mas.3.b
+		ai_chance = { base = 40 }
+		add_stability = -0.02
+		add_to_variable = { var = dsa_mv_far_right value = 4 }
+		clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+		dsa_movements_update_drift = yes
+	}
+}
+
+country_event = {
+	id = dsa_mas.4
+	title = dsa_mas.4.t
+	desc = dsa_mas.4.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = dsa_mas.4.a
+		trigger = {
+			FROM = { exists = yes }
+		}
+		ai_chance = {
+			base = 60
+			modifier = { factor = 2 has_country_flag = dsa_agenda_survive }
+			modifier = { factor = 0 has_war_with = FROM }
+			modifier = { factor = 0.3 has_war_with = MNE }
+		}
+		set_global_flag = { flag = dsa_dsp_portsmouth_yard_settled value = 1 days = 1095 }
+		add_opinion_modifier = { target = FROM modifier = dsa_mas_arbiter }
+		if = {
+			limit = { country_exists = MNE }
+			MNE = { add_opinion_modifier = { target = FROM modifier = dsa_mas_arbiter } }
+		}
+		FROM = { country_event = { id = dsa_mas.5 days = 1 } }
+	}
+	option = {
+		name = dsa_mas.4.b
+		ai_chance = { base = 40 }
+		add_war_support = 0.02
+		FROM = { country_event = { id = dsa_mas.6 days = 1 } }
+	}
+}
+
+country_event = {
+	id = dsa_mas.5
+	title = dsa_mas.5.t
+	desc = dsa_mas.5.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = dsa_mas.5.a
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = dsa_mas.6
+	title = dsa_mas.6.t
+	desc = dsa_mas.6.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_mas.6.a
+		add_stability = -0.01
+	}
+}
+
+country_event = {
+	id = dsa_mas.7
+	title = dsa_mas.7.t
+	desc = dsa_mas.7.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_mas.7.a
+		trigger = {
+			FROM = { exists = yes }
+		}
+		ai_chance = {
+			base = 50
+			modifier = { factor = 1.5 has_country_flag = dsa_agenda_join_bloc }
+			modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive }
+			modifier = { factor = 0 has_war_with = FROM }
+		}
+		add_ideas = dsa_mas_federal_new_england_spirit
+		add_opinion_modifier = { target = FROM modifier = dsa_mas_federal }
+		FROM = {
+			add_opinion_modifier = { target = ROOT modifier = dsa_mas_federal }
+			country_event = { id = dsa_mas.8 days = 1 }
+		}
+	}
+	option = {
+		name = dsa_mas.7.b
+		ai_chance = { base = 50 }
+		add_stability = 0.02
+		FROM = { country_event = { id = dsa_mas.9 days = 1 } }
+	}
+}
+
+country_event = {
+	id = dsa_mas.8
+	title = dsa_mas.8.t
+	desc = dsa_mas.8.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = dsa_mas.8.a
+		if = {
+			limit = { NOT = { has_idea = dsa_mas_federal_new_england_spirit } }
+			add_ideas = dsa_mas_federal_new_england_spirit
+		}
+	}
+}
+
+country_event = {
+	id = dsa_mas.9
+	title = dsa_mas.9.t
+	desc = dsa_mas.9.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_mas.9.a
+		add_political_power = -10
+	}
+}
