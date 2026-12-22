@@ -1,6 +1,6 @@
 # The World Without America
 
-Status: **agreed on 22 December 2026 for 1.1 and 1.2; only the repair of section 6, step 1, is built.** The choices, all settled, are in section 8. How the game works
+Status: **agreed on 22 December 2026 for 1.1 and 1.4; only the repair of section 6, step 1, is built.** The choices, all settled, are in section 8. How the game works
 today was checked against the game files (1.20) and the seven 0.10 observer runs. Everything about how it should behave is
 **design**. The history behind each country still has to be researched and sourced (section 7).
 
@@ -9,7 +9,7 @@ today was checked against the game files (1.20) and the seven 0.10 observer runs
 In 1936 the United States was the world's largest economy, the holder of the Philippines, the author of the Monroe
 Doctrine and the power Japan planned against. In this mod it is gone. The rest of the world should notice.
 
-So the next expansion is not a full rebuild of Canada or Mexico. Mexico already falls into civil war in the base game, and
+So the next expansion is not a full rebuild of Mexico. It already falls into civil war in the base game, and
 that is dynamic enough. It needs an AI that understands what is north of it. The same is true of every country that had
 serious dealings with the United States: each gets a reaction, sized to how much it depended on America.
 
@@ -105,7 +105,7 @@ road back an effect outside America.
 
 | Country | Pressure | Choices |
 | --- | --- | --- |
-| **Canada** | A collapsed neighbour and a distant Britain | Guard the border, take in refugees and capital, or deal with the northern states |
+| **Canada** | A collapsed neighbour and a distant Britain | Moved to its own release: [canada.md](canada.md) |
 | **Mexico** | Civil war with no Washington to favour a side | Base game content stays. Its AI learns which states border it, and each side can look to one of them |
 | **Brazil and Argentina** | No Monroe Doctrine, and two rivals for first place | Lead the continent, or sell bases to the highest bidder |
 | **Cuba and Panama** | The guarantor is gone, and the Canal has no protector | Neutrality, a new protector, or a scramble for the Canal |
@@ -119,8 +119,8 @@ smaller than a state's focus tree.
    founds a faction with No Compromise, No Surrender, which is dismantled. Its start gives it no other colony and no
    guarantees. This is a repair, not part of the expansion.
 2. **1.1, the Pacific:** section 4's triggers, then Japan, the Philippines and China.
-3. **1.2, Europe:** Britain, France, Germany and the Soviet Union.
-4. **1.2, the Americas:** Canada, Mexico, Brazil, Argentina, Cuba and Panama.
+3. **1.4, Europe:** Britain, France, Germany and the Soviet Union.
+4. **1.4, the Americas:** Mexico, Brazil, Argentina, Cuba and Panama.
 
 Each stage gets its own observer runs. Proposed targets, to be settled before the first:
 

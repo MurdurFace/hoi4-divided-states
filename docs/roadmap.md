@@ -191,14 +191,15 @@ map files, and two mods that change the same file cannot both load.
 | --- | --- | --- |
 | **1.0.1** | Repairs | The two fixes made after 0.10g and the independent Philippines, all built and not yet run; the five counted runs and the multiplayer test ([testing_1_0.md](testing_1_0.md)) |
 | **1.1** | The World Without America: the Pacific | Japan, the Philippines and China ([design/world.md](design/world.md)) |
-| **1.2** | The World Without America: the rest | Britain, France, Germany, the Soviet Union, Canada, Mexico's AI and Latin America; historical or random AI |
+| **1.2** | Canada | Ten playable provinces, four with their own trees ([design/canada.md](design/canada.md)) |
 | **1.3** | The long game | Something to do after 1945 |
-| **1.4** | Alaska, Hawaii and the Pacific islands | Their research is done, and they matter more once Japan has a policy in the Pacific |
-| **1.5** | The other half of the map | Focuses for the 23 states still on the shared tree |
-| **1.6** | New breakaways | Superior, Franklin, Lincoln and Chicago; federations that can split |
+| **1.4** | The World Without America: the rest | Britain, France, Germany, the Soviet Union, Mexico's AI and Latin America; historical or random AI |
+| **1.5** | Alaska, Hawaii and the Pacific islands | Their research is done, and they matter more once Japan has a policy in the Pacific |
+| **1.6** | The other half of the map | Focuses for the 23 states still on the shared tree |
+| **1.7** | New breakaways | Canada's breakaways and free cities; Superior, Franklin, Lincoln and Chicago; federations that can split |
 | **2.0** | The Caribbean | Puerto Rico, Cuba, Hispaniola and the Canal |
 
-**1.2, historical or random AI,** is switched by the base game's "historical focuses" setting
+**1.4, historical or random AI,** is switched by the base game's "historical focuses" setting
 ([decisions_for_1_0.md](decisions_for_1_0.md), question 5). It needs its own balance run and multiplayer check.
 
 **1.3, the long game.** Not designed yet. The 0.10f run was left going to September 1960, and it shows the problem: no war
@@ -210,14 +211,14 @@ Alaska and Hawaii because every player who carries on past 1945 meets it. To be 
 - whether Columbus, having beaten Washington, can admit states and arbitrate (both left out so far);
 - the three leagues called the Union Compact in 0.10f ([design/federation.md](design/federation.md) section 12).
 
-**1.5, by region.** Twenty-three trees would be slow to build, and many of these states are absorbed early. So the plan is about
+**1.6, by region.** Twenty-three trees would be slow to build, and many of these states are absorbed early. So the plan is about
 four regional branches on the shared tree (New England, the Plains, the Mountain West and the Deep South), and trees of their own
 for the strongest few, such as Connecticut, Maryland and Florida.
 
 **In every release:** a batch of portraits, which nearly every tree's notes still ask for, and small items from those notes, such
 as the forts and arsenals missing from the installations list.
 
-**Not planned:** Canada and Mexico as full nations, navigable Great Lakes, and a ship-by-ship fleet list. The wartime removal of
+**Not planned:** Mexico as a full rebuild, navigable Great Lakes, and a ship-by-ship fleet list. The wartime removal of
 Japanese Americans needs its own careful review before anyone writes it.
 
 ## The shared-tree standard

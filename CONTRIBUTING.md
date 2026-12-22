@@ -10,7 +10,7 @@ read this page before opening a pull request.
 - **Correct the research.** The dossiers in `docs/research/` are drafts; claims marked **(unverified)** need a
   source. A correction with a link to a reliable source is one of the most useful contributions there is.
 - **Write a state's tree.** Twenty-three states still use the shared tree. The plan for them is in the
-  roadmap ([docs/roadmap.md](docs/roadmap.md), "After 1.0", release 1.5). Open an issue first to say which
+  roadmap ([docs/roadmap.md](docs/roadmap.md), "After 1.0", release 1.6). Open an issue first to say which
   state you are taking on, so two people don't write the same one.
 - **Improve the tools.** The generator and checks in `tools/`.
 
