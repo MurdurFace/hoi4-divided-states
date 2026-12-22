@@ -1,0 +1,178 @@
+# Historical events for Idaho, from docs/research/us/IDA.md section 6 (design: docs/design/events.md).
+# Elections, primaries and the 1936 sales tax referendum are left to tools/politics.py and the start spirits. Left
+# out: McConnel's brigade command (too slight), Gowen's death in Panama, the 41st Division's induction and the
+# 148th's voyage, the Wake Island prisoners, Farragut, Minidoka, Mountain Home and the wartime State Guard (all
+# federal or the war abroad).
+
+tag = "IDA"
+
+# ---- Martial law at Pierce: 3 August 1936 ----
+
+[[event]]
+n = 1
+date = "1936-08-03"
+source = "IDA section 6, 3 to 23 August 1936: martial law at Pierce during the IWW lumber strike [31][40]; section 5: the strike against Potlatch Forests for a five-dollar day and an end to double-deck bunkhouses, broken after about two months [40][41]"
+adapted = "Martial law is offered as a choice rather than recorded as done; the 2nd Squadron of the 116th Cavalry that enforced it is the state's own army here, as it was the state's Guard in fact."
+trigger = "NOT = { has_government = communism }"
+title = "The Loggers at Pierce"
+desc = "The IWW has called the loggers out of the Potlatch Forests camps around Pierce. They want a five-dollar day and an end to the crowded double-deck bunkhouses. The company is handing cards to the men who stay on the job. Idaho has put whole counties under martial law twice in five years, and Clearwater County waits to see whether the governor's pen will make it three."
+picture = "GFX_report_event_generic_strike"
+
+[[event.option]]
+name = "Proclaim martial law and send the cavalry to Pierce."
+ai_chance = 50
+movements = { industrial_unions = -3, communist_left = 3 }
+effect = """
+add_political_power = -25
+army_experience = 5
+"""
+
+[[event.option]]
+name = "Send a mediator, and tell Potlatch to clean up its camps."
+ai_chance = 30
+movements = { industrial_unions = 4, business_federation = -3 }
+effect = "add_political_power = -40"
+
+[[event.option]]
+name = "Leave it to the company and its blacklist."
+ai_chance = 20
+movements = { industrial_unions = -2, communist_left = 2 }
+effect = """
+add_stability = -0.03
+add_political_power = 25
+"""
+
+# ---- Sun Valley opens: 21 December 1936 ----
+
+[[event]]
+n = 2
+date = "1936-12-21"
+source = "IDA section 6, spring 1936: the Union Pacific buys the Brass Ranch near Ketchum and builds Sun Valley in about seven months for roughly 1.5 million dollars; 21 December 1936: the lodge opens with the world's first ski chairlifts [50]"
+adapted = "The Union Pacific runs through several new nations and builds anyway; Boise's question is what to ask of a rich foreign railway in the middle of a depression."
+title = "Sun Valley Opens"
+desc = "The Union Pacific has opened its lodge at Sun Valley, on the old Brass Ranch near Ketchum, built in about seven months at a cost of a million and a half dollars. It has the first chairlifts in the world to carry skiers up the mountain. Boise must decide what to ask of a rich railway building for the rich in the middle of a depression."
+picture = "GFX_report_event_generic_construction_site"
+
+[[event.option]]
+name = "Build the road. Visitors with money are what Idaho needs."
+ai_chance = 50
+movements = { business_federation = 3 }
+effect = """
+add_political_power = -40
+random_owned_controlled_state = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+"""
+
+[[event.option]]
+name = "Tax the lodge and its guests. The railway can afford it."
+ai_chance = 50
+movements = { business_federation = -4, farmer_labor = 2 }
+effect = "add_political_power = 40"
+
+# ---- Sunshine, the largest silver mine in the world: 1937 ----
+
+[[event]]
+n = 3
+date = "1937-07-01"
+spread = 60
+source = "IDA section 6, 1937: Sunshine becomes the world's largest silver producer [43]; section 3: 13.97 million ounces that year, run from Spokane and Yakima money under Robert M. Hardy [43]"
+adapted = "Dated only to the year. With no Treasury buying silver (the start spirit), a record output is silver in search of a buyer."
+title = "The Largest Silver Mine in the World"
+desc = "The Sunshine mine between Kellogg and Wallace has become the largest silver mine in the world, with nearly fourteen million ounces this year. But there is no Treasury left to buy silver, and little market for it. The mine is run by Robert Hardy for owners in Spokane and Yakima. Some in Boise want the state to take its silver as a reserve; others want to tax it."
+picture = "GFX_report_event_generic_factory"
+
+[[event.option]]
+name = "Buy Sunshine's silver. Idaho will have money that rings."
+ai_chance = 50
+movements = { business_federation = 2 }
+effect = """
+add_political_power = -50
+add_stability = 0.03
+"""
+
+[[event.option]]
+name = "Tax the output. Its owners live in Spokane, not here."
+ai_chance = 50
+movements = { business_federation = -3, industrial_unions = 2 }
+effect = "add_political_power = 40"
+
+# ---- Gold at the Yellow Pine pit: 1938 ----
+
+[[event]]
+n = 4
+date = "1938-06-01"
+spread = 60
+source = "IDA section 6, 1938: gold mining begins at the Yellow Pine pit, Stibnite [44]; section 3: tungsten and antimony at Stibnite in Valley County, undeveloped in 1936 [44]"
+adapted = "Dated only to the year. The event adds no resources; the tungsten belongs to a later focus, as section 3 proposes."
+title = "Gold at Yellow Pine"
+desc = "Miners have begun taking gold from the Yellow Pine pit at Stibnite, deep in the mountains of Valley County. The same ground holds tungsten and antimony that nobody has yet worked. The miners ask the state for a road."
+picture = "GFX_report_event_generic_construction_site"
+
+[[event.option]]
+name = "Push a proper road into Valley County."
+ai_chance = 50
+effect = """
+add_political_power = -40
+random_owned_controlled_state = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+"""
+
+[[event.option]]
+name = "Let the miners pay their own way in."
+ai_chance = 50
+effect = """
+add_political_power = 15
+add_stability = -0.01
+"""
+
+# ---- The Idaho State Police: 20 February 1939 ----
+
+[[event]]
+n = 5
+date = "1939-02-20"
+source = "IDA section 6, 20 February 1939: Idaho State Police created [71]; section 4: a Bureau of Constabulary of 1919 dissolved in 1923, order resting on sheriffs and the Guard under martial law [71][31][38]"
+adapted = "The bill is put to the government as a choice rather than recorded as signed."
+title = "A State Police for Idaho"
+desc = "Idaho has had no state police since the old Bureau of Constabulary was dissolved in 1923. Order rests on the county sheriffs and, whenever they fail, on the Guard and a proclamation of martial law. A bill before the legislature would create an Idaho State Police at last."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Sign it. Policing is not a job for the cavalry."
+ai_chance = 60
+effect = """
+add_political_power = -50
+add_stability = 0.03
+"""
+
+[[event.option]]
+name = "The sheriffs and the Guard have served well enough."
+ai_chance = 40
+effect = """
+army_experience = 5
+add_stability = -0.02
+"""
+
+# ---- The death of Borah: 19 January 1940 ----
+
+[[event]]
+n = 6
+date = "1940-01-19"
+source = "IDA section 6, 19 January 1940: Borah dies [19][26]; section 2: Boise lawyer from 1890, prosecutor in the 1907 Haywood trial, senator from 1907, chairman of Foreign Relations 1924 to 1933 [19]"
+adapted = "There is no United States Senate; Borah dies as Idaho's elder statesman. The place of death (Washington) is left out of the text."
+title = "The Lion of Idaho Is Dead"
+desc = "William Borah is dead at seventy-four. He came to Boise as a young lawyer in 1890, prosecuted Big Bill Haywood in 1907, sat in the Senate from that year until there was no Senate left, and for nine years chaired its Committee on Foreign Relations. He answered to no party, and he was the most famous Idahoan alive."
+picture = "GFX_report_event_generic_funeral"
+
+[[event.option]]
+name = "Let him lie in state at the capitol."
+ai_chance = 60
+effect = """
+add_political_power = -25
+add_stability = 0.03
+"""
+
+[[event.option]]
+name = "Mourn him, and get on with the work."
+ai_chance = 40
+effect = """
+add_political_power = 20
+add_stability = -0.01
+"""

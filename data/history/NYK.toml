@@ -1,0 +1,178 @@
+# Historical events for New York, from docs/research/us/NYK.md section 6, with detail from sections 2, 5 and 9
+# (design: docs/design/events.md).
+# Elections are left to tools/politics.py. Left out: the 1 January legislature (game start), Navy Yard launches and
+# officers' changes of command (Union institutions), the 27th Division's induction and Pacific battles, and entries
+# the dossier marks unverified (the 1938 hurricane, the World's Fair, the 1943 Harlem riot, the Ives-Quinn Act).
+
+tag = "NYK"
+
+# ---- The Bund founded at Buffalo: 19 March 1936 ----
+
+[[event]]
+n = 1
+date = "1936-03-19"
+source = "NYK section 6, 19 Mar 1936: German American Bund founded at the Hotel Statler, Buffalo, with Fritz Kuhn as leader and its headquarters in Yorkville [16][60][61]"
+trigger = "NOT = { has_government = fascism }"
+title = "Rally at the Statler"
+desc = "At the Hotel Statler in Buffalo the Friends of New Germany have wound themselves up and founded a new body, the German American Bund. Its leader is Fritz Kuhn, a chemical engineer from Munich naturalised only two years ago, and its headquarters will be on East 85th Street in Yorkville. The Friends counted perhaps five to ten thousand members. Kuhn means to have many more, and to put them in uniform."
+picture = "GFX_report_event_generic_rally"
+
+[[event.option]]
+name = "Ban the Bund before it marches."
+ai_chance = 35
+movements = { far_right = -5 }
+effect = """
+add_political_power = -50
+add_stability = -0.02
+"""
+
+[[event.option]]
+name = "Let it meet, and have the police watch every meeting."
+ai_chance = 45
+movements = { far_right = -2 }
+effect = "add_political_power = -25"
+
+[[event.option]]
+name = "A club of beer-hall cranks. Leave them be."
+ai_chance = 20
+movements = { far_right = 5 }
+effect = "add_stability = 0.01"
+
+# ---- The Harlem commission reports: about March 1936 ----
+
+[[event]]
+n = 2
+date = "1936-03-15"
+spread = 15
+source = "NYK section 5 and 6, around March 1936 (day not confirmed): the commission on the Harlem riot of 19 March 1935 delivers its report; the city never issues it; the Amsterdam News serialises it [26][27]"
+adapted = "In real history it was the mayor's report and La Guardia shelved it. Here the state decides whether to publish it and act, or leave it to City Hall's drawer; the papers print it either way."
+trigger = "NOT = { has_government = fascism }"
+title = "The Commission Reports"
+desc = "A year after the Harlem riot, the commission named to look into it has delivered its report. Written largely by E. Franklin Frazier, with A. Philip Randolph, Countee Cullen and Hubert Delany among its members, it finds Black New Yorkers shut out of jobs even in the stores and utilities that serve Harlem, crowded into overpriced housing, sent to inferior schools and hospitals, given unequal relief and beaten by the police. It calls the want of work the root of all the rest. City Hall would rather it stayed in a drawer. The Amsterdam News means to print it."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Publish it under the state's seal, and act on it."
+ai_chance = 50
+movements = { civil_rights = 6, business_federation = -3 }
+effect = """
+add_political_power = -50
+add_stability = 0.02
+"""
+
+[[event.option]]
+name = "It is the city's report. Let the city decide."
+ai_chance = 50
+movements = { civil_rights = 3, communist_left = 3 }
+effect = "add_stability = -0.02"
+
+# ---- The People against Luciano: 18 June 1936 ----
+
+[[event]]
+n = 3
+date = "1936-06-18"
+source = "NYK section 5 and 6, 18 Jun 1936: Luciano sentenced to 30 to 50 years; Dewey special rackets prosecutor since his appointment by Lehman in 1935 [46]"
+title = "The People against Luciano"
+desc = "Lucky Luciano has been sentenced to thirty to fifty years. It is the first great prize for Thomas Dewey, the young special prosecutor the governor set on the Manhattan rackets last year. Dewey wants more men and more money to go after the rest of the rackets."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Give Dewey what he asks. Clean out the rackets."
+ai_chance = 55
+effect = """
+add_political_power = -50
+add_stability = 0.03
+"""
+
+[[event.option]]
+name = "One conviction makes the point. Wind the office down."
+ai_chance = 45
+effect = """
+add_political_power = 25
+add_stability = -0.02
+"""
+
+# ---- The American Labor Party: summer 1936 ----
+
+[[event]]
+n = 4
+date = "1936-07-15"
+spread = 30
+source = "NYK section 5 and 6, summer 1936: garment union leaders, having met at the Brevoort Hotel, found the American Labor Party; Dubinsky and Hillman among the founders, Antonini its first state chairman [22]"
+adapted = "The real party was founded partly to give Roosevelt a second ballot line. With no Roosevelt, the garment unions found it to give labour its own line in an independent New York."
+trigger = "has_government = democratic"
+title = "A Party for Labor"
+desc = "The leaders of the garment unions, David Dubinsky of the Ladies' Garment Workers and Sidney Hillman of the Amalgamated, have met at the Brevoort Hotel and founded the American Labor Party, with Luigi Antonini as its first state chairman. They will run their own line on the ballot, and they ask the governing party whether it wants their votes as partners or as rivals."
+picture = "GFX_report_event_gathering_protest"
+
+[[event.option]]
+name = "Partners. Give them a place in the government."
+ai_chance = 55
+movements = { industrial_unions = 5, business_federation = -4 }
+effect = """
+add_political_power = -25
+add_popularity = { ideology = democratic popularity = 0.03 }
+"""
+
+[[event.option]]
+name = "Rivals. We do not share our ticket with the unions."
+ai_chance = 45
+movements = { industrial_unions = 2, communist_left = 3 }
+effect = "add_political_power = 25"
+
+# ---- Night at the Garden: 20 February 1939 ----
+
+[[event]]
+n = 5
+date = "1939-02-20"
+source = "NYK section 6 and 9, 20 Feb 1939: Bund rally at Madison Square Garden, about 20,000 present; the Bund's uniformed formations and youth camps [16][17]"
+trigger = "NOT = { has_government = fascism }"
+title = "Night at the Garden"
+desc = "The Bund has hired Madison Square Garden for a rally tonight, and about twenty thousand are inside. Its uniformed formations are on parade, and its leader Fritz Kuhn is to speak. The city's Jewish New Yorkers, and a good many others, ask why the hall was ever let to them."
+picture = "GFX_report_event_generic_rally"
+
+[[event.option]]
+name = "Protect the meeting and the crowd alike. The law is the law."
+ai_chance = 50
+movements = { far_right = 3 }
+effect = """
+add_stability = -0.02
+add_political_power = -15
+"""
+
+[[event.option]]
+name = "Never again in a public hall. Revoke their permits."
+ai_chance = 50
+movements = { far_right = -5 }
+effect = """
+add_political_power = -50
+add_stability = -0.01
+"""
+
+# ---- The Brooklyn Plot: January 1940 ----
+
+[[event]]
+n = 6
+date = "1940-01-14"
+spread = 10
+source = "NYK section 6 and 9, Jan 1940: seventeen Brooklyn men, most of them Christian Front members, arrested for seditious conspiracy and a plot to steal arms; at least 400 city police reported members; none convicted [31]"
+adapted = "Charged with conspiracy against the state of New York rather than the United States."
+trigger = "NOT = { has_government = fascism }"
+title = "The Brooklyn Plot"
+desc = "Detectives have arrested seventeen Brooklyn men, most of them members of the Christian Front, for seditious conspiracy and a plot to steal arms. Since its founding in the city in 1938 the Front has sold Father Coughlin's Social Justice on street corners, boycotted Jewish shops, and beaten and stabbed Jews in the streets. At least four hundred city policemen are reported to be members."
+picture = "GFX_report_event_generic_riot"
+
+[[event.option]]
+name = "Press the case, and purge the Front from the police."
+ai_chance = 55
+movements = { far_right = -6, social_justice = -3 }
+effect = """
+add_political_power = -50
+add_stability = -0.03
+"""
+
+[[event.option]]
+name = "Let the jury decide, and leave the police alone."
+ai_chance = 45
+movements = { far_right = 3 }
+effect = "add_stability = 0.01"

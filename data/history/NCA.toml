@@ -1,0 +1,171 @@
+# Historical events for North Carolina, from docs/research/us/NCA.md section 6 (design: docs/design/events.md).
+# Elections, primaries and Senate races are left to tools/politics.py (the 1936 primary and runoff dates are
+# unverified in any case). Left out: Butner's Panama command, the Office of Indian Affairs survey in Robeson County,
+# the battleship North Carolina, Bailey's manifesto and Reynolds's votes in the Senate, the response to the Gaines
+# ruling and Pelley's testimony (all federal), the 30th Division's induction, Camp Lejeune and Cherry Point (the
+# Marines'), and the entries marked unverified (the 1942 submarine sinkings, the 1943 Reynolds tobacco strike).
+
+tag = "NCA"
+
+# ---- Free school textbooks: January 1937 ----
+
+[[event]]
+n = 1
+date = "1937-01-12"
+spread = 15
+source = "NCA section 6, 7 January 1937: Hoey inaugurated; his term brings free school textbooks [9]"
+adapted = "The dossier dates only the term; the event fires early in the 1937 session and names no governor, since the 1936 election may have gone another way."
+trigger = "NOT = { has_government = communism }"
+title = "Free Textbooks"
+desc = "Raleigh already pays for the public schools out of the sales tax. Now the new session is asked to go one step further and give every child in the state's schools free textbooks. Those who want the sales tax repealed say every new duty Raleigh takes on is another reason the tax can never be repealed."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Free books for every schoolchild."
+ai_chance = 60
+effect = """
+add_political_power = -40
+add_stability = 0.03
+"""
+
+[[event.option]]
+name = "The tax is high enough. Parents can buy books."
+ai_chance = 40
+movements = { share_our_wealth = 3 }
+effect = """
+add_political_power = 25
+add_stability = -0.02
+"""
+
+# ---- Burlington Mills Corporation: 1937 ----
+
+[[event]]
+n = 2
+date = "1937-06-01"
+spread = 60
+source = "NCA section 6, 1937: Burlington Mills Corporation formed from 22 plants and listed in New York; section 3: J. Spencer Love, the largest rayon weaver in the United States by 1935, head office in Greensboro [30]"
+adapted = "Dated only to the year. Listing in New York is now a foreign listing, which makes the merger a matter for the state."
+title = "Burlington Mills Goes to New York"
+desc = "J. Spencer Love has merged his twenty-two Burlington plants into one corporation and means to list its shares in New York. It is the largest rayon weaver on the continent, and the merger will bring in New York money. It will also put the mills' future in the hands of shareholders outside the state, and the mill villages still remember the stretch-out."
+picture = "GFX_report_event_generic_stock_traders"
+
+[[event.option]]
+name = "Welcome the money. Greensboro will be a mill capital."
+ai_chance = 60
+movements = { business_federation = 4, industrial_unions = 2 }
+effect = """
+add_political_power = 25
+random_owned_controlled_state = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+add_stability = -0.02
+"""
+
+[[event.option]]
+name = "Make the listing wait on terms for the mill hands."
+ai_chance = 40
+movements = { business_federation = -4, industrial_unions = 3 }
+effect = "add_political_power = -40"
+
+# ---- Frank Graham and the Southern Conference: November 1938 ----
+
+[[event]]
+n = 3
+date = "1938-11-20"
+spread = 5
+source = "NCA section 6, November 1938: Frank Graham helps found the Southern Conference for Human Welfare at Birmingham [16]; section 2: president of the University of North Carolina from 1930, the leading white liberal in the state [16]"
+adapted = "Birmingham is now in a foreign state, so the president of the state university joining a conference there is a question for Raleigh."
+trigger = "NOT = { has_government = fascism }"
+title = "Dr Graham Goes to Birmingham"
+desc = "Frank Porter Graham, president of the University of North Carolina, has gone to Birmingham to help found a Southern Conference for Human Welfare, and he is speaking for it at home. Some in the legislature want the state's own university president kept out of other states' politics."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Dr Graham speaks for himself, and the university stands by him."
+ai_chance = 50
+movements = { civil_rights = 4, far_right = 3 }
+effect = "add_political_power = -30"
+
+[[event.option]]
+name = "Remind the university who pays its bills."
+ai_chance = 50
+movements = { civil_rights = -2 }
+effect = """
+add_political_power = 20
+add_stability = -0.02
+"""
+
+# ---- The shipyard at Wilmington: 1941 ----
+
+[[event]]
+n = 4
+date = "1941-02-01"
+spread = 30
+source = "NCA section 6, 1941: North Carolina Shipbuilding Company opens at Wilmington; section 3: founded 1941, 243 ships in five years, 126 of them Liberty ships [47]"
+adapted = "Dated only to the year, placed at its start. The real yard was built on federal orders; here the state decides whether to put up the money."
+title = "A Shipyard at Wilmington"
+desc = "North Carolina has never built a ship worth the name. Now a company proposes a shipyard at Wilmington to build cargo ships by the hundred. It asks the state for the money to start."
+picture = "GFX_report_event_merchant_ship_01"
+
+[[event.option]]
+name = "Build the yard."
+ai_chance = 60
+effect = """
+add_political_power = -60
+random_owned_controlled_state = { add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+"""
+
+[[event.option]]
+name = "We have no use for ships."
+ai_chance = 40
+effect = "add_political_power = 25"
+
+# ---- Roxboro: August 1941 ----
+
+[[event]]
+n = 5
+date = "1941-08-15"
+spread = 10
+source = "NCA section 6, August 1941: Broughton sends the Guard to Roxboro to stop the lynching of Cy Winstead [51]"
+adapted = "The governor need not be Broughton here, so the text names no one."
+trigger = "NOT = { has_government = fascism }"
+title = "The Mob at Roxboro"
+desc = "A mob has gathered at Roxboro to take a prisoner, Cy Winstead, and lynch him. The sheriff cannot be sure of holding the jail. The Guard could be in Roxboro by nightfall if the governor gives the order."
+picture = "GFX_report_event_generic_riot"
+
+[[event.option]]
+name = "Send the Guard. No mob takes a prisoner from this state."
+ai_chance = 70
+movements = { civil_rights = 3, far_right = -3 }
+effect = """
+add_political_power = -25
+add_stability = 0.02
+"""
+
+[[event.option]]
+name = "It is the sheriff's jail and the sheriff's duty."
+ai_chance = 30
+movements = { civil_rights = 5, far_right = 4 }
+effect = "add_stability = -0.04"
+
+# ---- Airborne at Fort Bragg: 21 March 1942 ----
+
+[[event]]
+n = 6
+date = "1942-03-21"
+source = "NCA section 6, 21 March 1942: Airborne Command formed at Fort Bragg under William C. Lee [43]; section 2: Lee observed German airborne troops and raised the first parachute platoon [43]"
+adapted = "The Army's command becomes North Carolina's own: Bragg's guns stayed with the state, and Lee, a native of Dunn, offers it a parachute force."
+title = "Soldiers from the Sky"
+desc = "William C. Lee of Dunn, who watched the German airborne troops at work and raised a parachute platoon of his own, asks for a command at Fort Bragg to train men to fight from the air. It would take aircraft, money and the best young men in the Guard."
+picture = "GFX_report_event_generic_army"
+
+[[event.option]]
+name = "Give Lee his command."
+ai_chance = 60
+effect = """
+army_experience = 10
+add_political_power = -40
+"""
+
+[[event.option]]
+name = "Bragg is for the guns. The infantry walks."
+ai_chance = 40
+effect = "add_political_power = 25"

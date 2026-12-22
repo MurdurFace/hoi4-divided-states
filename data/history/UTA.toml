@@ -1,0 +1,174 @@
+# Historical events for Utah, from docs/research/us/UTA.md section 6, with section 9 for the 1939 housing petition
+# (design: docs/design/events.md). Elections are left to tools/politics.py. Left out: WPA employment and the federal
+# steel mill (New Deal), George Dern's death in Washington (his post there was Roosevelt's), Ab Jenkins's records,
+# Marie Ogden's arrest, the Ogden Air Depot, Hill Field, Wendover and Tooele (federal), the Guard's induction, Geneva
+# Steel (wartime federal money), Topaz and James Wakasa's death (federal camp), and the 1948 Hill Creek Extension
+# (federal reservation law).
+
+tag = "UTA"
+
+# ---- The Church Security Plan: 6 April 1936 ----
+
+[[event]]
+n = 1
+date = "1936-04-06"
+trigger = "NOT = { has_government = communism }"
+source = "UTA section 6, 6 April 1936: the Church Security Plan presented at the April general conference; Harold B. Lee managing director from mid-April, giving up his city post [77][78]"
+adapted = "The plan was the Church's answer to the Depression alongside federal relief; here there is no federal relief, so the question is what the state does beside it. Fits the starting spirit The Bishop's Storehouse."
+title = "The Church Security Plan"
+desc = "At the April general conference the Church's leaders have presented a Church Security Plan to the stake and ward leaders: the storehouses, farms and work projects that have kept the wards fed will become one system, run from Salt Lake City. Harold B. Lee, who opened a bishop's storehouse in the Pioneer Stake in 1932, is giving up his seat on the city commission to manage it. The government must decide what its own relief is to be beside it."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Let the Church carry relief. The state keeps its books balanced."
+ai_chance = 60
+movements = { industrial_unions = 3, townsend = 3 }
+effect = """
+add_political_power = 25
+add_stability = 0.02
+"""
+
+[[event.option]]
+name = "The state will build its own relief, for Saint and Gentile alike."
+ai_chance = 40
+movements = { townsend = -3 }
+effect = """
+add_political_power = -50
+add_stability = 0.02
+"""
+
+# ---- Kennecott takes all of Utah Copper: 1936 ----
+
+[[event]]
+n = 2
+date = "1936-07-01"
+spread = 60
+trigger = "NOT = { has_government = communism }"
+source = "UTA section 6, 1936: Kennecott absorbs all remaining Utah Copper assets [26]; section 5: 75 percent control from 1923, complete in 1936, controlled from New York [25][26]"
+adapted = "Dated only to the year; the day is a guess within 1936. Utah is now a foreign jurisdiction to New York capital, so the state can tax or accept the transfer as it likes. Fits the starting spirit Owned from New York."
+title = "Kennecott Closes the Books"
+desc = "Kennecott Copper has taken in the last of Utah Copper's assets. It has controlled the company since 1923; now Bingham's copper, the richest thing in the state, belongs outright to a corporation in New York."
+picture = "GFX_report_event_generic_stock_traders"
+
+[[event.option]]
+name = "Accept it. Kennecott pays the wages."
+ai_chance = 60
+movements = { industrial_unions = 4 }
+effect = "add_political_power = 25"
+
+[[event.option]]
+name = "Tax the transfer, and let New York fight it in our courts."
+ai_chance = 40
+movements = { business_federation = -5 }
+effect = """
+add_political_power = -25
+add_stability = 0.02
+"""
+
+# ---- Mayor Erwin resigns: February 1938 ----
+
+[[event]]
+n = 3
+date = "1938-02-15"
+spread = 10
+source = "UTA section 6, 1936 to 1938: E. B. Erwin resigns as mayor of Salt Lake City in February 1938; a 1938 grand jury on vice and graft indicts Erwin, Police Chief Harry L. Finch and R. O. Pearce [91]"
+adapted = "Dated to the month; the day is a guess. The choice is whether the state presses the case or leaves it to the city and county."
+title = "Vice and Graft in Salt Lake City"
+desc = "E. B. Erwin has resigned as mayor of Salt Lake City after two years in office. A grand jury looking into vice and graft in the city has its eye on him, on his police chief Harry L. Finch and on an attorney, R. O. Pearce. The government must decide how hard to press."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Put the state's own prosecutors on the case."
+ai_chance = 50
+effect = """
+add_political_power = -25
+add_stability = 0.02
+"""
+
+[[event.option]]
+name = "It is the city's scandal. Let the county attorney handle it."
+ai_chance = 50
+effect = "add_stability = -0.02"
+
+# ---- The loading plant at Ogden: 1938 ----
+
+[[event]]
+n = 4
+date = "1938-05-01"
+spread = 60
+source = "UTA section 6, 1938: a loading plant for ammunition opens at the Ogden Arsenal with about 100 workers [74]; section 4: a neglected depot of surplus shells from 1923, the Ogden Chamber of Commerce lobbying from 1935, the only stock of artillery ammunition in the state [74][75]"
+adapted = "Dated only to the year; the day is a guess within 1938. The depot was federal; here Utah inherited it, and the work next door on the federal air depot is left out."
+title = "Shells at Sunset"
+desc = "The old ordnance depot at Sunset, near Ogden, full of surplus shells from the World War and neglected since 1923, has opened a loading plant for ammunition with about a hundred workers. It holds the only stock of artillery ammunition in Utah, and the Ogden Chamber of Commerce wants it made into a real arsenal."
+picture = "GFX_report_event_generic_factory"
+
+[[event.option]]
+name = "Make it an arsenal."
+ai_chance = 55
+effect = """
+add_political_power = -50
+random_owned_controlled_state = { add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+"""
+
+[[event.option]]
+name = "A hundred men is enough. The money is needed elsewhere."
+ai_chance = 45
+effect = """
+add_political_power = 25
+add_war_support = -0.02
+"""
+
+# ---- Junior colleges and housing: 1939 ----
+
+[[event]]
+n = 5
+date = "1939-03-01"
+spread = 30
+trigger = "has_government = democratic"
+source = "UTA section 6, 1939: Blood vetoes junior colleges and low-income housing [1]; section 5: his pay-as-you-go programme [1]"
+adapted = "Dated only to the year; set during the legislative session. Written for whoever holds the governor's office, since Blood's term ends in January 1941 in the real record but may not here."
+title = "Colleges and Houses"
+desc = "The legislature has sent the governor bills to found junior colleges and to build low-income housing. A pay-as-you-go budget has no room for either without a new tax or a loan."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Veto them. We pay as we go."
+ai_chance = 55
+movements = { townsend = 3 }
+effect = """
+add_political_power = 25
+add_stability = -0.02
+"""
+
+[[event.option]]
+name = "Sign them, and find the money."
+ai_chance = 45
+effect = """
+add_political_power = -50
+add_stability = 0.03
+"""
+
+# ---- Brewster's petition and the march on the Capitol: 1939 ----
+
+[[event]]
+n = 6
+date = "1939-08-01"
+spread = 60
+trigger = "NOT = { has_government = fascism }"
+source = "UTA section 9, 1939: Sheldon Brewster's petition of about a thousand signatures for a district set aside for Black residents; the city commission refuses; Brewster presses Black homeowners to sell; Black residents and supporters march on the Capitol [82]"
+adapted = "Dated only to the year; the day is a guess within 1939. The governor's answer to the marchers is the state's choice."
+title = "A March on the Capitol"
+desc = "Sheldon Brewster, a Salt Lake estate agent, brought the city commission about a thousand signatures asking it to set aside one district for the city's Black residents. The commission refused, and Brewster has been pressing Black homeowners to sell and move of their own accord. This morning Black residents and their supporters marched on the Capitol."
+picture = "GFX_report_event_gathering_protest"
+
+[[event.option]]
+name = "Receive the marchers and denounce Brewster's campaign."
+ai_chance = 50
+movements = { civil_rights = 5, far_right = -3 }
+effect = "add_political_power = -25"
+
+[[event.option]]
+name = "Who sells a house to whom is private business."
+ai_chance = 50
+movements = { civil_rights = 3, far_right = 3 }
+effect = "add_stability = -0.02"

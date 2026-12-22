@@ -1,0 +1,175 @@
+# Historical events for South Carolina, from docs/research/us/SCA.md section 6 (design: docs/design/events.md).
+# Elections and primaries are left to tools/politics.py. Left out: the gunboat Charleston and the Navy Yard, Hagood's
+# retirement, Smith's walkout at the national convention, Camp Jackson, Fort Moultrie, Camp Croft and the 30th
+# Division's induction (the Union's), the white primary rulings and Waring's case (federal courts), the Woodard
+# blinding (to keep the file at six; it is a candidate for a later pass), and the entries marked unverified (the 1938
+# Charleston tornadoes, the 1940 hurricane).
+
+tag = "SCA"
+
+# ---- The highway war ends in court: April 1936 ----
+
+[[event]]
+n = 1
+date = "1936-04-15"
+spread = 10
+source = "SCA section 5, April 1936: the state Supreme Court nullifies Johnston's removal of the highway commissioners; Sawyer back as chief commissioner; in mid-1936 Johnston still threatens to call out the Guard [1][2][3][62]"
+adapted = "The quarrel is entirely the state's own; it is taken from section 5 because section 6 gives it only as dragging on through 1936."
+trigger = """
+OR = {
+	has_government = democratic
+	has_government = neutrality
+}
+"""
+title = "The Court and the Highway Department"
+desc = "The state Supreme Court has ruled that the governor's removal of the highway commissioners was void. Ben Sawyer is back in his office as chief commissioner, the same office the Guard held with machine guns last October. No irregularity in the department has ever been found. The governor's friends say he should call the Guard out again and let the court do what it likes."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Accept the ruling and take the fight to the 1937 legislature."
+ai_chance = 70
+effect = """
+add_political_power = -30
+add_stability = 0.03
+"""
+
+[[event.option]]
+name = "Threaten the Guard again. The department answers to the governor."
+ai_chance = 30
+effect = """
+add_political_power = 30
+add_stability = -0.04
+"""
+
+# ---- The 1937 session and the welfare laws: January 1937 ----
+
+[[event]]
+n = 2
+date = "1937-01-12"
+spread = 20
+source = "SCA section 6, 12 January 1937: Blatt elected Speaker; the 1937 session creates the state welfare, workers' compensation and unemployment compensation systems [2][10]"
+adapted = "The real systems were shaped to fit federal social security grants; here there are none, and the state must pay for every dollar itself."
+title = "Welfare, Compensation and the Mill Hands"
+desc = "The new session has opened with Solomon Blatt in the Speaker's chair. Before it are bills to create a state welfare department, workers' compensation for men hurt in the mills and an unemployment compensation fund. The mill villages want all three. The legislative leaders who hold the budget ask where the money is to come from."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Pass all three and find the money."
+ai_chance = 50
+movements = { industrial_unions = 4, business_federation = -4 }
+effect = """
+add_political_power = -50
+add_stability = 0.03
+"""
+
+[[event.option]]
+name = "Workers' compensation, and no more this year."
+ai_chance = 50
+movements = { industrial_unions = -2 }
+effect = """
+add_political_power = -15
+add_stability = -0.01
+"""
+
+# ---- Santee Cooper: 1939 ----
+
+[[event]]
+n = 3
+date = "1939-04-15"
+spread = 60
+source = "SCA section 6, 1939: construction starts on the Santee Cooper project; more than 12,500 workers clear over 177,000 acres [45]; section 5: the Public Service Authority of April 1934 [45][46]"
+adapted = "Dated only to the year. The real money was federal; under the lore the Authority exists on paper with no capital, so building it is the state's choice and the state's bill."
+title = "White Coal"
+desc = "The Public Service Authority has existed on paper since 1934, and the private utilities have fought it in the courts ever since. Now its engineers say the Santee and Cooper dams can be begun, if the state will pay. It would put more than twelve thousand men to work clearing some hundred and seventy-seven thousand acres, and the families who live on that land would have to go."
+picture = "GFX_report_event_generic_construction_site"
+
+[[event.option]]
+name = "Fund the dams from state bonds."
+ai_chance = 50
+movements = { business_federation = -3 }
+effect = """
+add_political_power = -60
+add_stability = -0.02
+random_owned_controlled_state = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+"""
+
+[[event.option]]
+name = "Leave the rivers to the power companies."
+ai_chance = 50
+movements = { business_federation = 3 }
+effect = "add_political_power = 25"
+
+# ---- The NAACP state conference: 1939 ----
+
+[[event]]
+n = 4
+date = "1939-09-01"
+spread = 60
+source = "SCA section 6, 1939: NAACP state conference organised; section 2: Modjeska Monteith Simkins, Director of Negro Work for the Tuberculosis Association and a founder of the conference [24]"
+adapted = "Dated only to the year."
+trigger = "NOT = { has_government = fascism }"
+title = "A State Conference of the NAACP"
+desc = "The NAACP branches of South Carolina have joined in a state conference. Among its founders is Modjeska Monteith Simkins, the only full-time statewide Black public health worker in the state, who works for the Tuberculosis Association. Some in the legislature would like her dismissed from it."
+picture = "GFX_report_event_gathering_protest"
+
+[[event.option]]
+name = "Mrs Simkins keeps her post. Her work is the state's work."
+ai_chance = 50
+movements = { civil_rights = 5, far_right = 3 }
+effect = "add_political_power = -30"
+
+[[event.option]]
+name = "Let the conference be, and say nothing."
+ai_chance = 50
+movements = { civil_rights = 3 }
+effect = "add_stability = -0.01"
+
+# ---- George Stinney: June 1944 ----
+
+[[event]]
+n = 5
+date = "1944-06-12"
+source = "SCA section 6, 1944: George Stinney, aged 14, executed on 16 June after a one-day trial; Johnston refuses clemency; section 9: an all-white jury; vacated in 2014 [54]"
+adapted = "The event fires a few days before the execution date, while clemency is still possible. The governor need not be Johnston, so the text names no one."
+title = "The Boy in the Death House"
+desc = "George Stinney is fourteen years old. He was tried in a single day before an all-white jury and sentenced to death, and he is to go to the chair on the sixteenth. Only the governor can stop it now."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Grant clemency. The state does not execute children."
+ai_chance = 50
+movements = { civil_rights = 3, far_right = 4 }
+effect = "add_political_power = -50"
+
+[[event.option]]
+name = "Refuse clemency. The sentence stands."
+ai_chance = 50
+movements = { civil_rights = 6, far_right = 2 }
+effect = "add_stability = -0.03"
+
+# ---- The lynching of Willie Earle: 16 February 1947 ----
+
+[[event]]
+n = 6
+date = "1947-02-17"
+source = "SCA section 6, 16 February 1947: Willie Earle lynched at Greenville by a mob of taxi drivers; all 31 defendants acquitted or discharged on 21 May [53]; section 9 [53]"
+adapted = "The event fires the day after the lynching, when the state decides how hard to press the case."
+trigger = "NOT = { has_government = fascism }"
+title = "Willie Earle"
+desc = "Willie Earle was lynched at Greenville last night by a mob of taxi drivers. The question is whether the state will try them, and how hard it will press the case before a Greenville jury."
+picture = "GFX_report_event_generic_funeral"
+
+[[event.option]]
+name = "Send the state's own prosecutors and try every man."
+ai_chance = 50
+movements = { civil_rights = 4, far_right = 4 }
+effect = """
+add_political_power = -50
+add_stability = -0.02
+"""
+
+[[event.option]]
+name = "Leave it to the county solicitor."
+ai_chance = 50
+movements = { civil_rights = 5, far_right = 2 }
+effect = "add_stability = -0.03"

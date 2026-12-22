@@ -1,0 +1,168 @@
+# Historical events for Massachusetts, from docs/research/us/NWE.md section 6 (design: docs/design/events.md).
+# Elections are left to tools/politics.py. Left out: the carrier Wasp at Fore River (a federal Navy order),
+# Bush's move to Washington, the 26th Division's induction, the war yards of 1941 to 1945, Curley's federal mail
+# fraud conviction of 1947, and the 1937 Governors' Conference (regional rather than Massachusetts's own).
+
+tag = "MAS"
+dossier = "NWE"
+
+# ---- Garand's rifle at Springfield: 1936 ----
+
+[[event]]
+n = 2
+date = "1936-04-15"
+spread = 60
+source = "NWE section 6, 1936: the Army adopts John Garand's semi-automatic rifle, developed at Springfield Armory; production starts in 1937 [43]"
+adapted = "Dated to the year only. There is no federal Army to adopt it; the Armory now answers to Boston, so the Commonwealth decides whether to tool up for it."
+title = "Garand's Rifle"
+desc = "At the Springfield Armory John Garand has finished his semi-automatic rifle, designed for an army that no longer exists. The Armory's officers say it can be put into production next year if the Commonwealth will pay to retool the shops. The General Court asks what Massachusetts wants with a new rifle when the old one serves."
+picture = "GFX_report_event_generic_factory"
+
+[[event.option]]
+name = "Retool the Armory. Massachusetts will arm itself first."
+ai_chance = 60
+effect = """
+add_political_power = -50
+add_war_support = 0.03
+army_experience = 5
+"""
+
+[[event.option]]
+name = "The old rifle serves. Keep the money."
+ai_chance = 40
+effect = """
+add_political_power = 25
+add_war_support = -0.02
+"""
+
+# ---- The great flood: March 1936 ----
+
+[[event]]
+n = 1
+date = "1936-03-18"
+source = "NWE section 6, 12 to 21 March 1936: the great flood; 15,000 homeless in Springfield, with the Guard patrolling by boat [49]"
+adapted = "No federal relief; the Commonwealth and its Guard are all there is."
+title = "The Connecticut Valley Floods"
+desc = "Two storms on top of the melting snow have sent the Connecticut River through Springfield. Fifteen thousand people are homeless, and Guardsmen are patrolling the streets by boat. Springfield asks Boston for money, tents and food; the treasury has little of any of them."
+picture = "GFX_report_event_generic_defensive_preparations"
+
+[[event.option]]
+name = "Open the treasury to the valley towns."
+ai_chance = 60
+effect = """
+add_political_power = -50
+add_stability = 0.03
+"""
+
+[[event.option]]
+name = "The Guard will do what it can. The towns must manage the rest."
+ai_chance = 40
+movements = { social_justice = 4 }
+effect = """
+add_stability = -0.03
+add_political_power = 15
+"""
+
+# ---- The hurricane: 21 September 1938 ----
+
+[[event]]
+n = 3
+date = "1938-09-21"
+source = "NWE section 6, 21 September 1938: the Great New England Hurricane; two-thirds of the boats in New Bedford harbour sunk [77]; the 26th Division called out for the hurricane [35]"
+title = "The Hurricane Strikes the Coast"
+desc = "A hurricane has torn across New England. At New Bedford two-thirds of the boats in the harbour are on the bottom. The Yankee Division is being called out to clear the roads and keep order on the south coast."
+picture = "GFX_report_event_generic_ruins"
+
+[[event.option]]
+name = "Loans to the fleet owners to raise and rebuild the boats."
+ai_chance = 50
+effect = """
+add_political_power = -40
+add_stability = 0.02
+"""
+
+[[event.option]]
+name = "Put the Guard to rebuilding the roads first."
+ai_chance = 50
+effect = """
+add_political_power = -15
+add_stability = -0.02
+random_owned_controlled_state = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+"""
+
+# ---- The Christian Front at the Boston Arena: 8 September 1939 ----
+
+[[event]]
+n = 4
+date = "1939-09-08"
+source = "NWE section 6, 8 September 1939: Christian Front rally at the Boston Arena draws a reported 8,000 to 12,000 [23]; section 9: from 1938 the Front under Francis Moran ran antisemitic campaigns in Boston, with sympathisers in the police and the Guard [22][23]"
+trigger = "NOT = { has_government = fascism }"
+title = "The Christian Front Fills the Arena"
+desc = "Francis Moran's Christian Front has filled the Boston Arena with a crowd put at eight to twelve thousand. The Front has spent the past year running antisemitic campaigns across the city. Jewish families in the city ask for protection, and it is said that some policemen and Guardsmen are among the Front's members."
+picture = "GFX_report_event_generic_rally"
+
+[[event.option]]
+name = "Purge the Front's men from the police and the Guard."
+ai_chance = 50
+movements = { far_right = -6, social_justice = -3 }
+effect = """
+add_political_power = -50
+add_stability = -0.02
+"""
+
+[[event.option]]
+name = "They may meet and speak, as anyone may."
+ai_chance = 50
+movements = { far_right = 5, social_justice = 3 }
+effect = "add_political_power = 25"
+
+# ---- The Christian Front closed: 1942 ----
+
+[[event]]
+n = 5
+date = "1942-06-15"
+spread = 60
+source = "NWE section 6, 1942: Boston authorities close the Christian Front office [22]; section 8: Consul Herbert Scholz recruited Francis Moran in 1940 and helped fund the Front; British intelligence is credited with helping to shut it [22][23]; section 9: Frances Sweeney's campaign [22]"
+adapted = "Dated to the year only. Britain is a foreign power dealing with a sovereign Massachusetts rather than with Washington."
+trigger = "NOT = { has_government = fascism }"
+title = "The Front's Office at Copley Square"
+desc = "The journalist Frances Sweeney has campaigned against the Christian Front in print, and now the British have sent over what they know: that Herbert Scholz, the German consul, recruited Francis Moran in 1940 and has helped pay for the Front ever since. The city authorities are ready to close Moran's office if the government will stand behind them."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Close it, and expel the consul's agents."
+ai_chance = 60
+movements = { far_right = -6 }
+effect = """
+add_political_power = -40
+add_war_support = 0.02
+"""
+
+[[event.option]]
+name = "Moran has broken no law of ours."
+ai_chance = 40
+movements = { far_right = 4 }
+effect = "add_stability = -0.02"
+
+# ---- The Cocoanut Grove fire: 28 November 1942 ----
+
+[[event]]
+n = 6
+date = "1942-11-28"
+source = "NWE section 6, 28 November 1942: the Cocoanut Grove nightclub fire in Boston kills 492 [78]"
+title = "Fire at the Cocoanut Grove"
+desc = "Fire swept through the Cocoanut Grove nightclub in Boston tonight. The dead are counted at 492. The papers want to know who licensed the place and who inspected it."
+picture = "GFX_report_event_generic_funeral"
+
+[[event.option]]
+name = "A full inquiry and a new fire code, whoever it embarrasses."
+ai_chance = 60
+effect = """
+add_political_power = -40
+add_stability = 0.02
+"""
+
+[[event.option]]
+name = "Bury the dead and leave the inquiry to the city."
+ai_chance = 40
+effect = "add_stability = -0.03"

@@ -5,6 +5,7 @@ Reads:
   data/focus/*.toml        focus trees
   data/ideas/*.toml        national spirits
   data/events/*.toml       events
+  data/history/*.toml      historical events for every state (tools/history.py)
   data/characters/*.toml   leaders, advisors and generals (tools/characters.py)
 Writes game script and localisation through the generator's emit(), and returns a list of problems.
 
@@ -671,6 +672,8 @@ class Content:
         import agendas
         agendas.build(self)
         self.build_events()
+        import history
+        history.build(self)
         import washington
         washington.build(self)
         self.build_focus_trees()

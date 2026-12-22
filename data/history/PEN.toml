@@ -1,0 +1,168 @@
+# Historical events for Pennsylvania, from docs/research/us/PEN.md section 6, with detail from sections 2, 5 and 9
+# (design: docs/design/events.md).
+# Elections and the 1936 legislature are left to tools/politics.py. Left out: the Reading mayor's swearing-in, the
+# Bund's founding at Buffalo (New York's event), the 28th Division's induction and battles abroad, the Navy Yard's
+# wartime building, and entries the dossier marks unverified (the 1936 and 1940 conventions, the Donora smog).
+
+tag = "PEN"
+
+# ---- The St. Patrick's Day flood: 17 March 1936 ----
+
+[[event]]
+n = 1
+date = "1936-03-17"
+source = "PEN section 6, 17-18 Mar 1936: the St. Patrick's Day flood; Pittsburgh crest about 46 feet, at least 69 dead in the west, 60,000 steelworkers idled, $150-250 million damage; the 28th Division and 104th Cavalry called out [59][52][12][16]"
+adapted = "There is no federal flood relief; the Guard is the state's army and the cost of rebuilding falls on Harrisburg alone."
+title = "The St. Patrick's Day Flood"
+desc = "The rivers at Pittsburgh have crested at about forty-six feet, twenty-one feet above flood stage, and most of the downtown is under water. At least sixty-nine are dead in the west, forty-five of them in Pittsburgh. The power is out, about sixty thousand steelworkers are idle, and Johnstown, Harrisburg and the Susquehanna towns are flooded too. The damage is put at 150 to 250 million dollars, and there is no one to send the bill to."
+picture = "GFX_report_event_generic_ruins"
+
+[[event.option]]
+name = "Call out the whole 28th Division and the cavalry. The state rebuilds."
+ai_chance = 60
+effect = """
+add_political_power = -60
+add_stability = 0.02
+random_owned_controlled_state = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+"""
+
+[[event.option]]
+name = "The Guard for the rescue; the cities and the companies for the rebuilding."
+ai_chance = 40
+movements = { industrial_unions = 3 }
+effect = """
+add_stability = -0.04
+add_political_power = 15
+"""
+
+# ---- The Steel Workers Organizing Committee: June 1936 ----
+
+[[event]]
+n = 2
+date = "1936-06-17"
+source = "PEN section 6, June 1936: Steel Workers Organizing Committee set up at Pittsburgh under Philip Murray (7 June, campaign launched 17 June); 125,000 members by year's end [10][25]; the steel towns as company towns [9][10]"
+adapted = "With no federal labour law, whether the organisers may work in the company towns is for the state alone to say."
+trigger = "NOT = { has_government = communism }"
+title = "The Committee Comes to Steel"
+desc = "At Pittsburgh, Philip Murray of the miners' union has opened the campaign of a new Steel Workers Organizing Committee. Its organisers are headed for the mill towns, Aliquippa, Duquesne, Homestead and Johnstown, where the companies own the houses, the stores and, by long custom, the police. The steel men ask whether the state will let their organisers in."
+picture = "GFX_report_event_worker_protests"
+
+[[event.option]]
+name = "Every citizen may organise. The state police will see they can."
+ai_chance = 55
+movements = { industrial_unions = 6, business_federation = -4 }
+effect = "add_political_power = -40"
+
+[[event.option]]
+name = "The mill towns are the companies' business."
+ai_chance = 45
+movements = { industrial_unions = -3, communist_left = 3, business_federation = 3 }
+effect = "add_stability = -0.02"
+
+# ---- Martial law at Johnstown: June 1937 ----
+
+[[event]]
+n = 3
+date = "1937-06-19"
+source = "PEN section 6, 1937: the steel strike at Johnstown; after Bethlehem's Eugene Grace refuses to shut the Cambria works, Earle declares martial law about 19-20 June and sends the State Police to close the plant, lifting it about a week later [61][80]"
+trigger = "NOT = { has_government = communism }"
+title = "The Mill Gates at Johnstown"
+desc = "The steel strike has reached Johnstown, where Bethlehem's Cambria works is the town. The governor asked Eugene Grace of Bethlehem to shut the plant until tempers cool, and Grace has refused. The strikers hold the gates, the company means to keep working, and both sides look to Harrisburg."
+picture = "GFX_report_event_generic_strike"
+
+[[event.option]]
+name = "Martial law. The State Police close the works until it is settled."
+ai_chance = 50
+movements = { industrial_unions = 4, business_federation = -5 }
+effect = """
+add_political_power = -50
+add_stability = -0.02
+"""
+
+[[event.option]]
+name = "Keep the works open under guard."
+ai_chance = 50
+movements = { industrial_unions = -4, communist_left = 4, business_federation = 3 }
+effect = "add_stability = -0.03"
+
+# ---- Camp Deutschhorst: 1938 ----
+
+[[event]]
+n = 4
+date = "1938-07-01"
+spread = 60
+source = "PEN section 6, 1938: Kuhn's speech at the Bund's Deutschhorst camp, Sellersville, before about 2,000 [48][49]"
+adapted = "The dossier dates the speech only to 1938; the event falls in the summer camp season with a wide spread."
+trigger = "NOT = { has_government = fascism }"
+title = "Camp Deutschhorst"
+desc = "Fritz Kuhn of the German American Bund has spoken at the Bund's camp at Deutschhorst, near Sellersville, before about two thousand people, and told them that Hitler can lick the world. The Philadelphia papers and the city's Jewish organisations and veterans' groups want the camp closed. The great mass of Pennsylvanians of German descent want nothing to do with it either way."
+picture = "GFX_report_event_generic_rally"
+
+[[event.option]]
+name = "Close the camp."
+ai_chance = 50
+movements = { far_right = -4 }
+effect = "add_political_power = -50"
+
+[[event.option]]
+name = "Watch it, and let it talk itself out."
+ai_chance = 50
+movements = { far_right = 4 }
+effect = "add_stability = -0.01"
+
+# ---- The Turnpike opens: 1 October 1940 ----
+
+[[event]]
+n = 5
+date = "1940-10-01"
+source = "PEN section 6 and 3, 1937 and 1940: Turnpike Commission act signed 21 May 1937; the Turnpike opens Irwin to Carlisle on 1 October 1940, through the old South Pennsylvania Railroad tunnels [62]"
+adapted = "Built by the state's own Turnpike Commission with no federal money behind it."
+title = "The Turnpike Opens"
+desc = "The Pennsylvania Turnpike is open from Irwin to Carlisle, through the Alleghenies by the tunnels of the South Pennsylvania Railroad, abandoned since the 1880s. The hauliers and the Guard both have plans for it. The Commission asks how it is to be paid for."
+picture = "GFX_report_event_generic_construction_site"
+
+[[event.option]]
+name = "Tolls, until the bonds are paid off."
+ai_chance = 50
+effect = """
+add_political_power = 25
+add_stability = -0.01
+"""
+
+[[event.option]]
+name = "Free to all, and extend it east and west."
+ai_chance = 50
+effect = """
+add_political_power = -50
+random_owned_controlled_state = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+"""
+
+# ---- The Philadelphia transit strike: August 1944 ----
+
+[[event]]
+n = 6
+date = "1944-08-01"
+source = "PEN section 6 and 9, 1-6 Aug 1944: Philadelphia transit strike against the promotion of eight Black workers to motorman; the system seized with about 5,000 troops [57]"
+adapted = "The Army seized the system; here the decision and the troops are the state's."
+trigger = "NOT = { has_government = fascism }"
+title = "The Trolleys Stop"
+desc = "White workers on the Philadelphia transit system have walked out because eight Black employees have been promoted to motorman. The city's transit is stopped, and the strikers will not go back while the promotions stand."
+picture = "GFX_report_event_generic_strike"
+
+[[event.option]]
+name = "Seize the system with the Guard. The promotions stand."
+ai_chance = 60
+movements = { civil_rights = 5, far_right = 2 }
+effect = """
+add_political_power = -40
+add_stability = -0.02
+"""
+
+[[event.option]]
+name = "Withdraw the promotions and get the trolleys running."
+ai_chance = 40
+movements = { civil_rights = 3, far_right = 3 }
+effect = """
+add_stability = 0.02
+add_war_support = -0.03
+"""

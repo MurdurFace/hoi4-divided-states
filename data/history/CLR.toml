@@ -1,0 +1,214 @@
+# Historical events for Colorado, from docs/research/us/CLR.md section 6 (design: docs/design/events.md).
+# Elections are left to tools/politics.py. Left out: Colorado-Big Thompson (a New Deal project), the Air Corps school
+# and Lowry Field, the 1938 Ute Mountain land return (federal), the Guard's induction and the Denver Ordnance Plant,
+# Camp Hale, Rocky Mountain Arsenal and Amache (the Union's war), Kansas v. Colorado (a federal court), and the 1949
+# Arkansas River Compact (after 1948).
+
+tag = "CLR"
+
+# ---- Western Slope water through the Moffat bore: 1936 ----
+
+[[event]]
+n = 1
+date = "1936-06-15"
+spread = 60
+source = "CLR section 6, 1936: Denver's Moffat water tunnel enters service [56]; section 5: northern irrigators want Colorado River water under the Divide, the Western Slope wants compensation first [29]"
+adapted = "Dated only to the year; the day is a guess within 1936."
+title = "Water Under the Divide"
+desc = "Water from the Western Slope is running under the Continental Divide to Denver through the Moffat bore. The northern irrigators, who had claimed every drop of the South Platte by the 1890s, want far more of the Colorado brought across. The Western Slope says not another acre-foot should go east until it has been paid for."
+picture = "GFX_report_event_generic_construction_site"
+
+[[event.option]]
+name = "Compensate the Western Slope before any more water goes east."
+ai_chance = 50
+effect = """
+add_political_power = -50
+add_stability = 0.02
+random_owned_controlled_state = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+"""
+
+[[event.option]]
+name = "Denver and the plains come first. The water goes where the people are."
+ai_chance = 50
+movements = { farmer_labor = 3 }
+effect = """
+add_political_power = 25
+add_stability = -0.02
+"""
+
+# ---- The southern border closed: 18 April 1936 ----
+
+[[event]]
+n = 2
+date = "1936-04-18"
+trigger = "NOT = { has_government = communism }"
+source = "CLR section 5 and 6, 18 to 30 April 1936: martial law and the closing of the southern border; Kimball's checkpoint near Raton Pass; New Mexico's boycott threat; beet growers short of labour; the order revoked [3][73][74][76]"
+adapted = "Senators Chavez and Hatch have no Senate; they protest as New Mexico's leading men. New Mexico's answer is its own event (n = 7); the retreat after ten days is a follow-up (n = 8)."
+title = "Martial Law on the Southern Border"
+desc = "The governor means to declare martial law along the southern boundary and close it to 'aliens and indigent persons'. General Kimball would put the Guard on Raton Pass, stop the motorists and take poor passengers off the trains to walk back. Those turned back would be poor travellers, most of them Spanish-speaking, and many of them citizens of New Mexico coming north for the beet work."
+picture = "GFX_report_event_generic_defensive_preparations"
+
+[[event.option]]
+name = "Close the border. Colorado's relief is for Coloradans."
+ai_chance = 50
+movements = { far_right = 5 }
+effect = """
+add_war_support = 0.02
+add_stability = -0.03
+if = { limit = { country_exists = NMX } NMX = { country_event = { id = dsa_hist_clr.7 days = 2 } } }
+country_event = { id = dsa_hist_clr.8 days = 11 }
+"""
+
+[[event.option]]
+name = "The Guard will not turn back citizens at the state line."
+ai_chance = 50
+movements = { far_right = 2 }
+effect = "add_political_power = -25"
+
+# ---- The grasshopper plague: summer 1937 ----
+
+[[event]]
+n = 3
+date = "1937-07-15"
+spread = 30
+source = "CLR section 6, 1937: division troops called out against a grasshopper plague [60]; section 4: summer camp at Camp George West [4][60]"
+adapted = "Dated only to the year; summer is the dossier design's own reading. The troops are Colorado's army, not a federal division's."
+title = "Grasshoppers"
+desc = "Grasshoppers are stripping the fields in the farm counties, and the county agents ask for the Guard. The 157th Infantry and the 168th Field Artillery could be called out to fight the plague, but it would cost the summer's training at Camp George West."
+picture = "GFX_report_event_generic_calm_farmers"
+
+[[event.option]]
+name = "Call out the Guard."
+ai_chance = 60
+effect = """
+add_political_power = -25
+add_stability = 0.02
+"""
+
+[[event.option]]
+name = "The counties must fight their own grasshoppers."
+ai_chance = 40
+movements = { farmer_labor = 3 }
+effect = "add_stability = -0.03"
+
+# ---- Listening devices in the governor's office: 1937 ----
+
+[[event]]
+n = 4
+date = "1937-05-15"
+spread = 60
+source = "CLR section 6, 1937: listening devices found in the governor's office; three men convicted [12]"
+adapted = "Dated only to the year; the day is a guess within 1937."
+title = "Wires in the Capitol"
+desc = "Listening devices have been found hidden in the governor's office in the Capitol, and three men have been arrested. The papers want to know who paid them."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Open a full inquiry. Find out who paid them."
+ai_chance = 50
+effect = """
+add_political_power = -50
+add_stability = 0.02
+"""
+
+[[event.option]]
+name = "Try the three men and let the matter rest."
+ai_chance = 50
+effect = """
+add_political_power = 15
+add_stability = -0.02
+"""
+
+# ---- Joe Arridy: 6 January 1939 ----
+
+[[event]]
+n = 5
+date = "1939-01-06"
+source = "CLR section 6 and 9, 6 January 1939: Joe Arridy, convicted on a coerced confession of the murder of Dorothy Drain, executed after the governor refuses clemency; Warden Roy Best tried to save him [70][12]"
+adapted = "The clemency decision falls to whoever governs, not only to Ammons."
+title = "The Case of Joe Arridy"
+desc = "Joe Arridy goes to the gas chamber tonight for the murder of Dorothy Drain in Pueblo in 1936. He is twenty-three, the son of immigrants from Mount Lebanon, and his IQ was measured at 46. His conviction rests on a confession that was coerced from him. Warden Roy Best has asked the governor for clemency, and the governor has until tonight."
+picture = "GFX_report_event_generic_funeral"
+
+[[event.option]]
+name = "Commute the sentence."
+ai_chance = 50
+effect = """
+add_political_power = -50
+add_stability = -0.02
+"""
+
+[[event.option]]
+name = "The court has spoken. The sentence stands."
+ai_chance = 50
+effect = "add_stability = 0.01"
+
+# ---- The Upper Colorado River Basin Compact: 1948 ----
+
+[[event]]
+n = 6
+date = "1948-07-15"
+spread = 60
+source = "CLR section 6 and 8, 1948: the Upper Colorado River Basin Compact; the upper basin had not divided its share since 1922 [28]"
+adapted = "Dated only to the year; the day is a guess within 1948. With no Union the compact is a treaty among sovereigns, and Colorado holds the headwaters."
+title = "Dividing the Upper River"
+desc = "The 1922 compact split the Colorado between the upper and lower basins, but the upper states have never divided their own share. Colorado, Wyoming, Utah and New Mexico now have a compact before them that would do it. Colorado holds the headwaters and could hold out for more."
+picture = "GFX_report_event_generic_sign_treaty2"
+
+[[event.option]]
+name = "Sign. Our neighbours need the river as much as we do."
+ai_chance = 60
+effect = """
+add_stability = 0.03
+add_political_power = -25
+"""
+
+[[event.option]]
+name = "The water rises here. We hold out for more."
+ai_chance = 40
+effect = """
+add_war_support = 0.02
+add_stability = -0.02
+"""
+
+# ---- Follow-up for New Mexico: the border closed ----
+
+[[event]]
+n = 7
+title = "Colorado Closes the Border"
+desc = "[From.GetName] has declared martial law on its southern border and put its Guard on Raton Pass. Our people going north for the beet harvest, citizens among them, are being taken off the trains and made to walk back. Dennis Chavez and Carl Hatch call it unconstitutional, and the merchants ask whether Colorado's goods should still be sold here."
+picture = "GFX_report_event_gathering_protest"
+
+[[event.option]]
+name = "Close our markets to Colorado's goods."
+ai_chance = 60
+effect = """
+add_political_power = -25
+add_war_support = 0.02
+FROM = { add_stability = -0.02 }
+"""
+
+[[event.option]]
+name = "Protest, but keep trading."
+ai_chance = 40
+effect = "add_stability = -0.02"
+
+# ---- Follow-up for Colorado: ten days on the line ----
+
+[[event]]
+n = 8
+title = "Unforeseen Complications"
+desc = "The Guard has held the southern border for ten days. The beet growers cannot replace the workers turned back, New Mexico talks of a boycott, and labour, church and Spanish-speaking organisations charge the governor with racial prejudice."
+picture = "GFX_report_event_aggressive_farmers"
+
+[[event.option]]
+name = "Revoke the order and bring the Guard home."
+ai_chance = 70
+movements = { far_right = -3 }
+effect = "add_political_power = -25"
+
+[[event.option]]
+name = "The border stays closed."
+ai_chance = 30
+movements = { far_right = 3 }
+effect = "add_stability = -0.03"
