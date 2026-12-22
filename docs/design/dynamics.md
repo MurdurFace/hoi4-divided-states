@@ -510,13 +510,21 @@ any Mexican oil quarrel.
 
 After the second 0.6 run, where Michigan went from consulate to military mission in two months and Illinois fought
 it from early 1938 to 1941: a patron step can be asked 180 days after the last was granted, the Monroe war goals
-expire after 180 days unused and Washington's after a year, and any war between states that no dispute started ends
-in a white peace for both sides after a year (`war_limit_days` in `data/disputes.toml`, timed from the game's
-`on_declare_war`). The year counts from the first declaration: when it is up, everyone on the other side and their
-blocs make peace with every state they fight outside a dispute, so states that joined later cannot keep the war
-going (from 0.7: in its second observer run the Compact was at war from June 1941 into 1943). The Compact still
-defends a member attacked outside a dispute. A state that capitulates in such a war gets a white peace with every state it was fighting, as in
-a dispute war, so no state is annexed outside the disputes either.
+expire after 180 days unused and Washington's after a year. A war between states that no dispute started, while no
+human player is in it on either side (a player makes peace through the game's own peace screen), ends:
+- in a white peace once neither side has gained or lost a state for `stalemate_days` (180), measured weekly as the
+  states the first declarer and its bloc control;
+- otherwise after `war_limit_days` (730, counted from `on_declare_war`) on the lines as they stand: the first
+  declarer and each state fighting it keep at most `settle_regions` (2) enemy states they control next to their own
+  territory, never a capital, and then make peace.
+
+When a war ends either way, everyone on the other side and their blocs make peace with every state they fight outside
+a dispute, so states that joined later cannot keep it going. A state that capitulates in such a war gets a white
+peace with every state it was fighting, as in a dispute war, unless a human player is fighting it, who gets the
+game's peace conference; so no AI state annexes another outside the disputes. The Compact still defends a member
+attacked outside a dispute. Until the second 0.7 run every such war ended in a white peace after one year, whatever
+had happened in it, and each state that joined later had a year of its own, so the Compact was at war from June 1941
+into 1943.
 
 ## 10. Build order and targets
 
