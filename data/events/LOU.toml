@@ -1,0 +1,223 @@
+# Events for the Louisiana focus tree (data/focus/LOU.toml; docs/design/LOU_tree.md section 4). FROM is the country
+# that sent the event. Two are dated from game start (the ticket, Allen's death) and one from a year in (the river);
+# the others come from focuses. The offer goes to another nation, whose player always decides; ai_chance only
+# steers the AI. Share Our Wealth's strength is the movement variable dsa_mv_share_our_wealth (docs/design/movements.md).
+
+namespace = "dsa_lou"
+
+[[on_action]]
+hook = "on_startup"
+effect = """
+if = {
+	limit = { country_exists = LOU }
+	LOU = {
+		country_event = { id = dsa_lou.1 days = 20 }
+		country_event = { id = dsa_lou.2 days = 27 }
+		country_event = { id = dsa_lou.5 days = 393 }
+	}
+}
+"""
+
+# ---- The ticket: 21 January 1936 (LOU dossier sections 1, 5 and 6; sources 4, 5, 6) ----
+
+[[event]]
+n = 1
+title = "The Ticket"
+desc = "The Democratic primary is today, and in Louisiana the primary is the election. The organisation's ticket is the Kingfish's to choose. The managers in the Roosevelt Hotel want Dick Leche, an appeals judge nobody dislikes because nobody knows him. Jimmy Noe, the lieutenant governor, stood by Long through the impeachment and believes the job is owed to him."
+picture = "GFX_report_event_usa_election_generic"
+
+[[event.option]]
+name = "Leche. The managers keep the money coming."
+ai_chance = 70
+effect = """
+add_political_power = 50
+"""
+
+[[event.option]]
+name = "Noe. The loyal man gets the chair."
+ai_chance = 30
+effect = """
+add_stability = 0.03
+add_to_variable = { var = dsa_mv_share_our_wealth value = 5 }
+clamp_variable = { var = dsa_mv_share_our_wealth min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- Governor Allen dies: 28 January 1936 (LOU dossier sections 1 and 6; source 3) ----
+
+[[event]]
+n = 2
+title = "Governor Allen Is Dead"
+desc = "Oscar Allen, who signed every bill the Kingfish sent him, died this morning of a brain haemorrhage in the governor's mansion. The lieutenant governor takes the oath for the months until the inauguration. Some in the organisation say it is time Long held the office in his own name instead of through another man."
+picture = "GFX_report_event_generic_funeral"
+
+[[event.option]]
+name = "A state funeral, and the lieutenant governor takes the oath."
+ai_chance = 70
+effect = "add_stability = 0.03"
+
+[[event.option]]
+name = "The Kingfish takes the chair himself."
+ai_chance = 30
+effect = """
+add_political_power = 50
+add_stability = -0.05
+"""
+
+# ---- The preacher makes his bid (LOU dossier sections 2 and 5; sources 7, 43) ----
+
+[[event]]
+n = 3
+title = "The Preacher Makes His Bid"
+desc = "Gerald L. K. Smith has the Share Our Wealth Society's membership lists, and he says the clubs follow the voice that organised them. Weiss and the managers want him out of the state by the end of the week. Smith has drawn bigger crowds than any of them."
+picture = "GFX_report_event_generic_rally"
+
+[[event.option]]
+name = "Let the preacher run the clubs."
+ai_chance = """
+base = 50
+modifier = { factor = 3 has_government = fascism }
+"""
+effect = """
+add_popularity = { ideology = fascism popularity = 0.05 }
+add_to_variable = { var = dsa_mv_share_our_wealth value = 10 }
+clamp_variable = { var = dsa_mv_share_our_wealth min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Put him on the train, as Weiss asks."
+ai_chance = 50
+effect = """
+add_political_power = 25
+add_popularity = { ideology = fascism popularity = -0.03 }
+"""
+
+# ---- Walmsley must go (LOU dossier sections 5 and 6; sources 8, 12) ----
+
+[[event]]
+n = 4
+title = "Walmsley Must Go"
+desc = "The state boards have held back New Orleans's taxes, its police budget and its bonds for two years, and the Old Regulars' ward leaders have had enough. They will hand over the city if Mayor Walmsley goes. Robert Maestri, the conservation commissioner, is ready to take City Hall without an election."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Maestri takes City Hall."
+ai_chance = 70
+effect = """
+add_political_power = 50
+add_stability = -0.03
+"""
+
+[[event.option]]
+name = "Give the city back its home rule."
+ai_chance = 30
+effect = """
+add_stability = 0.03
+add_popularity = { ideology = democratic popularity = 0.03 }
+"""
+
+# ---- The river rises: 28 January 1937 (LOU dossier sections 5, 6 and 9; sources 31, 60) ----
+
+[[event]]
+n = 5
+title = "The River Rises"
+desc = "The Mississippi is higher at New Orleans than anyone has seen since 1927. That spring the city's bankers had the levee at Caernarvon dynamited to save the city, and the people of St. Bernard and Plaquemines lost everything and were never paid. The engineers can open the Bonnet Carré spillway into Lake Pontchartrain, if the gates are ready, or the levee below the city can be blown again."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Open the spillway, whatever it costs."
+ai_chance = 80
+effect = """
+if = {
+	limit = { has_completed_focus = dsa_lou_bonnet_carre }
+	add_political_power = -25
+	add_stability = 0.03
+}
+else = {
+	add_political_power = -75
+}
+"""
+
+[[event.option]]
+name = "Blow the levee below the city, as in 1927."
+ai_chance = 20
+effect = """
+add_stability = -0.05
+add_popularity = { ideology = democratic popularity = 0.03 }
+"""
+
+# ---- The Square Deal rises again (LOU dossier section 5; sources 2, 42) ----
+
+[[event]]
+n = 6
+title = "The Square Deal Rises Again"
+desc = "The refinery men at Baton Rouge have taken out the rifles they hid after January 1935. Square Deal companies are drilling on the levee, and their leaders say the state will not touch Standard Oil while they stand."
+picture = "GFX_report_event_generic_riot"
+
+[[event.option]]
+name = "Martial law. The Guard clears the levee."
+ai_chance = 60
+effect = """
+add_stability = -0.05
+add_war_support = 0.05
+"""
+
+[[event.option]]
+name = "Talk to the refinery men."
+ai_chance = 40
+effect = "add_political_power = -50"
+
+# ---- The Lower River Commission (LOU dossier sections 5 and 8; sources 31, 60) ----
+
+[[event]]
+n = 7
+title = "Louisiana Proposes a Lower River Commission"
+desc = "The levees on both banks of the lower Mississippi protect one country's farms by flooding another's, and since 1927 nobody downriver trusts anybody upriver. Baton Rouge proposes a joint commission for the levees and the spillways, and a pledge that neither state's Guard will cross the river."
+picture = "GFX_report_event_generic_handshake"
+
+[[event.option]]
+name = "Agree to the commission."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 60
+modifier = { factor = 1.5 has_country_flag = dsa_agenda_survive }
+modifier = { factor = 0.5 dsa_ideology_differs_from_from = yes }
+modifier = { factor = 0.3 has_war_with = FROM }
+"""
+effect = """
+diplomatic_relation = { country = FROM relation = non_aggression_pact active = yes }
+add_opinion_modifier = { target = FROM modifier = dsa_lou_river_commission }
+FROM = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_lou_river_commission }
+	country_event = { id = dsa_lou.8 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "Baton Rouge wants the river, not a commission."
+ai_chance = 40
+effect = """
+add_war_support = 0.03
+FROM = { country_event = { id = dsa_lou.9 days = 1 } }
+"""
+
+[[event]]
+n = 8
+title = "The Commission Is Agreed"
+desc = "[From.GetName] has accepted the Lower River Commission. Engineers from both banks will meet at Baton Rouge before the spring rise, and both Guards have pledged to stay on their own side of the river."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "The river is easier to hold together."
+effect = "add_stability = 0.02"
+
+[[event]]
+n = 9
+title = "The Commission Is Refused"
+desc = "[From.GetName] has refused the Lower River Commission. Its governor says Louisiana wants the river for itself, and the clubs over there for good measure."
+picture = "GFX_report_event_generic_sign_treaty2"
+
+[[event.option]]
+name = "Then we hold our own levees."
+effect = "add_war_support = 0.02"

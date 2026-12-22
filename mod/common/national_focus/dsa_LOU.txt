@@ -1,0 +1,1284 @@
+focus_tree = {
+	id = dsa_lou_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = LOU
+		}
+	}
+	default = no
+	reset_on_civilwar = no
+	initial_show_position = { focus = dsa_lou_kingfish_returns }
+
+	shared_focus = dsa_the_great_collapse
+	shared_focus = dsa_the_guard_answers_to_the_state
+	shared_focus = dsa_a_sovereign_state
+	shared_focus = dsa_ag_weather_the_storm
+	shared_focus = dsa_ag_keep_the_unions_forms
+	shared_focus = dsa_ag_our_rightful_borders
+	shared_focus = dsa_ag_lead_the_region
+	shared_focus = dsa_ag_look_to_our_neighbours
+
+	focus = {
+		id = dsa_lou_kingfish_returns
+		icon = GFX_goal_generic_national_unity
+		x = 7
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = dsa_lou_the_organisation
+		icon = GFX_focus_generic_military_dictatorship
+		x = 1
+		y = 1
+		cost = 7
+		prerequisite = { focus = dsa_lou_kingfish_returns }
+		mutually_exclusive = { focus = dsa_lou_home_rule_ticket focus = dsa_lou_preacher_from_shreveport focus = dsa_lou_remember_the_carmen }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 20
+			modifier = { factor = 3 has_government = neutrality }
+		}
+		completion_reward = {
+			add_popularity = { ideology = neutrality popularity = 0.10 }
+			dsa_movements_boost_neutrality = yes
+		}
+	}
+
+	focus = {
+		id = dsa_lou_state_boards
+		icon = GFX_goal_generic_political_pressure
+		x = 1
+		y = 2
+		cost = 7
+		prerequisite = { focus = dsa_lou_the_organisation }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_political_power = 50
+			add_popularity = { ideology = democratic popularity = -0.05 }
+		}
+	}
+
+	focus = {
+		id = dsa_lou_deduct_box
+		icon = GFX_goal_generic_dangerous_deal
+		x = 1
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_lou_state_boards }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_political_power = 100
+			add_stability = -0.03
+		}
+	}
+
+	focus = {
+		id = dsa_lou_starve_the_city
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		x = 3
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_lou_state_boards }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			country_event = { id = dsa_lou.4 days = 1 }
+		}
+	}
+
+	focus = {
+		id = dsa_lou_cossacks
+		icon = GFX_focus_BRA_national_guard
+		x = 1
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_lou_deduct_box }
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_stability = 0.05
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = dsa_lou_commonwealth
+		icon = GFX_focus_AFG_revive_the_1923_constitution
+		x = 1
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_lou_cossacks }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			set_politics = { ruling_party = neutrality elections_allowed = no }
+			add_ideas = dsa_lou_commonwealth_spirit
+			if = { limit = { has_idea = dsa_lou_kingfish_machine_spirit } remove_ideas = dsa_lou_kingfish_machine_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_lou_the_managers
+		icon = GFX_goal_generic_trade
+		x = 1
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_lou_commonwealth }
+		mutually_exclusive = { focus = dsa_lou_the_loyalists }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_ideas = dsa_lou_managers_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_lou_the_loyalists
+		icon = GFX_goal_generic_propaganda
+		x = 3
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_lou_commonwealth }
+		mutually_exclusive = { focus = dsa_lou_the_managers }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_ideas = dsa_lou_loyalists_spirit
+			custom_effect_tooltip = dsa_tt_lou_sow_up5
+			hidden_effect = {
+				add_to_variable = { var = dsa_mv_share_our_wealth value = 5 }
+				clamp_variable = { var = dsa_mv_share_our_wealth min = 0 max = 100 }
+				dsa_movements_update_drift = yes
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_lou_home_rule_ticket
+		icon = GFX_focus_ARG_defense_and_democracy
+		x = 5
+		y = 1
+		cost = 7
+		prerequisite = { focus = dsa_lou_kingfish_returns }
+		mutually_exclusive = { focus = dsa_lou_preacher_from_shreveport focus = dsa_lou_remember_the_carmen focus = dsa_lou_the_organisation }
+		available = {
+			OR = {
+				has_government = democratic
+				democratic > 0.30
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 20 has_government = democratic }
+		}
+		completion_reward = {
+			add_popularity = { ideology = democratic popularity = 0.10 }
+			dsa_movements_boost_democratic = yes
+		}
+	}
+
+	focus = {
+		id = dsa_lou_old_regulars
+		icon = GFX_goal_generic_alliance
+		x = 5
+		y = 2
+		cost = 7
+		prerequisite = { focus = dsa_lou_home_rule_ticket }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = dsa_lou_square_deal_companies
+		icon = GFX_focus_CHL_mobilize_the_veteran_legionaries
+		x = 5
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_lou_old_regulars }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_war_support = 0.05
+			add_stability = -0.05
+			dsa_movements_suppress_neutrality = yes
+		}
+	}
+
+	focus = {
+		id = dsa_lou_free_press
+		icon = GFX_goal_generic_radar
+		x = 7
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_lou_old_regulars }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_stability = 0.05
+			add_popularity = { ideology = democratic popularity = 0.05 }
+		}
+	}
+
+	focus = {
+		id = dsa_lou_undo_the_boards
+		icon = GFX_focus_generic_strike_at_democracy2
+		x = 5
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_lou_square_deal_companies }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_political_power = -50
+			add_stability = 0.05
+			if = { limit = { has_idea = dsa_lou_kingfish_machine_spirit } remove_ideas = dsa_lou_kingfish_machine_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_lou_home_rule_government
+		icon = GFX_focus_ARG_alvears_democracy
+		x = 5
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_lou_undo_the_boards }
+		prerequisite = { focus = dsa_lou_free_press }
+		available = {
+			OR = {
+				has_government = democratic
+				democratic > 0.5
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_government = democratic } }
+				set_politics = { ruling_party = democratic elections_allowed = yes }
+			}
+			if = {
+				limit = { has_character = dsa_lou_huey_long }
+				retire_character = dsa_lou_huey_long
+			}
+			custom_effect_tooltip = dsa_tt_lou_long_retires
+			add_ideas = dsa_lou_home_rule_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_lou_clean_government
+		icon = GFX_focus_ARG_the_clean_election
+		x = 5
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_lou_home_rule_government }
+		available = {
+			date > 1939.1.1
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_political_power = 100
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = dsa_lou_preacher_from_shreveport
+		icon = GFX_focus_ARG_support_radical_nationalism
+		x = 9
+		y = 1
+		cost = 7
+		prerequisite = { focus = dsa_lou_kingfish_returns }
+		mutually_exclusive = { focus = dsa_lou_home_rule_ticket focus = dsa_lou_remember_the_carmen focus = dsa_lou_the_organisation }
+		available = {
+			OR = {
+				has_government = fascism
+				fascism > 0.10
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 20 has_government = fascism }
+		}
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = 0.10 }
+			dsa_movements_boost_fascism = yes
+		}
+	}
+
+	focus = {
+		id = dsa_lou_society_lists
+		icon = GFX_goal_generic_propaganda
+		x = 9
+		y = 2
+		cost = 7
+		prerequisite = { focus = dsa_lou_preacher_from_shreveport }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = 0.05 }
+			country_event = { id = dsa_lou.3 days = 1 }
+		}
+	}
+
+	focus = {
+		id = dsa_lou_parish_bosses
+		icon = GFX_goal_generic_dangerous_deal
+		x = 9
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_lou_society_lists }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_political_power = 100
+			add_stability = -0.05
+			recruit_character = dsa_lou_leander_perez
+		}
+	}
+
+	focus = {
+		id = dsa_lou_christian_commonwealth
+		icon = GFX_focus_CZE_unify_the_fascist_parties
+		x = 9
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_lou_parish_bosses }
+		available = {
+			OR = {
+				has_government = fascism
+				fascism > 0.4
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			set_politics = { ruling_party = fascism elections_allowed = no }
+			custom_effect_tooltip = dsa_tt_lou_long_figurehead
+			add_stability = -0.05
+		}
+	}
+
+	focus = {
+		id = dsa_lou_name_the_enemy
+		icon = GFX_focus_generic_strike_at_democracy3
+		x = 9
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_lou_christian_commonwealth }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_war_support = 0.10
+			add_stability = -0.05
+			every_country = {
+				limit = {
+					dsa_is_state_nation = yes
+					has_government = democratic
+					is_neighbor_of = ROOT
+				}
+				add_opinion_modifier = { target = ROOT modifier = dsa_lou_named_enemy }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_lou_clubs_under_arms
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 11
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_lou_christian_commonwealth }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_MANPOWER }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			army_experience = 25
+			add_manpower = 2000
+			add_stability = -0.05
+		}
+	}
+
+	focus = {
+		id = dsa_lou_remember_the_carmen
+		icon = GFX_focus_generic_red_flags
+		x = 13
+		y = 1
+		cost = 7
+		prerequisite = { focus = dsa_lou_kingfish_returns }
+		mutually_exclusive = { focus = dsa_lou_home_rule_ticket focus = dsa_lou_preacher_from_shreveport focus = dsa_lou_the_organisation }
+		available = {
+			OR = {
+				has_government = communism
+				communism > 0.05
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 20 has_government = communism }
+		}
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.05 }
+			dsa_movements_boost_communism = yes
+		}
+	}
+
+	focus = {
+		id = dsa_lou_share_croppers
+		icon = GFX_focus_DEN_schleswigian_farmers
+		x = 13
+		y = 2
+		cost = 7
+		prerequisite = { focus = dsa_lou_remember_the_carmen }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.05 }
+		}
+	}
+
+	focus = {
+		id = dsa_lou_idle_docks
+		icon = GFX_focus_ITA_workers_unions
+		x = 13
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_lou_share_croppers }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.10 }
+			add_stability = -0.05
+		}
+	}
+
+	focus = {
+		id = dsa_lou_cane_and_cotton
+		icon = GFX_focus_FIN_finnish_federation_of_trade_unions
+		x = 15
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_lou_share_croppers }
+		available = {
+			date > 1937.1.1
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.10 }
+			add_stability = -0.10
+		}
+	}
+
+	focus = {
+		id = dsa_lou_farmers_and_workers_republic
+		icon = GFX_focus_GER_proletarian_dictatorship
+		x = 13
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_lou_idle_docks }
+		prerequisite = { focus = dsa_lou_cane_and_cotton }
+		available = {
+			date > 1938.1.1
+			OR = {
+				has_government = communism
+				communism > 0.4
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			set_politics = { ruling_party = communism elections_allowed = no }
+			if = {
+				limit = { has_character = dsa_lou_huey_long }
+				retire_character = dsa_lou_huey_long
+			}
+			custom_effect_tooltip = dsa_tt_lou_long_retires
+		}
+	}
+
+	focus = {
+		id = dsa_lou_break_the_plantations
+		icon = GFX_goal_generic_soviet_construction
+		x = 13
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_lou_farmers_and_workers_republic }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_ideas = dsa_workers_commonwealth_spirit
+			add_stability = -0.05
+		}
+	}
+
+	focus = {
+		id = dsa_lou_registrars_rolls
+		icon = GFX_focus_AST_department_of_aboriginal_affairs
+		x = 19
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_lou_kingfish_returns }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_lou_register_every_citizen
+		icon = GFX_focus_ARG_alvears_democracy
+		x = 17
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_lou_registrars_rolls }
+		available = {
+			NOT = { has_government = fascism }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			add_ideas = dsa_franchise_restored_spirit
+			add_stability = -0.05
+			custom_effect_tooltip = dsa_tt_lou_closed_state_out
+			if = {
+				limit = { has_idea = dsa_lou_closed_state_spirit }
+				add_stability = -0.05
+			}
+			recruit_character = dsa_lou_ap_tureaud
+			custom_effect_tooltip = dsa_tt_bloc_backlash
+			if = { limit = { has_idea = dsa_lou_closed_state_spirit } remove_ideas = dsa_lou_closed_state_spirit }
+			if = { limit = { has_idea = dsa_lou_closed_ballot_spirit } remove_ideas = dsa_lou_closed_ballot_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_lou_reform_angola
+		icon = GFX_goal_generic_construction
+		x = 17
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_lou_register_every_citizen }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_stability = 0.03
+			add_political_power = -25
+		}
+	}
+
+	focus = {
+		id = dsa_lou_french_in_the_schools
+		icon = GFX_focus_ARG_universidad_de_buenos_aires
+		x = 19
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_lou_registrars_rolls }
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_ideas = dsa_lou_french_schools_spirit
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = dsa_lou_perez_programme
+		icon = GFX_focus_usa_honor_the_confederacy
+		x = 21
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_lou_registrars_rolls }
+		available = {
+			NOT = { has_completed_focus = dsa_lou_register_every_citizen }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 1 }
+		completion_reward = {
+			add_ideas = dsa_lou_closed_state_spirit
+			add_political_power = 50
+			if = {
+				limit = { NOT = { has_character = dsa_lou_leander_perez } }
+				recruit_character = dsa_lou_leander_perez
+			}
+			custom_effect_tooltip = dsa_tt_bloc_backlash
+			if = { limit = { has_idea = dsa_lou_closed_ballot_spirit } remove_ideas = dsa_lou_closed_ballot_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_lou_sow_in_one_state
+		icon = GFX_goal_generic_consumer_goods
+		x = 27
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_lou_kingfish_returns }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			add_ideas = dsa_lou_share_our_wealth_spirit
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_lou_schoolbooks
+		icon = GFX_goal_generic_scientific_exchange
+		x = 23
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_lou_sow_in_one_state }
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_stability = 0.03
+			add_tech_bonus = { name = dsa_lou_schoolbooks bonus = 0.5 uses = 1 category = industry }
+		}
+	}
+
+	focus = {
+		id = dsa_lou_homestead_grant
+		icon = GFX_focus_DEN_schleswigian_farmers
+		x = 25
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_lou_sow_in_one_state }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_stability = 0.05
+			custom_effect_tooltip = dsa_tt_lou_sow_up5
+			hidden_effect = {
+				add_to_variable = { var = dsa_mv_share_our_wealth value = 5 }
+				clamp_variable = { var = dsa_mv_share_our_wealth min = 0 max = 100 }
+				dsa_movements_update_drift = yes
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_lou_old_age_pensions
+		icon = GFX_goal_generic_consumer_goods
+		x = 29
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_lou_sow_in_one_state }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = -75
+		}
+	}
+
+	focus = {
+		id = dsa_lou_clubs_go_out
+		icon = GFX_goal_generic_propaganda
+		x = 31
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_lou_sow_in_one_state }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			custom_effect_tooltip = dsa_tt_lou_sow_out
+			hidden_effect = {
+				add_to_variable = { var = dsa_mv_share_our_wealth value = -10 }
+				clamp_variable = { var = dsa_mv_share_our_wealth min = 0 max = 100 }
+				dsa_movements_update_drift = yes
+				every_neighbor_country = {
+					limit = { dsa_is_state_nation = yes }
+					add_to_variable = { var = dsa_mv_share_our_wealth value = 10 }
+					clamp_variable = { var = dsa_mv_share_our_wealth min = 0 max = 100 }
+					dsa_movements_update_drift = yes
+				}
+			}
+			every_country = {
+				limit = { OR = { tag = ARK tag = MSP } }
+				add_opinion_modifier = { target = ROOT modifier = dsa_lou_clubs }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_lou_greater_lsu
+		icon = GFX_focus_ARG_universidad_de_buenos_aires
+		x = 23
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_lou_schoolbooks }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_ideas = dsa_lou_greater_lsu_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_lou_tax_the_refinery
+		icon = GFX_goal_generic_oil_refinery
+		x = 25
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_lou_homestead_grant focus = dsa_lou_old_age_pensions }
+		mutually_exclusive = { focus = dsa_lou_peace_with_the_oil_men focus = dsa_lou_seize_the_refinery }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			add_ideas = dsa_lou_oil_tax_spirit
+			custom_effect_tooltip = dsa_tt_lou_who_pays
+			country_event = { id = dsa_lou.6 days = 7 }
+			if = { limit = { has_idea = dsa_lou_standard_oil_spirit } remove_ideas = dsa_lou_standard_oil_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_lou_seize_the_refinery
+		icon = GFX_focus_IRQ_nationalize_the_anglo_iraqi_oil_company
+		x = 27
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_lou_homestead_grant focus = dsa_lou_old_age_pensions }
+		mutually_exclusive = { focus = dsa_lou_peace_with_the_oil_men focus = dsa_lou_tax_the_refinery }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_ideas = dsa_lou_state_refinery_spirit
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = synthetic_refinery size > 0 } }
+				add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+			}
+			custom_effect_tooltip = dsa_tt_lou_who_pays
+			country_event = { id = dsa_lou.6 days = 7 }
+			if = { limit = { has_idea = dsa_lou_standard_oil_spirit } remove_ideas = dsa_lou_standard_oil_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_lou_peace_with_the_oil_men
+		icon = GFX_focus_INS_work_with_oil_barons
+		x = 29
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_lou_homestead_grant focus = dsa_lou_old_age_pensions }
+		mutually_exclusive = { focus = dsa_lou_seize_the_refinery focus = dsa_lou_tax_the_refinery }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_ideas = dsa_lou_industrial_peace_spirit
+			if = {
+				limit = { has_idea = dsa_lou_share_our_wealth_spirit }
+				remove_ideas = dsa_lou_share_our_wealth_spirit
+			}
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 0 } }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			custom_effect_tooltip = dsa_tt_lou_sow_down20
+			hidden_effect = {
+				add_to_variable = { var = dsa_mv_share_our_wealth value = -20 }
+				clamp_variable = { var = dsa_mv_share_our_wealth min = 0 max = 100 }
+				dsa_movements_update_drift = yes
+			}
+			custom_effect_tooltip = dsa_tt_lou_who_pays
+			if = { limit = { has_idea = dsa_lou_standard_oil_spirit } remove_ideas = dsa_lou_standard_oil_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_lou_kingfish_on_the_air
+		icon = GFX_focus_generic_radio_communication
+		x = 31
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_lou_clubs_go_out }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_political_power = 50
+			custom_effect_tooltip = dsa_tt_lou_sow_air
+			hidden_effect = {
+				add_to_variable = { var = dsa_mv_share_our_wealth value = 5 }
+				clamp_variable = { var = dsa_mv_share_our_wealth min = 0 max = 100 }
+				dsa_movements_update_drift = yes
+				every_country = {
+					limit = {
+						dsa_is_state_nation = yes
+						NOT = { tag = ROOT }
+						check_variable = { dsa_mv_share_our_wealth > 19 }
+					}
+					add_to_variable = { var = dsa_mv_share_our_wealth value = 5 }
+					clamp_variable = { var = dsa_mv_share_our_wealth min = 0 max = 100 }
+					dsa_movements_update_drift = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_lou_long_bridge
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 48
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_charter_a_state_bank }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			if = {
+				limit = { 1143 = { is_controlled_by = ROOT } }
+				1143 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+			if = {
+				limit = { 371 = { is_controlled_by = ROOT } }
+				371 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_lou_long_roads
+		icon = GFX_goal_generic_construction2
+		x = 47
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_lou_long_bridge }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_political_power = -25
+			if = {
+				limit = { 1145 = { is_controlled_by = ROOT } }
+				1145 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+			if = {
+				limit = { 1144 = { is_controlled_by = ROOT } }
+				1144 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_lou_bonnet_carre
+		icon = GFX_goal_generic_fortify_city
+		x = 49
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_lou_long_bridge }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = dsa_lou_public_belt
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 52
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_charter_a_state_bank }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 0 } }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_lou_algiers_yard
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 51
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_lou_public_belt }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVY_XP }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			if = {
+				limit = { 1143 = { is_controlled_by = ROOT free_building_slots = { building = dockyard size > 0 } } }
+				1143 = { add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_lou_gas_at_monroe
+		icon = GFX_goal_generic_production
+		x = 53
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_lou_public_belt }
+		available = {
+			date > 1937.1.1
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 0 } }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_lou_rubber_at_baton_rouge
+		icon = GFX_goal_generic_oil_refinery
+		x = 53
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_lou_gas_at_monroe }
+		available = {
+			date > 1940.1.1
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_tech_bonus = { name = dsa_lou_rubber bonus = 1.0 uses = 1 category = cat_synth_rubber }
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = synthetic_refinery size > 0 } }
+				add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_lou_barksdale_field
+		icon = GFX_goal_generic_build_airforce
+		x = 71
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_the_guard_answers_to_the_state }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			air_experience = 25
+			if = {
+				limit = { 1145 = { is_controlled_by = ROOT } }
+				1145 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_lou_20th_pursuit
+		icon = GFX_goal_generic_air_fighter
+		x = 69
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_lou_barksdale_field }
+		mutually_exclusive = { focus = dsa_lou_3rd_attack }
+		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			air_experience = 15
+			add_tech_bonus = { name = dsa_lou_20th_pursuit bonus = 1.0 uses = 1 category = light_fighter }
+		}
+	}
+
+	focus = {
+		id = dsa_lou_chennault
+		icon = GFX_focus_AST_no1_flying_training_school
+		x = 71
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_lou_barksdale_field }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_doctrine_cost_reduction = { name = dsa_lou_chennault cost_reduction = 0.5 uses = 1 category = air_doctrine }
+			recruit_character = dsa_lou_claire_chennault
+		}
+	}
+
+	focus = {
+		id = dsa_lou_3rd_attack
+		icon = GFX_goal_generic_CAS
+		x = 73
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_lou_barksdale_field }
+		mutually_exclusive = { focus = dsa_lou_20th_pursuit }
+		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			air_experience = 15
+			add_tech_bonus = { name = dsa_lou_3rd_attack bonus = 1.0 uses = 1 category = cas_bomber }
+		}
+	}
+
+	focus = {
+		id = dsa_lou_wedell_williams
+		icon = GFX_focus_generic_aircraft_production
+		x = 69
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_lou_20th_pursuit focus = dsa_lou_3rd_attack }
+		available = {
+			date > 1937.1.1
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_tech_bonus = { name = dsa_lou_wedell_williams bonus = 0.5 uses = 1 category = light_fighter }
+		}
+	}
+
+	focus = {
+		id = dsa_lou_delta_at_monroe
+		icon = GFX_focus_generic_air_research_boost
+		x = 73
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_lou_barksdale_field }
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_political_power = 25
+			add_tech_bonus = { name = dsa_lou_delta bonus = 1.0 uses = 1 category = transport_planes_cat }
+		}
+	}
+
+	focus = {
+		id = dsa_lou_flemings_guard
+		icon = GFX_goal_generic_cavalry
+		x = 76
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_the_guard_answers_to_the_state }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			army_experience = 15
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 }
+		}
+	}
+
+	focus = {
+		id = dsa_lou_cadet_corps
+		icon = GFX_goal_generic_army_doctrines
+		x = 75
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_lou_flemings_guard }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_timed_idea = { idea = dsa_lou_cadet_corps_spirit days = 730 }
+			recruit_character = dsa_lou_troy_middleton
+		}
+	}
+
+	focus = {
+		id = dsa_lou_camp_beauregard
+		icon = GFX_goal_generic_position_armies
+		x = 77
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_lou_flemings_guard }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_MANPOWER }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			army_experience = 15
+			add_manpower = 2000
+		}
+	}
+
+	focus = {
+		id = dsa_lou_piney_woods
+		icon = GFX_goal_generic_army_motorized
+		x = 77
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_lou_camp_beauregard }
+		available = {
+			date > 1940.1.1
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			army_experience = 50
+		}
+	}
+
+	focus = {
+		id = dsa_lou_higgins_boat
+		icon = GFX_goal_generic_build_navy
+		x = 79
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_state_navy }
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_RESEARCH }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			navy_experience = 25
+			add_tech_bonus = { name = dsa_lou_higgins bonus = 1.0 uses = 2 category = marine_tech }
+		}
+	}
+
+	focus = {
+		id = dsa_lou_lejeune
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		x = 79
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_lou_higgins_boat }
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_doctrine_cost_reduction = { name = dsa_lou_lejeune cost_reduction = 0.5 uses = 1 category = cat_marines_doctrine }
+			recruit_character = dsa_lou_john_lejeune
+		}
+	}
+
+	focus = {
+		id = dsa_lou_mouth_of_the_mississippi
+		icon = GFX_goal_generic_trade
+		x = 98
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_a_sovereign_state }
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			add_ideas = dsa_lou_river_mouth_spirit
+			custom_effect_tooltip = dsa_tt_lou_upriver
+			hidden_effect = {
+				every_country = {
+					limit = { OR = { tag = ARK tag = MSP tag = TEN tag = KTY tag = MSO tag = ILL tag = IOW tag = WSC tag = MIN } }
+					add_opinion_modifier = { target = ROOT modifier = dsa_lou_river_mouth }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_lou_lower_river_commission
+		icon = GFX_goal_generic_improve_relations
+		x = 96
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_lou_mouth_of_the_mississippi }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			every_country = {
+				limit = { OR = { tag = ARK tag = MSP } NOT = { has_war_with = ROOT } }
+				country_event = { id = dsa_lou.7 days = 1 }
+			}
+			custom_effect_tooltip = dsa_tt_lou_offer_river
+		}
+	}
+
+	focus = {
+		id = dsa_lou_caraway
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 98
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_lou_mouth_of_the_mississippi }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			if = {
+				limit = { country_exists = ARK }
+				ARK = {
+					add_opinion_modifier = { target = ROOT modifier = dsa_lou_caraway_campaign }
+					add_to_variable = { var = dsa_mv_share_our_wealth value = 5 }
+					clamp_variable = { var = dsa_mv_share_our_wealth min = 0 max = 100 }
+					dsa_movements_update_drift = yes
+				}
+			}
+			custom_effect_tooltip = dsa_tt_lou_sow_ark
+		}
+	}
+
+	focus = {
+		id = dsa_lou_fruit_fleets
+		icon = GFX_focus_ARG_pan_american_cooperation
+		x = 100
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_lou_mouth_of_the_mississippi }
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE FOCUS_FILTER_NAVY_XP }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = convoy_1 amount = 20 }
+			if = {
+				limit = { country_exists = HON }
+				HON = { add_opinion_modifier = { target = ROOT modifier = dsa_lou_fruit_trade } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_lou_west_florida
+		icon = GFX_goal_generic_more_territorial_claims
+		x = 97
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_lou_caraway }
+		mutually_exclusive = { focus = dsa_lou_league_by_consent }
+		available = {
+			date > 1937.1.1
+		}
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_ideas = dsa_prepared_claims_spirit
+			custom_effect_tooltip = dsa_tt_lou_disputes
+		}
+	}
+
+	focus = {
+		id = dsa_lou_league_by_consent
+		icon = GFX_goal_generic_major_alliance
+		x = 99
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_lou_caraway }
+		prerequisite = { focus = dsa_convene_the_conference }
+		mutually_exclusive = { focus = dsa_lou_west_florida }
+		available = {
+			is_faction_leader = yes
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_political_power = -25
+			every_country = {
+				limit = {
+					is_in_faction_with = ROOT
+					NOT = { tag = ROOT }
+				}
+				add_stability = 0.03
+				add_opinion_modifier = { target = ROOT modifier = dsa_lou_league }
+			}
+		}
+	}
+
+}

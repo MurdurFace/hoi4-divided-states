@@ -16,6 +16,7 @@ Working title. Targets game version 1.20.
 | `data/flags.toml`, `assets/flags/` | Which 1936 flag each nation flies, and the converted images. `tools/import_flags.py` downloads them from Wikimedia Commons (public domain only; needs Pillow) and records sources in `assets/flags/SOURCES.md`. |
 | `data/portraits.toml`, `assets/portraits/` | Leader portraits from public-domain photos, imported by `tools/import_portraits.py` (needs Pillow; sources in `assets/portraits/SOURCES.md`). |
 | `data/ideas/start_*.toml` | Each state's starting national spirits, drafted from its dossier. |
+| `data/characters/` | Real country leaders, advisors and generals for a nation, turned into game script by `tools/characters.py`. |
 | `assets/workshop/` | Promotional images for the Workshop page, rendered by `tools/make_workshop_images.py`. |
 | `data/movements.toml`, `data/federal.toml` | The cross-state movements, and Washington's legitimacy and Union Compact (`tools/movements.py`, `tools/federal.py`). |
 | `data/splits.toml` | Base game states split into new ones (New England into six, Maryland into Maryland, Delaware and D.C.). |
