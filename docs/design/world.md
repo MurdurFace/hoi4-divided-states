@@ -1,6 +1,6 @@
 # The World Without America
 
-Status: **agreed on 22 December 2026 for 1.1 and 1.4; only the repair of section 6, step 1, is built.** The choices, all settled, are in section 8. How the game works
+Status: **agreed on 22 December 2026. The Pacific is built for 1.1 (section 9), untested in the game; 1.4 is not built.** The choices, all settled, are in section 8. How the game works
 today was checked against the game files (1.20) and the seven 0.10 observer runs. Everything about how it should behave is
 **design**. The history behind each country still has to be researched and sourced (section 7).
 
@@ -178,3 +178,33 @@ Raised by the Pacific dossiers, and settled on 22 December 2026, each as recomme
 | W6 | Who gets the American fleet, gunboats and garrisons in Asia? | (a) California; (b) whoever pays: the men start unpaid, and California, the Philippines and China are each asked; (c) they vanish | **(b)**: it gives three countries a first decision about the same men, and California no free ships |
 | W7 | China's silver, when the lore removes Roosevelt's law of 1934 | (a) keep the law; (b) China still took its silver into state hands in 1935, for its own reasons, and starts with a hoard and no buyer | **(b)**: it keeps the lore and the base game's start |
 | W8 | The Philippine Commonwealth, when the lore removes Roosevelt's act of 1934 | (a) keep the act; (b) the earlier act of January 1933, which Congress really passed over Hoover's veto, stands. Manila really declined it that October; here it accepts an amended text | **(b)** |
+
+## 9. The Pacific, as built for 1.1
+
+Code in `tools/pacific.py`, data in `data/world/pacific.toml`, `data/events/pacific.toml` and `data/ideas/pacific.toml`. Another region
+needs only another file in `data/world/`.
+
+**Who speaks for America.** Scripts write `@PACIFIC`, `@ATLANTIC` or `@GULF`: whichever state nation controls California's coast,
+New York's port, or the stronger of Houston and New Orleans, found again every month. A foreign occupier silences the voice.
+"Who can sell arms" from section 4 is not built, since nothing in the Pacific asks it yet.
+
+**Japan's southern war.** The base game's plan still takes its southern focus in September 1941. An AI strategy now holds the
+attack back until *The Southern Question* has been put and answered.
+- From January 1940, once Europe is at war, the question has a chance to come up each month. The base is 10 in 100. The fall of the
+  Netherlands or France, a refusal in Batavia and a navy-first Japan raise it. Californian oil, a Dutch quota and the war in China
+  lower it.
+- Going south takes the same war goals as the focus. Manila is a separate choice, and breaks a treaty if there is one.
+- Putting it off lasts 240 days.
+
+**California** is at risk only after it refuses the oil offer or arms, then refuses a fleet ratio, and not before June 1940 (W2).
+
+**Differences from the dossiers**
+- One hired-airmen spirit stands in for a wing of aircraft, because aircraft types differ between expansions.
+- The Asiatic Fleet gives experience and men, not ships, so nobody gains free warships.
+- The Portland fliers, a purchase of aircraft and the labour treaty are left out.
+
+**To look at in the first run**
+- When the southern war starts, and whether the restraint holds: the log has `world JAP`, and `powers.csv` the wars.
+- Whether Japan still declares war on `USA`.
+- Whether the AI of the three countries spends too much political power on decisions.
+- Whether the starting penalties slow Japan enough to change its war in China.

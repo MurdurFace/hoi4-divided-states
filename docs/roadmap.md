@@ -190,7 +190,7 @@ map files, and two mods that change the same file cannot both load.
 | Release | Theme | What is in it |
 | --- | --- | --- |
 | **1.0.1** | Repairs, and the first players' requests | The two fixes made after 0.10g and the independent Philippines, all built and not yet run; the five counted runs and the multiplayer test ([testing_1_0.md](testing_1_0.md)); a stronger Civil Rights movement; more units, new decisions, better focus rewards and nations formed by conquest (below) |
-| **1.1** | The World Without America: the Pacific | Japan, the Philippines and China ([design/world.md](design/world.md)); five movements for rights and self-government |
+| **1.1** | The World Without America: the Pacific | Japan, the Philippines and China ([design/world.md](design/world.md)); five movements for rights and self-government. All built on `dev/1.1` on 22 December 2026 and not yet run |
 | **1.2** | Canada | Ten playable provinces, then twelve breakaways and free cities in updates to it, all with their own trees ([design/canada.md](design/canada.md)) |
 | **1.3** | The long game | Something to do after 1945 |
 | **1.4** | The World Without America: the rest | Britain, France, Germany, the Soviet Union, Mexico's AI and Latin America; historical or random AI |

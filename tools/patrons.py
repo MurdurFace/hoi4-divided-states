@@ -84,6 +84,8 @@ def build(c) -> None:
                      f"NOT = {{ has_war_with = {tag} }}"]
             if step > 1:
                 avail.append(f"has_country_flag = {flag(tag, step - 1)}")
+            if step > 1 and pt.get("barred_by"):
+                avail.append(f"NOT = {{ has_idea = {pt['barred_by']} }}")
             if step == 4:
                 avail.append("is_in_faction = no")
             # Weight only for a reason: the AI takes any decision weighted above zero.
