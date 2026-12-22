@@ -56,6 +56,17 @@ class ProvinceMap:
         return self.colour_to_id.get((r, g, b))
 
 
+def nearest_inside(pmap: "ProvinceMap", provinces: set[int], x: float, z: float) -> tuple[float, float]:
+    """The point nearest (x, z), on a one-pixel grid, that lies in one of the provinces."""
+    for r in range(0, 200):
+        ring = [(dx, dz) for dx in range(-r, r + 1) for dz in (-r, r)] + \
+               [(dx, dz) for dz in range(-r + 1, r) for dx in (-r, r)]
+        hits = [(x + dx, z + dz) for dx, dz in ring if pmap.at(x + dx, z + dz) in provinces]
+        if hits:
+            return min(hits, key=lambda h: (h[0] - x) ** 2 + (h[1] - z) ** 2)
+    raise SystemExit(f"No province of {sorted(provinces)} within 200 pixels of ({x}, {z})")
+
+
 def unit_positions(game: Path) -> dict[int, tuple[float, float, float]]:
     """A representative point (x, height, z) per province, from map/unitstacks.txt."""
     out = {}
@@ -286,13 +297,34 @@ def rewrite_buildings(game: Path, split_parents: dict, part_of: dict[int, int]) 
                 home = part_of[province_of(pmap, upos, parent_provs, cx, cz)]
                 for part in parts:
                     if part["id"] == home:
-                        out += [";".join([str(home)] + r[1:]) for r in rows]
+                        # The part that keeps the parent's positions loses those that now sit in another part.
+                        inside = set(part["provinces"])
+                        for r in rows:
+                            x, z = float(r[2]), float(r[4])
+                            if pmap.at(x, z) not in inside:
+                                x, z = nearest_inside(pmap, inside, x, z)
+                                r = r[:2] + [f"{x:.2f}", r[3], f"{z:.2f}"] + r[5:]
+                            out.append(";".join([str(home)] + r[1:]))
                         continue
                     tx, ty, tz = upos.get(part["capital"]) or upos[next(p for p in part["provinces"] if p in upos)]
                     for r in rows:
                         x = float(r[2]) - cx + tx
                         z = float(r[4]) - cz + tz
+                        # The game aborts on the first day if an air base or rocket site sits outside its state, and
+                        # a part's capital can be near enough a border for the moved block to cross it (Green Bay's
+                        # air base landed on a Lake Michigan province of Michigan's). A point that leaves the part
+                        # moves to the nearest point inside it.
+                        if pmap.at(x, z) not in part["provinces"]:
+                            x, z = nearest_inside(pmap, set(part["provinces"]), x, z)
                         out.append(";".join([str(part["id"]), r[1], f"{x:.2f}", f"{ty:.2f}", f"{z:.2f}"] + r[5:]))
+    # The game checks these sites against their state when a game starts and aborts if one is outside it.
+    checked = {"air_base", "rocket_site_spawn", "mega_gun_emplacement"}
+    provinces_of = {part["id"]: set(part["provinces"]) for sp in split_parents.values() for part in sp["parts"]}
+    for line in out:
+        f = line.split(";")
+        if len(f) >= 6 and f[1] in checked and f[0].isdigit() and int(f[0]) in provinces_of:
+            if pmap.at(float(f[2]), float(f[4])) not in provinces_of[int(f[0])]:
+                raise SystemExit(f"map/buildings.txt: the {f[1]} site of state {f[0]} is outside the state")
     return "\n".join(out) + "\n"
 
 
