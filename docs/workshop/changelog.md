@@ -76,6 +76,9 @@ Paste the newest entry into the Workshop change notes box when uploading.
   election, the 1937 flood and Little Steel. Ohio starts with a fourth spirit, The Night Riders of Lima.
 - Washington can invite an ordinary member of a regional league to the Union Compact; a state that accepts leaves
   its league and pays for any charter articles it leaves behind. A league's leader cannot be asked.
+- South Carolina's governor, Olin Johnston, and Arizona's, B. B. Moeur, now have their portraits, from
+  public-domain photographs (a Harris & Ewing portrait and Who's Who in Arizona, 1913). Connecticut's Wilbur Cross is
+  the only starting governor still without one: no free photograph of him has been found.
 
 ## 0.8.0 - Washington and its neighbours
 
