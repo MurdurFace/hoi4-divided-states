@@ -1,0 +1,1582 @@
+# The Illinois focus tree. Design, sources and layout: docs/design/ILL_tree.md, citing docs/research/us/ILL.md. Rules:
+# docs/standards.md. The format is described at the top of data/focus/TEX.toml.
+#
+# Columns as Illinois sees them: Springfield and City Hall 0-15, Upstate and Downstate 16-21, Coal Dust and Steel
+# 23-28, the kept economy 32-44 (moved 14; its oil and mining focuses, hidden by their traits, still hold column 44)
+# with Hog Butcher for the World 46-54, the kept military 56-66 (moved 20; the hidden navy holds 66) with Chanute
+# Field 68-72 and the Arsenal on the Prairie 74-82, the kept foreign policy 84-97 (moved 35) with the Great Lakes
+# Council 100-108, the agendas 111-129 (moved 46). Neighbours on a row stand at least two columns apart.
+#
+# Machine politics (tools/machines.py, data/machines.toml): The Precinct Captains begins the Kelly-Nash machine; the
+# Mayor Takes Springfield makes it the government; An Honest Payroll reforms it; the Nationalist State and the
+# Workers' Commonwealth break it; License the Books feeds it and the Crime Commission exposes it
+# (docs/design/ILL_tree.md section 8).
+
+[tree]
+id = "dsa_ill_tree"
+tag = "ILL"
+initial = "dsa_ill_after_the_stadium"
+hide = [
+	"dsa_machine_patronage",     # replaced by the Organization's own path
+	"dsa_state_air_service",     # replaced by Chanute Field (takes Pursuit and Attack Squadrons with it)
+	"dsa_old_claims",            # Illinois has no state dispute to press; its quarrel is the Chicago Diversion
+]
+
+[[include]]
+root = "dsa_the_great_collapse"
+dx = 14
+
+[[include]]
+root = "dsa_the_guard_answers_to_the_state"
+dx = 20
+
+[[include]]
+root = "dsa_a_sovereign_state"
+dx = 35
+
+[[include]]
+root = "dsa_ag_weather_the_storm"
+dx = 46
+
+[[include]]
+root = "dsa_ag_keep_the_unions_forms"
+dx = 46
+
+[[include]]
+root = "dsa_ag_our_rightful_borders"
+dx = 46
+
+[[include]]
+root = "dsa_ag_lead_the_region"
+dx = 46
+
+[[include]]
+root = "dsa_ag_look_to_our_neighbours"
+dx = 46
+
+[opinion]
+dsa_ill_union_of_equals_op = 10
+dsa_ill_cavalry_squadrons = 10
+dsa_ill_sixth_corps = 10
+dsa_ill_envoys = 10
+dsa_ill_green_bay_mediation_op = 25
+dsa_ill_calumet = 10
+dsa_ill_st_louis = 10
+dsa_ill_diversion_kept = -15
+dsa_ill_water_treaty_op = 25
+dsa_ill_lakes_water = 15
+dsa_ill_tribune_cold = -10
+dsa_ill_tribune_council = 5
+dsa_ill_daily_news = 15
+dsa_ill_lakes_answer_op = 10
+
+[loc]
+dsa_tt_ill_primary = "The §YApril Primary§! of 1936 is likelier to go to Horner."
+dsa_tt_ill_horner_winnetka = "§YHenry Horner§! goes home to Winnetka and his Lincoln books."
+dsa_tt_ill_horner_exile = "§YHenry Horner§! leaves the state."
+dsa_tt_ill_marshall = "§YGeorge C. Marshall§! stays: the August orders will not take him."
+dsa_tt_ill_march = "On Memorial Day 1937 the strikers' march on Republic Steel can end with a peaceful picket."
+dsa_tt_ill_police_line = "On Memorial Day 1937 the police will hold the line at Republic Steel as they were ordered."
+dsa_tt_ill_offer_green_bay = "Wisconsin decides first, then Michigan. If both accept, the Green Bay dispute is settled as by compact for three years."
+dsa_tt_ill_offer_canada = "Canada decides whether to sign. If it does, the Chicago Diversion is settled as by treaty for three years, and the lake states that sued us think better of us."
+dsa_tt_ill_members_xp = "Every member of our faction gains §G10§! army experience."
+dsa_tt_ill_members_opinion = "Every member of our faction gains §G+10§! opinion of us."
+dsa_tt_ill_fed_legit = "Washington's federal legitimacy rises by §G3§!."
+dsa_tt_ill_lasting = "§RNo focus removes this spirit.§!"
+dsa_tt_ill_mundelein = "§YCardinal Mundelein§! refuses to serve the regime."
+dsa_tt_ill_no_claims = "Illinois takes no territory by focus: the Calumet is an interest, not a claim."
+dsa_ill_union_of_equals_op = "A union of equals"
+dsa_ill_cavalry_squadrons = "The 106th Cavalry's squadrons"
+dsa_ill_sixth_corps = "The Sixth Corps Area"
+dsa_ill_envoys = "Envoys from Chicago"
+dsa_ill_green_bay_mediation_op = "Green Bay mediation"
+dsa_ill_calumet = "Calumet harbour commission"
+dsa_ill_st_louis = "St. Louis gateway"
+dsa_ill_diversion_kept = "Kept the Chicago diversion"
+dsa_ill_water_treaty_op = "Lakes water treaty"
+dsa_ill_lakes_water = "Closed the Chicago diversion"
+dsa_ill_tribune_cold = "The Tribune's Midwest"
+dsa_ill_tribune_council = "Midwest first"
+dsa_ill_daily_news = "The Daily News's friends"
+dsa_ill_lakes_answer_op = "The lakes answer for themselves"
+
+# ============================================================== SPRINGFIELD AND CITY HALL ====
+
+[[focus]]
+id = "dsa_ill_after_the_stadium"
+name = "After the Stadium"
+desc = "The Democrats deadlocked in the Chicago Stadium in July 1932, and the Union began to die in our own city. Four years on, Springfield governs a sovereign state of seven and a half million, and City Hall, four hours up the Alton road, governs nearly half of them."
+icon = "GFX_goal_generic_national_unity"
+x = 7
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 50
+add_stability = 0.05
+"""
+
+# ---- The Judge's Republic (democratic): Horner, the sales tax and downstate ----
+
+[[focus]]
+id = "dsa_ill_judges_veto"
+name = "The Judge's Veto"
+desc = "Mayor Kelly wanted the Chicago handbooks licensed and taxed, and the legislature gave him his bill. Governor Horner, who sat on the probate bench for sixteen years, vetoed it. The Organization has sworn to finish him; the voters outside Cook County have noticed who is honest."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 1
+y = 1
+cost = 5
+requires = ["dsa_ill_after_the_stadium"]
+exclusive = ["dsa_ill_organization", "dsa_ill_union_progressives", "dsa_ill_gillespie"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 20
+modifier = { factor = 3 has_government = democratic }
+"""
+reward = """
+add_popularity = { ideology = democratic popularity = 0.10 }
+dsa_movements_boost_democratic = yes
+"""
+
+[[focus]]
+id = "dsa_ill_downstate_rallies"
+name = "Downstate for Horner"
+desc = "Take the governor's car through Peoria, Decatur, Quincy and the coal towns, and let the county chairmen see him. Cook County will vote for the Organization's man; the rest of Illinois can outvote Cook County, if it turns out."
+icon = "GFX_goal_generic_political_pressure"
+x = 1
+y = 2
+cost = 4
+requires = ["dsa_ill_judges_veto"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 20
+reward = """
+add_stability = 0.03
+add_political_power = 50
+custom_effect_tooltip = dsa_tt_ill_primary
+"""
+
+[[focus]]
+id = "dsa_ill_sales_tax_fund"
+name = "The Sales Tax Fund"
+desc = "There is no federal relief and there never will be. Three cents on the dollar, collected at every counter in the state, pays for every relief cheque Illinois writes, and Springfield, not the precinct captains, signs them."
+icon = "GFX_focus_CHL_strengthen_the_central_bank"
+x = 1
+y = 3
+requires = ["dsa_ill_downstate_rallies"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 10
+reward = "add_ideas = dsa_ill_sales_tax_fund_spirit"
+
+[[focus]]
+id = "dsa_ill_an_honest_payroll"
+name = "An Honest Payroll"
+desc = "Strike the Organization's men off the state's payroll, put the highway and relief offices under examinations, and let the ward committeemen find work of their own. Kelly will never forgive it, and Kelly cannot stop it."
+icon = "GFX_focus_ARG_alvears_democracy"
+x = 1
+y = 4
+requires = ["dsa_ill_sales_tax_fund"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 10
+reward = """
+add_political_power = -50
+add_stability = 0.05
+dsa_machine_reform = yes
+"""
+
+[[focus]]
+id = "dsa_ill_judges_republic"
+name = "The Judge's Republic"
+desc = "Downstate has given the governor his majority and Cook County has failed to take it away. Horner takes the oath for a second term with a clean payroll and a state that pays its relief from its own taxes."
+icon = "GFX_focus_AFG_revive_the_1923_constitution"
+x = 1
+y = 5
+requires = ["dsa_ill_an_honest_payroll"]
+filters = ["POLITICAL", "STABILITY"]
+available = """
+OR = {
+	date > 1936.11.4
+	has_country_flag = dsa_ill_horner_renominated
+}
+OR = {
+	has_government = democratic
+	democratic > 0.5
+}
+"""
+ai = 20
+reward = """
+if = {
+	limit = { NOT = { has_government = democratic } }
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+}
+if = {
+	limit = {
+		has_character = dsa_ill_henry_horner
+		NOT = { has_country_flag = dsa_ill_stelle_governs }
+	}
+	promote_character = dsa_ill_henry_horner
+}
+add_ideas = dsa_ill_judges_republic_spirit
+"""
+
+[[focus]]
+id = "dsa_ill_union_of_equals"
+name = "A Union of Equals"
+desc = "State Sovereignty, National Union: the words on the seal were written for another age. Springfield offers them to its neighbours as a programme, a union of states that keep their own governments and answer to each other as equals."
+icon = "GFX_focus_CHL_endorse_the_constitution"
+x = 1
+y = 6
+requires = ["dsa_ill_judges_republic"]
+filters = ["POLITICAL"]
+ai = 15
+reward = """
+add_political_power = 50
+every_country = {
+	limit = {
+		OR = { tag = MCH tag = WSC tag = IDN }
+		exists = yes
+	}
+	add_opinion_modifier = { target = ROOT modifier = dsa_ill_union_of_equals_op }
+}
+"""
+
+[[focus]]
+id = "dsa_ill_stelle_veterans"
+name = "Stelle's Veterans"
+desc = "John Stelle of McLeansboro, the state treasurer, was wounded commanding machine guns in France and has organised the Legion posts of southern Illinois ever since. He is no friend of the governor's circle, and the veterans follow him. Better inside the statehouse than outside it."
+icon = "GFX_focus_CHL_mobilize_the_veteran_legionaries"
+x = 3
+y = 6
+requires = ["dsa_ill_judges_republic"]
+filters = ["POLITICAL", "WAR_SUPPORT"]
+ai = 10
+reward = """
+dsa_ill_john_stelle_arrives = yes
+add_war_support = 0.03
+"""
+
+# ---- The Organization (non-aligned): Kelly and Nash ----
+
+[[focus]]
+id = "dsa_ill_organization"
+name = "The Organization"
+desc = "Pat Nash made Ed Kelly mayor with a word to the city council, and between them they run the Cook County Democratic Organization: fifty wards, three thousand precincts and a captain in every one. They do not want a revolution. They want Springfield."
+icon = "GFX_focus_generic_military_dictatorship"
+x = 5
+y = 1
+cost = 5
+requires = ["dsa_ill_after_the_stadium"]
+exclusive = ["dsa_ill_judges_veto", "dsa_ill_union_progressives", "dsa_ill_gillespie"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 5
+modifier = { factor = 4 has_government = neutrality }
+modifier = { factor = 3 has_country_flag = dsa_ill_bundesen_nominated }
+"""
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.10 }
+dsa_movements_boost_neutrality = yes
+"""
+
+[[focus]]
+id = "dsa_ill_precinct_captains"
+name = "The Precinct Captains"
+desc = "Relief, a job on the city payroll, a word with the judge, a ton of coal in January: all of it comes through the precinct captain, and on election day he remembers who came to him. Hand him the state's relief rolls too."
+icon = "GFX_focus_ARG_support_radical_nationalism"
+x = 5
+y = 2
+requires = ["dsa_ill_organization"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+dsa_machine_begin = yes
+dsa_machine_feed = yes
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_ill_sanitary_district"
+name = "The Sanitary District"
+desc = "Kelly was the Sanitary District's chief engineer for twenty years and Nash built its sewers. The District has the engineers, the contractors and the habit of spending money quickly. Give it the state's roads as well."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 5
+y = 3
+requires = ["dsa_ill_precinct_captains"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+add_political_power = 25
+if = {
+	limit = { 1162 = { is_owned_and_controlled_by = ROOT } }
+	1162 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+if = {
+	limit = { 395 = { is_owned_and_controlled_by = ROOT } }
+	395 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_ill_south_side_wards"
+name = "Bring in the South Side"
+desc = "Arthur Mitchell beat Oscar De Priest in 1934 and became the first Black Democrat ever sent to Congress. The South Side is moving from the party of Lincoln to the party of the precinct captain. Give its wards their share of the jobs, and they will stay."
+icon = "GFX_focus_AST_department_of_aboriginal_affairs"
+x = 7
+y = 3
+requires = ["dsa_ill_precinct_captains"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 8
+reward = """
+add_to_variable = { var = dsa_mv_civil_rights value = 10 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+add_stability = 0.03
+add_popularity = { ideology = neutrality popularity = 0.05 }
+"""
+
+[[focus]]
+id = "dsa_ill_license_the_books"
+name = "License the Books"
+desc = "Horner vetoed the handbook bill; the Organization passes it again. Every bookmaker in Cook County pays a licence, and the men Capone left behind collect their share of every bet. The money is very good."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 5
+y = 4
+requires = ["dsa_ill_sanitary_district"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_political_power = 100
+add_ideas = dsa_ill_syndicates_price_spirit
+dsa_machine_feed = yes
+"""
+
+[[focus]]
+id = "dsa_ill_mayor_takes_springfield"
+name = "The Mayor Takes Springfield"
+desc = "The Organization's legislators impeach the governor's men one by one, the Guard's colonels find they owe their commissions to the wards, and Mayor Kelly governs the state from the fifth floor of City Hall. Horner goes home to his Lincoln books."
+icon = "GFX_focus_mex_jefe_maximo"
+x = 5
+y = 5
+requires = ["dsa_ill_license_the_books"]
+filters = ["POLITICAL"]
+available = """
+date > 1936.4.14
+OR = {
+	has_government = neutrality
+	neutrality > 0.4
+	AND = {
+		has_country_flag = dsa_ill_bundesen_nominated
+		neutrality > 0.3
+	}
+}
+"""
+ai = 10
+reward = """
+set_politics = { ruling_party = neutrality elections_allowed = no }
+dsa_ill_edward_kelly_arrives = yes
+promote_character = dsa_ill_edward_kelly
+if = {
+	limit = { has_character = dsa_ill_henry_horner }
+	retire_character = dsa_ill_henry_horner
+}
+custom_effect_tooltip = dsa_tt_ill_horner_winnetka
+add_ideas = dsa_ill_wards_commonwealth_spirit
+dsa_machine_rule = yes
+"""
+
+[[focus]]
+id = "dsa_ill_free_city_and_state"
+name = "The Free City and State"
+desc = "Chicago first: its factories, its yards and its lakefront get the state's money, and downstate gets what is left. The farm counties and Egypt grumble, and the Organization has never needed their votes."
+icon = "GFX_goal_generic_construction2"
+x = 5
+y = 6
+requires = ["dsa_ill_mayor_takes_springfield"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+if = {
+	limit = { 1162 = { is_owned_and_controlled_by = ROOT } }
+	1162 = { add_extra_state_shared_building_slots = 2 }
+}
+add_stability = -0.03
+"""
+
+# ---- The Nationalists (fascist): Jenkins, written critically ----
+
+[[focus]]
+id = "dsa_ill_union_progressives"
+name = "The Union Progressives"
+desc = "Newton Jenkins took one vote in twelve for mayor last year with no machine behind him, and the Union Progressives want him for the Senate. While the governor and the mayor tear the Democrats apart, his rallies grow, and his speeches grow uglier."
+icon = "GFX_focus_generic_strike_at_democracy1"
+x = 9
+y = 1
+cost = 5
+requires = ["dsa_ill_after_the_stadium"]
+exclusive = ["dsa_ill_judges_veto", "dsa_ill_organization", "dsa_ill_gillespie"]
+filters = ["POLITICAL"]
+available = "has_idea = dsa_ill_springfield_city_hall_spirit"
+ai_raw = """
+base = 2
+modifier = { factor = 5 has_government = fascism }
+"""
+reward = """
+add_popularity = { ideology = fascism popularity = 0.05 }
+dsa_movements_boost_fascism = yes
+"""
+
+[[focus]]
+id = "dsa_ill_america_first"
+name = "Big Bill's America First"
+desc = "William Hale Thompson ran Chicago for twelve years on hatred of the British Crown, and his German and Irish voters still remember his America First. He is old and broke, and he will lend the Nationalists his crowds."
+icon = "GFX_goal_generic_propaganda"
+x = 9
+y = 2
+requires = ["dsa_ill_union_progressives"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_political_power = 50
+add_to_variable = { var = dsa_mv_far_right value = 5 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_ill_bund_money"
+name = "Money from the Bund Hall"
+desc = "The German clubs of the North Side have drilled in brown shirts since the Teutonia was founded in 1924, and their money comes from abroad. Jenkins takes it. Cardinal Mundelein's pulpit, and most of Chicago, turns against him."
+icon = "GFX_focus_CZE_unify_the_fascist_parties"
+x = 9
+y = 3
+requires = ["dsa_ill_america_first"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = fascism popularity = 0.10 }
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_ill_red_network"
+name = "The Red Network"
+desc = "Elizabeth Dilling of Wilmette has a list of thirteen hundred names, union officers, professors, ministers and rabbis, and the Nationalists mean to use it. Those named do not wait to find out how: they pack and leave."
+icon = "GFX_focus_generic_strike_at_democracy2"
+x = 9
+y = 4
+requires = ["dsa_ill_bund_money"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_to_variable = { var = dsa_mv_industrial_unions value = -10 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+add_popularity = { ideology = communism popularity = -0.05 }
+add_ideas = dsa_ill_flight_from_chicago_spirit
+custom_effect_tooltip = dsa_tt_ill_lasting
+"""
+
+[[focus]]
+id = "dsa_ill_nationalist_state"
+name = "The Illinois Nationalist State"
+desc = "With the Democrats split down the middle, the Nationalists march on Springfield and the Guard does not stop them. Jenkins proclaims the Illinois Nationalist State, and Governor Horner, the state's first Jewish governor, leaves Illinois. Chicago, where Jenkins's targets are the majority, does not obey."
+icon = "GFX_focus_ITA_generic_fascist_workers"
+x = 9
+y = 5
+requires = ["dsa_ill_red_network"]
+filters = ["POLITICAL"]
+available = """
+has_idea = dsa_ill_springfield_city_hall_spirit
+OR = {
+	has_government = fascism
+	fascism > 0.3
+}
+"""
+ai = 5
+reward = """
+set_politics = { ruling_party = fascism elections_allowed = no }
+dsa_ill_newton_jenkins_arrives = yes
+promote_character = dsa_ill_newton_jenkins
+if = {
+	limit = { has_character = dsa_ill_henry_horner }
+	retire_character = dsa_ill_henry_horner
+}
+custom_effect_tooltip = dsa_tt_ill_horner_exile
+add_ideas = dsa_ill_nationalist_state_spirit
+dsa_machine_break = yes
+"""
+
+[[focus]]
+id = "dsa_ill_party_guard"
+name = "The Party Guard on the Lakefront"
+desc = "The regime arms its own guard from the armouries and sends it to break up union halls and South Side meetings. Cardinal Mundelein forbids his priests to bless its banners and will not set foot in Springfield while Jenkins rules there."
+icon = "GFX_focus_CHL_mobilize_the_veteran_legionaries"
+x = 9
+y = 6
+requires = ["dsa_ill_nationalist_state"]
+filters = ["ARMY_XP", "MANPOWER"]
+ai = 5
+reward = """
+army_experience = 15
+add_manpower = 2000
+add_stability = -0.05
+if = {
+	limit = { has_character = dsa_ill_george_mundelein }
+	retire_character = dsa_ill_george_mundelein
+}
+custom_effect_tooltip = dsa_tt_ill_mundelein
+"""
+
+# ---- Black Diamonds, Red Flags (communist): the miners, the South Side and the yards ----
+
+[[focus]]
+id = "dsa_ill_gillespie"
+name = "Gillespie, 1932"
+desc = "When Lewis's union imposed the wage cut and the ballots vanished, eighteen thousand miners met at Gillespie and founded a union of their own. Four years of dynamite later they trust neither Lewis, nor Peabody, nor the Guard, and some of them are listening to the party."
+icon = "GFX_focus_generic_red_flags"
+x = 13
+y = 1
+cost = 5
+requires = ["dsa_ill_after_the_stadium"]
+exclusive = ["dsa_ill_judges_veto", "dsa_ill_organization", "dsa_ill_union_progressives"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 3
+modifier = { factor = 5 has_government = communism }
+"""
+reward = """
+add_popularity = { ideology = communism popularity = 0.05 }
+dsa_movements_boost_communism = yes
+"""
+
+[[focus]]
+id = "dsa_ill_south_side_councils"
+name = "The South Side Councils"
+desc = "Harry Haywood ran the Hands Off Ethiopia campaign from the South Side last year, and Claude Lightfoot drew thirty thousand votes for the state senate in 1932. The councils that put evicted families' furniture back in their flats are the party's schools."
+icon = "GFX_focus_ITA_workers_unions"
+x = 13
+y = 2
+requires = ["dsa_ill_gillespie"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.05 }
+add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_ill_yards_and_mills"
+name = "The Yards and the Mills"
+desc = "The organisers are in the killing floors at the Stock Yards and the open hearths of South Chicago, Black and white, Polish and Mexican, signing up men the old craft unions never wanted."
+icon = "GFX_focus_FIN_finnish_federation_of_trade_unions"
+x = 13
+y = 3
+requires = ["dsa_ill_south_side_councils"]
+filters = ["POLITICAL"]
+available = "date > 1937.1.1"
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.10 }
+add_stability = -0.05
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_ill_childs_district"
+name = "Childs's District"
+desc = "Morris Childs, the party's state secretary, was trained in Moscow and runs the Illinois district like a staff. The miners, the councils and the organisers have one headquarters now, and one plan."
+icon = "GFX_focus_GER_proletarian_dictatorship"
+x = 13
+y = 4
+requires = ["dsa_ill_yards_and_mills"]
+filters = ["POLITICAL"]
+ai = 5
+reward = "add_popularity = { ideology = communism popularity = 0.10 }"
+
+[[focus]]
+id = "dsa_ill_workers_commonwealth"
+name = "The Illinois Workers' Commonwealth"
+desc = "A general strike stops the yards, the mills and the railways from the lake to Cairo, and the councils take the statehouse when the Guard will not fire on miners. Childs's council proclaims the Illinois Workers' Commonwealth; Horner leaves the state."
+icon = "GFX_focus_generic_red_flags"
+x = 13
+y = 5
+requires = ["dsa_ill_childs_district"]
+filters = ["POLITICAL"]
+available = """
+date > 1938.1.1
+OR = {
+	has_government = communism
+	communism > 0.3
+}
+"""
+ai = 5
+reward = """
+set_politics = { ruling_party = communism elections_allowed = no }
+dsa_ill_morris_childs_arrives = yes
+promote_character = dsa_ill_morris_childs
+if = {
+	limit = { has_character = dsa_ill_henry_horner }
+	retire_character = dsa_ill_henry_horner
+}
+custom_effect_tooltip = dsa_tt_ill_horner_exile
+dsa_machine_break = yes
+"""
+
+[[focus]]
+id = "dsa_ill_councils_run_the_yards"
+name = "The Councils Run the Yards"
+desc = "Armour, Swift, Harvester and the steel companies pass to their workers' councils. The owners leave for the East, and some of the engineers go with them."
+icon = "GFX_focus_NOR_a_resurgent_labor_movement"
+x = 13
+y = 6
+requires = ["dsa_ill_workers_commonwealth"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+add_ideas = dsa_workers_commonwealth_spirit
+add_stability = -0.05
+"""
+
+# ============================================================== UPSTATE AND DOWNSTATE ====
+
+[[focus]]
+id = "dsa_ill_upstate_and_downstate"
+name = "Upstate and Downstate"
+desc = "Illinois is two states: a world city settled by Yankees and immigrants, and a farm and coal country settled from Kentucky and Tennessee. They vote against each other, pray differently and distrust each other's money. Whoever governs must govern both."
+icon = "GFX_goal_generic_national_unity"
+x = 19
+y = 0
+filters = ["POLITICAL"]
+ai = 10
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_ill_negro_in_chicago"
+name = "The Negro in Chicago"
+desc = "After the riot of 1919 the state's own commission, Black and white, studied the Black Belt for three years and published what it found. Its report has sat on a shelf since 1922. Take it down."
+icon = "GFX_goal_generic_scientific_exchange"
+x = 17
+y = 1
+requires = ["dsa_ill_upstate_and_downstate"]
+filters = ["STABILITY"]
+ai = 8
+reward = """
+add_political_power = 25
+add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_ill_strike_down_the_covenants"
+name = "Strike Down the Covenants"
+desc = "Illinois courts enforce the deeds that bar Black buyers from whole neighbourhoods, block by block, as the Real Estate Board drew them in 1917. A statute makes every such covenant void. The bombers of 1919 have sons, and the backlash will be ugly."
+icon = "GFX_focus_ARG_defense_and_democracy"
+x = 16
+y = 2
+requires = ["dsa_ill_negro_in_chicago"]
+exclusive = ["dsa_ill_boards_map"]
+filters = ["STABILITY", "MANPOWER"]
+available = "NOT = { has_government = fascism }"
+ai = 8
+reward = """
+add_political_power = -50
+add_stability = -0.03
+add_manpower = 2000
+add_to_variable = { var = dsa_mv_civil_rights value = 15 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_ill_boards_map"
+name = "The Board's Map in Law"
+desc = "The Real Estate Board's block-by-block map becomes the law of the state, and the courts no longer need a covenant to enforce it. The neighbourhood associations cheer. The South Side, the 8th Infantry and every Black worker in the yards will remember who did this."
+icon = "GFX_focus_usa_honor_the_confederacy"
+x = 18
+y = 2
+requires = ["dsa_ill_negro_in_chicago"]
+exclusive = ["dsa_ill_strike_down_the_covenants"]
+filters = ["POLITICAL"]
+ai = 1
+reward = """
+add_political_power = 50
+add_to_variable = { var = dsa_mv_civil_rights value = -15 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+add_ideas = dsa_ill_colour_line_spirit
+custom_effect_tooltip = dsa_tt_ill_lasting
+"""
+
+[[focus]]
+id = "dsa_ill_open_the_yards"
+name = "Open the Yards and the Railways"
+desc = "Arthur Mitchell has sued the railways over the Jim Crow car he was thrown into south of Cairo, and the packinghouse organisers sign up Black and white men on the same card. Open the shops, the yards and the railway jobs on equal terms."
+icon = "GFX_goal_generic_production"
+x = 16
+y = 3
+requires = ["dsa_ill_strike_down_the_covenants"]
+filters = ["INDUSTRY"]
+ai = 8
+reward = "add_timed_idea = { idea = dsa_ill_yards_open_spirit days = 365 }"
+
+[[focus]]
+id = "dsa_ill_crime_commission"
+name = "The Crime Commission"
+desc = "Capone is in a federal prison that no longer belongs to anyone, and the syndicate he built still runs the wire rooms, the slot machines and half the police districts. A state commission with subpoenas will find out who pays whom."
+icon = "GFX_goal_generic_intelligence_exchange"
+x = 19
+y = 1
+requires = ["dsa_ill_upstate_and_downstate"]
+filters = ["STABILITY"]
+ai = 8
+reward = """
+add_political_power = -50
+if = {
+	limit = { NOT = { has_idea = dsa_ill_syndicates_price_spirit } }
+	add_stability = 0.03
+}
+if = {
+	limit = { has_government = neutrality }
+	add_stability = -0.05
+}
+dsa_machine_expose = yes
+"""
+
+[[focus]]
+id = "dsa_ill_egypt_asks"
+name = "Egypt Asks to Be Heard"
+desc = "The southern counties, from Centralia to Cairo, call themselves Egypt. In 1861 a meeting at Marion talked of joining the South. Today they ask only for roads, relief and a governor who remembers they exist."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 21
+y = 1
+requires = ["dsa_ill_upstate_and_downstate"]
+filters = ["STABILITY"]
+ai = 10
+reward = """
+add_stability = 0.02
+if = {
+	limit = { 1163 = { is_owned_and_controlled_by = ROOT } }
+	1163 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_ill_bloody_williamson"
+name = "Bloody Williamson"
+desc = "At Herrin in 1922 union miners killed strikebreakers who had surrendered, and no jury would convict. The Klan marched through the same county a year later, and the gangs fought over it after that. Send the state police in, and keep them there."
+icon = "GFX_goal_generic_defence"
+x = 21
+y = 2
+requires = ["dsa_ill_egypt_asks"]
+filters = ["STABILITY"]
+ai = 5
+reward = """
+add_political_power = -25
+add_to_variable = { var = dsa_mv_far_right value = -5 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ============================================================== COAL DUST AND STEEL ====
+
+[[focus]]
+id = "dsa_ill_coal_dust_and_steel"
+name = "Coal Dust and Steel"
+desc = "Downstate, two miners' unions have fought each other with dynamite since 1932. Upstate, the steel and packinghouse workers are organising, and the companies have their own police. The state will be asked whose side it is on, and it cannot be on both."
+icon = "GFX_focus_ITA_workers_unions"
+x = 26
+y = 0
+filters = ["POLITICAL"]
+ai = 15
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_ill_back_the_progressives"
+name = "Back the Progressives"
+desc = "Recognise the Progressive Miners in every pit where they hold the majority, and pull the Guard out of Taylorville and Pana. Lewis's men will call it treason to the union movement; the Progressives will call it justice."
+icon = "GFX_focus_NOR_a_resurgent_labor_movement"
+x = 24
+y = 1
+requires = ["dsa_ill_coal_dust_and_steel"]
+exclusive = ["dsa_ill_state_coal_board", "dsa_ill_lewis_and_peabody"]
+filters = ["STABILITY"]
+ai = 5
+reward = """
+add_political_power = -25
+add_popularity = { ideology = communism popularity = 0.03 }
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_ill_state_coal_board"
+name = "A State Coal Board"
+desc = "A board of three, appointed by the governor, sets the scale and decides which union holds each pit by ballot, and both unions must take its rulings or lose their contracts. It will cost a great deal, and it may end the war."
+icon = "GFX_goal_generic_trade"
+x = 26
+y = 1
+requires = ["dsa_ill_coal_dust_and_steel"]
+exclusive = ["dsa_ill_back_the_progressives", "dsa_ill_lewis_and_peabody"]
+filters = ["STABILITY", "INDUSTRY"]
+ai_raw = """
+base = 15
+modifier = { factor = 2 has_government = democratic }
+"""
+reward = """
+add_political_power = -75
+add_ideas = dsa_ill_coal_board_spirit
+"""
+
+[[focus]]
+id = "dsa_ill_lewis_and_peabody"
+name = "Lewis and Peabody"
+desc = "John L. Lewis holds the contract and Peabody Coal owns the mines. Back them both: keep the Guard at the pitheads, prosecute the bombers, and let the Progressives' union die. The coal will move again."
+icon = "GFX_goal_generic_construction"
+x = 28
+y = 1
+requires = ["dsa_ill_coal_dust_and_steel"]
+exclusive = ["dsa_ill_back_the_progressives", "dsa_ill_state_coal_board"]
+filters = ["INDUSTRY"]
+ai = 8
+reward = """
+add_political_power = 50
+add_ideas = dsa_ill_peabodys_peace_spirit
+"""
+
+[[focus]]
+id = "dsa_ill_packinghouse_union"
+name = "The Packinghouse Union"
+desc = "The organisers at the Stock Yards sign up the killing floors without asking a man's colour, the first union in the yards to do it. The state recognises it as the bargaining agent for every plant that votes for it."
+icon = "GFX_focus_FIN_finnish_federation_of_trade_unions"
+x = 23
+y = 2
+requires_any = ["dsa_ill_back_the_progressives", "dsa_ill_state_coal_board"]
+filters = ["STABILITY"]
+ai = 8
+reward = """
+add_stability = 0.03
+add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_ill_let_them_march"
+name = "Let the Strikers March"
+desc = "The steel strikers mean to march on the mills and set up their pickets at the gates, as the law allows. Order the Chicago police to let them through and keep the peace, not to hold the road."
+icon = "GFX_goal_generic_improve_relations"
+x = 26
+y = 2
+requires = ["dsa_ill_coal_dust_and_steel"]
+exclusive = ["dsa_ill_police_line"]
+filters = ["STABILITY"]
+ai = 5
+reward = """
+add_political_power = -25
+custom_effect_tooltip = dsa_tt_ill_march
+"""
+
+[[focus]]
+id = "dsa_ill_police_line"
+name = "The Police Line"
+desc = "The steel companies will not recognise the union and want their mills kept open. The police will hold the road to the gates, and the mills will run. What happens when the marchers reach the line is the price of that."
+icon = "GFX_goal_generic_position_armies"
+x = 28
+y = 2
+requires = ["dsa_ill_coal_dust_and_steel"]
+exclusive = ["dsa_ill_let_them_march"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+add_ideas = dsa_ill_employers_peace_spirit
+custom_effect_tooltip = dsa_tt_ill_police_line
+"""
+
+[[focus]]
+id = "dsa_ill_steel_settlement"
+name = "A Steel Settlement"
+desc = "The marchers reached the gates and kept their pickets there. Now the state calls both sides to Springfield and does not let them leave until the companies sign with the union."
+icon = "GFX_goal_generic_trade"
+x = 26
+y = 3
+requires = ["dsa_ill_let_them_march"]
+filters = ["STABILITY"]
+ai = 8
+reward = """
+add_ideas = dsa_ill_steel_settlement_spirit
+add_to_variable = { var = dsa_mv_industrial_unions value = 10 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ============================================================== HOG BUTCHER FOR THE WORLD ====
+
+[[focus]]
+id = "dsa_ill_crossroads_of_the_continent"
+name = "Crossroads of the Continent"
+desc = "Every trunk line from the East ends in Chicago, and every line from the West begins there. The yards, the belt railways and the junctions have been starved of repairs since 1930. Put them back in order, and every state that ships through Chicago will feel it."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 46
+y = 4
+requires = ["dsa_reopen_the_mills"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+if = {
+	limit = { 1162 = { is_owned_and_controlled_by = ROOT } }
+	1162 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+if = {
+	limit = { 395 = { is_owned_and_controlled_by = ROOT } }
+	395 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+if = {
+	limit = { 1108 = { is_owned_and_controlled_by = ROOT } }
+	1108 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_ill_union_stock_yards"
+name = "The Union Stock Yards"
+desc = "Armour, Swift and Wilson are killing again, and the cattle trains from the plains are coming back. Chicago meat is cheap in every state that still trades with Illinois."
+icon = "GFX_goal_generic_consumer_goods"
+x = 46
+y = 5
+requires = ["dsa_ill_crossroads_of_the_continent"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = "add_ideas = dsa_ill_hog_butcher_spirit"
+
+[[focus]]
+id = "dsa_ill_insulls_wreckage"
+name = "Insull's Wreckage"
+desc = "Samuel Insull's holding companies took the savings of six hundred thousand shareholders down with them. The power stations still stand. Put Commonwealth Edison and the downstate utilities under a state board, and build on them."
+icon = "GFX_goal_generic_construction2"
+x = 46
+y = 6
+requires = ["dsa_ill_union_stock_yards"]
+filters = ["INDUSTRY"]
+ai = 8
+reward = """
+add_political_power = -25
+if = {
+	limit = { 1162 = { is_owned_and_controlled_by = ROOT } }
+	1162 = { add_extra_state_shared_building_slots = 1 }
+}
+if = {
+	limit = { 395 = { is_owned_and_controlled_by = ROOT } }
+	395 = { add_extra_state_shared_building_slots = 1 }
+}
+"""
+
+[[focus]]
+id = "dsa_ill_harvester_trucks"
+name = "Harvester's Trucks"
+desc = "International Harvester builds tractors at Rock Island and Canton and trucks in Chicago. Its engineers can build them heavier, and the state needs them."
+icon = "GFX_focus_generic_truck"
+x = 48
+y = 4
+requires = ["dsa_reopen_the_mills"]
+filters = ["INDUSTRY"]
+ai = 8
+reward = "add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 150 producer = ILL }"
+
+[[focus]]
+id = "dsa_ill_caterpillar_at_peoria"
+name = "Caterpillar at Peoria"
+desc = "Caterpillar has kept growing through the slump, and its tracked tractors pull anything over any ground. Rock Island built a hundred heavy tanks after the last war. Put the two together."
+icon = "GFX_goal_generic_army_motorized"
+x = 48
+y = 5
+requires = ["dsa_ill_harvester_trucks"]
+filters = ["RESEARCH"]
+ai = 8
+reward = "add_tech_bonus = { name = dsa_ill_caterpillar bonus = 1.0 uses = 1 category = armor }"
+
+[[focus]]
+id = "dsa_ill_electro_motive"
+name = "Electro-Motive at La Grange"
+desc = "General Motors broke ground at La Grange in 1935 for a plant that will build diesel locomotives, and the engines it is designing will drive anything from a train to a patrol boat."
+icon = "GFX_goal_generic_production"
+x = 48
+y = 6
+requires = ["dsa_ill_caterpillar_at_peoria"]
+filters = ["RESEARCH", "INDUSTRY"]
+available = "date > 1937.1.1"
+ai = 8
+reward = "add_tech_bonus = { name = dsa_ill_electro_motive bonus = 0.5 uses = 1 category = industry }"
+
+[[focus]]
+id = "dsa_ill_south_works"
+name = "The South Works"
+desc = "The furnaces at South Chicago take Lake Superior ore off the boats and pour steel for half the Middle West. Most of them have been cold since 1931. Light them."
+icon = "GFX_focus_IRQ_found_the_state_company_for_iron_and_steel"
+x = 50
+y = 4
+requires = ["dsa_reopen_the_mills"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+if = {
+	limit = { 1162 = { is_owned_and_controlled_by = ROOT } }
+	1162 = { add_resource = { type = steel amount = 4 } }
+}
+"""
+
+[[focus]]
+id = "dsa_ill_rock_island_arsenal"
+name = "Rock Island Arsenal"
+desc = "The Army's arsenal on its island in the Mississippi has built gun carriages and tanks, and its shops and its workmen are still there. Put them to work for the state."
+icon = "GFX_goal_generic_army_artillery"
+x = 52
+y = 4
+requires = ["dsa_reopen_the_mills"]
+filters = ["RESEARCH"]
+ai = 10
+reward = "add_tech_bonus = { name = dsa_ill_rock_island bonus = 1.0 uses = 1 category = artillery }"
+
+[[focus]]
+id = "dsa_ill_western_cartridge"
+name = "Western Cartridge at East Alton"
+desc = "The Olin family's Western Cartridge Company makes shells and powder at East Alton and bought Winchester in 1931. Its chemists and gunsmiths will design for the state."
+icon = "GFX_goal_generic_small_arms"
+x = 52
+y = 5
+requires = ["dsa_ill_rock_island_arsenal"]
+filters = ["RESEARCH"]
+ai = 10
+reward = "add_tech_bonus = { name = dsa_ill_western_cartridge bonus = 1.0 uses = 1 category = infantry_weapons }"
+
+[[focus]]
+id = "dsa_ill_east_alton_works"
+name = "The East Alton Works"
+desc = "A new loading plant beside the old works, on the river opposite St. Louis. It will employ thousands when it is finished."
+icon = "GFX_goal_generic_construct_mil_factory"
+x = 52
+y = 6
+requires = ["dsa_ill_western_cartridge"]
+filters = ["INDUSTRY"]
+available = "date > 1940.1.1"
+ai = 10
+reward = """
+if = {
+	limit = {
+		1108 = {
+			is_owned_and_controlled_by = ROOT
+			free_building_slots = { building = arms_factory size > 0 }
+		}
+	}
+	1108 = { add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+}
+else = {
+	random_owned_controlled_state = {
+		limit = { free_building_slots = { building = arms_factory size > 0 } }
+		add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+	}
+}
+"""
+
+[[focus]]
+id = "dsa_ill_comptons_laboratory"
+name = "Compton's Laboratory"
+desc = "Arthur Compton won the Nobel prize for physics in 1927 and teaches at the University of Chicago. He wants money for a laboratory to study the nucleus of the atom, and no one in Springfield understands what he would do with it."
+icon = "GFX_focus_ARG_universidad_de_buenos_aires"
+x = 54
+y = 4
+requires = ["dsa_state_university_research"]
+filters = ["RESEARCH"]
+available = "date > 1938.1.1"
+ai = 8
+reward = "add_tech_bonus = { name = dsa_ill_compton bonus = 1.0 uses = 1 category = nuclear }"
+
+# ============================================================== CHANUTE FIELD ====
+
+[[focus]]
+id = "dsa_ill_chanute_field"
+name = "Chanute Field"
+desc = "Every mechanic, armourer and radioman the old Air Corps trained came through the technical school at Rantoul. The instructors are still there, and so are their pupils."
+icon = "GFX_goal_generic_build_airforce"
+x = 69
+y = 1
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["AIR_XP"]
+ai = 10
+reward = "air_experience = 25"
+
+[[focus]]
+id = "dsa_ill_technical_school"
+name = "The Technical School"
+desc = "The school's wooden hangars have burned twice and leak in every storm. Rebuild them in brick and steel, and the school will train an air service for the whole Council."
+icon = "GFX_focus_AST_no1_flying_training_school"
+x = 68
+y = 2
+requires = ["dsa_ill_chanute_field"]
+filters = ["RESEARCH", "AIR_XP"]
+ai = 8
+reward = "add_tech_bonus = { name = dsa_ill_technical_school bonus = 1.0 uses = 1 category = air_equipment }"
+
+[[focus]]
+id = "dsa_ill_scott_field"
+name = "Scott Field"
+desc = "The Army kept its balloons and airships at Scott Field near Belleville. Airships are finished; the field and its hangars are not. Turn it over to aeroplanes."
+icon = "GFX_goal_generic_air_fighter"
+x = 70
+y = 2
+requires = ["dsa_ill_chanute_field"]
+filters = ["AIR_XP"]
+ai = 8
+reward = """
+if = {
+	limit = { 1108 = { is_owned_and_controlled_by = ROOT } }
+	1108 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_ill_municipal_airport"
+name = "The Municipal Airport"
+desc = "Chicago's airport on the South Side is the busiest in the country when the airlines fly. Lengthen its runways and build hangars for the state's squadrons."
+icon = "GFX_focus_generic_aircraft_production"
+x = 72
+y = 2
+requires = ["dsa_ill_chanute_field"]
+filters = ["AIR_XP"]
+ai = 8
+reward = """
+if = {
+	limit = { 1162 = { is_owned_and_controlled_by = ROOT } }
+	1162 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+}
+"""
+
+# ============================================================== THE ARSENAL ON THE PRAIRIE ====
+
+[[focus]]
+id = "dsa_ill_prairie_division"
+name = "The Prairie Division"
+desc = "The 33rd Division, the Golden Cross, has its headquarters on East Ontario Street and most of its regiments in Chicago. General Keehn has commanded it since 1927. It is the state's army now."
+icon = "GFX_focus_BRA_national_guard"
+x = 78
+y = 1
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["ARMY_XP"]
+ai = 15
+reward = """
+army_experience = 15
+add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 producer = ILL }
+"""
+
+[[focus]]
+id = "dsa_ill_keep_the_colonel"
+name = "Keep the Colonel"
+desc = "Colonel George Marshall made the Prairie Division's staff the best in the old Guard. He is a Pennsylvanian, and Harrisburg will want him home. Offer him a star before Harrisburg does."
+icon = "GFX_goal_generic_army_doctrines"
+x = 74
+y = 2
+requires = ["dsa_ill_prairie_division"]
+filters = ["ARMY_XP"]
+ai = 15
+reward = """
+add_political_power = -50
+army_experience = 10
+set_country_flag = dsa_ill_marshall_kept
+custom_effect_tooltip = dsa_tt_ill_marshall
+"""
+bypass = "NOT = { has_character = dsa_ill_george_marshall }"
+
+[[focus]]
+id = "dsa_ill_camp_grant"
+name = "Camp Grant"
+desc = "The division trains every summer at Camp Grant outside Rockford. Keep it open the year round, and send every new regiment through it."
+icon = "GFX_goal_generic_allies_build_infantry"
+x = 76
+y = 2
+requires = ["dsa_ill_prairie_division"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = "army_experience = 15"
+
+[[focus]]
+id = "dsa_ill_fighting_eighth"
+name = "The Fighting Eighth"
+desc = "The 8th Infantry has had Black officers from its colonel down since 1898, and fought in France as the 370th. Colonel Warfield asks for its third battalion back and for recruits from the South Side. Give him both."
+icon = "GFX_goal_generic_allies_build_infantry"
+x = 78
+y = 2
+requires = ["dsa_ill_prairie_division"]
+exclusive = ["dsa_ill_fold_the_eighth"]
+filters = ["MANPOWER", "ARMY_XP"]
+available = "NOT = { has_government = fascism }"
+ai = 10
+reward = """
+add_manpower = 1000
+army_experience = 10
+add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_ill_fold_the_eighth"
+name = "Fold the Eighth into the Division"
+desc = "Break up the 8th Infantry and spread its men through the division's white regiments as service troops, under white officers. The staff says it is tidier. The South Side says it is an insult, and is right."
+icon = "GFX_goal_generic_army_doctrines"
+x = 80
+y = 2
+requires = ["dsa_ill_prairie_division"]
+exclusive = ["dsa_ill_fighting_eighth"]
+filters = ["ARMY_XP"]
+ai = 3
+reward = """
+army_experience = 5
+add_stability = -0.02
+add_to_variable = { var = dsa_mv_civil_rights value = -10 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_ill_fort_sheridan"
+name = "Fort Sheridan"
+desc = "The Regular Army's post on the lake shore north of Chicago has barracks, ranges and officers who never went home. Make it the school of the state army."
+icon = "GFX_goal_generic_army_doctrines"
+x = 76
+y = 3
+requires = ["dsa_ill_prairie_division"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = "army_experience = 15"
+
+[[focus]]
+id = "dsa_ill_106th_cavalry"
+name = "The 106th Cavalry"
+desc = "The 106th has a squadron at Urbana, a ceremonial troop in Chicago on horses Samuel Insull paid for, and its other squadrons in Michigan. Keep the regiment whole across the state line."
+icon = "GFX_goal_generic_cavalry"
+x = 80
+y = 3
+requires = ["dsa_ill_prairie_division"]
+filters = ["ARMY_XP"]
+ai = 8
+reward = """
+army_experience = 10
+if = {
+	limit = { country_exists = MCH }
+	MCH = { add_opinion_modifier = { target = ROOT modifier = dsa_ill_cavalry_squadrons } }
+}
+"""
+
+[[focus]]
+id = "dsa_ill_great_lakes_reopened"
+name = "Great Lakes Reopened"
+desc = "The Navy's training station at North Chicago, a hundred buildings on five hundred acres, was mothballed in 1933. There is no fleet on the lake to serve in, but there are ships beyond it, and men who know how to sail them are worth having."
+icon = "GFX_goal_generic_navy_doctrines_tactics"
+x = 82
+y = 1
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["NAVY_XP", "MANPOWER"]
+ai = 5
+reward = """
+navy_experience = 25
+add_manpower = 2000
+"""
+
+[[focus]]
+id = "dsa_ill_prairie_field_army"
+name = "The Prairie Field Army"
+desc = "One division is a Guard. Three divisions, with the cavalry, the engineers and the guns, are an army. Call up the reserves of the Prairie Division and build it into a field army."
+icon = "GFX_goal_generic_position_armies"
+x = 78
+y = 4
+requires = ["dsa_ill_fort_sheridan"]
+filters = ["MANPOWER", "ARMY_XP"]
+available = "date > 1939.1.1"
+ai = 10
+reward = """
+add_manpower = 5000
+army_experience = 25
+"""
+
+# ============================================================== THE GREAT LAKES COUNCIL ====
+
+[[focus]]
+id = "dsa_ill_sixth_corps_area"
+name = "The Sixth Corps Area"
+desc = "The Army commanded Illinois, Michigan and Wisconsin from one headquarters on Pershing Road in Chicago. The staff, the maps and the war plans are still in the building. Make it the Council's command."
+icon = "GFX_goal_generic_military_deal"
+x = 100
+y = 1
+requires = ["dsa_convene_the_conference"]
+filters = ["ARMY_XP", "POLITICAL"]
+available = "is_faction_leader = yes"
+ai = 15
+reward = """
+army_experience = 15
+every_country = {
+	limit = {
+		OR = { tag = MCH tag = WSC }
+		exists = yes
+	}
+	add_opinion_modifier = { target = ROOT modifier = dsa_ill_sixth_corps }
+}
+"""
+
+[[focus]]
+id = "dsa_ill_lakes_command"
+name = "A Lakes Command"
+desc = "The Prairie Division fought Wisconsin and Michigan's division on manoeuvres at Camp Custer. Now the two will train together under the Council's staff, and so will every member's Guard."
+icon = "GFX_goal_generic_military_deal"
+x = 100
+y = 2
+requires = ["dsa_ill_sixth_corps_area"]
+filters = ["ARMY_XP"]
+available = "is_faction_leader = yes"
+ai = 10
+reward = """
+every_country = {
+	limit = {
+		is_in_faction_with = ROOT
+		NOT = { tag = ROOT }
+	}
+	army_experience = 10
+}
+custom_effect_tooltip = dsa_tt_ill_members_xp
+"""
+
+[[focus]]
+id = "dsa_ill_envoys_north"
+name = "Envoys to Lansing and Madison"
+desc = "Michigan and Wisconsin shared a corps area with us, a cavalry regiment with Michigan and a lake with both. Send the governor's envoys north with Chicago's offer: a council of the lakes, with its staff in Chicago."
+icon = "GFX_goal_generic_improve_relations"
+x = 102
+y = 1
+requires = ["dsa_a_sovereign_state"]
+filters = ["POLITICAL"]
+ai = 15
+reward = """
+every_country = {
+	limit = {
+		OR = { tag = MCH tag = WSC }
+		exists = yes
+	}
+	add_opinion_modifier = { target = ROOT modifier = dsa_ill_envoys }
+}
+"""
+
+[[focus]]
+id = "dsa_ill_green_bay_mediation"
+name = "Mediate the Green Bay Islands"
+desc = "Michigan sued Wisconsin over the islands of Green Bay and the Court never ruled. Both are our neighbours, and a war between them would break the Council before it is built. Offer Chicago's good offices."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 102
+y = 2
+requires = ["dsa_ill_envoys_north"]
+filters = ["POLITICAL"]
+available = """
+country_exists = WSC
+country_exists = MCH
+NOT = { has_global_flag = dsa_dsp_green_bay_settled }
+"""
+ai = 10
+reward = """
+WSC = { country_event = { id = dsa_ill.7 days = 1 } }
+custom_effect_tooltip = dsa_tt_ill_offer_green_bay
+"""
+
+[[focus]]
+id = "dsa_ill_calumet_district"
+name = "The Calumet District"
+desc = "The mills, refineries and docks of the Calumet run without a break from South Chicago into Indiana at Hammond, Whiting and Gary. Propose a joint harbour commission to Indianapolis, and keep the district working as one."
+icon = "GFX_goal_generic_trade"
+x = 104
+y = 2
+requires = ["dsa_ill_envoys_north"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 10
+reward = """
+if = {
+	limit = { country_exists = IDN }
+	IDN = { add_opinion_modifier = { target = ROOT modifier = dsa_ill_calumet } }
+}
+if = {
+	limit = { 1162 = { is_owned_and_controlled_by = ROOT } }
+	1162 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+custom_effect_tooltip = dsa_tt_ill_no_claims
+"""
+
+[[focus]]
+id = "dsa_ill_st_louis_gateway"
+name = "The St. Louis Gateway"
+desc = "East St. Louis is the eastern gateway to St. Louis, and every railway into the Missouri city crosses the river from our side. Missouri is a rival, and a customer. Rebuild the yards and offer Jefferson City a bridge agreement."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 104
+y = 3
+requires = ["dsa_ill_calumet_district"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 8
+reward = """
+if = {
+	limit = { country_exists = MSO }
+	MSO = { add_opinion_modifier = { target = ROOT modifier = dsa_ill_st_louis } }
+}
+if = {
+	limit = { 1108 = { is_owned_and_controlled_by = ROOT } }
+	1108 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_ill_keep_the_diversion"
+name = "Keep the Diversion"
+desc = "Chicago's sewage goes down the Sanitary Canal and not into the lake it drinks from, and the water to flush it comes out of Lake Michigan. The Court ordered the draw cut, and there is no Court now. The canal keeps flowing."
+icon = "GFX_goal_generic_defence"
+x = 106
+y = 1
+requires = ["dsa_a_sovereign_state"]
+exclusive = ["dsa_ill_water_treaty"]
+filters = ["WAR_SUPPORT"]
+ai = 8
+reward = """
+add_war_support = 0.03
+every_country = {
+	limit = {
+		OR = { original_tag = CAN original_tag = QUE }
+		owns_state = 276
+	}
+	add_opinion_modifier = { target = ROOT modifier = dsa_ill_diversion_kept }
+}
+"""
+
+[[focus]]
+id = "dsa_ill_water_treaty"
+name = "A Lakes Water Treaty"
+desc = "Offer Ottawa what the Court ordered: hold the draw to five thousand cubic feet a second, under a joint commission that inspects the locks at Lockport. The lake states that sued us in the twenties will notice, and so will the Ontario power companies."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 108
+y = 1
+requires = ["dsa_a_sovereign_state"]
+exclusive = ["dsa_ill_keep_the_diversion"]
+filters = ["POLITICAL"]
+available = """
+any_country = {
+	OR = { original_tag = CAN original_tag = QUE }
+	owns_state = 276
+}
+NOT = { has_global_flag = dsa_fx_chicago_diversion_settled }
+"""
+ai = 8
+reward = """
+every_country = {
+	limit = {
+		OR = { original_tag = CAN original_tag = QUE }
+		owns_state = 276
+	}
+	country_event = { id = dsa_ill.11 days = 1 }
+}
+custom_effect_tooltip = dsa_tt_ill_offer_canada
+"""
+
+[[focus]]
+id = "dsa_ill_tribune_midwest"
+name = "The Tribune's Midwest"
+desc = "Colonel McCormick's Tribune says the Middle West owes Europe nothing and the British Empire less, and that the lakes can defend themselves. Half of Chicago reads it at breakfast."
+icon = "GFX_goal_generic_neutrality_focus"
+x = 106
+y = 2
+requires = ["dsa_a_sovereign_state"]
+exclusive = ["dsa_ill_daily_news_world"]
+filters = ["WAR_SUPPORT"]
+ai = 10
+reward = """
+add_war_support = 0.05
+if = {
+	limit = { country_exists = ENG }
+	ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_ill_tribune_cold } }
+}
+every_country = {
+	limit = {
+		is_in_faction_with = ROOT
+		NOT = { tag = ROOT }
+	}
+	add_opinion_modifier = { target = ROOT modifier = dsa_ill_tribune_council }
+}
+"""
+
+[[focus]]
+id = "dsa_ill_daily_news_world"
+name = "The Daily News's World"
+desc = "Frank Knox's Daily News says the lakes cannot stand alone, and that the British and the Canadians are the friends a sovereign Illinois will need. Knox rode with Roosevelt in Cuba and commanded guns in France, and he wants a navy beyond the lake."
+icon = "GFX_focus_ARG_american_allyship"
+x = 108
+y = 2
+requires = ["dsa_a_sovereign_state"]
+exclusive = ["dsa_ill_tribune_midwest"]
+filters = ["NAVY_XP", "POLITICAL"]
+ai = 5
+reward = """
+navy_experience = 10
+if = {
+	limit = { country_exists = ENG }
+	ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_ill_daily_news } }
+}
+every_country = {
+	limit = {
+		OR = { original_tag = CAN original_tag = QUE }
+		owns_state = 276
+	}
+	add_opinion_modifier = { target = ROOT modifier = dsa_ill_daily_news }
+}
+"""
+
+[[focus]]
+id = "dsa_ill_seals_bargain"
+name = "The Seal's Bargain"
+desc = "State Sovereignty, National Union. Illinois recognises the caretakers in Washington on the terms of its own seal: its sovereignty kept, the union offered. Say so in Washington's hearing."
+icon = "GFX_focus_CHL_endorse_the_constitution"
+x = 95
+y = 3
+requires = ["dsa_recognise_washington"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_political_power = 50
+if = {
+	limit = { country_exists = FED }
+	FED = {
+		add_to_variable = { var = dsa_fed_legitimacy value = 3 }
+		clamp_variable = { var = dsa_fed_legitimacy min = 0 max = 100 }
+	}
+}
+custom_effect_tooltip = dsa_tt_ill_fed_legit
+"""
+
+[[focus]]
+id = "dsa_ill_lakes_answer"
+name = "The Lakes Answer for Themselves"
+desc = "Washington's caretakers speak for a federal district. The lake states have a council of their own and a command in Chicago, and they will settle their own affairs."
+icon = "GFX_focus_AST_defying_american_interference"
+x = 97
+y = 3
+requires = ["dsa_reject_washington"]
+filters = ["POLITICAL", "WAR_SUPPORT"]
+ai = 10
+reward = """
+add_war_support = 0.03
+every_country = {
+	limit = {
+		is_in_faction_with = ROOT
+		NOT = { tag = ROOT }
+	}
+	add_opinion_modifier = { target = ROOT modifier = dsa_ill_lakes_answer_op }
+}
+custom_effect_tooltip = dsa_tt_ill_members_opinion
+"""

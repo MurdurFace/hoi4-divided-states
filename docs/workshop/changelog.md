@@ -35,6 +35,17 @@ Paste the newest entry into the Workshop change notes box when uploading.
   installations reopens every site the state holds at once.
 - Pennsylvania's historical events from 0.9 are now part of its tree: the St. Patrick's Day flood and the steel
   organising drive fire from the tree's own events, and its real people arrive through its focuses.
+- Illinois has its own focus tree. Governor Horner and Mayor Kelly's machine are at war inside one party, and the
+  April 1936 primary is the first battle: take the Judge's Republic with the sales tax, an honest payroll and
+  downstate's votes, let the Organization take Springfield and run the state from City Hall, or watch the left rise
+  from the Progressive Miners and the South Side, or Jenkins's Nationalists grow out of the quarrel, the weakest and
+  costliest road of all. Settle the downstate mine war for the Progressives, with a state coal board or with Lewis and
+  Peabody; decide before Memorial Day 1937 whether the police let the steel strikers march. Chicago's rails, the
+  Stock Yards, the South Works, Harvester, Caterpillar, Rock Island and East Alton, Compton's laboratory, Chanute and
+  Scott Fields, the Prairie Division and the Fighting Eighth, and whether Colonel Marshall stays. As leader of the
+  Great Lakes Council, Illinois can turn the old Sixth Corps Area into the Council's command, mediate Green Bay between
+  Wisconsin and Michigan, offer Canada a treaty over the Chicago diversion or keep the canal flowing, and choose
+  between the Tribune's Midwest and the Daily News's friends abroad.
 
 ## 0.9.0 - people and politics
 
