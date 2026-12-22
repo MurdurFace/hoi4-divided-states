@@ -285,12 +285,13 @@ def build(c) -> None:
         for g in ("standoff", "young", "war", "truce_wait", "defended", "compact_war"):
             lines.append(f"\tclr_global_flag = {flag(did, g)}")
         if fed:
-            # A member that left the Compact for its dispute war comes back when the dispute is settled.
+            # A member that left the Compact for its dispute war is marked for readmission when the dispute is
+            # settled, and Washington takes it back at the start of a month when it is at peace (tools/federal.py).
+            # Readmitting it here failed: in the second 0.7 run Nevada won the Deseret war but never rejoined, as the
+            # settlement runs while the war is still on.
             for us in (a, b):
                 lines.append(f"\tif = {{ limit = {{ country_exists = {us} {us} = {{ has_country_flag = {flag(did, 'suspended')} }} }} "
-                             f"{us} = {{ clr_country_flag = {flag(did, 'suspended')} }} "
-                             f"if = {{ limit = {{ country_exists = FED FED = {{ is_in_faction = yes }} {us} = {{ is_in_faction = no }} }} "
-                             f"FED = {{ add_to_faction = {us} }} }} }}")
+                             f"{us} = {{ clr_country_flag = {flag(did, 'suspended')} set_country_flag = {p}_compact_readmit }} }}")
         lines.append(f"\tset_global_flag = {{ flag = {flag(did, 'settled')} value = 1 days = {s['rematch_days']} }}")
         for us, them in ((a, b), (b, a)):
             unclaim = " ".join(f"remove_state_claim = {sid}" for sid in target(did, them))
