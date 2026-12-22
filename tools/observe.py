@@ -6,6 +6,7 @@ Writes to ~/.cache/divided-states/runs/<run name>/ (or --out):
   summary.csv   one row per autosave: Washington, the Compact, wars, annexed states, regions that changed hands
   states.csv    one row per nation per autosave: government, stability, movements, focuses finished
   blocs.csv     one row per faction per autosave
+  powers.csv    one row per great or Pacific power per autosave: government, faction, wars, our flags
   events.txt    Divided States events, the first time each is seen fired
   game.log, error.log   copies of the game's own logs, refreshed with each autosave (the game wipes its own at start)
 --once reads the autosave that is there now and stops. Saves must be plain text (not Ironman). It only reads the
@@ -22,7 +23,9 @@ LOG_LIMIT = 20_000_000   # bytes kept of each game log
 IDEOS = ["democratic", "neutrality", "fascism", "communism"]
 MOVES = ["share_our_wealth", "social_justice", "farmer_labor", "production_for_use", "townsend",
          "industrial_unions", "business_federation", "veterans_legions", "far_right", "communist_left",
-         "civil_rights", "technocracy"]
+         "civil_rights", "technocracy", "black_self_determination", "mexican_american_rights", "native_sovereignty",
+         "pacific_labor", "nazi_boycott"]
+POWERS = ["JAP", "CHI", "PHI", "PRC", "HOL", "INS", "ENG", "FRA", "GER", "ITA", "SOV", "USA"]   # powers.csv
 
 TAG_RE = re.compile(r"\n\t([A-Z][A-Z0-9]{2})=\{")
 DSP_RE = re.compile(r"\b(dsa_dsp_\w+?_(?:press|standoff|young|war|truce_wait|settled|attacker|no_surrender))=")
@@ -158,6 +161,30 @@ def blocs(text, states):
     return rows
 
 
+def powers(text):
+    """One row per country in POWERS: its party, faction, wars and Divided States flags (powers.csv)."""
+    date = re.search(r'\ndate="([^"]+)"', text).group(1)
+    faction = {}
+    for f in re.finditer(r"\nfaction=\{(.*?)\n\}", text, re.S):
+        mem = re.search(r"members=\{([^}]*)\}", f.group(1))
+        name = (re.search(r'name="([^"]*)"', f.group(1)) or [None, ""])[1]
+        faction |= {t: name for t in re.findall(r'"(\w+)"', mem.group(1) if mem else "")}
+    wars = WAR_RE.findall(text)
+    start = text.find("\ncountries={")
+    marks = list(TAG_RE.finditer(text, start))
+    rows = []
+    for m, nxt in zip(marks, marks[1:] + [None]):
+        if m[1] not in POWERS or any(r["tag"] == m[1] for r in rows):
+            continue
+        b = text[m.end():nxt.start() if nxt else m.end() + 5_000_000]
+        rows.append({"date": date, "tag": m[1],
+                     "ruling_party": (re.search(r"ruling_party=(\w+)", b) or [None, ""])[1],
+                     "faction": faction.get(m[1], ""),
+                     "at_war_with": " ".join(sorted({y if x == m[1] else x for x, y in wars if m[1] in (x, y)})),
+                     "flags": " ".join(sorted(set(re.findall(r"\n\t+(dsa_\w+)=\{", b)) - {"dsa_mv"}))[:600]})
+    return rows
+
+
 def append(path, rows):
     new = not path.exists()
     with path.open("a", newline="") as fh:
@@ -181,6 +208,8 @@ def record(text, out, seen_events):
     if states:
         append(out / "states.csv", states)
         append(out / "blocs.csv", blocs(text, states))
+        if (rows := powers(text)):
+            append(out / "powers.csv", rows)
     new = [e for e in fired if e not in seen_events]
     if new:
         with (out / "events.txt").open("a") as fh:

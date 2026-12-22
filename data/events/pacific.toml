@@ -1,0 +1,1054 @@
+# The Pacific without America (docs/design/world.md section 5; facts from docs/research/foreign/JAP.md, PHI.md, CHI.md).
+# Fired by data/world/pacific.toml. FROM is the country that asks. Events sent to another nation leave the choice to its
+# player; ai_chance only steers the AI. Portrayal: no war or occupation is shown as a solution (docs/lore.md).
+
+namespace = "dsa_pacific"
+
+# ============================================================== answers, for any asker ====
+
+[[event]]
+n = 3
+title = "[From.GetNameDefCap] Agrees"
+desc = "The answer came by cable and fills less than a page. They agree. The details will be worked out by the people who always work out the details, and there will be a photograph."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "Good."
+
+[[event]]
+n = 4
+title = "[From.GetNameDefCap] Declines"
+desc = "The reply was courteous and slow in coming. They have considered our proposal with great care and regret that present circumstances do not permit it. Present circumstances are not described."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Then we look elsewhere."
+
+# ============================================================== Japan ====
+
+[[event]]
+n = 1
+title = "The Rival That Vanished"
+desc = "The ambassador in Washington reports that he has nobody to call on. In Tokyo three ministers have drawn three conclusions. Admiral Osumi has lost the navy's reason for its budget. Takahashi at the Finance Ministry has lost the silk market and the cotton contracts. Hirota at the Foreign Ministry has a dozen new governments to recognize and no files on any of them.\\n\\nA Korean clerk who was asked to translate the summary noticed what was not in it. All three were arguing about how to pay for an empire. Nobody had raised the question of whether to have one."
+picture = "GFX_report_event_japanese_officers"
+
+[[event.option]]
+name = "Ships still sail from San Pedro. Watch California."
+ai_chance = 35
+effect = """
+set_country_flag = dsa_jap_leans_navy
+navy_experience = 15
+add_ideas = { dsa_jap_oil_account_spirit dsa_jap_silk_unsold_spirit }
+if = { limit = { dsa_pacific_speaks = yes } event_target:dsa_pacific_voice = { add_opinion_modifier = { target = ROOT modifier = dsa_watched_coast } } }
+"""
+
+[[event.option]]
+name = "Buy first. Decide later."
+ai_chance = 35
+effect = """
+set_country_flag = dsa_jap_leans_trade
+add_political_power = 25
+add_ideas = { dsa_jap_oil_account_spirit dsa_jap_silk_unsold_spirit }
+"""
+
+[[event.option]]
+name = "The danger is Russia. It always was."
+ai_chance = 30
+effect = """
+set_country_flag = dsa_jap_leans_army
+army_experience = 15
+add_ideas = { dsa_jap_oil_account_spirit dsa_jap_silk_unsold_spirit }
+"""
+
+[[event]]
+n = 2
+title = "The San Francisco Oil Agreement"
+desc = "Japan's consul general has made an offer, in writing and in gold. It will recognize our government, pay for oil in advance, and promise to seek no bases east of the date line. It asks for a steady supply, and for our fleet to spend more time in harbor. The oil companies have already said yes. The Chinese consulate has asked for an appointment this afternoon."
+picture = "GFX_report_event_generic_handshake"
+
+[[event.option]]
+name = "Sign it."
+ai_chance = """
+base = 45
+modifier = { factor = 1.5 has_completed_focus = dsa_cal_repeal_the_land_laws }
+modifier = { factor = 0.6 has_completed_focus = dsa_cal_land_laws_enforced }
+modifier = { factor = 0.4 FROM = { has_war_with = CHI } }
+modifier = { factor = 0.4 FROM = { has_government = fascism } has_government = democratic }
+"""
+effect = """
+add_ideas = dsa_oil_for_tokyo_spirit
+add_political_power = 25
+set_country_flag = dsa_oil_agreement
+FROM = {
+	set_country_flag = dsa_oil_agreement
+	remove_ideas = dsa_jap_oil_account_spirit
+	add_ideas = dsa_jap_california_oil_spirit
+	add_opinion_modifier = { target = ROOT modifier = dsa_good_customer }
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+if = { limit = { country_exists = CHI } CHI = { add_opinion_modifier = { target = ROOT modifier = dsa_sold_to_tokyo } } }
+"""
+
+[[event.option]]
+name = "Cash, one tanker at a time. No promises about the fleet."
+ai_chance = 35
+effect = """
+add_cic = 300
+FROM = {
+	add_political_power = -25
+	add_fuel = 20000
+	set_country_flag = { flag = dsa_cal_oil_waits value = 1 days = 300 }
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "Refuse."
+ai_chance = """
+base = 25
+modifier = { factor = 2 FROM = { has_war_with = CHI } }
+modifier = { factor = 2 FROM = { has_government = fascism } has_government = democratic }
+"""
+effect = """
+add_war_support = 0.02
+FROM = {
+	set_country_flag = dsa_cal_refused
+	set_country_flag = { flag = dsa_cal_oil_waits value = 1 days = 540 }
+	add_opinion_modifier = { target = ROOT modifier = dsa_refused_us }
+	country_event = { id = dsa_pacific.4 days = 1 }
+}
+"""
+
+[[event]]
+n = 5
+title = "What the Oil Is For"
+desc = "The photographs from China arrived on the same ship as the payment. A street, a railroad station, a child sitting up in the rubble. The bombers that did it burn fuel refined at El Segundo, or somewhere like it. The dockers know. So do the churches, and so do the Chinese societies, who are standing in the rain outside the capitol and are being very quiet about it."
+picture = "GFX_report_event_generic_ruins"
+
+[[event.option]]
+name = "Stop the tankers."
+ai_chance = """
+base = 45
+modifier = { factor = 1.5 has_government = democratic }
+modifier = { factor = 0.3 has_government = fascism }
+modifier = { factor = 1.5 has_idea = dsa_land_and_license_spirit }
+"""
+effect = """
+add_political_power = -25
+add_stability = 0.02
+if = { limit = { country_exists = CHI } CHI = { add_opinion_modifier = { target = ROOT modifier = dsa_stopped_the_tankers } } }
+FROM = { dsa_end_pacific_oil = yes add_opinion_modifier = { target = ROOT modifier = dsa_refused_us } }
+"""
+
+[[event.option]]
+name = "A contract is a contract."
+ai_chance = 55
+effect = """
+add_stability = -0.06
+add_war_support = -0.02
+if = { limit = { country_exists = CHI } CHI = { add_opinion_modifier = { target = ROOT modifier = dsa_sold_to_tokyo } } }
+"""
+
+[[event]]
+n = 6
+title = "Cotton for Osaka"
+desc = "A trading house from Osaka is offering to take a large part of this year's cotton at the Gulf ports. It used to buy it from the Union and paid on time. The price is low, but it is a price. There are warehouses in this country full of cotton that nobody has offered anything for."
+picture = "GFX_report_event_generic_calm_farmers"
+
+[[event.option]]
+name = "Load the ships."
+ai_chance = """
+base = 75
+modifier = { factor = 0.6 FROM = { has_war_with = CHI } }
+"""
+effect = """
+add_cic = 300
+dsa_strengthen_farms = yes
+FROM = {
+	set_country_flag = dsa_cotton_sold
+	add_ideas = dsa_jap_gulf_cotton_spirit
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "Not at that price."
+ai_chance = 25
+effect = """
+FROM = { country_event = { id = dsa_pacific.4 days = 1 } }
+"""
+
+[[event]]
+n = 7
+title = "Silk for the Hosiery Trade"
+desc = "Before the Union came apart, most of the world's raw silk crossed a pier in this harbor and ended up as stockings. The importers would like it back. So would Tokyo, whose villages have been living on the hope of it. The mills are half idle and the banks would have to carry the credit."
+picture = "GFX_report_event_generic_stock_traders"
+
+[[event.option]]
+name = "Open the credit."
+ai_chance = """
+base = 65
+modifier = { factor = 0.6 FROM = { has_war_with = CHI } }
+modifier = { factor = 0.6 has_war = yes }
+"""
+effect = """
+add_political_power = -15
+add_cic = 500
+FROM = {
+	set_country_flag = dsa_silk_sold
+	remove_ideas = dsa_jap_silk_unsold_spirit
+	add_opinion_modifier = { target = ROOT modifier = dsa_good_customer }
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "Rayon will do."
+ai_chance = 35
+effect = """
+FROM = { add_stability = -0.02 country_event = { id = dsa_pacific.4 days = 1 } }
+"""
+
+[[event]]
+n = 10
+title = "The Batavia Mission"
+desc = "A Japanese trade mission has taken two floors of the Hotel des Indes in Batavia and wants oil: a fixed quota, several years of it, and more than the Indies have ever sold to anyone. With America gone they have fewer places to ask. The governor-general's view is that a man who has been refused everywhere else is dangerous, and that a man who has been given everything is only dangerous later."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Offer them two-thirds."
+ai_chance = """
+base = 55
+modifier = { factor = 1.5 has_war = yes }
+"""
+effect = """
+add_cic = 300
+FROM = {
+	set_country_flag = dsa_batavia_quota
+	add_ideas = dsa_jap_batavia_quota_spirit
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "Decline, and order more coastal guns."
+ai_chance = 25
+effect = """
+add_war_support = 0.03
+FROM = {
+	set_country_flag = dsa_batavia_refused
+	add_opinion_modifier = { target = ROOT modifier = dsa_refused_us }
+	country_event = { id = dsa_pacific.4 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "Ask London first."
+trigger = "country_exists = ENG NOT = { has_war_with = ENG }"
+ai_chance = 20
+effect = """
+ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_common_worry } add_opinion_modifier = { target = FROM modifier = dsa_common_worry_feared } }
+FROM = {
+	set_country_flag = dsa_batavia_refused
+	add_opinion_modifier = { target = ROOT modifier = dsa_refused_us }
+	country_event = { id = dsa_pacific.4 days = 1 }
+}
+"""
+
+[[event]]
+n = 11
+title = "A Ratio for the Pacific"
+desc = "In 1922 the Americans told Japan how many battleships it might have, three for every five of theirs. Japan has not forgotten it, and has now sent us the same sum with the names changed. We may keep part of the fleet we inherited, tied up where their attach\u00e9 can count it. If we decline, the note says, Japan will be obliged to draw its own conclusions."
+picture = "GFX_report_event_generic_naval_treaty"
+
+[[event.option]]
+name = "Accept the ratio."
+ai_chance = """
+base = 20
+modifier = { factor = 3 has_war = yes }
+modifier = { factor = 2 has_country_flag = dsa_agenda_survive }
+"""
+effect = """
+add_ideas = dsa_fleet_limited_spirit
+add_stability = -0.03
+FROM = {
+	set_country_flag = dsa_cal_fleet_limited
+	clr_country_flag = dsa_cal_refused
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "The fleet sails on Monday, as usual."
+ai_chance = 80
+effect = """
+add_war_support = 0.05
+navy_experience = 15
+FROM = {
+	set_country_flag = dsa_cal_rival
+	add_opinion_modifier = { target = ROOT modifier = dsa_refused_us }
+	country_event = { id = dsa_pacific.4 days = 1 }
+}
+"""
+
+[[event]]
+n = 12
+title = "The Southern Question"
+desc = "Europe is busy, and the oil of the Indies is guarded by an exiled or distracted government and a handful of cruisers. The naval staff has a plan with a timetable. The Finance Ministry has a shorter paper, which says that the wells will be burning when we get there, that the tankers will be sunk on the way home, and that a hundred million people will be hungrier for it. It was not on the agenda. Someone read it aloud anyway."
+picture = "GFX_report_event_japanese_officers"
+
+[[event.option]]
+name = "Strike south."
+ai_chance = """
+base = 60
+modifier = { factor = 1.5 has_country_flag = dsa_jap_leans_navy }
+modifier = { factor = 0.5 has_country_flag = dsa_jap_leans_trade }
+modifier = { factor = 0.5 has_country_flag = dsa_oil_agreement }
+modifier = { factor = 1.5 has_country_flag = dsa_batavia_refused }
+modifier = { factor = 0.2 NOT = { has_government = fascism } }
+"""
+effect = """
+set_country_flag = dsa_jap_south_open
+add_timed_idea = { idea = dsa_jap_burning_wells_spirit days = 540 }
+dsa_jap_southern_goals = yes
+"""
+
+[[event.option]]
+name = "Strike south, and take Manila on the way."
+trigger = "country_exists = PHI NOT = { is_in_faction_with = PHI } NOT = { has_war_with = PHI }"
+ai_chance = """
+base = 60
+modifier = { factor = 1.5 has_country_flag = dsa_jap_leans_navy }
+modifier = { factor = 0.5 has_country_flag = dsa_jap_leans_trade }
+modifier = { factor = 0.2 has_country_flag = dsa_manila_treaty }
+modifier = { factor = 0.2 NOT = { has_government = fascism } }
+"""
+effect = """
+set_country_flag = dsa_jap_south_open
+set_country_flag = dsa_jap_manila_open
+add_timed_idea = { idea = dsa_jap_burning_wells_spirit days = 720 }
+if = {
+	limit = { has_country_flag = dsa_manila_treaty }
+	clr_country_flag = dsa_manila_treaty
+	add_stability = -0.03
+	diplomatic_relation = { country = PHI relation = non_aggression_pact active = no }
+	every_other_country = { limit = { dsa_is_state_nation = yes } add_opinion_modifier = { target = ROOT modifier = dsa_broke_its_word } }
+}
+create_wargoal = { type = puppet_wargoal_focus target = PHI }
+dsa_jap_southern_goals = yes
+"""
+
+[[event.option]]
+name = "Read that paper again, slowly."
+ai_chance = """
+base = 40
+modifier = { factor = 2 has_country_flag = dsa_jap_leans_trade }
+modifier = { factor = 1.5 has_country_flag = dsa_jap_leans_army }
+modifier = { factor = 1.5 has_country_flag = dsa_oil_agreement }
+modifier = { factor = 1.5 has_country_flag = dsa_batavia_quota }
+"""
+effect = """
+set_country_flag = { flag = dsa_jap_south_waits value = 1 days = 240 }
+add_political_power = -25
+add_stability = 0.02
+"""
+
+# ============================================================== the Philippines ====
+
+[[event]]
+n = 20
+title = "The Flag Comes Down"
+desc = "It was supposed to take ten years. The Commonwealth was seven weeks old, and there were committees for the bands and the bunting. Then the cables from Washington stopped, and this morning a sergeant took the American flag down at Malaca\u00f1ang, folded it, and asked who should have it.\\n\\nPresident Quezon has the independence he fought for all his life, and three men in the corridor. One has a sugar fleet with no buyer. One commands an army whose country no longer exists and would like to know who pays on Friday. The third is Vice President Osme\u00f1a, who says that before anything is done, somebody ought to call the Assembly."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Pay the Scouts."
+ai_chance = 40
+effect = """
+add_political_power = -50
+army_experience = 10
+add_ideas = { dsa_phi_lost_market_spirit dsa_phi_scouts_spirit }
+"""
+
+[[event.option]]
+name = "Save the harvest."
+ai_chance = 35
+effect = """
+add_stability = 0.04
+add_cic = -200
+add_ideas = { dsa_phi_lost_market_spirit dsa_phi_unpaid_scouts_spirit }
+"""
+
+[[event.option]]
+name = "Call the Assembly."
+ai_chance = 25
+effect = """
+add_political_power = 40
+add_popularity = { ideology = democratic popularity = 0.03 }
+add_ideas = { dsa_phi_lost_market_spirit dsa_phi_unpaid_scouts_spirit }
+"""
+
+[[event]]
+n = 21
+title = "Sugar from Manila"
+desc = "The Philippine trade commissioner wants to sell us sugar, hemp and coconut oil on the old terms. He has also brought a folder. In it are the names of Filipinos who have been beaten, burned out or run out of town in the American states since 1930. He would like the treaty to say that it will not happen here, and what we will do if it does."
+picture = "GFX_report_event_generic_handshake"
+
+[[event.option]]
+name = "Sign it, folder and all."
+ai_chance = """
+base = 35
+modifier = { factor = 1.5 has_government = democratic }
+modifier = { factor = 2 has_government = communism }
+modifier = { factor = 2 has_idea = dsa_land_and_license_spirit }
+modifier = { factor = 0.2 has_government = fascism }
+"""
+effect = """
+add_political_power = -25
+add_cic = 200
+set_country_flag = dsa_manila_trade
+FROM = {
+	dsa_phi_market_found = yes
+	add_opinion_modifier = { target = ROOT modifier = dsa_good_customer }
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "Buy the sugar. Give him back the folder."
+ai_chance = 35
+effect = """
+FROM = { country_event = { id = dsa_pacific.22 days = 1 } }
+"""
+
+[[event.option]]
+name = "We grow our own."
+ai_chance = 25
+effect = """
+FROM = {
+	if = { limit = { has_country_flag = dsa_phi_first_refusal } set_country_flag = dsa_phi_twice_refused }
+	set_country_flag = dsa_phi_first_refusal
+	country_event = { id = dsa_pacific.4 days = 1 }
+}
+"""
+
+[[event]]
+n = 22
+title = "The Folder Came Back"
+desc = "They will buy the sugar. They returned the folder unopened, with a note to say that such matters are for the local police. The planters want the treaty signed today. A priest from Pangasinan, who buried one of the names in the folder, has asked to be told whether it will be."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Sign it anyway."
+ai_chance = 45
+effect = """
+dsa_phi_market_found = yes
+add_ideas = dsa_phi_silence_spirit
+FROM = { set_country_flag = dsa_manila_trade add_cic = 200 }
+"""
+
+[[event.option]]
+name = "No protection, no sugar."
+ai_chance = 55
+effect = """
+add_political_power = 15
+add_popularity = { ideology = democratic popularity = 0.02 }
+if = { limit = { has_country_flag = dsa_phi_first_refusal } set_country_flag = dsa_phi_twice_refused }
+set_country_flag = dsa_phi_first_refusal
+"""
+
+[[event]]
+n = 23
+title = "A Word from Manila"
+desc = "The Philippine government would like to know, informally, what Britain would do if someone were to attack it. The islands lie between Hong Kong, Singapore and Borneo, which is the argument for an answer. The Admiralty has read the question and counted its cruisers, which is the argument against."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Express the warmest possible sympathy."
+ai_chance = 85
+effect = """
+add_opinion_modifier = { target = FROM modifier = dsa_common_worry }
+FROM = { add_opinion_modifier = { target = ROOT modifier = dsa_common_worry } set_country_flag = dsa_london_refused country_event = { id = dsa_pacific.4 days = 1 } }
+if = { limit = { country_exists = JAP } JAP = { add_opinion_modifier = { target = FROM modifier = dsa_common_worry_feared } } }
+"""
+
+[[event.option]]
+name = "Guarantee the islands."
+trigger = """
+OR = {
+	has_war_with = JAP
+	JAP = { has_war_with = CHI }
+	NOT = { has_opinion = { target = JAP value > -25 } }
+}
+FROM = { OR = { has_army_size = { size > 5 } has_idea = dsa_phi_scouts_spirit } }
+"""
+ai_chance = """
+base = 15
+modifier = { factor = 4 has_war_with = JAP }
+modifier = { factor = 0.3 has_war_with = GER }
+"""
+effect = """
+give_guarantee = FROM
+add_political_power = -50
+FROM = { set_country_flag = dsa_london_guarantee country_event = { id = dsa_pacific.3 days = 1 } }
+if = { limit = { country_exists = JAP } JAP = { add_opinion_modifier = { target = ROOT modifier = dsa_common_worry_feared } } }
+"""
+
+[[event]]
+n = 24
+title = "Manila Offers Neutrality"
+desc = "The Philippines offers a treaty. It will join nobody against us, host nobody's fleet, and leave the Japanese plantations at Davao as they are, whoever's land the leases were written on. In return we promise to respect the islands. The Foreign Ministry thinks this is a good treaty. The naval staff thinks so too, since it costs nothing to sign and does not say for how long."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "Sign it."
+ai_chance = """
+base = 70
+modifier = { factor = 0.2 has_country_flag = dsa_jap_south_open }
+"""
+effect = """
+set_country_flag = dsa_manila_treaty
+add_political_power = 25
+diplomatic_relation = { country = FROM relation = non_aggression_pact active = yes }
+FROM = {
+	set_country_flag = dsa_tokyo_treaty
+	add_stability = -0.03
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "The islands are too useful to promise away."
+ai_chance = 30
+effect = """
+FROM = { set_country_flag = dsa_tokyo_refused add_war_support = 0.05 country_event = { id = dsa_pacific.4 days = 1 } }
+"""
+
+[[event]]
+n = 25
+title = "The Yard at Cavite"
+desc = "Manila will lease us the old navy yard at Cavite and the anchorage behind Corregidor. The rent is reasonable. What it wants is written into the last paragraph: that if anyone comes for the islands, they come for us as well. The nearest of our harbors is five thousand miles from there."
+picture = "GFX_report_event_generic_naval_treaty"
+
+[[event.option]]
+name = "Take the lease, and the last paragraph."
+ai_chance = """
+base = 40
+modifier = { factor = 0.2 has_country_flag = dsa_oil_agreement }
+modifier = { factor = 0.3 has_war = yes }
+modifier = { factor = 0.3 has_idea = dsa_fleet_limited_spirit }
+"""
+effect = """
+add_political_power = -25
+navy_experience = 15
+set_country_flag = dsa_cavite_lease
+give_guarantee = FROM
+FROM = {
+	set_country_flag = dsa_cavite_leased
+	give_military_access = ROOT
+	add_opinion_modifier = { target = ROOT modifier = dsa_common_worry }
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+if = { limit = { country_exists = JAP } JAP = { add_opinion_modifier = { target = ROOT modifier = dsa_common_worry_feared } } }
+"""
+
+[[event.option]]
+name = "It is a long way to Cavite."
+ai_chance = 60
+effect = """
+FROM = { set_country_flag = dsa_cavite_refused country_event = { id = dsa_pacific.4 days = 1 } }
+"""
+
+[[event]]
+n = 26
+title = "Whose Independence?"
+desc = "Three petitions came in the same week. The tenants of Nueva Ecija ask why the rent went up when the flag came down. The Sakdalistas, who rose last May and were shot for it, ask when the friends of the landlords will stop being the government. And from Dansalan in Lanao comes a letter signed by Maranao leaders, who say they were never asked whether they wanted to be governed from Manila, and would like to be asked now.\\n\\nEach of them wants to know what independence has changed. It is a fair question. Quezon has not slept well."
+picture = "GFX_report_event_generic_calm_farmers"
+
+[[event.option]]
+name = "Leases in writing, and an answer for Dansalan."
+ai_chance = 45
+effect = """
+add_political_power = -75
+add_ideas = dsa_phi_tenants_heard_spirit
+"""
+
+[[event.option]]
+name = "Promise a commission."
+ai_chance = 40
+effect = """
+add_political_power = -10
+add_stability = -0.04
+set_country_flag = { flag = dsa_phi_commission_sits value = 1 days = 540 }
+"""
+
+[[event.option]]
+name = "Send the Constabulary."
+ai_chance = """
+base = 15
+modifier = { factor = 3 has_government = fascism }
+"""
+effect = """
+add_stability = -0.05
+add_timed_idea = { idea = dsa_phi_constabulary_spirit days = 730 }
+"""
+
+# ============================================================== the men America left ====
+
+[[event]]
+n = 30
+title = "The Asiatic Fleet Reports for Pay"
+desc = "The commander of the Asiatic Fleet has written to every address he has. He has some cruisers that have seen better days, a number of destroyers, and gunboats on the Yangzi that would sink in the open sea. He also has marines at Shanghai and infantry at Tianjin. None of them have been paid since December. They will come home, or stay, for whoever answers first. The bill is enclosed, and it is large."
+picture = "GFX_report_event_generic_naval_treaty"
+
+[[event.option]]
+name = "Pay the bill and bring them home."
+trigger = "has_political_power > 50"
+ai_chance = 45
+effect = """
+add_political_power = -75
+add_cic = -300
+navy_experience = 25
+add_manpower = 4000
+set_global_flag = dsa_asiatic_men_paid
+"""
+
+[[event.option]]
+name = "We have a fleet to feed already."
+ai_chance = 55
+effect = """
+if = { limit = { country_exists = PHI } PHI = { country_event = { id = dsa_pacific.31 days = 10 } } }
+else_if = { limit = { country_exists = CHI } CHI = { country_event = { id = dsa_pacific.32 days = 10 } } }
+"""
+
+[[event]]
+n = 31
+title = "The Ships in the Bay"
+desc = "California will not pay for the Asiatic Fleet, so the Asiatic Fleet has asked us. Half of its messmen and stewards are Filipino already, and have opinions about who ought to be running it. It would be the only navy we have. It would also eat the money for the schools."
+picture = "GFX_report_event_generic_naval_treaty"
+
+[[event.option]]
+name = "Hire the crews who will stay."
+trigger = "has_political_power > 50"
+ai_chance = 45
+effect = """
+add_political_power = -75
+add_stability = -0.02
+navy_experience = 25
+add_manpower = 2000
+set_global_flag = dsa_asiatic_men_paid
+"""
+
+[[event.option]]
+name = "The schools need the money."
+ai_chance = 55
+effect = """
+add_stability = 0.02
+if = { limit = { country_exists = CHI } CHI = { country_event = { id = dsa_pacific.32 days = 10 } } }
+"""
+
+[[event]]
+n = 32
+title = "The Empty Barracks"
+desc = "There are American marines in Shanghai and American infantry at Tianjin, and there is no America. California has declined to pay them, and so has Manila. They are guarding a treaty that was forced on us in 1901 by a government that has since dissolved. Their colonel has asked, with some embarrassment, whether we would care to have the barracks back."
+picture = "GFX_report_event_generic_shanghai_clash"
+
+[[event.option]]
+name = "We would. We always would have."
+ai_chance = """
+base = 55
+modifier = { factor = 0.7 NOT = { has_war_support > 0.3 } }
+"""
+effect = """
+add_war_support = 0.05
+add_political_power = 25
+set_global_flag = dsa_asiatic_men_paid
+if = { limit = { country_exists = JAP } JAP = { add_opinion_modifier = { target = ROOT modifier = dsa_common_worry_feared } } }
+"""
+
+[[event.option]]
+name = "Let the British have Shanghai. It is safer."
+ai_chance = 25
+effect = """
+add_war_support = -0.03
+if = { limit = { country_exists = ENG } ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_common_worry } } }
+"""
+
+[[event.option]]
+name = "Pay them to stay, and tell no one."
+ai_chance = 20
+effect = """
+add_political_power = -50
+add_stability = -0.02
+army_experience = 10
+set_global_flag = dsa_asiatic_men_paid
+"""
+
+# ============================================================== China ====
+
+[[event]]
+n = 40
+title = "Nobody Answers in Washington"
+desc = "Ambassador Sze reports that the caretakers in Washington received him kindly, gave him tea, and can pay for nothing. In November the government took China's silver into its own vaults, and put paper in its place. The plan needed a buyer for the silver. The buyer was the United States.\\n\\nThe paper is in circulation. The silver is in the vaults. H. H. Kung at the Finance Ministry and T. V. Soong at the Bank of China agree that something must be done. They have not agreed on anything else in some time, although they are brothers-in-law."
+picture = "GFX_report_event_generic_china"
+
+[[event.option]]
+name = "Our notes must stand on their own."
+ai_chance = 40
+effect = """
+add_ideas = dsa_chi_own_notes_spirit
+set_country_flag = dsa_chi_has_silver
+"""
+
+[[event.option]]
+name = "Send Soong to London."
+ai_chance = 30
+effect = """
+add_cic = 300
+set_country_flag = dsa_chi_has_silver
+if = { limit = { country_exists = ENG } ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_common_worry } } }
+if = { limit = { country_exists = JAP } JAP = { add_opinion_modifier = { target = ROOT modifier = dsa_common_worry_feared } } }
+"""
+
+[[event.option]]
+name = "Send Kung to Berlin."
+ai_chance = 30
+effect = """
+army_experience = 10
+set_country_flag = dsa_chi_has_silver
+if = { limit = { country_exists = GER } GER = { add_opinion_modifier = { target = ROOT modifier = dsa_common_worry } } }
+if = { limit = { country_exists = SOV } SOV = { add_opinion_modifier = { target = ROOT modifier = dsa_common_worry_feared } } }
+"""
+
+[[event]]
+n = 41
+title = "Nanjing Has Lost Its Banker"
+desc = "The American who bought Nanjing's silver has gone out of business. Nanjing's paper money is therefore worth what people think it is worth, and here they think about it a good deal. Our own notes are no better, but at least everyone always knew that."
+picture = "GFX_report_event_chinese_officers"
+
+[[event.option]]
+name = "Pay the troops in silver while it lasts."
+ai_chance = 50
+effect = """
+add_stability = 0.02
+add_political_power = -20
+"""
+
+[[event.option]]
+name = "Pay them in Nanjing's paper."
+ai_chance = 50
+effect = """
+add_stability = -0.02
+add_political_power = 20
+"""
+
+[[event]]
+n = 42
+title = "China Has Silver to Sell"
+desc = "The Bank of China would like to sell us silver, a great deal of it, at a price that even the banks find reasonable. They need the money for an army. We would be paying in our own paper for metal that may be worth less next year. The mining companies out west are against it, naturally."
+picture = "GFX_report_event_generic_stock_traders"
+
+[[event.option]]
+name = "Buy it."
+ai_chance = """
+base = 60
+modifier = { factor = 0.4 has_war = yes }
+"""
+effect = """
+add_cic = -400
+add_political_power = 25
+FROM = {
+	add_cic = 1500
+	clr_country_flag = dsa_chi_has_silver
+	add_opinion_modifier = { target = ROOT modifier = dsa_good_customer }
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "We have enough metal."
+ai_chance = 40
+effect = """
+FROM = { country_event = { id = dsa_pacific.4 days = 1 } }
+"""
+
+[[event]]
+n = 43
+title = "Nanjing Looks to Moscow"
+desc = "The Chinese government asks for rifles, aircraft and advisers. It has spent eight years shooting Communists. It now offers to stop, at least for the ones in the northwest. A China that fights Japan is a Japan that does not fight us, and that is worth a certain number of trucks."
+picture = "GFX_report_event_chinese_officers"
+
+[[event.option]]
+name = "Send the trucks."
+ai_chance = """
+base = 40
+modifier = { factor = 2 FROM = { has_war_with = JAP } }
+modifier = { factor = 0.2 has_non_aggression_pact_with = JAP }
+"""
+effect = """
+FROM = {
+	dsa_chi_drop_patron = yes
+	set_country_flag = dsa_patron_moscow
+	add_ideas = dsa_chi_moscow_spirit
+	add_opinion_modifier = { target = ROOT modifier = dsa_good_customer }
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+if = { limit = { country_exists = PRC } PRC = { add_political_power = 75 add_stability = 0.05 } }
+if = { limit = { country_exists = ENG } ENG = { add_opinion_modifier = { target = FROM modifier = dsa_common_worry_feared } } }
+"""
+
+[[event.option]]
+name = "Wish them well."
+ai_chance = 40
+effect = """
+FROM = { country_event = { id = dsa_pacific.4 days = 1 } }
+"""
+
+[[event]]
+n = 44
+title = "Nanjing Looks to London"
+desc = "The Chinese want a loan, and an adviser to go with it. They have been careful to ask for no guns, since they know we would not send any. The Treasury thinks the currency can be saved. The Foreign Office thinks Tokyo will mind."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Lend it."
+ai_chance = """
+base = 50
+modifier = { factor = 0.4 has_war = yes }
+"""
+effect = """
+add_political_power = -25
+FROM = {
+	dsa_chi_drop_patron = yes
+	set_country_flag = dsa_patron_london
+	add_ideas = dsa_chi_london_spirit
+	add_opinion_modifier = { target = ROOT modifier = dsa_good_customer }
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+if = { limit = { country_exists = JAP } JAP = { add_opinion_modifier = { target = ROOT modifier = dsa_common_worry_feared } } }
+"""
+
+[[event.option]]
+name = "Lend them the adviser."
+ai_chance = 50
+effect = """
+FROM = { add_political_power = 15 country_event = { id = dsa_pacific.4 days = 1 } }
+"""
+
+[[event]]
+n = 45
+title = "Nanjing Looks to Berlin"
+desc = "The Chinese offer tungsten, which our armaments offices badly want, for rifles and officers, which they have in abundance. The army is in favor. The party's foreign policy men are not. They think we are backing the wrong Asians, and they have the F\u00fchrer's ear."
+picture = "GFX_report_event_chinese_army_training"
+
+[[event.option]]
+name = "Rifles for tungsten."
+ai_chance = """
+base = 65
+modifier = { factor = 0 is_in_faction_with = JAP }
+modifier = { factor = 0.2 date > 1938.1.1 }
+"""
+effect = """
+add_political_power = 15
+FROM = {
+	dsa_chi_drop_patron = yes
+	set_country_flag = dsa_patron_berlin
+	add_ideas = dsa_chi_berlin_spirit
+	add_opinion_modifier = { target = ROOT modifier = dsa_good_customer }
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+if = { limit = { country_exists = SOV } SOV = { add_opinion_modifier = { target = FROM modifier = dsa_common_worry_feared } } }
+"""
+
+[[event.option]]
+name = "Our interests lie with Tokyo."
+ai_chance = 35
+effect = """
+FROM = { country_event = { id = dsa_pacific.4 days = 1 } }
+"""
+
+[[event]]
+n = 46
+title = "The Exclusion Laws"
+desc = "Since 1882 American law has kept Chinese people out because they were Chinese, and kept those already here from becoming citizens. Congress wrote it and Congress is gone, but our own statute books still have it, copied out more or less word for word. The Chinese government asks us to strike it. Three generations of a family from Stockton Street, or Mott Street, or somewhere like them, have come to watch us decide."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Strike it out."
+ai_chance = """
+base = 30
+modifier = { factor = 1.5 has_government = democratic }
+modifier = { factor = 3 has_government = communism }
+modifier = { factor = 2 has_idea = dsa_land_and_license_spirit }
+modifier = { factor = 0.1 has_government = fascism }
+"""
+effect = """
+add_political_power = -50
+add_stability = -0.02
+dsa_strengthen_works = yes
+set_country_flag = dsa_exclusion_ended
+FROM = {
+	add_ideas = dsa_chi_exclusion_ended_spirit
+	set_country_flag = dsa_exclusion_answered
+	add_opinion_modifier = { target = ROOT modifier = dsa_ended_exclusion }
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "Leave it as it is."
+ai_chance = 60
+effect = """
+add_stability = -0.02
+add_manpower = -1000
+set_country_flag = dsa_exclusion_kept
+FROM = { add_opinion_modifier = { target = ROOT modifier = dsa_kept_exclusion } country_event = { id = dsa_pacific.4 days = 1 } }
+"""
+
+[[event]]
+n = 47
+title = "The Pickets at the Pier"
+desc = "The ship is Greek, the cargo is scrap iron, and the port of destination is Yokohama. On the pier a few hundred people from the Chinese societies are standing in front of it with signs, and some of them have brought their grandmothers. The longshoremen have looked at the grandmothers and gone home. The scrap dealers want the police."
+picture = "GFX_report_event_generic_strike"
+
+[[event.option]]
+name = "Let it rust there."
+ai_chance = """
+base = 50
+modifier = { factor = 1.5 has_government = democratic }
+modifier = { factor = 2 has_government = communism }
+modifier = { factor = 0.3 has_government = fascism }
+"""
+effect = """
+add_political_power = -15
+add_war_support = 0.02
+if = { limit = { country_exists = CHI } CHI = { add_opinion_modifier = { target = ROOT modifier = dsa_stopped_the_tankers } } }
+if = { limit = { country_exists = JAP } JAP = { add_opinion_modifier = { target = ROOT modifier = dsa_refused_us } add_political_power = -15 } }
+"""
+
+[[event.option]]
+name = "Arbitrate. Slowly."
+ai_chance = 35
+effect = """
+add_political_power = -5
+"""
+
+[[event.option]]
+name = "Send the police."
+ai_chance = 15
+effect = """
+add_stability = -0.05
+add_cic = 100
+if = { limit = { country_exists = CHI } CHI = { add_opinion_modifier = { target = ROOT modifier = dsa_sold_to_tokyo } } }
+"""
+
+[[event]]
+n = 48
+title = "Captain Chennault Is Available"
+desc = "Claire Chennault taught pursuit tactics at Maxwell Field for an army that has dissolved. He is half deaf, on bad terms with everyone senior to him, and convinced that he has worked out how fighters should fight. The Chinese government has offered him a job, and he would take several friends. He would rather stay in the South, if somebody here would listen to him."
+picture = "GFX_report_event_generic_army"
+
+[[event.option]]
+name = "Wish him a good voyage."
+ai_chance = 65
+effect = """
+add_cic = 200
+FROM = { add_ideas = dsa_chi_hired_airmen_spirit country_event = { id = dsa_pacific.3 days = 1 } }
+"""
+
+[[event.option]]
+name = "Outbid them, and listen."
+trigger = "has_political_power > 50"
+ai_chance = 35
+effect = """
+add_political_power = -50
+air_experience = 25
+FROM = { country_event = { id = dsa_pacific.4 days = 1 } }
+"""
+
+[[event]]
+n = 49
+title = "The Patron Goes Home"
+desc = "The advisers were given a week to pack. Some of them were ashamed of it and said so, over a last dinner, to the officers they had trained. The shipments that were at sea have been turned around. There was a letter. It mentioned the changed international situation and our long friendship, in that order."
+picture = "GFX_report_event_generic_train"
+
+[[event.option]]
+name = "We will remember the dinner."
+effect = """
+add_political_power = -25
+add_war_support = 0.03
+dsa_chi_drop_patron = yes
+"""
+
+# ============================================================== if the Union comes back ====
+
+[[event]]
+n = 60
+title = "There Is a United States Again"
+desc = "It has a president, a Congress and a flag with stars on it, and it has sent its regards. The naval staff has asked for the old war plans, which had been put in a cupboard. The Foreign Ministry would like everyone to notice that a returned America is poorer, and tired, and might be glad to sell something."
+picture = "GFX_report_event_japanese_officers"
+
+[[event.option]]
+name = "Congratulate them, and ask about oil."
+ai_chance = """
+base = 55
+modifier = { factor = 0.4 has_country_flag = dsa_jap_leans_navy }
+"""
+effect = """
+add_political_power = 25
+set_country_flag = dsa_jap_courts_union
+"""
+
+[[event.option]]
+name = "Open the cupboard."
+ai_chance = 45
+effect = """
+add_war_support = 0.05
+navy_experience = 20
+set_country_flag = dsa_jap_fears_union
+"""
+
+[[event]]
+n = 61
+title = "They Would Like to Discuss Our Status"
+desc = "The restored United States has written to us. The letter is friendly. It refers to the islands, to a debt, and to certain obligations, and it uses the word Commonwealth, which we have not used for some time. It does not say that we are free. It does not say that we are not."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "We have a status. It is in the constitution."
+ai_chance = 60
+effect = """
+add_stability = 0.05
+add_war_support = 0.05
+"""
+
+[[event.option]]
+name = "Friends again, as one republic to another."
+ai_chance = 40
+effect = """
+add_political_power = 25
+set_country_flag = dsa_phi_union_friend
+dsa_phi_market_found = yes
+"""
+
+[[event]]
+n = 62
+title = "The Banker Returns"
+desc = "The United States is back in business, and Ambassador Sze's successor has been asked to lunch. They would like to talk about silver and about loans. Last time we came with our hats in our hands. We have got through some hard years without them since, and there are one or two other matters we would like to raise: exclusion, for one, and the courts in which their citizens cannot be tried by ours."
+picture = "GFX_report_event_generic_china"
+
+[[event.option]]
+name = "Business after equality."
+ai_chance = 50
+effect = """
+add_war_support = 0.05
+add_stability = 0.03
+"""
+
+[[event.option]]
+name = "Lunch first."
+ai_chance = 50
+effect = """
+add_cic = 1000
+add_political_power = -15
+"""

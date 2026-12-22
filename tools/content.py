@@ -102,6 +102,7 @@ SCRIPT_WORDS = {
     "character", "autonomy_state", "freedom_level", "end_wars", "end_civil_wars",   # promote_character, set_autonomy
     "target_trigger",   # targeted decisions
     "slot",   # remove_advisor_role
+    "unit", "random_days",   # has_navy_size, country_event
 }
 # Search filters the base game defines for focuses (FOCUS_FILTER_<name>).
 FOCUS_FILTERS = {"POLITICAL", "RESEARCH", "INDUSTRY", "STABILITY", "WAR_SUPPORT", "MANPOWER", "ANNEXATION",
@@ -795,6 +796,8 @@ class Content:
         import agendas
         agendas.build(self)
         self.build_events()
+        import pacific
+        pacific.build(self)          # after the events and spirits it checks against
         import history
         history.build(self)
         import washington
