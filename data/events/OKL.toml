@@ -1,0 +1,330 @@
+# Events for the Oklahoma focus tree (data/focus/OKL.toml; docs/design/OKL_tree.md section 4). FROM is the country
+# that sent the event. Eight historical events are dated from game start; six of them (1, 3, 4, 5, 6, 7) moved here
+# from the 0.9 history library, whose Oklahoma file is gone. The offer comes from a focus and goes to Texas, whose
+# player always decides; ai_chance only steers the AI. Movement strengths are the variables dsa_mv_<id>
+# (docs/design/movements.md).
+
+namespace = "dsa_okl"
+
+[[on_action]]
+hook = "on_startup"
+effect = """
+if = {
+	limit = { country_exists = OKL }
+	OKL = {
+		country_event = { id = dsa_okl.1 days = 45 }
+		country_event = { id = dsa_okl.2 days = 104 }
+		country_event = { id = dsa_okl.3 days = 105 }
+		country_event = { id = dsa_okl.4 days = 188 }
+		country_event = { id = dsa_okl.5 days = 201 }
+		country_event = { id = dsa_okl.6 days = 531 }
+		country_event = { id = dsa_okl.7 days = 1992 }
+		country_event = { id = dsa_okl.8 days = 1237 }
+	}
+}
+"""
+
+# ---- The pension initiative voided: 15 February 1936 (OKL dossier sections 5 and 6; sources 2, 7, 21). From the history library ----
+
+[[event]]
+n = 1
+title = "The Court Voids the Pension"
+desc = "The state supreme court has struck down the old-age pension that the voters passed by initiative last September. Governor Marland wants the legislature to write a new pension law at once; Speaker Phillips and his budget men in the House say the treasury cannot carry it."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Call a special session and put the pension back."
+ai_chance = 50
+effect = """
+add_political_power = -50
+add_stability = 0.02
+add_to_variable = { var = dsa_mv_townsend value = 5 }
+clamp_variable = { var = dsa_mv_townsend min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_business_federation value = -3 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "The court has spoken. The treasury comes first."
+ai_chance = 50
+effect = """
+add_political_power = 25
+add_stability = -0.03
+add_to_variable = { var = dsa_mv_townsend value = 6 }
+clamp_variable = { var = dsa_mv_townsend min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_share_our_wealth value = 3 }
+clamp_variable = { var = dsa_mv_share_our_wealth min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- Black Sunday's anniversary: 14 April 1936 (OKL dossier section 10, event 2; sources 7, 47). New ----
+
+[[event]]
+n = 2
+title = "Black Sunday's Anniversary"
+trigger = """
+NOT = { has_country_flag = dsa_okl_road_choice }
+"""
+desc = "A year ago today the black wall of dust rolled over Boise City and turned the afternoon to night. The Panhandle counties are emptying, and the trucks on Highway 66 are loaded to the roof. The sheriffs at the state line ask whether they are to turn the families back, or wave them through to Texas and California."
+picture = "GFX_report_event_aggressive_farmers"
+
+[[event.option]]
+name = "Close the road. Oklahoma keeps its people."
+ai_chance = 30
+effect = """
+add_timed_idea = { idea = dsa_okl_closed_road_spirit days = 365 }
+set_country_flag = dsa_okl_road_choice
+"""
+
+[[event.option]]
+name = "Let them go, and God speed them."
+ai_chance = 70
+effect = """
+add_stability = 0.02
+add_manpower = -500
+set_country_flag = dsa_okl_road_choice
+add_to_variable = { var = dsa_mv_farmer_labor value = 2 }
+clamp_variable = { var = dsa_mv_farmer_labor min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- Martial law at the Capitol oil wells: 1936 (OKL dossier sections 5 and 6; sources 8, 15). From the history library ----
+
+[[event]]
+n = 3
+title = "Derricks on the Capitol Grounds"
+desc = "The Oklahoma City field runs under the State Capitol itself, and the oil men want to drill on state land beside it. The city says no derricks on the Capitol grounds and has its ordinances to prove it. The governor's office points out that the oil belongs to the state, that the treasury is empty, and that the Guard has settled oil questions before."
+picture = "GFX_report_event_generic_construction_site"
+
+[[event.option]]
+name = "Declare martial law around the Capitol and drill."
+ai_chance = 55
+effect = """
+add_political_power = 50
+add_stability = -0.03
+"""
+
+[[event.option]]
+name = "Leave it to the courts and the city."
+ai_chance = 45
+effect = """
+add_political_power = -25
+add_stability = 0.02
+add_to_variable = { var = dsa_mv_business_federation value = -3 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- Welfare and old-age assistance: 7 July 1936 (OKL dossier section 6; source 21). From the history library ----
+
+[[event]]
+n = 4
+title = "The Voters Approve Assistance"
+desc = "The voters have approved the welfare and old-age assistance questions, and the law calls for a state welfare department by August. The measure says what is to be paid; it does not say where the money will come from. Without help from anywhere outside Oklahoma, the legislature must find it in the state's own revenue."
+picture = "GFX_report_event_election_vote"
+
+[[event.option]]
+name = "Raise the money and open the department on time."
+ai_chance = 55
+effect = """
+add_political_power = -60
+add_stability = 0.03
+add_to_variable = { var = dsa_mv_townsend value = -4 }
+clamp_variable = { var = dsa_mv_townsend min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_share_our_wealth value = -3 }
+clamp_variable = { var = dsa_mv_share_our_wealth min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Open the department, and pay what the treasury can spare."
+ai_chance = 45
+effect = """
+add_political_power = -15
+add_stability = -0.02
+add_to_variable = { var = dsa_mv_townsend value = 4 }
+clamp_variable = { var = dsa_mv_townsend min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- Another drought year: summer 1936 (OKL dossier sections 5 and 6; sources 7, 47). From the history library ----
+
+[[event]]
+n = 5
+title = "The Dry Year Again"
+desc = "The rain has failed for another summer. Wheat in the western counties has burned in the field, the stock ponds are dry, and the dust is blowing in the Panhandle again. More families are loading what they own onto trucks and taking Highway 66 west. The county commissioners ask the state for seed, feed and work."
+picture = "GFX_report_event_aggressive_farmers"
+
+[[event.option]]
+name = "Seed and feed loans for every county that asks."
+ai_chance = 60
+effect = """
+add_political_power = -50
+add_stability = 0.02
+add_to_variable = { var = dsa_mv_farmer_labor value = -3 }
+clamp_variable = { var = dsa_mv_farmer_labor min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "The state cannot make it rain."
+ai_chance = 40
+effect = """
+add_stability = -0.03
+add_manpower = -500
+add_to_variable = { var = dsa_mv_farmer_labor value = 5 }
+clamp_variable = { var = dsa_mv_farmer_labor min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_share_our_wealth value = 3 }
+clamp_variable = { var = dsa_mv_share_our_wealth min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- The Highway Patrol: 1937 (OKL dossier section 6; sources 4, 15, 50). From the history library ----
+
+[[event]]
+n = 6
+title = "A State Police at Last"
+trigger = """
+NOT = { has_completed_focus = dsa_okl_state_police }
+"""
+desc = "Oklahoma has never had a state police. When the roads, the oil fields or the banks needed order, governors called out the Guard, more than thirty times under Murray alone. Now a bill before the legislature would create a Highway Patrol."
+picture = "GFX_report_event_generic_truck"
+
+[[event.option]]
+name = "Create the Patrol and keep the Guard in its armouries."
+ai_chance = 60
+effect = """
+add_political_power = -40
+add_stability = 0.03
+add_to_variable = { var = dsa_mv_veterans_legions value = -3 }
+clamp_variable = { var = dsa_mv_veterans_legions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "The Guard has always served. It will serve now."
+ai_chance = 40
+effect = """
+army_experience = 5
+add_stability = -0.02
+"""
+
+# ---- Bonds for an aircraft plant at Tulsa: 1941 (OKL dossier section 6; sources 11, 54). From the history library ----
+
+[[event]]
+n = 7
+title = "An Aircraft Plant for Tulsa"
+desc = "Tulsa's voters have approved bonds to build an aircraft plant for the Douglas company, and the city asks the state to match them. Oklahoma has oil and men who know engines; it has never built aeroplanes in numbers. Douglas will come if the money is there, and go elsewhere if it is not."
+picture = "GFX_report_event_airplane_factory"
+
+[[event.option]]
+name = "Match the bonds. Oklahoma will build its own aircraft."
+ai_chance = 60
+effect = """
+add_political_power = -75
+if = {
+	limit = { 1120 = { is_owned_and_controlled_by = ROOT } }
+	1120 = {
+		add_extra_state_shared_building_slots = 1
+		add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+	}
+}
+else = {
+	random_owned_controlled_state = { add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+}
+add_to_variable = { var = dsa_mv_industrial_unions value = 3 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Let Tulsa build it alone, if it can."
+ai_chance = 40
+effect = """
+add_political_power = 25
+add_war_support = -0.02
+"""
+
+# ---- Lane's petition: 22 May 1939 (OKL dossier sections 6, 9 and 10, event 6; source 53). New ----
+
+[[event]]
+n = 8
+title = "Lane's Petition"
+trigger = """
+NOT = { has_completed_focus = dsa_okl_repeal_sb1 }
+"""
+desc = "I. W. Lane, a Black citizen of Redbird, was kept off the voting rolls by the twelve-day registration window of 1916, and his case has come up through the state courts. There is no federal court above them now. The state supreme court must decide for itself whether the law that shut Black citizens out of the polls can stand under Oklahoma's own constitution."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Strike the law down. Register every citizen."
+trigger = "NOT = { has_government = fascism }"
+ai_chance = 30
+effect = """
+add_stability = -0.03
+add_manpower = 1000
+add_to_variable = { var = dsa_mv_civil_rights value = 8 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "The law stands."
+ai_chance = 70
+effect = """
+add_political_power = 25
+add_to_variable = { var = dsa_mv_civil_rights value = -5 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- Free bridges on the Red River: offer to Texas (OKL dossier section 8; red_river in data/disputes.toml) ----
+
+[[event]]
+n = 9
+title = "Oklahoma Proposes Free Bridges"
+desc = "Oklahoma City offers free bridges across the Red River, a joint commission for every crossing from the Panhandle to Arkansas, and the line left where the courts drew it. Oklahoma's claim to both banks would be laid aside. Some in Austin remember 1931 and say the Okies should be held to it; others say a quiet river is worth more than a toll."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Accept the bridges."
+ai_chance = """
+base = 50
+modifier = { factor = 2 has_country_flag = dsa_agenda_survive }
+modifier = { factor = 0.3 has_country_flag = dsa_agenda_expand }
+modifier = { factor = 2 is_in_faction_with = OKL }
+modifier = { factor = 0 has_war_with = OKL }
+"""
+effect = """
+dsa_dsp_red_river_settle = yes
+set_global_flag = { flag = dsa_dsp_red_river_settled value = 1 days = 1095 }
+add_opinion_modifier = { target = OKL modifier = dsa_okl_free_bridges_op }
+OKL = { add_opinion_modifier = { target = ROOT modifier = dsa_okl_free_bridges_op } }
+OKL = { country_event = { id = dsa_okl.10 days = 1 } }
+"""
+
+[[event.option]]
+name = "The river is ours to bridge, and to toll."
+ai_chance = 50
+effect = "OKL = { country_event = { id = dsa_okl.11 days = 1 } }"
+
+[[event]]
+n = 10
+title = "Free Bridges on the Red River"
+desc = "Austin has accepted. The bridge commission meets at Denison, the toll gates come down, and the Guardsmen at both ends of the bridge go home."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "A quiet river at last."
+effect = "add_stability = 0.02"
+
+[[event]]
+n = 11
+title = "Texas Refuses the Bridges"
+desc = "[From.GetName] has refused our offer. Austin means to keep the Red River question open."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Then both banks will be watched."
+effect = "add_war_support = 0.02"
