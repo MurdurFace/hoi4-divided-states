@@ -60,6 +60,8 @@ Paste the newest entry into the Workshop change notes box when uploading.
   choice says. Frank Murphy can now lead Michigan, and Homer Martin and Arthur Lupp join its people.
 - Washington no longer invites a state into the Union Compact while it is at war with another state, which pulled
   the whole Compact into that state's war.
+- Massachusetts has its own tree, the New England tree: Curley's machine or the Yankee Republicans, Coughlin's Union
+  Party, Moran's Christian Front or the mill towns; the mills, the yards, Springfield Armory, and the Hartford Compact.
 
 ## 0.9.0 - people and politics
 
