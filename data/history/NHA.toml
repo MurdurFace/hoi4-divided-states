@@ -1,7 +1,8 @@
 # Historical events for New Hampshire, from docs/research/us/NWE.md section 6 (design: docs/design/events.md).
 # Elections (Bridges to the Senate and Murphy's election in 1936) are left to tools/politics.py. The 1938
 # hurricane and the 1937 Governors' Conference are left out because the dossier does not tie them to New Hampshire
-# specifically. Only two dated entries name the state, so it has two events: a gap, not an oversight.
+# specifically. Only two dated entries name the state; events 3 and 4 come from the Amoskeag closure in section 3 and its
+# aftermath in section 6, with NWE section 10's scripted event 1.
 
 tag = "NHA"
 dossier = "NWE"
@@ -57,6 +58,65 @@ add_stability = 0.03
 
 [[event.option]]
 name = "The state is not a mill owner. They must find their own money."
+ai_chance = 40
+effect = """
+add_political_power = 25
+add_stability = -0.02
+"""
+
+# ---- The mills are shut: January 1936 ----
+
+[[event]]
+n = 3
+date = "1936-01-08"
+spread = 10
+source = "NWE section 3, 24 December 1935: the Amoskeag Manufacturing Company, once employing up to 17,000, shuts its doors and files for bankruptcy one week before the start [44]; section 5: the closure threw the largest employer in New Hampshire out of existence [44]; section 10, scripted event 1, Christmas Eve at Amoskeag (January 1936) [44]"
+adapted = "The closure itself falls on 24 December 1935, before the start, so the event fires in the first days of January as its aftermath. No federal relief: what the mill hands get, they get from Concord. The state takeover the dossier also proposes is left out, since events 1 and 2 have the old company and then the businessmen's buyout keep the mills."
+title = "Christmas Eve at Amoskeag"
+desc = "On Christmas Eve the Amoskeag Manufacturing Company shut its doors and declared itself bankrupt. The mills along the Merrimack at Manchester, which once gave work to seventeen thousand, are silent, and the largest employer in New Hampshire has ceased to exist. The company's creditors want the property sold; the mill hands want the State House to do something."
+picture = "GFX_report_event_worker_protests"
+
+[[event.option]]
+name = "State relief for the mill hands of Manchester."
+ai_chance = 60
+movements = { industrial_unions = 2 }
+effect = """
+add_political_power = -50
+add_stability = 0.03
+"""
+
+[[event.option]]
+name = "It is for the company's creditors to settle. The state cannot pay every idle hand."
+ai_chance = 40
+movements = { business_federation = 3 }
+effect = """
+add_political_power = 25
+add_stability = -0.03
+"""
+
+# ---- Half the mills let: 1937 ----
+
+[[event]]
+n = 4
+date = "1937-06-15"
+spread = 90
+source = "NWE section 6, 1936: local businessmen form Amoskeag Industries to re-let the mills; half the buildings are in use by 1937 [44]"
+adapted = "Dated to the year only. The real outcome (half the buildings let) is kept whatever was chosen in event 2; the choice is how the state treats the new tenants."
+title = "Half the Mills Let"
+desc = "Amoskeag Industries reports that half the old mill buildings at Manchester now have tenants: shoe shops, small textile firms and machine shops, paying low rents for the space. The other half stand empty, and the tenants ask the state to spare them its taxes until they are on their feet."
+picture = "GFX_report_event_generic_factory"
+
+[[event.option]]
+name = "Spare the newcomers the state's taxes for a few years."
+ai_chance = 60
+movements = { business_federation = 3 }
+effect = """
+add_political_power = -40
+add_stability = 0.02
+"""
+
+[[event.option]]
+name = "Every firm pays its share, old or new."
 ai_chance = 40
 effect = """
 add_political_power = 25
