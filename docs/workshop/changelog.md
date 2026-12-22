@@ -100,6 +100,11 @@ Paste the newest entry into the Workshop change notes box when uploading.
   so more disputes come to a war. Joining the Union Compact adds 2 legitimacy instead of 4, and members of a
   regional league are half as keen to leave it for the Compact. Movements demand power at 60, and the far right
   and the Communist left at 45, so a strong movement can now press for power.
+- A state can no longer settle a dispute by force while the other side is fighting another war. The game folded
+  such a war into the one already under way, so the attacker found itself at war with a whole bloc and the dispute
+  closed with nothing decided.
+- Proclaiming the restored Union costs 50 political power instead of 100. Washington's AI never saved 100, and in one
+  test it qualified in 1938 and had still not proclaimed by late 1941.
 
 ## 0.8.1 - a focus tree fix
 

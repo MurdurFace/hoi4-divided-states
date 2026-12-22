@@ -520,7 +520,12 @@ def build(c) -> None:
                     f"\t\tvisible = {{ {open_} has_global_flag = {flag(did, 'standoff')} {holds(did, them)} }}",
                     "\t\tavailable = {", f"\t\t\tNOT = {{ has_global_flag = {flag(did, 'young')} }}",
                     f"\t\t\tdate > {s['earliest_war']}",
-                    f"\t\t\tNOT = {{ is_in_faction_with = {them} }}", f"\t\t\tNOT = {{ has_war_with = {them} }}", "\t\t}",
+                    f"\t\t\tNOT = {{ is_in_faction_with = {them} }}", f"\t\t\tNOT = {{ has_war_with = {them} }}",
+                    # Not while the other side is in another war. In the third 0.9 run Utah and Virginia went to war
+                    # with Compact members already fighting Michigan beside Washington; the game folded each into that
+                    # war, so the attacker found itself at war with the whole Compact and was out within a week, and
+                    # the dispute closed with no result.
+                    f"\t\t\t{them} = {{ has_war = no }}", "\t\t}",
                     f"\t\tcost = {s['escalate_cost']}", "\t\tfire_only_once = no",
                     "\t\tcomplete_effect = {",
                     f"\t\t\tclr_global_flag = {flag(did, 'standoff')}",
