@@ -512,7 +512,10 @@ After the second 0.6 run, where Michigan went from consulate to military mission
 it from early 1938 to 1941: a patron step can be asked 180 days after the last was granted, the Monroe war goals
 expire after 180 days unused and Washington's after a year, and any war between states that no dispute started ends
 in a white peace for both sides after a year (`war_limit_days` in `data/disputes.toml`, timed from the game's
-`on_declare_war`). A state that capitulates in such a war gets a white peace with every state it was fighting, as in
+`on_declare_war`). The year counts from the first declaration: when it is up, everyone on the other side and their
+blocs make peace with every state they fight outside a dispute, so states that joined later cannot keep the war
+going (from 0.7: in its second observer run the Compact was at war from June 1941 into 1943). The Compact still
+defends a member attacked outside a dispute. A state that capitulates in such a war gets a white peace with every state it was fighting, as in
 a dispute war, so no state is annexed outside the disputes either.
 
 ## 10. Build order and targets
