@@ -79,6 +79,23 @@ Paste the newest entry into the Workshop change notes box when uploading.
 - South Carolina's governor, Olin Johnston, and Arizona's, B. B. Moeur, now have their portraits, from
   public-domain photographs (a Harris & Ewing portrait and Who's Who in Arizona, 1913). Connecticut's Wilbur Cross is
   the only starting governor still without one: no free photograph of him has been found.
+- Secession movements. Six regions can leave their states: Absaroka (northern Wyoming, with the Black Hills
+  following), Jefferson (the Siskiyou counties of Oregon and California), Sequoyah (the Cherokee and Creek country of
+  Oklahoma, reviving the 1905 constitution), the Range (Minnesota's iron country, a Communist commonwealth at Duluth),
+  Egypt (southern Illinois against Chicago) and the Free City of New York. Each movement grows where its state is
+  failing it: the slump, a shaken government, war, rule by the Guard, a lost dispute, and its own grievance, such as
+  Chicago's organisation taking Springfield or upstate stripping the city's home rule. Make concessions or crack down
+  in the Movements decisions; once a movement is strong it demands home rule or a state of its own. Grant home rule,
+  let the region go, or refuse, and a movement refused when it is strong enough rises in arms. A lost region becomes a
+  new nation under the people who led the real movements (Swickard, Gable or Judge Childs, Roley Canard, Stelle,
+  La Guardia), and its old state can prepare to take it back a year later. A player's region never leaves without the
+  player's choice.
+- The Navajo Nation is playable from the start: Navajo Country and the Eastern Navajo, cut from the reservation
+  provinces of Arizona and New Mexico, under Thomas Dodge's Tribal Council. It starts with a failing range, a council
+  the Interior Department created and the oil leases at Shiprock, and the Dodges, J. C. Morgan and Henry Taliman as
+  its people.
+- Wyoming's, South Dakota's, Oregon's and California's history events for Absaroka and Jefferson now strengthen or
+  weaken those movements.
 
 ## 0.8.0 - Washington and its neighbours
 
