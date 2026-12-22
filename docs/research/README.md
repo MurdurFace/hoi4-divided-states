@@ -18,3 +18,4 @@ If you find an error, please open an issue or pull request with a link to a reli
 | Folder | Coverage |
 | --- | --- |
 | `us/` | 42 dossiers covering the lower 48 (New England in one dossier; Maryland, Delaware and D.C. in another), plus Alaska, Hawaii, Puerto Rico, Guam and American Samoa |
+| `foreign/` | Mexico and Canada, the two neighbours, written for the foreign disputes of [docs/design/foreign.md](../design/foreign.md); section 8 of each records every quarrel with an American state |
