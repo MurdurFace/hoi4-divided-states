@@ -807,7 +807,9 @@ decided: a stake ladder keeps its exception to A3, so a winner that took one run
   third as often against a loser much stronger than itself.
 - **The Compact stands aside** (C1): when a dispute war starts with a Compact member as a party, the member leaves the
   Compact just before war is declared (`dsa_dsp_<id>_suspended`) and Washington readmits it at the start of the first
-  month after the dispute is settled in which it is at peace (`dsa_compact_readmit`), so the Compact is not called in. In the first 0.7 run every member, Washington included, made peace with
+  month after the dispute is settled in which it is at peace (`dsa_compact_readmit`), so the Compact is not called in. The
+  game does not let a country leave a faction at war, so a member whose Compact is already at war stays in, and the
+  Compact fights beside it (the `defended` flag, as if Washington had brought it in). In the first 0.7 run every member, Washington included, made peace with
   the other side instead (`dsa_dsp_<id>_release`, still run weekly for anyone called in another way), and as
   Washington led the defence its peace ended all five Compact members' wars within days. Washington is sent "A Member at War" (`dsa_arbitration.<n>4`): demand an armistice of the attacker for
   `armistice_cost` (50) political power, bring the whole Compact in for `defend_cost` (100), which stops the release
