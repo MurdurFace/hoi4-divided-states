@@ -2,6 +2,22 @@
 
 Paste the newest entry into the Workshop change notes box when uploading.
 
+## 0.10.0 (draft, untested)
+
+- New York has its own focus tree. Four roads out of a divided Albany: Lehman's Empire State, ending in a choice
+  between keeping the banker governor and handing the state to La Guardia's Fusion; Tammany back from the dead under
+  Al Smith, closing Dewey's office and governing through authorities; Generoso Pope's National State, which costs the
+  city its shopkeepers and professors; and the councils of the garment district and the waterfront. Around them:
+  the Harlem commission's report to publish or shelve, the city's charter against the upstate Assembly, Robert Moses
+  and his authorities, the gold under Liberty Street, the Navy Yard, Grumman and Schenectady, a New York Guard with
+  the Harlem Hellfighters, and a harbour compact for New Jersey to sign or refuse. The Luciano trial and the American
+  Labor Party now play out inside the tree.
+- Machine politics. Tammany, Pendergast's Kansas City, Hague's Jersey City and Crump's Memphis run as living
+  organisations with a strength and an exposure. A strong machine pays in political power and stability and asks
+  for jobs, contracts and turnout in return; refuse too often and it starves. Inquiries, merit rules and
+  indictments expose it, and a machine whose exposure outruns its strength breaks. Feed the Organisation begins
+  the machine in any state that has one; civil service reform and honest elections work against it.
+
 ## 0.9.0 (draft, untested)
 
 - Historical events for every state without a tree of its own: 245 events across 44 states, from each dossier's

@@ -99,6 +99,7 @@ SCRIPT_WORDS = {
     "MEX_plutarco_calles",   # a base-game character scope (tools/foreign.py)
     "character", "autonomy_state", "freedom_level", "end_wars", "end_civil_wars",   # promote_character, set_autonomy
     "target_trigger",   # targeted decisions
+    "slot",   # remove_advisor_role
 }
 # Search filters the base game defines for focuses (FOCUS_FILTER_<name>).
 FOCUS_FILTERS = {"POLITICAL", "RESEARCH", "INDUSTRY", "STABILITY", "WAR_SUPPORT", "MANPOWER", "ANNEXATION",
