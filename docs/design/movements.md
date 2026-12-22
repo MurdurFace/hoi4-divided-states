@@ -35,6 +35,9 @@ A "Movements" decision category lists every movement's strength in the state. Fo
 - **Crack down** (50 political power): strength falls by 20, stability by 3%. Usable again after 90 days.
 - **Court** (25 political power): strength rises by 15 and its ideology gains 3% popularity. Usable again after 90 days.
 
+A movement for rights cannot be cracked down on this way (from 1.0.1). It was the cheap way round the price of suppressing its
+demand.
+
 The AI cracks down on a movement of another ideology once it reaches 50, and courts a movement of its own
 ideology only while it is below 40.
 
