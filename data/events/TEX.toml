@@ -1,0 +1,111 @@
+# Events for the Texas focus tree (data/focus/TEX.toml; docs/design/TEX_tree.md). FROM is the country that sent the
+# event. The offers go to another nation, whose player always decides; ai_chance only steers the AI.
+
+namespace = "dsa_tex"
+
+# ---- The Bridge at Denison (TEX dossier section 5, source 45) ----
+
+[[event]]
+n = 1
+title = "Texas Proposes a Bridge Commission"
+desc = "Five years ago our Guard and the Texas Rangers faced each other across the Red River at Denison, and our governor ruled the crossing under martial law. Now Austin proposes a joint commission for the river bridges and a pledge that neither state's Guard will cross the river again."
+picture = "GFX_report_event_generic_handshake"
+
+[[event.option]]
+name = "Agree to the commission."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 60
+modifier = { factor = 1.5 has_country_flag = dsa_agenda_survive }
+modifier = { factor = 1.5 has_country_flag = dsa_agenda_restore }
+modifier = { factor = 0.4 has_country_flag = dsa_agenda_expand }
+modifier = { factor = 0.5 dsa_ideology_differs_from_from = yes }
+modifier = { factor = 0.3 has_war_with = FROM }
+"""
+effect = """
+diplomatic_relation = { country = FROM relation = non_aggression_pact active = yes }
+add_opinion_modifier = { target = FROM modifier = dsa_tex_bridge_commission }
+FROM = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_tex_bridge_commission }
+	country_event = { id = dsa_tex.2 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "The river is ours, bridges and all."
+ai_chance = 30
+effect = """
+add_war_support = 0.03
+FROM = { country_event = { id = dsa_tex.3 days = 1 } }
+"""
+
+[[event]]
+n = 2
+title = "Oklahoma Agrees"
+desc = "[From.GetName] has accepted the bridge commission. The barricades at Denison come down for good, and both Guards have pledged to stay on their own banks of the Red River."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "Good neighbours make good fences."
+effect = "add_stability = 0.03"
+
+[[event]]
+n = 3
+title = "Oklahoma Refuses"
+desc = "[From.GetName] has turned down our bridge commission. Its governor says the whole river belongs to Oklahoma, and that the Guard will stay where it is."
+picture = "GFX_report_event_generic_sign_treaty2"
+
+[[event.option]]
+name = "Then we will watch the river too."
+effect = "add_war_support = 0.03"
+
+# ---- The Chamizal (TEX dossier section 8, source 56) ----
+
+[[event]]
+n = 4
+title = "Texas Offers to Honour the Chamizal Award"
+desc = "The Rio Grande shifted south after 1864 and left the Chamizal tract on the El Paso side. An arbitration in 1911 gave part of it to us, and Washington refused to accept the award. The Republic of Texas now offers to honour it and to settle the line through a joint boundary commission."
+picture = "GFX_report_event_generic_sign_treaty3"
+
+[[event.option]]
+name = "Accept, and send our commissioners."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 70
+modifier = { factor = 0.3 has_war_with = FROM }
+"""
+effect = """
+add_opinion_modifier = { target = FROM modifier = dsa_tex_chamizal_award }
+FROM = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_tex_chamizal_award }
+	country_event = { id = dsa_tex.5 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "We do not bargain with a state that may not last."
+ai_chance = 30
+effect = """
+add_political_power = 25
+FROM = { country_event = { id = dsa_tex.6 days = 1 } }
+"""
+
+[[event]]
+n = 5
+title = "Mexico Accepts the Commission"
+desc = "[From.GetName] has accepted our offer. Commissioners from both sides will survey the Chamizal and mark the line that the 1911 award drew."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "A border settled is a border we need not guard."
+effect = "add_stability = 0.03"
+
+[[event]]
+n = 6
+title = "Mexico Declines"
+desc = "[From.GetName] has declined to treat with us over the Chamizal. Mexico City prefers to wait and see whether the Republic of Texas lasts."
+picture = "GFX_report_event_generic_sign_treaty2"
+
+[[event.option]]
+name = "Then the line stays where it is."
+effect = "add_war_support = 0.02"
