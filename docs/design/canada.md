@@ -1,6 +1,6 @@
 # Canada: playable provinces, breakaways and free cities
 
-Status: **agreed on 22 December 2026 for 1.2, and revised the same day after the research; nothing here is built.** Section 7 has the
+Status: **agreed on 22 December 2026 for 1.2, and revised the same day after the research; the bare start of ten provinces is built, their content is not.** Section 7 has the
 choices, all settled. Each province has a dossier in [docs/research/ca](../research/ca/), written by one researcher
 and checked by another. Its last section lists what is still open. The country as a whole is in [CAN.md](../research/foreign/CAN.md), and the
 regions are in [canada_map.md](canada_map.md).
