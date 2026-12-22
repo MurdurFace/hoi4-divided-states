@@ -96,6 +96,8 @@ Paste the newest entry into the Workshop change notes box when uploading.
   its people.
 - Wyoming's, South Dakota's, Oregon's and California's history events for Absaroka and Jefferson now strengthen or
   weaken those movements.
+- The Texas, Louisiana, Washington, Georgia and Ohio branches no longer appear in the shared focus tree of every
+  other state, piled over each other where they hang from shared focuses.
 
 ## 0.8.0 - Washington and its neighbours
 

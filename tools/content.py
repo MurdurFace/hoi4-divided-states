@@ -569,8 +569,14 @@ class Content:
             lines = self.tree_header(tree, f"tag = {tag}")
             lines += [f"\tshared_focus = {inc['root']}" for inc in included] + [""]
             for f in own:
+                branch = f.get("allow_branch", "")
+                # A focus of this tree hung from a shared focus is drawn in every tree that has the shared focus, so
+                # in the second 0.9 run the Navajo tree showed the Texas, Georgia, Louisiana and Ohio branches piled
+                # over each other. Now each such focus is a branch only this state sees.
+                if any(p in sbyid for p in f.get("requires", []) + f.get("requires_any", [])):
+                    branch = f"original_tag = {tag}" + (f"\n{branch}" if branch.strip() else "")
                 self.focus_branch[f["id"]] = f.get("allow_branch", "")
-                lines += self.focus_block(f, excl[f["id"]], "focus", 1, f.get("allow_branch", ""), [])
+                lines += self.focus_block(f, excl[f["id"]], "focus", 1, branch, [])
             lines.append("}")
             self.emit(f"common/national_focus/{self.prefix}_{sstem}.txt", "\n".join(lines) + "\n")
             for k, v in sdata.get("loc", {}).items():
