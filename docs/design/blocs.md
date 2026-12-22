@@ -129,7 +129,8 @@ These states should get the strongest diplomatic and defensive tools in their tr
    state gets an event; a human player always decides for their own state.
 2. **A bloc charter.** On founding, the leader picks two or three articles (customs union, joint Guard command,
    shared currency, mutual defence, a common foreign policy). Each article gives members a benefit and costs
-   them some freedom of action. Members can leave, at a price.
+   them some freedom of action. Members can leave, at a price. **Decided and built in 0.9** (untested in game):
+   see [Bloc charters](#bloc-charters-09) below, which settles the open questions.
 3. **Movement strength.** Each state has a value from 0 to 100 for each relevant movement, seeded from its
    dossier. Movements spread to neighbours over time and through focuses (Long's clubs, Coughlin's broadcasts)
    and can be suppressed. Above set thresholds they unlock coups, elections won by the movement, or alignment
@@ -138,6 +139,72 @@ These states should get the strongest diplomatic and defensive tools in their tr
    decision target: claim it, share it under a pact, or fight for it.
 5. **Faction limits.** The game allows one faction per country. Overlapping blocs are therefore choices, and
    a state can hold an "affinity" with a second bloc that makes joining it later cheaper.
+
+### Bloc charters (0.9)
+
+Built in 0.9 (untested in game) from [data/charters.toml](../../data/charters.toml) by `tools/charters.py`, with the
+spirits in `data/ideas/charters.toml`.
+
+**How it works.** Convening a regional bloc (`dsa_convene_home_bloc`) now creates the faction and opens a charter
+convention for the founder (`dsa_charter.1`), which adopts one article per showing until it has two. Only then do the
+invitations go out (`dsa_invite_home_bloc`), so every invited state reads the charter before it answers. Each article
+gives the founder one spirit and every other member another; a monthly check keeps them in step with membership.
+A state that stops being under an article, by walking out by any route (a dispute crisis, a dispute escalation, a
+patron's faction, a fault line), by the bloc breaking up, or by the founder repealing it, gets that article's exit
+spirit. A founder that loses the lead to a stronger member passes the charter to it; a bloc that dissolves takes its
+charter with it. Founders can amend the charter with a third article once four states have signed (75 political
+power) and repeal any article (25), in the "League Charter" decisions.
+
+| Article | Founder | Members | Leaving it | Draws in | Repels | Founder AI favours | Basis |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Customs union** | cheaper goods, +5% factory output; −5% political power | cheaper goods; −5% political power (no toll at the border, own works unprotected) | Trade Cut Off, a year: dearer goods, slower building | small states (a market) | tier 1 and 2 states (most to lose) | bloc builders, restorers, large founders | California's Border Patrol at 16 crossings, February 1936 [CAL]; hot oil across the Sabine and Red River [TEX]; the lore's 1935 governors' conferences on trade |
+| **Joint Guard command** | +20% command power, army experience | army experience and organisation; −20% command power (the staff answers elsewhere) | Staff Withdrawn, six months: organisation and planning | survivors and joiners | expanders; governors who rule by martial law | expanders, emergency-rule founders, fascist governments | the multi-state Guard divisions and Corps Areas (section 2); martial-law governors in Oklahoma, Texas and Georgia (dynamics.md section 4.2) |
+| **Shared currency** | +10% political power (seigniorage), stability; dearer goods | +5% stability (scrip and warrants replaced); −10% political power (budgets within the founder's limits) | Currency Crisis, a year: −8% stability, −10% political power | small and survive states | farm-debtor states (the farm_unrest trait) | restorers above all, bloc builders, large founders; not farm-unrest founders | state and city scrip after 1933 (lore); Alabama's warrants [ALA]; the farmers' moratorium campaigns [MIN] |
+| **Mutual defence** | core defence, defensive war stability; −10% offensive war stability | +10% core defence, war support; −15% offensive war stability | Broken Faith, six months: stability and war support | small and survive states | expanders | small founders, bloc builders, restorers; rarely expanders | the 1935 conferences on defence (lore); the Southwest's fear of Texas and California [ARZ][NMX]; the Red River bridge, 1931 [TEX] |
+
+Invitations multiply the chance of accepting by 1.4 for each article the invited state likes and by 0.6 for each it
+dislikes (`data/events/blocs.toml`). The fault-line events below also weigh it: each article a member is under makes
+it less likely to walk out, because each has an exit cost.
+
+**Questions settled here, with reasons:**
+1. **Four articles, not five.** "A common foreign policy" is left out. Every state's foreign policy in this mod is its
+   tree (recognising Washington, patrons, disputes), and binding it to the leader would either do nothing visible or
+   silently override the member's own choices; mutual defence and the joint command already carry the part that
+   matters, and no 1930s interstate compact claimed foreign policy.
+2. **Two articles at founding, a third by amendment.** Two keeps every charter a real choice (four articles, six
+   pairs) and keeps the members' costs bearable; a third needs four signatories, so only a bloc that has actually
+   gathered its region can bind itself further. Any article can be repealed, but its exit cost falls on every member
+   at once, the founder included, so repeal is never free.
+3. **The Union Compact has no charter.** Its terms are Washington's Articles of Reunion (the FED tree), and its own
+   rules (members leave it for a dispute war and are readmitted once at peace; Washington always leads it) would make
+   exit costs fall on every member that fights a border war. Nothing here applies to a faction no regional founder
+   leads, so those rules are untouched. When Ohio convenes the Columbus Compact while it already leads its own bloc, the Compact is that faction and keeps its charter; one Ohio creates from nothing has none.
+4. **Leaving costs the leaver, not the bloc.** The exit spirits fall on the state that is no longer under the article.
+   The leader's loss is the member itself, and a bloc builder left leading no one turns to expansion, as with the
+   dispute crises.
+5. **Only base-game features.** Spirits, flags, events and decisions, no faction goals or upgrades from the paid
+   expansions (standards open question 3 stays open).
+
+**Fault lines built with the charters** (section 5's "a larger neighbour's pull" and "resources"):
+- **A larger neighbour's pull.** A member whose other bloc (home or alternative) is led by a state of a stronger tier
+  than its own leader is courted by that leader, 3 percent a month while both blocs stand, at most every two years
+  (`dsa_charter.11`): Connecticut and Rhode Island by New York, Wisconsin by Illinois, Maryland and Delaware by
+  Pennsylvania, Nevada and Oregon by California, and others (20 pairs from `data/blocs.toml`). The member stays, or
+  tells its leader it is listening (`.12`): the leader meets its terms for 50 political power (a year of League
+  Concessions for the member) or lets it go, and the member asks to join the larger league, which admits it four
+  times as readily as an ordinary request. Expanders, members that resent their articles and members friendly with the
+  suitor listen more; joiners and members under several articles stay.
+- **Resources.** A bloc leader proposes production quotas to a member producing the same oil, steel, aluminium or ore
+  (2 percent a month, twice that inside a customs union, at most every two years; `.21` onwards): Texas to Louisiana,
+  Oklahoma and Kansas, as the Railroad Commission's proration did after the East Texas field broke the price in 1931
+  and as the 1935 Interstate Oil Compact meant to between states [TEX][OKL]. A member that accepts produces to the
+  quota for two years (less output, steadier prices). One that refuses leaves the leader (`.29`) to tolerate it at a
+  small stability cost or expel it.
+
+Not built: ideology as a fault line beyond the bloc events' ideology factor; shared movements in acceptance (the
+politics session's movements work); the shared tree's leader focuses "A Joint Guard Command" and "A Common Market"
+are still separate from the articles of the same names. A state tree that creates its bloc with its own
+`create_faction` rather than `dsa_convene_home_bloc` gets no charter unless it calls `dsa_charter_convention`.
 
 Some of the game's faction features depend on paid expansions; which ones we rely on is still an open question
 in [standards.md](../standards.md).
