@@ -142,6 +142,22 @@ def build(c) -> None:
                     block = [l for l in lines[start:] if l.strip() not in ("id = -1", "legacy_id = -1")]
                     del lines[start:]
                     inner = block
+                    if role in ("general", "admiral"):
+                        # The role effects take the skills directly, not inside a corps_commander or navy_leader block.
+                        inner = block[1:-1]
+                    elif role == "advisor":
+                        # An advisor role added by script may hold no triggers (allowed, available, ai_will_do): the
+                        # second 0.8 run logged an error for each. Its arrival is its condition.
+                        inner, skip = [], 0
+                        for l in block:
+                            if skip:
+                                skip += l.count("{") - l.count("}")
+                                continue
+                            key = l.strip().split(" ")[0]
+                            if key in ("allowed", "available", "ai_will_do"):
+                                skip = l.count("{") - l.count("}")
+                                continue
+                            inner.append(l)
                     wrap, extra = {"leader": ("add_country_leader_role", "promote_leader = no"),
                                    "advisor": ("add_advisor_role", "activate = no"),
                                    "admiral": ("add_naval_commander_role", ""),
