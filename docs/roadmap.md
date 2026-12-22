@@ -86,7 +86,8 @@ in 1938 and did not reunify; the legitimacy falls left open in 0.7 are explained
 
 **Moved to 0.9, not built in 0.8:**
 - **The secession movements and the Navajo** ([design/movements.md](design/movements.md), "Secession movements";
-  regions.md section 8). Target: zero to two secessions per observer run. Built in 0.9 (below).
+  regions.md section 8). Target: zero to two secessions per observer run, though more is acceptable when AI hosts let regions go
+  (0.9c). Built in 0.9 (below).
 - **Balance questions left by 0.6** (regions.md section 10, questions 4 and 5): extremist movements growing where
   they are out of power, so demands for power can happen; Washington's legitimacy pace against FED.md section 7's
   targets.

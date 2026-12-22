@@ -100,8 +100,6 @@ Paste the newest entry into the Workshop change notes box when uploading.
   so more disputes come to a war. Joining the Union Compact adds 2 legitimacy instead of 4, and members of a
   regional league are half as keen to leave it for the Compact. Movements demand power at 60, and the far right
   and the Communist left at 45, so a strong movement can now press for power.
-- Balance: a state facing a secession demand lets the region go about half as often, and home rule keeps a movement
-  quiet for two years instead of one.
 
 ## 0.8.1 - a focus tree fix
 
