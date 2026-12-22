@@ -30,7 +30,7 @@ Outsiders get several things wrong. They think of *Anne of Green Gables* and a s
 
 **Walter Maxfield Lea (1874 to 1936).** A farmer from Tryon who bred Holstein cattle and Percheron horses. He entered the legislature in 1915 and was premier once before, from May 1930 until his defeat in August 1931 (18 seats to 12). On 23 July 1935 he won all 30. He attended the Ottawa conference in December and died nine days after our start date [9][10]. One popular history site gives 28 seats of 30 [18]. The Dictionary of Canadian Biography and the list of members both show that this is wrong [9][17].
 
-**Thane Alexander Campbell (1895 to 1978).** Born at Summerside, Rhodes Scholar, lawyer. Attorney General from August 1935 and premier at 40. His government brought in the first public service act and tighter budgets, and worked with Ottawa to open the national park. He won again in 1939 and became chief justice in 1943 [11][15][19].
+**Thane Alexander Campbell (1895 to 1978).** Born at Summerside, Rhodes Scholar, lawyer. Attorney General in 1930 and 1931, again from August 1935, and premier at 40. His government brought in the first public service act and tighter budgets, and worked with Ottawa to open the national park. He won again in 1939 and became chief justice in 1943 [11][15][19].
 
 **John Walter Jones (1878 to 1954).** "Farmer Jones" of Pownal. Trained in agricultural science, wrote a standard early book on fur farming, and won a medal as the best farmer in the province in 1935. He ran as a Farmer-Progressive in 1921 and entered the legislature as a Liberal in 1935. He was premier from 1943 to 1953. In 1947 he broke a meat packers' strike by seizing the plant and banning unions with outside ties [4][20][21].
 
@@ -75,10 +75,10 @@ No commanding officer for January 1936 was found. Use Stewart, one generic offic
 Sources: [3][29][30][31].
 
 - **Potatoes.** The large crop of 1934 was worth far less than the short crop of 1935 [30]. The Island sold **seed potatoes** to American growers, and Jones was one of those who built that trade [20] (partly from a search summary).
-- **Foxes.** The first captive-bred pelts were sold in 1896. In 1900 one skin made $1,807 in London. By the First World War there were more than 300 ranches [5]. By 1934 Ontario and Quebec had more fur farms and more money in them, and the official Year Book said the Island had lost its early lead. The trade had also changed: it now lived by selling pelts and not breeding stock. Sales of live silver foxes in Canada fell from $2.76 million in 1925 to $0.49 million in 1934 [3][4]. One account puts the Island's peak later, in 1937, with 1,215 ranches, and the collapse between 1938 and 1941 [5]. That count is almost double the official one for 1934, so treat it with care.
+- **Foxes.** The first captive-bred pelts were sold in 1896. In 1900 one skin made $1,807 in London. By the First World War there were more than 300 ranches [5]. By 1934 Ontario and Quebec had more fur farms and more money in them, and the official Year Book said the Island had lost its early lead. The trade had also changed: it now lived by selling pelts and not breeding stock. Sales of live silver foxes in Canada fell from $2.76 million in 1925 to $0.49 million in 1934 [3][4]. **The official counts for later years are 729 farms in 1936, 1,215 in 1937 and 1,023 in 1938** [41][42]. So the 1,215 ranches in a popular account [5] are the government's own figure and do not contradict the 646 of 1934. Part of the jump may be better counting: the bureau warned that its Island list missed people with one or two pairs, and the value of all animals and buildings fell slightly in 1937 while the number of farms rose by two thirds [41] (inference). Prices then collapsed between 1938 and 1941 [5].
 - **Income.** About $133 a person in the worst years, against $174 in New Brunswick [6].
-- **Debt.** Light. Debt charges took about 10 percent of revenue around 1930, against more than half in New Brunswick by 1933 [6]. **The Island starts poor but nearly solvent**, which is its one great advantage.
-- **Relief.** In February 1935 about 8,600 people were on relief, close to one in ten. The province paid $1.90 a month for each person outside the capital, and Charlottetown paid $3.20 [6].
+- **Debt.** Small, but growing fast. Debt charges took about 10 percent of revenue around 1930 [6]. The Rowell-Sirois tables give 11.1 percent for 1930, 15.4 for 1933 and 13.9 for 1937, against 55.3 for New Brunswick and 35.3 for Nova Scotia in 1933 [43]. In dollars, gross bonded debt rose from $2.1 million in 1931 to $4.55 million in 1934 [44]. The net funded debt was then $3.6 million, with $648,000 more in temporary loans [45]. In the 1934 fiscal year the province spent $1.66 million on ordinary account and took in $1.39 million [46]. **The Island starts poor, with the lightest debt in the Maritimes but a budget in the red.** That is still its best advantage.
+- **Relief.** In February 1935 8,585 people were on relief, close to one in ten. The province paid $1.90 a month for each person outside the capital, and Charlottetown paid $3.20 [6].
 - **Transport.** An icebreaking car ferry from Borden to Cape Tormentine, New Brunswick, had run since 1917. The railway was changed to standard gauge by 1930 [14]. If the mainland closes Tormentine, the Island is cut off.
 - **Suggested start (inference):** one civilian factory at most, no military factories, no steel, oil or coal. Food is its only surplus. Give it a consumer goods or trade bonus and nothing else.
 
@@ -96,7 +96,7 @@ In the war the Highlanders guarded Newfoundland and then the Pacific coast, and 
 
 ## 5. Politics and tensions, 1929 to 1936
 
-**The clean sweep.** Government changed hands at almost every election: Conservatives in 1931, Liberals in 1935. The Liberal share in 1935 was about 58 percent. The Conservatives won 42 percent of the votes and nothing else [10]. With no opposition, Liberal members took on the critic's part themselves [18]. This is the Island's best political joke and also a real question: who tells a government that it is wrong, when everyone who might do so lost?
+**The clean sweep.** Government changed hands at almost every election: Conservatives in 1931, Liberals in 1935. The Liberal share in 1935 was about 58 percent (57.9, by Wikipedia's table; the Dictionary of Canadian Biography says almost 60 [9]). The Conservatives won 42 percent of the votes and nothing else [10]. With no opposition, Liberal members took on the critic's part themselves [18]. This is the Island's best political joke and also a real question: who tells a government that it is wrong, when everyone who might do so lost?
 
 **The land question.** In 1767 Britain gave out nearly the whole Island in 67 lots by lottery. For a century most farmers paid rent to owners who rarely came. The Escheat movement of the 1830s wanted the grants cancelled. The **Tenant League**, founded in 1864, organised a refusal to pay rent, and troops were sent against it. After Confederation a compulsory **Land Purchase Act** in 1875 ended the system [12][13]. By the 1930s this was memory, not an active grievance. It was a strong memory, and land taken by a government could still wake it. In 1937 the new national park took farms on the north shore. Owners complained about the payments, and the province set up a commission to hear them [34] **(search summary only)**.
 
@@ -127,7 +127,7 @@ In the war the Highlanders guarded Newfoundland and then the Pacific coast, and 
 | **10 January 1936** | **Lea dies** [9] |
 | **14 January 1936** | **Campbell becomes premier** [15] |
 | 1936 | CCF club at Bedeque [37]. Federal ministers visit the Green Gables farm for the park [39] |
-| 1937 | National park land taken [34]. Peak of the fox ranches, by one account [5] |
+| 1937 | National park land taken [34]. Peak of the fox ranches, 1,215 by the official count [5][41] |
 | August 1938 | *Nellie J. Banks* seized [8] |
 | 1938 to 1941 | Fox prices collapse [5] |
 | May 1939 | Campbell wins. The Conservatives return to the House [22] |
@@ -264,7 +264,6 @@ Looked for and not found, or not opened:
 - Commanding officers of the Island's units in January 1936.
 - Any Island communist, fascist or Klan organisation.
 - The Island's own fox pelt sales in dollars.
-- The debt in dollars.
 - Island archive pages, the provincial archives' database and the CBC's piece on prohibition. All refused or were offline.
 - The Canadian Encyclopedia's pages on fur farming and prohibition, which returned no text.
 - A Mi'kmaw source for the 1930s.
@@ -313,10 +312,25 @@ Items marked † were seen only in search results or summaries, not opened.
 38. † RCMP in Prince Edward Island: https://rcmp-grc.gc.ca/en/pe/about-division
 39. NiCHE, "Little We See in Nature That Is Ours", part 1: https://niche-canada.org/2011/03/28/little-we-see-in-nature-that-is-ours-part-1/
 40. (W) https://en.wikipedia.org/wiki/Lennox_Island_First_Nation
+41. Dominion Bureau of Statistics, *Fur Farms of Canada*, 1937: https://publications.gc.ca/collections/collection_2018/statcan/23-208/CS23-208-1937.pdf
+42. Dominion Bureau of Statistics, *Fur Farms of Canada*, 1938: https://publications.gc.ca/collections/collection_2018/statcan/23-208/CS23-208-1938.pdf
+43. Royal Commission on Dominion-Provincial Relations, *Report*, Book III, Table 20, p. 67, net debt charges as a share of revenue: https://publications.gc.ca/collections/collection_2016/bcp-pco/Z1-1937-2-3-2-eng.pdf
+44. Canada Year Book 1936, p. 870, bonded debt by year: https://www66.statcan.gc.ca/eng/1936/193609300870_p.%20870.pdf
+45. Canada Year Book 1936, p. 867, provincial liabilities, 1934: https://www66.statcan.gc.ca/eng/1936/193609270867_p.%20867.pdf
+46. Canada Year Book 1936, pp. 858 and 860, revenue and spending: https://www66.statcan.gc.ca/eng/1936/193609180858_p.%20858.pdf, https://www66.statcan.gc.ca/eng/1936/193609200860_p.%20860.pdf
 
 ## Verification
 
 - **Two or more sources:** Lea's death and Campbell's succession; the 30 seats; Jones's career; the units of 1936.
-- **One good source:** relief, debt and income (Forbes); crops, fish, fur farms and towns (Canada Year Book, read by machine from scanned pages, so a digit may be wrong).
-- **Weakest:** the 1937 fox figures; the 1929 vote; the artillery officers; everything marked †.
+- **One good source:** relief and income (Forbes); crops, fish, fur farms and towns (Canada Year Book, read by machine from scanned pages, so a digit may be wrong).
+- **Weakest:** the 1929 vote; the artillery officers; everything marked †.
 - **For the final text:** the terms of 1873 rest on [12] and [14]. The promise of a year-round link was seen only in a search summary †.
+
+## Independent check
+
+A second reader checked the main claims against the sources on 22 December 2026.
+
+- **Confirmed at the source:** all 30 seats on 23 July 1935; the one-day session of 25 September; Lea's death from pneumonia on 10 January 1936 [9]; Campbell's appointment on 14 January, in the official ministry list [15]; DeBlois in office; Jones's career and the strike of 1947 [20]; Stewart's service, including his own request for relief [25]; the relief figures [6]; the prohibition votes [7], from one popular history; the *Nellie J. Banks* [8].
+- **Corrected:** the two fox figures, which are both official and belong to different years; the debt, now in dollars, with the budget shown to be in deficit; Campbell's earlier term as Attorney General.
+- **Still open:** who governed from 10 to 14 January 1936 (no source names an acting premier); the Island's own income from fox pelts; its commanding officers; the vote of 1929 from an official source; the marks † and (unverified) that remain.
+- **Not checked again:** crops, fish, the land question, and Lennox Island beyond its purchase date, on which sources differ.

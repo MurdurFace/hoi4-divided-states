@@ -24,7 +24,7 @@ June [2][14][40][51].
 
 People argued about who should own the electricity. They argued about whether to send the unemployed to clear farms in the northern
 bush, and whether unions should be Catholic or "international". They argued about whether Canada was a fair bargain for French
-Canadians. A small network of young people said it was not, and called for a separate French state. Most nationalists, including the priest
+Canadians. A small network of young people said it was not, and called for a separate French state. By 1936 its loudest voices took Mussolini as a model. Most nationalists, including the priest
 those young people admired most, did not go that far [24][27][42].
 
 Outsiders usually get four things wrong. First, they imagine one mind: a people doing what its priests said. In truth bishops,
@@ -72,8 +72,8 @@ Sitting ministers worth using [9] (W):
 
 - **Joseph-Napoléon Francœur**, Labour. In December 1917, during the conscription crisis, Francœur gave notice of a motion that Quebec
   would accept the breaking of the federal pact if the other provinces thought it an obstacle [56]. It was debated in January 1918 and
-  withdrawn without a vote **(unverified)**. Eighteen years later its author is in the cabinet.
-- **Joseph-Édouard Perrault**, Colonisation.
+  withdrawn without a vote, at the premier's urging [73] (W). Eighteen years later its author is in the cabinet.
+- **Joseph-Édouard Perrault**, Colonisation, Mines and Roads. Hector Authier took over Colonisation on 13 March 1936 [2].
 - **Télesphore-Damien Bouchard**, Municipal Affairs, Industry and Commerce since 6 June 1935 [2].
 - **Adélard Godbout**, Agriculture since 1930 [12].
 - **Athanase David**, Provincial Secretary since 1919, who kept the seat in 1935 only by the returning officer's casting vote [22].
@@ -86,9 +86,9 @@ Sitting ministers worth using [9] (W):
 - **Adélard Godbout** (1892 to 1956). Agronomist from Saint-Éloi, who studied for a time in Massachusetts. Premier from 11 June to 26
   August 1936 and again from 8 November 1939 to 30 August 1944 [2][12]. That second government gave women the vote, made
   schooling compulsory and created Hydro-Québec [12]. The best Liberal successor.
-- **Télesphore-Damien Bouchard** (1881 to 1962, death date **unverified**). Mayor of Saint-Hyacinthe, newspaper owner, foe of the power
+- **Télesphore-Damien Bouchard** (1881 to 1962). Mayor of Saint-Hyacinthe, newspaper owner, foe of the power
   trust from inside the Liberal Party and of clerical influence [16][40].
-- **Paul Gouin** (1898 to 1976, death date **unverified**). Son of Premier Lomer Gouin, grandson of Premier Honoré Mercier, tank
+- **Paul Gouin** (1898 to 1976). Son of Premier Lomer Gouin, grandson of Premier Honoré Mercier, tank
   lieutenant in the First World War, lawyer, and a founder of the Action libérale nationale in 1934 [15]. A reformer who worked by
   ballot. Fits democratic better than non-aligned.
 
@@ -107,22 +107,22 @@ Sitting ministers worth using [9] (W):
 
 There are two, and they opposed each other. This is the most useful finding in this file.
 
-- **Paul Bouchard** (born 1908 **(unverified)**). Quebec City lawyer and founder of the weekly *La Nation*, first issued on 15 February
-  1936 [27]. Wanted a separate French state and took Mussolini's Italy as a model [25][27]. This is the only real candidate for a
+- **Paul Bouchard** (1908 to 1997) [27]. Quebec City lawyer with a law diploma from Oxford, and a founder and director of the weekly *La Nation*, first issued on 15 February
+  1936 [27]. Wanted a separate French state, took Mussolini's Italy as a model, and argued in print for replacing democracy with fascism [25][27]. Rejected Nazism as a German imitation [27]. Backed the Union nationale in August 1936, then turned on Duplessis. In 1938 he said he had never been a separatist except as a tactic. Four times a candidate, never elected, and from 1945 in charge of the Union nationale's propaganda [27]. This is the only real candidate for a
   fascist leader of an **independent** Quebec. The following was small: the paper claimed print runs of 5,000 to 10,000, but its
-  printer's agreement was for 3,000 and only 1,168 subscription cards survive [27]. No relation to T.-D. Bouchard is suggested.
-- **Adrien Arcand** (1899 to 1967). Montreal journalist, founder of the Parti national social chrétien in February 1934, whose badge was a
+  printer's agreement was for 3,000 and only 1,168 subscription cards survive for 1936 to 1939, not counting copies sold at newsstands [27]. No relation to T.-D. Bouchard is suggested.
+- **Adrien Arcand** (1899 to 1967). Montreal journalist, founder of the Parti national social chrétien in 1934 (February is **unverified**), whose badge was a
   swastika with maple leaves and a beaver [31]. Nazi in inspiration and obsessed with Jews. A centralising federalist devoted to the
-  British Empire, who boasted of having fought separatism [32] (W). The separatists rejected Arcand for exactly that [27]. Arcand
+  British Empire, who boasted of having fought separatism [32] (W). The separatists rejected Arcand for exactly that, though two writers at *La Nation* had kind words for Hitler [27]. The Canadian Encyclopedia says the party promoted French Canadian nationalism [31], which sits badly with the other two sources. Arcand
   must never lead an independent Quebec. If used at all, it is for a fascist government of the whole Dominion.
 
 ### Communist
 
-- **Fred Rose** (1907 to 1983 **(unverified)**). Montreal electrician and party organiser, Jewish and Polish-born, later elected to
-  Ottawa for the Montreal seat of Cartier in 1943 **(unverified)** [69].
-- **Évariste Dubé.** Chair of the party's Quebec section **(unverified)** [69]. As a French Canadian the likelier public face. Little
+- **Fred Rose** (1907 to 1983). Montreal union organiser, born in Lublin, Poland, to a Jewish family, and convicted of sedition after an arrest in
+  1931. Elected to Ottawa for the Montreal seat of Cartier in 1943 [69]. By trade an electrician (search result) **(unverified)**.
+- **Évariste Dubé.** Chairman of the executive of the party's Quebec section [74] (W), and its candidate in Montréal-Saint-Jacques in August 1936 [75]. The year the executive was formed is not clear. As a French Canadian the likelier public face. Little
   else found. Both are safest as members of a **workers' council** rather than as a single ruler.
-- **Stanley Ryerson**, a young Toronto-born historian, was a secretary of the Quebec party **(unverified)** [69]. Use as an adviser.
+- **Stanley Ryerson**, a young Toronto-born historian, was secretary of the Quebec party in the later 1930s [74] (W). Use as an adviser.
 
 French-speaking members were few, and hostility was strong [26]. A communist Quebec is a long shot, and should be played as one.
 
@@ -140,14 +140,15 @@ French-speaking members were few, and hostility was strong [26]. A communist Que
 
 ### Officers
 
-1. **Georges-P. Vanier** (1888 to 1967). Lawyer, veteran of the 22nd Battalion, lieutenant-colonel from 1925 [62]. At the Canadian High
-   Commission in London in 1936 **(unverified)**.
+1. **Georges-P. Vanier** (1888 to 1967). Lawyer, veteran of the 22nd Battalion, lieutenant-colonel from 1925 [62]. He left the
+   army on 8 May 1930 for the Canadian High Commission in London and stayed there until January 1939 [76]. In 1936 he is a diplomat abroad.
 2. **Thomas-Louis Tremblay** (1886 to 1957). Wartime commander of the 22nd Battalion. Engineer and general manager of the port of Quebec
    from 1922 to 1936, and honorary colonel of the Royal 22e Régiment from 1931 [63][64].
 3. **Léo-Richer LaFlèche** (1888 to 1956). Deputy Minister of National Defence in Ottawa from 3 November 1932 [62]. Would have to choose.
 4. **Joseph-Pierre-Urgël Archambault** (1890 to 1981). Permanent force staff officer, Director of Organisation and Personnel from 1935 [62].
-5. **Charles Basil Price** (1889 to 1975). Montreal militia, English-speaking [62].
-6. **Pierre-Édouard Leclerc** (1893 to 1982). Montreal officer, later a major-general [62].
+5. **Charles Basil Price** (1889 to 1975). Montreal militia, English-speaking [62]. He gave up command of the Royal Montreal Regiment at the end of 1929 and was a dairy manager in 1936 [76].
+6. **Pierre-Édouard Leclerc** (1893 to 1982). Montreal officer, later a major-general [62]. He commanded Le Régiment de Joliette in 1919 and 1920. No post in January 1936 was found [76].
+7. **Ronald Okeden Alexander** (1888 to 1949) [77] (W). Brigadier commanding Military District 4 at Montreal from 25 September 1935 to 1938 [76]. A regular officer and the man actually in charge there.
 
 ## 3. Economy
 
@@ -162,9 +163,11 @@ French-speaking members were few, and hostility was strong [26]. A communist Que
   210,467 tons (7.05 million dollars), up 43 percent in one year. Small amounts of zinc, and 1,257 tons of chrome.
 - **Aluminium.** The smelter at Arvida poured its first metal in 1926 and was soon Canada's largest [66]. Wartime growth made it one of the
   most important plants in the Allied world [66]. No tonnage for 1936 was found.
-- **Arms and vehicles.** Canadian Vickers in Montreal, Fairchild at Longueuil and Noorduyn at Cartierville could build aircraft, but on a
-  very small scale in 1936. The Dominion Arsenal in Quebec City made small-arms ammunition. Shipyards stood at Lauzon and Sorel. All
-  **(unverified)** in detail.
+- **Arms and vehicles.** Canadian Vickers in Montreal had built aircraft since 1923 as well as ships [78] (W). Fairchild had a plant at Longueuil
+  [79] (W). Noorduyn took over a factory at Cartierville in 1934, and its first Norseman bush plane flew in 1935 [80] (W). These were small civil
+  and patrol aircraft, and output for 1936 was not found. The Dominion Arsenal at Quebec City, founded in 1882, made cartridges and shells
+  for the militia [81]. It was the one real munitions plant found. The Davie yard stood at Lauzon [82] (W). At Sorel there were a government yard (search
+  result) and the smaller Manseau yard. The Simard family made them into Marine Industries only in 1937 [83] (W). No arms plant at Sorel was found for 1936.
 - **Banking.** St. James Street (rue Saint-Jacques) in Montreal was the leading financial street in Canada **(unverified)** [68].
 - **Debt.** Gross provincial bonded debt was 149.7 million dollars in 1935 and 164.7 million in 1936. Ontario owed 594 million in 1935
   [38]. Quebec was in better shape than most. The city of Montreal was not (**Inference**).
@@ -217,11 +220,13 @@ programme and Duplessis as premier. The secret one split the seats, about 60 to 
 most of the ministers [10]. Gouin's side had the ideas; it had almost no money [10].
 
 **The fall.** In May 1936 Duplessis used the Public Accounts Committee to question officials about spending, relatives and favours. The
-premier's brother Antoine, the Assembly's accountant, admitted keeping the interest on public money deposited in a personal account
-[70] (W). Newspapers disagreed about the sum, so give none. Taschereau resigned on 11 June and Godbout took over [2].
+premier's brother Antoine, the Assembly's accountant, had kept the interest on public money [70] (W)[84]. *Time* reported that it lay at a bank
+branch managed by Antoine's son, which paid the accountant 3 per cent and the government half that. Antoine said there was nothing to be ashamed of,
+and resigned [84]. The sums changed in testimony, so give none. Taschereau resigned on 11 June and Godbout took over [2].
 
-**The double cross.** Gouin left Duplessis on 17 June. Three days later, at Sherbrooke, about twenty ALN members joined the Conservatives
-behind Duplessis. That caucus is the real birth of the Union nationale as a party [2]. It won 76 seats to 14 on 17 August [2]. Once in
+**The double cross.** Gouin left Duplessis on 17 June [2]; Gouin's own Assembly biography says the 18th [15]. On 20 June, at Sherbrooke, about twenty ALN members joined the Conservatives
+behind Duplessis. The name was already in use for the alliance of November 1935 [10], and some works date the party from then [85]. The Assembly's
+chronology calls the caucus its real birth [2]. It won 76 seats to 14 on 17 August [2]. Once in
 office Duplessis dropped the attack on the power trust. Drouin resigned in February 1937, and Hamel, Grégoire and others formed the Parti
 national that June [3][17].
 
@@ -263,13 +268,13 @@ the good farmland went to settlers [43].
 | Liberal Party | In office, 48 seats, divided |
 | Action libérale nationale (ALN) | 26 seats, led by Paul Gouin |
 | Conservatives | 16 seats, led by Duplessis |
-| Union nationale | A campaign alliance only. A party from 20 June 1936 [2] |
+| Union nationale | The name of the November 1935 alliance [10]. A single party from 20 June 1936 [2] |
 | CCF (democratic socialists) | Tiny, mostly English-speaking Montreal; Church disapproval until 1943 [57] |
 | Social Credit | Study circles, no seats **(unverified)** |
 | Communist Party | Illegal in practice, strongest among Montreal's immigrant workers **(unverified)** |
 | Parti national social chrétien | Arcand's party, no seats [31] |
 | Jeune-Canada | Montreal youth group, never above about twenty members, large public meetings [27] |
-| Jeunesses patriotes | Montreal separatists under Walter O'Leary, formed late in 1935 [27] |
+| Jeunesses patriotes | Montreal separatists under Walter O'Leary, formed late in 1935, with a fascist programme [27] |
 | Catholic unions (CTCC) | About 27,000 members at the end of 1933 [37] |
 | Union catholique des cultivateurs (Catholic Farmers' Union) | The main farm body **(unverified figures)** |
 
@@ -288,7 +293,7 @@ the good farmland went to settlers [43].
 | Summer 1934 | The Action libérale nationale is founded [1][23]. |
 | 17 Oct 1934 | Colonisation congress at the legislature [1]. |
 | 21 Jan 1935 | The Lapointe Commission reports on electricity [40]. |
-| 1935 | Montreal brings in a sales tax under Houde (year **unverified**) [55]. |
+| 1935 | Montreal brings in a sales tax under Houde (year from the city archives, search result) [55][86]. |
 | 7 Nov 1935 | Gouin and Duplessis sign their pact [2]. |
 | 25 Nov 1935 | Election: 48, 26 and 16 [7]. |
 | **1 Jan 1936** | **Game start.** |
@@ -310,6 +315,7 @@ the good farmland went to settlers [43].
 | 17 May 1939 | The King and Queen land at Quebec [3]. |
 | 25 Oct 1939 | Godbout's Liberals beat Duplessis, 70 seats to 15 [3][7]. |
 | 18 Apr 1940 | Women's vote passes [4]. |
+| 1940 | The province puts Montreal under supervision (search result) [87]. |
 | 5 Aug 1940 | Houde is arrested for opposing national registration; held until August 1944 [4][20]. |
 | 27 Apr 1942 | Plebiscite on conscription: about 71 percent No in Quebec [4]. |
 | 14 Apr 1944 | Hydro-Québec [40]. |
@@ -330,8 +336,10 @@ it would abandon them [27]. The separatists had to answer it, and answered it ba
 **Groulx.** Priest, historian and teacher, and the guiding spirit of the young nationalists. Groulx floated the idea of a French state called
 Laurentie, avoided the word separatism, and never joined the independence groups [27][29]. Noël's study of the network reports a
 broad agreement among historians: Groulx could imagine an independent French state, but refused to help break up Confederation [27].
-In 1937 the promise that "our French state, we shall have it" thrilled a large congress [27]. It probably meant a French state inside
-Canada [27].
+In a letter printed in *La Nation* on 22 February 1936 Groulx wrote of having always seen an independent French Canada as the natural end of
+its history, and of expecting Confederation to break by itself, but refused to provoke or hurry it [27]. In 1937 the promise that "our French
+state, we shall have it" made front pages and a storm that embarrassed the speaker [27]. Groulx's memoirs say it meant a French state inside Canada [27].
+Noël adds that Groulx was neither a fascist nor a corporatist [27].
 
 **This is where the mod's story meets real history.** Groulx and the circle around the 1922 inquiry of *L'Action française* thought about a French
 state for one case: that Confederation would break up by itself [27]. Some of the young, Laurendeau for a time among them, did not want to wait and
@@ -340,11 +348,12 @@ authors imagined.
 
 **The independence network, 1932 to 1939** [27]:
 
-- *Jeune-Canada*, Montreal [28]. Students and young professionals, among them Pierre Dansereau and André Laurendeau. Laurendeau brought in the
-  idea of Laurentie in the summer of 1933. Meetings drew 1,000 to 3,500 by newspaper count.
+- *Jeune-Canada*, Montreal [28]. Students and young professionals, led by Pierre Dansereau and André Laurendeau. Laurendeau brought in the
+  idea of Laurentie in the summer of 1933. Dansereau never accepted independence and left in 1934 when the group took it up. Meetings drew 1,000 to 3,500 by newspaper count.
 - *Jeunesses patriotes*, Montreal, under Walter and Dostaler O'Leary. Dostaler O'Leary published *Séparatisme, doctrine constructive* in 1937
   and wanted Quebec alone, without the Maritimes or New England.
-- *La Nation*, Quebec City, under Paul Bouchard. Turned from separatism to autonomy in the winter of 1937.
+- *La Nation*, Quebec City, under Paul Bouchard. Turned from separatism to autonomy in March 1937. Noël finds that both this group and
+  the Jeunesses patriotes wanted a fascist state: one leader, one party and corporations on the Italian model.
 - Wilfrid Morin, a priest, wrote a Catholic case for the right to independence, published in Paris in 1938.
 
 The network was busy, quarrelsome and small. It ended with the war.
@@ -385,12 +394,12 @@ Libre" belong to the 1960s.
   boycott of Jewish shops [29][33].
 - *Le Devoir*'s editor Georges Pelletier opposed Jewish immigration in print [53].
 - In April 1933 Jeune-Canada held a meeting against politicians who had protested at Hitler's persecution. Jewish papers condemned it. So
-  did the nationalists Henri Bourassa and Olivar Asselin. Dansereau and Laurendeau regretted it later [27].
+  did the nationalists Henri Bourassa and Olivar Asselin. Laurendeau regretted it later, and the words haunted both [27].
 - Groulx wrote hostile articles about Jews under a pseudonym [29]. How central this was to Groulx's work is still argued over [30].
 - McGill, the English university, capped Jewish students in medicine and demanded higher marks from them [33][53]. English Montreal
   did not have clean hands.
 - Jewish Montrealers were not only victims. They elected Peter Bercovitch and Joseph Cohen to the legislature, led unions, and built
-  schools, papers and hospitals [2][21].
+  schools, papers and hospitals [2][21]. Cohen's election of 1935 was annulled in June 1936 [8] (W), so use Bercovitch.
 
 **First Nations and Inuit.** The Algonquin, Atikamekw, Cree, Innu, Mohawk (Kanien'kehá:ka), Abenaki, Mi'kmaq, Huron-Wendat and Wolastoqiyik
 nations, and the Inuit of the north. People living on reserves could not vote provincially until 1969 [46]. The mines, dams and settlement
@@ -409,7 +418,8 @@ work of nuns who ran hospitals and shelters. Do not turn either into a joke abou
 - That French Canadians were backward, priest-ridden or naturally authoritarian. No "priest-ridden province" lines, even as flavour.
 - That Quebec was fascist, or that nationalism and fascism were the same thing.
 - That independence was a mass movement in 1936. It was a few small groups and one small weekly.
-- That independence was only a fascist idea. The real groups were mixed, and the later movement was democratic.
+- That independence was only a fascist idea. In 1936 the two organised groups did want a fascist state [27]. But Jeune-Canada before them, the writer
+  François Hertel beside them [27] and the later movement show that the idea did not depend on it.
 - That antisemitism was only French, or only Arcand's.
 - That Duplessis was a dictator, or that the Padlock Law already exists in January 1936.
 - That English-speaking Quebecers were all rich. Many were poor, and Irish, Scottish, Jewish and Black workers lived in the same streets.
@@ -427,7 +437,7 @@ along St. Lawrence Boulevard, "the Main", between the two [53].
 The city also had a real quarrel with the province. Quebec controlled its charter, its taxes and its borrowing. Mayor Houde's sales tax was meant to
 pay for relief. When Duplessis promised to abolish it and won, Houde resigned on 31 August 1936. The statement said that
 Montreal had voted against its mayor, and that a wave of nationalism risked detaching Quebec from Confederation [55]. In 1940 the province put
-the bankrupt city under supervision **(unverified)**.
+the bankrupt city under supervision, for about four years (search result) [87].
 
 **What is invented. Alt-history.** The free city itself. I found no proposal from the 1930s for Montreal to leave Quebec. The idea of a
 "Province of Montreal" dates from after 1976 [67] (W). The only older cousin is the Annexation Manifesto of 1849, which asked for union with the
@@ -444,15 +454,16 @@ should be able to settle with it. It must not exist at the start.
 **Who might lead it.**
 
 - **Camillien Houde**, non-aligned. A showman and populist, mayor on 1 January 1936 [20][50]. Houde's city built public works
-  to give the unemployed work, the chalet on Mount Royal among them [49]. Houde later spoke warmly of Mussolini's Italy [32a] (W) and
-  was interned for opposing registration [4]. An honest portrait holds all of that. Houde is the only person who could plausibly carry the
-  city.
+  to give the unemployed work, the chalet on Mount Royal among them [49]. In November 1930, at a meeting in Quebec City on the Jewish school question, a heckler shouted
+  against the Jews and Houde answered "Well said", adding that they could go to Palestine [88]. In 1939 Houde called French Canadians "Fascists by blood"
+  and said that in a war between Britain and Italy Houde would rather side with Italy [32a] (W), and in 1940 was interned for opposing registration [4]. An honest portrait holds all of that. Houde is the only person who could plausibly carry the
+  city, but cannot be written as the natural protector of its Jews. If the city is a refuge for minorities, their support must be bargained for.
 - **Adhémar Raynault**, mayor after Houde [2a] (W), as a rival closer to Duplessis.
 - **A Commission of the Port and City**, democratic: a council of aldermen, bankers, unions and community leaders, unnamed. Better than casting
   Sir Herbert Holt as a ruler, which would be a cartoon.
 - **A Labour council**, communist: garment and railway unionists, with Fred Rose as a member.
 - **Fascist:** nobody. Arcand lived there, but never won an election, and a city that was a refuge for minorities cannot be handed to
-  the man who wanted Jews deported [31]. If the city falls to that, make it an occupation, not a path.
+  the man who wanted Jews removed to the shores of Hudson Bay [31]. If the city falls to that, make it an occupation, not a path.
 
 **What it wants.** Bread first: relief, coal, a working port. Then a guarantee: two official languages, the rights of its schools and faiths, and
 the sanctity of its bonds. Then a decision: return to Quebec with a charter of its own, join a restored Canada as a province, or stay a
@@ -580,7 +591,7 @@ Hampshire; the Quebec City district touches Maine; Montreal's plain touches New 
 
 ## 12. Gaps
 
-- The commanders of Military Districts 4 and 5 on 1 January 1936. Not found.
+- The commander of Military District 5 on 1 January 1936. Not found. District 4 was under Brigadier R. O. Alexander [76].
 - The exact sums in the Antoine Taschereau affair. Newspapers disagree.
 - Aluminium tonnage for 1936. Not found.
 - Relief totals for the whole province. Not found; only Montreal figures.
@@ -670,5 +681,57 @@ Hampshire; the Quebec City district touches Maine; Montreal's plain touches New 
 70. Louis-Alexandre Taschereau, French edition (W). https://fr.wikipedia.org/wiki/Louis-Alexandre_Taschereau
 71. Gouvernement du Québec, the fleurdelisé (search summary only). https://www.sqrc.gouv.qc.ca/representation-quebec-canada/ottawa/documents/Fleurdelise_FR.pdf
 72. UK House of Commons, 5 April 1935, Ontario electricity contracts (search summary only; CAN.md covers the same act). https://api.parliament.uk/historic-hansard/commons/1935/apr/05/canada-electricity-contracts-ontario
+73. Francœur motion (W). https://en.wikipedia.org/wiki/Francoeur_Motion
+74. Communist Party of Quebec (W). https://en.wikipedia.org/wiki/Communist_Party_of_Quebec
+75. Canadian Elections Database, Évariste Dubé. https://canadianelectionsdatabase.ca/candidates/variste-dub/
+76. John Blatherwick, *World War II Canadian Generals*. https://www.blatherwick.net/documents/General%20&%20Flag%20Officers%20WWI%20and%20WWII/03%20World%20War%20II%20Canadian%20Generals.pdf
+77. Ronald Okeden Alexander (W). https://en.wikipedia.org/wiki/Ronald_Okeden_Alexander
+78. Canadian Vickers (W). https://en.wikipedia.org/wiki/Canadian_Vickers
+79. Fairchild Aircraft Ltd. (W). https://en.wikipedia.org/wiki/Fairchild_Aircraft_Ltd.
+80. Noorduyn (W). https://en.wikipedia.org/wiki/Noorduyn
+81. Canadian Encyclopedia, Dominion Arsenal. https://www.thecanadianencyclopedia.ca/en/article/dominion-arsenal
+82. Davie Shipbuilding (W). https://en.wikipedia.org/wiki/Davie_Shipbuilding
+83. Marine Industries (W). https://en.wikipedia.org/wiki/Marine_Industries
+84. *Time*, 22 June 1936, "Canada: Stench in Quebec". https://time.com/archive/6755599/canada-stench-in-quebec/
+85. Canadian Encyclopedia, Union Nationale. https://www.thecanadianencyclopedia.ca/en/article/union-nationale
+86. Archives de Montréal, the 1930s (search summary only). https://www2.ville.montreal.qc.ca/archives/500ans/portail_archives_en/rep_chapitre10/chapitre10-3.html
+87. *Cap-aux-Diamants*, no. 27, 1991, on Montreal (search summary only). https://erudit.org/fr/revues/cd/1991-n27-cd1039682/7931ac.pdf
+88. Jewish Telegraphic Agency, 18 November 1930. https://www.jta.org/archive/montreal-mayor-openly-anti-semitic-at-discussion-of-jewish-school-question
 
 CAN numbers refer to sections of [foreign/CAN.md](../foreign/CAN.md).
+
+## Independent check
+
+A second reader checked the claims that matter most to the game on 22 December 2026, by opening the cited source and a second one where there was one.
+
+**Confirmed.**
+
+- Seats after 25 November 1935: 48, 26 and 16 in the Assembly's table [7] and in the Dictionary of Canadian Biography [10]. The Assembly's own
+  chronology counts 47 Liberals and 17 Conservatives, and adds the opposition up wrongly [2].
+- Taschereau in office until 11 June 1936, the new cabinet of 20 December 1935, the House meeting on 24 March and the hearings from 7 May [2][14].
+- The pact of 7 November 1935, public and secret [2][10]. The Sherbrooke caucus of 20 June 1936 [2][10].
+- Houde as mayor from 1934 to 1936, the resignation of 31 August 1936 and its reasons [20][55].
+- Bouchard's fascism, small following and quarrel with Arcand [27]. Arcand's federalism [27][32] (W).
+- Groulx's refusal to break up Confederation, and the historians' broad agreement about it [27].
+- The Padlock Law's date and first use [3]. The women's vote [4]. The plebiscite of 1942 [4]. The provincial debt, from the 1937 *Year Book* also used for Ontario.
+- Antoine Taschereau's interest payments, now from a magazine of the same month [84].
+
+**Corrected.**
+
+- The organised separatists of 1936 were not politically mixed. Both groups wanted a fascist state [27].
+- Dansereau was never a separatist. The 1937 speech by Groulx caused a scandal, not only applause.
+- Houde's public remark about Jews in 1930 was missing [88]. It bears on the free city.
+- Arcand wanted Jews removed to Hudson Bay, not deported from the country.
+- Vanier had left the army and was in London. Price had no command in 1936. Alexander commanded at Montreal.
+- The Union nationale name dates from November 1935, the single party from June 1936.
+- Marine Industries at Sorel dates from 1937.
+
+**Still open.**
+
+- A democratic leader for the independence branch. None was found among the organised separatists of 1936.
+- Whether Gouin broke with Duplessis on 17 or 18 June.
+- The exact sums in the Antoine Taschereau affair.
+- Output and workforce of the aircraft plants, the yards and the Dominion Arsenal in 1936.
+- The first month of Arcand's party, and why the Canadian Encyclopedia calls it nationalist.
+- The commander at Quebec City. The full terms of Montreal's supervision in 1940. The rate and start of the sales tax.
+- Not checked again: the county sums in section 11, the *Year Book* industry figures, the regiments, relief figures, and the sections on neighbours and First Nations.

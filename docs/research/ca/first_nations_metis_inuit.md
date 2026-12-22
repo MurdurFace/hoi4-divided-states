@@ -58,13 +58,13 @@ Newfoundland was not part of that census.
 | Place | 1931 | Nations (main ones, not a full list) | Treaties, or none | Organisation found | Weight |
 | --- | --- | --- | --- | --- | --- |
 | British Columbia | 24,599 | Haida, Tsimshian, Nisga'a, Kwakwaka'wakw, Nuu-chah-nulth, Squamish and other Salish, Secwépemc, Syilx (Okanagan), Dene peoples | Mostly none. Exceptions: the Douglas treaties on Vancouver Island and Treaty 8 in the north-east | Allied Tribes, about 1916 to 1927 [1][20]; Native Brotherhood, 1931 [19]; Nisga'a Land Committee [1] | Strong |
-| Alberta | 15,258 | Blackfoot, Blood (Kainai), Peigan (Piikani), Sarcee (Tsuut'ina), Stoney, Cree, Dene; Métis | Treaties 6, 7, 8 | League of Indians [1][8]; Métis association [25][26] | Strong |
-| Saskatchewan | 15,268 | Cree, Saulteaux, Assiniboine, Dakota, Dene; Métis | Treaties 4, 5, 6, 8, 10; the Dakota had none | League of Indians [1][14]; treaty protection association [17]; Métis society, 1935 to 1937 [30] | Strong |
+| Alberta | 15,258 | Blackfoot (Siksika), Blood (Kainai), Peigan (Piikani), Sarcee (Tsuut'ina), Stoney (Nakoda), Cree, Dene; Métis | Treaties 6, 7, 8; small parts of 4 and 10 [61][62] | League of Indians [1][8]; Métis association [25][26] | Strong |
+| Saskatchewan | 15,268 | Cree, Saulteaux, Assiniboine, Dakota, Dene; Métis | Treaties 4, 5, 6, 8, 10, and a corner of 2 [61][62]; the Dakota had none | League of Indians [1][14]; treaty protection association [17]; Métis society, 1935 to 1937 [30] | Strong |
 | Ontario | 30,368 | Haudenosaunee, Ojibwe, Odawa, Potawatomi, Mississauga, Delaware, Cree | Many: early surrenders, Robinson treaties, Treaties 3, 5 and 9, Williams Treaties 1923 | Six Nations hereditary council [9][11]; Grand General Indian Council [1]; League of Indians until about 1924 [1] | Strong |
 | Quebec | 12,312 | Mohawk, Huron-Wendat, Abenaki, Algonquin, Atikamekw, Innu, Cree, Mi'kmaq; Inuit | No land cession in the north before 1975 [39]; none with the Algonquin of Wolf Lake [56] | Kahnawake Longhouse [57]; Algonquin petitions [56]. No Quebec-wide body found | Present |
 | Nova Scotia | 2,191 | Mi'kmaq | Peace and friendship treaties, with no cession of land [55] | Grand Council (Sante' Mawio'mi); Chief Ben Christmas of Sydney [1][55] | Present |
 | Northwest Territories | 4,046 | Dene, including Tłı̨chǫ, and Gwich'in; Métis; Inuit | Treaties 8 and 11 in the Mackenzie country. None with Inuit | Dene chiefs refused treaty money, 1937 [45] | Present (Dene). None recorded (Inuit) |
-| Manitoba | 15,417 | Cree, Ojibwe, Oji-Cree, Dakota, Dene; Métis | Treaties 1 to 5; the Dakota had none | League meeting at Elphinstone, 1920 [8]; Northern Halfbreed Association [24]; Union nationale métisse, a cultural society [31] | Slight |
+| Manitoba | 15,417 | Cree, Ojibwe, Oji-Cree, Dakota, Dene; Métis | Treaties 1 to 5; small parts of 6 and 10 [40]; the Dakota had none | League meeting at Elphinstone, 1920 [8]; Northern Halfbreed Association [24]; Union nationale métisse, a cultural society [31] | Slight |
 | Yukon | 1,543 | Southern Tutchone, Tlingit, Tagish, Northern Tutchone, Hän, Gwich'in, Kaska | None until 1993 [49]; Treaty 11 reached its south-eastern edge **(unverified)** | Chief Jim Boss's claim of 1902 [49]. No body of the 1930s found | Slight |
 | New Brunswick | 1,685 | Mi'kmaq, Wolastoqiyik | Peace and friendship treaties, no cession | Nothing found. The Wabanaki Confederacy was older [1] | None recorded |
 | Prince Edward Island | 233 | Mi'kmaq | As Nova Scotia | Nothing found | None recorded |
@@ -104,14 +104,14 @@ qualified teachers, and for an end to the system that kept children at farm and 
   post was not confirmed.
 - **John Tootoosis**, born on Poundmaker Reserve in 1899, represented the Battleford bands from 1932 and organised without
   pay through the 1930s and 1940s [14].
-- **John Callihoo** is reported as president of the League of Indians of Alberta in 1937, and as a founder of the Indian
-  Association of Alberta in 1939 [15] **(unverified)**.
+- **John Callihoo** became president of the League in Alberta in 1937, and in 1939 rebuilt it as the Indian Association of
+  Alberta, which he led until 1947 [15]. He was **not** yet president on 1 January 1936.
 
-Alberta and Saskatchewan became separate wings during the 1930s. Sources give 1933, 1936 or 1938. A photograph places a
-first Alberta meeting at Duffield in 1933, with Tootoosis there [16] **(unverified)**.
+Alberta and Saskatchewan became separate wings during the 1930s. Sources give 1933 [55], 1936 [17] or 1938. By 1932 the
+prairie body called itself the League of Indians of Western Canada [5]. A photograph places a first Alberta meeting at Duffield in 1933, with Tootoosis there [16] **(unverified)**.
 
-Saskatchewan also had a body of Treaty 4 bands in the Qu'Appelle valley, including Pasqua, Piapot and Muscowpetung. It
-reportedly took the name Saskatchewan Treaty Protection Association in 1933 [17] **(unverified)**. **Joseph Dreaver**, a
+Saskatchewan also had a body of three Treaty 4 bands in the Qu'Appelle valley: Pasqua, Piapot and Muscowpetung. They formed the
+Allied Bands in 1928 and took the name Saskatchewan Treaty Protection Association in 1933 [17]. **Joseph Dreaver**, a
 decorated veteran, was chief at Mistawasis for decades after the First World War [18].
 
 ### The Grand General Indian Council of Ontario
@@ -134,12 +134,14 @@ Canada answered with force. Police raided the territory in December 1922. In Oct
 council in place of the hereditary one. Few people voted [9]. Deskaheh died on 27 June 1925 [9], at the home of Clinton
 Rickard in New York [NYK]. **Deskaheh must not appear alive in 1936.**
 
-The claim did not die. In 1928 the Confederacy at Grand River passed a declaration of independence [11]. The question of its
-status went back to the League of Nations in 1929 and 1930 without effect [9]. The elected council went on meeting, and
-began a new term in November 1936 [60] (W).
+The claim did not die. On 19 June 1928 the Confederacy at Grand River passed a declaration of independence [11]. The question of its
+status went back to the League of Nations in 1929 and 1930 without effect [9]. The elected council went on meeting. The
+council in office on 1 January 1936 first met on 7 November 1935, with William Smith as chief councillor. Frank Miller led the
+next, from 5 November 1936 [60] (W).
 
 Both councils exist today, and people at Six Nations still disagree about them. This research did not find the name of a
-hereditary or an elected leader who can be placed with confidence in January 1936.
+hereditary leader for January 1936. Do not use the elected councillor's name alone: that would show one side of the dispute
+as the whole nation.
 
 ### The Allied Tribes and the Native Brotherhood
 
@@ -150,16 +152,17 @@ recommended spending $100,000 a year on training, medical care and farming inste
 fundraising for claims, and the organisation died [1].
 
 The Native Brotherhood of British Columbia first met on 13 December 1931 at Port Simpson (Lax Kw'alaams). Alfred Adams, a
-Haida from Masset, proposed it and led it until 1945. William Beynon, William Jeffrey and Heber Clifton are named among its
-early members. Its model was the Alaska Native Brotherhood. It asked for better fishing conditions, education, and rights to
+Haida from Masset, proposed it and was president from 1932 to 1945. William Beynon, William Jeffrey and Heber Clifton are named among its
+founders. In 1936 it was a body of the north and central coast, with Haida, Tsimshian, Haisla, Heiltsuk, Nuxalk and Gitxsan
+communities. The Nisga'a and most Kwakwaka'wakw members joined only in 1942. Its model was the Alaska Native Brotherhood. It asked for better fishing conditions, education, and rights to
 hunt, fish, trap and cut timber off reserve. It kept quiet about land title because the law made that dangerous [19] (W).
 
 Two leaders of the Allied Tribes were still active:
 
-- **Peter Kelly** (1885 to 1966), a Haida church minister, is reported as prominent in the Brotherhood in the 1930s
-  **(unverified)**.
-- **Andrew Paull** (1892 to 1959), Squamish, had legal training. Paull is said to have refused to join the bar because it
-  meant losing Indian status. The formal role in the Brotherhood came only in 1942 [21] (W).
+- **Peter Kelly** (1885 to 1966), a Haida church minister, was prominent in the Brotherhood in the 1930s [63]. His office
+  in 1936, if any, was not found.
+- **Andrew Paull** (1892 to 1959), Squamish, had legal training. Paull did not become a lawyer, because joining the bar
+  would have meant losing Indian status. The formal role in the Brotherhood came only in 1942 [21] (W).
 
 This matters for the mod's Alaska content. A real tie joins the Brotherhoods on both sides of the border, and it was made by
 the people themselves.
@@ -173,27 +176,31 @@ Ben Christmas, chief at Sydney, led a small delegation to the last Grand General
 
 ### The Métis
 
-**Alberta.** Meetings began around 1928 at Fishing Lake and Cold Lake [26]. A convention at St. Albert in December 1932 set up
-the provincial association [25][26]. Its leaders were:
+**Alberta.** Joseph Dion and Adrian Hope began to organize meetings in 1928 [26]. The Métis government of Alberta today dates
+its first body to that year [25]. A convention at St. Albert on 28 December 1932 set up the provincial association, L'Association des
+Métis d'Alberta et des Territoires du Nord-Ouest [25][26][27]. Its leaders were:
 
 - **Joseph Dion**, president, a teacher and a Cree from Kehewin who had lost legal Indian status. Dion was not simply Métis,
   and should not be labelled so [27].
 - **Malcolm Norris** (1900 to 1967), vice-president and its main speaker, a socialist fluent in English, French and Cree [28].
-- **James Brady** (1908 to 1967), secretary-treasurer, a communist organiser [26].
+- **James Brady** (1908 to 1967), secretary-treasurer [25], who considered himself a communist from the late 1920s and was active in
+  the Communist Party from the 1930s [64].
 - **Peter Tomkins** and **Felix Callihoo**, also officers [28].
 
 They asked for land, trapline rights, schools and medical care [25][26]. The province appointed the Ewing Commission on
-12 December 1934. It reported in 1936 [23]. The association's secretary told it there were about 11,000 Métis in the province.
+12 December 1934. Its report is dated 15 February 1936 [23]. The association's secretary told it there were about 11,000 Métis in the province.
 The commissioners described their poverty in plain terms. They recommended farm colonies, but as a favour and not a right.
 The Crown would keep the land title, and elected councils would only advise [23]. An Act followed in November 1938 [29] (W).
 
-**Saskatchewan.** A body called the Half-breeds of Saskatchewan formed at Regina in 1935 under Joe Ross. The Saskatchewan
-Métis Society followed in 1937, with Joseph Z. LaRocque as president [30] **(unverified)**.
+**Saskatchewan.** A body called the Half-breeds of Saskatchewan formed in 1935 [30]. Joe Ross, Joe McKenzie and Joseph Z. LaRocque
+(1881 to 1964) were its organisers. LaRocque was elected president of the Saskatchewan Métis Society in 1937 [65]. That Ross led it
+in 1935, at Regina, is **(unverified)**.
 
 **Manitoba.** The Union nationale métisse Saint-Joseph du Manitoba dates from 1887. It was a French-speaking society that kept
 Métis memory alive. It raised a monument at Louis Riel's grave and sponsored a history of the nation, published in the
-mid-1930s [31]. It was not a party. A Northern Halfbreed Association worked around The Pas, Moose Lake and Cedar Lake in the
-early 1930s [24].
+mid-1930s [31]. It was not a party. A Northern Halfbreed Association, with Robert Thomas as its first chief, worked around The Pas,
+Moose Lake and Cedar Lake in the early 1930s. It fought muskrat leases on its people's trapping land and asked for title to their
+homes [24].
 
 ### The North
 
@@ -217,14 +224,14 @@ minister dropped the clause that would have applied the Indian Act. In 1928 the 
 | John Tootoosis (Cree) | League organiser, Battleford bands [14] | Good |
 | Joseph Dion (Cree, non-status) | President, Alberta Métis association [25][27] | Good |
 | Malcolm Norris (Métis) | Vice-president, same body [28] | Good |
-| James Brady (Métis) | Secretary-treasurer, same body [26] | Good |
+| James Brady (Métis) | Secretary-treasurer, same body [25][64] | Good |
 | Gabriel Sylliboy (Mi'kmaq) | Grand Chief [55] | Good |
 | Ben Christmas (Mi'kmaq) | Chief at Sydney [1][55] | Good |
 | Monfwi (Tłı̨chǫ) | Chief at Fort Rae; died during 1936 [47] | Fair: month of death not found |
 | Joseph Dreaver (Cree) | Chief at Mistawasis [18] | Fair: exact years not given |
-| Peter Kelly (Haida) | Minister, former chair of the Allied Tribes [1] | Role in 1936 unverified |
+| Peter Kelly (Haida) | Church minister, former leader of the Allied Tribes [1]; prominent in the Brotherhood [63] | Fair: exact office in 1936 not found |
 | Andrew Paull (Squamish) | Organiser, formerly of the Allied Tribes [21] | Role in 1936 unverified |
-| John Callihoo | Alberta League; president by 1937 [15] | Unverified for 1936 |
+| John Callihoo | Alberta League; president from 1937 [15] | Good for 1937, not for 1936 |
 
 On the other side stood two officials. T. A. Crerar became the minister in October 1935. Harold McGill had run the
 department day to day since October 1932 [1]. Duncan Campbell Scott had already gone.
@@ -238,7 +245,8 @@ government with an elected council. It used one part of the law for this only on
 
 **Claims were blocked.** From 31 March 1927 anyone who raised money for a claim without written consent faced a fine of $50 to
 $200, or up to two months in jail [1][4]. The rule applied to lawyers as well as to the nations [13]. It lasted until 1951.
-Prosecutions are reported to have been rare. The threat, and police attention, did the work [13a] **(unverified)**. Scott
+Prosecutions were rare: researchers have found two cases with charges and one conviction. The threat, and police attention, did
+the work [13a]. Scott
 sent a copy to Arthur O'Meara, counsel for the Allied Tribes, with a warning [1]. The Mi'kmaq chief who could not find a
 lawyer in the 1930s shows what this meant in a small community [55].
 
@@ -252,7 +260,7 @@ Comox-Alberni, opposed it and the minister gave way [1].
 **The vote had a price.** Under the federal law of the time, a First Nations person on a reserve could not vote. To gain the
 vote a person gave up legal status, and with it the reserve and treaty rights. A man's wife and children lost theirs with him
 [7]. The federal vote came without that price in 1960 [7][59]. Provincial votes came between 1949 and 1969 [59]. Nova
-Scotia is reported never to have passed an explicit bar [59a] **(unverified)**. Inuit were barred federally in 1934 and got
+Scotia never passed a law to bar status Indians from its own elections [59a]. Inuit were barred federally in 1934 and got
 the vote in 1950 [59].
 
 **Status could be taken.** A 1920 law let the department enfranchise people against their will. It was repealed in 1922 and
@@ -297,15 +305,15 @@ because the province wants the land.
 | Alberta Métis association | A land base, traplines, schools, health care [25][26] | Land held by the Métis, with real councils | The Ewing model: colonies as a favour, with relief withheld from those who refuse [23] | Crown land and start-up money |
 | Six Nations hereditary council (Ontario) | Recognition as a nation [9][11] | Deal with the hereditary council; stop police action | Recognise only the elected council | A precedent, and a legal border inside the province |
 | Grand General Indian Council (Ontario) | A regular voice for the bands [1] | Let bands pay delegates from their own funds | Repeat the 1936 ruling | Very little |
-| Mohawk of Kahnawake, Algonquin (Quebec) | Free crossing of the border; hunting land; relief from closed seasons [56][57] | Hunting territory; recognition of the Longhouse | Lease the land to clubs and timber firms | Forest and game revenue |
+| Mohawk of Kahnawake, Algonquin (Quebec) | Free crossing of the border, upheld by American courts in the Diabo case of 1927 to 1928 [66]; hunting land; relief from closed seasons [56] | Hunting territory; recognition of the Longhouse | Lease the land to clubs and timber firms | Forest and game revenue |
 | Mi'kmaq Grand Council (Nova Scotia) | The treaty right to hunt [55] | Tell game wardens to honour the treaties | Prosecute; gather people on two large reserves, as in the 1940s [55] | Little money, some local anger |
 | Dene (NWT, under Ottawa) | No closed seasons; keep out outside trappers; food on time [45][46] | This is Ottawa's to grant | Open the North to anyone with an aircraft | Mining and fur interests |
 
 Some provinces had already moved a little. Alberta set aside a trapping area at Fort Chipewyan in 1935. Saskatchewan stopped
 leasing traplines to people who were not Indians in 1934 [1].
 
-**Alberta is the strongest hook in this file.** On 1 January 1936 the Ewing Commission was sitting, and its report was due to
-a government only months old. Premier Aberhart had promised to help the poor. Here is a poor people with a plan. The real
+**Alberta is the strongest hook in this file.** On 1 January 1936 the Ewing Commission had not yet reported. It signed its report on
+15 February 1936 [23], to a government only months old. Premier Aberhart had promised to help the poor. Here is a poor people with a plan. The real
 answer took until 1938. **Alt-history:** the player can accept the commission's terms, accept the association's, or shelve
 both.
 
@@ -346,11 +354,13 @@ Ottawa. The Privy Council in London held this in the *St. Catherine's Milling* c
 **The province did not have to share the cost.** In 1910 Ottawa asked Ontario to repay part of the Treaty 3 payments. The Privy
 Council said no. Ottawa had acted for national reasons and not as Ontario's agent. The judges added that fair play might
 point the other way, but that this was not a question of law. They also left open whether Ontario had to provide land for
-promised reserves [38]. This ruling is the best single fact for a province that wants the land without the debt.
+future reserves under the treaty [38]. This ruling is the best single fact for a province that wants the land without the debt.
 
 **Some provinces had signed for a share.**
 
-- Ontario agreed in 1905 to repay Ottawa the yearly payments under Treaty 9, and agreed to the reserves [41].
+- Ontario agreed in 1905 to repay Ottawa the yearly payments under Treaty 9, and agreed to the reserves [41]. When it was given its far
+  north in 1912, it too consented by statute to recognise Indian rights there. Treaty 9 was extended over that land in 1929 and 1930
+  [41].
 - Quebec took its northern lands in 1912 on terms. It had to recognise Indian rights there, obtain surrenders, and bear the
   cost. The trusteeship stayed with Ottawa [39]. By 1936 it had obtained none, and no agreement came until 1975.
 - Manitoba, Saskatchewan and Alberta received their Crown lands in 1930. In return they promised that Indians could hunt, trap
@@ -484,7 +494,7 @@ languages, and 1.4 million acres for Métis children. It then voted to join Cana
 So Red River's great act was to **enter** Confederation by treaty-like agreement. It was not a secession. That is the most
 useful point for the mod. When Confederation is suspended, Manitoba's Métis have a fair question to put: if the bargain of
 1870 is off, what happens to what was promised for it? Canada's Supreme Court found in 2013 that the land promise had not been
-carried out with the care that honour required [35] **(unverified)**.
+carried out as the honour of the Crown required [67].
 
 **What is not there.** This search found no Manitoba Métis body in the 1930s that wanted a separate state. It found a respected
 cultural society in the French parishes, and a northern association with local aims [24][31]. Many families had left long
@@ -505,8 +515,9 @@ wants it, make it late and conditional:
 - Riel was hanged on 16 November 1885 after the second resistance, in Saskatchewan [32]. That death is a wound, not a costume.
 - Métis readers in Manitoba see it before release. The Manitoba Metis Federation is the obvious body to ask.
 
-**Better still, a smaller true story.** Ste. Madeleine was a Métis community in western Manitoba. In 1938 it was cleared to make
-a government pasture, and its people got little or nothing [36] **(unverified)**. A Manitoba government in this mod can choose
+**Better still, a smaller true story.** Ste. Madeleine was a Métis community in western Manitoba. In 1939, by the Manitoba Métis
+Federation's account, it was burned and cleared to make a community pasture, and its people got little or nothing. Other accounts
+spread the clearing over 1938 to 1941 [36][68]. A Manitoba government in this mod can choose
 whether that happens. It says more about 1936 than a new flag would.
 
 ## Disagreements in the sources
@@ -527,7 +538,7 @@ whether that happens. It says more about 1936 than a new flag would.
   stability bonus. No joke, no "civilising" text. If schools are named, use real ones with a source.
 - **Deaths and hunger.** Do not turn relief or tuberculosis into a bonus or a population figure to be managed.
 - **Relocation.** In 1934 the government and the Hudson's Bay Company moved 52 Inuit to Dundas Harbour on Devon Island. They were
-  moved again in 1936 and 1937. Ottawa apologised in 2025 [48] **(unverified)**. Do not offer relocation as a clever way to
+  moved again, some of them several times, from 1936. Ottawa apologised in February 2025 [48]. Do not offer relocation as a clever way to
   hold the Arctic.
 - **Words.** "Indian", "Eskimo" and "half-breed" appear only in the names of laws, departments and bodies of the time. Use
   Haudenosaunee, Mi'kmaq, Kwakwaka'wakw and Tłı̨chǫ in the mod's own voice.
@@ -563,9 +574,10 @@ whether that happens. It says more about 1936 than a new flag would.
 
 ## Gaps
 
-- No named leader for either Six Nations council in January 1936.
+- No named leader for the hereditary council at Six Nations in January 1936. The elected one rests on Wikipedia.
 - Nothing found for New Brunswick, Prince Edward Island, or Inuit in any region. Labrador and the Yukon are thin.
-- The League of Indians' prairie officers on the start date. The best article [17] could not be opened.
+- The League of Indians' prairie officers on the start date. Article [17] was opened at the check, but gives no
+  officers for 1936.
 - The Quebec Mohawk section rests on search summaries. A Kahnawake source should be read before any Quebec event is written.
 - Métis population by province. The 1931 table does not give it, and the Alberta figure is the association's estimate.
 - Oral history was barely reached. Most sources here are printed, and many are government papers. That tilts the file towards
@@ -591,11 +603,11 @@ Opened on 22 December 2026 unless marked "search only", which means that only a 
 11. *Two Row Times*, on the 1928 declaration: https://tworowtimes.com/?p=45856
 12. *Law and History Review*, on the Six Nations campaign: https://www.cambridge.org/core/product/D672824B81A6ECCD0A2201A428C1B33A/core-reader
 13. Amy Swiffen, on section 141, *The Conversation* (2022): https://theconversation.com/how-the-indian-acts-blackout-period-denied-indigenous-peoples-their-legal-rights-191040
-    - 13a. Swiffen and others, "An Unwarranted Restraint", *Active History* (2026), search only: https://activehistory.ca/blog/2026/06/11/an-unwarranted-restraint-shining-light-on-section-141-of-the-indian-act-1927-1951
+    - 13a. Swiffen and others, "An Unwarranted Restraint", *Active History* (2026), archived copy opened: https://activehistory.ca/blog/2026/06/11/an-unwarranted-restraint-shining-light-on-section-141-of-the-indian-act-1927-1951
 14. University of Saskatchewan, John Baptiste Tootoosis: https://teaching.usask.ca/indigenoussk/import/tootoosis_john_baptiste_1899-_1989.php
-15. *Canadian Encyclopedia*, John Callihoo, search only: https://thecanadianencyclopedia.ca/en/article/john-callihoo
+15. *Canadian Encyclopedia*, John Callihoo: https://thecanadianencyclopedia.ca/en/article/john-callihoo
 16. Glenbow photograph, League of Indians of Alberta, 1933, search only: https://digitalcollections.ucalgary.ca/asset-management/2R3BF1OKLF74
-17. *Prairie Forum* article on Saskatchewan treaty organisations, search only: https://journals.library.ualberta.ca/pi/index.php/pi/article/download/1392/938
+17. Rauncie Murdoch-Kinnaird, "The Union of Saskatchewan Indians", *Past Imperfect*, archived copy opened: https://journals.library.ualberta.ca/pi/index.php/pi/article/download/1392/938
 18. Veterans Affairs Canada, Joseph Dreaver: https://www.veterans.gc.ca/en/node/529724
 19. Native Brotherhood of British Columbia (W): https://en.wikipedia.org/wiki/Native_Brotherhood_of_British_Columbia
 20. Allied Tribes of British Columbia (W): https://en.wikipedia.org/wiki/Allied_Tribes_of_British_Columbia
@@ -608,13 +620,13 @@ Opened on 22 December 2026 unless marked "search only", which means that only a 
 27. Joseph Dion, compiled biography: https://web.ncf.ca/er075/dion.html
 28. Leah Dorion (Gabriel Dumont Institute), Malcolm Norris: https://www.metismuseum.ca/media/document.php/14497.Malcolm%20Frederick%20Norris.pdf
 29. Métis Population Betterment Act (W): https://en.wikipedia.org/wiki/M%C3%A9tis_Population_Betterment_Act
-30. *Indigenous Peoples Atlas of Canada*, Métis in Saskatchewan, search only: https://indigenouspeoplesatlasofcanada.ca/?p=648
+30. *Indigenous Peoples Atlas of Canada*, Métis in Saskatchewan: https://indigenouspeoplesatlasofcanada.ca/?p=648
 31. Manitoba Historical Society, Union nationale métisse: https://mhs.mb.ca/docs/organization/unionnationalemetisse.shtml
 32. *Dictionary of Canadian Biography*, Louis Riel: https://www.biographi.ca/en/bio/riel_louis_1844_85_11E.html
 33. Government of Manitoba, the Legislative Assembly of Assiniboia: https://gov.mb.ca/inr/resources/the-legislative-assembly-of-assiniboia.html
 34. *Manitoba History* 30, the historiography of Métis land dispersal: https://mhs.mb.ca/docs/mb_history/30/metislanddispersal.shtml
 35. Supreme Court of Canada, *Manitoba Metis Federation v. Canada*, 2013 SCC 14, search only: https://decisions.scc-csc.ca/scc-csc/news/en/4238/1/document.do
-36. *Manitoba History* 17, on Ste. Madeleine, search only (the page did not load when checked): https://www.mhs.mb.ca/docs/MB_history/17/stemadeleine.shtml
+36. *Manitoba History* 17, on Ste. Madeleine: https://www.mhs.mb.ca/docs/mb_history/17/stemadeleine.shtml
 37. *R. v. Secretary of State, ex parte Indian Association of Alberta* [1982] QB 892: https://freemandelusion.com/wp-content/uploads/2020/06/r-v.-foreign-secretary-ex-parte-indian-association-of-alberta-1982-1-qb-892.pdf
 38. *Dominion of Canada v. Province of Ontario* [1910] AC 637: https://epe.lac-bac.gc.ca/100/205/301/ic/cdc/aboriginaldocs/court/html/domcanvprovont.htm
 39. Quebec Boundaries Extension Act, 1912: https://en.wikisource.org/wiki/Qu%C3%A9bec_Boundaries_Extension_Act,_1912
@@ -626,7 +638,7 @@ Opened on 22 December 2026 unless marked "search only", which means that only a 
 45. NWT Timeline, the 1937 treaty boycott: https://www.nwttimeline.ca/?p=4412
 46. Tłı̨chǫ History, Monfwi signs Treaty 11: https://www.tlichohistory.ca/en/article/monfwi-signs-treaty-11
 47. Tłı̨chǫ History, Chief Jimmy Bruneau: https://www.tlichohistory.ca/en/article/chief-jimmy-bruneau
-48. CBC News, on the Dundas Harbour apology, search only: https://amp.cbc.ca/news/canada/north/federal-government-apologizes-for-profound-harm-of-dundas-harbour-relocations-in-nunavut-1.7469690
+48. CBC News, on the Dundas Harbour apology: https://amp.cbc.ca/news/canada/north/federal-government-apologizes-for-profound-harm-of-dundas-harbour-relocations-in-nunavut-1.7469690
 49. Mapping the Way (Yukon), Chief Jim Boss: https://www.mappingtheway.ca/our-stories/chief-jim-boss-kishoot
 50. Heritage Newfoundland and Labrador, Indigenous peoples and Confederation: https://www.heritage.nf.ca/articles/politics/indigenous-confederation.php
 51. Same site, impacts on the Inuit: https://www.heritage.nf.ca/articles/indigenous/inuit-impacts.php
@@ -635,11 +647,19 @@ Opened on 22 December 2026 unless marked "search only", which means that only a 
 54. Noel Jeddore (W): https://en.wikipedia.org/wiki/Noel_Jeddore
 55. Brennan, thesis on Mi'kmaq politics in Nova Scotia, Saint Mary's University (2000): https://www.nlc-bnc.ca/obj/s4/f2/dsk2/ftp03/MQ56705.pdf
 56. Wolf Lake First Nation, the twentieth century: https://www.wolflakefirstnation.com/20th-century
-57. American Philosophical Society, Indigenous guide, Kahnawake, search only: https://indigenousguide.amphilsoc.org/entry/38565
+57. American Philosophical Society, Indigenous guide, Kahnawake, archived copy opened (a catalogue entry; it dates the return of the Longhouse to the 1920s): https://indigenousguide.amphilsoc.org/entry/38565
 58. Veterans Affairs Canada, Indigenous veterans, search only: https://veterans.gc.ca/en/remembrance/those-who-served/aboriginal-veterans/native-soldiers/second_response (background, not cited above)
 59. *Canadian Encyclopedia*, voting rights timeline: https://www.thecanadianencyclopedia.ca/en/timeline/voting-rights-in-canada
-    - 59a. *Canadian Encyclopedia*, Indigenous suffrage timeline, search only: https://thecanadianencyclopedia.ca/en/timeline/Indigenous-suffrage
-60. Six Nations of the Grand River Elected Council (W), search only: https://en.wikipedia.org/wiki/Six_Nations_of_the_Grand_River_Elected_Council
+    - 59a. *Canadian Encyclopedia*, Indigenous suffrage timeline: https://thecanadianencyclopedia.ca/en/timeline/Indigenous-suffrage
+60. Six Nations of the Grand River Elected Council (W): https://en.wikipedia.org/wiki/Six_Nations_of_the_Grand_River_Elected_Council
+61. Treaties 2, 4 and 5 (W): https://en.wikipedia.org/wiki/Treaty_2 ; https://en.wikipedia.org/wiki/Treaty_4 ; https://en.wikipedia.org/wiki/Treaty_5
+62. *Canadian Encyclopedia*, Treaty 10: https://www.thecanadianencyclopedia.ca/en/article/treaty-10
+63. *Canadian Encyclopedia*, Peter Kelly: https://www.thecanadianencyclopedia.ca/en/article/peter-reginald-kelly
+64. *Canadian Encyclopedia*, Jim Brady: https://thecanadianencyclopedia.ca/en/article/jim-brady
+65. University of Saskatchewan, Joseph Z. LaRocque: https://teaching.usask.ca/indigenoussk/import/larocque_joseph_z_1881-1964.php
+66. Mohawk Council of Akwesasne, on cross-border rights: https://www.akwesasne.ca/news/posts/mca-files-amicus-brief-for-akwesasronon-cross-border-rights/
+67. *Canadian Encyclopedia*, Manitoba Metis Federation case: https://thecanadianencyclopedia.ca/en/article/manitoba-metis-federation-case
+68. Manitoba Métis Federation, on Ste. Madeleine: https://www.mmf.mb.ca/news/mmf-commemorates-80th-anniversary-of-the-ste-madeleine-tragedy
 
 ## Verification
 
@@ -648,7 +668,7 @@ Opened on 22 December 2026 unless marked "search only", which means that only a 
 | League congresses 1919 to 1922 | [1] and [8] | Agree on places and years |
 | Founding of the League | [8]: December 1918. [1]: first convention September 1919 | Compatible |
 | End of the Grand General Indian Council | [1]: expenses ruling. [55]: internal division | Agree on 1936, differ on cause |
-| League split between Alberta and Saskatchewan | 1933, 1936 or 1938 | Not settled |
+| League split between Alberta and Saskatchewan | 1933 [55], 1936 [17] or 1938 | Not settled |
 | Sylliboy case and term as Grand Chief | Case dated 1927 to 1929; Grand Chief from 1918 or 1919 | Year not settled; use "late 1920s" |
 | Dion's election | July or December 1932 | Not settled; the December convention is better supported |
 | Pass system's end | [6]: a shadow by the mid-1930s. Other accounts say the 1940s | Not settled |
@@ -658,3 +678,37 @@ Opened on 22 December 2026 unless marked "search only", which means that only a 
 | Ontario pays Treaty 9 annuities | [41] | Confirmed from the agreement's text |
 | Riel's presidency and the assembly's dates | [32], [33] | Agree in outline. The convention planned 24 members [32]; 28 sat [33] |
 | Métis under the Indian Act | [1], [23] | False. They were outside it |
+
+## Independent check
+
+Made on 22 December 2026 by a second reader who had not written the file. About thirty claims were checked by opening the cited
+source, and the most important against a second one.
+
+**Confirmed.** Loft's League, its four congresses and Loft's death in 1934; Ahenakew and Tootoosis; the Grand General Indian Council's
+end in 1936; the removal of the hereditary council in 1924 and Deskaheh's death in 1925; the officers of the Alberta Métis association; the claims
+ban of 31 March 1927 and its penalties; the potlatch law and the failed change of 1936; the relief, trust fund and 1934 population figures; the *Re Eskimos* ruling; the boycott of
+1937. The 1910 Privy Council ruling was read in full and is fairly described: Ottawa lost, for want of a legal duty, and the judges
+gave no opinion on fairness. The Treaty 9 terms, the Quebec act of 1912 and the 1930 hunting clause say what this file says.
+
+**Corrected.**
+
+- The Ewing Commission signed its report on 15 February 1936, six weeks after the game begins.
+- John Callihoo led the Alberta League from 1937, not in 1936.
+- The Native Brotherhood of 1936 did not yet speak for the Nisga'a or most Kwakwaka'wakw, who joined in 1942.
+- The treaty table now adds the small parts of Treaties 2, 4, 6 and 10 that it missed. Ontario also accepted a duty over its new north in 1912.
+- The elected council at Six Nations now has a name, on Wikipedia's word only. The hereditary council still has none.
+- Brady's politics, Kelly's part in the Brotherhood, LaRocque's presidency, the Treaty 4 association, the Dundas Harbour apology, the
+  2013 ruling and the small number of claims-ban prosecutions are now sourced from pages that were opened. Article [17] had the wrong
+  journal title.
+- The Kahnawake border claim was attached to sources that do not support it. It now cites the Mohawk Council of Akwesasne.
+- Ste. Madeleine is dated 1939, to match manitoba.md and the Manitoba Métis Federation.
+
+**Red River.** This file and manitoba.md agree on the facts. They differ on who speaks: here the Métis put the claim, there an assembly of
+everyone at Red River. The two can be joined if the Métis begin it and the assembly follows, with the First Nations of Treaty 1 dealt
+with as nations of their own.
+
+**Tone.** No disrespectful wording was found. Period names stay inside the names of laws and bodies.
+
+**Still open.** The hereditary council's speaker in 1936; the League's officers in Alberta and Saskatchewan on the start date; the year the League split; the
+1933 Duffield meeting; Jim Boss's death; any Kahnawake or Mi'kmaq source from the communities themselves; how far Treaty 11 reached into Yukon. The nations
+listed for each province were not checked one by one, nor were the 1931 census column and the school counts, which lie on pages the opened copy of [2] does not include. Several key dates still rest on Wikipedia, above all for the Native Brotherhood.

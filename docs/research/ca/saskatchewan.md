@@ -13,7 +13,7 @@ British Empire. Then the price collapsed, and the rain stopped. [23] [28]
 
 By 1936 the south was in its seventh bad year. Soil blew off the fields. Census takers that summer counted more than eleven thousand empty farms.
 Thousands of families had loaded wagons and gone north to cut new farms out of the forest. Towns could not collect taxes, so the
-province paid for food and fuel, and borrowed from Ottawa to do it. Its debt had tripled in seven years. [23] [26] [29]
+province paid for food and fuel, and borrowed from Ottawa to do it. By one count its debt had tripled in seven years. [23] [26] [29]
 
 People argued about who should fix it. The Liberal Party had run the province for most of its life, with a very good
 organisation and a helpful supply of government jobs. It said: be patient, spend carefully, keep Canada together. The new farmer and labour party,
@@ -108,22 +108,23 @@ rights and debt relief, all on almost no money [1]. In the game he is the carefu
 
 - **George Hara Williams** (Binscarth, Manitoba, 17 November 1894, to 12 September 1945). A veteran and a farmer at Semans. President of the United
   Farmers of Canada (Saskatchewan Section) from 1929 to 1931, and once secretary of a Marxist farmers' study league. He won Wadena in 1934 and led the
-  party in the province from 1935 to 1941 [12]. **He, not Douglas, is the CCF leader for a 1936 start.** Most people get this wrong.
+  party in the province from 1935 to 1941 [12]. In 1937 he warned that centralising power under the existing system might lead to "secession" later [94]. **He, not Douglas, is the CCF leader for a 1936 start.** Most people get this wrong.
 - **Tommy Douglas** (Falkirk, Scotland, 20 October 1904, to 1986). Baptist minister at Weyburn from 1929. He lost in the 1934 provincial election and
-  narrowly won the federal seat in 1935 [14]. In 1936 he is 31 and sits in Ottawa. He should arrive by event. His 1933 master's thesis backed eugenic
-  ideas, which he later dropped **(unverified)**. Do not hide this if he gets a biography, but source it first.
+  narrowly won the federal seat in 1935 [14]. In 1936 he is 31 and sits in Ottawa. He should arrive by event. His 1933 master's thesis, "The Problems of the Subnormal Family",
+  proposed segregating and sterilising people it called mentally defective. As premier he turned down eugenic advice [99]. Do not hide this if he gets a biography.
 - **James T. M. Anderson** (23 July 1878 to 28 December 1946). School inspector, author of a book on "Canadianising" immigrants, and premier of a
   coalition of Conservatives, Progressives and independents that called itself co-operative. He banned religious dress and symbols in public schools. He
   also won control of natural resources from Ottawa, and set up the Relief Commission and a debt board. He denied any formal tie to the Klan. He lost every seat
   in 1934 and gave up the Conservative leadership in 1936 [9]. He fits a government above parties. He was no dictator, and the file must not make him one.
 - **John G. Diefenbaker**, a Prince Albert lawyer, became Conservative leader on 28 October 1936 when ten rivals withdrew [82]. He is a second choice for
   non-aligned or a conservative democrat. He was later prime minister of Canada.
-- **T. G. McManus.** Communist alderman in Regina. He and an alderman named Mikkelson were unseated on 7 April 1936 under a law that barred people who owed the city money [48].
+- **T. G. McManus.** Communist alderman in Regina, elected in November 1935 alongside a Labour mayor and a Labour majority on council [97]. McManus and Peter Mikkelson were unseated on 7 April 1936 under a law that barred people who owed the city money [48].
+  Mikkelson was probably not a Communist but a left-wing CCF man [97]. In May the voters sent two other labour candidates in their place. McManus was provincial secretary of the party by 1938 [97].
   I found no dates of birth or death. **Walter E. Wiggins**, who organised dried-out farmers in the south-west in 1936, is the alternative [50].
 - **Fascist.** The Canadian Union of Fascists had its western office in Regina [52]. The police called its membership trivial, and it refused to join
-  the larger anti-Jewish party of Adrien Arcand in 1938 [51]. One name appears, Dr R. Muir Johnstone, as western organiser (W, from a search extract) **(unverified)**.
-  One extract is not enough to make a man a head of state. **Use a "Western Committee" with a plain emblem for a portrait.** Do not use Walter
-  Cowan of the Klan. He is said to have died before 1936 **(unverified)**, and his cause was not a government.
+  the larger anti-Jewish party of Adrien Arcand in 1938 [51]. No western leader could be named from a source that was opened.
+  **Use a "Western Committee" with a plain emblem for a portrait.** Do not use Walter
+  Cowan of the Klan. He died on 28 September 1934 [100] (W), and his cause was not a government.
 
 ### Advisors
 
@@ -133,7 +134,7 @@ rights and debt relief, all on almost no money [1]. In the game he is the carefu
 | **Thomas C. Davis** | 1889 to 1960 | Attorney General; Prince Albert's man in cabinet [79] | Police and debt law |
 | **Dr John M. Uhrich** | 1877 to 1951 | Minister of Public Health; brought in free tuberculosis care [78] | Public health |
 | **James W. Estey** | 1889 to 1956 | Minister of Education [80] | Schools, teachers |
-| **Louis C. Brouillette** | died 1937 **(unverified)** | President of the Wheat Pool, 1931 to 1937 [31] | Co-operative marketing |
+| **Louis C. Brouillette** | died April 1937 **(search extract only)** [104] | President of the Wheat Pool, 1931 to 1937 [31] | Co-operative marketing |
 | **John H. Wesson** | not found | Pool president from 1937 [31] | Successor by event |
 | **Violet McNaughton** | 1879 to 1968 | Women's editor of the *Western Producer*; feminist and peace worker [84] | The farm press; hospitals |
 | **Louise Lucas** | 1885 to 1945 | CCF speaker, "Mother of the CCF" [83] | Rural organiser |
@@ -188,24 +189,26 @@ Compiled from names in the sources here and general knowledge of the period. Thi
 | 1930 | 183,264,425 | $70,283,238 | $105,532,466 |
 | 1935 | 120,413,813 | $69,404,531 | $106,230,075 |
 
-Source: [23]. Net farm income is given as $363 million in 1928 and $11 million in 1933 [24]. The worst year was still to come. In 1937 the crop was about 35 million
-bushels, under three bushels to the acre (from a search extract) **(unverified)** [87].
+Source: [23]. Net farm income is given as $363 million in 1928 and $11 million in 1933 [24]. The worst year was still to come. In 1937 the yield was about 2.5
+bushels to the acre [101], for a crop put at 35 to 37 million bushels **(totals from search extracts)** [87]. Ottawa's own handbook called it the worst prairie drought yet [102].
 
 **Empty farms.** The 1936 census found 142,391 occupied farms, more than the 136,473 of 1931. It also found **11,222 vacant or abandoned farms**. They covered
-2,486,253 acres, about half of it once broken for crops, and were valued at $16,257,503 [23]. Both facts are true at once: farms died in the south and were born in the north.
+2,486,253 acres, about half of it once broken for crops, and were valued at $16,257,503 [23]. The census counted land that had once been ploughed and was now neither cropped nor grazed, so not every one was a deserted home [23]. Both facts are true at once: farms died in the south and were born in the north.
 Some of the driest areas lost up to three-quarters of their people [28]. Six southern census divisions held 6,412 of the empty farms, or 57 per cent (my sum) [23].
 
 **Farm debt.** In 1936, 62,160 farms carried mortgages of $188,118,300. Another $12,386,200 was owed under liens, for machinery and the like, by 24,808 farms.
 More than half of the fully owned farms were mortgaged: 44,982 of 85,889 [23].
 
-**Public debt.** The province's gross debt, with federal loans, was **$154,135,520 on 16 July 1934** and **$198,588,052 on 31 December 1936** [26]. An
-opposition member told the house that it stood at $62.7 million in 1929 [26]. In a province of 930,000, the 1936 figure is about $213 a head (my sum). On 31 October
+**Public debt.** The province's gross debt, with federal loans, was **$154,135,520 on 16 July 1934** and **$198,588,052 on 31 December 1936** [26]. The
+two figures were not counted in the same way. The Treasury's own like-for-like totals were $160,767,145 on 31 July 1934 and about $191.8 million at the end of 1936, a rise of $31 million [26]. An
+opposition member told the house that the debt stood at $62.7 million in 1929 [26]. That is a partisan figure, so "tripled" is a claim and not a finding. In a province of 930,000, the 1936 figure is about $213 a head (my sum). On 31 October
 1936 Saskatchewan owed Ottawa $49,864,000 in outstanding loans, the most of any western province: British Columbia owed $29.1 million, Alberta
 $25.3 million, and Manitoba $18.1 million [27]. In February 1937 the government said it was talking to Ottawa about refinancing, and the Bank of Canada was
 going through its books [26].
 
-**It did not default.** Alberta did, in real 1936. Saskatchewan paid, partly by giving Ottawa new notes for the interest on the old ones [26]. The lore has
-the western provinces default. That is fair alt-history here, but the text should not call it real.
+**It did not default.** Alberta did, in real 1936. Saskatchewan paid, partly by giving Ottawa new notes for the interest on the old ones [26]. Ottawa lent
+to Saskatchewan and Manitoba in order to prevent a default, and one study thought that all four western provinces would probably have failed to pay interest without the loans [98]. The lore has
+the western provinces default. That is fair alt-history here, and a short step from the truth, but the text should not call it real.
 
 **Relief.** The Saskatchewan Relief Commission, chaired by Henry Black, ran from 1931 to August 1934 and spent $31.5 million. In its first winter about one resident
 in three got help. A hundred villages lost their whole tax base. Its cost of administration was about 3 per cent [25]. Two-thirds of the farm population were destitute by
@@ -324,7 +327,7 @@ Ottawa had chosen his city for the fight, and warned that there would be a riot.
 
 On the evening of 1 July the trekkers held a public meeting in Market Square to raise money. Their leaders had already asked the province to help them go home. While the cabinet was discussing it, the RCMP and Regina
 police went in with clubs and tear gas to arrest the leaders. Fighting ran through the downtown for hours. City police fired into the crowd [16]. City detective **Charles Millar** was killed that night [17]. **Nicholas John Schaack**, a farm
-labourer born in South Dakota, was beaten and died in hospital on 18 October 1935 [17]. A provincial commission blamed the trekkers and cleared the police. Its finding has not worn well [16]. The charges under
+labourer born in South Dakota, was struck on the head, by a Mountie's riding crop according to testimony, and died in hospital on 18 October 1935 after a heart attack and pneumonia [17]. A provincial commission blamed the trekkers and cleared the police. Its finding has not worn well [16]. The charges under
 Section 98 of the Criminal Code against Arthur Evans and four others were dropped in early 1936, but other men were tried for rioting that spring, and some were jailed [18] [19].
 
 On 1 January 1936, then, **the trials have not yet happened**. This is a live decision for the player.
@@ -381,21 +384,21 @@ settlements in the province [44]. The province had owned its Crown land and mine
 | 1 July 1935 | Regina riot | [16] |
 | 14 October 1935 | Federal election: Liberals 16, CCF 2, Social Credit 2, Conservatives 1 (day from general knowledge) | [6] |
 | 1 November 1935 | Gardiner goes to Ottawa; Patterson premier | [2] |
-| 7 April 1936 | Communist aldermen unseated in Regina | [48] |
+| 7 April 1936 | McManus, a Communist, and Mikkelson, of the CCF left, unseated as Regina aldermen | [48] [97] |
 | April 1936 | First riot convictions | [19] |
 | Summer 1936 | Drought again; relief camps closed; Tim Buck's tour | [20] [26] [49] |
 | 9 September 1936 | Farmers' delegation from the dry south-west goes to Regina | [50] |
 | 28 October 1936 | Diefenbaker becomes Conservative leader | [82] |
 | 15 December 1936 | Militia reorganised | [59] |
 | Early 1937 | Debt adjustment agreed with lenders; Jacoby tax report; an education (sales) tax | [26] |
-| Summer 1937 | The worst crop on record | [87] **(unverified)** |
+| Summer 1937 | The worst crop on record | [101] [102] |
 | 1937 | Royal commission on Dominion and provincial finance (Rowell-Sirois) | [88] |
 | 1937 | Métis Society of Saskatchewan, president Joseph LaRocque | [43] |
 | 8 June 1938 | Liberals 38, CCF 10, Social Credit 2, Unity 2 | [5] |
-| October 1938 | United Farmers convention sets up a committee on prairie secession | [76] **(extract only)** |
+| 21 October 1938 | United Farmers convention tells its board to study a self-governing western state | [93] |
 | 1939 | Royal visit; Prairie Farm Assistance Act; rain returns | [7] [77] |
 | June 1940 | Veterans Civil Security Corps; some harass Doukhobors, Mennonites and Jehovah's Witnesses | [77] |
-| 1941 | Douglas replaces Williams as CCF leader | [12] [14] |
+| 1941 to 1942 | Douglas takes the CCF presidency from Williams in 1941 and the leadership in 1942 | [12] [14] |
 | February 1942 | About 400 farmers go to Ottawa to demand better wheat prices | [77] |
 | 19 August 1942 | South Saskatchewan Regiment lands at Dieppe | general knowledge |
 | 1944 | CCF landslide; Douglas premier | [14] |
@@ -409,11 +412,15 @@ settlements in the province [44]. The province had owned its Crown land and mine
 - **Arms.** The shield of 1906 is right for the date: a red lion on a gold band above three gold wheat sheaves on green [74]. Use it on a plain field.
 - **By path (alt-history).** CCF: the shield on green and gold. Workers' state: red with a wheat sheaf. Prairie federation: three sheaves for three provinces.
 - **Nicknames.** The "breadbasket" or "wheat province" **(unverified as period usage)**. The name comes from the Cree for the swift-flowing river.
-- **Precedent for leaving Canada.** There are three, and none is strong.
+- **Precedent for leaving Canada.** There are three. None came close, but all three are real.
   1. *1885.* Louis Riel's Provisional Government of Saskatchewan at Batoche. See below.
-  2. *1931.* Farm meetings near Lloydminster and Kerrobert backed a secession campaign, reported abroad in January [76].
-  3. *1938.* The United Farmers named a committee to study a self-governing western state inside the Empire. Manitoba and Alberta were cold, and it faded [76].
-  Items 2 and 3 come from search extracts of New Zealand papers whose pages I could not open **(unverified)**. They matter a great deal to the design, so confirm them in the *Western Producer* or the *Leader-Post* first.
+  2. *1931.* On 3 January a crowded meeting of farmers and business men at Lloydminster called for a "western dominion" under the British flag if farmers were refused a decent living. The vote was almost unanimous. Gardiner,
+     then in opposition, told the house that there was more to be said for the secessionist farmer than for the protectionist. Later that month the United Farmers of Alberta voted secession down by a very large majority [93].
+  3. *1938.* On 21 October the United Farmers of Canada (Saskatchewan Section), meeting at Saskatoon, told its board to prepare material on a self-governing western state inside the Empire, with one elected government. William Van Allen of
+     Shaunavon moved it, and the president, George Bickerton, seconded. The federal Conservative leader called it nonsense [93]. An Ottawa paper carried the story too **(search extract)** [103].
+     On Manitoba the reports conflict: a headline says that it backed the idea [93], and New Zealand papers say that it did not **(search extracts)** [76]. Nothing was found that came of it.
+  These were protests about tariffs and wheat prices, not a national movement. No historian's account was found.
+- **A trap.** A pamphlet for a "Western Canada Federation", led by the former member of parliament John Evans, is catalogued as 1935 [95] [96] (W). Its text quotes letters of 1945, so it belongs to about 1946. Do not use it for the 1930s.
 
 ### Is there a real breakaway or free city?
 
@@ -427,8 +434,10 @@ settlements in the province [44]. The province had owned its Crown land and mine
   canada.md belongs to Manitoba, but this second government was on Saskatchewan soil. **If the mod builds a Métis nation, its claim here should be to land and self-government around Batoche, Duck Lake and the northern Métis towns, by
   bargain with the player, not a tag that appears by revolt.** It needs Métis sources and Métis leaders. In 1936 those are Joe Ross, who led a "Half-breeds of Saskatchewan" body at Regina from 1935 [FN], and Joseph LaRocque [43]. They are not Riel.
 
-The real alternative to Confederation here is larger than the province: **a union of the three prairie provinces**. [manitoba.md](manitoba.md) reports that
-Premier Bracken floated one in 1932, also from extracts only.
+The real alternative to Confederation here is larger than the province: **a union of the three prairie provinces**. It has a real source.
+On 14 January 1932 Premier Bracken of Manitoba proposed one government for Manitoba, Saskatchewan and Alberta. Bracken said that it would save millions, and that it would need a vote in all three provinces and a change to the constitution. Premier Brownlee of
+Alberta said that the premiers had already talked about it, and saw some merit in it [93]. Premier Anderson was also reported as open to it **(search extract)** [104]. The idea came up again at a premiers' meeting that December, and Bracken played it down [93].
+This was a union **inside** Canada, to save money. It was not secession. It is still the best foundation for a prairie union in the mod.
 
 ## 8. Neighbours and the outside world
 
@@ -567,7 +576,7 @@ Street*, *The Corporate Farm*, *One Province, One Voice* and *Who Is a Canadian?
 2. **Black Harvest** (September 1937). The crop fails. Carloads of cheese and codfish come from the East, as they really did [24]. If Confederation is gone, does anyone still send them?
 3. **The Wagons Go North.** Families leave for the forest. Help them, stop them, or first ask whose traplines those are.
 4. **The Man in Ottawa.** Gardiner offers to come home and lead. Patterson must decide if he minds.
-5. **The Committee on Secession** (October 1938). The farmers' convention asks for a western state [76]. A gate to the prairie union. **Confirm the source first.**
+5. **The Committee on Secession** (October 1938). The farmers' convention asks its board to study a western state [93]. A gate to the prairie union, whose peaceful form is Bracken's plan of 1932.
 6. **An Apology at Batoche.** Only if a Métis nation or claim is built, and only with Métis advice.
 
 ### Content priority
@@ -594,7 +603,7 @@ the Dry South with Regina's district last. The split between the empty south and
 **Looked for and not found**
 
 - A 1936 list of militia commanding officers, and unit strengths.
-- Dates for McManus, Wiggins, Wesson, Ferguson and Muir Johnstone.
+- Dates for McManus, Wiggins, Wesson and Ferguson.
 - Anything on Communist or fascist membership in numbers, apart from police remarks.
 - The provincial debt on exactly 1 January 1936. It lies between the two dated figures in section 3.
 - The full Rowell-Sirois report. The library site would not serve it. Its famous income figures for the province are therefore left out.
@@ -602,8 +611,8 @@ the Dry South with Regina's district last. The split between the empty south and
 
 **Known weak points**
 
-- The 1931 and 1938 secession items rest on search extracts [76].
-- The 1937 crop figure rests on an extract [87].
+- The 1931 and 1938 secession items rest on one newspaper's wire reports [93], backed by extracts from others [76] [103].
+- The 1937 crop total rests on extracts [87]. The yield is sourced [101].
 - Klan membership is a claim by its own leaders.
 - The encyclopedia gives 50,700 Ukrainians in 1931. The census prints 63,400, and 50,700 is its figure for the French [23]. I have used the census.
 - Many points here rest on one work, the *Encyclopedia of Saskatchewan* (2005). It is signed by scholars but short.
@@ -613,7 +622,7 @@ the Dry South with Regina's district last. The split between the empty south and
 - [CAN] spells the dead detective "Miller". Waiser, in the *Dictionary of Canadian Biography*, has **Millar** [17].
 - canada.md marks Patterson "(unverified)". He is confirmed [1].
 - canada.md says a second Métis government sat in Saskatchewan in 1885. That is right, but it is a claim for this province and not for a Red River tag in Manitoba.
-- canada.md's western default is alt-history for Saskatchewan. In fact only Alberta defaulted **(Alberta's default is from general knowledge; see alberta.md)**.
+- canada.md's western default is alt-history for Saskatchewan. In fact only Alberta defaulted [98].
 
 ## 13. Sources
 
@@ -712,3 +721,44 @@ Encyclopedia of Saskatchewan entries (University of Regina) are at `https://esas
 90. Regina: https://esask.uregina.ca/entry/regina.php
 91. Saskatchewan Cancer Agency: https://esask.uregina.ca/entry/saskatchewan_cancer_agency.php
 92. McGill, Frances: https://esask.uregina.ca/entry/mcgill_frances_1882-1959.php
+93. *The Edmonton Bulletin*, Canadian Press reports, machine-read scans. 7, 13 and 23 January 1931: https://archive.org/details/EDJ_1931010701 , https://archive.org/details/EDJ_1931011301 , https://archive.org/details/EDJ_1931012301 ; 14 January and 20 December 1932: https://archive.org/details/EDJ_1932011401 , https://archive.org/details/EDJ_1932122001 ; 22 and 26 October 1938: https://archive.org/details/EDJ_1938102201 , https://archive.org/details/EDJ_1938102601
+94. David McGrane, paper to the Canadian Political Science Association, 2005 (quotes Williams to David Lewis): https://www.cpsa-acsp.ca/papers-2005/McGrane.pdf
+95. *Western Canada Federation*, pamphlet, Saskatoon (catalogued 1935, in fact about 1946): https://archive.org/details/P005964
+96. (W) John Evans: https://en.wikipedia.org/wiki/John_Evans_(Saskatchewan_politician)
+97. J. William Brennan on labour and Regina's city council, *Labour/Le Travail* 71 (2013): https://www.lltjournal.ca/index.php/llt/article/download/5690/6553/0
+98. Marc Joffe, *Provincial Solvency and Federal Obligations*, Macdonald-Laurier Institute, October 2012: https://www.macdonaldlaurier.ca/files/pdf/Provincial-Solvency-October-2012.pdf
+99. "Tommy Douglas and Eugenics", Canadian Encyclopedia: https://www.thecanadianencyclopedia.ca/en/article/tommy-douglas-and-eugenics
+100. (W) Walter Davy Cowan: https://en.wikipedia.org/wiki/Walter_Davy_Cowan
+101. "The Arid Years", *Legion Magazine*: https://legionmagazine.com/the-arid-years/
+102. *Canada 1938*, official handbook, Dominion Bureau of Statistics: https://publications.gc.ca/collections/collection_2017/statcan/11-203/CS11-203-1938-eng.pdf
+103. *Ottawa Citizen*, 25 October 1938, p. 15. **Search extract only:** https://www.newspapers.com/newspage/456489965/
+104. *Prince Albert Daily Herald*, 14 January 1932 (Anderson) and 23 April 1937 (Brouillette). **Search extracts only:** https://princealbertlibrary.ca/padh/1932/January/Jan%2014%201932.pdf
+
+## 14. Independent check
+
+A second reader checked the main claims against the cited sources and, where possible, a second one.
+
+**Confirmed**
+
+- Office holders on 1 January 1936: Patterson as premier, Williams as leader of the CCF and of the Opposition, Anderson still Conservative leader, Boak at the military district.
+- 11,222 vacant or abandoned farms, their acreage and value, and the 6,412 in the dry south.
+- The wheat table, the counts of occupied farms, and the Relief Commission's figures.
+- Two deaths from the Regina riot, Millar and Schaack. The riot trials had not begun on 1 January 1936.
+- The dead and wounded at Estevan, and that the Klan's membership is its own leaders' claim.
+
+**Corrected**
+
+- Secession in 1931 and 1938: now read in a Canadian newspaper, with dates, movers and wording.
+- The 1932 plan for one prairie government: added, with an opened source.
+- Public debt: the two totals are not like for like, and "tripled" rests on an opponent's figure.
+- McManus was a Communist. Mikkelson probably was not.
+- Douglas took the CCF leadership in 1942, a year after the presidency.
+- Now sourced: Douglas's thesis, Cowan's death and the 1937 yield. Schaack's death is told more exactly.
+- One private person's name was removed. A single search extract linked them to the fascists.
+
+**Still open**
+
+- Dates of birth and death for McManus.
+- Whether Manitoba's farmers backed the 1938 idea, and what the board did with it.
+- Any scholarly account of prairie secession talk in the 1930s.
+- The 1937 crop total and Brouillette's death, both from extracts.

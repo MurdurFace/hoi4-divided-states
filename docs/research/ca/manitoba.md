@@ -77,9 +77,9 @@ The game's four labels are blunt. The "why" column says what is known, and what 
 | --- | --- | --- | --- |
 | Democratic | **John Bracken** (1883 to 1969) | Premier, Liberal-Progressive | In office. An agronomist and college principal, chosen by the United Farmers after they had won in 1922 [1] |
 | Democratic | **Seymour J. Farmer** (1878 to 1951) | Independent Labour member; led the ILP and CCF in Manitoba 1936 to 1947 | A former mayor of Winnipeg (1922 to 1924) and later a wartime minister [25] |
-| Non-aligned | **Ralph Webb** (1886 to 1945) | Former mayor, member of the Legislature | A decorated officer who lost a leg in the war, and a fierce anti-communist [24]. An emergency "Citizens" government under him is **alt-history**. He is not known to have wanted an end to elections |
-| Non-aligned | **Stanley W. Fox** | Social Credit; led its five members after July 1936 [3] [5] | Social Credit fits none of the four labels well. He gave Bracken his majority |
-| Fascist | **William Whittaker** (died 26 October 1938, aged 63) | Leader of the Canadian Nationalist Party in Winnipeg | The only real local candidate. A former British soldier with a tiny, beaten movement [12] [31] (W) |
+| Non-aligned | **Ralph Webb** (1886 to 1945) | Former mayor, member of the Legislature | A decorated officer who lost a leg in the war [24], and a fierce anti-communist [12]. An emergency "Citizens" government under him is **alt-history**. He is not known to have wanted an end to elections |
+| Non-aligned | **Stanley W. Fox** (1906 to 1984) | Social Credit; led its five members after July 1936 [3] [5] | Social Credit fits none of the four labels well. His five members kept Bracken in office |
+| Fascist | **William Whittaker** (died 26 October 1938, aged 63) | Leader of the Canadian Nationalist Party in Winnipeg, from September 1933 until it merged into Arcand's National Unity Party in July 1938 | The only real local candidate. A former British soldier who had served in India, with a small, beaten movement [12] [31] (W) [34] |
 | Communist | **James Litterick** (1902 to 1962) | Provincial secretary; elected to the Legislature in July 1936 | A miner from Glasgow. The province's Communist leader and first Communist member [26] [27] (W) |
 | Communist | **Jacob Penner** (1880 to the 1960s) | Winnipeg alderman since 1933 | The party's best-known man in the city; see section 5 [12] [28] (W) |
 
@@ -87,7 +87,8 @@ The game's four labels are blunt. The "why" column says what is known, and what 
 Canadian Nationalist Party.
 
 **Whittaker cannot plausibly take the province by votes.** If a fascist route is wanted, he should arrive by crisis and stay
-weak, or be replaced by an unnamed committee. He dies in 1938, so the route needs a successor. None was found.
+weak, or be replaced by an unnamed committee. He had a stroke in March 1938 and died that October, so the route needs a successor. No Winnipeg heir was found. His lieutenant,
+Harry Simkins, had left in 1934 to form a rival party, and the man who grew in importance as he sickened, Joseph Farr, was the party's Ontario chairman [31] (W).
 
 ### Advisors
 
@@ -99,12 +100,13 @@ weak, or be replaced by an unnamed committee. He dies in 1938, so the route need
 | **James A. Richardson** (1885 to 1939) | Grain merchant, president of Canadian Airways | Grain trade and northern flying [76] |
 | **Thomas A. Crerar** (1876 to 1975) | MP for Churchill from October 1935; former head of United Grain Growers | The farmers' man in Ottawa [75] [82] |
 | **Errick Willis** (1896 to 1967) | Conservative leader from June 1936 | Farmer, lawyer and Olympic champion curler in 1932 [4] (W) [73] |
+| **W. Sanford Evans** (1869 to 1949) | Led the Conservatives in the Legislature from 1933 to June 1936 | The opposition leader on 1 January 1936. A publisher of grain trade news and a former mayor of Winnipeg [104] [105] |
 | **Robert B. Russell** (1888 to 1964) | Secretary of the One Big Union in Winnipeg | Served two years for 1919 [14] |
 | **Marcus Hyman** (1883 to 1938) | Independent Labour member | Author of Canada's first group libel law [34] |
 | **Lewis St George Stubbs** (1878 to 1958) | Dismissed judge | Ran as an independent of the left and topped the Winnipeg poll in July 1936 with 24,815 first choices [81] (W) |
 | **Nicholas Bachynsky** (1887 to 1969) | Ukrainian member for a rural seat; Speaker from 1950 | A Ukrainian voice on the government side [80] |
 | **Douglas Campbell** (1895 to 1995) | Farmer member; agriculture minister from December 1936 | Premier 1948 to 1958 [78] |
-| **Helen Armstrong** (1875 to 1947) | Labour organiser | Ran the strike kitchen of 1919 [22]. Her address in 1936 was not checked |
+| **Helen Armstrong** (1875 to 1947) | Labour organiser | Ran the strike kitchen of 1919 [13] [22]. Where she lived in 1936 was not checked; she died in Los Angeles [22] |
 
 ### Officers
 
@@ -115,7 +117,7 @@ weak, or be replaced by an unnamed committee. He dies in 1938, so the route need
 | **Ralph Webb** (1886 to 1945) | Commanded the 47th Battalion | DSO, MC [24]. Use as leader or officer, not both |
 | **William G. Colquhoun** (1888 to 1966) | Princess Patricia's Canadian Light Infantry, Winnipeg | Commanded the regiment from 16 February 1937 [72] |
 
-The officer commanding Military District 10 on 1 January 1936 was **not found**. Only four officers can be offered with confidence.
+The officer commanding Military District 10 on 1 January 1936 was **not found**. (T. V. Anderson held the post from 1929 to September 1933 **(unverified, search extract)**.) Only four officers can be offered with confidence.
 
 **Portraits.** No public-domain check was made for any photograph.
 
@@ -206,11 +208,14 @@ to take Winnipeg and cut the railways [CAN 4]. The same flat valley serves both.
 threatened to put a federal controller over Manitoba's books. Bracken cut spending and raised taxes instead [1]. The Communists made his two per cent tax on wages
 their main target in 1936 [27] (W).
 
-**One prairie province?** In early 1932 Bracken proposed joining Manitoba, Saskatchewan and Alberta under one legislature to save money. The premiers talked
-about it again that December. Critics said the country was too big and too varied to run from one place [85] [86] **(unverified: read only in search extracts of New Zealand
-newspapers, because the pages would not open)**. This is the best real basis for a Manitoba that leads the west.
+**One prairie province?** In early 1932 Bracken proposed joining Manitoba, Saskatchewan and Alberta into one province. That he did so is confirmed by an Alberta newspaper
+of April 1932, which adds that a Saskatchewan judge, Turgeon, backed him, and that the public showed little more than "academic interest" [99]. His aim was to save money. Critics said the country was too
+big and too varied to run from one place. In December 1932, after the premiers met, he spoke of getting some of the benefits of union by working together instead
+[85] [86] **(this and the critics' case: unverified, read only in search extracts of New Zealand newspapers)**. The Rowell-Sirois Commission looked at the idea again in 1940. It doubted that much would be saved in the
+running of government. It did see a strong case in pooled risk and better credit, if nothing else in Confederation changed, and it left the politics to the provinces [100]. So the plan was real, but it was
+an economy measure that never won a following. It is still the best real basis for a Manitoba that leads the west.
 
-**Winnipeg, two cities in one.** Since 1919 council had been split between the "Citizens" and labour. In November 1934 labour won half the council and the mayor's casting vote, for the
+**Winnipeg, two cities in one.** Since 1919 council had been split between the "Citizens" and labour. In November 1934 labour took nine of the eighteen council seats and the mayor's chair, and with it the deciding vote, for the
 first time [11]. John Queen governed as a moderate. He raised the tax on business, and refused a sales tax that experts had advised. He also used a
 technical rule to block a Communist motion for ten per cent more relief food [11]. In 1935 council voted to give every adult the vote in city elections. The province blocked it, and about 30,000 workers
 stayed without one, while owners of property could vote in more than one ward [12].
@@ -256,12 +261,12 @@ d'éducation des Canadiens français du Manitoba set a course of study and held 
 | July 1935 | Wheat Board created [43] | Background |
 | 1936 | The Keeseekoowenin Ojibway are forced from Clear Lake [65] [66] (W) | Event, section 9 |
 | 27 July 1936 | Election: Bracken loses his majority [3] | Main event |
-| August 1936 | Social Credit agrees to keep Bracken in office [5] (W) | Follow-up |
+| After the July election | Social Credit agrees to keep Bracken in office [5] (W) | Follow-up |
 | November 1936 | Dr Frederick Warriner, a dentist, takes the mayoralty for 1937 [35] | City event |
 | 15 December 1936 | Militia reorganised [68] | Military focus |
 | 29 November 1937 | Rowell-Sirois Commission opens its hearings in Winnipeg [1] | Main event |
 | 1938 | Queen returns as mayor [10]; Whittaker dies in October [31] (W) | City and fascist events |
-| 1938 to 1940 | Ste Madeleine is destroyed [58] [59] | Event, section 9 |
+| About 1939 | Ste Madeleine is destroyed. Accounts run from 1938 to 1941 [58] [59] [60] [61] | Event, section 9 |
 | June 1940 | Communists outlawed; Litterick vanishes, Penner interned [26] [28] (W) | Communist event |
 | 4 November 1940 | All-party wartime government [1] | Focus |
 | January 1941 | Bracken backs Rowell-Sirois at Ottawa; Ontario, Alberta and British Columbia kill it [1] | Main event |
@@ -282,7 +287,8 @@ d'éducation des Canadiens français du Manitoba set a course of study and held 
 | Independents | | 29,892 | 3 |
 | Communist | James Litterick | 5,864 | 1 |
 
-Bracken asked the Conservatives to join him, and they refused. Five Social Credit members then held the balance [1] [5] (W). Winnipeg chose ten members
+Bracken had lost his majority: 23 seats of 55, his own among them, won in a deferred northern vote. He asked the Conservatives to join him, and they refused. He then stayed in office by an agreement with the five Social Credit members [1]. It was
+support from outside, not a coalition [5] (W), and 23 and 5 made a bare 28 of 55 *(calculated)*. Winnipeg chose ten members
 together by ranked ballot. On one day it elected the general who had commanded the troops in 1919, a man jailed for leading the strike, and a Communist [3] [10] [23].
 
 ## 7. Identity
@@ -314,12 +320,12 @@ and worse. André Nault, one of Riel's men, was beaten and left for dead in 1871
 
 **Ste Madeleine.** About 250 Métis lived in this village near the Saskatchewan border. In the late 1930s it was turned into a community pasture under a 1935 law meant to help
 farmers in the drought. Houses were burned and dogs were shot. Only families whose taxes were paid up were to be compensated [58] [59] [61]. The Manitoba Métis Federation holds an
-annual gathering there and dates the destruction to 1939 [60]; other accounts say 1938 to 1940 [59].
+annual gathering there and dates the destruction to 1939 [60], as does the Canadian Encyclopedia [58]. Other accounts say 1938 to 1940 [59] or 1938 to 1941 [61]. Use 1939.
 
 **Rooster Town.** A Métis community on the south-west edge of Winnipeg, from 1901 to about 1959. It had few services, and newspapers wrote about it with contempt [62].
 
 **Clear Lake.** The Keeseekoowenin Ojibway had a fishing reserve inside what became Riding Mountain National Park. In 1936 they were made to leave, and wardens burned
-the houses and barns. Elders still tell of it [65]. One account puts the taking of the land in 1935 [66] (W).
+the houses and barns. Elders still tell of it [65]. The historian John Sandlos also dates the eviction to 1936 [106, abstract only]. One account says 1935 [66] (W).
 
 **Residential schools.** Eighteen operated in Manitoba between 1886 and 1988. Brandon, Birtle, Elkhorn, Portage la Prairie, Norway House, Cross Lake, Pine Creek
 and others were open in 1936. At least 338 children are known to have died, and the province says the number will rise [67].
@@ -387,7 +393,7 @@ Province of Manitoba (all democratic paths); Prairie Union (Bracken's western pa
 
 ### Branch B: the Prairie Union
 
-1. **One Legislature.** Bracken's idea of 1932, now possible (unverified; see section 5).
+1. **One Legislature.** Bracken's real proposal of 1932 (section 5). It found little public support then, so support should have to be won.
 2. **The Three Premiers Meet.** Events for Saskatchewan and Alberta, who may refuse.
 3. **A Common Wheat Desk.** Board, pools and exchange in one house.
 4. **Finish the Bay Route.** Longer season, better harbour, no tolls to Ontario.
@@ -434,7 +440,7 @@ Written critically, and short. It is the weakest movement of any in the province
    free city.
 3. **Smoke at Clear Lake.** Ottawa's park wardens want the Keeseekoowenin gone. The player can stop it, stay silent, or restore the land later. No reward for silence.
 4. **First Ship at Churchill.** Each August. Early or late, full or half empty.
-5. **The Pasture at Ste Madeleine, 1938.** Protect the village, or lose Métis trust for good.
+5. **The Pasture at Ste Madeleine, 1939.** Protect the village, or lose Métis trust for good.
 6. **The Shirts Come Back.** After the 1934 fight. Use Hyman's law, let the crowd answer, or ban both sides.
 
 **Priority.** A full custom tree, sharing its opening with Saskatchewan and Alberta through the prairie conference.
@@ -455,9 +461,12 @@ The government of 1885 is real too, but **it does not belong here**. Riel formed
 In 1936 the memory was alive. The **Union nationale métisse Saint-Joseph du Manitoba** had been founded in St Vital in July 1887 and incorporated in 1888 [50] [51]. It put up the monument on Riel's grave. It paid for a history of the Métis nation by Auguste-Henri de Trémaudan, who died in 1929 before it was
 printed. The Union finished the book itself, and it came out in Montreal in 1935 [52]; one source says 1936 [51]. In September 1936 a priest attacked its account of 1885 in print [53].
 
+There was a second body, with bread-and-butter aims. The **Northern Halfbreed Association** formed in the early 1930s for Métis and non-status families around The Pas, Moose Lake and
+Cedar Lake, with Robert Thomas as its first chief. It fought muskrat leases on land its people trapped, and asked for surveys so that they could own their homes [50]. That is Bracken's own constituency, and a truer 1936 story than a new flag.
+
 ### What is invented
 
-Any Red River government after 1870. **No evidence was found that anyone in 1936 wanted a separate Métis state.** The Union was cultural. Its flag of 1910 was white, with gold
+Any Red River government after 1870. **No evidence was found that anyone in 1936 wanted a separate Métis state.** The Union was cultural, and the northern association wanted land and trapping. The Union's flag of 1910 was white, with gold
 fleurs-de-lis and a Union Jack in the corner [50]. Riel's government had flown a white flag with a fleur-de-lis and a shamrock [54].
 
 ### Does it hold up?
@@ -476,7 +485,8 @@ consent?* This is the only version that should be built:
 ### Who might lead it
 
 A **Convention of Red River**, shown as a council and not a face. **Guillaume Charette** (1884 to 1952) was a lawyer in St Boniface, a war
-veteran, a collector of Métis stories and a Liberal candidate in 1917 [55]. He finished the Union's history. **Roger Goulet** (1867 to 1946), a school inspector, had led the Union
+veteran, a collector of Métis stories and a Liberal candidate in 1917 [55]. He was president of the Union for 26 years, dates not given [51], and co-author of its history [55]. He also spent 25 years in the federal immigration
+service, at border posts as far off as Kingsgate in British Columbia [55], so where he lived in 1936 is not known. **Roger Goulet** (1867 to 1946), a school inspector, had led the Union
 in 1909. He was the son of Elzéar Goulet, one of Riel's men [48] [51] [56], but he had retired in 1932 and moved to Montreal [56]. Neither is known to have been a separatist, so they could sit on the council, marked as alt-history, but not
 lead it. Offer no fascist or communist version: nobody real fits.
 
@@ -501,7 +511,7 @@ The **Manitoba Métis Federation**, founded in 1967, is the government of the Re
 
 On 15 May 1919 Winnipeg stopped. More than 30,000 people left work, many of them not in any union. A strike committee decided which services would run. Bread and milk carts carried cards saying
 that they had its permission [98] (W). To the Citizens' Committee of 1,000 this was the start of a revolution. To the strikers it kept people fed. Helen
-Armstrong's Labour Café gave out some 1,200 to 1,500 meals a day [22]. On 17 June the leaders were arrested. On 21 June came Bloody Saturday. A few days later it was over [13].
+Armstrong's Labour Café is reported to have served 1,200 to 1,500 meals a day [13]. On 17 June the leaders were arrested. On 21 June came Bloody Saturday. A few days later it was over [13].
 
 **What became of the leaders** is the best argument for this city:
 
@@ -546,8 +556,8 @@ Its charter, a vote for every adult, relief paid in cash and work for the unempl
 
 ### Focus ideas for a small tree
 
-This Time from the Inside; The Strike Committee's Lists; Cash, Not Vouchers; Every Adult a Vote; The Exchange Stays Open (or is taken over); The City's Own Power; Water from Shoal Lake (the
-city's supply comes from across the province and its line can be cut); Bargain with Bracken; and, for the Communists only, The Commune They Warned Of.
+This Time from the Inside; The Strike Committee's Lists; Cash, Not Vouchers; Every Adult a Vote; The Exchange Stays Open (or is taken over); The City's Own Power; Water from Shoal Lake (about
+135 km away on the Ontario border [101]; see the warning below); Bargain with Bracken; and, for the Communists only, The Commune They Warned Of.
 
 ### What makes it play differently
 
@@ -555,8 +565,11 @@ It is one city, with a third of the province's people, almost no land and no foo
 
 ### What would be offensive or silly
 
-Making the strikers Moscow's agents. Making the North End a hive of foreign plotters, which was the slander used to deport people. Barricade romance without cost. **Water from Shoal Lake** needs special care. The water comes from the land of an Anishinaabe
-community that was displaced to make way for it **(unverified here; research before use)**.
+Making the strikers Moscow's agents. Making the North End a hive of foreign plotters, which was the slander used to deport people. Barricade romance without cost. **Water from Shoal Lake** needs special care, because the city's water was
+taken from the Anishinaabe of Shoal Lake 40. In 1914 the federal government took about 3,000 acres of their reserve for the city's water district, without their consent, under the Indian Act [101]. One account gives a price of $1,500 [107].
+Another says that a long-standing village and over 100 people were moved [103] (W). A dyke and a channel then cut the main settlement off and left it on an artificial island [101] [102]. A second parcel went in 1919 [101]. A road reached the
+community only in 2019 **(unverified, search extract)**. The reserve lies on both sides of the Ontario border and belongs to Treaty 3 [103] (W). Do not write the aqueduct as a triumph or the lake as empty. If it is used, Shoal Lake 40 is a party with its own claim, to be paid and
+asked, and not a tap for others to turn off.
 
 ## 13. Regions
 
@@ -578,17 +591,15 @@ free city would own the whole of southern Manitoba. Red River needs the valley s
 **Looked for and not found**
 
 - The officer commanding Military District 10 on 1 January 1936.
-- Who led the Manitoba Conservatives in January 1936, before Willis took over in June.
 - The balance of Winnipeg's council during 1936, as opposed to 1935.
 - The province's total debt; its wheat crop for 1935 or 1936; the people on relief in January 1936.
 - Any count of the Métis in 1931, and any proof of a Métis separatist movement in the 1930s.
-- Who was president of the Union nationale métisse in 1936.
+- Who was president of the Union nationale métisse in 1936. Charette served 26 years, but the years are not given [51].
 - An heir to Whittaker, or proof of German money.
-- Stanley Fox's dates were not collected.
 
 **Weak or in conflict**
 
-- The Prairie Union proposal of 1932 rests on search extracts of New Zealand papers. It is important to Branch B, so confirm it in a Winnipeg newspaper.
+- The Prairie Union proposal of 1932 is confirmed [99] [100], but its details still rest on search extracts [85] [86]. A Winnipeg newspaper should be read.
 - Queen's election: the source says Friday 24 November 1934, but the 24th was a Saturday. The text above says only November.
 - Bracken's 1936 seats: 23 by one count [3]; 22 on the night, with his own northern seat voting late, by another [1].
 - Jacob Penner's death: one source gives both 1965 and 1968 [12].
@@ -705,3 +716,34 @@ free city would own the whole of southern Manitoba. Red River needs the valley s
 96. (W) 12th Manitoba Dragoons: https://en.wikipedia.org/wiki/12th_Manitoba_Dragoons
 97. CBC News, 2 February 2020, Manitoba's beaches closed to Jews: https://www.cbc.ca/news/canada/manitoba/when-manitoba-s-beaches-were-forbidden-to-jews-1.5448883
 98. (W) Winnipeg general strike: https://en.wikipedia.org/wiki/Winnipeg_general_strike
+99. *Stony Plain Sun* (Alberta), editorial, "Costs of Government", 14 April 1932: https://archive.org/stream/SPS_1932041401/SPS_1932041401_djvu.txt
+100. Royal Commission on Dominion-Provincial Relations (Rowell-Sirois), *Report*, Book II, 1940, pp. 167 to 169, archived copy opened: https://epe.lac-bac.gc.ca/100/200/301/pco-bcp/commissions-ef/sirois1940-eng/sirois1940-v2-part3-eng.pdf
+101. Adele Perry, on water and the infrastructure of colonialism, NiCHE: https://niche-canada.org/?p=15977
+102. Manitoba History 72, the Shoal Lake aqueduct: https://mhs.mb.ca/docs/mb_history/72/aqueduct.shtml
+103. (W) Shoal Lake 40 First Nation: https://en.wikipedia.org/wiki/Shoal_Lake_40_First_Nation
+104. MHS, Conservative Party, list of leaders: https://mhs.mb.ca/docs/organization/conservativeparty.shtml
+105. MHS, William Sanford Evans: https://mhs.mb.ca/docs/people/evans_ws.shtml
+106. John Sandlos, article on Riding Mountain, Canadian Historical Review 89 (2008), abstract: https://oa.mg/work/10.3138/chr.89.2.189
+107. *Canadian History: Post-Confederation*, section 11.9, the aqueduct and colonialism: https://opentextbc.ca/postconfederation/chapter/11-9-the-aqueduct-and-colonialism/
+
+## 16. Independent check
+
+Made on 22 December 2026 by a second reader who had not written the file. About thirty claims were checked by opening the cited source, and the most important against a second one.
+
+**Confirmed.** Bracken as premier, his dates, his 1932 and 1936 results and his seat at The Pas; Queen as mayor in 1935 and 1936 and from 1938 to 1942; Farmer, Webb, Litterick, Penner, Forkin, Garson, Major, Willis, Ketchen, Riley and Colquhoun;
+Whittaker's party, its founding in 1933, the Market Square fight and the libel case; the Flin Flon strike; the opening of the Rowell-Sirois hearings; the sentences of 1919; the residential school figures; the dates of the provisional government and Assembly of 1869 to 1870; the 2013 ruling.
+
+**Corrected.**
+
+- Bracken's 1932 plan for one prairie province is now confirmed from a paper of the time and the Rowell-Sirois report. It had little public support, and by December he spoke of cooperation instead.
+- Shoal Lake: the taking of 1914 is now sourced, and the lake is on the Ontario border, not "across the province".
+- After July 1936 Bracken governed with a minority, by an agreement with Social Credit and not a coalition. The month was not confirmed, so "August" was removed.
+- Whittaker's party merged into the National Unity Party in July 1938, before he died.
+- Ste Madeleine is now dated 1939, as the Manitoba Métis Federation dates it.
+- Charette was president of the Union for 26 years; the Northern Halfbreed Association was missing; W. Sanford Evans led the Conservatives in January 1936; two citations were moved to the sources that support them.
+
+**Red River.** This file and first_nations_metis_inuit.md agree on the facts: 27 December 1869, 9 March to 24 June 1870, 28 members, entry and not secession, no separatist body in the 1930s. They differ on design. This file wants an assembly of everyone at Red River. The
+other wants a claim put by the Métis themselves, and says that the First Nations of Treaty 1 must be dealt with too. Both conditions can be met, and the second should be added here.
+
+**Still open.** The New Zealand papers would not open. Not found: the commander of Military District 10, the president of the Union in 1936, the balance of council in 1936. Not checked line by line: the census table, the mining and relief tables, and the regiments.
+Shoal Lake 40's own account should be read, and the community asked, before the aqueduct is used.

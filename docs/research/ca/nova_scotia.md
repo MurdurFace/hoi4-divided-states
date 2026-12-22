@@ -52,6 +52,7 @@ though a few people in each generation wanted that too. [10][12]
   the election of 22 August 1933 with 22 of 30 seats and 52 percent of the vote. [7] The real next election came in June 1937. [2][8]
 - **Crown:** Lieutenant-Governor Walter H. Covert, from October 1931 to April 1937. [1][57]
 - **Legislature:** one House of Assembly of 30 seats: 22 Liberals and 8 Conservatives after the 1933 vote. [7] By-elections to 1936 were not checked.
+- **Counted by origin, 1931:** 56,629 French, 7,361 Black, 2,191 Indigenous. [65]
 - **Ottawa:** the Liberals took all 12 federal seats in October 1935.†
 - **Languages:** by mother tongue in 1931, 436,498 English and 39,018 French. [5] At least 24,303 people spoke Gaelic, and the count may be low. [39]
   About 93 percent of residents were born in Canada, so this was a province of old settlement and steady leaving. [3]
@@ -159,8 +160,8 @@ A flavour list, drawn from the people in this dossier and from general knowledge
 - **Income and work.** Income per head was about $202, and unemployment 19.6 percent on one 1931 measure. [16]
 - **Relief.** People on relief got an average of $3.72 a month in 1934, against $2.27 in New Brunswick. Amherst paid most, $5.70. [16] In Glace Bay in 1932 a family, whatever its size, could not be topped up above $10 a week. [20]
   Ottawa matched what provinces spent, so poor provinces got least. E. R. Forbes reckons the three Maritimes received about $50 million less over the decade than an equal share per head. [16]
-- **Budget.** Ordinary spending was $10.2 million in a year I read as 1933 to 1934 (the scan is unclear). Debt charges took $3.65 million of it, more than schools and pensions together. [6] Before the Depression, debt already took
-  26 percent of revenue, against 15 for all provinces. [16] Total provincial debt was not found.
+- **Budget and debt.** Ordinary spending was $10.2 million in the fiscal year ended 1934. Debt charges, sinking funds included, took $3.65 million of it, more than schools and pensions together. [6] The net funded debt that year was $68.4 million. [66] Net debt charges took 35.3 percent of revenue in 1933 and 25.9 percent in 1937. [67] Before the Depression, debt already took
+  26 percent of revenue, against 15 for all provinces. [16]
 - **Transport.** Canadian National to Halifax, Sydney and Yarmouth **(route detail unverified)**; a ferry, not a causeway, to Cape Breton **(unverified)**; new Ocean Terminals at Halifax and an oil refinery at Dartmouth. [27]
 
 **Suggested game values (Alt-history, for balance):** two civilian factories, one military factory (Sydney and Trenton steel), two dockyards (Halifax). Naval base level high at Halifax, one or two at Sydney. Resources: coal
@@ -192,15 +193,16 @@ the Princess Louise Fusiliers to machine guns. The other three infantry units li
 ### Real secession precedents
 
 **Joseph Howe, 1866 to 1869.** Charles Tupper pushed union through the legislature in April 1866 without an election. Howe led the opposition and lobbied London. [10] In September 1867 opponents won 36 of 38
-provincial seats and 18 of 19 federal ones.† A second mission in 1868 asked for repeal and was refused. Howe held back those who talked of revolt or of joining the United States. He gave up on repeal, bargained for better terms with Ottawa,
+provincial seats and 18 of 19 federal ones. [68] A second mission in 1868 asked for repeal and was refused. Howe held back those who talked of revolt or of joining the United States. He gave up on repeal, bargained for better terms with Ottawa,
 and joined the federal cabinet in January 1869. [10]
 
 **W. S. Fielding, 1886 and 1887.** The province was short of money and Ottawa refused more. On 5 May 1886 Fielding moved for repeal and a separate union of the three Maritime provinces. He won 29 of 38 seats on 15 June. [12]
-Then it fell apart. The fishing and shipping counties wanted out. The coal and factory counties, which lived behind Canada's tariff, did not. In the federal election of February 1887 repeal's side took only 7 of 21 seats, and the idea died. [11][12]
+Then it fell apart. The fishing and shipping counties wanted out. The coal and factory counties, which lived behind Canada's tariff, did not. In the federal election of February 1887 the Liberals took only 7 of 21 seats. Just four candidates ran openly for repeal, and three won. In April the Assembly suspended the question indefinitely. [11][12]
+London had already answered. In September 1886 the Colonial Secretary told the Commons that Britain had no power to alter the terms of 1867. [69]
 Colin Howell judges that for many it had been a lever for money and for trade with the United States as much as a goal. [12]
 
-**Howard Corning, 1923.** Corning, the member for Yarmouth, proposed what Forbes calls the "famous secession resolution". Forbes ties it to the ruined fishermen of that county, the group most ready to think of leaving. [13] A referendum was its aim.†
-How the Assembly disposed of it was not confirmed.
+**Howard Corning, 1923.** Corning, the member for Yarmouth, proposed what Forbes calls the "famous secession resolution". Forbes ties it to the ruined fishermen of that county, the group most ready to think of leaving. [13] A referendum was its aim.† He was the Conservative house leader, and he died in
+September 1924. [70] The Liberal majority adopted an amendment in its place, for the "fullest autonomy" of the province together with national unity.† No division figures were found. So the motion did not pass as he wrote it **(inference)**.
 
 The pattern is the useful part: **grievance, threat, better terms.** No Nova Scotian government ever took the last step.
 
@@ -225,7 +227,8 @@ no paid officers but one, communist-led yet home-grown. It never joined the comm
 
 - The company and the 1934 law favoured the old United Mine Workers. In the November 1934 card count the UMW had 6,604 and the AMW 6,066. [20]
 - UMW officers backed the CCF in 1933, the Reconstruction Party in 1935 and the CCF again later. [20]
-- In late 1935 the Communist Party ordered unity. A miners' unity movement began in early 1936, and by May the AMW had in effect surrendered. [20]
+- In late 1935 the Communist Party ordered unity. Two meetings of the executives in early 1936 settled nothing, and a rank and file unity movement took over. In March the UMW demanded that all return on its terms. [19] By May the AMW had in effect surrendered. Its members came back with
+  full rights, but its officers had to sign loyalty oaths. No single day of reunion was found. [20]
 
 So **the game opens with two unions in one coalfield.** That is a true and rare starting point.
 
@@ -239,7 +242,7 @@ credit unions from 8 to 45. [26] In August 1932 it opened an office in Glace Bay
 - **Liberal and Conservative:** nearly the whole vote in 1933. [7]
 - **CCF:** 2,336 votes in 1933. The labour poet Dawn Fraser stood for it in Glace Bay. [7][20] Weak until District 26 affiliated in 1938. [24]
 - **Labour:** local parties in Cape Breton. In 1937 the Rev. William Mercer took about a third of the vote in Cape Breton East. [8]
-- **Communist Party:** strongest in Glace Bay, where McLachlan came close to first in 1935. Its paper was the *Nova Scotia Miner*. [20]
+- **Communist Party:** strongest in Glace Bay, where McLachlan ran a close second in 1935 (28.1 percent to the Liberal's 29.6). He was third in the whole riding. Its paper was the *Nova Scotia Miner*. [20]
 - **Steelworkers:** no lasting union until December 1936. [22]
 - **Fishermen:** the United Maritime Fishermen, from 1930.†
 - **Farmers:** co-operatives and the fruit companies. The farmer party of 1920 had faded. [13]
@@ -270,6 +273,7 @@ Ottawa owns the ships and the relief money. London cares about the harbour. Bost
 | Dec 1936 | Militia mergers [28]; steel union founded at Sydney [22] |
 | Spring 1937 | Trade Union Act: employers must allow unions [2][20] |
 | June 1937 | Macdonald re-elected, 25 of 30 seats [8] |
+| Oct 1937 | A white mob drives a Black homeowner out of Trenton [71][72] |
 | 1937 | Lunenburg fishermen tie up the fleet over the price of fish† |
 | 3 Nov 1937 | McLachlan dies [19] |
 | 1938 | District 26 joins the CCF, the first union body to do so [20] |
@@ -307,7 +311,7 @@ Ottawa owns the ships and the relief money. London cares about the harbour. Bost
 
 ## 9. Sensitive history
 
-**The Mi'kmaq.** The 1931 count was 1,966 people, with about half the reserves occupied. [42]
+**The Mi'kmaq.** One 1931 count was 1,966 people, with about half the reserves occupied. [42] The census of that year gives 2,191 of Indigenous origin. [65]
 
 - Peace and friendship treaties with the Crown date from the eighteenth century. **Grand Chief Gabriel Sylliboy** was convicted of hunting out of season and lost his appeal in 1928, when the court would not accept the 1752 treaty. He was pardoned in 2017. [44]
 - The Sydney reserve on King's Road was moved in the 1920s after a court order.†
@@ -322,7 +326,9 @@ Ottawa owns the ships and the relief money. London cares about the harbour. Bost
   owners, not a shanty town.
 - **Segregation** was partly law and partly custom. An 1836 law allowed separate schools, and the last closed in 1983.† Cinemas, restaurants and work were divided by practice. The Nova Scotia Home for Colored Children (its name then) opened in 1921, and a public inquiry has since documented abuse there. [61]
 - **Whitney Pier** in Sydney had a Black community of about 600 in the 1920s, with a hall of Marcus Garvey's movement and an African Orthodox church. [48]
-- A crowd attacked a Black family's house in **Trenton in 1937**.† I could not find a second source. Do not use it until someone does.
+- **Trenton, October 1937.** A Black man bought a house in a white neighbourhood. A white crowd stoned it. The RCMP scattered them, and the next night hundreds came back and destroyed it. Two more Black-owned houses were destroyed. No rioter
+  was arrested. The only person charged was a Black man who had struck one of the attackers. [71][72][73] These accounts all lean on one book, Robin Winks's *The Blacks in Canada*, which was not opened. They differ on details: one says the houses were burned.
+  The real event is safe to use. Do not name the owner or quote the mayor without the book or a newspaper.
 - **Leaders:** William and Pearleen Oliver, who founded the NSAACP in 1945 [47]; the publisher Carrie Best; Viola Desmond. All mostly act after 1937.
 - Player choice: end school segregation early, as an act of law that wins real support and real backlash; or entrench it, at a cost in people, unity and standing.
 
@@ -436,12 +442,15 @@ The spine of the tree. It follows the old pattern, then lets the player go furth
 the Privy Council's judges, who ruled that the island had no legal right to its old status. [36] This confirms the claim in canada.md.
 
 The idea came back once more before the war. In **May 1886**, when Fielding proposed taking Nova Scotia out of Canada, a public meeting at the Sydney court house resolved without opposition that Cape Breton should separate from Nova Scotia. [12][37] The
-sources disagree on the date: Howell, citing a Halifax paper of 17 May, says the 15th; a Sydney paper says the 19th. Howell adds the detail that matters. The resolution was **conditional: it applied if repeal succeeded.** [12] Cape Breton wanted
+sources disagree on the date: Howell, citing a Halifax paper of 17 May, says the 15th; a Sydney paper, fifty years later, says the 19th. A report printed on the 17th cannot describe a meeting on the 19th. The later date fits another fact: the *Post* says the main speaker, the former MP Newton
+Mackay, fell dead on his way home, and he died on 20 May. [37][74] There may have been two meetings **(inference)**. A Charlottetown paper of 26 May reported that Cape Breton delegates would meet at Baddeck on 10 June to arrange separation. [75] Whether they met was not found.
+Howell adds the detail that matters. The resolution was **conditional: it applied if repeal succeeded.** [12] Cape Breton wanted
 to stay in Canada, because the tariff protected its coal.
 
-That gives the breakaway its trigger. **And people remembered it in 1936,** because the *Sydney Post* printed an account of the meeting that year. [37]
+That gives the breakaway its trigger. **And people remembered it in 1936,** because the *Sydney Post* printed an account of the meeting that year. [37] The magazine that reprints it gives no day or month, and the original was not seen. It calls the 1886 effort the "last movement" for self-government, so it is a memory and not a
+campaign.
 
-By then the island was the industrial heart of the province. The five largest colliery and steel towns held about 65,000 people. With the counties of Inverness, Richmond and Victoria that makes at least 105,000, a fifth of Nova Scotia. **(inference from [4][60])**
+By then the island was the industrial heart of the province. The island had **132,581 people** in 1931, just over a quarter of Nova Scotia: 92,419 in Cape Breton County, 21,055 in Inverness, 11,098 in Richmond and 8,009 in Victoria. [65]
 Its people were Highland Gaels, Acadians, Mi'kmaq, Newfoundlanders, West Indians, and Italians and Poles in the steel and mine towns **(the last two for Cape Breton in particular, unverified)**.
 
 **What is invented.** No separatist organisation has been found for the 1930s. The miners' quarrel was with Dosco, with Lewis and with whichever government sent troops, not with Halifax as such. The
@@ -509,13 +518,12 @@ That gives a clear drama: who is the harbour for? The people who load ships, the
 
 Looked for and not found, or not confirmed:
 
-- Total provincial debt; coal tonnage for the province in 1935; steel tonnage; the size of the Lunenburg fleet in 1936.
-- The 1931 population of every county (only eight of eighteen: section 12), and the 1931 count of Black Nova Scotians.
-- The outcome of Corning's 1923 motion. The Commons debate page refused access.
+- Coal tonnage for the province in 1935; steel tonnage; the size of the Lunenburg fleet in 1936.
+- The date and division on Corning's 1923 motion. The Commons speech of 1926 that quotes the amendment refused access, so it was seen only in a search summary.
 - Any Nova Scotian fascist group or leader. Any free city plan for Halifax. Any Cape Breton separatist body in the 1930s.
 - Anything on Mayor Cragg of Halifax beyond a name and dates. The commanders in January 1936 of the Halifax Rifles, the Princess Louise Fusiliers and the Pictou Highlanders.
 - Birth and death dates for John Alex MacDonald, Bob Stewart, Michael Dwyer and J. Willie Comeau.
-- A second source for the 1937 attack at Trenton. A written Mi'kmaw account of the 1930s beyond the Union's page.
+- A newspaper report of the 1937 attack at Trenton, or Winks's book. A written Mi'kmaw account of the 1930s beyond the Union's page.
 - The exact order of Conservative leadership: Harrington led the opposition [63], but Percy Black's party role was not settled.
 
 ## Verification
@@ -523,7 +531,7 @@ Looked for and not found, or not confirmed:
 **Disagreements between sources**
 
 - *1937 election:* 29 June in Macdonald's article [2], 20 June in the election's own [8]. 20 June 1937 was a Sunday, so 29 June is far more likely **(inference)**.
-- *Cape Breton meeting:* 15 May [12] or 19 May [37]. "Mid-May 1886" is safe.
+- *Cape Breton meeting:* 15 May [12] or 19 May [37], perhaps two meetings. "Mid-May 1886" is safe.
 - *Besco's founding:* 1920 [64] or 1921 [21].
 - *Repeal in 1886:* the Dictionary counts a pro-repeal independent beside 29 Liberals [11]; Howell counts only 11 firm repealers among all candidates and calls the rest moderates or unionists [12]. Fielding's win was not a clear vote for independence.
 
@@ -598,11 +606,22 @@ All opened unless listed under "Seen only in search summaries".
 63. List of Nova Scotia opposition leaders (W): https://en.wikipedia.org/wiki/List_of_Nova_Scotia_opposition_leaders
 64. Industrial Cape Breton (W): https://en.wikipedia.org/wiki/Industrial_Cape_Breton
 
+65. Census of Canada 1931, Bulletin XXII, Table 2, origins by county, pp. 9 and 10: https://publications.gc.ca/collections/collection_2017/statcan/CS98-1931B-22.pdf
+66. Canada Year Book 1936, p. 867, provincial liabilities, 1934: https://www66.statcan.gc.ca/eng/1936/193609270867_p.%20867.pdf
+67. Royal Commission on Dominion-Provincial Relations, *Report*, Book III, Table 20, p. 67, net debt charges as a share of revenue: https://publications.gc.ca/collections/collection_2016/bcp-pco/Z1-1937-2-3-2-eng.pdf
+68. The Canadian Encyclopedia, Repeal Movement (by Colin Howell): https://thecanadianencyclopedia.ca/en/article/repeal-movement
+69. UK Hansard, Commons, 9 September 1886: https://api.parliament.uk/historic-hansard/commons/1886/sep/09/british-north-american-provinces-the
+70. Howard Corning (W): https://en.wikipedia.org/wiki/Howard_Corning
+71. H. A. Whitfield, *From American Slaves to Nova Scotian Subjects*, on Trenton: https://msa.maryland.gov/megafile/msa/speccol/sc5300/sc5339/000263/000000/000008/restricted/whitfield_nova_scotia.pdf
+72. Black Canadians (W): https://en.wikipedia.org/wiki/Black_Canadians
+73. "Cy McLean and the Trailblazers of Black Jazz", *Acadiensis*, research note, para. 25: https://journals.lib.unb.ca/Acadiensis/en/article/download/33335/1882529062?inline=1
+74. Newton LeGayet Mackay (W): https://en.wikipedia.org/wiki/Newton_LeGayet_Mackay
+75. *Daily Examiner* (Charlottetown), 26 May 1886: https://www.islandnewspapers.ca/sites/default/files/PDF_320000-329999/325947_PDF.pdf
+
 **Seen only in search summaries (†). Open these before relying on them:**
 
-- 1867 seat counts: https://en.wikipedia.org/wiki/Anti-Confederation_Party
 - 1935 federal results: https://en.wikipedia.org/wiki/Canadian_federal_election_results_in_Nova_Scotia
-- Corning's referendum motion: https://paperspast.natlib.govt.nz/newspapers/MT19230515.2.64
+- Corning's referendum motion: https://paperspast.natlib.govt.nz/newspapers/MT19230515.2.64; the amendment, as quoted in the Commons in 1926: https://www.lipad.ca/members/record/caf95693-3e52-4de2-93d7-a05d2dbc295f/6/
 - Innis's complementary report: a review in the *Canadian Journal of Economics and Political Science*, on cambridge.org
 - Blue Shirts in the Maritimes: https://www.jta.org/archive/fascisti-organized-in-canada-claim-25000-membership
 - W. H. Dennis: https://en.wikipedia.org/wiki/William_Henry_Dennis
@@ -616,20 +635,29 @@ All opened unless listed under "Seen only in search summaries".
 - Shubenacadie inquiry: https://activehistory.ca/blog/2015/09/30/facing-down-r-b-bennett/
 - School segregation: https://thecanadianencyclopedia.ca/en/article/racial-segregation-of-black-students-in-canadian-schools
 - Viola Desmond: https://archives.novascotia.ca/desmond/
-- Trenton, 1937: a study hosted by the Maryland State Archives, https://msa.maryland.gov/ (Whitfield, Nova Scotia; too large to open)
 - The trawler ban and the 1937 Lunenburg tie-up: search results only, no page settled on
 
 ## 12. Regions
 
-County figures are from the 1931 census as given in [60]. "Not found" means I could not get the county table.
+County figures are from the 1931 census. [65]
 
 | Region | Counties | 1931 population | Main town | Industry | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| **Cape Breton Island** | Cape Breton, Inverness, Richmond, Victoria | Cape Breton County not found; the other three 40,079; at least 105,000 in all (inference) | Sydney | Coal, steel, fish | Must be its own region: breakaway CBR |
-| **Halifax and the Eastern Shore** | Halifax, Guysborough | Not found; Halifax and Dartmouth alone 68,375 | Halifax | Port, navy, shipyard, fish | City itself is HFX; the shore can join the mainland |
-| **The North** | Cumberland, Colchester, Pictou, Antigonish | Cumberland 36,366; the rest not found | New Glasgow | Coal at Springhill and Stellarton, steel and railway cars at Trenton | Worth its own region if the map allows |
-| **Valley and Minas** | Kings, Annapolis, Hants | Kings 24,357, Hants 19,393; Annapolis not found | Kentville | Apples, farms, gypsum (**unverified**) | Combine with the South Shore |
-| **South and French Shore** | Lunenburg, Queens, Shelburne, Yarmouth, Digby | Lunenburg 31,674, Queens 10,612; the rest not found | Lunenburg, or Yarmouth by size | Schooner fishing, lumber, rum running | Combine with the Valley; heart of the repeal vote |
+| **Cape Breton Island** | Cape Breton, Inverness, Richmond, Victoria | 132,581 | Sydney | Coal, steel, fish | Must be its own region: breakaway CBR |
+| **Halifax and the Eastern Shore** | Halifax, Guysborough | 115,647 (Halifax County 100,204) | Halifax | Port, navy, shipyard, fish | City itself is HFX; the shore can join the mainland |
+| **The North** | Cumberland, Colchester, Pictou, Antigonish | 110,508 (Pictou 39,018, Cumberland 36,366) | New Glasgow | Coal at Springhill and Stellarton, steel and railway cars at Trenton | Worth its own region if the map allows |
+| **Valley and Minas** | Kings, Annapolis, Hants | 60,047 | Kentville | Apples, farms, gypsum (**unverified**) | Combine with the South Shore |
+| **South and French Shore** | Lunenburg, Queens, Shelburne, Yarmouth, Digby | 94,063 (Lunenburg 31,674) | Lunenburg, or Yarmouth by size | Schooner fishing, lumber, rum running | Combine with the Valley; heart of the repeal vote |
 
 **If only three pieces are possible:** Cape Breton, Halifax, and everything else, as the map plan already says. **If four:** split the North from the southwest. The line has meaning, because in 1886 it divided the counties
 that lived by the tariff from those that lived by the sea. [12]
+
+## Independent check
+
+A second reader checked the main claims against the sources on 22 December 2026.
+
+- **Confirmed at the source:** Macdonald, his cabinet and Covert in office; the 1931 population; Harrington as opposition leader; McLachlan's 5,365 votes, resignation and death; MacDonald and Stewart as party members; D. W. Morrison's offices; the dates of Hertzberg, Murray,
+  Chisholm, McLellan and Bullock; the killing of William Davis; the seats of 1867 [68] and of 1886 and 1887 [11][12]; the card count of 1934; the Sydney meeting of May 1886 in both sources.
+- **Corrected:** Cape Breton's population, from "at least 105,000, a fifth" to 132,581, a quarter; every county figure; provincial debt added; Corning's motion, which was amended; London's answer of 1886 added; the end of the two unions; Trenton, now supported.
+- **Still open:** the exact date of the Sydney meeting, and the original *Sydney Post* cutting; whether the Baddeck meeting was held; the date and vote on Corning's motion; Winks's own text on Trenton; anything on Mayor Cragg; the marks † and (unverified) that remain.
+- **Not checked again:** most of the economy section, the symbols, and the Mi'kmaw and residential school passages. Those need community sources before use.

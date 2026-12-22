@@ -47,15 +47,15 @@ There are darker matters, and they belong in the story. From 1928 a provincial l
 
 ### Leaders by ideology
 
-**Non-aligned (start): William Aberhart** (1878 to 1943). Born in Huron County, Ontario. He came to Calgary in 1910 and was principal of Crescent Heights High School from 1915 to 1935. He preached on the radio from 1925 and opened the Calgary Prophetic Bible Institute in 1927 [1]. He ran a party that had no formal leader and did not himself stand in August 1935. He took a seat without a contest that November [2][5] (W). He was a gifted organiser, a poor listener and hard to classify. His biographer sees ideas to the left of the socialists alongside a totalitarian streak [1]. Traits: *Radio Evangelist*, *The Unpaid Dividend*.
+**Non-aligned (start): William Aberhart** (1878 to 1943). Born on 31 December 1878 in Hibbert Township, Perth County, Ontario; the family later moved to Huron County [1]. He came to Calgary in 1910 and was principal of Crescent Heights High School from 1915 to 1935. He preached on the radio from 1925 and opened the Calgary Prophetic Bible Institute in 1927 [1]. He ran a party that had no formal leader and did not himself stand in August 1935. He took a seat without a contest that November [2][5] (W). He was a gifted organiser, a poor listener and hard to classify. His biographer sees ideas to the left of the socialists alongside a totalitarian streak [1]. Traits: *Radio Evangelist*, *The Unpaid Dividend*.
 
 **Non-aligned (successor): Ernest Manning** (1908 to 1996). He was the Institute's first graduate, in 1930, and Aberhart's right hand. He fell ill with tuberculosis early in 1937 [3] (W). In office he proved a cautious financial conservative [4]. He should be the "settle down" leader: orthodox money, good relations with investors, slow reform.
 
-**Democratic, centre-right: David Milwyn Duggan** (1879 to 1942). Welsh-born, mayor of Edmonton 1920 to 1923, Conservative leader and one of two Conservatives elected in 1935. He led his party into an alliance with the Liberals called the Unity League [26] (W). **William Howson** (1883 to 1952), Liberal leader from 1932 to 1936, is the alternative [27] (W).
+**Democratic, centre-right: David Milwyn Duggan** (1879 to 1942). Welsh-born, mayor of Edmonton 1920 to 1923, Conservative leader and one of two Conservatives elected in 1935. He led his party into an alliance with the Liberals called the Unity League [26] (W). **William Howson** (1883 to 1952), Liberal leader from 1932 to 1936, is the alternative, but only for a moment: Howson gave up the leadership on 2 March 1936 to become a judge [27] (W). Prefer Duggan.
 
-**Democratic, left: Chester Ronning** (1894 to 1984 **(dates unverified)**). Born in China to Norwegian American missionaries, principal of Camrose Lutheran College, elected in a 1932 by-election and an early voice for the Co-operative Commonwealth Federation (CCF). He lost in 1935 and led the Alberta CCF from 1940 to 1942 [29] (W). **William Irvine** (1885 to 1962), clergyman and journalist, was the first president of the Alberta CCF and lost his federal seat in 1935 [28] (W). For 1936 Irvine is the better leader and Ronning the better successor.
+**Democratic, left: Chester Ronning** (1894 to 1984). Born in China to Norwegian American missionaries, principal of Camrose Lutheran College, elected in a 1932 by-election and an early voice for the Co-operative Commonwealth Federation (CCF). He lost in 1935 and led the Alberta CCF from 1940 to 1942 [29] (W). **William Irvine** (1885 to 1962), clergyman and journalist, was the first president of the Alberta CCF and lost his federal seat in 1935 [28] (W). For 1936 Irvine is the better leader and Ronning the better successor.
 
-**Communist: Jan Lakeman** (1887 to 1956). Born in the Netherlands, a railway worker in Edmonton. He visited Moscow in 1929, lost his job and his union card, and turned to organising the unemployed. He led the provincial party in the 1930s and was its best vote-getter in 1935, with 1,096 votes [5][35][36] (W). **Bill Knight**, miner and mayor of Blairmore from 1933 to 1936, is the only Alberta Communist-backed politician who had actually governed anything [38][40].
+**Communist: Jan Lakeman** (1887 to 1956). Born in the Netherlands, a railway worker in Edmonton. He visited Moscow in 1929, lost his job and his union card, and turned to organising the unemployed. He led the provincial party in the 1930s and was its best vote-getter in 1935, with 1,096 votes [5][35][36] (W). **Bill Knight**, miner and mayor of Blairmore from 1933 to 1937 [98], is the only Alberta Communist-backed politician who had actually governed anything [38][40].
 
 **Fascist: nobody real fits, and none should be assigned.**
 
@@ -79,7 +79,7 @@ Proposal **(Alt-history)**: a faceless body, the **Provincial Credit Commission*
 
 - **Major C. H. Douglas** (1879 to 1952). The theorist. In May 1935 he signed himself chief reconstruction adviser to the Alberta government, the farmers' one [8]. Hire at a price: he quarrels with everyone. His antisemitism must be written into the event that brings him [1].
 - **L. D. Byrne** and **George Frederick Powell.** The two "experts" he sent in 1937. Powell was jailed and deported [17] (W).
-- **Solon Low** (1900 to 1962 **(death date unverified)**). Born at Cardston to Mormon settlers from the United States. Treasurer from 1937, sponsor of the press bill, later national party leader [30] (W).
+- **Solon Low** (1900 to 1962). Born at Cardston to Mormon settlers from the United States. Treasurer from 1937, sponsor of the press bill, later national party leader. Low made antisemitic statements in the 1940s, and publicly repudiated antisemitism in 1957 [30] (W) [58].
 - **Henry Wise Wood** (1860 to 1941). Missouri-born thinker of the United Farmers, president from 1916 to 1931 [24] (W).
 - **John Brownlee** (1884 to 1961). Premier from 1925 to 1934, able and cautious, ruined by a court case [23].
 - **Robert A. Brown.** Calgary promoter who bet that oil lay under Turner Valley's gas, and was right [46].
@@ -134,7 +134,7 @@ On 16 June 1936 Turner Valley Royalties No. 1 struck true crude oil beneath the 
 | 1935 | 1,263,510 | 1944 | 8,727,366 |
 | 1936 | 1,312,368 | 1945 | 7,979,786 |
 | 1937 | 2,749,085 | 1946 | 7,137,921 |
-| 1938 | 6,751,312 | 1947 | about 6.8 million (scan unclear) |
+| 1938 | 6,751,312 | 1947 | 6,770,471 |
 
 Four things matter for the design.
 
@@ -165,7 +165,7 @@ Two transcontinental railways met in Edmonton and one ran through Calgary [83] (
 
 ### Suggested game values
 
-- **Oil:** 1 at the start. An event in June 1936 opens a focus chain to 8, in line with the real rise of nearly eight times from 1935 to 1942. A conservation focus gives fewer barrels at once and keeps the field from declining.
+- **Oil:** 1 at the start. An event in June 1936 opens a focus chain to 8, in line with the real rise of about eight times from 1935 to 1942. A conservation focus gives fewer barrels at once and keeps the field from declining.
 - **Coal:** keep 5.
 - **Industry:** one civilian factory is fair. A second could be argued for Calgary. No military factory.
 - **Infrastructure:** 3 is fair for the south, too high for the north.
@@ -247,15 +247,17 @@ Turnout was 81.8 per cent [5] (W). In October Social Credit took 15 of Alberta's
 - **The Deutscher Bund.** An Edmonton group from February 1934. It had about 20 members in 1938 [70].
 - **The Métis association.** Formed in 1932. By 1933 it had about 1,200 members in 41 locals [61][62].
 
-### Blairmore, 1933 to 1936
+### Blairmore, 1933 to 1937
 
-Blairmore is a coal town in the Crowsnest Pass. After the strike of 1932, voters gave the town council and school board to a slate from the miners' union on 14 February 1933. Bill Knight became mayor. Turnout was 90 per cent, and the contest was close [38].
+Blairmore is a coal town in the Crowsnest Pass. After the strike of 1932, voters gave the town council and school board to a slate from the miners' union on 14 February 1933. Bill Knight became mayor. Turnout was 90 per cent [38]. Knight won by 463 votes to 380 [98].
 
-The council restored relief payments. It asked workers for five per cent of wages for an unemployment fund, taxed business and pedigree dogs, and gave schoolchildren a holiday on 7 November for the Russian Revolution [38][40]. It named the main street Tim Buck Boulevard, after the jailed Communist leader [40][41]. Opponents asked the province to replace it with an appointed administrator, and the province refused [40]. Most of the council was returned unopposed in 1935 [40].
+The council restored relief payments. It asked workers for five per cent of wages for an unemployment fund, taxed business and pedigree dogs, and gave schoolchildren a holiday on 7 November for the Russian Revolution [38][40]. It named the main street Tim Buck Boulevard, after the jailed Communist leader [40][41]. Opponents asked the province to replace it with an appointed administrator, and the province refused [40]. Most of the council was returned unopposed in 1935 [40]. The local paper said in January 1936 that the street was still Victoria Street on the town's records [98].
 
-It ended in small-town fashion. In 1936 Knight overspent his travel money on a congress in Toronto. His colleagues refused to cover it, and he was gone [38][40]. **Sources disagree on the end date.** The Canadian Encyclopedia keeps a radical council in office until 1939 [39]. Two local accounts end it in 1936 [38][40], which I follow.
+Then the mayor and the Communists fell out. Two later accounts say that Knight overspent on a congress in Toronto, that the council would not pay, and that this finished Knight in 1936 [38][40]. **The town's own newspaper shows that the end came later.** In January 1936 Knight, who had been a delegate to a Toronto conference against war and fascism, denied ever having been a Communist. In early February three seats were filled without a vote from an agreed list, two of them by merchants. Three Communists stayed on as councillors. On 17 February the council asked Knight to resign, and Knight refused [98].
 
-So on 1 January 1936 the red council is **in office**, and about to fall over an expense claim.
+Knight stayed mayor for the rest of 1936 and stood down only at the election of 8 February 1937. Even then the left did not lose. Enoch Williams, on the miners' union slate, won by 406 votes to 382, and the union slate took all three council seats [98]. That fits the Canadian Encyclopedia, which keeps a radical council in office until 1939 [39]. The paper was no friend of Knight, so treat its insults as opinion and its vote counts as fact.
+
+So on 1 January 1936 the red council is **in office**, and about to quarrel with its own mayor. It does not fall.
 
 ## 6. Timeline
 
@@ -282,20 +284,23 @@ So on 1 January 1936 the red council is **in office**, and about to fall over an
 | --- | --- |
 | 6 February 1936 | The new legislature sits [6] (W) |
 | 15 February 1936 | Ewing Commission signs its report [59] |
+| 17 February 1936 | Blairmore's council asks Mayor Knight to resign; Knight refuses [98] |
+| 2 March 1936 | Howson leaves the Liberal leadership for the bench [27] (W) |
 | February to April 1936 | Militia merged and cut [71] |
 | 1 April 1936 | **Default:** $3,200,000 of 6 per cent bonds not repaid [10] |
 | 3 April 1936 | Recall Act passes; voters may remove a member by petition [6] (W) |
 | 1 June 1936 | Interest on the provincial debt cut [11] |
 | 16 June 1936 | Turner Valley Royalties No. 1 strikes oil [45] |
-| August 1936 | Prosperity certificates issued [12][16] |
+| August 1936 | Prosperity certificates issued [12][16]; the province will not take them for most taxes [99] |
 | 1 November 1936 | Second default, $1,250,000 [12] |
 | December 1936 | British Social Credit leader John Hargrave visits, then leaves scornful [17] (W) |
+| 8 February 1937 | Union slate holds Blairmore; Enoch Williams succeeds Knight [98] |
 | March to April 1937 | Backbenchers' revolt; Social Credit Board created [17] (W) |
 | 2 June 1937 | Third default, $1,650,000 [13] |
 | August 1937 | Three bank control acts passed, then disallowed by Ottawa [17] (W) |
 | October 1937 | Press bill and two others held back by the lieutenant-governor; Recall Act repealed as it reached for Aberhart [6][17] (W) |
-| 1937 | Consent dropped for many sterilisations [55][56] |
-| 1938 | Courts strike down the three reserved bills; the *Edmonton Journal* is honoured by the Pulitzer board [17][18] (W) |
+| 1937 | Consent dropped for many sterilisations (day not found) [55][56] |
+| 4 March 1938 | Supreme Court strikes down the three reserved bills [96] (W); in the same year the *Edmonton Journal* is honoured by the Pulitzer board [17][18] (W) |
 | 1938 | Oil and gas conservation board; Treasury Branches open [2][48] |
 | 22 November 1938 | Métis settlements law [60] **(exact day from a secondary account)** |
 | 1939 | Indian Association of Alberta founded [65] |
@@ -311,17 +316,19 @@ So on 1 January 1936 the red council is **in office**, and about to fall over an
 
 The bonds were issued on 1 April 1921. Of the $3.2 million, $2.2 million had built government telephones [10]. Interest did not stop. It was halved: the 6 per cent issue due in November went on paying 3 per cent [12], and the 1937 issue fell from 4½ to 2¼ [13]. An Alberta court struck down the law that halved it in February 1937 [17] (W), yet about $3.4 million of the year's interest still went unpaid [19]. Holders in Canada, Britain and the United States formed a committee [11].
 
-Ottawa's offer of a loan came with a Loan Council that would have supervised provincial borrowing, and Alberta would not join **(newspaper summary, unverified)**. By 1938 the province was running a cash surplus, helped by the interest it was not paying [14][19].
+Ottawa's offer of a loan came with a Loan Council that would have supervised provincial borrowing, and Alberta would not join [95][99]. On the day, Aberhart denied ever having agreed to it, and said that a council might stop the province from refunding its whole debt at lower interest [99]. The sinking fund held only $550,000. The province had also stopped cashing its own savings certificates in August 1935, under the outgoing farmers' government [95]. By 1938 the province was running a cash surplus, helped by the interest it was not paying [14][19].
 
 ### Prosperity certificates
 
 About $239,000 of one-dollar notes went out in August 1936 [16] (W). The British government told Parliament of some 250,000 certificates [12]. The holder had to stick a one-cent stamp on the back every week. After two years the note would have paid for itself. The purpose was to make people spend quickly. This idea came from the German reformer Silvio Gesell, not from Douglas [16] (W).
 
-Many shops refused them. **Sources disagree** on whether the province took them for taxes. Wikipedia says no, without a source [16]. The British minister, using press reports, said that many had already come back as tax payments [12]. I would follow the minister. The scheme was dropped in about a year [16] (W).
+Many shops refused them, and so did the province. A minister had promised in June that they would be good for taxes. In August an *Edmonton Bulletin* columnist reported that the government would take them for nothing but the sales tax, while the city of Edmonton agreed to take them for water, light and telephone bills [99]. Aberhart's biographer says that government agencies would not accept them [1], and the CBC says the same of provincial beer stores [94]. The British minister, using press reports, said that many had come back as tax payments [12]. **Do not follow the minister on this.**
+
+The notes came back for a simpler reason. Shops and wholesalers could cash them at face value once a month. By the middle of September 1936, $144,280 of the $239,391 issued had been redeemed. The scheme ended in April 1937 [93].
 
 ### The backbenchers' revolt
 
-Aberhart had asked for eighteen months to bring in the dividend. On 28 February 1937 he told his radio audience that he had not done it. The new treasurer, Solon Low, then brought in an ordinary budget, soon called the "banker's budget". A group of his own members, usually counted at about 22, met at the Corona Hotel in Edmonton and refused to pass it. On 24 March an adjournment carried by 27 votes to 25 [17] (W).
+Aberhart had asked for eighteen months to bring in the dividend. On 28 February 1937 he told his radio audience that he had not done it. The new treasurer, Solon Low, then brought in an ordinary budget, soon called the "banker's budget". A group of his own members, counted at anything from five to 30 and most often at about 22, met at the Corona Hotel in Edmonton and refused to pass it. On 24 March an adjournment carried by 27 votes to 25 [17] (W).
 
 Aberhart gave way. On 13 April the Alberta Social Credit Act set up a board of five members, led by Glenville MacLachlan, with power to bring in experts. Douglas would not come. He sent Byrne and Powell, who asked every member to sign a pledge of loyalty [17] (W).
 
@@ -332,6 +339,8 @@ These are three different things. [CAN 5] mentions only the second group of laws
 1. **August 1937.** The Credit of Alberta Regulation Act, the Bank Employees Civil Rights Act and a change to the Judicature Act would have licensed bankers and closed the courts to them. The lieutenant-governor **signed** them. Ottawa then **disallowed** them, an old federal power to cancel a provincial law [17] (W).
 2. **October 1937.** A new credit bill, a very heavy bank tax, and the Accurate News and Information Act. This last would have forced newspapers to print government replies and name their sources. The lieutenant-governor **reserved** them: he withheld assent and sent them to Ottawa [17][18] (W).
 3. **1938.** The Supreme Court of Canada found the second group **beyond the province's powers** [17][18] (W).
+
+The Court also found that disallowance was still a valid federal power, and that the Alberta Social Credit Act itself went beyond what a province could do. That Act had been repealed, so the Privy Council in London did not rule on two of the bills [96] (W).
 
 Attorney General Hugill lost his post for telling the truth. The lieutenant-governor asked him if the August acts were constitutional, and he said no [31] (W).
 
@@ -362,7 +371,7 @@ Also in autumn 1937 a leaflet named "Bankers' Toadies" listed respectable men an
 
 Alberta passed the first Canadian law of this kind, on 21 March 1928. Its Eugenics Board started work in January 1929 [55]. **It was the UFA's law, not Social Credit's.** The United Farm Women campaigned for it. Reformers now honoured for winning votes for women supported it, among them Emily Murphy, Nellie McClung and Irene Parlby [55][56]. Liberals and Conservatives in the legislature opposed it [56] (W).
 
-At first the patient or a guardian had to agree. In 1937 the Social Credit government removed that need for people labelled "mentally defective". The minister was Wallace Cross [34][55]. The Board approved more than 4,700 cases, and more than 2,800 people were sterilised before the law was repealed in 1972 [56][57]. Most were women. Indigenous people were far over-represented [57]. John MacEachran, a philosopher at the University of Alberta, chaired the Board until 1965 [56] (W). In 1996 Leilani Muir won her case against the province [55].
+At first the patient or a guardian had to agree. In 1937 the Social Credit government removed that need for people labelled "mentally defective". The minister was Wallace Cross [34][55]. The law was amended again in 1942 **(from a search extract, unverified)**. The Board approved more than 4,700 cases, and more than 2,800 people were sterilised before the law was repealed in 1972 [56][57]. Most were women. Indigenous people were far over-represented [57]. John MacEachran, a philosopher at the University of Alberta, chaired the Board until 1965 [56] (W). In 1996 Leilani Muir won her case against the province [55].
 
 **In play:** the law should exist on day one as something the player inherits. Repeal should always be open, and cost some political power in 1936, because respectable opinion was behind it. Keeping or widening it must give no benefit of any kind: no stability, no manpower, no research. An event should be told from inside an institution.
 
@@ -411,7 +420,7 @@ It works better as **pressure inside Alberta**. Give Calgary its victory point. 
 
 **Blairmore does not hold up either.** A town council with a dog tax is not a republic. It is a fine event chain, and a foothold for the communist path.
 
-**The Métis settlements** are a serious modern government and should not be drawn as a breakaway. **Alberta itself leaving Confederation** is the real question. In 1935 Douglas argued that orthodox finance, not reform, was what drove places to secession [8]. No organised separatist party was found for 1936, so the idea should grow from play.
+**The Métis settlements** are a serious modern government and should not be drawn as a breakaway. **Alberta itself leaving Confederation** is the real question. In 1935 Douglas argued that orthodox finance, not reform, was what drove places to secession [8]. In January 1931 the United Farmers of Alberta voted a secession motion down by a very large majority [99]. No organised separatist party was found for 1936, so the idea should grow from play.
 
 ### Starting spirits
 
@@ -437,7 +446,7 @@ Paying the dividend raises Faith and burns Credit. Balancing the budget does the
 
 1. **Eighteen Months.** Starts the clock. Faith up.
 2. **Register for the Dividend.** The real covenant of 1936 [1]. Loyalty known; critics alarmed.
-3. **Prosperity Certificates.** A quick push to building, a loss of Credit [16].
+3. **Prosperity Certificates.** A quick push to building, a loss of Credit [16]. The government itself will not take them for most taxes, so they should fade within months [93][99].
 4. **Send for the Major.** Douglas comes, sends his men, or refuses.
 5. **The Social Credit Board.** Power leaves the cabinet [17].
 6. **Treasury Branches.** The part that lasted: a public bank under another name [2]. Permanent benefit.
@@ -460,7 +469,7 @@ Paying the dividend raises Faith and burns Credit. Balancing the budget does the
 
 ### Branch C: The Pass and the Square (communist)
 
-1. **Tim Buck Boulevard.** Blairmore's council survives its expenses scandal [40].
+1. **Tim Buck Boulevard.** Blairmore's council survives the break with its mayor, as it did in life [98].
 2. **One Union in the Pass.** Coal output down, then up.
 3. **Remember Market Square.** The unemployed organise [37].
 4. **A Popular Front with the Study Groups.** Real precedent: Communists handed out Social Credit pledges in 1937 [1].
@@ -522,7 +531,7 @@ With 17 provinces, three states are enough: **North** (Edmonton, the parkland an
 - **Relief numbers by head, and wheat figures for 1935.** Not found. Only spending is given.
 - **Ethnic origins, 1931.** Tables were behind blocked pages.
 - **Hutterite colonies in 1936.** Not found.
-- **Ottawa's side of the April 1936 default.** Only newspaper summaries. The Hansard of the Canadian House was not reached.
+- **Ottawa's side of the April 1936 default.** Only a policy paper [95] and newspapers [99]. The Hansard of the Canadian House was not reached.
 - **The books that matter were not read:** Alvin Finkel, Bob Hesketh, C. B. Macpherson, Janine Stingel's own text, and David Elliott's full biography.
 - **Lakeman's and Knight's own words.** Nothing found. Knight's dates of birth and death are unknown.
 - **Local fascists.** Looked for and not found beyond the Klan and the Bund. A weak negative.
@@ -624,3 +633,38 @@ Opened for this file unless noted. (W) is Wikipedia.
 90. (W) Military in Calgary: https://en.wikipedia.org/wiki/Military_in_Calgary
 91. Hearts of Iron IV 1.20 game files, history/states/470.
 92. "Co-operative Commonwealth Federation", Canadian Encyclopedia: https://www.thecanadianencyclopedia.ca/en/article/co-operative-commonwealth-federation
+93. J. P. Koning, Moneyness, "Alberta prosperity certificates" (cites Frank Coe's 1938 study): https://www.moneyness.ca/2015/05/alberta-prosperity-certificates-and.html
+94. CBC, *Canada: A People's History*: https://www.cbc.ca/history/EPISCONTENTSE1EP13CH3PA2LE.html
+95. Marc Joffe, *Provincial Solvency and Federal Obligations*, Macdonald-Laurier Institute, October 2012: https://www.macdonaldlaurier.ca/files/pdf/Provincial-Solvency-October-2012.pdf
+96. (W) Reference Re Alberta Statutes: https://en.wikipedia.org/wiki/Reference_Re_Alberta_Statutes
+97. Kyle Franz, MA thesis on Blairmore, University of Lethbridge (abstract only): https://opus.uleth.ca/handle/10133/530
+98. *The Blairmore Enterprise*, machine-read scans. 16 February 1933: https://archive.org/details/BME_1933021601 ; 31 January 1936: https://archive.org/details/BME_1936013101 ; 7, 14 and 21 February 1936: https://archive.org/details/BME_1936020701 , https://archive.org/details/BME_1936021401 , https://archive.org/details/BME_1936022101 ; 24 December 1936: https://archive.org/details/BME_1936122401 ; 5 and 12 February 1937: https://archive.org/details/BME_1937020501 , https://archive.org/details/BME_1937021201
+99. *The Edmonton Bulletin*, machine-read scans. 23 January 1931: https://archive.org/details/EDJ_1931012301 ; 1 April 1936: https://archive.org/details/EDJ_1936040101 ; 8, 15 and 19 August 1936 (opinion columns): https://archive.org/details/EDJ_1936080801 , https://archive.org/details/EDJ_1936081501 , https://archive.org/details/EDJ_1936081901
+
+## 13. Independent check
+
+A second reader checked the main claims against the cited sources and, where possible, a second one.
+
+**Confirmed**
+
+- The government: Aberhart sworn in on 3 September 1935, the 56 seats, Cockroft's resignation, and the careers of Manning, Duggan, Irvine, Lakeman, Reid and Brownlee.
+- The default of 1 April 1936: date, $3.2 million, 6 per cent, and $2.2 million for telephones. Also the two later defaults and the interest cut.
+- The laws of August and October 1937: which were signed and disallowed, which were reserved, and why Hugill went.
+- The oil table for every year from 1930 to 1946, the coal figures, and the strike of 16 June 1936. The table shows oil sold, not oil pumped.
+- The sterilisation law: assent on 21 March 1928, change in 1937, repeal in 1972. The two sources differ by a few cases on the totals.
+- Maloney's two convictions in 1933, the Klan charter of 1932, and the officers' dates.
+
+**Corrected**
+
+- Blairmore: Knight was mayor until February 1937, and the left kept the town after that. Franz's thesis abstract [97] also ends Knight's council in 1936, against the newspaper [98].
+- Prosperity certificates: the province refused them for most taxes. The file had said the reverse.
+- Aberhart's birthplace, the 1947 oil figure, and the date and reach of the Supreme Court judgment.
+- Howson's early exit, the dates for Ronning and Low, and the size of the 1937 revolt.
+
+**Still open**
+
+- The revolt of 1937 rests mostly on one Wikipedia article [17].
+- Who took the certificates rests on opinion columns, one biography and the CBC. No official ruling was found.
+- The day of the 1937 sterilisation amendment, and the text of the 1942 one.
+- The district commander at Calgary on 1 January 1936.
+- Not checked again: Griesbach, the Ewing Commission and Métis items, Davison and Clarke. The link in source 65 is dead.
