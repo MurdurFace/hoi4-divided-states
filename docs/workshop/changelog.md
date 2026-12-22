@@ -58,6 +58,9 @@ Paste the newest entry into the Workshop change notes box when uploading.
 - Michigan's history events for the Poole murder, General Wilson's death, Flint, the Overpass and Coughlin's
   broadcasts now belong to its tree, with a new event for the November 1936 election; Flint ends as the Sit-Down
   choice says. Frank Murphy can now lead Michigan, and Homer Martin and Arthur Lupp join its people.
+- Every state on the shared tree now meets the shared-tree standard. Delaware and the Navajo have their first
+  historical events (four each), and New Hampshire and Rhode Island two more. George Deatherage can lead a
+  fascist West Virginia, the Communist Party of Kentucky a communist one, and the Navajo gain three advisors.
 
 ## 0.9.0 - people and politics
 
