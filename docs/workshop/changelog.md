@@ -80,6 +80,10 @@ Paste the newest entry into the Workshop change notes box when uploading.
   its armour, bourbon and burley, and the neutrality of 1861. Its 0.9 events now belong to the tree.
 - West Virginia has its own focus tree: Kump's Statehouse, Johnson's Legion or Keeney's miners, Blair Mountain,
   Chemical Valley and the ordnance plant, and the Virginia debt and the road to the sea. Its 0.9 events now belong to it.
+- Indiana has its own focus tree: McNutt's one-term rule (Townsend, the Republicans, Paul the Fifth or Tyndall), the
+  Klan's remnant, Hapgood's Socialists, martial law at Terre Haute, Gary steel and the Ohio Valley.
+- Wisconsin has its own focus tree: One Party or Four (Forward Together, the Stalwarts, La Follette's National
+  Progressives, Immell, the Bund or the Federation), the milk strikes, Kohler, the Works Authority and Green Bay.
 
 ## 0.9.0 - people and politics
 
