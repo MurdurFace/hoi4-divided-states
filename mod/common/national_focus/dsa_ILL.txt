@@ -1,0 +1,1585 @@
+focus_tree = {
+	id = dsa_ill_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = ILL
+		}
+	}
+	default = no
+	reset_on_civilwar = no
+	initial_show_position = { focus = dsa_ill_after_the_stadium }
+
+	shared_focus = dsa_the_great_collapse
+	shared_focus = dsa_the_guard_answers_to_the_state
+	shared_focus = dsa_a_sovereign_state
+	shared_focus = dsa_ag_weather_the_storm
+	shared_focus = dsa_ag_keep_the_unions_forms
+	shared_focus = dsa_ag_our_rightful_borders
+	shared_focus = dsa_ag_lead_the_region
+	shared_focus = dsa_ag_look_to_our_neighbours
+
+	focus = {
+		id = dsa_ill_after_the_stadium
+		icon = GFX_goal_generic_national_unity
+		x = 7
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = dsa_ill_judges_veto
+		icon = GFX_focus_ARG_the_clean_election
+		x = 1
+		y = 1
+		cost = 5
+		prerequisite = { focus = dsa_ill_after_the_stadium }
+		mutually_exclusive = { focus = dsa_ill_gillespie focus = dsa_ill_organization focus = dsa_ill_union_progressives }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 20
+			modifier = { factor = 3 has_government = democratic }
+		}
+		completion_reward = {
+			add_popularity = { ideology = democratic popularity = 0.10 }
+			dsa_movements_boost_democratic = yes
+		}
+	}
+
+	focus = {
+		id = dsa_ill_downstate_rallies
+		icon = GFX_goal_generic_political_pressure
+		x = 1
+		y = 2
+		cost = 4
+		prerequisite = { focus = dsa_ill_judges_veto }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			add_stability = 0.03
+			add_political_power = 50
+			custom_effect_tooltip = dsa_tt_ill_primary
+		}
+	}
+
+	focus = {
+		id = dsa_ill_sales_tax_fund
+		icon = GFX_focus_CHL_strengthen_the_central_bank
+		x = 1
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_ill_downstate_rallies }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_ideas = dsa_ill_sales_tax_fund_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_ill_an_honest_payroll
+		icon = GFX_focus_ARG_alvears_democracy
+		x = 1
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_ill_sales_tax_fund }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_political_power = -50
+			add_stability = 0.05
+			dsa_machine_reform = yes
+			if = { limit = { has_idea = dsa_ill_springfield_city_hall_spirit } remove_ideas = dsa_ill_springfield_city_hall_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_ill_judges_republic
+		icon = GFX_focus_AFG_revive_the_1923_constitution
+		x = 1
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_ill_an_honest_payroll }
+		available = {
+			OR = {
+				date > 1936.11.4
+				has_country_flag = dsa_ill_horner_renominated
+			}
+			OR = {
+				has_government = democratic
+				democratic > 0.5
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_government = democratic } }
+				set_politics = { ruling_party = democratic elections_allowed = yes }
+			}
+			if = {
+				limit = {
+					has_character = dsa_ill_henry_horner
+					NOT = { has_country_flag = dsa_ill_stelle_governs }
+				}
+				promote_character = dsa_ill_henry_horner
+			}
+			add_ideas = dsa_ill_judges_republic_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_ill_union_of_equals
+		icon = GFX_focus_CHL_endorse_the_constitution
+		x = 1
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_ill_judges_republic }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			add_political_power = 50
+			every_country = {
+				limit = {
+					OR = { tag = MCH tag = WSC tag = IDN }
+					exists = yes
+				}
+				add_opinion_modifier = { target = ROOT modifier = dsa_ill_union_of_equals_op }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_ill_stelle_veterans
+		icon = GFX_focus_CHL_mobilize_the_veteran_legionaries
+		x = 3
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_ill_judges_republic }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			dsa_ill_john_stelle_arrives = yes
+			add_war_support = 0.03
+		}
+	}
+
+	focus = {
+		id = dsa_ill_organization
+		icon = GFX_focus_generic_military_dictatorship
+		x = 5
+		y = 1
+		cost = 5
+		prerequisite = { focus = dsa_ill_after_the_stadium }
+		mutually_exclusive = { focus = dsa_ill_gillespie focus = dsa_ill_judges_veto focus = dsa_ill_union_progressives }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 4 has_government = neutrality }
+			modifier = { factor = 3 has_country_flag = dsa_ill_bundesen_nominated }
+		}
+		completion_reward = {
+			add_popularity = { ideology = neutrality popularity = 0.10 }
+			dsa_movements_boost_neutrality = yes
+		}
+	}
+
+	focus = {
+		id = dsa_ill_precinct_captains
+		icon = GFX_focus_ARG_support_radical_nationalism
+		x = 5
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_ill_organization }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			dsa_machine_begin = yes
+			dsa_machine_feed = yes
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_ill_sanitary_district
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 5
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_ill_precinct_captains }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_political_power = 25
+			if = {
+				limit = { 1162 = { is_owned_and_controlled_by = ROOT } }
+				1162 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+			if = {
+				limit = { 395 = { is_owned_and_controlled_by = ROOT } }
+				395 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_ill_south_side_wards
+		icon = GFX_focus_AST_department_of_aboriginal_affairs
+		x = 7
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_ill_precinct_captains }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_to_variable = { var = dsa_mv_civil_rights value = 10 }
+			clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+			dsa_movements_update_drift = yes
+			add_stability = 0.03
+			add_popularity = { ideology = neutrality popularity = 0.05 }
+		}
+	}
+
+	focus = {
+		id = dsa_ill_license_the_books
+		icon = GFX_goal_generic_dangerous_deal
+		x = 5
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_ill_sanitary_district }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_political_power = 100
+			add_ideas = dsa_ill_syndicates_price_spirit
+			dsa_machine_feed = yes
+		}
+	}
+
+	focus = {
+		id = dsa_ill_mayor_takes_springfield
+		icon = GFX_focus_mex_jefe_maximo
+		x = 5
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_ill_license_the_books }
+		available = {
+			date > 1936.4.14
+			OR = {
+				has_government = neutrality
+				neutrality > 0.4
+				AND = {
+					has_country_flag = dsa_ill_bundesen_nominated
+					neutrality > 0.3
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			set_politics = { ruling_party = neutrality elections_allowed = no }
+			dsa_ill_edward_kelly_arrives = yes
+			promote_character = dsa_ill_edward_kelly
+			if = {
+				limit = { has_character = dsa_ill_henry_horner }
+				retire_character = dsa_ill_henry_horner
+			}
+			custom_effect_tooltip = dsa_tt_ill_horner_winnetka
+			add_ideas = dsa_ill_wards_commonwealth_spirit
+			dsa_machine_rule = yes
+			if = { limit = { has_idea = dsa_ill_springfield_city_hall_spirit } remove_ideas = dsa_ill_springfield_city_hall_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_ill_free_city_and_state
+		icon = GFX_goal_generic_construction2
+		x = 5
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_ill_mayor_takes_springfield }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			if = {
+				limit = { 1162 = { is_owned_and_controlled_by = ROOT } }
+				1162 = { add_extra_state_shared_building_slots = 2 }
+			}
+			add_stability = -0.03
+		}
+	}
+
+	focus = {
+		id = dsa_ill_union_progressives
+		icon = GFX_focus_generic_strike_at_democracy1
+		x = 9
+		y = 1
+		cost = 5
+		prerequisite = { focus = dsa_ill_after_the_stadium }
+		mutually_exclusive = { focus = dsa_ill_gillespie focus = dsa_ill_judges_veto focus = dsa_ill_organization }
+		available = {
+			has_idea = dsa_ill_springfield_city_hall_spirit
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 5 has_government = fascism }
+		}
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = 0.05 }
+			dsa_movements_boost_fascism = yes
+		}
+	}
+
+	focus = {
+		id = dsa_ill_america_first
+		icon = GFX_goal_generic_propaganda
+		x = 9
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_ill_union_progressives }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_political_power = 50
+			add_to_variable = { var = dsa_mv_far_right value = 5 }
+			clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+			dsa_movements_update_drift = yes
+		}
+	}
+
+	focus = {
+		id = dsa_ill_bund_money
+		icon = GFX_focus_CZE_unify_the_fascist_parties
+		x = 9
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_ill_america_first }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = 0.10 }
+			add_stability = -0.05
+		}
+	}
+
+	focus = {
+		id = dsa_ill_red_network
+		icon = GFX_focus_generic_strike_at_democracy2
+		x = 9
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_ill_bund_money }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_to_variable = { var = dsa_mv_industrial_unions value = -10 }
+			clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+			dsa_movements_update_drift = yes
+			add_popularity = { ideology = communism popularity = -0.05 }
+			add_ideas = dsa_ill_flight_from_chicago_spirit
+			custom_effect_tooltip = dsa_tt_ill_lasting
+		}
+	}
+
+	focus = {
+		id = dsa_ill_nationalist_state
+		icon = GFX_focus_ITA_generic_fascist_workers
+		x = 9
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_ill_red_network }
+		available = {
+			has_idea = dsa_ill_springfield_city_hall_spirit
+			OR = {
+				has_government = fascism
+				fascism > 0.3
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			set_politics = { ruling_party = fascism elections_allowed = no }
+			dsa_ill_newton_jenkins_arrives = yes
+			promote_character = dsa_ill_newton_jenkins
+			if = {
+				limit = { has_character = dsa_ill_henry_horner }
+				retire_character = dsa_ill_henry_horner
+			}
+			custom_effect_tooltip = dsa_tt_ill_horner_exile
+			add_ideas = dsa_ill_nationalist_state_spirit
+			dsa_machine_break = yes
+			if = { limit = { has_idea = dsa_ill_springfield_city_hall_spirit } remove_ideas = dsa_ill_springfield_city_hall_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_ill_party_guard
+		icon = GFX_focus_CHL_mobilize_the_veteran_legionaries
+		x = 9
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_ill_nationalist_state }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_MANPOWER }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			army_experience = 15
+			add_manpower = 2000
+			add_stability = -0.05
+			if = {
+				limit = { has_character = dsa_ill_george_mundelein }
+				retire_character = dsa_ill_george_mundelein
+			}
+			custom_effect_tooltip = dsa_tt_ill_mundelein
+		}
+	}
+
+	focus = {
+		id = dsa_ill_gillespie
+		icon = GFX_focus_generic_red_flags
+		x = 13
+		y = 1
+		cost = 5
+		prerequisite = { focus = dsa_ill_after_the_stadium }
+		mutually_exclusive = { focus = dsa_ill_judges_veto focus = dsa_ill_organization focus = dsa_ill_union_progressives }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 3
+			modifier = { factor = 5 has_government = communism }
+		}
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.05 }
+			dsa_movements_boost_communism = yes
+		}
+	}
+
+	focus = {
+		id = dsa_ill_south_side_councils
+		icon = GFX_focus_ITA_workers_unions
+		x = 13
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_ill_gillespie }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.05 }
+			add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+			clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+			dsa_movements_update_drift = yes
+		}
+	}
+
+	focus = {
+		id = dsa_ill_yards_and_mills
+		icon = GFX_focus_FIN_finnish_federation_of_trade_unions
+		x = 13
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_ill_south_side_councils }
+		available = {
+			date > 1937.1.1
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.10 }
+			add_stability = -0.05
+			add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+			clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+			dsa_movements_update_drift = yes
+		}
+	}
+
+	focus = {
+		id = dsa_ill_childs_district
+		icon = GFX_focus_GER_proletarian_dictatorship
+		x = 13
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_ill_yards_and_mills }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.10 }
+		}
+	}
+
+	focus = {
+		id = dsa_ill_workers_commonwealth
+		icon = GFX_focus_generic_red_flags
+		x = 13
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_ill_childs_district }
+		available = {
+			date > 1938.1.1
+			OR = {
+				has_government = communism
+				communism > 0.3
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			set_politics = { ruling_party = communism elections_allowed = no }
+			dsa_ill_morris_childs_arrives = yes
+			promote_character = dsa_ill_morris_childs
+			if = {
+				limit = { has_character = dsa_ill_henry_horner }
+				retire_character = dsa_ill_henry_horner
+			}
+			custom_effect_tooltip = dsa_tt_ill_horner_exile
+			dsa_machine_break = yes
+			if = { limit = { has_idea = dsa_ill_springfield_city_hall_spirit } remove_ideas = dsa_ill_springfield_city_hall_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_ill_councils_run_the_yards
+		icon = GFX_focus_NOR_a_resurgent_labor_movement
+		x = 13
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_ill_workers_commonwealth }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_ideas = dsa_workers_commonwealth_spirit
+			add_stability = -0.05
+		}
+	}
+
+	focus = {
+		id = dsa_ill_upstate_and_downstate
+		icon = GFX_goal_generic_national_unity
+		x = 19
+		y = 0
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_ill_negro_in_chicago
+		icon = GFX_goal_generic_scientific_exchange
+		x = 17
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_ill_upstate_and_downstate }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_political_power = 25
+			add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+			clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+			dsa_movements_update_drift = yes
+		}
+	}
+
+	focus = {
+		id = dsa_ill_strike_down_the_covenants
+		icon = GFX_focus_ARG_defense_and_democracy
+		x = 16
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_ill_negro_in_chicago }
+		mutually_exclusive = { focus = dsa_ill_boards_map }
+		available = {
+			NOT = { has_government = fascism }
+		}
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_MANPOWER }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_political_power = -50
+			add_stability = -0.03
+			add_manpower = 2000
+			add_to_variable = { var = dsa_mv_civil_rights value = 15 }
+			clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+			dsa_movements_update_drift = yes
+		}
+	}
+
+	focus = {
+		id = dsa_ill_boards_map
+		icon = GFX_focus_usa_honor_the_confederacy
+		x = 18
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_ill_negro_in_chicago }
+		mutually_exclusive = { focus = dsa_ill_strike_down_the_covenants }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 1 }
+		completion_reward = {
+			add_political_power = 50
+			add_to_variable = { var = dsa_mv_civil_rights value = -15 }
+			clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+			dsa_movements_update_drift = yes
+			add_ideas = dsa_ill_colour_line_spirit
+			custom_effect_tooltip = dsa_tt_ill_lasting
+		}
+	}
+
+	focus = {
+		id = dsa_ill_open_the_yards
+		icon = GFX_goal_generic_production
+		x = 16
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_ill_strike_down_the_covenants }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_timed_idea = { idea = dsa_ill_yards_open_spirit days = 365 }
+		}
+	}
+
+	focus = {
+		id = dsa_ill_crime_commission
+		icon = GFX_goal_generic_intelligence_exchange
+		x = 19
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_ill_upstate_and_downstate }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_political_power = -50
+			if = {
+				limit = { NOT = { has_idea = dsa_ill_syndicates_price_spirit } }
+				add_stability = 0.03
+			}
+			if = {
+				limit = { has_government = neutrality }
+				add_stability = -0.05
+			}
+			dsa_machine_expose = yes
+		}
+	}
+
+	focus = {
+		id = dsa_ill_egypt_asks
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 21
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_ill_upstate_and_downstate }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_stability = 0.02
+			if = {
+				limit = { 1163 = { is_owned_and_controlled_by = ROOT } }
+				1163 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_ill_bloody_williamson
+		icon = GFX_goal_generic_defence
+		x = 21
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_ill_egypt_asks }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_political_power = -25
+			add_to_variable = { var = dsa_mv_far_right value = -5 }
+			clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+			dsa_movements_update_drift = yes
+		}
+	}
+
+	focus = {
+		id = dsa_ill_coal_dust_and_steel
+		icon = GFX_focus_ITA_workers_unions
+		x = 26
+		y = 0
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_ill_back_the_progressives
+		icon = GFX_focus_NOR_a_resurgent_labor_movement
+		x = 24
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_ill_coal_dust_and_steel }
+		mutually_exclusive = { focus = dsa_ill_lewis_and_peabody focus = dsa_ill_state_coal_board }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_political_power = -25
+			add_popularity = { ideology = communism popularity = 0.03 }
+			add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+			clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+			dsa_movements_update_drift = yes
+			if = { limit = { has_idea = dsa_ill_mine_war_spirit } remove_ideas = dsa_ill_mine_war_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_ill_state_coal_board
+		icon = GFX_goal_generic_trade
+		x = 26
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_ill_coal_dust_and_steel }
+		mutually_exclusive = { focus = dsa_ill_back_the_progressives focus = dsa_ill_lewis_and_peabody }
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 15
+			modifier = { factor = 2 has_government = democratic }
+		}
+		completion_reward = {
+			add_political_power = -75
+			add_ideas = dsa_ill_coal_board_spirit
+			if = { limit = { has_idea = dsa_ill_mine_war_spirit } remove_ideas = dsa_ill_mine_war_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_ill_lewis_and_peabody
+		icon = GFX_goal_generic_construction
+		x = 28
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_ill_coal_dust_and_steel }
+		mutually_exclusive = { focus = dsa_ill_back_the_progressives focus = dsa_ill_state_coal_board }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_political_power = 50
+			add_ideas = dsa_ill_peabodys_peace_spirit
+			if = { limit = { has_idea = dsa_ill_mine_war_spirit } remove_ideas = dsa_ill_mine_war_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_ill_packinghouse_union
+		icon = GFX_focus_FIN_finnish_federation_of_trade_unions
+		x = 23
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_ill_back_the_progressives focus = dsa_ill_state_coal_board }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_stability = 0.03
+			add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+			clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+			add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+			clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+			dsa_movements_update_drift = yes
+		}
+	}
+
+	focus = {
+		id = dsa_ill_let_them_march
+		icon = GFX_goal_generic_improve_relations
+		x = 26
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_ill_coal_dust_and_steel }
+		mutually_exclusive = { focus = dsa_ill_police_line }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_political_power = -25
+			custom_effect_tooltip = dsa_tt_ill_march
+		}
+	}
+
+	focus = {
+		id = dsa_ill_police_line
+		icon = GFX_goal_generic_position_armies
+		x = 28
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_ill_coal_dust_and_steel }
+		mutually_exclusive = { focus = dsa_ill_let_them_march }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_ideas = dsa_ill_employers_peace_spirit
+			custom_effect_tooltip = dsa_tt_ill_police_line
+		}
+	}
+
+	focus = {
+		id = dsa_ill_steel_settlement
+		icon = GFX_goal_generic_trade
+		x = 26
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_ill_let_them_march }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_ideas = dsa_ill_steel_settlement_spirit
+			add_to_variable = { var = dsa_mv_industrial_unions value = 10 }
+			clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+			dsa_movements_update_drift = yes
+		}
+	}
+
+	focus = {
+		id = dsa_ill_crossroads_of_the_continent
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 46
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_reopen_the_mills }
+		allow_branch = {
+			original_tag = ILL
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			if = {
+				limit = { 1162 = { is_owned_and_controlled_by = ROOT } }
+				1162 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+			if = {
+				limit = { 395 = { is_owned_and_controlled_by = ROOT } }
+				395 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+			if = {
+				limit = { 1108 = { is_owned_and_controlled_by = ROOT } }
+				1108 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_ill_union_stock_yards
+		icon = GFX_goal_generic_consumer_goods
+		x = 46
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_ill_crossroads_of_the_continent }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_ideas = dsa_ill_hog_butcher_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_ill_insulls_wreckage
+		icon = GFX_goal_generic_construction2
+		x = 46
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_ill_union_stock_yards }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_political_power = -25
+			if = {
+				limit = { 1162 = { is_owned_and_controlled_by = ROOT } }
+				1162 = { add_extra_state_shared_building_slots = 1 }
+			}
+			if = {
+				limit = { 395 = { is_owned_and_controlled_by = ROOT } }
+				395 = { add_extra_state_shared_building_slots = 1 }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_ill_harvester_trucks
+		icon = GFX_focus_generic_truck
+		x = 48
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_reopen_the_mills }
+		allow_branch = {
+			original_tag = ILL
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 150 producer = ILL }
+		}
+	}
+
+	focus = {
+		id = dsa_ill_caterpillar_at_peoria
+		icon = GFX_goal_generic_army_motorized
+		x = 48
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_ill_harvester_trucks }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_tech_bonus = { name = dsa_ill_caterpillar bonus = 1.0 uses = 1 category = armor }
+		}
+	}
+
+	focus = {
+		id = dsa_ill_electro_motive
+		icon = GFX_goal_generic_production
+		x = 48
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_ill_caterpillar_at_peoria }
+		available = {
+			date > 1937.1.1
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_tech_bonus = { name = dsa_ill_electro_motive bonus = 0.5 uses = 1 category = industry }
+		}
+	}
+
+	focus = {
+		id = dsa_ill_south_works
+		icon = GFX_focus_IRQ_found_the_state_company_for_iron_and_steel
+		x = 50
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_reopen_the_mills }
+		allow_branch = {
+			original_tag = ILL
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			if = {
+				limit = { 1162 = { is_owned_and_controlled_by = ROOT } }
+				1162 = { add_resource = { type = steel amount = 4 } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_ill_rock_island_arsenal
+		icon = GFX_goal_generic_army_artillery
+		x = 52
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_reopen_the_mills }
+		allow_branch = {
+			original_tag = ILL
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = dsa_ill_rock_island bonus = 1.0 uses = 1 category = artillery }
+		}
+	}
+
+	focus = {
+		id = dsa_ill_western_cartridge
+		icon = GFX_goal_generic_small_arms
+		x = 52
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_ill_rock_island_arsenal }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = dsa_ill_western_cartridge bonus = 1.0 uses = 1 category = infantry_weapons }
+		}
+	}
+
+	focus = {
+		id = dsa_ill_east_alton_works
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 52
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_ill_western_cartridge }
+		available = {
+			date > 1940.1.1
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			if = {
+				limit = {
+					1108 = {
+						is_owned_and_controlled_by = ROOT
+						free_building_slots = { building = arms_factory size > 0 }
+					}
+				}
+				1108 = { add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+			}
+			else = {
+				random_owned_controlled_state = {
+					limit = { free_building_slots = { building = arms_factory size > 0 } }
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_ill_comptons_laboratory
+		icon = GFX_focus_ARG_universidad_de_buenos_aires
+		x = 54
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_state_university_research }
+		allow_branch = {
+			original_tag = ILL
+		}
+		available = {
+			date > 1938.1.1
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_tech_bonus = { name = dsa_ill_compton bonus = 1.0 uses = 1 category = nuclear }
+		}
+	}
+
+	focus = {
+		id = dsa_ill_chanute_field
+		icon = GFX_goal_generic_build_airforce
+		x = 69
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_the_guard_answers_to_the_state }
+		allow_branch = {
+			original_tag = ILL
+		}
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			air_experience = 25
+		}
+	}
+
+	focus = {
+		id = dsa_ill_technical_school
+		icon = GFX_focus_AST_no1_flying_training_school
+		x = 68
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_ill_chanute_field }
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_tech_bonus = { name = dsa_ill_technical_school bonus = 1.0 uses = 1 category = air_equipment }
+		}
+	}
+
+	focus = {
+		id = dsa_ill_scott_field
+		icon = GFX_goal_generic_air_fighter
+		x = 70
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_ill_chanute_field }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			if = {
+				limit = { 1108 = { is_owned_and_controlled_by = ROOT } }
+				1108 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_ill_municipal_airport
+		icon = GFX_focus_generic_aircraft_production
+		x = 72
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_ill_chanute_field }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			if = {
+				limit = { 1162 = { is_owned_and_controlled_by = ROOT } }
+				1162 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_ill_prairie_division
+		icon = GFX_focus_BRA_national_guard
+		x = 78
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_the_guard_answers_to_the_state }
+		allow_branch = {
+			original_tag = ILL
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			army_experience = 15
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 producer = ILL }
+		}
+	}
+
+	focus = {
+		id = dsa_ill_keep_the_colonel
+		icon = GFX_goal_generic_army_doctrines
+		x = 74
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_ill_prairie_division }
+		bypass = {
+			NOT = { has_character = dsa_ill_george_marshall }
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			add_political_power = -50
+			army_experience = 10
+			set_country_flag = dsa_ill_marshall_kept
+			custom_effect_tooltip = dsa_tt_ill_marshall
+		}
+	}
+
+	focus = {
+		id = dsa_ill_camp_grant
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 76
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_ill_prairie_division }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = dsa_ill_fighting_eighth
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 78
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_ill_prairie_division }
+		mutually_exclusive = { focus = dsa_ill_fold_the_eighth }
+		available = {
+			NOT = { has_government = fascism }
+		}
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_manpower = 1000
+			army_experience = 10
+			add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+			clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+			dsa_movements_update_drift = yes
+		}
+	}
+
+	focus = {
+		id = dsa_ill_fold_the_eighth
+		icon = GFX_goal_generic_army_doctrines
+		x = 80
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_ill_prairie_division }
+		mutually_exclusive = { focus = dsa_ill_fighting_eighth }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			army_experience = 5
+			add_stability = -0.02
+			add_to_variable = { var = dsa_mv_civil_rights value = -10 }
+			clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+			dsa_movements_update_drift = yes
+		}
+	}
+
+	focus = {
+		id = dsa_ill_fort_sheridan
+		icon = GFX_goal_generic_army_doctrines
+		x = 76
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_ill_prairie_division }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = dsa_ill_106th_cavalry
+		icon = GFX_goal_generic_cavalry
+		x = 80
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_ill_prairie_division }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			army_experience = 10
+			if = {
+				limit = { country_exists = MCH }
+				MCH = { add_opinion_modifier = { target = ROOT modifier = dsa_ill_cavalry_squadrons } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_ill_great_lakes_reopened
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		x = 82
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_the_guard_answers_to_the_state }
+		allow_branch = {
+			original_tag = ILL
+		}
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_MANPOWER }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			navy_experience = 25
+			add_manpower = 2000
+		}
+	}
+
+	focus = {
+		id = dsa_ill_prairie_field_army
+		icon = GFX_goal_generic_position_armies
+		x = 78
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_ill_fort_sheridan }
+		available = {
+			date > 1939.1.1
+		}
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_manpower = 5000
+			army_experience = 25
+		}
+	}
+
+	focus = {
+		id = dsa_ill_sixth_corps_area
+		icon = GFX_goal_generic_military_deal
+		x = 100
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_convene_the_conference }
+		allow_branch = {
+			original_tag = ILL
+		}
+		available = {
+			is_faction_leader = yes
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			army_experience = 15
+			every_country = {
+				limit = {
+					OR = { tag = MCH tag = WSC }
+					exists = yes
+				}
+				add_opinion_modifier = { target = ROOT modifier = dsa_ill_sixth_corps }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_ill_lakes_command
+		icon = GFX_goal_generic_military_deal
+		x = 100
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_ill_sixth_corps_area }
+		available = {
+			is_faction_leader = yes
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			every_country = {
+				limit = {
+					is_in_faction_with = ROOT
+					NOT = { tag = ROOT }
+				}
+				army_experience = 10
+			}
+			custom_effect_tooltip = dsa_tt_ill_members_xp
+		}
+	}
+
+	focus = {
+		id = dsa_ill_envoys_north
+		icon = GFX_goal_generic_improve_relations
+		x = 102
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_a_sovereign_state }
+		allow_branch = {
+			original_tag = ILL
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			every_country = {
+				limit = {
+					OR = { tag = MCH tag = WSC }
+					exists = yes
+				}
+				add_opinion_modifier = { target = ROOT modifier = dsa_ill_envoys }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_ill_green_bay_mediation
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 102
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_ill_envoys_north }
+		available = {
+			country_exists = WSC
+			country_exists = MCH
+			NOT = { has_global_flag = dsa_dsp_green_bay_settled }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			WSC = { country_event = { id = dsa_ill.7 days = 1 } }
+			custom_effect_tooltip = dsa_tt_ill_offer_green_bay
+		}
+	}
+
+	focus = {
+		id = dsa_ill_calumet_district
+		icon = GFX_goal_generic_trade
+		x = 104
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_ill_envoys_north }
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			if = {
+				limit = { country_exists = IDN }
+				IDN = { add_opinion_modifier = { target = ROOT modifier = dsa_ill_calumet } }
+			}
+			if = {
+				limit = { 1162 = { is_owned_and_controlled_by = ROOT } }
+				1162 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+			custom_effect_tooltip = dsa_tt_ill_no_claims
+		}
+	}
+
+	focus = {
+		id = dsa_ill_st_louis_gateway
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 104
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_ill_calumet_district }
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			if = {
+				limit = { country_exists = MSO }
+				MSO = { add_opinion_modifier = { target = ROOT modifier = dsa_ill_st_louis } }
+			}
+			if = {
+				limit = { 1108 = { is_owned_and_controlled_by = ROOT } }
+				1108 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_ill_keep_the_diversion
+		icon = GFX_goal_generic_defence
+		x = 106
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_a_sovereign_state }
+		mutually_exclusive = { focus = dsa_ill_water_treaty }
+		allow_branch = {
+			original_tag = ILL
+		}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_war_support = 0.03
+			every_country = {
+				limit = {
+					OR = { original_tag = CAN original_tag = QUE }
+					owns_state = 276
+				}
+				add_opinion_modifier = { target = ROOT modifier = dsa_ill_diversion_kept }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_ill_water_treaty
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 108
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_a_sovereign_state }
+		mutually_exclusive = { focus = dsa_ill_keep_the_diversion }
+		allow_branch = {
+			original_tag = ILL
+		}
+		available = {
+			any_country = {
+				OR = { original_tag = CAN original_tag = QUE }
+				owns_state = 276
+			}
+			NOT = { has_global_flag = dsa_fx_chicago_diversion_settled }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			every_country = {
+				limit = {
+					OR = { original_tag = CAN original_tag = QUE }
+					owns_state = 276
+				}
+				country_event = { id = dsa_ill.11 days = 1 }
+			}
+			custom_effect_tooltip = dsa_tt_ill_offer_canada
+		}
+	}
+
+	focus = {
+		id = dsa_ill_tribune_midwest
+		icon = GFX_goal_generic_neutrality_focus
+		x = 106
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_a_sovereign_state }
+		mutually_exclusive = { focus = dsa_ill_daily_news_world }
+		allow_branch = {
+			original_tag = ILL
+		}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_war_support = 0.05
+			if = {
+				limit = { country_exists = ENG }
+				ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_ill_tribune_cold } }
+			}
+			every_country = {
+				limit = {
+					is_in_faction_with = ROOT
+					NOT = { tag = ROOT }
+				}
+				add_opinion_modifier = { target = ROOT modifier = dsa_ill_tribune_council }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_ill_daily_news_world
+		icon = GFX_focus_ARG_american_allyship
+		x = 108
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_a_sovereign_state }
+		mutually_exclusive = { focus = dsa_ill_tribune_midwest }
+		allow_branch = {
+			original_tag = ILL
+		}
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			navy_experience = 10
+			if = {
+				limit = { country_exists = ENG }
+				ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_ill_daily_news } }
+			}
+			every_country = {
+				limit = {
+					OR = { original_tag = CAN original_tag = QUE }
+					owns_state = 276
+				}
+				add_opinion_modifier = { target = ROOT modifier = dsa_ill_daily_news }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_ill_seals_bargain
+		icon = GFX_focus_CHL_endorse_the_constitution
+		x = 95
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_recognise_washington }
+		allow_branch = {
+			original_tag = ILL
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_political_power = 50
+			if = {
+				limit = { country_exists = FED }
+				FED = {
+					add_to_variable = { var = dsa_fed_legitimacy value = 3 }
+					clamp_variable = { var = dsa_fed_legitimacy min = 0 max = 100 }
+				}
+			}
+			custom_effect_tooltip = dsa_tt_ill_fed_legit
+		}
+	}
+
+	focus = {
+		id = dsa_ill_lakes_answer
+		icon = GFX_focus_AST_defying_american_interference
+		x = 97
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_reject_washington }
+		allow_branch = {
+			original_tag = ILL
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_war_support = 0.03
+			every_country = {
+				limit = {
+					is_in_faction_with = ROOT
+					NOT = { tag = ROOT }
+				}
+				add_opinion_modifier = { target = ROOT modifier = dsa_ill_lakes_answer_op }
+			}
+			custom_effect_tooltip = dsa_tt_ill_members_opinion
+		}
+	}
+
+}
