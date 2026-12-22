@@ -191,12 +191,12 @@ map files, and two mods that change the same file cannot both load.
 | --- | --- | --- |
 | **1.0.1** | Repairs | The two fixes made after 0.10g and the independent Philippines, all built and not yet run; the five counted runs and the multiplayer test ([testing_1_0.md](testing_1_0.md)) |
 | **1.1** | The World Without America: the Pacific | Japan, the Philippines and China ([design/world.md](design/world.md)) |
-| **1.2** | Canada | Ten playable provinces, four with their own trees ([design/canada.md](design/canada.md)) |
+| **1.2** | Canada | Ten playable provinces, then twelve breakaways and free cities in updates to it, all with their own trees ([design/canada.md](design/canada.md)) |
 | **1.3** | The long game | Something to do after 1945 |
 | **1.4** | The World Without America: the rest | Britain, France, Germany, the Soviet Union, Mexico's AI and Latin America; historical or random AI |
 | **1.5** | Alaska, Hawaii and the Pacific islands | Their research is done, and they matter more once Japan has a policy in the Pacific |
 | **1.6** | The other half of the map | Focuses for the 23 states still on the shared tree |
-| **1.7** | New breakaways | Canada's breakaways and free cities; Superior, Franklin, Lincoln and Chicago; federations that can split |
+| **1.7** | New breakaways | Superior, Franklin, Lincoln and Chicago; federations that can split |
 | **2.0** | The Caribbean | Puerto Rico, Cuba, Hispaniola and the Canal |
 
 **1.4, historical or random AI,** is switched by the base game's "historical focuses" setting
