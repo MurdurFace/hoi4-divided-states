@@ -232,10 +232,12 @@ def build(c) -> None:
             "\tpicture = GFX_report_event_generic_rally", "\tis_triggered_only = yes",
             f"\timmediate = {{ set_country_flag = {{ flag = {p}_movement_demand_pending value = 1 days = 120 }} }}",
             "\toption = {", f"\t\tname = {eid}.a", "\t\tai_chance = { base = 30 }",
+            f'\t\tlog = "DSA-LOG [GetDateText] movement {mid} demand conceded in [ROOT.GetTag]"',
             f"\t\tset_politics = {{ ruling_party = {ideo} elections_allowed = {ELECTIONS[ideo]} }}",
             f"\t\t{p}_promote_real_leader = yes",   # the state's real leader for the new party (tools/characters.py)
             "\t}",
             "\toption = {", f"\t\tname = {eid}.b", "\t\tai_chance = { base = 70 }",
+            f'\t\tlog = "DSA-LOG [GetDateText] movement {mid} demand refused in [ROOT.GetTag]"',
             "\t\tadd_stability = -0.10",
             f"\t\tsubtract_from_variable = {{ var = {var(mid)} value = 15 }}",
             f"\t\tclamp_variable = {{ var = {var(mid)} min = 0 max = 100 }}",
