@@ -305,11 +305,7 @@ Leathernecks: 6, the tier 1 budget. Free war goals or claims: none from a focus;
 
 ## 7. Layout
 
-Columns as Pennsylvania sees them, left to right, with every pair on a row at least two columns apart: Harrisburg 0 to
-13, the General Who Said No 17 to 21, the Mill Gates 24 to 28, the Equal Rights Act 31 to 35, the kept economy moved
-right by 21 (39 to 51) with the Arsenal of the Commonwealth (54 to 60), the kept military moved right by 32 (68 to 78)
-with the Keystone Division (80 to 82) and League Island (86 to 92), the kept foreign policy moved right by 47 (96 to
-109) with the Delaware and the Ohio (111 to 115), and the agendas moved right by 55 (120 to 138).
+Placed by `tools/focus_layout.py` ([focus_layout.md](focus_layout.md)): 49 columns by 13 rows.
 
 ## 8. Decided
 

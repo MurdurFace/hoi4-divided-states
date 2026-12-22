@@ -290,12 +290,8 @@ medium that tier 2 asks.
 
 ## 7. Layout
 
-Columns as Washington sees them, left to right: The Landslide 0 to 15, Harness the Columbia 17 to 23, Who Speaks for
-Labor 25 to 29, East of the Mountains 32 to 36, the kept economy moved right by 22 (40 to 52), the kept military
-moved right by 18 (54 to 64; the navy at 64) with The Fleet in the Sound beside the navy (66 to 68) and The Three
-Posts and the Bombers (71 to 79), the kept foreign policy moved right by 34 (83 to 96, with The Shared Division under
-the conference at 84,3 and Alki and Our Own Way under the two answers to Washington) with Across the Water (98 to
-106), and the agendas moved right by 43 (108 to 126). Neighbours on a row stand at least two columns apart.
+Placed by `tools/focus_layout.py` ([focus_layout.md](focus_layout.md)): 44 columns by 14 rows.
+
 The Three Posts, Felts Field, Harness the Columbia, Who Speaks for Labor and East of the Mountains are roots of their
 own; The Fleet in the Sound hangs from The State Navy and Across the Water from A Sovereign State.
 

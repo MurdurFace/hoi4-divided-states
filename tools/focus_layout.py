@@ -43,11 +43,28 @@ def branches(focuses: dict[str, dict]) -> list[list[str]]:
 
 
 def draw(ids: list[str], focuses: dict[str, dict]) -> dict[str, tuple[int, int]]:
+    """One branch. Where two paths of different length meet and the line of the short one would pass through the long one, the
+    end of the short path moves down beside the end of the long one."""
+    sunk: dict[str, int] = {}
+    own = {i: focuses[i] for i in ids}
+    while True:
+        place = draw_once(ids, focuses, sunk)
+        new = {}
+        for p, _, _ in passes(own, place):
+            floor = min(place[i][1] for i in ids if p in parents(focuses[i])) - 1
+            if floor > place[p][1]:
+                new[p] = floor
+        if not new:
+            return place
+        sunk |= new
+
+
+def draw_once(ids: list[str], focuses: dict[str, dict], sunk: dict[str, int]) -> dict[str, tuple[int, int]]:
     """One branch: focus -> (column, row), from (0, 0). Siblings a later focus needs together (either of two choices leads
     on, or both do) form one group; every other focus hangs from the group of its lowest parent. Groups are placed as a
     tree: each over the middle of what hangs from it, and no part of one stands over or under a line of another."""
     top = min(focuses[i]["y"] for i in ids)
-    row = {i: focuses[i]["y"] - top for i in ids}
+    row = {i: max(focuses[i]["y"] - top, sunk.get(i, 0)) for i in ids}
     need = {i: [p for p in parents(focuses[i]) if p in row] for i in ids}
     for _ in ids:   # a focus stands below everything it needs
         for i in ids:
@@ -192,19 +209,18 @@ def stack(focuses: dict[str, dict], first: str, alternatives: list[set[str]]) ->
     return out
 
 
+def passes(focuses: dict[str, dict], place: dict[str, tuple[int, int]]) -> list[tuple[str, str, str]]:
+    """(from, to, the focus their line passes through)"""
+    at = {p: i for i, p in reversed(place.items())}
+    return [(p, i, at[(place[i][0], y)]) for i, f in focuses.items() for p in parents(f) if p in place and i in place
+            for y in range(place[p][1] + 1, place[i][1]) if (place[i][0], y) in at]
+
+
 def crossings(focuses: dict[str, dict], place: dict[str, tuple[int, int]]) -> list[str]:
     """Lines that pass through a focus on the way to another, for a person to look at."""
-    at = {}
-    for i, p in place.items():
-        at.setdefault(p, i)
-    out = []
-    for i, f in focuses.items():
-        for p in parents(f):
-            if p in place:
-                (_, y0), (x1, y1) = place[p], place[i]
-                out += [f"the line from {p} to {i} passes {at[(x1, y)]}" for y in range(y0 + 1, y1) if (x1, y) in at]
-                if y1 <= y0:
-                    out.append(f"{i} does not stand below {p}")
+    out = [f"the line from {p} to {i} passes {q}" for p, i, q in passes(focuses, place)]
+    out += [f"{i} does not stand below {p}" for i, f in focuses.items() for p in parents(f)
+            if p in place and place[i][1] <= place[p][1]]
     # Under each row, the lines across: two parents that share no child must not share a stretch.
     span: dict[int, list[tuple[int, int, str, set[str]]]] = {}
     for p, (x, y) in place.items():

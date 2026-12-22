@@ -4,13 +4,11 @@
 # effects. The Boston Navy Yard, Springfield Armory and Fort Devens are inherited federal installations
 # (data/installations.toml): the dsa_fi_open_* effects.
 #
-# Columns as Massachusetts sees them: Beacon Hill 0-14, the Bay State 17-21, the kept economy 24-36 (moved 6) with
-# Mill and Machine 39-48, the kept military 51-61 (moved 15) with the Yankee Division and Yards Without a Fleet 63-69,
-# the kept foreign policy 72-85 (moved 23) with the Confederation 87-91, the agendas 94-112 (moved 29). Neighbours on
-# a row stand at least two columns apart. States: 357 Greater Boston, 1175 the Old Colony, 1176 Central and Western
-# Massachusetts.
+# Placed by tools/focus_layout.py (docs/design/focus_layout.md): x and dx only order the focuses.
+# States: 357 Greater Boston, 1175 the Old Colony, 1176 Central and Western Massachusetts.
 
 [tree]
+layout = "stacked"   # placed by tools/focus_layout.py: x here only orders the focuses
 id = "dsa_mas_tree"
 tag = "MAS"
 initial = "dsa_mas_general_court_convenes"
@@ -890,7 +888,7 @@ x = 42
 y = 4
 requires = ["dsa_reopen_the_mills"]
 filters = ["INDUSTRY", "NAVY_XP"]
-ai = 10
+ai = 20
 reward = "dsa_fi_open_boston_navy_yard = yes"
 
 [[focus]]
@@ -1089,7 +1087,8 @@ desc = "The Charlestown yard learned to build destroyers in Dry Dock Two before 
 icon = "GFX_goal_generic_build_navy"
 x = 69
 y = 2
-requires = ["dsa_state_navy", "dsa_mas_charlestown_yard"]
+requires = ["dsa_state_navy"]
+available = "has_completed_focus = dsa_mas_charlestown_yard"
 filters = ["RESEARCH", "NAVY_XP"]
 ai = 8
 reward = """
@@ -1105,7 +1104,8 @@ icon = "GFX_goal_generic_navy_cruiser"
 x = 69
 y = 3
 cost = 15
-requires = ["dsa_mas_destroyers_from_charlestown", "dsa_mas_quincy_yard"]
+requires = ["dsa_mas_destroyers_from_charlestown"]
+available = "has_completed_focus = dsa_mas_quincy_yard"
 filters = ["RESEARCH", "NAVY_XP"]
 ai = 6
 reward = """
@@ -1139,8 +1139,9 @@ desc = "Sign the compact at Hartford, where New England's delegates met in 1814:
 icon = "GFX_goal_generic_alliance"
 x = 87
 y = 2
-requires = ["dsa_convene_the_conference", "dsa_mas_governors_conference"]
+requires = ["dsa_mas_governors_conference"]
 exclusive = ["dsa_mas_federal_new_england", "dsa_mas_massachusetts_primacy"]
+available = "has_completed_focus = dsa_convene_the_conference"
 filters = ["POLITICAL"]
 ai = 15
 reward = """
@@ -1160,10 +1161,11 @@ desc = "Propose a federal union at Hartford: an elected executive for all New En
 icon = "GFX_goal_generic_major_alliance"
 x = 89
 y = 2
-requires = ["dsa_convene_the_conference", "dsa_mas_governors_conference"]
+requires = ["dsa_mas_governors_conference"]
 exclusive = ["dsa_mas_council_of_governors", "dsa_mas_massachusetts_primacy"]
 filters = ["POLITICAL"]
 available = """
+has_completed_focus = dsa_convene_the_conference
 is_faction_leader = yes
 num_faction_members > 3
 """
@@ -1183,8 +1185,9 @@ desc = "Massachusetts has more people than the other five together, the yards, t
 icon = "GFX_goal_generic_political_pressure"
 x = 91
 y = 2
-requires = ["dsa_convene_the_conference", "dsa_mas_governors_conference"]
+requires = ["dsa_mas_governors_conference"]
 exclusive = ["dsa_mas_council_of_governors", "dsa_mas_federal_new_england"]
+available = "has_completed_focus = dsa_convene_the_conference"
 filters = ["POLITICAL", "WAR_SUPPORT"]
 ai = 4
 reward = """

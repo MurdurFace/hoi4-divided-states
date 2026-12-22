@@ -229,10 +229,7 @@ prepared-claims spirit (Muscle Shoals).
 
 ## 7. Layout
 
-Columns as Tennessee sees them, left to right, with every pair on a row at least two columns apart: The Boss and the
-Governor 0 to 15, The Franchise 17 to 23, the kept economy moved right by 15 (33 to 45) with Who Owns the River? beside
-it (49 to 60), the kept military moved right by 27 (63 to 73) with Volunteers (76 to 83), the kept foreign policy moved
-right by 42 (91 to 104) with Hull's Open Door (106 to 113), and the agendas moved right by 50 (115 to 133).
+Placed by `tools/focus_layout.py` ([focus_layout.md](focus_layout.md)): 45 columns by 13 rows.
 
 ## 8. Decisions taken in this design
 

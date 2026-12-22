@@ -285,11 +285,7 @@ plentiful (the Compact, envoys, two offers and the river), as tier 4 asks.
 
 ## 7. Layout
 
-Columns as Utah sees them, left to right: Capitol and Temple 0 to 15, Bread for Zion 17 to 21, Price and Helper 24 to
-28, Saint and Gentile 30 to 38, the kept economy moved right by 23 (41 to 53, with A Mining Boom at 53) with the
-Treasure House beside it (55 to 63), the kept military moved right by 30 (66 to 76; the hidden navy holds 76) with the
-Legion (78 to 86), the kept foreign policy moved right by 40 (89 to 102; The Bank of the Compact sits under the
-conference at 90) with the Old Borders (104 to 110), and the agendas moved right by 48 (113 to 131).
+Placed by `tools/focus_layout.py` ([focus_layout.md](focus_layout.md)): 47 columns by 13 rows.
 
 ## 8. Where Utah meets the other trees
 

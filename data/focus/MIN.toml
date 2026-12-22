@@ -1,16 +1,14 @@
 # The Minnesota focus tree. Design, sources and layout: docs/design/MIN_tree.md, citing docs/research/us/MIN.md. Rules:
 # docs/standards.md. The format is described at the top of data/focus/TEX.toml.
 #
-# Columns as Minnesota sees them: After Olson 0-15, The North Star 17-23, The Range 25-32, the kept economy 35-47
-# (moved 17) with Mill City 49-55, the kept military 58-68 (moved 22; the hidden air service and navy hold 62 and 68)
-# with Guard of the North 70-76 and Holman Field 78-82, the kept foreign policy 85-98 (moved 36) with the Cooperative
-# Commonwealth 100-108, the agendas 111-129 (moved 46). Neighbours on a row stand at least two columns apart.
+# Placed by tools/focus_layout.py (docs/design/focus_layout.md): x and dx only order the focuses.
 #
 # Every change of government waits for Olson's death (data/events/MIN.toml, event 2, which sets dsa_min_olson_dead).
 # Petersen, Benson and Stassen are advisors at the start: the focus or event that makes one governor removes his
 # advisor role and gives him a leader role, as New York's tree does for La Guardia.
 
 [tree]
+layout = "stacked"   # placed by tools/focus_layout.py: x here only orders the focuses
 id = "dsa_min_tree"
 tag = "MIN"
 initial = "dsa_min_skippers_last_year"
@@ -1608,9 +1606,12 @@ desc = "The 34th Division's four states trained together before the Union fell. 
 icon = "GFX_goal_generic_military_deal"
 x = 100
 y = 3
-requires = ["dsa_min_holiday_across_the_line", "dsa_convene_the_conference"]
+requires = ["dsa_min_holiday_across_the_line"]
 filters = ["INTERNATIONAL_TRADE", "MANPOWER"]
-available = "is_faction_leader = yes"
+available = """
+has_completed_focus = dsa_convene_the_conference
+is_faction_leader = yes
+"""
 ai = 10
 reward = """
 army_experience = 10

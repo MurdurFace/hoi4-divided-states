@@ -293,12 +293,7 @@ or claims: none.
 
 ## 7. Layout
 
-Columns as Illinois sees them, left to right, with every pair on a row at least two columns apart: Springfield and City
-Hall 0 to 15, Upstate and Downstate 16 to 21, Coal Dust and Steel 23 to 28, the kept economy moved right by 14 (32 to
-44; its oil and mining focuses, hidden by their traits, still hold column 44) with Hog Butcher beside it (46 to 54),
-the kept military moved right by 20 (56 to 66; the hidden navy holds 66) with Chanute Field (68 to 72) and the Arsenal
-on the Prairie (74 to 82), the kept foreign policy moved right by 35 (84 to 97) with the Great
-Lakes Council (100 to 108), and the agendas moved right by 46 (111 to 129).
+Placed by `tools/focus_layout.py` ([focus_layout.md](focus_layout.md)): 50 columns by 13 rows.
 
 ## 8. Where Illinois meets the other 0.10 and 0.11 trees
 

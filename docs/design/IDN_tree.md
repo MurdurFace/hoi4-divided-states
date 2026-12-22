@@ -268,11 +268,7 @@ doctrine, artillery, and the Allison test's air experience is not counted). Free
 
 ## 7. Layout
 
-Columns as Indiana sees them, every pair on a row at least two apart: The One-Term Rule 0 to 15, The Klan's Shadow 17
-to 21, Martial Law at Terre Haute 24 to 29, the kept economy moved right by 14 (32 to 44) with Steel, Engines and
-Wheels 46 to 54, the kept military moved right by 20 (56 to 66) with Stout Field 68 to 71 and the Cyclone Division 73
-to 79, the kept foreign policy moved right by 35 (84 to 97) with the Ohio Valley 100 to 106, and the agendas moved
-right by 46 (111 to 129). The same frame as Illinois.
+Placed by `tools/focus_layout.py` ([focus_layout.md](focus_layout.md)): 49 columns by 13 rows.
 
 ## 8. Where Indiana meets other trees and mechanics
 

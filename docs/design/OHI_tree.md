@@ -282,11 +282,7 @@ focus; the two-Union crisis gives its war goals through the existing event.
 
 ## 7. Layout
 
-Columns as Ohio sees them, left to right, with every pair on a row at least two columns apart: the Statehouse 0 to
-15, the Tree Surgeon 17 to 21, Where the Guard Goes 23 to 29, the kept economy moved right by 14 (32 to 44) with
-the Arsenal of the Lakes beside it (46 to 52), the kept military moved right by 20 (56 to 66) with Wright Field (68
-to 72) and the Buckeye Division (74 to 78), the kept foreign policy moved right by 33 (82 to 95) with the Toledo
-Strip (97 to 99) and the Columbus Restoration (102 to 110), and the agendas moved right by 48 (113 to 131).
+Placed by `tools/focus_layout.py` ([focus_layout.md](focus_layout.md)): 43 columns by 14 rows.
 
 ## 8. Changes elsewhere
 

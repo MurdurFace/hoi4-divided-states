@@ -275,11 +275,7 @@ fighters), the tier 2 budget. Free war goals or claims: none.
 
 ## 7. Layout
 
-Columns as Missouri sees them, left to right, with every pair on a row at least two columns apart: The Boss's Capitol
-0 to 15, Three Missouris 17 to 26, the kept economy moved right by 16 (34 to 46) with Gateway to the West (48 to 56),
-the kept military moved right by 22 (58 to 68) with Lambert Field (70 to 74) and the Army of the Gateway (76 to 84),
-the kept foreign policy moved right by 37 (86 to 99) with The Missouri Valley (101 to 111), and the agendas moved right
-by 48 (113 to 131).
+Placed by `tools/focus_layout.py` ([focus_layout.md](focus_layout.md)): 57 columns by 11 rows.
 
 ## 8. Machine politics
 

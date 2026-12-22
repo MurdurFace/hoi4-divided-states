@@ -284,11 +284,7 @@ claims: none; one prepared-claims spirit (West Florida).
 
 ## 7. Layout
 
-Columns as Alabama sees them, left to right, with every pair on a row at least two columns apart: Here We Rest 0 to
-15, The Franchise 17 to 23, The Miners and the Mills 25 to 31, the kept economy moved right by 15 (33 to 45) with
-Steel, Power and Powder beside it (47 to 58), the kept military moved right by 27 (63 to 71) with The Maxwell School
-(76 to 88), the kept foreign policy moved right by 42 (91 to 104) with The Heart of Dixie (106 to 112), and the
-agendas moved right by 50 (115 to 133).
+Placed by `tools/focus_layout.py` ([focus_layout.md](focus_layout.md)): 38 columns by 15 rows.
 
 ## 8. Decisions taken in this design
 

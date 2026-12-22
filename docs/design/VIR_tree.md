@@ -307,12 +307,7 @@ routes to the shared prepared-claims spirit (the oyster beds, 1863), within the 
 
 ## 7. Layout
 
-Columns as Virginia sees them, left to right, with every pair on a row at least two columns apart: The Nod 0 to 13,
-the Colour Line 17 to 23, Hard Times 25 to 31, the kept economy moved right by 15 (33 to 45; its hidden mining and oil
-focuses still hold column 45) with Pay As You Go, or Not beside it (47 to 53), the kept military moved right by 20 (56
-to 66) with Langley Field in the hidden air service's column (60), Keys to the Atlantic beside the kept navy (68 to 72)
-and the Stonewall Brigade (74 to 78), the kept foreign policy moved right by 33 (82 to 95) with the Old Dominion's
-Borders (97 to 105), and the agendas moved right by 43 (108 to 126).
+Placed by `tools/focus_layout.py` ([focus_layout.md](focus_layout.md)): 51 columns by 11 rows.
 
 ## 8. Shared mechanics
 
