@@ -842,10 +842,12 @@ decided: a stake ladder keeps its exception to A3, so a winner that took one run
   the next after `rematch_days`, as before. A draw, a compact, an award or a claim given way to reopens as in 0.6.
 - **Overrun** (B2, after the fifth 0.9 run): when an AI state capitulates to an AI state in a war between states, a
   dispute war or any other, the winner annexes it if the war ended in an overrun: the winner holds the loser's capital
-  and more than half its regions, the loser has no more than `annex_max_states` (3) regions, and the winner's
-  stability is above `annex_min_stability` (0.5). It is measured at capitulation, before the peace hands occupied
-  regions back, and costs the winner `annex_stability_cost` (0.05) stability. Anything short of an overrun ends as
-  before, with the dispute lost and a white peace. A human player's state is never annexed this way.
+  and more than half its regions, and the loser has no more than `annex_max_states` (3) regions. It is measured at
+  capitulation, before the peace hands occupied regions back, and costs the winner `annex_stability_cost` (0.05)
+  stability. Anything short of an overrun ends as before, with the dispute lost and a white peace. A human player's
+  state is never annexed this way. A stability floor for the winner was tried and dropped in testing: a state that
+  has just fought a war is rarely above half, so it blocked nearly every annexation. The victor of a war outside the
+  disputes is the state holding the loser's capital.
   This replaced B1, a count of capitulations from 1940 that offered the winner a subject at the second and
   annexation from the third: the count was invisible in play, and it ignored how the war had gone.
 - **The Compact stands aside** (C1): when a dispute war starts with a Compact member as a party, the member leaves the
