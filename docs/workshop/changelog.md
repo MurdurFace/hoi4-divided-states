@@ -4,102 +4,54 @@ Paste the newest entry into the Workshop change notes box when uploading.
 
 ## 0.10.0 (draft, untested)
 
-- New York has its own focus tree. Four roads out of a divided Albany: Lehman's Empire State, ending in a choice
-  between keeping the banker governor and handing the state to La Guardia's Fusion; Tammany back from the dead under
-  Al Smith, closing Dewey's office and governing through authorities; Generoso Pope's National State, which costs the
-  city its shopkeepers and professors; and the councils of the garment district and the waterfront. Around them:
-  the Harlem commission's report to publish or shelve, the city's charter against the upstate Assembly, Robert Moses
-  and his authorities, the gold under Liberty Street, the Navy Yard, Grumman and Schenectady, a New York Guard with
-  the Harlem Hellfighters, and a harbour compact for New Jersey to sign or refuse. The Luciano trial and the American
-  Labor Party now play out inside the tree.
-- Machine politics. Tammany, Pendergast's Kansas City, Hague's Jersey City and Crump's Memphis run as living
-  organisations with a strength and an exposure. A strong machine pays in political power and stability and asks
-  for jobs, contracts and turnout in return; refuse too often and it starves. Inquiries, merit rules and
-  indictments expose it, and a machine whose exposure outruns its strength breaks. Feed the Organisation begins
-  the machine in any state that has one; civil service reform and honest elections work against it.
-- Pennsylvania has its own tree: 74 focuses on the Keystone State in the year the federal government fell apart.
-  George Earle's Democrats face a Republican state senate that blocks the Little New Deal until an election or a
-  broken majority lets it through; Joseph Pew's manufacturers can take the state for the open shop and the tariff;
-  the Socialists of Reading and James Maurer's federation can turn the valleys into a cooperative commonwealth;
-  and the Khaki Shirts and the Bund can try their luck in the mill towns. Smedley Butler waits at Newtown Square,
-  the general who told Congress of the men who came to ask him to march on Washington, and he may be asked again.
-  The steel towns, the coal and iron police, the Equal Rights Act of 1935, the steel strike at Johnstown, the
-  turnpike, Bethlehem's armour, Baldwin's locomotives, the Guard's Keystone Division and the Delaware compacts
-  with New Jersey and the Ohio river towns each have their branch. Fourteen events, among them the November
-  election, the St. Patrick's Day flood, the mill gates at Johnstown and the visitor at Newtown Square.
-- Inherited federal installations. Seventeen navy yards, arsenals, army posts, depots and air fields left behind
-  when Washington could no longer pay for them, from the Philadelphia Navy Yard and Frankford Arsenal to Norfolk,
-  Puget Sound, Rock Island, Fort Knox and Fort Sam Houston. A state that holds one can reopen it for political
-  power and an upkeep in money and goods, for dockyard output, arsenal output, army or air experience; lay it up
-  again when the budget is short; or strip it for what it is worth, for good. The shared focus on federal
-  installations reopens every site the state holds at once.
-- Pennsylvania's historical events from 0.9 are now part of its tree: the St. Patrick's Day flood and the steel
-  organising drive fire from the tree's own events, and its real people arrive through its focuses.
-- Illinois has its own focus tree. Governor Horner and Mayor Kelly's machine are at war inside one party, and the
-  April 1936 primary is the first battle: take the Judge's Republic with the sales tax, an honest payroll and
-  downstate's votes, let the Organization take Springfield and run the state from City Hall, or watch the left rise
-  from the Progressive Miners and the South Side, or Jenkins's Nationalists grow out of the quarrel, the weakest and
-  costliest road of all. Settle the downstate mine war for the Progressives, with a state coal board or with Lewis and
-  Peabody; decide before Memorial Day 1937 whether the police let the steel strikers march. Chicago's rails, the
-  Stock Yards, the South Works, Harvester, Caterpillar, Rock Island and East Alton, Compton's laboratory, Chanute and
-  Scott Fields, the Prairie Division and the Fighting Eighth, and whether Colonel Marshall stays. As leader of the
-  Great Lakes Council, Illinois can turn the old Sixth Corps Area into the Council's command, mediate Green Bay between
-  Wisconsin and Michigan, offer Canada a treaty over the Chicago diversion or keep the canal flowing, and choose
-  between the Tribune's Midwest and the Daily News's friends abroad.
-- Michigan has its own focus tree: 79 focuses of its own beside the kept economy, Guard and foreign branches. Four
-  political paths (Frank Murphy's People's Governor, Henry Ford's Peninsular State, Royal Oak's Christian Corporate
-  State under Harry Bennett, Weinstone's plant committees), Fitzgerald's own governorship, the Sit-Down (keep the Guard
-  between the sides, the companies' way or the plant committees, then settle with Chrysler and Ford), the radio priest
-  and the Black Legion, the Motor City (Knudsen, the Rouge, Dow, Packard, the tank arsenal and Willow Run), the Upper
-  Peninsula's ore and copper and the Soo Locks, Selfridge Field and the Red Arrow, and Tuebor: the Toledo Strip, Green
-  Bay, the Chicago diversion, the Windsor crossing, the distillers' claims and Michigan's place in the Great Lakes
-  Council. A fourth starting spirit, Hooded Men. Michigan still answers Ohio's Lake Erie commission, and can offer its
-  own.
-- Michigan's history events for the Poole murder, General Wilson's death, Flint, the Overpass and Coughlin's
-  broadcasts now belong to its tree, with a new event for the November 1936 election; Flint ends as the Sit-Down
-  choice says. Frank Murphy can now lead Michigan, and Homer Martin and Arthur Lupp join its people.
-- Washington no longer invites a state into the Union Compact while it is at war with another state, which pulled
-  the whole Compact into that state's war.
-- Every state on the shared tree now meets the shared-tree standard. Delaware and the Navajo have their first
-  historical events (four each), and New Hampshire and Rhode Island two more. George Deatherage can lead a
-  fascist West Virginia, the Communist Party of Kentucky a communist one, and the Navajo gain three advisors.
-- California has its own tree: Merriam's Republicans to the 1938 election (Olson or Warren), Hiram Johnson's
-  Commonwealth, the growers and the Bund, or the waterfront. Keep the battle line or lay it up; side with the
-  longshoremen or the employers; close the state lines or open camps; EPIC or the Bank of America; talk or stand at
-  Parker Dam. Its 0.9 events now belong to the tree.
-- Virginia has its own focus tree. Harry Byrd's Organization runs on the shared machine: the Compensation Board, the
-  courthouse rings and Byrd in the chair, against Price's antis, Cox's Anglo-Saxon Clubs and the Richmond stemmers.
-  The poll tax costs manpower and research until reform repeals it. Pay as you go or bonds for the roads, Newport
-  News's empty ways, the Navy Yard, Langley, Quantico, Fort Monroe and Fort Myer, and compacts for the oyster beds and
-  West Virginia's coal. Its 0.9 events now belong to the tree.
-- Tennessee has its own focus tree: Browning, the fusion ticket or Crump's organisation in Nashville, the poll tax
-  repealed or made permanent, Cove Creek built with no TVA, Muscle Shoals shared, bought or claimed, Hull's open door.
-- Alabama has its own focus tree: Graves's coalition against the Big Mules, the 1901 constitution torn up or made
-  worse, Birmingham's cold furnaces and TCI, Muscle Shoals, the Tactical School at Maxwell, Scottsboro and Tuskegee.
-- Kentucky has its own focus tree: Chandler's reorganisation or Rhea's courthouse rings, Bloody Harlan, Fort Knox and
-  its armour, bourbon and burley, and the neutrality of 1861. Its 0.9 events now belong to the tree.
-- West Virginia has its own focus tree: Kump's Statehouse, Johnson's Legion or Keeney's miners, Blair Mountain,
-  Chemical Valley and the ordnance plant, and the Virginia debt and the road to the sea. Its 0.9 events now belong to it.
-- Indiana has its own focus tree: McNutt's one-term rule (Townsend, the Republicans, Paul the Fifth or Tyndall), the
-  Klan's remnant, Hapgood's Socialists, martial law at Terre Haute, Gary steel and the Ohio Valley.
-- Wisconsin has its own focus tree: One Party or Four (Forward Together, the Stalwarts, La Follette's National
-  Progressives, Immell, the Bund or the Federation), the milk strikes, Kohler, the Works Authority and Green Bay.
-- Minnesota has its own tree: Olson dies in August 1936, and Benson, Petersen, Stassen, Shipstead, Riley or the Range
-  halls inherit his Farmer-Labor state, while the Mesabi ore is leased, seized or left to the steel trust.
-- Montana has its own tree: Ayers, Wheeler, Ford, Thorkelson or Dunne decide what to do about the Anaconda Company,
-  while the state builds Fort Peck dam itself and settles with the tribes or sells off their land.
-- Missouri has its own focus tree: Stark or Pendergast's Organization after Park, the Bootheel croppers and Gaines,
-  the St. Louis plants and Lambert Field, and the Missouri Valley Pact with offers to settle Kansas City and the Bootheel.
-- Oklahoma has its own focus tree: Marland's statehouse war ending with Lee, Murray or worse, proration by compact or
-  decree, the colour line and the Five Tribes, the Dust Bowl, Fort Sill's guns and free bridges on the Red River.
-- Massachusetts has its own tree, the New England tree: Curley's machine or the Yankee Republicans, Coughlin's Union
-  Party, Moran's Christian Front or the mill towns; the mills, the yards, Springfield Armory, and the Hartford Compact.
-- New Jersey has its own tree: Hoffman, the Clean Government reformers, Hague's Organization, the Bund and the Klan, or
-  the Workers' Alliance; the yards at Camden and Kearny, Picatinny, Lakehurst, and compacts with both neighbours.
-- Utah has its own tree: the Capitol against the Church's Commonwealth of Deseret, the welfare plan, Bingham's
-  copper, Browning's guns and Deseret's old lines. Its 0.9 events now belong to it.
-- Washington state has its own tree: Martin against Beck, the Silver Legion and the Federation, Grand Coulee, the
-  waterfront, Bremerton, the three posts and Boeing. Its 0.9 events now belong to it.
+**Twenty more focus trees**, each with its own politics, economy, army and quarrels. The state's 0.9 events now play out
+inside its tree. Twenty-four states and Washington now have one.
+
+- New York: Lehman, La Guardia's Fusion, Tammany under Al Smith, Pope's National State or the councils of the garment
+  district; Robert Moses, the Harlem report and the gold under Liberty Street.
+- Pennsylvania: Earle's Little New Deal against a Republican senate, Pew's manufacturers, the Socialists of Reading, the
+  Khaki Shirts; Johnstown, Bethlehem, and Smedley Butler waiting at Newtown Square.
+- Illinois: Governor Horner against Mayor Kelly in the April 1936 primary, the downstate mine war, Memorial Day at the
+  South Works, and the lead of the Great Lakes Council.
+- Michigan: Murphy, Ford, Coughlin's Royal Oak or the plant committees; the Sit-Down, the Black Legion, Willow Run and
+  the Upper Peninsula.
+- California: Merriam to the 1938 election (Olson or Warren), Hiram Johnson, the growers and the Bund, or the
+  waterfront; the battle fleet, EPIC, the migrant camps and Parker Dam.
+- Virginia: Byrd's Organization against Price's antis, Cox's Anglo-Saxon Clubs and the stemmers; the poll tax, Newport
+  News, Norfolk, Langley and West Virginia's coal.
+- Massachusetts, the New England tree: Curley's machine or the Yankee Republicans, the Christian Front or the mill towns;
+  the yards, Springfield Armory and the Hartford Compact.
+- New Jersey: Hoffman, the reformers, Hague's Organization, the Bund or the Workers' Alliance; Camden, Picatinny,
+  Lakehurst, and compacts with both neighbours.
+- Kentucky: Chandler or Rhea's courthouse rings, Bloody Harlan, Fort Knox, bourbon and burley, the neutrality of 1861.
+- West Virginia: Kump, Johnson's Legion or Keeney's miners; Blair Mountain, Chemical Valley and the Virginia debt.
+- Indiana: McNutt's one-term rule, the Klan's remnant, Hapgood's Socialists, Terre Haute and Gary steel.
+- Wisconsin: the La Follettes, the Stalwarts, the Bund or the Federation; the milk strikes, Kohler and Green Bay.
+- Minnesota: Olson dies in August 1936, and Benson, Petersen, Stassen, Shipstead, Riley or the Range halls inherit his
+  Farmer-Labor state and the Mesabi ore.
+- Montana: Ayers, Wheeler, Ford, Thorkelson or Dunne against the Anaconda Company; Fort Peck dam and the tribes' land.
+- Missouri: Stark or Pendergast's Organization, the Bootheel croppers, St. Louis and Lambert Field.
+- Oklahoma: Marland's statehouse war, proration by compact or decree, the Five Tribes and the Dust Bowl.
+- Alabama: Graves against the Big Mules, the 1901 constitution, TCI, Scottsboro and Tuskegee.
+- Tennessee: Browning, the fusion ticket or Crump; the poll tax, Cove Creek with no TVA, and Muscle Shoals.
+- Utah: the Capitol against the Church's Commonwealth of Deseret, the welfare plan, Bingham's copper.
+- Washington state: Martin against Beck, the Silver Legion and the Federation; Grand Coulee, Bremerton and Boeing.
+
+**New systems**
+
+- Machine politics. Nine organisations, from Tammany, Pendergast, Hague and Crump to Byrd's and Curley's, have a strength
+  and an exposure. A strong machine pays in political power and stability and asks for jobs and contracts; refuse too
+  often and it starves. Inquiries, merit rules and indictments can break it.
+- Inherited federal installations. Twenty-nine navy yards, arsenals, army posts, depots and air fields that Washington
+  could no longer pay for. Reopen one for an upkeep, lay it up when the budget is short, or strip it for good.
+- Compacts between neighbours. Many trees can offer a neighbour a settlement of an old quarrel, and the neighbour's
+  government decides. A signed compact now also ends any standoff or claim over it.
+
+**Other states**
+
+- Every state on the shared tree now has two to four starting spirits, dated events, and a real leader for each party
+  or a recorded reason for having none. Delaware and the Navajo have their first four events each, New Hampshire and
+  Rhode Island two more, and the Navajo gain three advisors.
 
 ## 0.9.0 - people and politics
 

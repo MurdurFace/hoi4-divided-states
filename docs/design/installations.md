@@ -15,7 +15,7 @@ stopped, and somebody has to decide whether to pay the men at the gates.
 
 ## How it works
 
-- **Twenty-four installations** in data/installations.toml, one or more for each of the fourteen nations with the
+- **Twenty-nine installations** in data/installations.toml, one or more for each of the fifteen nations with the
   `federal_installation` trait. Each names its state, the nation holding it in 1936 (checked against
   data/nations.toml) and, where there is one, the matching entry in Washington's property register.
 - **Kinds** set the numbers: navy yard, naval base, arsenal, army post, depot and air station. Each has a reopening cost
@@ -56,5 +56,7 @@ stopped, and somebody has to decide whether to pay the men at the gates.
 - **More sites.** The list follows Washington's property register and the trait; dossiers name more (West Point and
   Watervliet in New York, Carlisle Barracks in Pennsylvania), to be added as their trees are written. California's
   tree added Mare Island, the Presidio of San Francisco, Benicia Arsenal and March Field; Virginia's added Fort
-  Monroe, Quantico and Fort Myer.
+  Monroe, Quantico and Fort Myer; Massachusetts's added Springfield Armory and Fort Devens; New Jersey's added
+  Picatinny Arsenal, Lakehurst and Camp Dix. Named by their trees but not listed yet: Fort Sill, Jefferson Barracks,
+  Maxwell Field, Fort McClellan, Fort Harrison, Fort Lewis, Ogden Arsenal and Fort Douglas.
 - **Ships in the yards.** A reopened yard could finish the hulls on its ways; for now it gives only output.

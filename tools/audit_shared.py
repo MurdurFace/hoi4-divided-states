@@ -32,7 +32,7 @@ import tomllib
 from common import DATA, IDEOLOGIES, ROOT, enabled_nations, load_table
 
 # States whose own tree is being built on another branch: left out until it lands, as if they had one.
-IN_PROGRESS = {"CAL", "VIR"}
+IN_PROGRESS: set[str] = set()
 
 # Leader sub-ideologies by party, as in tools/check.py (base game common/ideologies/00_ideologies.txt).
 PARTY_OF = {sub: party for party, subs in {

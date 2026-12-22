@@ -7,9 +7,10 @@ data/blocs.toml gains it through the shared tree.
 
 ## 1. Why
 
-Eleven states carry the `machine` trait from their dossiers: Massachusetts (Curley), Rhode Island, New York
+Twelve states carry the `machine` trait from their dossiers: Massachusetts (Curley), Rhode Island, New York
 (Tammany), New Jersey (Hague), Virginia (Byrd), North Carolina, Tennessee (Crump), Louisiana (Long), Missouri
-(Pendergast), Illinois (Kelly-Nash) and Indiana (McNutt). Until now the shared tree gave them one focus, Feed the
+(Pendergast), Illinois (Kelly-Nash), Indiana (McNutt) and
+Kentucky (Laffoon and Rhea). Until now the shared tree gave them one focus, Feed the
 Organisation, and a flat spirit. The dossiers ask for more: a machine that delivers votes and order, costs the state
 in padded contracts and closed books, grows on the relief rolls and can be broken by an inquiry, a merit system and a
 prosecutor (MSO section 5, NJE section 5, TEN section 5, NYK section 5).

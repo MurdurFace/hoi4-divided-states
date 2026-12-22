@@ -159,20 +159,26 @@ Pennsylvania's tree with the inherited federal installations ([design/PEN_tree.m
 ## 1.0: the lower 48, finished
 
 - **California's and Virginia's trees** (the Pacific fleet; the Byrd machine and Norfolk), the last two of the ten.
-- **The shared-tree standard** (below) met by every state without a unique tree.
+  Built and merged into `dev/0.10.0` on 22 December 2026 ([design/CAL_tree.md](design/CAL_tree.md),
+  [design/VIR_tree.md](design/VIR_tree.md)), so they ship in 0.10; untested in game.
+- **The shared-tree standard** (below) met by every state without a unique tree. Met on 22
+  December 2026, apart from the observer run ([shared_standard_audit.md](shared_standard_audit.md)); tools/check.py
+  keeps it met.
 - **A full balance pass**: at least five observer runs to 1945 meeting standards section 3 (no state annexed before
   mid-1937; every tier 4 and 5 state past 1938 in half the runs; no state over a quarter of the lower 48 by 1940),
   dynamics.md section 10 and FED.md section 7.
 - **A multiplayer test** with several players: no desyncs, no event deciding for a player.
-- **Settle standards section 13's open questions**, and the game rule for historical or random AI if wanted.
+- **Settle standards section 13's open questions**, and the game rule for historical or random AI if wanted: each is written up
+  with a recommendation in [decisions_for_1_0.md](decisions_for_1_0.md).
 - **Workshop page**: in-game screenshots, images, the description rewritten for 1.0; README and CONTRIBUTING brought
   up to date.
 
 ## After 1.0
 
-- **The other unique trees** the dossiers ask for, one or two a release or by contributors in parallel: Alabama,
-  Indiana, Kentucky, Minnesota, Missouri, Montana, New England, New Jersey, Oklahoma, Tennessee, Utah, Washington,
-  West Virginia and Wisconsin.
+- **The other fourteen unique trees** the dossiers ask for were built early, on 22 December 2026, and ship in 0.10,
+  untested in game: Alabama, Tennessee, Kentucky, West Virginia, Indiana, Wisconsin, Minnesota, Montana, Missouri,
+  Oklahoma, Massachusetts (the New England tree, as the Confederation's leader), New Jersey, Utah and Washington
+  state. Each has its design in design/<TAG>_tree.md, with its open items.
 - **More secession movements**: Lincoln, Superior, Franklin and Chicago (movements.md, "Not in this release").
 - **Arbitration by Columbus.**
 - **The README's later phases**, Alaska and Hawaii first (their research is done): then Canada and Mexico as full
