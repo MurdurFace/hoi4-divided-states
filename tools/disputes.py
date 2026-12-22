@@ -238,16 +238,18 @@ def build(c) -> None:
     def overrun(winner: str) -> str:
         """ROOT has capitulated to `winner`: measure whether the war ended in an overrun (section 12.2), before any
         peace, which hands occupied regions back. It did when both are AI states, `winner` holds ROOT's capital and
-        more than half its regions, ROOT has no more than annex_max_states regions, and `winner` is stable enough to
-        take it in. Sets the temporary variable that take() reads."""
+        more than half its regions, and ROOT has no more than annex_max_states regions. (A stability floor for the
+        winner was tried and dropped: a state that has just fought a war is rarely above half, so it blocked nearly
+        every annexation.) Sets the temporary variable that take() reads."""
         return (f"set_temp_variable = {{ {p}_overrun = 0 }} set_temp_variable = {{ {p}_owned = num_owned_states }} "
                 f"set_temp_variable = {{ {p}_held = 0 }} "
                 f"every_owned_state = {{ limit = {{ is_controlled_by = {winner} }} ROOT = {{ add_to_temp_variable = {{ {p}_held = 1 }} }} }} "
                 f"multiply_temp_variable = {{ {p}_held = 2 }} "
                 f"if = {{ limit = {{ is_ai = yes check_variable = {{ {p}_owned < {s['annex_max_states'] + 1} }} "
                 f"check_variable = {{ {p}_held > {p}_owned }} capital_scope = {{ is_controlled_by = {winner} }} "
-                f"{winner} = {{ exists = yes is_ai = yes has_stability > {s['annex_min_stability']} }} }} "
-                f"set_temp_variable = {{ {p}_overrun = 1 }} }}")
+                f"{winner} = {{ exists = yes is_ai = yes }} }} "
+                f"set_temp_variable = {{ {p}_overrun = 1 }} }} "
+                f"{log('overrun measured for [ROOT.GetTag]: regions [?' + p + '_owned] held twice [?' + p + '_held] overrun [?' + p + '_overrun]')}")
 
     def take(winner: str) -> str:
         """After the peace: `winner` annexes ROOT if overrun() found an overrun, and loses stability for it."""

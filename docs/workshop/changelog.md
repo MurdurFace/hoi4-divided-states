@@ -112,8 +112,7 @@ Paste the newest entry into the Workshop change notes box when uploading.
   Union takes Washington's place, with a claim to every state of the old Union. A quiet front no longer ends that
   war in a white peace after six months; it runs until one side collapses, or for two years at most.
 - A state that is overrun in a war with another state is now annexed: when the winner holds its capital and more
-  than half its regions, it has three regions or fewer, and the winner is stable. A state that loses a border war only
-  loses the dispute. This replaces the count of defeats since 1940 that offered subjection and annexation.
+  than half its regions, and it has three regions or fewer. A state that loses a border war only loses the dispute. This replaces the count of defeats since 1940 that offered subjection and annexation.
 
 ## 0.8.1 - a focus tree fix
 
