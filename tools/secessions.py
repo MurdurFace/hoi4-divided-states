@@ -248,7 +248,7 @@ def build(c) -> None:
         eff.append(f"{p}_sec_{mid}_claims = {{\n" + "\n".join(claims) + ("\n" if claims else "") + "}\n")
         others = [i for i in IDEOLOGIES if i != ideo]
         pops = f"{ideo} = 55 " + " ".join(f"{i} = {x}" for i, x in zip(others, (25, 12, 8)))
-        retire = " ".join(f"if = {{ limit = {{ has_character = {cid} }} retire_character = {cid} }}" for cid in n.get("retire", []))
+        retire = " ".join(f"if = {{ limit = {{ has_character = {cid} }} retire_character = {cid} set_country_flag = {cid}_arrived }}" for cid in n.get("retire", []))
         for host, sid in m["regions"].items():
             h = n["hosts"][host]
             setup = [f"{p}_sec_{mid}_setup_{host} = {{",
