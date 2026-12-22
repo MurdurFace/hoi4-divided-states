@@ -91,7 +91,16 @@ def build(c) -> None:
         # What winning a war gives: the stake state (territory with a map split), a building (prize, and territory
         # without a split) or water rights (water). Before 0.5's splits every dispute war ended in a white peace
         # with only spirits changing hands.
-        if "stake" in d:
+        if isinstance(d.get("stake"), dict):
+            # A pair of stakes (docs/design/regions.md section 7, decision 3): each party holds one region, or a
+            # ladder of them, and presses for the other's.
+            pair = d["stake"]
+            if d["kind"] != "territory" or sorted(pair) != sorted((a, b)) or any(
+                    t in c.nations and any(sid not in c.nations[t]["states"] for sid in (v if isinstance(v, list) else [v]))
+                    for t, v in pair.items()):
+                c.errors.append(f"{where}: a pair of stakes must name both parties, each with a state (or a list of "
+                                "states) it owns, in a territory dispute")
+        elif "stake" in d:
             ladder = d["stake"] if isinstance(d["stake"], list) else [d["stake"]]
             if d["kind"] != "territory" or not ladder or len(set(ladder)) != len(ladder) or not all(
                     any(sid in c.nations[t]["states"] for t in (a, b) if t in c.nations) for sid in ladder):
@@ -121,25 +130,32 @@ def build(c) -> None:
     def states(tag: str) -> list[int]:
         return c.nations[tag]["states"]
 
-    def ladder(did: str) -> list[int]:
-        """A dispute's stakes in order: one state, or a ladder fought over one rung at a time (section 12.2)."""
+    def ladder(did: str, them: str) -> list[int]:
+        """The stakes in order when pressing against `them`: one state, a ladder fought over one rung at a time
+        (dynamics.md section 12.2), or `them`'s half of a pair (regions.md section 7, decision 3)."""
+        def as_list(v):
+            return [] if v is None else v if isinstance(v, list) else [v]
         stake = disputes[did].get("stake")
-        return [] if stake is None else stake if isinstance(stake, list) else [stake]
+        if isinstance(stake, dict):
+            # `them`'s own half first, then the other's, so a loser that gave up its half can win it back after
+            # revenge_days (consolidation: only the loser may reopen a dispute decided by war).
+            return as_list(stake.get(them)) + [sid for t, v in stake.items() if t != them for sid in as_list(v)]
+        return as_list(stake)
 
     def target(did: str, them: str) -> list[int]:
         """Every state a dispute can be fought over: its stakes if it has them, otherwise all of the other party's."""
-        return ladder(did) or states(them)
+        return ladder(did, them) or states(them)
 
     def rung(did: str, owner: str, body) -> str:
-        """Run body(sid) for the first stake on the ladder that `owner` holds."""
+        """Run body(sid) for the first stake on the ladder against `owner` that `owner` holds."""
         out = ""
-        for k, sid in enumerate(ladder(did)):
+        for k, sid in enumerate(ladder(did, owner)):
             out += f"{'if' if k == 0 else 'else_if'} = {{ limit = {{ {owner} = {{ owns_state = {sid} }} }} {body(sid)} }} "
         return out.strip()
 
     def holds(did: str, them: str) -> str:
         """Trigger: `them` holds a stake (always true for a dispute with no stake)."""
-        stakes_ = ladder(did)
+        stakes_ = ladder(did, them)
         if not stakes_:
             return ""
         return f"{them} = {{ owns_state = {stakes_[0]} }}" if len(stakes_) == 1 else \
@@ -185,11 +201,15 @@ def build(c) -> None:
     def stakes(did: str) -> str:
         """What the winner of a war takes, for decision text."""
         d = disputes[did]
-        if len(ladder(did)) > 1:
-            return ("The winner takes the first of " + ", ".join(f"[{sid}.GetName]" for sid in ladder(did))
+        a, b = d["parties"]
+        if isinstance(d.get("stake"), dict):
+            x, y = (", ".join(f"[{sid}.GetName]" for sid in (d["stake"][t] if isinstance(d["stake"][t], list) else [d["stake"][t]])) for t in (a, b))
+            return f"The loser gives up its stake: {x} or {y}."
+        if len(ladder(did, b)) > 1:
+            return ("The winner takes the first of " + ", ".join(f"[{sid}.GetName]" for sid in ladder(did, b))
                     + " that the loser still holds, one war at a time.")
         if "stake" in d:
-            return f"The winner takes [{ladder(did)[0]}.GetName]."
+            return f"The winner takes [{ladder(did, b)[0]}.GetName]."
         if d["kind"] == "water":
             return "The winner takes the water rights, and the loser's fields go dry."
         return ("The winner takes a dockyard from the loser's yards." if d.get("prize") == "dockyard"
@@ -238,7 +258,7 @@ def build(c) -> None:
                 f"{satisfied}")
 
     def press(did: str, us: str, them: str) -> str:
-        if ladder(did):
+        if ladder(did, them):
             claims = rung(did, them, lambda sid: f"add_state_claim = {sid}")
         else:
             claims = " ".join(f"if = {{ limit = {{ NOT = {{ owns_state = {sid} }} }} add_state_claim = {sid} }}" for sid in target(did, them))
@@ -428,7 +448,7 @@ def build(c) -> None:
                       f'If they hold their ground too, after {s["standoff_days"]} days the quarrel can become a war."']
 
             name = f"{p}_dsp_{did}_escalate_{us}"
-            if ladder(did):
+            if ladder(did, them):
                 declare = rung(did, them, lambda sid, them=them: f"declare_war_on = {{ target = {them} type = take_state_focus generator = {{ {sid} }} }}")
             else:
                 declare = (f"declare_war_on = {{ target = {them} type = take_state_focus "

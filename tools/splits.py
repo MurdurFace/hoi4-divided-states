@@ -98,9 +98,19 @@ def parse_parent(text: str) -> dict:
             k += 1
         history = history[:m.start()] + history[k:]
     buildings = block(history, "buildings") or ""
-    province_buildings = {
-        int(pid): body.strip() for pid, body in re.findall(r"\b(\d+)\s*=\s*\{([^{}]*)\}", buildings)
-    }
+    # Province blocks can nest (Norfolk's naval headquarters carries an `allowed` block), so match braces.
+    province_buildings = {}
+    for m in re.finditer(r"\b(\d+)\s*=\s*\{", buildings):
+        if any(s <= m.start() < e for s, e in province_buildings.values()):
+            continue
+        depth, k = 1, m.end()
+        while depth and k < len(buildings):
+            depth += buildings[k] == "{"
+            depth -= buildings[k] == "}"
+            k += 1
+        province_buildings[int(m.group(1))] = (m.start(), k)
+    province_buildings = {pid: buildings[buildings.index("{", s) + 1:e - 1].strip()
+                          for pid, (s, e) in province_buildings.items()}
     infra = re.search(r"infrastructure\s*=\s*(\d+)", buildings)
     get = lambda pat: (re.search(pat, clean) or [None, None])[1]  # noqa: E731
     return {
@@ -156,7 +166,8 @@ def apply(game: Path, vanilla_states: dict[int, Path]) -> tuple[dict[int, tuple[
     if not splits:
         return {}, None, []
 
-    next_id = max(vanilla_states) + 1
+    first_new = max(vanilla_states) + 1
+    new_ids: list[tuple[int, str]] = []   # (id, name) of every part after the first, checked once all are read
     states: dict[int, tuple[str, str]] = {}
     loc: list[str] = []
     part_of: dict[int, int] = {}      # province -> part state id
@@ -181,10 +192,7 @@ def apply(game: Path, vanilla_states: dict[int, Path]) -> tuple[dict[int, tuple[
         counted = sum(p["population"] for p in parts if p.get("in_parent", True))
         for part in parts:
             if part is not parts[0]:
-                if part["id"] != next_id:
-                    raise SystemExit(f"Split of {pid}: part '{part['name']}' must have ID {next_id} "
-                                     "(new state IDs continue the base game's numbering with no gaps)")
-                next_id += 1
+                new_ids.append((part["id"], part["name"]))
             if part["capital"] not in part["provinces"]:
                 raise SystemExit(f"Split of {pid}: capital of '{part['name']}' is not one of its provinces")
             manpower = (round(parent["manpower"] * part["population"] / counted)
@@ -195,6 +203,15 @@ def apply(game: Path, vanilla_states: dict[int, Path]) -> tuple[dict[int, tuple[
             for p in part["provinces"]:
                 part_of[p] = part["id"]
         split_parents[pid] = {"parts": parts, "parent": parent}
+
+    # New state IDs continue the base game's numbering with no gaps. They need not follow file order, so a split
+    # can gain a part later (Maryland's Delaware, Missouri's St. Louis) without renumbering the states after it.
+    ids = sorted(i for i, _ in new_ids)
+    if ids != list(range(first_new, first_new + len(ids))):
+        dupes = sorted({i for i in ids if ids.count(i) > 1})
+        missing = sorted(set(range(first_new, first_new + len(ids))) - set(ids))
+        raise SystemExit(f"data/splits.toml: new state IDs must run from {first_new} with no gaps or repeats "
+                         f"(repeated {dupes}, missing {missing})")
 
     for prov, name in config.get("split_names", {}).items():
         loc.append(f' VICTORY_POINTS_{prov}: "{name}"')

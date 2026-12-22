@@ -7,7 +7,9 @@
 #   kind     territory | prize | water
 #   stake    optional, territory only: a state cut out by data/splits.toml, or a list of them (a ladder). The war is
 #            fought over the first stake on the list the defender holds, and the winner takes that one alone; a side
-#            can press and escalate only while the other holds a stake
+#            can press and escalate only while the other holds a stake. Or a pair, { TAG = state, TAG = state }, one
+#            region (or ladder) held by each party, for a dispute that runs both ways: each presses for the other's,
+#            and the loser of a war gives up its own (docs/design/regions.md section 7, decision 3)
 #   prize    optional, for prize and territory disputes with no stake: the building that moves from the loser to
 #            the winner of a war (industrial_complex, the default, or dockyard). Water disputes give water rights.
 #            A dispute with no stake is still fought over the other party's whole state, but the truce rules end
@@ -61,6 +63,7 @@ defend_cost = 100             # political power for Washington to bring the whol
 name = "The Red River"
 parties = ["OKL", "TEX"]
 kind = "territory"
+stake = { OKL = 1096, TEX = 1097 } # Red River Country and the Red River Valley
 grade = "A"
 sources = ["OKL", "TEX"]
 since = 1931
@@ -80,6 +83,7 @@ desc = "California's water district is building a dam on the Colorado with one e
 name = "Raton Pass"
 parties = ["NMX", "CLR"]
 kind = "territory"
+stake = { NMX = 1098, CLR = 1100 } # Raton and the North-East, and Southern Colorado
 grade = "A"
 sources = ["CLR"]
 since = 1936
@@ -88,7 +92,8 @@ desc = "Colorado's governor shut the southern border to migrants and put the Gua
 [disputes.oyster_wars]
 name = "The Oyster Wars"
 parties = ["MRY", "VIR"]
-kind = "water"
+kind = "territory"     # a water dispute until the Potomac shores became regions in 0.7
+stake = { MRY = 1093, VIR = 1101 } # Southern Maryland, and Northern Virginia and the Potomac Shore
 grade = "A"
 sources = ["MRY", "VIR"]
 since = 1865
@@ -100,6 +105,7 @@ desc = "Maryland and Virginia watermen have shot at each other over the Potomac 
 name = "The Twelve-Mile Circle"
 parties = ["NJE", "DEL"]
 kind = "territory"
+stake = 1092                     # Wilmington and New Castle
 grade = "B"
 sources = ["NJE"]
 since = 1934
@@ -138,6 +144,7 @@ desc = "Wilson Dam and the nitrate plants at Muscle Shoals were federal property
 name = "The 35th Parallel"
 parties = ["GRG", "TEN"]
 kind = "territory"
+stake = 1102                     # Chattanooga and the Line
 grade = "B"
 sources = ["GRG"]
 since = 1818
@@ -173,6 +180,7 @@ desc = "The Columbia divides Oregon from Washington: the Bonneville site, the sa
 name = "Virginia's Debt and the Partition"
 parties = ["VIR", "WVA"]
 kind = "territory"
+stake = 1103                     # the Eastern Panhandle
 grade = "B"
 sources = ["VIR", "WVA"]
 since = 1863
@@ -191,6 +199,7 @@ desc = "Nebraska's panhandle farms depend on water stored upstream in Wyoming. W
 name = "The Savannah River"
 parties = ["GRG", "SCA"]
 kind = "territory"
+stake = { GRG = 1104, SCA = 1105 } # Savannah and the Coast, and Beaufort and the Lower Savannah
 grade = "B"
 sources = ["GRG", "SCA"]
 since = 1797
@@ -209,6 +218,7 @@ desc = "New Hampshire has long claimed Seavey's Island and the Navy's submarine 
 name = "The Ohio River Line"
 parties = ["KTY", "IDN"]
 kind = "territory"
+stake = { KTY = 1106, IDN = 1107 } # Western Kentucky, and Southern Indiana and the Ohio Shore
 grade = "B"
 sources = ["KTY", "IDN"]
 since = 1792
@@ -240,6 +250,7 @@ name = "The Republic's Borders"
 parties = ["TEX", "NMX"]
 by = "TEX"
 kind = "territory"
+stake = 1099                     # Little Texas
 grade = "C"
 sources = ["TEX"]
 since = 1836
@@ -250,6 +261,7 @@ name = "Deseret's Old Lines"
 parties = ["UTA", "NEV"]
 by = "UTA"
 kind = "territory"
+stake = 1109                     # Eastern Nevada
 grade = "C"
 sources = ["UTA"]
 since = 1849
@@ -260,6 +272,7 @@ name = "West Florida"
 parties = ["ALA", "FLA"]
 by = "ALA"
 kind = "territory"
+stake = 1110                     # West Florida
 grade = "C"
 sources = ["ALA"]
 since = 1813
@@ -270,6 +283,7 @@ name = "The Lower Delaware"
 parties = ["PEN", "DEL"]
 by = "PEN"
 kind = "territory"
+stake = 1092                     # Wilmington and New Castle
 grade = "C"
 prize = "dockyard"
 sources = ["PEN"]
@@ -290,6 +304,7 @@ name = "The State of Lincoln"
 parties = ["WSH", "IDA"]
 by = "WSH"
 kind = "territory"
+stake = 1112                     # Lincoln
 grade = "C"
 sources = ["IDA", "WSH"]
 desc = "The Idaho panhandle trades with Spokane, not Boise, and talk of a State of Lincoln never quite died. Olympia would be glad to revive it."
@@ -299,6 +314,7 @@ name = "The Share Our Wealth Sphere"
 parties = ["LOU", "MSP"]
 by = "LOU"
 kind = "territory"
+stake = 1113                     # River Counties
 grade = "C"
 sources = ["LOU"]
 desc = "The Share Our Wealth clubs cross the river into Mississippi, and Baton Rouge sees no reason the machine should stop at the state line."
@@ -308,6 +324,7 @@ name = "The Missouri Bootheel"
 parties = ["ARK", "MSO"]
 by = "ARK"
 kind = "territory"
+stake = 1095                     # the Bootheel
 grade = "C"
 sources = ["ARK"]
 desc = "The Bootheel hangs down into Arkansas's cotton country, and it was Missouri's only by a planter's lobbying. Little Rock would take it back."
@@ -317,6 +334,7 @@ name = "Clark County"
 parties = ["ORE", "WSH"]
 by = "ORE"
 kind = "territory"
+stake = 1114                     # Lower Columbia
 grade = "C"
 sources = ["ORE"]
 desc = "Vancouver sits across the river from Portland and lives off it. Salem has never thought a river a good reason to divide one city's hinterland."
