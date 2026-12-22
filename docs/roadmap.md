@@ -188,7 +188,7 @@ Set on 22 December 2026, after the 1.0.0 release. It all stays one mod: the regi
 files, and two mods that change the same file cannot both load.
 
 - **1.0.1, repairs:** run the two fixes made after 0.10g, the five counted runs and the multiplayer test
-  ([testing_1_0.md](testing_1_0.md)), and free the Philippines, which are still a colony of the vanished `USA`.
+  ([testing_1_0.md](testing_1_0.md)), and free the Philippines, which were still a colony of the vanished `USA` (done, not yet run).
 - **1.1, the World Without America** ([design/world.md](design/world.md)): how other countries react to the collapse, the
   Pacific first. Agreed, not built. It takes the place of Canada and Mexico as full nations: Mexico's own civil
   war is enough, and its AI needs to understand the states.

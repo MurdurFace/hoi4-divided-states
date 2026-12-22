@@ -778,6 +778,8 @@ class Content:
         politics.build(self)
         import strikes
         strikes.build(self)
+        import world
+        world.build(self)
         import machines
         machines.build(self)
         import patrons
