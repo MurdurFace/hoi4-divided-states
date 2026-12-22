@@ -2,6 +2,20 @@
 
 Paste the newest entry into the Workshop change notes box when uploading.
 
+## 1.1.0 (draft) - the Pacific
+
+- Japan, the Philippines and China now live in a world without America. Each opens with the news, and has decisions of its own.
+- Japan can buy oil from whoever holds California's coast, cotton from the Gulf and silk credit from New York, press the
+  Dutch, or try to limit the Pacific fleet. Its war in the south no longer comes on a fixed date. It depends on Europe and on
+  how much oil Japan can still buy.
+- The Philippines must pay the Scouts, find a buyer for the harvest, and choose between London, California and Tokyo.
+- China has silver to sell and must choose a patron: Moscow, London, Berlin or nobody. It can also ask the American states to
+  end exclusion.
+- The states are asked in return: about oil, scrap iron, sugar, silver, the unpaid Asiatic Fleet and the exclusion laws.
+- Five new movements ask the states for rights: Black self-determination, Mexican American rights, Native sovereignty,
+  Pacific labor and exclusion, and the boycott of Nazi Germany. Each demand names the people who make it.
+- A state that joins the boycott of Nazi Germany can no longer trade or ally with it.
+
 ## 1.0.1 (draft)
 
 - The Philippines are independent from the start. They were still a colony of the old United States, which holds no land,
@@ -14,7 +28,7 @@ Paste the newest entry into the Workshop change notes box when uploading.
   training, relief, building, farms, police and envoys. Some move a movement.
 - Proclaim a nation by conquest. Hold three fifths of a league's home regions and you can take its name without asking
   anyone. It is slower than federating by consent, there is more unrest, and each region has to be won over before it is a core.
-- The Civil Rights movement grows and makes demands: the vote in eleven Southern states, work and equal service elsewhere.
+- The Civil Rights movement grows and makes demands: the vote in twelve states, an end to segregation laws in the border states and Washington, work and equal service elsewhere.
   Grant it, refuse it or suppress it, and live with the answer.
 
 ## 1.0.0 - the lower 48

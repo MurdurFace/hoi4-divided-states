@@ -58,7 +58,7 @@ Each ideology path draws on its own movements and works against its enemies (8 p
 
 ## Planned: rights and self-government
 
-Added on 22 December 2026; **only Civil Rights is built.** The real basis of each is general knowledge unless a dossier is
+Added on 22 December 2026; **all are built: Civil Rights in 1.0.1, the other five in 1.1.** The real basis of each is general knowledge unless a dossier is
 cited, so each must be sourced before it is written.
 
 | Movement | Release | Real basis (unverified) |
@@ -85,8 +85,8 @@ five movements of 1.1 can share.
 - **Strengths.** Twenty more states have a starting strength of their own; New York and Illinois were at the default of 6
   and now have 20 and 22. They are design values set by what the dossiers record of organisation, not by population.
 - **Growth.** From a strength of 10 it gains 0.4 a month, up to 60, until its demand is met.
-- **The demand,** from a strength of 25. In eleven Southern states it is the vote; elsewhere it is equal relief, jobs and
-  enforcement of the laws on hotels, theatres and schools. A state that has already restored the franchise by focus is
+- **The demand,** from a strength of 25. In twelve states, the South and Oklahoma, it is the vote. In the border states and
+  Washington it is the repeal of segregation laws, and elsewhere equal relief, jobs and open hotels, theatres and schools. A state that has already restored the franchise by focus is
   never asked for it.
 - **Three answers.** Granting costs 50 political power and brings The Franchise Restored or Fair Employment for good, and
   ends a poll tax or white primary spirit. Refusing costs 3% stability and a year of departures, the movement grows, and it asks again
@@ -102,6 +102,7 @@ Status: **built, untested in game.** Research in [docs/research/movements/](../r
 | Black Self-Determination | charters for Black towns, land and schools of their own | 3 | ILL, MCH, NYK, MSO |
 | Mexican American Rights | one school and one school fund; in New Mexico a court for the old grants; no removals | 3 | TEX, CAL, NMX |
 | Native Sovereignty | the treaties kept by the state that holds the land | 9, each naming the nation that asks | SDK, WSH, NYK, NMX, ALK |
+| Boycott of Nazi Germany | nothing German bought with public money | 2 | NYK, NJE, MAS, ILL, OHI, PEN |
 | Pacific Labor and Exclusion | land, leases and trades open to everyone; in Alaska an end to labour contractors | 4 | CAL, WSH |
 
 - **Strengths** follow the research weights: strong 18 to 24, present 10 to 14, slight 4 to 8 (which never grows alone), none 0. They
@@ -109,6 +110,8 @@ Status: **built, untested in game.** Research in [docs/research/movements/](../r
 - **They are no road to another government.** Black Self-Determination and Native Sovereignty push non-aligned popularity a little,
   but the shared tree's non-aligned path neither draws on them nor strengthens them.
 - **A focus can settle a demand first:** repealing the land laws in the California or Washington tree.
+- **The boycott closes the later steps of the German patron ladder** (`barred_by` in `data/patrons.toml`). Refusing it pushes no
+  state towards Germany.
 - **Left out on purpose:** state-funded emigration, which white supremacists wanted; any link to Japan's or China's influence; the
   1935 act that gave Asian veterans citizenship, which was Roosevelt's.
 - **Hawaii** has strong plantation unions in the research but is not yet a state the movements cover (1.5).

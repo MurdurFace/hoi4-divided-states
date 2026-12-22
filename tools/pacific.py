@@ -121,9 +121,9 @@ def build(c) -> None:
     c.emit(f"common/decisions/{p}_pacific.txt", head + "\n".join(decs))
     c.emit(f"common/ai_strategy/{p}_pacific.txt", head + "\n".join(ai))
     c.emit(f"common/opinion_modifiers/{p}_pacific.txt", head + "opinion_modifiers = {\n" + "".join(opinions) + "}\n")
-    # The voices are found once a month, before anyone's own checks a few days later in the same pulse can use them.
+    # Each country finds the voices again before its own monthly checks, so they never depend on another one surviving.
     hooks = ["\ton_startup = {\n\t\teffect = {\n" + "\n".join(startup) + "\n\t\t}\n\t}",
-             f"\ton_monthly = {{\n\t\teffect = {{\n\t\t\tif = {{ limit = {{ tag = JAP }} {p}_find_voices = yes }}\n"
-             + "\n".join(f"\t\t\tif = {{\n\t\t\t\tlimit = {{ original_tag = {t} }}\n" + "\n".join(b) + "\n\t\t\t}" for t, b in monthly.items())
+             "\ton_monthly = {\n\t\teffect = {\n"
+             + "\n".join(f"\t\t\tif = {{\n\t\t\t\tlimit = {{ original_tag = {t} }}\n\t\t\t{p}_find_voices = yes\n" + "\n".join(b) + "\n\t\t\t}" for t, b in monthly.items())
              + "\n\t\t}\n\t}"]
     c.emit(f"common/on_actions/{p}_pacific.txt", head + "on_actions = {\n" + "\n".join(hooks) + "\n}\n")
