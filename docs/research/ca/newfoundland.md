@@ -53,7 +53,7 @@ If the owner insists on ten subjects of Ottawa, the only honest version is **Alt
 
 - **Suggested victory points:** St John's 5, Corner Brook 2, Grand Falls 1, Labrador (North West River or Nain) 1.
 - **Capital:** St John's. The Colonial Building stands empty of politicians.
-- **Head of government:** the Commission of Government, chaired by Governor Sir David Murray Anderson, in his last days of office [2][3].
+- **Head of government:** the Commission of Government, chaired by Governor Sir David Murray Anderson, in his last days of office [2][3]. His successor took over on 16 January 1936 [86].
 - **Legislature:** none. The House of Assembly voted for its own suspension on 28 November 1933 [9]. Before that Alderdice's United Newfoundland Party held 24 of 27 seats [5]. **Next election:** none scheduled.
 - **Peoples and languages:** 98.5 per cent born in Newfoundland or Labrador. Only 1,420 residents were born in Canada and 1,032 in the United States [25]. That is the best single figure against treating the place as Canadian. English in several strong dialects, French on the Port au Port peninsula and at Stephenville [67], Mi'kmaw, Innu-aimun and Inuttut.
 - **Religion, 1935 [25]:** Roman Catholic 32.5 per cent, Church of England 32.0, United Church 26.3, Salvation Army 6.2, Pentecostal 1.3. Three near-equal blocs explain nearly everything about schools, jobs and elections.
@@ -65,7 +65,7 @@ If the owner insists on ten subjects of Ottawa, the only honest version is **Alt
 
 | Post | Holder | Dates in post | From |
 | --- | --- | --- | --- |
-| Governor and chairman | Admiral Sir David Murray Anderson (1874 to 1936) | 1932 or 1933 (sources differ) to January 1936 | Britain |
+| Governor and chairman | Admiral Sir David Murray Anderson (1874 to 1936) | Appointed 20 October 1932 (W) [80]; other sources say 1933 [2][3]. Left in January 1936 | Britain |
 | Home Affairs and Education; vice-chairman | Frederick C. Alderdice (10 Nov 1871 to 26 Feb 1936) | 16 Feb 1934 to his death | Newfoundland (born Belfast) |
 | Justice | William R. Howley KC (1875 to 1941) | 16 Feb 1934 to 1937 | Newfoundland |
 | Public Health and Welfare | John C. Puddester (1881 to 1947) | 16 Feb 1934 to 1947 | Newfoundland |
@@ -73,7 +73,7 @@ If the owner insists on ten subjects of Ottawa, the only honest version is **Alt
 | Public Utilities | Thomas Lodge | 1934 to early 1937 | Britain |
 | Finance | Everard N. R. Trentham (1888 to 1963) | 1934 to 1937 | Britain |
 
-Sources: [2][3][4][9]. Anderson's end date of 12 January 1936 comes from **(W)** [80]. His successor, Vice-Admiral Sir Humphrey Walwyn, served from 1936 to 1946; the day he was sworn in was **not found**.
+Sources: [2][3][4][9]. Anderson's end date of 12 January 1936 comes from **(W)** [80]. His successor, Vice-Admiral Sir Humphrey Walwyn, arrived and took office on **16 January 1936** [86] and served to 1946. (A Heritage page says February [87]; the journal article cites the *Gazette* of the day.) He had been formally appointed on 3 December 1935 [86].
 
 **Corrections to CAN.md section 5.** It calls the three local commissioners "Newfoundland-born". Alderdice was born in Belfast and came out in 1886 as a cashier in a relative's rope works [9][80]. It also names Walwyn as governor "from 1936", which is right for most of the year, but **Anderson was still governor on the opening day**. Start with Anderson and change him by event.
 
@@ -89,13 +89,28 @@ Sources: [2][3][4][9]. Anderson's end date of 12 January 1936 comes from **(W)**
 - **Sir Richard Squires** (18 January 1880 to 26 March 1940). Liberal prime minister 1919 to 1923 and 1928 to 1932, chased from office by the riot. In January 1936 he told Governor Anderson that he would win an election easily. In May 1937 he presented himself in London as leader of the opposition [8]. Compromised, brilliant and available. He is the best-documented opposition leader for this very month.
 - **F. Gordon Bradley** (born 1886). Liberal lawyer and Orangeman who opposed the Commission's creation, then became a magistrate under it. Led the confederates in the 1940s [49]. The cleaner choice.
 - **Major Peter Cashin** (1890 to 1977). Squires's finance minister, whose resignation in February 1932 brought him down. Out of the country in the Commission's early years; back in 1942 as its fiercest critic [48]. Use after a focus or event brings him home.
-- **Sir William Coaker** (1871 to 1938). See section 5. By 1936 he was partly paralysed by strokes, so he is an adviser or patron rather than a leader [10].
+- **Sir William Coaker** (1871 to 1938). See section 5. He had his first stroke in March 1935 and was partly paralysed by 1936, so he is an adviser or patron rather than a leader [10].
 
-**Communist or far left.** No Communist Party branch and no named communist was found. **Nobody should be labelled one.** What existed was a movement of the unemployed. In 1935 **Pierce Power** led an Unemployed Committee that marched about a thousand people on Government House [79]. A search summary says he and three others were tried and acquitted **(unverified)**; his own politics were not found. Proposed leader for the slot: **"The Unemployed Committee"**, a council, with Power as spokesman at most and no claim about his beliefs. **Joseph Smallwood** should not be used here. He was a socialist journalist in his youth, but in 1925 he publicly denied being a Bolshevist or communist [45], and he ran as a Squires Liberal in 1932 [47].
+**Communist or far left.** No communist party, branch or member was found for the 1930s. James Overton's study of politics in the Depression, which draws on Bill Gillespie's history of the unions, calls the labour movement of the 1920s and early 1930s reformist, largely free of socialist and communist influence, and strongly anti-communist in tone [88].
+There had been a small **Socialist Party of Newfoundland** in 1914 and 1915, with about 50 members in St John's [89]. Nothing shows that it lasted. **Nobody should be labelled a communist.**
 
-**Fascist.** No fascist party, shirt movement or leader was found. Heritage Newfoundland says Coaker once looked to a strong man on Mussolini's model [43]. His Dictionary of Canadian Biography entry treats him as a democrat at heart, who called for an *elected* commission in 1925, welcomed a rest from party politics in 1933, and was dismayed when the commission was appointed instead [10]. That conflict is too thin to make a sick old man a fascist. Proposed leader for the slot: **"The Permanent Commission"** **(Alt-history)**, a council of officials and Water Street merchants who decide that the rest from politics need never end. It names no real person and says something true: the danger here was comfortable, unelected rule.
+What existed was a movement of the unemployed, and it is now well documented. The **Unemployed Committee** of St John's was formed in August 1934 at meetings called by the labour organiser James Kelly. **Pierce Power,** an unemployed labourer of about 24, was made chairman [90]. He had worked on road crews in British Columbia.
 
-**Smallwood in the 1930s.** Born at Gambo on 24 December 1900. Reporter in St John's, New York and elsewhere; union organiser at Corner Brook; walked the railway line in 1925 signing up section men. Insolvent in 1931 to 1932, beaten in Bonavista in June 1932, then organising a fishermen's co-operative on the Bonavista coast [44][45][46]. In 1937 he edited *The Book of Newfoundland* and began a radio programme, *The Barrelman*, celebrating the country's past (W) [47]. In 1936 he was a poor man with a loud voice and no office. He was **not yet** the prophet of Confederation. Use him as an adviser who grows.
+- On 10 January 1935 he led a march to Government House, where the police stopped it at the gate. In February about a thousand marched to the Colonial Building [90].
+- On **10 May 1935** the Committee marched to the **Colonial Building,** not Government House. London was told of about 400 unemployed men and many onlookers [91]. A later local history says a thousand people [90]. Stones were thrown, police charged with batons, and shop windows were broken that night.
+- Power and three others, Joseph Milley, George Wilkinson and Herbert Saunders, were tried for causing a riot from 27 May and found **not guilty** on 31 May [90].
+- The Committee never recovered its strength. Power was away for a time, then spoke at meetings again in 1936 [90].
+- On Christmas night 1936 he cut a constable with a razor in a street struggle. The defence blamed drink and earlier police beatings. A jury convicted him in January 1937 and he was sentenced to five years. By his family's account he was released early to join the merchant navy and was lost at sea [90].
+
+No source gives him a party or an ideology beyond relief, work and the right to be heard. Proposed leader for the slot: **"The Unemployed Committee"**, a council, with Power as spokesman at most and no claim about his beliefs. He was back in St John's by June 1936. Where he was on 1 January is not known. The mod should not use the razor case for colour. **Joseph Smallwood** should not be used here. He campaigned openly against communism in 1925 and 1926 [45][88], and he ran as a Squires Liberal in 1932 [47].
+
+**Fascist.** No fascist party, shirt movement or leader was found, and a search of Overton's article, the likeliest place, turned up none [88]. What he does show is that **wanting an end to party politics was common and respectable in 1932.** Some sighed for a Mussolini.
+The plainest case is **Coaker.** In his union's paper in the autumn of 1932 he wrote that the country needed a Mussolini, and that he would support such a man with all his strength [88]. Heritage Newfoundland agrees [43]. His Dictionary of Canadian Biography entry leaves this out. It calls him a democrat at heart, who asked for an *elected* commission in 1925, welcomed a rest from party politics in 1933,
+and was dismayed when the commission was appointed instead [10]. By November 1935 he was asking for local people to have a say [3]. So the words are real, but they were a cry in a crisis, not membership of anything. He must not be the fascist leader. An event may quote the mood of 1932 without mocking him.
+Proposed leader for the slot: **"The Permanent Commission"** **(Alt-history)**, a council of officials and Water Street merchants who decide that the rest from politics need never end. It names no real person and says something true: the danger here was comfortable, unelected rule.
+
+**Smallwood in the 1930s.** Born at Gambo on 24 December 1900. Reporter in St John's, New York and elsewhere; union organiser at Corner Brook; walked the railway line in 1925 signing up section men. Insolvent in 1931 to 1932, beaten in Bonavista in June 1932 [44][45][46]. By his own later account he told voters in that campaign to shut the House of Assembly and take a holiday from politics [88].
+He moved to Bonavista in 1933 and founded a Fishermen's Co-operative Union, which is said to have enrolled over 8,000 members in two years [45]. In 1937 he edited *The Book of Newfoundland* and began a radio programme, *The Barrelman*, celebrating the country's past (W) [47]. In 1936 he was a poor man with a loud voice and no office. He was **not yet** the prophet of Confederation. Use him as an adviser who grows.
 
 ### Party names
 
@@ -164,14 +179,14 @@ The Wabana mines run out under Conception Bay. The Dominion Steel and Coal Corpo
 | 1934 | 319,000 to Germany, 20,000 to England, the rest to Sydney | [33] |
 | 1935 | 662,000 mined | [23] |
 | 1936 | 893,000 mined | [23] |
-| 1937 | 1,610,000 expected, about full capacity | [23] |
+| 1937 | 1,610,000 expected, at full capacity; about 250,000 of it for Britain, a record | [23] |
 
-From January 1935 to August 1939 Germany took close to three million tons [32]. In July 1939 the British government told the Commons that Germany had for years been the main foreign market, taking some 1.25 million tons worth about $3.2 million in the year to 30 June [24]. So German rearmament put Newfoundlanders back to work. By September 1937 there were 1,982 men on the payroll, about 600 more than in the two previous years [23]. Nobody on the island chose this as foreign policy. It was a Canadian firm, a German buyer and a government in London that let it run. That is what makes it such a good decision for a player.
+**The rows for 1935 to 1937 are total output, not sales to Germany.** Germany's share in each of those years was not found. A graph behind [32] draws on a 1947 report of the National Convention, which would settle it. From January 1935 to August 1939 Germany took close to three million tons in all [32]. Germany was an old customer, since 1898 by one local account, and the mines' only one in 1932 [92]. In July 1939 the British government told the Commons that Germany had for years been the main foreign market, taking some 1.25 million tons worth about $3.2 million in the year to 30 June [24]. So German rearmament put Newfoundlanders back to work. By September 1937 there were 1,982 men on the payroll, about 600 more than in the two previous years [23]. Nobody on the island chose this as foreign policy. It was a Canadian firm, a German buyer and a government in London that let it run. That is what makes it such a good decision for a player.
 
 ### Debt, revenue and relief
 
 - **Debt:** about $97 million in 1932 and $100 million by the end of 1933. The railway and roughly $35 million of war costs were its core. Interest took about 63 to 65 per cent of revenue [5][6].
-- **How it was handled:** in 1934 most of it was converted to 3 per cent stock guaranteed by Britain, saving about £400,000 a year [14]. Britain also gave grants to cover the deficit: about £1,055,000 to July 1936 [14], some £1,350,000 by March 1937 [15] and £2,245,084 from 1932 to 1938 in all. The guarantee was never called upon [16].
+- **How it was handled:** in 1934 most of it was converted to 3 per cent stock guaranteed by Britain, saving about £400,000 a year [14]. Britain also gave grants to cover the deficit: about £1,055,000 to July 1936 [14], some £1,350,000 by March 1937 [15] and £2,245,084 over the financial years 1932 to 1938, of which £554,990 came before the Commission took over [16]. The British guarantee covers the new stock. It was never called upon, because the grants let Newfoundland pay its own interest [16].
 - **Budget:** revenue $9.8 million against spending of $11.9 million in 1935 to 1936 [19].
 - **Development:** the Colonial Development Fund had approved £670,500 by February 1936, for harbours, roads, the fishery and land settlement [17][18].
 - **Relief:** in the worst years a quarter to a third of the people drew it at some point [12]. Relief in the outports was worth about $2 a head a month in early 1936 and more in St John's [20]. Numbers rose in the winter of 1935 to 1936 after a poor fishery [21]. The monthly ration was mostly flour, with some fat pork, beans, corn meal, split peas, cocoa and molasses, and covered roughly half of a person's needs [12].
@@ -201,7 +216,7 @@ The railway ran on narrow gauge from St John's to Port aux Basques, about 1,000 
 
 ## 5. Politics, 1929 to 1936, and the movements
 
-**How it fell.** Squires returned to power in 1928. A loan failed in May 1931. Four Canadian banks lent, under pressure from Prime Minister Bennett and on hard terms [5][7]. The civil service was cut by about a third and some 300 post offices closed [7]. Labrador was offered to Canada in 1931 for $110 million and refused [8]. On 1 February 1932 Cashin resigned as finance minister and accused Squires of falsifying the minutes of council to hide payments to himself [8].
+**How it fell.** Squires returned to power in 1928. A loan failed in May 1931. Four Canadian banks lent, under pressure from Prime Minister Bennett and on hard terms [5][7]. The civil service was cut by about a third and some 300 post offices closed [7]. Labrador was offered to Canada in 1931 for $110 million and refused. Squires kept his distance from the talks [8]. It came up again during the royal commission of 1933, and again nobody would pay the price [6][93]. On 1 February 1932 Cashin resigned as finance minister and accused Squires of falsifying the minutes of council to hide payments to himself [8].
 
 **The riot.** On 5 April 1932 about two thousand marched from the Majestic Theatre to the Colonial Building with a petition. The crowd grew to perhaps ten thousand. Doors were forced, police charged with batons, and the crowd then wrecked the building. Squires escaped in the evening with the help of clergy [11]. On 11 June Alderdice won 24 of 27 seats [5].
 
@@ -214,9 +229,9 @@ The railway ran on narrow gauge from St John's to Port aux Basques, about 1,000 
 - **Fishermen's Protective Union.** Founded by William Coaker in 1908 among the Protestant fishermen of the north-east coast. It ran co-operative stores, a newspaper and its own town, Port Union. Its Bonavista Platform (1912) asked for regulated fish grading, schools, pensions and a minimum wage. It won eight of nine seats in 1913. The Catholic Church opposed it, so it never took the Avalon [10][43]. By 1936 it was a trading company with a proud name.
 - **Longshoremen's Protective Union,** St John's, led by Michael Coady [3]. The strongest union in the capital.
 - **Paper mill unions** at Grand Falls and Corner Brook; **railway unions**; the **Newfoundland Lumbermen's Association**, founded by J. J. Thompson in the mid-1930s (founder and date unverified), with a strike in 1937 [8]. A Newfoundland Federation of Labour followed in 1937 [41]. Bell Island had **no** union between 1926 and 1941 [31].
-- **Unemployed Committee,** St John's. Its demonstration of 10 May 1935 was broken up by police and raised in the Commons [22][79].
+- **Unemployed Committee,** St John's. Formed in August 1934. Its march of 10 May 1935 was broken up by police and raised in the Commons [90][91]. One history calls it the only labour group to oppose the Commission at the time [90].
 - **Great War Veterans' Association** and the **Orange Order**, both able to fill a street.
-- **Co-operative Commonwealth Federation, Social Credit, Communist Party, fascists:** none found.
+- **Co-operative Commonwealth Federation, Social Credit, Communist Party, fascists:** none found. For communists and fascists this now rests partly on a keyword search of the full text of Overton's article [88], not only on silence.
 
 **Churches and schools.** Every school belonged to a denomination, and public money was shared among them. The grant was cut in half in 1932 to 1933 [9][51]. In 1934 to 1935, 14,320 of 60,122 children aged six to fourteen, nearly a quarter, were not in school; in Labrador it was close to half [25]. The British commissioners tried to weaken church control in 1935 and gave up when the churches resisted [9][51].
 
@@ -230,9 +245,10 @@ The railway ran on narrow gauge from St John's to Port aux Basques, about 1,000 
 | 11 Jun 1932 | Alderdice elected [5] |
 | Mar to Nov 1933 | Amulree Commission sits and reports [13] |
 | 16 Feb 1934 | Commission of Government sworn in at the Newfoundland Hotel [9] |
-| 10 May 1935 | Police break up a march of the unemployed [22] |
+| Aug 1934 | The Unemployed Committee is formed in St John's [90] |
+| 10 May 1935 | Police break up a march of the unemployed on the Colonial Building; its leaders are acquitted on 31 May [90][91] |
 | Jul 1935 | Ranger Force recruits; airport site surveyed [40][53] |
-| Jan 1936 | Anderson leaves, Walwyn follows; Squires says he could win an election [8] |
+| Jan 1936 | Anderson leaves; Walwyn takes office on the 16th [86]; Squires says he could win an election [8] |
 | 26 Feb 1936 | Alderdice dies [9] |
 | 1936 | Fisheries Board formed; Spanish market collapses [28][29] |
 | 1937 | Loggers' strike; Smallwood on the radio; Atlantic flying boats at Botwood [8][39][47] |
@@ -293,7 +309,7 @@ The railway ran on narrow gauge from St John's to Port aux Basques, about 1,000 
 
 **A Labrador state does not hold up.** It had 4,716 people in 1935, 39 radios, no town, no vote and no known movement for separation [25][66]. Its communities were strung along hundreds of miles of coast, and its Innu, Inuit and settler families had no shared political body. An "independent Labrador" in 1936 would be a company or a mission with a flag. An Indigenous government there is a serious modern subject, and inventing one for 1936 without sources from those communities would break the rule in canada.md.
 
-**Labrador as an asset does hold up,** because it was real three times over: offered to Quebec in 1925, offered to Canada in 1931, and offered for lease to a private syndicate by Alderdice [8][9][59]. It should be the largest card in the player's hand. It can be sold to Quebec, pledged to Ottawa or to an American state, or kept. Selling should clear most of the debt and cost stability, war support and the later iron. The event text must say who was not consulted. If Quebec leaves Confederation, it should be able to press its claim by demand, and Britain should have to decide whether to defend the 1927 award.
+**Labrador as an asset does hold up,** because it was real three times over: offered to Quebec in 1925, offered to Canada in 1931, and its resources offered on lease to a private syndicate under Alderdice, without success [8][9][59]. The 1925 offer rests on one source, which gives no price [59]. It should be the largest card in the player's hand. It can be sold to Quebec, pledged to Ottawa or to an American state, or kept. Selling should clear most of the debt and cost stability, war support and the later iron. The event text must say who was not consulted. If Quebec leaves Confederation, it should be able to press its claim by demand, and Britain should have to decide whether to defend the 1927 award.
 
 ### Names by ideology
 
@@ -348,7 +364,7 @@ High solvency without consent makes the Commission permanent. High consent witho
 
 ### Branch C: The unemployed and the unions
 
-1. **March on Government House.** From 1935 [79].
+1. **March on Government House.** From 10 January 1935 [90].
 2. **Double the Dole.**
 3. **One Union on Bell Island.** Five years before it happened [31].
 4. **Publish the Bradley Report.** Loggers learn what was hidden [36].
@@ -370,7 +386,7 @@ High solvency without consent makes the Commission permanent. High consent witho
 
 ### Events
 
-1. **The Governor Sails** (January 1936). Anderson goes and Walwyn comes. The longshoremen's leader suspected that Anderson was recalled for being good to the poor [3]. Squires has just called: humour him, ignore him or have him watched.
+1. **The Governor Sails** (16 January 1936 [86]). Anderson goes and Walwyn comes. The longshoremen's leader suspected that Anderson was recalled for being good to the poor [3]. Squires has just called: humour him, ignore him or have him watched.
 2. **The Death of Mr Alderdice** (26 February 1936). The last prime minister gets a state funeral. Is the next local commissioner a safe man, or someone people know?
 3. **German Ships at Wabana** (first shipping season, 1936). Ore for the Ruhr, and wages for well over a thousand men. No ship should be named unless a real one is found.
 4. **Spain Stops Buying** (after July 1936). Dried cod piles up on Water Street.
@@ -393,9 +409,9 @@ Labrador is already its own state. The island has only five map provinces, so **
 
 ## 11. Gaps
 
-- The best histories, by Peter Neary, S. J. R. Noel and Sean Cadigan, were not read. James Overton's 1990 article on the Depression and the end of democracy, the likeliest source on fascist or communist sympathy, sits behind a bot check and was not opened. **"No fascists or communists found" is therefore a weak negative.**
-- Pierce Power's politics, dates and trial.
-- Anderson's appointment date, his last day, and Walwyn's first.
+- The best histories, by Peter Neary, S. J. R. Noel and Sean Cadigan, were not read. James Overton's 1990 article has now been opened, searched by keyword and read in part (pp. 97 to 112) [88]. **"No fascists or communists found" is now a fair negative, not a proof.** Police files on the unemployed movement of 1934 to 1936 exist [90] and would be the place to look next.
+- Pierce Power's politics.
+- The exact day Anderson sailed. (W) gives 12 January 1936 for the end of his term [80].
 - Exact Bell Island shipments by buyer for 1935 and 1936 alone.
 - Religion and population of Labrador by community in 1935.
 - Public-domain photographs.
@@ -484,7 +500,7 @@ All opened for this dossier. "H" is https://www.heritage.nf.ca/articles, Memoria
 76. H/society/cottage-hospitals.php
 77. H/society/malnutrition.php (background)
 78. H/society/tuberculosis-newfoundland.php
-79. *The Independent*, "Why May Day matters for Newfoundland and Labrador": https://theindependent.ca/commentary/why-may-day-matters-for-newfoundland-and-labrador/ (commentary)
+79. *The Independent*, "Why May Day matters for Newfoundland and Labrador": https://theindependent.ca/commentary/why-may-day-matters-for-newfoundland-and-labrador/ (commentary; no longer relied on, since it confuses the marches of 1935)
 80. (W) https://en.wikipedia.org/wiki/David_Murray_Anderson, https://en.wikipedia.org/wiki/Humphrey_T._Walwyn, https://en.wikipedia.org/wiki/Frederick_C._Alderdice, https://en.wikipedia.org/wiki/Leonard_Outerbridge
 81. Base game 1.20 files: `history/states` 331 and 332, `common/national_focus` for Canada and Britain
 82. Royal Newfoundland Regiment Museum: https://rnfldrmuseum.ca/?p=3405
@@ -492,8 +508,47 @@ All opened for this dossier. "H" is https://www.heritage.nf.ca/articles, Memoria
 84. W. G. Reeves, "Newfoundlanders in the 'Boston States'" (1990), abstract page only: https://journals.lib.unb.ca/index.php/NFLDS/article/view/894
 85. Governor Sir John Middleton's memorandum on the 1932 riot, *Newfoundland and Labrador Studies* 34:1 (2019): https://journals.lib.unb.ca/index.php/NFLDS/article/download/31328/1882527774?inline=1
 
+86. M. Baker and P. Neary (eds), Governor Walwyn's account of the Placentia Bay meetings of August 1941, *Newfoundland and Labrador Studies*: https://journals.lib.unb.ca/index.php/NFLDS/article/download/25779/29900?inline=1
+87. H/politics/commission-humphrey-walwyn.php
+88. James Overton, "Economic Crisis and the End of Democracy: Politics in Newfoundland during the Great Depression", *Labour/Le Travail* 26 (1990), especially pp. 97 to 112: https://lltjournal.ca/index.php/llt/article/download/4778/5651/0
+89. "The Emergence of the Socialist Movement in the Maritimes, 1899-1916", *Labour/Le Travailleur*, Appendix I on Newfoundland: https://lltjournal.ca/index.php/llt/article/download/2414/2818/0
+90. *Desperate Measures: The Great Depression in Newfoundland and Labrador* (Writers' Alliance of Newfoundland and Labrador, 1996), with Kathryn Welbourn, "Pierce Power and the Riot of 1935"; written for adult learners, but from police files and newspapers; read in an archived copy: http://en.copian.ca/library/learning/social/book4/book4.pdf
+91. Hansard, 14 May 1935: https://api.parliament.uk/historic-hansard/commons/1935/may/14/newfoundland
+92. Historic Wabana, timeline (a local history site): https://www.historic-wabana.com/historytimeline-of-wabana-mines.html
+93. Hansard, 12 December 1933: https://api.parliament.uk/historic-hansard/commons/1933/dec/12/newfoundland-bill
+
 ## Verification
 
 - **Checked against two or more sources:** the commissioners of January 1936, Alderdice's birthplace and death, the riot, the 1932 election, the Commission's dates, the 1935 population total.
 - **From one good source:** town, school, fishery and radio figures (the census itself); debt conversion and grants (Hansard); Bell Island output (Hansard); Squires's visit to Anderson (Dictionary of Canadian Biography).
-- **Weakest:** Pierce Power (one modern commentary); the 1934 ore figures (a transcribed newspaper); the German total for 1935 to 1939 (a community history page); O'Neill's post in 1936; the name lists.
+- **Weakest:** Pierce Power's life outside the police files; the 1934 ore figures (a transcribed newspaper); the German total for 1935 to 1939 (a community history page); O'Neill's post in 1936; the name lists.
+
+## Independent check
+
+Made on 22 December 2026 by a second reader, who opened the sources behind the claims that matter most to the game. Claims not listed here were not checked again.
+
+**Confirmed**
+
+- The six commissioners of 1 January 1936 and their posts, and Anderson as governor that day [3][4][80]. All six original commissioners were still in place when Walwyn arrived [86].
+- The debt: nearly all converted in 1934 to 3 per cent stock guaranteed by Britain, saving about £400,000 a year, with the guarantee never called [14][16].
+- Labrador's 4,716 people, the total of 289,516 (final 289,588), St John's 39,888 and the radio count, in the census itself [25][26].
+- The offers of Labrador in 1925 [59] and 1931 [8], and Canada's refusal.
+- Bell Island: output for 1935 to 1937, the sales to Germany in the year to June 1939 [23][24], the 1934 figures as transcribed [33].
+- Squires's claim to Anderson in January 1936 and his visit to London in 1937 [8]; Coaker's request of November 1935 [3].
+
+**Corrected**
+
+- Walwyn's first day is now known: 16 January 1936.
+- The march of May 1935 went to the Colonial Building. The march on Government House was in January. Power's acquittal, once unverified, is confirmed, and his later conviction is added.
+- Coaker's words about Mussolini were played down as thin evidence. They are printed in his own union's paper. The advice not to make him a fascist leader stands.
+- Smallwood was an active opponent of communism, and in 1932 he too called for the House to be closed.
+- The ore table could be read as sales to Germany by year. It is mostly total output.
+- Alderdice tried to lease Labrador's resources, not Labrador.
+- Part of the British grants came before the Commission.
+
+**Still open**
+
+- Germany's purchases in 1935, 1936 and 1937, each year alone.
+- Any communist or fascist individual on the island. None was found.
+- The price and terms of the 1925 offer to Quebec.
+- Neary, Noel and Cadigan, still unread.

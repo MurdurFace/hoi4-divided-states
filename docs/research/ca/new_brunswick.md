@@ -22,7 +22,7 @@ Outsiders get several things wrong. New Brunswick is not a suburb of Quebec, and
 - **Lieutenant-governor:** Murray MacLaren, a surgeon and former federal Conservative minister. The Canada Year Book gives his appointment as 5 February 1935 and Wikipedia as 31 January 1935 [2][33].
 - **Legislature:** 48 seats. Liberals 43, Conservatives 5, elected 27 June 1935 [3]. The next real election was on 20 November 1939 [31].
 - **Federal voice:** Joseph-Enoil Michaud of Edmundston, Minister of Fisheries in Mackenzie King's cabinet [32]. Pierre-Jean Veniot, the first Acadian premier (1923 to 1925), sat for Gloucester until his death on 6 July 1936 [17].
-- **Population, 1931:** 408,219. English mother tongue 268,603. French mother tongue 133,385, or 32.7 percent [6].
+- **Population, 1931:** 408,219. English mother tongue 268,603. French mother tongue 133,385, or 32.7 percent [6]. By origin, 136,999 people were counted as French, or 33.6 percent [52].
 - **On the map:** state 465, with Saint John and Moncton as its victory points. It meets Quebec, Nova Scotia and Maine's "Penobscot and Aroostook" region.
 - **Mood:** broke, patient, divided by language, and used to blaming Ottawa with some reason.
 
@@ -53,13 +53,13 @@ The cabinet sworn in on 16 July 1935 [2]:
 
 | Ideology | Who | Is it fair? |
 | --- | --- | --- |
-| **Democratic** | **Allison Dysart** (start); **J. B. McNair** (successor); **L. P. D. Tilley** (Conservative) | Yes. All held the office |
+| **Democratic** | **Allison Dysart** (start); **J. B. McNair** (successor); **L. P. D. Tilley** (Conservative, but see below) | Yes. All held the office |
 | **Democratic, left** | **Harry Girvan** of Coal Creek, president of the provincial CCF from June 1933, or **James A. Whitebone**, Federation of Labour | Yes, as democratic socialism or labour politics. Neither was a communist |
 | **Non-aligned** | **Murray MacLaren**, lieutenant-governor, heading an emergency administration of the Crown | The office and the man are real. The emergency government is **Alt-history** |
 | **Fascist** | **Nobody.** Use a committee | No fascist party or leader was found in the province |
 | **Communist** | **Nobody.** Use a strike council | No named New Brunswick communist leader was found |
 
-- **L. P. D. Tilley** was the son of a Father of Confederation. He was premier from 1933 to July 1935, following C. D. Richards (1931 to 1933) [46]. A Tilley leading New Brunswick back into Confederation, or finally out of it, writes itself.
+- **L. P. D. Tilley** was the son of a Father of Confederation. He was premier from 1933 to July 1935, following C. D. Richards (1931 to 1933) [46]. After the defeat of 1935 he **left politics and became a county court judge**, from 1935 to 1945 [46]. He lived until December 1947. So he did not lead the Conservatives in January 1936. Who did was **not found**. He must return from the bench by an event. A Tilley leading New Brunswick back into Confederation, or finally out of it, writes itself.
 - **James A. Whitebone (1894 to 1970)** was a Saint John film projectionist who led the New Brunswick Federation of Labour for most of the years from the early 1930s to 1964. He was practical, not revolutionary. He chaired the founding meeting of the provincial CCF at Moncton on 23 June 1933 [11].
 - **H. H. Stuart (1873 to 1952)**, teacher and old socialist, founded the Fredericton Socialist League in 1902 and was honorary president of the provincial CCF [14].
 - **The fascist slot.** Propose a **"Protestant Defence Committee"** with no named person (**Alt-history**). Its real material is the Klan and the harder edge of the Orange lodges, described in section 5. James S. Lord, the Klan's best-known New Brunswick officer, died on 8 July 1932 and cannot be used [34]. R. B. Hanson, a Conservative MP, supported the Klan's work in the 1920s according to one historian [15]. That does not make him a fascist, and he should not be cast as one.
@@ -72,9 +72,9 @@ The cabinet sworn in on 16 July 1935 [2]:
 3. **Louis-Cyriaque Daigle (1869 to 1958)**, dairy superintendent, who raised and led the 165th (Acadiens) Battalion in the First World War without earlier military experience [36]. In 1936 he was 66. Better as an adviser or honorary colonel than as a field commander.
 4. **Hugh Havelock McLean**, retired major-general, lieutenant-governor from 1928 to 1935. He died in 1938 [2][42]. An elderly figurehead.
 5. **Murray MacLaren**, wartime colonel of the medical corps [33]. A head of the army's medical service at most.
-6. **Milton F. Gregg VC**, born in the province, was Sergeant-at-Arms in Ottawa in 1936 [50] **(unverified: search summary only)**. A "come home" event could bring him back.
+6. **Milton F. Gregg VC**, born in the province, was Sergeant-at-Arms in Ottawa in 1936 [50] (1934 to 1944). A "come home" event could bring him back.
 
-The officer commanding Military District 7 at Saint John in January 1936 was **not found**.
+The officer commanding Military District 7 at Saint John in January 1936 was **not found**. Ronald O. Alexander held the post from 4 May to 24 September 1935 and then left for District 8 [53].
 
 ## 3. Economy
 
@@ -82,14 +82,14 @@ The officer commanding Military District 7 at Saint John in January 1936 was **n
 
 New Brunswick was poor even beside its poor neighbours. In the worst years, income per person was put at $174 a year, against $202 in Nova Scotia and $133 in Prince Edward Island. About 20 percent of workers were without jobs. The average wage was $3.82 a day, when the national figure was $5.47 [4].
 
-The province's trouble was debt. It had borrowed for roads and power in the 1920s. By the end of 1933, interest and other debt charges took **55 percent of its revenue** [4]. They had taken 28 percent in 1929 [39]. It had difficulty selling bonds, and in the end four banks were carrying it [4]. A total net debt of about $66 million appears in a search summary of a 1935 newspaper item **(unverified)**.
+The province's trouble was debt. It had borrowed for roads and power in the 1920s. By the end of 1933, interest and other debt charges took **55 percent of its revenue** [4]. They had taken 28 percent in 1929 [39]. The Rowell-Sirois tables, which leave out debt repayment, agree on 55.3 percent for 1933 and show a **fall to 36.9 percent by 1937** [54]. The start of 1936 lies between the two. It had difficulty selling bonds, and in the end four banks were carrying it [4]. In 1934 the gross bonded debt was $63.6 million and the net funded debt $56.1 million [55]. A search summary of a 1935 newspaper item gives about $66 million **(unverified)**.
 
 ### Relief
 
 Ottawa paid a share of relief only if the province and the town paid theirs. A province with empty pockets therefore drew the least [4].
 
 - In 1934 New Brunswick spent about $2.27 a month on each person on relief. Nova Scotia spent $3.72 [4].
-- In October 1936 the figure was $1.67, the lowest in Canada [4].
+- A federal paper dated 31 October 1936 gives $1.67 a month, the lowest in Canada. Prince Edward Island had $1.93 and Nova Scotia $4.38. The months it covers are not stated [4].
 - In Gloucester County, on the Acadian north shore, 12,234 people were on relief in February 1936, at an average of $1.14 for the month [4].
 - In the year to March 1935 Moncton had 1,344 people on relief and Saint John 4,761, at about $3 each a month [4].
 
@@ -153,7 +153,7 @@ Two or three civilian factories (Saint John, Moncton, the north shore mills), on
 
 These were part-time units with little equipment. A fair opening army is two weak infantry divisions and a cavalry brigade below strength, with no navy or air force (inference). The North Shore Regiment landed in Normandy on 6 June 1944 [30], which gives a good name for a later elite division.
 
-**Defence problem.** The province is a long rectangle with an open western side. Canadian Pacific's short line from Montreal to Saint John **runs through Maine** [CAN 8.7]. The all-Canadian line runs down the exposed north shore. Whoever holds northern Maine holds the province's shortest route to Montreal.
+**Defence problem.** The province is a long rectangle with an open western side. Canadian Pacific's short line from Montreal to Saint John **runs through Maine** [CAN 8.7]. It opened in June 1889 and crosses the border at Vanceboro. Between Mattawamkeag and Vanceboro the trains ran on the track of an American company, the Maine Central, by agreement [56]. The all-Canadian line runs down the exposed north shore. Whoever holds northern Maine holds the province's shortest route to Montreal.
 
 ## 5. Politics and tensions, 1929 to 1936
 
@@ -188,7 +188,7 @@ The Common Schools Act of 1871 set up non-sectarian schools paid for by taxes. A
 
 ### Labour
 
-**The Miramichi, August 1937.** Workers formed the Northumberland County Farmer-Labour Union at Nelson on 13 January 1937. On 20 August they struck. Their president, Gregory McEachreon, a storekeeper, led marches from mill to mill with a Union Jack. Between 1,000 and 1,500 workers closed about a dozen mills along forty miles of river. Within ten days they had a minimum of 28 cents an hour and a nine-hour day, but not recognition of the union. It spread to four counties and about 2,000 members [11][13]. English, Irish and Acadian workers struck together **(the mix is inference from the counties involved)**.
+**The Miramichi, August 1937.** Workers formed the Northumberland County Farmer-Labour Union at Nelson on 13 January 1937. On 20 August they struck. Their president, Gregory McEachreon, a storekeeper, led marches from mill to mill with a Union Jack. Between 1,000 and 1,500 workers closed twelve to fourteen mills along forty miles of river. Within ten days they had a minimum of 28 cents an hour and a nine-hour day, but not recognition of the union. It ended on 31 August with a settlement arranged by mediators [11][13]. A spread to four counties and about 2,000 members is **(unverified)**: neither source says so. English, Irish and Acadian workers struck together **(the mix is inference from the counties involved)**.
 
 **Minto, October 1937 to January 1938.** About 1,000 miners in eleven collieries struck for recognition of the United Mine Workers. They voted 762 to 15 against going back on the government's terms. Four hundred families were served with eviction notices. The strike ended in defeat. Attorney General McNair treated it as a test of who ran the province [12].
 
@@ -280,7 +280,7 @@ Black Loyalists and their descendants have lived here since the 1780s. The Saint
 
 ### Starting spirits
 
-1. **"Fifty-five Cents on the Dollar."** Debt charges eat the revenue. Large cost in political power and civilian construction. It can be reduced by a default (cheap, angry banks), by Ottawa's terms (cheap, less autonomy) or by slow repayment.
+1. **"Fifty-five Cents on the Dollar."** Debt charges eat the revenue. The figure is for the end of 1933, and by 1937 it was about 37 [54], so the name should be a bitter memory or the spirit should ease with time. Large cost in political power and civilian construction. It can be reduced by a default (cheap, angry banks), by Ottawa's terms (cheap, less autonomy) or by slow repayment.
 2. **"Two Languages, One School Law."** A stability penalty that weighs more in the north and east. It can be removed by a bilingual school settlement, or hardened into **"One Tongue"**, which gives stability in the Loyalist districts at first and then a lasting cost in recruits, resistance and Acadian unrest.
 3. **"The Winter Port."** Bonus to trade while the line through Maine is open. It turns into a penalty when Maine closes it, is hostile or is at war.
 4. **"Crown Woods, Company Roads."** Cheap output from Fraser, International Paper and Bathurst, paid for with low wages. Later choices tax the leases, buy the mills or give the companies more.
@@ -330,7 +330,7 @@ Black Loyalists and their descendants have lived here since the 1780s. The Saint
 1. *A Compact Can Be Suspended*: the province's own reading of 1867.
 2. *Paterson's Terms*: freight rates, subsidies by need, ports. Rejoin Confederation only if they are met.
 3. *Maritime Union*: invite Nova Scotia and Prince Edward Island to one table.
-4. *A Tilley Signs Again*: return under a Conservative.
+4. *A Tilley Signs Again*: return under a Conservative. The judge must first be called back to politics.
 5. *The Northeast Corridor*: a trade pact with Maine and Quebec.
 6. *Loyal Alone*: a dominion under the Crown, tied to London and not to Ottawa.
 7. *Emergency Administration*: the lieutenant-governor governs. It is easy to enter and hard to leave.
@@ -342,7 +342,7 @@ Black Loyalists and their descendants have lived here since the 1780s. The Saint
 3. **"The Dole Ends on Saturday."** The choice of August 1936. Winter brings a second choice for the north.
 4. **"The Union Jack on the Miramichi."** Strikers march behind the flag. Sending police against that flag costs more than usual.
 5. **"Circular in the Church Porch."** An anonymous leaflet against a Catholic premier or a French school. Ignore it, answer it or use it.
-6. **"The Train Stops at Vanceboro."** Maine halts the CPR. Saint John loses the winter trade until it is settled. (The border station's name is **unverified** here; check it with [CAN 8.7].)
+6. **"The Train Stops at Vanceboro."** Maine halts the CPR. Saint John loses the winter trade until it is settled. The border station's name is right [56].
 
 ### Balance note
 
@@ -356,7 +356,7 @@ They had real institutions. The **Société mutuelle l'Assomption** in Moncton, 
 
 They had real grievances: the lost Regulation 32, dismissals in Moncton, English-speaking bishops, and relief of $1.14 a month in Gloucester [4][16][18].
 
-**What is not real.** No evidence was found that anybody in the 1930s asked for an Acadian state, or even an Acadian province. What they wanted was schools, parishes, credit, land and jobs [18][45]. The idea of a separate province belongs to the **Parti acadien**, founded in 1972, which took it up in 1977 and did not last [20]. That is forty years too late for this game.
+**What is not real.** No evidence was found that anybody in the 1930s asked for an Acadian state, or even an Acadian province. What they wanted was schools, parishes, credit, land and jobs [18][45]. The first calls found for dividing New Brunswick came from **students and young lecturers at the Université de Moncton in the late 1960s**. The **Parti acadien**, founded in 1972, had members who wanted it from the start, made it the party's cause from 1977, and did not last [20]. That is thirty years too late for this game. This is an argument from silence: no source was found that says outright that nobody asked earlier.
 
 **Does it hold up?** As a nationalist rising in January 1936, **no**. As something that grows in play after a collapse and an insult, **yes, with care**. The breakaway should need three things together: Confederation gone, New Brunswick on its "One Tongue" path, and relief cut off in the north. Then a body that already exists does what bodies do in a vacuum: it starts to govern. That keeps cause and blame honest. Acadia is what New Brunswick gets if it fails its own citizens.
 
@@ -379,13 +379,25 @@ None of these people is known to have wanted a separate state. The game's text m
 
 **Small focus tree.** *The Convention Is Called*; *Our Own Schools*; *A Caisse in Every Parish*; *The North Shore Battalion*; *Port of Caraquet*; *Cousins, Not Children* (Quebec's help on equal terms); *Protected Districts* (treaties for Clare, Chéticamp and Rustico); *An Equal Province* (return to New Brunswick or Canada with guarantees). The last one should be a real victory and not a surrender.
 
+**Where people of French origin lived, 1931** [52]:
+
+| County | French origin | Share |
+| --- | --- | --- |
+| Madawaska | 22,685 | 92 percent |
+| Gloucester | 34,872 | 83 percent |
+| Kent | 18,160 | 77 percent |
+| Restigouche | 18,588 | 62 percent |
+| Westmorland (with Moncton) | 23,210 | 40 percent |
+| Victoria | 4,582 | 31 percent |
+| Northumberland (the Miramichi) | 8,530 | 25 percent |
+
 **Map.** Edmundston, Campbellton, Bathurst and Caraquet, with the coast to Shediac. Moncton is the hard question. It was the Acadians' institutional capital and mostly an English-speaking railway town (inference). Start the capital at **Bathurst** and make Moncton a decision by agreement.
 
 **What would be offensive or silly.** Costumes and the heroine Évangéline as the whole culture. A priest-ruled state as a punchline. Acadians as Quebec's agents. Revenge for 1755, or any population transfer. Purity of blood. Neighbours who are English, Irish or Mi'kmaw made to vanish from the north: they lived there too, and the Mi'kmaq were there first.
 
 ## 12. Breakaway: the "Republic of Madawaska"
 
-**What is real.** The upper Saint John valley was claimed by both Britain and the United States until 1842. On **4 July 1827** John Baker, an American settler, raised a flag and declared a republic. He hoped to bring the district into the United States. Most of the French-speaking settlers took no part. He was arrested that September, tried in 1828 and fined £25. The treaty of 9 August 1842 split the valley down the river, and families with it [21][22].
+**What is real.** The upper Saint John valley was claimed by both Britain and the United States until 1842. On **4 July 1827** John Baker, an American settler, raised a flag and declared a republic. He hoped to bring the district into the United States. Most of the French-speaking settlers took no part. He was arrested on 25 September, convicted in May 1828 and fined £25. He stayed in jail until October 1828. The treaty of 9 August 1842 split the valley down the river, and families with it [21][22].
 
 The "Republic" that people know today is something else. It is a friendly regional joke with a serious edge: a district where Acadians, Quebecers, English speakers and Americans mixed, and where people sometimes call themselves *Brayons* rather than Acadians. A flag version of 1938 appears in the published galleries [22]. The coat of arms was made by Dr Paul-Carmel Laporte in 1947 [43]. One historian treats the modern republic as an imagined country and a sign of independent spirit [47] **(search summary only; the article could not be opened)**.
 
@@ -417,7 +429,7 @@ The "Republic" that people know today is something else. It is a friendly region
 | **North Shore and Miramichi** | Campbellton (about 6,500); Bathurst (3,300); Newcastle (3,383) | Pulp, fish, lumber. Acadian coast, Irish and Scottish river |
 | **Southeast** | Moncton (20,689) | Railway town with Acadian institutions. Kent and Westmorland coasts. The ferry to the Island |
 
-Town figures from [7]. **For Acadia** the cut needs only two pieces: the north and east (Madawaska, North Shore, Kent coast) and the rest. If only one cut is affordable, run it from Grand Falls to a point north of Moncton. The Miramichi falls on the Acadian side of that line and was mostly **not** Acadian (inference). It should give the new state real trouble.
+Town figures from [7]. **For Acadia** the cut needs only two pieces: the north and east (Madawaska, North Shore, Kent coast) and the rest. If only one cut is affordable, run it from Grand Falls to a point north of Moncton. The Miramichi falls on the Acadian side of that line and was mostly **not** Acadian: three people in four in Northumberland County were of other origins [52]. It should give the new state real trouble.
 
 ## 14. Gaps
 
@@ -426,8 +438,7 @@ Looked for and not found, or not opened:
 - The commander of Military District 7 in January 1936, and the commanding officers of most regiments that month.
 - Any named New Brunswick communist or fascist active in 1936.
 - Any demand in the 1930s for an Acadian province or state.
-- French origin by county from the 1931 census.
-- The provincial debt in dollars from an official source.
+- Who led the provincial Conservatives after Tilley left in 1935.
 - Capacity of the Dalhousie mill and Grand Falls from a source opened for this file.
 - A 1930s Mi'kmaw or Wolastoqey political document.
 - Jacques Couturier's article on the Republic of Madawaska, blocked by the site's check for automated readers.
@@ -462,7 +473,7 @@ Items marked † were seen only in search results or summaries, not opened.
 17. Dictionary of Canadian Biography, Pierre-Jean Veniot: https://www.biographi.ca/en/bio/veniot_pierre_jean_16E.html
 18. Philippe Volpé, on youth associations and mobilisation in Acadia, 1908 to 1942, *Acadiensis* 46:2 (2017, in French): https://journals.lib.unb.ca/index.php/Acadiensis/article/view/25949
 19. Centre d'études acadiennes, Université de Moncton, Order of Jacques-Cartier papers (in French): https://www.umoncton.ca/umcm-ceaac/files/umcm-ceaac/wf/wf/pdf/intro212.pdf
-20. Michael Poplyansky, on the Parti acadien, *Acadiensis* 42:2 (2013), abstract: https://journals.lib.unb.ca/index.php/Acadiensis/article/view/21104
+20. Michael Poplyansky, on the Parti acadien, *Acadiensis* 42:2 (2013, in French): https://journals.lib.unb.ca/index.php/Acadiensis/article/view/21104
 21. The Canadian Encyclopedia, Madawaska: https://thecanadianencyclopedia.ca/en/article/madawaska
 22. (W) https://en.wikipedia.org/wiki/Republic_of_Madawaska
 23. Flags of the World, Madawaska: https://crwflags.com/FOTW/flags/ca-nb-mw.html (background for flag art; not cited above)
@@ -488,15 +499,29 @@ Items marked † were seen only in search results or summaries, not opened.
 43. (W) https://en.wikipedia.org/wiki/Paul_Carmel_Laporte
 44. † (W) https://en.wikipedia.org/wiki/Black_Canadians_in_New_Brunswick
 45. Philippe Volpé, thesis abstract, Université Laval (2013, in French): https://gotriple.eu/documents/http%3A%2F%2Fhdl.handle.net%2F20.500.11794%2F24572
-46. † (W) https://en.wikipedia.org/wiki/Leonard_Percy_de_Wolfe_Tilley and https://en.wikipedia.org/wiki/Charles_Dow_Richards
+46. (W) https://en.wikipedia.org/wiki/Leonard_Percy_de_Wolfe_Tilley and † https://en.wikipedia.org/wiki/Charles_Dow_Richards
 47. † Jacques Paul Couturier, on the Republic of Madawaska, *Revue d'histoire de l'Amérique française* 56:2 (2002)
 48. (W) https://en.wikipedia.org/wiki/Soci%C3%A9t%C3%A9_Nationale_de_l%27Acadie
 49. † National Defence, lineage of the 8th Canadian Hussars: https://www.canada.ca/en/department-national-defence/services/military-history/history-heritage/official-military-history-lineages/lineages/armour-regiments/8th-canadian-hussars.html
-50. † The Canadian Encyclopedia, Milton Fowler Gregg: https://thecanadianencyclopedia.ca/en/article/milton-fowler-gregg
+50. (W) https://en.wikipedia.org/wiki/Milton_Fowler_Gregg (replaces a Canadian Encyclopedia page that was not opened)
 51. Canada Year Book 1936, p. 113 (origins): https://www66.statcan.gc.ca/eng/1936/193601730113_p.%20113.pdf
+52. Census of Canada 1931, Bulletin XXII, Table 2, origins by county, pp. 10 and 11: https://publications.gc.ca/collections/collection_2017/statcan/CS98-1931B-22.pdf
+53. Generals.dk, Ronald Okeden Alexander: https://www.generals.dk/general/Alexander/Ronald_Okeden/Canada.html
+54. Royal Commission on Dominion-Provincial Relations, *Report*, Book III, Table 20, p. 67, net debt charges as a share of revenue: https://publications.gc.ca/collections/collection_2016/bcp-pco/Z1-1937-2-3-2-eng.pdf
+55. Canada Year Book 1936, p. 867, provincial liabilities, 1934: https://www66.statcan.gc.ca/eng/1936/193609270867_p.%20867.pdf
+56. (W) https://en.wikipedia.org/wiki/International_Railway_of_Maine
 
 ## Verification
 
 - **Two or more sources:** Dysart and his dates; McNair's dates; the 1935 result; the Miramichi strike; the militia mergers; Veniot's career.
 - **One good source:** relief and debt (Forbes, with Slumkoski for 1929); the Klan's branches (Cline); the state of Acadian societies (Volpé); Minto (Seager); industry, crops, fish, fur, towns and language (Canada Year Book, read by machine from scanned pages, so a digit may be wrong).
-- **Weakest:** Regulation 32's exact content; the Dalhousie mill; everything marked †; the list of Acadian districts outside New Brunswick; the claim that Moncton was mostly English-speaking in 1936.
+- **Weakest:** Regulation 32's exact content; the Dalhousie mill; everything marked †; the claim that nobody sought a separate Acadia before the late 1960s; the list of Acadian districts outside New Brunswick; the claim that Moncton was mostly English-speaking in 1936.
+
+## Independent check
+
+A second reader checked the main claims against the sources on 22 December 2026.
+
+- **Confirmed at the source:** the cabinet of July 1935 and MacLaren's date [2]; the 1935 result [3]; McNair's dates; Michaud as mayor until 1936; the mother tongue figures [6]; the pipe from Edmundston to Madawaska, "mile-long" [26]; Baker's republic; the Miramichi and Minto strikes [11][12][13]; the end of relief in August 1936 [4]; Hanson's help to the Klan, in his own letters as Cline quotes them [15]; Ganong, Léger, Savoie and Laporte.
+- **Corrected:** Tilley, who had left politics for the bench in 1935; the history of the idea of an Acadian province, which goes back to the late 1960s and not only to 1977; the relief figure of $1.67, whose date is that of the report; the debt burden, which fell after 1933; Baker's trial. **Added:** French origin for the province and by county, debt in dollars, the railway's route and border station.
+- **Still open:** who led the Conservatives in January 1936; the commander of Military District 7; the size of the Farmer-Labour Union; the exact terms of Regulation 32; Volpé's thesis abstract [45], which refused access; the marks † and (unverified) that remain.
+- **Not checked again:** fish, crops, the port fire, and the passages on Indigenous and Black New Brunswickers.

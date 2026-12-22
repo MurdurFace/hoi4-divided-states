@@ -45,7 +45,8 @@ Vancouver Island, and they wanted low taxes and tourists.
   two is cut off, so the exact figures are not given.
 - **Population.** 694,263 in 1931, up from 524,582 in 1921 [14]. Vancouver held 36 per cent *(calculated)*.
 - **Premier.** Thomas Dufferin "Duff" Pattullo, Liberal, from 15 November 1933 to 9 December 1941 [1].
-- **Lieutenant-Governor.** J. W. Fordham Johnson on 1 January 1936 **(unverified)**; Eric Hamber from 1 May 1936 [6].
+- **Lieutenant-Governor.** J. W. Fordham Johnson (28 November 1866 to 28 November 1938), sworn in on 1 August 1931 and in office until 1936 [81]; Eric Hamber from 1 May 1936 [6]. So Johnson held the post on
+  1 January 1936.
 - **Legislature.** 47 seats. In November 1933 the Liberals won 34 with about 42 per cent of the vote. The CCF won 7 with about 31 per cent and became the official
   opposition at its first attempt. The old Conservative government did not even run under one name [4].
 - **Next election.** Held on 1 June 1937 [5].
@@ -74,10 +75,18 @@ was found for First Nations or for South Asians.
 | Communist | **Arthur "Slim" Evans** (24 April 1890 to February 1944) | Party member, union organiser and leader of the On-to-Ottawa Trek [18]. A real man with real, declared beliefs |
 | Fascist | **A council** (no person) | No real British Columbian fascist leader was found. See below |
 
-**On the fascist path.** The Canadian Union of Fascists, founded in Winnipeg and modelled on Oswald Mosley's party, had a branch in Vancouver [19]. A
-1933 broadside from a "Council of Twelve" in Vancouver is listed in a library catalogue that could not be opened **(unverified)**. No local
-leader's name was found. The mod should show **"The Council of Twelve"** with no portrait of a real person. Do not use Victor Odlum, W. W. Foster, C. E. Edgett
-or Gerry McGeer here. They were hard on strikers, and Odlum held white supremacist views [20], but none of them was found to be a fascist.
+**On the fascist path.** Small groups were real, and nothing found shows that any of them mattered.
+
+- The **Canadian Fascisti.** The University of British Columbia's library holds a one-page broadside of 1933, *Canadian Facisti: they are out for the new deal!* (the misspelling is in the title).
+  Its catalogue gives the publisher as "Council [of Twelve of the Canadian Facisti]", Vancouver [82]. So the name "Council of Twelve" is real, but it rests on that one record, part of it in the
+  cataloguer's brackets, and the sheet itself was not read. Nothing shows the council still existing in 1936.
+- The Mounted Police opened their first file on any fascist body on 10 May 1933, on a British Columbia group that a magazine article calls the Fascists in Canada [83]. That it was the same group is likely *(inference)*.
+- The **Canadian Union of Fascists,** founded in Winnipeg in 1934 on the model of Oswald Mosley's party, had a Vancouver branch within a year [19]. Its western office was in Regina.
+
+No leader's name was found in a source good enough to use. The mod may show **"The Council of Twelve"** as an **alt-history** revival of the 1933 name, with no portrait of a real person. Do not use Victor Odlum, W. W. Foster, C. E. Edgett
+or Gerry McGeer here. They were hard on strikers, and Odlum held white supremacist views [20]. **Edgett needs a separate word.** The former police chief fronted the Citizens' League in 1935 [34], and a police magazine later printed an article by him
+that was sympathetic to fascism [83] (1937 in that source, 1936 in another [84]). The original was not read. The second source adds that he did not call himself a fascist [84]. He was not found in any fascist party. The mod should neither make him
+the fascist leader nor present him as a harmless anti-communist.
 
 **McGeer as leader.** Gerald Grattan McGeer (6 January 1888 to 11 August 1947) was Vancouver's mayor in 1935 and 1936 and a Liberal member of Parliament from October 1935
 [21]. He quarrelled with Pattullo and wrote a book on money reform. He belongs with the free city (section 12). He could also lead a democratic "money reform" path for
@@ -98,8 +107,8 @@ the province.
 4. **Angus MacInnis.** CCF member of Parliament for Vancouver East. He backed the vote for Asian Canadians when it cost him support [25].
 5. **Tom Uphill** (1874 to 1962). Labour member for Fernie for forty years. Close to the communists in outlook, but never a member [26].
 6. **Selwyn Blaylock** (1879 to 1945). Vice-president and general manager at Trail; company president from 1939, not in 1936 [27]. Industry.
-7. **Harold Pritchett** (born 1904). Woodworker from Port Moody. First president of the International Woodworkers of America in 1937. He denied being a communist when
-   the United States shut him out [28].
+7. **Harold Pritchett** (born 1904). Woodworker from Port Moody. First president of the International Woodworkers of America in 1937. The United States shut him out in 1940 as a
+   communist. He always denied party membership, but two historians of the union say that he had been recruited to the party, and the best short study finds no conclusive proof but assumes that he was a member [28] [85].
 8. **Ernest Winch** (1879 to 1957). Marxist member of the legislature and Harold's father [29].
 
 **First Nations leaders** should be shown as the heads of their own bodies, not as provincial advisors. The three best documented are Alfred Adams (Haida, of
@@ -110,14 +119,15 @@ Massett), the Reverend Peter Kelly (Haida) and Andrew Paull (Squamish). See sect
 | Name | Tie to the province | Use |
 | --- | --- | --- |
 | **George Pearkes**, VC (1888 to 1984) | Permanent force. In 1936 at the staff college in London. Headed Pacific Command from 1942, and was later the province's lieutenant-governor [30] | General, but absent on 1 January 1936 |
-| **James Sutherland "Buster" Brown** (died 1951) | Commander of Military District 11 from 1929. Author of Canada's plan for war with the United States, Defence Scheme No. 1 [31] | General; theorist |
+| **Donald John McDonald** (25 July 1889 to 3 December 1951) | Colonel and temporary brigadier. Commander of Military District 11 from 6 June 1935 to 31 May 1938 [86] | **In command on 1 January 1936.** The natural starting general |
+| **James Sutherland "Buster" Brown** (1881 to 1951) | Commander of Military District 11 from 1929 to 1933. Author of Canada's plan for war with the United States, Defence Scheme No. 1 [31] [87] | Retired in Victoria by 1936. General by recall; theorist |
 | **Victor Odlum** (1880 to 1971) | Brigadier-general of the last war, financier and publisher, opposed to unions [20] | General with a political cost |
 | **Harry Letson** (1896 to 1992) | Commanded the British Columbia Regiment from 1927. Engineering professor until 1935 [33] | General or engineer |
 | **W. W. Foster** | Colonel, and Vancouver's chief constable in 1935 [34] | Police or garrison advisor |
-| **Bertram Hoffmeister** | Officer of the Seaforth Highlanders of Vancouver **(unverified)** | Later promotion |
+| **Bertram Hoffmeister** | Born in Vancouver on 15 May 1907, died 1999. Militia officer from 1927, captain in 1934, company commander in the Seaforth Highlanders of Canada in 1939, major-general in 1944 [88] | Later promotion |
 
-**A conflict in the sources.** Wikipedia has Sutherland Brown retiring in June 1936 after quarrels with Ottawa [31]. Other accounts have him leaving his command about 1933
-**(unverified)**. Who commanded the district on 1 January 1936 was not found.
+**A conflict, mostly settled.** Wikipedia has Sutherland Brown retiring in June 1936 [31]. The Canadian Encyclopedia, by two military historians, has him commanding from 1929 to 1933 and retiring after a clash with General McNaughton over the
+relief camps [87]. McDonald's appointment in June 1935 [86] fits the second account. Who held the district between the two was not found.
 
 ## 3. Economy
 
@@ -140,7 +150,8 @@ In 1935 the province also dug about 365,000 ounces of lode gold, 9.25 million ou
 
 - **Trail.** The smelter opened in 1896. The Canadian Pacific Railway bought it in 1898, and the Consolidated Mining and Smelting Company (later Cominco) was formed in 1906. Its ore
   came from the Sullivan mine at Kimberley. It learned to make zinc by electricity in 1916, and by 1930 it was turning its waste sulphur into fertiliser. During the war it made heavy water [38]. The smoke dispute with Washington is in [CAN 8.12].
-- **Copper Mountain.** The Granby company's mine near Princeton closed in 1930. It reopened in the winter of 1936 to 1937. **All its concentrate went to Japan** [36].
+- **Copper Mountain.** The Granby company's mine near Princeton closed in 1930. Reopening began in the winter of 1936 to 1937, and full production came only in late summer 1937. **All its
+  concentrate went to Japan** [36], under a three-year contract [89].
 - **Anyox.** Granby's copper town on the north coast closed in 1935 [39]. This is probably why copper fell in 1936 *(inference)*.
 
 ### Forests and mills
@@ -172,8 +183,8 @@ Vancouver was the end of the Canadian Pacific and Canadian National lines. Princ
 
 - **The start date is the peace date.** Japan put a 50 per cent surtax on Canadian wheat, flour, lumber, wood pulp and packing paper on 20 July 1935. Canada answered on 5 August with
   a surtax of a third on Japanese goods. Notes exchanged on 26 December ended both **from 1 January 1936, the day the game opens** [49].
-- **Copper.** From 1937, all of Copper Mountain's output [36]. A mining paper adds that shipments paused in September 1937 when Japan took its ships for the war in China **(search extract,
-  unverified)**. An American survey says the contract was renewed in 1940, then stopped by embargo **(search extract, unverified)**. This confirms the guess in JAP.md that Canada could
+- **Copper.** From 1937, all of Copper Mountain's output [36]. Shipments stopped in September 1937, perhaps only for a time, because of the war between Japan and China [89]. That Japan had taken the ships for the war was seen in a **search extract
+  (unverified)**. An American survey says the contract was extended for three years early in 1940, then ended by embargo **(search extract, unverified)**. This confirms the guess in JAP.md that Canada could
   replace American copper, but not before the mine reopens.
 - **Lumber and logs, scrap iron, lead and zinc.** Lumber and wood pulp were named in the surtax [49]. Scrap was loaded at Victoria, where pickets and the Victoria Embargo Council tried
   to stop it [50]. Lead and zinc sales to Japan are likely **(unverified)**.
@@ -226,15 +237,15 @@ opened in November 1937 and still carried his name for decades. A health insuran
 force [1] [2]. He wanted to reform capitalism, not to replace it. His biographer's reviewer calls the reforms modest, and the second term cautious [3].
 
 **What to call it.** "Little New Deal" is a label used by historians and journalists. In this story there is no Roosevelt and no New Deal, so nobody can say it. Pattullo's own phrase was
-**"socialized capitalism"**, his slogan in the election of 1937 [1]. Use that. The slogan "Work and Wages" is often given to his 1933 campaign **(unverified)**. It was also a cry of the relief camp strikers, whose leader's biography took
+**"socialized capitalism"**. Wikipedia, citing two historians, gives it both as his description of the programme and as his slogan in the election of 1937 [1]. No earlier use was found, and no second source was opened, so on 1 January 1936 it is slightly early. It can still be used. The slogan "Work and Wages" is often given to his 1933 campaign **(unverified; seen only in a search extract of a University of British Columbia thesis abstract)**. It was also a cry of the relief camp strikers, whose leader's biography took
 it as a title [18]. That is a good irony for an event. The Vancouver Island writer who asked for a "New Deal for Vancouver Island" in 1935 needs a new title too. Try "A Better Deal", which his friends really said [46].
 
 **The camps.** Of Canada's 144 relief camp projects, 53 were in British Columbia [CAN 5]. Pay was twenty cents a day. The strike began on 4 April 1935. In late April there was a fight in the Hudson's Bay store, and the
 mayor read the Riot Act at Victory Square. (Accounts differ on the day.) Strikers also held the city museum for eight hours. On May Day a very large crowd met in Stanley Park **(unverified; figures vary)**. The Trek left on 3 June [57].
 
 **The waterfront.** The dockers of Vancouver wanted to control the hiring themselves. The Shipping Federation locked out about 900 of them on 4 June 1935. On 18 June about 1,000 marched to Ballantyne Pier
-behind a Union Jack and a holder of the Victoria Cross, Mickey O'Rourke. City police, provincial police and the RCMP met them with clubs and tear gas. The fighting went on for hours and about 60 people were hurt [34] [58].
-Behind the scenes stood a Citizens' League, paid for by the shippers, which called the strike a communist plot. Special constables were drilled under Victor Odlum [34]. The strike ended in defeat on **9 December 1935, three weeks before the
+behind a Union Jack and a holder of the Victoria Cross, Mickey O'Rourke. City police, provincial police and the RCMP met them with clubs and tear gas. It took about two hours to restore calm. Sixty people were hurt and twenty arrested [34] [58].
+Beside them stood a Citizens' League, headed by the former police chief C. E. Edgett [34] and set up by the Shipping Federation [84], which called the strike a communist plot. Victor Odlum helped to organise and train special constables [20]. The strike ended in defeat on **9 December 1935, three weeks before the
 game begins** [34]. Seattle's dockers had refused to touch ships loaded by strike-breakers [34].
 
 **The CCF.** It had seven members and a third of the vote, but two souls. Connell was a gentle reformer. Ernest Winch was a Marxist. In the summer of 1936 Connell rejected the party's platform and was
@@ -264,6 +275,7 @@ committees when the older unions would not [59]. That is a true and useful thing
 | 1936 | Vancouver's golden jubilee [21]. The Connell affair [7]. The Vancouver Island Provincial Association is formed [46] |
 | Winter 1936 to 1937 | Copper Mountain reopens to supply Japan [36] |
 | April 1937 | Ottawa and Victoria agree terms for the province to take over Yukon [62] |
+| October 1937 | Pattullo has announced a signing for 2 October. The deal then dies over Catholic schooling [62] |
 | 1 June 1937 | Election: Liberals 31, Conservatives 8, CCF 7, others 2 [5] |
 | 3 November 1937 | Eight men found Vancouver's Non-Partisan Association to keep the CCF out of city hall [22] |
 | 20 May to 19 June 1938 | The unemployed occupy Vancouver's Post Office and Art Gallery, and are driven out of the Post Office with gas and clubs [63] |
@@ -283,15 +295,16 @@ committees when the older unions would not [59]. That is a true and useful thing
   The shield shows a Union flag and a setting sun over waves. Commission new artwork rather than copy a modern drawing.
 - **Names that fit the time.** "The Pacific Province" **(unverified as a period phrase)**. "Pattullo's northern empire" is a historian's title [66], not his.
 - **Symbols to avoid.** Totem poles, masks and crests belong to particular families and nations. Do not use them as the province's badge.
-- **Separatist precedent.** Real, and mostly about Vancouver Island (section 11). In 1893 some mainland businessmen are said to have plotted independence from Victoria [46].
+- **Separatist precedent.** Real, and mostly about Vancouver Island (section 11). In 1893 some mainland businessmen are said to have plotted independence from Victoria. After the First World War some islanders wanted to be a
+  Crown colony again, or even to join the United States [46].
 
 ## 8. Neighbours and the outside world
 
 - **Ottawa.** Owes nothing, is owed much, and says no: no to the highway money in 1936 [CAN 8], and no to larger public works.
 - **Alberta.** The way to the rest of Canada runs through its passes. Pattullo and Aberhart agreed on little but their dislike of a stronger Ottawa [1].
 - **Yukon.** Pattullo had been a Klondike official [1]. Talks on taking it over began in late 1936, terms were agreed in April 1937, and it became a boast in the June election. The Yukon Council objected.
-  The deal broke over one small school. St Mary's in Dawson was Catholic, publicly funded, and had about fifteen pupils. The province did not fund Catholic schools, and Protestant groups in Vancouver would not have it [62]. A
-  whole territory was lost for fifteen children. It is the best true story in this file.
+  After the election Pattullo announced a signing for 2 October 1937. St Mary's in Dawson was Catholic, publicly funded, and had fifteen pupils. The province had no separate Catholic schools. The Orange Order and the Vancouver Ministerial Association
+  objected, and both governments lost interest [62]. It is a fine story, but **it comes from one newspaper column by a Yukon historian.** The talks are well attested. That the school alone ended them is that writer's judgement. A thesis on the subject was not read [66].
 - **Washington.** Two disputes, Trail's smoke and the Fraser's sockeye [CAN 8.12, 8.13], and two friendships: the dockers' and woodworkers' unions, and the highway clubs. The Washington dossier's Teamster empire
   already reaches here [WSH 26].
 - **Oregon.** No border. The tie is the unions and the trade in lumber, where it is a rival.
@@ -351,7 +364,7 @@ their parents and put in homes and institutions [61]. The main community went ba
 - That Sons of Freedom stand for all Doukhobors, or that nakedness is a joke.
 - That the Post Office men or the dockers were foreign agents. That is what their opponents said.
 - That the police or strikers killed people at Ballantyne Pier. No death was found in the sources.
-- That Mayor McGeer, Odlum or the Citizens' League were a fascist party.
+- That Mayor McGeer, Odlum or the Citizens' League were a fascist party. (Edgett's printed sympathy for fascism is real. See section 2.)
 
 ## 10. Design proposals (alt-history)
 
@@ -425,7 +438,7 @@ of Twelve (fascist).
 
 ### Branch E: the Council of Twelve
 
-Short, weak and written critically. There is no evidence of more than a few people.
+Short, weak and written critically. The name is from a broadside of 1933 [82]. Its life in 1936 is invented, and its size is unknown.
 
 1. **Broadsides on Hastings Street.** Opens only when stability is very low.
 2. **The League's Money.** Business may refuse to pay, and usually should.
@@ -435,12 +448,12 @@ Short, weak and written critically. There is no evidence of more than a few peop
 
 ### Events
 
-1. **The School at Dawson.** The Yukon deal needs $1 and a principle. Pay and anger the Orange lodges, refuse and lose the north, or ask Yukoners.
+1. **The School at Dawson** (autumn 1937). The Yukon deal turns on a small grant and a large principle. Pay and anger the Orange lodges, refuse and lose the north, or ask Yukoners.
 2. **The Post Office, May 1938.** Offer relief work, wait them out, or clear the building at five in the morning. The last is quick and stains the government.
 3. **Scrap for Yokohama.** Pickets block a truck. Back the shippers or the pickets. Japan notices.
 4. **The Reverend Leader.** Connell breaks with his party. If the CCF governs, it may lose its majority.
 5. **A Delegation from the Coast.** The Native Brotherhood brings its petition. Hear it, forward it to Ottawa or ignore it. Hearing it opens a land commission.
-6. **A Kingdom for the Duke.** Newspapers say that Vancouver Island will crown the Duke of Windsor. Comic, harmless and real [46].
+6. **A Kingdom for the Duke.** Newspapers say that Vancouver Island will crown the Duke of Windsor. Comic, harmless and real [46]. It cannot fire before the abdication of December 1936.
 
 **Priority.** A full custom tree. The Pacific trade choice, the Yukon and the socialist opposition each carry a branch.
 
@@ -451,14 +464,14 @@ Short, weak and written critically. There is no evidence of more than a few peop
 More than canada.md supposed. The colony was founded in 1849 [76] and joined to the mainland in 1866, against the wishes of its own elected assembly. James Douglas, its former governor, compared the salute that day to a funeral. Victoria lost its free port. It
 kept the capital, but lost the railway and most of the trade to Vancouver [46].
 
-Then, in the very years of the game, the idea came back. Bruce "Pinkie" McKelvie, managing editor of Victoria's *Daily Colonist*, wrote articles in 1935 that asked for a better deal. In March 1936 the Native Sons of British Columbia took it up. That summer and autumn
-the **Vancouver Island Provincial Association** filled halls. Its other leaders were Francis Winslow, who ran a trust company, and Harold Despard Twigg, a lawyer and former member for Victoria. It gave out some 4,000 leaflets and formed branches in seventeen towns. A newspaper,
+Then, in the very years of the game, the idea came back. Three sources agree on the core of it [46] [90] [91]. Bruce "Pinkie" McKelvie, managing editor of Victoria's *Daily Colonist*, wrote articles in 1935 that asked for a better deal. In March 1936 the Native Sons of British Columbia took it up. That summer and autumn
+the **Vancouver Island Provincial Association** filled halls. Its other leaders were Francis Winslow, who ran a trust company, and Harold Despard Twigg, a lawyer and former member for Victoria. A press report of 11 June 1936 announced it and called Twigg the organiser [91]. It gave out some 4,000 leaflets and formed branches in seventeen towns. A newspaper,
 the *Island Advocate*, appeared in November 1936 with a promise of money from T. H. Eslick, an amusement park developer [46].
 
 It wanted the island to be a province of its own, with a free port at Victoria, low taxes and rich visitors. McKelvie spoke of a Monte Carlo of the west and thought that the parliament buildings would make a good casino. Some supporters wanted to be a Crown colony again [46].
 
-It failed quickly. It had only a few hundred paid members. Eslick broke his promise. People in Nanaimo and the north of the island trusted Victoria no more than Vancouver. Newspapers mocked it after the rumour about the Duke and Duchess of Windsor. Twigg left in July 1937. McKelvie lost his job and
-two elections that year. The association closed in late 1939 [46].
+It failed quickly. It had only a few hundred paid members. Eslick broke his promise. People in Nanaimo and the north of the island trusted Victoria no more than Vancouver. Newspapers mocked it after the rumour, in the winter of 1936 to 1937, about the Duke and Duchess of Windsor. McKelvie lost his job in May 1937 and
+two elections that year. Twigg, whose loans had paid most of the bills, left in July. The association was all but dead by 1938 and closed in late 1939 [46] [90].
 
 ### What is invented
 
@@ -466,7 +479,7 @@ Only the success. In this story Confederation is already suspended, so asking to
 
 ### Does it hold up?
 
-**Yes, and better than most breakaways.** It has a date, leaders, a programme, a newspaper and a legal argument. But it was a movement of merchants and retired gentlemen, not of a people. It should win by a vote or a deal in London, never by war. Its economy is thin: coal at
+**Yes, and better than most breakaways.** It has a date, leaders, a programme, a newspaper and a legal argument (it claimed that the British North America Act allowed a new province [90]). But it was a movement of merchants and retired gentlemen, not of a people. It should win by a vote or a deal in London, never by war. Its economy is thin: coal at
 Nanaimo, logs, fish, tourists and the naval base. It would depend on Britain.
 
 ### Who might lead it
@@ -506,7 +519,7 @@ What did cross the border was work:
 - **The road.** A motor club in Seattle was already campaigning in 1911 for a highway north [67].
 - **The river.** The Columbia rises in British Columbia and reaches the sea in Oregon. Trail's smoke went the same way [CAN 8.12].
 
-Against that, the two sides sold the same lumber to the same buyers. One had a king and the other had none. British Columbians were among the most British people in Canada, and nothing found suggests that they wished to be American.
+Against that, the two sides sold the same lumber to the same buyers. One had a king and the other had none. British Columbians were among the most British people in Canada, and nothing found from the 1930s suggests that they wished to be American. (A few Vancouver Islanders had talked of it just after the First World War [46].)
 
 ### What is invented
 
@@ -525,7 +538,7 @@ with a line that says it is new.
 
 ### Who might lead it
 
-- **Harold Pritchett,** for the workers' version. Real, cross-border and proven. He denied party membership [28], so make him a left-wing democrat or let a council govern the communist version.
+- **Harold Pritchett,** for the workers' version. Real, cross-border and proven. **Do not label him.** He denied party membership, while historians of his union say that he joined [85]. Calling him a democrat would take his side and calling him a communist would take the other. Let a **Woodworkers' and Longshoremen's Council** govern, with him as its spokesman.
 - **A Columbia Commission** of three members, one from each side, for the practical version. No real person was found who proposed such a union.
 - The Teamster leader Dave Beck belongs to Washington's tree, and his reach into British Columbia is covered there [WSH 26].
 
@@ -562,7 +575,7 @@ He also led a movement of mayors who said that cities needed a new place in the 
 He was no friend of strikers. He read them the Riot Act in April 1935 [57].
 
 The city's other half was the East End: Powell Street, where Japanese Canadians had their shops and newspapers; Chinatown on Pender Street; the hiring halls; the CCF and communist rooms. Its later politics show the split. In November 1937 businessmen from both old parties founded the
-Non-Partisan Association to stop the CCF [22]. A CCF doctor, Lyle Telford, was mayor from 1939 **(unverified)**.
+Non-Partisan Association to stop the CCF [22]. A CCF doctor, Lyle Telford, beat its mayor in late 1938 and served in 1939 and 1940 [92]. The mayors were McGeer (1935 and 1936), George Miller (1937 and 1938) and Telford [93].
 
 ### Does it hold up?
 
@@ -572,10 +585,10 @@ shippers will not accept, or splits from the island that holds the capital, the 
 ### Who might lead it
 
 - **Gerald Grattan McGeer,** democratic or non-aligned. Real, loud and in office.
-- **Dr Lyle Telford,** democratic socialist. Real; dates **(unverified)**.
+- **Dr James Lyle Telford** (21 June 1889 to 27 September 1960), democratic socialist. A founder of the CCF in the province. In January 1936 he held no office. Member of the legislature from 1937, mayor in 1939 and 1940 [92].
 - **The Shipping Federation Board,** non-aligned. A committee. The real Federation claimed that over $400 million in trade a year passed through the port [34]. Treat that number as advertising.
 - **Slim Evans** or a **Longshoremen's Strike Committee,** communist. Ivan Emery and Oscar Salonen really led the dockers [34], but their party beliefs were not checked, so name the committee and not the men.
-- **Fascist:** the same Council of Twelve, or leave the slot empty. Empty is better.
+- **Fascist:** the same Council of Twelve, whose 1933 broadside was a Vancouver one [82], or leave the slot empty. Empty is better.
 
 ### What it wants
 
@@ -615,7 +628,7 @@ If only one new state can be cut from 473, cut the **Kootenay and Boundary.** It
 
 ## 15. Corrections to earlier files
 
-- **canada.md, Vancouver Island.** The colony and its end in 1866 are confirmed. A real movement for separate provincehood was active from 1936 to 1939 [46].
+- **canada.md, Vancouver Island.** The colony and its end in 1866 are confirmed. A real movement for separate provincehood was active in 1936 and 1937, and closed in 1939 [46] [90] [91].
 - **canada.md, Pattullo.** "Little New Deal" cannot be used in the story. "Socialized capitalism" can [1].
 - **canada.md, Cascadia.** Nothing in the 1930s supports it as a movement [78].
 - **CAN.md, police.** The general statement about RCMP contracts does not cover British Columbia, which had its own force until 1950 [56].
@@ -625,8 +638,7 @@ If only one new state can be cut from 473, cut the **Kootenay and Boundary.** It
 
 **Looked for and not found**
 
-- A named fascist leader in the province.
-- The commander of Military District 11 on 1 January 1936.
+- A fascist leader in the province named by a reliable source.
 - Checked provincial counts of Chinese, Japanese, South Asian and First Nations people in 1931. The federal publications site did not open.
 - The province's total debt from a primary source.
 - The value of exports from British Columbia to Japan, in any year.
@@ -637,7 +649,7 @@ If only one new state can be cut from 473, cut the **Kootenay and Boundary.** It
 **Not opened.** Two theses would help most: Grant on Pattullo's northern plans, of which only the library's record was read [66], and a University of Victoria thesis on Canada and Japan from 1931 to 1941, of which only the abstract was read [80]. That abstract calls the
 trade dispute of 1935 the bitterest matter between the two countries in the decade.
 
-**Weak points.** Many biographical dates rest on Wikipedia. The Vancouver Island section rests on a single article, by a professional historian. The number of people hurt and arrested at Ballantyne Pier differs between accounts. The crowd sizes in 1935 and 1938 are estimates. One article used here puts
+**Weak points.** Many biographical dates rest on Wikipedia. The Vancouver Island section rests mainly on one article, by a professional historian. A second historian and a news report of 1936 confirm its outline, but not its details. The number of people hurt and arrested at Ballantyne Pier differs between accounts. The crowd sizes in 1935 and 1938 are estimates. One article used here puts
 events of 1938 into its account of 1935, so its details of the 1935 strike were not used unless another source agreed.
 
 ## 17. Sources
@@ -722,3 +734,47 @@ events of 1938 into its account of 1935, so its details of the 1935 strike were 
 78. (W) Cascadia movement: https://en.wikipedia.org/wiki/Cascadia_movement
 79. (W) International Pacific Halibut Commission: https://en.wikipedia.org/wiki/International_Pacific_Halibut_Commission
 80. "Canada's relations with Japan, 1931-1941", University of Victoria thesis, abstract only: https://dspace.library.uvic.ca/items/2ae49fe1-f889-473b-9360-2bee220430af
+81. (W) John William Fordham Johnson: https://en.wikipedia.org/wiki/John_William_Fordham_Johnson
+82. University of British Columbia Library, catalogue record of *Canadian Facisti: they are out for the new deal!* (1933), read in an archived copy; the sheet itself was not read: https://open.library.ubc.ca/collections/bcbooks/items/1.0221951
+83. "Fascism in Canada", Canada's History: https://www.canadashistory.ca/explore/politics-law/fascism-in-canada
+84. (W) Charles Edgar Edgett (the article is marked as short of citations): https://en.wikipedia.org/wiki/Charles_Edgar_Edgett
+85. "Harold Pritchett: Communism and the International Woodworkers of America", University of Washington, Seattle Civil Rights and Labor History Project: https://depts.washington.edu/civilr/Harold_Pritchett.shtml
+86. The Generals of WWII, Donald John McDonald: https://generals.dk/general/McDonald/Donald_John/Canada.html
+87. Norman Hillmer and Stephen Harris, "James Sutherland Brown", Canadian Encyclopedia: https://thecanadianencyclopedia.ca/en/article/james-sutherland-brown
+88. (W) Bert Hoffmeister: https://en.wikipedia.org/wiki/Bert_Hoffmeister
+89. The Northern Miner, "50 years ago", September 1937, Granby copper shipments (opening lines only): https://www.northernminer.com/news/50-years-ago-september-1937-granby-copper-shipments-to/1000120429/
+90. Patrick Dunae, "Recurrent Voices: Vancouver Island Separatism", BC Studies, read in an archived copy: https://bcstudies.com/recurrent-voices-vancouver-island-separatism/
+91. Prince Rupert newspaper, 11 June 1936, Canadian Press report from Victoria, digitised text: https://prnewspaperarchives.ca/islandora/object/prdn%3A57998/datastream/OCR/view
+92. (W) James Lyle Telford: https://en.wikipedia.org/wiki/James_Lyle_Telford
+93. (W) List of mayors of Vancouver: https://en.wikipedia.org/wiki/List_of_mayors_of_Vancouver
+
+## 18. Independent check
+
+Made on 22 December 2026 by a second reader, who opened the sources behind the claims that matter most to the game. Claims not listed here were not checked again.
+
+**Confirmed**
+
+- Pattullo as premier, with his dates [1]; Fordham Johnson as Lieutenant-Governor on 1 January 1936 [6] [81]; McGeer as mayor in 1935 and 1936 [21] [93].
+- The Japan trade war: both surtaxes, their dates, and their end on 1 January 1936, in the Canada Year Book [49]. Press reports of the time, seen in search extracts, agree.
+- The Vancouver Island Provincial Association, now with three sources [46] [90] [91].
+- Copper Mountain's reopening and its sales to Japan, in the mines report itself [36].
+- The elections of 1933 and 1937 [4] [5]; Connell's expulsion [7]; Bruhn's non-party views, quoted from 1941 [11].
+- Relief loans owed to Ottawa in 1935, 1936 and 1937 [44] [45]; copper and lead output [36].
+- The end of the dock strike on 9 December 1935, and the numbers hurt on 18 June [34].
+
+**Corrected**
+
+- Edgett was listed among men not known to favour fascism. He published an article sympathetic to it.
+- Pritchett was to be shown as a democrat because he denied being a communist. Historians dispute the denial.
+- Sutherland Brown was no longer in command in 1936. McDonald was.
+- "Council of Twelve" was unsupported. It now has a catalogue record for 1933, and the text says how thin that is.
+- The school story was told as settled fact. It is one writer's account.
+- The training of special constables under Odlum was cited to a source that does not say it.
+- Telford's and Hoffmeister's dates, and the timing of Copper Mountain's full production.
+
+**Still open**
+
+- The Yukon school story in a second source, and "socialized capitalism" outside Wikipedia or before 1937.
+- Copper Mountain's closing year (1930) in the report cited for it; the fate of the copper contract in 1940; any total for sales to Japan.
+- What the 1933 broadside says, who wrote it, and whether the group outlived that year.
+- The province's total debt.
