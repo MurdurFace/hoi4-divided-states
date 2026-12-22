@@ -1,0 +1,170 @@
+# Events for the Montana focus tree (data/focus/MTA.toml; docs/design/MTA_tree.md section 4). Four historical events
+# are dated from game start; three of them (1, 3 and 4) moved here from the history library (data/history/MTA.toml,
+# its events 1, 2 and 3), which keeps the three episodes the tree does not write. Event 2, the July primary, gates
+# every change of government in the tree. Movement strengths are the variables dsa_mv_<id>
+# (docs/design/movements.md).
+
+namespace = "dsa_mta"
+
+[[on_action]]
+hook = "on_startup"
+effect = """
+if = {
+	limit = { country_exists = MTA }
+	MTA = {
+		country_event = { id = dsa_mta.1 days = 120 }
+		country_event = { id = dsa_mta.2 days = 202 }
+		country_event = { id = dsa_mta.3 days = 439 }
+		country_event = { id = dsa_mta.4 days = 531 }
+	}
+}
+"""
+
+# ---- The ground stops shaking at Helena: 30 April 1936 (MTA dossier sections 5 and 6; source 35) ----
+
+[[event]]
+n = 1
+title = "The Ground Is Still at Helena"
+desc = "For the first time since October the ground under Helena has been quiet for days on end. The earthquakes killed four people, did more than four million dollars of damage and wrecked the new high school and the county hospital; some eighteen hundred tremors have been counted since. The capital wants to know who will pay to rebuild it."
+picture = "GFX_report_event_generic_ruins"
+
+[[event.option]]
+name = "The state rebuilds its capital, whatever it costs."
+ai_chance = 50
+effect = """
+add_political_power = -50
+add_stability = 0.03
+if = {
+	limit = { 388 = { is_owned_and_controlled_by = ROOT } }
+	388 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+else = {
+	random_owned_controlled_state = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+"""
+
+[[event.option]]
+name = "Helena and Lewis and Clark County must rebuild for themselves."
+ai_chance = 50
+effect = """
+add_political_power = 15
+add_stability = -0.02
+"""
+
+# ---- The primary: 21 July 1936 (MTA dossier sections 2 and 6; sources 1, 4, 25) ----
+
+[[event]]
+n = 2
+title = "The July Primary"
+desc = "Montana's parties have chosen their candidates for November. Congressman Roy Ayers, the Lewistown judge, has beaten Governor Holt for the Democratic nomination by 43,822 votes to 39,397, with Miles Romney third. Young Joe Monaghan came within two thousand votes of unseating Senator Murray, and talks of running as an independent. The Republicans have chosen Frank Hazelbaker again."
+picture = "GFX_report_event_election_vote"
+
+[[event.option]]
+name = "Ayers carries the party in November."
+trigger = "has_country_leader = { character = dsa_mta_elmer_holt }"
+ai_chance = 80
+effect = """
+set_country_flag = dsa_mta_primary_held
+set_country_flag = dsa_mta_ayers_nominated
+if = { limit = { has_idea = dsa_mta_seventeen_days_spirit } remove_ideas = dsa_mta_seventeen_days_spirit }
+add_political_power = 25
+"""
+
+[[event.option]]
+name = "The governor demands a recount, and the convention gives him the nomination."
+trigger = "has_country_leader = { character = dsa_mta_elmer_holt }"
+ai_chance = 20
+effect = """
+set_country_flag = dsa_mta_primary_held
+set_country_flag = dsa_mta_holt_nominated
+if = { limit = { has_idea = dsa_mta_seventeen_days_spirit } remove_ideas = dsa_mta_seventeen_days_spirit }
+add_stability = -0.03
+add_to_variable = { var = dsa_mv_industrial_unions value = -2 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Whoever governs now, the parties have chosen."
+trigger = "NOT = { has_country_leader = { character = dsa_mta_elmer_holt } }"
+ai_chance = 100
+effect = """
+set_country_flag = dsa_mta_primary_held
+if = { limit = { has_idea = dsa_mta_seventeen_days_spirit } remove_ideas = dsa_mta_seventeen_days_spirit }
+"""
+
+# ---- The Producers News closes: March 1937 (MTA dossier sections 2 and 6; sources 20, 57) ----
+
+[[event]]
+n = 3
+title = "The Last Issue at Plentywood"
+desc = "The Producers News of Plentywood has printed its last issue. Charles Taylor started it for the Nonpartisan League in 1918 and made it the voice of the Sheridan County farmers who elected him to the state senate. Since the party sent its own editor in 1931 it has been the leading rural Communist paper in the country, and it has lost the local readers who once kept it alive."
+picture = "GFX_report_event_generic_read_write"
+trigger = "NOT = { has_government = fascism }"
+
+[[event.option]]
+name = "A newspaper lives or dies by its readers."
+ai_chance = 50
+effect = """
+add_political_power = 15
+add_to_variable = { var = dsa_mv_communist_left value = -3 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_farmer_labor value = 2 }
+clamp_variable = { var = dsa_mv_farmer_labor min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Help the Farmers Union start a paper of its own on the Hi-Line."
+ai_chance = 40
+effect = """
+add_political_power = -40
+add_to_variable = { var = dsa_mv_farmer_labor value = 4 }
+clamp_variable = { var = dsa_mv_farmer_labor min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_communist_left value = -2 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "The workers' state will not let the farmers' paper die."
+trigger = "has_government = communism"
+ai_chance = 10
+effect = """
+add_political_power = -50
+add_to_variable = { var = dsa_mv_communist_left value = 5 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- The drought breaks: 1937 (MTA dossier sections 3 and 6; sources 12, 39, 8). Dated only to the year ----
+
+[[event]]
+n = 4
+title = "Rain on the Dry Land"
+desc = "The rain has come back to eastern Montana. After twenty years of drought, grasshoppers and failed crops, the wheat stands green again. The farmers who held on want seed and feed loans to plant every acre they have left. The treasury, which told the legislature six years ago that it had nothing more to give, would like something back from them at last."
+picture = "GFX_report_event_generic_calm_farmers"
+
+[[event.option]]
+name = "Seed and feed loans for every farm that held on."
+ai_chance = 50
+effect = """
+if = { limit = { has_idea = dsa_mta_drought_spirit } remove_ideas = dsa_mta_drought_spirit }
+add_political_power = -50
+add_stability = 0.03
+add_to_variable = { var = dsa_mv_farmer_labor value = -2 }
+clamp_variable = { var = dsa_mv_farmer_labor min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Collect the back taxes while the crop is in."
+ai_chance = 50
+effect = """
+if = { limit = { has_idea = dsa_mta_drought_spirit } remove_ideas = dsa_mta_drought_spirit }
+add_political_power = 40
+add_stability = -0.02
+add_to_variable = { var = dsa_mv_farmer_labor value = 5 }
+clamp_variable = { var = dsa_mv_farmer_labor min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
