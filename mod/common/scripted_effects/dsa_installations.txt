@@ -29,6 +29,9 @@ dsa_fi_update = {
 	if = { limit = { 381 = { is_controlled_by = ROOT has_state_flag = dsa_fi_fort_warren } } add_to_variable = { var = dsa_fi_running value = 1 } add_to_variable = { var = dsa_fi_m_political_power_cost value = 0.05 } add_to_variable = { var = dsa_fi_m_consumer_goods_factor value = 0.01 } add_to_variable = { var = dsa_fi_m_experience_gain_army_factor value = 0.1 } }
 	if = { limit = { 1176 = { is_controlled_by = ROOT has_state_flag = dsa_fi_springfield_armory } } add_to_variable = { var = dsa_fi_running value = 1 } add_to_variable = { var = dsa_fi_m_political_power_cost value = 0.05 } add_to_variable = { var = dsa_fi_m_consumer_goods_factor value = 0.02 } add_to_variable = { var = dsa_fi_m_industrial_capacity_factory value = 0.05 } }
 	if = { limit = { 357 = { is_controlled_by = ROOT has_state_flag = dsa_fi_fort_devens } } add_to_variable = { var = dsa_fi_running value = 1 } add_to_variable = { var = dsa_fi_m_political_power_cost value = 0.05 } add_to_variable = { var = dsa_fi_m_consumer_goods_factor value = 0.01 } add_to_variable = { var = dsa_fi_m_experience_gain_army_factor value = 0.1 } }
+	if = { limit = { 1216 = { is_controlled_by = ROOT has_state_flag = dsa_fi_picatinny_arsenal } } add_to_variable = { var = dsa_fi_running value = 1 } add_to_variable = { var = dsa_fi_m_political_power_cost value = 0.05 } add_to_variable = { var = dsa_fi_m_consumer_goods_factor value = 0.02 } add_to_variable = { var = dsa_fi_m_industrial_capacity_factory value = 0.05 } }
+	if = { limit = { 359 = { is_controlled_by = ROOT has_state_flag = dsa_fi_lakehurst } } add_to_variable = { var = dsa_fi_running value = 1 } add_to_variable = { var = dsa_fi_m_political_power_cost value = 0.05 } add_to_variable = { var = dsa_fi_m_consumer_goods_factor value = 0.01 } add_to_variable = { var = dsa_fi_m_experience_gain_air_factor value = 0.1 } add_to_variable = { var = dsa_fi_m_air_accidents_factor value = -0.1 } }
+	if = { limit = { 359 = { is_controlled_by = ROOT has_state_flag = dsa_fi_camp_dix } } add_to_variable = { var = dsa_fi_running value = 1 } add_to_variable = { var = dsa_fi_m_political_power_cost value = 0.05 } add_to_variable = { var = dsa_fi_m_consumer_goods_factor value = 0.01 } add_to_variable = { var = dsa_fi_m_experience_gain_army_factor value = 0.1 } }
 	if = {
 		limit = { check_variable = { dsa_fi_running > 0 } }
 		if = { limit = { NOT = { has_dynamic_modifier = { modifier = dsa_installations_modifier } } } add_dynamic_modifier = { modifier = dsa_installations_modifier } }
@@ -382,6 +385,60 @@ dsa_fi_close_fort_devens = {
 	}
 }
 
+dsa_fi_open_picatinny_arsenal = {
+	if = {
+		limit = { 1216 = { is_controlled_by = ROOT } 1216 = { NOT = { has_state_flag = dsa_fi_picatinny_arsenal_stripped } } }
+		1216 = { set_state_flag = dsa_fi_picatinny_arsenal }
+		log = "DSA-LOG [GetDateText] installation reopened: picatinny_arsenal by [ROOT.GetTag]"
+		dsa_fi_update = yes
+	}
+}
+
+dsa_fi_close_picatinny_arsenal = {
+	if = {
+		limit = { 1216 = { is_controlled_by = ROOT has_state_flag = dsa_fi_picatinny_arsenal } }
+		1216 = { clr_state_flag = dsa_fi_picatinny_arsenal }
+		log = "DSA-LOG [GetDateText] installation laid up: picatinny_arsenal by [ROOT.GetTag]"
+		dsa_fi_update = yes
+	}
+}
+
+dsa_fi_open_lakehurst = {
+	if = {
+		limit = { 359 = { is_controlled_by = ROOT } 359 = { NOT = { has_state_flag = dsa_fi_lakehurst_stripped } } }
+		359 = { set_state_flag = dsa_fi_lakehurst }
+		log = "DSA-LOG [GetDateText] installation reopened: lakehurst by [ROOT.GetTag]"
+		dsa_fi_update = yes
+	}
+}
+
+dsa_fi_close_lakehurst = {
+	if = {
+		limit = { 359 = { is_controlled_by = ROOT has_state_flag = dsa_fi_lakehurst } }
+		359 = { clr_state_flag = dsa_fi_lakehurst }
+		log = "DSA-LOG [GetDateText] installation laid up: lakehurst by [ROOT.GetTag]"
+		dsa_fi_update = yes
+	}
+}
+
+dsa_fi_open_camp_dix = {
+	if = {
+		limit = { 359 = { is_controlled_by = ROOT } 359 = { NOT = { has_state_flag = dsa_fi_camp_dix_stripped } } }
+		359 = { set_state_flag = dsa_fi_camp_dix }
+		log = "DSA-LOG [GetDateText] installation reopened: camp_dix by [ROOT.GetTag]"
+		dsa_fi_update = yes
+	}
+}
+
+dsa_fi_close_camp_dix = {
+	if = {
+		limit = { 359 = { is_controlled_by = ROOT has_state_flag = dsa_fi_camp_dix } }
+		359 = { clr_state_flag = dsa_fi_camp_dix }
+		log = "DSA-LOG [GetDateText] installation laid up: camp_dix by [ROOT.GetTag]"
+		dsa_fi_update = yes
+	}
+}
+
 dsa_fi_seize = {
 	if = { limit = { 1148 = { is_controlled_by = ROOT } 1148 = { NOT = { has_state_flag = dsa_fi_philadelphia_navy_yard_stripped } NOT = { has_state_flag = dsa_fi_philadelphia_navy_yard } } } dsa_fi_open_philadelphia_navy_yard = yes }
 	if = { limit = { 1148 = { is_controlled_by = ROOT } 1148 = { NOT = { has_state_flag = dsa_fi_frankford_arsenal_stripped } NOT = { has_state_flag = dsa_fi_frankford_arsenal } } } dsa_fi_open_frankford_arsenal = yes }
@@ -402,4 +459,7 @@ dsa_fi_seize = {
 	if = { limit = { 381 = { is_controlled_by = ROOT } 381 = { NOT = { has_state_flag = dsa_fi_fort_warren_stripped } NOT = { has_state_flag = dsa_fi_fort_warren } } } dsa_fi_open_fort_warren = yes }
 	if = { limit = { 1176 = { is_controlled_by = ROOT } 1176 = { NOT = { has_state_flag = dsa_fi_springfield_armory_stripped } NOT = { has_state_flag = dsa_fi_springfield_armory } } } dsa_fi_open_springfield_armory = yes }
 	if = { limit = { 357 = { is_controlled_by = ROOT } 357 = { NOT = { has_state_flag = dsa_fi_fort_devens_stripped } NOT = { has_state_flag = dsa_fi_fort_devens } } } dsa_fi_open_fort_devens = yes }
+	if = { limit = { 1216 = { is_controlled_by = ROOT } 1216 = { NOT = { has_state_flag = dsa_fi_picatinny_arsenal_stripped } NOT = { has_state_flag = dsa_fi_picatinny_arsenal } } } dsa_fi_open_picatinny_arsenal = yes }
+	if = { limit = { 359 = { is_controlled_by = ROOT } 359 = { NOT = { has_state_flag = dsa_fi_lakehurst_stripped } NOT = { has_state_flag = dsa_fi_lakehurst } } } dsa_fi_open_lakehurst = yes }
+	if = { limit = { 359 = { is_controlled_by = ROOT } 359 = { NOT = { has_state_flag = dsa_fi_camp_dix_stripped } NOT = { has_state_flag = dsa_fi_camp_dix } } } dsa_fi_open_camp_dix = yes }
 }
