@@ -60,6 +60,8 @@ Paste the newest entry into the Workshop change notes box when uploading.
   choice says. Frank Murphy can now lead Michigan, and Homer Martin and Arthur Lupp join its people.
 - Washington no longer invites a state into the Union Compact while it is at war with another state, which pulled
   the whole Compact into that state's war.
+- Missouri has its own focus tree: Stark or Pendergast's Organization after Park, the Bootheel croppers and Gaines,
+  the St. Louis plants and Lambert Field, and the Missouri Valley Pact with offers to settle Kansas City and the Bootheel.
 
 ## 0.9.0 - people and politics
 
