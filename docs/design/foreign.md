@@ -1,9 +1,9 @@
 # Foreign disputes: Mexico and Canada
 
-Status: **design proposal, nothing built.** Written for 0.7, to be built once the consolidation branch (stake
-ladders, defeats and terms, the Compact standing aside; [dynamics.md](dynamics.md) section 12 on that branch) and
-the regional map ([regions.md](regions.md) on the regions branch) have landed, since both change the dispute code
-and the stakes used here. Facts come from the two new dossiers, [docs/research/foreign/MEX.md](../research/foreign/MEX.md)
+Status: **settled and built for 0.8 (draft, untested in game); choices in section 8, what was built in section 9.**
+Written for 0.7 and built in 0.8 on the regional map, in `tools/foreign.py` and `data/foreign.toml`, beside the
+state-to-state disputes of `tools/disputes.py`. The dossiers were independently checked for 0.8 and corrected where
+they were wrong (each dossier's "Verification" section). Facts come from the two new dossiers, [docs/research/foreign/MEX.md](../research/foreign/MEX.md)
 and [docs/research/foreign/CAN.md](../research/foreign/CAN.md), cited as elsewhere: [MEX][58] is reference 58 of the
 Mexico dossier, and [MEX] 8.2 is its section 8.2. Everything about how the game should behave is **design**, and the
 alternate history follows [docs/lore.md](../lore.md).
@@ -39,23 +39,23 @@ them at once, and each now has a single state on the other side of the table.
   looks for source dossiers only in `docs/research/us/`, sizes claim budgets by the states' power tiers and reads
   the agenda flags (`dsa_agenda_*`), which are never set on a base-game tag. A grade C claim is open to a claimant
   that is "not democratic", which Mexico always is.
-- **Adjacency** (computed from `provinces.bmp`, with the mod's splits):
+- **Adjacency** (computed from `provinces.bmp`, with the 0.7 regional map's splits; checked again for 0.8):
 
   | Foreign state | Touches |
   | --- | --- |
-  | 484 Baja California (Tijuana; province 13215 is Mexicali) | 377 Arizona, 378 California |
-  | 483 Sonora | 376 New Mexico, 377 Arizona |
-  | 482 Chihuahua (province 8097 is Juárez) | 375 Texas, 376 New Mexico |
-  | 480 Coahuila (Monterrey, Nuevo Laredo, Piedras Negras) | 375 Texas |
-  | 479 Tamaulipas (San Luis Potosí, Matamoros) | 375 Texas |
-  | 473 British Columbia (Vancouver) | 386 Washington, 387 Idaho, 388 Montana |
-  | 470 Alberta | 388 Montana |
-  | 469 Saskatchewan | 388 Montana, 389 North Dakota |
-  | 467 Manitoba (Winnipeg) | 389 North Dakota, 391 Minnesota |
-  | 682 Northern Ontario (Thunder Bay) | 391 Minnesota, 1090 Upper Peninsula (and lake provinces of Michigan and Wisconsin) |
-  | 276 Southern Ontario (Ottawa, Toronto) | 358 New York, 393 Michigan, 261 Ohio across Lake Erie |
-  | 468 "Saint Lawrence" (Montreal, Quebec City; the file is misnamed Nunavut) | 358 New York, 1082 Maine, 1083 New Hampshire, 1084 Vermont |
-  | 465 New Brunswick | 1082 Maine |
+  | 484 Baja California (Tijuana, Mexicali) | 377 Salt River Valley (ARZ), 1171 Southern California, 1173 the Colorado Desert (CAL) |
+  | 483 Sonora | 377 Salt River Valley, 1207 Tucson and the Copper Border (ARZ), 1118 Lower Rio Grande (NMX) |
+  | 482 Chihuahua (Juárez) | 1117 West Texas (TEX, capital El Paso), 1118 Lower Rio Grande (NMX) |
+  | 480 Coahuila (Monterrey, Nuevo Laredo, Piedras Negras) | 1116 San Antonio and the South, 1117 West Texas (TEX) |
+  | 479 Tamaulipas (San Luis Potosí, Matamoros) | 1116 San Antonio and the South (TEX) |
+  | 473 British Columbia (Vancouver) | 386 Puget Sound, 1129 Columbia Basin, 1130 Inland Empire (WSH), 1112 Lincoln (IDA), 1204 the Timber West (MTA) |
+  | 470 Alberta | 1204, 1205 Great Falls and the Hi-Line (MTA) |
+  | 469 Saskatchewan | 1205 (MTA), 1211 the North and the Drift Prairie (NDK) |
+  | 467 Manitoba (Winnipeg) | 1211 (NDK), 1191 Central and Red River (MIN) |
+  | 682 Northern Ontario (Thunder Bay) | 1189 Iron Range and Arrowhead, 1191 (MIN), 1090 Upper Peninsula, 1181 (MCH), 1188 the North (WSC) |
+  | 276 Southern Ontario (Ottawa, Toronto) | 1152, 1153 Western New York (NYK), 1180 Detroit, 1181 (MCH), 1183 Cleveland and Akron (OHI) across Lake Erie |
+  | 468 "Saint Lawrence" (Montreal, Quebec City; the file is misnamed Nunavut) | 1152 (NYK), 1082, 1177 Penobscot and Aroostook (MNE), 1083 (NHA), 1084 (VMT) |
+  | 465 New Brunswick | 1177 Penobscot and Aroostook (MNE) |
   | 471 Prince Rupert, 864 Yukon | 463 Alaska |
 
   Illinois has no border with Canada.
@@ -64,7 +64,8 @@ them at once, and each now has a single state on the other side of the table.
 
 These extend the ladder of [dynamics.md](dynamics.md) section 3.3 without changing it for disputes between states.
 
-1. **Data.** Foreign disputes go in `data/disputes.toml` like the rest, with three additions: `sources` may name
+1. **Data.** Foreign disputes go in their own `data/foreign.toml` (built: a separate generator, so the state-to-state
+   code is untouched), with these differences from `data/disputes.toml`: `sources` may name
    dossiers in `docs/research/foreign/` as well as `docs/research/us/`; a `foreign_states` list gives the foreign
    side's states (the target of a war over a dispute with no stake, and the place a prize is taken from); and
    `war = false` marks a dispute that stops at standoff.
@@ -156,7 +157,7 @@ Notes:
   whose home states are far away [MEX] 8.7: make it an event chain in which Mexico can expropriate as early as 1936
   (no Washington, no Hull note), with Texas, New York and New Jersey answering through opinion and the British patron
   reacting. Remove or reassign the dead US resource rights on 479 and 480 at the start. The Mexicans in the
-  Southwest (1.4 million counted in 1930; repatriations continuing in 1936 [MEX][88][91][93]) belong to the Mexican
+  Southwest (1.4 million counted in 1930 under the "Mexican" race category, about 641,000 of them Mexican-born; repatriations continuing in 1936 [MEX][88][91][93]) belong to the Mexican
   patron channel that [dynamics.md](dynamics.md) section 9 already gives TEX, ARZ and CAL, and to a recurring event in
   which a state that runs repatriation trains loses opinion and manpower and gains nothing, under the portrayal rules.
   The exiles of 1936 (Calles deported to California in April, the Gold Shirts put over the line into Texas in August)
@@ -169,9 +170,9 @@ Notes:
 | --- | --- | --- | --- | --- | --- | --- |
 | C1 | The Chicago Diversion | CAN, ILL | Water, `war = false` | B | Water rights (lake levels, power) | Canada's protests since 1923; the decree's cut to 5,000 cfs due on 31 December 1935 [CAN][14][18][19][20] |
 | C2 | The Trail Smelter | WSH, CAN | Water and prize | B | A civilian factory from 473 (the smelter) | In arbitration under the convention of 15 April 1935; the 1931 award paid only on 2 November 1935 [CAN][32][33] |
-| C3 | The Fraser and the Halibut | WSH, CAN | Water (fisheries) | B | Fishing rights | The sockeye convention stalled in the Senate from 1930 to 1937; the halibut convention under revision [CAN][71][72][73][74][87] |
+| C3 | The Fraser and the Halibut | WSH, CAN | Water (fisheries) | B | Fishing rights | The sockeye convention stalled in the Senate from 1930 to 1936; the halibut convention under revision [CAN][71][72][73][74][87] |
 | C4 | The St Lawrence and Niagara | NYK, CAN | Water and prize | B | Power (a civilian factory) | The 1932 treaty rejected 46 to 42 in 1934, talks reopened, Ontario's Hepburn hostile [CAN][13][14][15][16][86][87][106][107] |
-| C5 | The Distillers' Claims | MCH, CAN | Prize | B | A civilian factory from 276 | Canada's protest of 13 January 1936 against the embargo bill; claims of up to $30 million; settled with four distillers by May 1936 [CAN][88][89]; the *I'm Alone* [CAN][29] |
+| C5 | The Distillers' Claims | MCH, CAN | Prize | B | A civilian factory from 276 | Canada's protest of 11 January 1936 against the embargo bill; claims of up to $30 million; settlements with four distillers still being negotiated in May 1936 [CAN][88][89]; the *I'm Alone* [CAN][29] |
 | C6 | The Western Boundary Waters | MIN, CAN | Water | B | Water rights | The Roseau and Red River before the IJC since 1928; Lake of the Woods levels [CAN][23][24][25][90] |
 | C7 | Lake Memphremagog | VMT, CAN | Water | B | Water rights | Settled by notes on 6 November 1935, resting on a Quebec company's dam [CAN][8][91] |
 | C8 | The Alaska Panhandle | CAN (by), ALK | Territory, stake | C | The panhandle, a new state cut from 463 | The 1903 award that Canada's members refused to sign; Pattullo's Yukon and highway ambitions [CAN][34][35][59][101]; [ALK] |
@@ -244,8 +245,8 @@ neighbour up.
   ILL and WSH slightly negative (the diversion, Trail); of the lake states and New England positive.
 - **Spirits** from the dossiers, for later: Mexico's "No Treaty Partner" and "Consular Protection" ([MEX] section
   10); Canada's "Treaties Without a Partner" and "King's Caution" ([CAN] section 10).
-- **The lore.** The Mexican civil war and the suspension of Confederation are not built. These disputes do not need
-  them, and rule 2 lets them land later.
+- **The lore.** The Mexican civil war is built in 0.8 (section 8, choice 5); the suspension of Confederation is not.
+  Rule 2 lets the disputes follow either.
 
 ## 7. Build order
 
@@ -258,10 +259,58 @@ neighbour up.
    by 1940; Canada presses at least one and signs at least one treaty by 1940; no foreign dispute brings the Allies
    into a war in North America before 1939 except by a state's choice under rule 4.
 
-## 8. Open questions
+## 8. Choices made
 
-1. Whether two Mexican water disputes on the Rio Grande (M3 with Texas, M4 with New Mexico) are clearer than one.
-2. Whether California should share M2 with Arizona, as a three-way Colorado quarrel beside Parker Dam.
-3. Whether "Settle it from London" should be open to a human Canada as a request, not only Britain's choice.
-4. How far the oil event chain should go before the base game's own "Nationalize the Oil Fields" focus, which it
-   duplicates.
+Settled with the user on 21 December 2026, when the item was built for 0.8:
+
+1. **Two Mexican water disputes on the Rio Grande** (the Lower Rio Grande with Texas, the Juárez water with New
+   Mexico), since the lever runs opposite ways, and **the Colorado is California's alone**: Arizona already has Parker
+   Dam and the Gadsden claim.
+2. **Not a three-way Colorado quarrel**; see 1.
+3. **A human Canada may refuse London's terms.** "Settle it from London" sends Canada the terms as an event: submit
+   (the state wins, Canada resents Britain) or refuse, and the dispute goes to a joint commission. This keeps the
+   standard that an event affecting a nation gives its player a choice. No separate request decision.
+4. **The full oil chain.** The strike of 28 May 1936 lets Mexico back the union, and half a year later decree the
+   expropriation with no Washington to object; or send it to the labour board, which brings the same decree in
+   December 1937 as history did. The decree completes the base game's "Nationalize the Oil Fields", so its reward and
+   Britain's answer follow, and Texas, New York and New Jersey answer: protest, demand compensation (Mexico pays or
+   refuses) or accept.
+5. **The struggle between Cárdenas and Calles as the lore has it, in full.** On 10 April 1936, the day Calles was really flown
+   into exile, or when Mexico finishes "Exile Calles" if sooner, Calles refuses to go: Sonora, Sinaloa, Baja
+   California and Chihuahua rise for him (a breakaway Mexico with Calles as leader, in the fascist slot, as the base
+   game's own Calles leader is), and Cedillo raises Tamaulipas and Coahuila at the same moment (the base game's revolt,
+   `mexico.1`). The centre keeps the capital and the south. If Mexico took "Jefe Máximo", Calles is in the government
+   and only Cedillo rises. **Invented:** the rising, Chihuahua's side and Cedillo's timing (he backed Cárdenas in 1936
+   and rose only in May 1938 [MEX] section 5).
+
+Also decided in building, within the design: M8 and C8 wait for their new map states; C3 and C7 are built after all,
+as they cost only data.
+
+## 9. Built in 0.8 (untested in game)
+
+- **Generator** (`tools/foreign.py`, from `data/foreign.toml`; `tools/disputes.py` is unchanged and only lends its
+  spirits and a helper). The ladder, costs, dates and truce rules are those of `data/disputes.toml`. The foreign party
+  is found as the owner of the dispute's `seat` state with one of the power's `holders` original tags (rule 2), so the
+  Callista and Cedillista Mexicos inherit the border quarrels and a released Quebec Lake Memphremagog. Claims count
+  against the shared `dsa_claims_pressed` budget; Mexico and Canada each press at most two at once.
+- **Fifteen disputes**: M1 to M5 and M7 (as two, the Gadsden Strip against Arizona's Tucson region and the Mesilla
+  against New Mexico's Lower Rio Grande), C1 to C7 and C9. A foreign war goal covers the state's `front` regions (or
+  the stake rung); a state's war goal covers the seat state alone. Grade C opens for a foreign claimant only under a
+  fascist or communist government, for a state with the expand agenda or a government that is not democratic.
+- **The Colorado lever** (`lever_until`): before 1940 a Mexican standoff gives California "Dry Ditches" for 180
+  days; after it, a Californian standoff does the same to Mexico.
+- **The Chicago diversion** stops at the standoff (`war = false`), and whenever it is pressed the six lake states
+  that sued Illinois lose opinion of it (`sides_with`).
+- **Britain** (rule 4): a state escalating against Canada sends "A Dominion Threatened" to Britain while Canada is its
+  subject; otherwise the war goes ahead directly. The AI settles or refers before September 1939 and stands by Canada
+  after, when at war already, or against a state that is not democratic or is in a bloc. Not asked again for 180 days.
+- **Compact members** (rule 6): a member at war with a foreign power leaves the Compact for the war and is readmitted
+  at the settlement; Washington is sent "A Member at War with Mexico/Canada" and may bring the Compact in (100 political
+  power; legitimacy as for defending a member), more readily against a foreign attacker.
+- **No conquest by terms** (rule 7): foreign wars add nothing to `dsa_defeats`, and a capitulation ends the war as a
+  lost dispute.
+- **Treaties** confirming the Union's (the 1906 water convention, the Trail convention, the Memphremagog levels) give
+  Washington the arbitration gain when the state recognises it (rule 5).
+- **Starting opinion** as section 6, and the dead US resource rights on 479 and 480 removed on the first day.
+- **Not built:** M8 and C8 (new map states), the spirits of section 6, the Mexican patron and repatriation events,
+  and Mexico's AI reading of repatriation trains. Section 7's observer targets stand.
