@@ -139,6 +139,127 @@ demands = false
 default = 2
 desc = "Engineers who would replace politicians and prices with energy accounting, and a continental Technate run by experts."
 
+# ------------------------------------------------------------------ secession movements ----
+# kind = "secession" (docs/design/movements.md, "Secession movements (0.9)"; tools/secessions.py): a movement that
+# wants one region out of its host state. It lives only in the hosts named in `regions`, pushes no ideology, never
+# spreads, and demands secession instead of power. `ideology` is the ruling party of the nation it would create,
+# `release` that nation's tag (defined in data/secessions.toml), `regions` the region it wants from each host (a state
+# from data/splits.toml), in the order the hosts are tried. Starting strengths are in [strength.TAG] below.
+# [[movements.X.grievance]] its own grievance: a raw trigger checked monthly in the host, the monthly change while it
+# holds, and once = true for a one-time change the first month it holds.
+
+[movements.absaroka]
+name = "Absaroka"
+kind = "secession"
+ideology = "democratic"
+protest = true
+default = 0
+release = "ABS"
+regions = { WYO = 1202, SDK = 1215 }
+desc = "The ranching north wants a state of its own: Sheridan, the Bighorn Basin and the Black Hills, out from under Cheyenne and the Union Pacific towns."
+
+[[movements.absaroka.grievance]]
+host = "WYO"
+trigger = "NOT = { has_country_flag = dsa_sec_absaroka_conceded }"
+amount = 0.3
+note = "Until Wyoming makes a first concession to the north: the corridor towns get everything [WYO][45], section 5."
+
+[movements.jefferson]
+name = "Jefferson"
+kind = "secession"
+ideology = "democratic"
+protest = false
+default = 0
+release = "JEF"
+regions = { ORE = 1132, CAL = 1174 }
+desc = "The gold and timber counties on both sides of the Siskiyous say Salem and Sacramento take their taxes and never build their roads."
+
+[[movements.jefferson.grievance]]
+trigger = "OR = { has_war = yes has_idea = dsa_border_standoff_spirit }"
+amount = 0.5
+note = "At war or in a standoff, the capitals spend on the front and not on the Siskiyou roads [ORE][59], [CAL][88]."
+
+[movements.sequoyah]
+name = "Sequoyah"
+kind = "secession"
+ideology = "democratic"
+protest = false
+default = 0
+release = "SEQ"
+regions = { OKL = 1120 }
+desc = "The Five Tribes never accepted the merger of 1907. The 1905 constitution of Sequoyah, voted 56,279 to 9,073, is still in Muskogee, and so are the men who wrote it."
+
+[[movements.sequoyah.grievance]]
+trigger = "OR = { has_idea = dsa_martial_law_spirit has_idea = dsa_rule_by_decree_spirit has_idea = dsa_suspended_constitution_spirit has_idea = dsa_government_by_coup_spirit }"
+amount = 0.5
+note = "Rule by the Guard, on top of the general rule: Murray's thirty-odd martial law declarations are the memory it runs on [OKL] section 13."
+
+[movements.iron_range]
+name = "The Range"
+kind = "secession"
+ideology = "communism"
+protest = true
+default = 0
+release = "IRR"
+regions = { MIN = 1189 }
+desc = "The Finnish halls, the co-operatives and the Communist base on the Mesabi: if St. Paul will not take the mines from the steel trust, the Range will. (A movement of the mod's design; there was no Range secession.)"
+
+[[movements.iron_range.grievance]]
+trigger = "has_idea = dsa_min_absent_owners_spirit"
+amount = 0.5
+note = "Absent owners: The Range and the Steel Trust [MIN][41], section 3."
+
+[[movements.iron_range.grievance]]
+trigger = "check_variable = { dsa_mv_farmer_labor > 49 }"
+amount = -0.5
+note = "The Range's voice is in the government while Farmer-Labor is strong [MIN] section 2."
+
+[movements.egypt]
+name = "Egypt"
+kind = "secession"
+ideology = "neutrality"
+protest = true
+default = 0
+release = "EGT"
+regions = { ILL = 1163 }
+desc = "The southern coalfield, Little Egypt, against Chicago. Marion talked of a separate state in 1861; the Egyptian Empire's boosters talk of one now."
+
+[[movements.egypt.grievance]]
+trigger = "OR = { has_idea = dsa_patronage_spirit has_country_flag = dsa_ill_machine_rules }"
+amount = 1
+note = "Chicago's organisation has won and rules the state (Feed the Organisation, or Illinois's own tree setting dsa_ill_machine_rules) [ILL][63][65]."
+
+[[movements.egypt.grievance]]
+trigger = "has_idea = dsa_ill_mine_war_spirit"
+amount = 0.3
+note = "While the Mine War lasts in the southern coalfield [ILL] section 5."
+
+[movements.free_city]
+name = "The Free City"
+kind = "secession"
+ideology = "democratic"
+protest = false
+default = 0
+release = "NYC"
+regions = { NYK = 1151 }
+desc = "Seven million people, most of the state's plants and its port, governed by a legislature elected upstate. Fernando Wood proposed a free city in 1861; Fusion's City Hall remembers."
+
+[[movements.free_city.grievance]]
+trigger = "has_idea = dsa_nyk_two_capitals_spirit"
+amount = 0.5
+note = "Two Capitals: a Republican Assembly elected upstate [NYK][4]."
+
+[[movements.free_city.grievance]]
+trigger = "NOT = { has_idea = dsa_nyk_two_capitals_spirit } OR = { NOT = { has_government = democratic } has_country_flag = dsa_nyk_city_home_rule_stripped has_completed_focus = dsa_rule_by_proclamation has_completed_focus = dsa_purge_the_legislature }"
+amount = 1
+note = "An upstate government has stripped the city's home rule, or New York is not democratic [NYK] section 10."
+
+[[movements.free_city.grievance]]
+trigger = "OR = { has_completed_focus = dsa_constitutional_government has_country_flag = dsa_nyk_city_charter_settled }"
+amount = -15
+once = true
+note = "A constitutional settlement between city and state sets the movement back."
+
 # ---------------------------------------------------------------- movements and blocs ----
 # [pulls.MOVEMENT] a movement that is the backbone of a bloc pulls other states towards that bloc's leader.
 
@@ -287,6 +408,7 @@ far_right = 15
 veterans_legions = 16
 
 [strength.OKL]
+sequoyah = 20
 share_our_wealth = 18
 farmer_labor = 15
 veterans_legions = 15
@@ -333,6 +455,7 @@ industrial_unions = 40
 communist_left = 12
 
 [strength.ILL]
+egypt = 15
 social_justice = 15
 industrial_unions = 30
 communist_left = 18
@@ -348,6 +471,7 @@ business_federation = 25
 communist_left = 12
 
 [strength.NYK]
+free_city = 25
 social_justice = 20
 industrial_unions = 30
 business_federation = 35
@@ -395,6 +519,7 @@ civil_rights = 18
 communist_left = 12
 
 [strength.MIN]
+iron_range = 15
 farmer_labor = 60
 communist_left = 18
 far_right = 12
@@ -409,6 +534,7 @@ far_right = 10
 farmer_labor = 45
 
 [strength.SDK]
+absaroka = 10
 farmer_labor = 30
 
 [strength.IOW]
@@ -432,6 +558,7 @@ social_justice = 12
 industrial_unions = 15
 
 [strength.CAL]
+jefferson = 12
 production_for_use = 50
 townsend = 45
 industrial_unions = 35
@@ -448,6 +575,7 @@ communist_left = 15
 far_right = 15
 
 [strength.ORE]
+jefferson = 15
 production_for_use = 20
 townsend = 20
 industrial_unions = 25
@@ -477,6 +605,7 @@ far_right = 15
 townsend = 15
 
 [strength.WYO]
+absaroka = 25
 veterans_legions = 15
 
 [strength.ALK]

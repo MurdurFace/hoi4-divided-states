@@ -26,6 +26,9 @@ def build(c) -> None:
         data = tomllib.load(fh)
     s, movements, strength = data["settings"], data["movements"], data.get("strength", {})
     p = c.prefix
+    # Secession movements (kind = "secession") live only in their host states and follow their own rules
+    # (tools/secessions.py): no drift, no spread, no demand for power, concessions instead of courting.
+    ordinary = {mid: m for mid, m in movements.items() if m.get("kind") != "secession"}
     tags = [t for t in c.nations if t in c.blocs["nations"]]
 
     # --------------------------------------------------------------- checks ----
@@ -60,7 +63,7 @@ def build(c) -> None:
     drift = [f"{p}_movements_update_drift = {{"]
     for ideo in IDEOLOGIES:
         drift.append(f"\tset_variable = {{ var = {p}_mv_drift_{ideo} value = 0 }}")
-    for mid, m in movements.items():
+    for mid, m in ordinary.items():
         drift.append(f"\tadd_to_variable = {{ var = {p}_mv_drift_{m['ideology']} value = {var(mid)} }}")
     for ideo in IDEOLOGIES:
         drift.append(f"\tmultiply_variable = {{ var = {p}_mv_drift_{ideo} value = {s['drift_per_point']} }}")
@@ -69,7 +72,7 @@ def build(c) -> None:
 
     depression = (f"OR = {{ has_idea = {p}_great_collapse_spirit has_idea = {p}_collapse_easing_spirit }}")
     monthly = [f"{p}_movements_monthly = {{"]
-    for mid, m in movements.items():
+    for mid, m in ordinary.items():
         v = var(mid)
         if m.get("protest"):
             monthly += [f"\tif = {{ limit = {{ {depression} }} add_to_variable = {{ var = {v} value = {s['depression_growth']} }} }}",
@@ -87,7 +90,7 @@ def build(c) -> None:
                     f"\t\t}}", f"\t}}",
                     f"\tclamp_variable = {{ var = {v} min = 0 max = 100 }}"]
     for n, (mid, m) in enumerate(movements.items(), start=1):
-        if not m.get("demands"):
+        if not m.get("demands") or mid not in ordinary:
             continue
         monthly += [f"\tif = {{",
                     f"\t\tlimit = {{",
@@ -103,7 +106,7 @@ def build(c) -> None:
     amount = s.get("path_amount", 8)
     names = {"democratic": "democratic", "neutrality": "non-aligned", "fascism": "fascist", "communism": "communist"}
     for ideo in IDEOLOGIES:
-        mids = [mid for mid, m in movements.items() if m["ideology"] == ideo]
+        mids = [mid for mid, m in ordinary.items() if m["ideology"] == ideo]
         if not mids:
             continue
         for verb, op in (("boost", "add_to_variable"), ("suppress", "subtract_from_variable")):
@@ -165,11 +168,11 @@ def build(c) -> None:
     c.emit(f"common/decisions/categories/{p}_movements.txt",
            f"{cat} = {{\n\ticon = GFX_decision_category_generic_political_actions\n"
            f"\tallowed = {{ {p}_is_state_nation = yes }}\n}}\n")
-    lines_desc = "\\n".join(f"{m['name']}: [?{var(mid)}|0]" for mid, m in movements.items())
+    lines_desc = "\\n".join(f"{m['name']}: [?{var(mid)}|0]" for mid, m in ordinary.items())
     c.loc += [f' {cat}: "Movements"',
               f' {cat}_desc: "The political movements organising across state lines, and how strong each is here (0 to 100).\\n\\n{lines_desc}"']
     dec = [f"{cat} = {{"]
-    for mid, m in movements.items():
+    for mid, m in ordinary.items():
         v = var(mid)
         ideo = m["ideology"]
         dec += [f"\t{p}_crack_down_{mid} = {{",
@@ -220,7 +223,7 @@ def build(c) -> None:
     # --------------------------------------------------------------- events ----
     ev = [f"add_namespace = {p}_movement\n"]
     for n, (mid, m) in enumerate(movements.items(), start=1):
-        if not m.get("demands"):
+        if not m.get("demands") or mid not in ordinary:
             continue
         eid = f"{p}_movement.{n}"
         ideo = m["ideology"]
