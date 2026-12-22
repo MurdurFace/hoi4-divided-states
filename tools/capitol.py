@@ -1,12 +1,12 @@
 """Decisions any state can take for itself, generated from data/capitol.toml: Raise a Regiment (political power and
-manpower for a Guard unit), Call for Volunteers (manpower by population, for war support) and Address the Legislature
-(political power, for stability). They came from the first players: small states had nothing to spend and few units.
+manpower for a Guard unit), Call for Volunteers (manpower by population, for war support), Address the Legislature
+(political power, for stability) and Call in Favors (political power, for the ruling party's popularity). They came from the first players: small states had nothing to spend and few units.
 """
 from __future__ import annotations
 
 import tomllib
 
-from common import DATA
+from common import DATA, IDEOLOGIES
 
 STANDOFF = "dsa_border_standoff_spirit"
 
@@ -17,7 +17,7 @@ def build(c) -> None:
     with open(DATA / "guard.toml", "rb") as fh:
         templates = tomllib.load(fh)["templates"]
     p, cat = c.prefix, f"{c.prefix}_capitol_category"
-    r, v, g = d["raise_regiment"], d["volunteers"], d["legislature"]
+    r, v, g, f = d["raise_regiment"], d["volunteers"], d["legislature"], d["favors"]
     if r["template_name"] not in templates:
         c.errors.append(f"data/capitol.toml: template '{r['template_name']}' is not in data/guard.toml")
         return
@@ -89,12 +89,33 @@ def build(c) -> None:
             f'log = "DSA-LOG [GetDateText] legislature addressed by [ROOT.GetTag]" }}', "\t\t}",
             "\t\tai_will_do = {", "\t\t\tbase = 0",
             f"\t\t\tmodifier = {{ add = 3 NOT = {{ has_political_power > {g['ai_power_below']} }} has_stability > 0.55 }}",
-            "\t\t}", "\t}", "}"]
+            "\t\t}", "\t}"]
     c.loc += [f' {dec}: "Address the Legislature"',
               f' {dec}_desc: "Go down to the chamber, ask for the votes, and promise what it takes. The bills will pass. The '
               f'counties that paid for them will remember.\\n\\nAvailable every {g["cooldown"]} days."',
               f' {cat}: "At the Capitol"',
               f' {cat}_desc: "What the state can still do for itself, with its own men and its own votes."']
+
+    # --- Call in Favors. In add_popularity, ROOT stands for the ideology that governs ROOT.
+    def ruling(share: float) -> str:
+        return "OR = { " + " ".join(f"AND = {{ has_government = {i} {i} > {share} }}" for i in IDEOLOGIES) + " }"
+
+    owed = f"{p}_favors_called"
+    dec = f"{p}_call_in_favors"
+    out += [f"\t{dec} = {{", "\t\ticon = generic_political_discourse",
+            f"\t\tavailable = {{ custom_trigger_tooltip = {{ tooltip = {dec}_tt {ruling(f['popularity_floor'])} }} NOT = {{ has_country_flag = {owed} }} }}",
+            "\t\tcost = 0", "\t\tfire_only_once = no", "\t\tcomplete_effect = {",
+            f"\t\t\tadd_political_power = {f['political_power']}",
+            f"\t\t\tadd_popularity = {{ ideology = ROOT popularity = -{f['popularity']} }}",
+            f"\t\t\thidden_effect = {{ {waits(owed, f['cooldown'])} "
+            f'log = "DSA-LOG [GetDateText] favors called in by [ROOT.GetTag]" }}', "\t\t}",
+            "\t\tai_will_do = {", "\t\t\tbase = 0",
+            f"\t\t\tmodifier = {{ add = 3 NOT = {{ has_political_power > {f['ai_power_below']} }} {ruling(f['ai_popularity'])} }}",
+            "\t\t}", "\t}", "}"]
+    c.loc += [f' {dec}: "Call in Favors"',
+              f' {dec}_desc: "Every appointment, road contract and pardon was a favor, and somebody kept a list. Collect on it. '
+              f'The bosses will pay up, and the voters will notice who came to dinner.\\n\\nAvailable every {f["cooldown"]} days."',
+              f' {dec}_tt: "The ruling party has more than §Y{f["popularity_floor"]:.0%}§! popularity"']
     c.emit(f"common/decisions/categories/{p}_capitol.txt",
            f"{cat} = {{\n\ticon = GFX_decision_category_generic_political_actions\n\tallowed = {{ {p}_is_state_nation = yes }}\n}}\n")
     text = "\n".join(out)
