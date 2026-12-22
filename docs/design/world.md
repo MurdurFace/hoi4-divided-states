@@ -170,9 +170,9 @@ Settled on 22 December 2026, each as recommended.
 | W4 | Does a restored Union change the world? | (a) no; (b) yes, the powers react to it | **(b)** |
 | W5 | One release or several? | (a) all in 1.1; (b) the Pacific in 1.1 and the rest after | **(b)**, since the first stage proves the approach |
 
-Raised by the Pacific dossiers, and **open**:
+Raised by the Pacific dossiers, and settled on 22 December 2026, each as recommended:
 
-| | Question | Options | Recommended |
+| | Question | Options | Chosen |
 | --- | --- | --- | --- |
 | W6 | Who gets the American fleet, gunboats and garrisons in Asia? | (a) California; (b) whoever pays: the men start unpaid, and California, the Philippines and China are each asked; (c) they vanish | **(b)**: it gives three countries a first decision about the same men, and California no free ships |
 | W7 | China's silver, when the lore removes Roosevelt's law of 1934 | (a) keep the law; (b) China still took its silver into state hands in 1935, for its own reasons, and starts with a hoard and no buyer | **(b)**: it keeps the lore and the base game's start |
