@@ -20,7 +20,12 @@ def build(c) -> None:
     with open(DATA / "rights.toml", "rb") as fh:
         data = tomllib.load(fh)
     with open(DATA / "movements.toml", "rb") as fh:
-        known = tomllib.load(fh)["movements"]
+        mv = tomllib.load(fh)
+    known, strength = mv["movements"], mv["strength"]
+    focuses = set()      # read here, as the trees are built after this runs
+    for path in (DATA / "focus").glob("*.toml"):
+        with open(path, "rb") as fh:
+            focuses |= {f["id"] for f in tomllib.load(fh).get("focus", [])}
     s, p = data["settings"], c.prefix
     ns = f"{p}_rights"
     ev, monthly, n = [f"add_namespace = {ns}\n"], [], 0
@@ -34,6 +39,13 @@ def build(c) -> None:
                 c.errors.append(f"{where}: unknown spirit {idea}")
         v = f"{p}_mv_{mid}"
         pending = f"{p}_rights_{mid}_answered"      # set while an answer still holds, so the demand is not repeated
+        if known[mid].get("kind") != "rights":
+            c.errors.append(f"{where}: needs kind = \"rights\" in data/movements.toml")
+        # Every state where it is strong enough to grow must have something to ask for.
+        covered = {t for d in m["demand"] for t in d["states"]} if all(d["states"] != "others" for d in m["demand"]) else None
+        for t, values in strength.items():
+            if covered is not None and values.get(mid, 0) >= s["growth_from"] and t not in covered:
+                c.errors.append(f"{where}: {t} has a strength of {values[mid]} and no demand")
         named = [t for d in m["demand"] if d["states"] != "others" for t in d["states"]]
         for d in m["demand"]:
             n += 1
@@ -46,6 +58,10 @@ def build(c) -> None:
                     c.errors.append(f"{where}: {t} is not a generated nation")
             listed = "OR = { " + " ".join(f"tag = {t}" for t in tags) + " }"
             here = (f"NOT = {{ {listed} }}" if d["states"] == "others" else listed) + f" NOT = {{ has_idea = {d['settled']} }}"
+            for fid in d.get("settled_by", []):      # a focus that already did what is asked
+                if fid not in focuses:
+                    c.errors.append(f"{where}: unknown focus {fid}")
+                here += f" NOT = {{ has_completed_focus = {fid} }}"
             keep = f"clamp_variable = {{ var = {v} min = 0 max = 100 }} {p}_movements_update_drift = yes"
             monthly += [f"\t\t\t\tif = {{ limit = {{ {here} }}",
                         f"\t\t\t\t\tif = {{ limit = {{ check_variable = {{ {v} > {s['growth_from'] - 1} }} check_variable = {{ {v} < {s['growth_cap']} }} }} "
@@ -66,7 +82,8 @@ def build(c) -> None:
                 f"\tpicture = {m['picture']}", "\tis_triggered_only = yes",
                 f"\timmediate = {{ set_country_flag = {{ flag = {pending} value = 1 days = {s['refuse_days']} }} }}",
                 "\toption = {", f"\t\tname = {eid}.a", f"\t\t{chance(0)}", f"\t\t{log('granted')}",
-                "\t\tadd_political_power = -50", "\t\tadd_popularity = { ideology = democratic popularity = 0.03 }",
+                "\t\tadd_political_power = -50",
+                *(["\t\tadd_popularity = { ideology = democratic popularity = 0.03 }"] if known[mid]["ideology"] == "democratic" else []),
                 f"\t\tadd_ideas = {d['settled']}", *removes, "\t}",
                 "\toption = {", f"\t\tname = {eid}.b", f"\t\t{chance(1)}", f"\t\t{log('refused')}",
                 "\t\tadd_stability = -0.03", f"\t\tadd_timed_idea = {{ idea = {m['refused']} days = 365 }}",

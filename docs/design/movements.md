@@ -92,6 +92,27 @@ five movements of 1.1 can share.
   ends a poll tax or white primary spirit. Refusing costs 3% stability and a year of departures, the movement grows, and it asks again
   after 540 days. Suppressing costs 8% stability and two years of lost people, recruits, output and political power.
 
+### The movements of 1.1, as built
+
+Status: **built, untested in game.** Research in [docs/research/movements/](../research/movements/black_self_determination.md), data in
+`data/rights.toml` and `data/ideas/rights.toml`. They follow the rules of Civil Rights above, with these differences.
+
+| Movement | Asks for | Events | Strongest in |
+| --- | --- | --- | --- |
+| Black Self-Determination | charters for Black towns, land and schools of their own | 3 | ILL, MCH, NYK, MSO |
+| Mexican American Rights | one school and one school fund; in New Mexico a court for the old grants; no removals | 3 | TEX, CAL, NMX |
+| Native Sovereignty | the treaties kept by the state that holds the land | 9, each naming the nation that asks | SDK, WSH, NYK, NMX, ALK |
+| Pacific Labor and Exclusion | land, leases and trades open to everyone; in Alaska an end to labour contractors | 4 | CAL, WSH |
+
+- **Strengths** follow the research weights: strong 18 to 24, present 10 to 14, slight 4 to 8 (which never grows alone), none 0. They
+  stand for documented organisation. Such a movement spreads only to states where it was found organised.
+- **They are no road to another government.** Black Self-Determination and Native Sovereignty push non-aligned popularity a little,
+  but the shared tree's non-aligned path neither draws on them nor strengthens them.
+- **A focus can settle a demand first:** repealing the land laws in the California or Washington tree.
+- **Left out on purpose:** state-funded emigration, which white supremacists wanted; any link to Japan's or China's influence; the
+  1935 act that gave Asian veterans citizenship, which was Roosevelt's.
+- **Hawaii** has strong plantation unions in the research but is not yet a state the movements cover (1.5).
+
 ## Not built yet
 
 - State-specific focuses and events that add to or draw on one movement (Coughlin's radio hour). Louisiana's tree
