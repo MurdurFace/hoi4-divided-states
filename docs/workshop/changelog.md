@@ -109,7 +109,8 @@ Paste the newest entry into the Workshop change notes box when uploading.
   between states: after a stalemate, at the two-year limit or when a side capitulates. Before, the states stayed at
   war until the world war ended.
 - The war between Washington and Ohio's Columbus Restoration now ends with the loser annexed. If Ohio wins, its
-  Union takes Washington's place, with a claim to every state of the old Union.
+  Union takes Washington's place, with a claim to every state of the old Union. A quiet front no longer ends that
+  war in a white peace after six months; it runs until one side collapses, or for two years at most.
 - A state that is overrun in a war with another state is now annexed: when the winner holds its capital and more
   than half its regions, it has three regions or fewer, and the winner is stable. A state that loses a border war only
   loses the dispute. This replaces the count of defeats since 1940 that offered subjection and annexation.

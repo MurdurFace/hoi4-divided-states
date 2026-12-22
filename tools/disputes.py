@@ -442,7 +442,8 @@ def build(c) -> None:
                 f"\telse = {{\n\t\t{measure}\n"
                 f"\t\tif = {{ limit = {{ check_variable = {{ var = {ground} value = held compare = equals }} }} add_to_variable = {{ var = {stalled} value = 7 }} }}\n"
                 f"\t\telse = {{ set_variable = {{ var = {ground} value = held }} set_variable = {{ var = {stalled} value = 0 }} }}\n"
-                f"\t\tif = {{ limit = {{ check_variable = {{ var = {stalled} value = {s['stalemate_days'] - 1} compare = greater_than }} }}\n"
+                f"\t\tif = {{ limit = {{ check_variable = {{ var = {stalled} value = {s['stalemate_days'] - 1} compare = greater_than }} "
+                f"NOT = {{ {p}_in_restorations_war = yes }} }}\n"
                 f"\t\t\tclr_country_flag = {marker} clr_country_flag = {clock}\n"
                 f"\t\t\t{log('stalemate ended the war of [ROOT.GetTag]')} {peace_all}\n\t\t}}\n\t}}\n}}\n")
     c.emit(f"common/scripted_effects/{p}_war_effects.txt", wars_eff)
