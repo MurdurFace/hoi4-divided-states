@@ -28,12 +28,12 @@ transport, several companies) could not be searched and are marked accordingly. 
 
 **Non-aligned**
 - **A. Victor Donahey** (1873 to 1946). Governor 1923 to 1929 and United States senator in 1936. "Honest Vic" or "Veto Vic": vetoed 76 bills in his first term including every tax rise, vetoed a Klan-backed compulsory Bible reading bill, pardoned more than 2,000 convicts [54]. A plausible above-party caretaker.
-- **Jacob S. Coxey** (1854 to 1951) of Massillon. Born in Pennsylvania. Leader of "Coxey's Army" in 1894, mayor of Massillon for one term in the early 1930s (1 January 1931 to 31 December 1932 according to his Wikipedia entry; exact term **(unverified)**), Farmer-Labor presidential nominee in 1932 (7,431 votes), and in 1936 a Union Party candidate for Congress in Ohio's 16th district, where he came fourth with about 1.6 percent [51][68]. His lifelong programme was public works paid for with freshly issued paper money [51]. Aged 81 at game start: a colourful figurehead for a scrip-and-public-works populist path, not a long-serving leader.
+- **Jacob S. Coxey** (1854 to 1951) of Massillon. Born in Pennsylvania. Leader of "Coxey's Army" in 1894, mayor of Massillon for one term in the early 1930s (1 January 1931 to 31 December 1932, confirmed in section 13 [91]), Farmer-Labor presidential nominee in 1932 (7,431 votes), and in 1936 a Union Party candidate for Congress in Ohio's 16th district, where he came fourth with about 1.6 percent [51][68]. His lifelong programme was public works paid for with freshly issued paper money [51]. Aged 81 at game start: a colourful figurehead for a scrip-and-public-works populist path, not a long-serving leader.
 
 **Fascist**
 - No fascist party of any size existed in Ohio. The nearest real thing is the **Black Legion**, and its head **Virgil H. "Bert" Effinger** (born Newark, Ohio, 7 August 1873; died Toledo, 15 October 1955). A Spanish-American War veteran and former Klan Grand Titan living in Lima, he took over the Legion about 1931 and styled himself its commanding general. He described it as a guerrilla army against both major parties and spoke of seizing power and ruling as dictator. He always denied membership, was never convicted over the Legion's crimes, and tried and failed to start a successor "Patriotic Legion of America" in 1938 [16][18]. His real control over the scattered chapters was weak [16]. Photo availability not established.
 - The Legion was founded in the mid-1920s by Dr William Shepard of Bellaire, Ohio, as a Klan guard unit [17][18]. Shepard's dates and 1936 status were not found.
-- An authoritarian of a different kind, if the design wants a corporate strongman instead of a hooded one: **Tom M. Girdler** (born in Indiana 19 May 1877, died 4 February 1965), described as the first president of Republic Steel (the Cleveland-based company formed in 1930; his exact 1936 title **(unverified)**) [58], who led the "Little Steel" companies' refusal to recognise the steel union in 1937 [14]. He was a businessman, not a fascist, and should be written as such.
+- An authoritarian of a different kind, if the design wants a corporate strongman instead of a hooded one: **Tom M. Girdler** (born in Indiana 19 May 1877, died 4 February 1965), first president and chairman of Republic Steel, the Cleveland-based company, both in 1936 (section 13) [58][87], who led the "Little Steel" companies' refusal to recognise the steel union in 1937 [14]. He was a businessman, not a fascist, and should be written as such.
 
 **Communist**
 - **John Williamson** (born Glasgow 23 June 1903, died 1974). Communist Party district organiser for Ohio from 1933 to 1940; district membership rose from about 600 to about 3,500 in those years. Later convicted under the Smith Act and deported to Britain in 1955 [19]. Photographs from 1944 and a 1948 FBI mugshot exist [19].
@@ -281,6 +281,18 @@ Everything in this section is invented for the mod and follows docs/lore.md. No 
 78. https://en.wikipedia.org/wiki/Toledo_Strip
 79. Wikipedia city articles, historical population tables, for the 1930 figures of Akron, Canton, Warren, Dayton, Lima, Springfield, Hamilton, Portsmouth, Marietta, Zanesville, Steubenville, Mansfield, Sandusky and Lorain (read directly), for example https://en.wikipedia.org/wiki/Lorain,_Ohio
 80. Divided States repository, `data/splits.toml` (the existing Toledo split, state 1089).
+81. https://en.wikipedia.org/wiki/Charles_W._Sawyer
+82. https://en.wikipedia.org/wiki/Sherman_Dalrymple ; Encyclopedia.com, Goodyear strike: https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/goodyear-strike
+83. Encyclopedia of Cleveland History, John Oliver Holly Jr.: https://www.case.edu/ech/articles/h/holly-john-oliver-jr
+84. Rose Pesotta on Akron (Bread upon the Waters, chapter 21): https://pzacad.pitzer.edu/Anarchist_Archives/bright/pesotta/chap21.htm and https://libcom.org/article/vulnerable-akron-first-great-sit-down-rose-pesotta ; Jeremy Brecher, the sit-down strikes of the 1930s: https://libcom.org/article/sitdown-strikes-1930s-baseball-bureaucracy-jeremy-brecher ; A. J. Muste on Akron, April 1936: https://www.marxists.org/history/etol/writers/muste/1936/04/akron-cio.html
+85. National Weather Service, the 1937 Ohio River flood: https://www.weather.gov/iln/1937ohioriverflood ; Ironton Tribune on the Guard at Ironton: https://www.irontontribune.com/?p=163242
+86. Kent State University Libraries, Martin L. Davey papers, finding aid: https://www.library.kent.edu/node/31238 ; Youngstown Vindicator, 20 May 2012, on the Poland Avenue clash: https://vindyarchives.com/news/2012/may/20/by-william-k-alcorn-alcornvindycom
+87. Encyclopedia of Cleveland History, Tom Mercer Girdler: https://case.edu/ech/articles/g/girdler-tom-mercer
+88. Encyclopedia of Cleveland History, Gen. Dudley Jackson Hard: https://case.edu/ech/articles/h/hard-gen-dudley-jackson
+89. Belt Magazine, "Fighting the Klan in Ohio, 1924": https://beltmag.com/fighting-the-klan-in-ohio-1924/ ; Niles Historical Society, the 1924 riot: https://nileshistoricalsociety.org/1924Riot.htm ; City of Niles, significant events: https://cityofnilesoh.gov/discover-us/our-history/significant-events
+90. National Park Service, Multiple Property Documentation, "Twentieth-Century African American Civil Rights Movement in Ohio": https://npgallery.nps.gov/GetAsset/efb4185d-b1d7-44bf-851b-a690c3f933bd
+91. https://en.wikipedia.org/wiki/Jacob_Coxey
+92. https://en.wikipedia.org/wiki/List_of_mayors_of_Akron,_Ohio
 
 ### Gaps for a second pass
 - 1930 census detail: race, foreign-born share, state rank; the official city table.
@@ -376,3 +388,57 @@ Sum of the five: 6,646,697, matching the state total [69].
 - *Brown, Clermont and Clinton*: Virginia Military District counties [72] tied to Cincinnati; placed west. *Adams and Highland*, also in the District, look to Portsmouth and the hills and go south-east.
 - *Marion and Morrow*: placed with Columbus (they are in its modern combined area [77]); Marion could go west with the farm counties.
 - *Crawford, Wyandot, Seneca and Hardin*: north-western farm counties [41] placed west; Crawford could go with Cleveland.
+
+## 13. Second pass for the focus tree
+Added in December 2026 for Ohio's focus tree (docs/design/OHI_tree.md), filling the gaps listed after section 11.
+Facts were read on the pages cited; anything seen only in search summaries is marked **(unverified)**.
+
+**People.**
+- *Coxey's mayoralty:* mayor of Massillon from 1 January 1931 to 31 December 1932; born 16 April 1854 at
+  Selinsgrove, Pennsylvania, died 18 May 1951 at Massillon [91]. Section 2's "(unverified)" on the term is settled.
+- *Girdler's title:* Republic Steel's first president and chairman from 1929, so both in 1936; he gave up the
+  presidency in 1937 and stayed chairman until he retired in 1956 [87].
+- *Charles W. Sawyer:* born Cincinnati 10 February 1887, died Palm Beach 7 April 1979; lieutenant governor 9 January
+  1933 to 14 January 1935 under George White; on the Democratic National Committee from 1936 to 1944, so in 1936 he
+  held no state office; his faction fought Davey's for the state party, and he beat Davey in the 1938 primary [81].
+- *Sherman H. Dalrymple:* born 1889 in Roane County, West Virginia, died 16 March 1962; formerly head of the B. F.
+  Goodrich local; first president of the United Rubber Workers, 1935 to 1945, and its president through the Goodyear
+  strike [82][84]. A candidate union advisor.
+- *John O. Holly:* born Tuscaloosa, Alabama, 3 December 1903, died 20 December 1974; founded the Future Outlook League
+  in 1935; stood for the 12th ward council seat in 1937 and lost [83].
+- *Dudley J. Hard:* born Wooster 4 August 1873, died 9 October 1950; private in the 8th Ohio in 1898, colonel of the
+  135th Field Artillery in the First World War, the 37th Division's chief of staff from 1923, brigadier general of
+  the 54th Cavalry Brigade by 1928, major general commanding the division in 1936, when he retired from the Guard; a
+  Cleveland utility executive and the first Cuyahoga County commander of the American Legion [88].
+- *Emil F. Marx and Gilson D. Light:* the Guard's own list gives Marx as adjutant general 1935 to 1939 and Light
+  1939 to 1941, under Bricker [9]. No biography of either was found.
+- *Akron, 1936:* the Law and Order League was led by C. Nelson Sparks, mayor of Akron 1932 to 1933, who claimed
+  30,000 members in three days; Lee D. Schroy was mayor from 1936 [84][92]. John D. House led Goodyear Local 2 [82].
+
+**Events.**
+- *Akron:* Firestone's truck tire builders sat down on 29 January 1936 and won within days; at Goodyear 137 tire
+  builders in Plant 2 sat down on 14 February; a tentative agreement on 20 March was approved by the union meeting at
+  the Armory on 21 March, and the men went back on 23 March; the vigilante attack expected on 17 March never came
+  [84].
+- *The 1937 flood:* Cincinnati stood at 73.4 feet on 24 January and crested at 80.0 feet on 26 January; Portsmouth
+  crested on 27 January; about 350 died along the whole river [85]. The Guard sent 230 men to Ironton alone [85].
+  The Mill Creek valley oil fires of 24 January ("Black Sunday") were seen only in search summaries **(unverified)**,
+  and no statewide Guard total or account of Davey's own actions was found.
+- *Little Steel:* Davey's papers list a "Poland Avenue Riot Transcript" of 19 June 1937, a steel strike
+  proclamation of 21 June and Guard orders of 24 June, by folder title only [86]; the Vindicator describes the Poland
+  Avenue clash of 19 June, two strikers killed, and Davey sending thousands of Guardsmen to protect men entering the
+  plants [86]. No source read says he declared martial law, which stays **(unverified)**.
+- *Davey's governorship:* the National Governors Association confirms the limousine bought from Guard funds and the
+  petition that put the repeal of the sales tax on food to the voters, who approved it by a wide margin [3].
+
+**Sensitive history.**
+- *The 1920s Klan and Niles:* up to 7,000 Klansmen in the Mahoning Valley by early 1924, with Youngstown, Niles,
+  Warren and Canfield as strongholds; on 1 November 1924 Donahey sent over 1,000 Guardsmen to Niles and declared martial
+  law within about an hour; no deaths; the Klan never paraded in the valley again [89]. Sources differ on how long
+  martial law lasted, four days or ten [89].
+- *Civil rights law:* Ohio's 1884 act barred discrimination in inns, public conveyances, theatres and other places of
+  amusement, and an 1894 act extended it to restaurants, barbershops and all public accommodation; police and courts
+  seldom enforced it [90]. This replaces section 9's "(unverified)" on the public accommodations law.
+
+**Still open:** biographies of Marx and Light; whether Davey declared martial law; the Mill Creek fires; units at Fort
+Hayes; the home states of Naylor and Cole.

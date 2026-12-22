@@ -1,0 +1,1344 @@
+# The Ohio focus tree. Design, sources and layout: docs/design/OHI_tree.md, citing docs/research/us/OHI.md. Rules:
+# docs/standards.md. The format is described at the top of data/focus/TEX.toml. The Columbus Restoration it is built
+# around is tools/columbus.py (data/columbus.toml); its root focus begins the Restoration (begin_focus).
+#
+# Columns as Ohio sees them: the Statehouse 0-15, the Tree Surgeon 17-21, Where the Guard Goes 23-29, the kept
+# economy 32-44 (moved 14) with the Arsenal of the Lakes 46-52, the kept military 56-66 (moved 20) with Wright Field
+# 68-72 and the Buckeye Division 74-78, the kept foreign policy 82-95 (moved 33) with the Toledo Strip 97-99 and the
+# Columbus Restoration 102-110, the agendas 113-131 (moved 48). Neighbours on a row stand at least two columns apart.
+
+[tree]
+id = "dsa_ohi_tree"
+tag = "OHI"
+initial = "dsa_ohi_sovereignty_returned"
+hide = [
+	"dsa_state_air_service",     # replaced by Wright Field (takes Pursuit and Attack Squadrons with it)
+	"dsa_old_claims",            # replaced by the Toledo Strip
+]
+
+[[include]]
+root = "dsa_the_great_collapse"
+dx = 14
+
+[[include]]
+root = "dsa_the_guard_answers_to_the_state"
+dx = 20
+
+[[include]]
+root = "dsa_a_sovereign_state"
+dx = 33
+
+[[include]]
+root = "dsa_ag_weather_the_storm"
+dx = 48
+
+[[include]]
+root = "dsa_ag_keep_the_unions_forms"
+dx = 48
+
+[[include]]
+root = "dsa_ag_our_rightful_borders"
+dx = 48
+
+[[include]]
+root = "dsa_ag_lead_the_region"
+dx = 48
+
+[[include]]
+root = "dsa_ag_look_to_our_neighbours"
+dx = 48
+
+[opinion]
+dsa_ohi_legion_terror = -15
+dsa_ohi_legion_unmasked = 15
+dsa_ohi_exposition = 10
+dsa_ohi_cavalry_brigade = 10
+dsa_ohi_lake_commission = 25
+dsa_ohi_concord = 25
+dsa_ohi_valley_envoys = 10
+dsa_ohi_lakes_envoys = 10
+dsa_ohi_compact_charter = 10
+dsa_ohi_river_commission = 25
+
+[loc]
+dsa_tt_ohi_legit3 = "Columbus's restoration legitimacy rises by §G3§!, or we gain §G50§! political power if the Restoration has not been proclaimed."
+dsa_tt_ohi_legit5 = "Columbus's restoration legitimacy rises by §G5§!, if the Restoration has been proclaimed."
+dsa_tt_ohi_legit8 = "Columbus's restoration legitimacy rises by §G8§!, or we gain §G100§! political power if the Restoration has not been proclaimed."
+dsa_tt_ohi_begin = "§YThe Columbus Restoration§! begins: legitimacy starts at §G5§!, the Restoration's decisions open, and any recognition we gave Washington ends."
+dsa_tt_ohi_offer_valley = "Indiana, Kentucky and West Virginia each decide whether to recognise Columbus, unless they already recognise Washington."
+dsa_tt_ohi_offer_fed = "Washington decides whether to accept. If it does, whichever restoration proclaims the Union first, the other is strongly inclined to merge into it."
+dsa_tt_ohi_offer_mch = "Michigan decides whether to accept. If it does, the Toledo Strip is settled as by compact."
+dsa_tt_ohi_fed_legit = "Washington's federal legitimacy falls by §R5§!."
+dsa_tt_ohi_davey_kent = "§YMartin L. Davey§! goes home to Kent and the family firm."
+dsa_tt_ohi_davey_retires = "§YMartin L. Davey§! leaves public life."
+dsa_tt_ohi_davey_exile = "§YMartin L. Davey§! leaves the state."
+dsa_tt_ohi_coxey = "§YJacob S. Coxey§! is 81: the government's figurehead, not its manager."
+dsa_tt_ohi_little_steel = "Changes how the §YLittle Steel§! strike of 1937 can end."
+dsa_tt_ohi_members_xp = "Every member of our faction gains §G10§! army experience."
+dsa_tt_ohi_members_opinion = "Every member of our faction gains §G+10§! opinion of us."
+dsa_tt_ohi_disputes = "Our claims are pressed through the §YDisputes§! decisions. No focus takes territory."
+dsa_ohi_legion_terror = "The night riders"
+dsa_ohi_legion_unmasked = "Unmasked the Black Legion"
+dsa_ohi_exposition = "Guests at the Great Lakes Exposition"
+dsa_ohi_cavalry_brigade = "The 54th Cavalry Brigade"
+dsa_ohi_lake_commission = "Lake Erie Commission"
+dsa_ohi_concord = "Concord of the Restorations"
+dsa_ohi_valley_envoys = "Envoys from Columbus"
+dsa_ohi_lakes_envoys = "Envoys from Columbus"
+dsa_ohi_compact_charter = "The Columbus Compact's charter"
+dsa_ohi_river_commission = "Ohio River commission"
+
+# ============================================================== THE STATEHOUSE ====
+
+[[focus]]
+id = "dsa_ohi_sovereignty_returned"
+name = "Sovereignty Returned"
+desc = "Ohio never asked for it. The Congress dispersed, the Treasury stopped paying, and the General Assembly found itself the highest authority between the lake and the river. The last time Ohio's militia took the field as if the state were sovereign was against Michigan in 1835; the statehouse on Capitol Square must govern like this now."
+icon = "GFX_goal_generic_national_unity"
+x = 7
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 50
+add_stability = 0.05
+"""
+
+# ---- The Restoration (democratic): Bricker, Taft and Burton ----
+
+[[focus]]
+id = "dsa_ohi_attorney_generals_case"
+name = "The Attorney General's Case"
+desc = "John Bricker, the attorney general, argues that sovereignty returned is not sovereignty won: the Union's laws still bind Ohio until Ohio changes them, and Ohio will keep them for the Union's sake. Republicans and a good many Democrats find they agree."
+icon = "GFX_focus_CHL_endorse_the_constitution"
+x = 1
+y = 1
+cost = 7
+requires = ["dsa_ohi_sovereignty_returned"]
+exclusive = ["dsa_ohi_union_party", "dsa_ohi_legion_in_lima", "dsa_ohi_remember_the_auto_lite"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 20
+modifier = { factor = 3 has_government = democratic }
+"""
+reward = """
+add_popularity = { ideology = democratic popularity = 0.10 }
+dsa_movements_boost_democratic = yes
+"""
+
+[[focus]]
+id = "dsa_ohi_burton_cleans_up_cleveland"
+name = "Burton Cleans Up Cleveland"
+desc = "Harold Burton took City Hall in November on a promise to clean out the gamblers, the police grafters and the contractors. Columbus lends him the state's auditors, and Cleveland's reform machine becomes the Restoration's city wing."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 1
+y = 2
+requires = ["dsa_ohi_attorney_generals_case"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 10
+reward = """
+add_stability = 0.05
+add_political_power = 50
+dsa_ohi_harold_burton_arrives = yes
+"""
+
+[[focus]]
+id = "dsa_ohi_tafts_balanced_budget"
+name = "Taft's Balanced Budget"
+desc = "Robert Taft of Cincinnati wants no appropriation without the revenue to pay for it, and no relief the state cannot carry. The bondholders like it; the relief offices in Toledo and Akron do not."
+icon = "GFX_focus_CHL_strengthen_the_central_bank"
+x = 1
+y = 3
+requires = ["dsa_ohi_burton_cleans_up_cleveland"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_ideas = dsa_ohi_balanced_budget_spirit
+dsa_ohi_robert_taft_arrives = yes
+"""
+
+[[focus]]
+id = "dsa_ohi_open_the_city_wards"
+name = "Open the City Wards"
+desc = "Ohio's law has forbidden discrimination in public places since 1884, and Cleveland's hospitals, beaches and theatres ignore it. John O. Holly's Future Outlook League has the boycotts organised; enforce the law in the wards and the parks, and open the factory gates."
+icon = "GFX_focus_AST_department_of_aboriginal_affairs"
+x = 3
+y = 3
+requires = ["dsa_ohi_burton_cleans_up_cleveland"]
+filters = ["STABILITY"]
+ai = 8
+reward = """
+add_to_variable = { var = dsa_mv_civil_rights value = 10 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+add_stability = 0.03
+dsa_ohi_john_holly_arrives = yes
+"""
+
+[[focus]]
+id = "dsa_ohi_prosecute_the_patronage"
+name = "Prosecute the Patronage"
+desc = "The attorney general's office has the highway contracts, the relief payrolls and the receipts for the governor's carpets. Bring the cases, and let the voters see what the Democrats' statehouse cost."
+icon = "GFX_focus_ARG_alvears_democracy"
+x = 1
+y = 4
+requires = ["dsa_ohi_tafts_balanced_budget"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 10
+reward = """
+add_stability = 0.03
+add_political_power = -25
+"""
+
+[[focus]]
+id = "dsa_ohi_restoration_government"
+name = "The Restoration Government"
+desc = "The voters turn the Democrats out, and Bricker takes the oath with a Republican House behind him. The new governor's first message to the General Assembly is about the Union, not about Ohio."
+icon = "GFX_focus_AFG_revive_the_1923_constitution"
+x = 1
+y = 5
+requires = ["dsa_ohi_prosecute_the_patronage"]
+filters = ["POLITICAL", "STABILITY"]
+available = """
+OR = {
+	date > 1938.11.8
+	has_country_flag = dsa_ohi_bricker_elected
+}
+OR = {
+	has_government = democratic
+	democratic > 0.5
+}
+"""
+ai = 20
+reward = """
+if = {
+	limit = { NOT = { has_government = democratic } }
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+}
+promote_character = dsa_ohi_john_bricker
+if = {
+	limit = { has_character = dsa_ohi_martin_davey }
+	retire_character = dsa_ohi_martin_davey
+}
+custom_effect_tooltip = dsa_tt_ohi_davey_retires
+add_ideas = dsa_ohi_restoration_statehouse_spirit
+if = {
+	limit = { has_country_flag = dsa_columbus_restoration }
+	add_to_variable = { var = dsa_col_legitimacy value = 5 }
+	clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 }
+}
+custom_effect_tooltip = dsa_tt_ohi_legit5
+"""
+
+[[focus]]
+id = "dsa_ohi_constitution_for_the_states"
+name = "A Constitution for the States"
+desc = "The General Assembly sends Columbus's draft to every state that will read it: the Union's constitution, amended by the states this time, with a balanced budget written into it and the states' consent required for every new power."
+icon = "GFX_focus_CHL_endorse_the_constitution"
+x = 1
+y = 6
+requires = ["dsa_ohi_restoration_government"]
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+if = {
+	limit = { has_country_flag = dsa_columbus_restoration }
+	add_to_variable = { var = dsa_col_legitimacy value = 8 }
+	clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 }
+}
+else = { add_political_power = 100 }
+custom_effect_tooltip = dsa_tt_ohi_legit8
+"""
+
+# ---- The Buckeye Commonwealth (non-aligned): Coxey, paper money and the farm counties ----
+
+[[focus]]
+id = "dsa_ohi_union_party"
+name = "The Union Party"
+desc = "Father Coughlin's money reformers, the old Farmer-Labor men and the pension clubs have a party now, and in the German Catholic counties of the north-west it outpolls the Republicans. Its programme is simple: the banks made the collapse, and the state can make money as well as they can."
+icon = "GFX_focus_generic_military_dictatorship"
+x = 5
+y = 1
+cost = 7
+requires = ["dsa_ohi_sovereignty_returned"]
+exclusive = ["dsa_ohi_attorney_generals_case", "dsa_ohi_legion_in_lima", "dsa_ohi_remember_the_auto_lite"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 5
+modifier = { factor = 4 has_government = neutrality }
+"""
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.10 }
+dsa_movements_boost_neutrality = yes
+"""
+
+[[focus]]
+id = "dsa_ohi_coxey_of_massillon"
+name = "Coxey of Massillon"
+desc = "Jacob Coxey led an army of the unemployed to Washington in 1894 and has asked for the same thing ever since: roads and public works, paid for in money the government prints. He is eighty-one, and the crowds in Stark County still come to hear him."
+icon = "GFX_goal_generic_political_pressure"
+x = 5
+y = 2
+requires = ["dsa_ohi_union_party"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_political_power = 50
+add_to_variable = { var = dsa_mv_social_justice value = 5 }
+clamp_variable = { var = dsa_mv_social_justice min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_ohi_north_west_counties"
+name = "The North-West Counties"
+desc = "Putnam, Mercer and Seneca listen to the radio priest from Royal Oak and vote for the Union Party in numbers no one in Columbus expected. Send the party's speakers through the farm towns of the Black Swamp."
+icon = "GFX_focus_DEN_schleswigian_farmers"
+x = 5
+y = 3
+requires = ["dsa_ohi_coxey_of_massillon"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 10
+reward = """
+add_stability = 0.05
+add_to_variable = { var = dsa_mv_social_justice value = 10 }
+clamp_variable = { var = dsa_mv_social_justice min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_ohi_non_interest_bearing_bonds"
+name = "Non-Interest-Bearing Bonds"
+desc = "Coxey's bill of 1894, at last: the counties issue bonds for roads and schoolhouses, the state prints notes against them, and the notes pay the men who do the work. No banker takes interest on any of it."
+icon = "GFX_focus_CHL_devalue_the_peso_export"
+x = 5
+y = 4
+requires = ["dsa_ohi_north_west_counties"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = "add_ideas = dsa_ohi_coxeys_paper_spirit"
+
+[[focus]]
+id = "dsa_ohi_buckeye_commonwealth"
+name = "The Buckeye Commonwealth"
+desc = "The Union Party's legislators and the farm counties' conventions proclaim a Commonwealth of the Ohio, with Coxey at its head and the General Assembly called only when it is needed. Davey goes home to Kent and his tree surgeons."
+icon = "GFX_focus_mex_jefe_maximo"
+x = 5
+y = 5
+requires = ["dsa_ohi_non_interest_bearing_bonds"]
+filters = ["POLITICAL"]
+available = """
+date > 1937.1.1
+OR = {
+	has_government = neutrality
+	neutrality > 0.3
+}
+"""
+ai = 10
+reward = """
+set_politics = { ruling_party = neutrality elections_allowed = no }
+promote_character = dsa_ohi_jacob_coxey
+custom_effect_tooltip = dsa_tt_ohi_coxey
+if = {
+	limit = { has_character = dsa_ohi_martin_davey }
+	retire_character = dsa_ohi_martin_davey
+}
+custom_effect_tooltip = dsa_tt_ohi_davey_kent
+add_ideas = dsa_ohi_buckeye_commonwealth_spirit
+"""
+
+[[focus]]
+id = "dsa_ohi_veto_vics_council"
+name = "Veto Vic's Council"
+desc = "A. Victor Donahey vetoed every tax rise put on his desk as governor, and every Klan bill too. The Commonwealth needs an honest face in Columbus; the old governor agrees to sit on its council if it prints no more money than it must."
+icon = "GFX_focus_ARG_alvears_democracy"
+x = 5
+y = 6
+requires = ["dsa_ohi_buckeye_commonwealth"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 10
+reward = """
+dsa_ohi_victor_donahey_arrives = yes
+add_stability = 0.05
+add_political_power = 50
+"""
+
+# ---- The Night Riders (fascist): the Black Legion, written critically ----
+
+[[focus]]
+id = "dsa_ohi_legion_in_lima"
+name = "The Legion in Lima"
+desc = "Virgil Effinger, an old Klan officer, calls himself the commanding general of a secret army that hates Catholics, Jews, Black people, immigrants and unions alike. His chapters in the western counties are recruiting in the open now."
+icon = "GFX_focus_generic_strike_at_democracy1"
+x = 9
+y = 1
+cost = 7
+requires = ["dsa_ohi_sovereignty_returned"]
+exclusive = ["dsa_ohi_attorney_generals_case", "dsa_ohi_union_party", "dsa_ohi_remember_the_auto_lite"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 1
+modifier = { factor = 10 has_government = fascism }
+"""
+reward = """
+add_popularity = { ideology = fascism popularity = 0.10 }
+dsa_movements_boost_fascism = yes
+"""
+
+[[focus]]
+id = "dsa_ohi_allen_county_courthouse"
+name = "The Allen County Courthouse"
+desc = "The county prosecutor took the Legion's oath in 1934, and so did deputies and clerks across the west. Detroit's warrants sit in a drawer. The Legion has learned that in Allen County it is the law."
+icon = "GFX_focus_generic_strike_at_democracy2"
+x = 9
+y = 2
+requires = ["dsa_ohi_legion_in_lima"]
+exclusive = ["dsa_ohi_unmask_the_legion"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_political_power = 50
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_ohi_patriotic_legion"
+name = "The Patriotic Legion"
+desc = "Effinger renames his army the Patriotic Legion of America and brings it out of the cellars, with uniforms in place of robes. Respectable men join it now, and its old victims notice."
+icon = "GFX_focus_CZE_unify_the_fascist_parties"
+x = 9
+y = 3
+requires = ["dsa_ohi_allen_county_courthouse"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = fascism popularity = 0.10 }
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_ohi_night_riders"
+name = "The Night Riders"
+desc = "Floggings on county roads, crosses burned outside Catholic churches and union halls, families warned off by letter. Catholics, Jews, Black Ohioans, immigrant steelworkers and union men leave by the trainload, and the neighbouring states watch them come."
+icon = "GFX_focus_generic_strike_at_democracy3"
+x = 9
+y = 4
+requires = ["dsa_ohi_patriotic_legion"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_stability = -0.05
+add_ideas = dsa_ohi_flight_from_ohio_spirit
+every_country = {
+	limit = { OR = { tag = MCH tag = PEN tag = IDN } }
+	add_opinion_modifier = { target = ROOT modifier = dsa_ohi_legion_terror }
+}
+"""
+
+[[focus]]
+id = "dsa_ohi_legion_state"
+name = "The Legion State of Ohio"
+desc = "The Legion's men take the statehouse, the highway patrol and the armouries in one night, and Effinger proclaims a Legion State from Columbus. Davey is turned out of the governor's mansion. The county chapters obey when it suits them."
+icon = "GFX_focus_ITA_generic_fascist_workers"
+x = 9
+y = 5
+requires = ["dsa_ohi_night_riders"]
+filters = ["POLITICAL"]
+available = """
+OR = {
+	has_government = fascism
+	fascism > 0.3
+}
+"""
+ai = 5
+reward = """
+set_politics = { ruling_party = fascism elections_allowed = no }
+promote_character = dsa_ohi_virgil_effinger
+if = {
+	limit = { has_character = dsa_ohi_martin_davey }
+	retire_character = dsa_ohi_martin_davey
+}
+custom_effect_tooltip = dsa_tt_ohi_davey_retires
+add_ideas = dsa_ohi_legion_state_spirit
+"""
+
+[[focus]]
+id = "dsa_ohi_commanding_general"
+name = "The Commanding General"
+desc = "Effinger gives the chapters ranks, drill and rifles from the armouries, and tells the county captains they are an army now. Some of them believe him."
+icon = "GFX_focus_CHL_mobilize_the_veteran_legionaries"
+x = 9
+y = 6
+requires = ["dsa_ohi_legion_state"]
+filters = ["ARMY_XP", "MANPOWER"]
+ai = 5
+reward = """
+army_experience = 20
+add_manpower = 2000
+add_stability = -0.05
+"""
+
+# ---- The Workers' Commonwealth (communist): the leagues and the sit-downs ----
+
+[[focus]]
+id = "dsa_ohi_remember_the_auto_lite"
+name = "Remember the Auto-Lite"
+desc = "Frank Hubay and Steve Cyigon were shot dead by the Guard outside the Auto-Lite plant in Toledo in May 1934. The unemployed who stood on that picket line won the strike; the organisers who led them say the next fight should be for more than a contract."
+icon = "GFX_focus_generic_red_flags"
+x = 13
+y = 1
+cost = 7
+requires = ["dsa_ohi_sovereignty_returned"]
+exclusive = ["dsa_ohi_attorney_generals_case", "dsa_ohi_union_party", "dsa_ohi_legion_in_lima"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 3
+modifier = { factor = 5 has_government = communism }
+"""
+reward = """
+add_popularity = { ideology = communism popularity = 0.05 }
+dsa_movements_boost_communism = yes
+"""
+
+[[focus]]
+id = "dsa_ohi_unemployed_leagues"
+name = "The Unemployed Leagues"
+desc = "The Ohio Unemployed League was founded in Columbus in 1933 with delegates from most of the counties. Its locals still meet in every factory town, and they have never trusted a relief office or a sheriff."
+icon = "GFX_focus_ITA_workers_unions"
+x = 13
+y = 2
+requires = ["dsa_ohi_remember_the_auto_lite"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.05 }
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_ohi_sit_down_spreads"
+name = "The Sit-Down Spreads"
+desc = "The tire builders at Akron sat down at their machines and won. Now the body plants in Cleveland, the parts plants in Toledo and the mills in the Mahoning Valley are learning the same trick, and the councils are teaching it."
+icon = "GFX_focus_FIN_finnish_federation_of_trade_unions"
+x = 13
+y = 3
+requires = ["dsa_ohi_unemployed_leagues"]
+filters = ["POLITICAL"]
+available = "date > 1937.1.1"
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.10 }
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_ohi_williamsons_district"
+name = "Williamson's District"
+desc = "John Williamson, the party's Ohio organiser, has built six hundred members into thousands, and Wyndham Mortimer of the auto workers sits in his meetings without ever admitting it. The party has a staff now, and a plan."
+icon = "GFX_focus_GER_proletarian_dictatorship"
+x = 13
+y = 4
+requires = ["dsa_ohi_sit_down_spreads"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.10 }
+dsa_ohi_wyndham_mortimer_arrives = yes
+"""
+
+[[focus]]
+id = "dsa_ohi_workers_commonwealth"
+name = "The Ohio Workers' Commonwealth"
+desc = "A general strike shuts the state from Toledo to Portsmouth, and the councils take the statehouse when the Guard will not fire. Williamson's council proclaims the Ohio Workers' Commonwealth; Davey leaves the state by the river."
+icon = "GFX_focus_generic_red_flags"
+x = 13
+y = 5
+requires = ["dsa_ohi_williamsons_district"]
+filters = ["POLITICAL"]
+available = """
+date > 1938.1.1
+OR = {
+	has_government = communism
+	communism > 0.3
+}
+"""
+ai = 5
+reward = """
+set_politics = { ruling_party = communism elections_allowed = no }
+promote_character = dsa_ohi_john_williamson
+if = {
+	limit = { has_character = dsa_ohi_martin_davey }
+	retire_character = dsa_ohi_martin_davey
+}
+custom_effect_tooltip = dsa_tt_ohi_davey_exile
+"""
+
+[[focus]]
+id = "dsa_ohi_councils_run_the_mills"
+name = "The Councils Run the Mills"
+desc = "Republic's mills, Goodyear's plants and the Toledo parts works pass to their workers' councils. The managers leave, and so do some of the engineers."
+icon = "GFX_focus_NOR_a_resurgent_labor_movement"
+x = 13
+y = 6
+requires = ["dsa_ohi_workers_commonwealth"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+add_ideas = dsa_workers_commonwealth_spirit
+add_stability = -0.05
+"""
+
+# ============================================================== THE TREE SURGEON ====
+
+[[focus]]
+id = "dsa_ohi_tree_surgeons_governor"
+name = "The Tree Surgeon's Governor"
+desc = "Martin Davey runs the Davey Tree Expert Company of Kent and the state of Ohio, and fights everyone in both. He wins his quarrels with the legislature by going over its head to the voters, and he expects the jobs in his gift to be filled by his friends."
+icon = "GFX_goal_generic_political_pressure"
+x = 19
+y = 1
+requires = ["dsa_ohi_sovereignty_returned"]
+filters = ["POLITICAL"]
+ai = 10
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_ohi_repeal_the_food_tax"
+name = "Repeal the Food Tax"
+desc = "The legislature will not repeal the sales tax on food, so the governor puts it to the voters by petition, and they repeal it by a wide margin. The state's revenue falls; the grocers' and the housewives' gratitude does not."
+icon = "GFX_goal_generic_consumer_goods"
+x = 17
+y = 2
+requires = ["dsa_ohi_tree_surgeons_governor"]
+filters = ["STABILITY"]
+ai = 10
+reward = """
+add_stability = 0.05
+add_political_power = -50
+"""
+
+[[focus]]
+id = "dsa_ohi_schools_and_pensions"
+name = "Schools and Pensions"
+desc = "Davey's statehouse pays the school districts from state funds and widens the old-age pensions. The pension clubs, who wanted far more, take what they are given and organise for the rest."
+icon = "GFX_focus_ARG_universidad_de_buenos_aires"
+x = 19
+y = 2
+requires = ["dsa_ohi_tree_surgeons_governor"]
+filters = ["STABILITY"]
+ai = 10
+reward = """
+add_stability = 0.03
+add_to_variable = { var = dsa_mv_townsend value = 5 }
+clamp_variable = { var = dsa_mv_townsend min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_ohi_governors_guard"
+name = "The Governor's Guard"
+desc = "The legislature refused the money, so the governor bought his limousine from the Guard's funds. The Guard and the new Highway Patrol answer to Davey as they answered to no governor before him."
+icon = "GFX_focus_BRA_national_guard"
+x = 21
+y = 2
+requires = ["dsa_ohi_tree_surgeons_governor"]
+filters = ["ARMY_XP", "WAR_SUPPORT"]
+ai = 10
+reward = """
+army_experience = 10
+add_war_support = 0.03
+"""
+
+[[focus]]
+id = "dsa_ohi_patronage_rolls"
+name = "The Patronage Rolls"
+desc = "Highway contracts for friends, relief jobs for precinct workers, contributions from the contractors. The machine runs on it, and the newspapers are counting."
+icon = "GFX_focus_ARG_support_radical_nationalism"
+x = 19
+y = 3
+requires = ["dsa_ohi_schools_and_pensions"]
+filters = ["POLITICAL"]
+ai = 8
+reward = """
+add_political_power = 100
+add_ideas = dsa_ohi_scandals_spirit
+"""
+
+[[focus]]
+id = "dsa_ohi_unmask_the_legion"
+name = "Unmask the Legion"
+desc = "Detroit has the Legion's oath, its membership cards and its grenades, and the trail runs to Lima. Remove the county officials who swore the oath, send Effinger to answer in Michigan, and let the Legion's victims see it done."
+icon = "GFX_goal_generic_intelligence_exchange"
+x = 17
+y = 3
+requires = ["dsa_ohi_tree_surgeons_governor"]
+exclusive = ["dsa_ohi_allen_county_courthouse"]
+filters = ["STABILITY"]
+ai = 10
+reward = """
+add_political_power = -50
+if = {
+	limit = { country_exists = MCH }
+	MCH = { add_opinion_modifier = { target = ROOT modifier = dsa_ohi_legion_unmasked } }
+}
+"""
+
+# ============================================================== WHERE THE GUARD GOES ====
+
+[[focus]]
+id = "dsa_ohi_labour_question"
+name = "The Labour Question"
+desc = "In 1934 the Guard fired on the crowd at Toledo. Akron's tire builders are sitting down at their machines, and the steel companies of the Mahoning Valley are stocking gas and rifles. Every governor of Ohio is judged by where he sends the Guard."
+icon = "GFX_focus_ITA_workers_unions"
+x = 26
+y = 0
+filters = ["POLITICAL"]
+ai = 15
+reward = """
+add_political_power = 25
+custom_effect_tooltip = dsa_tt_ohi_little_steel
+"""
+
+[[focus]]
+id = "dsa_ohi_auto_lite_inquiry"
+name = "An Inquiry into the Auto-Lite"
+desc = "Call the Guardsmen who were at the Auto-Lite gates, and the officers who ordered them to fire, before a commission that publishes what it hears. The Guard will resent it; the factory towns may begin to trust it again."
+icon = "GFX_goal_generic_intelligence_exchange"
+x = 24
+y = 1
+requires = ["dsa_ohi_labour_question"]
+filters = ["STABILITY"]
+ai = 10
+reward = "add_political_power = -50"
+
+[[focus]]
+id = "dsa_ohi_highway_patrol"
+name = "The Highway Patrol, Not the Guard"
+desc = "Colonel Lynn Black's patrolmen were trained at Camp Perry to police roads, not riots, but they are fewer, steadier and answerable. Let them keep the peace at the plant gates, and leave the Guard in its armouries."
+icon = "GFX_focus_AFG_border_guards"
+x = 28
+y = 1
+requires = ["dsa_ohi_labour_question"]
+filters = ["STABILITY"]
+ai = 10
+reward = """
+add_stability = 0.03
+custom_effect_tooltip = dsa_tt_ohi_little_steel
+"""
+
+[[focus]]
+id = "dsa_ohi_recognise_the_unions"
+name = "Recognise the Unions"
+desc = "The rubber, auto and steel workers may organise, and the companies must bargain with whom they choose. Goodyear and Republic say Columbus has handed the state to the agitators; the factory towns go back to work."
+icon = "GFX_focus_FIN_finnish_federation_of_trade_unions"
+x = 23
+y = 2
+requires = ["dsa_ohi_labour_question"]
+exclusive = ["dsa_ohi_state_labour_board", "dsa_ohi_little_steel_way"]
+filters = ["STABILITY", "MANPOWER"]
+ai = 8
+reward = """
+add_ideas = dsa_ohi_labour_settlement_spirit
+add_to_variable = { var = dsa_mv_industrial_unions value = 10 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+custom_effect_tooltip = dsa_tt_ohi_little_steel
+"""
+
+[[focus]]
+id = "dsa_ohi_state_labour_board"
+name = "A State Labour Board"
+desc = "A board of three, one from each side and one from the governor, hears every dispute before the Guard is called. It is slow, it is expensive, and so far both sides keep coming back to it."
+icon = "GFX_goal_generic_scientific_exchange"
+x = 26
+y = 2
+requires = ["dsa_ohi_labour_question"]
+exclusive = ["dsa_ohi_recognise_the_unions", "dsa_ohi_little_steel_way"]
+filters = ["STABILITY", "INDUSTRY"]
+ai = 6
+reward = """
+add_political_power = -75
+add_ideas = dsa_ohi_mediation_spirit
+"""
+
+[[focus]]
+id = "dsa_ohi_little_steel_way"
+name = "The Little Steel Way"
+desc = "Tom Girdler of Republic Steel will never sign with the union, and neither will Sheet and Tube. The state lets the companies run their mills on their own terms, with their own police at the gates. The furnaces stay lit; the men inside remember."
+icon = "GFX_focus_IRQ_found_the_state_company_for_iron_and_steel"
+x = 29
+y = 2
+requires = ["dsa_ohi_labour_question"]
+exclusive = ["dsa_ohi_recognise_the_unions", "dsa_ohi_state_labour_board"]
+filters = ["INDUSTRY"]
+ai = 15
+reward = """
+add_ideas = dsa_ohi_employers_peace_spirit
+dsa_ohi_tom_girdler_arrives = yes
+custom_effect_tooltip = dsa_tt_ohi_little_steel
+"""
+
+[[focus]]
+id = "dsa_ohi_akron_settlement"
+name = "The Akron Settlement"
+desc = "The six-hour shift, seniority in lay-offs and a union local in every plant: the terms Goodyear gave in March 1936 become the rule for the whole rubber industry. Sherman Dalrymple of the Rubber Workers comes to Columbus to see them kept."
+icon = "GFX_focus_NOR_a_resurgent_labor_movement"
+x = 24
+y = 3
+requires_any = ["dsa_ohi_recognise_the_unions", "dsa_ohi_state_labour_board"]
+filters = ["STABILITY"]
+ai = 8
+reward = """
+add_stability = 0.03
+dsa_ohi_sherman_dalrymple_arrives = yes
+"""
+
+# ============================================================== THE ARSENAL OF THE LAKES ====
+
+[[focus]]
+id = "dsa_ohi_willys_out_of_receivership"
+name = "Willys Out of Receivership"
+desc = "Ward Canaday has brought Willys-Overland through receivership, and the Toledo plant is hiring. Its engineers want to build a light, cheap car that will go anywhere."
+icon = "GFX_goal_generic_army_motorized"
+x = 46
+y = 4
+requires = ["dsa_reopen_the_mills"]
+filters = ["RESEARCH", "INDUSTRY"]
+ai = 10
+reward = """
+add_tech_bonus = { name = dsa_ohi_willys bonus = 0.5 uses = 1 category = motorized_equipment }
+if = {
+	limit = { 1089 = { is_owned_and_controlled_by = ROOT } }
+	1089 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_ohi_white_motor_trucks"
+name = "White Motor's Trucks"
+desc = "White Motor of Cleveland built trucks for the Army in the last war and would build them again. The state places the order."
+icon = "GFX_focus_generic_truck"
+x = 46
+y = 5
+requires = ["dsa_ohi_willys_out_of_receivership"]
+filters = ["INDUSTRY"]
+ai = 8
+reward = "add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 150 producer = OHI }"
+
+[[focus]]
+id = "dsa_ohi_lima_tanks"
+name = "Lima's Tanks"
+desc = "The Lima Locomotive Works builds great steam engines for the trunk lines that cross the town. A locomotive works can build tanks; send it the Army's drawings."
+icon = "GFX_goal_generic_army_motorized"
+x = 46
+y = 6
+requires = ["dsa_ohi_white_motor_trucks"]
+filters = ["RESEARCH"]
+available = "date > 1940.1.1"
+ai = 8
+reward = "add_tech_bonus = { name = dsa_ohi_lima bonus = 1.0 uses = 1 category = armor }"
+
+[[focus]]
+id = "dsa_ohi_mahoning_mills"
+name = "The Mahoning Mills"
+desc = "Republic and Youngstown Sheet and Tube can make more steel than the whole of some nations. Bring the cold furnaces at Youngstown, Warren and Niles back into blast."
+icon = "GFX_focus_IRQ_found_the_state_company_for_iron_and_steel"
+x = 48
+y = 4
+requires = ["dsa_reopen_the_mills"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+if = {
+	limit = { 1184 = { is_owned_and_controlled_by = ROOT } }
+	1184 = { add_resource = { type = steel amount = 4 } }
+}
+"""
+
+[[focus]]
+id = "dsa_ohi_ravenna_ordnance_works"
+name = "The Ravenna Ordnance Works"
+desc = "Twenty thousand acres of Portage County farmland, a railway spur and a shell-loading plant. It will employ fourteen thousand people when it is finished."
+icon = "GFX_goal_generic_construct_mil_factory"
+x = 49
+y = 5
+requires = ["dsa_ohi_mahoning_mills"]
+filters = ["INDUSTRY"]
+available = "date > 1940.1.1"
+ai = 10
+reward = """
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = arms_factory size > 0 } }
+	add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_ohi_rubber_capital"
+name = "The Rubber Capital"
+desc = "Goodyear, Firestone, Goodrich and General Tire make most of the continent's tyres in Akron, from rubber that comes by sea from the other side of the world. Their chemists say they can make it from oil and grain instead."
+icon = "GFX_goal_generic_oil_refinery"
+x = 50
+y = 4
+requires = ["dsa_reopen_the_mills"]
+filters = ["RESEARCH"]
+ai = 10
+reward = "add_tech_bonus = { name = dsa_ohi_rubber bonus = 1.0 uses = 1 category = cat_synth_rubber }"
+
+[[focus]]
+id = "dsa_ohi_kettering_laboratory"
+name = "Kettering's Laboratory"
+desc = "Charles Kettering gave the motor car its self-starter and the Army its first flying bomb, and he runs the General Motors laboratories at Dayton. Ask him what the state should build next."
+icon = "GFX_goal_generic_radar"
+x = 52
+y = 4
+requires = ["dsa_state_university_research"]
+filters = ["RESEARCH"]
+ai = 10
+reward = """
+add_tech_bonus = { name = dsa_ohi_kettering bonus = 1.0 uses = 1 category = electronics }
+dsa_ohi_charles_kettering_arrives = yes
+"""
+
+# ============================================================== WRIGHT FIELD ====
+
+[[focus]]
+id = "dsa_ohi_materiel_division"
+name = "The Materiel Division"
+desc = "The Air Corps' laboratories, test pilots and engineers at Wright Field are still at work, under General Robins, though no one in Washington pays them. Ohio will."
+icon = "GFX_focus_generic_air_research_boost"
+x = 70
+y = 1
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["AIR_XP"]
+ai = 15
+reward = """
+air_experience = 25
+dsa_ohi_augustine_robins_arrives = yes
+"""
+
+[[focus]]
+id = "dsa_ohi_patterson_field"
+name = "Patterson Field"
+desc = "The Fairfield Air Depot beside Wright Field holds the Air Corps' spare engines and parts, but not a single paved runway. Pave it."
+icon = "GFX_goal_generic_build_airforce"
+x = 68
+y = 2
+requires = ["dsa_ohi_materiel_division"]
+filters = ["AIR_XP"]
+ai = 10
+reward = """
+if = {
+	limit = { 1185 = { is_owned_and_controlled_by = ROOT } }
+	1185 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_ohi_bomber_trials"
+name = "The Bomber Trials"
+desc = "Boeing's four-engined bomber crashed on take-off at Wright Field in October 1935, and the engineers say the design was sound. The giant XB-15 is due next."
+icon = "GFX_goal_generic_air_bomber"
+x = 70
+y = 2
+requires = ["dsa_ohi_materiel_division"]
+filters = ["RESEARCH", "AIR_XP"]
+ai = 10
+reward = "add_tech_bonus = { name = dsa_ohi_bomber_trials bonus = 1.0 uses = 1 category = cat_strategic_bomber }"
+
+[[focus]]
+id = "dsa_ohi_wright_brothers_city"
+name = "The Wright Brothers' City"
+desc = "Orville Wright still lives in Dayton, a few miles from the field where the Air Corps tests its machines. Ask him to sit on the state's aeronautical board."
+icon = "GFX_focus_AST_no1_flying_training_school"
+x = 72
+y = 2
+requires = ["dsa_ohi_materiel_division"]
+filters = ["AIR_XP"]
+ai = 10
+reward = """
+dsa_ohi_orville_wright_arrives = yes
+air_experience = 10
+"""
+
+[[focus]]
+id = "dsa_ohi_lemay_the_navigator"
+name = "LeMay the Navigator"
+desc = "Curtis LeMay, a Columbus boy and an Ohio State man, is teaching the bomber crews to find a target at night and over cloud. Give him the bomber squadrons to teach."
+icon = "GFX_goal_generic_air_bomber"
+x = 70
+y = 3
+requires = ["dsa_ohi_bomber_trials"]
+filters = ["AIR_XP"]
+ai = 8
+reward = "dsa_ohi_curtis_lemay_arrives = yes"
+
+[[focus]]
+id = "dsa_ohi_goodyear_aircraft"
+name = "Goodyear Aircraft"
+desc = "Goodyear built the airships Akron and Macon in the great dock beside the airport. Its new aircraft company can build fighters under licence in the same hall."
+icon = "GFX_focus_generic_aircraft_production"
+x = 72
+y = 3
+requires = ["dsa_ohi_wright_brothers_city"]
+filters = ["AIR_XP"]
+available = "date > 1940.1.1"
+ai = 8
+reward = "air_experience = 25"
+
+# ============================================================== THE BUCKEYE DIVISION ====
+
+[[focus]]
+id = "dsa_ohi_fort_hayes_and_camp_perry"
+name = "Fort Hayes and Camp Perry"
+desc = "The 37th Division trains at Camp Perry on the lake, and the Fifth Corps Area's headquarters stands empty at Fort Hayes in Columbus. Fill both."
+icon = "GFX_goal_generic_allies_build_infantry"
+x = 76
+y = 1
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["ARMY_XP"]
+ai = 15
+reward = """
+army_experience = 15
+add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 producer = OHI }
+"""
+
+[[focus]]
+id = "dsa_ohi_beightler_comes_home"
+name = "Beightler Comes Home"
+desc = "Robert Beightler, an Ohio State engineer who has served in the Guard since 1911, has spent four years on the General Staff in Washington. Bring him home as the division's chief of staff."
+icon = "GFX_goal_generic_army_doctrines"
+x = 74
+y = 2
+requires = ["dsa_ohi_fort_hayes_and_camp_perry"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = "dsa_ohi_robert_beightler_arrives = yes"
+
+[[focus]]
+id = "dsa_ohi_national_matches"
+name = "The National Matches"
+desc = "Camp Perry has one of the largest rifle ranges in the world, and the National Matches are shot there. Turn the ranges and the Erie depot beside them into the state's proving ground."
+icon = "GFX_goal_generic_small_arms"
+x = 78
+y = 2
+requires = ["dsa_ohi_fort_hayes_and_camp_perry"]
+filters = ["RESEARCH"]
+ai = 10
+reward = "add_tech_bonus = { name = dsa_ohi_national_matches bonus = 1.0 uses = 1 category = infantry_weapons }"
+
+[[focus]]
+id = "dsa_ohi_107th_cavalry"
+name = "The 107th Cavalry"
+desc = "The 107th Cavalry rides in the 54th Cavalry Brigade with Kentucky's 123rd, and both took part in the trials of horse against machine at Fort Knox. Keep the brigade together across the river."
+icon = "GFX_goal_generic_cavalry"
+x = 74
+y = 3
+requires = ["dsa_ohi_beightler_comes_home"]
+filters = ["ARMY_XP"]
+ai = 8
+reward = """
+army_experience = 15
+if = {
+	limit = { country_exists = KTY }
+	KTY = { add_opinion_modifier = { target = ROOT modifier = dsa_ohi_cavalry_brigade } }
+}
+"""
+
+[[focus]]
+id = "dsa_ohi_eichelberger_comes_home"
+name = "Eichelberger Comes Home"
+desc = "Robert Eichelberger of Urbana was Secretary of the General Staff when the Army fell apart. He has come home to Champaign County; Columbus wants him in uniform."
+icon = "GFX_goal_generic_army_doctrines"
+x = 76
+y = 3
+requires = ["dsa_ohi_fort_hayes_and_camp_perry"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = "dsa_ohi_robert_eichelberger_arrives = yes"
+
+[[focus]]
+id = "dsa_ohi_buckeye_field_army"
+name = "The Buckeye Field Army"
+desc = "One Guard division is not an army. Raise the 37th to full strength, form a second division behind it, and give Ohio a field army that can stand on the river or the lake."
+icon = "GFX_goal_generic_position_armies"
+x = 76
+y = 4
+requires = ["dsa_ohi_eichelberger_comes_home"]
+filters = ["ARMY_XP", "MANPOWER"]
+available = "date > 1939.1.1"
+ai = 10
+reward = """
+add_manpower = 5000
+army_experience = 25
+"""
+
+# ============================================================== THE TOLEDO STRIP ====
+
+[[focus]]
+id = "dsa_ohi_hold_the_toledo_strip"
+name = "Hold the Toledo Strip"
+desc = "Governor Lucas put six hundred militia in the field to keep Toledo in 1835, and Ohio kept it. Michigan has never let the matter rest, and there is no Congress to settle it now. Dig in on the Maumee."
+icon = "GFX_goal_generic_fortify_city"
+x = 97
+y = 1
+requires = ["dsa_a_sovereign_state"]
+exclusive = ["dsa_ohi_lake_erie_commission"]
+filters = ["WAR_SUPPORT"]
+ai = 5
+reward = """
+if = {
+	limit = { 1089 = { is_owned_and_controlled_by = ROOT } }
+	1089 = { add_building_construction = { type = bunker level = 2 province = 689 instant_build = yes } }
+}
+add_war_support = 0.03
+custom_effect_tooltip = dsa_tt_ohi_disputes
+"""
+
+[[focus]]
+id = "dsa_ohi_lake_erie_commission"
+name = "A Lake Erie Commission"
+desc = "The land line was settled a century ago; the line through the lake never was. Offer Lansing a joint commission to draw it, and close the quarrel for a generation."
+icon = "GFX_goal_generic_improve_relations"
+x = 99
+y = 1
+requires = ["dsa_a_sovereign_state"]
+exclusive = ["dsa_ohi_hold_the_toledo_strip"]
+filters = ["POLITICAL"]
+available = "country_exists = MCH"
+ai = 10
+reward = """
+MCH = { country_event = { id = dsa_ohi.11 days = 1 } }
+custom_effect_tooltip = dsa_tt_ohi_offer_mch
+"""
+
+# ============================================================== THE COLUMBUS RESTORATION ====
+
+[[focus]]
+id = "dsa_ohi_columbus_restoration"
+name = "Proclaim the Columbus Restoration"
+desc = "Washington is a city in Maryland run by caretakers. Ohio will keep the Union's forms alive in Columbus: its laws, its courts and its constitution, written again by the states. Any recognition we gave Washington ends."
+icon = "GFX_focus_CHL_endorse_the_constitution"
+x = 106
+y = 0
+filters = ["POLITICAL"]
+available = """
+date > 1936.6.1
+has_country_flag = dsa_agenda_restore
+NOT = { has_country_flag = dsa_columbus_restoration }
+"""
+ai_raw = """
+base = 50
+"""
+reward = """
+dsa_col_begin = yes
+custom_effect_tooltip = dsa_tt_ohi_begin
+"""
+
+[[focus]]
+id = "dsa_ohi_fifth_corps_area"
+name = "The Fifth Corps Area"
+desc = "Fort Hayes was the Army's headquarters for Ohio, Indiana, Kentucky and West Virginia, and its files, maps and officers are still there. Reopen it as the Restoration's command."
+icon = "GFX_goal_generic_military_deal"
+x = 103
+y = 1
+requires = ["dsa_ohi_columbus_restoration"]
+filters = ["POLITICAL", "ARMY_XP"]
+ai = 20
+reward = """
+add_to_variable = { var = dsa_col_legitimacy value = 3 }
+clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 }
+army_experience = 10
+"""
+
+[[focus]]
+id = "dsa_ohi_convention_at_columbus"
+name = "A Convention at Columbus"
+desc = "Delegates from every state that will send them, meeting in the statehouse under the old forms. The first convention can only agree that the Union should exist; that is more than Washington has managed."
+icon = "GFX_focus_ARG_the_buenos_aires_conference"
+x = 106
+y = 1
+requires = ["dsa_ohi_columbus_restoration"]
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_to_variable = { var = dsa_col_legitimacy value = 6 }
+clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 }
+"""
+
+[[focus]]
+id = "dsa_ohi_envoys_to_the_valley"
+name = "Envoys to the Valley"
+desc = "Indianapolis, Frankfort and Charleston shared a corps area with Columbus for fifteen years. Send envoys to each with Ohio's offer: the Union's forms without Washington's caretakers."
+icon = "GFX_goal_generic_improve_relations"
+x = 109
+y = 1
+requires = ["dsa_ohi_columbus_restoration"]
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+every_country = {
+	limit = {
+		OR = { tag = IDN tag = KTY tag = WVA }
+		NOT = { has_country_flag = dsa_recognises_washington }
+		NOT = { has_country_flag = dsa_recognises_columbus }
+	}
+	country_event = { id = dsa_ohi.7 days = 1 }
+}
+custom_effect_tooltip = dsa_tt_ohi_offer_valley
+"""
+
+[[focus]]
+id = "dsa_ohi_no_caretakers"
+name = "No Caretakers in Columbus"
+desc = "Ohio does not recognise the men in Washington as anything but the custodians of a federal district. Say so, in every capital, and let the states choose."
+icon = "GFX_focus_AST_defying_american_interference"
+x = 104
+y = 2
+requires = ["dsa_ohi_fifth_corps_area"]
+exclusive = ["dsa_ohi_concord_of_the_restorations"]
+filters = ["POLITICAL", "WAR_SUPPORT"]
+ai = 5
+reward = """
+if = {
+	limit = { country_exists = FED }
+	FED = {
+		add_to_variable = { var = dsa_fed_legitimacy value = -5 }
+		clamp_variable = { var = dsa_fed_legitimacy min = 0 max = 100 }
+	}
+}
+custom_effect_tooltip = dsa_tt_ohi_fed_legit
+add_to_variable = { var = dsa_col_legitimacy value = 5 }
+clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 }
+add_war_support = 0.05
+"""
+
+[[focus]]
+id = "dsa_ohi_concord_of_the_restorations"
+name = "The Concord of the Restorations"
+desc = "There can be only one Union, and two restorations racing for it will end in war. Propose a concord to Washington: whichever of us the states follow, the other will bring its compact in."
+icon = "GFX_focus_ARG_pan_american_cooperation"
+x = 108
+y = 2
+requires = ["dsa_ohi_convention_at_columbus"]
+exclusive = ["dsa_ohi_no_caretakers"]
+filters = ["POLITICAL"]
+available = "country_exists = FED"
+ai = 10
+reward = """
+FED = { country_event = { id = dsa_ohi.8 days = 1 } }
+custom_effect_tooltip = dsa_tt_ohi_offer_fed
+"""
+
+[[focus]]
+id = "dsa_ohi_compacts_charter"
+name = "The Compact's Charter"
+desc = "The states that came to Columbus sign a charter: a common defence under the Fifth Corps Area, free passage across their lines, and a council that meets in the statehouse each spring."
+icon = "GFX_goal_generic_major_alliance"
+x = 106
+y = 3
+requires = ["dsa_ohi_convention_at_columbus"]
+filters = ["POLITICAL"]
+available = """
+has_country_flag = dsa_columbus_restoration
+is_faction_leader = yes
+"""
+ai = 20
+reward = """
+every_country = {
+	limit = { is_in_faction_with = ROOT NOT = { tag = ROOT } }
+	add_opinion_modifier = { target = ROOT modifier = dsa_ohi_compact_charter }
+}
+custom_effect_tooltip = dsa_tt_ohi_members_opinion
+add_to_variable = { var = dsa_col_legitimacy value = 3 }
+clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 }
+"""
+
+[[focus]]
+id = "dsa_ohi_envoys_to_the_lakes"
+name = "Envoys to the Lakes"
+desc = "Ohio's ore comes from Minnesota through Michigan's locks, its coal from the mountains, and its parts go to Detroit. Harrisburg, Lansing, Springfield and Albany should hear Columbus's case from Columbus."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 110
+y = 3
+requires = ["dsa_ohi_envoys_to_the_valley"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+every_country = {
+	limit = { OR = { tag = MCH tag = PEN tag = ILL tag = NYK } }
+	add_opinion_modifier = { target = ROOT modifier = dsa_ohi_lakes_envoys }
+}
+add_to_variable = { var = dsa_col_legitimacy value = 2 }
+clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 }
+"""
+
+[[focus]]
+id = "dsa_ohi_common_defence"
+name = "A Common Defence under Columbus"
+desc = "The compact's Guards train together at Camp Perry and plan together at Fort Hayes, under one staff for the whole valley."
+icon = "GFX_goal_generic_defence"
+x = 104
+y = 4
+requires = ["dsa_ohi_compacts_charter", "dsa_ohi_fifth_corps_area"]
+filters = ["ARMY_XP"]
+ai = 15
+reward = """
+army_experience = 25
+every_country = {
+	limit = { is_in_faction_with = ROOT NOT = { tag = ROOT } }
+	army_experience = 10
+}
+custom_effect_tooltip = dsa_tt_ohi_members_xp
+"""
+
+[[focus]]
+id = "dsa_ohi_union_restored_in_columbus"
+name = "The Union Restored in Columbus"
+desc = "The Union sits again, in Columbus, under its old forms, and the states that came in did so by consent. The departments in the statehouse annex answer to all of them."
+icon = "GFX_goal_generic_national_unity"
+x = 106
+y = 5
+requires = ["dsa_ohi_compacts_charter"]
+filters = ["POLITICAL", "STABILITY"]
+available = "has_country_flag = dsa_columbus_proclaimed"
+ai = 30
+reward = "add_ideas = dsa_ohi_restored_union_spirit"
+
+[[focus]]
+id = "dsa_ohi_only_one_union"
+name = "There Is Only One Union"
+desc = "Washington will not bring its compact in, and the continent cannot have two Unions. Ready the Restored Union's Guards for the war that will decide which."
+icon = "GFX_goal_generic_war_with_comintern"
+x = 109
+y = 5
+requires = ["dsa_ohi_compacts_charter"]
+filters = ["WAR_SUPPORT", "ARMY_XP"]
+available = """
+has_country_flag = dsa_columbus_proclaimed
+country_exists = FED
+NOT = { is_in_faction_with = FED }
+"""
+ai = 10
+reward = """
+add_war_support = 0.10
+army_experience = 25
+"""
+
+[[focus]]
+id = "dsa_ohi_old_departments"
+name = "The Union's Old Departments"
+desc = "The Bureau of Mines, the Weather Bureau, the patent examiners and the Army's laboratories come back to work in Columbus, paid by the Restored Union."
+icon = "GFX_goal_generic_scientific_exchange"
+x = 106
+y = 6
+requires = ["dsa_ohi_union_restored_in_columbus"]
+filters = ["RESEARCH"]
+ai = 20
+reward = """
+add_tech_bonus = { name = dsa_ohi_departments_industry bonus = 0.5 uses = 1 category = industry }
+add_tech_bonus = { name = dsa_ohi_departments_electronics bonus = 0.5 uses = 1 category = electronics }
+"""

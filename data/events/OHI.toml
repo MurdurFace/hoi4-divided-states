@@ -1,0 +1,402 @@
+# Events for the Ohio focus tree (data/focus/OHI.toml; docs/design/OHI_tree.md section 4). FROM is the country that
+# sent the event. Six historical events are dated from game start; the offers come from focuses and one event, and go
+# to another nation, whose player always decides; ai_chance only steers the AI. Movement strengths are the variables
+# dsa_mv_<id> (docs/design/movements.md).
+
+namespace = "dsa_ohi"
+
+[[on_action]]
+hook = "on_startup"
+effect = """
+if = {
+	limit = { country_exists = OHI }
+	OHI = {
+		country_event = { id = dsa_ohi.1 days = 44 }
+		country_event = { id = dsa_ohi.2 days = 145 }
+		country_event = { id = dsa_ohi.3 days = 178 }
+		country_event = { id = dsa_ohi.4 days = 307 }
+		country_event = { id = dsa_ohi.5 days = 389 }
+		country_event = { id = dsa_ohi.6 days = 511 }
+	}
+}
+"""
+
+# ---- The tire builders sit down: 14 February 1936 (OHI dossier sections 5 and 6; sources 23, 84) ----
+
+[[event]]
+n = 1
+title = "The Tire Builders Sit Down"
+desc = "A hundred and thirty-seven tire builders in Goodyear's Plant 2 shut off their machines and sat down beside them, against a wage cut and longer shifts. By the end of the week there are pickets at every gate in Akron and the Rubber Workers have called a strike. Goodyear's friends have formed a Law and Order League under the former mayor, C. Nelson Sparks, and want the sheriff to clear the gates."
+picture = "GFX_report_event_generic_riot"
+
+[[event.option]]
+name = "Send a mediator from Columbus."
+ai_chance = 50
+effect = """
+add_political_power = -50
+add_stability = 0.03
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Back the sheriff and the Law and Order League."
+ai_chance = 20
+effect = """
+add_political_power = 50
+add_stability = -0.05
+add_popularity = { ideology = communism popularity = 0.02 }
+add_to_variable = { var = dsa_mv_far_right value = 5 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "It is Akron's strike. Let Akron settle it."
+ai_chance = 30
+effect = "add_stability = -0.03"
+
+# ---- The Legion exposed: late May 1936 (OHI dossier sections 5 and 6; sources 16, 17, 18) ----
+
+[[event]]
+n = 2
+title = "The Legion Exposed"
+desc = "The men who killed Charles Poole in Detroit were members of a secret army, and Michigan's prosecutors have its oath, its cards and its arms. The trail leads to Lima and to Virgil Effinger, who calls himself the Legion's commanding general. Detroit wants him, and the Allen County prosecutor, who is said to have taken the oath himself, says there is no case."
+picture = "GFX_report_event_generic_read_write"
+trigger = "has_idea = dsa_ohi_night_riders_spirit"
+
+[[event.option]]
+name = "Send Effinger to Detroit, and clear out the county offices."
+ai_chance = """
+base = 70
+modifier = { factor = 0.1 has_government = fascism }
+"""
+effect = """
+add_political_power = -50
+remove_ideas = dsa_ohi_night_riders_spirit
+if = {
+	limit = { country_exists = MCH }
+	MCH = { add_opinion_modifier = { target = ROOT modifier = dsa_ohi_legion_unmasked } }
+}
+"""
+
+[[event.option]]
+name = "It is a matter for Allen County."
+ai_chance = """
+base = 30
+modifier = { factor = 5 has_government = fascism }
+"""
+effect = """
+add_political_power = 25
+add_popularity = { ideology = fascism popularity = 0.03 }
+"""
+
+# ---- The Great Lakes Exposition: 27 June 1936 (OHI dossier section 6; source 42) ----
+
+[[event]]
+n = 3
+title = "The Great Lakes Exposition"
+desc = "Cleveland marks its centenary with a fair on the lakefront: pavilions, a midway, a marine theatre and a hall of industry built by a city that the collapse flattened. The organisers expect millions of visitors. They ask whether the state will invite its neighbours to exhibit, at Ohio's expense."
+picture = "GFX_report_event_generic_rally"
+
+[[event.option]]
+name = "Invite the neighbours."
+ai_chance = 60
+effect = """
+add_political_power = -50
+add_stability = 0.03
+every_country = {
+	limit = { OR = { tag = MCH tag = IDN tag = KTY tag = WVA tag = PEN } }
+	add_opinion_modifier = { target = ROOT modifier = dsa_ohi_exposition }
+}
+"""
+
+[[event.option]]
+name = "Cleveland's fair, for Ohio."
+ai_chance = 40
+effect = "add_stability = 0.02"
+
+# ---- The November election: 3 November 1936 (OHI dossier sections 1 and 6; sources 5, 41) ----
+
+[[event]]
+n = 4
+title = "The November Election"
+desc = "Governor Davey stands for a second term against John Bricker, the attorney general, who says the Democrats have turned the statehouse into a hiring hall. The Union Party is strong in the north-west farm counties, and its votes may decide which of them wins."
+picture = "GFX_report_event_usa_election_generic"
+trigger = """
+has_government = democratic
+has_character = dsa_ohi_martin_davey
+"""
+
+[[event.option]]
+name = "Davey is re-elected, and the Democrats sweep the legislature."
+ai_chance = 70
+effect = """
+add_political_power = 50
+add_stability = 0.03
+"""
+
+[[event.option]]
+name = "Bricker wins the statehouse."
+ai_chance = 30
+effect = """
+promote_character = dsa_ohi_john_bricker
+retire_character = dsa_ohi_martin_davey
+set_country_flag = dsa_ohi_bricker_elected
+add_stability = -0.02
+"""
+
+# ---- The river takes Cincinnati: 24 January 1937 (OHI dossier section 6; sources 37, 8, 85) ----
+
+[[event]]
+n = 5
+title = "The River Takes Cincinnati"
+desc = "The Ohio has been rising for a week, and it will crest at eighty feet. Twelve square miles of Cincinnati are under water and a hundred thousand people have nowhere to sleep. Portsmouth has opened its own floodgates to save its wall. Every town on the river is asking for the Guard."
+picture = "GFX_report_event_generic_defensive_preparations"
+
+[[event.option]]
+name = "Call out the whole division."
+ai_chance = 60
+effect = """
+add_timed_idea = { idea = dsa_ohi_flood_duty_spirit days = 90 }
+add_stability = 0.05
+"""
+
+[[event.option]]
+name = "Propose an Ohio River commission to Kentucky and West Virginia."
+ai_chance = 30
+effect = """
+add_political_power = -25
+add_stability = 0.02
+every_country = {
+	limit = { OR = { tag = KTY tag = WVA } }
+	country_event = { id = dsa_ohi.14 days = 3 }
+}
+"""
+
+[[event.option]]
+name = "The river towns must look after themselves."
+ai_chance = 10
+effect = "add_stability = -0.10"
+
+# ---- Little Steel: 26 May 1937 (OHI dossier sections 5, 6 and 9; sources 14, 15, 86) ----
+
+[[event]]
+n = 6
+title = "Little Steel"
+desc = "The steel workers have struck Republic, Youngstown Sheet and Tube and Inland. The companies have stocked gas and rifles behind their gates and refuse to sign anything. Youngstown and Warren want the Guard sent in to escort the men who want to go back; the union says that would break the strike, and men will die at the gates."
+picture = "GFX_report_event_generic_riot"
+
+[[event.option]]
+name = "Send the Guard to reopen the mills."
+trigger = "NOT = { has_idea = dsa_ohi_labour_settlement_spirit }"
+ai_chance = """
+base = 40
+modifier = { factor = 2 has_idea = dsa_ohi_employers_peace_spirit }
+"""
+effect = """
+add_timed_idea = { idea = dsa_ohi_mills_reopened_spirit days = 365 }
+add_stability = -0.05
+add_popularity = { ideology = communism popularity = 0.03 }
+"""
+
+[[event.option]]
+name = "The Highway Patrol keeps the peace, and the Guard stays home."
+trigger = """
+has_completed_focus = dsa_ohi_highway_patrol
+NOT = { has_idea = dsa_ohi_labour_settlement_spirit }
+"""
+ai_chance = 40
+effect = """
+add_political_power = -50
+add_stability = 0.02
+"""
+
+[[event.option]]
+name = "Tell the companies to sign."
+trigger = "NOT = { has_idea = dsa_ohi_labour_settlement_spirit }"
+ai_chance = """
+base = 20
+modifier = { factor = 2 has_idea = dsa_ohi_mediation_spirit }
+modifier = { factor = 0.2 has_idea = dsa_ohi_employers_peace_spirit }
+"""
+effect = """
+add_timed_idea = { idea = dsa_ohi_steel_recognised_spirit days = 365 }
+add_to_variable = { var = dsa_mv_industrial_unions value = 10 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "The labour settlement holds: the companies sign."
+trigger = "has_idea = dsa_ohi_labour_settlement_spirit"
+ai_chance = 100
+effect = "add_stability = 0.03"
+
+# ---- Columbus asks for recognition (offer from Envoys to the Valley) ----
+
+[[event]]
+n = 7
+title = "Envoys from Columbus"
+desc = "Ohio's envoys have come with an offer: recognise the Columbus Restoration as the keeper of the Union's forms, and sit in its convention as an equal. Ohio claims no state that does not consent. A state that recognises Columbus cannot then recognise Washington."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Recognise Columbus."
+trigger = """
+NOT = { has_country_flag = dsa_recognises_washington }
+NOT = { has_country_flag = dsa_recognises_columbus }
+"""
+ai_chance = """
+base = 50
+modifier = { factor = 1.5 has_country_flag = dsa_agenda_restore }
+modifier = { factor = 0 has_country_flag = dsa_agenda_expand }
+modifier = { factor = 0.5 dsa_ideology_differs_from_from = yes }
+modifier = { factor = 0 has_war_with = FROM }
+"""
+effect = """
+dsa_col_recognise = yes
+add_opinion_modifier = { target = FROM modifier = dsa_ohi_valley_envoys }
+FROM = { add_opinion_modifier = { target = ROOT modifier = dsa_ohi_valley_envoys } }
+"""
+
+[[event.option]]
+name = "Receive the envoys politely, and send them home."
+ai_chance = 50
+effect = "add_political_power = 10"
+
+# ---- The Concord of the Restorations (offer to Washington, with replies) ----
+
+[[event]]
+n = 8
+title = "Ohio Proposes a Concord"
+desc = "Columbus proposes a concord between the two restorations. Neither will make war on the other, and whichever Union the states proclaim first, the other will bring its compact into it. Ohio is the stronger state; Washington has the older claim. Some of our people think the offer is a trap, and others that it is the only way to restore the Union without a war between two of them."
+picture = "GFX_report_event_generic_sign_treaty2"
+
+[[event.option]]
+name = "Agree to the concord."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 50
+modifier = { factor = 0.5 dsa_ideology_differs_from_from = yes }
+modifier = { factor = 0 has_war_with = FROM }
+"""
+effect = """
+set_global_flag = dsa_restorations_concord
+diplomatic_relation = { country = FROM relation = non_aggression_pact active = yes }
+add_opinion_modifier = { target = FROM modifier = dsa_ohi_concord }
+FROM = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_ohi_concord }
+	country_event = { id = dsa_ohi.9 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "There is one restoration, and it is here."
+ai_chance = 50
+effect = "FROM = { country_event = { id = dsa_ohi.10 days = 1 } }"
+
+[[event]]
+n = 9
+title = "Washington Agrees to the Concord"
+desc = "Washington has signed the concord. The two restorations will not fight each other, and whichever Union is proclaimed first, the other has promised to bring its compact in."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "One Union, by consent."
+effect = "add_stability = 0.02"
+
+[[event]]
+n = 10
+title = "Washington Refuses the Concord"
+desc = "Washington's caretakers say there is only one lawful government of the United States and it does not sit in Columbus. Our envoys have published the exchange in every capital."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Let the states judge which of us wanted peace."
+effect = """
+if = {
+	limit = { has_country_flag = dsa_columbus_restoration }
+	add_to_variable = { var = dsa_col_legitimacy value = 3 }
+	clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 }
+}
+"""
+
+# ---- A Lake Erie commission (offer to Michigan, with replies) ----
+
+[[event]]
+n = 11
+title = "Ohio Proposes a Lake Erie Commission"
+desc = "Columbus proposes a joint commission to draw the boundary through Lake Erie, which no court ever settled, and an end to Michigan's claim on the Toledo Strip. Lansing lost Toledo a century ago and took the Upper Peninsula in exchange; some say that was a fair bargain, and others that it never was."
+picture = "GFX_report_event_generic_handshake"
+
+[[event.option]]
+name = "Agree to the commission."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 50
+modifier = { factor = 2 has_country_flag = dsa_agenda_survive }
+modifier = { factor = 0.2 has_country_flag = dsa_agenda_expand }
+modifier = { factor = 0 has_war_with = FROM }
+"""
+effect = """
+set_global_flag = { flag = dsa_dsp_toledo_strip_settled value = 1 days = 1095 }
+add_opinion_modifier = { target = FROM modifier = dsa_ohi_lake_commission }
+FROM = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_ohi_lake_commission }
+	country_event = { id = dsa_ohi.12 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "Toledo is Michigan's, and we will not sign it away."
+ai_chance = 50
+effect = "FROM = { country_event = { id = dsa_ohi.13 days = 1 } }"
+
+[[event]]
+n = 12
+title = "Michigan Agrees to a Lake Erie Commission"
+desc = "Lansing has agreed. The commission will draw the line through the lake, and the Toledo Strip is Ohio's by Michigan's own signature."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "A good neighbour on the lake."
+effect = "add_stability = 0.02"
+
+[[event]]
+n = 13
+title = "Michigan Refuses a Lake Erie Commission"
+desc = "Lansing will not sign. Michigan's claim on the Toledo Strip stands, and the line through the lake is still unsettled."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Then we will hold what we have."
+effect = "add_war_support = 0.03"
+
+# ---- An Ohio River commission (offer from The River Takes Cincinnati) ----
+
+[[event]]
+n = 14
+title = "Ohio Proposes an Ohio River Commission"
+desc = "The flood has drowned towns on both banks, and no one state can hold the river. Columbus proposes a joint commission for floodwalls, reservoirs and relief, with each state paying its share."
+picture = "GFX_report_event_generic_handshake"
+
+[[event.option]]
+name = "Join the commission."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 70
+modifier = { factor = 0 has_war_with = FROM }
+"""
+effect = """
+add_political_power = -25
+add_stability = 0.02
+add_opinion_modifier = { target = FROM modifier = dsa_ohi_river_commission }
+FROM = { add_opinion_modifier = { target = ROOT modifier = dsa_ohi_river_commission } }
+"""
+
+[[event.option]]
+name = "We will build our own walls."
+ai_chance = 30
+effect = "add_political_power = 10"
