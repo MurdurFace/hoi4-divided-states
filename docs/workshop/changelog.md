@@ -62,6 +62,8 @@ Paste the newest entry into the Workshop change notes box when uploading.
   the whole Compact into that state's war.
 - Massachusetts has its own tree, the New England tree: Curley's machine or the Yankee Republicans, Coughlin's Union
   Party, Moran's Christian Front or the mill towns; the mills, the yards, Springfield Armory, and the Hartford Compact.
+- New Jersey has its own tree: Hoffman, the Clean Government reformers, Hague's Organization, the Bund and the Klan, or
+  the Workers' Alliance; the yards at Camden and Kearny, Picatinny, Lakehurst, and compacts with both neighbours.
 
 ## 0.9.0 - people and politics
 
