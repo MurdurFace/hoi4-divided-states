@@ -87,6 +87,7 @@ packages.
 ```
 python tools/generate.py      # rebuild mod/ from data/ and your game install
 python tools/check.py         # validate; needs no game install and runs on every push
+python tools/check_script.py  # check how the script uses the game's effects and triggers; needs the game
 python tools/install_dev.py   # once: make the local copy appear in the launcher
 ```
 

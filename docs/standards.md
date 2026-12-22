@@ -74,6 +74,12 @@ Starting budgets for focus rewards (to be tuned by test games):
 Weaker states catch up faster but have a lower ceiling: they gain relatively more, but cannot match a tier 1
 state's total output without conquest or a bloc.
 
+A tree must also pay out in the time there is. The AI finishes about 45 focuses by 1944 in any tree, and a unique tree
+shows about 125, so in the 0.9e run states with their own trees had 3.2 factories from focuses against 7.1 on the
+shared tree. The generator now raises the AI's weight on focuses that give factories (five times) and research (twice),
+and on those that lead to them, in unique trees (`GROWTH` in `tools/content.py`); `tools/audit_trees.py` compares the
+result with the budgets.
+
 **Measuring balance:** observer games with the AI. Targets for a 1936 to 1945 run: no state annexed before
 mid-1937 in most runs; every tier 4 and 5 state survives past 1938 in at least half of runs; no single state
 controls more than a quarter of the lower 48 by 1940 in most runs. Washington has its own targets

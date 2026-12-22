@@ -52,6 +52,9 @@ inside its tree. Twenty-four states and Washington now have one.
 - Every state on the shared tree now has two to four starting spirits, dated events, and a real leader for each party
   or a recorded reason for having none. Delaware and the Navajo have their first four events each, New Hampshire and
   Rhode Island two more, and the Navajo gain three advisors.
+- Texas has named leaders, advisors, generals and dated events.
+- A state with its own tree that changes government by election or coup now gets one of its own people as leader.
+- The AI of states with their own trees now leans towards industry. In 0.9 those states grew about half as fast as the rest.
 
 ## 0.9.0 - people and politics
 
