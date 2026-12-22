@@ -41,6 +41,11 @@ def main() -> None:
     top = re.search(r"^## (\S+)", changelog, re.M)
     if not top or top.group(1) != version:
         problems.append(f"docs/workshop/changelog.md has no entry for {version} at the top")
+    else:
+        # Steam cuts the change notes too: the 0.9.0 entry, at about 11,000 characters, stopped mid-sentence.
+        entry = changelog[top.end():].split("\n## ", 1)[0].strip()
+        if len(entry) > 7500:
+            problems.append(f"The {version} change notes are {len(entry)} characters; Steam cuts them near 8000")
 
     if not (MOD / "thumbnail.png").exists():
         problems.append("mod/thumbnail.png is missing: run tools/make_thumbnail.py, then tools/generate.py")
