@@ -167,6 +167,8 @@ Pennsylvania's tree with the inherited federal installations ([design/PEN_tree.m
 - **A full balance pass**: at least five observer runs to 1945 meeting standards section 3 (no state annexed before
   mid-1937; every tier 4 and 5 state past 1938 in half the runs; no state over a quarter of the lower 48 by 1940),
   dynamics.md section 10 and FED.md section 7.
+  One plan covers the runs, the multiplayer game and the screenshots: [testing_1_0.md](testing_1_0.md), with a recorder
+  (`tools/observe.py`) and a scorer (`tools/score_run.py`).
 - **A multiplayer test** with several players: no desyncs, no event deciding for a player.
 - **Settle standards section 13's open questions**, and the game rule for historical or random AI if wanted: each is written up
   with a recommendation in [decisions_for_1_0.md](decisions_for_1_0.md).
