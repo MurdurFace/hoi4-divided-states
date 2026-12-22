@@ -707,7 +707,10 @@ def build(c) -> None:
                     f"{end_war(them, us)} {win(did, them, us, war=True)} }} "
                     f"else = {{ {end_war(us, them)} {log(f'{did} drawn {us} {them}')} {flag(did, 'settle')} = yes }}")
         ev.append(event(e + 4, "truce", [
-            option(f"{ns}.{e + 4}.a", "base = 60 modifier = { factor = 2 surrender_progress > 0.1 }", vs(did, terms)),
+            # Each answer acts only while the war is on. In the fourth 0.9 run New Mexico conceded Raton Pass and Colorado
+            # accepted terms on the same day, so the dispute was both won and drawn.
+            option(f"{ns}.{e + 4}.a", "base = 60 modifier = { factor = 2 surrender_progress > 0.1 }",
+                   f"if = {{ limit = {{ has_global_flag = {flag(did, 'war')} }} {vs(did, terms)} }}"),
             option(f"{ns}.{e + 4}.b", "base = 40",
                    f"set_global_flag = {{ flag = {flag(did, 'truce_wait')} value = 1 days = {s['truce_retry_days']} }}")]))
         c.loc += [f' {ns}.{e + 4}.t: "{n}: Terms Offered"',
@@ -721,7 +724,8 @@ def build(c) -> None:
         def concede(us: str, them: str, did=did) -> str:
             return f"{end_war(them, us)} {win(did, them, us, war=True)}"
         ev.append(event(e + 5, "concede", [
-            option(f"{ns}.{e + 5}.a", "base = 60 modifier = { factor = 3 surrender_progress > 0.5 }", vs(did, concede)),
+            option(f"{ns}.{e + 5}.a", "base = 60 modifier = { factor = 3 surrender_progress > 0.5 }",
+                   f"if = {{ limit = {{ has_global_flag = {flag(did, 'war')} }} {vs(did, concede)} }}"),
             # Refusing holds for 60 days, so a state that would not concede early is asked again as the front breaks.
             option(f"{ns}.{e + 5}.b", "base = 40",
                    f"set_country_flag = {{ flag = {flag(did, 'no_surrender')} value = 1 days = 60 }}", "add_war_support = 0.05")]))
