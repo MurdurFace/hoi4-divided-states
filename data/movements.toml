@@ -27,6 +27,19 @@ court_amount = 15
 ai_court_below = 40          # the AI only courts a movement of its own ideology while it is below this
 decision_cooldown = 90       # days
 path_amount = 8              # how much the shared tree's political focuses move the movements of their ideology
+# Movements in politics (0.9; docs/design/movements.md, "Movements in politics")
+path_strong = 40             # a movement this strong opens the first focus of its ideology's path in the shared tree
+path_dominant = 55           # ...and this strong, with 25% popularity, the path's seizure or settlement focus
+rally_steps = [[25, 0.02], [40, 0.05], [55, 0.08]]   # popularity a path's rally focus gives, by the strongest movement
+leader_at = 30               # a movement leader can be appointed while the movement is this strong at home
+leader_boost = 10            # appointing one strengthens the movement by this much
+leader_ai_at = 50            # the AI appoints one of another ideology only once the movement is this strong
+pull_opinion_at = 40         # a bloc's movement this strong in a state raises its opinion of the bloc's leader
+pull_opinion = 20
+pull_opinion_days = 90       # the opinion lasts this long, renewed while the movement holds
+pull_join_at = 50            # and this strong, it may ask the state to join the bloc
+pull_chance = 5              # percent a month
+pull_cooldown_days = 365
 
 [movements.share_our_wealth]
 name = "Share Our Wealth"
@@ -125,6 +138,130 @@ protest = true
 demands = false
 default = 2
 desc = "Engineers who would replace politicians and prices with energy accounting, and a continental Technate run by experts."
+
+# ---------------------------------------------------------------- movements and blocs ----
+# [pulls.MOVEMENT] a movement that is the backbone of a bloc pulls other states towards that bloc's leader.
+
+[pulls.share_our_wealth]
+bloc = "SHARE_OUR_WEALTH"
+sources = "Long's clubs and his 1932 tour for Caraway [ARK][14]; docs/design/LOU_tree.md"
+
+[pulls.farmer_labor]
+bloc = "COOPERATIVE"
+sources = "the 1934 Cooperative Commonwealth platform [MIN][9]; docs/design/blocs.md section 3"
+
+[pulls.production_for_use]
+bloc = "PACIFIC"
+sources = "the Commonwealth Builders, founded on the model of Sinclair's EPIC campaign [WSH][8]"
+
+# ------------------------------------------------------------------- movement leaders ----
+# [[leader]] real people from the dossiers, political advisors in their home state while their movement is strong
+# there. id, name, tag, movement, traits (game traits), cost (default 150), source (required; not shown in game).
+# Nobody here may also be in data/characters/ (the generator checks).
+
+[[leader]]
+id = "dsa_mch_charles_coughlin"
+name = "Father Charles E. Coughlin"
+tag = "MCH"
+movement = "social_justice"
+traits = ["propaganda_expert"]
+source = "Born Hamilton, Ontario, 25 October 1891, died 27 October 1979; the radio priest of Royal Oak, founded the National Union for Social Justice in 1934 and the Union Party in 1936; open antisemitism from 1938 [MCH][7][10][27]."
+
+[[leader]]
+id = "dsa_cal_francis_townsend"
+name = "Dr Francis E. Townsend"
+tag = "CAL"
+movement = "townsend"
+traits = ["popular_figurehead"]
+source = "13 January 1867 to 1 September 1960; Long Beach physician whose September 1933 letter launched the pension plan; over 3,400 clubs within two years [CAL][28]."
+
+[[leader]]
+id = "dsa_cal_upton_sinclair"
+name = "Upton Sinclair"
+tag = "CAL"
+movement = "production_for_use"
+traits = ["social_reformer"]
+source = "20 September 1878 to 25 November 1968; novelist, won the 1934 Democratic nomination on the End Poverty in California plan [CAL][8][9]."
+
+[[leader]]
+id = "dsa_cal_harry_bridges"
+name = "Harry Bridges"
+tag = "CAL"
+movement = "industrial_unions"
+traits = ["left_trade_unionist"]
+source = "28 July 1901 to 30 March 1990; chairman of the 1934 strike committee, president of the longshoremen's Pacific Coast District from July 1936; party membership disputed [CAL][16][129]."
+
+[[leader]]
+id = "dsa_wsh_howard_costigan"
+name = "Howard Costigan"
+tag = "WSH"
+movement = "production_for_use"
+traits = ["propaganda_expert"]
+source = "1904 to 1985; radio commentator and executive secretary of the Washington Commonwealth Federation from October 1935 [WSH][14][15][16]."
+
+[[leader]]
+id = "dsa_ndk_william_lemke"
+name = "William Lemke"
+tag = "NDK"
+movement = "farmer_labor"
+traits = ["social_reformer"]
+source = "13 August 1878 to 30 May 1950; Nonpartisan League founder, congressman, farm-credit specialist, the Union Party's presidential candidate in 1936 [NDK][17][33]."
+
+[[leader]]
+id = "dsa_pen_philip_murray"
+name = "Philip Murray"
+tag = "PEN"
+movement = "industrial_unions"
+traits = ["veteran_trade_unionist"]
+source = "Born Blantyre, Scotland, 1886, died 1952; vice president of the United Mine Workers from 1920, chairman of the Steel Workers Organizing Committee from June 1936 [PEN][10][25]."
+
+[[leader]]
+id = "dsa_min_vincent_dunne"
+name = "Vincent R. Dunne"
+tag = "MIN"
+movement = "communist_left"
+traits = ["permanent_revolutionary"]
+source = "17 April 1889 to 17 February 1970; Trotskyist leader of Teamsters Local 574 through the 1934 strikes [MIN][21][23]."
+
+[[leader]]
+id = "dsa_mta_charles_taylor"
+name = "Charles E. Taylor"
+tag = "MTA"
+movement = "communist_left"
+traits = ["communist_revolutionary"]
+source = "\"Red Flag\" Taylor, 27 February 1884 to 22 April 1967; editor of the Producers News at Plentywood, who built Sheridan County's communist machine [MTA][20][21][22][57]."
+
+[[leader]]
+id = "dsa_grg_angelo_herndon"
+name = "Angelo Herndon"
+tag = "GRG"
+movement = "communist_left"
+traits = ["communist_revolutionary"]
+source = "6 May 1913 to 9 December 1997; Black Communist organiser arrested at Atlanta in July 1932 after the unemployed march on the courthouse, convicted under the insurrection law [GRG][17][60]."
+
+[[leader]]
+id = "dsa_ris_anne_burlak"
+name = "Anne Burlak"
+tag = "RIS"
+movement = "communist_left"
+traits = ["communist_revolutionary"]
+source = "24 May 1911 to 9 July 2002; \"the Red Flame\", National Textile Workers Union secretary, organiser of the Pawtucket and Central Falls strikes; her 1936 post was not found [NWE][25][26]."
+
+[[leader]]
+id = "dsa_nca_william_pelley"
+name = "William Dudley Pelley"
+tag = "NCA"
+movement = "far_right"
+traits = ["fascist_demagogue"]
+source = "12 March 1890 to 30 June 1965; founded the Silver Legion at Asheville in 1933; fraud trial in Buncombe County, January 1935 [NCA][17][19]."
+
+[[leader]]
+id = "dsa_kns_gerald_winrod"
+name = "Gerald B. Winrod"
+tag = "KNS"
+movement = "far_right"
+traits = ["fascist_demagogue"]
+source = "7 March 1900 to 11 November 1957; Wichita preacher, head of the Defenders of the Christian Faith, openly antisemitic, the \"Jayhawk Nazi\" [KNS][7]."
 
 # ------------------------------------------------------------------ starting strengths ----
 

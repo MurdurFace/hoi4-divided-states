@@ -47,8 +47,8 @@ be added later.
 
 ## Not built yet
 
-- **Movements** now exist as a shared system ([movements.md](movements.md)), but the politics paths do not draw on
-  movement strength yet.
+- **Movements** now exist as a shared system ([movements.md](movements.md)); since 0.9 the politics paths draw on
+  movement strength too (movements.md, "Movements in politics").
 - **Washington's legitimacy:** recognising Washington raises its federal legitimacy and puts the state on the list
   for the Union Compact; rejecting it lowers legitimacy ([FED.md](FED.md)).
 - **Per-state starting spirits** exist since 0.3.0 (data/ideas/start_*.toml); the shared tree removes the negative
