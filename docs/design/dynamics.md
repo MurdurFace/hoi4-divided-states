@@ -606,8 +606,8 @@ written earlier, they would be rewritten when those land.
 
 **Later:** secession movements inside states, which the dossiers already record: Jefferson [ORE][CAL], Absaroka
 [WYO][SDK][MTA], Lincoln [IDA], Superior [MCH], Franklin [TEN], Chicago and "Egypt" [ILL], Sequoyah [OKL] and New
-York City [NYK]. Six of them (Absaroka, Jefferson, Sequoyah, the Iron Range, Egypt and New York City) come with the
-0.7 regional map; their design is in [movements.md](movements.md), "Secession movements (0.7)".
+York City [NYK]. Six of them (Absaroka, Jefferson, Sequoyah, the Iron Range, Egypt and New York City) come in 0.8, after the
+0.7 regional map; their design is in [movements.md](movements.md), "Secession movements (0.8)".
 
 **Targets for an observer run, 1936 to 1942** (alongside the standards' existing targets):
 - Two to five wars between states, none before mid-1937 in most runs. Raised for 0.6: the 0.5 release run had ten from

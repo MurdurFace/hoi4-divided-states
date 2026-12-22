@@ -59,9 +59,9 @@ Each ideology path draws on its own movements and works against its enemies (8 p
 - Movement leaders as advisors.
 - Balance: all rates are starting values for test games.
 
-## Secession movements (0.7)
+## Secession movements (0.8)
 
-Status: **design, not built.** Decided with the regional map ([regions.md](regions.md) section 7, decision 4): six
+Status: **design, not built; moved from 0.7 to 0.8.** Decided with the regional map ([regions.md](regions.md) section 7, decision 4): six
 movements that want to take a region out of its state, Absaroka, Jefferson, Sequoyah, the Iron Range, Egypt and New
 York City. Sources are the US dossiers, cited by tag and reference number as in regions.md; anything a dossier marks
 unverified is marked **(unverified)** here, and anything without a dossier behind it is labelled **design**.

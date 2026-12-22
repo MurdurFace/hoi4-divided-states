@@ -713,7 +713,7 @@ the loser of a war gives up its own region. Where the build differs from the tab
 Settled on 2026-12-21.
 
 1. **Texas and California get five regions.** Every other state keeps the cap of four. California later gained a
-   sixth, the Far North, for the Jefferson movement ([movements.md](movements.md), "Secession movements (0.7)").
+   sixth, the Far North, for the Jefferson movement ([movements.md](movements.md), "Secession movements (0.8)").
 2. **Delaware splits in two at the canal.** Wilmington and New Castle carries both of its disputes.
 3. **Disputes that run both ways get a pair of stakes**, one region per party (Red River, Raton, the Oyster Wars,
    the Savannah, the Ohio line, St. Louis).
@@ -910,7 +910,7 @@ answers; none is decided.
 
 1. Settle the findings in section 9.
 2. Design the six new secession movements, each tied to its regions. Drafted in [movements.md](movements.md),
-   "Secession movements (0.7)": Sequoyah keeps the Tulsa and Sequoyah region as drawn (section 8's redraw is not
+   "Secession movements (0.8)": Sequoyah keeps the Tulsa and Sequoyah region as drawn (section 8's redraw is not
    needed); California gets a sixth region, the Far North, for Jefferson; Montana gets no Absaroka region.
 3. Research the Native nations (section 8): a Navajo dossier first, then the Five Tribes, the Lakota and the
    Haudenosaunee sections of their states' dossiers.
