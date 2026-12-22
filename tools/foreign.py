@@ -152,6 +152,10 @@ def build(c) -> None:
         st = disputes[did].get("stake")
         return [] if st is None else st if isinstance(st, list) else [st]
 
+    def under(eng: str) -> str:
+        """Trigger, country scope: a subject of Britain, or of a subject of Britain (a province under Ottawa)."""
+        return f"OR = {{ is_subject_of = {eng} AND = {{ is_subject = yes OVERLORD = {{ is_subject_of = {eng} }} }} }}"
+
     def rung(did: str, body) -> str:
         """Run body(sid) for the first stake the state still owns."""
         S = disputes[did]["state"]
@@ -377,6 +381,11 @@ def build(c) -> None:
             name = f"{p}_fx_good_neighbour" if v > 0 else f"{p}_fx_old_grievance"
             startup.append(f"\t\t\tif = {{ limit = {{ country_exists = {tag} country_exists = {t} }} {tag} = {{ "
                            f"add_opinion_modifier = {{ target = {t} modifier = {name} }} }} }}")
+            # A province that holds the ground of a quarrel starts with the power's opinion of the state.
+            did = next((k for k, d in disputes.items() if d["foreign"] == tag and d["state"] == t), None)
+            if did and len(powers[tag]["holders"]) > 1:
+                startup.append(f"\t\t\tif = {{ limit = {{ country_exists = {t} }} every_country = {{ limit = {{ {is_foe(did)} NOT = {{ tag = {tag} }} }} "
+                               f"add_opinion_modifier = {{ target = {t} modifier = {name} }} }} }}")
     states_ = sorted({d["state"] for d in disputes.values()})
     holder_tags = sorted({t for pw_ in powers.values() for t in pw_["holders"]})
     c.emit(f"common/on_actions/{p}_foreign.txt",
@@ -495,7 +504,7 @@ def build(c) -> None:
                 if side == "S" and canada:
                     eng = pw(did)["dominion_of"]
                     effect = [f"set_global_flag = {{ flag = {flag(did, 'london')} value = 1 days = {s['london_days']} }}",
-                              f"if = {{ limit = {{ country_exists = {eng} {any_foe(did, f'is_subject_of = {eng}')} }} "
+                              f"if = {{ limit = {{ country_exists = {eng} {any_foe(did, under(eng))} }} "
                               f"{eng} = {{ country_event = {{ id = {ns}.{e + 7} days = 1 }} }} }} else = {{ {start_war(did, 'S')} }}"]
                     title, desc = (f"Threaten {power}: {name_}",
                                    f"The standoff has gone on long enough. We will take what we claim from {power}. {power} is a dominion of the British Crown: London will "
@@ -642,7 +651,7 @@ def build(c) -> None:
                 option(f"{ns}.{e + 7}.b", "base = 50 modifier = { factor = 0.2 date > 1939.9.1 }",
                        foe(did, f"country_event = {{ id = {ns}.{e + 8} days = 1 }}")),
                 option(f"{ns}.{e + 7}.c", "base = 40", treaty_signed(did))],
-                trigger=f"FROM = {{ exists = yes }} {any_foe(did, f'is_subject_of = {eng}')}"))
+                trigger=f"FROM = {{ exists = yes }} {any_foe(did, under(eng))}"))
             c.loc += [f' {ns}.{e + 7}.t: "A Dominion Threatened: {n}"',
                       f' {ns}.{e + 7}.d: "[From.GetNameDefCap] has put troops on the Canadian border over {short} and threatens to take what it '
                       f'claims by force. Ottawa cannot declare war, and looks to London. In 1903 we gave the Americans the Alaska boundary rather '
