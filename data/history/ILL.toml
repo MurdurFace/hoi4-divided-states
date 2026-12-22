@@ -1,39 +1,13 @@
 # Historical events for Illinois, from docs/research/us/ILL.md section 6, with detail from sections 2, 5 and 9
 # (design: docs/design/events.md).
-# The April 1936 primary and the elections are left to tools/politics.py. Left out: Sixth Corps Area changes of
-# command and the 1936 manoeuvres (Union institutions), Horner's stroke and death (they would fight the election
-# system's choice of leader), Hansberry v. Lee (a federal ruling), the 33rd Division's induction and the war plants,
-# and the Chicago chain reaction of 1942 (a federal wartime project).
+# Illinois has its own tree (docs/design/ILL_tree.md section 4), which writes the April primary, Marshall's
+# orders, Memorial Day at Republic Steel, the Bund rally, the Springfield trial and Horner's stroke in
+# data/events/ILL.toml; events 1, 3, 4 and 6 moved there and their numbers stay unused. The elections are left to
+# tools/politics.py. Left out: Sixth Corps Area changes of command and the 1936 manoeuvres (Union institutions),
+# Horner's death (it would fight the election system's choice of leader), Hansberry v. Lee (a federal ruling), the
+# 33rd Division's induction and the war plants, and the Chicago chain reaction of 1942 (a federal wartime project).
 
 tag = "ILL"
-
-# ---- Colonel Marshall's orders: August 1936 ----
-
-[[event]]
-n = 1
-date = "1936-08-15"
-spread = 10
-source = "ILL section 6 and 2, August 1936: Colonel George Marshall, senior instructor and in effect chief of staff of the 33rd Division in Chicago since November 1933, leaves Chicago; promoted brigadier general in October [10][14]"
-adapted = "In real history the Army moved him. Under the lore officers mostly followed their home states and Marshall is a Pennsylvanian, so the dossier makes keeping him a choice."
-title = "The Colonel's Orders"
-desc = "Colonel George Marshall has been senior instructor of the 33rd Division in Chicago since November 1933, and in all but name its chief of staff. The division's good name is largely his work. He is a Pennsylvanian, born at Uniontown, and officers across the old Army are going home to their own states. The adjutant general asks whether Illinois can afford to lose him, and what it would cost to keep him."
-picture = "GFX_report_event_generic_army"
-
-[[event.option]]
-name = "Offer him a general's star and the army's staff."
-ai_chance = 60
-effect = """
-add_political_power = -50
-army_experience = 10
-"""
-
-[[event.option]]
-name = "Let him go home with the state's thanks."
-ai_chance = 40
-effect = """
-add_political_power = 25
-army_experience = -5
-"""
 
 # ---- Black gold in Marion County: 1937 ----
 
@@ -65,57 +39,6 @@ add_political_power = 25
 add_stability = -0.02
 """
 
-# ---- The Memorial Day massacre: 30 May 1937 ----
-
-[[event]]
-n = 3
-date = "1937-05-30"
-source = "ILL section 6 and 9, 30 May 1937: about 300 Chicago police fire on a march to the struck Republic Steel mill; ten dead, at least 67 wounded; a coroner's jury rules justifiable homicide, the newsreel is withheld, no officer prosecuted [27][61]"
-adapted = "No Senate civil liberties subcommittee exists to hold hearings; whether there is an inquiry, and whether the newsreel is shown, is the state's own choice."
-trigger = "NOT = { has_government = communism }"
-title = "Memorial Day at Republic Steel"
-desc = "Strikers and their families marching on the struck Republic Steel mill in South Chicago met a line of about three hundred city police this afternoon. The police opened fire. Ten are dead and at least sixty-seven wounded, twenty-eight of them with heads broken by clubs. A newsreel camera filmed the whole of it. The coroner's jury will sit within days."
-picture = "GFX_report_event_generic_funeral"
-
-[[event.option]]
-name = "A state inquiry, and show the newsreel to the public."
-ai_chance = 55
-movements = { industrial_unions = 5, business_federation = -3 }
-effect = """
-add_political_power = -50
-add_stability = -0.02
-"""
-
-[[event.option]]
-name = "Accept the coroner's verdict. Keep the film locked away."
-ai_chance = 45
-movements = { industrial_unions = -3, communist_left = 5 }
-effect = "add_stability = -0.03"
-
-# ---- Jenkins and the Bund: August 1937 ----
-
-[[event]]
-n = 4
-date = "1937-08-20"
-spread = 15
-source = "ILL section 6 and 2, August to September 1937: Newton Jenkins addresses a German American Bund convention; Chicago Times reporters expose the connection [28]"
-trigger = "NOT = { has_government = fascism }"
-title = "A Rally in the Bund Hall"
-desc = "Newton Jenkins, the Chicago lawyer who drew one vote in twelve for mayor in 1935 and led the Union Progressives last year, has addressed a convention of the German American Bund. Reporters from the Chicago Times have exposed the connection, and what was once a third-party populist now openly admires Hitler and speaks against the Jews."
-picture = "GFX_report_event_generic_rally"
-
-[[event.option]]
-name = "Open his movement's books and its meetings to the police."
-ai_chance = 50
-movements = { far_right = -5 }
-effect = "add_political_power = -40"
-
-[[event.option]]
-name = "It is no crime to make a speech. Let the papers deal with him."
-ai_chance = 50
-movements = { far_right = 4 }
-effect = "add_stability = -0.01"
-
 # ---- Cardinal Mundelein and Hitler: 1937 ----
 
 [[event]]
@@ -144,39 +67,3 @@ ai_chance = 50
 movements = { far_right = 3 }
 effect = "add_political_power = 15"
 
-# ---- The Progressive Miners on trial: December 1937 ----
-
-[[event]]
-n = 6
-date = "1937-12-15"
-spread = 10
-source = "ILL section 6, 5 and 9, December 1937: a jury in Springfield convicts 36 Progressive Miners of racketeering, citing 44 mine and railway bombings since 1932; none of their opponents tried; the union never recovers [24][25]"
-adapted = "The real trial was federal. Here the state prosecutes in its own court at Springfield, so the governor can let it stand, widen it or pardon."
-trigger = "NOT = { has_government = communism }"
-title = "The Trial at Springfield"
-desc = "At Springfield a jury has convicted thirty-six men of the Progressive Miners of America of racketeering. The prosecution laid forty-four mine and railway bombings since 1932 at their door. No one on the other side, Lewis's union or Peabody Coal, stood trial. Without its leaders the union that eighteen thousand miners founded at Gillespie in 1932 is finished, unless the state steps in."
-picture = "GFX_report_event_generic_parliament"
-
-[[event.option]]
-name = "Let the sentences stand. The mine war is over."
-ai_chance = 50
-movements = { industrial_unions = -4, communist_left = 3 }
-effect = "add_stability = 0.03"
-
-[[event.option]]
-name = "Widen the inquiry to both sides of the coalfield."
-ai_chance = 30
-movements = { industrial_unions = 3, business_federation = -3 }
-effect = """
-add_political_power = -50
-add_stability = -0.01
-"""
-
-[[event.option]]
-name = "Pardon the Progressives."
-ai_chance = 20
-movements = { industrial_unions = 4, communist_left = 2 }
-effect = """
-add_political_power = -25
-add_stability = -0.03
-"""
