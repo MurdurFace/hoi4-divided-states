@@ -4,6 +4,8 @@ Paste the newest entry into the Workshop change notes box when uploading.
 
 ## 0.10.0 (draft, untested)
 
+- Tennessee has its own focus tree: Browning, the fusion ticket or Crump's organisation in Nashville, the poll tax
+  repealed or made permanent, Cove Creek built with no TVA, Muscle Shoals shared, bought or claimed, Hull's open door.
 - Alabama has its own focus tree: Graves's coalition against the Big Mules, the 1901 constitution torn up or made
   worse, Birmingham's cold furnaces and TCI, Muscle Shoals, the Tactical School at Maxwell, Scottsboro and Tuskegee.
 - New York has its own focus tree. Four roads out of a divided Albany: Lehman's Empire State, ending in a choice
