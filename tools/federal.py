@@ -47,7 +47,13 @@ def build(c, union_states: list[int]) -> None:
                # Members that left for a dispute war come back once it is settled and they are at peace.
                f"\tif = {{ limit = {{ is_in_faction = yes }}\n"
                f"\t\tevery_country = {{ limit = {{ has_country_flag = {p}_compact_readmit is_in_faction = no has_war = no }}\n"
-               f"\t\t\tclr_country_flag = {p}_compact_readmit\n\t\t\t{FED} = {{ add_to_faction = PREV }}\n\t\t}}\n\t}}\n"
+               f"\t\t\tclr_country_flag = {p}_compact_readmit\n\t\t\t{FED} = {{ add_to_faction = PREV }}\n"
+               # Log both outcomes for the observer runs, and send a state the game would not add the ordinary invitation,
+               # which it answers itself. (A state that joined another bloc meanwhile, as Oregon joined the Columbia
+               # Federation of the state that beat it in the third 0.7 run, is not readmitted.)
+               f"\t\t\tif = {{ limit = {{ is_in_faction = no }} log = \"DSA-LOG [GetDateText] readmission failed [THIS.GetTag]\" "
+               f"country_event = {{ id = {p}_compact.1 days = 1 }} }}\n"
+               f"\t\t\telse = {{ log = \"DSA-LOG [GetDateText] readmitted to the Compact [THIS.GetTag]\" }}\n\t\t}}\n\t}}\n"
                f"\tadd_to_variable = {{ var = {legit} value = {s['monthly_gain']} }}\n"
                f"\tif = {{ limit = {{ has_stability > {s['stable_above']} }} add_to_variable = {{ var = {legit} value = {s['stable_gain']} }} }}\n"
                f"\tif = {{ limit = {{ is_faction_leader = yes }}\n"
