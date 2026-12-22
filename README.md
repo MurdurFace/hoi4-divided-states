@@ -4,78 +4,127 @@ A Hearts of Iron IV mod where every US state is its own playable nation, built t
 
 **Play it:** [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3860129801) · **Source:** [github.com/MurdurFace/hoi4-divided-states](https://github.com/MurdurFace/hoi4-divided-states)
 
-Working title. Targets game version 1.20.
+Targets game version 1.20. No expansions are required.
+
+## The setting
+
+Real history runs unchanged until July 1932. Then a deadlocked Democratic convention lets Herbert Hoover win a
+second term, there is no New Deal, and by the end of 1935 a convention of the states has returned sovereignty to
+each of them. On 1 January 1936 there is no federal government left, only a caretaker remnant in Washington. The
+shared story and its portrayal rules are in [docs/lore.md](docs/lore.md).
+
+## What is in the mod
+
+The released version is 0.9.0. The `dev/0.10.0` branch adds four more state trees, machine politics and the
+federal installations, none of it tested in game yet. California's and Virginia's trees are being built for 1.0.
+The plan to 1.0 is in [docs/roadmap.md](docs/roadmap.md), and what each release added is in
+[docs/workshop/changelog.md](docs/workshop/changelog.md).
+
+- **Every state of the lower 48 as a nation**, plus Washington, D.C. as the federal remnant and the Navajo Nation.
+  New England and Maryland are split into their real states, larger states are split into regions along real lines,
+  and Toledo, the Upper Peninsula and Kansas City are states of their own. Alaska, Hawaii, Puerto Rico, Guam and
+  Samoa start independent, with no custom content yet.
+- **Unique focus trees** for Washington and for Texas, Louisiana, Georgia, Ohio, New York, Pennsylvania, Illinois
+  and Michigan. California and Virginia will make ten state trees. Every other state uses the shared tree, whose
+  branches appear only where they fit (oil, steel, shipyards, mining, farm unrest, a machine, an agenda).
+- **Real people**: each state's governor on 1 January 1936, a real leader for each kind of government it can turn
+  to, and advisors and generals from its own record.
+- **Politics that change**: elections and Southern primaries on their real dates, emergency rule where governors
+  used martial law, coups, and the left's own road, where a general strike can become workers' councils.
+- **Movements**: twelve cross-state movements (Share Our Wealth, Social Justice, Farmer-Labor and others) that
+  spread between neighbours, open political paths and can demand power. Six secession movements (Absaroka,
+  Jefferson, Sequoyah, the Iron Range, Egypt and the Free City of New York) can take a region out as a new nation.
+- **Machine politics**: Tammany, Pendergast's Kansas City, Hague's Jersey City, Crump's Memphis and the Kelly-Nash
+  organisation in Chicago, each with a strength and an exposure. A machine pays in political power and asks for
+  jobs and contracts in return.
+- **Inherited federal installations**: seventeen navy yards, arsenals, posts, depots and air fields that a state can
+  reopen for an upkeep, lay up, or strip for good.
+- **Disputes and wars**: nineteen real quarrels between states, nine old claims and fifteen disputes with Mexico and
+  Canada, each pressed up a ladder from claim to standoff to war. Wars between states are limited: they settle the
+  dispute, and only a small state that is overrun is annexed. The rules are in
+  [docs/design/dynamics.md](docs/design/dynamics.md).
+- **Blocs and Washington**: sixteen regional blocs with charters their founders choose, which can break under a
+  larger neighbour's pull. Every state has an agenda (survive, restore the Union, expand, build a bloc, join one).
+  Washington earns legitimacy, convenes a Union Compact and can proclaim the restored Union, while Ohio's Columbus
+  Restoration offers a rival road back. States can also court a foreign patron.
+- **The real 1936 forces**: every state's National Guard regiment by regiment, and the Army, Navy and air units
+  shared out by where they were based.
+- **Research dossiers** behind every state, in [docs/research/](docs/research/README.md).
 
 ## How it is organised
 
+Most of `mod/` is generated from data files by Python tools. Edit `data/` or `tools/`, never the generated files.
+
 | Folder | What it holds |
 | --- | --- |
-| `data/nations.toml` | The table of state-nations. Edit this to add or change a nation. |
-| `data/blocs.toml` | The sixteen regional blocs, each nation's tier, home and alternative bloc, and hand-assigned traits. |
-| `data/focus/`, `data/ideas/`, `data/events/` | Focus trees, national spirits and events, turned into game script by `tools/content.py` and checked against the game's documentation. |
-| `data/flags.toml`, `assets/flags/` | Which 1936 flag each nation flies, and the converted images. `tools/import_flags.py` downloads them from Wikimedia Commons (public domain only; needs Pillow) and records sources in `assets/flags/SOURCES.md`. |
-| `data/portraits.toml`, `assets/portraits/` | Leader portraits from public-domain photos, imported by `tools/import_portraits.py` (needs Pillow; sources in `assets/portraits/SOURCES.md`). |
-| `data/ideas/start_*.toml` | Each state's starting national spirits, drafted from its dossier. |
-| `data/characters/` | Real country leaders, advisors and generals for a nation, turned into game script by `tools/characters.py`. |
-| `assets/workshop/` | Promotional images for the Workshop page, rendered by `tools/make_workshop_images.py`. |
-| `data/movements.toml`, `data/federal.toml` | The cross-state movements, and Washington's legitimacy and Union Compact (`tools/movements.py`, `tools/federal.py`). |
-| `data/splits.toml` | Base game states split into new ones (New England into six, Maryland into Maryland, Delaware and D.C.). |
-| `tools/` | Scripts: `generate.py` builds mod files from the table, `check.py` validates them, `install_dev.py` links the mod into the game. |
-| `mod/` | What the game loads. Generated files and hand-written content live side by side. |
-| `docs/` | Conventions for hand-written content. |
+| `data/nations.toml` | The table of nations: names, leaders, politics, states, and the mod's settings (version, Workshop ID). |
+| `data/blocs.toml` | The sixteen blocs, and each nation's tier, home and alternative bloc, agenda and traits. |
+| `data/focus/`, `data/ideas/`, `data/events/` | Focus trees (the shared tree and one file per unique tree), national spirits and events. |
+| `data/history/` | Each state's historical events from its dossier, for states with or without a unique tree. |
+| `data/characters/` | Leaders, advisors and generals for each nation. |
+| `data/disputes.toml`, `data/foreign.toml` | Disputes between states, and with Mexico and Canada. |
+| `data/politics.toml` | Elections on real dates, emergency rule and coups. |
+| `data/movements.toml`, `data/secessions.toml`, `data/strikes.toml` | Cross-state movements, secession movements and the nations they create, and general strikes. |
+| `data/machines.toml`, `data/installations.toml` | Machine politics and the inherited federal installations. |
+| `data/charters.toml`, `data/patrons.toml` | Bloc charters and fault lines, and foreign patrons. |
+| `data/federal.toml`, `data/washington.toml`, `data/columbus.toml` | Washington's legitimacy and Union Compact, its pay, claims and autonomy ladder, and Ohio's Columbus Restoration. |
+| `data/splits.toml` | Base game states split into new states and regions. |
+| `data/forces.toml`, `data/guard.toml`, `data/shared_divisions.toml`, `data/militia.toml` | Corrections to the inherited US forces, each state's 1936 Guard, the Guard divisions states shared, and calling out the militia. |
+| `data/flags.toml`, `data/portraits.toml`, `assets/` | Flags and portraits from public-domain sources, recorded in `assets/flags/SOURCES.md` and `assets/portraits/SOURCES.md`, and the Workshop images. |
+| `tools/` | The generator and its modules, the checks, and the release and asset scripts. |
+| `mod/` | What the game loads. |
+| `docs/` | Standards, conventions, lore, design notes, research dossiers and Workshop text. |
 
-Generated files are listed in `data/generated_files.txt`. The generator only ever overwrites or deletes files on that list, so hand-written focus trees, events and decisions in `mod/` are safe.
+Generated files are listed in `data/generated_files.txt`. The generator only ever overwrites or deletes files on
+that list.
 
 ## Everyday use
 
-Requires Python 3.11 or newer, no extra packages.
+Requires Hearts of Iron IV (the generator reads the game's own files) and Python 3.11 or newer, with no extra
+packages.
 
 ```
-python tools/generate.py      # rebuild generated files (reads your game install)
-python tools/check.py         # validate; also runs on every push
-python tools/install_dev.py   # one-time: make the mod show up in the launcher
+python tools/generate.py      # rebuild mod/ from data/ and your game install
+python tools/check.py         # validate; needs no game install and runs on every push
+python tools/install_dev.py   # once: make the local copy appear in the launcher
 ```
 
 If the game is not in a standard Steam location, copy `local.example.toml` to `local.toml` and set the paths.
 
-After a game patch, re-run `generate.py` so the state files pick up the base game's changes, then check the result in game.
+`generate.py` checks the game script written in the data files against the game's own documentation of effects,
+triggers and modifiers, so most typos fail there before the game sees them. After a game patch, re-run it so the
+state files pick up the base game's changes, then check the result in game.
+
+Other tools: `import_flags.py` and `import_portraits.py` fetch public-domain images (they need Pillow), and
+`make_workshop_images.py` and `make_thumbnail.py` render the Workshop images.
 
 ## Multiplayer and releases
 
 Every player needs identical files, so play from the Steam Workshop release, not from a working copy.
-To publish a release: `docs/workshop/releasing.md` (checks with `python tools/release.py`). Page text and change notes are in `docs/workshop/`.
+To publish a release, follow [docs/workshop/releasing.md](docs/workshop/releasing.md): `python tools/release.py`
+regenerates the mod, runs every check and confirms the version, change notes and Workshop ID are ready. Page text
+and change notes are in `docs/workshop/`.
 
 ## Scope
 
-The first release covers the **lower 48 states** only. Everything else is a later expansion.
-
 | Phase | Area | Status |
 | --- | --- | --- |
-| 1 | Lower 48 states | In progress. Research done (`docs/research/us/`). |
-| 2 | Alaska and Hawaii | Research done; content later. |
-| 3 | Canada | Not started. |
-| 4 | Mexico | Not started. |
+| 1 | Lower 48 states | Playable since 0.2. Finished at 1.0 ([docs/roadmap.md](docs/roadmap.md)). |
+| 2 | Alaska and Hawaii | Research done; content after 1.0. |
+| 3 | Canada | Research done for the foreign disputes; as a full nation, not started. |
+| 4 | Mexico | Research done for the foreign disputes; as a full nation, not started. |
 | 5 | Caribbean: Puerto Rico, Cuba, Hispaniola, the British, French and Dutch islands, and the US Virgin Islands | Not started. Puerto Rico research done. |
 | 6 | Pacific territories: Guam, Wake, American Samoa and the Hawaiian outlying islands | Research done; content later. |
 
-Until their phase arrives, places outside the lower 48 that the USA held in 1936 start as independent countries with no custom content (the base game already defines Hawaii, Puerto Rico, Guam and Samoa). Canada, Mexico and the Caribbean stay as in the base game.
-
-**The base game map has 42 regions for the lower 48.** All six New England states are one region, and Maryland's region also covers Delaware and Washington, D.C. Reaching 48 means splitting those two regions into new states, and Washington, D.C. becomes its own one-province state as well. No map image editing is needed, because the split follows existing provinces, but it adds new state files and building positions.
-
-## Roadmap for the first release
-
-1. Pipeline proof: one state (Texas) independent and playable.
-2. MVP: all 42 mainland regions playable with the generic focus tree, flags and starting armies.
-3. Split New England and Maryland to reach 48, and split out Washington, D.C. for the federal remnant.
-   Built (untested in game): `data/splits.toml` defines the new states; the generator writes their state files,
-   building positions (`map/buildings.txt`) and names.
-4. Balance pass, including the inherited US Army and Navy, and one shared custom focus tree for all states.
-5. Unique focus trees and the remaining systems, release by release from 0.7 to 1.0: see
-   [docs/roadmap.md](docs/roadmap.md).
-6. Workshop release (since 0.2.0).
+Until their phase arrives, places outside the lower 48 that the USA held in 1936 start as independent countries
+with no custom content. Canada, Mexico and the Caribbean are the base game's, apart from the disputes with the
+states and Mexico's civil war of 1936.
 
 ## Contributing and licence
 
-Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). The research dossiers are working drafts ([docs/research/README.md](docs/research/README.md)).
+Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). The research dossiers are working drafts
+([docs/research/README.md](docs/research/README.md)).
 
-Tools are MIT-licensed; the mod's original writing and design are CC BY-NC-SA 4.0; game-derived files belong to Paradox Interactive and the flags are public domain. Details: [LICENSE.md](LICENSE.md). Divided States is a fan-made mod, not affiliated with or endorsed by Paradox Interactive.
+Tools are MIT-licensed; the mod's original writing and design are CC BY-NC-SA 4.0; game-derived files belong to
+Paradox Interactive and the flags are public domain. Details: [LICENSE.md](LICENSE.md). Divided States is a fan-made
+mod, not affiliated with or endorsed by Paradox Interactive.
