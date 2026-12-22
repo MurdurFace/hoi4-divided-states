@@ -436,6 +436,7 @@ Research, 1930 census ([SCA] section 12): The Upcountry 766,088 (everything abov
 | Southern California | Los Angeles, Long Beach, Orange, San Diego, Ventura, Santa Barbara, the Riverside and San Bernardino basin, Imperial | Los Angeles (1,238,048) | The open-shop south: the fleet anchorage, the aircraft makers, the oil fields | [CAL][2][25][40][41][45][55][56][57][58][59][70] |
 | Tahoe and the Sierra | Lake Tahoe and the Truckee, the eastern Sierra, Owens Valley and the Pine Creek tungsten | Bishop **design** | The Nevada front: the Truckee and Tahoe water and Nevada's Honey Lake claim | [CAL][101]; [NEV][36][40] |
 | The Colorado Desert | The Mojave and the California bank of the Colorado at Parker Dam | Needles **design** | The Arizona front: Parker Dam, which Arizona's Guard has already blocked; the 1936 border posts | [CAL][64][117] |
+| The Far North | Del Norte, Siskiyou, Modoc | Yreka | California's half of the Jefferson movement, which named Yreka its provisional capital in 1941; taken out of Central Valley and the North | [CAL][88]; [ORE][59] |
 
 California gets five regions, the other exception to the cap, so each eastern neighbour (Nevada and Arizona) faces
 its own region. No regional population figures in the dossier.
@@ -631,6 +632,32 @@ Proposed in the research pass ([NDK] and [SDK] section 12), from the sources:
 River and was moved west so the capital heads a region. The Black Hills are claimed by both Absaroka and the Lakota
 (section 8). Vermont, Rhode Island, the Federal District and the overseas territories stay as they are.
 
+### Built (21 December 2026, untested in game)
+
+The regions above are states 1115 to 1218 in `data/splits.toml`, 104 new states on top of the 23 stake regions;
+each nation's capital stays in the region that keeps the parent state's ID. Provinces were assigned to the region
+whose cities lie nearest (a latitude and longitude fit on the base game's cities and the straight state borders),
+corrected by hand where a city's province went astray, and checked on a rendered map. Factories, dockyards and air
+bases are each state's totals shared out by population, weighted towards the industry a region is named for;
+resources go to the region the dossier puts them in, or by province count where it is silent. Each region's main
+city is a victory point if the region had none. Where the build differs from the tables:
+
+- **Merged, because one province holds both:** Kansas City, Kansas joins Topeka and the East (the map puts Kansas
+  City, Lawrence and the base game's Topeka in one province); Kittery and York joins Casco Bay (York County shares
+  Portland's province); the Hudson Waterfront joins Newark and North Jersey (province 6882). Kansas has three
+  regions, Maine two and New Jersey three.
+- **One-province regions:** The Northern Panhandle (WVA), the Seacoast (NHA), Baltimore and Annapolis and the
+  Eastern Shore (MRY): the map has no more there. Hampton Roads is in three pieces across the water.
+- **Widened to two provinces:** Greater Boston, Detroit, Milwaukee, the Calumet, Louisville, Reno, Clark County,
+  the Salt River Valley, the Black Hills and Hartford each take a neighbouring province.
+- **Populations adjusted:** North and Central Missouri loses the 70,708 of Jackson County outside Kansas City;
+  Cincinnati, Dayton and the West loses the 167,460 of Toledo's six outer counties; Central Valley and the North
+  loses the Far North's 38,257 (Del Norte 4,739, Siskiyou 25,480, Modoc 8,038; the last two from Wikipedia's census
+  tables, unverified).
+- **Not changed:** Vermont, Rhode Island, Delaware's two parts and the Federal District stay as they are. No dispute
+  takes one of the new regions as its stake: the remaining stakeless disputes are prize and water disputes, and
+  the Hudson Waterfront stays stakeless.
+
 ## 6. Stakes for every territory dispute
 
 | Dispute | Grade | Stake region | Holder |
@@ -659,11 +686,34 @@ River and was moved west so the capital heads a region. The Black Hills are clai
 Where a dispute runs both ways each side presses for the other's region. `data/disputes.toml`'s `stake` becomes a
 pair, one region per party, for those six.
 
+**Built (21 December 2026, untested in game).** The stake regions are states 1092 to 1114 in `data/splits.toml`; the
+rest of each parent stays one state until the large-state regions are built. Each was placed from the province map
+against 1930 county lines (a latitude and longitude fit on the base game's cities and the straight state borders) and
+checked on a rendered map. `data/disputes.toml` takes a pair of stakes, `{ TAG = state, TAG = state }`, for the
+Red River, Raton Pass, the Oyster Wars (now a territory dispute, no longer water), the Savannah and the Ohio line;
+the loser of a war gives up its own region. Where the build differs from the tables above:
+
+- **One-province stakes.** Wilmington and New Castle (9758), Kent and Sussex (9786), Southern Maryland (11892),
+  Metro East (12305) and St. Louis (4569) are one province each, like Kansas City: the map has no more there. Southern
+  Maryland touches the rest of Maryland only through the District of Columbia.
+- **Eastern Nevada** is two provinces (10591 and 7879), not three: province 7756 holds Elko itself, the Humboldt
+  region's main city, so it stays with Nevada.
+- **Twelve-Mile Circle:** Wilmington does not touch New Jersey by land; the war is fought across the river.
+- **Not built yet:** the Hudson Waterfront has no stake, because Jersey City, Hoboken, Newark and Elizabeth share one
+  province (6882), so the stake would hand New York most of New Jersey's industry. Settled (21 December 2026): it
+  stays without a stake and keeps its factory prize. Metro East and St. Louis are built, but no dispute uses them: the St. Louis quarrel is not in
+  `data/disputes.toml` yet. Green Bay keeps the Upper Peninsula as its stake.
+- **Corrections from section 9:** Toledo's population is now the north-west corner's 515,169 and Kansas City's
+  Jackson County's 470,454.
+- **Tool changes:** `tools/splits.py` accepts new state IDs in any order in the file (so Maryland's and Missouri's
+  splits could gain parts) and keeps nested province buildings (it had dropped Norfolk's naval base).
+
 ## 7. Decisions
 
 Settled on 2026-12-21.
 
-1. **Texas and California get five regions.** Every other state keeps the cap of four.
+1. **Texas and California get five regions.** Every other state keeps the cap of four. California later gained a
+   sixth, the Far North, for the Jefferson movement ([movements.md](movements.md), "Secession movements (0.7)").
 2. **Delaware splits in two at the canal.** Wilmington and New Castle carries both of its disputes.
 3. **Disputes that run both ways get a pair of stakes**, one region per party (Red River, Raton, the Oyster Wars,
    the Savannah, the Ohio line, St. Louis).
@@ -688,8 +738,8 @@ in a dossier, are marked **(unverified)**.
 The treaties were made with the United States, not with the states. When the federal government stops on
 1 January 1936, the Indian Office's agents, schools, rations and annuities stop with it, and no one holds the treaty
 obligations. The state governments that inherit the reservations were usually the hostile party: Arizona barred
-reservation residents from voting [ARZ][51], and the five Oklahoma tribal governments had been dissolved around
-1906 [OKL]. So every Native nation faces the same choice in 1936: deal with its state, look to a restored Union to
+reservation residents from voting [ARZ][51], and the five Oklahoma tribal governments had been curtailed in 1906 to
+presidentially appointed chiefs [OKL] section 13. So every Native nation faces the same choice in 1936: deal with its state, look to a restored Union to
 honour the treaties, seek a foreign patron, or govern itself.
 
 ### Which can start as a nation
@@ -700,15 +750,18 @@ Only one case meets that test.
 **The Navajo (Diné): a nation at start, proposed.**
 - The largest single reservation and a population that was the clear majority in its own country, with a tribal
   council sitting since 1923, chaired by Thomas Dodge in January 1936 [ARZ][24][25][61].
-- A working economy without Washington: about two million sheep and goats in 1931, half of Navajo cash income
-  [NMX][26], and the oil leases the council was set up to sign **(unverified)**.
+- A working economy without Washington: about two million sheep in 1931, half of Navajo cash income
+  [NMX][26], and the oil leases the council was set up to sign [DIN] section 1.
 - Remote and barely governed by the states, which makes independence at the collapse believable.
 - Its country crosses Arizona, New Mexico and Utah, so it settles "the Navajo question" as one unit [NMX] section 8.
 - Weaknesses to model: the grazing crisis (the range carried a quarter of the herds [NMX][26]), a council created
   by the Interior Department and contested at home **(unverified)**, almost no industry, and the Hopi reservation
   inside its borders (the Hopi and Navajo land dispute is real **(unverified)** and must not be written away).
 - Map: a new region in north-eastern Arizona (from the Northern Plateau's Navajo and Apache counties) and a small one
-  in north-western New Mexico (from the Rio Grande Heartland's McKinley and San Juan counties). The provinces there
+  in north-western New Mexico (from the Rio Grande Heartland's McKinley and San Juan counties). The research found
+  that county lines fit badly: the Western Navajo and Leupp agencies are in Coconino County, the south of Navajo and
+  Apache counties is the Fort Apache reservation, and Gallup is off the reservation and stays with New Mexico
+  [DIN] section 12. Draw the region by provinces on the reservation, not by counties. The provinces there
   are coarse, so this may be one to three provinces. The Hopi mesas could be their own small state inside it if the
   map allows **(unverified)**.
 
@@ -717,7 +770,7 @@ Only one case meets that test.
   minority in their own former nations **(unverified share)**. Their claim is strong (the 1905 Sequoyah referendum,
   56,279 to 9,073 [OKL][18]) but it is a claim to recover, not a government in place.
 - **The Lakota** (South Dakota): large reservations, but cut up by homesteading and dependent on federal rations
-  **(unverified)**; the Black Hills are in settler hands.
+  [SDK] section 13; the Black Hills are in settler hands.
 - **The Haudenosaunee** (New York): sovereignty never surrendered [NYK][37][38], but the land is small reservations
   far apart.
 - **The Pueblos, Red Lake Ojibwe, Seminole and Miccosukee and others**: too small or scattered for a nation.
@@ -727,8 +780,8 @@ Only one case meets that test.
 | Nation | Form | Region | What it does | Evidence |
 | --- | --- | --- | --- | --- |
 | The Five Tribes | Secession movement, replacing the planned Sequoyah movement | A Sequoyah region redrawn around the Cherokee, Muscogee, Seminole, Chickasaw and Choctaw nations (the research found the old proposal spread over three regions) | Grows with unrest in Oklahoma; can revive the 1905 constitution and release Sequoyah as a nation | [OKL][18] and section 12 |
-| The Lakota | Secession movement with a claim | West River reservations in South Dakota; a claim on the Black Hills | The 1868 treaty and the Black Hills claim; collides with Absaroka over the same hills | [SDK][7][58][59]; claim filed 1923 **(unverified)** |
-| The Haudenosaunee | Diplomatic movement, no tag at start | The Iroquois reservations inside New York's regions | Seeks recognition from New York, a restored Union or Britain (an appeal to the Crown, as Deskaheh took to the League of Nations in 1923 **(unverified)**); the dossier's Six Nations Question event | [NYK][37][38][39] |
+| The Lakota | Secession movement with a claim | West River reservations in South Dakota; a claim on the Black Hills | The 1868 treaty and the Black Hills claim; collides with Absaroka over the same hills | [SDK][7][58][59]; claim filed 7 May 1923 [SDK] section 13 |
+| The Haudenosaunee | Diplomatic movement, no tag at start | The Iroquois reservations inside New York's regions | Seeks recognition from New York, a restored Union or Britain (Deskaheh took the Grand River appeal to Geneva in 1923, though against Canada); the dossier's Six Nations Question event | [NYK][37][38][39] and section 13 |
 | The Pueblos, Red Lake, the Seminole and Miccosukee, the O'odham and others | State decisions | Inside their state's regions | Honour the treaty, grant autonomy, or take the land, with the portrayal rules' costs | [NMX][43]; [MIN][54][61]; [FLA][13]; [ARZ] section 1 |
 
 ### A treaty question for every state
@@ -745,6 +798,33 @@ recognition of Washington a real choice for Native nations and a condition in it
 - Native nations are written as governments with interests, not as scenery or as a resource for another nation's
   focus tree.
 - Each needs a dossier or a dossier section with sources before it is built, starting with the Navajo.
+
+### Findings from the Native research (21 December 2026)
+
+The Navajo dossier ([DIN]) and section 13 of the OKL, SDK and NYK dossiers were written for this section. Questions
+they leave for the design, none decided:
+
+- **Navajo.** Without Collier, do the six agencies merge, and where is the capital? The dossier proposes no merger
+  and Fort Defiance, since Window Rock was a Collier choice of 1933 [DIN] section 10. Thomas Dodge chaired the
+  council to 30 March 1936; does he still resign? Does Hoover's Congress pass the boundary act of 14 June 1934
+  (the 1930 and 1933 additions were signed under Hoover)? Should the Hopi be a small separate state? The Navajo
+  are a clear majority on the reservation but not in the five counties around it.
+- **The Five Tribes.** On 1 January 1936 the Cherokee had no chief in office and the Seminole one barely held, so the
+  Sequoyah nation cannot simply take "the chiefs in office". Candidates on record: Ben Dwight (Choctaw), Roley
+  Canard (Creek) and W. W. Hastings (Cherokee, out of Congress since January 1935); Douglas H. Johnston (Chickasaw)
+  was 79 and opposed Sequoyah in 1905 [OKL] section 13. The Tulsa and Sequoyah region leaves out Seminole County
+  (Wewoka, the Seminole core) and the Chickasaw lands around Ada, both in Central Oklahoma. Natives were 7.2
+  percent of the region's people in 1930.
+- **The Lakota.** The movement's home region, Pierre and the West River, holds Pierre, the state capital, which
+  lies east of the Missouri and outside the 1868 line; the region's people are about five-sixths settlers, and the
+  Black Hills had 522 Native residents [SDK] section 13. Either the Lakota movement takes a region drawn on the
+  West River reservations without Pierre, or Pierre moves to an East River region. The 1868 treaty's unceded
+  territory also covers Absaroka's Wyoming and Montana counties, so the collision with Absaroka is wider than the
+  Hills. The Dakota reservations east of the Missouri belong to the state treaty decision, not to this movement.
+- **The Haudenosaunee.** In 1936 there was no single government: the elected Seneca Nation, the Tonawanda chiefs and
+  three councils at Akwesasne stood beside the Grand Council at Onondaga. A restored Union is the likeliest patron,
+  since New York tried to take control of the Six Nations in 1930 and Canada had replaced the Grand River council
+  in 1924 [NYK] section 13. The territories are too small for a region.
 
 ## 9. Findings from the research pass
 
@@ -785,10 +865,55 @@ every dispute stake survived. Points that need a decision before building:
    Absaroka is ten Wyoming counties plus three or four in Montana; the Iron Range had no historical secession, only
    the grievance; Egypt is 27 counties.
 
-## 10. Next steps
+## 10. Questions from the 0.6 observer runs
+
+Open for 0.7. They come from the fourth 0.6 observer run (AI only, 1 January 1936 to December 1954, after the 0.6.0
+release), with the three earlier 0.6 runs where they agree. Each is a question with the evidence and the possible
+answers; none is decided.
+
+1. **The map never consolidates. What should a won dispute change?** In nineteen years no state was annexed and
+   only Toledo changed hands (to Michigan, November 1938). The capitulation guard and the one-year limit on state
+   wars keep 1936 to 1942 stable, as intended, but disputes are then won by war again and again with no lasting
+   effect: Michigan won the Green Bay islands three times and Pennsylvania the Lower Delaware twice. Possible
+   answers:
+   - a dispute won by war transfers its stake region (straightforward once the regions of section 6 exist);
+   - a state that capitulates a second or third time can be annexed;
+   - a dispute won by war stays closed for good instead of reopening after two years.
+2. **The Union Compact turns every dispute with a member into a continental war. Should it?** In the autumn of 1938
+   Washington state escalated the Columbia against Oregon, and Michigan the Toledo Strip against Ohio. Both defenders
+   were Compact members, so all 14 members and Washington joined: about 50 pairs of states at war. It still ended
+   within months, and Washington state even won the Columbia against the whole Compact. Possible answers:
+   - Compact members are not called into dispute wars;
+   - Washington arbitrates, or imposes an armistice, instead of fighting;
+   - a dispute between a member and an outsider goes to Washington first.
+3. **The proclaimed Union has nothing to pursue. What comes after the proclamation?** Washington proclaimed the
+   Union in July 1937, held 100 legitimacy almost to 1954, and never used its cores on every state. Possible answers:
+   - a reunification path after the proclamation: federation by consent, reintegration events, and a war goal on
+     states that reject it;
+   - Compact members join the Union by decision.
+4. **Demands for power never fire. Should extremist movements grow faster out of power, or are elections and coups
+   enough?** In three 0.6 runs no demand fired, even after the threshold for the far right and the Communist left
+   was lowered to 55. Extremist movements peak around 42 to 45 where they are out of power (the Communist left in
+   Oregon and New York, the veterans in Maryland). In the fourth run both extremist governments came by election
+   (Washington state communist in 1936, New Jersey fascist in 1940), and one more by coup (the fascists in New York,
+   July 1942).
+5. **Washington reaches 80 legitimacy too often. Retune it, or accept it?** It reached 80 in three of the four 0.6
+   runs, against the design target of "80 in very few" ([dynamics.md](dynamics.md) section 10). Possible answers:
+   retune legitimacy so that a proclamation is rare, or accept that one is likely and give the game after it more to
+   do (question 3).
+6. **Mexico and Canada never act. Should they have disputes?** The mod gives them no claims or war goals on any
+   state, and the base game's AI will not attack without one: Mexico starts non-aligned and Canada is in the Allies.
+   Possible answers: foreign disputes, such as Mexico and Texas over the Rio Grande, El Paso's Chamizal tract and the
+   revanchism of 1848, and perhaps one for Canada.
+
+## 11. Next steps
 
 1. Settle the findings in section 9.
-2. Design the six new secession movements, each tied to its regions.
+2. Design the six new secession movements, each tied to its regions. Drafted in [movements.md](movements.md),
+   "Secession movements (0.7)": Sequoyah keeps the Tulsa and Sequoyah region as drawn (section 8's redraw is not
+   needed); California gets a sixth region, the Far North, for Jefferson; Montana gets no Absaroka region.
 3. Research the Native nations (section 8): a Navajo dossier first, then the Five Tribes, the Lakota and the
    Haudenosaunee sections of their states' dossiers.
-4. Build the dispute stakes first (section 6), then the large states, one release, with an observer run after.
+4. Build the dispute stakes first (section 6; built, see there), then the large states (built, see the end of
+   section 5), one release, with an observer run after.
+5. Open: no dispute uses Metro East or St. Louis yet; the St. Louis quarrel needs an entry in `data/disputes.toml`.

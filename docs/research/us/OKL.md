@@ -262,6 +262,50 @@ Added in the regions pass (section 12), all opened and read:
 69. Federal Writers' Project, *Oklahoma: A Guide to the Sooner State* (1941); full text at the Internet Archive: https://archive.org/details/oklahomaguidetos00writrich
 70. Wikipedia, "List of regions of Oklahoma": https://en.wikipedia.org/wiki/List_of_regions_of_Oklahoma
 
+Added in the Five Tribes pass (section 13), all opened and read:
+
+71. OHS Encyclopedia, "Sequoyah Convention" (Richard Mize): https://www.okhistory.org/publications/enc/entry?entry=SE021
+72. OHS Encyclopedia, "Curtis Act (1898)" (M. Kaye Tatro): https://www.okhistory.org/publications/enc/entry?entry=CU006
+73. OHS Encyclopedia, "Allotment" (Clara Sue Kidwell): https://www.okhistory.org/publications/enc/entry?entry=AL011
+74. OHS Encyclopedia, "Cherokee (tribe)" (Rennard Strickland): https://www.okhistory.org/publications/enc/entry?entry=CH014
+75. OHS Encyclopedia, "Chickasaw" (James P. Pate): https://www.okhistory.org/publications/enc/entry?entry=CH033
+76. OHS Encyclopedia, "Choctaw (tribe)": https://www.okhistory.org/publications/enc/entry.php?entry=CH047
+77. OHS Encyclopedia, "Seminole (tribe)" (Andrew K. Frank): https://www.okhistory.org/publications/enc/entry.php?entry=SE011
+78. OHS Encyclopedia, "Creek (Mvskoke)": https://www.okhistory.org/publications/enc/entry?entry=CR006
+79. Wikipedia, "Muscogee Nation": https://en.wikipedia.org/wiki/Muscogee_Nation
+80. Wikipedia, "List of Principal Chiefs of the Cherokee": https://en.wikipedia.org/wiki/Principal_Chief_of_the_Cherokee_Nation
+81. OHS Encyclopedia, "Hastings, William Wirt": https://www.okhistory.org/publications/enc/entry?entry=HA051
+82. Wikipedia, "J. B. Milam": https://en.wikipedia.org/wiki/J._B._Milam
+83. Muscogee Nation, *Challenge Bowl 2026 Elementary Study Guide*, "Former Chiefs", pp. 28 to 29: https://www.muscogeenation.com/wp-content/uploads/2025/11/CB-SG-2026-EL-251112.pdf
+84. Bixby Historical Society, "Creek Nation Chief" (list of principal chiefs): https://bixbyhistoricalsociety.com/explore/area-history/creek-nation-chief/
+85. Wikipedia, "List of chiefs of the Seminoles": https://en.wikipedia.org/wiki/List_of_chiefs_of_the_Seminoles
+86. Wikipedia, "Alice Brown Davis": https://en.wikipedia.org/wiki/Alice_Brown_Davis
+87. Seminole Nation genealogy site, "Chili Fish", reproducing a *Pittsburgh Post-Gazette* report of 7 May 1931: https://seminolenation.genealogyvillage.com/chili_fish.htm
+88. OHS Encyclopedia, "Johnston, Douglas Henry" (Chad Williams): https://www.okhistory.org/publications/enc/entry?entry=JO014
+89. Wikipedia, "Douglas H. Johnston": https://en.wikipedia.org/wiki/Douglas_H._Johnston
+90. Wikipedia, "List of Choctaw chiefs": https://en.wikipedia.org/wiki/List_of_Choctaw_chiefs
+91. Choctaw Nation of Oklahoma, "List of Chiefs": https://www.choctawnation.com/about/history/chiefs/
+92. Choctaw Nation, Iti Fabvssa, "A New Chahta Homeland: A History by the Decade, 1930 to 1940": https://www.choctawnation.com/news/iti-fabvssa/a-new-chahta-homeland-a-history-by-the-decade-1930-1940/
+93. U.S. Bureau of the Census, *The Indian Population of the United States and Alaska, 1930* (1937): chapter 1, Table 8, "Indian population by counties: 1890 to 1930" (Oklahoma, p. 25), and chapter 2, "Indians by stock and tribe": https://www2.census.gov/library/publications/decennial/1930/population-indians/1930sr-indians-ch01.pdf , https://www2.census.gov/library/publications/decennial/1930/population-indians/1930sr-indians-ch02.pdf
+94. Wikipedia city articles, historical population tables (1930 figures): https://en.wikipedia.org/wiki/Ada,_Oklahoma , https://en.wikipedia.org/wiki/Tahlequah,_Oklahoma , https://en.wikipedia.org/wiki/Wewoka,_Oklahoma , https://en.wikipedia.org/wiki/Tishomingo,_Oklahoma , https://en.wikipedia.org/wiki/Atoka,_Oklahoma
+95. OHS Encyclopedia, "Freedmen" (Linda W. Reese): https://www.okhistory.org/publications/enc/entry.php?entry=FR016
+96. Wikipedia, "Trail of Tears": https://en.wikipedia.org/wiki/Trail_of_Tears
+97. OHS Encyclopedia, "Osage County" (Jon D. May): https://www.okhistory.org/publications/enc/entry?entry=OS004
+98. OHS Encyclopedia, "Osage" (Louis F. Burns): https://www.okhistory.org/publications/enc/entry?entry=OS001
+99. Wikipedia, "Osage Nation": https://en.wikipedia.org/wiki/Osage_Nation
+100. OHS Encyclopedia, "Ida Glenn Number One": https://www.okhistory.org/publications/enc/entry?entry=ID001
+101. OHS Encyclopedia, "Glenn Pool" (Bobby D. Weaver): https://www.okhistory.org/publications/enc/entry?entry=GL007
+102. Zitkala-Ša, Charles H. Fabens and Matthew K. Sniffen, *Oklahoma's Poor Rich Indians: An Orgy of Graft and Exploitation of the Five Civilized Tribes, Legalized Robbery* (Indian Rights Association, 1924), catalogue entry and summary: https://teachinglegalhistory.unl.edu/s/oer/item/1248
+103. OHS Encyclopedia, "Oklahoma Indian Welfare Act" (Brian F. Rader): https://www.okhistory.org/publications/enc/entry?entry=OK059
+104. OHS Encyclopedia, "American Indian Federation" (Marci Barnes Gracey): https://www.okhistory.org/publications/enc/entry.php?entry=AM006
+105. OHS Encyclopedia, "Rogers, William C.": https://www.okhistory.org/publications/enc/entry?entry=RO022
+106. Oklahoma Historical Society, "Tribal Governments" (learning page): https://www.okhistory.org/learn/government6
+107. Seminole Nation Museum, "Statehood and Beyond": https://seminolenationmuseum.org/history-seminole-nation-statehood-and-beyond/
+108. Wikipedia, "Will Rogers": https://en.wikipedia.org/wiki/Will_Rogers
+109. Wikipedia, "Robert L. Owen": https://en.wikipedia.org/wiki/Robert_L._Owen
+110. Wikipedia, "William G. Stigler": https://en.wikipedia.org/wiki/William_G._Stigler
+111. Bureau of Indian Affairs press release, "Buck Chosen Chief of Creeks; Two-Year Term Begins Today" (19 August 1955): https://www.bia.gov/node/9138
+
 Base game figures: Hearts of Iron IV, history/states/374-Oklahoma.txt.
 
 ## Verification
@@ -367,3 +411,184 @@ table's three county figures.
 - **Haskell**: Choctaw Nation, counted in Little Dixie only after 1966 [64]. Placed in Tulsa and Sequoyah with
   Muskogee.
 - **Le Flore and Latimer**: Little Dixie [64], next to Sequoyah County and Fort Smith. Placed in Red River Country.
+
+## 13. Native nations: the Five Tribes
+Five Tribes pass, 21 December 2026, for the Sequoyah movement in docs/design/movements.md and section 8 of
+docs/design/regions.md. Real history as of 1 January 1936 unless a line says what the lore changes. Under the lore
+Hoover is president to the end of 1935, so John Collier never becomes Commissioner of Indian Affairs, and the Indian
+Reorganization Act (1934) and the Oklahoma Indian Welfare Act (1936) never pass.
+
+### How the nations' governments were curtailed
+- **The Dawes Commission** was created by Congress in 1893, set up at Vinita in 1894 and then at Muskogee, and in
+  1896 was given power to compile the tribal rolls, which weakened the nations' control of their own citizenship [73].
+  The Choctaw and Chickasaw signed the Atoka Agreement in 1897; Chickasaw voters rejected it [75][76].
+- **The Curtis Act** (28 June 1898), sponsored by Senator Charles Curtis of Kansas, abolished the tribal courts, put
+  everyone in Indian Territory under federal law, required the president's approval of any tribal law passed after
+  1898, allowed towns to be surveyed and incorporated, and authorised new rolls [72]. It allowed allotment to go ahead
+  without the consent of the elected tribal governments [73], and set the end of those governments for 4 March 1906
+  [75].
+- **Allotment.** By 30 June 1916, 15,794,238 acres had been allotted to members of the Five Tribes. Homesteads were
+  protected for a term (21 years for Choctaw and Chickasaw, 25 for Cherokee, permanently for Seminole), but in 1908
+  restrictions were lifted for allottees of less than half Indian blood, and much land then went to tax sale and
+  private sale [73]. The Cherokee rolls listed 41,889 citizens and 4,420,068 acres were divided [74]. The Creek lost
+  more than two million acres [78][79]; by 1920 only about a fifth of Seminole land was still in Seminole hands [77].
+- **The Five Civilized Tribes Act** (26 April 1906) reversed the plan to terminate the nations: the Cherokee Nation
+  survived as a legal entity of government even though its land base was lost [74][79]. Its practical form was a
+  principal chief (governor for the Chickasaw) appointed by the president; the 1906 act was still the legal basis for
+  those appointments in 1955 [111]. From statehood to 1970 the Cherokee chief was a presidential appointee [74]; the
+  Chickasaw governor was appointed from 1907 until Overton James was elected in 1971 [75]; Choctaw chiefs were
+  elected again only from 1971 [76]. Many appointees served for a single day, to sign documents [80].
+- **What remained in 1936:** appointed chiefs; tribal property held in common, chiefly the Choctaw and Chickasaw coal
+  and asphalt lands kept out of allotment by the Atoka Agreement and not bought by the United States until 1948
+  [76]; the Osage mineral estate (below); claims against the United States (the Chickasaw were allowed to sue in the
+  Court of Claims in 1924) [89]; and unofficial councils such as the Choctaw Advisory Council of 1934 [92]. Section 7
+  calls the governments "dissolved around 1906"; the sources show they were curtailed, not abolished.
+
+### Chiefs and governors in January 1936
+| Nation | In office on 1 January 1936 | Notes |
+| --- | --- | --- |
+| Cherokee | **Nobody found.** Oliver P. Brewer was appointed on 26 May 1931; no end date is given [80] | W. W. Hastings was commissioned chief "for one day" by Franklin Roosevelt on 22 January 1936 [81]. Under the lore that commission never happens. Whether Brewer's 1931 appointment was more than a one-day commission is **(unverified)**; his identity with O. H. P. Brewer of Muskogee is **(unverified)** |
+| Muscogee (Creek) | **Roley Canard** of Wetumka, chief 1935 to 1939 and again in the 1940s [83][84] | The Nation's own list gives 1935 to 1939 and 1942 to 1950 [83]; the Bixby list marks him appointed [84]. A report that he was elected in September 1934, the first Creek election since 1899, was seen only in a search summary **(unverified)**. Predecessor Peter Ewing (1931) [83] |
+| Seminole | **Chili Fish**, 1935 to 1936, on one list only [85] | Alice Brown Davis, appointed by Harding in 1922, died in office at Wewoka on 21 June 1935; Fish succeeded her [86]. In 1931 Hoover named Fish chief for a day to sign a deed; Fish, who spoke no English, refused in protest at the closing of the Seminole boarding school and at the Indian Office's policies [87]. George Jones is listed for 1936 to 1946 [85]. Fish's 1935 to 1936 term is **(unverified)** beyond [85] |
+| Chickasaw | **Douglas H. Johnston**, governor 1898 to 1902 and 1904 to 1939 [88] | Born 13 October 1856 at Skullyville (the Wikipedia article says 16 October), died in office on 28 June 1939, buried at Tishomingo [88][89]. Kept in office by Theodore Roosevelt's appointment after 1906 [89]. Aged 79 in 1936. He opposed the Sequoyah movement in 1905 [71] |
+| Choctaw | **Ben Dwight**, appointed by Hoover [90] | 1929 to 1937 by the Nation's list [91], 1930 to 1936 by Wikipedia's [90]; succeeded by William Durant, appointed by Roosevelt [90]. He nominated the eleven members of the Choctaw Advisory Council on 5 June 1934 and attended its first meeting at Muskogee on 11 October 1934 [92]. Life dates **(unverified)** |
+
+Dwight was appointed by Hoover, so he stands unchanged in the lore. Johnston's dates are
+also untouched. Canard's and Fish's 1935 offices fall inside Hoover's lore term, so whether Hoover made the same
+choices is a design decision.
+
+### Population and land, 1930
+- **Native population.** Oklahoma had 92,725 Indians in 1930, 28% of all Indians in the United States but only 387
+  per 10,000 of the state's people (3.9%) [93]. This confirms section 1's unverified figure. Enumerated by tribe in
+  Oklahoma: Cherokee 40,904, Choctaw 16,641, Creek 8,607, Chickasaw 4,685, Seminole 1,789, together 72,626, or
+  78% of the state's Indians [93]. Main counties named by the census: Choctaw in McCurtain, Pittsburg, Bryan, Choctaw
+  and Le Flore; Creek in McIntosh, Hughes, Okmulgee and Okfuskee; Chickasaw in Johnston (829), Pontotoc (764) and
+  Bryan (611); Seminole in Seminole (1,521) and Hughes (120) [93]. The census itself warns that Oklahoma's Indian
+  counts swing with how far enumerators counted people of slight Indian descent [93].
+- **By region** (section 12), summing the census county table [93] against the county totals [62]: Tulsa and
+  Sequoyah 55,315 Indians (7.2% of the region, 59.7% of the state's Indians); Red River Country 24,749 (3.8%);
+  Central Oklahoma 8,739 (1.3%); Panhandle and Wheat Belt 3,921 (1.3%). The county figures count all Indians,
+  including the Osage, Quapaw and others in the north-east, not only the Five Tribes.
+- **Highest shares** were in the Cherokee hills: Adair 4,931 of 14,756 (33%), Cherokee 4,433 of 17,470 (25%),
+  Delaware 3,826 of 15,370 (25%), Mayes 3,487 of 17,883 (20%), Sequoyah 3,209 of 19,505 (16%) [62][93]. Elsewhere
+  the share was small: Muskogee 4,670 of 66,424 (7%), Tulsa 3,674 of 187,574 (2%), Seminole 2,423 of 79,621 (3%).
+  In 1900 the census had counted 52,500 Indians in Indian Territory [93]. Even in the movement's own region Native
+  people were a small minority by 1930, which confirms the "minority in their own former nations" line in
+  regions.md section 8.
+- **Towns (1930):** Muskogee 32,026 [27]; Okmulgee 17,097 (Creek capital) [63][79]; Ada 11,261; Wewoka 10,401
+  (Seminole seat); Tahlequah 2,495 (Cherokee); Atoka 1,856; Tishomingo 1,281 (Chickasaw capitol) [94][75];
+  Durant 7,463 [63].
+- **Nations and current regions.** Former national boundaries were not checked county by county, so this is by the
+  census's main counties [93] and is **(unverified)** at the edges. Cherokee and Creek: Tulsa and Sequoyah. Seminole:
+  Seminole County is in **Central Oklahoma**, with part of the Seminole population in Hughes (Tulsa and Sequoyah).
+  Chickasaw: Johnston, Marshall, Carter and Love in Red River Country; Pontotoc (Ada) and Garvin in Central
+  Oklahoma. Choctaw: Red River Country, except Haskell in Tulsa and Sequoyah.
+
+### The Sequoyah convention, 1905
+Cherokee Principal Chief W. C. Rogers and Choctaw Chief Green McCurtain called the convention in early July 1905
+at the urging of Cherokee citizen James A. Norman; an amended call added Creek Chief Pleasant Porter and Seminole
+Chief John F. Brown [71]. It met at the Hinton Theater, Muskogee, from 21 August 1905, with delegates chosen at
+mass meetings, and reconvened at South McAlester on 14 October [71]. Porter presided; Charles N. Haskell, a
+non-Native, was vice chair (for the Creek, since Porter held the chair); Creek poet Alexander Posey was secretary;
+the chiefs Rogers, McCurtain and Brown were vice presidents [71][18]. William H. Murray sat for the Chickasaw:
+Wikipedia says Governor Johnston appointed him while opposing the convention [18]; the Historical Society says
+only that he represented the Chickasaw, whose governor opposed the movement [71]. The constitution ran to about
+35,000 words and resembled the later state constitution [71]; Wikipedia gives Fort Gibson as the proposed capital
+[18] (the Historical Society entry names none). On 7 November 1905 it was approved 56,279 to 9,073 on a light
+turnout [71]. Who could vote is not stated in either source **(unverified)**. Congress would not consider the
+statehood bills of Rep. Arthur P. Murphy and Sen. Porter J. McCumber; Roosevelt asked for joint statehood in
+December 1905 [18][71].
+
+### Land and oil
+- **Glenn Pool** was found on 22 November 1905 on "the Creek allotment of Ida E. Glenn" [100]; it produced
+  43,520,000 barrels in 1907 and made Tulsa the state's oil city [101]. **The Greater Seminole field** was
+  discovered in 1923 and made a few Seminole who had kept their land wealthy [77] (section 3 dates the field to
+  1926 to 1927 [8], which is its boom).
+- **Guardianship and probate.** The Act of 27 May 1908 moved probate over Five Tribes estates from the Interior
+  Department to the county courts. The Indian Rights Association's 1924 report described the estates of minors,
+  heirs and "incompetents" being plundered by county judges, guardians, lawyers, bankers and merchants, and said
+  the state supreme court's protective rules were annulled on 10 July 1923 [102].
+- **The Osage** were not one of the Five Tribes. They bought their reservation and held it in fee simple [98]. It
+  was part of **Oklahoma Territory** under the Organic Act of 1890 and became Osage County, with Pawhuska as seat,
+  at statehood [97]; Wikipedia places it in Indian Territory [99], but the Historical Society entry is specific.
+  This confirms the movement design's unverified line. Allotment in 1906 to 1907 divided the land among 2,229
+  allottees, each with a headright, an equal share of the tribe's mineral interests, which the tribe kept in
+  common; the Osage were the first case of mineral rights separated from surface rights by federal law [98][99].
+  Royalties reached $30 million in 1923 [99]. The Depression made the Osage poor again [98]. The murders and the
+  1921 guardianship law are in section 9 [56].
+
+### Politics, 1929 to 1936 (real history)
+- **The IRA and Oklahoma.** Oklahoma's delegation held the 1934 Wheeler-Howard bill to be for reservation Indians
+  [103]; six of the act's nineteen sections did not apply to Oklahoma nations, after opposition from Native people
+  who wanted no return to tribal government and from non-Native landowners and the oil, timber and mining interests
+  [92][106].
+- **The Choctaw Advisory Council**, voted on 5 June 1934 at Old Goodland, met at Muskogee from 11 October 1934 with
+  Muriel H. Wright as secretary and William A. Durant and Victor M. Locke among its members; it worked as a de facto
+  legislature and helped shape the Oklahoma act [92].
+- **The American Indian Federation**, founded in June 1934 at Sapulpa under the Creek Joseph Bruner, demanded the
+  IRA's repeal, Collier's removal and the abolition of the Indian Office; Collier called it fascist for its links to
+  the right [104]. It wanted Indians treated as ordinary citizens, so it is not a Sequoyah ally.
+- **The Thomas-Rogers bill** was introduced by Sen. Elmer Thomas (S. 2047, 26 February 1935) and Rep. William C.
+  Rogers (H.R. 6234, 27 February 1935) [103]. Osage County opposed moving probate to the Interior Department and was dropped
+  from the bill; the act passed on 26 June 1936 [103]. Rep. William C. Rogers (1898 to 1983), chairman of House
+  Indian Affairs, is not the Cherokee chief W. C. Rogers of 1905 [105][71]. The Seminole re-established their
+  government in 1935 [107]; the Creek tribal towns of Kialegee, Thlopthlocco and Alabama-Quassarte later organised
+  under the 1936 act [78].
+- **Lore change.** With no Collier, no IRA and no Oklahoma act, the AIF has nothing to oppose, the Thomas-Rogers bill
+  dies in a deadlocked Congress, and probate stays with the county courts. The Choctaw council and the Seminole
+  revival of 1934 to 1935 arose in the IRA's wake; whether they happen without it is a design call.
+- **Native politicians.** W. W. Hastings (31 December 1866 to 8 April 1938), Cherokee Male Seminary graduate,
+  Cherokee national attorney 1907 to 1914, congressman 1915 to 1921 and 1923 to 3 January 1935, out of office in
+  1936 [81]. Robert L. Owen (1856 to 1947), Cherokee citizen, senator 1907 to 1925 [109]. William G. Stigler (1891 to
+  1952), Choctaw citizen, state senator 1924 to 1932 and a Guard lieutenant colonel in 1936 [110]. Patrick Hurley,
+  former Choctaw national attorney [13]; Clarence Tinker, Osage [42]. Will Rogers, Cherokee, died on 15 August 1935
+  and is not available [108].
+
+### Sensitive history
+- **Removal.** About 60,000 people of the Five Tribes were forced west between 1830 and 1850, with 13,200 to 16,700
+  deaths estimated; the Cherokee removal of 1838 under the minority Treaty of New Echota killed about 4,000 [96], more
+  than a quarter of the nation by the Historical Society's figure [74]. More than 4,000 enslaved people were taken
+  west with the nations [96].
+- **Freedmen.** The nations held about 10,000 slaves by 1861. The 1866 treaties raised the freedmen's citizenship;
+  the Chickasaw never adopted theirs and refused to fund their schools. 23,415 freedmen were eligible for allotment
+  when the rolls closed in 1907, and people of mixed descent were often enrolled only as freedmen [95]. After
+  statehood, Senate Bill One's definition of race by any African ancestry [55] put them under Jim Crow (an
+  inference from [55], not stated there for freedmen).
+- **Allotment fraud** and county-court guardianship (above) [102][73], and the Osage murders (section 9) [56].
+  Nearly all individual Cherokee land was lost, most Cherokee were destitute in the Depression, and more than half
+  left Oklahoma in these decades [74].
+- **Who opposed it:** Chili Fish's refusal of 1931 [87]; the Choctaw council [92]; the Indian Rights Association
+  report [102]; Redbird Smith's traditionalist resistance among the Cherokee [74].
+
+### Design notes (alt-history)
+- **Who leads a revived Sequoyah.** The appointed chiefs are weak leaders: the Cherokee had none, Johnston is 79 and
+  opposed Sequoyah in 1905, and Fish refused federal office. Best fits from the record: **Ben Dwight** (sitting
+  Choctaw chief with a working council), **W. W. Hastings** (Cherokee, out of Congress), **Roley Canard** (Creek).
+  Murray and Haskell's old coalition is the white wing; Murray is better kept as Oklahoma's strongman (section 2).
+- **Strengths:** a written constitution and a 1905 mandate; Glenn Pool and the Cherokee hills; Muskogee as capital.
+  **Weaknesses:** Native people were about 7% of the region; the land, the oil and the probate courts are in
+  non-Native hands; no armed force; the AIF and the Osage would oppose it.
+- **Region.** Tulsa and Sequoyah holds the Cherokee and Creek nations and 60% of the state's Indians, so it is the
+  right region. Two gaps to flag against the movement design: the **Seminole Nation (Seminole County, Wewoka) is in
+  Central Oklahoma**, not in the region the movement claims as Five Tribes country; and part of the Chickasaw Nation (Pontotoc
+  with Ada, and Garvin) is also in Central Oklahoma, outside the grade C Red River claim. Osage County sits in the region although it
+  was in Oklahoma Territory.
+- **Contradiction:** the movement design says the leaders are "the principal chiefs in office in 1936"; on 1 January
+  1936 the Cherokee office was empty and the Seminole office barely held, so that line needs rewording.
+
+### Verification
+1. Curtis Act provisions and date: confirmed [72]; 4 March 1906 end date: confirmed [75].
+2. 1906 Five Tribes Act kept the nations in limited form; presidential appointment of chiefs: confirmed [74][111].
+3. Cherokee chief on 1 January 1936: no one found; Hastings's one-day commission on 22 January 1936 confirmed [81].
+4. Creek chief Roley Canard, 1935 to 1939: confirmed by two lists [83][84]; 1934 election unverified.
+5. Seminole chief Chili Fish 1935 to 1936: one list only [85], unverified; Davis's death 21 June 1935 confirmed [86].
+6. Johnston governor 1904 to 1939: confirmed [88]; birth day differs between sources [88][89].
+7. Dwight appointed by Hoover: confirmed [90]; dates differ by source (1929 or 1930 to 1936 or 1937) [90][91].
+8. 1930 Indian population 92,725 and tribal figures: confirmed [93]; regional sums computed from [93][62].
+9. Sequoyah convention officers, dates and 56,279 to 9,073 vote: confirmed [71][18]; Fort Gibson as capital on [18]
+   only; who could vote unverified.
+10. Osage County in Oklahoma Territory: confirmed [97], against [99].
+11. Glenn Pool on a Creek allotment: confirmed [100]; Greater Seminole field 1923: confirmed [77].
+12. 1908 probate act and IRA report: confirmed from the catalogue summary [102], not the full text.
+13. IRA exclusion, AIF, Thomas-Rogers dates and OIWA passage: confirmed [92][103][104].
+14. Removal and freedmen figures: confirmed [95][96][74].
