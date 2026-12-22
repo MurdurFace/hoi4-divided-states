@@ -25,6 +25,12 @@ def build(c, union_states: list[int]) -> None:
     p = c.prefix
     legit = f"{p}_fed_legitimacy"
     usa = f"{p.upper()}_RESTORED_USA"
+    # Who the Compact can invite. It used to ask only states in no bloc, and in the first 0.9 run the bloc charters had
+    # taken forty states into regional leagues by mid-1938, so the Compact never passed six members. Now an ordinary
+    # member of an American league can be asked too, and leaves its league if it accepts; a league's leader and a
+    # state in a great power's faction cannot.
+    free = (f"OR = {{ is_in_faction = no AND = {{ is_faction_leader = no NOT = {{ is_in_faction_with = {FED} }} "
+            f"NOT = {{ any_country = {{ is_faction_leader = yes is_in_faction_with = PREV NOT = {{ {p}_is_state_nation = yes }} }} }} }} }}")
 
     def add(amount: float) -> str:
         return (f"if = {{ limit = {{ country_exists = {FED} }} {FED} = {{ add_to_variable = {{ var = {legit} value = {amount} }} "
@@ -75,7 +81,7 @@ def build(c, union_states: list[int]) -> None:
                f"NOT = {{ has_country_flag = {p}_compact_reinvite_wait }} }}\n"
                f"\t\tset_country_flag = {{ flag = {p}_compact_reinvite_wait value = 1 days = {s['reinvite_days']} }}\n"
                f"\t\tevery_country = {{ limit = {{ {p}_is_state_nation = yes has_country_flag = {p}_recognises_washington "
-               f"is_in_faction = no NOT = {{ tag = {FED} }} NOT = {{ has_country_flag = {p}_compact_declined }} }} "
+               f"{free} NOT = {{ tag = {FED} }} NOT = {{ has_country_flag = {p}_compact_declined }} }} "
                f"country_event = {{ id = {p}_compact.1 days = 1 }} }}\n\t}}\n}}\n"]
     c.emit(f"common/scripted_effects/{p}_federal_effects.txt", "\n".join(effects))
 
@@ -139,7 +145,7 @@ def build(c, union_states: list[int]) -> None:
            "\tgoals = {\n\t\tfaction_goal_a_military_base\n\t\tfaction_goal_the_atomic_race\n\t}\n"
            "\tdefault_rules = {\n\t\tchange_leader_rule_never\n\t}\n}\n")
     invites = (f"every_country = {{ limit = {{ {p}_is_state_nation = yes has_country_flag = {p}_recognises_washington "
-               f"is_in_faction = no NOT = {{ tag = {FED} }} }} country_event = {{ id = {p}_compact.1 }} }}")
+               f"{free} NOT = {{ tag = {FED} }} }} country_event = {{ id = {p}_compact.1 }} }}")
     dec += [f"\t{compact} = {{", "\t\ticon = generic_form_nation", f"\t\tallowed = {{ tag = {FED} }}",
             # Closed on the Commune path (docs/design/FED_tree.md section 3).
             f"\t\tavailable = {{ check_variable = {{ {legit} > {s['compact_threshold'] - 1} }} is_in_faction = no NOT = {{ has_country_flag = {p}_fed_no_compact }} }}",
@@ -237,7 +243,7 @@ def build(c, union_states: list[int]) -> None:
             f"\t\t\t{FED} = {{ add_political_power = 25 }}", f"\t\t\t{p}_fed_recognised = yes",
             # The Compact invites only once, when convened: in the second 0.6 run it stayed at four members while
             # thirteen more states recognised Washington. Now a state that recognises it later is invited at once.
-            f"\t\t\tif = {{ limit = {{ is_in_faction = no {FED} = {{ is_faction_leader = yes has_country_flag = {p}_compact_convened }} }} "
+            f"\t\t\tif = {{ limit = {{ {free} {FED} = {{ is_faction_leader = yes has_country_flag = {p}_compact_convened }} }} "
             f"country_event = {{ id = {p}_compact.1 days = 1 }} }}", "\t\t}",
             # The AI takes any decision with a weight above zero, so every survive and join state recognised Washington
             # within five days in the first 0.6 run. Now only restorers do it freely; others need a neighbour pressing
@@ -264,8 +270,11 @@ def build(c, union_states: list[int]) -> None:
                      "\t\tai_chance = { base = 50 modifier = { factor = 3 has_country_flag = dsa_agenda_restore } "
                      "modifier = { factor = 1.5 has_country_flag = dsa_agenda_survive } "
                      "modifier = { factor = 0.3 has_country_flag = dsa_agenda_expand } "
-                     "modifier = { factor = 0.3 has_country_flag = dsa_agenda_build_bloc } }",
-                     f"\t\ttrigger = {{ is_in_faction = no {FED} = {{ is_faction_leader = yes }} }}",
+                     "modifier = { factor = 0.3 has_country_flag = dsa_agenda_build_bloc } "
+                     f"modifier = {{ factor = {s['bloc_member_factor']} is_in_faction = yes }} }}",
+                     f"\t\ttrigger = {{ {free} {FED} = {{ is_faction_leader = yes }} }}",
+                     f"\t\tif = {{ limit = {{ is_in_faction = yes }} leave_faction = yes "
+                     f'log = "DSA-LOG [GetDateText] left its league for the Compact [ROOT.GetTag]" }}',
                      f"\t\t{FED} = {{ add_to_faction = ROOT }}", f"\t\t{add(s['joined'])}",
                      # Counted for admission to the Union (dsa_fed_offer_admission).
                      f"\t\tset_country_flag = {p}_compact_member", "\t}",
@@ -305,7 +314,7 @@ def build(c, union_states: list[int]) -> None:
         f"\t\tif = {{ limit = {{ has_country_flag = {p}_rejects_washington }} clr_country_flag = {p}_rejects_washington "
         f"if = {{ limit = {{ has_idea = {p}_sovereign_mandate_spirit }} remove_ideas = {p}_sovereign_mandate_spirit }} }}",
         f"\t\tset_country_flag = {p}_recognises_washington", f"\t\t{p}_fed_recognised = yes",
-        f"\t\tif = {{ limit = {{ is_in_faction = no {FED} = {{ is_faction_leader = yes has_country_flag = {p}_compact_convened }} }} "
+        f"\t\tif = {{ limit = {{ {free} {FED} = {{ is_faction_leader = yes has_country_flag = {p}_compact_convened }} }} "
         f"country_event = {{ id = {p}_compact.1 days = 1 }} }}", "\t}",
         "\toption = {", f"\t\tname = {p}_compact.4.b", "\t\tai_chance = { base = 70 }",
         f'\t\tlog = "DSA-LOG [GetDateText] refused Washington\'s envoys [ROOT.GetTag]"',
@@ -319,7 +328,7 @@ def build(c, union_states: list[int]) -> None:
               f' {p}_compact.4.a: "Recognise the Provisional Government."',
               f' {p}_compact.4.b: "Send them home with our respects."']
     c.loc += [f' {p}_compact.1.t: "The Union Compact"',
-              f' {p}_compact.1.d: "Washington has convened a Union Compact of the states that recognise it, and invites us to join: a common defence, a common market and, one day, a common government again. Joining binds us to Washington\'s wars and its hopes."',
+              f' {p}_compact.1.d: "Washington has convened a Union Compact of the states that recognise it, and invites us to join: a common defence, a common market and, one day, a common government again. Joining binds us to Washington\'s wars and its hopes, and a state in a regional league must leave it to join."',
               f' {p}_compact.1.a: "Join the Compact."',
               f' {p}_compact.1.b: "Not yet."',
               f' {p}_compact.2.t: "The Union Proclaimed in Washington"',
