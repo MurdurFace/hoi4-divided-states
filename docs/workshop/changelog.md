@@ -2,6 +2,24 @@
 
 Paste the newest entry into the Workshop change notes box when uploading.
 
+## 0.9.0 (draft, untested)
+
+- Georgia has its own focus tree, the third state to leave the shared one. Eugene Talmadge is in his last term,
+  ruling by proclamation with the Guard behind him, and four paths follow: Talmadge sets aside the third-term bar;
+  Russell's Regulars hold the primary, restore the treasurer and pay for Rivers's programme at home; the Black
+  Shirts, the Klan and General Moseley seize the Capitol, written as what they were; or Herndon's defenders, the mill
+  hands and the sharecroppers make a long, hard road to a commonwealth. Georgia must answer the mill towns two years
+  after the 1934 strike, with martial law or a textile board, and decide whether to open the ballot or entrench the
+  white primary. It can make Fort Benning its army school, build at Savannah and Candler Field, offer the Carolinas
+  and Tennessee a joint command for the 30th Division, and offer South Carolina a Savannah River Commission and
+  Tennessee a Chattanooga Compact, or press the 35th Parallel claim instead.
+- Georgia's leaders, advisors and generals are real people: Talmadge, Russell, Evans, Moseley and Herndon as leaders,
+  Rivers, George, Redwine, Woodruff, Dobbs, Arnall and others as advisors, Camp, Henry Russell, Hodges and Hunter in
+  the army and the air.
+- Six Georgia events: the Grass Roots Convention at Macon, the treasurer carried out of his office, the Gainesville
+  tornado, the end of Talmadge's term, the mills walking out again and the Herndon verdict, with the regents' purge
+  later in the decade.
+
 ## 0.8.0 (draft, untested)
 
 - Louisiana has its own focus tree, the second state to leave the shared one. Huey Long, back from the Capitol

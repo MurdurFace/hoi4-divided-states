@@ -1,0 +1,1268 @@
+# The Georgia focus tree, the third state tree. Design, sources and layout: docs/design/GRG_tree.md, citing
+# docs/research/us/GRG.md. Rules: docs/standards.md. The format is described at the top of data/focus/TEX.toml.
+#
+# Columns as Georgia sees them: the Governor's State 0-15, the Colour Line 17-21, the Mills and the Fields 23-31, the
+# kept economy 33-45 (moved 15) with Pine and Port 47-53, the kept military 57-67 (moved 21) with Home of the Infantry
+# 69-77, the kept foreign policy 81-94 (moved 32) with Capital of the South 96-101, the agendas 106-124 (moved 41).
+# Neighbours on a row stand at least two columns apart.
+
+[tree]
+id = "dsa_grg_tree"
+tag = "GRG"
+initial = "dsa_grg_last_term"
+hide = [
+	"dsa_old_claims",            # replaced by The 35th Parallel Claim
+]
+
+[[include]]
+root = "dsa_the_great_collapse"
+dx = 15
+
+[[include]]
+root = "dsa_the_guard_answers_to_the_state"
+dx = 21
+
+[[include]]
+root = "dsa_a_sovereign_state"
+dx = 32
+
+[[include]]
+root = "dsa_ag_weather_the_storm"
+dx = 41
+
+[[include]]
+root = "dsa_ag_keep_the_unions_forms"
+dx = 41
+
+[[include]]
+root = "dsa_ag_our_rightful_borders"
+dx = 41
+
+[[include]]
+root = "dsa_ag_lead_the_region"
+dx = 41
+
+[[include]]
+root = "dsa_ag_look_to_our_neighbours"
+dx = 41
+
+[opinion]
+dsa_grg_grass_roots = 10
+dsa_grg_antitoxin = -10
+dsa_grg_rayon = 15
+dsa_grg_capital_of_south = 10
+dsa_grg_old_hickory_pact = 25
+dsa_grg_savannah_commission = 25
+dsa_grg_chattanooga_pact = 25
+dsa_grg_kingfish = 15
+dsa_grg_fourth_corps_staff = 10
+
+[loc]
+dsa_tt_grg_disputes = "Our claims are pressed through the §YDisputes§! decisions. No focus takes territory."
+dsa_tt_grg_talmadge_home = "§YEugene Talmadge§! goes home to Sugar Creek."
+dsa_tt_grg_talmadge_out = "§YEugene Talmadge§! is put out of the Capitol."
+dsa_tt_grg_talmadge_flees = "§YEugene Talmadge§! flees Atlanta."
+dsa_tt_grg_moseley = "§YGeorge Van Horn Moseley§! becomes regent, unless Washington already has him in its service; then §YHiram Wesley Evans§! leads."
+dsa_tt_grg_entrenched_out = "Costs another §R5%§! stability if §YEntrenchment§! is in force."
+dsa_tt_grg_offer_hickory = "North Carolina, South Carolina and Tennessee each decide whether to accept."
+dsa_tt_grg_offer_savannah = "South Carolina decides whether to accept. The Savannah River dispute stays open."
+dsa_tt_grg_offer_chattanooga = "Tennessee decides whether to accept. The 35th Parallel dispute stays open."
+dsa_tt_grg_benning = "Washington may still claim §YFort Benning§! as federal property."
+dsa_tt_grg_far_right_up5 = "The far right rises by 5 in Georgia."
+dsa_tt_grg_civil_rights_up10 = "The civil rights movement rises by 10 in Georgia."
+dsa_tt_grg_sow_up5 = "Share Our Wealth rises by 5 in Georgia."
+dsa_tt_grg_southeast = "Alabama, Florida, Mississippi, North Carolina, South Carolina and Tennessee gain §G+10§! opinion of us."
+dsa_grg_grass_roots = "The Grass Roots Convention"
+dsa_grg_antitoxin = "Moseley's antitoxin speeches"
+dsa_grg_rayon = "Rayon at Rome"
+dsa_grg_capital_of_south = "Capital of the South"
+dsa_grg_old_hickory_pact = "Old Hickory's joint command"
+dsa_grg_savannah_commission = "Savannah River Commission"
+dsa_grg_chattanooga_pact = "Chattanooga Compact"
+dsa_grg_kingfish = "Talmadge and the Kingfish"
+dsa_grg_fourth_corps_staff = "The Fourth Corps Area"
+
+# ============================================================== THE GOVERNOR'S STATE ====
+
+[[focus]]
+id = "dsa_grg_last_term"
+name = "The Last Term"
+desc = "Eugene Talmadge has a year left of the second term the constitution allows him. The Union that limited his quarrels with Washington is gone, the legislature went home without passing a budget, and the Guard still takes his orders."
+icon = "GFX_goal_generic_national_unity"
+x = 7
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 50
+add_stability = 0.05
+"""
+
+# ---- The Governor's State (non-aligned): Talmadge, his Guard and the county unit ----
+
+[[focus]]
+id = "dsa_grg_three_dollar_tag"
+name = "The Three-Dollar Tag"
+desc = "When the legislature would not cut the car tag, the governor cut it to three dollars by proclamation, and every farmer with a Model T remembers it. Government by proclamation is popular where it counts, in the county unit votes."
+icon = "GFX_focus_generic_military_dictatorship"
+x = 1
+y = 1
+cost = 7
+requires = ["dsa_grg_last_term"]
+exclusive = ["dsa_grg_anti_talmadge_democrats", "dsa_grg_black_shirts", "dsa_grg_free_herndon"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 20
+modifier = { factor = 3 has_government = neutrality }
+"""
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.10 }
+dsa_movements_boost_neutrality = yes
+"""
+
+[[focus]]
+id = "dsa_grg_highway_board"
+name = "The Highway Board Under Guard"
+desc = "In the summer of 1933 Adjutant General Camp's Guardsmen occupied the Highway Department, and the governor ran it himself for a month while a federal court declined to stop him. Every board that resists can be dealt with the same way."
+icon = "GFX_goal_generic_political_pressure"
+x = 1
+y = 2
+cost = 7
+requires = ["dsa_grg_three_dollar_tag"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_political_power = 50
+add_popularity = { ideology = democratic popularity = -0.05 }
+"""
+
+[[focus]]
+id = "dsa_grg_spend_without_legislature"
+name = "Spend Without the Legislature"
+desc = "There is no appropriations act, so the governor writes his own. The state's revenue goes where he directs it, and the courts can rule on it afterwards if they like."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 1
+y = 3
+requires = ["dsa_grg_highway_board"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_political_power = 100
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_grg_public_service_commission"
+name = "The Public Service Commission"
+desc = "The elected commissioners would not cut Georgia Power's rates, so the governor removed them and appointed men who would. Cheaper light in the farmhouses buys a great deal of forgiveness."
+icon = "GFX_goal_generic_consumer_goods"
+x = 3
+y = 3
+requires = ["dsa_grg_highway_board"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 8
+reward = """
+add_political_power = 25
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_grg_no_third_term_bar"
+name = "No Third-Term Bar"
+desc = "The bar on a third term was written for a state inside a Union, the governor's friends say, and that state is gone. A proclamation suspends the primary until order is secure. Nobody in Atlanta expects the order to be secure soon."
+icon = "GFX_focus_AFG_revive_the_1923_constitution"
+x = 1
+y = 4
+requires = ["dsa_grg_spend_without_legislature"]
+filters = ["POLITICAL", "STABILITY"]
+available = """
+OR = {
+	has_government = neutrality
+	neutrality > 0.5
+}
+"""
+ai = 10
+reward = """
+set_politics = { ruling_party = neutrality elections_allowed = no }
+add_ideas = dsa_grg_governors_state_spirit
+"""
+
+[[focus]]
+id = "dsa_grg_redwine_senate"
+name = "Redwine's Senate"
+desc = "Charles Redwine was to be the governor's successor. Instead he will be his floor manager, and the General Assembly will meet when it is wanted and vote what it is given."
+icon = "GFX_goal_generic_trade"
+x = 1
+y = 5
+requires = ["dsa_grg_no_third_term_bar"]
+exclusive = ["dsa_grg_camps_guard"]
+filters = ["POLITICAL"]
+ai = 10
+reward = "add_ideas = dsa_grg_redwine_senate_spirit"
+
+[[focus]]
+id = "dsa_grg_camps_guard"
+name = "Camp's Guard"
+desc = "Lindley Camp's Guardsmen have done every hard thing the governor asked of them, from the Highway Department to the mill gates. Make them the state's police in all but name."
+icon = "GFX_focus_BRA_national_guard"
+x = 3
+y = 5
+requires = ["dsa_grg_no_third_term_bar"]
+exclusive = ["dsa_grg_redwine_senate"]
+filters = ["STABILITY", "WAR_SUPPORT"]
+ai = 6
+reward = "add_ideas = dsa_grg_camps_guard_spirit"
+
+# ---- The Regulars (democratic): Russell, Rivers and the constitution ----
+
+[[focus]]
+id = "dsa_grg_anti_talmadge_democrats"
+name = "The Anti-Talmadge Democrats"
+desc = "Georgia has one party and two factions, and the half of it that is not Talmadge's has a leader in Richard Russell, who balanced the budget in 1931 by cutting a hundred and two agencies to eighteen. The Regulars mean to govern under the constitution."
+icon = "GFX_focus_ARG_defense_and_democracy"
+x = 5
+y = 1
+cost = 7
+requires = ["dsa_grg_last_term"]
+exclusive = ["dsa_grg_three_dollar_tag", "dsa_grg_black_shirts", "dsa_grg_free_herndon"]
+filters = ["POLITICAL"]
+available = """
+OR = {
+	has_government = democratic
+	democratic > 0.25
+}
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = democratic }
+"""
+reward = """
+add_popularity = { ideology = democratic popularity = 0.10 }
+dsa_movements_boost_democratic = yes
+"""
+
+[[focus]]
+id = "dsa_grg_russell_reorganisation"
+name = "Russell's Reorganisation"
+desc = "Russell's Reorganization Act put the state's colleges under one Board of Regents and its departments under a handful of commissions. Finish the work, and a governor will need the legislature again to do anything at all."
+icon = "GFX_focus_CHL_endorse_the_constitution"
+x = 5
+y = 2
+cost = 7
+requires = ["dsa_grg_anti_talmadge_democrats"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_political_power = 50
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_grg_hold_the_primary"
+name = "Hold the Primary"
+desc = "The constitution says there will be a primary in September and a new governor in January. The Regulars will see that both happen, and that the county unit returns are counted where the newspapers can watch."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 5
+y = 3
+requires = ["dsa_grg_russell_reorganisation"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 5
+reward = """
+add_popularity = { ideology = democratic popularity = 0.05 }
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_grg_restore_the_treasurer"
+name = "Restore the Treasurer"
+desc = "George Hamilton was carried out of the Treasury in his chair. The legislature votes him back, passes an appropriations act, and tells the Guard whose orders it obeys."
+icon = "GFX_focus_generic_strike_at_democracy2"
+x = 7
+y = 3
+requires = ["dsa_grg_russell_reorganisation"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_political_power = -50
+add_stability = 0.05
+"""
+
+[[focus]]
+id = "dsa_grg_regulars_take_capitol"
+name = "The Regulars Take the Capitol"
+desc = "The primary is held, the unit votes are counted, and Talmadge, beaten, goes home to Sugar Creek rather than call out the Guard. A Regular takes the oath under the constitution the governor ignored."
+icon = "GFX_focus_ARG_alvears_democracy"
+x = 5
+y = 4
+requires = ["dsa_grg_hold_the_primary", "dsa_grg_restore_the_treasurer"]
+filters = ["POLITICAL", "STABILITY"]
+available = """
+OR = {
+	has_government = democratic
+	democratic > 0.5
+}
+"""
+ai = 5
+reward = """
+if = {
+	limit = { NOT = { has_government = democratic } }
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+}
+if = {
+	limit = { has_character = dsa_grg_eugene_talmadge }
+	retire_character = dsa_grg_eugene_talmadge
+}
+custom_effect_tooltip = dsa_tt_grg_talmadge_home
+add_ideas = dsa_grg_constitution_restored_spirit
+"""
+
+[[focus]]
+id = "dsa_grg_little_new_deal"
+name = "The Little New Deal"
+desc = "Ed Rivers promises a State Patrol, a seven-month school year, free schoolbooks and clinics in the country counties. Every one of them is popular, and there is no money in Washington to pay for any of them."
+icon = "GFX_goal_generic_consumer_goods"
+x = 5
+y = 5
+requires = ["dsa_grg_regulars_take_capitol"]
+filters = ["STABILITY"]
+ai = 5
+reward = "add_ideas = dsa_grg_rivers_programme_spirit"
+
+[[focus]]
+id = "dsa_grg_arnall_reforms"
+name = "Arnall's Reforms"
+desc = "Ellis Arnall, the young attorney general from Newnan, has the books on the highway contracts and a list of what the state owes its people: the poll tax repealed, the prisons out of the governor's hands, and a vote at eighteen."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 7
+y = 5
+requires = ["dsa_grg_regulars_take_capitol"]
+filters = ["POLITICAL", "STABILITY"]
+available = "date > 1939.1.1"
+ai = 5
+reward = """
+add_political_power = 100
+add_stability = 0.05
+recruit_character = dsa_grg_ellis_arnall
+"""
+
+# ---- The Georgia National State (fascist): the Black Shirts, the Klan and the general, written critically ----
+
+[[focus]]
+id = "dsa_grg_black_shirts"
+name = "The Black Shirts March Again"
+desc = "In 1930 the Order of Black Shirts paraded through Atlanta demanding that Black workers be thrown out of their jobs for unemployed whites. The Macon Telegraph called them what they were. Their veterans are back on the street."
+icon = "GFX_focus_ARG_support_radical_nationalism"
+x = 9
+y = 1
+cost = 7
+requires = ["dsa_grg_last_term"]
+exclusive = ["dsa_grg_three_dollar_tag", "dsa_grg_anti_talmadge_democrats", "dsa_grg_free_herndon"]
+filters = ["POLITICAL"]
+available = """
+OR = {
+	has_government = fascism
+	fascism > 0.08
+}
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = fascism }
+"""
+reward = """
+add_popularity = { ideology = fascism popularity = 0.10 }
+dsa_movements_boost_fascism = yes
+custom_effect_tooltip = dsa_tt_grg_far_right_up5
+hidden_effect = {
+	add_to_variable = { var = dsa_mv_far_right value = 5 }
+	clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+	dsa_movements_update_drift = yes
+}
+"""
+
+[[focus]]
+id = "dsa_grg_klan_courthouse"
+name = "The Klan's Courthouse Men"
+desc = "The Klan sold its Atlanta headquarters and has a fraction of the members it boasted in 1925, but Imperial Wizard Evans still knows which sheriffs, clerks and solicitors took the oath. They are the movement's road into every county seat."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 9
+y = 2
+cost = 7
+requires = ["dsa_grg_black_shirts"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = fascism popularity = 0.05 }
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_grg_general_at_biltmore"
+name = "The General at the Biltmore"
+desc = "General Moseley commands the regulars at McPherson and Benning and has opinions about immigrants, Jews and democracy that he does not yet say in public. The men around the Black Shirts have begun calling at his hotel."
+icon = "GFX_focus_generic_military_dictatorship"
+x = 9
+y = 3
+requires = ["dsa_grg_klan_courthouse"]
+filters = ["WAR_SUPPORT"]
+ai = 5
+reward = """
+add_war_support = 0.10
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_grg_national_state"
+name = "The Georgia National State"
+desc = "Regulars from McPherson hold the Capitol, and the governor who sent Guardsmen into other men's offices is carried out of his own. A military regency suspends the legislature, the courts and the primary, and calls it order."
+icon = "GFX_focus_CZE_unify_the_fascist_parties"
+x = 9
+y = 4
+requires = ["dsa_grg_general_at_biltmore"]
+filters = ["POLITICAL"]
+available = """
+OR = {
+	has_government = fascism
+	fascism > 0.4
+}
+"""
+ai = 5
+reward = """
+set_politics = { ruling_party = fascism elections_allowed = no }
+if = {
+	limit = {
+		NOT = { FED = { has_character = dsa_fed_george_van_horn_moseley } }
+		NOT = { has_character = dsa_grg_george_van_horn_moseley }
+	}
+	recruit_character = dsa_grg_george_van_horn_moseley
+}
+if = {
+	limit = { has_character = dsa_grg_george_van_horn_moseley }
+	promote_character = dsa_grg_george_van_horn_moseley
+}
+if = {
+	limit = { has_character = dsa_grg_eugene_talmadge }
+	retire_character = dsa_grg_eugene_talmadge
+}
+custom_effect_tooltip = dsa_tt_grg_talmadge_out
+custom_effect_tooltip = dsa_tt_grg_moseley
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_grg_antitoxin_speeches"
+name = "The Antitoxin Speeches"
+desc = "The regent tells the radio that fascism is the antitoxin to communism, and names the people he means to purge. The rallies cheer, decent men stop coming, and every democratic government on the continent takes note."
+icon = "GFX_focus_generic_strike_at_democracy3"
+x = 9
+y = 5
+requires = ["dsa_grg_national_state"]
+filters = ["WAR_SUPPORT"]
+ai = 3
+reward = """
+add_war_support = 0.10
+add_stability = -0.05
+every_country = {
+	limit = {
+		dsa_is_state_nation = yes
+		has_government = democratic
+		is_neighbor_of = ROOT
+	}
+	add_opinion_modifier = { target = ROOT modifier = dsa_grg_antitoxin }
+}
+"""
+
+[[focus]]
+id = "dsa_grg_regulars_at_mcpherson"
+name = "The Regulars at McPherson"
+desc = "The 22nd Infantry has garrisoned Fort McPherson since 1922. It becomes the regency's guard, and the Atlanta streets learn to step aside for it."
+icon = "GFX_goal_generic_allies_build_infantry"
+x = 11
+y = 5
+requires = ["dsa_grg_national_state"]
+filters = ["ARMY_XP", "MANPOWER"]
+ai = 5
+reward = """
+army_experience = 25
+add_manpower = 2000
+add_stability = -0.05
+"""
+
+# ---- The Workers' and Farmers' Commonwealth (communist): a long, very hard chain ----
+
+[[focus]]
+id = "dsa_grg_free_herndon"
+name = "Free Angelo Herndon"
+desc = "A Black organiser of nineteen led a march of the unemployed on the courthouse in 1932 and was sentenced to the chain gang under a law written against slave revolts. His case has made the handful of Atlanta Communists famous across the continent."
+icon = "GFX_focus_generic_red_flags"
+x = 13
+y = 1
+cost = 7
+requires = ["dsa_grg_last_term"]
+exclusive = ["dsa_grg_three_dollar_tag", "dsa_grg_anti_talmadge_democrats", "dsa_grg_black_shirts"]
+filters = ["POLITICAL"]
+available = """
+OR = {
+	has_government = communism
+	communism > 0.02
+}
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = communism }
+"""
+reward = """
+add_popularity = { ideology = communism popularity = 0.05 }
+dsa_movements_boost_communism = yes
+"""
+
+[[focus]]
+id = "dsa_grg_mill_hands_remember"
+name = "The Mill Hands Remember"
+desc = "Forty-four thousand Georgia mill hands walked out in September 1934, and the ones who went to the stockade at Fort McPherson have not forgotten who sent them. The organisers who come to the mill villages now are not from the United Textile Workers."
+icon = "GFX_focus_FIN_finnish_federation_of_trade_unions"
+x = 13
+y = 2
+cost = 7
+requires = ["dsa_grg_free_herndon"]
+filters = ["POLITICAL"]
+available = "date > 1936.7.1"
+ai = 5
+reward = "add_popularity = { ideology = communism popularity = 0.05 }"
+
+[[focus]]
+id = "dsa_grg_sharecroppers_locals"
+name = "The Sharecroppers' Locals"
+desc = "Two-thirds of Georgia's farmland is worked on shares, and only one Black farmer in eight owns the ground he ploughs. Union men from the Alabama locals cross the Chattahoochee at night."
+icon = "GFX_focus_DEN_schleswigian_farmers"
+x = 13
+y = 3
+requires = ["dsa_grg_mill_hands_remember"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.10 }
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_grg_davis_comes_home"
+name = "Davis Comes Home"
+desc = "Benjamin Davis Jr., the Dawson-born Harvard lawyer who defended Herndon and joined the party for it, left Atlanta for Harlem in 1935. He comes back to lead the defence of every organiser in a Georgia jail."
+icon = "GFX_focus_GER_proletarian_dictatorship"
+x = 15
+y = 3
+requires = ["dsa_grg_mill_hands_remember"]
+filters = ["POLITICAL"]
+available = "date > 1937.1.1"
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.10 }
+add_stability = -0.10
+recruit_character = dsa_grg_benjamin_davis
+"""
+
+[[focus]]
+id = "dsa_grg_workers_farmers_commonwealth"
+name = "The Workers' and Farmers' Commonwealth"
+desc = "The mills stop, the sharecroppers refuse the landlords' share, and the Guard, half of it mill hands' sons, will not fire. Talmadge leaves Atlanta by the back roads for Sugar Creek, and the councils proclaim a commonwealth from the Capitol steps."
+icon = "GFX_focus_ITA_workers_unions"
+x = 13
+y = 4
+requires = ["dsa_grg_sharecroppers_locals", "dsa_grg_davis_comes_home"]
+filters = ["POLITICAL"]
+available = """
+date > 1938.1.1
+OR = {
+	has_government = communism
+	communism > 0.4
+}
+"""
+ai = 5
+reward = """
+set_politics = { ruling_party = communism elections_allowed = no }
+if = {
+	limit = { has_character = dsa_grg_eugene_talmadge }
+	retire_character = dsa_grg_eugene_talmadge
+}
+custom_effect_tooltip = dsa_tt_grg_talmadge_flees
+"""
+
+[[focus]]
+id = "dsa_grg_break_the_county_unit"
+name = "Break the County Unit"
+desc = "One person, one vote, in the mill towns, the cities and the Black Belt alike. The courthouse rings that ran the counties for fifty years are broken, and their friends take to the woods."
+icon = "GFX_focus_NOR_a_resurgent_labor_movement"
+x = 13
+y = 5
+requires = ["dsa_grg_workers_farmers_commonwealth"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_ideas = dsa_workers_commonwealth_spirit
+add_stability = -0.05
+"""
+
+# ============================================================== THE COLOUR LINE ====
+
+[[focus]]
+id = "dsa_grg_county_unit_vote"
+name = "The County Unit Vote"
+desc = "The eight largest counties cast six unit votes each and the hundred and twenty-one smallest cast two. The poll tax, the literacy test and the white primary decide who votes at all. Every road out of this runs through a choice."
+icon = "GFX_goal_generic_political_pressure"
+x = 19
+y = 1
+requires = ["dsa_grg_last_term"]
+filters = ["POLITICAL"]
+ai = 8
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_grg_ten_thousand_names"
+name = "Ten Thousand Names"
+desc = "John Wesley Dobbs and the Atlanta Civic and Political League have set out to register ten thousand Black voters. Open the primary to them, repeal the poll tax and end the county unit, and accept what follows in the courthouses."
+icon = "GFX_focus_ARG_defense_and_democracy"
+x = 17
+y = 2
+requires = ["dsa_grg_county_unit_vote"]
+filters = ["POLITICAL", "STABILITY"]
+available = "NOT = { has_government = fascism }"
+ai_raw = """
+base = 3
+modifier = { factor = 3 has_government = democratic }
+"""
+reward = """
+add_ideas = dsa_franchise_restored_spirit
+add_stability = -0.05
+if = {
+	limit = { has_idea = dsa_grg_entrenchment_spirit }
+	add_stability = -0.05
+	remove_ideas = dsa_grg_entrenchment_spirit
+}
+custom_effect_tooltip = dsa_tt_grg_entrenched_out
+custom_effect_tooltip = dsa_tt_grg_civil_rights_up10
+hidden_effect = {
+	add_to_variable = { var = dsa_mv_civil_rights value = 10 }
+	clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+	dsa_movements_update_drift = yes
+}
+recruit_character = dsa_grg_john_wesley_dobbs
+custom_effect_tooltip = dsa_tt_bloc_backlash
+"""
+
+[[focus]]
+id = "dsa_grg_end_the_chain_gang"
+name = "End the Chain Gang"
+desc = "The convict lease ended in 1908 and the county chain gang took its place on the roads. The whole country saw it on the screen in 1932. Take the prisoners out of the counties' hands and off the roads."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 17
+y = 3
+requires = ["dsa_grg_ten_thousand_names"]
+filters = ["STABILITY"]
+ai = 3
+reward = """
+add_stability = 0.03
+add_political_power = -25
+"""
+
+[[focus]]
+id = "dsa_grg_anti_lynching_pledge"
+name = "The Anti-Lynching Pledge"
+desc = "Jessie Daniel Ames's association of Southern white women has gathered forty thousand signatures in Atlanta against the lie that lynching protects them. Put the state's name to their pledge, and the sheriffs on notice."
+icon = "GFX_goal_generic_propaganda"
+x = 19
+y = 2
+requires = ["dsa_grg_county_unit_vote"]
+filters = ["STABILITY"]
+available = "NOT = { has_government = fascism }"
+ai = 5
+reward = """
+add_stability = 0.05
+add_popularity = { ideology = democratic popularity = 0.03 }
+"""
+
+[[focus]]
+id = "dsa_grg_university_system"
+name = "The University System"
+desc = "One Board of Regents governs every state college from Athens to Statesboro, by Russell's act of 1931. Leave it to the regents, fund the laboratories at Georgia Tech, and keep the governor's hands off the faculty."
+icon = "GFX_focus_ARG_universidad_de_buenos_aires"
+x = 19
+y = 3
+requires = ["dsa_grg_anti_lynching_pledge"]
+filters = ["RESEARCH"]
+ai = 8
+reward = "add_ideas = dsa_grg_university_system_spirit"
+
+[[focus]]
+id = "dsa_grg_entrenchment"
+name = "Entrenchment"
+desc = "Write the white primary, the poll tax and the county unit into the law as permanent, and give the courthouse rings the means to enforce them. It is a programme of exclusion, and it will cost the state every family that takes the train north. No efficient state results from it."
+icon = "GFX_focus_usa_honor_the_confederacy"
+x = 21
+y = 2
+requires = ["dsa_grg_county_unit_vote"]
+filters = ["POLITICAL"]
+available = "NOT = { has_completed_focus = dsa_grg_ten_thousand_names }"
+ai = 1
+reward = """
+add_ideas = dsa_grg_entrenchment_spirit
+add_political_power = 50
+custom_effect_tooltip = dsa_tt_bloc_backlash
+"""
+
+[[focus]]
+id = "dsa_grg_purge_the_regents"
+name = "Purge the Regents"
+desc = "The governor says the dean of education at Athens wants to mix the races in a demonstration school. The regents say they have seen no evidence. One of them will have to give way."
+icon = "GFX_goal_generic_political_pressure"
+x = 21
+y = 3
+requires = ["dsa_grg_entrenchment"]
+filters = ["POLITICAL"]
+available = "date > 1940.1.1"
+ai = 1
+reward = "country_event = { id = dsa_grg.7 days = 1 }"
+
+# ============================================================== THE MILLS AND THE FIELDS ====
+
+[[focus]]
+id = "dsa_grg_mill_hands_of_1934"
+name = "The Mill Hands of 1934"
+desc = "Two years ago forty-four thousand Georgia mill hands struck. Pickets died at Trion and Augusta, four thousand Guardsmen held the mill towns, and the strike broke. The mills are running and nothing is settled."
+icon = "GFX_focus_ITA_workers_unions"
+x = 27
+y = 1
+requires = ["dsa_grg_last_term"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 12
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_grg_mill_martial_law"
+name = "Martial Law in the Mill Towns"
+desc = "Proclaim martial law in the mill counties again, as on 17 September 1934. Guardsmen at the gates, pickets to the stockade at Fort McPherson, and no union man on mill property."
+icon = "GFX_goal_generic_occupy_states_ongoing_war"
+x = 23
+y = 2
+requires = ["dsa_grg_mill_hands_of_1934"]
+exclusive = ["dsa_grg_textile_board"]
+filters = ["POLITICAL", "WAR_SUPPORT"]
+ai_raw = """
+base = 10
+modifier = { factor = 0.2 has_government = democratic }
+"""
+reward = """
+add_ideas = dsa_grg_mill_martial_law_spirit
+country_event = { id = dsa_grg.5 days = 7 }
+"""
+
+[[focus]]
+id = "dsa_grg_textile_board"
+name = "A State Textile Board"
+desc = "A board of three, one for the owners, one for the hands and one for the state, to rule on wages, the stretch-out and the blacklist. The owners will hate it a little less than a strike."
+icon = "GFX_goal_generic_improve_relations"
+x = 25
+y = 2
+requires = ["dsa_grg_mill_hands_of_1934"]
+exclusive = ["dsa_grg_mill_martial_law"]
+filters = ["STABILITY"]
+ai_raw = """
+base = 5
+modifier = { factor = 4 has_government = democratic }
+"""
+reward = """
+add_ideas = dsa_grg_textile_board_spirit
+add_political_power = -50
+country_event = { id = dsa_grg.5 days = 7 }
+"""
+
+[[focus]]
+id = "dsa_grg_five_cent_cotton"
+name = "Five-Cent Cotton"
+desc = "Cotton that fetched twenty-eight cents a pound in 1918 fetched under six in 1931, and the drought finished what the weevil started. Relief for the tenant counties is the price of quiet in them."
+icon = "GFX_focus_DEN_schleswigian_farmers"
+x = 27
+y = 2
+requires = ["dsa_grg_mill_hands_of_1934"]
+filters = ["STABILITY"]
+ai = 10
+reward = """
+add_political_power = -50
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_grg_diversify_the_fields"
+name = "Diversify the Fields"
+desc = "Peanuts, hogs, tobacco and pine: anything but another year of cotton on worn-out ground. The county agents go out, and the landlords grumble at the lean years before the turn."
+icon = "GFX_goal_generic_consumer_goods"
+x = 27
+y = 3
+requires = ["dsa_grg_five_cent_cotton"]
+filters = ["STABILITY"]
+ai = 8
+reward = "add_timed_idea = { idea = dsa_grg_diversified_fields_spirit days = 730 }"
+
+[[focus]]
+id = "dsa_grg_bibb_contracts"
+name = "Bibb's Uniform Contracts"
+desc = "Bibb Manufacturing's mills around Macon can turn out uniform cloth, webbing and netting as fast as the state can pay for it. Put the Guard in Georgia cotton."
+icon = "GFX_goal_generic_small_arms"
+x = 29
+y = 2
+requires = ["dsa_grg_mill_hands_of_1934"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+add_equipment_to_stockpile = { type = infantry_equipment amount = 1500 }
+add_equipment_to_stockpile = { type = support_equipment amount = 300 }
+"""
+
+[[focus]]
+id = "dsa_grg_rayon_at_rome"
+name = "Rayon at Rome"
+desc = "The Italians built the American Chatillon rayon plant outside Rome, and they would build more if Atlanta asked them. Their money comes with their politics, and their consul's good opinion."
+icon = "GFX_goal_generic_construct_civ_factory"
+x = 29
+y = 3
+requires = ["dsa_grg_bibb_contracts"]
+filters = ["INDUSTRY"]
+ai = 8
+reward = """
+if = {
+	limit = { 1166 = { is_controlled_by = ROOT } }
+	1166 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+}
+if = {
+	limit = { country_exists = ITA }
+	ITA = { add_opinion_modifier = { target = ROOT modifier = dsa_grg_rayon } }
+}
+"""
+
+[[focus]]
+id = "dsa_grg_woodruff_coca_cola"
+name = "Woodruff's Coca-Cola"
+desc = "Robert Woodruff has made a soda fountain syrup into the best-known name in the world. He has opinions about who should run Atlanta, and the bottlers to carry Georgia's name abroad."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 31
+y = 2
+requires = ["dsa_grg_mill_hands_of_1934"]
+filters = ["INDUSTRY"]
+ai = 8
+reward = """
+add_ideas = dsa_grg_coca_cola_spirit
+recruit_character = dsa_grg_robert_woodruff
+"""
+
+# ============================================================== PINE AND PORT ====
+
+[[focus]]
+id = "dsa_grg_herty_laboratory"
+name = "Herty's Laboratory"
+desc = "Dr. Herty's laboratory at Savannah has made newsprint from slash pine that grows in ten years where a spruce takes forty. Fund it properly, and the pine barrens become an industry."
+icon = "GFX_goal_generic_scientific_exchange"
+x = 47
+y = 3
+requires = ["dsa_charter_a_state_bank"]
+filters = ["RESEARCH", "INDUSTRY"]
+ai = 10
+reward = "add_tech_bonus = { name = dsa_grg_herty bonus = 0.5 uses = 1 category = industry }"
+
+[[focus]]
+id = "dsa_grg_union_bag_mill"
+name = "The Union Bag Mill"
+desc = "Union Bag and Paper's kraft mill on the Savannah River is the largest the company owns. Give it the land, the water and the railway spur it asks for, and its machines will run day and night."
+icon = "GFX_goal_generic_construct_civ_factory"
+x = 47
+y = 4
+requires = ["dsa_grg_herty_laboratory"]
+filters = ["INDUSTRY"]
+available = "date > 1936.7.1"
+ai = 10
+reward = """
+if = {
+	limit = { 1104 = { is_controlled_by = ROOT } }
+	1104 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_grg_savannah_foundry"
+name = "Savannah Machine and Foundry"
+desc = "The yard on the Savannah River has built and repaired ships since 1912. Lengthen its ways and it can build the coast guard Georgia will need."
+icon = "GFX_goal_generic_construct_naval_dockyard"
+x = 49
+y = 3
+requires = ["dsa_charter_a_state_bank"]
+filters = ["INDUSTRY", "NAVY_XP"]
+ai = 8
+reward = """
+if = {
+	limit = { 1104 = { is_controlled_by = ROOT } }
+	1104 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_grg_port_of_brunswick"
+name = "The Port of Brunswick"
+desc = "Brunswick's harbour is deep and quiet, and Savannah's rivals have long wanted it built up. Dredge the channel and berth a merchant fleet there."
+icon = "GFX_goal_generic_navy_doctrines_tactics"
+x = 49
+y = 4
+requires = ["dsa_grg_savannah_foundry"]
+filters = ["NAVY_XP"]
+ai = 6
+reward = """
+if = {
+	limit = { 1104 = { is_controlled_by = ROOT } }
+	1104 = { add_building_construction = { type = naval_base level = 1 province = 1480 instant_build = yes } }
+}
+add_equipment_to_stockpile = { type = convoy_1 amount = 10 }
+"""
+
+[[focus]]
+id = "dsa_grg_candler_field"
+name = "Candler Field"
+desc = "By 1930 only two airports in the country had more scheduled flights than Atlanta's. Eastern and Delta fly from it, and the state can build the hangars and the runway lights they want."
+icon = "GFX_focus_generic_aircraft_production"
+x = 51
+y = 3
+requires = ["dsa_charter_a_state_bank"]
+filters = ["AIR_XP", "RESEARCH"]
+ai = 8
+reward = """
+365 = { add_building_construction = { type = air_base level = 1 instant_build = yes } }
+add_tech_bonus = { name = dsa_grg_candler bonus = 0.5 uses = 1 category = air_equipment }
+"""
+
+[[focus]]
+id = "dsa_grg_marietta_plant"
+name = "A Bomber Plant at Marietta"
+desc = "There is flat land and labour enough north of Atlanta for an aircraft plant larger than any in the South. Build the runway first, and the builders will come."
+icon = "GFX_goal_generic_air_bomber"
+x = 51
+y = 4
+requires = ["dsa_grg_candler_field"]
+filters = ["RESEARCH", "AIR_XP"]
+available = "date > 1940.1.1"
+ai = 6
+reward = """
+365 = { add_building_construction = { type = air_base level = 1 instant_build = yes } }
+add_tech_bonus = { name = dsa_grg_marietta bonus = 0.5 uses = 1 category = cat_strategic_bomber }
+"""
+
+[[focus]]
+id = "dsa_grg_western_and_atlantic"
+name = "The Western and Atlantic"
+desc = "The state of Georgia owns the railway from Atlanta to Chattanooga, built before the Civil War and leased out ever since. Take it back in hand, double the track through the north-west and let Atlanta's yards work."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 53
+y = 3
+requires = ["dsa_charter_a_state_bank"]
+filters = ["INDUSTRY"]
+ai = 8
+reward = """
+365 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+if = {
+	limit = { 1166 = { is_controlled_by = ROOT } }
+	1166 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+"""
+
+# ============================================================== HOME OF THE INFANTRY ====
+
+[[focus]]
+id = "dsa_grg_benning_is_georgias"
+name = "Benning Is Georgia's"
+desc = "The Infantry School, its demonstration regiment, its tanks and its airfield sit in Muscogee and Chattahoochee counties, and the Army that built them has no money to come for them. Fort Benning now trains Georgia's army."
+icon = "GFX_goal_generic_army_doctrines"
+x = 73
+y = 1
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["ARMY_XP"]
+ai = 15
+reward = """
+army_experience = 25
+custom_effect_tooltip = dsa_tt_grg_benning
+"""
+
+[[focus]]
+id = "dsa_grg_30th_division"
+name = "The 30th Division at Macon"
+desc = "General Henry Russell commands Old Hickory from Macon, with Georgia's 121st and 122nd Infantry and regiments from three other states. Keep the headquarters and the staff, and Georgia's Guard becomes a division."
+icon = "GFX_focus_BRA_national_guard"
+x = 69
+y = 2
+requires = ["dsa_grg_benning_is_georgias"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = """
+army_experience = 15
+add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 }
+"""
+
+[[focus]]
+id = "dsa_grg_infantry_school_faculty"
+name = "The Infantry School Faculty"
+desc = "The instructors at Benning rewrote how the Army fights on foot, and their manuals are still on the shelves. Keep the faculty and the Infantry Board, and Georgia's doctrine is the best on the continent."
+icon = "GFX_goal_generic_army_doctrines"
+x = 71
+y = 2
+requires = ["dsa_grg_benning_is_georgias"]
+filters = ["RESEARCH", "ARMY_XP"]
+ai = 10
+reward = "add_doctrine_cost_reduction = { name = dsa_grg_infantry_school cost_reduction = 0.5 uses = 1 category = land_doctrine }"
+
+[[focus]]
+id = "dsa_grg_lawson_field"
+name = "Lawson Field"
+desc = "Benning's airfield has a grass strip and a few hangars. Pave it, and the army and the air service can train together."
+icon = "GFX_goal_generic_build_airforce"
+x = 73
+y = 2
+requires = ["dsa_grg_benning_is_georgias"]
+filters = ["AIR_XP"]
+ai = 8
+reward = """
+365 = { add_building_construction = { type = air_base level = 1 instant_build = yes } }
+air_experience = 15
+"""
+
+[[focus]]
+id = "dsa_grg_vinson_navy"
+name = "Vinson's Navy"
+desc = "Carl Vinson of Milledgeville wrote the law that rebuilt the old Navy, and he knows what a fleet costs better than any man alive. He will tell a state navy what to build first."
+icon = "GFX_goal_generic_build_navy"
+x = 75
+y = 2
+requires = ["dsa_state_navy"]
+filters = ["NAVY_XP", "RESEARCH"]
+ai = 6
+reward = """
+navy_experience = 25
+add_tech_bonus = { name = dsa_grg_vinson bonus = 0.5 uses = 1 category = naval_equipment }
+recruit_character = dsa_grg_carl_vinson
+"""
+
+[[focus]]
+id = "dsa_grg_hunter_comes_home"
+name = "Hunter Comes Home"
+desc = "Frank Hunter of Savannah shot down nine German aircraft in 1918 and has flown pursuit ships ever since. Bring him home from the Canal Zone to build Georgia's fighter squadrons."
+icon = "GFX_goal_generic_air_fighter"
+x = 77
+y = 2
+requires = ["dsa_state_air_service"]
+filters = ["AIR_XP", "RESEARCH"]
+ai = 8
+reward = """
+add_tech_bonus = { name = dsa_grg_hunter bonus = 0.5 uses = 1 category = light_fighter }
+recruit_character = dsa_grg_frank_hunter
+"""
+
+[[focus]]
+id = "dsa_grg_camps_hinesville_augusta"
+name = "Camps at Hinesville and Augusta"
+desc = "There is room in the pine flats at Hinesville and the sandhills at Augusta for camps that can train a division at a time. Build them before the war that needs them."
+icon = "GFX_goal_generic_position_armies"
+x = 69
+y = 3
+requires = ["dsa_grg_30th_division"]
+filters = ["MANPOWER", "ARMY_XP"]
+available = "date > 1940.1.1"
+ai = 8
+reward = """
+add_manpower = 2000
+army_experience = 20
+"""
+
+[[focus]]
+id = "dsa_grg_hodges_comes_home"
+name = "Hodges Comes Home"
+desc = "Courtney Hodges of Perry failed out of West Point, enlisted as a private and came back an officer. He taught at Benning and sat on the Infantry Board, and he is serving out in Washington State. Bring him home."
+icon = "GFX_goal_generic_army_doctrines"
+x = 71
+y = 3
+requires = ["dsa_grg_infantry_school_faculty"]
+filters = ["ARMY_XP"]
+ai = 8
+reward = """
+army_experience = 10
+recruit_character = dsa_grg_courtney_hodges
+"""
+
+[[focus]]
+id = "dsa_grg_24th_infantry"
+name = "The 24th Infantry"
+desc = "The 24th Infantry has served at Benning for years as a regiment of Black soldiers under white officers, doing the post's labour. Make it a fighting regiment of Georgia's army like any other, and answer to the counties that object."
+icon = "GFX_goal_generic_allies_build_infantry"
+x = 73
+y = 3
+requires = ["dsa_grg_benning_is_georgias"]
+filters = ["MANPOWER", "ARMY_XP"]
+available = """
+NOT = { has_government = fascism }
+NOT = { has_idea = dsa_grg_entrenchment_spirit }
+"""
+ai = 4
+reward = """
+add_manpower = 3000
+army_experience = 15
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_grg_test_platoon"
+name = "The Test Platoon"
+desc = "A platoon of volunteers at Lawson Field has jumped from aircraft with parachutes and come down ready to fight. Build a doctrine around them."
+icon = "GFX_goal_generic_build_airforce"
+x = 75
+y = 3
+requires = ["dsa_grg_lawson_field"]
+filters = ["ARMY_XP"]
+available = "date > 1940.8.1"
+ai = 6
+reward = """
+army_experience = 25
+add_doctrine_cost_reduction = { name = dsa_grg_test_platoon cost_reduction = 0.25 uses = 1 category = land_doctrine }
+"""
+
+# ============================================================== CAPITAL OF THE SOUTH ====
+
+[[focus]]
+id = "dsa_grg_capital_of_the_south"
+name = "Capital of the South"
+desc = "Every railway in the South seems to meet at Atlanta, the airlines fly from Candler Field, and the Army governed eight states from a headquarters in the city. Atlanta means to be the capital of more than Georgia."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 99
+y = 1
+requires = ["dsa_a_sovereign_state"]
+filters = ["POLITICAL"]
+ai = 12
+reward = """
+add_ideas = dsa_grg_capital_of_south_spirit
+every_country = {
+	limit = { OR = { tag = ALA tag = FLA tag = MSP tag = NCA tag = SCA tag = TEN } NOT = { has_war_with = ROOT } }
+	add_opinion_modifier = { target = ROOT modifier = dsa_grg_capital_of_south }
+}
+custom_effect_tooltip = dsa_tt_grg_southeast
+"""
+
+[[focus]]
+id = "dsa_grg_old_hickory"
+name = "Old Hickory's Four States"
+desc = "The 30th Division drew its regiments from Georgia, the Carolinas and Tennessee and kept its headquarters at Macon. Offer the other three a joint staff for the division and a pledge never to march against one another."
+icon = "GFX_goal_generic_military_deal"
+x = 97
+y = 2
+requires = ["dsa_grg_capital_of_the_south"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+every_country = {
+	limit = { OR = { tag = NCA tag = SCA tag = TEN } NOT = { has_war_with = ROOT } }
+	country_event = { id = dsa_grg.10 days = 1 }
+}
+custom_effect_tooltip = dsa_tt_grg_offer_hickory
+"""
+
+[[focus]]
+id = "dsa_grg_savannah_river_commission"
+name = "The Savannah River Commission"
+desc = "Georgia and South Carolina have argued over the islands and the mouth of the Savannah since 1797. Offer Columbia a joint commission for the harbour and the channel, before the argument is settled some other way."
+icon = "GFX_goal_generic_improve_relations"
+x = 99
+y = 2
+requires = ["dsa_grg_capital_of_the_south"]
+filters = ["POLITICAL"]
+ai = 8
+reward = """
+if = {
+	limit = { country_exists = SCA SCA = { NOT = { has_war_with = ROOT } } }
+	SCA = { country_event = { id = dsa_grg.11 days = 1 } }
+}
+custom_effect_tooltip = dsa_tt_grg_offer_savannah
+"""
+
+[[focus]]
+id = "dsa_grg_talmadge_and_kingfish"
+name = "Talmadge and the Kingfish"
+desc = "In 1935 Talmadge and Huey Long shared platforms against Washington, then fell out over who would lead the South. Long is still in Baton Rouge. An understanding with him would keep the Share Our Wealth clubs from organising against Atlanta, and let some of them in."
+icon = "GFX_goal_generic_alliance"
+x = 101
+y = 2
+requires = ["dsa_grg_capital_of_the_south"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+if = {
+	limit = { country_exists = LOU }
+	LOU = { add_opinion_modifier = { target = ROOT modifier = dsa_grg_kingfish } }
+	add_opinion_modifier = { target = LOU modifier = dsa_grg_kingfish }
+}
+custom_effect_tooltip = dsa_tt_grg_sow_up5
+hidden_effect = {
+	add_to_variable = { var = dsa_mv_share_our_wealth value = 5 }
+	clamp_variable = { var = dsa_mv_share_our_wealth min = 0 max = 100 }
+	dsa_movements_update_drift = yes
+}
+"""
+
+[[focus]]
+id = "dsa_grg_fourth_corps_area"
+name = "The Fourth Corps Area"
+desc = "The Army ran eight south-eastern states from one headquarters in Atlanta, and its staff officers and its maps are still in the city. Offer the Conference's members the same staff, under a Georgian chief."
+icon = "GFX_goal_generic_major_alliance"
+x = 97
+y = 3
+requires = ["dsa_grg_old_hickory", "dsa_convene_the_conference"]
+filters = ["POLITICAL", "ARMY_XP"]
+available = "is_faction_leader = yes"
+ai = 10
+reward = """
+army_experience = 15
+every_country = {
+	limit = {
+		is_in_faction_with = ROOT
+		NOT = { tag = ROOT }
+	}
+	add_war_support = 0.03
+	add_opinion_modifier = { target = ROOT modifier = dsa_grg_fourth_corps_staff }
+}
+"""
+
+[[focus]]
+id = "dsa_grg_chattanooga_compact"
+name = "The Chattanooga Compact"
+desc = "An 1818 survey left Georgia a mile short of the Tennessee River. Offer Nashville a bargain: Georgia stops pressing the old line, and Georgia's barges and trains pass through Chattanooga free."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 99
+y = 3
+requires = ["dsa_grg_capital_of_the_south"]
+exclusive = ["dsa_grg_35th_parallel_claim"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+if = {
+	limit = { country_exists = TEN TEN = { NOT = { has_war_with = ROOT } } }
+	TEN = { country_event = { id = dsa_grg.12 days = 1 } }
+}
+custom_effect_tooltip = dsa_tt_grg_offer_chattanooga
+"""
+
+[[focus]]
+id = "dsa_grg_35th_parallel_claim"
+name = "The 35th Parallel Claim"
+desc = "The line was meant to run on the 35th parallel, and the surveyors of 1818 set it a mile south. That mile holds the Tennessee River and the bend at Chattanooga, and Georgia has never accepted its loss."
+icon = "GFX_goal_generic_more_territorial_claims"
+x = 101
+y = 3
+requires = ["dsa_grg_capital_of_the_south"]
+exclusive = ["dsa_grg_chattanooga_compact"]
+filters = ["ANNEXATION"]
+available = "date > 1937.1.1"
+ai = 3
+reward = """
+add_ideas = dsa_prepared_claims_spirit
+custom_effect_tooltip = dsa_tt_grg_disputes
+"""

@@ -1,0 +1,348 @@
+# Events for the Georgia focus tree (data/focus/GRG.toml; docs/design/GRG_tree.md section 4). FROM is the country that
+# sent the event. Five are dated from game start (the convention, the treasurer, Gainesville, the term, the Herndon
+# verdict); the others come from focuses. The offers go to other nations, whose players always decide; ai_chance only
+# steers the AI. Movement strengths are the variables dsa_mv_<movement> (docs/design/movements.md).
+
+namespace = "dsa_grg"
+
+[[on_action]]
+hook = "on_startup"
+effect = """
+if = {
+	limit = { country_exists = GRG }
+	GRG = {
+		country_event = { id = dsa_grg.1 days = 28 }
+		country_event = { id = dsa_grg.2 days = 54 }
+		country_event = { id = dsa_grg.3 days = 96 }
+		country_event = { id = dsa_grg.4 days = 213 }
+		country_event = { id = dsa_grg.6 days = 481 }
+	}
+}
+"""
+
+# ---- The Grass Roots Convention: 29 January 1936 (GRG dossier sections 5, 6 and 13; sources 3, 75, 76) ----
+
+[[event]]
+n = 1
+title = "The Grass Roots Convention"
+desc = "Governor Talmadge promised ten thousand delegates at Macon, and about three thousand five hundred came. Kirby's Southern Committee paid for the halls and the bunting, and the newspapers in Atlanta are laughing. The men who did come want to know what the governor means to do with the South now that there is no Union to save it from."
+picture = "GFX_report_event_generic_rally"
+
+[[event.option]]
+name = "Ask the Southern governors to sit down together."
+ai_chance = 50
+effect = """
+every_country = {
+	limit = { OR = { tag = ALA tag = FLA tag = MSP tag = NCA tag = SCA tag = TEN } NOT = { has_war_with = ROOT } }
+	add_opinion_modifier = { target = ROOT modifier = dsa_grg_grass_roots }
+}
+"""
+
+[[event.option]]
+name = "Talmadge speaks for himself, and for the wool hats."
+ai_chance = 30
+effect = """
+add_popularity = { ideology = neutrality popularity = 0.05 }
+add_stability = -0.03
+"""
+
+[[event.option]]
+name = "Pack up the bunting and go home to the farm counties."
+ai_chance = 20
+effect = "add_political_power = 25"
+
+# ---- The treasurer is carried out: 24 February 1936 (GRG dossier sections 5 and 10; source 69) ----
+
+[[event]]
+n = 2
+title = "The Treasurer Is Carried Out"
+desc = "The legislature went home last year without voting an appropriations act, and Treasurer Hamilton and Comptroller General Harrison will not release a dollar of this year's revenue without one. The governor says the state cannot stop. Guardsmen are waiting in the Capitol corridor for his word."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Carry them out, chairs and all."
+ai_chance = 70
+effect = """
+add_political_power = 75
+add_stability = -0.05
+add_popularity = { ideology = democratic popularity = -0.03 }
+"""
+
+[[event.option]]
+name = "Wait for the courts."
+ai_chance = 30
+effect = """
+add_political_power = -25
+add_stability = 0.03
+"""
+
+# ---- Gainesville: 6 April 1936 (GRG dossier section 6; source 42) ----
+
+[[event]]
+n = 3
+title = "Gainesville"
+desc = "A tornado tore through the centre of Gainesville at half past eight this morning. The Cooper Pants factory came down on the women at their machines, and the courthouse square is rubble. More than two hundred are dead and sixteen hundred hurt. There is no Red Cross from Washington this year, and Hall County cannot bury its dead on its own."
+picture = "GFX_report_event_generic_funeral"
+
+[[event.option]]
+name = "The state pays for the relief."
+ai_chance = 50
+effect = """
+add_political_power = -50
+add_stability = 0.03
+"""
+
+[[event.option]]
+name = "Send the Guard to dig them out."
+ai_chance = 40
+effect = """
+add_political_power = -25
+add_war_support = 0.03
+"""
+
+[[event.option]]
+name = "Hall County must look after its own."
+ai_chance = 10
+effect = "add_stability = -0.05"
+
+# ---- The term runs out: 1 August 1936 (GRG dossier sections 1, 6 and 13; sources 10, 11, 77) ----
+
+[[event]]
+n = 4
+title = "The Term Runs Out"
+desc = "The constitution says no governor may serve a third term in a row, and the Democratic primary is five weeks away. Senator Russell has come home to fight the governor, Speaker Rivers wants the chair, and Talmadge's friends say the constitution was written for a Union that no longer exists."
+picture = "GFX_report_event_usa_election_generic"
+trigger = """
+has_government = neutrality
+has_character = dsa_grg_eugene_talmadge
+NOT = { has_completed_focus = dsa_grg_no_third_term_bar }
+"""
+
+[[event.option]]
+name = "Hold the primary, as the constitution says."
+ai_chance = 30
+effect = """
+add_stability = 0.05
+add_popularity = { ideology = democratic popularity = 0.05 }
+"""
+
+[[event.option]]
+name = "Redwine runs, and Talmadge runs Redwine."
+ai_chance = 50
+effect = """
+add_popularity = { ideology = neutrality popularity = 0.05 }
+add_political_power = 25
+"""
+
+[[event.option]]
+name = "Postpone the primary until the state is safe."
+ai_chance = 20
+effect = """
+add_political_power = 50
+add_stability = -0.10
+add_popularity = { ideology = democratic popularity = -0.05 }
+"""
+
+# ---- Labour Day, two years on (GRG dossier sections 5 and 13; sources 36, 37, 78) ----
+
+[[event]]
+n = 5
+title = "Labour Day, Two Years On"
+desc = "The mill whistles blew at Trion and LaGrange this morning and half the hands did not answer. They say the stretch-out is back, the wage cuts are back, and the men who went to Fort McPherson in 1934 are still blacklisted. The owners want the Guard at the gates by nightfall."
+picture = "GFX_report_event_generic_riot"
+
+[[event.option]]
+name = "The Guard clears the gates, and the pickets go to McPherson."
+ai_chance = 60
+effect = """
+add_stability = -0.05
+add_war_support = 0.05
+"""
+
+[[event.option]]
+name = "Bring the owners and the locals to the same table."
+ai_chance = 40
+effect = """
+if = {
+	limit = { has_completed_focus = dsa_grg_textile_board }
+	add_political_power = -25
+	add_stability = 0.03
+}
+else = {
+	add_political_power = -75
+}
+"""
+
+# ---- The Herndon verdict: 26 April 1937 (GRG dossier sections 5, 9 and 10; sources 16, 17, 60) ----
+
+[[event]]
+n = 6
+title = "The Herndon Verdict"
+desc = "There is no Supreme Court in Washington to hear Angelo Herndon's appeal, so the Supreme Court of Georgia must say for itself whether a young man who led a march of the unemployed in 1932 can be sent to the chain gang for twenty years under a law written against slave revolts. The whole country is watching Atlanta."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "The insurrection law stands."
+ai_chance = 60
+effect = """
+add_political_power = 25
+add_popularity = { ideology = communism popularity = -0.03 }
+subtract_from_variable = { var = dsa_mv_civil_rights value = 5 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Strike the law down and free him."
+ai_chance = 40
+effect = """
+add_stability = 0.03
+add_popularity = { ideology = democratic popularity = 0.03 }
+add_popularity = { ideology = communism popularity = 0.02 }
+"""
+
+# ---- The regents and the dean (GRG dossier sections 6, 9 and 13; sources 82, 83) ----
+
+[[event]]
+n = 7
+title = "The Regents and the Dean"
+desc = "The governor has told the Board of Regents that Dean Cocking of the College of Education means to mix the races in a demonstration school at Athens, and that President Pittman at Statesboro is no better. The regents have refused once. If they are replaced until they agree, the Southern Association says it will strike every white state college in Georgia from its list."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Replace the regents until they do as they are told."
+ai_chance = 60
+effect = """
+add_political_power = 50
+if = {
+	limit = { has_idea = dsa_grg_university_system_spirit }
+	remove_ideas = dsa_grg_university_system_spirit
+}
+add_timed_idea = { idea = dsa_grg_colleges_unaccredited_spirit days = 730 }
+"""
+
+[[event.option]]
+name = "Let the regents stand."
+ai_chance = 40
+effect = """
+add_political_power = -50
+add_stability = 0.03
+"""
+
+# ---- Offers to the neighbours (GRG dossier sections 4 and 8; sources 5, 26) ----
+
+[[event]]
+n = 10
+title = "Georgia Proposes a Joint Command for Old Hickory"
+desc = "The 30th Division drew its regiments from Georgia, the Carolinas and Tennessee, and its headquarters is still at Macon. Atlanta proposes that the four Guards keep a joint staff for the division, train together at Tybee and St. Simons, and pledge never to march against one another."
+picture = "GFX_report_event_generic_army"
+
+[[event.option]]
+name = "Keep Old Hickory together."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 60
+modifier = { factor = 1.5 has_country_flag = dsa_agenda_join_bloc }
+modifier = { factor = 0.5 dsa_ideology_differs_from_from = yes }
+modifier = { factor = 0.3 has_war_with = FROM }
+"""
+effect = """
+diplomatic_relation = { country = FROM relation = non_aggression_pact active = yes }
+add_opinion_modifier = { target = FROM modifier = dsa_grg_old_hickory_pact }
+FROM = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_grg_old_hickory_pact }
+	country_event = { id = dsa_grg.13 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "Our regiments answer to our own governor."
+ai_chance = 40
+effect = """
+add_war_support = 0.02
+FROM = { country_event = { id = dsa_grg.14 days = 1 } }
+"""
+
+[[event]]
+n = 11
+title = "Georgia Proposes a Savannah River Commission"
+desc = "Georgia and South Carolina have argued over the islands and the mouth of the Savannah since the Treaty of Beaufort, and before the Supreme Court as lately as 1923. Atlanta proposes a joint commission for the harbour and the channel, and a pledge that neither Guard will cross the river while it sits."
+picture = "GFX_report_event_generic_handshake"
+
+[[event.option]]
+name = "Agree to the commission."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 60
+modifier = { factor = 1.5 has_country_flag = dsa_agenda_survive }
+modifier = { factor = 0.5 dsa_ideology_differs_from_from = yes }
+modifier = { factor = 0.3 has_war_with = FROM }
+"""
+effect = """
+diplomatic_relation = { country = FROM relation = non_aggression_pact active = yes }
+add_opinion_modifier = { target = FROM modifier = dsa_grg_savannah_commission }
+FROM = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_grg_savannah_commission }
+	country_event = { id = dsa_grg.13 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "Georgia wants the river mouth, not a commission."
+ai_chance = 40
+effect = """
+add_war_support = 0.02
+FROM = { country_event = { id = dsa_grg.14 days = 1 } }
+"""
+
+[[event]]
+n = 12
+title = "Georgia Proposes a Chattanooga Compact"
+desc = "An 1818 survey put the line a mile short of the 35th parallel and left Georgia without a foot of the Tennessee River. Atlanta offers to stop pressing the old claim in return for free passage for Georgia's barges and trains through Chattanooga, and a pledge of peace on the line."
+picture = "GFX_report_event_generic_sign_treaty3"
+
+[[event.option]]
+name = "Sign the compact."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 60
+modifier = { factor = 1.5 has_country_flag = dsa_agenda_survive }
+modifier = { factor = 0.5 dsa_ideology_differs_from_from = yes }
+modifier = { factor = 0.3 has_war_with = FROM }
+"""
+effect = """
+diplomatic_relation = { country = FROM relation = non_aggression_pact active = yes }
+add_opinion_modifier = { target = FROM modifier = dsa_grg_chattanooga_pact }
+FROM = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_grg_chattanooga_pact }
+	country_event = { id = dsa_grg.13 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "The line is where the surveyors put it."
+ai_chance = 40
+effect = """
+add_war_support = 0.02
+FROM = { country_event = { id = dsa_grg.14 days = 1 } }
+"""
+
+[[event]]
+n = 13
+title = "Georgia's Offer Is Accepted"
+desc = "[From.GetName] has accepted Atlanta's proposal. The papers are signed, and the Guards on both sides have their orders to keep the peace."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "A good day's work for Atlanta."
+effect = "add_stability = 0.02"
+
+[[event]]
+n = 14
+title = "Georgia's Offer Is Refused"
+desc = "[From.GetName] has refused Atlanta's proposal. Its governor says Georgia is reaching for more than it has said."
+picture = "GFX_report_event_generic_sign_treaty2"
+
+[[event.option]]
+name = "Then we keep our own counsel."
+effect = "add_war_support = 0.02"
