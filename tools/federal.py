@@ -122,7 +122,8 @@ def build(c, union_states: list[int]) -> None:
     invites = (f"every_country = {{ limit = {{ {p}_is_state_nation = yes has_country_flag = {p}_recognises_washington "
                f"is_in_faction = no NOT = {{ tag = {FED} }} }} country_event = {{ id = {p}_compact.1 }} }}")
     dec += [f"\t{compact} = {{", "\t\ticon = generic_form_nation", f"\t\tallowed = {{ tag = {FED} }}",
-            f"\t\tavailable = {{ check_variable = {{ {legit} > {s['compact_threshold'] - 1} }} is_in_faction = no }}",
+            # Closed on the Commune path (docs/design/FED_tree.md section 3).
+            f"\t\tavailable = {{ check_variable = {{ {legit} > {s['compact_threshold'] - 1} }} is_in_faction = no NOT = {{ has_country_flag = {p}_fed_no_compact }} }}",
             "\t\tcost = 50", "\t\tfire_only_once = no",
             "\t\tcomplete_effect = {", f"\t\t\tcreate_faction_from_template = {tmpl}", "\t\t\tset_faction_rule = change_leader_rule_never", f"\t\t\tset_country_flag = {p}_compact_convened",
             f"\t\t\tset_country_flag = {{ flag = {p}_compact_reinvite_wait value = 1 days = {s['reinvite_days']} }}", f"\t\t\t{invites}", "\t\t}",
@@ -158,7 +159,8 @@ def build(c, union_states: list[int]) -> None:
     # 1937 and sat at 100 legitimacy until 1954 with nothing to spend it on. Now, once proclaimed, it spends
     # legitimacy to offer one state a year admission to the Union, and the state decides.
     same = " ".join(f"AND = {{ {FED} = {{ has_government = {i} }} has_government = {i} }}" for i in ("democratic", "fascism", "communism"))
-    eligible = (f"{p}_is_state_nation = yes NOT = {{ tag = {FED} }} has_war = no is_subject = no "
+    # Washington's own Member States (tools/washington.py) are eligible too: the ladder's last step.
+    eligible = (f"{p}_is_state_nation = yes NOT = {{ tag = {FED} }} has_war = no OR = {{ is_subject = no is_subject_of = {FED} }} "
                 f"NOT = {{ has_country_flag = {p}_admission_declined }} NOT = {{ has_country_flag = {p}_columbus_restoration }} "
                 f"OR = {{ AND = {{ is_in_faction_with = {FED} has_country_flag = {{ flag = {p}_compact_member days > {s['admit_member_days']} }} }} "
                 f"has_country_flag = {{ flag = {p}_recognises_washington days > {s['admit_recognised_days']} }} }} "
@@ -167,7 +169,9 @@ def build(c, union_states: list[int]) -> None:
     offer = f"country_event = {{ id = {p}_compact.3 days = 1 }}"
     dec += [f"\t{admit} = {{", "\t\ticon = generic_form_nation", f"\t\tallowed = {{ tag = {FED} }}",
             f"\t\tvisible = {{ has_country_flag = {p}_union_proclaimed }}",
-            f"\t\tavailable = {{ check_variable = {{ {legit} > {s['admit_threshold'] - 1} }} any_country = {{ {eligible} }} }}",
+            # Not under military rule (docs/design/FED.md section 10, question 3).
+            f"\t\tavailable = {{ check_variable = {{ {legit} > {s['admit_threshold'] - 1} }} NOT = {{ has_country_flag = {p}_fed_military_rule }} "
+            f"any_country = {{ {eligible} }} }}",
             "\t\tcost = 25", "\t\tfire_only_once = no", f"\t\tdays_re_enable = {s['admit_cooldown']}",
             "\t\tcomplete_effect = {",
             f"\t\t\tadd_to_variable = {{ var = {legit} value = -{s['admit_cost']} }}",
@@ -252,7 +256,7 @@ def build(c, union_states: list[int]) -> None:
           # Admission to the Union (dsa_fed_offer_admission). FROM is Washington.
           "\n".join(["country_event = {", f"\tid = {p}_compact.3", f"\ttitle = {p}_compact.3.t", f"\tdesc = {p}_compact.3.d",
                      "\tpicture = GFX_report_event_generic_parliament", "\tis_triggered_only = yes",
-                     f"\ttrigger = {{ country_exists = {FED} has_war = no is_subject = no }}",
+                     f"\ttrigger = {{ country_exists = {FED} has_war = no OR = {{ is_subject = no is_subject_of = {FED} }} }}",
                      "\toption = {", f"\t\tname = {p}_compact.3.a",
                      "\t\tai_chance = { base = 2 modifier = { add = 58 has_country_flag = dsa_agenda_restore } "
                      "modifier = { add = 15 OR = { has_country_flag = dsa_agenda_survive has_country_flag = dsa_agenda_join_bloc } } "

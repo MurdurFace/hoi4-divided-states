@@ -1,0 +1,1191 @@
+focus_tree = {
+	id = dsa_fed_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = FED
+		}
+	}
+	default = no
+	reset_on_civilwar = no
+	initial_show_position = { focus = dsa_fed_curtis_takes_the_oath }
+
+	shared_focus = dsa_the_great_collapse
+
+	focus = {
+		id = dsa_fed_curtis_takes_the_oath
+		icon = GFX_goal_generic_national_unity
+		x = 14
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			add_political_power = 25
+			custom_effect_tooltip = dsa_tt_fed_succession
+		}
+	}
+
+	focus = {
+		id = dsa_fed_hold_the_city
+		icon = GFX_goal_generic_fortify_city
+		x = 1
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_fed_curtis_takes_the_oath }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			1088 = { add_building_construction = { type = bunker level = 2 province = 3957 instant_build = yes } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 }
+		}
+	}
+
+	focus = {
+		id = dsa_fed_talks_at_annapolis
+		icon = GFX_goal_generic_improve_relations
+		x = 0
+		y = 2
+		cost = 7
+		prerequisite = { focus = dsa_fed_hold_the_city }
+		available = {
+			country_exists = MRY NOT = { has_war_with = MRY }
+		}
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			MRY = { country_event = { id = dsa_fed.3 days = 1 } }
+			custom_effect_tooltip = dsa_tt_fed_offer_mry
+		}
+	}
+
+	focus = {
+		id = dsa_fed_talks_at_alexandria
+		icon = GFX_goal_generic_improve_relations
+		x = 2
+		y = 2
+		cost = 7
+		prerequisite = { focus = dsa_fed_hold_the_city }
+		available = {
+			country_exists = VIR NOT = { has_war_with = VIR }
+		}
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			VIR = { country_event = { id = dsa_fed.4 days = 1 } }
+			custom_effect_tooltip = dsa_tt_fed_offer_vir
+		}
+	}
+
+	focus = {
+		id = dsa_fed_pay_the_troops
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 5
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_fed_curtis_takes_the_oath }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 25 }
+		completion_reward = {
+			set_country_flag = dsa_fed_treasury_open
+			add_to_variable = { var = dsa_fed_treasury value = 25 }
+			custom_effect_tooltip = dsa_tt_fed_treasury
+			if = { limit = { has_idea = dsa_fed_unpaid_army_spirit } remove_ideas = dsa_fed_unpaid_army_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_fed_a_london_loan
+		icon = GFX_goal_generic_dangerous_deal
+		x = 5
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_fed_pay_the_troops }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_to_variable = { var = dsa_fed_treasury value = 40 }
+			add_timed_idea = { idea = dsa_fed_foreign_creditors_spirit days = 730 }
+		}
+	}
+
+	focus = {
+		id = dsa_fed_amnesty_and_the_bonus
+		icon = GFX_goal_generic_consumer_goods
+		x = 8
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_fed_curtis_takes_the_oath }
+		mutually_exclusive = { focus = dsa_fed_public_inquiry focus = dsa_fed_the_army_was_right }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 2 has_country_flag = dsa_fed_path_constitutional }
+			modifier = { factor = 2 has_country_flag = dsa_fed_path_commune }
+		}
+		completion_reward = {
+			set_country_flag = dsa_fed_amnesty
+			add_stability = 0.05
+			dsa_movements_suppress_fascism = yes
+			if = { limit = { has_country_flag = dsa_fed_treasury_open } add_to_variable = { var = dsa_fed_treasury value = -20 } clamp_variable = { var = dsa_fed_treasury min = 0 max = 200 } }
+			if = { limit = { has_idea = dsa_fed_blood_on_pennsylvania_avenue_spirit } remove_ideas = dsa_fed_blood_on_pennsylvania_avenue_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_fed_public_inquiry
+		icon = GFX_goal_generic_political_pressure
+		x = 10
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_fed_curtis_takes_the_oath }
+		mutually_exclusive = { focus = dsa_fed_amnesty_and_the_bonus focus = dsa_fed_the_army_was_right }
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			set_country_flag = dsa_fed_inquiry
+			add_timed_idea = { idea = dsa_fed_public_inquiry_spirit days = 365 }
+			recruit_character = dsa_fed_pelham_glassford
+			if = { limit = { has_idea = dsa_fed_blood_on_pennsylvania_avenue_spirit } remove_ideas = dsa_fed_blood_on_pennsylvania_avenue_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_fed_the_army_was_right
+		icon = GFX_goal_generic_military_deal
+		x = 12
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_fed_curtis_takes_the_oath }
+		mutually_exclusive = { focus = dsa_fed_amnesty_and_the_bonus focus = dsa_fed_public_inquiry }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 5 has_country_flag = dsa_fed_path_army }
+			modifier = { factor = 5 has_country_flag = dsa_fed_path_directorate }
+		}
+		completion_reward = {
+			set_country_flag = dsa_fed_hurley
+			add_political_power = 75
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = dsa_fed_act_of_1886
+		icon = GFX_focus_ARG_defense_and_democracy
+		x = 16
+		y = 1
+		cost = 7
+		prerequisite = { focus = dsa_fed_curtis_takes_the_oath }
+		mutually_exclusive = { focus = dsa_fed_chief_justices_council focus = dsa_fed_councils_take_the_city focus = dsa_fed_military_administration focus = dsa_fed_plotters_find_their_general }
+		available = {
+			has_country_flag = dsa_fed_path_constitutional NOT = { has_country_flag = dsa_fed_hughes_council }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 30 }
+		completion_reward = {
+			add_to_variable = { var = dsa_fed_legitimacy value = 3 }
+			clamp_variable = { var = dsa_fed_legitimacy min = 0 max = 100 }
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_fed_chief_justices_council
+		icon = GFX_focus_ARG_the_clean_election
+		x = 18
+		y = 1
+		cost = 7
+		prerequisite = { focus = dsa_fed_curtis_takes_the_oath }
+		mutually_exclusive = { focus = dsa_fed_act_of_1886 focus = dsa_fed_councils_take_the_city focus = dsa_fed_military_administration focus = dsa_fed_plotters_find_their_general }
+		available = {
+			has_country_flag = dsa_fed_hughes_council
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 30 }
+		completion_reward = {
+			add_to_variable = { var = dsa_fed_legitimacy value = 5 }
+			clamp_variable = { var = dsa_fed_legitimacy min = 0 max = 100 }
+		}
+	}
+
+	focus = {
+		id = dsa_fed_rump_congress_confirms
+		icon = GFX_focus_ARG_alvears_democracy
+		x = 17
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_fed_act_of_1886 focus = dsa_fed_chief_justices_council }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			add_to_variable = { var = dsa_fed_legitimacy value = 3 }
+			clamp_variable = { var = dsa_fed_legitimacy min = 0 max = 100 }
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = dsa_fed_enfranchise_the_district
+		icon = GFX_focus_ARG_the_clean_election
+		x = 16
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_fed_rump_congress_confirms }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			add_popularity = { ideology = democratic popularity = 0.05 }
+			add_stability = -0.03
+			if = { limit = { has_idea = dsa_fed_disfranchised_city_spirit } remove_ideas = dsa_fed_disfranchised_city_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_fed_delegates_from_the_members
+		icon = GFX_goal_generic_major_alliance
+		x = 18
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_fed_rump_congress_confirms }
+		available = {
+			has_country_flag = dsa_compact_convened
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			add_to_variable = { var = dsa_fed_legitimacy value = 5 }
+			clamp_variable = { var = dsa_fed_legitimacy min = 0 max = 100 }
+		}
+	}
+
+	focus = {
+		id = dsa_fed_articles_of_reunion
+		icon = GFX_goal_generic_alliance
+		x = 18
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_fed_delegates_from_the_members }
+		available = {
+			check_variable = { dsa_fed_legitimacy > 49.99 }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			set_country_flag = dsa_fed_articles
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = dsa_fed_open_the_compact
+		icon = GFX_goal_generic_improve_relations
+		x = 18
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_fed_articles_of_reunion }
+		available = {
+			check_variable = { dsa_fed_legitimacy > 59.99 } is_faction_leader = yes has_country_flag = dsa_compact_convened
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			custom_effect_tooltip = dsa_tt_fed_open_compact
+			hidden_effect = { every_country = { limit = { dsa_is_state_nation = yes NOT = { tag = FED } is_in_faction = no NOT = { has_country_flag = dsa_compact_declined } } country_event = { id = dsa_compact.1 days = 1 } } }
+		}
+	}
+
+	focus = {
+		id = dsa_fed_government_of_the_united_states
+		icon = GFX_goal_generic_national_unity
+		x = 17
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_fed_enfranchise_the_district }
+		prerequisite = { focus = dsa_fed_open_the_compact }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			set_politics = { ruling_party = democratic elections_allowed = yes }
+			add_ideas = dsa_fed_union_government_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_fed_military_administration
+		icon = GFX_focus_generic_military_dictatorship
+		x = 22
+		y = 1
+		cost = 7
+		prerequisite = { focus = dsa_fed_curtis_takes_the_oath }
+		mutually_exclusive = { focus = dsa_fed_act_of_1886 focus = dsa_fed_chief_justices_council focus = dsa_fed_councils_take_the_city focus = dsa_fed_plotters_find_their_general }
+		available = {
+			has_country_flag = dsa_fed_path_army
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 30 }
+		completion_reward = {
+			add_political_power = 50
+			army_experience = 15
+			custom_effect_tooltip = dsa_tt_fed_cap
+		}
+	}
+
+	focus = {
+		id = dsa_fed_rebuild_the_general_staff
+		icon = GFX_goal_generic_army_doctrines
+		x = 21
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_fed_military_administration }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			army_experience = 25
+			set_country_flag = dsa_fed_general_staff
+			recruit_character = dsa_fed_hugh_drum
+		}
+	}
+
+	focus = {
+		id = dsa_fed_martial_law_in_the_district
+		icon = GFX_goal_generic_political_pressure
+		x = 23
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_fed_military_administration }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_stability = 0.10
+			add_popularity = { ideology = democratic popularity = -0.05 }
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = dsa_fed_cable_manila
+		icon = GFX_goal_generic_position_armies
+		x = 21
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_fed_rebuild_the_general_staff }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			country_event = { id = dsa_fed.2 days = 30 }
+		}
+	}
+
+	focus = {
+		id = dsa_fed_reclaim_the_bases
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		x = 23
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_fed_rebuild_the_general_staff }
+		available = {
+			NOT = { has_country_flag = dsa_fed_army_unpaid }
+		}
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			set_country_flag = dsa_fed_reclaim_bases
+			set_country_flag = dsa_fed_property_register
+			custom_effect_tooltip = dsa_tt_fed_reclaim
+		}
+	}
+
+	focus = {
+		id = dsa_fed_army_of_the_republic
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 22
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_fed_reclaim_the_bases }
+		available = {
+			NOT = { has_country_flag = dsa_fed_army_unpaid }
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_MANPOWER }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			add_ideas = dsa_fed_army_of_the_republic_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_fed_return_to_civilian_rule
+		icon = GFX_focus_ARG_defense_and_democracy
+		x = 22
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_fed_army_of_the_republic }
+		available = {
+			check_variable = { dsa_fed_legitimacy > 59.99 }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			clr_country_flag = dsa_fed_military_rule
+			set_country_flag = dsa_fed_path_constitutional
+			custom_effect_tooltip = dsa_tt_fed_cap_lifted
+			set_politics = { ruling_party = democratic elections_allowed = no }
+			recruit_character = dsa_fed_henry_stimson
+			promote_character = dsa_fed_henry_stimson
+			add_to_variable = { var = dsa_fed_legitimacy value = 5 }
+			clamp_variable = { var = dsa_fed_legitimacy min = 0 max = 100 }
+		}
+	}
+
+	focus = {
+		id = dsa_fed_councils_take_the_city
+		icon = GFX_focus_generic_red_flags
+		x = 26
+		y = 1
+		cost = 7
+		prerequisite = { focus = dsa_fed_curtis_takes_the_oath }
+		mutually_exclusive = { focus = dsa_fed_act_of_1886 focus = dsa_fed_chief_justices_council focus = dsa_fed_military_administration focus = dsa_fed_plotters_find_their_general }
+		available = {
+			has_country_flag = dsa_fed_path_commune
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 30 }
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.10 }
+			custom_effect_tooltip = dsa_tt_fed_no_compact
+		}
+	}
+
+	focus = {
+		id = dsa_fed_council_votes
+		icon = GFX_focus_ITA_workers_unions
+		x = 26
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_fed_councils_take_the_city }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			add_stability = 0.05
+			if = { limit = { has_idea = dsa_fed_disfranchised_city_spirit } remove_ideas = dsa_fed_disfranchised_city_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_fed_seize_the_treasury_building
+		icon = GFX_focus_GER_proletarian_dictatorship
+		x = 26
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_fed_council_votes }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			set_country_flag = dsa_fed_treasury_open
+			add_to_variable = { var = dsa_fed_treasury value = 30 }
+			add_stability = -0.05
+		}
+	}
+
+	focus = {
+		id = dsa_fed_fraternal_delegates
+		icon = GFX_focus_FIN_finnish_federation_of_trade_unions
+		x = 26
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_fed_seize_the_treasury_building }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			set_country_flag = dsa_fed_councils_open
+			custom_effect_tooltip = dsa_tt_fed_councils
+		}
+	}
+
+	focus = {
+		id = dsa_fed_a_union_of_workers_republics
+		icon = GFX_focus_NOR_a_resurgent_labor_movement
+		x = 26
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_fed_fraternal_delegates }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			set_country_flag = dsa_fed_workers_union_open
+			custom_effect_tooltip = dsa_tt_fed_workers_union
+		}
+	}
+
+	focus = {
+		id = dsa_fed_the_washington_commune
+		icon = GFX_focus_generic_red_flags
+		x = 26
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_fed_a_union_of_workers_republics }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			add_ideas = dsa_fed_commune_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_fed_plotters_find_their_general
+		icon = GFX_focus_generic_strike_at_democracy1
+		x = 29
+		y = 1
+		cost = 7
+		prerequisite = { focus = dsa_fed_curtis_takes_the_oath }
+		mutually_exclusive = { focus = dsa_fed_act_of_1886 focus = dsa_fed_chief_justices_council focus = dsa_fed_councils_take_the_city focus = dsa_fed_military_administration }
+		available = {
+			has_country_flag = dsa_fed_path_directorate
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 30 }
+		completion_reward = {
+			set_country_flag = dsa_fed_directorate
+			add_ideas = dsa_fed_directorate_spirit
+			custom_effect_tooltip = dsa_tt_fed_drain
+		}
+	}
+
+	focus = {
+		id = dsa_fed_the_khaki_shirts
+		icon = GFX_focus_CHL_mobilize_the_veteran_legionaries
+		x = 29
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_fed_plotters_find_their_general }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_MANPOWER }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			add_war_support = 0.10
+			add_manpower = 2000
+			add_stability = -0.05
+			recruit_character = dsa_fed_walter_waters
+		}
+	}
+
+	focus = {
+		id = dsa_fed_dissolve_the_rump_congress
+		icon = GFX_focus_generic_strike_at_democracy2
+		x = 29
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_fed_the_khaki_shirts }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			add_political_power = 100
+			add_to_variable = { var = dsa_fed_legitimacy value = -10 }
+			clamp_variable = { var = dsa_fed_legitimacy min = 0 max = 100 }
+		}
+	}
+
+	focus = {
+		id = dsa_fed_the_loyalty_boards
+		icon = GFX_focus_generic_strike_at_democracy3
+		x = 29
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_fed_dissolve_the_rump_congress }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			dsa_movements_suppress_democratic = yes
+			dsa_movements_suppress_communism = yes
+			add_stability = -0.05
+		}
+	}
+
+	focus = {
+		id = dsa_fed_reunion_by_decree
+		icon = GFX_goal_generic_territory_or_war
+		x = 29
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_fed_the_loyalty_boards }
+		available = {
+			date > 1937.1.1
+		}
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			set_country_flag = dsa_fed_decree
+			set_country_flag = dsa_fed_property_register
+			custom_effect_tooltip = dsa_tt_fed_decree
+		}
+	}
+
+	focus = {
+		id = dsa_fed_american_national_directorate
+		icon = GFX_focus_CZE_unify_the_fascist_parties
+		x = 29
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_fed_reunion_by_decree }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			add_ideas = dsa_fed_national_directorate_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_fed_the_old_flag
+		icon = GFX_goal_generic_propaganda
+		x = 35
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_fed_curtis_takes_the_oath }
+		available = {
+			date > 1937.1.1
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			add_to_variable = { var = dsa_fed_legitimacy value = 2 }
+			clamp_variable = { var = dsa_fed_legitimacy min = 0 max = 100 }
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_fed_recover_the_gold
+		icon = GFX_focus_GER_the_swiss_gold
+		x = 33
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_fed_the_old_flag }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			set_country_flag = dsa_fed_gold_claims
+			custom_effect_tooltip = dsa_tt_fed_gold
+		}
+	}
+
+	focus = {
+		id = dsa_fed_a_federal_dollar
+		icon = GFX_focus_CHL_strengthen_the_central_bank
+		x = 33
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_fed_recover_the_gold }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			set_country_flag = dsa_fed_dollar
+			add_ideas = dsa_fed_federal_dollar_spirit
+			custom_effect_tooltip = dsa_tt_fed_dollar
+		}
+	}
+
+	focus = {
+		id = dsa_fed_recognition_from_london
+		icon = GFX_focus_ARG_american_allyship
+		x = 35
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_fed_the_old_flag }
+		available = {
+			country_exists = ENG
+		}
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			ENG = { country_event = { id = dsa_fed.5 days = 1 } }
+			custom_effect_tooltip = dsa_tt_fed_offer_eng
+		}
+	}
+
+	focus = {
+		id = dsa_fed_reconstruction_finance
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 35
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_fed_the_old_flag }
+		prerequisite = { focus = dsa_charter_a_state_bank }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			set_country_flag = dsa_fed_meyer
+			1088 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_fed_naval_research_laboratory
+		icon = GFX_goal_generic_radar
+		x = 37
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_fed_the_old_flag }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			add_tech_bonus = { name = dsa_fed_naval_research_laboratory bonus = 1.0 uses = 1 category = electronics }
+		}
+	}
+
+	focus = {
+		id = dsa_fed_bureau_of_standards
+		icon = GFX_goal_generic_scientific_exchange
+		x = 37
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_fed_naval_research_laboratory }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			add_tech_bonus = { name = dsa_fed_bureau_of_standards bonus = 0.5 uses = 1 category = industry }
+			add_tech_bonus = { name = dsa_fed_bureau_of_standards bonus = 0.5 uses = 1 category = electronics }
+		}
+	}
+
+	focus = {
+		id = dsa_fed_the_war_department
+		icon = GFX_goal_generic_army_doctrines
+		x = 43
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = dsa_fed_the_district_guard
+		icon = GFX_focus_BRA_national_guard
+		x = 41
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_fed_the_war_department }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			add_manpower = 3000
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 500 }
+		}
+	}
+
+	focus = {
+		id = dsa_fed_regulars_at_fort_myer
+		icon = GFX_goal_generic_cavalry
+		x = 43
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_fed_the_war_department }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			army_experience = 15
+			add_tech_bonus = { name = dsa_fed_regulars_at_fort_myer bonus = 0.5 uses = 1 category = recon_tech }
+		}
+	}
+
+	focus = {
+		id = dsa_fed_bolling_field
+		icon = GFX_goal_generic_build_airforce
+		x = 45
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_fed_the_war_department }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			air_experience = 15
+			1088 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = dsa_fed_the_army_war_college
+		icon = GFX_goal_generic_army_doctrines
+		x = 40
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_fed_the_district_guard }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = dsa_fed_the_army_war_college bonus = 0.5 uses = 1 category = land_doctrine }
+		}
+	}
+
+	focus = {
+		id = dsa_fed_guns_from_the_navy_yard
+		icon = GFX_goal_generic_army_artillery
+		x = 42
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_fed_regulars_at_fort_myer }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = dsa_fed_guns_from_the_navy_yard bonus = 0.5 uses = 1 category = artillery }
+			1088 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_fed_pursuit_aviation
+		icon = GFX_goal_generic_air_fighter
+		x = 44
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_fed_bolling_field }
+		mutually_exclusive = { focus = dsa_fed_bombardment_aviation }
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = dsa_fed_pursuit_aviation bonus = 0.5 uses = 2 category = light_fighter }
+		}
+	}
+
+	focus = {
+		id = dsa_fed_bombardment_aviation
+		icon = GFX_goal_generic_air_bomber
+		x = 46
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_fed_bolling_field }
+		mutually_exclusive = { focus = dsa_fed_pursuit_aviation }
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_tech_bonus = { name = dsa_fed_bombardment_aviation bonus = 0.5 uses = 2 category = tactical_bomber }
+		}
+	}
+
+	focus = {
+		id = dsa_fed_the_potomac_line
+		icon = GFX_goal_generic_defence
+		x = 40
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_fed_the_army_war_college }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			1088 = { add_building_construction = { type = bunker level = 2 province = 3957 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = dsa_fed_stark_at_the_bureau_of_ordnance
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		x = 42
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_fed_guns_from_the_navy_yard }
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_RESEARCH }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			navy_experience = 15
+			add_tech_bonus = { name = dsa_fed_stark_at_the_bureau_of_ordnance bonus = 0.5 uses = 1 category = naval_doctrine }
+		}
+	}
+
+	focus = {
+		id = dsa_fed_envoys_to_every_capital
+		icon = GFX_goal_generic_improve_relations
+		x = 52
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			add_political_power = 25
+			add_to_variable = { var = dsa_fed_legitimacy value = 2 }
+			clamp_variable = { var = dsa_fed_legitimacy min = 0 max = 100 }
+		}
+	}
+
+	focus = {
+		id = dsa_fed_federal_property_register
+		icon = GFX_goal_generic_more_territorial_claims
+		x = 49
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_fed_envoys_to_every_capital }
+		available = {
+			date > 1937.1.1
+		}
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 0.3 has_country_flag = dsa_fed_path_constitutional }
+		}
+		completion_reward = {
+			set_country_flag = dsa_fed_property_register
+			custom_effect_tooltip = dsa_tt_fed_property
+		}
+	}
+
+	focus = {
+		id = dsa_fed_the_right_of_appeal
+		icon = GFX_goal_generic_defence
+		x = 51
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_fed_envoys_to_every_capital }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			set_country_flag = dsa_fed_appeals_open
+			custom_effect_tooltip = dsa_tt_fed_appeals
+		}
+	}
+
+	focus = {
+		id = dsa_fed_the_compacts_charter
+		icon = GFX_goal_generic_major_alliance
+		x = 53
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_fed_envoys_to_every_capital }
+		available = {
+			has_country_flag = dsa_compact_convened is_faction_leader = yes
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			add_to_variable = { var = dsa_fed_legitimacy value = 3 }
+			clamp_variable = { var = dsa_fed_legitimacy min = 0 max = 100 }
+			every_country = { limit = { is_in_faction_with = ROOT NOT = { tag = ROOT } } add_opinion_modifier = { target = ROOT modifier = dsa_fed_compact_charter } }
+		}
+	}
+
+	focus = {
+		id = dsa_fed_ottawa_and_mexico_city
+		icon = GFX_focus_ARG_pan_american_cooperation
+		x = 55
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_fed_envoys_to_every_capital }
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			if = { limit = { country_exists = CAN } CAN = { add_opinion_modifier = { target = ROOT modifier = dsa_fed_good_neighbour } } }
+			if = { limit = { country_exists = MEX } MEX = { add_opinion_modifier = { target = ROOT modifier = dsa_fed_good_neighbour } } }
+			add_to_variable = { var = dsa_fed_legitimacy value = 2 }
+			clamp_variable = { var = dsa_fed_legitimacy min = 0 max = 100 }
+		}
+	}
+
+	focus = {
+		id = dsa_fed_the_old_treaties
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 51
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_fed_the_right_of_appeal }
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_political_power = 25
+			add_to_variable = { var = dsa_fed_legitimacy value = 2 }
+			clamp_variable = { var = dsa_fed_legitimacy min = 0 max = 100 }
+		}
+	}
+
+	focus = {
+		id = dsa_fed_the_member_states
+		icon = GFX_goal_generic_alliance
+		x = 53
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_fed_the_compacts_charter }
+		available = {
+			check_variable = { dsa_fed_legitimacy > 59.99 }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			set_country_flag = dsa_fed_member_states_open
+			custom_effect_tooltip = dsa_tt_fed_member_states
+		}
+	}
+
+	focus = {
+		id = dsa_fed_a_common_defence
+		icon = GFX_goal_generic_military_deal
+		x = 55
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_fed_the_compacts_charter }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			army_experience = 15
+			every_country = { limit = { is_in_faction_with = ROOT NOT = { tag = ROOT } } add_stability = 0.05 }
+		}
+	}
+
+	focus = {
+		id = dsa_fed_federal_taxation
+		icon = GFX_goal_generic_trade
+		x = 53
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_fed_the_member_states }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			set_country_flag = dsa_fed_taxation
+			custom_effect_tooltip = dsa_tt_fed_taxation
+		}
+	}
+
+	focus = {
+		id = dsa_fed_the_restored_union
+		icon = GFX_goal_generic_national_unity
+		x = 61
+		y = 0
+		cost = 5
+		available = {
+			has_country_flag = dsa_union_proclaimed
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 30 }
+		completion_reward = {
+			add_stability = 0.10
+			add_political_power = 100
+		}
+	}
+
+	focus = {
+		id = dsa_fed_admission_day
+		icon = GFX_goal_generic_improve_relations
+		x = 58
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_fed_the_restored_union }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			add_to_variable = { var = dsa_fed_legitimacy value = 10 }
+			clamp_variable = { var = dsa_fed_legitimacy min = 0 max = 100 }
+		}
+	}
+
+	focus = {
+		id = dsa_fed_the_federated_states_guard
+		icon = GFX_focus_BRA_national_guard
+		x = 60
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_fed_the_restored_union }
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			add_manpower = 5000
+			army_experience = 25
+		}
+	}
+
+	focus = {
+		id = dsa_fed_settle_the_bonus
+		icon = GFX_goal_generic_consumer_goods
+		x = 62
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_fed_the_restored_union }
+		available = {
+			OR = { has_completed_focus = dsa_fed_amnesty_and_the_bonus has_completed_focus = dsa_fed_public_inquiry }
+		}
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			add_stability = 0.05
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = dsa_fed_a_national_recovery
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 64
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_fed_the_restored_union }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			add_timed_idea = { idea = dsa_fed_national_recovery_spirit days = 365 }
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_fed_the_old_departments_reopen
+		icon = GFX_goal_generic_scientific_exchange
+		x = 60
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_fed_the_federated_states_guard }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			add_tech_bonus = { name = dsa_fed_the_old_departments_reopen bonus = 0.5 uses = 1 category = industry }
+			add_tech_bonus = { name = dsa_fed_the_old_departments_reopen bonus = 0.5 uses = 1 category = infantry_weapons }
+		}
+	}
+
+	focus = {
+		id = dsa_fed_face_the_world
+		icon = GFX_goal_generic_war_with_comintern
+		x = 62
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_fed_settle_the_bonus }
+		available = {
+			date > 1939.1.1
+		}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_ARMY_XP FOCUS_FILTER_NAVY_XP FOCUS_FILTER_AIR_XP }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			add_war_support = 0.10
+			army_experience = 25
+			navy_experience = 25
+			air_experience = 25
+		}
+	}
+
+	focus = {
+		id = dsa_fed_a_more_perfect_union
+		icon = GFX_goal_generic_national_unity
+		x = 61
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_fed_admission_day }
+		prerequisite = { focus = dsa_fed_the_old_departments_reopen }
+		available = {
+			NOT = { has_country_flag = dsa_fed_military_rule }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			add_ideas = dsa_fed_more_perfect_union_spirit
+		}
+	}
+
+}
