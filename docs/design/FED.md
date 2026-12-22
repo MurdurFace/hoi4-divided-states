@@ -1,10 +1,11 @@
 # Washington, D.C.: the Federal Remnant (FED)
 
-Status: **partly built (0.4.0, balanced in AI observer games).** Built so far: the starting spirits (section 2), federal
-legitimacy and its decisions, the Union Compact and the proclamation of the restored Union (sections 3.1, 3.2 and 6),
-from [data/federal.toml](../../data/federal.toml) by [tools/federal.py](../../tools/federal.py). Not built yet: the
-custom autonomy ladder (members join as ordinary faction members for now), Federal Pay, federal claims, the
-focus tree and the succession crisis.
+Status: **built (0.8.0), untested in game.** The starting spirits (section 2), federal legitimacy and its decisions,
+the Union Compact and the proclamation (sections 3.1, 3.2 and 6) since 0.4.0, from
+[data/federal.toml](../../data/federal.toml) by [tools/federal.py](../../tools/federal.py). Since 0.8.0 the autonomy
+ladder, Federal Pay and federal claims (sections 3.2 to 3.4), from [data/washington.toml](../../data/washington.toml)
+by [tools/washington.py](../../tools/washington.py), and the focus tree with the succession crisis (sections 4 and 5),
+designed in [FED_tree.md](FED_tree.md). Research: [docs/research/us/FED.md](../research/us/FED.md).
 Real history is marked **Real**, with **(unverified)** where it comes from memory and still needs a source.
 Everything else is invented for the mod and must fit [docs/lore.md](../lore.md).
 
@@ -111,7 +112,7 @@ Three acts. Each act is gated by legitimacy or a date, so a player cannot rush t
 
 ### Act I: Survive (1936)
 - **Curtis Takes the Oath** → the succession crisis when he dies in February. The choice of successor sets the path:
-  - The rump Congress elects a Speaker as Acting President → **Constitutional** path.
+  - The Secretary of State, Henry Stimson, takes the oath under the Succession Act of 1886 → **Constitutional** path (section 10, question 4).
   - The Chief Justice is asked to preside over a caretaker council → **Constitutional** path with a legitimacy bonus and slower start.
   - General Craig, or a recalled MacArthur, declares a military administration → **Army** path.
   - The veterans' and federal workers' councils take the city → **Commune** path.
@@ -141,10 +142,10 @@ they are written critically, their costs are real, and violence against civilian
 
 | Path | Ideology | Leader candidates | Character |
 | --- | --- | --- | --- |
-| Constitutional | Democratic | A rump-Congress Speaker; Charles Evans Hughes as caretaker | Slow, legitimacy-driven, best end state, needs the Compact to work |
+| Constitutional | Democratic | Henry Stimson under the 1886 Act; Charles Evans Hughes as caretaker | Slow, legitimacy-driven, best end state, needs the Compact to work |
 | Army | Non-aligned | Malin Craig; Douglas MacArthur | Fast, warlike, legitimacy capped at 80 until it hands power back |
-| Directorate | Fascist | **Research needed.** Basis: the alleged 1934 "Business Plot", which Smedley Butler said he was recruited for and refused **(unverified)** | Reunification by force and decree; huge legitimacy costs, high instability |
-| Commune | Communist | **Research needed.** Basis: the communist-led Workers Ex-Servicemen's League inside the 1932 Bonus Army **(unverified)** | Reunification by revolution; cannot use the Compact, uses uprisings in other states instead |
+| Directorate | Fascist | George Van Horn Moseley; Walter W. Waters (dossier section 2). Basis: the alleged 1934 "Business Plot", which Smedley Butler told Congress he was recruited for and refused | Reunification by force and decree; huge legitimacy costs, high instability |
+| Commune | Communist | A collective council (no real leader with dates; dossier section 2). Basis: the communist-led Workers' Ex-Servicemen's League inside the 1932 Bonus Army | Reunification by revolution; cannot use the Compact, uses uprisings in other states instead |
 
 Real figures who could serve as advisors: Patrick Hurley (Hoover's Secretary of War), Ogden Mills (Treasury),
 Henry Stimson (State), and Pelham Glassford, the police chief who sided with the veterans in 1932
@@ -189,11 +190,21 @@ the AI's willingness to join, and the strength of Maryland's and Virginia's clai
 - **Lore:** add the caretaker government and Curtis's role (section 2) to docs/lore.md.
 - **Map step:** the Maryland split must create three states: Maryland, Delaware and the District (one province).
 - **Generator:** support a nation that owns a newly created state.
-- **Research:** a full D.C. dossier on the standard template, focused on the caretaker figures, the Bonus Army,
-  the 1934 plot, and the federal institutions in the city.
+- **Research:** done, [docs/research/us/FED.md](../research/us/FED.md) (0.8).
 
-## 10. Open questions
+## 10. Decided questions
 
-1. Should Curtis's death be fixed in February 1936 as in real history, or should he be the leader long enough for players to know him?
-2. Is MacArthur in Washington at the start (in real history he left for the Philippines in late 1935), or recalled by event?
-3. Does the Army path need to hand power back to reach the best ending, or can a military government rule the restored Union?
+Settled by the user on 21 December 2026, from the research in [docs/research/us/FED.md](../research/us/FED.md):
+
+1. **Curtis dies on 8 February 1936, as in real history.** A dated event opens the succession crisis; the root focus,
+   Curtis Takes the Oath, is 35 days and ends just before it. Every game starts the same way, which also suits
+   multiplayer.
+2. **MacArthur is recalled by event.** He sailed for Manila in October 1935, so Craig is the Army's chief at the start;
+   on the Army path a focus cables Manila and an event brings MacArthur back, at a cost in legitimacy.
+3. **A military government can proclaim the Union, then must hand power back.** Under military rule legitimacy is
+   capped at 80, enough to proclaim. Admission by consent and the end of the Reconstruction tree need the Return to
+   Civilian Rule focus first, which lifts the cap.
+4. **The constitutional succession follows the Presidential Succession Act of 1886** (added question). After the Vice
+   President the line ran through the cabinet, starting with the Secretary of State; the Speaker was not in it until
+   1947. So Henry Stimson, kept on as Secretary of State in Hoover's second term, becomes Acting President, and the
+   rump Congress confirms him rather than electing a Speaker. The design's tree is in [FED_tree.md](FED_tree.md).
