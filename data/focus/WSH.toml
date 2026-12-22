@@ -1,0 +1,1496 @@
+# The Washington state focus tree. Design, sources and layout: docs/design/WSH_tree.md, citing docs/research/us/WSH.md.
+# Rules: docs/standards.md. The format is described at the top of data/focus/TEX.toml. The Puget Sound Navy Yard is a
+# shared inherited federal installation (tools/installations.py, data/installations.toml); Pay the Yard reopens it.
+#
+# Columns as Washington sees them: the Landslide 0-15, Harness the Columbia 17-23, Who Speaks for Labor 25-29, East of
+# the Mountains 31-36, the kept economy 40-52 (moved 22), the kept military 54-64 (moved 18; the navy at 64) with the
+# Fleet in the Sound 66-68 and the Three Posts and the Bombers 71-79, the kept foreign policy 83-96 (moved 34) with
+# Across the Water 98-106, the agendas 108-126 (moved 43). Neighbours on a row stand at least two columns apart.
+
+[tree]
+id = "dsa_wsh_tree"
+tag = "WSH"
+initial = "dsa_wsh_the_landslide"
+hide = [
+	"dsa_state_air_service",     # replaced by Felts Field and the bombers (takes Pursuit and Attack Squadrons with it)
+	"dsa_old_claims",            # replaced by The State of Lincoln
+]
+
+[[include]]
+root = "dsa_the_great_collapse"
+dx = 22
+
+[[include]]
+root = "dsa_the_guard_answers_to_the_state"
+dx = 18
+
+[[include]]
+root = "dsa_a_sovereign_state"
+dx = 34
+
+[[include]]
+root = "dsa_ag_weather_the_storm"
+dx = 43
+
+[[include]]
+root = "dsa_ag_keep_the_unions_forms"
+dx = 43
+
+[[include]]
+root = "dsa_ag_our_rightful_borders"
+dx = 43
+
+[[include]]
+root = "dsa_ag_lead_the_region"
+dx = 43
+
+[[include]]
+root = "dsa_ag_look_to_our_neighbours"
+dx = 43
+
+[opinion]
+dsa_wsh_teamster_territory = 10
+dsa_wsh_salem_envoys = 15
+dsa_wsh_river_compact = 25
+dsa_wsh_river_held = -15
+dsa_wsh_lincoln_pressed = -15
+dsa_wsh_lifeline = 15
+dsa_wsh_sockeye_signed = 15
+dsa_wsh_consul_welcome = 10
+dsa_wsh_land_law_gone = 15
+dsa_wsh_land_law_kept = -15
+dsa_wsh_seventh_infantry = 10
+dsa_wsh_fourth_infantry = 10
+dsa_wsh_division_shared = 10
+
+[loc]
+dsa_tt_wsh_primary = "The September primary is likelier to go to §YClarence D. Martin§!."
+dsa_tt_wsh_martin_cheney = "§YClarence D. Martin§! goes home to Cheney and his mill."
+dsa_tt_wsh_martin_exile = "§YClarence D. Martin§! leaves the state."
+dsa_tt_wsh_kettle_falls = "The reservoir will flood Colville and Spokane land and the fishery at §YKettle Falls§!."
+dsa_tt_wsh_centralia = "The last Centralia prisoner goes home now, and the 1939 question does not arise."
+dsa_tt_wsh_yard = "§YThe Puget Sound Navy Yard§! reopens without the political power, unless it has been stripped; its upkeep is ours while it runs."
+dsa_tt_wsh_disputes = "Our claim is pressed through the §YDisputes§! decisions. No focus takes territory."
+dsa_tt_wsh_offer_ore = "Oregon decides whether to accept. If it does, the dispute over the Columbia is settled as by compact for three years."
+dsa_tt_wsh_offer_can = "Canada decides whether to accept. If it does, the quarrel over the Fraser sockeye is settled as by treaty for three years."
+dsa_tt_wsh_members = "Every member of our faction gains §G10§! army experience and §G+10§! opinion of us."
+dsa_tt_wsh_fed_legit = "Washington's federal legitimacy rises by §G3§!."
+dsa_tt_wsh_lasting = "§RNo focus removes this spirit.§!"
+dsa_wsh_teamster_territory = "Beck's Teamster territory"
+dsa_wsh_salem_envoys = "Envoys from Olympia"
+dsa_wsh_river_compact = "Columbia River compact"
+dsa_wsh_river_held = "Holds the Columbia"
+dsa_wsh_lincoln_pressed = "Claims the panhandle"
+dsa_wsh_lifeline = "Seattle's shipping"
+dsa_wsh_sockeye_signed = "Sockeye convention"
+dsa_wsh_consul_welcome = "The consul at Seattle"
+dsa_wsh_land_law_gone = "Repealed the land law"
+dsa_wsh_land_law_kept = "Enforces the land law"
+dsa_wsh_seventh_infantry = "The 7th Infantry"
+dsa_wsh_fourth_infantry = "The 4th Infantry"
+dsa_wsh_division_shared = "The shared division"
+
+# ================================================================================= THE LANDSLIDE ====
+
+[[focus]]
+id = "dsa_wsh_the_landslide"
+name = "The Landslide"
+desc = "In 1929 the state Senate sat forty-one Republicans to one Democrat. Six years later it sits forty-one Democrats to five Republicans, and the House ninety-three to six. The Republican machine is gone. What the Democrats will do with Olympia now that they have it is the question nobody in the party can answer."
+icon = "GFX_goal_generic_national_unity"
+x = 7
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 50
+add_stability = 0.05
+"""
+
+# ---- The Evergreen State (democratic): Martin, Bone and the right of the party ----
+
+[[focus]]
+id = "dsa_wsh_miller_from_cheney"
+name = "The Miller from Cheney"
+desc = "Clarence Martin ran a wheat mill in Cheney and was its mayor until the spring. He governs a party of Seattle radicals from the dry, conservative east of the state, and he governs it from the right. He means to keep doing so."
+icon = "GFX_focus_CHL_strengthen_the_central_bank"
+x = 1
+y = 1
+cost = 5
+requires = ["dsa_wsh_the_landslide"]
+exclusive = ["dsa_wsh_teamsters_peace", "dsa_wsh_lodge_at_redmond", "dsa_wsh_unemployed_citizens_league"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 20
+modifier = { factor = 3 has_government = democratic }
+"""
+reward = """
+add_popularity = { ideology = democratic popularity = 0.10 }
+dsa_movements_boost_democratic = yes
+"""
+
+[[focus]]
+id = "dsa_wsh_revenue_act"
+name = "The Revenue Act"
+desc = "The voters passed an income tax and the courts struck it down. The legislature built the state's revenue instead on sales and business taxes, which fall on every loaf and every shop. The money comes in and the left of the party hates where it comes from."
+icon = "GFX_goal_generic_trade"
+x = 1
+y = 2
+requires = ["dsa_wsh_miller_from_cheney"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 15
+reward = "add_ideas = dsa_wsh_revenue_act_spirit"
+
+[[focus]]
+id = "dsa_wsh_blanket_primary"
+name = "The Blanket Primary"
+desc = "Washington's primary lets any voter mark any party's ballot. In September Martin faces Stevenson, a radio man with a following of his own, and State Treasurer Otto Case. Every Democratic county chairman who owes the governor a road had better remember it."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 3
+y = 2
+requires = ["dsa_wsh_miller_from_cheney"]
+filters = ["POLITICAL"]
+available = "date < 1936.9.8"
+bypass = "date > 1936.9.7"
+ai = 20
+reward = """
+add_political_power = 50
+set_country_flag = dsa_wsh_primary_worked
+custom_effect_tooltip = dsa_tt_wsh_primary
+"""
+
+[[focus]]
+id = "dsa_wsh_hold_the_right"
+name = "Hold the Right of the Party"
+desc = "Lieutenant Governor Victor Meyers presides over the Senate and leads the party's left, and the Commonwealth men want the state to run the idle mills. The governor will not fight them in the open. He will outlast them, with the vetoes, the budget and the patronage."
+icon = "GFX_goal_generic_political_pressure"
+x = 1
+y = 3
+requires = ["dsa_wsh_revenue_act"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 15
+reward = """
+add_political_power = -50
+add_stability = 0.05
+"""
+
+[[focus]]
+id = "dsa_wsh_the_evergreen_state"
+name = "The Evergreen State"
+desc = "The governor is returned with nearly seven votes in ten. The Federation's men sit in his majority, but it is his majority. The Evergreen State has a government of its own and a governor who means to keep its books."
+icon = "GFX_focus_AFG_revive_the_1923_constitution"
+x = 1
+y = 4
+requires = ["dsa_wsh_hold_the_right"]
+filters = ["POLITICAL", "STABILITY"]
+available = """
+OR = {
+	date > 1936.11.4
+	has_country_flag = dsa_wsh_martin_renominated
+}
+OR = {
+	has_government = democratic
+	democratic > 0.5
+}
+"""
+ai = 20
+reward = """
+if = {
+	limit = { NOT = { has_government = democratic } }
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+}
+if = {
+	limit = { has_character = dsa_wsh_clarence_martin }
+	promote_character = dsa_wsh_clarence_martin
+}
+add_ideas = dsa_wsh_evergreen_state_spirit
+"""
+
+[[focus]]
+id = "dsa_wsh_bones_public_power"
+name = "Bone's Public Power"
+desc = "Homer Bone, a Tacoma lawyer who began as a Socialist, wrote the law that lets the counties form public utility districts and buy their own power. He sits in the Senate of a Union that no longer meets. Bring him home to argue for the districts in Olympia."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 3
+y = 3
+requires = ["dsa_wsh_blanket_primary"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_political_power = 50
+add_to_variable = { var = dsa_mv_production_for_use value = 5 }
+clamp_variable = { var = dsa_mv_production_for_use min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_wsh_cincinnatus_men"
+name = "The Cincinnatus Men"
+desc = "The New Order of Cincinnatus put young Seattle reformers on the city council in 1935: clean government, no machine, no patronage. Arthur Langlie is one of them. They are not the governor's friends, but they are not the Silver Legion either, and they take the anger of the young out of the street."
+icon = "GFX_focus_ARG_alvears_democracy"
+x = 2
+y = 5
+requires = ["dsa_wsh_the_evergreen_state"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 10
+reward = """
+add_stability = 0.03
+add_to_variable = { var = dsa_mv_far_right value = -3 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- Beck's Commonwealth (non-aligned): the Teamsters and City Hall ----
+
+[[focus]]
+id = "dsa_wsh_teamsters_peace"
+name = "The Teamsters' Peace"
+desc = "Dave Beck has run Seattle's Teamsters since 1927. He offers the employers a bargain: recognise his union and he will give them stability, no wildcat strikes and no radicals. He dislikes strikes, he dislikes the rank and file, and he gets what he wants."
+icon = "GFX_focus_NOR_a_resurgent_labor_movement"
+x = 5
+y = 1
+cost = 5
+requires = ["dsa_wsh_the_landslide"]
+exclusive = ["dsa_wsh_miller_from_cheney", "dsa_wsh_lodge_at_redmond", "dsa_wsh_unemployed_citizens_league"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 5
+modifier = { factor = 3 has_government = neutrality }
+"""
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.10 }
+dsa_movements_boost_neutrality = yes
+"""
+
+[[focus]]
+id = "dsa_wsh_deliveries_stop"
+name = "The Deliveries Stop"
+desc = "A shop that will not deal with Beck finds that no beer, no bread and no laundry reaches its door. The method needs no pickets and no violence the papers can photograph, and it works on the employers and on the rival unions alike."
+icon = "GFX_focus_generic_truck"
+x = 5
+y = 2
+requires = ["dsa_wsh_teamsters_peace"]
+filters = ["POLITICAL"]
+ai = 15
+reward = """
+add_political_power = 50
+add_to_variable = { var = dsa_mv_industrial_unions value = -5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_business_federation value = 5 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_wsh_dores_city_hall"
+name = "Dore's City Hall"
+desc = "John Dore cut the city's budgets in his first term as mayor. He came back to City Hall in June 1936 as labour's man, and keeps the police away from the picket lines Beck approves of. Seattle's mayor is Beck's ally."
+icon = "GFX_goal_generic_political_pressure"
+x = 7
+y = 2
+requires = ["dsa_wsh_teamsters_peace"]
+filters = ["POLITICAL", "STABILITY"]
+available = "date > 1936.6.1"
+ai = 15
+reward = """
+add_stability = 0.03
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_wsh_beck_against_bridges"
+name = "Beck against Bridges"
+desc = "The 1934 waterfront strike made Harry Bridges' longshoremen the strongest union on the coast, at the Teamsters' expense. Beck has never forgiven it. Let the warehouses and the docks learn which union delivers the goods."
+icon = "GFX_focus_FIN_finnish_federation_of_trade_unions"
+x = 5
+y = 3
+requires = ["dsa_wsh_deliveries_stop"]
+filters = ["POLITICAL"]
+ai = 15
+reward = """
+add_stability = -0.03
+add_to_variable = { var = dsa_mv_communist_left value = -5 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_wsh_commonwealth_of_washington"
+name = "The Commonwealth of Washington"
+desc = "The legislature votes emergency powers to a council of the unions that deliver, the employers who pay and the mayor who keeps order, and Dave Beck sits at its head. The trucks run, the docks work and the strikes stop. Nobody votes on any of it."
+icon = "GFX_focus_generic_military_dictatorship"
+x = 6
+y = 4
+requires = ["dsa_wsh_beck_against_bridges", "dsa_wsh_dores_city_hall"]
+filters = ["POLITICAL"]
+available = """
+OR = {
+	has_government = neutrality
+	neutrality > 0.35
+}
+"""
+ai = 10
+reward = """
+set_politics = { ruling_party = neutrality elections_allowed = no }
+dsa_wsh_dave_beck_arrives = yes
+promote_character = dsa_wsh_dave_beck
+if = {
+	limit = { has_character = dsa_wsh_clarence_martin }
+	retire_character = dsa_wsh_clarence_martin
+}
+custom_effect_tooltip = dsa_tt_wsh_martin_cheney
+add_ideas = dsa_wsh_teamsters_commonwealth_spirit
+"""
+
+[[focus]]
+id = "dsa_wsh_northwest_territory"
+name = "The Northwest Territory"
+desc = "Beck's Teamster territory runs across the Northwest and over the line into British Columbia. The trucks that cross the state lines are his drivers' trucks. Let the neighbours know that a deal with Seattle is a deal with the Teamsters."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 6
+y = 5
+requires = ["dsa_wsh_commonwealth_of_washington"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+every_country = {
+	limit = {
+		OR = { tag = ORE tag = IDA tag = MON tag = CAN }
+		exists = yes
+	}
+	add_opinion_modifier = { target = ROOT modifier = dsa_wsh_teamster_territory }
+}
+"""
+
+# ---- The Christian Commonwealth (fascist): the Silver Legion ----
+
+[[focus]]
+id = "dsa_wsh_lodge_at_redmond"
+name = "The Lodge at Redmond"
+desc = "William Dudley Pelley's Silver Legion has an office in Spokane with about two hundred members and a lodge at Redmond. They wear silver shirts, read Pelley's papers and blame the Jews for the slump. In Washington they are a fringe. Give them a hearing and they will not stay one."
+icon = "GFX_focus_generic_strike_at_democracy1"
+x = 9
+y = 1
+cost = 5
+requires = ["dsa_wsh_the_landslide"]
+exclusive = ["dsa_wsh_miller_from_cheney", "dsa_wsh_teamsters_peace", "dsa_wsh_unemployed_citizens_league"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 2
+modifier = { factor = 5 has_government = fascism }
+"""
+reward = """
+add_popularity = { ideology = fascism popularity = 0.05 }
+dsa_movements_boost_fascism = yes
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_wsh_christian_party_ticket"
+name = "The Christian Party Ticket"
+desc = "Malcolm Moore ran for governor on Pelley's Christian Party ticket in 1936 and took 1,947 votes, fewer than one in two hundred. The Legion says the count is the Jews' count. Put its men on every ballot and every street corner."
+icon = "GFX_goal_generic_propaganda"
+x = 9
+y = 2
+requires = ["dsa_wsh_lodge_at_redmond"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_political_power = 25
+add_to_variable = { var = dsa_mv_far_right value = 5 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_wsh_growers_posse"
+name = "The Growers' Posse"
+desc = "In 1933 about 250 Yakima Valley farmers armed themselves, beat the striking pickers in the orchards and penned them in a stockade on the courthouse grounds. The Legion calls that order. Every county where the growers fear their pickers is a county it can recruit in."
+icon = "GFX_focus_CHL_mobilize_the_veteran_legionaries"
+x = 11
+y = 2
+requires = ["dsa_wsh_lodge_at_redmond"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_popularity = { ideology = fascism popularity = 0.10 }
+add_stability = -0.05
+add_to_variable = { var = dsa_mv_civil_rights value = -5 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_wsh_zacharys_field_marshals"
+name = "Zachary's Field Marshals"
+desc = "Roy Zachary is a Seattle man, a café owner by one account, and Pelley's national field marshal. He travels the state organising the Legion's posts and talking about guns. Let him."
+icon = "GFX_focus_CZE_unify_the_fascist_parties"
+x = 9
+y = 3
+requires = ["dsa_wsh_christian_party_ticket"]
+filters = ["POLITICAL"]
+available = "date > 1937.1.1"
+ai = 10
+reward = """
+add_popularity = { ideology = fascism popularity = 0.10 }
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_wsh_christian_commonwealth"
+name = "The Christian Commonwealth"
+desc = "Silver-shirted men stand at the doors of the Capitol in Olympia while a rump legislature votes its powers to Zachary's council. The Japanese families of Seattle and the valleys, the Filipino cannery hands, the Jews of Seattle and every union hall in the state know what was promised in Spokane."
+icon = "GFX_focus_generic_strike_at_democracy3"
+x = 10
+y = 4
+requires = ["dsa_wsh_zacharys_field_marshals", "dsa_wsh_growers_posse"]
+filters = ["POLITICAL"]
+available = """
+OR = {
+	has_government = fascism
+	fascism > 0.30
+}
+"""
+ai = 10
+reward = """
+set_politics = { ruling_party = fascism elections_allowed = no }
+dsa_wsh_roy_zachary_arrives = yes
+promote_character = dsa_wsh_roy_zachary
+if = {
+	limit = { has_character = dsa_wsh_clarence_martin }
+	retire_character = dsa_wsh_clarence_martin
+}
+custom_effect_tooltip = dsa_tt_wsh_martin_exile
+add_ideas = dsa_wsh_christian_commonwealth_spirit
+"""
+
+[[focus]]
+id = "dsa_wsh_guns_not_ballots"
+name = "Guns, Not Ballots"
+desc = "Zachary told the Spokane Silver Shirts that communism and the Jews would be removed with guns and not with ballots. Now he has the guns. The Legion's posts become the state's militia, and the people they were raised against pack what they can carry and take the train south or the boat north."
+icon = "GFX_focus_generic_strike_at_democracy2"
+x = 10
+y = 5
+requires = ["dsa_wsh_christian_commonwealth"]
+filters = ["ARMY_XP", "MANPOWER"]
+ai = 10
+reward = """
+army_experience = 10
+add_manpower = 2000
+add_ideas = dsa_wsh_flight_from_the_sound_spirit
+custom_effect_tooltip = dsa_tt_wsh_lasting
+"""
+
+# ---- The Cooperative Commonwealth (communist): the popular front ----
+
+[[focus]]
+id = "dsa_wsh_unemployed_citizens_league"
+name = "The Unemployed Citizens League"
+desc = "In August 1931 Seattle's jobless organised themselves: self-help exchanges, a mayor elected the next spring and a march on Olympia on the Fourth of July. Tens of thousands joined. Their children's party is still in the hall."
+icon = "GFX_focus_ITA_workers_unions"
+x = 13
+y = 1
+cost = 5
+requires = ["dsa_wsh_the_landslide"]
+exclusive = ["dsa_wsh_miller_from_cheney", "dsa_wsh_teamsters_peace", "dsa_wsh_lodge_at_redmond"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 3
+modifier = { factor = 5 has_government = communism }
+"""
+reward = """
+add_popularity = { ideology = communism popularity = 0.05 }
+dsa_movements_boost_communism = yes
+"""
+
+[[focus]]
+id = "dsa_wsh_production_for_use"
+name = "Production for Use"
+desc = "The Commonwealth Builders took Upton Sinclair's plan north: the state should take over the idle farms and factories and set the unemployed to work in them as cooperatives, producing for use and not for profit. The legislature's bloc was too small to pass it. It need not stay small."
+icon = "GFX_goal_generic_production"
+x = 13
+y = 2
+requires = ["dsa_wsh_unemployed_citizens_league"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_popularity = { ideology = communism popularity = 0.05 }
+add_to_variable = { var = dsa_mv_production_for_use value = 10 }
+clamp_variable = { var = dsa_mv_production_for_use min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_wsh_convention_opens_doors"
+name = "The Convention Opens Its Doors"
+desc = "The Washington Commonwealth Federation barred Communists when it was founded. Its April 1936 convention lets them in. District 12's organisers bring discipline, printing presses and a line from New York, and the Federation's Democrats in Olympia find them useful."
+icon = "GFX_focus_generic_red_flags"
+x = 15
+y = 2
+requires = ["dsa_wsh_unemployed_citizens_league"]
+filters = ["POLITICAL"]
+available = "date > 1936.4.15"
+ai = 10
+reward = """
+add_popularity = { ideology = communism popularity = 0.05 }
+add_to_variable = { var = dsa_mv_communist_left value = 5 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_wsh_costigan_on_the_air"
+name = "Costigan on the Air"
+desc = "Howard Costigan talks to the state on KPCB and runs the Federation as its secretary. Since this year he has also carried a party card, which he does not mention on the radio. His listeners hear the popular front in a Seattle voice."
+icon = "GFX_focus_generic_radio_communication"
+x = 13
+y = 3
+requires = ["dsa_wsh_production_for_use"]
+filters = ["POLITICAL"]
+ai = 10
+reward = "add_popularity = { ideology = communism popularity = 0.10 }"
+
+[[focus]]
+id = "dsa_wsh_cooperative_commonwealth"
+name = "The Cooperative Commonwealth"
+desc = "The Federation's bloc takes the Democratic caucus, the caucus takes the legislature and the legislature votes the idle mills, the farms and the power into the people's hands. Morris Raport, who has organised District 12 since 1933, sits at the head of the council that governs."
+icon = "GFX_focus_GER_proletarian_dictatorship"
+x = 14
+y = 4
+requires = ["dsa_wsh_costigan_on_the_air", "dsa_wsh_convention_opens_doors"]
+filters = ["POLITICAL"]
+available = """
+date > 1938.1.1
+OR = {
+	has_government = communism
+	communism > 0.30
+}
+"""
+ai = 10
+reward = """
+set_politics = { ruling_party = communism elections_allowed = no }
+dsa_wsh_morris_raport_arrives = yes
+promote_character = dsa_wsh_morris_raport
+if = {
+	limit = { has_character = dsa_wsh_clarence_martin }
+	retire_character = dsa_wsh_clarence_martin
+}
+custom_effect_tooltip = dsa_tt_wsh_martin_exile
+"""
+
+[[focus]]
+id = "dsa_wsh_soviet_of_washington"
+name = "The Soviet of Washington"
+desc = "In 1919 sixty-five thousand Seattle workers struck and ran the city's essential services themselves for five days. Their enemies have called the state red ever since. The councils are in the Capitol now, and the name the enemies gave it is the one it keeps."
+icon = "GFX_focus_generic_red_flags"
+x = 14
+y = 5
+requires = ["dsa_wsh_cooperative_commonwealth"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_ideas = dsa_workers_commonwealth_spirit
+add_stability = -0.05
+"""
+
+# ========================================================================= HARNESS THE COLUMBIA ====
+
+[[focus]]
+id = "dsa_wsh_harness_the_columbia"
+name = "Harness the Columbia"
+desc = "The state put up 377,000 dollars in 1933, created the Columbia Basin Commission and broke ground at Grand Coulee that July. The Union took the project over and approved a high dam. The Union is gone, and there is a hole in the rock above the Big Bend with nobody to pay for it."
+icon = "GFX_goal_generic_construction"
+x = 20
+y = 0
+filters = ["INDUSTRY"]
+ai = 15
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_wsh_the_pumpers"
+name = "The Pumpers"
+desc = "Rufus Woods of the Wenatchee World and the Big Bend farmers want a dam at Grand Coulee, with its power pumping river water up into the coulee to irrigate the basin. They have the site, the newspaper and the state's money already spent."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 17
+y = 1
+requires = ["dsa_wsh_harness_the_columbia"]
+exclusive = ["dsa_wsh_the_ditchers"]
+filters = ["INDUSTRY"]
+ai = 20
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_wsh_the_ditchers"
+name = "The Ditchers"
+desc = "Spokane's men, and the Washington Water Power Company behind them, want no dam at all: a gravity canal would water the basin without a dam at Grand Coulee, and it would keep the power business private."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 19
+y = 1
+requires = ["dsa_wsh_harness_the_columbia"]
+exclusive = ["dsa_wsh_the_pumpers"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+if = {
+	limit = { 1129 = { is_owned_and_controlled_by = ROOT } }
+	1129 = {
+		add_extra_state_shared_building_slots = 1
+		add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+	}
+}
+if = {
+	limit = { 1130 = { is_owned_and_controlled_by = ROOT } }
+	1130 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+add_to_variable = { var = dsa_mv_business_federation value = 3 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_wsh_the_low_dam"
+name = "The Low Dam"
+desc = "The dam the state began in 1933 was a low one: a fraction of the concrete, a fraction of the power, built with the state's own money. It will light the basin towns and run the first pumps. Finish it."
+icon = "GFX_goal_generic_construct_civ_factory"
+x = 17
+y = 2
+requires = ["dsa_wsh_the_pumpers"]
+exclusive = ["dsa_wsh_the_high_dam"]
+filters = ["INDUSTRY"]
+ai = 20
+reward = """
+if = {
+	limit = { 1129 = { is_owned_and_controlled_by = ROOT } }
+	1129 = {
+		add_extra_state_shared_building_slots = 1
+		add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+	}
+}
+custom_effect_tooltip = dsa_tt_wsh_kettle_falls
+hidden_effect = { country_event = { id = dsa_wsh.9 days = 30 } }
+"""
+
+[[focus]]
+id = "dsa_wsh_the_high_dam"
+name = "The High Dam"
+desc = "The high dam was approved in 1935 and the first concrete went in on 6 December. It will be the largest thing men have built on the continent, and it will take years and every dollar the state can borrow. When it is done there will be power to spare for a whole new industry."
+icon = "GFX_goal_generic_construction2"
+x = 19
+y = 2
+cost = 15
+requires = ["dsa_wsh_the_pumpers"]
+exclusive = ["dsa_wsh_the_low_dam"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+add_political_power = -100
+add_timed_idea = { idea = dsa_wsh_high_dam_works_spirit days = 730 }
+custom_effect_tooltip = dsa_tt_wsh_kettle_falls
+hidden_effect = { country_event = { id = dsa_wsh.9 days = 30 } }
+"""
+
+[[focus]]
+id = "dsa_wsh_first_power_at_coulee"
+name = "First Power at Coulee"
+desc = "The first generator turns at Grand Coulee. The power runs over the mountains to the yards and the aircraft plants, and the men who make aluminium come looking for a place on the river."
+icon = "GFX_focus_IRQ_found_the_state_company_for_iron_and_steel"
+x = 19
+y = 3
+requires = ["dsa_wsh_the_high_dam"]
+filters = ["INDUSTRY"]
+available = "date > 1940.1.1"
+ai = 15
+reward = """
+if = {
+	limit = { 1129 = { is_owned_and_controlled_by = ROOT } }
+	1129 = {
+		add_extra_state_shared_building_slots = 1
+		add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+		add_resource = { type = aluminium amount = 12 }
+	}
+}
+"""
+
+[[focus]]
+id = "dsa_wsh_public_utility_districts"
+name = "The Public Utility Districts"
+desc = "Bone's law lets any county vote to form a public utility district and buy or build its own power system. Seattle and Tacoma already run their own. Let the districts have the river's power at cost, and the private company can sell what is left."
+icon = "GFX_focus_NOR_a_resurgent_labor_movement"
+x = 21
+y = 1
+requires = ["dsa_wsh_harness_the_columbia"]
+exclusive = ["dsa_wsh_water_power_deal"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 15
+reward = """
+add_political_power = -25
+add_stability = 0.03
+add_to_variable = { var = dsa_mv_production_for_use value = 5 }
+clamp_variable = { var = dsa_mv_production_for_use min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_wsh_water_power_deal"
+name = "A Deal with Washington Water Power"
+desc = "The Spokane company has the lines, the engineers and an old claim on the river at Kettle Falls. Let it carry the basin's power to market under a state charter, and it will pay well for the privilege."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 23
+y = 1
+requires = ["dsa_wsh_harness_the_columbia"]
+exclusive = ["dsa_wsh_public_utility_districts"]
+filters = ["POLITICAL"]
+ai = 8
+reward = """
+add_political_power = 50
+add_to_variable = { var = dsa_mv_business_federation value = 5 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_wsh_city_light_on_the_skagit"
+name = "City Light on the Skagit"
+desc = "J. D. Ross's Seattle City Light is building its own dams on the Skagit. The city fired him in 1931 and recalled the mayor who did it. Give the municipal systems the state's backing, and Puget Sound will have power for its yards and its plants whatever the basin does."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 21
+y = 2
+requires = ["dsa_wsh_public_utility_districts"]
+filters = ["INDUSTRY"]
+ai = 12
+reward = """
+if = {
+	limit = { 386 = { is_owned_and_controlled_by = ROOT } }
+	386 = { add_extra_state_shared_building_slots = 1 }
+}
+"""
+
+# ========================================================================== WHO SPEAKS FOR LABOR ====
+
+[[focus]]
+id = "dsa_wsh_who_speaks_for_labor"
+name = "Who Speaks for Labor"
+desc = "The waterfront was shut for three months in 1934 and the timber camps for three in 1935. Beck's Teamsters, Bridges' longshoremen, the woodworkers who want out of the craft unions and the employers who want none of them all look to Olympia."
+icon = "GFX_focus_ITA_workers_unions"
+x = 27
+y = 0
+filters = ["POLITICAL", "STABILITY"]
+ai = 15
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_wsh_keep_the_hiring_halls"
+name = "Keep the Hiring Halls"
+desc = "The longshoremen won their hiring halls in 1934: the union, not the foreman, sends the men to the ships. The employers want the old shape-up back. The state will keep the halls."
+icon = "GFX_focus_FIN_finnish_federation_of_trade_unions"
+x = 25
+y = 1
+requires = ["dsa_wsh_who_speaks_for_labor"]
+exclusive = ["dsa_wsh_becks_bargain", "dsa_wsh_open_the_port"]
+filters = ["STABILITY"]
+ai = 15
+reward = """
+add_political_power = -25
+add_stability = 0.03
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_wsh_becks_bargain"
+name = "Beck's Bargain"
+desc = "Recognise the Teamsters and the AFL's craft unions, deal with nobody else, and Beck guarantees the deliveries and the docks will run. It is a bargain with a hard man, and the employers like it better than the alternative."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 27
+y = 1
+requires = ["dsa_wsh_who_speaks_for_labor"]
+exclusive = ["dsa_wsh_keep_the_hiring_halls", "dsa_wsh_open_the_port"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+add_political_power = 50
+add_ideas = dsa_wsh_becks_peace_spirit
+add_to_variable = { var = dsa_mv_industrial_unions value = -3 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_wsh_open_the_port"
+name = "Open the Port"
+desc = "In June 1934 Mayor Smith declared an emergency and tried to open the piers by force; a longshore leader was shot and a special deputy died, and Governor Martin refused to send the Guard. The employers ask again. This time the state says yes."
+icon = "GFX_goal_generic_position_armies"
+x = 29
+y = 1
+requires = ["dsa_wsh_who_speaks_for_labor"]
+exclusive = ["dsa_wsh_keep_the_hiring_halls", "dsa_wsh_becks_bargain"]
+filters = ["INDUSTRY"]
+ai = 3
+reward = "add_ideas = dsa_wsh_open_port_spirit"
+
+[[focus]]
+id = "dsa_wsh_recognise_the_woodworkers"
+name = "Recognise the Woodworkers"
+desc = "Thirty thousand loggers and mill hands struck in 1935 for recognition and an eight-hour day and went back without either. Recognise their union wherever it holds a majority, and the camps will work willingly."
+icon = "GFX_focus_NOR_a_resurgent_labor_movement"
+x = 26
+y = 2
+requires_any = ["dsa_wsh_keep_the_hiring_halls", "dsa_wsh_becks_bargain", "dsa_wsh_open_the_port"]
+exclusive = ["dsa_wsh_guard_at_tacoma"]
+filters = ["STABILITY"]
+ai = 15
+reward = """
+add_political_power = -50
+add_stability = 0.03
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_wsh_guard_at_tacoma"
+name = "The Guard at Tacoma"
+desc = "In June 1935 the governor sent the Guard to Tacoma, and in July it met five hundred strikers with gas and fixed bayonets. The operators ask for it again, in every camp. The saws will run and the men will hate it."
+icon = "GFX_focus_BRA_national_guard"
+x = 28
+y = 2
+requires_any = ["dsa_wsh_keep_the_hiring_halls", "dsa_wsh_becks_bargain", "dsa_wsh_open_the_port"]
+exclusive = ["dsa_wsh_recognise_the_woodworkers"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+add_political_power = 25
+add_ideas = dsa_wsh_camps_under_guard_spirit
+"""
+
+[[focus]]
+id = "dsa_wsh_free_the_centralia_men"
+name = "Free the Centralia Men"
+desc = "After the Armistice Day shooting at Centralia in 1919 a mob lynched Wesley Everest and nobody was charged; seven Wobblies got twenty-five to forty years. Governor Martin freed three of them in 1933. Free the rest."
+icon = "GFX_goal_generic_neutrality_focus"
+x = 27
+y = 3
+requires_any = ["dsa_wsh_recognise_the_woodworkers", "dsa_wsh_guard_at_tacoma"]
+filters = ["STABILITY"]
+available = "NOT = { has_government = fascism }"
+ai = 10
+reward = """
+add_political_power = -25
+add_stability = 0.02
+set_country_flag = dsa_wsh_centralia_freed
+custom_effect_tooltip = dsa_tt_wsh_centralia
+add_to_variable = { var = dsa_mv_industrial_unions value = 3 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_veterans_legions value = -3 }
+clamp_variable = { var = dsa_mv_veterans_legions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ========================================================================= EAST OF THE MOUNTAINS ====
+
+[[focus]]
+id = "dsa_wsh_east_of_the_mountains"
+name = "East of the Mountains"
+desc = "The Cascades cut the state in two. West of them it rains, the unions are strong and Seattle votes left; east of them the wheat country and the orchards are dry and conservative, and Spokane looks to Idaho and Montana before it looks to the Sound."
+icon = "GFX_focus_DEN_schleswigian_farmers"
+x = 34
+y = 0
+filters = ["STABILITY"]
+ai = 12
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_wsh_spokanes_hinterland"
+name = "Spokane's Hinterland"
+desc = "Spokane is the capital of an Inland Empire that runs into the Idaho panhandle and western Montana. Its merchants want roads east as much as roads to Olympia. Build them both."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 32
+y = 1
+requires = ["dsa_wsh_east_of_the_mountains"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 12
+reward = """
+add_stability = 0.02
+if = {
+	limit = { 1130 = { is_owned_and_controlled_by = ROOT } }
+	1130 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_wsh_tear_down_the_stockade"
+name = "Tear Down the Stockade"
+desc = "The stockade the Yakima growers built for strikers in 1933 still stands on the courthouse grounds. Tear it down, and tell the county that the state, not a posse, keeps the peace in the valley."
+icon = "GFX_goal_generic_neutrality_focus"
+x = 34
+y = 1
+requires = ["dsa_wsh_east_of_the_mountains"]
+exclusive = ["dsa_wsh_leave_the_stockade"]
+filters = ["STABILITY"]
+ai_raw = """
+base = 12
+modifier = { factor = 0 has_government = fascism }
+"""
+reward = """
+add_political_power = -50
+add_stability = -0.02
+add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_far_right value = -3 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_wsh_leave_the_stockade"
+name = "Leave the Stockade Standing"
+desc = "The growers say the stockade keeps the valley quiet at harvest. Leave it where it is. The pickers who come to the Yakima Valley each summer will see it from the road, and remember."
+icon = "GFX_goal_generic_fortify_city"
+x = 36
+y = 1
+requires = ["dsa_wsh_east_of_the_mountains"]
+exclusive = ["dsa_wsh_tear_down_the_stockade"]
+filters = ["STABILITY"]
+ai = 4
+reward = """
+add_political_power = 25
+add_ideas = dsa_wsh_stockade_spirit
+custom_effect_tooltip = dsa_tt_wsh_lasting
+add_to_variable = { var = dsa_mv_civil_rights value = -5 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_far_right value = 3 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_wsh_repeal_the_land_law"
+name = "Repeal the Land Law"
+desc = "The state constitution of 1889 bars aliens from owning land, and the acts of 1921 and 1923 closed every lease and every trust a Japanese farmer could use. James Sakamoto's Citizens League and his Courier have asked for years. Repeal them."
+icon = "GFX_focus_CHL_endorse_the_constitution"
+x = 34
+y = 2
+requires_any = ["dsa_wsh_tear_down_the_stockade", "dsa_wsh_leave_the_stockade"]
+exclusive = ["dsa_wsh_enforce_the_land_law"]
+filters = ["STABILITY"]
+ai_raw = """
+base = 10
+modifier = { factor = 0 has_government = fascism }
+"""
+reward = """
+add_political_power = -50
+add_stability = -0.02
+add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+if = {
+	limit = { country_exists = JAP }
+	JAP = { add_opinion_modifier = { target = ROOT modifier = dsa_wsh_land_law_gone } }
+}
+"""
+
+[[focus]]
+id = "dsa_wsh_enforce_the_land_law"
+name = "Enforce the Land Law"
+desc = "Send the attorney general after every lease held in a nephew's name and every farm held in trust for a child born here. Japanese farmers will lose their fields, and the state will gain nothing it did not already have."
+icon = "GFX_goal_generic_political_pressure"
+x = 36
+y = 2
+requires_any = ["dsa_wsh_tear_down_the_stockade", "dsa_wsh_leave_the_stockade"]
+exclusive = ["dsa_wsh_repeal_the_land_law"]
+filters = ["POLITICAL"]
+ai = 4
+reward = """
+add_political_power = 25
+add_ideas = dsa_wsh_land_law_spirit
+custom_effect_tooltip = dsa_tt_wsh_lasting
+add_to_variable = { var = dsa_mv_civil_rights value = -5 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+if = {
+	limit = { country_exists = JAP }
+	JAP = { add_opinion_modifier = { target = ROOT modifier = dsa_wsh_land_law_kept } }
+}
+"""
+
+[[focus]]
+id = "dsa_wsh_hooverville_on_the_flats"
+name = "The Hooverville on the Flats"
+desc = "Since 1931 a shanty town has stood on the Seattle waterfront, in sight of the office towers. Find its men work, or at least a roof."
+icon = "GFX_goal_generic_consumer_goods"
+x = 32
+y = 2
+requires = ["dsa_wsh_spokanes_hinterland"]
+filters = ["STABILITY"]
+ai = 10
+reward = """
+add_political_power = -25
+add_stability = 0.03
+"""
+
+# ========================================================================= THE FLEET IN THE SOUND ====
+
+[[focus]]
+id = "dsa_wsh_pay_the_yard"
+name = "Pay the Yard"
+desc = "Puget Sound Navy Yard at Bremerton has three dry docks, a hammerhead crane and a machine shop five acres wide, and it has built cruisers. Its payroll stopped with the Treasury's. Put its three thousand men on the state's."
+icon = "GFX_goal_generic_construct_naval_dockyard"
+x = 67
+y = 2
+requires = ["dsa_state_navy"]
+filters = ["NAVY_XP", "INDUSTRY"]
+ai = 15
+reward = """
+navy_experience = 15
+custom_effect_tooltip = dsa_tt_wsh_yard
+hidden_effect = { dsa_fi_open_puget_sound_navy_yard = yes }
+"""
+
+[[focus]]
+id = "dsa_wsh_hulls_on_the_ways"
+name = "The Hulls on the Ways"
+desc = "Cushing and Perkins were completing when the Union went, and Patterson and Jarvis have been on the ways since July 1935. Nobody knows who will pay for them. The yard's men know how to finish them."
+icon = "GFX_goal_generic_navy_doctrines_tactics"
+x = 66
+y = 3
+requires = ["dsa_wsh_pay_the_yard"]
+filters = ["NAVY_XP", "RESEARCH"]
+ai = 12
+reward = """
+navy_experience = 15
+add_tech_bonus = { name = dsa_wsh_destroyers bonus = 1.0 uses = 1 category = dd_tech }
+"""
+
+[[focus]]
+id = "dsa_wsh_dry_dock_four"
+name = "Dry Dock Four"
+desc = "Bremerton has three dry docks, the newest authorised in 1917. A fourth would let the yard take any hull on the coast. Fund it."
+icon = "GFX_goal_generic_construct_naval_dockyard"
+x = 68
+y = 3
+requires = ["dsa_wsh_pay_the_yard"]
+filters = ["INDUSTRY"]
+available = "date > 1937.1.1"
+ai = 12
+reward = """
+if = {
+	limit = { 386 = { is_owned_and_controlled_by = ROOT } }
+	386 = {
+		add_extra_state_shared_building_slots = 1
+		add_building_construction = { type = dockyard level = 1 instant_build = yes }
+	}
+}
+"""
+
+[[focus]]
+id = "dsa_wsh_triangle_of_fire"
+name = "The Triangle of Fire"
+desc = "Forts Worden, Casey and Flagler guard Admiralty Inlet, the only way into the Sound. Their guns were taken away in 1917 and 1918. Rearm the triangle."
+icon = "GFX_goal_generic_fortify_city"
+x = 66
+y = 4
+requires = ["dsa_wsh_hulls_on_the_ways"]
+filters = ["NAVY_XP"]
+ai = 10
+reward = """
+navy_experience = 10
+if = {
+	limit = { 386 = { is_owned_and_controlled_by = ROOT } }
+	386 = { add_building_construction = { type = anti_air_building level = 2 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_wsh_reopen_the_todd_yards"
+name = "Reopen the Todd Yards"
+desc = "Todd's Tacoma yard built three cruisers and then closed for new construction in 1924. Its ways are still there. Reopen them."
+icon = "GFX_goal_generic_navy_cruiser"
+x = 68
+y = 4
+requires = ["dsa_wsh_dry_dock_four"]
+filters = ["INDUSTRY"]
+available = "date > 1938.1.1"
+ai = 10
+reward = """
+if = {
+	limit = { 386 = { is_owned_and_controlled_by = ROOT } }
+	386 = {
+		add_extra_state_shared_building_slots = 1
+		add_building_construction = { type = dockyard level = 1 instant_build = yes }
+	}
+}
+"""
+
+[[focus]]
+id = "dsa_wsh_sand_point"
+name = "Sand Point"
+desc = "The Navy's air station at Sand Point has the field and the hangars. Admiral Craven, who commands the yard and the district, ordered the Navy's first carrier when he ran naval aviation. Put the two together."
+icon = "GFX_goal_generic_air_fighter"
+x = 66
+y = 5
+requires = ["dsa_wsh_triangle_of_fire"]
+filters = ["AIR_XP", "RESEARCH"]
+ai = 10
+reward = """
+if = {
+	limit = { 386 = { is_owned_and_controlled_by = ROOT } }
+	386 = { add_building_construction = { type = air_base level = 1 instant_build = yes } }
+}
+add_tech_bonus = { name = dsa_wsh_sand_point bonus = 1.0 uses = 1 category = naval_air }
+"""
+
+# ================================================================= THE THREE POSTS AND THE BOMBERS ====
+
+[[focus]]
+id = "dsa_wsh_the_three_posts"
+name = "The Three Posts"
+desc = "No other western state has so many regulars inside its lines: the 3rd Division at Fort Lewis, the 7th Infantry at Vancouver Barracks and the 4th at Fort George Wright in Spokane. Their pay stopped with the Treasury's. Their officers are waiting to hear from Olympia."
+icon = "GFX_goal_generic_army_doctrines"
+x = 73
+y = 0
+filters = ["ARMY_XP"]
+ai = 15
+reward = "army_experience = 10"
+
+[[focus]]
+id = "dsa_wsh_fort_lewis"
+name = "Fort Lewis"
+desc = "Fort Lewis in Pierce County holds the headquarters and special troops of the 3rd Division and most of its field artillery brigade. Pay them, and the state has the core of a real army."
+icon = "GFX_goal_generic_army_artillery"
+x = 71
+y = 1
+requires = ["dsa_wsh_the_three_posts"]
+filters = ["MANPOWER", "ARMY_XP"]
+ai = 15
+reward = """
+add_political_power = -50
+add_manpower = 2000
+army_experience = 10
+"""
+
+[[focus]]
+id = "dsa_wsh_vancouver_barracks"
+name = "Vancouver Barracks"
+desc = "The 7th Infantry has stood at Vancouver Barracks on the Columbia, across the river from Portland, since 1922, with one battalion away in Alaska. Oregon's men can see its flag from their own side."
+icon = "GFX_goal_generic_allies_build_infantry"
+x = 73
+y = 1
+requires = ["dsa_wsh_the_three_posts"]
+filters = ["MANPOWER"]
+ai = 12
+reward = """
+add_manpower = 1000
+if = {
+	limit = { country_exists = ORE }
+	ORE = { add_opinion_modifier = { target = ROOT modifier = dsa_wsh_seventh_infantry } }
+}
+"""
+
+[[focus]]
+id = "dsa_wsh_fort_george_wright"
+name = "Fort George Wright"
+desc = "The 4th Infantry has its headquarters at Fort George Wright in Spokane, with battalions at Fort Missoula in Montana and Fort Lincoln in North Dakota. Keep the regiment whole, and Helena will know whose men they are."
+icon = "GFX_goal_generic_allies_build_infantry"
+x = 75
+y = 1
+requires = ["dsa_wsh_the_three_posts"]
+filters = ["MANPOWER"]
+ai = 12
+reward = """
+add_manpower = 1000
+if = {
+	limit = { country_exists = MON }
+	MON = { add_opinion_modifier = { target = ROOT modifier = dsa_wsh_fourth_infantry } }
+}
+"""
+
+[[focus]]
+id = "dsa_wsh_wainwright_of_walla_walla"
+name = "Wainwright of Walla Walla"
+desc = "Jonathan Wainwright was born at Fort Walla Walla in 1883, and he is a cavalryman of the old Army. Ask him home."
+icon = "GFX_goal_generic_cavalry"
+x = 71
+y = 2
+requires = ["dsa_wsh_fort_lewis"]
+filters = ["ARMY_XP", "WAR_SUPPORT"]
+ai = 10
+reward = """
+army_experience = 10
+add_war_support = 0.03
+"""
+
+[[focus]]
+id = "dsa_wsh_kenworth_trucks"
+name = "Kenworth Trucks"
+desc = "Kenworth has built trucks in Seattle since 1923. An army that has to hold a state the width of Washington needs them."
+icon = "GFX_focus_generic_truck"
+x = 73
+y = 2
+requires = ["dsa_wsh_vancouver_barracks"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = "add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 150 producer = WSH }"
+
+[[focus]]
+id = "dsa_wsh_felts_field"
+name = "Felts Field"
+desc = "The 116th Observation Squadron has flown from Felts Field in Spokane since 1924. It is the state's own air arm, small and old-fashioned, and the only one it has."
+icon = "GFX_focus_AST_no1_flying_training_school"
+x = 78
+y = 0
+filters = ["AIR_XP"]
+ai = 12
+reward = """
+air_experience = 25
+if = {
+	limit = { 1130 = { is_owned_and_controlled_by = ROOT } }
+	1130 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_wsh_bomber_that_crashed"
+name = "The Bomber That Crashed"
+desc = "Boeing bet the company on the four-engined Model 299. It crashed at Wright Field on 30 October 1935, killing two, and the order went to a cheaper machine. With no Air Corps left to buy it, Claire Egtvedt's engineers will sell the design to the state that builds it."
+icon = "GFX_goal_generic_air_bomber"
+x = 77
+y = 1
+requires = ["dsa_wsh_felts_field"]
+filters = ["RESEARCH", "AIR_XP"]
+ai = 12
+reward = "add_tech_bonus = { name = dsa_wsh_model_299 bonus = 1.0 uses = 1 category = cat_strategic_bomber }"
+
+[[focus]]
+id = "dsa_wsh_plant_two"
+name = "Plant Two"
+desc = "Boeing is building a new plant in Seattle, Plant 2, for aircraft bigger than anything it has made. Put state orders behind it."
+icon = "GFX_focus_generic_aircraft_production"
+x = 79
+y = 1
+requires = ["dsa_wsh_felts_field"]
+filters = ["INDUSTRY"]
+available = "date > 1937.1.1"
+ai = 12
+reward = """
+if = {
+	limit = { 386 = { is_owned_and_controlled_by = ROOT } }
+	386 = {
+		add_extra_state_shared_building_slots = 1
+		add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+	}
+}
+"""
+
+[[focus]]
+id = "dsa_wsh_pacific_car"
+name = "Pacific Car at Renton"
+desc = "Pacific Car and Foundry fabricates car steel at Renton, the nearest thing the state has to a steel works. Ask its engineers what a tank would take."
+icon = "GFX_goal_generic_army_motorized"
+x = 79
+y = 2
+requires = ["dsa_wsh_plant_two"]
+filters = ["RESEARCH"]
+ai = 10
+reward = "add_tech_bonus = { name = dsa_wsh_pacific_car bonus = 1.0 uses = 1 category = armor }"
+
+# ============================================================================== ACROSS THE WATER ====
+
+[[focus]]
+id = "dsa_wsh_shared_division"
+name = "The Shared Division"
+desc = "The 41st Division drew its regiments from Washington, Oregon, Idaho, Montana and Wyoming, and the Federation's members already share an army. Give it one command again."
+icon = "GFX_goal_generic_military_deal"
+x = 84
+y = 3
+requires = ["dsa_convene_the_conference"]
+filters = ["ARMY_XP"]
+available = "is_faction_leader = yes"
+ai = 12
+reward = """
+every_country = {
+	limit = {
+		is_in_faction_with = ROOT
+		NOT = { tag = ROOT }
+	}
+	army_experience = 10
+	add_opinion_modifier = { target = ROOT modifier = dsa_wsh_division_shared }
+}
+custom_effect_tooltip = dsa_tt_wsh_members
+"""
+
+[[focus]]
+id = "dsa_wsh_alki"
+name = "Alki"
+desc = "The state's motto is a word of the Chinook Jargon: Alki, by and by. The Union will come back, by and by, and Washington will be ready to sit in it."
+icon = "GFX_focus_CHL_endorse_the_constitution"
+x = 94
+y = 3
+requires = ["dsa_recognise_washington"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_political_power = 50
+if = {
+	limit = { country_exists = FED }
+	FED = {
+		add_to_variable = { var = dsa_fed_legitimacy value = 3 }
+		clamp_variable = { var = dsa_fed_legitimacy min = 0 max = 100 }
+	}
+}
+custom_effect_tooltip = dsa_tt_wsh_fed_legit
+"""
+
+[[focus]]
+id = "dsa_wsh_our_own_way"
+name = "Our Own Way"
+desc = "Seattle stopped for five days in 1919, built its own power system and voted the old party out in a landslide, all without asking the other Washington. It can go its own way now."
+icon = "GFX_focus_AST_defying_american_interference"
+x = 96
+y = 3
+requires = ["dsa_reject_washington"]
+filters = ["WAR_SUPPORT"]
+ai = 10
+reward = """
+add_war_support = 0.05
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_wsh_envoys_to_salem"
+name = "Envoys to Salem"
+desc = "Oregon shares the river, the division and the salmon, and the 7th Infantry looks at Portland across the water. Send envoys to Salem before anyone else does."
+icon = "GFX_goal_generic_improve_relations"
+x = 99
+y = 1
+requires = ["dsa_a_sovereign_state"]
+filters = ["POLITICAL"]
+available = "country_exists = ORE"
+ai = 15
+reward = "ORE = { add_opinion_modifier = { target = ROOT modifier = dsa_wsh_salem_envoys } }"
+
+[[focus]]
+id = "dsa_wsh_columbia_river_compact"
+name = "A Columbia River Compact"
+desc = "The Columbia is the border for three hundred miles, and both states fish it, ship on it and want its power. Offer Salem a compact: the river is shared, its fisheries regulated together and its dams built by agreement."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 98
+y = 2
+requires = ["dsa_wsh_envoys_to_salem"]
+exclusive = ["dsa_wsh_hold_the_columbia"]
+filters = ["POLITICAL"]
+available = """
+country_exists = ORE
+NOT = { has_global_flag = dsa_dsp_columbia_settled }
+"""
+bypass = "has_global_flag = dsa_dsp_columbia_settled"
+ai = 15
+reward = """
+ORE = { country_event = { id = dsa_wsh.10 days = 1 } }
+custom_effect_tooltip = dsa_tt_wsh_offer_ore
+"""
+
+[[focus]]
+id = "dsa_wsh_hold_the_columbia"
+name = "Hold the Columbia"
+desc = "Grand Coulee is ours, the barracks at Vancouver are ours and the river's power is ours to sell. Salem can buy it like anyone else."
+icon = "GFX_goal_generic_defence"
+x = 100
+y = 2
+requires = ["dsa_wsh_envoys_to_salem"]
+exclusive = ["dsa_wsh_columbia_river_compact"]
+filters = ["WAR_SUPPORT"]
+ai_raw = """
+base = 4
+modifier = { factor = 3 has_country_flag = dsa_agenda_expand }
+"""
+reward = """
+add_war_support = 0.05
+if = {
+	limit = { country_exists = ORE }
+	ORE = { add_opinion_modifier = { target = ROOT modifier = dsa_wsh_river_held } }
+}
+"""
+
+[[focus]]
+id = "dsa_wsh_state_of_lincoln"
+name = "The State of Lincoln"
+desc = "The Idaho panhandle trades with Spokane, banks in Spokane and reads Spokane's papers, and since 1901 men on both sides of the line have proposed a State of Lincoln to join them. Draw the line on the Capitol's maps."
+icon = "GFX_goal_generic_more_territorial_claims"
+x = 102
+y = 1
+requires = ["dsa_a_sovereign_state"]
+filters = ["WAR_SUPPORT"]
+available = """
+date > 1937.1.1
+NOT = { has_global_flag = dsa_dsp_lincoln_settled }
+"""
+ai_raw = """
+base = 4
+modifier = { factor = 3 has_country_flag = dsa_agenda_expand }
+modifier = { factor = 2 has_government = fascism }
+"""
+reward = """
+add_war_support = 0.03
+if = {
+	limit = { country_exists = IDA }
+	IDA = { add_opinion_modifier = { target = ROOT modifier = dsa_wsh_lincoln_pressed } }
+}
+custom_effect_tooltip = dsa_tt_wsh_disputes
+"""
+
+[[focus]]
+id = "dsa_wsh_alaskas_lifeline"
+name = "Alaska's Lifeline"
+desc = "Nearly every ship to Alaska sails from Seattle and nearly everything Alaska sells comes back through it. Keep the lifeline open, and the territory will remember who kept it."
+icon = "GFX_goal_generic_trade"
+x = 104
+y = 1
+requires = ["dsa_a_sovereign_state"]
+filters = ["POLITICAL", "INTERNATIONAL_TRADE"]
+ai = 12
+reward = """
+add_political_power = 25
+if = {
+	limit = { country_exists = ALK }
+	ALK = { add_opinion_modifier = { target = ROOT modifier = dsa_wsh_lifeline } }
+}
+"""
+
+[[focus]]
+id = "dsa_wsh_sockeye_convention"
+name = "A Sockeye Convention"
+desc = "The Fraser's sockeye pass through Puget Sound before they reach the river, and the convention to share them sat in the Union's Senate for six years. Offer Ottawa that convention again, with a joint commission and shared catches."
+icon = "GFX_goal_generic_improve_relations"
+x = 104
+y = 2
+requires = ["dsa_wsh_alaskas_lifeline"]
+filters = ["POLITICAL"]
+available = """
+country_exists = CAN
+NOT = { has_global_flag = dsa_fx_fraser_sockeye_settled }
+"""
+bypass = "has_global_flag = dsa_fx_fraser_sockeye_settled"
+ai = 12
+reward = """
+CAN = { country_event = { id = dsa_wsh.13 days = 1 } }
+custom_effect_tooltip = dsa_tt_wsh_offer_can
+"""
+
+[[focus]]
+id = "dsa_wsh_consul_at_seattle"
+name = "The Consul at Seattle"
+desc = "Japan has kept a consulate in Seattle since 1901, and the city has the second-largest Japanese community on the coast, with its own daily papers. The consul calls at Olympia. Receive him."
+icon = "GFX_goal_generic_intelligence_exchange"
+x = 106
+y = 1
+requires = ["dsa_a_sovereign_state"]
+filters = ["POLITICAL"]
+ai = 8
+reward = """
+add_political_power = 25
+if = {
+	limit = { country_exists = JAP }
+	JAP = { add_opinion_modifier = { target = ROOT modifier = dsa_wsh_consul_welcome } }
+}
+"""
