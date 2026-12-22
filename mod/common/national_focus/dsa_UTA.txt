@@ -1,0 +1,1579 @@
+focus_tree = {
+	id = dsa_uta_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = UTA
+		}
+	}
+	default = no
+	reset_on_civilwar = no
+	initial_show_position = { focus = dsa_uta_deseret_or_utah }
+
+	shared_focus = dsa_the_great_collapse
+	shared_focus = dsa_the_guard_answers_to_the_state
+	shared_focus = dsa_a_sovereign_state
+	shared_focus = dsa_ag_weather_the_storm
+	shared_focus = dsa_ag_keep_the_unions_forms
+	shared_focus = dsa_ag_our_rightful_borders
+	shared_focus = dsa_ag_lead_the_region
+	shared_focus = dsa_ag_look_to_our_neighbours
+
+	focus = {
+		id = dsa_uta_deseret_or_utah
+		icon = GFX_goal_generic_national_unity
+		x = 7
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = dsa_uta_governors_ledger
+		icon = GFX_focus_CHL_strengthen_the_central_bank
+		x = 1
+		y = 1
+		cost = 5
+		prerequisite = { focus = dsa_uta_deseret_or_utah }
+		mutually_exclusive = { focus = dsa_uta_first_presidency_speaks focus = dsa_uta_silver_legion focus = dsa_uta_unemployed_councils }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 20
+			modifier = { factor = 3 has_government = democratic }
+		}
+		completion_reward = {
+			add_popularity = { ideology = democratic popularity = 0.10 }
+			dsa_movements_boost_democratic = yes
+		}
+	}
+
+	focus = {
+		id = dsa_uta_road_commissioner
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 1
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_uta_governors_ledger }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			add_political_power = 25
+			if = {
+				limit = { 380 = { is_owned_and_controlled_by = ROOT } }
+				380 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+			if = {
+				limit = { 1123 = { is_owned_and_controlled_by = ROOT } }
+				1123 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_uta_saint_and_gentile_alike
+		icon = GFX_focus_ARG_alvears_democracy
+		x = 1
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_uta_road_commissioner }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			add_stability = 0.03
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_uta_derns_counsel
+		icon = GFX_goal_generic_political_pressure
+		x = 3
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_uta_governors_ledger }
+		bypass = {
+			has_country_flag = dsa_uta_dern_dead
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			dsa_uta_george_dern_arrives = yes
+			custom_effect_tooltip = dsa_tt_uta_dern
+			add_popularity = { ideology = democratic popularity = 0.05 }
+		}
+	}
+
+	focus = {
+		id = dsa_uta_november_ballot
+		icon = GFX_focus_AFG_revive_the_1923_constitution
+		x = 1
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_uta_saint_and_gentile_alike }
+		available = {
+			date > 1936.11.4
+			OR = {
+				has_government = democratic
+				democratic > 0.5
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_government = democratic } }
+				set_politics = { ruling_party = democratic elections_allowed = yes }
+			}
+			if = {
+				limit = { has_character = dsa_uta_henry_blood }
+				promote_character = dsa_uta_henry_blood
+			}
+			add_ideas = dsa_uta_middle_road_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_uta_maws_liberals
+		icon = GFX_focus_NOR_a_resurgent_labor_movement
+		x = 1
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_uta_november_ballot }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.03
+			add_to_variable = { var = dsa_mv_production_for_use value = 5 }
+			clamp_variable = { var = dsa_mv_production_for_use min = 0 max = 100 }
+			dsa_movements_update_drift = yes
+		}
+	}
+
+	focus = {
+		id = dsa_uta_mayor_of_price
+		icon = GFX_goal_generic_improve_relations
+		x = 3
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_uta_november_ballot }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			dsa_uta_bracken_lee_arrives = yes
+			add_war_support = 0.03
+		}
+	}
+
+	focus = {
+		id = dsa_uta_first_presidency_speaks
+		icon = GFX_focus_CHL_endorse_the_constitution
+		x = 5
+		y = 1
+		cost = 5
+		prerequisite = { focus = dsa_uta_deseret_or_utah }
+		mutually_exclusive = { focus = dsa_uta_governors_ledger focus = dsa_uta_silver_legion focus = dsa_uta_unemployed_councils }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 4 has_government = neutrality }
+		}
+		completion_reward = {
+			add_popularity = { ideology = neutrality popularity = 0.10 }
+			dsa_movements_boost_neutrality = yes
+		}
+	}
+
+	focus = {
+		id = dsa_uta_ward_teachers
+		icon = GFX_goal_generic_propaganda
+		x = 5
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_uta_first_presidency_speaks }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_political_power = 50
+			set_country_flag = dsa_uta_ward_teachers
+			custom_effect_tooltip = dsa_tt_uta_editorial
+		}
+	}
+
+	focus = {
+		id = dsa_uta_shadow_legislature
+		icon = GFX_focus_ARG_support_radical_nationalism
+		x = 5
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_uta_ward_teachers }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_popularity = { ideology = neutrality popularity = 0.10 }
+			add_stability = -0.03
+		}
+	}
+
+	focus = {
+		id = dsa_uta_welfare_is_the_state
+		icon = GFX_goal_generic_consumer_goods
+		x = 7
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_uta_ward_teachers }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_stability = 0.05
+			add_to_variable = { var = dsa_mv_townsend value = -5 }
+			clamp_variable = { var = dsa_mv_townsend min = 0 max = 100 }
+			dsa_movements_update_drift = yes
+		}
+	}
+
+	focus = {
+		id = dsa_uta_commonwealth_of_deseret
+		icon = GFX_focus_generic_military_dictatorship
+		x = 5
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_uta_shadow_legislature }
+		prerequisite = { focus = dsa_uta_welfare_is_the_state }
+		available = {
+			OR = {
+				has_government = neutrality
+				neutrality > 0.35
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			set_politics = { ruling_party = neutrality elections_allowed = no }
+			dsa_uta_heber_grant_arrives = yes
+			promote_character = dsa_uta_heber_grant
+			if = {
+				limit = { has_character = dsa_uta_henry_blood }
+				retire_character = dsa_uta_henry_blood
+			}
+			custom_effect_tooltip = dsa_tt_uta_blood_kaysville
+			add_ideas = dsa_uta_commonwealth_of_deseret_spirit
+			every_country = {
+				limit = {
+					OR = { tag = NEV tag = IDA tag = WYO tag = CLR }
+					exists = yes
+				}
+				add_opinion_modifier = { target = ROOT modifier = dsa_uta_deseret_distrust }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_uta_first_counselor
+		icon = GFX_focus_ARG_pan_american_cooperation
+		x = 5
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_uta_commonwealth_of_deseret }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_political_power = 75
+			if = {
+				limit = { country_exists = MEX }
+				MEX = { add_opinion_modifier = { target = ROOT modifier = dsa_uta_first_counselor_op } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_uta_silver_legion
+		icon = GFX_focus_generic_strike_at_democracy1
+		x = 9
+		y = 1
+		cost = 5
+		prerequisite = { focus = dsa_uta_deseret_or_utah }
+		mutually_exclusive = { focus = dsa_uta_first_presidency_speaks focus = dsa_uta_governors_ledger focus = dsa_uta_unemployed_councils }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 5 has_government = fascism }
+		}
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = 0.05 }
+			dsa_movements_boost_fascism = yes
+			add_stability = -0.03
+		}
+	}
+
+	focus = {
+		id = dsa_uta_price_deputies
+		icon = GFX_goal_generic_position_armies
+		x = 9
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_uta_silver_legion }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_political_power = 50
+			add_to_variable = { var = dsa_mv_far_right value = 5 }
+			clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+			add_to_variable = { var = dsa_mv_industrial_unions value = -5 }
+			clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+			dsa_movements_update_drift = yes
+		}
+	}
+
+	focus = {
+		id = dsa_uta_operators_committee
+		icon = GFX_focus_CZE_unify_the_fascist_parties
+		x = 9
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_uta_price_deputies }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = 0.10 }
+			add_stability = -0.05
+		}
+	}
+
+	focus = {
+		id = dsa_uta_emergency_council
+		icon = GFX_focus_ITA_generic_fascist_workers
+		x = 9
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_uta_operators_committee }
+		available = {
+			date > 1937.1.1
+			OR = {
+				has_government = fascism
+				fascism > 0.3
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			set_politics = { ruling_party = fascism elections_allowed = no }
+			if = {
+				limit = { has_character = dsa_uta_henry_blood }
+				retire_character = dsa_uta_henry_blood
+			}
+			custom_effect_tooltip = dsa_tt_uta_blood_exile
+			add_ideas = dsa_uta_emergency_government_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_uta_guard_in_the_coalfield
+		icon = GFX_focus_CHL_mobilize_the_veteran_legionaries
+		x = 9
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_uta_emergency_council }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_MANPOWER }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			army_experience = 15
+			add_manpower = 2000
+			add_stability = -0.05
+			add_ideas = dsa_uta_camps_empty_spirit
+			custom_effect_tooltip = dsa_tt_uta_lasting
+		}
+	}
+
+	focus = {
+		id = dsa_uta_intermountain_state
+		icon = GFX_goal_generic_territory_or_war
+		x = 9
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_uta_guard_in_the_coalfield }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_war_support = 0.05
+			if = {
+				limit = { country_exists = NEV }
+				NEV = { add_opinion_modifier = { target = ROOT modifier = dsa_uta_intermountain } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_uta_unemployed_councils
+		icon = GFX_focus_generic_red_flags
+		x = 13
+		y = 1
+		cost = 5
+		prerequisite = { focus = dsa_uta_deseret_or_utah }
+		mutually_exclusive = { focus = dsa_uta_first_presidency_speaks focus = dsa_uta_governors_ledger focus = dsa_uta_silver_legion }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 5 has_government = communism }
+		}
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.05 }
+			dsa_movements_boost_communism = yes
+		}
+	}
+
+	focus = {
+		id = dsa_uta_sheriffs_sale
+		icon = GFX_focus_generic_strike_at_democracy2
+		x = 13
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_uta_unemployed_councils }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.05 }
+			add_to_variable = { var = dsa_mv_communist_left value = 5 }
+			clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+			dsa_movements_update_drift = yes
+		}
+	}
+
+	focus = {
+		id = dsa_uta_helpers_parade
+		icon = GFX_focus_ITA_workers_unions
+		x = 13
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_uta_sheriffs_sale }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.05 }
+			add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+			clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+			dsa_movements_update_drift = yes
+		}
+	}
+
+	focus = {
+		id = dsa_uta_national_miners_union
+		icon = GFX_focus_FIN_finnish_federation_of_trade_unions
+		x = 13
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_uta_helpers_parade }
+		available = {
+			date > 1937.1.1
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.10 }
+			add_stability = -0.05
+		}
+	}
+
+	focus = {
+		id = dsa_uta_workers_commonwealth
+		icon = GFX_focus_GER_proletarian_dictatorship
+		x = 13
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_uta_national_miners_union }
+		available = {
+			date > 1938.1.1
+			OR = {
+				has_government = communism
+				communism > 0.3
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			set_politics = { ruling_party = communism elections_allowed = no }
+			dsa_uta_lawrence_mower_arrives = yes
+			promote_character = dsa_uta_lawrence_mower
+			if = {
+				limit = { has_character = dsa_uta_henry_blood }
+				retire_character = dsa_uta_henry_blood
+			}
+			custom_effect_tooltip = dsa_tt_uta_blood_exile
+		}
+	}
+
+	focus = {
+		id = dsa_uta_councils_take_bingham
+		icon = GFX_focus_CONGO_bakwanga_mine
+		x = 13
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_uta_workers_commonwealth }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_ideas = dsa_workers_commonwealth_spirit
+			add_stability = -0.05
+			if = {
+				limit = { country_exists = NYK }
+				NYK = { add_opinion_modifier = { target = ROOT modifier = dsa_uta_councils_bingham } }
+			}
+			if = { limit = { has_idea = dsa_uta_owned_from_new_york_spirit } remove_ideas = dsa_uta_owned_from_new_york_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_uta_bread_for_zion
+		icon = GFX_goal_generic_consumer_goods
+		x = 19
+		y = 0
+		cost = 10
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_uta_hold_the_line
+		icon = GFX_focus_CHL_strengthen_the_central_bank
+		x = 17
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_uta_bread_for_zion }
+		mutually_exclusive = { focus = dsa_uta_ogden_plan focus = dsa_uta_security_plan }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 15
+			modifier = { factor = 2 has_government = democratic }
+		}
+		completion_reward = {
+			add_ideas = dsa_uta_hold_the_line_spirit
+			if = { limit = { has_idea = dsa_uta_pay_as_you_go_spirit } remove_ideas = dsa_uta_pay_as_you_go_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_uta_ogden_plan
+		icon = GFX_goal_generic_construction
+		x = 19
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_uta_bread_for_zion }
+		mutually_exclusive = { focus = dsa_uta_hold_the_line focus = dsa_uta_security_plan }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_political_power = -50
+			add_ideas = dsa_uta_ogden_plan_spirit
+			add_to_variable = { var = dsa_mv_production_for_use value = 5 }
+			clamp_variable = { var = dsa_mv_production_for_use min = 0 max = 100 }
+			dsa_movements_update_drift = yes
+			if = { limit = { has_idea = dsa_uta_pay_as_you_go_spirit } remove_ideas = dsa_uta_pay_as_you_go_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_uta_security_plan
+		icon = GFX_focus_DEN_schleswigian_farmers
+		x = 21
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_uta_bread_for_zion }
+		mutually_exclusive = { focus = dsa_uta_hold_the_line focus = dsa_uta_ogden_plan }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 8
+			modifier = { factor = 3 has_government = neutrality }
+		}
+		completion_reward = {
+			add_ideas = dsa_uta_security_plan_spirit
+			add_popularity = { ideology = neutrality popularity = 0.05 }
+			if = { limit = { has_idea = dsa_uta_pay_as_you_go_spirit } remove_ideas = dsa_uta_pay_as_you_go_spirit }
+			if = { limit = { has_idea = dsa_uta_bishops_storehouse_spirit } remove_ideas = dsa_uta_bishops_storehouse_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_uta_first_security_holds
+		icon = GFX_focus_GER_the_swiss_gold
+		x = 17
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_uta_hold_the_line focus = dsa_uta_ogden_plan }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = dsa_uta_utah_construction
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 19
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_uta_ogden_plan }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			if = {
+				limit = { 380 = { is_owned_and_controlled_by = ROOT } }
+				380 = {
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+					add_extra_state_shared_building_slots = 1
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_uta_lees_storehouses
+		icon = GFX_goal_generic_consumer_goods
+		x = 21
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_uta_security_plan }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_stability = 0.03
+			add_to_variable = { var = dsa_mv_townsend value = -3 }
+			clamp_variable = { var = dsa_mv_townsend min = 0 max = 100 }
+			dsa_movements_update_drift = yes
+		}
+	}
+
+	focus = {
+		id = dsa_uta_price_and_helper
+		icon = GFX_focus_ITA_workers_unions
+		x = 26
+		y = 0
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_uta_recognise_mine_workers
+		icon = GFX_goal_generic_trade
+		x = 24
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_uta_price_and_helper }
+		mutually_exclusive = { focus = dsa_uta_back_the_operators focus = dsa_uta_helper_has_the_field }
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 15
+			modifier = { factor = 2 has_government = democratic }
+		}
+		completion_reward = {
+			add_political_power = -25
+			add_ideas = dsa_uta_union_contract_spirit
+			add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+			clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+			dsa_movements_update_drift = yes
+		}
+	}
+
+	focus = {
+		id = dsa_uta_back_the_operators
+		icon = GFX_goal_generic_construction
+		x = 26
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_uta_price_and_helper }
+		mutually_exclusive = { focus = dsa_uta_helper_has_the_field focus = dsa_uta_recognise_mine_workers }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_political_power = 50
+			add_ideas = dsa_uta_guard_at_price_spirit
+			country_event = { id = dsa_uta.9 days = 30 }
+			custom_effect_tooltip = dsa_tt_uta_march
+		}
+	}
+
+	focus = {
+		id = dsa_uta_helper_has_the_field
+		icon = GFX_focus_NOR_a_resurgent_labor_movement
+		x = 28
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_uta_price_and_helper }
+		mutually_exclusive = { focus = dsa_uta_back_the_operators focus = dsa_uta_recognise_mine_workers }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_political_power = -25
+			add_popularity = { ideology = communism popularity = 0.05 }
+			add_to_variable = { var = dsa_mv_industrial_unions value = 10 }
+			clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+			dsa_movements_update_drift = yes
+		}
+	}
+
+	focus = {
+		id = dsa_uta_coal_trains
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 26
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_uta_recognise_mine_workers focus = dsa_uta_back_the_operators focus = dsa_uta_helper_has_the_field }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			if = {
+				limit = { 1124 = { is_owned_and_controlled_by = ROOT } }
+				1124 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_uta_castle_gate
+		icon = GFX_goal_generic_defence
+		x = 28
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_uta_price_and_helper }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_political_power = -50
+			add_stability = 0.03
+			add_to_variable = { var = dsa_mv_industrial_unions value = 3 }
+			clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+			dsa_movements_update_drift = yes
+		}
+	}
+
+	focus = {
+		id = dsa_uta_saint_and_gentile
+		icon = GFX_goal_generic_national_unity
+		x = 34
+		y = 0
+		cost = 10
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_uta_tribune_and_news
+		icon = GFX_goal_generic_scientific_exchange
+		x = 30
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_uta_saint_and_gentile }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = dsa_uta_stop_the_sales
+		icon = GFX_focus_AST_department_of_aboriginal_affairs
+		x = 32
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_uta_saint_and_gentile }
+		mutually_exclusive = { focus = dsa_uta_let_the_sales_go_on }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_political_power = -50
+			add_stability = 0.02
+			add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+			clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+			dsa_movements_update_drift = yes
+		}
+	}
+
+	focus = {
+		id = dsa_uta_let_the_sales_go_on
+		icon = GFX_focus_usa_honor_the_confederacy
+		x = 34
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_uta_saint_and_gentile }
+		mutually_exclusive = { focus = dsa_uta_stop_the_sales }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 2 }
+		completion_reward = {
+			add_political_power = 25
+			add_to_variable = { var = dsa_mv_civil_rights value = -5 }
+			clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+			dsa_movements_update_drift = yes
+			add_ideas = dsa_uta_lost_allotments_spirit
+			custom_effect_tooltip = dsa_tt_uta_lasting
+		}
+	}
+
+	focus = {
+		id = dsa_uta_short_creek
+		icon = GFX_goal_generic_intelligence_exchange
+		x = 36
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_uta_saint_and_gentile }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			country_event = { id = dsa_uta.10 days = 3 }
+			custom_effect_tooltip = dsa_tt_uta_felony
+		}
+	}
+
+	focus = {
+		id = dsa_uta_salt_flats
+		icon = GFX_focus_generic_truck
+		x = 38
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_uta_saint_and_gentile }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_tech_bonus = { name = dsa_uta_salt_flats bonus = 0.5 uses = 1 category = motorized_equipment }
+		}
+	}
+
+	focus = {
+		id = dsa_uta_open_the_pools
+		icon = GFX_focus_ARG_defense_and_democracy
+		x = 30
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_uta_tribune_and_news }
+		available = {
+			NOT = { has_government = fascism }
+		}
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_political_power = -25
+			add_stability = -0.01
+			add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+			clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+			dsa_movements_update_drift = yes
+		}
+	}
+
+	focus = {
+		id = dsa_uta_residence_rule
+		icon = GFX_focus_ARG_the_clean_election
+		x = 32
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_uta_stop_the_sales }
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_MANPOWER }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_political_power = -25
+			add_manpower = 500
+			add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+			clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+			dsa_movements_update_drift = yes
+		}
+	}
+
+	focus = {
+		id = dsa_uta_settle_with_kennecott
+		icon = GFX_goal_generic_trade
+		x = 55
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_reopen_the_mills }
+		mutually_exclusive = { focus = dsa_uta_take_bingham }
+		allow_branch = {
+			original_tag = UTA
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 12 }
+		completion_reward = {
+			add_political_power = 50
+			if = {
+				limit = { 380 = { is_owned_and_controlled_by = ROOT } }
+				380 = { add_resource = { type = tungsten amount = 8 } }
+			}
+			if = {
+				limit = { country_exists = NYK }
+				NYK = { add_opinion_modifier = { target = ROOT modifier = dsa_uta_kennecott_settled } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_uta_take_bingham
+		icon = GFX_focus_CONGO_bakwanga_mine
+		x = 57
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_reopen_the_mills }
+		mutually_exclusive = { focus = dsa_uta_settle_with_kennecott }
+		allow_branch = {
+			original_tag = UTA
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			add_political_power = -50
+			add_stability = -0.03
+			if = {
+				limit = { 380 = { is_owned_and_controlled_by = ROOT } }
+				380 = { add_resource = { type = tungsten amount = 16 } }
+			}
+			if = {
+				limit = { country_exists = NYK }
+				NYK = { add_opinion_modifier = { target = ROOT modifier = dsa_uta_bingham_taken } }
+			}
+			if = { limit = { has_idea = dsa_uta_owned_from_new_york_spirit } remove_ideas = dsa_uta_owned_from_new_york_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_uta_jacklings_method
+		icon = GFX_goal_generic_production
+		x = 56
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_uta_settle_with_kennecott focus = dsa_uta_take_bingham }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = dsa_uta_jackling bonus = 1.0 uses = 1 category = industry }
+		}
+	}
+
+	focus = {
+		id = dsa_uta_farnsworth_comes_home
+		icon = GFX_focus_generic_radio_communication
+		x = 55
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_state_university_research }
+		allow_branch = {
+			original_tag = UTA
+		}
+		available = {
+			date > 1937.1.1
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			dsa_uta_philo_farnsworth_arrives = yes
+			add_tech_bonus = { name = dsa_uta_farnsworth bonus = 1.0 uses = 1 category = electronics }
+		}
+	}
+
+	focus = {
+		id = dsa_uta_iron_county_ore
+		icon = GFX_focus_IRQ_found_the_state_company_for_iron_and_steel
+		x = 59
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_reopen_the_mills }
+		allow_branch = {
+			original_tag = UTA
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			if = {
+				limit = { 1125 = { is_owned_and_controlled_by = ROOT } }
+				1125 = { add_resource = { type = steel amount = 4 } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_uta_ironton_furnace
+		icon = GFX_goal_generic_production
+		x = 59
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_uta_iron_county_ore }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			if = {
+				limit = { 380 = { is_owned_and_controlled_by = ROOT } }
+				380 = { add_resource = { type = steel amount = 4 } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_uta_utah_lake_works
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 59
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_uta_ironton_furnace }
+		available = {
+			date > 1939.1.1
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			if = {
+				limit = { 380 = { is_owned_and_controlled_by = ROOT } }
+				380 = {
+					add_resource = { type = steel amount = 6 }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			else = {
+				random_owned_controlled_state = {
+					limit = { free_building_slots = { building = industrial_complex size > 0 } }
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_uta_crossroads_of_the_west
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 61
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_reopen_the_mills }
+		allow_branch = {
+			original_tag = UTA
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			if = {
+				limit = { 1123 = { is_owned_and_controlled_by = ROOT } }
+				1123 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+			if = {
+				limit = { 380 = { is_owned_and_controlled_by = ROOT } }
+				380 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_uta_trustees_rio_grande
+		icon = GFX_goal_generic_dangerous_deal
+		x = 61
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_uta_crossroads_of_the_west }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			country_event = { id = dsa_uta.11 days = 3 }
+			custom_effect_tooltip = dsa_tt_uta_rio_grande
+		}
+	}
+
+	focus = {
+		id = dsa_uta_guns_from_ogden
+		icon = GFX_goal_generic_small_arms
+		x = 63
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_state_arsenal }
+		allow_branch = {
+			original_tag = UTA
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { base = 12 }
+		completion_reward = {
+			dsa_uta_val_browning_arrives = yes
+			add_tech_bonus = { name = dsa_uta_browning bonus = 1.0 uses = 1 category = infantry_weapons }
+		}
+	}
+
+	focus = {
+		id = dsa_uta_browning_works
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 63
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_uta_guns_from_ogden }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			if = {
+				limit = {
+					1123 = {
+						is_owned_and_controlled_by = ROOT
+						free_building_slots = { building = arms_factory size > 0 }
+					}
+				}
+				1123 = { add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+			}
+			else = {
+				random_owned_controlled_state = {
+					limit = { free_building_slots = { building = arms_factory size > 0 } }
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_uta_wake_the_arsenal
+		icon = GFX_goal_generic_army_artillery
+		x = 63
+		y = 7
+		cost = 10
+		prerequisite = { focus = dsa_uta_browning_works }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 150 producer = UTA }
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 producer = UTA }
+			set_country_flag = dsa_uta_arsenal_woken
+			custom_effect_tooltip = dsa_tt_uta_arsenal
+		}
+	}
+
+	focus = {
+		id = dsa_uta_artillery_state
+		icon = GFX_goal_generic_army_artillery
+		x = 78
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_the_guard_answers_to_the_state }
+		allow_branch = {
+			original_tag = UTA
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			army_experience = 10
+			add_tech_bonus = { name = dsa_uta_artillery_state bonus = 1.0 uses = 1 category = artillery }
+		}
+	}
+
+	focus = {
+		id = dsa_uta_camp_williams
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 78
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_uta_artillery_state }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = dsa_uta_fort_douglas
+		icon = GFX_focus_BRA_national_guard
+		x = 80
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_the_guard_answers_to_the_state }
+		allow_branch = {
+			original_tag = UTA
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_MANPOWER }
+		ai_will_do = { base = 12 }
+		completion_reward = {
+			add_political_power = -50
+			add_manpower = 1500
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = dsa_uta_native_sons
+		icon = GFX_goal_generic_army_doctrines
+		x = 80
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_uta_fort_douglas }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			army_experience = 10
+			add_war_support = 0.03
+		}
+	}
+
+	focus = {
+		id = dsa_uta_intermountain_army
+		icon = GFX_goal_generic_position_armies
+		x = 80
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_uta_native_sons }
+		available = {
+			date > 1939.1.1
+		}
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_manpower = 4000
+			army_experience = 20
+		}
+	}
+
+	focus = {
+		id = dsa_uta_nauvoo_legion
+		icon = GFX_focus_AUS_properly_trained_militias
+		x = 82
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_the_guard_answers_to_the_state }
+		allow_branch = {
+			original_tag = UTA
+		}
+		available = {
+			has_completed_focus = dsa_uta_commonwealth_of_deseret
+		}
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_manpower = 3000
+			army_experience = 10
+			every_country = {
+				limit = {
+					OR = { tag = NEV tag = IDA }
+					exists = yes
+				}
+				add_opinion_modifier = { target = ROOT modifier = dsa_uta_nauvoo_legion_op }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_uta_maughans_air_arm
+		icon = GFX_goal_generic_build_airforce
+		x = 84
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_the_guard_answers_to_the_state }
+		allow_branch = {
+			original_tag = UTA
+		}
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			air_experience = 25
+			if = {
+				limit = { 380 = { is_owned_and_controlled_by = ROOT } }
+				380 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_uta_dawn_to_dusk
+		icon = GFX_goal_generic_air_fighter
+		x = 84
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_uta_maughans_air_arm }
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_tech_bonus = { name = dsa_uta_dawn_to_dusk bonus = 1.0 uses = 1 category = light_fighter }
+		}
+	}
+
+	focus = {
+		id = dsa_uta_salt_flats_range
+		icon = GFX_focus_generic_air_research_boost
+		x = 86
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_uta_maughans_air_arm }
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			air_experience = 15
+			add_tech_bonus = { name = dsa_uta_salt_flats_range bonus = 1.0 uses = 1 category = air_doctrine }
+		}
+	}
+
+	focus = {
+		id = dsa_uta_ogden_air_depot
+		icon = GFX_focus_generic_aircraft_production
+		x = 85
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_uta_salt_flats_range }
+		available = {
+			date > 1939.1.1
+		}
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			if = {
+				limit = { 1123 = { is_owned_and_controlled_by = ROOT } }
+				1123 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_uta_bank_of_the_compact
+		icon = GFX_focus_CHL_devalue_the_peso_export
+		x = 90
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_convene_the_conference }
+		allow_branch = {
+			original_tag = UTA
+		}
+		available = {
+			is_faction_leader = yes
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 12 }
+		completion_reward = {
+			add_political_power = 50
+			every_country = {
+				limit = {
+					is_in_faction_with = ROOT
+					NOT = { tag = ROOT }
+				}
+				add_opinion_modifier = { target = ROOT modifier = dsa_uta_compact_bank }
+			}
+			custom_effect_tooltip = dsa_tt_uta_members_opinion
+		}
+	}
+
+	focus = {
+		id = dsa_uta_statehood_hard_won
+		icon = GFX_focus_CHL_endorse_the_constitution
+		x = 100
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_recognise_washington }
+		allow_branch = {
+			original_tag = UTA
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_political_power = 50
+			if = {
+				limit = { country_exists = FED }
+				FED = {
+					add_to_variable = { var = dsa_fed_legitimacy value = 3 }
+					clamp_variable = { var = dsa_fed_legitimacy min = 0 max = 100 }
+				}
+			}
+			custom_effect_tooltip = dsa_tt_uta_fed_legit
+		}
+	}
+
+	focus = {
+		id = dsa_uta_canyons_held_once
+		icon = GFX_goal_generic_fortify_city
+		x = 102
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_reject_washington }
+		allow_branch = {
+			original_tag = UTA
+		}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_war_support = 0.05
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = dsa_uta_envoys_mountain_states
+		icon = GFX_goal_generic_improve_relations
+		x = 104
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_a_sovereign_state }
+		allow_branch = {
+			original_tag = UTA
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			every_country = {
+				limit = {
+					OR = { tag = IDA tag = NEV tag = WYO }
+					exists = yes
+				}
+				add_opinion_modifier = { target = ROOT modifier = dsa_uta_envoys }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_uta_river_is_ours
+		icon = GFX_goal_generic_defence
+		x = 106
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_a_sovereign_state }
+		mutually_exclusive = { focus = dsa_uta_upper_basin_compact }
+		allow_branch = {
+			original_tag = UTA
+		}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_war_support = 0.03
+			every_country = {
+				limit = {
+					OR = { tag = CAL tag = ARZ }
+					exists = yes
+				}
+				add_opinion_modifier = { target = ROOT modifier = dsa_uta_river_ours }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_uta_upper_basin_compact
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 108
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_a_sovereign_state }
+		mutually_exclusive = { focus = dsa_uta_river_is_ours }
+		allow_branch = {
+			original_tag = UTA
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 12 }
+		completion_reward = {
+			add_political_power = 25
+			every_country = {
+				limit = {
+					OR = { tag = CLR tag = WYO tag = NMX }
+					exists = yes
+				}
+				add_opinion_modifier = { target = ROOT modifier = dsa_uta_upper_basin }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_uta_claim_deseret
+		icon = GFX_goal_generic_more_territorial_claims
+		x = 106
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_a_sovereign_state }
+		mutually_exclusive = { focus = dsa_uta_deseret_is_a_memory }
+		allow_branch = {
+			original_tag = UTA
+		}
+		available = {
+			date > 1937.1.1
+			NOT = { has_global_flag = dsa_dsp_deseret_settled }
+		}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 3 has_country_flag = dsa_agenda_expand }
+			modifier = { factor = 2 has_government = fascism }
+		}
+		completion_reward = {
+			add_war_support = 0.05
+			army_experience = 5
+			if = {
+				limit = { country_exists = NEV }
+				NEV = { add_opinion_modifier = { target = ROOT modifier = dsa_uta_claim_deseret_op } }
+			}
+			custom_effect_tooltip = dsa_tt_uta_disputes
+		}
+	}
+
+	focus = {
+		id = dsa_uta_deseret_is_a_memory
+		icon = GFX_goal_generic_improve_relations
+		x = 108
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_a_sovereign_state }
+		mutually_exclusive = { focus = dsa_uta_claim_deseret }
+		allow_branch = {
+			original_tag = UTA
+		}
+		available = {
+			country_exists = NEV
+		}
+		bypass = {
+			has_global_flag = dsa_dsp_deseret_settled
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			NEV = { country_event = { id = dsa_uta.12 days = 1 } }
+			custom_effect_tooltip = dsa_tt_uta_offer_nev
+		}
+	}
+
+	focus = {
+		id = dsa_uta_friends_across_the_sea
+		icon = GFX_focus_ARG_american_allyship
+		x = 110
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_a_sovereign_state }
+		allow_branch = {
+			original_tag = UTA
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			dsa_uta_elbert_thomas_arrives = yes
+			every_country = {
+				limit = {
+					OR = { tag = ENG tag = JAP tag = SWE tag = NOR tag = DEN }
+					exists = yes
+				}
+				add_opinion_modifier = { target = ROOT modifier = dsa_uta_missions }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_uta_clarks_mexico
+		icon = GFX_focus_ARG_pan_american_cooperation
+		x = 110
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_uta_friends_across_the_sea }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			if = {
+				limit = { country_exists = MEX }
+				MEX = { add_opinion_modifier = { target = ROOT modifier = dsa_uta_clark_mexico } }
+			}
+		}
+	}
+
+}
