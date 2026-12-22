@@ -1,0 +1,230 @@
+# Events for the Massachusetts focus tree (data/focus/MAS.toml; docs/design/MAS_tree.md section 4). FROM is the
+# country that sent the event. Three historical events, moved here from data/history/MAS.toml (its events 1, 4 and 5),
+# are dated from game start; the others come from focuses. The Portsmouth arbitration goes to New Hampshire and the
+# federal union to each member of the faction, whose players always decide; ai_chance only steers the AI. Movement
+# strengths are the variables dsa_mv_<id> (docs/design/movements.md).
+
+namespace = "dsa_mas"
+
+[[on_action]]
+hook = "on_startup"
+effect = """
+if = {
+	limit = { country_exists = MAS }
+	MAS = {
+		country_event = { id = dsa_mas.1 days = 77 }
+		country_event = { id = dsa_mas.2 days = 1346 }
+		country_event = { id = dsa_mas.3 days = 2357 }
+	}
+}
+"""
+
+# ---- The great flood: 18 March 1936 (NWE dossier section 6; source 49) ----
+
+[[event]]
+n = 1
+title = "The Connecticut Valley Floods"
+desc = "Two storms on top of the melting snow have sent the Connecticut River through Springfield. Fifteen thousand people are homeless, and Guardsmen are patrolling the streets by boat. Springfield asks Boston for money, tents and food; the treasury has little of any of them."
+picture = "GFX_report_event_generic_defensive_preparations"
+
+[[event.option]]
+name = "Open the treasury to the valley towns."
+ai_chance = 60
+effect = """
+add_political_power = -50
+add_stability = 0.03
+set_country_flag = dsa_mas_flood_relief
+"""
+
+[[event.option]]
+name = "The Guard will do what it can. The towns must manage the rest."
+ai_chance = 40
+effect = """
+add_stability = -0.03
+add_political_power = 15
+add_to_variable = { var = dsa_mv_social_justice value = 4 }
+clamp_variable = { var = dsa_mv_social_justice min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- The Christian Front at the Boston Arena: 8 September 1939 (NWE sections 6 and 9; sources 22 and 23) ----
+
+[[event]]
+n = 2
+title = "The Christian Front Fills the Arena"
+desc = "Francis Moran's Christian Front has filled the Boston Arena with a crowd put at eight to twelve thousand. The Front has spent the past year running antisemitic campaigns across the city. Jewish families in the city ask for protection, and it is said that some policemen and Guardsmen are among the Front's members."
+picture = "GFX_report_event_generic_rally"
+trigger = "NOT = { has_government = fascism }"
+
+[[event.option]]
+name = "Purge the Front's men from the police and the Guard."
+ai_chance = 50
+effect = """
+add_political_power = -50
+add_stability = -0.02
+if = {
+	limit = { has_completed_focus = dsa_mas_radio_parishes }
+	add_stability = -0.03
+}
+add_to_variable = { var = dsa_mv_far_right value = -6 }
+add_to_variable = { var = dsa_mv_social_justice value = -3 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+clamp_variable = { var = dsa_mv_social_justice min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "They may meet and speak, as anyone may."
+ai_chance = 50
+effect = """
+add_political_power = 25
+add_to_variable = { var = dsa_mv_far_right value = 5 }
+add_to_variable = { var = dsa_mv_social_justice value = 3 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+clamp_variable = { var = dsa_mv_social_justice min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- The Christian Front closed: 1942 (NWE sections 6, 8 and 9; sources 22 and 23) ----
+
+[[event]]
+n = 3
+title = "The Front's Office at Copley Square"
+desc = "The journalist Frances Sweeney has campaigned against the Christian Front in print, and now the British have sent over what they know: that Herbert Scholz, the German consul, recruited Francis Moran in 1940 and has helped pay for the Front ever since. The city authorities are ready to close Moran's office if the government will stand behind them."
+picture = "GFX_report_event_generic_read_write"
+trigger = "NOT = { has_government = fascism }"
+
+[[event.option]]
+name = "Close it, and expel the consul's agents."
+ai_chance = 60
+effect = """
+add_political_power = -40
+add_war_support = 0.02
+add_to_variable = { var = dsa_mv_far_right value = -6 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Moran has broken no law of ours."
+ai_chance = 40
+effect = """
+add_stability = -0.02
+add_to_variable = { var = dsa_mv_far_right value = 4 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- The Portsmouth arbitration (NWE section 8; source 66) ----
+
+[[event]]
+n = 4
+title = "Boston Offers to Arbitrate the Portsmouth Yard"
+desc = "The Governor of Massachusetts offers to arbitrate our claim to Seavey's Island and the navy yard on it, which Maine holds from Kittery. Boston would hear both sides and settle the line on the Piscataqua for good. Our people have claimed the yard for a hundred years, and Portsmouth's men work in it."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "Accept Boston's arbitration."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 60
+modifier = { factor = 2 has_country_flag = dsa_agenda_survive }
+modifier = { factor = 0 has_war_with = FROM }
+modifier = { factor = 0.3 has_war_with = MNE }
+"""
+effect = """
+set_global_flag = { flag = dsa_dsp_portsmouth_yard_settled value = 1 days = 1095 }
+add_opinion_modifier = { target = FROM modifier = dsa_mas_arbiter }
+if = {
+	limit = { country_exists = MNE }
+	MNE = { add_opinion_modifier = { target = FROM modifier = dsa_mas_arbiter } }
+}
+FROM = { country_event = { id = dsa_mas.5 days = 1 } }
+"""
+
+[[event.option]]
+name = "The yard is ours. Boston has no say in it."
+ai_chance = 40
+effect = """
+add_war_support = 0.02
+FROM = { country_event = { id = dsa_mas.6 days = 1 } }
+"""
+
+[[event]]
+n = 5
+title = "New Hampshire Accepts Arbitration"
+desc = "Concord has accepted Boston's arbitration of the Portsmouth yard, and Augusta will abide by it. The Piscataqua line is settled, for now, by a New England court."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "One quarrel fewer in the family."
+effect = "add_political_power = 25"
+
+[[event]]
+n = 6
+title = "New Hampshire Refuses Arbitration"
+desc = "Concord will not have Boston settle its claim to the Portsmouth yard. The quarrel on the Piscataqua goes on."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Then they must settle it themselves."
+effect = "add_stability = -0.01"
+
+# ---- A federal New England (NWE section 10) ----
+
+[[event]]
+n = 7
+title = "Boston Proposes a Federal New England"
+desc = "Massachusetts proposes a federal union for New England: an elected executive for the whole region, one army and one currency, with each state keeping its own legislature and its own governor. Our factories would gain a market and the Confederation's orders. Our state would give up its army and its money to a government sitting in Boston."
+picture = "GFX_report_event_generic_handshake"
+
+[[event.option]]
+name = "Join the federal union."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 50
+modifier = { factor = 1.5 has_country_flag = dsa_agenda_join_bloc }
+modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive }
+modifier = { factor = 0 has_war_with = FROM }
+"""
+effect = """
+add_ideas = dsa_mas_federal_new_england_spirit
+add_opinion_modifier = { target = FROM modifier = dsa_mas_federal }
+FROM = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_mas_federal }
+	country_event = { id = dsa_mas.8 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "We joined a league, not a nation. Our state stays our own."
+ai_chance = 50
+effect = """
+add_stability = 0.02
+FROM = { country_event = { id = dsa_mas.9 days = 1 } }
+"""
+
+[[event]]
+n = 8
+title = "A State Joins the Federal Union"
+desc = "[FROM.GetName] has accepted the federal union. Its Guard and its treasury now answer to the federal executive in Boston as well as to its own governor."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "New England grows stronger."
+effect = """
+if = {
+	limit = { NOT = { has_idea = dsa_mas_federal_new_england_spirit } }
+	add_ideas = dsa_mas_federal_new_england_spirit
+}
+"""
+
+[[event]]
+n = 9
+title = "A State Refuses the Federal Union"
+desc = "[FROM.GetName] will stay in the Confederation but not in a federal union. It keeps its own army and its own money."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "A league, then, for them."
+effect = "add_political_power = -10"

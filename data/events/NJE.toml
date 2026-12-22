@@ -1,0 +1,302 @@
+# Events for the New Jersey focus tree (data/focus/NJE.toml; docs/design/NJE_tree.md section 4). FROM is the country
+# that sent the event. Five historical events, moved here from data/history/NJE.toml (its events 1 to 5), are dated
+# from game start; the others come from focuses. The harbour compact goes to New York and the Delaware compact to
+# Pennsylvania, whose players always decide; ai_chance only steers the AI. Movement strengths are the variables
+# dsa_mv_<id> (docs/design/movements.md).
+
+namespace = "dsa_nje"
+
+[[on_action]]
+hook = "on_startup"
+effect = """
+if = {
+	limit = { country_exists = NJE }
+	NJE = {
+		country_event = { id = dsa_nje.1 days = 14 }
+		country_event = { id = dsa_nje.2 days = 111 }
+		country_event = { id = dsa_nje.3 days = 491 }
+		country_event = { id = dsa_nje.4 days = 564 }
+		country_event = { id = dsa_nje.5 days = 609 }
+	}
+}
+"""
+
+# ---- The governor and the condemned man: January 1936 (NJE sections 5 and 6; sources 3, 6 and 31) ----
+
+[[event]]
+n = 1
+title = "The Governor and the Condemned Man"
+desc = "Bruno Richard Hauptmann, convicted at Flemington for the kidnapping of the Lindbergh baby from Hopewell in 1932, is to die at Trenton. Governor Hoffman visited him on death row in October and is not satisfied with the case. He can grant a thirty-day reprieve and order the State Police to reopen it, though half his own party is already in revolt against him, and Colonel Schwarzkopf, whose troopers built the case, will not forgive it."
+picture = "GFX_report_event_generic_read_write"
+trigger = "has_government = democratic"
+
+[[event.option]]
+name = "Grant the reprieve and reopen the case. Schwarzkopf goes."
+ai_chance = 45
+effect = """
+add_political_power = -40
+add_stability = -0.01
+set_country_flag = dsa_nje_schwarzkopf_dismissed
+if = {
+	limit = { has_character = dsa_nje_norman_schwarzkopf }
+	remove_advisor_role = { character = dsa_nje_norman_schwarzkopf slot = political_advisor }
+}
+"""
+
+[[event.option]]
+name = "The jury has spoken. Let the sentence stand."
+ai_chance = 55
+effect = """
+add_stability = 0.01
+add_popularity = { ideology = democratic popularity = -0.02 }
+"""
+
+# ---- The Army of Unoccupation: 21 April 1936 (NJE sections 5 and 6; sources 23 and 47) ----
+# The lore removes federal relief entirely, so the state's own closure of relief is the whole of the crisis. It fires
+# only while the relief chest is empty: a state that has paid for relief by April is spared it.
+
+[[event]]
+n = 2
+title = "The Army of Unoccupation"
+desc = "Six days after the state's relief administration shut its doors, about twenty unemployed men walked into the Assembly chamber after adjournment and refused to leave. Today there are about two hundred and fifty. Calling themselves the Army of Unoccupation, they have opened a legislature of their own and are passing bills for a tax on wealth, a thirty-hour week and unemployment insurance. There is no money for relief."
+picture = "GFX_report_event_gathering_protest"
+trigger = "has_idea = dsa_nje_empty_relief_chest_spirit"
+
+[[event.option]]
+name = "Let them stay, and borrow nothing. Debt is for invasion and insurrection."
+ai_chance = 40
+effect = """
+add_stability = -0.03
+add_to_variable = { var = dsa_mv_social_justice value = 3 }
+clamp_variable = { var = dsa_mv_social_justice min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_communist_left value = 3 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Send the troopers to clear the chamber."
+ai_chance = 25
+effect = """
+add_stability = -0.04
+add_political_power = 25
+add_to_variable = { var = dsa_mv_communist_left value = 5 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_industrial_unions value = 2 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Borrow and fund relief."
+ai_chance = 35
+effect = """
+add_political_power = -75
+add_stability = 0.03
+add_to_variable = { var = dsa_mv_social_justice value = -2 }
+clamp_variable = { var = dsa_mv_social_justice min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_business_federation value = 3 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- Fire at Lakehurst: 6 May 1937 (NJE section 6; sources 3 and 58) ----
+
+[[event]]
+n = 3
+title = "Fire at Lakehurst"
+desc = "The German airship Hindenburg caught fire as it came in to moor at Lakehurst this evening. Thirty-six are dead. The field is New Jersey's now, and the state must decide whether airships have any future there."
+picture = "GFX_report_event_airplane_crash"
+
+[[event.option]]
+name = "An inquiry, and no hydrogen ship moors in New Jersey again."
+ai_chance = 55
+effect = """
+add_political_power = -25
+add_stability = 0.02
+"""
+
+[[event.option]]
+name = "Bury the dead and keep the field open to all comers."
+ai_chance = 45
+effect = """
+add_political_power = 15
+add_stability = -0.02
+if = {
+	limit = { has_completed_focus = dsa_nje_airship_patrol }
+	navy_experience = 10
+}
+"""
+
+# ---- Camp Nordland: 18 July 1937 (NJE sections 5, 6 and 9; sources 16, 17 and 60) ----
+
+[[event]]
+n = 4
+title = "Camp Nordland"
+desc = "The German American Bund has opened Camp Nordland at Andover in Sussex County, and several thousand members came by special train for the occasion. The state's race-hatred law makes it a misdemeanour to spread hatred on grounds of race, colour or religion, and penalises those who rent halls to such groups. It has so far been used against a Jehovah's Witness, not a Nazi."
+picture = "GFX_report_event_generic_rally"
+trigger = "NOT = { has_government = fascism }"
+
+[[event.option]]
+name = "Use the race-hatred law against the camp."
+ai_chance = 50
+effect = """
+add_political_power = -50
+add_stability = -0.01
+add_to_variable = { var = dsa_mv_far_right value = -5 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Leave it to the Sussex County sheriff."
+ai_chance = 50
+effect = """
+add_stability = -0.01
+add_to_variable = { var = dsa_mv_far_right value = 4 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- 'I am the law': Hague bars the CIO, 1937 (NJE sections 6 and 9; source 10) ----
+# The dossier dates the ban only to 1937. The real challenge went to the federal Supreme Court (1939); here only the
+# state's own courts can hear it. Once the Organization governs the state there is no one left to appeal to.
+
+[[event]]
+n = 5
+title = "I Am the Law"
+desc = "Mayor Frank Hague has closed Jersey City to the CIO. His police beat, jail or put out of the city any organiser they find, and no meeting permit is granted to the union or even to Norman Thomas. Hudson County's pluralities decide every statewide vote, and Hague expects the government to remember it."
+picture = "GFX_report_event_worker_protests"
+trigger = """
+NOT = { has_government = communism }
+NOT = { has_completed_focus = dsa_nje_organization_state }
+"""
+
+[[event.option]]
+name = "Take Hague to the state's courts."
+ai_chance = 45
+effect = """
+add_political_power = -50
+add_stability = -0.02
+dsa_machine_expose = yes
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Jersey City is Hague's affair."
+ai_chance = 55
+effect = """
+add_political_power = 25
+dsa_machine_feed = yes
+add_to_variable = { var = dsa_mv_industrial_unions value = -3 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_communist_left value = 3 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- A harbour compact (NJE section 10; the Hudson waterfront dispute) ----
+
+[[event]]
+n = 6
+title = "Trenton Offers a Harbour Compact"
+desc = "New Jersey proposes a compact for the harbour both states share: the tunnels and bridges open, the piers on each bank left to their own side, and the Hudson waterfront quarrel set aside. Trenton asks only that neither of us arm the river."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "Sign the harbour compact."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 60
+modifier = { factor = 0 has_war_with = FROM }
+"""
+effect = """
+set_global_flag = { flag = dsa_dsp_hudson_waterfront_settled value = 1 days = 1095 }
+add_opinion_modifier = { target = FROM modifier = dsa_nje_harbour_partners }
+FROM = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_nje_harbour_partners }
+	country_event = { id = dsa_nje.7 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "The waterfront is ours. There is nothing to compact over."
+ai_chance = 40
+effect = """
+add_war_support = 0.02
+FROM = { country_event = { id = dsa_nje.8 days = 1 } }
+"""
+
+[[event]]
+n = 7
+title = "New York Signs the Harbour Compact"
+desc = "Albany has signed. The tunnels and the ferries stay open, and the waterfront quarrel is set aside, for now."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "One harbour, two states, no guns."
+effect = "add_political_power = 25"
+
+[[event]]
+n = 8
+title = "New York Refuses the Harbour Compact"
+desc = "Albany will not sign. The quarrel over the Hudson waterfront goes on."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Then we keep our own bank."
+effect = "add_stability = -0.01"
+
+# ---- A Delaware compact (NJE section 10; Camden and Philadelphia) ----
+
+[[event]]
+n = 9
+title = "Trenton Offers a Delaware Compact"
+desc = "New Jersey proposes a compact for the Delaware: the bridges open, the channel shared and no Guard on the water. Camden and Philadelphia are one city on two banks, and Trenton promises not to make war across the river."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "Sign the Delaware compact."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 60
+modifier = { factor = 0 has_war_with = FROM }
+"""
+effect = """
+diplomatic_relation = { country = FROM relation = non_aggression_pact active = yes }
+add_opinion_modifier = { target = FROM modifier = dsa_nje_delaware_partners }
+FROM = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_nje_delaware_partners }
+	country_event = { id = dsa_nje.10 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "Pennsylvania signs nothing with Trenton."
+ai_chance = 40
+effect = """
+add_war_support = 0.02
+FROM = { country_event = { id = dsa_nje.11 days = 1 } }
+"""
+
+[[event]]
+n = 10
+title = "Pennsylvania Signs the Delaware Compact"
+desc = "Harrisburg has signed. The bridges stay open, and neither state will put its Guard on the river."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "Camden can sleep."
+effect = "add_political_power = 25"
+
+[[event]]
+n = 11
+title = "Pennsylvania Refuses the Delaware Compact"
+desc = "Harrisburg will not sign. The Delaware stays a border between two armed states."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Then we watch the river."
+effect = "add_stability = -0.01"

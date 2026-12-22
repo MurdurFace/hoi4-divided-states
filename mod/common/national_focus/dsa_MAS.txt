@@ -1,0 +1,1255 @@
+focus_tree = {
+	id = dsa_mas_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = MAS
+		}
+	}
+	default = no
+	reset_on_civilwar = no
+	initial_show_position = { focus = dsa_mas_general_court_convenes }
+
+	shared_focus = dsa_the_great_collapse
+	shared_focus = dsa_the_guard_answers_to_the_state
+	shared_focus = dsa_a_sovereign_state
+	shared_focus = dsa_ag_weather_the_storm
+	shared_focus = dsa_ag_keep_the_unions_forms
+	shared_focus = dsa_ag_our_rightful_borders
+	shared_focus = dsa_ag_lead_the_region
+	shared_focus = dsa_ag_look_to_our_neighbours
+
+	focus = {
+		id = dsa_mas_general_court_convenes
+		icon = GFX_goal_generic_national_unity
+		x = 7
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = dsa_mas_curleys_state_house
+		icon = GFX_focus_CHL_endorse_the_constitution
+		x = 1
+		y = 1
+		cost = 7
+		prerequisite = { focus = dsa_mas_general_court_convenes }
+		mutually_exclusive = { focus = dsa_mas_copley_square_committee focus = dsa_mas_mill_cities focus = dsa_mas_social_justice_in_boston }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 20
+			modifier = { factor = 3 has_government = democratic }
+		}
+		completion_reward = {
+			add_popularity = { ideology = democratic popularity = 0.10 }
+			dsa_movements_boost_democratic = yes
+		}
+	}
+
+	focus = {
+		id = dsa_mas_quabbin_contracts
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 1
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_mas_curleys_state_house }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			dsa_machine_begin = yes
+			dsa_machine_feed = yes
+			if = {
+				limit = { 1176 = { is_owned_and_controlled_by = ROOT } }
+				1176 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_mas_finance_commission
+		icon = GFX_goal_generic_dangerous_deal
+		x = 1
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_mas_quabbin_contracts }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = -0.02
+			dsa_machine_expose = yes
+		}
+	}
+
+	focus = {
+		id = dsa_mas_cardinals_word
+		icon = GFX_focus_ARG_alvears_democracy
+		x = 1
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_mas_finance_commission }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_stability = 0.03
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_mas_commonwealth
+		icon = GFX_focus_AFG_revive_the_1923_constitution
+		x = 1
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_mas_cardinals_word }
+		available = {
+			OR = {
+				has_government = democratic
+				democratic > 0.5
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_government = democratic } }
+				set_politics = { ruling_party = democratic elections_allowed = yes }
+			}
+			add_ideas = dsa_mas_commonwealth_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_mas_purple_shamrock
+		icon = GFX_focus_mex_jefe_maximo
+		x = 0
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_mas_commonwealth }
+		mutually_exclusive = { focus = dsa_mas_beacon_hill_restored }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			dsa_machine_feed = yes
+			dsa_machine_rule = yes
+			if = {
+				limit = { has_idea = dsa_mas_curley_machine_spirit }
+				remove_ideas = dsa_mas_curley_machine_spirit
+			}
+			add_ideas = dsa_mas_purple_shamrock_spirit
+			if = { limit = { has_idea = dsa_mas_curley_machine_spirit } remove_ideas = dsa_mas_curley_machine_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_mas_beacon_hill_restored
+		icon = GFX_focus_ARG_the_clean_election
+		x = 2
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_mas_commonwealth }
+		mutually_exclusive = { focus = dsa_mas_purple_shamrock }
+		available = {
+			date > 1936.11.3
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 12 }
+		completion_reward = {
+			if = {
+				limit = { has_character = dsa_mas_leverett_saltonstall }
+				remove_advisor_role = { character = dsa_mas_leverett_saltonstall slot = political_advisor }
+			}
+			add_country_leader_role = {
+				character = dsa_mas_leverett_saltonstall
+				promote_leader = yes
+				country_leader = {
+					ideology = conservatism
+					expire = "1965.1.1.1"
+					traits = { }
+				}
+			}
+			if = {
+				limit = { has_character = dsa_mas_james_curley }
+				retire_character = dsa_mas_james_curley
+			}
+			custom_effect_tooltip = dsa_tt_mas_curley_steps_aside
+			if = {
+				limit = { has_idea = dsa_mas_curley_machine_spirit }
+				remove_ideas = dsa_mas_curley_machine_spirit
+			}
+			dsa_machine_reform = yes
+			add_ideas = dsa_mas_yankee_government_spirit
+			if = { limit = { has_idea = dsa_mas_curley_machine_spirit } remove_ideas = dsa_mas_curley_machine_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_mas_social_justice_in_boston
+		icon = GFX_focus_generic_radio_communication
+		x = 5
+		y = 1
+		cost = 7
+		prerequisite = { focus = dsa_mas_general_court_convenes }
+		mutually_exclusive = { focus = dsa_mas_copley_square_committee focus = dsa_mas_curleys_state_house focus = dsa_mas_mill_cities }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 3
+			modifier = { factor = 5 has_government = neutrality }
+		}
+		completion_reward = {
+			add_popularity = { ideology = neutrality popularity = 0.10 }
+			add_to_variable = { var = dsa_mv_social_justice value = 10 }
+			clamp_variable = { var = dsa_mv_social_justice min = 0 max = 100 }
+			dsa_movements_update_drift = yes
+		}
+	}
+
+	focus = {
+		id = dsa_mas_railroad_brotherhoods
+		icon = GFX_focus_ITA_workers_unions
+		x = 5
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_mas_social_justice_in_boston }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_popularity = { ideology = neutrality popularity = 0.05 }
+			add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+			clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+			dsa_movements_update_drift = yes
+		}
+	}
+
+	focus = {
+		id = dsa_mas_union_party_ticket
+		icon = GFX_goal_generic_propaganda
+		x = 5
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_mas_railroad_brotherhoods }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			dsa_mas_thomas_obrien_arrives = yes
+			add_popularity = { ideology = neutrality popularity = 0.05 }
+		}
+	}
+
+	focus = {
+		id = dsa_mas_commonwealth_of_the_bay
+		icon = GFX_focus_ARG_support_radical_nationalism
+		x = 5
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_mas_union_party_ticket }
+		available = {
+			date > 1936.11.3
+			OR = {
+				has_government = neutrality
+				neutrality > 0.3
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			set_politics = { ruling_party = neutrality elections_allowed = no }
+			dsa_mas_thomas_obrien_arrives = yes
+			promote_character = dsa_mas_thomas_obrien
+			if = {
+				limit = { has_character = dsa_mas_james_curley }
+				retire_character = dsa_mas_james_curley
+			}
+			custom_effect_tooltip = dsa_tt_mas_curley_steps_aside
+			if = {
+				limit = { has_idea = dsa_mas_curley_machine_spirit }
+				remove_ideas = dsa_mas_curley_machine_spirit
+			}
+			add_ideas = dsa_mas_social_justice_commonwealth_spirit
+			if = { limit = { has_idea = dsa_mas_curley_machine_spirit } remove_ideas = dsa_mas_curley_machine_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_mas_monetary_reform
+		icon = GFX_focus_CHL_devalue_the_peso_export
+		x = 5
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_mas_commonwealth_of_the_bay }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_political_power = -75
+			add_stability = -0.05
+			if = {
+				limit = { has_idea = dsa_mas_mills_closing_spirit }
+				remove_ideas = dsa_mas_mills_closing_spirit
+			}
+			if = { limit = { has_idea = dsa_mas_mills_closing_spirit } remove_ideas = dsa_mas_mills_closing_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_mas_radio_parishes
+		icon = GFX_focus_generic_radio_communication
+		x = 5
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_mas_monetary_reform }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_stability = 0.05
+			add_to_variable = { var = dsa_mv_far_right value = 5 }
+			clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+			dsa_movements_update_drift = yes
+		}
+	}
+
+	focus = {
+		id = dsa_mas_copley_square_committee
+		icon = GFX_focus_CZE_unify_the_fascist_parties
+		x = 9
+		y = 1
+		cost = 7
+		prerequisite = { focus = dsa_mas_general_court_convenes }
+		mutually_exclusive = { focus = dsa_mas_curleys_state_house focus = dsa_mas_mill_cities focus = dsa_mas_social_justice_in_boston }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 5 has_government = fascism }
+		}
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = 0.05 }
+			add_to_variable = { var = dsa_mv_far_right value = 5 }
+			clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+			dsa_movements_update_drift = yes
+		}
+	}
+
+	focus = {
+		id = dsa_mas_sympathisers_in_the_ranks
+		icon = GFX_focus_generic_strike_at_democracy1
+		x = 9
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_mas_copley_square_committee }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = 0.05 }
+			add_stability = -0.03
+		}
+	}
+
+	focus = {
+		id = dsa_mas_consuls_money
+		icon = GFX_goal_generic_dangerous_deal
+		x = 9
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_mas_sympathisers_in_the_ranks }
+		available = {
+			date > 1938.1.1
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = 0.05 }
+			if = {
+				limit = { country_exists = GER }
+				GER = { add_opinion_modifier = { target = ROOT modifier = dsa_mas_consul } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_mas_front_in_the_arena
+		icon = GFX_focus_generic_strike_at_democracy2
+		x = 9
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_mas_consuls_money }
+		available = {
+			date > 1938.11.1
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = 0.10 }
+			add_stability = -0.05
+		}
+	}
+
+	focus = {
+		id = dsa_mas_boycotts_and_beatings
+		icon = GFX_focus_generic_strike_at_democracy3
+		x = 9
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_mas_front_in_the_arena }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_stability = -0.05
+			add_ideas = dsa_mas_flight_from_boston_spirit
+			custom_effect_tooltip = dsa_tt_mas_lasting
+			every_country = {
+				limit = { OR = { tag = ENG tag = NYK tag = CNT tag = RIS } }
+				add_opinion_modifier = { target = ROOT modifier = dsa_mas_flight }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_mas_national_state
+		icon = GFX_focus_ITA_generic_fascist_workers
+		x = 9
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_mas_boycotts_and_beatings }
+		available = {
+			date > 1938.11.1
+			OR = {
+				has_government = fascism
+				fascism > 0.3
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			set_politics = { ruling_party = fascism elections_allowed = no }
+			dsa_mas_francis_moran_arrives = yes
+			promote_character = dsa_mas_francis_moran
+			if = {
+				limit = { has_character = dsa_mas_james_curley }
+				retire_character = dsa_mas_james_curley
+			}
+			custom_effect_tooltip = dsa_tt_mas_curley_exile
+			if = {
+				limit = { has_idea = dsa_mas_curley_machine_spirit }
+				remove_ideas = dsa_mas_curley_machine_spirit
+			}
+			add_ideas = dsa_mas_national_state_spirit
+			if = { limit = { has_idea = dsa_mas_curley_machine_spirit } remove_ideas = dsa_mas_curley_machine_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_mas_mill_cities
+		icon = GFX_focus_generic_red_flags
+		x = 13
+		y = 1
+		cost = 7
+		prerequisite = { focus = dsa_mas_general_court_convenes }
+		mutually_exclusive = { focus = dsa_mas_copley_square_committee focus = dsa_mas_curleys_state_house focus = dsa_mas_social_justice_in_boston }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 5 has_government = communism }
+		}
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.05 }
+			dsa_movements_boost_communism = yes
+		}
+	}
+
+	focus = {
+		id = dsa_mas_sacco_and_vanzetti
+		icon = GFX_focus_NOR_a_resurgent_labor_movement
+		x = 13
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_mas_mill_cities }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.05 }
+			add_to_variable = { var = dsa_mv_communist_left value = 5 }
+			clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+			dsa_movements_update_drift = yes
+		}
+	}
+
+	focus = {
+		id = dsa_mas_textile_locals
+		icon = GFX_focus_ITA_workers_unions
+		x = 13
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_mas_sacco_and_vanzetti }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.05 }
+			add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+			clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+			dsa_movements_update_drift = yes
+		}
+	}
+
+	focus = {
+		id = dsa_mas_fore_river_walks_out
+		icon = GFX_focus_FIN_finnish_federation_of_trade_unions
+		x = 13
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_mas_textile_locals }
+		available = {
+			date > 1937.1.1
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.10 }
+			add_stability = -0.05
+		}
+	}
+
+	focus = {
+		id = dsa_mas_hoods_campaign
+		icon = GFX_goal_generic_propaganda
+		x = 13
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_mas_fore_river_walks_out }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.05 }
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_mas_workers_commonwealth
+		icon = GFX_focus_GER_proletarian_dictatorship
+		x = 13
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_mas_hoods_campaign }
+		available = {
+			date > 1938.1.1
+			OR = {
+				has_government = communism
+				communism > 0.3
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			set_politics = { ruling_party = communism elections_allowed = no }
+			dsa_mas_otis_hood_arrives = yes
+			promote_character = dsa_mas_otis_hood
+			if = {
+				limit = { has_character = dsa_mas_james_curley }
+				retire_character = dsa_mas_james_curley
+			}
+			custom_effect_tooltip = dsa_tt_mas_curley_exile
+			if = {
+				limit = { has_idea = dsa_mas_curley_machine_spirit }
+				remove_ideas = dsa_mas_curley_machine_spirit
+			}
+			add_ideas = dsa_workers_commonwealth_spirit
+			if = { limit = { has_idea = dsa_mas_curley_machine_spirit } remove_ideas = dsa_mas_curley_machine_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_mas_councils_run_the_yards
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 13
+		y = 7
+		cost = 10
+		prerequisite = { focus = dsa_mas_workers_commonwealth }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			if = {
+				limit = { 357 = { is_owned_and_controlled_by = ROOT } }
+				357 = { add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+			}
+			add_stability = -0.05
+		}
+	}
+
+	focus = {
+		id = dsa_mas_old_colony
+		icon = GFX_goal_generic_national_unity
+		x = 19
+		y = 0
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_mas_proclamation_for_sacco_and_vanzetti
+		icon = GFX_focus_ARG_the_clean_election
+		x = 17
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_mas_old_colony }
+		mutually_exclusive = { focus = dsa_mas_verdict_stands }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			add_political_power = -50
+			add_stability = 0.03
+			add_to_variable = { var = dsa_mv_communist_left value = -5 }
+			clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+			dsa_movements_update_drift = yes
+			if = {
+				limit = { country_exists = ITA }
+				ITA = { add_opinion_modifier = { target = ROOT modifier = dsa_mas_sacco } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_mas_verdict_stands
+		icon = GFX_goal_generic_political_pressure
+		x = 19
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_mas_old_colony }
+		mutually_exclusive = { focus = dsa_mas_proclamation_for_sacco_and_vanzetti }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_political_power = 25
+			add_stability = -0.02
+			add_to_variable = { var = dsa_mv_communist_left value = 5 }
+			clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+			dsa_movements_update_drift = yes
+		}
+	}
+
+	focus = {
+		id = dsa_mas_french_parishes
+		icon = GFX_focus_AST_department_of_aboriginal_affairs
+		x = 21
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_mas_old_colony }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_stability = 0.03
+			if = {
+				limit = { country_exists = CAN }
+				CAN = { add_opinion_modifier = { target = ROOT modifier = dsa_mas_parishes } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_mas_old_ironsides
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		x = 19
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_mas_old_colony }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_NAVY_XP }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_war_support = 0.03
+			navy_experience = 10
+		}
+	}
+
+	focus = {
+		id = dsa_mas_state_police
+		icon = GFX_focus_AFG_border_guards
+		x = 21
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_mas_old_colony }
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_stability = 0.03
+			army_experience = 5
+		}
+	}
+
+	focus = {
+		id = dsa_mas_mill_question
+		icon = GFX_goal_generic_production
+		x = 40
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_the_great_collapse }
+		allow_branch = {
+			original_tag = MAS
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 12 }
+		completion_reward = {
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_mas_let_the_floors_out
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 39
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_mas_mill_question }
+		mutually_exclusive = { focus = dsa_mas_subsidise_the_mills }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 12 }
+		completion_reward = {
+			if = {
+				limit = { has_idea = dsa_mas_mills_closing_spirit }
+				remove_ideas = dsa_mas_mills_closing_spirit
+			}
+			add_stability = -0.03
+			add_ideas = dsa_mas_mill_floors_spirit
+			if = { limit = { has_idea = dsa_mas_mills_closing_spirit } remove_ideas = dsa_mas_mills_closing_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_mas_subsidise_the_mills
+		icon = GFX_goal_generic_consumer_goods
+		x = 41
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_mas_mill_question }
+		mutually_exclusive = { focus = dsa_mas_let_the_floors_out }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			if = {
+				limit = { has_idea = dsa_mas_mills_closing_spirit }
+				remove_ideas = dsa_mas_mills_closing_spirit
+			}
+			add_political_power = -100
+			add_stability = 0.03
+			add_ideas = dsa_mas_mill_subsidies_spirit
+			if = { limit = { has_idea = dsa_mas_mills_closing_spirit } remove_ideas = dsa_mas_mills_closing_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_mas_shoe_towns
+		icon = GFX_goal_generic_production
+		x = 40
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_mas_let_the_floors_out focus = dsa_mas_subsidise_the_mills }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_stability = 0.02
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_mas_flood_control
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 43
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_public_works }
+		allow_branch = {
+			original_tag = MAS
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 6
+			modifier = { factor = 3 has_country_flag = dsa_mas_flood_relief }
+		}
+		completion_reward = {
+			if = {
+				limit = { 1176 = { is_owned_and_controlled_by = ROOT } }
+				1176 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+			add_stability = 0.02
+			custom_effect_tooltip = dsa_tt_mas_flood_relief
+			if = {
+				limit = { has_country_flag = dsa_mas_flood_relief }
+				add_stability = 0.02
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_mas_port_of_boston
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 45
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_public_works }
+		allow_branch = {
+			original_tag = MAS
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			if = {
+				limit = { 357 = { is_owned_and_controlled_by = ROOT } }
+				357 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+			add_timed_idea = { idea = dsa_mas_port_of_boston_spirit days = 365 }
+		}
+	}
+
+	focus = {
+		id = dsa_mas_quincy_yard
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 40
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_reopen_the_mills }
+		allow_branch = {
+			original_tag = MAS
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVY_XP }
+		ai_will_do = { base = 12 }
+		completion_reward = {
+			if = {
+				limit = { 357 = { is_owned_and_controlled_by = ROOT } }
+				357 = { add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_mas_charlestown_yard
+		icon = GFX_goal_generic_build_navy
+		x = 42
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_reopen_the_mills }
+		allow_branch = {
+			original_tag = MAS
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVY_XP }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			dsa_fi_open_boston_navy_yard = yes
+		}
+	}
+
+	focus = {
+		id = dsa_mas_springfield_armory
+		icon = GFX_goal_generic_small_arms
+		x = 44
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_reopen_the_mills }
+		allow_branch = {
+			original_tag = MAS
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 12 }
+		completion_reward = {
+			dsa_fi_open_springfield_armory = yes
+		}
+	}
+
+	focus = {
+		id = dsa_mas_garands_rifle
+		icon = GFX_goal_generic_small_arms
+		x = 44
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_mas_springfield_armory }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = dsa_mas_garand bonus = 1.0 uses = 1 category = infantry_weapons }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 }
+		}
+	}
+
+	focus = {
+		id = dsa_mas_bushs_laboratory
+		icon = GFX_focus_ARG_universidad_de_buenos_aires
+		x = 46
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_state_university_research }
+		allow_branch = {
+			original_tag = MAS
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = dsa_mas_bush bonus = 1.0 uses = 1 category = computing_tech }
+		}
+	}
+
+	focus = {
+		id = dsa_mas_raytheon_works
+		icon = GFX_goal_generic_radar
+		x = 46
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_mas_bushs_laboratory }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_tech_bonus = { name = dsa_mas_raytheon bonus = 1.0 uses = 1 category = radar_tech }
+		}
+	}
+
+	focus = {
+		id = dsa_mas_goddard_comes_home
+		icon = GFX_focus_generic_air_research_boost
+		x = 48
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_state_university_research }
+		allow_branch = {
+			original_tag = MAS
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_tech_bonus = { name = dsa_mas_goddard bonus = 1.0 uses = 1 category = rocketry }
+		}
+	}
+
+	focus = {
+		id = dsa_mas_yankee_division
+		icon = GFX_focus_BRA_national_guard
+		x = 63
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_the_guard_answers_to_the_state }
+		allow_branch = {
+			original_tag = MAS
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 12 }
+		completion_reward = {
+			army_experience = 15
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 }
+		}
+	}
+
+	focus = {
+		id = dsa_mas_fort_devens
+		icon = GFX_goal_generic_army_doctrines
+		x = 63
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_mas_yankee_division }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_MANPOWER }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			dsa_fi_open_fort_devens = yes
+			add_manpower = 1000
+		}
+	}
+
+	focus = {
+		id = dsa_mas_guard_in_the_floods
+		icon = GFX_goal_generic_defence
+		x = 65
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_mas_yankee_division }
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_stability = 0.03
+			army_experience = 5
+		}
+	}
+
+	focus = {
+		id = dsa_mas_camp_edwards
+		icon = GFX_goal_generic_build_airforce
+		x = 63
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_mas_fort_devens }
+		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			if = {
+				limit = { 1175 = { is_owned_and_controlled_by = ROOT } }
+				1175 = { add_building_construction = { type = air_base level = 1 instant_build = yes } }
+			}
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = dsa_mas_army_base_south_boston
+		icon = GFX_goal_generic_position_armies
+		x = 65
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_recruit_the_regulars }
+		allow_branch = {
+			original_tag = MAS
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			army_experience = 15
+			add_timed_idea = { idea = dsa_mas_army_base_spirit days = 365 }
+		}
+	}
+
+	focus = {
+		id = dsa_mas_harbour_forts
+		icon = GFX_goal_generic_fortify_city
+		x = 67
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_coastal_defence }
+		allow_branch = {
+			original_tag = MAS
+		}
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			if = {
+				limit = { 357 = { is_owned_and_controlled_by = ROOT } }
+				357 = { add_building_construction = { type = coastal_bunker level = 2 province = 6732 instant_build = yes } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_mas_241st_coast_artillery
+		icon = GFX_goal_generic_army_artillery
+		x = 67
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_mas_harbour_forts }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			add_manpower = 1000
+			navy_experience = 5
+		}
+	}
+
+	focus = {
+		id = dsa_mas_walshs_naval_affairs
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		x = 69
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_state_navy }
+		allow_branch = {
+			original_tag = MAS
+		}
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			navy_experience = 15
+		}
+	}
+
+	focus = {
+		id = dsa_mas_destroyers_from_charlestown
+		icon = GFX_goal_generic_build_navy
+		x = 69
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_state_navy }
+		prerequisite = { focus = dsa_mas_charlestown_yard }
+		allow_branch = {
+			original_tag = MAS
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_NAVY_XP }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_tech_bonus = { name = dsa_mas_charlestown bonus = 1.0 uses = 1 category = dd_tech }
+			navy_experience = 10
+		}
+	}
+
+	focus = {
+		id = dsa_mas_carrier_at_quincy
+		icon = GFX_goal_generic_navy_cruiser
+		x = 69
+		y = 3
+		cost = 15
+		prerequisite = { focus = dsa_mas_destroyers_from_charlestown }
+		prerequisite = { focus = dsa_mas_quincy_yard }
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_NAVY_XP }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			add_tech_bonus = { name = dsa_mas_quincy_carrier bonus = 1.0 uses = 1 category = cv_tech }
+			navy_experience = 25
+		}
+	}
+
+	focus = {
+		id = dsa_mas_governors_conference
+		icon = GFX_goal_generic_improve_relations
+		x = 88
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_a_sovereign_state }
+		allow_branch = {
+			original_tag = MAS
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			every_country = {
+				limit = { OR = { tag = MNE tag = NHA tag = VMT tag = RIS tag = CNT } NOT = { has_war_with = ROOT } }
+				add_opinion_modifier = { target = ROOT modifier = dsa_mas_conference }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_mas_council_of_governors
+		icon = GFX_goal_generic_alliance
+		x = 87
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_convene_the_conference }
+		prerequisite = { focus = dsa_mas_governors_conference }
+		mutually_exclusive = { focus = dsa_mas_federal_new_england focus = dsa_mas_massachusetts_primacy }
+		allow_branch = {
+			original_tag = MAS
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			add_political_power = 50
+			every_country = {
+				limit = { is_in_faction_with = ROOT NOT = { tag = ROOT } }
+				add_opinion_modifier = { target = ROOT modifier = dsa_mas_council }
+			}
+			custom_effect_tooltip = dsa_tt_mas_members_opinion
+			add_ideas = dsa_mas_council_of_governors_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_mas_federal_new_england
+		icon = GFX_goal_generic_major_alliance
+		x = 89
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_convene_the_conference }
+		prerequisite = { focus = dsa_mas_governors_conference }
+		mutually_exclusive = { focus = dsa_mas_council_of_governors focus = dsa_mas_massachusetts_primacy }
+		allow_branch = {
+			original_tag = MAS
+		}
+		available = {
+			is_faction_leader = yes
+			num_faction_members > 3
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			every_country = {
+				limit = { is_in_faction_with = ROOT NOT = { tag = ROOT } }
+				country_event = { id = dsa_mas.7 days = 1 }
+			}
+			custom_effect_tooltip = dsa_tt_mas_offer_federal
+		}
+	}
+
+	focus = {
+		id = dsa_mas_massachusetts_primacy
+		icon = GFX_goal_generic_political_pressure
+		x = 91
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_convene_the_conference }
+		prerequisite = { focus = dsa_mas_governors_conference }
+		mutually_exclusive = { focus = dsa_mas_council_of_governors focus = dsa_mas_federal_new_england }
+		allow_branch = {
+			original_tag = MAS
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			add_war_support = 0.05
+			add_political_power = 50
+			every_country = {
+				limit = { OR = { tag = MNE tag = NHA tag = VMT tag = RIS tag = CNT } }
+				add_opinion_modifier = { target = ROOT modifier = dsa_mas_primacy }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_mas_portsmouth_arbitration
+		icon = GFX_goal_generic_neutrality_focus
+		x = 87
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_mas_governors_conference }
+		available = {
+			country_exists = NHA
+			country_exists = MNE
+			NOT = { has_global_flag = dsa_dsp_portsmouth_yard_settled }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			NHA = { country_event = { id = dsa_mas.4 days = 1 } }
+			custom_effect_tooltip = dsa_tt_mas_offer_nha
+		}
+	}
+
+	focus = {
+		id = dsa_mas_lean_to_the_sea
+		icon = GFX_goal_generic_trade
+		x = 89
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_mas_governors_conference }
+		mutually_exclusive = { focus = dsa_mas_walshs_neutrality }
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			if = {
+				limit = { country_exists = ENG }
+				ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_mas_atlantic } }
+			}
+			add_ideas = dsa_mas_atlantic_trade_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_mas_walshs_neutrality
+		icon = GFX_goal_generic_neutrality_focus
+		x = 91
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_mas_governors_conference }
+		mutually_exclusive = { focus = dsa_mas_lean_to_the_sea }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			add_ideas = dsa_mas_bay_state_neutrality_spirit
+			every_country = {
+				limit = { OR = { tag = ENG tag = GER } }
+				add_opinion_modifier = { target = ROOT modifier = dsa_mas_neutral }
+			}
+		}
+	}
+
+}
