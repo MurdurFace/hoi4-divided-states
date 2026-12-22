@@ -443,7 +443,8 @@ def build(c) -> None:
            f"set_variable = {{ var = {ground} value = -1 }} set_variable = {{ var = {stalled} value = 0 }} "
            f"{log('war outside the disputes declared by [ROOT.GetTag] on [FROM.GetTag]')} }}\n\t\t}}\n\t}}\n"
            # A human player who forces an AI state to capitulate gets the game's own peace conference.
-           f"\ton_capitulation_immediate = {{\n\t\teffect = {{\n\t\t\tif = {{ limit = {{ {p}_is_state_nation = yes "
+           # The restorations' war ends in an annexation instead (tools/columbus.py).
+           f"\ton_capitulation_immediate = {{\n\t\teffect = {{\n\t\t\tif = {{ limit = {{ {p}_is_state_nation = yes NOT = {{ {p}_restorations_war_lost = yes }} "
            f"NOT = {{ {p}_in_dispute_war = yes }} any_country = {{ {p}_is_state_nation = yes has_war_with = ROOT }} "
            f"NOT = {{ any_country = {{ is_ai = no has_war_with = ROOT }} }} }} "
            f"{log('capitulated outside the disputes [ROOT.GetTag]')} "

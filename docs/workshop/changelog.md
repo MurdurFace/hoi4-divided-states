@@ -108,6 +108,8 @@ Paste the newest entry into the Workshop change notes box when uploading.
 - A war between states that joins the world war, such as one with a state in the Axis, now ends like any other war
   between states: after a stalemate, at the two-year limit or when a side capitulates. Before, the states stayed at
   war until the world war ended.
+- The war between Washington and Ohio's Columbus Restoration now ends with the loser annexed. If Ohio wins, its
+  Union takes Washington's place, with a claim to every state of the old Union.
 
 ## 0.8.1 - a focus tree fix
 

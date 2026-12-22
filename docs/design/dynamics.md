@@ -393,7 +393,11 @@ built yet: "seek a patron".
     only Washington's proclamation carries.
   - When either proclaims while the other still stands, the other gets a crisis: submit, merge (Washington as the
     capital of an Ohio-led Union, or Ohio as the first state of Washington's), or refuse, which gives both war
-    goals on each other. A war between two Unions is the mod's largest possible conflict.
+    goals on each other. A war between two Unions is the mod's largest possible conflict. It decides which of them
+    is the Union, so the side that capitulates is annexed by the other, while no human player is at war with either
+    (a player gets the game's peace conference). If Ohio wins it takes Washington's place: its Union is proclaimed,
+    with cores on every state of the old Union. Until the fourth 0.9 run this war ended in the white peace of any
+    capitulation between states, and Washington lost it in three months and kept its legitimacy and its Union.
   - Balance: Ohio is tier 1 and Washington tier 5, so Ohio's restoration starts slower (it needs more
     recognitions) and every state that recognises Columbus first denies Washington.
 
