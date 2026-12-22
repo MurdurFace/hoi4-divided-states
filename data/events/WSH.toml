@@ -1,0 +1,440 @@
+# Events for the Washington focus tree (data/focus/WSH.toml; docs/design/WSH_tree.md section 4). FROM is the country
+# that sent the event. Eight historical events are dated from game start; six of them (1 to 6) moved here from the
+# history library, whose Washington file is gone, keeping their numbers. The offers go to Oregon and Canada, whose
+# players always decide; ai_chance only steers the AI. Movement strengths are the variables dsa_mv_<id>
+# (docs/design/movements.md).
+
+namespace = "dsa_wsh"
+
+[[on_action]]
+hook = "on_startup"
+effect = """
+if = {
+	limit = { country_exists = WSH }
+	WSH = {
+		country_event = { id = dsa_wsh.1 days = 105 }
+		country_event = { id = dsa_wsh.2 days = 227 }
+		country_event = { id = dsa_wsh.7 days = 251 }
+		country_event = { id = dsa_wsh.8 days = 280 }
+		country_event = { id = dsa_wsh.3 days = 319 }
+		country_event = { id = dsa_wsh.4 days = 547 }
+		country_event = { id = dsa_wsh.5 days = 929 }
+		country_event = { id = dsa_wsh.6 days = 1247 }
+	}
+}
+"""
+
+# ---- The Federation Opens Its Doors: 1936-04-15 (WSH section 6, April 1936). From the history library ----
+
+[[event]]
+n = 1
+title = "The Federation Opens Its Doors"
+desc = "The Washington Commonwealth Federation, which wants the state to take over idle farms and factories and run them as cooperatives for the unemployed, barred Communists when it was founded. Its convention has now voted to admit them. The Federation's men sit in the legislature as Democrats, and the governor's own party is asked whether it can still sit beside them."
+picture = "GFX_report_event_generic_conference"
+trigger = """
+NOT = { has_government = fascism }
+NOT = { has_government = communism }
+"""
+
+[[event.option]]
+name = "A broad front is still a front against want. Work with them."
+ai_chance = 40
+effect = """
+add_political_power = -25
+add_to_variable = { var = dsa_mv_production_for_use value = 4 }
+clamp_variable = { var = dsa_mv_production_for_use min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_communist_left value = 4 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Denounce the convention and break with the Federation."
+ai_chance = 40
+effect = """
+add_stability = -0.02
+add_political_power = 25
+add_to_variable = { var = dsa_mv_production_for_use value = -5 }
+clamp_variable = { var = dsa_mv_production_for_use min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_communist_left value = 3 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "What a private body decides is no business of the state."
+ai_chance = 20
+effect = """
+add_political_power = 15
+add_to_variable = { var = dsa_mv_communist_left value = 5 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- The Post-Intelligencer Goes Dark: 1936-08-15 (WSH section 6, August to late 1936). From the history library ----
+
+[[event]]
+n = 2
+title = "The Post-Intelligencer Goes Dark"
+desc = "About half the newsroom of the Seattle Post-Intelligencer, the Hearst paper, have walked out under the Newspaper Guild, and Dave Beck's Teamsters will not cross their line. The presses are silent. Mayor Dore has joined the pickets himself. The owners ask the state to see that their paper can publish."
+picture = "GFX_report_event_generic_strike"
+trigger = "NOT = { has_government = communism }"
+
+[[event.option]]
+name = "The reporters have a right to their union. We stand with them."
+ai_chance = 40
+effect = """
+add_political_power = -25
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_business_federation value = -4 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Send the state patrol to see the paper's trucks through."
+ai_chance = 30
+effect = """
+add_stability = -0.03
+add_to_variable = { var = dsa_mv_industrial_unions value = -3 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_communist_left value = 3 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_business_federation value = 3 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "A quarrel between Mr Hearst and his staff. Let it run its course."
+ai_chance = 30
+effect = """
+add_stability = -0.02
+add_political_power = 25
+add_to_variable = { var = dsa_mv_industrial_unions value = 2 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- Boeing Breaks Ground: 1936-11-15 (WSH section 6, late 1936). From the history library ----
+
+[[event]]
+n = 3
+title = "Boeing Breaks Ground"
+desc = "Boeing has begun work on a new plant in Seattle, Plant 2. The company bet its future on the four-engined Model 299, and lost the order when the prototype crashed in October of last year, killing two. Its men say the new plant can build big aircraft if somebody will buy them, and they ask the state what it means to do."
+picture = "GFX_report_event_airplane_factory"
+
+[[event.option]]
+name = "Order bombers for our own defence. Seattle builds them, Seattle keeps them."
+ai_chance = 50
+effect = """
+add_political_power = -50
+add_war_support = 0.03
+add_to_variable = { var = dsa_mv_business_federation value = 3 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "The state has no money for aeroplanes. Boeing must find its own buyers."
+ai_chance = 50
+effect = """
+add_stability = -0.02
+add_political_power = 25
+add_to_variable = { var = dsa_mv_industrial_unions value = 2 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- The Woodworkers Break Away: 1937-07-01 (WSH section 6, 1937). From the history library ----
+
+[[event]]
+n = 4
+title = "The Woodworkers Break Away"
+desc = "Two years after the great timber strike ended without recognition, the loggers and mill hands have had enough of the old craft unions. They have formed the International Woodworkers of America and gone over to the industrial unions. The AFL men call it a secession; the operators say they will recognise nobody. Camps from Grays Harbor to Bellingham are waiting to see where the state stands."
+picture = "GFX_report_event_worker_protests"
+trigger = """
+NOT = { has_government = fascism }
+NOT = { has_government = communism }
+NOT = { has_completed_focus = dsa_wsh_recognise_the_woodworkers }
+"""
+
+[[event.option]]
+name = "Recognise the woodworkers wherever they hold a majority."
+ai_chance = 40
+effect = """
+add_political_power = -40
+add_to_variable = { var = dsa_mv_industrial_unions value = 6 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_business_federation value = -4 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Keep the camps working, whoever holds the card."
+ai_chance = 60
+effect = """
+add_stability = -0.03
+add_to_variable = { var = dsa_mv_industrial_unions value = 2 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_communist_left value = 2 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- The Silver Shirts in Spokane: 1938-07-18 (WSH section 6, 18 July 1938). From the history library ----
+
+[[event]]
+n = 5
+title = "The Silver Shirts in Spokane"
+desc = "Roy Zachary, a Seattle man who calls himself William Dudley Pelley's national field marshal, spoke to the Silver Shirts in Spokane tonight. He told them that communism and the Jews would be removed with guns and not with ballots. About seven hundred people gathered outside to shout him down. The government must decide whether he is to be allowed to speak again."
+picture = "GFX_report_event_gathering_protest"
+trigger = "NOT = { has_government = fascism }"
+
+[[event.option]]
+name = "Charge him with incitement and close the Legion's hall."
+ai_chance = 50
+effect = """
+add_political_power = -40
+add_stability = -0.02
+add_to_variable = { var = dsa_mv_far_right value = -6 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Let him talk. Seven hundred Spokane people answered him well enough."
+ai_chance = 50
+effect = """
+add_stability = 0.01
+add_to_variable = { var = dsa_mv_far_right value = 3 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_communist_left value = 2 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- The Last Man from Centralia: 1939-06-01 (WSH section 6, 1939). From the history library ----
+
+[[event]]
+n = 6
+title = "The Last Man from Centralia"
+desc = "Twenty years ago an Armistice Day parade in Centralia ended in a gunfight at the IWW hall. Four Legion men died, and that night a mob took Wesley Everest from the jail and hanged him from a bridge. Nobody was ever charged for the lynching. Seven Wobblies got twenty-five to forty years. Governor Martin freed three of them in 1933. Ray Becker is the last still in prison, and the unions ask that he go home."
+picture = "GFX_report_event_generic_read_write"
+trigger = """
+OR = {
+	has_government = democratic
+	has_government = neutrality
+}
+NOT = { has_country_flag = dsa_wsh_centralia_freed }
+"""
+
+[[event.option]]
+name = "Twenty years is enough. Release him."
+ai_chance = 60
+effect = """
+add_war_support = -0.02
+add_stability = 0.02
+add_to_variable = { var = dsa_mv_industrial_unions value = 3 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_veterans_legions value = 3 }
+clamp_variable = { var = dsa_mv_veterans_legions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Four men died that day. He serves his sentence."
+ai_chance = 40
+effect = """
+add_political_power = 25
+add_to_variable = { var = dsa_mv_communist_left value = 3 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_industrial_unions value = -2 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+# ---- The blanket primary: 8 September 1936 (WSH sections 2 and 6; source 6) ----
+
+[[event]]
+n = 7
+title = "The Blanket Primary"
+desc = "Any voter in Washington may mark any party's ballot, and the real contest this September is for the Democratic nomination. Governor Martin has run on his record and his balanced books; Stevenson, the radio man, on the air; State Treasurer Otto Case on the party's discontent. The returns are coming in from the counties."
+picture = "GFX_report_event_generic_parliament"
+trigger = """
+has_government = democratic
+has_character = dsa_wsh_clarence_martin
+"""
+
+[[event.option]]
+name = "Martin carries it: 166,313 votes to Stevenson's 129,388."
+ai_chance = """
+base = 70
+modifier = { factor = 2 has_country_flag = dsa_wsh_primary_worked }
+"""
+effect = """
+add_stability = 0.03
+set_country_flag = dsa_wsh_martin_renominated
+"""
+
+[[event.option]]
+name = "Stevenson's listeners turn out, and the radio man takes the nomination."
+ai_chance = 30
+effect = """
+add_popularity = { ideology = neutrality popularity = 0.05 }
+add_political_power = -25
+"""
+
+# ---- Marshall at Vancouver Barracks: October 1936 (WSH sections 2 and 6; sources 40, 68) ----
+
+[[event]]
+n = 8
+title = "A New Commander at Vancouver Barracks"
+desc = "George Marshall, a Pennsylvanian lately of the Guard division in Chicago, has been promoted brigadier general by the officers who still keep the old Army's lists. The 5th Infantry Brigade at Vancouver Barracks has no commander, and he is offered the post. The adjutant general asks whether the state will pay a general."
+picture = "GFX_report_event_generic_army"
+trigger = """
+OR = {
+	NOT = { country_exists = ILL }
+	ILL = { has_country_flag = dsa_ill_marshall_released }
+}
+"""
+
+[[event.option]]
+name = "Give him the brigade."
+ai_chance = 70
+effect = """
+add_political_power = -25
+dsa_wsh_george_marshall_arrives = yes
+"""
+
+[[event.option]]
+name = "The state cannot afford another general."
+ai_chance = 30
+effect = "add_political_power = 25"
+
+# ---- Kettle Falls: fired by The Low Dam or The High Dam (WSH section 9; source 52) ----
+
+[[event]]
+n = 9
+title = "Kettle Falls"
+desc = "The reservoir behind the dam will flood about 21,100 acres of the Colville and Spokane reservations, the town of Inchelium and the falls at Kettle Falls, where the people of the upper river have fished for salmon longer than anyone can say. More than three thousand people must move, and no salmon will pass the dam. The engineers want the land cleared. The tribes' councils want to be asked."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Negotiate with the councils and pay for what is taken."
+ai_chance = 60
+effect = """
+add_political_power = -75
+add_to_variable = { var = dsa_mv_civil_rights value = 3 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "The dam will not wait. Clear the land."
+ai_chance = 40
+effect = """
+add_ideas = dsa_wsh_kettle_falls_spirit
+custom_effect_tooltip = dsa_tt_wsh_lasting
+"""
+
+# ---- A Columbia River compact (offer to Oregon, with replies) ----
+
+[[event]]
+n = 10
+title = "Washington Proposes a Columbia River Compact"
+desc = "Olympia offers a compact for the Columbia: the river shared along the three hundred miles where it is the border, its fisheries regulated together and its dams built by agreement. Oregon would give up nothing it holds, and Washington would give up any claim to more."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "Sign the compact."
+trigger = "country_exists = WSH"
+ai_chance = """
+base = 70
+modifier = { factor = 0 has_war_with = WSH }
+"""
+effect = """
+dsa_dsp_columbia_settle = yes
+set_global_flag = { flag = dsa_dsp_columbia_settled value = 1 days = 1095 }
+add_opinion_modifier = { target = WSH modifier = dsa_wsh_river_compact }
+WSH = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_wsh_river_compact }
+	country_event = { id = dsa_wsh.11 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "The river is not Olympia's to share out."
+ai_chance = 30
+effect = "WSH = { country_event = { id = dsa_wsh.12 days = 1 } }"
+
+[[event]]
+n = 11
+title = "Oregon Signs the Compact"
+desc = "Salem has signed. The Columbia is a shared river again, and the salmon, the ships and the power will be argued over by commissioners rather than by Guardsmen."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "The river is wide enough for both of us."
+effect = "add_stability = 0.02"
+
+[[event]]
+n = 12
+title = "Oregon Refuses the Compact"
+desc = "[From.GetName] has refused our compact for the Columbia. Salem wants no arrangement drawn up in Olympia, and the river stays in dispute."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "We offered."
+effect = "add_political_power = 10"
+
+# ---- A sockeye convention (offer to Canada, with replies) ----
+
+[[event]]
+n = 13
+title = "Washington Proposes a Sockeye Convention"
+desc = "Olympia offers the convention the Union's Senate let lie for six years: a joint commission for the Fraser's sockeye, which pass through Puget Sound before they reach the river, with the catch shared between the two fleets."
+picture = "GFX_report_event_generic_sign_treaty3"
+
+[[event.option]]
+name = "Sign the convention."
+trigger = "country_exists = WSH"
+ai_chance = """
+base = 70
+modifier = { factor = 0 has_war_with = WSH }
+"""
+effect = """
+dsa_fx_fraser_sockeye_settle = yes
+set_global_flag = { flag = dsa_fx_fraser_sockeye_settled value = 1 days = 1095 }
+add_opinion_modifier = { target = WSH modifier = dsa_wsh_sockeye_signed }
+WSH = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_wsh_sockeye_signed }
+	country_event = { id = dsa_wsh.14 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "We will not bargain with a state government."
+ai_chance = 30
+effect = "WSH = { country_event = { id = dsa_wsh.15 days = 1 } }"
+
+[[event]]
+n = 14
+title = "Canada Signs the Convention"
+desc = "Ottawa has signed. A joint commission will count the sockeye and divide the catch, and the fleets of Bellingham and the Fraser will fish under the same rules."
+picture = "GFX_report_event_generic_sign_treaty3"
+
+[[event.option]]
+name = "The salmon do not know where the border runs."
+effect = "add_stability = 0.02"
+
+[[event]]
+n = 15
+title = "Canada Refuses the Convention"
+desc = "[From.GetName] has refused our convention. Ottawa will not treat with Olympia as with a nation, and the sockeye stay in dispute."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "We offered."
+effect = "add_political_power = 10"

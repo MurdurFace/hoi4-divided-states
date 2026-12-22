@@ -62,6 +62,8 @@ Paste the newest entry into the Workshop change notes box when uploading.
   the whole Compact into that state's war.
 - Utah has its own tree: the Capitol against the Church's Commonwealth of Deseret, the welfare plan, Bingham's
   copper, Browning's guns and Deseret's old lines. Its 0.9 events now belong to it.
+- Washington state has its own tree: Martin against Beck, the Silver Legion and the Federation, Grand Coulee, the
+  waterfront, Bremerton, the three posts and Boeing. Its 0.9 events now belong to it.
 
 ## 0.9.0 - people and politics
 
