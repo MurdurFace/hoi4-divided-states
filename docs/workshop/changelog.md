@@ -60,6 +60,8 @@ Paste the newest entry into the Workshop change notes box when uploading.
   choice says. Frank Murphy can now lead Michigan, and Homer Martin and Arthur Lupp join its people.
 - Washington no longer invites a state into the Union Compact while it is at war with another state, which pulled
   the whole Compact into that state's war.
+- Utah has its own tree: the Capitol against the Church's Commonwealth of Deseret, the welfare plan, Bingham's
+  copper, Browning's guns and Deseret's old lines. Its 0.9 events now belong to it.
 
 ## 0.9.0 - people and politics
 
