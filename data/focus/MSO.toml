@@ -1,0 +1,1558 @@
+# The Missouri focus tree. Design, sources and layout: docs/design/MSO_tree.md, citing docs/research/us/MSO.md. Rules:
+# docs/standards.md. The format is described at the top of data/focus/TEX.toml.
+#
+# Columns as Missouri sees them: The Boss's Capitol 0-15, Three Missouris 17-26, the kept economy 34-46 (moved 16)
+# with Gateway to the West 48-56, the kept military 58-68 (moved 22) with Lambert Field 70-74 and the Army of the
+# Gateway 76-84, the kept foreign policy 86-99 (moved 37) with The Missouri Valley 101-111, the agendas 113-131
+# (moved 48). Neighbours on a row stand at least two columns apart.
+#
+# Machine politics (tools/machines.py, data/machines.toml): the Pendergast Organization. The Boss's Blessing and Ready
+# Mixed Concrete begin it; Kansas City Governs and the Provisional Government make it the government; Break with the
+# Boss reforms it; the Workers' and Croppers' Commonwealth breaks it (docs/design/MSO_tree.md section 8).
+
+[tree]
+id = "dsa_mso_tree"
+tag = "MSO"
+initial = "dsa_mso_boss_capitol"
+hide = [
+	"dsa_machine_patronage",     # replaced by the Organization's own path
+	"dsa_state_air_service",     # replaced by Lambert Field (takes Pursuit and Attack Squadrons with it)
+	"dsa_old_claims",            # Missouri is claimed from, over Kansas City and the Bootheel, and presses no claim
+]
+
+[[include]]
+root = "dsa_the_great_collapse"
+dx = 16
+
+[[include]]
+root = "dsa_the_guard_answers_to_the_state"
+dx = 22
+
+[[include]]
+root = "dsa_a_sovereign_state"
+dx = 37
+
+[[include]]
+root = "dsa_ag_weather_the_storm"
+dx = 48
+
+[[include]]
+root = "dsa_ag_keep_the_unions_forms"
+dx = 48
+
+[[include]]
+root = "dsa_ag_our_rightful_borders"
+dx = 48
+
+[[include]]
+root = "dsa_ag_lead_the_region"
+dx = 48
+
+[[include]]
+root = "dsa_ag_look_to_our_neighbours"
+dx = 48
+
+[opinion]
+dsa_mso_state_lines_op = 10
+dsa_mso_thirty_fifth = 10
+dsa_mso_commands_35th = -10
+dsa_mso_command_in_turn_op = 15
+dsa_mso_kc_compact = 25
+dsa_mso_bootheel_commission_op = 25
+dsa_mso_st_louis_bridges_op = 10
+dsa_mso_down_the_river_op = 10
+dsa_mso_coal_ban = -10
+
+[loc]
+dsa_tt_mso_park_term = "§YGuy B. Park§!'s term ends, and he goes home to Platte City."
+dsa_tt_mso_park_retires = "§YGuy B. Park§! leaves the governor's mansion."
+dsa_tt_mso_milligan = "§YMaurice Milligan§! is named the state's special prosecutor for Kansas City."
+dsa_tt_mso_ghost_votes = "The Kansas City returns of November 1936 are likelier to be let stand."
+dsa_tt_mso_gaines = "§YLloyd Gaines§! will be admitted to the law school at Columbia."
+dsa_tt_mso_tenants = "When the croppers camp on the highway, the government can hold the planters to the settlement."
+dsa_tt_mso_dickmann = "§YBernard Dickmann§! refuses to serve the regime."
+dsa_tt_mso_whitfield = "§YOwen Whitfield§! is a union preacher, not a party man; he speaks for the croppers."
+dsa_tt_mso_lasting = "§RNo focus removes this spirit.§!"
+dsa_tt_mso_neighbours = "Every neighbouring state gains §G+10§! opinion of us."
+dsa_tt_mso_members_xp = "Every member of our faction gains §G10§! army experience."
+dsa_tt_mso_offer_kns = "Kansas decides whether to accept. If it does, the Kansas City dispute is settled as by compact for three years."
+dsa_tt_mso_offer_ark = "Arkansas decides whether to accept. If it does, the Bootheel dispute is settled as by compact for three years."
+dsa_mso_state_lines_op = "Opened the state lines"
+dsa_mso_thirty_fifth = "The 35th Division question"
+dsa_mso_commands_35th = "Took the command of the 35th"
+dsa_mso_command_in_turn_op = "The 35th commanded in turn"
+dsa_mso_kc_compact = "Kansas City compact"
+dsa_mso_bootheel_commission_op = "Bootheel boundary commission"
+dsa_mso_st_louis_bridges_op = "The St. Louis bridges"
+dsa_mso_down_the_river_op = "Down the river"
+dsa_mso_coal_ban = "Banned Illinois soft coal"
+
+# ============================================================== THE BOSS'S CAPITOL ====
+
+[[focus]]
+id = "dsa_mso_boss_capitol"
+name = "The Boss's Capitol"
+desc = "In Jefferson City they call the capitol after the man in Kansas City who chose its governor. Guy Park's term runs out in January, and the party office on Main Street means to choose the next one too. Missouri is a sovereign state now, and it must decide who governs it."
+icon = "GFX_goal_generic_national_unity"
+x = 7
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 50
+add_stability = 0.05
+"""
+
+# ---- Clean House (democratic): Stark, Milligan and the merit system ----
+
+[[focus]]
+id = "dsa_mso_nurseryman"
+name = "The Nurseryman from Louisiana"
+desc = "Lloyd Stark runs the Stark Brothers' Nursery at Louisiana, on the river. He went to Annapolis, served in the Navy, and fought in the Meuse-Argonne with the Army. He wants to be governor, and he has asked for the Boss's support."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 1
+y = 1
+cost = 5
+requires = ["dsa_mso_boss_capitol"]
+exclusive = ["dsa_mso_organization", "dsa_mso_police_board", "dsa_mso_nut_pickers"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 20
+modifier = { factor = 3 has_government = democratic }
+"""
+reward = """
+add_popularity = { ideology = democratic popularity = 0.10 }
+dsa_movements_boost_democratic = yes
+"""
+
+[[focus]]
+id = "dsa_mso_boss_blessing"
+name = "The Boss's Blessing"
+desc = "Pendergast does not like the nurseryman, but he likes William Hirth less. The word goes out from Main Street, and the Kansas City wards will vote for Stark in the August primary. The bill for it will come later."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 1
+y = 2
+requires = ["dsa_mso_nurseryman"]
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 50
+dsa_machine_begin = yes
+dsa_machine_feed = yes
+"""
+
+[[focus]]
+id = "dsa_mso_governor_stark"
+name = "Governor Stark"
+desc = "Stark carries the state by more than a quarter of a million votes. He takes the oath in Jefferson City with the Boss's men in the front rows, and they expect to be paid."
+icon = "GFX_focus_AFG_revive_the_1923_constitution"
+x = 1
+y = 3
+requires = ["dsa_mso_boss_blessing"]
+filters = ["POLITICAL"]
+available = """
+date > 1936.11.4
+OR = {
+	has_government = democratic
+	democratic > 0.5
+}
+"""
+ai = 20
+reward = """
+if = {
+	limit = { NOT = { has_government = democratic } }
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+}
+dsa_mso_lloyd_stark_arrives = yes
+promote_character = dsa_mso_lloyd_stark
+if = {
+	limit = { has_character = dsa_mso_guy_park }
+	retire_character = dsa_mso_guy_park
+}
+custom_effect_tooltip = dsa_tt_mso_park_term
+"""
+
+[[focus]]
+id = "dsa_mso_break_with_the_boss"
+name = "Break with the Boss"
+desc = "The governor sends back the Organization's list of appointments with his own names on it. Pendergast calls him an ingrate; Stark calls the Organization a disgrace to the state. From today Jefferson City and Main Street are at war."
+icon = "GFX_focus_ARG_alvears_democracy"
+x = 1
+y = 4
+requires = ["dsa_mso_governor_stark"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 20
+reward = """
+add_political_power = -50
+add_stability = 0.05
+dsa_machine_reform = yes
+"""
+
+[[focus]]
+id = "dsa_mso_state_lines"
+name = "Open the State Lines"
+desc = "Every neighbour has its ports of entry, its truck taxes and its inspectors, and the trucks wait at every border. Missouri takes its own barriers down and invites its neighbours to do the same."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 3
+y = 4
+requires = ["dsa_mso_governor_stark"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 10
+reward = """
+add_political_power = 50
+every_country = {
+	limit = {
+		OR = { tag = IOW tag = ILL tag = KTY tag = TEN tag = ARK tag = OKL tag = KNS tag = NEB }
+		exists = yes
+	}
+	add_opinion_modifier = { target = ROOT modifier = dsa_mso_state_lines_op }
+}
+custom_effect_tooltip = dsa_tt_mso_neighbours
+"""
+
+[[focus]]
+id = "dsa_mso_special_prosecutor"
+name = "A Special Prosecutor"
+desc = "Maurice Milligan has wanted the Kansas City machine in a courtroom for years. The governor names him special prosecutor with the state's own grand juries behind him, and the precinct captains start burning their poll books."
+icon = "GFX_goal_generic_intelligence_exchange"
+x = 1
+y = 5
+requires = ["dsa_mso_break_with_the_boss"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 15
+reward = """
+add_political_power = -25
+dsa_machine_expose = yes
+custom_effect_tooltip = dsa_tt_mso_milligan
+"""
+
+[[focus]]
+id = "dsa_mso_police_bill"
+name = "The Police Bill"
+desc = "The Kansas City police answer to the city, and the city answers to the Organization; the North Side gangs know which officers to pay. A state board takes the force back, and the Boss loses his badges."
+icon = "GFX_goal_generic_defence"
+x = 3
+y = 5
+requires = ["dsa_mso_break_with_the_boss"]
+filters = ["STABILITY"]
+ai = 12
+reward = """
+add_stability = 0.03
+dsa_machine_starve = yes
+"""
+
+[[focus]]
+id = "dsa_mso_merit_system"
+name = "The Merit System"
+desc = "State jobs go to those who pass the examinations, not to those whose ward captains vouch for them. The Organization's men keep their places only if they can do the work."
+icon = "GFX_focus_CHL_endorse_the_constitution"
+x = 1
+y = 6
+requires = ["dsa_mso_special_prosecutor"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 15
+reward = "add_ideas = dsa_mso_merit_system_spirit"
+
+[[focus]]
+id = "dsa_mso_new_constitution"
+name = "A New Constitution"
+desc = "The constitution of 1875 was written for a state inside a Union that no longer exists. A convention at Jefferson City writes one for a sovereign republic, with a merit system, a modern court and a governor who cannot be chosen in Kansas City."
+icon = "GFX_focus_CHL_endorse_the_constitution"
+x = 1
+y = 7
+requires = ["dsa_mso_merit_system"]
+filters = ["POLITICAL", "STABILITY"]
+available = "date > 1939.1.1"
+ai = 10
+reward = """
+if = {
+	limit = { has_idea = dsa_mso_merit_system_spirit }
+	swap_ideas = { remove_idea = dsa_mso_merit_system_spirit add_idea = dsa_mso_new_constitution_spirit }
+}
+else = { add_ideas = dsa_mso_new_constitution_spirit }
+"""
+
+# ---- The Organization Endures (non-aligned): Pendergast and McElroy ----
+
+[[focus]]
+id = "dsa_mso_organization"
+name = "The Organization"
+desc = "Tom Pendergast was never mayor and has never asked anyone for a vote for himself. From a two-storey office at 1908 Main Street he chooses mayors, judges, congressmen and governors. He has no ideology. He has the votes."
+icon = "GFX_focus_generic_military_dictatorship"
+x = 5
+y = 1
+cost = 5
+requires = ["dsa_mso_boss_capitol"]
+exclusive = ["dsa_mso_nurseryman", "dsa_mso_police_board", "dsa_mso_nut_pickers"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 5
+modifier = { factor = 4 has_government = neutrality }
+"""
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.10 }
+dsa_movements_boost_neutrality = yes
+"""
+
+[[focus]]
+id = "dsa_mso_ready_mixed"
+name = "Ready Mixed Concrete"
+desc = "The Ready Mixed Concrete Company poured City Hall and the Jackson County Courthouse, and it will pour the state's highways. The contracts pay the jobs, and the jobs pay the votes."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 5
+y = 2
+requires = ["dsa_mso_organization"]
+filters = ["INDUSTRY", "POLITICAL"]
+ai = 10
+reward = """
+dsa_machine_begin = yes
+dsa_machine_feed = yes
+add_political_power = 25
+if = {
+	limit = { 1091 = { is_owned_and_controlled_by = ROOT } }
+	1091 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_mso_country_bookkeeping"
+name = "Country Bookkeeping"
+desc = "Henry McElroy has run Kansas City's finances for ten years on a method of his own: money comes in, money goes out, and the books say whatever the city manager says they say. He can do the same for the state."
+icon = "GFX_focus_CHL_strengthen_the_central_bank"
+x = 5
+y = 3
+requires = ["dsa_mso_ready_mixed"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_political_power = 100
+dsa_machine_feed = yes
+"""
+
+[[focus]]
+id = "dsa_mso_north_side_club"
+name = "The North Side Club"
+desc = "John Lazia's North Side Democratic Club brought out the votes and ran the gambling, the liquor and the bail bonds until he was machine-gunned in 1934. Charles Carrollo runs it now. The Organization takes its money and its votes, and the police look away."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 7
+y = 3
+requires = ["dsa_mso_ready_mixed"]
+filters = ["POLITICAL"]
+ai = 6
+reward = """
+add_political_power = 75
+add_ideas = dsa_mso_open_town_spirit
+"""
+
+[[focus]]
+id = "dsa_mso_padded_rolls"
+name = "The Padded Rolls"
+desc = "In some Kansas City wards more people vote than live there, and the precinct workers who disagree are beaten. The rolls are padded again for November, and the Organization's lawyers will deal with any complaint."
+icon = "GFX_goal_generic_political_pressure"
+x = 5
+y = 4
+requires = ["dsa_mso_country_bookkeeping"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.10 }
+set_country_flag = dsa_mso_rolls_padded
+custom_effect_tooltip = dsa_tt_mso_ghost_votes
+"""
+
+[[focus]]
+id = "dsa_mso_kansas_city_governs"
+name = "Kansas City Governs"
+desc = "The legislature is the Organization's, the courts are the Organization's, and now the governor's office is too. Tom Pendergast governs Missouri from Main Street without troubling to move to Jefferson City, and the election that would have replaced Park is not held."
+icon = "GFX_focus_mex_jefe_maximo"
+x = 5
+y = 5
+requires = ["dsa_mso_padded_rolls"]
+filters = ["POLITICAL"]
+available = """
+date > 1936.8.4
+OR = {
+	has_government = neutrality
+	neutrality > 0.4
+}
+"""
+ai = 10
+reward = """
+set_politics = { ruling_party = neutrality elections_allowed = no }
+dsa_mso_tom_pendergast_arrives = yes
+promote_character = dsa_mso_tom_pendergast
+if = {
+	limit = { has_character = dsa_mso_guy_park }
+	retire_character = dsa_mso_guy_park
+}
+custom_effect_tooltip = dsa_tt_mso_park_retires
+add_ideas = dsa_mso_organization_state_spirit
+dsa_machine_rule = yes
+"""
+
+[[focus]]
+id = "dsa_mso_ten_year_plan_state"
+name = "A Ten-Year Plan for the State"
+desc = "Kansas City built its city hall, its courthouse and its boulevards with bond money while the rest of the country stood idle. The Organization does the same for the whole state, starting with Kansas City."
+icon = "GFX_goal_generic_construction2"
+x = 5
+y = 6
+requires = ["dsa_mso_kansas_city_governs"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+if = {
+	limit = { 1091 = { is_owned_and_controlled_by = ROOT } }
+	1091 = { add_extra_state_shared_building_slots = 2 }
+}
+if = {
+	limit = { 373 = { is_owned_and_controlled_by = ROOT } }
+	373 = { add_extra_state_shared_building_slots = 1 }
+}
+add_stability = -0.03
+"""
+
+# ---- The Provisional Government (fascist): the machine and the police, written critically ----
+
+[[focus]]
+id = "dsa_mso_police_board"
+name = "The Police Board"
+desc = "The Kansas City police already take their orders from the Organization and their envelopes from the North Side. Men inside the machine want more than the city's force: they want the state's, and no election to answer to."
+icon = "GFX_focus_generic_strike_at_democracy1"
+x = 9
+y = 1
+cost = 5
+requires = ["dsa_mso_boss_capitol"]
+exclusive = ["dsa_mso_nurseryman", "dsa_mso_organization", "dsa_mso_nut_pickers"]
+filters = ["POLITICAL"]
+available = "has_idea = dsa_mso_boss_in_kansas_city_spirit"
+ai_raw = """
+base = 2
+modifier = { factor = 5 has_government = fascism }
+"""
+reward = """
+add_popularity = { ideology = fascism popularity = 0.05 }
+dsa_movements_boost_fascism = yes
+"""
+
+[[focus]]
+id = "dsa_mso_highway_patrol"
+name = "The Highway Patrol"
+desc = "The State Highway Patrol is five years old, motorised and armed, and answers to the governor alone. Fill its ranks with the Organization's men and it becomes a police for the whole state."
+icon = "GFX_goal_generic_army_motorized"
+x = 9
+y = 2
+requires = ["dsa_mso_police_board"]
+filters = ["ARMY_XP", "POLITICAL"]
+ai = 5
+reward = """
+army_experience = 10
+add_popularity = { ideology = fascism popularity = 0.05 }
+"""
+
+[[focus]]
+id = "dsa_mso_suspend_the_election"
+name = "Suspend the Election"
+desc = "Four people were killed at the Kansas City polls in 1934. The police board says the next election cannot be held in safety, and the legislature postpones it. Nobody asks who made it unsafe."
+icon = "GFX_focus_generic_strike_at_democracy2"
+x = 9
+y = 3
+requires = ["dsa_mso_highway_patrol"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = fascism popularity = 0.10 }
+add_stability = -0.05
+dsa_machine_begin = yes
+"""
+
+[[focus]]
+id = "dsa_mso_martial_law_st_louis"
+name = "Martial Law in St. Louis"
+desc = "St. Louis did not vote for the Organization and will not obey it. The patrol occupies the union halls, breaks up the unemployed meetings and arrests the organisers. Those who can, cross the bridges to Illinois and do not come back."
+icon = "GFX_focus_generic_strike_at_democracy3"
+x = 9
+y = 4
+requires = ["dsa_mso_suspend_the_election"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_to_variable = { var = dsa_mv_industrial_unions value = -10 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+add_popularity = { ideology = communism popularity = -0.05 }
+add_ideas = dsa_mso_flight_from_st_louis_spirit
+custom_effect_tooltip = dsa_tt_mso_lasting
+"""
+
+[[focus]]
+id = "dsa_mso_provisional_government"
+name = "The Provisional Government"
+desc = "In 1861 a convention deposed the governor and set up a provisional government. The machine's committee borrows the name and none of the purpose: it dissolves the legislature, keeps Park's office empty and governs by order of the police board."
+icon = "GFX_focus_ITA_generic_fascist_workers"
+x = 9
+y = 5
+requires = ["dsa_mso_martial_law_st_louis"]
+filters = ["POLITICAL"]
+available = """
+has_idea = dsa_mso_boss_in_kansas_city_spirit
+OR = {
+	has_government = fascism
+	fascism > 0.3
+}
+"""
+ai = 5
+reward = """
+set_politics = { ruling_party = fascism elections_allowed = no }
+dsa_mso_provisional_committee_arrives = yes
+promote_character = dsa_mso_provisional_committee
+if = {
+	limit = { has_character = dsa_mso_guy_park }
+	retire_character = dsa_mso_guy_park
+}
+custom_effect_tooltip = dsa_tt_mso_park_retires
+add_ideas = dsa_mso_provisional_government_spirit
+dsa_machine_rule = yes
+"""
+
+[[focus]]
+id = "dsa_mso_state_guard_1861"
+name = "The State Guard of 1861"
+desc = "The committee raises a Missouri State Guard and gives it the name of the force Sterling Price led against the Union. Mayor Dickmann of St. Louis, a marine of the last war, refuses to swear it in and leaves office."
+icon = "GFX_focus_CHL_mobilize_the_veteran_legionaries"
+x = 9
+y = 6
+requires = ["dsa_mso_provisional_government"]
+filters = ["ARMY_XP", "MANPOWER"]
+ai = 5
+reward = """
+army_experience = 15
+add_manpower = 2000
+add_stability = -0.05
+if = {
+	limit = { has_character = dsa_mso_bernard_dickmann }
+	retire_character = dsa_mso_bernard_dickmann
+}
+custom_effect_tooltip = dsa_tt_mso_dickmann
+"""
+
+# ---- The Workers' and Croppers' Commonwealth (communist) ----
+
+[[focus]]
+id = "dsa_mso_nut_pickers"
+name = "The Nut Pickers' Strike"
+desc = "In 1933 the Black women who shelled pecans at the Funsten plant in St. Louis struck for eight days, for a living wage and the same pay as the white women, and won. The party organisers who stood with them have not been forgotten in the city's poorest wards."
+icon = "GFX_focus_generic_red_flags"
+x = 13
+y = 1
+cost = 5
+requires = ["dsa_mso_boss_capitol"]
+exclusive = ["dsa_mso_nurseryman", "dsa_mso_organization", "dsa_mso_police_board"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 3
+modifier = { factor = 5 has_government = communism }
+"""
+reward = """
+add_popularity = { ideology = communism popularity = 0.05 }
+dsa_movements_boost_communism = yes
+add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_mso_electrical_workers"
+name = "The Electrical Workers"
+desc = "Bill Sentner, the party's organiser in St. Louis, is signing up the workers at Emerson Electric into a union of their own. The company has never bargained with anyone, and the city's other plants are watching."
+icon = "GFX_focus_ITA_workers_unions"
+x = 13
+y = 2
+requires = ["dsa_mso_nut_pickers"]
+filters = ["POLITICAL"]
+available = "date > 1936.7.1"
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.05 }
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_mso_croppers_and_workers"
+name = "Croppers and Workers"
+desc = "In the Bootheel three farms in four are worked by tenants who can be put off the land at the planter's word. Owen Whitfield, a preacher and cropper, is organising them into the tenant farmers' union. He is no communist, but the city unions offer help, and he takes it."
+icon = "GFX_focus_DEN_schleswigian_farmers"
+x = 13
+y = 3
+requires = ["dsa_mso_electrical_workers"]
+filters = ["POLITICAL"]
+available = "date > 1937.1.1"
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.10 }
+dsa_mso_owen_whitfield_arrives = yes
+custom_effect_tooltip = dsa_tt_mso_whitfield
+"""
+
+[[focus]]
+id = "dsa_mso_unemployed_march"
+name = "The Unemployed March"
+desc = "The St. Louis police broke up the march of the unemployed in 1932. They march again, from the riverfront shanties to City Hall, tens of thousands this time, and the police are not enough."
+icon = "GFX_focus_FIN_finnish_federation_of_trade_unions"
+x = 13
+y = 4
+requires = ["dsa_mso_croppers_and_workers"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.10 }
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_mso_croppers_commonwealth"
+name = "The Workers' and Croppers' Commonwealth"
+desc = "A general strike closes the St. Louis plants and the rail yards, the croppers stop the cotton harvest, and the Guard companies in the city will not march. The councils proclaim the Missouri Workers' and Croppers' Commonwealth, and Sentner chairs it."
+icon = "GFX_focus_generic_red_flags"
+x = 13
+y = 5
+requires = ["dsa_mso_unemployed_march"]
+filters = ["POLITICAL"]
+available = """
+date > 1938.1.1
+OR = {
+	has_government = communism
+	communism > 0.3
+}
+"""
+ai = 5
+reward = """
+set_politics = { ruling_party = communism elections_allowed = no }
+dsa_mso_bill_sentner_arrives = yes
+promote_character = dsa_mso_bill_sentner
+if = {
+	limit = { has_character = dsa_mso_guy_park }
+	retire_character = dsa_mso_guy_park
+}
+custom_effect_tooltip = dsa_tt_mso_park_retires
+dsa_machine_break = yes
+"""
+
+[[focus]]
+id = "dsa_mso_land_to_the_croppers"
+name = "Land to the Croppers"
+desc = "The Bootheel plantations pass to the families who work them, and the St. Louis plants to their workers' councils. The planters and the owners leave for Memphis and Chicago, and take what money they can."
+icon = "GFX_focus_NOR_a_resurgent_labor_movement"
+x = 13
+y = 6
+requires = ["dsa_mso_croppers_commonwealth"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+add_ideas = dsa_workers_commonwealth_spirit
+add_stability = -0.05
+"""
+
+# ============================================================== THREE MISSOURIS ====
+
+[[focus]]
+id = "dsa_mso_three_missouris"
+name = "Three Missouris"
+desc = "St. Louis is German, Catholic and industrial; Kansas City belongs to the Organization; and the farm counties, outstate, resent them both. Each thinks Jefferson City works for one of the others. A government that wants to last must choose where to begin."
+icon = "GFX_goal_generic_national_unity"
+x = 22
+y = 0
+filters = ["POLITICAL"]
+ai = 10
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_mso_other_missouri"
+name = "The Other Missouri"
+desc = "Chester Franklin's Kansas City Call and Jordan Chambers's wards in St. Louis speak for the Black Missourians both machines court at election time and neither serves between elections. Their questions are about schools, jobs and the law."
+icon = "GFX_goal_generic_scientific_exchange"
+x = 17
+y = 1
+requires = ["dsa_mso_three_missouris"]
+filters = ["STABILITY"]
+ai = 8
+reward = """
+add_political_power = 25
+add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_mso_st_louis_first"
+name = "Dickmann's St. Louis"
+desc = "Mayor Dickmann has cut the city's spending and wants the old riverfront cleared for something better. St. Louis is a third of the state and got nothing from Jefferson City in the bad years. Give it its due first."
+icon = "GFX_goal_generic_construct_civ_factory"
+x = 20
+y = 1
+requires = ["dsa_mso_three_missouris"]
+exclusive = ["dsa_mso_kansas_city_first", "dsa_mso_outstate_first"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+if = {
+	limit = { 1094 = { is_owned_and_controlled_by = ROOT } }
+	1094 = {
+		add_extra_state_shared_building_slots = 1
+		add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+	}
+}
+add_stability = -0.02
+dsa_machine_starve = yes
+"""
+
+[[focus]]
+id = "dsa_mso_kansas_city_first"
+name = "Kansas City's Ten-Year Plan"
+desc = "Kansas City kept working through the worst years on its own bond issues, and the Organization made sure the jobs went to its voters. Extend the plan to the roads around the city and the capital, and the Organization's contractors with it."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 22
+y = 1
+requires = ["dsa_mso_three_missouris"]
+exclusive = ["dsa_mso_st_louis_first", "dsa_mso_outstate_first"]
+filters = ["INDUSTRY"]
+ai_raw = """
+base = 5
+modifier = { factor = 3 has_government = neutrality }
+"""
+reward = """
+add_political_power = 25
+if = {
+	limit = { 1091 = { is_owned_and_controlled_by = ROOT } }
+	1091 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+if = {
+	limit = { 373 = { is_owned_and_controlled_by = ROOT } }
+	373 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+dsa_machine_feed = yes
+"""
+
+[[focus]]
+id = "dsa_mso_outstate_first"
+name = "Hirth's Exchanges"
+desc = "William Hirth's Missouri Farmers Association runs seventy-five elevators, a hundred and twenty-five produce exchanges and a hundred livestock shipping associations. Let the farmers' own co-operatives carry the state's grain and stock to market, at a fair price."
+icon = "GFX_focus_DEN_schleswigian_farmers"
+x = 24
+y = 1
+requires = ["dsa_mso_three_missouris"]
+exclusive = ["dsa_mso_st_louis_first", "dsa_mso_kansas_city_first"]
+filters = ["STABILITY"]
+ai = 5
+reward = """
+add_ideas = dsa_mso_farmers_exchanges_spirit
+add_to_variable = { var = dsa_mv_farmer_labor value = 5 }
+clamp_variable = { var = dsa_mv_farmer_labor min = 0 max = 100 }
+dsa_movements_update_drift = yes
+dsa_machine_starve = yes
+"""
+
+[[focus]]
+id = "dsa_mso_show_me"
+name = "Show Me"
+desc = "Missourians want to be shown. The German Americans of St. Louis were registered and censored in the last war and have no wish to be anyone's agents in this one; the farm counties trust no one from outside the county. Agitators of every colour find the state hard going."
+icon = "GFX_goal_generic_neutrality_focus"
+x = 26
+y = 1
+requires = ["dsa_mso_three_missouris"]
+filters = ["STABILITY"]
+ai = 8
+reward = "add_ideas = dsa_mso_show_me_spirit"
+
+[[focus]]
+id = "dsa_mso_open_the_doors"
+name = "Open the Doors"
+desc = "Lloyd Gaines graduated from Lincoln University and was refused at the state law school because he is Black. Admit him, fund Lincoln as a university should be funded, and open the state's schools to every Missourian. The backlash will be loud."
+icon = "GFX_focus_ARG_defense_and_democracy"
+x = 17
+y = 2
+requires = ["dsa_mso_other_missouri"]
+exclusive = ["dsa_mso_hold_the_line"]
+filters = ["STABILITY", "MANPOWER"]
+available = "NOT = { has_government = fascism }"
+ai = 8
+reward = """
+add_political_power = -50
+add_stability = -0.03
+add_manpower = 2000
+add_to_variable = { var = dsa_mv_civil_rights value = 15 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+set_country_flag = dsa_mso_doors_open
+custom_effect_tooltip = dsa_tt_mso_gaines
+"""
+
+[[focus]]
+id = "dsa_mso_hold_the_line"
+name = "Hold the Line"
+desc = "The school colour line and the covenants that keep Black families out of whole neighbourhoods are written into the new state's law. The planters may evict whom they like. Black Missourians will leave for Illinois and Kansas, and the state will be poorer for every family that goes."
+icon = "GFX_focus_usa_honor_the_confederacy"
+x = 19
+y = 2
+requires = ["dsa_mso_other_missouri"]
+exclusive = ["dsa_mso_open_the_doors"]
+filters = ["POLITICAL"]
+ai = 1
+reward = """
+add_political_power = 50
+add_to_variable = { var = dsa_mv_civil_rights value = -15 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+add_ideas = dsa_mso_colour_line_spirit
+custom_effect_tooltip = dsa_tt_mso_lasting
+"""
+
+[[focus]]
+id = "dsa_mso_anti_lynching_law"
+name = "An Anti-Lynching Law"
+desc = "At Maryville in 1931 sixty guardsmen stood by while a mob burned Raymond Gunn alive, because the sheriff never made the written request the law required. Strike out that rule: the governor will send the Guard on his own word, and every officer who hands over a prisoner will answer for it."
+icon = "GFX_goal_generic_defence"
+x = 17
+y = 3
+requires = ["dsa_mso_open_the_doors"]
+filters = ["STABILITY"]
+ai = 8
+reward = """
+add_stability = 0.03
+add_to_variable = { var = dsa_mv_far_right value = -5 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_mso_bootheel_tenants"
+name = "Tenant Security in the Bootheel"
+desc = "The cotton came to the Bootheel only in the 1920s, and with it planters who recruited croppers and can turn them off at will. A tenancy law gives the families notice, a share of the crop in writing and the right to stay the season."
+icon = "GFX_focus_DEN_schleswigian_farmers"
+x = 19
+y = 3
+requires = ["dsa_mso_open_the_doors"]
+filters = ["STABILITY"]
+ai = 8
+reward = """
+add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+set_country_flag = dsa_mso_tenant_security
+custom_effect_tooltip = dsa_tt_mso_tenants
+"""
+
+[[focus]]
+id = "dsa_mso_close_open_town"
+name = "Close the Open Town"
+desc = "Four lawmen and their prisoner were shot dead outside Union Station in 1933, and the men who did it were sheltered in Kansas City. Close the gambling halls and the wire rooms, and send the state's men into the North Side."
+icon = "GFX_goal_generic_intelligence_exchange"
+x = 22
+y = 2
+requires = ["dsa_mso_three_missouris"]
+filters = ["STABILITY"]
+ai = 8
+reward = """
+add_political_power = -50
+if = {
+	limit = { NOT = { has_idea = dsa_mso_open_town_spirit } }
+	add_stability = 0.03
+}
+if = {
+	limit = { has_government = neutrality }
+	add_stability = -0.05
+}
+dsa_machine_expose = yes
+"""
+
+[[focus]]
+id = "dsa_mso_no_hall_for_the_bund"
+name = "No Hall for the Bund"
+desc = "Albert Mueller's Bund unit wants a hall for a convention in St. Louis. The German societies, the Turners and the singing clubs refuse it one, and the Post-Dispatch writes that the city's German Americans are poor soil for Hitler's agents."
+icon = "GFX_goal_generic_propaganda"
+x = 26
+y = 2
+requires = ["dsa_mso_show_me"]
+filters = ["STABILITY"]
+ai = 6
+reward = """
+add_political_power = 25
+add_to_variable = { var = dsa_mv_far_right value = -5 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ============================================================== GATEWAY TO THE WEST ====
+
+[[focus]]
+id = "dsa_mso_gateway"
+name = "Gateway to the West"
+desc = "St. Louis and Kansas City are two of the great railway gateways of the continent, and the Mississippi and the Missouri meet between them. Every neighbour's freight must still come through. Mend the yards and the bridges first."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 52
+y = 1
+requires = ["dsa_the_great_collapse"]
+filters = ["INDUSTRY"]
+ai = 12
+reward = """
+if = {
+	limit = { 1094 = { is_owned_and_controlled_by = ROOT } }
+	1094 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+if = {
+	limit = { 1091 = { is_owned_and_controlled_by = ROOT } }
+	1091 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+if = {
+	limit = { 373 = { is_owned_and_controlled_by = ROOT } }
+	373 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_mso_missouri_pacific"
+name = "The Missouri Pacific in Trust"
+desc = "The Missouri Pacific went bankrupt in 1933 with ten thousand miles of line from St. Louis to Omaha, Pueblo and the Gulf. The state takes the trusteeship, and the branch lines into the hills and the cotton country are mended first."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 48
+y = 2
+requires = ["dsa_mso_gateway"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+add_political_power = 50
+if = {
+	limit = { 1142 = { is_owned_and_controlled_by = ROOT } }
+	1142 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+if = {
+	limit = { 1095 = { is_owned_and_controlled_by = ROOT } }
+	1095 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_mso_osage_dam"
+name = "A Second Osage Dam"
+desc = "Union Electric dammed the Osage at Bagnell in two years and made the Lake of the Ozarks. Build another dam on the same model, and the power will bring plants to the hills and the capital."
+icon = "GFX_goal_generic_construction"
+x = 50
+y = 2
+requires = ["dsa_mso_gateway"]
+filters = ["INDUSTRY"]
+available = "date > 1937.1.1"
+ai = 10
+reward = """
+if = {
+	limit = { 1142 = { is_owned_and_controlled_by = ROOT } }
+	1142 = { add_extra_state_shared_building_slots = 1 }
+}
+if = {
+	limit = { 373 = { is_owned_and_controlled_by = ROOT } }
+	373 = { add_extra_state_shared_building_slots = 1 }
+}
+"""
+
+[[focus]]
+id = "dsa_mso_riverfront"
+name = "Clear the Riverfront"
+desc = "The old riverfront below the cathedral, where St. Louis began, is forty blocks of empty warehouses. The city clears it on its own bonds, with no Washington to pay half, and the ground is ready for new works."
+icon = "GFX_goal_generic_construction2"
+x = 52
+y = 2
+requires = ["dsa_mso_gateway"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+add_political_power = -25
+if = {
+	limit = { 1094 = { is_owned_and_controlled_by = ROOT } }
+	1094 = { add_extra_state_shared_building_slots = 1 }
+}
+"""
+
+[[focus]]
+id = "dsa_mso_stockyards"
+name = "The Kansas City Stockyards"
+desc = "Cattle and hogs from four states come into the Kansas City yards and leave as meat. Keep the packing houses running, and the state's tables and its army will be fed."
+icon = "GFX_goal_generic_consumer_goods"
+x = 54
+y = 2
+requires = ["dsa_mso_gateway"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = "add_ideas = dsa_mso_stockyards_spirit"
+
+[[focus]]
+id = "dsa_mso_lead_belt"
+name = "The Old Lead Belt"
+desc = "The St. Joseph Lead Company has mined Bonne Terre since 1864, and the district has long supplied most of the country's lead. A road and rail programme for the Lead Belt will matter the day the state needs cartridges."
+icon = "GFX_focus_CONGO_bakwanga_mine"
+x = 56
+y = 2
+requires = ["dsa_mso_gateway"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+add_political_power = 25
+if = {
+	limit = { 1142 = { is_owned_and_controlled_by = ROOT } }
+	1142 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_mso_lake_city"
+name = "Lake City"
+desc = "Out at Independence there is room for an ammunition plant on the scale of the great ones, with the Kansas City railways at its gate. Remington's engineers can build it, if the state pays."
+icon = "GFX_goal_generic_construct_mil_factory"
+x = 54
+y = 3
+requires = ["dsa_mso_stockyards"]
+filters = ["INDUSTRY"]
+available = "date > 1940.1.1"
+ai = 10
+reward = """
+if = {
+	limit = { 1091 = { is_owned_and_controlled_by = ROOT } }
+	1091 = {
+		add_extra_state_shared_building_slots = 1
+		add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+	}
+}
+"""
+
+[[focus]]
+id = "dsa_mso_cartridge_works"
+name = "The Cartridge Works"
+desc = "Lead from Bonne Terre and brass from the river, and a cartridge plant in north St. Louis that can employ thirty-five thousand. The state's army will not run short of rounds."
+icon = "GFX_goal_generic_small_arms"
+x = 56
+y = 3
+requires = ["dsa_mso_lead_belt"]
+filters = ["INDUSTRY"]
+available = "date > 1940.1.1"
+ai = 10
+reward = """
+if = {
+	limit = { 1094 = { is_owned_and_controlled_by = ROOT } }
+	1094 = {
+		add_extra_state_shared_building_slots = 1
+		add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+	}
+}
+"""
+
+[[focus]]
+id = "dsa_mso_st_louis_car"
+name = "The St. Louis Car Company"
+desc = "The St. Louis Car Company has built railway and street cars since 1887 and is tooling up for a new streamlined streetcar. A works that builds cars on rails can build vehicles on tracks."
+icon = "GFX_goal_generic_army_motorized"
+x = 48
+y = 4
+requires = ["dsa_reopen_the_mills"]
+filters = ["RESEARCH"]
+ai = 8
+reward = "add_tech_bonus = { name = dsa_mso_st_louis_car bonus = 1.0 uses = 1 category = armor }"
+
+[[focus]]
+id = "dsa_mso_emerson"
+name = "Emerson Electric"
+desc = "Emerson has made motors and fans in St. Louis since 1890. Its engineers can make gun turrets, radios and fire control as readily, given the orders."
+icon = "GFX_goal_generic_radar"
+x = 50
+y = 4
+requires = ["dsa_reopen_the_mills"]
+filters = ["RESEARCH"]
+ai = 8
+reward = "add_tech_bonus = { name = dsa_mso_emerson bonus = 1.0 uses = 1 category = electronics }"
+
+[[focus]]
+id = "dsa_mso_monsanto"
+name = "Monsanto Chemical"
+desc = "Edgar Queeny's Monsanto has grown from saccharin into one of the country's great chemical firms, and its laboratories are in St. Louis. The state's university and the company can share their chemists."
+icon = "GFX_goal_generic_scientific_exchange"
+x = 52
+y = 4
+requires = ["dsa_state_university_research"]
+filters = ["RESEARCH"]
+ai = 8
+reward = "add_tech_bonus = { name = dsa_mso_monsanto bonus = 1.0 uses = 1 category = industry }"
+
+[[focus]]
+id = "dsa_mso_mallinckrodt"
+name = "Mallinckrodt's Refinery"
+desc = "The Mallinckrodt Chemical Works refines the purest chemicals in the country. The physicists say a new element can be refined the same way, and that whoever has enough of it will have a weapon like no other."
+icon = "GFX_goal_generic_scientific_exchange"
+x = 52
+y = 5
+requires = ["dsa_mso_monsanto"]
+filters = ["RESEARCH"]
+available = "date > 1941.1.1"
+ai = 6
+reward = "add_tech_bonus = { name = dsa_mso_mallinckrodt bonus = 1.0 uses = 1 category = nuclear }"
+
+# ============================================================== LAMBERT FIELD ====
+
+[[focus]]
+id = "dsa_mso_lambert_field"
+name = "Lambert Field"
+desc = "Albert Bond Lambert bought the field and sold it to the city, and it has a terminal, the Guard squadron's hangar and the Naval Air Reserve base. Make it the state's air station."
+icon = "GFX_goal_generic_build_airforce"
+x = 72
+y = 1
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["AIR_XP"]
+ai = 10
+reward = """
+air_experience = 25
+if = {
+	limit = { 1094 = { is_owned_and_controlled_by = ROOT } }
+	1094 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_mso_110th_squadron"
+name = "Lindbergh's Squadron"
+desc = "Charles Lindbergh flew with the 110th Observation Squadron before he flew the Atlantic. Its Douglas biplanes are old, but its pilots know the air over the whole valley."
+icon = "GFX_focus_AST_no1_flying_training_school"
+x = 70
+y = 2
+requires = ["dsa_mso_lambert_field"]
+filters = ["AIR_XP"]
+ai = 8
+reward = "air_experience = 15"
+
+[[focus]]
+id = "dsa_mso_curtiss_wright"
+name = "Curtiss-Wright's St. Louis Plant"
+desc = "Curtiss-Robertson built aeroplanes at Lambert Field before it was merged into Curtiss-Wright, and the plant still stands. State orders for trainers and transports will reopen it."
+icon = "GFX_focus_generic_aircraft_production"
+x = 72
+y = 2
+requires = ["dsa_mso_lambert_field"]
+filters = ["RESEARCH", "AIR_XP"]
+ai = 8
+reward = "add_tech_bonus = { name = dsa_mso_curtiss_wright bonus = 1.0 uses = 1 category = air_equipment }"
+
+[[focus]]
+id = "dsa_mso_mcdonnell"
+name = "McDonnell Comes Home"
+desc = "James McDonnell, an engineer at Martin in Baltimore, wants a company of his own. Offer him a hangar at Lambert Field and the state's first orders, and he will build fighters in St. Louis."
+icon = "GFX_goal_generic_air_fighter"
+x = 74
+y = 2
+requires = ["dsa_mso_lambert_field"]
+filters = ["RESEARCH", "AIR_XP"]
+available = "date > 1939.1.1"
+ai = 8
+reward = "add_tech_bonus = { name = dsa_mso_mcdonnell bonus = 1.0 uses = 1 category = light_fighter }"
+
+# ============================================================== ARMY OF THE GATEWAY ====
+
+[[focus]]
+id = "dsa_mso_santa_fe_brigades"
+name = "The Santa Fe Brigades"
+desc = "Missouri's share of the 35th Santa Fe Division is the 70th Brigade at Jefferson City, the 138th Infantry of St. Louis and the 140th of the Bootheel. Bring them to full strength under the state's own command."
+icon = "GFX_focus_BRA_national_guard"
+x = 80
+y = 1
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["ARMY_XP"]
+ai = 15
+reward = """
+army_experience = 15
+add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 producer = MSO }
+"""
+
+[[focus]]
+id = "dsa_mso_jefferson_barracks"
+name = "Jefferson Barracks"
+desc = "The 6th Infantry has garrisoned Jefferson Barracks below St. Louis since 1921. Its officers and men are Regulars of a Union that no longer pays them. Missouri will."
+icon = "GFX_goal_generic_allies_build_infantry"
+x = 76
+y = 2
+requires = ["dsa_mso_santa_fe_brigades"]
+filters = ["MANPOWER", "ARMY_XP"]
+ai = 12
+reward = """
+add_manpower = 2000
+army_experience = 10
+"""
+
+[[focus]]
+id = "dsa_mso_camp_clark"
+name = "Camp Clark"
+desc = "The Guard's summer camp near Nevada has ranges, a parade ground and room for a division. Hold the camps all year."
+icon = "GFX_goal_generic_army_doctrines"
+x = 78
+y = 2
+requires = ["dsa_mso_santa_fe_brigades"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = "army_experience = 15"
+
+[[focus]]
+id = "dsa_mso_houn_dawgs"
+name = "The Houn' Dawg Regiment"
+desc = "The 203rd Coast Artillery of south-west Missouri is an anti-aircraft regiment a thousand miles from any coast. Its motto is Don't Kick Our Dog. Give it guns worth the name."
+icon = "GFX_goal_generic_army_artillery"
+x = 80
+y = 2
+requires = ["dsa_mso_santa_fe_brigades"]
+filters = ["ARMY_XP"]
+ai = 8
+reward = """
+army_experience = 10
+add_equipment_to_stockpile = { type = anti_air_equipment_1 amount = 100 producer = MSO }
+"""
+
+[[focus]]
+id = "dsa_mso_call_pershing_home"
+name = "Call Pershing Home"
+desc = "John J. Pershing of Laclede is General of the Armies, the highest rank the Army ever gave. He is seventy-five and lives in Washington. Ask him home to Missouri, and every recruiting office in the state will be full."
+icon = "GFX_focus_CHL_mobilize_the_veteran_legionaries"
+x = 82
+y = 2
+requires = ["dsa_mso_santa_fe_brigades"]
+filters = ["WAR_SUPPORT"]
+ai = 10
+reward = """
+add_war_support = 0.05
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_mso_bradley_staff"
+name = "Bradley's Staff"
+desc = "Omar Bradley of Randolph County, a major of the Regular Army, knows infantry tactics as well as any officer of his age. Put him in charge of the staff course, and let him write the state's doctrine."
+icon = "GFX_goal_generic_army_doctrines"
+x = 76
+y = 3
+requires = ["dsa_mso_jefferson_barracks"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = """
+army_experience = 10
+add_doctrine_cost_reduction = {
+	name = dsa_mso_bradley_staff
+	cost_reduction = 0.5
+	uses = 1
+	category = land_doctrine
+}
+"""
+
+[[focus]]
+id = "dsa_mso_taylor_from_tokyo"
+name = "Taylor Comes Home from Tokyo"
+desc = "Captain Maxwell Taylor of Keytesville is at the embassy in Tokyo, learning Japanese and watching the Japanese army. His country has gone; his state can use him. Send him the fare home."
+icon = "GFX_goal_generic_military_deal"
+x = 78
+y = 3
+requires = ["dsa_mso_camp_clark"]
+filters = ["ARMY_XP"]
+available = "date > 1937.1.1"
+ai = 8
+reward = "dsa_mso_maxwell_taylor_arrives = yes"
+
+[[focus]]
+id = "dsa_mso_110th_engineers"
+name = "The 110th Engineers"
+desc = "The 110th Engineer Regiment of Kansas City can dig, bridge and fortify. Set it to work on the approaches to the two cities."
+icon = "GFX_goal_generic_fortify_city"
+x = 80
+y = 3
+requires = ["dsa_mso_houn_dawgs"]
+filters = ["ARMY_XP"]
+ai = 8
+reward = """
+army_experience = 10
+if = {
+	limit = { 1091 = { is_owned_and_controlled_by = ROOT } }
+	1091 = { add_building_construction = { type = bunker level = 1 province = 10717 instant_build = yes } }
+}
+if = {
+	limit = { 1094 = { is_owned_and_controlled_by = ROOT } }
+	1094 = { add_building_construction = { type = bunker level = 1 province = 4569 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_mso_river_flotilla"
+name = "A River Flotilla"
+desc = "Missouri has no coast, but it has the Mississippi and the Missouri, and whoever holds the confluence holds the river trade. Arm a few river craft, and find an Annapolis man to command them."
+icon = "GFX_goal_generic_navy_doctrines_tactics"
+x = 82
+y = 3
+requires = ["dsa_mso_call_pershing_home"]
+filters = ["NAVY_XP"]
+ai = 5
+reward = "navy_experience = 15"
+
+[[focus]]
+id = "dsa_mso_engineer_school"
+name = "An Engineer School in the Ozarks"
+desc = "In the hills of Pulaski County there is room for a training camp for a whole army, far from any border. Build it as the state's school of military engineering."
+icon = "GFX_goal_generic_position_armies"
+x = 76
+y = 4
+requires = ["dsa_mso_bradley_staff"]
+filters = ["MANPOWER", "ARMY_XP"]
+available = "date > 1940.1.1"
+ai = 10
+reward = """
+army_experience = 20
+add_manpower = 3000
+"""
+
+[[focus]]
+id = "dsa_mso_gateway_field_army"
+name = "The Gateway Field Army"
+desc = "Call up the Guard, the barracks regiment and the reserves, and form a field army of Missourians under Missouri officers."
+icon = "GFX_goal_generic_position_armies"
+x = 78
+y = 4
+requires = ["dsa_mso_camp_clark"]
+filters = ["MANPOWER", "ARMY_XP"]
+available = "date > 1939.1.1"
+ai = 10
+reward = """
+add_manpower = 5000
+army_experience = 25
+"""
+
+# ============================================================== THE MISSOURI VALLEY ====
+
+[[focus]]
+id = "dsa_mso_thirty_fifth_question"
+name = "The 35th Division Question"
+desc = "Kansas, Missouri and Nebraska share the 35th Division and quarrelled so long over who should command it that it had no staff until 1932. A Nebraskan commands it now. Whatever is decided, the three states should decide it together."
+icon = "GFX_goal_generic_military_deal"
+x = 102
+y = 1
+requires = ["dsa_a_sovereign_state"]
+filters = ["POLITICAL"]
+ai = 12
+reward = """
+every_country = {
+	limit = {
+		OR = { tag = KNS tag = NEB }
+		exists = yes
+	}
+	add_opinion_modifier = { target = ROOT modifier = dsa_mso_thirty_fifth }
+}
+"""
+
+[[focus]]
+id = "dsa_mso_missouri_commands"
+name = "Missouri Commands the 35th"
+desc = "Missouri sends the most men and holds the chief of staff's office through Colonel Ralph Truman. The command should be Missouri's, and Topeka and Lincoln will have to swallow it."
+icon = "GFX_goal_generic_army_doctrines"
+x = 101
+y = 2
+requires = ["dsa_mso_thirty_fifth_question"]
+exclusive = ["dsa_mso_command_in_turn"]
+filters = ["ARMY_XP"]
+ai = 4
+reward = """
+army_experience = 15
+every_country = {
+	limit = {
+		OR = { tag = KNS tag = NEB }
+		exists = yes
+	}
+	add_opinion_modifier = { target = ROOT modifier = dsa_mso_commands_35th }
+}
+"""
+
+[[focus]]
+id = "dsa_mso_command_in_turn"
+name = "A Command in Turn"
+desc = "The division's staff trained together at Fort Riley for two years and learned to work as one. Let the command pass between the three states in turn, so none of them need fear the others."
+icon = "GFX_goal_generic_alliance"
+x = 103
+y = 2
+requires = ["dsa_mso_thirty_fifth_question"]
+exclusive = ["dsa_mso_missouri_commands"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+every_country = {
+	limit = {
+		OR = { tag = KNS tag = NEB }
+		exists = yes
+	}
+	add_opinion_modifier = { target = ROOT modifier = dsa_mso_command_in_turn_op }
+}
+"""
+
+[[focus]]
+id = "dsa_mso_valley_staff"
+name = "A Valley Staff"
+desc = "The officers who trained together at Fort Riley become the staff of the whole pact, with one plan for the defence of the valley and one school for every member's officers."
+icon = "GFX_goal_generic_military_deal"
+x = 102
+y = 3
+requires = ["dsa_convene_the_conference"]
+filters = ["ARMY_XP"]
+available = "is_faction_leader = yes"
+ai = 10
+reward = """
+every_country = {
+	limit = {
+		is_in_faction_with = ROOT
+		NOT = { tag = ROOT }
+	}
+	army_experience = 10
+}
+custom_effect_tooltip = dsa_tt_mso_members_xp
+"""
+
+[[focus]]
+id = "dsa_mso_one_city_two_states"
+name = "One City, Two States"
+desc = "The stockyards, the banks and the terminals are on the Missouri side of State Line Road; many of the people who work in them live on the Kansas side. Topeka says the city should be one, and Kansan."
+icon = "GFX_goal_generic_improve_relations"
+x = 106
+y = 1
+requires = ["dsa_a_sovereign_state"]
+filters = ["POLITICAL"]
+ai = 10
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_mso_kansas_city_compact"
+name = "A Kansas City Compact"
+desc = "Offer Topeka a compact: a joint terminal and stockyards commission for both Kansas Cities, open passage across State Line Road, and the line left where it is."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 105
+y = 2
+requires = ["dsa_mso_one_city_two_states"]
+exclusive = ["dsa_mso_state_line_holds"]
+filters = ["POLITICAL"]
+available = """
+country_exists = KNS
+NOT = { has_war_with = KNS }
+NOT = { has_global_flag = dsa_dsp_kansas_city_settled }
+"""
+ai = 10
+reward = """
+KNS = { country_event = { id = dsa_mso.9 days = 1 } }
+custom_effect_tooltip = dsa_tt_mso_offer_kns
+"""
+
+[[focus]]
+id = "dsa_mso_state_line_holds"
+name = "State Line Road Holds"
+desc = "Kansas City is Missouri's and will stay so. Dig in along State Line Road and let Topeka see it."
+icon = "GFX_goal_generic_fortify_city"
+x = 107
+y = 2
+requires = ["dsa_mso_one_city_two_states"]
+exclusive = ["dsa_mso_kansas_city_compact"]
+filters = ["WAR_SUPPORT"]
+ai = 4
+reward = """
+add_war_support = 0.03
+if = {
+	limit = { 1091 = { is_owned_and_controlled_by = ROOT } }
+	1091 = { add_building_construction = { type = bunker level = 2 province = 10717 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_mso_the_bootheel"
+name = "The Bootheel"
+desc = "The Bootheel is Missouri's because a planter lobbied to be left out of Arkansas Territory a century ago. Little Rock has never thought much of the arrangement, and the cotton country on both sides of the line is one country."
+icon = "GFX_goal_generic_improve_relations"
+x = 110
+y = 1
+requires = ["dsa_a_sovereign_state"]
+filters = ["POLITICAL"]
+ai = 10
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_mso_bootheel_commission"
+name = "A Bootheel Boundary Commission"
+desc = "Offer Arkansas a boundary commission that confirms the line as it stands, with free passage for the cotton and the gins on both sides of it."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 109
+y = 2
+requires = ["dsa_mso_the_bootheel"]
+exclusive = ["dsa_mso_garrison_bootheel"]
+filters = ["POLITICAL"]
+available = """
+country_exists = ARK
+NOT = { has_war_with = ARK }
+NOT = { has_global_flag = dsa_dsp_bootheel_settled }
+"""
+ai = 4
+reward = """
+ARK = { country_event = { id = dsa_mso.12 days = 1 } }
+custom_effect_tooltip = dsa_tt_mso_offer_ark
+"""
+
+[[focus]]
+id = "dsa_mso_garrison_bootheel"
+name = "Garrison the Bootheel"
+desc = "The 140th Infantry's home is Caruthersville, in the heart of the Bootheel. Give the regiment works along the Arkansas line."
+icon = "GFX_goal_generic_defence"
+x = 111
+y = 2
+requires = ["dsa_mso_the_bootheel"]
+exclusive = ["dsa_mso_bootheel_commission"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = """
+army_experience = 5
+if = {
+	limit = { 1095 = { is_owned_and_controlled_by = ROOT } }
+	1095 = { add_building_construction = { type = bunker level = 2 province = 4449 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_mso_st_louis_bridges"
+name = "The St. Louis Bridges"
+desc = "Eads's bridge and the others carry the coal, the steel and the workers between St. Louis and the Illinois shore. Agree the tolls and the traffic with Springfield, and both banks gain."
+icon = "GFX_goal_generic_trade"
+x = 106
+y = 3
+requires = ["dsa_mso_one_city_two_states"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 10
+reward = """
+if = {
+	limit = { country_exists = ILL }
+	ILL = { add_opinion_modifier = { target = ROOT modifier = dsa_mso_st_louis_bridges_op } }
+}
+if = {
+	limit = { 1094 = { is_owned_and_controlled_by = ROOT } }
+	1094 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_mso_down_the_river"
+name = "Down the River"
+desc = "The Bootheel and the river towns trade south, with Memphis, the Kentucky shore and the Arkansas cotton country. Send envoys down the river."
+icon = "GFX_goal_generic_improve_relations"
+x = 110
+y = 3
+requires = ["dsa_mso_the_bootheel"]
+filters = ["POLITICAL"]
+ai = 8
+reward = """
+every_country = {
+	limit = {
+		OR = { tag = TEN tag = KTY tag = ARK }
+		exists = yes
+	}
+	add_opinion_modifier = { target = ROOT modifier = dsa_mso_down_the_river_op }
+}
+"""

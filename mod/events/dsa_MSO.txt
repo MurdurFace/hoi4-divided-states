@@ -1,0 +1,371 @@
+add_namespace = dsa_mso
+
+country_event = {
+	id = dsa_mso.1
+	title = dsa_mso.1.t
+	desc = dsa_mso.1.d
+	picture = GFX_report_event_aggressive_farmers
+	is_triggered_only = yes
+	option = {
+		name = dsa_mso.1.a
+		ai_chance = { base = 60 }
+		add_political_power = -50
+		add_stability = 0.02
+		add_to_variable = { var = dsa_mv_farmer_labor value = -3 }
+		clamp_variable = { var = dsa_mv_farmer_labor min = 0 max = 100 }
+		dsa_movements_update_drift = yes
+	}
+	option = {
+		name = dsa_mso.1.b
+		ai_chance = { base = 40 }
+		add_stability = -0.03
+		add_to_variable = { var = dsa_mv_share_our_wealth value = 4 }
+		clamp_variable = { var = dsa_mv_share_our_wealth min = 0 max = 100 }
+		add_to_variable = { var = dsa_mv_farmer_labor value = 4 }
+		clamp_variable = { var = dsa_mv_farmer_labor min = 0 max = 100 }
+		dsa_movements_update_drift = yes
+	}
+}
+
+country_event = {
+	id = dsa_mso.2
+	title = dsa_mso.2.t
+	desc = dsa_mso.2.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_mso.2.a
+		trigger = {
+			NOT = { has_completed_focus = dsa_mso_hold_the_line }
+		}
+		ai_chance = {
+			base = 30
+			modifier = { factor = 10 has_country_flag = dsa_mso_doors_open }
+		}
+		add_stability = -0.03
+		add_political_power = -25
+		add_to_variable = { var = dsa_mv_civil_rights value = 6 }
+		clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+		dsa_movements_update_drift = yes
+	}
+	option = {
+		name = dsa_mso.2.b
+		trigger = {
+			NOT = { has_country_flag = dsa_mso_doors_open }
+		}
+		ai_chance = { base = 70 }
+		add_political_power = -15
+		add_to_variable = { var = dsa_mv_civil_rights value = 4 }
+		clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+		dsa_movements_update_drift = yes
+	}
+}
+
+country_event = {
+	id = dsa_mso.3
+	title = dsa_mso.3.t
+	desc = dsa_mso.3.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = {
+		NOT = { has_government = communism }
+		OR = {
+			has_idea = dsa_mso_boss_in_kansas_city_spirit
+			dsa_machine_active = yes
+		}
+	}
+	option = {
+		name = dsa_mso.3.a
+		ai_chance = {
+			base = 50
+			modifier = { factor = 3 has_government = neutrality }
+			modifier = { factor = 2 has_government = fascism }
+		}
+		add_timed_idea = { idea = dsa_mso_boss_grip_spirit days = 365 }
+		dsa_machine_feed = yes
+	}
+	option = {
+		name = dsa_mso.3.b
+		ai_chance = {
+			base = 50
+			modifier = { factor = 2 has_completed_focus = dsa_mso_nurseryman }
+			modifier = { factor = 0.2 has_government = neutrality }
+		}
+		add_political_power = 25
+		dsa_machine_starve = yes
+	}
+}
+
+country_event = {
+	id = dsa_mso.4
+	title = dsa_mso.4.t
+	desc = dsa_mso.4.d
+	picture = GFX_report_event_generic_ruins
+	is_triggered_only = yes
+	option = {
+		name = dsa_mso.4.a
+		ai_chance = { base = 70 }
+		add_stability = 0.03
+		army_experience = -5
+		add_political_power = -25
+	}
+	option = {
+		name = dsa_mso.4.b
+		ai_chance = { base = 30 }
+		add_stability = -0.04
+		army_experience = 5
+	}
+}
+
+country_event = {
+	id = dsa_mso.5
+	title = dsa_mso.5.t
+	desc = dsa_mso.5.d
+	picture = GFX_report_event_election_vote
+	is_triggered_only = yes
+	trigger = {
+		NOT = { has_government = communism }
+		NOT = { has_government = fascism }
+	}
+	option = {
+		name = dsa_mso.5.a
+		ai_chance = {
+			base = 40
+			modifier = { factor = 2 has_completed_focus = dsa_mso_nurseryman }
+			modifier = { factor = 0 has_country_flag = dsa_mso_rolls_padded }
+		}
+		add_political_power = -50
+		dsa_machine_expose = yes
+	}
+	option = {
+		name = dsa_mso.5.b
+		ai_chance = {
+			base = 40
+			modifier = { factor = 5 has_country_flag = dsa_mso_rolls_padded }
+		}
+		add_timed_idea = { idea = dsa_mso_ghost_vote_spirit days = 365 }
+		dsa_machine_feed = yes
+	}
+	option = {
+		name = dsa_mso.5.c
+		trigger = {
+			NOT = { has_country_flag = dsa_mso_rolls_padded }
+		}
+		ai_chance = { base = 20 }
+		add_stability = -0.05
+		add_popularity = { ideology = democratic popularity = 0.05 }
+	}
+}
+
+country_event = {
+	id = dsa_mso.6
+	title = dsa_mso.6.t
+	desc = dsa_mso.6.d
+	picture = GFX_report_event_gathering_protest
+	is_triggered_only = yes
+	option = {
+		name = dsa_mso.6.a
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.2 has_country_flag = dsa_mso_tenant_security }
+		}
+		add_stability = -0.03
+		add_to_variable = { var = dsa_mv_civil_rights value = 3 }
+		clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+		add_to_variable = { var = dsa_mv_share_our_wealth value = 3 }
+		clamp_variable = { var = dsa_mv_share_our_wealth min = 0 max = 100 }
+		add_to_variable = { var = dsa_mv_communist_left value = 3 }
+		clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+		dsa_movements_update_drift = yes
+	}
+	option = {
+		name = dsa_mso.6.b
+		ai_chance = { base = 50 }
+		add_political_power = -50
+		add_stability = 0.02
+		add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+		clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+		add_to_variable = { var = dsa_mv_business_federation value = -3 }
+		clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+		dsa_movements_update_drift = yes
+	}
+	option = {
+		name = dsa_mso.6.c
+		trigger = {
+			has_country_flag = dsa_mso_tenant_security
+		}
+		ai_chance = { base = 100 }
+		add_political_power = -25
+		add_stability = 0.04
+		add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+		clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+		add_to_variable = { var = dsa_mv_communist_left value = -3 }
+		clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+		dsa_movements_update_drift = yes
+	}
+}
+
+country_event = {
+	id = dsa_mso.7
+	title = dsa_mso.7.t
+	desc = dsa_mso.7.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = {
+		has_government = democratic
+	}
+	option = {
+		name = dsa_mso.7.a
+		ai_chance = {
+			base = 50
+			modifier = { factor = 3 has_completed_focus = dsa_mso_special_prosecutor }
+		}
+		add_political_power = -50
+		add_stability = 0.03
+		add_to_variable = { var = dsa_mv_business_federation value = -3 }
+		clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+		dsa_movements_update_drift = yes
+		dsa_machine_expose = yes
+		dsa_machine_starve = yes
+	}
+	option = {
+		name = dsa_mso.7.b
+		ai_chance = { base = 50 }
+		add_political_power = 50
+		add_stability = -0.03
+		dsa_machine_feed = yes
+	}
+}
+
+country_event = {
+	id = dsa_mso.8
+	title = dsa_mso.8.t
+	desc = dsa_mso.8.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	option = {
+		name = dsa_mso.8.a
+		ai_chance = { base = 50 }
+		add_stability = 0.03
+		add_political_power = -40
+		add_to_variable = { var = dsa_mv_business_federation value = -3 }
+		clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+		dsa_movements_update_drift = yes
+		if = {
+			limit = { country_exists = ILL }
+			ILL = { add_opinion_modifier = { target = ROOT modifier = dsa_mso_coal_ban } }
+		}
+	}
+	option = {
+		name = dsa_mso.8.b
+		ai_chance = { base = 50 }
+		add_stability = -0.03
+		add_to_variable = { var = dsa_mv_business_federation value = 3 }
+		clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+		dsa_movements_update_drift = yes
+	}
+}
+
+country_event = {
+	id = dsa_mso.9
+	title = dsa_mso.9.t
+	desc = dsa_mso.9.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_mso.9.a
+		ai_chance = {
+			base = 50
+			modifier = { factor = 2 has_country_flag = dsa_agenda_survive }
+			modifier = { factor = 0.3 has_country_flag = dsa_agenda_expand }
+			modifier = { factor = 2 is_in_faction_with = MSO }
+			modifier = { factor = 0 has_war_with = MSO }
+		}
+		dsa_dsp_kansas_city_settle = yes
+		set_global_flag = { flag = dsa_dsp_kansas_city_settled value = 1 days = 1095 }
+		add_opinion_modifier = { target = MSO modifier = dsa_mso_kc_compact }
+		MSO = { add_opinion_modifier = { target = ROOT modifier = dsa_mso_kc_compact } }
+		MSO = { country_event = { id = dsa_mso.10 days = 1 } }
+	}
+	option = {
+		name = dsa_mso.9.b
+		ai_chance = { base = 50 }
+		MSO = { country_event = { id = dsa_mso.11 days = 1 } }
+	}
+}
+
+country_event = {
+	id = dsa_mso.10
+	title = dsa_mso.10.t
+	desc = dsa_mso.10.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = dsa_mso.10.a
+		add_stability = 0.02
+	}
+}
+
+country_event = {
+	id = dsa_mso.11
+	title = dsa_mso.11.t
+	desc = dsa_mso.11.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_mso.11.a
+		add_war_support = 0.02
+	}
+}
+
+country_event = {
+	id = dsa_mso.12
+	title = dsa_mso.12.t
+	desc = dsa_mso.12.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_mso.12.a
+		ai_chance = {
+			base = 50
+			modifier = { factor = 2 has_country_flag = dsa_agenda_survive }
+			modifier = { factor = 0.3 has_country_flag = dsa_agenda_expand }
+			modifier = { factor = 2 is_in_faction_with = MSO }
+			modifier = { factor = 0 has_war_with = MSO }
+		}
+		dsa_dsp_bootheel_settle = yes
+		set_global_flag = { flag = dsa_dsp_bootheel_settled value = 1 days = 1095 }
+		add_opinion_modifier = { target = MSO modifier = dsa_mso_bootheel_commission_op }
+		MSO = { add_opinion_modifier = { target = ROOT modifier = dsa_mso_bootheel_commission_op } }
+		MSO = { country_event = { id = dsa_mso.13 days = 1 } }
+	}
+	option = {
+		name = dsa_mso.12.b
+		ai_chance = { base = 50 }
+		MSO = { country_event = { id = dsa_mso.14 days = 1 } }
+	}
+}
+
+country_event = {
+	id = dsa_mso.13
+	title = dsa_mso.13.t
+	desc = dsa_mso.13.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = dsa_mso.13.a
+		add_stability = 0.02
+	}
+}
+
+country_event = {
+	id = dsa_mso.14
+	title = dsa_mso.14.t
+	desc = dsa_mso.14.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_mso.14.a
+		add_war_support = 0.02
+	}
+}

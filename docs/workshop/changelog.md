@@ -88,6 +88,10 @@ Paste the newest entry into the Workshop change notes box when uploading.
   halls inherit his Farmer-Labor state, while the Mesabi ore is leased, seized or left to the steel trust.
 - Montana has its own tree: Ayers, Wheeler, Ford, Thorkelson or Dunne decide what to do about the Anaconda Company,
   while the state builds Fort Peck dam itself and settles with the tribes or sells off their land.
+- Missouri has its own focus tree: Stark or Pendergast's Organization after Park, the Bootheel croppers and Gaines,
+  the St. Louis plants and Lambert Field, and the Missouri Valley Pact with offers to settle Kansas City and the Bootheel.
+- Oklahoma has its own focus tree: Marland's statehouse war ending with Lee, Murray or worse, proration by compact or
+  decree, the colour line and the Five Tribes, the Dust Bowl, Fort Sill's guns and free bridges on the Red River.
 
 ## 0.9.0 - people and politics
 
