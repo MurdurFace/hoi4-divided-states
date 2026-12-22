@@ -95,7 +95,7 @@ in 1938 and did not reunify; the legitimacy falls left open in 0.7 are explained
 
 Six branches merged into `dev/0.9.0` on 21 December 2026 (characters, events, the left's road and movements in
 politics, bloc charters, Georgia's tree, Ohio's tree), none tested in game yet. Still to build: the secession
-movements and the balance questions moved from 0.8, and the last four governor portraits.
+movements and the balance questions moved from 0.8.
 
 - **Real leaders after a change of government**, for every state and ideology, from the dossiers (standards section
   8). Today the game invents them. This is the largest research task left: leaders, about six advisors and three to
@@ -108,7 +108,10 @@ movements and the balance questions moved from 0.8, and the last four governor p
 - **Bloc charters** ([design/blocs.md](design/blocs.md) section 7.2): articles a founder chooses (customs union,
   joint Guard command, shared currency, mutual defence), and the remaining fault lines (a larger neighbour's pull,
   resources).
-- **The last four governor portraits.**
+- **Governor portraits**: South Carolina (Johnston) and Arizona (Moeur) added on
+  `claude/dev-0-9-portraits-7a654c`. Connecticut (Wilbur Cross) has none: Commons holds only CC BY-SA and CC BY
+  photographs of him and the Library of Congress has none, so he keeps the generic portrait until a public-domain
+  one turns up.
 - **Georgia's and Ohio's trees** (Talmadge; the Columbus Restoration). Georgia's is designed in
   [design/GRG_tree.md](design/GRG_tree.md) and built on `claude/dev-0-9-grg-tree-193ea0`, untested in game.
 

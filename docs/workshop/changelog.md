@@ -74,6 +74,9 @@ Paste the newest entry into the Workshop change notes box when uploading.
   Robins, LeMay and Orville Wright in the staff; Hard, Light, Beightler and Eichelberger as generals.
 - Six Ohio events: the Akron sit-down, the Black Legion exposed, the Great Lakes Exposition, the November 1936
   election, the 1937 flood and Little Steel. Ohio starts with a fourth spirit, The Night Riders of Lima.
+- South Carolina's governor, Olin Johnston, and Arizona's, B. B. Moeur, now have their portraits, from
+  public-domain photographs (a Harris & Ewing portrait and Who's Who in Arizona, 1913). Connecticut's Wilbur Cross is
+  the only starting governor still without one: no free photograph of him has been found.
 
 ## 0.8.0 - Washington and its neighbours
 

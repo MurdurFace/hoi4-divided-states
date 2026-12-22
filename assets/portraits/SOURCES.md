@@ -6,6 +6,7 @@ Downloaded from Wikimedia Commons by tools/import_portraits.py. Public domain on
 | --- | --- | --- | --- |
 | ALA | Bibb Graves | [Bibb Graves.jpg](https://commons.wikimedia.org/wiki/File:Bibb_Graves.jpg) | Public domain |
 | ARK | J. Marion Futrell | [Junius Marion Futrell.jpg](https://commons.wikimedia.org/wiki/File:Junius_Marion_Futrell.jpg) | Public domain |
+| ARZ | B. B. Moeur | [Benjamin Baker Moeur (Arizona Governor).jpg](https://commons.wikimedia.org/wiki/File:Benjamin_Baker_Moeur_(Arizona_Governor).jpg) | Public domain |
 | CAL | Frank F. Merriam | [Frank F. Merriam, 1924.jpg](https://commons.wikimedia.org/wiki/File:Frank_F._Merriam,_1924.jpg) | Public domain |
 | CLR | Edwin C. Johnson | [Edwin Johnson.jpg](https://commons.wikimedia.org/wiki/File:Edwin_Johnson.jpg) | Public domain |
 | DEL | C. Douglass Buck | [C. Douglass Buck.jpg](https://commons.wikimedia.org/wiki/File:C._Douglass_Buck.jpg) | Public domain |
@@ -39,6 +40,7 @@ Downloaded from Wikimedia Commons by tools/import_portraits.py. Public domain on
 | ORE | Charles H. Martin | [Charles Henry Martin, 9-14-23 LCCN2016847949 (cropped).jpg](https://commons.wikimedia.org/wiki/File:Charles_Henry_Martin,_9-14-23_LCCN2016847949_(cropped).jpg) | Public domain |
 | PEN | George H. Earle III | [EARLE, GEORGE H. GOVERNOR LCCN2016862736 Trim.jpg](https://commons.wikimedia.org/wiki/File:EARLE,_GEORGE_H._GOVERNOR_LCCN2016862736_Trim.jpg) | Public domain |
 | RIS | Theodore F. Green | [Theodore Green.jpg](https://commons.wikimedia.org/wiki/File:Theodore_Green.jpg) | Public domain |
+| SCA | Olin D. Johnston | [JOHNSTON, OLIN D. GOVERNOR LCCN2016862698 (cropped).jpg](https://commons.wikimedia.org/wiki/File:JOHNSTON,_OLIN_D._GOVERNOR_LCCN2016862698_(cropped).jpg) | Public domain |
 | SDK | Tom Berry | [Tom Berry.jpg](https://commons.wikimedia.org/wiki/File:Tom_Berry.jpg) | Public domain |
 | TEN | Hill McAlister | [Hill McAlister.jpg](https://commons.wikimedia.org/wiki/File:Hill_McAlister.jpg) | Public domain |
 | TEX | James V. Allred | [James V. Allred, 1934.jpg](https://commons.wikimedia.org/wiki/File:James_V._Allred,_1934.jpg) | Public domain |
