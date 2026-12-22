@@ -23,10 +23,11 @@ in every state**, seeded from the dossiers, and the strengths change every month
   "Movements" modifier on the country.
 - **Demands for power.** A movement with a ruling ideology (Share Our Wealth and Social Justice: non-aligned; the
   far right and the veterans' leagues: fascist; the Communist left: communist; Farmer-Labor and production for use:
-  democratic) that reaches 75 in a state whose government is of another ideology has a one-in-ten chance each month
+  democratic) that reaches 60 in a state whose government is of another ideology has a one-in-ten chance each month
   of demanding power. The government concedes (the ruling party changes) or refuses (stability falls by 10% and the
-  movement loses 15). A human player always decides. The far right and the Communist left demand at 55, because
-  across two 0.6 observer runs neither passed about 58 and no demand ever fired.
+  movement loses 15). A human player always decides. The far right and the Communist left demand at 45. Until
+  0.9 the thresholds were 75 and 55, and no demand fired in four runs: outside states already ruled by their
+  ideology, the strongest such movements peaked at about 62, and the far right at 50.
 
 ## What a government can do
 

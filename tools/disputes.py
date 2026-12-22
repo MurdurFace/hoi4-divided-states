@@ -628,7 +628,8 @@ def build(c) -> None:
             option(f"{ns}.{e + 1}.b", "base = 20", f"FROM = {{ country_event = {{ id = {ns}.{e + 3} }} }}"),
             # Giving way, backing down and accepting compacts were lowered after the eighth observer run: in 1939 and
             # 1940 most reopened disputes were given up within hours of the claim, and only two of ten became wars.
-            option(f"{ns}.{e + 1}.c", "base = 5 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.5 } } " + MEEK,
+            # Lowered again, 5 to 3, after the second 0.9 run, where twelve claims were given up outright.
+            option(f"{ns}.{e + 1}.c", "base = 3 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.5 } } " + MEEK,
                    vs(did, lambda us, them, did=did: win(did, them, us))),
             # Answer the claim by sending it to Washington, when both sides recognise it. Most 1936 claims were given
             # way to within days in the second 0.6 run, before anyone thought of arbitration.
@@ -649,7 +650,9 @@ def build(c) -> None:
                    "modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } }",
                    vs(did, lambda us, them, did=did: press(did, us, them)),
                    f"add_timed_idea = {{ idea = {STANDOFF} days = 365 }}"),
-            option(f"{ns}.{e + 2}.b", "base = 15 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.6 } } " + MEEK, vs(did, lambda us, them, did=did: win(did, them, us)))]))
+            # Pulling back was base 15 until the second 0.9 run, where 16 of 26 standoffs ended that way and dispute
+            # wars stayed below two a year.
+            option(f"{ns}.{e + 2}.b", "base = 8 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.6 } } " + MEEK, vs(did, lambda us, them, did=did: win(did, them, us)))]))
         c.loc += [f' {ns}.{e + 2}.t: "{n}: Guard on the Line"',
                   f' {ns}.{e + 2}.d: "[From.GetNameDefCap] has sent its Guard to the border over {n.removeprefix("The ")}. '
                   f'Our officers on the spot ask for orders. If we hold, this may come to shooting."',
