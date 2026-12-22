@@ -97,4 +97,19 @@ dsa_capitol_category = {
 			modifier = { add = 3 NOT = { has_political_power > 25 } has_stability > 0.55 }
 		}
 	}
+	dsa_call_in_favors = {
+		icon = generic_political_discourse
+		available = { custom_trigger_tooltip = { tooltip = dsa_call_in_favors_tt OR = { AND = { has_government = democratic democratic > 0.45 } AND = { has_government = neutrality neutrality > 0.45 } AND = { has_government = fascism fascism > 0.45 } AND = { has_government = communism communism > 0.45 } } } NOT = { has_country_flag = dsa_favors_called } }
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			add_political_power = 50
+			add_popularity = { ideology = ROOT popularity = -0.05 }
+			hidden_effect = { set_country_flag = { flag = dsa_favors_called days = 180 value = 1 } log = "DSA-LOG [GetDateText] favors called in by [ROOT.GetTag]" }
+		}
+		ai_will_do = {
+			base = 0
+			modifier = { add = 3 NOT = { has_political_power > 25 } OR = { AND = { has_government = democratic democratic > 0.65 } AND = { has_government = neutrality neutrality > 0.65 } AND = { has_government = fascism fascism > 0.65 } AND = { has_government = communism communism > 0.65 } } }
+		}
+	}
 }
