@@ -98,3 +98,17 @@ Settled on 22 December 2026 and recorded in [standards.md](standards.md) section
 
 1.0 is ready when the scorer passes over five runs to 1945, the multiplayer list is ticked, and
 `python3 tools/release.py` says READY with the version raised. A target that fails is either fixed, or changed in its own document with the reason.
+
+## What to look at in run 1.0a
+
+New in 1.0.1 and never run in the game. Each leaves a `DSA-LOG` line in game.log unless noted.
+
+- **Regiments:** "regiment raised by". AI armies should not swell. Compare armies in 1941 with run 0.10g.
+- **Volunteers and legislature:** "volunteers called by" should show a number of men above 2,000; "legislature addressed by"
+  should be rare.
+- **Civil Rights:** "rights civil_rights granted / refused / suppressed in". Refusal should be the commonest answer, and
+  suppression should not leave a state better off.
+- **Conquest:** "proclamation of ... begun by", "proclaimed ... by conquest" and "delegates seated by". One or two in a run
+  is plenty. If none appear, look first at whether any state holds enough regions.
+- **Focus spirits (no log line):** political power in 1940 against 0.10g. The growing spirits can add 15%.
+- **The Philippines** and whether the landless United States still counts as existing (lines starting with those words).
