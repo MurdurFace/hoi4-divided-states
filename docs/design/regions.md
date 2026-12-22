@@ -713,7 +713,7 @@ the loser of a war gives up its own region. Where the build differs from the tab
 Settled on 2026-12-21.
 
 1. **Texas and California get five regions.** Every other state keeps the cap of four. California later gained a
-   sixth, the Far North, for the Jefferson movement ([movements.md](movements.md), "Secession movements (0.8)").
+   sixth, the Far North, for the Jefferson movement ([movements.md](movements.md), "Secession movements (0.9)").
 2. **Delaware splits in two at the canal.** Wilmington and New Castle carries both of its disputes.
 3. **Disputes that run both ways get a pair of stakes**, one region per party (Red River, Raton, the Oyster Wars,
    the Savannah, the Ohio line, St. Louis).
@@ -730,8 +730,8 @@ Settled on 2026-12-21.
 
 ## 8. Native nations
 
-Proposed on 2026-12-21; needs its own research pass before anything is built. Facts from general knowledge, not yet
-in a dossier, are marked **(unverified)**.
+Proposed on 2026-12-21. The Navajo nation was built in 0.9 (below, "Built (0.9)"); the rest is design. Facts from
+general knowledge, not yet in a dossier, are marked **(unverified)**.
 
 ### The premise
 
@@ -826,6 +826,45 @@ they leave for the design, none decided:
   since New York tried to take control of the Six Nations in 1930 and Canada had replaced the Grand River council
   in 1924 [NYK] section 13. The territories are too small for a region.
 
+### Built (0.9, untested in game)
+
+**The Navajo nation (DIN)** is a nation at start, tier 5, with no home bloc and the agenda to survive
+([data/nations.toml](../../data/nations.toml), [data/blocs.toml](../../data/blocs.toml)).
+
+- **Map.** Two regions drawn by province on the reservation, not by county ([DIN] section 12), states 1219 and 1220 in
+  [data/splits.toml](../../data/splits.toml). *Navajo Country* (Arizona) is provinces 7821 and 10573: the Tuba City
+  and Western Navajo country of north-eastern Coconino, and the Chinle, Kayenta and Canyon de Chelly country of the
+  north-east corner; its victory point at 10573 is named Fort Defiance, which lies on the province's southern edge.
+  *Eastern Navajo* (New Mexico) is province 10645, the San Juan basin around Shiprock with the Eastern Navajo
+  checkerboard; one province, as the map has no more there (the other one-province regions are listed in section 5's
+  "Built"). The Northern Plateau keeps Flagstaff, Prescott, Winslow, Holbrook and the Fort Apache country (five
+  provinces); Rio Grande Heartland keeps Gallup's province, Albuquerque and Santa Fe. Positions were found with a
+  latitude and longitude fit on the province centres (it puts Prescott in 1793, Northern Plateau's capital, as it
+  should), not checked on a rendered map.
+- **Figures.** Navajo Country 21,424 people (the 1935 agency count in Arizona [DIN][9]; the counties would overstate
+  it), Eastern Navajo 29,352 (San Juan County and McKinley less Gallup [DIN][46]; a county figure, the agency count
+  for New Mexico was 21,830). Oil: 1 and 2 (Hogback and Rattlesnake), taken from the Northern Plateau's 5, so the
+  total is unchanged. No factories. The Northern Plateau falls to 60,077, Rio Grande Heartland to 156,256.
+- **Left out:** the Utah strip (307 Navajo in 1935 [DIN][9]; province 7818 is south-eastern Utah's Mormon towns), and
+  the Hopi, whose mesas lie at the meeting of 7821, 10573 and the Northern Plateau's 6897. The map cannot hold a Hopi
+  state; the Hopi question stays open and must not be written away ([DIN] section 5).
+- **Government.** Thomas H. Dodge, chairman, stays in office (the lore removes the Collier programme he resigned over
+  [DIN] section 2). Democratic without elections (the council was appointed until 1938 [DIN][21]); names by
+  government from [DIN] section 10: Navajo Nation, Navajo Council of Headmen, Navajo Provisional Government (no
+  Navajo fascist or communist is invented). Characters ([data/characters/DIN.toml](../../data/characters/DIN.toml)):
+  Thomas Dodge and Chee Dodge as leaders, J. C. Morgan, Henry Taliman and Marcus Kanuho as advisors. The Navajo
+  police are its one unit, a two-battalion detachment (design; their strength is unknown [DIN] section 4).
+- **Spirits** ([data/ideas/start_DIN.toml](../../data/ideas/start_DIN.toml)): The Range Is Failing (removed by Public
+  Works, Farm Relief or the end of the slump, never by a cull), A Council Made in Washington (removed by any political
+  path that settles who governs), The Leases. The shared tree carries it; its own tree, the treaty question and its
+  historical events are not built.
+- **Flag:** a design (red-brown, buff, turquoise disc), drawn by the generator from `flag` in nations.toml; the
+  Navajo flag dates from 1968 [DIN][37].
+
+Not built from this section: the Lakota, Haudenosaunee and Five Tribes as anything but the Sequoyah movement, and the
+treaty question for every state. The Sequoyah movement has Oklahoma's self-government answer as a decision
+(movements.md).
+
 ## 9. Findings from the research pass
 
 Every dossier now has a section 12 with every 1930 county assigned to a region and summed; in every state the sum
@@ -909,11 +948,11 @@ answers; none is decided.
 ## 11. Next steps
 
 1. Settle the findings in section 9.
-2. Design the six new secession movements, each tied to its regions. Drafted in [movements.md](movements.md),
-   "Secession movements (0.8)": Sequoyah keeps the Tulsa and Sequoyah region as drawn (section 8's redraw is not
+2. Design the six new secession movements, each tied to its regions. Built in 0.9 ([movements.md](movements.md),
+   "Secession movements (0.9)"): Sequoyah keeps the Tulsa and Sequoyah region as drawn (section 8's redraw is not
    needed); California gets a sixth region, the Far North, for Jefferson; Montana gets no Absaroka region.
 3. Research the Native nations (section 8): a Navajo dossier first, then the Five Tribes, the Lakota and the
-   Haudenosaunee sections of their states' dossiers.
+   Haudenosaunee sections of their states' dossiers. Done; the Navajo nation was built in 0.9 (section 8, "Built").
 4. Build the dispute stakes first (section 6; built, see there), then the large states (built, see the end of
    section 5), one release, with an observer run after.
 5. Open: no dispute uses Metro East or St. Louis yet; the St. Louis quarrel needs an entry in `data/disputes.toml`.

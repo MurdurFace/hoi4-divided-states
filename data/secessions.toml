@@ -1,0 +1,187 @@
+# Secession movements: the rules and the nations they create (docs/design/movements.md, "Secession movements (0.9)").
+# tools/secessions.py turns this into game script. The movements themselves (name, ideology, regions, grievances,
+# starting strengths) are in data/movements.toml with kind = "secession".
+#
+# [settings]           rates and thresholds; starting values for the observer runs, tuned as described in the design
+# [nations.TAG]        a nation that exists only once a region secedes. Keyed by its tag (checked against base game tags).
+#   movement           the secession movement that creates it
+#   name, adjective    shown in game; names = { democratic, neutrality, fascism, communism } by ruling party
+#   color              map colour [r, g, b]
+#   flag               a design drawn by the generator: field = [r, g, b], then optional bands (horizontal or
+#                      vertical stripes, colours from top or hoist) and disc (a central disc of one colour)
+#   flag_source        where the design comes from, or "design" (not shown in game)
+#   ai_lets_go         false: an AI host never lets the region go (it grants home rule or refuses)
+#   claims             [[nations.TAG.claim]] state, name, requires (states it must own first); added on release or join
+#   [nations.TAG.hosts.HOST]  per host, if that host's region leaves first: capital (a state), leader (a real person or,
+#                      where the record has none, a collective name), ideology (leader sub-ideology), source
+#   retire             characters a host loses when its region leaves (the same person leads the new nation)
+
+[settings]
+earliest_demand = "1937.1.1"   # no demand before this date, the same as coups
+demand_threshold = 50          # strength at which a movement may demand secession (design: 60; see the tuning notes)
+demand_chance = 15             # percent a month
+slump_growth = 0.3             # protest movements, while the host has the Great Collapse or Slump Easing spirit
+recovery_fade = 0.2            # protest movements, once the slump has ended
+neglect = 0.5                  # while the host's stability is below neglect_below
+neglect_below = 0.5
+war = 0.5                      # while the host is at war
+guard_rule = 0.5               # while the host is under martial law or a later step of emergency rule
+lost_dispute = 0.5             # while the host has a lost-dispute spirit
+concession_cost = 50
+concession_amount = 10         # design: 15
+concession_days = 180
+ai_concede_at = 45             # design: 40
+crackdown_cost = 50
+crackdown_amount = 20
+crackdown_stability = 0.03
+crackdown_days = 90
+ai_crackdown_at = 50
+ai_crackdown_stability = 0.6   # the AI cracks down only while its stability is above this
+home_rule_cost = 50
+home_rule_amount = 20          # design: 30
+home_rule_days = 365           # no new demand for this long (design: two years)
+home_rule_modifier_days = 730  # the region's Home Rule modifier lasts this long
+refuse_amount = 15
+refuse_stability = 0.10
+rising_at = 70                 # refused at this strength or more, the region rises (design: 80)
+let_go_stability = 0.05
+newly_independent_days = 730
+divisions = 2                  # militia divisions a released nation starts with
+rising_divisions = 4           # and a rising one
+rising_hold_days = 365         # a rising still holding its region after this long ends in a white peace
+reclaim_after_days = 365       # a host that lost its region may prepare a war goal to take it back after this long
+reclaim_cost = 75
+# AI weights at the demand (docs/design/movements.md, "The demand"):
+ai_home_rule = 60              # x0.3 once home rule has been granted before, x0.5 under 50 political power
+ai_let_go = 10                 # x4 below 35% stability, x4 at war, x4 once home rule has been granted before
+ai_refuse = 35                 # x0.3 when refusing would start a rising
+
+[nations.ABS]
+movement = "absaroka"
+name = "Absaroka"
+adjective = "Absarokan"
+color = [120, 140, 70]
+flag = { field = [40, 88, 62], bands = { horizontal = [[40, 88, 62], [214, 192, 140], [40, 88, 62]] } }
+flag_source = "design: no Absaroka flag is on record, only licence plates [WYO][45]; sage and buff for the range"
+names = { democratic = "State of Absaroka", neutrality = "Absaroka Free State", fascism = "Absaroka National State", communism = "Absaroka Workers' Commonwealth" }
+
+[nations.ABS.hosts.WYO]
+capital = 1202
+leader = "A. R. Swickard"
+ideology = "conservatism"
+source = "Sheridan's street commissioner, around whom the Absaroka movement organised from 1935 and who later styled himself governor [WYO][45][18]; life dates not found."
+
+[nations.ABS.hosts.SDK]
+capital = 1215
+leader = "C. M. Rowe"
+ideology = "conservatism"
+source = "Professor at the South Dakota School of Mines in Rapid City, a prominent backer of Absaroka in the Black Hills [SDK][54]; life dates not found."
+
+[[nations.ABS.claim]]
+state = 1206
+name = "Absaroka's Montana Counties"
+requires = [1215]
+source = "The 1939 map took Big Horn, Powder River, Carter and probably Rosebud counties [MTA][44][62]; settled 21 December 2026 as a grade C claim, pressed only with the Black Hills held."
+
+[nations.JEF]
+movement = "jefferson"
+name = "Jefferson"
+adjective = "Jeffersonian"
+color = [60, 120, 90]
+flag = { field = [30, 96, 60], disc = [222, 184, 70] }
+flag_source = "design: green for the timber country and a gold disc for the mines and the gold pan of the Siskiyous"
+names = { democratic = "State of Jefferson", neutrality = "Free State of Jefferson", fascism = "Jefferson National State", communism = "Jefferson Workers' Commonwealth" }
+
+[nations.JEF.hosts.ORE]
+capital = 1132
+leader = "Gilbert Gable"
+ideology = "conservatism"
+source = "Mayor of Port Orford, who proposed the State of Jefferson in October 1941 [ORE][59]; his death and Pearl Harbor ended the movement in December 1941."
+
+[nations.JEF.hosts.CAL]
+capital = 1174
+leader = "John Childs"
+ideology = "conservatism"
+source = "Judge John Childs of Crescent City, named governor of Jefferson on 4 December 1941 [CAL][88][ORE][59]."
+
+[nations.SEQ]
+movement = "sequoyah"
+name = "Sequoyah"
+adjective = "Sequoyan"
+ai_lets_go = false
+color = [150, 90, 60]
+flag = { field = [32, 60, 120], bands = { horizontal = [[32, 60, 120], [240, 236, 220], [32, 60, 120]] }, disc = [178, 52, 40] }
+flag_source = "design: no flag of the 1905 State of Sequoyah is on record"
+names = { democratic = "State of Sequoyah", neutrality = "Sequoyah Free State", fascism = "Sequoyah National State", communism = "Sequoyah Workers' Commonwealth" }
+
+[nations.SEQ.hosts.OKL]
+capital = 1120
+leader = "Roley Canard"
+ideology = "liberalism"
+source = "Of Wetumka, principal chief of the Muscogee (Creek) Nation 1935 to 1939 and again in the 1940s [OKL][83][84], one of the three leaders the dossier names for a revived Sequoyah [OKL] section 13. W. W. Hastings died in April 1938 and Ben Dwight's Choctaw Nation lies outside the region."
+
+[[nations.SEQ.claim]]
+state = 1096
+name = "The Choctaw and Chickasaw Nations"
+requires = []
+source = "The Choctaw and Chickasaw lands stay in Red River Country, where the 1931 bridge war was fought [OKL][51]; a grade C claim on independence (docs/design/movements.md)."
+
+[nations.IRR]
+movement = "iron_range"
+name = "Range Commonwealth"
+adjective = "Range"
+color = [150, 40, 40]
+flag = { field = [168, 28, 32], bands = { horizontal = [[168, 28, 32], [168, 28, 32], [70, 70, 76]] } }
+flag_source = "design: the red of the halls over the grey of the ore"
+names = { democratic = "Range Republic", neutrality = "Range Free State", fascism = "Range National State", communism = "Range Commonwealth" }
+
+[nations.IRR.hosts.MIN]
+capital = 1189
+leader = "The Range Committee"
+ideology = "marxism"
+source = "design: no leader is on record for a movement that did not exist [MIN] section 12, so a collective name (docs/standards.md section 8)."
+
+[nations.EGT]
+movement = "egypt"
+name = "Egypt"
+adjective = "Egyptian"
+color = [200, 160, 70]
+flag = { field = [214, 176, 84], bands = { vertical = [[24, 44, 96], [214, 176, 84], [214, 176, 84]] } }
+flag_source = "design: the flag must tell it apart from the base game's Egypt (settled 21 December 2026); river blue and coalfield gold"
+names = { democratic = "State of Egypt", neutrality = "Free State of Egypt", fascism = "Egyptian National State", communism = "Egyptian Workers' Commonwealth" }
+retire = ["dsa_ill_john_stelle"]
+
+[nations.EGT.hosts.ILL]
+capital = 1163
+leader = "John H. Stelle"
+ideology = "moderatism"
+source = "Born 10 August 1891, died July 1962; of McLeansboro in Hamilton County, inside Egypt; wounded First World War captain, American Legion organiser, state treasurer 1935 to 1937, the downstate veterans' candidate [ILL][43]."
+
+[nations.NYC]
+movement = "free_city"
+name = "Free City of New York"
+adjective = "New Yorker"
+ai_lets_go = false
+color = [40, 70, 150]
+flag = { field = [255, 255, 255], bands = { vertical = [[0, 56, 168], [255, 255, 255], [238, 118, 35]] } }
+flag_source = "the city's blue, white and orange flag of 1915 (general knowledge, unverified in the dossier), without the seal"
+names = { democratic = "Free City of New York", neutrality = "Free State of Tri-Insula", fascism = "Tri-Insula", communism = "Tri-Insula Commune" }
+retire = ["dsa_nyk_fiorello_la_guardia"]
+
+[nations.NYC.hosts.NYK]
+capital = 1151
+leader = "Fiorello H. La Guardia"
+ideology = "liberalism"
+source = "Mayor of New York City from 1 January 1934 at the head of the Fusion government [NYK][20]. The non-democratic names follow Fernando Wood's proposed free city of 1861, Tri-Insula [NYK][33][34]."
+
+# A settlement: a one-time decision for the host that answers the movement's grievance (docs/design/movements.md).
+[nations.SEQ.settlement]
+host = "OKL"
+name = "Recognise the Tribal Governments"
+desc = "Restore the councils of the Cherokee, Muscogee and the other nations within Oklahoma, with their own courts and a say over their land: the first answer of the OKL dossier's Sequoyah question. The oil men and the county courts that live on probate will not forgive it."
+cost = 75
+amount = 20
+effect = "add_stability = -0.03"
+ai = 2
+ai_at = 40
+source = "The OKL dossier's 'Sequoyah Reborn or Refused' proposal: recognise tribal governments within Oklahoma, allow a separate Sequoyah, or refuse [OKL] section 10; probate in the county courts [OKL][73][102]."

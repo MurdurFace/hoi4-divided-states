@@ -18,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import content  # noqa: E402
 import forces  # noqa: E402
 import guard  # noqa: E402
+import secessions  # noqa: E402
 import splits  # noqa: E402
 from common import (  # noqa: E402
     DATA, IDEOLOGIES, MANIFEST, MOD, ROOT, VANILLA_TAGS,
@@ -406,10 +407,12 @@ def main() -> None:
         loc += [f' {tag}: "{name}"', f' {tag}_DEF: "{name}"', f' {tag}_ADJ: "{adj}"',
                 f' {tag}_{prefix.upper()}_BOOKMARK_DESC: "{name} stands alone. The Union is gone, and every former state must find its own way."']
 
-        # Flags: the 1936 flag from assets/flags/ (tools/import_flags.py), or a placeholder if there is none.
+        # Flags: the 1936 flag from assets/flags/ (tools/import_flags.py); a nation with no flag on record draws its
+        # `flag` design (as data/secessions.toml does, tools/secessions.py); otherwise a placeholder.
         for sub, (w, h) in FLAG_SIZES.items():
             art = ROOT / "assets" / "flags" / sub / f"{tag}.tga"
-            emit(f"gfx/flags/{sub}{tag}.tga", art.read_bytes() if art.exists() else tga(w, h, placeholder_flag(n["color"])))
+            pixel = secessions.flag_pixel(n["flag"], w / h) if n.get("flag") else placeholder_flag(n["color"])
+            emit(f"gfx/flags/{sub}{tag}.tga", art.read_bytes() if art.exists() else tga(w, h, pixel))
 
         if any_featured and not n.get("featured"):
             continue  # still playable by clicking it on the map
