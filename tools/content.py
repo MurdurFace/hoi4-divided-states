@@ -93,7 +93,7 @@ SCRIPT_WORDS = {
     "add_namespace", "title", "desc", "picture", "is_triggered_only", "ratio", "idea", "generator",
     "regiments", "infantry", "x", "y", "division", "owner",   # division_template and create_unit
     # decision and event structure, and parameters of documented effects
-    "chance", "min", "max", "cost", "days_re_enable", "days_remove", "fire_only_once", "icon", "visible", "available",
+    "chance", "min", "max", "cost", "days_re_enable", "days_remove", "cancel_trigger", "on_map_mode", "state_target", "target_array", "target_root_trigger", "target_trigger", "fire_only_once", "icon", "visible", "available",
     "allowed", "complete_effect", "remove_effect", "ai_will_do", "immediate", "option", "flag", "compare",
     "transfer_troops", "targeted_alliance", "enemy", "hostility_reason",   # annex_country and add_to_war
     "country", "relation", "active",   # diplomatic_relation
@@ -774,6 +774,8 @@ class Content:
         charters.build(self)
         import federation
         federation.build(self)
+        import proclaim
+        proclaim.build(self)
         import politics
         politics.build(self)
         import strikes

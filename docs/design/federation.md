@@ -49,6 +49,14 @@ every 270 days rather than a year, and a state in the Compact after 1940, or one
 
 The leader keeps its own flag under the new name until a federation has one of its own.
 
+**By conquest (1.0.1, untested in game).** From 1938 a state that owns three fifths of a league's home regions, and at least
+one more than any one state began with, can **Proclaim** that league's nation without asking anyone (`[proclaim]` in the data
+file, `tools/proclaim.py`). Only a state whose home or second league it is can do so, so two can never proclaim the same one.
+It costs 150 political power, takes 180 days at peace, and costs 10% stability on the day and two years of Proclaimed, Not
+Ratified. It brings no cores. Those follow region by region with **Seat the Delegates**, once a region has 35 compliance: 40
+political power, 60 days and 2% stability each. A federation formed by consent can seat delegates in regions it takes too.
+Consent stays the better way: 100 political power for the whole league, cores at once, and the members' armies.
+
 ## 4. A giant among the states
 
 A **giant** holds at least three more regions than it started with, counted from the map each month. It stops being one
