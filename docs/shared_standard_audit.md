@@ -1,7 +1,10 @@
 # Shared-tree standard: audit
 
 The standard is in [roadmap.md](roadmap.md), "The shared-tree standard". This file records where the forty states
-on the shared tree stood on 22 December 2026 and what is left. The live picture comes from the tool:
+then on the shared tree stood on 22 December 2026 and what is left. Fourteen of them (Alabama, Indiana, Kentucky,
+Massachusetts, Minnesota, Missouri, Montana, New Jersey, Oklahoma, Tennessee, Utah, Washington, West Virginia and
+Wisconsin) got their own trees the same day and have left the tool's list, so 26 remain. The rows below for those
+states are kept as a record of the research. The live picture comes from the tool:
 
 ```
 python3 tools/audit_shared.py          # every state, in full
@@ -10,8 +13,8 @@ python3 tools/audit_shared.py IOW NHA  # chosen states
 ```
 
 The states with their own tree are left out: Texas, Louisiana, Georgia, Ohio, New York, Pennsylvania, Illinois and
-Michigan, Washington's Federal District, and California and Virginia, whose trees were being built on other
-branches (the tool's `IN_PROGRESS` list; take them out of it once their trees land, since a tree file is enough).
+Michigan, California, Virginia, Washington's Federal District and the fourteen above. A state whose tree is still being
+built on another branch can go in the tool's `IN_PROGRESS` list.
 Alaska and the Navajo are in, as generated nations on the shared tree.
 
 ## What counts
@@ -34,9 +37,10 @@ they stay met. Advisors, chiefs and generals are reported only.
 
 **No hard gaps and no unexplained soft gaps.** This pass added:
 
-- West Virginia's fascist leader, George E. Deatherage (a late arrival; his St. Albans residence in 1936 rests on a
+- West Virginia's fascist leader, George E. Deatherage (a late arrival; dropped at the merge, as West Virginia's own tree gives that path to the State Authority; his St. Albans residence in 1936 rests on a
   search summary, WVA section 2, marked unverified there).
 - Kentucky's communist leader, the Communist Party of Kentucky, a collective name after the real state party.
+  Dropped at the merge: Kentucky's own tree has the Miners' and Farmers' Council.
 - Three Navajo advisors: Sam Ahkeah, Roy Kinsel and Annie Dodge Wauneka (from 1946, a design judgement).
 - Events: Delaware 4 and the Navajo 4, from none; New Hampshire and Rhode Island 4 each, from two.
 - `[no_leader]` reasons for 31 parties in 25 states, and `[short]` reasons for 12 states.
