@@ -25,12 +25,12 @@ Built on four branches and merged into `dev/0.7.0` on 21 December 2026, none tes
 | Work | Branch | Design |
 | --- | --- | --- |
 | Large states split into regions; dispute stakes cut out of the map as regions | `claude/dev-0-7-0-8bfab5` | [design/regions.md](design/regions.md) |
-| Six secession movements (Absaroka, Jefferson, Sequoyah, Iron Range, Egypt, New York City) and the Navajo as a nation, designed only, not built; Native research | same | [design/movements.md](design/movements.md), regions.md section 8 |
+| Six secession movements (Absaroka, Jefferson, Sequoyah, Iron Range, Egypt, New York City) and the Navajo as a nation, designed only, not built (moved to 0.8); Native research | same | [design/movements.md](design/movements.md), regions.md section 8 |
 | Consolidation: wars settle disputes, defeat accumulates from 1940, the Compact stands aside from members' border wars, admission to the Union by consent | `claude/dev-0-7-consolidation-2c1237` | dynamics.md section 12 |
 | The first unique tree: Texas, and `shared_focus` support in the generator | `claude/dev-0-7-texas-tree-b7fce7` | design/TEX_tree.md |
 | Mexico and Canada research (dossiers and a foreign disputes design, nothing built) | `claude/dev-0-7-mexico-canada-f00503` | design/foreign.md |
 
-**Targets:** zero to two secessions per run; some annexation or subjugation after 1940 but no state holding more than a
+**Targets:** some annexation or subjugation after 1940 but no state holding more than a
 quarter of the lower 48 by 1945; dispute wars still two to three a year; the Compact no longer turning border wars
 continental; the world-war fronts between states in the Allies and the Axis kept in check.
 
@@ -50,7 +50,7 @@ ended those too.
 
 **Against the targets, after 0.7c:**
 - **Secessions:** not testable. The six secession movements are designed ([design/movements.md](design/movements.md),
-  "Secession movements") but were never built, so 0.7 has none.
+  "Secession movements") but were never built, so 0.7 has none. Moved to 0.8, with the target.
 - **Subjugation after 1940:** met, three subjects; no state near a quarter of the lower 48.
 - **Dispute wars:** six in 1937, then three, two, none, two, none, none. Below target after 1940, because a war
   settles its dispute for good for the winner and the loser waits five years, and most other disputes end in a compact.
@@ -72,6 +72,9 @@ ended those too.
   they are out of power, so demands for power can happen; Washington's legitimacy pace against FED.md section 7's
   targets (the AI reunifying in under 5 percent of games).
 - **Louisiana's tree** (the Long machine and Share Our Wealth).
+- **The secession movements and the Navajo**, moved from 0.7, where they were designed but never built
+  ([design/movements.md](design/movements.md), "Secession movements"; regions.md section 8). Target: zero to two
+  secessions per observer run.
 
 ## 0.9: people and politics
 
