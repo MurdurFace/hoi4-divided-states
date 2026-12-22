@@ -1,0 +1,330 @@
+# Events for Washington (data/focus/FED.toml; docs/design/FED_tree.md), cited to docs/research/us/FED.md as [FED n].
+# FROM is the country that sent the event. Events sent to another nation give its player the choice; ai_chance only
+# steers the AI. Events 6 to 10 are fired by tools/washington.py's decisions and monthly check.
+
+namespace = "dsa_fed"
+
+# ---- The succession crisis, 8 February 1936 (FED.md section 10, questions 1 and 4) ----
+
+[[on_action]]
+hook = "on_startup"
+effect = """
+if = { limit = { country_exists = FED } FED = { country_event = { id = dsa_fed.1 days = 38 } } }
+"""
+
+[[event]]
+n = 1
+title = "The Acting President Is Dead"
+desc = "Charles Curtis died this morning of a heart attack, five weeks after taking the oath as Acting President of a Union that most of the continent says no longer exists. The Act of 1886 names the Secretary of State as his successor; the Chief Justice has been asked to preside over a caretaker council; General Craig's staff have drawn up orders for a military administration. And in the streets the veterans' and federal workers' councils are meeting, while men from the old plot of 1934 are calling at a general's house."
+picture = "GFX_report_event_generic_funeral"
+
+[[event.option]]
+name = "The Act of 1886: the Secretary of State takes the oath."
+ai_chance = 80
+effect = """
+kill_country_leader = yes
+set_country_flag = dsa_fed_path_constitutional
+set_politics = { ruling_party = democratic elections_allowed = no }
+recruit_character = dsa_fed_henry_stimson
+promote_character = dsa_fed_henry_stimson
+"""
+
+[[event.option]]
+name = "Ask the Chief Justice to preside over a caretaker council."
+ai_chance = 10
+effect = """
+kill_country_leader = yes
+set_country_flag = dsa_fed_path_constitutional
+set_country_flag = dsa_fed_hughes_council
+set_politics = { ruling_party = democratic elections_allowed = no }
+recruit_character = dsa_fed_charles_evans_hughes
+promote_character = dsa_fed_charles_evans_hughes
+add_to_variable = { var = dsa_fed_legitimacy value = 5 }
+clamp_variable = { var = dsa_fed_legitimacy min = 0 max = 100 }
+add_timed_idea = { idea = dsa_fed_caretaker_council_spirit days = 365 }
+"""
+
+[[event.option]]
+name = "General Craig declares a military administration."
+ai_chance = 8
+effect = """
+kill_country_leader = yes
+set_country_flag = dsa_fed_path_army
+set_country_flag = dsa_fed_military_rule
+add_popularity = { ideology = neutrality popularity = 0.15 }
+set_politics = { ruling_party = neutrality elections_allowed = no }
+promote_character = dsa_fed_malin_craig
+add_stability = 0.05
+"""
+
+[[event.option]]
+name = "The councils take the city."
+ai_chance = 1
+effect = """
+kill_country_leader = yes
+set_country_flag = dsa_fed_path_commune
+set_country_flag = dsa_fed_no_compact
+add_popularity = { ideology = communism popularity = 0.25 }
+set_politics = { ruling_party = communism elections_allowed = no }
+recruit_character = dsa_fed_washington_council
+promote_character = dsa_fed_washington_council
+add_stability = -0.10
+"""
+
+[[event.option]]
+name = "The plotters find their general."
+ai_chance = 1
+effect = """
+kill_country_leader = yes
+set_country_flag = dsa_fed_path_directorate
+add_popularity = { ideology = fascism popularity = 0.25 }
+set_politics = { ruling_party = fascism elections_allowed = no }
+recruit_character = dsa_fed_george_van_horn_moseley
+promote_character = dsa_fed_george_van_horn_moseley
+add_to_variable = { var = dsa_fed_legitimacy value = -10 }
+clamp_variable = { var = dsa_fed_legitimacy min = 0 max = 100 }
+add_stability = -0.10
+"""
+
+# ---- Cable Manila (FED.md section 10, question 2; MacArthur in Manila from October 1935 [FED 10]) ----
+
+[[event]]
+n = 2
+title = "MacArthur Comes Home"
+desc = "General MacArthur has answered the War Department's cable and come home from Manila on the first ship. He let it be known on the dock that he serves the Constitution, and that he would serve it best at the head of affairs. The men who remember Anacostia flats remember who led the troops there."
+picture = "GFX_report_event_generic_army"
+
+[[event.option]]
+name = "Give him the Army's field command."
+ai_chance = 70
+effect = """
+recruit_character = dsa_fed_douglas_macarthur
+add_to_variable = { var = dsa_fed_legitimacy value = -3 }
+clamp_variable = { var = dsa_fed_legitimacy min = 0 max = 100 }
+"""
+
+[[event.option]]
+name = "Let him take Craig's place at the head of the administration."
+ai_chance = 20
+effect = """
+recruit_character = dsa_fed_douglas_macarthur
+promote_character = dsa_fed_douglas_macarthur
+add_to_variable = { var = dsa_fed_legitimacy value = -3 }
+clamp_variable = { var = dsa_fed_legitimacy min = 0 max = 100 }
+add_war_support = 0.05
+add_stability = -0.05
+"""
+
+[[event.option]]
+name = "Thank him, and send him back to Manila."
+ai_chance = 10
+effect = "add_political_power = 50"
+
+# ---- Talks at Annapolis and Alexandria (MRY dossier sections 8 and 10) ----
+
+[[event]]
+n = 3
+title = "Washington Asks for Terms"
+desc = "The caretaker government in Washington sends envoys across the line with an offer: a pledge that neither side's troops will cross the District line for the life of the agreement. The city it governs was carved out of our soil, and many here would like it back; but it is also full of hungry clerks and soldiers nobody pays."
+picture = "GFX_report_event_generic_handshake"
+
+[[event.option]]
+name = "Sign the pledge."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 60
+modifier = { factor = 1.5 has_country_flag = dsa_agenda_restore }
+modifier = { factor = 0.4 has_country_flag = dsa_agenda_expand }
+modifier = { factor = 0.5 dsa_ideology_differs_from_from = yes }
+"""
+effect = """
+diplomatic_relation = { country = FROM relation = non_aggression_pact active = yes }
+add_opinion_modifier = { target = FROM modifier = dsa_fed_district_pledge }
+FROM = { add_opinion_modifier = { target = ROOT modifier = dsa_fed_district_pledge } }
+"""
+
+[[event.option]]
+name = "The District is ours to take back, when we choose."
+ai_chance = 40
+effect = "add_war_support = 0.03"
+
+[[event]]
+n = 4
+title = "Washington Asks for Terms"
+desc = "Federal envoys come over the Potomac bridges with an offer: a pledge that neither side's troops will cross the river for the life of the agreement. Alexandria and Arlington were part of the District until 1846, and Washington has not forgotten it; neither have we."
+picture = "GFX_report_event_generic_handshake"
+
+[[event.option]]
+name = "Sign the pledge."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 50
+modifier = { factor = 1.5 has_country_flag = dsa_agenda_restore }
+modifier = { factor = 0.4 has_country_flag = dsa_agenda_expand }
+modifier = { factor = 0.5 dsa_ideology_differs_from_from = yes }
+"""
+effect = """
+diplomatic_relation = { country = FROM relation = non_aggression_pact active = yes }
+add_opinion_modifier = { target = FROM modifier = dsa_fed_district_pledge }
+FROM = { add_opinion_modifier = { target = ROOT modifier = dsa_fed_district_pledge } }
+"""
+
+[[event.option]]
+name = "Virginia makes no pledges to Washington."
+ai_chance = 50
+effect = "add_war_support = 0.03"
+
+# ---- Recognition from London (FED dossier section 8) ----
+
+[[event]]
+n = 5
+title = "Washington Asks for Recognition"
+desc = "The caretaker government in Washington asks His Majesty's Government to recognise it as the lawful government of the United States, and the successor to its treaties and its debts. The Treasury observes that recognition is the only way the American bonds in British hands will ever be honoured; the Foreign Office observes that the governors of forty-eight states will take note."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "Recognise the provisional government."
+ai_chance = """
+base = 50
+modifier = { factor = 1.5 FROM = { has_government = democratic } }
+modifier = { factor = 0.2 FROM = { NOT = { has_government = democratic } } }
+"""
+effect = """
+FROM = {
+	add_to_variable = { var = dsa_fed_legitimacy value = 5 }
+	clamp_variable = { var = dsa_fed_legitimacy min = 0 max = 100 }
+	set_country_flag = dsa_fed_london_recognised
+}
+"""
+
+[[event.option]]
+name = "Recognise nobody in America for now."
+ai_chance = 50
+effect = "add_political_power = 25"
+
+# ---- Mutiny (tools/washington.py, while the Army is unpaid) ----
+
+[[event]]
+n = 6
+title = "Mutiny in the Garrison"
+desc = "Men of the garrison have refused to turn out until they are paid, and a company has marched to the Treasury building to wait for its money on the steps. Their officers say they cannot order them back; some of the officers have joined them."
+picture = "GFX_report_event_generic_army"
+
+[[event.option]]
+name = "Find the money, whatever it costs."
+trigger = "has_political_power > 49"
+ai_chance = 70
+effect = """
+add_political_power = -50
+add_to_variable = { var = dsa_fed_treasury value = 5 }
+"""
+
+[[event.option]]
+name = "Discharge them."
+ai_chance = 30
+effect = """
+add_manpower = -1500
+add_stability = -0.05
+army_experience = -5
+"""
+
+# ---- The autonomy ladder (FED_tree.md section 7) ----
+
+[[event]]
+n = 7
+title = "Member State of the Union"
+desc = "Washington invites us to become a Member State of the Union Compact. We would keep our constitution, our governor and our courts; Washington would decide war and peace for all the members, and take a quarter of our civilian industry for the common charges. Some call it the road home. Others call it the end of our independence by instalments."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Become a Member State."
+trigger = "FROM = { exists = yes } is_in_faction_with = FROM"
+ai_chance = """
+base = 20
+modifier = { add = 50 has_country_flag = dsa_agenda_restore }
+modifier = { add = 20 has_country_flag = dsa_agenda_survive }
+modifier = { factor = 0.2 has_country_flag = dsa_agenda_expand }
+"""
+effect = """
+log = "DSA-LOG [GetDateText] became a Member State of the Union [ROOT.GetTag]"
+FROM = { set_autonomy = { target = ROOT autonomy_state = autonomy_dsa_member_state end_wars = no end_civil_wars = no } }
+add_stability = 0.05
+"""
+
+[[event.option]]
+name = "We stay an Associated State."
+ai_chance = 50
+effect = "add_political_power = 25"
+
+[[event]]
+n = 8
+title = "Washington's Authority Falters"
+desc = "Washington's standing among the states has fallen, and with it the case for letting it decide our wars and take our revenue. The legislature asks whether we should go back to being an Associated State of the Compact: still a member, but our own master."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Stay a Member State."
+ai_chance = 40
+effect = "add_stability = -0.03"
+
+[[event.option]]
+name = "Become an Associated State again."
+ai_chance = 60
+effect = """
+log = "DSA-LOG [GetDateText] left Member State status [ROOT.GetTag]"
+FROM = {
+	end_puppet = ROOT
+	add_to_faction = ROOT
+	add_to_variable = { var = dsa_fed_legitimacy value = -2 }
+	clamp_variable = { var = dsa_fed_legitimacy min = 0 max = 100 }
+}
+"""
+
+# ---- The Commune's levers (FED_tree.md section 3) ----
+
+[[event]]
+n = 9
+title = "The Commune's Organisers"
+desc = "Organisers from the Washington Commune are at work among our unemployed, our dockers and our mill hands, with money for strike funds and newspapers. The councils are growing. We can let them speak and organise, or close their halls and send the organisers home."
+picture = "GFX_report_event_generic_rally"
+
+[[event.option]]
+name = "Let them speak."
+ai_chance = """
+base = 20
+modifier = { factor = 3 has_government = communism }
+modifier = { factor = 2 has_government = democratic }
+"""
+effect = "dsa_movements_boost_communism = yes"
+
+[[event.option]]
+name = "Close their halls."
+ai_chance = 60
+effect = """
+dsa_movements_suppress_communism = yes
+add_stability = -0.03
+"""
+
+[[event]]
+n = 10
+title = "A Union of Workers' Republics"
+desc = "The Washington Commune invites the workers' republics of the continent into a union of their own: a common defence against the governors and the bankers, and one day a common government of the working people."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Join the Union."
+trigger = "FROM = { exists = yes is_faction_leader = yes } is_in_faction = no"
+ai_chance = 60
+effect = """
+FROM = {
+	add_to_faction = ROOT
+	add_to_variable = { var = dsa_fed_legitimacy value = 4 }
+	clamp_variable = { var = dsa_fed_legitimacy min = 0 max = 100 }
+}
+set_country_flag = dsa_compact_member
+"""
+
+[[event.option]]
+name = "We go our own way."
+ai_chance = 40
+effect = "add_political_power = 25"

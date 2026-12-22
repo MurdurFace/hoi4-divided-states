@@ -94,6 +94,8 @@ SCRIPT_WORDS = {
     "country", "relation", "active",   # diplomatic_relation
     "states", "keep_all_characters", "country_leader", "traits", "promote_leader", "character",   # start_civil_war, add_country_leader_role
     "MEX_plutarco_calles",   # a base-game character scope (tools/foreign.py)
+    "character", "autonomy_state", "freedom_level", "end_wars", "end_civil_wars",   # promote_character, set_autonomy
+    "target_trigger",   # targeted decisions
 }
 # Search filters the base game defines for focuses (FOCUS_FILTER_<name>).
 FOCUS_FILTERS = {"POLITICAL", "RESEARCH", "INDUSTRY", "STABILITY", "WAR_SUPPORT", "MANPOWER", "ANNEXATION",
@@ -118,6 +120,7 @@ class Content:
         self.loc: list[str] = []
         self.known_ideas: set[str] = set()
         self.known_events: set[str] = set()
+        self.known_characters: set[str] = set()   # from data/characters (tools/characters.py)
         self.start_ideas: dict[str, list[str]] = {}    # tag -> spirits it starts with (from start_for)
         self.removals: dict[str, list[str]] = {}       # focus id -> spirits that focus removes (from removed_by)
         self.idea_meta: dict[str, dict] = {}
@@ -298,7 +301,7 @@ class Content:
                 if ev.get("trigger"):
                     lines += ["\ttrigger = {", script(ev["trigger"], 2), "\t}"]
                 for i, opt in enumerate(ev["option"]):
-                    key = f"{eid}.{'abcdefgh'[i]}"
+                    key = f"{eid}.{'abcefghi'[i]}"   # no d or t: those are the description and title keys
                     lines.append("\toption = {")
                     if opt.get("name"):
                         self.loc.append(f' {key}: "{opt["name"]}"')
@@ -619,6 +622,9 @@ class Content:
     def check_script(self, raw: str, where: str) -> None:
         if raw.count("{") != raw.count("}"):
             self.errors.append(f"{where}: unbalanced braces")
+        for cid in re.findall(r"(?:recruit_character|promote_character|retire_character)\s*=\s*(\w+)", raw):
+            if cid not in self.known_characters and cid != "yes":
+                self.errors.append(f"{where}: character {cid} is not defined in data/characters")
         known = SCRIPT_WORDS | self.known_ideas
         for key in script_keys(raw):
             if key.startswith(f"{self.prefix}_") or re.fullmatch(r"[A-Z][A-Z0-9]{2}", key) or key.isdigit():
@@ -638,6 +644,8 @@ class Content:
         import movements
         movements.build(self)
         self.build_ideas()
+        import characters
+        characters.build(self)
         union = sorted({sid for tag, n in self.nations.items() if tag != "ALK" for sid in n["states"]})
         federal.build(self, union)
         import columbus
@@ -657,6 +665,8 @@ class Content:
         import agendas
         agendas.build(self)
         self.build_events()
+        import washington
+        washington.build(self)
         self.build_focus_trees()
         self.check_starting_spirits()
         if self.loc:
