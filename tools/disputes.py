@@ -153,6 +153,15 @@ def build(c) -> None:
             out += f"{'if' if k == 0 else 'else_if'} = {{ limit = {{ {owner} = {{ owns_state = {sid} }} }} {body(sid)} }} "
         return out.strip()
 
+    def takes(did: str, taker: str, owner: str) -> str:
+        """Trigger: `taker` controls the stake it would take from `owner` (the first on the ladder `owner` still holds)."""
+        out = []
+        stakes_ = ladder(did, owner)
+        for k, sid in enumerate(stakes_):
+            before = " ".join(f"NOT = {{ owns_state = {e} }}" for e in stakes_[:k])
+            out.append(f"AND = {{ {owner} = {{ owns_state = {sid} {before} }} {taker} = {{ controls_state = {sid} }} }}")
+        return f"OR = {{ {' '.join(out)} }}" if out else ""
+
     def holds(did: str, them: str) -> str:
         """Trigger: `them` holds a stake (always true for a dispute with no stake)."""
         stakes_ = ladder(did, them)
@@ -225,8 +234,8 @@ def build(c) -> None:
         if not fed:
             return ""
         return (f"if = {{ limit = {{ has_global_flag = {flag(did, 'defended')} country_exists = FED }} "
-                f"if = {{ limit = {{ {winner} = {{ is_in_faction_with = FED }} }} {p}_fed_defended_won = yes }} "
-                f"else_if = {{ limit = {{ {loser} = {{ is_in_faction_with = FED }} }} {p}_fed_defended_lost = yes }} }}")
+                f"if = {{ limit = {{ {winner} = {{ OR = {{ is_in_faction_with = FED has_country_flag = {flag(did, 'suspended')} }} }} }} {p}_fed_defended_won = yes }} "
+                f"else_if = {{ limit = {{ {loser} = {{ OR = {{ is_in_faction_with = FED has_country_flag = {flag(did, 'suspended')} }} }} }} {p}_fed_defended_lost = yes }} }}")
 
     def defeat(winner: str) -> str:
         """ROOT has capitulated to `winner`: count it from defeats_from, and at subject_at send the winner terms."""
@@ -273,8 +282,15 @@ def build(c) -> None:
     for did, d in disputes.items():
         a, b = d["parties"]
         lines = [f"{flag(did, 'settle')} = {{"]
-        for g in ("standoff", "young", "war", "truce_wait", "defended"):
+        for g in ("standoff", "young", "war", "truce_wait", "defended", "compact_war"):
             lines.append(f"\tclr_global_flag = {flag(did, g)}")
+        if fed:
+            # A member that left the Compact for its dispute war comes back when the dispute is settled.
+            for us in (a, b):
+                lines.append(f"\tif = {{ limit = {{ country_exists = {us} {us} = {{ has_country_flag = {flag(did, 'suspended')} }} }} "
+                             f"{us} = {{ clr_country_flag = {flag(did, 'suspended')} }} "
+                             f"if = {{ limit = {{ country_exists = FED FED = {{ is_in_faction = yes }} {us} = {{ is_in_faction = no }} }} "
+                             f"FED = {{ add_to_faction = {us} }} }} }}")
         lines.append(f"\tset_global_flag = {{ flag = {flag(did, 'settled')} value = 1 days = {s['rematch_days']} }}")
         for us, them in ((a, b), (b, a)):
             unclaim = " ".join(f"remove_state_claim = {sid}" for sid in target(did, them))
@@ -467,8 +483,15 @@ def build(c) -> None:
                     f"\t\t\t{press(did, us, them)}",
                     f"\t\t\tif = {{ limit = {{ has_idea = {STANDOFF} }} remove_ideas = {STANDOFF} }}",
                     f"\t\t\t{them} = {{ if = {{ limit = {{ has_idea = {STANDOFF} }} remove_ideas = {STANDOFF} }} }}",
+                    # A Compact member leaves the Compact for the war and comes back at the settlement. Until the
+                    # first 0.7 run the Compact was called in and then made peace, and as Washington led the defence
+                    # its peace ended the whole war within days, even when it chose to leave the two to it.
+                    *([f"\t\t\tif = {{ limit = {{ {compact_in(did)} }} set_global_flag = {flag(did, 'compact_war')} "
+                       + " ".join(f"{t} = {{ if = {{ limit = {{ is_in_faction_with = FED is_faction_leader = no }} "
+                                  f"set_country_flag = {flag(did, 'suspended')} leave_faction = yes }} }}" for t in (us, them))
+                       + " }"] if fed else []),
                     f"\t\t\t{declare}",
-                    *([f"\t\t\tif = {{ limit = {{ {compact_in(did)} }} {flag(did, 'release')} = yes "
+                    *([f"\t\t\tif = {{ limit = {{ has_global_flag = {flag(did, 'compact_war')} }} "
                        f"FED = {{ country_event = {{ id = {ans}.{i * 10 + 4} days = 1 }} }} }}",
                        f"\t\t\telse_if = {{ limit = {{ has_country_flag = {REC} {them} = {{ has_country_flag = {REC} }} country_exists = FED }} "
                        f"FED = {{ country_event = {{ id = {ans}.{i * 10 + 3} days = 3 }} }} }}"] if fed else []), "\t\t}",
@@ -595,7 +618,15 @@ def build(c) -> None:
 
         # .4 to the attacker: terms after truce_days. The side nearer surrender loses the dispute.
         def terms(us: str, them: str, did=did) -> str:
-            return (f"if = {{ limit = {{ {them} = {{ surrender_progress > 0.1 }} surrender_progress < 0.1 }} "
+            # On the lines as they stand: a side that holds the stake it is fighting for takes it. Until the first
+            # 0.7 run only surrender counted, and neither side of a war over a small region got past 10% in two to
+            # four months, so Green Bay and Share Our Wealth were drawn.
+            held = ""
+            if ladder(did, them):
+                held += f"if = {{ limit = {{ {takes(did, us, them)} }} {end_war(us, them)} {win(did, us, them, war=True)} }} else_"
+            if ladder(did, us):
+                held += f"if = {{ limit = {{ {takes(did, them, us)} }} {end_war(them, us)} {win(did, them, us, war=True)} }} else_"
+            return (held + f"if = {{ limit = {{ {them} = {{ surrender_progress > 0.1 }} surrender_progress < 0.1 }} "
                     f"{end_war(us, them)} {win(did, us, them, war=True)} }} "
                     f"else_if = {{ limit = {{ surrender_progress > 0.1 {them} = {{ surrender_progress < 0.1 }} }} "
                     f"{end_war(them, us)} {win(did, them, us, war=True)} }} "
@@ -606,8 +637,8 @@ def build(c) -> None:
                    f"set_global_flag = {{ flag = {flag(did, 'truce_wait')} value = 1 days = {s['truce_retry_days']} }}")]))
         c.loc += [f' {ns}.{e + 4}.t: "{n}: Terms Offered"',
                   f' {ns}.{e + 4}.d: "The war over {n.removeprefix("The ")} has gone on for months. Mediators propose an armistice on '
-                  f'the lines as they stand: whichever side is closer to breaking gives up the dispute, and if neither is, both '
-                  f'drop their claims."',
+                  f'the lines as they stand: a side holding the ground it fights for keeps it, otherwise whichever side is closer '
+                  f'to breaking gives up the dispute, and if neither is, both drop their claims."',
                   f' {ns}.{e + 4}.a: "Accept the armistice."',
                   f' {ns}.{e + 4}.b: "Fight on."']
 
@@ -729,7 +760,8 @@ def build(c) -> None:
             return (f"every_country = {{ limit = {{ OR = {{ tag = FED is_in_faction_with = FED }} NOT = {{ tag = {a} }} NOT = {{ tag = {b} }} "
                     f"NOT = {{ has_war_with = {enemy} }} }} add_to_war = {{ targeted_alliance = {member} enemy = {enemy} hostility_reason = asked_to_join }} }}")
         stand = (f"set_global_flag = {flag(did, 'defended')} "
-                 f"if = {{ limit = {{ {a} = {{ is_in_faction_with = FED }} }} {join(a, b)} }} else = {{ {join(b, a)} }}")
+                 f"if = {{ limit = {{ {a} = {{ OR = {{ is_in_faction_with = FED has_country_flag = {flag(did, 'suspended')} }} }} }} "
+                 f"{join(a, b)} }} else = {{ {join(b, a)} }}")
         harsh = f"any_country = {{ has_country_flag = {flag(did, 'attacker')} NOT = {{ has_government = democratic }} }}"
         arb.append(event(e + 4, "court", [
             option(f"{ans}.{e + 4}.a", f"base = 60 modifier = {{ factor = 0 has_political_power < {s['armistice_cost']} }}",
