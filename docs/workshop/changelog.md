@@ -62,6 +62,8 @@ Paste the newest entry into the Workshop change notes box when uploading.
   the whole Compact into that state's war.
 - Kentucky has its own focus tree: Chandler's reorganisation or Rhea's courthouse rings, Bloody Harlan, Fort Knox and
   its armour, bourbon and burley, and the neutrality of 1861. Its 0.9 events now belong to the tree.
+- West Virginia has its own focus tree: Kump's Statehouse, Johnson's Legion or Keeney's miners, Blair Mountain,
+  Chemical Valley and the ordnance plant, and the Virginia debt and the road to the sea. Its 0.9 events now belong to it.
 
 ## 0.9.0 - people and politics
 
