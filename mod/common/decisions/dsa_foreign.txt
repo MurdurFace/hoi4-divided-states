@@ -1,0 +1,1688 @@
+dsa_foreign_category = {
+	dsa_fx_chamizal_press_s = {
+		icon = generic_political_discourse
+		allowed = { tag = TEX }
+		visible = { any_country = { owns_state = 482 OR = { original_tag = MEX }  } NOT = { has_global_flag = dsa_fx_chamizal_settled } NOT = { has_global_flag = dsa_fx_chamizal_war }  NOT = { has_country_flag = dsa_fx_chamizal_press }   NOT = { has_country_flag = dsa_fx_chamizal_satisfied } NOT = { has_country_flag = dsa_fx_chamizal_humbled } }
+		available = { NOT = { any_country = { owns_state = 482 OR = { original_tag = MEX } has_war_with = TEX } } NOT = { check_variable = { dsa_claims_pressed > 1 } } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_chamizal_press_s"
+			if = { limit = { NOT = { has_country_flag = dsa_fx_chamizal_press } } set_country_flag = dsa_fx_chamizal_press add_to_variable = { var = dsa_claims_pressed value = 1 } add_state_claim = 482  }
+			every_country = { limit = { owns_state = 482 OR = { original_tag = MEX } } country_event = { id = dsa_foreign.11 } }
+		}
+		ai_will_do = { base = 8 modifier = { factor = 1.5 any_country = { owns_state = 482 OR = { original_tag = MEX } strength_ratio = { tag = TEX ratio < 0.83 } } } modifier = { factor = 0.3 any_country = { owns_state = 482 OR = { original_tag = MEX } strength_ratio = { tag = TEX ratio > 0.71 } } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 1.5 has_political_power > 150 } modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+	}
+	dsa_fx_chamizal_standoff_s = {
+		icon = generic_fortification
+		allowed = { tag = TEX }
+		visible = { any_country = { owns_state = 482 OR = { original_tag = MEX }  } NOT = { has_global_flag = dsa_fx_chamizal_settled } NOT = { has_global_flag = dsa_fx_chamizal_war }  has_country_flag = dsa_fx_chamizal_press NOT = { has_global_flag = dsa_fx_chamizal_standoff } }
+		available = { NOT = { any_country = { owns_state = 482 OR = { original_tag = MEX } has_war_with = TEX } } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_chamizal_standoff_s"
+			set_global_flag = dsa_fx_chamizal_standoff
+			set_global_flag = { flag = dsa_fx_chamizal_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			
+			every_country = { limit = { owns_state = 482 OR = { original_tag = MEX } } country_event = { id = dsa_foreign.12 } }
+		}
+		ai_will_do = { base = 10 modifier = { factor = 2 any_country = { owns_state = 482 OR = { original_tag = MEX } strength_ratio = { tag = TEX ratio < 0.83 } } } modifier = { factor = 0 any_country = { owns_state = 482 OR = { original_tag = MEX } strength_ratio = { tag = TEX ratio > 0.71 } } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+	}
+	dsa_fx_chamizal_escalate_s = {
+		icon = generic_military
+		allowed = { tag = TEX }
+		visible = { any_country = { owns_state = 482 OR = { original_tag = MEX }  } NOT = { has_global_flag = dsa_fx_chamizal_settled } NOT = { has_global_flag = dsa_fx_chamizal_war }  has_global_flag = dsa_fx_chamizal_standoff  }
+		available = {
+			NOT = { has_global_flag = dsa_fx_chamizal_young }
+			date > 1937.7.1
+			NOT = { any_country = { owns_state = 482 OR = { original_tag = MEX } is_in_faction_with = ROOT } }
+			NOT = { any_country = { owns_state = 482 OR = { original_tag = MEX } has_war_with = TEX } }
+			
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_chamizal_escalate_s"
+			clr_global_flag = dsa_fx_chamizal_standoff set_global_flag = dsa_fx_chamizal_war set_global_flag = { flag = dsa_fx_chamizal_truce_wait value = 1 days = 60 } TEX = { set_country_flag = dsa_fx_chamizal_attacker if = { limit = { NOT = { has_country_flag = dsa_fx_chamizal_press } } set_country_flag = dsa_fx_chamizal_press add_to_variable = { var = dsa_claims_pressed value = 1 } add_state_claim = 482  } } TEX = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } every_country = { limit = { owns_state = 482 OR = { original_tag = MEX } } if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } if = { limit = { TEX = { is_in_faction_with = FED is_faction_leader = no } } set_global_flag = dsa_fx_chamizal_compact_war TEX = { set_country_flag = dsa_fx_chamizal_suspended leave_faction = yes } } every_country = { limit = { owns_state = 482 OR = { original_tag = MEX } } TEX = { declare_war_on = { target = PREV type = take_state_focus generator = { 482 } } } } if = { limit = { has_global_flag = dsa_fx_chamizal_compact_war country_exists = FED } FED = { country_event = { id = dsa_foreign.16 days = 1 } } } log = "DSA-LOG [GetDateText] chamizal war declared by S"
+		}
+		ai_will_do = { base = 4 modifier = { factor = 2 any_country = { owns_state = 482 OR = { original_tag = MEX } strength_ratio = { tag = TEX ratio < 0.83 } } } modifier = { factor = 0 any_country = { owns_state = 482 OR = { original_tag = MEX } strength_ratio = { tag = TEX ratio > 0.71 } } } modifier = { factor = 0.1 has_war = yes } modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+	}
+	dsa_fx_chamizal_compact_s = {
+		icon = generic_civil_support
+		allowed = { tag = TEX }
+		visible = { any_country = { owns_state = 482 OR = { original_tag = MEX }  } NOT = { has_global_flag = dsa_fx_chamizal_settled } NOT = { has_global_flag = dsa_fx_chamizal_war }  OR = { has_country_flag = dsa_fx_chamizal_press any_country = { owns_state = 482 OR = { original_tag = MEX } has_country_flag = dsa_fx_chamizal_press } } }
+		available = { NOT = { any_country = { owns_state = 482 OR = { original_tag = MEX } has_war_with = TEX } } NOT = { has_global_flag = dsa_fx_chamizal_young } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_chamizal_compact_s"
+			every_country = { limit = { owns_state = 482 OR = { original_tag = MEX } } country_event = { id = dsa_foreign.13 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 3 any_country = { owns_state = 482 OR = { original_tag = MEX } strength_ratio = { tag = TEX ratio > 0.71 } } } modifier = { factor = 0.3 any_country = { owns_state = 482 OR = { original_tag = MEX } strength_ratio = { tag = TEX ratio < 0.83 } } } modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+	}
+	dsa_fx_chamizal_press_f = {
+		icon = generic_political_discourse
+		allowed = { OR = { original_tag = MEX } }
+		visible = { owns_state = 482 country_exists = TEX NOT = { has_global_flag = dsa_fx_chamizal_settled } NOT = { has_global_flag = dsa_fx_chamizal_war }  NOT = { has_country_flag = dsa_fx_chamizal_press }   NOT = { has_country_flag = dsa_fx_chamizal_satisfied } NOT = { has_country_flag = dsa_fx_chamizal_humbled } }
+		available = { NOT = { has_war_with = TEX } NOT = { check_variable = { dsa_claims_pressed > 1 } } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_chamizal_press_f"
+			if = { limit = { NOT = { has_country_flag = dsa_fx_chamizal_press } } set_country_flag = dsa_fx_chamizal_press add_to_variable = { var = dsa_claims_pressed value = 1 } add_state_claim = 1117  }
+			TEX = { country_event = { id = dsa_foreign.11 } }
+		}
+		ai_will_do = { base = 8 modifier = { factor = 1.5 strength_ratio = { tag = TEX ratio > 1.2 } } modifier = { factor = 0.3 strength_ratio = { tag = TEX ratio < 0.7 } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 1.5 has_political_power > 150 } modifier = { factor = 2 has_government = fascism } modifier = { factor = 0.5 has_government = democratic } modifier = { factor = 0.6 has_government = neutrality } }
+	}
+	dsa_fx_chamizal_standoff_f = {
+		icon = generic_fortification
+		allowed = { OR = { original_tag = MEX } }
+		visible = { owns_state = 482 country_exists = TEX NOT = { has_global_flag = dsa_fx_chamizal_settled } NOT = { has_global_flag = dsa_fx_chamizal_war }  has_country_flag = dsa_fx_chamizal_press NOT = { has_global_flag = dsa_fx_chamizal_standoff } }
+		available = { NOT = { has_war_with = TEX } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_chamizal_standoff_f"
+			set_global_flag = dsa_fx_chamizal_standoff
+			set_global_flag = { flag = dsa_fx_chamizal_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			
+			TEX = { country_event = { id = dsa_foreign.12 } }
+		}
+		ai_will_do = { base = 10 modifier = { factor = 2 strength_ratio = { tag = TEX ratio > 1.2 } } modifier = { factor = 0 strength_ratio = { tag = TEX ratio < 0.7 } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 2 has_government = fascism } modifier = { factor = 0.5 has_government = democratic } modifier = { factor = 0.6 has_government = neutrality } }
+	}
+	dsa_fx_chamizal_escalate_f = {
+		icon = generic_military
+		allowed = { OR = { original_tag = MEX } }
+		visible = { owns_state = 482 country_exists = TEX NOT = { has_global_flag = dsa_fx_chamizal_settled } NOT = { has_global_flag = dsa_fx_chamizal_war }  has_global_flag = dsa_fx_chamizal_standoff  }
+		available = {
+			NOT = { has_global_flag = dsa_fx_chamizal_young }
+			date > 1937.7.1
+			NOT = { is_in_faction_with = TEX }
+			NOT = { has_war_with = TEX }
+			
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_chamizal_escalate_f"
+			clr_global_flag = dsa_fx_chamizal_standoff set_global_flag = dsa_fx_chamizal_war set_global_flag = { flag = dsa_fx_chamizal_truce_wait value = 1 days = 60 } every_country = { limit = { owns_state = 482 OR = { original_tag = MEX } } set_country_flag = dsa_fx_chamizal_attacker if = { limit = { NOT = { has_country_flag = dsa_fx_chamizal_press } } set_country_flag = dsa_fx_chamizal_press add_to_variable = { var = dsa_claims_pressed value = 1 } add_state_claim = 1117  } } TEX = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } every_country = { limit = { owns_state = 482 OR = { original_tag = MEX } } if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } if = { limit = { TEX = { is_in_faction_with = FED is_faction_leader = no } } set_global_flag = dsa_fx_chamizal_compact_war TEX = { set_country_flag = dsa_fx_chamizal_suspended leave_faction = yes } } every_country = { limit = { owns_state = 482 OR = { original_tag = MEX } } declare_war_on = { target = TEX type = take_state_focus generator = { 1117 } } } if = { limit = { has_global_flag = dsa_fx_chamizal_compact_war country_exists = FED } FED = { country_event = { id = dsa_foreign.16 days = 1 } } } log = "DSA-LOG [GetDateText] chamizal war declared by F"
+		}
+		ai_will_do = { base = 4 modifier = { factor = 2 strength_ratio = { tag = TEX ratio > 1.2 } } modifier = { factor = 0 strength_ratio = { tag = TEX ratio < 0.7 } } modifier = { factor = 0.1 has_war = yes } modifier = { factor = 2 has_government = fascism } modifier = { factor = 0.5 has_government = democratic } modifier = { factor = 0.6 has_government = neutrality } }
+	}
+	dsa_fx_chamizal_compact_f = {
+		icon = generic_civil_support
+		allowed = { OR = { original_tag = MEX } }
+		visible = { owns_state = 482 country_exists = TEX NOT = { has_global_flag = dsa_fx_chamizal_settled } NOT = { has_global_flag = dsa_fx_chamizal_war }  OR = { has_country_flag = dsa_fx_chamizal_press TEX = { has_country_flag = dsa_fx_chamizal_press } } }
+		available = { NOT = { has_war_with = TEX } NOT = { has_global_flag = dsa_fx_chamizal_young } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_chamizal_compact_f"
+			TEX = { country_event = { id = dsa_foreign.13 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 3 strength_ratio = { tag = TEX ratio < 0.7 } } modifier = { factor = 0.3 strength_ratio = { tag = TEX ratio > 1.2 } } modifier = { factor = 2 has_government = democratic } modifier = { factor = 1.5 has_government = neutrality } modifier = { factor = 0.3 has_government = fascism } }
+	}
+	dsa_fx_lower_rio_grande_press_s = {
+		icon = generic_political_discourse
+		allowed = { tag = TEX }
+		visible = { any_country = { owns_state = 480 OR = { original_tag = MEX }  } NOT = { has_global_flag = dsa_fx_lower_rio_grande_settled } NOT = { has_global_flag = dsa_fx_lower_rio_grande_war }  NOT = { has_country_flag = dsa_fx_lower_rio_grande_press }   NOT = { has_country_flag = dsa_fx_lower_rio_grande_satisfied } NOT = { has_country_flag = dsa_fx_lower_rio_grande_humbled } }
+		available = { NOT = { any_country = { owns_state = 480 OR = { original_tag = MEX } has_war_with = TEX } } NOT = { check_variable = { dsa_claims_pressed > 1 } } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_lower_rio_grande_press_s"
+			if = { limit = { NOT = { has_country_flag = dsa_fx_lower_rio_grande_press } } set_country_flag = dsa_fx_lower_rio_grande_press add_to_variable = { var = dsa_claims_pressed value = 1 } add_state_claim = 480  }
+			every_country = { limit = { owns_state = 480 OR = { original_tag = MEX } } country_event = { id = dsa_foreign.21 } }
+		}
+		ai_will_do = { base = 8 modifier = { factor = 1.5 any_country = { owns_state = 480 OR = { original_tag = MEX } strength_ratio = { tag = TEX ratio < 0.83 } } } modifier = { factor = 0.3 any_country = { owns_state = 480 OR = { original_tag = MEX } strength_ratio = { tag = TEX ratio > 0.71 } } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 1.5 has_political_power > 150 } modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+	}
+	dsa_fx_lower_rio_grande_standoff_s = {
+		icon = generic_fortification
+		allowed = { tag = TEX }
+		visible = { any_country = { owns_state = 480 OR = { original_tag = MEX }  } NOT = { has_global_flag = dsa_fx_lower_rio_grande_settled } NOT = { has_global_flag = dsa_fx_lower_rio_grande_war }  has_country_flag = dsa_fx_lower_rio_grande_press NOT = { has_global_flag = dsa_fx_lower_rio_grande_standoff } }
+		available = { NOT = { any_country = { owns_state = 480 OR = { original_tag = MEX } has_war_with = TEX } } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_lower_rio_grande_standoff_s"
+			set_global_flag = dsa_fx_lower_rio_grande_standoff
+			set_global_flag = { flag = dsa_fx_lower_rio_grande_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			
+			every_country = { limit = { owns_state = 480 OR = { original_tag = MEX } } country_event = { id = dsa_foreign.22 } }
+		}
+		ai_will_do = { base = 10 modifier = { factor = 2 any_country = { owns_state = 480 OR = { original_tag = MEX } strength_ratio = { tag = TEX ratio < 0.83 } } } modifier = { factor = 0 any_country = { owns_state = 480 OR = { original_tag = MEX } strength_ratio = { tag = TEX ratio > 0.71 } } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+	}
+	dsa_fx_lower_rio_grande_escalate_s = {
+		icon = generic_military
+		allowed = { tag = TEX }
+		visible = { any_country = { owns_state = 480 OR = { original_tag = MEX }  } NOT = { has_global_flag = dsa_fx_lower_rio_grande_settled } NOT = { has_global_flag = dsa_fx_lower_rio_grande_war }  has_global_flag = dsa_fx_lower_rio_grande_standoff  }
+		available = {
+			NOT = { has_global_flag = dsa_fx_lower_rio_grande_young }
+			date > 1937.7.1
+			NOT = { any_country = { owns_state = 480 OR = { original_tag = MEX } is_in_faction_with = ROOT } }
+			NOT = { any_country = { owns_state = 480 OR = { original_tag = MEX } has_war_with = TEX } }
+			
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_lower_rio_grande_escalate_s"
+			clr_global_flag = dsa_fx_lower_rio_grande_standoff set_global_flag = dsa_fx_lower_rio_grande_war set_global_flag = { flag = dsa_fx_lower_rio_grande_truce_wait value = 1 days = 60 } TEX = { set_country_flag = dsa_fx_lower_rio_grande_attacker if = { limit = { NOT = { has_country_flag = dsa_fx_lower_rio_grande_press } } set_country_flag = dsa_fx_lower_rio_grande_press add_to_variable = { var = dsa_claims_pressed value = 1 } add_state_claim = 480  } } TEX = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } every_country = { limit = { owns_state = 480 OR = { original_tag = MEX } } if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } if = { limit = { TEX = { is_in_faction_with = FED is_faction_leader = no } } set_global_flag = dsa_fx_lower_rio_grande_compact_war TEX = { set_country_flag = dsa_fx_lower_rio_grande_suspended leave_faction = yes } } every_country = { limit = { owns_state = 480 OR = { original_tag = MEX } } TEX = { declare_war_on = { target = PREV type = take_state_focus generator = { 480 } } } } if = { limit = { has_global_flag = dsa_fx_lower_rio_grande_compact_war country_exists = FED } FED = { country_event = { id = dsa_foreign.26 days = 1 } } } log = "DSA-LOG [GetDateText] lower_rio_grande war declared by S"
+		}
+		ai_will_do = { base = 4 modifier = { factor = 2 any_country = { owns_state = 480 OR = { original_tag = MEX } strength_ratio = { tag = TEX ratio < 0.83 } } } modifier = { factor = 0 any_country = { owns_state = 480 OR = { original_tag = MEX } strength_ratio = { tag = TEX ratio > 0.71 } } } modifier = { factor = 0.1 has_war = yes } modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+	}
+	dsa_fx_lower_rio_grande_compact_s = {
+		icon = generic_civil_support
+		allowed = { tag = TEX }
+		visible = { any_country = { owns_state = 480 OR = { original_tag = MEX }  } NOT = { has_global_flag = dsa_fx_lower_rio_grande_settled } NOT = { has_global_flag = dsa_fx_lower_rio_grande_war }  OR = { has_country_flag = dsa_fx_lower_rio_grande_press any_country = { owns_state = 480 OR = { original_tag = MEX } has_country_flag = dsa_fx_lower_rio_grande_press } } }
+		available = { NOT = { any_country = { owns_state = 480 OR = { original_tag = MEX } has_war_with = TEX } } NOT = { has_global_flag = dsa_fx_lower_rio_grande_young } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_lower_rio_grande_compact_s"
+			every_country = { limit = { owns_state = 480 OR = { original_tag = MEX } } country_event = { id = dsa_foreign.23 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 3 any_country = { owns_state = 480 OR = { original_tag = MEX } strength_ratio = { tag = TEX ratio > 0.71 } } } modifier = { factor = 0.3 any_country = { owns_state = 480 OR = { original_tag = MEX } strength_ratio = { tag = TEX ratio < 0.83 } } } modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+	}
+	dsa_fx_lower_rio_grande_press_f = {
+		icon = generic_political_discourse
+		allowed = { OR = { original_tag = MEX } }
+		visible = { owns_state = 480 country_exists = TEX NOT = { has_global_flag = dsa_fx_lower_rio_grande_settled } NOT = { has_global_flag = dsa_fx_lower_rio_grande_war }  NOT = { has_country_flag = dsa_fx_lower_rio_grande_press }   NOT = { has_country_flag = dsa_fx_lower_rio_grande_satisfied } NOT = { has_country_flag = dsa_fx_lower_rio_grande_humbled } }
+		available = { NOT = { has_war_with = TEX } NOT = { check_variable = { dsa_claims_pressed > 1 } } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_lower_rio_grande_press_f"
+			if = { limit = { NOT = { has_country_flag = dsa_fx_lower_rio_grande_press } } set_country_flag = dsa_fx_lower_rio_grande_press add_to_variable = { var = dsa_claims_pressed value = 1 } add_state_claim = 1116  }
+			TEX = { country_event = { id = dsa_foreign.21 } }
+		}
+		ai_will_do = { base = 8 modifier = { factor = 1.5 strength_ratio = { tag = TEX ratio > 1.2 } } modifier = { factor = 0.3 strength_ratio = { tag = TEX ratio < 0.7 } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 1.5 has_political_power > 150 } modifier = { factor = 2 has_government = fascism } modifier = { factor = 0.5 has_government = democratic } modifier = { factor = 0.6 has_government = neutrality } }
+	}
+	dsa_fx_lower_rio_grande_standoff_f = {
+		icon = generic_fortification
+		allowed = { OR = { original_tag = MEX } }
+		visible = { owns_state = 480 country_exists = TEX NOT = { has_global_flag = dsa_fx_lower_rio_grande_settled } NOT = { has_global_flag = dsa_fx_lower_rio_grande_war }  has_country_flag = dsa_fx_lower_rio_grande_press NOT = { has_global_flag = dsa_fx_lower_rio_grande_standoff } }
+		available = { NOT = { has_war_with = TEX } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_lower_rio_grande_standoff_f"
+			set_global_flag = dsa_fx_lower_rio_grande_standoff
+			set_global_flag = { flag = dsa_fx_lower_rio_grande_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			
+			TEX = { country_event = { id = dsa_foreign.22 } }
+		}
+		ai_will_do = { base = 10 modifier = { factor = 2 strength_ratio = { tag = TEX ratio > 1.2 } } modifier = { factor = 0 strength_ratio = { tag = TEX ratio < 0.7 } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 2 has_government = fascism } modifier = { factor = 0.5 has_government = democratic } modifier = { factor = 0.6 has_government = neutrality } }
+	}
+	dsa_fx_lower_rio_grande_escalate_f = {
+		icon = generic_military
+		allowed = { OR = { original_tag = MEX } }
+		visible = { owns_state = 480 country_exists = TEX NOT = { has_global_flag = dsa_fx_lower_rio_grande_settled } NOT = { has_global_flag = dsa_fx_lower_rio_grande_war }  has_global_flag = dsa_fx_lower_rio_grande_standoff  }
+		available = {
+			NOT = { has_global_flag = dsa_fx_lower_rio_grande_young }
+			date > 1937.7.1
+			NOT = { is_in_faction_with = TEX }
+			NOT = { has_war_with = TEX }
+			
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_lower_rio_grande_escalate_f"
+			clr_global_flag = dsa_fx_lower_rio_grande_standoff set_global_flag = dsa_fx_lower_rio_grande_war set_global_flag = { flag = dsa_fx_lower_rio_grande_truce_wait value = 1 days = 60 } every_country = { limit = { owns_state = 480 OR = { original_tag = MEX } } set_country_flag = dsa_fx_lower_rio_grande_attacker if = { limit = { NOT = { has_country_flag = dsa_fx_lower_rio_grande_press } } set_country_flag = dsa_fx_lower_rio_grande_press add_to_variable = { var = dsa_claims_pressed value = 1 } add_state_claim = 1116  } } TEX = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } every_country = { limit = { owns_state = 480 OR = { original_tag = MEX } } if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } if = { limit = { TEX = { is_in_faction_with = FED is_faction_leader = no } } set_global_flag = dsa_fx_lower_rio_grande_compact_war TEX = { set_country_flag = dsa_fx_lower_rio_grande_suspended leave_faction = yes } } every_country = { limit = { owns_state = 480 OR = { original_tag = MEX } } declare_war_on = { target = TEX type = take_state_focus generator = { 1116 } } } if = { limit = { has_global_flag = dsa_fx_lower_rio_grande_compact_war country_exists = FED } FED = { country_event = { id = dsa_foreign.26 days = 1 } } } log = "DSA-LOG [GetDateText] lower_rio_grande war declared by F"
+		}
+		ai_will_do = { base = 4 modifier = { factor = 2 strength_ratio = { tag = TEX ratio > 1.2 } } modifier = { factor = 0 strength_ratio = { tag = TEX ratio < 0.7 } } modifier = { factor = 0.1 has_war = yes } modifier = { factor = 2 has_government = fascism } modifier = { factor = 0.5 has_government = democratic } modifier = { factor = 0.6 has_government = neutrality } }
+	}
+	dsa_fx_lower_rio_grande_compact_f = {
+		icon = generic_civil_support
+		allowed = { OR = { original_tag = MEX } }
+		visible = { owns_state = 480 country_exists = TEX NOT = { has_global_flag = dsa_fx_lower_rio_grande_settled } NOT = { has_global_flag = dsa_fx_lower_rio_grande_war }  OR = { has_country_flag = dsa_fx_lower_rio_grande_press TEX = { has_country_flag = dsa_fx_lower_rio_grande_press } } }
+		available = { NOT = { has_war_with = TEX } NOT = { has_global_flag = dsa_fx_lower_rio_grande_young } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_lower_rio_grande_compact_f"
+			TEX = { country_event = { id = dsa_foreign.23 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 3 strength_ratio = { tag = TEX ratio < 0.7 } } modifier = { factor = 0.3 strength_ratio = { tag = TEX ratio > 1.2 } } modifier = { factor = 2 has_government = democratic } modifier = { factor = 1.5 has_government = neutrality } modifier = { factor = 0.3 has_government = fascism } }
+	}
+	dsa_fx_juarez_water_standoff_s = {
+		icon = generic_fortification
+		allowed = { tag = NMX }
+		visible = { any_country = { owns_state = 482 OR = { original_tag = MEX }  } NOT = { has_global_flag = dsa_fx_juarez_water_settled } NOT = { has_global_flag = dsa_fx_juarez_water_war }  has_country_flag = dsa_fx_juarez_water_press NOT = { has_global_flag = dsa_fx_juarez_water_standoff } }
+		available = { NOT = { any_country = { owns_state = 482 OR = { original_tag = MEX } has_war_with = NMX } } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_juarez_water_standoff_s"
+			set_global_flag = dsa_fx_juarez_water_standoff
+			set_global_flag = { flag = dsa_fx_juarez_water_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			
+			every_country = { limit = { owns_state = 482 OR = { original_tag = MEX } } country_event = { id = dsa_foreign.32 } }
+		}
+		ai_will_do = { base = 10 modifier = { factor = 2 any_country = { owns_state = 482 OR = { original_tag = MEX } strength_ratio = { tag = NMX ratio < 0.83 } } } modifier = { factor = 0 any_country = { owns_state = 482 OR = { original_tag = MEX } strength_ratio = { tag = NMX ratio > 0.71 } } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+	}
+	dsa_fx_juarez_water_escalate_s = {
+		icon = generic_military
+		allowed = { tag = NMX }
+		visible = { any_country = { owns_state = 482 OR = { original_tag = MEX }  } NOT = { has_global_flag = dsa_fx_juarez_water_settled } NOT = { has_global_flag = dsa_fx_juarez_water_war }  has_global_flag = dsa_fx_juarez_water_standoff  }
+		available = {
+			NOT = { has_global_flag = dsa_fx_juarez_water_young }
+			date > 1937.7.1
+			NOT = { any_country = { owns_state = 482 OR = { original_tag = MEX } is_in_faction_with = ROOT } }
+			NOT = { any_country = { owns_state = 482 OR = { original_tag = MEX } has_war_with = NMX } }
+			
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_juarez_water_escalate_s"
+			clr_global_flag = dsa_fx_juarez_water_standoff set_global_flag = dsa_fx_juarez_water_war set_global_flag = { flag = dsa_fx_juarez_water_truce_wait value = 1 days = 60 } NMX = { set_country_flag = dsa_fx_juarez_water_attacker if = { limit = { NOT = { has_country_flag = dsa_fx_juarez_water_press } } set_country_flag = dsa_fx_juarez_water_press add_to_variable = { var = dsa_claims_pressed value = 1 } add_state_claim = 482  } } NMX = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } every_country = { limit = { owns_state = 482 OR = { original_tag = MEX } } if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } if = { limit = { NMX = { is_in_faction_with = FED is_faction_leader = no } } set_global_flag = dsa_fx_juarez_water_compact_war NMX = { set_country_flag = dsa_fx_juarez_water_suspended leave_faction = yes } } every_country = { limit = { owns_state = 482 OR = { original_tag = MEX } } NMX = { declare_war_on = { target = PREV type = take_state_focus generator = { 482 } } } } if = { limit = { has_global_flag = dsa_fx_juarez_water_compact_war country_exists = FED } FED = { country_event = { id = dsa_foreign.36 days = 1 } } } log = "DSA-LOG [GetDateText] juarez_water war declared by S"
+		}
+		ai_will_do = { base = 4 modifier = { factor = 2 any_country = { owns_state = 482 OR = { original_tag = MEX } strength_ratio = { tag = NMX ratio < 0.83 } } } modifier = { factor = 0 any_country = { owns_state = 482 OR = { original_tag = MEX } strength_ratio = { tag = NMX ratio > 0.71 } } } modifier = { factor = 0.1 has_war = yes } modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+	}
+	dsa_fx_juarez_water_compact_s = {
+		icon = generic_civil_support
+		allowed = { tag = NMX }
+		visible = { any_country = { owns_state = 482 OR = { original_tag = MEX }  } NOT = { has_global_flag = dsa_fx_juarez_water_settled } NOT = { has_global_flag = dsa_fx_juarez_water_war }  OR = { has_country_flag = dsa_fx_juarez_water_press any_country = { owns_state = 482 OR = { original_tag = MEX } has_country_flag = dsa_fx_juarez_water_press } } }
+		available = { NOT = { any_country = { owns_state = 482 OR = { original_tag = MEX } has_war_with = NMX } } NOT = { has_global_flag = dsa_fx_juarez_water_young } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_juarez_water_compact_s"
+			every_country = { limit = { owns_state = 482 OR = { original_tag = MEX } } country_event = { id = dsa_foreign.33 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 3 any_country = { owns_state = 482 OR = { original_tag = MEX } strength_ratio = { tag = NMX ratio > 0.71 } } } modifier = { factor = 0.3 any_country = { owns_state = 482 OR = { original_tag = MEX } strength_ratio = { tag = NMX ratio < 0.83 } } } modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+	}
+	dsa_fx_juarez_water_press_f = {
+		icon = generic_political_discourse
+		allowed = { OR = { original_tag = MEX } }
+		visible = { owns_state = 482 country_exists = NMX NOT = { has_global_flag = dsa_fx_juarez_water_settled } NOT = { has_global_flag = dsa_fx_juarez_water_war }  NOT = { has_country_flag = dsa_fx_juarez_water_press }   NOT = { has_country_flag = dsa_fx_juarez_water_satisfied } NOT = { has_country_flag = dsa_fx_juarez_water_humbled } }
+		available = { NOT = { has_war_with = NMX } NOT = { check_variable = { dsa_claims_pressed > 1 } } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_juarez_water_press_f"
+			if = { limit = { NOT = { has_country_flag = dsa_fx_juarez_water_press } } set_country_flag = dsa_fx_juarez_water_press add_to_variable = { var = dsa_claims_pressed value = 1 } add_state_claim = 1118  }
+			NMX = { country_event = { id = dsa_foreign.31 } }
+		}
+		ai_will_do = { base = 8 modifier = { factor = 1.5 strength_ratio = { tag = NMX ratio > 1.2 } } modifier = { factor = 0.3 strength_ratio = { tag = NMX ratio < 0.7 } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 1.5 has_political_power > 150 } modifier = { factor = 2 has_government = fascism } modifier = { factor = 0.5 has_government = democratic } modifier = { factor = 0.6 has_government = neutrality } }
+	}
+	dsa_fx_juarez_water_standoff_f = {
+		icon = generic_fortification
+		allowed = { OR = { original_tag = MEX } }
+		visible = { owns_state = 482 country_exists = NMX NOT = { has_global_flag = dsa_fx_juarez_water_settled } NOT = { has_global_flag = dsa_fx_juarez_water_war }  has_country_flag = dsa_fx_juarez_water_press NOT = { has_global_flag = dsa_fx_juarez_water_standoff } }
+		available = { NOT = { has_war_with = NMX } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_juarez_water_standoff_f"
+			set_global_flag = dsa_fx_juarez_water_standoff
+			set_global_flag = { flag = dsa_fx_juarez_water_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			
+			NMX = { country_event = { id = dsa_foreign.32 } }
+		}
+		ai_will_do = { base = 10 modifier = { factor = 2 strength_ratio = { tag = NMX ratio > 1.2 } } modifier = { factor = 0 strength_ratio = { tag = NMX ratio < 0.7 } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 2 has_government = fascism } modifier = { factor = 0.5 has_government = democratic } modifier = { factor = 0.6 has_government = neutrality } }
+	}
+	dsa_fx_juarez_water_escalate_f = {
+		icon = generic_military
+		allowed = { OR = { original_tag = MEX } }
+		visible = { owns_state = 482 country_exists = NMX NOT = { has_global_flag = dsa_fx_juarez_water_settled } NOT = { has_global_flag = dsa_fx_juarez_water_war }  has_global_flag = dsa_fx_juarez_water_standoff  }
+		available = {
+			NOT = { has_global_flag = dsa_fx_juarez_water_young }
+			date > 1937.7.1
+			NOT = { is_in_faction_with = NMX }
+			NOT = { has_war_with = NMX }
+			
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_juarez_water_escalate_f"
+			clr_global_flag = dsa_fx_juarez_water_standoff set_global_flag = dsa_fx_juarez_water_war set_global_flag = { flag = dsa_fx_juarez_water_truce_wait value = 1 days = 60 } every_country = { limit = { owns_state = 482 OR = { original_tag = MEX } } set_country_flag = dsa_fx_juarez_water_attacker if = { limit = { NOT = { has_country_flag = dsa_fx_juarez_water_press } } set_country_flag = dsa_fx_juarez_water_press add_to_variable = { var = dsa_claims_pressed value = 1 } add_state_claim = 1118  } } NMX = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } every_country = { limit = { owns_state = 482 OR = { original_tag = MEX } } if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } if = { limit = { NMX = { is_in_faction_with = FED is_faction_leader = no } } set_global_flag = dsa_fx_juarez_water_compact_war NMX = { set_country_flag = dsa_fx_juarez_water_suspended leave_faction = yes } } every_country = { limit = { owns_state = 482 OR = { original_tag = MEX } } declare_war_on = { target = NMX type = take_state_focus generator = { 1118 } } } if = { limit = { has_global_flag = dsa_fx_juarez_water_compact_war country_exists = FED } FED = { country_event = { id = dsa_foreign.36 days = 1 } } } log = "DSA-LOG [GetDateText] juarez_water war declared by F"
+		}
+		ai_will_do = { base = 4 modifier = { factor = 2 strength_ratio = { tag = NMX ratio > 1.2 } } modifier = { factor = 0 strength_ratio = { tag = NMX ratio < 0.7 } } modifier = { factor = 0.1 has_war = yes } modifier = { factor = 2 has_government = fascism } modifier = { factor = 0.5 has_government = democratic } modifier = { factor = 0.6 has_government = neutrality } }
+	}
+	dsa_fx_juarez_water_compact_f = {
+		icon = generic_civil_support
+		allowed = { OR = { original_tag = MEX } }
+		visible = { owns_state = 482 country_exists = NMX NOT = { has_global_flag = dsa_fx_juarez_water_settled } NOT = { has_global_flag = dsa_fx_juarez_water_war }  OR = { has_country_flag = dsa_fx_juarez_water_press NMX = { has_country_flag = dsa_fx_juarez_water_press } } }
+		available = { NOT = { has_war_with = NMX } NOT = { has_global_flag = dsa_fx_juarez_water_young } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_juarez_water_compact_f"
+			NMX = { country_event = { id = dsa_foreign.33 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 3 strength_ratio = { tag = NMX ratio < 0.7 } } modifier = { factor = 0.3 strength_ratio = { tag = NMX ratio > 1.2 } } modifier = { factor = 2 has_government = democratic } modifier = { factor = 1.5 has_government = neutrality } modifier = { factor = 0.3 has_government = fascism } }
+	}
+	dsa_fx_colorado_press_s = {
+		icon = generic_political_discourse
+		allowed = { tag = CAL }
+		visible = { any_country = { owns_state = 484 OR = { original_tag = MEX }  } NOT = { has_global_flag = dsa_fx_colorado_settled } NOT = { has_global_flag = dsa_fx_colorado_war }  NOT = { has_country_flag = dsa_fx_colorado_press }   NOT = { has_country_flag = dsa_fx_colorado_satisfied } NOT = { has_country_flag = dsa_fx_colorado_humbled } }
+		available = { NOT = { any_country = { owns_state = 484 OR = { original_tag = MEX } has_war_with = CAL } } NOT = { check_variable = { dsa_claims_pressed > 1 } } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_colorado_press_s"
+			if = { limit = { NOT = { has_country_flag = dsa_fx_colorado_press } } set_country_flag = dsa_fx_colorado_press add_to_variable = { var = dsa_claims_pressed value = 1 } add_state_claim = 484  }
+			every_country = { limit = { owns_state = 484 OR = { original_tag = MEX } } country_event = { id = dsa_foreign.41 } }
+		}
+		ai_will_do = { base = 8 modifier = { factor = 1.5 any_country = { owns_state = 484 OR = { original_tag = MEX } strength_ratio = { tag = CAL ratio < 0.83 } } } modifier = { factor = 0.3 any_country = { owns_state = 484 OR = { original_tag = MEX } strength_ratio = { tag = CAL ratio > 0.71 } } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 1.5 has_political_power > 150 } modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+	}
+	dsa_fx_colorado_standoff_s = {
+		icon = generic_fortification
+		allowed = { tag = CAL }
+		visible = { any_country = { owns_state = 484 OR = { original_tag = MEX }  } NOT = { has_global_flag = dsa_fx_colorado_settled } NOT = { has_global_flag = dsa_fx_colorado_war }  has_country_flag = dsa_fx_colorado_press NOT = { has_global_flag = dsa_fx_colorado_standoff } }
+		available = { NOT = { any_country = { owns_state = 484 OR = { original_tag = MEX } has_war_with = CAL } } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_colorado_standoff_s"
+			set_global_flag = dsa_fx_colorado_standoff
+			set_global_flag = { flag = dsa_fx_colorado_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			if = { limit = { date > 1940.1.1 } every_country = { limit = { owns_state = 484 OR = { original_tag = MEX } } add_timed_idea = { idea = dsa_water_rights_lost_spirit days = 180 } } }
+			every_country = { limit = { owns_state = 484 OR = { original_tag = MEX } } country_event = { id = dsa_foreign.42 } }
+		}
+		ai_will_do = { base = 10 modifier = { factor = 2 any_country = { owns_state = 484 OR = { original_tag = MEX } strength_ratio = { tag = CAL ratio < 0.83 } } } modifier = { factor = 0 any_country = { owns_state = 484 OR = { original_tag = MEX } strength_ratio = { tag = CAL ratio > 0.71 } } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+	}
+	dsa_fx_colorado_escalate_s = {
+		icon = generic_military
+		allowed = { tag = CAL }
+		visible = { any_country = { owns_state = 484 OR = { original_tag = MEX }  } NOT = { has_global_flag = dsa_fx_colorado_settled } NOT = { has_global_flag = dsa_fx_colorado_war }  has_global_flag = dsa_fx_colorado_standoff  }
+		available = {
+			NOT = { has_global_flag = dsa_fx_colorado_young }
+			date > 1937.7.1
+			NOT = { any_country = { owns_state = 484 OR = { original_tag = MEX } is_in_faction_with = ROOT } }
+			NOT = { any_country = { owns_state = 484 OR = { original_tag = MEX } has_war_with = CAL } }
+			
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_colorado_escalate_s"
+			clr_global_flag = dsa_fx_colorado_standoff set_global_flag = dsa_fx_colorado_war set_global_flag = { flag = dsa_fx_colorado_truce_wait value = 1 days = 60 } CAL = { set_country_flag = dsa_fx_colorado_attacker if = { limit = { NOT = { has_country_flag = dsa_fx_colorado_press } } set_country_flag = dsa_fx_colorado_press add_to_variable = { var = dsa_claims_pressed value = 1 } add_state_claim = 484  } } CAL = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } every_country = { limit = { owns_state = 484 OR = { original_tag = MEX } } if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } if = { limit = { CAL = { is_in_faction_with = FED is_faction_leader = no } } set_global_flag = dsa_fx_colorado_compact_war CAL = { set_country_flag = dsa_fx_colorado_suspended leave_faction = yes } } every_country = { limit = { owns_state = 484 OR = { original_tag = MEX } } CAL = { declare_war_on = { target = PREV type = take_state_focus generator = { 484 } } } } if = { limit = { has_global_flag = dsa_fx_colorado_compact_war country_exists = FED } FED = { country_event = { id = dsa_foreign.46 days = 1 } } } log = "DSA-LOG [GetDateText] colorado war declared by S"
+		}
+		ai_will_do = { base = 4 modifier = { factor = 2 any_country = { owns_state = 484 OR = { original_tag = MEX } strength_ratio = { tag = CAL ratio < 0.83 } } } modifier = { factor = 0 any_country = { owns_state = 484 OR = { original_tag = MEX } strength_ratio = { tag = CAL ratio > 0.71 } } } modifier = { factor = 0.1 has_war = yes } modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+	}
+	dsa_fx_colorado_compact_s = {
+		icon = generic_civil_support
+		allowed = { tag = CAL }
+		visible = { any_country = { owns_state = 484 OR = { original_tag = MEX }  } NOT = { has_global_flag = dsa_fx_colorado_settled } NOT = { has_global_flag = dsa_fx_colorado_war }  OR = { has_country_flag = dsa_fx_colorado_press any_country = { owns_state = 484 OR = { original_tag = MEX } has_country_flag = dsa_fx_colorado_press } } }
+		available = { NOT = { any_country = { owns_state = 484 OR = { original_tag = MEX } has_war_with = CAL } } NOT = { has_global_flag = dsa_fx_colorado_young } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_colorado_compact_s"
+			every_country = { limit = { owns_state = 484 OR = { original_tag = MEX } } country_event = { id = dsa_foreign.43 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 3 any_country = { owns_state = 484 OR = { original_tag = MEX } strength_ratio = { tag = CAL ratio > 0.71 } } } modifier = { factor = 0.3 any_country = { owns_state = 484 OR = { original_tag = MEX } strength_ratio = { tag = CAL ratio < 0.83 } } } modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+	}
+	dsa_fx_colorado_press_f = {
+		icon = generic_political_discourse
+		allowed = { OR = { original_tag = MEX } }
+		visible = { owns_state = 484 country_exists = CAL NOT = { has_global_flag = dsa_fx_colorado_settled } NOT = { has_global_flag = dsa_fx_colorado_war }  NOT = { has_country_flag = dsa_fx_colorado_press }   NOT = { has_country_flag = dsa_fx_colorado_satisfied } NOT = { has_country_flag = dsa_fx_colorado_humbled } }
+		available = { NOT = { has_war_with = CAL } NOT = { check_variable = { dsa_claims_pressed > 1 } } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_colorado_press_f"
+			if = { limit = { NOT = { has_country_flag = dsa_fx_colorado_press } } set_country_flag = dsa_fx_colorado_press add_to_variable = { var = dsa_claims_pressed value = 1 } add_state_claim = 1173  }
+			CAL = { country_event = { id = dsa_foreign.41 } }
+		}
+		ai_will_do = { base = 8 modifier = { factor = 1.5 strength_ratio = { tag = CAL ratio > 1.2 } } modifier = { factor = 0.3 strength_ratio = { tag = CAL ratio < 0.7 } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 1.5 has_political_power > 150 } modifier = { factor = 2 has_government = fascism } modifier = { factor = 0.5 has_government = democratic } modifier = { factor = 0.6 has_government = neutrality } }
+	}
+	dsa_fx_colorado_standoff_f = {
+		icon = generic_fortification
+		allowed = { OR = { original_tag = MEX } }
+		visible = { owns_state = 484 country_exists = CAL NOT = { has_global_flag = dsa_fx_colorado_settled } NOT = { has_global_flag = dsa_fx_colorado_war }  has_country_flag = dsa_fx_colorado_press NOT = { has_global_flag = dsa_fx_colorado_standoff } }
+		available = { NOT = { has_war_with = CAL } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_colorado_standoff_f"
+			set_global_flag = dsa_fx_colorado_standoff
+			set_global_flag = { flag = dsa_fx_colorado_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			if = { limit = { date < 1940.1.1 } CAL = { add_timed_idea = { idea = dsa_water_rights_lost_spirit days = 180 } } }
+			CAL = { country_event = { id = dsa_foreign.42 } }
+		}
+		ai_will_do = { base = 10 modifier = { factor = 2 strength_ratio = { tag = CAL ratio > 1.2 } } modifier = { factor = 0 strength_ratio = { tag = CAL ratio < 0.7 } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 2 has_government = fascism } modifier = { factor = 0.5 has_government = democratic } modifier = { factor = 0.6 has_government = neutrality } }
+	}
+	dsa_fx_colorado_escalate_f = {
+		icon = generic_military
+		allowed = { OR = { original_tag = MEX } }
+		visible = { owns_state = 484 country_exists = CAL NOT = { has_global_flag = dsa_fx_colorado_settled } NOT = { has_global_flag = dsa_fx_colorado_war }  has_global_flag = dsa_fx_colorado_standoff  }
+		available = {
+			NOT = { has_global_flag = dsa_fx_colorado_young }
+			date > 1937.7.1
+			NOT = { is_in_faction_with = CAL }
+			NOT = { has_war_with = CAL }
+			
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_colorado_escalate_f"
+			clr_global_flag = dsa_fx_colorado_standoff set_global_flag = dsa_fx_colorado_war set_global_flag = { flag = dsa_fx_colorado_truce_wait value = 1 days = 60 } every_country = { limit = { owns_state = 484 OR = { original_tag = MEX } } set_country_flag = dsa_fx_colorado_attacker if = { limit = { NOT = { has_country_flag = dsa_fx_colorado_press } } set_country_flag = dsa_fx_colorado_press add_to_variable = { var = dsa_claims_pressed value = 1 } add_state_claim = 1173  } } CAL = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } every_country = { limit = { owns_state = 484 OR = { original_tag = MEX } } if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } if = { limit = { CAL = { is_in_faction_with = FED is_faction_leader = no } } set_global_flag = dsa_fx_colorado_compact_war CAL = { set_country_flag = dsa_fx_colorado_suspended leave_faction = yes } } every_country = { limit = { owns_state = 484 OR = { original_tag = MEX } } declare_war_on = { target = CAL type = take_state_focus generator = { 1173 } } } if = { limit = { has_global_flag = dsa_fx_colorado_compact_war country_exists = FED } FED = { country_event = { id = dsa_foreign.46 days = 1 } } } log = "DSA-LOG [GetDateText] colorado war declared by F"
+		}
+		ai_will_do = { base = 4 modifier = { factor = 2 strength_ratio = { tag = CAL ratio > 1.2 } } modifier = { factor = 0 strength_ratio = { tag = CAL ratio < 0.7 } } modifier = { factor = 0.1 has_war = yes } modifier = { factor = 2 has_government = fascism } modifier = { factor = 0.5 has_government = democratic } modifier = { factor = 0.6 has_government = neutrality } }
+	}
+	dsa_fx_colorado_compact_f = {
+		icon = generic_civil_support
+		allowed = { OR = { original_tag = MEX } }
+		visible = { owns_state = 484 country_exists = CAL NOT = { has_global_flag = dsa_fx_colorado_settled } NOT = { has_global_flag = dsa_fx_colorado_war }  OR = { has_country_flag = dsa_fx_colorado_press CAL = { has_country_flag = dsa_fx_colorado_press } } }
+		available = { NOT = { has_war_with = CAL } NOT = { has_global_flag = dsa_fx_colorado_young } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_colorado_compact_f"
+			CAL = { country_event = { id = dsa_foreign.43 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 3 strength_ratio = { tag = CAL ratio < 0.7 } } modifier = { factor = 0.3 strength_ratio = { tag = CAL ratio > 1.2 } } modifier = { factor = 2 has_government = democratic } modifier = { factor = 1.5 has_government = neutrality } modifier = { factor = 0.3 has_government = fascism } }
+	}
+	dsa_fx_mexicali_lands_press_s = {
+		icon = generic_political_discourse
+		allowed = { tag = CAL }
+		visible = { any_country = { owns_state = 484 OR = { original_tag = MEX }  } NOT = { has_global_flag = dsa_fx_mexicali_lands_settled } NOT = { has_global_flag = dsa_fx_mexicali_lands_war } date > 1937.1.27 NOT = { has_country_flag = dsa_fx_mexicali_lands_press }   NOT = { has_country_flag = dsa_fx_mexicali_lands_satisfied } NOT = { has_country_flag = dsa_fx_mexicali_lands_humbled } }
+		available = { NOT = { any_country = { owns_state = 484 OR = { original_tag = MEX } has_war_with = CAL } } NOT = { check_variable = { dsa_claims_pressed > 1 } } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_mexicali_lands_press_s"
+			if = { limit = { NOT = { has_country_flag = dsa_fx_mexicali_lands_press } } set_country_flag = dsa_fx_mexicali_lands_press add_to_variable = { var = dsa_claims_pressed value = 1 } add_state_claim = 484  }
+			every_country = { limit = { owns_state = 484 OR = { original_tag = MEX } } country_event = { id = dsa_foreign.51 } }
+		}
+		ai_will_do = { base = 8 modifier = { factor = 1.5 any_country = { owns_state = 484 OR = { original_tag = MEX } strength_ratio = { tag = CAL ratio < 0.83 } } } modifier = { factor = 0.3 any_country = { owns_state = 484 OR = { original_tag = MEX } strength_ratio = { tag = CAL ratio > 0.71 } } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 1.5 has_political_power > 150 } modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+	}
+	dsa_fx_mexicali_lands_standoff_s = {
+		icon = generic_fortification
+		allowed = { tag = CAL }
+		visible = { any_country = { owns_state = 484 OR = { original_tag = MEX }  } NOT = { has_global_flag = dsa_fx_mexicali_lands_settled } NOT = { has_global_flag = dsa_fx_mexicali_lands_war } date > 1937.1.27 has_country_flag = dsa_fx_mexicali_lands_press NOT = { has_global_flag = dsa_fx_mexicali_lands_standoff } }
+		available = { NOT = { any_country = { owns_state = 484 OR = { original_tag = MEX } has_war_with = CAL } } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_mexicali_lands_standoff_s"
+			set_global_flag = dsa_fx_mexicali_lands_standoff
+			set_global_flag = { flag = dsa_fx_mexicali_lands_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			
+			every_country = { limit = { owns_state = 484 OR = { original_tag = MEX } } country_event = { id = dsa_foreign.52 } }
+		}
+		ai_will_do = { base = 10 modifier = { factor = 2 any_country = { owns_state = 484 OR = { original_tag = MEX } strength_ratio = { tag = CAL ratio < 0.83 } } } modifier = { factor = 0 any_country = { owns_state = 484 OR = { original_tag = MEX } strength_ratio = { tag = CAL ratio > 0.71 } } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+	}
+	dsa_fx_mexicali_lands_escalate_s = {
+		icon = generic_military
+		allowed = { tag = CAL }
+		visible = { any_country = { owns_state = 484 OR = { original_tag = MEX }  } NOT = { has_global_flag = dsa_fx_mexicali_lands_settled } NOT = { has_global_flag = dsa_fx_mexicali_lands_war } date > 1937.1.27 has_global_flag = dsa_fx_mexicali_lands_standoff  }
+		available = {
+			NOT = { has_global_flag = dsa_fx_mexicali_lands_young }
+			date > 1937.7.1
+			NOT = { any_country = { owns_state = 484 OR = { original_tag = MEX } is_in_faction_with = ROOT } }
+			NOT = { any_country = { owns_state = 484 OR = { original_tag = MEX } has_war_with = CAL } }
+			
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_mexicali_lands_escalate_s"
+			clr_global_flag = dsa_fx_mexicali_lands_standoff set_global_flag = dsa_fx_mexicali_lands_war set_global_flag = { flag = dsa_fx_mexicali_lands_truce_wait value = 1 days = 60 } CAL = { set_country_flag = dsa_fx_mexicali_lands_attacker if = { limit = { NOT = { has_country_flag = dsa_fx_mexicali_lands_press } } set_country_flag = dsa_fx_mexicali_lands_press add_to_variable = { var = dsa_claims_pressed value = 1 } add_state_claim = 484  } } CAL = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } every_country = { limit = { owns_state = 484 OR = { original_tag = MEX } } if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } if = { limit = { CAL = { is_in_faction_with = FED is_faction_leader = no } } set_global_flag = dsa_fx_mexicali_lands_compact_war CAL = { set_country_flag = dsa_fx_mexicali_lands_suspended leave_faction = yes } } every_country = { limit = { owns_state = 484 OR = { original_tag = MEX } } CAL = { declare_war_on = { target = PREV type = take_state_focus generator = { 484 } } } } if = { limit = { has_global_flag = dsa_fx_mexicali_lands_compact_war country_exists = FED } FED = { country_event = { id = dsa_foreign.56 days = 1 } } } log = "DSA-LOG [GetDateText] mexicali_lands war declared by S"
+		}
+		ai_will_do = { base = 4 modifier = { factor = 2 any_country = { owns_state = 484 OR = { original_tag = MEX } strength_ratio = { tag = CAL ratio < 0.83 } } } modifier = { factor = 0 any_country = { owns_state = 484 OR = { original_tag = MEX } strength_ratio = { tag = CAL ratio > 0.71 } } } modifier = { factor = 0.1 has_war = yes } modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+	}
+	dsa_fx_mexicali_lands_compact_s = {
+		icon = generic_civil_support
+		allowed = { tag = CAL }
+		visible = { any_country = { owns_state = 484 OR = { original_tag = MEX }  } NOT = { has_global_flag = dsa_fx_mexicali_lands_settled } NOT = { has_global_flag = dsa_fx_mexicali_lands_war } date > 1937.1.27 OR = { has_country_flag = dsa_fx_mexicali_lands_press any_country = { owns_state = 484 OR = { original_tag = MEX } has_country_flag = dsa_fx_mexicali_lands_press } } }
+		available = { NOT = { any_country = { owns_state = 484 OR = { original_tag = MEX } has_war_with = CAL } } NOT = { has_global_flag = dsa_fx_mexicali_lands_young } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_mexicali_lands_compact_s"
+			every_country = { limit = { owns_state = 484 OR = { original_tag = MEX } } country_event = { id = dsa_foreign.53 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 3 any_country = { owns_state = 484 OR = { original_tag = MEX } strength_ratio = { tag = CAL ratio > 0.71 } } } modifier = { factor = 0.3 any_country = { owns_state = 484 OR = { original_tag = MEX } strength_ratio = { tag = CAL ratio < 0.83 } } } modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+	}
+	dsa_fx_mexicali_lands_press_f = {
+		icon = generic_political_discourse
+		allowed = { OR = { original_tag = MEX } }
+		visible = { owns_state = 484 country_exists = CAL NOT = { has_global_flag = dsa_fx_mexicali_lands_settled } NOT = { has_global_flag = dsa_fx_mexicali_lands_war } date > 1937.1.27 NOT = { has_country_flag = dsa_fx_mexicali_lands_press }   NOT = { has_country_flag = dsa_fx_mexicali_lands_satisfied } NOT = { has_country_flag = dsa_fx_mexicali_lands_humbled } }
+		available = { NOT = { has_war_with = CAL } NOT = { check_variable = { dsa_claims_pressed > 1 } } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_mexicali_lands_press_f"
+			if = { limit = { NOT = { has_country_flag = dsa_fx_mexicali_lands_press } } set_country_flag = dsa_fx_mexicali_lands_press add_to_variable = { var = dsa_claims_pressed value = 1 } add_state_claim = 1173  }
+			CAL = { country_event = { id = dsa_foreign.51 } }
+		}
+		ai_will_do = { base = 8 modifier = { factor = 1.5 strength_ratio = { tag = CAL ratio > 1.2 } } modifier = { factor = 0.3 strength_ratio = { tag = CAL ratio < 0.7 } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 1.5 has_political_power > 150 } modifier = { factor = 2 has_government = fascism } modifier = { factor = 0.5 has_government = democratic } modifier = { factor = 0.6 has_government = neutrality } }
+	}
+	dsa_fx_mexicali_lands_standoff_f = {
+		icon = generic_fortification
+		allowed = { OR = { original_tag = MEX } }
+		visible = { owns_state = 484 country_exists = CAL NOT = { has_global_flag = dsa_fx_mexicali_lands_settled } NOT = { has_global_flag = dsa_fx_mexicali_lands_war } date > 1937.1.27 has_country_flag = dsa_fx_mexicali_lands_press NOT = { has_global_flag = dsa_fx_mexicali_lands_standoff } }
+		available = { NOT = { has_war_with = CAL } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_mexicali_lands_standoff_f"
+			set_global_flag = dsa_fx_mexicali_lands_standoff
+			set_global_flag = { flag = dsa_fx_mexicali_lands_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			
+			CAL = { country_event = { id = dsa_foreign.52 } }
+		}
+		ai_will_do = { base = 10 modifier = { factor = 2 strength_ratio = { tag = CAL ratio > 1.2 } } modifier = { factor = 0 strength_ratio = { tag = CAL ratio < 0.7 } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 2 has_government = fascism } modifier = { factor = 0.5 has_government = democratic } modifier = { factor = 0.6 has_government = neutrality } }
+	}
+	dsa_fx_mexicali_lands_escalate_f = {
+		icon = generic_military
+		allowed = { OR = { original_tag = MEX } }
+		visible = { owns_state = 484 country_exists = CAL NOT = { has_global_flag = dsa_fx_mexicali_lands_settled } NOT = { has_global_flag = dsa_fx_mexicali_lands_war } date > 1937.1.27 has_global_flag = dsa_fx_mexicali_lands_standoff  }
+		available = {
+			NOT = { has_global_flag = dsa_fx_mexicali_lands_young }
+			date > 1937.7.1
+			NOT = { is_in_faction_with = CAL }
+			NOT = { has_war_with = CAL }
+			
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_mexicali_lands_escalate_f"
+			clr_global_flag = dsa_fx_mexicali_lands_standoff set_global_flag = dsa_fx_mexicali_lands_war set_global_flag = { flag = dsa_fx_mexicali_lands_truce_wait value = 1 days = 60 } every_country = { limit = { owns_state = 484 OR = { original_tag = MEX } } set_country_flag = dsa_fx_mexicali_lands_attacker if = { limit = { NOT = { has_country_flag = dsa_fx_mexicali_lands_press } } set_country_flag = dsa_fx_mexicali_lands_press add_to_variable = { var = dsa_claims_pressed value = 1 } add_state_claim = 1173  } } CAL = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } every_country = { limit = { owns_state = 484 OR = { original_tag = MEX } } if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } if = { limit = { CAL = { is_in_faction_with = FED is_faction_leader = no } } set_global_flag = dsa_fx_mexicali_lands_compact_war CAL = { set_country_flag = dsa_fx_mexicali_lands_suspended leave_faction = yes } } every_country = { limit = { owns_state = 484 OR = { original_tag = MEX } } declare_war_on = { target = CAL type = take_state_focus generator = { 1173 } } } if = { limit = { has_global_flag = dsa_fx_mexicali_lands_compact_war country_exists = FED } FED = { country_event = { id = dsa_foreign.56 days = 1 } } } log = "DSA-LOG [GetDateText] mexicali_lands war declared by F"
+		}
+		ai_will_do = { base = 4 modifier = { factor = 2 strength_ratio = { tag = CAL ratio > 1.2 } } modifier = { factor = 0 strength_ratio = { tag = CAL ratio < 0.7 } } modifier = { factor = 0.1 has_war = yes } modifier = { factor = 2 has_government = fascism } modifier = { factor = 0.5 has_government = democratic } modifier = { factor = 0.6 has_government = neutrality } }
+	}
+	dsa_fx_mexicali_lands_compact_f = {
+		icon = generic_civil_support
+		allowed = { OR = { original_tag = MEX } }
+		visible = { owns_state = 484 country_exists = CAL NOT = { has_global_flag = dsa_fx_mexicali_lands_settled } NOT = { has_global_flag = dsa_fx_mexicali_lands_war } date > 1937.1.27 OR = { has_country_flag = dsa_fx_mexicali_lands_press CAL = { has_country_flag = dsa_fx_mexicali_lands_press } } }
+		available = { NOT = { has_war_with = CAL } NOT = { has_global_flag = dsa_fx_mexicali_lands_young } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_mexicali_lands_compact_f"
+			CAL = { country_event = { id = dsa_foreign.53 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 3 strength_ratio = { tag = CAL ratio < 0.7 } } modifier = { factor = 0.3 strength_ratio = { tag = CAL ratio > 1.2 } } modifier = { factor = 2 has_government = democratic } modifier = { factor = 1.5 has_government = neutrality } modifier = { factor = 0.3 has_government = fascism } }
+	}
+	dsa_fx_gadsden_tucson_standoff_s = {
+		icon = generic_fortification
+		allowed = { tag = ARZ }
+		visible = { any_country = { owns_state = 483 OR = { original_tag = MEX }  } NOT = { has_global_flag = dsa_fx_gadsden_tucson_settled } NOT = { has_global_flag = dsa_fx_gadsden_tucson_war }  has_country_flag = dsa_fx_gadsden_tucson_press NOT = { has_global_flag = dsa_fx_gadsden_tucson_standoff } }
+		available = { NOT = { any_country = { owns_state = 483 OR = { original_tag = MEX } has_war_with = ARZ } } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_gadsden_tucson_standoff_s"
+			set_global_flag = dsa_fx_gadsden_tucson_standoff
+			set_global_flag = { flag = dsa_fx_gadsden_tucson_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			
+			every_country = { limit = { owns_state = 483 OR = { original_tag = MEX } } country_event = { id = dsa_foreign.62 } }
+		}
+		ai_will_do = { base = 10 modifier = { factor = 2 any_country = { owns_state = 483 OR = { original_tag = MEX } strength_ratio = { tag = ARZ ratio < 0.83 } } } modifier = { factor = 0 any_country = { owns_state = 483 OR = { original_tag = MEX } strength_ratio = { tag = ARZ ratio > 0.71 } } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+	}
+	dsa_fx_gadsden_tucson_escalate_s = {
+		icon = generic_military
+		allowed = { tag = ARZ }
+		visible = { any_country = { owns_state = 483 OR = { original_tag = MEX }  } NOT = { has_global_flag = dsa_fx_gadsden_tucson_settled } NOT = { has_global_flag = dsa_fx_gadsden_tucson_war }  has_global_flag = dsa_fx_gadsden_tucson_standoff ARZ = { OR = { owns_state = 1207 } } }
+		available = {
+			NOT = { has_global_flag = dsa_fx_gadsden_tucson_young }
+			date > 1937.7.1
+			NOT = { any_country = { owns_state = 483 OR = { original_tag = MEX } is_in_faction_with = ROOT } }
+			NOT = { any_country = { owns_state = 483 OR = { original_tag = MEX } has_war_with = ARZ } }
+			
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_gadsden_tucson_escalate_s"
+			clr_global_flag = dsa_fx_gadsden_tucson_standoff set_global_flag = dsa_fx_gadsden_tucson_war set_global_flag = { flag = dsa_fx_gadsden_tucson_truce_wait value = 1 days = 60 } ARZ = { set_country_flag = dsa_fx_gadsden_tucson_attacker if = { limit = { NOT = { has_country_flag = dsa_fx_gadsden_tucson_press } } set_country_flag = dsa_fx_gadsden_tucson_press add_to_variable = { var = dsa_claims_pressed value = 1 } add_state_claim = 483  } } ARZ = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } every_country = { limit = { owns_state = 483 OR = { original_tag = MEX } } if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } if = { limit = { ARZ = { is_in_faction_with = FED is_faction_leader = no } } set_global_flag = dsa_fx_gadsden_tucson_compact_war ARZ = { set_country_flag = dsa_fx_gadsden_tucson_suspended leave_faction = yes } } every_country = { limit = { owns_state = 483 OR = { original_tag = MEX } } ARZ = { declare_war_on = { target = PREV type = take_state_focus generator = { 483 } } } } if = { limit = { has_global_flag = dsa_fx_gadsden_tucson_compact_war country_exists = FED } FED = { country_event = { id = dsa_foreign.66 days = 1 } } } log = "DSA-LOG [GetDateText] gadsden_tucson war declared by S"
+		}
+		ai_will_do = { base = 4 modifier = { factor = 2 any_country = { owns_state = 483 OR = { original_tag = MEX } strength_ratio = { tag = ARZ ratio < 0.83 } } } modifier = { factor = 0 any_country = { owns_state = 483 OR = { original_tag = MEX } strength_ratio = { tag = ARZ ratio > 0.71 } } } modifier = { factor = 0.1 has_war = yes } modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+	}
+	dsa_fx_gadsden_tucson_compact_s = {
+		icon = generic_civil_support
+		allowed = { tag = ARZ }
+		visible = { any_country = { owns_state = 483 OR = { original_tag = MEX }  } NOT = { has_global_flag = dsa_fx_gadsden_tucson_settled } NOT = { has_global_flag = dsa_fx_gadsden_tucson_war }  OR = { has_country_flag = dsa_fx_gadsden_tucson_press any_country = { owns_state = 483 OR = { original_tag = MEX } has_country_flag = dsa_fx_gadsden_tucson_press } } }
+		available = { NOT = { any_country = { owns_state = 483 OR = { original_tag = MEX } has_war_with = ARZ } } NOT = { has_global_flag = dsa_fx_gadsden_tucson_young } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_gadsden_tucson_compact_s"
+			every_country = { limit = { owns_state = 483 OR = { original_tag = MEX } } country_event = { id = dsa_foreign.63 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 3 any_country = { owns_state = 483 OR = { original_tag = MEX } strength_ratio = { tag = ARZ ratio > 0.71 } } } modifier = { factor = 0.3 any_country = { owns_state = 483 OR = { original_tag = MEX } strength_ratio = { tag = ARZ ratio < 0.83 } } } modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+	}
+	dsa_fx_gadsden_tucson_press_f = {
+		icon = generic_political_discourse
+		allowed = { OR = { original_tag = MEX } }
+		visible = { owns_state = 483 country_exists = ARZ NOT = { has_global_flag = dsa_fx_gadsden_tucson_settled } NOT = { has_global_flag = dsa_fx_gadsden_tucson_war }  NOT = { has_country_flag = dsa_fx_gadsden_tucson_press } ARZ = { OR = { owns_state = 1207 } } OR = { has_government = fascism has_government = communism } NOT = { has_country_flag = dsa_fx_gadsden_tucson_satisfied } NOT = { has_country_flag = dsa_fx_gadsden_tucson_humbled } }
+		available = { NOT = { has_war_with = ARZ } NOT = { check_variable = { dsa_claims_pressed > 1 } } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_gadsden_tucson_press_f"
+			if = { limit = { NOT = { has_country_flag = dsa_fx_gadsden_tucson_press } } set_country_flag = dsa_fx_gadsden_tucson_press add_to_variable = { var = dsa_claims_pressed value = 1 } if = { limit = { ARZ = { owns_state = 1207 } } add_state_claim = 1207 }  }
+			ARZ = { country_event = { id = dsa_foreign.61 } }
+		}
+		ai_will_do = { base = 8 modifier = { factor = 1.5 strength_ratio = { tag = ARZ ratio > 1.2 } } modifier = { factor = 0.3 strength_ratio = { tag = ARZ ratio < 0.7 } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 1.5 has_political_power > 150 } modifier = { factor = 2 has_government = fascism } modifier = { factor = 0.5 has_government = democratic } modifier = { factor = 0.6 has_government = neutrality } }
+	}
+	dsa_fx_gadsden_tucson_standoff_f = {
+		icon = generic_fortification
+		allowed = { OR = { original_tag = MEX } }
+		visible = { owns_state = 483 country_exists = ARZ NOT = { has_global_flag = dsa_fx_gadsden_tucson_settled } NOT = { has_global_flag = dsa_fx_gadsden_tucson_war }  has_country_flag = dsa_fx_gadsden_tucson_press NOT = { has_global_flag = dsa_fx_gadsden_tucson_standoff } }
+		available = { NOT = { has_war_with = ARZ } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_gadsden_tucson_standoff_f"
+			set_global_flag = dsa_fx_gadsden_tucson_standoff
+			set_global_flag = { flag = dsa_fx_gadsden_tucson_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			
+			ARZ = { country_event = { id = dsa_foreign.62 } }
+		}
+		ai_will_do = { base = 10 modifier = { factor = 2 strength_ratio = { tag = ARZ ratio > 1.2 } } modifier = { factor = 0 strength_ratio = { tag = ARZ ratio < 0.7 } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 2 has_government = fascism } modifier = { factor = 0.5 has_government = democratic } modifier = { factor = 0.6 has_government = neutrality } }
+	}
+	dsa_fx_gadsden_tucson_escalate_f = {
+		icon = generic_military
+		allowed = { OR = { original_tag = MEX } }
+		visible = { owns_state = 483 country_exists = ARZ NOT = { has_global_flag = dsa_fx_gadsden_tucson_settled } NOT = { has_global_flag = dsa_fx_gadsden_tucson_war }  has_global_flag = dsa_fx_gadsden_tucson_standoff ARZ = { OR = { owns_state = 1207 } } }
+		available = {
+			NOT = { has_global_flag = dsa_fx_gadsden_tucson_young }
+			date > 1937.7.1
+			NOT = { is_in_faction_with = ARZ }
+			NOT = { has_war_with = ARZ }
+			
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_gadsden_tucson_escalate_f"
+			clr_global_flag = dsa_fx_gadsden_tucson_standoff set_global_flag = dsa_fx_gadsden_tucson_war set_global_flag = { flag = dsa_fx_gadsden_tucson_truce_wait value = 1 days = 60 } every_country = { limit = { owns_state = 483 OR = { original_tag = MEX } } set_country_flag = dsa_fx_gadsden_tucson_attacker if = { limit = { NOT = { has_country_flag = dsa_fx_gadsden_tucson_press } } set_country_flag = dsa_fx_gadsden_tucson_press add_to_variable = { var = dsa_claims_pressed value = 1 } if = { limit = { ARZ = { owns_state = 1207 } } add_state_claim = 1207 }  } } ARZ = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } every_country = { limit = { owns_state = 483 OR = { original_tag = MEX } } if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } if = { limit = { ARZ = { is_in_faction_with = FED is_faction_leader = no } } set_global_flag = dsa_fx_gadsden_tucson_compact_war ARZ = { set_country_flag = dsa_fx_gadsden_tucson_suspended leave_faction = yes } } every_country = { limit = { owns_state = 483 OR = { original_tag = MEX } } if = { limit = { ARZ = { owns_state = 1207 } } declare_war_on = { target = ARZ type = take_state_focus generator = { 1207 } } } } if = { limit = { has_global_flag = dsa_fx_gadsden_tucson_compact_war country_exists = FED } FED = { country_event = { id = dsa_foreign.66 days = 1 } } } log = "DSA-LOG [GetDateText] gadsden_tucson war declared by F"
+		}
+		ai_will_do = { base = 4 modifier = { factor = 2 strength_ratio = { tag = ARZ ratio > 1.2 } } modifier = { factor = 0 strength_ratio = { tag = ARZ ratio < 0.7 } } modifier = { factor = 0.1 has_war = yes } modifier = { factor = 2 has_government = fascism } modifier = { factor = 0.5 has_government = democratic } modifier = { factor = 0.6 has_government = neutrality } }
+	}
+	dsa_fx_gadsden_tucson_compact_f = {
+		icon = generic_civil_support
+		allowed = { OR = { original_tag = MEX } }
+		visible = { owns_state = 483 country_exists = ARZ NOT = { has_global_flag = dsa_fx_gadsden_tucson_settled } NOT = { has_global_flag = dsa_fx_gadsden_tucson_war }  OR = { has_country_flag = dsa_fx_gadsden_tucson_press ARZ = { has_country_flag = dsa_fx_gadsden_tucson_press } } }
+		available = { NOT = { has_war_with = ARZ } NOT = { has_global_flag = dsa_fx_gadsden_tucson_young } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_gadsden_tucson_compact_f"
+			ARZ = { country_event = { id = dsa_foreign.63 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 3 strength_ratio = { tag = ARZ ratio < 0.7 } } modifier = { factor = 0.3 strength_ratio = { tag = ARZ ratio > 1.2 } } modifier = { factor = 2 has_government = democratic } modifier = { factor = 1.5 has_government = neutrality } modifier = { factor = 0.3 has_government = fascism } }
+	}
+	dsa_fx_gadsden_mesilla_standoff_s = {
+		icon = generic_fortification
+		allowed = { tag = NMX }
+		visible = { any_country = { owns_state = 482 OR = { original_tag = MEX }  } NOT = { has_global_flag = dsa_fx_gadsden_mesilla_settled } NOT = { has_global_flag = dsa_fx_gadsden_mesilla_war }  has_country_flag = dsa_fx_gadsden_mesilla_press NOT = { has_global_flag = dsa_fx_gadsden_mesilla_standoff } }
+		available = { NOT = { any_country = { owns_state = 482 OR = { original_tag = MEX } has_war_with = NMX } } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_gadsden_mesilla_standoff_s"
+			set_global_flag = dsa_fx_gadsden_mesilla_standoff
+			set_global_flag = { flag = dsa_fx_gadsden_mesilla_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			
+			every_country = { limit = { owns_state = 482 OR = { original_tag = MEX } } country_event = { id = dsa_foreign.72 } }
+		}
+		ai_will_do = { base = 10 modifier = { factor = 2 any_country = { owns_state = 482 OR = { original_tag = MEX } strength_ratio = { tag = NMX ratio < 0.83 } } } modifier = { factor = 0 any_country = { owns_state = 482 OR = { original_tag = MEX } strength_ratio = { tag = NMX ratio > 0.71 } } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+	}
+	dsa_fx_gadsden_mesilla_escalate_s = {
+		icon = generic_military
+		allowed = { tag = NMX }
+		visible = { any_country = { owns_state = 482 OR = { original_tag = MEX }  } NOT = { has_global_flag = dsa_fx_gadsden_mesilla_settled } NOT = { has_global_flag = dsa_fx_gadsden_mesilla_war }  has_global_flag = dsa_fx_gadsden_mesilla_standoff NMX = { OR = { owns_state = 1118 } } }
+		available = {
+			NOT = { has_global_flag = dsa_fx_gadsden_mesilla_young }
+			date > 1937.7.1
+			NOT = { any_country = { owns_state = 482 OR = { original_tag = MEX } is_in_faction_with = ROOT } }
+			NOT = { any_country = { owns_state = 482 OR = { original_tag = MEX } has_war_with = NMX } }
+			
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_gadsden_mesilla_escalate_s"
+			clr_global_flag = dsa_fx_gadsden_mesilla_standoff set_global_flag = dsa_fx_gadsden_mesilla_war set_global_flag = { flag = dsa_fx_gadsden_mesilla_truce_wait value = 1 days = 60 } NMX = { set_country_flag = dsa_fx_gadsden_mesilla_attacker if = { limit = { NOT = { has_country_flag = dsa_fx_gadsden_mesilla_press } } set_country_flag = dsa_fx_gadsden_mesilla_press add_to_variable = { var = dsa_claims_pressed value = 1 } add_state_claim = 482  } } NMX = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } every_country = { limit = { owns_state = 482 OR = { original_tag = MEX } } if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } if = { limit = { NMX = { is_in_faction_with = FED is_faction_leader = no } } set_global_flag = dsa_fx_gadsden_mesilla_compact_war NMX = { set_country_flag = dsa_fx_gadsden_mesilla_suspended leave_faction = yes } } every_country = { limit = { owns_state = 482 OR = { original_tag = MEX } } NMX = { declare_war_on = { target = PREV type = take_state_focus generator = { 482 } } } } if = { limit = { has_global_flag = dsa_fx_gadsden_mesilla_compact_war country_exists = FED } FED = { country_event = { id = dsa_foreign.76 days = 1 } } } log = "DSA-LOG [GetDateText] gadsden_mesilla war declared by S"
+		}
+		ai_will_do = { base = 4 modifier = { factor = 2 any_country = { owns_state = 482 OR = { original_tag = MEX } strength_ratio = { tag = NMX ratio < 0.83 } } } modifier = { factor = 0 any_country = { owns_state = 482 OR = { original_tag = MEX } strength_ratio = { tag = NMX ratio > 0.71 } } } modifier = { factor = 0.1 has_war = yes } modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+	}
+	dsa_fx_gadsden_mesilla_compact_s = {
+		icon = generic_civil_support
+		allowed = { tag = NMX }
+		visible = { any_country = { owns_state = 482 OR = { original_tag = MEX }  } NOT = { has_global_flag = dsa_fx_gadsden_mesilla_settled } NOT = { has_global_flag = dsa_fx_gadsden_mesilla_war }  OR = { has_country_flag = dsa_fx_gadsden_mesilla_press any_country = { owns_state = 482 OR = { original_tag = MEX } has_country_flag = dsa_fx_gadsden_mesilla_press } } }
+		available = { NOT = { any_country = { owns_state = 482 OR = { original_tag = MEX } has_war_with = NMX } } NOT = { has_global_flag = dsa_fx_gadsden_mesilla_young } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_gadsden_mesilla_compact_s"
+			every_country = { limit = { owns_state = 482 OR = { original_tag = MEX } } country_event = { id = dsa_foreign.73 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 3 any_country = { owns_state = 482 OR = { original_tag = MEX } strength_ratio = { tag = NMX ratio > 0.71 } } } modifier = { factor = 0.3 any_country = { owns_state = 482 OR = { original_tag = MEX } strength_ratio = { tag = NMX ratio < 0.83 } } } modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+	}
+	dsa_fx_gadsden_mesilla_press_f = {
+		icon = generic_political_discourse
+		allowed = { OR = { original_tag = MEX } }
+		visible = { owns_state = 482 country_exists = NMX NOT = { has_global_flag = dsa_fx_gadsden_mesilla_settled } NOT = { has_global_flag = dsa_fx_gadsden_mesilla_war }  NOT = { has_country_flag = dsa_fx_gadsden_mesilla_press } NMX = { OR = { owns_state = 1118 } } OR = { has_government = fascism has_government = communism } NOT = { has_country_flag = dsa_fx_gadsden_mesilla_satisfied } NOT = { has_country_flag = dsa_fx_gadsden_mesilla_humbled } }
+		available = { NOT = { has_war_with = NMX } NOT = { check_variable = { dsa_claims_pressed > 1 } } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_gadsden_mesilla_press_f"
+			if = { limit = { NOT = { has_country_flag = dsa_fx_gadsden_mesilla_press } } set_country_flag = dsa_fx_gadsden_mesilla_press add_to_variable = { var = dsa_claims_pressed value = 1 } if = { limit = { NMX = { owns_state = 1118 } } add_state_claim = 1118 }  }
+			NMX = { country_event = { id = dsa_foreign.71 } }
+		}
+		ai_will_do = { base = 8 modifier = { factor = 1.5 strength_ratio = { tag = NMX ratio > 1.2 } } modifier = { factor = 0.3 strength_ratio = { tag = NMX ratio < 0.7 } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 1.5 has_political_power > 150 } modifier = { factor = 2 has_government = fascism } modifier = { factor = 0.5 has_government = democratic } modifier = { factor = 0.6 has_government = neutrality } }
+	}
+	dsa_fx_gadsden_mesilla_standoff_f = {
+		icon = generic_fortification
+		allowed = { OR = { original_tag = MEX } }
+		visible = { owns_state = 482 country_exists = NMX NOT = { has_global_flag = dsa_fx_gadsden_mesilla_settled } NOT = { has_global_flag = dsa_fx_gadsden_mesilla_war }  has_country_flag = dsa_fx_gadsden_mesilla_press NOT = { has_global_flag = dsa_fx_gadsden_mesilla_standoff } }
+		available = { NOT = { has_war_with = NMX } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_gadsden_mesilla_standoff_f"
+			set_global_flag = dsa_fx_gadsden_mesilla_standoff
+			set_global_flag = { flag = dsa_fx_gadsden_mesilla_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			
+			NMX = { country_event = { id = dsa_foreign.72 } }
+		}
+		ai_will_do = { base = 10 modifier = { factor = 2 strength_ratio = { tag = NMX ratio > 1.2 } } modifier = { factor = 0 strength_ratio = { tag = NMX ratio < 0.7 } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 2 has_government = fascism } modifier = { factor = 0.5 has_government = democratic } modifier = { factor = 0.6 has_government = neutrality } }
+	}
+	dsa_fx_gadsden_mesilla_escalate_f = {
+		icon = generic_military
+		allowed = { OR = { original_tag = MEX } }
+		visible = { owns_state = 482 country_exists = NMX NOT = { has_global_flag = dsa_fx_gadsden_mesilla_settled } NOT = { has_global_flag = dsa_fx_gadsden_mesilla_war }  has_global_flag = dsa_fx_gadsden_mesilla_standoff NMX = { OR = { owns_state = 1118 } } }
+		available = {
+			NOT = { has_global_flag = dsa_fx_gadsden_mesilla_young }
+			date > 1937.7.1
+			NOT = { is_in_faction_with = NMX }
+			NOT = { has_war_with = NMX }
+			
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_gadsden_mesilla_escalate_f"
+			clr_global_flag = dsa_fx_gadsden_mesilla_standoff set_global_flag = dsa_fx_gadsden_mesilla_war set_global_flag = { flag = dsa_fx_gadsden_mesilla_truce_wait value = 1 days = 60 } every_country = { limit = { owns_state = 482 OR = { original_tag = MEX } } set_country_flag = dsa_fx_gadsden_mesilla_attacker if = { limit = { NOT = { has_country_flag = dsa_fx_gadsden_mesilla_press } } set_country_flag = dsa_fx_gadsden_mesilla_press add_to_variable = { var = dsa_claims_pressed value = 1 } if = { limit = { NMX = { owns_state = 1118 } } add_state_claim = 1118 }  } } NMX = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } every_country = { limit = { owns_state = 482 OR = { original_tag = MEX } } if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } if = { limit = { NMX = { is_in_faction_with = FED is_faction_leader = no } } set_global_flag = dsa_fx_gadsden_mesilla_compact_war NMX = { set_country_flag = dsa_fx_gadsden_mesilla_suspended leave_faction = yes } } every_country = { limit = { owns_state = 482 OR = { original_tag = MEX } } if = { limit = { NMX = { owns_state = 1118 } } declare_war_on = { target = NMX type = take_state_focus generator = { 1118 } } } } if = { limit = { has_global_flag = dsa_fx_gadsden_mesilla_compact_war country_exists = FED } FED = { country_event = { id = dsa_foreign.76 days = 1 } } } log = "DSA-LOG [GetDateText] gadsden_mesilla war declared by F"
+		}
+		ai_will_do = { base = 4 modifier = { factor = 2 strength_ratio = { tag = NMX ratio > 1.2 } } modifier = { factor = 0 strength_ratio = { tag = NMX ratio < 0.7 } } modifier = { factor = 0.1 has_war = yes } modifier = { factor = 2 has_government = fascism } modifier = { factor = 0.5 has_government = democratic } modifier = { factor = 0.6 has_government = neutrality } }
+	}
+	dsa_fx_gadsden_mesilla_compact_f = {
+		icon = generic_civil_support
+		allowed = { OR = { original_tag = MEX } }
+		visible = { owns_state = 482 country_exists = NMX NOT = { has_global_flag = dsa_fx_gadsden_mesilla_settled } NOT = { has_global_flag = dsa_fx_gadsden_mesilla_war }  OR = { has_country_flag = dsa_fx_gadsden_mesilla_press NMX = { has_country_flag = dsa_fx_gadsden_mesilla_press } } }
+		available = { NOT = { has_war_with = NMX } NOT = { has_global_flag = dsa_fx_gadsden_mesilla_young } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_gadsden_mesilla_compact_f"
+			NMX = { country_event = { id = dsa_foreign.73 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 3 strength_ratio = { tag = NMX ratio < 0.7 } } modifier = { factor = 0.3 strength_ratio = { tag = NMX ratio > 1.2 } } modifier = { factor = 2 has_government = democratic } modifier = { factor = 1.5 has_government = neutrality } modifier = { factor = 0.3 has_government = fascism } }
+	}
+	dsa_fx_chicago_diversion_press_s = {
+		icon = generic_political_discourse
+		allowed = { tag = ILL }
+		visible = { any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE }  } NOT = { has_global_flag = dsa_fx_chicago_diversion_settled } NOT = { has_global_flag = dsa_fx_chicago_diversion_war }  NOT = { has_country_flag = dsa_fx_chicago_diversion_press }   NOT = { has_country_flag = dsa_fx_chicago_diversion_satisfied } NOT = { has_country_flag = dsa_fx_chicago_diversion_humbled } }
+		available = { NOT = { any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } has_war_with = ILL } } NOT = { check_variable = { dsa_claims_pressed > 1 } } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_chicago_diversion_press_s"
+			if = { limit = { NOT = { has_country_flag = dsa_fx_chicago_diversion_press } } set_country_flag = dsa_fx_chicago_diversion_press add_to_variable = { var = dsa_claims_pressed value = 1 } add_state_claim = 276 if = { limit = { country_exists = MCH NOT = { tag = MCH } } MCH = { add_opinion_modifier = { target = ILL modifier = dsa_fx_sided_against } } } if = { limit = { country_exists = WSC NOT = { tag = WSC } } WSC = { add_opinion_modifier = { target = ILL modifier = dsa_fx_sided_against } } } if = { limit = { country_exists = MIN NOT = { tag = MIN } } MIN = { add_opinion_modifier = { target = ILL modifier = dsa_fx_sided_against } } } if = { limit = { country_exists = OHI NOT = { tag = OHI } } OHI = { add_opinion_modifier = { target = ILL modifier = dsa_fx_sided_against } } } if = { limit = { country_exists = PEN NOT = { tag = PEN } } PEN = { add_opinion_modifier = { target = ILL modifier = dsa_fx_sided_against } } } if = { limit = { country_exists = NYK NOT = { tag = NYK } } NYK = { add_opinion_modifier = { target = ILL modifier = dsa_fx_sided_against } } } }
+			every_country = { limit = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } } country_event = { id = dsa_foreign.81 } }
+		}
+		ai_will_do = { base = 4 modifier = { factor = 1.5 any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = ILL ratio < 0.83 } } } modifier = { factor = 0.3 any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = ILL ratio > 0.71 } } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 1.5 has_political_power > 150 } modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+	}
+	dsa_fx_chicago_diversion_standoff_s = {
+		icon = generic_fortification
+		allowed = { tag = ILL }
+		visible = { any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE }  } NOT = { has_global_flag = dsa_fx_chicago_diversion_settled } NOT = { has_global_flag = dsa_fx_chicago_diversion_war }  has_country_flag = dsa_fx_chicago_diversion_press NOT = { has_global_flag = dsa_fx_chicago_diversion_standoff } }
+		available = { NOT = { any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } has_war_with = ILL } } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_chicago_diversion_standoff_s"
+			set_global_flag = dsa_fx_chicago_diversion_standoff
+			set_global_flag = { flag = dsa_fx_chicago_diversion_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			
+			every_country = { limit = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } } country_event = { id = dsa_foreign.82 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 2 any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = ILL ratio < 0.83 } } } modifier = { factor = 0 any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = ILL ratio > 0.71 } } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+	}
+	dsa_fx_chicago_diversion_compact_s = {
+		icon = generic_civil_support
+		allowed = { tag = ILL }
+		visible = { any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE }  } NOT = { has_global_flag = dsa_fx_chicago_diversion_settled } NOT = { has_global_flag = dsa_fx_chicago_diversion_war }  OR = { has_country_flag = dsa_fx_chicago_diversion_press any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } has_country_flag = dsa_fx_chicago_diversion_press } } }
+		available = { NOT = { any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } has_war_with = ILL } } NOT = { has_global_flag = dsa_fx_chicago_diversion_young } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_chicago_diversion_compact_s"
+			every_country = { limit = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } } country_event = { id = dsa_foreign.83 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 3 any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = ILL ratio > 0.71 } } } modifier = { factor = 0.3 any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = ILL ratio < 0.83 } } } modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+	}
+	dsa_fx_chicago_diversion_press_f = {
+		icon = generic_political_discourse
+		allowed = { OR = { original_tag = CAN original_tag = QUE } }
+		visible = { owns_state = 276 country_exists = ILL NOT = { has_global_flag = dsa_fx_chicago_diversion_settled } NOT = { has_global_flag = dsa_fx_chicago_diversion_war }  NOT = { has_country_flag = dsa_fx_chicago_diversion_press }   NOT = { has_country_flag = dsa_fx_chicago_diversion_satisfied } NOT = { has_country_flag = dsa_fx_chicago_diversion_humbled } }
+		available = { NOT = { has_war_with = ILL } NOT = { check_variable = { dsa_claims_pressed > 1 } } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_chicago_diversion_press_f"
+			if = { limit = { NOT = { has_country_flag = dsa_fx_chicago_diversion_press } } set_country_flag = dsa_fx_chicago_diversion_press add_to_variable = { var = dsa_claims_pressed value = 1 }  if = { limit = { country_exists = MCH NOT = { tag = MCH } } MCH = { add_opinion_modifier = { target = ILL modifier = dsa_fx_sided_against } } } if = { limit = { country_exists = WSC NOT = { tag = WSC } } WSC = { add_opinion_modifier = { target = ILL modifier = dsa_fx_sided_against } } } if = { limit = { country_exists = MIN NOT = { tag = MIN } } MIN = { add_opinion_modifier = { target = ILL modifier = dsa_fx_sided_against } } } if = { limit = { country_exists = OHI NOT = { tag = OHI } } OHI = { add_opinion_modifier = { target = ILL modifier = dsa_fx_sided_against } } } if = { limit = { country_exists = PEN NOT = { tag = PEN } } PEN = { add_opinion_modifier = { target = ILL modifier = dsa_fx_sided_against } } } if = { limit = { country_exists = NYK NOT = { tag = NYK } } NYK = { add_opinion_modifier = { target = ILL modifier = dsa_fx_sided_against } } } }
+			ILL = { country_event = { id = dsa_foreign.81 } }
+		}
+		ai_will_do = { base = 4 modifier = { factor = 1.5 strength_ratio = { tag = ILL ratio > 1.2 } } modifier = { factor = 0.3 strength_ratio = { tag = ILL ratio < 0.7 } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 1.5 has_political_power > 150 } modifier = { factor = 2 has_government = fascism } modifier = { factor = 0.5 has_government = democratic } modifier = { factor = 0.6 has_government = neutrality } }
+	}
+	dsa_fx_chicago_diversion_standoff_f = {
+		icon = generic_fortification
+		allowed = { OR = { original_tag = CAN original_tag = QUE } }
+		visible = { owns_state = 276 country_exists = ILL NOT = { has_global_flag = dsa_fx_chicago_diversion_settled } NOT = { has_global_flag = dsa_fx_chicago_diversion_war }  has_country_flag = dsa_fx_chicago_diversion_press NOT = { has_global_flag = dsa_fx_chicago_diversion_standoff } }
+		available = { NOT = { has_war_with = ILL } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_chicago_diversion_standoff_f"
+			set_global_flag = dsa_fx_chicago_diversion_standoff
+			set_global_flag = { flag = dsa_fx_chicago_diversion_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			
+			ILL = { country_event = { id = dsa_foreign.82 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 2 strength_ratio = { tag = ILL ratio > 1.2 } } modifier = { factor = 0 strength_ratio = { tag = ILL ratio < 0.7 } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 2 has_government = fascism } modifier = { factor = 0.5 has_government = democratic } modifier = { factor = 0.6 has_government = neutrality } }
+	}
+	dsa_fx_chicago_diversion_compact_f = {
+		icon = generic_civil_support
+		allowed = { OR = { original_tag = CAN original_tag = QUE } }
+		visible = { owns_state = 276 country_exists = ILL NOT = { has_global_flag = dsa_fx_chicago_diversion_settled } NOT = { has_global_flag = dsa_fx_chicago_diversion_war }  OR = { has_country_flag = dsa_fx_chicago_diversion_press ILL = { has_country_flag = dsa_fx_chicago_diversion_press } } }
+		available = { NOT = { has_war_with = ILL } NOT = { has_global_flag = dsa_fx_chicago_diversion_young } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_chicago_diversion_compact_f"
+			ILL = { country_event = { id = dsa_foreign.83 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 3 strength_ratio = { tag = ILL ratio < 0.7 } } modifier = { factor = 0.3 strength_ratio = { tag = ILL ratio > 1.2 } } modifier = { factor = 2 has_government = democratic } modifier = { factor = 1.5 has_government = neutrality } modifier = { factor = 0.3 has_government = fascism } }
+	}
+	dsa_fx_trail_smelter_press_s = {
+		icon = generic_political_discourse
+		allowed = { tag = WSH }
+		visible = { any_country = { owns_state = 473 OR = { original_tag = CAN original_tag = QUE }  } NOT = { has_global_flag = dsa_fx_trail_smelter_settled } NOT = { has_global_flag = dsa_fx_trail_smelter_war }  NOT = { has_country_flag = dsa_fx_trail_smelter_press }   NOT = { has_country_flag = dsa_fx_trail_smelter_satisfied } NOT = { has_country_flag = dsa_fx_trail_smelter_humbled } }
+		available = { NOT = { any_country = { owns_state = 473 OR = { original_tag = CAN original_tag = QUE } has_war_with = WSH } } NOT = { check_variable = { dsa_claims_pressed > 1 } } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_trail_smelter_press_s"
+			if = { limit = { NOT = { has_country_flag = dsa_fx_trail_smelter_press } } set_country_flag = dsa_fx_trail_smelter_press add_to_variable = { var = dsa_claims_pressed value = 1 } add_state_claim = 473  }
+			every_country = { limit = { owns_state = 473 OR = { original_tag = CAN original_tag = QUE } } country_event = { id = dsa_foreign.91 } }
+		}
+		ai_will_do = { base = 4 modifier = { factor = 1.5 any_country = { owns_state = 473 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = WSH ratio < 0.83 } } } modifier = { factor = 0.3 any_country = { owns_state = 473 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = WSH ratio > 0.71 } } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 1.5 has_political_power > 150 } modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+	}
+	dsa_fx_trail_smelter_standoff_s = {
+		icon = generic_fortification
+		allowed = { tag = WSH }
+		visible = { any_country = { owns_state = 473 OR = { original_tag = CAN original_tag = QUE }  } NOT = { has_global_flag = dsa_fx_trail_smelter_settled } NOT = { has_global_flag = dsa_fx_trail_smelter_war }  has_country_flag = dsa_fx_trail_smelter_press NOT = { has_global_flag = dsa_fx_trail_smelter_standoff } }
+		available = { NOT = { any_country = { owns_state = 473 OR = { original_tag = CAN original_tag = QUE } has_war_with = WSH } } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_trail_smelter_standoff_s"
+			set_global_flag = dsa_fx_trail_smelter_standoff
+			set_global_flag = { flag = dsa_fx_trail_smelter_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			
+			every_country = { limit = { owns_state = 473 OR = { original_tag = CAN original_tag = QUE } } country_event = { id = dsa_foreign.92 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 2 any_country = { owns_state = 473 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = WSH ratio < 0.83 } } } modifier = { factor = 0 any_country = { owns_state = 473 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = WSH ratio > 0.71 } } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+	}
+	dsa_fx_trail_smelter_escalate_s = {
+		icon = generic_military
+		allowed = { tag = WSH }
+		visible = { any_country = { owns_state = 473 OR = { original_tag = CAN original_tag = QUE }  } NOT = { has_global_flag = dsa_fx_trail_smelter_settled } NOT = { has_global_flag = dsa_fx_trail_smelter_war }  has_global_flag = dsa_fx_trail_smelter_standoff  }
+		available = {
+			NOT = { has_global_flag = dsa_fx_trail_smelter_young }
+			date > 1937.7.1
+			NOT = { any_country = { owns_state = 473 OR = { original_tag = CAN original_tag = QUE } is_in_faction_with = ROOT } }
+			NOT = { any_country = { owns_state = 473 OR = { original_tag = CAN original_tag = QUE } has_war_with = WSH } }
+			NOT = { has_global_flag = dsa_fx_trail_smelter_london }
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_trail_smelter_escalate_s"
+			set_global_flag = { flag = dsa_fx_trail_smelter_london value = 1 days = 180 }
+			if = { limit = { country_exists = ENG any_country = { owns_state = 473 OR = { original_tag = CAN original_tag = QUE } is_subject_of = ENG } } ENG = { country_event = { id = dsa_foreign.97 days = 1 } } } else = { clr_global_flag = dsa_fx_trail_smelter_standoff set_global_flag = dsa_fx_trail_smelter_war set_global_flag = { flag = dsa_fx_trail_smelter_truce_wait value = 1 days = 60 } WSH = { set_country_flag = dsa_fx_trail_smelter_attacker if = { limit = { NOT = { has_country_flag = dsa_fx_trail_smelter_press } } set_country_flag = dsa_fx_trail_smelter_press add_to_variable = { var = dsa_claims_pressed value = 1 } add_state_claim = 473  } } WSH = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } every_country = { limit = { owns_state = 473 OR = { original_tag = CAN original_tag = QUE } } if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } if = { limit = { WSH = { is_in_faction_with = FED is_faction_leader = no } } set_global_flag = dsa_fx_trail_smelter_compact_war WSH = { set_country_flag = dsa_fx_trail_smelter_suspended leave_faction = yes } } every_country = { limit = { owns_state = 473 OR = { original_tag = CAN original_tag = QUE } } WSH = { declare_war_on = { target = PREV type = take_state_focus generator = { 473 } } } } if = { limit = { has_global_flag = dsa_fx_trail_smelter_compact_war country_exists = FED } FED = { country_event = { id = dsa_foreign.96 days = 1 } } } log = "DSA-LOG [GetDateText] trail_smelter war declared by S" }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 2 any_country = { owns_state = 473 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = WSH ratio < 0.83 } } } modifier = { factor = 0 any_country = { owns_state = 473 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = WSH ratio > 0.71 } } } modifier = { factor = 0.1 has_war = yes } modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+	}
+	dsa_fx_trail_smelter_compact_s = {
+		icon = generic_civil_support
+		allowed = { tag = WSH }
+		visible = { any_country = { owns_state = 473 OR = { original_tag = CAN original_tag = QUE }  } NOT = { has_global_flag = dsa_fx_trail_smelter_settled } NOT = { has_global_flag = dsa_fx_trail_smelter_war }  OR = { has_country_flag = dsa_fx_trail_smelter_press any_country = { owns_state = 473 OR = { original_tag = CAN original_tag = QUE } has_country_flag = dsa_fx_trail_smelter_press } } }
+		available = { NOT = { any_country = { owns_state = 473 OR = { original_tag = CAN original_tag = QUE } has_war_with = WSH } } NOT = { has_global_flag = dsa_fx_trail_smelter_young } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_trail_smelter_compact_s"
+			every_country = { limit = { owns_state = 473 OR = { original_tag = CAN original_tag = QUE } } country_event = { id = dsa_foreign.93 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 3 any_country = { owns_state = 473 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = WSH ratio > 0.71 } } } modifier = { factor = 0.3 any_country = { owns_state = 473 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = WSH ratio < 0.83 } } } modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+	}
+	dsa_fx_trail_smelter_press_f = {
+		icon = generic_political_discourse
+		allowed = { OR = { original_tag = CAN original_tag = QUE } }
+		visible = { owns_state = 473 country_exists = WSH NOT = { has_global_flag = dsa_fx_trail_smelter_settled } NOT = { has_global_flag = dsa_fx_trail_smelter_war }  NOT = { has_country_flag = dsa_fx_trail_smelter_press }   NOT = { has_country_flag = dsa_fx_trail_smelter_satisfied } NOT = { has_country_flag = dsa_fx_trail_smelter_humbled } }
+		available = { NOT = { has_war_with = WSH } NOT = { check_variable = { dsa_claims_pressed > 1 } } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_trail_smelter_press_f"
+			if = { limit = { NOT = { has_country_flag = dsa_fx_trail_smelter_press } } set_country_flag = dsa_fx_trail_smelter_press add_to_variable = { var = dsa_claims_pressed value = 1 }   }
+			WSH = { country_event = { id = dsa_foreign.91 } }
+		}
+		ai_will_do = { base = 4 modifier = { factor = 1.5 strength_ratio = { tag = WSH ratio > 1.2 } } modifier = { factor = 0.3 strength_ratio = { tag = WSH ratio < 0.7 } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 1.5 has_political_power > 150 } modifier = { factor = 2 has_government = fascism } modifier = { factor = 0.5 has_government = democratic } modifier = { factor = 0.6 has_government = neutrality } }
+	}
+	dsa_fx_trail_smelter_standoff_f = {
+		icon = generic_fortification
+		allowed = { OR = { original_tag = CAN original_tag = QUE } }
+		visible = { owns_state = 473 country_exists = WSH NOT = { has_global_flag = dsa_fx_trail_smelter_settled } NOT = { has_global_flag = dsa_fx_trail_smelter_war }  has_country_flag = dsa_fx_trail_smelter_press NOT = { has_global_flag = dsa_fx_trail_smelter_standoff } }
+		available = { NOT = { has_war_with = WSH } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_trail_smelter_standoff_f"
+			set_global_flag = dsa_fx_trail_smelter_standoff
+			set_global_flag = { flag = dsa_fx_trail_smelter_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			
+			WSH = { country_event = { id = dsa_foreign.92 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 2 strength_ratio = { tag = WSH ratio > 1.2 } } modifier = { factor = 0 strength_ratio = { tag = WSH ratio < 0.7 } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 2 has_government = fascism } modifier = { factor = 0.5 has_government = democratic } modifier = { factor = 0.6 has_government = neutrality } }
+	}
+	dsa_fx_trail_smelter_compact_f = {
+		icon = generic_civil_support
+		allowed = { OR = { original_tag = CAN original_tag = QUE } }
+		visible = { owns_state = 473 country_exists = WSH NOT = { has_global_flag = dsa_fx_trail_smelter_settled } NOT = { has_global_flag = dsa_fx_trail_smelter_war }  OR = { has_country_flag = dsa_fx_trail_smelter_press WSH = { has_country_flag = dsa_fx_trail_smelter_press } } }
+		available = { NOT = { has_war_with = WSH } NOT = { has_global_flag = dsa_fx_trail_smelter_young } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_trail_smelter_compact_f"
+			WSH = { country_event = { id = dsa_foreign.93 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 3 strength_ratio = { tag = WSH ratio < 0.7 } } modifier = { factor = 0.3 strength_ratio = { tag = WSH ratio > 1.2 } } modifier = { factor = 2 has_government = democratic } modifier = { factor = 1.5 has_government = neutrality } modifier = { factor = 0.3 has_government = fascism } }
+	}
+	dsa_fx_fraser_sockeye_press_s = {
+		icon = generic_political_discourse
+		allowed = { tag = WSH }
+		visible = { any_country = { owns_state = 473 OR = { original_tag = CAN original_tag = QUE }  } NOT = { has_global_flag = dsa_fx_fraser_sockeye_settled } NOT = { has_global_flag = dsa_fx_fraser_sockeye_war }  NOT = { has_country_flag = dsa_fx_fraser_sockeye_press }   NOT = { has_country_flag = dsa_fx_fraser_sockeye_satisfied } NOT = { has_country_flag = dsa_fx_fraser_sockeye_humbled } }
+		available = { NOT = { any_country = { owns_state = 473 OR = { original_tag = CAN original_tag = QUE } has_war_with = WSH } } NOT = { check_variable = { dsa_claims_pressed > 1 } } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_fraser_sockeye_press_s"
+			if = { limit = { NOT = { has_country_flag = dsa_fx_fraser_sockeye_press } } set_country_flag = dsa_fx_fraser_sockeye_press add_to_variable = { var = dsa_claims_pressed value = 1 } add_state_claim = 473  }
+			every_country = { limit = { owns_state = 473 OR = { original_tag = CAN original_tag = QUE } } country_event = { id = dsa_foreign.101 } }
+		}
+		ai_will_do = { base = 4 modifier = { factor = 1.5 any_country = { owns_state = 473 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = WSH ratio < 0.83 } } } modifier = { factor = 0.3 any_country = { owns_state = 473 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = WSH ratio > 0.71 } } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 1.5 has_political_power > 150 } modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+	}
+	dsa_fx_fraser_sockeye_standoff_s = {
+		icon = generic_fortification
+		allowed = { tag = WSH }
+		visible = { any_country = { owns_state = 473 OR = { original_tag = CAN original_tag = QUE }  } NOT = { has_global_flag = dsa_fx_fraser_sockeye_settled } NOT = { has_global_flag = dsa_fx_fraser_sockeye_war }  has_country_flag = dsa_fx_fraser_sockeye_press NOT = { has_global_flag = dsa_fx_fraser_sockeye_standoff } }
+		available = { NOT = { any_country = { owns_state = 473 OR = { original_tag = CAN original_tag = QUE } has_war_with = WSH } } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_fraser_sockeye_standoff_s"
+			set_global_flag = dsa_fx_fraser_sockeye_standoff
+			set_global_flag = { flag = dsa_fx_fraser_sockeye_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			
+			every_country = { limit = { owns_state = 473 OR = { original_tag = CAN original_tag = QUE } } country_event = { id = dsa_foreign.102 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 2 any_country = { owns_state = 473 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = WSH ratio < 0.83 } } } modifier = { factor = 0 any_country = { owns_state = 473 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = WSH ratio > 0.71 } } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+	}
+	dsa_fx_fraser_sockeye_escalate_s = {
+		icon = generic_military
+		allowed = { tag = WSH }
+		visible = { any_country = { owns_state = 473 OR = { original_tag = CAN original_tag = QUE }  } NOT = { has_global_flag = dsa_fx_fraser_sockeye_settled } NOT = { has_global_flag = dsa_fx_fraser_sockeye_war }  has_global_flag = dsa_fx_fraser_sockeye_standoff  }
+		available = {
+			NOT = { has_global_flag = dsa_fx_fraser_sockeye_young }
+			date > 1937.7.1
+			NOT = { any_country = { owns_state = 473 OR = { original_tag = CAN original_tag = QUE } is_in_faction_with = ROOT } }
+			NOT = { any_country = { owns_state = 473 OR = { original_tag = CAN original_tag = QUE } has_war_with = WSH } }
+			NOT = { has_global_flag = dsa_fx_fraser_sockeye_london }
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_fraser_sockeye_escalate_s"
+			set_global_flag = { flag = dsa_fx_fraser_sockeye_london value = 1 days = 180 }
+			if = { limit = { country_exists = ENG any_country = { owns_state = 473 OR = { original_tag = CAN original_tag = QUE } is_subject_of = ENG } } ENG = { country_event = { id = dsa_foreign.107 days = 1 } } } else = { clr_global_flag = dsa_fx_fraser_sockeye_standoff set_global_flag = dsa_fx_fraser_sockeye_war set_global_flag = { flag = dsa_fx_fraser_sockeye_truce_wait value = 1 days = 60 } WSH = { set_country_flag = dsa_fx_fraser_sockeye_attacker if = { limit = { NOT = { has_country_flag = dsa_fx_fraser_sockeye_press } } set_country_flag = dsa_fx_fraser_sockeye_press add_to_variable = { var = dsa_claims_pressed value = 1 } add_state_claim = 473  } } WSH = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } every_country = { limit = { owns_state = 473 OR = { original_tag = CAN original_tag = QUE } } if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } if = { limit = { WSH = { is_in_faction_with = FED is_faction_leader = no } } set_global_flag = dsa_fx_fraser_sockeye_compact_war WSH = { set_country_flag = dsa_fx_fraser_sockeye_suspended leave_faction = yes } } every_country = { limit = { owns_state = 473 OR = { original_tag = CAN original_tag = QUE } } WSH = { declare_war_on = { target = PREV type = take_state_focus generator = { 473 } } } } if = { limit = { has_global_flag = dsa_fx_fraser_sockeye_compact_war country_exists = FED } FED = { country_event = { id = dsa_foreign.106 days = 1 } } } log = "DSA-LOG [GetDateText] fraser_sockeye war declared by S" }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 2 any_country = { owns_state = 473 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = WSH ratio < 0.83 } } } modifier = { factor = 0 any_country = { owns_state = 473 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = WSH ratio > 0.71 } } } modifier = { factor = 0.1 has_war = yes } modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+	}
+	dsa_fx_fraser_sockeye_compact_s = {
+		icon = generic_civil_support
+		allowed = { tag = WSH }
+		visible = { any_country = { owns_state = 473 OR = { original_tag = CAN original_tag = QUE }  } NOT = { has_global_flag = dsa_fx_fraser_sockeye_settled } NOT = { has_global_flag = dsa_fx_fraser_sockeye_war }  OR = { has_country_flag = dsa_fx_fraser_sockeye_press any_country = { owns_state = 473 OR = { original_tag = CAN original_tag = QUE } has_country_flag = dsa_fx_fraser_sockeye_press } } }
+		available = { NOT = { any_country = { owns_state = 473 OR = { original_tag = CAN original_tag = QUE } has_war_with = WSH } } NOT = { has_global_flag = dsa_fx_fraser_sockeye_young } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_fraser_sockeye_compact_s"
+			every_country = { limit = { owns_state = 473 OR = { original_tag = CAN original_tag = QUE } } country_event = { id = dsa_foreign.103 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 3 any_country = { owns_state = 473 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = WSH ratio > 0.71 } } } modifier = { factor = 0.3 any_country = { owns_state = 473 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = WSH ratio < 0.83 } } } modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+	}
+	dsa_fx_fraser_sockeye_press_f = {
+		icon = generic_political_discourse
+		allowed = { OR = { original_tag = CAN original_tag = QUE } }
+		visible = { owns_state = 473 country_exists = WSH NOT = { has_global_flag = dsa_fx_fraser_sockeye_settled } NOT = { has_global_flag = dsa_fx_fraser_sockeye_war }  NOT = { has_country_flag = dsa_fx_fraser_sockeye_press }   NOT = { has_country_flag = dsa_fx_fraser_sockeye_satisfied } NOT = { has_country_flag = dsa_fx_fraser_sockeye_humbled } }
+		available = { NOT = { has_war_with = WSH } NOT = { check_variable = { dsa_claims_pressed > 1 } } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_fraser_sockeye_press_f"
+			if = { limit = { NOT = { has_country_flag = dsa_fx_fraser_sockeye_press } } set_country_flag = dsa_fx_fraser_sockeye_press add_to_variable = { var = dsa_claims_pressed value = 1 }   }
+			WSH = { country_event = { id = dsa_foreign.101 } }
+		}
+		ai_will_do = { base = 4 modifier = { factor = 1.5 strength_ratio = { tag = WSH ratio > 1.2 } } modifier = { factor = 0.3 strength_ratio = { tag = WSH ratio < 0.7 } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 1.5 has_political_power > 150 } modifier = { factor = 2 has_government = fascism } modifier = { factor = 0.5 has_government = democratic } modifier = { factor = 0.6 has_government = neutrality } }
+	}
+	dsa_fx_fraser_sockeye_standoff_f = {
+		icon = generic_fortification
+		allowed = { OR = { original_tag = CAN original_tag = QUE } }
+		visible = { owns_state = 473 country_exists = WSH NOT = { has_global_flag = dsa_fx_fraser_sockeye_settled } NOT = { has_global_flag = dsa_fx_fraser_sockeye_war }  has_country_flag = dsa_fx_fraser_sockeye_press NOT = { has_global_flag = dsa_fx_fraser_sockeye_standoff } }
+		available = { NOT = { has_war_with = WSH } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_fraser_sockeye_standoff_f"
+			set_global_flag = dsa_fx_fraser_sockeye_standoff
+			set_global_flag = { flag = dsa_fx_fraser_sockeye_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			
+			WSH = { country_event = { id = dsa_foreign.102 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 2 strength_ratio = { tag = WSH ratio > 1.2 } } modifier = { factor = 0 strength_ratio = { tag = WSH ratio < 0.7 } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 2 has_government = fascism } modifier = { factor = 0.5 has_government = democratic } modifier = { factor = 0.6 has_government = neutrality } }
+	}
+	dsa_fx_fraser_sockeye_compact_f = {
+		icon = generic_civil_support
+		allowed = { OR = { original_tag = CAN original_tag = QUE } }
+		visible = { owns_state = 473 country_exists = WSH NOT = { has_global_flag = dsa_fx_fraser_sockeye_settled } NOT = { has_global_flag = dsa_fx_fraser_sockeye_war }  OR = { has_country_flag = dsa_fx_fraser_sockeye_press WSH = { has_country_flag = dsa_fx_fraser_sockeye_press } } }
+		available = { NOT = { has_war_with = WSH } NOT = { has_global_flag = dsa_fx_fraser_sockeye_young } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_fraser_sockeye_compact_f"
+			WSH = { country_event = { id = dsa_foreign.103 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 3 strength_ratio = { tag = WSH ratio < 0.7 } } modifier = { factor = 0.3 strength_ratio = { tag = WSH ratio > 1.2 } } modifier = { factor = 2 has_government = democratic } modifier = { factor = 1.5 has_government = neutrality } modifier = { factor = 0.3 has_government = fascism } }
+	}
+	dsa_fx_st_lawrence_press_s = {
+		icon = generic_political_discourse
+		allowed = { tag = NYK }
+		visible = { any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE }  } NOT = { has_global_flag = dsa_fx_st_lawrence_settled } NOT = { has_global_flag = dsa_fx_st_lawrence_war }  NOT = { has_country_flag = dsa_fx_st_lawrence_press }   NOT = { has_country_flag = dsa_fx_st_lawrence_satisfied } NOT = { has_country_flag = dsa_fx_st_lawrence_humbled } }
+		available = { NOT = { any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } has_war_with = NYK } } NOT = { check_variable = { dsa_claims_pressed > 1 } } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_st_lawrence_press_s"
+			if = { limit = { NOT = { has_country_flag = dsa_fx_st_lawrence_press } } set_country_flag = dsa_fx_st_lawrence_press add_to_variable = { var = dsa_claims_pressed value = 1 } add_state_claim = 276  }
+			every_country = { limit = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } } country_event = { id = dsa_foreign.111 } }
+		}
+		ai_will_do = { base = 4 modifier = { factor = 1.5 any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = NYK ratio < 0.83 } } } modifier = { factor = 0.3 any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = NYK ratio > 0.71 } } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 1.5 has_political_power > 150 } modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+	}
+	dsa_fx_st_lawrence_standoff_s = {
+		icon = generic_fortification
+		allowed = { tag = NYK }
+		visible = { any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE }  } NOT = { has_global_flag = dsa_fx_st_lawrence_settled } NOT = { has_global_flag = dsa_fx_st_lawrence_war }  has_country_flag = dsa_fx_st_lawrence_press NOT = { has_global_flag = dsa_fx_st_lawrence_standoff } }
+		available = { NOT = { any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } has_war_with = NYK } } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_st_lawrence_standoff_s"
+			set_global_flag = dsa_fx_st_lawrence_standoff
+			set_global_flag = { flag = dsa_fx_st_lawrence_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			
+			every_country = { limit = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } } country_event = { id = dsa_foreign.112 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 2 any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = NYK ratio < 0.83 } } } modifier = { factor = 0 any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = NYK ratio > 0.71 } } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+	}
+	dsa_fx_st_lawrence_escalate_s = {
+		icon = generic_military
+		allowed = { tag = NYK }
+		visible = { any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE }  } NOT = { has_global_flag = dsa_fx_st_lawrence_settled } NOT = { has_global_flag = dsa_fx_st_lawrence_war }  has_global_flag = dsa_fx_st_lawrence_standoff  }
+		available = {
+			NOT = { has_global_flag = dsa_fx_st_lawrence_young }
+			date > 1937.7.1
+			NOT = { any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } is_in_faction_with = ROOT } }
+			NOT = { any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } has_war_with = NYK } }
+			NOT = { has_global_flag = dsa_fx_st_lawrence_london }
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_st_lawrence_escalate_s"
+			set_global_flag = { flag = dsa_fx_st_lawrence_london value = 1 days = 180 }
+			if = { limit = { country_exists = ENG any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } is_subject_of = ENG } } ENG = { country_event = { id = dsa_foreign.117 days = 1 } } } else = { clr_global_flag = dsa_fx_st_lawrence_standoff set_global_flag = dsa_fx_st_lawrence_war set_global_flag = { flag = dsa_fx_st_lawrence_truce_wait value = 1 days = 60 } NYK = { set_country_flag = dsa_fx_st_lawrence_attacker if = { limit = { NOT = { has_country_flag = dsa_fx_st_lawrence_press } } set_country_flag = dsa_fx_st_lawrence_press add_to_variable = { var = dsa_claims_pressed value = 1 } add_state_claim = 276  } } NYK = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } every_country = { limit = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } } if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } if = { limit = { NYK = { is_in_faction_with = FED is_faction_leader = no } } set_global_flag = dsa_fx_st_lawrence_compact_war NYK = { set_country_flag = dsa_fx_st_lawrence_suspended leave_faction = yes } } every_country = { limit = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } } NYK = { declare_war_on = { target = PREV type = take_state_focus generator = { 276 } } } } if = { limit = { has_global_flag = dsa_fx_st_lawrence_compact_war country_exists = FED } FED = { country_event = { id = dsa_foreign.116 days = 1 } } } log = "DSA-LOG [GetDateText] st_lawrence war declared by S" }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 2 any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = NYK ratio < 0.83 } } } modifier = { factor = 0 any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = NYK ratio > 0.71 } } } modifier = { factor = 0.1 has_war = yes } modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+	}
+	dsa_fx_st_lawrence_compact_s = {
+		icon = generic_civil_support
+		allowed = { tag = NYK }
+		visible = { any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE }  } NOT = { has_global_flag = dsa_fx_st_lawrence_settled } NOT = { has_global_flag = dsa_fx_st_lawrence_war }  OR = { has_country_flag = dsa_fx_st_lawrence_press any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } has_country_flag = dsa_fx_st_lawrence_press } } }
+		available = { NOT = { any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } has_war_with = NYK } } NOT = { has_global_flag = dsa_fx_st_lawrence_young } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_st_lawrence_compact_s"
+			every_country = { limit = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } } country_event = { id = dsa_foreign.113 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 3 any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = NYK ratio > 0.71 } } } modifier = { factor = 0.3 any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = NYK ratio < 0.83 } } } modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+	}
+	dsa_fx_st_lawrence_press_f = {
+		icon = generic_political_discourse
+		allowed = { OR = { original_tag = CAN original_tag = QUE } }
+		visible = { owns_state = 276 country_exists = NYK NOT = { has_global_flag = dsa_fx_st_lawrence_settled } NOT = { has_global_flag = dsa_fx_st_lawrence_war }  NOT = { has_country_flag = dsa_fx_st_lawrence_press }   NOT = { has_country_flag = dsa_fx_st_lawrence_satisfied } NOT = { has_country_flag = dsa_fx_st_lawrence_humbled } }
+		available = { NOT = { has_war_with = NYK } NOT = { check_variable = { dsa_claims_pressed > 1 } } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_st_lawrence_press_f"
+			if = { limit = { NOT = { has_country_flag = dsa_fx_st_lawrence_press } } set_country_flag = dsa_fx_st_lawrence_press add_to_variable = { var = dsa_claims_pressed value = 1 }   }
+			NYK = { country_event = { id = dsa_foreign.111 } }
+		}
+		ai_will_do = { base = 4 modifier = { factor = 1.5 strength_ratio = { tag = NYK ratio > 1.2 } } modifier = { factor = 0.3 strength_ratio = { tag = NYK ratio < 0.7 } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 1.5 has_political_power > 150 } modifier = { factor = 2 has_government = fascism } modifier = { factor = 0.5 has_government = democratic } modifier = { factor = 0.6 has_government = neutrality } }
+	}
+	dsa_fx_st_lawrence_standoff_f = {
+		icon = generic_fortification
+		allowed = { OR = { original_tag = CAN original_tag = QUE } }
+		visible = { owns_state = 276 country_exists = NYK NOT = { has_global_flag = dsa_fx_st_lawrence_settled } NOT = { has_global_flag = dsa_fx_st_lawrence_war }  has_country_flag = dsa_fx_st_lawrence_press NOT = { has_global_flag = dsa_fx_st_lawrence_standoff } }
+		available = { NOT = { has_war_with = NYK } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_st_lawrence_standoff_f"
+			set_global_flag = dsa_fx_st_lawrence_standoff
+			set_global_flag = { flag = dsa_fx_st_lawrence_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			
+			NYK = { country_event = { id = dsa_foreign.112 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 2 strength_ratio = { tag = NYK ratio > 1.2 } } modifier = { factor = 0 strength_ratio = { tag = NYK ratio < 0.7 } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 2 has_government = fascism } modifier = { factor = 0.5 has_government = democratic } modifier = { factor = 0.6 has_government = neutrality } }
+	}
+	dsa_fx_st_lawrence_compact_f = {
+		icon = generic_civil_support
+		allowed = { OR = { original_tag = CAN original_tag = QUE } }
+		visible = { owns_state = 276 country_exists = NYK NOT = { has_global_flag = dsa_fx_st_lawrence_settled } NOT = { has_global_flag = dsa_fx_st_lawrence_war }  OR = { has_country_flag = dsa_fx_st_lawrence_press NYK = { has_country_flag = dsa_fx_st_lawrence_press } } }
+		available = { NOT = { has_war_with = NYK } NOT = { has_global_flag = dsa_fx_st_lawrence_young } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_st_lawrence_compact_f"
+			NYK = { country_event = { id = dsa_foreign.113 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 3 strength_ratio = { tag = NYK ratio < 0.7 } } modifier = { factor = 0.3 strength_ratio = { tag = NYK ratio > 1.2 } } modifier = { factor = 2 has_government = democratic } modifier = { factor = 1.5 has_government = neutrality } modifier = { factor = 0.3 has_government = fascism } }
+	}
+	dsa_fx_distillers_press_s = {
+		icon = generic_political_discourse
+		allowed = { tag = MCH }
+		visible = { any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE }  } NOT = { has_global_flag = dsa_fx_distillers_settled } NOT = { has_global_flag = dsa_fx_distillers_war }  NOT = { has_country_flag = dsa_fx_distillers_press }   NOT = { has_country_flag = dsa_fx_distillers_satisfied } NOT = { has_country_flag = dsa_fx_distillers_humbled } }
+		available = { NOT = { any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } has_war_with = MCH } } NOT = { check_variable = { dsa_claims_pressed > 1 } } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_distillers_press_s"
+			if = { limit = { NOT = { has_country_flag = dsa_fx_distillers_press } } set_country_flag = dsa_fx_distillers_press add_to_variable = { var = dsa_claims_pressed value = 1 } add_state_claim = 276  }
+			every_country = { limit = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } } country_event = { id = dsa_foreign.121 } }
+		}
+		ai_will_do = { base = 4 modifier = { factor = 1.5 any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = MCH ratio < 0.83 } } } modifier = { factor = 0.3 any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = MCH ratio > 0.71 } } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 1.5 has_political_power > 150 } modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+	}
+	dsa_fx_distillers_standoff_s = {
+		icon = generic_fortification
+		allowed = { tag = MCH }
+		visible = { any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE }  } NOT = { has_global_flag = dsa_fx_distillers_settled } NOT = { has_global_flag = dsa_fx_distillers_war }  has_country_flag = dsa_fx_distillers_press NOT = { has_global_flag = dsa_fx_distillers_standoff } }
+		available = { NOT = { any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } has_war_with = MCH } } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_distillers_standoff_s"
+			set_global_flag = dsa_fx_distillers_standoff
+			set_global_flag = { flag = dsa_fx_distillers_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			
+			every_country = { limit = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } } country_event = { id = dsa_foreign.122 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 2 any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = MCH ratio < 0.83 } } } modifier = { factor = 0 any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = MCH ratio > 0.71 } } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+	}
+	dsa_fx_distillers_escalate_s = {
+		icon = generic_military
+		allowed = { tag = MCH }
+		visible = { any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE }  } NOT = { has_global_flag = dsa_fx_distillers_settled } NOT = { has_global_flag = dsa_fx_distillers_war }  has_global_flag = dsa_fx_distillers_standoff  }
+		available = {
+			NOT = { has_global_flag = dsa_fx_distillers_young }
+			date > 1937.7.1
+			NOT = { any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } is_in_faction_with = ROOT } }
+			NOT = { any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } has_war_with = MCH } }
+			NOT = { has_global_flag = dsa_fx_distillers_london }
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_distillers_escalate_s"
+			set_global_flag = { flag = dsa_fx_distillers_london value = 1 days = 180 }
+			if = { limit = { country_exists = ENG any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } is_subject_of = ENG } } ENG = { country_event = { id = dsa_foreign.127 days = 1 } } } else = { clr_global_flag = dsa_fx_distillers_standoff set_global_flag = dsa_fx_distillers_war set_global_flag = { flag = dsa_fx_distillers_truce_wait value = 1 days = 60 } MCH = { set_country_flag = dsa_fx_distillers_attacker if = { limit = { NOT = { has_country_flag = dsa_fx_distillers_press } } set_country_flag = dsa_fx_distillers_press add_to_variable = { var = dsa_claims_pressed value = 1 } add_state_claim = 276  } } MCH = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } every_country = { limit = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } } if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } if = { limit = { MCH = { is_in_faction_with = FED is_faction_leader = no } } set_global_flag = dsa_fx_distillers_compact_war MCH = { set_country_flag = dsa_fx_distillers_suspended leave_faction = yes } } every_country = { limit = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } } MCH = { declare_war_on = { target = PREV type = take_state_focus generator = { 276 } } } } if = { limit = { has_global_flag = dsa_fx_distillers_compact_war country_exists = FED } FED = { country_event = { id = dsa_foreign.126 days = 1 } } } log = "DSA-LOG [GetDateText] distillers war declared by S" }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 2 any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = MCH ratio < 0.83 } } } modifier = { factor = 0 any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = MCH ratio > 0.71 } } } modifier = { factor = 0.1 has_war = yes } modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+	}
+	dsa_fx_distillers_compact_s = {
+		icon = generic_civil_support
+		allowed = { tag = MCH }
+		visible = { any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE }  } NOT = { has_global_flag = dsa_fx_distillers_settled } NOT = { has_global_flag = dsa_fx_distillers_war }  OR = { has_country_flag = dsa_fx_distillers_press any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } has_country_flag = dsa_fx_distillers_press } } }
+		available = { NOT = { any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } has_war_with = MCH } } NOT = { has_global_flag = dsa_fx_distillers_young } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_distillers_compact_s"
+			every_country = { limit = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } } country_event = { id = dsa_foreign.123 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 3 any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = MCH ratio > 0.71 } } } modifier = { factor = 0.3 any_country = { owns_state = 276 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = MCH ratio < 0.83 } } } modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+	}
+	dsa_fx_distillers_press_f = {
+		icon = generic_political_discourse
+		allowed = { OR = { original_tag = CAN original_tag = QUE } }
+		visible = { owns_state = 276 country_exists = MCH NOT = { has_global_flag = dsa_fx_distillers_settled } NOT = { has_global_flag = dsa_fx_distillers_war }  NOT = { has_country_flag = dsa_fx_distillers_press }   NOT = { has_country_flag = dsa_fx_distillers_satisfied } NOT = { has_country_flag = dsa_fx_distillers_humbled } }
+		available = { NOT = { has_war_with = MCH } NOT = { check_variable = { dsa_claims_pressed > 1 } } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_distillers_press_f"
+			if = { limit = { NOT = { has_country_flag = dsa_fx_distillers_press } } set_country_flag = dsa_fx_distillers_press add_to_variable = { var = dsa_claims_pressed value = 1 }   }
+			MCH = { country_event = { id = dsa_foreign.121 } }
+		}
+		ai_will_do = { base = 4 modifier = { factor = 1.5 strength_ratio = { tag = MCH ratio > 1.2 } } modifier = { factor = 0.3 strength_ratio = { tag = MCH ratio < 0.7 } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 1.5 has_political_power > 150 } modifier = { factor = 2 has_government = fascism } modifier = { factor = 0.5 has_government = democratic } modifier = { factor = 0.6 has_government = neutrality } }
+	}
+	dsa_fx_distillers_standoff_f = {
+		icon = generic_fortification
+		allowed = { OR = { original_tag = CAN original_tag = QUE } }
+		visible = { owns_state = 276 country_exists = MCH NOT = { has_global_flag = dsa_fx_distillers_settled } NOT = { has_global_flag = dsa_fx_distillers_war }  has_country_flag = dsa_fx_distillers_press NOT = { has_global_flag = dsa_fx_distillers_standoff } }
+		available = { NOT = { has_war_with = MCH } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_distillers_standoff_f"
+			set_global_flag = dsa_fx_distillers_standoff
+			set_global_flag = { flag = dsa_fx_distillers_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			
+			MCH = { country_event = { id = dsa_foreign.122 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 2 strength_ratio = { tag = MCH ratio > 1.2 } } modifier = { factor = 0 strength_ratio = { tag = MCH ratio < 0.7 } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 2 has_government = fascism } modifier = { factor = 0.5 has_government = democratic } modifier = { factor = 0.6 has_government = neutrality } }
+	}
+	dsa_fx_distillers_compact_f = {
+		icon = generic_civil_support
+		allowed = { OR = { original_tag = CAN original_tag = QUE } }
+		visible = { owns_state = 276 country_exists = MCH NOT = { has_global_flag = dsa_fx_distillers_settled } NOT = { has_global_flag = dsa_fx_distillers_war }  OR = { has_country_flag = dsa_fx_distillers_press MCH = { has_country_flag = dsa_fx_distillers_press } } }
+		available = { NOT = { has_war_with = MCH } NOT = { has_global_flag = dsa_fx_distillers_young } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_distillers_compact_f"
+			MCH = { country_event = { id = dsa_foreign.123 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 3 strength_ratio = { tag = MCH ratio < 0.7 } } modifier = { factor = 0.3 strength_ratio = { tag = MCH ratio > 1.2 } } modifier = { factor = 2 has_government = democratic } modifier = { factor = 1.5 has_government = neutrality } modifier = { factor = 0.3 has_government = fascism } }
+	}
+	dsa_fx_western_waters_press_s = {
+		icon = generic_political_discourse
+		allowed = { tag = MIN }
+		visible = { any_country = { owns_state = 467 OR = { original_tag = CAN original_tag = QUE }  } NOT = { has_global_flag = dsa_fx_western_waters_settled } NOT = { has_global_flag = dsa_fx_western_waters_war }  NOT = { has_country_flag = dsa_fx_western_waters_press }   NOT = { has_country_flag = dsa_fx_western_waters_satisfied } NOT = { has_country_flag = dsa_fx_western_waters_humbled } }
+		available = { NOT = { any_country = { owns_state = 467 OR = { original_tag = CAN original_tag = QUE } has_war_with = MIN } } NOT = { check_variable = { dsa_claims_pressed > 0 } } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_western_waters_press_s"
+			if = { limit = { NOT = { has_country_flag = dsa_fx_western_waters_press } } set_country_flag = dsa_fx_western_waters_press add_to_variable = { var = dsa_claims_pressed value = 1 } add_state_claim = 467  }
+			every_country = { limit = { owns_state = 467 OR = { original_tag = CAN original_tag = QUE } } country_event = { id = dsa_foreign.131 } }
+		}
+		ai_will_do = { base = 4 modifier = { factor = 1.5 any_country = { owns_state = 467 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = MIN ratio < 0.83 } } } modifier = { factor = 0.3 any_country = { owns_state = 467 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = MIN ratio > 0.71 } } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 1.5 has_political_power > 150 } modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+	}
+	dsa_fx_western_waters_standoff_s = {
+		icon = generic_fortification
+		allowed = { tag = MIN }
+		visible = { any_country = { owns_state = 467 OR = { original_tag = CAN original_tag = QUE }  } NOT = { has_global_flag = dsa_fx_western_waters_settled } NOT = { has_global_flag = dsa_fx_western_waters_war }  has_country_flag = dsa_fx_western_waters_press NOT = { has_global_flag = dsa_fx_western_waters_standoff } }
+		available = { NOT = { any_country = { owns_state = 467 OR = { original_tag = CAN original_tag = QUE } has_war_with = MIN } } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_western_waters_standoff_s"
+			set_global_flag = dsa_fx_western_waters_standoff
+			set_global_flag = { flag = dsa_fx_western_waters_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			
+			every_country = { limit = { owns_state = 467 OR = { original_tag = CAN original_tag = QUE } } country_event = { id = dsa_foreign.132 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 2 any_country = { owns_state = 467 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = MIN ratio < 0.83 } } } modifier = { factor = 0 any_country = { owns_state = 467 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = MIN ratio > 0.71 } } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+	}
+	dsa_fx_western_waters_escalate_s = {
+		icon = generic_military
+		allowed = { tag = MIN }
+		visible = { any_country = { owns_state = 467 OR = { original_tag = CAN original_tag = QUE }  } NOT = { has_global_flag = dsa_fx_western_waters_settled } NOT = { has_global_flag = dsa_fx_western_waters_war }  has_global_flag = dsa_fx_western_waters_standoff  }
+		available = {
+			NOT = { has_global_flag = dsa_fx_western_waters_young }
+			date > 1937.7.1
+			NOT = { any_country = { owns_state = 467 OR = { original_tag = CAN original_tag = QUE } is_in_faction_with = ROOT } }
+			NOT = { any_country = { owns_state = 467 OR = { original_tag = CAN original_tag = QUE } has_war_with = MIN } }
+			NOT = { has_global_flag = dsa_fx_western_waters_london }
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_western_waters_escalate_s"
+			set_global_flag = { flag = dsa_fx_western_waters_london value = 1 days = 180 }
+			if = { limit = { country_exists = ENG any_country = { owns_state = 467 OR = { original_tag = CAN original_tag = QUE } is_subject_of = ENG } } ENG = { country_event = { id = dsa_foreign.137 days = 1 } } } else = { clr_global_flag = dsa_fx_western_waters_standoff set_global_flag = dsa_fx_western_waters_war set_global_flag = { flag = dsa_fx_western_waters_truce_wait value = 1 days = 60 } MIN = { set_country_flag = dsa_fx_western_waters_attacker if = { limit = { NOT = { has_country_flag = dsa_fx_western_waters_press } } set_country_flag = dsa_fx_western_waters_press add_to_variable = { var = dsa_claims_pressed value = 1 } add_state_claim = 467  } } MIN = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } every_country = { limit = { owns_state = 467 OR = { original_tag = CAN original_tag = QUE } } if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } if = { limit = { MIN = { is_in_faction_with = FED is_faction_leader = no } } set_global_flag = dsa_fx_western_waters_compact_war MIN = { set_country_flag = dsa_fx_western_waters_suspended leave_faction = yes } } every_country = { limit = { owns_state = 467 OR = { original_tag = CAN original_tag = QUE } } MIN = { declare_war_on = { target = PREV type = take_state_focus generator = { 467 } } } } if = { limit = { has_global_flag = dsa_fx_western_waters_compact_war country_exists = FED } FED = { country_event = { id = dsa_foreign.136 days = 1 } } } log = "DSA-LOG [GetDateText] western_waters war declared by S" }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 2 any_country = { owns_state = 467 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = MIN ratio < 0.83 } } } modifier = { factor = 0 any_country = { owns_state = 467 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = MIN ratio > 0.71 } } } modifier = { factor = 0.1 has_war = yes } modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+	}
+	dsa_fx_western_waters_compact_s = {
+		icon = generic_civil_support
+		allowed = { tag = MIN }
+		visible = { any_country = { owns_state = 467 OR = { original_tag = CAN original_tag = QUE }  } NOT = { has_global_flag = dsa_fx_western_waters_settled } NOT = { has_global_flag = dsa_fx_western_waters_war }  OR = { has_country_flag = dsa_fx_western_waters_press any_country = { owns_state = 467 OR = { original_tag = CAN original_tag = QUE } has_country_flag = dsa_fx_western_waters_press } } }
+		available = { NOT = { any_country = { owns_state = 467 OR = { original_tag = CAN original_tag = QUE } has_war_with = MIN } } NOT = { has_global_flag = dsa_fx_western_waters_young } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_western_waters_compact_s"
+			every_country = { limit = { owns_state = 467 OR = { original_tag = CAN original_tag = QUE } } country_event = { id = dsa_foreign.133 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 3 any_country = { owns_state = 467 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = MIN ratio > 0.71 } } } modifier = { factor = 0.3 any_country = { owns_state = 467 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = MIN ratio < 0.83 } } } modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+	}
+	dsa_fx_western_waters_press_f = {
+		icon = generic_political_discourse
+		allowed = { OR = { original_tag = CAN original_tag = QUE } }
+		visible = { owns_state = 467 country_exists = MIN NOT = { has_global_flag = dsa_fx_western_waters_settled } NOT = { has_global_flag = dsa_fx_western_waters_war }  NOT = { has_country_flag = dsa_fx_western_waters_press }   NOT = { has_country_flag = dsa_fx_western_waters_satisfied } NOT = { has_country_flag = dsa_fx_western_waters_humbled } }
+		available = { NOT = { has_war_with = MIN } NOT = { check_variable = { dsa_claims_pressed > 1 } } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_western_waters_press_f"
+			if = { limit = { NOT = { has_country_flag = dsa_fx_western_waters_press } } set_country_flag = dsa_fx_western_waters_press add_to_variable = { var = dsa_claims_pressed value = 1 }   }
+			MIN = { country_event = { id = dsa_foreign.131 } }
+		}
+		ai_will_do = { base = 4 modifier = { factor = 1.5 strength_ratio = { tag = MIN ratio > 1.2 } } modifier = { factor = 0.3 strength_ratio = { tag = MIN ratio < 0.7 } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 1.5 has_political_power > 150 } modifier = { factor = 2 has_government = fascism } modifier = { factor = 0.5 has_government = democratic } modifier = { factor = 0.6 has_government = neutrality } }
+	}
+	dsa_fx_western_waters_standoff_f = {
+		icon = generic_fortification
+		allowed = { OR = { original_tag = CAN original_tag = QUE } }
+		visible = { owns_state = 467 country_exists = MIN NOT = { has_global_flag = dsa_fx_western_waters_settled } NOT = { has_global_flag = dsa_fx_western_waters_war }  has_country_flag = dsa_fx_western_waters_press NOT = { has_global_flag = dsa_fx_western_waters_standoff } }
+		available = { NOT = { has_war_with = MIN } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_western_waters_standoff_f"
+			set_global_flag = dsa_fx_western_waters_standoff
+			set_global_flag = { flag = dsa_fx_western_waters_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			
+			MIN = { country_event = { id = dsa_foreign.132 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 2 strength_ratio = { tag = MIN ratio > 1.2 } } modifier = { factor = 0 strength_ratio = { tag = MIN ratio < 0.7 } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 2 has_government = fascism } modifier = { factor = 0.5 has_government = democratic } modifier = { factor = 0.6 has_government = neutrality } }
+	}
+	dsa_fx_western_waters_compact_f = {
+		icon = generic_civil_support
+		allowed = { OR = { original_tag = CAN original_tag = QUE } }
+		visible = { owns_state = 467 country_exists = MIN NOT = { has_global_flag = dsa_fx_western_waters_settled } NOT = { has_global_flag = dsa_fx_western_waters_war }  OR = { has_country_flag = dsa_fx_western_waters_press MIN = { has_country_flag = dsa_fx_western_waters_press } } }
+		available = { NOT = { has_war_with = MIN } NOT = { has_global_flag = dsa_fx_western_waters_young } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_western_waters_compact_f"
+			MIN = { country_event = { id = dsa_foreign.133 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 3 strength_ratio = { tag = MIN ratio < 0.7 } } modifier = { factor = 0.3 strength_ratio = { tag = MIN ratio > 1.2 } } modifier = { factor = 2 has_government = democratic } modifier = { factor = 1.5 has_government = neutrality } modifier = { factor = 0.3 has_government = fascism } }
+	}
+	dsa_fx_memphremagog_standoff_s = {
+		icon = generic_fortification
+		allowed = { tag = VMT }
+		visible = { any_country = { owns_state = 468 OR = { original_tag = CAN original_tag = QUE }  } NOT = { has_global_flag = dsa_fx_memphremagog_settled } NOT = { has_global_flag = dsa_fx_memphremagog_war }  has_country_flag = dsa_fx_memphremagog_press NOT = { has_global_flag = dsa_fx_memphremagog_standoff } }
+		available = { NOT = { any_country = { owns_state = 468 OR = { original_tag = CAN original_tag = QUE } has_war_with = VMT } } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_memphremagog_standoff_s"
+			set_global_flag = dsa_fx_memphremagog_standoff
+			set_global_flag = { flag = dsa_fx_memphremagog_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			
+			every_country = { limit = { owns_state = 468 OR = { original_tag = CAN original_tag = QUE } } country_event = { id = dsa_foreign.142 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 2 any_country = { owns_state = 468 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = VMT ratio < 0.83 } } } modifier = { factor = 0 any_country = { owns_state = 468 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = VMT ratio > 0.71 } } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+	}
+	dsa_fx_memphremagog_escalate_s = {
+		icon = generic_military
+		allowed = { tag = VMT }
+		visible = { any_country = { owns_state = 468 OR = { original_tag = CAN original_tag = QUE }  } NOT = { has_global_flag = dsa_fx_memphremagog_settled } NOT = { has_global_flag = dsa_fx_memphremagog_war }  has_global_flag = dsa_fx_memphremagog_standoff  }
+		available = {
+			NOT = { has_global_flag = dsa_fx_memphremagog_young }
+			date > 1937.7.1
+			NOT = { any_country = { owns_state = 468 OR = { original_tag = CAN original_tag = QUE } is_in_faction_with = ROOT } }
+			NOT = { any_country = { owns_state = 468 OR = { original_tag = CAN original_tag = QUE } has_war_with = VMT } }
+			NOT = { has_global_flag = dsa_fx_memphremagog_london }
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_memphremagog_escalate_s"
+			set_global_flag = { flag = dsa_fx_memphremagog_london value = 1 days = 180 }
+			if = { limit = { country_exists = ENG any_country = { owns_state = 468 OR = { original_tag = CAN original_tag = QUE } is_subject_of = ENG } } ENG = { country_event = { id = dsa_foreign.147 days = 1 } } } else = { clr_global_flag = dsa_fx_memphremagog_standoff set_global_flag = dsa_fx_memphremagog_war set_global_flag = { flag = dsa_fx_memphremagog_truce_wait value = 1 days = 60 } VMT = { set_country_flag = dsa_fx_memphremagog_attacker if = { limit = { NOT = { has_country_flag = dsa_fx_memphremagog_press } } set_country_flag = dsa_fx_memphremagog_press add_to_variable = { var = dsa_claims_pressed value = 1 } add_state_claim = 468  } } VMT = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } every_country = { limit = { owns_state = 468 OR = { original_tag = CAN original_tag = QUE } } if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } if = { limit = { VMT = { is_in_faction_with = FED is_faction_leader = no } } set_global_flag = dsa_fx_memphremagog_compact_war VMT = { set_country_flag = dsa_fx_memphremagog_suspended leave_faction = yes } } every_country = { limit = { owns_state = 468 OR = { original_tag = CAN original_tag = QUE } } VMT = { declare_war_on = { target = PREV type = take_state_focus generator = { 468 } } } } if = { limit = { has_global_flag = dsa_fx_memphremagog_compact_war country_exists = FED } FED = { country_event = { id = dsa_foreign.146 days = 1 } } } log = "DSA-LOG [GetDateText] memphremagog war declared by S" }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 2 any_country = { owns_state = 468 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = VMT ratio < 0.83 } } } modifier = { factor = 0 any_country = { owns_state = 468 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = VMT ratio > 0.71 } } } modifier = { factor = 0.1 has_war = yes } modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+	}
+	dsa_fx_memphremagog_compact_s = {
+		icon = generic_civil_support
+		allowed = { tag = VMT }
+		visible = { any_country = { owns_state = 468 OR = { original_tag = CAN original_tag = QUE }  } NOT = { has_global_flag = dsa_fx_memphremagog_settled } NOT = { has_global_flag = dsa_fx_memphremagog_war }  OR = { has_country_flag = dsa_fx_memphremagog_press any_country = { owns_state = 468 OR = { original_tag = CAN original_tag = QUE } has_country_flag = dsa_fx_memphremagog_press } } }
+		available = { NOT = { any_country = { owns_state = 468 OR = { original_tag = CAN original_tag = QUE } has_war_with = VMT } } NOT = { has_global_flag = dsa_fx_memphremagog_young } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_memphremagog_compact_s"
+			every_country = { limit = { owns_state = 468 OR = { original_tag = CAN original_tag = QUE } } country_event = { id = dsa_foreign.143 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 3 any_country = { owns_state = 468 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = VMT ratio > 0.71 } } } modifier = { factor = 0.3 any_country = { owns_state = 468 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = VMT ratio < 0.83 } } } modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+	}
+	dsa_fx_memphremagog_press_f = {
+		icon = generic_political_discourse
+		allowed = { OR = { original_tag = CAN original_tag = QUE } }
+		visible = { owns_state = 468 country_exists = VMT NOT = { has_global_flag = dsa_fx_memphremagog_settled } NOT = { has_global_flag = dsa_fx_memphremagog_war }  NOT = { has_country_flag = dsa_fx_memphremagog_press }   NOT = { has_country_flag = dsa_fx_memphremagog_satisfied } NOT = { has_country_flag = dsa_fx_memphremagog_humbled } }
+		available = { NOT = { has_war_with = VMT } NOT = { check_variable = { dsa_claims_pressed > 1 } } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_memphremagog_press_f"
+			if = { limit = { NOT = { has_country_flag = dsa_fx_memphremagog_press } } set_country_flag = dsa_fx_memphremagog_press add_to_variable = { var = dsa_claims_pressed value = 1 }   }
+			VMT = { country_event = { id = dsa_foreign.141 } }
+		}
+		ai_will_do = { base = 4 modifier = { factor = 1.5 strength_ratio = { tag = VMT ratio > 1.2 } } modifier = { factor = 0.3 strength_ratio = { tag = VMT ratio < 0.7 } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 1.5 has_political_power > 150 } modifier = { factor = 2 has_government = fascism } modifier = { factor = 0.5 has_government = democratic } modifier = { factor = 0.6 has_government = neutrality } }
+	}
+	dsa_fx_memphremagog_standoff_f = {
+		icon = generic_fortification
+		allowed = { OR = { original_tag = CAN original_tag = QUE } }
+		visible = { owns_state = 468 country_exists = VMT NOT = { has_global_flag = dsa_fx_memphremagog_settled } NOT = { has_global_flag = dsa_fx_memphremagog_war }  has_country_flag = dsa_fx_memphremagog_press NOT = { has_global_flag = dsa_fx_memphremagog_standoff } }
+		available = { NOT = { has_war_with = VMT } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_memphremagog_standoff_f"
+			set_global_flag = dsa_fx_memphremagog_standoff
+			set_global_flag = { flag = dsa_fx_memphremagog_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			
+			VMT = { country_event = { id = dsa_foreign.142 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 2 strength_ratio = { tag = VMT ratio > 1.2 } } modifier = { factor = 0 strength_ratio = { tag = VMT ratio < 0.7 } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 2 has_government = fascism } modifier = { factor = 0.5 has_government = democratic } modifier = { factor = 0.6 has_government = neutrality } }
+	}
+	dsa_fx_memphremagog_compact_f = {
+		icon = generic_civil_support
+		allowed = { OR = { original_tag = CAN original_tag = QUE } }
+		visible = { owns_state = 468 country_exists = VMT NOT = { has_global_flag = dsa_fx_memphremagog_settled } NOT = { has_global_flag = dsa_fx_memphremagog_war }  OR = { has_country_flag = dsa_fx_memphremagog_press VMT = { has_country_flag = dsa_fx_memphremagog_press } } }
+		available = { NOT = { has_war_with = VMT } NOT = { has_global_flag = dsa_fx_memphremagog_young } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_memphremagog_compact_f"
+			VMT = { country_event = { id = dsa_foreign.143 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 3 strength_ratio = { tag = VMT ratio < 0.7 } } modifier = { factor = 0.3 strength_ratio = { tag = VMT ratio > 1.2 } } modifier = { factor = 2 has_government = democratic } modifier = { factor = 1.5 has_government = neutrality } modifier = { factor = 0.3 has_government = fascism } }
+	}
+	dsa_fx_aroostook_press_s = {
+		icon = generic_political_discourse
+		allowed = { tag = MNE }
+		visible = { any_country = { owns_state = 465 OR = { original_tag = CAN original_tag = QUE }  } NOT = { has_global_flag = dsa_fx_aroostook_settled } NOT = { has_global_flag = dsa_fx_aroostook_war }  NOT = { has_country_flag = dsa_fx_aroostook_press }  OR = { has_country_flag = dsa_agenda_expand NOT = { has_government = democratic } } NOT = { has_country_flag = dsa_fx_aroostook_satisfied } NOT = { has_country_flag = dsa_fx_aroostook_humbled } }
+		available = { NOT = { any_country = { owns_state = 465 OR = { original_tag = CAN original_tag = QUE } has_war_with = MNE } } NOT = { check_variable = { dsa_claims_pressed > 0 } } }
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_aroostook_press_s"
+			if = { limit = { NOT = { has_country_flag = dsa_fx_aroostook_press } } set_country_flag = dsa_fx_aroostook_press add_to_variable = { var = dsa_claims_pressed value = 1 } add_state_claim = 465  }
+			every_country = { limit = { owns_state = 465 OR = { original_tag = CAN original_tag = QUE } } country_event = { id = dsa_foreign.151 } }
+		}
+		ai_will_do = { base = 4 modifier = { factor = 1.5 any_country = { owns_state = 465 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = MNE ratio < 0.83 } } } modifier = { factor = 0.3 any_country = { owns_state = 465 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = MNE ratio > 0.71 } } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 1.5 has_political_power > 150 } modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+	}
+	dsa_fx_aroostook_standoff_s = {
+		icon = generic_fortification
+		allowed = { tag = MNE }
+		visible = { any_country = { owns_state = 465 OR = { original_tag = CAN original_tag = QUE }  } NOT = { has_global_flag = dsa_fx_aroostook_settled } NOT = { has_global_flag = dsa_fx_aroostook_war }  has_country_flag = dsa_fx_aroostook_press NOT = { has_global_flag = dsa_fx_aroostook_standoff } }
+		available = { NOT = { any_country = { owns_state = 465 OR = { original_tag = CAN original_tag = QUE } has_war_with = MNE } } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_aroostook_standoff_s"
+			set_global_flag = dsa_fx_aroostook_standoff
+			set_global_flag = { flag = dsa_fx_aroostook_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			
+			every_country = { limit = { owns_state = 465 OR = { original_tag = CAN original_tag = QUE } } country_event = { id = dsa_foreign.152 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 2 any_country = { owns_state = 465 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = MNE ratio < 0.83 } } } modifier = { factor = 0 any_country = { owns_state = 465 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = MNE ratio > 0.71 } } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+	}
+	dsa_fx_aroostook_escalate_s = {
+		icon = generic_military
+		allowed = { tag = MNE }
+		visible = { any_country = { owns_state = 465 OR = { original_tag = CAN original_tag = QUE }  } NOT = { has_global_flag = dsa_fx_aroostook_settled } NOT = { has_global_flag = dsa_fx_aroostook_war }  has_global_flag = dsa_fx_aroostook_standoff  }
+		available = {
+			NOT = { has_global_flag = dsa_fx_aroostook_young }
+			date > 1937.7.1
+			NOT = { any_country = { owns_state = 465 OR = { original_tag = CAN original_tag = QUE } is_in_faction_with = ROOT } }
+			NOT = { any_country = { owns_state = 465 OR = { original_tag = CAN original_tag = QUE } has_war_with = MNE } }
+			NOT = { has_global_flag = dsa_fx_aroostook_london }
+		}
+		cost = 50
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_aroostook_escalate_s"
+			set_global_flag = { flag = dsa_fx_aroostook_london value = 1 days = 180 }
+			if = { limit = { country_exists = ENG any_country = { owns_state = 465 OR = { original_tag = CAN original_tag = QUE } is_subject_of = ENG } } ENG = { country_event = { id = dsa_foreign.157 days = 1 } } } else = { clr_global_flag = dsa_fx_aroostook_standoff set_global_flag = dsa_fx_aroostook_war set_global_flag = { flag = dsa_fx_aroostook_truce_wait value = 1 days = 60 } MNE = { set_country_flag = dsa_fx_aroostook_attacker if = { limit = { NOT = { has_country_flag = dsa_fx_aroostook_press } } set_country_flag = dsa_fx_aroostook_press add_to_variable = { var = dsa_claims_pressed value = 1 } add_state_claim = 465  } } MNE = { if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } every_country = { limit = { owns_state = 465 OR = { original_tag = CAN original_tag = QUE } } if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } if = { limit = { MNE = { is_in_faction_with = FED is_faction_leader = no } } set_global_flag = dsa_fx_aroostook_compact_war MNE = { set_country_flag = dsa_fx_aroostook_suspended leave_faction = yes } } every_country = { limit = { owns_state = 465 OR = { original_tag = CAN original_tag = QUE } } MNE = { declare_war_on = { target = PREV type = take_state_focus generator = { 465 } } } } if = { limit = { has_global_flag = dsa_fx_aroostook_compact_war country_exists = FED } FED = { country_event = { id = dsa_foreign.156 days = 1 } } } log = "DSA-LOG [GetDateText] aroostook war declared by S" }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 2 any_country = { owns_state = 465 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = MNE ratio < 0.83 } } } modifier = { factor = 0 any_country = { owns_state = 465 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = MNE ratio > 0.71 } } } modifier = { factor = 0.1 has_war = yes } modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 0.5 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.7 has_country_flag = dsa_agenda_restore } }
+	}
+	dsa_fx_aroostook_compact_s = {
+		icon = generic_civil_support
+		allowed = { tag = MNE }
+		visible = { any_country = { owns_state = 465 OR = { original_tag = CAN original_tag = QUE }  } NOT = { has_global_flag = dsa_fx_aroostook_settled } NOT = { has_global_flag = dsa_fx_aroostook_war }  OR = { has_country_flag = dsa_fx_aroostook_press any_country = { owns_state = 465 OR = { original_tag = CAN original_tag = QUE } has_country_flag = dsa_fx_aroostook_press } } }
+		available = { NOT = { any_country = { owns_state = 465 OR = { original_tag = CAN original_tag = QUE } has_war_with = MNE } } NOT = { has_global_flag = dsa_fx_aroostook_young } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_aroostook_compact_s"
+			every_country = { limit = { owns_state = 465 OR = { original_tag = CAN original_tag = QUE } } country_event = { id = dsa_foreign.153 } }
+		}
+		ai_will_do = { base = 1 modifier = { factor = 3 any_country = { owns_state = 465 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = MNE ratio > 0.71 } } } modifier = { factor = 0.3 any_country = { owns_state = 465 OR = { original_tag = CAN original_tag = QUE } strength_ratio = { tag = MNE ratio < 0.83 } } } modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } }
+	}
+	dsa_fx_aroostook_standoff_f = {
+		icon = generic_fortification
+		allowed = { OR = { original_tag = CAN original_tag = QUE } }
+		visible = { owns_state = 465 country_exists = MNE NOT = { has_global_flag = dsa_fx_aroostook_settled } NOT = { has_global_flag = dsa_fx_aroostook_war }  has_country_flag = dsa_fx_aroostook_press NOT = { has_global_flag = dsa_fx_aroostook_standoff } }
+		available = { NOT = { has_war_with = MNE } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_aroostook_standoff_f"
+			set_global_flag = dsa_fx_aroostook_standoff
+			set_global_flag = { flag = dsa_fx_aroostook_young value = 1 days = 60 }
+			add_timed_idea = { idea = dsa_border_standoff_spirit days = 365 }
+			
+			MNE = { country_event = { id = dsa_foreign.152 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 2 strength_ratio = { tag = MNE ratio > 1.2 } } modifier = { factor = 0 strength_ratio = { tag = MNE ratio < 0.7 } } modifier = { factor = 0.2 has_war = yes } modifier = { factor = 2 has_government = fascism } modifier = { factor = 0.5 has_government = democratic } modifier = { factor = 0.6 has_government = neutrality } }
+	}
+	dsa_fx_aroostook_compact_f = {
+		icon = generic_civil_support
+		allowed = { OR = { original_tag = CAN original_tag = QUE } }
+		visible = { owns_state = 465 country_exists = MNE NOT = { has_global_flag = dsa_fx_aroostook_settled } NOT = { has_global_flag = dsa_fx_aroostook_war }  OR = { has_country_flag = dsa_fx_aroostook_press MNE = { has_country_flag = dsa_fx_aroostook_press } } }
+		available = { NOT = { has_war_with = MNE } NOT = { has_global_flag = dsa_fx_aroostook_young } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] decision dsa_fx_aroostook_compact_f"
+			MNE = { country_event = { id = dsa_foreign.153 } }
+		}
+		ai_will_do = { base = 3 modifier = { factor = 3 strength_ratio = { tag = MNE ratio < 0.7 } } modifier = { factor = 0.3 strength_ratio = { tag = MNE ratio > 1.2 } } modifier = { factor = 2 has_government = democratic } modifier = { factor = 1.5 has_government = neutrality } modifier = { factor = 0.3 has_government = fascism } }
+	}
+}

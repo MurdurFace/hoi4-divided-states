@@ -1,0 +1,160 @@
+add_namespace = dsa_mexico
+
+country_event = {
+	id = dsa_mexico.1
+	title = dsa_mexico.1.t
+	desc = dsa_mexico.1.d
+	picture = GFX_report_event_mex_civil_war
+	is_triggered_only = yes
+	trigger = { tag = MEX NOT = { has_global_flag = dsa_mex_rising } }
+	fire_only_once = yes
+	immediate = { set_global_flag = dsa_mex_rising if = { limit = { NOT = { has_completed_focus = MEX_focus_jefe_maximo } } if = { limit = { has_government = fascism } start_civil_war = { ideology = neutrality size = 0.3 states = { 483 481 484 482 } keep_all_characters = yes } } else = { start_civil_war = { ideology = fascism size = 0.3 states = { 483 481 484 482 } keep_all_characters = yes } } random_other_country = { limit = { original_tag = MEX has_war_with = ROOT owns_state = 483 } save_event_target_as = dsa_callistas } if = { limit = { has_event_target = dsa_callistas } MEX_plutarco_calles = { set_nationality = event_target:dsa_callistas } event_target:dsa_callistas = { add_country_leader_role = { character = MEX_plutarco_calles country_leader = { expire = "1965.1.1" ideology = fascism_ideology traits = { el_jefe_maximo } } promote_leader = yes } log = "DSA-LOG [GetDateText] the Callista rising began [This.GetTag]" } } } if = { limit = { NOT = { has_global_flag = flag_mexico_cedillo_has_revolted } } country_event = { id = mexico.1 days = 3 } } }
+	option = {
+		name = dsa_mexico.1.a
+		ai_chance = { base = 50 }
+		log = "DSA-LOG [GetDateText] event option dsa_mexico.1.a by [ROOT.GetTag]"
+		add_manpower = 20000
+		add_stability = -0.05
+	}
+	option = {
+		name = dsa_mexico.1.b
+		ai_chance = { base = 50 }
+		log = "DSA-LOG [GetDateText] event option dsa_mexico.1.b by [ROOT.GetTag]"
+		army_experience = 10
+		add_war_support = 0.05
+		add_political_power = -50
+	}
+}
+
+country_event = {
+	id = dsa_mexico.9
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		USA = { remove_resource_rights = 479 remove_resource_rights = 480 }
+	}
+}
+
+country_event = {
+	id = dsa_mexico.10
+	title = dsa_mexico.10.t
+	desc = dsa_mexico.10.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	trigger = { tag = MEX has_idea = MEX_oil_concessions NOT = { has_completed_focus = MEX_focus_nationalize_the_oil_fields } NOT = { has_completed_focus = MEX_focus_royal_dutch_shell } }
+	option = {
+		name = dsa_mexico.10.a
+		ai_chance = { base = 60 }
+		log = "DSA-LOG [GetDateText] event option dsa_mexico.10.a by [ROOT.GetTag]"
+		set_country_flag = dsa_mex_oil_union
+		add_stability = 0.02
+		country_event = { id = dsa_mexico.12 days = 180 }
+		if = { limit = { country_exists = TEX } TEX = { country_event = { id = dsa_mexico.11 days = 2 } } } if = { limit = { country_exists = NJE } NJE = { country_event = { id = dsa_mexico.11 days = 2 } } } if = { limit = { country_exists = NYK } NYK = { country_event = { id = dsa_mexico.11 days = 2 } } }
+	}
+	option = {
+		name = dsa_mexico.10.b
+		ai_chance = { base = 40 }
+		log = "DSA-LOG [GetDateText] event option dsa_mexico.10.b by [ROOT.GetTag]"
+		set_country_flag = dsa_mex_oil_board
+		add_political_power = 25
+		country_event = { id = dsa_mexico.12 days = 570 }
+	}
+}
+
+country_event = {
+	id = dsa_mexico.11
+	title = dsa_mexico.11.t
+	desc = dsa_mexico.11.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	trigger = { FROM = { exists = yes } }
+	option = {
+		name = dsa_mexico.11.a
+		ai_chance = { base = 40 }
+		log = "DSA-LOG [GetDateText] event option dsa_mexico.11.a by [ROOT.GetTag]"
+		add_opinion_modifier = { target = FROM modifier = dsa_fx_oil_protest }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = dsa_fx_oil_protest } }
+		add_political_power = 15
+	}
+	option = {
+		name = dsa_mexico.11.b
+		ai_chance = { base = 60 }
+		log = "DSA-LOG [GetDateText] event option dsa_mexico.11.b by [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_mexico.12
+	title = dsa_mexico.12.t
+	desc = dsa_mexico.12.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	trigger = { tag = MEX has_idea = MEX_oil_concessions NOT = { has_completed_focus = MEX_focus_nationalize_the_oil_fields } NOT = { has_completed_focus = MEX_focus_royal_dutch_shell } }
+	option = {
+		name = dsa_mexico.12.a
+		ai_chance = { base = 70 modifier = { factor = 0.5 has_country_flag = dsa_mex_oil_board } }
+		log = "DSA-LOG [GetDateText] event option dsa_mexico.12.a by [ROOT.GetTag]"
+		complete_national_focus = MEX_focus_nationalize_the_oil_fields
+	}
+	option = {
+		name = dsa_mexico.12.b
+		ai_chance = { base = 30 }
+		log = "DSA-LOG [GetDateText] event option dsa_mexico.12.b by [ROOT.GetTag]"
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = dsa_mexico.13
+	title = dsa_mexico.13.t
+	desc = dsa_mexico.13.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	trigger = { country_exists = MEX }
+	option = {
+		name = dsa_mexico.13.a
+		ai_chance = { base = 30 }
+		log = "DSA-LOG [GetDateText] event option dsa_mexico.13.a by [ROOT.GetTag]"
+		add_opinion_modifier = { target = MEX modifier = dsa_fx_oil_protest }
+		MEX = { add_opinion_modifier = { target = ROOT modifier = dsa_fx_oil_protest } }
+		add_war_support = 0.02
+	}
+	option = {
+		name = dsa_mexico.13.b
+		ai_chance = { base = 50 }
+		log = "DSA-LOG [GetDateText] event option dsa_mexico.13.b by [ROOT.GetTag]"
+		MEX = { country_event = { id = dsa_mexico.14 days = 2 } }
+	}
+	option = {
+		name = dsa_mexico.13.c
+		ai_chance = { base = 20 }
+		log = "DSA-LOG [GetDateText] event option dsa_mexico.13.c by [ROOT.GetTag]"
+		add_opinion_modifier = { target = MEX modifier = dsa_fx_oil_accepted }
+		MEX = { add_opinion_modifier = { target = ROOT modifier = dsa_fx_oil_accepted } }
+		add_stability = -0.01
+	}
+}
+
+country_event = {
+	id = dsa_mexico.14
+	title = dsa_mexico.14.t
+	desc = dsa_mexico.14.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	trigger = { FROM = { exists = yes } }
+	option = {
+		name = dsa_mexico.14.a
+		ai_chance = { base = 50 modifier = { factor = 0.3 has_political_power < 50 } }
+		log = "DSA-LOG [GetDateText] event option dsa_mexico.14.a by [ROOT.GetTag]"
+		add_political_power = -50
+		add_opinion_modifier = { target = FROM modifier = dsa_fx_oil_accepted }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = dsa_fx_oil_accepted } add_stability = 0.02 }
+	}
+	option = {
+		name = dsa_mexico.14.b
+		ai_chance = { base = 50 }
+		log = "DSA-LOG [GetDateText] event option dsa_mexico.14.b by [ROOT.GetTag]"
+		add_stability = 0.02
+		FROM = { add_opinion_modifier = { target = ROOT modifier = dsa_fx_oil_protest } add_war_support = 0.02 }
+	}
+}

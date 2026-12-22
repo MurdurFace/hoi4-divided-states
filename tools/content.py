@@ -92,6 +92,8 @@ SCRIPT_WORDS = {
     "allowed", "complete_effect", "remove_effect", "ai_will_do", "immediate", "option", "flag", "compare",
     "transfer_troops", "targeted_alliance", "enemy", "hostility_reason",   # annex_country and add_to_war
     "country", "relation", "active",   # diplomatic_relation
+    "states", "keep_all_characters", "country_leader", "traits", "promote_leader", "character",   # start_civil_war, add_country_leader_role
+    "MEX_plutarco_calles",   # a base-game character scope (tools/foreign.py)
 }
 # Search filters the base game defines for focuses (FOCUS_FILTER_<name>).
 FOCUS_FILTERS = {"POLITICAL", "RESEARCH", "INDUSTRY", "STABILITY", "WAR_SUPPORT", "MANPOWER", "ANNEXATION",
@@ -642,6 +644,8 @@ class Content:
         columbus.build(self)
         import disputes
         disputes.build(self)
+        import foreign
+        foreign.build(self)
         import militia
         militia.build(self)
         import divisions
