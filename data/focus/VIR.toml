@@ -1,0 +1,1606 @@
+# The Virginia focus tree. Design, sources and layout: docs/design/VIR_tree.md, citing docs/research/us/VIR.md. Rules:
+# docs/standards.md. The format is described at the top of data/focus/TEX.toml.
+#
+# Columns as Virginia sees them: the Nod 0-15, the Colour Line 17-23, Hard Times 25-31, the kept economy 33-45 (moved
+# 15; its hidden mining and oil focuses still hold column 45) with Pay As You Go, or Not 47-53, the kept military 56-66
+# (moved 20) with Langley Field in the hidden air service's column 60, Keys to the Atlantic 68-72 beside the kept navy
+# and the Stonewall Brigade 74-78, the kept foreign policy 82-95 (moved 33) with the Old Dominion's Borders 97-105, the
+# agendas 108-126 (moved 43). Neighbours on a row stand at least two columns apart.
+#
+# Machine politics (tools/machines.py, data/machines.toml [machines.VIR]): The Compensation Board begins the Byrd
+# Organization and folds the starting spirit into it; the Courthouse Rings and Hold the Line feed it; Byrd Takes the
+# Chair makes it the government; Open the Comptroller's Books exposes it; Governor Price reforms it; Combs Is Dismissed
+# and Repeal the Poll Tax starve it; the fascist and communist takeovers break it. Inherited federal installations
+# (tools/installations.py): focuses reopen the Norfolk Navy Yard, Langley Field, Quantico, Fort Monroe and Fort Myer
+# with dsa_fi_open_<id>. Disputes: the bay and coal compacts settle oyster_wars and virginia_debt (data/events/VIR.toml).
+
+[tree]
+id = "dsa_vir_tree"
+tag = "VIR"
+initial = "dsa_vir_the_nod"
+hide = [
+	"dsa_machine_patronage",     # replaced by the Organization's own path
+	"dsa_state_air_service",     # replaced by Langley Field (takes Pursuit and Attack Squadrons with it)
+	"dsa_old_claims",            # replaced by the Old Dominion's Borders
+]
+
+[[include]]
+root = "dsa_the_great_collapse"
+dx = 15
+
+[[include]]
+root = "dsa_the_guard_answers_to_the_state"
+dx = 20
+
+[[include]]
+root = "dsa_a_sovereign_state"
+dx = 33
+
+[[include]]
+root = "dsa_ag_weather_the_storm"
+dx = 43
+
+[[include]]
+root = "dsa_ag_keep_the_unions_forms"
+dx = 43
+
+[[include]]
+root = "dsa_ag_our_rightful_borders"
+dx = 43
+
+[[include]]
+root = "dsa_ag_lead_the_region"
+dx = 43
+
+[[include]]
+root = "dsa_ag_look_to_our_neighbours"
+dx = 43
+
+[opinion]
+dsa_vir_san_diego_crews = 10
+dsa_vir_bay_compact_op = 25
+dsa_vir_coal_compact_op = 25
+dsa_vir_coal_tariff_op = -25
+dsa_vir_chesapeake_division_op = 15
+dsa_vir_own_division_op = -10
+dsa_vir_league = 10
+dsa_vir_upper_south_op = 10
+dsa_vir_courtaulds = 15
+dsa_vir_viscose_taken = -25
+dsa_vir_britain = 15
+
+[loc]
+dsa_tt_vir_peery_tazewell = "§YGeorge C. Peery§! goes home to Tazewell County."
+dsa_tt_vir_peery_exile = "§YGeorge C. Peery§! leaves Richmond."
+dsa_tt_vir_byrd = "§YHarry F. Byrd§! comes down from Winchester to advise the government, and waits for the chair."
+dsa_tt_vir_nomination = "The §YNomination of 1937§! is likelier to go to Price."
+dsa_tt_vir_darden = "§YRepeal the Poll Tax§! is open to a non-aligned government."
+dsa_tt_vir_young = "§YP. B. Young§! will not serve the regime."
+dsa_tt_vir_lasting = "§RNo focus but Repeal the Poll Tax removes this spirit.§!"
+dsa_tt_vir_backlash = "The counties that ran the old electorate will not forgive it."
+dsa_tt_vir_disputes = "The claim is pressed through the §YDisputes§! decisions. No focus takes territory."
+dsa_tt_vir_offer_mry = "Maryland decides whether to sign. If it does, the Oyster Wars are settled as by compact for three years."
+dsa_tt_vir_offer_wva = "West Virginia decides whether to sign. If it does, Virginia's Debt and the Partition is settled as by compact for three years."
+dsa_tt_vir_members_opinion = "Every member of our faction gains §G+10§! opinion of us."
+dsa_vir_san_diego_crews = "Asked San Diego for crews"
+dsa_vir_bay_compact_op = "Bay compact"
+dsa_vir_coal_compact_op = "Coal compact"
+dsa_vir_coal_tariff_op = "The coal tariff"
+dsa_vir_chesapeake_division_op = "A Chesapeake division"
+dsa_vir_own_division_op = "Divided the 29th"
+dsa_vir_league = "The Chesapeake League"
+dsa_vir_upper_south_op = "The Upper South"
+dsa_vir_courtaulds = "Courted Courtaulds"
+dsa_vir_viscose_taken = "Seized American Viscose"
+dsa_vir_britain = "Hampton Roads open to Britain"
+
+# ============================================================================== THE NOD ====
+
+[[focus]]
+id = "dsa_vir_the_nod"
+name = "The Nod"
+desc = "In Virginia nobody runs for governor. A man is chosen at Winchester, where Harry Byrd publishes his newspaper and grows his apples, and the courthouses are told. Byrd holds no office now that there is no Senate to sit in. He does not need one."
+icon = "GFX_goal_generic_national_unity"
+x = 7
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 50
+add_stability = 0.05
+"""
+
+# ---- The Organization (non-aligned): Byrd, Combs and the courthouse rings ----
+
+[[focus]]
+id = "dsa_vir_pay_as_you_go"
+name = "Pay As You Go"
+desc = "The Union went bankrupt; the Commonwealth did not. No bonds, no debts, no relief the treasury cannot pay for out of this year's taxes: Mr Byrd's creed kept Virginia solvent while Washington fell, and he means to keep it so from closer to Richmond."
+icon = "GFX_focus_CHL_strengthen_the_central_bank"
+x = 1
+y = 1
+cost = 5
+requires = ["dsa_vir_the_nod"]
+exclusive = ["dsa_vir_price_will_not_wait", "dsa_vir_anglo_saxon_clubs", "dsa_vir_hunger_marchers"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 20
+modifier = { factor = 3 has_government = neutrality }
+"""
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.10 }
+dsa_movements_boost_neutrality = yes
+dsa_vir_harry_byrd_arrives = yes
+custom_effect_tooltip = dsa_tt_vir_byrd
+"""
+
+[[focus]]
+id = "dsa_vir_compensation_board"
+name = "The Compensation Board"
+desc = "Every clerk, sheriff and treasurer in a hundred counties is paid what the State Compensation Board says, and E. R. Combs chairs the board. A man who crosses the Organization finds his salary cut. Put the Commonwealth's patronage where the board can see it."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 1
+y = 2
+requires = ["dsa_vir_pay_as_you_go"]
+filters = ["POLITICAL"]
+ai = 15
+reward = """
+dsa_machine_begin = yes
+dsa_machine_feed = yes
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_vir_courthouse_rings"
+name = "The Courthouse Rings"
+desc = "The clerk keeps the poll-tax lists, the judge names the electoral board, the sheriff knows every voter by name. In most counties a few hundred votes decide a primary, and a third of them are cast by men on the public payroll."
+icon = "GFX_goal_generic_political_pressure"
+x = 1
+y = 3
+requires = ["dsa_vir_compensation_board"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 15
+reward = """
+dsa_machine_feed = yes
+add_stability = 0.03
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_vir_surplus_in_the_treasury"
+name = "A Surplus in the Treasury"
+desc = "Governor Peery cut the general fund by five cents on the dollar and refused direct relief, and the treasury shows a surplus of five million. The teachers of Norfolk and the families on Red Cross flour in Buchanan County know where it came from."
+icon = "GFX_focus_GER_the_swiss_gold"
+x = 1
+y = 4
+requires = ["dsa_vir_courthouse_rings"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_political_power = 75
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_vir_byrd_takes_the_chair"
+name = "Byrd Takes the Chair"
+desc = "The Organization's nominee for 1937 is the man who has chosen every nominee since 1925. Byrd governed once, from 1926 to 1930, and the constitution forbids only a second term in a row. The courthouses deliver, and Peery goes home to Tazewell."
+icon = "GFX_focus_mex_jefe_maximo"
+x = 1
+y = 5
+requires = ["dsa_vir_surplus_in_the_treasury"]
+filters = ["POLITICAL"]
+available = """
+date > 1937.11.2
+has_government = neutrality
+"""
+ai = 20
+reward = """
+set_politics = { ruling_party = neutrality elections_allowed = yes }
+dsa_vir_harry_byrd_arrives = yes
+promote_character = dsa_vir_harry_byrd
+if = {
+	limit = { has_character = dsa_vir_george_peery }
+	retire_character = dsa_vir_george_peery
+}
+custom_effect_tooltip = dsa_tt_vir_peery_tazewell
+add_ideas = dsa_vir_byrd_commonwealth_spirit
+dsa_machine_rule = yes
+"""
+
+[[focus]]
+id = "dsa_vir_smiths_committee"
+name = "Smith's Committee"
+desc = "Judge Howard Smith of Alexandria, the Organization's man in Congress, has made a career of hounding the labour organisers. Give him a committee of the Assembly and the power to subpoena, and the union men will learn to stay in North Carolina."
+icon = "GFX_goal_generic_intelligence_exchange"
+x = 1
+y = 6
+requires = ["dsa_vir_byrd_takes_the_chair"]
+filters = ["POLITICAL"]
+ai = 8
+reward = """
+add_political_power = 50
+add_stability = -0.02
+add_to_variable = { var = dsa_mv_industrial_unions value = -5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_vir_dardens_bridge"
+name = "Darden's Bridge"
+desc = "Colgate Darden of Southampton drove an ambulance for the French and flew for the Marines, and he is as loyal an Organization man as Virginia has. He also thinks a poll tax that keeps half the white voters at home is a poor foundation for a state. Byrd listens to him."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 3
+y = 4
+requires = ["dsa_vir_courthouse_rings"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+dsa_vir_colgate_darden_arrives = yes
+custom_effect_tooltip = dsa_tt_vir_darden
+add_political_power = 25
+"""
+
+# ---- The Antis (democratic): Price, the Ninth and the comptroller's books ----
+
+[[focus]]
+id = "dsa_vir_price_will_not_wait"
+name = "Price Will Not Wait"
+desc = "James Price stood aside for Peery in 1933, as a loyal Organization man should. Four years later he is still lieutenant governor, the most popular man in the party, and he has stopped waiting for Winchester's nod."
+icon = "GFX_focus_ARG_alvears_democracy"
+x = 5
+y = 1
+cost = 5
+requires = ["dsa_vir_the_nod"]
+exclusive = ["dsa_vir_pay_as_you_go", "dsa_vir_anglo_saxon_clubs", "dsa_vir_hunger_marchers"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 8
+modifier = { factor = 3 has_government = democratic }
+"""
+reward = """
+add_popularity = { ideology = democratic popularity = 0.10 }
+dsa_movements_boost_democratic = yes
+"""
+
+[[focus]]
+id = "dsa_vir_price_programme"
+name = "The Lieutenant Governor's Programme"
+desc = "Schools that stay open the whole year, pensions for the old, a state that spends what it must and borrows when it should. Price takes it to every county seat, and the voters the Organization never counts begin to listen."
+icon = "GFX_goal_generic_propaganda"
+x = 5
+y = 2
+requires = ["dsa_vir_price_will_not_wait"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_political_power = 50
+add_popularity = { ideology = democratic popularity = 0.05 }
+custom_effect_tooltip = dsa_tt_vir_nomination
+"""
+
+[[focus]]
+id = "dsa_vir_comptrollers_books"
+name = "Open the Comptroller's Books"
+desc = "Combs is comptroller as well as chairman of the Compensation Board: he pays the courthouse rings and audits them. Open his books to the Assembly and the newspapers, and see how many sheriffs' salaries were set by their votes."
+icon = "GFX_goal_generic_intelligence_exchange"
+x = 5
+y = 3
+requires = ["dsa_vir_price_programme"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_political_power = -25
+dsa_machine_expose = yes
+dsa_machine_expose = yes
+"""
+
+[[focus]]
+id = "dsa_vir_fighting_ninth"
+name = "The Fighting Ninth"
+desc = "In the coal counties of the South-West the Republicans still win elections, and Bascom Slemp has run them for thirty years. They hate the Organization more than they hate Democrats. Price needs their votes in November, and Slemp needs a friend in Richmond."
+icon = "GFX_goal_generic_alliance"
+x = 5
+y = 4
+requires = ["dsa_vir_comptrollers_books"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 10
+reward = """
+dsa_vir_bascom_slemp_arrives = yes
+add_popularity = { ideology = democratic popularity = 0.03 }
+add_stability = 0.02
+"""
+
+[[focus]]
+id = "dsa_vir_governor_price"
+name = "Governor Price"
+desc = "Price has the nomination and four votes in five in November. He takes the oath in Richmond without having asked Winchester for anything, and the Organization's men in the Assembly sit on their hands and wait to see what he dares."
+icon = "GFX_focus_AFG_revive_the_1923_constitution"
+x = 5
+y = 5
+requires = ["dsa_vir_fighting_ninth"]
+filters = ["POLITICAL", "STABILITY"]
+available = """
+OR = {
+	has_government = democratic
+	democratic > 0.5
+	AND = {
+		date > 1937.11.2
+		has_country_flag = dsa_vir_price_nominated
+	}
+}
+"""
+ai = 20
+reward = """
+if = {
+	limit = { NOT = { has_government = democratic } }
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+}
+dsa_vir_james_price_arrives = yes
+promote_character = dsa_vir_james_price
+if = {
+	limit = { has_character = dsa_vir_george_peery }
+	retire_character = dsa_vir_george_peery
+}
+custom_effect_tooltip = dsa_tt_vir_peery_tazewell
+add_ideas = dsa_vir_antis_mandate_spirit
+dsa_machine_reform = yes
+"""
+
+[[focus]]
+id = "dsa_vir_combs_dismissed"
+name = "Combs Is Dismissed"
+desc = "The governor removes E. R. Combs as comptroller and from the Compensation Board, and the courthouse rings lose the man who paid them. The Assembly, still the Organization's, answers by refusing every bill the governor sends it."
+icon = "GFX_focus_generic_strike_at_democracy3"
+x = 5
+y = 6
+requires = ["dsa_vir_governor_price"]
+filters = ["POLITICAL"]
+ai = 15
+reward = """
+add_political_power = -50
+add_stability = 0.03
+if = {
+	limit = { has_character = dsa_vir_everett_combs }
+	retire_character = dsa_vir_everett_combs
+}
+dsa_machine_starve = yes
+add_timed_idea = { idea = dsa_vir_assembly_says_no_spirit days = 730 }
+"""
+
+# ---- The Anglo-Saxon Commonwealth (fascist): Cox and the Clubs, written critically ----
+
+[[focus]]
+id = "dsa_vir_anglo_saxon_clubs"
+name = "The Anglo-Saxon Clubs"
+desc = "Earnest Cox and John Powell founded the Anglo-Saxon Clubs in Richmond in 1922 and wrote the Racial Integrity Act two years later. The Clubs were a lobby, never a party. With the Union gone, Cox says, Virginia can finish what the Assembly began."
+icon = "GFX_focus_generic_strike_at_democracy1"
+x = 9
+y = 1
+cost = 5
+requires = ["dsa_vir_the_nod"]
+exclusive = ["dsa_vir_pay_as_you_go", "dsa_vir_price_will_not_wait", "dsa_vir_hunger_marchers"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 2
+modifier = { factor = 5 has_government = fascism }
+"""
+reward = """
+add_popularity = { ideology = fascism popularity = 0.05 }
+dsa_movements_boost_fascism = yes
+"""
+
+[[focus]]
+id = "dsa_vir_white_america"
+name = "White America"
+desc = "Cox's book of 1923 wants every Black American sent to Africa, and the Clubs reprint it by the thousand. It is read aloud at meetings in Richmond, and the Black Virginians who hear of it begin to make plans to leave."
+icon = "GFX_goal_generic_propaganda"
+x = 9
+y = 2
+requires = ["dsa_vir_anglo_saxon_clubs"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_political_power = 25
+add_to_variable = { var = dsa_mv_far_right value = 5 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_vir_grants_money"
+name = "Grant's Money"
+desc = "Madison Grant of New York, whose books the Clubs admire, has pledged money for Cox's campaign. It buys halls, printing and organisers. It also tells every decent Virginian who is paying for the Clubs, and why."
+icon = "GFX_focus_CZE_unify_the_fascist_parties"
+x = 9
+y = 3
+requires = ["dsa_vir_white_america"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = fascism popularity = 0.10 }
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_vir_registrars_purged"
+name = "The Registrars Purged"
+desc = "Every registrar who will not apply Plecker's lists and the one-drop law to the letter is replaced by a Clubs man. Indian families lose their papers, Black voters who paid three years of poll tax are struck off, and the college presidents write to Richmond in vain."
+icon = "GFX_focus_generic_strike_at_democracy2"
+x = 9
+y = 4
+requires = ["dsa_vir_grants_money"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_to_variable = { var = dsa_mv_far_right value = 5 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_civil_rights value = -10 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+if = {
+	limit = { has_idea = dsa_vir_poll_tax_and_registrar_spirit }
+	remove_ideas = dsa_vir_poll_tax_and_registrar_spirit
+}
+if = {
+	limit = { NOT = { has_idea = dsa_vir_entrenchment_spirit } }
+	add_ideas = dsa_vir_entrenchment_spirit
+}
+custom_effect_tooltip = dsa_tt_vir_lasting
+"""
+
+[[focus]]
+id = "dsa_vir_anglo_saxon_commonwealth"
+name = "The Anglo-Saxon Commonwealth"
+desc = "The Clubs proclaim an Anglo-Saxon Commonwealth from the steps of the Capitol, and the Organization, which thought it owned the far right, finds it owns nothing. Peery leaves Richmond. Half the state's people are now strangers in it by law."
+icon = "GFX_focus_ITA_generic_fascist_workers"
+x = 9
+y = 5
+requires = ["dsa_vir_registrars_purged"]
+filters = ["POLITICAL"]
+available = """
+OR = {
+	has_government = fascism
+	fascism > 0.3
+}
+"""
+ai = 5
+reward = """
+set_politics = { ruling_party = fascism elections_allowed = no }
+dsa_vir_earnest_cox_arrives = yes
+promote_character = dsa_vir_earnest_cox
+if = {
+	limit = { has_character = dsa_vir_george_peery }
+	retire_character = dsa_vir_george_peery
+}
+custom_effect_tooltip = dsa_tt_vir_peery_exile
+add_ideas = dsa_vir_anglo_saxon_commonwealth_spirit
+dsa_machine_break = yes
+"""
+
+[[focus]]
+id = "dsa_vir_clubs_guard"
+name = "The Clubs' Guard"
+desc = "The regime arms its own men from the armouries and sends them to the Black neighbourhoods of Norfolk and Richmond and to the reservation lands on the Pamunkey. P. B. Young prints what they do in the Journal and Guide until the paper is closed, and then he leaves the state."
+icon = "GFX_focus_CHL_mobilize_the_veteran_legionaries"
+x = 9
+y = 6
+requires = ["dsa_vir_anglo_saxon_commonwealth"]
+filters = ["ARMY_XP", "MANPOWER"]
+ai = 5
+reward = """
+army_experience = 10
+add_manpower = 1000
+add_stability = -0.05
+if = {
+	limit = { has_character = dsa_vir_pb_young }
+	retire_character = dsa_vir_pb_young
+}
+custom_effect_tooltip = dsa_tt_vir_young
+"""
+
+# ---- The Workers' Commonwealth (communist): the hunger marchers and the stemmers ----
+
+[[focus]]
+id = "dsa_vir_hunger_marchers"
+name = "The Hunger Marchers"
+desc = "The unemployed have marched on the Capitol before, and Richmond spends four thousand dollars a week on relief for a city of nearly two hundred thousand. The men who led the marches are still in Richmond, and still hungry."
+icon = "GFX_focus_generic_red_flags"
+x = 13
+y = 1
+cost = 5
+requires = ["dsa_vir_the_nod"]
+exclusive = ["dsa_vir_pay_as_you_go", "dsa_vir_price_will_not_wait", "dsa_vir_anglo_saxon_clubs"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 2
+modifier = { factor = 5 has_government = communism }
+"""
+reward = """
+add_popularity = { ideology = communism popularity = 0.05 }
+dsa_movements_boost_communism = yes
+"""
+
+[[focus]]
+id = "dsa_vir_youth_congress"
+name = "The Youth Congress"
+desc = "Young Black delegates from across the South meet in Richmond to found a Southern Negro Youth Congress, with Communists among its leaders. They want the vote, the union and an end to the colour line, and they want all three now."
+icon = "GFX_focus_ITA_workers_unions"
+x = 13
+y = 2
+requires = ["dsa_vir_hunger_marchers"]
+filters = ["POLITICAL"]
+available = "date > 1937.2.12"
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.05 }
+add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_vir_stemmers_union"
+name = "The Stemmers' Union"
+desc = "C. Columbus Alston organised the Black women who strip the tobacco leaf in Richmond's factories, outside the white union that would not have them, and they won in two days. Every tobacco town in Southside has heard of it."
+icon = "GFX_focus_FIN_finnish_federation_of_trade_unions"
+x = 13
+y = 3
+requires = ["dsa_vir_youth_congress"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.10 }
+add_stability = -0.05
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_vir_burkes_ticket"
+name = "Burke's Ticket"
+desc = "Donald Burke carries the Communist ticket for governor. A poll tax that keeps the stemmers and the mill hands off the rolls keeps his vote small; the party's answer is to organise the people who cannot vote, and to stop asking permission."
+icon = "GFX_goal_generic_political_pressure"
+x = 13
+y = 4
+requires = ["dsa_vir_stemmers_union"]
+filters = ["POLITICAL"]
+ai = 5
+reward = "add_popularity = { ideology = communism popularity = 0.10 }"
+
+[[focus]]
+id = "dsa_vir_workers_commonwealth"
+name = "The Virginia Workers' Commonwealth"
+desc = "The tobacco factories, the yards at Newport News and the mill villages of Danville stop work together, and the councils take Richmond. Their first decree abolishes the poll tax. Peery leaves the city, and the courthouse rings find no one left to pay them."
+icon = "GFX_focus_generic_red_flags"
+x = 13
+y = 5
+requires = ["dsa_vir_burkes_ticket"]
+filters = ["POLITICAL"]
+available = """
+date > 1938.1.1
+OR = {
+	has_government = communism
+	communism > 0.3
+}
+"""
+ai = 5
+reward = """
+set_politics = { ruling_party = communism elections_allowed = no }
+dsa_vir_donald_burke_arrives = yes
+promote_character = dsa_vir_donald_burke
+if = {
+	limit = { has_character = dsa_vir_george_peery }
+	retire_character = dsa_vir_george_peery
+}
+custom_effect_tooltip = dsa_tt_vir_peery_exile
+if = {
+	limit = { has_idea = dsa_vir_entrenchment_spirit }
+	remove_ideas = dsa_vir_entrenchment_spirit
+}
+dsa_machine_break = yes
+"""
+
+[[focus]]
+id = "dsa_vir_councils_run_the_yards"
+name = "The Councils Run the Yards"
+desc = "Newport News and the Navy Yard at Portsmouth are run by their workers' councils, and the ships they build belong to the Commonwealth. The naval officers who stayed are watched; many did not stay."
+icon = "GFX_focus_NOR_a_resurgent_labor_movement"
+x = 13
+y = 6
+requires = ["dsa_vir_workers_commonwealth"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+add_ideas = dsa_workers_commonwealth_spirit
+add_stability = -0.05
+"""
+
+# ========================================================================= THE COLOUR LINE ====
+
+[[focus]]
+id = "dsa_vir_ten_in_a_hundred"
+name = "Ten in a Hundred"
+desc = "The constitution of 1902 set a poll tax of a dollar and a half, three years paid up, and a registrar's test with no appeal to any court. Black registration fell from a hundred and forty-seven thousand to twenty-one thousand, and white voting halved. Ten adults in a hundred vote in Virginia, fewer than anywhere in the South."
+icon = "GFX_focus_usa_honor_the_confederacy"
+x = 20
+y = 0
+filters = ["POLITICAL"]
+ai = 10
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_vir_journal_and_guide"
+name = "The Journal and Guide"
+desc = "P. B. Young's Norfolk Journal and Guide is the largest Black newspaper in the South, and Young a careful man who argues for schools, housing and jobs and against every segregation ordinance. Let the government read what he prints."
+icon = "GFX_goal_generic_scientific_exchange"
+x = 17
+y = 1
+requires = ["dsa_vir_ten_in_a_hundred"]
+filters = ["STABILITY"]
+available = "NOT = { has_government = fascism }"
+ai = 8
+reward = """
+add_political_power = 25
+add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_vir_schools_housing_jobs"
+name = "Schools, Housing and Jobs"
+desc = "Norfolk dismissed teachers to balance its budget, two counties in three shortened the school year, and the Black schools were cut first. Young's programme asks for a school year as long for Black children as for white, and the money to pay for it."
+icon = "GFX_focus_ARG_universidad_de_buenos_aires"
+x = 17
+y = 2
+requires = ["dsa_vir_journal_and_guide"]
+filters = ["STABILITY"]
+ai = 8
+reward = """
+add_political_power = -25
+add_stability = 0.02
+add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_vir_registrars_letter"
+name = "The Registrar's Letter"
+desc = "Dr. Plecker, the state registrar, has altered the birth records of nearly every Indian family in Virginia and tells the county clerks to do the same. The tribes keep their own schools and their own records against him. The government must decide whose records are true."
+icon = "GFX_goal_generic_intelligence_exchange"
+x = 19
+y = 1
+requires = ["dsa_vir_ten_in_a_hundred"]
+filters = ["STABILITY"]
+ai = 8
+reward = """
+add_political_power = 25
+country_event = { id = dsa_vir.9 days = 3 }
+"""
+
+[[focus]]
+id = "dsa_vir_tribes_records"
+name = "The Tribes' Records"
+desc = "Virginia counted 779 Indians in 1930 because the registrar had already reclassified most of the rest. The Pamunkey and Mattaponi have kept their own rolls; the state now accepts them, and the clerks correct what Plecker changed."
+icon = "GFX_focus_AST_department_of_aboriginal_affairs"
+x = 19
+y = 2
+requires = ["dsa_vir_registrars_letter"]
+filters = ["STABILITY"]
+available = "has_country_flag = dsa_vir_plecker_removed"
+ai = 8
+reward = """
+add_stability = 0.02
+add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_vir_repeal_poll_tax"
+name = "Repeal the Poll Tax"
+desc = "Abolish the poll tax and the registrar's test and register every adult Virginian. The courthouse rings, which have counted on a few hundred votes a county for thirty-four years, will face electorates ten times as large, and the counties of Southside will not forgive it."
+icon = "GFX_focus_ARG_defense_and_democracy"
+x = 21
+y = 1
+requires = ["dsa_vir_ten_in_a_hundred"]
+filters = ["STABILITY", "MANPOWER"]
+available = """
+NOT = { has_government = fascism }
+OR = {
+	has_government = democratic
+	has_completed_focus = dsa_vir_dardens_bridge
+}
+"""
+ai_raw = """
+base = 8
+modifier = { factor = 2 has_government = democratic }
+"""
+reward = """
+if = {
+	limit = { has_idea = dsa_vir_entrenchment_spirit }
+	remove_ideas = dsa_vir_entrenchment_spirit
+	add_stability = -0.10
+}
+else = {
+	add_stability = -0.05
+}
+custom_effect_tooltip = dsa_tt_vir_backlash
+if = {
+	limit = { NOT = { has_idea = dsa_franchise_restored_spirit } }
+	add_ideas = dsa_franchise_restored_spirit
+}
+add_to_variable = { var = dsa_mv_civil_rights value = 10 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+dsa_machine_starve = yes
+"""
+
+[[focus]]
+id = "dsa_vir_repeal_1924_acts"
+name = "Repeal the 1924 Acts"
+desc = "Repeal the Racial Integrity Act and the Sterilization Act, both of 1924, and the Public Assemblages Act of 1926. The state institutions stop their operations, the marriage clerks stop asking for ancestry, and the seating ropes come down in the halls."
+icon = "GFX_focus_CHL_endorse_the_constitution"
+x = 21
+y = 2
+requires = ["dsa_vir_repeal_poll_tax"]
+filters = ["STABILITY"]
+ai = 8
+reward = """
+add_political_power = -50
+add_stability = 0.03
+add_to_variable = { var = dsa_mv_civil_rights value = 10 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_vir_entrenchment"
+name = "Entrenchment"
+desc = "Give the Clubs' programme the state's backing: the poll tax enforced to the penny, Plecker's lists made law, the registrars told to strike off anyone they doubt. Black Virginians and the Indian families leave by every road north, and the Commonwealth is the poorer and weaker for every one of them."
+icon = "GFX_focus_usa_honor_the_confederacy"
+x = 23
+y = 1
+requires = ["dsa_vir_ten_in_a_hundred"]
+filters = ["POLITICAL"]
+available = """
+NOT = { has_completed_focus = dsa_vir_repeal_poll_tax }
+NOT = { has_government = communism }
+NOT = { has_idea = dsa_vir_entrenchment_spirit }
+"""
+ai = 1
+reward = """
+add_political_power = 50
+if = {
+	limit = { has_idea = dsa_vir_poll_tax_and_registrar_spirit }
+	remove_ideas = dsa_vir_poll_tax_and_registrar_spirit
+}
+add_ideas = dsa_vir_entrenchment_spirit
+custom_effect_tooltip = dsa_tt_vir_lasting
+add_to_variable = { var = dsa_mv_civil_rights value = -10 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ============================================================================ HARD TIMES ====
+
+[[focus]]
+id = "dsa_vir_hard_times"
+name = "Hard Times in the Old Dominion"
+desc = "Cigarettes and cloth meant the slump came to Virginia later than to Pittsburgh or Detroit, and it came all the same: a hundred and forty-five thousand out of work, Buchanan County living on Red Cross flour, the counties shortening the school year. Black Virginians were last hired and first fired."
+icon = "GFX_goal_generic_consumer_goods"
+x = 28
+y = 0
+filters = ["STABILITY"]
+ai = 15
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_vir_mountain_families"
+name = "The Mountain Families"
+desc = "The Commonwealth bought or condemned more than five thousand parcels on the Blue Ridge for its park, and the tenants and squatters were turned out with nothing. Build them roads and houses in the Valley below, and pay what was never paid."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 25
+y = 1
+requires = ["dsa_vir_hard_times"]
+filters = ["STABILITY"]
+ai = 10
+reward = """
+add_political_power = -25
+add_stability = 0.03
+if = {
+	limit = { 1155 = { is_owned_and_controlled_by = ROOT } }
+	1155 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_vir_peerys_roadblocks"
+name = "Peery's Roadblocks"
+desc = "In 1934 the governor had the state police stop cars on the roads into the mill towns and turn back the organisers. Danville's strike collapsed in 1931 when the strikers were evicted from the company houses. Keep the gates closed, and the mills will run."
+icon = "GFX_goal_generic_position_armies"
+x = 27
+y = 1
+requires = ["dsa_vir_hard_times"]
+exclusive = ["dsa_vir_mediation_board"]
+filters = ["INDUSTRY"]
+ai = 8
+reward = "add_ideas = dsa_vir_closed_gates_spirit"
+
+[[focus]]
+id = "dsa_vir_mediation_board"
+name = "A State Mediation Board"
+desc = "Danville's mill president promised his hands an industrial democracy and took it back with a pay cut, and four thousand walked out. Let a state board hear both sides before the next strike, and before anyone sends for the Guard."
+icon = "GFX_goal_generic_trade"
+x = 29
+y = 1
+requires = ["dsa_vir_hard_times"]
+exclusive = ["dsa_vir_peerys_roadblocks"]
+filters = ["STABILITY"]
+ai = 12
+reward = """
+add_political_power = -50
+add_ideas = dsa_vir_mediation_board_spirit
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_vir_abc_board"
+name = "The ABC Board"
+desc = "The Assembly made the Commonwealth the only seller of spirits in Virginia in 1934, through its own stores. The profits are better than any tax the Organization would dare to pass."
+icon = "GFX_goal_generic_trade"
+x = 31
+y = 1
+requires = ["dsa_vir_hard_times"]
+filters = ["POLITICAL"]
+ai = 10
+reward = "add_ideas = dsa_vir_abc_board_spirit"
+
+[[focus]]
+id = "dsa_vir_tidewater_hurricane"
+name = "After the Hurricane"
+desc = "The storm of August 1933 drove a tide nearly ten feet high into Hampton Roads and put five feet of water in the streets of Norfolk. The seawalls and roads are still broken. Rebuild them before the next one."
+icon = "GFX_goal_generic_construction"
+x = 25
+y = 2
+requires = ["dsa_vir_mountain_families"]
+filters = ["INDUSTRY"]
+ai = 8
+reward = """
+add_political_power = -25
+add_stability = 0.02
+if = {
+	limit = { 1154 = { is_owned_and_controlled_by = ROOT } }
+	1154 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_vir_state_troopers"
+name = "The State Troopers"
+desc = "The motor vehicle inspectors were given full police powers in 1932, and they are the only state police Virginia has. Train them, pay them and keep them out of strikes and courthouse quarrels, and they will be trusted on both sides of the colour line."
+icon = "GFX_focus_BRA_national_guard"
+x = 31
+y = 2
+requires = ["dsa_vir_abc_board"]
+filters = ["STABILITY"]
+ai = 8
+reward = """
+add_stability = 0.03
+add_to_variable = { var = dsa_mv_far_right value = -3 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ================================================================ PAY AS YOU GO, OR NOT ====
+
+[[focus]]
+id = "dsa_vir_hold_the_line"
+name = "Hold the Line"
+desc = "Not a dollar of debt. The Commonwealth will build what it can pay for this year and no more, as it has since Byrd beat the road bonds. The creditors of every other state are at the door; none are at Virginia's."
+icon = "GFX_focus_CHL_strengthen_the_central_bank"
+x = 47
+y = 3
+requires = ["dsa_charter_a_state_bank"]
+exclusive = ["dsa_vir_bonds_for_the_roads"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 15
+modifier = { factor = 2 has_government = neutrality }
+"""
+reward = """
+add_political_power = 100
+add_stability = 0.03
+dsa_machine_feed = yes
+"""
+
+[[focus]]
+id = "dsa_vir_bonds_for_the_roads"
+name = "Bonds for the Roads"
+desc = "Issue state bonds and build: roads through the Piedmont and the Valley, schools open the full year, relief for the counties that cannot pay. Byrd made his name beating a bond issue, and the Organization will call it the end of sound money."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 49
+y = 3
+requires = ["dsa_charter_a_state_bank"]
+exclusive = ["dsa_vir_hold_the_line"]
+filters = ["INDUSTRY"]
+ai_raw = """
+base = 8
+modifier = { factor = 2 has_government = democratic }
+"""
+reward = """
+add_political_power = -50
+if = {
+	limit = { 362 = { is_owned_and_controlled_by = ROOT } }
+	362 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+if = {
+	limit = { 1155 = { is_owned_and_controlled_by = ROOT } }
+	1155 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+if = {
+	limit = { has_government = neutrality }
+	add_stability = -0.05
+}
+"""
+
+[[focus]]
+id = "dsa_vir_norfolk_and_western"
+name = "The Norfolk and Western"
+desc = "The N&W paid its dividends right through the slump, carrying coal from the mountains to the sea and building its own locomotives in the Roanoke shops. Give it the state's freight and its own way to the piers."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 48
+y = 4
+requires_any = ["dsa_vir_hold_the_line", "dsa_vir_bonds_for_the_roads"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+if = {
+	limit = { 1155 = { is_owned_and_controlled_by = ROOT } }
+	1155 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+if = {
+	limit = { 1154 = { is_owned_and_controlled_by = ROOT } }
+	1154 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_vir_southwest_coalfield"
+name = "The Southwest Coalfield"
+desc = "Wise, Buchanan, Dickenson, Russell and Tazewell sit on the same seams as West Virginia. Open the idle mines and run the coal down the N&W to Roanoke."
+icon = "GFX_focus_CONGO_bakwanga_mine"
+x = 48
+y = 5
+requires = ["dsa_vir_norfolk_and_western"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+if = {
+	limit = { 1155 = { is_owned_and_controlled_by = ROOT } }
+	1155 = { add_resource = { type = coal amount = 4 } }
+}
+"""
+
+[[focus]]
+id = "dsa_vir_radford_works"
+name = "The Radford Works"
+desc = "On the New River below Radford there is flat land, water, coal and a railway. Build a powder works there big enough to fill every magazine on the Atlantic coast."
+icon = "GFX_goal_generic_construct_mil_factory"
+x = 48
+y = 6
+requires = ["dsa_vir_southwest_coalfield"]
+filters = ["INDUSTRY"]
+available = "date > 1940.1.1"
+ai = 10
+reward = """
+if = {
+	limit = { 1155 = { is_controlled_by = ROOT } }
+	1155 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_vir_tobacco_row"
+name = "Tobacco Row"
+desc = "Along the Richmond waterfront and in Petersburg the cigarette factories roll the leaf of Southside and North Carolina into packets the whole continent smokes. Men without work still buy cigarettes."
+icon = "GFX_goal_generic_consumer_goods"
+x = 52
+y = 3
+requires = ["dsa_charter_a_state_bank"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = "add_ideas = dsa_vir_tobacco_row_spirit"
+
+[[focus]]
+id = "dsa_vir_dan_river_looms"
+name = "The Dan River Looms"
+desc = "Riverside and Dan River Mills at Danville are the largest cotton mills in the South. Give them the Guard's contracts for uniforms, tents and webbing, and keep the looms running."
+icon = "GFX_goal_generic_small_arms"
+x = 52
+y = 4
+requires = ["dsa_vir_tobacco_row"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+add_equipment_to_stockpile = { type = infantry_equipment amount = 1500 producer = VIR }
+add_equipment_to_stockpile = { type = support_equipment amount = 300 producer = VIR }
+"""
+
+[[focus]]
+id = "dsa_vir_court_courtaulds"
+name = "Court Courtaulds"
+desc = "American Viscose, which makes more than half the rayon in America at Roanoke, belongs to Courtaulds of London. Assure them the Commonwealth respects their property, and their engineers and their bankers will stay."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 51
+y = 5
+requires = ["dsa_vir_dan_river_looms"]
+exclusive = ["dsa_vir_take_american_viscose"]
+filters = ["INDUSTRY", "RESEARCH"]
+ai = 12
+reward = """
+add_tech_bonus = { name = dsa_vir_court_courtaulds bonus = 0.5 uses = 1 category = industry }
+if = {
+	limit = { country_exists = ENG }
+	ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_vir_courtaulds } }
+}
+"""
+
+[[focus]]
+id = "dsa_vir_take_american_viscose"
+name = "Take American Viscose"
+desc = "Why should the profits of Roanoke's rayon go to London? Put the works under a state board and pay Courtaulds what the Commonwealth thinks fair. London will think it unfair, and say so."
+icon = "GFX_focus_IRQ_nationalize_the_anglo_iraqi_oil_company"
+x = 53
+y = 5
+requires = ["dsa_vir_dan_river_looms"]
+exclusive = ["dsa_vir_court_courtaulds"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+if = {
+	limit = { 1155 = { is_controlled_by = ROOT } }
+	1155 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+}
+if = {
+	limit = { country_exists = ENG }
+	ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_vir_viscose_taken } }
+}
+"""
+
+[[focus]]
+id = "dsa_vir_covington_rayon"
+name = "Covington Rayon"
+desc = "Industrial Rayon's mill at Covington, in the mountains on the Jackson River, wants to double its floor. The workers want a contract first, and they are not asking politely."
+icon = "GFX_goal_generic_construction2"
+x = 53
+y = 6
+requires_any = ["dsa_vir_court_courtaulds", "dsa_vir_take_american_viscose"]
+filters = ["INDUSTRY"]
+available = "date > 1937.1.1"
+ai = 8
+reward = """
+add_stability = -0.02
+if = {
+	limit = { 1155 = { is_owned_and_controlled_by = ROOT } }
+	1155 = { add_extra_state_shared_building_slots = 1 }
+}
+"""
+
+# ================================================================== THE STONEWALL BRIGADE ====
+
+[[focus]]
+id = "dsa_vir_91st_brigade"
+name = "The 91st Brigade"
+desc = "Virginia's half of the 29th Division is the 91st Infantry Brigade: the 116th Infantry, with companies from Winchester to Emporia, and the 1st Infantry at Richmond, with the 111th Field Artillery beside them. Bring them up to strength under the Adjutant General."
+icon = "GFX_goal_generic_allies_build_infantry"
+x = 76
+y = 1
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["ARMY_XP"]
+ai = 12
+reward = """
+army_experience = 15
+add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 producer = VIR }
+"""
+
+[[focus]]
+id = "dsa_vir_ever_forward"
+name = "Ever Forward"
+desc = "The 116th Infantry is the heir of the Stonewall Brigade, and its motto is Ever Forward. It was on duty at Danville for three months in the winter of 1930. Give it something better to remember."
+icon = "GFX_goal_generic_army_doctrines"
+x = 74
+y = 2
+requires = ["dsa_vir_91st_brigade"]
+filters = ["ARMY_XP", "WAR_SUPPORT"]
+ai = 10
+reward = """
+army_experience = 10
+add_war_support = 0.02
+"""
+
+[[focus]]
+id = "dsa_vir_chesapeake_division"
+name = "A Chesapeake Division"
+desc = "The 29th Division was always three states' work, headquartered in Washington under Milton Reckord of Maryland. Keep it whole, with Maryland's brigade and ours, and let the bay have one division to defend it."
+icon = "GFX_goal_generic_military_deal"
+x = 74
+y = 3
+requires = ["dsa_vir_ever_forward"]
+exclusive = ["dsa_vir_own_division"]
+filters = ["ARMY_XP"]
+ai = 12
+reward = """
+army_experience = 10
+if = {
+	limit = { country_exists = MRY }
+	MRY = { add_opinion_modifier = { target = ROOT modifier = dsa_vir_chesapeake_division_op } }
+}
+"""
+
+[[focus]]
+id = "dsa_vir_own_division"
+name = "Virginia's Own Division"
+desc = "A division headquartered in another country under another state's general is no division at all. Raise a Virginia division around the 91st Brigade, and let Maryland keep its own men."
+icon = "GFX_goal_generic_position_armies"
+x = 76
+y = 3
+requires = ["dsa_vir_ever_forward"]
+exclusive = ["dsa_vir_chesapeake_division"]
+filters = ["ARMY_XP", "MANPOWER"]
+ai = 6
+reward = """
+army_experience = 20
+add_manpower = 1000
+if = {
+	limit = { country_exists = MRY }
+	MRY = { add_opinion_modifier = { target = ROOT modifier = dsa_vir_own_division_op } }
+}
+"""
+
+[[focus]]
+id = "dsa_vir_institute_at_lexington"
+name = "The Institute at Lexington"
+desc = "The Virginia Military Institute has made officers since 1839, and its superintendent is John Lejeune, once Commandant of the Marine Corps. Make it the Commonwealth's staff college as well as its cadet school."
+icon = "GFX_focus_ARG_universidad_de_buenos_aires"
+x = 76
+y = 2
+requires = ["dsa_vir_91st_brigade"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = """
+army_experience = 10
+dsa_vir_john_lejeune_arrives = yes
+"""
+
+[[focus]]
+id = "dsa_vir_fort_myer"
+name = "Fort Myer and the Third Cavalry"
+desc = "The 3rd Cavalry still stables its horses at Fort Myer, on the heights above Arlington, looking across the Potomac at Washington. Put the post back on the Commonwealth's payroll and its troopers in Virginia's service."
+icon = "GFX_goal_generic_cavalry"
+x = 78
+y = 2
+requires = ["dsa_vir_91st_brigade"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = """
+army_experience = 10
+custom_effect_tooltip = dsa_tt_fi_open_fort_myer
+hidden_effect = { dsa_fi_open_fort_myer = yes }
+"""
+
+[[focus]]
+id = "dsa_vir_camp_lee"
+name = "Camp Lee"
+desc = "The old wartime camp near Petersburg has stood empty since 1919. Reopen it, build barracks for a corps, and send every Guard company in Southside through it."
+icon = "GFX_goal_generic_construct_military"
+x = 78
+y = 3
+requires = ["dsa_vir_fort_myer"]
+filters = ["ARMY_XP", "MANPOWER"]
+available = "date > 1940.1.1"
+ai = 10
+reward = """
+add_manpower = 3000
+army_experience = 15
+"""
+
+# ================================================================= KEYS TO THE ATLANTIC ====
+
+[[focus]]
+id = "dsa_vir_fleet_not_there"
+name = "The Fleet That Is Not There"
+desc = "The battleships went to the Pacific in 1935 and the Ranger with them; they are California's now. Virginia holds the base, the yard and a training squadron of old battleships. Start from what is here."
+icon = "GFX_goal_generic_build_navy"
+x = 70
+y = 2
+requires = ["dsa_state_navy"]
+filters = ["NAVY_XP"]
+ai = 15
+reward = "navy_experience = 25"
+
+[[focus]]
+id = "dsa_vir_reopen_navy_yard"
+name = "Reopen the Navy Yard"
+desc = "The Norfolk Navy Yard at Portsmouth rebuilt the Nevada, the Arizona, the Mississippi and the Idaho, and its three dry docks are the best on the coast. Pay the yard men, light the furnaces and open the gates."
+icon = "GFX_goal_generic_construct_naval_dockyard"
+x = 68
+y = 3
+requires = ["dsa_vir_fleet_not_there"]
+filters = ["NAVY_XP", "INDUSTRY"]
+ai = 15
+reward = """
+add_stability = 0.03
+custom_effect_tooltip = dsa_tt_fi_open_norfolk_navy_yard
+hidden_effect = { dsa_fi_open_norfolk_navy_yard = yes }
+"""
+
+[[focus]]
+id = "dsa_vir_training_squadron"
+name = "Brumby's Training Squadron"
+desc = "Admiral Brumby commands the Fifth Naval District from Norfolk, and the Arkansas and the Wyoming still carry midshipmen and Marines down to Culebra and back. Make the Training Squadron the school of a Virginia navy."
+icon = "GFX_goal_generic_navy_doctrines_tactics"
+x = 70
+y = 3
+requires = ["dsa_vir_fleet_not_there"]
+filters = ["NAVY_XP"]
+ai = 12
+reward = """
+navy_experience = 15
+add_equipment_to_stockpile = { type = convoy_1 amount = 20 producer = VIR }
+"""
+
+[[focus]]
+id = "dsa_vir_fergusons_yard"
+name = "Ferguson's Yard"
+desc = "Homer Ferguson has run Newport News Shipbuilding since 1915: the Ranger, the Houston and the Augusta, and the great liners. The yard's ways stand empty for the first time in twenty years. Give him the Commonwealth's orders."
+icon = "GFX_goal_generic_construct_naval_dockyard"
+x = 68
+y = 4
+requires = ["dsa_vir_reopen_navy_yard"]
+filters = ["INDUSTRY", "NAVY_XP"]
+ai = 12
+reward = """
+if = {
+	limit = { 1154 = { is_controlled_by = ROOT } }
+	1154 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_vir_carrier_on_the_ways"
+name = "A Carrier on the Ways"
+desc = "The keels of two carriers should be on the ways at Newport News, but the money that ordered them came from Washington and never arrived. Draw the plans again and lay one down on the Commonwealth's account."
+icon = "GFX_goal_generic_build_navy"
+x = 68
+y = 5
+requires = ["dsa_vir_fergusons_yard"]
+exclusive = ["dsa_vir_cruisers_for_the_capes", "dsa_vir_liners_for_any_flag"]
+filters = ["NAVY_XP", "RESEARCH"]
+ai = 12
+reward = """
+navy_experience = 10
+add_tech_bonus = { name = dsa_vir_carrier_on_the_ways bonus = 1.0 uses = 1 category = cv_tech }
+"""
+
+[[focus]]
+id = "dsa_vir_cruisers_for_the_capes"
+name = "Cruisers for the Capes"
+desc = "A carrier takes four years and a fortune. Newport News built the Houston and the Augusta; it can build cruisers to hold the Virginia Capes in half the time."
+icon = "GFX_goal_generic_navy_cruiser"
+x = 70
+y = 5
+requires = ["dsa_vir_fergusons_yard"]
+exclusive = ["dsa_vir_carrier_on_the_ways", "dsa_vir_liners_for_any_flag"]
+filters = ["NAVY_XP", "RESEARCH"]
+ai = 8
+reward = """
+navy_experience = 10
+add_tech_bonus = { name = dsa_vir_cruisers_for_the_capes bonus = 1.0 uses = 1 category = ca_tech }
+"""
+
+[[focus]]
+id = "dsa_vir_liners_for_any_flag"
+name = "Liners for Any Flag"
+desc = "The yard that built the President Hoover and the President Coolidge can build merchant ships for anyone who pays, and every state on the coast needs them. The yard men would rather build hulls than wait for a navy."
+icon = "GFX_goal_generic_trade"
+x = 72
+y = 5
+requires = ["dsa_vir_fergusons_yard"]
+exclusive = ["dsa_vir_carrier_on_the_ways", "dsa_vir_cruisers_for_the_capes"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 5
+reward = """
+add_equipment_to_stockpile = { type = convoy_1 amount = 40 producer = VIR }
+add_stability = 0.05
+"""
+
+[[focus]]
+id = "dsa_vir_quantico"
+name = "Quantico"
+desc = "At the Marine Corps Schools on the Potomac the officers wrote a manual for landing on a defended beach in 1934, and are testing boats to do it. Keep the school, and bring home a Charlottesville man to run the Marines who stay."
+icon = "GFX_goal_generic_navy_doctrines_tactics"
+x = 72
+y = 3
+requires = ["dsa_vir_fleet_not_there"]
+filters = ["NAVY_XP", "RESEARCH"]
+ai = 10
+reward = """
+add_tech_bonus = { name = dsa_vir_quantico bonus = 1.0 uses = 1 category = marine_tech }
+dsa_vir_alexander_vandegrift_arrives = yes
+custom_effect_tooltip = dsa_tt_fi_open_quantico
+hidden_effect = { dsa_fi_open_quantico = yes }
+"""
+
+[[focus]]
+id = "dsa_vir_fort_monroe"
+name = "Fort Monroe"
+desc = "The stone fort at Old Point Comfort holds the Coast Artillery School and the guns that command the mouth of Hampton Roads. Man the batteries and the anti-aircraft guns around the yards."
+icon = "GFX_goal_generic_fortify_city"
+x = 72
+y = 4
+requires = ["dsa_vir_quantico"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = """
+if = {
+	limit = { 1154 = { is_owned_and_controlled_by = ROOT } }
+	1154 = { add_building_construction = { type = anti_air_building level = 2 instant_build = yes } }
+}
+custom_effect_tooltip = dsa_tt_fi_open_fort_monroe
+hidden_effect = { dsa_fi_open_fort_monroe = yes }
+"""
+
+# =========================================================================== LANGLEY FIELD ====
+
+[[focus]]
+id = "dsa_vir_langley_field"
+name = "Langley Field"
+desc = "Langley is the headquarters of the GHQ Air Force and of its largest wing, fifteen squadrons of bombers and pursuit planes. General Andrews and his staff have no Washington to answer to. They answer to Richmond, if Richmond pays them."
+icon = "GFX_goal_generic_build_airforce"
+x = 60
+y = 2
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["AIR_XP"]
+ai = 15
+reward = """
+air_experience = 25
+custom_effect_tooltip = dsa_tt_fi_open_langley_field
+hidden_effect = { dsa_fi_open_langley_field = yes }
+"""
+
+[[focus]]
+id = "dsa_vir_eighth_pursuit"
+name = "The Eighth Pursuit Group"
+desc = "The 33rd, 35th and 36th Pursuit Squadrons fly a mixed bag of old Curtiss and Boeing fighters from Langley. Give them a modern fighter and the hours to fly it."
+icon = "GFX_goal_generic_air_fighter"
+x = 60
+y = 3
+requires = ["dsa_vir_langley_field"]
+filters = ["AIR_XP", "RESEARCH"]
+ai = 10
+reward = "add_tech_bonus = { name = dsa_vir_eighth_pursuit bonus = 1.0 uses = 1 category = light_fighter }"
+
+[[focus]]
+id = "dsa_vir_second_bombardment"
+name = "The Second Bombardment Group"
+desc = "The 20th, 49th and 96th Bombardment Squadrons fly Martin B-10s, the fastest bombers in the world when they came out. Lengthen the runways and build them a successor."
+icon = "GFX_goal_generic_air_bomber"
+x = 60
+y = 4
+requires = ["dsa_vir_eighth_pursuit"]
+filters = ["AIR_XP", "RESEARCH"]
+ai = 10
+reward = """
+add_tech_bonus = { name = dsa_vir_second_bombardment bonus = 1.0 uses = 1 category = tactical_bomber }
+if = {
+	limit = { 1154 = { is_owned_and_controlled_by = ROOT } }
+	1154 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_vir_naca_laboratory"
+name = "The NACA Laboratory"
+desc = "Across the field from the hangars, Henry Reid's engineers built the full-scale wind tunnel and won the Collier Trophy for the engine cowling. The committee that paid them is gone; the tunnels are still there."
+icon = "GFX_focus_generic_air_research_boost"
+x = 60
+y = 5
+requires = ["dsa_vir_second_bombardment"]
+filters = ["RESEARCH"]
+ai = 10
+reward = "add_tech_bonus = { name = dsa_vir_naca_laboratory bonus = 1.0 uses = 1 category = air_equipment }"
+
+[[focus]]
+id = "dsa_vir_olds_fortresses"
+name = "Olds's Fortresses"
+desc = "Major Robert Olds wants a four-engined bomber that can cross an ocean, and Boeing has built one. Give the Second Bombardment Group the first of them, and Olds the group."
+icon = "GFX_goal_generic_air_bomber"
+x = 60
+y = 6
+requires = ["dsa_vir_naca_laboratory"]
+filters = ["AIR_XP", "RESEARCH"]
+available = "date > 1937.3.1"
+ai = 8
+reward = "add_tech_bonus = { name = dsa_vir_olds_fortresses bonus = 1.0 uses = 1 category = cat_strategic_bomber }"
+
+# ============================================================= THE OLD DOMINION'S BORDERS ====
+
+[[focus]]
+id = "dsa_vir_bay_compact"
+name = "A New Compact for the Bay"
+desc = "The compact of 1785 was meant to share the Potomac and the bay; nobody has enforced it in living memory, and the watermen settle things with rifles. Offer Maryland a new one, with a joint commission and joint patrols."
+icon = "GFX_goal_generic_improve_relations"
+x = 97
+y = 1
+requires = ["dsa_a_sovereign_state"]
+exclusive = ["dsa_vir_patrol_the_beds"]
+filters = ["INTERNATIONAL_TRADE"]
+available = "country_exists = MRY"
+bypass = "has_global_flag = dsa_dsp_oyster_wars_settled"
+ai = 15
+reward = """
+custom_effect_tooltip = dsa_tt_vir_offer_mry
+MRY = { country_event = { id = dsa_vir.10 days = 1 } }
+"""
+
+[[focus]]
+id = "dsa_vir_patrol_the_beds"
+name = "Patrol the Beds"
+desc = "In 1882 the Governor of Virginia led the raids on the Maryland dredgers himself. The beds on our side of the Potomac shore are ours, and the state's boats will say so."
+icon = "GFX_goal_generic_more_territorial_claims"
+x = 99
+y = 1
+requires = ["dsa_a_sovereign_state"]
+exclusive = ["dsa_vir_bay_compact"]
+filters = ["INTERNATIONAL_TRADE"]
+available = "date > 1937.1.1"
+ai_raw = """
+base = 5
+modifier = { factor = 2 has_country_flag = dsa_agenda_expand }
+"""
+reward = """
+if = {
+	limit = { NOT = { has_idea = dsa_prepared_claims_spirit } }
+	add_ideas = dsa_prepared_claims_spirit
+}
+else = {
+	add_political_power = 50
+}
+custom_effect_tooltip = dsa_tt_vir_disputes
+"""
+
+[[focus]]
+id = "dsa_vir_coal_tariff"
+name = "The Coal Tariff"
+desc = "West Virginia's coal has three roads to the sea, and every one ends at a Virginia pier. Let every car that reaches Lamberts Point, Sewells Point or Newport News pay the Commonwealth for the privilege."
+icon = "GFX_goal_generic_trade"
+x = 101
+y = 1
+requires = ["dsa_a_sovereign_state"]
+exclusive = ["dsa_vir_coal_compact", "dsa_vir_remember_1863"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 8
+reward = """
+add_ideas = dsa_vir_coal_tariff_spirit
+if = {
+	limit = { country_exists = WVA }
+	WVA = { add_opinion_modifier = { target = ROOT modifier = dsa_vir_coal_tariff_op } }
+}
+"""
+
+[[focus]]
+id = "dsa_vir_coal_compact"
+name = "A Coal Compact"
+desc = "Forgive what is left of the debt the Supreme Court fixed in 1915 and carry West Virginia's coal to the sea without toll, in return for one customs line along the coal roads. Byrd and Price were both born in West Virginia; so was half the Commonwealth's coal trade."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 103
+y = 1
+requires = ["dsa_a_sovereign_state"]
+exclusive = ["dsa_vir_coal_tariff", "dsa_vir_remember_1863"]
+filters = ["INTERNATIONAL_TRADE"]
+available = "country_exists = WVA"
+bypass = "has_global_flag = dsa_dsp_virginia_debt_settled"
+ai = 12
+reward = """
+custom_effect_tooltip = dsa_tt_vir_offer_wva
+WVA = { country_event = { id = dsa_vir.13 days = 1 } }
+"""
+
+[[focus]]
+id = "dsa_vir_remember_1863"
+name = "Remember 1863"
+desc = "West Virginia was cut from the Commonwealth in the middle of a war, and it still owes the debt the Court fixed. The Eastern Panhandle was Virginia's for two centuries, and Winchester is a day's ride from Martinsburg."
+icon = "GFX_goal_generic_territory_or_war"
+x = 105
+y = 1
+requires = ["dsa_a_sovereign_state"]
+exclusive = ["dsa_vir_coal_tariff", "dsa_vir_coal_compact"]
+filters = ["INTERNATIONAL_TRADE"]
+available = "date > 1937.1.1"
+ai_raw = """
+base = 4
+modifier = { factor = 2 has_country_flag = dsa_agenda_expand }
+"""
+reward = """
+if = {
+	limit = { NOT = { has_idea = dsa_prepared_claims_spirit } }
+	add_ideas = dsa_prepared_claims_spirit
+}
+else = {
+	add_political_power = 50
+}
+custom_effect_tooltip = dsa_tt_vir_disputes
+"""
+
+[[focus]]
+id = "dsa_vir_chesapeake_league"
+name = "The Chesapeake League"
+desc = "Two states share the bay, the Potomac and a division, and the coal of a third comes down to its harbours. Make the League more than a conference: one command for the bay, under Norfolk's guns."
+icon = "GFX_goal_generic_major_alliance"
+x = 97
+y = 2
+requires = ["dsa_convene_the_conference"]
+filters = ["INTERNATIONAL_TRADE", "NAVY_XP"]
+available = "is_faction_leader = yes"
+ai = 12
+reward = """
+navy_experience = 10
+every_country = {
+	limit = {
+		is_in_faction_with = ROOT
+		NOT = { tag = ROOT }
+	}
+	add_opinion_modifier = { target = ROOT modifier = dsa_vir_league }
+}
+custom_effect_tooltip = dsa_tt_vir_members_opinion
+"""
+
+[[focus]]
+id = "dsa_vir_upper_south"
+name = "The Upper South"
+desc = "North Carolina grows the same leaf and spins the same cotton along the Dan; Tennessee and Kentucky share the mountains and the coal. Send envoys to Raleigh, Nashville and Frankfort."
+icon = "GFX_goal_generic_alliance"
+x = 101
+y = 2
+requires = ["dsa_a_sovereign_state"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 10
+reward = """
+every_country = {
+	limit = {
+		OR = { tag = NCA tag = TEN tag = KTY }
+		exists = yes
+	}
+	add_opinion_modifier = { target = ROOT modifier = dsa_vir_upper_south_op }
+}
+"""
+
+[[focus]]
+id = "dsa_vir_hampton_roads_for_britain"
+name = "Hampton Roads for Britain"
+desc = "Any navy crossing the Atlantic looks first for Hampton Roads. Courtaulds already owns the rayon of Roanoke and British buyers take the leaf of Southside. Offer the Royal Navy the use of the roads and the yard."
+icon = "GFX_focus_ARG_american_allyship"
+x = 103
+y = 2
+requires = ["dsa_a_sovereign_state"]
+filters = ["INTERNATIONAL_TRADE", "NAVY_XP"]
+available = """
+country_exists = ENG
+OR = {
+	has_completed_focus = dsa_vir_court_courtaulds
+	has_completed_focus = dsa_recognise_washington
+}
+"""
+ai = 8
+reward = """
+navy_experience = 10
+ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_vir_britain } }
+"""

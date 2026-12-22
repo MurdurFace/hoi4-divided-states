@@ -159,6 +159,9 @@ Pennsylvania's tree with the inherited federal installations ([design/PEN_tree.m
 ## 1.0: the lower 48, finished
 
 - **California's and Virginia's trees** (the Pacific fleet; the Byrd machine and Norfolk), the last two of the ten.
+  Virginia's is built ([design/VIR_tree.md](design/VIR_tree.md)), 22 December 2026, untested in game: the Byrd
+  Organization on the shared machine, the poll tax as a cost only reform removes, Norfolk, Newport News, Langley and
+  three more inherited installations (Fort Monroe, Quantico, Fort Myer), and compacts for the bay and West Virginia.
 - **The shared-tree standard** (below) met by every state without a unique tree.
 - **A full balance pass**: at least five observer runs to 1945 meeting standards section 3 (no state annexed before
   mid-1937; every tier 4 and 5 state past 1938 in half the runs; no state over a quarter of the lower 48 by 1940),
