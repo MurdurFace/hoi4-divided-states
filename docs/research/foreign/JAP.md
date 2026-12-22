@@ -40,8 +40,8 @@ are American citizens.
 
 Outsiders usually get three things wrong. The first is to imagine one united Japan with one plan. In truth the army,
 the navy, the diplomats and the court pull against each other, and big decisions come late and badly prepared. The
-second is to think that war with America was always coming. Some of its own admirals doubted it could be won. In 1936
-official policy was to move south slowly and peacefully. The attack on Pearl Harbor was an idea of 1941, made possible
+second is to think that war with America was always coming. Some of its own admirals doubted it could be won. In 1936 Tokyo's official policy claimed
+to want the south slowly and peacefully; the service ministers' own draft had spoken of steady expansion overseas. The attack on Pearl Harbor was an idea of 1941, made possible
 because the American fleet had moved to Hawaii the year before. The third is to treat the American oil embargo as the
 whole story. Japan had been fighting a terrible war in China for four years by then, and the embargo was an answer to
 what it was doing there and in Indochina.
@@ -64,10 +64,11 @@ new countries, and one of them, California, holds both the oil and the battleshi
 - **Population.** 69,254,148 in Japan proper at the census of 1 October 1935 [5]. By 1940 Korea had 24.3 million people,
   Taiwan 5.9 million and Manchukuo 41.1 million [5].
 - **Economy.** Textiles made up 51 per cent of exports in 1935, down from 70 per cent in 1925 [6]. The military took
-  46.8 per cent of the budget in 1935 and 48.4 per cent in 1936 [3]. Steel output in 1936 was 4.32 million tonnes [7].
+  46.8 per cent of the budget in 1935 and 48.4 per cent in 1936 [3]. Output of steel products in 1936 was 4.32 million
+  tonnes [7].
 - **Oil.** Domestic wells covered no more than a fifth of needs in 1934, by the American embassy's reckoning [8], and
   under 12 per cent in 1940 [3].
-- **Navy.** Ten capital ships, under treaty. Four carriers: *Hōshō*, *Akagi*, *Kaga* and *Ryūjō*. *Sōryū* followed in
+- **Navy.** Nine capital ships, under treaty; a tenth, *Hiei*, was a partly disarmed training ship. Four carriers: *Hōshō*, *Akagi*, *Kaga* and *Ryūjō*. *Sōryū* followed in
   December 1937 and *Hiryū* in July 1939 [9]. A second building programme, begun in 1934 partly in answer to the
   American Vinson programme, was meant to fill the treaty limits by 1937 [9].
 - **The treaty position on 1 January 1936.** Japan is still at the table. It gave notice in December 1934, so the
@@ -88,8 +89,8 @@ Dates and offices are from the cited pages. Base-game characters exist for sever
 | Kawashima Yoshiyuki [16] | 25 May 1878 to 8 Sep 1945 | Army Minister from 1935, forced out after the mutiny |
 | Prince Kan'in Kotohito [17] | 10 Nov 1865 to 20 May 1945 | Chief of the army staff 1931 to 1940 |
 | Nagano Osami [18] | 15 Jun 1880 to 5 Jan 1947 | Led the delegation that left London [12]; navy staff chief from April 1941 |
-| Takahashi Sankichi [19] | 24 Aug 1882 to 15 Jun 1966 | Commander of the Combined Fleet from 1934; Fleet Faction, spoke for the south [20] |
-| Suetsugu Nobumasa [21] | 30 Jun 1880 to 29 Dec 1944 | Admiral; Fleet Faction **(unverified)** |
+| Takahashi Sankichi [19] | 24 Aug 1882 to 15 Jun 1966 | Commander of the Combined Fleet from 1934; Fleet Faction. His reported speech on the south [20] was said to be misquoted; do not quote it |
+| Suetsugu Nobumasa [21] | 30 Jun 1880 to 29 Dec 1944 | Admiral; Fleet Faction |
 | Yamamoto Isoroku [22] | 4 Apr 1884 to 18 Apr 1943 | Studied at Harvard; Navy Vice Minister 1936; Combined Fleet from 1939; doubted Japan could beat America |
 | Yonai Mitsumasa [23] | 2 Mar 1880 to 20 Apr 1948 | Admiral, later Navy Minister and, in 1940, Prime Minister; opposed the Axis pact |
 | Ishiwara Kanji [24] | 18 Jan 1889 to 15 Aug 1949 | Army; co-author of the seizure of Manchuria |
@@ -148,7 +149,8 @@ In 1936, then, cotton is the great trade. Oil and scrap overtake it only once th
   February and March 1939 [33].
 - **Cotton.** Japan bought 2,294,000 American bales in 1932, or 71.6 per cent of its cotton imports, and 1,846,000 in
   1934. The 1934 trade was 53 per cent of everything Japan bought from America and 31.8 per cent of America's raw cotton
-  exports [34]. It left through Houston and Galveston first and New Orleans after them. Japanese cotton firms had offices
+  exports [34]. The largest cotton ports of 1931, for all
+  destinations, were Houston, Galveston and New Orleans in that order; the order for Japan alone was not found. Japanese cotton firms had offices
   in Dallas and Houston, and Japan had a consulate in New Orleans from 1922 [34]. About half of the cotton Japan used in
   1936 and 1937 went back out as exported goods [35].
 - **Copper.** Imports were 69,627 tonnes in 1935 against use of 121,120 tonnes. Copper, iron and petroleum were the only
@@ -208,9 +210,11 @@ walk out of London at once. The quarrel was over tactics, not aims [47].
 
 **North or south, and when it was settled.**
 
-1. *August 1936.* Five ministers fixed the "fundamentals" on 11 August, by the tribunal's date [48]. The text reached the
+1. *August 1936.* Five ministers fixed the "fundamentals" on 7 August and the cabinet approved them on 11 August;
+   the tribunal merges the two [48]. The text reached the
    Emperor informally on 15 August. It asked for a firm position on the continent and for influence as far as the South
-   Seas, gained gradually and peacefully without provoking others. The army was to match Soviet strength in the Far
+   Seas, gained, it said, gradually and peacefully without provoking others. The tribunal noted that the service ministers'
+   draft had called for a consistent policy of overseas expansion [48]. The army was to match Soviet strength in the Far
    East. The navy was to be able to command the western Pacific against the United States Navy [49]. This was a
    compromise that paid both services.
 2. *1940.* After Germany's victories the army turned south too. A policy of 27 July 1940 aimed to limit any war to
@@ -284,8 +288,7 @@ attack on Japan's own supplier.
   politics was built on them.
 - *Threaten:* plausible later, if California arms, closes its wells, or helps a victim of the southern advance. A weak
   navy is a poor threat across that distance, so the real lever is trade.
-- *Attack:* least plausible, and very hard before 1939. The strike of 1941 reached Hawaii, not the mainland, with six
-  carriers **(number unverified)** and a doubtful fuel plan. In 1936 Japan had four carriers, one of them the small
+- *Attack:* least plausible, and very hard before 1939. The strike of 1941 reached Hawaii, not the mainland, with six carriers and a doubtful fuel plan. In 1936 Japan had four carriers, one of them the small
   *Hōshō*. San Pedro lies a further ocean leg beyond Hawaii. The fleet there is also no threat to a southern advance
   unless California chooses to sail it 7,000 miles to the Philippines [53].
 
@@ -315,20 +318,20 @@ target at least when it is overlord of the Philippines.
 
 | Item | File | With an empty USA |
 | --- | --- | --- |
-| `JAP_join_the_london_naval_treaty` | focus | Fires. The American part does nothing. Better treaty idea needs Man the Guns |
+| `JAP_join_the_london_naval_treaty` | focus | Without Man the Guns it fires. With it Japan starts inside the treaty, so the focus is bypassed until Japan has left |
 | `JAP_strategic_offensives`, `JAP_reorganized_national_government` | focus | Fire. Small war support for USA, harmless |
 | `JAP_form_the_jikyoku_iinkai` | focus | Needs `USA` to exist and not be an ally. Untested. Sends `SEA_japan_foreign_policy.35` to USA, so an empty tag must answer |
-| `JAP_strike_the_southern_road` | focus | **Does not name USA.** War goals on the Philippines and southern colonies. Fires |
+| `JAP_strike_the_southern_road` | focus | **Does not name USA.** War goals on the Philippines and southern colonies. Needs fascism, or war support above 95% and a million manpower |
 | `JAP_go_after_the_capitalists` | focus | Communist path. Fires through ENG; may add a pointless war goal on USA |
-| `JAP_closer_ties_with_the_usa` | focus | Democratic path. Needs a democratic USA at peace. Untested; offers a trade pact to nobody |
-| `JAP_ally_the_philippines` | focus | Blocked behind closer ties, though a free Philippines makes it sensible |
+| `JAP_closer_ties_with_the_usa` | focus | Democratic path. Needs a democratic USA not at war with Japan, and does not test that it exists. Untested; its event offers trade, mutual guarantees and shared research |
+| `JAP_ally_the_philippines` | focus | Blocked behind closer ties, and Japan must already be in a faction |
 | `JAP_establish_synthetic_fuel_joint_venture`, `JAP_foreign_tank_modernization_cooperation` | focus | Fire. USA is one partner of several |
 | `JAP_the_persimmon_has_ripened` | focus | Fires. Only the AI weight mentions USA |
-| `JAP_china_step_up_war_effort`, `JAP_ichi_go` | `common/decisions/JAP.txt` | Fire. The tenfold AI weight for war with USA is lost |
-| `JAP_break_the_london_naval_treaty` | decisions | Fires. Opinion only |
+| `JAP_china_step_up_war_effort`, `JAP_ichi_go` | `common/decisions/JAP.txt` | Fire. The first loses its tenfold AI weight for war with USA; the second never had one |
+| `JAP_break_the_london_naval_treaty` | decisions | Only without Man the Guns, and the AI never takes it |
 | `JAP_tora_tora_tora` | decisions | Fires through war with ENG, HOL or FRA |
 | `JAP_pearl_harbor_strike` | `common/raids/air_raids_custom.txt` | **Cannot fire.** Oahu (629) must be owned and controlled by USA; here it belongs to HAW |
-| `SEA_japan_popup_events.40` (embargo) | `events/SEA_Japan.txt` | ENG, FRA and HOL can still fire it. An empty USA fails the test for land in Asia, and **no American state is eligible**. Embargo itself needs By Blood Alone |
+| `SEA_japan_popup_events.40` (embargo) | `events/SEA_Japan.txt` | ENG, FRA and HOL can still fire it. Japan must be in an offensive war, at war with China and holding one of four cities. An empty USA fails the test for land in Asia or Australia, and **no American state is eligible**. Embargo itself needs By Blood Alone |
 | `SEA_imperial_influence_events.500` | `events/SEA_Japan.txt` | Fires. The navy demands the south, June 1941 to February 1942 |
 | Yamamoto's plane, `SEA_japan_air_accidents_events.10` | `events/SEA_Japan.txt` | Cannot fire without a war with USA |
 | `JAP_usa_jap_trade_agreement_idea` | `common/ideas/japan.txt` | Only through closer ties |
@@ -350,8 +353,8 @@ puts `JAP_prepare_the_southern_front` in 1939 and `JAP_strike_the_southern_road`
 Philippine war came within the same few weeks in every run. It does not list `JAP_form_the_jikyoku_iinkai`, so the focus
 that world.md section 2 calls broken is not one that the historical AI plans to take.
 
-**Start.** Japan begins with `MTG_naval_treaty_adherent` if Man the Guns is on. Fleet allowances are compared with ENG
-and USA; what an empty USA does to that sum is untested.
+**Start.** Japan begins with `MTG_naval_treaty_adherent` if Man the Guns is on. Fleet allowances are compared with ENG,
+and with USA only once ENG has left the treaty, so an empty USA does not matter while Britain is a member.
 
 **Expansions.** The tree file is open to all. Many branches ask for No Compromise, No Surrender (30 checks in the file)
 or Arms Against Tyranny (26). Mod content should sit outside both.
@@ -364,7 +367,8 @@ All of these belong in the mod's own files. None should test for `USA`.
 
 Early January 1936, before the London walkout of 15 January. The Tokyo ministries learn that the ambassador in
 Washington has nobody to call on. Three voices speak: Ōsumi, who has lost the navy's reason for its budget; Takahashi,
-who has lost the silk market and the cotton contracts; and Hirota, who has a dozen new governments to recognise. All
+who has lost the silk market and the cotton contracts; and Hirota, who has a dozen new governments to recognise. A fourth voice, a Chinese or
+Korean one, says what the quarrel leaves out: each of the three is arguing about how to pay for an empire. All
 options apply a timed spirit, "The American Account Closed", with less fuel and slower factories. It is lifted in parts
 by real deals.
 
@@ -375,7 +379,8 @@ by real deals.
 ### Decisions
 
 1. **The San Francisco Oil Agreement** (partner CAL). Japan gives money, recognition and a promise not to seek bases
-   east of the date line. California sells oil and keeps the fleet in harbour. California's side comes as an event with
+   east of the date line. California sells oil and keeps the fleet in harbour. The oil flies the bombers: from the war with China on, a review event tells
+   California what its fuel does, and going on selling costs it stability and the opinion of China. California's side comes as an event with
    three answers: accept; accept only for cash; refuse. Repealing the land laws in the CAL tree should make it cheaper,
    and enforcing them dearer. It should be cancelled automatically if Japan attacks Hawaii, Guam or the Philippines
    while CAL has a pact with them.
@@ -388,7 +393,11 @@ by real deals.
    It should not depend on a fixed calendar.
 4. **Limits on the Pacific Fleet** (target CAL). This opens only if CAL has refused the agreement, or passes a set naval
    size, or takes HAW or GUM. Japan proposes a ratio between the two fleets, an echo of its own grievance at London.
-   Refusal leads to rivalry and only then, late and at low weight, to a war goal. This matches choice W2(b).
+   Refusal leads to rivalry and only then, late and at low weight, to a war goal. This matches choice W2(b). The text shows it as coercion, whatever Tokyo calls
+   it.
+
+**The southern war has a price.** Occupied oil arrives late and damaged, and occupation brings resistance and a garrison. No
+text presents it as the solution to the oil question.
 
 ### AI behaviour
 
@@ -530,3 +539,8 @@ Reopened after the notes were first taken, and checked against the text above:
 
 Weakest parts: states of origin for scrap, copper and machinery; the American share of machinery; biographies, which
 rest on Wikipedia. Figures tagged with a state were taken from its dossier and not checked again.
+
+**Independent check, 22 December 2026.** A second reader checked about 40 historical claims and every game entry in section 8
+against about 50 opened pages, about 10 of them not cited here. Four historical and five game claims were corrected in the text
+above, and section 9 gained costs that it lacked. Still not found: California's share of Japan's oil, scrap by coast, and what
+London decided about the Dutch Indies after June 1940.

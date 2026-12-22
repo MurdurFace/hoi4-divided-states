@@ -170,7 +170,8 @@ decade.
 **Historians disagree on the damage.** Friedman blamed the American programme for severe deflation, the forced move to
 paper money and, at some remove, the later inflation [1]. Brandt and Sargent find falling prices but no general slump:
 the bad year was a bad harvest, and Nanjing took over the silver partly for its own gain [2]. Rawski disputes that
-prices fell as Friedman says [3]. A 2024 study finds the silver standard already unstable before the Act [4]. The safe
+prices fell as Friedman says [3]. A 2024 study finds the silver standard resilient: neither its own
+weakness nor the Act ended it, which leaves Nanjing's own measures from October 1934 [4]. The safe
 statement is a sharp credit crisis in Shanghai and an uneven one elsewhere.
 
 ### Loans, compared
@@ -188,8 +189,9 @@ statement is a sharp credit crisis in Shanghai and an uneven one elsewhere.
 - American loans were small, slow and barred from arms until the end. By July 1939 only about $7.5 million of the tung
   oil credit had been paid out [20]. It bought petrol and diesel, 60 per cent through Rangoon and 40 through Haiphong
   [21]. Japan suspected the oil trade and obstructed it at Hankou [22].
-- The borrower was the Universal Trading Corporation of New York, a Chinese-owned company [18][25]. That model needs a
-  bank and a port, not a government.
+- The borrower was the Universal Trading Corporation of New York [18][25], which the State Department called a Chinese
+  government concern (FRUS 1947 vol. 7, d1102). Its credit came from an American government bank against a Chinese bank's
+  guarantee (FRUS 1938 vol. 3, d589). It is weak precedent for a purely private loan.
 - By September 1940 all American official credits together had paid out $43.8 million, with $13.2 million repaid [24].
 
 ### Arms and airmen
@@ -217,7 +219,7 @@ statement is a sharp credit crisis in Shanghai and an uneven one elsewhere.
 - **Beijing:** a Marine legation guard, 527 in February 1938 [54].
 - **Shanghai:** the 4th Marines, from 1927 to November 1941, about 1,000 in 1940 [26].
 - **The Yangtze:** a patrol of gunboats, six of them built for the river in the late 1920s [57]. Japanese aircraft
-  sank USS *Panay* on 12 December 1937 and killed three Americans aboard; Tokyo apologised and paid about $2.2 million
+  sank USS *Panay* on 12 December 1937 and killed two of its American sailors and an Italian reporter, Sandro Sandri; Tokyo apologised and paid about $2.2 million
   [58].
 - The Beijing and Tianjin posts rested on the Boxer Protocol of 1901 [54]. The Shanghai Settlement was run by a
   foreign council [104]. America gave up its legal privileges by a treaty signed on 11 January 1943 [59].
@@ -284,7 +286,7 @@ Yang, the Soongs, Donald and Zhou Enlai [88][90]. It needs no United States.
 - **May 1933 cotton and wheat credit.** Changed, open. The lending agency was Hoover's, but the deal was Roosevelt's.
 - **June 1934, Silver Purchase Act; the silver drain.** **Impossible under our lore.** See section 7.
 - **October 1934 to October 1935, Long March.** Unchanged.
-- **3 November 1935, currency reform.** Changed in cause, not date. Nanjing had its own motives [2], but it loses its
+- **3 November 1935, currency reform.** Changed in cause, not date. Part of Nanjing's real motive goes with the Act (section 7), and it loses its
   buyer.
 - **13 November 1935, 50 million ounces; May 1936, Chen's agreement; July 1937, 62 million more.** Impossible. No
   Treasury.
@@ -319,7 +321,13 @@ defended to the end. The Silver Purchase Act was a Roosevelt-era law. Read stric
 silver, and the agreement of November 1935 was never signed. The recommended ruling:
 - China still had a hard 1931 to 1935: Britain and Japan devalued, Manchuria's trade was lost, and the harvest failed
   in 1934.
-- Nanjing still nationalised silver in November 1935, for its own finances and to match its rivals' cheaper money.
+- Nanjing still nationalised silver in November 1935. **The date is our choice, not something the evidence shows.** The real
+  decree blamed other countries leaving gold and the rise in the price of silver [2], and our lore removes most of the second.
+  What is left: falling prices after sterling and the yen fell (Shanghai's fell about a tenth a year from 1931, mostly before
+  the Act [2]), control of the banks (it took over the Bank of China in April 1935, with T. V. Soong as chairman; FRUS 1935
+  vol. 3, d537), and the army's deficits.
+- Silver is cheap. Do not use the 65⅝ cents of the real agreement. About 28 to 29 cents an ounce in 1932 **(unverified)** is
+  nearer, so the hoard is worth perhaps half its real value or less.
 - It therefore starts 1936 with a hoard of silver, new paper money that needs foreign exchange behind it, **and no
   large buyer.** American mines, cut loose, are selling too.
 - Hoover did worry in 1931 that cheap silver hurt China's buying power, but he wanted Britain to call the conference
@@ -349,8 +357,8 @@ help the currency but holds the Burma Road, and may close it.
 ## 8. In the base game
 
 Read, not run. The central doubt is whether `exists = yes` is true of a `USA` that owns nothing.
-Everything marked **untested** turns on that. "WTT" is Waking the Tiger; "NCNS" is No Compromise, No Surrender. Both
-are paid. Without either, China falls back on generic content (not read).
+Everything marked **untested** turns on that. "WTT" is Waking the Tiger; "NCNS" is No Compromise, No Surrender. NCNS is paid. WTT now ships with the game
+(`integrated_dlc/dlc022_waking_the_tiger`), so the WTT tree is the least any player has.
 
 **Trigger.** `USA_will_support` (`common/scripted_triggers/CHI_scripted_triggers.txt`) wants USA to exist, not to have
 capitulated, not to be at war with China, and to have an opinion above 74, a shared faction or China as subject. An
@@ -362,8 +370,8 @@ empty country will probably never qualify.
   country and give nothing. Untested.
 - `CHI_hire_chennault`, `CHI_invite_the_flying_tigers`, `CHI_chinese_expeditionary_force`: need `USA_will_support`.
   Probably closed; untested.
-- `CHI_fighter_purchases`, `CHI_the_hump`: accept Britain instead of the USA. Still work by the British path, though
-  the Hump also wants Chennault.
+- `CHI_fighter_purchases`, `CHI_the_hump`: accept Britain instead of the USA. The first still works by the British path.
+  The Hump does not: it requires `CHI_hire_chennault`, which needs `USA_will_support`. If one is closed, both are.
 
 **NCNS: `china_nationalist_sea.txt`**
 - `CHI_leverage_contacts`: asks for a democratic, independent USA, and is bypassed if there is none.
@@ -374,17 +382,17 @@ empty country will probably never qualify.
 - `CHI_collaborate_with_allied_forces`, `CHI_international_squadron`: open to anyone holding the
   `CHI_american_support` modifier, which Britain or France can give. But both then send their event to the USA itself,
   so the reward may be lost. Untested.
-- `CHI_shifting_the_balance`, `CHI_joining_the_international_community`: work without the USA.
+- `CHI_joining_the_international_community`: works without the USA. `CHI_shifting_the_balance` can be completed by a China
+  that leads a faction, but its rewards send events to `USA`; only the right to create factions is safe.
 - About sixteen later uses of `CHI_american_support` can be reached through Britain or France. The name will read
   oddly.
 - `CHI_promote_the_national_currency` and `CHI_maintain_adequate_currency_reserves` cover the currency. I found no
   focus on the American silver sales.
 
 **NCNS: `china_communist_sea.txt`**
-- `PRC_invite_the_dixie_mission`, `PRC_deepen_the_dixie_mission`: want USA opinion above 24 and 74, with no check that
-  it exists. Untested.
-- `PRC_the_end_of_capitalism`: creates an annexation war goal on a non-communist USA. **It would aim at an empty
-  country.**
+- `PRC_invite_the_dixie_mission`, `PRC_deepen_the_dixie_mission`: want a USA that is neither fascist nor non-aligned, with
+  opinion above 24 and 74, and do not check that it exists. Untested.
+- `PRC_the_end_of_capitalism`: creates an annexation war goal on a non-communist USA. **It would aim at an empty country.** The AI does not take it before 1945.
 - `PRC_two_soviets_together`, `PRC_tech_agreement_with_ussr`, `PRC_sino_allied_pact_of_non_aggression`,
   `PRC_reach_out_to_the_west`: work.
 
@@ -403,10 +411,11 @@ support and `SEA_china.5` answers it.
 
 **AI**
 - `CHI_befriend_america` (`common/ai_strategy_plans/CHI_default_strategy_plan.txt`): befriends USA at 200 and weights
-  the American focuses twentyfold until USA opinion passes 90. Against an empty tag it may never end. Untested; the
-  most likely waste.
-- `CHI_nationalist_historical_plan`: puts the mission to the US sixth and Chennault tenth. The AI may stall or skip.
-  Untested.
+  the American focuses twentyfold until USA opinion passes 90. It starts only after `CHI_mission_to_the_us`, which
+  is not in the NCNS tree, so it matters **only without NCNS**. It also ends on completing the Hump. Untested.
+- `CHI_nationalist_historical_plan`: (without NCNS) puts the mission to the US sixth and Chennault tenth. The AI may stall or
+  skip. With NCNS the plan is `CHI_sea_nationalist_historical_plan`, which includes the First Lady's journey, the Allied forces and
+  the International Squadron; the last two send events to `USA`. Untested.
 - `CHI_dont_join_USA_if_not_democratic`, `CHI_prioritize_coast_garrisons` (`common/ai_strategy/CHI.txt`): harmless.
 
 **Characters.** Chennault can be hired through the NCNS focus `CHI_scout_for_air_experts` or
@@ -420,13 +429,14 @@ that is likely to be at the start.
 
 ### Opening event: "Nobody Answers in Washington" (early January 1936)
 Ambassador Sze reports that Curtis's caretakers (FED) receive him kindly and can pay for nothing. The silver has no
-buyer. Any dollars China holds sit in New York banks (NYK) that may not honour them. American soldiers at Tianjin,
+buyer. Whether China held
+dollars in New York before November 1935 was **not found**, so the text should not claim it. American soldiers at Tianjin,
 Beijing and Shanghai ask who pays them.
 - **"Our notes must stand on their own."** Keep the silver, a slower economy, a sounder currency.
-- **"Send Soong to London."** Opinion with Britain, a little money, resentment in Tokyo.
+- **"Send Soong to London."** He is chairman of the Bank of China. Opinion with Britain, a little money, resentment in Tokyo.
 - **"Send Kung to Berlin."** Better terms for tungsten; worse standing with Moscow.
 
-PRC, GXC, YUN, SHX and SIK get one short version: Nanjing's banker is gone, and its notes are worth what people think.
+PRC, GXC, YUN, SHX, XSM and SIK, and with NCNS also GDC (Guangdong) and HBC (Beijing), get one short version: Nanjing's banker is gone, and its notes are worth what people think.
 
 ### Decision 1: The silver hoard
 - **Sell in London:** a lump of civilian production, at a poor price.
@@ -441,33 +451,38 @@ Mutually exclusive while active; can be changed at a cost.
   a supply that stops if Moscow settles with Tokyo. This is the strongest option from 1937 and the most dangerous by
   1941.
 - **London:** money, not arms. Depends on the Burma Road, which Britain may close when threatened.
-- **Berlin:** arms and officers for tungsten until Germany prefers Japan. The player should see the warning signs.
+- **Berlin:** arms and officers for tungsten until Germany prefers Japan. The player should see the warning signs. The
+  text says plainly what the Nazi government is and does.
 - **Nobody:** slower, but no patron can leave.
 - *AI before:* a non-aligned mix leaning German. *After:* befriends the patron and stops spending effort on the old
   `USA`. A strategy of ours should cancel `CHI_befriend_america` out.
 
 ### Decision 3: The overseas Chinese
 Targets any American state with a real Chinese community: CAL, NYK, HAW, ORE and WSH first.
-- **Patriotic bonds:** monthly income, larger once Japan attacks. Shrinks if the state is at war or closes its banks.
+- **Patriotic bonds:** voluntary gifts, larger once Japan attacks. The text shows the pressure to give that section 4 records. Giving
+  never lowers the community's standing in its state. Shrinks if the state is at war or closes its banks.
 - **Ask for the end of exclusion.** The state chooses. Agreeing improves relations and income, and costs support among
-  voters who wanted the law. Refusing is remembered. With no Congress, each state decides for itself, years before
+  voters who wanted the law. Refusing costs the state too (families
+  kept apart, workers leaving), and the text says what the law does to people. With no Congress, each state decides for itself, years before
   1943.
-- **Stop the scrap.** Asks the state's dockers and government to halt scrap to Japan. Helps China, and angers Tokyo
-  with that state. This is the best link to Japan's own content.
+- **Stop the scrap.** The community and the dockers start it, as San Francisco's Chinese societies and longshoremen really
+  did; China can only thank them or keep its distance. Helps China, and angers Tokyo with that state. This is the best link to Japan's own content.
 - *AI:* sells bonds everywhere; asks CAL and HAW about exclusion when relations are good.
 
 ### Decision 4: Airmen for hire
 Requires a stockpile or cash, not a focus.
 - **Chennault.** The army that employed him has dissolved at Maxwell Field in Alabama (ALA). He is free some sixteen
   months before he really retired. Alabama or Louisiana may outbid China.
-- **The Portland fliers.** A small volunteer wing from ORE, joining Nanjing or Guangdong.
+- **The Portland fliers.** A small volunteer wing from ORE, joining Nanjing or Guangdong. **Invented** as a 1936 wing: the
+  real club's 32 students left in August 1932 and March 1933.
 - **Hawks and Northrops.** Purchase from NYK or CAL through Pawley's company, by private contract, if the seller is at
   peace.
 - Scale: one wing, once. It should help hold a city, not win the war.
 
 ### Decision 5 (optional): The empty barracks
-The posts at Shanghai, Tianjin and Beijing. No mod document says who inherits them, the gunboats or the Asiatic Fleet:
-**this needs a ruling.** California is the natural heir, if it will pay.
+The posts at Shanghai, Tianjin and Beijing. Settled in
+world.md (W6): the men start unpaid, and California, the Philippines and China are each asked. Their strengths in January 1936 were
+not found; section 4's figures are from 1938 and 1940.
 - **Ask for them back:** war support and prestige; Japan objects, above all at Beijing.
 - **Let Britain take over at Shanghai:** safer, and a humiliation.
 - **Pay them to stay,** quietly, as a tripwire. Costs money and shames the government.
@@ -659,8 +674,12 @@ Portland's flying club and its graduates [49][50]; Chennault at Maxwell Field an
 
 **Left open:**
 - What the game answers for a landless `USA`. Only a run can tell.
-- Who inherits the Asiatic Fleet, the gunboats, the 4th Marines, the 15th Infantry and the Beijing guard.
+
 - The size of the May 1936 silver agreement.
 - What happened to Guangdong's airmen in July 1936, and how many were American-born.
 - Any tie to China in ALK, GUM or SAM. None was found, and little was searched.
 - The regions' own dealings with America, beyond Guangdong.
+
+**Independent check, 22 December 2026.** A second reader checked about 45 historical claims and every game entry in section 8
+against about 50 opened sources. Four historical and seven game claims were corrected in the text above, along with four
+proposals that broke or strained the portrayal rules. Not reopened: the China Year Books [6][7].

@@ -124,10 +124,11 @@ smaller than a state's focus tree.
 2. **1.1, the Pacific:** section 4's triggers, then Japan, the Philippines and China. The dossiers add this work:
    - **Whether `USA` counts as existing** with no land decides what still fires. The first run's log will say
      (`tools/world.py`). If it does, Japan's AI still turns on `USA` once it takes `JAP_strike_the_southern_road`
-     (`strike_usa`), and China's still courts it (`CHI_befriend_america`). Both then need strategies that cancel them.
+     (`strike_usa`), and China's still courts it (`CHI_befriend_america`, only without No Compromise, No Surrender). Both then need strategies that cancel them.
    - **Japan's southern war needs triggers of ours.** Its historical AI plan takes that focus on a fixed schedule, so freeing
      the Philippines changes whom it fights, not when.
-   - **Independence closes 17 focuses** of the Philippines' defence branch, which the AI's historical plan heads into. The
+   - **Independence closes 28 focuses** in the Philippines: the defence branch, which the AI's historical plan heads into, and
+     the way to MacArthur's coup. The
      Garrison Question ([PHI] 9) gives the same things by another road.
 3. **1.4, Europe:** Britain, France, Germany and the Soviet Union.
 4. **1.4, the Americas:** Mexico, Brazil, Argentina, Cuba and Panama.
