@@ -1,0 +1,403 @@
+# Events for the North Carolina focus tree (data/focus/NCA.toml; docs/design/NCA_tree.md section 4). FROM is the country
+# that sent the event. Three are dated from game start; the state's six history events stay in data/history/NCA.toml.
+# The offers go to other nations, whose players always decide; ai_chance only steers the AI.
+
+namespace = "dsa_nca"
+
+[[on_action]]
+hook = "on_startup"
+effect = """
+if = {
+	limit = { country_exists = NCA }
+	NCA = {
+		country_event = { id = dsa_nca.2 days = 40 }
+		country_event = { id = dsa_nca.1 days = 176 }
+		country_event = { id = dsa_nca.6 days = 437 }
+	}
+}
+"""
+
+# ---- The Runoff: late June 1936 (NCA dossier sections 5 and 6; sources 7 and 8) ----
+
+[[event]]
+n = 1
+title = "The Runoff"
+desc = "No one took a majority in the first primary. Clyde Hoey and Ralph McDonald stand less than five thousand votes apart, and the second primary is days away. McDonald has one speech, against the sales tax, and it fills every courthouse square. The party asks the governor what it should say about the tax."
+picture = "GFX_report_event_generic_read_write"
+trigger = """
+has_government = democratic
+"""
+
+[[event.option]]
+name = "Defend the tax. It kept every school in the state open."
+ai_chance = 60
+effect = """
+add_political_power = 25
+add_stability = -0.02
+"""
+
+[[event.option]]
+name = "Take the tax off flour, meat and medicine."
+ai_chance = 25
+effect = """
+add_political_power = -40
+add_stability = 0.02
+"""
+
+[[event.option]]
+name = "Promise to repeal it."
+ai_chance = 15
+effect = """
+set_country_flag = dsa_nca_tax_promise
+add_political_power = -25
+add_popularity = { ideology = democratic popularity = 0.03 }
+custom_effect_tooltip = dsa_tt_nca_mv_bfm2
+hidden_effect = {
+	add_to_variable = { var = dsa_mv_business_federation value = -2 }
+	clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+	dsa_movements_update_drift = yes
+}
+"""
+
+# ---- The Silver Shirts on Charlotte Street: 10 February 1936 (NCA dossier sections 2 and 5; sources 17 to 20). The date is invented ----
+
+[[event]]
+n = 2
+title = "The Silver Shirts of Asheville"
+desc = "William Dudley Pelley, convicted in Asheville last year of selling worthless stock, is at his press again. His Silver Legion prints that the Union was destroyed by the Jews, and he means to run for president of a country that has stopped existing. The Buncombe County solicitor asks whether the state wants him back in court."
+picture = "GFX_report_event_generic_read_write"
+trigger = """
+NOT = { has_government = fascism }
+"""
+
+[[event.option]]
+name = "Revoke his suspended sentence and close the press."
+ai_chance = 50
+effect = """
+add_political_power = -30
+custom_effect_tooltip = dsa_tt_nca_mv_frm5
+hidden_effect = {
+	add_to_variable = { var = dsa_mv_far_right value = -5 }
+	clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+	dsa_movements_update_drift = yes
+}
+"""
+
+[[event.option]]
+name = "Leave him to his printing. Asheville laughs at him."
+ai_chance = 45
+effect = """
+add_political_power = 15
+custom_effect_tooltip = dsa_tt_nca_mv_fr3
+hidden_effect = {
+	add_to_variable = { var = dsa_mv_far_right value = 3 }
+	clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+	dsa_movements_update_drift = yes
+}
+"""
+
+[[event.option]]
+name = "Senator Reynolds thinks the man could be useful."
+ai_chance = 5
+effect = """
+add_political_power = 25
+add_stability = -0.03
+add_popularity = { ideology = fascism popularity = 0.04 }
+custom_effect_tooltip = dsa_tt_nca_mv_fr5
+hidden_effect = {
+	add_to_variable = { var = dsa_mv_far_right value = 5 }
+	clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+	dsa_movements_update_drift = yes
+}
+"""
+
+# ---- The Burlington Six, from the focus (NCA dossier section 5; source 26) ----
+
+[[event]]
+n = 3
+title = "The Burlington Six"
+desc = "The file on the Burlington dynamite case is on the governor's desk. The blast did about a hundred dollars of damage, officials called it a communist plot, and six men were convicted on weak evidence. Paul Green's committee wants the six men freed. The mill owners want to know what the state will do the next time."
+picture = "GFX_report_event_generic_strike"
+
+[[event.option]]
+name = "Pardon them."
+ai_chance = 55
+effect = """
+add_political_power = -30
+add_stability = 0.02
+custom_effect_tooltip = dsa_tt_nca_mv_iu4_bfm3
+hidden_effect = {
+	add_to_variable = { var = dsa_mv_industrial_unions value = 4 }
+	clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+	add_to_variable = { var = dsa_mv_business_federation value = -3 }
+	clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+	dsa_movements_update_drift = yes
+}
+"""
+
+[[event.option]]
+name = "The jury has spoken."
+ai_chance = 45
+effect = """
+add_political_power = 25
+add_stability = -0.02
+custom_effect_tooltip = dsa_tt_nca_mv_cl4_bf3
+hidden_effect = {
+	add_to_variable = { var = dsa_mv_communist_left value = 4 }
+	clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+	add_to_variable = { var = dsa_mv_business_federation value = 3 }
+	clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+	dsa_movements_update_drift = yes
+}
+"""
+
+# ---- The Durham petition, from the focus (NCA dossier sections 5, 9 and 10; sources 54, 59 and 60) ----
+
+[[event]]
+n = 4
+title = "A Petition from Parrish Street"
+desc = "The Durham Committee on Negro Affairs asks for one thing: that a citizen who can read be allowed to register. C. C. Spaulding has signed it, and so have the ministers, doctors and business men of Durham. The petition is courteous. It also notes how many of the state's taxpayers and soldiers are Black."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Receive them, and order the registrars to follow the law."
+ai_chance = 45
+effect = """
+set_country_flag = dsa_nca_petition_heard
+add_political_power = -30
+add_stability = -0.02
+custom_effect_tooltip = dsa_tt_nca_mv_cr5_fr3
+hidden_effect = {
+	add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+	clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+	add_to_variable = { var = dsa_mv_far_right value = 3 }
+	clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+	dsa_movements_update_drift = yes
+}
+"""
+
+[[event.option]]
+name = "Thank them for their letter."
+ai_chance = 55
+effect = """
+add_political_power = 15
+add_stability = -0.02
+custom_effect_tooltip = dsa_tt_nca_mv_cr4
+hidden_effect = {
+	add_to_variable = { var = dsa_mv_civil_rights value = 4 }
+	clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+	dsa_movements_update_drift = yes
+}
+"""
+
+# ---- The commission in Robeson County, from the focus (NCA dossier section 9; source 61). In life the measuring was done by the Office of Indian Affairs under a New Deal law; here it is a proposal to Raleigh ----
+
+[[event]]
+n = 5
+title = "The Measuring of Robeson County"
+desc = "The commission's expert has a method. He would measure heads, noses and the curl of hair, and certify family by family who is an Indian. A brother might pass and his sister fail. The people waiting outside the schoolhouse have been asked to come in one at a time."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Send the calipers home. They know who they are."
+ai_chance = 65
+effect = """
+add_political_power = -25
+add_stability = 0.03
+add_manpower = 500
+custom_effect_tooltip = dsa_tt_nca_mv_cr3
+hidden_effect = {
+	add_to_variable = { var = dsa_mv_civil_rights value = 3 }
+	clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+	dsa_movements_update_drift = yes
+}
+"""
+
+[[event.option]]
+name = "The state needs a rule. Let him measure."
+ai_chance = 35
+effect = """
+add_political_power = 25
+add_stability = -0.03
+custom_effect_tooltip = dsa_tt_nca_mv_cr3
+hidden_effect = {
+	add_to_variable = { var = dsa_mv_civil_rights value = 3 }
+	clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+	dsa_movements_update_drift = yes
+}
+"""
+
+# ---- General Butner dies: 13 March 1937 (NCA dossier section 2; source 42) ----
+
+[[event]]
+n = 6
+title = "The Old Gunner"
+desc = "Henry Butner of Pinnacle, who commanded at Fort Bragg and taught a generation of officers how to use artillery, has died after a stroke. The guns at Bragg fire a salute. There is no other officer of his rank in the state."
+picture = "GFX_report_event_generic_funeral"
+trigger = """
+has_character = dsa_nca_henry_butner
+"""
+
+[[event.option]]
+name = "Bury him with full honours."
+ai_chance = 50
+effect = """
+custom_effect_tooltip = dsa_tt_nca_butner
+hidden_effect = { retire_character = dsa_nca_henry_butner }
+add_political_power = -10
+add_war_support = 0.02
+"""
+
+[[event.option]]
+name = "Name the gunnery school at Bragg for him."
+ai_chance = 50
+effect = """
+custom_effect_tooltip = dsa_tt_nca_butner
+hidden_effect = { retire_character = dsa_nca_henry_butner }
+add_political_power = -25
+army_experience = 10
+"""
+
+# ---- Offers and replies. Who Commands Old Hickory? (NCA dossier section 4; source 37) ----
+
+[[event]]
+n = 10
+title = "North Carolina Asks Who Commands Old Hickory"
+desc = "Raleigh proposes that the 30th Division stay one division of four states, with its command passing from one to the next each year. The headquarters would remain at Macon. We would give up the final word over regiments that have looked to Georgia since 1932."
+picture = "GFX_report_event_generic_army"
+
+[[event.option]]
+name = "Agree. The division stays whole."
+trigger = """
+FROM = { exists = yes }
+"""
+ai_chance = """
+base = 60
+modifier = { factor = 1.5 has_country_flag = dsa_agenda_survive }
+modifier = { factor = 0.5 dsa_ideology_differs_from_from = yes }
+modifier = { factor = 0 has_war_with = FROM }
+"""
+effect = """
+if = { limit = { NOT = { has_non_aggression_pact_with = FROM } } diplomatic_relation = { country = FROM relation = non_aggression_pact active = yes } }
+army_experience = 15
+add_opinion_modifier = { target = FROM modifier = dsa_nca_division_partners_op }
+FROM = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_nca_division_partners_op }
+	army_experience = 15
+	country_event = { id = dsa_nca.13 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "Georgia commands from Macon, or not at all."
+ai_chance = 40
+effect = """
+add_political_power = 15
+FROM = { country_event = { id = dsa_nca.14 days = 1 } }
+"""
+
+# ---- The Tobacco Compact (NCA dossier sections 3 and 8; source 28) ----
+
+[[event]]
+n = 11
+title = "North Carolina Proposes a Tobacco Compact"
+desc = "Raleigh proposes that the bright-leaf states set their acreage together and hold the price of tobacco. Our farmers would plant less and be paid more. Our buyers would rather we did not answer."
+picture = "GFX_report_event_generic_sign_treaty3"
+
+[[event.option]]
+name = "Join the compact."
+trigger = """
+FROM = { exists = yes }
+"""
+ai_chance = """
+base = 60
+modifier = { factor = 1.5 has_country_flag = dsa_agenda_survive }
+modifier = { factor = 0.5 dsa_ideology_differs_from_from = yes }
+modifier = { factor = 0 has_war_with = FROM }
+"""
+effect = """
+add_political_power = 20
+add_stability = 0.02
+add_opinion_modifier = { target = FROM modifier = dsa_nca_tobacco_partners_op }
+FROM = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_nca_tobacco_partners_op }
+	add_political_power = 20
+	country_event = { id = dsa_nca.13 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "Our farmers will plant what they like."
+ai_chance = 40
+effect = """
+add_political_power = 10
+FROM = { country_event = { id = dsa_nca.14 days = 1 } }
+"""
+
+# ---- The Carolinas Compact (NCA dossier section 8; source 25) ----
+
+[[event]]
+n = 12
+title = "North Carolina Proposes a Carolinas Compact"
+desc = "Raleigh offers one market for cotton and cloth on both sides of the line, and a pledge of peace between the two Carolinas. The mills of Spartanburg and Rock Hill would gain by it. Columbia would have to admit that Raleigh had thought of it first."
+picture = "GFX_report_event_generic_sign_treaty3"
+
+[[event.option]]
+name = "One mill country, two states."
+trigger = """
+FROM = { exists = yes }
+"""
+ai_chance = """
+base = 60
+modifier = { factor = 1.5 has_country_flag = dsa_agenda_survive }
+modifier = { factor = 0.5 dsa_ideology_differs_from_from = yes }
+modifier = { factor = 0 has_war_with = FROM }
+"""
+effect = """
+if = { limit = { NOT = { has_non_aggression_pact_with = FROM } } diplomatic_relation = { country = FROM relation = non_aggression_pact active = yes } }
+add_ideas = dsa_nca_one_mill_country_spirit
+add_opinion_modifier = { target = FROM modifier = dsa_nca_carolinas_partners_op }
+FROM = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_nca_carolinas_partners_op }
+	add_ideas = dsa_nca_one_mill_country_spirit
+	country_event = { id = dsa_nca.13 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "South Carolina makes its own arrangements."
+ai_chance = 40
+effect = """
+add_political_power = 15
+FROM = { country_event = { id = dsa_nca.14 days = 1 } }
+"""
+
+# ---- The replies ----
+
+[[event]]
+n = 13
+title = "[From.GetNameDefCap] Accepts"
+desc = "The answer from [From.GetNameDef] is yes. The papers will be signed this week."
+picture = "GFX_report_event_generic_sign_treaty3"
+
+[[event.option]]
+name = "Good neighbours, then."
+ai_chance = 100
+effect = """
+add_political_power = 10
+"""
+
+# ---- The replies ----
+
+[[event]]
+n = 14
+title = "[From.GetNameDefCap] Declines"
+desc = "The answer from [From.GetNameDef] is a polite letter that says no. Our envoy is on the evening train home."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "We asked. That is something."
+ai_chance = 100
+effect = """
+add_political_power = 5
+"""

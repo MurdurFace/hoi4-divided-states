@@ -1,0 +1,1756 @@
+focus_tree = {
+	id = dsa_nca_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = NCA
+		}
+	}
+	default = no
+	reset_on_civilwar = no
+	initial_show_position = { focus = dsa_nca_old_north_state }
+	continuous_focus_position = { x = 50 y = 2050 }
+
+	shared_focus = dsa_the_great_collapse
+	shared_focus = dsa_the_guard_answers_to_the_state
+	shared_focus = dsa_a_sovereign_state
+	shared_focus = dsa_ag_weather_the_storm
+	shared_focus = dsa_ag_keep_the_unions_forms
+	shared_focus = dsa_ag_our_rightful_borders
+	shared_focus = dsa_ag_lead_the_region
+	shared_focus = dsa_ag_look_to_our_neighbours
+
+	focus = {
+		id = dsa_nca_old_north_state
+		icon = GFX_goal_generic_national_unity
+		x = 7
+		y = 0
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 20
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = dsa_nca_primary_of_1936
+		icon = GFX_focus_ARG_the_clean_election
+		x = 1
+		y = 1
+		cost = 7
+		prerequisite = { focus = dsa_nca_old_north_state }
+		mutually_exclusive = { focus = dsa_nca_remember_gastonia focus = dsa_nca_shelby_dynasty focus = dsa_nca_silver_legion }
+		available = {
+			OR = {
+				has_government = democratic
+				democratic > 0.4
+			}
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 14 }
+		completion_reward = {
+			add_popularity = { ideology = democratic popularity = 0.05 }
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_nca_raleigh_pays_the_teachers
+		icon = GFX_focus_ARG_universidad_de_buenos_aires
+		x = 1
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_nca_primary_of_1936 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 12
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_stability = 0.04
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_nca_governor_hoey
+		icon = GFX_focus_ARG_defense_and_democracy
+		x = 0
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_nca_raleigh_pays_the_teachers }
+		mutually_exclusive = { focus = dsa_nca_governor_mcdonald }
+		available = {
+			has_government = democratic
+			date > 1936.11.3
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 12
+			modifier = { factor = 0.2 has_country_flag = dsa_nca_tax_promise }
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			remove_advisor_role = { character = dsa_nca_clyde_hoey slot = political_advisor }
+			add_country_leader_role = {
+				character = dsa_nca_clyde_hoey
+				promote_leader = yes
+				country_leader = {
+					ideology = conservatism
+					expire = "1965.1.1.1"
+					traits = { }
+				}
+			}
+			if = {
+				limit = { has_character = dsa_nca_jcb_ehringhaus }
+				retire_character = dsa_nca_jcb_ehringhaus
+			}
+			custom_effect_tooltip = dsa_tt_nca_ehringhaus_retires
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = dsa_nca_governor_mcdonald
+		icon = GFX_focus_generic_blue_flags
+		x = 2
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_nca_raleigh_pays_the_teachers }
+		mutually_exclusive = { focus = dsa_nca_governor_hoey }
+		available = {
+			has_government = democratic
+			date > 1936.11.3
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 4 has_country_flag = dsa_nca_tax_promise }
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			dsa_nca_ralph_mcdonald_arrives = yes
+			promote_character = dsa_nca_ralph_mcdonald
+			if = {
+				limit = { has_character = dsa_nca_jcb_ehringhaus }
+				retire_character = dsa_nca_jcb_ehringhaus
+			}
+			custom_effect_tooltip = dsa_tt_nca_ehringhaus_retires
+			add_political_power = 25
+			add_stability = 0.02
+		}
+	}
+
+	focus = {
+		id = dsa_nca_organization_at_work
+		icon = GFX_goal_generic_political_pressure
+		x = 0
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_nca_governor_hoey }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 8
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			dsa_machine_begin = yes
+			dsa_machine_feed = yes
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_nca_conservative_manifesto
+		icon = GFX_focus_CHL_strengthen_the_central_bank
+		x = 0
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_nca_organization_at_work }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 8
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_political_power = 75
+			custom_effect_tooltip = dsa_tt_nca_mv_bf5
+			hidden_effect = {
+				add_to_variable = { var = dsa_mv_business_federation value = 5 }
+				clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+				dsa_movements_update_drift = yes
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_nca_repeal_the_sales_tax
+		icon = GFX_goal_generic_consumer_goods
+		x = 2
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_nca_governor_mcdonald }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = -50
+			custom_effect_tooltip = dsa_tt_nca_mv_bfm3
+			hidden_effect = {
+				add_to_variable = { var = dsa_mv_business_federation value = -3 }
+				clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+				dsa_movements_update_drift = yes
+			}
+			if = { limit = { has_idea = dsa_nca_three_percent_spirit } remove_ideas = dsa_nca_three_percent_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_nca_break_the_shelby_ring
+		icon = GFX_focus_CHL_endorse_the_constitution
+		x = 2
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_nca_repeal_the_sales_tax }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 8
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			dsa_machine_expose = yes
+			dsa_machine_reform = yes
+			add_political_power = -25
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = dsa_nca_nine_month_school
+		icon = GFX_focus_ARG_universidad_de_buenos_aires
+		x = 2
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_nca_conservative_manifesto focus = dsa_nca_break_the_shelby_ring }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_political_power = -25
+			add_stability = 0.02
+			add_tech_bonus = { name = dsa_nca_nine_month_school bonus = 0.5 uses = 1 category = electronics }
+		}
+	}
+
+	focus = {
+		id = dsa_nca_esse_quam_videri
+		icon = GFX_focus_ARG_alvears_democracy
+		x = 2
+		y = 7
+		cost = 10
+		prerequisite = { focus = dsa_nca_nine_month_school }
+		available = {
+			has_government = democratic
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_ideas = dsa_nca_old_north_state_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_nca_shelby_dynasty
+		icon = GFX_goal_generic_dangerous_deal
+		x = 5
+		y = 1
+		cost = 7
+		prerequisite = { focus = dsa_nca_old_north_state }
+		mutually_exclusive = { focus = dsa_nca_primary_of_1936 focus = dsa_nca_remember_gastonia focus = dsa_nca_silver_legion }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			dsa_machine_begin = yes
+			add_political_power = 50
+			add_popularity = { ideology = neutrality popularity = 0.05 }
+		}
+	}
+
+	focus = {
+		id = dsa_nca_mill_men_in_council
+		icon = GFX_focus_INS_work_with_oil_barons
+		x = 4
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_nca_shelby_dynasty }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 6
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_political_power = 50
+			add_popularity = { ideology = neutrality popularity = 0.05 }
+			custom_effect_tooltip = dsa_tt_nca_mv_bf5_iu3
+			hidden_effect = {
+				add_to_variable = { var = dsa_mv_business_federation value = 5 }
+				clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+				add_to_variable = { var = dsa_mv_industrial_unions value = 3 }
+				clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+				dsa_movements_update_drift = yes
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_nca_courthouse_rings
+		icon = GFX_goal_generic_political_pressure
+		x = 6
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_nca_shelby_dynasty }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 6
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			dsa_machine_feed = yes
+			add_popularity = { ideology = neutrality popularity = 0.05 }
+			add_stability = 0.02
+		}
+	}
+
+	focus = {
+		id = dsa_nca_commonwealth_of_carolina
+		icon = GFX_focus_mex_jefe_maximo
+		x = 5
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_nca_mill_men_in_council }
+		prerequisite = { focus = dsa_nca_courthouse_rings }
+		available = {
+			OR = {
+				has_government = neutrality
+				neutrality > 0.4
+			}
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 6
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			set_politics = { ruling_party = neutrality elections_allowed = no }
+			dsa_nca_max_gardner_arrives = yes
+			promote_character = dsa_nca_max_gardner
+			if = {
+				limit = { has_character = dsa_nca_jcb_ehringhaus }
+				retire_character = dsa_nca_jcb_ehringhaus
+			}
+			custom_effect_tooltip = dsa_tt_nca_ehringhaus_out
+			dsa_machine_rule = yes
+			add_ideas = dsa_nca_commonwealth_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_nca_one_university
+		icon = GFX_goal_generic_scientific_exchange
+		x = 4
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_nca_commonwealth_of_carolina }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 6
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_tech_bonus = { name = dsa_nca_one_university bonus = 0.5 uses = 1 category = electronics }
+			add_political_power = -25
+		}
+	}
+
+	focus = {
+		id = dsa_nca_board_of_conciliation
+		icon = GFX_focus_ITA_workers_unions
+		x = 6
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_nca_commonwealth_of_carolina }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			add_stability = 0.05
+			custom_effect_tooltip = dsa_tt_nca_mv_ium5
+			hidden_effect = {
+				add_to_variable = { var = dsa_mv_industrial_unions value = -5 }
+				clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+				dsa_movements_update_drift = yes
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_nca_silver_legion
+		icon = GFX_focus_generic_strike_at_democracy1
+		x = 9
+		y = 1
+		cost = 7
+		prerequisite = { focus = dsa_nca_old_north_state }
+		mutually_exclusive = { focus = dsa_nca_primary_of_1936 focus = dsa_nca_remember_gastonia focus = dsa_nca_shelby_dynasty }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 1 }
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = 0.05 }
+			custom_effect_tooltip = dsa_tt_nca_mv_fr5
+			hidden_effect = {
+				add_to_variable = { var = dsa_mv_far_right value = 5 }
+				clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+				dsa_movements_update_drift = yes
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_nca_galahad_press
+		icon = GFX_goal_generic_propaganda
+		x = 8
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_nca_silver_legion }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 2 }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = -0.05
+			add_popularity = { ideology = fascism popularity = 0.05 }
+		}
+	}
+
+	focus = {
+		id = dsa_nca_our_bob
+		icon = GFX_focus_ARG_support_radical_nationalism
+		x = 10
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_nca_silver_legion }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 2 }
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = 0.10 }
+			add_stability = -0.03
+		}
+	}
+
+	focus = {
+		id = dsa_nca_christian_commonwealth
+		icon = GFX_focus_CZE_unify_the_fascist_parties
+		x = 9
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_nca_galahad_press }
+		prerequisite = { focus = dsa_nca_our_bob }
+		available = {
+			OR = {
+				has_government = fascism
+				fascism > 0.25
+			}
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			set_politics = { ruling_party = fascism elections_allowed = no }
+			dsa_nca_robert_reynolds_arrives = yes
+			promote_character = dsa_nca_robert_reynolds
+			if = {
+				limit = { has_character = dsa_nca_jcb_ehringhaus }
+				retire_character = dsa_nca_jcb_ehringhaus
+			}
+			custom_effect_tooltip = dsa_tt_nca_ehringhaus_out
+			dsa_machine_break = yes
+			add_ideas = dsa_nca_christian_commonwealth_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_nca_ten_years_wall
+		icon = GFX_focus_AFG_border_guards
+		x = 8
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_nca_christian_commonwealth }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_war_support = 0.05
+			add_stability = -0.02
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_nca_silver_guard
+		icon = GFX_focus_generic_military_dictatorship
+		x = 10
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_nca_christian_commonwealth }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_manpower = 3000
+			army_experience = -10
+			add_war_support = 0.05
+			add_stability = -0.03
+		}
+	}
+
+	focus = {
+		id = dsa_nca_remember_gastonia
+		icon = GFX_focus_generic_red_flags
+		x = 13
+		y = 1
+		cost = 7
+		prerequisite = { focus = dsa_nca_old_north_state }
+		mutually_exclusive = { focus = dsa_nca_primary_of_1936 focus = dsa_nca_shelby_dynasty focus = dsa_nca_silver_legion }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 1 }
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.10 }
+			custom_effect_tooltip = dsa_tt_nca_mv_iu5
+			hidden_effect = {
+				add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+				clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+				dsa_movements_update_drift = yes
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_nca_ella_may
+		icon = GFX_goal_generic_propaganda
+		x = 12
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_nca_remember_gastonia }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.05 }
+			add_stability = -0.02
+		}
+	}
+
+	focus = {
+		id = dsa_nca_sixty_five_thousand
+		icon = GFX_focus_NOR_a_resurgent_labor_movement
+		x = 14
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_nca_remember_gastonia }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.10 }
+			add_stability = -0.05
+			custom_effect_tooltip = dsa_tt_nca_mv_iu5_bfm5
+			hidden_effect = {
+				add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+				clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+				add_to_variable = { var = dsa_mv_business_federation value = -5 }
+				clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+				dsa_movements_update_drift = yes
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_nca_workers_commonwealth
+		icon = GFX_focus_GER_proletarian_dictatorship
+		x = 13
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_nca_ella_may }
+		prerequisite = { focus = dsa_nca_sixty_five_thousand }
+		available = {
+			date > 1938.1.1
+			OR = {
+				has_government = communism
+				communism > 0.25
+			}
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 3
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			set_politics = { ruling_party = communism elections_allowed = no }
+			dsa_nca_paul_crouch_arrives = yes
+			promote_character = dsa_nca_paul_crouch
+			if = {
+				limit = { has_character = dsa_nca_jcb_ehringhaus }
+				retire_character = dsa_nca_jcb_ehringhaus
+			}
+			custom_effect_tooltip = dsa_tt_nca_ehringhaus_out
+			dsa_machine_break = yes
+			add_ideas = dsa_nca_workers_commonwealth_spirit
+			if = { limit = { has_idea = dsa_nca_entrenchment_spirit } remove_ideas = dsa_nca_entrenchment_spirit }
+			if = { limit = { has_idea = dsa_nca_stretch_out_spirit } remove_ideas = dsa_nca_stretch_out_spirit }
+			if = { limit = { has_idea = dsa_nca_two_carolinas_spirit } remove_ideas = dsa_nca_two_carolinas_spirit }
+			if = { limit = { has_idea = dsa_nca_three_percent_spirit } remove_ideas = dsa_nca_three_percent_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_nca_loray_is_ours
+		icon = GFX_focus_generic_workers
+		x = 12
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_nca_workers_commonwealth }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			1195 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_stability = -0.03
+		}
+	}
+
+	focus = {
+		id = dsa_nca_land_for_the_tenants
+		icon = GFX_focus_DEN_schleswigian_farmers
+		x = 14
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_nca_workers_commonwealth }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_stability = 0.05
+			add_manpower = 2000
+			add_political_power = -50
+			custom_effect_tooltip = dsa_tt_nca_mv_cr5
+			hidden_effect = {
+				add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+				clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+				dsa_movements_update_drift = yes
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_nca_progressive_state
+		icon = GFX_focus_CHL_endorse_the_constitution
+		x = 37
+		y = 0
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_nca_durham_committee
+		icon = GFX_goal_generic_improve_relations
+		x = 33
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_nca_progressive_state }
+		available = {
+			NOT = { has_government = fascism }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			country_event = { id = dsa_nca.4 days = 1 }
+		}
+	}
+
+	focus = {
+		id = dsa_nca_chapel_hill
+		icon = GFX_focus_ARG_universidad_de_buenos_aires
+		x = 40
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_nca_progressive_state }
+		available = {
+			NOT = { has_government = fascism }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_tech_bonus = { name = dsa_nca_chapel_hill bonus = 0.5 uses = 1 category = industry }
+			add_political_power = -25
+		}
+	}
+
+	focus = {
+		id = dsa_nca_truth_about_1898
+		icon = GFX_goal_generic_intelligence_exchange
+		x = 32
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_nca_durham_committee }
+		available = {
+			NOT = { has_government = fascism }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_stability = -0.03
+			add_political_power = -25
+			custom_effect_tooltip = dsa_tt_nca_mv_cr6_fr3
+			hidden_effect = {
+				add_to_variable = { var = dsa_mv_civil_rights value = 6 }
+				clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+				add_to_variable = { var = dsa_mv_far_right value = 3 }
+				clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+				dsa_movements_update_drift = yes
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_nca_strike_out_literacy_test
+		icon = GFX_focus_ARG_the_clean_election
+		x = 34
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_nca_durham_committee }
+		available = {
+			OR = {
+				has_government = democratic
+				has_government = communism
+				AND = { has_government = neutrality has_country_flag = dsa_nca_petition_heard }
+			}
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 2 has_country_flag = dsa_nca_petition_heard }
+		}
+		completion_reward = {
+			add_ideas = dsa_franchise_restored_spirit
+			add_political_power = -75
+			dsa_machine_starve = yes
+			custom_effect_tooltip = dsa_tt_nca_mv_cr10_fr5
+			hidden_effect = {
+				add_to_variable = { var = dsa_mv_civil_rights value = 10 }
+				clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+				add_to_variable = { var = dsa_mv_far_right value = 5 }
+				clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+				dsa_movements_update_drift = yes
+			}
+			if = { limit = { has_idea = dsa_nca_entrenchment_spirit } remove_ideas = dsa_nca_entrenchment_spirit }
+			if = { limit = { has_idea = dsa_nca_two_carolinas_spirit } remove_ideas = dsa_nca_two_carolinas_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_nca_law_of_1900_stands
+		icon = GFX_focus_usa_honor_the_confederacy
+		x = 36
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_nca_progressive_state }
+		available = {
+			NOT = { has_completed_focus = dsa_nca_strike_out_literacy_test }
+			NOT = { has_government = communism }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 1 }
+		completion_reward = {
+			add_political_power = 50
+			add_ideas = dsa_nca_entrenchment_spirit
+			custom_effect_tooltip = dsa_tt_nca_mv_fr5_cr5
+			hidden_effect = {
+				add_to_variable = { var = dsa_mv_far_right value = 5 }
+				clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+				add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+				clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+				dsa_movements_update_drift = yes
+			}
+			if = { limit = { has_idea = dsa_nca_two_carolinas_spirit } remove_ideas = dsa_nca_two_carolinas_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_nca_close_eugenics_board
+		icon = GFX_focus_generic_sympathetic_judges
+		x = 40
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_nca_chapel_hill }
+		available = {
+			NOT = { has_government = fascism }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_stability = 0.03
+			add_political_power = -25
+			custom_effect_tooltip = dsa_tt_nca_mv_cr3
+			hidden_effect = {
+				add_to_variable = { var = dsa_mv_civil_rights value = 3 }
+				clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+				dsa_movements_update_drift = yes
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_nca_hocutts_application
+		icon = GFX_focus_generic_sympathetic_judges
+		x = 34
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_nca_strike_out_literacy_test }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			add_ideas = dsa_nca_open_university_spirit
+			add_political_power = -50
+			custom_effect_tooltip = dsa_tt_nca_mv_cr5_fr3
+			hidden_effect = {
+				add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+				clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+				add_to_variable = { var = dsa_mv_far_right value = 3 }
+				clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+				dsa_movements_update_drift = yes
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_nca_burlington_six
+		icon = GFX_focus_ITA_workers_unions
+		x = 38
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_nca_progressive_state }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			country_event = { id = dsa_nca.3 days = 1 }
+		}
+	}
+
+	focus = {
+		id = dsa_nca_robeson_county
+		icon = GFX_focus_AST_department_of_aboriginal_affairs
+		x = 39
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_nca_close_eugenics_board }
+		available = {
+			NOT = { has_government = fascism }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			country_event = { id = dsa_nca.5 days = 1 }
+		}
+	}
+
+	focus = {
+		id = dsa_nca_qualla_boundary
+		icon = GFX_goal_generic_military_deal
+		x = 41
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_nca_close_eugenics_board }
+		available = {
+			NOT = { has_government = fascism }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			add_stability = 0.02
+			add_manpower = 500
+			1194 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = dsa_nca_leaf_loom_and_chair
+		icon = GFX_goal_generic_production
+		x = 23
+		y = 0
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 24
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_nca_eight_cents_a_pound
+		icon = GFX_focus_DEN_schleswigian_farmers
+		x = 18
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_nca_leaf_loom_and_chair }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_stability = 0.02
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_nca_tobacco_compact
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 17
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_nca_eight_cents_a_pound }
+		mutually_exclusive = { focus = dsa_nca_shut_the_warehouses }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_ideas = dsa_nca_tobacco_compact_spirit
+			every_country = {
+				limit = { OR = { tag = VIR tag = SCA tag = GRG } NOT = { has_war_with = ROOT } }
+				country_event = { id = dsa_nca.11 days = 1 }
+			}
+			custom_effect_tooltip = dsa_tt_nca_offer_leaf
+		}
+	}
+
+	focus = {
+		id = dsa_nca_shut_the_warehouses
+		icon = GFX_focus_CHL_devalue_the_peso_export
+		x = 19
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_nca_eight_cents_a_pound }
+		mutually_exclusive = { focus = dsa_nca_tobacco_compact }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_ideas = dsa_nca_closed_warehouses_spirit
+			add_stability = 0.03
+			custom_effect_tooltip = dsa_tt_nca_mv_bfm3
+			hidden_effect = {
+				add_to_variable = { var = dsa_mv_business_federation value = -3 }
+				clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+				dsa_movements_update_drift = yes
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_nca_camel_city
+		icon = GFX_goal_generic_trade
+		x = 18
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_nca_tobacco_compact focus = dsa_nca_shut_the_warehouses }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_political_power = 75
+			add_timed_idea = { idea = dsa_nca_camel_money_spirit days = 730 }
+		}
+	}
+
+	focus = {
+		id = dsa_nca_stretch_out_question
+		icon = GFX_goal_generic_dangerous_deal
+		x = 23
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_nca_leaf_loom_and_chair }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 22
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_nca_mill_owners_peace
+		icon = GFX_focus_generic_military_dictatorship
+		x = 22
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_nca_stretch_out_question }
+		mutually_exclusive = { focus = dsa_nca_end_the_stretch_out }
+		available = {
+			NOT = { has_government = communism }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 8
+			modifier = { factor = 0.4 has_completed_focus = dsa_nca_governor_mcdonald }
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_ideas = dsa_nca_mill_owners_peace_spirit
+			custom_effect_tooltip = dsa_tt_nca_mv_bf5_cl3
+			hidden_effect = {
+				add_to_variable = { var = dsa_mv_business_federation value = 5 }
+				clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+				add_to_variable = { var = dsa_mv_communist_left value = 3 }
+				clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+				dsa_movements_update_drift = yes
+			}
+			if = { limit = { has_idea = dsa_nca_stretch_out_spirit } remove_ideas = dsa_nca_stretch_out_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_nca_end_the_stretch_out
+		icon = GFX_focus_FIN_finnish_federation_of_trade_unions
+		x = 24
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_nca_stretch_out_question }
+		mutually_exclusive = { focus = dsa_nca_mill_owners_peace }
+		available = {
+			NOT = { has_government = fascism }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 6
+			modifier = { factor = 3 has_completed_focus = dsa_nca_governor_mcdonald }
+			modifier = { factor = 3 has_government = communism }
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_ideas = dsa_nca_union_contract_spirit
+			add_political_power = -50
+			custom_effect_tooltip = dsa_tt_nca_mv_iu5_bfm5
+			hidden_effect = {
+				add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+				clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+				add_to_variable = { var = dsa_mv_business_federation value = -5 }
+				clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+				dsa_movements_update_drift = yes
+			}
+			if = { limit = { has_idea = dsa_nca_stretch_out_spirit } remove_ideas = dsa_nca_stretch_out_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_nca_burlington_rayon
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 21
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_nca_mill_owners_peace focus = dsa_nca_end_the_stretch_out }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 26
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			363 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_nca_cloth_for_an_army
+		icon = GFX_goal_generic_consumer_goods
+		x = 23
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_nca_mill_owners_peace focus = dsa_nca_end_the_stretch_out }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 producer = ROOT }
+			add_equipment_to_stockpile = { type = support_equipment amount = 250 producer = ROOT }
+		}
+	}
+
+	focus = {
+		id = dsa_nca_high_point
+		icon = GFX_focus_generic_aircraft_production
+		x = 25
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_nca_mill_owners_peace focus = dsa_nca_end_the_stretch_out }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 8
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_tech_bonus = { name = dsa_nca_high_point bonus = 0.5 uses = 1 category = air_equipment }
+		}
+	}
+
+	focus = {
+		id = dsa_nca_loom_shops_to_arsenals
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 22
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_nca_cloth_for_an_army focus = dsa_nca_burlington_rayon }
+		available = {
+			date > 1937.6.1
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 26
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			1195 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_nca_duke_power
+		icon = GFX_focus_generic_hydroelectric_energy
+		x = 28
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_nca_leaf_loom_and_chair }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 14
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			1195 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			363 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = dsa_nca_good_roads
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 27
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_nca_duke_power }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 12
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			1194 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			1196 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = dsa_nca_badin
+		icon = GFX_focus_IRQ_found_the_state_company_for_iron_and_steel
+		x = 29
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_nca_duke_power }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			1195 = { add_resource = { type = aluminium amount = 10 } }
+		}
+	}
+
+	focus = {
+		id = dsa_nca_coast_line_shops
+		icon = GFX_focus_generic_railroad
+		x = 27
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_nca_good_roads }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 14
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			1196 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			1196 = { add_building_construction = { type = naval_base level = 2 province = 1132 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = dsa_nca_wilmington_yard
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 27
+		y = 4
+		cost = 15
+		prerequisite = { focus = dsa_nca_coast_line_shops }
+		available = {
+			date > 1938.1.1
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 22
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			1196 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
+			}
+			set_country_flag = dsa_nca_yard_built
+		}
+	}
+
+	focus = {
+		id = dsa_nca_ships_by_the_hundred
+		icon = GFX_goal_generic_build_navy
+		x = 27
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_nca_wilmington_yard }
+		available = {
+			date > 1940.6.1
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = convoy amount = 60 producer = ROOT }
+		}
+	}
+
+	focus = {
+		id = dsa_nca_old_hickory
+		icon = GFX_focus_BRA_national_guard
+		x = 46
+		y = 5
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 12
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			army_experience = 10
+			add_war_support = 0.02
+		}
+	}
+
+	focus = {
+		id = dsa_nca_one_division_four_states
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 41
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_nca_old_hickory }
+		mutually_exclusive = { focus = dsa_nca_carolinas_own_regiments }
+		available = {
+			country_exists = GRG
+			NOT = { has_war_with = GRG }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			army_experience = 10
+			GRG = { country_event = { id = dsa_nca.10 days = 1 } }
+			custom_effect_tooltip = dsa_tt_nca_offer_division
+		}
+	}
+
+	focus = {
+		id = dsa_nca_carolinas_own_regiments
+		icon = GFX_goal_generic_army_doctrines
+		x = 43
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_nca_old_hickory }
+		mutually_exclusive = { focus = dsa_nca_one_division_four_states }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_MANPOWER }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			army_experience = 20
+			add_manpower = 1500
+			add_command_power = 15
+		}
+	}
+
+	focus = {
+		id = dsa_nca_guns_need_infantry
+		icon = GFX_goal_generic_small_arms
+		x = 42
+		y = 7
+		cost = 10
+		prerequisite = { focus = dsa_nca_one_division_four_states focus = dsa_nca_carolinas_own_regiments }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 12 }
+		completion_reward = {
+			add_manpower = 4000
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 800 producer = ROOT }
+		}
+	}
+
+	focus = {
+		id = dsa_nca_camp_glenn
+		icon = GFX_goal_generic_construct_military
+		x = 42
+		y = 8
+		cost = 10
+		prerequisite = { focus = dsa_nca_guns_need_infantry }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			army_experience = 15
+			add_command_power = 15
+		}
+	}
+
+	focus = {
+		id = dsa_nca_field_artillery_board
+		icon = GFX_goal_generic_army_artillery
+		x = 45
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_nca_old_hickory }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 12
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_tech_bonus = { name = dsa_nca_field_artillery_board bonus = 0.5 uses = 1 category = artillery }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 60 producer = ROOT }
+		}
+	}
+
+	focus = {
+		id = dsa_nca_massed_fires
+		icon = GFX_focus_generic_radio_communication
+		x = 45
+		y = 7
+		cost = 10
+		prerequisite = { focus = dsa_nca_field_artillery_board }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 8
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_tech_bonus = { name = dsa_nca_massed_fires bonus = 0.5 uses = 1 category = land_doctrine }
+			army_experience = 5
+		}
+	}
+
+	focus = {
+		id = dsa_nca_major_lees_tanks
+		icon = GFX_goal_generic_army_motorized
+		x = 44
+		y = 8
+		cost = 10
+		prerequisite = { focus = dsa_nca_massed_fires }
+		mutually_exclusive = { focus = dsa_nca_soldiers_from_the_sky }
+		available = {
+			date > 1937.1.1
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 7
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_tech_bonus = { name = dsa_nca_major_lees_tanks bonus = 0.5 uses = 1 category = armor }
+			army_experience = 5
+		}
+	}
+
+	focus = {
+		id = dsa_nca_soldiers_from_the_sky
+		icon = GFX_goal_generic_build_airforce
+		x = 46
+		y = 8
+		cost = 10
+		prerequisite = { focus = dsa_nca_massed_fires }
+		mutually_exclusive = { focus = dsa_nca_major_lees_tanks }
+		available = {
+			date > 1939.1.1
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 7
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_tech_bonus = { name = dsa_nca_soldiers_from_the_sky bonus = 0.5 uses = 1 category = para_tech }
+			army_experience = 10
+			air_experience = 5
+			set_country_flag = dsa_nca_airborne
+		}
+	}
+
+	focus = {
+		id = dsa_nca_pope_field
+		icon = GFX_goal_generic_air_fighter
+		x = 47
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_nca_old_hickory }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = {
+			base = 8
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			air_experience = 20
+			1196 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = dsa_nca_first_in_flight
+		icon = GFX_goal_generic_air_fighter
+		x = 47
+		y = 7
+		cost = 10
+		prerequisite = { focus = dsa_nca_pope_field }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = {
+			base = 6
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_tech_bonus = { name = dsa_nca_first_in_flight bonus = 0.5 uses = 1 category = light_fighter }
+			add_war_support = 0.03
+		}
+	}
+
+	focus = {
+		id = dsa_nca_graveyard_of_the_atlantic
+		icon = GFX_focus_generic_coastal_fort
+		x = 49
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_nca_old_hickory }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			navy_experience = 15
+			1196 = { add_building_construction = { type = coastal_bunker level = 2 province = 1019 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = dsa_nca_vale_of_humility
+		icon = GFX_goal_generic_neutrality_focus
+		x = 4
+		y = 9
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = {
+			base = 12
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = dsa_nca_two_carolinas_compact
+		icon = GFX_goal_generic_major_alliance
+		x = 0
+		y = 10
+		cost = 10
+		prerequisite = { focus = dsa_nca_vale_of_humility }
+		available = {
+			country_exists = SCA
+			NOT = { has_war_with = SCA }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 12 }
+		completion_reward = {
+			SCA = { country_event = { id = dsa_nca.12 days = 1 } }
+			custom_effect_tooltip = dsa_tt_nca_offer_sca
+		}
+	}
+
+	focus = {
+		id = dsa_nca_look_south
+		icon = GFX_goal_generic_alliance
+		x = 2
+		y = 10
+		cost = 10
+		prerequisite = { focus = dsa_nca_vale_of_humility }
+		mutually_exclusive = { focus = dsa_nca_look_north }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			every_country = {
+				limit = { OR = { tag = GRG tag = SCA tag = TEN tag = ALA tag = FLA } NOT = { has_war_with = ROOT } }
+				add_opinion_modifier = { target = ROOT modifier = dsa_nca_southern_partners_op }
+			}
+			custom_effect_tooltip = dsa_tt_nca_southern_partners
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_nca_look_north
+		icon = GFX_focus_ARG_american_allyship
+		x = 4
+		y = 10
+		cost = 10
+		prerequisite = { focus = dsa_nca_vale_of_humility }
+		mutually_exclusive = { focus = dsa_nca_look_south }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			every_country = {
+				limit = { OR = { tag = VIR tag = MRY tag = DEL tag = WVA } NOT = { has_war_with = ROOT } }
+				add_opinion_modifier = { target = ROOT modifier = dsa_nca_northern_partners_op }
+			}
+			custom_effect_tooltip = dsa_tt_nca_northern_partners
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_nca_leaf_for_london
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 3
+		y = 11
+		cost = 10
+		prerequisite = { focus = dsa_nca_look_south focus = dsa_nca_look_north }
+		available = {
+			NOT = { has_war_with = ENG }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 8
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_nca_leaf_for_london_op } }
+			add_tech_bonus = { name = dsa_nca_leaf_for_london bonus = 0.5 uses = 1 category = industry }
+		}
+	}
+
+	focus = {
+		id = dsa_nca_western_question
+		icon = GFX_goal_generic_position_armies
+		x = 7
+		y = 10
+		cost = 10
+		prerequisite = { focus = dsa_nca_vale_of_humility }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_political_power = 25
+			army_experience = 5
+		}
+	}
+
+	focus = {
+		id = dsa_nca_smokies_park
+		icon = GFX_goal_generic_improve_relations
+		x = 6
+		y = 11
+		cost = 10
+		prerequisite = { focus = dsa_nca_western_question }
+		mutually_exclusive = { focus = dsa_nca_washington_district }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			every_country = {
+				limit = { OR = { tag = TEN } NOT = { has_war_with = ROOT } }
+				add_opinion_modifier = { target = ROOT modifier = dsa_nca_smokies_park_op }
+			}
+			custom_effect_tooltip = dsa_tt_nca_smokies_park
+			1194 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			add_stability = 0.02
+		}
+	}
+
+	focus = {
+		id = dsa_nca_washington_district
+		icon = GFX_goal_generic_more_territorial_claims
+		x = 8
+		y = 11
+		cost = 10
+		prerequisite = { focus = dsa_nca_western_question }
+		mutually_exclusive = { focus = dsa_nca_smokies_park }
+		available = {
+			date > 1937.1.1
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 3 has_country_flag = dsa_agenda_expand }
+		}
+		completion_reward = {
+			add_ideas = dsa_prepared_claims_spirit
+			add_war_support = 0.02
+		}
+	}
+
+	focus = {
+		id = dsa_nca_first_in_freedom
+		icon = GFX_goal_generic_national_unity
+		x = 2
+		y = 12
+		cost = 10
+		prerequisite = { focus = dsa_nca_leaf_for_london }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_war_support = 0.05
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = dsa_nca_honest_broker
+		icon = GFX_goal_generic_intelligence_exchange
+		x = 4
+		y = 12
+		cost = 10
+		prerequisite = { focus = dsa_nca_leaf_for_london }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			every_country = {
+				limit = { OR = { tag = VIR tag = TEN tag = SCA tag = GRG tag = KTY } NOT = { has_war_with = ROOT } }
+				add_opinion_modifier = { target = ROOT modifier = dsa_nca_honest_broker_op }
+			}
+			custom_effect_tooltip = dsa_tt_nca_honest_broker
+			add_political_power = 50
+		}
+	}
+
+}

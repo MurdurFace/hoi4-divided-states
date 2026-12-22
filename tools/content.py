@@ -20,6 +20,7 @@ import textwrap
 import tomllib
 from pathlib import Path
 
+import focus_layout
 from common import DATA
 
 RESOURCES = ["oil", "steel", "aluminium", "rubber", "tungsten", "chromium"]
@@ -203,6 +204,11 @@ class Content:
 
         valid = [t for t in tags if t in members]
         trig(f"{self.prefix}_is_state_nation", tag_or(valid))
+        # At war with a country that is neither a state nor a region that left one: such a war follows a state into a league.
+        # In the 0.10c run North Carolina carried its war with the Allies into Washington's Compact.
+        rebels = sorted(load(DATA / "secessions.toml")["nations"])
+        trig(f"{self.prefix}_at_war_abroad", f"any_enemy_country = {{ NOT = {{ {self.prefix}_is_state_nation = yes }} "
+             + " ".join(f"NOT = {{ tag = {t} }}" for t in rebels) + " }")
         own_tree = {d["tree"]["tag"] for _, d in self.focus_trees()[1]}
         trig(f"{self.prefix}_uses_shared_tree", tag_or(t for t in valid if t not in own_tree))
         for tier in range(1, 6):
@@ -419,14 +425,14 @@ class Content:
             visit(i)
         return excl
 
-    def focus_block(self, f: dict, excl: set[str], keyword: str, depth: int, branch: str, offsets: list[tuple[str, int]],
+    def focus_block(self, f: dict, excl: set[str], keyword: str, depth: int, branch: str, offsets: list[tuple[str, int, int]],
                     growth: tuple[int, str] | None = None) -> list[str]:
         t = "\t" * depth
         fid = f["id"]
         lines = [f"{t}{keyword} = {{", f"{t}\tid = {fid}", f"{t}\ticon = {f['icon']}",
                  f"{t}\tx = {f['x']}", f"{t}\ty = {f['y']}"]
-        for tag, dx in offsets:
-            lines.append(f"{t}\toffset = {{ x = {dx} y = 0 trigger = {{ tag = {tag} }} }}")
+        for tag, dx, dy in offsets:
+            lines.append(f"{t}\toffset = {{ x = {dx} y = {dy} trigger = {{ tag = {tag} }} }}")
         lines.append(f"{t}\tcost = {f.get('cost', 10)}")
         for p in f.get("requires", []):
             lines.append(f"{t}\tprerequisite = {{ focus = {p} }}")
@@ -479,11 +485,54 @@ class Content:
                 todo += focuses[fid].get("requires", []) + focuses[fid].get("requires_any", [])
         return {fid: n for fid, n in factor.items() if all(factor.get(e) == n for e in excl.get(fid, ()))}
 
-    def tree_header(self, tree: dict, assign: str) -> list[str]:
+    def tree_header(self, tree: dict, assign: str, rows: int = 0) -> list[str]:
+        """`rows`: how deep a stacked tree is, so that the continuous focuses, which the game puts under seven rows, move
+        below it."""
         return ["focus_tree = {", f"\tid = {tree['id']}", "\tcountry = {", "\t\tfactor = 0",
                 "\t\tmodifier = {", "\t\t\tadd = 10", script(assign, 3), "\t\t}", "\t}",
                 "\tdefault = no", "\treset_on_civilwar = no",
-                f"\tinitial_show_position = {{ focus = {tree['initial']} }}", ""]
+                f"\tinitial_show_position = {{ focus = {tree['initial']} }}",
+                *([f"\tcontinuous_focus_position = {{ x = 50 y = {rows * focus_layout.SPACING_Y + 100} }}"] if rows else []), ""]
+
+    @staticmethod
+    def gone(kept, hidden: set[str], sbyid: dict[str, dict]) -> set[str]:
+        """A shared focus is gone if it is hidden, or every way to it runs through a hidden one."""
+        gone: set[str] = set()
+        changed = True
+        while changed:
+            changed = False
+            for fid in kept:
+                f = sbyid[fid]
+                if fid in gone:
+                    continue
+                if fid in hidden or any(p in gone for p in f.get("requires", [])) or \
+                        (f.get("requires_any") and all(p in gone for p in f["requires_any"])):
+                    gone.add(fid)
+                    changed = True
+        return gone
+
+    def stacked_layout(self, where: str, sdata: dict, sbyid: dict[str, dict], subtree: dict[str, list[str]]) -> dict[str, tuple[int, int]]:
+        """Where each focus of a state tree stands, its own and the shared ones it can see (tools/focus_layout.py)."""
+        tag = sdata["tree"]["tag"]
+        dx = {fid: inc.get("dx", 0) for inc in sdata.get("include", []) for fid in subtree.get(inc["root"], [])}
+        leaders = {b["leader"] for b in self.blocs["blocs"].values()}
+        never = {fid for fid in dx if not self.branch_visible(sbyid[fid].get("allow_branch", ""), tag, self.traits(tag),
+                                                              self.blocs["nations"].get(tag, {}), leaders)}
+        gone = self.gone(dx, never | set(sdata["tree"].get("hide", [])), sbyid)
+        seen = {fid: {**sbyid[fid], "x": sbyid[fid]["x"] + d} for fid, d in dx.items() if fid not in gone}
+        seen |= {f["id"]: f for f in sdata.get("focus", [])}
+        agendas: dict[str, set[str]] = {}
+        for fid, f in seen.items():
+            m = re.search(r"has_country_flag = (\w+_agenda_\w+)", f.get("allow_branch", ""))
+            if m:
+                agendas.setdefault(m[1], set()).add(fid)
+        place = focus_layout.stack(seen, sdata["tree"]["initial"], list(agendas.values()))
+        for one in list(agendas.values()) or [set()]:   # as a player sees it: one agenda at a time
+            rest = set().union(*agendas.values()) - one if agendas else set()
+            self.check_positions(where, [(fid, x, y) for fid, (x, y) in place.items() if fid not in rest])
+        self.warnings += [f"{where}: {w}" for w in focus_layout.crossings(seen, {i: p for i, p in place.items()
+                          if not any(i in a for a in agendas.values())})]
+        return place
 
     def check_positions(self, where: str, placed: list[tuple[str, int, int]]) -> None:
         """Focuses on one row must stand at least two columns apart, or the game draws their titles over each other."""
@@ -531,7 +580,8 @@ class Content:
 
         # What each state tree does to the shared focuses.
         hidden_by: dict[str, list[str]] = {}
-        offsets: dict[str, list[tuple[str, int]]] = {}
+        offsets: dict[str, list[tuple[str, int, int]]] = {}
+        stacked: dict[str, dict[str, tuple[int, int]]] = {}
         state_trees = []
         for sstem, sdata in state_files:
             swhere = f"data/focus/{sstem}.toml"
@@ -544,14 +594,19 @@ class Content:
                 if inc["root"] not in subtree:
                     self.errors.append(f"{swhere}: {inc['root']} is not a root of the shared tree")
                     continue
-                if inc.get("dx"):
+                if inc.get("dx") and tree.get("layout") != "stacked":
                     for fid in subtree[inc["root"]]:
-                        offsets.setdefault(fid, []).append((tag, inc["dx"]))
+                        offsets.setdefault(fid, []).append((tag, inc["dx"], 0))
             for fid in tree.get("hide", []):
                 if fid not in sbyid:
                     self.errors.append(f"{swhere}: hides unknown shared focus {fid}")
                 else:
                     hidden_by.setdefault(fid, []).append(tag)
+            if tree.get("layout") == "stacked":
+                place = stacked[tag] = self.stacked_layout(swhere, sdata, sbyid, subtree)
+                for fid, (x, y) in place.items():
+                    if fid in sbyid and (x, y) != (sbyid[fid]["x"], sbyid[fid]["y"]):
+                        offsets.setdefault(fid, []).append((tag, x - sbyid[fid]["x"], y - sbyid[fid]["y"]))
             state_trees.append((sstem, sdata, swhere))
 
         # The shared focuses, then the shared tree.
@@ -587,19 +642,7 @@ class Content:
             for inc in included:
                 for fid in subtree[inc["root"]]:
                     kept[fid] = inc.get("dx", 0)
-            # A shared focus is gone if it is hidden, or every way to it runs through a hidden one.
-            gone = set()
-            changed = True
-            while changed:
-                changed = False
-                for fid in kept:
-                    f = sbyid[fid]
-                    if fid in gone:
-                        continue
-                    if fid in hidden or any(p in gone for p in f.get("requires", [])) or \
-                            (f.get("requires_any") and all(p in gone for p in f["requires_any"])):
-                        gone.add(fid)
-                        changed = True
+            gone = self.gone(kept, hidden, sbyid)
             visible = {fid: dx for fid, dx in kept.items() if fid not in gone}
             known = {**{fid: sbyid[fid] for fid in visible}, **{f["id"]: f for f in own}}
             for f in own:
@@ -609,9 +652,12 @@ class Content:
                 if f["id"] in sbyid:
                     self.errors.append(f"{swhere}: {f['id']} has the id of a shared focus")
             excl = self.check_focuses(swhere, own, known)
-            self.check_positions(swhere, [(f["id"], f["x"], f["y"]) for f in own] +
-                                 [(fid, sbyid[fid]["x"] + dx, sbyid[fid]["y"]) for fid, dx in visible.items()])
-            lines = self.tree_header(tree, f"tag = {tag}")
+            if tag in stacked:
+                own = [{**f, "x": stacked[tag][f["id"]][0], "y": stacked[tag][f["id"]][1]} for f in own]
+            else:
+                self.check_positions(swhere, [(f["id"], f["x"], f["y"]) for f in own] +
+                                     [(fid, sbyid[fid]["x"] + dx, sbyid[fid]["y"]) for fid, dx in visible.items()])
+            lines = self.tree_header(tree, f"tag = {tag}", max(y for _, y in stacked[tag].values()) + 1 if tag in stacked else 0)
             lines += [f"\tshared_focus = {inc['root']}" for inc in included] + [""]
             growth = self.growth_focuses(known, excl) if tag != "FED" else {}   # Washington's tree is small enough
             for f in own:

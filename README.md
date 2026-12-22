@@ -15,7 +15,7 @@ shared story and its portrayal rules are in [docs/lore.md](docs/lore.md).
 
 ## What is in the mod
 
-The released version is 0.9.0. The `dev/0.10.0` branch adds twenty more state trees, machine politics and the
+The released version is 0.9.0. The `dev/0.10.0` branch adds twenty-one more state trees, machine politics and the
 federal installations, none of it tested in game yet.
 The plan to 1.0 is in [docs/roadmap.md](docs/roadmap.md), and what each release added is in
 [docs/workshop/changelog.md](docs/workshop/changelog.md).
@@ -24,8 +24,8 @@ The plan to 1.0 is in [docs/roadmap.md](docs/roadmap.md), and what each release 
   New England and Maryland are split into their real states, larger states are split into regions along real lines,
   and Toledo, the Upper Peninsula and Kansas City are states of their own. Alaska, Hawaii, Puerto Rico, Guam and
   Samoa start independent, with no custom content yet.
-- **Unique focus trees** for Washington and twenty-four states: Alabama, California, Georgia, Illinois, Indiana,
-  Kentucky, Louisiana, Massachusetts, Michigan, Minnesota, Missouri, Montana, New Jersey, New York, Ohio, Oklahoma,
+- **Unique focus trees** for Washington and twenty-five states: Alabama, California, Georgia, Illinois, Indiana,
+  Kentucky, Louisiana, Massachusetts, Michigan, Minnesota, Missouri, Montana, New Jersey, New York, North Carolina, Ohio, Oklahoma,
   Pennsylvania, Tennessee, Texas, Utah, Virginia, Washington, West Virginia and Wisconsin. Every other state uses the shared tree, whose
   branches appear only where they fit (oil, steel, shipyards, mining, farm unrest, a machine, an agenda).
 - **Real people**: each state's governor on 1 January 1936, a real leader for each kind of government it can turn
@@ -36,7 +36,7 @@ The plan to 1.0 is in [docs/roadmap.md](docs/roadmap.md), and what each release 
   spread between neighbours, open political paths and can demand power. Six secession movements (Absaroka,
   Jefferson, Sequoyah, the Iron Range, Egypt and the Free City of New York) can take a region out as a new nation.
 - **Machine politics**: Tammany, Pendergast's Kansas City, Hague's Jersey City, Crump's Memphis, the Kelly-Nash
-  organisation in Chicago, Byrd's Virginia and three more, each with a strength and an exposure. A machine pays in political power and asks for
+  organisation in Chicago, Byrd's Virginia, Gardner's Shelby and three more, each with a strength and an exposure. A machine pays in political power and asks for
   jobs and contracts in return.
 - **Inherited federal installations**: twenty-nine navy yards, arsenals, posts, depots and air fields that a state can
   reopen for an upkeep, lay up, or strip for good.

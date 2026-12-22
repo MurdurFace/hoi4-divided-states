@@ -84,6 +84,7 @@ courts exposes it; leaving Jersey City to him feeds it).
 | New Jersey | the Hague organisation | Mayor Frank Hague | Jersey City | 75 | made three governors; Hoffman governs with its votes [NJE 10] |
 | Tennessee | the Shelby County organisation | Ed Crump | Memphis | 60 | Shelby decided statewide primaries; McAlister broke with him in 1935 [TEN 10][TEN 11] |
 | Virginia | the Byrd Organization | Harry F. Byrd | Richmond | 65 | one nod settled every nomination; 5 to 7 percent of adults could carry a primary [VIR 3][VIR 38] |
+| North Carolina | the Shelby Organization | O. Max Gardner | Shelby | 60 | chose the governors from 1929; both runoffs were close [NCA 7][NCA 10] |
 
 Each entry needs the `machine` trait; the boss must be named by the dossier. The New York dossier names no Tammany
 leader for January 1936, so the Hall's sachems stand for him. The other machine-trait states use a generic

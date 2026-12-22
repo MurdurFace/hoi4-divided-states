@@ -31,9 +31,11 @@ def build(c, union_states: list[int]) -> None:
     # state in a great power's faction cannot.
     free = (f"OR = {{ is_in_faction = no AND = {{ is_faction_leader = no NOT = {{ is_in_faction_with = {FED} }} "
             f"NOT = {{ any_country = {{ is_faction_leader = yes is_in_faction_with = PREV NOT = {{ {p}_is_state_nation = yes }} }} }} }} }} "
-            # Nor a state at war with another state: in the fourth 0.9 run Mississippi joined in July 1938 while at war
-            # with Louisiana, the whole Compact found itself at war with Louisiana, and the dispute ended unsettled.
-            f"NOT = {{ any_country = {{ {p}_is_state_nation = yes has_war_with = PREV }} }}")
+            # Nor a state at war: in the fourth 0.9 run Mississippi joined in July 1938 while at war with Louisiana, the
+            # whole Compact found itself at war with Louisiana, and the dispute ended unsettled. Until 0.10c only wars
+            # with other states counted, and North Carolina, at war with the Allies through Georgia's league, joined in
+            # August 1940: the next day Washington was at war with Britain, France and Canada.
+            f"has_war = no")
 
     def add(amount: float) -> str:
         return (f"if = {{ limit = {{ country_exists = {FED} }} {FED} = {{ add_to_variable = {{ var = {legit} value = {amount} }} "
