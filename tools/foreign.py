@@ -245,8 +245,9 @@ def build(c) -> None:
         return f"if = {{ limit = {{ has_global_flag = {flag(did, 'defended')} country_exists = FED }} {won} = yes }}"
 
     def win(did: str, winner: str, war: bool = False) -> str:
-        """Scope-free: `winner` ("S" or "F") wins the dispute. A war's win also moves the spoils and satisfies the
-        winner for good, and the loser may reopen it only after revenge_days (dynamics.md section 12.6, choice A3)."""
+        """Scope-free: `winner` ("S" or "F") wins the dispute. The winner is satisfied until it
+        loses one, so only the loser may reopen it. A war's win also moves the spoils, and the loser then waits
+        revenge_days (dynamics.md section 12.7)."""
         S, days = disputes[did]["state"], s["outcome_days"]
         on_s = lambda x: f"{S} = {{ {x} }}"
         on_f = lambda x: foe(did, x)
@@ -254,11 +255,13 @@ def build(c) -> None:
         out = (w(f"add_timed_idea = {{ idea = {WON} days = {days} }}") + " " + l(f"add_timed_idea = {{ idea = {LOST} days = {days} }}") + " "
                + (spoils(did, winner) + " " + defended(did, winner) if war else "")
                + " " + side_log(did, winner, f"{did} won {'by war' if war else 'without war'} by"))
+        sat = w(f"set_country_flag = {flag(did, 'satisfied')}")
+        out += " " + l(f"clr_country_flag = {flag(did, 'satisfied')}")
         if war:
-            sat = w(f"set_country_flag = {flag(did, 'satisfied')}")
             if stakes(did) and winner == "F":
-                sat = f"if = {{ limit = {{ has_global_flag = {flag(did, 'moved')} {holds(did)} }} }} else = {{ {sat} }} clr_global_flag = {flag(did, 'moved')}"
-            out += " " + l(f"set_country_flag = {{ flag = {flag(did, 'humbled')} value = 1 days = {s['revenge_days']} }}") + " " + sat
+                sat = f"if = {{ limit = {{ has_global_flag = {flag(did, 'moved')} {holds(did)} }} {w(f"clr_country_flag = {flag(did, 'satisfied')}")} }} else = {{ {sat} }} clr_global_flag = {flag(did, 'moved')}"
+            out += " " + l(f"set_country_flag = {{ flag = {flag(did, 'humbled')} value = 1 days = {s['revenge_days']} }}")
+        out += " " + sat
         return out + f" {flag(did, 'settle')} = yes"
 
     def treaty_signed(did: str) -> str:

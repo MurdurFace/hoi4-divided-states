@@ -17,13 +17,13 @@ Then restart the game, so that it loads the rebuilt mod.
 
 ## Part 1: observer runs
 
-Five runs to January 1945, all on the same version. A run that breaks something is fixed and does not count. The 0.10a,
-0.10b and 0.10c runs do not count: fixes came after each.
+Five runs to January 1945, all on the same version. A run that breaks something is fixed and does not count. The 0.10a
+to 0.10d runs do not count: fixes came after each. The five start with 0.10e.
 
 1. Start a new 1936 game, not Ironman (the recorder reads plain-text saves), with monthly autosaves.
-2. Start the recorder, with a new name for each run: `python3 tools/observe.py 0.10d`
+2. Start the recorder, with a new name for each run: `python3 tools/observe.py 0.10e`
 3. In the console: `observe`, then speed 5.
-4. Score it at any time, during the run too: `python3 tools/score_run.py 0.10d`. With no name it scores every run
+4. Score it at any time, during the run too: `python3 tools/score_run.py 0.10e`. With no name it scores every run
    together, which is what decides 1.0.
 
 What the scorer marks, and how many runs must meet it:
@@ -58,7 +58,7 @@ The scorer cannot see these. The first run is the first time most of this is on 
 - **The new trees.** Open each one once: titles that overlap, lines that cross, a branch that belongs to another state.
   Alabama, California, Illinois, Indiana, Kentucky, Massachusetts, Michigan, Minnesota, Missouri, Montana, New Jersey,
   New York, North Carolina, Oklahoma, Pennsylvania, Tennessee, Utah, Virginia, Washington, West Virginia, Wisconsin.
-  Five are stacked in the new layout (California, New Jersey, New York, North Carolina, Texas): is it easier to read?
+  All are stacked in the new layout: is any hard to read, or its lines hard to follow?
 - **Leaders after an election or a coup.** A state with its own tree now gets one of its own people. A made-up name in
   office is a fault, except for a fascist Utah, which has no real candidate.
 - **Texas** has named leaders, advisors and generals for the first time.
