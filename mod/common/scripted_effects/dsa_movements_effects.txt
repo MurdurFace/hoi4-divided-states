@@ -285,6 +285,7 @@ dsa_movements_monthly = {
 		}
 		random = { chance = 10 country_event = { id = dsa_movement.10 } }
 	}
+	dsa_movements_pulls = yes
 	dsa_movements_update_drift = yes
 }
 
@@ -326,4 +327,54 @@ dsa_movements_boost_communism = {
 dsa_movements_suppress_communism = {
 	custom_effect_tooltip = dsa_tt_movements_suppress_communism
 	hidden_effect = { subtract_from_variable = { var = dsa_mv_communist_left value = 8 } clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 } dsa_movements_update_drift = yes }
+}
+
+dsa_movements_rally_democratic = {
+	custom_effect_tooltip = dsa_tt_movements_rally_democratic
+	hidden_effect = { if = { limit = { OR = { check_variable = { dsa_mv_farmer_labor > 54 } check_variable = { dsa_mv_production_for_use > 54 } check_variable = { dsa_mv_townsend > 54 } check_variable = { dsa_mv_industrial_unions > 54 } check_variable = { dsa_mv_business_federation > 54 } check_variable = { dsa_mv_civil_rights > 54 } } } add_popularity = { ideology = democratic popularity = 0.08 } } else_if = { limit = { OR = { check_variable = { dsa_mv_farmer_labor > 39 } check_variable = { dsa_mv_production_for_use > 39 } check_variable = { dsa_mv_townsend > 39 } check_variable = { dsa_mv_industrial_unions > 39 } check_variable = { dsa_mv_business_federation > 39 } check_variable = { dsa_mv_civil_rights > 39 } } } add_popularity = { ideology = democratic popularity = 0.05 } } else_if = { limit = { OR = { check_variable = { dsa_mv_farmer_labor > 24 } check_variable = { dsa_mv_production_for_use > 24 } check_variable = { dsa_mv_townsend > 24 } check_variable = { dsa_mv_industrial_unions > 24 } check_variable = { dsa_mv_business_federation > 24 } check_variable = { dsa_mv_civil_rights > 24 } } } add_popularity = { ideology = democratic popularity = 0.02 } } }
+}
+
+dsa_movements_rally_neutrality = {
+	custom_effect_tooltip = dsa_tt_movements_rally_neutrality
+	hidden_effect = { if = { limit = { OR = { check_variable = { dsa_mv_share_our_wealth > 54 } check_variable = { dsa_mv_social_justice > 54 } check_variable = { dsa_mv_technocracy > 54 } } } add_popularity = { ideology = neutrality popularity = 0.08 } } else_if = { limit = { OR = { check_variable = { dsa_mv_share_our_wealth > 39 } check_variable = { dsa_mv_social_justice > 39 } check_variable = { dsa_mv_technocracy > 39 } } } add_popularity = { ideology = neutrality popularity = 0.05 } } else_if = { limit = { OR = { check_variable = { dsa_mv_share_our_wealth > 24 } check_variable = { dsa_mv_social_justice > 24 } check_variable = { dsa_mv_technocracy > 24 } } } add_popularity = { ideology = neutrality popularity = 0.02 } } }
+}
+
+dsa_movements_rally_fascism = {
+	custom_effect_tooltip = dsa_tt_movements_rally_fascism
+	hidden_effect = { if = { limit = { OR = { check_variable = { dsa_mv_veterans_legions > 54 } check_variable = { dsa_mv_far_right > 54 } } } add_popularity = { ideology = fascism popularity = 0.08 } } else_if = { limit = { OR = { check_variable = { dsa_mv_veterans_legions > 39 } check_variable = { dsa_mv_far_right > 39 } } } add_popularity = { ideology = fascism popularity = 0.05 } } else_if = { limit = { OR = { check_variable = { dsa_mv_veterans_legions > 24 } check_variable = { dsa_mv_far_right > 24 } } } add_popularity = { ideology = fascism popularity = 0.02 } } }
+}
+
+dsa_movements_rally_communism = {
+	custom_effect_tooltip = dsa_tt_movements_rally_communism
+	hidden_effect = { if = { limit = { OR = { check_variable = { dsa_mv_communist_left > 54 } } } add_popularity = { ideology = communism popularity = 0.08 } } else_if = { limit = { OR = { check_variable = { dsa_mv_communist_left > 39 } } } add_popularity = { ideology = communism popularity = 0.05 } } else_if = { limit = { OR = { check_variable = { dsa_mv_communist_left > 24 } } } add_popularity = { ideology = communism popularity = 0.02 } } }
+}
+
+dsa_movements_pulls = {
+	if = {
+		limit = { NOT = { tag = LOU } country_exists = LOU check_variable = { dsa_mv_share_our_wealth > 39 } NOT = { has_country_flag = dsa_pull_share_our_wealth_opinion } }
+		add_opinion_modifier = { target = LOU modifier = dsa_movement_pull }
+		set_country_flag = { flag = dsa_pull_share_our_wealth_opinion value = 1 days = 90 }
+	}
+	if = {
+		limit = { NOT = { tag = LOU } country_exists = LOU check_variable = { dsa_mv_share_our_wealth > 49 } is_in_faction = no LOU = { is_faction_leader = yes } NOT = { has_war_with = LOU } NOT = { has_country_flag = dsa_pull_share_our_wealth_asked } }
+		random = { chance = 5 country_event = { id = dsa_movement.100 } }
+	}
+	if = {
+		limit = { NOT = { tag = MIN } country_exists = MIN check_variable = { dsa_mv_farmer_labor > 39 } NOT = { has_country_flag = dsa_pull_farmer_labor_opinion } }
+		add_opinion_modifier = { target = MIN modifier = dsa_movement_pull }
+		set_country_flag = { flag = dsa_pull_farmer_labor_opinion value = 1 days = 90 }
+	}
+	if = {
+		limit = { NOT = { tag = MIN } country_exists = MIN check_variable = { dsa_mv_farmer_labor > 49 } is_in_faction = no MIN = { is_faction_leader = yes } NOT = { has_war_with = MIN } NOT = { has_country_flag = dsa_pull_farmer_labor_asked } }
+		random = { chance = 5 country_event = { id = dsa_movement.101 } }
+	}
+	if = {
+		limit = { NOT = { tag = CAL } country_exists = CAL check_variable = { dsa_mv_production_for_use > 39 } NOT = { has_country_flag = dsa_pull_production_for_use_opinion } }
+		add_opinion_modifier = { target = CAL modifier = dsa_movement_pull }
+		set_country_flag = { flag = dsa_pull_production_for_use_opinion value = 1 days = 90 }
+	}
+	if = {
+		limit = { NOT = { tag = CAL } country_exists = CAL check_variable = { dsa_mv_production_for_use > 49 } is_in_faction = no CAL = { is_faction_leader = yes } NOT = { has_war_with = CAL } NOT = { has_country_flag = dsa_pull_production_for_use_asked } }
+		random = { chance = 5 country_event = { id = dsa_movement.102 } }
+	}
 }

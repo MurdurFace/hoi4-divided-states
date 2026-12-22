@@ -21,6 +21,19 @@ Paste the newest entry into the Workshop change notes box when uploading.
   Connecticut, Illinois courting Wisconsin), and the league's leader must buy them back or let them go. And a bloc
   leader asks members producing the same oil, steel or ore to hold to a quota, as Texas's proration did after 1931;
   a member that refuses leaves the leader to tolerate it or throw it out.
+- The left has its own road to power. In fourteen states with a strike on record, from Minneapolis, Toledo and San
+  Francisco to the textile towns of 1934, strong unions, a hungry winter and a shaken government can bring a general
+  strike. Arbitrate, send in the Guard or stand aside; a strike that can be neither settled nor broken becomes the
+  councils, and then the government hands over, resigns for an early election, or tries to crush them.
+- The shared tree's political paths draw on the movements: a strong movement opens its path even without a
+  majority, a dominant one can carry it to the end, and each path's rallying focus pays more where its movement is
+  strong.
+- Thirteen movement leaders can be appointed as advisors in their home states while their movement is strong
+  there, among them Father Coughlin, Dr Townsend, Upton Sinclair, Harry Bridges and Vincent Dunne, with William
+  Dudley Pelley and Gerald Winrod written as the agitators they were. Appointing one strengthens the movement.
+- Movements pull states towards blocs: Share Our Wealth towards Louisiana's league, Farmer-Labor towards the
+  Cooperative Commonwealth and Production for Use towards the Pacific Union, first in opinion and then in a call to
+  join.
 
 ## 0.8.0 (draft, untested)
 

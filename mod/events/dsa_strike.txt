@@ -1,0 +1,100 @@
+add_namespace = dsa_strike
+
+country_event = {
+	id = dsa_strike.1
+	title = dsa_strike.1.t
+	desc = { text = dsa_strike.1.d_MIN trigger = { tag = MIN } }
+	desc = { text = dsa_strike.1.d_OHI trigger = { tag = OHI } }
+	desc = { text = dsa_strike.1.d_CAL trigger = { tag = CAL } }
+	desc = { text = dsa_strike.1.d_ORE trigger = { tag = ORE } }
+	desc = { text = dsa_strike.1.d_WSH trigger = { tag = WSH } }
+	desc = { text = dsa_strike.1.d_IDN trigger = { tag = IDN } }
+	desc = { text = dsa_strike.1.d_MCH trigger = { tag = MCH } }
+	desc = { text = dsa_strike.1.d_MTA trigger = { tag = MTA } }
+	desc = { text = dsa_strike.1.d_WVA trigger = { tag = WVA } }
+	desc = { text = dsa_strike.1.d_NCA trigger = { tag = NCA } }
+	desc = { text = dsa_strike.1.d_SCA trigger = { tag = SCA } }
+	desc = { text = dsa_strike.1.d_GRG trigger = { tag = GRG } }
+	desc = { text = dsa_strike.1.d_ALA trigger = { tag = ALA } }
+	desc = { text = dsa_strike.1.d_RIS trigger = { tag = RIS } }
+	picture = GFX_report_event_generic_strike
+	is_triggered_only = yes
+	immediate = { add_timed_idea = { idea = dsa_general_strike_spirit days = 120 } set_country_flag = { flag = dsa_strike_cooldown value = 1 days = 1095 } log = "DSA-LOG [GetDateText] strike begins in [ROOT.GetTag]" }
+	option = {
+		name = dsa_strike.1.a
+		trigger = { has_political_power > 49 }
+		ai_chance = { base = 40 modifier = { factor = 1.5 has_government = democratic } modifier = { factor = 0.25 has_government = fascism } }
+		add_political_power = -50
+		if = { limit = { has_idea = dsa_general_strike_spirit } remove_ideas = dsa_general_strike_spirit } if = { limit = { has_idea = dsa_dual_power_spirit } remove_ideas = dsa_dual_power_spirit } add_to_variable = { var = dsa_mv_industrial_unions value = 10 } clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 } subtract_from_variable = { var = dsa_mv_communist_left value = 10 } clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 } subtract_from_variable = { var = dsa_mv_business_federation value = 10 } clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 } add_popularity = { ideology = democratic popularity = 0.03 } dsa_movements_update_drift = yes
+		log = "DSA-LOG [GetDateText] strike arbitrated in [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_strike.1.b
+		ai_chance = { base = 40 modifier = { factor = 1.5 has_government = neutrality } modifier = { factor = 2 has_government = fascism } }
+		add_stability = -0.05
+		random_list = {
+			60 = { modifier = { add = 15 has_stability > 0.5 } modifier = { add = 10 check_variable = { dsa_emergency > 0 } } modifier = { add = -15 check_variable = { dsa_mv_industrial_unions > 49 } } if = { limit = { has_idea = dsa_general_strike_spirit } remove_ideas = dsa_general_strike_spirit } if = { limit = { has_idea = dsa_dual_power_spirit } remove_ideas = dsa_dual_power_spirit } subtract_from_variable = { var = dsa_mv_communist_left value = 20 } clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 } subtract_from_variable = { var = dsa_mv_industrial_unions value = 15 } clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 } add_popularity = { ideology = democratic popularity = -0.03 } dsa_movements_update_drift = yes log = "DSA-LOG [GetDateText] strike broken by the Guard in [ROOT.GetTag]" }
+			40 = { log = "DSA-LOG [GetDateText] strike Guard fails in [ROOT.GetTag]" country_event = { id = dsa_strike.2 days = 7 } }
+		}
+	}
+	option = {
+		name = dsa_strike.1.c
+		ai_chance = { base = 20 }
+		country_event = { id = dsa_strike.3 days = 30 }
+		log = "DSA-LOG [GetDateText] strike left alone in [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_strike.2
+	title = dsa_strike.2.t
+	desc = dsa_strike.2.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+	trigger = { NOT = { has_government = communism } }
+	immediate = { if = { limit = { has_idea = dsa_general_strike_spirit } remove_ideas = dsa_general_strike_spirit } add_timed_idea = { idea = dsa_dual_power_spirit days = 120 } log = "DSA-LOG [GetDateText] strike councils formed in [ROOT.GetTag]" }
+	option = {
+		name = dsa_strike.2.a
+		ai_chance = { base = 10 }
+		add_stability = -0.05
+		if = { limit = { has_idea = dsa_general_strike_spirit } remove_ideas = dsa_general_strike_spirit } if = { limit = { has_idea = dsa_dual_power_spirit } remove_ideas = dsa_dual_power_spirit } if = { limit = { communism < 0.3 } add_popularity = { ideology = communism popularity = 0.3 } } set_politics = { ruling_party = communism elections_allowed = no } add_timed_idea = { idea = dsa_council_government_spirit days = 730 } add_to_variable = { var = dsa_mv_communist_left value = 10 } clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 } dsa_movements_update_drift = yes dsa_agenda_after_seizure = yes every_neighbor_country = { limit = { dsa_is_state_nation = yes check_variable = { dsa_mv_industrial_unions > 29 } } add_to_variable = { var = dsa_mv_communist_left value = 5 } clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 } } log = "DSA-LOG [GetDateText] strike councils take power in [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_strike.2.b
+		ai_chance = { base = 40 modifier = { factor = 0.25 has_government = fascism } }
+		if = { limit = { has_idea = dsa_general_strike_spirit } remove_ideas = dsa_general_strike_spirit } if = { limit = { has_idea = dsa_dual_power_spirit } remove_ideas = dsa_dual_power_spirit } if = { limit = { has_idea = dsa_martial_law_spirit } remove_ideas = dsa_martial_law_spirit } if = { limit = { has_idea = dsa_rule_by_decree_spirit } remove_ideas = dsa_rule_by_decree_spirit } if = { limit = { has_idea = dsa_suspended_constitution_spirit } remove_ideas = dsa_suspended_constitution_spirit } set_variable = { var = dsa_emergency value = 0 } if = { limit = { has_elections = no } if = { limit = { has_government = democratic } set_politics = { ruling_party = democratic elections_allowed = yes } } if = { limit = { has_government = neutrality } set_politics = { ruling_party = neutrality elections_allowed = yes } } if = { limit = { has_government = fascism } set_politics = { ruling_party = fascism elections_allowed = yes } } } add_popularity = { ideology = communism popularity = 0.10 } add_popularity = { ideology = democratic popularity = 0.05 } add_to_variable = { var = dsa_mv_industrial_unions value = 5 } clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 } dsa_movements_update_drift = yes country_event = { id = dsa_politics.3 days = 30 } log = "DSA-LOG [GetDateText] strike government falls in [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_strike.2.c
+		ai_chance = { base = 50 modifier = { factor = 1.5 has_government = fascism } }
+		random_list = {
+			50 = { modifier = { add = 15 has_stability > 0.4 } modifier = { add = 10 check_variable = { dsa_emergency > 0 } } modifier = { add = -15 check_variable = { dsa_mv_communist_left > 49 } } if = { limit = { has_idea = dsa_general_strike_spirit } remove_ideas = dsa_general_strike_spirit } if = { limit = { has_idea = dsa_dual_power_spirit } remove_ideas = dsa_dual_power_spirit } subtract_from_variable = { var = dsa_mv_communist_left value = 30 } clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 } subtract_from_variable = { var = dsa_mv_industrial_unions value = 20 } clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 } add_stability = -0.15 add_war_support = 0.03 dsa_movements_update_drift = yes log = "DSA-LOG [GetDateText] strike councils crushed in [ROOT.GetTag]" }
+			50 = { add_stability = -0.10 if = { limit = { has_idea = dsa_general_strike_spirit } remove_ideas = dsa_general_strike_spirit } if = { limit = { has_idea = dsa_dual_power_spirit } remove_ideas = dsa_dual_power_spirit } if = { limit = { communism < 0.3 } add_popularity = { ideology = communism popularity = 0.3 } } set_politics = { ruling_party = communism elections_allowed = no } add_timed_idea = { idea = dsa_council_government_spirit days = 730 } add_to_variable = { var = dsa_mv_communist_left value = 10 } clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 } dsa_movements_update_drift = yes dsa_agenda_after_seizure = yes every_neighbor_country = { limit = { dsa_is_state_nation = yes check_variable = { dsa_mv_industrial_unions > 29 } } add_to_variable = { var = dsa_mv_communist_left value = 5 } clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 } } log = "DSA-LOG [GetDateText] strike councils take power in [ROOT.GetTag]" }
+		}
+	}
+}
+
+country_event = {
+	id = dsa_strike.3
+	title = dsa_strike.3.t
+	desc = dsa_strike.3.d
+	picture = GFX_report_event_generic_strike
+	is_triggered_only = yes
+	trigger = { has_idea = dsa_general_strike_spirit }
+	option = {
+		name = dsa_strike.3.a
+		trigger = { has_political_power > 24 }
+		ai_chance = { base = 60 }
+		add_political_power = -25
+		if = { limit = { has_idea = dsa_general_strike_spirit } remove_ideas = dsa_general_strike_spirit } if = { limit = { has_idea = dsa_dual_power_spirit } remove_ideas = dsa_dual_power_spirit } add_to_variable = { var = dsa_mv_industrial_unions value = 10 } clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 } subtract_from_variable = { var = dsa_mv_communist_left value = 10 } clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 } subtract_from_variable = { var = dsa_mv_business_federation value = 10 } clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 } add_popularity = { ideology = democratic popularity = 0.03 } dsa_movements_update_drift = yes
+		log = "DSA-LOG [GetDateText] strike settled in [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_strike.3.b
+		ai_chance = { base = 40 }
+		random_list = {
+			50 = { if = { limit = { has_idea = dsa_general_strike_spirit } remove_ideas = dsa_general_strike_spirit } if = { limit = { has_idea = dsa_dual_power_spirit } remove_ideas = dsa_dual_power_spirit } subtract_from_variable = { var = dsa_mv_communist_left value = 10 } clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 } subtract_from_variable = { var = dsa_mv_industrial_unions value = 10 } clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 } dsa_movements_update_drift = yes log = "DSA-LOG [GetDateText] strike collapses in [ROOT.GetTag]" }
+			50 = { if = { limit = { check_variable = { dsa_mv_communist_left > 24 } } country_event = { id = dsa_strike.2 days = 7 } } else = { if = { limit = { has_idea = dsa_general_strike_spirit } remove_ideas = dsa_general_strike_spirit } if = { limit = { has_idea = dsa_dual_power_spirit } remove_ideas = dsa_dual_power_spirit } subtract_from_variable = { var = dsa_mv_communist_left value = 10 } clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 } subtract_from_variable = { var = dsa_mv_industrial_unions value = 10 } clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 } dsa_movements_update_drift = yes log = "DSA-LOG [GetDateText] strike collapses in [ROOT.GetTag]" } }
+		}
+	}
+}
