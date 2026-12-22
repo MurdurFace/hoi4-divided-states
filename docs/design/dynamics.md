@@ -220,7 +220,9 @@ the AI's `strength_ratio` weights little to go on and give states no reason to a
   dossier records it. The base game's 18 Guard divisions, which it places by corps area (Pennsylvania's 28th in
   Maryland, the 41st in California), are dropped. For a multi-state division (section 3.5) each state gets its own
   regiments, and the headquarters state's brigades carry the division's name. Coast artillery, engineers, tank
-  companies and naval militia are not modelled yet. Starting armies fall from 658 battalions to 455 and now differ:
+  companies and naval militia are not modelled yet. In 1.0.1 (untested in game) regiments no longer stand in
+  brigades of two, and every state also has one or two **invented** Local Militia units of two battalions (`[militia]` in the
+  data file), so nearly all start with three units or more: about 195 in all where there were about 98. In 0.5.0, starting armies fall from 658 battalions to 455 and now differ:
   Texas has 37, New York 41, Nevada and New Hampshire 2 each.
 - **Calling out the militia (built in 0.5.0, untested in game).** A Militia decision raises two militia divisions
   (poorly armed infantry) for manpower, political power and a year of "Militia Under Arms" (less stability and factory output, more war
@@ -228,6 +230,12 @@ the AI's `strength_ratio` weights little to go on and give states no reason to a
   the fourth observer run reached 153 militia divisions by mid-1938. Each neighbouring state is told and answers: raise its own militia,
   protest, or keep calm. This is the arms race: one state's muster gives its neighbours a reason to muster, and a
   state with more men on the line is likelier to press, hold and escalate its disputes.
+- **At the Capitol (built in 1.0.1, untested in game).** Three decisions for every state, from `data/capitol.toml` and
+  `tools/capitol.py`. Raise a Regiment: a half-equipped Guard Rifle Regiment at once for 3,500 men and 40, 70 or 110 political
+  power by the size of the army, every 90 days; it alarms nobody. Call for Volunteers: 3 men for each thousand people, from
+  2,000 to 20,000, for 25 political power and 4% war support. Address the Legislature: 75 political power for 4%
+  stability. The AI raises regiments only at war or in a standoff, up to 12 divisions and every 270 days, calls volunteers
+  only when out of men in a war, and goes to the legislature only when nearly out of political power.
 - **Regional units (0.6).** Named templates built from base-game unit types where a dossier supports them: the
   Texas Rangers as cavalry, mountain infantry in the Rockies, naval militia as marines on the coasts, Kentucky's
   mechanised cavalry (already built). Unlocked by "The Guard Answers to the State".

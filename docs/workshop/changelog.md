@@ -6,9 +6,16 @@ Paste the newest entry into the Workshop change notes box when uploading.
 
 - The Philippines are independent from the start. They were still a colony of the old United States, which holds no land,
   so a Japanese attack on Manila was a war on a country that no longer exists.
-- Focuses on the shared tree leave more behind. Twelve that paid a little political power or manpower once now give lasting
-  spirits: a state government that adds up to 15% political power, home companies that add up to 150 men a week, and
-  others for relief, open borders, balanced books and leading the region.
+- More units to command. Guard regiments stand alone under their 1936 numbers, not in pairs, and every state starts with
+  one or two small local militia units. Nearly every state now begins with three or more.
+- Three new decisions for every state, under At the Capitol: Raise a Regiment, Call for Volunteers and Address the Legislature.
+- Focuses leave more behind. 236 that paid a little political power, manpower or stability once now also give something
+  lasting: a state government that adds up to 15% political power, home companies that add up to 150 men a week, and others for
+  training, relief, building, farms, police and envoys. Some move a movement.
+- Proclaim a nation by conquest. Hold three fifths of a league's home regions and you can take its name without asking
+  anyone. It is slower than federating by consent, there is more unrest, and each region has to be won over before it is a core.
+- The Civil Rights movement grows and makes demands: the vote in eleven Southern states, work and equal service elsewhere.
+  Grant it, refuse it or suppress it, and live with the answer.
 
 ## 1.0.0 - the lower 48
 
