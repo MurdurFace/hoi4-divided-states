@@ -5,6 +5,7 @@ Reads:
   data/focus/*.toml        focus trees
   data/ideas/*.toml        national spirits
   data/events/*.toml       events
+  data/characters/*.toml   leaders, advisors and generals (tools/characters.py)
 Writes game script and localisation through the generator's emit(), and returns a list of problems.
 
 Game script inside the data files (rewards, triggers) is written as raw script; it is checked against the
@@ -121,6 +122,9 @@ class Content:
         self.idea_meta: dict[str, dict] = {}
         self.focus_branch: dict[str, str] = {}         # focus id -> its allow_branch script, for reachability checks
         self.tree_of: dict[str, set[str]] = {}         # tag -> the focuses in the tree it uses (hidden ones left out)
+        self.character_history: dict[str, list[str]] = {}   # tag -> recruit_character lines (tools/characters.py)
+        self.character_leader: set[str] = set()
+        self.known_characters: set[str] = set()        # tags whose starting leader comes from their characters file
 
     # ---------------------------------------------------------------- traits ----
 
@@ -367,6 +371,9 @@ class Content:
             for idea in re.findall(r"(?:add_ideas|remove_ideas|add_idea|remove_idea|has_idea)\s*=\s*(\w+)", f.get("reward", "")):
                 if idea not in self.known_ideas and idea not in LAW_IDEAS:
                     self.errors.append(f"{where}: {fid} uses idea {idea}, which is not defined in data/ideas")
+            for ch in re.findall(r"(?:recruit_character|retire_character|promote_character)\s*=\s*(\w+)", f.get("reward", "")):
+                if ch not in self.known_characters:
+                    self.errors.append(f"{where}: {fid} names unknown character {ch}")
             for ev in re.findall(r"id\s*=\s*([\w]+\.\d+)", f.get("reward", "")):
                 if ev not in self.known_events:
                     self.errors.append(f"{where}: {fid} fires event {ev}, which is not defined in data/events")
@@ -636,6 +643,8 @@ class Content:
         import movements
         movements.build(self)
         self.build_ideas()
+        import characters
+        characters.build(self)
         union = sorted({sid for tag, n in self.nations.items() if tag != "ALK" for sid in n["states"]})
         federal.build(self, union)
         import columbus

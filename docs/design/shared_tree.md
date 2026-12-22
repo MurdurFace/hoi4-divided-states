@@ -5,7 +5,8 @@ spirits in [data/ideas/shared.toml](../../data/ideas/shared.toml), bloc events i
 [data/events/blocs.toml](../../data/events/blocs.toml). Rules: [standards.md](../standards.md).
 
 Every state and Washington use this tree until they get a unique one. Its focuses are written as the game's shared
-focuses, so a state tree can keep whole branches of it: Texas is the first ([TEX_tree.md](TEX_tree.md), section 5).
+focuses, so a state tree can keep whole branches of it: Texas is the first ([TEX_tree.md](TEX_tree.md), section 5) and Louisiana the
+second ([LOU_tree.md](LOU_tree.md)).
 It has 76 focuses; any one state sees between about 60 and 70, because some branches only appear for states that
 have the matching trait.
 

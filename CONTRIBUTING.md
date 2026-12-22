@@ -22,6 +22,7 @@ Most of the mod is generated. Change the data or the tools, never the generated 
 | A nation's name, leader, politics, states | `data/nations.toml` | `mod/history/countries/` |
 | Blocs, tiers, traits | `data/blocs.toml` | `mod/common/scripted_*` |
 | Focus trees, spirits, events | `data/focus/`, `data/ideas/`, `data/events/` | `mod/common/national_focus/` and the like |
+| Leaders, advisors, generals | `data/characters/` | `mod/common/characters/` |
 | State splits | `data/splits.toml` | `mod/history/states/`, `mod/map/` |
 | Corrections to the inherited US forces | `data/forces.toml` | `mod/history/units/` |
 
