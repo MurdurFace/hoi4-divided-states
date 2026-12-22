@@ -59,25 +59,43 @@ ended those too.
 - **Open:** a few unexplained drops of 8 to 12 points in Washington's legitimacy in 1942 (no logged cause); the two-year
   settlement untested; whether a state in a great power's faction should fight in the American wars at all.
 
-## 0.8: Washington and its neighbours
+## 0.8: Washington and its neighbours (released 21 December 2026)
 
-- **Washington's own tree and nation** ([design/FED.md](design/FED.md)): the D.C. research dossier FED.md section 9
-  asks for; the three acts (Survive, Reassert, Reunion) with the succession crisis and its five paths; Federal Pay;
-  federal claims (federal property, appeals, retaliation); the autonomy ladder for Compact members; a short
-  Reconstruction tree after the proclamation, which builds on 0.7's admission by consent. Its leaders, advisors and
-  generals to the standards. FED.md's three open questions settled first.
-- **Foreign disputes with Mexico and Canada**, from 0.7's research: the mod's own war goals (the base game's target
-  the empty USA tag), Canada acting through Britain, and Mexico's Cárdenas-Calles struggle as the lore has it.
+Built on three branches and merged into `dev/0.8.0` on 21 December 2026:
+
+- **Washington's own tree and nation** ([design/FED.md](design/FED.md)): the succession crisis and its five paths,
+  the three acts, Federal Pay, federal claims, the autonomy ladder for Compact members and a short Reconstruction
+  tree, with real leaders, advisors, generals and admirals from a new D.C. dossier.
+- **Foreign disputes with Mexico and Canada** ([design/foreign.md](design/foreign.md)): fifteen disputes on the
+  mod's own war goals, Canada acting through Britain, and Mexico's Cárdenas-Calles civil war.
+- **Louisiana's tree** ([design/LOU_tree.md](design/LOU_tree.md)), with generic support for real characters.
+
+**Observer runs** (21 December 2026):
+
+| Run | To | What it found | Fixed |
+| --- | --- | --- | --- |
+| 0.8a | January 1943 | Washington stuck at 15 recognitions and never proclaimed; 16 errors from characters recruited outside the history files; few wars after 1940, the loser of a war waiting five years; the foreign disputes' log named no countries; Moseley could lead Washington and Georgia at once | Washington's envoys; the loser waits three years; every character recruited at start, with an arrival effect to give it its roles later; countries named in the log; Moseley serves one or the other |
+| 0.8b, first start | February 1936 | Six of the thirteen arrival effects rejected on loading | Written in the form the base game's own take |
+| 0.8b | January 1943 | No Divided States errors. Stimson's succession; the envoys brought in Arkansas and Montana and Washington proclaimed in September 1938; Maryland and Louisiana pressed their lost disputes again after three years; California won the first foreign dispute, against the Callista junta; Washington state's war on Idaho drew in both blocs and ended at the two-year limit, the settlement's first firing; Washington's falls in legitimacy came from its offers of admission | Offers of admission logged when made |
+
+Foreign nations join the American blocs through the base game's diplomacy (Mexico in the Compact, five in the
+Columbia Federation). Kept by decision; dynamics.md section 8 records the rule that would limit them to the Americas.
+
+**After 0.8b:** six regions changed hands by 1943 and no state was annexed or made a subject; Washington proclaimed
+in 1938 and did not reunify; the legitimacy falls left open in 0.7 are explained.
+
+**Moved to 0.9, not built in 0.8:**
+- **The secession movements and the Navajo** ([design/movements.md](design/movements.md), "Secession movements";
+  regions.md section 8). Target: zero to two secessions per observer run.
 - **Balance questions left by 0.6** (regions.md section 10, questions 4 and 5): extremist movements growing where
   they are out of power, so demands for power can happen; Washington's legitimacy pace against FED.md section 7's
-  targets (the AI reunifying in under 5 percent of games).
-- **Louisiana's tree** (the Long machine and Share Our Wealth): merged into `dev/0.8.0`, design in
-  [design/LOU_tree.md](design/LOU_tree.md), with generic character support for real leaders, advisors and generals.
-- **The secession movements and the Navajo**, moved from 0.7, where they were designed but never built
-  ([design/movements.md](design/movements.md), "Secession movements"; regions.md section 8). Target: zero to two
-  secessions per observer run.
+  targets.
 
 ## 0.9: people and politics
+
+Six branches merged into `dev/0.9.0` on 21 December 2026 (characters, events, the left's road and movements in
+politics, bloc charters, Georgia's tree, Ohio's tree), none tested in game yet. Still to build: the secession
+movements and the balance questions moved from 0.8, and the last four governor portraits.
 
 - **Real leaders after a change of government**, for every state and ideology, from the dossiers (standards section
   8). Today the game invents them. This is the largest research task left: leaders, about six advisors and three to

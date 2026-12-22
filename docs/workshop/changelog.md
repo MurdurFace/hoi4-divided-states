@@ -75,7 +75,7 @@ Paste the newest entry into the Workshop change notes box when uploading.
 - Six Ohio events: the Akron sit-down, the Black Legion exposed, the Great Lakes Exposition, the November 1936
   election, the 1937 flood and Little Steel. Ohio starts with a fourth spirit, The Night Riders of Lima.
 
-## 0.8.0 (draft, untested)
+## 0.8.0 - Washington and its neighbours
 
 - Louisiana has its own focus tree, the second state to leave the shared one. Huey Long, back from the Capitol
   corridor, rules through his machine, and four paths follow: the Kingfish's Commonwealth with its boards, its
@@ -90,7 +90,6 @@ Paste the newest entry into the Workshop change notes box when uploading.
   air. Any nation can now be given real characters the same way.
 - Six Louisiana events: the January 1936 ticket, Governor Allen's death, Smith's bid for the clubs, the fall of
   Mayor Walmsley, the 1937 flood and the Square Deal's return.
-
 - Washington has its own focus tree and its own people. Acting President Charles Curtis dies on 8 February 1936,
   and the succession decides the path: Henry Stimson by the Succession Act of 1886, Chief Justice Hughes at the head
   of a caretaker council, General Craig's military administration, the veterans' and federal workers' councils, or
@@ -132,6 +131,7 @@ Paste the newest entry into the Workshop change notes box when uploading.
 - Washington's envoys now ask one state that has not recognised it to do so, which it answers by its agenda. In 0.7
   Washington could wait years for the sixteenth recognition it needs to proclaim the Union.
 - The loser of a dispute war can press it again after three years, not five.
+- Characters who arrive during the game (Stimson, Hughes, MacArthur and the others) now arrive the way the base game brings in its own, so their roles are no longer lost.
 
 ## 0.7.0 - the regional map, consolidation and Texas
 
