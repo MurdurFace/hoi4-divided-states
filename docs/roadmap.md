@@ -143,6 +143,10 @@ was annexed in 0.9e is still unexplained; the new log line should show it next t
   machine politics, inherited federal installations), so other states gain them too.
 - An observer run with the two largest states on their own trees, to check that no tier 1 state runs away.
 
+**Status:** New York's tree and the shared machine politics mechanic are built on `claude/dev-0-10-nyk-tree-09bf69`
+([design/NYK_tree.md](design/NYK_tree.md), [design/machines.md](design/machines.md)), not yet merged or tested in
+game.
+
 ## 0.11: the Great Lakes
 
 - **Illinois's and Michigan's trees**: Chicago and downstate, the Black Legion, the auto plants, the Upper
