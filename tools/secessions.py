@@ -386,13 +386,19 @@ def build(c) -> None:
                     "\t\ticon = generic_prepare_civil_war",
                     f"\t\tallowed = {{ tag = {host} }}",
                     f"\t\tvisible = {{ has_country_flag = {flag(mid, 'lost')} country_exists = {tag} {tag} = {{ owns_state = {sid} }} }}",
-                    f"\t\tavailable = {{ NOT = {{ has_country_flag = {flag(mid, 'lost_recent')} }} NOT = {{ has_war_with = {tag} }} }}",
+                    f"\t\tavailable = {{ NOT = {{ has_country_flag = {flag(mid, 'lost_recent')} }} NOT = {{ has_war_with = {tag} }} NOT = {{ is_in_faction_with = {tag} }} }}",
                     f"\t\tcost = {s['reclaim_cost']}",
                     "\t\tfire_only_once = no",
                     "\t\tdays_re_enable = 365",
                     "\t\tcomplete_effect = {",
-                    f"\t\t\tcreate_wargoal = {{ type = take_state_focus target = {tag} generator = {{ {sid} }} expire = 365 }}",
-                    f"\t\t\t{log(f'{mid} {host} prepares to reclaim {sid}')}",
+                    # The AI never used the war goal: in the 0.10a run Illinois paid for one on Egypt four times and never
+                    # went to war. Now an AI host goes to war at once, and the war ends as a rising does (above).
+                    f"\t\t\tif = {{ limit = {{ is_ai = yes }} set_country_flag = {flag(mid, 'rising')} "
+                    f"set_country_flag = {{ flag = {flag(mid, 'rising_young')} value = 1 days = {s['rising_hold_days']} }} "
+                    f"declare_war_on = {{ target = {tag} type = take_state_focus generator = {{ {sid} }} }} "
+                    f"{log(f'{mid} {host} goes to war to reclaim {sid}')} }}",
+                    f"\t\t\telse = {{ create_wargoal = {{ type = take_state_focus target = {tag} generator = {{ {sid} }} expire = 365 }} "
+                    f"{log(f'{mid} {host} prepares to reclaim {sid}')} }}",
                     "\t\t}",
                     f"\t\tai_will_do = {{ base = 0 modifier = {{ add = 2 strength_ratio = {{ tag = {tag} ratio > 3 }} }} "
                     f"modifier = {{ factor = 0 has_war = yes }} }}",

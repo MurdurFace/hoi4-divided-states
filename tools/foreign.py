@@ -505,7 +505,9 @@ def build(c) -> None:
                     title, desc = (f"Settle It by Force: {name_}",
                                    f"The standoff has gone on long enough. After {s['truce_days']} days of war we will be offered terms; "
                                    f"a side close to collapse may concede the dispute.")
-                    extra = ""
+                    # Not by a power that is already falling: in the 0.10a run a Mexican faction losing its civil war
+                    # went to war over the Chamizal and conceded it two days later.
+                    extra = "NOT = { surrender_progress > 0.1 }"
                     weight = (f"base = 4 modifier = {{ factor = 2 {strong} }} modifier = {{ factor = 0 {weak} }} "
                               f"modifier = {{ factor = 0.1 has_war = yes }} {mood_bold}")
                 faction = (f"NOT = {{ {any_foe(did, 'is_in_faction_with = ROOT')} }}" if side == "S" else f"NOT = {{ is_in_faction_with = {S} }}")

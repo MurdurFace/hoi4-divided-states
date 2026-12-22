@@ -294,6 +294,10 @@ def build(c, union_states: list[int]) -> None:
                      "\toption = {", f"\t\tname = {p}_compact.3.a",
                      "\t\tai_chance = { base = 2 modifier = { add = 58 has_country_flag = dsa_agenda_restore } "
                      "modifier = { add = 15 OR = { has_country_flag = dsa_agenda_survive has_country_flag = dsa_agenda_join_bloc } } "
+                     # Years in the Compact and a giant next door (tools/federation.py). In the 0.10a run Washington held
+                     # 100 legitimacy for years and admitted three states in nine.
+                     f"modifier = {{ add = 15 date > 1940.1.1 is_in_faction_with = {FED} }} "
+                     f"modifier = {{ factor = 2 has_country_flag = {p}_threatened }} "
                      "modifier = { factor = 2 has_stability < 0.3 } }",
                      f'\t\tlog = "DSA-LOG [GetDateText] admitted to the Union [ROOT.GetTag]"',
                      f"\t\t{FED} = {{ annex_country = {{ target = ROOT transfer_troops = yes }} }}", "\t}",
@@ -312,6 +316,7 @@ def build(c, union_states: list[int]) -> None:
         "modifier = { factor = 2 OR = { has_country_flag = dsa_agenda_survive has_country_flag = dsa_agenda_join_bloc } } "
         f"modifier = {{ factor = 1.5 {FED} = {{ check_variable = {{ {p}_fed_legitimacy > 79 }} }} }} "
         f"modifier = {{ factor = 1.5 any_neighbor_country = {{ is_in_faction_with = {FED} }} }} "
+        f"modifier = {{ factor = 1.5 has_country_flag = {p}_threatened }} "
         f"modifier = {{ factor = 0.3 has_country_flag = {p}_rejects_washington }} }}",
         f'\t\tlog = "DSA-LOG [GetDateText] recognised Washington after its envoys [ROOT.GetTag]"',
         f"\t\tif = {{ limit = {{ has_country_flag = {p}_rejects_washington }} clr_country_flag = {p}_rejects_washington "

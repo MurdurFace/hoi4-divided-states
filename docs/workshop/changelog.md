@@ -44,6 +44,10 @@ inside its tree. Twenty-four states and Washington now have one.
   often and it starves. Inquiries, merit rules and indictments can break it.
 - Inherited federal installations. Twenty-nine navy yards, arsenals, army posts, depots and air fields that Washington
   could no longer pay for. Reopen one for an upkeep, lay it up when the budget is short, or strip it for good.
+- Leagues that become nations. From 1940 a league's leader can propose one nation to its members, and each answers for
+  itself. Those that enter take the league's name. A league can also reopen its conference to its neighbours.
+- Giants. When a state has taken three regions or more, the weaker states near it look for a league, turn to Washington
+  or arm. It applies to players and the AI alike.
 - Compacts between neighbours. Many trees can offer a neighbour a settlement of an old quarrel, and the neighbour's
   government decides. A signed compact now also ends any standoff or claim over it.
 
@@ -54,6 +58,8 @@ inside its tree. Twenty-four states and Washington now have one.
   Rhode Island two more, and the Navajo gain three advisors.
 - Texas has named leaders, advisors, generals and dated events.
 - A state with its own tree that changes government by election or coup now gets one of its own people as leader.
+- An AI state now goes to war to reclaim a region that seceded, once it is strong enough.
+- Fixed: an AI state that capitulated could stop taking focuses for good.
 - The AI of states with their own trees now leans towards industry. In 0.9 those states grew about half as fast as the rest.
 
 ## 0.9.0 - people and politics

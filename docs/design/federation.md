@@ -1,0 +1,89 @@
+# Federations and giants
+
+Status: **built for 0.10 on 22 December 2026, untested in game.** Data in [data/federation.toml](../../data/federation.toml),
+generator in `tools/federation.py`, spirits in `data/ideas/federation.toml`.
+
+## 1. The problem
+
+In the 0.10a observer run (1936 to January 1945) the map settled early. States went to war over disputes seven times in
+1937, four in 1938, two in 1939 and once in 1940 to 1943. Seven states disappeared, none after June 1942, and 43 of the
+lower 48's 50 nations were still there in 1945. Eight league leaders led a league of one for most of the 1940s.
+Washington stood near 100 legitimacy for years and admitted three states.
+
+For a player that is an empty board: a state that keeps growing meets some forty small neighbours that have stopped.
+More late wars would hand it weaker targets. So the AI states consolidate by consent, and answer a state that outgrows
+them.
+
+## 2. Rules
+
+- **Consent.** A state enters a federation because it accepts. A human player always answers for their own state.
+- **Conditions a player can see.** A charter, a year in the league, compatible governments, opinion, and a giant next
+  door that is on the map. No hidden count.
+- **The same for everyone.** Nothing asks whether the giant is a human or an AI.
+- **Refusal is normal.** Regions keep their character because many states stay out.
+- **Base game only** (standards section 13, point 3).
+
+## 3. Leagues that become nations
+
+From 1940 the leader of a league with a charter ([blocs.md](blocs.md#bloc-charters-09)) can **Propose One Nation** (100
+political power, once a year, at peace). Every member that has been in the league a year, is at peace and has a
+compatible government is asked. Elected and traditional governments can live under one constitution; fascist and communist ones only
+with their own kind.
+
+Each member can:
+- **Enter.** The leader annexes it, with its troops, and gains cores on its core regions. The first to enter gives the
+  leader the league's name as a nation (the Columbia Federation, the Hudson Commonwealth). Each entry costs the leader
+  3% stability and starts a year of the Federal Convention (less political power, a little unity).
+- **Refuse.** It is not asked again for 540 days.
+- **Leave the league**, paying the exit cost of every article. A state that fears a giant does not.
+
+The AI enters more readily if it joins leagues or looks for shelter by nature, likes the leader, values the charter's
+articles, is unstable, or fears a giant (two and a half times). It is reluctant if it is strong (tiers 1 and 2), means to expand or
+build its own league, dislikes the leader, or if the leader is itself a giant.
+
+**Reopening the conference.** From 1938 a leader can invite the free states on its league's borders once a year (50
+political power), and also leagues of one, which dissolve if their leader accepts. This is what the lone leaders lacked.
+
+Washington has no charter and does not use this. It admits states by its own ladder (dynamics.md section 12.4), now
+every 270 days rather than a year, and a state in the Compact after 1940, or one that fears a giant, accepts more often.
+
+The leader keeps its own flag under the new name until a federation has one of its own.
+
+## 4. A giant among the states
+
+A **giant** holds at least three more regions than it started with, counted from the map each month. It stops being one
+if it loses them. A state is **threatened** when a giant outside its league, with an army half as strong again as its own, is its
+neighbour or its neighbour's neighbour. A state that recognises Washington does not fear Washington, which grows only
+by consent.
+
+A threatened state:
+- gets an event, at most every two years: ask the nearest league in, recognise Washington, guarantee threatened
+  neighbours (league leaders), or dig in for a year (+10% core defence, war support, dearer goods);
+- accepts league invitations, federation and admission to the Union more readily;
+- as an AI, builds more infantry and turns against the giant.
+
+A federation can become a giant too, so one federation gives its neighbours a reason for the next.
+
+## 5. Lost regions
+
+A host that let a region secede could buy a war goal to reclaim it, but the AI never used one: Illinois paid four times
+for Egypt in the 0.10a run. An AI host three times as strong and at peace now goes to war when it takes the decision,
+and the war ends as a rising does. A player still gets the war goal.
+
+## 6. Targets for the observer runs
+
+| Target | Runs |
+| --- | --- |
+| Two to fourteen states enter a federation by 1945 | most |
+| Fifteen to thirty-two of the lower 48's nations left in 1945 | most |
+| No state holds a quarter of the lower 48 by 1945 | most |
+
+If the map empties too fast, lower the base weight for entering (`dsa_federation.1.a` in `tools/federation.py`) or
+raise `declined_days`. If nothing federates, look first at whether leaders have the 100 political power.
+
+What an observer run cannot show is whether this holds back a player. That needs a game played to win.
+
+## 7. Open
+
+- Flags for the federations.
+- Whether a federation should be able to break up again. Today it cannot.
