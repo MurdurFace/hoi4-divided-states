@@ -407,6 +407,12 @@ built yet: "seek a patron".
   the proclaimer's faction, or refuse, which gives both a `topple_government` war goal on the other. Not built:
   arbitration by Columbus.
 
+  Since 0.9 Ohio's own tree ([OHI_tree.md](OHI_tree.md) section 2.8) begins the Restoration with its root focus,
+  Proclaim the Columbus Restoration (same date and agenda; the decision is no longer generated while
+  `begin_focus` is set in data/columbus.toml), and feeds legitimacy through the Fifth Corps Area, a convention and
+  envoys whose offer the valley states accept or refuse. Its Concord of the Restorations, if Washington accepts,
+  inclines both restorations to merge rather than fight in the two-Union crisis.
+
 ## 8. Blocs that break
 
 Build [blocs.md](blocs.md) section 5's fault lines on top of disputes: a dispute between two members of the same

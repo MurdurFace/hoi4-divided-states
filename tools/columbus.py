@@ -1,12 +1,13 @@
 """Ohio's Columbus Restoration (docs/design/dynamics.md section 7), from data/columbus.toml.
 
-A rival road back to the Union. Ohio proclaims the Restoration by decision, then carries its own legitimacy (variable
-dsa_col_legitimacy, 0 to 100), raised each month, by its decisions and by recognitions. States recognise Columbus by
-decision, and a state that recognises one restoration cannot recognise the other. At the compact threshold Ohio
-convenes the Columbus Compact (or invites into the faction it already leads); at the proclamation threshold, with
-enough members or states, it proclaims a restored Union under its own name, without Washington's claim on every
-state. When either restoration proclaims while the other stands, the other must submit or refuse, and refusing
-gives both a war goal on the other.
+A rival road back to the Union. Ohio proclaims the Restoration (by its focus tree's root focus when data/columbus.toml
+names begin_focus, otherwise by decision; both run the scripted effect dsa_col_begin), then carries its own legitimacy
+(variable dsa_col_legitimacy, 0 to 100), raised each month, by its decisions and by recognitions. States recognise
+Columbus by decision (or by accepting Ohio's envoys; both run dsa_col_recognise), and a state that recognises one
+restoration cannot recognise the other. At the compact threshold Ohio convenes the Columbus Compact (or invites into
+the faction it already leads); at the proclamation threshold, with enough members or states, it proclaims a restored
+Union under its own name, without Washington's claim on every state. When either restoration proclaims while the other
+stands, the other must submit or refuse, and refusing gives both a war goal on the other.
 """
 from __future__ import annotations
 
@@ -32,6 +33,7 @@ def build(c) -> None:
     union = f"{p.upper()}_COLUMBUS_UNION"
     compact = f"{p.upper()}_COLUMBUS_COMPACT"
     fed = FED in c.nations
+    concord = f"{p}_restorations_concord"
 
     def log(what: str) -> str:
         return f'log = "DSA-LOG [GetDateText] {what}"'
@@ -59,20 +61,29 @@ def build(c) -> None:
               f'{s["proclaim_members"]} members or {s["proclaim_states"]} states held, we can proclaim the Union restored in Columbus."']
     dec = [f"{cat} = {{"]
     start = f"{p}_col_begin"
-    dec += [f"\t{start} = {{", "\t\ticon = generic_form_nation", f"\t\tallowed = {{ tag = {OHI} }}",
-            f"\t\tvisible = {{ NOT = {{ has_country_flag = {begun} }} }}",
-            f"\t\tavailable = {{ date > {s['begin_after']} has_country_flag = dsa_agenda_restore }}",
-            f"\t\tcost = {s['begin_cost']}", "\t\tfire_only_once = yes",
-            "\t\tcomplete_effect = {", f"\t\t\tset_country_flag = {begun}",
-            f"\t\t\tset_variable = {{ var = {legit} value = {s['start']} }}",
-            f"\t\t\tif = {{ limit = {{ has_country_flag = {p}_recognises_washington }} clr_country_flag = {p}_recognises_washington "
-            f"{p}_fed_rejected = yes }}" if fed else "",
-            f"\t\t\t{log('Columbus Restoration begun by [ROOT.GetTag]')}", "\t\t}",
-            "\t\tai_will_do = { base = 10 }", "\t}"]
-    c.loc += [f' {start}: "Proclaim the Columbus Restoration"',
-              f' {start}_desc: "Washington is a city in Maryland run by caretakers. Ohio will keep the Union\'s forms alive '
-              f'in Columbus: its laws, its courts and its constitution, written again by the states. Any recognition we gave '
-              f'Washington ends."']
+    # Beginning the Restoration, and a state recognising it, are scripted effects, so Ohio's focus tree
+    # (data/focus/OHI.toml) and its offer events can run them as the decisions do.
+    begin_eff = " ".join([f"set_country_flag = {begun}", f"set_variable = {{ var = {legit} value = {s['start']} }}",
+                          f"if = {{ limit = {{ has_country_flag = {p}_recognises_washington }} clr_country_flag = {p}_recognises_washington "
+                          f"{p}_fed_rejected = yes }}" if fed else "", log("Columbus Restoration begun by [ROOT.GetTag]")])
+    deny = (f"if = {{ limit = {{ country_exists = {FED} }} {FED} = {{ add_to_variable = {{ var = {p}_fed_legitimacy "
+            f"value = {s['fed_denied']} }} clamp_variable = {{ var = {p}_fed_legitimacy min = 0 max = 100 }} }} }}") if fed else ""
+    recognise_eff = " ".join([f"set_country_flag = {rec}", add(s["recognised"]), deny, log("recognised Columbus [ROOT.GetTag]")])
+    effects = f"{start} = {{\n\t{begin_eff}\n}}\n{p}_col_recognise = {{\n\t{recognise_eff}\n}}\n"
+    c.emit(f"common/scripted_effects/{p}_columbus_effects.txt", effects)
+    c.check_script(effects, "tools/columbus.py scripted effects")
+    # With begin_focus set, a focus begins the Restoration and the decision is not generated.
+    if not s.get("begin_focus"):
+        dec += [f"\t{start}_decision = {{", "\t\ticon = generic_form_nation", f"\t\tallowed = {{ tag = {OHI} }}",
+                f"\t\tvisible = {{ NOT = {{ has_country_flag = {begun} }} }}",
+                f"\t\tavailable = {{ date > {s['begin_after']} has_country_flag = dsa_agenda_restore }}",
+                f"\t\tcost = {s['begin_cost']}", "\t\tfire_only_once = yes",
+                "\t\tcomplete_effect = {", f"\t\t\t{start} = yes", "\t\t}",
+                "\t\tai_will_do = { base = 10 }", "\t}"]
+        c.loc += [f' {start}_decision: "Proclaim the Columbus Restoration"',
+                  f' {start}_decision_desc: "Washington is a city in Maryland run by caretakers. Ohio will keep the Union\'s forms alive '
+                  f'in Columbus: its laws, its courts and its constitution, written again by the states. Any recognition we gave '
+                  f'Washington ends."']
     for d in decisions:
         did = f"{p}_col_{d['id']}"
         dec += [f"\t{did} = {{", f"\t\ticon = {d['icon']}", f"\t\tallowed = {{ tag = {OHI} }}",
@@ -131,14 +142,11 @@ def build(c) -> None:
     valley = sorted(t for t, n in c.blocs["nations"].items() if home and n.get("home") == home and t != OHI and t in c.nations)
     valley_or = "OR = { " + " ".join(f"tag = {t}" for t in valley) + " }" if valley else "always = no"
     sdec = f"{p}_recognise_columbus_decision"
-    deny = (f"if = {{ limit = {{ country_exists = {FED} }} {FED} = {{ add_to_variable = {{ var = {p}_fed_legitimacy "
-            f"value = {s['fed_denied']} }} clamp_variable = {{ var = {p}_fed_legitimacy min = 0 max = 100 }} }} }}") if fed else ""
     sd = [f"{scat} = {{", f"\t{sdec} = {{", "\t\ticon = generic_political_discourse",
           f"\t\tvisible = {{ NOT = {{ has_country_flag = {rec} }} }}",
           f"\t\tavailable = {{ NOT = {{ has_country_flag = {p}_recognises_washington }} }}",
           f"\t\tcost = {s['recognise_cost']}", "\t\tfire_only_once = no", "\t\tcomplete_effect = {",
-          f"\t\t\tset_country_flag = {rec}", f"\t\t\t{add(s['recognised'])}", f"\t\t\t{deny}",
-          f"\t\t\t{log('recognised Columbus [ROOT.GetTag]')}", "\t\t}",
+          f"\t\t\t{p}_col_recognise = yes", "\t\t}",
           # Like the Washington decision: a weight only for a reason (the AI takes anything weighted above zero).
           f"\t\tai_will_do = {{ base = 0 modifier = {{ add = 3 {valley_or} NOT = {{ has_country_flag = dsa_agenda_expand }} }} "
           f"modifier = {{ add = 2 has_country_flag = {p}_pressed_upon is_neighbor_of = {OHI} }} "
@@ -173,10 +181,12 @@ def build(c) -> None:
               ["base = 40"]]),
           event(2, "GFX_report_event_generic_parliament", [["base = 1"]]),
           event(3, "GFX_report_event_generic_parliament", [
-              ["base = 20 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.5 } }", submit,
+              # The Concord of the Restorations (Ohio's tree) inclines both sides to merge; a player still decides.
+              [f"base = 20 modifier = {{ factor = 3 strength_ratio = {{ tag = FROM ratio < 0.5 }} }} "
+               f"modifier = {{ factor = 10 has_global_flag = {concord} }}", submit,
                "FROM = { add_to_faction = ROOT }", f"if = {{ limit = {{ tag = {OHI} }} clr_country_flag = {begun} }}",
                log("submitted to the other restoration [ROOT.GetTag]")],
-              ["base = 40", "create_wargoal = { type = topple_government target = FROM }",
+              [f"base = 40 modifier = {{ factor = 0.1 has_global_flag = {concord} }}", "create_wargoal = { type = topple_government target = FROM }",
                "FROM = { create_wargoal = { type = topple_government target = ROOT } }",
                log("refused the other restoration [ROOT.GetTag]")]])]
     text = "\n".join(ev)
