@@ -4,115 +4,45 @@ Paste the newest entry into the Workshop change notes box when uploading.
 
 ## 0.9.0 - people and politics
 
-- Historical events for every state without a tree of its own: 245 events across 44 states, from each dossier's
-  timeline and written for a state that now stands alone. The Black Legion's murder of Charles Poole, the Flint
-  sit-down, the St. Patrick's Day flood at Pittsburgh, Memorial Day at Republic Steel, the Lakehurst fire, the
-  Scottsboro compromise, Colorado's martial law on the New Mexico border (New Mexico answers), the 1938 hurricane
-  and many more, each with choices that cost something. Movement strength shifts are shown in the tooltip.
-- Bloc charters. A state that convenes its regional league now holds a charter convention first and adopts two
-  articles: a customs union, a joint Guard command, a shared currency or mutual defence. Each helps the members and
-  binds them: cheaper goods but no toll at the border, a better-trained Guard under another state's staff, sound
-  money with the founder's bank setting the terms, a defender who will not follow a war of your own choosing. The
-  invitations go out after the charter, and each state weighs the articles: small states want a market and a
-  defender, expanders refuse to hand over their Guard, farm-debtor states distrust a creditor's currency. Leaving an
-  article costs: a trade cut-off, a currency crisis, withdrawn staff officers or broken faith. Founders can add a
-  third article once four states have signed, or repeal one, and the Union Compact keeps its own Articles.
-- Two more ways for a bloc to break. A larger neighbour courts the members of a smaller league (New York courting
-  Connecticut, Illinois courting Wisconsin), and the league's leader must buy them back or let them go. And a bloc
-  leader asks members producing the same oil, steel or ore to hold to a quota, as Texas's proration did after 1931;
-  a member that refuses leaves the leader to tolerate it or throw it out.
-- The left has its own road to power. In fourteen states with a strike on record, from Minneapolis, Toledo and San
-  Francisco to the textile towns of 1934, strong unions, a hungry winter and a shaken government can bring a general
-  strike. Arbitrate, send in the Guard or stand aside; a strike that can be neither settled nor broken becomes the
-  councils, and then the government hands over, resigns for an early election, or tries to crush them.
-- The shared tree's political paths draw on the movements: a strong movement opens its path even without a
-  majority, a dominant one can carry it to the end, and each path's rallying focus pays more where its movement is
-  strong.
-- Thirteen movement leaders can be appointed as advisors in their home states while their movement is strong
-  there, among them Father Coughlin, Dr Townsend, Upton Sinclair, Harry Bridges and Vincent Dunne, with William
-  Dudley Pelley and Gerald Winrod written as the agitators they were. Appointing one strengthens the movement.
-- Movements pull states towards blocs: Share Our Wealth towards Louisiana's league, Farmer-Labor towards the
-  Cooperative Commonwealth and Production for Use towards the Pacific Union, first in opinion and then in a call to
-  join.
-- Every state without its own tree now has real people: its 1936 governor, a real leader for each kind of
-  government it can plausibly turn to, advisors drawn from its bosses, editors, union men, clergy and businessmen,
-  and generals from its Guard and the Regular officers who came home. When an election, a coup, a movement's demand
-  or a political focus changes the government, the state's own leader for the new party takes office. Where history
-  offers no one (most often a fascist or communist), the game still names a leader of its own.
-- Georgia has its own focus tree, the third state to leave the shared one. Eugene Talmadge is in his last term,
-  ruling by proclamation with the Guard behind him, and four paths follow: Talmadge sets aside the third-term bar;
-  Russell's Regulars hold the primary, restore the treasurer and pay for Rivers's programme at home; the Black
-  Shirts, the Klan and General Moseley seize the Capitol, written as what they were; or Herndon's defenders, the mill
-  hands and the sharecroppers make a long, hard road to a commonwealth. Georgia must answer the mill towns two years
-  after the 1934 strike, with martial law or a textile board, and decide whether to open the ballot or entrench the
-  white primary. It can make Fort Benning its army school, build at Savannah and Candler Field, offer the Carolinas
-  and Tennessee a joint command for the 30th Division, and offer South Carolina a Savannah River Commission and
-  Tennessee a Chattanooga Compact, or press the 35th Parallel claim instead.
-- Georgia's leaders, advisors and generals are real people: Talmadge, Russell, Evans, Moseley and Herndon as leaders,
-  Rivers, George, Redwine, Woodruff, Dobbs, Arnall and others as advisors, Camp, Henry Russell, Hodges and Hunter in
-  the army and the air.
-- Six Georgia events: the Grass Roots Convention at Macon, the treasurer carried out of his office, the Gainesville
-  tornado, the end of Talmadge's term, the mills walking out again and the Herndon verdict, with the regents' purge
-  later in the decade.
-- Ohio has its own focus tree, built around the Columbus Restoration and its rivalry with Washington. Ohio now
-  proclaims the Restoration by a focus, then raises its legitimacy through the old Fifth Corps Area at Fort Hayes, a
-  convention at Columbus and envoys to Indiana, Kentucky and West Virginia, who decide whether to recognise it. Ohio
-  must choose between denying Washington's caretakers outright and offering Washington a Concord: if Washington
-  accepts, whichever restoration proclaims the Union first, the other is inclined to merge into it instead of going
-  to war. A charter, a common defence and, after the proclamation, the Restored Union and its old departments follow.
-- Four Ohio paths: John Bricker's Restoration with Taft's budget and Burton's Cleveland reformers; Jacob Coxey's
-  Buckeye Commonwealth of paper money and the north-west farm counties; the Black Legion's Night Riders, written
-  from the point of view of the people they drove out; and the Workers' Commonwealth of the unemployed leagues and
-  the sit-downs. Governor Davey's own record, the food tax, the pensions, the limousine and the scandals, sits beside
-  them, with the choice to unmask the Legion.
-- Where the Guard goes: Ohio recognises the unions, sets up a state labour board or takes the Little Steel way, and
-  the 1937 steel strike ends accordingly. Ohio also builds on Wright Field, the Buckeye Division and the Arsenal of
-  the Lakes, and either holds the Toledo Strip or offers Michigan a Lake Erie commission, which Michigan accepts or
-  refuses.
-- Ohio's leaders, advisors and generals are real people: Davey, Bricker, Coxey, Effinger and Williamson as leaders;
-  Taft, Burton, Donahey, Sawyer, Litchfield, Girdler, Kettering, Mortimer, Holly and Dalrymple as advisors; Marx,
-  Robins, LeMay and Orville Wright in the staff; Hard, Light, Beightler and Eichelberger as generals.
-- Six Ohio events: the Akron sit-down, the Black Legion exposed, the Great Lakes Exposition, the November 1936
-  election, the 1937 flood and Little Steel. Ohio starts with a fourth spirit, The Night Riders of Lima.
-- Washington can invite an ordinary member of a regional league to the Union Compact; a state that accepts leaves
-  its league and pays for any charter articles it leaves behind. A league's leader cannot be asked.
-- South Carolina's governor, Olin Johnston, and Arizona's, B. B. Moeur, now have their portraits, from
-  public-domain photographs (a Harris & Ewing portrait and Who's Who in Arizona, 1913). Connecticut's Wilbur Cross is
-  the only starting governor still without one: no free photograph of him has been found.
-- Secession movements. Six regions can leave their states: Absaroka (northern Wyoming, with the Black Hills
-  following), Jefferson (the Siskiyou counties of Oregon and California), Sequoyah (the Cherokee and Creek country of
-  Oklahoma, reviving the 1905 constitution), the Range (Minnesota's iron country, a Communist commonwealth at Duluth),
-  Egypt (southern Illinois against Chicago) and the Free City of New York. Each movement grows where its state is
-  failing it: the slump, a shaken government, war, rule by the Guard, a lost dispute, and its own grievance, such as
-  Chicago's organisation taking Springfield or upstate stripping the city's home rule. Make concessions or crack down
-  in the Movements decisions; once a movement is strong it demands home rule or a state of its own. Grant home rule,
-  let the region go, or refuse, and a movement refused when it is strong enough rises in arms. A lost region becomes a
-  new nation under the people who led the real movements (Swickard, Gable or Judge Childs, Roley Canard, Stelle,
-  La Guardia), and its old state can prepare to take it back a year later. A player's region never leaves without the
-  player's choice.
-- The Navajo Nation is playable from the start: Navajo Country and the Eastern Navajo, cut from the reservation
-  provinces of Arizona and New Mexico, under Thomas Dodge's Tribal Council. It starts with a failing range, a council
-  the Interior Department created and the oil leases at Shiprock, and the Dodges, J. C. Morgan and Henry Taliman as
-  its people.
-- Wyoming's, South Dakota's, Oregon's and California's history events for Absaroka and Jefferson now strengthen or
-  weaken those movements.
-- Balance: a state answering a claim gives it up, or pulls its Guard back from a standoff, about half as often,
-  so more disputes come to a war. Joining the Union Compact adds 2 legitimacy instead of 4, and members of a
-  regional league are half as keen to leave it for the Compact. Movements demand power at 60, and the far right
-  and the Communist left at 45, so a strong movement can now press for power.
-- A state can no longer settle a dispute by force while the other side is fighting another war. The game folded
-  such a war into the one already under way, so the attacker found itself at war with a whole bloc and the dispute
-  closed with nothing decided.
-- Proclaiming the restored Union costs 50 political power instead of 100. Washington's AI never saved 100, and in one
-  test it qualified in 1938 and had still not proclaimed by late 1941.
-- A war between states that joins the world war, such as one with a state in the Axis, now ends like any other war
-  between states: after a stalemate, at the two-year limit or when a side capitulates. Before, the states stayed at
-  war until the world war ended.
-- The war between Washington and Ohio's Columbus Restoration now ends with the loser annexed. If Ohio wins, its
-  Union takes Washington's place, with a claim to every state of the old Union. A quiet front no longer ends that
-  war in a white peace after six months; it runs until one side collapses, or for two years at most.
-- A state that is overrun in a war with another state is now annexed: when the winner holds its capital and more
-  than half its regions, and it has three regions or fewer. A state that loses a border war only loses the dispute. This replaces the count of defeats since 1940 that offered subjection and annexation.
+- Real people for every state: its 1936 governor, a real leader for each kind of government it can turn to, and
+  advisors and generals from its own bosses, editors, union men, clergy, Guard and Regular officers. When the
+  government changes, the state's own leader for the new party takes office.
+- 245 historical events across 44 states, from each state's timeline: the Black Legion's murder of Charles Poole,
+  the Flint sit-down, the St. Patrick's Day flood at Pittsburgh, Memorial Day at Republic Steel, the Lakehurst fire,
+  the 1938 hurricane and many more, each with choices that cost something.
+- Georgia has its own focus tree. Talmadge rules by proclamation in his last term, and four paths follow: Talmadge
+  sets aside the third-term bar, Russell's Regulars hold the primary, the Black Shirts and General Moseley seize the
+  Capitol, or Herndon's defenders and the mill hands take the long road to a commonwealth. Real leaders, advisors and
+  generals, and six events.
+- Ohio has its own focus tree, built around the Columbus Restoration and its rivalry with Washington: Fort Hayes, a
+  convention at Columbus, envoys to Indiana, Kentucky and West Virginia, and a Concord that lets the two
+  restorations merge. Four paths (Bricker, Coxey, the Black Legion and the Workers' Commonwealth), Governor Davey's
+  own record, the 1937 steel strike, the Toledo Strip, real people and six events.
+- Six secession movements: Absaroka, Jefferson, Sequoyah, the Iron Range, Egypt and the Free City of New York. Each
+  grows where its state fails it. Make concessions or crack down; a strong movement demands home rule or a state of
+  its own, and one refused when strong rises in arms. A lost region becomes a new nation under the people who led the
+  real movement, and a player's region never leaves without the player's choice.
+- The Navajo Nation is playable from the start, under Thomas Dodge's Tribal Council.
+- The left has its own road to power: in fourteen states with a strike on record, a general strike that can be
+  neither settled nor broken becomes the councils, and the government hands over, calls an election or fights.
+- Movements in politics: a strong movement opens its political path, thirteen movement leaders (Coughlin, Townsend,
+  Sinclair, Bridges and others) can serve as advisors, and movements pull states towards the blocs that share them.
+- Bloc charters. A founder adopts two articles (a customs union, a joint Guard command, a shared currency or mutual
+  defence), and each state weighs them before joining. Blocs can also break when a larger neighbour courts their
+  members or a member refuses a production quota.
+- Washington can invite ordinary members of the regional leagues to the Union Compact, and proclaiming the restored
+  Union costs 50 political power instead of 100.
+- The war between Washington and Ohio's Columbus Restoration ends with the loser annexed; if Ohio wins, its Union
+  takes Washington's place. A quiet front no longer ends that war after six months; it runs to a collapse or for two
+  years at most.
+- A small state that is overrun in a war with another state (its capital and more than half its regions held, three
+  regions or fewer) is annexed. A state that loses a border war only loses the dispute. This replaces the count of
+  defeats since 1940.
+- Wars: a dispute can no longer be fought while the other side is in another war, a war between states that joins
+  the world war now ends like any other, and a dispute war is settled only once.
+- Balance: more disputes come to war, the Compact's pull is weaker, and movements demand power at 60 (45 for the far
+  right and the Communist left).
+- Portraits for Olin Johnston (South Carolina) and B. B. Moeur (Arizona).
 
 ## 0.8.1 - a focus tree fix
 
