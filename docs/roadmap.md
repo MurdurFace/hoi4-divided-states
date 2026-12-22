@@ -25,15 +25,39 @@ Built on four branches and merged into `dev/0.7.0` on 21 December 2026, none tes
 | Work | Branch | Design |
 | --- | --- | --- |
 | Large states split into regions; dispute stakes cut out of the map as regions | `claude/dev-0-7-0-8bfab5` | [design/regions.md](design/regions.md) |
-| Six secession movements (Absaroka, Jefferson, Sequoyah, Iron Range, Egypt, New York City); the Navajo as a nation; Native research | same | [design/movements.md](design/movements.md), regions.md section 8 |
+| Six secession movements (Absaroka, Jefferson, Sequoyah, Iron Range, Egypt, New York City) and the Navajo as a nation, designed only, not built; Native research | same | [design/movements.md](design/movements.md), regions.md section 8 |
 | Consolidation: wars settle disputes, defeat accumulates from 1940, the Compact stands aside from members' border wars, admission to the Union by consent | `claude/dev-0-7-consolidation-2c1237` | dynamics.md section 12 |
 | The first unique tree: Texas, and `shared_focus` support in the generator | `claude/dev-0-7-texas-tree-b7fce7` | design/TEX_tree.md |
 | Mexico and Canada research (dossiers and a foreign disputes design, nothing built) | `claude/dev-0-7-mexico-canada-f00503` | design/foreign.md |
 
-**To finish:** observer runs. **New targets:** zero to two secessions per run;
-some annexation or subjugation after 1940 but no state holding more than a quarter of the lower 48 by 1945; dispute
-wars still two to three a year; the Compact no longer turning border wars continental. Watch the world-war fronts
-between states in the Allies and the Axis, which the one-year limit does not cover.
+**Targets:** zero to two secessions per run; some annexation or subjugation after 1940 but no state holding more than a
+quarter of the lower 48 by 1945; dispute wars still two to three a year; the Compact no longer turning border wars
+continental; the world-war fronts between states in the Allies and the Axis kept in check.
+
+**Observer runs** (21 December 2026, all to 1942 to 1944, no Divided States errors in error.log):
+
+| Run | To | What it found | Fixed |
+| --- | --- | --- | --- |
+| 0.7a | March 1942 | Crashed on day one twice: a split region's air base sat outside it. Then wars ended with no result, and the Compact's leader changed to Oklahoma | Building sites kept inside their region; Washington takes back the Compact's lead monthly; dispute wars move territory on the lines as they stand |
+| 0.7b | November 1944 | Compact wars ended within days (Washington, as war leader, made the peace); readmission at the armistice failed; joiners got a fresh year, so the Compact was at war June 1941 to 1944 | Members leave the Compact for a dispute war and are readmitted once at peace; the war limit counts from the first declaration |
+| 0.7c | December 1944 | Everything above working: readmission, Washington's lead, the stalemate peace, the AI-only capitulation guard, and three states made subjects (Michigan, Idaho, Kentucky) | Readmissions now logged |
+
+Wars outside the disputes now end, while no player is in them, on stalemate after six months or on the lines as
+they stand after two years (the second never fired in 0.7c), and a capitulation is a white peace. The Compact backs
+members' wars outside the disputes, attacking or defending, by design. In 0.7c each such war ended within about three
+months; Indiana in the Allies and Kentucky in the Axis fought each other and the Pacific Union, and the stalemate peace
+ended those too.
+
+**Against the targets, after 0.7c:**
+- **Secessions:** not testable. The six secession movements are designed ([design/movements.md](design/movements.md),
+  "Secession movements") but were never built, so 0.7 has none.
+- **Subjugation after 1940:** met, three subjects; no state near a quarter of the lower 48.
+- **Dispute wars:** six in 1937, then three, two, none, two, none, none. Below target after 1940, because a war
+  settles its dispute for good for the winner and the loser waits five years, and most other disputes end in a compact.
+- **The Compact:** dispute wars stay between the two parties. Wars outside the disputes still draw in the whole Compact,
+  but end within months.
+- **Open:** a few unexplained drops of 8 to 12 points in Washington's legitimacy in 1942 (no logged cause); the two-year
+  settlement untested; whether a state in a great power's faction should fight in the American wars at all.
 
 ## 0.8: Washington and its neighbours
 
