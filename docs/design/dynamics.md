@@ -818,7 +818,7 @@ Alongside section 10's targets for 1936 to 1942, which stay:
 | | Question | Recommended |
 | --- | --- | --- |
 | A | What happens to a dispute won by war | A1: closed for good, except that a stake ladder moves to its next rung |
-| B | What repeated defeat brings from 1940 | B1: subject at the second, annexation from the third |
+| B | What repeated defeat brings from 1940 | B1: subject at the second, annexation from the third (replaced by B2, annexation after an overrun) |
 | C | Compact members' dispute wars | C1: members stand aside unless Washington calls them, with an armistice demand |
 | D | Reunion after the proclamation | D1 and D4: admission by consent paid in legitimacy, for Columbus too |
 
@@ -838,14 +838,14 @@ decided: a stake ladder keeps its exception to A3, so a winner that took one run
   0.8 run, where five years left no dispute war from 1939 to 1943; `dsa_dsp_<id>_humbled`). One
   exception keeps ladders alive: when the winner took a rung and the loser still holds one, the winner may press for
   the next after `rematch_days`, as before. A draw, a compact, an award or a claim given way to reopens as in 0.6.
-- **Repeated defeat** (B1): from `defeats_from` (1940.1.1) every capitulation in a war between states, a dispute war
-  or any other, adds to `dsa_defeats`. The capitulation guard still makes peace at once; then, from `subject_at` (2),
-  the winner (in a war outside the disputes, a neighbouring state at war with the loser) is sent `dsa_terms.1`: make
-  it a subject (while it has fewer than `max_subjects`, 2), annex it from `annex_at` (3), or let it go. The loser
-  answers: a subject leaves its bloc, joins the winner's faction and starts its count again (`dsa_terms.2`); a state
-  to be annexed accepts the union, or, if a human plays it, may submit as a subject instead (`dsa_terms.3`). The AI
-  winner takes a subject three times in four at the second defeat, annexation twice in three at the third, and a
-  third as often against a loser much stronger than itself.
+- **Overrun** (B2, after the fifth 0.9 run): when an AI state capitulates to an AI state in a war between states, a
+  dispute war or any other, the winner annexes it if the war ended in an overrun: the winner holds the loser's capital
+  and more than half its regions, the loser has no more than `annex_max_states` (3) regions, and the winner's
+  stability is above `annex_min_stability` (0.5). It is measured at capitulation, before the peace hands occupied
+  regions back, and costs the winner `annex_stability_cost` (0.05) stability. Anything short of an overrun ends as
+  before, with the dispute lost and a white peace. A human player's state is never annexed this way.
+  This replaced B1, a count of capitulations from 1940 that offered the winner a subject at the second and
+  annexation from the third: the count was invisible in play, and it ignored how the war had gone.
 - **The Compact stands aside** (C1): when a dispute war starts with a Compact member as a party, the member leaves the
   Compact just before war is declared (`dsa_dsp_<id>_suspended`) and Washington readmits it at the start of the first
   month after the dispute is settled in which it is at peace (`dsa_compact_readmit`), so the Compact is not called in. The

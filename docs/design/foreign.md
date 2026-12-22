@@ -99,8 +99,8 @@ These extend the ladder of [dynamics.md](dynamics.md) section 3.3 without changi
    calls them) applies to a foreign attacker as to a state. "Defend the member" against Mexico or Britain is the
    Monroe Doctrine's last use: the AI Washington should take it more readily against a foreign attacker than
    against a state.
-7. **No conquest by terms.** The consolidation branch's terms after repeated defeat (subject at the second, annexation
-   from the third) are not offered to Mexico or Canada as winners, nor against them. A foreign power gains American
+7. **No conquest by terms.** The annexation of an overrun state (dynamics.md section 12.2, B2) applies only between
+   states: Mexico and Canada never annex that way, nor are annexed. A foreign power gains American
    land only through a grade C stake (section 4, M7), one rung at a time, and loses its own only the same way (M8, C9).
 8. **Grade C belongs to a changed government.** For a foreign claimant a grade C claim opens only under a fascist or
    communist government (Mexico's base game is non-aligned from the start, which would otherwise open it on day one),

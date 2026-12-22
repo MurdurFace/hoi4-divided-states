@@ -64,8 +64,6 @@ def build(c) -> None:
     research = ROOT / "docs" / "research" / "us"
 
     CLAIMS = f"{p}_claims_pressed"   # open claims a country is pressing, counted against its tier's budget
-    DEFEATS = f"{p}_defeats"         # capitulations in wars between states since defeats_from (section 12.2)
-    tns = f"{p}_terms"               # the winner's terms after repeated defeat
 
     def budget(tag: str) -> int:
         return s["claim_budget"][c.blocs["nations"].get(tag, {}).get("tier", 5) - 1]
@@ -237,11 +235,26 @@ def build(c) -> None:
                 f"if = {{ limit = {{ {winner} = {{ OR = {{ is_in_faction_with = FED has_country_flag = {flag(did, 'suspended')} }} }} }} {p}_fed_defended_won = yes }} "
                 f"else_if = {{ limit = {{ {loser} = {{ OR = {{ is_in_faction_with = FED has_country_flag = {flag(did, 'suspended')} }} }} }} {p}_fed_defended_lost = yes }} }}")
 
-    def defeat(winner: str) -> str:
-        """ROOT has capitulated to `winner`: count it from defeats_from, and at subject_at send the winner terms."""
-        return (f"if = {{ limit = {{ date > {s['defeats_from']} }} add_to_variable = {{ var = {DEFEATS} value = 1 }} "
-                f"if = {{ limit = {{ check_variable = {{ {DEFEATS} > {s['subject_at'] - 1} }} is_subject = no "
-                f"{winner} = {{ is_subject = no }} }} {winner} = {{ country_event = {{ id = {tns}.1 days = 1 }} }} }} }}")
+    def overrun(winner: str) -> str:
+        """ROOT has capitulated to `winner`: measure whether the war ended in an overrun (section 12.2), before any
+        peace, which hands occupied regions back. It did when both are AI states, `winner` holds ROOT's capital and
+        more than half its regions, ROOT has no more than annex_max_states regions, and `winner` is stable enough to
+        take it in. Sets the temporary variable that take() reads."""
+        return (f"set_temp_variable = {{ {p}_overrun = 0 }} set_temp_variable = {{ {p}_owned = num_owned_states }} "
+                f"set_temp_variable = {{ {p}_held = 0 }} "
+                f"every_owned_state = {{ limit = {{ is_controlled_by = {winner} }} ROOT = {{ add_to_temp_variable = {{ {p}_held = 1 }} }} }} "
+                f"multiply_temp_variable = {{ {p}_held = 2 }} "
+                f"if = {{ limit = {{ is_ai = yes check_variable = {{ {p}_owned < {s['annex_max_states'] + 1} }} "
+                f"check_variable = {{ {p}_held > {p}_owned }} capital_scope = {{ is_controlled_by = {winner} }} "
+                f"{winner} = {{ exists = yes is_ai = yes has_stability > {s['annex_min_stability']} }} }} "
+                f"set_temp_variable = {{ {p}_overrun = 1 }} }}")
+
+    def take(winner: str) -> str:
+        """After the peace: `winner` annexes ROOT if overrun() found an overrun, and loses stability for it."""
+        who = f"[{winner.removeprefix('event_target:')}.GetTag]" if winner.startswith("event_target:") else winner
+        return (f"if = {{ limit = {{ check_variable = {{ {p}_overrun = 1 }} {winner} = {{ exists = yes }} }} "
+                f"{winner} = {{ annex_country = {{ target = ROOT transfer_troops = yes }} add_stability = -{s['annex_stability_cost']} }} "
+                f"{log('overrun and annexed by ' + who + ' [ROOT.GetTag]')} }}")
 
     def win(did: str, winner: str, loser: str, war: bool = False) -> str:
         # Spoils only for a war's end (armistice, concession, capitulation). In the eighth observer run they also
@@ -353,7 +366,7 @@ def build(c) -> None:
 
         def lose(us: str, them: str, did=did) -> str:
             return (f"if = {{ limit = {{ has_war_with = {them} }} {log(f'{did} capitulated {us}')} dsa_agenda_after_collapse = yes "
-                    f"{defeat(them)} {end_war(them, us)} {win(did, them, us, war=True)} }}")
+                    f"{overrun(them)} {end_war(them, us)} {win(did, them, us, war=True)} {take(them)} }}")
         capitulate.append(f"\t\t\tif = {{ limit = {{ has_global_flag = {flag(did, 'war')} OR = {{ tag = {a} tag = {b} }} }} {vs(did, lose)} }}")
 
     parties = sorted({t for d in disputes.values() for t in d["parties"]})
@@ -451,8 +464,9 @@ def build(c) -> None:
            f"if = {{ limit = {{ any_country = {{ {p}_is_state_nation = yes has_war_with = ROOT is_neighbor_of = ROOT }} }} "
            f"random_country = {{ limit = {{ {p}_is_state_nation = yes has_war_with = ROOT is_neighbor_of = ROOT }} save_event_target_as = {p}_victor }} }} "
            f"else = {{ random_country = {{ limit = {{ {p}_is_state_nation = yes has_war_with = ROOT }} save_event_target_as = {p}_victor }} }} "
-           f"{defeat(f'event_target:{p}_victor')} "
-           f"every_country = {{ limit = {{ {p}_is_state_nation = yes has_war_with = ROOT }} {peace('ROOT')} }} }}\n\t\t}}\n\t}}\n"
+           f"{overrun(f'event_target:{p}_victor')} "
+           f"every_country = {{ limit = {{ {p}_is_state_nation = yes has_war_with = ROOT }} {peace('ROOT')} }} "
+           f"{take(f'event_target:{p}_victor')} }}\n\t\t}}\n\t}}\n"
            # Not every war starts with a declaration the game reports: Washington's on Michigan in 1938 and 1939 and
            # Michigan's on Washington as an Axis member in November 1939 never reached on_declare_war, so that war had
            # no clock. Now a state at war with another state outside a dispute, with no clock running, starts one.
@@ -877,61 +891,6 @@ def build(c) -> None:
         c.known_events.update(f"{ans}.{e + k}" for k in range(1, 6))
     c.emit(f"events/{ns}.txt", "\n".join(ev))
 
-    # Terms after repeated defeat (docs/design/dynamics.md section 12.2). .1 to the winner (FROM the loser): make it a
-    # subject, annex it, or be generous. .2 and .3 to the loser (FROM the winner), who answers: a human player's state
-    # is annexed only if its player accepts.
-    def leave(who: str) -> str:
-        return (f"{who} = {{ if = {{ limit = {{ is_faction_leader = yes }} dismantle_faction = yes }} "
-                f"else_if = {{ limit = {{ is_in_faction = yes }} leave_faction = yes }} }}")
-    subject = (f"{leave('ROOT')} FROM = {{ puppet = ROOT }} "
-               f"if = {{ limit = {{ is_in_faction = no FROM = {{ is_in_faction = yes }} }} every_country = {{ limit = {{ is_faction_leader = yes "
-               f"OR = {{ tag = FROM is_in_faction_with = FROM }} }} add_to_faction = ROOT }} }} "
-               f"set_variable = {{ var = {DEFEATS} value = 0 }} {log('became a subject of [FROM.GetTag] [ROOT.GetTag]')}")
-    union = f"FROM = {{ annex_country = {{ target = ROOT transfer_troops = yes }} }} {log('annexed by [FROM.GetTag] [ROOT.GetTag]')}"
-    third = f"FROM = {{ check_variable = {{ {DEFEATS} > {s['annex_at'] - 1} }} }}"
-    larger = "strength_ratio = { tag = FROM ratio < 0.7 }"
-
-    def t_event(n: int, opts: list[tuple[str, str, str]], trigger: str = "") -> str:
-        lines = ["country_event = {", f"\tid = {tns}.{n}", f"\ttitle = {tns}.{n}.t", f"\tdesc = {tns}.{n}.d",
-                 f"\tpicture = {pictures['concede']}", "\tis_triggered_only = yes"]
-        if trigger:
-            lines.append(f"\ttrigger = {{ {trigger} }}")
-        for key, chance, body in opts:
-            lines += ["\toption = {", f"\t\tname = {tns}.{n}.{key}", f"\t\tai_chance = {{ {chance} }}", f"\t\t{body}", "\t}"]
-        return "\n".join(lines + ["}\n"])
-    terms = [f"add_namespace = {tns}\n",
-             t_event(1, [
-                 ("a", f"base = 75 modifier = {{ factor = 0.3 {third} }} modifier = {{ factor = 0.3 {larger} }}",
-                  f"trigger = {{ num_subjects < {s['max_subjects']} }} FROM = {{ country_event = {{ id = {tns}.2 }} }} "
-                  f"{log('terms: subject for [FROM.GetTag] by [ROOT.GetTag]')}"),
-                 ("b", f"base = 67 modifier = {{ factor = 0.3 {larger} }}",
-                  f"trigger = {{ {third} }} FROM = {{ country_event = {{ id = {tns}.3 }} }} {log('terms: union for [FROM.GetTag] by [ROOT.GetTag]')}"),
-                 ("c", f"base = 25 modifier = {{ factor = 0.45 {third} }}", log("terms: generous to [FROM.GetTag] by [ROOT.GetTag]"))],
-                 trigger=f"FROM = {{ exists = yes is_subject = no }} is_subject = no"),
-             t_event(2, [("a", "base = 1", subject)]),
-             t_event(3, [("a", "base = 1", union), ("b", "base = 0", f"trigger = {{ is_ai = no }} {subject}")])]
-    text = "\n".join(terms)
-    c.emit(f"events/{tns}.txt", text)
-    c.check_script(text, "tools/disputes.py terms events")
-    c.known_events.update(f"{tns}.{k}" for k in (1, 2, 3))
-    c.loc += [f' {tns}.1.t: "Terms for [From.GetName]"',
-              f' {tns}.1.d: "[From.GetNameDefCap] has collapsed in war against us, and not for the first time since 1940. '
-              f'A state that cannot defend itself will be defended by someone: we can take it under our protection as a subject '
-              f'state, keeping its own government, or, if it has fallen often enough, take it into our own. Or we can let it go '
-              f'again, as we have before."',
-              f' {tns}.1.a: "It will be our subject state."',
-              f' {tns}.1.b: "It will be part of us."',
-              f' {tns}.1.c: "Let it go, with the lesson learned."',
-              f' {tns}.2.t: "Subject to [From.GetName]"',
-              f' {tns}.2.d: "Our army is gone and [From.GetNameDef] dictates the terms: we keep our governor, our legislature '
-              f'and our laws, and [From.GetNameDef] keeps our foreign policy and our loyalty. We leave any bloc we belonged to."',
-              f' {tns}.2.a: "We have no choice."',
-              f' {tns}.3.t: "Union with [From.GetName]"',
-              f' {tns}.3.d: "Our army is gone for the last time. [From.GetNameDefCap] will take the state into its own, its '
-              f'counties and its Guard. Some here would rather be ruled from a nearer capital than defeated again; others will '
-              f'never forgive it."',
-              f' {tns}.3.a: "Accept the union."',
-              f' {tns}.3.b: "Submit as a subject state instead."']
     c.check_script("\n".join(ev), "tools/disputes.py events")
     if fed:
         c.emit(f"events/{ans}.txt", "\n".join(arb))
