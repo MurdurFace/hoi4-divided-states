@@ -147,6 +147,24 @@ def check_politics() -> None:
             err(f"{tag}: leader ideology {ideo} does not belong to the ruling party {party}")
 
 
+def check_late_promotions() -> None:
+    """A character who arrives later (recruit = false) has no leader role until its <id>_arrives effect runs, so a
+    promotion without it does nothing. Ohio's tree promoted Bricker, Coxey, Effinger and Williamson that way."""
+    import tomllib
+    late = set()
+    for f in sorted((ROOT / "data" / "characters").glob("*.toml")):
+        with open(f, "rb") as fh:
+            late |= {ch["id"] for ch in tomllib.load(fh).get("character", []) if ch.get("recruit", True) is False}
+    for folder in ("focus", "events", "history"):
+        for f in sorted((ROOT / "data" / folder).glob("*.toml")):
+            lines = f.read_text(encoding="utf-8").splitlines()
+            for i, line in enumerate(lines):
+                m = re.search(r"promote_character = (\w+)", line)
+                if m and m.group(1) in late and f"{m.group(1)}_arrives" not in "\n".join(lines[max(0, i - 6):i]):
+                    err(f"{f.relative_to(ROOT)}:{i + 1}: promotes {m.group(1)}, who arrives later, without "
+                        f"{m.group(1)}_arrives = yes before it")
+
+
 def main() -> None:
     if not (MOD / "descriptor.mod").exists():
         err("mod/descriptor.mod is missing - run tools/generate.py")
@@ -154,6 +172,7 @@ def main() -> None:
     check_flags()
     check_politics()
     check_byte_order_marks()
+    check_late_promotions()
     check_nations(check_localisation())
     if errors:
         print("\n".join(errors))
