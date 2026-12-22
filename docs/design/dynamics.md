@@ -522,7 +522,9 @@ When a war ends either way, everyone on the other side and their blocs make peac
 a dispute, so states that joined later cannot keep it going. A state that capitulates in such a war gets a white
 peace with every state it was fighting, as in a dispute war, unless a human player is fighting it, who gets the
 game's peace conference; so no AI state annexes another outside the disputes. The Compact still defends a member
-attacked outside a dispute. Until the second 0.7 run every such war ended in a white peace after one year, whatever
+attacked outside a dispute, and backs a member's offensive war outside a dispute too, by design (in the third
+0.7 run Wisconsin's and Illinois's wars on a fascist Michigan drew in the whole Compact). Only dispute wars suspend
+the member, since there Washington's arbitration choice decides whether the Compact joins. Until the second 0.7 run every such war ended in a white peace after one year, whatever
 had happened in it, and each state that joined later had a year of its own, so the Compact was at war from June 1941
 into 1943.
 
