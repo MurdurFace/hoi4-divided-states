@@ -1,14 +1,15 @@
 # Events for forming regional blocs. FROM is the country that sent the event.
 # A human player always answers these; ai_chance only steers the AI. Acceptance depends on the state's agenda
 # (tools/agendas.py), on whether the two governments share an ideology, and on opinion (docs/design/dynamics.md
-# section 6); it was a flat 70 to 75 percent before 0.6.
+# section 6); it was a flat 70 to 75 percent before 0.6. From 0.9 the inviting founder's charter counts too: each
+# article the state likes or dislikes (data/charters.toml, triggers from tools/charters.py) raises or lowers it.
 
 namespace = "dsa_bloc"
 
 [[event]]
 n = 1
 title = "An Invitation from [From.GetName]"
-desc = "Delegates from [From.GetName] have called a regional conference and invite us to join their new league. Membership means a common defence and an open market with our neighbours. It also means that some decisions about our future will be made in another capital."
+desc = "Delegates from [From.GetName] have called a regional conference and invite us to join their new league. Membership means a common defence and an open market with our neighbours. It also means that some decisions about our future will be made in another capital, and the league's charter binds every member to its articles. Walking out of them later will have a price."
 picture = "GFX_report_event_generic_conference"
 
 [[event.option]]
@@ -27,6 +28,12 @@ modifier = { factor = 0.3 has_country_flag = dsa_agenda_expand }
 modifier = { factor = 0.4 dsa_ideology_differs_from_from = yes }
 modifier = { factor = 1.5 has_opinion = { target = FROM value > 25 } }
 modifier = { factor = 0.5 has_opinion = { target = FROM value < -10 } }
+modifier = { factor = 1.4 dsa_charter_from_draws_1 = yes }
+modifier = { factor = 1.4 dsa_charter_from_draws_2 = yes }
+modifier = { factor = 1.4 dsa_charter_from_draws_3 = yes }
+modifier = { factor = 0.6 dsa_charter_from_repels_1 = yes }
+modifier = { factor = 0.6 dsa_charter_from_repels_2 = yes }
+modifier = { factor = 0.6 dsa_charter_from_repels_3 = yes }
 """
 effect = "FROM = { add_to_faction = ROOT }"
 
@@ -53,6 +60,7 @@ modifier = { factor = 1.5 has_country_flag = dsa_agenda_build_bloc }
 modifier = { factor = 0.4 dsa_ideology_differs_from_from = yes }
 modifier = { factor = 0.5 FROM = { has_war = yes } }
 modifier = { factor = 0.5 has_opinion = { target = FROM value < -10 } }
+modifier = { factor = 4 dsa_charter_from_courted_by_root = yes }
 """
 effect = "add_to_faction = FROM"
 
