@@ -92,11 +92,11 @@ in 1938 and did not reunify; the legitimacy falls left open in 0.7 are explained
   they are out of power, so demands for power can happen; Washington's legitimacy pace against FED.md section 7's
   targets.
 
-## 0.9: people and politics
+## 0.9: people and politics (released 22 December 2026)
 
 Six branches merged into `dev/0.9.0` on 21 December 2026 (characters, events, the left's road and movements in
 politics, bloc charters, Georgia's tree, Ohio's tree), then the secession movements and the Navajo nation and two
-governor portraits; the first observer run (0.9a) is done. Still to build: the balance questions moved from 0.8.
+governor portraits.
 
 - **Real leaders after a change of government**, for every state and ideology, from the dossiers (standards section
   8). Today the game invents them. This is the largest research task left: leaders, about six advisors and three to
@@ -115,11 +115,25 @@ governor portraits; the first observer run (0.9a) is done. Still to build: the b
 - **The secession movements and the Navajo** ([design/movements.md](design/movements.md), "Secession movements
   (0.9)"; [design/regions.md](design/regions.md) section 8, "Built"): six movements (Absaroka, Jefferson, Sequoyah,
   the Range, Egypt, the Free City of New York) that can take their regions out as new nations, and the Navajo nation
-  at start. Merged into `dev/0.9.0`, untested in game. Tuned on a model for zero to two
+  at start. Tuned on a model for zero to two
   secessions per observer run (about one run in five with one); the observer runs should count the `secession` log
   lines.
 - **Georgia's and Ohio's trees** (Talmadge; the Columbus Restoration). Georgia's is designed in
-  [design/GRG_tree.md](design/GRG_tree.md) and built on `claude/dev-0-9-grg-tree-193ea0`, untested in game.
+  [design/GRG_tree.md](design/GRG_tree.md).
+
+**Observer runs** (21 and 22 December 2026):
+
+| Run | To | What it found | Fixed |
+| --- | --- | --- | --- |
+| 0.9a | March 1944 | Members of the regional leagues could never join the Union Compact; Ohio's later leaders promoted before they existed | League members may join the Compact; Ohio's leaders brought in first |
+| 0.9b | August 1939 | No movement ever demanded power; disputes given up and standoffs abandoned too readily; the Compact's pull too strong; seceded leaders had no portrait | Lower demand thresholds; fewer surrenders without war; a weaker Compact pull; a portrait for the first leader |
+| 0.9c | December 1944 | Washington never proclaimed (its political power stayed under 100); dispute wars folded into wars already running; Michigan's Axis war ran from 1939 into 1942 with no clock; five secessions, kept by decision | A cheaper proclamation; escalation needs a target at peace; a clock for any war between states, and states released from wars the world war swallows |
+| 0.9d | July 1941 | Washington proclaimed and lost the war of the restorations to Ohio in three months, and the white peace left it untouched; one dispute settled twice | The loser of the restorations' war annexed; only the first answer settles a dispute war |
+| 0.9e | August 1943 | No Divided States errors. Washington proclaimed in 1938 and grew its Compact to 13; Ohio refused the restoration in 1938 and declared war only in 1943; Texas beat the Mexican junta; Alabama overrun three times without consequence; Colorado annexed New Mexico by an unexplained path; the stalemate rule ended the restorations' war | Annexation after an overrun, in place of the defeat count; the restorations' war out of the stalemate rule |
+| 0.9e, from its last save | January 1945 | The restorations' war ran to the two-year limit and was settled there; with forced collapses, Washington annexed Ohio, and Maryland's overrun was measured correctly but blocked by the winner's stability floor | The floor dropped; each capitulation logs what it measured |
+
+**After 0.9e:** the overrun rule is checked in code and in forced tests, not yet in an ordinary run. How New Mexico
+was annexed in 0.9e is still unexplained; the new log line should show it next time.
 
 ## 0.10: the industrial North
 

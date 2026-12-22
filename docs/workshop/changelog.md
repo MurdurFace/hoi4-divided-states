@@ -2,7 +2,7 @@
 
 Paste the newest entry into the Workshop change notes box when uploading.
 
-## 0.9.0 (draft, untested)
+## 0.9.0 - people and politics
 
 - Historical events for every state without a tree of its own: 245 events across 44 states, from each dossier's
   timeline and written for a state that now stands alone. The Black Legion's murder of Charles Poole, the Flint
