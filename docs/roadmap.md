@@ -47,7 +47,8 @@ between states in the Allies and the Axis, which the one-year limit does not cov
 - **Balance questions left by 0.6** (regions.md section 10, questions 4 and 5): extremist movements growing where
   they are out of power, so demands for power can happen; Washington's legitimacy pace against FED.md section 7's
   targets (the AI reunifying in under 5 percent of games).
-- **Louisiana's tree** (the Long machine and Share Our Wealth).
+- **Louisiana's tree** (the Long machine and Share Our Wealth): built on `claude/dev-0-8-lou-tree-ea8685`, design in
+  [design/LOU_tree.md](design/LOU_tree.md), with generic character support for real leaders, advisors and generals.
 
 ## 0.9: people and politics
 
