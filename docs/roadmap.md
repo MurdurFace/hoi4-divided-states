@@ -171,8 +171,8 @@ Pennsylvania's tree with the inherited federal installations ([design/PEN_tree.m
 ## After 1.0
 
 - **The other unique trees** the dossiers ask for, one or two a release or by contributors in parallel: Alabama
-  (built in 0.10, untested), Indiana, Kentucky, Minnesota, Missouri, Montana, New England, New Jersey, Oklahoma,
-  Tennessee, Utah, Washington, West Virginia and Wisconsin.
+  and Tennessee (built in 0.10, untested), Indiana, Kentucky, Minnesota, Missouri, Montana, New England, New Jersey,
+  Oklahoma, Utah, Washington, West Virginia and Wisconsin.
 - **More secession movements**: Lincoln, Superior, Franklin and Chicago (movements.md, "Not in this release").
 - **Arbitration by Columbus.**
 - **The README's later phases**, Alaska and Hawaii first (their research is done): then Canada and Mexico as full
