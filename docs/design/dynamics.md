@@ -531,14 +531,19 @@ expire after 180 days unused and Washington's after a year. A war between states
 human player is in it on either side (a player makes peace through the game's own peace screen), ends:
 - in a white peace once neither side has gained or lost a state for `stalemate_days` (180), measured weekly as the
   states the first declarer and its bloc control;
-- otherwise after `war_limit_days` (730, counted from `on_declare_war`) on the lines as they stand: the first
+- otherwise after `war_limit_days` (730, counted from `on_declare_war`, or from the first week a state is found at
+  war with another state with no clock running) on the lines as they stand: the first
   declarer and each state fighting it keep at most `settle_regions` (2) enemy states they control next to their own
   territory, never a capital, and then make peace.
 
 When a war ends either way, everyone on the other side and their blocs make peace with every state they fight outside
 a dispute, so states that joined later cannot keep it going. A state that capitulates in such a war gets a white
 peace with every state it was fighting, as in a dispute war, unless a human player is fighting it, who gets the
-game's peace conference; so no AI state annexes another outside the disputes. The Compact still defends a member
+game's peace conference; so no AI state annexes another outside the disputes. Where a white peace cannot end it,
+because another country leads one side (a state in the Axis or the Allies), a limited peace conference with nothing
+to share takes the loser out of the war alone. In the third 0.9 run Michigan joined the Axis through its German
+patron, and Washington, the Compact and most of Michigan's neighbours stayed at war with it from November 1939 into
+1942, through two capitulations, with no clock running: none of those declarations reached `on_declare_war`. The Compact still defends a member
 attacked outside a dispute, and backs a member's offensive war outside a dispute too, by design (in the third
 0.7 run Wisconsin's and Illinois's wars on a fascist Michigan drew in the whole Compact). Only dispute wars suspend
 the member, since there Washington's arbitration choice decides whether the Compact joins. Until the second 0.7 run every such war ended in a white peace after one year, whatever

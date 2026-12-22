@@ -105,6 +105,9 @@ Paste the newest entry into the Workshop change notes box when uploading.
   closed with nothing decided.
 - Proclaiming the restored Union costs 50 political power instead of 100. Washington's AI never saved 100, and in one
   test it qualified in 1938 and had still not proclaimed by late 1941.
+- A war between states that joins the world war, such as one with a state in the Axis, now ends like any other war
+  between states: after a stalemate, at the two-year limit or when a side capitulates. Before, the states stayed at
+  war until the world war ended.
 
 ## 0.8.1 - a focus tree fix
 
