@@ -121,8 +121,12 @@ up, and naval bases left to negotiation [1][33].
 
 **Lore gap.** In the mod Hoover wins in 1932 and Roosevelt never takes office. Real history holds only until July
 1932. Tydings-McDuffie, Murphy's appointment and Roosevelt's approval of the constitution (23 March 1935 [5])
-      therefore have no author. The easiest repair keeps the real override of January 1933 and has Manila accept an
-      amended act (**Alt-history**). Mod text should say "the independence act" and name neither Tydings nor
+      therefore have no author. Settled (world.md, W8): the real override of January 1933 stands. It can: the Union ends in December 1935, and only
+history after July 1932 may change. Congress then amends the act in 1934, giving up the army's land at independence and moving
+back the dates for the constitution, and Manila accepts (**Alt-history**). As passed, the act let the President keep reserved
+land for two years after independence (section 10) and wanted the constitution by January 1935 (section 1). Roosevelt also
+appointed Murphy and put Recto on the Supreme Court, so neither may hold those posts in mod text; Hoover's own
+Governor-General was Theodore Roosevelt Jr. Mod text should say "the independence act" and name neither Tydings nor
       Roosevelt.
 
 ### What Washington still held on 1 January 1936
@@ -280,7 +284,7 @@ them Scouts [6].
 | 15 November 1935 | Commonwealth inaugurated [30] | Unchanged in date | The start depends on it |
 | 21 December 1935 | National Defense Act [5] | Unchanged | Filipino law |
 | 1 January 1936 | | **Independence, ten years early** | The mod's premise |
-| February 1936 | Quezon protects the Davao leases [21] | Changed | He now faces Tokyo alone |
+| After November 1935 | Quezon stops enforcement against the Davao leases [21] | Changed | He now faces Tokyo alone |
 | 31 December 1936 | Bureau of Non-Christian Tribes closed [24] | Unchanged | Filipino policy |
 | 1 January 1937 | First conscripts called [5] | Changed | Money, rifles and instructors were American |
 | February 1937 | Approach to Britain [13] | Changed: earlier and open | He is now a head of state |
@@ -306,7 +310,7 @@ Everything in this section is **Inference** unless it is cited.
 | Abaca | Slight. Two thirds already went elsewhere [3] | Britain and Japan. This is the bargaining chip |
 | Oil | Severe. 87 per cent was American [3] | The Dutch East Indies, California, Texas |
 | Machinery, steel and cars | Severe | Japan first, then Britain and Germany |
-| The peso | Severe. Its reserves were dollars [4] | A sterling or yen link, or a managed peso |
+| The peso | Severe. In 1934 about four fifths of the certificate reserve was on deposit in the United States and the rest was silver coin in Manila (Insular Treasurer, 1934) | A sterling or yen link, or a managed peso |
 | Government income | Severe. Duties and the refunded oil tax shrink | Land and income taxes, which the landlords will fight |
 | Rifles and instructors | Severe | Whoever will sell. Few powers will give |
 | Foreign guarantee | Total | None ready. Britain had already declined to promise [13] |
@@ -319,7 +323,7 @@ questions:
   This is the best force in the islands and the simplest gain.
 - **The American regiment and gunners.** lore.md gives Army units to the state that could pay them. No state can
   easily pay a garrison 7,000 miles away. Some would stay for Philippine pay. Most would want passage home.
-- **Corregidor and the forts.** Philippine property under the act's logic, but useless without trained gunners.
+- **Corregidor and the forts.** Philippine property under the amended act, but useless without trained gunners.
 - **The Asiatic Fleet.** lore.md leaves ships with their home ports, and this fleet's port is Cavite. California can
   claim it as the Pacific's naval power. Manila holds the dockyard but has no crews. The lore must decide.
 
@@ -358,13 +362,14 @@ or an overlord, and the two groups together make 30. Three more use only `USA_` 
 | `PHI_secure_japanese_guarantees` | Bypassed unless Japan leads a faction. If it does, PHI asks to join |
 | `PHI_war_of_independence` | **Bypassed**, so its rewards never come. The republic and monarchy focuses after it open |
 | `PHI_hispanic_overtures` | Open, but its bloc forms at once only if the Treaty of Manila is done. Otherwise it waits for the bypassed war: a likely dead end |
-| `PHI_subject_surrender`, `PHI_i_shall_return` | Completed by event when Manila falls. A free PHI in no faction passes the check, but neither reward applies, so there is **no government in exile** |
+| `PHI_subject_surrender`, `PHI_i_shall_return` | The first is completed by event when Manila falls; the second is an ordinary focus. Their exile part fails, so there is **no government in exile**, but the second still gives manpower, resistance and two decisions |
 | `PHI_take_pacific_islands` | Open. The AI is no longer held back by an American alliance |
 | `PHI_traitors_back_home` | Its reward **declares war on `USA`** if `USA` exists. **Untested**, and the very fault the mod is trying to remove |
 
 Also closed behind these are `PHI_mariveles_naval_base` and `PHI_gunboat_diplomacy`. In all, the 17 focuses of the
-American defence branch are dead. `PHI_declare_military_emergency`, which needs that branch, cannot be reached either,
-so MacArthur's coup path is gone. Since it is also the road to `PHI_traitors_back_home`, that war is probably out of
+American defence branch are dead, and `PHI_submarine_supplies` makes 18. `PHI_declare_military_emergency`, which needs that
+branch, cannot be reached either and closes nine more behind it, so **28 focuses are out of reach** and MacArthur's coup path is
+gone. Since it is also the road to `PHI_traitors_back_home`, that war is probably out of
 reach.
 
 **Focuses that fire but tell a false story:** `PHI_align_with_the_usa`, `PHI_peg_the_peso_to_the_dollar`,
@@ -395,7 +400,8 @@ which needs Arms Against Tyranny. **Untested.**
 
 ### Events (events/SEA_Philippines.txt)
 
-- `SEA_PHI_political_events.12` to `.16`: the American reaction to a coup. They reach nobody.
+- `SEA_PHI_political_events.12` to `.16`: the intervention chain after a communist takeover. Only `.13` goes to
+  `USA`; the rest fire for PHI.
 - `.20`, `.21`, `.30`, `.31`, `.40`, `.43`, `.44` and `.65`: MacArthur, Eisenhower and the emergency. Mostly
   unreachable.
 - `.54`: the fall of Manila. Still fires, and leads to the hollow exile described above.
@@ -412,7 +418,8 @@ which needs Arms Against Tyranny. **Untested.**
 - **Japan attacks anyway.** `JAP_strike_the_southern_road` (japan.txt) creates its war goal on PHI whether or not PHI
   is a colony, and the `strike_phi` strategy in common/ai_strategy/JAP.txt points at it after late October 1941.
   Freeing PHI should remove the call on `USA`. It will not remove or move the invasion.
-- **A new road opens.** A Japanese focus can invite an independent PHI into Japan's faction (japan.txt, using
+- **A road that hardly opens.** A Japanese focus can invite an independent PHI into Japan's faction, but only a democratic Japan
+  with a faction and a democratic `USA` gets there (japan.txt, using
   `SEA_japan_foreign_policy.118`). The Japanese focus that demands Philippine freedom, and the decision for a puppet
   republic, expect PHI to be a subject.
 
@@ -421,7 +428,7 @@ which needs Arms Against Tyranny. **Untested.**
 All of this is **Alt-history**. It should also work without the expansion.
 
 **Opening event: "The Flag Comes Down."** Early January 1936, speaker Quezon, with Osmeña present. The cables from
-Washington have stopped. The sugar fleet has no buyer, the reserves are in American banks, and the officers of an army
+Washington have stopped. The sugar fleet has no buyer, most of the currency's reserve is on deposit in the United States, and the officers of an army
 with no country ask who pays them on Friday. The choice sets only the first priority: *pay the Scouts* (a trained
 division, less political power), *save the harvest* (stability, debt), or *call the Assembly* (legitimacy, a slower
 start). None gives a net bonus.
@@ -433,8 +440,10 @@ state. AI: always takes the Scouts; leases Cavite if California is friendly.
 
 **Decision 2: A Market for the Harvest.** A trade treaty with one American state at a time. `CAL` and `NYK` buy sugar
 and coconut oil, `TEX` sells oil for hemp, `HAW` wants workers but competes in sugar, `WSH`, `ORE` and `ALK` want
-cannery crews. Each lifts a "Lost Market" penalty by a part. Each has a price: a treaty that ignores attacks on
-Filipinos in that state costs stability at home, and one that insists on their protection is harder to get. AI: tries
+cannery crews. Each lifts a "Lost Market" penalty by a part. Each has a price: a treaty that ignores
+attacks on Filipinos in that state costs more in anger at home than it brings, for as long as it stands. One that insists on
+their protection is harder to get. Workers go only if they choose to; a labour treaty costs Manila manpower and gives it no
+bonus. AI: tries
 California first, then New York; lets Japan buy after two refusals.
 
 **Decision 3: A Word in London.** Ask Britain for a guarantee. Following the real reply of 1937, the usual answer is
@@ -443,14 +452,15 @@ Japan and PHI has something to offer, such as a base or an army. AI: tries once,
 China.
 
 **Decision 4: Terms with Tokyo.** A neutrality treaty, in which Japan promises to respect the islands and Manila
-leaves the Davao leases alone. It buys time, raises trade and gives Japan influence. Laurel can speak for it and Recto
-against any clause that sells the constitution's land rules. Japan's AI may break it once it needs the southern road.
+leaves the Davao leases alone. It buys time, raises trade and gives Japan influence, and the text
+says whose land the leases took. The voices for and against are unnamed advisers: positions for Laurel or Recto would be
+invented. Japan's AI may break it once it needs the southern road.
 The text must not present Japan's promise as sincere or its rule as liberation. AI: likelier when London and
 California have both refused.
 
 **A pressure at home: "Whose Independence?"** A mission that runs while the Lost Market penalty lasts. Tenants,
-Sakdalistas and Moro leaders each ask what freedom has changed. Reform costs the landlords' support; repression keeps
-order now and unrest later. The Dansalan petition should appear as a claim with its own case, not as a rebellion to be
+Sakdalistas and Moro leaders each ask what freedom has changed. Reform costs the landlords' support. Repression gains nothing: it hurts
+people the text describes, and costs stability and manpower. The Dansalan petition should appear as a claim with its own case, not as a rebellion to be
 cleared.
 
 **Links to American tags**
@@ -460,7 +470,7 @@ cleared.
 | `CAL` | Fleet, Cavite, sugar and coconut oil, the largest mainland Filipino population |
 | `HAW` | Filipino plantation workers, rival sugar, the next base east |
 | `WSH`, `ORE`, `ALK` | Cannery and farm workers |
-| `NYK` | Banks that hold the reserves and the bonds |
+| `NYK` | Banks. That they held the reserves was **not found** |
 | `TEX` | Oil |
 | `GUM`, `SAM` | Islands left just as exposed; Guam lies on the route from Hawaii |
 | `FED` | Claims MacArthur, the garrison and the debt. If it restores the Union, it must say whether Manila stays free |
@@ -604,3 +614,12 @@ Sources reopened on 22 December 2026 for the claims the design leans on most:
 
 **Still open:** how the game answers `exists` for a landless tag; the fleet's ship list; which American ports and
 plants took the trade; and the number killed in May 1935.
+
+**Independent check, 22 December 2026.** A second reader checked about 45 historical claims and every focus in section 8
+against about 44 opened sources, about 7 of them not cited here. The text above is corrected. Three warnings remain:
+- **The 1935 trade figures depend on Roosevelt's laws.** The sugar quota and the coconut oil tax of 1934 do not exist in the
+  mod. Without the quota the American share was probably higher and the shock worse. Use 83 per cent (1934) or 86 (1933), or
+  call 80 per cent the real world's figure. The Repatriation Act of 1935 does not exist either.
+- **Election day** is 17 September in the proclamation and 16 September elsewhere. Give no date.
+- Hadji Butu was a Tausug of Sulu, so he must not speak for the Maranao petition of Dansalan. The army's first acting chief was
+  José de los Reyes, from 10 or 11 January 1936.
