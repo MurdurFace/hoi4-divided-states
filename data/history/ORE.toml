@@ -1,0 +1,215 @@
+# Historical events for Oregon, from docs/research/us/ORE.md section 6 (design: docs/design/events.md).
+# Elections and primaries are left to tools/politics.py. Left out: the Emden visit and the Bandon fire (unverified),
+# De Jonge's release by the U.S. Supreme Court (a federal ruling; the state repeal is used instead), Bonneville
+# (federal, never built in the lore), the 41st Division's induction, the Kaiser yards, the Japanese American
+# confinement and the shelling of Fort Stevens (federal and wartime), and the Vanport flood (wartime federal housing).
+# The second Tillamook fire of 1939 is too thinly described in the dossier to write.
+
+tag = "ORE"
+
+# ---- Martin's remark about the state institution: 1936 ----
+
+[[event]]
+n = 1
+date = "1936-06-15"
+spread = 60
+source = "ORE section 6, 1936: Martin suggests that 900 of the 969 residents of the state institution for the disabled at Salem be put out of their misery to save money [5]"
+adapted = "Dated only to the year. Section 9 and the design note are followed: nothing beyond the words happens, and no killings are written."
+trigger = """
+OR = {
+	has_government = democratic
+	has_government = neutrality
+}
+"""
+title = "The Governor's Remark"
+desc = "To save the state money, Governor Martin has suggested that nine hundred of the nine hundred and sixty-nine people in the state institution for the disabled at Salem should be put out of their misery. The words are in the papers. The left of his own party, already at war with him, demands that he take them back."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "The governor withdraws the remark and apologises."
+ai_chance = 50
+effect = "add_political_power = -50"
+
+[[event.option]]
+name = "Let the legislature censure him."
+ai_chance = 30
+movements = { production_for_use = 2 }
+effect = """
+add_political_power = -25
+add_stability = -0.01
+"""
+
+[[event.option]]
+name = "He stands by his words."
+ai_chance = 20
+movements = { production_for_use = 4, far_right = 2 }
+effect = """
+add_stability = -0.04
+add_political_power = 25
+"""
+
+# ---- The death of General McAlexander: 18 September 1936 ----
+
+[[event]]
+n = 2
+date = "1936-09-18"
+source = "ORE section 6, 18 September 1936: General McAlexander dies in Portland [28]; section 2: the 38th Infantry on the Marne, instructor at Corvallis, 1934 governor bid [28]"
+title = "The Rock of the Marne"
+desc = "Major General Ulysses McAlexander died today in Portland. In July 1918 his 38th Infantry held the line on the Marne and earned the name the Rock of the Marne. He was military instructor at the state college in Corvallis for many years and sought the Republican nomination for governor two years ago. The Guard asks to bury him with full honours."
+picture = "GFX_report_event_generic_funeral"
+
+[[event.option]]
+name = "A state funeral, and the Guard in the streets of Portland."
+ai_chance = 60
+effect = """
+add_political_power = -25
+add_war_support = 0.03
+"""
+
+[[event.option]]
+name = "A soldier's funeral, quietly done."
+ai_chance = 40
+effect = """
+add_stability = 0.01
+add_political_power = 15
+"""
+
+# ---- Repeal of the criminal syndicalism law: 20 February 1937 ----
+
+[[event]]
+n = 3
+date = "1937-02-20"
+source = "ORE section 6, 20 February 1937: the legislature repeals the criminal syndicalism law [43]; section 5: the 27 July 1934 raid and De Jonge's seven-year sentence [43][44]"
+adapted = "No federal Supreme Court sits to free De Jonge on 4 January 1937; his case is a pardon question for the governor, as the dossier's design note says, and the repeal is the legislature's own act."
+trigger = """
+OR = {
+	has_government = democratic
+	has_government = neutrality
+}
+"""
+title = "Seven Years for a Speech"
+desc = "The legislature has sent the governor a bill repealing the criminal syndicalism law. Under it Dirk De Jonge, a Portland longshoreman and veteran of the World War, was given seven years for speaking at a Communist meeting the police raided in July 1934, a meeting called to protest conditions in the jails during the waterfront strike. The unions ask for repeal and a pardon. The Portland police and their Red Squad want the law kept."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Sign the repeal and pardon De Jonge."
+ai_chance = 50
+movements = { industrial_unions = 3, communist_left = 3 }
+effect = "add_political_power = -40"
+
+[[event.option]]
+name = "Veto it. The law stays, and so does he."
+ai_chance = 50
+movements = { communist_left = 4, industrial_unions = -2 }
+effect = """
+add_stability = -0.02
+add_political_power = 25
+"""
+
+# ---- The Oregon Commonwealth Federation's first convention: April 1937 ----
+
+[[event]]
+n = 4
+date = "1937-04-15"
+spread = 10
+source = "ORE section 6, April 1937: first convention of the Oregon Commonwealth Federation, Sweetland executive secretary [21]; section 5: its platform of public ownership of resources, utilities and banks [21]"
+adapted = "Dated only to the month. The Federation was founded in real history days after the November 1936 election; here it forms all the same, as a home for the left of both parties."
+trigger = """
+OR = {
+	has_government = democratic
+	has_government = neutrality
+}
+"""
+title = "The Commonwealth Federation Meets"
+desc = "The left of both parties has found a home. The Oregon Commonwealth Federation has held its first convention and adopted a platform of public ownership of the state's resources, its utilities and its banks. Its executive secretary is Monroe Sweetland, a young Socialist from Salem. The Federation's delegates come from the mill towns, the Grange halls and the unions that the governor has fought for two years."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Invite the Federation's leaders to Salem and hear them out."
+ai_chance = 30
+movements = { production_for_use = 5 }
+effect = "add_political_power = -25"
+
+[[event.option]]
+name = "Denounce it as a front for the Reds."
+ai_chance = 40
+movements = { production_for_use = -3, communist_left = 2 }
+effect = """
+add_stability = -0.02
+add_political_power = 25
+"""
+
+[[event.option]]
+name = "Ignore them. Platforms are cheap."
+ai_chance = 30
+movements = { production_for_use = 3 }
+effect = "add_political_power = 10"
+
+# ---- The jurisdictional war in the mills: 1937 ----
+
+[[event]]
+n = 5
+date = "1937-08-01"
+spread = 45
+source = "ORE section 6, 1937: the timber workers leave the AFL for the IWA; a jurisdictional fight shuts Portland's sawmills; Martin holds his own worker elections, appoints Ralph Moody special prosecutor and calls out the Guard against longshoremen [5][41]"
+adapted = "Dated only to the year. With no federal labour board, the governor's elections are the only ones there are."
+trigger = "NOT = { has_government = communism }"
+title = "The Mills Shut Again"
+desc = "The timber workers have left the AFL for the new International Woodworkers of America, and the two federations are fighting over every mill in Portland. The sawmills are shut while they fight. There are charges of arson and assault against union men, and trouble with the longshoremen on the docks. The governor's office has three answers before it."
+picture = "GFX_report_event_generic_strike"
+
+[[event.option]]
+name = "Hold the state's own elections in the mills and abide by the result."
+ai_chance = 40
+movements = { industrial_unions = 2 }
+effect = "add_political_power = -40"
+
+[[event.option]]
+name = "Appoint Ralph Moody special prosecutor and call out the Guard."
+ai_chance = 40
+movements = { industrial_unions = -4, communist_left = 3, business_federation = 3 }
+effect = """
+add_stability = -0.03
+add_war_support = 0.02
+"""
+
+[[event.option]]
+name = "Let the federations fight it out."
+ai_chance = 20
+movements = { industrial_unions = 3 }
+effect = "add_stability = -0.03"
+
+# ---- The State of Jefferson: 27 November 1941 ----
+
+[[event]]
+n = 6
+date = "1941-11-27"
+source = "ORE section 6, October to December 1941: the State of Jefferson; section 7: Gable's proposal in October, armed men stop cars on the highway near Yreka on 27 November and hand out a proclamation, Judge John Childs named governor on 4 December [59]"
+adapted = "The California counties in Gable's plan belong to an independent California; the episode is answered by Salem alone, and nothing here assumes Pearl Harbor ends it."
+title = "The State of Jefferson"
+desc = "In October Mayor Gilbert Gable of Port Orford proposed that Curry, Josephine, Jackson and Klamath counties leave Oregon and join three California counties as a new State of Jefferson. Today armed men stopped cars on the highway near Yreka and handed out a proclamation. The south-western counties have long said that Salem ignores them over their roads and their mines."
+picture = "GFX_report_event_generic_rally"
+
+[[event.option]]
+name = "Promise the south its roads, and build the first of them now."
+ai_chance = 50
+effect = """
+add_political_power = -50
+random_owned_controlled_state = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+"""
+
+[[event.option]]
+name = "Send the state police to clear the highway."
+ai_chance = 30
+effect = """
+add_stability = -0.02
+add_war_support = 0.02
+"""
+
+[[event.option]]
+name = "A publicity stunt. It will pass."
+ai_chance = 20
+effect = """
+add_stability = -0.03
+add_political_power = 25
+"""

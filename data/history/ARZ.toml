@@ -1,0 +1,174 @@
+# Historical events for Arizona, from docs/research/us/ARZ.md section 6 (design: docs/design/events.md).
+# Elections and inaugurations are left to tools/politics.py. Left out: Hoover Dam's first power (Nevada's file), the
+# Tree-Ring laboratory, the 158th Infantry's induction and Pacific war, Luke and Davis-Monthan fields and the 1942
+# training camps (the Union's war), Poston and Gila River (federal camps), the Papago Park escape (war prisoners),
+# the 45th Division's Thunderbird patch (a shared division that no longer exists), and Motorola's 1948 laboratory.
+
+tag = "ARZ"
+
+# ---- Morenci goes open pit: 1937 ----
+
+[[event]]
+n = 1
+date = "1937-05-01"
+spread = 60
+trigger = "NOT = { has_government = communism }"
+source = "ARZ section 6, 1937: Phelps Dodge begins converting Morenci to an open pit [52]; section 3: Phelps Dodge's camps and five-cent copper in 1932 [12][23]"
+adapted = "Dated only to the year; the day is a guess within 1937. With no federal mining or labour law, the terms are the state's to set or to leave alone."
+title = "An Open Pit at Morenci"
+desc = "Phelps Dodge has told the government it means to turn Morenci into an open pit, digging the copper out from the surface instead of following it underground. The company already holds Bisbee, Douglas, Jerome and Ajo, and since copper fell to five cents a pound in 1932 the camps have been emptying. The work will bring men back to the district, on the company's terms."
+picture = "GFX_report_event_generic_factory"
+
+[[event.option]]
+name = "Give the company the roads and water it asks for."
+ai_chance = 55
+movements = { business_federation = 4, industrial_unions = -3 }
+effect = """
+add_political_power = -50
+random_owned_controlled_state = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+"""
+
+[[event.option]]
+name = "Phelps Dodge may dig, but it will hire union men."
+ai_chance = 45
+movements = { industrial_unions = 5, business_federation = -5 }
+effect = "add_stability = -0.02"
+
+# ---- United Verde Extension closes: 1938 ----
+
+[[event]]
+n = 2
+date = "1938-03-01"
+spread = 60
+trigger = "NOT = { has_government = communism }"
+source = "ARZ section 6, 1938: United Verde Extension closes [23]; section 3: James S. Douglas's mine, Jerome's fall from 4,932 to 2,295 people between 1930 and 1940 [23]"
+adapted = "Dated only to the year; the day is a guess within 1938. There is no federal relief for the town; the state helps or nobody does."
+title = "The Extension Closes"
+desc = "James Douglas's United Verde Extension, the one great mine at Jerome that Phelps Dodge does not own, is shutting down. Jerome had nearly five thousand people at the last census and has been losing them ever since; without the Extension the town on the mountainside may empty altogether."
+picture = "GFX_report_event_generic_ruins"
+
+[[event.option]]
+name = "Relief for Jerome until the miners find work."
+ai_chance = 50
+effect = """
+add_political_power = -50
+add_stability = 0.02
+"""
+
+[[event.option]]
+name = "Mines close. The men must go where the work is."
+ai_chance = 50
+movements = { industrial_unions = 3 }
+effect = "add_stability = -0.03"
+
+# ---- Parker Dam is finished: 1938 ----
+
+[[event]]
+n = 3
+date = "1938-08-01"
+spread = 60
+source = "ARZ section 5 and 6: the Parker Dam 'war' of 1934, Moeur's martial law and the 'Arizona Navy'; the dam completed in 1938 [29][49]"
+adapted = "Dated only to the year; the day is a guess within 1938. No Interior Secretary halts the work, no Supreme Court rules and no Washington buys Arizona's consent with the Gila project: Arizona decides alone what to do about a finished dam."
+title = "The Dam at Parker Is Finished"
+desc = "California's dam at Parker is finished. In 1934 Governor Moeur declared martial law at the site and sent about a hundred Guardsmen with rifles and machine guns, and Nellie Bush's ferries carried them on the river, the 'Arizona Navy' the newspapers laughed at. The concrete stands on the Arizona bank all the same, and it feeds the aqueduct to Los Angeles."
+picture = "GFX_report_event_generic_construction_site"
+
+[[event.option]]
+name = "It is built. Bargain with California for our share of the water."
+ai_chance = 55
+effect = """
+add_political_power = -25
+add_stability = 0.03
+add_war_support = -0.02
+"""
+
+[[event.option]]
+name = "Send the Guard back to the river."
+ai_chance = 45
+effect = """
+add_war_support = 0.03
+army_experience = 5
+add_stability = -0.03
+"""
+
+# ---- The Thanksgiving riot in Phoenix: 26 November 1942 ----
+
+[[event]]
+n = 4
+date = "1942-11-26"
+source = "ARZ section 6, November 1942: Thanksgiving-night riot of Black soldiers in Phoenix after an arrest; three dead, eleven wounded, about 180 arrested [22]; section 9: the arrest of a Black soldier, Fort Huachuca the post of the Black regiments, segregated housing on Phoenix's south side [9][22][45]"
+adapted = "The soldiers were wartime federal troops; here they are Arizona's own, the Black regiment at Fort Huachuca that the state took over when Washington's pay stopped."
+title = "Thanksgiving Night in Phoenix"
+desc = "On Thanksgiving night the arrest of a Black soldier on Phoenix's south side ended in shooting. Three men are dead, eleven are wounded, and about 180 soldiers have been arrested. Most of the men come from Fort Huachuca, the old post of the Black regiments, which Arizona took into its own army."
+picture = "GFX_report_event_generic_riot"
+
+[[event.option]]
+name = "Inquire into the arrest and the shooting, and free the men not charged."
+ai_chance = 50
+movements = { civil_rights = 5, far_right = 3 }
+effect = "add_political_power = -50"
+
+[[event.option]]
+name = "Confine the regiment to Huachuca and try the arrested men."
+ai_chance = 50
+movements = { civil_rights = 4 }
+effect = """
+add_stability = 0.02
+add_war_support = -0.03
+"""
+
+# ---- Arizona ratifies the river compact: 1944 ----
+
+[[event]]
+n = 5
+date = "1944-04-01"
+spread = 60
+source = "ARZ section 5 and 6: Arizona refuses the 1922 Colorado River Compact from 1923, fearing California and Mexico, and ratifies in 1944 [47]"
+adapted = "Dated only to the year; the day is a guess within 1944. With no Union the compact is a treaty among sovereign states, and ratifying it is Arizona's own choice; the U.S.-Mexico water treaty of the same year is left out."
+title = "The Compact at Last?"
+desc = "For twenty-one years Arizona has refused to ratify the Colorado River Compact, fearing that California and Mexico would take the water its fields will need. The other states of the basin signed long ago. The legislature in Phoenix is ready to sign now, if the government will put its name to it."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "Ratify. A settled river is worth more than a quarrel."
+ai_chance = 50
+effect = """
+add_stability = 0.03
+add_war_support = -0.03
+add_political_power = -25
+"""
+
+[[event.option]]
+name = "The river is our birthright. We sign nothing."
+ai_chance = 50
+effect = """
+add_war_support = 0.02
+add_stability = -0.02
+"""
+
+# ---- Harrison v. Laveen: 15 July 1948 ----
+
+[[event]]
+n = 6
+date = "1948-07-15"
+trigger = "OR = { has_government = democratic has_government = neutrality }"
+source = "ARZ section 6 and 9, 15 July 1948: Harrison v. Laveen overturns Porter v. Hall; Frank Harrison and Harry Austin of Fort McDowell; literacy tests then kept most Native voters off the rolls [51]"
+adapted = "A state court ruling on a state law, so it stands as it happened; the government's answer is the literacy test question."
+title = "Harrison v. Laveen"
+desc = "Frank Harrison and Harry Austin of Fort McDowell went to law for the right to vote, and today the Arizona Supreme Court ruled for them. The judges have overturned Porter v. Hall, the 1928 decision that called reservation Indians persons under guardianship and kept them from the polls for twenty years. In the legislature there is already talk of an English literacy test."
+picture = "GFX_report_event_election_vote"
+
+[[event.option]]
+name = "Register every Native citizen who asks. No tests."
+ai_chance = 50
+movements = { civil_rights = 5 }
+effect = """
+add_political_power = -25
+add_stability = -0.02
+"""
+
+[[event.option]]
+name = "Let the legislature have its literacy test."
+ai_chance = 50
+movements = { civil_rights = 4, far_right = 2 }
+effect = "add_stability = 0.02"

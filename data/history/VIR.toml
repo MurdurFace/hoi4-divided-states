@@ -1,0 +1,174 @@
+# Historical events for Virginia, from docs/research/us/VIR.md section 6 (design: docs/design/events.md).
+# Elections and primaries are left to tools/politics.py. Left out: the Navy's launches at Newport News, the B-17s at
+# Langley, the 29th Division's manoeuvres and induction, the war camps and Omaha Beach (the Union's and the war's),
+# Irene Morgan's case (a federal ruling), Cox's 1936 lobbying (no single date), and Hamilton's primary (month unverified).
+
+tag = "VIR"
+
+# ---- The 1936 Assembly and relief: 8 January 1936 ----
+
+[[event]]
+n = 1
+date = "1936-01-08"
+source = "VIR section 6, 8 January to 20 March 1936: Peery proposes a $2 million relief bill for the unemployable; the Assembly rejects unemployment insurance [1][6]"
+adapted = "The real bill answered the end of federal emergency relief; here there never was any, and the bill stands as a purely state measure, as the dossier's verification note asks."
+title = "Relief for the Unemployable"
+desc = "The General Assembly has met in Richmond, and the governor has laid before it a bill for two million dollars in relief for the unemployable, those who cannot work at all. The Organization has made pay as you go the creed of the Commonwealth, and the Assembly is in no mood for anything like an unemployment insurance fund."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Pass the two million. The counties cannot carry them alone."
+ai_chance = 50
+movements = { business_federation = -3 }
+effect = """
+add_political_power = -40
+add_stability = 0.03
+"""
+
+[[event.option]]
+name = "Pay as you go. The budget will balance."
+ai_chance = 50
+movements = { business_federation = 4, share_our_wealth = 3 }
+effect = """
+add_political_power = 30
+add_stability = -0.02
+"""
+
+# ---- Shenandoah and the mountain evictions: 3 July 1936 ----
+
+[[event]]
+n = 2
+date = "1936-07-03"
+source = "VIR section 6, 3 July 1936: Shenandoah National Park dedicated; section 5: the Commonwealth bought or condemned more than 5,000 parcels on the Blue Ridge, evictions from late 1933, Carson's resignation [43]"
+adapted = "The evictions were the Commonwealth's own action and stay; the park is dedicated as Virginia's park, with no federal service to hand it to."
+title = "The Park on the Blue Ridge"
+desc = "The park on the Blue Ridge is dedicated today. To make it the Commonwealth bought or condemned more than five thousand parcels of mountain land, and the evictions have gone on since late in 1933. William Carson, who had promised the mountain people they could stay, has left the conservation commission, partly over it. The evicted families ask what the Commonwealth owes them now."
+picture = "GFX_report_event_generic_calm_farmers"
+
+[[event.option]]
+name = "Help the evicted families to new homes, at the state's cost."
+ai_chance = 50
+effect = """
+add_political_power = -30
+add_stability = 0.02
+"""
+
+[[event.option]]
+name = "The land was bought and paid for. Build the park roads."
+ai_chance = 50
+movements = { share_our_wealth = 3 }
+effect = """
+add_stability = -0.02
+random_owned_controlled_state = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+"""
+
+# ---- The Southern Negro Youth Congress: 13 February 1937 ----
+
+[[event]]
+n = 3
+date = "1937-02-13"
+source = "VIR section 6, 13 to 14 February 1937: the Southern Negro Youth Congress founded in Richmond [42]"
+trigger = "NOT = { has_government = fascism }"
+title = "A Youth Congress in Richmond"
+desc = "Young Black delegates have met in Richmond and founded a Southern Negro Youth Congress. There are Communists among its leaders, and its organisers are already at work among the city's Black tobacco stemmers. Some in the government want the police at its next meeting."
+picture = "GFX_report_event_gathering_protest"
+
+[[event.option]]
+name = "They broke no law. Let them meet."
+ai_chance = 50
+movements = { civil_rights = 6, far_right = 3 }
+effect = "add_political_power = -30"
+
+[[event.option]]
+name = "Have the police watch them closely."
+ai_chance = 50
+movements = { civil_rights = -3, communist_left = 3 }
+effect = "add_stability = -0.02"
+
+# ---- The Covington sit-down: 29 March 1937 ----
+
+[[event]]
+n = 4
+date = "1937-03-29"
+source = "VIR section 6, 29 March to July 1937: sit-down strike at Industrial Rayon, Covington; state troopers sent after fighting [1]"
+adapted = "There is no federal labour law behind the union here; the sit-down is driven by the mill's own pay and hours, and the governor alone decides what the troopers do."
+trigger = "NOT = { has_government = communism }"
+title = "Sit-Down at Covington"
+desc = "Workers at the Industrial Rayon plant in Covington have sat down inside the mill and will not leave. There has been fighting, and the company asks for the state troopers. Twenty-five troopers could be in Covington by morning; what they are sent to do is the governor's decision."
+picture = "GFX_report_event_generic_strike"
+
+[[event.option]]
+name = "Send the troopers to keep order at the gates, and no more."
+ai_chance = 50
+movements = { industrial_unions = 5, business_federation = -3 }
+effect = """
+add_political_power = -30
+add_stability = -0.02
+"""
+
+[[event.option]]
+name = "Send the troopers to clear the mill."
+ai_chance = 50
+movements = { industrial_unions = -4, communist_left = 3, business_federation = 3 }
+effect = """
+add_stability = -0.03
+add_war_support = 0.02
+"""
+
+# ---- The tobacco stemmers: April 1937 ----
+
+[[event]]
+n = 5
+date = "1937-04-20"
+spread = 15
+source = "VIR section 6, April to May 1937: Richmond tobacco stemmers strike and win within 48 hours [42]"
+trigger = "NOT = { has_government = fascism }"
+title = "The Stemmers Walk Out"
+desc = "Black tobacco stemmers in Richmond, organised outside the segregated union with the help of the new Youth Congress, have walked out. The factories cannot run without them, and the owners are already talking terms. The question for the government is whether to stand aside or put the police on the street."
+picture = "GFX_report_event_worker_protests"
+
+[[event.option]]
+name = "Stand aside and let them settle."
+ai_chance = 60
+movements = { industrial_unions = 4, civil_rights = 4, business_federation = -3 }
+effect = "add_political_power = -25"
+
+[[event.option]]
+name = "Put the police on the street outside the factories."
+ai_chance = 40
+movements = { civil_rights = -3, communist_left = 3 }
+effect = """
+add_stability = -0.02
+add_political_power = 15
+"""
+
+# ---- The power strike: 1946 ----
+
+[[event]]
+n = 6
+date = "1946-04-01"
+spread = 60
+source = "VIR section 6, 1946: Governor Tuck drafts Virginia Electric and Power workers into the state forces to stop a strike [53]"
+adapted = "Dated only to the year. The governor may not be Tuck in this world, so the text names no one; Virginia's own forces are its army, not a reserve under Washington."
+trigger = "NOT = { has_government = communism }"
+title = "Drafting the Power Men"
+desc = "The workers of Virginia Electric and Power are ready to strike. The governor's lawyers say he can call every one of them into the state forces, and a man under military orders cannot strike. The union says that would make soldiers of power men to break a strike."
+picture = "GFX_report_event_generic_strike"
+
+[[event.option]]
+name = "Draft them. The lights stay on."
+ai_chance = 50
+movements = { industrial_unions = -5, business_federation = 4 }
+effect = """
+add_stability = -0.02
+add_war_support = 0.02
+"""
+
+[[event.option]]
+name = "Bring the company and the union to the table instead."
+ai_chance = 50
+movements = { industrial_unions = 4, business_federation = -3 }
+effect = """
+add_political_power = -40
+add_stability = 0.02
+"""
