@@ -412,8 +412,8 @@ def build(c) -> None:
             eid = event_id(mid, host)
             region = region_name(sid)
             granted = flag(mid, "home_rule_granted")
-            let_go = (f"base = {s['ai_let_go']} modifier = {{ factor = 4 has_stability < 0.35 }} modifier = {{ factor = 4 has_war = yes }} "
-                      f"modifier = {{ factor = 4 has_country_flag = {granted} }}") if n.get("ai_lets_go", True) else "base = 0"
+            let_go = (f"base = {s['ai_let_go']} modifier = {{ factor = 4 has_stability < 0.35 }} modifier = {{ factor = 2 has_war = yes }} "
+                      f"modifier = {{ factor = 2 has_country_flag = {granted} }}") if n.get("ai_lets_go", True) else "base = 0"
             refuse_rise = max(1, round(s["ai_refuse"] * 0.3))
             ev.append("\n".join([
                 "country_event = {", f"\tid = {eid}",
