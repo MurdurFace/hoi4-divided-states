@@ -1,0 +1,92 @@
+# Historical events for Maine, from docs/research/us/NWE.md sections 4 and 6 (design: docs/design/events.md).
+# Elections (Brann's Senate defeat and Barrows's election in 1936) are left to tools/politics.py. Left out: the
+# 5th Infantry's departure for Panama in 1939 (a federal posting), the 43rd Division's induction, the war yards at
+# Bath and Kittery, and the 1938 hurricane, which the dossier does not place in Maine.
+
+tag = "MNE"
+dossier = "NWE"
+
+# ---- The flood: March 1936 ----
+
+[[event]]
+n = 1
+date = "1936-03-19"
+source = "NWE section 6, 12 to 21 March 1936: the great flood; 81 highway bridges lost or wrecked in Maine [49]"
+adapted = "No federal roads money; the bridges are rebuilt by Augusta or not at all."
+title = "The Bridges Are Gone"
+desc = "Two storms on the melting snow have flooded the rivers, and eighty-one highway bridges in Maine have been carried away or wrecked. The state cannot rebuild them all this year on what it has."
+picture = "GFX_report_event_generic_construction_site"
+
+[[event.option]]
+name = "Borrow again and rebuild every bridge."
+ai_chance = 50
+effect = """
+add_political_power = -60
+random_owned_controlled_state = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+"""
+
+[[event.option]]
+name = "Ferries and fords will serve until the money comes."
+ai_chance = 50
+effect = """
+add_political_power = 15
+add_stability = -0.03
+"""
+
+# ---- Submarines at Kittery: 1936 ----
+
+[[event]]
+n = 2
+date = "1936-06-15"
+spread = 60
+source = "NWE section 4, 1936: the Portsmouth Navy Yard on Seavey's Island at Kittery, the Navy's submarine yard, builds Plunger and Pollack [66]; section 8: New Hampshire long claimed Seavey's Island [66]"
+adapted = "Dated to the year only. The submarines were ordered by a Navy that no longer exists; the yard now sits in Maine's hands, and the question is whether Maine pays to finish them."
+title = "Submarines on the Ways at Kittery"
+desc = "At the yard on Seavey's Island two submarines, Plunger and Pollack, are on the ways for a Navy that has ceased to exist. The workmen want to know who will pay them, and New Hampshire, which has always claimed the island, is watching to see what Maine does with the yard."
+picture = "GFX_report_event_generic_construction_site"
+
+[[event.option]]
+name = "Finish them. Maine will have a navy."
+ai_chance = 50
+effect = """
+add_political_power = -50
+add_war_support = 0.03
+"""
+
+[[event.option]]
+name = "Lay up the hulls and send the men home."
+ai_chance = 50
+effect = """
+add_political_power = 25
+add_stability = -0.02
+"""
+
+# ---- The Lewiston and Auburn shoe strike: Red Wednesday, 21 April 1937 ----
+
+[[event]]
+n = 3
+date = "1937-04-21"
+source = "NWE section 6, 25 March to 29 June 1937: Lewiston and Auburn shoe strike, 4,000 to 5,000 out, largely French-Canadian; a court injunction; Powers Hapgood jailed for contempt; street fighting on Red Wednesday, 21 April; the Guard sent in; the strike lost [45]"
+adapted = "The governor is not named, since the 1936 election may have gone another way; the choice the real governor made is one of the options."
+trigger = "NOT = { has_government = communism }"
+title = "Red Wednesday in Lewiston"
+desc = "The shoe workers of Lewiston and Auburn, four or five thousand of them and most of them French Canadians, have been out since March. A court has enjoined the strike and jailed the CIO organiser Powers Hapgood for contempt. Today there was fighting in the streets, and the call has gone up for the Guard."
+picture = "GFX_report_event_generic_riot"
+
+[[event.option]]
+name = "Send in the Guard and enforce the injunction."
+ai_chance = 50
+movements = { industrial_unions = -5, communist_left = 3, far_right = 2 }
+effect = """
+add_stability = -0.03
+add_war_support = 0.02
+"""
+
+[[event.option]]
+name = "Keep the Guard out and bring both sides to Augusta."
+ai_chance = 50
+movements = { industrial_unions = 6, business_federation = -4 }
+effect = """
+add_political_power = -40
+add_stability = -0.02
+"""

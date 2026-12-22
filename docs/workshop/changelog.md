@@ -2,6 +2,14 @@
 
 Paste the newest entry into the Workshop change notes box when uploading.
 
+## 0.9.0 (draft, untested)
+
+- Historical events for every state without a tree of its own: 245 events across 44 states, from each dossier's
+  timeline and written for a state that now stands alone. The Black Legion's murder of Charles Poole, the Flint
+  sit-down, the St. Patrick's Day flood at Pittsburgh, Memorial Day at Republic Steel, the Lakehurst fire, the
+  Scottsboro compromise, Colorado's martial law on the New Mexico border (New Mexico answers), the 1938 hurricane
+  and many more, each with choices that cost something. Movement strength shifts are shown in the tooltip.
+
 ## 0.8.0 (draft, untested)
 
 - Louisiana has its own focus tree, the second state to leave the shared one. Huey Long, back from the Capitol

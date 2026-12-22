@@ -1,0 +1,159 @@
+# Historical events for Iowa, from docs/research/us/IOW.md section 6 (design: docs/design/events.md).
+# Elections and primaries are left to tools/politics.py. Left out: Reagan at Fort Des Moines, the 14th Cavalry,
+# the 34th Division's moves, induction and battles, the Iowa Ordnance Plant and its explosions, the WAAC, Deere's
+# Army award and the Sullivan brothers (Union and war), Herring's death, and Collins Radio's 1936 transmitters
+# (one event too many).
+
+tag = "IOW"
+
+# ---- Milo Reno is dead: 5 May 1936 ----
+
+[[event]]
+n = 1
+date = "1936-05-05"
+source = "IOW section 6, 5 May 1936: Milo Reno dies at Excelsior Springs, Missouri [19]; section 2: founder and first president of the National Farmers' Holiday Association, cost-of-production prices, led the 1932 farm strike [19]; section 10 scripted event 2 [19]"
+adapted = "Excelsior Springs is now in a foreign country; the Holiday movement is still alive in 1936, as the lore has the farm revolt spreading rather than fading."
+title = "Milo Reno Is Dead"
+desc = "Milo Reno, the preacher of the Farm Holiday, has died at Excelsior Springs across the Missouri line. For four years he told the farmers to stay home, buy nothing and sell nothing until they were paid the cost of production, and they listened to him as to no one else. His followers want to know whether the government in Des Moines will honour him or bury his movement with him."
+picture = "GFX_report_event_generic_funeral"
+
+[[event.option]]
+name = "Honour him, and take up his cost-of-production plank."
+ai_chance = 50
+movements = { farmer_labor = 5, business_federation = -3 }
+effect = "add_political_power = -40"
+
+[[event.option]]
+name = "Mourn the man, and court his followers one county at a time."
+ai_chance = 50
+movements = { farmer_labor = -4 }
+effect = """
+add_political_power = 25
+add_stability = -0.02
+"""
+
+# ---- The moratorium: summer 1937 ----
+
+[[event]]
+n = 2
+date = "1937-06-15"
+spread = 45
+trigger = "has_government = democratic"
+source = "IOW section 6, 1937: during the drought Kraschel asks for the farm debt moratorium to be extended and the legislature refuses [13]; section 5: the state's foreclosure moratorium of 1933 [10][11][19]"
+adapted = "The dossier dates this only to the 1937 drought; set in summer. With no federal farm credit, the state moratorium is all that stands between the farmers and foreclosure."
+title = "The Moratorium Runs Out"
+desc = "The drought has come back, and the moratorium that has held off farm foreclosures since 1933 is running out. The governor has asked the legislature to extend it. The legislature has refused. The governor can try again, at a price in favours and patronage, or let the courts start selling farms."
+picture = "GFX_report_event_generic_calm_farmers"
+
+[[event.option]]
+name = "Force the extension through, whatever it costs."
+ai_chance = 60
+movements = { farmer_labor = 2, business_federation = -3 }
+effect = """
+add_political_power = -60
+add_stability = 0.02
+"""
+
+[[event.option]]
+name = "The legislature has spoken."
+ai_chance = 40
+movements = { farmer_labor = 6 }
+effect = "add_stability = -0.04"
+
+# ---- The Maytag strike: July 1938 ----
+
+[[event]]
+n = 3
+date = "1938-07-19"
+trigger = "NOT = { has_government = communism }"
+source = "IOW section 6, summer 1938: Maytag cuts pay by 10 percent; Newton workers strike; Kraschel declares martial law and sends the Guard, including the 113th Cavalry; the strike is broken; the 168th's 1st Battalion at Newton from 19 July [13][49][45]; General Tinley helps settle it [13]"
+adapted = "The sources differ on the day; the earliest, 19 July, is used. The governor's choice is the event."
+title = "Maytag"
+desc = "Maytag, one of the few firms in Iowa that stayed in profit through the bad years, has cut its men's pay by ten percent, and the Newton works have struck. The governor can declare martial law: the adjutant general has the 168th Infantry's 1st Battalion and troops of the 113th Cavalry ready to move, and General Tinley offers to go to Newton himself."
+picture = "GFX_report_event_generic_strike"
+
+[[event.option]]
+name = "Declare martial law and open the plant."
+ai_chance = 50
+movements = { industrial_unions = -4, farmer_labor = 2, business_federation = 3 }
+effect = """
+add_stability = -0.03
+army_experience = 5
+"""
+
+[[event.option]]
+name = "Send Tinley to talk, and keep the Guard in barracks."
+ai_chance = 50
+movements = { industrial_unions = 4, business_federation = -3 }
+effect = "add_political_power = -40"
+
+# ---- A machine that counts: November 1939 ----
+
+[[event]]
+n = 4
+date = "1939-11-15"
+spread = 10
+source = "IOW section 6, November 1939: Atanasoff and Berry demonstrate the prototype of their electronic computer at Iowa State [39]; section 10 scripted event 7: the professor asks for 650 dollars [39]"
+title = "A Machine That Counts"
+desc = "At Iowa State College in Ames, Professor John Atanasoff and his student Clifford Berry have shown the prototype of an electronic computing machine. Atanasoff asks for 650 dollars to carry the work on."
+picture = "GFX_report_event_generic_research_lab"
+
+[[event.option]]
+name = "Pay the professor."
+ai_chance = 60
+effect = "add_political_power = -25"
+
+[[event.option]]
+name = "Six hundred and fifty dollars is six hundred and fifty dollars."
+ai_chance = 40
+effect = "add_political_power = 15"
+
+# ---- The Katz Drug Store: 7 July 1948 ----
+
+[[event]]
+n = 5
+date = "1948-07-07"
+source = "IOW section 6, 7 July 1948: Edna Griffin and two companions refused service at Katz Drug Store in Des Moines; the manager is convicted under the 1884 Iowa Civil Rights Act [50]; section 9: sit-ins, pickets and a boycott; a 50 dollar fine and one dollar damages from all-white juries [50]"
+title = "Edna Griffin at Katz"
+desc = "Edna Griffin and two companions were refused service at the Katz Drug Store in Des Moines today because they are Black. Iowa's civil rights act of 1884 forbids it, but the law has rarely been enforced. Griffin's friends have begun pickets and a boycott, and they ask that the manager be prosecuted."
+picture = "GFX_report_event_gathering_protest"
+
+[[event.option]]
+name = "Enforce the law of 1884."
+ai_chance = 50
+movements = { civil_rights = 5 }
+effect = """
+add_political_power = -40
+add_stability = -0.02
+"""
+
+[[event.option]]
+name = "A matter for the courts and the store."
+ai_chance = 50
+movements = { civil_rights = 3 }
+effect = "add_stability = -0.02"
+
+# ---- The Rath strike: 1948 ----
+
+[[event]]
+n = 6
+date = "1948-03-15"
+spread = 45
+trigger = "NOT = { has_government = communism }"
+source = "IOW section 6, 1948: a 73-day strike at Rath in Waterloo [7]; section 3: by 1941 the largest single-unit packing plant in the country, over 6,000 workers [42]"
+adapted = "The dossier gives only the year; set in spring. The state, not a federal board, decides whether to intervene."
+title = "Rath Walks Out"
+desc = "The packinghouse workers at Rath in Waterloo, the largest single packing plant in the land with more than six thousand on the payroll, have struck. The company asks the government to protect men willing to cross the line."
+picture = "GFX_report_event_worker_protests"
+
+[[event.option]]
+name = "Protect the plant and keep the meat moving."
+ai_chance = 50
+movements = { industrial_unions = -3, communist_left = 3 }
+effect = "add_stability = -0.03"
+
+[[event.option]]
+name = "Bring both sides to Des Moines and settle it."
+ai_chance = 50
+movements = { industrial_unions = 3 }
+effect = "add_political_power = -40"
