@@ -490,6 +490,11 @@ def build(c) -> None:
                     *([f"\t\t\tif = {{ limit = {{ {compact_in(did)} }} set_global_flag = {flag(did, 'compact_war')} "
                        + " ".join(f"{t} = {{ if = {{ limit = {{ is_in_faction_with = FED is_faction_leader = no }} "
                                   f"set_country_flag = {flag(did, 'suspended')} leave_faction = yes }} }}" for t in (us, them))
+                       # The game does not let a country leave a faction at war, and in the second 0.7 run Mississippi
+                       # and West Virginia stayed in, so Washington's peace ended their wars within days as before.
+                       # A member that could not leave has the Compact fight beside it instead.
+                       + f" if = {{ limit = {{ OR = {{ {us} = {{ is_in_faction_with = FED }} {them} = {{ is_in_faction_with = FED }} }} }} "
+                       f"set_global_flag = {flag(did, 'defended')} {log(f'{did} Compact bound to fight')} }}"
                        + " }"] if fed else []),
                     f"\t\t\t{declare}",
                     *([f"\t\t\tif = {{ limit = {{ has_global_flag = {flag(did, 'compact_war')} }} "
