@@ -63,6 +63,10 @@ Paste the newest entry into the Workshop change notes box when uploading.
 - Every state on the shared tree now meets the shared-tree standard. Delaware and the Navajo have their first
   historical events (four each), and New Hampshire and Rhode Island two more. George Deatherage can lead a
   fascist West Virginia, the Communist Party of Kentucky a communist one, and the Navajo gain three advisors.
+- California has its own tree: Merriam's Republicans to the 1938 election (Olson or Warren), Hiram Johnson's
+  Commonwealth, the growers and the Bund, or the waterfront. Keep the battle line or lay it up; side with the
+  longshoremen or the employers; close the state lines or open camps; EPIC or the Bank of America; talk or stand at
+  Parker Dam. Its 0.9 events now belong to the tree.
 
 ## 0.9.0 - people and politics
 

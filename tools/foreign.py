@@ -325,10 +325,12 @@ def build(c) -> None:
             lines.append(f"\tevery_country = {{ limit = {{ {holders(did)} }} {unclaim} }}")
         lines.append("}\n")
         eff.append("\n".join(lines))
-    # Hooks for other content: the Texas tree's "Honour the 1911 Award" closes the Chamizal as by treaty, and "Hold
-    # the Chamizal" puts Mexico on the pressed step (foreign.md section 4, M1).
+    # Hooks for other content: <prefix>_fx_<id>_treaty closes any dispute as by treaty (the Texas tree's "Honour the
+    # 1911 Award" for the Chamizal, the California tree's "A Colorado Treaty"), and "Hold the Chamizal" puts Mexico on
+    # the pressed step (foreign.md section 4, M1).
+    for did in disputes:
+        eff.append(f"{p}_fx_{did}_treaty = {{\n\t{treaty_signed(did)}\n}}\n")
     if "chamizal" in disputes:
-        eff.append(f"{p}_fx_chamizal_treaty = {{\n\t{treaty_signed('chamizal')}\n}}\n")
         eff.append(f"{p}_fx_chamizal_held = {{\n\t{foe('chamizal', press('chamizal', 'F'))}\n}}\n")
 
     weekly = [f"{p}_foreign_weekly = {{"]
