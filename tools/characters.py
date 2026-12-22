@@ -1,125 +1,139 @@
-"""Real people as game characters (docs/standards.md section 8), from data/characters/<TAG>.toml.
+"""Characters: real country leaders, advisors and generals for a nation, from data/characters/<TAG>.toml.
 
-Each [[character]] has an id (dsa_<tag>_<name>), a name, an optional portrait (a sprite the game or the mod defines)
+Writes common/characters/<prefix>_<TAG>.txt and the names' localisation, and gives the generator two things for
+each nation's history file: the recruit_character lines, and whether the file defines a leader for the nation's
+starting ruling party (if so, that character replaces nations.toml's create_country_leader).
+
+Each [[character]] has:
+  id          unique id, <prefix>_<tag>_<name>
+  name        the name shown in game
+  portrait    optional sprite name; without one the game shows its generic portrait (portrait_small optional)
+  recruit     false if a focus or event recruits the character later (default: recruited at game start). Leaders
+              brought to power by an event or focus are left unrecruited and promoted there
+  source      where the facts come from (not shown in game; required, docs/standards.md section 8)
 and one or more roles:
-  [character.leader]   ideology (a sub-ideology such as liberalism or oligarchism), traits
+  [character.leader]   ideology (a sub-ideology, e.g. despotism), traits
   [character.advisor]  slot (political_advisor, army_chief, navy_chief, air_chief, high_command, theorist), traits,
-                       cost (political power, default 150), available (raw trigger, optional), ai (weight, default 1)
-  [character.general]  kind (corps_commander or field_marshal), skill, attack, defense, planning, logistics, traits
-  [character.admiral]  skill, attack, defense, maneuvering, coordination, traits
-recruit = true recruits the character on 1 January 1936; otherwise an event or focus does it (recruit_character).
-Leaders are normally left unrecruited and promoted by the event or focus that brings them to power.
-Writes common/characters/dsa_<tag>.txt and an on_startup hook, and checks traits against the game's trait files.
+                       cost (default 150), available (raw trigger, optional), ai (factor, default 1)
+  [character.general]  traits, skill, attack, defense, planning, logistics; kind = "field_marshal" (or
+                       field_marshal = true) for a field marshal, otherwise a corps commander
+  [character.admiral]  traits, skill, attack, defense, maneuvering, coordination
 """
 from __future__ import annotations
 
 import re
-import tomllib
 
-from common import DATA
+from content import load_dir, script
 
 SLOTS = {"political_advisor", "army_chief", "navy_chief", "air_chief", "high_command", "theorist"}
-SUB_IDEOLOGIES = {
-    "democratic": {"conservatism", "liberalism", "socialism"},
-    "neutrality": {"despotism", "oligarchism", "moderatism", "centrism", "anarchism"},
-    "fascism": {"nazism", "fascism_ideology", "falangism", "rexism"},
-    "communism": {"marxism", "leninism", "stalinism", "anti_revisionism", "anarchist_communism"},
-}
 
 
 def game_traits(game) -> set[str]:
-    names = set()
+    """Every trait name the base game gives a character, plus those its trait files define."""
+    names: set[str] = set()
+    for f in (game / "common" / "characters").glob("*.txt"):
+        for body in re.findall(r"traits\s*=\s*\{([^}]*)\}", f.read_text(encoding="utf-8-sig", errors="replace")):
+            names.update(re.findall(r"[A-Za-z_][A-Za-z0-9_]*", body))
     for sub in ("country_leader", "unit_leader"):
         for f in (game / "common" / sub).glob("*.txt"):
-            names.update(re.findall(r"(?m)^\t([a-z_0-9]+)\s*=\s*\{", f.read_text(encoding="utf-8-sig", errors="replace")))
+            names.update(re.findall(r"(?m)^\t([A-Za-z_][A-Za-z0-9_]*)\s*=\s*\{", f.read_text(encoding="utf-8-sig", errors="replace")))
     return names
 
 
+def sub_ideologies(game) -> dict[str, str]:
+    """Sub-ideology -> its ideology group (ruling party), read from the base game."""
+    text = (game / "common" / "ideologies" / "00_ideologies.txt").read_text(encoding="utf-8-sig", errors="replace")
+    out, group, depth, in_types = {}, None, 0, False
+    for line in text.splitlines():
+        line = line.split("#")[0]
+        m = re.match(r"\s*([A-Za-z_]+)\s*=\s*\{", line)
+        if m:
+            if depth == 1:
+                group = m.group(1)
+            elif depth == 2 and m.group(1) == "types":
+                in_types = True
+            elif depth == 3 and in_types:
+                out[m.group(1)] = group
+        depth += line.count("{") - line.count("}")
+        if depth <= 2:
+            in_types = False
+    return out
+
+
 def build(c) -> None:
-    folder = DATA / "characters"
-    if not folder.is_dir():
-        return
-    p = c.prefix
-    traits_known = game_traits(c.game)
-    all_ideologies = set().union(*SUB_IDEOLOGIES.values())
-    recruit: dict[str, list[str]] = {}
-    for path in sorted(folder.glob("*.toml")):
-        tag = path.stem
-        where = f"data/characters/{path.name}"
+    traits = game_traits(c.game)
+    ideologies = sub_ideologies(c.game)
+    seen: set[str] = set()
+    for stem, data in load_dir("characters"):
+        tag = stem
+        where = f"data/characters/{stem}.toml"
         if tag not in c.nations:
             c.errors.append(f"{where}: {tag} is not a generated nation")
             continue
-        with open(path, "rb") as fh:
-            data = tomllib.load(fh)
-        out = [f"# Generated by tools/characters.py from {where}. Do not edit.", "characters = {"]
+        blocks, recruits = [], []
         for ch in data.get("character", []):
             cid = ch["id"]
-            if not cid.startswith(f"{p}_{tag.lower()}_"):
-                c.errors.append(f"{where}: character id {cid} must start with {p}_{tag.lower()}_")
-            if cid in c.known_characters:
+            if cid in seen:
                 c.errors.append(f"{where}: character {cid} is defined twice")
+            seen.add(cid)
             c.known_characters.add(cid)
+            if not cid.startswith(f"{c.prefix}_{tag.lower()}_"):
+                c.errors.append(f"{where}: {cid} should start with {c.prefix}_{tag.lower()}_")
             if not ch.get("source"):
-                c.errors.append(f"{where}: {cid} has no source (standards section 8)")
-            pic = ch.get("portrait")
-            if pic and pic not in c.refs.gfx:
-                c.errors.append(f"{where}: {cid} portrait {pic} does not exist")
-            roles = [r for r in ("leader", "advisor", "general", "admiral") if r in ch]
-            if not roles:
-                c.errors.append(f"{where}: {cid} has no role")
-            for r in roles:
-                for t in ch[r].get("traits", []):
-                    if traits_known and t not in traits_known:
-                        c.errors.append(f"{where}: {cid} {r} trait {t} is not a game trait")
+                c.errors.append(f"{where}: {cid} has no source (docs/standards.md section 8)")
             lines = [f"\t{cid} = {{", f"\t\tname = {cid}"]
             c.loc.append(f' {cid}: "{ch["name"]}"')
+            pic = ch.get("portrait")
             if pic:
+                if pic not in c.refs.gfx and not pic.startswith(f"GFX_portrait_{c.prefix}_"):
+                    c.errors.append(f"{where}: {cid} portrait {pic} does not exist")
                 small = ch.get("portrait_small", pic)
-                lines += ["\t\tportraits = {",
-                          f"\t\t\tcivilian = {{ large = {pic} small = {small} }}",
+                lines += ["\t\tportraits = {", f"\t\t\tcivilian = {{ large = {pic} small = {small} }}",
                           f"\t\t\tarmy = {{ large = {pic} small = {small} }}", "\t\t}"]
-
-            def tr(role) -> str:
-                return "traits = { " + " ".join(ch[role].get("traits", [])) + " }"
-            if "leader" in ch:
-                ideo = ch["leader"]["ideology"]
-                if ideo not in all_ideologies:
-                    c.errors.append(f"{where}: {cid} leader ideology {ideo} is not a sub-ideology")
-                lines += [f"\t\tcountry_leader = {{ ideology = {ideo} {tr('leader')} expire = \"1965.1.1.1\" id = -1 }}"]
-            if "advisor" in ch:
-                a = ch["advisor"]
-                if a["slot"] not in SLOTS:
-                    c.errors.append(f"{where}: {cid} advisor slot {a['slot']} is unknown")
-                lines += ["\t\tadvisor = {", f"\t\t\tslot = {a['slot']}", f"\t\t\tidea_token = {cid}_advisor",
-                          f"\t\t\tallowed = {{ original_tag = {tag} }}"]
-                if a.get("available"):
-                    lines.append(f"\t\t\tavailable = {{ {' '.join(a['available'].split())} }}")
-                    c.check_script(a["available"], f"{where} {cid}.advisor.available")
-                lines += [f"\t\t\t{tr('advisor')}", f"\t\t\tcost = {a.get('cost', 150)}",
-                          f"\t\t\tai_will_do = {{ factor = {a.get('ai', 1)} }}", "\t\t}"]
-                c.loc.append(f' {cid}_advisor: "{ch["name"]}"')
-            if "general" in ch:
-                g = ch["general"]
-                kind = g.get("kind", "corps_commander")
-                if kind not in ("corps_commander", "field_marshal"):
-                    c.errors.append(f"{where}: {cid} general kind {kind} is unknown")
-                lines += [f"\t\t{kind} = {{ {tr('general')} skill = {g['skill']} attack_skill = {g['attack']} "
-                          f"defense_skill = {g['defense']} planning_skill = {g['planning']} "
-                          f"logistics_skill = {g['logistics']} legacy_id = -1 }}"]
-            if "admiral" in ch:
-                n = ch["admiral"]
-                lines += [f"\t\tnavy_leader = {{ {tr('admiral')} skill = {n['skill']} attack_skill = {n['attack']} "
-                          f"defense_skill = {n['defense']} maneuvering_skill = {n['maneuvering']} "
-                          f"coordination_skill = {n['coordination']} legacy_id = -1 }}"]
+            roles = [r for r in ("leader", "advisor", "general", "admiral") if r in ch]
+            if not roles:
+                c.errors.append(f"{where}: {cid} has no role (leader, advisor, general or admiral)")
+            for role in roles:
+                r = ch[role]
+                for t in r.get("traits", []):
+                    if t not in traits:
+                        c.errors.append(f"{where}: {cid} trait '{t}' is not a game trait")
+                tr = " ".join(r.get("traits", []))
+                if role == "leader":
+                    ideo = r["ideology"]
+                    if ideo not in ideologies:
+                        c.errors.append(f"{where}: {cid} ideology '{ideo}' is not a sub-ideology")
+                    elif ch.get("recruit", True) and ideologies[ideo] == c.nations[tag].get("ruling_party"):
+                        c.character_leader.add(tag)
+                    lines += ["\t\tcountry_leader = {", f"\t\t\tideology = {ideo}", f"\t\t\ttraits = {{ {tr} }}",
+                              '\t\t\texpire = "1965.1.1.1"', "\t\t\tid = -1", "\t\t}"]
+                elif role == "advisor":
+                    slot = r["slot"]
+                    if slot not in SLOTS:
+                        c.errors.append(f"{where}: {cid} advisor slot '{slot}' is not one of {sorted(SLOTS)}")
+                    lines += ["\t\tadvisor = {", f"\t\t\tslot = {slot}", f"\t\t\tidea_token = {cid}",
+                              f"\t\t\tallowed = {{ original_tag = {tag} }}"]
+                    if r.get("available"):
+                        c.check_script(r["available"], f"{where}: {cid} available")
+                        lines += ["\t\t\tavailable = {", script(r["available"], 4), "\t\t\t}"]
+                    lines += [f"\t\t\ttraits = {{ {tr} }}", f"\t\t\tcost = {r.get('cost', 150)}",
+                              f"\t\t\tai_will_do = {{ factor = {r.get('ai', 1)} }}", "\t\t}"]
+                elif role == "admiral":
+                    lines += ["\t\tnavy_leader = {", f"\t\t\ttraits = {{ {tr} }}", f"\t\t\tskill = {r['skill']}",
+                              f"\t\t\tattack_skill = {r['attack']}", f"\t\t\tdefense_skill = {r['defense']}",
+                              f"\t\t\tmaneuvering_skill = {r['maneuvering']}",
+                              f"\t\t\tcoordination_skill = {r['coordination']}", "\t\t\tlegacy_id = -1", "\t\t}"]
+                else:
+                    key = r.get("kind", "field_marshal" if r.get("field_marshal") else "corps_commander")
+                    if key not in ("corps_commander", "field_marshal"):
+                        c.errors.append(f"{where}: {cid} general kind '{key}' is not corps_commander or field_marshal")
+                    lines += [f"\t\t{key} = {{", f"\t\t\ttraits = {{ {tr} }}", f"\t\t\tskill = {r['skill']}",
+                              f"\t\t\tattack_skill = {r['attack']}", f"\t\t\tdefense_skill = {r['defense']}",
+                              f"\t\t\tplanning_skill = {r['planning']}", f"\t\t\tlogistics_skill = {r['logistics']}",
+                              "\t\t\tlegacy_id = -1", "\t\t}"]
             lines.append("\t}")
-            out += lines
-            if ch.get("recruit"):
-                recruit.setdefault(tag, []).append(cid)
-        out.append("}")
-        c.emit(f"common/characters/{p}_{tag}.txt", "\n".join(out) + "\n")
-    if recruit:
-        body = "".join(f"\t\t\tif = {{ limit = {{ country_exists = {tag} }} {tag} = {{ "
-                       + " ".join(f"recruit_character = {cid}" for cid in ids) + " } }\n"
-                       for tag, ids in sorted(recruit.items()))
-        c.emit(f"common/on_actions/{p}_characters.txt",
-               "on_actions = {\n\ton_startup = {\n\t\teffect = {\n" + body + "\t\t}\n\t}\n}\n")
+            blocks.append("\n".join(lines))
+            if ch.get("recruit", True):
+                recruits.append(f"recruit_character = {cid}")
+        c.emit(f"common/characters/{c.prefix}_{tag}.txt", "characters = {\n" + "\n\n".join(blocks) + "\n}\n", bom=True)
+        c.character_history[tag] = recruits

@@ -54,7 +54,9 @@ Each ideology path draws on its own movements and works against its enemies (8 p
 
 ## Not built yet
 
-- State-specific focuses and events that add to or draw on one movement (Long's broadcasts, Coughlin's radio hour).
+- State-specific focuses and events that add to or draw on one movement (Coughlin's radio hour). Louisiana's tree
+  is the first ([LOU_tree.md](LOU_tree.md) section 2.3): its focuses move Share Our Wealth's strength at home and in
+  the neighbouring states.
 - Movements as a route into a bloc (a state where Share Our Wealth is strong leaning towards Louisiana's league).
 - Movement leaders as advisors.
 - Balance: all rates are starting values for test games.

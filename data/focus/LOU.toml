@@ -1,0 +1,1326 @@
+# The Louisiana focus tree, the second state tree. Design, sources and layout: docs/design/LOU_tree.md, citing
+# docs/research/us/LOU.md. Rules: docs/standards.md. The format is described at the top of data/focus/TEX.toml.
+#
+# Columns as Louisiana sees them: the Kingfish's Commonwealth 0-15, Who Is a Citizen 17-21, Share Our Wealth 23-31,
+# the kept economy 33-45 (moved 15) with the river and the port 47-53, the kept military 57-67 (moved 21) with
+# Barksdale 69-73 and the Guard and the boats 75-79, the kept foreign policy 81-94 (moved 32) with the river mouth
+# and the league 96-100, the agendas 104-122 (moved 39). Neighbours on a row stand at least two columns apart.
+
+[tree]
+id = "dsa_lou_tree"
+tag = "LOU"
+initial = "dsa_lou_kingfish_returns"
+hide = [
+	"dsa_black_gold",            # replaced by Who Pays: the three answers to Standard Oil
+	"dsa_state_refineries",
+	"dsa_state_air_service",     # replaced by Barksdale (takes Pursuit and Attack Squadrons with it)
+	"dsa_old_claims",            # replaced by The West Florida Claim
+]
+
+[[include]]
+root = "dsa_the_great_collapse"
+dx = 15
+
+[[include]]
+root = "dsa_the_guard_answers_to_the_state"
+dx = 21
+
+[[include]]
+root = "dsa_a_sovereign_state"
+dx = 32
+
+[[include]]
+root = "dsa_ag_weather_the_storm"
+dx = 39
+
+[[include]]
+root = "dsa_ag_keep_the_unions_forms"
+dx = 39
+
+[[include]]
+root = "dsa_ag_our_rightful_borders"
+dx = 39
+
+[[include]]
+root = "dsa_ag_lead_the_region"
+dx = 39
+
+[[include]]
+root = "dsa_ag_look_to_our_neighbours"
+dx = 39
+
+[opinion]
+dsa_lou_clubs = 10
+dsa_lou_caraway_campaign = 15
+dsa_lou_river_mouth = 10
+dsa_lou_river_commission = 25
+dsa_lou_league = 10
+dsa_lou_fruit_trade = 15
+dsa_lou_named_enemy = -10
+
+[loc]
+dsa_tt_lou_disputes = "Our claims are pressed through the §YDisputes§! decisions. No focus takes territory."
+dsa_tt_lou_who_pays = "Replaces §YStandard Oil's State§!."
+dsa_tt_lou_offer_river = "Arkansas and Mississippi each decide whether to accept."
+dsa_tt_lou_long_retires = "§YHuey P. Long§! leaves public life."
+dsa_tt_lou_long_figurehead = "§YHuey P. Long§! stays in the Capitol as a figurehead, and Smith governs."
+dsa_tt_lou_sow_out = "Share Our Wealth falls by 10 in Louisiana and rises by 10 in every neighbouring state."
+dsa_tt_lou_sow_air = "Share Our Wealth rises by 5 in Louisiana and in every state where it is at 20 or more."
+dsa_tt_lou_sow_up5 = "Share Our Wealth rises by 5 in Louisiana."
+dsa_tt_lou_sow_up10 = "Share Our Wealth rises by 10 in Louisiana."
+dsa_tt_lou_sow_down20 = "Share Our Wealth falls by 20 in Louisiana."
+dsa_tt_lou_sow_ark = "Share Our Wealth rises by 5 in Arkansas."
+dsa_tt_lou_closed_state_out = "Costs another §R5%§! stability if §YA Closed State§! is in force."
+dsa_tt_lou_upriver = "Every state upriver on the Mississippi gains §G+10§! opinion of us."
+dsa_lou_clubs = "Share Our Wealth clubs"
+dsa_lou_caraway_campaign = "Campaigned for Hattie Caraway"
+dsa_lou_river_mouth = "Keeps the river mouth open"
+dsa_lou_river_commission = "Lower River Commission"
+dsa_lou_league = "A league by consent"
+dsa_lou_fruit_trade = "The fruit fleets"
+dsa_lou_named_enemy = "Smith's hate campaign"
+
+# ============================================================== THE KINGFISH'S COMMONWEALTH ====
+
+[[focus]]
+id = "dsa_lou_kingfish_returns"
+name = "The Kingfish Returns"
+desc = "The surgeons found the bleeding in time. Huey Long walked out of Our Lady of the Lake in October, thinner and slower, and the Senate he left behind has stopped meeting. He governs Louisiana from the twenty-fourth floor of his Capitol, through Governor Allen and the men who carried him out of the corridor."
+icon = "GFX_goal_generic_national_unity"
+x = 7
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 50
+add_stability = 0.05
+"""
+
+# ---- The Kingfish's Commonwealth (non-aligned): Long, his managers and his Guard ----
+
+[[focus]]
+id = "dsa_lou_the_organisation"
+name = "The Organisation"
+desc = "The Louisiana Democratic Association has a man in every parish courthouse, a printing contract for every friendly newspaper and a job for every precinct captain who delivers. Long means to make it the only road to anything in the state."
+icon = "GFX_focus_generic_military_dictatorship"
+x = 1
+y = 1
+cost = 7
+requires = ["dsa_lou_kingfish_returns"]
+exclusive = ["dsa_lou_home_rule_ticket", "dsa_lou_preacher_from_shreveport", "dsa_lou_remember_the_carmen"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 20
+modifier = { factor = 3 has_government = neutrality }
+"""
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.10 }
+dsa_movements_boost_neutrality = yes
+"""
+
+[[focus]]
+id = "dsa_lou_state_boards"
+name = "The State Boards"
+desc = "The special sessions of 1934 and 1935 gave Baton Rouge boards over every parish's bonds, taxes, election supervisors and public printing. Fill them with the organisation's men and the parishes will govern as the Kingfish wishes."
+icon = "GFX_goal_generic_political_pressure"
+x = 1
+y = 2
+cost = 7
+requires = ["dsa_lou_the_organisation"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_political_power = 50
+add_popularity = { ideology = democratic popularity = -0.05 }
+"""
+
+[[focus]]
+id = "dsa_lou_deduct_box"
+name = "The Deduct Box"
+desc = "Every state employee gives a share of his salary to the organisation, and Seymour Weiss keeps the box. It pays for the campaigns and the radio time, and nobody outside the Roosevelt Hotel knows how much is in it."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 1
+y = 3
+requires = ["dsa_lou_state_boards"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_political_power = 100
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_lou_starve_the_city"
+name = "Starve the City"
+desc = "New Orleans voted against the Kingfish's man in 1934, and the Guard faced Mayor Walmsley's special police across the street from City Hall. Now the state boards hold back the city's taxes, its police money and its bonds until the Old Regulars give in."
+icon = "GFX_goal_generic_occupy_states_ongoing_war"
+x = 3
+y = 3
+requires = ["dsa_lou_state_boards"]
+filters = ["POLITICAL"]
+ai = 8
+reward = "country_event = { id = dsa_lou.4 days = 1 }"
+
+[[focus]]
+id = "dsa_lou_cossacks"
+name = "The Cossacks and the State Police"
+desc = "Long's bodyguards were called the Cossacks long before the corridor. The highway patrol and the criminal bureau become one State Police under General Guerre, and it answers to the Capitol."
+icon = "GFX_focus_BRA_national_guard"
+x = 1
+y = 4
+requires = ["dsa_lou_deduct_box"]
+filters = ["STABILITY", "WAR_SUPPORT"]
+ai = 8
+reward = """
+add_stability = 0.05
+add_war_support = 0.05
+"""
+
+[[focus]]
+id = "dsa_lou_commonwealth"
+name = "The Commonwealth of Louisiana"
+desc = "A convention of the organisation's delegates writes a new constitution for the Commonwealth of Louisiana. It sets down what the special sessions already did, and it sets no date for the next election."
+icon = "GFX_focus_AFG_revive_the_1923_constitution"
+x = 1
+y = 5
+requires = ["dsa_lou_cossacks"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 10
+reward = """
+set_politics = { ruling_party = neutrality elections_allowed = no }
+add_ideas = dsa_lou_commonwealth_spirit
+"""
+
+[[focus]]
+id = "dsa_lou_the_managers"
+name = "The Managers"
+desc = "Leche, Weiss and Maestri run the organisation like a hotel: the books balance, the contracts go to friends, and the money comes in on time. The Kingfish leaves the counting to them."
+icon = "GFX_goal_generic_trade"
+x = 1
+y = 6
+requires = ["dsa_lou_commonwealth"]
+exclusive = ["dsa_lou_the_loyalists"]
+filters = ["POLITICAL"]
+ai = 10
+reward = "add_ideas = dsa_lou_managers_spirit"
+
+[[focus]]
+id = "dsa_lou_the_loyalists"
+name = "The Loyalists"
+desc = "Jimmy Noe stood by Long through the impeachment and the corridor, and the managers have never trusted him for it. Give the organisation to the men who believe in the programme."
+icon = "GFX_goal_generic_propaganda"
+x = 3
+y = 6
+requires = ["dsa_lou_commonwealth"]
+exclusive = ["dsa_lou_the_managers"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 5
+reward = """
+add_ideas = dsa_lou_loyalists_spirit
+custom_effect_tooltip = dsa_tt_lou_sow_up5
+hidden_effect = {
+	add_to_variable = { var = dsa_mv_share_our_wealth value = 5 }
+	clamp_variable = { var = dsa_mv_share_our_wealth min = 0 max = 100 }
+	dsa_movements_update_drift = yes
+}
+"""
+
+# ---- Home Rule (democratic): Dear, the Old Regulars and the Square Deal ----
+
+[[focus]]
+id = "dsa_lou_home_rule_ticket"
+name = "The Home Rule Ticket"
+desc = "Cleveland Dear took a third of the vote against the organisation's ticket with no boards, no printing contracts and no Guard behind him. The Home Rule Democrats mean to give the parishes back their own government."
+icon = "GFX_focus_ARG_defense_and_democracy"
+x = 5
+y = 1
+cost = 7
+requires = ["dsa_lou_kingfish_returns"]
+exclusive = ["dsa_lou_the_organisation", "dsa_lou_preacher_from_shreveport", "dsa_lou_remember_the_carmen"]
+filters = ["POLITICAL"]
+available = """
+OR = {
+	has_government = democratic
+	democratic > 0.30
+}
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = democratic }
+"""
+reward = """
+add_popularity = { ideology = democratic popularity = 0.10 }
+dsa_movements_boost_democratic = yes
+"""
+
+[[focus]]
+id = "dsa_lou_old_regulars"
+name = "The Old Regulars"
+desc = "The Choctaw Club has run New Orleans's wards for fifty years, and Mayor Walmsley has fought the Kingfish since 1933. They are a machine of their own, but they are the only one in the state that can match his."
+icon = "GFX_goal_generic_alliance"
+x = 5
+y = 2
+cost = 7
+requires = ["dsa_lou_home_rule_ticket"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_political_power = 50
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_lou_square_deal_companies"
+name = "The Square Deal Companies"
+desc = "In January 1935 armed Square Dealers, many of them Standard Oil men, held the East Baton Rouge courthouse until the Guard came. Their companies still drill. Bring them into the open, and make the Guard think twice."
+icon = "GFX_focus_CHL_mobilize_the_veteran_legionaries"
+x = 5
+y = 3
+requires = ["dsa_lou_old_regulars"]
+filters = ["WAR_SUPPORT"]
+ai = 5
+reward = """
+add_war_support = 0.05
+add_stability = -0.05
+dsa_movements_suppress_neutrality = yes
+"""
+
+[[focus]]
+id = "dsa_lou_free_press"
+name = "A Free Press"
+desc = "Repeal the tax on newspaper advertising, end the film censor and the state printing contracts, and let the students at LSU write what they like. Seven of them were expelled for less."
+icon = "GFX_goal_generic_radar"
+x = 7
+y = 3
+requires = ["dsa_lou_old_regulars"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 5
+reward = """
+add_stability = 0.05
+add_popularity = { ideology = democratic popularity = 0.05 }
+"""
+
+[[focus]]
+id = "dsa_lou_undo_the_boards"
+name = "Undo the Boards"
+desc = "The legislature that passed forty-two bills in a few days for the Kingfish now repeals them. The parishes get back their bonds, their taxes and their elections, and the organisation loses the hand it held on every courthouse."
+icon = "GFX_focus_generic_strike_at_democracy2"
+x = 5
+y = 4
+requires = ["dsa_lou_square_deal_companies"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_political_power = -50
+add_stability = 0.05
+"""
+
+[[focus]]
+id = "dsa_lou_home_rule_government"
+name = "The Home Rule Government"
+desc = "The legislature and the courts strip the Kingfish of his boards, and Long goes home to Winnfield rather than order the Guard into the Capitol. A Home Rule government takes office under a constitution that lets the governor be voted out."
+icon = "GFX_focus_ARG_alvears_democracy"
+x = 5
+y = 5
+requires = ["dsa_lou_undo_the_boards", "dsa_lou_free_press"]
+filters = ["POLITICAL", "STABILITY"]
+available = """
+OR = {
+	has_government = democratic
+	democratic > 0.5
+}
+"""
+ai = 5
+reward = """
+if = {
+	limit = { NOT = { has_government = democratic } }
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+}
+if = {
+	limit = { has_character = dsa_lou_huey_long }
+	retire_character = dsa_lou_huey_long
+}
+custom_effect_tooltip = dsa_tt_lou_long_retires
+add_ideas = dsa_lou_home_rule_spirit
+"""
+
+[[focus]]
+id = "dsa_lou_clean_government"
+name = "Clean Government"
+desc = "Sam Jones, a Lake Charles lawyer, has the books of the deduct box, the state truck contracts and the hot oil permits. Publish them, try the men who signed them, and let the voters see what the organisation cost."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 5
+y = 6
+requires = ["dsa_lou_home_rule_government"]
+filters = ["POLITICAL", "STABILITY"]
+available = "date > 1939.1.1"
+ai = 5
+reward = """
+add_political_power = 100
+add_stability = 0.05
+"""
+
+# ---- The Christian Commonwealth (fascist): Smith's capture of the clubs, written critically ----
+
+[[focus]]
+id = "dsa_lou_preacher_from_shreveport"
+name = "The Preacher from Shreveport"
+desc = "Gerald L. K. Smith left the Kings Highway pulpit for Long in 1933 and built the Share Our Wealth clubs into millions of names. He has the lists and the voice, and he wants the movement for himself."
+icon = "GFX_focus_ARG_support_radical_nationalism"
+x = 9
+y = 1
+cost = 7
+requires = ["dsa_lou_kingfish_returns"]
+exclusive = ["dsa_lou_the_organisation", "dsa_lou_home_rule_ticket", "dsa_lou_remember_the_carmen"]
+filters = ["POLITICAL"]
+available = """
+OR = {
+	has_government = fascism
+	fascism > 0.10
+}
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = fascism }
+"""
+reward = """
+add_popularity = { ideology = fascism popularity = 0.10 }
+dsa_movements_boost_fascism = yes
+"""
+
+[[focus]]
+id = "dsa_lou_society_lists"
+name = "Seize the Society's Lists"
+desc = "The membership lists of the Share Our Wealth Society are the most valuable papers in Louisiana. Smith's men take them from the organisation's offices before Weiss can move them."
+icon = "GFX_goal_generic_propaganda"
+x = 9
+y = 2
+cost = 7
+requires = ["dsa_lou_preacher_from_shreveport"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = fascism popularity = 0.05 }
+country_event = { id = dsa_lou.3 days = 1 }
+"""
+
+[[focus]]
+id = "dsa_lou_parish_bosses"
+name = "The Parish Bosses"
+desc = "Leander Perez rules Plaquemines and St. Bernard, the river mouth, the sulphur and the coastal oil, as his own estate. He will lend the preacher his deputies and his votes, and he will take his price in the parishes."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 9
+y = 3
+requires = ["dsa_lou_society_lists"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_political_power = 100
+add_stability = -0.05
+recruit_character = dsa_lou_leander_perez
+"""
+
+[[focus]]
+id = "dsa_lou_christian_commonwealth"
+name = "The Christian Commonwealth"
+desc = "Smith's clubs fill the Capitol grounds and Perez's deputies hold the doors. Long, ailing since the corridor, stays on as a name on the proclamations, and the preacher governs. The Christian Commonwealth suspends the legislature and the courts."
+icon = "GFX_focus_CZE_unify_the_fascist_parties"
+x = 9
+y = 4
+requires = ["dsa_lou_parish_bosses"]
+filters = ["POLITICAL"]
+available = """
+OR = {
+	has_government = fascism
+	fascism > 0.4
+}
+"""
+ai = 5
+reward = """
+set_politics = { ruling_party = fascism elections_allowed = no }
+custom_effect_tooltip = dsa_tt_lou_long_figurehead
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_lou_name_the_enemy"
+name = "Name the Enemy"
+desc = "Smith's sermons turn from the bankers' fortunes to the bankers themselves, and then to their religion. Crowds roar for it, decent men stop coming to the rallies, and every democratic government on the continent takes note."
+icon = "GFX_focus_generic_strike_at_democracy3"
+x = 9
+y = 5
+requires = ["dsa_lou_christian_commonwealth"]
+filters = ["WAR_SUPPORT"]
+ai = 3
+reward = """
+add_war_support = 0.10
+add_stability = -0.05
+every_country = {
+	limit = {
+		dsa_is_state_nation = yes
+		has_government = democratic
+		is_neighbor_of = ROOT
+	}
+	add_opinion_modifier = { target = ROOT modifier = dsa_lou_named_enemy }
+}
+"""
+
+[[focus]]
+id = "dsa_lou_clubs_under_arms"
+name = "The Clubs Under Arms"
+desc = "The Share Our Wealth clubs drill on Sunday afternoons with rifles from the Guard's armouries. They are loyal to the preacher and to nobody else, and the parishes they patrol learn to fear them."
+icon = "GFX_goal_generic_allies_build_infantry"
+x = 11
+y = 5
+requires = ["dsa_lou_christian_commonwealth"]
+filters = ["ARMY_XP", "MANPOWER"]
+ai = 5
+reward = """
+army_experience = 25
+add_manpower = 2000
+add_stability = -0.05
+"""
+
+# ---- The Farmers' and Workers' Republic (communist): a long, hard labour chain ----
+
+[[focus]]
+id = "dsa_lou_remember_the_carmen"
+name = "Remember the Carmen"
+desc = "In 1929 eleven hundred streetcar men struck New Orleans Public Service. Cars burned, men died and the union lost. The men who remember it are still on the waterfront and in the shops."
+icon = "GFX_focus_generic_red_flags"
+x = 13
+y = 1
+cost = 7
+requires = ["dsa_lou_kingfish_returns"]
+exclusive = ["dsa_lou_the_organisation", "dsa_lou_home_rule_ticket", "dsa_lou_preacher_from_shreveport"]
+filters = ["POLITICAL"]
+available = """
+OR = {
+	has_government = communism
+	communism > 0.05
+}
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = communism }
+"""
+reward = """
+add_popularity = { ideology = communism popularity = 0.05 }
+dsa_movements_boost_communism = yes
+"""
+
+[[focus]]
+id = "dsa_lou_share_croppers"
+name = "The Share Croppers Come to New Orleans"
+desc = "The Share Croppers' Union, driven out of Alabama, moves its office to New Orleans. Clyde Johnson and his organisers take the union into the cotton parishes, where no union has lasted a season."
+icon = "GFX_focus_DEN_schleswigian_farmers"
+x = 13
+y = 2
+cost = 7
+requires = ["dsa_lou_remember_the_carmen"]
+filters = ["POLITICAL"]
+ai = 3
+reward = "add_popularity = { ideology = communism popularity = 0.05 }"
+
+[[focus]]
+id = "dsa_lou_idle_docks"
+name = "The Idle Docks"
+desc = "Foreign trade fell away after 1929 and left the cotton and banana wharves half empty. The dock workers have time, grievances and nothing to lose."
+icon = "GFX_focus_ITA_workers_unions"
+x = 13
+y = 3
+requires = ["dsa_lou_share_croppers"]
+filters = ["POLITICAL"]
+ai = 3
+reward = """
+add_popularity = { ideology = communism popularity = 0.10 }
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_lou_cane_and_cotton"
+name = "The Cane and Cotton Locals"
+desc = "Black and white locals of the Farmers' Union organise the cane and cotton parishes, Pointe Coupee first. The planters answer with night riders and evictions, and the locals answer with strikes at harvest."
+icon = "GFX_focus_FIN_finnish_federation_of_trade_unions"
+x = 15
+y = 3
+requires = ["dsa_lou_share_croppers"]
+filters = ["POLITICAL"]
+available = "date > 1937.1.1"
+ai = 3
+reward = """
+add_popularity = { ideology = communism popularity = 0.10 }
+add_stability = -0.10
+"""
+
+[[focus]]
+id = "dsa_lou_farmers_and_workers_republic"
+name = "The Louisiana Farmers' and Workers' Republic"
+desc = "A general strike shuts the port and the refineries, the Guard will not fire on the cane workers, and the councils drive the Kingfish out of Baton Rouge. The Farmers' Union Council proclaims a republic of those who work the land and the docks."
+icon = "GFX_focus_GER_proletarian_dictatorship"
+x = 13
+y = 4
+requires = ["dsa_lou_idle_docks", "dsa_lou_cane_and_cotton"]
+filters = ["POLITICAL"]
+available = """
+date > 1938.1.1
+OR = {
+	has_government = communism
+	communism > 0.4
+}
+"""
+ai = 5
+reward = """
+set_politics = { ruling_party = communism elections_allowed = no }
+if = {
+	limit = { has_character = dsa_lou_huey_long }
+	retire_character = dsa_lou_huey_long
+}
+custom_effect_tooltip = dsa_tt_lou_long_retires
+"""
+
+[[focus]]
+id = "dsa_lou_break_the_plantations"
+name = "Break the Plantations"
+desc = "The councils take the cane and cotton plantations from the planters who broke the union and give them to the families who work them. The harvest suffers, and the planters' sons join whatever army will have them."
+icon = "GFX_goal_generic_soviet_construction"
+x = 13
+y = 5
+requires = ["dsa_lou_farmers_and_workers_republic"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+add_ideas = dsa_workers_commonwealth_spirit
+add_stability = -0.05
+"""
+
+# ============================================================== WHO IS A CITIZEN ====
+
+[[focus]]
+id = "dsa_lou_registrars_rolls"
+name = "The Registrars' Rolls"
+desc = "In 1896 Louisiana had as many Black voters as white. By 1910 it had 730, and the registrars still decide who understands the constitution well enough to vote. The question of who is a citizen will not wait for the state's other business."
+icon = "GFX_focus_AST_department_of_aboriginal_affairs"
+x = 19
+y = 1
+requires = ["dsa_lou_kingfish_returns"]
+filters = ["POLITICAL"]
+ai = 5
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_lou_register_every_citizen"
+name = "Register Every Citizen"
+desc = "A. P. Tureaud and the New Orleans NAACP have the cases ready. Repeal the understanding test and the white primary, send new registrars into every parish, and let every adult Louisianan vote. The parish bosses will fight it, and neighbours who keep the old order will take it as a threat."
+icon = "GFX_focus_ARG_alvears_democracy"
+x = 17
+y = 2
+requires = ["dsa_lou_registrars_rolls"]
+filters = ["POLITICAL"]
+available = "NOT = { has_government = fascism }"
+ai = 4
+reward = """
+add_ideas = dsa_franchise_restored_spirit
+add_stability = -0.05
+custom_effect_tooltip = dsa_tt_lou_closed_state_out
+if = {
+	limit = { has_idea = dsa_lou_closed_state_spirit }
+	add_stability = -0.05
+}
+recruit_character = dsa_lou_ap_tureaud
+custom_effect_tooltip = dsa_tt_bloc_backlash
+"""
+
+[[focus]]
+id = "dsa_lou_reform_angola"
+name = "Reform Angola"
+desc = "The state penitentiary at Angola works its prisoners in the fields from dawn to dusk under armed convict trusties, on a plantation that was worked by slaves. Pay for guards and doctors and end the trusty system."
+icon = "GFX_goal_generic_construction"
+x = 17
+y = 3
+requires = ["dsa_lou_register_every_citizen"]
+filters = ["STABILITY"]
+ai = 3
+reward = """
+add_stability = 0.03
+add_political_power = -25
+"""
+
+[[focus]]
+id = "dsa_lou_french_in_the_schools"
+name = "French in the Schools"
+desc = "The 1921 constitution made English the only language of the schools, and teachers in Lafayette and St. Martin punish children for speaking the language of their homes. Let the parishes teach in French again."
+icon = "GFX_focus_ARG_universidad_de_buenos_aires"
+x = 19
+y = 2
+requires = ["dsa_lou_registrars_rolls"]
+filters = ["RESEARCH", "STABILITY"]
+ai = 5
+reward = """
+add_ideas = dsa_lou_french_schools_spirit
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_lou_perez_programme"
+name = "The Perez Programme"
+desc = "Perez and Ellender would write the registrars' practice into law and finish what the 1898 constitution began. It is a programme of exclusion, and it will cost the state every family that takes the train north. No efficient state results from it."
+icon = "GFX_focus_usa_honor_the_confederacy"
+x = 21
+y = 2
+requires = ["dsa_lou_registrars_rolls"]
+filters = ["POLITICAL"]
+available = "NOT = { has_completed_focus = dsa_lou_register_every_citizen }"
+ai = 1
+reward = """
+add_ideas = dsa_lou_closed_state_spirit
+add_political_power = 50
+if = {
+	limit = { NOT = { has_character = dsa_lou_leander_perez } }
+	recruit_character = dsa_lou_leander_perez
+}
+custom_effect_tooltip = dsa_tt_bloc_backlash
+"""
+
+# ============================================================== SHARE OUR WEALTH ====
+
+[[focus]]
+id = "dsa_lou_sow_in_one_state"
+name = "Share Our Wealth in One State"
+desc = "The Kingfish promised every family in the country a homestead, a car and a radio, paid for by capping the great fortunes. The great fortunes are in New York, and Louisiana must keep the promise alone."
+icon = "GFX_goal_generic_consumer_goods"
+x = 27
+y = 1
+requires = ["dsa_lou_kingfish_returns"]
+filters = ["STABILITY"]
+ai = 15
+reward = """
+add_ideas = dsa_lou_share_our_wealth_spirit
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_lou_schoolbooks"
+name = "Schoolbooks and Night Schools"
+desc = "Free schoolbooks raised enrolment by a fifth, and the night schools taught a hundred thousand grown men and women to read. Extend them to every parish, and to the trades."
+icon = "GFX_goal_generic_scientific_exchange"
+x = 23
+y = 2
+requires = ["dsa_lou_sow_in_one_state"]
+filters = ["RESEARCH", "STABILITY"]
+ai = 10
+reward = """
+add_stability = 0.03
+add_tech_bonus = { name = dsa_lou_schoolbooks bonus = 0.5 uses = 1 category = industry }
+"""
+
+[[focus]]
+id = "dsa_lou_homestead_grant"
+name = "The Homestead Grant"
+desc = "Every family is to have a homestead free of debt. The state starts with the cut-over pine land and the farms the banks took back, and deeds them to the families who work them."
+icon = "GFX_focus_DEN_schleswigian_farmers"
+x = 25
+y = 2
+requires = ["dsa_lou_sow_in_one_state"]
+filters = ["STABILITY"]
+ai = 10
+reward = """
+add_stability = 0.05
+custom_effect_tooltip = dsa_tt_lou_sow_up5
+hidden_effect = {
+	add_to_variable = { var = dsa_mv_share_our_wealth value = 5 }
+	clamp_variable = { var = dsa_mv_share_our_wealth min = 0 max = 100 }
+	dsa_movements_update_drift = yes
+}
+"""
+
+[[focus]]
+id = "dsa_lou_old_age_pensions"
+name = "Old-Age Pensions"
+desc = "A pension for every Louisianan over sixty, paid from the state treasury. It is the most popular plank of the programme and the most expensive."
+icon = "GFX_goal_generic_consumer_goods"
+x = 29
+y = 2
+requires = ["dsa_lou_sow_in_one_state"]
+filters = ["STABILITY"]
+ai = 10
+reward = """
+add_stability = 0.05
+add_political_power = -75
+"""
+
+[[focus]]
+id = "dsa_lou_clubs_go_out"
+name = "The Clubs Go Out"
+desc = "Twenty-seven thousand clubs across the South still answer to Baton Rouge. Send the best organisers across the Sabine, the Pearl and the Arkansas line, even if the clubs at home miss them."
+icon = "GFX_goal_generic_propaganda"
+x = 31
+y = 2
+requires = ["dsa_lou_sow_in_one_state"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+custom_effect_tooltip = dsa_tt_lou_sow_out
+hidden_effect = {
+	add_to_variable = { var = dsa_mv_share_our_wealth value = -10 }
+	clamp_variable = { var = dsa_mv_share_our_wealth min = 0 max = 100 }
+	dsa_movements_update_drift = yes
+	every_neighbor_country = {
+		limit = { dsa_is_state_nation = yes }
+		add_to_variable = { var = dsa_mv_share_our_wealth value = 10 }
+		clamp_variable = { var = dsa_mv_share_our_wealth min = 0 max = 100 }
+		dsa_movements_update_drift = yes
+	}
+}
+every_country = {
+	limit = { OR = { tag = ARK tag = MSP } }
+	add_opinion_modifier = { target = ROOT modifier = dsa_lou_clubs }
+}
+"""
+
+[[focus]]
+id = "dsa_lou_greater_lsu"
+name = "A Greater LSU"
+desc = "Long built Louisiana State University new halls, a medical school and the largest cadet corps in the state. Give its laboratories the state's problems: oil, sulphur, sugar and the river."
+icon = "GFX_focus_ARG_universidad_de_buenos_aires"
+x = 23
+y = 3
+requires = ["dsa_lou_schoolbooks"]
+filters = ["RESEARCH"]
+ai = 10
+reward = "add_ideas = dsa_lou_greater_lsu_spirit"
+
+[[focus]]
+id = "dsa_lou_tax_the_refinery"
+name = "Tax the Refinery"
+desc = "Long proposed five cents on every barrel refined in 1929, and the House impeached him for it. Now nobody can stop it. Standard Oil will pay for the pensions, or leave."
+icon = "GFX_goal_generic_oil_refinery"
+x = 25
+y = 3
+requires_any = ["dsa_lou_homestead_grant", "dsa_lou_old_age_pensions"]
+exclusive = ["dsa_lou_seize_the_refinery", "dsa_lou_peace_with_the_oil_men"]
+filters = ["INDUSTRY", "POLITICAL"]
+ai = 15
+reward = """
+add_ideas = dsa_lou_oil_tax_spirit
+custom_effect_tooltip = dsa_tt_lou_who_pays
+country_event = { id = dsa_lou.6 days = 7 }
+"""
+
+[[focus]]
+id = "dsa_lou_seize_the_refinery"
+name = "Seize the Refinery"
+desc = "The Baton Rouge refinery is among the largest in the world and its owners armed their own workers against the state. The Guard takes it, and the state runs it for the programme."
+icon = "GFX_focus_IRQ_nationalize_the_anglo_iraqi_oil_company"
+x = 27
+y = 3
+requires_any = ["dsa_lou_homestead_grant", "dsa_lou_old_age_pensions"]
+exclusive = ["dsa_lou_tax_the_refinery", "dsa_lou_peace_with_the_oil_men"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+add_ideas = dsa_lou_state_refinery_spirit
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = synthetic_refinery size > 0 } }
+	add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+}
+custom_effect_tooltip = dsa_tt_lou_who_pays
+country_event = { id = dsa_lou.6 days = 7 }
+"""
+
+[[focus]]
+id = "dsa_lou_peace_with_the_oil_men"
+name = "Make Peace with the Oil Men"
+desc = "Leche would end the war with the oil companies: no new taxes, exemptions for new plant, and the programme quietly put away. The money comes in, and the clubs will not forgive it."
+icon = "GFX_focus_INS_work_with_oil_barons"
+x = 29
+y = 3
+requires_any = ["dsa_lou_homestead_grant", "dsa_lou_old_age_pensions"]
+exclusive = ["dsa_lou_tax_the_refinery", "dsa_lou_seize_the_refinery"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+add_ideas = dsa_lou_industrial_peace_spirit
+if = {
+	limit = { has_idea = dsa_lou_share_our_wealth_spirit }
+	remove_ideas = dsa_lou_share_our_wealth_spirit
+}
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = industrial_complex size > 0 } }
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+custom_effect_tooltip = dsa_tt_lou_sow_down20
+hidden_effect = {
+	add_to_variable = { var = dsa_mv_share_our_wealth value = -20 }
+	clamp_variable = { var = dsa_mv_share_our_wealth min = 0 max = 100 }
+	dsa_movements_update_drift = yes
+}
+custom_effect_tooltip = dsa_tt_lou_who_pays
+"""
+
+[[focus]]
+id = "dsa_lou_kingfish_on_the_air"
+name = "The Kingfish on the Air"
+desc = "In February 1934 Long told the whole country over the radio how its wealth would be shared. He goes back on the air every week now, and the clubs listen in every state that can pick up the signal."
+icon = "GFX_focus_generic_radio_communication"
+x = 31
+y = 3
+requires = ["dsa_lou_clubs_go_out"]
+filters = ["POLITICAL"]
+ai = 8
+reward = """
+add_political_power = 50
+custom_effect_tooltip = dsa_tt_lou_sow_air
+hidden_effect = {
+	add_to_variable = { var = dsa_mv_share_our_wealth value = 5 }
+	clamp_variable = { var = dsa_mv_share_our_wealth min = 0 max = 100 }
+	dsa_movements_update_drift = yes
+	every_country = {
+		limit = {
+			dsa_is_state_nation = yes
+			NOT = { tag = ROOT }
+			check_variable = { dsa_mv_share_our_wealth > 19 }
+		}
+		add_to_variable = { var = dsa_mv_share_our_wealth value = 5 }
+		clamp_variable = { var = dsa_mv_share_our_wealth min = 0 max = 100 }
+		dsa_movements_update_drift = yes
+	}
+}
+"""
+
+# ============================================================== THE RIVER AND THE PORT ====
+
+[[focus]]
+id = "dsa_lou_long_bridge"
+name = "The Huey P. Long Bridge"
+desc = "The first bridge over the Mississippi in Louisiana opened above New Orleans in December 1935, two rail tracks and a road on piers sunk into the riverbed. Build the yards and approaches to make it carry the state's traffic."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 48
+y = 3
+requires = ["dsa_charter_a_state_bank"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+if = {
+	limit = { 1143 = { is_controlled_by = ROOT } }
+	1143 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+if = {
+	limit = { 371 = { is_controlled_by = ROOT } }
+	371 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_lou_long_roads"
+name = "Long's Roads"
+desc = "Long found 331 miles of paved road and left 2,301. The gravel roads into the hill parishes and the bayou country are next, though the state's debt is already fifteen times what it was in 1928."
+icon = "GFX_goal_generic_construction2"
+x = 47
+y = 4
+requires = ["dsa_lou_long_bridge"]
+filters = ["INDUSTRY"]
+ai = 8
+reward = """
+add_political_power = -25
+if = {
+	limit = { 1145 = { is_controlled_by = ROOT } }
+	1145 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+if = {
+	limit = { 1144 = { is_controlled_by = ROOT } }
+	1144 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_lou_bonnet_carre"
+name = "The Bonnet Carré Spillway"
+desc = "The spillway above New Orleans was finished in 1931 and has never been opened. Train the crews and test the gates, so that the next flood goes into Lake Pontchartrain and not into St. Bernard."
+icon = "GFX_goal_generic_fortify_city"
+x = 49
+y = 4
+requires = ["dsa_lou_long_bridge"]
+filters = ["STABILITY"]
+ai = 8
+reward = "add_stability = 0.03"
+
+[[focus]]
+id = "dsa_lou_public_belt"
+name = "The Public Belt and the Wharves"
+desc = "The Public Belt Railroad joins every wharf on the New Orleans riverfront to every trunk line. Put the idle wharves back to work for the state's own trade."
+icon = "GFX_goal_generic_construct_civ_factory"
+x = 52
+y = 3
+requires = ["dsa_charter_a_state_bank"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = industrial_complex size > 0 } }
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_lou_algiers_yard"
+name = "Reopen the Algiers Yard"
+desc = "The naval station across the river at Algiers has a floating dry dock and an empty repair yard, in caretaker hands since 1933. Bring back the shipwrights."
+icon = "GFX_goal_generic_construct_naval_dockyard"
+x = 51
+y = 4
+requires = ["dsa_lou_public_belt"]
+filters = ["INDUSTRY", "NAVY_XP"]
+ai = 8
+reward = """
+if = {
+	limit = { 1143 = { is_controlled_by = ROOT free_building_slots = { building = dockyard size > 0 } } }
+	1143 = { add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_lou_gas_at_monroe"
+name = "Gas at Monroe"
+desc = "United Gas runs its pipelines out of Shreveport and the Monroe field burns more gas than it can sell. Cheap fuel will bring plant to the north of the state."
+icon = "GFX_goal_generic_production"
+x = 53
+y = 4
+requires = ["dsa_lou_public_belt"]
+filters = ["INDUSTRY"]
+available = "date > 1937.1.1"
+ai = 8
+reward = """
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = industrial_complex size > 0 } }
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_lou_rubber_at_baton_rouge"
+name = "Rubber at Baton Rouge"
+desc = "The chemists at the Baton Rouge refinery say rubber can be made from refinery gases. The state has no rubber of its own and no way to buy it if the sea lanes close."
+icon = "GFX_goal_generic_oil_refinery"
+x = 53
+y = 5
+requires = ["dsa_lou_gas_at_monroe"]
+filters = ["INDUSTRY", "RESEARCH"]
+available = "date > 1940.1.1"
+ai = 8
+reward = """
+add_tech_bonus = { name = dsa_lou_rubber bonus = 1.0 uses = 1 category = cat_synth_rubber }
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = synthetic_refinery size > 0 } }
+	add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+}
+"""
+
+# ============================================================== BARKSDALE ====
+
+[[focus]]
+id = "dsa_lou_barksdale_field"
+name = "Barksdale Field"
+desc = "Twenty-two thousand acres at Bossier City, dedicated in 1933, home to a pursuit group and an attack group whose aircraft did not fly away when the Union did. No state east of the Rockies has a better airfield."
+icon = "GFX_goal_generic_build_airforce"
+x = 71
+y = 1
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["AIR_XP"]
+ai = 15
+reward = """
+air_experience = 25
+if = {
+	limit = { 1145 = { is_controlled_by = ROOT } }
+	1145 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_lou_20th_pursuit"
+name = "The 20th Pursuit Group"
+desc = "Three squadrons of Boeing pursuit ships, P-12s and the new P-26. Build the air service around them and it will be a fighter force first."
+icon = "GFX_goal_generic_air_fighter"
+x = 69
+y = 2
+requires = ["dsa_lou_barksdale_field"]
+exclusive = ["dsa_lou_3rd_attack"]
+filters = ["AIR_XP", "RESEARCH"]
+ai = 15
+reward = """
+air_experience = 15
+add_tech_bonus = { name = dsa_lou_20th_pursuit bonus = 1.0 uses = 1 category = light_fighter }
+"""
+
+[[focus]]
+id = "dsa_lou_chennault"
+name = "Chennault Comes Home"
+desc = "Claire Chennault grew up at Gilbert and Waterproof and taught pursuit tactics at the Air Corps school, where nobody wanted to hear that fighters could stop bombers. Louisiana will listen."
+icon = "GFX_focus_AST_no1_flying_training_school"
+x = 71
+y = 2
+requires = ["dsa_lou_barksdale_field"]
+filters = ["AIR_XP"]
+ai = 10
+reward = """
+add_doctrine_cost_reduction = { name = dsa_lou_chennault cost_reduction = 0.5 uses = 1 category = air_doctrine }
+recruit_character = dsa_lou_claire_chennault
+"""
+
+[[focus]]
+id = "dsa_lou_3rd_attack"
+name = "The 3rd Attack Group"
+desc = "Three attack squadrons came to Barksdale from Texas in February 1935 with their Curtiss A-12s. Build the air service around them and it will fight over the army's front line."
+icon = "GFX_goal_generic_CAS"
+x = 73
+y = 2
+requires = ["dsa_lou_barksdale_field"]
+exclusive = ["dsa_lou_20th_pursuit"]
+filters = ["AIR_XP", "RESEARCH"]
+ai = 5
+reward = """
+air_experience = 15
+add_tech_bonus = { name = dsa_lou_3rd_attack bonus = 1.0 uses = 1 category = cas_bomber }
+"""
+
+[[focus]]
+id = "dsa_lou_wedell_williams"
+name = "The Wedell-Williams Shops"
+desc = "Jimmie Wedell is dead, but his racers still hold records and the Patterson shops still have the men who built them. A state air service can keep them busy."
+icon = "GFX_focus_generic_aircraft_production"
+x = 69
+y = 3
+requires_any = ["dsa_lou_20th_pursuit", "dsa_lou_3rd_attack"]
+filters = ["RESEARCH"]
+available = "date > 1937.1.1"
+ai = 8
+reward = "add_tech_bonus = { name = dsa_lou_wedell_williams bonus = 0.5 uses = 1 category = light_fighter }"
+
+[[focus]]
+id = "dsa_lou_delta_at_monroe"
+name = "Delta at Monroe"
+desc = "The crop dusters who moved to Monroe in 1925 now fly the mail as Delta Air Lines. Their pilots and hangars can carry the state's men and supplies."
+icon = "GFX_focus_generic_air_research_boost"
+x = 73
+y = 3
+requires = ["dsa_lou_barksdale_field"]
+filters = ["RESEARCH", "AIR_XP"]
+ai = 5
+reward = """
+add_political_power = 25
+add_tech_bonus = { name = dsa_lou_delta bonus = 1.0 uses = 1 category = transport_planes_cat }
+"""
+
+# ============================================================== THE GUARD AND THE BOATS ====
+
+[[focus]]
+id = "dsa_lou_flemings_guard"
+name = "Fleming's Guard"
+desc = "General Fleming took the Guard into the New Orleans registrar's office in 1934 and refused a judge's order to leave. He has made Jackson Barracks a proper post, and his Guard is ready to be an army."
+icon = "GFX_goal_generic_cavalry"
+x = 76
+y = 1
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = """
+army_experience = 15
+add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 }
+"""
+
+[[focus]]
+id = "dsa_lou_cadet_corps"
+name = "The Cadet Corps at LSU"
+desc = "Lieutenant Colonel Troy Middleton, the youngest colonel in France in 1918, commands the largest cadet corps in the state. Keep him in Baton Rouge, and let his cadets officer the army."
+icon = "GFX_goal_generic_army_doctrines"
+x = 75
+y = 2
+requires = ["dsa_lou_flemings_guard"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = """
+add_timed_idea = { idea = dsa_lou_cadet_corps_spirit days = 730 }
+recruit_character = dsa_lou_troy_middleton
+"""
+
+[[focus]]
+id = "dsa_lou_camp_beauregard"
+name = "Camp Beauregard"
+desc = "The old wartime cantonment at Pineville is the Guard's summer camp, with the pine country of central Louisiana around it for manoeuvres. Hold camp all year."
+icon = "GFX_goal_generic_position_armies"
+x = 77
+y = 2
+requires = ["dsa_lou_flemings_guard"]
+filters = ["ARMY_XP", "MANPOWER"]
+ai = 8
+reward = """
+army_experience = 15
+add_manpower = 2000
+"""
+
+[[focus]]
+id = "dsa_lou_piney_woods"
+name = "The Piney Woods Manoeuvres"
+desc = "Central and western Louisiana is the best manoeuvre ground on the continent: three thousand square miles of pine, river and swamp. Put the whole army into the field for a season against itself."
+icon = "GFX_goal_generic_army_motorized"
+x = 77
+y = 3
+requires = ["dsa_lou_camp_beauregard"]
+filters = ["ARMY_XP"]
+available = "date > 1940.1.1"
+ai = 10
+reward = "army_experience = 50"
+
+[[focus]]
+id = "dsa_lou_higgins_boat"
+name = "Mr Higgins's Boat"
+desc = "Andrew Higgins builds a shallow marsh boat on the New Orleans lakefront with its propeller tucked into a tunnel, so it can run up on a bank and back off again. Put a ramp on the bow and it will land soldiers."
+icon = "GFX_goal_generic_build_navy"
+x = 79
+y = 2
+requires = ["dsa_state_navy"]
+filters = ["NAVY_XP", "RESEARCH"]
+ai = 10
+reward = """
+navy_experience = 25
+add_tech_bonus = { name = dsa_lou_higgins bonus = 1.0 uses = 2 category = marine_tech }
+"""
+
+[[focus]]
+id = "dsa_lou_lejeune"
+name = "Lejeune's Counsel"
+desc = "John Lejeune of Pointe Coupee commanded the Marine Corps through the twenties and now runs the Virginia Military Institute. Ask him home to teach the army how to land from Mr Higgins's boats."
+icon = "GFX_goal_generic_navy_doctrines_tactics"
+x = 79
+y = 3
+requires = ["dsa_lou_higgins_boat"]
+filters = ["NAVY_XP"]
+ai = 8
+reward = """
+add_doctrine_cost_reduction = { name = dsa_lou_lejeune cost_reduction = 0.5 uses = 1 category = cat_marines_doctrine }
+recruit_character = dsa_lou_john_lejeune
+"""
+
+# ============================================================== THE RIVER MOUTH AND THE LEAGUE ====
+
+[[focus]]
+id = "dsa_lou_mouth_of_the_mississippi"
+name = "Mouth of the Mississippi"
+desc = "Every barge of grain from Minnesota and every bale of cotton from Arkansas reaches the sea past New Orleans. Keep the river open to every state upriver, and they will remember who holds the mouth."
+icon = "GFX_goal_generic_trade"
+x = 98
+y = 1
+requires = ["dsa_a_sovereign_state"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 15
+reward = """
+add_ideas = dsa_lou_river_mouth_spirit
+custom_effect_tooltip = dsa_tt_lou_upriver
+hidden_effect = {
+	every_country = {
+		limit = { OR = { tag = ARK tag = MSP tag = TEN tag = KTY tag = MSO tag = ILL tag = IOW tag = WSC tag = MIN } }
+		add_opinion_modifier = { target = ROOT modifier = dsa_lou_river_mouth }
+	}
+}
+"""
+
+[[focus]]
+id = "dsa_lou_lower_river_commission"
+name = "The Lower River Commission"
+desc = "The levees on one bank flood the farms on the other, and nobody downriver has trusted anybody upriver since 1927. Offer Arkansas and Mississippi a joint commission for the levees and a pledge that no Guard crosses the river."
+icon = "GFX_goal_generic_improve_relations"
+x = 96
+y = 2
+requires = ["dsa_lou_mouth_of_the_mississippi"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+every_country = {
+	limit = { OR = { tag = ARK tag = MSP } NOT = { has_war_with = ROOT } }
+	country_event = { id = dsa_lou.7 days = 1 }
+}
+custom_effect_tooltip = dsa_tt_lou_offer_river
+"""
+
+[[focus]]
+id = "dsa_lou_caraway"
+name = "Hattie Caraway's Arkansas"
+desc = "In 1932 Long drove through Arkansas with sound trucks and elected Hattie Caraway to the Senate in a week. Arkansas remembers the Kingfish, and its clubs are ready to hear from him again."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 98
+y = 2
+requires = ["dsa_lou_mouth_of_the_mississippi"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+if = {
+	limit = { country_exists = ARK }
+	ARK = {
+		add_opinion_modifier = { target = ROOT modifier = dsa_lou_caraway_campaign }
+		add_to_variable = { var = dsa_mv_share_our_wealth value = 5 }
+		clamp_variable = { var = dsa_mv_share_our_wealth min = 0 max = 100 }
+		dsa_movements_update_drift = yes
+	}
+}
+custom_effect_tooltip = dsa_tt_lou_sow_ark
+"""
+
+[[focus]]
+id = "dsa_lou_fruit_fleets"
+name = "The Fruit Fleets"
+desc = "Standard Fruit and United Fruit run their white ships from New Orleans to La Ceiba and Puerto Cortés, and their managers have made and unmade Honduran governments. Their ships and their friends are now Louisiana's."
+icon = "GFX_focus_ARG_pan_american_cooperation"
+x = 100
+y = 2
+requires = ["dsa_lou_mouth_of_the_mississippi"]
+filters = ["INTERNATIONAL_TRADE", "NAVY_XP"]
+ai = 8
+reward = """
+add_equipment_to_stockpile = { type = convoy_1 amount = 20 }
+if = {
+	limit = { country_exists = HON }
+	HON = { add_opinion_modifier = { target = ROOT modifier = dsa_lou_fruit_trade } }
+}
+"""
+
+[[focus]]
+id = "dsa_lou_west_florida"
+name = "The West Florida Claim"
+desc = "In 1810 the planters of the Florida Parishes took the Spanish fort at Baton Rouge and declared a republic of their own. Its name gives Baton Rouge a pretext east to the Pearl, and the clubs across the river give it more."
+icon = "GFX_goal_generic_more_territorial_claims"
+x = 97
+y = 3
+requires = ["dsa_lou_caraway"]
+exclusive = ["dsa_lou_league_by_consent"]
+filters = ["ANNEXATION"]
+available = "date > 1937.1.1"
+ai = 3
+reward = """
+add_ideas = dsa_prepared_claims_spirit
+custom_effect_tooltip = dsa_tt_lou_disputes
+"""
+
+[[focus]]
+id = "dsa_lou_league_by_consent"
+name = "A League by Consent"
+desc = "The Share Our Wealth League will hold together only if its members want it to. Baton Rouge renounces the West Florida claim, pays its share of the league's costs and asks nothing in return but loyalty."
+icon = "GFX_goal_generic_major_alliance"
+x = 99
+y = 3
+requires = ["dsa_lou_caraway", "dsa_convene_the_conference"]
+exclusive = ["dsa_lou_west_florida"]
+filters = ["POLITICAL"]
+available = "is_faction_leader = yes"
+ai = 10
+reward = """
+add_political_power = -25
+every_country = {
+	limit = {
+		is_in_faction_with = ROOT
+		NOT = { tag = ROOT }
+	}
+	add_stability = 0.03
+	add_opinion_modifier = { target = ROOT modifier = dsa_lou_league }
+}
+"""

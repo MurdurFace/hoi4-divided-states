@@ -392,7 +392,8 @@ def main() -> None:
             f'\tlast_election = "{n["last_election"]}"\n\telection_frequency = 48\n'
             f"\telections_allowed = {'yes' if n['elections_allowed'] else 'no'}\n}}\n\n"
             f"set_popularities = {{\n{pops}}}\n"
-            + leader_block(n)
+            + ("" if tag in built.character_leader else leader_block(n))
+            + ("\n" + "\n".join(built.character_history[tag]) + "\n" if built.character_history.get(tag) else "")
             + ("\n" + n["history_script"].strip() + "\n" if n.get("history_script") else "")
             + ("\n# Inherited federal ship and aircraft designs\n" + federal.history_blocks(tag) + "\n"
                if tag in federal.naval or tag in federal.air else "")

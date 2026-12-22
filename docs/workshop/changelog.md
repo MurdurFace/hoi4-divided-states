@@ -4,6 +4,20 @@ Paste the newest entry into the Workshop change notes box when uploading.
 
 ## 0.8.0 (draft, untested)
 
+- Louisiana has its own focus tree, the second state to leave the shared one. Huey Long, back from the Capitol
+  corridor, rules through his machine, and four paths follow: the Kingfish's Commonwealth with its boards, its
+  deduct box and its State Police; the Home Rule Democrats of Cleveland Dear and the Old Regulars; Gerald L. K.
+  Smith's capture of the Share Our Wealth clubs, written as the demagoguery it was; and a long labour road through
+  the New Orleans docks and the cane and cotton parishes. Louisiana must decide who pays for Share Our Wealth: tax
+  the Baton Rouge refinery, seize it, or make peace with the oil men and shelve the programme. It can send its clubs
+  into the neighbouring states at a cost to its own, open or close the ballot, build on Barksdale Field and
+  Higgins's boats, and offer Arkansas and Mississippi a Lower River Commission, which they accept or refuse.
+- Louisiana's leaders, advisors and generals are real people: Long, Dear and Smith as leaders, Weiss, Maestri,
+  Ellender, Leche, Noe and others as advisors, Fleming, Guerre, Middleton, Chennault and Lejeune in the army and the
+  air. Any nation can now be given real characters the same way.
+- Six Louisiana events: the January 1936 ticket, Governor Allen's death, Smith's bid for the clubs, the fall of
+  Mayor Walmsley, the 1937 flood and the Square Deal's return.
+
 - Washington has its own focus tree and its own people. Acting President Charles Curtis dies on 8 February 1936,
   and the succession decides the path: Henry Stimson by the Succession Act of 1886, Chief Justice Hughes at the head
   of a caretaker council, General Craig's military administration, the veterans' and federal workers' councils, or

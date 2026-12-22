@@ -71,7 +71,8 @@ ended those too.
 - **Balance questions left by 0.6** (regions.md section 10, questions 4 and 5): extremist movements growing where
   they are out of power, so demands for power can happen; Washington's legitimacy pace against FED.md section 7's
   targets (the AI reunifying in under 5 percent of games).
-- **Louisiana's tree** (the Long machine and Share Our Wealth).
+- **Louisiana's tree** (the Long machine and Share Our Wealth): merged into `dev/0.8.0`, design in
+  [design/LOU_tree.md](design/LOU_tree.md), with generic character support for real leaders, advisors and generals.
 - **The secession movements and the Navajo**, moved from 0.7, where they were designed but never built
   ([design/movements.md](design/movements.md), "Secession movements"; regions.md section 8). Target: zero to two
   secessions per observer run.
