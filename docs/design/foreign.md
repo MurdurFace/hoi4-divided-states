@@ -1,6 +1,6 @@
 # Foreign disputes: Mexico and Canada
 
-Status: **settled and built for 0.8 (draft, untested in game); choices in section 8, what was built in section 9.**
+Status: **settled and built in 0.8.0, observed in two runs; choices in section 8, what was built in section 9.**
 Written for 0.7 and built in 0.8 on the regional map, in `tools/foreign.py` and `data/foreign.toml`, beside the
 state-to-state disputes of `tools/disputes.py`. The dossiers were independently checked for 0.8 and corrected where
 they were wrong (each dossier's "Verification" section). Facts come from the two new dossiers, [docs/research/foreign/MEX.md](../research/foreign/MEX.md)

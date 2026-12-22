@@ -433,6 +433,11 @@ and the other fault lines of [blocs.md](blocs.md) section 5 (a larger neighbour'
 Built in 0.9 (untested in game) with the bloc charters ([blocs.md](blocs.md), "Bloc charters (0.9)"): a larger
 neighbour's pull and resource quotas as fault lines, and a charter's articles in acceptance and walking out.
 Ideology remains only the bloc events' ideology factor.
+Membership stays open to foreign nations, by decision after the second 0.8 run. There, through the base game's
+ordinary faction diplomacy, Mexico joined the Union Compact and the Callista junta, Romania, El Salvador, Venezuela
+and the Dominican Republic joined Washington state's Columbia Federation. The blocs carry no joining rule (the
+base game's `joining_rule_americas_only` would keep them to the Americas), so a foreign member can bring a great
+power's war to America or call a bloc abroad. Revisit if later runs show that doing harm.
 
 ## 9. Foreign patrons
 
