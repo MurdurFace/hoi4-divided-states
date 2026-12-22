@@ -1,0 +1,418 @@
+# Events for the California focus tree (data/focus/CAL.toml; docs/design/CAL_tree.md section 4). FROM is the country
+# that sent the event. California's six historical events of 0.9 moved here from data/history/CAL.toml, which is gone;
+# they and two new ones (the admiral's choice, Ham and Eggs) are dated from game start. The offers go to Arizona and to
+# whoever holds Mexicali, whose players always decide; ai_chance only steers the AI. Movement strengths are the
+# variables dsa_mv_<id> (docs/design/movements.md).
+
+namespace = "dsa_cal"
+
+[[on_action]]
+hook = "on_startup"
+effect = """
+if = {
+	limit = { country_exists = CAL }
+	CAL = {
+		country_event = { id = dsa_cal.1 days = 33 }
+		country_event = { id = dsa_cal.2 days = 74 }
+		country_event = { id = dsa_cal.7 days = 175 }
+		country_event = { id = dsa_cal.3 days = 247 }
+		country_event = { id = dsa_cal.4 days = 512 }
+		country_event = { id = dsa_cal.8 days = 1042 }
+		country_event = { id = dsa_cal.5 days = 1115 }
+		country_event = { id = dsa_cal.6 days = 2157 }
+	}
+}
+"""
+
+# ---- The Border Patrol: 3 February 1936 (CAL dossier sections 5 and 6; sources 117, 70, 60) ----
+# The borders are now national frontiers, so the question is whether the state adopts, tolerates or ends a city police
+# force's private border guard. The opponents' argument does not cite the 1941 ruling, whose court no longer sits.
+
+[[event]]
+n = 1
+title = "The Border Patrol"
+desc = "Chief James Davis of the Los Angeles police has sent 136 of his officers to sixteen crossings on the Arizona, Nevada and Oregon lines, hundreds of miles outside the city, to turn back poor migrants from the Plains. They are sweeping up people already in the state as well. Attorney General Webb calls it illegal, the papers outside Los Angeles mock it, and the civil liberties lawyers are drafting their suits."
+picture = "GFX_report_event_generic_defensive_preparations"
+
+[[event.option]]
+name = "Make it the state's policy. Send the Highway Patrol to join them."
+ai_chance = 30
+effect = """
+add_stability = 0.02
+add_political_power = -25
+add_manpower = -5000
+add_to_variable = { var = dsa_mv_far_right value = 4 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Say nothing and let the courts sort it out."
+ai_chance = 40
+effect = """
+add_stability = -0.01
+add_to_variable = { var = dsa_mv_far_right value = 2 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Order the police home. They have no business on the state line."
+ai_chance = 30
+effect = """
+add_political_power = -40
+add_stability = -0.02
+subtract_from_variable = { var = dsa_mv_far_right value = 3 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- The Yeoman and the Language Student: March 1936 (CAL dossier section 6; source 118) ----
+# The fleet at San Pedro is California's now, so the spy was selling the state's secrets. The case concerned one
+# American and one Japanese officer, and the text keeps it off the Japanese community, as the dossier asks.
+
+[[event]]
+n = 2
+title = "The Yeoman and the Language Student"
+desc = "Harry Thompson, a former yeoman of the fleet, has been arrested for selling information about the ships at San Pedro to a Japanese naval officer, Toshio Miyazaki, who has already fled to Japan. Thompson will be tried this summer. Plainly no one at San Pedro was watching. Japanese Californians, who had nothing to do with it, fear the case will be turned against them."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Build a naval intelligence office, and protest to Tokyo."
+ai_chance = 50
+effect = """
+add_political_power = -50
+add_war_support = 0.03
+"""
+
+[[event.option]]
+name = "Try the man and keep the matter quiet."
+ai_chance = 40
+effect = """
+add_political_power = 15
+add_war_support = -0.02
+"""
+
+[[event.option]]
+name = "Let the papers make of it what they will."
+ai_chance = 10
+effect = """
+add_war_support = 0.02
+add_stability = -0.03
+add_to_variable = { var = dsa_mv_far_right value = 4 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- Lettuce Strike at Salinas: 4 September 1936 (CAL dossier section 6; source 115) ----
+# No national labour board exists to condemn the police afterwards; the governor's answer to Sanborn is the only check.
+
+[[event]]
+n = 3
+title = "Lettuce Strike at Salinas"
+desc = "About 3,200 lettuce shed workers of the Fruit and Vegetable Workers Union are out at Salinas after talks with the Grower-Shipper Vegetable Association failed. The growers have brought in a reserve officer, Colonel Henry Sanborn, to run their side, and his reports to the governor say that Communists are marching on the town. Nobody else has seen them. The sheriff and the mayor are talking of deputising every man between eighteen and forty-five."
+picture = "GFX_report_event_generic_strike"
+trigger = "NOT = { has_government = communism }"
+
+[[event.option]]
+name = "Believe the colonel and back the citizen deputies."
+trigger = "NOT = { has_completed_focus = dsa_cal_disband_the_deputies }"
+ai_chance = 35
+effect = """
+add_stability = -0.03
+add_war_support = 0.02
+subtract_from_variable = { var = dsa_mv_industrial_unions value = 4 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_communist_left value = 3 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_far_right value = 3 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Send the Guard to keep the peace between them."
+ai_chance = 40
+effect = """
+add_political_power = -25
+add_stability = -0.01
+army_experience = 5
+"""
+
+[[event.option]]
+name = "Press the growers to sign with the union."
+trigger = "NOT = { has_completed_focus = dsa_cal_citizen_deputies }"
+ai_chance = 25
+effect = """
+add_political_power = -50
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+subtract_from_variable = { var = dsa_mv_business_federation value = 5 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- The Golden Gate Bridge Opens: 27 May 1937 (CAL dossier sections 3 and 6; sources 63, 27) ----
+
+[[event]]
+n = 4
+title = "The Golden Gate Bridge Opens"
+desc = "The Golden Gate Bridge is open. Begun in January 1933, it was paid for by district bonds that nobody would buy until A. P. Giannini's Bank of America took them. Last November the Bay Bridge opened across to Oakland. San Francisco wants a celebration, and the engineers want to know what the state will build next."
+picture = "GFX_report_event_generic_construction_site"
+
+[[event.option]]
+name = "A holiday for all California."
+ai_chance = 50
+effect = """
+add_stability = 0.03
+if = {
+	limit = { NOT = { has_completed_focus = dsa_cal_bay_bridges } }
+	add_political_power = -40
+}
+"""
+
+[[event.option]]
+name = "Put the crews straight onto the next road."
+ai_chance = 50
+effect = """
+add_political_power = -50
+random_owned_controlled_state = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+"""
+
+# ---- Free Tom Mooney: 1939 (CAL dossier sections 5 and 6; sources 10, 76) ----
+# The dossier dates the pardon only to 1939. The event does not name the governor, since 1938 may have gone either way.
+
+[[event]]
+n = 5
+title = "Free Tom Mooney"
+desc = "Tom Mooney, the labour organiser convicted for the Preparedness Day bombing in San Francisco in 1916, is still in San Quentin. His release has been the standing demand of the left for twenty years. A pardon lies on the governor's desk, and the unions and the employers both wait to see whether it is signed."
+picture = "GFX_report_event_gathering_protest"
+trigger = "NOT = { has_government = communism }"
+
+[[event.option]]
+name = "Sign the pardon."
+ai_chance = 50
+effect = """
+add_political_power = -40
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+subtract_from_variable = { var = dsa_mv_communist_left value = 2 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+subtract_from_variable = { var = dsa_mv_business_federation value = 4 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_far_right value = 2 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "The courts have spoken. Mooney stays."
+ai_chance = 50
+effect = """
+add_stability = -0.02
+subtract_from_variable = { var = dsa_mv_industrial_unions value = 3 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_communist_left value = 4 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- The State of Jefferson: 27 November 1941 (CAL dossier sections 6 and 8; source 88) ----
+# Oregon is a separate nation now, so a movement that straddles the line is a frontier question as well.
+
+[[event]]
+n = 6
+title = "The State of Jefferson"
+desc = "Men from Siskiyou, Del Norte and Modoc counties, joined by four counties across the line in Oregon, have stopped traffic on Highway 99 near Yreka and declared a State of Jefferson. They mean to name a governor of their own, Judge John Childs, next week. Whether it is a protest or a joke depends on who is asked, but the far north has its grievances, and Oregon's southern counties share them."
+picture = "GFX_report_event_generic_rally"
+
+[[event.option]]
+name = "Send a commission north, and money for its roads."
+ai_chance = 60
+effect = """
+add_political_power = -40
+random_owned_controlled_state = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+subtract_from_variable = { var = dsa_mv_jefferson value = 10 }
+clamp_variable = { var = dsa_mv_jefferson min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Let them have their fun. Sacramento will not dignify it."
+ai_chance = 40
+effect = """
+add_stability = -0.02
+add_political_power = 10
+add_to_variable = { var = dsa_mv_jefferson value = 5 }
+clamp_variable = { var = dsa_mv_jefferson min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- The Admiral's Choice: 24 June 1936 (CAL dossier sections 2 and 6; sources 36, 38) ----
+# Reeves's term as Commander in Chief ended on 24 June 1936. The dossier's option of a remnant federal authority is left
+# out, as its verification asks; the choice is between California's commissions and the officers' home states.
+
+[[event]]
+n = 7
+title = "The Admiral's Choice"
+desc = "Admiral Joseph Reeves's term as Commander in Chief of the fleet ends today. He was born in Illinois, and so were many of his officers born somewhere other than California. They have drawn half pay from Sacramento since the Union fell. Now they ask whether the republic wants them in its own service, or whether they are free to go home."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Offer every officer a California commission, at full pay."
+ai_chance = 60
+effect = """
+add_political_power = -75
+navy_experience = 20
+"""
+
+[[event.option]]
+name = "Let each man go where his home is. California will train its own."
+ai_chance = 40
+effect = """
+add_political_power = 25
+if = {
+	limit = { has_character = dsa_cal_joseph_reeves }
+	retire_character = dsa_cal_joseph_reeves
+}
+"""
+
+# ---- Ham and Eggs: 8 November 1938 (CAL dossier sections 5 and 6; source 29) ----
+
+[[event]]
+n = 8
+title = "Ham and Eggs"
+desc = "The Retirement Life Payments plan, thirty dollars every Thursday in state warrants for every Californian over fifty, is on the ballot, and its rallies are bigger than the parties'. The bankers say the warrants would be worthless within a year. The old people at the rallies say they have nothing to lose."
+picture = "GFX_report_event_election_vote"
+trigger = """
+NOT = { has_completed_focus = dsa_cal_thirty_every_thursday }
+NOT = { has_idea = dsa_cal_pension_warrants_spirit }
+NOT = { has_government = communism }
+"""
+
+[[event.option]]
+name = "Back the plan, and pay a pension in warrants."
+ai_chance = 40
+effect = """
+add_political_power = -50
+add_ideas = dsa_cal_pension_warrants_spirit
+subtract_from_variable = { var = dsa_mv_townsend value = 10 }
+clamp_variable = { var = dsa_mv_townsend min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Fight it. The treasury cannot print money."
+ai_chance = 60
+effect = """
+add_stability = -0.02
+add_to_variable = { var = dsa_mv_townsend value = 5 }
+clamp_variable = { var = dsa_mv_townsend min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- Talk with Phoenix (offer to Arizona, with replies; the Parker Dam dispute, data/disputes.toml) ----
+
+[[event]]
+n = 9
+title = "California Proposes a Parker Dam Compact"
+desc = "Sacramento proposes to settle Parker Dam by compact: a share of the dam's power for Arizona, a canal of our own from the river, and a commission of both states to run the Colorado. In return we would withdraw our Guard from the east bank and consent to the dam. Some in Phoenix say that is all we ever wanted; others that California will take the water anyway."
+picture = "GFX_report_event_generic_handshake"
+
+[[event.option]]
+name = "Sign the compact."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 60
+modifier = { factor = 2 has_country_flag = dsa_agenda_survive }
+modifier = { factor = 0.3 has_country_flag = dsa_agenda_expand }
+modifier = { factor = 0 has_war_with = FROM }
+"""
+effect = """
+dsa_dsp_parker_dam_settle = yes
+set_global_flag = { flag = dsa_dsp_parker_dam_settled value = 1 days = 1095 }
+add_opinion_modifier = { target = FROM modifier = dsa_cal_parker_compact }
+FROM = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_cal_parker_compact }
+	country_event = { id = dsa_cal.10 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "The east bank is ours. California will not build on it."
+ai_chance = 40
+effect = "FROM = { country_event = { id = dsa_cal.11 days = 1 } }"
+
+[[event]]
+n = 10
+title = "Arizona Signs the Parker Dam Compact"
+desc = "Phoenix has signed. The Guard leaves the east bank, the dam will be finished, and a commission of both states will run the river."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "Water for Los Angeles, and peace on the Colorado."
+effect = "add_stability = 0.02"
+
+[[event]]
+n = 11
+title = "Arizona Refuses the Parker Dam Compact"
+desc = "Phoenix will not sign. Arizona's Guardsmen stay on the east bank, and the dam stays half built."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Then the river stays in dispute."
+effect = "add_war_support = 0.03"
+
+# ---- A Colorado Treaty (offer to whoever holds Mexicali; the Colorado dispute, data/foreign.toml) ----
+
+[[event]]
+n = 12
+title = "California Proposes a Colorado River Treaty"
+desc = "Sacramento proposes a treaty on the waters of the Colorado: a fixed share of the river for the Mexicali valley, the Alamo Canal left open to the Imperial Valley under a joint commission, and an end to its demands over the lands of the Los Angeles company in Mexicali. The talks of 1930 failed with Washington. California says it will not."
+picture = "GFX_report_event_generic_sign_treaty3"
+
+[[event.option]]
+name = "Accept, and send our commissioners."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 60
+modifier = { factor = 2 has_government = democratic }
+modifier = { factor = 0.3 has_government = fascism }
+modifier = { factor = 0 has_war_with = FROM }
+"""
+effect = """
+dsa_fx_colorado_treaty = yes
+add_opinion_modifier = { target = FROM modifier = dsa_cal_colorado_treaty_op }
+FROM = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_cal_colorado_treaty_op }
+	country_event = { id = dsa_cal.13 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "The river is ours as far as the Gulf. We do not treat with a state."
+ai_chance = 40
+effect = """
+add_political_power = 25
+FROM = { country_event = { id = dsa_cal.14 days = 1 } }
+"""
+
+[[event]]
+n = 13
+title = "The Colorado Treaty Is Signed"
+desc = "[From.GetName] has accepted. A joint commission will divide the Colorado's water and keep the Alamo Canal open, and the quarrel over the Mexicali lands is closed with it."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "The valley will have its water."
+effect = "add_stability = 0.03"
+
+[[event]]
+n = 14
+title = "The Colorado Treaty Is Refused"
+desc = "[From.GetName] will not treat with us over the Colorado. The Imperial Valley's water still runs through a canal we do not control."
+picture = "GFX_report_event_generic_sign_treaty2"
+
+[[event.option]]
+name = "Then the river stays in dispute."
+effect = "add_war_support = 0.02"
