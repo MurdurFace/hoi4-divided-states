@@ -60,6 +60,8 @@ Paste the newest entry into the Workshop change notes box when uploading.
   choice says. Frank Murphy can now lead Michigan, and Homer Martin and Arthur Lupp join its people.
 - Washington no longer invites a state into the Union Compact while it is at war with another state, which pulled
   the whole Compact into that state's war.
+- Minnesota has its own tree: Olson dies in August 1936, and Benson, Petersen, Stassen, Shipstead, Riley or the Range
+  halls inherit his Farmer-Labor state, while the Mesabi ore is leased, seized or left to the steel trust.
 
 ## 0.9.0 - people and politics
 
