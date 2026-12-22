@@ -1,8 +1,9 @@
 # Canada: playable provinces, breakaways and free cities
 
-Status: **agreed on 22 December 2026 for 1.2; nothing here is built.** Section 7 has the choices, all settled. Facts cited as
-[CAN] are from [docs/research/foreign/CAN.md](../research/foreign/CAN.md), by section. Anything marked (unverified) is
-general knowledge and needs a source first.
+Status: **agreed on 22 December 2026 for 1.2, and revised the same day after the research; nothing here is built.** Section 7 has the
+choices, of which three are proposed and wait for an answer. Each province has a dossier in [docs/research/ca](../research/ca/), written by one researcher
+and checked by another. Its last section lists what is still open. The country as a whole is in [CAN.md](../research/foreign/CAN.md), and the
+regions are in [canada_map.md](canada_map.md).
 
 ## 1. The idea
 
@@ -16,58 +17,73 @@ is still owed loyalty.
 
 ## 2. The provinces
 
-Leaders are the premiers of 1 January 1936.
+Leaders are those in office on 1 January 1936. "Its own rule" is the one thing no other country does. It is the first thing to build after
+the start works, and the tree hangs from it.
 
-| Province | Leader | What makes it worth playing | Evidence |
+| Province | Leader | What it is | Its own rule |
 | --- | --- | --- | --- |
-| **Ontario** | Mitchell Hepburn | Most of the factories; quarrels with Ottawa, Quebec's power companies and the unions | [CAN] 5 |
-| **Quebec** | Louis-Alexandre Taschereau | A Liberal machine about to fall to Maurice Duplessis; autonomy, the Church and the padlock law | [CAN] 5, 7 |
-| **Alberta** | William Aberhart | A radio preacher elected in 1935 to abolish poverty with new money, about to default | [CAN] 5, 6 |
-| **British Columbia** | Duff Pattullo | A "Little New Deal", the Pacific coast, and an eye on the Yukon and Alaska | [CAN] 5, 8.16 |
-| **Saskatchewan** | William Patterson (unverified) | The worst of the dust and debt; the 1935 Regina riot; a rising farmers' left | [CAN] 5 |
-| **Manitoba** | John Bracken (unverified) | Winnipeg, the grain trade and the memory of the 1919 general strike | [CAN] 5 |
-| **Nova Scotia** | Angus L. Macdonald (unverified) | Halifax, the navy's Atlantic base, and the Maritime Rights grievance | [CAN] 5 |
-| **New Brunswick** | Allison Dysart (unverified) | Between Maine, Quebec and the sea; a large Acadian minority | [CAN] 5, 8.7 |
-| **Prince Edward Island** | Walter Lea, who dies that month (unverified) | The smallest country on the map; a challenge run | One province on the map, inside Nova Scotia's state |
-| **Newfoundland** | The Commission of Government | Not Canadian at all: a bankrupt dominion ruled from London, which can win self-government back | [CAN] 5 |
+| [**Ontario**](../research/ca/ontario.md) | Mitchell Hepburn, talking of retirement | The paymaster: half of Canada's manufactures and over half of Ottawa's income tax | Each quarter it remits, bargains over or withholds Ottawa's share |
+| [**Quebec**](../research/ca/quebec.md) | Louis-Alexandre Taschereau | The one that could nearly stand alone: half the hydro power, no oil or coal | A majority of six that any bold focus can lose, until an election or a coalition |
+| [**Alberta**](../research/ca/alberta.md) | William Aberhart | A dated promise to pay every adult, with no right to print money | Faith against Credit; Ottawa can veto its bills |
+| [**Saskatchewan**](../research/ca/saskatchewan.md) | William Patterson | The poorest and the best organised | The harvest each September, and Co-operative Membership |
+| [**Manitoba**](../research/ca/manitoba.md) | John Bracken | The broker: sound books, no party, a hung House from July 1936 | Agreements are cheap and force is dear; Churchill opens for part of the year |
+| [**British Columbia**](../research/ca/british_columbia.md) | Duff Pattullo | Canada's only gate to the Pacific | Each customer for the coast makes another nervous. Uses the 1.1 voice `@PACIFIC` |
+| [**Nova Scotia**](../research/ca/nova_scotia.md) | Angus L. Macdonald | A bargainer that voted against Confederation twice and stayed for terms | The threat to leave, which wears out with use |
+| [**New Brunswick**](../research/ca/new_brunswick.md) | Allison Dysart | A hinge with two languages, a railway through Maine and a pulp pipe over the border | Who may use the corridor |
+| [**Prince Edward Island**](../research/ca/prince_edward_island.md) | Walter Lea, who dies on 10 January; Thane Campbell from the 14th | A puzzle for 88,000 people | People are the currency, and no opposition stops a bad law |
+| [**Newfoundland**](../research/ca/newfoundland.md) | The Commission of Government | A dominion that gave up governing itself | Solvency and Consent; both are needed to choose its own future |
 
-**Ottawa** plays Washington's part, but stronger: it keeps the capital, the territories, the RCMP and the small navy.
+**Newfoundland starts under Britain, not Ottawa.** It was never Canadian, and the base game already gives it to Britain with a Canadian claim.
+The first draft of this page was wrong. So Ottawa begins with nine provinces.
+
+**Ottawa** is strong in authority and weak in ground. It has the ministries, the Mounted Police, the territories, the Crown and
+$180.5 million in gold (at market price), which it can spend to hold provinces up. There was no federal district, so Ontario has the better claim to the city. It gets the capital's own
+region and one factory, and its survival leans on what Ontario remits.
+
+**Leaders who are not there.** The researchers found no fascist leader of standing in Ontario, Alberta, Saskatchewan, British Columbia or the Atlantic provinces. Those paths are
+short, bleak and led by an unnamed committee. Quebec is different: Paul Bouchard was a real separatist and fascist, while Adrien Arcand
+opposed independence and must never lead an independent Quebec. No democratic leader of a free Quebec is confirmed, so that path is led by a convention.
 
 ## 3. Breakaways
 
 These arrive in play through the secession system the American movements already use.
 
-| Breakaway | From | Basis |
-| --- | --- | --- |
-| **Acadia** | New Brunswick, Nova Scotia | Real people and grievance; a state of their own is invented |
-| **Red River** | Manitoba | The Metis government at Red River in 1869, and a second in Saskatchewan in 1885, are real (unverified); a 1936 revival is invented and needs Metis sources |
-| **Northern Ontario** | Ontario | A mining north ruled from Toronto; separatist talk existed (unverified) |
-| **Cape Breton** | Nova Scotia | A separate colony until 1820, and a coalfield of bitter strikes (unverified) |
-| **Vancouver Island** | British Columbia | A separate colony until 1866 (unverified) |
-| **Cascadia** | British Columbia with Washington and Oregon | Invented; crosses the old border |
+| Breakaway | From | What the research found | Design |
+| --- | --- | --- | --- |
+| **Cape Breton** | Nova Scotia | A colony until 1820. In May 1886 a Sydney meeting resolved to leave Nova Scotia if Nova Scotia left Canada. 132,581 people | As planned. It rises when Nova Scotia walks out |
+| **Vancouver Island** | British Columbia | A real association campaigned for a separate province from 1936 to 1939 | As planned. A movement from the summer of 1936 |
+| **Northern Ontario** | Ontario | "Huronia" in 1907 and 1908, and a plebiscite proposed in 1936. The 1936 evidence is thin | As planned, but it wants to be a province of Canada. With Canada suspended it has nobody to ask |
+| **Acadia** | New Brunswick | A real people with real grievances. No call for a separate Acadia before the late 1960s | Only if New Brunswick takes the "One Tongue" path. The Miramichi stays out or resists |
+| **Columbia** (was Cascadia) | British Columbia with Washington and Oregon | Nothing from the 1930s | A late union by treaty, on rivers and fish. Not a movement |
+| **Prairie Union** (new) | Alberta, Saskatchewan and Manitoba | Bracken proposed one prairie government in 1932, to save money. It had little public support | A union by consent, open to all three. Force breaks it |
+| **Red River** | Manitoba | The government of 1869 to 1870 negotiated its way into Canada. Neither researcher found a wish for a separate Métis state in the 1930s | See K4 |
 
-First Nations and Inuit content follows the rule used for the Navajo Nation: real people, real grievances, sources from
-the communities, and nothing invented until that research is done.
+The Métis government of 1885 sat at Batoche, in Saskatchewan, not at Red River.
+
+**Labrador** was 4,716 people without a vote. It is not a country, but Newfoundland can sell or pledge it, as it really offered to in 1925 and 1931. The text must
+say who was not asked. The **Republic of Madawaska** is an event chain in New Brunswick.
+
+**First Nations, Métis and Inuit.** [Their dossier](../research/ca/first_nations_metis_inuit.md) recommends no playable nation at the start. A movement called
+**Treaty and Title** uses the rights system of 1.1, with demands that differ by province and separate Métis ones. The question differs from
+the American one: the Crown that made the treaties still stands, so the argument is over who must keep them. Alberta's Ewing Commission signs its report on 15 February 1936.
+Six Nations could be playable later, only if Six Nations readers agree. No demand names a community until the dossier's table of nations has been checked, which it has not.
 
 ## 4. Free cities
 
-All invented, each resting on something real. A city becomes a country by event, or by a player's choice.
+No movement for any of these was found. Each is an emergency that somebody else causes, so none appears unless its trigger is met.
 
-| City | Why it might go alone |
-| --- | --- |
-| **Montreal** | Canada's largest city and its banking centre, with a large English-speaking minority in a Quebec turning nationalist |
-| **Toronto** | Ontario's money, if Ontario turns on it |
-| **Vancouver** | The Pacific port, where 4,000 relief camp strikers gathered in 1935 [CAN] 5 |
-| **Winnipeg** | The city of the 1919 general strike: a workers' commune |
-| **Windsor** | Detroit's twin across the river; could join it |
-| **Halifax** | The harbour Britain cannot afford to lose |
-
-Each has its own province on the map, or needs one checked. Toronto and Ottawa now share one state, and so do Montreal and
-Quebec City, so both states must be split.
+| City | Trigger | What it is |
+| --- | --- | --- |
+| **Winnipeg** | Manitoba suspends the city's charter, or falls to a fascist or emergency government | A city run by labour, legally, under a mayor jailed in 1919, John Queen. "Commune" is its enemies' word |
+| **Montreal** | Quebec goes independent or fascist, or lets the city default | A quarrel about debt, law and minority rights. Over 60 per cent French-speaking and Catholic, so never "the English city". Mayor Houde has to bargain for the Jewish community's support |
+| **Windsor** | Ontario takes its treasury, or its plants stand idle | A bankrupt open city with a socialist mayor. Joining Michigan is one costly ending |
+| **Halifax** | Nova Scotia closes the harbour or leaves the Crown | A settlement imposed by London and Ottawa, not a city that wants freedom |
+| **Vancouver** | The province goes to the extremes, or the port shuts | A chartered free port under Mayor McGeer |
+| **Toronto** | A left government in Ontario seizes the banks and the power | A rich city whose electricity is in someone else's hands. Lowest priority |
 
 ## 5. What changes underneath
 
-- **How independent they start.** The provinces are on the map from the first day as subjects of Ottawa with
+- **How independent they start.** Nine provinces are on the map from the first day as subjects of Ottawa with
   wide freedom, each able to walk out, be let go, or bargain for a new Confederation. The lore's suspension is then
   something players do. Canada is itself a British dominion, so this makes subjects of a subject. The game has an option
   for that (`keep_subjects`), but it has to be tried first. If it fails, the provinces start independent in a league led by
@@ -80,12 +96,14 @@ Quebec City, so both states must be split.
   one or two. They need the same treatment the American states had.
 - **The base game's Canadian focus tree** (95 focuses) assumes a whole Canada. Ottawa keeps it; the provinces get the
   shared tree, then their own.
+- **The map.** About ten new regions, corrected populations, and missing cities such as Regina and Calgary. Alberta gets Turner Valley's
+  oil: 1.26 million barrels in 1935 and 10.1 million in 1942.
 - **More countries.** Ten more at the start, on top of 56. Speed needs measuring before and after.
 
 ## 6. Order of work
 
-1. **Try the start** on the map: ten provinces, one test run.
-2. **Research** a dossier for each province, to the standard of the American ones, with a section for each breakaway and
+1. **Try the start** on the map: ten provinces, one test run. **Next.**
+2. **Research** (done on 22 December 2026) a dossier for each province, to the standard of the American ones, with a section for each breakaway and
    city inside it. The present dossier was written for border disputes. Each opens with a page in plain language: what
    the place was in 1936, what people there argued about, and what an outsider gets wrong. The user wants to learn
    Canada from this work, so that page is written to be read on its own.
@@ -108,3 +126,11 @@ Settled on 22 December 2026.
 | K1 | How does Canada start? | (a) whole, and breaks up by event; (b) provinces as subjects of Ottawa; (c) provinces fully independent | **(b)**: with (a) nobody can choose a province in the lobby, and (c) skips the best part of the story |
 | K2 | When? | (a) after the Pacific release, as 1.2; (b) after the long game | **(a)** |
 | K3 | Who gets a focus tree? | (a) four provinces first; (b) every province, breakaway and free city | **(b)**, the user's choice |
+
+Proposed after the research, and waiting for an answer:
+
+| | Question | Options | Proposed |
+| --- | --- | --- | --- |
+| K4 | Is Red River a country? | (a) as first planned, a Métis breakaway; (b) an assembly that seeks terms, added late and only if Métis readers approve; (c) no country, only events and demands in Manitoba | **(c) for 1.2**, leaving (b) open. Two researchers found, separately, that (a) would put words in a living people's mouth |
+| K5 | What about ideas with no 1930s basis? | (a) build them as first planned; (b) keep them, with a trigger or a new story, as in sections 3 and 4; (c) drop them | **(b)**: K3 stands, and none appears without a cause |
+| K6 | Is the Prairie Union added? | (a) yes, as a union the three provinces can form; (b) no | **(a)**: it is real, and it gives three neighbours a reason to deal with each other |
