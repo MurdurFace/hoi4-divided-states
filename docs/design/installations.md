@@ -15,7 +15,7 @@ stopped, and somebody has to decide whether to pay the men at the gates.
 
 ## How it works
 
-- **Seventeen installations** in data/installations.toml, one or more for each of the fourteen nations with the
+- **Twenty installations** in data/installations.toml, one or more for each of the fourteen nations with the
   `federal_installation` trait. Each names its state, the nation holding it in 1936 (checked against
   data/nations.toml) and, where there is one, the matching entry in Washington's property register.
 - **Kinds** set the numbers: navy yard, naval base, arsenal, army post, depot and air station. Each has a reopening cost
@@ -54,6 +54,6 @@ stopped, and somebody has to decide whether to pay the men at the gates.
 - **Handing an installation back to Washington** for legitimacy, for a Compact member; and Washington's own use of
   installations it recovers through Restore Federal Property.
 - **More sites.** The list follows Washington's property register and the trait; dossiers name more (West Point and
-  Watervliet in New York, Mare Island in California, Quantico in Virginia, Carlisle Barracks in Pennsylvania), to be
+  Watervliet in New York, Mare Island in California, Carlisle Barracks in Pennsylvania), to be
   added as their trees are written.
 - **Ships in the yards.** A reopened yard could finish the hulls on its ways; for now it gives only output.

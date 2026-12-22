@@ -58,6 +58,11 @@ Paste the newest entry into the Workshop change notes box when uploading.
 - Michigan's history events for the Poole murder, General Wilson's death, Flint, the Overpass and Coughlin's
   broadcasts now belong to its tree, with a new event for the November 1936 election; Flint ends as the Sit-Down
   choice says. Frank Murphy can now lead Michigan, and Homer Martin and Arthur Lupp join its people.
+- Virginia has its own focus tree. Harry Byrd's Organization runs on the shared machine: the Compensation Board, the
+  courthouse rings and Byrd in the chair, against Price's antis, Cox's Anglo-Saxon Clubs and the Richmond stemmers.
+  The poll tax costs manpower and research until reform repeals it. Pay as you go or bonds for the roads, Newport
+  News's empty ways, the Navy Yard, Langley, Quantico, Fort Monroe and Fort Myer, and compacts for the oyster beds and
+  West Virginia's coal. Its 0.9 events now belong to the tree.
 
 ## 0.9.0 - people and politics
 
