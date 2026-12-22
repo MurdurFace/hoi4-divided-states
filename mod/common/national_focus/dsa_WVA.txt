@@ -1,0 +1,1308 @@
+focus_tree = {
+	id = dsa_wva_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = WVA
+		}
+	}
+	default = no
+	reset_on_civilwar = no
+	initial_show_position = { focus = dsa_wva_montani_semper_liberi }
+
+	shared_focus = dsa_the_great_collapse
+	shared_focus = dsa_the_guard_answers_to_the_state
+	shared_focus = dsa_a_sovereign_state
+	shared_focus = dsa_ag_weather_the_storm
+	shared_focus = dsa_ag_keep_the_unions_forms
+	shared_focus = dsa_ag_our_rightful_borders
+	shared_focus = dsa_ag_lead_the_region
+	shared_focus = dsa_ag_look_to_our_neighbours
+
+	focus = {
+		id = dsa_wva_montani_semper_liberi
+		icon = GFX_goal_generic_national_unity
+		x = 7
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = dsa_wva_statehouse_democrats
+		icon = GFX_focus_ARG_the_clean_election
+		x = 1
+		y = 1
+		cost = 5
+		prerequisite = { focus = dsa_wva_montani_semper_liberi }
+		mutually_exclusive = { focus = dsa_wva_mine_workers_union focus = dsa_wva_operators_associations focus = dsa_wva_the_legion }
+		available = {
+			OR = {
+				has_government = democratic
+				democratic > 0.25
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 20
+			modifier = { factor = 3 has_government = democratic }
+		}
+		completion_reward = {
+			add_popularity = { ideology = democratic popularity = 0.10 }
+			dsa_movements_boost_democratic = yes
+		}
+	}
+
+	focus = {
+		id = dsa_wva_little_brain_trust
+		icon = GFX_focus_ARG_universidad_de_buenos_aires
+		x = 1
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_wva_statehouse_democrats }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = dsa_wva_state_roads_and_schools
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 1
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_wva_little_brain_trust }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			add_ideas = dsa_wva_statehouse_state_spirit
+			if = { limit = { has_idea = dsa_wva_tax_limitation_spirit } remove_ideas = dsa_wva_tax_limitation_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_wva_the_attorney_general
+		icon = GFX_goal_generic_political_pressure
+		x = 1
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_wva_state_roads_and_schools }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			add_stability = 0.03
+			set_country_flag = dsa_wva_holt_favoured
+			custom_effect_tooltip = dsa_tt_wva_holt_favoured
+		}
+	}
+
+	focus = {
+		id = dsa_wva_short_ballot
+		icon = GFX_focus_AFG_revive_the_1923_constitution
+		x = 1
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_wva_the_attorney_general }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			set_politics = { ruling_party = democratic elections_allowed = yes }
+			add_ideas = dsa_wva_mountain_state_constitution_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_wva_richmonds_example
+		icon = GFX_goal_generic_improve_relations
+		x = 0
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_wva_short_ballot }
+		mutually_exclusive = { focus = dsa_wva_neelys_terms }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_political_power = 50
+			if = {
+				limit = { country_exists = VIR }
+				VIR = { add_opinion_modifier = { target = ROOT modifier = dsa_wva_richmond_op } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_wva_neelys_terms
+		icon = GFX_focus_ITA_workers_unions
+		x = 2
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_wva_short_ballot }
+		mutually_exclusive = { focus = dsa_wva_richmonds_example }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_political_power = -50
+			add_stability = 0.05
+			add_to_variable = { var = dsa_mv_industrial_unions value = 10 }
+		}
+	}
+
+	focus = {
+		id = dsa_wva_the_legion
+		icon = GFX_focus_CHL_mobilize_the_veteran_legionaries
+		x = 5
+		y = 1
+		cost = 5
+		prerequisite = { focus = dsa_wva_montani_semper_liberi }
+		mutually_exclusive = { focus = dsa_wva_mine_workers_union focus = dsa_wva_operators_associations focus = dsa_wva_statehouse_democrats }
+		available = {
+			OR = {
+				has_government = neutrality
+				neutrality > 0.20
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 3
+			modifier = { factor = 5 has_government = neutrality }
+		}
+		completion_reward = {
+			add_popularity = { ideology = neutrality popularity = 0.10 }
+			dsa_movements_boost_neutrality = yes
+		}
+	}
+
+	focus = {
+		id = dsa_wva_national_commander
+		icon = GFX_focus_CHL_mobilize_the_veteran_legionaries
+		x = 5
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_wva_the_legion }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_popularity = { ideology = neutrality popularity = 0.05 }
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = dsa_wva_veterans_first
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 5
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_wva_national_commander }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_political_power = 25
+			add_stability = 0.03
+			add_manpower = 1000
+		}
+	}
+
+	focus = {
+		id = dsa_wva_above_the_parties
+		icon = GFX_goal_generic_political_pressure
+		x = 5
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_wva_veterans_first }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_popularity = { ideology = neutrality popularity = 0.05 }
+			add_popularity = { ideology = democratic popularity = -0.05 }
+		}
+	}
+
+	focus = {
+		id = dsa_wva_the_mountain_state
+		icon = GFX_focus_mex_jefe_maximo
+		x = 5
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_wva_above_the_parties }
+		available = {
+			OR = {
+				has_government = neutrality
+				neutrality > 0.4
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			set_politics = { ruling_party = neutrality elections_allowed = no }
+			dsa_wva_louis_johnson_arrives = yes
+			promote_character = dsa_wva_louis_johnson
+			if = {
+				limit = { has_character = dsa_wva_guy_kump }
+				retire_character = dsa_wva_guy_kump
+			}
+			custom_effect_tooltip = dsa_tt_wva_kump_elkins
+			add_ideas = dsa_wva_legions_state_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_wva_free_state_of_kanawha
+		icon = GFX_goal_generic_propaganda
+		x = 5
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_wva_the_mountain_state }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = dsa_wva_operators_associations
+		icon = GFX_focus_ITA_generic_fascist_workers
+		x = 9
+		y = 1
+		cost = 5
+		prerequisite = { focus = dsa_wva_montani_semper_liberi }
+		mutually_exclusive = { focus = dsa_wva_mine_workers_union focus = dsa_wva_statehouse_democrats focus = dsa_wva_the_legion }
+		available = {
+			OR = {
+				has_government = fascism
+				fascism > 0.10
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 10 has_government = fascism }
+		}
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = 0.05 }
+			dsa_movements_boost_fascism = yes
+		}
+	}
+
+	focus = {
+		id = dsa_wva_chafins_deputies
+		icon = GFX_focus_generic_strike_at_democracy1
+		x = 9
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_wva_operators_associations }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = 0.05 }
+			add_stability = -0.03
+			add_to_variable = { var = dsa_mv_industrial_unions value = -5 }
+		}
+	}
+
+	focus = {
+		id = dsa_wva_guard_agencies
+		icon = GFX_focus_generic_military_dictatorship
+		x = 9
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_wva_chafins_deputies }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_war_support = 0.10
+			add_stability = -0.05
+		}
+	}
+
+	focus = {
+		id = dsa_wva_state_authority
+		icon = GFX_focus_generic_strike_at_democracy3
+		x = 9
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_wva_guard_agencies }
+		available = {
+			OR = {
+				has_government = fascism
+				fascism > 0.30
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			set_politics = { ruling_party = fascism elections_allowed = no }
+			dsa_wva_state_authority_council_arrives = yes
+			promote_character = dsa_wva_state_authority_council
+			if = {
+				limit = { has_character = dsa_wva_guy_kump }
+				retire_character = dsa_wva_guy_kump
+			}
+			custom_effect_tooltip = dsa_tt_wva_kump_exile
+			add_ideas = dsa_wva_state_authority_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_wva_company_police
+		icon = GFX_focus_generic_strike_at_democracy2
+		x = 9
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_wva_state_authority }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_political_power = 100
+			add_stability = -0.05
+			add_popularity = { ideology = democratic popularity = -0.10 }
+		}
+	}
+
+	focus = {
+		id = dsa_wva_treason_laws
+		icon = GFX_goal_generic_dangerous_deal
+		x = 9
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_wva_company_police }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_war_support = 0.05
+			add_stability = -0.05
+			add_popularity = { ideology = communism popularity = -0.05 }
+		}
+	}
+
+	focus = {
+		id = dsa_wva_mine_workers_union
+		icon = GFX_focus_generic_red_flags
+		x = 13
+		y = 1
+		cost = 5
+		prerequisite = { focus = dsa_wva_montani_semper_liberi }
+		mutually_exclusive = { focus = dsa_wva_operators_associations focus = dsa_wva_statehouse_democrats focus = dsa_wva_the_legion }
+		available = {
+			OR = {
+				has_government = communism
+				communism > 0.05
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 10 has_government = communism }
+		}
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.05 }
+			dsa_movements_boost_communism = yes
+		}
+	}
+
+	focus = {
+		id = dsa_wva_independent_labor_party
+		icon = GFX_focus_FIN_finnish_federation_of_trade_unions
+		x = 13
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_wva_mine_workers_union }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.05 }
+		}
+	}
+
+	focus = {
+		id = dsa_wva_scotts_run
+		icon = GFX_focus_NOR_a_resurgent_labor_movement
+		x = 13
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_wva_independent_labor_party }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.10 }
+			add_stability = -0.05
+		}
+	}
+
+	focus = {
+		id = dsa_wva_blizzard_rides_again
+		icon = GFX_focus_ITA_workers_unions
+		x = 13
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_wva_scotts_run }
+		available = {
+			date > 1937.1.1
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.05 }
+			add_stability = -0.03
+		}
+	}
+
+	focus = {
+		id = dsa_wva_miners_commonwealth
+		icon = GFX_focus_GER_proletarian_dictatorship
+		x = 13
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_wva_blizzard_rides_again }
+		available = {
+			date > 1938.1.1
+			OR = {
+				has_government = communism
+				communism > 0.30
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			set_politics = { ruling_party = communism elections_allowed = no }
+			dsa_wva_frank_keeney_arrives = yes
+			promote_character = dsa_wva_frank_keeney
+			if = {
+				limit = { has_character = dsa_wva_guy_kump }
+				retire_character = dsa_wva_guy_kump
+			}
+			custom_effect_tooltip = dsa_tt_wva_kump_exile
+		}
+	}
+
+	focus = {
+		id = dsa_wva_burn_the_scrip
+		icon = GFX_focus_ITA_workers_unions
+		x = 13
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_wva_miners_commonwealth }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_ideas = dsa_workers_commonwealth_spirit
+			add_stability = -0.05
+			if = { limit = { has_idea = dsa_wva_absentee_owned_spirit } remove_ideas = dsa_wva_absentee_owned_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_wva_blair_mountain
+		icon = GFX_focus_NOR_a_resurgent_labor_movement
+		x = 19
+		y = 0
+		cost = 10
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_wva_open_the_southern_fields
+		icon = GFX_focus_ITA_workers_unions
+		x = 17
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_wva_blair_mountain }
+		mutually_exclusive = { focus = dsa_wva_deputy_act focus = dsa_wva_operators_fields }
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 0.1 has_government = fascism }
+			modifier = { factor = 3 has_completed_focus = dsa_wva_neelys_terms }
+		}
+		completion_reward = {
+			add_political_power = -75
+			add_ideas = dsa_wva_organised_fields_spirit
+			add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+			if = { limit = { has_idea = dsa_wva_unsettled_coalfields_spirit } remove_ideas = dsa_wva_unsettled_coalfields_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_wva_deputy_act
+		icon = GFX_focus_AFG_border_guards
+		x = 19
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_wva_blair_mountain }
+		mutually_exclusive = { focus = dsa_wva_open_the_southern_fields focus = dsa_wva_operators_fields }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 15
+			modifier = { factor = 0.1 has_government = fascism }
+		}
+		completion_reward = {
+			add_political_power = -50
+			add_ideas = dsa_wva_sheriffs_own_spirit
+			if = { limit = { has_idea = dsa_wva_unsettled_coalfields_spirit } remove_ideas = dsa_wva_unsettled_coalfields_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_wva_operators_fields
+		icon = GFX_focus_generic_strike_at_democracy1
+		x = 21
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_wva_blair_mountain }
+		mutually_exclusive = { focus = dsa_wva_deputy_act focus = dsa_wva_open_the_southern_fields }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 3
+			modifier = { factor = 10 has_government = fascism }
+		}
+		completion_reward = {
+			add_political_power = 50
+			add_ideas = dsa_wva_operators_state_spirit
+			if = { limit = { has_idea = dsa_wva_unsettled_coalfields_spirit } remove_ideas = dsa_wva_unsettled_coalfields_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_wva_wages_in_cash
+		icon = GFX_goal_generic_consumer_goods
+		x = 17
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_wva_open_the_southern_fields focus = dsa_wva_deputy_act }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_political_power = -25
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = dsa_wva_tug_fork_locals
+		icon = GFX_focus_ITA_workers_unions
+		x = 17
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_wva_wages_in_cash }
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			if = {
+				limit = { country_exists = KTY }
+				KTY = { add_opinion_modifier = { target = ROOT modifier = dsa_wva_tug_fork_op } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_wva_mine_safety
+		icon = GFX_focus_CONGO_bakwanga_mine
+		x = 19
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_wva_blair_mountain }
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_MANPOWER }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_stability = 0.03
+			add_manpower = 500
+		}
+	}
+
+	focus = {
+		id = dsa_wva_abolish_the_guard_system
+		icon = GFX_goal_generic_political_pressure
+		x = 21
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_wva_open_the_southern_fields focus = dsa_wva_deputy_act focus = dsa_wva_operators_fields }
+		available = {
+			NOT = { has_government = fascism }
+		}
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_political_power = -50
+			remove_ideas = dsa_wva_operators_state_spirit
+			add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+		}
+	}
+
+	focus = {
+		id = dsa_wva_march_on_logan
+		icon = GFX_focus_NOR_a_resurgent_labor_movement
+		x = 19
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_wva_open_the_southern_fields focus = dsa_wva_deputy_act focus = dsa_wva_operators_fields }
+		available = {
+			date > 1937.1.1
+		}
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			country_event = { id = dsa_wva.9 days = 1 }
+			custom_effect_tooltip = dsa_tt_wva_march
+		}
+	}
+
+	focus = {
+		id = dsa_wva_equal_before_the_law
+		icon = GFX_focus_AST_department_of_aboriginal_affairs
+		x = 25
+		y = 0
+		cost = 10
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_wva_enforce_capehart
+		icon = GFX_focus_ARG_alvears_democracy
+		x = 23
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_wva_equal_before_the_law }
+		available = {
+			NOT = { has_government = fascism }
+		}
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			add_political_power = -25
+			add_stability = 0.02
+			add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+		}
+	}
+
+	focus = {
+		id = dsa_wva_open_every_library
+		icon = GFX_focus_ARG_universidad_de_buenos_aires
+		x = 23
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_wva_enforce_capehart }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_stability = 0.02
+			add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+		}
+	}
+
+	focus = {
+		id = dsa_wva_open_the_schools
+		icon = GFX_focus_ARG_universidad_de_buenos_aires
+		x = 23
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_wva_open_every_library }
+		available = {
+			NOT = { has_government = fascism }
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_to_variable = { var = dsa_mv_civil_rights value = 15 }
+			add_stability = -0.05
+			if = {
+				limit = { has_idea = dsa_wva_entrenchment_spirit }
+				remove_ideas = dsa_wva_entrenchment_spirit
+				add_stability = -0.05
+			}
+			custom_effect_tooltip = dsa_tt_wva_entrench_cost
+			add_ideas = dsa_wva_open_schools_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_wva_silicosis_law
+		icon = GFX_goal_generic_consumer_goods
+		x = 25
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_wva_equal_before_the_law }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_political_power = -50
+			add_stability = 0.03
+			add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+		}
+	}
+
+	focus = {
+		id = dsa_wva_repeal_sterilisation
+		icon = GFX_focus_ARG_alvears_democracy
+		x = 25
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_wva_silicosis_law }
+		available = {
+			NOT = { has_government = fascism }
+		}
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_political_power = -25
+			add_stability = 0.02
+		}
+	}
+
+	focus = {
+		id = dsa_wva_entrenchment
+		icon = GFX_focus_generic_strike_at_democracy1
+		x = 27
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_wva_equal_before_the_law }
+		available = {
+			NOT = { has_completed_focus = dsa_wva_open_the_schools }
+		}
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 5 has_government = fascism }
+		}
+		completion_reward = {
+			add_political_power = 50
+			add_to_variable = { var = dsa_mv_civil_rights value = -15 }
+			add_ideas = dsa_wva_entrenchment_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_wva_ordnance_plant
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 45
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_reopen_the_mills }
+		allow_branch = {
+			original_tag = WVA
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			816 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = dsa_wva_armour_plate
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 45
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_wva_ordnance_plant }
+		available = {
+			date > 1939.1.1
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			816 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = dsa_wva_carbide
+		icon = GFX_goal_generic_scientific_exchange
+		x = 47
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_reopen_the_mills }
+		allow_branch = {
+			original_tag = WVA
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			add_tech_bonus = { name = dsa_wva_carbide bonus = 0.5 uses = 1 category = industry }
+		}
+	}
+
+	focus = {
+		id = dsa_wva_du_pont_belle
+		icon = GFX_goal_generic_army_artillery
+		x = 47
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_wva_carbide }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = dsa_wva_belle bonus = 0.5 uses = 1 category = artillery }
+		}
+	}
+
+	focus = {
+		id = dsa_wva_rubber_from_the_valley
+		icon = GFX_goal_generic_oil_refinery
+		x = 47
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_wva_du_pont_belle }
+		available = {
+			date > 1941.1.1
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			816 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = dsa_wva_weirton
+		icon = GFX_focus_IRQ_found_the_state_company_for_iron_and_steel
+		x = 49
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_reopen_the_mills }
+		allow_branch = {
+			original_tag = WVA
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			1156 = { add_resource = { type = steel amount = 6 } }
+			country_event = { id = dsa_wva.8 days = 7 }
+		}
+	}
+
+	focus = {
+		id = dsa_wva_wheeling_steel
+		icon = GFX_focus_IRQ_found_the_state_company_for_iron_and_steel
+		x = 49
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_wva_weirton }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			1156 = { add_resource = { type = steel amount = 4 } }
+		}
+	}
+
+	focus = {
+		id = dsa_wva_nickel_at_huntington
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 51
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_reopen_the_mills }
+		allow_branch = {
+			original_tag = WVA
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = dsa_wva_nickel bonus = 0.5 uses = 1 category = armor }
+			if = {
+				limit = { country_exists = CAN }
+				CAN = { add_opinion_modifier = { target = ROOT modifier = dsa_wva_nickel_op } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_wva_flood_walls
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 53
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_reopen_the_mills }
+		allow_branch = {
+			original_tag = WVA
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			816 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			1156 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = dsa_wva_hallanans_oil
+		icon = GFX_goal_generic_oil_refinery
+		x = 45
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_charter_a_state_bank }
+		allow_branch = {
+			original_tag = WVA
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			1157 = { add_resource = { type = oil amount = 1 } }
+		}
+	}
+
+	focus = {
+		id = dsa_wva_camp_dawson
+		icon = GFX_goal_generic_army_doctrines
+		x = 67
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_the_guard_answers_to_the_state }
+		allow_branch = {
+			original_tag = WVA
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = dsa_wva_the_150th
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 69
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_the_guard_answers_to_the_state }
+		allow_branch = {
+			original_tag = WVA
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			army_experience = 10
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 }
+		}
+	}
+
+	focus = {
+		id = dsa_wva_first_west_virginia
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 71
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_the_guard_answers_to_the_state }
+		allow_branch = {
+			original_tag = WVA
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_MANPOWER }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			army_experience = 10
+			add_manpower = 1000
+		}
+	}
+
+	focus = {
+		id = dsa_wva_cyclone_division
+		icon = GFX_goal_generic_military_deal
+		x = 73
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_the_guard_answers_to_the_state }
+		allow_branch = {
+			original_tag = WVA
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			army_experience = 10
+			every_country = {
+				limit = { OR = { tag = IDN tag = KTY } }
+				add_opinion_modifier = { target = ROOT modifier = dsa_wva_cyclone_op }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_wva_mountaineers
+		icon = GFX_goal_generic_defence
+		x = 68
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_wva_camp_dawson }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_ideas = dsa_wva_mountaineers_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_wva_public_safety
+		icon = GFX_focus_AFG_border_guards
+		x = 70
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_wva_the_150th }
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_stability = 0.03
+			army_experience = 5
+		}
+	}
+
+	focus = {
+		id = dsa_wva_patricks_air_service
+		icon = GFX_goal_generic_build_airforce
+		x = 72
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_state_air_service }
+		allow_branch = {
+			original_tag = WVA
+		}
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			816 = { add_building_construction = { type = air_base level = 1 instant_build = yes } }
+			air_experience = 15
+		}
+	}
+
+	focus = {
+		id = dsa_wva_chief_of_staff
+		icon = GFX_goal_generic_army_doctrines
+		x = 69
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_wva_mountaineers }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			army_experience = 15
+			add_tech_bonus = { name = dsa_wva_chief_of_staff bonus = 0.25 uses = 1 category = land_doctrine }
+		}
+	}
+
+	focus = {
+		id = dsa_wva_road_to_the_sea
+		icon = GFX_goal_generic_trade
+		x = 96
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_a_sovereign_state }
+		allow_branch = {
+			original_tag = WVA
+		}
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_wva_pay_richmond
+		icon = GFX_focus_CHL_strengthen_the_central_bank
+		x = 93
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_wva_road_to_the_sea }
+		mutually_exclusive = { focus = dsa_wva_debt_settlement focus = dsa_wva_repudiate_the_debt }
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			add_political_power = -100
+			if = {
+				limit = { country_exists = VIR }
+				VIR = { add_opinion_modifier = { target = ROOT modifier = dsa_wva_debt_paid_op } }
+			}
+			if = { limit = { has_idea = dsa_wva_virginia_debt_spirit } remove_ideas = dsa_wva_virginia_debt_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_wva_debt_settlement
+		icon = GFX_goal_generic_improve_relations
+		x = 96
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_wva_road_to_the_sea }
+		mutually_exclusive = { focus = dsa_wva_pay_richmond focus = dsa_wva_repudiate_the_debt }
+		available = {
+			country_exists = VIR
+		}
+		bypass = {
+			has_global_flag = dsa_dsp_virginia_debt_settled
+		}
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			VIR = { country_event = { id = dsa_wva.10 days = 1 } }
+			custom_effect_tooltip = dsa_tt_wva_offer_debt
+		}
+	}
+
+	focus = {
+		id = dsa_wva_repudiate_the_debt
+		icon = GFX_focus_AST_defying_american_interference
+		x = 99
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_wva_road_to_the_sea }
+		mutually_exclusive = { focus = dsa_wva_debt_settlement focus = dsa_wva_pay_richmond }
+		available = {
+			date > 1937.1.1
+		}
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_political_power = 50
+			add_war_support = 0.03
+			if = {
+				limit = { country_exists = VIR }
+				VIR = { add_opinion_modifier = { target = ROOT modifier = dsa_wva_debt_repudiated_op } }
+			}
+			if = { limit = { has_idea = dsa_wva_virginia_debt_spirit } remove_ideas = dsa_wva_virginia_debt_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_wva_hold_the_panhandle
+		icon = GFX_goal_generic_fortify_city
+		x = 93
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_wva_road_to_the_sea }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			army_experience = 10
+			add_war_support = 0.03
+		}
+	}
+
+	focus = {
+		id = dsa_wva_coal_piers
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 95
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_wva_pay_richmond focus = dsa_wva_debt_settlement }
+		available = {
+			country_exists = VIR
+		}
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			VIR = { country_event = { id = dsa_wva.11 days = 1 } }
+			custom_effect_tooltip = dsa_tt_wva_offer_piers
+		}
+	}
+
+	focus = {
+		id = dsa_wva_greenbrier_conference
+		icon = GFX_focus_ARG_the_buenos_aires_conference
+		x = 97
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_wva_road_to_the_sea }
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_political_power = -50
+			every_neighbor_country = {
+				add_opinion_modifier = { target = ROOT modifier = dsa_wva_greenbrier_op }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_wva_davis_comes_home
+		icon = GFX_focus_ARG_american_allyship
+		x = 99
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_wva_road_to_the_sea }
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			dsa_wva_john_w_davis_arrives = yes
+			if = {
+				limit = { country_exists = ENG }
+				ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_wva_davis_op } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_wva_pittsburgh_district
+		icon = GFX_goal_generic_trade
+		x = 95
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_wva_road_to_the_sea }
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			if = {
+				limit = { country_exists = PEN }
+				PEN = { add_opinion_modifier = { target = ROOT modifier = dsa_wva_pittsburgh_op } }
+			}
+			1156 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = dsa_wva_envoys_down_the_river
+		icon = GFX_goal_generic_improve_relations
+		x = 97
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_wva_road_to_the_sea }
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			every_country = {
+				limit = { OR = { tag = OHI tag = KTY tag = IDN } }
+				add_opinion_modifier = { target = ROOT modifier = dsa_wva_envoys_op }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_wva_delegates_to_columbus
+		icon = GFX_focus_ARG_the_buenos_aires_conference
+		x = 99
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_wva_road_to_the_sea }
+		available = {
+			country_exists = OHI
+			OHI = { has_country_flag = dsa_columbus_restoration }
+			NOT = { has_country_flag = dsa_recognises_washington }
+			NOT = { has_country_flag = dsa_recognises_columbus }
+		}
+		bypass = {
+			has_country_flag = dsa_recognises_columbus
+		}
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			dsa_col_recognise = yes
+			custom_effect_tooltip = dsa_tt_wva_columbus
+		}
+	}
+
+}
