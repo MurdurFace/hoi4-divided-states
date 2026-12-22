@@ -46,6 +46,10 @@ def main() -> None:
         problems.append("mod/thumbnail.png is missing: run tools/make_thumbnail.py, then tools/generate.py")
     elif (MOD / "thumbnail.png").stat().st_size >= 1024 * 1024:
         problems.append("mod/thumbnail.png is 1 MB or larger; the launcher refuses it")
+    # Steam cuts a Workshop description at 8000 characters; the 0.8.0 description reached 8141.
+    desc = (ROOT / "docs" / "workshop" / "description.txt").read_text(encoding="utf-8")
+    if len(desc) > 8000:
+        problems.append(f"docs/workshop/description.txt is {len(desc)} characters; Steam allows 8000")
 
     status = run(["git", "status", "--porcelain"]).stdout.strip()
     if status:
