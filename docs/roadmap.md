@@ -122,6 +122,9 @@ movements and the balance questions moved from 0.8, and the last four governor p
 
 ## 0.11: the Great Lakes
 
+Illinois's tree is designed in [design/ILL_tree.md](design/ILL_tree.md) and built on `claude/dev-0-11-ill-tree-d23653`
+from `dev/0.9.0`, untested in game; Michigan's is being built in parallel.
+
 - **Illinois's and Michigan's trees**: Chicago and downstate, the Black Legion, the auto plants, the Upper
   Peninsula and the Great Lakes Council.
 - **Follow-ups from the observer runs** of 0.8 to 0.10, before the final balance pass.

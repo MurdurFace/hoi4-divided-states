@@ -1,0 +1,394 @@
+# Events for the Illinois focus tree (data/focus/ILL.toml; docs/design/ILL_tree.md section 4). FROM is the country
+# that sent the event. Six historical events are dated from game start; four of them (2 to 5) moved here from the
+# history library (data/history/ILL.toml), which keeps the two episodes the tree does not write. The offers come from
+# focuses and go to another nation, whose player always decides; ai_chance only steers the AI. Movement strengths are
+# the variables dsa_mv_<id> (docs/design/movements.md).
+
+namespace = "dsa_ill"
+
+[[on_action]]
+hook = "on_startup"
+effect = """
+if = {
+	limit = { country_exists = ILL }
+	ILL = {
+		country_event = { id = dsa_ill.1 days = 104 }
+		country_event = { id = dsa_ill.2 days = 227 }
+		country_event = { id = dsa_ill.3 days = 515 }
+		country_event = { id = dsa_ill.4 days = 597 }
+		country_event = { id = dsa_ill.5 days = 714 }
+		country_event = { id = dsa_ill.6 days = 1038 }
+	}
+}
+"""
+
+# ---- The April primary: 14 April 1936 (ILL dossier sections 1, 5 and 6; sources 2, 3, 59) ----
+
+[[event]]
+n = 1
+title = "The April Primary"
+desc = "Mayor Kelly and Pat Nash have made good their threat. The Organization's candidate for governor is Dr. Herman Bundesen of the Board of Health, and every precinct captain in Cook County has his orders. Governor Horner has gone over Chicago's head to the farm towns, the coal counties and the river cities. The polls have closed, and the downstate returns are coming in late."
+picture = "GFX_report_event_election_vote"
+trigger = """
+has_government = democratic
+has_country_leader = { character = dsa_ill_henry_horner }
+"""
+
+[[event.option]]
+name = "Downstate carries the Judge. Horner is renominated."
+ai_chance = """
+base = 60
+modifier = { factor = 3 has_completed_focus = dsa_ill_downstate_rallies }
+"""
+effect = """
+add_stability = 0.03
+set_country_flag = dsa_ill_horner_renominated
+"""
+
+[[event.option]]
+name = "Cook County delivers. Bundesen is the nominee."
+ai_chance = """
+base = 40
+modifier = { factor = 0.3 has_completed_focus = dsa_ill_downstate_rallies }
+"""
+effect = """
+add_political_power = -25
+add_popularity = { ideology = neutrality popularity = 0.08 }
+set_country_flag = dsa_ill_bundesen_nominated
+"""
+
+# ---- The Colonel's orders: August 1936 (ILL dossier sections 2, 6 and 10; sources 10, 14). From the history library ----
+
+[[event]]
+n = 2
+title = "The Colonel's Orders"
+desc = "Colonel George Marshall has been senior instructor of the 33rd Division in Chicago since November 1933, and in all but name its chief of staff. The division's good name is largely his work. He is a Pennsylvanian, born at Uniontown, and officers across the old Army are going home to their own states. The adjutant general asks whether Illinois can afford to lose him, and what it would cost to keep him."
+picture = "GFX_report_event_generic_army"
+trigger = """
+has_character = dsa_ill_george_marshall
+NOT = { has_country_flag = dsa_ill_marshall_kept }
+"""
+
+[[event.option]]
+name = "Offer him a general's star and the army's staff."
+ai_chance = 60
+effect = """
+add_political_power = -50
+army_experience = 10
+set_country_flag = dsa_ill_marshall_kept
+"""
+
+[[event.option]]
+name = "Let him go home with the state's thanks."
+ai_chance = 40
+effect = """
+add_political_power = 25
+retire_character = dsa_ill_george_marshall
+set_country_flag = dsa_ill_marshall_released
+"""
+
+# ---- Memorial Day at Republic Steel: 30 May 1937 (ILL dossier sections 6 and 9; sources 27, 61). From the history library ----
+
+[[event]]
+n = 3
+title = "Memorial Day at Republic Steel"
+desc = "Strikers and their families marched this afternoon across the prairie towards the struck Republic Steel mill in South Chicago, and met a line of about three hundred city police at the gate road. What happens at that line has been decided by the orders the police were given, and those orders came from the government."
+picture = "GFX_report_event_worker_protests"
+trigger = "NOT = { has_government = communism }"
+
+[[event.option]]
+name = "The march reaches the gate, and the pickets take their places."
+trigger = "has_completed_focus = dsa_ill_let_them_march"
+ai_chance = 100
+effect = """
+add_stability = 0.03
+add_to_variable = { var = dsa_mv_industrial_unions value = 3 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "The police opened fire: ten dead. A state inquiry, and show the newsreel."
+trigger = "NOT = { has_completed_focus = dsa_ill_let_them_march }"
+ai_chance = 55
+effect = """
+add_political_power = -50
+add_stability = -0.02
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_business_federation value = -3 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "The police opened fire: ten dead. Accept the coroner's verdict and lock the film away."
+trigger = "NOT = { has_completed_focus = dsa_ill_let_them_march }"
+ai_chance = 45
+effect = """
+add_timed_idea = { idea = dsa_ill_memorial_day_spirit days = 365 }
+add_to_variable = { var = dsa_mv_industrial_unions value = -3 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_communist_left value = 5 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- A rally in the Bund hall: August 1937 (ILL dossier sections 2 and 6; source 28). From the history library ----
+
+[[event]]
+n = 4
+title = "A Rally in the Bund Hall"
+desc = "Newton Jenkins, the Chicago lawyer who drew one vote in twelve for mayor in 1935 and led the Union Progressives last year, has addressed a convention of the German American Bund. Reporters from the Chicago Times have exposed the connection, and the third-party populist now openly admires Hitler and speaks against the Jews."
+picture = "GFX_report_event_generic_rally"
+
+[[event.option]]
+name = "Open his movement's books and its meetings to the police."
+trigger = "NOT = { has_government = fascism }"
+ai_chance = 50
+effect = """
+add_political_power = -40
+add_to_variable = { var = dsa_mv_far_right value = -5 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "It is no crime to make a speech. Let the papers deal with him."
+trigger = "NOT = { has_government = fascism }"
+ai_chance = 50
+effect = """
+add_stability = -0.01
+add_to_variable = { var = dsa_mv_far_right value = 4 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "The reporters are the enemies of the state. Close the Times."
+trigger = "has_government = fascism"
+ai_chance = 100
+effect = """
+add_political_power = 25
+add_stability = -0.03
+add_popularity = { ideology = fascism popularity = 0.03 }
+"""
+
+# ---- The trial at Springfield: December 1937 (ILL dossier sections 5, 6 and 9; sources 24, 25). From the history library ----
+
+[[event]]
+n = 5
+title = "The Trial at Springfield"
+desc = "At Springfield a jury has convicted thirty-six men of the Progressive Miners of America of racketeering. The prosecution laid forty-four mine and railway bombings since 1932 at their door. No one on the other side, Lewis's union or Peabody Coal, stood trial. Without its leaders the union that eighteen thousand miners founded at Gillespie in 1932 is finished, unless the state steps in."
+picture = "GFX_report_event_generic_parliament"
+trigger = """
+NOT = { has_government = communism }
+OR = {
+	has_idea = dsa_ill_mine_war_spirit
+	has_completed_focus = dsa_ill_lewis_and_peabody
+}
+"""
+
+[[event.option]]
+name = "Let the sentences stand. The mine war is over."
+ai_chance = 50
+effect = """
+add_stability = 0.03
+if = { limit = { has_idea = dsa_ill_mine_war_spirit } remove_ideas = dsa_ill_mine_war_spirit }
+add_to_variable = { var = dsa_mv_industrial_unions value = -4 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_communist_left value = 3 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Widen the inquiry to both sides of the coalfield."
+ai_chance = 30
+effect = """
+add_political_power = -50
+add_stability = -0.01
+add_to_variable = { var = dsa_mv_industrial_unions value = 3 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_business_federation value = -3 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Pardon the Progressives."
+ai_chance = 20
+effect = """
+add_political_power = -25
+add_stability = -0.03
+add_to_variable = { var = dsa_mv_industrial_unions value = 4 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_communist_left value = 2 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- The governor is stricken: November 1938 (ILL dossier sections 1 and 6; sources 2, 43) ----
+
+[[event]]
+n = 6
+title = "The Governor Is Stricken"
+desc = "Four days before the November election Governor Horner has suffered a stroke. He will live, the doctors say, and may govern again in time, but not soon. The lieutenant governor, John Stelle of McLeansboro, has never been the governor's friend, and the Legion men who follow him say the state cannot be run from a sickbed."
+picture = "GFX_report_event_generic_funeral"
+trigger = """
+has_government = democratic
+has_country_leader = { character = dsa_ill_henry_horner }
+"""
+
+[[event.option]]
+name = "The governor's friends will carry the papers to his bedside."
+ai_chance = 60
+effect = "add_timed_idea = { idea = dsa_ill_bedside_cabinet_spirit days = 730 }"
+
+[[event.option]]
+name = "Stelle takes the oath as acting governor."
+ai_chance = 40
+effect = """
+dsa_ill_john_stelle_arrives = yes
+promote_character = dsa_ill_john_stelle
+set_country_flag = dsa_ill_stelle_governs
+retire_character = dsa_ill_henry_horner
+add_stability = -0.05
+"""
+
+# ---- Mediate the Green Bay Islands (offer to Wisconsin, then Michigan, with replies to Illinois) ----
+
+[[event]]
+n = 7
+title = "Illinois Proposes to Mediate the Green Bay Islands"
+desc = "Chicago offers to mediate between Wisconsin and Michigan over the islands of Green Bay, which the Supreme Court never ruled on. Both states would drop their claims and accept a line drawn by a commission under Illinois's chairmanship. Lansing will be asked only if we agree."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Accept the mediation, if Michigan does."
+trigger = """
+country_exists = MCH
+country_exists = ILL
+"""
+ai_chance = """
+base = 50
+modifier = { factor = 2 has_country_flag = dsa_agenda_survive }
+modifier = { factor = 0.3 has_country_flag = dsa_agenda_expand }
+modifier = { factor = 0 has_war_with = MCH }
+"""
+effect = "MCH = { country_event = { id = dsa_ill.8 days = 1 } }"
+
+[[event.option]]
+name = "The islands are ours, and Chicago has no say in it."
+ai_chance = 50
+effect = "ILL = { country_event = { id = dsa_ill.10 days = 1 } }"
+
+[[event]]
+n = 8
+title = "Illinois Proposes to Mediate the Green Bay Islands"
+desc = "Chicago offers to mediate between Michigan and Wisconsin over the islands of Green Bay, and Madison has already agreed. Both states would drop their claims and accept a line drawn by a commission under Illinois's chairmanship. Some in Lansing say that is the end of the Upper Peninsula question; others that it gives away what the Court would have given us."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Accept the mediation."
+trigger = """
+country_exists = WSC
+country_exists = ILL
+"""
+ai_chance = """
+base = 50
+modifier = { factor = 2 has_country_flag = dsa_agenda_survive }
+modifier = { factor = 0.3 has_country_flag = dsa_agenda_expand }
+modifier = { factor = 0 has_war_with = WSC }
+"""
+effect = """
+dsa_dsp_green_bay_settle = yes
+set_global_flag = { flag = dsa_dsp_green_bay_settled value = 1 days = 1095 }
+add_opinion_modifier = { target = ILL modifier = dsa_ill_green_bay_mediation_op }
+WSC = { add_opinion_modifier = { target = ILL modifier = dsa_ill_green_bay_mediation_op } }
+ILL = { country_event = { id = dsa_ill.9 days = 1 } }
+"""
+
+[[event.option]]
+name = "We will not sign away the islands."
+ai_chance = 50
+effect = "ILL = { country_event = { id = dsa_ill.10 days = 1 } }"
+
+[[event]]
+n = 9
+title = "The Green Bay Islands Settled"
+desc = "Madison and Lansing have both signed. The commission will draw the line through Green Bay, and the two states that quarrelled over it owe the settlement to Chicago."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "The Council keeps its own peace."
+effect = "add_stability = 0.02"
+
+[[event]]
+n = 10
+title = "The Mediation Fails"
+desc = "[From.GetName] has refused our mediation over the islands of Green Bay. The quarrel stays open, and Chicago's good offices have been seen to fail."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "They will come back to us."
+effect = "add_political_power = 10"
+
+# ---- A lakes water treaty (offer to Canada, with replies) ----
+
+[[event]]
+n = 11
+title = "Illinois Proposes a Lakes Water Treaty"
+desc = "Chicago offers to hold its draw from Lake Michigan to the five thousand cubic feet a second the Supreme Court ordered, under a joint commission that would inspect the Sanitary District's locks. In return it asks that the question be closed. Ontario's power companies would get their water back."
+picture = "GFX_report_event_generic_sign_treaty3"
+
+[[event.option]]
+name = "Sign the treaty."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 70
+modifier = { factor = 0 has_war_with = FROM }
+"""
+effect = """
+dsa_fx_chicago_diversion_settle = yes
+set_global_flag = { flag = dsa_fx_chicago_diversion_settled value = 1 days = 1095 }
+add_stability = 0.02
+add_opinion_modifier = { target = FROM modifier = dsa_ill_water_treaty_op }
+FROM = {
+	add_stability = 0.02
+	add_opinion_modifier = { target = ROOT modifier = dsa_ill_water_treaty_op }
+	country_event = { id = dsa_ill.12 days = 1 }
+}
+every_country = {
+	limit = {
+		OR = { tag = MCH tag = WSC tag = MIN tag = OHI tag = PEN tag = NYK }
+		exists = yes
+	}
+	add_opinion_modifier = { target = FROM modifier = dsa_ill_lakes_water }
+}
+"""
+
+[[event.option]]
+name = "We do not bargain with a city that has broken its word before."
+ai_chance = 30
+effect = "FROM = { country_event = { id = dsa_ill.13 days = 1 } }"
+
+[[event]]
+n = 12
+title = "Canada Signs the Lakes Water Treaty"
+desc = "[From.GetName] has signed. The Sanitary District's draw is fixed under a joint commission, the diversion is closed for a generation, and the lake states that sued Chicago in the twenties are, for once, pleased with it."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "Good water, good neighbours."
+effect = "add_stability = 0.02"
+
+[[event]]
+n = 13
+title = "Canada Refuses the Lakes Water Treaty"
+desc = "[From.GetName] will not sign. Ottawa says it will settle the lakes with a government that will last, and the diversion stays open."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Then the canal keeps flowing."
+effect = "add_war_support = 0.02"
