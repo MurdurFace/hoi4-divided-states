@@ -462,7 +462,11 @@ def build(c) -> None:
            f"NOT = {{ {p}_in_dispute_war = yes }} any_country = {{ {p}_is_state_nation = yes has_war_with = ROOT }} "
            f"NOT = {{ any_country = {{ is_ai = no has_war_with = ROOT }} }} }} "
            f"{log('capitulated outside the disputes [ROOT.GetTag]')} "
-           f"if = {{ limit = {{ any_country = {{ {p}_is_state_nation = yes has_war_with = ROOT is_neighbor_of = ROOT }} }} "
+           # The victor is the state holding the capital if one does, so the overrun is measured against the state
+           # that overran it; otherwise a neighbour at war with it, otherwise any state at war with it.
+           f"if = {{ limit = {{ capital_scope = {{ controller = {{ {p}_is_state_nation = yes has_war_with = ROOT }} }} }} "
+           f"capital_scope = {{ controller = {{ save_event_target_as = {p}_victor }} }} }} "
+           f"else_if = {{ limit = {{ any_country = {{ {p}_is_state_nation = yes has_war_with = ROOT is_neighbor_of = ROOT }} }} "
            f"random_country = {{ limit = {{ {p}_is_state_nation = yes has_war_with = ROOT is_neighbor_of = ROOT }} save_event_target_as = {p}_victor }} }} "
            f"else = {{ random_country = {{ limit = {{ {p}_is_state_nation = yes has_war_with = ROOT }} save_event_target_as = {p}_victor }} }} "
            f"{overrun(f'event_target:{p}_victor')} "
