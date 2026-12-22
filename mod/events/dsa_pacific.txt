@@ -1,0 +1,972 @@
+add_namespace = dsa_pacific
+
+country_event = {
+	id = dsa_pacific.3
+	title = dsa_pacific.3.t
+	desc = dsa_pacific.3.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = dsa_pacific.3.a
+	}
+}
+
+country_event = {
+	id = dsa_pacific.4
+	title = dsa_pacific.4.t
+	desc = dsa_pacific.4.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_pacific.4.a
+	}
+}
+
+country_event = {
+	id = dsa_pacific.1
+	title = dsa_pacific.1.t
+	desc = dsa_pacific.1.d
+	picture = GFX_report_event_japanese_officers
+	is_triggered_only = yes
+	option = {
+		name = dsa_pacific.1.a
+		ai_chance = { base = 35 }
+		set_country_flag = dsa_jap_leans_navy
+		navy_experience = 15
+		add_ideas = { dsa_jap_oil_account_spirit dsa_jap_silk_unsold_spirit }
+		if = { limit = { dsa_pacific_speaks = yes } event_target:dsa_pacific_voice = { add_opinion_modifier = { target = ROOT modifier = dsa_watched_coast } } }
+	}
+	option = {
+		name = dsa_pacific.1.b
+		ai_chance = { base = 35 }
+		set_country_flag = dsa_jap_leans_trade
+		add_political_power = 25
+		add_ideas = { dsa_jap_oil_account_spirit dsa_jap_silk_unsold_spirit }
+	}
+	option = {
+		name = dsa_pacific.1.c
+		ai_chance = { base = 30 }
+		set_country_flag = dsa_jap_leans_army
+		army_experience = 15
+		add_ideas = { dsa_jap_oil_account_spirit dsa_jap_silk_unsold_spirit }
+	}
+}
+
+country_event = {
+	id = dsa_pacific.2
+	title = dsa_pacific.2.t
+	desc = dsa_pacific.2.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_pacific.2.a
+		ai_chance = {
+			base = 45
+			modifier = { factor = 1.5 has_completed_focus = dsa_cal_repeal_the_land_laws }
+			modifier = { factor = 0.6 has_completed_focus = dsa_cal_land_laws_enforced }
+			modifier = { factor = 0.4 FROM = { has_war_with = CHI } }
+			modifier = { factor = 0.4 FROM = { has_government = fascism } has_government = democratic }
+		}
+		add_ideas = dsa_oil_for_tokyo_spirit
+		add_political_power = 25
+		set_country_flag = dsa_oil_agreement
+		FROM = {
+			set_country_flag = dsa_oil_agreement
+			remove_ideas = dsa_jap_oil_account_spirit
+			add_ideas = dsa_jap_california_oil_spirit
+			add_opinion_modifier = { target = ROOT modifier = dsa_good_customer }
+			country_event = { id = dsa_pacific.3 days = 1 }
+		}
+		if = { limit = { country_exists = CHI } CHI = { add_opinion_modifier = { target = ROOT modifier = dsa_sold_to_tokyo } } }
+	}
+	option = {
+		name = dsa_pacific.2.b
+		ai_chance = { base = 35 }
+		add_cic = 300
+		FROM = {
+			add_political_power = -25
+			add_fuel = 20000
+			set_country_flag = { flag = dsa_cal_oil_waits value = 1 days = 300 }
+			country_event = { id = dsa_pacific.3 days = 1 }
+		}
+	}
+	option = {
+		name = dsa_pacific.2.c
+		ai_chance = {
+			base = 25
+			modifier = { factor = 2 FROM = { has_war_with = CHI } }
+			modifier = { factor = 2 FROM = { has_government = fascism } has_government = democratic }
+		}
+		add_war_support = 0.02
+		FROM = {
+			set_country_flag = dsa_cal_refused
+			set_country_flag = { flag = dsa_cal_oil_waits value = 1 days = 540 }
+			add_opinion_modifier = { target = ROOT modifier = dsa_refused_us }
+			country_event = { id = dsa_pacific.4 days = 1 }
+		}
+	}
+}
+
+country_event = {
+	id = dsa_pacific.5
+	title = dsa_pacific.5.t
+	desc = dsa_pacific.5.d
+	picture = GFX_report_event_generic_ruins
+	is_triggered_only = yes
+	option = {
+		name = dsa_pacific.5.a
+		ai_chance = {
+			base = 45
+			modifier = { factor = 1.5 has_government = democratic }
+			modifier = { factor = 0.3 has_government = fascism }
+			modifier = { factor = 1.5 has_idea = dsa_land_and_license_spirit }
+		}
+		add_political_power = -25
+		add_stability = 0.02
+		if = { limit = { country_exists = CHI } CHI = { add_opinion_modifier = { target = ROOT modifier = dsa_stopped_the_tankers } } }
+		FROM = { dsa_end_pacific_oil = yes add_opinion_modifier = { target = ROOT modifier = dsa_refused_us } }
+	}
+	option = {
+		name = dsa_pacific.5.b
+		ai_chance = { base = 55 }
+		add_stability = -0.06
+		add_war_support = -0.02
+		if = { limit = { country_exists = CHI } CHI = { add_opinion_modifier = { target = ROOT modifier = dsa_sold_to_tokyo } } }
+	}
+}
+
+country_event = {
+	id = dsa_pacific.6
+	title = dsa_pacific.6.t
+	desc = dsa_pacific.6.d
+	picture = GFX_report_event_generic_calm_farmers
+	is_triggered_only = yes
+	option = {
+		name = dsa_pacific.6.a
+		ai_chance = {
+			base = 75
+			modifier = { factor = 0.6 FROM = { has_war_with = CHI } }
+		}
+		add_cic = 300
+		dsa_strengthen_farms = yes
+		FROM = {
+			set_country_flag = dsa_cotton_sold
+			add_ideas = dsa_jap_gulf_cotton_spirit
+			country_event = { id = dsa_pacific.3 days = 1 }
+		}
+	}
+	option = {
+		name = dsa_pacific.6.b
+		ai_chance = { base = 25 }
+		FROM = { country_event = { id = dsa_pacific.4 days = 1 } }
+	}
+}
+
+country_event = {
+	id = dsa_pacific.7
+	title = dsa_pacific.7.t
+	desc = dsa_pacific.7.d
+	picture = GFX_report_event_generic_stock_traders
+	is_triggered_only = yes
+	option = {
+		name = dsa_pacific.7.a
+		ai_chance = {
+			base = 65
+			modifier = { factor = 0.6 FROM = { has_war_with = CHI } }
+			modifier = { factor = 0.6 has_war = yes }
+		}
+		add_political_power = -15
+		add_cic = 500
+		FROM = {
+			set_country_flag = dsa_silk_sold
+			remove_ideas = dsa_jap_silk_unsold_spirit
+			add_opinion_modifier = { target = ROOT modifier = dsa_good_customer }
+			country_event = { id = dsa_pacific.3 days = 1 }
+		}
+	}
+	option = {
+		name = dsa_pacific.7.b
+		ai_chance = { base = 35 }
+		FROM = { add_stability = -0.02 country_event = { id = dsa_pacific.4 days = 1 } }
+	}
+}
+
+country_event = {
+	id = dsa_pacific.10
+	title = dsa_pacific.10.t
+	desc = dsa_pacific.10.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_pacific.10.a
+		ai_chance = {
+			base = 55
+			modifier = { factor = 1.5 has_war = yes }
+		}
+		add_cic = 300
+		FROM = {
+			set_country_flag = dsa_batavia_quota
+			add_ideas = dsa_jap_batavia_quota_spirit
+			country_event = { id = dsa_pacific.3 days = 1 }
+		}
+	}
+	option = {
+		name = dsa_pacific.10.b
+		ai_chance = { base = 25 }
+		add_war_support = 0.03
+		FROM = {
+			set_country_flag = dsa_batavia_refused
+			add_opinion_modifier = { target = ROOT modifier = dsa_refused_us }
+			country_event = { id = dsa_pacific.4 days = 1 }
+		}
+	}
+	option = {
+		name = dsa_pacific.10.c
+		trigger = {
+			country_exists = ENG NOT = { has_war_with = ENG }
+		}
+		ai_chance = { base = 20 }
+		ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_common_worry } add_opinion_modifier = { target = FROM modifier = dsa_common_worry_feared } }
+		FROM = {
+			set_country_flag = dsa_batavia_refused
+			add_opinion_modifier = { target = ROOT modifier = dsa_refused_us }
+			country_event = { id = dsa_pacific.4 days = 1 }
+		}
+	}
+}
+
+country_event = {
+	id = dsa_pacific.11
+	title = dsa_pacific.11.t
+	desc = dsa_pacific.11.d
+	picture = GFX_report_event_generic_naval_treaty
+	is_triggered_only = yes
+	option = {
+		name = dsa_pacific.11.a
+		ai_chance = {
+			base = 20
+			modifier = { factor = 3 has_war = yes }
+			modifier = { factor = 2 has_country_flag = dsa_agenda_survive }
+		}
+		add_ideas = dsa_fleet_limited_spirit
+		add_stability = -0.03
+		FROM = {
+			set_country_flag = dsa_cal_fleet_limited
+			clr_country_flag = dsa_cal_refused
+			country_event = { id = dsa_pacific.3 days = 1 }
+		}
+	}
+	option = {
+		name = dsa_pacific.11.b
+		ai_chance = { base = 80 }
+		add_war_support = 0.05
+		navy_experience = 15
+		FROM = {
+			set_country_flag = dsa_cal_rival
+			add_opinion_modifier = { target = ROOT modifier = dsa_refused_us }
+			country_event = { id = dsa_pacific.4 days = 1 }
+		}
+	}
+}
+
+country_event = {
+	id = dsa_pacific.12
+	title = dsa_pacific.12.t
+	desc = dsa_pacific.12.d
+	picture = GFX_report_event_japanese_officers
+	is_triggered_only = yes
+	option = {
+		name = dsa_pacific.12.a
+		ai_chance = {
+			base = 60
+			modifier = { factor = 1.5 has_country_flag = dsa_jap_leans_navy }
+			modifier = { factor = 0.5 has_country_flag = dsa_jap_leans_trade }
+			modifier = { factor = 0.5 has_country_flag = dsa_oil_agreement }
+			modifier = { factor = 1.5 has_country_flag = dsa_batavia_refused }
+			modifier = { factor = 0.2 NOT = { has_government = fascism } }
+		}
+		set_country_flag = dsa_jap_south_open
+		add_timed_idea = { idea = dsa_jap_burning_wells_spirit days = 540 }
+		dsa_jap_southern_goals = yes
+	}
+	option = {
+		name = dsa_pacific.12.b
+		trigger = {
+			country_exists = PHI NOT = { is_in_faction_with = PHI } NOT = { has_war_with = PHI }
+		}
+		ai_chance = {
+			base = 60
+			modifier = { factor = 1.5 has_country_flag = dsa_jap_leans_navy }
+			modifier = { factor = 0.5 has_country_flag = dsa_jap_leans_trade }
+			modifier = { factor = 0.2 has_country_flag = dsa_manila_treaty }
+			modifier = { factor = 0.2 NOT = { has_government = fascism } }
+		}
+		set_country_flag = dsa_jap_south_open
+		set_country_flag = dsa_jap_manila_open
+		add_timed_idea = { idea = dsa_jap_burning_wells_spirit days = 720 }
+		if = {
+			limit = { has_country_flag = dsa_manila_treaty }
+			clr_country_flag = dsa_manila_treaty
+			add_stability = -0.03
+			diplomatic_relation = { country = PHI relation = non_aggression_pact active = no }
+			every_other_country = { limit = { dsa_is_state_nation = yes } add_opinion_modifier = { target = ROOT modifier = dsa_broke_its_word } }
+		}
+		create_wargoal = { type = puppet_wargoal_focus target = PHI }
+		dsa_jap_southern_goals = yes
+	}
+	option = {
+		name = dsa_pacific.12.c
+		ai_chance = {
+			base = 40
+			modifier = { factor = 2 has_country_flag = dsa_jap_leans_trade }
+			modifier = { factor = 1.5 has_country_flag = dsa_jap_leans_army }
+			modifier = { factor = 1.5 has_country_flag = dsa_oil_agreement }
+			modifier = { factor = 1.5 has_country_flag = dsa_batavia_quota }
+		}
+		set_country_flag = { flag = dsa_jap_south_waits value = 1 days = 240 }
+		add_political_power = -25
+		add_stability = 0.02
+	}
+}
+
+country_event = {
+	id = dsa_pacific.20
+	title = dsa_pacific.20.t
+	desc = dsa_pacific.20.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_pacific.20.a
+		ai_chance = { base = 40 }
+		add_political_power = -50
+		army_experience = 10
+		add_ideas = { dsa_phi_lost_market_spirit dsa_phi_scouts_spirit }
+	}
+	option = {
+		name = dsa_pacific.20.b
+		ai_chance = { base = 35 }
+		add_stability = 0.04
+		add_cic = -200
+		add_ideas = { dsa_phi_lost_market_spirit dsa_phi_unpaid_scouts_spirit }
+	}
+	option = {
+		name = dsa_pacific.20.c
+		ai_chance = { base = 25 }
+		add_political_power = 40
+		add_popularity = { ideology = democratic popularity = 0.03 }
+		add_ideas = { dsa_phi_lost_market_spirit dsa_phi_unpaid_scouts_spirit }
+	}
+}
+
+country_event = {
+	id = dsa_pacific.21
+	title = dsa_pacific.21.t
+	desc = dsa_pacific.21.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_pacific.21.a
+		ai_chance = {
+			base = 35
+			modifier = { factor = 1.5 has_government = democratic }
+			modifier = { factor = 2 has_government = communism }
+			modifier = { factor = 2 has_idea = dsa_land_and_license_spirit }
+			modifier = { factor = 0.2 has_government = fascism }
+		}
+		add_political_power = -25
+		add_cic = 200
+		set_country_flag = dsa_manila_trade
+		FROM = {
+			dsa_phi_market_found = yes
+			add_opinion_modifier = { target = ROOT modifier = dsa_good_customer }
+			country_event = { id = dsa_pacific.3 days = 1 }
+		}
+	}
+	option = {
+		name = dsa_pacific.21.b
+		ai_chance = { base = 35 }
+		FROM = { country_event = { id = dsa_pacific.22 days = 1 } }
+	}
+	option = {
+		name = dsa_pacific.21.c
+		ai_chance = { base = 25 }
+		FROM = {
+			if = { limit = { has_country_flag = dsa_phi_first_refusal } set_country_flag = dsa_phi_twice_refused }
+			set_country_flag = dsa_phi_first_refusal
+			country_event = { id = dsa_pacific.4 days = 1 }
+		}
+	}
+}
+
+country_event = {
+	id = dsa_pacific.22
+	title = dsa_pacific.22.t
+	desc = dsa_pacific.22.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_pacific.22.a
+		ai_chance = { base = 45 }
+		dsa_phi_market_found = yes
+		add_ideas = dsa_phi_silence_spirit
+		FROM = { set_country_flag = dsa_manila_trade add_cic = 200 }
+	}
+	option = {
+		name = dsa_pacific.22.b
+		ai_chance = { base = 55 }
+		add_political_power = 15
+		add_popularity = { ideology = democratic popularity = 0.02 }
+		if = { limit = { has_country_flag = dsa_phi_first_refusal } set_country_flag = dsa_phi_twice_refused }
+		set_country_flag = dsa_phi_first_refusal
+	}
+}
+
+country_event = {
+	id = dsa_pacific.23
+	title = dsa_pacific.23.t
+	desc = dsa_pacific.23.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_pacific.23.a
+		ai_chance = { base = 85 }
+		add_opinion_modifier = { target = FROM modifier = dsa_common_worry }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = dsa_common_worry } set_country_flag = dsa_london_refused country_event = { id = dsa_pacific.4 days = 1 } }
+		if = { limit = { country_exists = JAP } JAP = { add_opinion_modifier = { target = FROM modifier = dsa_common_worry_feared } } }
+	}
+	option = {
+		name = dsa_pacific.23.b
+		trigger = {
+			OR = {
+				has_war_with = JAP
+				JAP = { has_war_with = CHI }
+				NOT = { has_opinion = { target = JAP value > -25 } }
+			}
+			FROM = { OR = { has_army_size = { size > 5 } has_idea = dsa_phi_scouts_spirit } }
+		}
+		ai_chance = {
+			base = 15
+			modifier = { factor = 4 has_war_with = JAP }
+			modifier = { factor = 0.3 has_war_with = GER }
+		}
+		give_guarantee = FROM
+		add_political_power = -50
+		FROM = { set_country_flag = dsa_london_guarantee country_event = { id = dsa_pacific.3 days = 1 } }
+		if = { limit = { country_exists = JAP } JAP = { add_opinion_modifier = { target = ROOT modifier = dsa_common_worry_feared } } }
+	}
+}
+
+country_event = {
+	id = dsa_pacific.24
+	title = dsa_pacific.24.t
+	desc = dsa_pacific.24.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = dsa_pacific.24.a
+		ai_chance = {
+			base = 70
+			modifier = { factor = 0.2 has_country_flag = dsa_jap_south_open }
+		}
+		set_country_flag = dsa_manila_treaty
+		add_political_power = 25
+		diplomatic_relation = { country = FROM relation = non_aggression_pact active = yes }
+		FROM = {
+			set_country_flag = dsa_tokyo_treaty
+			add_stability = -0.03
+			country_event = { id = dsa_pacific.3 days = 1 }
+		}
+	}
+	option = {
+		name = dsa_pacific.24.b
+		ai_chance = { base = 30 }
+		FROM = { set_country_flag = dsa_tokyo_refused add_war_support = 0.05 country_event = { id = dsa_pacific.4 days = 1 } }
+	}
+}
+
+country_event = {
+	id = dsa_pacific.25
+	title = dsa_pacific.25.t
+	desc = dsa_pacific.25.d
+	picture = GFX_report_event_generic_naval_treaty
+	is_triggered_only = yes
+	option = {
+		name = dsa_pacific.25.a
+		ai_chance = {
+			base = 40
+			modifier = { factor = 0.2 has_country_flag = dsa_oil_agreement }
+			modifier = { factor = 0.3 has_war = yes }
+			modifier = { factor = 0.3 has_idea = dsa_fleet_limited_spirit }
+		}
+		add_political_power = -25
+		navy_experience = 15
+		set_country_flag = dsa_cavite_lease
+		give_guarantee = FROM
+		FROM = {
+			set_country_flag = dsa_cavite_leased
+			give_military_access = ROOT
+			add_opinion_modifier = { target = ROOT modifier = dsa_common_worry }
+			country_event = { id = dsa_pacific.3 days = 1 }
+		}
+		if = { limit = { country_exists = JAP } JAP = { add_opinion_modifier = { target = ROOT modifier = dsa_common_worry_feared } } }
+	}
+	option = {
+		name = dsa_pacific.25.b
+		ai_chance = { base = 60 }
+		FROM = { set_country_flag = dsa_cavite_refused country_event = { id = dsa_pacific.4 days = 1 } }
+	}
+}
+
+country_event = {
+	id = dsa_pacific.26
+	title = dsa_pacific.26.t
+	desc = dsa_pacific.26.d
+	picture = GFX_report_event_generic_calm_farmers
+	is_triggered_only = yes
+	option = {
+		name = dsa_pacific.26.a
+		ai_chance = { base = 45 }
+		add_political_power = -75
+		add_ideas = dsa_phi_tenants_heard_spirit
+	}
+	option = {
+		name = dsa_pacific.26.b
+		ai_chance = { base = 40 }
+		add_political_power = -10
+		add_stability = -0.04
+		set_country_flag = { flag = dsa_phi_commission_sits value = 1 days = 540 }
+	}
+	option = {
+		name = dsa_pacific.26.c
+		ai_chance = {
+			base = 15
+			modifier = { factor = 3 has_government = fascism }
+		}
+		add_stability = -0.05
+		add_timed_idea = { idea = dsa_phi_constabulary_spirit days = 730 }
+	}
+}
+
+country_event = {
+	id = dsa_pacific.30
+	title = dsa_pacific.30.t
+	desc = dsa_pacific.30.d
+	picture = GFX_report_event_generic_naval_treaty
+	is_triggered_only = yes
+	option = {
+		name = dsa_pacific.30.a
+		trigger = {
+			has_political_power > 50
+		}
+		ai_chance = { base = 45 }
+		add_political_power = -75
+		add_cic = -300
+		navy_experience = 25
+		add_manpower = 4000
+		set_global_flag = dsa_asiatic_men_paid
+	}
+	option = {
+		name = dsa_pacific.30.b
+		ai_chance = { base = 55 }
+		if = { limit = { country_exists = PHI } PHI = { country_event = { id = dsa_pacific.31 days = 10 } } }
+		else_if = { limit = { country_exists = CHI } CHI = { country_event = { id = dsa_pacific.32 days = 10 } } }
+	}
+}
+
+country_event = {
+	id = dsa_pacific.31
+	title = dsa_pacific.31.t
+	desc = dsa_pacific.31.d
+	picture = GFX_report_event_generic_naval_treaty
+	is_triggered_only = yes
+	option = {
+		name = dsa_pacific.31.a
+		trigger = {
+			has_political_power > 50
+		}
+		ai_chance = { base = 45 }
+		add_political_power = -75
+		add_stability = -0.02
+		navy_experience = 25
+		add_manpower = 2000
+		set_global_flag = dsa_asiatic_men_paid
+	}
+	option = {
+		name = dsa_pacific.31.b
+		ai_chance = { base = 55 }
+		add_stability = 0.02
+		if = { limit = { country_exists = CHI } CHI = { country_event = { id = dsa_pacific.32 days = 10 } } }
+	}
+}
+
+country_event = {
+	id = dsa_pacific.32
+	title = dsa_pacific.32.t
+	desc = dsa_pacific.32.d
+	picture = GFX_report_event_generic_shanghai_clash
+	is_triggered_only = yes
+	option = {
+		name = dsa_pacific.32.a
+		ai_chance = {
+			base = 55
+			modifier = { factor = 0.7 NOT = { has_war_support > 0.3 } }
+		}
+		add_war_support = 0.05
+		add_political_power = 25
+		set_global_flag = dsa_asiatic_men_paid
+		if = { limit = { country_exists = JAP } JAP = { add_opinion_modifier = { target = ROOT modifier = dsa_common_worry_feared } } }
+	}
+	option = {
+		name = dsa_pacific.32.b
+		ai_chance = { base = 25 }
+		add_war_support = -0.03
+		if = { limit = { country_exists = ENG } ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_common_worry } } }
+	}
+	option = {
+		name = dsa_pacific.32.c
+		ai_chance = { base = 20 }
+		add_political_power = -50
+		add_stability = -0.02
+		army_experience = 10
+		set_global_flag = dsa_asiatic_men_paid
+	}
+}
+
+country_event = {
+	id = dsa_pacific.40
+	title = dsa_pacific.40.t
+	desc = dsa_pacific.40.d
+	picture = GFX_report_event_generic_china
+	is_triggered_only = yes
+	option = {
+		name = dsa_pacific.40.a
+		ai_chance = { base = 40 }
+		add_ideas = dsa_chi_own_notes_spirit
+		set_country_flag = dsa_chi_has_silver
+	}
+	option = {
+		name = dsa_pacific.40.b
+		ai_chance = { base = 30 }
+		add_cic = 300
+		set_country_flag = dsa_chi_has_silver
+		if = { limit = { country_exists = ENG } ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_common_worry } } }
+		if = { limit = { country_exists = JAP } JAP = { add_opinion_modifier = { target = ROOT modifier = dsa_common_worry_feared } } }
+	}
+	option = {
+		name = dsa_pacific.40.c
+		ai_chance = { base = 30 }
+		army_experience = 10
+		set_country_flag = dsa_chi_has_silver
+		if = { limit = { country_exists = GER } GER = { add_opinion_modifier = { target = ROOT modifier = dsa_common_worry } } }
+		if = { limit = { country_exists = SOV } SOV = { add_opinion_modifier = { target = ROOT modifier = dsa_common_worry_feared } } }
+	}
+}
+
+country_event = {
+	id = dsa_pacific.41
+	title = dsa_pacific.41.t
+	desc = dsa_pacific.41.d
+	picture = GFX_report_event_chinese_officers
+	is_triggered_only = yes
+	option = {
+		name = dsa_pacific.41.a
+		ai_chance = { base = 50 }
+		add_stability = 0.02
+		add_political_power = -20
+	}
+	option = {
+		name = dsa_pacific.41.b
+		ai_chance = { base = 50 }
+		add_stability = -0.02
+		add_political_power = 20
+	}
+}
+
+country_event = {
+	id = dsa_pacific.42
+	title = dsa_pacific.42.t
+	desc = dsa_pacific.42.d
+	picture = GFX_report_event_generic_stock_traders
+	is_triggered_only = yes
+	option = {
+		name = dsa_pacific.42.a
+		ai_chance = {
+			base = 60
+			modifier = { factor = 0.4 has_war = yes }
+		}
+		add_cic = -400
+		add_political_power = 25
+		FROM = {
+			add_cic = 1500
+			clr_country_flag = dsa_chi_has_silver
+			add_opinion_modifier = { target = ROOT modifier = dsa_good_customer }
+			country_event = { id = dsa_pacific.3 days = 1 }
+		}
+	}
+	option = {
+		name = dsa_pacific.42.b
+		ai_chance = { base = 40 }
+		FROM = { country_event = { id = dsa_pacific.4 days = 1 } }
+	}
+}
+
+country_event = {
+	id = dsa_pacific.43
+	title = dsa_pacific.43.t
+	desc = dsa_pacific.43.d
+	picture = GFX_report_event_chinese_officers
+	is_triggered_only = yes
+	option = {
+		name = dsa_pacific.43.a
+		ai_chance = {
+			base = 40
+			modifier = { factor = 2 FROM = { has_war_with = JAP } }
+			modifier = { factor = 0.2 has_non_aggression_pact_with = JAP }
+		}
+		FROM = {
+			dsa_chi_drop_patron = yes
+			set_country_flag = dsa_patron_moscow
+			add_ideas = dsa_chi_moscow_spirit
+			add_opinion_modifier = { target = ROOT modifier = dsa_good_customer }
+			country_event = { id = dsa_pacific.3 days = 1 }
+		}
+		if = { limit = { country_exists = PRC } PRC = { add_political_power = 75 add_stability = 0.05 } }
+		if = { limit = { country_exists = ENG } ENG = { add_opinion_modifier = { target = FROM modifier = dsa_common_worry_feared } } }
+	}
+	option = {
+		name = dsa_pacific.43.b
+		ai_chance = { base = 40 }
+		FROM = { country_event = { id = dsa_pacific.4 days = 1 } }
+	}
+}
+
+country_event = {
+	id = dsa_pacific.44
+	title = dsa_pacific.44.t
+	desc = dsa_pacific.44.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_pacific.44.a
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.4 has_war = yes }
+		}
+		add_political_power = -25
+		FROM = {
+			dsa_chi_drop_patron = yes
+			set_country_flag = dsa_patron_london
+			add_ideas = dsa_chi_london_spirit
+			add_opinion_modifier = { target = ROOT modifier = dsa_good_customer }
+			country_event = { id = dsa_pacific.3 days = 1 }
+		}
+		if = { limit = { country_exists = JAP } JAP = { add_opinion_modifier = { target = ROOT modifier = dsa_common_worry_feared } } }
+	}
+	option = {
+		name = dsa_pacific.44.b
+		ai_chance = { base = 50 }
+		FROM = { add_political_power = 15 country_event = { id = dsa_pacific.4 days = 1 } }
+	}
+}
+
+country_event = {
+	id = dsa_pacific.45
+	title = dsa_pacific.45.t
+	desc = dsa_pacific.45.d
+	picture = GFX_report_event_chinese_army_training
+	is_triggered_only = yes
+	option = {
+		name = dsa_pacific.45.a
+		ai_chance = {
+			base = 65
+			modifier = { factor = 0 is_in_faction_with = JAP }
+			modifier = { factor = 0.2 date > 1938.1.1 }
+		}
+		add_political_power = 15
+		FROM = {
+			dsa_chi_drop_patron = yes
+			set_country_flag = dsa_patron_berlin
+			add_ideas = dsa_chi_berlin_spirit
+			add_opinion_modifier = { target = ROOT modifier = dsa_good_customer }
+			country_event = { id = dsa_pacific.3 days = 1 }
+		}
+		if = { limit = { country_exists = SOV } SOV = { add_opinion_modifier = { target = FROM modifier = dsa_common_worry_feared } } }
+	}
+	option = {
+		name = dsa_pacific.45.b
+		ai_chance = { base = 35 }
+		FROM = { country_event = { id = dsa_pacific.4 days = 1 } }
+	}
+}
+
+country_event = {
+	id = dsa_pacific.46
+	title = dsa_pacific.46.t
+	desc = dsa_pacific.46.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_pacific.46.a
+		ai_chance = {
+			base = 30
+			modifier = { factor = 1.5 has_government = democratic }
+			modifier = { factor = 3 has_government = communism }
+			modifier = { factor = 2 has_idea = dsa_land_and_license_spirit }
+			modifier = { factor = 0.1 has_government = fascism }
+		}
+		add_political_power = -50
+		add_stability = -0.02
+		dsa_strengthen_works = yes
+		set_country_flag = dsa_exclusion_ended
+		FROM = {
+			add_ideas = dsa_chi_exclusion_ended_spirit
+			set_country_flag = dsa_exclusion_answered
+			add_opinion_modifier = { target = ROOT modifier = dsa_ended_exclusion }
+			country_event = { id = dsa_pacific.3 days = 1 }
+		}
+	}
+	option = {
+		name = dsa_pacific.46.b
+		ai_chance = { base = 60 }
+		add_stability = -0.02
+		add_manpower = -1000
+		set_country_flag = dsa_exclusion_kept
+		FROM = { add_opinion_modifier = { target = ROOT modifier = dsa_kept_exclusion } country_event = { id = dsa_pacific.4 days = 1 } }
+	}
+}
+
+country_event = {
+	id = dsa_pacific.47
+	title = dsa_pacific.47.t
+	desc = dsa_pacific.47.d
+	picture = GFX_report_event_generic_strike
+	is_triggered_only = yes
+	option = {
+		name = dsa_pacific.47.a
+		ai_chance = {
+			base = 50
+			modifier = { factor = 1.5 has_government = democratic }
+			modifier = { factor = 2 has_government = communism }
+			modifier = { factor = 0.3 has_government = fascism }
+		}
+		add_political_power = -15
+		add_war_support = 0.02
+		if = { limit = { country_exists = CHI } CHI = { add_opinion_modifier = { target = ROOT modifier = dsa_stopped_the_tankers } } }
+		if = { limit = { country_exists = JAP } JAP = { add_opinion_modifier = { target = ROOT modifier = dsa_refused_us } add_political_power = -15 } }
+	}
+	option = {
+		name = dsa_pacific.47.b
+		ai_chance = { base = 35 }
+		add_political_power = -5
+	}
+	option = {
+		name = dsa_pacific.47.c
+		ai_chance = { base = 15 }
+		add_stability = -0.05
+		add_cic = 100
+		if = { limit = { country_exists = CHI } CHI = { add_opinion_modifier = { target = ROOT modifier = dsa_sold_to_tokyo } } }
+	}
+}
+
+country_event = {
+	id = dsa_pacific.48
+	title = dsa_pacific.48.t
+	desc = dsa_pacific.48.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+	option = {
+		name = dsa_pacific.48.a
+		ai_chance = { base = 65 }
+		add_cic = 200
+		FROM = { add_ideas = dsa_chi_hired_airmen_spirit country_event = { id = dsa_pacific.3 days = 1 } }
+	}
+	option = {
+		name = dsa_pacific.48.b
+		trigger = {
+			has_political_power > 50
+		}
+		ai_chance = { base = 35 }
+		add_political_power = -50
+		air_experience = 25
+		FROM = { country_event = { id = dsa_pacific.4 days = 1 } }
+	}
+}
+
+country_event = {
+	id = dsa_pacific.49
+	title = dsa_pacific.49.t
+	desc = dsa_pacific.49.d
+	picture = GFX_report_event_generic_train
+	is_triggered_only = yes
+	option = {
+		name = dsa_pacific.49.a
+		add_political_power = -25
+		add_war_support = 0.03
+		dsa_chi_drop_patron = yes
+	}
+}
+
+country_event = {
+	id = dsa_pacific.60
+	title = dsa_pacific.60.t
+	desc = dsa_pacific.60.d
+	picture = GFX_report_event_japanese_officers
+	is_triggered_only = yes
+	option = {
+		name = dsa_pacific.60.a
+		ai_chance = {
+			base = 55
+			modifier = { factor = 0.4 has_country_flag = dsa_jap_leans_navy }
+		}
+		add_political_power = 25
+		set_country_flag = dsa_jap_courts_union
+	}
+	option = {
+		name = dsa_pacific.60.b
+		ai_chance = { base = 45 }
+		add_war_support = 0.05
+		navy_experience = 20
+		set_country_flag = dsa_jap_fears_union
+	}
+}
+
+country_event = {
+	id = dsa_pacific.61
+	title = dsa_pacific.61.t
+	desc = dsa_pacific.61.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_pacific.61.a
+		ai_chance = { base = 60 }
+		add_stability = 0.05
+		add_war_support = 0.05
+	}
+	option = {
+		name = dsa_pacific.61.b
+		ai_chance = { base = 40 }
+		add_political_power = 25
+		set_country_flag = dsa_phi_union_friend
+		dsa_phi_market_found = yes
+	}
+}
+
+country_event = {
+	id = dsa_pacific.62
+	title = dsa_pacific.62.t
+	desc = dsa_pacific.62.d
+	picture = GFX_report_event_generic_china
+	is_triggered_only = yes
+	option = {
+		name = dsa_pacific.62.a
+		ai_chance = { base = 50 }
+		add_war_support = 0.05
+		add_stability = 0.03
+	}
+	option = {
+		name = dsa_pacific.62.b
+		ai_chance = { base = 50 }
+		add_cic = 1000
+		add_political_power = -15
+	}
+}
