@@ -147,6 +147,32 @@ def check_politics() -> None:
             err(f"{tag}: leader ideology {ideo} does not belong to the ruling party {party}")
 
 
+def check_provinces() -> None:
+    """The Canadian provinces and Newfoundland (data/canada.toml), and that every Canadian region has an owner."""
+    import canada
+    nations = canada.load()["nations"]
+    american = {s for n in enabled_nations(load_table()).values() for s in n["states"]}
+    claimed: dict[int, str] = {}
+    for tag, n in nations.items():
+        if sum(n["popularities"].values()) != 100 or n["popularities"].get(n["ruling_party"], 0) <= 0:
+            err(f"{tag}: popularities must add up to 100 and include the ruling party")
+        if n["leader_ideology"] not in LEADER_IDEOLOGIES[n["ruling_party"]]:
+            err(f"{tag}: leader ideology {n['leader_ideology']} does not belong to {n['ruling_party']}")
+        if n["capital"] not in n["states"]:
+            err(f"{tag}: capital must be one of its states")
+        for sid in n["states"]:
+            if sid in claimed or sid in american:
+                err(f"state {sid} is claimed by {tag} and {claimed.get(sid, 'an American state')}")
+            claimed[sid] = tag
+    left = set()
+    for f in (MOD / "history" / "states").glob("*.txt"):
+        if re.search(r"\bowner\s*=\s*(CAN|ENG)\b", text := f.read_text(encoding="latin-1")):
+            sid = int(re.search(r"\bid\s*=\s*(\d+)", text)[1])
+            left |= {sid} - {canada.load()["ottawa"]["state"]}
+    if left:
+        err(f"Canadian regions with no province: {sorted(left)}")
+
+
 def check_late_promotions() -> None:
     """A character who arrives later (recruit = false) has no leader role until its <id>_arrives effect runs, so a
     promotion without it does nothing. Ohio's tree promoted Bricker, Coxey, Effinger and Williamson that way."""
@@ -180,6 +206,7 @@ def main() -> None:
     check_braces()
     check_flags()
     check_politics()
+    check_provinces()
     check_byte_order_marks()
     check_late_promotions()
     check_shared_standard()

@@ -15,6 +15,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import canada
 import content  # noqa: E402
 import forces  # noqa: E402
 import guard  # noqa: E402
@@ -427,6 +428,13 @@ def main() -> None:
         body = name_list_body(game, former)
         emit(f"common/names/{prefix}_names.txt",
              "".join(f"{line.split(' ')[0]} = {{{body}}}\n\n" for line in tag_lines), bom=True)
+
+    def flag_art(tag: str, n: dict) -> None:
+        for sub, (w, h) in FLAG_SIZES.items():
+            art = ROOT / "assets" / "flags" / sub / f"{tag}.tga"
+            emit(f"gfx/flags/{sub}{tag}.tga", art.read_bytes() if art.exists() else tga(w, h, placeholder_flag(n["color"])))
+
+    canada.build(game, emit, prefix, state_text, pending_states, flag_art, name_list_body)
 
     for sname, raw in pending_states.values():
         emit(f"history/states/{sname}", raw)

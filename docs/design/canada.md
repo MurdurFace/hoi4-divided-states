@@ -1,7 +1,7 @@
 # Canada: playable provinces, breakaways and free cities
 
 Status: **agreed on 22 December 2026 for 1.2, and revised the same day after the research; nothing here is built.** Section 7 has the
-choices, of which three are proposed and wait for an answer. Each province has a dossier in [docs/research/ca](../research/ca/), written by one researcher
+choices, all settled. Each province has a dossier in [docs/research/ca](../research/ca/), written by one researcher
 and checked by another. Its last section lists what is still open. The country as a whole is in [CAN.md](../research/foreign/CAN.md), and the
 regions are in [canada_map.md](canada_map.md).
 
@@ -102,7 +102,7 @@ No movement for any of these was found. Each is an emergency that somebody else 
 
 ## 6. Order of work
 
-1. **Try the start** on the map: ten provinces, one test run. **Next.**
+1. **Try the start** on the map: ten provinces, one test run. **Built on 22 December 2026, waiting for the run** ([steps](../testing_1_2_map.md)).
 2. **Research** (done on 22 December 2026) a dossier for each province, to the standard of the American ones, with a section for each breakaway and
    city inside it. The present dossier was written for border disputes. Each opens with a page in plain language: what
    the place was in 1936, what people there argued about, and what an outsider gets wrong. The user wants to learn
@@ -127,9 +127,9 @@ Settled on 22 December 2026.
 | K2 | When? | (a) after the Pacific release, as 1.2; (b) after the long game | **(a)** |
 | K3 | Who gets a focus tree? | (a) four provinces first; (b) every province, breakaway and free city | **(b)**, the user's choice |
 
-Proposed after the research, and waiting for an answer:
+Settled the same day, after the research:
 
-| | Question | Options | Proposed |
+| | Question | Options | Chosen |
 | --- | --- | --- | --- |
 | K4 | Is Red River a country? | (a) as first planned, a Métis breakaway; (b) an assembly that seeks terms, added late and only if Métis readers approve; (c) no country, only events and demands in Manitoba | **(c) for 1.2**, leaving (b) open. Two researchers found, separately, that (a) would put words in a living people's mouth |
 | K5 | What about ideas with no 1930s basis? | (a) build them as first planned; (b) keep them, with a trigger or a new story, as in sections 3 and 4; (c) drop them | **(b)**: K3 stands, and none appears without a cause |

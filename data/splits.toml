@@ -10,6 +10,7 @@
 #                a part with in_parent = false was not counted in the parent and gets its population as is.
 #   buildings  = state-level buildings (factories, dockyards, air base...). The parent's totals are shared out
 #                by hand here. Province-level buildings (naval bases, bunkers) follow their province automatically.
+#                A quoted province ID adds a province-level building: "4430" = "{ naval_base = 1 }".
 #   resources  = strategic resources
 #   victory_points = extra ones; the parent's victory points follow their province automatically.
 #
@@ -1886,6 +1887,550 @@ capital = 1747
 population = 68164   # [SDK] section 12
 state_category = "rural"
 
+# ------------------------------------------------------------------------------ Canada and Newfoundland ----
+#
+# docs/design/canada_map.md. Populations are the 1931 census (Newfoundland: 1935), so every part has in_parent = false:
+# the base game's own figures are far off. Names in square brackets are dossiers in docs/research/ca/. A split with one
+# part cuts nothing: it corrects a region's name, population and cities. Map provinces were matched to places by fitting
+# known cities to latitude and longitude, good to about ten pixels, so border provinces are approximate.
+
+[[split]]
+parent = 276   # Southern Ontario; county totals in [ontario] section 12
+
+[[split.part]]
+id = 276
+name = "Toronto"
+provinces = [3775, 9583]
+capital = 3775
+population = 856955   # York County
+in_parent = false
+state_category = "large_city"
+buildings = { industrial_complex = 2, arms_factory = 1, air_base = 2 }
+victory_points = { 3775 = 20 }
+
+[[split.part]]
+id = 1221
+name = "Ottawa"
+provinces = [3778]
+capital = 3778
+population = 170040   # Carleton County
+in_parent = false
+state_category = "town"
+buildings = { industrial_complex = 1, air_base = 2 }
+victory_points = { 3778 = 10 }
+
+[[split.part]]
+id = 1222
+name = "Hamilton, Niagara and Georgian Bay"
+provinces = [3763, 749, 6607, 9585, 11728, 3640, 11602, 6662, 11569, 6797, 9580]
+capital = 3763
+population = 773034   # the lakeshore without York County
+in_parent = false
+state_category = "city"
+buildings = { industrial_complex = 1, arms_factory = 1 }
+resources = { steel = 3 }
+victory_points = { 3763 = 5, 6797 = 1 }
+
+[[split.part]]
+id = 1223
+name = "London and the South-West"
+provinces = [722, 9711, 11725, 11695, 774, 9743, 779, 6610]
+capital = 722
+population = 698750   # the south-west without Essex County
+in_parent = false
+state_category = "city"
+buildings = { industrial_complex = 1 }
+victory_points = { 722 = 3, 774 = 1 }
+
+[[split.part]]
+id = 1224
+name = "Windsor"
+provinces = [9667, 13156]
+capital = 9667
+population = 159780   # Essex County
+in_parent = false
+state_category = "town"
+victory_points = { 9667 = 5 }
+
+[[split.part]]
+id = 1225
+name = "Eastern Ontario"
+provinces = [3605, 11567, 605, 3608, 6630, 6625, 4270, 3635, 3661, 9634, 6676, 11585]
+capital = 3605
+population = 387116   # the east without Carleton County
+in_parent = false
+state_category = "large_town"
+victory_points = { 3605 = 1 }
+
+[[split]]
+parent = 682   # Northern Ontario; the coal the base game puts here was never mined [ontario]
+
+[[split.part]]
+id = 682
+name = "Northern Ontario"
+provinces = [602, 777, 1299, 1769, 1782, 4775, 4784, 4869, 4875, 6510, 7366, 7794, 7899, 9467, 9480, 9740, 10621, 10718, 11571, 12278, 12582, 12701, 13094, 13159, 13161]
+capital = 7899
+population = 382035   # the northern districts without Patricia
+in_parent = false
+state_category = "large_town"
+buildings = { industrial_complex = 1 }
+resources = { steel = 5, aluminium = 9 }
+victory_points = { 7899 = 3, 7366 = 2, 602 = 1, 4784 = 1 }
+
+[[split]]
+parent = 866   # the far north of Ontario
+
+[[split.part]]
+id = 866
+name = "District of Patricia"
+provinces = [761, 763, 3736, 4753, 13315]
+capital = 3736
+population = 3973
+in_parent = false
+state_category = "pastoral"
+
+[[split]]
+parent = 468   # Southern Quebec; district totals in [quebec] section 11. The Townships keep the ID, since Lake Memphremagog is theirs
+
+[[split.part]]
+id = 468
+name = "Eastern Townships"
+provinces = [10230, 7289, 4417]
+capital = 10230
+population = 301130
+in_parent = false
+state_category = "large_town"
+victory_points = { 10230 = 1 }
+
+[[split.part]]
+id = 1226
+name = "Montreal"
+provinces = [4345, 7345]
+capital = 4345
+population = 1405488   # with its plain
+in_parent = false
+state_category = "large_city"
+buildings = { industrial_complex = 2, arms_factory = 1, air_base = 3 }
+victory_points = { 4345 = 20 }
+
+[[split.part]]
+id = 1227
+name = "Quebec City and the Lower River"
+provinces = [12149, 7433, 10320, 10174, 1284, 12291, 4305, 4422]
+capital = 12149
+population = 670546
+in_parent = false
+state_category = "city"
+buildings = { arms_factory = 1 }
+victory_points = { 12149 = 5 }
+
+[[split.part]]
+id = 1228
+name = "Mauricie"
+provinces = [9601, 7291]
+capital = 9601
+population = 200000   # estimate: its share of the 318,293 of Mauricie and Saguenay
+in_parent = false
+state_category = "large_town"
+buildings = { industrial_complex = 1 }
+resources = { aluminium = 3 }
+victory_points = { 9601 = 1 }
+
+[[split]]
+parent = 863   # Saguenay and Lake St John; the aluminium smelter was at Arvida
+
+[[split.part]]
+id = 863
+name = "Saguenay"
+provinces = [1356, 4419, 4769, 7893, 12223, 13160]
+capital = 12223
+population = 100000   # estimate: a share of the district total in [quebec] section 11
+in_parent = false
+state_category = "rural"
+resources = { aluminium = 4 }
+victory_points = { 12223 = 1 }
+
+[[split]]
+parent = 860   # the Quebec north shore
+
+[[split.part]]
+id = 860
+name = "North Shore"
+provinces = [7683, 7807, 7810, 10534, 10715, 12600, 13293]
+capital = 10715
+population = 16000   # estimate: a share of the district total in [quebec] section 11
+in_parent = false
+state_category = "pastoral"
+
+[[split]]
+parent = 861   # inland Quebec
+
+[[split.part]]
+id = 861
+name = "Mistassini"
+provinces = [1657, 4666, 13164]
+capital = 1657
+population = 2293   # estimate: a share of the district total in [quebec] section 11
+in_parent = false
+state_category = "pastoral"
+
+[[split]]
+parent = 862   # western Quebec
+
+[[split.part]]
+id = 862
+name = "Outaouais and Abitibi"
+provinces = [983, 1341, 1764, 3911, 7435, 7875, 10249, 10700, 11682, 11902, 12205, 12276]
+capital = 1341
+population = 172798   # estimate: a share of the district total in [quebec] section 11
+in_parent = false
+state_category = "rural"
+victory_points = { 11902 = 1 }
+
+[[split]]
+parent = 466   # Ungava; its aluminium is moved to the Saguenay
+
+[[split.part]]
+id = 466
+name = "Ungava"
+provinces = [490, 1712, 3208, 3691, 6740, 7364, 7813, 10176, 12147, 13162, 13166, 13181, 13184, 13186, 13196, 13314]
+capital = 3691
+population = 6000   # estimate: a share of the district total in [quebec] section 11
+in_parent = false
+state_category = "pastoral"
+
+[[split]]
+parent = 465   # New Brunswick
+
+[[split.part]]
+id = 465
+name = "Fundy and the Saint John Valley"
+provinces = [4285, 4342, 634, 12289, 1424]
+capital = 4285
+population = 254219   # the rest of 408,219
+in_parent = false
+state_category = "large_town"
+buildings = { industrial_complex = 1 }
+victory_points = { 4285 = 3, 1424 = 2, 634 = 1 }
+
+[[split.part]]
+id = 1229
+name = "Madawaska and the North Shore"
+provinces = [7379, 4362, 4432]
+capital = 7379
+population = 154000   # near figure, from the county shares in [new_brunswick] section 11
+in_parent = false
+state_category = "rural"
+victory_points = { 7379 = 1, 4362 = 1 }
+
+[[split]]
+parent = 464   # Nova Scotia; county totals in [nova_scotia] section 12
+
+[[split.part]]
+id = 464
+name = "Halifax"
+provinces = [7361]
+capital = 7361
+population = 100204   # Halifax County
+in_parent = false
+state_category = "town"
+buildings = { dockyard = 1, air_base = 3 }
+victory_points = { 7361 = 8 }
+
+[[split.part]]
+id = 1230
+name = "Cape Breton"
+provinces = [4430]
+capital = 4430
+population = 132581
+in_parent = false
+state_category = "town"
+buildings = { industrial_complex = 1, "4430" = "{ naval_base = 1 }" }
+resources = { coal = 5 }
+victory_points = { 4430 = 3 }
+
+[[split.part]]
+id = 1231
+name = "Northern Nova Scotia"
+provinces = [7304, 10244, 7644]
+capital = 7304
+population = 125951   # with Guysborough, on the Eastern Shore
+in_parent = false
+state_category = "town"
+resources = { coal = 2 }
+victory_points = { 7304 = 1 }
+
+[[split.part]]
+id = 1232
+name = "The Valley and the South Shore"
+provinces = [1354, 4623]
+capital = 1354
+population = 154110
+in_parent = false
+state_category = "town"
+victory_points = { 4623 = 1 }
+
+[[split.part]]
+id = 1233
+name = "Prince Edward Island"
+provinces = [4360]
+capital = 4360
+population = 88038
+in_parent = false
+state_category = "rural"
+buildings = { "4360" = "{ naval_base = 1 }" }
+victory_points = { 4360 = 2 }
+
+[[split]]
+parent = 467   # Manitoba. The Red River valley keeps the ID, for the boundary waters
+
+[[split.part]]
+id = 467
+name = "Red River Valley and the Interlake"
+provinces = [4790, 1873, 4426, 5119, 13163]
+capital = 4790
+population = 160000   # estimate: no district total was found
+in_parent = false
+state_category = "rural"
+
+[[split.part]]
+id = 1234
+name = "Winnipeg"
+provinces = [4872]
+capital = 4872
+population = 300000   # estimate: the city had 218,785, and the map province takes in its suburbs
+in_parent = false
+state_category = "large_town"
+buildings = { industrial_complex = 1, air_base = 1 }
+victory_points = { 4872 = 10 }
+
+[[split.part]]
+id = 1235
+name = "Western Manitoba"
+provinces = [3721, 12688, 12145, 1848, 4218, 12636]
+capital = 3721
+population = 230139   # estimate: no district total was found
+in_parent = false
+state_category = "rural"
+victory_points = { 3721 = 2, 4218 = 1, 12636 = 1 }
+
+[[split]]
+parent = 867   # northern Manitoba
+
+[[split.part]]
+id = 867
+name = "Northern Manitoba"
+provinces = [5239, 6728, 7185, 7782, 9615, 10585, 10605, 13182]
+capital = 5239
+population = 10000   # as in the base game
+in_parent = false
+state_category = "pastoral"
+victory_points = { 5239 = 1 }
+
+[[split]]
+parent = 469   # Saskatchewan
+
+[[split.part]]
+id = 469
+name = "Regina and the East"
+provinces = [12663, 12593]
+capital = 12663
+population = 271000   # 1936 census, near figure: [saskatchewan] section 11
+in_parent = false
+state_category = "large_town"
+buildings = { industrial_complex = 1, air_base = 1 }
+victory_points = { 12663 = 5 }
+
+[[split.part]]
+id = 1236
+name = "The Dry South"
+provinces = [10611, 10552, 3769, 12603, 1788, 11440]
+capital = 10611
+population = 247000   # 1936 census, near figure: [saskatchewan] section 11
+in_parent = false
+state_category = "rural"
+victory_points = { 10611 = 2 }
+
+[[split.part]]
+id = 1237
+name = "Saskatoon and the West"
+provinces = [4739, 9669]
+capital = 4739
+population = 161000   # 1936 census, near figure: [saskatchewan] section 11
+in_parent = false
+state_category = "town"
+victory_points = { 4739 = 3 }
+
+[[split.part]]
+id = 1238
+name = "The Parkland"
+provinces = [736, 3498, 3481, 10656]
+capital = 736
+population = 248000   # 1936 census, near figure: [saskatchewan] section 11
+in_parent = false
+state_category = "rural"
+victory_points = { 736 = 1 }
+
+[[split]]
+parent = 865   # northern Saskatchewan
+
+[[split.part]]
+id = 865
+name = "Northern Saskatchewan"
+provinces = [1671, 3800, 4695, 6779, 12682, 13168, 13183, 13185, 13187]
+capital = 1671
+population = 4000   # 1936 census, near figure: [saskatchewan] section 11
+in_parent = false
+state_category = "pastoral"
+
+[[split]]
+parent = 470   # Alberta. Turner Valley's oil is missing from the base game; [alberta] sets it at 1 for the start
+
+[[split.part]]
+id = 470
+name = "Edmonton and the North"
+provinces = [3010, 12166, 1804, 515, 6726, 7787, 6754, 1347, 1763, 7766, 12534, 7348]
+capital = 3010
+population = 411605   # estimate: no district total was found; the three add up to the census total
+in_parent = false
+state_category = "large_town"
+buildings = { air_base = 1 }
+victory_points = { 3010 = 5 }
+
+[[split.part]]
+id = 1239
+name = "Calgary and the Foothills"
+provinces = [3706, 4765, 10684]
+capital = 3706
+population = 210000   # estimate: no district total was found; the three add up to the census total
+in_parent = false
+state_category = "large_town"
+buildings = { industrial_complex = 1, air_base = 1 }
+resources = { oil = 1, coal = 3 }
+victory_points = { 3706 = 5, 4765 = 1 }
+
+[[split.part]]
+id = 1240
+name = "Southern Alberta"
+provinces = [1262, 7718]
+capital = 1262
+population = 110000   # estimate: no district total was found; the three add up to the census total
+in_parent = false
+state_category = "rural"
+resources = { coal = 2 }
+victory_points = { 1262 = 2, 7718 = 1 }
+
+[[split]]
+parent = 473   # British Columbia
+
+[[split.part]]
+id = 473
+name = "Vancouver and the Lower Coast"
+provinces = [1408, 4428, 4413, 1393, 4385, 12231, 10258]
+capital = 1408
+population = 393763   # estimate: no district total was found; the province adds up to the census total
+in_parent = false
+state_category = "large_town"
+buildings = { industrial_complex = 1, dockyard = 1, air_base = 3 }
+victory_points = { 1408 = 15 }
+
+[[split.part]]
+id = 1241
+name = "Kootenay and Boundary"
+provinces = [12578, 7677, 7820, 4877]
+capital = 12578
+population = 60000   # estimate: no district total was found; the province adds up to the census total
+in_parent = false
+state_category = "rural"
+resources = { coal = 4 }
+victory_points = { 12578 = 2 }
+
+[[split.part]]
+id = 1242
+name = "Okanagan and the Interior"
+provinces = [7853, 7753, 1858, 4343, 1737, 7761, 10273, 1323, 4870, 10644, 10228]
+capital = 7853
+population = 75000   # estimate: no district total was found; the province adds up to the census total
+in_parent = false
+state_category = "rural"
+victory_points = { 7853 = 1 }
+
+[[split]]
+parent = 740   # Vancouver Island
+
+[[split.part]]
+id = 740
+name = "Vancouver Island"
+provinces = [7259, 1214, 12259, 12272, 1420]
+capital = 7259
+population = 120000   # estimate: no district total was found; the province adds up to the census total
+in_parent = false
+state_category = "town"
+victory_points = { 7259 = 5 }
+
+[[split]]
+parent = 471   # northern British Columbia
+
+[[split.part]]
+id = 471
+name = "Northern British Columbia"
+provinces = [917, 1411, 1799, 1872, 4678, 5403, 10548, 12508, 12571]
+capital = 12571
+population = 43000   # estimate: no district total was found; the province adds up to the census total
+in_parent = false
+state_category = "rural"
+victory_points = { 1799 = 1, 12571 = 1 }
+
+[[split]]
+parent = 739   # Haida Gwaii
+
+[[split.part]]
+id = 739
+name = "Haida Gwaii"
+provinces = [1869]
+capital = 1869
+population = 2500   # estimate: no district total was found; the province adds up to the census total
+in_parent = false
+state_category = "small_island"
+
+[[split]]
+parent = 331   # Newfoundland. Bell Island's iron ore is missing from the base game
+
+[[split.part]]
+id = 331
+name = "Avalon"
+provinces = [12505]
+capital = 12505
+population = 130000   # estimate: the two add up to [newfoundland]'s 284,800
+in_parent = false
+state_category = "town"
+resources = { steel = 4 }
+victory_points = { 12505 = 5 }
+
+[[split.part]]
+id = 1243
+name = "Western and Central Newfoundland"
+provinces = [7788, 12698, 12680, 7758]
+capital = 7788
+population = 154800   # estimate, as above
+in_parent = false
+state_category = "rural"
+buildings = { industrial_complex = 1 }
+victory_points = { 7788 = 2, 12698 = 1 }
+
+[[split]]
+parent = 332   # Labrador
+
+[[split.part]]
+id = 332
+name = "Labrador"
+provinces = [1426, 1785, 4720, 4787, 12503, 13165, 13180]
+capital = 4787
+population = 4716   # 1935 census
+in_parent = false
+state_category = "wasteland"
+victory_points = { 4787 = 1 }
+
 [split_names]
 10573 = "Fort Defiance"
 10645 = "Shiprock"
@@ -2010,3 +2555,42 @@ state_category = "rural"
 11782 = "Trenton"
 6892 = "Salisbury"
 6823 = "Cumberland"
+# Canada
+3763 = "Hamilton"
+6797 = "Oshawa"
+722 = "London"
+774 = "Kitchener"
+9667 = "Windsor"
+3605 = "Kingston"
+7899 = "Port Arthur"
+7366 = "Sudbury"
+602 = "Sault Ste. Marie"
+4784 = "Timmins"
+9601 = "Trois-Rivières"
+12223 = "Chicoutimi"
+11902 = "Rouyn"
+634 = "Fredericton"
+7379 = "Bathurst"
+4362 = "Edmundston"
+4430 = "Sydney"
+7304 = "New Glasgow"
+4623 = "Yarmouth"
+4360 = "Charlottetown"
+3721 = "Brandon"
+4218 = "Dauphin"
+12636 = "The Pas"
+5239 = "Churchill"
+12663 = "Regina"
+10611 = "Moose Jaw"
+736 = "Prince Albert"
+3706 = "Calgary"
+4765 = "Blairmore"
+1262 = "Lethbridge"
+7718 = "Medicine Hat"
+12578 = "Trail"
+7853 = "Kamloops"
+1799 = "Prince Rupert"
+12571 = "Prince George"
+7788 = "Corner Brook"
+12698 = "Grand Falls"
+4787 = "North West River"

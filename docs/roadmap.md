@@ -211,6 +211,14 @@ All of it is built and none of it has been run in the game yet.
   shared spirits (`tools/growth.py`), three steps at most, or move a movement.
 - **Nations formed by conquest** ([design/federation.md](design/federation.md) section 3).
 
+**Still open from the players' talk** of 22 December 2026:
+
+- **Georgia turns fascist too often.** The logs agree: a fascist coup succeeded there in six of the seven 0.10 runs, and it was crushed
+  first in the seventh. Not changed yet.
+- **A fourth decision, Call in Favors** (popularity for political power), was promised with the other three and is not built.
+- **Choosing should cost something.** At 70 days a focus, a player finishes about 20 before 1940, so a tree should make them specialise.
+  A test for the trees of 1.2 and 1.6: could a player take everything worth having?
+
 **1.0.1 and 1.1, movements for rights and self-government** ([design/movements.md](design/movements.md), "Planned: rights and
 self-government"). Minority groups are in many trees and events, but only Civil Rights and Sequoyah speak for them in the
 movement system, and Civil Rights can demand nothing. It is repaired in 1.0.1. Five more are researched and built with 1.1,

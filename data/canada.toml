@@ -1,0 +1,196 @@
+# The ten Canadian provinces and Newfoundland (docs/design/canada.md). tools/canada.py turns this into countries.
+#
+# They are kept out of data/nations.toml because everything that reads that file (blocs, compacts, movements, the shared
+# focus tree, the recording tools) is about the American states. For now a province is a map start only: land, a leader,
+# militia, a place under Ottawa or London, and the base game's generic focus tree.
+#
+# Keys are those of data/nations.toml, plus:
+#   former    the base game country that owns the land
+#   overlord  whose subject it is on 1 January 1936
+#   militia   its divisions: [name, map province, template]; templates are in tools/canada.py
+# Leaders, dates and names by ideology are from docs/research/ca/. Popularities, stability and war support are estimates
+# made for balance, with the ruling party's share guided by the last election.
+
+[ottawa]
+state = 1221                    # Canada keeps its capital, the Yukon and the Northwest Territories
+province = 3778
+military_district = 3605        # Kingston: the one militia division the federal government keeps, moved to Ottawa
+
+[defaults]
+graphical_culture = "commonwealth_gfx"
+graphical_culture_2d = "commonwealth_2d"
+ruling_party = "democratic"
+elections_allowed = true
+election_frequency = 60
+popularities = { democratic = 80, neutrality = 12, fascism = 3, communism = 5 }
+stability = 0.6
+war_support = 0.1
+research_slots = 3
+convoys = 5
+former = "CAN"
+overlord = "CAN"
+technologies = [
+    "infantry_weapons", "infantry_weapons1", "tech_support", "tech_engineers", "tech_recon", "tech_trucks",
+    "gw_artillery", "fuel_silos", "basic_train",
+]
+history_script = """
+if = { limit = { has_dlc = "Man the Guns" } set_technology = { mtg_transport = 1 } }
+else = { set_technology = { transport = 1 } }
+"""
+
+[nations.ONT]
+name = "Ontario"
+adjective = "Ontarian"
+states = [276, 682, 866, 1222, 1223, 1224, 1225]
+capital = 276
+leader = "Mitchell Hepburn"
+leader_ideology = "liberalism"
+last_election = "1934.6.19"
+popularities = { democratic = 82, neutrality = 9, fascism = 3, communism = 6 }
+stability = 0.6
+color = [24, 98, 104]
+militia = [
+    ["1st District Militia", 722, "District Militia"],
+    ["2nd District Militia", 3775, "District Militia"],
+    ["2nd District Cavalry", 3775, "Cavalry Militia"],
+]
+names = { democratic = "Province of Ontario", neutrality = "Ontario Coalition Government", fascism = "Corporate State of Ontario", communism = "Workers' and Farmers' Ontario" }
+
+[nations.QUE]
+name = "Quebec"
+vanilla_tag = true
+adjective = "Quebec"
+states = [1227, 1226, 468, 1228, 863, 860, 861, 862, 466]
+capital = 1227
+leader = "Louis-Alexandre Taschereau"
+leader_ideology = "liberalism"
+last_election = "1935.11.25"
+popularities = { democratic = 74, neutrality = 18, fascism = 5, communism = 3 }
+stability = 0.5
+war_support = 0.05
+militia = [
+    ["4th District Militia", 4345, "District Militia"],
+    ["4th District Cavalry", 4345, "Cavalry Militia"],
+    ["5th District Militia", 12149, "District Militia"],
+]
+names = { democratic = "Province of Quebec", neutrality = "State of Quebec", fascism = "State of Laurentie", communism = "Workers' Republic of Quebec" }
+
+[nations.ABA]
+name = "Alberta"
+adjective = "Albertan"
+states = [470, 1239, 1240]
+capital = 470
+ruling_party = "neutrality"     # Social Credit
+leader = "William Aberhart"
+leader_ideology = "moderatism"
+last_election = "1935.8.22"
+popularities = { democratic = 38, neutrality = 54, fascism = 3, communism = 5 }
+stability = 0.55
+color = [201, 150, 62]
+militia = [["13th District Cavalry", 3706, "Cavalry Militia"]]
+names = { democratic = "Commonwealth of Alberta", neutrality = "Province of Alberta", fascism = "Credit Trust of Alberta", communism = "Workers' and Farmers' Alberta" }
+
+[nations.SKW]
+name = "Saskatchewan"
+adjective = "Saskatchewan"
+states = [469, 1236, 1237, 1238, 865]
+capital = 469
+leader = "William Patterson"
+leader_ideology = "liberalism"
+last_election = "1934.6.19"
+popularities = { democratic = 82, neutrality = 9, fascism = 4, communism = 5 }
+stability = 0.5
+color = [166, 128, 24]
+militia = [["12th District Cavalry", 12663, "Cavalry Militia"]]
+names = { democratic = "Province of Saskatchewan", neutrality = "Saskatchewan (Emergency Administration)", fascism = "Corporate State of Saskatchewan", communism = "Workers' and Farmers' Republic of Saskatchewan" }
+
+[nations.MNB]
+name = "Manitoba"
+adjective = "Manitoban"
+states = [1234, 467, 1235, 867]
+capital = 1234
+leader = "John Bracken"
+leader_ideology = "liberalism"
+last_election = "1932.6.16"
+popularities = { democratic = 78, neutrality = 10, fascism = 3, communism = 9 }
+stability = 0.6
+color = [122, 72, 110]
+militia = [
+    ["10th District Militia", 4872, "District Militia"],
+    ["10th District Cavalry", 4872, "Cavalry Militia"],
+]
+names = { democratic = "Province of Manitoba", neutrality = "Manitoba (Emergency Administration)", fascism = "Corporate State of Manitoba", communism = "Manitoba Workers' Government" }
+
+[nations.BCL]
+name = "British Columbia"
+adjective = "British Columbian"
+states = [740, 473, 1241, 1242, 471, 739]
+capital = 740
+leader = "Duff Pattullo"
+leader_ideology = "liberalism"
+last_election = "1933.11.2"
+popularities = { democratic = 80, neutrality = 9, fascism = 3, communism = 8 }
+stability = 0.55
+color = [38, 122, 82]
+militia = [["11th District Militia", 1408, "District Militia"]]
+names = { democratic = "Province of British Columbia", neutrality = "British Columbia Emergency Administration", fascism = "British Columbia under the Council of Twelve", communism = "Workers' Republic of the Pacific" }
+
+[nations.NVS]
+name = "Nova Scotia"
+adjective = "Nova Scotian"
+states = [464, 1230, 1231, 1232]
+capital = 464
+leader = "Angus L. Macdonald"
+leader_ideology = "liberalism"
+last_election = "1933.8.22"
+popularities = { democratic = 85, neutrality = 7, fascism = 2, communism = 6 }
+stability = 0.62
+color = [30, 62, 122]
+militia = [["6th District Militia", 7361, "District Militia"]]
+names = { democratic = "Province of Nova Scotia", neutrality = "Crown Colony of Nova Scotia", fascism = "Nova Scotia State", communism = "Nova Scotia Workers' Commonwealth" }
+
+[nations.NBR]
+name = "New Brunswick"
+adjective = "New Brunswick"
+states = [465, 1229]
+capital = 465
+leader = "Allison Dysart"
+leader_ideology = "liberalism"
+last_election = "1935.6.27"
+popularities = { democratic = 86, neutrality = 8, fascism = 3, communism = 3 }
+stability = 0.6
+color = [146, 60, 48]
+militia = [["7th District Militia", 4285, "District Militia"]]
+names = { democratic = "Province of New Brunswick", neutrality = "New Brunswick (Emergency Administration)", fascism = "Corporate State of New Brunswick", communism = "New Brunswick Workers' Commonwealth" }
+
+[nations.PEI]
+name = "Prince Edward Island"
+adjective = "Island"
+states = [1233]
+capital = 1233
+leader = "Walter M. Lea"          # dies on 10 January 1936; Thane A. Campbell follows by event, with the province's content
+leader_ideology = "liberalism"
+last_election = "1935.7.23"
+popularities = { democratic = 90, neutrality = 7, fascism = 2, communism = 1 }
+stability = 0.7
+color = [196, 92, 62]
+militia = [["Island Detachment, 6th District", 4360, "Militia Detachment"]]
+names = { democratic = "Province of Prince Edward Island", neutrality = "Prince Edward Island (Committee of Public Order)", fascism = "Prince Edward Island State", communism = "Fishermen's and Tenants' League" }
+
+[nations.NFL]
+name = "Newfoundland"
+adjective = "Newfoundland"
+states = [331, 1243, 332]
+capital = 331
+former = "ENG"
+overlord = "ENG"
+ruling_party = "neutrality"     # the Commission of Government: seven appointed men and no parliament since 1934
+elections_allowed = false
+leader = "Sir David Murray Anderson"   # governor and chairman; Humphrey Walwyn follows on 16 January 1936, by event later
+leader_ideology = "oligarchism"
+last_election = "1932.6.11"
+popularities = { democratic = 38, neutrality = 55, fascism = 2, communism = 5 }
+stability = 0.5
+color = [120, 190, 168]
+militia = []                    # it had no army in 1936
+names = { democratic = "Dominion of Newfoundland", neutrality = "Newfoundland (Commission of Government)", fascism = "Newfoundland Trust Territory", communism = "Fishermen's and Workers' Commonwealth of Newfoundland" }
