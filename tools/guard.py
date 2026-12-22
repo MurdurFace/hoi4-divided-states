@@ -23,21 +23,19 @@ def load() -> dict:
 def units(entry: dict) -> list[tuple[str, str]]:
     """(template, name or "") for each unit the entry describes, in order."""
     inf, art, cav = entry.get("infantry", 0), entry.get("artillery", 0), entry.get("cavalry", 0)
-    kinds = ["brigade"] * (inf // 2) + ["regiment"] * (inf % 2)
-    guns = [0] * len(kinds)
+    guns = [0] * inf
     left = art
     for _ in range(2):                       # one battalion each first, then a second where guns remain
-        for i in range(len(kinds)):
+        for i in range(inf):
             if left:
                 guns[i] += 1
                 left -= 1
     names = list(entry.get("infantry_names", []))
     out = []
-    for i, (kind, g) in enumerate(zip(kinds, guns)):
-        base = {"brigade": "Brigade", "regiment": "Regiment"}[kind]
-        tmpl = [f"Guard Rifle {base}", f"Guard {base}", f"Guard {base} (Reinforced)"][g]
+    for i, g in enumerate(guns):
+        tmpl = ["Guard Rifle Regiment", "Guard Regiment", "Guard Regiment (Reinforced)"][g]
         out.append((tmpl, names[i] if i < len(names) else ""))
-    if not kinds and art:
+    if not inf and art:
         an = entry.get("artillery_names", [])
         out += [("Guard Artillery", an[i] if i < len(an) else "") for i in range((art + 1) // 2)]
     cn = entry.get("cavalry_names", [])
@@ -45,6 +43,14 @@ def units(entry: dict) -> list[tuple[str, str]]:
     if not out:
         out.append(("Guard Detachment", names[0] if names else ""))
     return out
+
+
+def militia(data: dict, guard_units: int, population: int) -> int:
+    """How many local militia units a state starts with, beside its Guard."""
+    m = data["militia"]
+    if population < m["small_population"]:
+        return 1
+    return max(1, min(2, m["target"] - guard_units))
 
 
 def check(data: dict, nations: dict) -> list[str]:
@@ -61,10 +67,12 @@ def check(data: dict, nations: dict) -> list[str]:
     return problems
 
 
-def army(data: dict, tag: str, adj: str, spots: list[int]) -> tuple[str, str, int]:
+def army(data: dict, tag: str, adj: str, spots: list[int], population: int) -> tuple[str, str, int]:
     """(template blocks, division blocks, division count) for one nation's Guard."""
     s, templates = data["settings"], data["templates"]
     made = units(data["guard"][tag])
+    m = data["militia"]
+    made += [(m["template"], f"{i + 1}. {adj} Militia") for i in range(militia(data, len(made), population))]
     used = sorted({t for t, _ in made})
     blocks = "".join(f'division_template = {{\n\tname = "{t}"\n\tregiments = {{ {templates[t]["regiments"]} }}\n}}\n\n'
                      for t in used)
@@ -73,7 +81,8 @@ def army(data: dict, tag: str, adj: str, spots: list[int]) -> tuple[str, str, in
     for i, (tmpl, name) in enumerate(made):
         counts[tmpl] = counts.get(tmpl, 0) + 1
         name = name or f"{counts[tmpl]}. {adj} {tmpl}"
+        own = m if tmpl == m["template"] else s
         divs.append(f'\tdivision = {{\n\t\tname = "{name}"\n\t\tlocation = {spots[i % len(spots)]}\n'
-                    f'\t\tdivision_template = "{tmpl}"\n\t\tstart_experience_factor = {s["experience"]}\n'
-                    f'\t\tstart_equipment_factor = {s["equipment"]}\n\t}}\n')
+                    f'\t\tdivision_template = "{tmpl}"\n\t\tstart_experience_factor = {own["experience"]}\n'
+                    f'\t\tstart_equipment_factor = {own["equipment"]}\n\t}}\n')
     return blocks, "".join(divs), len(made)

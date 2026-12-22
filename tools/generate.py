@@ -359,7 +359,7 @@ def main() -> None:
             # The state's own Guard from data/guard.toml replaces the formula and the base game's Guard divisions.
             kept = [d for d in received["divisions"] if guard.NG_MARK not in d]
             used = {t for d in kept for t in re.findall(r'division_template\s*=\s*"([^"]+)"', d)}
-            templates, units, _ = guard.army(guard_data, tag, adj, spots)
+            templates, units, _ = guard.army(guard_data, tag, adj, spots, manpower)
             templates += "".join(f"division_template = {{{body}}}\n\n"
                                  for name, body in received["templates"].items() if name in used)
             units += "".join(d + "\n" for d in kept)
