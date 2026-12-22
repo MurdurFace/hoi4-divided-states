@@ -666,6 +666,8 @@ class Content:
         divisions.build(self)
         import politics
         politics.build(self)
+        import strikes
+        strikes.build(self)
         import patrons
         patrons.build(self)
         import agendas

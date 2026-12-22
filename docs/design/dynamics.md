@@ -301,6 +301,8 @@ fight (a short civil war with the base game's mechanics). Candidates with a basi
   dossiers' proposed military directorates.
 - **The left** (councils and general strikes rather than coups): Teamsters Local 574 in Minneapolis [MIN],
   Communist-run Sheridan County in Montana [MTA], the miners' unions in West Virginia and Kentucky [WVA][KTY].
+  Built in 0.9 as general strikes and councils in fourteen states with a recorded strike ([movements.md](movements.md),
+  "The left's road to power").
 
 ### 4.4 Starting governments
 
@@ -584,7 +586,8 @@ Also built (0.5.0, untested in game):
   or fights: the loyal Guard wins three times in five. Three years before the next.
 
 Not built yet: the check that lists every state whose dossier records martial law in force at the start (only
-Indiana is listed by hand), the left's councils and general strikes, and named leaders for new governments.
+Indiana is listed by hand) and named leaders for new governments. The left's councils and general strikes came in
+0.9 ([movements.md](movements.md)).
 
 **0.6:** agendas and their shared-tree branches; bloc acceptance and fault lines; Washington's arbitration; the
 Columbus Restoration; grade C claims. Foreign patrons (section 9): the patron table, the ladder, the Monroe reaction and great-power

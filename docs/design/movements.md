@@ -57,9 +57,185 @@ Each ideology path draws on its own movements and works against its enemies (8 p
 - State-specific focuses and events that add to or draw on one movement (Coughlin's radio hour). Louisiana's tree
   is the first ([LOU_tree.md](LOU_tree.md) section 2.3): its focuses move Share Our Wealth's strength at home and in
   the neighbouring states.
-- Movements as a route into a bloc (a state where Share Our Wealth is strong leaning towards Louisiana's league).
-- Movement leaders as advisors.
 - Balance: all rates are starting values for test games.
+
+Movements as a route into a bloc and movement leaders as advisors were built in 0.9 (below).
+
+## The left's road to power: general strikes and councils (0.9)
+
+Status: **built in 0.9, untested in game.** Data: [data/strikes.toml](../../data/strikes.toml). Code:
+[tools/strikes.py](../../tools/strikes.py). Spirits: [data/ideas/strikes.toml](../../data/ideas/strikes.toml).
+
+The far right takes power the way the dossiers record it planning to: shirts, legions and Guardsmen at the
+statehouse ([dynamics.md](dynamics.md) section 4.3). The American left of the 1930s had no such plan and no such
+following in the Guard. What it had was the strike: in 1934 three cities stopped. Toledo's Auto-Lite strike was
+carried by the Lucas County Unemployed League's jobless pickets and ended with the Guard firing into the crowd and
+the union recognised [OHI][12][13]. Minneapolis's truck drivers, led by the Trotskyists of Teamsters Local 574,
+beat the deputies in the market, were shot down on Bloody Friday and still won when Olson's martial law could not
+break them [MIN][21][22][24]. San Francisco's waterfront strike became a four-day general strike of about 150,000
+after Bloody Thursday, and ended in arbitration that unionised every Pacific port [CAL][15][16]. Terre Haute's
+"labor holiday" of July 1935 lasted 48 hours before McNutt's martial law [IDN][58][59]. The September 1934 textile
+strike closed mills from Gastonia to Saylesville and was broken by the Guard in Georgia, the Carolinas and Rhode
+Island [NCA][25][GRG][3][32][37][SCA][38][40][NWE][58][59].
+
+None of them aimed at power. A council government is what happens when a strike of that kind meets a government
+that can neither settle it nor break it: the strike committee is already issuing permits for milk and coal (Seattle
+in 1919 is the precedent [WSH][65]), and the question becomes who governs the city, then the state. So the path has
+three steps, and the government chooses at each one.
+
+### Who can strike
+
+A state can have a general strike only if its dossier records a general strike, a city-wide strike or an industry-wide
+strike broken by the Guard. Each such state has an entry in `data/strikes.toml` with the place, the strikers and the
+precedent, shown in the event text:
+
+| State | Place | The strikers and the precedent | Sources |
+| --- | --- | --- | --- |
+| MIN | Minneapolis | the truck drivers of Local 574, 1934 | [MIN][21][22][24] |
+| OHI | Toledo | the Auto-Lite strikers and the Unemployed League, 1934 | [OHI][12][13] |
+| CAL | San Francisco | the longshoremen and the Labor Council, 1934 | [CAL][15][16] |
+| ORE | Portland | the longshoremen, 1934, and the unions' warning that troops would mean a general strike | [ORE][38][39] |
+| WSH | Seattle | the 1919 general strike, and the 1935 timber strike | [WSH][65][24][25] |
+| IDN | Terre Haute | the labor holiday of July 1935 | [IDN][58][59] |
+| MCH | Detroit | the auto workers and the Unemployed Councils of the Ford Hunger March | [MCH][28] |
+| MTA | Butte | Mine Mill's 1934 strike against the Company | [MTA][12][39] |
+| WVA | the coalfields | the mine wars, Paint Creek to Blair Mountain | [WVA][23][41] |
+| NCA | Gastonia | the General Textile Strike, 1934 | [NCA][25][26] |
+| SCA | the Piedmont mills | the flying squadrons of 1934 | [SCA][38][40] |
+| GRG | the mill towns | the 1934 textile strike and the Fort McPherson stockade | [GRG][3][32][37] |
+| ALA | Huntsville | the mills where the 1934 textile strike began | [ALA][55] |
+| RIS | Saylesville | the 1934 textile strike and the shooting at Woonsocket | [NWE][58][59] |
+
+Kentucky's Harlan miners and Pennsylvania's steel and anthracite towns have dossier paths that end in a general
+strike [PEN] section 10, but no record of one in 1930s Pennsylvania was found, so they are left out until one is.
+
+### The strike
+
+Checked monthly from 1 July 1936 in each listed state that is not communist, with no strike in the last three years:
+
+| Condition | Starting value |
+| --- | --- |
+| Labour strength: Industrial Unions plus the Communist Left | 50 or more |
+| Stability | under 60% |
+| The slump | still on (The Great Collapse or the Slump Easing spirit) |
+| Chance | 2% a month; 4% under martial law or a later step of emergency rule (the Guard on the streets is the spark, as at Toledo, Minneapolis and Terre Haute) |
+
+When it fires the state gets **General Strike** (factory output −25%, political power gain −30%, stability −5%) and
+event `dsa_strike.1`. A human player always decides:
+
+1. **Arbitrate** (50 political power): the strike ends with recognition, as in San Francisco and Minneapolis.
+   Industrial Unions +10, the Communist Left −10 (a won strike drains the radicals), the Business Federation −10,
+   democratic popularity +3%.
+2. **Send in the Guard**: stability −5% at once, then a roll. Base 60 in 100 that the strike is broken, +15 if stability
+   is 50% or more, +10 under emergency rule, −15 if Industrial Unions are at 50 or more (the Guardsmen come from the
+   same towns). Broken: the Communist Left −20, Industrial Unions −15, democratic popularity −3%. Not broken: the
+   councils (below).
+3. **Stand aside**: the strike runs on. After 30 days (`dsa_strike.3`) the government can settle for 25 political
+   power, or hold out: then the strike either collapses (both movements −10) or, half the time and only if the
+   Communist Left is at 25 or more, becomes the councils.
+
+### The councils
+
+Event `dsa_strike.2`. The strike committee runs the city; **Dual Power** replaces General Strike (political power
+gain −50%, stability −10%, factory output −15%). The government chooses:
+
+1. **Hand over to the councils**: a communist government without elections, **Government of the Councils** for two
+   years (stability −5%, political power +10%), the agenda reset as after a coup (`dsa_agenda_after_seizure`). Every
+   neighbouring state where Industrial Unions are at 30 or more: the Communist Left +5.
+2. **The government falls**: the governor resigns and an election is held within 30 days (restoring elections if they
+   were suspended), with communist popularity +10% and democratic +5%. Industrial Unions +5. The vote decides.
+3. **Crush the councils**: a roll, base 50, +15 if stability is 40% or more, +10 under emergency rule, −15 if the
+   Communist Left is at 50 or more. Success: the Communist Left −30, Industrial Unions −20, stability −15%, war
+   support +3%. Failure: as option 1, with stability −10%.
+
+Every outcome is logged (`DSA-LOG ... strike`), and the state cannot strike again for three years.
+
+### How often (targets)
+
+AI weights: at the strike, arbitrate 40 (×1.5 for a democratic government, ×0.25 for a fascist one), the Guard 40 (×1.5
+non-aligned, ×2 fascist), stand aside 20; at the councils, hand over 10, fall 40 (×0.25 fascist), crush 50 (×1.5
+fascist). With those weights about one strike in five reaches the councils and about one in three councils ends in a
+council government, so roughly one strike in twelve. Six to eight states are eligible in 1937, most of them lose the
+slump by 1939, so the expected count is one to three strikes a run.
+
+**Targets for the observer runs (1936 to 1942):** one to three general strikes per run; the councils in no more than
+one state per run; a council government in fewer than one run in four. Like the coups, the measure is the log.
+
+### What it does not replace
+
+The Communist Left's demand for power at 55 stays; the shared tree's communist path stays (its General Strike focus
+now draws on movement strength, below). The strike is the route for a state whose government is not on that path.
+
+## Movements in politics (0.9)
+
+Status: **built in 0.9, untested in game.** Code: [tools/movements.py](../../tools/movements.py); data in
+[data/movements.toml](../../data/movements.toml) (`[[leader]]` and `[pulls.*]`).
+
+### The shared tree's political paths
+
+Until 0.9 a path's focuses moved the movements (the table above) but never asked how strong they were. Now each
+path draws on its own movements, through two triggers and one effect generated for each ideology:
+
+- **A strong movement**: any movement of the ideology at 40 or more in the state.
+- **A dominant movement**: any movement of the ideology at 55 or more.
+- **Rally the movement**: popularity for the ideology of +2% if its strongest movement is at 25, +5% at 40, +8% at 55.
+
+| Focus | Change |
+| --- | --- |
+| Reconvene the Legislature | available also with a strong democratic movement |
+| Emergency Powers | available also with a strong non-aligned movement |
+| Honest Elections, Rule by Proclamation, Rallies and Rough Squads, The General Strike | add Rally the movement for their ideology |
+| Constitutional Government, A Governor Without a Term, The Emergency Council, The Councils Take the Capitol | available also with a dominant movement of their ideology and at least 25% popularity |
+| The four first focuses | AI weight ×3 with a strong movement of their ideology |
+
+So Minnesota (Farmer-Labor 60) can reach Constitutional Government without a democratic majority, Michigan (Social
+Justice 55) can take Emergency Powers whoever governs, and a state whose Communist Left has passed 55 can let the
+councils take the capitol with only a quarter of the vote. A strong movement opens a path; it never closes one.
+
+### Movement leaders as advisors
+
+Real people from the dossiers, as political advisors in their home state, available while their movement there is
+at 30 or more. Hiring one strengthens the movement by 10. The AI hires one only when its government shares the
+movement's ideology or the movement is at 50. Nobody is invented; Share Our Wealth's leader, Gerald L. K. Smith, is
+already a Louisiana character ([LOU_tree.md](LOU_tree.md)) and is not repeated.
+
+| Person | State | Movement | Trait | Source |
+| --- | --- | --- | --- | --- |
+| Father Charles E. Coughlin | MCH | Social Justice | Propaganda Expert | [MCH][7][10][27] |
+| Dr Francis E. Townsend | CAL | Townsend Clubs | Popular Figurehead | [CAL][28] |
+| Upton Sinclair | CAL | Production for Use | Social Reformer | [CAL][8][9] |
+| Harry Bridges | CAL | Industrial Unions | Left Trade Unionist | [CAL][16][129] |
+| Howard Costigan | WSH | Production for Use | Propaganda Expert | [WSH][14][15][16] |
+| William Lemke | NDK | Farmer-Labor | Social Reformer | [NDK][17][33] |
+| Philip Murray | PEN | Industrial Unions | Veteran Trade Unionist | [PEN][10][25] |
+| Vincent R. Dunne | MIN | The Communist Left | Permanent Revolutionary | [MIN][21][23] |
+| Charles E. "Red Flag" Taylor | MTA | The Communist Left | Communist Revolutionary | [MTA][20][21][22][57] |
+| Angelo Herndon | GRG | The Communist Left | Communist Revolutionary | [GRG][17][60] |
+| Anne Burlak | RIS | The Communist Left | Communist Revolutionary | [NWE][25][26] |
+| William Dudley Pelley | NCA | The Far Right | Fascist Demagogue | [NCA][17][19] |
+| Gerald B. Winrod | KNS | The Far Right | Fascist Demagogue | [KNS][7] |
+
+Pelley and Winrod are written as what they were: antisemitic agitators, Pelley with a fraud conviction behind him
+[NCA][19]. The leaders of every state's governments are another session's work (`data/characters/`); if a person
+there is also listed here the generator stops with an error, so one of the two is removed at merge.
+
+### Movements pulling a state towards a bloc
+
+Where a movement is the backbone of a bloc, its strength in other states pulls them towards that bloc's leader:
+
+| Movement | Bloc (leader) | Basis |
+| --- | --- | --- |
+| Share Our Wealth | Share Our Wealth League (LOU) | the clubs across the Gulf South, Long's 1932 tour for Caraway [ARK][14], [LOU_tree.md](LOU_tree.md) |
+| Farmer-Labor | Cooperative Commonwealth (MIN) | the 1934 Cooperative Commonwealth platform [MIN][9]; the Farmer-Labor bloc of [blocs.md](blocs.md) section 3 |
+| Production for Use | Pacific Union (CAL) | the Commonwealth Builders, founded on the model of EPIC [WSH][8] |
+
+Each month, in a state other than the leader:
+- **At 40 or more:** the state's opinion of the leader +20 for 90 days, renewed while the movement holds. Opinion
+  already counts in the bloc invitation and admission events.
+- **At 50 or more**, outside any faction, with the leader leading one and not at war with it: a 5% chance a month of
+  "The Movement Wants the League". Ask to join (the leader gets the ordinary request, `dsa_bloc.2`; the movement +5),
+  or refuse (the movement −10, stability −3%). The AI asks half the time, more with a join_bloc or survive agenda,
+  less with build_bloc or expand. Once a year at most.
 
 ## Secession movements (0.8)
 
