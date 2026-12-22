@@ -1,0 +1,89 @@
+# Machine politics: a boss behind the governor (docs/standards.md section 9; design: docs/design/machines.md).
+# tools/machines.py turns this into the machine's strength and exposure, a dynamic modifier for its patronage and
+# its price, decisions for feeding or reforming it, the boss's demands and the scripted effects that focuses and
+# events use. All numbers are starting values for the observer runs.
+#
+# Every state with the `machine` trait in data/blocs.toml has a machine. It lies dormant at the start (the state's
+# own starting spirit stands for it) until a focus begins it: the shared tree's Feed the Organisation, or a state
+# tree's own focus. Reform weakens it, dormant or not; a machine whose strength falls below broken_below is broken.
+
+[settings]
+default_start = 40            # strength of a machine-trait state with no [machines.TAG] entry
+pp_per_point = 0.002          # political power gain per point of strength (+20% at 100): the patronage
+stability_per_point = 0.0005  # stability per point of strength (+5% at 100): the wards kept quiet
+exposure_stability = 0.001    # stability lost per point of exposure while the machine stands (-10% at 100)
+build_per_point = 0.001       # construction speed lost per point of strength (-10% at 100): padded contracts, its price
+rule_factor = 1.5             # patronage multiplied by this while the machine is the government (dsa_machine_rule)
+monthly_relief = 0.5          # strength gained each month while the slump lasts: the relief rolls run through the wards
+monthly_starve = 0.25         # strength lost each month after it: in the lore there are no federal jobs to hand out
+exposure_fade = 1             # exposure lost each month as the papers move on
+broken_below = 10             # an active machine below this strength is broken
+demand_from = 30              # strength from which the boss asks for things
+demand_chance = 3             # percent a month
+demand_cooldown_days = 365
+# the scripted effects
+feed = 10                     # dsa_machine_feed
+starve = 10                   # dsa_machine_starve
+expose = 10                   # dsa_machine_expose
+reform = 15                   # dsa_machine_reform: strength lost when a government turns reformer
+begin_floor = 20              # dsa_machine_begin raises a weaker (or broken) machine to this strength
+# the decisions
+jobs_cost = 25
+jobs_gain = 10
+jobs_exposure = 5
+jobs_cooldown = 180
+turnout_cost = 25
+turnout_from = 20             # strength needed to get out the vote
+turnout_exposure = 10
+turnout_cooldown = 365
+turnout_steps = [[75, 0.08], [50, 0.05], [25, 0.03], [0, 0.01]]   # [strength at least, popularity for the ruling party]
+inquiry_cost = 50
+inquiry_exposure = 15
+inquiry_strength = 5
+inquiry_cooldown = 180
+merit_cost = 75
+merit_strength = 20
+indict_cost = 100
+indict_exposure = 50          # exposure needed to indict the boss
+indict_strength = 25          # strength the machine loses when he is indicted; if that leaves it below its exposure, it breaks
+indict_cooldown = 365
+
+# [machines.TAG] a named machine. Each needs the `machine` trait in data/blocs.toml.
+#   name     the organisation, as the events and decisions name it
+#   boss     who runs it, as the events name him; never invented (a dossier must name him)
+#   seat     the city it runs
+#   asks     one sentence: what the boss wants this time, shown in his demand event
+#   start    strength at the start (0 to 100)
+#   sources  dossier tag and reference numbers (docs/research/us/<TAG>.md)
+
+[machines.NYK]
+name = "Tammany Hall"
+boss = "the sachems of Tammany Hall"
+seat = "Manhattan"
+asks = "The Hall wants the city's relief rolls and the dock leases run through its district clubs again, as they were before Seabury."
+start = 30                    # out of City Hall since the Seabury inquiry and La Guardia's Fusion victory of 1933
+sources = "[NYK][20][21]"
+
+[machines.MSO]
+name = "the Pendergast Organization"
+boss = "Tom Pendergast"
+seat = "Kansas City"
+asks = "The Boss wants the state highway contracts poured with Ready Mixed concrete, and a say in who sits on the Kansas City police board."
+start = 70                    # decided the statewide Democratic primaries from 1932
+sources = "[MSO][5][6]"
+
+[machines.NJE]
+name = "the Hague organisation"
+boss = "Mayor Frank Hague"
+seat = "Jersey City"
+asks = "The Mayor wants the Hudson County prosecutor's office and every judge sent to it, and three percent of the new state payrolls."
+start = 75                    # made three governors in the 1920s; Hoffman needs its votes for every bill
+sources = "[NJE][10]"
+
+[machines.TEN]
+name = "the Shelby County organisation"
+boss = "Ed Crump"
+seat = "Memphis"
+asks = "Mr Crump wants the poll-tax receipts for Shelby County bought in blocks again, and his own men in the state's offices at Memphis."
+start = 60                    # Shelby County decided statewide primaries from 1932; the governor broke with him in 1935
+sources = "[TEN][10][11]"
