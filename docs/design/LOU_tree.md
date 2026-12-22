@@ -1,6 +1,6 @@
 # The Louisiana focus tree
 
-Status: **design approved 21 December 2026; first version built, untested in game.** The second state tree after Texas ([TEX_tree.md](TEX_tree.md)), to be built in
+Status: **design approved 21 December 2026; built in 0.8.0, observed in two runs.** The second state tree after Texas ([TEX_tree.md](TEX_tree.md)), to be built in
 data/focus/LOU.toml, with spirits in data/ideas/LOU.toml, events in data/events/LOU.toml and characters in
 data/characters/LOU.toml. Sources: the Louisiana dossier [docs/research/us/LOU.md](../research/us/LOU.md), cited
 below as [LOU n] for its numbered sources and "LOU section n" for its sections. Rules: [standards.md](../standards.md),

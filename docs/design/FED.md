@@ -1,6 +1,6 @@
 # Washington, D.C.: the Federal Remnant (FED)
 
-Status: **built (0.8.0), untested in game.** The starting spirits (section 2), federal legitimacy and its decisions,
+Status: **built in 0.8.0, observed in two runs.** The starting spirits (section 2), federal legitimacy and its decisions,
 the Union Compact and the proclamation (sections 3.1, 3.2 and 6) since 0.4.0, from
 [data/federal.toml](../../data/federal.toml) by [tools/federal.py](../../tools/federal.py). Since 0.8.0 the autonomy
 ladder, Federal Pay and federal claims (sections 3.2 to 3.4), from [data/washington.toml](../../data/washington.toml)
