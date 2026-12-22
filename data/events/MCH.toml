@@ -1,0 +1,451 @@
+# Events for the Michigan focus tree (data/focus/MCH.toml; docs/design/MCH_tree.md section 4). FROM is the country that
+# sent the event. Six historical events are dated from game start; five of them were in the shared history library
+# (data/history/MCH.toml, events 1, 2, 3, 4 and 6) and moved here with the tree. The offers come from focuses and go to
+# another nation, whose player always decides; ai_chance only steers the AI. Movement strengths are the variables
+# dsa_mv_<id> (docs/design/movements.md).
+
+namespace = "dsa_mch"
+
+[[on_action]]
+hook = "on_startup"
+effect = """
+if = {
+	limit = { country_exists = MCH }
+	MCH = {
+		country_event = { id = dsa_mch.1 days = 132 }
+		country_event = { id = dsa_mch.2 days = 228 }
+		country_event = { id = dsa_mch.3 days = 307 }
+		country_event = { id = dsa_mch.4 days = 364 }
+		country_event = { id = dsa_mch.5 days = 511 }
+		country_event = { id = dsa_mch.6 days = 1054 }
+	}
+}
+"""
+
+# ---- A body on Gulley Road: 12 May 1936 (MCH dossier sections 6 and 10; sources 8, 9, 71). Was dsa_hist_mch.1 ----
+# Poole was a federal WPA organiser; with no WPA he is a Detroit city relief worker, as the dossier's lore note asks.
+
+[[event]]
+n = 1
+title = "A Body on Gulley Road"
+desc = "Charles Poole, a relief worker for the city of Detroit and a Catholic, was taken from his home last night and found shot dead by Gulley Road outside the city. One of the gunmen, Dayton Dean, is already talking. He names the Black Legion, a hooded order of auto workers, policemen and petty officials sworn to fight Catholics, Jews, Black citizens and the left. Prosecutor McCrea says the Legion's rolls run through half the police stations in Wayne County."
+picture = "GFX_report_event_generic_funeral"
+trigger = "NOT = { has_government = fascism }"
+
+[[event.option]]
+name = "Give McCrea everything he needs. Every name on the rolls."
+ai_chance = 60
+effect = """
+add_political_power = -50
+add_stability = -0.02
+remove_ideas = dsa_mch_hooded_men_spirit
+add_to_variable = { var = dsa_mv_far_right value = -6 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_veterans_legions value = -3 }
+clamp_variable = { var = dsa_mv_veterans_legions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Try the gunmen, and leave the rest of the rolls sealed."
+ai_chance = 40
+effect = """
+add_stability = 0.02
+add_to_variable = { var = dsa_mv_far_right value = 4 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- General Wilson is dead: 16 August 1936 (MCH dossier section 6; sources 13, 67). Was dsa_hist_mch.2 ----
+# The 32nd was the Michigan and Wisconsin Guard division; here the manoeuvres are Michigan's own army in the field.
+
+[[event]]
+n = 2
+title = "General Wilson Is Dead"
+desc = "The whole of the 32nd Division is in the field at Camp Custer and Allegan, the largest manoeuvres the Guard has ever held. This morning word came from Flint that its commander, Major General Guy Wilson, has died at home. The staff ask whether the exercise should go on without him or the men be sent back to the plants."
+picture = "GFX_report_event_generic_army"
+
+[[event.option]]
+name = "Finish the manoeuvres. It is what he would have wanted."
+ai_chance = 60
+effect = """
+army_experience = 10
+add_political_power = -25
+if = {
+	limit = { has_character = dsa_mch_guy_wilson }
+	retire_character = dsa_mch_guy_wilson
+}
+"""
+
+[[event.option]]
+name = "Bury him with honours and send the men home."
+ai_chance = 40
+effect = """
+add_stability = 0.02
+add_political_power = 15
+if = {
+	limit = { has_character = dsa_mch_guy_wilson }
+	retire_character = dsa_mch_guy_wilson
+}
+"""
+
+# ---- The November election: 3 November 1936 (MCH dossier sections 1 and 6; sources 4, 11) ----
+
+[[event]]
+n = 3
+title = "The November Election"
+desc = "Governor Fitzgerald stands for a second term against Frank Murphy, the former mayor of Detroit, who says the Republicans balanced the budget on the backs of the unemployed. Father Coughlin's Union Party is strong in Bay County and the Catholic wards, and its votes may decide which of them governs."
+picture = "GFX_report_event_usa_election_generic"
+trigger = """
+has_government = democratic
+has_character = dsa_mch_frank_fitzgerald
+NOT = { has_country_flag = dsa_mch_murphy_elected }
+"""
+
+[[event.option]]
+name = "Murphy wins, and the Democrats take the House."
+ai_chance = 60
+effect = """
+dsa_mch_frank_murphy_arrives = yes
+promote_character = dsa_mch_frank_murphy
+retire_character = dsa_mch_frank_fitzgerald
+set_country_flag = dsa_mch_murphy_elected
+add_stability = -0.02
+"""
+
+[[event.option]]
+name = "Fitzgerald holds Lansing for the Republicans."
+ai_chance = 40
+effect = """
+add_political_power = 25
+add_stability = 0.03
+"""
+
+# ---- Sit-down at Flint: 30 December 1936 (MCH dossier sections 6 and 10; sources 14, 32). Was dsa_hist_mch.3 ----
+# No federal labour board or Secretary of Labor brokers the settlement; the governor in Lansing is the only power
+# between the union and General Motors. The outcome follows Who Runs the Plants (data/focus/MCH.toml).
+
+[[event]]
+n = 4
+title = "Sit-Down at Flint"
+desc = "At Fisher Body No. 1 the night shift has stopped the line and will not leave. The men have barricaded the gates, the women's brigade passes food through the windows, and Fisher No. 2 has gone out with them. General Motors wants an injunction and the sheriff wants the Guard. The union says that if the plants are cleared by force, the whole of Flint will come out."
+picture = "GFX_report_event_generic_strike"
+trigger = "NOT = { has_government = communism }"
+
+[[event.option]]
+name = "The Guard keeps the peace, and General Motors signs on the state's terms."
+trigger = "has_idea = dsa_mch_flint_settlement_spirit"
+ai_chance = 100
+effect = """
+add_stability = 0.03
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Enforce the injunction, as the companies were promised."
+trigger = "has_idea = dsa_mch_open_shop_spirit"
+ai_chance = 100
+effect = """
+add_stability = -0.05
+add_popularity = { ideology = communism popularity = 0.03 }
+add_to_variable = { var = dsa_mv_industrial_unions value = -5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "The committees hold Flint, and Chevrolet No. 4 goes out with them."
+trigger = "has_completed_focus = dsa_mch_plant_committees"
+ai_chance = 100
+effect = """
+add_stability = -0.03
+add_popularity = { ideology = communism popularity = 0.05 }
+"""
+
+[[event.option]]
+name = "Send the Guard to keep the peace, not to clear the plants."
+trigger = """
+NOT = { has_idea = dsa_mch_flint_settlement_spirit }
+NOT = { has_idea = dsa_mch_open_shop_spirit }
+NOT = { has_completed_focus = dsa_mch_plant_committees }
+"""
+ai_chance = 50
+effect = """
+add_stability = -0.03
+if = {
+	limit = { NOT = { has_country_flag = dsa_mch_injunction_discredited } }
+	add_political_power = -25
+}
+add_to_variable = { var = dsa_mv_industrial_unions value = 8 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_business_federation value = -5 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Enforce the injunction. The plants belong to their owners."
+trigger = """
+NOT = { has_idea = dsa_mch_flint_settlement_spirit }
+NOT = { has_idea = dsa_mch_open_shop_spirit }
+NOT = { has_completed_focus = dsa_mch_plant_committees }
+"""
+ai_chance = 35
+effect = """
+add_stability = -0.05
+add_war_support = 0.02
+add_to_variable = { var = dsa_mv_industrial_unions value = -5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_communist_left value = 4 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_business_federation value = 4 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "It is a matter for the courts and the company."
+trigger = """
+NOT = { has_idea = dsa_mch_flint_settlement_spirit }
+NOT = { has_idea = dsa_mch_open_shop_spirit }
+NOT = { has_completed_focus = dsa_mch_plant_committees }
+"""
+ai_chance = 15
+effect = """
+add_political_power = 25
+add_to_variable = { var = dsa_mv_industrial_unions value = 3 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_communist_left value = 2 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- The Battle of the Overpass: 26 May 1937 (MCH dossier section 6; source 31). Was dsa_hist_mch.4 ----
+
+[[event]]
+n = 5
+title = "The Battle of the Overpass"
+desc = "Union men handing out leaflets on the overpass at Gate 4 of the River Rouge were set upon by Harry Bennett's servicemen this afternoon. Walter Reuther and Richard Frankensteen were beaten in front of the newspaper photographers, and one man's back is broken. The pictures will be in every paper tomorrow. Ford says his men were defending private property."
+picture = "GFX_report_event_generic_riot"
+trigger = """
+NOT = { has_government = communism }
+has_idea = dsa_mch_service_department_spirit
+"""
+
+[[event.option]]
+name = "Charge Bennett's men with assault."
+ai_chance = 50
+effect = """
+add_political_power = -40
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_business_federation value = -4 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "The overpass was Ford's land. Leave it to Dearborn."
+ai_chance = 50
+effect = """
+add_stability = -0.02
+add_to_variable = { var = dsa_mv_industrial_unions value = -3 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_communist_left value = 3 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- The radio priest: November 1938 (MCH dossier section 6; source 10). Was dsa_hist_mch.6 ----
+# The stations act on their own, as they did; the government's choice is whether to back them or the priest. Only
+# when the tree's Radio Priest fork was not taken.
+
+[[event]]
+n = 6
+title = "The Radio Priest"
+desc = "Father Coughlin's Sunday broadcasts from Royal Oak have turned openly against the Jews, and his paper is printing the Protocols of the Elders of Zion. Several stations have refused to carry his next talk unless they see the script first. His followers are picketing the stations, and they ask the government to protect his right to be heard."
+picture = "GFX_report_event_generic_rally"
+trigger = """
+NOT = { has_government = fascism }
+NOT = { has_completed_focus = dsa_mch_leave_him_to_his_archbishop }
+NOT = { has_completed_focus = dsa_mch_protect_the_priest }
+NOT = { has_completed_focus = dsa_mch_christian_front }
+"""
+
+[[event.option]]
+name = "Back the stations. The airwaves are not his pulpit."
+ai_chance = 50
+effect = """
+add_stability = -0.03
+add_to_variable = { var = dsa_mv_social_justice value = -8 }
+clamp_variable = { var = dsa_mv_social_justice min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_far_right value = 2 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "No government of ours will silence a priest."
+ai_chance = 50
+effect = """
+add_political_power = 25
+add_to_variable = { var = dsa_mv_social_justice value = 4 }
+clamp_variable = { var = dsa_mv_social_justice min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_far_right value = 3 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- The Frostbitten Bargain (offer to Ohio, with replies) ----
+
+[[event]]
+n = 7
+title = "Michigan Proposes a Lake Erie Commission"
+desc = "Lansing proposes a joint commission to draw the boundary through Lake Erie, which no court ever settled, and an end to its claim on the Toledo Strip. Michigan calls it the Frostbitten Bargain, after the convention of 1836 that gave up Toledo for the Upper Peninsula, and says it means to keep it this time."
+picture = "GFX_report_event_generic_handshake"
+
+[[event.option]]
+name = "Agree to the commission."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 60
+modifier = { factor = 2 has_country_flag = dsa_agenda_survive }
+modifier = { factor = 2 has_country_flag = dsa_agenda_restore }
+modifier = { factor = 0 has_war_with = FROM }
+"""
+effect = """
+set_global_flag = { flag = dsa_dsp_toledo_strip_settled value = 1 days = 1095 }
+add_opinion_modifier = { target = FROM modifier = dsa_mch_bargain_signed }
+FROM = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_mch_bargain_signed }
+	country_event = { id = dsa_mch.8 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "Michigan gave up Toledo once. It can make no bargain over what is ours."
+ai_chance = 40
+effect = "FROM = { country_event = { id = dsa_mch.9 days = 1 } }"
+
+[[event]]
+n = 8
+title = "Ohio Agrees to a Lake Erie Commission"
+desc = "Columbus has agreed. The commission will draw the line through the lake, and the Toledo Strip is settled by both states' signatures."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "A good neighbour on the lake."
+effect = "add_stability = 0.02"
+
+[[event]]
+n = 9
+title = "Ohio Refuses a Lake Erie Commission"
+desc = "Columbus will not sign. The line through the lake is still unsettled, and so is the Toledo Strip."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Then the question stays open."
+effect = "add_war_support = 0.03"
+
+# ---- A Green Bay commission (offer to Wisconsin, with replies) ----
+
+[[event]]
+n = 10
+title = "Michigan Proposes a Green Bay Commission"
+desc = "Lansing proposes a joint commission to settle the islands at the mouth of Green Bay, whose case was waiting on the Supreme Court when the Union fell. Both states would accept its line, and Michigan asks that the talk of taking the Upper Peninsula end with it."
+picture = "GFX_report_event_generic_handshake"
+
+[[event.option]]
+name = "Agree to the commission."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 60
+modifier = { factor = 2 has_country_flag = dsa_agenda_survive }
+modifier = { factor = 0.3 has_country_flag = dsa_agenda_expand }
+modifier = { factor = 1.5 is_in_faction_with = FROM }
+modifier = { factor = 0 has_war_with = FROM }
+"""
+effect = """
+set_global_flag = { flag = dsa_dsp_green_bay_settled value = 1 days = 1095 }
+add_opinion_modifier = { target = FROM modifier = dsa_mch_green_bay_signed }
+FROM = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_mch_green_bay_signed }
+	country_event = { id = dsa_mch.11 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "The islands are ours, and so may the peninsula be."
+ai_chance = 40
+effect = "FROM = { country_event = { id = dsa_mch.12 days = 1 } }"
+
+[[event]]
+n = 11
+title = "Wisconsin Agrees to a Green Bay Commission"
+desc = "Madison has agreed. The commission will draw the line among the islands, and the Upper Peninsula is Michigan's by Wisconsin's own signature."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "The Red Arrow's two states, at peace on the lake."
+effect = "add_stability = 0.02"
+
+[[event]]
+n = 12
+title = "Wisconsin Refuses a Green Bay Commission"
+desc = "Madison will not sign. The islands are still claimed by both states, and some in Wisconsin still talk of the whole peninsula."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Then we will hold what we have."
+effect = "add_war_support = 0.03"
+
+# ---- The distillers' claims (offer to Canada, with replies) ----
+
+[[event]]
+n = 13
+title = "Michigan Offers to Settle the Distillers' Claims"
+desc = "Lansing offers to settle the old Treasury claims against the Ontario distillers whose whisky crossed the Detroit River in the dry years. A modest payment would close the account, and Michigan's courts would release the distillers' goods."
+picture = "GFX_report_event_generic_sign_treaty3"
+
+[[event.option]]
+name = "Accept the settlement."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 70
+modifier = { factor = 0 has_war_with = FROM }
+"""
+effect = """
+set_global_flag = { flag = dsa_fx_distillers_settled value = 1 days = 1095 }
+add_opinion_modifier = { target = FROM modifier = dsa_mch_distillers_settled }
+FROM = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_mch_distillers_settled }
+	country_event = { id = dsa_mch.14 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "Ottawa does not settle accounts with a province of a vanished republic."
+ai_chance = 30
+effect = "FROM = { country_event = { id = dsa_mch.15 days = 1 } }"
+
+[[event]]
+n = 14
+title = "Canada Accepts the Settlement"
+desc = "Ottawa has accepted. The distillers' claims are closed, and the river is quieter for it."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "Good neighbours across the river."
+effect = "add_stability = 0.02"
+
+[[event]]
+n = 15
+title = "Canada Refuses the Settlement"
+desc = "Ottawa will not deal with Lansing over the claims. The distillers' goods stay where they are, and the account stays open."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Then the courts will decide."
+effect = "add_political_power = 10"

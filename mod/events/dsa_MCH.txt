@@ -1,0 +1,413 @@
+add_namespace = dsa_mch
+
+country_event = {
+	id = dsa_mch.1
+	title = dsa_mch.1.t
+	desc = dsa_mch.1.d
+	picture = GFX_report_event_generic_funeral
+	is_triggered_only = yes
+	trigger = {
+		NOT = { has_government = fascism }
+	}
+	option = {
+		name = dsa_mch.1.a
+		ai_chance = { base = 60 }
+		add_political_power = -50
+		add_stability = -0.02
+		remove_ideas = dsa_mch_hooded_men_spirit
+		add_to_variable = { var = dsa_mv_far_right value = -6 }
+		clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+		add_to_variable = { var = dsa_mv_veterans_legions value = -3 }
+		clamp_variable = { var = dsa_mv_veterans_legions min = 0 max = 100 }
+		dsa_movements_update_drift = yes
+	}
+	option = {
+		name = dsa_mch.1.b
+		ai_chance = { base = 40 }
+		add_stability = 0.02
+		add_to_variable = { var = dsa_mv_far_right value = 4 }
+		clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+		dsa_movements_update_drift = yes
+	}
+}
+
+country_event = {
+	id = dsa_mch.2
+	title = dsa_mch.2.t
+	desc = dsa_mch.2.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+	option = {
+		name = dsa_mch.2.a
+		ai_chance = { base = 60 }
+		army_experience = 10
+		add_political_power = -25
+		if = {
+			limit = { has_character = dsa_mch_guy_wilson }
+			retire_character = dsa_mch_guy_wilson
+		}
+	}
+	option = {
+		name = dsa_mch.2.b
+		ai_chance = { base = 40 }
+		add_stability = 0.02
+		add_political_power = 15
+		if = {
+			limit = { has_character = dsa_mch_guy_wilson }
+			retire_character = dsa_mch_guy_wilson
+		}
+	}
+}
+
+country_event = {
+	id = dsa_mch.3
+	title = dsa_mch.3.t
+	desc = dsa_mch.3.d
+	picture = GFX_report_event_usa_election_generic
+	is_triggered_only = yes
+	trigger = {
+		has_government = democratic
+		has_character = dsa_mch_frank_fitzgerald
+		NOT = { has_country_flag = dsa_mch_murphy_elected }
+	}
+	option = {
+		name = dsa_mch.3.a
+		ai_chance = { base = 60 }
+		dsa_mch_frank_murphy_arrives = yes
+		promote_character = dsa_mch_frank_murphy
+		retire_character = dsa_mch_frank_fitzgerald
+		set_country_flag = dsa_mch_murphy_elected
+		add_stability = -0.02
+	}
+	option = {
+		name = dsa_mch.3.b
+		ai_chance = { base = 40 }
+		add_political_power = 25
+		add_stability = 0.03
+	}
+}
+
+country_event = {
+	id = dsa_mch.4
+	title = dsa_mch.4.t
+	desc = dsa_mch.4.d
+	picture = GFX_report_event_generic_strike
+	is_triggered_only = yes
+	trigger = {
+		NOT = { has_government = communism }
+	}
+	option = {
+		name = dsa_mch.4.a
+		trigger = {
+			has_idea = dsa_mch_flint_settlement_spirit
+		}
+		ai_chance = { base = 100 }
+		add_stability = 0.03
+		add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+		clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+		dsa_movements_update_drift = yes
+	}
+	option = {
+		name = dsa_mch.4.b
+		trigger = {
+			has_idea = dsa_mch_open_shop_spirit
+		}
+		ai_chance = { base = 100 }
+		add_stability = -0.05
+		add_popularity = { ideology = communism popularity = 0.03 }
+		add_to_variable = { var = dsa_mv_industrial_unions value = -5 }
+		clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+		dsa_movements_update_drift = yes
+	}
+	option = {
+		name = dsa_mch.4.c
+		trigger = {
+			has_completed_focus = dsa_mch_plant_committees
+		}
+		ai_chance = { base = 100 }
+		add_stability = -0.03
+		add_popularity = { ideology = communism popularity = 0.05 }
+	}
+	option = {
+		name = dsa_mch.4.e
+		trigger = {
+			NOT = { has_idea = dsa_mch_flint_settlement_spirit }
+			NOT = { has_idea = dsa_mch_open_shop_spirit }
+			NOT = { has_completed_focus = dsa_mch_plant_committees }
+		}
+		ai_chance = { base = 50 }
+		add_stability = -0.03
+		if = {
+			limit = { NOT = { has_country_flag = dsa_mch_injunction_discredited } }
+			add_political_power = -25
+		}
+		add_to_variable = { var = dsa_mv_industrial_unions value = 8 }
+		clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+		add_to_variable = { var = dsa_mv_business_federation value = -5 }
+		clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+		dsa_movements_update_drift = yes
+	}
+	option = {
+		name = dsa_mch.4.f
+		trigger = {
+			NOT = { has_idea = dsa_mch_flint_settlement_spirit }
+			NOT = { has_idea = dsa_mch_open_shop_spirit }
+			NOT = { has_completed_focus = dsa_mch_plant_committees }
+		}
+		ai_chance = { base = 35 }
+		add_stability = -0.05
+		add_war_support = 0.02
+		add_to_variable = { var = dsa_mv_industrial_unions value = -5 }
+		clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+		add_to_variable = { var = dsa_mv_communist_left value = 4 }
+		clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+		add_to_variable = { var = dsa_mv_business_federation value = 4 }
+		clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+		dsa_movements_update_drift = yes
+	}
+	option = {
+		name = dsa_mch.4.g
+		trigger = {
+			NOT = { has_idea = dsa_mch_flint_settlement_spirit }
+			NOT = { has_idea = dsa_mch_open_shop_spirit }
+			NOT = { has_completed_focus = dsa_mch_plant_committees }
+		}
+		ai_chance = { base = 15 }
+		add_political_power = 25
+		add_to_variable = { var = dsa_mv_industrial_unions value = 3 }
+		clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+		add_to_variable = { var = dsa_mv_communist_left value = 2 }
+		clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+		dsa_movements_update_drift = yes
+	}
+}
+
+country_event = {
+	id = dsa_mch.5
+	title = dsa_mch.5.t
+	desc = dsa_mch.5.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+	trigger = {
+		NOT = { has_government = communism }
+		has_idea = dsa_mch_service_department_spirit
+	}
+	option = {
+		name = dsa_mch.5.a
+		ai_chance = { base = 50 }
+		add_political_power = -40
+		add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+		clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+		add_to_variable = { var = dsa_mv_business_federation value = -4 }
+		clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+		dsa_movements_update_drift = yes
+	}
+	option = {
+		name = dsa_mch.5.b
+		ai_chance = { base = 50 }
+		add_stability = -0.02
+		add_to_variable = { var = dsa_mv_industrial_unions value = -3 }
+		clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+		add_to_variable = { var = dsa_mv_communist_left value = 3 }
+		clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+		dsa_movements_update_drift = yes
+	}
+}
+
+country_event = {
+	id = dsa_mch.6
+	title = dsa_mch.6.t
+	desc = dsa_mch.6.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	trigger = {
+		NOT = { has_government = fascism }
+		NOT = { has_completed_focus = dsa_mch_leave_him_to_his_archbishop }
+		NOT = { has_completed_focus = dsa_mch_protect_the_priest }
+		NOT = { has_completed_focus = dsa_mch_christian_front }
+	}
+	option = {
+		name = dsa_mch.6.a
+		ai_chance = { base = 50 }
+		add_stability = -0.03
+		add_to_variable = { var = dsa_mv_social_justice value = -8 }
+		clamp_variable = { var = dsa_mv_social_justice min = 0 max = 100 }
+		add_to_variable = { var = dsa_mv_far_right value = 2 }
+		clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+		dsa_movements_update_drift = yes
+	}
+	option = {
+		name = dsa_mch.6.b
+		ai_chance = { base = 50 }
+		add_political_power = 25
+		add_to_variable = { var = dsa_mv_social_justice value = 4 }
+		clamp_variable = { var = dsa_mv_social_justice min = 0 max = 100 }
+		add_to_variable = { var = dsa_mv_far_right value = 3 }
+		clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+		dsa_movements_update_drift = yes
+	}
+}
+
+country_event = {
+	id = dsa_mch.7
+	title = dsa_mch.7.t
+	desc = dsa_mch.7.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_mch.7.a
+		trigger = {
+			FROM = { exists = yes }
+		}
+		ai_chance = {
+			base = 60
+			modifier = { factor = 2 has_country_flag = dsa_agenda_survive }
+			modifier = { factor = 2 has_country_flag = dsa_agenda_restore }
+			modifier = { factor = 0 has_war_with = FROM }
+		}
+		set_global_flag = { flag = dsa_dsp_toledo_strip_settled value = 1 days = 1095 }
+		add_opinion_modifier = { target = FROM modifier = dsa_mch_bargain_signed }
+		FROM = {
+			add_opinion_modifier = { target = ROOT modifier = dsa_mch_bargain_signed }
+			country_event = { id = dsa_mch.8 days = 1 }
+		}
+	}
+	option = {
+		name = dsa_mch.7.b
+		ai_chance = { base = 40 }
+		FROM = { country_event = { id = dsa_mch.9 days = 1 } }
+	}
+}
+
+country_event = {
+	id = dsa_mch.8
+	title = dsa_mch.8.t
+	desc = dsa_mch.8.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = dsa_mch.8.a
+		add_stability = 0.02
+	}
+}
+
+country_event = {
+	id = dsa_mch.9
+	title = dsa_mch.9.t
+	desc = dsa_mch.9.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_mch.9.a
+		add_war_support = 0.03
+	}
+}
+
+country_event = {
+	id = dsa_mch.10
+	title = dsa_mch.10.t
+	desc = dsa_mch.10.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_mch.10.a
+		trigger = {
+			FROM = { exists = yes }
+		}
+		ai_chance = {
+			base = 60
+			modifier = { factor = 2 has_country_flag = dsa_agenda_survive }
+			modifier = { factor = 0.3 has_country_flag = dsa_agenda_expand }
+			modifier = { factor = 1.5 is_in_faction_with = FROM }
+			modifier = { factor = 0 has_war_with = FROM }
+		}
+		set_global_flag = { flag = dsa_dsp_green_bay_settled value = 1 days = 1095 }
+		add_opinion_modifier = { target = FROM modifier = dsa_mch_green_bay_signed }
+		FROM = {
+			add_opinion_modifier = { target = ROOT modifier = dsa_mch_green_bay_signed }
+			country_event = { id = dsa_mch.11 days = 1 }
+		}
+	}
+	option = {
+		name = dsa_mch.10.b
+		ai_chance = { base = 40 }
+		FROM = { country_event = { id = dsa_mch.12 days = 1 } }
+	}
+}
+
+country_event = {
+	id = dsa_mch.11
+	title = dsa_mch.11.t
+	desc = dsa_mch.11.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = dsa_mch.11.a
+		add_stability = 0.02
+	}
+}
+
+country_event = {
+	id = dsa_mch.12
+	title = dsa_mch.12.t
+	desc = dsa_mch.12.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_mch.12.a
+		add_war_support = 0.03
+	}
+}
+
+country_event = {
+	id = dsa_mch.13
+	title = dsa_mch.13.t
+	desc = dsa_mch.13.d
+	picture = GFX_report_event_generic_sign_treaty3
+	is_triggered_only = yes
+	option = {
+		name = dsa_mch.13.a
+		trigger = {
+			FROM = { exists = yes }
+		}
+		ai_chance = {
+			base = 70
+			modifier = { factor = 0 has_war_with = FROM }
+		}
+		set_global_flag = { flag = dsa_fx_distillers_settled value = 1 days = 1095 }
+		add_opinion_modifier = { target = FROM modifier = dsa_mch_distillers_settled }
+		FROM = {
+			add_opinion_modifier = { target = ROOT modifier = dsa_mch_distillers_settled }
+			country_event = { id = dsa_mch.14 days = 1 }
+		}
+	}
+	option = {
+		name = dsa_mch.13.b
+		ai_chance = { base = 30 }
+		FROM = { country_event = { id = dsa_mch.15 days = 1 } }
+	}
+}
+
+country_event = {
+	id = dsa_mch.14
+	title = dsa_mch.14.t
+	desc = dsa_mch.14.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = dsa_mch.14.a
+		add_stability = 0.02
+	}
+}
+
+country_event = {
+	id = dsa_mch.15
+	title = dsa_mch.15.t
+	desc = dsa_mch.15.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_mch.15.a
+		add_political_power = 10
+	}
+}

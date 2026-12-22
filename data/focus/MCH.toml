@@ -1,0 +1,1514 @@
+# The Michigan focus tree. Design, sources and layout: docs/design/MCH_tree.md, citing docs/research/us/MCH.md. Rules:
+# docs/standards.md. The format is described at the top of data/focus/TEX.toml.
+#
+# Columns as Michigan sees them: Lansing 0-14, the Grand Ledge Administrator 16-20, Royal Oak and Highland Park 22-27,
+# the Sit-Down 30-36, the kept economy 39-51 (moved 21) with the Motor City 53-59, Two Peninsulas 61-65, the kept
+# military 68-78 (moved 32; the hidden navy keeps column 78) with Selfridge Field 80-84 and the Red Arrow 86-90, the
+# kept foreign policy 93-106 (moved 44) with Tuebor 110-120, the agendas 121-139 (moved 56). Neighbours on a row stand at least two columns apart.
+
+[tree]
+id = "dsa_mch_tree"
+tag = "MCH"
+initial = "dsa_mch_banks_broke_first"
+hide = [
+	"dsa_state_air_service",     # replaced by Selfridge Field (takes Pursuit and Attack Squadrons with it)
+	"dsa_old_claims",            # replaced by Tuebor
+]
+
+[[include]]
+root = "dsa_the_great_collapse"
+dx = 21
+
+[[include]]
+root = "dsa_the_guard_answers_to_the_state"
+dx = 32
+
+[[include]]
+root = "dsa_a_sovereign_state"
+dx = 44
+
+[[include]]
+root = "dsa_ag_weather_the_storm"
+dx = 56
+
+[[include]]
+root = "dsa_ag_keep_the_unions_forms"
+dx = 56
+
+[[include]]
+root = "dsa_ag_our_rightful_borders"
+dx = 56
+
+[[include]]
+root = "dsa_ag_lead_the_region"
+dx = 56
+
+[[include]]
+root = "dsa_ag_look_to_our_neighbours"
+dx = 56
+
+[opinion]
+dsa_mch_flight = -15
+dsa_mch_legion_unmasked = 15
+dsa_mch_red_arrow_division = 10
+dsa_mch_toledo_reopened = -10
+dsa_mch_bargain_signed = 25
+dsa_mch_lake_suit = 10
+dsa_mch_council_seat = 10
+dsa_mch_windsor = 15
+dsa_mch_distillers_settled = 25
+dsa_mch_distillers_seized = -25
+dsa_mch_green_bay_signed = 25
+dsa_mch_green_bay_held = -10
+
+[loc]
+dsa_tt_mch_disputes = "Our claims are pressed through the §YDisputes§! decisions. No focus takes territory."
+dsa_tt_mch_offer_ohi = "Ohio decides whether to accept. If it does, the Toledo Strip is settled as by compact."
+dsa_tt_mch_offer_wsc = "Wisconsin decides whether to accept. If it does, the Green Bay dispute is settled as by compact."
+dsa_tt_mch_offer_can = "Canada decides whether to accept. If it does, the distillers' claims are settled."
+dsa_tt_mch_flint = "Changes how the §YSit-Down at Flint§! can end."
+dsa_tt_mch_injunction = "At §YFlint§!, keeping the peace costs no political power."
+dsa_tt_mch_fitzgerald_retires = "§YFrank D. Fitzgerald§! goes home to Grand Ledge."
+dsa_tt_mch_fitzgerald_exile = "§YFrank D. Fitzgerald§! leaves the state."
+dsa_tt_mch_ford = "§YHenry Ford§! is 72: the government's figurehead. Harry Bennett runs it."
+dsa_tt_mch_founds_council = "We found the §YGreat Lakes Council§! in Lansing. Wisconsin, Ohio and Indiana are each invited, and each decides."
+dsa_tt_mch_lasting = "§RNo focus removes this spirit.§!"
+dsa_tt_mch_service_stays = "§YThe Service Department§! stays: this government rests on it."
+dsa_mch_flight = "The flight from Detroit"
+dsa_mch_legion_unmasked = "Unmasked the Black Legion"
+dsa_mch_red_arrow_division = "The Red Arrow Division"
+dsa_mch_toledo_reopened = "Reopened the Toledo question"
+dsa_mch_bargain_signed = "The Frostbitten Bargain"
+dsa_mch_lake_suit = "The lake states' suit"
+dsa_mch_council_seat = "Michigan's seat on the Council"
+dsa_mch_windsor = "The Windsor crossing"
+dsa_mch_distillers_settled = "Settled the distillers' claims"
+dsa_mch_distillers_seized = "Seized the distillers' goods"
+dsa_mch_green_bay_signed = "Green Bay commission"
+dsa_mch_green_bay_held = "Held the Green Bay islands"
+
+# ============================================================== LANSING ====
+
+[[focus]]
+id = "dsa_mch_banks_broke_first"
+name = "The Banks Broke First"
+desc = "Governor Comstock closed every bank in Michigan on 14 February 1933, and the rest of the country followed within weeks. Detroit's banks never opened again, and the Union's money went with them. Lansing has governed on scrip and its own credit ever since; now it must govern as a nation."
+icon = "GFX_goal_generic_national_unity"
+x = 7
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 50
+add_stability = 0.05
+"""
+
+# ---- The People's Governor (democratic): Frank Murphy ----
+
+[[focus]]
+id = "dsa_mch_murphy_stays_in_detroit"
+name = "Murphy Stays in Detroit"
+desc = "Frank Murphy carried Detroit's relief on the city's own credit until the banks broke, and he never left the city. The Democrats want him for governor, and the auto towns want a governor who called Harry Bennett a brute."
+icon = "GFX_focus_ARG_alvears_democracy"
+x = 1
+y = 1
+cost = 7
+requires = ["dsa_mch_banks_broke_first"]
+exclusive = ["dsa_mch_ford_for_the_senate", "dsa_mch_lupps_legion", "dsa_mch_remember_the_hunger_march"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 20
+modifier = { factor = 3 has_government = democratic }
+"""
+reward = """
+add_popularity = { ideology = democratic popularity = 0.10 }
+dsa_movements_boost_democratic = yes
+dsa_mch_frank_murphy_arrives = yes
+"""
+
+[[focus]]
+id = "dsa_mch_mayors_unemployment_committee"
+name = "The Mayor's Unemployment Committee"
+desc = "Murphy's committee registered Detroit's unemployed by the hundred thousand and fed them on the city's money when no one else would. Make it the model for every county: a register, a soup line and a public works list."
+icon = "GFX_goal_generic_consumer_goods"
+x = 1
+y = 2
+requires = ["dsa_mch_murphy_stays_in_detroit"]
+filters = ["STABILITY"]
+ai = 10
+reward = """
+add_stability = 0.05
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_mch_judge_of_the_sweet_trial"
+name = "The Judge of the Sweet Trial"
+desc = "When a mob stoned Dr Ossian Sweet's new house in 1925, it was Judge Murphy who let Clarence Darrow put the mob on trial instead of the family. Black Detroit remembers. Enforce the civil rights law in the plants, the parks and the housing offices."
+icon = "GFX_focus_AST_department_of_aboriginal_affairs"
+x = 3
+y = 3
+requires = ["dsa_mch_mayors_unemployment_committee"]
+filters = ["STABILITY"]
+ai = 8
+reward = """
+add_to_variable = { var = dsa_mv_civil_rights value = 10 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_mch_couzens_programme"
+name = "Couzens's Programme"
+desc = "Senator Couzens made his fortune with Ford and spent his politics against the power companies and the rich. Public ownership of the utilities and a steep income tax: the Republicans call it confiscation, and the voters in Detroit call it overdue."
+icon = "GFX_focus_CHL_strengthen_the_central_bank"
+x = 1
+y = 3
+requires = ["dsa_mch_mayors_unemployment_committee"]
+filters = ["POLITICAL"]
+ai = 10
+reward = "add_ideas = dsa_mch_public_ownership_spirit"
+
+[[focus]]
+id = "dsa_mch_governor_murphy"
+name = "Governor Murphy"
+desc = "The voters turn Fitzgerald out by fifty thousand votes, and Frank Murphy takes the oath in Lansing with a Democratic House behind him. His first message is about the plants: no governor of his will send the Guard to clear them."
+icon = "GFX_focus_AFG_revive_the_1923_constitution"
+x = 1
+y = 4
+requires = ["dsa_mch_couzens_programme"]
+filters = ["POLITICAL", "STABILITY"]
+available = """
+OR = {
+	date > 1936.11.3
+	has_country_flag = dsa_mch_murphy_elected
+}
+OR = {
+	has_government = democratic
+	democratic > 0.5
+}
+"""
+ai = 20
+reward = """
+if = {
+	limit = { NOT = { has_government = democratic } }
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+}
+dsa_mch_frank_murphy_arrives = yes
+promote_character = dsa_mch_frank_murphy
+if = {
+	limit = { has_character = dsa_mch_frank_fitzgerald }
+	retire_character = dsa_mch_frank_fitzgerald
+}
+custom_effect_tooltip = dsa_tt_mch_fitzgerald_retires
+add_ideas = dsa_mch_peoples_governor_spirit
+"""
+
+[[focus]]
+id = "dsa_mch_van_wagoners_highways"
+name = "Van Wagoner's Highways"
+desc = "Murray Van Wagoner, the elected highway commissioner, is the one Democrat who kept his office through every swing. He has the plans for trunk lines from Detroit to Lansing and Flint; give him the money."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 1
+y = 5
+requires = ["dsa_mch_governor_murphy"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+every_owned_state = {
+	limit = { OR = { state = 1180 state = 393 state = 1181 } is_controlled_by = ROOT }
+	add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+}
+"""
+
+# ---- The Company State (non-aligned): Henry Ford and the Big Three ----
+
+[[focus]]
+id = "dsa_mch_ford_for_the_senate"
+name = "Ford for the Senate"
+desc = "Henry Ford came within seven thousand votes of the Senate in 1918, and he has despised bankers, unions and politicians in equal measure ever since. His friends say the men who built the plants should run the state that lives on them."
+icon = "GFX_goal_generic_political_pressure"
+x = 5
+y = 1
+cost = 7
+requires = ["dsa_mch_banks_broke_first"]
+exclusive = ["dsa_mch_murphy_stays_in_detroit", "dsa_mch_lupps_legion", "dsa_mch_remember_the_hunger_march"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 4
+modifier = { factor = 4 has_government = neutrality }
+"""
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.10 }
+dsa_movements_boost_neutrality = yes
+"""
+
+[[focus]]
+id = "dsa_mch_no_bankers_in_lansing"
+name = "No Bankers in Lansing"
+desc = "When the Guardian group failed in 1933, Ford refused to keep his deposits in it to save it, and Couzens never forgave him. Ford says the bankers broke Michigan and should have no say in how it is mended."
+icon = "GFX_focus_CHL_devalue_the_peso_export"
+x = 5
+y = 2
+requires = ["dsa_mch_ford_for_the_senate"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_political_power = 50
+add_to_variable = { var = dsa_mv_social_justice value = 5 }
+clamp_variable = { var = dsa_mv_social_justice min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_mch_big_three_council"
+name = "The Big Three's Council"
+desc = "Ford, General Motors and Chrysler employ more men than the state, and now they sit at its table. Knudsen and Edsel Ford write the production estimates; the legislature votes them."
+icon = "GFX_focus_IRQ_found_the_state_company_for_iron_and_steel"
+x = 5
+y = 3
+requires = ["dsa_mch_no_bankers_in_lansing"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = "add_ideas = dsa_mch_government_by_companies_spirit"
+
+[[focus]]
+id = "dsa_mch_bennetts_men"
+name = "Bennett's Men"
+desc = "Harry Bennett's servicemen keep the Rouge quiet with blackjacks and informers, and he fired into the Hunger March himself. The company state needs a police; Bennett offers his. Union men across the state learn to keep their membership cards at home."
+icon = "GFX_focus_generic_strike_at_democracy1"
+x = 5
+y = 4
+requires = ["dsa_mch_big_three_council"]
+filters = ["POLITICAL"]
+ai = 8
+reward = """
+dsa_mch_harry_bennett_arrives = yes
+add_political_power = 50
+add_stability = -0.05
+add_to_variable = { var = dsa_mv_industrial_unions value = -5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_mch_peninsular_state"
+name = "The Peninsular State"
+desc = "The legislature adjourns itself, and a council of the companies proclaims the Peninsular State with Henry Ford at its head. Ford speaks for it on the radio and at the Rouge; Bennett and the production men run it. Fitzgerald goes home to Grand Ledge."
+icon = "GFX_focus_mex_jefe_maximo"
+x = 5
+y = 5
+requires = ["dsa_mch_bennetts_men"]
+filters = ["POLITICAL"]
+available = """
+date > 1937.1.1
+OR = {
+	has_government = neutrality
+	neutrality > 0.3
+}
+"""
+ai = 8
+reward = """
+set_politics = { ruling_party = neutrality elections_allowed = no }
+dsa_mch_henry_ford_arrives = yes
+promote_character = dsa_mch_henry_ford
+custom_effect_tooltip = dsa_tt_mch_ford
+if = {
+	limit = { has_character = dsa_mch_frank_fitzgerald }
+	retire_character = dsa_mch_frank_fitzgerald
+}
+custom_effect_tooltip = dsa_tt_mch_fitzgerald_retires
+add_ideas = dsa_mch_peninsular_state_spirit
+custom_effect_tooltip = dsa_tt_mch_service_stays
+"""
+
+[[focus]]
+id = "dsa_mch_edsels_compromise"
+name = "Edsel's Compromise"
+desc = "Edsel Ford has been president of the company since 1918 and has been overruled by his father ever since. He wants a contract with the men and fewer of Bennett's spies, and for once the old man lets him try."
+icon = "GFX_focus_NOR_a_resurgent_labor_movement"
+x = 5
+y = 6
+requires = ["dsa_mch_peninsular_state"]
+filters = ["STABILITY"]
+ai = 8
+reward = """
+add_stability = 0.05
+add_political_power = 25
+add_to_variable = { var = dsa_mv_industrial_unions value = 3 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- Royal Oak's Corporate State (fascist): the Legion and the Christian Front, written critically ----
+
+[[focus]]
+id = "dsa_mch_lupps_legion"
+name = "Lupp's Legion"
+desc = "Arthur Lupp, a milk inspector in Highland Park, calls himself the Black Legion's major general for Michigan. His men swear to fight Catholics, Jews, Black people, immigrants and unions, and they have killed to prove it. They are recruiting in the plants."
+icon = "GFX_focus_generic_strike_at_democracy2"
+x = 9
+y = 1
+cost = 7
+requires = ["dsa_mch_banks_broke_first"]
+exclusive = ["dsa_mch_murphy_stays_in_detroit", "dsa_mch_ford_for_the_senate", "dsa_mch_remember_the_hunger_march"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 1
+modifier = { factor = 10 has_government = fascism }
+"""
+reward = """
+add_popularity = { ideology = fascism popularity = 0.10 }
+dsa_movements_boost_fascism = yes
+dsa_mch_arthur_lupp_arrives = yes
+"""
+
+[[focus]]
+id = "dsa_mch_highland_park_city_hall"
+name = "Highland Park's City Hall"
+desc = "The mayor of Highland Park took the oath, and so did a police chief and a councilman. Warrants go missing, and witnesses learn to forget. The Legion has learned that in Highland Park it is the law."
+icon = "GFX_focus_generic_strike_at_democracy3"
+x = 9
+y = 2
+requires = ["dsa_mch_lupps_legion"]
+exclusive = ["dsa_mch_unmask_the_legion"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_political_power = 50
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_mch_christian_front"
+name = "The Christian Front"
+desc = "Father Coughlin's paper prints the Protocols of the Elders of Zion, and his Sunday talks name the Jews as the bankers' agents. His followers form a Christian Front to picket the stores and the stations, and the Legion's men find them easy company."
+icon = "GFX_focus_CZE_unify_the_fascist_parties"
+x = 9
+y = 3
+requires = ["dsa_mch_highland_park_city_hall"]
+exclusive = ["dsa_mch_leave_him_to_his_archbishop"]
+filters = ["POLITICAL"]
+available = "date > 1938.1.1"
+ai = 5
+reward = """
+add_popularity = { ideology = fascism popularity = 0.10 }
+add_to_variable = { var = dsa_mv_social_justice value = -5 }
+clamp_variable = { var = dsa_mv_social_justice min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_far_right value = 10 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_mch_flight_from_detroit"
+name = "The Flight from Detroit"
+desc = "Boycotts, beatings and letters in the night. Jewish merchants close their shops on Twelfth Street, Black families leave Paradise Valley, and union men and foreign-born workers take the ferry to Windsor or the train east. The neighbours watch them come."
+icon = "GFX_focus_ITA_generic_fascist_workers"
+x = 9
+y = 4
+requires = ["dsa_mch_christian_front"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_stability = -0.05
+add_ideas = dsa_mch_flight_from_detroit_spirit
+custom_effect_tooltip = dsa_tt_mch_lasting
+every_country = {
+	limit = { OR = { tag = OHI tag = ILL tag = NYK tag = CAN } }
+	add_opinion_modifier = { target = ROOT modifier = dsa_mch_flight }
+}
+"""
+
+[[focus]]
+id = "dsa_mch_christian_corporate_state"
+name = "The Christian Corporate State"
+desc = "Bennett's servicemen and the Legion's chapters take the statehouse and the armouries in one night, and a Christian Corporate State is proclaimed on Father Coughlin's programme. Coughlin blesses it from Royal Oak; Harry Bennett governs it. Fitzgerald is turned out of Lansing."
+icon = "GFX_focus_CHL_mobilize_the_veteran_legionaries"
+x = 9
+y = 5
+requires = ["dsa_mch_flight_from_detroit"]
+filters = ["POLITICAL"]
+available = """
+OR = {
+	has_government = fascism
+	fascism > 0.3
+}
+"""
+ai = 5
+reward = """
+set_politics = { ruling_party = fascism elections_allowed = no }
+dsa_mch_harry_bennett_arrives = yes
+promote_character = dsa_mch_harry_bennett
+if = {
+	limit = { has_character = dsa_mch_frank_fitzgerald }
+	retire_character = dsa_mch_frank_fitzgerald
+}
+custom_effect_tooltip = dsa_tt_mch_fitzgerald_retires
+add_ideas = dsa_mch_corporate_state_spirit
+custom_effect_tooltip = dsa_tt_mch_service_stays
+"""
+
+[[focus]]
+id = "dsa_mch_servicemen_in_uniform"
+name = "The Servicemen in Uniform"
+desc = "Bennett puts his boxers and river toughs into uniform and calls them the state's militia. They drill on the Rouge's parade ground, and the Guard's officers who object are retired."
+icon = "GFX_focus_generic_military_dictatorship"
+x = 9
+y = 6
+requires = ["dsa_mch_christian_corporate_state"]
+filters = ["ARMY_XP", "MANPOWER"]
+ai = 5
+reward = """
+army_experience = 20
+add_manpower = 2000
+add_stability = -0.05
+"""
+
+# ---- The Plant Committees (communist): Weinstone and the councils ----
+
+[[focus]]
+id = "dsa_mch_remember_the_hunger_march"
+name = "Remember the Hunger March"
+desc = "Joseph York, Kalman Leny, Joseph DeBlasio and Joseph Bussell, who was sixteen, were shot dead at the Rouge gates in March 1932, and Curtis Williams died of his wounds. No policeman or serviceman was charged. Sixty thousand followed the coffins, and the councils have not forgotten."
+icon = "GFX_focus_generic_red_flags"
+x = 13
+y = 1
+cost = 7
+requires = ["dsa_mch_banks_broke_first"]
+exclusive = ["dsa_mch_murphy_stays_in_detroit", "dsa_mch_ford_for_the_senate", "dsa_mch_lupps_legion"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 3
+modifier = { factor = 5 has_government = communism }
+"""
+reward = """
+add_popularity = { ideology = communism popularity = 0.05 }
+dsa_movements_boost_communism = yes
+"""
+
+[[focus]]
+id = "dsa_mch_unemployed_councils"
+name = "The Unemployed Councils"
+desc = "The councils that marched on the Rouge still meet in every auto town: they stop evictions, carry furniture back into houses and argue with the relief offices. Their organisers know the plants, and the plants know them."
+icon = "GFX_focus_ITA_workers_unions"
+x = 13
+y = 2
+requires = ["dsa_mch_remember_the_hunger_march"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.05 }
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_mch_every_plant_a_fort"
+name = "Every Plant a Fort"
+desc = "A plant the men sit down in cannot be emptied without killing them, and no governor wants that on his name. The councils teach the trick in Flint, in Detroit and in Pontiac: stop the line, bar the gates, and hold."
+icon = "GFX_focus_FIN_finnish_federation_of_trade_unions"
+x = 13
+y = 3
+requires = ["dsa_mch_unemployed_councils"]
+filters = ["POLITICAL"]
+available = "date > 1937.1.1"
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.10 }
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_mch_weinstones_district"
+name = "Weinstone's District"
+desc = "William Weinstone, sent from New York to run the party's Michigan district, has put a party member in every union local that will have one. Maurice Sugar, the labour lawyer who ran for judge with the party's votes, now sits in his meetings."
+icon = "GFX_focus_GER_proletarian_dictatorship"
+x = 13
+y = 4
+requires = ["dsa_mch_every_plant_a_fort"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.10 }
+dsa_mch_maurice_sugar_arrives = yes
+"""
+
+[[focus]]
+id = "dsa_mch_workers_republic"
+name = "The Michigan Workers' Republic"
+desc = "The plants go out together, the Guard will not march on them, and the committees take Lansing. Weinstone's council proclaims the Michigan Workers' Republic. Fitzgerald leaves the state for Ohio."
+icon = "GFX_focus_generic_red_flags"
+x = 13
+y = 5
+requires = ["dsa_mch_weinstones_district"]
+filters = ["POLITICAL"]
+available = """
+date > 1938.1.1
+OR = {
+	has_government = communism
+	communism > 0.3
+}
+"""
+ai = 5
+reward = """
+set_politics = { ruling_party = communism elections_allowed = no }
+dsa_mch_william_weinstone_arrives = yes
+promote_character = dsa_mch_william_weinstone
+if = {
+	limit = { has_character = dsa_mch_frank_fitzgerald }
+	retire_character = dsa_mch_frank_fitzgerald
+}
+custom_effect_tooltip = dsa_tt_mch_fitzgerald_exile
+"""
+
+[[focus]]
+id = "dsa_mch_committees_run_the_rouge"
+name = "The Committees Run the Rouge"
+desc = "The Rouge, Fisher Body, Dodge Main and Packard pass to their plant committees. Bennett's servicemen are disarmed at the gates, and the managers and some of the engineers cross the river to Windsor."
+icon = "GFX_focus_NOR_a_resurgent_labor_movement"
+x = 13
+y = 6
+requires = ["dsa_mch_workers_republic"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+add_ideas = dsa_workers_commonwealth_spirit
+add_stability = -0.05
+"""
+
+# ============================================================== THE GRAND LEDGE ADMINISTRATOR ====
+
+[[focus]]
+id = "dsa_mch_grand_ledge_administrator"
+name = "The Grand Ledge Administrator"
+desc = "Frank Fitzgerald of Grand Ledge was a deputy secretary of state before he was a governor, and he governs like one: by ledger, by circular and by the book. He means to leave the state solvent, whatever else becomes of it."
+icon = "GFX_goal_generic_political_pressure"
+x = 18
+y = 1
+requires = ["dsa_mch_banks_broke_first"]
+filters = ["POLITICAL"]
+ai = 10
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_mch_balance_the_budget"
+name = "Balance the Budget"
+desc = "No appropriation without the revenue to meet it, and no scrip printed against hope. The bondholders in Grand Rapids approve; the relief offices in Flint and Hamtramck count what is left."
+icon = "GFX_focus_CHL_strengthen_the_central_bank"
+x = 16
+y = 2
+requires = ["dsa_mch_grand_ledge_administrator"]
+filters = ["POLITICAL"]
+ai = 10
+reward = "add_ideas = dsa_mch_balanced_ledger_spirit"
+
+[[focus]]
+id = "dsa_mch_consolidate_the_agencies"
+name = "Consolidate the Agencies"
+desc = "Boards and commissions have multiplied in Lansing since the war, each with its own clerks and its own friends in the legislature. Fold them into the departments and send the clerks home."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 18
+y = 2
+requires = ["dsa_mch_grand_ledge_administrator"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 10
+reward = """
+add_political_power = 50
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_mch_sales_tax_relief"
+name = "Sales Tax Relief"
+desc = "The farmers and the factories pay the sales tax on what they sell to each other, and both say it is ruining them. Exempt their sales, and find the money somewhere else."
+icon = "GFX_focus_DEN_schleswigian_farmers"
+x = 20
+y = 2
+requires = ["dsa_mch_grand_ledge_administrator"]
+filters = ["STABILITY"]
+ai = 10
+reward = """
+add_stability = 0.03
+add_political_power = -25
+"""
+
+[[focus]]
+id = "dsa_mch_vandenbergs_neutrality"
+name = "Vandenberg's Neutrality"
+desc = "Senator Vandenberg of Grand Rapids says Michigan's quarrel is with nobody, and that the surest way to keep the plants open is to keep the state out of other people's wars. The Republicans agree; the Guard's officers grumble."
+icon = "GFX_goal_generic_neutrality_focus"
+x = 18
+y = 3
+requires = ["dsa_mch_consolidate_the_agencies"]
+filters = ["STABILITY"]
+ai = 8
+reward = """
+add_stability = 0.03
+add_war_support = -0.03
+"""
+
+# ============================================================== ROYAL OAK AND HIGHLAND PARK ====
+
+[[focus]]
+id = "dsa_mch_shrine_of_the_little_flower"
+name = "The Shrine of the Little Flower"
+desc = "Every Sunday afternoon Father Coughlin speaks from his church at Royal Oak to millions of listeners, against the bankers, the gold men and the Communists. The letters come by the sackful. No government in Lansing can pretend he is not there."
+icon = "GFX_focus_generic_radio_communication"
+x = 25
+y = 0
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_political_power = 25
+add_to_variable = { var = dsa_mv_social_justice value = 5 }
+clamp_variable = { var = dsa_mv_social_justice min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_mch_national_union"
+name = "The National Union"
+desc = "The National Union for Social Justice has members in every Catholic parish of the state and a programme of money reform, public ownership of the great industries and protection for labour. Lansing can work with it, for now."
+icon = "GFX_goal_generic_propaganda"
+x = 23
+y = 1
+requires = ["dsa_mch_shrine_of_the_little_flower"]
+filters = ["STABILITY"]
+ai = 10
+reward = """
+add_stability = 0.03
+add_to_variable = { var = dsa_mv_social_justice value = 5 }
+clamp_variable = { var = dsa_mv_social_justice min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_mch_leave_him_to_his_archbishop"
+name = "Leave Him to His Archbishop"
+desc = "Bishop Gallagher, who protected Coughlin from every critic, is dead. Detroit has an archbishop now, Edward Mooney, who reads the scripts before they are broadcast. Lansing says nothing and lets the Church rein in its priest."
+icon = "GFX_goal_generic_intelligence_exchange"
+x = 22
+y = 2
+requires = ["dsa_mch_national_union"]
+exclusive = ["dsa_mch_protect_the_priest", "dsa_mch_christian_front"]
+filters = ["STABILITY"]
+available = "date > 1937.1.1"
+ai = 10
+reward = """
+add_stability = 0.03
+add_to_variable = { var = dsa_mv_social_justice value = -10 }
+clamp_variable = { var = dsa_mv_social_justice min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_far_right value = -5 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_mch_protect_the_priest"
+name = "No Government Silences a Priest"
+desc = "Coughlin's followers ask Lansing to guarantee his broadcasts against the stations, the bishops and anyone else. The government gives its word, and the priest gives it his audience."
+icon = "GFX_goal_generic_political_pressure"
+x = 24
+y = 2
+requires = ["dsa_mch_national_union"]
+exclusive = ["dsa_mch_leave_him_to_his_archbishop"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_political_power = 50
+add_to_variable = { var = dsa_mv_social_justice value = 10 }
+clamp_variable = { var = dsa_mv_social_justice min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_far_right value = 5 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_mch_unmask_the_legion"
+name = "Unmask the Legion"
+desc = "Duncan McCrea, the Wayne County prosecutor, has the Legion's oath, its rolls and a gunman who talks. Give him the State Police, the grand juries and the money, and let the Legion's victims see its members in the dock."
+icon = "GFX_goal_generic_intelligence_exchange"
+x = 27
+y = 1
+requires = ["dsa_mch_shrine_of_the_little_flower"]
+exclusive = ["dsa_mch_highland_park_city_hall"]
+filters = ["STABILITY"]
+bypass = "NOT = { has_idea = dsa_mch_hooded_men_spirit }"
+ai = 10
+reward = """
+add_political_power = -50
+if = {
+	limit = { country_exists = OHI }
+	OHI = { add_opinion_modifier = { target = ROOT modifier = dsa_mch_legion_unmasked } }
+}
+"""
+
+[[focus]]
+id = "dsa_mch_purge_highland_park"
+name = "Purge Highland Park"
+desc = "Mayor Markland, a police chief and a councilman swore the Legion's oath. Remove them, open the police forces' rolls to the prosecutor, and dismiss every officer whose name is on the Legion's."
+icon = "GFX_focus_ARG_alvears_democracy"
+x = 27
+y = 2
+requires = ["dsa_mch_unmask_the_legion"]
+filters = ["STABILITY"]
+ai = 8
+reward = """
+add_stability = 0.05
+add_political_power = -25
+add_to_variable = { var = dsa_mv_far_right value = -5 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ============================================================== THE SIT-DOWN ====
+
+[[focus]]
+id = "dsa_mch_the_sit_down"
+name = "The Sit-Down"
+desc = "No Wagner Act, no labour board and no Secretary of Labor stand between the auto workers and the companies: only Lansing. The new union says it will sit down in the plants until they are recognised. Every governor of Michigan will be judged by what he does then."
+icon = "GFX_focus_ITA_workers_unions"
+x = 33
+y = 0
+filters = ["POLITICAL"]
+ai = 15
+reward = """
+add_political_power = 25
+custom_effect_tooltip = dsa_tt_mch_flint
+"""
+
+[[focus]]
+id = "dsa_mch_local_174"
+name = "Local 174"
+desc = "Walter Reuther's west side local had two hundred members until the Kelsey-Hayes wheel plant sat down and won. Now it signs men up by the thousand, and the other locals want to know how it was done."
+icon = "GFX_focus_FIN_finnish_federation_of_trade_unions"
+x = 31
+y = 1
+requires = ["dsa_mch_the_sit_down"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_political_power = 25
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_mch_open_the_upgrading_lists"
+name = "Open the Upgrading Lists"
+desc = "Black workers sweep the floors and work the foundries, and the skilled lines are kept white by custom and by the foremen. Order the plants to upgrade by seniority. White men will walk out over it, and the plants will need every hand they can get."
+icon = "GFX_focus_AST_department_of_aboriginal_affairs"
+x = 33
+y = 1
+requires = ["dsa_mch_the_sit_down"]
+filters = ["MANPOWER", "STABILITY"]
+ai = 6
+reward = """
+add_ideas = dsa_mch_open_lines_spirit
+add_to_variable = { var = dsa_mv_civil_rights value = 10 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_mch_judge_blacks_shares"
+name = "Judge Black's Shares"
+desc = "Judge Edward Black of Genesee County granted General Motors its injunction against the sit-downers, and it turns out he owns more than three thousand of its shares. Publish the shareholding, and the injunction is worth nothing."
+icon = "GFX_goal_generic_scientific_exchange"
+x = 35
+y = 1
+requires = ["dsa_mch_the_sit_down"]
+filters = ["STABILITY"]
+ai = 8
+reward = """
+add_stability = 0.03
+add_political_power = -25
+set_country_flag = dsa_mch_injunction_discredited
+custom_effect_tooltip = dsa_tt_mch_injunction
+"""
+
+[[focus]]
+id = "dsa_mch_guard_between_the_sides"
+name = "The Guard Between the Sides"
+desc = "The Guard goes to Flint to keep the peace, not to clear the plants. Lansing recognises the union by statute and makes General Motors bargain with it. The companies say the state has handed the plants to the agitators; the men walk out with their heads up and go back to work."
+icon = "GFX_focus_BRA_national_guard"
+x = 30
+y = 2
+requires = ["dsa_mch_the_sit_down"]
+exclusive = ["dsa_mch_companies_way", "dsa_mch_plant_committees"]
+filters = ["STABILITY", "MANPOWER"]
+ai = 15
+reward = """
+add_ideas = dsa_mch_flint_settlement_spirit
+add_to_variable = { var = dsa_mv_industrial_unions value = 10 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+dsa_mch_homer_martin_arrives = yes
+custom_effect_tooltip = dsa_tt_mch_flint
+"""
+
+[[focus]]
+id = "dsa_mch_companies_way"
+name = "The Companies' Way"
+desc = "Sloan will not sign, Knudsen will not sign, and Ford's men are waiting at the Rouge. The state lets the companies run their plants on their own terms and enforces their injunctions. The lines start again; the men who run them remember."
+icon = "GFX_focus_IRQ_found_the_state_company_for_iron_and_steel"
+x = 33
+y = 2
+requires = ["dsa_mch_the_sit_down"]
+exclusive = ["dsa_mch_guard_between_the_sides", "dsa_mch_plant_committees"]
+filters = ["INDUSTRY"]
+ai = 6
+reward = """
+add_ideas = dsa_mch_open_shop_spirit
+add_to_variable = { var = dsa_mv_industrial_unions value = -5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_business_federation value = 5 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+custom_effect_tooltip = dsa_tt_mch_flint
+"""
+
+[[focus]]
+id = "dsa_mch_plant_committees"
+name = "The Plant Committees"
+desc = "Lansing will neither clear the plants nor settle for the companies. The committees inside Fisher Body and Chevrolet No. 4 begin to run the lines themselves, and the councils say this is how it starts."
+icon = "GFX_focus_generic_red_flags"
+x = 36
+y = 2
+requires = ["dsa_mch_the_sit_down"]
+exclusive = ["dsa_mch_guard_between_the_sides", "dsa_mch_companies_way"]
+filters = ["POLITICAL"]
+ai = 3
+reward = """
+add_popularity = { ideology = communism popularity = 0.10 }
+add_stability = -0.05
+add_to_variable = { var = dsa_mv_industrial_unions value = 10 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+custom_effect_tooltip = dsa_tt_mch_flint
+"""
+
+[[focus]]
+id = "dsa_mch_settle_with_chrysler"
+name = "Settle with Chrysler"
+desc = "Dodge Main and the Chrysler plants sat down after Flint, and Walter Chrysler would rather sign than fight the state. A contract on the Flint terms, and the second of the Big Three is settled."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 30
+y = 3
+requires = ["dsa_mch_guard_between_the_sides"]
+filters = ["STABILITY"]
+available = "date > 1937.3.1"
+ai = 10
+reward = """
+add_stability = 0.03
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_mch_ford_signs"
+name = "Ford Signs"
+desc = "The Rouge is the last plant in Michigan without a contract, and Bennett's servicemen are its only answer. Close the Service Department's licence, put the State Police at the gates and hold the election in the plant. Ford signs, swearing."
+icon = "GFX_goal_generic_trade"
+x = 33
+y = 3
+requires_any = ["dsa_mch_guard_between_the_sides", "dsa_mch_plant_committees"]
+filters = ["STABILITY"]
+available = "date > 1939.1.1"
+ai = 10
+reward = """
+add_political_power = -100
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ============================================================== THE MOTOR CITY ====
+
+[[focus]]
+id = "dsa_mch_knudsens_production_office"
+name = "Knudsen's Production Office"
+desc = "William Knudsen runs every General Motors plant on the continent and knows to the hour how long it takes to retool a line. Give him an office in Lansing and the list of what the state will need."
+icon = "GFX_goal_generic_production"
+x = 53
+y = 4
+requires = ["dsa_reopen_the_mills"]
+filters = ["INDUSTRY"]
+ai = 12
+reward = """
+swap_ideas = { remove_idea = dsa_mch_arsenal_in_waiting_spirit add_idea = dsa_mch_arsenal_awake_spirit }
+"""
+
+[[focus]]
+id = "dsa_mch_river_rouge"
+name = "The River Rouge"
+desc = "Iron ore comes in by ship at one end of the Rouge and finished cars leave by rail at the other. Its blast furnaces and rolling mills stand half cold; light them."
+icon = "GFX_focus_IRQ_found_the_state_company_for_iron_and_steel"
+x = 55
+y = 4
+requires = ["dsa_reopen_the_mills"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+if = {
+	limit = { 1180 = { is_owned_and_controlled_by = ROOT } }
+	1180 = { add_resource = { type = steel amount = 4 } }
+}
+"""
+
+[[focus]]
+id = "dsa_mch_dows_magnesium"
+name = "Dow's Magnesium"
+desc = "Willard Dow's works at Midland pump brine from beneath the town and draw bromine and magnesium out of it. Magnesium is lighter than aluminium and an aeroplane can be built of it; build the cells."
+icon = "GFX_focus_CONGO_bakwanga_mine"
+x = 57
+y = 4
+requires = ["dsa_reopen_the_mills"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+if = {
+	limit = { 1181 = { is_owned_and_controlled_by = ROOT } }
+	1181 = { add_resource = { type = aluminium amount = 4 } }
+}
+"""
+
+[[focus]]
+id = "dsa_mch_packards_engines"
+name = "Packard's Engines"
+desc = "Jesse Vincent's engineers at Packard designed the Liberty engine in the last war. The great plant on East Grand Boulevard can build aero-engines again, if the state places the order."
+icon = "GFX_focus_generic_aircraft_production"
+x = 59
+y = 4
+requires = ["dsa_state_university_research"]
+filters = ["RESEARCH"]
+ai = 10
+reward = "add_tech_bonus = { name = dsa_mch_packard bonus = 1.0 uses = 1 category = air_equipment }"
+
+[[focus]]
+id = "dsa_mch_detroit_tank_arsenal"
+name = "The Detroit Tank Arsenal"
+desc = "Albert Kahn can draw a plant in a week and Chrysler can run it. Build a tank arsenal in the fields north of Detroit, the first plant on the continent laid out to build tanks the way the city builds cars."
+icon = "GFX_goal_generic_army_motorized"
+x = 53
+y = 5
+requires = ["dsa_mch_knudsens_production_office"]
+filters = ["RESEARCH"]
+available = "date > 1940.1.1"
+ai = 10
+reward = "add_tech_bonus = { name = dsa_mch_tank_arsenal bonus = 1.0 uses = 1 category = armor }"
+
+[[focus]]
+id = "dsa_mch_dows_styrene"
+name = "Dow's Styrene"
+desc = "Dow's chemists make styrene, and styrene is half of a synthetic rubber. No one else on the continent makes it in quantity; build the plant before the rubber ships stop coming."
+icon = "GFX_goal_generic_oil_refinery"
+x = 57
+y = 5
+requires = ["dsa_mch_dows_magnesium"]
+filters = ["RESEARCH"]
+available = "date > 1939.1.1"
+ai = 10
+reward = "add_tech_bonus = { name = dsa_mch_styrene bonus = 1.0 uses = 1 category = cat_synth_rubber }"
+
+[[focus]]
+id = "dsa_mch_willow_run"
+name = "Willow Run"
+desc = "Ford's engineers say they can build a bomber an hour if they are given a plant big enough. Sorensen has drawn it on a napkin: a mile-long line in the farmland near Ypsilanti."
+icon = "GFX_goal_generic_construct_mil_factory"
+x = 59
+y = 5
+requires = ["dsa_mch_packards_engines"]
+filters = ["INDUSTRY", "AIR_XP"]
+available = "date > 1940.1.1"
+ai = 10
+reward = """
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = arms_factory size > 0 } }
+	add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+}
+air_experience = 10
+"""
+
+# ============================================================== TWO PENINSULAS ====
+
+[[focus]]
+id = "dsa_mch_two_peninsulas"
+name = "Two Peninsulas"
+desc = "The Upper Peninsula is joined to the rest of Michigan only by the ferries across the Straits, and it has always felt governed from a distant Lansing. Its mines are shut and its young men gone. Lansing must decide what the north is for."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 63
+y = 0
+filters = ["INDUSTRY"]
+ai = 10
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_mch_soo_locks"
+name = "The Soo Locks"
+desc = "Every ton of ore from Lake Superior passes through the locks at Sault Ste. Marie, and Fort Brady was built to guard them. Its garrison has gone; put the Guard in its barracks and dig in on the St Marys."
+icon = "GFX_goal_generic_fortify_city"
+x = 61
+y = 1
+requires = ["dsa_mch_two_peninsulas"]
+filters = ["WAR_SUPPORT"]
+ai = 10
+reward = """
+if = {
+	limit = { 1090 = { is_owned_and_controlled_by = ROOT } }
+	1090 = { add_building_construction = { type = bunker level = 2 province = 5205 instant_build = yes } }
+}
+add_war_support = 0.03
+"""
+
+[[focus]]
+id = "dsa_mch_iron_ranges"
+name = "The Iron Ranges"
+desc = "The Marquette, Menominee and Gogebic ranges were the continent's largest source of ore before the Mesabi, and the ore docks at Marquette and Escanaba still stand. Reopen the shafts."
+icon = "GFX_goal_generic_construction"
+x = 63
+y = 1
+requires = ["dsa_mch_two_peninsulas"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+if = {
+	limit = { 1090 = { is_owned_and_controlled_by = ROOT } }
+	1090 = { add_resource = { type = steel amount = 6 } }
+}
+"""
+
+[[focus]]
+id = "dsa_mch_copper_country"
+name = "The Copper Country"
+desc = "Calumet and Hecla, Quincy and Copper Range dug two hundred and sixty million pounds of copper out of the Keweenaw in 1916, and shut when the price fell. The shafts can be pumped dry and the mills reopened."
+icon = "GFX_focus_CONGO_bakwanga_mine"
+x = 65
+y = 1
+requires = ["dsa_mch_two_peninsulas"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+if = {
+	limit = { 1090 = { is_owned_and_controlled_by = ROOT } }
+	1090 = { add_extra_state_shared_building_slots = 1 }
+}
+"""
+
+[[focus]]
+id = "dsa_mch_police_the_ranges"
+name = "Police the Ranges"
+desc = "The State Police did strike duty in the iron country before they did anything else. Send them north again to keep the mines working and the Superior talk quiet."
+icon = "GFX_focus_AFG_border_guards"
+x = 63
+y = 2
+requires = ["dsa_mch_iron_ranges"]
+exclusive = ["dsa_mch_invest_in_the_north"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_political_power = 50
+add_stability = -0.03
+add_to_variable = { var = dsa_mv_industrial_unions value = -3 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_mch_invest_in_the_north"
+name = "Invest in the North"
+desc = "Roads, ferries and a share of the state's money for the mine towns. The men who talk of a State of Superior want to be governed from Lansing as though Lansing knew they were there."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 65
+y = 2
+requires = ["dsa_mch_copper_country"]
+exclusive = ["dsa_mch_police_the_ranges"]
+filters = ["STABILITY"]
+ai = 10
+reward = """
+add_political_power = -75
+add_stability = 0.03
+if = {
+	limit = { 1090 = { is_owned_and_controlled_by = ROOT } }
+	1090 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+"""
+
+# ============================================================== SELFRIDGE FIELD ====
+
+[[focus]]
+id = "dsa_mch_first_pursuit_group"
+name = "The 1st Pursuit Group"
+desc = "The Army's best fighter group is at Selfridge Field, and its commander, Lieutenant Colonel Ralph Royce, was born in Marquette. No one in Washington pays its pilots now. Michigan will."
+icon = "GFX_goal_generic_air_fighter"
+x = 82
+y = 1
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["AIR_XP"]
+ai = 15
+reward = "air_experience = 25"
+
+[[focus]]
+id = "dsa_mch_arctic_patrol"
+name = "The Arctic Patrol"
+desc = "In January 1930 Royce led the group's pursuit ships from Selfridge to Spokane and back through blizzards, and won the Mackay Trophy for it. Teach every squadron to fly in that weather."
+icon = "GFX_focus_generic_air_research_boost"
+x = 80
+y = 2
+requires = ["dsa_mch_first_pursuit_group"]
+filters = ["RESEARCH", "AIR_XP"]
+ai = 10
+reward = "add_tech_bonus = { name = dsa_mch_arctic_patrol bonus = 1.0 uses = 1 category = air_doctrine }"
+
+[[focus]]
+id = "dsa_mch_grosse_ile"
+name = "Grosse Ile"
+desc = "The Naval Reserve's air station on Grosse Ile has seaplane ramps and an airship hangar, and a runway that can be lengthened. Give the pursuit squadrons a second home on the river."
+icon = "GFX_goal_generic_build_airforce"
+x = 82
+y = 2
+requires = ["dsa_mch_first_pursuit_group"]
+filters = ["AIR_XP"]
+ai = 10
+reward = """
+if = {
+	limit = { 1180 = { is_owned_and_controlled_by = ROOT } }
+	1180 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_mch_107th_observation_squadron"
+name = "The 107th Observation Squadron"
+desc = "The Guard's own squadron flies old Douglas biplanes from Wayne County Airport. Its pilots know the state from the air; make them the eyes of the Red Arrow."
+icon = "GFX_focus_AST_no1_flying_training_school"
+x = 84
+y = 2
+requires = ["dsa_mch_first_pursuit_group"]
+filters = ["AIR_XP"]
+ai = 8
+reward = "air_experience = 10"
+
+[[focus]]
+id = "dsa_mch_new_pursuit_ships"
+name = "The New Pursuit Ships"
+desc = "The P-26s at Selfridge are already old. Seversky's new monoplane pursuit ship has a closed cockpit and retracting wheels; buy the design and build it in Detroit."
+icon = "GFX_goal_generic_air_fighter"
+x = 80
+y = 3
+requires = ["dsa_mch_arctic_patrol"]
+filters = ["RESEARCH"]
+available = "date > 1937.12.1"
+ai = 10
+reward = "add_tech_bonus = { name = dsa_mch_pursuit_ships bonus = 1.0 uses = 1 category = light_fighter }"
+
+# ============================================================== THE RED ARROW ====
+
+[[focus]]
+id = "dsa_mch_camp_grayling"
+name = "Camp Grayling"
+desc = "The Guard has trained at Grayling every summer since the war, and the state added forty-five square miles of forest to its ranges in 1934. Open it all year round."
+icon = "GFX_goal_generic_allies_build_infantry"
+x = 88
+y = 1
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["ARMY_XP"]
+ai = 15
+reward = """
+army_experience = 15
+add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 producer = MCH }
+"""
+
+[[focus]]
+id = "dsa_mch_red_arrow"
+name = "The Red Arrow"
+desc = "The 32nd Division belongs half to Michigan and half to Wisconsin, and its headquarters is in Lansing. Keep it whole across the lake: one division, two states, the arrow that pierced every line in France."
+icon = "GFX_goal_generic_military_deal"
+x = 86
+y = 2
+requires = ["dsa_mch_camp_grayling"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = """
+army_experience = 10
+if = {
+	limit = { country_exists = WSC }
+	WSC = { add_opinion_modifier = { target = ROOT modifier = dsa_mch_red_arrow_division } }
+}
+"""
+
+[[focus]]
+id = "dsa_mch_camp_custer"
+name = "Camp Custer"
+desc = "Camp Custer was built for thirty-five thousand men in 1917 and has held reserve officers' summer camps since. Fill its barracks with the men the plants laid off."
+icon = "GFX_goal_generic_position_armies"
+x = 88
+y = 2
+requires = ["dsa_mch_camp_grayling"]
+filters = ["MANPOWER", "ARMY_XP"]
+ai = 10
+reward = """
+add_manpower = 2000
+army_experience = 10
+"""
+
+[[focus]]
+id = "dsa_mch_polar_bears"
+name = "The Polar Bears"
+desc = "The Michigan men trained at Custer in 1918 were sent to fight the Bolsheviks in the snow of north Russia, and came home calling themselves the Polar Bears. Their officers can teach the army to fight in a winter like Michigan's."
+icon = "GFX_goal_generic_army_doctrines"
+x = 90
+y = 2
+requires = ["dsa_mch_camp_grayling"]
+filters = ["RESEARCH"]
+ai = 10
+reward = "add_tech_bonus = { name = dsa_mch_polar_bears bonus = 1.0 uses = 1 category = land_doctrine }"
+
+[[focus]]
+id = "dsa_mch_wolverine_field_army"
+name = "The Wolverine Field Army"
+desc = "Half a Guard division is not an army. Raise Michigan's regiments to full strength, form a second division behind them under the old Wolverine name, and give the state an army that can hold the river and the Straits."
+icon = "GFX_goal_generic_position_armies"
+x = 88
+y = 3
+requires = ["dsa_mch_camp_custer"]
+filters = ["ARMY_XP", "MANPOWER"]
+available = "date > 1939.1.1"
+ai = 10
+reward = """
+add_manpower = 5000
+army_experience = 25
+"""
+
+# ============================================================== TUEBOR ====
+
+[[focus]]
+id = "dsa_mch_tuebor"
+name = "Tuebor"
+desc = "\"I will defend\", says the shield on the state's flag. Michigan has a river frontier with Canada, a land line with Ohio and Indiana, and a lake with Wisconsin; it has never had to defend any of them alone."
+icon = "GFX_goal_generic_defence"
+x = 115
+y = 1
+requires = ["dsa_a_sovereign_state"]
+filters = ["WAR_SUPPORT"]
+ai = 15
+reward = """
+add_political_power = 25
+add_war_support = 0.03
+"""
+
+[[focus]]
+id = "dsa_mch_reopen_the_toledo_question"
+name = "Reopen the Toledo Question"
+desc = "Stevens T. Mason put a thousand militia in the field to hold Toledo in 1835, and Congress made Michigan give it up to be admitted. There is no Congress now. The Maumee was Michigan's before it was Ohio's."
+icon = "GFX_goal_generic_more_territorial_claims"
+x = 110
+y = 2
+requires = ["dsa_mch_tuebor"]
+exclusive = ["dsa_mch_frostbitten_bargain"]
+filters = ["WAR_SUPPORT"]
+available = "NOT = { has_global_flag = dsa_dsp_toledo_strip_settled }"
+ai_raw = """
+base = 5
+modifier = { factor = 3 has_country_flag = dsa_agenda_expand }
+"""
+reward = """
+add_war_support = 0.05
+army_experience = 5
+if = {
+	limit = { country_exists = OHI }
+	OHI = { add_opinion_modifier = { target = ROOT modifier = dsa_mch_toledo_reopened } }
+}
+custom_effect_tooltip = dsa_tt_mch_disputes
+"""
+
+[[focus]]
+id = "dsa_mch_frostbitten_bargain"
+name = "The Frostbitten Bargain"
+desc = "Michigan gave up Toledo in 1836 for the western Upper Peninsula, and the copper and iron under it have paid for the bargain many times over. Offer Columbus a commission to draw the line through the lake, and close the quarrel for a generation."
+icon = "GFX_goal_generic_improve_relations"
+x = 112
+y = 2
+requires = ["dsa_mch_tuebor"]
+exclusive = ["dsa_mch_reopen_the_toledo_question"]
+filters = ["POLITICAL"]
+available = "country_exists = OHI"
+bypass = "has_global_flag = dsa_dsp_toledo_strip_settled"
+ai = 10
+reward = """
+OHI = { country_event = { id = dsa_mch.7 days = 1 } }
+custom_effect_tooltip = dsa_tt_mch_offer_ohi
+"""
+
+[[focus]]
+id = "dsa_mch_lake_states_suit"
+name = "The Lake States' Suit"
+desc = "Chicago draws Lake Michigan down its drainage canal to carry its sewage to the Mississippi, and every lake below it falls. Michigan sued it with the other lake states and won; no court will enforce the decree now. Stand with the lake states and with Ontario."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 115
+y = 2
+requires = ["dsa_mch_tuebor"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+every_country = {
+	limit = { OR = { tag = WSC tag = MIN tag = OHI tag = PEN tag = NYK tag = CAN } }
+	add_opinion_modifier = { target = ROOT modifier = dsa_mch_lake_suit }
+}
+"""
+
+[[focus]]
+id = "dsa_mch_windsor_crossing"
+name = "The Windsor Crossing"
+desc = "The Ambassador Bridge and the tunnel carry Detroit's workers and parts to Windsor's branch plants and back every day. Keep the crossing open whatever Ottawa and Lansing say to each other."
+icon = "GFX_goal_generic_trade"
+x = 118
+y = 2
+requires = ["dsa_mch_tuebor"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 10
+reward = """
+add_stability = 0.03
+if = {
+	limit = { country_exists = CAN }
+	CAN = { add_opinion_modifier = { target = ROOT modifier = dsa_mch_windsor } }
+}
+"""
+
+[[focus]]
+id = "dsa_mch_green_bay_commission"
+name = "A Green Bay Commission"
+desc = "Michigan's suit over the islands at the mouth of Green Bay was waiting on the Supreme Court when the Union fell. Offer Madison a joint commission to finish what the Court began."
+icon = "GFX_goal_generic_improve_relations"
+x = 110
+y = 3
+requires = ["dsa_mch_tuebor"]
+exclusive = ["dsa_mch_hold_the_green_bay_islands"]
+filters = ["POLITICAL"]
+available = "country_exists = WSC"
+bypass = "has_global_flag = dsa_dsp_green_bay_settled"
+ai = 10
+reward = """
+WSC = { country_event = { id = dsa_mch.10 days = 1 } }
+custom_effect_tooltip = dsa_tt_mch_offer_wsc
+"""
+
+[[focus]]
+id = "dsa_mch_hold_the_green_bay_islands"
+name = "Hold the Green Bay Islands"
+desc = "The islands are Michigan's by the old survey, and Wisconsin's talk of taking the whole Upper Peninsula with them is not talk Lansing can ignore. Put the Guard on the islands."
+icon = "GFX_goal_generic_fortify_city"
+x = 112
+y = 3
+requires = ["dsa_mch_tuebor"]
+exclusive = ["dsa_mch_green_bay_commission"]
+filters = ["WAR_SUPPORT"]
+available = "NOT = { has_global_flag = dsa_dsp_green_bay_settled }"
+ai_raw = """
+base = 5
+modifier = { factor = 2 has_country_flag = dsa_agenda_expand }
+"""
+reward = """
+add_war_support = 0.03
+if = {
+	limit = { country_exists = WSC }
+	WSC = { add_opinion_modifier = { target = ROOT modifier = dsa_mch_green_bay_held } }
+}
+custom_effect_tooltip = dsa_tt_mch_disputes
+"""
+
+[[focus]]
+id = "dsa_mch_seat_on_the_council"
+name = "A Seat on the Council"
+desc = "The Great Lakes Council sits in Chicago, where the Sixth Corps Area kept its headquarters for Illinois, Michigan and Wisconsin. Michigan brings half the Red Arrow and the largest plants on the lakes, and expects to be heard."
+icon = "GFX_goal_generic_alliance"
+x = 114
+y = 3
+requires = ["dsa_mch_lake_states_suit"]
+exclusive = ["dsa_mch_lakes_without_chicago"]
+filters = ["ARMY_XP", "POLITICAL"]
+available = """
+country_exists = ILL
+ILL = { is_faction_leader = yes }
+is_in_faction_with = ILL
+"""
+ai = 15
+reward = """
+army_experience = 15
+ILL = { add_opinion_modifier = { target = ROOT modifier = dsa_mch_council_seat } }
+"""
+
+[[focus]]
+id = "dsa_mch_lakes_without_chicago"
+name = "The Lakes Without Chicago"
+desc = "Chicago was to call the lake states together, and has not. Lansing will: a Great Lakes Council with its seat on the Grand River, open to Wisconsin, Ohio and Indiana and to Illinois when it is ready."
+icon = "GFX_goal_generic_major_alliance"
+x = 116
+y = 3
+requires = ["dsa_mch_lake_states_suit"]
+exclusive = ["dsa_mch_seat_on_the_council"]
+filters = ["POLITICAL"]
+available = """
+date > 1938.1.1
+is_in_faction = no
+NOT = { ILL = { is_faction_leader = yes } }
+"""
+ai = 10
+reward = """
+create_faction = DSA_BLOC_GREAT_LAKES
+every_country = {
+	limit = {
+		OR = { tag = WSC tag = OHI tag = IDN }
+		is_in_faction = no
+		NOT = { has_war_with = ROOT }
+	}
+	country_event = { id = dsa_bloc.1 days = 1 }
+}
+custom_effect_tooltip = dsa_tt_mch_founds_council
+"""
+
+[[focus]]
+id = "dsa_mch_settle_the_distillers"
+name = "Settle the Distillers' Claims"
+desc = "The Treasury claimed millions in duties from the Ontario distillers whose whisky crossed the Detroit River in the dry years. The Treasury is gone. Offer Ottawa a settlement and clear the account."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 118
+y = 3
+requires = ["dsa_mch_windsor_crossing"]
+exclusive = ["dsa_mch_seize_the_distillers_goods"]
+filters = ["POLITICAL"]
+available = "country_exists = CAN"
+bypass = "has_global_flag = dsa_fx_distillers_settled"
+ai = 10
+reward = """
+CAN = { country_event = { id = dsa_mch.13 days = 1 } }
+custom_effect_tooltip = dsa_tt_mch_offer_can
+"""
+
+[[focus]]
+id = "dsa_mch_seize_the_distillers_goods"
+name = "Seize the Distillers' Goods"
+desc = "The distillers' warehouses and accounts on the Michigan side are within reach of the state's courts. Attach them for the unpaid duties, and let Ottawa protest."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 120
+y = 3
+requires = ["dsa_mch_windsor_crossing"]
+exclusive = ["dsa_mch_settle_the_distillers"]
+filters = ["POLITICAL"]
+available = "NOT = { has_global_flag = dsa_fx_distillers_settled }"
+ai = 5
+reward = """
+add_political_power = 75
+if = {
+	limit = { country_exists = CAN }
+	CAN = { add_opinion_modifier = { target = ROOT modifier = dsa_mch_distillers_seized } }
+}
+custom_effect_tooltip = dsa_tt_mch_disputes
+"""
