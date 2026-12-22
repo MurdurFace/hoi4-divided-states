@@ -1,0 +1,618 @@
+# Events for the Tennessee focus tree (data/focus/TEN.toml; docs/design/TEN_tree.md section 4). FROM is the country that
+# sent the event. Events 1 to 6 came from the history library (data/history/TEN.toml), where their numbers stay
+# unused. Eight are dated from game start (the six from the history library, the Colonel in Raleigh and the August
+# primary), one is conditional (the East votes) and the others come from focuses. The offers go to other nations,
+# whose players always decide; ai_chance only steers the AI. Movement strengths are the variables dsa_mv_<movement>
+# (docs/design/movements.md); each change is shown by a tooltip from data/focus/TEN.toml's [loc].
+
+namespace = "dsa_ten"
+
+[[on_action]]
+hook = "on_startup"
+effect = """
+if = {
+	limit = { country_exists = TEN }
+	TEN = {
+		country_event = { id = dsa_ten.7 days = 40 }
+		country_event = { id = dsa_ten.8 days = 218 }
+		country_event = { id = dsa_ten.1 days = 387 }
+		country_event = { id = dsa_ten.2 days = 553 }
+		country_event = { id = dsa_ten.11 days = 1004 }
+		country_event = { id = dsa_ten.3 days = 1079 }
+		country_event = { id = dsa_ten.11 days = 1400 }
+		country_event = { id = dsa_ten.4 days = 1635 }
+		country_event = { id = dsa_ten.5 days = 3709 }
+		country_event = { id = dsa_ten.6 days = 3865 }
+	}
+}
+"""
+
+# ---- The River at Memphis: 22 January 1937 (TEN dossier sections 4 and 6; source 38). From the history library ----
+
+[[event]]
+n = 1
+title = "The River at Memphis"
+desc = "The great flood has reached the country around Memphis. The 117th Infantry is already on relief duty there, and more of the Guard could follow, if the state will pay for it. There are no Army engineers and no federal relief this year: the Guard is all the state has."
+picture = "GFX_report_event_generic_ruins"
+
+[[event.option]]
+name = "Send the whole Guard west and pay for it from the treasury."
+ai_chance = 60
+effect = """
+add_political_power = -50
+add_stability = 0.02
+army_experience = 5
+"""
+
+[[event.option]]
+name = "The 117th will do. Memphis has money of its own."
+ai_chance = 40
+effect = """
+add_political_power = 20
+add_stability = -0.03
+"""
+
+# ---- Trouble at Alcoa: 7 July 1937 (TEN dossier sections 4 and 6; sources 29 and 38). From the history library ----
+
+[[event]]
+n = 2
+title = "Trouble at Alcoa"
+desc = "The aluminium workers at Alcoa in Blount County have struck, and the company's police have clashed with the strikers. The 1st Battalion of the 117th Infantry can be at the works within a day. What it is sent to do is for the governor to say. With no federal labour law, the strikers have no board to appeal to."
+picture = "GFX_report_event_generic_strike"
+trigger = "NOT = { has_government = communism }"
+
+[[event.option]]
+name = "Send the battalion, to keep the peace and nothing more."
+ai_chance = 50
+effect = """
+add_political_power = -25
+add_stability = -0.02
+custom_effect_tooltip = dsa_tt_ten_mv_e2a
+hidden_effect = {
+	add_to_variable = { var = dsa_mv_industrial_unions value = 3 }
+	clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+	dsa_movements_update_drift = yes
+}
+"""
+
+[[event.option]]
+name = "Send the battalion to open the gates for the company."
+ai_chance = 30
+effect = """
+add_stability = -0.03
+add_war_support = 0.02
+custom_effect_tooltip = dsa_tt_ten_mv_e2b
+hidden_effect = {
+	add_to_variable = { var = dsa_mv_industrial_unions value = -4 }
+	clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+	add_to_variable = { var = dsa_mv_communist_left value = 3 }
+	clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+	add_to_variable = { var = dsa_mv_business_federation value = 3 }
+	clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+	dsa_movements_update_drift = yes
+}
+"""
+
+[[event.option]]
+name = "Call both sides to Nashville and mediate."
+ai_chance = 20
+effect = """
+add_political_power = -50
+custom_effect_tooltip = dsa_tt_ten_mv_e2c
+hidden_effect = {
+	add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+	clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+	add_to_variable = { var = dsa_mv_business_federation value = -4 }
+	clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+	dsa_movements_update_drift = yes
+}
+"""
+
+# ---- A Letter from Chattanooga: 15 December 1938 (TEN dossier sections 2 and 6; sources 22 and 23). From the history library ----
+
+[[event]]
+n = 3
+title = "A Letter from Chattanooga"
+desc = "George W. Christians, a Chattanooga grouting contractor who leads the Crusader White Shirts, has announced a revolution. He talks of cutting the city's power and seizing the town, and of personal leadership, force and nationalism. He once claimed ten thousand members; a reporter who went looking found no sign of a meeting. The Chattanooga police ask what they should do with him."
+picture = "GFX_report_event_generic_read_write"
+trigger = "NOT = { has_government = fascism }"
+
+[[event.option]]
+name = "Arrest him for sedition and make an example of him."
+ai_chance = 50
+effect = """
+add_political_power = -25
+add_stability = 0.01
+custom_effect_tooltip = dsa_tt_ten_mv_e3a
+hidden_effect = {
+	add_to_variable = { var = dsa_mv_far_right value = -4 }
+	clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+	dsa_movements_update_drift = yes
+}
+"""
+
+[[event.option]]
+name = "He is a crank with a letterhead. Let the papers laugh at him."
+ai_chance = 50
+effect = """
+add_political_power = 15
+custom_effect_tooltip = dsa_tt_ten_mv_e3b
+hidden_effect = {
+	add_to_variable = { var = dsa_mv_far_right value = 3 }
+	clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+	dsa_movements_update_drift = yes
+}
+"""
+
+# ---- The Body in the Hatchie River: 23 June 1940 (TEN dossier sections 6 and 9; source 52). From the history library ----
+
+[[event]]
+n = 4
+title = "The Body in the Hatchie River"
+desc = "The body of Elbert Williams has been taken from the Hatchie River near Brownsville. Three days ago he was taken from his home by a group led by the sheriff, Tip Hunter. Williams was a founder of the Brownsville branch of the NAACP, whose members had tried to register to vote. The branch asks the state to investigate the sheriff."
+picture = "GFX_report_event_generic_funeral"
+trigger = """
+NOT = { has_government = fascism }
+NOT = { has_country_flag = dsa_ten_brownsville_protected }
+"""
+
+[[event.option]]
+name = "Send state investigators to Brownsville and bring charges."
+ai_chance = 40
+effect = """
+add_political_power = -50
+add_stability = -0.02
+custom_effect_tooltip = dsa_tt_ten_mv_e4a
+hidden_effect = {
+	add_to_variable = { var = dsa_mv_civil_rights value = 6 }
+	clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+	add_to_variable = { var = dsa_mv_far_right value = 4 }
+	clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+	dsa_movements_update_drift = yes
+}
+"""
+
+[[event.option]]
+name = "Leave it to the county."
+ai_chance = 60
+effect = """
+add_stability = -0.02
+custom_effect_tooltip = dsa_tt_ten_mv_e4b
+hidden_effect = {
+	add_to_variable = { var = dsa_mv_civil_rights value = 4 }
+	clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+	add_to_variable = { var = dsa_mv_far_right value = 2 }
+	clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+	dsa_movements_update_drift = yes
+}
+"""
+
+# ---- Columbia: 26 February 1946 (TEN dossier sections 6 and 9; sources 54 and 66). From the history library ----
+
+[[event]]
+n = 5
+title = "Columbia"
+desc = "After a fight in a shop in Columbia yesterday a white mob gathered, and the Black residents armed to defend their district. Four policemen were wounded in the night. At dawn the Highway Patrol went into the Black business street; the reports say it has wrecked the shops and arrested more than a hundred people. The patrol's commanders ask for orders."
+picture = "GFX_report_event_generic_riot"
+trigger = "NOT = { has_government = fascism }"
+
+[[event.option]]
+name = "Pull the patrol back, protect the prisoners, and send the Guard to keep the mob out."
+ai_chance = 40
+effect = """
+add_political_power = -50
+add_stability = -0.02
+custom_effect_tooltip = dsa_tt_ten_mv_e5a
+hidden_effect = {
+	add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+	clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+	add_to_variable = { var = dsa_mv_far_right value = 5 }
+	clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+	dsa_movements_update_drift = yes
+}
+"""
+
+[[event.option]]
+name = "Let the patrol finish what it started."
+ai_chance = 60
+effect = """
+add_stability = -0.04
+custom_effect_tooltip = dsa_tt_ten_mv_e5b
+hidden_effect = {
+	add_to_variable = { var = dsa_mv_civil_rights value = 6 }
+	clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+	add_to_variable = { var = dsa_mv_far_right value = 3 }
+	clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+	dsa_movements_update_drift = yes
+}
+"""
+
+# ---- The Battle of Athens: 1 August 1946 (TEN dossier sections 6 and 9; source 55). From the history library ----
+
+[[event]]
+n = 6
+title = "The Battle of Athens"
+desc = "In McMinn County the ballot boxes are in the jail at Athens, held by the Cantrell machine, and returned servicemen have laid siege to the jail to take them back. A Black voter, Tom Gillespie, has been shot. The machine's men ask for the Guard."
+picture = "GFX_report_event_generic_riot"
+trigger = """
+OR = {
+	has_government = democratic
+	has_government = neutrality
+}
+"""
+
+[[event.option]]
+name = "Hold the Guard back and let the veterans have an honest count."
+ai_chance = 50
+effect = """
+add_political_power = -30
+add_stability = -0.02
+custom_effect_tooltip = dsa_tt_ten_mv_e6a
+hidden_effect = {
+	add_to_variable = { var = dsa_mv_veterans_legions value = 5 }
+	clamp_variable = { var = dsa_mv_veterans_legions min = 0 max = 100 }
+	dsa_movements_update_drift = yes
+}
+"""
+
+[[event.option]]
+name = "Send the Guard to restore the county's officers."
+ai_chance = 50
+effect = """
+add_stability = -0.03
+add_political_power = 25
+custom_effect_tooltip = dsa_tt_ten_mv_e6b
+hidden_effect = {
+	add_to_variable = { var = dsa_mv_veterans_legions value = 3 }
+	clamp_variable = { var = dsa_mv_veterans_legions min = 0 max = 100 }
+	add_to_variable = { var = dsa_mv_far_right value = 2 }
+	clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+	dsa_movements_update_drift = yes
+}
+"""
+
+# ---- The Colonel in Raleigh: 10 February 1936 (TEN dossier sections 2, 6 and 10; source 19) ----
+
+[[event]]
+n = 7
+title = "The Colonel in Raleigh"
+desc = "Luke Lea, who founded the Nashville Tennessean, sat in the Senate and led the attempt to seize the Kaiser in 1919, has been in the penitentiary at Raleigh since May 1934 on a North Carolina conviction from the Caldwell crash. North Carolina is a foreign country now, and his friends in Nashville want the state to bring him home."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Ask Raleigh, quietly, to parole him."
+ai_chance = 50
+effect = "add_political_power = -25"
+
+[[event.option]]
+name = "Demand his release. A Tennessean is held by foreigners."
+ai_chance = 20
+effect = """
+add_war_support = 0.03
+add_stability = -0.02
+"""
+
+[[event.option]]
+name = "The Caldwell crash cost the state six million dollars. Leave him."
+ai_chance = 30
+effect = "add_political_power = 25"
+
+# ---- The August Primary: 6 August 1936 (TEN dossier sections 6 and 10; sources 8, 65 and 68) ----
+
+[[event]]
+n = 8
+title = "The August Primary"
+desc = "Primary day. Gordon Browning runs against Burgin Dossett, the candidate of the governor and of Senator McKellar. Mr Crump has kept Shelby County's vote to himself until the last week, and the word from Memphis is that he will give it to whoever is likelier to win. The government can let him choose or fight him for it."
+picture = "GFX_report_event_election_vote"
+trigger = """
+has_government = democratic
+NOT = { has_completed_focus = dsa_ten_make_peace_with_memphis }
+"""
+
+[[event.option]]
+name = "Let Mr Crump choose. The party needs Shelby County."
+ai_chance = 50
+effect = """
+add_political_power = 50
+dsa_machine_feed = yes
+"""
+
+[[event.option]]
+name = "Fight him for it, county by county."
+ai_chance = 50
+effect = """
+add_political_power = -25
+add_popularity = { ideology = democratic popularity = 0.03 }
+dsa_machine_starve = yes
+"""
+
+# ---- The Grand Jury at Columbia: from Maury County (TEN dossier sections 9 and 10; source 51) ----
+
+[[event]]
+n = 9
+title = "The Grand Jury at Columbia"
+desc = "In December 1933 a Maury County grand jury declined to indict Cordie Cheek, a seventeen-year-old accused of assaulting a white girl. He was released, seized by a mob and hanged near Columbia on 15 December. No one was charged. The men who took him are still in the county, and some of them are known."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Send the attorney general to Columbia and convene a new grand jury."
+ai_chance = 40
+effect = """
+add_political_power = -50
+add_stability = -0.02
+custom_effect_tooltip = dsa_tt_ten_mv_e9a
+hidden_effect = {
+	add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+	clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+	add_to_variable = { var = dsa_mv_far_right value = 3 }
+	clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+	dsa_movements_update_drift = yes
+}
+"""
+
+[[event.option]]
+name = "The case is closed."
+ai_chance = 60
+effect = """
+add_stability = -0.02
+custom_effect_tooltip = dsa_tt_ten_mv_e9b
+hidden_effect = {
+	add_to_variable = { var = dsa_mv_civil_rights value = 3 }
+	clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+	dsa_movements_update_drift = yes
+}
+"""
+
+# ---- The School on the Mountain: two months after the first focus (TEN dossier sections 2, 9 and 10; source 24) ----
+
+[[event]]
+n = 10
+title = "The School on the Mountain"
+desc = "Employers in Grundy County and men close to the organisation in Memphis want the Highlander Folk School closed. They call it a Communist training school; its staff deny any party line and say they teach miners, woodcutters and the unemployed to run their own unions. A padlock on the door would please a great many people."
+picture = "GFX_report_event_generic_read_write"
+trigger = "NOT = { has_government = communism }"
+
+[[event.option]]
+name = "Highlander teaches what it likes. The state will protect it."
+ai_chance = 50
+effect = """
+add_political_power = -25
+custom_effect_tooltip = dsa_tt_ten_mv_e10a
+hidden_effect = {
+	add_to_variable = { var = dsa_mv_industrial_unions value = 3 }
+	clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+	add_to_variable = { var = dsa_mv_farmer_labor value = 3 }
+	clamp_variable = { var = dsa_mv_farmer_labor min = 0 max = 100 }
+	dsa_movements_update_drift = yes
+}
+"""
+
+[[event.option]]
+name = "Padlock the school and revoke its charter."
+ai_chance = 50
+effect = """
+add_political_power = 25
+add_stability = 0.02
+set_country_flag = dsa_ten_highlander_closed
+custom_effect_tooltip = dsa_tt_ten_mv_e10b
+hidden_effect = {
+	add_to_variable = { var = dsa_mv_industrial_unions value = -3 }
+	clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+	add_to_variable = { var = dsa_mv_farmer_labor value = -3 }
+	clamp_variable = { var = dsa_mv_farmer_labor min = 0 max = 100 }
+	add_to_variable = { var = dsa_mv_business_federation value = 3 }
+	clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+	dsa_movements_update_drift = yes
+}
+"""
+
+# ---- The East Votes: conditional, from October 1938 (TEN dossier sections 7 and 10; source 49) ----
+
+[[event]]
+n = 11
+title = "The East Votes"
+desc = "A convention of East Tennessee counties has met at Greeneville, as their grandfathers did in 1861, and resolved that the mountains should govern themselves. Some of the delegates talk of the State of Franklin. Nashville has never been weaker in the East."
+picture = "GFX_report_event_generic_rally"
+trigger = """
+has_idea = dsa_ten_grand_divisions_spirit
+has_stability < 0.4
+NOT = { has_country_flag = dsa_ten_east_voted }
+"""
+
+[[event.option]]
+name = "Give the East its own commissioners and a say in the budget."
+ai_chance = 60
+effect = """
+set_country_flag = dsa_ten_east_voted
+add_political_power = -75
+remove_ideas = dsa_ten_grand_divisions_spirit
+"""
+
+[[event.option]]
+name = "Send the Guard to Greeneville and close the convention."
+ai_chance = 40
+effect = """
+set_country_flag = dsa_ten_east_voted
+add_stability = -0.05
+add_war_support = 0.02
+"""
+
+# ---- Offers (TEN dossier sections 8 and 10; sources 15, 34 and 36) ----
+
+[[event]]
+n = 12
+title = "Tennessee Proposes Joint Operation at Wilson Dam"
+desc = "Nashville proposes a joint board of the two states for Wilson Dam. The dam would stay ours, but its current would be divided with Tennessee and its locks opened to Tennessee's barges, and Nashville would give up its claim to the works."
+picture = "GFX_report_event_generic_sign_treaty3"
+
+[[event.option]]
+name = "Agree to a joint board."
+trigger = """
+FROM = { exists = yes }
+NOT = { has_global_flag = dsa_dsp_muscle_shoals_settled }
+"""
+ai_chance = """
+base = 60
+modifier = { factor = 1.5 has_country_flag = dsa_agenda_survive }
+modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand }
+modifier = { factor = 0.5 dsa_ideology_differs_from_from = yes }
+modifier = { factor = 0 has_war_with = FROM }
+"""
+effect = """
+dsa_dsp_muscle_shoals_settle = yes
+set_global_flag = { flag = dsa_dsp_muscle_shoals_settled value = 1 days = 1095 }
+diplomatic_relation = { country = FROM relation = non_aggression_pact active = yes }
+add_opinion_modifier = { target = FROM modifier = dsa_ten_joint_board_op }
+FROM = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_ten_joint_board_op }
+	add_ideas = dsa_ten_shoals_power_spirit
+	country_event = { id = dsa_ten.16 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "The dam is Alabama's, and so is its current."
+ai_chance = 40
+effect = """
+add_war_support = 0.02
+FROM = { country_event = { id = dsa_ten.17 days = 1 } }
+"""
+
+[[event]]
+n = 13
+title = "Tennessee Offers to Buy Muscle Shoals"
+desc = "Nashville offers to buy Wilson Dam and the two nitrate plants outright. The works have stood idle since 1931 and cost us money every year; Tennessee's price would pay a good part of our debt. We would give up the dam for good."
+picture = "GFX_report_event_generic_sign_treaty3"
+
+[[event.option]]
+name = "Sell the works."
+trigger = """
+FROM = { exists = yes }
+NOT = { has_global_flag = dsa_dsp_muscle_shoals_settled }
+"""
+ai_chance = """
+base = 45
+modifier = { factor = 1.5 has_country_flag = dsa_agenda_survive }
+modifier = { factor = 0.3 has_country_flag = dsa_agenda_expand }
+modifier = { factor = 0.3 has_idea = dsa_ala_shoals_authority_spirit }
+modifier = { factor = 0.5 dsa_ideology_differs_from_from = yes }
+modifier = { factor = 0 has_war_with = FROM }
+"""
+effect = """
+dsa_dsp_muscle_shoals_settle = yes
+set_global_flag = { flag = dsa_dsp_muscle_shoals_settled value = 1 days = 1095 }
+add_political_power = 75
+if = {
+	limit = { has_idea = dsa_ala_shoals_authority_spirit }
+	remove_ideas = dsa_ala_shoals_authority_spirit
+}
+if = {
+	limit = { has_idea = dsa_ala_shoals_lease_spirit }
+	remove_ideas = dsa_ala_shoals_lease_spirit
+}
+add_opinion_modifier = { target = FROM modifier = dsa_ten_shoals_sale_op }
+FROM = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_ten_shoals_sale_op }
+	add_political_power = -75
+	add_ideas = dsa_ten_shoals_power_spirit
+	country_event = { id = dsa_ten.16 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "Muscle Shoals is not for sale."
+ai_chance = 55
+effect = """
+add_war_support = 0.02
+FROM = { country_event = { id = dsa_ten.17 days = 1 } }
+"""
+
+[[event]]
+n = 14
+title = "Tennessee Proposes a Customs Union"
+desc = "Nashville proposes a customs union of the upper South: no duties on the line between us, the Louisville and Nashville's freight to run as it always has, and a pledge of peace between the two states."
+picture = "GFX_report_event_generic_sign_treaty3"
+
+[[event.option]]
+name = "Agree to the customs union."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 60
+modifier = { factor = 1.5 has_country_flag = dsa_agenda_survive }
+modifier = { factor = 0.5 dsa_ideology_differs_from_from = yes }
+modifier = { factor = 0 has_war_with = FROM }
+"""
+effect = """
+diplomatic_relation = { country = FROM relation = non_aggression_pact active = yes }
+add_opinion_modifier = { target = FROM modifier = dsa_ten_upper_south_op }
+FROM = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_ten_upper_south_op }
+	country_event = { id = dsa_ten.16 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "Our tariff is our own business."
+ai_chance = 40
+effect = """
+add_political_power = 15
+FROM = { country_event = { id = dsa_ten.17 days = 1 } }
+"""
+
+[[event]]
+n = 15
+title = "Tennessee Offers Passage Through Chattanooga"
+desc = "An 1818 survey put the line a mile short of the 35th parallel and left us without a foot of the Tennessee River. Nashville now offers free passage for our barges and trains through Chattanooga, for good, if we give up the claim."
+picture = "GFX_report_event_generic_sign_treaty3"
+
+[[event.option]]
+name = "Accept passage and drop the claim."
+trigger = """
+FROM = { exists = yes }
+NOT = { has_global_flag = dsa_dsp_thirty_fifth_parallel_settled }
+"""
+ai_chance = """
+base = 55
+modifier = { factor = 1.5 has_country_flag = dsa_agenda_survive }
+modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand }
+modifier = { factor = 0.5 dsa_ideology_differs_from_from = yes }
+modifier = { factor = 0 has_war_with = FROM }
+"""
+effect = """
+dsa_dsp_thirty_fifth_parallel_settle = yes
+set_global_flag = { flag = dsa_dsp_thirty_fifth_parallel_settled value = 1 days = 1095 }
+diplomatic_relation = { country = FROM relation = non_aggression_pact active = yes }
+add_opinion_modifier = { target = FROM modifier = dsa_ten_chattanooga_passage_op }
+FROM = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_ten_chattanooga_passage_op }
+	country_event = { id = dsa_ten.16 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "Georgia wants the river bank, not a toll ticket."
+ai_chance = 45
+effect = """
+add_war_support = 0.02
+FROM = { country_event = { id = dsa_ten.17 days = 1 } }
+"""
+
+[[event]]
+n = 16
+title = "Tennessee's Offer Is Accepted"
+desc = "[From.GetName] has accepted Nashville's proposal. The papers are signed, and the Guards on both sides have their orders to keep the peace."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "A good day's work for Nashville."
+effect = "add_stability = 0.02"
+
+[[event]]
+n = 17
+title = "Tennessee's Offer Is Refused"
+desc = "[From.GetName] has refused Nashville's proposal. Its governor says Tennessee is reaching for more than it has said."
+picture = "GFX_report_event_generic_sign_treaty2"
+
+[[event.option]]
+name = "Then we keep our own counsel."
+effect = "add_war_support = 0.02"
