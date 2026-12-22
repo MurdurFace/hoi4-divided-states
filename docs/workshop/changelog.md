@@ -2,21 +2,26 @@
 
 Paste the newest entry into the Workshop change notes box when uploading.
 
-## 0.7.0 (draft, untested)
+## 0.7.0 - the regional map, consolidation and Texas
 
+- The large states are split into regions: 37 more of the base game's states, from California and Texas to New York
+  and Michigan, are cut along real lines into regions with their own population, industry and victory points. Every
+  territory dispute is now over a region of the map, so a war can take it without taking the whole state.
 - A dispute won by war stays won: the winner never presses it again and the loser can only reopen it after five
   years. In 0.6 every dispute reopened after two years, so the same wars were fought again and again.
 - A war between AI states that no dispute started now ends when it stalls for six months, or after two years on the
   lines as they stand, each side keeping up to two border regions it holds. In 0.6 every such war ended in a white
-  peace after a year. Wars a player is in are left to the player.
+  peace after a year. Wars a player is in are left to the player, and a player who makes an AI state collapse gets
+  the game's own peace conference.
 - A dispute war's armistice now follows the lines as they stand: a side holding the region it is fighting for keeps
   it. In 0.6 only a side close to collapse lost, so most wars over a border region ended in a draw.
-- A territory dispute can be fought over a ladder of regions, one war at a time, ready for the regional map.
+- A territory dispute can be fought over a ladder of regions, one war at a time.
 - From 1940 a state that collapses in war a second time can be made the winner's subject state, and from the third
   time annexed. A player's state is only ever annexed if its player accepts.
 - The Union Compact no longer goes to war across the continent when one of its members fights a border war. The
   other members stand aside, and Washington chooses: demand an armistice, bring the whole Compact in, or leave the
-  two to settle it.
+  two to settle it. A member fighting a border war steps out of the Compact for it and is readmitted
+  once at peace. Washington now keeps the lead of the Compact, which another member could still take in 0.6.
 - Once the Union is proclaimed, Washington can offer one state a year admission to the restored Union, spending its
   legitimacy, and the state decides whether to enter.
 - Texas has its own focus tree, the first state to leave the shared one. The Second Republic is proclaimed on 2
