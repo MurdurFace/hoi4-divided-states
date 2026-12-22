@@ -64,15 +64,45 @@ Hunger drives every path, from the first day. Everyone sees it coming, and each 
   and it brings lasting unrest and a crisis with Japan. The penalties of independence come from the food, not from who
   lives there.
 
-## 4. On the map
+## 4. Five interests to keep
+
+Suggested by the same player, on the model of Bulgaria's faction management in the base game. There each faction has a
+**loyalty** and a **popularity**, and when one rebels, its popularity sets the size of its army. That system needs
+Battle for the Bosporus, so Hawaii gets its own, in ordinary decisions, for everyone.
+
+Each interest has two numbers the player can see: **trust** (does it back the government?) and **power** (what can it do about
+it?). Trust brings a bonus and distrust a penalty, in three steps each. More power makes either one larger.
+
+| Interest | Trusted | Distrusted | Power comes from |
+| --- | --- | --- | --- |
+| **Sugar companies** | Civilian output, trade | They close mills and hold back ships | Cane land |
+| **Garrison** | Army strength and training | Unpaid, disorderly, and ready to act | The Stockpile (section 2) |
+| **Statehood supporters** | Political power, better terms with the mainland | Petitions, and officials who resign | Dealings with California or a restored Union |
+| **Royalists** | Stability, recruits on the outer islands | The outer islands stop obeying | Land given back, the outer islands |
+| **Field and dock unions** | Food and construction | Strikes in the fields and on the docks | Food land, organising |
+
+- **Nothing pleases everyone.** Turning cane to food wins the unions and royalists and angers the companies. Paying the garrison
+  wins the garrison and costs what the others wanted. Leasing the harbour wins the statehood side and loses the royalists.
+- **The famine tests everyone.** Each month of hunger lowers all trust, so standing still loses.
+- **Will there be a war?** An interest rises only if it is both powerful and distrustful, and the player is warned first. Strong
+  and trusted, or angry and weak, it stays home.
+- **Who fights for whom?** The rebels' share of the army and land follows their power. Every other interest picks a side by its
+  trust. A government that kept two strong friends should win; one that pleased nobody should not. A royalist rising is the
+  outer islands leaving, not a war for Honolulu.
+- **The paths follow.** The interest trusted most decides which way the government leans, so the ending comes out of play and
+  not from one focus.
+- **Interests, not peoples.** None of the five stands for an ethnic group.
+
+## 5. On the map
 
 The base game puts the eight main islands in one state (629) of five provinces, with Honolulu and Pearl Harbor in 4180. It
 has to be split into Oahu and at least one outer state. Which provinces are which islands must be checked. The breakaway can
 use the secession system the mainland movements already have.
 
-## 5. Open
+## 6. Open
 
 - Which island leads the outer islands: Hawaii (Hilo) or Maui.
 - How long the window lasts. Starting value: a year, to be tuned in test runs. How much food and fuel was really in store in
   1936 needs a source.
+- The numbers in section 4: starting trust and power, the size of each step, and how the AI plays it.
 - Readers from Hawaii for the text, above all on the kingdom and Native Hawaiian politics.
