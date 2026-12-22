@@ -379,7 +379,8 @@ built yet: "seek a patron".
   state answering a claim from another recognising state can send it to Washington straight away. In the third run the
   Compact still stayed at five, because 13 of the 17 recognising states sat in other blocs and states that declined
   were never asked again. Washington now re-invites recognising states outside any bloc once a year, and the
-  proclamation counts recognition, not membership: legitimacy 80 with 16 states recognising Washington or 16 held.
+  proclamation counts recognition, not membership: legitimacy 80 with 16 states recognising Washington or 16 held
+  (from 0.10, a third of the states still standing, 16 at most: section 12.7).
   The Compact also lost Washington itself in that run: the base game's rules handed its lead to Indiana in January
   1939, and when Indiana elected a non-aligned government in November 1940 the democratic members left. It is now
   created from a faction template whose leader never changes, and Washington can convene it again if it ever finds
@@ -873,9 +874,15 @@ decided: a stake ladder keeps its exception to A3, so a winner that took one run
   holds (controls) at the time, before surrender is weighed. Under surrender alone neither side of a war over one
   small region got past 10% in two to four months, so Green Bay and Share Our Wealth were drawn.
 - **Admission by consent** (D1, `tools/federal.py`): after the proclamation Washington can "Offer Admission to the
-  Union" once a year (`admit_cooldown`) at 80 legitimacy or more, spending 15 whether or not the offer is accepted. It
-  goes to a state at peace and no one's subject that has been in the Compact for two years or recognised Washington
+  Union" every 270 days (`admit_cooldown`) at 80 legitimacy or more, spending 15 whether or not the offer is accepted. It
+  goes to a state no one else's subject that has been in the Compact for two years or recognised Washington
   for three, and shares Washington's ideology (any non-aligned state if Washington is not democratic); restorers
   first. The state accepts (annexed into the Union with its troops) or declines and is not asked for two years
   (`dsa_compact.3`). The AI accepts about three times in five with the "restore" agenda, three in ten with "survive"
   or "join a bloc", one in twenty otherwise, twice as often under 0.3 stability.
+- **Reunion as the map consolidates** (0.10, after the 0.10e run): the proclamation needs a third of the states still
+  standing to recognise Washington, 16 at most. The fixed 16 moved out of reach as leagues federated: in 0.10e 40 states
+  were left by 1941, 14 or 15 recognised Washington, and it proclaimed only in November 1943. Ohio then declared war
+  within days, which barred every Compact member from admission, so none entered by 1945. A state at war can now be
+  admitted when each of its enemies is at war with Washington or allied to a country that is. Any other war would vanish
+  with the state, so a state in one waits, as does a party to a dispute war or a state that has capitulated.
