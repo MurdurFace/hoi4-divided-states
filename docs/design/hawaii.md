@@ -58,11 +58,9 @@ Hunger drives every path, from the first day. Everyone sees it coming, and each 
 - **Union with Japan is a bargain, not a movement.** A hungry government might strike it with Tokyo, or Tokyo might demand it.
   Most people of Japanese ancestry were citizens, 121,000 of 158,000 in 1941 ([HAW] 1), and the text never treats them as a
   fifth column.
-- **Expulsion is never the way out.** The idea came up that an independent Hawaii might expel people who are not Native
-  Hawaiian, or suffer for not doing so. The portrayal rules in [lore.md](../lore.md) forbid any reward for expulsion. If a
-  government can order it at all, it makes the hunger worse, since those are the people who work the fields and the docks,
-  and it brings lasting unrest and a crisis with Japan. The penalties of independence come from the food, not from who
-  lives there.
+- **Expulsion is never the way out.** The fascist Crown can order it (section 5), and it makes the hunger worse, since those
+  are the people who work the fields and the docks. The portrayal rules in [lore.md](../lore.md) forbid any reward for it.
+  The penalties of independence come from the food, not from who lives there.
 
 ## 4. Five interests to keep
 
@@ -108,12 +106,21 @@ homestead act of 1921 ([HAW] 5). It would be slow, and the ali'i and the compani
 
 - **The Crown Unbound is invented,** and the text says what it does to people. It is led by a collective, "the Privy Council".
   Abigail Kawānanakoa and her family are not made its leaders, since nothing in the dossier supports it.
-- **It is not modelled on Nazi Germany.** The suggestion was an ethnic state that answers overcrowding as Germany did. The
-  portrayal rules rule it out: they allow no invented atrocity where there is no record of one, and no reward for
-  expulsion or killing ([lore.md](../lore.md)). The dossier has no such Hawaiian movement. It does record who shut people out by race:
-  the constitution of 1887 denied Asian residents the vote ([HAW] 9), and the oligarchy that followed the coup of 1893 came
-  from a committee of businessmen. So racial exclusion belongs to the companies' and the garrison's paths, critically
-  written and always at a loss.
+- **It breaks with the old kingdom.** The monarchy was open to foreigners and mostly concerned with its own wealth, as the
+  player who suggested this pointed out. So the older royalists are the first to turn against it.
+- **"Hawaii for the Hawaiians"** is the darkest branch of this road, and optional. The Crown strips the vote and then
+  the right to stay from people who are not Native Hawaiian, in steps the player chooses one at a time: registration,
+  loss of land and office, then deportation. **Invented:** the dossier records no such movement in 1936.
+  - *What it promises:* an end to the famine and an island people alone on their islands.
+  - *What happens:* fields and docks empty, food and civilian output fall, and recruits go with them. Most of the people
+    ordered out were born in Hawaii and have no other home, and the events say so. The unions rise. Japan demands
+    protection for its subjects, and the crisis can end in war or in Japanese ships at Pearl Harbor.
+  - *How it ends:* the player can stop at any step, but what was lost does not come back. Finishing it is a real ending: a
+    small, poor and friendless kingdom. No achievement and no bonus marks it.
+  - *What it never has:* camps built for killing, or any mechanic for it.
+- **Who shut people out in fact.** The constitution of 1887 denied Asian residents the vote ([HAW] 9), and the oligarchy after
+  the coup of 1893 came from a committee of businessmen. The companies' and the garrison's paths carry their own exclusion,
+  written the same way.
 - **Too many mouths** is answered by food, ships and passage home (section 3), on every road.
 
 ## 6. On the map
