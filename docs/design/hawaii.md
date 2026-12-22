@@ -93,13 +93,36 @@ it?). Trust brings a bonus and distrust a penalty, in three steps each. More pow
   not from one focus.
 - **Interests, not peoples.** None of the five stands for an ethnic group.
 
-## 5. On the map
+## 5. After the Crown wins
+
+Also suggested by the same player: a restored kingdom that wins its war should face a second choice. The facts below are
+**(unverified)** unless cited.
+
+| Road | What it is | Gains | Costs |
+| --- | --- | --- | --- |
+| **The Modern Kingdom** (non-aligned) | Picks up where the monarchy left off: Western industry, treaties with the powers, a brilliant court, and the wealth of the ali'i, the chiefly class. Kalākaua's reign is the model | Trade, construction, research, recognition abroad | Land stays in few hands. The unions, and in time ordinary Hawaiians, lose trust |
+| **The Crown Unbound** (fascist) | Rule by decree. The constitution forced on the king in 1887 stripped the Crown of its power; this road takes it all back and more: no legislature, one loyal guard, censors, and rivals in prison | Political power and army strength, quickly | Stability, research and workforce, for good. Every interest but the royalists loses trust, and foreign patrons turn away |
+
+A gentler third road, **Land for the People**, is worth weighing: the Crown shares out the plantations and goes beyond the
+homestead act of 1921 ([HAW] 5). It would be slow, and the ali'i and the companies would both oppose it.
+
+- **The Crown Unbound is invented,** and the text says what it does to people. It is led by a collective, "the Privy Council".
+  Abigail Kawānanakoa and her family are not made its leaders, since nothing in the dossier supports it.
+- **It is not modelled on Nazi Germany.** The suggestion was an ethnic state that answers overcrowding as Germany did. The
+  portrayal rules rule it out: they allow no invented atrocity where there is no record of one, and no reward for
+  expulsion or killing ([lore.md](../lore.md)). The dossier has no such Hawaiian movement. It does record who shut people out by race:
+  the constitution of 1887 denied Asian residents the vote ([HAW] 9), and the oligarchy that followed the coup of 1893 came
+  from a committee of businessmen. So racial exclusion belongs to the companies' and the garrison's paths, critically
+  written and always at a loss.
+- **Too many mouths** is answered by food, ships and passage home (section 3), on every road.
+
+## 6. On the map
 
 The base game puts the eight main islands in one state (629) of five provinces, with Honolulu and Pearl Harbor in 4180. It
 has to be split into Oahu and at least one outer state. Which provinces are which islands must be checked. The breakaway can
 use the secession system the mainland movements already have.
 
-## 6. Open
+## 7. Open
 
 - Which island leads the outer islands: Hawaii (Hilo) or Maui.
 - How long the window lasts. Starting value: a year, to be tuned in test runs. How much food and fuel was really in store in
