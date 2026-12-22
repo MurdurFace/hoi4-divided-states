@@ -778,6 +778,8 @@ class Content:
         politics.build(self)
         import strikes
         strikes.build(self)
+        import capitol
+        capitol.build(self)
         import growth
         growth.build(self)
         import world
