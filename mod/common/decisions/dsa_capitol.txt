@@ -1,0 +1,100 @@
+dsa_capitol_category = {
+	dsa_raise_a_regiment_1 = {
+		icon = generic_military
+		visible = { num_divisions < 8 }
+		available = { has_manpower > 3499 NOT = { has_country_flag = dsa_regiment_raised } }
+		cost = 40
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] regiment raised by [ROOT.GetTag]"
+			if = { limit = { NOT = { has_template = "Guard Rifle Regiment" } } division_template = { name = "Guard Rifle Regiment" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } } } }
+			capital_scope = { create_unit = { division = "name = \"Guard Rifle Regiment\" division_template = \"Guard Rifle Regiment\" start_experience_factor = 0.05 start_equipment_factor = 0.5" owner = PREV } }
+			add_manpower = -3500
+			hidden_effect = { if = { limit = { is_ai = yes } set_country_flag = { flag = dsa_regiment_raised days = 270 value = 1 } } else = { set_country_flag = { flag = dsa_regiment_raised days = 90 value = 1 } } }
+		}
+		ai_will_do = {
+			base = 0
+			modifier = { add = 6 has_war = yes }
+			modifier = { add = 4 has_idea = dsa_border_standoff_spirit }
+			modifier = { factor = 0 num_divisions > 11 }
+		}
+	}
+	dsa_raise_a_regiment_2 = {
+		icon = generic_military
+		visible = { num_divisions < 16 num_divisions > 7 }
+		available = { has_manpower > 3499 NOT = { has_country_flag = dsa_regiment_raised } }
+		cost = 70
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] regiment raised by [ROOT.GetTag]"
+			if = { limit = { NOT = { has_template = "Guard Rifle Regiment" } } division_template = { name = "Guard Rifle Regiment" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } } } }
+			capital_scope = { create_unit = { division = "name = \"Guard Rifle Regiment\" division_template = \"Guard Rifle Regiment\" start_experience_factor = 0.05 start_equipment_factor = 0.5" owner = PREV } }
+			add_manpower = -3500
+			hidden_effect = { if = { limit = { is_ai = yes } set_country_flag = { flag = dsa_regiment_raised days = 270 value = 1 } } else = { set_country_flag = { flag = dsa_regiment_raised days = 90 value = 1 } } }
+		}
+		ai_will_do = {
+			base = 0
+			modifier = { add = 6 has_war = yes }
+			modifier = { add = 4 has_idea = dsa_border_standoff_spirit }
+			modifier = { factor = 0 num_divisions > 11 }
+		}
+	}
+	dsa_raise_a_regiment_3 = {
+		icon = generic_military
+		visible = { num_divisions < 9999 num_divisions > 15 }
+		available = { has_manpower > 3499 NOT = { has_country_flag = dsa_regiment_raised } }
+		cost = 110
+		fire_only_once = no
+		complete_effect = {
+			log = "DSA-LOG [GetDateText] regiment raised by [ROOT.GetTag]"
+			if = { limit = { NOT = { has_template = "Guard Rifle Regiment" } } division_template = { name = "Guard Rifle Regiment" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } } } }
+			capital_scope = { create_unit = { division = "name = \"Guard Rifle Regiment\" division_template = \"Guard Rifle Regiment\" start_experience_factor = 0.05 start_equipment_factor = 0.5" owner = PREV } }
+			add_manpower = -3500
+			hidden_effect = { if = { limit = { is_ai = yes } set_country_flag = { flag = dsa_regiment_raised days = 270 value = 1 } } else = { set_country_flag = { flag = dsa_regiment_raised days = 90 value = 1 } } }
+		}
+		ai_will_do = {
+			base = 0
+			modifier = { add = 6 has_war = yes }
+			modifier = { add = 4 has_idea = dsa_border_standoff_spirit }
+			modifier = { factor = 0 num_divisions > 11 }
+		}
+	}
+	dsa_call_for_volunteers = {
+		icon = generic_political_rally
+		available = { has_war_support > 0.1 NOT = { has_country_flag = dsa_volunteers_called } }
+		cost = 25
+		fire_only_once = no
+		complete_effect = {
+			add_war_support = -0.04
+			custom_effect_tooltip = dsa_call_for_volunteers_tt
+			hidden_effect = {
+				set_temp_variable = { dsa_volunteers = 0 }
+				every_owned_state = { add_to_temp_variable = { dsa_volunteers = state_population_k } }
+				multiply_temp_variable = { dsa_volunteers = 3 }
+				clamp_temp_variable = { var = dsa_volunteers min = 2000 max = 20000 }
+				add_manpower = dsa_volunteers
+				log = "DSA-LOG [GetDateText] volunteers called by [ROOT.GetTag]: [?dsa_volunteers]"
+				set_country_flag = { flag = dsa_volunteers_called days = 270 value = 1 }
+			}
+		}
+		ai_will_do = {
+			base = 0
+			modifier = { add = 6 has_war = yes has_manpower < 3500 }
+		}
+	}
+	dsa_address_the_legislature = {
+		icon = generic_political_address
+		available = { has_stability > 0.3 NOT = { has_country_flag = dsa_legislature_addressed } }
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			add_political_power = 75
+			add_stability = -0.04
+			hidden_effect = { set_country_flag = { flag = dsa_legislature_addressed days = 270 value = 1 } log = "DSA-LOG [GetDateText] legislature addressed by [ROOT.GetTag]" }
+		}
+		ai_will_do = {
+			base = 0
+			modifier = { add = 3 NOT = { has_political_power > 25 } has_stability > 0.55 }
+		}
+	}
+}

@@ -1,0 +1,31 @@
+# What any state can do for itself (roadmap, 1.0.1, "the first players' requests"). tools/capitol.py turns this into the
+# "At the Capitol" decision category. Starting values, to be tuned on the observer runs.
+
+[raise_regiment]
+# A Guard rifle regiment, at once. Unlike calling out the militia (data/militia.toml) it alarms no neighbour and has no
+# limit in number, so the price rises with the army: the first tier whose `below` is more than the divisions held.
+tiers = [{ below = 8, cost = 40 }, { below = 16, cost = 70 }, { below = 9999, cost = 110 }]
+manpower = 3500
+equipment = 0.5
+experience = 0.05
+cooldown = 90
+ai_cooldown = 270              # an AI state waits longer...
+ai_army_max = 12               # ...and stops at this many divisions
+template_name = "Guard Rifle Regiment"   # must match data/guard.toml
+
+[volunteers]
+# Manpower by population: `per_thousand` men for each thousand people, within the two limits.
+per_thousand = 3
+minimum = 2000
+maximum = 20000
+cost = 25
+war_support = 0.04             # what it costs
+war_support_floor = 0.10       # not below this
+cooldown = 270
+
+[legislature]
+political_power = 75
+stability = 0.04               # what it costs
+stability_floor = 0.30
+cooldown = 270
+ai_power_below = 25            # the AI only asks when it has less political power than this
