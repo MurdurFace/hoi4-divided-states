@@ -712,8 +712,11 @@ def build(c) -> None:
                   f' {ns}.{e + 2}.b: "Pull back. It is not worth a war."']
         # .3 FROM offers a compact
         ev.append(event(e + 3, "compact", [
-            option(f"{ns}.{e + 3}.a", "base = 20 modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } "
-                   "modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.7 } } " + MEEK,
+            # Base 20 until the 0.10g run, and the stronger side was the readier to sign. Over the 0.10 runs three compacts
+            # in four were refused, and five runs of seven missed the target of a third settled peacefully. An even match
+            # is now the likeliest to sign, and the stronger side the least.
+            option(f"{ns}.{e + 3}.a", "base = 45 modifier = { factor = 0.6 strength_ratio = { tag = FROM ratio > 1.25 } } "
+                   "modifier = { factor = 1.5 strength_ratio = { tag = FROM ratio > 0.8 } strength_ratio = { tag = FROM ratio < 1.25 } } " + MEEK,
                    f"{flag(did, 'settle')} = yes",
                    f"set_global_flag = {{ flag = {flag(did, 'settled')} value = 1 days = {s['compact_days']} }}",
                    "add_stability = 0.02", "FROM = { add_stability = 0.02 }"),

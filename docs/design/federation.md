@@ -78,8 +78,9 @@ and the war ends as a rising does. A player still gets the war goal.
 | Fifteen to thirty-two of the lower 48's nations left in 1945 | most |
 | No state holds a quarter of the lower 48 by 1945 | most |
 
-The first target had an upper limit of fourteen until the 0.10f run. The lower 48 start as 51 nations, so 32 left
-means at least 19 gone, and in the 0.10b to 0.10f runs no more than four a run went any other way than by federating.
+The first target had an upper limit of fourteen until the 0.10f run. The scorer counts 50 nations at the start, so 32 left
+means at least 18 gone, and in the 0.10b to 0.10f runs no more than four a run went any other way than by federating. The
+two targets could only just be met together.
 The floor of fifteen left is what guards against too much merging.
 
 If the map empties too fast, lower the base weight for entering (`dsa_federation.1.a` in `tools/federation.py`) or
@@ -118,9 +119,21 @@ so the rules changed after 0.10e were not tested by 1945.
 The run was left going to September 1960. 24 nations were left in 1950, 21 in 1955 and 18 in 1960, when Washington State
 held a fifth of the lower 48 after taking Arizona in. No war between states was found after early 1954. Washington came
 back in August 1945 on the Iron Range, when Minnesota put down the rising there, most likely in the peace, since the
-proclamation gives it a core on every state. It then admitted four states, all in peacetime. Nothing was changed for that.
+proclamation gave it a core on every state. It then admitted four states, all in peacetime.
 
-## 11. Open
+## 11. The 0.10g run
+
+10 states federated and 29 were left in January 1945, but eight of the 21 lost went in one day. On 23 July 1944 the war
+between Washington's side and Ohio's ended in a peace that wiped out eight Member States and gave their land to Washington
+and to a second United States. The log has no capitulation that day, so what ended the war is not known. Washington's cores on
+every state are the likely cause, and also of its return in 0.10f. The proclamation now gives cores only on what
+Washington holds and claims on the rest; a state's regions become cores when it is admitted. Columbus follows the same rule.
+Neither has been run in the game yet.
+
+22% of the grade A and B disputes were settled by compact or arbitration. Compacts were refused three times in four over
+the 0.10 runs, so the AI now signs more readily, most of all between even sides (`tools/disputes.py`).
+
+## 12. Open
 
 - By 1960 three leagues were called the Union Compact, and the save listed Washington in two of them and in the Allies.
   The cause is not known. It begins in 1949, after the period the targets cover.

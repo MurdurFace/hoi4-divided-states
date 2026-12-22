@@ -397,7 +397,7 @@ built yet: "seek a patron".
     goals on each other. A war between two Unions is the mod's largest possible conflict. It decides which of them
     is the Union, so the side that capitulates is annexed by the other, while no human player is at war with either
     (a player gets the game's peace conference). If Ohio wins it takes Washington's place: its Union is proclaimed,
-    with cores on every state of the old Union. Until the fourth 0.9 run this war ended in the white peace of any
+    with claims on every state of the old Union (cores until 1.0). Until the fourth 0.9 run this war ended in the white peace of any
     capitulation between states, and Washington lost it in three months and kept its legitimacy and its Union.
     The stalemate rule (section 9) leaves this war alone, since its front can sit still for months (seven in the
     fifth 0.9 run, which the rule ended in a white peace); the two-year backstop still applies.
@@ -779,7 +779,7 @@ them (choice C). Options:
 
 ### 12.4 After the proclamation
 
-Proclaiming the Union gives Washington cores on every state and then nothing to do. The answer is reunion, by
+Proclaiming the Union gave Washington cores on every state (claims from 1.0, see federation.md section 11) and then nothing to do. The answer is reunion, by
 consent first and by force only against states that have refused it (choice D; more than one may be chosen).
 
 - **D1, admission by consent, paid in legitimacy** (recommended). After the proclamation Washington's legitimacy

@@ -18,12 +18,12 @@ Then restart the game, so that it loads the rebuilt mod.
 ## Part 1: observer runs
 
 Five runs to January 1945, all on the same version. A run that breaks something is fixed and does not count. The 0.10a
-to 0.10f runs do not count: fixes came after each. The five start with 0.10g.
+to 0.10g runs do not count: fixes came after each. 1.0.0 was released before the five were run, so they start with 1.0a.
 
 1. Start a new 1936 game, not Ironman (the recorder reads plain-text saves), with monthly autosaves.
-2. Start the recorder, with a new name for each run: `python3 tools/observe.py 0.10g`
+2. Start the recorder, with a new name for each run: `python3 tools/observe.py 1.0a`
 3. In the console: `observe`, then speed 5.
-4. Score it at any time, during the run too: `python3 tools/score_run.py 0.10g`. With no name it scores every run
+4. Score it at any time, during the run too: `python3 tools/score_run.py 1.0a`. With no name it scores every run
    together, which is what decides 1.0. A run left going past January 1945 is judged on that month.
 
 What the scorer marks, and how many runs must meet it:
