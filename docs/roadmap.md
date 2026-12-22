@@ -194,7 +194,7 @@ map files, and two mods that change the same file cannot both load.
 | **1.2** | Canada | Ten playable provinces, then twelve breakaways and free cities in updates to it, all with their own trees ([design/canada.md](design/canada.md)) |
 | **1.3** | The long game | Something to do after 1945 |
 | **1.4** | The World Without America: the rest | Britain, France, Germany, the Soviet Union, Mexico's AI and Latin America; historical or random AI |
-| **1.5** | Alaska, Hawaii and the Pacific islands | Their research is done, and they matter more once Japan has a policy in the Pacific. Hawaii: Oahu, the outer islands and an unpaid garrison ([design/hawaii.md](design/hawaii.md)) |
+| **1.5** | Alaska, Hawaii and the Pacific islands | Their research is done, and they matter more once Japan has a policy in the Pacific |
 | **1.6** | The other half of the map | Focuses for the 23 states still on the shared tree |
 | **1.7** | New breakaways | Superior, Franklin, Lincoln and Chicago; federations that can split |
 | **2.0** | The Caribbean | Puerto Rico, Cuba, Hispaniola and the Canal |
@@ -227,6 +227,10 @@ Alaska and Hawaii because every player who carries on past 1945 meets it. To be 
 - focuses that last, for states on the shared tree first;
 - whether Columbus, having beaten Washington, can admit states and arbitrate (both left out so far);
 - the three leagues called the Union Compact in 0.10f ([design/federation.md](design/federation.md) section 12).
+
+**1.5, Hawaii** ([design/hawaii.md](design/hawaii.md)). A famine from the first day, and five interests to balance: sugar companies,
+garrison, statehood supporters, royalists and unions. Each has trust and power, and a powerful, angry one can start a
+civil war. The outer islands can leave, and a restored kingdom has two roads. The map state is split into four.
 
 **1.6, by region.** Twenty-three trees would be slow to build, and many of these states are absorbed early. So the plan is about
 four regional branches on the shared tree (New England, the Plains, the Mountain West and the Deep South), and trees of their own
