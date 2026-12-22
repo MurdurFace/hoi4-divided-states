@@ -35,7 +35,12 @@ dsa_fed_defended_lost = {
 dsa_fed_monthly = {
 	if = { limit = { has_country_flag = dsa_compact_convened is_in_faction = yes is_faction_leader = no }
 		set_faction_leader = yes
-		set_faction_rule = change_leader_rule_never
+	}
+	if = { limit = { is_in_faction = yes }
+		every_country = { limit = { has_country_flag = dsa_compact_readmit is_in_faction = no has_war = no }
+			clr_country_flag = dsa_compact_readmit
+			FED = { add_to_faction = PREV }
+		}
 	}
 	add_to_variable = { var = dsa_fed_legitimacy value = 0.2 }
 	if = { limit = { has_stability > 0.4 } add_to_variable = { var = dsa_fed_legitimacy value = 0.2 } }

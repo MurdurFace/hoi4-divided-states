@@ -40,9 +40,14 @@ def build(c, union_states: list[int]) -> None:
                f"{p}_fed_monthly = {{\n"
                # The template's never-change rule did not hold: in the first 0.7 run the save showed the Compact under
                # the game's generic leader rule, and Oklahoma took the lead in January 1939. Now Washington takes the
-               # lead back, and sets the rule again, at the start of every month.
+               # lead back at the start of every month. (The game creates the Compact from its generic template, not
+               # ours, and logs "failed to set rule" if the rule is set by script, so only the lead is restored.)
                f"\tif = {{ limit = {{ has_country_flag = {p}_compact_convened is_in_faction = yes is_faction_leader = no }}\n"
-               f"\t\tset_faction_leader = yes\n\t\tset_faction_rule = change_leader_rule_never\n\t}}\n"
+               f"\t\tset_faction_leader = yes\n\t}}\n"
+               # Members that left for a dispute war come back once it is settled and they are at peace.
+               f"\tif = {{ limit = {{ is_in_faction = yes }}\n"
+               f"\t\tevery_country = {{ limit = {{ has_country_flag = {p}_compact_readmit is_in_faction = no has_war = no }}\n"
+               f"\t\t\tclr_country_flag = {p}_compact_readmit\n\t\t\t{FED} = {{ add_to_faction = PREV }}\n\t\t}}\n\t}}\n"
                f"\tadd_to_variable = {{ var = {legit} value = {s['monthly_gain']} }}\n"
                f"\tif = {{ limit = {{ has_stability > {s['stable_above']} }} add_to_variable = {{ var = {legit} value = {s['stable_gain']} }} }}\n"
                f"\tif = {{ limit = {{ is_faction_leader = yes }}\n"
@@ -124,7 +129,7 @@ def build(c, union_states: list[int]) -> None:
     dec += [f"\t{compact} = {{", "\t\ticon = generic_form_nation", f"\t\tallowed = {{ tag = {FED} }}",
             f"\t\tavailable = {{ check_variable = {{ {legit} > {s['compact_threshold'] - 1} }} is_in_faction = no }}",
             "\t\tcost = 50", "\t\tfire_only_once = no",
-            "\t\tcomplete_effect = {", f"\t\t\tcreate_faction_from_template = {tmpl}", "\t\t\tset_faction_rule = change_leader_rule_never", f"\t\t\tset_country_flag = {p}_compact_convened",
+            "\t\tcomplete_effect = {", f"\t\t\tcreate_faction_from_template = {tmpl}", f"\t\t\tset_country_flag = {p}_compact_convened",
             f"\t\t\tset_country_flag = {{ flag = {p}_compact_reinvite_wait value = 1 days = {s['reinvite_days']} }}", f"\t\t\t{invites}", "\t\t}",
             "\t\tai_will_do = { base = 20 }", "\t}"]
     c.loc += [f' {compact}: "Convene the Union Compact"',
