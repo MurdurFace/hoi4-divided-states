@@ -159,6 +159,8 @@ Pennsylvania's tree with the inherited federal installations ([design/PEN_tree.m
 ## 1.0: the lower 48, finished
 
 - **California's and Virginia's trees** (the Pacific fleet; the Byrd machine and Norfolk), the last two of the ten.
+  California's is built ([design/CAL_tree.md](design/CAL_tree.md)): 81 focuses of its own, its 0.9 events folded in,
+  four installations added; untested in game.
 - **The shared-tree standard** (below) met by every state without a unique tree.
 - **A full balance pass**: at least five observer runs to 1945 meeting standards section 3 (no state annexed before
   mid-1937; every tier 4 and 5 state past 1938 in half the runs; no state over a quarter of the lower 48 by 1940),

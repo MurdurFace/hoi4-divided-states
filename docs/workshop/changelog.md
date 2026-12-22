@@ -58,6 +58,10 @@ Paste the newest entry into the Workshop change notes box when uploading.
 - Michigan's history events for the Poole murder, General Wilson's death, Flint, the Overpass and Coughlin's
   broadcasts now belong to its tree, with a new event for the November 1936 election; Flint ends as the Sit-Down
   choice says. Frank Murphy can now lead Michigan, and Homer Martin and Arthur Lupp join its people.
+- California has its own tree: Merriam's Republicans to the 1938 election (Olson or Warren), Hiram Johnson's
+  Commonwealth, the growers and the Bund, or the waterfront. Keep the battle line or lay it up; side with the
+  longshoremen or the employers; close the state lines or open camps; EPIC or the Bank of America; talk or stand at
+  Parker Dam. Its 0.9 events now belong to the tree.
 
 ## 0.9.0 - people and politics
 
