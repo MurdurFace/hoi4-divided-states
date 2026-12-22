@@ -257,13 +257,14 @@ Typical of northern and central Mexico in the period (compiled by judgement, not
   Callistas; on 16 June Calles announced his retirement from politics and left for his hacienda and then the United
   States [4] **(dates from search extracts of two sources that disagree by a day)**. Garrido Canabal was dropped from
   Agriculture and Cedillo took the post [24][26].
-- **December 1935.** Calles flew back on 13 December 1935 and denounced the government; on 14 December five Callista
-  senators lost their seats, and on 16 December the Senate removed the governments of Sonora, Sinaloa, Durango and
-  Guanajuato [7]. On 1 January 1936 Calles was in Mexico, politically isolated but at liberty.
+- **December 1935.** Calles flew back in December 1935 (13 December by [7]; the day was not confirmed elsewhere) and denounced the government; on 14 December five Callista
+  senators lost their seats, and in December the Senate removed the governments of Sonora, Sinaloa, Durango and
+  Guanajuato, on 16 December by [7] (confirmed for Sinaloa only [114]) [7]. On 1 January 1936 Calles was in Mexico, politically isolated but at liberty.
 - **April 1936 and after (inside the game).** After a train was dynamited near Mexico City, which the government
   blamed on a Callista plot **(unverified)**, soldiers and police came to Calles's hacienda of Santa Bárbara on 9 April
   1936 and on 10 April he was flown into exile with Luis N. Morones (the CROM labour boss), Luis L. León and Gen. Melchor
-  Ortega [5][6].
+  Ortega [5][6]. The plane landed at San Antonio, Texas, and the party flew on to Dallas before Calles settled in
+  San Diego [113].
 - **The regional strongmen.**
   - **Saturnino Cedillo, San Luis Potosí.** The last of the great military caciques with a quasi-private army,
     built on agrarian colonies of veterans around Ciudad del Maíz that had been used to put down earlier rebellions
@@ -349,7 +350,8 @@ Typical of northern and central Mexico in the period (compiled by judgement, not
 - 26 Mar 1938: Hull's note; the US Treasury suspends silver purchases [43][106].
 - 30 Mar 1938: PRM replaces the PNR [1].
 - May 1938: Britain withdraws its ambassador and relations are severed [43][44].
-- 15 May 1938: San Luis Potosí's congress disowns Cárdenas; Cedillo's revolt follows [44]. 11 Jan 1939: Cedillo killed
+- 15 May 1938: San Luis Potosí's governor, Mateo Hernández Netro, disowns the federal government by manifesto, and
+  Cedillo's revolt follows [44][115]. 11 Jan 1939: Cedillo killed
   [24].
 - 7 Jun 1938: PEMEX created, operating from 20 June [44].
 - 2 Dec 1939: Supreme Court upholds the expropriation [44].
@@ -391,7 +393,7 @@ dates, how it stood on 1 January 1936, any armed incident, the texts, and why th
 - **The Rectification Convention.** Signed at Mexico City on 1 February 1933, ratified 10 November 1933: the two
   countries would straighten and stabilise the river through the El Paso and Juárez valley from Córdova Island down to
   Box Canyon, sharing the cost 88 percent American and 12 percent Mexican, balancing the land each side gave up and
-  leaving the commission to maintain the new channel [59]. The work shortened a 155-mile reach by 67 miles [57][58]
+  leaving the commission to maintain the new channel [59]. The work was planned to shorten a 155-mile reach to 88 miles [57][58] (a marker gives 86 as built **(unverified)**)
   and exchanged numerous parcels; Chamizal, Córdova Island and other tracts were expressly left aside [58][59].
   Negotiations to settle the boundary had been renewed in 1930 [61].
 - **On 1 January 1936:** settled in principle and under construction. The American section of the commission sat at El
@@ -446,8 +448,8 @@ dates, how it stood on 1 January 1936, any armed incident, the texts, and why th
   the Salado, begun in 1927 and finished in 1930, with an irrigation district operating from 1931 **(single
   local source)**.
 - **On 1 January 1936:** live and unsettled; both sides were building upstream works and the Texas valley's water users
-  faced a worsening position [64] **(extract)**. Settled only by the 1944 treaty, under which Mexico delivers an average
-  of 350,000 acre-feet a year from its tributaries [57].
+  faced a worsening position [64] **(extract)**. Settled only by the 1944 treaty, under which Mexico delivers a minimum
+  average of 350,000 acre-feet a year over five-year cycles, a third of the flow of six tributaries [57].
 - **Why it reopens:** here Mexico is the upstream party with the leverage. A Mexico that dams the San Juan and the
   Conchos holds the Texas lower valley's water, and the Colorado link (8.5) gives it a bargaining reason to use it.
 
@@ -456,9 +458,10 @@ dates, how it stood on 1 January 1936, any armed incident, the texts, and why th
   water through Mexico. **American parties:** CAL (the Imperial Valley; the All-American Canal), ARZ (Yuma; the lower
   river; Arizona feared Mexico would take water it wanted), NEV (Hoover Dam) [ARZ].
 - **History.** The Imperial Valley was first irrigated by the Alamo Canal, which ran mostly through Mexico; a breach in
-  1905 to 1907 sent the whole river into the Salton Sink [68]. A 1904 concession let the Imperial Irrigation District's
-  Mexican subsidiary, the Compañía de Terrenos y Aguas de la Baja California, run the canal through Mexico for 50
-  years [53]. Mexico used about 500,000 acre-feet a year in 1922 [66] **(extract)**. The Boulder Canyon Project Act of
+  1905 to 1907 sent the whole river into the Salton Sink [68]. A 1904 concession let the Sociedad de Irrigación y Terrenos de la Baja California, the Mexican subsidiary of the
+  California Development Company, run the canal through Mexico for 50 years; the Imperial Irrigation District (formed
+  1911) bought the system in 1916 and its subsidiary, the Compañía de Terrenos y Aguas de la Baja California, held the
+  concession after that [53][116]. Mexico used about 500,000 acre-feet a year in 1922 [66] **(extract)**. The Boulder Canyon Project Act of
   1928 authorised Hoover Dam, Imperial Dam and the All-American Canal, and Section 20 said nothing in it recognised or
   denied any Mexican right to the river [66]. Lake Mead began filling on 1 February 1935 and the dam was dedicated on
   30 September 1935; the first generators ran in the second half of 1936 [68]. Imperial Dam was built from 1936 to 1938
@@ -513,7 +516,8 @@ dates, how it stood on 1 January 1936, any armed incident, the texts, and why th
 ### 8.8 Mexicans in the Southwest: population, consulates and the repatriations
 - **Stake:** people: Mexican nationals and Mexican Americans. **American parties:** TEX, CAL, ARZ, NMX (and CLR, ILL
   and MCH, beyond the border).
-- **Population.** The 1930 census, the only one with a "Mexican" race category, counted about 1.4 million, most in
+- **Population.** The 1930 census, the only one with a "Mexican" race category, counted about 1.4 million (1,422,533, US-born children of Mexican parents
+  included; the Mexican-born were about 641,000) [88], most in
   Texas (683,681) and California (368,013) [88]; 266,046 of the Texans were Mexican-born [89]. Enumerators assigned race
   and often counted US-born Mexican Americans as white, so the true figure was higher [90]. Arizona and New Mexico
   figures were not read (the ARZ dossier gives about a quarter of Arizona) [ARZ].
@@ -548,7 +552,7 @@ dates, how it stood on 1 January 1936, any armed incident, the texts, and why th
   in Texas, New Mexico, and Arizona" [72]. The British deciphered it and gave it to Wilson on 24 February; it was
   published on 1 March 1917 [73]. Carranza had a military commission study the offer; it judged the United States too
   strong, German help unreliable and the lost lands impossible to govern, being full of armed English speakers, and
-  he declined in April 1917 [74] **(extract; the source site refused automated access)**.
+  he declined [74]. The month (April 1917) was not confirmed **(unverified)**.
 - **How live in 1936.**
   - *Official:* not at all. No Mexican government after 1848 claimed the ceded lands; the 1906 and 1933 treaties and the
     claims conventions all took the line as given [62][59]. Cárdenas's foreign policy rested on the Good Neighbor
@@ -857,6 +861,10 @@ separate the Colorado delta from Tijuana) and a Juárez state cut from 482 would
 110. https://en.wikipedia.org/wiki/Manuel_%C3%81vila_Camacho (extract)
 111. https://www.nps.gov/places/village-of-columbus-and-camp-furlong-columbus-new-mexico.htm (extract)
 112. https://repositorio.colmex.mx/downloads/gq67jr633?locale=en (El Colegio de México, border city populations 1930 to 1980) (extract)
+113. *Time*, "Mexico: Solution Without Blood", 20 April 1936: https://time.com/archive/6892328/mexico-solution-without-blood/
+114. *Excélsior*, on the 1935 disappearance of powers in Sinaloa: https://www.excelsior.com.mx/nacional/mc-evoca-era-cardenas-para-pedir-desaparicion-poderes-sinaloa
+115. INAH, *Historias*, on Cedillo's rising: https://revistas.inah.gob.mx/index.php/historias/article/download/17339/18564/37004
+116. Grijalva, on the 1904 concession (the dossier's [53] read in full): https://ref.uabc.mx/ojs/index.php/ref/article/download/158/717?inline=1
 
 Dossiers cited: [TEX], [CAL], [ARZ], [NMX] in docs/research/us/.
 
@@ -867,6 +875,18 @@ Rodríguez, *Decade of Betrayal*; Norris Hundley, *Dividing the Waters* (1966) o
 the Handbook of Texas (Plan of San Diego, Chamizal), which refused access to the Texas pass.
 
 ## Verification
+
+Independent check for 0.8 (a second reading of the claims the disputes rely on, each against a page opened in full
+unless noted): the Chamizal, the 1906 and 1933 conventions, the Gadsden sale, the Gold Shirts, the Yaqui decree, the
+oil dates, the army's size, Ambos Nogales and Cárdenas's election were confirmed. Corrected: the 1904 Alamo Canal
+concession went to the California Development Company's Mexican subsidiary, not the Imperial Irrigation District's
+(formed 1911) [116]; Calles's plane landed at San Antonio, not an unnamed border town [113]; San Luis Potosí's governor,
+not its congress, disowned the federal government on 15 May 1938 [115]; the rectification's 67 miles are the planned
+figure; the 1944 treaty's 350,000 acre-feet are a minimum average over five years; the 1.4 million of 1930 count the
+census's "Mexican" race category, of whom about 641,000 were Mexican-born. Still unconfirmed: the exact day of Calles's
+return (13 December 1935), the day the Senate removed the Sonora, Durango and Guanajuato governments (Sinaloa's is
+confirmed [114]), the month Carranza declined the German offer, the date of the Asalto (only January 1937 was read in
+full), the 1930 commission report and the Don Martín dam dates.
 Check of the highest-risk claims, each made by opening the page named (or the downloaded PDF), not by trusting the
 citation.
 

@@ -1,0 +1,252 @@
+# Disputes between the states and Mexico or Canada (docs/design/foreign.md). tools/foreign.py turns this into the
+# "Across the Border" decision category, its events, the truce rules, Britain's answer for Canada and AI strategy.
+# The ladder is the one in data/disputes.toml (docs/design/dynamics.md section 3.3); the numbers in that file's
+# [settings] apply here too, and any key set in [settings] below overrides them.
+#
+# [powers.TAG]   a foreign power, by its base-game tag
+#   name         for text
+#   tier         power tier for claim_budget (docs/standards.md section 3)
+#   holders      original tags that can hold the power's side of a dispute: whoever owns the dispute's seat state
+#                and has one of these original tags is the foreign party (foreign.md section 3, rule 2), so a
+#                breakaway Mexico from a civil war, or a released Quebec, inherits the quarrels on its border
+#   war          whether the power may escalate a standoff to war itself
+#   dominion_of  optional: the overlord asked first when a state escalates against the power (Canada: Britain)
+#
+# [disputes.ID]
+#   name, kind (territory | prize | water), grade (B, or C with `by`), sources, desc: as in data/disputes.toml.
+#                Sources may be dossiers in docs/research/foreign/ or docs/research/us/
+#   foreign      the power
+#   state        the state nation on the other side
+#   seat         the foreign state the quarrel is about. Its owner is the foreign party; a state's war over the
+#                dispute is fought for it alone
+#   front        the state's regions a foreign war goal covers, where there is no stake (needed if the power can
+#                go to war)
+#   stake        optional, territory only: a region of the state, or a list (a ladder), that the foreign side
+#                takes by winning a war (grade C claims)
+#   prize        optional: the building that moves to the winner of a prize or territory dispute without a stake
+#                (industrial_complex by default); a building on the loser's seat or first front region goes first
+#   war          optional, default true: false stops the dispute at the standoff for both sides
+#   opens        optional date: nobody can press before it
+#   lever_until  optional date, water only: before it, a standoff by the foreign side leaves the state's fields dry
+#                for half a year; after it, a standoff by the state does the same to the foreign side
+#   sides_with   optional: states that take the foreign side's part, losing opinion of the state when it is pressed
+#   treaty       the name of the settlement (a convention, treaty or joint commission)
+#   confirms     optional: the settlement confirms one the Union made, so Washington gains when a state that
+#                recognises it signs (foreign.md section 3, rule 5)
+#
+# Facts and citations: docs/design/foreign.md section 4, from docs/research/foreign/MEX.md and CAN.md.
+
+[settings]
+foreign_press_cost = 50
+london_days = 180             # after Britain is asked about a Canadian dispute, it is not asked again for this long
+lever_days = 180              # how long a cut canal leaves the fields dry
+calles_rising = "1936.4.10"   # Calles was deported on 10 April 1936; in the mod he will not go
+callista_states = [483, 481, 484, 482]   # Sonora, Sinaloa, Baja California, Chihuahua
+callista_size = 0.3
+oil_strike = "1936.5.28"      # the oil workers' strike of 28 May 1936
+oil_decree_days = 180         # after Mexico backs the union, how long until it can decree the expropriation
+oil_board_days = 570          # via the labour board instead, as history did (award of 18 December 1937)
+
+[powers.MEX]
+name = "Mexico"
+tier = 2
+holders = ["MEX"]
+war = true
+
+[powers.CAN]
+name = "Canada"
+tier = 1
+holders = ["CAN", "QUE"]
+war = false
+dominion_of = "ENG"
+
+# Starting opinion (foreign.md section 6): a power's opinion of a state on 1 January 1936.
+[opinion]
+MEX = { TEX = -10, NMX = -10, ARZ = -10, CAL = -5 }
+CAN = { ILL = -10, WSH = -10, MCH = 10, WSC = 10, MIN = 10, OHI = 10, NYK = 10, VMT = 10, NHA = 10, MNE = 10 }
+
+# ------------------------------------------------------------------------------ Mexico ----
+
+[disputes.chamizal]
+name = "The Chamizal"
+foreign = "MEX"
+state = "TEX"
+seat = 482                    # Chihuahua: Ciudad Juárez
+front = [1117]                # West Texas: El Paso
+kind = "territory"            # a few hundred acres inside El Paso's province, so it is fought for a factory
+grade = "B"
+sources = ["MEX", "TEX"]
+treaty = "the Chamizal Convention"
+desc = "The Rio Grande moved south after 1864 and left the Chamizal tract on the El Paso side. An arbitration in 1911 awarded most of it to Mexico, and Washington refused the award. Mexico has never let it go."
+
+[disputes.lower_rio_grande]
+name = "The Lower Rio Grande"
+foreign = "MEX"
+state = "TEX"
+seat = 480                    # Coahuila: the Salado and the San Juan
+front = [1116]                # San Antonio and the South: the lower valley
+kind = "water"
+grade = "B"
+sources = ["MEX"]
+treaty = "a Rio Grande water treaty"
+desc = "No treaty divides the river below Fort Quitman, and Mexico's tributaries feed much of the flow that waters the Texas lower valley. The joint commission reported in 1930 without agreement, and Mexico has dammed the Salado."
+
+[disputes.juarez_water]
+name = "The Juárez Water"
+foreign = "MEX"
+state = "NMX"
+seat = 482
+front = [1118]                # Lower Rio Grande: Elephant Butte and the Mesilla
+kind = "water"
+grade = "B"
+sources = ["MEX", "NMX"]
+treaty = "a renewal of the 1906 water convention"
+confirms = true
+desc = "By the convention of 1906 the United States owed Mexico 60,000 acre-feet a year from Elephant Butte for the Juárez valley. The dam is now New Mexico's, and Mexico wants its water from whoever holds it."
+
+[disputes.colorado]
+name = "The Colorado and the Alamo Canal"
+foreign = "MEX"
+state = "CAL"
+seat = 484                    # Baja California: the Mexicali valley and the canal headworks
+front = [1173]                # the Colorado Desert: the Imperial Valley
+kind = "water"
+grade = "B"
+sources = ["MEX", "CAL"]
+lever_until = "1940.1.1"      # the All-American Canal's first water, 1940
+treaty = "a Colorado River water treaty"
+desc = "The Imperial Valley still drinks through the Alamo Canal, which runs through Mexico. There is no treaty on the Colorado and the talks of 1930 failed. Until the All-American Canal is finished, whoever holds Mexicali holds the valley's water."
+
+[disputes.mexicali_lands]
+name = "The Mexicali Lands"
+foreign = "MEX"
+state = "CAL"
+seat = 484
+front = [1173]
+kind = "prize"
+grade = "B"
+sources = ["MEX", "CAL"]
+opens = "1937.1.27"           # the Asalto a las Tierras: Colorado River Land Company land occupied for ejidos
+treaty = "a claims convention"
+desc = "The Colorado River Land Company of Los Angeles owned most of the Mexicali valley. Landless farmers have occupied it for ejidos, and California demands its citizens' land or the price of it."
+
+[disputes.gadsden_tucson]
+name = "The Gadsden Strip"
+foreign = "MEX"
+state = "ARZ"
+seat = 483                    # Sonora
+stake = [1207]                # Tucson and the Copper Border
+kind = "territory"
+grade = "C"
+by = "MEX"
+sources = ["MEX"]
+treaty = "a boundary convention"
+desc = "Santa Anna sold the land south of the Gila in 1853 for ten million dollars, and the sale helped drive him from power. No Mexican government has claimed it since, but the Union that bought it is gone."
+
+[disputes.gadsden_mesilla]
+name = "The Mesilla"
+foreign = "MEX"
+state = "NMX"
+seat = 482
+stake = [1118]                # Lower Rio Grande: the Mesilla valley
+kind = "territory"
+grade = "C"
+by = "MEX"
+sources = ["MEX"]
+treaty = "a boundary convention"
+desc = "The Mesilla valley was Mexican until the Gadsden sale of 1853, which the Mexicans call the Mesilla treaty. No Mexican government has claimed it since, but the Union that bought it is gone."
+
+# ------------------------------------------------------------------------------ Canada ----
+
+[disputes.chicago_diversion]
+name = "The Chicago Diversion"
+foreign = "CAN"
+state = "ILL"
+seat = 276                    # Southern Ontario
+kind = "water"
+grade = "B"
+war = false                   # no shared border, and Canada cannot declare war
+sources = ["CAN"]
+sides_with = ["MCH", "WSC", "MIN", "OHI", "PEN", "NYK"]   # the lake states that sued Illinois
+treaty = "a Great Lakes water treaty"
+desc = "Chicago draws water out of Lake Michigan to flush its sewage down the Illinois, lowering every lake below it and Canada's water power. The Supreme Court ordered the cut to 5,000 cubic feet a second by 31 December 1935, and there is no court now."
+
+[disputes.trail_smelter]
+name = "The Trail Smelter"
+foreign = "CAN"
+state = "WSH"
+seat = 473                    # British Columbia
+kind = "prize"
+grade = "B"
+sources = ["CAN", "WSH"]
+treaty = "a renewal of the Trail convention"
+confirms = true
+desc = "Fumes from the smelter at Trail blow down the Columbia onto Stevens County's farms. A tribunal was set up in 1935 between two federal governments, and only one is left."
+
+[disputes.fraser_sockeye]
+name = "The Fraser Sockeye"
+foreign = "CAN"
+state = "WSH"
+seat = 473
+kind = "water"
+grade = "B"
+sources = ["CAN"]
+treaty = "a sockeye convention"
+desc = "The Fraser's sockeye pass through Puget Sound before they reach the river. The convention to share them sat in the Senate for six years, and Washington state's fleets need answer to no Senate now."
+
+[disputes.st_lawrence]
+name = "The St Lawrence Power"
+foreign = "CAN"
+state = "NYK"
+seat = 276
+kind = "prize"
+grade = "B"
+sources = ["CAN"]
+treaty = "a St Lawrence power treaty"
+desc = "The rapids between Ontario and New York could light half the North. The Senate rejected the waterway treaty in 1934, and Ontario wants to sell its power on its own terms."
+
+[disputes.distillers]
+name = "The Distillers' Claims"
+foreign = "CAN"
+state = "MCH"
+seat = 276
+kind = "prize"
+grade = "B"
+sources = ["CAN"]
+treaty = "a claims settlement"
+desc = "Canadian distillers grew rich on the liquor smuggled across the Detroit River. The Treasury claimed millions in unpaid duties, Canada protested in January 1936, and Michigan's courts can reach the distillers' goods."
+
+[disputes.western_waters]
+name = "The Western Boundary Waters"
+foreign = "CAN"
+state = "MIN"
+seat = 467                    # Manitoba
+kind = "water"
+grade = "B"
+sources = ["CAN"]
+treaty = "a joint boundary waters commission"
+desc = "Every spring flood on the Roseau and the Red runs north from Minnesota into Manitoba, and the levels of the Lake of the Woods are a matter for a commission that no longer has an American side."
+
+[disputes.memphremagog]
+name = "Lake Memphremagog"
+foreign = "CAN"
+state = "VMT"
+seat = 468                    # the Saint Lawrence: Quebec
+kind = "water"
+grade = "B"
+sources = ["CAN"]
+treaty = "a lake levels agreement"
+confirms = true
+desc = "A Quebec textile company's dam holds up the lake and floods farms around Newport. The two federal governments agreed the levels in November 1935, and Vermont has no standing under that agreement."
+
+[disputes.aroostook]
+name = "The Aroostook"
+foreign = "CAN"
+state = "MNE"
+seat = 465                    # New Brunswick
+kind = "territory"
+grade = "C"
+by = "MNE"
+sources = ["CAN"]
+treaty = "a boundary convention"
+desc = "In 1839 Maine sent its militia to the Aroostook against New Brunswick's loggers, and the treaty of 1842 gave Britain more of the disputed land than Maine thought just."

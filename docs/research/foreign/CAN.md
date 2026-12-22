@@ -299,7 +299,7 @@ modern types, twenty Northrop Deltas, arrived late in 1936 [47].
   to go into Maine; then to fall back destroying bridges and railways until British help arrived [36][37]. Brown and
   other officers scouted the targets in plain clothes between 1921 and 1926 [36]. Stacey says the plan was worked on
   irregularly until 1926 and then simply not kept current [38]; other accounts say McNaughton ended it in 1928 and
-  most of its papers were destroyed [36]. Why it lapsed: McNaughton's own reasoning, recorded in 1931, was that naval
+  most of its papers were destroyed [36], but he became Chief of the General Staff only in 1929, so that date is doubtful. Why it lapsed: McNaughton's own reasoning, recorded in 1931, was that naval
   parity made British reinforcement impossible and that defence against the United States had become a political,
   not a military, problem [39][38]. The army's planning moved to Scheme No. 2 (neutrality in a US-Japanese war,
   finished 1938) and Scheme No. 3 (an expeditionary force, approved 1932, recirculated 22 January 1938) [38].
@@ -567,7 +567,8 @@ successor, deal with Washington's caretaker, or act alone. That is the common ro
   Public Works) drafted terms at Winnipeg on 9 and 10 July 1928, asking among other things what effect drainage had
   had on the Roseau and Red River floods; Washington asked that Manitoba's works stop until the Commission reported;
   a Red River reference was left for later [90].
-- **Standing on 1 January 1936:** referred and unresolved (the Commission's report was not found)
+- **Standing on 1 January 1936:** referred to the Commission on 14 December 1928, when Canada had accepted the terms on
+  10 December and Manitoba's works were suspended [109]; unresolved (the Commission's report was not found)
   **(unverified)**.
 - **Why the collapse reopens it:** **Alt-history.** Every spring flood on the Red runs from North Dakota and
   Minnesota into Winnipeg. With no commission, drainage on one side is flooding on the other.
@@ -598,7 +599,7 @@ successor, deal with Washington's caretaker, or act alone. That is the common ro
   gave about 7,015 square miles to the United States and 5,012 to Britain, keeping a year-round British route from
   Quebec to the Maritimes; Maine and Massachusetts were each paid $150,000, and Webster used a map that favoured
   Britain's case to win Maine over [63].
-- **Standing on 1 January 1936:** settled, remembered. War Plan Red's 1935 study again named Maine as the
+- **Standing on 1 January 1936:** settled, remembered. an Army War College committee study of 18 December 1935 (not a revision of War Plan Red) again named Maine as the
   approach to Quebec (from Jackman) and to Saint John [41]; Defence Scheme No. 1 had sent Maritime troops into Maine
   [36].
 - **Armed incident:** the 1839 militia mobilisation, without combat [63].
@@ -662,13 +663,13 @@ successor, deal with Washington's caretaker, or act alone. That is the common ro
   Coast Guard's seizure of the *Josephine K.* in 1932 [15]. The Lunenburg schooner *I'm Alone* was chased by the
   cutter *Wolcott* and shelled and sunk by the *Dexter* in the Gulf of Mexico on 22 March 1929; boatswain Leon
   Mainguy died [29]. The arbitration found the owners to be Americans; the commissioners' joint final report is
-  dated 5 January 1935 [29][30], and the press reported an American apology and $25,000 for Canada [31]
-  **(unverified amount)**.
-- **Standing on 1 January 1936:** live. On 13 January 1936 Canada protested a US bill that let the Treasury embargo
+  dated 5 January 1935 [29][30], and the report recommended an American apology and $25,000 for Canada, and $10,185 for
+  Mainguy's widow [29][108].
+- **Standing on 1 January 1936:** live. On 11 January 1936 Canada's chargé protested orally (recorded in Moore's letter of 13 January) a US bill that let the Treasury embargo
   any foreign distiller's liquor until it put up security of up to double its revenue claim (one claim was
   $30 million), as coercive, discriminatory, contrary to the 1924 treaty and to Article XI of the new trade
-  agreement [88]; by May 1936 Washington had agreed a civil settlement with four distilleries, among them the
-  Seagram interests, and dropped the criminal cases [89].
+  agreement [88]; in May 1936 civil settlements with four distilleries, Seagram's
+  among them, were still being negotiated and the criminal cases were treated as closed [89].
 - **Armed incident:** yes: the *I'm Alone*, a Canadian-registered ship sunk by gunfire with one dead [29].
 - **Why the collapse reopens it:** **Alt-history.** Prohibition's repeal was ratified by the states in 1933 and can
   stand in the lore **(design judgement)**. But a patchwork of state liquor laws, state tariffs and state navies on
@@ -716,7 +717,8 @@ successor, deal with Washington's caretaker, or act alone. That is the common ro
   season 16 November to 15 February) was the first treaty Canada signed alone [72][71]; it was replaced by a
   convention signed at Ottawa on 9 May 1930 that gave the commission regulatory power [73][71], and was under
   revision in 1936 [87]. The Fraser sockeye convention was signed at Washington on 26 May 1930 [73][74]; the US Senate
-  did not approve it until 1937 (in force 28 July 1937), and the commission it created divided the catch equally
+  gave its consent, with reservations, only on 16 June 1936 **(from a catalogue record)**, and it came into force on
+  28 July 1937 [74], and the commission it created divided the catch equally
   [74].
 - **Standing on 1 January 1936:** live: the sockeye convention had sat in the Senate for five and a half years.
 - **Why the collapse reopens it:** **Alt-history.** Washington state's fleets can take the sockeye before they reach
@@ -819,7 +821,7 @@ Not quarrels with any one state, but the reason Canadians would read a collapse 
   still amended in London [3] and it shared the King with Britain. In the base game it starts as Britain's dominion
   (autonomy level "dominion") and a member of the Allies [game files].
 - **Ottawa.** King's policy was no commitments, conciliation and, toward the United States, friendship: in January
-  1937 he told his party that conflict with the United States was "eliminated from our mind" [38]. His army had
+  1937 (20 January, in a private address to his members of Parliament) he told his party that conflict with the United States was "eliminated from our mind" [38]. His army had
   concluded in 1931 that war with the United States could only end badly without British reinforcement, which naval
   parity had made impossible [39]. His government refused to pay for an Alaska highway in 1936 because it might
   compromise Canadian neutrality [101]. In 1938 he welcomed Roosevelt's pledge as putting Canada's defence "in good
@@ -945,10 +947,10 @@ column. No candidate needs a new map state on the Canadian side; the ones that w
 | The Maine line (Aroostook and Madawaska) | MNE | Territory | C: armed mobilisation in 1839, settled 1842; named in both war plans | 465, 468 / 1082 | [36][41][63] |
 | Quoddy and Machias Seal Island | MNE | Water, territory | C (B if the real 1935 works are kept): Canadian water needed for Maine's tidal power; an island claimed by both | 465 / 1082 | [27][67][68] |
 | The North Atlantic fisheries | MAS, MNE | Water | C: settled by the 1910 award; Newfoundland still British | 464 (and British 331) / 357, 1082 | [69][70] |
-| Smuggling and the distillers' claims | MCH, NYK, MAS (LOU for the *I'm Alone*) | Prize | B: Canadian protest of 13 January 1936 and settlement talks; A only if the *I'm Alone* sinking (1929, one dead) counts as an armed confrontation with a state that inherits the cutters | 276, 468, 464 / 393, 358, 357 | [29][30][31][51][75][88][89] |
+| Smuggling and the distillers' claims | MCH, NYK, MAS (LOU for the *I'm Alone*) | Prize | B: Canadian protest of 11 January 1936 and settlement talks; A only if the *I'm Alone* sinking (1929, one dead) counts as an armed confrontation with a state that inherits the cutters | 276, 468, 464 / 393, 358, 357 | [29][30][31][51][75][88][89] |
 | The Trail smelter and the Columbia | WSH | Water, prize (the smelter) | B: in arbitration under the 1935 convention; IJC award paid 2 November 1935 | 473 / 386 | [32][33][76] |
 | The Kootenay | IDA, MTA | Water | C: latent until the 1938 floods | 473 / 387, 388 | [84][85] |
-| The Fraser sockeye and Pacific halibut | WSH, ALK | Water | B: sockeye convention stalled in the Senate 1930 to 1937; halibut convention under revision | 473, 740 / 386, 463 | [71][72][73][74][87] |
+| The Fraser sockeye and Pacific halibut | WSH, ALK | Water | B: sockeye convention stalled in the Senate 1930 to 1936; halibut convention under revision | 473, 740 / 386, 463 | [71][72][73][74][87] |
 | Point Roberts | WSH | Territory | C: an exclave reachable only through Canada; too small for a state | 473 / 386 | [66] |
 | The San Juan Islands | WSH | Territory | C: the 1859 standoff, settled 1872 | 740 / 386 | [65] |
 | The Alaska panhandle and the Yukon outlet | ALK | Territory | C: the 1903 award, Canada's oldest boundary grievance; Alaska needs a road through Canada | 471, 864 / 463 (a panhandle state would need a cut from 463) | [34][35][59][101][ALK] |
@@ -1065,6 +1067,8 @@ page and is marked unverified where used.
 105. Legislative Assembly of British Columbia, on the 1895 disenfranchisement of Japanese Canadians: https://www.leg.bc.ca/node/319
 106. US Senate, "Treaties Rejected by the Senate": https://www.senate.gov/legislative/RejectedTreaties.htm
 107. Wikipedia, "St. Lawrence Seaway": https://en.wikipedia.org/wiki/St._Lawrence_Seaway
+108. *I'm Alone* commissioners' joint final report, 5 January 1935, RIAA vol. III: https://legal.un.org/riaa/cases/vol_III/1609-1618.pdf
+109. *FRUS 1928*, vol. II, doc. 31, on the Roseau reference: https://history.state.gov/historicaldocuments/frus1928v02/d31
 
 US dossiers cited by tag: [ALK] docs/research/us/ALK.md; [IDA] IDA.md; [MCH] MCH.md; [MIN] MIN.md; [MTA] MTA.md;
 [NDK] NDK.md; [NWE] NWE.md; [WSH] WSH.md. Game files: history/states and history/countries of Hearts of Iron IV
@@ -1077,6 +1081,18 @@ Trade* (scanned); the full text of the I'm Alone report; the IJC's Roseau River 
 Woodbridge speech of 20 August 1938.
 
 ## Verification
+
+Independent check for 0.8 (a second reading of the claims the disputes rely on): the Chicago decree, the Boundary
+Waters Treaty, the 1932 waterway treaty and the 1934 vote, the Trail smelter dates and tribunal, the halibut
+conventions, the Alaska tribunal, the Aroostook figures, King's dates, Alberta, Regina and Newfoundland were
+confirmed. Corrected: the Senate consented to the sockeye convention on 16 June 1936, not in 1937 (it came into force
+on 28 July 1937); Canada's protest against the distillers' bill was made orally on 11 January 1936 (13 January is the
+date of the American letter recording it), and the settlements with four distillers were still being negotiated in
+May 1936; the Roseau was referred to the Commission on 14 December 1928 [109]; the *I'm Alone* apology and $25,000 are
+the commissioners' recommendations in their report of 5 January 1935, now read [108]; the 1935 Maine study was an Army
+War College committee's, not a revision of War Plan Red; a McNaughton cancellation of Defence Scheme No. 1 in 1928 does
+not fit his appointment in 1929. Hepburn's open opposition to the seaway dates from 1937; in 1934 he objected to cost
+and timing. Still unconfirmed: when the Commission reported on the Roseau.
 Independent check of the highest-risk claims, each by reopening the page or the downloaded text, not by trusting
 the first reading.
 1. 1935 election: Liberals 173, Conservatives 39, CCF 7, Social Credit 17, Reconstruction 1, turnout 74.2 percent:
@@ -1110,8 +1126,9 @@ the first reading.
 11. Sockeye convention signed 26 May 1930, in force 1937, commission set up 28 October 1937 at New Westminster:
     confirmed [73][74]. The in-force day of 28 July 1937 rests on a search summary of the UK treaty record and is the
     one detail not reopened.
-12. Defence Scheme No. 1: circulated April 1921, worked on until 1926 [38]; 12 April 1921 and McNaughton's
-    termination in 1928 [36]. The two accounts differ; both are given.
+12. Defence Scheme No. 1: circulated April 1921, worked on until 1926 and never reduced to final form [38]. The
+    termination by McNaughton in 1928 [36] does not hold: he became Chief of the General Staff only in 1929, and no
+    formal cancellation is recorded. Rechecked in 0.8.
 13. McNaughton's 1931 reasoning on the United States and naval parity: confirmed against the Historical Section
     report's quotation of his paper of 21 December 1931 [39].
 14. Militia strengths (51,287 and 3,688 in 1931; 51,418 in 1938; 4,261 in 1939) and the 1936 reorganisation figures:
