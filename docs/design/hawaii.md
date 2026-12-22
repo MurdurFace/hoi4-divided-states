@@ -1,8 +1,13 @@
-# Hawaii: Oahu, the outer islands and the garrison
+# Hawaii: famine, five interests and a lost kingdom
 
-Status: **a first sketch, 22 December 2026, for release 1.5; nothing here is built.** The central idea, Oahu against the outer
-islands with the garrison as the third force, came from a player who lives in Hawaii. Facts are from
-[docs/research/us/HAW.md](../research/us/HAW.md), by section. It joins that dossier's own proposals (its section 10).
+Status: **the plan for release 1.5, as of 22 December 2026; nothing here is built.** Most of its ideas came from a player who
+lives in Hawaii: the famine, Oahu against the outer islands, the garrison's short window, the interests modelled on
+Bulgaria, and the Crown's two roads. Facts are from [docs/research/us/HAW.md](../research/us/HAW.md), by section. It joins that
+dossier's own proposals (its section 10).
+
+**In short.** Hawaii cannot feed itself, and everyone knows it. Five interests each have an answer, and the player keeps them
+in balance while the food runs down. Lose the balance and the strongest angry one rises. Whoever is trusted at the end
+decides what Hawaii becomes: a state again, a kingdom, a company republic, a barracks or a workers' commonwealth.
 
 ## 1. The conflict
 
@@ -11,12 +16,13 @@ nobody pays. Oahu had about 55% of the people in 1930 and nearly all the troops 
 without ships from the mainland. The outer islands have more land for each person, few soldiers, and a kingdom within
 living memory.
 
-| Side | Path | Wants |
-| --- | --- | --- |
-| **Oahu** | Democratic | To rejoin the mainland: California or a restored Union, with Pearl Harbor traded for food and fuel |
-| **The outer islands** | Non-aligned | Independence: the kingdom restored, and cane land turned to food |
-| **The garrison** | Fascist | Military rule from Oahu, before the stores run out |
-| **Field and dock workers** | Communist, or labour within the democratic path | One union across ethnic lines, as Hilo's longshoremen began in November 1935 ([HAW] 2, 5) |
+| Interest | Path | Wants | Stronghold |
+| --- | --- | --- | --- |
+| **Statehood supporters** | Democratic | To rejoin the mainland: California or a restored Union, with Pearl Harbor traded for food and fuel | Oahu |
+| **Royalists** | Non-aligned, or fascist after a victory (section 5) | Independence: the kingdom restored, and cane land turned to food | The outer islands |
+| **Sugar companies** | Non-aligned | A republic they run, on the model of 1894 ([HAW] 7), with a market for sugar | Honolulu, and the cane land everywhere |
+| **The garrison** | Fascist | Military rule from Oahu, before the stores run out | Oahu |
+| **Field and dock unions** | Communist, or labour within the democratic path | One union across ethnic lines, as Hilo's longshoremen began in November 1935 ([HAW] 2, 5) | Hilo and the plantations |
 
 - **Nobody was a majority.** People of Japanese ancestry were the largest group, at roughly 40%. The case for rejoining is
   carried by the sugar agencies, the services and the statehood politicians: a small group with most of the power.
@@ -125,14 +131,48 @@ homestead act of 1921 ([HAW] 5). It would be slow, and the ali'i and the compani
 
 ## 6. On the map
 
-The base game puts the eight main islands in one state (629) of five provinces, with Honolulu and Pearl Harbor in 4180. It
-has to be split into Oahu and at least one outer state. Which provinces are which islands must be checked. The breakaway can
-use the secession system the mainland movements already have.
+The base game puts the eight main islands in one state (629) of five provinces. Read from the map file:
 
-## 7. Open
+| Province | Island | Goes to |
+| --- | --- | --- |
+| 4180 | Oahu, with Honolulu and Pearl Harbor | **Oahu**, which keeps the ID 629 |
+| 12021, 10048 | Hawaii, the Big Island: Hilo and the western side | **Hawaii Island** |
+| 7195 | Maui, with its neighbours | **Maui** |
+| 7112 | Kauai | **Kauai** |
 
-- Which island leads the outer islands: Hawaii (Hilo) or Maui.
-- How long the window lasts. Starting value: a year, to be tuned in test runs. How much food and fuel was really in store in
-  1936 needs a source.
-- The numbers in section 4: starting trust and power, the size of each step, and how the AI plays it.
+- **Hilo leads the outer islands** if they leave. It was the second town of the territory (19,468 people in 1930, [HAW] 1) and
+  is the only other victory point. A proposal, to be put to readers from Hawaii.
+- **The breakaway** uses the secession system the mainland movements already have. It needs a tag of its own.
+- **Oahu keeps the ID 629** because base game content looks for it there, the raid on Pearl Harbor among it.
+
+## 7. Order of work
+
+1. **Research the gaps:** food and fuel in store in 1936, food grown on each island, population by island, and the facts of
+   section 5. An independent check of the dossier's weakest claims.
+2. **Split the map** and set each island's people, factories and forces.
+3. **The engine:** the famine and the Stockpile, playable with the shared tree.
+4. **The five interests:** trust, power, their bonuses and penalties, the warning, the rising and who takes which side.
+5. **The focus tree:** a shared opening on the famine and the harbour, then a branch for each interest, then the Crown's two
+   roads. It replaces the "states only" setting in data/nations.toml.
+6. **The neighbours:** harbour deals with California, Britain and Japan, through the triggers 1.1 builds ([world.md](world.md)).
+7. **Test:** observer runs, then a game by a player from Hawaii.
+
+**What a finished Hawaii should do in test runs**
+
+| Target | Runs |
+| --- | --- |
+| The famine is over, or Hawaii has a patron, by the end of 1938 | most |
+| A rising, by any interest | some, never all |
+| The garrison takes power | a minority |
+| At least three different governments in 1940 across five runs | the set |
+| The AI never chooses the deportation branch of section 5 | all |
+
+## 8. Open
+
+- How long the garrison's window lasts. Starting value: a year, to be tuned.
+- The numbers in section 4: starting trust and power, and the size of each step.
+- Whether **Land for the People** (section 5) is a road of its own.
+- Whether the outer islands wanted independence more than Oahu did. The plan assumes so; the dossier does not show it.
 - Readers from Hawaii for the text, above all on the kingdom and Native Hawaiian politics.
+- **For Canada too?** If section 4 plays well, Quebec has a similar mix ([canada.md](canada.md)). Canada comes first in the
+  order, so the system may have to be built there and reused here.
