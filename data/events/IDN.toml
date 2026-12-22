@@ -1,0 +1,428 @@
+# Events for the Indiana focus tree (data/focus/IDN.toml; docs/design/IDN_tree.md section 4). FROM is the country
+# that sent the event. Eight historical events are dated from game start: 1 to 6 moved here from the history library
+# (data/history/IDN.toml, now removed), 7 and 8 are the dossier's own proposals. Events 9 and 10 come from focuses;
+# 11 to 13 are the Ohio River offer to Kentucky and its replies, and Kentucky's player always decides. Movement
+# strengths are the variables dsa_mv_<id> (docs/design/movements.md).
+
+namespace = "dsa_idn"
+
+[[on_action]]
+hook = "on_startup"
+effect = """
+if = {
+	limit = { country_exists = IDN }
+	IDN = {
+		country_event = { id = dsa_idn.7 days = 162 }
+		country_event = { id = dsa_idn.1 days = 348 }
+		country_event = { id = dsa_idn.2 days = 386 }
+		country_event = { id = dsa_idn.3 days = 397 }
+		country_event = { id = dsa_idn.4 days = 511 }
+		country_event = { id = dsa_idn.5 days = 592 }
+		country_event = { id = dsa_idn.6 days = 638 }
+		country_event = { id = dsa_idn.8 days = 953 }
+	}
+}
+"""
+
+# ---- The Allison V-1710 flies: 14 December 1936 (IDN dossier sections 3 and 6; source 36). From the history library ----
+
+[[event]]
+n = 1
+title = "The Allison Engine Flies"
+desc = "The V-12 engine that Norman Gilman's engineers have built at the Allison works in Speedway flew for the first time today. Allison, a division of General Motors, means to run it for a hundred and fifty hours at a thousand horsepower, a test no engine has passed, and asks the state to share the cost. The Army that set the test is gone; whether the engine is carried through it is Indiana's choice and Indiana's money."
+picture = "GFX_report_event_airplane_factory"
+
+[[event.option]]
+name = "Pay for the test. An air force needs engines."
+ai_chance = 60
+effect = """
+if = {
+	limit = { has_completed_focus = dsa_idn_allison_twelve }
+	add_political_power = -25
+}
+else = {
+	add_political_power = -50
+}
+air_experience = 10
+"""
+
+[[event.option]]
+name = "Leave it to General Motors."
+ai_chance = 40
+effect = "add_political_power = 25"
+
+# ---- The Ohio River flood: January 1937 (IDN dossier section 6; sources 13, 43, 44). From the history library ----
+
+[[event]]
+n = 2
+title = "The River Rises"
+desc = "The Ohio is nineteen feet over flood stage at Evansville and still climbing. Every road into Jeffersonville is under water, and the levee at New Albany will not hold much longer. Evansville wants martial law and the Guard to move people out of the low wards before the river takes the city."
+picture = "GFX_report_event_generic_ruins"
+
+[[event.option]]
+name = "Call out the whole division and evacuate the river towns now."
+ai_chance = 70
+effect = """
+add_stability = 0.04
+add_political_power = -50
+army_experience = 5
+"""
+
+[[event.option]]
+name = "Leave it to the towns until the water shows its hand."
+ai_chance = 30
+effect = """
+if = {
+	limit = { has_country_flag = dsa_idn_levees_built }
+	add_stability = -0.02
+}
+else = {
+	add_stability = -0.05
+	add_manpower = -2000
+}
+"""
+
+# ---- Anderson: 1937 (IDN dossier section 6; source 10). From the history library ----
+
+[[event]]
+n = 3
+title = "Strike at Anderson"
+desc = "The workers at the General Motors plants in Anderson have struck. The governor can send the Guard to hold the town. He can also set up a state Division of Labor to bring both sides to the table, an office Indiana has never had."
+picture = "GFX_report_event_generic_strike"
+trigger = """
+NOT = { has_government = communism }
+NOT = { has_country_flag = dsa_idn_anderson_settled }
+"""
+
+[[event.option]]
+name = "Send the Division of Labor's mediators, and keep the Guard home."
+trigger = "has_country_flag = dsa_idn_division_of_labor"
+ai_chance = 70
+effect = """
+add_political_power = -25
+add_stability = 0.03
+add_to_variable = { var = dsa_mv_industrial_unions value = 3 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Send the Guard, then found the Division of Labor."
+trigger = "NOT = { has_country_flag = dsa_idn_division_of_labor }"
+ai_chance = 60
+effect = """
+add_political_power = -40
+add_stability = 0.02
+set_country_flag = dsa_idn_division_of_labor
+add_to_variable = { var = dsa_mv_industrial_unions value = 3 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Send the Guard and keep the plants open."
+ai_chance = 40
+effect = """
+add_stability = -0.03
+add_to_variable = { var = dsa_mv_industrial_unions value = -3 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_communist_left value = 3 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_business_federation value = 3 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- Little Steel at Indiana Harbor: 26 May 1937 (IDN dossier section 6; source 39). From the history library ----
+
+[[event]]
+n = 4
+title = "Indiana Harbor Shut Down"
+desc = "The steel workers have struck Inland Steel, and the Indiana Harbor works are dark. The company will not sign with the union. The men will not go back without something to show for it. The governor could offer himself as broker: a wage rise, but no recognition."
+picture = "GFX_report_event_worker_protests"
+trigger = """
+NOT = { has_government = communism }
+NOT = { has_country_flag = dsa_idn_harbor_settled }
+"""
+
+[[event.option]]
+name = "Broker the deal: a raise, no recognition."
+ai_chance = 60
+effect = """
+add_political_power = -30
+add_to_variable = { var = dsa_mv_industrial_unions value = 2 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Have the Division of Labor hold a vote on the union."
+trigger = "has_country_flag = dsa_idn_division_of_labor"
+ai_chance = 30
+effect = """
+add_political_power = -40
+add_stability = 0.02
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_business_federation value = -3 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Press Inland to recognise the union."
+ai_chance = 25
+effect = """
+add_political_power = -60
+add_to_variable = { var = dsa_mv_industrial_unions value = 6 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_business_federation value = -5 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Let the strike break on its own."
+ai_chance = 15
+effect = """
+add_stability = -0.04
+add_to_variable = { var = dsa_mv_communist_left value = 4 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_industrial_unions value = -3 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- Auburn, Cord and Duesenberg close: 1937 (IDN dossier sections 6 and 10; source 41). From the history library ----
+
+[[event]]
+n = 5
+title = "The Last Cord"
+desc = "The Auburn Automobile company has told its men that Auburn, Cord and Duesenberg will build no more cars. The plants in the north of the state, and the skilled hands who work them, will stand idle. The state could buy the works for what they will fetch."
+picture = "GFX_report_event_generic_factory"
+trigger = "NOT = { has_country_flag = dsa_idn_auburn_bought }"
+
+[[event.option]]
+name = "Buy the works and turn them to the state's needs."
+ai_chance = 50
+effect = """
+add_political_power = -75
+set_country_flag = dsa_idn_auburn_bought
+random_owned_controlled_state = { add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+"""
+
+[[event.option]]
+name = "A business that fails must be let fail."
+ai_chance = 50
+effect = """
+add_stability = -0.02
+add_to_variable = { var = dsa_mv_share_our_wealth value = 3 }
+clamp_variable = { var = dsa_mv_share_our_wealth min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- The Miami Nation incorporates: 30 September 1937 (IDN dossier sections 6 and 10; source 25). From the history library ----
+
+[[event]]
+n = 6
+title = "The Miami Nation of Indiana"
+desc = "The Miami people of Indiana have incorporated as the Miami Nation of Indians of the State of Indiana and ask the state to recognise them. There is no Congress to refuse them now; the answer is Indiana's. Some in the legislature ask what recognition would mean for land and taxes."
+picture = "GFX_report_event_generic_sign_treaty1"
+trigger = "NOT = { has_country_flag = dsa_idn_miami_recognised }"
+
+[[event.option]]
+name = "Recognise the Miami Nation."
+ai_chance = 40
+effect = """
+add_political_power = -40
+add_stability = 0.02
+set_country_flag = dsa_idn_miami_recognised
+add_to_variable = { var = dsa_mv_civil_rights value = 4 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Note the incorporation and do nothing more."
+ai_chance = 60
+effect = "add_stability = -0.01"
+
+# ---- A death at Notre Dame: 11 June 1936 (IDN dossier sections 2, 6 and 10; source 34) ----
+
+[[event]]
+n = 7
+title = "A Death at Notre Dame"
+desc = "Father Julius Nieuwland of the Holy Cross order died today at Notre Dame, at fifty-eight. His acetylene chemistry gave the world a synthetic rubber, and twenty years ago he stumbled on a poison gas and walked away from it. His students ask whether the state means to go on with his work."
+picture = "GFX_report_event_generic_funeral"
+
+[[event.option]]
+name = "His assistants will carry the programme on."
+trigger = "has_country_flag = dsa_idn_nieuwland_programme"
+ai_chance = 80
+effect = """
+if = {
+	limit = { has_character = dsa_idn_julius_nieuwland }
+	retire_character = dsa_idn_julius_nieuwland
+}
+add_political_power = -25
+add_tech_bonus = { name = dsa_idn_nieuwland_students bonus = 0.5 uses = 1 category = industry }
+"""
+
+[[event.option]]
+name = "Notre Dame mourns a great chemist."
+ai_chance = 20
+effect = """
+if = {
+	limit = { has_character = dsa_idn_julius_nieuwland }
+	retire_character = dsa_idn_julius_nieuwland
+}
+add_stability = 0.01
+"""
+
+# ---- The Cornfield Conference: August 1938 (IDN dossier sections 2 and 6; source 51) ----
+
+[[event]]
+n = 8
+title = "The Cornfield Conference"
+desc = "Homer Capehart, who made his money selling jukeboxes, has fed thousands of Republicans fried chicken on his farm near Washington and told them the party can win again. The county chairmen are listening. The organisation's men say the crowd came for the chicken."
+picture = "GFX_report_event_generic_rally"
+trigger = """
+has_government = democratic
+NOT = { has_completed_focus = dsa_idn_republican_ticket }
+"""
+
+[[event.option]]
+name = "Let them picnic. The record speaks for itself."
+ai_chance = 60
+effect = """
+if = {
+	limit = {
+		OR = {
+			has_country_flag = dsa_machine_broken
+			has_country_flag = dsa_machine_reformers
+		}
+	}
+	add_political_power = 25
+}
+else = {
+	add_political_power = -50
+	add_stability = -0.03
+}
+"""
+
+[[event.option]]
+name = "Answer it: abolish the Two Percent Club before they do."
+ai_chance = 40
+effect = """
+add_political_power = -75
+add_stability = 0.02
+dsa_machine_reform = yes
+"""
+
+# ---- The prisoner at Michigan City (from The Prisoner at Michigan City; IDN dossier sections 2 and 9; sources 21, 55) ----
+
+[[event]]
+n = 9
+title = "The Prisoner at Michigan City"
+desc = "D. C. Stephenson, once Grand Dragon of the Klan and the man who said he was the law in Indiana, has served ten years for the death of Madge Oberholtzer. He asks for a pardon and promises, as he has promised before, to name the men who took the Klan's money. The Realm's men want him out to lead them. Everyone else remembers what he did."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "He stays where the jury put him."
+ai_chance = 50
+effect = "add_stability = 0.02"
+
+[[event.option]]
+name = "Pardon him."
+ai_chance = 50
+effect = """
+set_country_flag = dsa_idn_stephenson_released
+add_popularity = { ideology = fascism popularity = 0.05 }
+add_stability = -0.05
+add_to_variable = { var = dsa_mv_far_right value = 10 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+every_neighbor_country = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_idn_stephenson_freed }
+}
+"""
+
+# ---- The Socialists' meeting (from Let the Socialists Meet; IDN dossier section 5; source 59) ----
+
+[[event]]
+n = 10
+title = "The Socialists' Meeting"
+desc = "The Socialists held their meeting in Terre Haute last night, in a hall a few streets from Debs's old house, with the ban lifted and the Guard confined to its camp. The speeches were long and angry. What happened after them depends on who you ask, and on what the Guard did."
+picture = "GFX_report_event_gathering_protest"
+
+[[event.option]]
+name = "The crowd went home. Martial law was never needed."
+ai_chance = 60
+effect = """
+add_stability = 0.03
+add_to_variable = { var = dsa_mv_industrial_unions value = 3 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "The Guard broke up the march to the plant."
+ai_chance = 40
+effect = """
+add_stability = -0.05
+add_to_variable = { var = dsa_mv_communist_left value = 5 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- The Ohio River Line (offer to Kentucky, with replies) ----
+
+[[event]]
+n = 11
+title = "Indiana Proposes an Ohio River Compact"
+desc = "Indianapolis offers to settle the Ohio River line: the boundary down the middle of the channel rather than along the Indiana bank of 1792, the strip by Henderson left where it is, and a joint commission to keep the river and its levees. Some in Frankfort say the river has always been Kentucky's. Others say a commission is worth more than a lawsuit nobody can hear."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "Sign the compact."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 50
+modifier = { factor = 2 has_country_flag = dsa_agenda_survive }
+modifier = { factor = 0.3 has_country_flag = dsa_agenda_expand }
+modifier = { factor = 0 has_war_with = FROM }
+"""
+effect = """
+dsa_dsp_ohio_river_settle = yes
+set_global_flag = { flag = dsa_dsp_ohio_river_settled value = 1 days = 1095 }
+add_opinion_modifier = { target = FROM modifier = dsa_idn_ohio_compact }
+FROM = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_idn_ohio_compact }
+	country_event = { id = dsa_idn.12 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "The river is Kentucky's, all of it."
+ai_chance = 50
+effect = "FROM = { country_event = { id = dsa_idn.13 days = 1 } }"
+
+[[event]]
+n = 12
+title = "The Ohio River Compact"
+desc = "Frankfort has signed. The line runs down the channel, the commission will sit at Louisville and Evansville by turns, and the oldest quarrel on our border is closed."
+picture = "GFX_report_event_generic_sign_treaty2"
+
+[[event.option]]
+name = "Good neighbours on both banks."
+effect = "add_stability = 0.02"
+
+[[event]]
+n = 13
+title = "Kentucky Refuses the Compact"
+desc = "[From.GetName] has refused our offer. The line stays on our bank of the river, and the quarrel stays open."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Then the dispute goes on."
+effect = "add_political_power = 10"

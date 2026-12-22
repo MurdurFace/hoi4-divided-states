@@ -1,0 +1,1625 @@
+# The Indiana focus tree. Design, sources and layout: docs/design/IDN_tree.md, citing docs/research/us/IDN.md. Rules:
+# docs/standards.md. The format is described at the top of data/focus/TEX.toml.
+#
+# Columns as Indiana sees them: The One-Term Rule 0-15, The Klan's Shadow 17-21, Martial Law at Terre Haute 24-29, the
+# kept economy 32-44 (moved 14) with Steel, Engines and Wheels 46-54, the kept military 56-66 (moved 20) with Stout
+# Field 68-71 and the Cyclone Division 73-79, the kept foreign policy 84-97 (moved 35) with the Ohio Valley 100-106,
+# the agendas 111-129 (moved 46). Neighbours on a row stand at least two columns apart.
+#
+# Machine politics (tools/machines.py, data/machines.toml [machines.IDN]): The Convention Fight and The Two Percent
+# Club begin the Democratic State Organisation; The Beer Permits feeds it; Paul the Fifth makes it rule; Repeal the
+# Act reforms it; The Republican Ticket, the Indiana National State and the Workers' Commonwealth break it.
+
+[tree]
+id = "dsa_idn_tree"
+tag = "IDN"
+initial = "dsa_idn_one_term_rule"
+hide = [
+	"dsa_machine_patronage",     # replaced by the Two Percent Club and the Convention Fight
+	"dsa_state_air_service",     # replaced by Stout Field (takes Pursuit and Attack Squadrons with it)
+]
+
+[[include]]
+root = "dsa_the_great_collapse"
+dx = 14
+
+[[include]]
+root = "dsa_the_guard_answers_to_the_state"
+dx = 20
+
+[[include]]
+root = "dsa_a_sovereign_state"
+dx = 35
+
+[[include]]
+root = "dsa_ag_weather_the_storm"
+dx = 46
+
+[[include]]
+root = "dsa_ag_keep_the_unions_forms"
+dx = 46
+
+[[include]]
+root = "dsa_ag_our_rightful_borders"
+dx = 46
+
+[[include]]
+root = "dsa_ag_lead_the_region"
+dx = 46
+
+[[include]]
+root = "dsa_ag_look_to_our_neighbours"
+dx = 46
+
+[opinion]
+dsa_idn_parochial_schools_op = -20
+dsa_idn_stephenson_freed = -15
+dsa_idn_fifth_corps = 10
+dsa_idn_chicago_market = 15
+dsa_idn_ohio_compact = 25
+dsa_idn_levees_op = 10
+dsa_idn_harbour_commission = 10
+dsa_idn_chicago_protest_op = 10
+dsa_idn_chicago_protest_cold = -10
+
+[loc]
+dsa_tt_idn_mcnutt_retires = "§YPaul V. McNutt§! leaves the governor's office, as the constitution requires."
+dsa_tt_idn_mcnutt_exile = "§YPaul V. McNutt§! leaves the state."
+dsa_tt_idn_lift = "If martial law still holds, it is lifted and the Guard goes home."
+dsa_tt_idn_meeting = "The Socialists hold their meeting in Terre Haute, and we will see what happens."
+dsa_tt_idn_mediation = "The §YStrike at Anderson§! and §YIndiana Harbor Shut Down§! gain a mediation option."
+dsa_tt_idn_no_anderson = "The §YStrike at Anderson§! will not happen."
+dsa_tt_idn_no_harbor = "§YIndiana Harbor Shut Down§! will not happen."
+dsa_tt_idn_no_auburn = "§YThe Last Cord§! will not happen: the works are the state's."
+dsa_tt_idn_no_miami = "§YThe Miami Nation of Indiana§! event will not fire: the state has already answered."
+dsa_tt_idn_allison = "§YThe Allison Engine Flies§! will cost less to see through."
+dsa_tt_idn_levees = "When the Ohio floods, waiting will cost no lives."
+dsa_tt_idn_nieuwland = "Before §Y11 June 1936§!, §YFather Julius Nieuwland§! joins the programme himself."
+dsa_tt_idn_offer_kty = "Kentucky decides whether to accept. If it does, the Ohio River Line is settled as by compact for three years."
+dsa_tt_idn_founds_league = "Founds the §YOhio Valley League§! and invites §YKentucky§! and §YWest Virginia§!."
+dsa_tt_idn_prisoner = "§YD. C. Stephenson§!, the former Grand Dragon, asks for his freedom."
+dsa_tt_idn_lasting = "§RNo focus removes this spirit.§!"
+dsa_tt_idn_no_claims = "Indiana takes no territory by focus: the Calumet is an interest, not a claim."
+dsa_idn_parochial_schools_op = "Closed the Catholic schools"
+dsa_idn_stephenson_freed = "Freed the Grand Dragon"
+dsa_idn_fifth_corps = "The Fifth Corps states"
+dsa_idn_chicago_market = "Chicago's market"
+dsa_idn_ohio_compact = "Ohio River compact"
+dsa_idn_levees_op = "Levees on the Ohio"
+dsa_idn_harbour_commission = "Calumet harbour commission"
+dsa_idn_chicago_protest_op = "The Chicago protest"
+dsa_idn_chicago_protest_cold = "The Chicago protest"
+
+# ============================================================== THE ONE-TERM RULE ====
+
+[[focus]]
+id = "dsa_idn_one_term_rule"
+name = "The One-Term Rule"
+desc = "The constitution says a governor of Indiana may not succeed himself, and Paul McNutt's term ends in January. He holds every board and every state job in his hands, he has a surplus in the treasury and a machine behind him, and the Union that might have checked him is gone. The question is what he will do with ten months."
+icon = "GFX_goal_generic_national_unity"
+x = 7
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 50
+add_stability = 0.05
+"""
+
+# ---- The Governor's Record (democratic): Townsend, or the Republicans ----
+
+[[focus]]
+id = "dsa_idn_governors_record"
+name = "The Governor's Record"
+desc = "A gross income tax in place of the old property levy, a utility commission with teeth, pensions for the old and a surplus of seventeen million dollars where there was a debt. Run on the record, and let the voters decide who carries it on."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 2
+y = 1
+cost = 5
+requires = ["dsa_idn_one_term_rule"]
+exclusive = ["dsa_idn_indiana_dictator", "dsa_idn_klan_remnant", "dsa_idn_debs_town"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 20
+modifier = { factor = 3 has_government = democratic }
+"""
+reward = """
+add_popularity = { ideology = democratic popularity = 0.10 }
+dsa_movements_boost_democratic = yes
+"""
+
+[[focus]]
+id = "dsa_idn_gross_income_tax"
+name = "The Gross Income Tax"
+desc = "Every sale and every wage in Indiana pays its small share, and the farmer's land no longer carries the state alone. There is no federal money to match it and never will be, so the tax must carry relief, schools and roads together."
+icon = "GFX_focus_CHL_strengthen_the_central_bank"
+x = 2
+y = 2
+requires = ["dsa_idn_governors_record"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 15
+reward = "add_ideas = dsa_idn_gross_income_tax_spirit"
+
+[[focus]]
+id = "dsa_idn_old_age_pensions"
+name = "Old-Age Pensions"
+desc = "Indiana pays its old people a pension from its own treasury. The Townsend Clubs promise two hundred dollars a month from nowhere; the state pays less, and pays it every month."
+icon = "GFX_goal_generic_consumer_goods"
+x = 2
+y = 3
+requires = ["dsa_idn_gross_income_tax"]
+filters = ["STABILITY"]
+ai = 15
+reward = """
+add_stability = 0.03
+add_to_variable = { var = dsa_mv_townsend value = -5 }
+clamp_variable = { var = dsa_mv_townsend min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_idn_convention_fight"
+name = "The Convention Fight"
+desc = "The governor wants Cliff Townsend, his lieutenant governor and farm commissioner, to succeed him. Half the party wants anyone else. The Two Percent Club's men fill the hall, and the delegates learn who pays their salaries."
+icon = "GFX_goal_generic_political_pressure"
+x = 1
+y = 4
+requires = ["dsa_idn_old_age_pensions"]
+exclusive = ["dsa_idn_repeal_the_act"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 20
+modifier = { factor = 0.2 has_country_flag = dsa_machine_broken }
+"""
+reward = """
+dsa_machine_begin = yes
+dsa_machine_feed = yes
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_idn_governor_townsend"
+name = "Governor Townsend"
+desc = "Cliff Townsend of Blackford County, farmer and county school superintendent, takes the oath in January. He keeps McNutt's departments and McNutt's surplus, and he talks to the farmers in a way the governor never could."
+icon = "GFX_focus_AFG_revive_the_1923_constitution"
+x = 1
+y = 5
+requires = ["dsa_idn_convention_fight"]
+filters = ["POLITICAL", "STABILITY"]
+available = """
+date > 1936.11.4
+OR = {
+	has_government = democratic
+	democratic > 0.5
+}
+"""
+ai = 20
+reward = """
+if = {
+	limit = { NOT = { has_government = democratic } }
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+}
+if = {
+	limit = { has_character = dsa_idn_clifford_townsend }
+	add_country_leader_role = {
+		character = dsa_idn_clifford_townsend
+		country_leader = {
+			ideology = liberalism
+			traits = { }
+			expire = "1965.1.1.1"
+		}
+		promote_leader = yes
+	}
+}
+if = {
+	limit = { has_character = dsa_idn_paul_mcnutt }
+	retire_character = dsa_idn_paul_mcnutt
+}
+custom_effect_tooltip = dsa_tt_idn_mcnutt_retires
+add_ideas = dsa_idn_hoosier_democracy_spirit
+"""
+
+[[focus]]
+id = "dsa_idn_utility_commission"
+name = "The Utility Commission"
+desc = "The Public Service Commission claims to have saved Hoosier households five million dollars in two years by making the power companies justify their rates. Give it the railways and the coal haulers too, and the factories will feel the savings."
+icon = "GFX_goal_generic_production"
+x = 1
+y = 6
+requires = ["dsa_idn_governor_townsend"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+add_political_power = 50
+add_timed_idea = { idea = dsa_idn_utility_commission_spirit days = 365 }
+"""
+
+[[focus]]
+id = "dsa_idn_repeal_the_act"
+name = "Repeal the Act"
+desc = "Give the boards back to the legislature, the jobs back to the merit lists and the elected officers back their own departments. The Republicans have promised it since 1933, and enough Democrats are tired of paying two percent of their wages to agree."
+icon = "GFX_focus_ARG_alvears_democracy"
+x = 3
+y = 4
+requires = ["dsa_idn_old_age_pensions"]
+exclusive = ["dsa_idn_convention_fight"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 6
+reward = """
+add_political_power = -50
+add_popularity = { ideology = democratic popularity = 0.05 }
+remove_ideas = dsa_idn_reorganised_executive_spirit
+dsa_machine_reform = yes
+"""
+
+[[focus]]
+id = "dsa_idn_republican_ticket"
+name = "The Republican Ticket"
+desc = "The small towns and the farm counties have come home to the party of Lincoln and Harrison. The new legislature abolishes the Two Percent Club in its first week, and the governor's men clear their desks."
+icon = "GFX_goal_generic_political_pressure"
+x = 3
+y = 5
+requires = ["dsa_idn_repeal_the_act"]
+filters = ["POLITICAL"]
+available = """
+date > 1936.11.4
+OR = {
+	has_government = democratic
+	democratic > 0.5
+}
+"""
+ai = 10
+reward = """
+if = {
+	limit = { NOT = { has_government = democratic } }
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+}
+add_stability = 0.05
+dsa_machine_break = yes
+"""
+
+[[focus]]
+id = "dsa_idn_cornfield_conference"
+name = "The Cornfield Conference"
+desc = "Homer Capehart sells jukeboxes and knows how to draw a crowd. He has thousands of Republicans eating fried chicken on his farm at Washington, and he means to lead them. A businessman's government for a state that has had enough of politicians."
+icon = "GFX_goal_generic_consumer_goods"
+x = 3
+y = 6
+requires = ["dsa_idn_republican_ticket"]
+filters = ["POLITICAL", "INDUSTRY"]
+ai = 10
+reward = """
+if = {
+	limit = { has_character = dsa_idn_homer_capehart }
+	add_country_leader_role = {
+		character = dsa_idn_homer_capehart
+		country_leader = {
+			ideology = conservatism
+			traits = { }
+			expire = "1965.1.1.1"
+		}
+		promote_leader = yes
+	}
+}
+if = {
+	limit = { has_character = dsa_idn_paul_mcnutt }
+	retire_character = dsa_idn_paul_mcnutt
+}
+custom_effect_tooltip = dsa_tt_idn_mcnutt_retires
+add_ideas = dsa_idn_cornfield_republicans_spirit
+"""
+
+# ---- Paul the Fifth (non-aligned): McNutt without term, or the soldier-caretaker ----
+
+[[focus]]
+id = "dsa_idn_indiana_dictator"
+name = "The Indiana Dictator"
+desc = "Time called him that in his first month, and he has not minded much. The governor has the departments, the payroll and the Guard. The one-term rule was written for a state inside a Union, and there is no Union."
+icon = "GFX_focus_generic_military_dictatorship"
+x = 6
+y = 1
+cost = 5
+requires = ["dsa_idn_one_term_rule"]
+exclusive = ["dsa_idn_governors_record", "dsa_idn_klan_remnant", "dsa_idn_debs_town"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 5
+modifier = { factor = 4 has_government = neutrality }
+"""
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.10 }
+dsa_movements_boost_neutrality = yes
+"""
+
+[[focus]]
+id = "dsa_idn_two_percent_club"
+name = "The Two Percent Club"
+desc = "Every state employee gives two percent of his salary to the Democratic organisation, and the legislature has written the club out of the corrupt practices law. Frank McHale keeps the books. Make the club the spine of the state."
+icon = "GFX_focus_ARG_support_radical_nationalism"
+x = 6
+y = 2
+requires = ["dsa_idn_indiana_dictator"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+dsa_machine_begin = yes
+dsa_machine_feed = yes
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_idn_legion_posts"
+name = "The Legion Posts"
+desc = "The governor was national commander of the American Legion, and the posts in every county seat remember it. Veterans who marched behind him in 1928 will march behind him again."
+icon = "GFX_focus_CHL_mobilize_the_veteran_legionaries"
+x = 5
+y = 3
+requires = ["dsa_idn_two_percent_club"]
+filters = ["WAR_SUPPORT"]
+ai = 10
+reward = """
+add_war_support = 0.05
+add_to_variable = { var = dsa_mv_veterans_legions value = 5 }
+clamp_variable = { var = dsa_mv_veterans_legions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_idn_beer_permits"
+name = "The Beer Permits"
+desc = "Since repeal, the right to distribute beer in Indiana has gone to men who gave generously to the organisation. The permits are worth a great deal. Sell more of them."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 7
+y = 3
+requires = ["dsa_idn_two_percent_club"]
+filters = ["POLITICAL"]
+ai = 8
+reward = """
+add_political_power = 75
+add_stability = -0.03
+dsa_machine_feed = yes
+"""
+
+[[focus]]
+id = "dsa_idn_mortons_precedent"
+name = "Morton's Precedent"
+desc = "In 1863 the legislature went home without passing a budget, and Governor Oliver Morton governed Indiana alone for two years, raising and paying out a million dollars through a bureau of his own. Nobody hanged him. They put up his statue."
+icon = "GFX_goal_generic_propaganda"
+x = 6
+y = 4
+requires = ["dsa_idn_legion_posts", "dsa_idn_beer_permits"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_political_power = 50
+add_popularity = { ideology = neutrality popularity = 0.10 }
+"""
+
+[[focus]]
+id = "dsa_idn_paul_the_fifth"
+name = "Paul the Fifth"
+desc = "The governor proclaims an emergency, suspends the election and the one-term rule with it, and stays. Bill Jenner's joke in the senate has become the state's constitution. The departments, the payroll and the Guard answer to one man."
+icon = "GFX_focus_mex_jefe_maximo"
+x = 5
+y = 5
+requires = ["dsa_idn_mortons_precedent"]
+exclusive = ["dsa_idn_soldier_caretaker"]
+filters = ["POLITICAL"]
+available = """
+OR = {
+	has_government = neutrality
+	neutrality > 0.35
+}
+"""
+ai = 10
+reward = """
+set_politics = { ruling_party = neutrality elections_allowed = no }
+if = {
+	limit = { has_character = dsa_idn_paul_mcnutt }
+	set_country_leader_ideology = despotism
+}
+remove_ideas = dsa_idn_reorganised_executive_spirit
+add_ideas = dsa_idn_governor_without_term_spirit
+dsa_machine_rule = yes
+"""
+
+[[focus]]
+id = "dsa_idn_soldier_caretaker"
+name = "The Soldier-Caretaker"
+desc = "General Tyndall commands the Cyclone Division, banks in Indianapolis and kept the Legion's accounts. He wants no party and no term. Make him caretaker of the state until the emergency passes, and let the governor go."
+icon = "GFX_focus_BRA_national_guard"
+x = 7
+y = 5
+requires = ["dsa_idn_mortons_precedent"]
+exclusive = ["dsa_idn_paul_the_fifth"]
+filters = ["POLITICAL", "ARMY_XP"]
+available = """
+OR = {
+	has_government = neutrality
+	neutrality > 0.35
+}
+"""
+ai = 5
+reward = """
+set_politics = { ruling_party = neutrality elections_allowed = no }
+dsa_idn_robert_tyndall_arrives = yes
+promote_character = dsa_idn_robert_tyndall
+if = {
+	limit = { has_character = dsa_idn_paul_mcnutt }
+	retire_character = dsa_idn_paul_mcnutt
+}
+custom_effect_tooltip = dsa_tt_idn_mcnutt_retires
+remove_ideas = dsa_idn_reorganised_executive_spirit
+add_ideas = dsa_idn_caretaker_government_spirit
+dsa_machine_starve = yes
+"""
+
+[[focus]]
+id = "dsa_idn_hoosier_state"
+name = "The Hoosier State"
+desc = "The state is a commonwealth now, under one hand. The Legion posts become the Guard's reserve and the Guard becomes an army. Not everyone in the coal towns welcomes the drill sergeants."
+icon = "GFX_focus_AUS_properly_trained_militias"
+x = 6
+y = 6
+requires_any = ["dsa_idn_paul_the_fifth", "dsa_idn_soldier_caretaker"]
+filters = ["ARMY_XP", "MANPOWER"]
+ai = 10
+reward = """
+army_experience = 15
+add_manpower = 3000
+add_stability = -0.03
+"""
+
+# ---- The Realm (fascist): the Klan's ruin, written critically ----
+
+[[focus]]
+id = "dsa_idn_klan_remnant"
+name = "The Klan's Remnant"
+desc = "Ten years ago a quarter of a million Hoosiers wore the hood and the Klan owned the legislature. Today it has four thousand members and its Grand Dragon is in the state prison. Its old members still vote, and some of them want it back."
+icon = "GFX_focus_generic_strike_at_democracy1"
+x = 10
+y = 1
+cost = 5
+requires = ["dsa_idn_one_term_rule"]
+exclusive = ["dsa_idn_governors_record", "dsa_idn_indiana_dictator", "dsa_idn_debs_town"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 1
+modifier = { factor = 10 has_government = fascism }
+"""
+reward = """
+add_popularity = { ideology = fascism popularity = 0.05 }
+dsa_movements_boost_fascism = yes
+"""
+
+[[focus]]
+id = "dsa_idn_prisoner_michigan_city"
+name = "The Prisoner at Michigan City"
+desc = "D. C. Stephenson, who boasted that he was the law in Indiana, has been in the state prison since 1925 for the death of Madge Oberholtzer. He writes to anyone who will read his letters, offering to name names in exchange for his freedom."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 10
+y = 2
+requires = ["dsa_idn_klan_remnant"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+country_event = { id = dsa_idn.9 days = 1 }
+custom_effect_tooltip = dsa_tt_idn_prisoner
+"""
+
+[[focus]]
+id = "dsa_idn_realm_rebuilt"
+name = "The Realm Rebuilt"
+desc = "The klaverns meet again in the county seats, and the recruiters work the Legion halls and the Protestant churches. The hood is out of fashion; the hatreds it organised are not."
+icon = "GFX_focus_CZE_unify_the_fascist_parties"
+x = 9
+y = 3
+requires = ["dsa_idn_prisoner_michigan_city"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = fascism popularity = 0.10 }
+add_stability = -0.05
+add_to_variable = { var = dsa_mv_far_right value = 5 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_idn_muncie_weekly"
+name = "The Muncie Weekly"
+desc = "Court Asher prints a little paper in Muncie that hates Roosevelt, Britain, Russia and the Jews in roughly equal measure. A few hundred people read it. The Realm will see that more do."
+icon = "GFX_goal_generic_propaganda"
+x = 11
+y = 3
+requires = ["dsa_idn_prisoner_michigan_city"]
+filters = ["POLITICAL"]
+available = "date > 1937.1.1"
+ai = 5
+reward = """
+add_political_power = 25
+add_to_variable = { var = dsa_mv_far_right value = 5 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_idn_parochial_schools"
+name = "Close the Parochial Schools"
+desc = "The Klan always wanted the Catholic schools shut, and now it has the votes to try. One Hoosier in five is Catholic. South Bend and the Calumet empty of families who will not hand their children to the state, and the neighbouring states take them in and remember why."
+icon = "GFX_focus_generic_strike_at_democracy3"
+x = 10
+y = 4
+requires = ["dsa_idn_realm_rebuilt"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_stability = -0.05
+add_ideas = dsa_idn_flight_from_indiana_spirit
+custom_effect_tooltip = dsa_tt_idn_lasting
+every_country = {
+	limit = {
+		OR = { tag = ILL tag = OHI tag = MCH tag = KTY }
+		exists = yes
+	}
+	add_opinion_modifier = { target = ROOT modifier = dsa_idn_parochial_schools_op }
+}
+"""
+
+[[focus]]
+id = "dsa_idn_national_state"
+name = "The Indiana National State"
+desc = "The Realm's men take the statehouse with the Legion's rifles and the Guard looking the other way, and proclaim an Indiana National State. McNutt, who spoke against Hitler's persecutions in 1933, leaves for Chicago. Notre Dame, the Calumet and the Black wards of Indianapolis do not consent and are not asked."
+icon = "GFX_focus_ITA_generic_fascist_workers"
+x = 10
+y = 5
+requires = ["dsa_idn_parochial_schools"]
+filters = ["POLITICAL"]
+available = """
+OR = {
+	has_government = fascism
+	fascism > 0.3
+}
+"""
+ai = 5
+reward = """
+set_politics = { ruling_party = fascism elections_allowed = no }
+dsa_idn_klan_realm_arrives = yes
+promote_character = dsa_idn_klan_realm
+if = {
+	limit = { has_character = dsa_idn_paul_mcnutt }
+	retire_character = dsa_idn_paul_mcnutt
+}
+custom_effect_tooltip = dsa_tt_idn_mcnutt_exile
+remove_ideas = dsa_idn_reorganised_executive_spirit
+add_ideas = dsa_idn_national_state_spirit
+dsa_machine_break = yes
+"""
+
+[[focus]]
+id = "dsa_idn_klavern_guard"
+name = "The Klavern Guard"
+desc = "The regime arms its klaverns from the state armouries and sends them to the union halls and the parish halls. They are good at frightening people and poor at anything a soldier does."
+icon = "GFX_focus_CHL_mobilize_the_veteran_legionaries"
+x = 10
+y = 6
+requires = ["dsa_idn_national_state"]
+filters = ["ARMY_XP", "MANPOWER"]
+ai = 5
+reward = """
+army_experience = 10
+add_manpower = 2000
+add_stability = -0.05
+"""
+
+# ---- Debs's Town (communist slot, socialist in substance): Hapgood and the unions ----
+
+[[focus]]
+id = "dsa_idn_debs_town"
+name = "Debs's Town"
+desc = "Eugene Debs came from Terre Haute and ran for president from a prison cell. Last July his town stopped for two days, every streetcar, truck and shop, because forty-eight unions said so. The Socialists say that was a beginning."
+icon = "GFX_focus_generic_red_flags"
+x = 14
+y = 1
+cost = 5
+requires = ["dsa_idn_one_term_rule"]
+exclusive = ["dsa_idn_governors_record", "dsa_idn_indiana_dictator", "dsa_idn_klan_remnant"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 1
+modifier = { factor = 10 has_government = communism }
+"""
+reward = """
+add_popularity = { ideology = communism popularity = 0.05 }
+dsa_movements_boost_communism = yes
+"""
+
+[[focus]]
+id = "dsa_idn_labor_holiday"
+name = "The Labor Holiday"
+desc = "Teach every union local in the state what Terre Haute learned: when everyone stops at once, the troops cannot run the city. The Guard has learned the same lesson from the other side."
+icon = "GFX_focus_ITA_workers_unions"
+x = 14
+y = 2
+requires = ["dsa_idn_debs_town"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.05 }
+add_stability = -0.03
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_idn_unemployment_council"
+name = "The Unemployment Council"
+desc = "In 1931 a house painter named Theodore Luesse led several hundred jobless men, most of them Black, to the statehouse, and his squads carried evicted families' furniture back indoors. Build councils like his in every city."
+icon = "GFX_focus_FIN_finnish_federation_of_trade_unions"
+x = 13
+y = 3
+requires = ["dsa_idn_labor_holiday"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.05 }
+add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_idn_columbia_conserve"
+name = "Columbia Conserve"
+desc = "At William Hapgood's cannery in Indianapolis the workers' council has run the plant for years, setting its own wages and electing its own managers. What works for tomato soup can work for steel."
+icon = "GFX_focus_NOR_a_resurgent_labor_movement"
+x = 15
+y = 3
+requires = ["dsa_idn_labor_holiday"]
+filters = ["POLITICAL", "INDUSTRY"]
+ai = 5
+reward = """
+add_political_power = 50
+add_popularity = { ideology = communism popularity = 0.05 }
+"""
+
+[[focus]]
+id = "dsa_idn_hapgood_comes_home"
+name = "Hapgood Comes Home"
+desc = "Powers Hapgood went down the mines by choice after Harvard, ran for governor as a Socialist and has organised for the industrial unions from Maine to Pennsylvania. He is coming home to Indiana, and the miners and steelworkers want him to lead."
+icon = "GFX_focus_generic_strike_at_democracy2"
+x = 14
+y = 4
+requires = ["dsa_idn_unemployment_council", "dsa_idn_columbia_conserve"]
+filters = ["POLITICAL"]
+available = "date > 1937.1.1"
+ai = 5
+reward = "add_popularity = { ideology = communism popularity = 0.10 }"
+
+[[focus]]
+id = "dsa_idn_workers_commonwealth"
+name = "The Indiana Workers' Commonwealth"
+desc = "The unions call the general strike Terre Haute rehearsed, and this time the Guard's own men will not break it. The councils take the statehouse, McNutt leaves the state, and Hapgood proclaims a Workers' Commonwealth from Indianapolis."
+icon = "GFX_focus_GER_proletarian_dictatorship"
+x = 14
+y = 5
+requires = ["dsa_idn_hapgood_comes_home"]
+filters = ["POLITICAL"]
+available = """
+date > 1938.1.1
+OR = {
+	has_government = communism
+	communism > 0.3
+}
+"""
+ai = 5
+reward = """
+set_politics = { ruling_party = communism elections_allowed = no }
+dsa_idn_powers_hapgood_arrives = yes
+promote_character = dsa_idn_powers_hapgood
+if = {
+	limit = { has_character = dsa_idn_paul_mcnutt }
+	retire_character = dsa_idn_paul_mcnutt
+}
+custom_effect_tooltip = dsa_tt_idn_mcnutt_exile
+remove_ideas = dsa_idn_reorganised_executive_spirit
+dsa_machine_break = yes
+"""
+
+[[focus]]
+id = "dsa_idn_calumet_councils"
+name = "The Calumet Councils"
+desc = "The mill councils run Gary Works and Indiana Harbor. Men like Jessie Reese, who carried a party card in the East Chicago mills when it could cost him his job, sit on them. The engineers and the foremen are less sure of their place."
+icon = "GFX_focus_ITA_workers_unions"
+x = 14
+y = 6
+requires = ["dsa_idn_workers_commonwealth"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+add_ideas = dsa_workers_commonwealth_spirit
+add_stability = -0.05
+"""
+
+# ============================================================== THE KLAN'S SHADOW ====
+
+[[focus]]
+id = "dsa_idn_klans_shadow"
+name = "The Klan's Shadow"
+desc = "Ten years after the Klan fell, its old members sit on county boards, its school board built a separate high school in Indianapolis, and nobody has been convicted for the hangings at Marion. The shadow is long, and the state has to decide whether to step out of it."
+icon = "GFX_focus_AST_department_of_aboriginal_affairs"
+x = 19
+y = 0
+filters = ["POLITICAL"]
+ai = 10
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_idn_marion_case"
+name = "Reopen the Marion Case"
+desc = "In August 1930 a mob of five thousand broke into the Grant County jail and hanged Thomas Shipp and Abram Smith on the courthouse square. Flossie Bailey of the NAACP named the leaders; two were tried and acquitted. Reopen the case and try them before a judge from outside the county."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 17
+y = 1
+requires = ["dsa_idn_klans_shadow"]
+filters = ["POLITICAL"]
+available = "NOT = { has_government = fascism }"
+ai = 6
+reward = """
+add_political_power = -50
+add_stability = -0.03
+add_to_variable = { var = dsa_mv_civil_rights value = 10 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_far_right value = -5 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_idn_anti_lynching_law"
+name = "Enforce the Anti-Lynching Law"
+desc = "The 1931 law lets the state remove a sheriff who loses a prisoner to a mob. Make the attorney general use it, and every sheriff will know that the next mob ends his career."
+icon = "GFX_goal_generic_political_pressure"
+x = 17
+y = 2
+requires = ["dsa_idn_marion_case"]
+filters = ["STABILITY"]
+ai = 6
+reward = """
+add_stability = 0.03
+add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_idn_open_the_high_schools"
+name = "Open the High Schools"
+desc = "Indianapolis built Crispus Attucks in 1927 so that Black students would not sit beside white ones, on the orders of a school board the Klan controlled. Open every high school in the city to every student, as the Black parents asked in 1922."
+icon = "GFX_focus_ARG_universidad_de_buenos_aires"
+x = 17
+y = 3
+requires = ["dsa_idn_anti_lynching_law"]
+filters = ["POLITICAL", "MANPOWER"]
+available = "NOT = { has_government = fascism }"
+ai = 4
+reward = """
+add_political_power = -50
+add_stability = -0.03
+add_manpower = 1000
+add_to_variable = { var = dsa_mv_civil_rights value = 10 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_idn_repeal_1927_law"
+name = "Repeal the 1927 Law"
+desc = "Indiana passed the first compulsory sterilisation law in the world in 1907, and when the court struck it down the legislature passed another. Some two thousand five hundred people in the state's care have been sterilised. Repeal it."
+icon = "GFX_focus_CHL_endorse_the_constitution"
+x = 19
+y = 1
+requires = ["dsa_idn_klans_shadow"]
+filters = ["STABILITY"]
+available = "NOT = { has_government = fascism }"
+ai = 6
+reward = """
+add_political_power = -25
+add_stability = 0.02
+add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_idn_miami_nation"
+name = "The Miami Nation"
+desc = "When the Miami were marched west from Peru in 1846, some families were allowed to stay. Washington stopped recognising them in 1897. Washington is gone; the state can recognise them itself."
+icon = "GFX_goal_generic_improve_relations"
+x = 19
+y = 2
+requires = ["dsa_idn_repeal_1927_law"]
+filters = ["STABILITY"]
+available = "NOT = { has_government = fascism }"
+ai = 6
+reward = """
+set_country_flag = dsa_idn_miami_recognised
+add_stability = 0.02
+add_to_variable = { var = dsa_mv_civil_rights value = 4 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+custom_effect_tooltip = dsa_tt_idn_no_miami
+"""
+
+[[focus]]
+id = "dsa_idn_indianapolis_times"
+name = "The Indianapolis Times"
+desc = "The Times won the Pulitzer Prize in 1928 for printing what the Klan had bought in Indiana. Give its reporters the state's files, and let them finish the job."
+icon = "GFX_goal_generic_propaganda"
+x = 21
+y = 1
+requires = ["dsa_idn_klans_shadow"]
+filters = ["POLITICAL"]
+available = "NOT = { has_government = fascism }"
+ai = 8
+reward = """
+add_political_power = 25
+add_to_variable = { var = dsa_mv_far_right value = -5 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_idn_south_bend_1924"
+name = "South Bend, 1924"
+desc = "When the Klan marched on South Bend in 1924, the Notre Dame students met it in the streets. One Hoosier in five is Catholic, and the state should say plainly that they are Hoosiers."
+icon = "GFX_goal_generic_national_unity"
+x = 21
+y = 2
+requires = ["dsa_idn_indianapolis_times"]
+filters = ["STABILITY"]
+available = "NOT = { has_government = fascism }"
+ai = 8
+reward = """
+add_stability = 0.03
+add_to_variable = { var = dsa_mv_far_right value = -3 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_idn_sundown_ordinances"
+name = "Strike Down the Sundown Ordinances"
+desc = "In more than a hundred Indiana towns a Black family may not stay the night, by ordinance, by sign or by custom. Strike the ordinances from the books and send the state police to see that the signs come down."
+icon = "GFX_focus_ARG_alvears_democracy"
+x = 20
+y = 3
+requires = ["dsa_idn_miami_nation", "dsa_idn_south_bend_1924"]
+filters = ["POLITICAL"]
+available = "NOT = { has_government = fascism }"
+ai = 4
+reward = """
+add_political_power = -50
+add_stability = -0.05
+add_to_variable = { var = dsa_mv_civil_rights value = 10 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ============================================================== MARTIAL LAW AT TERRE HAUTE ====
+
+[[focus]]
+id = "dsa_idn_terre_haute"
+name = "Martial Law at Terre Haute"
+desc = "The Guard has held Terre Haute since the labor holiday of July. The enamelling plant runs with strikebreakers on passes signed by the Guard, the unions are sullen, and the coal counties to the south have been under the troops on and off since 1933. There is no labour board and no federal conciliator to settle it. There is only the governor."
+icon = "GFX_focus_BRA_national_guard"
+x = 26
+y = 0
+cost = 5
+filters = ["STABILITY"]
+ai = 25
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_idn_lift_and_recognise"
+name = "Recognise the Union and Lift"
+desc = "Send the Guard home and tell Columbian Enameling that the state will recognise the union its workers struck for. The company will howl, and the manufacturers' association with it."
+icon = "GFX_focus_ITA_workers_unions"
+x = 24
+y = 1
+cost = 5
+requires = ["dsa_idn_terre_haute"]
+exclusive = ["dsa_idn_keep_the_troops", "dsa_idn_socialists_meet"]
+filters = ["STABILITY"]
+ai_raw = """
+base = 20
+modifier = { factor = 0.2 has_government = neutrality }
+modifier = { factor = 0 has_government = fascism }
+"""
+reward = """
+add_political_power = -50
+remove_ideas = dsa_idn_vigo_martial_law_spirit
+if = {
+	limit = { check_variable = { dsa_emergency = 1 } }
+	remove_ideas = dsa_martial_law_spirit
+	set_variable = { var = dsa_emergency value = 0 }
+}
+custom_effect_tooltip = dsa_tt_idn_lift
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_business_federation value = -3 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_idn_keep_the_troops"
+name = "Keep the Troops In"
+desc = "The strike is broken and the plant is running. Keep the Guard in Vigo County and the coal counties until the unions accept it. Order is worth a great deal to the men who own the mills."
+icon = "GFX_goal_generic_position_armies"
+x = 26
+y = 1
+cost = 5
+requires = ["dsa_idn_terre_haute"]
+exclusive = ["dsa_idn_lift_and_recognise", "dsa_idn_socialists_meet"]
+filters = ["STABILITY", "INDUSTRY"]
+ai_raw = """
+base = 8
+modifier = { factor = 3 has_government = neutrality }
+modifier = { factor = 3 has_government = fascism }
+modifier = { factor = 0 has_government = communism }
+"""
+reward = """
+add_political_power = 50
+remove_ideas = dsa_idn_vigo_martial_law_spirit
+add_ideas = dsa_idn_guards_peace_spirit
+"""
+
+[[focus]]
+id = "dsa_idn_socialists_meet"
+name = "Let the Socialists Meet"
+desc = "The Socialists have announced a meeting in Terre Haute to test the ban on public assembly. Lift the ban, keep the Guard in its barracks, and let them speak. Either the city stays calm and martial law was never needed, or it does not."
+icon = "GFX_focus_generic_red_flags"
+x = 28
+y = 1
+cost = 5
+requires = ["dsa_idn_terre_haute"]
+exclusive = ["dsa_idn_lift_and_recognise", "dsa_idn_keep_the_troops"]
+filters = ["STABILITY"]
+ai_raw = """
+base = 4
+modifier = { factor = 5 has_government = communism }
+modifier = { factor = 0 has_government = fascism }
+"""
+reward = """
+add_political_power = -25
+add_popularity = { ideology = communism popularity = 0.03 }
+remove_ideas = dsa_idn_vigo_martial_law_spirit
+country_event = { id = dsa_idn.10 days = 7 }
+custom_effect_tooltip = dsa_tt_idn_meeting
+"""
+
+[[focus]]
+id = "dsa_idn_eleven_counties"
+name = "The Eleven Coal Counties"
+desc = "Sullivan, Vigo, Vermillion and the rest have had troops at the pitheads since the autumn of 1933. Pull them out, open the Starburn shaft and the closed mines, and let the coalfield get back to the twenty million tons it dug before the slump."
+icon = "GFX_focus_CONGO_bakwanga_mine"
+x = 24
+y = 2
+requires_any = ["dsa_idn_lift_and_recognise", "dsa_idn_keep_the_troops", "dsa_idn_socialists_meet"]
+filters = ["INDUSTRY"]
+ai = 15
+reward = """
+if = {
+	limit = { 396 = { is_owned_and_controlled_by = ROOT } }
+	396 = { add_resource = { type = coal amount = 3 } }
+}
+if = {
+	limit = { 1107 = { is_owned_and_controlled_by = ROOT } }
+	1107 = { add_resource = { type = coal amount = 2 } }
+}
+"""
+
+[[focus]]
+id = "dsa_idn_division_of_labor"
+name = "A State Division of Labor"
+desc = "With no federal conciliators, Indiana needs its own. Set up a Division of Labor in the statehouse with mediators who can sit both sides down before the Guard has to be called out."
+icon = "GFX_focus_FIN_finnish_federation_of_trade_unions"
+x = 26
+y = 2
+requires_any = ["dsa_idn_lift_and_recognise", "dsa_idn_socialists_meet"]
+filters = ["STABILITY"]
+ai = 15
+reward = """
+add_political_power = -50
+set_country_flag = dsa_idn_division_of_labor
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+custom_effect_tooltip = dsa_tt_idn_mediation
+"""
+
+[[focus]]
+id = "dsa_idn_strikebreakers_passes"
+name = "The Strikebreakers' Passes"
+desc = "At Terre Haute the strikebreakers went through the gates on passes signed by a company officer and the Guard's commander. Make it the rule in every plant that asks: the state guarantees the open shop."
+icon = "GFX_goal_generic_production"
+x = 28
+y = 2
+requires = ["dsa_idn_keep_the_troops"]
+filters = ["INDUSTRY"]
+ai = 8
+reward = """
+add_timed_idea = { idea = dsa_idn_open_shop_spirit days = 365 }
+add_to_variable = { var = dsa_mv_communist_left value = 5 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_idn_settle_anderson"
+name = "Settle Anderson"
+desc = "The General Motors workers at Anderson are organising, and the company will not meet them. Bring both sides to Indianapolis before anyone sits down in the plant, and write the agreement in the statehouse."
+icon = "GFX_focus_NOR_a_resurgent_labor_movement"
+x = 25
+y = 3
+requires_any = ["dsa_idn_division_of_labor", "dsa_idn_eleven_counties"]
+filters = ["STABILITY"]
+ai = 10
+reward = """
+set_country_flag = dsa_idn_anderson_settled
+add_stability = 0.03
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+custom_effect_tooltip = dsa_tt_idn_no_anderson
+"""
+
+[[focus]]
+id = "dsa_idn_harbor_settlement"
+name = "The Harbor Settlement"
+desc = "The steel organisers are signing men up at Inland's Indiana Harbor works, and Inland will not sign with them. Broker the deal before the strike: a raise now, and a vote on the union in a year."
+icon = "GFX_focus_IRQ_found_the_state_company_for_iron_and_steel"
+x = 27
+y = 3
+requires = ["dsa_idn_division_of_labor"]
+filters = ["STABILITY", "INDUSTRY"]
+ai = 10
+reward = """
+set_country_flag = dsa_idn_harbor_settled
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+custom_effect_tooltip = dsa_tt_idn_no_harbor
+"""
+
+# ============================================================== STEEL, ENGINES AND WHEELS ====
+
+[[focus]]
+id = "dsa_idn_gary_works"
+name = "Gary Works"
+desc = "United States Steel built Gary out of the sand dunes thirty years ago, and its works have been called the largest steel mill in the world. Half the furnaces are cold. Light them for Indiana."
+icon = "GFX_focus_IRQ_found_the_state_company_for_iron_and_steel"
+x = 46
+y = 4
+requires = ["dsa_reopen_the_mills"]
+filters = ["INDUSTRY"]
+ai = 20
+reward = """
+if = {
+	limit = { 1160 = { is_owned_and_controlled_by = ROOT } }
+	1160 = { add_resource = { type = steel amount = 6 } }
+}
+"""
+
+[[focus]]
+id = "dsa_idn_indiana_harbor"
+name = "Indiana Harbor"
+desc = "Inland Steel put a seventy-six-inch strip mill into its Indiana Harbor works in 1932 and a tin mill the year after, in the depths of the slump. They are the most modern mills on the lake. Run them full."
+icon = "GFX_goal_generic_production"
+x = 46
+y = 5
+requires = ["dsa_idn_gary_works"]
+filters = ["INDUSTRY"]
+ai = 15
+reward = """
+if = {
+	limit = { 1160 = { is_owned_and_controlled_by = ROOT } }
+	1160 = { add_resource = { type = steel amount = 4 } }
+}
+"""
+
+[[focus]]
+id = "dsa_idn_lakeshore_mills"
+name = "The Lakeshore Mills"
+desc = "Steel, refinery and railyards side by side on the lake: the Calumet can make shells and armour plate as easily as rails. Build an arsenal beside the mills."
+icon = "GFX_goal_generic_construct_mil_factory"
+x = 46
+y = 6
+requires = ["dsa_idn_indiana_harbor"]
+filters = ["INDUSTRY"]
+available = "date > 1938.1.1"
+ai = 15
+reward = """
+if = {
+	limit = { 1160 = { is_owned_and_controlled_by = ROOT } }
+	1160 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_idn_whiting_refinery"
+name = "The Whiting Refinery"
+desc = "Standard Oil of Indiana has refined oil at Whiting since 1889. The crude comes from elsewhere; the tanks, the stills and the men who know them are ours."
+icon = "GFX_goal_generic_oil_refinery"
+x = 48
+y = 4
+requires = ["dsa_reopen_the_mills"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+add_political_power = 25
+if = {
+	limit = { 1160 = { is_owned_and_controlled_by = ROOT } }
+	1160 = { add_building_construction = { type = fuel_silo level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_idn_crossroads_lines"
+name = "The Crossroads Lines"
+desc = "Every trunk line from the eastern seaboard to Chicago crosses northern Indiana, and Indianapolis is the hub of the rest. Double the tracks, rebuild the yards, and let the Crossroads of America earn its name."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 48
+y = 5
+requires = ["dsa_idn_whiting_refinery"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+every_owned_state = {
+	limit = {
+		OR = { state = 396 state = 1160 state = 1161 }
+		is_controlled_by = ROOT
+	}
+	add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_idn_studebaker"
+name = "Studebaker's Recovery"
+desc = "Studebaker went into receivership in 1933 and its president shot himself. Paul Hoffman and Harold Vance had it out again by 1935. South Bend builds trucks as well as anyone in the world."
+icon = "GFX_focus_generic_truck"
+x = 50
+y = 4
+requires = ["dsa_reopen_the_mills"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = "add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 150 producer = IDN }"
+
+[[focus]]
+id = "dsa_idn_auburn_works"
+name = "Buy the Auburn Works"
+desc = "Auburn, Cord and Duesenberg build the most beautiful cars in the country and sell almost none of them. The company will not last another year. Buy the works before the skilled men scatter."
+icon = "GFX_goal_generic_construct_civ_factory"
+x = 50
+y = 5
+requires = ["dsa_idn_studebaker"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+set_country_flag = dsa_idn_auburn_bought
+if = {
+	limit = { 1161 = { is_owned_and_controlled_by = ROOT } }
+	1161 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+}
+custom_effect_tooltip = dsa_tt_idn_no_auburn
+"""
+
+[[focus]]
+id = "dsa_idn_allison_twelve"
+name = "The Allison Twelve"
+desc = "At Speedway, beside the race track, Norman Gilman's engineers are building a liquid-cooled twelve-cylinder engine meant to give a thousand horsepower. If it works, Indiana will have the best aero engine on the continent."
+icon = "GFX_focus_generic_air_research_boost"
+x = 52
+y = 4
+requires = ["dsa_state_university_research"]
+filters = ["RESEARCH"]
+ai = 15
+reward = """
+add_tech_bonus = { name = dsa_idn_allison bonus = 1.0 uses = 1 category = air_equipment }
+custom_effect_tooltip = dsa_tt_idn_allison
+"""
+
+[[focus]]
+id = "dsa_idn_marmon_herrington"
+name = "Marmon-Herrington"
+desc = "Arthur Herrington's firm in Indianapolis turns trucks into all-wheel-drive machines that go anywhere, and is building a half-track. Give it a state contract for armoured vehicles."
+icon = "GFX_goal_generic_army_motorized"
+x = 52
+y = 5
+requires_any = ["dsa_idn_allison_twelve", "dsa_idn_studebaker"]
+filters = ["RESEARCH"]
+ai = 10
+reward = "add_tech_bonus = { name = dsa_idn_marmon_herrington bonus = 1.0 uses = 1 category = armor }"
+
+[[focus]]
+id = "dsa_idn_nieuwland_rubber"
+name = "Father Nieuwland's Rubber"
+desc = "Father Julius Nieuwland of Notre Dame found the acetylene chemistry behind synthetic rubber. He is old and ill. Build the plant at South Bend now, while he can still guide it."
+icon = "GFX_goal_generic_scientific_exchange"
+x = 54
+y = 4
+requires = ["dsa_state_university_research"]
+filters = ["RESEARCH", "INDUSTRY"]
+ai = 15
+reward = """
+if = {
+	limit = { 1161 = { is_owned_and_controlled_by = ROOT } }
+	1161 = { add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes } }
+}
+if = {
+	limit = { date < 1936.6.11 }
+	dsa_idn_julius_nieuwland_arrives = yes
+	set_country_flag = dsa_idn_nieuwland_programme
+	add_tech_bonus = { name = dsa_idn_nieuwland bonus = 0.5 uses = 1 category = industry }
+}
+custom_effect_tooltip = dsa_tt_idn_nieuwland
+"""
+
+# ============================================================== STOUT FIELD ====
+
+[[focus]]
+id = "dsa_idn_stout_field"
+name = "Stout Field"
+desc = "The state bought Stout Field in 1931 and built hangars and a tower for the Guard's flyers. It is the only military airfield Indiana owns. Make it the school of a Hoosier air service."
+icon = "GFX_goal_generic_build_airforce"
+x = 69
+y = 1
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["AIR_XP"]
+ai = 15
+reward = "air_experience = 25"
+
+[[focus]]
+id = "dsa_idn_113th_squadron"
+name = "The 113th Observation Squadron"
+desc = "The 113th has flown from Stout Field since 1926, spotting for the artillery. Give it more runways and more machines, and it can be the nucleus of an air force."
+icon = "GFX_focus_AST_no1_flying_training_school"
+x = 68
+y = 2
+requires = ["dsa_idn_stout_field"]
+filters = ["AIR_XP"]
+ai = 10
+reward = """
+if = {
+	limit = { 396 = { is_owned_and_controlled_by = ROOT } }
+	396 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_idn_purdue_airport"
+name = "The Purdue Airport"
+desc = "Purdue owns the first university airport in the country, given by David Ross in 1930, and its engineers teach flying as a science. Put the university to work on how an air force should fight."
+icon = "GFX_focus_ARG_universidad_de_buenos_aires"
+x = 70
+y = 2
+requires = ["dsa_idn_stout_field"]
+filters = ["RESEARCH"]
+ai = 10
+reward = "add_tech_bonus = { name = dsa_idn_purdue bonus = 1.0 uses = 1 category = air_doctrine }"
+
+[[focus]]
+id = "dsa_idn_pursuit_squadrons"
+name = "Pursuit Squadrons"
+desc = "Allison's engine will fly in pursuit ships. Train the pilots now, at Stout Field, so that the men are ready when the machines are."
+icon = "GFX_goal_generic_air_fighter"
+x = 69
+y = 3
+requires = ["dsa_idn_113th_squadron", "dsa_idn_allison_twelve"]
+filters = ["AIR_XP"]
+ai = 10
+reward = "air_experience = 25"
+
+# ============================================================== THE CYCLONE DIVISION ====
+
+[[focus]]
+id = "dsa_idn_cyclone_division"
+name = "The Cyclone Division"
+desc = "Indiana holds the headquarters of the 38th Division and two-thirds of its men; Kentucky and West Virginia hold the rest. Fill the gaps with Hoosiers and make the Cyclone an Indiana division."
+icon = "GFX_goal_generic_allies_build_infantry"
+x = 75
+y = 1
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["ARMY_XP"]
+ai = 15
+reward = """
+army_experience = 15
+add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 producer = IDN }
+"""
+
+[[focus]]
+id = "dsa_idn_artillery_trucks"
+name = "Trucks for the Artillery"
+desc = "The 139th and 150th Field Artillery are trading their horses for trucks, a few batteries a year. Finish the job this year, with Studebakers."
+icon = "GFX_goal_generic_army_artillery"
+x = 73
+y = 2
+requires = ["dsa_idn_cyclone_division"]
+filters = ["RESEARCH"]
+ai = 10
+reward = """
+add_tech_bonus = { name = dsa_idn_artillery bonus = 1.0 uses = 1 category = artillery }
+add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 100 producer = IDN }
+"""
+
+[[focus]]
+id = "dsa_idn_adjutant_generals_staff"
+name = "The Adjutant General's Staff"
+desc = "Elmer Straub has been adjutant general since 1933 and has moved the Guard to the coalfields and to Terre Haute. He knows how to deploy it; give him a staff to plan for more than strikes."
+icon = "GFX_goal_generic_army_doctrines"
+x = 75
+y = 2
+requires = ["dsa_idn_cyclone_division"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = """
+army_experience = 10
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_idn_hoosier_officers"
+name = "Bring Home the Hoosier Officers"
+desc = "Walter Bedell Smith enlisted in the Indiana Guard as a private in 1911, and Lewis Hershey joined the same year. Both are Regular officers at the Army's schools and staffs. With the Army gone, bring them home to build ours."
+icon = "GFX_goal_generic_position_armies"
+x = 77
+y = 2
+requires = ["dsa_idn_cyclone_division"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = "army_experience = 20"
+
+[[focus]]
+id = "dsa_idn_fort_harrison"
+name = "Fort Benjamin Harrison"
+desc = "The 11th Infantry's battalion at Fort Harrison is without orders and without pay. Take the post, the battalion that will stay and the training camp beside it."
+icon = "GFX_goal_generic_fortify_city"
+x = 73
+y = 3
+requires = ["dsa_idn_artillery_trucks"]
+filters = ["MANPOWER", "ARMY_XP"]
+ai = 10
+reward = """
+add_manpower = 2000
+army_experience = 10
+"""
+
+[[focus]]
+id = "dsa_idn_hershey_draft"
+name = "Hershey's Draft Boards"
+desc = "Major Hershey has spent years planning how to call up a nation's men without wrecking its farms and factories. Give him Indiana to practise on: a draft board in every county."
+icon = "GFX_goal_generic_occupy_states_ongoing_war"
+x = 77
+y = 3
+requires = ["dsa_idn_hoosier_officers"]
+filters = ["MANPOWER"]
+ai = 10
+reward = """
+add_manpower = 4000
+add_war_support = -0.02
+"""
+
+[[focus]]
+id = "dsa_idn_naval_militia"
+name = "The Naval Militia"
+desc = "Indiana has forty miles of Lake Michigan shore, a naval militia at Michigan City and Indianapolis, and Captain Spruance, a Shortridge boy, at the Naval War College. Not a navy, but the beginnings of one."
+icon = "GFX_goal_generic_navy_doctrines_tactics"
+x = 79
+y = 2
+requires = ["dsa_idn_cyclone_division"]
+filters = ["NAVY_XP"]
+ai = 5
+reward = "navy_experience = 15"
+
+[[focus]]
+id = "dsa_idn_cyclone_field_army"
+name = "The Cyclone Field Army"
+desc = "The division that was two-thirds of one becomes the core of a field army: three brigades, the artillery motorised, and Hershey's boards filling the ranks."
+icon = "GFX_goal_generic_army_doctrines"
+x = 75
+y = 4
+requires = ["dsa_idn_fort_harrison", "dsa_idn_hershey_draft"]
+filters = ["ARMY_XP", "MANPOWER"]
+available = "date > 1939.1.1"
+ai = 15
+reward = """
+add_manpower = 5000
+army_experience = 25
+"""
+
+# ============================================================== THE OHIO VALLEY ====
+
+[[focus]]
+id = "dsa_idn_fifth_corps_states"
+name = "The Fifth Corps States"
+desc = "For fifteen years Indiana, Ohio, Kentucky and West Virginia were one Army corps area, and three of them still share one Guard division. Send envoys to Columbus, Frankfort and Charleston."
+icon = "GFX_goal_generic_improve_relations"
+x = 100
+y = 1
+requires = ["dsa_a_sovereign_state"]
+filters = ["POLITICAL"]
+ai = 15
+reward = """
+every_country = {
+	limit = {
+		OR = { tag = KTY tag = WVA tag = OHI }
+		exists = yes
+	}
+	add_opinion_modifier = { target = ROOT modifier = dsa_idn_fifth_corps }
+}
+"""
+
+[[focus]]
+id = "dsa_idn_calumet_commission"
+name = "The Calumet Harbour Commission"
+desc = "The mills and docks of the Calumet run without a break from South Chicago to Gary. Sit down with Illinois on a joint harbour commission: the district works as one, whatever the line on the map."
+icon = "GFX_goal_generic_trade"
+x = 103
+y = 1
+requires = ["dsa_a_sovereign_state"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 10
+reward = """
+add_political_power = 25
+if = {
+	limit = { country_exists = ILL }
+	ILL = { add_opinion_modifier = { target = ROOT modifier = dsa_idn_harbour_commission } }
+}
+custom_effect_tooltip = dsa_tt_idn_no_claims
+"""
+
+[[focus]]
+id = "dsa_idn_chicago_protest"
+name = "The Chicago Protest"
+desc = "In March 1933 the governor gave the keynote at a Chicago meeting against the Nazis' treatment of the German Jews. Say again, as a sovereign state, what Indiana said then."
+icon = "GFX_goal_generic_war_with_comintern"
+x = 106
+y = 1
+requires = ["dsa_a_sovereign_state"]
+filters = ["POLITICAL"]
+available = "NOT = { has_government = fascism }"
+ai = 8
+reward = """
+add_political_power = 25
+if = {
+	limit = { country_exists = ENG }
+	ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_idn_chicago_protest_op } }
+}
+if = {
+	limit = { country_exists = GER }
+	GER = { add_opinion_modifier = { target = ROOT modifier = dsa_idn_chicago_protest_cold } }
+}
+"""
+
+[[focus]]
+id = "dsa_idn_answer_columbus"
+name = "Answer Columbus"
+desc = "Ohio has proclaimed a Restoration at Columbus: the Union's forms, without Washington's caretakers, and no state claimed that does not consent. Indianapolis shared a corps area with Columbus; it can share a Union."
+icon = "GFX_focus_CHL_endorse_the_constitution"
+x = 100
+y = 2
+requires = ["dsa_idn_fifth_corps_states"]
+exclusive = ["dsa_idn_chicagos_market"]
+filters = ["POLITICAL"]
+available = """
+country_exists = OHI
+OHI = { has_country_flag = dsa_columbus_restoration }
+NOT = { has_country_flag = dsa_recognises_washington }
+NOT = { has_country_flag = dsa_recognises_columbus }
+"""
+ai_raw = """
+base = 10
+modifier = { factor = 0 has_war_with = OHI }
+"""
+reward = """
+dsa_col_recognise = yes
+OHI = { add_opinion_modifier = { target = ROOT modifier = dsa_idn_fifth_corps } }
+"""
+
+[[focus]]
+id = "dsa_idn_chicagos_market"
+name = "Chicago's Market"
+desc = "Chicago's banks hold the north of the state's mortgages, its railways carry the state's freight and its markets buy the state's hogs. Whatever Columbus proclaims, Indiana lives off Chicago. Say so, and get the terms in writing."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 103
+y = 2
+requires = ["dsa_idn_calumet_commission"]
+exclusive = ["dsa_idn_answer_columbus"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 6
+reward = """
+if = {
+	limit = { country_exists = ILL }
+	ILL = { add_opinion_modifier = { target = ROOT modifier = dsa_idn_chicago_market } }
+}
+if = {
+	limit = { 1160 = { is_owned_and_controlled_by = ROOT } }
+	1160 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_idn_cyclone_states"
+name = "The Cyclone States"
+desc = "Ohio has not built the valley's league, and the valley cannot wait for it. The Cyclone Division already binds Indiana, Kentucky and West Virginia; make its states a league, with its headquarters at Indianapolis."
+icon = "GFX_goal_generic_major_alliance"
+x = 100
+y = 3
+requires = ["dsa_idn_fifth_corps_states"]
+filters = ["POLITICAL"]
+available = """
+date > 1938.1.1
+is_in_faction = no
+NOT = { OHI = { is_faction_leader = yes } }
+"""
+ai = 10
+reward = """
+create_faction = DSA_BLOC_OHIO_VALLEY
+every_country = {
+	limit = {
+		OR = { tag = KTY tag = WVA }
+		is_in_faction = no
+		NOT = { has_war_with = ROOT }
+	}
+	country_event = { id = dsa_bloc.1 days = 1 }
+}
+custom_effect_tooltip = dsa_tt_idn_founds_league
+"""
+
+[[focus]]
+id = "dsa_idn_ohio_river_line"
+name = "The Ohio River Line"
+desc = "Kentucky's line runs along the Indiana bank of the Ohio as it lay in 1792, so the river is Kentucky's and so is a strip of land by Henderson. Offer Frankfort a compact: the line down the middle of the channel, and a joint commission for the river."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 102
+y = 3
+requires = ["dsa_idn_fifth_corps_states"]
+filters = ["POLITICAL"]
+available = """
+country_exists = KTY
+NOT = { has_war_with = KTY }
+NOT = { has_global_flag = dsa_dsp_ohio_river_settled }
+"""
+bypass = "has_global_flag = dsa_dsp_ohio_river_settled"
+ai = 10
+reward = """
+KTY = { country_event = { id = dsa_idn.11 days = 1 } }
+custom_effect_tooltip = dsa_tt_idn_offer_kty
+"""
+
+[[focus]]
+id = "dsa_idn_levees"
+name = "Levees on the Ohio"
+desc = "Evansville, New Albany and Jeffersonville sit on the river's flood plain with levees that would not stop a bad spring. Build them up with Kentucky's engineers working the other bank, before the river tests them."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 104
+y = 3
+requires = ["dsa_idn_fifth_corps_states"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+set_country_flag = dsa_idn_levees_built
+if = {
+	limit = { 1107 = { is_owned_and_controlled_by = ROOT } }
+	1107 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+if = {
+	limit = { country_exists = KTY }
+	KTY = { add_opinion_modifier = { target = ROOT modifier = dsa_idn_levees_op } }
+}
+custom_effect_tooltip = dsa_tt_idn_levees
+"""

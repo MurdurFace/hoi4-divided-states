@@ -60,6 +60,8 @@ Paste the newest entry into the Workshop change notes box when uploading.
   choice says. Frank Murphy can now lead Michigan, and Homer Martin and Arthur Lupp join its people.
 - Washington no longer invites a state into the Union Compact while it is at war with another state, which pulled
   the whole Compact into that state's war.
+- Indiana has its own focus tree: McNutt's one-term rule (Townsend, the Republicans, Paul the Fifth or Tyndall), the
+  Klan's remnant, Hapgood's Socialists, martial law at Terre Haute, Gary steel and the Ohio Valley.
 
 ## 0.9.0 - people and politics
 
