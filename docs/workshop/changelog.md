@@ -54,6 +54,26 @@ Paste the newest entry into the Workshop change notes box when uploading.
 - Six Georgia events: the Grass Roots Convention at Macon, the treasurer carried out of his office, the Gainesville
   tornado, the end of Talmadge's term, the mills walking out again and the Herndon verdict, with the regents' purge
   later in the decade.
+- Ohio has its own focus tree, built around the Columbus Restoration and its rivalry with Washington. Ohio now
+  proclaims the Restoration by a focus, then raises its legitimacy through the old Fifth Corps Area at Fort Hayes, a
+  convention at Columbus and envoys to Indiana, Kentucky and West Virginia, who decide whether to recognise it. Ohio
+  must choose between denying Washington's caretakers outright and offering Washington a Concord: if Washington
+  accepts, whichever restoration proclaims the Union first, the other is inclined to merge into it instead of going
+  to war. A charter, a common defence and, after the proclamation, the Restored Union and its old departments follow.
+- Four Ohio paths: John Bricker's Restoration with Taft's budget and Burton's Cleveland reformers; Jacob Coxey's
+  Buckeye Commonwealth of paper money and the north-west farm counties; the Black Legion's Night Riders, written
+  from the point of view of the people they drove out; and the Workers' Commonwealth of the unemployed leagues and
+  the sit-downs. Governor Davey's own record, the food tax, the pensions, the limousine and the scandals, sits beside
+  them, with the choice to unmask the Legion.
+- Where the Guard goes: Ohio recognises the unions, sets up a state labour board or takes the Little Steel way, and
+  the 1937 steel strike ends accordingly. Ohio also builds on Wright Field, the Buckeye Division and the Arsenal of
+  the Lakes, and either holds the Toledo Strip or offers Michigan a Lake Erie commission, which Michigan accepts or
+  refuses.
+- Ohio's leaders, advisors and generals are real people: Davey, Bricker, Coxey, Effinger and Williamson as leaders;
+  Taft, Burton, Donahey, Sawyer, Litchfield, Girdler, Kettering, Mortimer, Holly and Dalrymple as advisors; Marx,
+  Robins, LeMay and Orville Wright in the staff; Hard, Light, Beightler and Eichelberger as generals.
+- Six Ohio events: the Akron sit-down, the Black Legion exposed, the Great Lakes Exposition, the November 1936
+  election, the 1937 flood and Little Steel. Ohio starts with a fourth spirit, The Night Riders of Lima.
 
 ## 0.8.0 (draft, untested)
 
