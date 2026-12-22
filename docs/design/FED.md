@@ -160,11 +160,10 @@ Proclaiming the Union is a decision, not a focus, so it can happen whenever the 
   seven largest (New York, Pennsylvania, Ohio, Illinois, Michigan, California, Texas).
 
 **Effect:** the nation becomes the United States of America (reusing the base game's USA name, flag and
-leader portraits where they still fit), gains cores on all 48 states, and unlocks the Reconstruction tree.
+leader portraits where they still fit), gains cores on what it holds and claims on the rest of the 48 states, and unlocks the Reconstruction tree.
 Remaining member states federate on a timer.
 
-Other nations can reunify the country by conquest, but only Washington can do it as the United States with
-cores everywhere. A conquering Texas or California would form its own successor with a different name.
+Other nations can reunify the country by conquest, but only Washington can do it as the United States. A conquering Texas or California would form its own successor with a different name.
 
 ## 7. How hard it should be
 

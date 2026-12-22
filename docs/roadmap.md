@@ -158,6 +158,10 @@ Pennsylvania's tree with the inherited federal installations ([design/PEN_tree.m
 
 ## 1.0: the lower 48, finished
 
+**Released 22 December 2026**, with everything built for 0.10 and 0.11 in it, ahead of the full test: seven observer runs
+(0.10a to 0.10g) found faults that were fixed, but no five on one version, and there has been no multiplayer test. The last
+two fixes, after 0.10g, have not been run in the game. [testing_1_0.md](testing_1_0.md) still holds for the first update.
+
 - **California's and Virginia's trees** (the Pacific fleet; the Byrd machine and Norfolk), the last two of the ten.
   Built and merged into `dev/0.10.0` on 22 December 2026 ([design/CAL_tree.md](design/CAL_tree.md),
   [design/VIR_tree.md](design/VIR_tree.md)), so they ship in 0.10; untested in game.

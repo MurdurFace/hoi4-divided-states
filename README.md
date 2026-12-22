@@ -15,8 +15,8 @@ shared story and its portrayal rules are in [docs/lore.md](docs/lore.md).
 
 ## What is in the mod
 
-The released version is 0.9.0. The `dev/0.10.0` branch adds twenty-one more state trees, machine politics and the
-federal installations, none of it tested in game yet.
+The released version is 1.0.0. It adds twenty-one more state trees, machine politics, the federal installations and
+leagues that become nations.
 The plan to 1.0 is in [docs/roadmap.md](docs/roadmap.md), and what each release added is in
 [docs/workshop/changelog.md](docs/workshop/changelog.md).
 

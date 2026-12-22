@@ -2,7 +2,7 @@
 
 Paste the newest entry into the Workshop change notes box when uploading.
 
-## 0.10.0 (draft, untested)
+## 1.0.0 - the lower 48
 
 **Twenty-one more focus trees**, each with its own politics, economy, army and quarrels. The state's 0.9 events now play out
 inside its tree. Twenty-five states and Washington now have one.
@@ -66,6 +66,9 @@ inside its tree. Twenty-five states and Washington now have one.
   that is at war with the same enemies.
 - Only the loser can reopen a dispute settled without war. The winner used to press the same claim every two years.
 - A quarrel the two states settle while Washington is still deciding it is no longer settled a second time by the award.
+- Two states of about equal strength are now much readier to sign a compact.
+- The restored Union no longer gets every state as core territory when it is proclaimed. It claims them, and a state becomes
+  part of it by joining. A peace conference could wipe out Member States or bring back a fallen Washington anywhere.
 - Every state with its own focus tree, and Washington, now has it stacked: about half as wide or less, and deeper.
 - Fixed: an AI state that capitulated could stop taking focuses for good.
 - The AI of states with their own trees now leans towards industry. In 0.9 those states grew about half as fast as the rest.

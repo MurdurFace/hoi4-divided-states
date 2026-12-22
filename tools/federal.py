@@ -4,7 +4,7 @@ Washington (FED) carries a legitimacy value from 0 to 100 (variable dsa_fed_legi
 its decisions, when states recognise it and when they join the Union Compact; it falls when states reject it.
 At the Compact threshold it can convene the Union Compact (a faction), inviting every state that recognised it.
 At the proclamation threshold, with enough members or territory, it proclaims the restored United States: the
-cosmetic name "United States of America", the 48-star flag, and cores on every state of the old Union.
+cosmetic name "United States of America", the 48-star flag, cores on what it holds and a claim on the rest of the old Union.
 """
 from __future__ import annotations
 
@@ -188,7 +188,11 @@ def build(c, union_states: list[int]) -> None:
             f"\t\tcost = {s['proclaim_cost']}", "\t\tfire_only_once = yes",
             "\t\tcomplete_effect = {",
             f"\t\t\tset_cosmetic_tag = {usa}", f"\t\t\tset_country_flag = {p}_union_proclaimed",
-            f"\t\t\tevery_state = {{ limit = {{ {p}_is_union_state = yes }} add_core_of = ROOT }}",
+            # Cores only on the regions it already holds, and a claim on the rest. A core lets any peace conference set up
+            # a "United States" there: with cores everywhere Minnesota brought back an annexed Washington on the Iron
+            # Range in the 0.10f run, and in 0.10g eight Member States were wiped out for two of them.
+            f"\t\t\tevery_state = {{ limit = {{ {p}_is_union_state = yes is_owned_by = ROOT }} add_core_of = ROOT }}",
+            f"\t\t\tevery_state = {{ limit = {{ {p}_is_union_state = yes NOT = {{ is_owned_by = ROOT }} }} add_claim_by = ROOT }}",
             "\t\t\tadd_stability = 0.10", "\t\t\tadd_war_support = 0.10",
             f"\t\t\tevery_country = {{ limit = {{ {p}_is_state_nation = yes NOT = {{ tag = {FED} }} }} country_event = {{ id = {p}_compact.2 }} }}",
             # Ohio's rival restoration must answer (tools/columbus.py).
@@ -315,6 +319,7 @@ def build(c, union_states: list[int]) -> None:
                      f"modifier = {{ factor = 2 has_country_flag = {p}_threatened }} "
                      "modifier = { factor = 2 has_stability < 0.3 } }",
                      f'\t\tlog = "DSA-LOG [GetDateText] admitted to the Union [ROOT.GetTag]"',
+                     f"\t\tevery_owned_state = {{ limit = {{ is_core_of = ROOT }} add_core_of = {FED} }}",
                      f"\t\t{FED} = {{ annex_country = {{ target = ROOT transfer_troops = yes }} }}", "\t}",
                      "\toption = {", f"\t\tname = {p}_compact.3.b", "\t\tai_chance = { base = 40 }",
                      f'\t\tlog = "DSA-LOG [GetDateText] declined admission to the Union [ROOT.GetTag]"',

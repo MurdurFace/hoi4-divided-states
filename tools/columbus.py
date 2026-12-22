@@ -68,14 +68,16 @@ def build(c) -> None:
 
     def take(winner: str, loser: str) -> str:
         """`winner` annexes `loser`, then makes peace with every state still fighting it for the loser."""
-        return (f"{winner} = {{ annex_country = {{ target = {loser} transfer_troops = yes }} "
+        # The loser's core regions become the winner's; the rest of the old Union is only claimed (tools/federal.py).
+        return (f"every_state = {{ limit = {{ is_owned_by = {loser} is_core_of = {loser} }} add_core_of = {winner} }} "
+                f"{winner} = {{ annex_country = {{ target = {loser} transfer_troops = yes }} "
                 f"every_country = {{ limit = {{ {p}_is_state_nation = yes has_war_with = PREV }} "
                 f"PREV = {{ white_peace = {{ tag = PREV }} }} "
                 f"if = {{ limit = {{ has_war_with = PREV }} PREV = {{ start_peace_conference = {{ tag = PREV score_factor = 0 "
                 f"winner_scope = LIMITED loser_scope = LIMITED }} }} }} }} }}")
     # Columbus takes Washington's place: its Union is proclaimed, with a claim to every state of the old Union.
     ohio_wins = " ".join([take(OHI, FED), f"{OHI} = {{ set_cosmetic_tag = {union} set_country_flag = {p}_columbus_proclaimed "
-                          f"every_state = {{ limit = {{ {p}_is_union_state = yes }} add_core_of = {OHI} }} add_stability = 0.10 }}",
+                          f"every_state = {{ limit = {{ {p}_is_union_state = yes NOT = {{ is_core_of = {OHI} }} }} add_claim_by = {OHI} }} add_stability = 0.10 }}",
                           log("restorations' war: Columbus annexed Washington")])
     fed_wins = " ".join([take(FED, OHI), log("restorations' war: Washington annexed Columbus")])
     capitulation = (f"\ton_capitulation_immediate = {{\n\t\teffect = {{\n\t\t\tif = {{ limit = {{ {p}_restorations_war_lost = yes }} "
