@@ -1,0 +1,140 @@
+add_namespace = dsa_mta
+
+country_event = {
+	id = dsa_mta.1
+	title = dsa_mta.1.t
+	desc = dsa_mta.1.d
+	picture = GFX_report_event_generic_ruins
+	is_triggered_only = yes
+	option = {
+		name = dsa_mta.1.a
+		ai_chance = { base = 50 }
+		add_political_power = -50
+		add_stability = 0.03
+		if = {
+			limit = { 388 = { is_owned_and_controlled_by = ROOT } }
+			388 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+		}
+		else = {
+			random_owned_controlled_state = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+		}
+	}
+	option = {
+		name = dsa_mta.1.b
+		ai_chance = { base = 50 }
+		add_political_power = 15
+		add_stability = -0.02
+	}
+}
+
+country_event = {
+	id = dsa_mta.2
+	title = dsa_mta.2.t
+	desc = dsa_mta.2.d
+	picture = GFX_report_event_election_vote
+	is_triggered_only = yes
+	option = {
+		name = dsa_mta.2.a
+		trigger = {
+			has_country_leader = { character = dsa_mta_elmer_holt }
+		}
+		ai_chance = { base = 80 }
+		set_country_flag = dsa_mta_primary_held
+		set_country_flag = dsa_mta_ayers_nominated
+		if = { limit = { has_idea = dsa_mta_seventeen_days_spirit } remove_ideas = dsa_mta_seventeen_days_spirit }
+		add_political_power = 25
+	}
+	option = {
+		name = dsa_mta.2.b
+		trigger = {
+			has_country_leader = { character = dsa_mta_elmer_holt }
+		}
+		ai_chance = { base = 20 }
+		set_country_flag = dsa_mta_primary_held
+		set_country_flag = dsa_mta_holt_nominated
+		if = { limit = { has_idea = dsa_mta_seventeen_days_spirit } remove_ideas = dsa_mta_seventeen_days_spirit }
+		add_stability = -0.03
+		add_to_variable = { var = dsa_mv_industrial_unions value = -2 }
+		clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+		dsa_movements_update_drift = yes
+	}
+	option = {
+		name = dsa_mta.2.c
+		trigger = {
+			NOT = { has_country_leader = { character = dsa_mta_elmer_holt } }
+		}
+		ai_chance = { base = 100 }
+		set_country_flag = dsa_mta_primary_held
+		if = { limit = { has_idea = dsa_mta_seventeen_days_spirit } remove_ideas = dsa_mta_seventeen_days_spirit }
+	}
+}
+
+country_event = {
+	id = dsa_mta.3
+	title = dsa_mta.3.t
+	desc = dsa_mta.3.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	trigger = {
+		NOT = { has_government = fascism }
+	}
+	option = {
+		name = dsa_mta.3.a
+		ai_chance = { base = 50 }
+		add_political_power = 15
+		add_to_variable = { var = dsa_mv_communist_left value = -3 }
+		clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+		add_to_variable = { var = dsa_mv_farmer_labor value = 2 }
+		clamp_variable = { var = dsa_mv_farmer_labor min = 0 max = 100 }
+		dsa_movements_update_drift = yes
+	}
+	option = {
+		name = dsa_mta.3.b
+		ai_chance = { base = 40 }
+		add_political_power = -40
+		add_to_variable = { var = dsa_mv_farmer_labor value = 4 }
+		clamp_variable = { var = dsa_mv_farmer_labor min = 0 max = 100 }
+		add_to_variable = { var = dsa_mv_communist_left value = -2 }
+		clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+		dsa_movements_update_drift = yes
+	}
+	option = {
+		name = dsa_mta.3.c
+		trigger = {
+			has_government = communism
+		}
+		ai_chance = { base = 10 }
+		add_political_power = -50
+		add_to_variable = { var = dsa_mv_communist_left value = 5 }
+		clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+		dsa_movements_update_drift = yes
+	}
+}
+
+country_event = {
+	id = dsa_mta.4
+	title = dsa_mta.4.t
+	desc = dsa_mta.4.d
+	picture = GFX_report_event_generic_calm_farmers
+	is_triggered_only = yes
+	option = {
+		name = dsa_mta.4.a
+		ai_chance = { base = 50 }
+		if = { limit = { has_idea = dsa_mta_drought_spirit } remove_ideas = dsa_mta_drought_spirit }
+		add_political_power = -50
+		add_stability = 0.03
+		add_to_variable = { var = dsa_mv_farmer_labor value = -2 }
+		clamp_variable = { var = dsa_mv_farmer_labor min = 0 max = 100 }
+		dsa_movements_update_drift = yes
+	}
+	option = {
+		name = dsa_mta.4.b
+		ai_chance = { base = 50 }
+		if = { limit = { has_idea = dsa_mta_drought_spirit } remove_ideas = dsa_mta_drought_spirit }
+		add_political_power = 40
+		add_stability = -0.02
+		add_to_variable = { var = dsa_mv_farmer_labor value = 5 }
+		clamp_variable = { var = dsa_mv_farmer_labor min = 0 max = 100 }
+		dsa_movements_update_drift = yes
+	}
+}

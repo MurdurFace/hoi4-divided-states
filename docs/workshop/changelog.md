@@ -62,6 +62,8 @@ Paste the newest entry into the Workshop change notes box when uploading.
   the whole Compact into that state's war.
 - Minnesota has its own tree: Olson dies in August 1936, and Benson, Petersen, Stassen, Shipstead, Riley or the Range
   halls inherit his Farmer-Labor state, while the Mesabi ore is leased, seized or left to the steel trust.
+- Montana has its own tree: Ayers, Wheeler, Ford, Thorkelson or Dunne decide what to do about the Anaconda Company,
+  while the state builds Fort Peck dam itself and settles with the tribes or sells off their land.
 
 ## 0.9.0 - people and politics
 
