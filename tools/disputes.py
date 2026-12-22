@@ -8,8 +8,8 @@ Each dispute has two parties and an escalation ladder that either party can clim
   break      leave, or expel the other party from, a shared bloc so the standoff can go on
 At war, the attacker is offered terms after truce_days (event .4: white peace, the side nearer surrender loses the
 dispute) and either side close to surrender may concede it (event .5); refusing both can end in annexation.
-A dispute settled by compact stays closed for compact_days; one won, lost or abandoned reopens after rematch_days,
-when the loser's humiliation wears off. Winning or losing leaves a timed spirit on each side. Ending a dispute war
+A dispute settled by compact stays closed for compact_days; one won or lost reopens after rematch_days (revenge_days
+after a war), and then only the loser may press it. Winning or losing leaves a timed spirit on each side. Ending a dispute war
 makes peace between everyone who joined it on either side, so allies do not fight on alone.
 
 State lives in flags: dsa_dsp_<id>_press (country, on each side that has pressed), and the global flags
@@ -267,16 +267,18 @@ def build(c) -> None:
                f"{loser} = {{ add_timed_idea = {{ idea = {LOST} days = {s['outcome_days']} }} }} "
                f"{spoils(did, winner, loser) + ' ' + defended(did, winner, loser) if war else ''} "
                f"{log(f'{did} won {how} {winner} lost {loser}')} {flag(did, 'settle')} = yes")
+        # Only the loser may reopen a dispute, so the winner is satisfied until it loses one. Without this a dispute won by
+        # war went back and forth (Wisconsin lost Green Bay to Michigan three times in the fourth 0.6 run), and one won
+        # without war was won again by the same side every two years (17 of the 33 such wins in the 0.10d run).
+        satisfied = f"{winner} = {{ set_country_flag = {flag(did, 'satisfied')} }}"
+        out += f" {loser} = {{ clr_country_flag = {flag(did, 'satisfied')} }}"
         if not war:
-            return out
-        # A dispute decided by war used to reopen for both sides after rematch_days, so Wisconsin lost Green Bay to
-        # Michigan three times in the fourth 0.6 run. Now the winner is satisfied for good and only the loser may
-        # press it again, after revenge_days. A ladder whose winner took a rung, with rungs left, stays live for the
+            return f"{out} {satisfied}"
+        # After a war the loser waits revenge_days. A ladder whose winner took a rung, with rungs left, stays live for the
         # winner too (docs/design/dynamics.md section 12.2).
         live = holds(did, loser)
-        satisfied = f"{winner} = {{ set_country_flag = {flag(did, 'satisfied')} }}"
         if live:
-            satisfied = (f"if = {{ limit = {{ has_global_flag = {flag(did, 'moved')} {live} }} }} else = {{ {satisfied} }} "
+            satisfied = (f"if = {{ limit = {{ has_global_flag = {flag(did, 'moved')} {live} }} {winner} = {{ clr_country_flag = {flag(did, 'satisfied')} }} }} else = {{ {satisfied} }} "
                          f"clr_global_flag = {flag(did, 'moved')}")
         return (f"{out} {loser} = {{ set_country_flag = {{ flag = {flag(did, 'humbled')} value = 1 days = {s['revenge_days']} }} }} "
                 f"{satisfied}")

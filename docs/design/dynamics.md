@@ -571,7 +571,7 @@ and an event: hold or back down), and after 60 days of standoff and not before 1
 can leave or expel it. After 60 days of war the attacker is offered an armistice (checked weekly) on the lines as they stand: a side that
 holds the stake it fights for takes it (from 0.7, section 12.7), otherwise the side nearer surrender loses the dispute,
 or both drop their claims. A side a quarter of the way to surrender can concede the dispute; a refusal holds for 60 days. A compact closes a dispute for three years (five froze the map through 1939); a dispute won or lost reopens after two, when the loser's
-spirit wears off. Ending a dispute war makes peace between both sides' blocs, allies against allies included. A capitulation in a
+spirit wears off, and only the loser may press it (from 0.10, section 12.7). Ending a dispute war makes peace between both sides' blocs, allies against allies included. A capitulation in a
 dispute war (a one-state nation goes from little surrender progress to collapse when its capital falls) ends it as a
 lost dispute through `on_capitulation_immediate`, before a peace conference can annex. The winner and
 loser get timed spirits for two years. AI
@@ -840,7 +840,13 @@ decided: a stake ladder keeps its exception to A3, so a winner that took one run
   winner (`dsa_dsp_<id>_satisfied`), and by the loser only after `revenge_days` (1095, three years, since the first
   0.8 run, where five years left no dispute war from 1939 to 1943; `dsa_dsp_<id>_humbled`). One
   exception keeps ladders alive: when the winner took a rung and the loser still holds one, the winner may press for
-  the next after `rematch_days`, as before. A draw, a compact, an award or a claim given way to reopens as in 0.6.
+  the next after `rematch_days`, as before. A draw or a compact reopens as in 0.6.
+- **Decided without war** (0.10, after the 0.10d run): a claim given way to, a standoff backed down from and an award also
+  satisfy the winner, and the loser may press again after `rematch_days`. In 0.10d the same side won the same dispute
+  again in 17 of 33 such wins, Kansas over Colorado four times. A loss in any form clears the mark, so a dispute that
+  each side has won once stays open to the last loser. Foreign disputes follow the same rule. A grade C claim
+  that wins is closed for good, as only its claimant can press it. **Watch:** two to four of
+  the nine to eleven dispute wars in each 0.10 run grew from such a repeat, so wars may become fewer.
 - **Overrun** (B2, after the fifth 0.9 run): when an AI state capitulates to an AI state in a war between states, a
   dispute war or any other, the winner annexes it if the war ended in an overrun: the winner holds the loser's capital
   and more than half its regions, and the loser has no more than `annex_max_states` (3) regions. It is measured at

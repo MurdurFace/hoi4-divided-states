@@ -94,7 +94,13 @@ Four leagues had been founded by 1940, against thirteen in 0.10a, and the Compac
 builds found leagues at the same rate (44% of leaders by 1940). Now the AI of a state with its own tree that could lead
 a league leans to the two focuses that found one (94% on paper).
 
-## 8. Open
+## 8. The 0.10c and 0.10d runs
+
+Both had the league founding rule above. In 0.10c 16 states federated and 32 were left in January 1945; in 0.10d 7
+federated and 40 were left. Oklahoma refused Texas three times in 0.10d, and Missouri twice. Nothing was changed: the two
+runs fall on either side of the targets. If the next run also ends near 40, raise the weight for entering.
+
+## 9. Open
 
 - Flags for the federations.
 - Whether a federation should be able to break up again. Today it cannot.

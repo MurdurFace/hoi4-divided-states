@@ -62,7 +62,8 @@ inside its tree. Twenty-five states and Washington now have one.
 - A state with its own tree that changes government by election or coup now gets one of its own people as leader.
 - An AI state now goes to war to reclaim a region that seceded, once it is strong enough.
 - Fixed: a state at war abroad could join a league or the Union Compact and pull every member into its war.
-- The focus trees of Texas, California and New York are stacked: a third as wide, and twice as deep.
+- Only the loser can reopen a dispute settled without war. The winner used to press the same claim every two years.
+- Every state with its own focus tree, and Washington, now has it stacked: about half as wide or less, and deeper.
 - Fixed: an AI state that capitulated could stop taking focuses for good.
 - The AI of states with their own trees now leans towards industry. In 0.9 those states grew about half as fast as the rest.
 
