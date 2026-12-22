@@ -137,6 +137,14 @@ def build(c) -> None:
         """Run body in the foreign party's scope (PREV is the scope it was called from)."""
         return f"every_country = {{ limit = {{ {is_foe(did)} }} {body} }}"
 
+    def side_log(did: str, side: str, what: str) -> str:
+        """Log `what` with the tag of `side` ("S" or "F") and of the other party: in the first 0.8 run the log said only
+        S or F, so it did not show which Mexico or which state acted."""
+        S = disputes[did]["state"]
+        if side == "S":
+            return foe(did, log(f"{what} {S} against [THIS.GetTag]"))
+        return foe(did, log(f"{what} [THIS.GetTag] against {S}"))
+
     def any_foe(did: str, trig: str = "") -> str:
         return f"any_country = {{ {is_foe(did)} {trig} }}"
 
@@ -245,7 +253,7 @@ def build(c) -> None:
         w, l = (on_s, on_f) if winner == "S" else (on_f, on_s)
         out = (w(f"add_timed_idea = {{ idea = {WON} days = {days} }}") + " " + l(f"add_timed_idea = {{ idea = {LOST} days = {days} }}") + " "
                + (spoils(did, winner) + " " + defended(did, winner) if war else "")
-               + " " + log(f"{did} won {'by war' if war else 'without war'} by {winner}"))
+               + " " + side_log(did, winner, f"{did} won {'by war' if war else 'without war'} by"))
         if war:
             sat = w(f"set_country_flag = {flag(did, 'satisfied')}")
             if stakes(did) and winner == "F":
@@ -282,7 +290,7 @@ def build(c) -> None:
                 f"set_global_flag = {{ flag = {flag(did, 'truce_wait')} value = 1 days = {s['truce_days']} }} {mark} "
                 f"{S} = {{ if = {{ limit = {{ has_idea = {STANDOFF} }} remove_ideas = {STANDOFF} }} }} "
                 + foe(did, f"if = {{ limit = {{ has_idea = {STANDOFF} }} remove_ideas = {STANDOFF} }}")
-                + f" {suspend} {declare} {tell} {log(f'{did} war declared by {attacker}')}")
+                + f" {suspend} {declare} {tell} {side_log(did, attacker, f'{did} war declared by')}")
 
     def stronger(did: str, ratio: float) -> str:
         """Trigger, state scope: the state is at least `ratio` times as strong as the foreign party."""
