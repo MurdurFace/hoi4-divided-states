@@ -206,7 +206,7 @@ All of it is built and none of it has been run in the game yet.
 
 - **More units to command.** Guard regiments stand alone, and every state has one or two small militia units (**invented**).
   Nearly all start with three or more ([design/dynamics.md](design/dynamics.md) section 3.6).
-- **Three decisions for every state:** Raise a Regiment, Call for Volunteers and Address the Legislature (same section).
+- **Four decisions for every state:** Raise a Regiment, Call for Volunteers, Address the Legislature and Call in Favors (same section).
 - **Focuses that leave something behind.** 12 on the shared tree and 224 in the state trees now take a step on one of eight
   shared spirits (`tools/growth.py`), three steps at most, or move a movement.
 - **Nations formed by conquest** ([design/federation.md](design/federation.md) section 3).

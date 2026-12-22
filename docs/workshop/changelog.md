@@ -22,7 +22,7 @@ Paste the newest entry into the Workshop change notes box when uploading.
   so a Japanese attack on Manila was a war on a country that no longer exists.
 - More units to command. Guard regiments stand alone under their 1936 numbers, not in pairs, and every state starts with
   one or two small local militia units. Nearly every state now begins with three or more.
-- Three new decisions for every state, under At the Capitol: Raise a Regiment, Call for Volunteers and Address the Legislature.
+- Four new decisions for every state, under At the Capitol: Raise a Regiment, Call for Volunteers, Address the Legislature and Call in Favors.
 - Focuses leave more behind. 236 that paid a little political power, manpower or stability once now also give something
   lasting: a state government that adds up to 15% political power, home companies that add up to 150 men a week, and others for
   training, relief, building, farms, police and envoys. Some move a movement.
