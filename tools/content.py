@@ -428,11 +428,15 @@ class Content:
                 f"\tinitial_show_position = {{ focus = {tree['initial']} }}", ""]
 
     def check_positions(self, where: str, placed: list[tuple[str, int, int]]) -> None:
-        spots = {}
+        """Focuses on one row must stand at least two columns apart, or the game draws their titles over each other."""
+        rows: dict[int, list[tuple[int, str]]] = {}
         for fid, x, y in placed:
-            if (x, y) in spots:
-                self.errors.append(f"{where}: {fid} and {spots[(x, y)]} share position {(x, y)}")
-            spots[(x, y)] = fid
+            rows.setdefault(y, []).append((x, fid))
+        for y, row in rows.items():
+            row.sort()
+            for (x1, f1), (x2, f2) in zip(row, row[1:]):
+                if x2 - x1 < 2:
+                    self.errors.append(f"{where}: {f1} ({x1}, {y}) and {f2} ({x2}, {y}) are less than two columns apart")
 
     def build_focus_trees(self) -> None:
         """The shared tree is written as shared focuses (the game's own way of using one branch in several trees),
