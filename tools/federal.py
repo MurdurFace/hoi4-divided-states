@@ -168,7 +168,7 @@ def build(c, union_states: list[int]) -> None:
             f"check_variable = {{ {p}_fed_recognisers > {s['proclaim_recognising'] - 1} }} }} "
             f"num_of_controlled_states > {s['proclaim_states'] - 1} }}",
             "\t\t}",
-            "\t\tcost = 100", "\t\tfire_only_once = yes",
+            f"\t\tcost = {s['proclaim_cost']}", "\t\tfire_only_once = yes",
             "\t\tcomplete_effect = {",
             f"\t\t\tset_cosmetic_tag = {usa}", f"\t\t\tset_country_flag = {p}_union_proclaimed",
             f"\t\t\tevery_state = {{ limit = {{ {p}_is_union_state = yes }} add_core_of = ROOT }}",
