@@ -6,6 +6,9 @@ Paste the newest entry into the Workshop change notes box when uploading.
 
 - The Philippines are independent from the start. They were still a colony of the old United States, which holds no land,
   so a Japanese attack on Manila was a war on a country that no longer exists.
+- Focuses on the shared tree leave more behind. Twelve that paid a little political power or manpower once now give lasting
+  spirits: a state government that adds up to 15% political power, home companies that add up to 150 men a week, and
+  others for relief, open borders, balanced books and leading the region.
 
 ## 1.0.0 - the lower 48
 
