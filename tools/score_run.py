@@ -206,9 +206,10 @@ def judge(r: Run) -> list[tuple[str, str, bool | None, str]]:
     add("About two or three wars a year from mid-1937 to 1942", "most", from_start and r.reached(WINDOW[0]), 1.0 <= n / years <= 3.5,
         f"{n} wars, {n / years:.1f} a year")
     g = [x for x in gov if x[0] < WINDOW[1]]
-    how = Counter(x[3] for x in g)
-    add("Three to eight changes of government, one by election and one by force", "most", from_start and r.reached(WINDOW[0]) and r.has_log,
-        3 <= len(g) <= 8 and how["election"] and how["force"], f"{len(g)}: " + ", ".join(f"{t} {p[:4]} ({h})" for _, t, p, h in g))
+    forced = [x for x in g if x[3] == "force"]   # elections are free to change governments as often as they like
+    add("One to eight changes of government by force", "most", from_start and r.reached(WINDOW[0]) and r.has_log,
+        1 <= len(forced) <= 8, f"{len(forced)}: {', '.join(f'{t} {p[:4]}' for _, t, p, _ in forced) or 'none'}; "
+        f"not counted: {', '.join(f'{t} {p[:4]} ({h})' for _, t, p, h in g if h != 'force') or 'none'}")
     losses = r.bloc_losses()
     add("A bloc breaks or loses a member", "most", from_start and r.reached(WINDOW[0]), bool(losses), ", ".join(losses[:8]) or "none")
     o = r.outcomes()

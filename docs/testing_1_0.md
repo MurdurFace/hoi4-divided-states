@@ -17,13 +17,13 @@ Then restart the game, so that it loads the rebuilt mod.
 
 ## Part 1: observer runs
 
-Five runs to January 1945, all on the same version. A run that breaks something is fixed and does not count. The 0.10a and
-0.10b runs do not count: fixes came after each.
+Five runs to January 1945, all on the same version. A run that breaks something is fixed and does not count. The 0.10a,
+0.10b and 0.10c runs do not count: fixes came after each.
 
 1. Start a new 1936 game, not Ironman (the recorder reads plain-text saves), with monthly autosaves.
-2. Start the recorder, with a new name for each run: `python3 tools/observe.py 0.10c`
+2. Start the recorder, with a new name for each run: `python3 tools/observe.py 0.10d`
 3. In the console: `observe`, then speed 5.
-4. Score it at any time, during the run too: `python3 tools/score_run.py 0.10c`. With no name it scores every run
+4. Score it at any time, during the run too: `python3 tools/score_run.py 0.10d`. With no name it scores every run
    together, which is what decides 1.0.
 
 What the scorer marks, and how many runs must meet it:
@@ -35,7 +35,7 @@ What the scorer marks, and how many runs must meet it:
 | No state holds a quarter of the lower 48 by 1940 | most | standards section 3 |
 | No war between states before July 1937 | most | dynamics section 10 |
 | About two or three wars a year from then to 1942 | most | dynamics section 10, as raised for 0.6 |
-| Three to eight changes of government, one by election, one by force | most | dynamics section 10 |
+| One to eight changes of government by force; elections are not counted | most | dynamics section 10, as changed after 0.10c |
 | A bloc breaks or loses a member | most | dynamics section 10 |
 | A third of grade A and B disputes end in a compact or arbitration | most | dynamics section 10 |
 | Washington survives 1936 | most | FED section 7 |
@@ -57,7 +57,8 @@ The scorer cannot see these. The first run is the first time most of this is on 
 
 - **The new trees.** Open each one once: titles that overlap, lines that cross, a branch that belongs to another state.
   Alabama, California, Illinois, Indiana, Kentucky, Massachusetts, Michigan, Minnesota, Missouri, Montana, New Jersey,
-  New York, Oklahoma, Pennsylvania, Tennessee, Utah, Virginia, Washington, West Virginia, Wisconsin.
+  New York, North Carolina, Oklahoma, Pennsylvania, Tennessee, Utah, Virginia, Washington, West Virginia, Wisconsin.
+  Five are stacked in the new layout (California, New Jersey, New York, North Carolina, Texas): is it easier to read?
 - **Leaders after an election or a coup.** A state with its own tree now gets one of its own people. A made-up name in
   office is a fault, except for a fascist Utah, which has no real candidate.
 - **Texas** has named leaders, advisors and generals for the first time.

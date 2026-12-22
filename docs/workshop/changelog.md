@@ -4,8 +4,8 @@ Paste the newest entry into the Workshop change notes box when uploading.
 
 ## 0.10.0 (draft, untested)
 
-**Twenty more focus trees**, each with its own politics, economy, army and quarrels. The state's 0.9 events now play out
-inside its tree. Twenty-four states and Washington now have one.
+**Twenty-one more focus trees**, each with its own politics, economy, army and quarrels. The state's 0.9 events now play out
+inside its tree. Twenty-five states and Washington now have one.
 
 - New York: Lehman, La Guardia's Fusion, Tammany under Al Smith, Pope's National State or the councils of the garment
   district; Robert Moses, the Harlem report and the gold under Liberty Street.
@@ -23,6 +23,8 @@ inside its tree. Twenty-four states and Washington now have one.
   the yards, Springfield Armory and the Hartford Compact.
 - New Jersey: Hoffman, the reformers, Hague's Organization, the Bund or the Workers' Alliance; Camden, Picatinny,
   Lakehurst, and compacts with both neighbours.
+- North Carolina: Hoey, McDonald's tax revolt, Gardner's Shelby Organization, the Silver Legion or Gastonia again; the
+  stretch-out, the tobacco compact, the guns at Fort Bragg and the two Carolinas.
 - Kentucky: Chandler or Rhea's courthouse rings, Bloody Harlan, Fort Knox, bourbon and burley, the neutrality of 1861.
 - West Virginia: Kump, Johnson's Legion or Keeney's miners; Blair Mountain, Chemical Valley and the Virginia debt.
 - Indiana: McNutt's one-term rule, the Klan's remnant, Hapgood's Socialists, Terre Haute and Gary steel.
@@ -39,7 +41,7 @@ inside its tree. Twenty-four states and Washington now have one.
 
 **New systems**
 
-- Machine politics. Nine organisations, from Tammany, Pendergast, Hague and Crump to Byrd's and Curley's, have a strength
+- Machine politics. Ten organisations, from Tammany, Pendergast, Hague and Crump to Byrd's and Curley's, have a strength
   and an exposure. A strong machine pays in political power and stability and asks for jobs and contracts; refuse too
   often and it starves. Inquiries, merit rules and indictments can break it.
 - Inherited federal installations. Twenty-nine navy yards, arsenals, army posts, depots and air fields that Washington
@@ -59,6 +61,8 @@ inside its tree. Twenty-four states and Washington now have one.
 - Texas has named leaders, advisors, generals and dated events.
 - A state with its own tree that changes government by election or coup now gets one of its own people as leader.
 - An AI state now goes to war to reclaim a region that seceded, once it is strong enough.
+- Fixed: a state at war abroad could join a league or the Union Compact and pull every member into its war.
+- The focus trees of Texas, California and New York are stacked: a third as wide, and twice as deep.
 - Fixed: an AI state that capitulated could stop taking focuses for good.
 - The AI of states with their own trees now leans towards industry. In 0.9 those states grew about half as fast as the rest.
 

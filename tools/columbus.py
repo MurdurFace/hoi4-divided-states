@@ -210,7 +210,7 @@ def build(c) -> None:
     ev = [f"add_namespace = {ns}\n",
           event(1, "GFX_report_event_generic_conference", [
               ["base = 60 modifier = { factor = 0.3 has_country_flag = dsa_agenda_build_bloc }",
-               f"trigger = {{ is_in_faction = no {OHI} = {{ is_faction_leader = yes }} }}",
+               f"trigger = {{ is_in_faction = no NOT = {{ {p}_at_war_abroad = yes }} {OHI} = {{ is_faction_leader = yes }} }}",
                f"{OHI} = {{ add_to_faction = ROOT }}", add(3), log("joined the Columbus Compact [ROOT.GetTag]")],
               ["base = 40"]]),
           event(2, "GFX_report_event_generic_parliament", [["base = 1"]]),

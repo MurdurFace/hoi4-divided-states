@@ -223,11 +223,8 @@ Disputes decisions.
 
 ## 7. Layout
 
-Columns as New Jersey sees them, left to right, with every pair on a row at least two columns apart: Who Rules in
-Trenton? 0 to 14, the Garden State 17 to 23, the kept economy moved right by 7 (25 to 37) with the Relief Question and
-Yards and Works (39 to 48), the kept military moved right by 16 (52 to 62) with the Jersey Blues (64 to 68), the kept
-foreign policy moved right by 24 (73 to 86) with Between Two Rivers (88 to 92), and the agendas moved right by 30 (95
-to 113). States: 359 Trenton and the Raritan, 1216 Newark, the Hudson and North Jersey, 1111 South Jersey.
+Placed by `tools/focus_layout.py` ([focus_layout.md](focus_layout.md)): 46 columns by 12 rows. States: 359 Trenton and
+the Raritan, 1216 Newark, the Hudson and North Jersey, 1111 South Jersey.
 
 ## 8. Changes elsewhere
 

@@ -209,6 +209,12 @@ are still separate from the articles of the same names. A state tree that create
 Some of the game's faction features depend on paid expansions. The mod relies on none of them
 ([standards.md](../standards.md) section 13, point 3).
 
+**Joining at war (0.10).** In the 0.10c run North Carolina, at war with the Allies through Georgia's league, accepted
+Washington's invitation in August 1940, and the next day the whole Union Compact was at war with Britain, France and
+Canada. Now a state joins the Compact only at peace. It can join a regional league or the Columbus Compact during a war
+with another state or a region that seceded, but not during a war abroad (`dsa_at_war_abroad`). The game's own faction
+requests are not covered.
+
 ## 8. Overlay on each state's tree
 
 Every state's tree uses the same three hooks:
