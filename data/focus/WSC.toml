@@ -1,0 +1,1592 @@
+# The Wisconsin focus tree. Design, sources and layout: docs/design/WSC_tree.md, citing docs/research/us/WSC.md. Rules:
+# docs/standards.md. The format is described at the top of data/focus/TEX.toml.
+#
+# Columns as Wisconsin sees them: One Party or Four 0-15, The Other Wisconsin 17-21, Dairyland and the Lakeshore
+# 24-29, the kept economy 32-44 (moved 14) with The Works Authority 46-54, the kept military 56-66 (moved 20) with
+# Mitchell's Air Service 68-71 and the Red Arrow 73-79, the kept foreign policy 84-97 (moved 35) with The Lakes and the
+# Range 100-106, the agendas 111-129 (moved 46). Neighbours on a row stand at least two columns apart.
+
+[tree]
+id = "dsa_wsc_tree"
+tag = "WSC"
+initial = "dsa_wsc_one_party_or_four"
+hide = [
+	"dsa_state_air_service",     # replaced by Mitchell's Air Service (takes Pursuit and Attack Squadrons with it)
+]
+
+[[include]]
+root = "dsa_the_great_collapse"
+dx = 14
+
+[[include]]
+root = "dsa_the_guard_answers_to_the_state"
+dx = 20
+
+[[include]]
+root = "dsa_a_sovereign_state"
+dx = 35
+
+[[include]]
+root = "dsa_ag_weather_the_storm"
+dx = 46
+
+[[include]]
+root = "dsa_ag_keep_the_unions_forms"
+dx = 46
+
+[[include]]
+root = "dsa_ag_our_rightful_borders"
+dx = 46
+
+[[include]]
+root = "dsa_ag_lead_the_region"
+dx = 46
+
+[[include]]
+root = "dsa_ag_look_to_our_neighbours"
+dx = 46
+
+[opinion]
+dsa_wsc_federation_silenced_op = -20
+dsa_wsc_sister_state_op = 15
+dsa_wsc_islands_commission_op = 25
+dsa_wsc_peninsula_op = -15
+dsa_wsc_range_op = 10
+dsa_wsc_suit_canada_op = 10
+dsa_wsc_suit_chicago_op = -10
+dsa_wsc_milk_shed_op = 15
+dsa_wsc_norway_op = 15
+dsa_wsc_traitor_state_op = 10
+dsa_wsc_traitor_state_cold_op = -10
+dsa_wsc_les_terribles_op = 10
+
+[loc]
+dsa_tt_wsc_la_follette_retires = "§YPhilip F. La Follette§! goes home to Madison."
+dsa_tt_wsc_la_follette_exile = "§YPhilip F. La Follette§! leaves the state."
+dsa_tt_wsc_no_cross = "§YThe Cross in the Circle§! event will not fire: the rally has been held."
+dsa_tt_wsc_no_hindenburg = "§YCamp Hindenburg§! will not come before the state: the camp is the regime's."
+dsa_tt_wsc_no_allis = "§YThe Union at Allis-Chalmers§! will not happen: Local 248 is already recognised."
+dsa_tt_wsc_senate_vote = "The Works Authority's renewal goes to the Senate, where it may come down to one vote."
+dsa_tt_wsc_offer_mch = "Michigan decides whether to accept. If it does, the Green Bay dispute is settled as by compact for three years."
+dsa_tt_wsc_evjue = "§YWilliam T. Evjue§!'s Capital Times calls it a steamroller."
+dsa_tt_wsc_lasting = "§RNo focus removes this spirit.§!"
+dsa_tt_wsc_disputes = "Our claim to the islands is pressed through the §YDisputes§! decisions. No focus takes territory."
+dsa_wsc_federation_silenced_op = "Silenced the German-American federation"
+dsa_wsc_sister_state_op = "The sister state"
+dsa_wsc_islands_commission_op = "Green Bay commission"
+dsa_wsc_peninsula_op = "The peninsula question"
+dsa_wsc_range_op = "The Gogebic range"
+dsa_wsc_suit_canada_op = "The lake states' suit"
+dsa_wsc_suit_chicago_op = "The lake states' suit"
+dsa_wsc_milk_shed_op = "Chicago's milk shed"
+dsa_wsc_norway_op = "The minister to Norway"
+dsa_wsc_traitor_state_op = "The Traitor State remembers"
+dsa_wsc_traitor_state_cold_op = "The Traitor State remembers"
+dsa_wsc_les_terribles_op = "Les Terribles"
+
+# ============================================================== ONE PARTY OR FOUR ====
+
+[[focus]]
+id = "dsa_wsc_one_party_or_four"
+name = "One Party or Four"
+desc = "Progressives, Democrats, Republicans and Socialists share a legislature in which nobody has a majority, and the governor's Works Authority passed the Senate by a single vote after Congress went home for good. Wisconsin is the Progressive laboratory at last free to run its own experiment, if it can agree on what the experiment is."
+icon = "GFX_goal_generic_national_unity"
+x = 7
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 50
+add_stability = 0.05
+"""
+
+# ---- Forward (democratic): together with the left, or the Stalwarts' return ----
+
+[[focus]]
+id = "dsa_wsc_forward"
+name = "Forward"
+desc = "The state's motto is one word, and the Progressives have made it a programme: the university's experts in the statehouse, the cooperatives in the countryside and the La Follettes at the head of both. Govern as Progressives, and dare the others to vote it down."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 2
+y = 1
+cost = 5
+requires = ["dsa_wsc_one_party_or_four"]
+exclusive = ["dsa_wsc_steamroller", "dsa_wsc_friends_of_new_germany", "dsa_wsc_production_for_use"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 20
+modifier = { factor = 3 has_government = democratic }
+"""
+reward = """
+add_popularity = { ideology = democratic popularity = 0.10 }
+dsa_movements_boost_democratic = yes
+"""
+
+[[focus]]
+id = "dsa_wsc_capital_times"
+name = "The Capital Times"
+desc = "William Evjue founded the Capital Times and the radio station WIBA, and chaired the convention that founded the party. His paper reaches every Progressive household in the state. Keep him close; he does not stay quiet when he disagrees."
+icon = "GFX_goal_generic_propaganda"
+x = 2
+y = 2
+requires = ["dsa_wsc_forward"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 15
+reward = """
+add_political_power = 50
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_wsc_seat_for_robert"
+name = "A Seat for Robert"
+desc = "Young Bob La Follette was re-elected to the United States Senate in 1934, and the Senate has stopped meeting. The steadier brother needs a place in Madison, and the party needs his name and his calm beside Philip's fire."
+icon = "GFX_goal_generic_political_pressure"
+x = 2
+y = 3
+requires = ["dsa_wsc_capital_times"]
+filters = ["STABILITY"]
+ai = 15
+reward = """
+add_stability = 0.05
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_wsc_forward_together"
+name = "Forward Together"
+desc = "The Progressives cannot govern alone, and the Socialists and the Farmer-Labor Federation will not let them. Make it a coalition: Hoan's Milwaukee, Amlie's Federation and the La Follettes, with a common programme and a majority in both houses."
+icon = "GFX_focus_ARG_alvears_democracy"
+x = 1
+y = 4
+requires = ["dsa_wsc_seat_for_robert"]
+exclusive = ["dsa_wsc_stalwart_restoration"]
+filters = ["POLITICAL", "STABILITY"]
+available = """
+date > 1936.11.4
+OR = {
+	has_government = democratic
+	democratic > 0.5
+}
+"""
+ai = 20
+reward = """
+if = {
+	limit = { NOT = { has_government = democratic } }
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+}
+remove_ideas = dsa_wsc_four_parties_spirit
+add_ideas = dsa_wsc_forward_together_spirit
+add_to_variable = { var = dsa_mv_farmer_labor value = 5 }
+clamp_variable = { var = dsa_mv_farmer_labor min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_wsc_hoans_milwaukee"
+name = "Hoan's Milwaukee"
+desc = "Dan Hoan has been mayor of Milwaukee for twenty years: clean government, municipal ownership and Garden Homes, the first city-sponsored public housing in the country. Give the rest of the state what Milwaukee has."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 1
+y = 5
+requires = ["dsa_wsc_forward_together"]
+filters = ["STABILITY"]
+ai = 10
+reward = """
+add_stability = 0.03
+if = {
+	limit = { 1186 = { is_owned_and_controlled_by = ROOT } }
+	1186 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_wsc_special_session"
+name = "The Special Session"
+desc = "Call the legislature back and put the whole programme through in one session, with the coalition's votes counted in advance and no time for the committees. It will pass. Evjue will write that the governor has learned to drive a steamroller."
+icon = "GFX_goal_generic_political_pressure"
+x = 1
+y = 6
+requires = ["dsa_wsc_hoans_milwaukee"]
+filters = ["POLITICAL"]
+ai = 8
+reward = """
+add_political_power = 100
+add_stability = -0.05
+custom_effect_tooltip = dsa_tt_wsc_evjue
+"""
+
+[[focus]]
+id = "dsa_wsc_stalwart_restoration"
+name = "The Stalwart Restoration"
+desc = "The voters have had enough of experiments. The Republicans take Madison back with Julius Heil, a Milwaukee steel fabricator born in Germany, at their head and Walter Kohler behind him. The Progressive laboratory closes, and the businessmen open the shutters."
+icon = "GFX_goal_generic_consumer_goods"
+x = 3
+y = 4
+requires = ["dsa_wsc_seat_for_robert"]
+exclusive = ["dsa_wsc_forward_together"]
+filters = ["POLITICAL", "INDUSTRY"]
+available = """
+date > 1936.11.4
+OR = {
+	has_government = democratic
+	democratic > 0.5
+}
+"""
+ai = 6
+reward = """
+if = {
+	limit = { NOT = { has_government = democratic } }
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+}
+if = {
+	limit = { has_character = dsa_wsc_julius_heil }
+	add_country_leader_role = {
+		character = dsa_wsc_julius_heil
+		country_leader = {
+			ideology = conservatism
+			traits = { }
+			expire = "1965.1.1.1"
+		}
+		promote_leader = yes
+	}
+}
+if = {
+	limit = { has_character = dsa_wsc_philip_la_follette }
+	retire_character = dsa_wsc_philip_la_follette
+}
+custom_effect_tooltip = dsa_tt_wsc_la_follette_retires
+remove_ideas = dsa_wsc_four_parties_spirit
+add_ideas = dsa_wsc_stalwart_restoration_spirit
+"""
+
+[[focus]]
+id = "dsa_wsc_kohlers_village"
+name = "Kohler's Village"
+desc = "Walter Kohler built a model village around his plumbing works, with gardens, a bowling alley and a company union. He thinks the state could be run the same way. The men who struck him in 1934 do not."
+icon = "GFX_goal_generic_construction"
+x = 3
+y = 5
+requires = ["dsa_wsc_stalwart_restoration"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_political_power = 50
+add_to_variable = { var = dsa_mv_business_federation value = 5 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_wsc_heils_shops"
+name = "Heil's Shops"
+desc = "The Heil Company builds truck bodies, tanks and steel plate in Milwaukee. The governor knows what his shops can do and what the state's money could make them do."
+icon = "GFX_goal_generic_construct_civ_factory"
+x = 3
+y = 6
+requires = ["dsa_wsc_kohlers_village"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+if = {
+	limit = { 1186 = { is_owned_and_controlled_by = ROOT } }
+	1186 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+}
+"""
+
+# ---- The National Progressives (non-aligned): La Follette's movement, or Immell's Authority ----
+
+[[focus]]
+id = "dsa_wsc_steamroller"
+name = "The Steamroller"
+desc = "The legislature has wasted a year on one vote. The governor has his programme, his Finance Authority and the Guard. Bills will go through without debate, as the Works Bill nearly did, and the Senate will learn to count."
+icon = "GFX_focus_generic_military_dictatorship"
+x = 6
+y = 1
+cost = 5
+requires = ["dsa_wsc_one_party_or_four"]
+exclusive = ["dsa_wsc_forward", "dsa_wsc_friends_of_new_germany", "dsa_wsc_production_for_use"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 5
+modifier = { factor = 4 has_government = neutrality }
+"""
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.10 }
+dsa_movements_boost_neutrality = yes
+"""
+
+[[focus]]
+id = "dsa_wsc_finance_authority_board"
+name = "The Finance Authority's Board"
+desc = "The Works Authority's notes are issued by a board the governor appoints. Let the board decide what is built, where and by whom, and answer to him alone."
+icon = "GFX_focus_CHL_strengthen_the_central_bank"
+x = 6
+y = 2
+requires = ["dsa_wsc_steamroller"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_political_power = 75
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_wsc_immells_men"
+name = "Immell's Men"
+desc = "Ralph Immell has been adjutant general since he was twenty-eight and is the governor's man in everything. He organised the Guard; he can organise a movement."
+icon = "GFX_focus_BRA_national_guard"
+x = 5
+y = 3
+requires = ["dsa_wsc_finance_authority_board"]
+filters = ["WAR_SUPPORT", "ARMY_XP"]
+ai = 10
+reward = """
+add_war_support = 0.05
+army_experience = 10
+"""
+
+[[focus]]
+id = "dsa_wsc_football_ushers"
+name = "The Ushers in Football Sweaters"
+desc = "Flags, a military band, university football players as ushers and a governor before some 3,500 people: the Progressive movement is learning how to hold a rally. Some of the old Progressives do not like what they see."
+icon = "GFX_goal_generic_propaganda"
+x = 7
+y = 3
+requires = ["dsa_wsc_finance_authority_board"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.10 }
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_wsc_cross_in_circle"
+name = "The Cross in the Circle"
+desc = "At Madison the governor launches the National Progressives under a cross inside a circle, and asks the state to give him its confidence directly, over the heads of the parties. The legislature adjourns and does not meet again. His critics call the emblem a swastika; he calls it the sign of a movement."
+icon = "GFX_focus_mex_jefe_maximo"
+x = 5
+y = 4
+requires = ["dsa_wsc_immells_men", "dsa_wsc_football_ushers"]
+exclusive = ["dsa_wsc_adjutant_generals_authority"]
+filters = ["POLITICAL"]
+available = """
+date > 1938.1.1
+OR = {
+	has_government = neutrality
+	neutrality > 0.35
+}
+"""
+ai = 10
+reward = """
+set_politics = { ruling_party = neutrality elections_allowed = no }
+if = {
+	limit = { has_character = dsa_wsc_philip_la_follette }
+	set_country_leader_ideology = despotism
+}
+remove_ideas = dsa_wsc_four_parties_spirit
+add_ideas = dsa_wsc_national_progressives_spirit
+custom_effect_tooltip = dsa_tt_wsc_no_cross
+"""
+
+[[focus]]
+id = "dsa_wsc_adjutant_generals_authority"
+name = "The Adjutant General's Authority"
+desc = "The parties are deadlocked and the governor is worn out. General Immell offers to run the state as an authority, as he would run a mobilisation, until the parties can agree. He has never lost an argument with a county board."
+icon = "GFX_goal_generic_position_armies"
+x = 7
+y = 4
+requires = ["dsa_wsc_immells_men", "dsa_wsc_football_ushers"]
+exclusive = ["dsa_wsc_cross_in_circle"]
+filters = ["POLITICAL", "ARMY_XP"]
+available = """
+OR = {
+	has_government = neutrality
+	neutrality > 0.35
+}
+"""
+ai = 5
+reward = """
+set_politics = { ruling_party = neutrality elections_allowed = no }
+dsa_wsc_ralph_immell_arrives = yes
+promote_character = dsa_wsc_ralph_immell
+if = {
+	limit = { has_character = dsa_wsc_philip_la_follette }
+	retire_character = dsa_wsc_philip_la_follette
+}
+custom_effect_tooltip = dsa_tt_wsc_la_follette_retires
+remove_ideas = dsa_wsc_four_parties_spirit
+add_ideas = dsa_wsc_wisconsin_authority_spirit
+"""
+
+[[focus]]
+id = "dsa_wsc_forward_march"
+name = "Forward, March"
+desc = "The movement drills on Camp Randall's field and the Guard takes its recruits. Forward was a motto; now it is an order."
+icon = "GFX_focus_AUS_properly_trained_militias"
+x = 6
+y = 5
+requires_any = ["dsa_wsc_cross_in_circle", "dsa_wsc_adjutant_generals_authority"]
+filters = ["ARMY_XP", "MANPOWER"]
+ai = 10
+reward = """
+army_experience = 15
+add_manpower = 3000
+add_stability = -0.03
+"""
+
+# ---- The Free State (fascist): the Bund, written critically ----
+
+[[focus]]
+id = "dsa_wsc_friends_of_new_germany"
+name = "The Friends of New Germany"
+desc = "A few hundred men in Milwaukee, almost all of them come over since the war, wear the uniform, hand out propaganda and harass Milwaukee's Jewish residents. The German societies of Wisconsin threw them out in 1935. They have not gone away."
+icon = "GFX_focus_generic_strike_at_democracy1"
+x = 10
+y = 1
+cost = 5
+requires = ["dsa_wsc_one_party_or_four"]
+exclusive = ["dsa_wsc_forward", "dsa_wsc_steamroller", "dsa_wsc_production_for_use"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 1
+modifier = { factor = 10 has_government = fascism }
+"""
+reward = """
+add_popularity = { ideology = fascism popularity = 0.05 }
+dsa_movements_boost_fascism = yes
+"""
+
+[[focus]]
+id = "dsa_wsc_froboeses_midwest"
+name = "Froboese's Midwest"
+desc = "George Froboese, an engineer from Hannover, runs the Bund's Midwest from Milwaukee. He has the consulates' goodwill and a plan to win the six hundred thousand people of German stock, who mostly want nothing to do with him."
+icon = "GFX_focus_CZE_unify_the_fascist_parties"
+x = 10
+y = 2
+requires = ["dsa_wsc_friends_of_new_germany"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = fascism popularity = 0.05 }
+add_stability = -0.03
+add_to_variable = { var = dsa_mv_far_right value = 5 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_wsc_camp_hindenburg"
+name = "Camp Hindenburg"
+desc = "The Bund opens a uniformed youth camp near Grafton and calls it Camp Hindenburg. The boys march and drill in uniform, and the state does nothing to close it."
+icon = "GFX_focus_CHL_mobilize_the_veteran_legionaries"
+x = 9
+y = 3
+requires = ["dsa_wsc_froboeses_midwest"]
+filters = ["POLITICAL", "ARMY_XP"]
+available = "date > 1937.1.1"
+ai = 5
+reward = """
+set_country_flag = dsa_wsc_hindenburg_open
+army_experience = 5
+add_to_variable = { var = dsa_mv_far_right value = 5 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+custom_effect_tooltip = dsa_tt_wsc_no_hindenburg
+"""
+
+[[focus]]
+id = "dsa_wsc_silence_the_federation"
+name = "Silence the Federation"
+desc = "Bernhard Hofmann's Federation of German-American Societies speaks for the German people of Wisconsin, and it has said no. Close its halls, seize its papers and drive out the Jewish families the Bund has harassed since 1933. The German majority the Bund claims to speak for leaves with them."
+icon = "GFX_focus_generic_strike_at_democracy3"
+x = 11
+y = 3
+requires = ["dsa_wsc_froboeses_midwest"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_stability = -0.05
+add_ideas = dsa_wsc_flight_from_milwaukee_spirit
+custom_effect_tooltip = dsa_tt_wsc_lasting
+every_country = {
+	limit = {
+		OR = { tag = ILL tag = MIN tag = MCH }
+		exists = yes
+	}
+	add_opinion_modifier = { target = ROOT modifier = dsa_wsc_federation_silenced_op }
+}
+"""
+
+[[focus]]
+id = "dsa_wsc_free_state"
+name = "The Free State of Wisconsin"
+desc = "With the Progressives split and the Guard looking away, the Bund's men take the capitol at Madison and proclaim a Free State. La Follette leaves the state. The farms, the cooperatives and Milwaukee's German societies do not consent, and the regime has to govern a state that despises it."
+icon = "GFX_focus_ITA_generic_fascist_workers"
+x = 10
+y = 4
+requires = ["dsa_wsc_camp_hindenburg", "dsa_wsc_silence_the_federation"]
+filters = ["POLITICAL"]
+available = """
+OR = {
+	has_government = fascism
+	fascism > 0.3
+}
+"""
+ai = 5
+reward = """
+set_politics = { ruling_party = fascism elections_allowed = no }
+dsa_wsc_george_froboese_arrives = yes
+promote_character = dsa_wsc_george_froboese
+if = {
+	limit = { has_character = dsa_wsc_philip_la_follette }
+	retire_character = dsa_wsc_philip_la_follette
+}
+custom_effect_tooltip = dsa_tt_wsc_la_follette_exile
+remove_ideas = dsa_wsc_four_parties_spirit
+add_ideas = dsa_wsc_free_state_spirit
+"""
+
+[[focus]]
+id = "dsa_wsc_bunds_guard"
+name = "The Bund's Guard"
+desc = "The regime arms the Bund's uniformed men from the state armouries. Its men are good at breaking up meetings and poor at anything a soldier does, and the Guard's officers resign rather than serve beside them."
+icon = "GFX_focus_CHL_mobilize_the_veteran_legionaries"
+x = 10
+y = 5
+requires = ["dsa_wsc_free_state"]
+filters = ["ARMY_XP", "MANPOWER"]
+ai = 5
+reward = """
+army_experience = 10
+add_manpower = 2000
+add_stability = -0.05
+"""
+
+# ---- Production for Use (communist slot): the Federation's commonwealth, or the party's republic ----
+
+[[focus]]
+id = "dsa_wsc_production_for_use"
+name = "Production for Use"
+desc = "The Farmer-Labor Progressive Federation wants the monopolies in public or cooperative hands and the La Follettes' personal hold on the movement broken. It has Socialists, unions and farm leaders behind it, and it is tired of waiting."
+icon = "GFX_focus_generic_red_flags"
+x = 14
+y = 1
+cost = 5
+requires = ["dsa_wsc_one_party_or_four"]
+exclusive = ["dsa_wsc_forward", "dsa_wsc_steamroller", "dsa_wsc_friends_of_new_germany"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 1
+modifier = { factor = 10 has_government = communism }
+"""
+reward = """
+add_popularity = { ideology = communism popularity = 0.05 }
+dsa_movements_boost_communism = yes
+"""
+
+[[focus]]
+id = "dsa_wsc_federations_thirty_five"
+name = "The Federation's Thirty-Five"
+desc = "Twenty-seven assemblymen and eight senators answer to the Federation as much as to the Progressive caucus. Use them: no bill passes without the Federation's price."
+icon = "GFX_focus_FIN_finnish_federation_of_trade_unions"
+x = 14
+y = 2
+requires = ["dsa_wsc_production_for_use"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.05 }
+add_to_variable = { var = dsa_mv_farmer_labor value = 5 }
+clamp_variable = { var = dsa_mv_farmer_labor min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_wsc_sixth_of_march"
+name = "The Sixth of March"
+desc = "On 6 March 1930 a Communist-led demonstration of the unemployed in Milwaukee ended in a clash with the police. The party remembers the day, and so do the men who were there. Call them out again."
+icon = "GFX_focus_ITA_workers_unions"
+x = 13
+y = 3
+requires = ["dsa_wsc_federations_thirty_five"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.05 }
+add_stability = -0.03
+add_to_variable = { var = dsa_mv_communist_left value = 5 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_wsc_dennis_in_milwaukee"
+name = "Dennis Comes to Milwaukee"
+desc = "The party's new state secretary calls himself Eugene Dennis and has come back from Moscow under that name. He means to build the party in the big shops, not on the street corners."
+icon = "GFX_focus_generic_strike_at_democracy2"
+x = 15
+y = 3
+requires = ["dsa_wsc_federations_thirty_five"]
+filters = ["POLITICAL"]
+ai = 5
+reward = "add_popularity = { ideology = communism popularity = 0.05 }"
+
+[[focus]]
+id = "dsa_wsc_shop_committees"
+name = "The Shop Committees"
+desc = "At Allis-Chalmers and the other big shops, the committees sign up men by department and the party's members sit on most of them. Production for use begins on the shop floor."
+icon = "GFX_focus_NOR_a_resurgent_labor_movement"
+x = 14
+y = 4
+requires = ["dsa_wsc_sixth_of_march", "dsa_wsc_dennis_in_milwaukee"]
+filters = ["POLITICAL", "INDUSTRY"]
+available = "date > 1937.1.1"
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.10 }
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_wsc_cooperative_commonwealth"
+name = "The Cooperative Commonwealth"
+desc = "The Federation takes the statehouse at the head of the farm cooperatives and the unions, and proclaims a Cooperative Commonwealth with Tom Amlie at its head. The monopolies pass to public and cooperative boards. La Follette leaves the state, and the party's men in the shops are told to wait."
+icon = "GFX_focus_DEN_schleswigian_farmers"
+x = 13
+y = 5
+requires = ["dsa_wsc_shop_committees"]
+exclusive = ["dsa_wsc_workers_farmers_republic"]
+filters = ["POLITICAL"]
+available = """
+date > 1938.1.1
+OR = {
+	has_government = communism
+	communism > 0.3
+}
+"""
+ai = 5
+reward = """
+set_politics = { ruling_party = communism elections_allowed = no }
+if = {
+	limit = { has_character = dsa_wsc_thomas_amlie }
+	add_country_leader_role = {
+		character = dsa_wsc_thomas_amlie
+		country_leader = {
+			ideology = marxism
+			traits = { }
+			expire = "1965.1.1.1"
+		}
+		promote_leader = yes
+	}
+}
+if = {
+	limit = { has_character = dsa_wsc_philip_la_follette }
+	retire_character = dsa_wsc_philip_la_follette
+}
+custom_effect_tooltip = dsa_tt_wsc_la_follette_exile
+remove_ideas = dsa_wsc_four_parties_spirit
+add_ideas = dsa_wsc_cooperative_commonwealth_spirit
+"""
+
+[[focus]]
+id = "dsa_wsc_workers_farmers_republic"
+name = "The Workers' and Farmers' Republic"
+desc = "The shop committees call the general strike and the party's men lead it. Dennis proclaims a Workers' and Farmers' Republic from the capitol, and the Federation's farmers, who wanted cooperatives, find they have commissars."
+icon = "GFX_focus_GER_proletarian_dictatorship"
+x = 15
+y = 5
+requires = ["dsa_wsc_shop_committees"]
+exclusive = ["dsa_wsc_cooperative_commonwealth"]
+filters = ["POLITICAL"]
+available = """
+date > 1938.1.1
+OR = {
+	has_government = communism
+	communism > 0.35
+}
+"""
+ai = 3
+reward = """
+set_politics = { ruling_party = communism elections_allowed = no }
+dsa_wsc_eugene_dennis_arrives = yes
+promote_character = dsa_wsc_eugene_dennis
+if = {
+	limit = { has_character = dsa_wsc_philip_la_follette }
+	retire_character = dsa_wsc_philip_la_follette
+}
+custom_effect_tooltip = dsa_tt_wsc_la_follette_exile
+remove_ideas = dsa_wsc_four_parties_spirit
+add_ideas = dsa_workers_commonwealth_spirit
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_wsc_meta_bergers_board"
+name = "Meta Berger's School Board"
+desc = "Meta Berger, Victor Berger's widow, sits on Milwaukee's school board and has opened her house to the party's meetings. Let her run the schools of the whole state, for every child in it."
+icon = "GFX_focus_ARG_universidad_de_buenos_aires"
+x = 14
+y = 6
+requires_any = ["dsa_wsc_cooperative_commonwealth", "dsa_wsc_workers_farmers_republic"]
+filters = ["STABILITY"]
+ai = 5
+reward = """
+add_political_power = 25
+add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ============================================================== THE OTHER WISCONSIN ====
+
+[[focus]]
+id = "dsa_wsc_other_wisconsin"
+name = "The Other Wisconsin"
+desc = "The state is proud of its university, its laws and its cooperatives. It is less proud of the Menominee forest, the Ho-Chunk who were marched west thirteen times, the women sterilised at Chippewa Falls in the name of progress, and the few streets of Milwaukee where its Black citizens are allowed to live."
+icon = "GFX_focus_AST_department_of_aboriginal_affairs"
+x = 19
+y = 0
+filters = ["POLITICAL"]
+ai = 10
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_wsc_menominee_forest"
+name = "The Menominee Forest"
+desc = "Federal foresters clear-cut the Menominee reservation for twenty years and took seven-tenths of its saleable timber. The foresters are gone. Let the Menominee manage their own forest."
+icon = "GFX_goal_generic_improve_relations"
+x = 17
+y = 1
+requires = ["dsa_wsc_other_wisconsin"]
+filters = ["STABILITY"]
+available = "NOT = { has_government = fascism }"
+ai = 8
+reward = """
+add_stability = 0.02
+add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_wsc_1934_claim"
+name = "The 1934 Claim"
+desc = "The Menominee sued the United States in 1934 for the timber taken from them. The United States will never pay. Wisconsin can take the debt on itself, and pay it from its own treasury."
+icon = "GFX_focus_CHL_strengthen_the_central_bank"
+x = 17
+y = 2
+requires = ["dsa_wsc_menominee_forest"]
+filters = ["STABILITY"]
+ai = 5
+reward = """
+add_political_power = -75
+add_stability = 0.03
+add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_wsc_ho_chunk_land"
+name = "A Land Base for the Ho-Chunk"
+desc = "The Army tried four times to remove the Ho-Chunk from Wisconsin, and they walked back each time. They live on scattered homesteads they bought one by one. Give them land held in common, as a nation."
+icon = "GFX_goal_generic_national_unity"
+x = 17
+y = 3
+requires = ["dsa_wsc_1934_claim"]
+filters = ["STABILITY"]
+available = "NOT = { has_government = fascism }"
+ai = 4
+reward = """
+add_political_power = -50
+add_to_variable = { var = dsa_mv_civil_rights value = 10 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_wsc_repeal_1913_law"
+name = "Repeal the 1913 Law"
+desc = "Since 1915 the state has sterilised hundreds of people in its care, four in five of them women, most at Chippewa Falls, and the operations are more frequent every year. The university's reformers argued for it. The reform tradition can end it."
+icon = "GFX_focus_CHL_endorse_the_constitution"
+x = 19
+y = 1
+requires = ["dsa_wsc_other_wisconsin"]
+filters = ["STABILITY"]
+available = "NOT = { has_government = fascism }"
+ai = 6
+reward = """
+add_political_power = -25
+add_stability = 0.02
+add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_wsc_columbia_building_loan"
+name = "Columbia Building and Loan"
+desc = "Wilbur and Ardie Halyard's Columbia Building and Loan gives Black families the mortgages other lenders refuse them. Put the state's deposits in it, and let it lend."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 21
+y = 1
+requires = ["dsa_wsc_other_wisconsin"]
+filters = ["STABILITY"]
+available = "NOT = { has_government = fascism }"
+ai = 6
+reward = """
+add_political_power = 25
+add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_wsc_open_the_shops"
+name = "Open the Shops"
+desc = "Black workers in Milwaukee are the last hired and the first laid off, and are confined to a district between State Street, North Avenue, Third and Twelfth Streets. Open the state's contracts only to shops that hire without a colour bar, and the neighbourhoods to anyone who can pay."
+icon = "GFX_focus_ARG_alvears_democracy"
+x = 21
+y = 2
+requires = ["dsa_wsc_columbia_building_loan"]
+filters = ["POLITICAL", "MANPOWER"]
+available = "NOT = { has_government = fascism }"
+ai = 4
+reward = """
+add_political_power = -50
+add_stability = -0.03
+add_manpower = 1000
+add_to_variable = { var = dsa_mv_civil_rights value = 10 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_wsc_federations_stand"
+name = "The Federation's Stand"
+desc = "In 1935 the Federation of German-American Societies banned the swastika flag from its festivals and threw out the Bund's delegates. Stand with Bernhard Hofmann in public: the German people of Wisconsin are not the Bund's."
+icon = "GFX_goal_generic_national_unity"
+x = 19
+y = 2
+requires = ["dsa_wsc_repeal_1913_law"]
+filters = ["POLITICAL"]
+available = "NOT = { has_government = fascism }"
+ai = 8
+reward = """
+add_political_power = 25
+add_to_variable = { var = dsa_mv_far_right value = -5 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_wsc_archbishops_relief"
+name = "The Archbishop's Relief"
+desc = "When his cathedral burned, Archbishop Stritch spent the money on relief instead of rebuilding it, and he has no patience for Father Coughlin. Work with him, and the Catholic parishes will carry the state's relief to the doors that need it."
+icon = "GFX_goal_generic_consumer_goods"
+x = 20
+y = 3
+requires = ["dsa_wsc_federations_stand", "dsa_wsc_open_the_shops"]
+filters = ["STABILITY"]
+ai = 8
+reward = """
+add_stability = 0.03
+add_to_variable = { var = dsa_mv_social_justice value = -5 }
+clamp_variable = { var = dsa_mv_social_justice min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ============================================================== DAIRYLAND AND THE LAKESHORE ====
+
+[[focus]]
+id = "dsa_wsc_milk_on_the_roads"
+name = "Milk on the Roads"
+desc = "In 1933 the dairy farmers poured their milk on the highways three times, the creameries were bombed and the Guard met the pickets with bayonets. Three people died. Prices have not recovered, and Walter Singler's pool is ready to strike again."
+icon = "GFX_focus_DEN_schleswigian_farmers"
+x = 26
+y = 0
+cost = 5
+filters = ["STABILITY"]
+ai = 25
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_wsc_side_with_the_pool"
+name = "Side with the Pool"
+desc = "Give Singler's Cooperative Milk Pool what it struck for: a price the dealers must pay. The farmers will remember who stood with them. Milwaukee will pay more for its milk."
+icon = "GFX_goal_generic_consumer_goods"
+x = 24
+y = 1
+cost = 5
+requires = ["dsa_wsc_milk_on_the_roads"]
+exclusive = ["dsa_wsc_state_milk_board", "dsa_wsc_immells_guard"]
+filters = ["STABILITY"]
+ai_raw = """
+base = 8
+modifier = { factor = 3 has_government = communism }
+"""
+reward = """
+add_political_power = -50
+remove_ideas = dsa_wsc_dairyland_revolt_spirit
+add_ideas = dsa_wsc_pools_price_spirit
+add_to_variable = { var = dsa_mv_farmer_labor value = 5 }
+clamp_variable = { var = dsa_mv_farmer_labor min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_wsc_state_milk_board"
+name = "A State Milk Board"
+desc = "Neither the pool nor the dealers should set the price alone. A state board, with farmers, dealers and the university's economists on it, will set it each month and publish its reasons."
+icon = "GFX_focus_CHL_strengthen_the_central_bank"
+x = 26
+y = 1
+cost = 5
+requires = ["dsa_wsc_milk_on_the_roads"]
+exclusive = ["dsa_wsc_side_with_the_pool", "dsa_wsc_immells_guard"]
+filters = ["STABILITY"]
+ai_raw = """
+base = 20
+modifier = { factor = 0.3 has_government = fascism }
+"""
+reward = """
+add_political_power = -75
+remove_ideas = dsa_wsc_dairyland_revolt_spirit
+add_ideas = dsa_wsc_milk_board_spirit
+"""
+
+[[focus]]
+id = "dsa_wsc_immells_guard"
+name = "Immell's Guard"
+desc = "General Immell offered twenty-five hundred men and tear gas in 1933, and Governor Schmedeman took them. Do it again: the roads stay open and the milk gets through. The farmers who faced the bayonets at Durham Hill will not forget."
+icon = "GFX_goal_generic_position_armies"
+x = 28
+y = 1
+cost = 5
+requires = ["dsa_wsc_milk_on_the_roads"]
+exclusive = ["dsa_wsc_side_with_the_pool", "dsa_wsc_state_milk_board"]
+filters = ["STABILITY"]
+ai_raw = """
+base = 4
+modifier = { factor = 4 has_government = neutrality }
+modifier = { factor = 4 has_government = fascism }
+modifier = { factor = 0 has_government = communism }
+"""
+reward = """
+add_political_power = 50
+add_stability = -0.05
+remove_ideas = dsa_wsc_dairyland_revolt_spirit
+add_to_variable = { var = dsa_mv_farmer_labor value = -5 }
+clamp_variable = { var = dsa_mv_farmer_labor min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_communist_left value = 3 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_wsc_cooperative_creameries"
+name = "The Cooperative Creameries"
+desc = "The pool was a cooperative before it was a strike committee. Lend the cooperatives the money to build their own creameries, cheese factories and trucks, and the dealers will have to compete."
+icon = "GFX_goal_generic_construction"
+x = 25
+y = 2
+requires_any = ["dsa_wsc_side_with_the_pool", "dsa_wsc_state_milk_board"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 15
+reward = """
+add_stability = 0.03
+if = {
+	limit = { 394 = { is_owned_and_controlled_by = ROOT } }
+	394 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_wsc_chapter_20"
+name = "Chapter 20"
+desc = "Wisconsin passed the first unemployment compensation law in the country in January 1932, the work of John Commons and Harold Groves, and began paying benefits in 1934. With no Washington to copy it, it is the only one there is. Fund the reserves properly."
+icon = "GFX_goal_generic_scientific_exchange"
+x = 27
+y = 2
+requires = ["dsa_wsc_milk_on_the_roads"]
+filters = ["STABILITY"]
+ai = 15
+reward = "add_ideas = dsa_wsc_unemployment_reserves_spirit"
+
+[[focus]]
+id = "dsa_wsc_back_the_union"
+name = "Back the Union"
+desc = "The Kohler workers organised in 1933, struck in 1934 and buried two of their own after the company's deputies opened fire. No board ever ruled. The state can: recognise their union, and make the company bargain."
+icon = "GFX_focus_ITA_workers_unions"
+x = 24
+y = 3
+requires = ["dsa_wsc_chapter_20"]
+exclusive = ["dsa_wsc_back_the_company", "dsa_wsc_state_arbitration"]
+filters = ["STABILITY"]
+ai_raw = """
+base = 5
+modifier = { factor = 4 has_government = communism }
+modifier = { factor = 0 has_government = fascism }
+"""
+reward = """
+add_political_power = -50
+add_to_variable = { var = dsa_mv_industrial_unions value = 10 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_business_federation value = -5 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_wsc_back_the_company"
+name = "Back the Company"
+desc = "Kohler has his company union. Accept it, keep the special deputies on the payroll and let the works run. The men who were shot at will not forget, and nor will the unions in Milwaukee."
+icon = "GFX_goal_generic_production"
+x = 26
+y = 3
+requires = ["dsa_wsc_chapter_20"]
+exclusive = ["dsa_wsc_back_the_union", "dsa_wsc_state_arbitration"]
+filters = ["INDUSTRY"]
+ai_raw = """
+base = 5
+modifier = { factor = 3 has_completed_focus = dsa_wsc_stalwart_restoration }
+modifier = { factor = 3 has_government = neutrality }
+modifier = { factor = 0 has_government = communism }
+"""
+reward = """
+add_political_power = 50
+add_ideas = dsa_wsc_company_village_spirit
+"""
+
+[[focus]]
+id = "dsa_wsc_state_arbitration"
+name = "State Arbitration"
+desc = "Neither the company nor the strikers trust each other, and there is no federal board to sit between them. Appoint a state arbitrator with the power to order an election and see it held."
+icon = "GFX_focus_FIN_finnish_federation_of_trade_unions"
+x = 28
+y = 3
+requires = ["dsa_wsc_chapter_20"]
+exclusive = ["dsa_wsc_back_the_union", "dsa_wsc_back_the_company"]
+filters = ["STABILITY"]
+ai_raw = """
+base = 20
+modifier = { factor = 0.2 has_government = fascism }
+"""
+reward = """
+add_political_power = -75
+add_stability = 0.03
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_wsc_local_248"
+name = "Local 248"
+desc = "The auto workers are signing up the shops at Allis-Chalmers, and the Communists are doing much of the organising. Recognise the local before the company forces a fight, and hold it to its contract."
+icon = "GFX_focus_NOR_a_resurgent_labor_movement"
+x = 25
+y = 4
+requires_any = ["dsa_wsc_back_the_union", "dsa_wsc_state_arbitration"]
+filters = ["STABILITY", "INDUSTRY"]
+ai = 10
+reward = """
+set_country_flag = dsa_wsc_local_248_recognised
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+custom_effect_tooltip = dsa_tt_wsc_no_allis
+"""
+
+# ============================================================== THE WORKS AUTHORITY ====
+
+[[focus]]
+id = "dsa_wsc_works_authority"
+name = "The Works Authority"
+desc = "With no relief coming from Washington, the Works Bill became the state's whole relief programme: a Finance Authority issuing up to a hundred million dollars in notes to pay for roads, schools and pensions. Spend them."
+icon = "GFX_goal_generic_construction2"
+x = 46
+y = 2
+requires = ["dsa_issue_state_scrip"]
+filters = ["INDUSTRY"]
+ai = 20
+reward = "add_ideas = dsa_wsc_works_authority_spirit"
+
+[[focus]]
+id = "dsa_wsc_senate_vote"
+name = "The Senate Vote"
+desc = "The Authority's notes run out in a year, and its renewal must pass a Senate that killed the first bill sixteen to seventeen. Count the votes."
+icon = "GFX_goal_generic_political_pressure"
+x = 46
+y = 3
+requires = ["dsa_wsc_works_authority"]
+filters = ["POLITICAL"]
+ai = 15
+reward = """
+country_event = { id = dsa_wsc.7 days = 3 }
+custom_effect_tooltip = dsa_tt_wsc_senate_vote
+"""
+
+[[focus]]
+id = "dsa_wsc_allis_chalmers"
+name = "Allis-Chalmers"
+desc = "The works at West Allis build tractors, turbines, graders and electrical plant, some of the largest machines in the world. Their engineers can design anything the state needs."
+icon = "GFX_focus_IRQ_found_the_state_company_for_iron_and_steel"
+x = 48
+y = 4
+requires = ["dsa_reopen_the_mills"]
+filters = ["RESEARCH", "INDUSTRY"]
+ai = 15
+reward = "add_tech_bonus = { name = dsa_wsc_allis_chalmers bonus = 1.0 uses = 1 category = industry }"
+
+[[focus]]
+id = "dsa_wsc_nash_kenosha"
+name = "Nash at Kenosha"
+desc = "Charles Nash builds cars at Kenosha and Racine, and his lines can turn out trucks as easily. The state needs trucks more than it needs sedans."
+icon = "GFX_focus_generic_truck"
+x = 50
+y = 4
+requires = ["dsa_reopen_the_mills"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = "add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 150 producer = WSC }"
+
+[[focus]]
+id = "dsa_wsc_knucklehead"
+name = "The Knucklehead"
+desc = "Harley-Davidson sold twenty-one thousand machines in 1929 and fewer than four thousand in 1933. Its new overhead-valve engine, the Knucklehead, goes on sale this year. Order motorcycles for the Guard's scouts and dispatch riders."
+icon = "GFX_goal_generic_army_motorized"
+x = 50
+y = 5
+requires = ["dsa_wsc_nash_kenosha"]
+filters = ["RESEARCH"]
+ai = 10
+reward = "add_tech_bonus = { name = dsa_wsc_knucklehead bonus = 1.0 uses = 1 category = motorized_equipment }"
+
+[[focus]]
+id = "dsa_wsc_four_wheel_drive"
+name = "Four Wheel Drive"
+desc = "Otto Zachow and William Besserdich built a truck at Clintonville that drives all four wheels, and the Army bought fourteen thousand of them in the war. Put armour on one."
+icon = "GFX_goal_generic_army_motorized"
+x = 52
+y = 4
+requires = ["dsa_reopen_the_mills"]
+filters = ["RESEARCH"]
+ai = 10
+reward = "add_tech_bonus = { name = dsa_wsc_fwd bonus = 1.0 uses = 1 category = armor }"
+
+[[focus]]
+id = "dsa_wsc_manitowoc_yard"
+name = "The Manitowoc Yard"
+desc = "Manitowoc Shipbuilding builds lake freighters and ferries, and built the presidential yacht in 1934. No lake hull can reach the sea except down the rivers. Turn the yard's machine shops and fitters to building what the Guard needs instead."
+icon = "GFX_goal_generic_construct_mil_factory"
+x = 52
+y = 5
+requires = ["dsa_wsc_four_wheel_drive"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+if = {
+	limit = { 1187 = { is_owned_and_controlled_by = ROOT } }
+	1187 = {
+		add_extra_state_shared_building_slots = 1
+		add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+	}
+}
+"""
+
+[[focus]]
+id = "dsa_wsc_gogebic_ore"
+name = "The Gogebic Ore"
+desc = "Only two mines still work on the Wisconsin side of the Gogebic Range, and the Montreal mine digs most of the ore. Build the roads and the spur lines, and the North will ship more."
+icon = "GFX_focus_CONGO_bakwanga_mine"
+x = 54
+y = 4
+requires = ["dsa_reopen_the_mills"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+add_political_power = 25
+if = {
+	limit = { 1188 = { is_owned_and_controlled_by = ROOT } }
+	1188 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_wsc_superior_harbour"
+name = "The Ore Harbour at Superior"
+desc = "Superior's docks load the ore boats for the lower lakes. Rebuild the docks and the rail spurs behind them, and the North's ore and timber will move again."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 54
+y = 5
+requires = ["dsa_wsc_gogebic_ore"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+add_political_power = 25
+if = {
+	limit = { 1188 = { is_owned_and_controlled_by = ROOT } }
+	1188 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_wsc_steenbock_foundation"
+name = "Steenbock's Foundation"
+desc = "Harry Steenbock showed that ultraviolet light puts vitamin D in food, and was the prime mover of the Wisconsin Alumni Research Foundation, which licenses the university's discoveries and pays for its research. Put it to work for the state."
+icon = "GFX_goal_generic_scientific_exchange"
+x = 48
+y = 5
+requires = ["dsa_state_university_research"]
+filters = ["RESEARCH"]
+available = "date > 1937.1.1"
+ai = 10
+reward = """
+add_tech_bonus = { name = dsa_wsc_steenbock bonus = 0.5 uses = 2 category = industry }
+"""
+
+# ============================================================== MITCHELL'S AIR SERVICE ====
+
+[[focus]]
+id = "dsa_wsc_mitchells_air_service"
+name = "Mitchell's Air Service"
+desc = "Billy Mitchell of the Milwaukee Mitchells said that air power would decide the next war, and the Army court-martialled him for saying it too loudly. Wisconsin has no Guard air unit at all. Build one in his name."
+icon = "GFX_goal_generic_build_airforce"
+x = 69
+y = 1
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["AIR_XP"]
+ai = 15
+reward = "air_experience = 25"
+
+[[focus]]
+id = "dsa_wsc_county_airport"
+name = "The County Airport"
+desc = "Milwaukee County's airport has room for runways and hangars, and the city's shops can keep machines flying. Make it the air service's base."
+icon = "GFX_focus_AST_no1_flying_training_school"
+x = 68
+y = 2
+requires = ["dsa_wsc_mitchells_air_service"]
+filters = ["AIR_XP"]
+ai = 10
+reward = """
+if = {
+	limit = { 1186 = { is_owned_and_controlled_by = ROOT } }
+	1186 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_wsc_vandenberg_twining"
+name = "Vandenberg and Twining"
+desc = "Hoyt Vandenberg was born in Milwaukee and Nathan Twining at Monroe. Both are Air Corps officers without an Air Corps. Bring them home to teach a state how an air force should fight."
+icon = "GFX_focus_generic_air_research_boost"
+x = 70
+y = 2
+requires = ["dsa_wsc_mitchells_air_service"]
+filters = ["AIR_XP", "RESEARCH"]
+ai = 10
+reward = """
+air_experience = 15
+add_tech_bonus = { name = dsa_wsc_air_doctrine bonus = 1.0 uses = 1 category = air_doctrine }
+"""
+
+[[focus]]
+id = "dsa_wsc_pursuit_squadrons"
+name = "Pursuit Squadrons"
+desc = "Pilots trained at Milwaukee, flying machines bought from wherever will sell them: the beginnings of the force Mitchell preached."
+icon = "GFX_goal_generic_air_fighter"
+x = 69
+y = 3
+requires = ["dsa_wsc_county_airport", "dsa_wsc_vandenberg_twining"]
+filters = ["AIR_XP"]
+ai = 10
+reward = "air_experience = 25"
+
+# ============================================================== THE RED ARROW ====
+
+[[focus]]
+id = "dsa_wsc_half_a_division"
+name = "Half a Division"
+desc = "Wisconsin holds half the 32nd Division, the Red Arrow, and Michigan the other half and the headquarters at Lansing. Fill the Wisconsin half until it can stand alone."
+icon = "GFX_goal_generic_allies_build_infantry"
+x = 75
+y = 1
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["ARMY_XP"]
+ai = 15
+reward = """
+army_experience = 15
+add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 producer = WSC }
+"""
+
+[[focus]]
+id = "dsa_wsc_64th_brigade"
+name = "The 64th Brigade"
+desc = "General Clemens has commanded the 64th Infantry Brigade since 1929: the 127th from the Fox Valley towns and the 128th from Madison and the south. Make it the core of the army."
+icon = "GFX_goal_generic_army_doctrines"
+x = 73
+y = 2
+requires = ["dsa_wsc_half_a_division"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = "army_experience = 10"
+
+[[focus]]
+id = "dsa_wsc_fish_artillery"
+name = "Fish's Artillery"
+desc = "Irving Fish took the 120th Field Artillery to France and has commanded the 57th Field Artillery Brigade since 1926. Give his gunners new pieces and the shops to build them."
+icon = "GFX_goal_generic_army_artillery"
+x = 75
+y = 2
+requires = ["dsa_wsc_half_a_division"]
+filters = ["RESEARCH"]
+ai = 10
+reward = "add_tech_bonus = { name = dsa_wsc_artillery bonus = 1.0 uses = 1 category = artillery }"
+
+[[focus]]
+id = "dsa_wsc_105th_cavalry"
+name = "The 105th Cavalry"
+desc = "Milwaukee's cavalry regiment was the first to Kohler in 1934. It belongs to no division. Give it trucks and armoured cars, and make it the state's reconnaissance."
+icon = "GFX_goal_generic_cavalry"
+x = 77
+y = 2
+requires = ["dsa_wsc_half_a_division"]
+filters = ["ARMY_XP", "MANPOWER"]
+ai = 8
+reward = """
+army_experience = 5
+add_manpower = 500
+"""
+
+[[focus]]
+id = "dsa_wsc_camp_williams"
+name = "Camp Williams"
+desc = "The Guard's own reservation in Juneau County, named Camp Williams in 1927, has ranges and barracks enough for a brigade. Train there all year, not two weeks in summer."
+icon = "GFX_goal_generic_fortify_city"
+x = 73
+y = 3
+requires = ["dsa_wsc_64th_brigade"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = "army_experience = 10"
+
+[[focus]]
+id = "dsa_wsc_camp_mccoy"
+name = "Camp McCoy"
+desc = "The Army's summer artillery range near Sparta has fourteen thousand acres and no Army. Take it over, and the volunteers who come to train there."
+icon = "GFX_goal_generic_position_armies"
+x = 75
+y = 3
+requires = ["dsa_wsc_fish_artillery"]
+filters = ["ARMY_XP", "MANPOWER"]
+ai = 10
+reward = """
+add_manpower = 2000
+army_experience = 10
+"""
+
+[[focus]]
+id = "dsa_wsc_les_terribles"
+name = "Les Terribles"
+desc = "The French called the 32nd Les Terribles in 1918. The division has never assembled as a whole since the war. Keep training with Michigan's half, whatever the politicians decide about the islands."
+icon = "GFX_goal_generic_military_deal"
+x = 77
+y = 3
+requires = ["dsa_wsc_105th_cavalry"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = """
+army_experience = 10
+if = {
+	limit = { country_exists = MCH }
+	MCH = { add_opinion_modifier = { target = ROOT modifier = dsa_wsc_les_terribles_op } }
+}
+"""
+
+[[focus]]
+id = "dsa_wsc_red_arrow_field_army"
+name = "The Red Arrow Field Army"
+desc = "Half a division has become the core of a field army: two brigades, Fish's guns and the cavalry, with Camp McCoy filling the ranks."
+icon = "GFX_goal_generic_army_doctrines"
+x = 75
+y = 4
+requires = ["dsa_wsc_camp_williams", "dsa_wsc_camp_mccoy"]
+filters = ["ARMY_XP", "MANPOWER"]
+available = "date > 1939.1.1"
+ai = 15
+reward = """
+add_manpower = 5000
+army_experience = 25
+"""
+
+# ============================================================== THE LAKES AND THE RANGE ====
+
+[[focus]]
+id = "dsa_wsc_sister_state"
+name = "The Sister State"
+desc = "Minnesota's Farmer-Labor government is what the Federation wants Wisconsin to become, and its cooperatives are cousins of ours. Send the governor to St. Paul."
+icon = "GFX_goal_generic_improve_relations"
+x = 100
+y = 1
+requires = ["dsa_a_sovereign_state"]
+filters = ["POLITICAL"]
+ai = 15
+reward = """
+if = {
+	limit = { country_exists = MIN }
+	MIN = { add_opinion_modifier = { target = ROOT modifier = dsa_wsc_sister_state_op } }
+}
+"""
+
+[[focus]]
+id = "dsa_wsc_islands_commission"
+name = "A Commission for the Islands"
+desc = "Michigan's suit over Plum, Detroit, Washington, Hog and Rock islands was waiting on the Supreme Court when the Union fell. Offer Lansing a joint commission to draw the line the Court never drew."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 103
+y = 1
+requires = ["dsa_a_sovereign_state"]
+exclusive = ["dsa_wsc_peninsula_question"]
+filters = ["POLITICAL"]
+available = """
+country_exists = MCH
+NOT = { has_war_with = MCH }
+NOT = { has_global_flag = dsa_dsp_green_bay_settled }
+"""
+bypass = "has_global_flag = dsa_dsp_green_bay_settled"
+ai = 10
+reward = """
+MCH = { country_event = { id = dsa_wsc.9 days = 1 } }
+custom_effect_tooltip = dsa_tt_wsc_offer_mch
+"""
+
+[[focus]]
+id = "dsa_wsc_peninsula_question"
+name = "The Peninsula Question"
+desc = "The Upper Peninsula is joined to Wisconsin by land and to Michigan only by ferry, and its mines and forests are ours in all but law. Hold the islands, and let Lansing wonder what else Madison means to ask for."
+icon = "GFX_goal_generic_more_territorial_claims"
+x = 105
+y = 1
+requires = ["dsa_a_sovereign_state"]
+exclusive = ["dsa_wsc_islands_commission"]
+filters = ["WAR_SUPPORT"]
+available = "NOT = { has_global_flag = dsa_dsp_green_bay_settled }"
+ai_raw = """
+base = 3
+modifier = { factor = 3 has_country_flag = dsa_agenda_expand }
+"""
+reward = """
+add_war_support = 0.03
+if = {
+	limit = { country_exists = MCH }
+	MCH = { add_opinion_modifier = { target = ROOT modifier = dsa_wsc_peninsula_op } }
+}
+custom_effect_tooltip = dsa_tt_wsc_disputes
+"""
+
+[[focus]]
+id = "dsa_wsc_gogebic_range"
+name = "The Gogebic Range"
+desc = "The Gogebic iron range runs across the Montreal River from Wisconsin into Michigan. Share the railways and the ore docks, and both states' mines will ship more."
+icon = "GFX_goal_generic_trade"
+x = 103
+y = 2
+requires = ["dsa_wsc_islands_commission"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 10
+reward = """
+add_political_power = 25
+if = {
+	limit = { country_exists = MCH }
+	MCH = { add_opinion_modifier = { target = ROOT modifier = dsa_wsc_range_op } }
+}
+"""
+
+[[focus]]
+id = "dsa_wsc_lake_states_suit"
+name = "The Lake States' Suit"
+desc = "Chicago drains Lake Michigan into the Mississippi to flush its sewage, and the lake states sued to stop it. It lowers every lake below it and Canada's water power with them. Lead the suit as a sovereign state, with Canada on our side."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 100
+y = 2
+requires = ["dsa_wsc_sister_state"]
+exclusive = ["dsa_wsc_milk_shed"]
+filters = ["WAR_SUPPORT"]
+ai = 8
+reward = """
+add_war_support = 0.03
+if = {
+	limit = { country_exists = CAN }
+	CAN = { add_opinion_modifier = { target = ROOT modifier = dsa_wsc_suit_canada_op } }
+}
+if = {
+	limit = { country_exists = ILL }
+	ILL = { add_opinion_modifier = { target = ROOT modifier = dsa_wsc_suit_chicago_op } }
+}
+"""
+
+[[focus]]
+id = "dsa_wsc_milk_shed"
+name = "Chicago's Milk Shed"
+desc = "Chicago drinks Wisconsin's milk and sets its price. Quarrel with Chicago and the dairy country pays. Make terms with the Council's capital instead, and get a fair price in writing."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 98
+y = 3
+requires = ["dsa_wsc_sister_state"]
+exclusive = ["dsa_wsc_lake_states_suit"]
+filters = ["INTERNATIONAL_TRADE", "STABILITY"]
+ai = 10
+reward = """
+add_stability = 0.03
+if = {
+	limit = { country_exists = ILL }
+	ILL = { add_opinion_modifier = { target = ROOT modifier = dsa_wsc_milk_shed_op } }
+}
+"""
+
+[[focus]]
+id = "dsa_wsc_minister_to_norway"
+name = "The Minister to Norway"
+desc = "Albert Schmedeman spent eight years as minister to Norway before he was governor, and the Norwegian farmers of the west still send letters home. Open a legation in Oslo."
+icon = "GFX_goal_generic_improve_relations"
+x = 107
+y = 2
+requires = ["dsa_a_sovereign_state"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 8
+reward = """
+add_political_power = 25
+if = {
+	limit = { country_exists = NOR }
+	NOR = { add_opinion_modifier = { target = ROOT modifier = dsa_wsc_norway_op } }
+}
+"""
+
+[[focus]]
+id = "dsa_wsc_traitor_state"
+name = "The Traitor State Remembers"
+desc = "In 1918 they called Wisconsin the Traitor State because its Germans would not hate Germany. Its Germans have since thrown the Bund out of their festivals. Say to London and to Berlin which Germany Wisconsin's Germans belong to."
+icon = "GFX_goal_generic_war_with_comintern"
+x = 105
+y = 3
+requires = ["dsa_wsc_minister_to_norway"]
+filters = ["POLITICAL"]
+available = "NOT = { has_government = fascism }"
+ai = 6
+reward = """
+if = {
+	limit = { country_exists = ENG }
+	ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_wsc_traitor_state_op } }
+}
+if = {
+	limit = { country_exists = GER }
+	GER = { add_opinion_modifier = { target = ROOT modifier = dsa_wsc_traitor_state_cold_op } }
+}
+"""

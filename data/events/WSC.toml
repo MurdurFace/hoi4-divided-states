@@ -1,0 +1,338 @@
+# Events for the Wisconsin focus tree (data/focus/WSC.toml; docs/design/WSC_tree.md section 4). FROM is the country
+# that sent the event. Seven historical events are dated from game start: 1 to 6 moved here from the history library
+# (data/history/WSC.toml, now removed) and 8 is the dossier's own proposal. Event 7 comes from a focus; 9 to 11 are the
+# Green Bay offer to Michigan and its replies, and Michigan's player always decides. Movement strengths are the
+# variables dsa_mv_<id> (docs/design/movements.md).
+
+namespace = "dsa_wsc"
+
+[[on_action]]
+hook = "on_startup"
+effect = """
+if = {
+	limit = { country_exists = WSC }
+	WSC = {
+		country_event = { id = dsa_wsc.1 days = 49 }
+		country_event = { id = dsa_wsc.8 days = 135 }
+		country_event = { id = dsa_wsc.2 days = 470 }
+		country_event = { id = dsa_wsc.3 days = 587 }
+		country_event = { id = dsa_wsc.4 days = 781 }
+		country_event = { id = dsa_wsc.5 days = 848 }
+		country_event = { id = dsa_wsc.6 days = 3408 }
+	}
+}
+"""
+
+# ---- The death of Billy Mitchell: 19 February 1936 (WSC dossier sections 2, 6 and 10; source 31). From the history library ----
+
+[[event]]
+n = 1
+title = "Billy Mitchell Is Dead"
+desc = "William Mitchell, of the Milwaukee Mitchells, has died in New York. He was the prophet of the independent air arm, and the old Army court-martialled him for saying so in 1925. His family will bury him at Forest Home Cemetery in Milwaukee. The adjutant general asks whether the state should give him a soldier's funeral, and whether we mean to build the air service he preached."
+picture = "GFX_report_event_generic_funeral"
+
+[[event.option]]
+name = "A state funeral, and an air service in his name."
+ai_chance = 50
+effect = """
+if = {
+	limit = { has_character = dsa_wsc_billy_mitchell }
+	retire_character = dsa_wsc_billy_mitchell
+}
+air_experience = 10
+add_political_power = -50
+"""
+
+[[event.option]]
+name = "Honour the man. The air service can wait for better days."
+ai_chance = 50
+effect = """
+if = {
+	limit = { has_character = dsa_wsc_billy_mitchell }
+	retire_character = dsa_wsc_billy_mitchell
+}
+add_stability = 0.02
+add_political_power = 15
+"""
+
+# ---- Local 248 at Allis-Chalmers: spring 1937 (WSC dossier sections 3 and 6; sources 18, 39, 40). From the history library ----
+
+[[event]]
+n = 2
+title = "The Union at Allis-Chalmers"
+desc = "The auto workers' union has signed up the shops at Allis-Chalmers in West Allis as Local 248, and the Communists did much of the organising. The company builds the tractors, turbines and electrical plant the state depends on. Its managers ask the government to declare that it will not deal with a union run by Reds. The local's officers ask only to be recognised."
+picture = "GFX_report_event_worker_protests"
+trigger = """
+NOT = { has_government = fascism }
+NOT = { has_country_flag = dsa_wsc_local_248_recognised }
+"""
+
+[[event.option]]
+name = "A union is a union. Let them bargain."
+ai_chance = 50
+effect = """
+add_political_power = -25
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_communist_left value = 3 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_business_federation value = -4 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Side with the company against the Communists."
+ai_chance = 50
+effect = """
+add_stability = -0.03
+add_to_variable = { var = dsa_mv_industrial_unions value = -3 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_communist_left value = 4 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_business_federation value = 4 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- The Bund at Grafton and Kenosha: August 1937 (WSC dossier sections 2 and 6; source 17). From the history library ----
+
+[[event]]
+n = 3
+title = "Camp Hindenburg"
+desc = "George Froboese's Bund has opened a uniformed youth camp near Grafton and named it Camp Hindenburg. Now Kenosha has withdrawn the permit for a Bund rally, and the Bund demands the state overrule the city. The Bund has perhaps five hundred members in all of Wisconsin; the German-American societies want nothing to do with it."
+picture = "GFX_report_event_generic_rally"
+trigger = """
+NOT = { has_government = fascism }
+NOT = { has_country_flag = dsa_wsc_hindenburg_open }
+"""
+
+[[event.option]]
+name = "Kenosha was right. Close the camp as well."
+ai_chance = 50
+effect = """
+add_political_power = -40
+add_stability = -0.02
+add_to_variable = { var = dsa_mv_far_right value = -5 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Leave it to the cities. The state will not ban a club."
+ai_chance = 50
+effect = """
+add_political_power = 25
+add_to_variable = { var = dsa_mv_far_right value = 4 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- Riots at the Bund rallies in Milwaukee: February 1938 (WSC dossier sections 2 and 6; source 17). From the history library ----
+
+[[event]]
+n = 4
+title = "Riot at the Bund Rally"
+desc = "A Bund rally in Milwaukee ended in a riot tonight. Bernhard Hofmann's Federation of German-American Societies has denounced the Bund in public, and says it speaks for the German people of Milwaukee, not Froboese. The police ask whether they are to guard the next rally or refuse it a hall."
+picture = "GFX_report_event_generic_riot"
+trigger = "NOT = { has_government = fascism }"
+
+[[event.option]]
+name = "No more halls for the Bund. Stand with Hofmann."
+ai_chance = 60
+effect = """
+add_stability = 0.02
+add_political_power = -30
+add_to_variable = { var = dsa_mv_far_right value = -4 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Guard the rallies. Order comes first."
+ai_chance = 40
+effect = """
+add_stability = -0.03
+add_to_variable = { var = dsa_mv_far_right value = 3 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_communist_left value = 3 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- The National Progressives of America: spring 1938 (WSC dossier sections 2 and 6; source 3). From the history library ----
+
+[[event]]
+n = 5
+title = "The Cross in the Circle"
+desc = "Philip La Follette has launched the National Progressives of America at a rally in Madison, with flags, a military band and university football players as ushers before some 3,500 people. The emblem is a cross inside a circle, and his critics already compare it to a swastika. Organised labour stayed away, and so did some of his own lieutenants. The press calls the platform vague."
+picture = "GFX_report_event_generic_rally"
+trigger = """
+has_government = democratic
+has_character = dsa_wsc_philip_la_follette
+NOT = { has_completed_focus = dsa_wsc_cross_in_circle }
+NOT = { has_completed_focus = dsa_wsc_stalwart_restoration }
+"""
+
+[[event.option]]
+name = "Rally the state behind the new party."
+ai_chance = 50
+effect = """
+add_political_power = 50
+add_stability = -0.03
+"""
+
+[[event.option]]
+name = "Drop the pageantry and govern through the legislature."
+ai_chance = 50
+effect = """
+add_political_power = -25
+add_to_variable = { var = dsa_mv_farmer_labor value = 3 }
+clamp_variable = { var = dsa_mv_farmer_labor min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- The long strike at Allis-Chalmers: spring 1945 (WSC dossier section 6; source 39). From the history library ----
+
+[[event]]
+n = 6
+title = "Allis-Chalmers Walks Out"
+desc = "The men at Allis-Chalmers are out on strike. The works in West Allis build the tractors, turbines and electrical plant the state depends on. If nobody steps in, the strike may run for most of a year."
+picture = "GFX_report_event_generic_strike"
+trigger = "NOT = { has_government = communism }"
+
+[[event.option]]
+name = "Impose a settlement on both sides."
+ai_chance = 50
+effect = """
+add_political_power = -50
+add_to_variable = { var = dsa_mv_industrial_unions value = 3 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_business_federation value = -3 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Let them fight it out."
+ai_chance = 50
+effect = """
+add_stability = -0.04
+add_to_variable = { var = dsa_mv_industrial_unions value = 3 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_communist_left value = 3 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- The Senate Vote: from the focus (WSC dossier sections 2, 5 and 10; source 3) ----
+
+[[event]]
+n = 7
+title = "The Senate Vote"
+desc = "The Works Authority's notes run out within the year, and its renewal is before a Senate that killed the first Works Bill sixteen to seventeen. The governor's secretary has counted the votes twice and gets a different answer each time. The bankers want the notes retired; the men on the roads want their pay."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Whatever it costs, find the seventeenth vote."
+ai_chance = 70
+effect = """
+add_political_power = -75
+add_stability = 0.02
+"""
+
+[[event.option]]
+name = "Let the notes lapse and pay off the debt."
+ai_chance = 30
+effect = """
+remove_ideas = dsa_wsc_works_authority_spirit
+add_political_power = 50
+add_to_variable = { var = dsa_mv_business_federation value = 4 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- Milk on the Roads Again: May 1936 (WSC dossier sections 5 and 10; sources 8, 9). The dossier's own proposal ----
+
+[[event]]
+n = 8
+title = "Milk on the Roads Again"
+desc = "Walter Singler's Cooperative Milk Pool has called its farmers out again. The pickets are back on the highways, milk is running in the ditches, and the dealers in Milwaukee say the city will be dry in a week. General Immell offers the Guard, as he did in 1933. The pool asks the state to make the dealers pay."
+picture = "GFX_report_event_generic_strike"
+trigger = """
+has_idea = dsa_wsc_dairyland_revolt_spirit
+NOT = { has_completed_focus = dsa_wsc_side_with_the_pool }
+NOT = { has_completed_focus = dsa_wsc_state_milk_board }
+NOT = { has_completed_focus = dsa_wsc_immells_guard }
+"""
+
+[[event.option]]
+name = "Send the Guard and keep the roads open."
+ai_chance = 30
+effect = """
+add_political_power = 25
+add_stability = -0.04
+add_to_variable = { var = dsa_mv_farmer_labor value = 4 }
+clamp_variable = { var = dsa_mv_farmer_labor min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Meet the pool, and promise them a settlement."
+ai_chance = 70
+effect = """
+add_political_power = -50
+add_stability = 0.02
+"""
+
+# ---- The Green Bay offer to Michigan: from the focus A Commission for the Islands (WSC dossier sections 6 and 8; source 47) ----
+
+[[event]]
+n = 9
+title = "Wisconsin Proposes a Green Bay Commission"
+desc = "Madison offers to settle the line through Green Bay that the Supreme Court never ruled on: a joint commission to draw it, with Plum, Detroit, Washington, Hog and Rock islands at its heart. Some in Lansing say the islands were always Michigan's case to win. Others say a commission is worth more than a lawsuit no court will hear."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "Sit on the commission."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 50
+modifier = { factor = 2 has_country_flag = dsa_agenda_survive }
+modifier = { factor = 0.3 has_country_flag = dsa_agenda_expand }
+modifier = { factor = 0 has_war_with = FROM }
+"""
+effect = """
+dsa_dsp_green_bay_settle = yes
+set_global_flag = { flag = dsa_dsp_green_bay_settled value = 1 days = 1095 }
+add_opinion_modifier = { target = FROM modifier = dsa_wsc_islands_commission_op }
+FROM = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_wsc_islands_commission_op }
+	country_event = { id = dsa_wsc.10 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "The islands are Michigan's. We will not bargain for them."
+ai_chance = 50
+effect = "FROM = { country_event = { id = dsa_wsc.11 days = 1 } }"
+
+[[event]]
+n = 10
+title = "The Green Bay Commission"
+desc = "Lansing has agreed. A joint commission will draw the line through the bay, and the oldest quarrel on our border is out of the courts and into a committee."
+picture = "GFX_report_event_generic_sign_treaty2"
+
+[[event.option]]
+name = "Good neighbours across the bay."
+effect = "add_stability = 0.02"
+
+[[event]]
+n = 11
+title = "Michigan Refuses the Commission"
+desc = "[From.GetName] has refused our offer. The islands stay in dispute, and the quarrel stays open."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Then the dispute goes on."
+effect = "add_political_power = 10"
