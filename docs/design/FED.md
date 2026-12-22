@@ -1,10 +1,11 @@
 # Washington, D.C.: the Federal Remnant (FED)
 
-Status: **partly built (0.4.0, balanced in AI observer games).** Built so far: the starting spirits (section 2), federal
-legitimacy and its decisions, the Union Compact and the proclamation of the restored Union (sections 3.1, 3.2 and 6),
-from [data/federal.toml](../../data/federal.toml) by [tools/federal.py](../../tools/federal.py). Not built yet: the
-custom autonomy ladder (members join as ordinary faction members for now), Federal Pay, federal claims, the
-focus tree and the succession crisis.
+Status: **built (0.8.0), untested in game.** The starting spirits (section 2), federal legitimacy and its decisions,
+the Union Compact and the proclamation (sections 3.1, 3.2 and 6) since 0.4.0, from
+[data/federal.toml](../../data/federal.toml) by [tools/federal.py](../../tools/federal.py). Since 0.8.0 the autonomy
+ladder, Federal Pay and federal claims (sections 3.2 to 3.4), from [data/washington.toml](../../data/washington.toml)
+by [tools/washington.py](../../tools/washington.py), and the focus tree with the succession crisis (sections 4 and 5),
+designed in [FED_tree.md](FED_tree.md). Research: [docs/research/us/FED.md](../research/us/FED.md).
 Real history is marked **Real**, with **(unverified)** where it comes from memory and still needs a source.
 Everything else is invented for the mod and must fit [docs/lore.md](../lore.md).
 

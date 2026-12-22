@@ -1,0 +1,1179 @@
+# Washington's focus tree. Design, sources and layout: docs/design/FED_tree.md, citing docs/research/us/FED.md as
+# [FED n]. Rules: docs/standards.md. Format: see data/focus/TEX.toml's header.
+#
+# Washington keeps only the shared economy; its politics, military and foreign policy are its own, and the agenda
+# branches are left out. Columns as Washington sees them: Act I 0-12, the constitutional path 16-19, the Army 21-23,
+# the Commune 26, the Directorate 29, Act II 33-37, the War Department 40-46, the Compact and claims 49-55,
+# Reconstruction 58-64, the kept economy 67-79 (moved 49).
+#
+# Path flags come from the succession event on 8 February 1936 (data/events/FED.toml, dsa_fed.1). The mechanics the
+# focuses open (the treasury, claims, the ladder) are in data/washington.toml.
+
+[tree]
+id = "dsa_fed_tree"
+tag = "FED"
+initial = "dsa_fed_curtis_takes_the_oath"
+hide = []
+
+[[include]]
+root = "dsa_the_great_collapse"
+dx = 49
+
+[opinion]
+dsa_fed_district_pledge = 20
+dsa_fed_compact_charter = 10
+dsa_fed_good_neighbour = 25
+
+[loc]
+dsa_fed_district_pledge = "Pledge on the District line"
+dsa_fed_compact_charter = "The Compact's Charter"
+dsa_fed_good_neighbour = "Washington's envoys"
+dsa_tt_fed_succession = "On §Y8 February 1936§! the Acting President dies, and his successor decides the path Washington takes."
+dsa_tt_fed_offer_mry = "Maryland decides whether to accept."
+dsa_tt_fed_offer_vir = "Virginia decides whether to accept."
+dsa_tt_fed_offer_eng = "Britain decides whether to recognise us."
+dsa_tt_fed_treasury = "Opens §YThe Treasury§!: Federal Pay decides whether the Army is paid."
+dsa_tt_fed_property = "Opens §YRestore Federal Property§! in the §YFederal Claims§! decisions."
+dsa_tt_fed_gold = "Opens claims on the bullion at Fort Knox and the mints in the §YFederal Claims§! decisions."
+dsa_tt_fed_appeals = "Opens §YAnswer an Appeal§! in the §YFederal Claims§! decisions."
+dsa_tt_fed_member_states = "Opens §YOffer Member State Status§!: each member decides for itself."
+dsa_tt_fed_taxation = "Each Member State pays §G1§! more into the Treasury every month."
+dsa_tt_fed_reclaim = "§YRestore Federal Property§! needs only §Y25§! legitimacy and costs §Y50§! political power."
+dsa_tt_fed_decree = "§YRestore Federal Property§! needs no legitimacy and costs none."
+dsa_tt_fed_cap = "Under military rule legitimacy cannot rise above §Y80§!, and no state can be admitted to the Union."
+dsa_tt_fed_cap_lifted = "Lifts the cap on legitimacy, and admission to the Union is possible again."
+dsa_tt_fed_drain = "Legitimacy falls by §R0.3§! every month under the Directorate."
+dsa_tt_fed_no_compact = "The Commune cannot convene the Union Compact."
+dsa_tt_fed_councils = "Opens §YCall on the Councils§!: each state's government decides whether to tolerate them."
+dsa_tt_fed_workers_union = "Opens §YConvene a Union of Workers' Republics§!: each workers' republic decides whether to join."
+dsa_tt_fed_open_compact = "Every state outside a bloc is invited into the Compact, whether or not it recognises us."
+dsa_tt_fed_dollar = "The Treasury gains §G1§! more every month."
+
+# ===================================================================== ACT I: SURVIVE ====
+
+[[focus]]
+id = "dsa_fed_curtis_takes_the_oath"
+name = "Curtis Takes the Oath"
+desc = "Charles Curtis, Vice President and now Acting President of a Union most of the continent has left, takes the oath in an empty Senate chamber. He is seventy-six and his heart is failing; everyone in the room knows the oath buys weeks, not years."
+icon = "GFX_goal_generic_national_unity"
+x = 14
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 25
+custom_effect_tooltip = dsa_tt_fed_succession
+"""
+
+[[focus]]
+id = "dsa_fed_hold_the_city"
+name = "Hold the City"
+desc = "Sandbags on the Potomac bridges, machine guns on the roofs along the District line, and the Guard brigade in the Navy Yard. Washington cannot win a war with its neighbours, but it can make taking the city cost more than the city is worth."
+icon = "GFX_goal_generic_fortify_city"
+x = 1
+y = 1
+requires = ["dsa_fed_curtis_takes_the_oath"]
+filters = ["MANPOWER"]
+ai = 15
+reward = """
+1088 = { add_building_construction = { type = bunker level = 2 province = 3957 instant_build = yes } }
+add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 }
+"""
+
+[[focus]]
+id = "dsa_fed_talks_at_annapolis"
+name = "Talks at Annapolis"
+desc = "Maryland gave the land for the District in 1791 and has never stopped thinking of it as lent. Our envoys go to Annapolis to ask for a pledge that its troops stay on their side of the line."
+icon = "GFX_goal_generic_improve_relations"
+x = 0
+y = 2
+cost = 7
+requires = ["dsa_fed_hold_the_city"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 10
+available = "country_exists = MRY NOT = { has_war_with = MRY }"
+reward = """
+MRY = { country_event = { id = dsa_fed.3 days = 1 } }
+custom_effect_tooltip = dsa_tt_fed_offer_mry
+"""
+
+[[focus]]
+id = "dsa_fed_talks_at_alexandria"
+name = "Talks at Alexandria"
+desc = "Alexandria and Arlington were part of the District until 1846. Our envoys cross the river to ask Richmond for the same pledge we asked of Annapolis."
+icon = "GFX_goal_generic_improve_relations"
+x = 2
+y = 2
+cost = 7
+requires = ["dsa_fed_hold_the_city"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 10
+available = "country_exists = VIR NOT = { has_war_with = VIR }"
+reward = """
+VIR = { country_event = { id = dsa_fed.4 days = 1 } }
+custom_effect_tooltip = dsa_tt_fed_offer_vir
+"""
+
+[[focus]]
+id = "dsa_fed_pay_the_troops"
+name = "Pay the Troops"
+desc = "The Treasury stopped paying the Army in 1935. Whatever can be scraped from the customs, the last federal accounts and the goodwill of the city's banks goes first to the men who guard it."
+icon = "GFX_goal_generic_allies_build_infantry"
+x = 5
+y = 1
+requires = ["dsa_fed_curtis_takes_the_oath"]
+filters = ["ARMY_XP"]
+ai = 25
+reward = """
+set_country_flag = dsa_fed_treasury_open
+add_to_variable = { var = dsa_fed_treasury value = 25 }
+custom_effect_tooltip = dsa_tt_fed_treasury
+"""
+
+[[focus]]
+id = "dsa_fed_a_london_loan"
+name = "A London Loan"
+desc = "American bonds lie in every bank vault in the City of London, and their holders want a government in Washington that might one day pay them. A loan against that hope comes with an agent at the Treasury and first call on the customs."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 5
+y = 2
+requires = ["dsa_fed_pay_the_troops"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+add_to_variable = { var = dsa_fed_treasury value = 40 }
+add_timed_idea = { idea = dsa_fed_foreign_creditors_spirit days = 730 }
+"""
+
+# ---- Reckoning with the Bonus Marches: three ways, one choice ([FED 19]; lore: the deaths of May 1933) ----
+
+[[focus]]
+id = "dsa_fed_amnesty_and_the_bonus"
+name = "Amnesty and the Bonus"
+desc = "The marchers asked in 1932 for a bonus Congress had already promised them. Washington pays what it can on the bonus, pardons every man charged after the marches, and asks the veterans to come back to the city as its guests."
+icon = "GFX_goal_generic_consumer_goods"
+x = 8
+y = 1
+requires = ["dsa_fed_curtis_takes_the_oath"]
+exclusive = ["dsa_fed_public_inquiry", "dsa_fed_the_army_was_right"]
+filters = ["STABILITY"]
+ai_raw = """
+base = 10
+modifier = { factor = 2 has_country_flag = dsa_fed_path_constitutional }
+modifier = { factor = 2 has_country_flag = dsa_fed_path_commune }
+"""
+reward = """
+set_country_flag = dsa_fed_amnesty
+add_stability = 0.05
+dsa_movements_suppress_fascism = yes
+if = { limit = { has_country_flag = dsa_fed_treasury_open } add_to_variable = { var = dsa_fed_treasury value = -20 } clamp_variable = { var = dsa_fed_treasury min = 0 max = 200 } }
+"""
+
+[[focus]]
+id = "dsa_fed_public_inquiry"
+name = "A Public Inquiry"
+desc = "An inquiry into the shootings of William Hushka and Eric Carlson in 1932, the eviction that followed and the deaths of 1933. Its first witness is Pelham Glassford, the police chief who fed the marchers and opposed the eviction."
+icon = "GFX_goal_generic_political_pressure"
+x = 10
+y = 1
+requires = ["dsa_fed_curtis_takes_the_oath"]
+exclusive = ["dsa_fed_amnesty_and_the_bonus", "dsa_fed_the_army_was_right"]
+filters = ["STABILITY", "POLITICAL"]
+ai = 8
+reward = """
+set_country_flag = dsa_fed_inquiry
+add_timed_idea = { idea = dsa_fed_public_inquiry_spirit days = 365 }
+recruit_character = dsa_fed_pelham_glassford
+"""
+
+[[focus]]
+id = "dsa_fed_the_army_was_right"
+name = "The Army Was Right"
+desc = "The War Department's line has not changed since 1932: the camps were full of agitators, the troops did their duty, and the government will not apologise for keeping order in its own capital. Patrick Hurley, who said so then, says so again."
+icon = "GFX_goal_generic_military_deal"
+x = 12
+y = 1
+requires = ["dsa_fed_curtis_takes_the_oath"]
+exclusive = ["dsa_fed_amnesty_and_the_bonus", "dsa_fed_public_inquiry"]
+filters = ["ARMY_XP"]
+ai_raw = """
+base = 2
+modifier = { factor = 5 has_country_flag = dsa_fed_path_army }
+modifier = { factor = 5 has_country_flag = dsa_fed_path_directorate }
+"""
+reward = """
+set_country_flag = dsa_fed_hurley
+add_political_power = 75
+army_experience = 15
+"""
+
+# ======================================================= THE CONSTITUTIONAL PATH ====
+
+[[focus]]
+id = "dsa_fed_act_of_1886"
+name = "The Act of 1886"
+desc = "The law is plain: after the Vice President comes the Secretary of State. Henry Stimson takes the oath in the State, War and Navy Building, and the cabinet that stayed takes its orders from him."
+icon = "GFX_focus_ARG_defense_and_democracy"
+x = 16
+y = 1
+cost = 7
+requires = ["dsa_fed_curtis_takes_the_oath"]
+exclusive = ["dsa_fed_chief_justices_council", "dsa_fed_military_administration", "dsa_fed_councils_take_the_city", "dsa_fed_plotters_find_their_general"]
+filters = ["POLITICAL"]
+available = "has_country_flag = dsa_fed_path_constitutional NOT = { has_country_flag = dsa_fed_hughes_council }"
+ai = 30
+reward = """
+add_to_variable = { var = dsa_fed_legitimacy value = 3 }
+clamp_variable = { var = dsa_fed_legitimacy min = 0 max = 100 }
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_fed_chief_justices_council"
+name = "The Chief Justice's Council"
+desc = "Charles Evans Hughes presides over a council of the cabinet that stayed. He has no office for it in the Constitution and says so; the states trust him because he does."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 18
+y = 1
+cost = 7
+requires = ["dsa_fed_curtis_takes_the_oath"]
+exclusive = ["dsa_fed_act_of_1886", "dsa_fed_military_administration", "dsa_fed_councils_take_the_city", "dsa_fed_plotters_find_their_general"]
+filters = ["POLITICAL"]
+available = "has_country_flag = dsa_fed_hughes_council"
+ai = 30
+reward = """
+add_to_variable = { var = dsa_fed_legitimacy value = 5 }
+clamp_variable = { var = dsa_fed_legitimacy min = 0 max = 100 }
+"""
+
+[[focus]]
+id = "dsa_fed_rump_congress_confirms"
+name = "The Rump Congress Confirms"
+desc = "Too few members for a quorum, but enough for a roll call. The senators and representatives who stayed vote to confirm the government and adjourn without a day, as the Constitution allows."
+icon = "GFX_focus_ARG_alvears_democracy"
+x = 17
+y = 2
+requires_any = ["dsa_fed_act_of_1886", "dsa_fed_chief_justices_council"]
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_to_variable = { var = dsa_fed_legitimacy value = 3 }
+clamp_variable = { var = dsa_fed_legitimacy min = 0 max = 100 }
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_fed_enfranchise_the_district"
+name = "Enfranchise the District"
+desc = "No one in Washington, white or Black, has ever voted for any office in it. Charles Houston drafts the ordinance: an elected council for the city and delegates of its own in any Congress that sits."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 16
+y = 3
+requires = ["dsa_fed_rump_congress_confirms"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 15
+reward = """
+add_popularity = { ideology = democratic popularity = 0.05 }
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_fed_delegates_from_the_members"
+name = "Delegates from the Member States"
+desc = "The states of the Compact send delegates to sit with the members who stayed. It is not yet a Congress of the United States; it is the first body in two years that can claim to speak for more than one city."
+icon = "GFX_goal_generic_major_alliance"
+x = 18
+y = 3
+requires = ["dsa_fed_rump_congress_confirms"]
+filters = ["POLITICAL"]
+available = "has_country_flag = dsa_compact_convened"
+ai = 15
+reward = """
+add_to_variable = { var = dsa_fed_legitimacy value = 5 }
+clamp_variable = { var = dsa_fed_legitimacy min = 0 max = 100 }
+"""
+
+[[focus]]
+id = "dsa_fed_articles_of_reunion"
+name = "The Articles of Reunion"
+desc = "A short text, argued over for months: how a state that left may come back, what it keeps, and what it gives up. The members sign it first."
+icon = "GFX_goal_generic_alliance"
+x = 18
+y = 4
+requires = ["dsa_fed_delegates_from_the_members"]
+filters = ["POLITICAL"]
+available = "check_variable = { dsa_fed_legitimacy > 49.99 }"
+ai = 15
+reward = """
+set_country_flag = dsa_fed_articles
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_fed_open_the_compact"
+name = "Open the Compact to All"
+desc = "The Compact no longer waits for recognition. Every state outside a bloc is invited in, on the Articles' terms, whatever it has said about Washington before."
+icon = "GFX_goal_generic_improve_relations"
+x = 18
+y = 5
+requires = ["dsa_fed_articles_of_reunion"]
+filters = ["POLITICAL"]
+available = "check_variable = { dsa_fed_legitimacy > 59.99 } is_faction_leader = yes has_country_flag = dsa_compact_convened"
+ai = 15
+reward = """
+custom_effect_tooltip = dsa_tt_fed_open_compact
+hidden_effect = { every_country = { limit = { dsa_is_state_nation = yes NOT = { tag = FED } is_in_faction = no NOT = { has_country_flag = dsa_compact_declined } } country_event = { id = dsa_compact.1 days = 1 } } }
+"""
+
+[[focus]]
+id = "dsa_fed_government_of_the_united_states"
+name = "The Government of the United States"
+desc = "Elections in the District and the Member States, a government answerable to them, and the old departments open for business. It is not yet the restored Union, but it governs like the government of one."
+icon = "GFX_goal_generic_national_unity"
+x = 17
+y = 6
+requires = ["dsa_fed_enfranchise_the_district", "dsa_fed_open_the_compact"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 20
+reward = """
+set_politics = { ruling_party = democratic elections_allowed = yes }
+add_ideas = dsa_fed_union_government_spirit
+"""
+
+# ============================================================== THE ARMY PATH ====
+
+[[focus]]
+id = "dsa_fed_military_administration"
+name = "The Military Administration"
+desc = "General Malin Craig did not want the government, and says so in his first order. Until a lawful civil authority can be restored, the War Department will govern the District, pay the troops and keep the peace."
+icon = "GFX_focus_generic_military_dictatorship"
+x = 22
+y = 1
+cost = 7
+requires = ["dsa_fed_curtis_takes_the_oath"]
+exclusive = ["dsa_fed_act_of_1886", "dsa_fed_chief_justices_council", "dsa_fed_councils_take_the_city", "dsa_fed_plotters_find_their_general"]
+filters = ["POLITICAL", "ARMY_XP"]
+available = "has_country_flag = dsa_fed_path_army"
+ai = 30
+reward = """
+add_political_power = 50
+army_experience = 15
+custom_effect_tooltip = dsa_tt_fed_cap
+"""
+
+[[focus]]
+id = "dsa_fed_rebuild_the_general_staff"
+name = "Rebuild the General Staff"
+desc = "Stanley Embick takes the War Plans Division and Hugh Drum is cabled home from Hawaii. The Army that is left is small, but it will have a staff that knows what to do with a larger one."
+icon = "GFX_goal_generic_army_doctrines"
+x = 21
+y = 2
+requires = ["dsa_fed_military_administration"]
+filters = ["ARMY_XP"]
+ai = 20
+reward = """
+army_experience = 25
+set_country_flag = dsa_fed_general_staff
+recruit_character = dsa_fed_hugh_drum
+"""
+
+[[focus]]
+id = "dsa_fed_martial_law_in_the_district"
+name = "Martial Law in the District"
+desc = "Curfews, passes at the bridges and military courts for those who break them. The city is quieter; the newspapers that are still allowed to print say little about it."
+icon = "GFX_goal_generic_political_pressure"
+x = 23
+y = 2
+requires = ["dsa_fed_military_administration"]
+filters = ["STABILITY"]
+ai = 10
+reward = """
+add_stability = 0.10
+add_popularity = { ideology = democratic popularity = -0.05 }
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_fed_cable_manila"
+name = "Cable Manila"
+desc = "Douglas MacArthur sailed for Manila in October 1935 to advise the Philippine Commonwealth. The War Department cables him to come home. He led the troops at Anacostia flats, and he will want more than a command."
+icon = "GFX_goal_generic_position_armies"
+x = 21
+y = 3
+requires = ["dsa_fed_rebuild_the_general_staff"]
+filters = ["ARMY_XP"]
+ai = 8
+reward = "country_event = { id = dsa_fed.2 days = 30 }"
+
+[[focus]]
+id = "dsa_fed_reclaim_the_bases"
+name = "Reclaim the Bases"
+desc = "Every post the Army held in 1935 is listed, with its garrison then and its garrison now. The General Staff draws up the plans to take them back, one at a time."
+icon = "GFX_goal_generic_occupy_states_ongoing_war"
+x = 23
+y = 3
+requires = ["dsa_fed_rebuild_the_general_staff"]
+filters = ["ANNEXATION"]
+available = "NOT = { has_country_flag = dsa_fed_army_unpaid }"
+ai = 15
+reward = """
+set_country_flag = dsa_fed_reclaim_bases
+set_country_flag = dsa_fed_property_register
+custom_effect_tooltip = dsa_tt_fed_reclaim
+"""
+
+[[focus]]
+id = "dsa_fed_army_of_the_republic"
+name = "The Army of the Republic"
+desc = "Paid, drilled and under a General Staff again: the only army on the continent that answers to the Constitution rather than a governor, or so its officers say."
+icon = "GFX_goal_generic_allies_build_infantry"
+x = 22
+y = 4
+requires = ["dsa_fed_reclaim_the_bases"]
+filters = ["ARMY_XP", "MANPOWER"]
+available = "NOT = { has_country_flag = dsa_fed_army_unpaid }"
+ai = 15
+reward = "add_ideas = dsa_fed_army_of_the_republic_spirit"
+
+[[focus]]
+id = "dsa_fed_return_to_civilian_rule"
+name = "Return to Civilian Rule"
+desc = "Craig promised to hand the government back as soon as a lawful civil authority could take it. The Secretary of State is sworn in as Acting President, and the War Department goes back to being a department."
+icon = "GFX_focus_ARG_defense_and_democracy"
+x = 22
+y = 5
+requires = ["dsa_fed_army_of_the_republic"]
+filters = ["POLITICAL"]
+available = "check_variable = { dsa_fed_legitimacy > 59.99 }"
+ai = 15
+reward = """
+clr_country_flag = dsa_fed_military_rule
+set_country_flag = dsa_fed_path_constitutional
+custom_effect_tooltip = dsa_tt_fed_cap_lifted
+set_politics = { ruling_party = democratic elections_allowed = no }
+recruit_character = dsa_fed_henry_stimson
+promote_character = dsa_fed_henry_stimson
+add_to_variable = { var = dsa_fed_legitimacy value = 5 }
+clamp_variable = { var = dsa_fed_legitimacy min = 0 max = 100 }
+"""
+
+# =============================================================== THE COMMUNE ====
+
+[[focus]]
+id = "dsa_fed_councils_take_the_city"
+name = "The Councils Take the City"
+desc = "The Workers' Ex-Servicemen's League was driven out of the city with the rest of the Bonus Army in 1932. Now the veterans' councils and the federal clerks' committees sit in the Treasury and the War Department, and the governors are not invited."
+icon = "GFX_focus_generic_red_flags"
+x = 26
+y = 1
+cost = 7
+requires = ["dsa_fed_curtis_takes_the_oath"]
+exclusive = ["dsa_fed_act_of_1886", "dsa_fed_chief_justices_council", "dsa_fed_military_administration", "dsa_fed_plotters_find_their_general"]
+filters = ["POLITICAL"]
+available = "has_country_flag = dsa_fed_path_commune"
+ai = 30
+reward = """
+add_popularity = { ideology = communism popularity = 0.10 }
+custom_effect_tooltip = dsa_tt_fed_no_compact
+"""
+
+[[focus]]
+id = "dsa_fed_council_votes"
+name = "The Council Votes"
+desc = "For the first time anyone can remember, the people of Washington elect the men who govern them: a council chosen in the workshops, the offices and the neighbourhoods, Black and white alike."
+icon = "GFX_focus_ITA_workers_unions"
+x = 26
+y = 2
+requires = ["dsa_fed_councils_take_the_city"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 20
+reward = "add_stability = 0.05"
+
+[[focus]]
+id = "dsa_fed_seize_the_treasury_building"
+name = "Seize the Treasury Building"
+desc = "The councils open the vaults the caretakers kept locked and pay the clerks and soldiers out of what is left. The bankers who held federal paper call it theft."
+icon = "GFX_focus_GER_proletarian_dictatorship"
+x = 26
+y = 3
+requires = ["dsa_fed_council_votes"]
+filters = ["INDUSTRY"]
+ai = 15
+reward = """
+set_country_flag = dsa_fed_treasury_open
+add_to_variable = { var = dsa_fed_treasury value = 30 }
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_fed_fraternal_delegates"
+name = "Fraternal Delegates"
+desc = "Organisers go out from Washington to the councils, unions and unemployed leagues of every state, with money for strike funds and newspapers."
+icon = "GFX_focus_FIN_finnish_federation_of_trade_unions"
+x = 26
+y = 4
+requires = ["dsa_fed_seize_the_treasury_building"]
+filters = ["POLITICAL"]
+ai = 15
+reward = """
+set_country_flag = dsa_fed_councils_open
+custom_effect_tooltip = dsa_tt_fed_councils
+"""
+
+[[focus]]
+id = "dsa_fed_a_union_of_workers_republics"
+name = "A Union of Workers' Republics"
+desc = "The Commune will not beg the governors for a compact. It calls on the workers' republics of the continent to form a union of their own."
+icon = "GFX_focus_NOR_a_resurgent_labor_movement"
+x = 26
+y = 5
+requires = ["dsa_fed_fraternal_delegates"]
+filters = ["POLITICAL"]
+ai = 15
+reward = """
+set_country_flag = dsa_fed_workers_union_open
+custom_effect_tooltip = dsa_tt_fed_workers_union
+"""
+
+[[focus]]
+id = "dsa_fed_the_washington_commune"
+name = "The Washington Commune"
+desc = "The councils run the departments, the Navy Yard and the printing office. Production is up and the clerks are paid; the governors of every state, and every bank that held federal paper, watch the city with alarm."
+icon = "GFX_focus_generic_red_flags"
+x = 26
+y = 6
+requires = ["dsa_fed_a_union_of_workers_republics"]
+filters = ["POLITICAL", "INDUSTRY"]
+ai = 15
+reward = "add_ideas = dsa_fed_commune_spirit"
+
+# ============================================================ THE DIRECTORATE ====
+# Written critically: the plot of 1934 was alleged, not proven [FED 21], and Moseley never led a coup [FED 14].
+
+[[focus]]
+id = "dsa_fed_plotters_find_their_general"
+name = "The Plotters Find Their General"
+desc = "In 1934 Smedley Butler told Congress that men from Wall Street had asked him to lead veterans on Washington, and that he had refused. Nothing was ever proved. Now men of the same opinions have found a general who did not refuse, and the Directorate governs by decree from the War Department."
+icon = "GFX_focus_generic_strike_at_democracy1"
+x = 29
+y = 1
+cost = 7
+requires = ["dsa_fed_curtis_takes_the_oath"]
+exclusive = ["dsa_fed_act_of_1886", "dsa_fed_chief_justices_council", "dsa_fed_military_administration", "dsa_fed_councils_take_the_city"]
+filters = ["POLITICAL"]
+available = "has_country_flag = dsa_fed_path_directorate"
+ai = 30
+reward = """
+set_country_flag = dsa_fed_directorate
+add_ideas = dsa_fed_directorate_spirit
+custom_effect_tooltip = dsa_tt_fed_drain
+"""
+
+[[focus]]
+id = "dsa_fed_the_khaki_shirts"
+name = "The Khaki Shirts"
+desc = "In July 1932 Walter Waters, the Bonus Army's commander, called for a Khaki Shirt movement to clean out the high places of government. The Directorate gives him his shirts and a budget, and his auxiliaries patrol the city's streets."
+icon = "GFX_focus_CHL_mobilize_the_veteran_legionaries"
+x = 29
+y = 2
+requires = ["dsa_fed_plotters_find_their_general"]
+filters = ["WAR_SUPPORT", "MANPOWER"]
+ai = 20
+reward = """
+add_war_support = 0.10
+add_manpower = 2000
+add_stability = -0.05
+recruit_character = dsa_fed_walter_waters
+"""
+
+[[focus]]
+id = "dsa_fed_dissolve_the_rump_congress"
+name = "Dissolve the Rump Congress"
+desc = "The members who stayed are sent home under escort, and the Capitol is closed. The Directorate no longer pretends to need anyone's consent, and the states notice."
+icon = "GFX_focus_generic_strike_at_democracy2"
+x = 29
+y = 3
+requires = ["dsa_fed_the_khaki_shirts"]
+filters = ["POLITICAL"]
+ai = 15
+reward = """
+add_political_power = 100
+add_to_variable = { var = dsa_fed_legitimacy value = -10 }
+clamp_variable = { var = dsa_fed_legitimacy min = 0 max = 100 }
+"""
+
+[[focus]]
+id = "dsa_fed_the_loyalty_boards"
+name = "The Loyalty Boards"
+desc = "Every clerk, teacher and officer in the District must satisfy a board of the Directorate's choosing. Thousands lose their posts; union men, Black civil servants and anyone who signed the wrong petition are first. The city is quieter and poorer for it."
+icon = "GFX_focus_generic_strike_at_democracy3"
+x = 29
+y = 4
+requires = ["dsa_fed_dissolve_the_rump_congress"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+dsa_movements_suppress_democratic = yes
+dsa_movements_suppress_communism = yes
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_fed_reunion_by_decree"
+name = "Reunion by Decree"
+desc = "The Directorate declares that the states never had the right to leave, and that every federal post and vault they hold is held unlawfully. It does not ask for anyone's consent to take them back."
+icon = "GFX_goal_generic_territory_or_war"
+x = 29
+y = 5
+requires = ["dsa_fed_the_loyalty_boards"]
+filters = ["ANNEXATION"]
+available = "date > 1937.1.1"
+ai = 15
+reward = """
+set_country_flag = dsa_fed_decree
+set_country_flag = dsa_fed_property_register
+custom_effect_tooltip = dsa_tt_fed_decree
+"""
+
+[[focus]]
+id = "dsa_fed_american_national_directorate"
+name = "The American National Directorate"
+desc = "The regime gives itself a name and a flag. It calls its rule national unity; those who have lost their posts, their papers or their liberty to it call it what it is."
+icon = "GFX_focus_CZE_unify_the_fascist_parties"
+x = 29
+y = 6
+requires = ["dsa_fed_reunion_by_decree"]
+filters = ["POLITICAL", "WAR_SUPPORT"]
+ai = 15
+reward = "add_ideas = dsa_fed_national_directorate_spirit"
+
+# ===================================================================== ACT II: REASSERT ====
+
+[[focus]]
+id = "dsa_fed_the_old_flag"
+name = "The Old Flag"
+desc = "A year after the Union fell, the forty-eight stars still fly over the Capitol. Washington sends the flag, and the case for it, to every state that will listen."
+icon = "GFX_goal_generic_propaganda"
+x = 35
+y = 1
+requires = ["dsa_fed_curtis_takes_the_oath"]
+filters = ["POLITICAL"]
+available = "date > 1937.1.1"
+ai = 15
+reward = """
+add_to_variable = { var = dsa_fed_legitimacy value = 2 }
+clamp_variable = { var = dsa_fed_legitimacy min = 0 max = 100 }
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_fed_recover_the_gold"
+name = "Recover the Gold"
+desc = "The gold of the United States was never in Washington: it sat in the New York Assay Office and the mints at Philadelphia and Denver, and from January 1937 in the new vault at Fort Knox. Every bar of it belongs to the Treasury, and the Treasury means to say so."
+icon = "GFX_focus_GER_the_swiss_gold"
+x = 33
+y = 2
+requires = ["dsa_fed_the_old_flag"]
+filters = ["ANNEXATION"]
+ai = 10
+reward = """
+set_country_flag = dsa_fed_gold_claims
+custom_effect_tooltip = dsa_tt_fed_gold
+"""
+
+[[focus]]
+id = "dsa_fed_a_federal_dollar"
+name = "A Federal Dollar"
+desc = "The Bureau of Engraving still has the plates. A dollar printed in Washington and honoured at the Treasury, worth the same in every state that takes it, against forty-eight kinds of scrip."
+icon = "GFX_focus_CHL_strengthen_the_central_bank"
+x = 33
+y = 3
+requires = ["dsa_fed_recover_the_gold"]
+filters = ["INDUSTRY", "INTERNATIONAL_TRADE"]
+ai = 15
+reward = """
+set_country_flag = dsa_fed_dollar
+add_ideas = dsa_fed_federal_dollar_spirit
+custom_effect_tooltip = dsa_tt_fed_dollar
+"""
+
+[[focus]]
+id = "dsa_fed_recognition_from_london"
+name = "Recognition from London"
+desc = "Britain holds more American bonds than anyone, and the bonds are worthless without a government in Washington. Our minister in London asks His Majesty's Government to recognise us as that government."
+icon = "GFX_focus_ARG_american_allyship"
+x = 35
+y = 2
+requires = ["dsa_fed_the_old_flag"]
+filters = ["INTERNATIONAL_TRADE"]
+available = "country_exists = ENG"
+ai = 15
+reward = """
+ENG = { country_event = { id = dsa_fed.5 days = 1 } }
+custom_effect_tooltip = dsa_tt_fed_offer_eng
+"""
+
+[[focus]]
+id = "dsa_fed_reconstruction_finance"
+name = "The Reconstruction Finance Corporation"
+desc = "Eugene Meyer ran the RFC for Hoover in 1932, before the Union failed. He comes back from the Washington Post to run it again, lending federal credit to the city's first factories."
+icon = "GFX_goal_generic_construct_civ_factory"
+x = 35
+y = 3
+requires = ["dsa_fed_the_old_flag", "dsa_charter_a_state_bank"]
+filters = ["INDUSTRY"]
+ai = 15
+reward = """
+set_country_flag = dsa_fed_meyer
+1088 = {
+	add_extra_state_shared_building_slots = 2
+	add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_fed_naval_research_laboratory"
+name = "The Naval Research Laboratory"
+desc = "At the laboratory below Anacostia, A. Hoyt Taylor's radio division has been bouncing pulses off aircraft since Robert Page's first test in December 1934. By June 1936 their set tracks a plane at twenty-five miles."
+icon = "GFX_goal_generic_radar"
+x = 37
+y = 2
+requires = ["dsa_fed_the_old_flag"]
+filters = ["RESEARCH"]
+ai = 15
+reward = "add_tech_bonus = { name = dsa_fed_naval_research_laboratory bonus = 1.0 uses = 1 category = electronics }"
+
+[[focus]]
+id = "dsa_fed_bureau_of_standards"
+name = "The Bureau of Standards"
+desc = "Lyman Briggs's bureau measures everything the country makes, from steel to radio frequencies. Its laboratories on Connecticut Avenue are among the best on the continent, and they are ours."
+icon = "GFX_goal_generic_scientific_exchange"
+x = 37
+y = 3
+requires = ["dsa_fed_naval_research_laboratory"]
+filters = ["RESEARCH"]
+ai = 15
+reward = """
+add_tech_bonus = { name = dsa_fed_bureau_of_standards bonus = 0.5 uses = 1 category = industry }
+add_tech_bonus = { name = dsa_fed_bureau_of_standards bonus = 0.5 uses = 1 category = electronics }
+"""
+
+# ================================================================== THE WAR DEPARTMENT ====
+
+[[focus]]
+id = "dsa_fed_the_war_department"
+name = "The War Department"
+desc = "The General Staff still keeps its maps of the whole country, and Malin Craig still signs orders as Chief of Staff of the United States Army, whatever is left of it."
+icon = "GFX_goal_generic_army_doctrines"
+x = 43
+y = 0
+cost = 5
+filters = ["ARMY_XP"]
+ai = 15
+reward = "army_experience = 10"
+
+[[focus]]
+id = "dsa_fed_the_district_guard"
+name = "The District Guard"
+desc = "The District's Guard answered to the President, not a governor, and has had only an acting commander, Colonel John Oehman, since 1934. It is the one Guard that never had to choose a side."
+icon = "GFX_focus_BRA_national_guard"
+x = 41
+y = 1
+requires = ["dsa_fed_the_war_department"]
+filters = ["MANPOWER"]
+ai = 15
+reward = """
+add_manpower = 3000
+add_equipment_to_stockpile = { type = infantry_equipment amount = 500 }
+"""
+
+[[focus]]
+id = "dsa_fed_regulars_at_fort_myer"
+name = "The Regulars at Fort Myer"
+desc = "A squadron of the 3rd Cavalry stood at Fort Myer across the river, the troopers Patton led down Pennsylvania Avenue in 1932. Those who came over the bridges when the Union fell are the best soldiers Washington has."
+icon = "GFX_goal_generic_cavalry"
+x = 43
+y = 1
+requires = ["dsa_fed_the_war_department"]
+filters = ["ARMY_XP", "RESEARCH"]
+ai = 10
+reward = """
+army_experience = 15
+add_tech_bonus = { name = dsa_fed_regulars_at_fort_myer bonus = 0.5 uses = 1 category = recon_tech }
+"""
+
+[[focus]]
+id = "dsa_fed_bolling_field"
+name = "Bolling Field"
+desc = "The Air Corps field on the Anacostia shore, home of the 14th Air Base Group, has hangars, a few aircraft and pilots with nowhere to fly them."
+icon = "GFX_goal_generic_build_airforce"
+x = 45
+y = 1
+requires = ["dsa_fed_the_war_department"]
+filters = ["AIR_XP"]
+ai = 10
+reward = """
+air_experience = 15
+1088 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+"""
+
+[[focus]]
+id = "dsa_fed_the_army_war_college"
+name = "The Army War College"
+desc = "The War College at Fort Humphreys trained the generals of the old Army. Its instructors are still in the city, and so is its library."
+icon = "GFX_goal_generic_army_doctrines"
+x = 40
+y = 2
+requires = ["dsa_fed_the_district_guard"]
+filters = ["RESEARCH"]
+ai = 10
+reward = "add_tech_bonus = { name = dsa_fed_the_army_war_college bonus = 0.5 uses = 1 category = land_doctrine }"
+
+[[focus]]
+id = "dsa_fed_guns_from_the_navy_yard"
+name = "Guns from the Navy Yard"
+desc = "The Washington Navy Yard made the Navy's guns. With no fleet to arm, its shops can turn out field artillery for the Army."
+icon = "GFX_goal_generic_army_artillery"
+x = 42
+y = 2
+requires = ["dsa_fed_regulars_at_fort_myer"]
+filters = ["INDUSTRY", "RESEARCH"]
+ai = 10
+reward = """
+add_tech_bonus = { name = dsa_fed_guns_from_the_navy_yard bonus = 0.5 uses = 1 category = artillery }
+1088 = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_fed_pursuit_aviation"
+name = "Pursuit Aviation"
+desc = "Henry Arnold, called to Washington by Craig in December 1935, wants fighters first: a capital with one airfield must be able to defend its own sky."
+icon = "GFX_goal_generic_air_fighter"
+x = 44
+y = 2
+requires = ["dsa_fed_bolling_field"]
+exclusive = ["dsa_fed_bombardment_aviation"]
+filters = ["RESEARCH", "AIR_XP"]
+ai = 10
+reward = "add_tech_bonus = { name = dsa_fed_pursuit_aviation bonus = 0.5 uses = 2 category = light_fighter }"
+
+[[focus]]
+id = "dsa_fed_bombardment_aviation"
+name = "Bombardment Aviation"
+desc = "Oscar Westover, Chief of the Air Corps since December 1935, holds to the Corps' faith in the bomber: a few aircraft that can reach any state capital count for more than a hundred that cannot leave the District."
+icon = "GFX_goal_generic_air_bomber"
+x = 46
+y = 2
+requires = ["dsa_fed_bolling_field"]
+exclusive = ["dsa_fed_pursuit_aviation"]
+filters = ["RESEARCH", "AIR_XP"]
+ai = 5
+reward = "add_tech_bonus = { name = dsa_fed_bombardment_aviation bonus = 0.5 uses = 2 category = tactical_bomber }"
+
+[[focus]]
+id = "dsa_fed_the_potomac_line"
+name = "The Potomac Line"
+desc = "Concrete where the sandbags were: casemates at the bridgeheads, a line of strongpoints along the District's land border, and the old Civil War fort sites dug out again."
+icon = "GFX_goal_generic_defence"
+x = 40
+y = 3
+requires = ["dsa_fed_the_army_war_college"]
+filters = ["MANPOWER"]
+ai = 10
+reward = "1088 = { add_building_construction = { type = bunker level = 2 province = 3957 instant_build = yes } }"
+
+[[focus]]
+id = "dsa_fed_stark_at_the_bureau_of_ordnance"
+name = "Stark at the Bureau of Ordnance"
+desc = "Rear Admiral Harold Stark has run the Navy's Bureau of Ordnance from the Navy Yard since 1934. He has no fleet, but he has the gun designs and the men who drew them."
+icon = "GFX_goal_generic_navy_doctrines_tactics"
+x = 42
+y = 3
+requires = ["dsa_fed_guns_from_the_navy_yard"]
+filters = ["NAVY_XP", "RESEARCH"]
+ai = 5
+reward = """
+navy_experience = 15
+add_tech_bonus = { name = dsa_fed_stark_at_the_bureau_of_ordnance bonus = 0.5 uses = 1 category = naval_doctrine }
+"""
+
+# ======================================================== THE COMPACT AND FEDERAL CLAIMS ====
+
+[[focus]]
+id = "dsa_fed_envoys_to_every_capital"
+name = "Envoys to Every Capital"
+desc = "Washington still has diplomats, more than it has soldiers. They go out to the forty-seven state capitals with the old credentials and a new message: the Union can come back by consent."
+icon = "GFX_goal_generic_improve_relations"
+x = 52
+y = 0
+cost = 5
+filters = ["POLITICAL", "INTERNATIONAL_TRADE"]
+ai = 15
+reward = """
+add_political_power = 25
+add_to_variable = { var = dsa_fed_legitimacy value = 2 }
+clamp_variable = { var = dsa_fed_legitimacy min = 0 max = 100 }
+"""
+
+[[focus]]
+id = "dsa_fed_federal_property_register"
+name = "Federal Property Register"
+desc = "The Treasury's clerks compile the list: every fort, yard, arsenal and vault that belonged to the United States in 1935, and who holds it now."
+icon = "GFX_goal_generic_more_territorial_claims"
+x = 49
+y = 1
+requires = ["dsa_fed_envoys_to_every_capital"]
+filters = ["ANNEXATION"]
+available = "date > 1937.1.1"
+ai_raw = """
+base = 5
+modifier = { factor = 0.3 has_country_flag = dsa_fed_path_constitutional }
+"""
+reward = """
+set_country_flag = dsa_fed_property_register
+custom_effect_tooltip = dsa_tt_fed_property
+"""
+
+[[focus]]
+id = "dsa_fed_the_right_of_appeal"
+name = "The Right of Appeal"
+desc = "Washington announces that any loyal government in a state torn by civil war, or overthrown by force, may appeal to the United States, and that the United States will answer."
+icon = "GFX_goal_generic_defence"
+x = 51
+y = 1
+requires = ["dsa_fed_envoys_to_every_capital"]
+filters = ["ANNEXATION"]
+ai = 10
+reward = """
+set_country_flag = dsa_fed_appeals_open
+custom_effect_tooltip = dsa_tt_fed_appeals
+"""
+
+[[focus]]
+id = "dsa_fed_the_compacts_charter"
+name = "The Compact's Charter"
+desc = "The Compact gets a written charter, a secretariat in the old Pension Building and a seat for every member at the table."
+icon = "GFX_goal_generic_major_alliance"
+x = 53
+y = 1
+requires = ["dsa_fed_envoys_to_every_capital"]
+filters = ["POLITICAL"]
+available = "has_country_flag = dsa_compact_convened is_faction_leader = yes"
+ai = 15
+reward = """
+add_to_variable = { var = dsa_fed_legitimacy value = 3 }
+clamp_variable = { var = dsa_fed_legitimacy min = 0 max = 100 }
+every_country = { limit = { is_in_faction_with = ROOT NOT = { tag = ROOT } } add_opinion_modifier = { target = ROOT modifier = dsa_fed_compact_charter } }
+"""
+
+[[focus]]
+id = "dsa_fed_ottawa_and_mexico_city"
+name = "Envoys to Ottawa and Mexico City"
+desc = "The neighbours across both borders still have legations in Washington, and treaties with the United States they would rather see honoured than torn up."
+icon = "GFX_focus_ARG_pan_american_cooperation"
+x = 55
+y = 1
+requires = ["dsa_fed_envoys_to_every_capital"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 10
+reward = """
+if = { limit = { country_exists = CAN } CAN = { add_opinion_modifier = { target = ROOT modifier = dsa_fed_good_neighbour } } }
+if = { limit = { country_exists = MEX } MEX = { add_opinion_modifier = { target = ROOT modifier = dsa_fed_good_neighbour } } }
+add_to_variable = { var = dsa_fed_legitimacy value = 2 }
+clamp_variable = { var = dsa_fed_legitimacy min = 0 max = 100 }
+"""
+
+[[focus]]
+id = "dsa_fed_the_old_treaties"
+name = "The Old Treaties"
+desc = "The treaties of the United States did not lapse when its Congress went home. Washington tells every foreign capital that it alone will honour them."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 51
+y = 2
+requires = ["dsa_fed_the_right_of_appeal"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 10
+reward = """
+add_political_power = 25
+add_to_variable = { var = dsa_fed_legitimacy value = 2 }
+clamp_variable = { var = dsa_fed_legitimacy min = 0 max = 100 }
+"""
+
+[[focus]]
+id = "dsa_fed_the_member_states"
+name = "The Member States"
+desc = "An Associated State keeps its own army and laws and may leave when it likes. A Member State gives Washington its war and peace and a share of its industry, and in return the Union's protection and a voice in the common government."
+icon = "GFX_goal_generic_alliance"
+x = 53
+y = 2
+requires = ["dsa_fed_the_compacts_charter"]
+filters = ["POLITICAL"]
+available = "check_variable = { dsa_fed_legitimacy > 59.99 }"
+ai = 15
+reward = """
+set_country_flag = dsa_fed_member_states_open
+custom_effect_tooltip = dsa_tt_fed_member_states
+"""
+
+[[focus]]
+id = "dsa_fed_a_common_defence"
+name = "A Common Defence"
+desc = "One plan for the defence of every member, drawn up by the General Staff and paid for by all."
+icon = "GFX_goal_generic_military_deal"
+x = 55
+y = 2
+requires = ["dsa_fed_the_compacts_charter"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = """
+army_experience = 15
+every_country = { limit = { is_in_faction_with = ROOT NOT = { tag = ROOT } } add_stability = 0.05 }
+"""
+
+[[focus]]
+id = "dsa_fed_federal_taxation"
+name = "Federal Taxation"
+desc = "The Member States pay a federal assessment again, collected by Washington's own officers. It is the first federal tax since 1935, and nobody likes it."
+icon = "GFX_goal_generic_trade"
+x = 53
+y = 3
+requires = ["dsa_fed_the_member_states"]
+filters = ["INDUSTRY"]
+ai = 15
+reward = """
+set_country_flag = dsa_fed_taxation
+custom_effect_tooltip = dsa_tt_fed_taxation
+"""
+
+# ===================================================================== RECONSTRUCTION ====
+
+[[focus]]
+id = "dsa_fed_the_restored_union"
+name = "The Restored Union"
+desc = "The United States of America is proclaimed again from the steps of the Capitol. The work of putting it back together begins the next morning."
+icon = "GFX_goal_generic_national_unity"
+x = 61
+y = 0
+cost = 5
+filters = ["POLITICAL", "STABILITY"]
+available = "has_country_flag = dsa_union_proclaimed"
+ai = 30
+reward = """
+add_stability = 0.10
+add_political_power = 100
+"""
+
+[[focus]]
+id = "dsa_fed_admission_day"
+name = "Admission Day"
+desc = "A state that comes back by consent is welcomed with a parade, a new star sewn back onto the flag and a delegation seated in Congress that week. The others are watching how the first ones are treated."
+icon = "GFX_goal_generic_improve_relations"
+x = 58
+y = 1
+requires = ["dsa_fed_the_restored_union"]
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_to_variable = { var = dsa_fed_legitimacy value = 10 }
+clamp_variable = { var = dsa_fed_legitimacy min = 0 max = 100 }
+"""
+
+[[focus]]
+id = "dsa_fed_the_federated_states_guard"
+name = "The Federated States' Guard"
+desc = "The Guards of the states that have come back are federalised again, under their own officers and the President's command."
+icon = "GFX_focus_BRA_national_guard"
+x = 60
+y = 1
+requires = ["dsa_fed_the_restored_union"]
+filters = ["MANPOWER", "ARMY_XP"]
+ai = 15
+reward = """
+add_manpower = 5000
+army_experience = 25
+"""
+
+[[focus]]
+id = "dsa_fed_settle_the_bonus"
+name = "Settle the Bonus"
+desc = "The bonus the veterans marched for in 1932 is paid in full, with interest, by a government that can finally pay it."
+icon = "GFX_goal_generic_consumer_goods"
+x = 62
+y = 1
+requires = ["dsa_fed_the_restored_union"]
+filters = ["STABILITY", "WAR_SUPPORT"]
+available = "OR = { has_completed_focus = dsa_fed_amnesty_and_the_bonus has_completed_focus = dsa_fed_public_inquiry }"
+ai = 15
+reward = """
+add_stability = 0.05
+add_war_support = 0.05
+"""
+
+[[focus]]
+id = "dsa_fed_a_national_recovery"
+name = "A National Recovery"
+desc = "Federal contracts and federal credit, for the first time since 1935, reach every state of the Union at once."
+icon = "GFX_goal_generic_construct_civ_factory"
+x = 64
+y = 1
+requires = ["dsa_fed_the_restored_union"]
+filters = ["INDUSTRY"]
+ai = 20
+reward = """
+add_timed_idea = { idea = dsa_fed_national_recovery_spirit days = 365 }
+random_owned_controlled_state = {
+	limit = { is_core_of = ROOT }
+	add_extra_state_shared_building_slots = 2
+	add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_fed_the_old_departments_reopen"
+name = "The Old Departments Reopen"
+desc = "Agriculture, Commerce, the Patent Office and the Weather Bureau open their doors again with staff from every state."
+icon = "GFX_goal_generic_scientific_exchange"
+x = 60
+y = 2
+requires = ["dsa_fed_the_federated_states_guard"]
+filters = ["RESEARCH"]
+ai = 15
+reward = """
+add_tech_bonus = { name = dsa_fed_the_old_departments_reopen bonus = 0.5 uses = 1 category = industry }
+add_tech_bonus = { name = dsa_fed_the_old_departments_reopen bonus = 0.5 uses = 1 category = infantry_weapons }
+"""
+
+[[focus]]
+id = "dsa_fed_face_the_world"
+name = "Face the World"
+desc = "Europe and Asia are at war or close to it, and the restored Union must decide what it will be in a world that went on without it."
+icon = "GFX_goal_generic_war_with_comintern"
+x = 62
+y = 2
+requires = ["dsa_fed_settle_the_bonus"]
+filters = ["WAR_SUPPORT", "ARMY_XP", "NAVY_XP", "AIR_XP"]
+available = "date > 1939.1.1"
+ai = 15
+reward = """
+add_war_support = 0.10
+army_experience = 25
+navy_experience = 25
+air_experience = 25
+"""
+
+[[focus]]
+id = "dsa_fed_a_more_perfect_union"
+name = "A More Perfect Union"
+desc = "The states that left have come back by their own consent, under a civilian government and the old Constitution. In order to form a more perfect Union, the Preamble says; it took the end of the old one to see what that meant."
+icon = "GFX_goal_generic_national_unity"
+x = 61
+y = 3
+requires = ["dsa_fed_admission_day", "dsa_fed_the_old_departments_reopen"]
+filters = ["POLITICAL", "STABILITY"]
+available = "NOT = { has_country_flag = dsa_fed_military_rule }"
+ai = 20
+reward = "add_ideas = dsa_fed_more_perfect_union_spirit"

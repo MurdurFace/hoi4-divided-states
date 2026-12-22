@@ -2,6 +2,28 @@
 
 Paste the newest entry into the Workshop change notes box when uploading.
 
+## 0.8.0 (draft, untested)
+
+- Washington has its own focus tree and its own people. Acting President Charles Curtis dies on 8 February 1936,
+  and the succession decides the path: Henry Stimson by the Succession Act of 1886, Chief Justice Hughes at the head
+  of a caretaker council, General Craig's military administration, the veterans' and federal workers' councils, or
+  a Directorate under a general found by the men of the alleged 1934 plot. Washington must hold the city, pay its
+  troops and settle the Bonus Army killings with an amnesty, an inquiry or a refusal, before it reasserts itself
+  from 1937 with the gold, a federal dollar, London's recognition and the radar of the Naval Research Laboratory.
+  After the proclamation a short Reconstruction tree finishes the reunion.
+- A military government can proclaim the Union, but its legitimacy stops at 80 and no state can be admitted until it
+  returns to civilian rule. MacArthur can be cabled home from Manila.
+- Federal Pay: Washington's treasury now decides whether its army is paid, from member states, the Compact and its
+  ports. An unpaid army loses organisation and may mutiny.
+- Federal claims: from 1937 Washington can claim former federal bases and the bullion at Fort Knox and the mints as
+  war goals, at a cost in legitimacy; answer appeals from states in civil war or under a coup government; and gains
+  a war goal on any state that attacks it or a Compact member.
+- A Compact member can become a Member State: its own government, but Washington decides war and peace and takes a
+  share of its industry. Each step is the member's choice, and a member can step back when Washington's legitimacy
+  falls.
+- Washington's leaders, advisors, generals and admirals are real people of 1936, from a new research file on the
+  federal government in the city.
+
 ## 0.7.0 (draft, untested)
 
 - A dispute won by war stays won: the winner never presses it again and the loser can only reopen it after five
