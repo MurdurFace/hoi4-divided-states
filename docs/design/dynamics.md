@@ -422,6 +422,10 @@ protection now depend on the answering state's agenda, on whether the two govern
 opinion (`data/events/blocs.toml`); they were a flat 70 to 75 percent. Not built: shared movements in acceptance,
 and the other fault lines of [blocs.md](blocs.md) section 5 (a larger neighbour's pull, ideology, resources).
 
+Built in 0.9 (untested in game) with the bloc charters ([blocs.md](blocs.md), "Bloc charters (0.9)"): a larger
+neighbour's pull and resource quotas as fault lines, and a charter's articles in acceptance and walking out.
+Ideology remains only the bloc events' ideology factor.
+
 ## 9. Foreign patrons
 
 The shared tree already has fascist, communist and authoritarian paths, but nothing outside North America takes

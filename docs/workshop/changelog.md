@@ -9,6 +9,18 @@ Paste the newest entry into the Workshop change notes box when uploading.
   sit-down, the St. Patrick's Day flood at Pittsburgh, Memorial Day at Republic Steel, the Lakehurst fire, the
   Scottsboro compromise, Colorado's martial law on the New Mexico border (New Mexico answers), the 1938 hurricane
   and many more, each with choices that cost something. Movement strength shifts are shown in the tooltip.
+- Bloc charters. A state that convenes its regional league now holds a charter convention first and adopts two
+  articles: a customs union, a joint Guard command, a shared currency or mutual defence. Each helps the members and
+  binds them: cheaper goods but no toll at the border, a better-trained Guard under another state's staff, sound
+  money with the founder's bank setting the terms, a defender who will not follow a war of your own choosing. The
+  invitations go out after the charter, and each state weighs the articles: small states want a market and a
+  defender, expanders refuse to hand over their Guard, farm-debtor states distrust a creditor's currency. Leaving an
+  article costs: a trade cut-off, a currency crisis, withdrawn staff officers or broken faith. Founders can add a
+  third article once four states have signed, or repeal one, and the Union Compact keeps its own Articles.
+- Two more ways for a bloc to break. A larger neighbour courts the members of a smaller league (New York courting
+  Connecticut, Illinois courting Wisconsin), and the league's leader must buy them back or let them go. And a bloc
+  leader asks members producing the same oil, steel or ore to hold to a quota, as Texas's proration did after 1931;
+  a member that refuses leaves the leader to tolerate it or throw it out.
 
 ## 0.8.0 (draft, untested)
 

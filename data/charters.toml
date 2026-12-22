@@ -1,0 +1,147 @@
+# Bloc charters (docs/design/blocs.md section 7.2), turned into events, decisions and monthly checks by
+# tools/charters.py. When a regional bloc is convened, its founder adopts two articles before the invitations go
+# out, so each invited state answers knowing the terms. A third can be added once the bloc has four members, and any
+# can be repealed. The Union Compact has no charter: its terms are Washington's Articles of Reunion (FED tree).
+#
+# [articles.ID]
+#   name, desc     shown in game (desc is the founder's choice in the charter event)
+#   founder        spirit the founder holds while it leads the bloc with this article
+#   member         spirit every other member holds
+#   exit           spirit a state gets when the article lapses for it (it walks out, the bloc breaks, or it is repealed)
+#   exit_days      how long the exit spirit lasts
+#   ai             the founder's choice: base weight and factors, as ai_chance script (ROOT is the founder)
+#   likes          condition on a state that makes this article draw it in and hold it (ROOT is that state)
+#   dislikes       condition that makes it a reason to refuse and to walk out
+#   basis          the real 1930s practice it rests on, with dossier tags
+#
+# [fault_lines]   the two fault lines of blocs.md section 5 built here; the third, ideology, is the bloc events'
+#                 ideology factor, and the shared-division and dispute quarrels are tools/divisions.py and
+#                 tools/disputes.py.
+
+[settings]
+founding_articles = 2      # chosen when the bloc is convened
+max_articles = 3           # a third by amendment
+amend_members = 4          # the bloc needs this many members (founder included) for a third article
+amend_cost = 75            # political power to amend
+repeal_cost = 25           # political power to repeal
+hold_factor = 0.7          # each article a member holds multiplies its chance of walking out by this (exit costs)
+# (Invitations: each article a state likes multiplies its chance of accepting by 1.4, each it dislikes by 0.6; in
+# data/events/blocs.toml, which reads tools/charters.py's dsa_charter_from_draws_N and _repels_N triggers.)
+
+[articles.customs]
+name = "A Customs Union"
+desc = "No tariffs, inspections or ports of entry at the state lines inside the league, and one schedule of railway rates. Cheaper goods for every member and a market for our mills; but the members' own works lose their protection, and no state collects a toll at the border."
+founder = "dsa_charter_customs_founder"
+member = "dsa_charter_customs_member"
+exit = "dsa_charter_customs_exit"
+exit_days = 365
+ai = """
+base = 30
+modifier = { factor = 1.5 has_country_flag = dsa_agenda_build_bloc }
+modifier = { factor = 1.5 has_country_flag = dsa_agenda_restore }
+modifier = { factor = 1.2 OR = { dsa_tier_1 = yes dsa_tier_2 = yes } }
+"""
+likes = "dsa_small_state = yes"
+dislikes = "OR = { dsa_tier_1 = yes dsa_tier_2 = yes }"
+basis = "State lines already closing in the 1930s: California's Border Patrol at 16 crossings in February 1936 [CAL]; hot oil carried across the Sabine and the Red River [TEX]; the lore's 1935 governors' conferences coordinating trade (docs/lore.md)."
+
+[articles.command]
+name = "A Joint Guard Command"
+desc = "One joint staff for every member's Guard, headed by our adjutant general, built on the divisions the states already shared. The members' regiments train and plan together; their governors no longer command them alone."
+founder = "dsa_charter_command_founder"
+member = "dsa_charter_command_member"
+exit = "dsa_charter_command_exit"
+exit_days = 180
+ai = """
+base = 25
+modifier = { factor = 2 has_country_flag = dsa_agenda_expand }
+modifier = { factor = 1.3 dsa_trait_emergency_rule = yes }
+modifier = { factor = 1.5 has_government = fascism }
+"""
+likes = "OR = { has_country_flag = dsa_agenda_survive has_country_flag = dsa_agenda_join_bloc }"
+dislikes = "OR = { has_country_flag = dsa_agenda_expand dsa_trait_emergency_rule = yes }"
+basis = "The multi-state Guard divisions of 1936 (29th to 45th) and the Army's Corps Areas (blocs.md section 2); governors who used their Guard as an instrument of rule, from Oklahoma's and Texas's martial law to Georgia's (dynamics.md section 4.2), are the ones least willing to hand it over."
+
+[articles.currency]
+name = "A Shared Currency"
+desc = "Our bank of issue prints one currency for the league, and its reserves stand behind every note. It ends the members' scrip and warrants and steadies wages; it also puts their budgets and their credit in our hands, and the debtors will call it a creditors' money."
+founder = "dsa_charter_currency_founder"
+member = "dsa_charter_currency_member"
+exit = "dsa_charter_currency_exit"
+exit_days = 365
+ai = """
+base = 20
+modifier = { factor = 1.5 has_country_flag = dsa_agenda_build_bloc }
+modifier = { factor = 2 has_country_flag = dsa_agenda_restore }
+modifier = { factor = 1.3 OR = { dsa_tier_1 = yes dsa_tier_2 = yes } }
+modifier = { factor = 0.5 dsa_trait_farm_unrest = yes }
+"""
+likes = "OR = { dsa_small_state = yes has_country_flag = dsa_agenda_survive }"
+dislikes = "dsa_trait_farm_unrest = yes"
+basis = "State and city scrip after the 1933 bank closures (docs/lore.md); Alabama's teachers paid in warrants and IOUs [ALA]; the farmers' debt moratorium campaigns [MIN] as the debtors' side; currency unions around former Federal Reserve banks (blocs.md section 5)."
+
+[articles.defence]
+name = "Mutual Defence"
+desc = "An attack on any member is an attack on all. Every member gains a defender; every member, us included, is bound to the league's defence and will find it unwilling to follow a war of its own choosing."
+founder = "dsa_charter_defence_founder"
+member = "dsa_charter_defence_member"
+exit = "dsa_charter_defence_exit"
+exit_days = 180
+ai = """
+base = 25
+modifier = { factor = 1.2 has_country_flag = dsa_agenda_build_bloc }
+modifier = { factor = 1.2 has_country_flag = dsa_agenda_restore }
+modifier = { factor = 0.4 has_country_flag = dsa_agenda_expand }
+modifier = { factor = 1.5 dsa_small_state = yes }
+"""
+likes = "OR = { dsa_small_state = yes has_country_flag = dsa_agenda_survive }"
+dislikes = "has_country_flag = dsa_agenda_expand"
+basis = "The lore's 1935 governors' conferences coordinating defence (docs/lore.md); the Southwest's fear of Texas and California behind the 45th Division's states (blocs.md section 5, [ARZ][NMX]); governors already using their Guards like armies against each other, as at the Red River bridge in 1931 [TEX]."
+
+# --------------------------------------------------------------- fault lines ----
+
+[fault_lines]
+pull_chance = 3            # percent a month that a larger neighbour courts each member it can
+pull_cooldown = 730        # days before the same member is courted again
+concession_cost = 50       # political power the bloc's leader pays to keep a courted member
+concession_days = 365
+quota_chance = 2           # percent a month that a bloc's leader proposes quotas to a member sharing its resource
+quota_customs_factor = 2   # twice as often inside a customs union, where the members sell into one market
+quota_cooldown = 730
+quota_days = 730
+
+# A larger neighbour's pull: a member courted by the leader of its other bloc (home or alternative in
+# data/blocs.toml) when that leader is of a stronger tier than its own bloc's leader. Connecticut between
+# Massachusetts and New York, Wisconsin between Minnesota and Illinois (blocs.md section 5).
+
+# Resources: a member producing the same resource as its bloc's leader is asked to cut output to a quota so that the
+# two do not break each other's price. Only resources listed here; a member sharing several gets the first.
+[[fault_lines.resource]]
+resource = "oil"
+name = "Proration"
+desc = "[From.GetNameDefCap] proposes that every oil state in the league produce to a quota set at its capital, as the Texas Railroad Commission's proration orders did after the East Texas field broke the price in 1931, and as the Interstate Oil Compact of 1935 meant to do between states. Our wells would run below what they could; the price would hold, for us as for them."
+basis = "TEX section 8 (martial law in the East Texas field, 1931; the 400,000 barrel limit; hot oil) and OKL section 8 (the 1935 Interstate Oil Compact at Oklahoma City)."
+
+[[fault_lines.resource]]
+resource = "steel"
+name = "Steel Quotas"
+desc = "[From.GetNameDefCap] proposes that the league's steel works share out orders by quota, so that the mills of one state do not undersell another's in a common market. Our furnaces would run below what they could, and theirs would be safe from us."
+basis = "Steel districts that spanned state lines and companies that owned works in several states (blocs.md section 2, [MIN][PEN][OHI])."
+
+[[fault_lines.resource]]
+resource = "aluminium"
+name = "Aluminium Quotas"
+desc = "[From.GetNameDefCap] proposes that aluminium output in the league be shared out by quota and sold at one price, the founder's."
+basis = "Generic; no dossier event."
+
+[[fault_lines.resource]]
+resource = "tungsten"
+name = "Ore Quotas"
+desc = "[From.GetNameDefCap] proposes that the league's mines sell their ore through one agency at one price, with every state held to a quota."
+basis = "Generic; the mining states of the Mountain West [CLR][NEV]."
+
+[[fault_lines.resource]]
+resource = "chromium"
+name = "Ore Quotas"
+desc = "[From.GetNameDefCap] proposes that the league's mines sell their ore through one agency at one price, with every state held to a quota."
+basis = "Generic; the mining states of the Mountain West [CLR][NEV]."
