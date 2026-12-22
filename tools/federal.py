@@ -30,7 +30,10 @@ def build(c, union_states: list[int]) -> None:
     # member of an American league can be asked too, and leaves its league if it accepts; a league's leader and a
     # state in a great power's faction cannot.
     free = (f"OR = {{ is_in_faction = no AND = {{ is_faction_leader = no NOT = {{ is_in_faction_with = {FED} }} "
-            f"NOT = {{ any_country = {{ is_faction_leader = yes is_in_faction_with = PREV NOT = {{ {p}_is_state_nation = yes }} }} }} }} }}")
+            f"NOT = {{ any_country = {{ is_faction_leader = yes is_in_faction_with = PREV NOT = {{ {p}_is_state_nation = yes }} }} }} }} }} "
+            # Nor a state at war with another state: in the fourth 0.9 run Mississippi joined in July 1938 while at war
+            # with Louisiana, the whole Compact found itself at war with Louisiana, and the dispute ended unsettled.
+            f"NOT = {{ any_country = {{ {p}_is_state_nation = yes has_war_with = PREV }} }}")
 
     def add(amount: float) -> str:
         return (f"if = {{ limit = {{ country_exists = {FED} }} {FED} = {{ add_to_variable = {{ var = {legit} value = {amount} }} "

@@ -460,14 +460,19 @@ def build(c) -> None:
            f"{log('war outside the disputes declared by [ROOT.GetTag] on [FROM.GetTag]')} }}\n\t\t}}\n\t}}\n"
            # A human player who forces an AI state to capitulate gets the game's own peace conference.
            # The restorations' war ends in an annexation instead (tools/columbus.py).
-           f"\ton_capitulation_immediate = {{\n\t\teffect = {{\n\t\t\tif = {{ limit = {{ {p}_is_state_nation = yes NOT = {{ {p}_restorations_war_lost = yes }} "
+           # Every capitulation and annexation of a state is logged, whatever handles it: in the fifth 0.9 run New
+           # Mexico vanished into Colorado in a dispute war and no rule logged anything, so the path is unknown.
+           f"\ton_capitulation_immediate = {{\n\t\teffect = {{\n\t\t\tif = {{ limit = {{ {p}_is_state_nation = yes }} "
+           f"{log('capitulation of [ROOT.GetTag] to [FROM.GetTag]')} }}\n"
+           f"\t\t\tif = {{ limit = {{ {p}_is_state_nation = yes NOT = {{ {p}_restorations_war_lost = yes }} "
            f"NOT = {{ {p}_in_dispute_war = yes }} any_country = {{ {p}_is_state_nation = yes has_war_with = ROOT }} "
            f"NOT = {{ any_country = {{ is_ai = no has_war_with = ROOT }} }} }} "
            f"{log('capitulated outside the disputes [ROOT.GetTag]')} "
            # The victor is the state holding the capital if one does, so the overrun is measured against the state
-           # that overran it; otherwise a neighbour at war with it, otherwise any state at war with it.
+           # that overran it; otherwise the game's own winner (FROM), a neighbour at war with it, or any state at war.
            f"if = {{ limit = {{ capital_scope = {{ controller = {{ {p}_is_state_nation = yes has_war_with = ROOT }} }} }} "
            f"capital_scope = {{ controller = {{ save_event_target_as = {p}_victor }} }} }} "
+           f"else_if = {{ limit = {{ FROM = {{ {p}_is_state_nation = yes has_war_with = ROOT }} }} FROM = {{ save_event_target_as = {p}_victor }} }} "
            f"else_if = {{ limit = {{ any_country = {{ {p}_is_state_nation = yes has_war_with = ROOT is_neighbor_of = ROOT }} }} "
            f"random_country = {{ limit = {{ {p}_is_state_nation = yes has_war_with = ROOT is_neighbor_of = ROOT }} save_event_target_as = {p}_victor }} }} "
            f"else = {{ random_country = {{ limit = {{ {p}_is_state_nation = yes has_war_with = ROOT }} save_event_target_as = {p}_victor }} }} "
@@ -477,6 +482,8 @@ def build(c) -> None:
            # Not every war starts with a declaration the game reports: Washington's on Michigan in 1938 and 1939 and
            # Michigan's on Washington as an Axis member in November 1939 never reached on_declare_war, so that war had
            # no clock. Now a state at war with another state outside a dispute, with no clock running, starts one.
+           f"\ton_annex = {{\n\t\teffect = {{\n\t\t\tif = {{ limit = {{ FROM = {{ {p}_is_state_nation = yes }} }} "
+           f"{log('annexation of [FROM.GetTag] by [ROOT.GetTag]')} }}\n\t\t}}\n\t}}\n"
            f"\ton_weekly = {{\n\t\teffect = {{\n"
            f"\t\t\tif = {{ limit = {{ {p}_is_state_nation = yes NOT = {{ has_country_flag = {marker} }} NOT = {{ {p}_in_dispute_war = yes }} "
            f"any_country = {{ {p}_is_state_nation = yes has_war_with = ROOT NOT = {{ has_country_flag = {marker} }} }} }} "
