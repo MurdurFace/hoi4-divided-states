@@ -383,12 +383,18 @@ def build(c) -> None:
         for did, d in disputes.items()) + " }"
     marker, clock = f"{p}_state_war_marker", f"{p}_state_war_clock"
     ground, stalled = f"{p}_state_war_ground", f"{p}_state_war_stalled"
+    # A white peace only ends a war between the two sides' leaders. In the third 0.9 run Michigan joined the Axis, and
+    # its capitulations left about 25 states at war with it into 1942, as Germany led its side. Where the white peace
+    # leaves the two at war, a limited peace conference with nothing to share takes the loser out alone.
+    def peace(loser: str) -> str:
+        return (f"white_peace = {{ tag = {loser} }} if = {{ limit = {{ has_war_with = {loser} }} start_peace_conference = {{ "
+                f"tag = {loser} score_factor = 0 winner_scope = LIMITED loser_scope = LIMITED }} }}")
     peace_all = (f"every_country = {{ limit = {{ {p}_is_state_nation = yes has_war_with = ROOT NOT = {{ {p}_in_dispute_war = yes }} }} "
                  f"every_country = {{ limit = {{ OR = {{ tag = PREV is_in_faction_with = PREV }} }} "
                  f"every_country = {{ limit = {{ {p}_is_state_nation = yes has_war_with = PREV NOT = {{ {p}_in_dispute_war = yes }} }} "
-                 f"white_peace = {{ tag = PREV }} }} }} }} "
+                 f"{peace('PREV')} }} }} }} "
                  f"every_country = {{ limit = {{ OR = {{ tag = ROOT is_in_faction_with = ROOT has_guaranteed = ROOT }} }} "
-                 f"every_country = {{ limit = {{ {p}_is_state_nation = yes has_war_with = PREV }} white_peace = {{ tag = PREV }} }} }}")
+                 f"every_country = {{ limit = {{ {p}_is_state_nation = yes has_war_with = PREV }} {peace('PREV')} }} }}")
 
     def keep(taker: str) -> str:
         """`taker` (a country scope) keeps up to settle_regions states of a state nation at war with it that it controls,
@@ -445,8 +451,17 @@ def build(c) -> None:
            f"random_country = {{ limit = {{ {p}_is_state_nation = yes has_war_with = ROOT is_neighbor_of = ROOT }} save_event_target_as = {p}_victor }} }} "
            f"else = {{ random_country = {{ limit = {{ {p}_is_state_nation = yes has_war_with = ROOT }} save_event_target_as = {p}_victor }} }} "
            f"{defeat(f'event_target:{p}_victor')} "
-           f"every_country = {{ limit = {{ {p}_is_state_nation = yes has_war_with = ROOT }} white_peace = {{ tag = ROOT }} }} }}\n\t\t}}\n\t}}\n"
-           f"\ton_weekly = {{\n\t\teffect = {{\n\t\t\tif = {{ limit = {{ has_country_flag = {marker} }} {p}_state_wars_weekly = yes }}\n\t\t}}\n\t}}\n"
+           f"every_country = {{ limit = {{ {p}_is_state_nation = yes has_war_with = ROOT }} {peace('ROOT')} }} }}\n\t\t}}\n\t}}\n"
+           # Not every war starts with a declaration the game reports: Washington's on Michigan in 1938 and 1939 and
+           # Michigan's on Washington as an Axis member in November 1939 never reached on_declare_war, so that war had
+           # no clock. Now a state at war with another state outside a dispute, with no clock running, starts one.
+           f"\ton_weekly = {{\n\t\teffect = {{\n"
+           f"\t\t\tif = {{ limit = {{ {p}_is_state_nation = yes NOT = {{ has_country_flag = {marker} }} NOT = {{ {p}_in_dispute_war = yes }} "
+           f"any_country = {{ {p}_is_state_nation = yes has_war_with = ROOT NOT = {{ has_country_flag = {marker} }} }} }} "
+           f"set_country_flag = {marker} set_country_flag = {{ flag = {clock} value = 1 days = {s['war_limit_days']} }} "
+           f"set_variable = {{ var = {ground} value = -1 }} set_variable = {{ var = {stalled} value = 0 }} "
+           f"{log('war outside the disputes found for [ROOT.GetTag]')} }}\n"
+           f"\t\t\tif = {{ limit = {{ has_country_flag = {marker} }} {p}_state_wars_weekly = yes }}\n\t\t}}\n\t}}\n"
            "}\n")
     # ----------------------------------------------------------- decisions ----
     cat = f"{p}_disputes_category"
