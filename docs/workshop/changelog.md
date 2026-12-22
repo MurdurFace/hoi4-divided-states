@@ -2,6 +2,12 @@
 
 Paste the newest entry into the Workshop change notes box when uploading.
 
+## 0.8.1 - a focus tree fix
+
+- The Texas, Louisiana and Washington branches no longer appear in the focus tree of every other state. Where they
+  hung from a shared focus the game drew them, and let them be taken, in every state on the shared tree, crowded
+  over each other.
+
 ## 0.8.0 - Washington and its neighbours
 
 - Louisiana has its own focus tree, the second state to leave the shared one. Huey Long, back from the Capitol
