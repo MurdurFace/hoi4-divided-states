@@ -67,6 +67,11 @@ Paste the newest entry into the Workshop change notes box when uploading.
   Commonwealth, the growers and the Bund, or the waterfront. Keep the battle line or lay it up; side with the
   longshoremen or the employers; close the state lines or open camps; EPIC or the Bank of America; talk or stand at
   Parker Dam. Its 0.9 events now belong to the tree.
+- Virginia has its own focus tree. Harry Byrd's Organization runs on the shared machine: the Compensation Board, the
+  courthouse rings and Byrd in the chair, against Price's antis, Cox's Anglo-Saxon Clubs and the Richmond stemmers.
+  The poll tax costs manpower and research until reform repeals it. Pay as you go or bonds for the roads, Newport
+  News's empty ways, the Navy Yard, Langley, Quantico, Fort Monroe and Fort Myer, and compacts for the oyster beds and
+  West Virginia's coal. Its 0.9 events now belong to the tree.
 
 ## 0.9.0 - people and politics
 

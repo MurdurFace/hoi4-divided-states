@@ -82,10 +82,11 @@ courts exposes it; leaving Jersey City to him feeds it).
 | Missouri | the Pendergast Organization | Tom Pendergast | Kansas City | 70 | decided the statewide primaries from 1932 [MSO 5][MSO 6] |
 | New Jersey | the Hague organisation | Mayor Frank Hague | Jersey City | 75 | made three governors; Hoffman governs with its votes [NJE 10] |
 | Tennessee | the Shelby County organisation | Ed Crump | Memphis | 60 | Shelby decided statewide primaries; McAlister broke with him in 1935 [TEN 10][TEN 11] |
+| Virginia | the Byrd Organization | Harry F. Byrd | Richmond | 65 | one nod settled every nomination; 5 to 7 percent of adults could carry a primary [VIR 3][VIR 38] |
 
 Each entry needs the `machine` trait; the boss must be named by the dossier. The New York dossier names no Tammany
 leader for January 1936, so the Hall's sachems stand for him. The other machine-trait states use a generic
-organisation at strength 40 until their dossiers' bosses are written in (Curley, Kelly and Nash, Byrd, McNutt).
+organisation at strength 40 until their dossiers' bosses are written in (Curley, Kelly and Nash, McNutt).
 
 ## 5. Open questions
 
@@ -94,5 +95,5 @@ organisation at strength 40 until their dossiers' bosses are written in (Curley,
   machine strength.
 - **Values** are starting values. The observer runs should check that Missouri and New Jersey, which start strong,
   neither run away on patronage nor lose their machines by accident in the first years.
-- **More named machines**: Massachusetts, Illinois, Virginia, Indiana, Louisiana. Louisiana's tree has its own
+- **More named machines**: Massachusetts, Illinois, Indiana, Louisiana. Louisiana's tree has its own
   machine spirits (LOU_tree.md section 9 deferred the mechanic); joining it to this one is a later pass.
