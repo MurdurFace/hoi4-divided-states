@@ -7,6 +7,7 @@ Reads:
   data/events/*.toml       events
   data/history/*.toml      historical events for every state (tools/history.py)
   data/characters/*.toml   leaders, advisors and generals (tools/characters.py)
+  data/machines.toml       machine politics (tools/machines.py)
 Writes game script and localisation through the generator's emit(), and returns a list of problems.
 
 Game script inside the data files (rewards, triggers) is written as raw script; it is checked against the
@@ -99,6 +100,7 @@ SCRIPT_WORDS = {
     "MEX_plutarco_calles",   # a base-game character scope (tools/foreign.py)
     "character", "autonomy_state", "freedom_level", "end_wars", "end_civil_wars",   # promote_character, set_autonomy
     "target_trigger",   # targeted decisions
+    "slot",   # remove_advisor_role
 }
 # Search filters the base game defines for focuses (FOCUS_FILTER_<name>).
 FOCUS_FILTERS = {"POLITICAL", "RESEARCH", "INDUSTRY", "STABILITY", "WAR_SUPPORT", "MANPOWER", "ANNEXATION",
@@ -685,6 +687,8 @@ class Content:
         politics.build(self)
         import strikes
         strikes.build(self)
+        import machines
+        machines.build(self)
         import patrons
         patrons.build(self)
         import agendas

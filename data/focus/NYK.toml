@@ -1,0 +1,1220 @@
+# The New York focus tree. Design, sources and layout: docs/design/NYK_tree.md, citing docs/research/us/NYK.md. Rules:
+# docs/standards.md. The format is described at the top of data/focus/TEX.toml. Tammany Hall runs on the shared machine
+# mechanic (tools/machines.py, data/machines.toml; docs/design/machines.md): the dsa_machine_* effects.
+#
+# Columns as New York sees them: the Capitol 0-14, Two Capitals 17-23, the Authorities 25-27, the kept economy 31-43
+# (moved 13) with the Bank of the Continent 45-49 and the Arsenal on the Hudson 51-61, the kept military 64-74 (moved
+# 28) with the Empire Guard 76-80, the kept foreign policy 85-98 (moved 36) with the Port of New York 100-104, the
+# agendas 107-125 (moved 42). Neighbours on a row stand at least two columns apart. States: 358 the Hudson Valley and
+# Capital District (Albany), 1151 New York City and Long Island, 1152 Central New York, 1153 Western New York.
+
+[tree]
+id = "dsa_nyk_tree"
+tag = "NYK"
+initial = "dsa_nyk_legislature_convenes"
+hide = [
+	"dsa_state_air_service",     # replaced by Mitchel Field (takes Pursuit and Attack Squadrons with it)
+	"dsa_old_claims",            # replaced by the Port of New York
+]
+
+[[include]]
+root = "dsa_the_great_collapse"
+dx = 13
+
+[[include]]
+root = "dsa_the_guard_answers_to_the_state"
+dx = 28
+
+[[include]]
+root = "dsa_a_sovereign_state"
+dx = 36
+
+[[include]]
+root = "dsa_ag_weather_the_storm"
+dx = 42
+
+[[include]]
+root = "dsa_ag_keep_the_unions_forms"
+dx = 42
+
+[[include]]
+root = "dsa_ag_our_rightful_borders"
+dx = 42
+
+[[include]]
+root = "dsa_ag_lead_the_region"
+dx = 42
+
+[[include]]
+root = "dsa_ag_look_to_our_neighbours"
+dx = 42
+
+[opinion]
+dsa_nyk_flight = -15
+dsa_nyk_gold_seized = -15
+dsa_nyk_exchange = 10
+dsa_nyk_lending = 10
+dsa_nyk_harbour_partners = 25
+dsa_nyk_jersey_shore_claim = -15
+dsa_nyk_niagara = 15
+dsa_nyk_connecticut = 15
+
+[loc]
+dsa_tt_nyk_lehman_steps_aside = "§YHerbert H. Lehman§! steps aside."
+dsa_tt_nyk_lehman_exile = "§YHerbert H. Lehman§! leaves the state."
+dsa_tt_nyk_dewey_retires = "§YThomas E. Dewey§! leaves the special prosecutor's office, and public life."
+dsa_tt_nyk_exposure_down = "If we have a machine, its exposure falls by §Y20§!."
+dsa_tt_nyk_offer_nje = "New Jersey decides whether to accept. If it does, the Hudson Waterfront is settled as by compact."
+dsa_tt_nyk_disputes = "Our claims are pressed through the §YDisputes§! decisions. No focus takes territory."
+dsa_tt_nyk_members_opinion = "Every member of our faction gains §G+10§! opinion of us."
+dsa_tt_nyk_harlem_again = "If the report is still shelved a year from now, Harlem may riot again."
+dsa_tt_nyk_free_city = "City Hall's friends will talk of a free city."
+dsa_tt_nyk_luciano = "Changes how §YThe People against Luciano§! can end."
+dsa_nyk_flight = "The flight from New York"
+dsa_nyk_gold_seized = "Holds the Union's gold"
+dsa_nyk_exchange = "Trades on the New York exchange"
+dsa_nyk_lending = "Lent money by New York"
+dsa_nyk_harbour_partners = "Harbour compact"
+dsa_nyk_jersey_shore_claim = "Claims the Jersey shore"
+dsa_nyk_niagara = "Niagara power"
+dsa_nyk_connecticut = "Customs union with New York"
+
+# ============================================================== THE CAPITOL ====
+
+[[focus]]
+id = "dsa_nyk_legislature_convenes"
+name = "The Legislature Convenes"
+desc = "The 159th Legislature met at Albany on New Year's Day, the first of an Empire State that answers to no one: a Democratic Senate, a Republican Assembly sent from the upstate counties, and a governor who closed the banks two days before Washington did. Whatever New York becomes, it will be argued over in this building."
+icon = "GFX_goal_generic_national_unity"
+x = 7
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 50
+add_stability = 0.05
+"""
+
+# ---- Albany and the City (democratic): Lehman, Dewey and the Labor line ----
+
+[[focus]]
+id = "dsa_nyk_lehmans_albany"
+name = "Lehman's Albany"
+desc = "Herbert Lehman left Lehman Brothers to serve as Roosevelt's lieutenant governor, and when the gold ran out of the New York Fed in March 1933 he proclaimed the state's own bank holiday before dawn. He is no orator, but the city trusts its banker and upstate trusts his budgets."
+icon = "GFX_focus_CHL_endorse_the_constitution"
+x = 1
+y = 1
+cost = 7
+requires = ["dsa_nyk_legislature_convenes"]
+exclusive = ["dsa_nyk_tiger_comes_back", "dsa_nyk_il_progressos_line", "dsa_nyk_daily_worker"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 20
+modifier = { factor = 3 has_government = democratic }
+"""
+reward = """
+add_popularity = { ideology = democratic popularity = 0.10 }
+dsa_movements_boost_democratic = yes
+"""
+
+[[focus]]
+id = "dsa_nyk_relief_administration"
+name = "The Relief Administration"
+desc = "Governor Roosevelt's Temporary Emergency Relief Administration was the first of its kind in 1931, and it has never been temporary. Make it a permanent department, with its own revenue and its own inspectors, and stop paying for it out of emergency appropriations."
+icon = "GFX_goal_generic_consumer_goods"
+x = 1
+y = 2
+requires = ["dsa_nyk_lehmans_albany"]
+filters = ["STABILITY"]
+ai = 10
+reward = "add_ideas = dsa_nyk_relief_administration_spirit"
+
+[[focus]]
+id = "dsa_nyk_special_prosecutor"
+name = "The Special Prosecutor"
+desc = "The governor named Thomas Dewey, thirty-three years old, to go after the Manhattan rackets last year. Give him the grand juries, the wiretaps and the accountants, and let him follow the money from the brothels and the docks to the district clubhouses where it ends up."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 1
+y = 3
+requires = ["dsa_nyk_relief_administration"]
+exclusive = ["dsa_nyk_close_the_prosecutors_office"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 10
+reward = """
+dsa_machine_expose = yes
+dsa_machine_expose = yes
+dsa_machine_reform = yes
+add_stability = 0.03
+custom_effect_tooltip = dsa_tt_nyk_luciano
+"""
+
+[[focus]]
+id = "dsa_nyk_line_for_labor"
+name = "A Line for Labor"
+desc = "David Dubinsky of the Ladies' Garment Workers and Sidney Hillman of the Amalgamated want a ballot line of their own, so that a garment worker can vote for Lehman without voting for Tammany. Luigi Antonini will chair it. Give the unions their line and their seat at the table."
+icon = "GFX_focus_ITA_workers_unions"
+x = 1
+y = 4
+requires = ["dsa_nyk_special_prosecutor"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_popularity = { ideology = democratic popularity = 0.05 }
+add_to_variable = { var = dsa_mv_industrial_unions value = 10 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+dsa_nyk_luigi_antonini_arrives = yes
+"""
+
+[[focus]]
+id = "dsa_nyk_empire_state"
+name = "The Empire State"
+desc = "The legislature writes into the constitution what the state has done for itself since 1931: relief as a right, banks under state charter and an executive budget the Assembly cannot gut. The Empire State of New York governs itself, and means to govern well."
+icon = "GFX_focus_AFG_revive_the_1923_constitution"
+x = 1
+y = 5
+requires = ["dsa_nyk_line_for_labor"]
+filters = ["POLITICAL", "STABILITY"]
+available = """
+OR = {
+	has_government = democratic
+	democratic > 0.5
+}
+"""
+ai = 20
+reward = """
+if = {
+	limit = { NOT = { has_government = democratic } }
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+}
+add_ideas = dsa_nyk_empire_state_spirit
+dsa_machine_reform = yes
+"""
+
+[[focus]]
+id = "dsa_nyk_governor_stays"
+name = "The Governor Stays"
+desc = "Lehman wins again, as he did in 1934 and will in 1936 and 1938, each time by a little less. He is the banker the bankers of every other state will deal with, and New York's credit is his credit."
+icon = "GFX_focus_CHL_strengthen_the_central_bank"
+x = 1
+y = 6
+requires = ["dsa_nyk_empire_state"]
+exclusive = ["dsa_nyk_fusion_governor"]
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_ideas = dsa_nyk_banker_governor_spirit
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_nyk_fusion_governor"
+name = "A Fusion Governor"
+desc = "Fiorello La Guardia beat Tammany with a Republican and Fusion ticket in 1933 and has run the city like a man in a hurry ever since. Half the state's people already live under him. Put the Little Flower in the governor's chair, and let City Hall and Albany be one government at last."
+icon = "GFX_goal_generic_political_pressure"
+x = 3
+y = 6
+requires = ["dsa_nyk_empire_state"]
+exclusive = ["dsa_nyk_governor_stays"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 5
+reward = """
+remove_advisor_role = { character = dsa_nyk_fiorello_la_guardia slot = political_advisor }
+add_country_leader_role = {
+	character = dsa_nyk_fiorello_la_guardia
+	promote_leader = yes
+	country_leader = {
+		ideology = liberalism
+		expire = "1965.1.1.1"
+		traits = { }
+	}
+}
+if = {
+	limit = { has_character = dsa_nyk_herbert_lehman }
+	retire_character = dsa_nyk_herbert_lehman
+}
+custom_effect_tooltip = dsa_tt_nyk_lehman_steps_aside
+add_ideas = dsa_nyk_fusion_government_spirit
+dsa_machine_starve = yes
+"""
+
+# ---- The Tiger Comes Back (non-aligned): Tammany Hall and Al Smith ----
+
+[[focus]]
+id = "dsa_nyk_tiger_comes_back"
+name = "The Tiger Comes Back"
+desc = "Seabury's inquiry drove Mayor Walker out in 1932 and La Guardia took City Hall the next year, but Tammany's candidate still won more than a quarter of the city's votes. The Hall has outlived every reformer for a century. With no Washington to answer to, the sachems mean to outlive this one."
+icon = "GFX_focus_ARG_support_radical_nationalism"
+x = 5
+y = 1
+cost = 7
+requires = ["dsa_nyk_legislature_convenes"]
+exclusive = ["dsa_nyk_lehmans_albany", "dsa_nyk_il_progressos_line", "dsa_nyk_daily_worker"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 3
+modifier = { factor = 5 has_government = neutrality }
+"""
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.10 }
+dsa_movements_boost_neutrality = yes
+dsa_machine_begin = yes
+"""
+
+[[focus]]
+id = "dsa_nyk_district_clubs"
+name = "The District Clubs"
+desc = "Every assembly district in Manhattan has its club, its leader and its captains, and every captain knows which family needs coal, which boy needs a job and which landlord needs a word. Open the clubs again, and put the relief cards in the captains' hands."
+icon = "GFX_goal_generic_propaganda"
+x = 5
+y = 2
+requires = ["dsa_nyk_tiger_comes_back"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+dsa_machine_feed = yes
+dsa_machine_feed = yes
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_nyk_close_the_prosecutors_office"
+name = "Close the Prosecutor's Office"
+desc = "One conviction makes the point. The special prosecutor's grand juries have strayed from the rackets into the clubhouses, and the Hall's friends in the legislature want his appropriation cut to nothing. Thank Mr Dewey for his service."
+icon = "GFX_focus_generic_strike_at_democracy1"
+x = 5
+y = 3
+requires = ["dsa_nyk_district_clubs"]
+exclusive = ["dsa_nyk_special_prosecutor"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+if = {
+	limit = { has_character = dsa_nyk_thomas_dewey }
+	retire_character = dsa_nyk_thomas_dewey
+}
+custom_effect_tooltip = dsa_tt_nyk_dewey_retires
+hidden_effect = {
+	subtract_from_variable = { var = dsa_machine_exposure value = 20 }
+	clamp_variable = { var = dsa_machine_exposure min = 0 max = 100 }
+	dsa_machine_update = yes
+}
+custom_effect_tooltip = dsa_tt_nyk_exposure_down
+add_political_power = 50
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_nyk_happy_warrior"
+name = "The Happy Warrior Comes Home"
+desc = "Al Smith was governor four times, the Hall's own son made good, and he has quarrelled with every reformer since he left Albany. He would come home for the organisation that made him."
+icon = "GFX_goal_generic_political_pressure"
+x = 5
+y = 4
+requires = ["dsa_nyk_close_the_prosecutors_office"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+dsa_nyk_alfred_smith_arrives = yes
+add_popularity = { ideology = neutrality popularity = 0.05 }
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_nyk_state_authority"
+name = "The New York State Authority"
+desc = "The legislature votes its powers to a council of authorities, for bridges, parks, the port and relief, each with its own bonds and its own board, and Al Smith at the head of them all. Elections can wait. Lehman goes back to private life; the Hall goes back to work."
+icon = "GFX_focus_mex_jefe_maximo"
+x = 5
+y = 5
+requires = ["dsa_nyk_happy_warrior"]
+filters = ["POLITICAL"]
+available = """
+date > 1937.1.1
+OR = {
+	has_government = neutrality
+	neutrality > 0.3
+}
+"""
+ai = 10
+reward = """
+set_politics = { ruling_party = neutrality elections_allowed = no }
+dsa_nyk_alfred_smith_arrives = yes
+promote_character = dsa_nyk_alfred_smith
+if = {
+	limit = { has_character = dsa_nyk_herbert_lehman }
+	retire_character = dsa_nyk_herbert_lehman
+}
+custom_effect_tooltip = dsa_tt_nyk_lehman_steps_aside
+add_ideas = dsa_nyk_state_authority_spirit
+dsa_machine_rule = yes
+"""
+
+[[focus]]
+id = "dsa_nyk_hall_governs"
+name = "The Hall Governs"
+desc = "The sachems sit on every authority's board, the captains staff every relief office, and the contracts go where they always went. It works, after its fashion, and the city has not been so quiet in years."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 5
+y = 6
+requires = ["dsa_nyk_state_authority"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 10
+reward = """
+dsa_machine_feed = yes
+add_stability = 0.05
+"""
+
+# ---- The National State (fascist): Il Progresso, Yorkville and the Front, written critically ----
+
+[[focus]]
+id = "dsa_nyk_il_progressos_line"
+name = "Il Progresso's Line"
+desc = "Generoso Pope came from Arpaise and owns a sand and gravel empire and the leading Italian-language daily in America. Il Progresso praises Mussolini every morning, and a good many of its readers have started to wonder whether New York needs a man like him."
+icon = "GFX_focus_generic_strike_at_democracy1"
+x = 9
+y = 1
+cost = 7
+requires = ["dsa_nyk_legislature_convenes"]
+exclusive = ["dsa_nyk_lehmans_albany", "dsa_nyk_tiger_comes_back", "dsa_nyk_daily_worker"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 1
+modifier = { factor = 10 has_government = fascism }
+"""
+reward = """
+add_popularity = { ideology = fascism popularity = 0.10 }
+dsa_movements_boost_fascism = yes
+"""
+
+[[focus]]
+id = "dsa_nyk_yorkville"
+name = "Yorkville"
+desc = "On East 85th Street the Friends of New Germany keep their offices and drill their uniformed men, and they talk of camps for the children in the country. The police watch them. The government now lets them be."
+icon = "GFX_focus_generic_strike_at_democracy2"
+x = 9
+y = 2
+requires = ["dsa_nyk_il_progressos_line"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_to_variable = { var = dsa_mv_far_right value = 10 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_nyk_front_in_the_precincts"
+name = "The Front in the Precincts"
+desc = "The Christian Front sells Father Coughlin's Social Justice outside the subway stations and recruits in the station houses: four hundred city policemen are said to carry its card. A police force that will not protect the Front's targets is the movement's best weapon."
+icon = "GFX_focus_CZE_unify_the_fascist_parties"
+x = 9
+y = 3
+requires = ["dsa_nyk_yorkville"]
+filters = ["POLITICAL"]
+available = "date > 1938.11.1"
+ai = 5
+reward = """
+add_popularity = { ideology = fascism popularity = 0.10 }
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_nyk_boycotts_and_beatings"
+name = "Boycotts and Beatings"
+desc = "Pickets outside Jewish shops, beatings and stabbings on the street corners, and police who look the other way. Jewish New Yorkers, two million of them, and many of their neighbours leave by the trainload for New Jersey and Connecticut, and take their trades and their savings with them."
+icon = "GFX_focus_generic_strike_at_democracy3"
+x = 9
+y = 4
+requires = ["dsa_nyk_front_in_the_precincts"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_stability = -0.05
+add_ideas = dsa_nyk_flight_from_the_city_spirit
+every_country = {
+	limit = { OR = { tag = NJE tag = CNT tag = PEN } }
+	add_opinion_modifier = { target = ROOT modifier = dsa_nyk_flight }
+}
+"""
+
+[[focus]]
+id = "dsa_nyk_national_state"
+name = "The New York National State"
+desc = "The Front's men in the police stand aside while its marchers take City Hall and the armouries, and the legislature votes its own dissolution under guard. Pope proclaims a National State from Albany. Lehman crosses into Connecticut the same night."
+icon = "GFX_focus_ITA_generic_fascist_workers"
+x = 9
+y = 5
+requires = ["dsa_nyk_boycotts_and_beatings"]
+filters = ["POLITICAL"]
+available = """
+OR = {
+	has_government = fascism
+	fascism > 0.3
+}
+"""
+ai = 5
+reward = """
+set_politics = { ruling_party = fascism elections_allowed = no }
+dsa_nyk_generoso_pope_arrives = yes
+promote_character = dsa_nyk_generoso_pope
+if = {
+	limit = { has_character = dsa_nyk_herbert_lehman }
+	retire_character = dsa_nyk_herbert_lehman
+}
+custom_effect_tooltip = dsa_tt_nyk_lehman_exile
+add_ideas = dsa_nyk_national_state_spirit
+"""
+
+[[focus]]
+id = "dsa_nyk_lictor_federation"
+name = "The Lictor Federation"
+desc = "In 1932 Domenico Trombetta's opponents told the State Department that a grand jury had indicted the Lictor Federation's president for murder after a shooting on a Staten Island train. The Federation's men and the Front's street squads are given armbands, rifles from the armouries and the name of a militia."
+icon = "GFX_focus_CHL_mobilize_the_veteran_legionaries"
+x = 9
+y = 6
+requires = ["dsa_nyk_national_state"]
+filters = ["ARMY_XP", "MANPOWER"]
+ai = 5
+reward = """
+army_experience = 15
+add_manpower = 3000
+add_stability = -0.05
+"""
+
+# ---- The Workers' Republic (communist): the party, the councils and the Labor Party's left ----
+
+[[focus]]
+id = "dsa_nyk_daily_worker"
+name = "The Daily Worker"
+desc = "The Communist Party's national headquarters and its paper are in New York, and so is Earl Browder, its general secretary. With no Union left to belong to, the party's whole leadership turns to the one state where it has a following."
+icon = "GFX_focus_generic_red_flags"
+x = 13
+y = 1
+cost = 7
+requires = ["dsa_nyk_legislature_convenes"]
+exclusive = ["dsa_nyk_lehmans_albany", "dsa_nyk_tiger_comes_back", "dsa_nyk_il_progressos_line"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 2
+modifier = { factor = 5 has_government = communism }
+"""
+reward = """
+add_popularity = { ideology = communism popularity = 0.05 }
+dsa_movements_boost_communism = yes
+"""
+
+[[focus]]
+id = "dsa_nyk_amters_councils"
+name = "Amter's Councils"
+desc = "Israel Amter, twice the party's candidate for governor, has organised the jobless into Unemployed Councils in every borough since the crash. They have never trusted a relief office."
+icon = "GFX_focus_ITA_workers_unions"
+x = 13
+y = 2
+requires = ["dsa_nyk_daily_worker"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.05 }
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_nyk_harlem_reads_the_report"
+name = "Harlem Reads the Report"
+desc = "The government buried the Harlem commission's report; the Daily Worker printed it. The party's organisers carry it from church to church and tenement to tenement, and ask who else has ever told Harlem the truth."
+icon = "GFX_focus_AST_department_of_aboriginal_affairs"
+x = 11
+y = 3
+requires = ["dsa_nyk_amters_councils"]
+filters = ["POLITICAL"]
+available = "NOT = { has_completed_focus = dsa_nyk_publish_the_report }"
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.05 }
+add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_nyk_labor_partys_left"
+name = "The Labor Party's Left"
+desc = "The garment unions built the Labor Party to keep the Communists out of it. The party's members join it anyway, local by local, until Dubinsky and his friends are outvoted in their own committee and walk out."
+icon = "GFX_focus_FIN_finnish_federation_of_trade_unions"
+x = 13
+y = 3
+requires = ["dsa_nyk_amters_councils"]
+filters = ["POLITICAL"]
+available = "date > 1937.1.1"
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.10 }
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_nyk_garment_district_walks_out"
+name = "The Garment District Walks Out"
+desc = "The cutters and pressers of Seventh Avenue stop the machines, and the truckers and the longshoremen stop with them. For a week nothing moves between the Battery and the Bronx that the strike committee has not passed."
+icon = "GFX_focus_NOR_a_resurgent_labor_movement"
+x = 13
+y = 4
+requires = ["dsa_nyk_labor_partys_left"]
+filters = ["POLITICAL"]
+available = "date > 1937.1.1"
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.10 }
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_nyk_workers_republic"
+name = "The Workers' Republic of New York"
+desc = "The councils take City Hall when the police will not clear the squares, and Albany falls a week later. Browder's council proclaims the Workers' Republic of New York; Lehman leaves the state by the Albany night boat."
+icon = "GFX_focus_generic_red_flags"
+x = 13
+y = 5
+requires = ["dsa_nyk_garment_district_walks_out"]
+filters = ["POLITICAL"]
+available = """
+date > 1938.1.1
+OR = {
+	has_government = communism
+	communism > 0.3
+}
+"""
+ai = 5
+reward = """
+set_politics = { ruling_party = communism elections_allowed = no }
+dsa_nyk_earl_browder_arrives = yes
+promote_character = dsa_nyk_earl_browder
+if = {
+	limit = { has_character = dsa_nyk_herbert_lehman }
+	retire_character = dsa_nyk_herbert_lehman
+}
+custom_effect_tooltip = dsa_tt_nyk_lehman_exile
+"""
+
+[[focus]]
+id = "dsa_nyk_councils_run_the_port"
+name = "The Councils Run the Port"
+desc = "The piers, the lofts and the printing shops pass to their workers' councils. The shipping lines move their offices to Halifax and the banks move theirs to Boston."
+icon = "GFX_focus_GER_proletarian_dictatorship"
+x = 13
+y = 6
+requires = ["dsa_nyk_workers_republic"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+add_ideas = dsa_workers_commonwealth_spirit
+add_stability = -0.05
+"""
+
+# ============================================================== TWO CAPITALS ====
+
+[[focus]]
+id = "dsa_nyk_albany_and_city_hall"
+name = "Albany and City Hall"
+desc = "More than half the state's people live in one city, and since 1894 the apportionment has kept that city from ever controlling the legislature. Every question of taxes, relief and police is fought between the metropolis and the upstate counties, and now there is no one above them to settle it."
+icon = "GFX_goal_generic_political_pressure"
+x = 20
+y = 0
+filters = ["POLITICAL"]
+ai = 15
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_nyk_harlem_commission"
+name = "The Harlem Commission"
+desc = "A year after the riot on 125th Street, the commission named to look into it has finished its report. E. Franklin Frazier wrote most of it, with A. Philip Randolph, Countee Cullen and Hubert Delany among its members. It finds Harlem shut out of jobs even in the stores that serve it, crowded into overpriced flats, sent to worse schools and hospitals, and beaten by the police. City Hall would rather it stayed in a drawer."
+icon = "GFX_focus_AST_department_of_aboriginal_affairs"
+x = 18
+y = 1
+requires = ["dsa_nyk_albany_and_city_hall"]
+filters = ["STABILITY"]
+ai = 10
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_nyk_publish_the_report"
+name = "Publish the Report"
+desc = "Print it under the state's seal, every page, and send it to the legislature with bills attached: work for Harlem in the stores and utilities that serve it, housing inspectors, and a Black commander for the 369th."
+icon = "GFX_focus_CHL_endorse_the_constitution"
+x = 17
+y = 2
+requires = ["dsa_nyk_harlem_commission"]
+exclusive = ["dsa_nyk_shelve_the_report"]
+filters = ["STABILITY"]
+ai_raw = """
+base = 5
+modifier = { factor = 2 has_completed_focus = dsa_nyk_lehmans_albany }
+"""
+reward = """
+add_political_power = -50
+add_to_variable = { var = dsa_mv_civil_rights value = 10 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+add_stability = 0.02
+"""
+
+[[focus]]
+id = "dsa_nyk_shelve_the_report"
+name = "Shelve the Report"
+desc = "It is the city's report, and the city does not want it. Leave it in the drawer and let the Amsterdam News print what it likes. The trouble is put off; it is not ended."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 19
+y = 2
+requires = ["dsa_nyk_harlem_commission"]
+exclusive = ["dsa_nyk_publish_the_report"]
+filters = ["POLITICAL"]
+ai = 8
+reward = """
+add_political_power = 50
+add_ideas = dsa_nyk_shelved_report_spirit
+country_event = { id = dsa_nyk.3 days = 365 }
+custom_effect_tooltip = dsa_tt_nyk_harlem_again
+"""
+
+[[focus]]
+id = "dsa_nyk_jobs_in_harlem"
+name = "Jobs in Harlem"
+desc = "The report said the want of work was the root of all the rest. A fair-employment law, with inspectors and fines, for every employer who sells to Harlem and every utility that bills it."
+icon = "GFX_goal_generic_consumer_goods"
+x = 18
+y = 3
+requires_any = ["dsa_nyk_publish_the_report", "dsa_nyk_shelve_the_report"]
+filters = ["STABILITY", "MANPOWER"]
+ai = 8
+reward = """
+add_political_power = -75
+add_ideas = dsa_nyk_fair_employment_spirit
+"""
+
+[[focus]]
+id = "dsa_nyk_city_question"
+name = "The City Question"
+desc = "In 1861 Mayor Fernando Wood proposed that New York City leave the state and the Union and trade with whom it pleased as a free city. Nobody took him seriously then. La Guardia's men are not proposing it now, but they have noticed that the city pays most of the state's taxes."
+icon = "GFX_goal_generic_neutrality_focus"
+x = 22
+y = 1
+requires = ["dsa_nyk_albany_and_city_hall"]
+filters = ["POLITICAL"]
+ai = 10
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_nyk_charter_for_the_city"
+name = "A Charter for the City"
+desc = "A new charter, agreed between Albany and City Hall: the city keeps its taxes and its police, the state keeps the courts and the Guard, and neither can rewrite the other's laws without a vote of both. Two capitals, one state."
+icon = "GFX_goal_generic_improve_relations"
+x = 21
+y = 2
+requires = ["dsa_nyk_city_question"]
+exclusive = ["dsa_nyk_assemblys_terms"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 10
+reward = """
+add_political_power = -75
+add_stability = 0.05
+"""
+
+[[focus]]
+id = "dsa_nyk_assemblys_terms"
+name = "The Assembly's Terms"
+desc = "The upstate Assembly passes the bills it always wanted: the city's police under a state commissioner, its budget under the state comptroller, its home rule suspended for the emergency. Albany governs New York City now. The city has not forgotten Fernando Wood."
+icon = "GFX_goal_generic_fortify_city"
+x = 23
+y = 2
+requires = ["dsa_nyk_city_question"]
+exclusive = ["dsa_nyk_charter_for_the_city"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_political_power = 50
+add_ideas = dsa_nyk_city_disarmed_spirit
+country_event = { id = dsa_nyk.4 days = 30 }
+custom_effect_tooltip = dsa_tt_nyk_free_city
+"""
+
+[[focus]]
+id = "dsa_nyk_fair_apportionment"
+name = "Fair Apportionment"
+desc = "Redraw the districts so that a vote in Brooklyn counts for as much as a vote in Chenango County. The upstate Republicans call it the city's revenge; the city calls it arithmetic."
+icon = "GFX_focus_ARG_alvears_democracy"
+x = 21
+y = 3
+requires = ["dsa_nyk_charter_for_the_city"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 8
+reward = """
+add_popularity = { ideology = democratic popularity = 0.05 }
+add_stability = 0.03
+"""
+
+# ============================================================== THE AUTHORITIES ====
+
+[[focus]]
+id = "dsa_nyk_parks_commissioner"
+name = "The Parks Commissioner"
+desc = "Robert Moses has never won an election and runs the state's parks, the city's parks and the Triborough Bridge Authority at the same time. Give him the money and he will build; give him an obstacle and he will build around it, or through it."
+icon = "GFX_goal_generic_construction"
+x = 26
+y = 3
+requires = ["dsa_public_works"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+dsa_nyk_robert_moses_arrives = yes
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_nyk_triborough"
+name = "The Triborough Authority"
+desc = "The bridge joining Manhattan, Queens and the Bronx was half built when the Union's money stopped. The Authority sells its own bonds against the tolls and finishes it."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 25
+y = 4
+requires = ["dsa_nyk_parks_commissioner"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+if = {
+	limit = { 1151 = { is_owned_and_controlled_by = ROOT } }
+	1151 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_nyk_parkways"
+name = "The Parkways"
+desc = "Four-lane roads without a crossing or a shop front, from the city line up the Hudson and out to the Long Island beaches. They were built for Sunday drivers; trucks and troop columns can use them too."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 27
+y = 4
+requires = ["dsa_nyk_parks_commissioner"]
+filters = ["INDUSTRY"]
+ai = 8
+reward = """
+if = {
+	limit = { 358 = { is_owned_and_controlled_by = ROOT } }
+	358 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_nyk_state_parks"
+name = "The State Parks"
+desc = "The beaches and parks of Long Island are the one thing the state built in the slump that every New Yorker has used."
+icon = "GFX_goal_generic_consumer_goods"
+x = 26
+y = 5
+requires = ["dsa_nyk_triborough", "dsa_nyk_parkways"]
+filters = ["STABILITY"]
+ai = 8
+reward = "add_stability = 0.03"
+
+# ============================================================== THE BANK OF THE CONTINENT ====
+
+[[focus]]
+id = "dsa_nyk_vaults_on_liberty_street"
+name = "The Vaults on Liberty Street"
+desc = "Under Liberty Street, in the vaults of the Federal Reserve Bank of New York, lies the gold that the Union defended until it had nothing else. The Reserve's governors answer to no one now. The state's bank examiners go down with the keys."
+icon = "GFX_focus_GER_the_swiss_gold"
+x = 46
+y = 3
+requires = ["dsa_charter_a_state_bank"]
+filters = ["POLITICAL", "INTERNATIONAL_TRADE"]
+ai = 15
+reward = """
+add_political_power = 150
+add_ideas = dsa_nyk_gold_in_the_vaults_spirit
+if = {
+	limit = { country_exists = FED }
+	FED = { add_opinion_modifier = { target = ROOT modifier = dsa_nyk_gold_seized } }
+}
+"""
+
+[[focus]]
+id = "dsa_nyk_clearing_house_settlement"
+name = "The Clearing House Settlement"
+desc = "The scrip Lehman's emergency law authorised in March 1933 was meant to last a week. Redeem it at par against the Liberty Street gold, and let foreign houses take a New York note without a discount."
+icon = "GFX_focus_CHL_strengthen_the_central_bank"
+x = 45
+y = 4
+requires = ["dsa_nyk_vaults_on_liberty_street"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 10
+reward = "add_stability = 0.03"
+
+[[focus]]
+id = "dsa_nyk_pay_the_depositors"
+name = "Pay the Depositors"
+desc = "When the Bank of United States failed in December 1930 it froze the savings of several hundred thousand people. Pay them out of the gold, and the city will remember who did."
+icon = "GFX_goal_generic_consumer_goods"
+x = 47
+y = 4
+requires = ["dsa_nyk_vaults_on_liberty_street"]
+filters = ["STABILITY"]
+ai = 8
+reward = """
+add_political_power = -100
+add_stability = 0.05
+"""
+
+[[focus]]
+id = "dsa_nyk_reopen_the_exchange"
+name = "Reopen the Exchange"
+desc = "The Stock Exchange has traded only state bonds and scrip since the Union fell. Open the floor to every state's paper and every state's companies, and make Wall Street the exchange of the continent again."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 49
+y = 4
+requires = ["dsa_nyk_vaults_on_liberty_street"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 10
+reward = """
+add_political_power = 100
+every_country = {
+	limit = { OR = { tag = NJE tag = CNT tag = PEN tag = MAS tag = VMT } }
+	add_opinion_modifier = { target = ROOT modifier = dsa_nyk_exchange }
+}
+"""
+
+[[focus]]
+id = "dsa_nyk_lend_to_the_states"
+name = "Lend to the States"
+desc = "Every state needs money it cannot print fast enough. New York's banks lend it, against the states' own bonds, to the governments that stand with New York."
+icon = "GFX_goal_generic_trade"
+x = 49
+y = 5
+requires = ["dsa_nyk_reopen_the_exchange"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 10
+reward = """
+add_political_power = 50
+every_country = {
+	limit = { is_in_faction_with = ROOT NOT = { tag = ROOT } }
+	add_opinion_modifier = { target = ROOT modifier = dsa_nyk_lending }
+}
+custom_effect_tooltip = dsa_tt_nyk_members_opinion
+"""
+
+# ============================================================== THE ARSENAL ON THE HUDSON ====
+
+[[focus]]
+id = "dsa_nyk_navy_yard"
+name = "The Navy Yard"
+desc = "The New York Navy Yard in Brooklyn has four thousand men, two building ways and dry docks that can take a battleship. The Union's orders stopped; the state's begin."
+icon = "GFX_goal_generic_construct_naval_dockyard"
+x = 51
+y = 4
+requires = ["dsa_reopen_the_mills"]
+filters = ["INDUSTRY", "NAVY_XP"]
+ai = 15
+reward = """
+if = {
+	limit = { 1151 = { is_owned_and_controlled_by = ROOT } }
+	1151 = { add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+}
+navy_experience = 10
+"""
+
+[[focus]]
+id = "dsa_nyk_hull_on_the_ways"
+name = "The Hull on the Ways"
+desc = "A light cruiser was laid down at the yard in March 1935 for a Navy that no longer exists. Her frames stand on the ways, half plated. Finish her, and learn from her."
+icon = "GFX_goal_generic_navy_cruiser"
+x = 51
+y = 5
+requires = ["dsa_nyk_navy_yard"]
+filters = ["RESEARCH", "NAVY_XP"]
+ai = 10
+reward = """
+add_tech_bonus = { name = dsa_nyk_hull_on_the_ways bonus = 1.0 uses = 1 category = naval_equipment }
+navy_experience = 25
+"""
+
+[[focus]]
+id = "dsa_nyk_grumman"
+name = "Grumman at Bethpage"
+desc = "Leroy Grumman's company on Long Island has built the Navy's carrier fighters since 1931, and has a monoplane fighter on the drawing board."
+icon = "GFX_goal_generic_air_fighter"
+x = 53
+y = 4
+requires = ["dsa_state_university_research"]
+filters = ["RESEARCH"]
+ai = 10
+reward = "add_tech_bonus = { name = dsa_nyk_grumman bonus = 1.0 uses = 1 category = naval_air }"
+
+[[focus]]
+id = "dsa_nyk_seversky"
+name = "Seversky at Farmingdale"
+desc = "Alexander de Seversky, a Russian emigre pilot, founded his company at Farmingdale in 1931. Its P-35 flew last year and is the most modern pursuit plane on the continent, and he has opinions about what air power will do to cities."
+icon = "GFX_goal_generic_air_fighter"
+x = 55
+y = 4
+requires = ["dsa_state_university_research"]
+filters = ["RESEARCH"]
+ai = 10
+reward = "add_tech_bonus = { name = dsa_nyk_seversky bonus = 1.0 uses = 1 category = light_fighter }"
+
+[[focus]]
+id = "dsa_nyk_curtiss_and_bell"
+name = "Curtiss and Bell"
+desc = "Curtiss-Wright had its first headquarters at Buffalo, and Lawrence Bell founded his own company there in July 1935. Buffalo has the engineers, the field and the winters to test them in."
+icon = "GFX_focus_generic_aircraft_production"
+x = 55
+y = 5
+requires = ["dsa_nyk_seversky"]
+filters = ["AIR_XP"]
+ai = 10
+reward = """
+air_experience = 15
+if = {
+	limit = { 1153 = { is_owned_and_controlled_by = ROOT } }
+	1153 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_nyk_schenectady_works"
+name = "The Schenectady Works"
+desc = "General Electric's research laboratory at Schenectady has more doctors of science than most universities, and the works beside it build the turbines and the radios."
+icon = "GFX_focus_generic_radio_communication"
+x = 57
+y = 4
+requires = ["dsa_state_university_research"]
+filters = ["RESEARCH"]
+ai = 10
+reward = "add_tech_bonus = { name = dsa_nyk_schenectady bonus = 1.0 uses = 1 category = electronics }"
+
+[[focus]]
+id = "dsa_nyk_watervliet_arsenal"
+name = "The Watervliet Arsenal"
+desc = "The Army bored its cannon at the Watervliet Arsenal, across the Hudson from Troy. The machinists are still there, and so are the lathes."
+icon = "GFX_goal_generic_army_artillery"
+x = 59
+y = 4
+requires = ["dsa_reopen_the_mills"]
+filters = ["RESEARCH"]
+ai = 10
+reward = "add_tech_bonus = { name = dsa_nyk_watervliet bonus = 1.0 uses = 1 category = artillery }"
+
+[[focus]]
+id = "dsa_nyk_remington_at_ilion"
+name = "Remington at Ilion"
+desc = "Remington has made rifles at Ilion in the Mohawk Valley for generations. Its order books are thin and its toolroom is the best in the state."
+icon = "GFX_goal_generic_small_arms"
+x = 59
+y = 5
+requires = ["dsa_nyk_watervliet_arsenal"]
+filters = ["RESEARCH"]
+ai = 10
+reward = "add_tech_bonus = { name = dsa_nyk_remington bonus = 1.0 uses = 1 category = infantry_weapons }"
+
+[[focus]]
+id = "dsa_nyk_lackawanna_mills"
+name = "The Lackawanna Mills"
+desc = "Bethlehem's mill at Lackawanna and Republic's at Buffalo stand on the lake where the ore boats unload. Light the cold furnaces."
+icon = "GFX_focus_IRQ_found_the_state_company_for_iron_and_steel"
+x = 61
+y = 4
+requires = ["dsa_reopen_the_mills"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+if = {
+	limit = { 1153 = { is_owned_and_controlled_by = ROOT } }
+	1153 = { add_resource = { type = steel amount = 4 } }
+}
+"""
+
+# ============================================================== THE EMPIRE GUARD ====
+
+[[focus]]
+id = "dsa_nyk_haskells_division"
+name = "Haskell's Division"
+desc = "William Haskell ran the relief missions to Armenia and to Soviet Russia after the war, and has commanded the 27th Division since 1926. He knows more about moving supplies to hungry people than any general alive, and New York has a great many hungry people."
+icon = "GFX_goal_generic_allies_build_infantry"
+x = 76
+y = 1
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["ARMY_XP"]
+ai = 15
+reward = """
+army_experience = 15
+add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 producer = NYK }
+"""
+
+[[focus]]
+id = "dsa_nyk_harbour_forts"
+name = "The Harbour Forts"
+desc = "Fort Hamilton and Fort Wadsworth face each other across the Narrows, and Fort Jay holds Governors Island. Their guns are old; put new ones on the old emplacements."
+icon = "GFX_goal_generic_fortify_city"
+x = 76
+y = 2
+requires = ["dsa_nyk_haskells_division"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = """
+if = {
+	limit = { 1151 = { is_owned_and_controlled_by = ROOT } }
+	1151 = { add_building_construction = { type = coastal_bunker level = 2 province = 3878 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_nyk_harlem_hellfighters"
+name = "The Harlem Hellfighters"
+desc = "The Harlem Hellfighters have a new armory at 142nd Street and Fifth Avenue, and a city that still will not hire them. Open the Guard's other regiments to Harlem, and give the 369th a colonel of its own."
+icon = "GFX_focus_BRA_national_guard"
+x = 76
+y = 3
+requires = ["dsa_nyk_harbour_forts", "dsa_nyk_publish_the_report"]
+filters = ["MANPOWER"]
+ai = 10
+reward = """
+add_manpower = 2000
+add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_nyk_west_point"
+name = "West Point"
+desc = "The Military Academy sits on its bluff above the Hudson with its corps of cadets and its professors, and New York's Guard holds the road to it. The Union trained its officers here; the state can train its own."
+icon = "GFX_goal_generic_army_doctrines"
+x = 78
+y = 1
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = "army_experience = 25"
+
+[[focus]]
+id = "dsa_nyk_governors_island"
+name = "Governors Island"
+desc = "First Army's headquarters on Governors Island has the staff, the files and the plans for the defence of the whole northeast. Its officers have not been paid since the autumn."
+icon = "GFX_goal_generic_position_armies"
+x = 78
+y = 2
+requires = ["dsa_recruit_the_regulars"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = "army_experience = 15"
+
+[[focus]]
+id = "dsa_nyk_mitchel_field"
+name = "Mitchel Field"
+desc = "The 9th Bombardment Group at Mitchel Field on Long Island was the air defence of the whole east coast, and is now the air force of one state. Its Keystones are old; the new Martins are promised."
+icon = "GFX_goal_generic_air_bomber"
+x = 80
+y = 1
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["AIR_XP"]
+ai = 15
+reward = """
+air_experience = 25
+if = {
+	limit = { 1151 = { is_owned_and_controlled_by = ROOT } }
+	1151 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_nyk_air_defence_of_the_coast"
+name = "Air Defence of the Coast"
+desc = "Guns on the roofs of the armouries and searchlights on the harbour forts. A city of seven million cannot be defended from the air, but it can make a bomber's crew think twice."
+icon = "GFX_goal_generic_radar"
+x = 80
+y = 2
+requires = ["dsa_nyk_mitchel_field"]
+filters = ["AIR_XP"]
+ai = 8
+reward = """
+air_experience = 10
+if = {
+	limit = { 1151 = { is_owned_and_controlled_by = ROOT } }
+	1151 = { add_building_construction = { type = anti_air_building level = 2 instant_build = yes } }
+}
+"""
+
+# ============================================================== THE PORT OF NEW YORK ====
+
+[[focus]]
+id = "dsa_nyk_harbour_compact"
+name = "A Harbour Compact"
+desc = "The Port of New York Authority was a compact between two states before it was anything else. Offer Trenton the same bargain again: one authority for the whole harbour, piers on both shores and no tolls between them."
+icon = "GFX_goal_generic_improve_relations"
+x = 100
+y = 1
+requires = ["dsa_a_sovereign_state"]
+exclusive = ["dsa_nyk_whole_harbour"]
+filters = ["POLITICAL"]
+available = "country_exists = NJE"
+ai = 15
+reward = """
+NJE = { country_event = { id = dsa_nyk.5 days = 1 } }
+custom_effect_tooltip = dsa_tt_nyk_offer_nje
+"""
+
+[[focus]]
+id = "dsa_nyk_whole_harbour"
+name = "The Whole Harbour"
+desc = "Half the port's railway terminals stand on the Jersey shore. The harbour is one port, and New York means to hold all of it."
+icon = "GFX_goal_generic_more_territorial_claims"
+x = 102
+y = 1
+requires = ["dsa_a_sovereign_state"]
+exclusive = ["dsa_nyk_harbour_compact"]
+filters = ["WAR_SUPPORT"]
+ai = 5
+reward = """
+add_war_support = 0.03
+if = {
+	limit = { country_exists = NJE }
+	NJE = { add_opinion_modifier = { target = ROOT modifier = dsa_nyk_jersey_shore_claim } }
+}
+custom_effect_tooltip = dsa_tt_nyk_disputes
+"""
+
+[[focus]]
+id = "dsa_nyk_niagara_power"
+name = "Niagara Power"
+desc = "The falls turn turbines on both banks of the river, and Ontario has always wanted to share the water with someone who could pay. Albany can."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 104
+y = 1
+requires = ["dsa_a_sovereign_state"]
+filters = ["INTERNATIONAL_TRADE"]
+available = "country_exists = CAN"
+ai = 10
+reward = """
+CAN = { add_opinion_modifier = { target = ROOT modifier = dsa_nyk_niagara } }
+if = {
+	limit = { 1153 = { is_owned_and_controlled_by = ROOT } }
+	1153 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_nyk_connecticut_customs_union"
+name = "A Customs Union with Connecticut"
+desc = "Fairfield County commutes to Grand Central every morning. Offer Hartford what Boston cannot: no customs posts on the Post Road, and the New York market for every Connecticut mill."
+icon = "GFX_goal_generic_trade"
+x = 100
+y = 2
+requires = ["dsa_convene_the_conference"]
+filters = ["INTERNATIONAL_TRADE"]
+available = "country_exists = CNT"
+ai = 10
+reward = "CNT = { add_opinion_modifier = { target = ROOT modifier = dsa_nyk_connecticut } }"
