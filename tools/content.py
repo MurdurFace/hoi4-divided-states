@@ -685,6 +685,8 @@ class Content:
         history.build(self)
         import washington
         washington.build(self)
+        import installations
+        installations.build(self)
         self.build_focus_trees()
         self.check_starting_spirits()
         if self.loc:

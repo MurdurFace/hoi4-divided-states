@@ -120,6 +120,10 @@ movements and the balance questions moved from 0.8, and the last four governor p
   machine politics, inherited federal installations), so other states gain them too.
 - An observer run with the two largest states on their own trees, to check that no tier 1 state runs away.
 
+**Status:** Pennsylvania's tree ([design/PEN_tree.md](design/PEN_tree.md)) and the inherited federal installations
+([design/installations.md](design/installations.md)) are built on `claude/dev-0-10-pen-tree-001829`, not yet merged
+or tested in game.
+
 ## 0.11: the Great Lakes
 
 - **Illinois's and Michigan's trees**: Chicago and downstate, the Black Legion, the auto plants, the Upper

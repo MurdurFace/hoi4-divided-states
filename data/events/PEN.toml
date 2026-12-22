@@ -1,0 +1,500 @@
+# Events for the Pennsylvania focus tree (data/focus/PEN.toml; docs/design/PEN_tree.md section 4). FROM is the country
+# that sent the event. Six historical events are dated from game start; the flood, the Steel Committee and Johnstown
+# were moved here from the history library (data/history/PEN.toml, numbers 1 to 3), and the Turnpike (number 5) is now
+# fired by The Turnpike Commission. Offers go to another nation, whose player always decides; ai_chance only steers the
+# AI. Movement strengths are the variables dsa_mv_<id> (docs/design/movements.md).
+
+namespace = "dsa_pen"
+
+[[on_action]]
+hook = "on_startup"
+effect = """
+if = {
+	limit = { country_exists = PEN }
+	PEN = {
+		country_event = { id = dsa_pen.1 days = 9 }
+		country_event = { id = dsa_pen.2 days = 33 }
+		country_event = { id = dsa_pen.3 days = 76 }
+		country_event = { id = dsa_pen.4 days = 168 }
+		country_event = { id = dsa_pen.5 days = 307 }
+		country_event = { id = dsa_pen.6 days = 535 }
+		country_event = { id = dsa_pen.9 days = 1633 }
+	}
+}
+"""
+
+# ---- The keys to League Island: 10 January 1936 (PEN sections 4 and 10, event 4; sources 35, 36) ----
+
+[[event]]
+n = 1
+title = "The Keys to League Island"
+desc = "The commandant of the Navy Yard has come to Harrisburg with the keys. Four thousand men have worked a month without pay to keep the destroyers Shaw and Cassin at the fitting-out pier and the cruisers Philadelphia and Wichita on the ways. He asks who pays them now. New York and Norfolk are already offering the best of them work."
+picture = "GFX_report_event_generic_factory"
+
+[[event.option]]
+name = "Take over the yard and its payroll."
+ai_chance = 60
+effect = """
+add_political_power = -50
+custom_effect_tooltip = dsa_tt_fi_open_philadelphia_navy_yard
+hidden_effect = { dsa_fi_open_philadelphia_navy_yard = yes }
+"""
+
+[[event.option]]
+name = "A caretaker crew, until we can pay."
+ai_chance = 30
+effect = "add_political_power = 25"
+
+[[event.option]]
+name = "Pay off the men. Let New York and Norfolk have them."
+ai_chance = 10
+effect = """
+add_political_power = 50
+add_stability = -0.02
+every_country = {
+	limit = { OR = { tag = NYK tag = VIR } }
+	navy_experience = 10
+}
+"""
+
+# ---- The Senate says no: early 1936 (PEN sections 5 and 10, event 2; sources 5, 8) ----
+
+[[event]]
+n = 2
+title = "The Senate Says No"
+desc = "For the fourth time since the session opened, the Senate has voted down the governor's relief tax, thirty-one Republicans against nineteen Democrats. The counties' relief money runs out at the end of the month. There is no Washington to send for more."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Borrow against the state scrip and keep the rolls open."
+ai_chance = 50
+effect = """
+add_political_power = -50
+add_stability = 0.03
+"""
+
+[[event.option]]
+name = "Cut the rolls to what the old taxes will bear."
+ai_chance = 20
+effect = """
+add_political_power = 25
+add_stability = -0.05
+add_popularity = { ideology = communism popularity = 0.02 }
+"""
+
+[[event.option]]
+name = "Take it to the people: name every senator who voted no."
+ai_chance = 30
+effect = """
+add_political_power = -25
+add_popularity = { ideology = democratic popularity = 0.03 }
+"""
+
+# ---- The St. Patrick's Day flood: 17 March 1936 (moved from data/history/PEN.toml number 1; sources 59, 52, 12, 16) ----
+
+[[event]]
+n = 3
+title = "The St. Patrick's Day Flood"
+desc = "The rivers at Pittsburgh have crested at about forty-six feet, twenty-one feet above flood stage, and most of the downtown is under water. At least sixty-nine are dead in the west, forty-five of them in Pittsburgh. The power is out, about sixty thousand steelworkers are idle, and Johnstown, Harrisburg and the Susquehanna towns are flooded too. The damage is put at 150 to 250 million dollars, and there is no one to send the bill to."
+picture = "GFX_report_event_generic_ruins"
+
+[[event.option]]
+name = "Call out the whole 28th Division and the cavalry. The state rebuilds."
+ai_chance = 60
+effect = """
+add_political_power = -60
+add_stability = 0.02
+1149 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+"""
+
+[[event.option]]
+name = "The Guard for the rescue; the cities and the companies for the rebuilding."
+ai_chance = 40
+effect = """
+add_stability = -0.04
+add_political_power = 15
+custom_effect_tooltip = dsa_tt_pen_iu_up3
+hidden_effect = {
+	add_to_variable = { var = dsa_mv_industrial_unions value = 3 }
+	clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+	dsa_movements_update_drift = yes
+}
+"""
+
+# ---- The Steel Workers Organizing Committee: 17 June 1936 (moved from data/history/PEN.toml number 2; sources 10, 25) ----
+
+[[event]]
+n = 4
+title = "The Committee Comes to Steel"
+desc = "At Pittsburgh, Philip Murray of the miners' union has opened the campaign of a new Steel Workers Organizing Committee. Its organisers are headed for the mill towns, Aliquippa, Duquesne, Homestead and Johnstown, where the companies own the houses, the stores and, by long custom, the police. The steel men ask whether the state will let their organisers in."
+picture = "GFX_report_event_worker_protests"
+trigger = "NOT = { has_government = communism }"
+
+[[event.option]]
+name = "Every citizen may organise. The state police will see they can."
+ai_chance = 55
+effect = """
+add_political_power = -40
+custom_effect_tooltip = dsa_tt_pen_steel_open
+hidden_effect = {
+	add_to_variable = { var = dsa_mv_industrial_unions value = 6 }
+	clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+	add_to_variable = { var = dsa_mv_business_federation value = -4 }
+	clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+	dsa_movements_update_drift = yes
+}
+"""
+
+[[event.option]]
+name = "The mill towns are the companies' business."
+ai_chance = """
+base = 45
+modifier = { factor = 3 has_government = neutrality }
+"""
+effect = """
+add_stability = -0.02
+custom_effect_tooltip = dsa_tt_pen_steel_shut
+hidden_effect = {
+	add_to_variable = { var = dsa_mv_industrial_unions value = -3 }
+	clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+	add_to_variable = { var = dsa_mv_communist_left value = 3 }
+	clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+	add_to_variable = { var = dsa_mv_business_federation value = 3 }
+	clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+	dsa_movements_update_drift = yes
+}
+"""
+
+# ---- The November election: 3 November 1936 (PEN sections 6 and 10, event 2; sources 72, 5) ----
+
+[[event]]
+n = 5
+title = "The November Election"
+desc = "Every seat in the House and half the Senate are on the ballot, and the governor has campaigned on one promise: a legislature that will pass his programme. The Old Guard has spent Pew's money in every county where a Republican senator might fall. The returns are coming in from the mill towns."
+picture = "GFX_report_event_election_vote"
+trigger = "has_government = democratic"
+
+[[event.option]]
+name = "The Democrats take the Senate, thirty-four to sixteen."
+ai_chance = """
+base = 80
+modifier = { factor = 0.5 democratic < 0.5 }
+"""
+effect = """
+set_country_flag = dsa_pen_senate_won
+if = {
+	limit = { has_idea = dsa_pen_deadlock_at_harrisburg_spirit }
+	remove_ideas = dsa_pen_deadlock_at_harrisburg_spirit
+}
+add_stability = 0.03
+"""
+
+[[event.option]]
+name = "The Old Guard holds the Senate."
+ai_chance = """
+base = 20
+modifier = { factor = 2 democratic < 0.5 }
+"""
+effect = """
+set_country_flag = dsa_pen_old_guard_holds
+add_stability = -0.03
+add_popularity = { ideology = neutrality popularity = 0.05 }
+"""
+
+# ---- The mill gates at Johnstown: 19 June 1937 (moved from data/history/PEN.toml number 3; sources 61, 80) ----
+
+[[event]]
+n = 6
+title = "The Mill Gates at Johnstown"
+desc = "The steel strike has reached Johnstown, where Bethlehem's Cambria works is the town. The governor asked Eugene Grace of Bethlehem to shut the plant until tempers cool, and Grace has refused. The strikers hold the gates, the company means to keep working, and both sides look to Harrisburg."
+picture = "GFX_report_event_generic_strike"
+trigger = "NOT = { has_government = communism }"
+
+[[event.option]]
+name = "The settlement holds: Bethlehem signs, as US Steel did."
+trigger = "has_idea = dsa_pen_steel_settlement_spirit"
+ai_chance = 90
+effect = "add_stability = 0.03"
+
+[[event.option]]
+name = "Martial law. The State Police close the works until it is settled."
+trigger = "NOT = { has_idea = dsa_pen_steel_settlement_spirit }"
+ai_chance = """
+base = 50
+modifier = { factor = 0.3 has_idea = dsa_pen_company_peace_spirit }
+"""
+effect = """
+if = {
+	limit = { has_country_flag = dsa_pen_motor_police }
+	add_political_power = -25
+}
+else = { add_political_power = -50 }
+add_stability = -0.02
+custom_effect_tooltip = dsa_tt_pen_johnstown_closed
+hidden_effect = {
+	add_to_variable = { var = dsa_mv_industrial_unions value = 4 }
+	clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+	add_to_variable = { var = dsa_mv_business_federation value = -5 }
+	clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+	dsa_movements_update_drift = yes
+}
+"""
+
+[[event.option]]
+name = "Keep the works open under guard."
+trigger = "NOT = { has_idea = dsa_pen_steel_settlement_spirit }"
+ai_chance = """
+base = 50
+modifier = { factor = 3 has_idea = dsa_pen_company_peace_spirit }
+"""
+effect = """
+add_stability = -0.03
+custom_effect_tooltip = dsa_tt_pen_johnstown_open
+hidden_effect = {
+	add_to_variable = { var = dsa_mv_industrial_unions value = -4 }
+	clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+	add_to_variable = { var = dsa_mv_communist_left value = 4 }
+	clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+	add_to_variable = { var = dsa_mv_business_federation value = 3 }
+	clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+	dsa_movements_update_drift = yes
+}
+"""
+
+# ---- A visitor at Newtown Square: from the focus (PEN section 10, branch 3 and event 3; sources 18, 19) ----
+
+[[event]]
+n = 7
+title = "A Visitor at Newtown Square"
+desc = "Two gentlemen from Philadelphia sat in General Butler's parlour for an hour. Their principals, they said, would put up the money; the veterans would follow the general; the Commonwealth needs a firm hand, and the Senate would not stand in his way. Butler heard them out, and has sent word to Harrisburg of what he means to do."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "He goes to the newspapers with every name."
+ai_chance = 70
+effect = """
+set_country_flag = dsa_pen_butler_exposed
+add_popularity = { ideology = democratic popularity = 0.05 }
+add_political_power = 50
+custom_effect_tooltip = dsa_tt_pen_bf_down10
+hidden_effect = {
+	add_to_variable = { var = dsa_mv_business_federation value = -10 }
+	clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+	dsa_movements_update_drift = yes
+}
+"""
+
+[[event.option]]
+name = "He accepts, for two years and not a day more, and on his own terms."
+ai_chance = """
+base = 10
+modifier = { factor = 3 has_stability < 0.4 }
+"""
+effect = """
+set_country_flag = dsa_pen_butler_protector
+set_politics = { ruling_party = neutrality elections_allowed = no }
+promote_character = dsa_pen_smedley_butler
+if = {
+	limit = { has_idea = dsa_pen_deadlock_at_harrisburg_spirit }
+	remove_ideas = dsa_pen_deadlock_at_harrisburg_spirit
+}
+add_ideas = dsa_pen_provisional_commonwealth_spirit
+country_event = { id = dsa_pen.8 days = 730 }
+custom_effect_tooltip = dsa_tt_pen_protector
+"""
+
+[[event.option]]
+name = "He shows them the door. They will look for a lesser man."
+ai_chance = 20
+effect = """
+set_country_flag = dsa_pen_butler_refused
+add_popularity = { ideology = fascism popularity = 0.05 }
+custom_effect_tooltip = dsa_tt_pen_fr5
+hidden_effect = {
+	add_to_variable = { var = dsa_mv_far_right value = 5 }
+	clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+	dsa_movements_update_drift = yes
+}
+"""
+
+# ---- The protectorate ends: two years after Butler takes power (invented; PEN section 10, branch 3) ----
+
+[[event]]
+n = 8
+title = "The Protectorate Ends"
+desc = "Two years ago General Butler took the Commonwealth in trust and set the day he would hand it back. The day has come. The Guard's officers ask him to stay another year; he has already had the ballots printed."
+picture = "GFX_report_event_election_vote"
+trigger = "has_country_flag = dsa_pen_butler_protector"
+
+[[event.option]]
+name = "Elections, as he promised."
+ai_chance = 80
+effect = """
+clr_country_flag = dsa_pen_butler_protector
+remove_ideas = dsa_pen_provisional_commonwealth_spirit
+set_politics = { ruling_party = democratic elections_allowed = yes }
+add_stability = 0.05
+"""
+
+[[event.option]]
+name = "One more year, while the Guard asks it."
+trigger = "NOT = { has_country_flag = dsa_pen_protector_extended }"
+ai_chance = 20
+effect = """
+set_country_flag = dsa_pen_protector_extended
+add_stability = -0.05
+add_political_power = 50
+country_event = { id = dsa_pen.8 days = 365 }
+"""
+
+# ---- The general is dead: 21 June 1940 (PEN sections 2 and 6; source 18) ----
+
+[[event]]
+n = 9
+title = "The General Is Dead"
+desc = "Smedley Butler has died at the Naval Hospital in Philadelphia, at fifty-eight. He was twice awarded the Medal of Honor, and twice refused the men who wanted him to rule. The Marines' old men are coming to Philadelphia from every state, whatever flag their states fly now."
+picture = "GFX_report_event_generic_funeral"
+trigger = "has_character = dsa_pen_smedley_butler"
+
+[[event.option]]
+name = "A state funeral at Philadelphia."
+ai_chance = 50
+effect = """
+add_political_power = -25
+add_stability = 0.03
+if = {
+	limit = { has_country_flag = dsa_pen_butler_protector }
+	clr_country_flag = dsa_pen_butler_protector
+	remove_ideas = dsa_pen_provisional_commonwealth_spirit
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+}
+custom_effect_tooltip = dsa_tt_pen_butler_dies
+retire_character = dsa_pen_smedley_butler
+"""
+
+[[event.option]]
+name = "A Quaker burial at West Chester, as the family asks."
+ai_chance = 50
+effect = """
+add_stability = 0.01
+if = {
+	limit = { has_country_flag = dsa_pen_butler_protector }
+	clr_country_flag = dsa_pen_butler_protector
+	remove_ideas = dsa_pen_provisional_commonwealth_spirit
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+}
+custom_effect_tooltip = dsa_tt_pen_butler_dies
+retire_character = dsa_pen_smedley_butler
+"""
+
+# ---- The Turnpike opens: three years after the focus (moved from data/history/PEN.toml number 5; source 62) ----
+
+[[event]]
+n = 10
+title = "The Turnpike Opens"
+desc = "The Pennsylvania Turnpike is open from Irwin to Carlisle, through the Alleghenies by the tunnels of the South Pennsylvania Railroad, abandoned since the 1880s. The hauliers and the Guard both have plans for it. The Commission asks how it is to be paid for."
+picture = "GFX_report_event_generic_construction_site"
+
+[[event.option]]
+name = "Tolls, until the bonds are paid off."
+ai_chance = 50
+effect = """
+add_political_power = 25
+add_stability = -0.01
+"""
+
+[[event.option]]
+name = "Free to all, and extend it east and west."
+ai_chance = 50
+effect = """
+add_political_power = -50
+1149 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+"""
+
+# ---- Offers ----
+
+[[event]]
+n = 11
+title = "Pennsylvania Proposes a Delaware River Compact"
+desc = "Harrisburg proposes a compact for the river: one port authority from Trenton to the capes, one dredged channel, the bridges open to all three states, and a pledge that no Guard crosses the water while the compact lasts. Pennsylvania undertakes to press no claim on the Lower Counties."
+picture = "GFX_report_event_generic_sign_treaty3"
+
+[[event.option]]
+name = "Sign the compact."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 60
+modifier = { factor = 1.5 has_country_flag = dsa_agenda_survive }
+modifier = { factor = 0.5 dsa_ideology_differs_from_from = yes }
+modifier = { factor = 0.3 has_war_with = FROM }
+"""
+effect = """
+diplomatic_relation = { country = FROM relation = non_aggression_pact active = yes }
+add_opinion_modifier = { target = FROM modifier = dsa_pen_delaware_compact }
+if = {
+	limit = { tag = DEL }
+	set_global_flag = { flag = dsa_dsp_lower_delaware_settled value = 1 days = 1095 }
+}
+custom_effect_tooltip = dsa_tt_pen_compact_settles
+FROM = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_pen_delaware_compact }
+	country_event = { id = dsa_pen.13 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "The river is ours to manage as we please."
+ai_chance = 40
+effect = """
+add_war_support = 0.02
+FROM = { country_event = { id = dsa_pen.14 days = 1 } }
+"""
+
+[[event]]
+n = 12
+title = "Pennsylvania Proposes an Open Ohio"
+desc = "Pittsburgh's coal and steel go down the Ohio past our wharves, and Harrisburg proposes that the river stay open to every state's barges, toll-free, with a pledge that no Guard will close it."
+picture = "GFX_report_event_generic_handshake"
+
+[[event.option]]
+name = "Keep the river open."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 60
+modifier = { factor = 0.5 dsa_ideology_differs_from_from = yes }
+modifier = { factor = 0.3 has_war_with = FROM }
+"""
+effect = """
+diplomatic_relation = { country = FROM relation = non_aggression_pact active = yes }
+add_opinion_modifier = { target = FROM modifier = dsa_pen_ohio_coal }
+FROM = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_pen_ohio_coal }
+	country_event = { id = dsa_pen.13 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "Our stretch of the river is our own."
+ai_chance = 40
+effect = """
+add_war_support = 0.02
+FROM = { country_event = { id = dsa_pen.14 days = 1 } }
+"""
+
+[[event]]
+n = 13
+title = "[From.GetNameDefCap] Agrees"
+desc = "[From.GetNameDefCap] has accepted our proposal. Our envoys have the signatures, and the newspapers have the photographs."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "Good."
+
+[[event]]
+n = 14
+title = "[From.GetNameDefCap] Refuses"
+desc = "[From.GetNameDefCap] has turned down our proposal. Its government says its interests are its own affair."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "Then we will look after ours."

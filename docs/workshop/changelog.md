@@ -2,6 +2,27 @@
 
 Paste the newest entry into the Workshop change notes box when uploading.
 
+## 0.10.0 (draft, untested)
+
+- Pennsylvania has its own tree: 74 focuses on the Keystone State in the year the federal government fell apart.
+  George Earle's Democrats face a Republican state senate that blocks the Little New Deal until an election or a
+  broken majority lets it through; Joseph Pew's manufacturers can take the state for the open shop and the tariff;
+  the Socialists of Reading and James Maurer's federation can turn the valleys into a cooperative commonwealth;
+  and the Khaki Shirts and the Bund can try their luck in the mill towns. Smedley Butler waits at Newtown Square,
+  the general who told Congress of the men who came to ask him to march on Washington, and he may be asked again.
+  The steel towns, the coal and iron police, the Equal Rights Act of 1935, the steel strike at Johnstown, the
+  turnpike, Bethlehem's armour, Baldwin's locomotives, the Guard's Keystone Division and the Delaware compacts
+  with New Jersey and the Ohio river towns each have their branch. Fourteen events, among them the November
+  election, the St. Patrick's Day flood, the mill gates at Johnstown and the visitor at Newtown Square.
+- Inherited federal installations. Seventeen navy yards, arsenals, army posts, depots and air fields left behind
+  when Washington could no longer pay for them, from the Philadelphia Navy Yard and Frankford Arsenal to Norfolk,
+  Puget Sound, Rock Island, Fort Knox and Fort Sam Houston. A state that holds one can reopen it for political
+  power and an upkeep in money and goods, for dockyard output, arsenal output, army or air experience; lay it up
+  again when the budget is short; or strip it for what it is worth, for good. The shared focus on federal
+  installations reopens every site the state holds at once.
+- Pennsylvania's historical events from 0.9 are now part of its tree: the St. Patrick's Day flood and the steel
+  organising drive fire from the tree's own events, and its real people arrive through its focuses.
+
 ## 0.9.0 (draft, untested)
 
 - Historical events for every state without a tree of its own: 245 events across 44 states, from each dossier's
