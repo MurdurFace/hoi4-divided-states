@@ -1,0 +1,266 @@
+# Inherited federal installations (docs/standards.md section 9; design: docs/design/installations.md), built by
+# tools/installations.py. The navy yards, arsenals, posts, depots and air stations each state inherited in 1936.
+#
+# Every installation starts on care and maintenance: a caretaker crew, locked gates, no cost and no use. Whoever
+# controls its state may reopen it (political power once, then its upkeep for as long as it runs, in return for what it
+# gives), lay it up again, or strip it of its stores once and for all. A running installation keeps running when its
+# state changes hands: the new controller inherits the cost and the use, as the states inherited them from the Union.
+#
+# [settings]      lay_up_days: days before an installation laid up by a nation can be reopened by it
+# [labels]        how each modifier is named in tooltips; "pct" shows the value as a percentage, "day" as a daily cost
+# [kinds.ID]      name, reopen (political power), upkeep and gives (modifiers added while running), strip (effect when
+#                 stripped) and strip_tip (what the tooltip says it gives), ai (base weight to reopen)
+# [[installation]] id, name, kind, state (the state that holds it), owner (the nation holding it in 1936, checked
+#                 against data/nations.toml), property (optional: the same site in Washington's property register,
+#                 data/washington.toml), gives (optional: replaces the kind's), desc, source
+
+[settings]
+lay_up_days = 180
+
+[labels]
+political_power_cost = { name = "Political power", style = "day" }
+consumer_goods_factor = { name = "Consumer goods", style = "pct" }
+industrial_capacity_dockyard = { name = "Dockyard output", style = "pct" }
+industrial_capacity_factory = { name = "Military factory output", style = "pct" }
+experience_gain_navy_factor = { name = "Naval experience gain", style = "pct" }
+experience_gain_army_factor = { name = "Army experience gain", style = "pct" }
+experience_gain_air_factor = { name = "Air experience gain", style = "pct" }
+air_accidents_factor = { name = "Air accident chance", style = "pct" }
+supply_consumption_factor = { name = "Army supply consumption", style = "pct" }
+
+# ------------------------------------------------------------------------------------- kinds ----
+
+[kinds.navy_yard]
+name = "Navy yard"
+reopen = 75
+upkeep = { political_power_cost = 0.10, consumer_goods_factor = 0.02 }
+gives = { industrial_capacity_dockyard = 0.10, experience_gain_navy_factor = 0.10 }
+strip = "add_political_power = 60"
+strip_tip = "The machine tools, the cranes and the stores are sold: §G+60§! political power."
+ai = 12
+
+[kinds.naval_base]
+name = "Naval base"
+reopen = 50
+upkeep = { political_power_cost = 0.08, consumer_goods_factor = 0.01 }
+gives = { experience_gain_navy_factor = 0.15 }
+strip = "add_political_power = 40"
+strip_tip = "The fuel, the stores and the harbour craft are sold: §G+40§! political power."
+ai = 8
+
+[kinds.arsenal]
+name = "Arsenal"
+reopen = 50
+upkeep = { political_power_cost = 0.05, consumer_goods_factor = 0.02 }
+gives = { industrial_capacity_factory = 0.05 }
+strip = """
+add_equipment_to_stockpile = { type = infantry_equipment amount = 1500 }
+add_equipment_to_stockpile = { type = support_equipment amount = 150 }
+"""
+strip_tip = "The magazines are emptied into the Guard's: §G1,500§! infantry equipment and §G150§! support equipment."
+ai = 12
+
+[kinds.army_post]
+name = "Army post"
+reopen = 50
+upkeep = { political_power_cost = 0.05, consumer_goods_factor = 0.01 }
+gives = { experience_gain_army_factor = 0.10 }
+strip = """
+army_experience = 10
+add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 }
+"""
+strip_tip = "The garrison's stores and men go to the Guard: §G1,000§! infantry equipment and §G10§! army experience."
+ai = 10
+
+[kinds.depot]
+name = "Depot"
+reopen = 25
+upkeep = { political_power_cost = 0.03, consumer_goods_factor = 0.01 }
+gives = { supply_consumption_factor = -0.05 }
+strip = """
+add_equipment_to_stockpile = { type = support_equipment amount = 200 }
+add_equipment_to_stockpile = { type = infantry_equipment amount = 500 }
+"""
+strip_tip = "The warehouses are emptied: §G200§! support equipment and §G500§! infantry equipment."
+ai = 8
+
+[kinds.air_station]
+name = "Air station"
+reopen = 50
+upkeep = { political_power_cost = 0.05, consumer_goods_factor = 0.01 }
+gives = { experience_gain_air_factor = 0.10, air_accidents_factor = -0.10 }
+strip = "air_experience = 15"
+strip_tip = "The pilots and mechanics go to the state air service: §G15§! air experience."
+ai = 8
+
+# ------------------------------------------------------------------------------ installations ----
+# One line of description each, in game. Sources are the state dossiers (docs/research/us/<TAG>.md) and, where the
+# site is in Washington's property register, that entry's source.
+
+[[installation]]
+id = "philadelphia_navy_yard"
+name = "The Philadelphia Navy Yard"
+kind = "navy_yard"
+state = 1148
+owner = "PEN"
+property = "philadelphia_mint"
+desc = "League Island: the headquarters of the old Fourth Naval District, the Naval Aircraft Factory beside it, and two destroyers and two cruisers on the ways."
+source = "PEN section 4: the Navy Yard at League Island, headquarters of the Fourth Naval District; Shaw and Cassin launched October 1935, Philadelphia and Wichita on the ways [PEN 35][PEN 36][PEN 39][PEN 75]"
+
+[[installation]]
+id = "frankford_arsenal"
+name = "Frankford Arsenal"
+kind = "arsenal"
+state = 1148
+owner = "PEN"
+desc = "The Army's small-arms ammunition and its fire-control and range-finding instruments, made in north-east Philadelphia."
+source = "PEN section 3: Frankford Arsenal, small-arms ammunition, fire-control and range-finding instruments [PEN 38]"
+
+[[installation]]
+id = "middletown_air_depot"
+name = "The Middletown Air Depot"
+kind = "depot"
+state = 360
+owner = "PEN"
+gives = { air_accidents_factor = -0.10, experience_gain_air_factor = 0.05 }
+desc = "The Air Corps' supply and repair depot on the Susquehanna below Harrisburg."
+source = "PEN section 4: Middletown Air Depot, Air Corps supply and repair [PEN 40]"
+
+[[installation]]
+id = "brooklyn_navy_yard"
+name = "The Brooklyn Navy Yard"
+kind = "navy_yard"
+state = 1151
+owner = "NYK"
+property = "assay_office"
+desc = "The New York Navy Yard on Wallabout Bay, the oldest of the great yards on the Atlantic coast."
+source = "data/washington.toml property assay_office (the Brooklyn Navy Yard with the Assay Office); NYK section 4"
+
+[[installation]]
+id = "boston_navy_yard"
+name = "The Boston Navy Yard"
+kind = "navy_yard"
+state = 357
+owner = "MAS"
+property = "boston_navy_yard"
+desc = "The Charlestown yard, building destroyers for a navy that no longer exists."
+source = "data/washington.toml property boston_navy_yard; NWE dossier, New England's yards"
+
+[[installation]]
+id = "norfolk_navy_yard"
+name = "The Norfolk Navy Yard"
+kind = "navy_yard"
+state = 1154
+owner = "VIR"
+property = "norfolk"
+desc = "The yard at Portsmouth with its three dry docks, and the naval operating base across the Elizabeth River."
+source = "VIR section 4: NOB and NAS Norfolk, the Norfolk Navy Yard at Portsmouth with dry docks 1, 3 and 4 in 1936 [VIR 21]; data/washington.toml property norfolk"
+
+[[installation]]
+id = "langley_field"
+name = "Langley Field"
+kind = "air_station"
+state = 1154
+owner = "VIR"
+desc = "The headquarters of the GHQ Air Force and its largest wing, with the NACA laboratory on the same field."
+source = "VIR section 4: GHQ Air Force headquarters and the 2nd Wing at Langley Field, fifteen squadrons [VIR 23][VIR 24]"
+
+[[installation]]
+id = "puget_sound_navy_yard"
+name = "The Puget Sound Navy Yard"
+kind = "navy_yard"
+state = 386
+owner = "WSH"
+property = "puget_sound"
+desc = "Bremerton, where the battleships went for refit and destroyers are still being finished."
+source = "data/washington.toml property puget_sound; data/forces.toml: Cushing and Perkins being completed at Bremerton in January 1936"
+
+[[installation]]
+id = "san_diego_naval_base"
+name = "The San Diego Naval Base"
+kind = "naval_base"
+state = 1171
+owner = "CAL"
+property = "san_diego"
+desc = "The destroyer base, the naval air station on North Island and the moorings of the Battle Force."
+source = "data/washington.toml property san_diego; lore: the Battle Force at San Pedro and San Diego"
+
+[[installation]]
+id = "pensacola_air_station"
+name = "Pensacola Naval Air Station"
+kind = "air_station"
+state = 1110
+owner = "FLA"
+property = "pensacola"
+desc = "Where the Navy trained every one of its pilots."
+source = "data/washington.toml property pensacola; FLA dossier"
+
+[[installation]]
+id = "rock_island_arsenal"
+name = "Rock Island Arsenal"
+kind = "arsenal"
+state = 395
+owner = "ILL"
+property = "rock_island"
+desc = "The Army's great manufacturing arsenal on its island in the Mississippi."
+source = "ILL dossier [ILL 18]: Rock Island Arsenal; data/washington.toml property rock_island"
+
+[[installation]]
+id = "aberdeen_proving_ground"
+name = "Aberdeen Proving Ground"
+kind = "arsenal"
+state = 361
+owner = "MRY"
+property = "aberdeen"
+desc = "The Ordnance Department's ranges and laboratories on the Chesapeake."
+source = "MRY sections 4 and 10: Aberdeen, Fort Meade and the Naval Academy; data/washington.toml property aberdeen"
+
+[[installation]]
+id = "fort_benning"
+name = "Fort Benning"
+kind = "army_post"
+state = 365
+owner = "GRG"
+property = "fort_benning"
+desc = "The Infantry School, where the Army's infantry doctrine was written and taught."
+source = "GRG section 12: Fort Benning at Columbus; the Infantry School [GRG 31]; data/washington.toml property fort_benning"
+
+[[installation]]
+id = "fort_sam_houston"
+name = "Fort Sam Houston"
+kind = "army_post"
+state = 1116
+owner = "TEX"
+property = "fort_sam_houston"
+desc = "The 2nd Division's post at San Antonio, the largest in the Army."
+source = "TEX dossier [TEX 26]: the 2nd Division at Fort Sam Houston; data/washington.toml property fort_sam_houston"
+
+[[installation]]
+id = "fort_leavenworth"
+name = "Fort Leavenworth"
+kind = "army_post"
+state = 383
+owner = "KNS"
+property = "leavenworth"
+desc = "The Command and General Staff School, where the Army's majors learned to command divisions."
+source = "KNS section 12: Fort Leavenworth and the Command and General Staff School; data/washington.toml property leavenworth"
+
+[[installation]]
+id = "fort_knox"
+name = "Fort Knox"
+kind = "army_post"
+state = 1158
+owner = "KTY"
+property = "fort_knox"
+desc = "The home of the Army's only mechanised cavalry regiment."
+source = "KTY section 4: the 1st Cavalry (Mechanized) at Fort Knox; data/forces.toml; data/washington.toml property fort_knox"
+
+[[installation]]
+id = "fort_warren"
+name = "Fort Francis E. Warren"
+kind = "army_post"
+state = 381
+owner = "WYO"
+property = "fort_warren"
+desc = "The old cavalry post at Cheyenne, with its quartermaster depot."
+source = "WYO dossier; data/washington.toml property fort_warren"
