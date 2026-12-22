@@ -1,0 +1,1394 @@
+# The Oklahoma focus tree. Design, sources and layout: docs/design/OKL_tree.md, citing docs/research/us/OKL.md. Rules:
+# docs/standards.md. The format is described at the top of data/focus/TEX.toml.
+#
+# Columns as Oklahoma sees them: Statehouse War 0-15, Red Earth 16-23, Black Blizzards 26-29, the kept economy 34-46
+# (moved 16) with The Oil Republic 48-56, the kept military 58-68 (moved 22) with Post Field 70-74 and Thunderbirds
+# and Fort Sill 76-82, the kept foreign policy 86-99 (moved 37) with The Red River 101-110, the agendas 113-131
+# (moved 48). Neighbours on a row stand at least two columns apart.
+#
+# Sequoyah (data/movements.toml, data/secessions.toml): the movement's strength is dsa_mv_sequoyah on Oklahoma;
+# Recognise the Tribal Governments also counts as the movement's settlement (dsa_sec_sequoyah_settled).
+
+[tree]
+id = "dsa_okl_tree"
+tag = "OKL"
+initial = "dsa_okl_statehouse_war"
+hide = [
+	"dsa_black_gold",            # replaced by The Oil Republic
+	"dsa_state_refineries",
+	"dsa_state_air_service",     # replaced by Post Field (takes Pursuit and Attack Squadrons with it)
+]
+
+[[include]]
+root = "dsa_the_great_collapse"
+dx = 16
+
+[[include]]
+root = "dsa_the_guard_answers_to_the_state"
+dx = 22
+
+[[include]]
+root = "dsa_a_sovereign_state"
+dx = 37
+
+[[include]]
+root = "dsa_ag_weather_the_storm"
+dx = 48
+
+[[include]]
+root = "dsa_ag_keep_the_unions_forms"
+dx = 48
+
+[[include]]
+root = "dsa_ag_our_rightful_borders"
+dx = 48
+
+[[include]]
+root = "dsa_ag_lead_the_region"
+dx = 48
+
+[[include]]
+root = "dsa_ag_look_to_our_neighbours"
+dx = 48
+
+[opinion]
+dsa_okl_compact_op = 10
+dsa_okl_hot_oil_op = -15
+dsa_okl_free_bridges_op = 25
+dsa_okl_tri_state_op = 10
+dsa_okl_45th_op = 10
+dsa_okl_seat_op = 15
+dsa_okl_oil_buyers_op = 10
+
+[loc]
+dsa_tt_okl_marland_term = "§YE. W. Marland§! cannot succeed himself, and goes home to Ponca City."
+dsa_tt_okl_marland_retires = "§YE. W. Marland§! leaves the governor's office."
+dsa_tt_okl_ameringer = "§YOscar Ameringer§! is driven out of the government."
+dsa_tt_okl_dunjee = "§YRoscoe Dunjee§! leaves the state."
+dsa_tt_okl_lasting = "§RNo focus removes this spirit.§!"
+dsa_tt_okl_quota = "If we hold the Oil Compact's quota, it is replaced by our own compact."
+dsa_tt_okl_offer_tex = "Texas decides whether to accept. If it does, the Red River dispute is settled as by compact for three years."
+dsa_okl_compact_op = "Proration by compact"
+dsa_okl_hot_oil_op = "Ran hot oil"
+dsa_okl_free_bridges_op = "Free bridges on the Red River"
+dsa_okl_tri_state_op = "The Tri-State mines"
+dsa_okl_45th_op = "The 45th Division's states"
+dsa_okl_seat_op = "Seat of the compact"
+dsa_okl_oil_buyers_op = "Oklahoma oil buyers"
+
+
+# ============================================================== STATEHOUSE WAR ====
+
+[[focus]]
+id = "dsa_okl_statehouse_war"
+name = "Statehouse War"
+desc = "Governor Marland came to Oklahoma City with a programme for relief, pensions and schools, and the legislature of his own party threw most of it out. Speaker Phillips holds the House for the budget men. With the Union gone, the quarrel in the statehouse decides how Oklahoma will be governed."
+icon = "GFX_goal_generic_national_unity"
+x = 7
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 50
+add_stability = 0.05
+"""
+
+
+# ---- The Oilman's Relief State (democratic): Marland, then Lee ----
+
+[[focus]]
+id = "dsa_okl_marland_radio"
+name = "Marland on the Radio"
+desc = "E. W. Marland built an oil company and lost it to the Morgan bank, and he has no patience for budget men. When the House blocks him he goes over its head, on the radio and from the back of a car in every county seat."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 1
+y = 1
+cost = 5
+requires = ["dsa_okl_statehouse_war"]
+exclusive = ["dsa_okl_alfalfa_bill", "dsa_okl_hooded_years", "dsa_okl_green_corn"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 20
+modifier = { factor = 3 has_government = democratic }
+"""
+reward = """
+add_popularity = { ideology = democratic popularity = 0.10 }
+dsa_movements_boost_democratic = yes
+"""
+
+[[focus]]
+id = "dsa_okl_pension_again"
+name = "The Pension Again"
+desc = "The voters passed an old-age pension by initiative, and the supreme court struck it down. Write it again, this time so that it stands, and find the money in Oklahoma, since there is nowhere else to find it."
+icon = "GFX_goal_generic_consumer_goods"
+x = 1
+y = 2
+requires = ["dsa_okl_marland_radio"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 15
+reward = """
+add_political_power = -50
+add_stability = 0.03
+add_to_variable = { var = dsa_mv_townsend value = -5 }
+clamp_variable = { var = dsa_mv_townsend min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_okl_welfare_department"
+name = "A Welfare Department"
+desc = "The welfare and old-age assistance questions call for a state department to pay them. Open it, staff it and fund it from the state's own taxes, with no matching grants from anywhere."
+icon = "GFX_focus_CHL_strengthen_the_central_bank"
+x = 1
+y = 3
+requires = ["dsa_okl_pension_again"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 15
+reward = "add_ideas = dsa_okl_welfare_department_spirit"
+
+[[focus]]
+id = "dsa_okl_break_the_budget_bloc"
+name = "Break the Budget Bloc"
+desc = "Speaker Phillips's budget men have voted down the governor's programme once. The governor takes his case to their own districts, and the House that blocked him finds its members thinking of the next primary."
+icon = "GFX_focus_ARG_alvears_democracy"
+x = 1
+y = 4
+requires = ["dsa_okl_welfare_department"]
+filters = ["POLITICAL"]
+ai = 15
+reward = "add_political_power = -50"
+
+[[focus]]
+id = "dsa_okl_state_police"
+name = "A State Police"
+desc = "Oklahoma has kept order by calling out the Guard, more than thirty times under Murray alone. A Highway Patrol of a hundred and twenty-five men will police the roads, and the Guard can go back to its armouries."
+icon = "GFX_goal_generic_defence"
+x = 3
+y = 4
+requires = ["dsa_okl_welfare_department"]
+filters = ["STABILITY"]
+ai = 12
+reward = """
+add_political_power = -25
+add_stability = 0.03
+set_country_flag = dsa_okl_patrol_created
+"""
+
+[[focus]]
+id = "dsa_okl_homestead_exemption"
+name = "The Homestead Exemption"
+desc = "More than half of Oklahoma's farmers rent the land they work, and those who own it are losing it to taxes. Exempt the family homestead from the property tax, and let the oil pay instead."
+icon = "GFX_focus_DEN_schleswigian_farmers"
+x = 3
+y = 5
+requires = ["dsa_okl_state_police"]
+filters = ["STABILITY"]
+ai = 10
+reward = """
+add_stability = 0.03
+add_to_variable = { var = dsa_mv_farmer_labor value = -5 }
+clamp_variable = { var = dsa_mv_farmer_labor min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_okl_sooner_commonwealth"
+name = "The Sooner Commonwealth"
+desc = "Marland cannot succeed himself. Josh Lee, the public speaking professor at the University who beat Marland and Senator Gore in the primary of 1936, carries the state in November, and Oklahoma has a governor and a legislature on speaking terms."
+icon = "GFX_focus_AFG_revive_the_1923_constitution"
+x = 1
+y = 5
+requires = ["dsa_okl_break_the_budget_bloc"]
+filters = ["POLITICAL", "STABILITY"]
+available = """
+date > 1938.11.9
+OR = {
+	has_government = democratic
+	democratic > 0.5
+}
+"""
+ai = 20
+reward = """
+if = {
+	limit = { NOT = { has_government = democratic } }
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+}
+dsa_okl_joshua_lee_arrives = yes
+promote_character = dsa_okl_joshua_lee
+if = {
+	limit = { has_character = dsa_okl_ew_marland }
+	retire_character = dsa_okl_ew_marland
+}
+custom_effect_tooltip = dsa_tt_okl_marland_term
+add_ideas = dsa_okl_sooner_commonwealth_spirit
+"""
+
+
+# ---- Murray's Oklahoma (non-aligned): Alfalfa Bill rides again ----
+
+[[focus]]
+id = "dsa_okl_alfalfa_bill"
+name = "Alfalfa Bill"
+desc = "William H. Murray presided over the convention that wrote the constitution, governed for four years with the Guard at his elbow, and went home to Tishomingo in 1935. He has never stopped talking, and the poor farmers have never stopped listening."
+icon = "GFX_focus_generic_military_dictatorship"
+x = 5
+y = 1
+cost = 5
+requires = ["dsa_okl_statehouse_war"]
+exclusive = ["dsa_okl_marland_radio", "dsa_okl_hooded_years", "dsa_okl_green_corn"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 5
+modifier = { factor = 4 has_government = neutrality }
+"""
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.10 }
+dsa_movements_boost_neutrality = yes
+"""
+
+[[focus]]
+id = "dsa_okl_constitution_1907"
+name = "The Constitution of 1907"
+desc = "Murray wrote more of the constitution than any other man and says he knows what it means. The legislature, he says, has forgotten; the people who ratified it have not."
+icon = "GFX_focus_CHL_endorse_the_constitution"
+x = 5
+y = 2
+requires = ["dsa_okl_alfalfa_bill"]
+filters = ["POLITICAL"]
+ai = 10
+reward = "add_political_power = 50"
+
+[[focus]]
+id = "dsa_okl_proclamation"
+name = "Government by Proclamation"
+desc = "In four years as governor Murray called out the Guard more than thirty times and declared martial law whenever the law was too slow. His people want the habit back. The Five Tribes remember who ruled their country by proclamation."
+icon = "GFX_goal_generic_political_pressure"
+x = 5
+y = 3
+requires = ["dsa_okl_constitution_1907"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_ideas = dsa_okl_proclamation_spirit
+add_to_variable = { var = dsa_mv_sequoyah value = 5 }
+clamp_variable = { var = dsa_mv_sequoyah min = 0 max = 100 }
+"""
+
+[[focus]]
+id = "dsa_okl_bread_lines"
+name = "The Bread Lines and the Guard"
+desc = "The hungry rioted for food in Oklahoma City in 1931, and the shanty camps still line the North Canadian. Murray promises bread and order in the same breath, and the camps cheer him."
+icon = "GFX_goal_generic_propaganda"
+x = 7
+y = 3
+requires = ["dsa_okl_constitution_1907"]
+filters = ["POLITICAL"]
+ai = 8
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.10 }
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_okl_murrays_oklahoma"
+name = "Murray's Oklahoma"
+desc = "The legislature that blocked Marland cannot stop Murray's Guard. Alfalfa Bill takes the governor's office again, without an election, and governs the Sovereign State of Oklahoma by proclamation."
+icon = "GFX_focus_mex_jefe_maximo"
+x = 5
+y = 4
+requires = ["dsa_okl_proclamation"]
+filters = ["POLITICAL"]
+available = """
+date > 1936.7.1
+OR = {
+	has_government = neutrality
+	neutrality > 0.4
+}
+"""
+ai = 10
+reward = """
+set_politics = { ruling_party = neutrality elections_allowed = no }
+dsa_okl_william_murray_arrives = yes
+promote_character = dsa_okl_william_murray
+if = {
+	limit = { has_character = dsa_okl_ew_marland }
+	retire_character = dsa_okl_ew_marland
+}
+custom_effect_tooltip = dsa_tt_okl_marland_retires
+add_ideas = dsa_okl_murrays_oklahoma_spirit
+"""
+
+[[focus]]
+id = "dsa_okl_guard_at_the_wells"
+name = "The Guard at the Wells"
+desc = "In 1931 Murray shut three thousand wells under martial law until the price came back, and the Guard enforced proration until there was a law to do it. The Guard goes back to the fields."
+icon = "GFX_goal_generic_oil_refinery"
+x = 5
+y = 5
+requires = ["dsa_okl_murrays_oklahoma"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = """
+army_experience = 10
+add_political_power = 50
+"""
+
+
+# ---- The Constitutional State (fascist): the Klan's memory and the Guard, written critically ----
+
+[[focus]]
+id = "dsa_okl_hooded_years"
+name = "The Hooded Years"
+desc = "In the early twenties the Klan had thousands of members in Tulsa and Oklahoma City, and Governor Walton's martial law ended in his impeachment. It has been weak since 1928, but its old members remember, and the statehouse quarrel gives them their chance."
+icon = "GFX_focus_generic_strike_at_democracy1"
+x = 9
+y = 1
+cost = 5
+requires = ["dsa_okl_statehouse_war"]
+exclusive = ["dsa_okl_marland_radio", "dsa_okl_alfalfa_bill", "dsa_okl_green_corn"]
+filters = ["POLITICAL"]
+available = "has_idea = dsa_okl_governor_without_legislature_spirit"
+ai_raw = """
+base = 2
+modifier = { factor = 5 has_government = fascism }
+"""
+reward = """
+add_popularity = { ideology = fascism popularity = 0.05 }
+dsa_movements_boost_fascism = yes
+add_to_variable = { var = dsa_mv_far_right value = 5 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_okl_guard_draws_the_line"
+name = "The Guard Draws the Line"
+desc = "Murray once used the Guard to enforce the residential colour line in Oklahoma City. The League would make it the Guard's ordinary work, in every town with a Black neighbourhood."
+icon = "GFX_focus_usa_honor_the_confederacy"
+x = 9
+y = 2
+requires = ["dsa_okl_hooded_years"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = fascism popularity = 0.05 }
+add_to_variable = { var = dsa_mv_civil_rights value = -10 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_okl_silence_the_guardian"
+name = "Silence the Guardian"
+desc = "Oscar Ameringer's American Guardian fought the Klan in the twenties and fights the League now. The League's men wreck its presses, and the old socialist editor is driven out of Oklahoma City."
+icon = "GFX_focus_generic_strike_at_democracy2"
+x = 9
+y = 3
+requires = ["dsa_okl_guard_draws_the_line"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_stability = -0.05
+add_popularity = { ideology = communism popularity = -0.05 }
+if = {
+	limit = { has_character = dsa_okl_oscar_ameringer }
+	retire_character = dsa_okl_oscar_ameringer
+}
+custom_effect_tooltip = dsa_tt_okl_ameringer
+"""
+
+[[focus]]
+id = "dsa_okl_exodus"
+name = "The Exodus"
+desc = "Black families leave Tulsa, Boley and Langston for Kansas and California, as the sundown towns once drove them out. The oil fields and the cotton lose their hands."
+icon = "GFX_focus_generic_strike_at_democracy3"
+x = 9
+y = 4
+requires = ["dsa_okl_silence_the_guardian"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_ideas = dsa_okl_exodus_spirit
+custom_effect_tooltip = dsa_tt_okl_lasting
+"""
+
+[[focus]]
+id = "dsa_okl_constitutional_state"
+name = "The Constitutional State"
+desc = "The League's men in the Guard take the statehouse while the governor and the Speaker are still quarrelling. A committee of the League proclaims the Oklahoma Constitutional State and dissolves the legislature that could not govern."
+icon = "GFX_focus_ITA_generic_fascist_workers"
+x = 9
+y = 5
+requires = ["dsa_okl_exodus"]
+filters = ["POLITICAL"]
+available = """
+has_idea = dsa_okl_governor_without_legislature_spirit
+OR = {
+	has_government = fascism
+	fascism > 0.3
+}
+"""
+ai = 5
+reward = """
+set_politics = { ruling_party = fascism elections_allowed = no }
+dsa_okl_constitutional_league_arrives = yes
+promote_character = dsa_okl_constitutional_league
+if = {
+	limit = { has_character = dsa_okl_ew_marland }
+	retire_character = dsa_okl_ew_marland
+}
+custom_effect_tooltip = dsa_tt_okl_marland_retires
+add_ideas = dsa_okl_constitutional_state_spirit
+"""
+
+[[focus]]
+id = "dsa_okl_state_militia"
+name = "The State Militia"
+desc = "The League arms a militia of its own from the Guard's armouries. Roscoe Dunjee of the Black Dispatch says what it is for in print, and has to leave the state for saying it."
+icon = "GFX_focus_CHL_mobilize_the_veteran_legionaries"
+x = 9
+y = 6
+requires = ["dsa_okl_constitutional_state"]
+filters = ["ARMY_XP", "MANPOWER"]
+ai = 5
+reward = """
+army_experience = 15
+add_manpower = 2000
+add_stability = -0.05
+if = {
+	limit = { has_character = dsa_okl_roscoe_dunjee }
+	retire_character = dsa_okl_roscoe_dunjee
+}
+custom_effect_tooltip = dsa_tt_okl_dunjee
+"""
+
+
+# ---- The Farmer-Labor Commonwealth (communist): the Green Corn memory and the tenants ----
+
+[[focus]]
+id = "dsa_okl_green_corn"
+name = "The Green Corn Memory"
+desc = "In August 1917 a thousand tenant farmers took up rifles against the draft and the landlords, and the state broke them and the Socialist Party with them. Their sons are still tenants, and they have not forgotten."
+icon = "GFX_focus_generic_red_flags"
+x = 13
+y = 1
+cost = 5
+requires = ["dsa_okl_statehouse_war"]
+exclusive = ["dsa_okl_marland_radio", "dsa_okl_alfalfa_bill", "dsa_okl_hooded_years"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 3
+modifier = { factor = 5 has_government = communism }
+"""
+reward = """
+add_popularity = { ideology = communism popularity = 0.05 }
+dsa_movements_boost_communism = yes
+add_to_variable = { var = dsa_mv_farmer_labor value = 5 }
+clamp_variable = { var = dsa_mv_farmer_labor min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_okl_american_guardian"
+name = "The American Guardian"
+desc = "Oscar Ameringer's weekly carries the old socialist gospel to every crossroads store in the state. He is no communist, but his readers want what the party says it wants."
+icon = "GFX_goal_generic_propaganda"
+x = 13
+y = 2
+requires = ["dsa_okl_green_corn"]
+filters = ["POLITICAL"]
+ai = 5
+reward = "add_popularity = { ideology = communism popularity = 0.05 }"
+
+[[focus]]
+id = "dsa_okl_veterans_of_industry"
+name = "The Veterans of Industry"
+desc = "Ira Finley's Veterans of Industry of America organise the unemployed and the relief workers into locals that march on the courthouses. The party sends them speakers."
+icon = "GFX_focus_FIN_finnish_federation_of_trade_unions"
+x = 13
+y = 3
+requires = ["dsa_okl_american_guardian"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.10 }
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_okl_tenant_farmers_union"
+name = "The Tenant Farmers' Union"
+desc = "The tenant farmers' union, Black and white, organises the cotton counties against the landlords and the gin owners. In Oklahoma it has had little luck; with the party's help it may have more."
+icon = "GFX_focus_DEN_schleswigian_farmers"
+x = 13
+y = 4
+requires = ["dsa_okl_veterans_of_industry"]
+filters = ["POLITICAL"]
+available = "date > 1937.1.1"
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.10 }
+add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_okl_farmer_labor_commonwealth"
+name = "The Farmer-Labor Commonwealth"
+desc = "The tenants stop the cotton, the unemployed fill the capitol grounds and the Guard will not fire on farmers. The party's committee proclaims the Oklahoma Farmer-Labor Commonwealth under the red flag the state dropped in 1925."
+icon = "GFX_focus_generic_red_flags"
+x = 13
+y = 5
+requires = ["dsa_okl_tenant_farmers_union"]
+filters = ["POLITICAL"]
+available = """
+date > 1938.1.1
+OR = {
+	has_government = communism
+	communism > 0.3
+}
+"""
+ai = 5
+reward = """
+set_politics = { ruling_party = communism elections_allowed = no }
+dsa_okl_communist_party_arrives = yes
+promote_character = dsa_okl_communist_party
+if = {
+	limit = { has_character = dsa_okl_ew_marland }
+	retire_character = dsa_okl_ew_marland
+}
+custom_effect_tooltip = dsa_tt_okl_marland_retires
+"""
+
+[[focus]]
+id = "dsa_okl_land_to_the_tenants"
+name = "Land to the Tenants"
+desc = "The land passes to the families who farm it, and the oil companies to their workers. The landlords and the oil men leave for Texas and take what money they can."
+icon = "GFX_focus_NOR_a_resurgent_labor_movement"
+x = 13
+y = 6
+requires = ["dsa_okl_farmer_labor_commonwealth"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+add_ideas = dsa_workers_commonwealth_spirit
+add_stability = -0.05
+"""
+
+
+# ============================================================== RED EARTH ====
+
+[[focus]]
+id = "dsa_okl_red_earth"
+name = "Red Earth"
+desc = "Oklahoma is a Choctaw name, red people, given in 1866. The Five Tribes were moved here, the Black towns were founded here, and the state's own laws have kept both in their place. A sovereign Oklahoma must decide what it owes them."
+icon = "GFX_goal_generic_national_unity"
+x = 20
+y = 0
+filters = ["POLITICAL"]
+ai = 10
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_okl_black_dispatch"
+name = "The Black Dispatch"
+desc = "Roscoe Dunjee's Black Dispatch has spoken for Black Oklahomans since 1915, and his state NAACP won the jury case at Washington last year. He has a list of laws he wants repealed."
+icon = "GFX_goal_generic_scientific_exchange"
+x = 17
+y = 1
+requires = ["dsa_okl_red_earth"]
+filters = ["STABILITY"]
+ai = 8
+reward = """
+add_political_power = 25
+add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_okl_repeal_sb1"
+name = "Repeal Senate Bill One"
+desc = "The first act of the first legislature segregated the schools and the railways; the registration law of 1916 kept Black citizens off the rolls. Repeal both, and open the polls and the schools."
+icon = "GFX_focus_ARG_defense_and_democracy"
+x = 16
+y = 2
+requires = ["dsa_okl_black_dispatch"]
+exclusive = ["dsa_okl_keep_old_laws"]
+filters = ["STABILITY", "MANPOWER"]
+available = "NOT = { has_government = fascism }"
+ai = 4
+reward = """
+add_political_power = -75
+add_stability = -0.03
+add_manpower = 2000
+add_to_variable = { var = dsa_mv_civil_rights value = 15 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_okl_keep_old_laws"
+name = "Keep the Old Laws"
+desc = "Senate Bill One and the registration law stand, and the new state enforces them as the old one did. Black families who can leave for Kansas and California do, and the state is poorer for every one."
+icon = "GFX_focus_usa_honor_the_confederacy"
+x = 18
+y = 2
+requires = ["dsa_okl_black_dispatch"]
+exclusive = ["dsa_okl_repeal_sb1"]
+filters = ["POLITICAL"]
+ai = 1
+reward = """
+add_political_power = 50
+add_to_variable = { var = dsa_mv_civil_rights value = -15 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+add_ideas = dsa_okl_colour_line_spirit
+custom_effect_tooltip = dsa_tt_okl_lasting
+"""
+
+[[focus]]
+id = "dsa_okl_greenwood_rebuilt"
+name = "Greenwood Rebuilt"
+desc = "In 1921 a mob burned thirty-five blocks of Greenwood and nobody paid. The city tried to stop the rebuilding with a fire ordinance until B. C. Franklin beat it in court. The state pays now."
+icon = "GFX_goal_generic_construction2"
+x = 16
+y = 3
+requires = ["dsa_okl_repeal_sb1"]
+filters = ["STABILITY", "INDUSTRY"]
+ai = 8
+reward = """
+add_political_power = -25
+add_stability = 0.03
+if = {
+	limit = { 1120 = { is_owned_and_controlled_by = ROOT } }
+	1120 = { add_extra_state_shared_building_slots = 1 }
+}
+"""
+
+[[focus]]
+id = "dsa_okl_sequoyah_question"
+name = "The Sequoyah Question"
+desc = "In 1905 the Five Tribes wrote a constitution for a State of Sequoyah and their voters approved it fifty-six thousand to nine. Congress refused it. The chiefs Washington appointed are gone with Washington, and the councils are asking who governs them now."
+icon = "GFX_focus_AST_department_of_aboriginal_affairs"
+x = 22
+y = 1
+requires = ["dsa_okl_red_earth"]
+filters = ["POLITICAL"]
+ai = 10
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_okl_recognise_tribes"
+name = "Recognise the Tribal Governments"
+desc = "Restore the councils of the Cherokee, Muscogee, Seminole, Choctaw and Chickasaw within Oklahoma, with their own courts and a say over their land. The county courts that live on probate will howl."
+icon = "GFX_focus_CHL_endorse_the_constitution"
+x = 21
+y = 2
+requires = ["dsa_okl_sequoyah_question"]
+exclusive = ["dsa_okl_guardians_stay"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_stability = -0.03
+add_manpower = 1000
+add_to_variable = { var = dsa_mv_sequoyah value = -20 }
+clamp_variable = { var = dsa_mv_sequoyah min = 0 max = 100 }
+set_country_flag = dsa_sec_sequoyah_settled
+"""
+
+[[focus]]
+id = "dsa_okl_guardians_stay"
+name = "The Guardians Stay"
+desc = "The county courts keep their wards, the guardians keep their fees and the allottees keep nothing. The Sequoyah men in Muskogee will say that Oklahoma has answered them."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 23
+y = 2
+requires = ["dsa_okl_sequoyah_question"]
+exclusive = ["dsa_okl_recognise_tribes"]
+filters = ["POLITICAL"]
+ai = 2
+reward = """
+add_political_power = 50
+add_to_variable = { var = dsa_mv_sequoyah value = 10 }
+clamp_variable = { var = dsa_mv_sequoyah min = 0 max = 100 }
+add_ideas = dsa_okl_guardians_spirit
+custom_effect_tooltip = dsa_tt_okl_lasting
+"""
+
+[[focus]]
+id = "dsa_okl_coal_and_asphalt"
+name = "The Coal and Asphalt Lands"
+desc = "The Choctaw and Chickasaw still hold their coal and asphalt lands in common, kept out of allotment in 1897. Let the nations lease and work them, and pay the state its royalty."
+icon = "GFX_focus_CONGO_bakwanga_mine"
+x = 21
+y = 3
+requires = ["dsa_okl_recognise_tribes"]
+filters = ["INDUSTRY"]
+ai = 8
+reward = """
+add_political_power = 50
+add_to_variable = { var = dsa_mv_sequoyah value = -5 }
+clamp_variable = { var = dsa_mv_sequoyah min = 0 max = 100 }
+"""
+
+[[focus]]
+id = "dsa_okl_osage_headrights"
+name = "The Osage Headrights"
+desc = "Between 1918 and 1931 at least two dozen Osage were murdered for their oil money by the men around them. The headrights are the nation's, and the state will see that no guardian touches them."
+icon = "GFX_goal_generic_intelligence_exchange"
+x = 23
+y = 3
+requires = ["dsa_okl_sequoyah_question"]
+filters = ["STABILITY"]
+ai = 8
+reward = """
+add_political_power = -25
+add_stability = 0.02
+add_to_variable = { var = dsa_mv_sequoyah value = -5 }
+clamp_variable = { var = dsa_mv_sequoyah min = 0 max = 100 }
+"""
+
+
+# ============================================================== BLACK BLIZZARDS ====
+
+[[focus]]
+id = "dsa_okl_black_sunday"
+name = "Black Sunday"
+desc = "On a Sunday in April 1935 a wall of dust rolled over Boise City and turned the afternoon to night. The Panhandle has lost a sixth of its people, and the rest are watching the sky."
+icon = "GFX_goal_generic_national_unity"
+x = 28
+y = 0
+filters = ["POLITICAL"]
+ai = 10
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_okl_soil_conservation"
+name = "Soil Conservation"
+desc = "Contour ploughing, terraces, windbreaks and grass on the worst of the broken sod: the county agents know what will hold the soil. The state pays the farmers to do it."
+icon = "GFX_focus_DEN_schleswigian_farmers"
+x = 26
+y = 1
+requires = ["dsa_okl_black_sunday"]
+filters = ["STABILITY"]
+ai = 12
+reward = "add_political_power = -50"
+
+[[focus]]
+id = "dsa_okl_panhandle_roads"
+name = "The Panhandle's Roads"
+desc = "No Man's Land had no government at all until 1890, and its roads still show it. Grade them, and the wheat and the relief can both get through."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 28
+y = 1
+requires = ["dsa_okl_black_sunday"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+add_stability = 0.02
+if = {
+	limit = { 1119 = { is_owned_and_controlled_by = ROOT } }
+	1119 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_okl_close_the_road"
+name = "Close the Road West"
+desc = "Every family that takes Highway 66 to California is a family Oklahoma will not get back. Put the Guard on the state line and turn the trucks around."
+icon = "GFX_goal_generic_fortify_city"
+x = 27
+y = 2
+requires = ["dsa_okl_panhandle_roads"]
+exclusive = ["dsa_okl_let_them_go"]
+filters = ["MANPOWER"]
+ai = 2
+reward = """
+add_manpower = 2000
+add_stability = -0.05
+set_country_flag = dsa_okl_road_choice
+"""
+
+[[focus]]
+id = "dsa_okl_let_them_go"
+name = "Let Them Go West"
+desc = "The state cannot feed them and has no right to hold them. Let the families go west with what they can carry, and wish them luck in California."
+icon = "GFX_goal_generic_improve_relations"
+x = 29
+y = 2
+requires = ["dsa_okl_panhandle_roads"]
+exclusive = ["dsa_okl_close_the_road"]
+filters = ["STABILITY"]
+ai = 10
+reward = """
+add_stability = 0.03
+add_manpower = -1000
+set_country_flag = dsa_okl_road_choice
+"""
+
+
+# ============================================================== THE OIL REPUBLIC ====
+
+[[focus]]
+id = "dsa_okl_oil_republic"
+name = "The Oil Republic"
+desc = "Forty-four of Oklahoma's seventy-seven counties produce oil, and Tulsa calls itself the oil capital of the world. Oil pays for the state; who may pump it, and how much, is the first question of government."
+icon = "GFX_goal_generic_oil_refinery"
+x = 52
+y = 1
+requires = ["dsa_the_great_collapse"]
+filters = ["INDUSTRY"]
+ai = 12
+reward = "add_political_power = 50"
+
+[[focus]]
+id = "dsa_okl_proration_compact"
+name = "Proration by Compact"
+desc = "Marland helped write the oil compact signed at Oklahoma City in 1935, and was its first president. Hold the wells to a quota agreed with Texas and the other oil states, and the price holds for everyone."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 48
+y = 2
+requires = ["dsa_okl_oil_republic"]
+exclusive = ["dsa_okl_proration_decree", "dsa_okl_hot_oil"]
+filters = ["INDUSTRY", "INTERNATIONAL_TRADE"]
+ai = 15
+reward = """
+if = {
+	limit = { has_idea = dsa_charter_quotas }
+	remove_ideas = dsa_charter_quotas
+}
+add_ideas = dsa_okl_compact_spirit
+if = {
+	limit = { country_exists = TEX }
+	TEX = { add_opinion_modifier = { target = ROOT modifier = dsa_okl_compact_op } }
+}
+custom_effect_tooltip = dsa_tt_okl_quota
+"""
+
+[[focus]]
+id = "dsa_okl_proration_decree"
+name = "Proration by Decree"
+desc = "In 1931 Murray put three thousand wells under martial law until the price came back, and the Guard kept them shut. Oklahoma sets its own quota, and the Guard enforces it."
+icon = "GFX_goal_generic_political_pressure"
+x = 50
+y = 2
+requires = ["dsa_okl_oil_republic"]
+exclusive = ["dsa_okl_proration_compact", "dsa_okl_hot_oil"]
+filters = ["INDUSTRY"]
+ai_raw = """
+base = 5
+modifier = { factor = 3 has_government = neutrality }
+"""
+reward = "add_ideas = dsa_okl_proration_decree_spirit"
+
+[[focus]]
+id = "dsa_okl_hot_oil"
+name = "Hot Oil"
+desc = "Texas flooded the market from the East Texas field and broke the price. Let Oklahoma's wells run wide open too, quota or no quota, and sell to whoever will buy."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 52
+y = 2
+requires = ["dsa_okl_oil_republic"]
+exclusive = ["dsa_okl_proration_compact", "dsa_okl_proration_decree"]
+filters = ["INDUSTRY"]
+ai = 3
+reward = """
+if = {
+	limit = { has_idea = dsa_charter_quotas }
+	remove_ideas = dsa_charter_quotas
+}
+add_ideas = dsa_okl_hot_oil_spirit
+if = {
+	limit = { country_exists = TEX }
+	TEX = { add_opinion_modifier = { target = ROOT modifier = dsa_okl_hot_oil_op } }
+}
+"""
+
+[[focus]]
+id = "dsa_okl_okc_field"
+name = "The Oklahoma City Field"
+desc = "The Oklahoma City field came in on 4 December 1928 and runs under the capital itself. Drill the rest of it, the Capitol grounds included."
+icon = "GFX_focus_generic_offshore_oil_rig"
+x = 54
+y = 2
+requires = ["dsa_okl_oil_republic"]
+filters = ["INDUSTRY"]
+ai = 12
+reward = """
+if = {
+	limit = { 374 = { is_owned_and_controlled_by = ROOT } }
+	374 = { add_resource = { type = oil amount = 4 } }
+}
+"""
+
+[[focus]]
+id = "dsa_okl_glenn_pool"
+name = "Glenn Pool and the Osage"
+desc = "Glenn Pool made Tulsa, and the Osage leases at Burbank made the Osage the richest people in the world for a while. There is more oil under the north-east than anyone has pumped."
+icon = "GFX_focus_generic_offshore_oil_rig"
+x = 56
+y = 2
+requires = ["dsa_okl_oil_republic"]
+filters = ["INDUSTRY"]
+ai = 12
+reward = """
+if = {
+	limit = { 1120 = { is_owned_and_controlled_by = ROOT } }
+	1120 = { add_resource = { type = oil amount = 4 } }
+}
+"""
+
+[[focus]]
+id = "dsa_okl_route_66"
+name = "Route 66"
+desc = "Cyrus Avery of Tulsa laid out the highway from Chicago to Los Angeles through his own state. Pave it all the way across Oklahoma, and the trucks will carry the oil and the wheat."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 48
+y = 3
+requires = ["dsa_okl_oil_republic"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+if = {
+	limit = { 374 = { is_owned_and_controlled_by = ROOT } }
+	374 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+if = {
+	limit = { 1120 = { is_owned_and_controlled_by = ROOT } }
+	1120 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+if = {
+	limit = { 1119 = { is_owned_and_controlled_by = ROOT } }
+	1119 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_okl_halliburton"
+name = "Halliburton's Cement"
+desc = "Erle Halliburton's company at Duncan cements the oil wells of half the continent. Its crews and its trucks can build roads in the Red River country as well."
+icon = "GFX_goal_generic_construction"
+x = 50
+y = 3
+requires = ["dsa_okl_oil_republic"]
+filters = ["INDUSTRY"]
+ai = 8
+reward = """
+add_political_power = 25
+if = {
+	limit = { 1096 = { is_owned_and_controlled_by = ROOT } }
+	1096 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_okl_picher_field"
+name = "The Picher Field"
+desc = "The Picher field in Ottawa County was the largest source of lead and zinc in the world in 1926, and Eagle-Picher's mill is the biggest of its kind. Reopen the shafts."
+icon = "GFX_focus_CONGO_bakwanga_mine"
+x = 52
+y = 3
+requires = ["dsa_okl_oil_republic"]
+filters = ["INDUSTRY"]
+ai = 8
+reward = """
+if = {
+	limit = { 1120 = { is_owned_and_controlled_by = ROOT } }
+	1120 = { add_resource = { type = aluminium amount = 4 } }
+}
+"""
+
+[[focus]]
+id = "dsa_okl_conoco"
+name = "Conoco at Ponca City"
+desc = "The company Marland founded at Ponca City was taken from him by the Morgan bank and folded into Continental Oil. Its refinery is still there, and the state can make it run for Oklahoma."
+icon = "GFX_goal_generic_oil_refinery"
+x = 54
+y = 3
+requires = ["dsa_okl_okc_field"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+if = {
+	limit = { 1119 = { is_owned_and_controlled_by = ROOT } }
+	1119 = {
+		add_extra_state_shared_building_slots = 1
+		add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+	}
+}
+"""
+
+[[focus]]
+id = "dsa_okl_phillips"
+name = "Phillips at Bartlesville"
+desc = "Frank Phillips's company at Bartlesville has the chemists for aviation fuel and the geologists to find new fields. Put its laboratory to work for the state."
+icon = "GFX_goal_generic_scientific_exchange"
+x = 56
+y = 3
+requires = ["dsa_okl_glenn_pool"]
+filters = ["RESEARCH"]
+ai = 8
+reward = "add_tech_bonus = { name = dsa_okl_phillips bonus = 1.0 uses = 1 category = synth_resources }"
+
+[[focus]]
+id = "dsa_okl_enid_elevators"
+name = "Enid's Elevators"
+desc = "Enid's terminal elevators hold the wheat of the Cherokee Strip. Keep them full, and the state will eat whatever the dust takes."
+icon = "GFX_goal_generic_consumer_goods"
+x = 48
+y = 4
+requires = ["dsa_okl_route_66"]
+filters = ["INDUSTRY"]
+ai = 8
+reward = "add_ideas = dsa_okl_enid_elevators_spirit"
+
+
+# ============================================================== POST FIELD ====
+
+[[focus]]
+id = "dsa_okl_post_field"
+name = "Post Field"
+desc = "Post Field at Fort Sill flew observation aircraft for the artillery until 1931 and still flies its balloons. Make it the state's air station."
+icon = "GFX_goal_generic_build_airforce"
+x = 72
+y = 1
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["AIR_XP"]
+ai = 10
+reward = """
+air_experience = 25
+if = {
+	limit = { 1096 = { is_owned_and_controlled_by = ROOT } }
+	1096 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_okl_spartan_school"
+name = "The Spartan School"
+desc = "William Skelly's Spartan Aircraft builds aeroplanes at Tulsa and runs a school of aeronautics beside the works. Its new all-metal Executive flies this year."
+icon = "GFX_focus_AST_no1_flying_training_school"
+x = 70
+y = 2
+requires = ["dsa_okl_post_field"]
+filters = ["RESEARCH", "AIR_XP"]
+ai = 8
+reward = "add_tech_bonus = { name = dsa_okl_spartan_school bonus = 1.0 uses = 1 category = air_equipment }"
+
+[[focus]]
+id = "dsa_okl_tinker"
+name = "Tinker of the Osage"
+desc = "Clarence Tinker, an Osage from Pawhuska, has commanded pursuit and bomber units in the Air Corps. He knows how an air force is built, and his own state can use him."
+icon = "GFX_goal_generic_air_bomber"
+x = 72
+y = 2
+requires = ["dsa_okl_post_field"]
+filters = ["AIR_XP"]
+ai = 8
+reward = """
+air_experience = 15
+add_doctrine_cost_reduction = {
+	name = dsa_okl_tinker
+	cost_reduction = 0.5
+	uses = 1
+	category = air_doctrine
+}
+"""
+
+[[focus]]
+id = "dsa_okl_tulsa_air_depot"
+name = "A Tulsa Air Depot"
+desc = "Tulsa has the airport, the mechanics and the money for an air depot and an aircraft plant on the scale of the great ones. Build the depot first."
+icon = "GFX_goal_generic_air_fighter"
+x = 74
+y = 2
+requires = ["dsa_okl_post_field"]
+filters = ["AIR_XP"]
+available = "date > 1940.1.1"
+ai = 8
+reward = """
+if = {
+	limit = { 1120 = { is_owned_and_controlled_by = ROOT } }
+	1120 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+}
+"""
+
+
+# ============================================================== THUNDERBIRDS AND FORT SILL ====
+
+[[focus]]
+id = "dsa_okl_forty_fifth"
+name = "The Forty-Fifth"
+desc = "The 45th Division has its headquarters in Oklahoma City, and Oklahoma provides its 90th Brigade and three regiments of field artillery. Fill its ranks and its gun parks under the state's own command."
+icon = "GFX_focus_BRA_national_guard"
+x = 79
+y = 1
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["ARMY_XP"]
+ai = 15
+reward = """
+army_experience = 15
+add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 100 producer = OKL }
+"""
+
+[[focus]]
+id = "dsa_okl_fort_sill"
+name = "Fort Sill"
+desc = "Fort Sill is the Army's school of field artillery, with its school troops and the 1st Field Artillery. Its regulars have no Union to pay them, and Oklahoma will."
+icon = "GFX_goal_generic_army_artillery"
+x = 76
+y = 2
+requires = ["dsa_okl_forty_fifth"]
+filters = ["ARMY_XP", "MANPOWER"]
+ai = 15
+reward = """
+army_experience = 20
+add_manpower = 1500
+"""
+
+[[focus]]
+id = "dsa_okl_barrett_guard"
+name = "Barrett's Guard"
+desc = "Charles Barrett has been adjutant general for most of the years since 1919 and is called the father of the 45th. Give him the money he has asked for all that time."
+icon = "GFX_goal_generic_army_doctrines"
+x = 78
+y = 2
+requires = ["dsa_okl_forty_fifth"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = """
+army_experience = 10
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_okl_white_horse_battery"
+name = "The White Horse Battery"
+desc = "William Key raised the White Horse Battery at Wewoka in 1920, the first artillery the Guard had after the war. The 160th Field Artillery grew from it."
+icon = "GFX_goal_generic_army_artillery"
+x = 80
+y = 2
+requires = ["dsa_okl_forty_fifth"]
+filters = ["ARMY_XP"]
+ai = 8
+reward = "army_experience = 10"
+
+[[focus]]
+id = "dsa_okl_new_patch"
+name = "A New Patch for the Forty-Fifth"
+desc = "The division has worn a yellow swastika on a red diamond since 1924, a Native sign long before it was Hitler's. Drop it, and let a Kiowa artist draw a thunderbird for the shoulder instead."
+icon = "GFX_goal_generic_propaganda"
+x = 82
+y = 2
+requires = ["dsa_okl_forty_fifth"]
+filters = ["STABILITY", "WAR_SUPPORT"]
+ai = 10
+reward = """
+add_stability = 0.02
+add_war_support = 0.02
+"""
+
+[[focus]]
+id = "dsa_okl_gunnery_department"
+name = "The Gunnery Department"
+desc = "At Fort Sill Majors Brewer and Ward have built a fire direction centre that can bring every gun in a division onto one target. Make it the state's doctrine."
+icon = "GFX_goal_generic_army_doctrines"
+x = 76
+y = 3
+requires = ["dsa_okl_fort_sill"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = """
+add_doctrine_cost_reduction = {
+	name = dsa_okl_gunnery_department
+	cost_reduction = 0.5
+	uses = 1
+	category = land_doctrine
+}
+"""
+
+[[focus]]
+id = "dsa_okl_motorise_the_guns"
+name = "Motorise the Guns"
+desc = "Colonel Jones at Fort Sill has argued for years that the guns should be towed by trucks, not horses. The state can afford trucks before it can afford anything else."
+icon = "GFX_focus_generic_truck"
+x = 78
+y = 3
+requires = ["dsa_okl_fort_sill"]
+filters = ["ARMY_XP"]
+ai = 8
+reward = """
+army_experience = 10
+add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 100 producer = OKL }
+"""
+
+[[focus]]
+id = "dsa_okl_thunderbird_field_army"
+name = "The Thunderbird Field Army"
+desc = "Call up the 45th, the Fort Sill troops and the reserves, and form a field army under Oklahoma officers."
+icon = "GFX_goal_generic_position_armies"
+x = 76
+y = 4
+requires = ["dsa_okl_gunnery_department"]
+filters = ["MANPOWER", "ARMY_XP"]
+available = "date > 1939.1.1"
+ai = 10
+reward = """
+add_manpower = 5000
+army_experience = 25
+"""
+
+
+# ============================================================== THE RED RIVER ====
+
+[[focus]]
+id = "dsa_okl_bridge_at_denison"
+name = "The Bridge at Denison"
+desc = "In 1931 Texas barricaded the free bridge at Denison for a toll company, and Governor Murray opened it under martial law, at the bridge himself with a revolver and his Guard at both ends. Oklahoma says both banks are its own under the treaty line of 1819."
+icon = "GFX_goal_generic_improve_relations"
+x = 102
+y = 1
+requires = ["dsa_a_sovereign_state"]
+filters = ["POLITICAL"]
+ai = 10
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_okl_free_bridges"
+name = "Free Bridges"
+desc = "Offer Austin free bridges across the Red River, a joint commission for the crossings and the line left where the courts drew it."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 101
+y = 2
+requires = ["dsa_okl_bridge_at_denison"]
+exclusive = ["dsa_okl_both_banks"]
+filters = ["POLITICAL"]
+available = """
+country_exists = TEX
+NOT = { has_war_with = TEX }
+NOT = { has_global_flag = dsa_dsp_red_river_settled }
+"""
+ai = 10
+reward = """
+TEX = { country_event = { id = dsa_okl.9 days = 1 } }
+custom_effect_tooltip = dsa_tt_okl_offer_tex
+"""
+
+[[focus]]
+id = "dsa_okl_both_banks"
+name = "Both Banks of the Red"
+desc = "The river and both its banks are Oklahoma's. Dig in at the bridges and let Austin see that the Guard of 1931 has not gone home."
+icon = "GFX_goal_generic_fortify_city"
+x = 103
+y = 2
+requires = ["dsa_okl_bridge_at_denison"]
+exclusive = ["dsa_okl_free_bridges"]
+filters = ["WAR_SUPPORT"]
+ai_raw = """
+base = 4
+modifier = { factor = 3 has_government = neutrality }
+"""
+reward = """
+add_war_support = 0.05
+if = {
+	limit = { 1096 = { is_owned_and_controlled_by = ROOT } }
+	1096 = { add_building_construction = { type = bunker level = 2 province = 11743 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_okl_tri_state_mines"
+name = "The Tri-State Mines"
+desc = "The lead and zinc field runs from Picher into Kansas and Missouri, and the miners cross the lines every shift. Agree the haulage and the smelting with Topeka and Jefferson City."
+icon = "GFX_goal_generic_trade"
+x = 105
+y = 1
+requires = ["dsa_a_sovereign_state"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 8
+reward = """
+every_country = {
+	limit = {
+		OR = { tag = KNS tag = MSO }
+		exists = yes
+	}
+	add_opinion_modifier = { target = ROOT modifier = dsa_okl_tri_state_op }
+}
+"""
+
+[[focus]]
+id = "dsa_okl_forty_fifth_states"
+name = "The Forty-Fifth's States"
+desc = "Colorado, Arizona and New Mexico share the 45th Division with Oklahoma. Their adjutants general know ours, and their governors fear Texas as we do."
+icon = "GFX_goal_generic_military_deal"
+x = 107
+y = 1
+requires = ["dsa_a_sovereign_state"]
+filters = ["POLITICAL"]
+ai = 8
+reward = """
+every_country = {
+	limit = {
+		OR = { tag = CLR tag = ARZ tag = NMX }
+		exists = yes
+	}
+	add_opinion_modifier = { target = ROOT modifier = dsa_okl_45th_op }
+}
+"""
+
+[[focus]]
+id = "dsa_okl_seat_of_compact"
+name = "Seat of the Compact"
+desc = "The oil compact was signed at Oklahoma City and its first president was our governor. Ask that its commission sit at Oklahoma City again, inside the Texans' league."
+icon = "GFX_goal_generic_alliance"
+x = 107
+y = 2
+requires = ["dsa_send_delegates"]
+filters = ["POLITICAL"]
+available = """
+country_exists = TEX
+is_in_faction_with = TEX
+"""
+ai = 10
+reward = """
+add_political_power = 50
+if = {
+	limit = { country_exists = TEX }
+	TEX = { add_opinion_modifier = { target = ROOT modifier = dsa_okl_seat_op } }
+}
+"""
+
+[[focus]]
+id = "dsa_okl_hurley_comes_home"
+name = "Hurley Comes Home"
+desc = "Patrick Hurley, born in the Choctaw Nation and once its attorney, was Hoover's Secretary of War until the government he served went home. He has come back to Tulsa with his contacts and his ambitions."
+icon = "GFX_goal_generic_improve_relations"
+x = 110
+y = 1
+requires = ["dsa_a_sovereign_state"]
+filters = ["POLITICAL"]
+ai = 8
+reward = "dsa_okl_patrick_hurley_arrives = yes"
+
+[[focus]]
+id = "dsa_okl_oil_buyers_abroad"
+name = "Oil Buyers Abroad"
+desc = "Oklahoma sells oil, and the buyers are in London and Mexico City as well as in Texas. Hurley knows the oil men in both. Send him."
+icon = "GFX_goal_generic_trade"
+x = 110
+y = 2
+requires = ["dsa_okl_hurley_comes_home"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 8
+reward = """
+every_country = {
+	limit = {
+		OR = { tag = ENG tag = MEX }
+		exists = yes
+	}
+	add_opinion_modifier = { target = ROOT modifier = dsa_okl_oil_buyers_op }
+}
+"""
