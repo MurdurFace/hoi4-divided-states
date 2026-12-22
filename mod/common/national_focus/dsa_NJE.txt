@@ -1,0 +1,1118 @@
+focus_tree = {
+	id = dsa_nje_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = NJE
+		}
+	}
+	default = no
+	reset_on_civilwar = no
+	initial_show_position = { focus = dsa_nje_who_rules_in_trenton }
+
+	shared_focus = dsa_the_great_collapse
+	shared_focus = dsa_the_guard_answers_to_the_state
+	shared_focus = dsa_a_sovereign_state
+	shared_focus = dsa_ag_weather_the_storm
+	shared_focus = dsa_ag_keep_the_unions_forms
+	shared_focus = dsa_ag_our_rightful_borders
+	shared_focus = dsa_ag_lead_the_region
+	shared_focus = dsa_ag_look_to_our_neighbours
+
+	focus = {
+		id = dsa_nje_who_rules_in_trenton
+		icon = GFX_goal_generic_national_unity
+		x = 7
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = dsa_nje_hoffmans_bargain
+		icon = GFX_focus_CHL_endorse_the_constitution
+		x = 1
+		y = 1
+		cost = 7
+		prerequisite = { focus = dsa_nje_who_rules_in_trenton }
+		mutually_exclusive = { focus = dsa_nje_friends_of_new_germany focus = dsa_nje_hudson_county_delivers focus = dsa_nje_unemployed_councils }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 20
+			modifier = { factor = 3 has_government = democratic }
+		}
+		completion_reward = {
+			add_popularity = { ideology = democratic popularity = 0.10 }
+			dsa_movements_boost_democratic = yes
+		}
+	}
+
+	focus = {
+		id = dsa_nje_clean_government_revolt
+		icon = GFX_focus_ARG_the_clean_election
+		x = 1
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_nje_hoffmans_bargain }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_popularity = { ideology = democratic popularity = 0.05 }
+			dsa_machine_expose = yes
+		}
+	}
+
+	focus = {
+		id = dsa_nje_hudson_inquiry
+		icon = GFX_goal_generic_political_pressure
+		x = 1
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_nje_clean_government_revolt }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			dsa_machine_expose = yes
+			dsa_machine_expose = yes
+			dsa_machine_reform = yes
+			add_stability = -0.03
+			if = { limit = { has_idea = dsa_nje_sales_tax_spirit } remove_ideas = dsa_nje_sales_tax_spirit }
+			if = { limit = { has_idea = dsa_nje_hudson_county_spirit } remove_ideas = dsa_nje_hudson_county_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_nje_vanderbilts_courts
+		icon = GFX_focus_AFG_revive_the_1923_constitution
+		x = 1
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_nje_hudson_inquiry }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_nje_new_constitution
+		icon = GFX_focus_AFG_revive_the_1923_constitution
+		x = 1
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_nje_vanderbilts_courts }
+		available = {
+			OR = {
+				has_government = democratic
+				democratic > 0.5
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_government = democratic } }
+				set_politics = { ruling_party = democratic elections_allowed = yes }
+			}
+			add_ideas = dsa_nje_new_constitution_spirit
+			if = { limit = { has_idea = dsa_nje_separate_schools_spirit } remove_ideas = dsa_nje_separate_schools_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_nje_governor_stays
+		icon = GFX_goal_generic_political_pressure
+		x = 0
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_nje_new_constitution }
+		mutually_exclusive = { focus = dsa_nje_edisons_reform }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_political_power = 50
+			add_ideas = dsa_nje_regulars_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_nje_edisons_reform
+		icon = GFX_focus_ARG_defense_and_democracy
+		x = 2
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_nje_new_constitution }
+		mutually_exclusive = { focus = dsa_nje_governor_stays }
+		available = {
+			date > 1937.1.1
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			if = {
+				limit = { has_character = dsa_nje_charles_edison }
+				remove_advisor_role = { character = dsa_nje_charles_edison slot = political_advisor }
+			}
+			add_country_leader_role = {
+				character = dsa_nje_charles_edison
+				promote_leader = yes
+				country_leader = {
+					ideology = liberalism
+					expire = "1965.1.1.1"
+					traits = { }
+				}
+			}
+			if = {
+				limit = { has_character = dsa_nje_harold_hoffman }
+				retire_character = dsa_nje_harold_hoffman
+			}
+			custom_effect_tooltip = dsa_tt_nje_hoffman_steps_aside
+			dsa_machine_starve = yes
+			add_ideas = dsa_nje_edisons_administration_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_nje_hudson_county_delivers
+		icon = GFX_focus_mex_jefe_maximo
+		x = 5
+		y = 1
+		cost = 7
+		prerequisite = { focus = dsa_nje_who_rules_in_trenton }
+		mutually_exclusive = { focus = dsa_nje_friends_of_new_germany focus = dsa_nje_hoffmans_bargain focus = dsa_nje_unemployed_councils }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 6
+			modifier = { factor = 5 has_government = neutrality }
+		}
+		completion_reward = {
+			add_popularity = { ideology = neutrality popularity = 0.10 }
+			dsa_movements_boost_neutrality = yes
+			dsa_machine_begin = yes
+			dsa_machine_feed = yes
+			if = { limit = { has_idea = dsa_nje_hudson_county_spirit } remove_ideas = dsa_nje_hudson_county_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_nje_three_percent
+		icon = GFX_goal_generic_dangerous_deal
+		x = 5
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_nje_hudson_county_delivers }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			add_political_power = 50
+			dsa_machine_feed = yes
+			dsa_machine_expose = yes
+		}
+	}
+
+	focus = {
+		id = dsa_nje_moore_comes_home
+		icon = GFX_goal_generic_propaganda
+		x = 5
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_nje_three_percent }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			dsa_nje_harry_moore_arrives = yes
+			add_popularity = { ideology = neutrality popularity = 0.05 }
+		}
+	}
+
+	focus = {
+		id = dsa_nje_medical_center
+		icon = GFX_goal_generic_consumer_goods
+		x = 5
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_nje_moore_comes_home }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			add_stability = 0.03
+			dsa_machine_feed = yes
+		}
+	}
+
+	focus = {
+		id = dsa_nje_organization_state
+		icon = GFX_focus_ARG_support_radical_nationalism
+		x = 5
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_nje_medical_center }
+		available = {
+			date > 1937.11.2
+			OR = {
+				has_government = neutrality
+				neutrality > 0.3
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			set_politics = { ruling_party = neutrality elections_allowed = no }
+			dsa_nje_frank_hague_arrives = yes
+			promote_character = dsa_nje_frank_hague
+			if = {
+				limit = { has_character = dsa_nje_harold_hoffman }
+				retire_character = dsa_nje_harold_hoffman
+			}
+			custom_effect_tooltip = dsa_tt_nje_hoffman_steps_aside
+			dsa_machine_rule = yes
+			add_ideas = dsa_nje_organization_state_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_nje_hudson_county_justice
+		icon = GFX_focus_generic_strike_at_democracy1
+		x = 5
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_nje_organization_state }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			dsa_machine_feed = yes
+			add_stability = 0.03
+			add_to_variable = { var = dsa_mv_industrial_unions value = -10 }
+			clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+			dsa_movements_update_drift = yes
+		}
+	}
+
+	focus = {
+		id = dsa_nje_friends_of_new_germany
+		icon = GFX_focus_CZE_unify_the_fascist_parties
+		x = 9
+		y = 1
+		cost = 7
+		prerequisite = { focus = dsa_nje_who_rules_in_trenton }
+		mutually_exclusive = { focus = dsa_nje_hoffmans_bargain focus = dsa_nje_hudson_county_delivers focus = dsa_nje_unemployed_councils }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 5 has_government = fascism }
+		}
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = 0.05 }
+			add_to_variable = { var = dsa_mv_far_right value = 5 }
+			clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+			dsa_movements_update_drift = yes
+		}
+	}
+
+	focus = {
+		id = dsa_nje_old_realm
+		icon = GFX_focus_usa_honor_the_confederacy
+		x = 9
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_nje_friends_of_new_germany }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = 0.05 }
+			add_stability = -0.02
+		}
+	}
+
+	focus = {
+		id = dsa_nje_camp_nordland
+		icon = GFX_focus_generic_strike_at_democracy2
+		x = 9
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_nje_old_realm }
+		available = {
+			date > 1937.7.18
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			add_to_variable = { var = dsa_mv_far_right value = 10 }
+			clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+			dsa_movements_update_drift = yes
+			if = {
+				limit = { country_exists = GER }
+				GER = { add_opinion_modifier = { target = ROOT modifier = dsa_nje_nordland } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_nje_joint_rally
+		icon = GFX_focus_generic_strike_at_democracy3
+		x = 9
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_nje_camp_nordland }
+		available = {
+			date > 1938.1.1
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = 0.10 }
+			add_stability = -0.05
+		}
+	}
+
+	focus = {
+		id = dsa_nje_race_hatred_law_repealed
+		icon = GFX_focus_generic_military_dictatorship
+		x = 9
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_nje_joint_rally }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			add_ideas = dsa_nje_flight_from_newark_spirit
+			custom_effect_tooltip = dsa_tt_nje_lasting
+			add_to_variable = { var = dsa_mv_civil_rights value = -10 }
+			clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+			dsa_movements_update_drift = yes
+			every_country = {
+				limit = { OR = { tag = NYK tag = PEN } }
+				add_opinion_modifier = { target = ROOT modifier = dsa_nje_flight }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_nje_jersey_national_state
+		icon = GFX_focus_ITA_generic_fascist_workers
+		x = 9
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_nje_race_hatred_law_repealed }
+		available = {
+			date > 1938.1.1
+			OR = {
+				has_government = fascism
+				fascism > 0.3
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			set_politics = { ruling_party = fascism elections_allowed = no }
+			dsa_nje_arthur_bell_arrives = yes
+			promote_character = dsa_nje_arthur_bell
+			if = {
+				limit = { has_character = dsa_nje_harold_hoffman }
+				retire_character = dsa_nje_harold_hoffman
+			}
+			custom_effect_tooltip = dsa_tt_nje_hoffman_exile
+			add_ideas = dsa_nje_national_state_spirit
+			if = { limit = { has_idea = dsa_nje_hudson_county_spirit } remove_ideas = dsa_nje_hudson_county_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_nje_unemployed_councils
+		icon = GFX_focus_generic_red_flags
+		x = 13
+		y = 1
+		cost = 7
+		prerequisite = { focus = dsa_nje_who_rules_in_trenton }
+		mutually_exclusive = { focus = dsa_nje_friends_of_new_germany focus = dsa_nje_hoffmans_bargain focus = dsa_nje_hudson_county_delivers }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 5 has_government = communism }
+		}
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.05 }
+			dsa_movements_boost_communism = yes
+		}
+	}
+
+	focus = {
+		id = dsa_nje_the_workers_alliance
+		icon = GFX_focus_ITA_workers_unions
+		x = 13
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_nje_unemployed_councils }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			dsa_nje_david_lasser_arrives = yes
+			add_popularity = { ideology = communism popularity = 0.05 }
+		}
+	}
+
+	focus = {
+		id = dsa_nje_shipbuilders_union
+		icon = GFX_focus_FIN_finnish_federation_of_trade_unions
+		x = 13
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_nje_the_workers_alliance }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.05 }
+			add_to_variable = { var = dsa_mv_industrial_unions value = 10 }
+			clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+			dsa_movements_update_drift = yes
+		}
+	}
+
+	focus = {
+		id = dsa_nje_peoples_bills
+		icon = GFX_focus_NOR_a_resurgent_labor_movement
+		x = 13
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_nje_shipbuilders_union }
+		available = {
+			date > 1937.1.1
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.10 }
+			add_stability = -0.05
+		}
+	}
+
+	focus = {
+		id = dsa_nje_workers_commonwealth
+		icon = GFX_focus_GER_proletarian_dictatorship
+		x = 13
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_nje_peoples_bills }
+		available = {
+			date > 1938.1.1
+			OR = {
+				has_government = communism
+				communism > 0.3
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			set_politics = { ruling_party = communism elections_allowed = no }
+			dsa_nje_workers_alliance_arrives = yes
+			promote_character = dsa_nje_workers_alliance
+			if = {
+				limit = { has_character = dsa_nje_harold_hoffman }
+				retire_character = dsa_nje_harold_hoffman
+			}
+			custom_effect_tooltip = dsa_tt_nje_hoffman_exile
+			if = { limit = { has_idea = dsa_nje_hudson_county_spirit } remove_ideas = dsa_nje_hudson_county_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_nje_councils_run_the_works
+		icon = GFX_focus_GER_proletarian_dictatorship
+		x = 13
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_nje_workers_commonwealth }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			add_ideas = dsa_workers_commonwealth_spirit
+			add_stability = -0.05
+		}
+	}
+
+	focus = {
+		id = dsa_nje_first_constitution
+		icon = GFX_goal_generic_national_unity
+		x = 19
+		y = 0
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_nje_enforce_the_law_of_1881
+		icon = GFX_focus_AST_department_of_aboriginal_affairs
+		x = 17
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_nje_first_constitution }
+		mutually_exclusive = { focus = dsa_nje_leave_it_to_the_districts }
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_political_power = -75
+			add_stability = -0.02
+			add_manpower = 2000
+			add_to_variable = { var = dsa_mv_civil_rights value = 10 }
+			clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+			dsa_movements_update_drift = yes
+		}
+	}
+
+	focus = {
+		id = dsa_nje_leave_it_to_the_districts
+		icon = GFX_goal_generic_political_pressure
+		x = 19
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_nje_first_constitution }
+		mutually_exclusive = { focus = dsa_nje_enforce_the_law_of_1881 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 2 }
+		completion_reward = {
+			add_ideas = dsa_nje_separate_schools_spirit
+			custom_effect_tooltip = dsa_tt_nje_nothing
+			add_to_variable = { var = dsa_mv_civil_rights value = -5 }
+			clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+			dsa_movements_update_drift = yes
+			if = {
+				limit = { country_exists = NYK }
+				NYK = { add_opinion_modifier = { target = ROOT modifier = dsa_nje_separate_schools } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_nje_bordentown_school
+		icon = GFX_focus_ARG_universidad_de_buenos_aires
+		x = 17
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_nje_enforce_the_law_of_1881 }
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_stability = 0.03
+			army_experience = 5
+		}
+	}
+
+	focus = {
+		id = dsa_nje_nuckys_resort
+		icon = GFX_goal_generic_dangerous_deal
+		x = 21
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_nje_first_constitution }
+		mutually_exclusive = { focus = dsa_nje_close_the_boardwalk_rackets }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = -0.02
+		}
+	}
+
+	focus = {
+		id = dsa_nje_close_the_boardwalk_rackets
+		icon = GFX_focus_ARG_the_clean_election
+		x = 23
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_nje_first_constitution }
+		mutually_exclusive = { focus = dsa_nje_nuckys_resort }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_political_power = -50
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = dsa_nje_relief_question
+		icon = GFX_goal_generic_consumer_goods
+		x = 40
+		y = 1
+		cost = 5
+		prerequisite = { focus = dsa_the_great_collapse }
+		allow_branch = {
+			original_tag = NJE
+		}
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_nje_bring_back_the_sales_tax
+		icon = GFX_focus_CHL_devalue_the_peso_export
+		x = 39
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_nje_relief_question }
+		mutually_exclusive = { focus = dsa_nje_inheritance_windfall }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			dsa_machine_feed = yes
+			add_ideas = dsa_nje_sales_tax_spirit
+			if = { limit = { has_idea = dsa_nje_empty_relief_chest_spirit } remove_ideas = dsa_nje_empty_relief_chest_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_nje_inheritance_windfall
+		icon = GFX_goal_generic_consumer_goods
+		x = 41
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_nje_relief_question }
+		mutually_exclusive = { focus = dsa_nje_bring_back_the_sales_tax }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 12 }
+		completion_reward = {
+			add_political_power = -50
+			add_stability = 0.02
+			if = { limit = { has_idea = dsa_nje_empty_relief_chest_spirit } remove_ideas = dsa_nje_empty_relief_chest_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_nje_port_newark
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 43
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_public_works }
+		allow_branch = {
+			original_tag = NJE
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			if = {
+				limit = { 1216 = { is_owned_and_controlled_by = ROOT } }
+				1216 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_nje_bayway_refinery
+		icon = GFX_goal_generic_oil_refinery
+		x = 45
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_industrial_expansion }
+		allow_branch = {
+			original_tag = NJE
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			if = {
+				limit = { 1216 = { is_owned_and_controlled_by = ROOT } }
+				1216 = {
+					add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+					add_building_construction = { type = fuel_silo level = 1 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_nje_morris_mines
+		icon = GFX_focus_IRQ_found_the_state_company_for_iron_and_steel
+		x = 47
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_reopen_the_mills }
+		allow_branch = {
+			original_tag = NJE
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			if = {
+				limit = { 1216 = { is_owned_and_controlled_by = ROOT } }
+				1216 = { add_resource = { type = steel amount = 2 } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_nje_new_york_shipbuilding
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 40
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_reopen_the_mills }
+		allow_branch = {
+			original_tag = NJE
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 12 }
+		completion_reward = {
+			if = {
+				limit = { 1111 = { is_owned_and_controlled_by = ROOT } }
+				1111 = { add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_nje_federal_at_kearny
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 42
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_reopen_the_mills }
+		allow_branch = {
+			original_tag = NJE
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			if = {
+				limit = { 1216 = { is_owned_and_controlled_by = ROOT } }
+				1216 = { add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_nje_cruisers_on_the_slips
+		icon = GFX_goal_generic_navy_cruiser
+		x = 40
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_nje_new_york_shipbuilding }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_tech_bonus = { name = dsa_nje_camden_cruisers bonus = 1.0 uses = 1 category = ca_tech }
+		}
+	}
+
+	focus = {
+		id = dsa_nje_picatinny_arsenal
+		icon = GFX_goal_generic_small_arms
+		x = 44
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_reopen_the_mills }
+		allow_branch = {
+			original_tag = NJE
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 12 }
+		completion_reward = {
+			dsa_fi_open_picatinny_arsenal = yes
+		}
+	}
+
+	focus = {
+		id = dsa_nje_hales_explosives
+		icon = GFX_goal_generic_army_artillery
+		x = 44
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_nje_picatinny_arsenal }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_tech_bonus = { name = dsa_nje_hale bonus = 1.0 uses = 1 category = artillery }
+		}
+	}
+
+	focus = {
+		id = dsa_nje_wright_at_paterson
+		icon = GFX_focus_generic_aircraft_production
+		x = 46
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_industrial_expansion }
+		allow_branch = {
+			original_tag = NJE
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = dsa_nje_wright bonus = 1.0 uses = 1 category = air_equipment }
+		}
+	}
+
+	focus = {
+		id = dsa_nje_princeton_circle
+		icon = GFX_focus_ARG_universidad_de_buenos_aires
+		x = 46
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_state_university_research }
+		allow_branch = {
+			original_tag = NJE
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_tech_bonus = { name = dsa_nje_princeton bonus = 1.0 uses = 1 category = computing_tech }
+		}
+	}
+
+	focus = {
+		id = dsa_nje_signal_corps_laboratories
+		icon = GFX_goal_generic_radar
+		x = 48
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_state_university_research }
+		allow_branch = {
+			original_tag = NJE
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_tech_bonus = { name = dsa_nje_signal_corps bonus = 1.0 uses = 1 category = radar_tech }
+		}
+	}
+
+	focus = {
+		id = dsa_nje_first_new_jersey
+		icon = GFX_focus_BRA_national_guard
+		x = 64
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_the_guard_answers_to_the_state }
+		allow_branch = {
+			original_tag = NJE
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 12 }
+		completion_reward = {
+			army_experience = 15
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 }
+		}
+	}
+
+	focus = {
+		id = dsa_nje_essex_troop
+		icon = GFX_goal_generic_cavalry
+		x = 64
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_nje_first_new_jersey }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			army_experience = 10
+			add_equipment_to_stockpile = { type = support_equipment amount = 200 }
+		}
+	}
+
+	focus = {
+		id = dsa_nje_camp_dix
+		icon = GFX_goal_generic_army_doctrines
+		x = 66
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_nje_first_new_jersey }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_MANPOWER }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			dsa_fi_open_camp_dix = yes
+			add_manpower = 1000
+		}
+	}
+
+	focus = {
+		id = dsa_nje_state_police
+		icon = GFX_focus_AFG_border_guards
+		x = 68
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_the_guard_answers_to_the_state }
+		allow_branch = {
+			original_tag = NJE
+		}
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_stability = 0.03
+			army_experience = 5
+			custom_effect_tooltip = dsa_tt_nje_schwarzkopf
+			if = {
+				limit = { NOT = { has_country_flag = dsa_nje_schwarzkopf_dismissed } }
+				army_experience = 10
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_nje_sandy_hook
+		icon = GFX_goal_generic_fortify_city
+		x = 68
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_nje_first_new_jersey }
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_MANPOWER }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			navy_experience = 10
+			add_manpower = 1000
+		}
+	}
+
+	focus = {
+		id = dsa_nje_airship_patrol
+		icon = GFX_goal_generic_build_airforce
+		x = 66
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_state_air_service }
+		mutually_exclusive = { focus = dsa_nje_newark_field }
+		allow_branch = {
+			original_tag = NJE
+		}
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_RESEARCH }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			dsa_fi_open_lakehurst = yes
+			navy_experience = 15
+			add_tech_bonus = { name = dsa_nje_airships bonus = 1.0 uses = 1 category = naval_air }
+		}
+	}
+
+	focus = {
+		id = dsa_nje_newark_field
+		icon = GFX_goal_generic_air_fighter
+		x = 68
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_state_air_service }
+		mutually_exclusive = { focus = dsa_nje_airship_patrol }
+		allow_branch = {
+			original_tag = NJE
+		}
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			if = {
+				limit = { 1216 = { is_owned_and_controlled_by = ROOT } }
+				1216 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+			}
+			air_experience = 15
+		}
+	}
+
+	focus = {
+		id = dsa_nje_between_two_rivers
+		icon = GFX_goal_generic_improve_relations
+		x = 90
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_a_sovereign_state }
+		allow_branch = {
+			original_tag = NJE
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			every_country = {
+				limit = { OR = { tag = NYK tag = PEN } NOT = { has_war_with = ROOT } }
+				add_opinion_modifier = { target = ROOT modifier = dsa_nje_two_rivers }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_nje_harbour_compact
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 88
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_nje_between_two_rivers }
+		available = {
+			country_exists = NYK
+			NOT = { has_global_flag = dsa_dsp_hudson_waterfront_settled }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 12 }
+		completion_reward = {
+			NYK = { country_event = { id = dsa_nje.6 days = 1 } }
+			custom_effect_tooltip = dsa_tt_nje_offer_nyk
+		}
+	}
+
+	focus = {
+		id = dsa_nje_delaware_compact
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 90
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_nje_between_two_rivers }
+		available = {
+			country_exists = PEN
+			NOT = { has_non_aggression_pact_with = PEN }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 12 }
+		completion_reward = {
+			PEN = { country_event = { id = dsa_nje.9 days = 1 } }
+			custom_effect_tooltip = dsa_tt_nje_offer_pen
+		}
+	}
+
+	focus = {
+		id = dsa_nje_twelve_mile_circle
+		icon = GFX_goal_generic_more_territorial_claims
+		x = 92
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_nje_between_two_rivers }
+		available = {
+			date > 1937.1.1
+		}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			add_war_support = 0.03
+			if = {
+				limit = { country_exists = DEL }
+				DEL = { add_opinion_modifier = { target = ROOT modifier = dsa_nje_circle_claim } }
+			}
+			custom_effect_tooltip = dsa_tt_nje_disputes
+		}
+	}
+
+	focus = {
+		id = dsa_nje_workshop_of_both
+		icon = GFX_goal_generic_neutrality_focus
+		x = 89
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_nje_harbour_compact }
+		prerequisite = { focus = dsa_nje_delaware_compact }
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_ideas = dsa_nje_workshop_spirit
+		}
+	}
+
+}

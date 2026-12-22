@@ -1,0 +1,1255 @@
+# The Massachusetts focus tree, the roadmap's New England tree. Design, sources and layout: docs/design/MAS_tree.md,
+# citing docs/research/us/NWE.md. Rules: docs/standards.md. The format is described at the top of data/focus/TEX.toml.
+# Curley's organisation runs on the shared machine mechanic (tools/machines.py, data/machines.toml): the dsa_machine_*
+# effects. The Boston Navy Yard, Springfield Armory and Fort Devens are inherited federal installations
+# (data/installations.toml): the dsa_fi_open_* effects.
+#
+# Columns as Massachusetts sees them: Beacon Hill 0-14, the Bay State 17-21, the kept economy 24-36 (moved 6) with
+# Mill and Machine 39-48, the kept military 51-61 (moved 15) with the Yankee Division and Yards Without a Fleet 63-69,
+# the kept foreign policy 72-85 (moved 23) with the Confederation 87-91, the agendas 94-112 (moved 29). Neighbours on
+# a row stand at least two columns apart. States: 357 Greater Boston, 1175 the Old Colony, 1176 Central and Western
+# Massachusetts.
+
+[tree]
+id = "dsa_mas_tree"
+tag = "MAS"
+initial = "dsa_mas_general_court_convenes"
+hide = [
+	"dsa_old_claims",            # replaced by the Confederation: Massachusetts has no live claim
+]
+
+[[include]]
+root = "dsa_the_great_collapse"
+dx = 6
+
+[[include]]
+root = "dsa_the_guard_answers_to_the_state"
+dx = 15
+
+[[include]]
+root = "dsa_a_sovereign_state"
+dx = 23
+
+[[include]]
+root = "dsa_ag_weather_the_storm"
+dx = 29
+
+[[include]]
+root = "dsa_ag_keep_the_unions_forms"
+dx = 29
+
+[[include]]
+root = "dsa_ag_our_rightful_borders"
+dx = 29
+
+[[include]]
+root = "dsa_ag_lead_the_region"
+dx = 29
+
+[[include]]
+root = "dsa_ag_look_to_our_neighbours"
+dx = 29
+
+[opinion]
+dsa_mas_flight = -15
+dsa_mas_consul = 10
+dsa_mas_sacco = 10
+dsa_mas_parishes = 10
+dsa_mas_conference = 15
+dsa_mas_council = 10
+dsa_mas_primacy = -10
+dsa_mas_arbiter = 15
+dsa_mas_federal = 25
+dsa_mas_atlantic = 20
+dsa_mas_neutral = 5
+
+[loc]
+dsa_tt_mas_curley_steps_aside = "§YJames Michael Curley§! leaves the State House."
+dsa_tt_mas_curley_exile = "§YJames Michael Curley§! leaves the state."
+dsa_tt_mas_offer_nha = "New Hampshire decides whether to accept Boston's arbitration. If it does, the Portsmouth Navy Yard dispute is settled for three years."
+dsa_tt_mas_offer_federal = "Each member of our faction decides whether to join a federal New England."
+dsa_tt_mas_members_opinion = "Every member of our faction gains §G+10§! opinion of us."
+dsa_tt_mas_partners = "Maine, New Hampshire, Vermont, Rhode Island and Connecticut"
+dsa_tt_mas_lasting = "§RNo focus removes this spirit.§!"
+dsa_tt_mas_flood_relief = "Worth more if we opened the treasury to the valley towns in the floods."
+dsa_mas_flight = "The flight from Boston"
+dsa_mas_consul = "Consular funds for the Front"
+dsa_mas_sacco = "Proclaimed for Sacco and Vanzetti"
+dsa_mas_parishes = "French parishes in Massachusetts"
+dsa_mas_conference = "New England Governors' Conference"
+dsa_mas_council = "Council of Governors"
+dsa_mas_primacy = "Massachusetts primacy"
+dsa_mas_arbiter = "Arbitrated the Portsmouth yard"
+dsa_mas_federal = "Federal New England"
+dsa_mas_atlantic = "Atlantic trade with Boston"
+dsa_mas_neutral = "Bay State neutrality"
+
+# ============================================================== BEACON HILL ====
+
+[[focus]]
+id = "dsa_mas_general_court_convenes"
+name = "The General Court Convenes"
+desc = "The 149th General Court opened its second session on New Year's Day, the first of a Commonwealth that answers to no one: a Republican Senate by twenty-one to nineteen, a Republican House under Speaker Saltonstall, and James Michael Curley in the governor's chair. Whatever Massachusetts becomes, it will be argued over under the golden dome."
+icon = "GFX_goal_generic_national_unity"
+x = 7
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 50
+add_stability = 0.05
+"""
+
+# ---- Curley's Commonwealth (democratic): the machine and the Yankees ----
+
+[[focus]]
+id = "dsa_mas_curleys_state_house"
+name = "Curley's State House"
+desc = "Four times mayor of Boston and twice before a judge, Curley governs as he always has: from the front, with a crowd behind him and a job for every man who asks. The Yankees on Beacon Hill despise him, and the wards would follow him anywhere."
+icon = "GFX_focus_CHL_endorse_the_constitution"
+x = 1
+y = 1
+cost = 7
+requires = ["dsa_mas_general_court_convenes"]
+exclusive = ["dsa_mas_social_justice_in_boston", "dsa_mas_copley_square_committee", "dsa_mas_mill_cities"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 20
+modifier = { factor = 3 has_government = democratic }
+"""
+reward = """
+add_popularity = { ideology = democratic popularity = 0.10 }
+dsa_movements_boost_democratic = yes
+"""
+
+[[focus]]
+id = "dsa_mas_quabbin_contracts"
+name = "The Quabbin Contracts"
+desc = "Boston's new reservoir at Quabbin needs roads, dams and aqueducts, and somebody has to build them. The governor knows which contractors deserve the work, and so will every ward boss in the Commonwealth."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 1
+y = 2
+requires = ["dsa_mas_curleys_state_house"]
+filters = ["POLITICAL", "INDUSTRY"]
+ai = 10
+reward = """
+dsa_machine_begin = yes
+dsa_machine_feed = yes
+if = {
+	limit = { 1176 = { is_owned_and_controlled_by = ROOT } }
+	1176 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_mas_finance_commission"
+name = "The Finance Commission"
+desc = "The Boston Finance Commission has spent a year in the books of Curley's last term as mayor. The governor appoints its members. A few new appointments and the commission will find that the city's accounts were in perfect order all along, though the papers will say otherwise."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 1
+y = 3
+requires = ["dsa_mas_quabbin_contracts"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_political_power = 50
+add_stability = -0.02
+dsa_machine_expose = yes
+"""
+
+[[focus]]
+id = "dsa_mas_cardinals_word"
+name = "The Cardinal's Word"
+desc = "Politicians call William Cardinal O'Connell Number One, and last year he killed the lottery bill. Nothing passes the General Court that the Archbishop of Boston forbids. A governor who means to last asks his blessing first."
+icon = "GFX_focus_ARG_alvears_democracy"
+x = 1
+y = 4
+requires = ["dsa_mas_finance_commission"]
+filters = ["STABILITY"]
+ai = 10
+reward = """
+add_stability = 0.03
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_mas_commonwealth"
+name = "The Commonwealth of Massachusetts"
+desc = "The General Court confirms the Commonwealth's constitution as the law of a sovereign people: an elected governor, a legislature that sits, courts that answer to no one in Washington."
+icon = "GFX_focus_AFG_revive_the_1923_constitution"
+x = 1
+y = 5
+requires = ["dsa_mas_cardinals_word"]
+filters = ["POLITICAL", "STABILITY"]
+available = """
+OR = {
+	has_government = democratic
+	democratic > 0.5
+}
+"""
+ai = 20
+reward = """
+if = {
+	limit = { NOT = { has_government = democratic } }
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+}
+add_ideas = dsa_mas_commonwealth_spirit
+"""
+
+[[focus]]
+id = "dsa_mas_purple_shamrock"
+name = "The Purple Shamrock"
+desc = "Curley stays, and so does everything that comes with him: the jobs, the contracts, the parades and the enemies. The machine is the government now, and the government is the machine."
+icon = "GFX_focus_mex_jefe_maximo"
+x = 0
+y = 6
+requires = ["dsa_mas_commonwealth"]
+exclusive = ["dsa_mas_beacon_hill_restored"]
+filters = ["POLITICAL"]
+ai = 4
+reward = """
+dsa_machine_feed = yes
+dsa_machine_rule = yes
+if = {
+	limit = { has_idea = dsa_mas_curley_machine_spirit }
+	remove_ideas = dsa_mas_curley_machine_spirit
+}
+add_ideas = dsa_mas_purple_shamrock_spirit
+"""
+
+[[focus]]
+id = "dsa_mas_beacon_hill_restored"
+name = "Beacon Hill Restored"
+desc = "Henry Cabot Lodge beat Curley at the polls, and the Yankee Republicans carry the Commonwealth back to the families who built it. Leverett Saltonstall, Speaker since 1929 and of one of the oldest families in the Commonwealth, takes the governor's chair. The contractors' friends are shown the door."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 2
+y = 6
+requires = ["dsa_mas_commonwealth"]
+exclusive = ["dsa_mas_purple_shamrock"]
+filters = ["POLITICAL", "STABILITY"]
+available = "date > 1936.11.3"
+ai = 12
+reward = """
+if = {
+	limit = { has_character = dsa_mas_leverett_saltonstall }
+	remove_advisor_role = { character = dsa_mas_leverett_saltonstall slot = political_advisor }
+}
+add_country_leader_role = {
+	character = dsa_mas_leverett_saltonstall
+	promote_leader = yes
+	country_leader = {
+		ideology = conservatism
+		expire = "1965.1.1.1"
+		traits = { }
+	}
+}
+if = {
+	limit = { has_character = dsa_mas_james_curley }
+	retire_character = dsa_mas_james_curley
+}
+custom_effect_tooltip = dsa_tt_mas_curley_steps_aside
+if = {
+	limit = { has_idea = dsa_mas_curley_machine_spirit }
+	remove_ideas = dsa_mas_curley_machine_spirit
+}
+dsa_machine_reform = yes
+add_ideas = dsa_mas_yankee_government_spirit
+"""
+
+# ---- The Union Party (non-aligned): Coughlin's Boston, under Thomas O'Brien ----
+
+[[focus]]
+id = "dsa_mas_social_justice_in_boston"
+name = "Social Justice in Boston"
+desc = "Every Sunday afternoon the parlours of South Boston and Dorchester tune in to the radio priest from Michigan. Few cities in the country listen to Father Coughlin as Boston does."
+icon = "GFX_focus_generic_radio_communication"
+x = 5
+y = 1
+cost = 7
+requires = ["dsa_mas_general_court_convenes"]
+exclusive = ["dsa_mas_curleys_state_house", "dsa_mas_copley_square_committee", "dsa_mas_mill_cities"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 3
+modifier = { factor = 5 has_government = neutrality }
+"""
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.10 }
+add_to_variable = { var = dsa_mv_social_justice value = 10 }
+clamp_variable = { var = dsa_mv_social_justice min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_mas_railroad_brotherhoods"
+name = "The Railroad Brotherhoods"
+desc = "Thomas O'Brien was Suffolk County's district attorney and has spent the years since as counsel to the railroad unions. The Brotherhoods trust him, and with the New Haven in receivership they need someone to trust."
+icon = "GFX_focus_ITA_workers_unions"
+x = 5
+y = 2
+requires = ["dsa_mas_social_justice_in_boston"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.05 }
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_mas_union_party_ticket"
+name = "The Union Party Ticket"
+desc = "The National Union puts up a ticket of its own, neither Curley's Democrats nor the Yankees' Republicans, and O'Brien heads it. The radio priest blesses it from Michigan."
+icon = "GFX_goal_generic_propaganda"
+x = 5
+y = 3
+requires = ["dsa_mas_railroad_brotherhoods"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+dsa_mas_thomas_obrien_arrives = yes
+add_popularity = { ideology = neutrality popularity = 0.05 }
+"""
+
+[[focus]]
+id = "dsa_mas_commonwealth_of_the_bay"
+name = "The Commonwealth of the Bay"
+desc = "The Union Party carries the cities and the General Court gives way. O'Brien takes the State House promising money for the people and an end to the bankers' Commonwealth, and the elections can wait until the work is done. Curley goes home."
+icon = "GFX_focus_ARG_support_radical_nationalism"
+x = 5
+y = 4
+requires = ["dsa_mas_union_party_ticket"]
+filters = ["POLITICAL"]
+available = """
+date > 1936.11.3
+OR = {
+	has_government = neutrality
+	neutrality > 0.3
+}
+"""
+ai = 5
+reward = """
+set_politics = { ruling_party = neutrality elections_allowed = no }
+dsa_mas_thomas_obrien_arrives = yes
+promote_character = dsa_mas_thomas_obrien
+if = {
+	limit = { has_character = dsa_mas_james_curley }
+	retire_character = dsa_mas_james_curley
+}
+custom_effect_tooltip = dsa_tt_mas_curley_steps_aside
+if = {
+	limit = { has_idea = dsa_mas_curley_machine_spirit }
+	remove_ideas = dsa_mas_curley_machine_spirit
+}
+add_ideas = dsa_mas_social_justice_commonwealth_spirit
+"""
+
+[[focus]]
+id = "dsa_mas_monetary_reform"
+name = "The Monetary Reform"
+desc = "The National Union has preached for years that the money power, not the mills, is to blame. The Commonwealth's bank lends to the mill towns at no interest, and the old owners are told to take the loans or sell."
+icon = "GFX_focus_CHL_devalue_the_peso_export"
+x = 5
+y = 5
+requires = ["dsa_mas_commonwealth_of_the_bay"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+add_political_power = -75
+add_stability = -0.05
+if = {
+	limit = { has_idea = dsa_mas_mills_closing_spirit }
+	remove_ideas = dsa_mas_mills_closing_spirit
+}
+"""
+
+[[focus]]
+id = "dsa_mas_radio_parishes"
+name = "The Radio Parishes"
+desc = "The Commonwealth's own station carries the Sunday sermons now. Many listeners hear hope in them. Others hear what the radio priest has begun to say about the Jews, and the young men who listen hardest have started to say it in the street."
+icon = "GFX_focus_generic_radio_communication"
+x = 5
+y = 6
+requires = ["dsa_mas_monetary_reform"]
+filters = ["STABILITY"]
+ai = 5
+reward = """
+add_stability = 0.05
+add_to_variable = { var = dsa_mv_far_right value = 5 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- The Christian Front (fascist): Francis Moran, written critically ----
+
+[[focus]]
+id = "dsa_mas_copley_square_committee"
+name = "The Copley Square Committee"
+desc = "A young man from South Boston, Francis Moran, runs a committee from a hotel room on Copley Square that calls itself the defender of the Constitution. It wants Boston kept out of other people's wars, and it has a great deal to say about who it thinks is pushing Boston into them."
+icon = "GFX_focus_CZE_unify_the_fascist_parties"
+x = 9
+y = 1
+cost = 7
+requires = ["dsa_mas_general_court_convenes"]
+exclusive = ["dsa_mas_curleys_state_house", "dsa_mas_social_justice_in_boston", "dsa_mas_mill_cities"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 1
+modifier = { factor = 5 has_government = fascism }
+"""
+reward = """
+add_popularity = { ideology = fascism popularity = 0.05 }
+add_to_variable = { var = dsa_mv_far_right value = 5 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_mas_sympathisers_in_the_ranks"
+name = "Sympathisers in the Ranks"
+desc = "Some of the patrolmen at the Copley Square meetings are off duty, and some are not. Guardsmen come too. Nobody in the department or the armouries seems to mind."
+icon = "GFX_focus_generic_strike_at_democracy1"
+x = 9
+y = 2
+requires = ["dsa_mas_copley_square_committee"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = fascism popularity = 0.05 }
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_mas_consuls_money"
+name = "The Consul's Money"
+desc = "Herbert Scholz, the German consul in Boston, is generous to his friends. The committee's printing bills are paid, its speakers' halls are hired, and its leader has a contact at the consulate who asks after his plans."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 9
+y = 3
+requires = ["dsa_mas_sympathisers_in_the_ranks"]
+filters = ["POLITICAL"]
+available = "date > 1938.1.1"
+ai = 5
+reward = """
+add_popularity = { ideology = fascism popularity = 0.05 }
+if = {
+	limit = { country_exists = GER }
+	GER = { add_opinion_modifier = { target = ROOT modifier = dsa_mas_consul } }
+}
+"""
+
+[[focus]]
+id = "dsa_mas_front_in_the_arena"
+name = "The Front in the Arena"
+desc = "The committee becomes the Christian Front, and the Front fills the Boston Arena. The speakers name the enemies of Christian America, and the crowd knows whom they mean."
+icon = "GFX_focus_generic_strike_at_democracy2"
+x = 9
+y = 4
+requires = ["dsa_mas_consuls_money"]
+filters = ["POLITICAL"]
+available = "date > 1938.11.1"
+ai = 5
+reward = """
+add_popularity = { ideology = fascism popularity = 0.10 }
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_mas_boycotts_and_beatings"
+name = "Boycotts and Beatings"
+desc = "The Front's men picket Jewish shops across the city, and gangs of youths beat Jewish boys on the way home from school while the police look away. The families who can leave are leaving: shopkeepers, doctors, the professors at Harvard and MIT. Their neighbours remember who stood by."
+icon = "GFX_focus_generic_strike_at_democracy3"
+x = 9
+y = 5
+requires = ["dsa_mas_front_in_the_arena"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_stability = -0.05
+add_ideas = dsa_mas_flight_from_boston_spirit
+custom_effect_tooltip = dsa_tt_mas_lasting
+every_country = {
+	limit = { OR = { tag = ENG tag = NYK tag = CNT tag = RIS } }
+	add_opinion_modifier = { target = ROOT modifier = dsa_mas_flight }
+}
+"""
+
+[[focus]]
+id = "dsa_mas_national_state"
+name = "The Massachusetts National State"
+desc = "The Front's sympathisers in the police stand aside while its marchers take the State House and the armouries, and the General Court votes its own dissolution under guard. Moran proclaims a National State from Beacon Hill. Curley takes the night train to New York."
+icon = "GFX_focus_ITA_generic_fascist_workers"
+x = 9
+y = 6
+requires = ["dsa_mas_boycotts_and_beatings"]
+filters = ["POLITICAL"]
+available = """
+date > 1938.11.1
+OR = {
+	has_government = fascism
+	fascism > 0.3
+}
+"""
+ai = 5
+reward = """
+set_politics = { ruling_party = fascism elections_allowed = no }
+dsa_mas_francis_moran_arrives = yes
+promote_character = dsa_mas_francis_moran
+if = {
+	limit = { has_character = dsa_mas_james_curley }
+	retire_character = dsa_mas_james_curley
+}
+custom_effect_tooltip = dsa_tt_mas_curley_exile
+if = {
+	limit = { has_idea = dsa_mas_curley_machine_spirit }
+	remove_ideas = dsa_mas_curley_machine_spirit
+}
+add_ideas = dsa_mas_national_state_spirit
+"""
+
+# ---- The Workers' Commonwealth (communist): the mill cities and the yard ----
+
+[[focus]]
+id = "dsa_mas_mill_cities"
+name = "The Mill Cities"
+desc = "In Fall River, New Bedford and Lowell the mills that are still open pay less every year, and the ones that are closed pay nothing. The party is small, but it is the only party that comes to the mill gates."
+icon = "GFX_focus_generic_red_flags"
+x = 13
+y = 1
+cost = 7
+requires = ["dsa_mas_general_court_convenes"]
+exclusive = ["dsa_mas_curleys_state_house", "dsa_mas_social_justice_in_boston", "dsa_mas_copley_square_committee"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 2
+modifier = { factor = 5 has_government = communism }
+"""
+reward = """
+add_popularity = { ideology = communism popularity = 0.05 }
+dsa_movements_boost_communism = yes
+"""
+
+[[focus]]
+id = "dsa_mas_sacco_and_vanzetti"
+name = "Sacco and Vanzetti"
+desc = "Nine years ago the Commonwealth sent two Italian anarchists to the chair at Charlestown after a trial half the world called a frame-up, and Harvard's president said it was fair. The North End has not forgotten, and neither has the party."
+icon = "GFX_focus_NOR_a_resurgent_labor_movement"
+x = 13
+y = 2
+requires = ["dsa_mas_mill_cities"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.05 }
+add_to_variable = { var = dsa_mv_communist_left value = 5 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_mas_textile_locals"
+name = "The Textile Locals"
+desc = "The 1934 strike was beaten everywhere in New England, but the locals it built are still meeting in church basements and union halls. Bring them together under one committee, and let the party's men sit on it."
+icon = "GFX_focus_ITA_workers_unions"
+x = 13
+y = 3
+requires = ["dsa_mas_sacco_and_vanzetti"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.05 }
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_mas_fore_river_walks_out"
+name = "Fore River Walks Out"
+desc = "Fore River had nearly five thousand men in 1931 and kept eight hundred. The ones it kept walk out, and the ones it let go come to stand beside them at the Quincy gates."
+icon = "GFX_focus_FIN_finnish_federation_of_trade_unions"
+x = 13
+y = 4
+requires = ["dsa_mas_textile_locals"]
+filters = ["POLITICAL"]
+available = "date > 1937.1.1"
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.10 }
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_mas_hoods_campaign"
+name = "Hood's Campaign"
+desc = "Otis Hood has run for every office the party could put him up for and has never come close. This time the crowds at his meetings are larger than the halls."
+icon = "GFX_goal_generic_propaganda"
+x = 13
+y = 5
+requires = ["dsa_mas_fore_river_walks_out"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.05 }
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_mas_workers_commonwealth"
+name = "The Massachusetts Workers' Commonwealth"
+desc = "The mill committees and the Quincy strikers march on Beacon Hill together and the Guard does not fire. A council of the mill towns and the yards takes the State House, with Hood at its head. Curley crosses into New Hampshire before dawn."
+icon = "GFX_focus_GER_proletarian_dictatorship"
+x = 13
+y = 6
+requires = ["dsa_mas_hoods_campaign"]
+filters = ["POLITICAL"]
+available = """
+date > 1938.1.1
+OR = {
+	has_government = communism
+	communism > 0.3
+}
+"""
+ai = 5
+reward = """
+set_politics = { ruling_party = communism elections_allowed = no }
+dsa_mas_otis_hood_arrives = yes
+promote_character = dsa_mas_otis_hood
+if = {
+	limit = { has_character = dsa_mas_james_curley }
+	retire_character = dsa_mas_james_curley
+}
+custom_effect_tooltip = dsa_tt_mas_curley_exile
+if = {
+	limit = { has_idea = dsa_mas_curley_machine_spirit }
+	remove_ideas = dsa_mas_curley_machine_spirit
+}
+add_ideas = dsa_workers_commonwealth_spirit
+"""
+
+[[focus]]
+id = "dsa_mas_councils_run_the_yards"
+name = "The Councils Run the Yards"
+desc = "The Quincy yard and the Charlestown yard pass to their workers' councils, and the councils lay down hulls for the Commonwealth. The insurance houses move to Hartford."
+icon = "GFX_goal_generic_construct_naval_dockyard"
+x = 13
+y = 7
+requires = ["dsa_mas_workers_commonwealth"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+if = {
+	limit = { 357 = { is_owned_and_controlled_by = ROOT } }
+	357 = { add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+}
+add_stability = -0.05
+"""
+
+# ============================================================== THE BAY STATE ====
+
+[[focus]]
+id = "dsa_mas_old_colony"
+name = "The Old Colony"
+desc = "From Plymouth Rock to Fall River, the old colony of the Pilgrims has outlived its mills and kept its memories. The Commonwealth was the first of the colonies to make a nation of itself, and it means to remember why."
+icon = "GFX_goal_generic_national_unity"
+x = 19
+y = 0
+filters = ["POLITICAL"]
+ai = 10
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_mas_proclamation_for_sacco_and_vanzetti"
+name = "A Proclamation for Sacco and Vanzetti"
+desc = "The governor proclaims that Nicola Sacco and Bartolomeo Vanzetti were not fairly tried, and that any stigma attached to their names is removed. The Yankee families who sat on the governor's committee in 1927 will never forgive it. The North End will never forget it."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 17
+y = 1
+requires = ["dsa_mas_old_colony"]
+exclusive = ["dsa_mas_verdict_stands"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 4
+reward = """
+add_political_power = -50
+add_stability = 0.03
+add_to_variable = { var = dsa_mv_communist_left value = -5 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+dsa_movements_update_drift = yes
+if = {
+	limit = { country_exists = ITA }
+	ITA = { add_opinion_modifier = { target = ROOT modifier = dsa_mas_sacco } }
+}
+"""
+
+[[focus]]
+id = "dsa_mas_verdict_stands"
+name = "Let the Verdict Stand"
+desc = "The courts heard the case, the governor's committee reviewed it, and the men are nine years dead. The Commonwealth has more pressing business than reopening the Dedham trial."
+icon = "GFX_goal_generic_political_pressure"
+x = 19
+y = 1
+requires = ["dsa_mas_old_colony"]
+exclusive = ["dsa_mas_proclamation_for_sacco_and_vanzetti"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_political_power = 25
+add_stability = -0.02
+add_to_variable = { var = dsa_mv_communist_left value = 5 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_mas_french_parishes"
+name = "French Parishes"
+desc = "Lowell, Fall River and New Bedford have French-Canadian parishes, schools and newspapers, and an Irish hierarchy that would rather they had none. Let the mill towns keep their own language in their own churches, and Quebec will notice."
+icon = "GFX_focus_AST_department_of_aboriginal_affairs"
+x = 21
+y = 1
+requires = ["dsa_mas_old_colony"]
+filters = ["STABILITY"]
+ai = 8
+reward = """
+add_stability = 0.03
+if = {
+	limit = { country_exists = CAN }
+	CAN = { add_opinion_modifier = { target = ROOT modifier = dsa_mas_parishes } }
+}
+"""
+
+[[focus]]
+id = "dsa_mas_old_ironsides"
+name = "Old Ironsides"
+desc = "The frigate Constitution came home to Charlestown in 1934 after three years and ninety ports. Every schoolboy in the Commonwealth knows her name."
+icon = "GFX_goal_generic_navy_doctrines_tactics"
+x = 19
+y = 2
+requires = ["dsa_mas_old_colony"]
+filters = ["WAR_SUPPORT", "NAVY_XP"]
+ai = 8
+reward = """
+add_war_support = 0.03
+navy_experience = 10
+"""
+
+[[focus]]
+id = "dsa_mas_state_police"
+name = "The State Police"
+desc = "The Commonwealth had a state constabulary before any other state, and Daniel Needham ran public safety before he took the Yankee Division. Give the State Police the roads, the borders and the strikes, and leave the Guard to soldiering."
+icon = "GFX_focus_AFG_border_guards"
+x = 21
+y = 2
+requires = ["dsa_mas_old_colony"]
+filters = ["STABILITY", "ARMY_XP"]
+ai = 8
+reward = """
+add_stability = 0.03
+army_experience = 5
+"""
+
+# ============================================================== MILL AND MACHINE ====
+
+[[focus]]
+id = "dsa_mas_mill_question"
+name = "The Mill Question"
+desc = "Amoskeag shut its gates at Manchester on Christmas Eve, and the mills of Fall River, New Bedford and Lowell are not far behind. The owners want money to stay; the bankers say the floors are worth more empty."
+icon = "GFX_goal_generic_production"
+x = 40
+y = 1
+requires = ["dsa_the_great_collapse"]
+filters = ["INDUSTRY"]
+ai = 12
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_mas_let_the_floors_out"
+name = "Let the Floors Out"
+desc = "Do as the Manchester businessmen did with Amoskeag: buy the dead mills cheap and let the floors to anyone who will make anything at all. Shoes, wire, radios, rubber goods. The looms go for scrap."
+icon = "GFX_goal_generic_construct_civ_factory"
+x = 39
+y = 2
+requires = ["dsa_mas_mill_question"]
+exclusive = ["dsa_mas_subsidise_the_mills"]
+filters = ["INDUSTRY"]
+ai = 12
+reward = """
+if = {
+	limit = { has_idea = dsa_mas_mills_closing_spirit }
+	remove_ideas = dsa_mas_mills_closing_spirit
+}
+add_stability = -0.03
+add_ideas = dsa_mas_mill_floors_spirit
+"""
+
+[[focus]]
+id = "dsa_mas_subsidise_the_mills"
+name = "Subsidise the Mills"
+desc = "The Commonwealth pays the difference between a Fall River wage and a Carolina wage, and the looms keep running. It is the most expensive thing the treasury has ever done, and every mill town will vote for it."
+icon = "GFX_goal_generic_consumer_goods"
+x = 41
+y = 2
+requires = ["dsa_mas_mill_question"]
+exclusive = ["dsa_mas_let_the_floors_out"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 6
+reward = """
+if = {
+	limit = { has_idea = dsa_mas_mills_closing_spirit }
+	remove_ideas = dsa_mas_mills_closing_spirit
+}
+add_political_power = -100
+add_stability = 0.03
+add_ideas = dsa_mas_mill_subsidies_spirit
+"""
+
+[[focus]]
+id = "dsa_mas_shoe_towns"
+name = "The Shoe Towns"
+desc = "Brockton calls itself the City of Shoes, and Lynn and Haverhill could say the same. Every army marches in boots, and the Commonwealth's shoe shops can make more of them than any state's."
+icon = "GFX_goal_generic_production"
+x = 40
+y = 3
+requires_any = ["dsa_mas_let_the_floors_out", "dsa_mas_subsidise_the_mills"]
+filters = ["INDUSTRY"]
+ai = 8
+reward = """
+add_stability = 0.02
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_mas_flood_control"
+name = "Flood Control on the Connecticut"
+desc = "The river took Springfield's streets in March and will take them again. Levees, flood walls and dams on the tributaries, paid for by the Commonwealth, since there is no one else to pay."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 43
+y = 3
+requires = ["dsa_public_works"]
+filters = ["INDUSTRY", "STABILITY"]
+ai_raw = """
+base = 6
+modifier = { factor = 3 has_country_flag = dsa_mas_flood_relief }
+"""
+reward = """
+if = {
+	limit = { 1176 = { is_owned_and_controlled_by = ROOT } }
+	1176 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+add_stability = 0.02
+custom_effect_tooltip = dsa_tt_mas_flood_relief
+if = {
+	limit = { has_country_flag = dsa_mas_flood_relief }
+	add_stability = 0.02
+}
+"""
+
+[[focus]]
+id = "dsa_mas_port_of_boston"
+name = "The Port of Boston"
+desc = "Boston is the port of all New England, and with the New Haven bankrupt the sea is the cheapest road there is. Dredge the channels, open the state piers and let the coal and oil come in by water."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 45
+y = 3
+requires = ["dsa_public_works"]
+filters = ["INDUSTRY", "INTERNATIONAL_TRADE"]
+ai = 8
+reward = """
+if = {
+	limit = { 357 = { is_owned_and_controlled_by = ROOT } }
+	357 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+add_timed_idea = { idea = dsa_mas_port_of_boston_spirit days = 365 }
+"""
+
+[[focus]]
+id = "dsa_mas_quincy_yard"
+name = "The Quincy Yard"
+desc = "Bethlehem's Fore River yard at Quincy built the cruisers Quincy and Vincennes and had nearly five thousand men five years ago. The Commonwealth guarantees the orders, and the ways fill again."
+icon = "GFX_goal_generic_construct_naval_dockyard"
+x = 40
+y = 4
+requires = ["dsa_reopen_the_mills"]
+filters = ["INDUSTRY", "NAVY_XP"]
+ai = 12
+reward = """
+if = {
+	limit = { 357 = { is_owned_and_controlled_by = ROOT } }
+	357 = { add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_mas_charlestown_yard"
+name = "The Charlestown Yard"
+desc = "The Boston Navy Yard built destroyers in its second dry dock until the Union's orders stopped, and it still makes the Navy's anchor chain. The caretakers open the gates for the Commonwealth's shipwrights."
+icon = "GFX_goal_generic_build_navy"
+x = 42
+y = 4
+requires = ["dsa_reopen_the_mills"]
+filters = ["INDUSTRY", "NAVY_XP"]
+ai = 10
+reward = "dsa_fi_open_boston_navy_yard = yes"
+
+[[focus]]
+id = "dsa_mas_springfield_armory"
+name = "Springfield Armory"
+desc = "The national armoury at Springfield made the Union's rifles. The Union is gone; the machine tools, the gauges and the men are still there."
+icon = "GFX_goal_generic_small_arms"
+x = 44
+y = 4
+requires = ["dsa_reopen_the_mills"]
+filters = ["INDUSTRY"]
+ai = 12
+reward = "dsa_fi_open_springfield_armory = yes"
+
+[[focus]]
+id = "dsa_mas_garands_rifle"
+name = "Garand's Rifle"
+desc = "John Garand has finished his semi-automatic rifle at Springfield, designed for an army that no longer exists. Retool the shops and give it to the Commonwealth's own."
+icon = "GFX_goal_generic_small_arms"
+x = 44
+y = 5
+requires = ["dsa_mas_springfield_armory"]
+filters = ["RESEARCH"]
+ai = 10
+reward = """
+add_tech_bonus = { name = dsa_mas_garand bonus = 1.0 uses = 1 category = infantry_weapons }
+add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 }
+"""
+
+[[focus]]
+id = "dsa_mas_bushs_laboratory"
+name = "Bush's Laboratory"
+desc = "Vannevar Bush's differential analyser at MIT fills a room and solves equations no clerk could. Fund his laboratory, and the engineers will follow it to Cambridge."
+icon = "GFX_focus_ARG_universidad_de_buenos_aires"
+x = 46
+y = 4
+requires = ["dsa_state_university_research"]
+filters = ["RESEARCH"]
+ai = 10
+reward = "add_tech_bonus = { name = dsa_mas_bush bonus = 1.0 uses = 1 category = computing_tech }"
+
+[[focus]]
+id = "dsa_mas_raytheon_works"
+name = "The Raytheon Works"
+desc = "Bush helped found the American Appliance Company in 1922, and as Raytheon it makes radio tubes in Cambridge. Its engineers say a tube can do things a radio was never meant to do."
+icon = "GFX_goal_generic_radar"
+x = 46
+y = 5
+requires = ["dsa_mas_bushs_laboratory"]
+filters = ["RESEARCH"]
+ai = 8
+reward = "add_tech_bonus = { name = dsa_mas_raytheon bonus = 1.0 uses = 1 category = radar_tech }"
+
+[[focus]]
+id = "dsa_mas_goddard_comes_home"
+name = "Goddard Comes Home"
+desc = "Robert Goddard flew the first liquid-fuelled rocket at Auburn in 1926 and took his work to New Mexico on Guggenheim money. The money is gone with the rest. Worcester offers him his old department at Clark and a range of his own."
+icon = "GFX_focus_generic_air_research_boost"
+x = 48
+y = 4
+requires = ["dsa_state_university_research"]
+filters = ["RESEARCH"]
+ai = 8
+reward = "add_tech_bonus = { name = dsa_mas_goddard bonus = 1.0 uses = 1 category = rocketry }"
+
+# ============================================================== THE YANKEE DIVISION ====
+
+[[focus]]
+id = "dsa_mas_yankee_division"
+name = "The Yankee Division"
+desc = "The 26th Division has been all Massachusetts since 1920, and Major General Needham has commanded it since 1934. Fill its regiments, buy its rifles and call it what it is: the Commonwealth's army."
+icon = "GFX_focus_BRA_national_guard"
+x = 63
+y = 1
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["ARMY_XP"]
+ai = 12
+reward = """
+army_experience = 15
+add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 }
+"""
+
+[[focus]]
+id = "dsa_mas_fort_devens"
+name = "Fort Devens"
+desc = "Five thousand acres, the best training ground in New England, and the 13th Infantry's barracks standing empty. Open the post to the Yankee Division."
+icon = "GFX_goal_generic_army_doctrines"
+x = 63
+y = 2
+requires = ["dsa_mas_yankee_division"]
+filters = ["ARMY_XP", "MANPOWER"]
+ai = 10
+reward = """
+dsa_fi_open_fort_devens = yes
+add_manpower = 1000
+"""
+
+[[focus]]
+id = "dsa_mas_guard_in_the_floods"
+name = "The Guard in the Floods"
+desc = "When the river came through Springfield, Adjutant General Rose put the Guard in boats and kept the city fed. Make it the Guard's duty in law: the Commonwealth's soldiers come when the water does."
+icon = "GFX_goal_generic_defence"
+x = 65
+y = 2
+requires = ["dsa_mas_yankee_division"]
+filters = ["STABILITY", "ARMY_XP"]
+ai = 8
+reward = """
+add_stability = 0.03
+army_experience = 5
+"""
+
+[[focus]]
+id = "dsa_mas_camp_edwards"
+name = "Camp Edwards"
+desc = "The Military Reservation at Falmouth on the Cape has room for a division's camps and a field for its aeroplanes. Pave the field and build the hangars."
+icon = "GFX_goal_generic_build_airforce"
+x = 63
+y = 3
+requires = ["dsa_mas_fort_devens"]
+filters = ["AIR_XP", "ARMY_XP"]
+ai = 8
+reward = """
+if = {
+	limit = { 1175 = { is_owned_and_controlled_by = ROOT } }
+	1175 = { add_building_construction = { type = air_base level = 1 instant_build = yes } }
+}
+army_experience = 10
+"""
+
+[[focus]]
+id = "dsa_mas_army_base_south_boston"
+name = "The Army Base at South Boston"
+desc = "The First Corps Area ran the Army in all six New England states from the Army Base in South Boston. Its staff officers have nowhere to go and every reason to stay. Give them a Commonwealth general staff."
+icon = "GFX_goal_generic_position_armies"
+x = 65
+y = 3
+requires = ["dsa_recruit_the_regulars"]
+filters = ["ARMY_XP"]
+ai = 8
+reward = """
+army_experience = 15
+add_timed_idea = { idea = dsa_mas_army_base_spirit days = 365 }
+"""
+
+[[focus]]
+id = "dsa_mas_harbour_forts"
+name = "The Harbour Forts"
+desc = "Fort Duvall's two sixteen-inch guns and Fort Ruckman's long-range twelve-inch guns at Nahant still command the approaches to Boston. Man them, and no fleet comes up the harbour."
+icon = "GFX_goal_generic_fortify_city"
+x = 67
+y = 2
+requires = ["dsa_coastal_defence"]
+filters = ["NAVY_XP"]
+ai = 8
+reward = """
+if = {
+	limit = { 357 = { is_owned_and_controlled_by = ROOT } }
+	357 = { add_building_construction = { type = coastal_bunker level = 2 province = 6732 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_mas_241st_coast_artillery"
+name = "The 241st Coast Artillery"
+desc = "The Guard's own half of the harbour defences has drilled on the Regulars' guns since 1924. Fill the batteries from the dockside wards."
+icon = "GFX_goal_generic_army_artillery"
+x = 67
+y = 3
+requires = ["dsa_mas_harbour_forts"]
+filters = ["MANPOWER"]
+ai = 6
+reward = """
+add_manpower = 1000
+navy_experience = 5
+"""
+
+# ---- Yards Without a Fleet ----
+
+[[focus]]
+id = "dsa_mas_walshs_naval_affairs"
+name = "Walsh's Naval Affairs"
+desc = "David Walsh has spent most of two decades in the Senate learning how navies are paid for and built. There is no Senate now, and no Union navy. There is a Commonwealth that needs one."
+icon = "GFX_goal_generic_navy_doctrines_tactics"
+x = 69
+y = 1
+requires = ["dsa_state_navy"]
+filters = ["NAVY_XP"]
+ai = 8
+reward = "navy_experience = 15"
+
+[[focus]]
+id = "dsa_mas_destroyers_from_charlestown"
+name = "Destroyers from Charlestown"
+desc = "The Charlestown yard learned to build destroyers in Dry Dock Two before the orders stopped. Lay down a flotilla for the Commonwealth on the same drawings."
+icon = "GFX_goal_generic_build_navy"
+x = 69
+y = 2
+requires = ["dsa_state_navy", "dsa_mas_charlestown_yard"]
+filters = ["RESEARCH", "NAVY_XP"]
+ai = 8
+reward = """
+add_tech_bonus = { name = dsa_mas_charlestown bonus = 1.0 uses = 1 category = dd_tech }
+navy_experience = 10
+"""
+
+[[focus]]
+id = "dsa_mas_carrier_at_quincy"
+name = "A Carrier at Quincy"
+desc = "Fore River built the Union's cruisers. Give it the drawings for a carrier of the Commonwealth's own, and the Quincy men will build a flight deck."
+icon = "GFX_goal_generic_navy_cruiser"
+x = 69
+y = 3
+cost = 15
+requires = ["dsa_mas_destroyers_from_charlestown", "dsa_mas_quincy_yard"]
+filters = ["RESEARCH", "NAVY_XP"]
+ai = 6
+reward = """
+add_tech_bonus = { name = dsa_mas_quincy_carrier bonus = 1.0 uses = 1 category = cv_tech }
+navy_experience = 25
+"""
+
+# ============================================================== THE CONFEDERATION ====
+
+[[focus]]
+id = "dsa_mas_governors_conference"
+name = "The Governors' Conference"
+desc = "The six governors have met every few months since the money stopped coming from Washington. Make it a standing conference with a secretary in Boston, so that Augusta and Montpelier hear from the State House before they hear from Albany."
+icon = "GFX_goal_generic_improve_relations"
+x = 88
+y = 1
+requires = ["dsa_a_sovereign_state"]
+filters = ["POLITICAL"]
+ai = 15
+reward = """
+every_country = {
+	limit = { OR = { tag = MNE tag = NHA tag = VMT tag = RIS tag = CNT } NOT = { has_war_with = ROOT } }
+	add_opinion_modifier = { target = ROOT modifier = dsa_mas_conference }
+}
+"""
+
+[[focus]]
+id = "dsa_mas_council_of_governors"
+name = "A Council of Governors"
+desc = "Sign the compact at Hartford, where New England's delegates met in 1814: a Council of Governors, one vote to a state, meeting in Boston. Nothing binds a state that will not be bound, and nothing frightens the small ones."
+icon = "GFX_goal_generic_alliance"
+x = 87
+y = 2
+requires = ["dsa_convene_the_conference", "dsa_mas_governors_conference"]
+exclusive = ["dsa_mas_federal_new_england", "dsa_mas_massachusetts_primacy"]
+filters = ["POLITICAL"]
+ai = 15
+reward = """
+add_political_power = 50
+every_country = {
+	limit = { is_in_faction_with = ROOT NOT = { tag = ROOT } }
+	add_opinion_modifier = { target = ROOT modifier = dsa_mas_council }
+}
+custom_effect_tooltip = dsa_tt_mas_members_opinion
+add_ideas = dsa_mas_council_of_governors_spirit
+"""
+
+[[focus]]
+id = "dsa_mas_federal_new_england"
+name = "A Federal New England"
+desc = "Propose a federal union at Hartford: an elected executive for all New England, one army, one currency, the states keeping their own legislatures. The small states would give up a great deal, and so would Boston."
+icon = "GFX_goal_generic_major_alliance"
+x = 89
+y = 2
+requires = ["dsa_convene_the_conference", "dsa_mas_governors_conference"]
+exclusive = ["dsa_mas_council_of_governors", "dsa_mas_massachusetts_primacy"]
+filters = ["POLITICAL"]
+available = """
+is_faction_leader = yes
+num_faction_members > 3
+"""
+ai = 6
+reward = """
+every_country = {
+	limit = { is_in_faction_with = ROOT NOT = { tag = ROOT } }
+	country_event = { id = dsa_mas.7 days = 1 }
+}
+custom_effect_tooltip = dsa_tt_mas_offer_federal
+"""
+
+[[focus]]
+id = "dsa_mas_massachusetts_primacy"
+name = "Massachusetts Primacy"
+desc = "Massachusetts has more people than the other five together, the yards, the armoury and the money. Let the Compact say so: Boston chairs, Boston commands, and the small states follow."
+icon = "GFX_goal_generic_political_pressure"
+x = 91
+y = 2
+requires = ["dsa_convene_the_conference", "dsa_mas_governors_conference"]
+exclusive = ["dsa_mas_council_of_governors", "dsa_mas_federal_new_england"]
+filters = ["POLITICAL", "WAR_SUPPORT"]
+ai = 4
+reward = """
+add_war_support = 0.05
+add_political_power = 50
+every_country = {
+	limit = { OR = { tag = MNE tag = NHA tag = VMT tag = RIS tag = CNT } }
+	add_opinion_modifier = { target = ROOT modifier = dsa_mas_primacy }
+}
+"""
+
+[[focus]]
+id = "dsa_mas_portsmouth_arbitration"
+name = "The Portsmouth Arbitration"
+desc = "New Hampshire has claimed Seavey's Island and the submarine yard on it for a century, and the yard sits on Maine's side of the Piscataqua. Offer Boston's arbitration before the two of them settle it with the Guard."
+icon = "GFX_goal_generic_neutrality_focus"
+x = 87
+y = 3
+requires = ["dsa_mas_governors_conference"]
+filters = ["POLITICAL"]
+available = """
+country_exists = NHA
+country_exists = MNE
+NOT = { has_global_flag = dsa_dsp_portsmouth_yard_settled }
+"""
+ai = 10
+reward = """
+NHA = { country_event = { id = dsa_mas.4 days = 1 } }
+custom_effect_tooltip = dsa_tt_mas_offer_nha
+"""
+
+[[focus]]
+id = "dsa_mas_lean_to_the_sea"
+name = "Lean to the Sea"
+desc = "Boston grew rich trading across the Atlantic, and the Yankee houses still have their partners in London. Open the port to British shipping and British credit, and let the coal come from Cardiff if Pennsylvania will not send it."
+icon = "GFX_goal_generic_trade"
+x = 89
+y = 3
+requires = ["dsa_mas_governors_conference"]
+exclusive = ["dsa_mas_walshs_neutrality"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 8
+reward = """
+if = {
+	limit = { country_exists = ENG }
+	ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_mas_atlantic } }
+}
+add_ideas = dsa_mas_atlantic_trade_spirit
+"""
+
+[[focus]]
+id = "dsa_mas_walshs_neutrality"
+name = "Walsh's Neutrality"
+desc = "Senator Walsh has fought every scheme to drag the Union into Europe's quarrels, and Irish Boston has no love for London. The Commonwealth trades with all and fights for none."
+icon = "GFX_goal_generic_neutrality_focus"
+x = 91
+y = 3
+requires = ["dsa_mas_governors_conference"]
+exclusive = ["dsa_mas_lean_to_the_sea"]
+filters = ["STABILITY"]
+ai = 6
+reward = """
+add_ideas = dsa_mas_bay_state_neutrality_spirit
+every_country = {
+	limit = { OR = { tag = ENG tag = GER } }
+	add_opinion_modifier = { target = ROOT modifier = dsa_mas_neutral }
+}
+"""

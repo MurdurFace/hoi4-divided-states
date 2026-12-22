@@ -92,6 +92,10 @@ Paste the newest entry into the Workshop change notes box when uploading.
   the St. Louis plants and Lambert Field, and the Missouri Valley Pact with offers to settle Kansas City and the Bootheel.
 - Oklahoma has its own focus tree: Marland's statehouse war ending with Lee, Murray or worse, proration by compact or
   decree, the colour line and the Five Tribes, the Dust Bowl, Fort Sill's guns and free bridges on the Red River.
+- Massachusetts has its own tree, the New England tree: Curley's machine or the Yankee Republicans, Coughlin's Union
+  Party, Moran's Christian Front or the mill towns; the mills, the yards, Springfield Armory, and the Hartford Compact.
+- New Jersey has its own tree: Hoffman, the Clean Government reformers, Hague's Organization, the Bund and the Klan, or
+  the Workers' Alliance; the yards at Camden and Kearny, Picatinny, Lakehurst, and compacts with both neighbours.
 
 ## 0.9.0 - people and politics
 
