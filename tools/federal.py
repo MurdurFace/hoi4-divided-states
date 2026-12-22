@@ -114,6 +114,14 @@ def build(c, union_states: list[int]) -> None:
             body.append(f"add_stability = {d['stability']}")
         if d.get("removes"):
             body.append(f"remove_ideas = {d['removes']}")
+        if d["id"] == "envoys_to_the_states":
+            # In the first 0.8 run Washington sat at 15 recognitions from 1937 to 1943, one short of proclaiming, with
+            # legitimacy at 100: a state's own decision to recognise it is taken only by restorers or states pressed
+            # upon. Now the envoys go to one state that has not recognised Washington, which answers (dsa_compact.4).
+            body.append(f"random_country = {{ limit = {{ {p}_is_state_nation = yes NOT = {{ tag = {FED} }} "
+                        f"NOT = {{ has_country_flag = {p}_recognises_washington }} NOT = {{ has_country_flag = {p}_recognises_columbus }} "
+                        f"NOT = {{ has_country_flag = {p}_defied_washington }} NOT = {{ has_country_flag = {p}_envoys_refused }} "
+                        f"NOT = {{ has_country_flag = {p}_agenda_expand }} }} country_event = {{ id = {p}_compact.4 days = 3 }} }}")
         block += ["\t\tcomplete_effect = {"] + [f"\t\t\t{b}" for b in body] + ["\t\t}", "\t\tai_will_do = { base = 5 }", "\t}"]
         dec += block
         c.loc += [f' {did}: "{d["name"]}"', f' {did}_desc: "{d["desc"]}"']
@@ -278,8 +286,35 @@ def build(c, union_states: list[int]) -> None:
                      f'\t\tlog = "DSA-LOG [GetDateText] declined admission to the Union [ROOT.GetTag]"',
                      f"\t\tset_country_flag = {{ flag = {p}_admission_declined value = 1 days = {s['admit_declined_days']} }}", "\t}",
                      "}\n"])]
+    # Washington's envoys (dsa_fed_envoys_to_the_states). FROM is Washington.
+    ev.append("\n".join([
+        "country_event = {", f"\tid = {p}_compact.4", f"\ttitle = {p}_compact.4.t", f"\tdesc = {p}_compact.4.d",
+        "\tpicture = GFX_report_event_generic_conference", "\tis_triggered_only = yes",
+        f"\ttrigger = {{ country_exists = {FED} NOT = {{ has_country_flag = {p}_recognises_washington }} "
+        f"NOT = {{ has_country_flag = {p}_recognises_columbus }} }}",
+        "\toption = {", f"\t\tname = {p}_compact.4.a",
+        "\t\tai_chance = { base = 30 modifier = { factor = 3 has_country_flag = dsa_agenda_restore } "
+        "modifier = { factor = 2 OR = { has_country_flag = dsa_agenda_survive has_country_flag = dsa_agenda_join_bloc } } "
+        f"modifier = {{ factor = 1.5 {FED} = {{ check_variable = {{ {p}_fed_legitimacy > 79 }} }} }} "
+        f"modifier = {{ factor = 1.5 any_neighbor_country = {{ is_in_faction_with = {FED} }} }} "
+        f"modifier = {{ factor = 0.3 has_country_flag = {p}_rejects_washington }} }}",
+        f'\t\tlog = "DSA-LOG [GetDateText] recognised Washington after its envoys [ROOT.GetTag]"',
+        f"\t\tif = {{ limit = {{ has_country_flag = {p}_rejects_washington }} clr_country_flag = {p}_rejects_washington "
+        f"if = {{ limit = {{ has_idea = {p}_sovereign_mandate_spirit }} remove_ideas = {p}_sovereign_mandate_spirit }} }}",
+        f"\t\tset_country_flag = {p}_recognises_washington", f"\t\t{p}_fed_recognised = yes",
+        f"\t\tif = {{ limit = {{ is_in_faction = no {FED} = {{ is_faction_leader = yes has_country_flag = {p}_compact_convened }} }} "
+        f"country_event = {{ id = {p}_compact.1 days = 1 }} }}", "\t}",
+        "\toption = {", f"\t\tname = {p}_compact.4.b", "\t\tai_chance = { base = 70 }",
+        f'\t\tlog = "DSA-LOG [GetDateText] refused Washington\'s envoys [ROOT.GetTag]"',
+        f"\t\tset_country_flag = {{ flag = {p}_envoys_refused value = 1 days = 730 }}", "\t}", "}\n"]))
     c.emit(f"events/{p}_compact.txt", "\n".join(ev))
-    c.known_events.update({f"{p}_compact.1", f"{p}_compact.2", f"{p}_compact.3"})
+    c.known_events.update({f"{p}_compact.1", f"{p}_compact.2", f"{p}_compact.3", f"{p}_compact.4"})
+    c.loc += [f' {p}_compact.4.t: "Envoys from Washington"',
+              f' {p}_compact.4.d: "Envoys from the caretaker government have come to our capital with the old flag, offers of '
+              f'trade and a request: that we recognise Washington as the lawful successor to the Union. It asks nothing more of '
+              f'us yet."',
+              f' {p}_compact.4.a: "Recognise the Provisional Government."',
+              f' {p}_compact.4.b: "Send them home with our respects."']
     c.loc += [f' {p}_compact.1.t: "The Union Compact"',
               f' {p}_compact.1.d: "Washington has convened a Union Compact of the states that recognise it, and invites us to join: a common defence, a common market and, one day, a common government again. Joining binds us to Washington\'s wars and its hopes."',
               f' {p}_compact.1.a: "Join the Compact."',

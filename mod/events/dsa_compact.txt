@@ -53,3 +53,27 @@ country_event = {
 		set_country_flag = { flag = dsa_admission_declined value = 1 days = 730 }
 	}
 }
+
+country_event = {
+	id = dsa_compact.4
+	title = dsa_compact.4.t
+	desc = dsa_compact.4.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	trigger = { country_exists = FED NOT = { has_country_flag = dsa_recognises_washington } NOT = { has_country_flag = dsa_recognises_columbus } }
+	option = {
+		name = dsa_compact.4.a
+		ai_chance = { base = 30 modifier = { factor = 3 has_country_flag = dsa_agenda_restore } modifier = { factor = 2 OR = { has_country_flag = dsa_agenda_survive has_country_flag = dsa_agenda_join_bloc } } modifier = { factor = 1.5 FED = { check_variable = { dsa_fed_legitimacy > 79 } } } modifier = { factor = 1.5 any_neighbor_country = { is_in_faction_with = FED } } modifier = { factor = 0.3 has_country_flag = dsa_rejects_washington } }
+		log = "DSA-LOG [GetDateText] recognised Washington after its envoys [ROOT.GetTag]"
+		if = { limit = { has_country_flag = dsa_rejects_washington } clr_country_flag = dsa_rejects_washington if = { limit = { has_idea = dsa_sovereign_mandate_spirit } remove_ideas = dsa_sovereign_mandate_spirit } }
+		set_country_flag = dsa_recognises_washington
+		dsa_fed_recognised = yes
+		if = { limit = { is_in_faction = no FED = { is_faction_leader = yes has_country_flag = dsa_compact_convened } } country_event = { id = dsa_compact.1 days = 1 } }
+	}
+	option = {
+		name = dsa_compact.4.b
+		ai_chance = { base = 70 }
+		log = "DSA-LOG [GetDateText] refused Washington's envoys [ROOT.GetTag]"
+		set_country_flag = { flag = dsa_envoys_refused value = 1 days = 730 }
+	}
+}
