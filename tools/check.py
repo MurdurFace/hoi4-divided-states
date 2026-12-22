@@ -165,6 +165,15 @@ def check_late_promotions() -> None:
                         f"{m.group(1)}_arrives = yes before it")
 
 
+def check_shared_standard() -> None:
+    """The shared-tree standard's hard requirements (docs/roadmap.md), from tools/audit_shared.py: every state on the
+    shared tree keeps its dossier, two to four starting spirits, an agenda, three to six dated historical events, and
+    a real leader or a recorded reason for each party."""
+    from audit_shared import hard_problems
+    for problem in hard_problems():
+        err(problem)
+
+
 def main() -> None:
     if not (MOD / "descriptor.mod").exists():
         err("mod/descriptor.mod is missing - run tools/generate.py")
@@ -173,6 +182,7 @@ def main() -> None:
     check_politics()
     check_byte_order_marks()
     check_late_promotions()
+    check_shared_standard()
     check_nations(check_localisation())
     if errors:
         print("\n".join(errors))

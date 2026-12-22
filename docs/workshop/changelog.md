@@ -60,6 +60,9 @@ Paste the newest entry into the Workshop change notes box when uploading.
   choice says. Frank Murphy can now lead Michigan, and Homer Martin and Arthur Lupp join its people.
 - Washington no longer invites a state into the Union Compact while it is at war with another state, which pulled
   the whole Compact into that state's war.
+- Every state on the shared tree now meets the shared-tree standard. Delaware and the Navajo have their first
+  historical events (four each), and New Hampshire and Rhode Island two more. George Deatherage can lead a
+  fascist West Virginia, the Communist Party of Kentucky a communist one, and the Navajo gain three advisors.
 
 ## 0.9.0 - people and politics
 

@@ -20,6 +20,11 @@ and one or more roles:
                        field_marshal = true) for a field marshal, otherwise a corps commander
   [character.admiral]  traits, skill, attack, defense, maneuvering, coordination
 
+Two optional tables, read only by tools/audit_shared.py (the shared-tree standard), record what the dossier lacks:
+  [no_leader]  party = "why no real leader is given, with the dossier reference": that party gets the game's
+               generated leader (docs/standards.md section 8: none is invented)
+  [short]      generals, army_chief or advisors = "why": a shortfall below the standard that the dossier explains
+
 A change of government (an election, a coup, a movement's demand for power, a shared-tree political path) runs the
 scripted effect <prefix>_promote_real_leader, written here: it promotes the nation's leader for its new ruling party,
 the first leader of that party in the file. A nation with no leader for that party keeps the one the game generates.
