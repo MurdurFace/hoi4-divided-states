@@ -280,6 +280,17 @@ Everything in this section is invented for the mod and follows docs/lore.md: no 
 72. https://www.georgiaencyclopedia.org/articles/science-medicine/valley-and-ridge-geologic-province/ (New Georgia Encyclopedia: much of northwest Georgia lies within the Valley and Ridge province; the gaps through Cartersville, Calhoun, Dalton and Ringgold)
 73. Federal Writers' Project, *Georgia: A Guide to Its Towns and Countryside*, full text at https://archive.org/details/in.ernet.dli.2015.75376. The online copy is the revised edition of the 1940 guide (it lists books of 1949 and 1950 and uses 1950 populations), so it is used here only for regional names (northwest Georgia, Rome as its leading industrial city, the Appalachian Valley, the wiregrass, South Georgia institutions founded in 1913 and 1929), never for figures.
 74. https://en.wikipedia.org/wiki/Rome,_Georgia , https://en.wikipedia.org/wiki/Albany,_Georgia and https://en.wikipedia.org/wiki/Waycross,_Georgia (historical population tables: 1930 census Rome 21,843, Albany 14,507, Waycross 15,510)
+75. https://georgiajourneys.kennesaw.edu/items/show/420 (Kennesaw State University, Georgia Journeys, "Opposing the New Deal": Talmadge's speech at the Grass Roots Convention, Macon, 29 January 1936; about 3,500 came against the 10,000 he predicted)
+76. Union Recorder (Milledgeville), 2 January 1936, https://gahistoricnewspapers.galileo.usg.edu/lccn/sn89053811/1936-01-02/ed-1/seq-8/ (the call for the convention by Talmadge and John Henry Kirby of Houston, and its tie to Kirby's Southern Committee to Uphold the Constitution)
+77. https://en.wikipedia.org/wiki/1936_United_States_Senate_election_in_Georgia (primary of 9 September 1936: Russell 165,111 votes and 344 unit votes, Talmadge 86,203 and 66)
+78. https://georgiajourneys.kennesaw.edu/items/show/419 (Georgia Journeys, "Martial Law in Georgia", 1934); Henderson Daily Dispatch, 17 September 1934, https://newspapers.digitalnc.org/lccn/sn91068401/1934-09-17/ed-1/seq-1/ (martial law invoked in the strike areas); https://westgatextiletrail.com/?p=6300 (West Georgia Textile Trail: 112 men and 16 women taken from East Newnan to Fort McPherson, released later without trial)
+79. https://gbi.georgia.gov/node/196 (Georgia Bureau of Investigation, history: the Department of Public Safety, with the State Patrol as its uniformed division, created at Rivers's request in March 1937); https://dps.georgia.gov/node/118 (signed 19 March 1937; first troopers graduated in August 1937)
+80. Georgia school laws, 1937, https://dlg.usg.edu/record/dlg_ggpd_y-ga-be300-b-ps1-bl2-b1937 ; with [4] (secondary) for the state-financed seven-month school term and free textbooks voted in 1937
+81. https://www.georgiaencyclopedia.org/articles/education/university-system-of-georgia/ (Reorganization Act signed 28 August 1931 under Russell; the Board of Regents in control from 1 January 1932; Charles Snelling the first chancellor)
+82. https://www.georgiaencyclopedia.org/articles/government-politics/cocking-affair and https://en.wikipedia.org/wiki/Cocking_affair (the regents' meeting of 30 May 1941; Walter Cocking and Marvin Pittman dismissed; regents replaced; the Southern Association's finding of political interference)
+83. https://www.wabe.org/day-history-georgia-colleges-lose-their-accreditation/ (accreditation of the white state colleges withdrawn, announced December 1941)
+84. https://www.georgiaencyclopedia.org/articles/business-economy/charles-herty-1867-1938/ (Herty's Savannah pulp and paper laboratory, 1931 or 1932, paid for by the Chemical Foundation, the state, the city of Savannah and local business, to prove newsprint from Southern pine; Herty died in 1938)
+85. https://www.georgiaencyclopedia.org/articles/business-economy/union-camp (Union Bag and Paper's Savannah kraft mill, built from 1935); Time, on the plant starting operation in July 1936, https://time.com/archive/6769567/business-paper-profits
 
 ## Verification
 Independent check, 19 December 2026. Each claim was checked by opening the page named; the shared web-search budget ran out after one search, so the remaining checks were direct page reads and a few items could not be taken further.
@@ -386,3 +397,43 @@ Total 2,908,506, which matches the state's 1930 census total in section 1 [5][8]
 - **Effingham** (10,164) and **Camden** (6,338): coastal-plain counties on the Savannah and St Marys rivers, added to the coast region so that it holds the whole lower Savannah on the Georgia side and the whole coastline. Either could go to South Georgia without harm to the stake, which is Chatham.
 - **Screven** (20,503), also on the Savannah, went to South Georgia.
 - The base state has 19 provinces; province counts per region were not checked.
+
+## 13. Tree research pass, 21 December 2026
+Added for the Georgia focus tree (docs/design/GRG_tree.md). Search results and page extracts were read; newspaper
+pages were read through search extracts, not opened in full.
+
+- **The Grass Roots Convention.** Talmadge and John Henry Kirby of Houston called a national convention early in
+  January 1936; the announcement did not mention Talmadge's tie to Kirby's Southern Committee to Uphold the Constitution
+  [76]. Talmadge spoke at the convention in Macon on 29 January 1936; about 3,500 people came against the 10,000 he had
+  promised (a British paper of the time said 2,000 to 3,000) [75]. This is the "Macon convention" of sections 5 and 6.
+  Kirby is a Texan, and the Texas tree already has a Southern Committee focus (TEX_tree.md section 2.1); the two
+  should agree that the committee was Kirby's and the convention Talmadge's.
+- **The 1936 Senate primary.** Barred from a third term, Talmadge ran against Russell in the primary of 9 September
+  1936 and lost, 86,203 to 165,111, with 66 unit votes to Russell's 344 [77]. With no Senate in this mod the race
+  becomes the fight over the governorship itself.
+- **Martial law in the 1934 strike.** Newspapers of 17 September 1934 report martial law invoked in the strike areas
+  under Guard control [78], which fits "the third week" of sections 5 and 9. From East Newnan alone 112 men and 16 women
+  were taken to Fort McPherson; they and those held in county and city jails were released quietly and most never
+  faced the charges [78].
+- **Rivers's "Little New Deal" (1937).** At Rivers's request the legislature created the Department of Public Safety,
+  with the State Patrol as its uniformed division, signed 19 March 1937, with the first troopers in August [79]; this
+  settles the "(unverified)" note on the State Patrol in section 4. The same session voted a state-financed seven-month
+  school term and free textbooks [80][4] (secondary). The legislature passed the programmes without the taxes to pay
+  for them, and by 1941 Georgia had taken more than 17 million dollars of federal money for rural electrification
+  alone [10]. Lore: with no federal money, the programme must be paid for at home or not at all.
+- **The University System and the Cocking affair.** Russell's Reorganization Act of 28 August 1931 put the state's
+  colleges under one Board of Regents from 1 January 1932 [81]. On 30 May 1941 Talmadge, sitting with the regents, accused
+  Walter Cocking, dean of education at the University of Georgia, of planning to integrate a demonstration school;
+  when the board would not dismiss him Talmadge replaced regents until it did, and Marvin Pittman, president of
+  Georgia Teachers College at Statesboro, went too [82]. The Southern Association found political interference and
+  withdrew accreditation from the white state colleges, announced in December 1941 [83] (other sources say 1942).
+- **Pine and paper at Savannah.** Charles Herty's laboratory at Savannah, opened in 1931 or 1932 with money from the
+  Chemical Foundation, the state and the city, set out to prove that fast-growing Southern pine could make newsprint
+  [84]. Union Bag and Paper built a kraft mill at Savannah from 1935, which started work in July 1936 and became its
+  largest in the South [85]. Both are better grounded than the mining and steel entries of section 3.
+- **Lindley W. Camp.** Adjutant General from 11 January 1933 to 12 January 1937 confirmed again [25]; his dates of
+  birth and death were still not found.
+- **Moseley and Washington.** The Washington tree already uses George Van Horn Moseley as its Directorate leader
+  (data/characters/FED.toml, [FED 14]). Georgia's fascist path may also reach for him; the design records how the two
+  are kept from holding him at once.
+
