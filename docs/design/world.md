@@ -1,0 +1,160 @@
+# The World Without America
+
+Status: **agreed on 22 December 2026 for 1.1; nothing here is built.** The choices, all settled, are in section 8. How the game works
+today was checked against the game files (1.20) and the seven 0.10 observer runs. Everything about how it should behave is
+**design**. The history behind each country still has to be researched and sourced (section 7).
+
+## 1. The idea
+
+In 1936 the United States was the world's largest economy, the holder of the Philippines, the author of the Monroe
+Doctrine and the power Japan planned against. In this mod it is gone. The rest of the world should notice.
+
+So the next expansion is not a full rebuild of Canada or Mexico. Mexico already falls into civil war in the base game, and
+that is dynamic enough. It needs an AI that understands what is north of it. The same is true of every country that had
+serious dealings with the United States: each gets a reaction, sized to how much it depended on America.
+
+## 2. What happens today
+
+**The world war does not change.** First declarations in the seven 0.10 runs:
+
+| Run | Japan on China | Germany on Poland | Germany on the Soviet Union | Japan on the Philippines |
+| --- | --- | --- | --- | --- |
+| 0.10a | 4 July 1937 | 31 August 1939 | 24 June 1941 | 3 October 1941 |
+| 0.10b | 2 July 1937 | 31 August 1939 | 12 June 1941 | 18 September 1941 |
+| 0.10c | 2 July 1937 | 31 August 1939 | 20 May 1941 | 30 September 1941 |
+| 0.10d | 4 July 1937 | 31 August 1939 | 12 June 1941 | 18 September 1941 |
+| 0.10e | 3 July 1937 | 27 July 1939 | 3 April 1941 | 18 September 1941 |
+| 0.10f | 2 July 1937 | 31 August 1939 | 23 June 1941 | 18 September 1941 |
+| 0.10g | 3 July 1937 | 31 August 1939 | 8 May 1941 | 18 September 1941 |
+
+**Japan fights a country that is not there.** In all seven runs it declared war on the "United States" on the day it
+attacked the Philippines. That is the base game's `USA`, which holds no land in this mod. It is not Washington (`FED`). The
+base game's history makes the Philippines a colony of `USA`, and the mod does not change that, so the likely reason is that
+attacking Manila calls in an overlord that no longer exists. California, which holds the Pacific battle fleet, was attacked
+by Japan in one run of seven (0.10d, August 1944).
+
+**The Philippines are still a colony.** [lore.md](../lore.md) says they become fully independent. They do not, and 25
+focuses in their tree mention `USA`. This is a fault in 1.0.
+
+**Many of the base game's paths expect the old country.** `USA` is named about 1,770 times in the base game's focuses,
+decisions, events and AI files, its own included. Four of the focuses that ask for it to exist, read one by one:
+
+| Country | Focus | What it asks for |
+| --- | --- | --- |
+| Japan | `JAP_form_the_jikyoku_iinkai` | `USA` exists |
+| France | `FRA_arms_purchases_in_the_us` | `USA` exists and may sell arms |
+| China | `CHI_reach_out_for_help` | A democratic, independent `USA` |
+| Brazil | `BRA_natal_naval_base` | `USA` exists and is at war |
+
+Others ask only about its government or its wars, such as Britain's `tizard_mission_focus`, Canada's
+`CAN_permanent_joint_defense_board` and Mexico's `MEX_focus_aztec_eagles`. What the game answers for a country with no land
+has to be tried in the game. Some, such as China's `CHI_send_the_first_lady_abroad`, accept another country in its place and
+still work. The full list has to be made focus by focus.
+
+**What the mod already has:** six foreign patrons who answer states that court them (dynamics.md section 9), and fifteen
+border disputes with Canada and Mexico ([foreign.md](foreign.md)). In both, the outside world reacts to the states. Nothing
+reacts to the collapse itself.
+
+## 3. Rules
+
+1. **New pressures, not a new script.** A country gets a reason to act and a choice. It is not railroaded into a different
+   fixed war.
+2. **No event decides for a player.** The same rule as everywhere else in the mod.
+3. **Add beside the base game, do not replace it.** AI strategies, events, decisions and spirits go in files of our own.
+   A focus cannot be changed without replacing its whole file, which would break with each patch and conflict with other mods.
+   So a closed focus gets a decision that does the same job with a real state.
+4. **Real people and real policies,** sourced as the state dossiers are, under the portrayal rules in lore.md.
+5. **The states stay the main story.** Nothing here should flood America with foreign armies before the 1940s.
+
+## 4. Who speaks for America
+
+Every reaction needs to know whom to deal with now that `USA` is gone. One shared set of triggers answers it, so no
+country's content names a state directly:
+
+| Question | Answer |
+| --- | --- |
+| Is there a United States again? | Washington, or Ohio, once it has proclaimed the Union |
+| Who holds the Pacific? | California, or whoever holds its fleet ports |
+| Who holds the Atlantic trade? | New York, or whoever holds its port |
+| Who guards the Gulf and the Caribbean? | Texas or Louisiana, whichever is stronger |
+| Who can sell arms? | The states with the most military factories |
+
+The answers change as the map does. A restored Union should be met as a returning great power, which gives Washington's
+road back an effect outside America.
+
+## 5. The countries
+
+**First: the Pacific.** This is where the base game breaks most visibly.
+
+| Country | Pressure | Choices |
+| --- | --- | --- |
+| **Japan** | No American fleet in its way and no single embargo to fear, but the oil and scrap it bought must now come from separate states | Court California and buy its neutrality; strike south early; or destroy the fleet at San Pedro before someone unites the coast |
+| **The Philippines** | Independent ten years early, with an army still being formed | Seek British protection, bargain with Tokyo, arm alone, or ask an American state for help |
+| **China** | The likeliest western backer is gone | Lean on the Soviets, on Britain, or on private American money and volunteers |
+
+**Second: Europe.**
+
+| Country | Pressure | Choices |
+| --- | --- | --- |
+| **Britain** | No loans or factories to fall back on | Rearm early at a cost, appease for longer, or buy from the states one contract at a time |
+| **France** | The same, with less time | Order aircraft from the states that build them, or lean harder on Britain |
+| **Germany** | The one power that could tip a long war is gone | Move sooner, and compete with Britain for friendly states |
+| **The Soviet Union** | Revolution in America is possible for the first time | Back the workers' governments, or stay out and keep Britain's goodwill |
+
+**Third: the Americas.**
+
+| Country | Pressure | Choices |
+| --- | --- | --- |
+| **Canada** | A collapsed neighbour and a distant Britain | Guard the border, take in refugees and capital, or deal with the northern states |
+| **Mexico** | Civil war with no Washington to favour a side | Base game content stays. Its AI learns which states border it, and each side can look to one of them |
+| **Brazil and Argentina** | No Monroe Doctrine, and two rivals for first place | Lead the continent, or sell bases to the highest bidder |
+| **Cuba and Panama** | The guarantor is gone, and the Canal has no protector | Neutrality, a new protector, or a scramble for the Canal |
+
+Each country needs three things: AI strategies, one opening event about the collapse, and two to four decisions. That is far
+smaller than a state's focus tree.
+
+## 6. Order and tests
+
+1. **1.0.1:** free the Philippines at the start. Then check what else in the base game treats `USA` as a living overlord or
+   ally. This is a repair, not part of the expansion.
+2. **1.1, the Pacific:** section 4's triggers, then Japan, the Philippines and China.
+3. **1.1, Europe:** Britain, France, Germany and the Soviet Union.
+4. **1.1 or 1.2, the Americas:** Canada, Mexico, Brazil, Argentina, Cuba and Panama.
+
+Each stage gets its own observer runs. Proposed targets, to be settled before the first:
+
+| Target | Runs |
+| --- | --- |
+| Japan never declares war on `USA` | all |
+| Japan's southern war begins at different times, at least six months apart across five runs | the set |
+| Japan has dealt with California, by treaty, threat or war, by 1942 | most |
+| A general war in Europe begins between 1938 and 1941 | most |
+| No foreign power holds a region of the lower 48 before 1940 | most |
+| The 1.0 targets in [testing_1_0.md](../testing_1_0.md) still hold | as there |
+
+The recorder keeps the states' data only. It needs a table for the great powers: wars, factions, capitulations and the
+Pacific fleets.
+
+## 7. Risks
+
+- **Balance.** The base game's war assumes America joins it. How often the Axis wins by 1945 without it has not been
+  measured, and should be before anything makes Germany bolder.
+- **Expansions.** The mod requires none, and many of the focuses above belong to paid expansions. Each reaction must work
+  without them.
+- **The AI at sea.** Japan crossing the Pacific to fight California may be beyond it. Neutrality has to be a real outcome,
+  not only the step before a war.
+- **Patches.** The countries' files change with each expansion, so the list in section 2 has to be rebuilt after a patch.
+- **Research.** Only Canada and Mexico have dossiers. Japan, Britain, Germany, China and the Philippines need short ones on
+  their dealings with America from 1929 to 1941. What section 5 says of them is a starting point, not a finding.
+
+## 8. Choices
+
+Settled on 22 December 2026, each as recommended.
+
+| | Question | Options | Chosen |
+| --- | --- | --- | --- |
+| W1 | How far may the war move from history? | (a) same war, new diplomacy; (b) dates and sides can shift; (c) anything goes | **(b)**, under the base game's historical AI setting too, since the starting point is not historical |
+| W2 | Does Japan go after California? | (a) never on its own; (b) only if California arms, or refuses a treaty; (c) usually | **(b)** |
+| W3 | Where do the Philippines stand on 1 January 1936? | (a) independent and alone; (b) independent, with a treaty with California | **(a)**, as lore.md has it |
+| W4 | Does a restored Union change the world? | (a) no; (b) yes, the powers react to it | **(b)** |
+| W5 | One release or several? | (a) all in 1.1; (b) the Pacific in 1.1 and the rest after | **(b)**, since the first stage proves the approach |

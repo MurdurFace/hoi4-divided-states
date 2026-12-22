@@ -116,8 +116,8 @@ and change notes are in `docs/workshop/`.
 | --- | --- | --- |
 | 1 | Lower 48 states | Playable since 0.2. Finished at 1.0 ([docs/roadmap.md](docs/roadmap.md)). |
 | 2 | Alaska and Hawaii | Research done; content after 1.0. |
-| 3 | Canada | Research done for the foreign disputes; as a full nation, not started. |
-| 4 | Mexico | Research done for the foreign disputes; as a full nation, not started. |
+| 3 | Canada | Research done for the foreign disputes; part of [the World Without America](docs/design/world.md), agreed for 1.1 or later. |
+| 4 | Mexico | Research done for the foreign disputes; keeps the base game's civil war, its AI is part of the same plan. |
 | 5 | Caribbean: Puerto Rico, Cuba, Hispaniola, the British, French and Dutch islands, and the US Virgin Islands | Not started. Puerto Rico research done. |
 | 6 | Pacific territories: Guam, Wake, American Samoa and the Hawaiian outlying islands | Research done; content later. |
 

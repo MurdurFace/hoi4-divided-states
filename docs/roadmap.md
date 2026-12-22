@@ -184,6 +184,18 @@ two fixes, after 0.10g, have not been run in the game. [testing_1_0.md](testing_
 
 ## After 1.0
 
+Set on 22 December 2026, after the 1.0.0 release. It all stays one mod: the regions share the same countries, events and map
+files, and two mods that change the same file cannot both load.
+
+- **1.0.1, repairs:** run the two fixes made after 0.10g, the five counted runs and the multiplayer test
+  ([testing_1_0.md](testing_1_0.md)), and free the Philippines, which are still a colony of the vanished `USA`.
+- **1.1, the World Without America** ([design/world.md](design/world.md)): how other countries react to the collapse, the
+  Pacific first. Agreed, not built. It takes the place of Canada and Mexico as full nations: Mexico's own civil
+  war is enough, and its AI needs to understand the states.
+- **Then Alaska and Hawaii,** which matter more once Japan has a policy in the Pacific.
+
+Also waiting, in no order:
+
 - **The other fourteen unique trees** the dossiers ask for were built early, on 22 December 2026, and ship in 0.10,
   untested in game: Alabama, Tennessee, Kentucky, West Virginia, Indiana, Wisconsin, Minnesota, Montana, Missouri,
   Oklahoma, Massachusetts (the New England tree, as the Confederation's leader), New Jersey, Utah and Washington
@@ -192,8 +204,7 @@ two fixes, after 0.10g, have not been run in the game. [testing_1_0.md](testing_
   1.0 ([decisions_for_1_0.md](decisions_for_1_0.md), question 5). It needs its own balance run and multiplayer check.
 - **More secession movements**: Lincoln, Superior, Franklin and Chicago (movements.md, "Not in this release").
 - **Arbitration by Columbus.**
-- **The README's later phases**, Alaska and Hawaii first (their research is done): then Canada and Mexico as full
-  nations, the Caribbean, the Pacific territories.
+- **The README's later phases** that remain: the Caribbean and the Pacific territories.
 
 ## The shared-tree standard
 
