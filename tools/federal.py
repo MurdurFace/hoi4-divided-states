@@ -185,7 +185,10 @@ def build(c, union_states: list[int]) -> None:
                 f"has_country_flag = {{ flag = {p}_recognises_washington days > {s['admit_recognised_days']} }} }} "
                 f"OR = {{ {same} AND = {{ {FED} = {{ NOT = {{ has_government = democratic }} }} has_government = neutrality }} }}")
     admit = f"{p}_fed_offer_admission"
-    offer = f"country_event = {{ id = {p}_compact.3 days = 1 }}"
+    # The offer is logged when made: in the second 0.8 run only a refusal was, and the legitimacy it cost looked like
+    # an unexplained drop.
+    offer = (f"country_event = {{ id = {p}_compact.3 days = 1 }} "
+             f'log = "DSA-LOG [GetDateText] admission to the Union offered to [THIS.GetTag]"')
     dec += [f"\t{admit} = {{", "\t\ticon = generic_form_nation", f"\t\tallowed = {{ tag = {FED} }}",
             f"\t\tvisible = {{ has_country_flag = {p}_union_proclaimed }}",
             # Not under military rule (docs/design/FED.md section 10, question 3).
