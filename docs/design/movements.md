@@ -59,7 +59,8 @@ Each ideology path draws on its own movements and works against its enemies (8 p
   the neighbouring states.
 - Balance: all rates are starting values for test games.
 
-Movements as a route into a bloc and movement leaders as advisors were built in 0.9 (below).
+Movements as a route into a bloc, movement leaders as advisors and the six secession movements were built in 0.9
+(below).
 
 ## The left's road to power: general strikes and councils (0.9)
 
@@ -237,9 +238,13 @@ Each month, in a state other than the leader:
   or refuse (the movement −10, stability −3%). The AI asks half the time, more with a join_bloc or survive agenda,
   less with build_bloc or expand. Once a year at most.
 
-## Secession movements (0.8)
+## Secession movements (0.9)
 
-Status: **design, not built; moved from 0.7 to 0.8.** Decided with the regional map ([regions.md](regions.md) section 7, decision 4): six
+Status: **built in 0.9, untested in game** (designed for 0.7, moved to 0.8 and then to 0.9). Data:
+[data/movements.toml](../../data/movements.toml) (the movements, `kind = "secession"`) and
+[data/secessions.toml](../../data/secessions.toml) (the rules and the new nations). Code:
+[tools/secessions.py](../../tools/secessions.py). The design below is kept as it was agreed; where the build differs,
+"Built (0.9)" at the end of this section says how and why. Decided with the regional map ([regions.md](regions.md) section 7, decision 4): six
 movements that want to take a region out of its state, Absaroka, Jefferson, Sequoyah, the Iron Range, Egypt and New
 York City. Sources are the US dossiers, cited by tag and reference number as in regions.md; anything a dossier marks
 unverified is marked **(unverified)** here, and anything without a dossier behind it is labelled **design**.
@@ -520,3 +525,102 @@ Lincoln [IDA], Superior [MCH][WSC], Franklin [TEN] and Chicago [ILL] stay on the
 [dynamics.md](dynamics.md) section 10. Lincoln already has a dispute (Washington's claim on the Idaho panhandle), and
 a Chicago secession from Illinois would leave Egypt and downstate with the smaller half, which is a different game.
 The same rules carry all four if they are added.
+
+### Built (0.9)
+
+Untested in game. Everything below is in the generated mod; the observer runs are still to come.
+
+**What exists.** The six movements, each with a strength in its hosts only (Absaroka in Wyoming 25 and South Dakota
+10, Jefferson in Oregon 15 and California 12, Sequoyah 20, the Range 15, Egypt 15, the Free City 25); the monthly rules
+of "How strength changes", frozen while the host does not own the region; each movement's own grievance; the demand
+event with home rule, letting go and refusing; the rising; the second host's demand to join; concessions and
+crackdowns in the Movements decision category; six new nations (ABS, JEF, SEQ, IRR, EGT, NYC) with names, flags,
+starting governments, leaders from the record, militia, a Newly Independent spirit for two years and their claims.
+Every step is logged (`DSA-LOG ... secession`), so the observer runs can count demands and secessions.
+
+**Where the build differs from the design, and why:**
+
+| Design | Built | Why |
+| --- | --- | --- |
+| Demand at 60, one in ten a month | At 50, 15% a month | The tuning (below): at 60 a demand almost never fired. |
+| Home rule: strength −30, no demand for two years | −20, no demand for one year; the region's Home Rule modifier still lasts two years | The same. |
+| Concessions: −15, AI from 40 | −10, AI from 45 (cooldown 180 days, 50 political power, as designed) | An AI that concedes at 40 holds every movement below 50 for good. |
+| A rising if refused at 80 | At 70 | Few movements reach 80 against an AI that concedes. |
+| AI: home rule unless much stronger (refuse) or near collapse (let go) | Weights: home rule 60 (x0.3 once granted before, x0.5 under 50 political power), let go 10 (x4 under 35% stability, x4 at war, x4 once home rule has been granted), refuse 35 (x0.3 when it would start a rising). Never lets Sequoyah or the Free City go | Every option stays possible, so a failing host can lose a region; a second demand after home rule is likelier to end in a secession. |
+| Let go: a territory dispute opens | The host keeps its core on the region and, after a year, can **Reclaim** it (75 political power): a war goal on the new nation. The AI uses it when three times as strong and at peace | The dispute ladder's data are fixed pairs of state nations; the new nations are not state nations. |
+| A rising is fought as a dispute war, with the armistice check and the capitulation guard | The host declares war (annex everything). If the new nation capitulates the host annexes it and the movement falls to 10; if the region still holds after a year, a white peace and it keeps the region | The same reason; the dispute war's machinery is keyed to the dispute data. |
+| Grievances from a short list of named rule types | Raw triggers in data/movements.toml, checked against the game's documentation like every other script in the data | The repository's convention; the list of rule types would have had one user each. |
+| Absaroka: the corridor rule, or the fallback | The fallback: +0.3 a month in Wyoming until it makes a first concession | The corridor rule needs every building's history. |
+| Sequoyah: −20 for the treaty question's self-government, +20 for taking the land | **Recognise the Tribal Governments**, a one-time Oklahoma decision (75 political power, −20, stability −3%). The land seizure waits for the treaty question | The treaty question for every state is not built (regions.md section 8). |
+| The Range: the game's generated leader | A collective name, The Range Committee | docs/standards.md section 8 asks for a collective name, not a generated person. |
+| New York's Hudson Waterfront claim passes to the Free City | Not passed | The waterfront was merged into Newark and North Jersey (regions.md section 5, "Built"); the claim would be on the whole region. |
+| The Black Hills claimed twice (Absaroka and the Lakota) | Absaroka only | The Lakota movement is not built. |
+
+**The new nations.** All are AI nations; none is a state nation, so they have no movements, agendas, bloc
+membership or disputes of their own. Leaders, by the host whose region leaves first: A. R. Swickard (Wyoming) or
+Professor C. M. Rowe (the Black Hills) for Absaroka; Gilbert Gable (Oregon, capital Klamath Falls) or Judge John
+Childs (California, capital Yreka) for Jefferson; Roley Canard, the Creek principal chief, for Sequoyah (Hastings died
+in April 1938 and Dwight's Choctaw Nation lies outside the region [OKL] section 13); The Range Committee for the Range;
+John H. Stelle for Egypt; Fiorello La Guardia for the Free City. Stelle and La Guardia are retired from Illinois and New
+York when their region leaves. Claims: Sequoyah on Red River Country (the Choctaw and Chickasaw Nations); Absaroka on
+Billings and the South-East once it holds the Black Hills. Flags are designs drawn by the generator, except the Free
+City's, which is the city's blue, white and orange flag of 1915 without the seal; the sources are in
+data/secessions.toml.
+
+**Multiplayer.** A human host always chooses: home rule is the first option, so it is what the game takes for a
+player who lets the event time out; letting go is only ever chosen by the player; a rising follows only from the
+option labelled "Refuse. Let them try.", whose tooltip says the region will rise. Nothing takes a player's region
+without that choice, except war.
+
+**The history events.** Swickard's licence plates (Wyoming, 1939), Absaroka at its height (South Dakota, 1939) and the
+State of Jefferson (Oregon and California, 1941) now move their movement: roads and concessions weaken it by 8 to
+10, mockery strengthens it by 5.
+
+**Tuning: zero to two secessions per observer run.** The rules were run through a small Monte Carlo model of
+1936 to 1942 (84 months, 4,000 runs): each host's stability below 50% about a fifth of the time, war from 1937 rising to
+a fifth of months by 1940, the slump ending between mid-1937 and the end of 1939, the grievances' spirits removed at
+random times (Feed the Organisation taken in two runs in five, the Two Capitals removed in three in four), and the
+AI conceding on about one month in eight once a movement passes its threshold. Results:
+
+| Rules | Demands per run | Runs with a demand | Secessions per run | Runs with 0 / 1 / 2 secessions |
+| --- | --- | --- | --- | --- |
+| As designed | 0.0 to 0.1 | under 10% | about 0.01 | 99% / 1% / 0% |
+| As built | 1.5 | 76% | 0.2 | 80% / 19% / 1% |
+| As built, AI conceding twice as often | 0.7 | 47% | 0.1 | 92% / 8% / 0% |
+| As built, AI never conceding | 3.9 | 99% | 0.55 | 54% / 38% / 8% (3: 0.5%) |
+
+So the built rules meet the target ("a demand fires in most runs and a region leaves in some, not most") across the
+plausible range of AI behaviour, and the outcome turns mostly on how often the AI takes the concessions decision.
+Egypt (once Chicago's organisation rules) and the Free City (once Two Capitals has gone the wrong way) demand most
+often; Egypt and Absaroka are the likeliest to leave; the Free City and Sequoyah never leave an AI host. The first
+observer runs should count `secession ... demand` and `lets ... go` lines and adjust demand_threshold, demand_chance
+and ai_concede_at in data/secessions.toml first.
+
+**What New York's tree should do about the Free City.** New York's tree is being built on its own branch; the
+movement touches New York only through data and triggers, and its hooks are these:
+- The movement grows by 0.5 a month while New York has the Two Capitals spirit (`dsa_nyk_two_capitals_spirit`), and
+  by 1 a month once the spirit is gone if New York is not democratic, or if the country flag
+  `dsa_nyk_city_home_rule_stripped` is set, or after the shared tree's Rule by Proclamation or Purge the Legislature.
+  A New York tree that strips the city's home rule (a proclamation, an upstate purge, a state commission over City
+  Hall) should set `dsa_nyk_city_home_rule_stripped`.
+- It falls by 15 once, after the shared tree's Constitutional Government or when the flag
+  `dsa_nyk_city_charter_settled` is set. A tree that settles city and state (a new charter, the City and State bar's
+  middle position [NYK] section 10) should set that flag.
+- The tree can read the strength (`dsa_mv_free_city`) for its City and State bar, and move it with
+  `add_to_variable`/`subtract_from_variable` and a clamp, as the history events do.
+- La Guardia (`dsa_nyk_fiorello_la_guardia`) is retired from New York if the city leaves; a tree that makes him New
+  York's leader should not let the city's movement grow while he governs (for example by setting the settlement
+  flag).
+- The AI never lets the city go; a rising (refused at 70 or more) is the only way out against an AI New York.
+
+Illinois's tree (on its own branch) has a similar hook: Egypt grows by 1 a month while Illinois has the shared
+Patronage spirit (Feed the Organisation) or the country flag `dsa_ill_machine_rules`, which the tree should set when
+Chicago's organisation takes the state.
+
+**Not built, or untested:**
+- Nothing has been run in the game. Untested in particular: `release` creating the nation with the setup that
+  follows; `create_country_leader` for La Guardia and Stelle, who are already characters of New York and Illinois (the
+  game may reuse the retired character, which would be the intended result); the white peace and the annexation that
+  end a rising; the Home Rule state modifier; the AI's use of the reclaim war goal.
+- The Lakota, and the Absaroka collision over the Black Hills; Montana's counter-claim on the Sheridan country.
+- The tuning model is a sketch of the AI, not a measurement; the observer runs decide.

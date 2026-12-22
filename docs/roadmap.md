@@ -86,7 +86,7 @@ in 1938 and did not reunify; the legitimacy falls left open in 0.7 are explained
 
 **Moved to 0.9, not built in 0.8:**
 - **The secession movements and the Navajo** ([design/movements.md](design/movements.md), "Secession movements";
-  regions.md section 8). Target: zero to two secessions per observer run.
+  regions.md section 8). Target: zero to two secessions per observer run. Built in 0.9 (below).
 - **Balance questions left by 0.6** (regions.md section 10, questions 4 and 5): extremist movements growing where
   they are out of power, so demands for power can happen; Washington's legitimacy pace against FED.md section 7's
   targets.
@@ -94,8 +94,8 @@ in 1938 and did not reunify; the legitimacy falls left open in 0.7 are explained
 ## 0.9: people and politics
 
 Six branches merged into `dev/0.9.0` on 21 December 2026 (characters, events, the left's road and movements in
-politics, bloc charters, Georgia's tree, Ohio's tree), none tested in game yet. Still to build: the secession
-movements and the balance questions moved from 0.8.
+politics, bloc charters, Georgia's tree, Ohio's tree), then the secession movements and the Navajo nation and two
+governor portraits; the first observer run (0.9a) is done. Still to build: the balance questions moved from 0.8.
 
 - **Real leaders after a change of government**, for every state and ideology, from the dossiers (standards section
   8). Today the game invents them. This is the largest research task left: leaders, about six advisors and three to
@@ -108,10 +108,15 @@ movements and the balance questions moved from 0.8.
 - **Bloc charters** ([design/blocs.md](design/blocs.md) section 7.2): articles a founder chooses (customs union,
   joint Guard command, shared currency, mutual defence), and the remaining fault lines (a larger neighbour's pull,
   resources).
-- **Governor portraits**: South Carolina (Johnston) and Arizona (Moeur) added on
-  `claude/dev-0-9-portraits-7a654c`. Connecticut (Wilbur Cross) has none: Commons holds only CC BY-SA and CC BY
+- **Governor portraits**: South Carolina (Johnston) and Arizona (Moeur) added. Connecticut (Wilbur Cross) has none: Commons holds only CC BY-SA and CC BY
   photographs of him and the Library of Congress has none, so he keeps the generic portrait until a public-domain
   one turns up.
+- **The secession movements and the Navajo** ([design/movements.md](design/movements.md), "Secession movements
+  (0.9)"; [design/regions.md](design/regions.md) section 8, "Built"): six movements (Absaroka, Jefferson, Sequoyah,
+  the Range, Egypt, the Free City of New York) that can take their regions out as new nations, and the Navajo nation
+  at start. Merged into `dev/0.9.0`, untested in game. Tuned on a model for zero to two
+  secessions per observer run (about one run in five with one); the observer runs should count the `secession` log
+  lines.
 - **Georgia's and Ohio's trees** (Talmadge; the Columbus Restoration). Georgia's is designed in
   [design/GRG_tree.md](design/GRG_tree.md) and built on `claude/dev-0-9-grg-tree-193ea0`, untested in game.
 
