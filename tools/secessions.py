@@ -255,7 +255,10 @@ def build(c) -> None:
                      f"\tset_capital = {{ state = {h['capital']} }}",
                      f"\tset_politics = {{ ruling_party = {ideo} elections_allowed = {ELECTIONS[ideo]} }}",
                      f"\tset_popularities = {{ {pops} }}",
-                     f'\tcreate_country_leader = {{ name = "{h["leader"]}" desc = "" ideology = {h["ideology"]} traits = {{ }} }}',
+                     # The base game's generic American portrait: without a picture the game logs an error for every
+                     # new nation (first seen when the Iron Range left Minnesota in the third 0.9 run).
+                     f'\tcreate_country_leader = {{ name = "{h["leader"]}" desc = "" picture = "gfx/leaders/USA/Portrait_USA_Generic_1.dds" '
+                     f'ideology = {h["ideology"]} traits = {{ }} }}',
                      f"\tadd_timed_idea = {{ idea = {p}_newly_independent_spirit days = {s['newly_independent_days']} }}",
                      "}\n"]
             eff.append("\n".join(setup))
