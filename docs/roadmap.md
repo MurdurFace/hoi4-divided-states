@@ -189,8 +189,8 @@ map files, and two mods that change the same file cannot both load.
 
 | Release | Theme | What is in it |
 | --- | --- | --- |
-| **1.0.1** | Repairs | The two fixes made after 0.10g and the independent Philippines, all built and not yet run; the five counted runs and the multiplayer test ([testing_1_0.md](testing_1_0.md)) |
-| **1.1** | The World Without America: the Pacific | Japan, the Philippines and China ([design/world.md](design/world.md)) |
+| **1.0.1** | Repairs | The two fixes made after 0.10g and the independent Philippines, all built and not yet run; the five counted runs and the multiplayer test ([testing_1_0.md](testing_1_0.md)); a stronger Civil Rights movement |
+| **1.1** | The World Without America: the Pacific | Japan, the Philippines and China ([design/world.md](design/world.md)); five movements for rights and self-government |
 | **1.2** | Canada | Ten playable provinces, then twelve breakaways and free cities in updates to it, all with their own trees ([design/canada.md](design/canada.md)) |
 | **1.3** | The long game | Something to do after 1945 |
 | **1.4** | The World Without America: the rest | Britain, France, Germany, the Soviet Union, Mexico's AI and Latin America; historical or random AI |
@@ -198,6 +198,11 @@ map files, and two mods that change the same file cannot both load.
 | **1.6** | The other half of the map | Focuses for the 23 states still on the shared tree |
 | **1.7** | New breakaways | Superior, Franklin, Lincoln and Chicago; federations that can split |
 | **2.0** | The Caribbean | Puerto Rico, Cuba, Hispaniola and the Canal |
+
+**1.0.1 and 1.1, movements for rights and self-government** ([design/movements.md](design/movements.md), "Planned: rights and
+self-government"). Minority groups are in many trees and events, but only Civil Rights and Sequoyah speak for them in the
+movement system, and Civil Rights can demand nothing. It is repaired in 1.0.1. Five more are researched and built with 1.1,
+where China and the Philippines already look to their communities in the American states.
 
 **1.4, historical or random AI,** is switched by the base game's "historical focuses" setting
 ([decisions_for_1_0.md](decisions_for_1_0.md), question 5). It needs its own balance run and multiplayer check.
