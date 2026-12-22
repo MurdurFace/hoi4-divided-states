@@ -1,0 +1,466 @@
+# Events for the Virginia focus tree (data/focus/VIR.toml; docs/design/VIR_tree.md section 4). FROM is the country that
+# sent the event. Eight are dated from game start: six were Virginia's 0.9 history events (data/history/VIR.toml,
+# removed in 1.0) and two are new (the absent fleet, the nomination of 1937). The Registrar's Letter comes from a focus.
+# The offers go to Maryland and West Virginia, whose players always decide; ai_chance only steers the AI. Movement
+# strengths are the variables dsa_mv_<movement> (docs/design/movements.md); machine effects are docs/design/machines.md's.
+
+namespace = "dsa_vir"
+
+[[on_action]]
+hook = "on_startup"
+effect = """
+if = {
+	limit = { country_exists = VIR }
+	VIR = {
+		country_event = { id = dsa_vir.1 days = 7 }
+		country_event = { id = dsa_vir.2 days = 21 }
+		country_event = { id = dsa_vir.3 days = 184 }
+		country_event = { id = dsa_vir.4 days = 409 }
+		country_event = { id = dsa_vir.5 days = 453 }
+		country_event = { id = dsa_vir.6 days = 475 }
+		country_event = { id = dsa_vir.7 days = 517 }
+		country_event = { id = dsa_vir.8 days = 3743 }
+	}
+}
+"""
+
+# ---- Relief for the Unemployable: 8 January 1936 (VIR section 6; sources 1, 6). From the 0.9 history library ----
+
+[[event]]
+n = 1
+title = "Relief for the Unemployable"
+desc = "The General Assembly has met in Richmond, and the governor has laid before it a bill for two million dollars in relief for the unemployable, those who cannot work at all. The Organization has made pay as you go the creed of the Commonwealth, and the Assembly is in no mood for anything like an unemployment insurance fund."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Pass the two million. The counties cannot carry them alone."
+ai_chance = 50
+effect = """
+add_political_power = -40
+add_stability = 0.03
+add_to_variable = { var = dsa_mv_business_federation value = -3 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Pay as you go. The budget will balance."
+ai_chance = 50
+effect = """
+add_political_power = 30
+add_stability = -0.02
+add_to_variable = { var = dsa_mv_business_federation value = 4 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_share_our_wealth value = 3 }
+clamp_variable = { var = dsa_mv_share_our_wealth min = 0 max = 100 }
+dsa_movements_update_drift = yes
+dsa_machine_feed = yes
+"""
+
+# ---- The Fleet That Is Not There: 22 January 1936 (VIR sections 4 and 10; sources 19, 20, 62, 63). New ----
+
+[[event]]
+n = 2
+title = "The Fleet That Is Not There"
+desc = "The Arkansas is back at Norfolk from the landing exercises at Culebra, the Wyoming with her, and that is most of the navy Virginia has. The battleships and the Ranger went to the Pacific last spring and are in San Diego still. The Fifth Naval District's sailors want to know who will pay them, and what for."
+picture = "GFX_report_event_merchant_ship_01"
+
+[[event.option]]
+name = "Keep the crews on the Commonwealth's pay."
+ai_chance = 50
+effect = """
+add_political_power = -50
+navy_experience = 15
+"""
+
+[[event.option]]
+name = "Lay the old ships up and send the men home."
+ai_chance = 25
+effect = """
+add_political_power = 50
+add_timed_idea = { idea = dsa_vir_fleet_laid_up_spirit days = 365 }
+"""
+
+[[event.option]]
+name = "Ask San Diego to send us crews for the empty berths."
+ai_chance = 25
+effect = """
+add_political_power = -25
+navy_experience = 5
+if = {
+	limit = { country_exists = CAL }
+	CAL = { add_opinion_modifier = { target = ROOT modifier = dsa_vir_san_diego_crews } }
+}
+"""
+
+# ---- The Park on the Blue Ridge: 3 July 1936 (VIR sections 5 and 6; source 43). From the 0.9 history library ----
+
+[[event]]
+n = 3
+title = "The Park on the Blue Ridge"
+desc = "The park on the Blue Ridge is dedicated today. To make it the Commonwealth bought or condemned more than five thousand parcels of mountain land, and the evictions have gone on since late in 1933. William Carson, who had promised the mountain people they could stay, has left the conservation commission, partly over it. The evicted families ask what the Commonwealth owes them now."
+picture = "GFX_report_event_generic_calm_farmers"
+
+[[event.option]]
+name = "Help the evicted families to new homes, at the state's cost."
+trigger = "NOT = { has_completed_focus = dsa_vir_mountain_families }"
+ai_chance = 50
+effect = """
+add_political_power = -30
+add_stability = 0.02
+"""
+
+[[event.option]]
+name = "Finish what the mountain relief began."
+trigger = "has_completed_focus = dsa_vir_mountain_families"
+ai_chance = 50
+effect = """
+add_political_power = -10
+add_stability = 0.02
+"""
+
+[[event.option]]
+name = "The land was bought and paid for. Build the park roads."
+ai_chance = 50
+effect = """
+add_stability = -0.02
+random_owned_controlled_state = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+add_to_variable = { var = dsa_mv_share_our_wealth value = 3 }
+clamp_variable = { var = dsa_mv_share_our_wealth min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- A Youth Congress in Richmond: 13 February 1937 (VIR section 6; source 42). From the 0.9 history library ----
+
+[[event]]
+n = 4
+title = "A Youth Congress in Richmond"
+desc = "Young Black delegates have met in Richmond and founded a Southern Negro Youth Congress. There are Communists among its leaders, and its organisers are already at work among the city's Black tobacco stemmers. Some in the government want the police at its next meeting."
+picture = "GFX_report_event_gathering_protest"
+trigger = "NOT = { has_government = fascism }"
+
+[[event.option]]
+name = "They broke no law. Let them meet."
+ai_chance = 50
+effect = """
+add_political_power = -30
+add_to_variable = { var = dsa_mv_civil_rights value = 6 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_far_right value = 3 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Have the police watch them closely."
+ai_chance = 50
+effect = """
+add_stability = -0.02
+add_to_variable = { var = dsa_mv_civil_rights value = -3 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_communist_left value = 3 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- Sit-Down at Covington: 29 March 1937 (VIR section 6; source 1). From the 0.9 history library ----
+# No federal labour law stands behind the union here; the governor alone decides what the troopers do. The Danville
+# choice (Peery's Roadblocks or the Mediation Board) decides which answers are open.
+
+[[event]]
+n = 5
+title = "Sit-Down at Covington"
+desc = "Workers at the Industrial Rayon plant in Covington have sat down inside the mill and will not leave. There has been fighting, and the company asks for the state troopers. Twenty-five troopers could be in Covington by morning; what they are sent to do is the governor's decision."
+picture = "GFX_report_event_generic_strike"
+trigger = "NOT = { has_government = communism }"
+
+[[event.option]]
+name = "Send the troopers to keep order at the gates, and no more."
+trigger = "NOT = { has_idea = dsa_vir_closed_gates_spirit }"
+ai_chance = 50
+effect = """
+add_political_power = -30
+add_stability = -0.02
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_business_federation value = -3 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Send the troopers to clear the mill."
+ai_chance = 50
+effect = """
+add_stability = -0.03
+add_war_support = 0.02
+add_to_variable = { var = dsa_mv_industrial_unions value = -4 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_communist_left value = 3 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_business_federation value = 3 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "The Mediation Board takes the case."
+trigger = "has_idea = dsa_vir_mediation_board_spirit"
+ai_chance = 70
+effect = """
+add_political_power = -15
+add_stability = 0.02
+"""
+
+# ---- The Stemmers Walk Out: 20 April 1937 (VIR section 6; source 42). From the 0.9 history library ----
+
+[[event]]
+n = 6
+title = "The Stemmers Walk Out"
+desc = "Black tobacco stemmers in Richmond, organised outside the segregated union with the help of the new Youth Congress, have walked out. The factories cannot run without them, and the owners are already talking terms. The question for the government is whether to stand aside or put the police on the street."
+picture = "GFX_report_event_worker_protests"
+trigger = "NOT = { has_government = fascism }"
+
+[[event.option]]
+name = "Stand aside and let them settle."
+ai_chance = 60
+effect = """
+add_political_power = -25
+add_to_variable = { var = dsa_mv_industrial_unions value = 4 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_civil_rights value = 4 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_business_federation value = -3 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Put the police on the street outside the factories."
+ai_chance = 40
+effect = """
+add_stability = -0.02
+add_political_power = 15
+add_to_variable = { var = dsa_mv_civil_rights value = -3 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_communist_left value = 3 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- The Nomination of 1937: 1 June 1937 (VIR sections 1, 5 and 6; sources 3, 5, 58). New ----
+# Dated by design: the dossier gives the year of Price's nomination, not the day. The election itself stays with
+# tools/politics.py (2 November 1937).
+
+[[event]]
+n = 7
+title = "The Nomination of 1937"
+desc = "Lieutenant Governor Price stood aside for Peery four years ago and has waited his turn. Now he wants the nomination, and he has not asked Winchester for it. Mr Byrd can give him the nod and keep the party whole, or tell the courthouse rings to beat him in the primary, as they have beaten every man the Organization did not choose."
+picture = "GFX_report_event_usa_election_generic"
+trigger = """
+has_government = neutrality
+NOT = { has_completed_focus = dsa_vir_byrd_takes_the_chair }
+NOT = { has_completed_focus = dsa_vir_governor_price }
+"""
+
+[[event.option]]
+name = "Give Price the nod. A split party helps nobody."
+ai_chance = """
+base = 30
+modifier = { factor = 3 has_completed_focus = dsa_vir_price_programme }
+modifier = { factor = 0.3 has_completed_focus = dsa_vir_pay_as_you_go }
+"""
+effect = """
+set_country_flag = dsa_vir_price_nominated
+add_popularity = { ideology = democratic popularity = 0.05 }
+add_stability = 0.03
+"""
+
+[[event.option]]
+name = "The rings will beat him. No man runs without the nod."
+ai_chance = """
+base = 70
+modifier = { factor = 0.3 has_completed_focus = dsa_vir_price_programme }
+"""
+effect = """
+add_popularity = { ideology = democratic popularity = -0.05 }
+add_stability = -0.03
+dsa_machine_feed = yes
+"""
+
+# ---- Drafting the Power Men: 1946 (VIR section 6; source 53). From the 0.9 history library ----
+
+[[event]]
+n = 8
+title = "Drafting the Power Men"
+desc = "The workers of Virginia Electric and Power are ready to strike. The governor's lawyers say he can call every one of them into the state forces, and a man under military orders cannot strike. The union says that would make soldiers of power men to break a strike."
+picture = "GFX_report_event_generic_strike"
+trigger = "NOT = { has_government = communism }"
+
+[[event.option]]
+name = "Draft them. The lights stay on."
+ai_chance = 50
+effect = """
+add_stability = -0.02
+add_war_support = 0.02
+add_to_variable = { var = dsa_mv_industrial_unions value = -5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_business_federation value = 4 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Bring the company and the union to the table instead."
+ai_chance = 50
+effect = """
+add_political_power = -40
+add_stability = 0.02
+add_to_variable = { var = dsa_mv_industrial_unions value = 4 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_business_federation value = -3 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- The Registrar's Letter (from the focus; VIR section 9; source 37) ----
+
+[[event]]
+n = 9
+title = "The Registrar's Letter"
+desc = "Dr. Walter Plecker, registrar of vital statistics, has written again to every county clerk: the Indian families on his list are to be recorded as coloured, whatever their papers say, and no marriage licence is to be issued against his ruling. The Pamunkey and Mattaponi have sent their own records to Richmond. Governor Trinkle once asked Plecker to relent, and was refused."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "The registrar knows the law. Let him enforce it."
+trigger = "NOT = { has_completed_focus = dsa_vir_repeal_poll_tax }"
+ai_chance = 30
+effect = """
+add_political_power = 25
+add_to_variable = { var = dsa_mv_civil_rights value = -5 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Overrule him: the clerks will accept the families' own records."
+ai_chance = 40
+effect = """
+add_political_power = -25
+add_to_variable = { var = dsa_mv_civil_rights value = 3 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Remove Plecker from the registrar's office."
+trigger = "NOT = { has_government = fascism }"
+ai_chance = 30
+effect = """
+add_political_power = -50
+add_stability = -0.02
+set_country_flag = dsa_vir_plecker_removed
+add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- A New Compact for the Bay (offer to Maryland, with replies; dispute oyster_wars) ----
+
+[[event]]
+n = 10
+title = "Virginia Proposes a Compact for the Bay"
+desc = "Richmond proposes a new compact for the Potomac and the Chesapeake oyster beds, to replace the one of 1785 that neither state enforces: a joint commission to license the dredgers, police the beds and settle the line along the Potomac shore. The watermen of Southern Maryland have been shooting at Virginians for seventy years, and Virginians at them."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "Sign the compact."
+trigger = "country_exists = VIR"
+ai_chance = """
+base = 60
+modifier = { factor = 2 has_country_flag = dsa_agenda_survive }
+modifier = { factor = 0.3 has_country_flag = dsa_agenda_expand }
+modifier = { factor = 0 has_war_with = VIR }
+"""
+effect = """
+dsa_dsp_oyster_wars_settle = yes
+set_global_flag = { flag = dsa_dsp_oyster_wars_settled value = 1 days = 1095 }
+add_opinion_modifier = { target = VIR modifier = dsa_vir_bay_compact_op }
+VIR = { add_opinion_modifier = { target = ROOT modifier = dsa_vir_bay_compact_op } }
+VIR = { country_event = { id = dsa_vir.11 days = 1 } }
+"""
+
+[[event.option]]
+name = "The beds are ours. Let Virginia keep to its own shore."
+ai_chance = 40
+effect = "VIR = { country_event = { id = dsa_vir.12 days = 1 } }"
+
+[[event]]
+n = 11
+title = "The Bay Compact Signed"
+desc = "[From.GetName] has signed. A joint commission will license the dredgers and police the beds, and for the first time in seventy years the patrol boats on the Potomac are not looking for each other."
+picture = "GFX_report_event_generic_sign_treaty2"
+
+[[event.option]]
+name = "The Chesapeake is one water again."
+effect = "add_stability = 0.02"
+
+[[event]]
+n = 12
+title = "The Bay Compact Refused"
+desc = "[From.GetName] will not sign. The oyster beds stay a quarrel, and the patrol boats stay armed."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Then our own boats will patrol them."
+effect = "add_political_power = 10"
+
+# ---- A Coal Compact (offer to West Virginia, with replies; dispute virginia_debt) ----
+
+[[event]]
+n = 13
+title = "Virginia Proposes a Coal Compact"
+desc = "Richmond offers to forgive what is left of the debt the Supreme Court fixed in 1915 and to carry West Virginia's coal to the piers at Hampton Roads without toll, in return for a customs union along the Norfolk and Western, the Virginian and the Chesapeake and Ohio. Some in Charleston call it a fair bargain; others remember 1863 from the other side."
+picture = "GFX_report_event_generic_train"
+
+[[event.option]]
+name = "Sign the compact."
+trigger = "country_exists = VIR"
+ai_chance = """
+base = 60
+modifier = { factor = 2 has_country_flag = dsa_agenda_survive }
+modifier = { factor = 0.3 has_country_flag = dsa_agenda_expand }
+modifier = { factor = 0 has_war_with = VIR }
+"""
+effect = """
+dsa_dsp_virginia_debt_settle = yes
+set_global_flag = { flag = dsa_dsp_virginia_debt_settled value = 1 days = 1095 }
+add_opinion_modifier = { target = VIR modifier = dsa_vir_coal_compact_op }
+VIR = { add_opinion_modifier = { target = ROOT modifier = dsa_vir_coal_compact_op } }
+VIR = { country_event = { id = dsa_vir.14 days = 1 } }
+"""
+
+[[event.option]]
+name = "We owe Virginia nothing, and our coal can find another road."
+ai_chance = 40
+effect = "VIR = { country_event = { id = dsa_vir.15 days = 1 } }"
+
+[[event]]
+n = 14
+title = "The Coal Compact Signed"
+desc = "[From.GetName] has signed. The debt is forgiven, the coal trains run to Hampton Roads toll-free, and the two Virginias are partners again, if not one state."
+picture = "GFX_report_event_generic_sign_treaty3"
+
+[[event.option]]
+name = "The coal comes to the sea through Virginia, as it always has."
+effect = "add_stability = 0.02"
+
+[[event]]
+n = 15
+title = "The Coal Compact Refused"
+desc = "[From.GetName] will not sign. The debt stays owed and the partition stays a grievance."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Then the coal will pay its way through our piers."
+effect = "add_political_power = 10"
