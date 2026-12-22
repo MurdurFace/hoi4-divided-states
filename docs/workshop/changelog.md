@@ -6,6 +6,9 @@ Paste the newest entry into the Workshop change notes box when uploading.
 
 - A dispute won by war stays won: the winner never presses it again and the loser can only reopen it after five
   years. In 0.6 every dispute reopened after two years, so the same wars were fought again and again.
+- A war between AI states that no dispute started now ends when it stalls for six months, or after two years on the
+  lines as they stand, each side keeping up to two border regions it holds. In 0.6 every such war ended in a white
+  peace after a year. Wars a player is in are left to the player.
 - A dispute war's armistice now follows the lines as they stand: a side holding the region it is fighting for keeps
   it. In 0.6 only a side close to collapse lost, so most wars over a border region ended in a draw.
 - A territory dispute can be fought over a ladder of regions, one war at a time, ready for the regional map.
