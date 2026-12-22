@@ -1,0 +1,1647 @@
+# The Minnesota focus tree. Design, sources and layout: docs/design/MIN_tree.md, citing docs/research/us/MIN.md. Rules:
+# docs/standards.md. The format is described at the top of data/focus/TEX.toml.
+#
+# Columns as Minnesota sees them: After Olson 0-15, The North Star 17-23, The Range 25-32, the kept economy 35-47
+# (moved 17) with Mill City 49-55, the kept military 58-68 (moved 22; the hidden air service and navy hold 62 and 68)
+# with Guard of the North 70-76 and Holman Field 78-82, the kept foreign policy 85-98 (moved 36) with the Cooperative
+# Commonwealth 100-108, the agendas 111-129 (moved 46). Neighbours on a row stand at least two columns apart.
+#
+# Every change of government waits for Olson's death (data/events/MIN.toml, event 2, which sets dsa_min_olson_dead).
+# Petersen, Benson and Stassen are advisors at the start: the focus or event that makes one governor removes his
+# advisor role and gives him a leader role, as New York's tree does for La Guardia.
+
+[tree]
+id = "dsa_min_tree"
+tag = "MIN"
+initial = "dsa_min_skippers_last_year"
+hide = [
+	"dsa_mining_boom",           # replaced by The Range
+	"dsa_coal_and_steel",        # replaced by The Duluth Works and Ore into Steel
+	"dsa_state_air_service",     # replaced by Holman Field (takes Pursuit and Attack Squadrons with it)
+	"dsa_old_claims",            # Minnesota has no state dispute to press; its quarrel is the boundary waters
+]
+
+[[include]]
+root = "dsa_the_great_collapse"
+dx = 17
+
+[[include]]
+root = "dsa_the_guard_answers_to_the_state"
+dx = 22
+
+[[include]]
+root = "dsa_a_sovereign_state"
+dx = 36
+
+[[include]]
+root = "dsa_ag_weather_the_storm"
+dx = 46
+
+[[include]]
+root = "dsa_ag_keep_the_unions_forms"
+dx = 46
+
+[[include]]
+root = "dsa_ag_our_rightful_borders"
+dx = 46
+
+[[include]]
+root = "dsa_ag_lead_the_region"
+dx = 46
+
+[[include]]
+root = "dsa_ag_look_to_our_neighbours"
+dx = 46
+
+[opinion]
+dsa_min_lundeen_op = 15
+dsa_min_ore_contracts_op = 15
+dsa_min_ore_held_op = -15
+dsa_min_red_bull_op = 10
+dsa_min_league_heirs_op = 10
+dsa_min_madison_op = 15
+dsa_min_superior_op = 10
+dsa_min_soo_op = 10
+dsa_min_waters_treaty_op = 25
+dsa_min_gates_held_op = -15
+dsa_min_moscow_op = 15
+
+[loc]
+dsa_tt_min_olson_dead = "Governor Olson has died."
+dsa_tt_min_benson_governs = "§YElmer A. Benson§! becomes governor."
+dsa_tt_min_petersen_governs = "§YHjalmar Petersen§! becomes governor."
+dsa_tt_min_stassen_governs = "§YHarold E. Stassen§! becomes governor."
+dsa_tt_min_bernard = "§YJohn T. Bernard§! speaks for the Range in the government."
+dsa_tt_min_offer_canada = "Canada decides whether to sign. If it does, the Western Boundary Waters are settled as by treaty for three years."
+dsa_tt_min_members_xp = "Every member of our faction gains §G10§! army experience."
+dsa_tt_min_neighbours_fl = "§YFarmer-Labor§! gains §G5§! in Wisconsin, North Dakota, South Dakota and Iowa."
+dsa_tt_min_lasting = "§RNo focus removes this spirit.§!"
+dsa_tt_min_no_claims = "Minnesota takes no territory by focus: Superior is an interest, not a claim."
+dsa_tt_min_range_down = "§YThe Range§! secession movement weakens."
+dsa_tt_min_range_up = "§YThe Range§! secession movement grows."
+dsa_min_lundeen_op = "Lundeen's friends"
+dsa_min_ore_contracts_op = "Mesabi ore contracts"
+dsa_min_ore_held_op = "Withheld the Mesabi ore"
+dsa_min_red_bull_op = "The Red Bull Division"
+dsa_min_league_heirs_op = "Heirs of the League"
+dsa_min_madison_op = "Madison and St. Paul"
+dsa_min_superior_op = "Superior harbour commission"
+dsa_min_soo_op = "The ore route through the Soo"
+dsa_min_waters_treaty_op = "Boundary waters commission"
+dsa_min_gates_held_op = "Held the Red River gates"
+dsa_min_moscow_op = "Friends in St. Paul"
+
+# ============================================================== AFTER OLSON ====
+
+[[focus]]
+id = "dsa_min_skippers_last_year"
+name = "The Skipper's Last Year"
+desc = "The doctors at Rochester found the cancer in December and did not tell the governor how bad it was. Floyd Olson has stopped farm foreclosures, faced down the Citizens Alliance and governed a state that stopped waiting for Washington long before Washington stopped. Everyone near him knows this is his last year."
+icon = "GFX_goal_generic_national_unity"
+x = 7
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 50
+add_stability = 0.03
+"""
+
+# ---- The Cooperative Commonwealth (democratic): Farmer-Labor after Olson ----
+
+[[focus]]
+id = "dsa_min_farmer_labor_ticket"
+name = "The Farmer-Labor Ticket"
+desc = "Farmer-Labor has carried the governorship three times running on the votes of the farm counties and the union halls together. No other state is governed by a party that is neither Republican nor Democratic, and the party means to outlive the man who built it."
+icon = "GFX_focus_NOR_a_resurgent_labor_movement"
+x = 1
+y = 1
+cost = 5
+requires = ["dsa_min_skippers_last_year"]
+exclusive = ["dsa_min_minnesota_first", "dsa_min_christian_fundamentals", "dsa_min_finnish_halls"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 20
+modifier = { factor = 3 has_government = democratic }
+"""
+reward = """
+add_popularity = { ideology = democratic popularity = 0.10 }
+dsa_movements_boost_democratic = yes
+"""
+
+[[focus]]
+id = "dsa_min_benson_comes_home"
+name = "Benson Comes Home"
+desc = "Olson sent Elmer Benson to the Senate on 27 December, and the Senate ceased to exist four days later. The Appleton banker is back in St. Paul with nothing to do, and the party's left wing has found its candidate."
+icon = "GFX_goal_generic_political_pressure"
+x = 1
+y = 2
+cost = 5
+requires = ["dsa_min_farmer_labor_ticket"]
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 25
+add_to_variable = { var = dsa_mv_farmer_labor value = 5 }
+clamp_variable = { var = dsa_mv_farmer_labor min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_min_income_tax"
+name = "The Income Tax"
+desc = "Petersen's income tax pays for Olson's pensions and relief, and there is no federal money to replace it. Defend it in every county, and make the people who pay it understand what it buys."
+icon = "GFX_focus_CHL_strengthen_the_central_bank"
+x = 1
+y = 3
+requires = ["dsa_min_benson_comes_home"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 15
+reward = "add_ideas = dsa_min_income_tax_spirit"
+
+[[focus]]
+id = "dsa_min_popular_front"
+name = "Benson's Popular Front"
+desc = "Elmer Benson has won the governorship by the widest margin the state has seen, and he means to use it. The Communists are inside the party now, the Range sends its own man to the government, and the governor will use his power for strikers rather than against them."
+icon = "GFX_focus_generic_red_flags"
+x = 0
+y = 4
+requires = ["dsa_min_income_tax"]
+exclusive = ["dsa_min_petersens_moderates", "dsa_min_young_republicans"]
+filters = ["POLITICAL"]
+available = """
+custom_trigger_tooltip = { tooltip = dsa_tt_min_olson_dead has_country_flag = dsa_min_olson_dead }
+date > 1936.11.4
+OR = {
+	has_government = democratic
+	democratic > 0.5
+}
+"""
+ai_raw = """
+base = 20
+modifier = { factor = 2 has_country_flag = dsa_min_benson_nominated }
+modifier = { factor = 0.3 has_country_flag = dsa_min_petersen_nominated }
+"""
+reward = """
+if = {
+	limit = { NOT = { has_government = democratic } }
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+}
+if = {
+	limit = { has_character = dsa_min_elmer_benson }
+	remove_advisor_role = { character = dsa_min_elmer_benson slot = political_advisor }
+	add_country_leader_role = {
+		character = dsa_min_elmer_benson
+		promote_leader = yes
+		country_leader = {
+			ideology = socialism
+			expire = "1985.1.1.1"
+			traits = { }
+		}
+	}
+}
+custom_effect_tooltip = dsa_tt_min_benson_governs
+add_popularity = { ideology = communism popularity = 0.05 }
+add_to_variable = { var = dsa_mv_iron_range value = -10 }
+clamp_variable = { var = dsa_mv_iron_range min = 0 max = 100 }
+custom_effect_tooltip = dsa_tt_min_bernard
+custom_effect_tooltip = dsa_tt_min_range_down
+add_ideas = dsa_min_popular_front_spirit
+"""
+
+[[focus]]
+id = "dsa_min_petersens_moderates"
+name = "Petersen's Moderates"
+desc = "Hjalmar Petersen took the oath beside Olson's coffin and has governed since as he edited the Askov American: carefully. The moderates would keep him, work with the Conservative caucus and leave the Cooperative Commonwealth on the platform where it belongs."
+icon = "GFX_focus_ARG_alvears_democracy"
+x = 2
+y = 4
+requires = ["dsa_min_income_tax"]
+exclusive = ["dsa_min_popular_front", "dsa_min_young_republicans"]
+filters = ["POLITICAL", "STABILITY"]
+available = """
+custom_trigger_tooltip = { tooltip = dsa_tt_min_olson_dead has_country_flag = dsa_min_olson_dead }
+OR = {
+	has_government = democratic
+	democratic > 0.5
+}
+"""
+ai_raw = """
+base = 8
+modifier = { factor = 3 has_country_flag = dsa_min_petersen_nominated }
+"""
+reward = """
+if = {
+	limit = { NOT = { has_government = democratic } }
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+}
+if = {
+	limit = {
+		has_character = dsa_min_hjalmar_petersen
+		NOT = { has_country_leader = { character = dsa_min_hjalmar_petersen } }
+	}
+	remove_advisor_role = { character = dsa_min_hjalmar_petersen slot = political_advisor }
+	add_country_leader_role = {
+		character = dsa_min_hjalmar_petersen
+		promote_leader = yes
+		country_leader = {
+			ideology = liberalism
+			expire = "1968.1.1.1"
+			traits = { }
+		}
+	}
+}
+custom_effect_tooltip = dsa_tt_min_petersen_governs
+add_ideas = dsa_min_askov_compromise_spirit
+"""
+
+[[focus]]
+id = "dsa_min_young_republicans"
+name = "The Young Republicans"
+desc = "Harold Stassen is thirty-one, the Dakota County attorney and the chairman of the Young Republicans, and he has beaten the Farmer-Labor machine at the polls. He promises honest departments, an end to party patronage and a state run like a well-kept county."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 4
+y = 4
+requires = ["dsa_min_income_tax"]
+exclusive = ["dsa_min_popular_front", "dsa_min_petersens_moderates"]
+filters = ["POLITICAL"]
+available = """
+custom_trigger_tooltip = { tooltip = dsa_tt_min_olson_dead has_country_flag = dsa_min_olson_dead }
+OR = {
+	date > 1938.11.9
+	check_variable = { dsa_mv_farmer_labor < 40 }
+}
+OR = {
+	has_government = democratic
+	democratic > 0.5
+}
+"""
+ai_raw = """
+base = 3
+modifier = { factor = 5 check_variable = { dsa_mv_farmer_labor < 40 } }
+"""
+reward = """
+if = {
+	limit = { NOT = { has_government = democratic } }
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+}
+if = {
+	limit = { has_character = dsa_min_harold_stassen }
+	remove_advisor_role = { character = dsa_min_harold_stassen slot = political_advisor }
+	add_country_leader_role = {
+		character = dsa_min_harold_stassen
+		promote_leader = yes
+		country_leader = {
+			ideology = conservatism
+			expire = "2001.1.1.1"
+			traits = { }
+		}
+	}
+}
+custom_effect_tooltip = dsa_tt_min_stassen_governs
+add_to_variable = { var = dsa_mv_farmer_labor value = -10 }
+clamp_variable = { var = dsa_mv_farmer_labor min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_min_public_utilities"
+name = "Public Ownership of the Utilities"
+desc = "Olson asked the legislature for public ownership of the power companies and the Conservatives killed the bill. The Popular Front has the votes now. The utilities belong to the people of Minnesota from the first of the month."
+icon = "GFX_focus_IRQ_nationalize_the_anglo_iraqi_oil_company"
+x = 0
+y = 5
+requires = ["dsa_min_popular_front"]
+filters = ["INDUSTRY"]
+ai = 15
+reward = """
+add_political_power = -50
+add_to_variable = { var = dsa_mv_business_federation value = -5 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+add_ideas = dsa_min_public_power_spirit
+"""
+
+[[focus]]
+id = "dsa_min_caucus_bargain"
+name = "The Conservative Caucus Bargain"
+desc = "The Conservatives organised both houses against Olson and the Liberals could never take the Senate. Petersen offers them a bargain: the income tax and the pensions stay, public ownership is shelved, and the budget passes on time."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 2
+y = 5
+requires = ["dsa_min_petersens_moderates"]
+filters = ["POLITICAL"]
+ai = 15
+reward = """
+add_political_power = 50
+add_to_variable = { var = dsa_mv_business_federation value = 5 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_min_civil_service_law"
+name = "The Civil Service Law"
+desc = "Every state job by examination, every promotion by merit and every Farmer-Labor club cut off from the payroll. Governor Stassen's first law is the one he campaigned on."
+icon = "GFX_focus_ARG_universidad_de_buenos_aires"
+x = 4
+y = 5
+requires = ["dsa_min_young_republicans"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 15
+reward = "add_ideas = dsa_min_merit_system_spirit"
+
+[[focus]]
+id = "dsa_min_etoile_du_nord"
+name = "L'Étoile du Nord"
+desc = "The Star of the North: the motto on the flag since 1893. Whoever governs now governs by the vote of the people of Minnesota, under a constitution that holds its elections on time and a legislature that sits. The quarrel of 1934 is settled at the ballot box."
+icon = "GFX_focus_CHL_endorse_the_constitution"
+x = 2
+y = 6
+requires_any = ["dsa_min_public_utilities", "dsa_min_caucus_bargain", "dsa_min_civil_service_law"]
+filters = ["POLITICAL", "STABILITY"]
+available = """
+OR = {
+	has_government = democratic
+	democratic > 0.5
+}
+"""
+ai = 20
+reward = """
+if = {
+	limit = { NOT = { has_government = democratic } }
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+}
+add_ideas = dsa_min_commonwealth_spirit
+"""
+
+# ---- Minnesota First (non-aligned): Shipstead and the Conservative caucus ----
+
+[[focus]]
+id = "dsa_min_minnesota_first"
+name = "Minnesota First"
+desc = "The farm counties never wanted the League of Nations, the World Court or the bankers' wars, and they do not want the Twin Cities' revolution either. Minnesota's business is Minnesota."
+icon = "GFX_goal_generic_neutrality_focus"
+x = 7
+y = 1
+cost = 5
+requires = ["dsa_min_skippers_last_year"]
+exclusive = ["dsa_min_farmer_labor_ticket", "dsa_min_christian_fundamentals", "dsa_min_finnish_halls"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 4
+modifier = { factor = 4 has_government = neutrality }
+"""
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.10 }
+dsa_movements_boost_neutrality = yes
+"""
+
+[[focus]]
+id = "dsa_min_conservative_caucus"
+name = "The Conservative Caucus"
+desc = "The ballot is non-partisan, but the legislature is not: the Conservatives organised both houses in 1935 and have blocked the Farmer-Labor programme ever since. They are the government in waiting."
+icon = "GFX_goal_generic_political_pressure"
+x = 7
+y = 2
+requires = ["dsa_min_minnesota_first"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_political_power = 50
+add_to_variable = { var = dsa_mv_business_federation value = 5 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_min_kandiyohi_dentist"
+name = "The Kandiyohi Dentist"
+desc = "Henrik Shipstead was a dentist in Kandiyohi County before he went to the Senate in 1923, and he voted against every foreign commitment put before it. The Senate is gone; Shipstead is home, and the farm counties trust him."
+icon = "GFX_focus_DEN_schleswigian_farmers"
+x = 7
+y = 3
+requires = ["dsa_min_conservative_caucus"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 10
+reward = """
+add_stability = 0.03
+dsa_min_henrik_shipstead_arrives = yes
+"""
+
+[[focus]]
+id = "dsa_min_conspiracy_talk"
+name = "The Senator's Conspiracy Talk"
+desc = "Shipstead says in public what Riley preaches from his pulpit: that the bankers who make the wars are Jews, and that the forged Protocols are proof of it. His government will not move against those who print the same."
+icon = "GFX_focus_CZE_unify_the_fascist_parties"
+x = 7
+y = 4
+requires = ["dsa_min_kandiyohi_dentist"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_political_power = 25
+add_to_variable = { var = dsa_mv_far_right value = 5 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_civil_rights value = -5 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_min_north_star_republic"
+name = "The North Star Republic"
+desc = "Olson is dead and his party is fighting over his coat. The Conservative caucus asks Shipstead to form a government, the elections are put off until the state is steady, and the North Star Republic belongs to nobody's revolution."
+icon = "GFX_focus_generic_military_dictatorship"
+x = 7
+y = 5
+requires = ["dsa_min_conspiracy_talk"]
+filters = ["POLITICAL"]
+available = """
+custom_trigger_tooltip = { tooltip = dsa_tt_min_olson_dead has_country_flag = dsa_min_olson_dead }
+OR = {
+	has_government = neutrality
+	neutrality > 0.3
+}
+"""
+ai = 20
+reward = """
+set_politics = { ruling_party = neutrality elections_allowed = no }
+dsa_min_henrik_shipstead_arrives = yes
+promote_character = dsa_min_henrik_shipstead
+add_ideas = dsa_min_north_star_republic_spirit
+"""
+
+[[focus]]
+id = "dsa_min_lundeens_speeches"
+name = "Lundeen's Speeches"
+desc = "Ernest Lundeen voted against the war in 1917 and has made German friends since, among them George Sylvester Viereck, whose staff write his speeches. Let his office write the foreign policy too, and see what Berlin offers a neutral north."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 7
+y = 6
+requires = ["dsa_min_north_star_republic"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 5
+reward = """
+add_stability = -0.03
+if = {
+	limit = { country_exists = GER }
+	GER = { add_opinion_modifier = { target = ROOT modifier = dsa_min_lundeen_op } }
+}
+"""
+
+# ---- The Christian Commonwealth (fascist): Riley and the Silver Shirts ----
+
+[[focus]]
+id = "dsa_min_christian_fundamentals"
+name = "The Christian Fundamentals"
+desc = "William Bell Riley has preached from the pulpit of First Baptist in Minneapolis since 1897 and built a Bible school and a national association on it. He blames the Depression on modernism, the Jews and the Reds, and his congregation is the largest in the state."
+icon = "GFX_focus_ITA_generic_fascist_workers"
+x = 10
+y = 1
+cost = 5
+requires = ["dsa_min_skippers_last_year"]
+exclusive = ["dsa_min_farmer_labor_ticket", "dsa_min_minnesota_first", "dsa_min_finnish_halls"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 1
+modifier = { factor = 10 has_government = fascism }
+"""
+reward = """
+add_popularity = { ideology = fascism popularity = 0.05 }
+dsa_movements_boost_fascism = yes
+"""
+
+[[focus]]
+id = "dsa_min_alliance_remembers"
+name = "The Alliance Remembers"
+desc = "The Citizens Alliance ran the Minneapolis labour market for thirty years and armed its own deputies in 1934. It lost in the streets, and its members have not forgiven the governor who sent the Guard in on the strikers' side."
+icon = "GFX_focus_ARG_support_radical_nationalism"
+x = 10
+y = 2
+requires = ["dsa_min_christian_fundamentals"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_political_power = 25
+add_to_variable = { var = dsa_mv_business_federation value = 5 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_far_right value = 5 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_min_silver_legion_halls"
+name = "The Silver Legion's Halls"
+desc = "Pelley's Silver Shirts claim six thousand members in Minnesota and eight hundred in Minneapolis, meeting behind locked doors. Let them meet in the open, with the government's blessing."
+icon = "GFX_focus_generic_strike_at_democracy2"
+x = 10
+y = 3
+requires = ["dsa_min_alliance_remembers"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_popularity = { ideology = fascism popularity = 0.10 }
+add_stability = -0.05
+add_to_variable = { var = dsa_mv_far_right value = 5 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_min_protocols_pulpit"
+name = "Protocols from the Pulpit"
+desc = "Riley's tracts treat a Russian forgery as fact, and the government now says the same from the Capitol. Jewish and Black Minnesotans are named as the enemy; the firms, clubs and boards that shut them out already have the law on their side."
+icon = "GFX_focus_generic_strike_at_democracy3"
+x = 10
+y = 4
+requires = ["dsa_min_silver_legion_halls"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_ideas = dsa_min_exclusion_spirit
+custom_effect_tooltip = dsa_tt_min_lasting
+"""
+
+[[focus]]
+id = "dsa_min_christian_commonwealth"
+name = "The Christian Commonwealth"
+desc = "The Farmer-Labor government has buried Olson and lost its nerve. The Legion's men hold the Capitol steps, the Alliance pays them, and Riley proclaims a Christian Commonwealth of Minnesota from the pulpit he has held for forty years."
+icon = "GFX_focus_mex_jefe_maximo"
+x = 10
+y = 5
+requires = ["dsa_min_protocols_pulpit"]
+filters = ["POLITICAL"]
+available = """
+custom_trigger_tooltip = { tooltip = dsa_tt_min_olson_dead has_country_flag = dsa_min_olson_dead }
+OR = {
+	has_government = fascism
+	fascism > 0.3
+}
+"""
+ai = 20
+reward = """
+set_politics = { ruling_party = fascism elections_allowed = no }
+dsa_min_william_riley_arrives = yes
+promote_character = dsa_min_william_riley
+add_ideas = dsa_min_christian_commonwealth_spirit
+"""
+
+[[focus]]
+id = "dsa_min_break_local_544"
+name = "Break Local 544"
+desc = "The Legion's organisers have called for Local 544 to be smashed, and the government gives them the Guard to do it. The drivers have their own defence guard and know the streets. Minneapolis will remember who started it."
+icon = "GFX_goal_generic_position_armies"
+x = 10
+y = 6
+requires = ["dsa_min_christian_commonwealth"]
+filters = ["POLITICAL", "MANPOWER"]
+ai = 10
+reward = """
+army_experience = 10
+add_stability = -0.05
+add_to_variable = { var = dsa_mv_industrial_unions value = -10 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_communist_left value = 5 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- The Workers' and Farmers' Republic (communist): the halls, the Teamsters and Gus Hall ----
+
+[[focus]]
+id = "dsa_min_finnish_halls"
+name = "The Finnish Halls"
+desc = "On the Mesabi every Finnish town has its hall, its co-operative store and its newspaper, and the halls have been red since the strikes of 1907 and 1916. The party is small in Minnesota; on the Range it is a neighbour."
+icon = "GFX_focus_FIN_finnish_federation_of_trade_unions"
+x = 13
+y = 1
+cost = 5
+requires = ["dsa_min_skippers_last_year"]
+exclusive = ["dsa_min_farmer_labor_ticket", "dsa_min_minnesota_first", "dsa_min_christian_fundamentals"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 2
+modifier = { factor = 10 has_government = communism }
+"""
+reward = """
+add_popularity = { ideology = communism popularity = 0.05 }
+dsa_movements_boost_communism = yes
+"""
+
+[[focus]]
+id = "dsa_min_minneapolis_unemployed"
+name = "The Minneapolis Unemployed"
+desc = "The party's other base is the unemployed movement of Minneapolis, which has marched on City Hall more often than the city cares to count. Organise it ward by ward."
+icon = "GFX_focus_generic_strike_at_democracy1"
+x = 13
+y = 2
+requires = ["dsa_min_finnish_halls"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_popularity = { ideology = communism popularity = 0.05 }
+add_to_variable = { var = dsa_mv_communist_left value = 5 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_min_men_of_574"
+name = "The Men of Local 574"
+desc = "Vincent Dunne and his brothers, Carl Skoglund and Farrell Dobbs beat the Citizens Alliance in 1934. They are Trotskyists and the party has expelled them, but the drivers follow them and nobody else."
+icon = "GFX_focus_ITA_workers_unions"
+x = 13
+y = 3
+requires = ["dsa_min_minneapolis_unemployed"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_communist_left value = 5 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_min_gus_hall_home"
+name = "Gus Hall Comes Home"
+desc = "Arvo Halberg was born in Cherry Township on the Mesabi to Finnish radicals, trained two years at the Lenin School in Moscow and was jailed after the 1934 strike. He is organising steelworkers in Ohio now. The Range wants its son back."
+icon = "GFX_focus_GER_proletarian_dictatorship"
+x = 15
+y = 3
+requires = ["dsa_min_minneapolis_unemployed"]
+filters = ["POLITICAL"]
+available = "date > 1937.1.1"
+ai = 10
+reward = """
+dsa_min_gus_hall_arrives = yes
+add_popularity = { ideology = communism popularity = 0.10 }
+"""
+
+[[focus]]
+id = "dsa_min_defence_guards"
+name = "The Defence Guards"
+desc = "Local 544 drills its own Union Defense Guard against the Silver Shirts, and the Range halls have their hunting rifles. Give them officers and a common command."
+icon = "GFX_goal_generic_allies_build_infantry"
+x = 13
+y = 4
+requires = ["dsa_min_men_of_574"]
+filters = ["MANPOWER"]
+ai = 10
+reward = """
+add_manpower = 1000
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_min_workers_farmers_republic"
+name = "The Workers' and Farmers' Republic"
+desc = "The drivers stop the trucks, the Range stops the ore and the Guard will not fire on either. Hall's council takes the Capitol and proclaims the Minnesota Workers' and Farmers' Republic, in the party's own two words."
+icon = "GFX_focus_generic_red_flags"
+x = 14
+y = 5
+requires = ["dsa_min_defence_guards", "dsa_min_gus_hall_home"]
+filters = ["POLITICAL"]
+available = """
+date > 1938.1.1
+custom_trigger_tooltip = { tooltip = dsa_tt_min_olson_dead has_country_flag = dsa_min_olson_dead }
+OR = {
+	has_government = communism
+	communism > 0.3
+}
+"""
+ai = 20
+reward = """
+set_politics = { ruling_party = communism elections_allowed = no }
+dsa_min_gus_hall_arrives = yes
+promote_character = dsa_min_gus_hall
+add_ideas = dsa_workers_commonwealth_spirit
+"""
+
+[[focus]]
+id = "dsa_min_council_of_the_range"
+name = "The Council of the Range"
+desc = "The Range wanted the mines taken from the steel trust and its own voice in St. Paul. It has both: the council of the Range sits in Hibbing and its delegates sit in the Capitol."
+icon = "GFX_focus_CONGO_bakwanga_mine"
+x = 14
+y = 6
+requires = ["dsa_min_workers_farmers_republic"]
+filters = ["STABILITY"]
+ai = 10
+reward = """
+add_stability = 0.03
+add_to_variable = { var = dsa_mv_iron_range value = -20 }
+clamp_variable = { var = dsa_mv_iron_range min = 0 max = 100 }
+custom_effect_tooltip = dsa_tt_min_range_down
+"""
+
+# ============================================================== THE NORTH STAR ====
+
+[[focus]]
+id = "dsa_min_star_of_the_north"
+name = "Star of the North"
+desc = "The North Star State, the Gopher State: two and a half million people between the Red River and Lake Superior, Germans, Swedes, Norwegians, Finns and Ojibwe. The state's own story did not begin in 1934, and it does not end with Olson."
+icon = "GFX_goal_generic_propaganda"
+x = 20
+y = 0
+filters = ["POLITICAL"]
+ai = 10
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_min_special_prosecutor"
+name = "A Special Prosecutor"
+desc = "Walter Liggett was machine-gunned behind his house in front of his wife and daughter, and the man she named walked free. Appoint a prosecutor from outside Hennepin County, give him the state police, and let him follow the money wherever it goes, into the party if need be."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 17
+y = 1
+requires = ["dsa_min_star_of_the_north"]
+filters = ["STABILITY"]
+ai = 8
+reward = """
+add_political_power = -50
+if = {
+	limit = { has_idea = dsa_min_underworld_spirit }
+	remove_ideas = dsa_min_underworld_spirit
+}
+else = { add_stability = 0.03 }
+"""
+
+[[focus]]
+id = "dsa_min_farm_holiday"
+name = "The Farm Holiday"
+desc = "John Bosch's Farmers' Holiday Association blocked the foreclosure sales, ran the penny auctions and brought twenty thousand farmers to the Capitol in 1933. Ask Bosch into the government before the farmers come back to the Capitol on their own."
+icon = "GFX_focus_DEN_schleswigian_farmers"
+x = 20
+y = 1
+requires = ["dsa_min_star_of_the_north"]
+filters = ["STABILITY"]
+ai = 10
+reward = """
+add_stability = 0.03
+dsa_min_john_bosch_arrives = yes
+"""
+
+[[focus]]
+id = "dsa_min_never_another_commission"
+name = "Never Another Commission"
+desc = "In 1917 the Commission of Public Safety spied on the Nonpartisan League, removed the elected officials of New Ulm and sent a Home Guard against strikers. Farmer-Labor was born in reaction to it. Write into law that no Minnesota government will have such powers again."
+icon = "GFX_focus_ARG_defense_and_democracy"
+x = 23
+y = 1
+requires = ["dsa_min_star_of_the_north"]
+filters = ["POLITICAL"]
+available = "NOT = { has_government = fascism }"
+ai = 8
+reward = """
+add_political_power = -25
+add_popularity = { ideology = democratic popularity = 0.05 }
+"""
+
+[[focus]]
+id = "dsa_min_open_the_city"
+name = "Open the City"
+desc = "Minneapolis has a name across the country for shutting Jewish residents out of its firms, clubs and neighbourhoods, and its small Black community fares worse. A state fair employment law opens the mills, the university and the public boards to every citizen, and the clubs will howl."
+icon = "GFX_focus_AST_department_of_aboriginal_affairs"
+x = 17
+y = 2
+requires = ["dsa_min_star_of_the_north"]
+exclusive = ["dsa_min_restricted_city"]
+filters = ["POLITICAL"]
+available = "NOT = { has_government = fascism }"
+ai = 10
+reward = """
+add_political_power = -50
+add_stability = -0.03
+add_to_variable = { var = dsa_mv_civil_rights value = 15 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_min_restricted_city"
+name = "The Restricted City"
+desc = "Write the Minneapolis custom into law: Jewish and Black residents kept out of the firms, the neighbourhoods and the boards. The clubs and the Alliance approve. Those shut out, and everyone who needed their work, will pay for it for a generation."
+icon = "GFX_focus_usa_honor_the_confederacy"
+x = 19
+y = 2
+requires = ["dsa_min_star_of_the_north"]
+exclusive = ["dsa_min_open_the_city"]
+filters = ["POLITICAL"]
+available = "NOT = { has_government = communism }"
+ai_raw = """
+base = 1
+modifier = { factor = 10 has_government = fascism }
+"""
+reward = """
+add_political_power = 50
+add_to_variable = { var = dsa_mv_civil_rights value = -15 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+add_ideas = dsa_min_restricted_city_spirit
+custom_effect_tooltip = dsa_tt_min_lasting
+"""
+
+[[focus]]
+id = "dsa_min_permanent_moratorium"
+name = "A Permanent Moratorium"
+desc = "Olson stopped the foreclosures by order in February 1933 and the legislature passed the moratorium in April. It was meant to be temporary. The farmers want it for good, and the banks can live with less."
+icon = "GFX_focus_CHL_devalue_the_peso_export"
+x = 21
+y = 2
+requires = ["dsa_min_farm_holiday"]
+filters = ["STABILITY"]
+ai = 10
+reward = "add_ideas = dsa_min_moratorium_spirit"
+
+[[focus]]
+id = "dsa_min_remember_duluth"
+name = "Remember Duluth"
+desc = "In June 1920 a Duluth mob took three Black circus workers from the city jail and hanged them, and nobody was convicted of murder. William and Nellie Francis of St. Paul won the anti-lynching law that followed. Put their names on the fair employment law, and enforce it."
+icon = "GFX_goal_generic_scientific_exchange"
+x = 17
+y = 3
+requires = ["dsa_min_open_the_city"]
+filters = ["RESEARCH"]
+ai = 10
+reward = """
+add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+add_ideas = dsa_min_open_city_spirit
+"""
+
+[[focus]]
+id = "dsa_min_restore_white_earth"
+name = "Restore White Earth"
+desc = "The Nelson Act was meant to gather every Ojibwe band onto White Earth and sell the rest, and at White Earth itself the lumber companies bought up the allotments for next to nothing. Buy back what can be bought and let the bands govern their own land, at Red Lake, White Earth and the Dakota communities of the south."
+icon = "GFX_focus_AST_department_of_aboriginal_affairs"
+x = 21
+y = 3
+requires = ["dsa_min_star_of_the_north"]
+exclusive = ["dsa_min_sell_the_allotments"]
+filters = ["STABILITY"]
+ai = 10
+reward = """
+add_political_power = -50
+add_stability = 0.02
+add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_min_sell_the_allotments"
+name = "Sell the Allotments"
+desc = "The timber buyers want what is left of the northern allotments, and the state could use the fees. The sales will bring a little money and a great deal of anger, as they always have."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 23
+y = 3
+requires = ["dsa_min_star_of_the_north"]
+exclusive = ["dsa_min_restore_white_earth"]
+filters = ["POLITICAL"]
+ai = 2
+reward = """
+add_political_power = 25
+add_stability = -0.05
+add_to_variable = { var = dsa_mv_civil_rights value = -5 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ============================================================== THE RANGE ====
+
+[[focus]]
+id = "dsa_min_the_range"
+name = "The Range"
+desc = "The Mesabi, the Vermilion and the Cuyuna: the greatest iron deposits in the country, owned by the steel trust, worked by Finns, Slovenes and Italians and shipped out of Duluth to mills in other states. The Range wants the mines, and it wants St. Paul to listen."
+icon = "GFX_focus_CONGO_bakwanga_mine"
+x = 28
+y = 0
+filters = ["INDUSTRY"]
+ai = 10
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_min_lease_the_mines"
+name = "Lease the Oliver Mines"
+desc = "The Oliver company's owners are in Pittsburgh and New York, and no court there can reach Minnesota. The state takes the leases on the idle pits, sets the royalties and lets the company's engineers work them under a state inspector."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 25
+y = 1
+requires = ["dsa_min_the_range"]
+exclusive = ["dsa_min_public_ownership_mines", "dsa_min_olivers_terms"]
+filters = ["INDUSTRY"]
+ai = 20
+reward = """
+add_political_power = -50
+add_ideas = dsa_min_ore_leases_spirit
+add_to_variable = { var = dsa_mv_iron_range value = -5 }
+clamp_variable = { var = dsa_mv_iron_range min = 0 max = 100 }
+custom_effect_tooltip = dsa_tt_min_range_down
+"""
+
+[[focus]]
+id = "dsa_min_public_ownership_mines"
+name = "Public Ownership of the Mines"
+desc = "Olson asked for public ownership of the mines and the legislature refused. The Range has asked for nothing else for thirty years. The pits belong to the people of Minnesota, and the steel trust can sue in whatever court still sits."
+icon = "GFX_focus_IRQ_nationalize_the_anglo_iraqi_oil_company"
+x = 28
+y = 1
+requires = ["dsa_min_the_range"]
+exclusive = ["dsa_min_lease_the_mines", "dsa_min_olivers_terms"]
+filters = ["INDUSTRY"]
+available = "NOT = { has_government = fascism }"
+ai_raw = """
+base = 8
+modifier = { factor = 3 has_government = communism }
+modifier = { factor = 2 has_completed_focus = dsa_min_popular_front }
+"""
+reward = """
+add_political_power = -100
+add_ideas = dsa_min_peoples_mines_spirit
+add_to_variable = { var = dsa_mv_iron_range value = -15 }
+clamp_variable = { var = dsa_mv_iron_range min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_business_federation value = -10 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+custom_effect_tooltip = dsa_tt_min_range_down
+"""
+
+[[focus]]
+id = "dsa_min_olivers_terms"
+name = "Oliver's Terms"
+desc = "The steel trust offers to reopen the pits on its own schedule, at its own wages, if St. Paul leaves its property alone. The ore will move and the Range will work; it will also remember who made the deal."
+icon = "GFX_focus_INS_work_with_oil_barons"
+x = 31
+y = 1
+requires = ["dsa_min_the_range"]
+exclusive = ["dsa_min_lease_the_mines", "dsa_min_public_ownership_mines"]
+filters = ["INDUSTRY"]
+ai_raw = """
+base = 4
+modifier = { factor = 5 has_government = fascism }
+modifier = { factor = 2 has_government = neutrality }
+"""
+reward = """
+add_political_power = 50
+add_ideas = dsa_min_olivers_terms_spirit
+add_to_variable = { var = dsa_mv_iron_range value = 10 }
+clamp_variable = { var = dsa_mv_iron_range min = 0 max = 100 }
+custom_effect_tooltip = dsa_tt_min_range_up
+"""
+
+[[focus]]
+id = "dsa_min_head_of_the_lakes"
+name = "The Head of the Lakes"
+desc = "The ore comes down the Duluth, Missabe and Northern to the docks at Duluth and Two Harbors. Rebuild the sidings and the loading pockets for the ships that will come back."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 25
+y = 2
+requires_any = ["dsa_min_lease_the_mines", "dsa_min_public_ownership_mines", "dsa_min_olivers_terms"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+if = {
+	limit = { 1189 = { is_owned_and_controlled_by = ROOT } }
+	1189 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_min_range_cooperatives"
+name = "The Range Co-operatives"
+desc = "The Range towns buy from their own co-operative stores, insure through their own societies and picnic at their own park. Put the state's relief and credit through the co-operatives, and the Range will feel governed by its neighbours."
+icon = "GFX_goal_generic_consumer_goods"
+x = 28
+y = 2
+requires_any = ["dsa_min_lease_the_mines", "dsa_min_public_ownership_mines"]
+filters = ["STABILITY"]
+ai = 10
+reward = """
+add_stability = 0.03
+add_to_variable = { var = dsa_mv_iron_range value = -10 }
+clamp_variable = { var = dsa_mv_iron_range min = 0 max = 100 }
+custom_effect_tooltip = dsa_tt_min_range_down
+"""
+
+[[focus]]
+id = "dsa_min_duluth_works"
+name = "The Duluth Works"
+desc = "The steel trust built one steel plant in Minnesota, at Morgan Park, and it makes wire, nails and fence posts. Reline its furnaces and build the rolling mill the trust never wanted here."
+icon = "GFX_focus_IRQ_found_the_state_company_for_iron_and_steel"
+x = 31
+y = 2
+requires_any = ["dsa_min_lease_the_mines", "dsa_min_public_ownership_mines", "dsa_min_olivers_terms"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+if = {
+	limit = {
+		1189 = {
+			is_owned_and_controlled_by = ROOT
+			free_building_slots = { building = arms_factory size > 0 }
+		}
+	}
+	1189 = { add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+}
+else = {
+	random_owned_controlled_state = {
+		limit = { free_building_slots = { building = arms_factory size > 0 } }
+		add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+	}
+}
+"""
+
+[[focus]]
+id = "dsa_min_ore_for_lower_lakes"
+name = "Ore for the Lower Lakes"
+desc = "Every mill in Ohio, Pennsylvania, Indiana and Illinois was built for Mesabi ore. Sign the contracts in St. Paul, at St. Paul's price, and let the steel states learn to count on Minnesota."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 25
+y = 3
+requires = ["dsa_min_head_of_the_lakes"]
+exclusive = ["dsa_min_hold_the_ore"]
+filters = ["INDUSTRY", "INTERNATIONAL_TRADE"]
+ai = 15
+reward = """
+add_ideas = dsa_min_ore_contracts_spirit
+every_country = {
+	limit = {
+		OR = { tag = OHI tag = PEN tag = ILL tag = IDN tag = MCH }
+		exists = yes
+	}
+	add_opinion_modifier = { target = ROOT modifier = dsa_min_ore_contracts_op }
+}
+"""
+
+[[focus]]
+id = "dsa_min_hold_the_ore"
+name = "Hold the Ore"
+desc = "No ore leaves Duluth until the steel states pay what St. Paul asks and stop backing the trust's lawyers. The ore boats will lie idle at the docks, and so will the Range, until somebody gives way."
+icon = "GFX_goal_generic_territory_or_war"
+x = 27
+y = 3
+requires = ["dsa_min_head_of_the_lakes"]
+exclusive = ["dsa_min_ore_for_lower_lakes"]
+filters = ["INDUSTRY", "INTERNATIONAL_TRADE"]
+ai = 3
+reward = """
+add_political_power = 100
+add_war_support = 0.05
+add_timed_idea = { idea = dsa_min_idle_pits_spirit days = 365 }
+every_country = {
+	limit = {
+		OR = { tag = OHI tag = PEN tag = ILL tag = IDN tag = MCH }
+		exists = yes
+	}
+	add_opinion_modifier = { target = ROOT modifier = dsa_min_ore_held_op }
+}
+"""
+
+[[focus]]
+id = "dsa_min_voice_for_the_range"
+name = "A Voice for the Range"
+desc = "John Bernard was an iron miner before he was a Duluth fireman, and the Range halls trust him. Give the Range a commissioner of its own in St. Paul, and a share of the ore royalties spent where the ore is dug."
+icon = "GFX_goal_generic_improve_relations"
+x = 29
+y = 3
+requires = ["dsa_min_range_cooperatives"]
+filters = ["STABILITY"]
+ai = 10
+reward = """
+add_political_power = -50
+add_to_variable = { var = dsa_mv_iron_range value = -15 }
+clamp_variable = { var = dsa_mv_iron_range min = 0 max = 100 }
+custom_effect_tooltip = dsa_tt_min_bernard
+custom_effect_tooltip = dsa_tt_min_range_down
+"""
+
+[[focus]]
+id = "dsa_min_ore_into_steel"
+name = "Ore into Steel"
+desc = "Why should Mesabi ore go down the lakes to be made into steel in other states' mills? Blast furnaces at Duluth, on coal brought back in the empty ore boats, make the steel at home."
+icon = "GFX_goal_generic_production"
+x = 31
+y = 3
+requires = ["dsa_min_duluth_works"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+if = {
+	limit = { 1189 = { is_owned_and_controlled_by = ROOT } }
+	1189 = { add_resource = { type = steel amount = 8 } }
+}
+"""
+
+# ============================================================== MILL CITY ====
+
+[[focus]]
+id = "dsa_min_mill_city"
+name = "Mill City"
+desc = "Minneapolis grinds the wheat of the northern plains and trades it on the Grain Exchange. Rebuild the rail yards and the mill district's power, and the city that fed the country can feed a commonwealth."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 49
+y = 4
+requires = ["dsa_reopen_the_mills"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+if = {
+	limit = { 391 = { is_owned_and_controlled_by = ROOT } }
+	391 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_min_bread_for_the_commonwealth"
+name = "Bread for the Commonwealth"
+desc = "General Mills, Pillsbury and Cargill have flour, grain and the means to move it. A state contract for bread and feed keeps the mills running and the relief kitchens stocked."
+icon = "GFX_goal_generic_consumer_goods"
+x = 51
+y = 4
+requires = ["dsa_reopen_the_mills"]
+filters = ["STABILITY"]
+ai = 10
+reward = """
+add_stability = 0.03
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_min_hormel_at_austin"
+name = "Hormel at Austin"
+desc = "Hormel's packing house at Austin cans meat that keeps without ice. The adjutant general wants it in the Guard's stores, and Hormel wants the contract."
+icon = "GFX_goal_generic_army_doctrines"
+x = 53
+y = 4
+requires = ["dsa_reopen_the_mills"]
+filters = ["INDUSTRY", "MANPOWER"]
+ai = 8
+reward = """
+army_experience = 10
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_min_great_northern"
+name = "The Great Northern"
+desc = "The Great Northern runs from its offices in St. Paul to Seattle, with branches to the head of the lakes. Put the state's money into its track and its ore lines."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 49
+y = 5
+requires = ["dsa_min_mill_city"]
+filters = ["INDUSTRY"]
+ai = 8
+reward = """
+if = {
+	limit = { 1189 = { is_owned_and_controlled_by = ROOT } }
+	1189 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+if = {
+	limit = { 1191 = { is_owned_and_controlled_by = ROOT } }
+	1191 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_min_honeywell"
+name = "Minneapolis-Honeywell"
+desc = "Harold Sweatt's company makes thermostats and regulators, three thousand workers on precision work. Thermostats are a short step from fire control and instruments for aircraft."
+icon = "GFX_goal_generic_radar"
+x = 51
+y = 5
+requires = ["dsa_min_mill_city"]
+filters = ["RESEARCH"]
+ai = 10
+reward = "add_tech_bonus = { name = dsa_min_honeywell bonus = 0.5 uses = 2 category = electronics }"
+
+[[focus]]
+id = "dsa_min_moline"
+name = "Minneapolis-Moline"
+desc = "The tractor works on Lake Street and at Hopkins build engines, transmissions and chassis for the farms of the plains. The Guard needs prime movers and trucks more than the farms need another tractor model."
+icon = "GFX_focus_generic_truck"
+x = 53
+y = 5
+requires = ["dsa_min_mill_city"]
+filters = ["RESEARCH"]
+ai = 10
+reward = "add_tech_bonus = { name = dsa_min_moline bonus = 0.5 uses = 2 category = motorized_equipment }"
+
+[[focus]]
+id = "dsa_min_new_brighton_works"
+name = "The New Brighton Works"
+desc = "The sandy country north of the Twin Cities has room, railways and a labour force. A state ammunition works at New Brighton, run by the cartridge makers, can employ thousands."
+icon = "GFX_goal_generic_construct_mil_factory"
+x = 51
+y = 6
+requires = ["dsa_min_honeywell"]
+filters = ["INDUSTRY"]
+available = "date > 1940.1.1"
+ai = 10
+reward = """
+if = {
+	limit = {
+		391 = {
+			is_owned_and_controlled_by = ROOT
+			free_building_slots = { building = arms_factory size > 0 }
+		}
+	}
+	391 = { add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+}
+else = {
+	random_owned_controlled_state = {
+		limit = { free_building_slots = { building = arms_factory size > 0 } }
+		add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+	}
+}
+"""
+
+# ============================================================== GUARD OF THE NORTH ====
+
+[[focus]]
+id = "dsa_min_camp_ripley"
+name = "Camp Ripley"
+desc = "Ellard Walsh chose the site near Little Falls in 1929 and opened it for training in 1931. Twelve thousand acres of pine and sand will hold a division in summer camp."
+icon = "GFX_goal_generic_army_doctrines"
+x = 70
+y = 1
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["MANPOWER"]
+ai = 10
+reward = "army_experience = 15"
+
+[[focus]]
+id = "dsa_min_red_bull_division"
+name = "The Red Bull Division"
+desc = "The 34th Division belongs to Iowa, Minnesota and the Dakotas together, with its headquarters at Council Bluffs. Our regiments are the largest part of it. Hold the division together across the state lines."
+icon = "GFX_goal_generic_alliance"
+x = 70
+y = 2
+requires = ["dsa_min_camp_ripley"]
+filters = ["MANPOWER", "INTERNATIONAL_TRADE"]
+ai = 10
+reward = """
+army_experience = 15
+every_country = {
+	limit = {
+		OR = { tag = IOW tag = NDK tag = SDK }
+		exists = yes
+	}
+	add_opinion_modifier = { target = ROOT modifier = dsa_min_red_bull_op }
+}
+"""
+
+[[focus]]
+id = "dsa_min_snelling_regulars"
+name = "The Snelling Regulars"
+desc = "The 3rd Infantry has garrisoned Fort Snelling since 1921, the country club of the Army with its golf course and polo grounds. Its men are on the state payroll now. Make soldiers of them again."
+icon = "GFX_focus_BRA_national_guard"
+x = 72
+y = 2
+requires = ["dsa_recruit_the_regulars"]
+filters = ["MANPOWER"]
+ai = 10
+reward = """
+add_manpower = 2000
+army_experience = 10
+"""
+
+[[focus]]
+id = "dsa_min_lake_street_armory"
+name = "The Armory on Lake Street"
+desc = "The new Minneapolis Armory was finished in 1935, the largest drill hall in the state. Fill its racks."
+icon = "GFX_goal_generic_small_arms"
+x = 74
+y = 2
+requires = ["dsa_min_camp_ripley"]
+filters = ["MANPOWER", "WAR_SUPPORT"]
+ai = 8
+reward = """
+add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 producer = ROOT }
+add_war_support = 0.02
+"""
+
+[[focus]]
+id = "dsa_min_brainerd_tanks"
+name = "The Brainerd Tanks"
+desc = "The 34th Tank Company at Brainerd has a handful of old machines and the only tank crews in the state. Make it the school for an armoured battalion."
+icon = "GFX_goal_generic_army_motorized"
+x = 70
+y = 3
+requires = ["dsa_min_red_bull_division"]
+filters = ["RESEARCH"]
+ai = 8
+reward = "add_tech_bonus = { name = dsa_min_brainerd_tanks bonus = 0.5 uses = 2 category = armor }"
+
+[[focus]]
+id = "dsa_min_gopher_gunners"
+name = "The Gopher Gunners"
+desc = "George Leach took the 151st Field Artillery through four campaigns with the Rainbow Division and commands the 59th Field Artillery Brigade in Minneapolis now. Give his guns what they need."
+icon = "GFX_goal_generic_army_artillery"
+x = 72
+y = 3
+requires = ["dsa_min_red_bull_division"]
+filters = ["MANPOWER"]
+ai = 8
+reward = "add_equipment_to_stockpile = { type = artillery_equipment amount = 1000 producer = ROOT }"
+
+[[focus]]
+id = "dsa_min_to_the_last_man"
+name = "To the Last Man"
+desc = "The First Minnesota held the line at Gettysburg on the second of July, 1863. Every Minnesota regiment has carried its motto since."
+icon = "GFX_goal_generic_defence"
+x = 71
+y = 4
+requires = ["dsa_min_gopher_gunners"]
+filters = ["MANPOWER"]
+ai = 8
+reward = "add_ideas = dsa_min_last_man_spirit"
+
+[[focus]]
+id = "dsa_min_northern_field_army"
+name = "The Northern Field Army"
+desc = "Bring the brigades, the regulars and the reserve to Camp Ripley and make a field army of them, with its own staff and its own trains. Minnesota can defend itself."
+icon = "GFX_goal_generic_position_armies"
+x = 71
+y = 5
+requires = ["dsa_min_to_the_last_man", "dsa_min_snelling_regulars"]
+filters = ["MANPOWER"]
+available = "date > 1939.1.1"
+ai = 10
+reward = """
+add_manpower = 5000
+army_experience = 25
+"""
+
+# ============================================================== HOLMAN FIELD ====
+
+[[focus]]
+id = "dsa_min_holman_field"
+name = "Holman Field"
+desc = "The 109th Observation Squadron flies its Douglas observation planes from Holman Field at St. Paul, a squadron that had to fly to Washington to win its recognition. Make it the nucleus of a state air service."
+icon = "GFX_goal_generic_build_airforce"
+x = 78
+y = 1
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["AIR_XP"]
+ai = 10
+reward = """
+air_experience = 25
+if = {
+	limit = { 391 = { is_owned_and_controlled_by = ROOT } }
+	391 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_min_109th_squadron"
+name = "The 109th Squadron"
+desc = "Ray Miller flew to Washington in 1920 to win the squadron its recognition. Replace its observation planes with pursuit aircraft and train its pilots to fight."
+icon = "GFX_goal_generic_air_fighter"
+x = 78
+y = 2
+requires = ["dsa_min_holman_field"]
+filters = ["RESEARCH", "AIR_XP"]
+ai = 8
+reward = "add_tech_bonus = { name = dsa_min_109th_squadron bonus = 1.0 uses = 1 category = light_fighter }"
+
+[[focus]]
+id = "dsa_min_northwest_airways"
+name = "Northwest Airways"
+desc = "Lewis Brittin's airline has flown the Twin Cities to Chicago since 1926 and opened the northern route to Seattle. Its pilots, mechanics and Wold-Chamberlain Field are the state's reserve."
+icon = "GFX_focus_generic_aircraft_production"
+x = 80
+y = 2
+requires = ["dsa_min_holman_field"]
+filters = ["AIR_XP"]
+ai = 8
+reward = """
+air_experience = 10
+if = {
+	limit = { 391 = { is_owned_and_controlled_by = ROOT } }
+	391 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_min_norstad_home"
+name = "Norstad Comes Home"
+desc = "Lauris Norstad was born in Minneapolis, schooled in Red Wing and graduated from West Point in 1930; he is a first lieutenant and a bomb group's adjutant. Officers are going home to their own states, and the young ones are the best."
+icon = "GFX_focus_AST_no1_flying_training_school"
+x = 79
+y = 3
+requires = ["dsa_min_109th_squadron"]
+filters = ["AIR_XP"]
+available = "date > 1937.1.1"
+ai = 8
+reward = "dsa_min_lauris_norstad_arrives = yes"
+
+# ============================================================== THE COOPERATIVE COMMONWEALTH ====
+
+[[focus]]
+id = "dsa_min_league_heirs"
+name = "The League's Heirs"
+desc = "The Nonpartisan League was born in North Dakota and spread across the wheat country, and Farmer-Labor grew from it. Its heirs govern or nearly govern in Bismarck, Pierre, Madison and Des Moines. Remind them."
+icon = "GFX_goal_generic_improve_relations"
+x = 100
+y = 1
+requires = ["dsa_a_sovereign_state"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 15
+reward = """
+every_country = {
+	limit = {
+		OR = { tag = WSC tag = NDK tag = SDK tag = IOW }
+		exists = yes
+	}
+	add_opinion_modifier = { target = ROOT modifier = dsa_min_league_heirs_op }
+}
+"""
+
+[[focus]]
+id = "dsa_min_through_the_soo"
+name = "Through the Soo"
+desc = "Every ton of ore that goes down the lakes passes the locks at Sault Ste. Marie, in Michigan. Make friends with whoever holds them."
+icon = "GFX_goal_generic_trade"
+x = 102
+y = 1
+requires = ["dsa_a_sovereign_state"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 10
+reward = """
+if = {
+	limit = { country_exists = MCH }
+	MCH = { add_opinion_modifier = { target = ROOT modifier = dsa_min_soo_op } }
+}
+"""
+
+[[focus]]
+id = "dsa_min_waters_commission"
+name = "A Boundary Waters Commission"
+desc = "The Roseau and the Red flood north into Manitoba every spring, and the commission that kept the Lake of the Woods has no American side any more. Offer Winnipeg and Ottawa a joint commission with St. Paul."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 104
+y = 1
+requires = ["dsa_a_sovereign_state"]
+exclusive = ["dsa_min_hold_the_gates"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 12
+reward = """
+every_country = {
+	limit = {
+		OR = { original_tag = CAN original_tag = QUE }
+		owns_state = 467
+	}
+	country_event = { id = dsa_min.7 days = 1 }
+}
+custom_effect_tooltip = dsa_tt_min_offer_canada
+"""
+
+[[focus]]
+id = "dsa_min_hold_the_gates"
+name = "Hold the Red River Gates"
+desc = "Minnesota's rivers, Minnesota's dams. If Manitoba wants a say in how the Red River runs, it can ask St. Paul, not a commission in Ottawa."
+icon = "GFX_goal_generic_defence"
+x = 106
+y = 1
+requires = ["dsa_a_sovereign_state"]
+exclusive = ["dsa_min_waters_commission"]
+filters = ["INTERNATIONAL_TRADE", "WAR_SUPPORT"]
+ai = 3
+reward = """
+add_war_support = 0.03
+if = {
+	limit = { country_exists = CAN }
+	CAN = { add_opinion_modifier = { target = ROOT modifier = dsa_min_gates_held_op } }
+}
+"""
+
+[[focus]]
+id = "dsa_min_holiday_across_the_line"
+name = "The Holiday Across the Line"
+desc = "The Farm Holiday blocked roads in Iowa and the Dakotas as well as here, and Farmer-Labor clubs meet in every one of those states. Send them organisers, speakers and the party's newspaper."
+icon = "GFX_focus_DEN_schleswigian_farmers"
+x = 100
+y = 2
+requires = ["dsa_min_league_heirs"]
+filters = ["INTERNATIONAL_TRADE", "POLITICAL"]
+ai = 10
+reward = """
+every_country = {
+	limit = {
+		OR = { tag = WSC tag = NDK tag = SDK tag = IOW }
+		exists = yes
+	}
+	add_to_variable = { var = dsa_mv_farmer_labor value = 5 }
+	clamp_variable = { var = dsa_mv_farmer_labor min = 0 max = 100 }
+	dsa_movements_update_drift = yes
+}
+custom_effect_tooltip = dsa_tt_min_neighbours_fl
+"""
+
+[[focus]]
+id = "dsa_min_madison_and_st_paul"
+name = "Madison and St. Paul"
+desc = "The La Follettes' Progressives govern Wisconsin as Farmer-Labor governs Minnesota, and the two parties have stood together since the twenties. Madison would rather lead the farm states than follow St. Paul; ask it to share the work."
+icon = "GFX_goal_generic_major_alliance"
+x = 102
+y = 2
+requires = ["dsa_min_league_heirs"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 10
+reward = """
+if = {
+	limit = { country_exists = WSC }
+	WSC = { add_opinion_modifier = { target = ROOT modifier = dsa_min_madison_op } }
+}
+"""
+
+[[focus]]
+id = "dsa_min_friends_in_moscow"
+name = "Friends in Moscow"
+desc = "The Range halls read the party's papers and the party has members inside Farmer-Labor. The Soviet trade agents want machinery and engineers, and they can pay in kind."
+icon = "GFX_goal_generic_soviet_construction"
+x = 104
+y = 2
+requires = ["dsa_a_sovereign_state"]
+exclusive = ["dsa_min_neutral_north"]
+filters = ["INTERNATIONAL_TRADE"]
+available = "NOT = { has_government = fascism }"
+ai_raw = """
+base = 3
+modifier = { factor = 5 has_government = communism }
+modifier = { factor = 2 has_completed_focus = dsa_min_popular_front }
+"""
+reward = """
+add_popularity = { ideology = communism popularity = 0.03 }
+if = {
+	limit = { country_exists = SOV }
+	SOV = { add_opinion_modifier = { target = ROOT modifier = dsa_min_moscow_op } }
+}
+"""
+
+[[focus]]
+id = "dsa_min_neutral_north"
+name = "The Neutral North"
+desc = "Shipstead voted against the League and the World Court, and old Congressman Lindbergh voted against the last war. Minnesota sends its sons to no foreign quarrel."
+icon = "GFX_goal_generic_neutrality_focus"
+x = 106
+y = 2
+requires = ["dsa_a_sovereign_state"]
+exclusive = ["dsa_min_friends_in_moscow"]
+filters = ["INTERNATIONAL_TRADE", "STABILITY"]
+ai = 8
+reward = """
+add_war_support = 0.05
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_min_prairie_command"
+name = "A Prairie Command"
+desc = "The 34th Division's four states trained together before the Union fell. Put their Guards under one staff at Camp Ripley, with a Minnesota adjutant general at its head."
+icon = "GFX_goal_generic_military_deal"
+x = 100
+y = 3
+requires = ["dsa_min_holiday_across_the_line", "dsa_convene_the_conference"]
+filters = ["INTERNATIONAL_TRADE", "MANPOWER"]
+available = "is_faction_leader = yes"
+ai = 10
+reward = """
+army_experience = 10
+every_country = {
+	limit = {
+		is_in_faction_with = ROOT
+		NOT = { tag = ROOT }
+	}
+	army_experience = 10
+}
+custom_effect_tooltip = dsa_tt_min_members_xp
+"""
+
+[[focus]]
+id = "dsa_min_superior_harbour"
+name = "The Superior Harbour"
+desc = "Duluth and Superior share one harbour at the head of the lakes, and the Great Northern's ore branch runs to the Wisconsin side. A joint harbour commission keeps both cities working."
+icon = "GFX_goal_generic_construct_naval_dockyard"
+x = 102
+y = 3
+requires = ["dsa_min_madison_and_st_paul"]
+filters = ["INTERNATIONAL_TRADE", "INDUSTRY"]
+ai = 8
+reward = """
+if = {
+	limit = { country_exists = WSC }
+	WSC = { add_opinion_modifier = { target = ROOT modifier = dsa_min_superior_op } }
+}
+if = {
+	limit = { 1189 = { is_owned_and_controlled_by = ROOT } }
+	1189 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+custom_effect_tooltip = dsa_tt_min_no_claims
+"""

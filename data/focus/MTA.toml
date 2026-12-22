@@ -1,0 +1,1474 @@
+# The Montana focus tree. Design, sources and layout: docs/design/MTA_tree.md, citing docs/research/us/MTA.md. Rules:
+# docs/standards.md. The format is described at the top of data/focus/TEX.toml.
+#
+# Columns as Montana sees them: The Succession of Accidents 0-14, The Company 16-22, Water and the Dry Land 24-30,
+# Montana Remembers 32-38, the kept economy 40-52 (moved 22), the kept military 55-65 (moved 19; the hidden air service
+# and navy hold 59 and 65) with the Mountain Army 67-73 and Great Falls Field 75, the kept foreign policy 80-93 (moved
+# 31) with the Northern Route 95-103, the agendas 106-124 (moved 41). Neighbours on a row stand at least two columns
+# apart.
+#
+# Every change of government waits for the July 1936 primary (data/events/MTA.toml, event 2, which sets
+# dsa_mta_primary_held). Wheeler is an advisor at the start: Wheeler Comes Home removes his advisor role and gives him
+# a leader role, as New York's tree does for La Guardia. Everyone else who governs arrives by focus.
+
+[tree]
+id = "dsa_mta_tree"
+tag = "MTA"
+initial = "dsa_mta_succession_of_accidents"
+hide = [
+	"dsa_state_air_service",     # replaced by Great Falls Field (takes Pursuit and Attack Squadrons with it)
+	"dsa_old_claims",            # Montana has no state dispute to press; Absaroka is answered in the Northern Route
+]
+
+[[include]]
+root = "dsa_the_great_collapse"
+dx = 22
+
+[[include]]
+root = "dsa_the_guard_answers_to_the_state"
+dx = 19
+
+[[include]]
+root = "dsa_a_sovereign_state"
+dx = 31
+
+[[include]]
+root = "dsa_ag_weather_the_storm"
+dx = 41
+
+[[include]]
+root = "dsa_ag_keep_the_unions_forms"
+dx = 41
+
+[[include]]
+root = "dsa_ag_our_rightful_borders"
+dx = 41
+
+[[include]]
+root = "dsa_ag_lead_the_region"
+dx = 41
+
+[[include]]
+root = "dsa_ag_look_to_our_neighbours"
+dx = 41
+
+[opinion]
+dsa_mta_41st_op = 10
+dsa_mta_northern_pacific_op = 15
+dsa_mta_hi_line_op = 15
+dsa_mta_plains_op = 10
+dsa_mta_social_credit_op = 10
+dsa_mta_irish_op = 15
+dsa_mta_missouri_op = 10
+dsa_mta_wyoming_line_op = -10
+
+[loc]
+dsa_tt_mta_primary_held = "The July 1936 primary has been held."
+dsa_tt_mta_ayers_or_holt = "§YRoy E. Ayers§! becomes governor, or §YW. Elmer Holt§! stays if he held on in the primary."
+dsa_tt_mta_wheeler_governs = "§YBurton K. Wheeler§! becomes governor."
+dsa_tt_mta_lasting = "§RNo focus removes this spirit.§!"
+dsa_tt_mta_no_claims = "Montana takes no territory by focus: the south-east is held by roads or by the Guard."
+dsa_mta_41st_op = "The 41st Division"
+dsa_mta_northern_pacific_op = "The Northern Pacific"
+dsa_mta_hi_line_op = "The Hi-Line"
+dsa_mta_plains_op = "Neighbours on the plains"
+dsa_mta_social_credit_op = "Across the line"
+dsa_mta_irish_op = "The Butte Irish"
+dsa_mta_missouri_op = "Water down the Missouri"
+dsa_mta_wyoming_line_op = "Guarded the Wyoming line"
+
+# ======================================================= THE SUCCESSION OF ACCIDENTS ====
+
+[[focus]]
+id = "dsa_mta_succession_of_accidents"
+name = "The Succession of Accidents"
+desc = "Walsh died days after a secret wedding in Havana. Erickson resigned so that his own lieutenant governor could send him to the Senate, and the voters threw him out for it. Cooney died of heart failure in December. Elmer Holt, a one-term senator from Miles City who has never won a statewide election, has governed Montana for seventeen days."
+icon = "GFX_goal_generic_national_unity"
+x = 7
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 50
+add_stability = 0.03
+"""
+
+# ---- The Progressive Walkout (democratic): Ayers or Wheeler ----
+
+[[focus]]
+id = "dsa_mta_progressive_walkout"
+name = "The Progressive Walkout"
+desc = "Burton Wheeler ran beside La Follette in 1924 and walked out of the Democratic convention in 1932 with the progressives. When the Union fell he was a senator with no Senate. Montana's Democrats are his party now, as much as anyone's."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 1
+y = 1
+cost = 5
+requires = ["dsa_mta_succession_of_accidents"]
+exclusive = ["dsa_mta_helena_lawyers", "dsa_mta_doctor_from_butte", "dsa_mta_producers_news"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 20
+modifier = { factor = 3 has_government = democratic }
+"""
+reward = """
+add_popularity = { ideology = democratic popularity = 0.10 }
+dsa_movements_boost_democratic = yes
+"""
+
+[[focus]]
+id = "dsa_mta_wheelers_democrats"
+name = "Wheeler's Democrats"
+desc = "Wheeler made his name in the legislature fighting the Anaconda Company, and as United States Attorney he refused to bring the wartime sedition cases. James Murray, who inherited a mining fortune and spends it on friends of labour, sits beside him. The party is theirs to lead against the Company."
+icon = "GFX_focus_ARG_alvears_democracy"
+x = 1
+y = 2
+cost = 5
+requires = ["dsa_mta_progressive_walkout"]
+filters = ["POLITICAL"]
+ai = 15
+reward = """
+add_popularity = { ideology = democratic popularity = 0.05 }
+add_political_power = 25
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_mta_november_election"
+name = "The November Election"
+desc = "The voters will choose a governor in November for the first time since the Union fell. The Lewistown judge Roy Ayers, the first governor born in what became the state, took the Democratic nomination from Holt in July; the Republicans have Frank Hazelbaker again. Whoever wins carries the state to 1941."
+icon = "GFX_report_event_election_vote"
+x = 0
+y = 3
+requires = ["dsa_mta_wheelers_democrats"]
+exclusive = ["dsa_mta_wheeler_comes_home"]
+filters = ["POLITICAL"]
+available = """
+custom_trigger_tooltip = { tooltip = dsa_tt_mta_primary_held has_country_flag = dsa_mta_primary_held }
+date > 1936.11.4
+OR = {
+	has_government = democratic
+	democratic > 0.5
+}
+"""
+ai_raw = """
+base = 20
+modifier = { factor = 2 has_country_flag = dsa_mta_ayers_nominated }
+"""
+reward = """
+if = {
+	limit = { NOT = { has_government = democratic } }
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+}
+custom_effect_tooltip = dsa_tt_mta_ayers_or_holt
+hidden_effect = {
+	if = {
+		limit = { NOT = { has_country_flag = dsa_mta_holt_nominated } }
+		dsa_mta_roy_ayers_arrives = yes
+		promote_character = dsa_mta_roy_ayers
+		if = {
+			limit = { has_character = dsa_mta_elmer_holt }
+			retire_character = dsa_mta_elmer_holt
+		}
+	}
+}
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_mta_wheeler_comes_home"
+name = "Wheeler Comes Home"
+desc = "Wheeler was not on the ballot in 1936, but he is the obvious leader for a Montana that means to stand up to the Company and stay out of other people's wars. The convention will offer him the governorship, if he will take it."
+icon = "GFX_goal_generic_political_pressure"
+x = 2
+y = 3
+requires = ["dsa_mta_wheelers_democrats"]
+exclusive = ["dsa_mta_november_election"]
+filters = ["POLITICAL"]
+available = """
+custom_trigger_tooltip = { tooltip = dsa_tt_mta_primary_held has_country_flag = dsa_mta_primary_held }
+date > 1936.11.4
+OR = {
+	has_government = democratic
+	democratic > 0.5
+}
+"""
+ai = 8
+reward = """
+if = {
+	limit = { NOT = { has_government = democratic } }
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+}
+if = {
+	limit = { has_character = dsa_mta_burton_wheeler }
+	remove_advisor_role = { character = dsa_mta_burton_wheeler slot = political_advisor }
+	add_country_leader_role = {
+		character = dsa_mta_burton_wheeler
+		promote_leader = yes
+		country_leader = {
+			ideology = liberalism
+			expire = "1975.1.1.1"
+			traits = { }
+		}
+	}
+}
+custom_effect_tooltip = dsa_tt_mta_wheeler_governs
+if = {
+	limit = { has_character = dsa_mta_elmer_holt }
+	retire_character = dsa_mta_elmer_holt
+}
+add_popularity = { ideology = democratic popularity = 0.05 }
+"""
+
+[[focus]]
+id = "dsa_mta_balance_the_books"
+name = "Balance the Books"
+desc = "The treasury told the legislature in 1931 that it had nothing more to give, and nothing has come in since. The new governor will balance the budget first and build the administration second, as Ayers did."
+icon = "GFX_focus_CHL_strengthen_the_central_bank"
+x = 0
+y = 4
+requires = ["dsa_mta_november_election"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 10
+reward = "add_ideas = dsa_mta_balanced_budget_spirit"
+
+[[focus]]
+id = "dsa_mta_murrays_friends"
+name = "Murray's Friends of Labour"
+desc = "Senator Murray's money and his friendships run to the union halls of Butte and the Farmers Union of the plains. Governor Wheeler brings them into the government."
+icon = "GFX_focus_ITA_workers_unions"
+x = 2
+y = 4
+requires = ["dsa_mta_wheeler_comes_home"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 10
+reward = """
+add_stability = 0.03
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_farmer_labor value = 5 }
+clamp_variable = { var = dsa_mv_farmer_labor min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_mta_oro_y_plata"
+name = "Oro y Plata"
+desc = "Gold and silver, says the seal, over the Great Falls of the Missouri, a plough, a pick and a shovel. The state that has been governed by accident and by the Company will be governed by its voters."
+icon = "GFX_focus_CHL_endorse_the_constitution"
+x = 1
+y = 5
+requires_any = ["dsa_mta_balance_the_books", "dsa_mta_murrays_friends"]
+filters = ["POLITICAL", "STABILITY"]
+available = "has_government = democratic"
+ai = 15
+reward = "add_ideas = dsa_mta_state_of_montana_spirit"
+
+# ---- The Treasure State (non-aligned): the Helena lawyers and the Company ----
+
+[[focus]]
+id = "dsa_mta_helena_lawyers"
+name = "The Helena Lawyers"
+desc = "Sam Ford and Wellington Rankin have both been attorney general and both sat on the Supreme Court; both practise law in Helena now. The stockgrowers, the Company's friends and the Republicans who remember winning want a government of sound men."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 5
+y = 1
+cost = 5
+requires = ["dsa_mta_succession_of_accidents"]
+exclusive = ["dsa_mta_progressive_walkout", "dsa_mta_doctor_from_butte", "dsa_mta_producers_news"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 8
+modifier = { factor = 3 has_government = neutrality }
+"""
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.10 }
+dsa_movements_boost_neutrality = yes
+"""
+
+[[focus]]
+id = "dsa_mta_stockgrowers"
+name = "The Stockgrowers"
+desc = "Cattle and sheep came through the drought when the homesteads did not. The ranchers of the plains and the valleys want a state that leaves them their range and their water."
+icon = "GFX_focus_DEN_schleswigian_farmers"
+x = 5
+y = 2
+requires = ["dsa_mta_helena_lawyers"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_political_power = 50
+add_to_variable = { var = dsa_mv_business_federation value = 5 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_mta_company_papers"
+name = "The Company Papers"
+desc = "The Anaconda Company owns most of the daily newspapers in the state, from Butte to Missoula. They have always known which candidates to praise. Now they know which government."
+icon = "GFX_goal_generic_propaganda"
+x = 4
+y = 3
+requires = ["dsa_mta_stockgrowers"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 10
+reward = """
+add_stability = 0.05
+add_popularity = { ideology = democratic popularity = -0.05 }
+"""
+
+[[focus]]
+id = "dsa_mta_fords_budget"
+name = "Ford's Budget"
+desc = "Sam Ford would cut the bureaucracy and balance the budget, and he would push the Missouri into service for cheap farm power. He has the programme of a governor and none of the votes, yet."
+icon = "GFX_focus_CHL_devalue_the_peso_export"
+x = 6
+y = 3
+requires = ["dsa_mta_stockgrowers"]
+filters = ["POLITICAL"]
+ai = 10
+reward = "add_political_power = 50"
+
+[[focus]]
+id = "dsa_mta_treasure_state"
+name = "The Treasure State"
+desc = "The legislature has asked Sam Ford to govern without an election until the emergency passes. The Treasure State will be run like a sound business, by men the Company and the stockgrowers trust."
+icon = "GFX_focus_mex_jefe_maximo"
+x = 5
+y = 4
+requires = ["dsa_mta_company_papers", "dsa_mta_fords_budget"]
+filters = ["POLITICAL"]
+available = """
+custom_trigger_tooltip = { tooltip = dsa_tt_mta_primary_held has_country_flag = dsa_mta_primary_held }
+OR = {
+	has_government = neutrality
+	neutrality > 0.3
+}
+"""
+ai = 15
+reward = """
+set_politics = { ruling_party = neutrality elections_allowed = no }
+dsa_mta_sam_ford_arrives = yes
+promote_character = dsa_mta_sam_ford
+if = {
+	limit = { has_character = dsa_mta_elmer_holt }
+	retire_character = dsa_mta_elmer_holt
+}
+add_ideas = dsa_mta_treasure_state_spirit
+"""
+
+[[focus]]
+id = "dsa_mta_council_of_defense"
+name = "A Council of Defense"
+desc = "In 1917 a state Council of Defense governed Montana by order, and the sedition law filled the prisons with men who had spoken carelessly in saloons. The state can do it again, and it will cost what it cost then."
+icon = "GFX_focus_generic_military_dictatorship"
+x = 5
+y = 5
+requires = ["dsa_mta_treasure_state"]
+filters = ["POLITICAL", "WAR_SUPPORT"]
+ai = 3
+reward = """
+add_ideas = dsa_mta_council_of_defense_spirit
+add_to_variable = { var = dsa_mv_industrial_unions value = -10 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_farmer_labor value = -5 }
+clamp_variable = { var = dsa_mv_farmer_labor min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- The Vigilance State (fascist): Thorkelson, written critically ----
+
+[[focus]]
+id = "dsa_mta_doctor_from_butte"
+name = "The Doctor from Butte"
+desc = "Jacob Thorkelson was a ship's navigator before he was a physician, and he has practised in Dillon, Warm Springs and Butte. He sees conspiracies behind the Union's fall, and he names a people. Some men in Butte listen."
+icon = "GFX_focus_generic_strike_at_democracy1"
+x = 9
+y = 1
+cost = 5
+requires = ["dsa_mta_succession_of_accidents"]
+exclusive = ["dsa_mta_progressive_walkout", "dsa_mta_helena_lawyers", "dsa_mta_producers_news"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 2
+modifier = { factor = 5 has_government = fascism }
+"""
+reward = """
+add_popularity = { ideology = fascism popularity = 0.05 }
+dsa_movements_boost_fascism = yes
+"""
+
+[[focus]]
+id = "dsa_mta_three_seven_seventy_seven"
+name = "3-7-77"
+desc = "The vigilantes' numbers were pinned to Frank Little's body when they hanged him from a railway trestle in 1917. No one was charged. The men who want order without courts are painting the numbers again."
+icon = "GFX_focus_generic_strike_at_democracy2"
+x = 9
+y = 2
+requires = ["dsa_mta_doctor_from_butte"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_stability = -0.03
+add_to_variable = { var = dsa_mv_far_right value = 5 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_mta_doctors_pamphlets"
+name = "The Doctor's Pamphlets"
+desc = "Thorkelson's pamphlets blame the Jews for the Union's ruin. They are lies, and they are printed in thousands. The far right grows on them; so does the fear of everyone they name."
+icon = "GFX_goal_generic_propaganda"
+x = 8
+y = 3
+requires = ["dsa_mta_three_seven_seventy_seven"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = fascism popularity = 0.10 }
+add_to_variable = { var = dsa_mv_far_right value = 5 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_civil_rights value = -5 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_mta_companys_guards"
+name = "The Company's Guards"
+desc = "On the Anaconda Road in 1920 the Company's guards shot seventeen pickets in the back, and one died. The guards are still on the payroll, and the movement wants them on its side."
+icon = "GFX_focus_CHL_mobilize_the_veteran_legionaries"
+x = 10
+y = 3
+requires = ["dsa_mta_three_seven_seventy_seven"]
+filters = ["POLITICAL", "ARMY_XP"]
+ai = 5
+reward = """
+army_experience = 10
+add_stability = -0.05
+add_to_variable = { var = dsa_mv_industrial_unions value = -10 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_mta_vigilance_state"
+name = "The Montana Vigilance State"
+desc = "The Committee of Vigilance has taken the capitol at Helena and named Dr. Thorkelson governor. It promises order. It means the rope and the list."
+icon = "GFX_focus_generic_strike_at_democracy3"
+x = 9
+y = 4
+requires = ["dsa_mta_doctors_pamphlets", "dsa_mta_companys_guards"]
+filters = ["POLITICAL"]
+available = """
+custom_trigger_tooltip = { tooltip = dsa_tt_mta_primary_held has_country_flag = dsa_mta_primary_held }
+OR = {
+	has_government = fascism
+	fascism > 0.3
+}
+"""
+ai = 15
+reward = """
+set_politics = { ruling_party = fascism elections_allowed = no }
+dsa_mta_jacob_thorkelson_arrives = yes
+promote_character = dsa_mta_jacob_thorkelson
+if = {
+	limit = { has_character = dsa_mta_elmer_holt }
+	retire_character = dsa_mta_elmer_holt
+}
+add_ideas = dsa_mta_vigilance_state_spirit
+"""
+
+[[focus]]
+id = "dsa_mta_sedition_law"
+name = "The Sedition Law Revived"
+desc = "The sedition law of 1918 sent more than forty Montanans to prison for words. The Vigilance State brings it back. Teachers, editors and farmers learn to keep quiet, and many of the best of them leave."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 9
+y = 5
+requires = ["dsa_mta_vigilance_state"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_ideas = dsa_mta_sedition_law_spirit
+custom_effect_tooltip = dsa_tt_mta_lasting
+add_to_variable = { var = dsa_mv_communist_left value = -10 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_far_right value = 5 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- The Commonwealth of Toil (communist): Plentywood and Butte ----
+
+[[focus]]
+id = "dsa_mta_producers_news"
+name = "The Producers News"
+desc = "Charles Taylor started the Producers News at Plentywood for the Nonpartisan League in 1918, and his communists ran Sheridan County for most of the twenties. The paper is still printing, just."
+icon = "GFX_focus_generic_red_flags"
+x = 13
+y = 1
+cost = 5
+requires = ["dsa_mta_succession_of_accidents"]
+exclusive = ["dsa_mta_progressive_walkout", "dsa_mta_helena_lawyers", "dsa_mta_doctor_from_butte"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 2
+modifier = { factor = 5 has_government = communism }
+"""
+reward = """
+add_popularity = { ideology = communism popularity = 0.05 }
+dsa_movements_boost_communism = yes
+"""
+
+[[focus]]
+id = "dsa_mta_united_farmers_league"
+name = "The United Farmers League"
+desc = "The party's farm organisation has organised the dry-land counties since 1929. Twenty years of drought have done more for it than any organiser."
+icon = "GFX_focus_DEN_schleswigian_farmers"
+x = 13
+y = 2
+requires = ["dsa_mta_producers_news"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_to_variable = { var = dsa_mv_communist_left value = 5 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_farmer_labor value = 3 }
+clamp_variable = { var = dsa_mv_farmer_labor min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_mta_butte_bulletin"
+name = "The Butte Bulletin"
+desc = "In 1917 Bill Dunne led the electricians' strike committee and turned its strike sheet into the Butte Bulletin. The miners of the Hill won in 1934 without the party. They may yet listen to it."
+icon = "GFX_focus_FIN_finnish_federation_of_trade_unions"
+x = 12
+y = 3
+requires = ["dsa_mta_united_farmers_league"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.05 }
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_mta_dunne_comes_west"
+name = "Dunne Comes West"
+desc = "William F. Dunne sits on the party's Politburo in New York. He knows Butte, its unions and its Company better than any man in the party, and the party sends him back to organise the Montana district."
+icon = "GFX_focus_GER_proletarian_dictatorship"
+x = 14
+y = 3
+requires = ["dsa_mta_united_farmers_league"]
+filters = ["POLITICAL"]
+available = "date > 1937.1.1"
+ai = 5
+reward = "add_popularity = { ideology = communism popularity = 0.10 }"
+
+[[focus]]
+id = "dsa_mta_miners_councils"
+name = "The Miners' Councils"
+desc = "Mine Mill and the eleven unions that struck beside it in 1934 elect councils on the Hill. They answer to the shafts, not to the Company and not to Helena."
+icon = "GFX_focus_ITA_workers_unions"
+x = 12
+y = 4
+requires = ["dsa_mta_butte_bulletin"]
+filters = ["POLITICAL", "MANPOWER"]
+ai = 5
+reward = """
+add_manpower = 1000
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_mta_commonwealth_of_toil"
+name = "The Commonwealth of Toil"
+desc = "The miners' councils and the farmers' committees have proclaimed a Commonwealth of Toil, with Bill Dunne at its head. The Company's offices in Butte are closed; its owners are in New York."
+icon = "GFX_focus_generic_red_flags"
+x = 13
+y = 5
+requires = ["dsa_mta_dunne_comes_west", "dsa_mta_miners_councils"]
+filters = ["POLITICAL"]
+available = """
+custom_trigger_tooltip = { tooltip = dsa_tt_mta_primary_held has_country_flag = dsa_mta_primary_held }
+date > 1938.1.1
+OR = {
+	has_government = communism
+	communism > 0.3
+}
+"""
+ai = 15
+reward = """
+set_politics = { ruling_party = communism elections_allowed = no }
+dsa_mta_william_dunne_arrives = yes
+promote_character = dsa_mta_william_dunne
+if = {
+	limit = { has_character = dsa_mta_elmer_holt }
+	retire_character = dsa_mta_elmer_holt
+}
+add_ideas = dsa_workers_commonwealth_spirit
+"""
+
+[[focus]]
+id = "dsa_mta_sheridan_county_everywhere"
+name = "Sheridan County Everywhere"
+desc = "Taylor's communists governed one county in the north-east corner for a decade, and lost it when the party's editors forgot the farmers. The Commonwealth means to govern every county the way Plentywood was governed at its best."
+icon = "GFX_focus_DEN_schleswigian_farmers"
+x = 13
+y = 6
+requires = ["dsa_mta_commonwealth_of_toil"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 10
+reward = """
+add_stability = 0.05
+add_to_variable = { var = dsa_mv_farmer_labor value = 5 }
+clamp_variable = { var = dsa_mv_farmer_labor min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ================================================================== THE COMPANY ====
+
+[[focus]]
+id = "dsa_mta_the_copper_collar"
+name = "The Copper Collar"
+desc = "The Anaconda Company mines at Butte, smelts at Anaconda, refines at Great Falls and cuts its own timber at Bonner. Its president moved to New York in 1918, and it makes its money in Chile. Copper fell from eighteen cents to five, and the Company cut output by as much as nine tenths. Montana must decide what to do about it."
+icon = "GFX_focus_CONGO_bakwanga_mine"
+x = 19
+y = 0
+cost = 5
+filters = ["INDUSTRY"]
+ai = 15
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_mta_break_the_collar"
+name = "Break the Collar"
+desc = "Tax the mines as Dixon tried to in 1924, take the power companies into public hands and stop the Company writing the state's newspapers. The Company beat Dixon. It has never faced a state that owes Washington nothing."
+icon = "GFX_focus_IRQ_nationalize_the_anglo_iraqi_oil_company"
+x = 17
+y = 1
+requires = ["dsa_mta_the_copper_collar"]
+exclusive = ["dsa_mta_companys_business", "dsa_mta_butte_runs_itself"]
+filters = ["INDUSTRY", "POLITICAL"]
+available = """
+NOT = {
+	has_government = fascism
+	has_government = neutrality
+}
+"""
+ai_raw = """
+base = 5
+modifier = { factor = 4 has_country_leader = { character = dsa_mta_burton_wheeler } }
+"""
+reward = """
+add_political_power = -75
+add_ideas = dsa_mta_collar_broken_spirit
+add_to_variable = { var = dsa_mv_business_federation value = -10 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_mta_companys_business"
+name = "Montana Is the Company's Business"
+desc = "Con Kelley runs Anaconda from New York, and the Company runs Montana from Butte. Let it: order on the Hill, copper for anyone who pays, and a government that does not get in the way."
+icon = "GFX_focus_INS_work_with_oil_barons"
+x = 19
+y = 1
+requires = ["dsa_mta_the_copper_collar"]
+exclusive = ["dsa_mta_break_the_collar", "dsa_mta_butte_runs_itself"]
+filters = ["INDUSTRY", "POLITICAL"]
+available = "NOT = { has_government = communism }"
+ai = 15
+reward = """
+add_political_power = 50
+add_ideas = dsa_mta_company_state_spirit
+dsa_mta_cornelius_kelley_arrives = yes
+"""
+
+[[focus]]
+id = "dsa_mta_butte_runs_itself"
+name = "Butte Runs Itself"
+desc = "In 1934 Mine Mill and eleven other unions struck the Company, and for once the governor sent no troops. They won, and twenty years of the open shop ended. Hand the Hill to the men who work it."
+icon = "GFX_focus_FIN_finnish_federation_of_trade_unions"
+x = 21
+y = 1
+requires = ["dsa_mta_the_copper_collar"]
+exclusive = ["dsa_mta_break_the_collar", "dsa_mta_companys_business"]
+filters = ["INDUSTRY", "POLITICAL"]
+available = """
+NOT = {
+	has_government = fascism
+	has_government = neutrality
+}
+"""
+ai_raw = """
+base = 3
+modifier = { factor = 5 has_government = communism }
+"""
+reward = """
+add_political_power = -50
+add_ideas = dsa_mta_miners_hill_spirit
+add_to_variable = { var = dsa_mv_industrial_unions value = 10 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_mta_free_press"
+name = "A Free Press"
+desc = "The Company's papers have told Montanans what to think for twenty years. Let the towns read papers that the Company does not own."
+icon = "GFX_goal_generic_propaganda"
+x = 16
+y = 2
+requires_any = ["dsa_mta_break_the_collar", "dsa_mta_butte_runs_itself"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 8
+reward = """
+add_popularity = { ideology = democratic popularity = 0.05 }
+add_stability = 0.02
+"""
+
+[[focus]]
+id = "dsa_mta_mine_tax"
+name = "The Mine Tax"
+desc = "The Company paid next to nothing on its ore until Governor Dixon tried to tax it, and lost his office for trying. Now the tax passes."
+icon = "GFX_focus_CHL_strengthen_the_central_bank"
+x = 18
+y = 2
+requires = ["dsa_mta_break_the_collar"]
+filters = ["POLITICAL"]
+ai = 8
+reward = """
+add_political_power = 75
+add_stability = -0.02
+"""
+
+[[focus]]
+id = "dsa_mta_montana_power"
+name = "Montana Power"
+desc = "John Ryan's Montana Power Company dammed the Missouri at Great Falls, most recently at Morony in 1930. Its turbines turn whether or not the smelters are lit."
+icon = "GFX_goal_generic_construction"
+x = 20
+y = 2
+requires_any = ["dsa_mta_break_the_collar", "dsa_mta_companys_business", "dsa_mta_butte_runs_itself"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+if = {
+	limit = { 1205 = { is_owned_and_controlled_by = ROOT } }
+	1205 = { add_extra_state_shared_building_slots = 1 }
+}
+"""
+
+[[focus]]
+id = "dsa_mta_smelters_relit"
+name = "The Smelters Relit"
+desc = "The plants at Butte, Anaconda, East Helena and Great Falls shut when copper fell. Whoever runs the Hill now wants the stacks smoking again."
+icon = "GFX_goal_generic_construct_civ_factory"
+x = 22
+y = 2
+requires_any = ["dsa_mta_break_the_collar", "dsa_mta_companys_business", "dsa_mta_butte_runs_itself"]
+filters = ["INDUSTRY"]
+ai = 12
+reward = """
+if = {
+	limit = {
+		388 = {
+			is_owned_and_controlled_by = ROOT
+			free_building_slots = { building = industrial_complex size > 0 }
+		}
+	}
+	388 = { add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+}
+else = {
+	random_owned_controlled_state = {
+		limit = { free_building_slots = { building = industrial_complex size > 0 } }
+		add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+	}
+}
+"""
+
+[[focus]]
+id = "dsa_mta_stillwater_chromium"
+name = "Stillwater Chromium"
+desc = "The Stillwater complex in the Beartooth foothills holds extensive chromium reserves, and the Mouat mine has dug chromite there before. Montana Power can run the mills to work it."
+icon = "GFX_focus_CONGO_bakwanga_mine"
+x = 20
+y = 3
+requires = ["dsa_mta_montana_power"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+if = {
+	limit = { 1206 = { is_owned_and_controlled_by = ROOT } }
+	1206 = { add_resource = { type = chromium amount = 10 } }
+}
+"""
+
+[[focus]]
+id = "dsa_mta_northern_oil_fields"
+name = "The Northern Oil Fields"
+desc = "Small fields at Kevin-Sunburst, Cut Bank and Cat Creek have been pumped since the twenties, and Great Falls kept one refinery after the fire of 1929. They will not make Montana rich, but they will keep its trucks running."
+icon = "GFX_focus_INS_work_with_oil_barons"
+x = 22
+y = 3
+requires = ["dsa_mta_smelters_relit"]
+filters = ["INDUSTRY"]
+ai = 8
+reward = """
+if = {
+	limit = { 1205 = { is_owned_and_controlled_by = ROOT } }
+	1205 = { add_resource = { type = oil amount = 2 } }
+}
+"""
+
+# ========================================================= WATER AND THE DRY LAND ====
+
+[[focus]]
+id = "dsa_mta_water_and_the_dry_land"
+name = "Water and the Dry Land"
+desc = "Montana's depression began in 1917. Half the homesteaders lost their land, seventy thousand people left and half the banks closed before the crash. Then the rain stopped again. Nobody in Washington will send relief now; the state must find water and work for itself."
+icon = "GFX_focus_DEN_schleswigian_farmers"
+x = 27
+y = 0
+cost = 5
+filters = ["INDUSTRY"]
+ai = 15
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_mta_grasshopper_campaign"
+name = "The Grasshopper Campaign"
+desc = "The drought of 1930 brought grasshoppers and Mormon crickets with it. The counties poison what they can; the state will pay for the bait and the men to spread it."
+icon = "GFX_goal_generic_consumer_goods"
+x = 24
+y = 1
+requires = ["dsa_mta_water_and_the_dry_land"]
+filters = ["STABILITY"]
+ai = 10
+reward = "add_stability = 0.03"
+
+[[focus]]
+id = "dsa_mta_stockmens_winter"
+name = "The Stockmen's Winter"
+desc = "Cattle and sheep came through the dry years better than wheat, but only on the hay and range the state can find for them. Feed through the winter, and the herds will be there in spring."
+icon = "GFX_goal_generic_trade"
+x = 26
+y = 1
+requires = ["dsa_mta_water_and_the_dry_land"]
+filters = ["STABILITY"]
+ai = 8
+reward = """
+add_political_power = -50
+add_stability = 0.03
+add_to_variable = { var = dsa_mv_farmer_labor value = 3 }
+clamp_variable = { var = dsa_mv_farmer_labor min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_mta_build_fort_peck"
+name = "Build Fort Peck Ourselves"
+desc = "The engineers surveyed a dam across the Missouri at Fort Peck that would have employed ten thousand men. Washington never began it, and Washington is gone. Montana will build it with its own money and its own hands, however long it takes."
+icon = "GFX_goal_generic_construction2"
+x = 29
+y = 1
+cost = 15
+requires = ["dsa_mta_water_and_the_dry_land"]
+filters = ["INDUSTRY", "STABILITY"]
+available = "date > 1936.7.1"
+ai = 12
+reward = """
+add_political_power = -100
+add_stability = 0.05
+if = {
+	limit = { 1205 = { is_owned_and_controlled_by = ROOT } }
+	1205 = {
+		add_building_construction = { type = dam level = 1 instant_build = yes province = { id = 10706 } }
+		add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+	}
+}
+"""
+
+[[focus]]
+id = "dsa_mta_debt_moratorium"
+name = "A Debt Moratorium"
+desc = "The farms that held on are mortgaged to banks that have mostly failed. Stop the foreclosures and pay the county in scrip until the rain comes."
+icon = "GFX_focus_CHL_devalue_the_peso_export"
+x = 24
+y = 2
+requires = ["dsa_mta_grasshopper_campaign"]
+filters = ["STABILITY"]
+ai = 10
+reward = "add_ideas = dsa_mta_farm_moratorium_spirit"
+
+[[focus]]
+id = "dsa_mta_bigger_farms"
+name = "Bigger Farms"
+desc = "A fifth of the farms have been abandoned, and a half-section of dry land never could feed a family. Let the neighbours buy them out and farm the plains as the plains allow, in sections, not quarters."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 26
+y = 2
+requires = ["dsa_mta_stockmens_winter"]
+filters = ["STABILITY"]
+ai = 10
+reward = """
+add_political_power = 25
+add_stability = -0.02
+"""
+
+[[focus]]
+id = "dsa_mta_rural_power"
+name = "Rural Power"
+desc = "Fort Peck's turbines can light every farm on the Hi-Line and run pumps for the irrigated valleys of the south-east, as Sam Ford always said the Missouri should."
+icon = "GFX_goal_generic_construction"
+x = 28
+y = 2
+requires = ["dsa_mta_build_fort_peck"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+if = {
+	limit = { 1205 = { is_owned_and_controlled_by = ROOT } }
+	1205 = { add_extra_state_shared_building_slots = 1 }
+}
+if = {
+	limit = { 1206 = { is_owned_and_controlled_by = ROOT } }
+	1206 = { add_extra_state_shared_building_slots = 1 }
+}
+"""
+
+[[focus]]
+id = "dsa_mta_missouri_downstream"
+name = "The Missouri Downstream"
+desc = "Whoever holds the gates at Fort Peck holds the Missouri for the Dakotas below it. Montana will let the water through, and the Dakotas will remember who did."
+icon = "GFX_goal_generic_improve_relations"
+x = 30
+y = 2
+requires = ["dsa_mta_build_fort_peck"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 8
+reward = """
+every_country = {
+	limit = {
+		OR = { tag = NDK tag = SDK }
+		exists = yes
+	}
+	add_opinion_modifier = { target = ROOT modifier = dsa_mta_missouri_op }
+}
+"""
+
+[[focus]]
+id = "dsa_mta_farmers_union"
+name = "The Farmers Union"
+desc = "The Farmers Union speaks for the families who stayed on the dry land. Give it a seat in the state's farm policy, and it will keep the plains with the government."
+icon = "GFX_focus_NOR_a_resurgent_labor_movement"
+x = 24
+y = 3
+requires = ["dsa_mta_debt_moratorium"]
+filters = ["STABILITY"]
+ai = 8
+reward = """
+add_stability = 0.02
+add_to_variable = { var = dsa_mv_farmer_labor value = 5 }
+clamp_variable = { var = dsa_mv_farmer_labor min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_mta_colonies_on_the_plains"
+name = "The Colonies on the Plains"
+desc = "The German-speaking Hutterite and Mennonite colonies farm in common and kept their land through the drought. In 1918 their neighbours called them disloyal. The state can learn from them instead."
+icon = "GFX_focus_DEN_schleswigian_farmers"
+x = 26
+y = 3
+requires = ["dsa_mta_bigger_farms"]
+filters = ["STABILITY"]
+ai = 6
+reward = """
+add_stability = 0.02
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_mta_hungry_horse"
+name = "Hungry Horse"
+desc = "There is a second dam site in the timber west, at Hungry Horse. With Fort Peck's crews still together, the state can start it."
+icon = "GFX_goal_generic_construction2"
+x = 28
+y = 3
+cost = 15
+requires = ["dsa_mta_rural_power"]
+filters = ["INDUSTRY"]
+available = "date > 1939.1.1"
+ai = 8
+reward = """
+if = {
+	limit = { 1204 = { is_owned_and_controlled_by = ROOT } }
+	1204 = { add_building_construction = { type = dam level = 1 instant_build = yes province = { id = 1854 } } }
+}
+"""
+
+[[focus]]
+id = "dsa_mta_milwaukees_wires"
+name = "The Milwaukee's Wires"
+desc = "The Milwaukee Road electrified 438 miles of its line from Harlowton to Avery, and went bankrupt twice. With power to spare from the Missouri, the state can keep its trains running over the mountains."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 30
+y = 3
+requires = ["dsa_mta_rural_power"]
+filters = ["INDUSTRY"]
+ai = 8
+reward = """
+if = {
+	limit = { 1204 = { is_owned_and_controlled_by = ROOT } }
+	1204 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+if = {
+	limit = { 1206 = { is_owned_and_controlled_by = ROOT } }
+	1206 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+"""
+
+# ============================================================= MONTANA REMEMBERS ====
+
+[[focus]]
+id = "dsa_mta_montana_remembers"
+name = "Montana Remembers"
+desc = "The Speculator fire killed 168 miners in 1917. Frank Little was hanged that summer. The sedition law came the next winter. The state remembers who did what, and who said nothing."
+icon = "GFX_goal_generic_national_unity"
+x = 35
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 10
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_mta_remember_frank_little"
+name = "Remember Frank Little"
+desc = "Six masked men took the IWW organiser from his boarding house on 1 August 1917 and hanged him from a railway trestle. The unions named a Company gunman; no one was charged. The state can at least say so."
+icon = "GFX_focus_FIN_finnish_federation_of_trade_unions"
+x = 32
+y = 1
+requires = ["dsa_mta_montana_remembers"]
+filters = ["POLITICAL"]
+available = "NOT = { has_government = fascism }"
+ai = 6
+reward = """
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_business_federation value = -5 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_mta_montana_compact"
+name = "A Montana Compact"
+desc = "Allotment took most of the reservations' land and the drought took much of the rest. Wheeler chaired the Senate's Indian committee and wanted allotment ended. Montana can end it by state law, recognise the tribal councils as governments and ask them to stand with the state."
+icon = "GFX_focus_AST_department_of_aboriginal_affairs"
+x = 34
+y = 1
+requires = ["dsa_mta_montana_remembers"]
+exclusive = ["dsa_mta_open_the_reservations"]
+filters = ["MANPOWER", "STABILITY"]
+ai = 12
+reward = """
+add_political_power = -50
+add_manpower = 1000
+add_stability = 0.03
+add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_mta_open_the_reservations"
+name = "Open the Reservations"
+desc = "The land offices can go on selling what allotment left, as they did before the Union fell. A few ranchers will get cheap grazing. The tribes will get poorer, sicker and angrier, and the state will get nothing it can use."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 36
+y = 1
+requires = ["dsa_mta_montana_remembers"]
+exclusive = ["dsa_mta_montana_compact"]
+filters = ["POLITICAL"]
+ai = 2
+reward = """
+add_political_power = 25
+add_ideas = dsa_mta_opened_reservations_spirit
+custom_effect_tooltip = dsa_tt_mta_lasting
+"""
+
+[[focus]]
+id = "dsa_mta_hamilton_laboratory"
+name = "The Hamilton Laboratory"
+desc = "The state Board of Entomology opened the laboratory at Hamilton in 1928 to fight spotted fever and the tick that carries it. Its researchers are still at work, and the Guard will need their vaccines."
+icon = "GFX_goal_generic_scientific_exchange"
+x = 38
+y = 1
+requires = ["dsa_mta_montana_remembers"]
+filters = ["RESEARCH"]
+ai = 8
+reward = "add_tech_bonus = { name = dsa_mta_hamilton_laboratory bonus = 1.0 uses = 1 category = support_tech }"
+
+[[focus]]
+id = "dsa_mta_sedition_prisoners"
+name = "The Sedition Prisoners"
+desc = "Some two hundred Montanans were arrested under the sedition law of 1918 and over forty went to prison, mostly for things said in saloons. Wheeler would not prosecute them. Clear their names."
+icon = "GFX_focus_CHL_endorse_the_constitution"
+x = 32
+y = 2
+requires = ["dsa_mta_remember_frank_little"]
+filters = ["POLITICAL", "STABILITY"]
+available = "NOT = { has_government = fascism }"
+ai = 6
+reward = """
+add_political_power = -25
+add_popularity = { ideology = democratic popularity = 0.05 }
+add_stability = 0.02
+"""
+
+[[focus]]
+id = "dsa_mta_home_for_the_little_shell"
+name = "A Home for the Little Shell"
+desc = "The Little Shell Chippewa refused the ten-cent treaty of 1892 and were left with no land at all. They live as squatters on the edges of Montana's towns. The Compact gives them a home."
+icon = "GFX_focus_AST_department_of_aboriginal_affairs"
+x = 34
+y = 2
+requires = ["dsa_mta_montana_compact"]
+filters = ["STABILITY"]
+ai = 6
+reward = """
+add_stability = 0.02
+add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_mta_lady_from_missoula"
+name = "The Lady from Missoula"
+desc = "Jeannette Rankin, the first woman in Congress, voted against the war in 1917 and has lobbied for peace from her farm in Georgia ever since. She has come home to Montana to say what she always says: stay out of the war."
+icon = "GFX_goal_generic_neutrality_focus"
+x = 32
+y = 3
+requires = ["dsa_mta_sedition_prisoners"]
+filters = ["POLITICAL"]
+available = "date > 1937.1.1"
+ai = 6
+reward = """
+dsa_mta_jeannette_rankin_arrives = yes
+add_war_support = -0.03
+"""
+
+[[focus]]
+id = "dsa_mta_repeal_the_marriage_law"
+name = "Repeal the Marriage Law"
+desc = "Since 1909 Montana has forbidden marriage between white people and Black or Asian people. The state that recognises the tribal councils can strike the law from its books."
+icon = "GFX_focus_ARG_defense_and_democracy"
+x = 34
+y = 3
+requires = ["dsa_mta_home_for_the_little_shell"]
+filters = ["POLITICAL"]
+available = "NOT = { has_government = fascism }"
+ai = 4
+reward = """
+add_stability = -0.02
+add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ================================================================ THE MOUNTAIN ARMY ====
+
+[[focus]]
+id = "dsa_mta_the_163rd"
+name = "The 163rd Infantry"
+desc = "The 163rd Infantry has had its headquarters at Helena since 1925, with companies in towns from Sidney to Whitefish. It stood guard in the capital through the earthquakes. It is the state's army now."
+icon = "GFX_focus_BRA_national_guard"
+x = 67
+y = 1
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = "army_experience = 15"
+
+[[focus]]
+id = "dsa_mta_highway_patrol"
+name = "The Highway Patrol"
+desc = "The Highway Patrol was created in 1935 as part of the governor's office, with the governor as its commander. Its first twenty-four men were picked from fifteen hundred applicants. Give it more men and more roads."
+icon = "GFX_focus_AFG_border_guards"
+x = 73
+y = 1
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["STABILITY"]
+ai = 6
+reward = """
+add_stability = 0.03
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_mta_fort_harrison"
+name = "Fort Harrison"
+desc = "Fort William Henry Harrison outside Helena has been the Guard's training ground since the regulars left in 1913. Its ranges reach up into the mountains."
+icon = "GFX_goal_generic_army_doctrines"
+x = 67
+y = 2
+requires = ["dsa_mta_the_163rd"]
+filters = ["ARMY_XP"]
+ai = 8
+reward = "army_experience = 10"
+
+[[focus]]
+id = "dsa_mta_poplar_company"
+name = "The Poplar Company"
+desc = "Company B of the 163rd was raised at Poplar in 1922 entirely from Native soldiers of the Fort Peck Reservation. Raise more companies like it."
+icon = "GFX_goal_generic_allies_build_infantry"
+x = 69
+y = 2
+requires = ["dsa_mta_the_163rd"]
+filters = ["MANPOWER"]
+ai = 8
+reward = """
+add_manpower = 500
+add_to_variable = { var = dsa_mv_civil_rights value = 3 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_mta_fort_missoula"
+name = "Fort Missoula's Battalion"
+desc = "The 1st Battalion of the 4th Infantry has garrisoned Fort Missoula since 1922. Its regiment's headquarters were at Spokane, and the War Department that sent it is gone. The battalion can serve Montana."
+icon = "GFX_goal_generic_position_armies"
+x = 71
+y = 2
+requires = ["dsa_recruit_the_regulars"]
+filters = ["MANPOWER", "ARMY_XP"]
+ai = 10
+reward = """
+add_manpower = 1500
+army_experience = 10
+"""
+
+[[focus]]
+id = "dsa_mta_ski_troops"
+name = "Ski Troops at Harrison"
+desc = "Soldiers who can climb, ski and fight above the timberline would hold every pass between Idaho and the plains. Fort Harrison's slopes are the place to train them."
+icon = "GFX_goal_generic_cavalry"
+x = 67
+y = 3
+requires = ["dsa_mta_fort_harrison"]
+filters = ["RESEARCH", "ARMY_XP"]
+ai = 8
+reward = "add_tech_bonus = { name = dsa_mta_ski_troops bonus = 1.0 uses = 1 category = mountaineers_tech }"
+
+[[focus]]
+id = "dsa_mta_shining_mountains"
+name = "Land of the Shining Mountains"
+desc = "The Continental Divide runs through the state, and every road from the west climbs a pass. An army that knows the mountains can hold them against any neighbour."
+icon = "GFX_goal_generic_defence"
+x = 69
+y = 3
+requires = ["dsa_mta_fort_harrison", "dsa_mta_fort_missoula"]
+filters = ["ARMY_XP"]
+ai = 8
+reward = "add_ideas = dsa_mta_shining_mountains_spirit"
+
+[[focus]]
+id = "dsa_mta_mountain_division"
+name = "The Mountain Division"
+desc = "The 163rd, the Fort Missoula battalion and the new companies make a division of their own, ready for the field."
+icon = "GFX_goal_generic_allies_build_infantry"
+x = 69
+y = 4
+requires = ["dsa_mta_shining_mountains"]
+filters = ["MANPOWER", "ARMY_XP"]
+available = "date > 1939.1.1"
+ai = 8
+reward = """
+add_manpower = 3000
+army_experience = 20
+"""
+
+# ---- Great Falls Field (air) ----
+
+[[focus]]
+id = "dsa_mta_great_falls_field"
+name = "Great Falls Field"
+desc = "Montana has municipal fields only, and the best of them is at Great Falls, on the northern route between Minneapolis and the coast. Hangars, a school and a squadron will make it the state's air base."
+icon = "GFX_goal_generic_build_airforce"
+x = 75
+y = 1
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["AIR_XP"]
+ai = 8
+reward = """
+air_experience = 25
+if = {
+	limit = { 1205 = { is_owned_and_controlled_by = ROOT } }
+	1205 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_mta_zemke_stays"
+name = "Zemke Stays"
+desc = "Hub Zemke, a forestry student and boxer at the University of Montana, meant to leave for Army flight training in February. There is no Army to train him now. The state's air service will."
+icon = "GFX_goal_generic_air_fighter"
+x = 75
+y = 2
+requires = ["dsa_mta_great_falls_field"]
+filters = ["AIR_XP"]
+ai = 6
+reward = """
+dsa_mta_hubert_zemke_arrives = yes
+air_experience = 10
+"""
+
+# ============================================================= THE NORTHERN ROUTE ====
+
+[[focus]]
+id = "dsa_mta_41st_division"
+name = "The 41st Division"
+desc = "The 163rd belonged to a division shared with Washington, Oregon, Idaho and Wyoming. Its officers know one another; the states they serve can talk."
+icon = "GFX_goal_generic_military_deal"
+x = 95
+y = 1
+requires = ["dsa_a_sovereign_state"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 10
+reward = """
+every_country = {
+	limit = {
+		OR = { tag = WSH tag = ORE tag = IDA tag = WYO }
+		exists = yes
+	}
+	add_opinion_modifier = { target = ROOT modifier = dsa_mta_41st_op }
+}
+"""
+
+[[focus]]
+id = "dsa_mta_hi_line_runs_east"
+name = "The Hi-Line Runs East"
+desc = "The Great Northern carries the Hi-Line's wheat to Minneapolis, and the Nonpartisan League that backed Wheeler in 1920 grew on the same plains. The plains states have the same drought and the same creditors."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 97
+y = 1
+requires = ["dsa_a_sovereign_state"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 8
+reward = """
+if = {
+	limit = { country_exists = MIN }
+	MIN = { add_opinion_modifier = { target = ROOT modifier = dsa_mta_hi_line_op } }
+}
+if = {
+	limit = { country_exists = NDK }
+	NDK = { add_opinion_modifier = { target = ROOT modifier = dsa_mta_plains_op } }
+}
+"""
+
+[[focus]]
+id = "dsa_mta_butte_irish"
+name = "The Butte Irish"
+desc = "Butte's mines were worked by Irish, Cornish, Welsh, Finnish and Slavic immigrants, and Senator Murray has long been active in Irish nationalist politics. Dublin has friends on the Hill."
+icon = "GFX_goal_generic_improve_relations"
+x = 99
+y = 1
+requires = ["dsa_a_sovereign_state"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 5
+reward = """
+add_stability = 0.02
+if = {
+	limit = { country_exists = IRE }
+	IRE = { add_opinion_modifier = { target = ROOT modifier = dsa_mta_irish_op } }
+}
+"""
+
+[[focus]]
+id = "dsa_mta_roads_for_the_south_east"
+name = "Roads for the South-East"
+desc = "The ranchers of the Yellowstone country say Helena has never built them a road worth the name, and some of them talk of a state of their own with northern Wyoming. Build the roads, and the talk may stop."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 101
+y = 1
+requires = ["dsa_a_sovereign_state"]
+exclusive = ["dsa_mta_guard_the_wyoming_line"]
+filters = ["STABILITY"]
+ai = 10
+reward = """
+add_political_power = -50
+add_stability = 0.03
+if = {
+	limit = { 1206 = { is_owned_and_controlled_by = ROOT } }
+	1206 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+custom_effect_tooltip = dsa_tt_mta_no_claims
+"""
+
+[[focus]]
+id = "dsa_mta_guard_the_wyoming_line"
+name = "Guard the Wyoming Line"
+desc = "If Absaroka wants four Montana counties, it will have to come through the 163rd for them. Post the Guard on the Wyoming line."
+icon = "GFX_goal_generic_fortify_city"
+x = 103
+y = 1
+requires = ["dsa_a_sovereign_state"]
+exclusive = ["dsa_mta_roads_for_the_south_east"]
+filters = ["WAR_SUPPORT"]
+ai = 4
+reward = """
+add_war_support = 0.03
+if = {
+	limit = { country_exists = WYO }
+	WYO = { add_opinion_modifier = { target = ROOT modifier = dsa_mta_wyoming_line_op } }
+}
+custom_effect_tooltip = dsa_tt_mta_no_claims
+"""
+
+[[focus]]
+id = "dsa_mta_northern_pacific"
+name = "The Northern Pacific Runs West"
+desc = "The Northern Pacific and the Milwaukee run west through Missoula to Spokane and Seattle, and the 4th Infantry's headquarters were at Spokane. Washington is the natural partner for the mountain state."
+icon = "GFX_goal_generic_trade"
+x = 95
+y = 2
+requires = ["dsa_mta_41st_division"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 8
+reward = """
+if = {
+	limit = { country_exists = WSH }
+	WSH = { add_opinion_modifier = { target = ROOT modifier = dsa_mta_northern_pacific_op } }
+}
+"""
+
+[[focus]]
+id = "dsa_mta_social_credit"
+name = "Social Credit Across the Line"
+desc = "North of the Hi-Line, Alberta is trying Social Credit, and its farmers have the same drought as Montana's. Two governments with no money can at least talk about it."
+icon = "GFX_focus_ARG_pan_american_cooperation"
+x = 97
+y = 2
+requires = ["dsa_mta_hi_line_runs_east"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 5
+reward = """
+if = {
+	limit = { country_exists = CAN }
+	CAN = { add_opinion_modifier = { target = ROOT modifier = dsa_mta_social_credit_op } }
+}
+"""
