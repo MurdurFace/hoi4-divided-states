@@ -422,6 +422,12 @@ protection now depend on the answering state's agenda, on whether the two govern
 opinion (`data/events/blocs.toml`); they were a flat 70 to 75 percent. Not built: shared movements in acceptance,
 and the other fault lines of [blocs.md](blocs.md) section 5 (a larger neighbour's pull, ideology, resources).
 
+Membership stays open to foreign nations, by decision after the second 0.8 run. There, through the base game's
+ordinary faction diplomacy, Mexico joined the Union Compact and the Callista junta, Romania, El Salvador, Venezuela
+and the Dominican Republic joined Washington state's Columbia Federation. The blocs carry no joining rule (the
+base game's `joining_rule_americas_only` would keep them to the Americas), so a foreign member can bring a great
+power's war to America or call a bloc abroad. Revisit if later runs show that doing harm.
+
 ## 9. Foreign patrons
 
 The shared tree already has fascist, communist and authoritarian paths, but nothing outside North America takes
