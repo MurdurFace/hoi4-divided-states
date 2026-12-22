@@ -59,7 +59,7 @@ ended those too.
 - **Open:** a few unexplained drops of 8 to 12 points in Washington's legitimacy in 1942 (no logged cause); the two-year
   settlement untested; whether a state in a great power's faction should fight in the American wars at all.
 
-## 0.8: Washington and its neighbours
+## 0.8: Washington and its neighbours (released 21 December 2026)
 
 Built on three branches and merged into `dev/0.8.0` on 21 December 2026:
 
