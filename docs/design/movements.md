@@ -55,7 +55,7 @@ Each ideology path draws on its own movements and works against its enemies (8 p
 
 ## Planned: rights and self-government
 
-Added on 22 December 2026; **nothing here is built.** The real basis of each is general knowledge unless a dossier is
+Added on 22 December 2026; **only Civil Rights is built.** The real basis of each is general knowledge unless a dossier is
 cited, so each must be sourced before it is written.
 
 | Movement | Release | Real basis (unverified) |
@@ -73,8 +73,21 @@ cited, so each must be sourced before it is written.
   relations. Suppression follows the portrayal rules in [lore.md](../lore.md): it is never the efficient choice.
 - **Organisations, not peoples.** A movement speaks for named groups with their own disagreements. No strength stands for
   how many of a people live in a state, and no movement is a fifth column for a foreign power.
-- **Civil Rights now:** `protest` and `demands` are both false, and only eight Southern and border states and Washington
-  have a starting strength of their own. The rest start at the default of 6, New York and Illinois included. 1.0.1 gives it starting strengths from the dossiers and its first demand.
+
+### Civil Rights, as built in 1.0.1
+
+Status: **built, untested in game.** Data in [data/rights.toml](../../data/rights.toml), code in `tools/rights.py`, which the
+five movements of 1.1 can share.
+
+- **Strengths.** Twenty more states have a starting strength of their own; New York and Illinois were at the default of 6
+  and now have 20 and 22. They are design values set by what the dossiers record of organisation, not by population.
+- **Growth.** From a strength of 10 it gains 0.4 a month, up to 60, until its demand is met.
+- **The demand,** from a strength of 25. In eleven Southern states it is the vote; elsewhere it is equal relief, jobs and
+  enforcement of the laws on hotels, theatres and schools. A state that has already restored the franchise by focus is
+  never asked for it.
+- **Three answers.** Granting costs 50 political power and brings The Franchise Restored or Fair Employment for good, and
+  ends a poll tax or white primary spirit. Refusing costs 3% stability and a year of departures, the movement grows, and it asks again
+  after 540 days. Suppressing costs 8% stability and two years of lost people, recruits, output and political power.
 
 ## Not built yet
 
