@@ -53,6 +53,29 @@ Each ideology path draws on its own movements and works against its enemies (8 p
 | The Unemployed Councils | strengthens the communist movements |
 | The Councils Take the Capitol | weakens the fascist movements |
 
+## Planned: rights and self-government
+
+Added on 22 December 2026; **nothing here is built.** The real basis of each is general knowledge unless a dossier is
+cited, so each must be sourced before it is written.
+
+| Movement | Release | Real basis (unverified) |
+| --- | --- | --- |
+| **Civil Rights**, repaired | 1.0.1 | The NAACP, the Black churches, the tenant unions; the National Negro Congress, founded in Chicago in February 1936 |
+| **Black self-determination** | 1.1 | Garvey's followers, and a Chicago campaign of the 1930s for a Black "49th State" |
+| **Mexican American rights** | 1.1 | LULAC; the farm and pecan workers' strikes; resistance to forced repatriation |
+| **Native sovereignty** | 1.1 | Tribal governments pressing treaty claims, the Lakota and the Haudenosaunee among them ([regions.md](regions.md) section 8) |
+| **Pacific labour and exclusion** | 1.1 | Japanese, Chinese and Filipino American organisations against the exclusion laws, and field and cannery unions |
+| **Boycott of Nazi Germany** | 1.1 | Jewish organisations and unions; tied to Germany as a foreign patron |
+
+- **They ask for rights, not for power.** The other movements demand the government at 60 strength. These make demands a
+  state can grant, refuse or suppress: the vote, jobs, an end to segregation or exclusion, treaty land.
+- **Granting brings real gains,** such as the manpower a poll tax costs. Refusing brings strikes, departures and worse
+  relations. Suppression follows the portrayal rules in [lore.md](../lore.md): it is never the efficient choice.
+- **Organisations, not peoples.** A movement speaks for named groups with their own disagreements. No strength stands for
+  how many of a people live in a state, and no movement is a fifth column for a foreign power.
+- **Civil Rights now:** `protest` and `demands` are both false, and only eight Southern and border states and Washington
+  have a starting strength of their own. The rest start at the default of 6, New York and Illinois included. 1.0.1 gives it starting strengths from the dossiers and its first demand.
+
 ## Not built yet
 
 - State-specific focuses and events that add to or draw on one movement (Coughlin's radio hour). Louisiana's tree
