@@ -1,0 +1,769 @@
+# Events for Newfoundland (data/focus/NFL.toml, data/world/NFL.toml; docs/design/NFL_tree.md section 5). FROM is the sender.
+# 1 to 6 dated: the governor sails, Alderdice, Spain stops buying, to the ice, the loggers, Coaker
+# 7 the ship at Botwood (when Britain and Germany go to war)
+# 20 the National Convention   21 ENG: the answer of the vote   22, 23 kept, put off   24 CAN: union   25, 26 answers
+# 30, 31, 32 QUE: the sale of Labrador   33, 34, 35 the pledge of Labrador (CAN or the American coast)
+# 36, 37, 38 QUE: the height of land   40, 41, 42 NVS: ore for Sydney   43, 44, 45 MAS: the Boston treaty
+# 46, 47, 48 the lease (ENG or MAS)   49, 50, 51 ENG: the grant-in-aid
+
+namespace = "dsa_nfl"
+
+# ---- The dated events: 16 January 1936, 26 February 1936, July 1936, March 1937, 1937, 1938 ----
+
+[[on_action]]
+hook = "on_startup"
+effect = """
+if = {
+	limit = { country_exists = NFL }
+	NFL = {
+		country_event = { id = dsa_nfl.1 days = 15 }
+		country_event = { id = dsa_nfl.2 days = 56 }
+		country_event = { id = dsa_nfl.3 days = 208 }
+		country_event = { id = dsa_nfl.4 days = 435 }
+		country_event = { id = dsa_nfl.5 days = 646 }
+		country_event = { id = dsa_nfl.6 days = 1029 }
+	}
+}
+"""
+
+[[event]]
+n = 1
+title = "The Governor Sails"
+desc = "Admiral Anderson has gone home, and Vice-Admiral Walwyn has arrived in his place. Both are sailors, and neither was ever elected to anything. On his way out Anderson had a call from Sir Richard Squires, who mentioned that he could win an election any time that somebody cared to hold one."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Welcome the new governor. Leave Sir Richard's card on the tray."
+ai_chance = 60
+effect = """
+dsa_nfl_humphrey_walwyn_arrives = yes
+promote_character = dsa_nfl_humphrey_walwyn
+add_political_power = 50
+"""
+
+[[event.option]]
+name = "Ask Sir Richard to tea. He knows where everything is buried."
+ai_chance = 25
+effect = """
+dsa_nfl_humphrey_walwyn_arrives = yes
+promote_character = dsa_nfl_humphrey_walwyn
+dsa_nfl_raise_consent = yes
+add_popularity = { ideology = democratic popularity = 0.05 }
+add_stability = -0.03
+"""
+
+[[event.option]]
+name = "Have somebody keep an eye on Sir Richard."
+ai_chance = 15
+effect = """
+dsa_nfl_humphrey_walwyn_arrives = yes
+promote_character = dsa_nfl_humphrey_walwyn
+dsa_nfl_lower_consent = yes
+add_political_power = 75
+"""
+
+[[event]]
+n = 2
+title = "The Last Prime Minister"
+desc = "Frederick Alderdice has died. He promised the voters that he would ask them before giving up the parliament, and London pressed him not to, and he did not. He then served quietly on the Commission that replaced it. It is a large funeral, and people are not sure what they are burying. There is also a chair to fill."
+picture = "GFX_report_event_generic_funeral"
+
+[[event.option]]
+name = "Appoint a safe man. The Dominions Office has a name."
+ai_chance = 55
+effect = """
+add_political_power = 50
+add_stability = 0.02
+"""
+
+[[event.option]]
+name = "Appoint somebody people have heard of."
+ai_chance = 45
+effect = """
+dsa_nfl_raise_consent = yes
+add_political_power = -25
+"""
+
+[[event]]
+n = 3
+title = "Spain Stops Buying"
+desc = "There is a civil war in Spain, and nobody there is paying for fish. Italy had already stopped, over the sanctions. Between them they used to eat a great deal of what we caught. It is piling up on Water Street, and on a warm day the merchants do not need to be told."
+picture = "GFX_report_event_merchant_ship_01"
+
+[[event.option]]
+name = "Buy the fish, and send it to people on the dole."
+ai_chance = 50
+effect = """
+dsa_nfl_lower_solvency = yes
+add_stability = 0.04
+dsa_nfl_raise_consent = yes
+"""
+
+[[event.option]]
+name = "Let the price find its level."
+ai_chance = 30
+effect = """
+add_stability = -0.05
+add_political_power = 50
+"""
+
+[[event.option]]
+name = "Try Brazil, Jamaica and anybody else with a harbor."
+ai_chance = 20
+effect = """
+add_political_power = -50
+add_equipment_to_stockpile = { type = convoy_1 amount = 5 producer = NFL }
+dsa_nfl_raise_solvency = yes
+"""
+
+[[event]]
+n = 4
+title = "To the Ice"
+desc = "The steamers go out after seals this week, with every man aboard hoping to clear a few dollars before the fishery starts. In 1914 one crew was left on the floes for two nights in a blizzard, because their ship had no wireless and each captain thought they were aboard the other. Some of the owners feel that a wireless operator eats as much as a hunter and gets no seals."
+picture = "GFX_report_event_generic_rally"
+
+[[event.option]]
+name = "No wireless, no clearance."
+ai_chance = 60
+effect = """
+add_political_power = -25
+add_stability = 0.03
+dsa_nfl_raise_consent = yes
+"""
+
+[[event.option]]
+name = "Advise the owners strongly."
+ai_chance = 40
+effect = """
+dsa_nfl_raise_solvency = yes
+add_stability = -0.02
+"""
+
+[[event]]
+n = 5
+title = "The Loggers Come Out"
+desc = "The loggers have struck. The Newfoundland Lumbermen's Association wants a better price for a cord and something other than beans. The mill at Grand Falls has wood in the pond for some weeks. The company has asked for constables, and the men have asked for the report that was written about them in 1934."
+picture = "GFX_report_event_generic_strike"
+
+[[event.option]]
+name = "Read the report aloud. Then settle."
+ai_chance = 45
+effect = """
+dsa_nfl_raise_consent = yes
+add_stability = 0.02
+add_political_power = -50
+"""
+
+[[event.option]]
+name = "Send a commissioner, and keep the report in the drawer."
+ai_chance = 40
+effect = """
+add_political_power = -25
+add_stability = -0.02
+"""
+
+[[event.option]]
+name = "Send the constables."
+ai_chance = 15
+effect = """
+dsa_nfl_lower_consent = yes
+dsa_nfl_raise_solvency = yes
+add_stability = -0.05
+add_popularity = { ideology = communism popularity = 0.05 }
+"""
+
+[[event]]
+n = 6
+title = "Coaker of Port Union"
+desc = "William Coaker is dead. In 1908 he walked into a hall of fishermen, and came out with a union that would build a town and nearly take a government. In 1932, tired and frightened like everyone else, he said some foolish things about strong men. Afterward he spent what strength he had asking London to let people vote."
+picture = "GFX_report_event_generic_funeral"
+
+[[event.option]]
+name = "Name something after him that works."
+ai_chance = 60
+effect = """
+if = { limit = { has_character = dsa_nfl_william_coaker } retire_character = dsa_nfl_william_coaker }
+add_stability = 0.03
+dsa_nfl_raise_consent = yes
+"""
+
+[[event.option]]
+name = "Send the governor's regrets."
+ai_chance = 40
+effect = """
+if = { limit = { has_character = dsa_nfl_william_coaker } retire_character = dsa_nfl_william_coaker }
+add_political_power = 25
+"""
+
+[[event]]
+n = 7
+title = "The Ship at Botwood"
+desc = "The war is a few hours old. A German freighter is at the wharf in Botwood, loading ore concentrates, and her captain has asked if there is any mail. The nearest armed force is one Ranger, who has a dog and has been told that the country is at war."
+picture = "GFX_report_event_merchant_ship_01"
+
+[[event.option]]
+name = "Take the ship, and give the captain his mail."
+effect = """
+add_equipment_to_stockpile = { type = convoy_1 amount = 5 producer = NFL }
+add_war_support = 0.05
+if = { limit = { has_idea = dsa_nfl_ore_germany_spirit } remove_ideas = dsa_nfl_ore_germany_spirit }
+"""
+
+# ---- The National Convention ----
+
+[[event]]
+n = 20
+title = "The National Convention"
+desc = "Forty-five people were elected to say what the country should be, and they have been saying it for weeks. The mill towns want one thing and the Avalon another. The Convention has now run out of adjectives. There will be a vote, and for the first time since 1932 everybody in it will be asked the question."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Our own parliament, as before."
+ai_chance = """
+base = 50
+modifier = { factor = 2 has_government = democratic }
+"""
+effect = """
+hidden_effect = { set_country_flag = dsa_nfl_chose_dominion }
+if = { limit = { country_exists = ENG } ENG = { country_event = { id = dsa_nfl.21 days = 5 } } }
+"""
+
+[[event.option]]
+name = "Our own parliament, and a treaty with Boston."
+ai_chance = "base = 30"
+trigger = "has_country_flag = dsa_nfl_boston_treaty_signed"
+effect = """
+hidden_effect = { set_country_flag = dsa_nfl_chose_boston }
+if = { limit = { country_exists = ENG } ENG = { country_event = { id = dsa_nfl.21 days = 5 } } }
+"""
+
+[[event.option]]
+name = "Union with Canada."
+ai_chance = "base = 30"
+trigger = "has_country_flag = dsa_nfl_letter_to_ottawa has_global_flag = dsa_ca_new_confederation country_exists = CAN"
+effect = """
+hidden_effect = { set_country_flag = dsa_nfl_chose_canada }
+if = { limit = { country_exists = ENG } ENG = { country_event = { id = dsa_nfl.21 days = 5 } } }
+"""
+
+[[event.option]]
+name = "Keep the Commission. It is dull, and the hospitals are open."
+ai_chance = """
+base = 25
+modifier = { factor = 0.2 has_government = democratic }
+"""
+effect = """
+if = { limit = { has_idea = dsa_nfl_commission_spirit } remove_ideas = dsa_nfl_commission_spirit }
+add_ideas = dsa_nfl_commission_by_consent_spirit
+add_stability = 0.05
+"""
+
+[[event]]
+n = 21
+title = "The Promise of 1933 Falls Due"
+desc = "Newfoundland has balanced its books, more or less, and voted. It would like to stop being governed from this building. We did say that. The Treasury is delighted to lose the expense. The Admiralty is not delighted, and has sent a map with a pin in it."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "A promise is a promise."
+ai_chance = 90
+effect = """
+add_political_power = 10
+FROM = { add_opinion_modifier = { target = ROOT modifier = dsa_nfl_kept_promise } }
+FROM = { country_event = { id = dsa_nfl.22 days = 1 } }
+"""
+
+[[event.option]]
+name = "Not in the present state of the world."
+ai_chance = 10
+effect = """
+add_political_power = 50
+FROM = { country_event = { id = dsa_nfl.23 days = 1 } }
+"""
+
+[[event]]
+n = 22
+title = "London Keeps Its Word"
+desc = "The instrument arrived by the regular mail, under a pile of circulars about weights and measures. It is one page long. It took two years to lose the parliament and rather more to get it back, and the clerk who opened it had to sit down."
+picture = "GFX_report_event_generic_sign_treaty2"
+
+[[event.option]]
+name = "We govern ourselves. The King's wars are still ours."
+ai_chance = "base = 70"
+trigger = "NOT = { has_country_flag = dsa_nfl_chose_canada }"
+effect = "dsa_nfl_become_self_governing = yes"
+
+[[event.option]]
+name = "We govern ourselves, and choose our own wars."
+ai_chance = "base = 20"
+trigger = "NOT = { has_country_flag = dsa_nfl_chose_canada }"
+effect = """
+dsa_nfl_become_self_governing = yes
+if = { limit = { is_in_faction = yes } leave_faction = yes }
+"""
+
+[[event.option]]
+name = "Forward it to Ottawa."
+ai_chance = "base = 100"
+trigger = "has_country_flag = dsa_nfl_chose_canada"
+effect = "if = { limit = { country_exists = CAN } CAN = { country_event = { id = dsa_nfl.24 days = 3 } } }"
+
+[[event]]
+n = 23
+title = "Not in the Present State of the World"
+desc = "London has the greatest sympathy. It feels, however, that the time is not quite ripe, and it does not say what color ripe would be."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Then we will ask again, louder."
+ai_chance = 80
+effect = """
+clr_country_flag = dsa_nfl_chose_dominion
+clr_country_flag = dsa_nfl_chose_boston
+clr_country_flag = dsa_nfl_chose_canada
+add_war_support = 0.05
+add_stability = -0.05
+dsa_nfl_raise_consent = yes
+hidden_effect = { set_country_flag = dsa_nfl_put_off }
+"""
+
+[[event.option]]
+name = "Wait a little longer."
+ai_chance = 20
+effect = """
+clr_country_flag = dsa_nfl_chose_dominion
+clr_country_flag = dsa_nfl_chose_boston
+clr_country_flag = dsa_nfl_chose_canada
+add_political_power = 50
+dsa_nfl_lower_consent = yes
+"""
+
+[[event]]
+n = 24
+title = "Newfoundland Would Like to Join"
+desc = "Nobody expected this. They turned us down in 1869 and we turned them down in 1931. The vote was close, and half the island is in mourning. They come with a railway, a debt, forty bays that need a nurse, and the best harbor on the ocean. The five signatures on the new Act would become six."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Move up. There is room at the table."
+ai_chance = 85
+effect = """
+subtract_from_variable = { dsa_ca_gold = 20 }
+clamp_variable = { var = dsa_ca_gold min = 0 max = 400 }
+FROM = { country_event = { id = dsa_nfl.25 days = 1 } }
+"""
+
+[[event.option]]
+name = "We cannot pay for the provinces we have."
+ai_chance = 15
+effect = "FROM = { country_event = { id = dsa_nfl.26 days = 1 } }"
+
+[[event]]
+n = 25
+title = "The Tenth Province"
+desc = "It takes effect just before midnight, when most people are asleep and nobody has to make a speech. In the mill towns they rang the bells. On the Avalon they hung black crepe, some of it on the same streets. Both sides will be telling their grandchildren about it."
+picture = "GFX_report_event_generic_sign_treaty3"
+
+[[event.option]]
+name = "Make it work."
+effect = "dsa_nfl_become_canadian = yes"
+
+[[event.option]]
+name = "On second thought, govern ourselves."
+ai_chance = "base = 0"
+effect = "dsa_nfl_become_self_governing = yes"
+
+[[event]]
+n = 26
+title = "Ottawa Has No Room"
+desc = "Canada is honored, and cannot afford us. This is the second time."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Then we will manage by ourselves."
+effect = "dsa_nfl_become_self_governing = yes"
+
+# ---- Labrador ----
+
+[[event]]
+n = 30
+title = "Labrador Is for Sale"
+desc = "Newfoundland is offering us Labrador, as it did in 1925. We have always said that most of it was ours. It would settle the matter for good, and it would cost a great deal of money in a bad year. It is mostly rivers. The letter gives the area, the price and the timber. It does not mention that anybody lives there."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Pay it. The rivers alone will be worth it one day."
+ai_chance = 45
+effect = """
+add_political_power = -75
+add_timed_idea = { idea = dsa_nfl_labrador_price_spirit days = 730 }
+FROM = { country_event = { id = dsa_nfl.31 days = 1 } }
+"""
+
+[[event.option]]
+name = "We do not buy what is already ours."
+ai_chance = 55
+effect = """
+add_political_power = 25
+FROM = { country_event = { id = dsa_nfl.32 days = 1 } }
+"""
+
+[[event]]
+n = 31
+title = "The Deed to Labrador"
+desc = "The check is for more money than the country has ever seen in one place. The deed lies beside it. There are 4,716 people in Labrador, some in families that came for the fish and some whose families were there long before there was a Newfoundland to sell it. They have no member and no vote, and no one has told them. The commissioner for natural resources says that he had been meaning to."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "Sign it, and pay the debt."
+ai_chance = 80
+effect = """
+QUE = { transfer_state = 332 }
+dsa_nfl_raise_solvency = yes
+dsa_nfl_raise_solvency = yes
+dsa_nfl_raise_solvency = yes
+dsa_nfl_lower_consent = yes
+add_ideas = dsa_nfl_labrador_sold_spirit
+clr_country_flag = dsa_nfl_labrador_for_sale
+"""
+
+[[event.option]]
+name = "Put the pen down."
+ai_chance = 20
+effect = """
+clr_country_flag = dsa_nfl_labrador_for_sale
+dsa_nfl_raise_consent = yes
+add_stability = 0.03
+add_political_power = -50
+if = { limit = { country_exists = QUE } QUE = { add_political_power = 50 } }
+"""
+
+[[event]]
+n = 32
+title = "Quebec Declines to Pay"
+desc = "The premier's office replies that one does not purchase one's own property, and encloses a map to show what it means."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "File the map."
+effect = "add_political_power = 25"
+
+[[event]]
+n = 33
+title = "Security for a Loan"
+desc = "[FROM.GetNameDefCap] wants to borrow money, and offers Labrador as security. There is timber on it, a great deal of falling water, and more people than the letter lets on. They could not repay for years. On the other hand, they are the ones offering to put it in writing."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Lend it, and keep the paper somewhere safe."
+ai_chance = 60
+effect = """
+if = {
+	limit = { tag = CAN }
+	subtract_from_variable = { dsa_ca_gold = 15 }
+	clamp_variable = { var = dsa_ca_gold min = 0 max = 400 }
+}
+else = { add_political_power = -40 }
+FROM = { country_event = { id = dsa_nfl.34 days = 1 } }
+"""
+
+[[event.option]]
+name = "One cannot foreclose on a coastline."
+ai_chance = 40
+effect = "FROM = { country_event = { id = dsa_nfl.35 days = 1 } }"
+
+[[event]]
+n = 34
+title = "Labrador in Pawn"
+desc = "The money has come. So has a gentleman in new boots, who would like to see the rivers. He asked a Ranger who the people on the shore were. The Ranger told him that they were the people who lived there, and that he might try asking them."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "Take the money."
+ai_chance = 85
+effect = """
+dsa_nfl_raise_solvency = yes
+dsa_nfl_raise_solvency = yes
+add_ideas = dsa_nfl_labrador_pledged_spirit
+dsa_nfl_lower_consent = yes
+clr_country_flag = dsa_nfl_labrador_for_sale
+"""
+
+[[event.option]]
+name = "Send the money back with the gentleman."
+ai_chance = 15
+effect = """
+dsa_nfl_raise_consent = yes
+add_political_power = -25
+clr_country_flag = dsa_nfl_labrador_for_sale
+"""
+
+[[event]]
+n = 35
+title = "No Loan"
+desc = "They have been through the figures twice, and wish us the very best."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Very kind of them."
+effect = "add_political_power = 15"
+
+[[event]]
+n = 36
+title = "Rangers on the Height of Land"
+desc = "Two Newfoundland Rangers have come up the river by canoe with a bundle of iron stakes. They say that they are marking the boundary of 1927. Our position is that there is no boundary of 1927. They have offered our surveyor tea."
+picture = "GFX_report_event_generic_army"
+
+[[event.option]]
+name = "Walk the line with them. A stake in the ground commits us to nothing."
+ai_chance = 55
+effect = """
+add_opinion_modifier = { target = FROM modifier = dsa_nfl_surveyed }
+FROM = { country_event = { id = dsa_nfl.37 days = 1 } }
+"""
+
+[[event.option]]
+name = "Pull up the stakes."
+ai_chance = 45
+effect = """
+add_political_power = 25
+add_war_support = 0.03
+add_opinion_modifier = { target = FROM modifier = dsa_nfl_boundary }
+FROM = { country_event = { id = dsa_nfl.38 days = 1 } }
+"""
+
+[[event]]
+n = 37
+title = "A Line in the Moss"
+desc = "The two parties walked for five weeks. On the third day they met a hunting family who had been camped across the boundary for some generations, and who asked, through a boy who had English, which side the caribou were supposed to be on. That has gone into the report."
+picture = "GFX_report_event_generic_handshake"
+
+[[event.option]]
+name = "Print the whole report, including that part."
+effect = """
+add_stability = 0.03
+add_political_power = 25
+FROM = { add_opinion_modifier = { target = ROOT modifier = dsa_nfl_surveyed } }
+dsa_nfl_raise_consent = yes
+"""
+
+[[event]]
+n = 38
+title = "The Stakes Come Back"
+desc = "They came by parcel post, forty of them, tied with string and with the postage owing. Quebec does not recognize the award, the line, or the Rangers' tea."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Put them in again next summer."
+ai_chance = 60
+effect = """
+add_war_support = 0.05
+add_political_power = -25
+add_opinion_modifier = { target = FROM modifier = dsa_nfl_boundary }
+"""
+
+[[event.option]]
+name = "Ask London whose award it was."
+ai_chance = 40
+effect = """
+add_political_power = 25
+if = { limit = { country_exists = ENG } ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_nfl_surveyed } } }
+"""
+
+# ---- Ore, Boston and the leases ----
+
+[[event]]
+n = 40
+title = "Ore for Sydney"
+desc = "Newfoundland offers a year of Bell Island ore to the mill at Sydney. It would like a fair price, and to be told in advance what coal will cost. The Germans have already asked for the same ore, and they pay in advance."
+picture = "GFX_report_event_merchant_ship_01"
+
+[[event.option]]
+name = "A year of ore, and coal at the price we pay ourselves."
+ai_chance = 75
+effect = """
+add_timed_idea = { idea = dsa_nvs_ore_contract_spirit days = 365 }
+add_opinion_modifier = { target = FROM modifier = dsa_nfl_ore_deal }
+FROM = { country_event = { id = dsa_nfl.41 days = 1 } }
+"""
+
+[[event.option]]
+name = "Let the Germans have it."
+ai_chance = 25
+effect = """
+add_political_power = 25
+FROM = { country_event = { id = dsa_nfl.42 days = 1 } }
+"""
+
+[[event]]
+n = 41
+title = "Sydney Will Take It"
+desc = "They have agreed to a price that both sides can complain about."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "Load the boats."
+effect = """
+add_timed_idea = { idea = dsa_nfl_ore_sydney_spirit days = 365 }
+dsa_nfl_raise_solvency = yes
+add_political_power = 25
+"""
+
+[[event]]
+n = 42
+title = "Sydney Will Not"
+desc = "The answer talks about the state of the furnaces, the state of the market and the state of the world."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "There are other customers."
+effect = "add_political_power = 25"
+
+[[event]]
+n = 43
+title = "A Treaty With Newfoundland"
+desc = "They want to land their fish free of duty and buy our boots the same way. A good many of the people who mop the State House were born there, and some have asked us to say yes. Gloucester has asked us not to. If they get their parliament back, they would like this to be the first thing it does."
+picture = "GFX_report_event_generic_sign_treaty3"
+
+[[event.option]]
+name = "Sign it. They are practically from here already."
+ai_chance = 70
+effect = """
+add_ideas = dsa_nfl_boston_treaty_mas_spirit
+add_opinion_modifier = { target = FROM modifier = dsa_nfl_boston_treaty }
+FROM = { country_event = { id = dsa_nfl.44 days = 1 } }
+"""
+
+[[event.option]]
+name = "Gloucester has a point."
+ai_chance = 30
+effect = """
+add_political_power = 25
+FROM = { country_event = { id = dsa_nfl.45 days = 1 } }
+"""
+
+[[event]]
+n = 44
+title = "The Boston Treaty"
+desc = "It is signed in a room with a cod on the wall. If the country ever governs itself again, it has somewhere to sell its fish and somebody to write to."
+picture = "GFX_report_event_generic_sign_treaty2"
+
+[[event.option]]
+name = "Bring the boats around."
+effect = """
+hidden_effect = { set_country_flag = dsa_nfl_boston_treaty_signed }
+add_ideas = dsa_nfl_boston_treaty_spirit
+dsa_nfl_raise_solvency = yes
+"""
+
+[[event]]
+n = 45
+title = "Not This Year"
+desc = "Boston is very fond of us, and will not sign."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Fond is a start."
+effect = "add_political_power = 25"
+
+[[event]]
+n = 46
+title = "A Lease on the Coast"
+desc = "Newfoundland is offering a deep harbor at Argentia and flat ground at Stephenville for ninety-nine years. Whoever has them can see everything that crosses the North Atlantic. They want a wharf, wages and rent, and to go on owning it."
+picture = "GFX_report_event_generic_naval_treaty"
+
+[[event.option]]
+name = "Take the lease."
+ai_chance = 75
+effect = """
+add_opinion_modifier = { target = FROM modifier = dsa_nfl_lease }
+diplomatic_relation = { country = FROM relation = docking_rights active = yes }
+FROM = { country_event = { id = dsa_nfl.47 days = 1 } }
+"""
+
+[[event.option]]
+name = "We have harbors enough to pay for."
+ai_chance = 25
+effect = """
+add_political_power = 25
+FROM = { country_event = { id = dsa_nfl.48 days = 1 } }
+"""
+
+[[event]]
+n = 47
+title = "The Fence at Argentia"
+desc = "They began with a fence, and then hired half of Placentia Bay to build what goes inside it. A carpenter who made two dollars a day is making four. Some families have had to move their houses, and their graveyard, out of the way. They were paid for the houses."
+picture = "GFX_report_event_generic_construction_site"
+
+[[event.option]]
+name = "Watch the wages, and move the graves properly."
+effect = """
+add_ideas = dsa_nfl_lease_spirit
+random_owned_controlled_state = {
+	limit = { state = 331 }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+dsa_nfl_raise_solvency = yes
+dsa_nfl_lower_consent = yes
+"""
+
+[[event]]
+n = 48
+title = "No Lease"
+desc = "They admire the harbor and have enough harbors."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "It will still be there."
+effect = "add_political_power = 25"
+
+[[event]]
+n = 49
+title = "Newfoundland Asks for a Grant"
+desc = "The Commission is short again. It has cut the relief to what a body can stand, and the fish are not selling. The Treasury has prepared two drafts of the reply. One is three paragraphs longer, and has money in it."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Send the long one."
+ai_chance = 75
+effect = """
+add_political_power = -10
+FROM = { country_event = { id = dsa_nfl.50 days = 1 } }
+"""
+
+[[event.option]]
+name = "Send the short one."
+ai_chance = 25
+effect = """
+add_political_power = 15
+FROM = { country_event = { id = dsa_nfl.51 days = 1 } }
+"""
+
+[[event]]
+n = 50
+title = "The Grant Comes Through"
+desc = "Along with the money came a form on which to account for it, and a second form on which to account for the first."
+picture = "GFX_report_event_generic_handshake"
+
+[[event.option]]
+name = "Fill them both in."
+effect = """
+dsa_nfl_raise_solvency = yes
+add_timed_idea = { idea = dsa_nfl_grant_in_aid_spirit days = 365 }
+dsa_nfl_lower_consent = yes
+"""
+
+[[event]]
+n = 51
+title = "London Regrets"
+desc = "The reply hopes that further economies may be possible. The commissioner for finance read it standing up."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Post it on the customs house door."
+effect = """
+dsa_nfl_raise_consent = yes
+add_stability = -0.03
+dsa_nfl_lower_solvency = yes
+"""
