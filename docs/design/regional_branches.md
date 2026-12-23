@@ -9,10 +9,10 @@ sections. What a focus lets a government do is invented for the mod, in line wit
 | Home | States | What the branch is about |
 |---|---|---|
 | New England | Maine, New Hampshire, Vermont, Rhode Island, **Delaware** | Small states whose mills are closing beside a neighbour who could run them |
-| The Plains | Kansas, Nebraska, Iowa, North Dakota, South Dakota | Who carries the debt on a farm in a drought, and who sells the wheat |
+| The Plains | Nebraska, Iowa, North Dakota, South Dakota | Who carries the debt on a farm in a drought, and who sells the wheat |
 | The Mountain West | New Mexico, Arizona, Colorado, Wyoming, Nevada, Idaho, **Oregon** | Who owns what the Union left behind: rivers, metals, range and dams |
 | The Deep South | South Carolina, Mississippi, Arkansas | Land and the vote: whether half the people are citizens |
-| Trees of their own | Maryland, Florida, Connecticut | Section 7 |
+| Trees of their own | Maryland, Florida, Connecticut, Kansas | Section 7 |
 
 The list was checked against `data/focus/`: these are the state nations without a file there. The Navajo Nation and Alaska
 use the shared tree too, but they are not among the 23, and Alaska belongs to 1.5.
@@ -26,17 +26,18 @@ use the shared tree too, but they are not among the 23, and Alaska belongs to 1.
   public or private power from a river, and because the 41st Division tied it to Idaho and Wyoming. Its timber is its own.
 - **Arkansas** is half hill country, and Mississippi and Louisiana pull it both ways. The Deep South branch is about the
   plantation delta, which is the half that decided its politics.
-- **Nebraska, Iowa and Kansas** could each carry a tree. Kansas is the first candidate for a later release.
+- **Nebraska, Iowa and Kansas** could each carry a tree. Kansas got one, and left the Plains branch. Nebraska is the next
+  candidate.
 
 ## 2. How a branch works
 
 - It stands at the right of the shared tree, columns 88 to 108. No state sees two, so the four use the same columns. In
-  `data/focus/shared.toml` a focus has `region = "plains"`, and one for particular states has `tags = ["KNS"]` as well.
+  `data/focus/shared.toml` a focus has `region = "plains"`, and one for particular states has `tags = ["NEB"]` as well.
   `tools/content.py` turns both into an `allow_branch`.
 - **Two forced choices.** The first is the region's great question; the second is how the state deals with its neighbours,
   and in the Deep South who may vote. Each side has its own spirit and its own follow-ups. Two states of one region can
   therefore end up unlike each other in four ways.
-- **A row for each state,** four focuses that name what it has and pay in what it has. For Vermont, Kansas, South Dakota,
+- **A row for each state,** four focuses that name what it has and pay in what it has. For Vermont, South Dakota,
   Nevada, Oregon, Delaware and Mississippi the row has a forced choice of its own.
 - **The test: could a player take everything worth having? No.** The choices are mutually exclusive and cannot be undone
   (the closed rolls of the Deep South can, at a price). A state sees 22 or 23 regional focuses, Delaware 18, and can finish
@@ -66,7 +67,7 @@ Delaware (the du Pont question, neoprene, schools, Fort DuPont).
 *the note is good* pays the creditors and keeps the state's credit, as Landon's Kansas did [KNS 5]. **The wheat.** *A pool of
 the wheat states* takes up the embargo that failed in 1933 for lack of partners [NDK 5]; *sell to whoever pays* does not wait for them.
 
-Own rows: Kansas (Wichita's aircraft, the schools at Riley and Leavenworth), Nebraska (one house, public power, the Platte),
+Own rows: Nebraska (one house, public power, the Platte),
 Iowa (the granary, tractors, a machine that counts), North Dakota (the state bank and mill, the reservations' bottomland),
 South Dakota (Homestake's gold, the treaty of 1868).
 
@@ -104,3 +105,5 @@ Chosen for strength, for what their dossiers hold, and for being different from 
 - **Maryland** ([MRY_tree.md](MRY_tree.md)), tier 3: Sparrows Point, Middle River and Aberdeen beside a capital that has lost its country.
 - **Florida** ([FLA_tree.md](FLA_tree.md)), tier 4: the Navy's flying school, no income tax and a door to the Caribbean.
 - **Connecticut** ([CNT_tree.md](CNT_tree.md)), tier 3: the continent's gun shops and its submarine yard, between New York and Boston.
+- **Kansas** ([KNS_tree.md](KNS_tree.md)), tier 4: the only solvent state, with the Army's staff college and Wichita, and its
+  western third blowing away.

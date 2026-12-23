@@ -1,0 +1,1064 @@
+# The Kansas focus tree. Design, sources and layout: docs/design/KNS_tree.md, citing docs/research/us/KNS.md.
+# Rules: docs/standards.md; the format is described at the top of data/focus/TEX.toml. Placed by tools/focus_layout.py.
+# States: 383 Topeka, Kansas City and the East, 1197 Wichita and the Oil Country, 1198 Western Kansas.
+
+[tree]
+layout = "stacked"   # placed by tools/focus_layout.py: x here only orders the focuses
+id = "dsa_kns_tree"
+tag = "KNS"
+initial = "dsa_kns_the_legislature_counts_the_money"
+hide = [
+	"dsa_old_claims",   # replaced by the Middle of Everything: the dossier's claims are gameplay options, not claims
+]
+
+[[include]]
+root = "dsa_the_great_collapse"
+dx = 10
+
+[[include]]
+root = "dsa_the_guard_answers_to_the_state"
+dx = 20
+
+[[include]]
+root = "dsa_a_sovereign_state"
+dx = 30
+
+[[include]]
+root = "dsa_ag_weather_the_storm"
+dx = 36
+
+[[include]]
+root = "dsa_ag_keep_the_unions_forms"
+dx = 36
+
+[[include]]
+root = "dsa_ag_our_rightful_borders"
+dx = 36
+
+[[include]]
+root = "dsa_ag_lead_the_region"
+dx = 36
+
+[[include]]
+root = "dsa_ag_look_to_our_neighbours"
+dx = 36
+
+[opinion]
+dsa_kns_defenders = -20
+dsa_kns_wheat_pact = 15
+dsa_kns_oil_pact = 15
+dsa_kns_arkansas = 20
+dsa_kns_state_line = 20
+
+[loc]
+dsa_tt_kns_landon_steps_aside = "§YAlf Landon§! goes back to the oil business."
+dsa_tt_kns_landon_exile = "§YAlf Landon§! leaves the state."
+dsa_tt_kns_lasting = "§RNo focus removes this spirit.§!"
+dsa_tt_kns_offer_clr = "Colorado decides whether to accept. If it does, the quarrel over the Arkansas River is settled as by compact for three years."
+dsa_tt_kns_offer_mso = "Missouri decides whether to accept. If it does, the quarrel over Kansas City is settled as by compact for three years."
+dsa_kns_defenders = "The Defenders' persecutions"
+dsa_kns_wheat_pact = "The Wheat Pact"
+dsa_kns_oil_pact = "The Oilman's Pact"
+dsa_kns_arkansas = "The Arkansas Compact"
+dsa_kns_state_line = "The State Line Commission"
+
+# ================================================================ TOPEKA ====
+
+[[focus]]
+id = "dsa_kns_the_legislature_counts_the_money"
+name = "The Legislature Counts the Money"
+desc = "Kansas has balanced its books through the whole Depression, and is now perhaps the only solvent country in North America. The legislature has met to admire the figures. The members from the western counties have brought a jar of dust."
+icon = "GFX_focus_CHL_strengthen_the_central_bank"
+x = 7
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 50
+add_stability = 0.05
+dsa_strengthen_government = yes
+"""
+
+# ---- The Free State (democratic): Alf Landon, then a choice ----
+
+[[focus]]
+id = "dsa_kns_landon_stays_home"
+name = "Landon Stays Home"
+desc = "Some people in the East had wanted Alf Landon to run for president this year. There is no longer anything to be president of. He takes it well. He is an oil man, and has drilled dry holes before."
+icon = "GFX_focus_ARG_alvears_democracy"
+x = 1
+y = 1
+cost = 7
+requires = ["dsa_kns_the_legislature_counts_the_money"]
+exclusive = ["dsa_kns_cappers_weekly", "dsa_kns_the_defender", "dsa_kns_the_little_blue_books"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 20
+modifier = { factor = 3 has_government = democratic }
+"""
+reward = """
+add_popularity = { ideology = democratic popularity = 0.1 }
+dsa_movements_boost_democratic = yes
+"""
+
+[[focus]]
+id = "dsa_kns_the_moratorium"
+name = "The Moratorium"
+desc = "Landon stopped the foreclosures, and the sheriffs were as relieved as the farmers. Renew it. A bank in Dodge City would only have to sell the farm to another farmer, and there isn't one."
+icon = "GFX_focus_DEN_schleswigian_farmers"
+x = 1
+y = 2
+requires = ["dsa_kns_landon_stays_home"]
+filters = ["STABILITY"]
+ai = 8
+reward = """
+dsa_strengthen_relief = yes
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_kns_the_vault_audit"
+name = "Open the Vault"
+desc = "Count every bond in the state treasury in front of witnesses, and publish the numbers. It is the kind of thing Kansans go to on a Saturday."
+icon = "GFX_focus_generic_sympathetic_judges"
+x = 1
+y = 3
+requires = ["dsa_kns_the_moratorium"]
+filters = ["POLITICAL"]
+ai = 8
+reward = """
+add_popularity = { ideology = democratic popularity = 0.05 }
+dsa_strengthen_government = yes
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_kns_the_free_state"
+name = "The Free State of Kansas"
+desc = "Kansas was settled by people who moved there to stop it from becoming a slave state, which is an unusual reason to buy a farm. The new constitution mentions it in the first line."
+icon = "GFX_goal_generic_national_unity"
+x = 1
+y = 4
+requires = ["dsa_kns_the_vault_audit"]
+filters = ["POLITICAL", "STABILITY"]
+available = """
+date > 1936.11.3
+OR = {
+	has_government = democratic
+	democratic > 0.5
+}
+"""
+ai = 20
+reward = """
+if = {
+	limit = { NOT = { has_government = democratic } }
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+}
+add_ideas = dsa_kns_free_state_spirit
+"""
+
+[[focus]]
+id = "dsa_kns_a_balanced_man"
+name = "A Balanced Man"
+desc = "Landon runs again on the slogan that nothing has gone wrong. In the present state of the continent this carries ninety counties."
+icon = "GFX_focus_generic_election"
+x = 0
+y = 5
+requires = ["dsa_kns_the_free_state"]
+exclusive = ["dsa_kns_the_lawyer_from_hutchinson"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 13
+reward = """
+if = {
+	limit = { has_idea = dsa_kns_cash_basis_spirit }
+	remove_ideas = dsa_kns_cash_basis_spirit
+}
+add_ideas = dsa_kns_the_landon_books_spirit
+"""
+
+[[focus]]
+id = "dsa_kns_the_lawyer_from_hutchinson"
+name = "The Other Party's Turn"
+desc = "Walter Huxman was drafted by a Democratic convention that had run out of volunteers, and won. He proposes to spend some of the money. A silence falls over the legislature."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 2
+y = 5
+requires = ["dsa_kns_the_free_state"]
+filters = ["POLITICAL"]
+available = "date > 1937.1.11"
+ai = 10
+reward = """
+if = {
+	limit = { has_character = dsa_kns_walter_huxman }
+	remove_advisor_role = { character = dsa_kns_walter_huxman slot = political_advisor }
+}
+add_country_leader_role = {
+	character = dsa_kns_walter_huxman
+	promote_leader = yes
+	country_leader = {
+		ideology = liberalism
+		expire = "1965.1.1.1"
+		traits = { }
+	}
+}
+if = {
+	limit = { has_character = dsa_kns_alf_landon }
+	retire_character = dsa_kns_alf_landon
+}
+custom_effect_tooltip = dsa_tt_kns_landon_steps_aside
+if = {
+	limit = { has_idea = dsa_kns_cash_basis_spirit }
+	remove_ideas = dsa_kns_cash_basis_spirit
+}
+add_ideas = dsa_kns_huxmans_works_spirit
+"""
+
+# ---- The Commonwealth of Kansas (non-aligned): Arthur Capper and the farm bloc ----
+
+[[focus]]
+id = "dsa_kns_cappers_weekly"
+name = "Capper's Weekly"
+desc = "Arthur Capper owns the paper on the kitchen table, the farm magazine under it, and the radio station that is playing. He was a senator for seventeen years, while there was a Senate. He does not need to raise his voice; he has a printing press."
+icon = "GFX_focus_generic_radio_communication"
+x = 5
+y = 1
+cost = 7
+requires = ["dsa_kns_the_legislature_counts_the_money"]
+exclusive = ["dsa_kns_landon_stays_home", "dsa_kns_the_defender", "dsa_kns_the_little_blue_books"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 4
+modifier = { factor = 5 has_government = neutrality }
+"""
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.1 }
+dsa_movements_boost_neutrality = yes
+"""
+
+[[focus]]
+id = "dsa_kns_the_grange_and_the_union"
+name = "The Grange Hall"
+desc = "Coffee, a stove and forty farmers who agree that somebody in a city is doing this to them. The farm bloc promises to find out who."
+icon = "GFX_focus_generic_land_reclamation"
+x = 5
+y = 2
+requires = ["dsa_kns_cappers_weekly"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.05 }
+dsa_strengthen_farms = yes
+dsa_push_farmer_labor = yes
+"""
+
+[[focus]]
+id = "dsa_kns_out_of_everyones_wars"
+name = "Out of Everyone's Wars"
+desc = "Kansas is as far from any ocean as a country can be, and its farmers have noticed. They will sell wheat to all sides and die for none of them."
+icon = "GFX_goal_generic_neutrality_focus"
+x = 5
+y = 3
+requires = ["dsa_kns_the_grange_and_the_union"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 5
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.05 }
+dsa_strengthen_standing = yes
+add_war_support = -0.03
+"""
+
+[[focus]]
+id = "dsa_kns_the_commonwealth_of_kansas"
+name = "The Commonwealth of Kansas"
+desc = "The farm bloc takes the statehouse without breaking anything. President Capper's first address goes out at noon, when people are in from the field, and lasts four minutes."
+icon = "GFX_focus_generic_farmland"
+x = 5
+y = 4
+requires = ["dsa_kns_out_of_everyones_wars"]
+filters = ["POLITICAL"]
+available = """
+date > 1936.11.3
+OR = {
+	has_government = neutrality
+	neutrality > 0.3
+}
+"""
+ai = 5
+reward = """
+set_politics = { ruling_party = neutrality elections_allowed = no }
+dsa_kns_arthur_capper_arrives = yes
+promote_character = dsa_kns_arthur_capper
+if = {
+	limit = { has_character = dsa_kns_alf_landon }
+	retire_character = dsa_kns_alf_landon
+}
+custom_effect_tooltip = dsa_tt_kns_landon_steps_aside
+if = {
+	limit = { has_idea = dsa_kns_cash_basis_spirit }
+	remove_ideas = dsa_kns_cash_basis_spirit
+}
+add_ideas = dsa_kns_farm_commonwealth_spirit
+"""
+
+[[focus]]
+id = "dsa_kns_the_ever_normal_bin"
+name = "A Bin on Every Section"
+desc = "Store the good years and sell in the bad ones. It is an old idea, and is in the Book of Genesis. Nobody in Kansas can be found to vote against it."
+icon = "GFX_focus_DEN_schleswigian_farmers"
+x = 5
+y = 5
+requires = ["dsa_kns_the_commonwealth_of_kansas"]
+filters = ["STABILITY"]
+ai = 5
+reward = """
+dsa_strengthen_farms = yes
+add_stability = 0.03
+add_political_power = -25
+"""
+
+[[focus]]
+id = "dsa_kns_the_doctor_gets_a_hearing"
+name = "The Doctor Gets a Hearing"
+desc = "John Brinkley of Milford, who sews goat glands into tired men, twice came close to being governor. His listeners still write in. Give them a seat or two, and keep the doctor away from the hospital committee."
+icon = "GFX_focus_generic_conspiracy"
+x = 5
+y = 6
+requires = ["dsa_kns_the_ever_normal_bin"]
+filters = ["POLITICAL"]
+ai = 4
+reward = """
+add_political_power = 75
+add_stability = -0.03
+"""
+
+# ---- The Christian Commonwealth (fascist): Gerald Winrod, written critically (docs/lore.md) ----
+
+[[focus]]
+id = "dsa_kns_the_defender"
+name = "The Defender"
+desc = "Gerald Winrod of Wichita sends out a monthly magazine that explains the drought, the banks and the last war by blaming the Jews for all three. It is religious, it is cheap, and it arrives on time. Some people have begun to read it aloud."
+icon = "GFX_focus_CZE_unify_the_fascist_parties"
+x = 9
+y = 1
+cost = 7
+requires = ["dsa_kns_the_legislature_counts_the_money"]
+exclusive = ["dsa_kns_landon_stays_home", "dsa_kns_cappers_weekly", "dsa_kns_the_little_blue_books"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 1
+modifier = { factor = 5 has_government = fascism }
+"""
+reward = """
+add_popularity = { ideology = fascism popularity = 0.05 }
+add_to_variable = { var = dsa_mv_far_right value = 5 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_nazi_boycott value = 3 }
+clamp_variable = { var = dsa_mv_nazi_boycott min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_kns_sermons_by_wire"
+name = "Sermons by Wire"
+desc = "Winrod speaks well of the new Germany. He speaks in tents and school gyms. Clyde Reed and William Allen White go from town to town after him, saying what he is."
+icon = "GFX_focus_generic_radio_communication"
+x = 9
+y = 2
+requires = ["dsa_kns_the_defender"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = fascism popularity = 0.05 }
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_kns_lists_in_the_vestry"
+name = "Lists in the Vestry"
+desc = "In one county seat a newspaper prints what a candidate's father's religion was. In Wichita two shops close. A priest in Pittsburg finds his name on a sheet of paper left on the altar, with a number next to it."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 9
+y = 3
+requires = ["dsa_kns_sermons_by_wire"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = fascism popularity = 0.05 }
+add_stability = -0.04
+add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_kns_the_christian_commonwealth"
+name = "The Christian Commonwealth of Kansas"
+desc = "The Defenders take the statehouse with hymns. The Emporia Gazette prints one more number. Its editorial is two words long, and White is arrested before supper."
+icon = "GFX_focus_generic_military_dictatorship"
+x = 9
+y = 4
+requires = ["dsa_kns_lists_in_the_vestry"]
+filters = ["POLITICAL"]
+available = """
+date > 1938.8.2
+OR = {
+	has_government = fascism
+	fascism > 0.3
+}
+"""
+ai = 5
+reward = """
+set_politics = { ruling_party = fascism elections_allowed = no }
+dsa_kns_gerald_winrod_arrives = yes
+promote_character = dsa_kns_gerald_winrod
+if = {
+	limit = { has_character = dsa_kns_alf_landon }
+	retire_character = dsa_kns_alf_landon
+}
+custom_effect_tooltip = dsa_tt_kns_landon_exile
+if = {
+	limit = { has_idea = dsa_kns_cash_basis_spirit }
+	remove_ideas = dsa_kns_cash_basis_spirit
+}
+add_ideas = dsa_kns_christian_commonwealth_spirit
+"""
+
+[[focus]]
+id = "dsa_kns_the_emptied_towns"
+name = "The Emptied Towns"
+desc = "The road out of Kansas goes east over the river. Jewish families from Wichita, Catholic miners, Black families from Topeka and half the Menninger Clinic are on it. The Defenders ring the church bells. In several towns there is nobody left who knows how to run the elevator."
+icon = "GFX_focus_generic_strike_at_democracy2"
+x = 9
+y = 5
+requires = ["dsa_kns_the_christian_commonwealth"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_stability = -0.05
+add_ideas = dsa_kns_emptied_towns_spirit
+custom_effect_tooltip = dsa_tt_kns_lasting
+every_country = {
+	limit = { OR = { tag = MSO tag = NEB tag = CLR tag = ILL tag = OKL } }
+	add_opinion_modifier = { target = ROOT modifier = dsa_kns_defenders }
+}
+"""
+
+[[focus]]
+id = "dsa_kns_the_prophet_is_disappointed"
+name = "The Prophet Is Disappointed"
+desc = "It has not rained. Winrod had said it would. He has begun to look among the Defenders for the reason."
+icon = "GFX_focus_generic_strike_at_democracy3"
+x = 9
+y = 6
+requires = ["dsa_kns_the_emptied_towns"]
+filters = ["POLITICAL"]
+ai = 4
+reward = """
+add_political_power = 50
+add_stability = -0.04
+add_manpower = -1500
+"""
+
+# ---- The Kansas Cooperative Republic (communist): Girard and the coalfield ----
+
+[[focus]]
+id = "dsa_kns_the_little_blue_books"
+name = "The Little Blue Books"
+desc = "From a plant in Girard, Emanuel Haldeman-Julius has sold Shakespeare, Darwin and advice on marriage at five cents a copy to people who had never owned a book. A good many of them have now read Marx, somewhere between How to Tie Knots and a book of riddles."
+icon = "GFX_focus_generic_red_flags"
+x = 13
+y = 1
+cost = 7
+requires = ["dsa_kns_the_legislature_counts_the_money"]
+exclusive = ["dsa_kns_landon_stays_home", "dsa_kns_cappers_weekly", "dsa_kns_the_defender"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 1
+modifier = { factor = 5 has_government = communism }
+"""
+reward = """
+add_popularity = { ideology = communism popularity = 0.05 }
+dsa_movements_boost_communism = yes
+"""
+
+[[focus]]
+id = "dsa_kns_howats_miners"
+name = "Howat's Miners"
+desc = "Alexander Howat went to jail rather than admit that Kansas could forbid a strike, and his miners walked out after him. He has since been thrown out of his own union. They still take off their hats."
+icon = "GFX_focus_CONGO_bakwanga_mine"
+x = 13
+y = 2
+requires = ["dsa_kns_the_little_blue_books"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.1 }
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_kns_the_baxter_springs_guard"
+name = "The Guard at Baxter Springs"
+desc = "The Guard was sent to the lead and zinc towns in 1934, and again in 1935. A third time, some of the Guardsmen turn out to be from there."
+icon = "GFX_focus_BRA_national_guard"
+x = 13
+y = 3
+requires = ["dsa_kns_howats_miners"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.1 }
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_kns_the_wheat_strike"
+name = "The Harvest Stops"
+desc = "Binders stand in the field with the wheat ripe around them. The threshing crews want a wage, the tenants want a lease, and the grain has about nine days to wait for an answer."
+icon = "GFX_focus_generic_strike_at_democracy1"
+x = 13
+y = 4
+requires = ["dsa_kns_the_baxter_springs_guard"]
+filters = ["POLITICAL"]
+available = "date > 1937.6.1"
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.1 }
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_kns_the_cooperative_republic"
+name = "The Kansas Cooperative Republic"
+desc = "The councils elect a publisher. His first decree is printed as a Little Blue Book, and costs a nickel."
+icon = "GFX_focus_GER_proletarian_dictatorship"
+x = 13
+y = 5
+requires = ["dsa_kns_the_wheat_strike"]
+filters = ["POLITICAL"]
+available = """
+date > 1938.1.1
+OR = {
+	has_government = communism
+	communism > 0.3
+}
+"""
+ai = 5
+reward = """
+set_politics = { ruling_party = communism elections_allowed = no }
+dsa_kns_emanuel_haldeman_julius_arrives = yes
+promote_character = dsa_kns_emanuel_haldeman_julius
+if = {
+	limit = { has_character = dsa_kns_alf_landon }
+	retire_character = dsa_kns_alf_landon
+}
+custom_effect_tooltip = dsa_tt_kns_landon_exile
+if = {
+	limit = { has_idea = dsa_kns_cash_basis_spirit }
+	remove_ideas = dsa_kns_cash_basis_spirit
+}
+add_ideas = dsa_workers_commonwealth_spirit
+"""
+
+[[focus]]
+id = "dsa_kns_every_elevator_a_coop"
+name = "Every Elevator a Co-op"
+desc = "Half of them were already. The rest are taken over by the farmers who fill them, and the old managers are kept on, because they have the keys."
+icon = "GFX_focus_generic_self_management"
+x = 13
+y = 6
+requires = ["dsa_kns_the_cooperative_republic"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = industrial_complex size > 0 } }
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+dsa_strengthen_farms = yes
+add_political_power = -25
+"""
+
+[[focus]]
+id = "dsa_kns_the_approved_catalog"
+name = "The Approved Catalog"
+desc = "A committee has gone through the publisher's list and removed four hundred titles. He is an unbeliever by profession, and has started to wonder about this too."
+icon = "GFX_focus_generic_conspiracy"
+x = 13
+y = 7
+requires = ["dsa_kns_every_elevator_a_coop"]
+filters = ["POLITICAL"]
+ai = 4
+reward = """
+add_political_power = 75
+add_stability = -0.05
+add_to_variable = { var = dsa_mv_communist_left value = 5 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ========================================== THE DUST AND THE SCHOOLHOUSE ====
+
+[[focus]]
+id = "dsa_kns_the_western_counties"
+name = "The Western Counties"
+desc = "On a Sunday in April 1935 a wall of black earth came over the plains and people thought that it was the end of the world. It was the topsoil. The question for the government is whether anyone should go on living there."
+icon = "GFX_focus_generic_land_reclamation"
+x = 20
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 12
+reward = """
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_kns_put_the_grass_back"
+name = "Put the Grass Back"
+desc = "The prairie held for ten thousand years, and the plow broke it in twenty. Buy the worst of the land, seed it, and pay the owners to watch it grow. It will take a long time and look like nothing."
+icon = "GFX_focus_generic_farmland"
+x = 18
+y = 1
+requires = ["dsa_kns_the_western_counties"]
+exclusive = ["dsa_kns_one_more_crop"]
+filters = ["STABILITY"]
+ai = 13
+reward = """
+if = {
+	limit = { has_idea = dsa_kns_the_dust_spirit }
+	remove_ideas = dsa_kns_the_dust_spirit
+}
+dsa_strengthen_farms = yes
+add_political_power = -50
+add_ideas = dsa_kns_grass_again_spirit
+"""
+
+[[focus]]
+id = "dsa_kns_one_more_crop"
+name = "One More Crop"
+desc = "If the rains come back there is a fortune in it. The big operators will plow everything to the Colorado line, with lights on the tractors. If the rains do not come back, some of it will land in Missouri."
+icon = "GFX_goal_generic_army_motorized"
+x = 22
+y = 1
+requires = ["dsa_kns_the_western_counties"]
+exclusive = ["dsa_kns_put_the_grass_back"]
+filters = ["INDUSTRY"]
+ai = 8
+reward = """
+add_political_power = 50
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = industrial_complex size > 0 } }
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_ideas = dsa_kns_one_more_crop_spirit
+"""
+
+[[focus]]
+id = "dsa_kns_the_wells_at_garden_city"
+name = "Water from Underneath"
+desc = "There is water under western Kansas, a great deal of it, and the new pumps can reach it. Nobody knows how it got there or how long it would take to do so again. An engineer raises the point, and is thanked."
+icon = "GFX_goal_generic_construction2"
+x = 22
+y = 2
+cost = 12
+requires = ["dsa_kns_one_more_crop"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 14
+reward = """
+if = {
+	limit = { has_idea = dsa_kns_the_dust_spirit }
+	remove_ideas = dsa_kns_the_dust_spirit
+}
+swap_ideas = { remove_idea = dsa_kns_one_more_crop_spirit add_idea = dsa_kns_deep_wells_spirit }
+add_political_power = -50
+"""
+
+[[focus]]
+id = "dsa_kns_a_schoolhouse_in_topeka"
+name = "A Schoolhouse in Topeka"
+desc = "A law of 1879 lets the larger Kansas cities keep Black children in separate grade schools, in a state founded to keep slavery out. A father in Topeka has asked why his daughter walks past one school to get to another. Repeal the law."
+icon = "GFX_focus_AST_no1_flying_training_school"
+x = 20
+y = 1
+requires = ["dsa_kns_the_western_counties"]
+filters = ["STABILITY", "MANPOWER"]
+ai = 12
+reward = """
+dsa_push_civil_rights = yes
+add_ideas = dsa_fair_employment_spirit
+add_stability = -0.02
+add_manpower = 1000
+"""
+
+[[focus]]
+id = "dsa_kns_what_haskell_was"
+name = "What Haskell Was"
+desc = "For fifty years children of many tribes were sent to the Haskell school at Lawrence to be made into somebody else. At least a hundred and three died there. Open the records to the families, and let their nations decide what the school should be."
+icon = "GFX_focus_AST_department_of_aboriginal_affairs"
+x = 20
+y = 2
+requires = ["dsa_kns_a_schoolhouse_in_topeka"]
+filters = ["STABILITY"]
+ai = 10
+reward = """
+dsa_push_native_sovereignty = yes
+add_stability = 0.03
+add_political_power = -25
+"""
+
+[[focus]]
+id = "dsa_kns_bone_dry"
+name = "Bone Dry"
+desc = "Kansas has been dry since 1881, long before it was fashionable and for some time after. Every bootlegger in Missouri supports the law. The government will go on enforcing it, and the voters will go on voting for it as long as they can stagger to the polls."
+icon = "GFX_focus_AFG_revive_the_1923_constitution"
+x = 24
+y = 1
+requires = ["dsa_kns_the_western_counties"]
+filters = ["STABILITY"]
+ai = 7
+reward = """
+dsa_strengthen_order = yes
+add_stability = 0.02
+"""
+
+# ============================================================== AD ASTRA ====
+
+[[focus]]
+id = "dsa_kns_the_idle_hangars"
+name = "The Idle Hangars"
+desc = "In 1929 Wichita was called the Air Capital, and nobody laughed. By 1932 its plants were almost empty. The jigs are still there, and so are the people who built them."
+icon = "GFX_focus_generic_aircraft_production"
+x = 33
+y = 4
+requires = ["dsa_reopen_the_mills"]
+filters = ["RESEARCH"]
+ai = 16
+reward = """
+add_tech_bonus = { name = dsa_kns_the_idle_hangars bonus = 0.5 uses = 1 category = air_equipment }
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_kns_trainers_by_the_hundred"
+name = "Trainers by the Hundred"
+desc = "The Stearman is a plain biplane that will put up with anything. Every new air force on the continent has pilots to train and most of them have no money. Offer terms."
+icon = "GFX_focus_AST_no1_flying_training_school"
+x = 32
+y = 5
+requires = ["dsa_kns_the_idle_hangars"]
+exclusive = ["dsa_kns_the_big_shed"]
+filters = ["INDUSTRY", "AIR_XP"]
+ai = 20
+reward = """
+if = {
+	limit = { 1197 = { is_owned_and_controlled_by = ROOT } }
+	1197 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+}
+air_experience = 20
+add_ideas = dsa_kns_wichita_trainers_spirit
+"""
+
+[[focus]]
+id = "dsa_kns_the_big_shed"
+name = "The Big Shed"
+desc = "Stearman's owners in Seattle have drawings of very large airplanes. There is no very large building anywhere near them that the enemy, whoever that is, could not reach by sea. Kansas is flat, cheap and a long way from anybody."
+icon = "GFX_goal_generic_air_bomber"
+x = 34
+y = 5
+requires = ["dsa_kns_the_idle_hangars"]
+exclusive = ["dsa_kns_trainers_by_the_hundred"]
+filters = ["INDUSTRY", "RESEARCH"]
+ai = 18
+reward = """
+if = {
+	limit = { 1197 = { is_owned_and_controlled_by = ROOT } }
+	1197 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+}
+add_tech_bonus = { name = dsa_kns_the_big_shed bonus = 1.0 uses = 1 category = tactical_bomber category = cat_strategic_bomber }
+"""
+
+[[focus]]
+id = "dsa_kns_mrs_beechs_ledger"
+name = "Mrs. Beech's Ledger"
+desc = "Walter Beech designs the airplanes. Olive Ann Beech runs the office, and decides whether there will be any more airplanes. The state should lend the money to her."
+icon = "GFX_goal_generic_air_fighter"
+x = 31
+y = 6
+requires_any = ["dsa_kns_trainers_by_the_hundred", "dsa_kns_the_big_shed"]
+filters = ["INDUSTRY"]
+ai = 22
+reward = """
+if = {
+	limit = { 1197 = { is_owned_and_controlled_by = ROOT } }
+	1197 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+}
+dsa_push_business_federation = yes
+"""
+
+[[focus]]
+id = "dsa_kns_cessnas_twin"
+name = "Mr. Wallace's Twin"
+desc = "Dwane Wallace runs Cessna, and sells airplanes one at a time. He would like to try something with two engines."
+icon = "GFX_focus_generic_air_research_boost"
+x = 35
+y = 6
+requires_any = ["dsa_kns_trainers_by_the_hundred", "dsa_kns_the_big_shed"]
+filters = ["RESEARCH", "AIR_XP"]
+ai = 9
+reward = """
+add_tech_bonus = { name = dsa_kns_cessnas_twin bonus = 0.5 uses = 1 category = light_fighter category = electronics }
+air_experience = 15
+"""
+
+[[focus]]
+id = "dsa_kns_helium_at_hugoton"
+name = "Helium at Hugoton"
+desc = "The gas field in the southwest holds the largest store of helium in the country. It lifts airships and does not burn. The Germans, who fly theirs on hydrogen, have sent a very polite letter."
+icon = "GFX_focus_generic_tungsten"
+x = 38
+y = 4
+requires = ["dsa_reopen_the_mills"]
+filters = ["RESEARCH", "INTERNATIONAL_TRADE"]
+ai = 8
+reward = """
+dsa_strengthen_standing = yes
+add_tech_bonus = { name = dsa_kns_helium_at_hugoton bonus = 0.5 uses = 1 category = synth_resources }
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_kns_the_santa_fe_shops"
+name = "The Santa Fe Shops"
+desc = "The Santa Fe has built and mended its trains at Topeka since the seventies. Its line now runs through six countries. The shops will take in other people's engines, and possibly things that look like engines and have guns."
+icon = "GFX_focus_generic_railroad"
+x = 30
+y = 6
+requires = ["dsa_industrial_expansion"]
+filters = ["INDUSTRY"]
+ai = 22
+reward = """
+if = {
+	limit = { 383 = { is_owned_and_controlled_by = ROOT } }
+	383 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+}
+if = {
+	limit = { 383 = { is_owned_and_controlled_by = ROOT } }
+	383 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+"""
+
+# ============================================== THE LEAVENWORTH DOCTRINE ====
+
+[[focus]]
+id = "dsa_kns_the_schools_of_war"
+name = "The Schools of War"
+desc = "Fort Leavenworth taught the Army's majors how to move a million men. Kansas has about three thousand. The faculty has adjusted the arithmetic and kept the maps."
+icon = "GFX_goal_generic_army_doctrines"
+x = 62
+y = 1
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["ARMY_XP"]
+ai = 14
+reward = """
+dsa_fi_open_fort_leavenworth = yes
+army_experience = 15
+"""
+
+[[focus]]
+id = "dsa_kns_lessons_for_strangers"
+name = "Lessons for Strangers"
+desc = "Take officers from any state that will send them. They will fight each other later by the same book, which should at least keep things brief."
+icon = "GFX_focus_ARG_universidad_de_buenos_aires"
+x = 61
+y = 2
+requires = ["dsa_kns_the_schools_of_war"]
+exclusive = ["dsa_kns_lessons_for_kansans"]
+filters = ["INTERNATIONAL_TRADE", "ARMY_XP"]
+ai = 11
+reward = """
+dsa_strengthen_standing = yes
+dsa_strengthen_standing = yes
+add_ideas = dsa_kns_staff_college_spirit
+"""
+
+[[focus]]
+id = "dsa_kns_lessons_for_kansans"
+name = "Lessons for Kansans"
+desc = "Every other army on the plains was taught here and remembers what it was taught. From now on they can guess. The classroom doors are shut, and there is a sentry on the library."
+icon = "GFX_focus_generic_conspiracy"
+x = 63
+y = 2
+requires = ["dsa_kns_the_schools_of_war"]
+filters = ["ARMY_XP"]
+ai = 9
+reward = """
+dsa_strengthen_training = yes
+army_experience = 20
+add_ideas = dsa_kns_closed_classroom_spirit
+"""
+
+[[focus]]
+id = "dsa_kns_the_major_from_abilene"
+name = "The Major from Abilene"
+desc = "Dwight Eisenhower graduated first in his class at Leavenworth, and has spent the ten years since writing other men's speeches. He knows how to get people who dislike each other to sit at one table. Nobody has yet asked him to."
+icon = "GFX_focus_ARG_american_allyship"
+x = 62
+y = 3
+requires_any = ["dsa_kns_lessons_for_strangers", "dsa_kns_lessons_for_kansans"]
+filters = ["ARMY_XP"]
+ai = 13
+reward = """
+add_doctrine_cost_reduction = { name = dsa_kns_the_major_from_abilene cost_reduction = 0.5 uses = 1 category = land_doctrine }
+dsa_strengthen_reserves = yes
+"""
+
+[[focus]]
+id = "dsa_kns_the_horse_at_riley"
+name = "The Horse Stays at Riley"
+desc = "The Cavalry School has taught the whole Army to ride. A horse needs no gasoline, makes no noise to speak of, and can be replaced by another horse."
+icon = "GFX_goal_generic_cavalry"
+x = 66
+y = 2
+requires = ["dsa_recruit_the_regulars"]
+exclusive = ["dsa_kns_armor_at_riley"]
+filters = ["ARMY_XP"]
+ai = 8
+reward = """
+army_experience = 25
+add_ideas = dsa_kns_cavalry_school_spirit
+"""
+
+[[focus]]
+id = "dsa_kns_armor_at_riley"
+name = "Armored Cars at Riley"
+desc = "The 2nd Cavalry has kept its hundredth birthday and been given armored cars for it. The older officers call them a fashion. Leavenworth has done the arithmetic."
+icon = "GFX_goal_generic_army_motorized"
+x = 68
+y = 2
+requires = ["dsa_recruit_the_regulars"]
+exclusive = ["dsa_kns_the_horse_at_riley"]
+filters = ["RESEARCH", "ARMY_XP"]
+ai = 13
+reward = """
+add_tech_bonus = { name = dsa_kns_armor_at_riley bonus = 1.0 uses = 2 category = armor category = motorized_equipment }
+army_experience = 10
+"""
+
+[[focus]]
+id = "dsa_kns_the_ninth_cavalry"
+name = "The Ninth Cavalry"
+desc = "The 9th Cavalry is a Black regiment with a fighting record as long as any in the service. At Fort Riley it has been kept as service troops for the school. Give it back its sabers, its machine guns and its place in the line."
+icon = "GFX_goal_generic_allies_build_infantry"
+x = 67
+y = 3
+requires_any = ["dsa_kns_the_horse_at_riley", "dsa_kns_armor_at_riley"]
+filters = ["MANPOWER"]
+ai = 12
+reward = """
+add_manpower = 2000
+dsa_push_civil_rights = yes
+dsa_strengthen_training = yes
+"""
+
+# ============================================== THE MIDDLE OF EVERYTHING ====
+
+[[focus]]
+id = "dsa_kns_the_middle_of_everything"
+name = "The Middle of Everything"
+desc = "The center of the old United States is in a field in Kansas. This used to be a thing to put on postcards. It now means a frontier on every side and other people's trains going through."
+icon = "GFX_goal_generic_political_pressure"
+x = 86
+y = 1
+cost = 5
+requires = ["dsa_a_sovereign_state"]
+filters = ["POLITICAL"]
+ai = 12
+reward = """
+add_political_power = 25
+dsa_strengthen_standing = yes
+"""
+
+[[focus]]
+id = "dsa_kns_a_wheat_pact"
+name = "A Pact of the Wheat States"
+desc = "Nebraska, Oklahoma and the Dakotas grow the same crop, and undersell each other every July. Agree on a price. The buyers have had one for years."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 85
+y = 2
+requires = ["dsa_kns_the_middle_of_everything"]
+exclusive = ["dsa_kns_an_oil_pact"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 13
+reward = """
+add_ideas = dsa_kns_wheat_pact_spirit
+every_country = {
+	limit = { OR = { tag = NEB tag = NDK tag = SDK tag = OKL } }
+	add_opinion_modifier = { target = ROOT modifier = dsa_kns_wheat_pact }
+}
+"""
+
+[[focus]]
+id = "dsa_kns_an_oil_pact"
+name = "An Oilman's Pact"
+desc = "Landon made his own money in oil, and knows that the trouble with it is that everybody pumps at once. Sit down with Tulsa and Austin and divide up the pumping."
+icon = "GFX_goal_generic_oil_refinery"
+x = 87
+y = 2
+requires = ["dsa_kns_the_middle_of_everything"]
+exclusive = ["dsa_kns_a_wheat_pact"]
+filters = ["INDUSTRY", "INTERNATIONAL_TRADE"]
+ai = 11
+reward = """
+if = {
+	limit = { 1197 = { is_owned_and_controlled_by = ROOT } }
+	1197 = { add_resource = { type = oil amount = 6 } }
+}
+every_country = {
+	limit = { OR = { tag = OKL tag = TEX tag = LOU tag = NMX } }
+	add_opinion_modifier = { target = ROOT modifier = dsa_kns_oil_pact }
+}
+"""
+
+[[focus]]
+id = "dsa_kns_the_arkansas_compact"
+name = "The Arkansas Compact"
+desc = "The Arkansas River leaves Colorado as a rumor. Kansas has been suing over it since 1902, and the court it was suing in has closed. Propose a gauge at the state line that both sides can read."
+icon = "GFX_focus_generic_treaty"
+x = 84
+y = 3
+requires = ["dsa_kns_the_middle_of_everything"]
+filters = ["INTERNATIONAL_TRADE"]
+available = """
+country_exists = CLR
+NOT = { has_war_with = CLR }
+"""
+bypass = "has_global_flag = dsa_dsp_arkansas_river_settled"
+ai = 12
+reward = """
+custom_effect_tooltip = dsa_tt_kns_offer_clr
+CLR = { country_event = { id = dsa_kns.10 days = 1 } }
+"""
+
+[[focus]]
+id = "dsa_kns_state_line_road"
+name = "State Line Road"
+desc = "Kansas City is one city with a frontier down the middle of a street. People cross it to buy bread, or, going the other way, whiskey. Offer Missouri a joint commission for the bridges, the yards and the drunks."
+icon = "GFX_focus_ARG_the_buenos_aires_conference"
+x = 88
+y = 3
+requires = ["dsa_kns_the_middle_of_everything"]
+filters = ["INTERNATIONAL_TRADE"]
+available = """
+country_exists = MSO
+NOT = { has_war_with = MSO }
+"""
+bypass = "has_global_flag = dsa_dsp_kansas_city_settled"
+ai = 12
+reward = """
+custom_effect_tooltip = dsa_tt_kns_offer_mso
+MSO = { country_event = { id = dsa_kns.13 days = 1 } }
+"""
