@@ -1,0 +1,336 @@
+# Treaty and Title (docs/design/treaty_and_title.md): the demands of First Nations, Métis and Inuit on the ten provinces. The Crown that made
+# the treaties still stands, so the argument is over who must keep them. It follows data/rights.toml's rules (a demand grows until it is
+# answered, a grant settles it, a refusal costs for a year, arrests never pay) but is a system of its own, because the provinces are
+# outside the American movements and the answer "that is Ottawa's debt" has no American equal.
+#
+# dsa_title_treaty, dsa_title_metis   how strongly the claim is pressed, 0 to 60. Starting weights: the dossier's table.
+# Flags: dsa_title_treaty_settled, dsa_title_metis_settled; dsa_title_treaty_waiting, dsa_title_metis_waiting (timed: answered for now);
+#        dsa_title_asked_ottawa (it has been passed on once); dsa_title_claims_open (the ban on raising money is gone: a grant costs
+#        half); dsa_title_left (event 40 has been put).
+
+[[startup]]
+effect = """
+if = { limit = { country_exists = BCL } BCL = { set_variable = { dsa_title_treaty = 35 } } }
+if = { limit = { country_exists = ABA } ABA = { set_variable = { dsa_title_treaty = 35 } } }
+if = { limit = { country_exists = SKW } SKW = { set_variable = { dsa_title_treaty = 35 } } }
+if = { limit = { country_exists = MNB } MNB = { set_variable = { dsa_title_treaty = 20 } } }
+if = { limit = { country_exists = ONT } ONT = { set_variable = { dsa_title_treaty = 35 } } }
+if = { limit = { country_exists = QUE } QUE = { set_variable = { dsa_title_treaty = 25 } } }
+if = { limit = { country_exists = NVS } NVS = { set_variable = { dsa_title_treaty = 25 } } }
+if = { limit = { country_exists = NBR } NBR = { set_variable = { dsa_title_treaty = 15 } } }
+if = { limit = { country_exists = PEI } PEI = { set_variable = { dsa_title_treaty = 15 } } }
+if = { limit = { country_exists = NFL } NFL = { set_variable = { dsa_title_treaty = 15 } } }
+if = { limit = { country_exists = ABA } ABA = { set_variable = { dsa_title_metis = 35 } } }
+if = { limit = { country_exists = SKW } SKW = { set_variable = { dsa_title_metis = 25 } } }
+if = { limit = { country_exists = MNB } MNB = { set_variable = { dsa_title_metis = 20 } } }
+"""
+
+[[effect]]
+id = "dsa_title_demand_treaty"
+body = """
+if = { limit = { original_tag = BCL } country_event = { id = dsa_title.1 days = 3 } }
+else_if = { limit = { original_tag = ABA } country_event = { id = dsa_title.2 days = 3 } }
+else_if = { limit = { original_tag = SKW } country_event = { id = dsa_title.3 days = 3 } }
+else_if = { limit = { original_tag = MNB } country_event = { id = dsa_title.4 days = 3 } }
+else_if = { limit = { original_tag = ONT } country_event = { id = dsa_title.5 days = 3 } }
+else_if = { limit = { original_tag = QUE } country_event = { id = dsa_title.6 days = 3 } }
+else_if = { limit = { original_tag = NVS } country_event = { id = dsa_title.7 days = 3 } }
+else_if = { limit = { original_tag = NBR } country_event = { id = dsa_title.8 days = 3 } }
+else_if = { limit = { original_tag = PEI } country_event = { id = dsa_title.9 days = 3 } }
+else_if = { limit = { original_tag = NFL } country_event = { id = dsa_title.10 days = 3 } }
+"""
+
+[[effect]]
+id = "dsa_title_demand_metis"
+body = """
+if = { limit = { original_tag = ABA } country_event = { id = dsa_title.21 days = 3 } }
+else_if = { limit = { original_tag = SKW } country_event = { id = dsa_title.22 days = 3 } }
+else_if = { limit = { original_tag = MNB } country_event = { id = dsa_title.23 days = 3 } }
+"""
+
+[[effect]]
+id = "dsa_title_send_the_bill"
+body = """
+set_country_flag = dsa_title_asked_ottawa
+set_country_flag = { flag = dsa_title_treaty_waiting value = 1 days = 60 }
+custom_effect_tooltip = dsa_title_tt_send_the_bill
+hidden_effect = {
+	if = {
+		limit = { original_tag = NFL }
+		ENG = { country_event = { id = dsa_title.31 days = 5 } }
+	}
+	else = { CAN = { country_event = { id = dsa_title.30 days = 3 } } }
+}
+"""
+
+# The province has left Canada and says that the promise stayed behind.
+[[effect]]
+id = "dsa_title_the_promise_is_dropped"
+body = """
+add_stability = -0.08
+if = { limit = { has_idea = dsa_title_treaties_kept_spirit } remove_ideas = dsa_title_treaties_kept_spirit }
+if = { limit = { has_idea = dsa_title_before_the_courts_spirit } remove_ideas = dsa_title_before_the_courts_spirit }
+if = { limit = { has_idea = dsa_title_peace_and_friendship_spirit } remove_ideas = dsa_title_peace_and_friendship_spirit }
+clr_country_flag = dsa_title_treaty_settled
+add_timed_idea = { idea = dsa_title_refused_spirit days = 365 }
+custom_effect_tooltip = dsa_title_tt_grows
+hidden_effect = {
+	add_to_variable = { dsa_title_treaty = 15 }
+	clamp_variable = { var = dsa_title_treaty min = 0 max = 60 }
+	set_country_flag = { flag = dsa_title_treaty_waiting value = 1 days = 365 }
+}
+"""
+
+[[effect]]
+id = "dsa_title_grant_treaty"
+body = """
+if = {
+	limit = { OR = { has_country_flag = dsa_title_claims_open has_country_flag = dsa_bcl_heard_the_claim } }
+	add_political_power = -40
+}
+else = { add_political_power = -80 }
+set_country_flag = dsa_title_treaty_settled
+if = { limit = { has_idea = dsa_title_refused_spirit } remove_ideas = dsa_title_refused_spirit }
+hidden_effect = { set_variable = { dsa_title_treaty = 0 } }
+"""
+
+[[effect]]
+id = "dsa_title_refuse_treaty"
+body = """
+add_stability = -0.03
+add_timed_idea = { idea = dsa_title_refused_spirit days = 365 }
+custom_effect_tooltip = dsa_title_tt_grows
+hidden_effect = {
+	add_to_variable = { dsa_title_treaty = 5 }
+	clamp_variable = { var = dsa_title_treaty min = 0 max = 60 }
+	set_country_flag = { flag = dsa_title_treaty_waiting value = 1 days = 540 }
+}
+"""
+
+[[effect]]
+id = "dsa_title_suppress_treaty"
+body = """
+add_stability = -0.08
+add_political_power = -50
+add_timed_idea = { idea = dsa_title_suppressed_spirit days = 730 }
+custom_effect_tooltip = dsa_title_tt_grows
+hidden_effect = {
+	add_to_variable = { dsa_title_treaty = 10 }
+	clamp_variable = { var = dsa_title_treaty min = 0 max = 60 }
+	set_country_flag = { flag = dsa_title_treaty_waiting value = 1 days = 730 }
+}
+"""
+
+[[effect]]
+id = "dsa_title_grant_metis"
+body = """
+if = {
+	limit = { OR = { has_country_flag = dsa_title_claims_open has_country_flag = dsa_bcl_heard_the_claim } }
+	add_political_power = -40
+}
+else = { add_political_power = -80 }
+set_country_flag = dsa_title_metis_settled
+if = { limit = { has_idea = dsa_title_metis_refused_spirit } remove_ideas = dsa_title_metis_refused_spirit }
+hidden_effect = { set_variable = { dsa_title_metis = 0 } }
+"""
+
+[[effect]]
+id = "dsa_title_refuse_metis"
+body = """
+add_stability = -0.03
+add_timed_idea = { idea = dsa_title_metis_refused_spirit days = 365 }
+custom_effect_tooltip = dsa_title_tt_grows
+hidden_effect = {
+	add_to_variable = { dsa_title_metis = 5 }
+	clamp_variable = { var = dsa_title_metis min = 0 max = 60 }
+	set_country_flag = { flag = dsa_title_metis_waiting value = 1 days = 540 }
+}
+"""
+
+[[effect]]
+id = "dsa_title_suppress_metis"
+body = """
+add_stability = -0.08
+add_political_power = -50
+add_timed_idea = { idea = dsa_title_suppressed_spirit days = 730 }
+custom_effect_tooltip = dsa_title_tt_grows
+hidden_effect = {
+	add_to_variable = { dsa_title_metis = 10 }
+	clamp_variable = { var = dsa_title_metis min = 0 max = 60 }
+	set_country_flag = { flag = dsa_title_metis_waiting value = 1 days = 730 }
+}
+"""
+
+[[monthly]]
+tag = "PROVINCES"
+effect = """
+if = {
+	limit = { NOT = { has_country_flag = dsa_title_treaty_settled } check_variable = { dsa_title_treaty > 0 } }
+	add_to_variable = { dsa_title_treaty = 0.5 }
+	clamp_variable = { var = dsa_title_treaty min = 0 max = 60 }
+	if = {
+		limit = { check_variable = { dsa_title_treaty > 24 } date > 1936.3.1 NOT = { has_country_flag = dsa_title_treaty_waiting } }
+		random = {
+			chance = 10
+			set_country_flag = { flag = dsa_title_treaty_waiting value = 1 days = 60 }
+			dsa_title_demand_treaty = yes
+		}
+	}
+}
+if = {
+	limit = { has_country_flag = dsa_ca_walked_out NOT = { has_country_flag = dsa_title_left } }
+	set_country_flag = dsa_title_left
+	country_event = { id = dsa_title.40 days = 10 }
+}
+"""
+
+[[monthly]]
+tag = ["ABA", "SKW", "MNB"]
+effect = """
+if = {
+	limit = { NOT = { has_country_flag = dsa_title_metis_settled } check_variable = { dsa_title_metis > 0 } }
+	add_to_variable = { dsa_title_metis = 0.5 }
+	clamp_variable = { var = dsa_title_metis min = 0 max = 60 }
+	if = {
+		limit = { check_variable = { dsa_title_metis > 24 } date > 1936.3.1 NOT = { has_country_flag = dsa_title_metis_waiting } }
+		random = {
+			chance = 10
+			set_country_flag = { flag = dsa_title_metis_waiting value = 1 days = 60 }
+			dsa_title_demand_metis = yes
+		}
+	}
+}
+"""
+
+# ------------------------------------------------ what a province can change without being asked ----
+
+[[category]]
+id = "dsa_title_category"
+tag = ["ONT", "QUE", "ABA", "SKW", "MNB", "BCL", "NVS", "NBR", "PEI"]
+name = "Treaty and Title"
+desc = "First Nations here live under an act of Ottawa's that forbids them to raise money for a land claim, forbids their ceremonies, sends their children away to school and charges them their legal status for a vote. Ottawa wrote it. With Confederation suspended, nobody but us is left to enforce it here.\\n\\nThe claim of the nations is pressed at §Y[?dsa_title_treaty|0]§! of 60. From 25 it will be brought to us. A promise kept is settled for good."
+icon = "GFX_decision_category_generic_political_actions"
+
+[[category]]
+id = "dsa_title_metis_category"
+tag = ["ABA", "SKW", "MNB"]
+name = "Land for the Métis"
+desc = "The act does not cover the Métis, and neither does anything else. They were given paper for their land, and other people have the land. Their claim is pressed at §Y[?dsa_title_metis|0]§! of 60, and from 25 their associations will bring it to us."
+icon = "GFX_decision_category_generic_political_actions"
+
+[[decision]]
+category = "dsa_title_category"
+id = "dsa_title_open_the_claims"
+name = "End the Ban on Raising Money for a Claim"
+desc = "Since 1927 anyone who collects money for a land claim has risked a fine or jail, and so has the lawyer. End it. The claims will come faster and be better argued, and they will cost less to settle, since both sides will have read the papers."
+icon = "generic_political_discourse"
+cost = 25
+once = true
+available = "NOT = { has_government = fascism }"
+effect = """
+set_country_flag = dsa_title_claims_open
+add_stability = 0.01
+custom_effect_tooltip = dsa_title_tt_claims_open
+hidden_effect = {
+	add_to_variable = { dsa_title_treaty = 5 }
+	clamp_variable = { var = dsa_title_treaty min = 0 max = 60 }
+}
+"""
+ai = """
+base = 0
+modifier = { add = 4 has_government = communism }
+modifier = { add = 2 has_country_flag = dsa_title_treaty_settled has_country_flag = dsa_ca_signed }
+modifier = { add = 3 has_country_flag = dsa_bcl_ccf_governs }
+"""
+
+[[decision]]
+category = "dsa_title_category"
+id = "dsa_title_lift_the_ceremonies_ban"
+name = "Lift the Ban on Ceremonies"
+desc = "People have gone to prison in this country for giving presents. The ban did not end anything. It only meant that somebody had to watch the road. Strike it out, and give back what was taken."
+icon = "generic_political_discourse"
+cost = 25
+once = true
+available = "NOT = { has_government = fascism }"
+effect = """
+add_stability = 0.02
+"""
+ai = """
+base = 0
+modifier = { add = 4 has_government = communism }
+modifier = { add = 2 has_country_flag = dsa_title_treaty_settled has_country_flag = dsa_ca_signed }
+modifier = { add = 3 has_country_flag = dsa_bcl_ccf_governs }
+"""
+
+[[decision]]
+category = "dsa_title_category"
+id = "dsa_title_children_at_home"
+name = "Close the Boarding Schools"
+desc = "The boarding schools have their own graveyards. The churches run them and the government pays by the child. Close them, open schools that children can walk to, and find out what became of the ones who did not come home. The bishops will object, and so will the treasurer."
+icon = "generic_political_discourse"
+cost = 75
+once = true
+visible = "NOT = { original_tag = NBR } NOT = { original_tag = PEI }"
+available = "NOT = { has_government = fascism }"
+effect = """
+add_cic = -100
+add_ideas = dsa_title_children_at_home_spirit
+"""
+ai = """
+base = 0
+modifier = { add = 4 has_government = communism }
+modifier = { add = 2 has_country_flag = dsa_title_treaty_settled has_country_flag = dsa_ca_signed }
+modifier = { add = 3 has_country_flag = dsa_bcl_ccf_governs }
+"""
+
+[[decision]]
+category = "dsa_title_category"
+id = "dsa_title_vote_without_a_price"
+name = "A Vote without a Price"
+desc = "A First Nations man on a reserve may have the vote if he gives up his legal status, and his wife's, and his children's. Few have thought it a bargain. Give the vote, and leave the rest alone."
+icon = "generic_political_discourse"
+cost = 50
+once = true
+visible = "NOT = { original_tag = NVS }"
+available = "NOT = { has_government = fascism }"
+effect = """
+add_stability = -0.02
+add_ideas = dsa_title_vote_without_a_price_spirit
+"""
+ai = """
+base = 0
+modifier = { add = 4 has_government = communism }
+modifier = { add = 2 has_country_flag = dsa_title_treaty_settled has_country_flag = dsa_ca_signed }
+modifier = { add = 3 has_country_flag = dsa_bcl_ccf_governs }
+"""
+
+[[decision]]
+category = "dsa_title_metis_category"
+id = "dsa_title_meet_the_associations"
+name = "Meet the M\u00e9tis Associations"
+desc = "Go to them. Hold the meeting in their hall, and let them write the minutes. It commits us to nothing except having been there, which will be remembered."
+icon = "generic_political_discourse"
+cost = 30
+once = true
+available = "NOT = { has_government = fascism } NOT = { has_country_flag = dsa_title_metis_settled } NOT = { has_country_flag = dsa_title_metis_waiting } date > 1936.4.1"
+effect = """
+add_stability = 0.01
+custom_effect_tooltip = dsa_title_tt_metis_soon
+hidden_effect = {
+	set_country_flag = { flag = dsa_title_metis_waiting value = 1 days = 60 }
+	dsa_title_demand_metis = yes
+}
+"""
+ai = """
+base = 0
+modifier = { add = 4 has_government = communism }
+modifier = { add = 2 has_country_flag = dsa_title_treaty_settled has_country_flag = dsa_ca_signed }
+modifier = { add = 3 has_country_flag = dsa_bcl_ccf_governs }
+"""
+
+[loc]
+dsa_title_tt_grows = "The claim does not go away. It will be brought again, and §Rharder§!."
+dsa_title_tt_send_the_bill = "The government that made the promise is asked to pay for it, and may refuse. This can be tried §Yonce§!."
+dsa_title_tt_ottawa_pays = "§Y5 million dollars§! leaves the vault."
+dsa_title_tt_claims_open = "The nations' claim is pressed §Yharder§!. Settling it will cost §Ghalf§! the political power."
+dsa_title_tt_metis_soon = "Their claim will be brought to us §Yat once§!."

@@ -1,0 +1,1534 @@
+# The British Columbia focus tree. Design, sources and what is invented: docs/design/BCL_tree.md, citing
+# docs/research/ca/british_columbia.md. Rules: docs/design/canada_shared.md section 6 and docs/standards.md.
+#
+# The province sells to four customers, and each one makes another nervous (data/world/BCL.toml). The politics decide who does
+# the selling; One Flag on the Coast, at the end of the customers' branch, decides who is sold to. x only orders the focuses.
+
+[tree]
+layout = "stacked"
+id = "dsa_bcl_tree"
+tag = "BCL"
+initial = "dsa_bcl_work_and_wages"
+hide = []
+
+[[include]]
+root = "dsa_ca_the_provincial_books"
+dx = 60
+
+[[include]]
+root = "dsa_ca_the_military_district"
+dx = 130
+
+[[include]]
+root = "dsa_ca_the_ottawa_question"
+dx = 150
+
+[opinion]
+dsa_bcl_scapegoats_op = -60
+dsa_bcl_commonwealth_op = 25
+dsa_bcl_plan_for_war_op = -30
+
+[loc]
+dsa_bcl_scapegoats_op = "The council in Victoria"
+dsa_bcl_commonwealth_op = "A commonwealth from coast to coast"
+dsa_bcl_plan_for_war_op = "Read Scheme No. 1"
+dsa_bcl_ccf_party = "CCF"
+dsa_bcl_ccf_party_long = "Co-operative Commonwealth Federation (British Columbia Section)"
+dsa_bcl_tt_deal_tokyo = "§YTokyo§! warms to us by §G10§!. §YLondon§! cools by §R5§!, and so does §YCalifornia§! unless it sells Japan oil itself."
+dsa_bcl_tt_deal_crown = "§YLondon§! warms to us by §G10§!. §YTokyo§! and §YOlympia§! cool by §R5§! each."
+dsa_bcl_tt_deal_california = "§YCalifornia§! warms to us by §G10§!. §YLondon§! and §YOlympia§! cool by §R5§! each."
+dsa_bcl_tt_deal_olympia = "§YOlympia§! warms to us by §G10§!. §YTokyo§! and §YCalifornia§! cool by §R5§! each."
+dsa_bcl_tt_lose_tokyo = "§YTokyo§! cools toward us by §R10§!."
+dsa_bcl_tt_lose_crown = "§YLondon§! cools toward us by §R10§!."
+dsa_bcl_tt_lose_california = "§YCalifornia§! cools toward us by §R10§!."
+dsa_bcl_tt_lose_olympia = "§YOlympia§! cools toward us by §R10§!."
+dsa_bcl_tt_envoy = "The customer who trusts us least warms to us by §G10§!. Nobody else minds."
+dsa_bcl_tt_embargo = "Nothing more is sold to Japan. The §YYokohama§! contract cannot be signed again."
+dsa_bcl_tt_vote_easier = "§YThe Vote for All§! will cost us §Gless§!."
+dsa_bcl_tt_takes_yukon = "The §YYukon§! becomes ours, as Ottawa has agreed."
+dsa_bcl_tt_yukon_seats = "Its people get seats in our legislature."
+dsa_bcl_tt_ask_ottawa = "Ottawa is asked for the §YYukon§!, and may say no. If it agrees, one small school will still have to be settled."
+dsa_bcl_tt_ask_alaska = "Alaska is asked to meet us at the border. If it agrees, a road is built across the north."
+dsa_bcl_tt_ask_washington = "Washington state is asked, and may say no."
+dsa_bcl_tt_election = "The province votes on a §YCCF government§!."
+dsa_bcl_tt_line = "Moscow has instructions for us."
+dsa_bcl_tt_flag_crown = "§YLondon§! will settle at §G75§!, §YTokyo§! at §R20§! and the others at §Y35§!."
+dsa_bcl_tt_flag_tokyo = "§YTokyo§! will settle at §G75§!, §YLondon§! at §R20§! and the others at §Y30§!."
+dsa_bcl_tt_flag_shore = "§YCalifornia§! and §YOlympia§! will settle at §G65§!, §YLondon§! at §R30§! and §YTokyo§! at §R20§!."
+dsa_bcl_tt_flag_open = "Every customer will settle at §Y50§!. None of them will ever sign a contract out of love."
+dsa_bcl_tt_title = "The land question is opened. §YTreaty and Title§! will be easier to answer honestly."
+
+# ---- The crisis: the docks and the camps ----
+
+[[focus]]
+id = "dsa_bcl_work_and_wages"
+name = "Work and Wages"
+desc = "The relief camp strikers chanted it in the streets of Vancouver last spring. It is a modest slogan, and nobody in the west has yet managed to provide both halves of it. Everybody who wants to govern here has started using it."
+icon = "GFX_focus_generic_workers"
+x = 20
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_bcl_after_ballantyne"
+name = "After Ballantyne Pier"
+desc = "Last June about a thousand dockers marched to Ballantyne Pier behind a Union Jack. The police met them with clubs and gas, and sixty people were hurt. The strike was lost on December 9. The ships are loading again, and the men who used to load them are standing across the road."
+icon = "GFX_focus_generic_workers"
+x = 16
+y = 1
+cost = 5
+requires = ["dsa_bcl_work_and_wages"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 20
+reward = """
+add_political_power = 25
+add_stability = 0.02
+"""
+
+[[focus]]
+id = "dsa_bcl_a_union_hiring_hall"
+name = "A Union Hiring Hall"
+desc = "The dockers wanted one thing: to run the hall where men are picked for work. Give them the hall. The Shipping Federation says that it will ruin the port. It said the same about the tea break."
+icon = "GFX_focus_generic_self_management"
+x = 14
+y = 2
+cost = 5
+requires = ["dsa_bcl_after_ballantyne"]
+exclusive = ["dsa_bcl_the_federations_list"]
+filters = ["POLITICAL", "STABILITY"]
+ai_raw = """
+base = 14
+modifier = { factor = 0 has_government = fascism }
+"""
+reward = """
+add_ideas = dsa_bcl_hiring_hall_spirit
+if = { limit = { country_exists = WSH } dsa_bcl_deal_olympia = yes }
+"""
+
+[[focus]]
+id = "dsa_bcl_the_federations_list"
+name = "The Federation's List"
+desc = "The Shipping Federation keeps a list of men who will not be hired. It offers to go on keeping it, at its own expense, and to have every ship out on time. A man on the list may still work in this province, provided that he does not need to eat near the sea."
+icon = "GFX_focus_generic_concessions"
+x = 18
+y = 2
+cost = 5
+requires = ["dsa_bcl_after_ballantyne"]
+exclusive = ["dsa_bcl_a_union_hiring_hall"]
+filters = ["POLITICAL", "INDUSTRY"]
+ai = 6
+reward = """
+add_ideas = dsa_bcl_federations_list_spirit
+add_political_power = 50
+add_popularity = { ideology = communism popularity = 0.03 }
+"""
+
+[[focus]]
+id = "dsa_bcl_close_the_camps"
+name = "Close the Camps"
+desc = "Of the country's 144 relief camp projects, 53 are in this province. They pay twenty cents a day. The army ran them and the men walked out of them. Lock the gates, and offer whoever is left a wage and the choice of where to earn it."
+icon = "GFX_focus_generic_welfare"
+x = 22
+y = 1
+cost = 5
+requires = ["dsa_bcl_work_and_wages"]
+filters = ["STABILITY"]
+ai = 20
+reward = """
+add_stability = 0.04
+dsa_ca_strengthen_camps = yes
+dsa_ca_strengthen_relief = yes
+"""
+
+[[focus]]
+id = "dsa_bcl_the_fraser_bridge"
+name = "The Fraser Bridge"
+desc = "New Westminster has wanted a new bridge for years. It will take steel, cement and several thousand men who would otherwise be on the train to Vancouver. The premier has let it be known that he does not insist on its being named after him."
+icon = "GFX_focus_generic_road_investment"
+x = 22
+y = 2
+requires = ["dsa_bcl_close_the_camps"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 12
+reward = """
+473 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+add_stability = 0.02
+dsa_ca_strengthen_works = yes
+"""
+
+# ---- Pattullo and the Liberals ----
+
+[[focus]]
+id = "dsa_bcl_socialized_capitalism"
+name = "Socialized Capitalism"
+desc = "Mr. Pattullo means to save capitalism by spending money on it. The capitalists are not sure that they want to be saved. The socialists are quite sure that they do not want them to be."
+icon = "GFX_goal_generic_national_unity"
+x = 2
+y = 1
+cost = 5
+requires = ["dsa_bcl_work_and_wages"]
+exclusive = ["dsa_bcl_the_second_party", "dsa_bcl_the_kidd_report", "dsa_bcl_the_trek_turns_round", "dsa_bcl_broadsides_on_hastings_street"]
+filters = ["POLITICAL"]
+available = """
+has_government = democratic
+"""
+ai_raw = """
+base = 30
+modifier = { factor = 0 NOT = { has_government = democratic } }
+"""
+reward = """
+add_political_power = 75
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_bcl_special_powers"
+name = "Special Powers"
+desc = "The legislature gave the premier power in 1934 to act without it. He has found that government by order in council is quick and quiet, and he sees now why others have enjoyed it. The act has an end date. He should keep looking at it."
+icon = "GFX_focus_generic_court"
+x = 2
+y = 2
+requires = ["dsa_bcl_socialized_capitalism"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_political_power = 100
+add_stability = -0.02
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_bcl_harts_ledger"
+name = "Mr. Hart's Ledger"
+desc = "John Hart is minister of finance. He came from Ireland, he is patient, and he writes small. Ottawa has lent the province $27 million for relief, and he can say how much of it was spent on relief."
+icon = "GFX_focus_generic_currency_reforms"
+x = 0
+y = 3
+requires = ["dsa_bcl_special_powers"]
+filters = ["INDUSTRY", "POLITICAL"]
+ai = 8
+reward = """
+add_cic = 300
+dsa_ca_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_bcl_press_on_with_health"
+name = "Press On with Health"
+desc = "The health insurance bill has passed. The doctors say that they will not work under it. Tell them that the province will hire doctors who will, and find out who blinks."
+icon = "GFX_focus_generic_welfare"
+x = 3
+y = 3
+requires = ["dsa_bcl_special_powers"]
+exclusive = ["dsa_bcl_leave_it_on_the_books"]
+filters = ["STABILITY", "POLITICAL"]
+ai = 5
+reward = """
+add_ideas = dsa_bcl_health_insurance_spirit
+add_political_power = -100
+"""
+
+[[focus]]
+id = "dsa_bcl_leave_it_on_the_books"
+name = "Leave It on the Books"
+desc = "The health insurance act is a good act. Voters like it, doctors hate it, and it may be left exactly where it is, passed and never begun, for as long as anybody cares to be proud of it."
+icon = "GFX_goal_generic_political_pressure"
+x = 6
+y = 3
+requires = ["dsa_bcl_special_powers"]
+exclusive = ["dsa_bcl_press_on_with_health"]
+filters = ["POLITICAL"]
+ai = 9
+reward = """
+add_political_power = 120
+add_stability = -0.02
+"""
+
+[[focus]]
+id = "dsa_bcl_second_term"
+name = "A Second Term"
+desc = "The posters say what they said in 1933, with the paint freshened. The premier has a bridge to open and a map of the north that he unrolls at every meeting, whether or not there is a table."
+icon = "GFX_focus_generic_vote"
+x = 3
+y = 4
+requires_any = ["dsa_bcl_press_on_with_health", "dsa_bcl_leave_it_on_the_books"]
+filters = ["POLITICAL"]
+available = """
+has_government = democratic
+date > 1937.6.1
+"""
+ai = 10
+reward = """
+add_political_power = 75
+add_popularity = { ideology = democratic popularity = 0.05 }
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_bcl_no_to_a_coalition"
+name = "No to a Coalition"
+desc = "The Conservatives would like to share the government, so as to keep the CCF out of it. Mr. Pattullo refused them in 1932 and again in 1933. They have come back with better chairs. He is going to refuse them again."
+icon = "GFX_focus_generic_commission"
+x = 1
+y = 5
+requires = ["dsa_bcl_second_term"]
+exclusive = ["dsa_bcl_hart_takes_over"]
+filters = ["POLITICAL"]
+available = """
+has_government = democratic
+date > 1939.6.1
+"""
+ai = 3
+reward = """
+add_ideas = dsa_bcl_no_coalition_spirit
+"""
+
+[[focus]]
+id = "dsa_bcl_hart_takes_over"
+name = "Mr. Hart Takes Over"
+desc = "The caucus met without the premier, which should have told him something. Mr. Hart will form a government with the Conservatives. He was the last to agree to it, and the first to have a list of ministers in his pocket."
+icon = "GFX_focus_generic_election"
+x = 5
+y = 5
+requires = ["dsa_bcl_second_term"]
+exclusive = ["dsa_bcl_no_to_a_coalition"]
+filters = ["POLITICAL", "STABILITY"]
+available = """
+has_government = democratic
+date > 1939.6.1
+"""
+ai = 6
+reward = """
+promote_character = dsa_bcl_john_hart
+add_ideas = dsa_bcl_coalition_spirit
+"""
+
+# ---- The CCF ----
+
+[[focus]]
+id = "dsa_bcl_the_second_party"
+name = "The Second Party"
+desc = "In 1933 the CCF fought its first election here and got nearly a third of the vote and seven seats. It is the official opposition. It contains a clergyman, a Marxist, the Marxist's son and several people who joined for the picnics."
+icon = "GFX_focus_generic_workers"
+x = 10
+y = 1
+cost = 5
+requires = ["dsa_bcl_work_and_wages"]
+exclusive = ["dsa_bcl_socialized_capitalism", "dsa_bcl_the_kidd_report", "dsa_bcl_the_trek_turns_round", "dsa_bcl_broadsides_on_hastings_street"]
+filters = ["POLITICAL"]
+available = """
+has_government = democratic
+"""
+ai_raw = """
+base = 5
+modifier = { factor = 0 NOT = { has_government = democratic } }
+"""
+reward = """
+add_popularity = { ideology = democratic popularity = 0.05 }
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_bcl_connells_sermon"
+name = "Connell's Sermon"
+desc = "Robert Connell thinks that socialism is the Sermon on the Mount with a budget. He would frighten nobody, and he would like the party's platform to stop frightening people as well. Half the party thinks that this is the trouble with him."
+icon = "GFX_goal_generic_neutrality_focus"
+x = 9
+y = 2
+requires = ["dsa_bcl_the_second_party"]
+exclusive = ["dsa_bcl_winchs_platform"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 4
+reward = """
+add_ideas = dsa_bcl_sermon_spirit
+"""
+
+[[focus]]
+id = "dsa_bcl_winchs_platform"
+name = "Winch's Platform"
+desc = "Ernest Winch is a Marxist and his son Harold is an electrician. They want the whole platform, in order, beginning on Monday. The banks have asked which Monday."
+icon = "GFX_focus_generic_communist_industry"
+x = 12
+y = 2
+requires = ["dsa_bcl_the_second_party"]
+exclusive = ["dsa_bcl_connells_sermon"]
+filters = ["POLITICAL", "INDUSTRY"]
+ai = 6
+reward = """
+add_ideas = dsa_bcl_platform_spirit
+add_popularity = { ideology = communism popularity = 0.02 }
+"""
+
+[[focus]]
+id = "dsa_bcl_seven_become_forty"
+name = "The Seven Become Forty"
+desc = "There are seven of them, and the House has forty-seven seats. Canvass the logging camps, the smelter town, the canneries and the back streets of Vancouver East. There is no short way to do this, and the party has a resolution against looking for one."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 10
+y = 3
+requires_any = ["dsa_bcl_connells_sermon", "dsa_bcl_winchs_platform"]
+filters = ["POLITICAL"]
+available = """
+has_government = democratic
+date > 1937.5.1
+"""
+ai = 10
+reward = """
+custom_effect_tooltip = dsa_bcl_tt_election
+hidden_effect = { country_event = { id = dsa_bcl.18 days = 1 } }
+"""
+
+[[focus]]
+id = "dsa_bcl_a_planning_board"
+name = "A Planning Board"
+desc = "Seven economists, a forester and a man who has run a sawmill. The board will decide what the province needs and in what order. The man who has run a sawmill has asked for the order to be written down."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 9
+y = 4
+requires = ["dsa_bcl_seven_become_forty"]
+filters = ["INDUSTRY"]
+available = """
+has_country_flag = dsa_bcl_ccf_governs
+has_government = democratic
+"""
+ai = 10
+reward = """
+add_ideas = dsa_bcl_planning_board_spirit
+"""
+
+[[focus]]
+id = "dsa_bcl_open_company_towns"
+name = "Open the Company Towns"
+desc = "There are towns here where the company owns the houses, the shop, the hall and the road out. A union organizer needs a pass, and so does a visiting aunt. Take down the gate."
+icon = "GFX_focus_generic_low_cost_housing"
+x = 12
+y = 4
+requires = ["dsa_bcl_seven_become_forty"]
+filters = ["STABILITY", "INTERNAL_AFFAIRS"]
+available = """
+has_country_flag = dsa_bcl_ccf_governs
+has_government = democratic
+"""
+ai = 9
+reward = """
+add_stability = 0.05
+add_political_power = -25
+set_country_flag = dsa_bcl_gates_open
+dsa_ca_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_bcl_no_copper_for_bombs"
+name = "No Copper for Bombs"
+desc = "All of Copper Mountain's concentrate goes to one customer, and that customer is using it. The dockers will not load it, the students will not let the trucks past, and the government can now stop pretending that this is a question about traffic."
+icon = "GFX_focus_ARG_defense_and_democracy"
+x = 9
+y = 5
+requires = ["dsa_bcl_a_planning_board"]
+filters = ["POLITICAL", "INTERNATIONAL_TRADE"]
+available = """
+has_country_flag = dsa_bcl_ccf_governs
+has_government = democratic
+NOT = { has_country_flag = dsa_bcl_flag_tokyo }
+"""
+ai = 5
+reward = """
+custom_effect_tooltip = dsa_bcl_tt_embargo
+hidden_effect = { set_country_flag = dsa_bcl_embargo }
+if = { limit = { has_idea = dsa_bcl_yokohama_contract_spirit } remove_ideas = dsa_bcl_yokohama_contract_spirit }
+dsa_bcl_lose_tokyo = yes
+dsa_bcl_lose_tokyo = yes
+add_stability = 0.05
+dsa_bcl_china_is_grateful = yes
+"""
+
+[[focus]]
+id = "dsa_bcl_a_commonwealth_coast_to_coast"
+name = "A Commonwealth Coast to Coast"
+desc = "The CCF was founded in Calgary and wrote its manifesto in Regina, so it has always been a party with train fares. Write to its people in Saskatchewan and Manitoba. If Confederation is to be put together again, somebody should bring a plan."
+icon = "GFX_goal_generic_major_alliance"
+x = 12
+y = 5
+requires_any = ["dsa_bcl_a_planning_board", "dsa_bcl_open_company_towns"]
+filters = ["POLITICAL", "INTERNATIONAL_TRADE"]
+available = """
+has_country_flag = dsa_bcl_ccf_governs
+has_government = democratic
+"""
+ai = 6
+reward = """
+add_political_power = 50
+if = { limit = { country_exists = SKW } SKW = { add_opinion_modifier = { target = ROOT modifier = dsa_bcl_commonwealth_op } } }
+if = { limit = { country_exists = MNB } MNB = { add_opinion_modifier = { target = ROOT modifier = dsa_bcl_commonwealth_op } } }
+if = { limit = { is_subject_of = CAN } dsa_ca_raise_standing = yes }
+"""
+
+# ---- Government without parties ----
+
+[[focus]]
+id = "dsa_bcl_the_kidd_report"
+name = "The Kidd Report"
+desc = "In 1932 a committee of businessmen told the government to spend less, elect fewer members and do without parties. The government thanked them and lost the next election. The report is still in print, and its authors still have offices."
+icon = "GFX_focus_generic_commission"
+x = 28
+y = 1
+cost = 5
+requires = ["dsa_bcl_work_and_wages"]
+exclusive = ["dsa_bcl_socialized_capitalism", "dsa_bcl_the_second_party", "dsa_bcl_the_trek_turns_round", "dsa_bcl_broadsides_on_hastings_street"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = democratic has_government = neutrality }
+"""
+ai_raw = """
+base = 2
+modifier = { add = 40 has_government = neutrality }
+"""
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.15 }
+add_political_power = 50
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_bcl_union_government"
+name = "Union Government"
+desc = "Rolf Bruhn, who ranches and cuts lumber at Salmon Arm, thinks that parties are a way for men to avoid agreeing with each other. He will lead a cabinet without any. It is an emergency, he says. He has not been asked how long an emergency lasts, and it is a pity."
+icon = "GFX_focus_generic_conspiracy"
+x = 28
+y = 2
+requires = ["dsa_bcl_the_kidd_report"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = neutrality neutrality > 0.20 }
+"""
+ai = 5
+reward = """
+set_politics = { ruling_party = neutrality elections_allowed = no }
+promote_character = dsa_bcl_rolf_bruhn
+add_ideas = dsa_bcl_union_government_spirit
+if = { limit = { is_subject_of = CAN } dsa_ca_lower_standing = yes }
+"""
+
+[[focus]]
+id = "dsa_bcl_seats_abolished"
+name = "Seats Abolished"
+desc = "The House has forty-seven members and the emergency needs perhaps twenty-eight. The nineteen seats chosen are mostly in places that vote for the wrong people. This is explained as arithmetic."
+icon = "GFX_focus_generic_annex_country"
+x = 26
+y = 3
+requires = ["dsa_bcl_union_government"]
+filters = ["POLITICAL"]
+available = """
+has_government = neutrality
+"""
+ai = 4
+reward = """
+add_political_power = 150
+add_cic = 150
+add_stability = -0.05
+add_popularity = { ideology = communism popularity = 0.03 }
+"""
+
+[[focus]]
+id = "dsa_bcl_the_federations_peace"
+name = "The Federation's Peace"
+desc = "The Shipping Federation will keep order on the docks, and the province will keep the police out of its way. There has not been a strike since. There has not been a meeting either."
+icon = "GFX_focus_generic_concessions"
+x = 30
+y = 3
+requires = ["dsa_bcl_union_government"]
+filters = ["INDUSTRY", "POLITICAL"]
+available = """
+has_government = neutrality
+"""
+ai = 4
+reward = """
+dsa_ca_strengthen_government = yes
+add_cic = 200
+add_stability = -0.04
+if = { limit = { country_exists = WSH } dsa_bcl_lose_olympia = yes }
+"""
+
+[[focus]]
+id = "dsa_bcl_the_company_province"
+name = "The Company Province"
+desc = "Trail, the mills and the canneries now send a man each to advise the cabinet. The cabinet has begun to send a man to advise them. Orders are up, wages are not, and the minutes are kept in a private safe."
+icon = "GFX_goal_generic_construct_civ_factory"
+x = 28
+y = 4
+requires_any = ["dsa_bcl_seats_abolished", "dsa_bcl_the_federations_peace"]
+filters = ["INDUSTRY"]
+available = """
+has_government = neutrality
+"""
+ai = 4
+reward = """
+every_owned_state = {
+	limit = { is_controlled_by = ROOT OR = { state = 1241 state = 473 } }
+	add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+}
+add_political_power = 50
+add_stability = -0.04
+"""
+
+[[focus]]
+id = "dsa_bcl_back_to_politics"
+name = "Back to Politics"
+desc = "It turns out that when parties are abolished people go on disagreeing, and that they now do it in the cabinet. Call an election. Mr. Bruhn has said that he would quite like to go home."
+icon = "GFX_focus_generic_election"
+x = 32
+y = 4
+cost = 5
+requires = ["dsa_bcl_union_government"]
+filters = ["POLITICAL", "STABILITY"]
+available = """
+has_government = neutrality
+"""
+ai_raw = """
+base = 3
+modifier = { factor = 5 has_stability < 0.40 }
+"""
+reward = """
+set_politics = { ruling_party = democratic elections_allowed = yes }
+promote_character = dsa_bcl_duff_pattullo
+add_popularity = { ideology = democratic popularity = 0.25 }
+if = { limit = { has_idea = dsa_bcl_union_government_spirit } remove_ideas = dsa_bcl_union_government_spirit }
+add_stability = 0.08
+if = { limit = { is_subject_of = CAN } dsa_ca_raise_standing = yes }
+"""
+
+# ---- The workers' republic ----
+
+[[focus]]
+id = "dsa_bcl_the_trek_turns_round"
+name = "The Trek Turns Round"
+desc = "They left on the boxcars last June to put their case to Ottawa, and were stopped at Regina by the police. Arthur Evans has brought a good many of them back to where they started. They know now how to feed a crowd that is moving, which is more than the government does."
+icon = "GFX_focus_generic_railroad"
+x = 38
+y = 1
+cost = 5
+requires = ["dsa_bcl_work_and_wages"]
+exclusive = ["dsa_bcl_socialized_capitalism", "dsa_bcl_the_second_party", "dsa_bcl_the_kidd_report", "dsa_bcl_broadsides_on_hastings_street"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = communism communism > 0.07 }
+"""
+ai_raw = """
+base = 1
+modifier = { add = 60 has_government = communism }
+"""
+reward = """
+add_popularity = { ideology = communism popularity = 0.12 }
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_bcl_equal_pay_for_equal_work"
+name = "Equal Pay for Equal Work"
+desc = "At Fraser Mills in 1931 white, Chinese, Japanese and South Asian workers struck together and asked for one wage for one job. Other unions would not sit with them. Print the demand again, and this time let whoever is in the room vote on it."
+icon = "GFX_focus_generic_workers"
+x = 36
+y = 2
+requires = ["dsa_bcl_the_trek_turns_round"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 10
+reward = """
+add_ideas = dsa_bcl_equal_pay_spirit
+add_popularity = { ideology = communism popularity = 0.12 }
+add_political_power = -25
+"""
+
+[[focus]]
+id = "dsa_bcl_one_big_waterfront"
+name = "One Big Waterfront"
+desc = "From Prince Rupert to San Pedro the men who load ships have the same bosses, the same backs and lately the same newspaper. The docks have stopped. The legislature has been told that it may go on sitting for as long as the coal lasts. By evening Slim Evans is in the premier's office, looking for an ashtray."
+icon = "GFX_focus_generic_communist"
+x = 38
+y = 3
+requires = ["dsa_bcl_equal_pay_for_equal_work"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = communism communism > 0.30 }
+"""
+ai = 10
+reward = """
+set_politics = { ruling_party = communism elections_allowed = no }
+promote_character = dsa_bcl_slim_evans
+add_ideas = dsa_bcl_republic_of_the_pacific_spirit
+if = { limit = { country_exists = WSH } dsa_bcl_deal_olympia = yes }
+dsa_bcl_lose_crown = yes
+if = { limit = { is_subject_of = CAN } dsa_ca_lower_standing = yes }
+"""
+
+[[focus]]
+id = "dsa_bcl_the_mills_occupied"
+name = "The Mills Occupied"
+desc = "The mills belong to the people who work in them, as of Tuesday. Output fell by a third in the first week, because the only man who understood the head saw had taken his notebook to Bellingham. A boy of nineteen has worked it out again."
+icon = "GFX_focus_generic_communist_industry"
+x = 36
+y = 4
+requires = ["dsa_bcl_one_big_waterfront"]
+filters = ["INDUSTRY"]
+available = """
+has_government = communism
+"""
+ai = 8
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_stability = -0.05
+add_political_power = -50
+"""
+
+[[focus]]
+id = "dsa_bcl_the_line_changes"
+name = "The Line Changes"
+desc = "For four years the party has been against fascism before breakfast and after supper. Then, in one week in August, the instructions change. Nobody at the hall has the telegram that explains why. They only have the telegram."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 40
+y = 4
+cost = 5
+requires = ["dsa_bcl_one_big_waterfront"]
+filters = ["POLITICAL"]
+available = """
+has_government = communism
+date > 1939.8.23
+"""
+ai = 6
+reward = """
+custom_effect_tooltip = dsa_bcl_tt_line
+hidden_effect = { country_event = { id = dsa_bcl.19 days = 1 } }
+"""
+
+[[focus]]
+id = "dsa_bcl_the_price"
+name = "The Price"
+desc = "There is a list again. There are different names on it, and some of the men who are drawing it up were on the last one. People have gone over the line at Blaine with a suitcase each: a dentist, two printers, a logger who made a joke. Read the list out in public, and then burn it."
+icon = "GFX_focus_generic_court"
+x = 38
+y = 5
+requires_any = ["dsa_bcl_the_mills_occupied", "dsa_bcl_the_line_changes"]
+filters = ["POLITICAL", "STABILITY"]
+available = """
+has_government = communism
+"""
+ai = 5
+reward = """
+add_stability = 0.06
+add_manpower = -1500
+add_political_power = -75
+"""
+
+# ---- The council. Short, and there is nothing at the end of it ----
+
+[[focus]]
+id = "dsa_bcl_broadsides_on_hastings_street"
+name = "Broadsides on Hastings Street"
+desc = "Somebody is pasting up a printed sheet at night, signed by a Council of Twelve. The spelling is poor. It blames the Chinese grocer, the Japanese fisherman and the Sikh millhand for the price of bread. Respectable people say that nobody will take any notice, and take one home to show their wives."
+icon = "GFX_focus_generic_conspiracy"
+x = 46
+y = 1
+cost = 5
+requires = ["dsa_bcl_work_and_wages"]
+exclusive = ["dsa_bcl_socialized_capitalism", "dsa_bcl_the_second_party", "dsa_bcl_the_kidd_report", "dsa_bcl_the_trek_turns_round"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = fascism has_stability < 0.30 }
+"""
+ai_raw = """
+base = 0
+modifier = { add = 20 has_government = fascism }
+"""
+reward = """
+add_popularity = { ideology = fascism popularity = 0.20 }
+add_stability = -0.08
+"""
+
+[[focus]]
+id = "dsa_bcl_the_council_sits"
+name = "The Council Sits"
+desc = "Twelve men have taken the Parliament Buildings. They will not say who they are, for security. The clerk has asked how he is to address the letters. Several families in the street behind have packed the car."
+icon = "GFX_focus_generic_annex_country"
+x = 46
+y = 2
+requires = ["dsa_bcl_broadsides_on_hastings_street"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = fascism fascism > 0.20 }
+"""
+ai = 1
+reward = """
+set_politics = { ruling_party = fascism elections_allowed = no }
+promote_character = dsa_bcl_the_council_of_twelve
+add_ideas = dsa_bcl_council_sits_spirit
+set_country_flag = dsa_bcl_the_twelve
+if = { limit = { is_subject_of = CAN } dsa_ca_lower_standing = yes }
+"""
+
+[[focus]]
+id = "dsa_bcl_scapegoats"
+name = "Scapegoats"
+desc = "Windows have been broken from one end of Pender Street to the other, and along Powell Street the shops have not opened. The mills are short of sawyers and the boats are short of crews. Tokyo has protested, and so has China. The council had promised that all this would lower the price of bread. It is up two cents."
+icon = "GFX_focus_generic_crush_the_military"
+x = 44
+y = 3
+requires = ["dsa_bcl_the_council_sits"]
+filters = ["POLITICAL"]
+available = """
+has_government = fascism
+"""
+ai = 0
+reward = """
+add_ideas = dsa_bcl_scapegoats_spirit
+add_stability = -0.10
+add_manpower = -3000
+dsa_bcl_lose_tokyo = yes
+dsa_bcl_lose_crown = yes
+if = { limit = { country_exists = JAP } JAP = { add_opinion_modifier = { target = ROOT modifier = dsa_bcl_scapegoats_op } } }
+if = { limit = { country_exists = CHI } CHI = { add_opinion_modifier = { target = ROOT modifier = dsa_bcl_scapegoats_op } } }
+"""
+
+[[focus]]
+id = "dsa_bcl_no_friends_in_london"
+name = "No Friends in London"
+desc = "The council sent London its respectful greetings. London has returned them unopened. The navy has moved its ships, the insurers have moved their money, and the Lieutenant-Governor has a cold that is expected to last."
+icon = "GFX_goal_generic_neutrality_focus"
+x = 48
+y = 3
+requires = ["dsa_bcl_the_council_sits"]
+filters = ["POLITICAL"]
+available = """
+has_government = fascism
+"""
+ai = 1
+reward = """
+dsa_bcl_lose_crown = yes
+dsa_bcl_lose_california = yes
+add_political_power = -50
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_bcl_the_council_falls_out"
+name = "The Council Falls Out"
+desc = "There are eleven of them now, or nine. Two have been expelled for treason and one has gone to visit his sister. Nobody has been able to find the treasury, which was in a biscuit tin."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 46
+y = 4
+cost = 5
+requires = ["dsa_bcl_the_council_sits"]
+filters = ["POLITICAL", "STABILITY"]
+available = """
+has_government = fascism
+"""
+ai = 50
+reward = """
+dsa_bcl_the_twelve_go = yes
+"""
+
+# ---- Four customers ----
+
+[[focus]]
+id = "dsa_bcl_four_customers"
+name = "Four Customers"
+desc = "Japan wants copper and logs. London wants timber and a harbor. California wants lumber and a quiet coast. Washington wants the same price for everything on both sides of the line. Each of them is civil about it, and each of them reads the shipping news."
+icon = "GFX_goal_generic_trade"
+x = 84
+y = 0
+cost = 5
+filters = ["INTERNATIONAL_TRADE"]
+ai = 18
+reward = """
+add_political_power = 50
+add_cic = 50
+"""
+
+[[focus]]
+id = "dsa_bcl_the_granby_contract"
+name = "The Granby Contract"
+desc = "The Granby company shut the mine at Copper Mountain in 1930. It will open again if somebody promises to buy the lot, and somebody has. It would all go to Japan, for three years. The town would have a school, a doctor and a hockey team by Christmas."
+icon = "GFX_focus_CONGO_bakwanga_mine"
+x = 80
+y = 1
+requires = ["dsa_bcl_four_customers"]
+filters = ["INDUSTRY", "INTERNATIONAL_TRADE"]
+available = """
+date > 1936.9.1
+"""
+ai = 8
+reward = """
+if = {
+	limit = { country_exists = JAP NOT = { has_country_flag = dsa_bcl_embargo } }
+	dsa_bcl_deal_tokyo = yes
+	dsa_bcl_deal_tokyo = yes
+}
+add_cic = 250
+add_popularity = { ideology = communism popularity = -0.01 }
+"""
+
+[[focus]]
+id = "dsa_bcl_timber_for_london"
+name = "Timber for London"
+desc = "Since the Ottawa agreements of 1932 our fir gets into Britain cheaper than anybody else's. The London buyers like to be written to. They like it even better when the letter mentions the King."
+icon = "GFX_focus_INS_import_lumber"
+x = 84
+y = 1
+requires = ["dsa_bcl_four_customers"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 10
+reward = """
+if = { limit = { country_exists = ENG } dsa_bcl_deal_crown = yes }
+add_cic = 100
+"""
+
+[[focus]]
+id = "dsa_bcl_the_squadron_at_esquimalt"
+name = "The Squadron at Esquimalt"
+desc = "The Royal Navy left Esquimalt a long time ago, and Victoria has never quite unpacked. Offer the Admiralty the dry dock and a coal pile. It need only visit. It is hoped that it will be photographed."
+icon = "GFX_focus_generic_navy_battleship2"
+x = 84
+y = 2
+requires = ["dsa_bcl_timber_for_london"]
+filters = ["NAVY_XP", "INTERNATIONAL_TRADE"]
+ai = 7
+reward = """
+navy_experience = 15
+if = { limit = { country_exists = ENG } dsa_bcl_deal_crown = yes }
+740 = { add_building_construction = { type = naval_base level = 2 province = 7259 instant_build = yes } }
+"""
+
+[[focus]]
+id = "dsa_bcl_the_san_pedro_run"
+name = "The San Pedro Run"
+desc = "It is five days to San Pedro. Down goes lumber for a state that cannot stop building houses. Back comes oil, of which we have none. The two harbors have never had a quarrel, mainly because they have never had a conversation."
+icon = "GFX_focus_generic_western_pacific"
+x = 88
+y = 1
+requires = ["dsa_bcl_four_customers"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 6
+reward = """
+if = { limit = { dsa_pacific_speaks = yes } dsa_bcl_deal_california = yes }
+add_cic = 100
+"""
+
+[[focus]]
+id = "dsa_bcl_oil_from_san_pedro"
+name = "Oil from San Pedro"
+desc = "The refineries on Burrard Inlet run on what the tankers bring. Buy a year's supply, build the tanks to hold it, and stop reading the weather off Cape Flattery with quite so much attention."
+icon = "GFX_goal_generic_oil_refinery"
+x = 88
+y = 2
+requires = ["dsa_bcl_the_san_pedro_run"]
+filters = ["INDUSTRY", "INTERNATIONAL_TRADE"]
+ai = 6
+reward = """
+473 = { add_building_construction = { type = fuel_silo level = 1 instant_build = yes } }
+if = { limit = { dsa_pacific_speaks = yes } dsa_bcl_deal_california = yes }
+add_tech_bonus = { name = dsa_bcl_oil_from_san_pedro bonus = 0.5 uses = 1 category = synth_resources }
+"""
+
+[[focus]]
+id = "dsa_bcl_the_sockeye_commission"
+name = "The Sockeye Commission"
+desc = "The Fraser's salmon go home by way of Washington's nets. Each side has the figures to prove that the other side is eating them all. One commission could count the fish, and if it counted them honestly there might be some."
+icon = "GFX_focus_INS_just_a_fisherman"
+x = 92
+y = 1
+requires = ["dsa_bcl_four_customers"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 9
+reward = """
+custom_effect_tooltip = dsa_bcl_tt_ask_washington
+if = {
+	limit = { country_exists = WSH }
+	WSH = { country_event = { id = dsa_bcl.20 days = 2 } }
+}
+else = { add_stability = 0.02 }
+dsa_ca_strengthen_primary = yes
+"""
+
+[[focus]]
+id = "dsa_bcl_clean_air_at_northport"
+name = "Clean Air at Northport"
+desc = "The wind takes Trail's smoke down the Columbia and leaves it on the orchards of Stevens County, Washington. The farmers have been writing to us for ten years. They now write on yellow paper, which was not yellow when they bought it."
+icon = "GFX_focus_generic_treaty"
+x = 92
+y = 2
+requires = ["dsa_bcl_the_sockeye_commission"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 7
+reward = """
+custom_effect_tooltip = dsa_bcl_tt_ask_washington
+add_cic = -100
+if = {
+	limit = { country_exists = WSH }
+	WSH = { country_event = { id = dsa_bcl.21 days = 2 } }
+}
+else = { add_stability = 0.02 }
+"""
+
+[[focus]]
+id = "dsa_bcl_a_kings_harbor"
+name = "A King's Harbor"
+desc = "Choose London. The coast gets a fleet's friendship, and the fleet gets the coast. In Tokyo they have stopped sending the consul's Christmas card, and in Olympia they have started to say 'the British' when they mean us."
+icon = "GFX_focus_generic_british_trade"
+x = 82
+y = 3
+requires = ["dsa_bcl_timber_for_london"]
+exclusive = ["dsa_bcl_yokohama_by_the_long_haul", "dsa_bcl_one_shore", "dsa_bcl_an_open_door"]
+filters = ["INTERNATIONAL_TRADE", "NAVY_XP"]
+available = """
+date > 1938.1.1
+country_exists = ENG
+check_variable = { dsa_bcl_crown > 59 }
+"""
+ai = 12
+reward = """
+add_ideas = dsa_bcl_kings_harbor_spirit
+set_country_flag = dsa_bcl_flag_crown
+custom_effect_tooltip = dsa_bcl_tt_flag_crown
+hidden_effect = {
+	set_variable = { dsa_bcl_rest_tokyo = 20 }
+	set_variable = { dsa_bcl_rest_crown = 75 }
+	set_variable = { dsa_bcl_rest_california = 35 }
+	set_variable = { dsa_bcl_rest_olympia = 35 }
+}
+dsa_bcl_london_is_pleased = yes
+"""
+
+[[focus]]
+id = "dsa_bcl_yokohama_by_the_long_haul"
+name = "Yokohama by the Long Haul"
+desc = "Choose Japan. It pays in full and on the day, and it does not ask what we think. The logs, the copper and the scrap iron go out on the tide. Every newspaper here now carries a photograph from China on page six, and people have started to read from the back."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 79
+y = 3
+requires = ["dsa_bcl_the_granby_contract"]
+exclusive = ["dsa_bcl_a_kings_harbor", "dsa_bcl_one_shore", "dsa_bcl_an_open_door"]
+filters = ["INTERNATIONAL_TRADE", "INDUSTRY"]
+available = """
+date > 1938.1.1
+country_exists = JAP
+NOT = { has_country_flag = dsa_bcl_embargo }
+check_variable = { dsa_bcl_tokyo > 59 }
+"""
+ai = 2
+reward = """
+add_ideas = dsa_bcl_long_haul_spirit
+set_country_flag = dsa_bcl_flag_tokyo
+custom_effect_tooltip = dsa_bcl_tt_flag_tokyo
+hidden_effect = {
+	set_variable = { dsa_bcl_rest_tokyo = 75 }
+	set_variable = { dsa_bcl_rest_crown = 20 }
+	set_variable = { dsa_bcl_rest_california = 30 }
+	set_variable = { dsa_bcl_rest_olympia = 30 }
+}
+add_cic = 300
+add_stability = -0.05
+dsa_bcl_china_remembers = yes
+if = { limit = { is_subject_of = CAN } dsa_ca_lower_standing = yes }
+"""
+
+[[focus]]
+id = "dsa_bcl_one_shore"
+name = "One Shore"
+desc = "Choose the neighbors. One set of pilots, one season for the salmon and one rule for the docks, from here to San Diego. Nobody has mentioned a flag. The older members of the Union Club have not mentioned anything since Tuesday."
+icon = "GFX_focus_generic_western_pacific"
+x = 89
+y = 3
+requires_any = ["dsa_bcl_the_san_pedro_run", "dsa_bcl_the_sockeye_commission"]
+exclusive = ["dsa_bcl_a_kings_harbor", "dsa_bcl_yokohama_by_the_long_haul", "dsa_bcl_an_open_door"]
+filters = ["INTERNATIONAL_TRADE"]
+available = """
+date > 1938.1.1
+check_variable = { dsa_bcl_california > 44 }
+check_variable = { dsa_bcl_olympia > 44 }
+"""
+ai = 7
+reward = """
+add_ideas = dsa_bcl_one_shore_spirit
+set_country_flag = dsa_bcl_flag_shore
+custom_effect_tooltip = dsa_bcl_tt_flag_shore
+hidden_effect = {
+	set_variable = { dsa_bcl_rest_tokyo = 20 }
+	set_variable = { dsa_bcl_rest_crown = 30 }
+	set_variable = { dsa_bcl_rest_california = 65 }
+	set_variable = { dsa_bcl_rest_olympia = 65 }
+}
+dsa_bcl_the_shore_is_pleased = yes
+if = { limit = { is_subject_of = CAN } dsa_ca_lower_standing = yes }
+"""
+
+[[focus]]
+id = "dsa_bcl_an_open_door"
+name = "An Open Door"
+desc = "Choose nobody. A log is a log, and it will be sold to whoever is standing nearest. All four of them will be polite to us, and none of them will come if we shout."
+icon = "GFX_goal_generic_neutrality_focus"
+x = 86
+y = 3
+requires_any = ["dsa_bcl_timber_for_london", "dsa_bcl_the_san_pedro_run"]
+exclusive = ["dsa_bcl_a_kings_harbor", "dsa_bcl_yokohama_by_the_long_haul", "dsa_bcl_one_shore"]
+filters = ["INTERNATIONAL_TRADE", "POLITICAL"]
+available = """
+date > 1938.1.1
+check_variable = { dsa_bcl_tokyo > 34 }
+check_variable = { dsa_bcl_crown > 34 }
+check_variable = { dsa_bcl_california > 34 }
+check_variable = { dsa_bcl_olympia > 34 }
+"""
+ai = 9
+reward = """
+add_ideas = dsa_bcl_open_door_spirit
+custom_effect_tooltip = dsa_bcl_tt_flag_open
+hidden_effect = {
+	set_variable = { dsa_bcl_rest_tokyo = 50 }
+	set_variable = { dsa_bcl_rest_crown = 50 }
+	set_variable = { dsa_bcl_rest_california = 50 }
+	set_variable = { dsa_bcl_rest_olympia = 50 }
+}
+"""
+
+[[focus]]
+id = "dsa_bcl_the_mountain_rate"
+name = "The Mountain Rate"
+desc = "It costs more to send a ton of anything through the Rockies than across the plain, and it is we who are charged for the mountains. Alberta's wheat uses the same tunnels. Get the figures ready before the minister goes over the pass."
+icon = "GFX_focus_generic_railroad"
+x = 96
+y = 1
+cost = 5
+requires = ["dsa_bcl_four_customers"]
+filters = ["INTERNATIONAL_TRADE", "INDUSTRY"]
+ai = 7
+reward = """
+add_political_power = 60
+1242 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+"""
+
+# ---- The north ----
+
+[[focus]]
+id = "dsa_bcl_the_unbuilt_north"
+name = "The Unbuilt North"
+desc = "Half of the province has no road, no railway and no telephone. The premier made his start in Prince Rupert and keeps a photograph of its harbor, empty, on the wall of his office. He calls it the finest view in Canada, and he means it as a complaint."
+icon = "GFX_focus_NOR_build_the_northern_rail"
+x = 104
+y = 0
+filters = ["INDUSTRY"]
+ai = 9
+reward = """
+471 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_bcl_the_yukon_terms"
+name = "The Yukon Terms"
+desc = "Mr. Pattullo went to the Klondike in 1897 as a government secretary and has never entirely come back. Ask Ottawa for the whole territory. It has a few thousand people, a council that objects, and more rivers than have been counted."
+icon = "GFX_focus_generic_land_reclamation"
+x = 100
+y = 1
+requires = ["dsa_bcl_the_unbuilt_north"]
+filters = ["ANNEXATION", "POLITICAL"]
+available = """
+date > 1936.9.1
+is_subject_of = CAN
+CAN = { owns_state = 864 }
+check_variable = { dsa_ca_standing > 39 }
+"""
+ai = 10
+reward = """
+custom_effect_tooltip = dsa_bcl_tt_ask_ottawa
+hidden_effect = { CAN = { country_event = { id = dsa_bcl.14 days = 3 } } }
+"""
+
+[[focus]]
+id = "dsa_bcl_commissioner_at_dawson"
+name = "A Commissioner at Dawson"
+desc = "The Yukon Council objected to being given away, and it was right to want to be asked. Send a commissioner who will live in Dawson all winter. The last three candidates have withdrawn. The fourth has asked whether he may bring his dogs."
+icon = "GFX_focus_generic_commission"
+x = 100
+y = 2
+cost = 5
+requires = ["dsa_bcl_the_yukon_terms"]
+filters = ["INTERNAL_AFFAIRS", "STABILITY"]
+available = """
+owns_state = 864
+"""
+ai = 10
+reward = """
+864 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+add_stability = 0.03
+add_political_power = -25
+"""
+
+[[focus]]
+id = "dsa_bcl_the_road_to_alaska"
+name = "The Road to Alaska"
+desc = "The way north by land ends near Hazelton, about 815 miles from Vancouver, in some trees. In 1930 the last premier drove there with a line of cars to say that it should go further. Pay for our share, and ask Alaska to start from its own end."
+icon = "GFX_focus_generic_road_investment"
+x = 105
+y = 1
+requires = ["dsa_bcl_the_unbuilt_north"]
+exclusive = ["dsa_bcl_prince_rupert_port"]
+filters = ["INDUSTRY", "INTERNATIONAL_TRADE"]
+available = """
+country_exists = ALK
+NOT = { has_war_with = ALK }
+"""
+ai = 8
+reward = """
+custom_effect_tooltip = dsa_bcl_tt_ask_alaska
+add_cic = -150
+hidden_effect = { ALK = { country_event = { id = dsa_bcl.16 days = 3 } } }
+"""
+
+[[focus]]
+id = "dsa_bcl_the_hazelton_gap"
+name = "The Hazelton Gap"
+desc = "Three hundred miles of spruce, muskeg and very good excuses. The crews are cutting it from both ends. The nations whose country it crosses have asked where it is going, and it would be a novelty to discuss it with them first."
+icon = "GFX_focus_generic_railroad"
+x = 105
+y = 2
+requires = ["dsa_bcl_the_road_to_alaska"]
+filters = ["INDUSTRY", "MANPOWER"]
+available = """
+has_country_flag = dsa_bcl_road_agreed
+"""
+ai = 8
+reward = """
+1242 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+471 = { add_building_construction = { type = air_base level = 1 instant_build = yes } }
+add_political_power = -25
+add_stability = 0.02
+"""
+
+[[focus]]
+id = "dsa_bcl_prince_rupert_port"
+name = "Prince Rupert, Port of the North"
+desc = "Prince Rupert has a railway, a deep harbor and a shorter way to Asia than Vancouver has. What it does not have is ships. The premier used to be its mayor. It has been patient with him about this."
+icon = "GFX_goal_generic_construct_naval_dockyard"
+x = 109
+y = 1
+requires = ["dsa_bcl_the_unbuilt_north"]
+exclusive = ["dsa_bcl_the_road_to_alaska"]
+filters = ["INDUSTRY", "NAVY_XP"]
+ai = 8
+reward = """
+471 = { add_building_construction = { type = naval_base level = 2 province = 10548 instant_build = yes } }
+add_ideas = dsa_bcl_port_of_the_north_spirit
+"""
+
+[[focus]]
+id = "dsa_bcl_halibut_and_cold_storage"
+name = "Halibut and Cold Storage"
+desc = "A halibut is worth a good deal on the day it is caught and very little by Friday. Build the ice houses at the railhead. The fish can go east in the same cars that brought the premier."
+icon = "GFX_focus_PHI_rally_the_fisherfolk"
+x = 107
+y = 3
+cost = 5
+requires_any = ["dsa_bcl_the_hazelton_gap", "dsa_bcl_prince_rupert_port"]
+filters = ["INDUSTRY"]
+ai = 7
+reward = """
+dsa_ca_strengthen_primary = yes
+add_stability = 0.02
+add_cic = 100
+"""
+
+# ---- Metal and wood ----
+
+[[focus]]
+id = "dsa_bcl_the_trail_smelter"
+name = "The Trail Smelter"
+desc = "Lead and zinc go in at one end, and money comes out at the other, in Montreal. The railway bought the smelter in 1898. It is the largest thing in the Kootenays, including several of the mountains."
+icon = "GFX_focus_CONGO_bakwanga_mine"
+x = 66
+y = 3
+requires = ["dsa_ca_wages_paid_in_money"]
+filters = ["INDUSTRY"]
+ai = 12
+reward = """
+1241 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_bcl_trail_stays_with_the_railway"
+name = "Trail Stays with the Railway"
+desc = "Selwyn Blaylock runs Trail for the railway's company, and the metal comes out on time. Leave him to it and take the royalties. The men would like a union, and have been told that they already have a suggestion box."
+icon = "GFX_focus_generic_concessions"
+x = 64
+y = 4
+requires = ["dsa_bcl_the_trail_smelter"]
+exclusive = ["dsa_bcl_public_metals"]
+filters = ["INDUSTRY"]
+available = """
+NOT = { has_government = communism }
+"""
+ai = 8
+reward = """
+1241 = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_ideas = dsa_bcl_company_metals_spirit
+"""
+
+[[focus]]
+id = "dsa_bcl_public_metals"
+name = "Public Metals"
+desc = "Buy the smelter. The railway names a price, and the minister asks whether it includes the railway. The metal is in our mountains, and the smoke is certainly ours, since we get the letters about it."
+icon = "GFX_focus_generic_self_management"
+x = 68
+y = 4
+requires = ["dsa_bcl_the_trail_smelter"]
+exclusive = ["dsa_bcl_trail_stays_with_the_railway"]
+filters = ["INDUSTRY", "POLITICAL"]
+available = """
+OR = { has_country_flag = dsa_bcl_ccf_governs has_government = communism }
+"""
+ai_raw = """
+base = 25
+"""
+reward = """
+1241 = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_ideas = dsa_bcl_public_metals_spirit
+add_cic = -300
+if = { limit = { is_subject_of = CAN } dsa_ca_lower_standing = yes }
+"""
+
+[[focus]]
+id = "dsa_bcl_fertilizer_from_smoke"
+name = "Fertilizer from Smoke"
+desc = "The sulfur that killed the orchards at Northport can be caught in the chimney and sold back to farmers in sacks. The company learned this by being sued. It is a rare case of a lawyer improving the soil."
+icon = "GFX_goal_generic_scientific_exchange"
+x = 66
+y = 5
+requires_any = ["dsa_bcl_trail_stays_with_the_railway", "dsa_bcl_public_metals"]
+filters = ["RESEARCH", "INDUSTRY"]
+ai = 8
+reward = """
+add_tech_bonus = { name = dsa_bcl_fertilizer_from_smoke bonus = 0.5 uses = 1 category = industry }
+dsa_ca_strengthen_primary = yes
+"""
+
+[[focus]]
+id = "dsa_bcl_the_woods"
+name = "The Woods"
+desc = "About twenty-five thousand people work in the woods and the mills, and they were the first to be laid off when the world stopped building. Put a forester in every district. Put a first-aid man in every camp, and see that one of them is sober."
+icon = "GFX_focus_CHL_expand_the_forestry"
+x = 72
+y = 3
+requires = ["dsa_ca_wages_paid_in_money"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+add_stability = 0.02
+add_cic = 150
+dsa_ca_strengthen_primary = yes
+"""
+
+[[focus]]
+id = "dsa_bcl_blubber_bay"
+name = "Blubber Bay"
+desc = "The woodworkers at Blubber Bay are on strike. The company thought that the Chinese crews and the white crews would not hold together, since they never had. They are holding together. Send somebody to settle it before the winter, and tell the police to stay on the boat."
+icon = "GFX_focus_generic_workers"
+x = 72
+y = 4
+cost = 5
+requires = ["dsa_bcl_the_woods"]
+filters = ["STABILITY"]
+available = """
+date > 1938.6.1
+"""
+ai = 7
+reward = """
+add_stability = 0.04
+add_cic = -75
+add_political_power = -25
+set_country_flag = dsa_bcl_gates_open
+"""
+
+# ---- The coast ----
+
+[[focus]]
+id = "dsa_bcl_one_defended_harbor"
+name = "One Defended Harbor"
+desc = "Esquimalt has the only coast guns on this side of the mountains, and some of them fire. The planners expect a raid by one armed merchant ship or a pair of submarines. They have added up what we have, and have asked that it be only one of those."
+icon = "GFX_focus_generic_coastal_fort"
+x = 124
+y = 1
+requires = ["dsa_ca_the_military_district"]
+filters = ["NAVY_XP"]
+ai = 7
+reward = """
+740 = { add_building_construction = { type = coastal_bunker level = 2 province = 7259 instant_build = yes } }
+navy_experience = 10
+"""
+
+[[focus]]
+id = "dsa_bcl_guns_for_the_narrows"
+name = "Guns for the Narrows"
+desc = "Vancouver has a quarter of a million people, the end of two railways and no guns at all. The best place for a battery is Stanley Park. The parks board has asked whether it could be somewhere less popular with the ducks."
+icon = "GFX_goal_generic_fortify_city"
+x = 122
+y = 2
+requires = ["dsa_bcl_one_defended_harbor"]
+filters = ["NAVY_XP", "WAR_SUPPORT"]
+ai = 6
+reward = """
+473 = {
+	add_building_construction = { type = coastal_bunker level = 2 province = 1408 instant_build = yes }
+	add_building_construction = { type = anti_air_building level = 1 instant_build = yes }
+}
+add_war_support = 0.03
+"""
+
+[[focus]]
+id = "dsa_bcl_jericho_beach"
+name = "Jericho Beach"
+desc = "The flying boats at Jericho Beach spend most of their year looking for rum, forest fires and lost yachtsmen. The crews know every inlet by its smell. Buy them engines that were built in this decade."
+icon = "GFX_goal_generic_build_airforce"
+x = 125
+y = 2
+requires = ["dsa_bcl_one_defended_harbor"]
+filters = ["AIR_XP", "RESEARCH"]
+ai = 6
+reward = """
+air_experience = 20
+473 = { add_building_construction = { type = air_base level = 1 instant_build = yes } }
+"""
+
+[[focus]]
+id = "dsa_bcl_a_yard_on_burrard_inlet"
+name = "A Yard on Burrard Inlet"
+desc = "The yards on the inlet have built ferries and tugs since the last war, and have repaired them since the one before. Give them an order for something gray."
+icon = "GFX_goal_generic_construct_naval_dockyard"
+x = 124
+y = 3
+requires_any = ["dsa_bcl_guns_for_the_narrows", "dsa_bcl_jericho_beach"]
+filters = ["NAVY_XP", "INDUSTRY"]
+ai = 8
+reward = """
+473 = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = dockyard level = 1 instant_build = yes }
+}
+navy_experience = 10
+"""
+
+[[focus]]
+id = "dsa_bcl_scheme_number_one"
+name = "Scheme No. 1"
+desc = "Brigadier Sutherland Brown lives in retirement in Victoria. He once wrote Canada's plan for a war with the United States, and it was called Defence Scheme No. 1. Nobody asked him for a No. 2. There is no United States now. He says that this makes it easier."
+icon = "GFX_goal_generic_army_doctrines"
+x = 128
+y = 2
+cost = 5
+requires = ["dsa_bcl_one_defended_harbor"]
+filters = ["ARMY_XP", "WAR_SUPPORT"]
+available = """
+NOT = { has_country_flag = dsa_bcl_flag_shore }
+"""
+ai = 2
+reward = """
+army_experience = 25
+add_war_support = 0.04
+if = { limit = { country_exists = WSH } WSH = { add_opinion_modifier = { target = ROOT modifier = dsa_bcl_plan_for_war_op } } dsa_bcl_lose_olympia = yes }
+"""
+
+# ---- Who counts ----
+
+[[focus]]
+id = "dsa_bcl_who_counts"
+name = "Who Counts"
+desc = "The census counts everybody. The voters' list does not. If your parents came from China, Japan or India you are left off it, though you were born on Powell Street. So are First Nations people, whose parents did not come from anywhere. Ask the registrar to read out the reasons."
+icon = "GFX_focus_generic_vote"
+x = 52
+y = 0
+cost = 5
+filters = ["INTERNAL_AFFAIRS", "POLITICAL"]
+ai = 4
+reward = """
+add_political_power = 25
+add_stability = -0.01
+"""
+
+[[focus]]
+id = "dsa_bcl_the_vote_for_all"
+name = "The Vote for All"
+desc = "Strike out the clause. It will cost votes, because most of the people who have the vote have never minded who did not. Angus MacInnis has been saying it for years, in halls where it was not applauded. He says that you get used to the quiet."
+icon = "GFX_focus_ARG_defense_and_democracy"
+x = 50
+y = 1
+requires = ["dsa_bcl_who_counts"]
+filters = ["POLITICAL", "INTERNAL_AFFAIRS"]
+available = """
+NOT = { has_government = fascism }
+"""
+ai_raw = """
+base = 2
+modifier = { add = 25 OR = { has_country_flag = dsa_bcl_ccf_governs has_government = communism } }
+"""
+reward = """
+add_ideas = dsa_bcl_vote_for_all_spirit
+if = {
+	limit = { OR = { has_country_flag = dsa_bcl_ccf_governs has_government = communism has_country_flag = dsa_bcl_spoke_for_the_vote } }
+	add_stability = -0.04
+	add_political_power = -50
+}
+else = {
+	add_stability = -0.10
+	add_political_power = -100
+}
+dsa_bcl_the_clause_is_struck_out = yes
+"""
+
+[[focus]]
+id = "dsa_bcl_hear_the_claim"
+name = "Hear the Claim"
+desc = "In nearly all of this province the Crown never made a treaty. It simply began to issue maps. In 1927 Ottawa heard the nations out, said no, and made it an offense to collect money for asking again. Sit down with them. Bring the maps, and expect to have them corrected."
+icon = "GFX_focus_generic_treaty"
+x = 53
+y = 1
+requires = ["dsa_bcl_who_counts"]
+filters = ["INTERNAL_AFFAIRS", "STABILITY"]
+available = """
+NOT = { has_government = fascism }
+"""
+ai = 5
+reward = """
+add_political_power = -75
+set_country_flag = dsa_bcl_heard_the_claim
+custom_effect_tooltip = dsa_bcl_tt_title
+"""
+
+[[focus]]
+id = "dsa_bcl_the_kootenay_villages"
+name = "The Kootenay Villages"
+desc = "The Doukhobors are Russian Christians who will not go to war. They plant orchards, share their houses and owe about $300,000 on land that is worth far more. A company would like to foreclose. Take on the debt, and let them keep the orchards and their opinions."
+icon = "GFX_focus_generic_low_cost_housing"
+x = 56
+y = 1
+cost = 5
+requires = ["dsa_bcl_who_counts"]
+filters = ["INTERNAL_AFFAIRS", "STABILITY"]
+available = """
+NOT = { has_government = fascism }
+"""
+ai = 5
+reward = """
+add_ideas = dsa_bcl_villages_kept_spirit
+add_cic = -100
+"""
