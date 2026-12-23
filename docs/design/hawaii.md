@@ -1,13 +1,16 @@
-# Hawaii: famine, five interests and a lost kingdom
+# Hawaii: land, famine and a lost kingdom
 
-Status: **the plan for release 1.5, as of 22 December 2026; nothing here is built.** Most of its ideas came from a player who
-lives in Hawaii: the famine, Oahu against the outer islands, the garrison's short window, the interests modelled on
-Bulgaria, and the Crown's two roads. Facts are from [docs/research/us/HAW.md](../research/us/HAW.md), by section. It joins that
-dossier's own proposals (its section 10).
+Status: **the plan for release 1.5, as of 22 December 2026; nothing here is built.** Most of its ideas came from
+**the_metal_waffle**, a player who lives in Hawaii: the famine, Oahu against the outer islands, the garrison's short
+window, the interests modelled on Bulgaria, the Crown's two roads, the confederation, the lessons of the pā, and land as
+the theme. "The same player" below is the_metal_waffle. Facts are from [docs/research/us/HAW.md](../research/us/HAW.md),
+by section. It joins that dossier's own proposals (its section 10).
 
-**In short.** Hawaii cannot feed itself, and everyone knows it. Five interests each have an answer, and the player keeps them
-in balance while the food runs down. Lose the balance and the strongest angry one rises. Whoever is trusted at the end
-decides what Hawaii becomes: a state again, a kingdom, a company republic, a barracks or a workers' commonwealth.
+**In short.** Hawaii cannot feed itself, because of who owns the land and what they grow on it. Every government so far
+has settled the land question badly, and now the player has to settle it, hungry and in a hurry. Five interests each have
+an answer, and the player keeps them in balance while the food runs down. Lose the balance and the strongest angry one
+rises. Whoever is trusted at the end decides what Hawaii becomes: a state again, a kingdom, a company republic, a barracks
+or a workers' commonwealth.
 
 ## 1. The conflict
 
@@ -31,8 +34,8 @@ living memory.
 
 ## 2. The garrison's window
 
-The army on Oahu, mostly at Schofield Barracks, and the Navy at Pearl Harbor can overrun any other force in the islands. What
-they cannot do is wait. Fuel, food and pay all came by sea.
+The army on Oahu, mostly at Schofield Barracks, and the Navy at Pearl Harbor can overrun any other force in the islands.
+What they cannot do is wait. Fuel, food and pay all came by sea.
 
 - **The clock.** Hawaii starts with **The Stockpile**, a spirit that runs down on a timer everyone can see. While it lasts the
   garrison is strong. Paying the men, or a supply deal with California or another power, slows the clock and calms them.
@@ -74,8 +77,8 @@ Suggested by the same player, on the model of Bulgaria's faction management in t
 **loyalty** and a **popularity**, and when one rebels, its popularity sets the size of its army. That system needs
 Battle for the Bosporus, so Hawaii gets its own, in ordinary decisions, for everyone.
 
-Each interest has two numbers the player can see: **trust** (does it back the government?) and **power** (what can it do about
-it?). Trust brings a bonus and distrust a penalty, in three steps each. More power makes either one larger.
+Each interest has two numbers the player can see: **trust** (does it back the government?) and **power** (what can it do
+about it?). Trust brings a bonus and distrust a penalty, in three steps each. More power makes either one larger.
 
 | Interest | Trusted | Distrusted | Power comes from |
 | --- | --- | --- | --- |
@@ -107,8 +110,9 @@ Also suggested by the same player: a restored kingdom that wins its war should f
 | **The Modern Kingdom** (non-aligned) | Picks up where the monarchy left off: Western industry, treaties with the powers, a brilliant court, and the wealth of the ali'i, the chiefly class. Kalākaua's reign is the model | Trade, construction, research, recognition abroad | Land stays in few hands. The unions, and in time ordinary Hawaiians, lose trust |
 | **The Crown Unbound** (fascist) | Rule by decree. The constitution forced on the king in 1887 stripped the Crown of its power; this road takes it all back and more: no legislature, one loyal guard, censors, and rivals in prison | Political power and army strength, quickly | Stability, research and workforce, for good. Every interest but the royalists loses trust, and foreign patrons turn away |
 
-A gentler course within the Modern Kingdom is **Land for the People** (section 7): the Crown shares out the plantations and goes beyond the
-homestead act of 1921 ([HAW] 5). It would be slow, and the ali'i and the companies would both oppose it.
+A gentler course within the Modern Kingdom is **Land for the People** (section 7): the Crown shares out the plantations
+and goes beyond the homestead act of 1921 ([HAW] 5). It would be slow, and the ali'i and the companies would both oppose
+it.
 
 - **The Crown Unbound is invented,** and the text says what it does to people. It is led by a collective, "the Privy Council".
   Abigail Kawānanakoa and her family are not made its leaders, since nothing in the dossier supports it.
@@ -131,16 +135,18 @@ homestead act of 1921 ([HAW] 5). It would be slow, and the ali'i and the compani
 
 ## 6. The Pacific Confederation
 
-Suggested by the same player: a restored kingdom should take up Kalākaua's Polynesian confederation, and reach far enough to
-matter in the war. The history was read from Wikipedia only ([confederation](https://en.wikipedia.org/wiki/Polynesian_confederation),
-[Bush](https://en.wikipedia.org/wiki/John_E._Bush_(Hawaii_politician)), [Laupepa](https://en.wikipedia.org/wiki/Malietoa_Laupepa),
-[Kaimiloa](https://en.wikipedia.org/wiki/Kaimiloa)) and needs a proper source before it is written into the game.
+Suggested by the same player: a restored kingdom should take up Kalākaua's Polynesian confederation, and reach far enough
+to matter in the war. The history was read from Wikipedia only
+([confederation](https://en.wikipedia.org/wiki/Polynesian_confederation),
+[Bush](https://en.wikipedia.org/wiki/John_E._Bush_(Hawaii_politician)),
+[Laupepa](https://en.wikipedia.org/wiki/Malietoa_Laupepa), [Kaimiloa](https://en.wikipedia.org/wiki/Kaimiloa)) and needs a
+proper source before it is written into the game.
 
-**What happened.** The Hawaiian government resolved in 1880 to lead a confederation of Polynesia. In February 1887 Malietoa
-Laupepa of Samoa signed a deed of federation with Hawaii: an alliance, not fealty or annexation. The envoy, John E. Bush, was
-also told to approach Tonga and the Gilbert Islands. The kingdom's one warship, the *Kaimiloa*, followed him to Samoa.
-Germany objected, the coup of 1887 brought down the government behind the plan, and the mission was called home. The
-confederation was never established. New Zealand and Australia are not in any account read.
+**What happened.** The Hawaiian government resolved in 1880 to lead a confederation of Polynesia. In February 1887
+Malietoa Laupepa of Samoa signed a deed of federation with Hawaii: an alliance, not fealty or annexation. The envoy, John
+E. Bush, was also told to approach Tonga and the Gilbert Islands. The kingdom's one warship, the *Kaimiloa*, followed him
+to Samoa. Germany objected, the coup of 1887 brought down the government behind the plan, and the mission was called home.
+The confederation was never established. New Zealand and Australia are not in any account read.
 
 **In the game** it follows the choice in section 5, once Hawaii can feed itself. Each step is harder than the last:
 
@@ -186,11 +192,34 @@ confederation was never established. New Zealand and Australia are not in any ac
 
 ## 7. The land
 
-Suggested by the same player: the economic half of the tree should be about land use, with branches opened by politics. Land is
-what the five interests are really fighting over, so this is where the famine, the interests and the economy meet.
+Suggested by the same player: the economic half of the tree should be about land use, with branches opened by politics.
+Land is what the five interests are really fighting over, so this is where the famine, the interests and the economy meet.
 
-**A shared trunk** for every government: survey the land, plant emergency food, then choose what the cane fields become. After
-that, each government opens a branch of its own:
+**The central theme: land reform, botched again and again.** The same player's point, and the history bears it out. It was
+read from Wikipedia ([Great Māhele](https://en.wikipedia.org/wiki/Great_M%C4%81hele), [ceded
+lands](https://en.wikipedia.org/wiki/Ceded_lands_(Hawaii)), [home
+lands](https://en.wikipedia.org/wiki/Hawaiian_home_land)) and needs better sources before it is written into the game.
+
+| When | What was done | How it went wrong |
+| --- | --- | --- |
+| 1848, the Great Māhele | Kamehameha III divided the land between Crown, chiefs and people | The chiefs got most of it |
+| 1850, two laws | Commoners could claim the plots they farmed; foreigners could own land | Two years to claim, a survey to pay for, and many never told. They received 28,658 acres |
+| 1895 and 1898 | The Republic merged the Crown's land with the government's and opened it to sale; about 1.8 million acres then passed to the United States | The Crown was not paid **(unverified)** |
+| 1921, the homestead act | About 200,000 acres for people of at least half Hawaiian ancestry | The blood rule shut many out, and much of the land was poor **(unverified)** |
+
+**What the player does with it.** Every branch below hands out land, and each time the choice is the one those laws got
+wrong:
+
+- **Quick or careful.** A quick reform pays at once and is remembered as another Māhele: the new owners cannot meet surveys and
+  taxes, they sell, and within a few years the companies' power is higher than before. A careful one, with free surveys,
+  notices in Hawaiian and time to claim, costs political power and months of hunger, and lasts.
+- **The famine pushes towards quick.** That is the tension of the whole country: the right way is slow and the food is running out.
+- **Who is left out?** Each reform names who may claim. Leaving a group out is cheaper, and its trust falls for good.
+- **The past is in play.** The royalists ask for the Crown lands back, the unions for the plantations, the companies for their
+  titles to be upheld. No answer satisfies all three.
+
+**A shared trunk** for every government: survey the land, plant emergency food, then choose what the cane fields become.
+After that, each government opens a branch of its own:
 
 | Government | Branch | Gains | Costs |
 | --- | --- | --- | --- |
@@ -230,7 +259,7 @@ The base game puts the eight main islands in one state (629) of five provinces. 
 
 ## 9. Order of work
 
-1. **Research the gaps:** food and fuel in store in 1936, food grown on each island, population by island, and the facts of
+1. **Research the gaps:** the land laws of 1848 to 1921 from proper histories, since the plan turns on them; food and fuel in store in 1936, food grown on each island, population by island, and the facts of
    section 5. An independent check of the dossier's weakest claims.
 2. **Split the map** and set each island's people, factories and forces.
 3. **The engine:** the famine and the Stockpile, playable with the shared tree.
@@ -255,6 +284,8 @@ The base game puts the eight main islands in one state (629) of five provinces. 
 
 ## 10. Open
 
+- Whether the quick or careful choice needs a number of its own, or can be told with the companies' power and an event a few
+  years later. The second is simpler, and preferred.
 - How long the garrison's window lasts. Starting value: a year, to be tuned.
 - The numbers in section 4: starting trust and power, and the size of each step.
 - Whether Tonga can be shown: the base game has no state named for it.
