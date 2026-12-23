@@ -4,6 +4,8 @@
 # Belonging. No breakaway is ever annexed. It may take a charter from its old province, enter Canada as a province, or ask London
 # to make it a colony; its own tree decides which it may ask for (dsa_br_may_go_home, dsa_br_may_join_canada, dsa_br_may_ask_london).
 # It is then a subject that keeps its government, its focuses and its player, and it may leave again after two years.
+# The old province's own comings and goings reach it by letters 18, 19 and 28: tools/breakaways.py calls them from dsa_ca_leave,
+# dsa_ca_come_back, the Prairie Union's vote and Columbia's proclamation.
 #
 # The stores. A city cannot feed itself. dsa_city_stores runs from 0 to 100, and dsa_city_change is what the next month will do to
 # it: 3 are eaten, an agreement with the old province or the other supplier brings 3 each, belonging to somebody brings 3, a closed
@@ -244,7 +246,7 @@ modifier = { add = 10 check_variable = { dsa_city_stores < 20 } }
 
 [[category]]
 id = "dsa_br_left_behind_category"
-tag = ["NVS", "BCL", "ONT", "MNB", "QUE", "NBR"]
+tag = ["NVS", "BCL", "ONT", "MNB", "QUE", "NBR", "ABA", "SKW", "CSD"]
 name = "The Ones Who Left"
 desc = "They have their own letterhead now. They still buy our eggs, and their mail still comes to our post office by mistake. We can offer them a charter and mean it."
 icon = "GFX_decision_category_generic_foreign_policy"
@@ -257,7 +259,7 @@ desc = "Offer a charter: their own council, their own purse, and our word that w
 icon = "generic_form_nation"
 cost = 75
 cooldown = 365
-visible = "any_other_country = { dsa_br_left_prev = yes is_subject = no }"
+visible = "any_other_country = { dsa_br_left_prev = yes is_subject = no } OR = { is_subject = no is_subject_of = CAN }"
 available = "has_war = no"
 effect = """
 every_other_country = {

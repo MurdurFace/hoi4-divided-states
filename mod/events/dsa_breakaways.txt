@@ -8,6 +8,9 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = dsa_br_letter.1.a
+		trigger = {
+			OR = { is_subject = no is_subject_of = CAN }
+		}
 		ai_chance = {
 			base = 80
 			modifier = { factor = 0.3 has_government = fascism }
@@ -271,6 +274,82 @@ country_event = {
 	option = {
 		name = dsa_br_letter.17.a
 		add_political_power = 15
+	}
+}
+
+country_event = {
+	id = dsa_br_letter.18
+	title = dsa_br_letter.18.t
+	desc = dsa_br_letter.18.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = {
+		is_subject = no
+	}
+	option = {
+		name = dsa_br_letter.18.a
+		trigger = {
+			country_exists = CAN has_war = no
+		}
+		ai_chance = { base = 75 }
+		custom_effect_tooltip = dsa_br_tt_belong
+		CAN = { set_autonomy = { target = ROOT autonomy_state = autonomy_dsa_province } }
+		set_country_flag = dsa_br_chartered
+		set_country_flag = { flag = dsa_br_new_here value = 1 days = 730 }
+		if = { limit = { NOT = { has_idea = dsa_br_charter_spirit } } add_ideas = dsa_br_charter_spirit }
+	}
+	option = {
+		name = dsa_br_letter.18.b
+		ai_chance = { base = 25 }
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = dsa_br_letter.19
+	title = dsa_br_letter.19.t
+	desc = dsa_br_letter.19.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_br_letter.19.a
+		set_country_flag = dsa_br_may_go_home
+		custom_effect_tooltip = dsa_br_tt_open_home
+	}
+}
+
+country_event = {
+	id = dsa_br_letter.28
+	title = dsa_br_letter.28.t
+	desc = dsa_br_letter.28.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	trigger = {
+		is_subject_of = CAN has_country_flag = dsa_br_chartered
+	}
+	option = {
+		name = dsa_br_letter.28.a
+		ai_chance = { base = 75 }
+		clr_country_flag = dsa_br_chartered
+		set_country_flag = dsa_br_in_canada
+		if = {
+			limit = { has_idea = dsa_br_charter_spirit }
+			swap_ideas = { remove_idea = dsa_br_charter_spirit add_idea = dsa_br_province_of_canada_spirit }
+		}
+	}
+	option = {
+		name = dsa_br_letter.28.b
+		trigger = {
+			has_war = no dsa_br_old_province_exists = yes
+		}
+		ai_chance = { base = 25 }
+		custom_effect_tooltip = dsa_br_tt_belong
+		hidden_effect = {
+			dsa_br_leave_overlord = yes
+			dsa_br_become_chartered = yes
+		}
+		set_country_flag = { flag = dsa_br_new_here value = 1 days = 730 }
+		if = { limit = { NOT = { has_idea = dsa_br_charter_spirit } } add_ideas = dsa_br_charter_spirit }
 	}
 }
 
