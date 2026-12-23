@@ -107,7 +107,7 @@ def render_map(game: Path, colour_of, labels: dict[str, str], tags: set[str], re
     for y in range(150, 900, 2):
         for x in range(700, 2000, 2):
             p = col2prov.get(px[x, y])
-            if p in prov_state and owner.get(prov_state[p]) in tags and owner.get(prov_state[p]) != "ALK":
+            if p in prov_state and owner.get(prov_state[p]) in tags and owner.get(prov_state[p]) not in ("ALK", "HAW"):
                 xs.append(x)
                 ys.append(y)
     x0, x1, y0, y1 = min(xs) - 30, max(xs) + 30, min(ys) - 20, max(ys) + 40

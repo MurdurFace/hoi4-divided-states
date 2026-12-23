@@ -1,0 +1,284 @@
+# Hawaii's meters, the missions that warn of a rising, and the modifier the five interests move (tools/islands.py).
+# Design: docs/design/HAW_tree.md. The decisions, the monthly count and the governments are in data/world/HAW.toml.
+# All numbers are starting values for test runs. The interests are interests, not peoples (docs/lore.md).
+
+prefix = "dsa_haw"
+tags = ["HAW"]
+
+# Trust gives a step from -3 to 3; power makes it larger or smaller (50 is the measure).
+refresh = """
+# sugar
+set_temp_variable = { var = dsa_step value = 0 }
+if = { limit = { check_variable = { dsa_haw_trust_sugar > 84 } } set_temp_variable = { var = dsa_step value = 3 } }
+else_if = { limit = { check_variable = { dsa_haw_trust_sugar > 69 } } set_temp_variable = { var = dsa_step value = 2 } }
+else_if = { limit = { check_variable = { dsa_haw_trust_sugar > 55 } } set_temp_variable = { var = dsa_step value = 1 } }
+else_if = { limit = { check_variable = { dsa_haw_trust_sugar < 15 } } set_temp_variable = { var = dsa_step value = -3 } }
+else_if = { limit = { check_variable = { dsa_haw_trust_sugar < 30 } } set_temp_variable = { var = dsa_step value = -2 } }
+else_if = { limit = { check_variable = { dsa_haw_trust_sugar < 45 } } set_temp_variable = { var = dsa_step value = -1 } }
+multiply_temp_variable = { var = dsa_step value = dsa_haw_power_sugar }
+divide_temp_variable = { var = dsa_step value = 50 }
+set_variable = { var = dsa_haw_mod_goods value = dsa_step }
+multiply_variable = { var = dsa_haw_mod_goods value = -0.02 }
+set_variable = { var = dsa_haw_mod_trade value = dsa_step }
+multiply_variable = { var = dsa_haw_mod_trade value = 0.04 }
+# garrison
+set_temp_variable = { var = dsa_step value = 0 }
+if = { limit = { check_variable = { dsa_haw_trust_garrison > 84 } } set_temp_variable = { var = dsa_step value = 3 } }
+else_if = { limit = { check_variable = { dsa_haw_trust_garrison > 69 } } set_temp_variable = { var = dsa_step value = 2 } }
+else_if = { limit = { check_variable = { dsa_haw_trust_garrison > 55 } } set_temp_variable = { var = dsa_step value = 1 } }
+else_if = { limit = { check_variable = { dsa_haw_trust_garrison < 15 } } set_temp_variable = { var = dsa_step value = -3 } }
+else_if = { limit = { check_variable = { dsa_haw_trust_garrison < 30 } } set_temp_variable = { var = dsa_step value = -2 } }
+else_if = { limit = { check_variable = { dsa_haw_trust_garrison < 45 } } set_temp_variable = { var = dsa_step value = -1 } }
+multiply_temp_variable = { var = dsa_step value = dsa_haw_power_garrison }
+divide_temp_variable = { var = dsa_step value = 50 }
+set_variable = { var = dsa_haw_mod_org value = dsa_step }
+multiply_variable = { var = dsa_haw_mod_org value = 0.03 }
+set_variable = { var = dsa_haw_mod_training value = dsa_step }
+multiply_variable = { var = dsa_haw_mod_training value = -0.04 }
+# statehood
+set_temp_variable = { var = dsa_step value = 0 }
+if = { limit = { check_variable = { dsa_haw_trust_statehood > 84 } } set_temp_variable = { var = dsa_step value = 3 } }
+else_if = { limit = { check_variable = { dsa_haw_trust_statehood > 69 } } set_temp_variable = { var = dsa_step value = 2 } }
+else_if = { limit = { check_variable = { dsa_haw_trust_statehood > 55 } } set_temp_variable = { var = dsa_step value = 1 } }
+else_if = { limit = { check_variable = { dsa_haw_trust_statehood < 15 } } set_temp_variable = { var = dsa_step value = -3 } }
+else_if = { limit = { check_variable = { dsa_haw_trust_statehood < 30 } } set_temp_variable = { var = dsa_step value = -2 } }
+else_if = { limit = { check_variable = { dsa_haw_trust_statehood < 45 } } set_temp_variable = { var = dsa_step value = -1 } }
+multiply_temp_variable = { var = dsa_step value = dsa_haw_power_statehood }
+divide_temp_variable = { var = dsa_step value = 50 }
+set_variable = { var = dsa_haw_mod_politics value = dsa_step }
+multiply_variable = { var = dsa_haw_mod_politics value = 0.04 }
+# crown
+set_temp_variable = { var = dsa_step value = 0 }
+if = { limit = { check_variable = { dsa_haw_trust_crown > 84 } } set_temp_variable = { var = dsa_step value = 3 } }
+else_if = { limit = { check_variable = { dsa_haw_trust_crown > 69 } } set_temp_variable = { var = dsa_step value = 2 } }
+else_if = { limit = { check_variable = { dsa_haw_trust_crown > 55 } } set_temp_variable = { var = dsa_step value = 1 } }
+else_if = { limit = { check_variable = { dsa_haw_trust_crown < 15 } } set_temp_variable = { var = dsa_step value = -3 } }
+else_if = { limit = { check_variable = { dsa_haw_trust_crown < 30 } } set_temp_variable = { var = dsa_step value = -2 } }
+else_if = { limit = { check_variable = { dsa_haw_trust_crown < 45 } } set_temp_variable = { var = dsa_step value = -1 } }
+multiply_temp_variable = { var = dsa_step value = dsa_haw_power_crown }
+divide_temp_variable = { var = dsa_step value = 50 }
+set_variable = { var = dsa_haw_mod_order value = dsa_step }
+multiply_variable = { var = dsa_haw_mod_order value = 0.02 }
+set_variable = { var = dsa_haw_mod_recruits value = dsa_step }
+multiply_variable = { var = dsa_haw_mod_recruits value = 0.03 }
+# unions
+set_temp_variable = { var = dsa_step value = 0 }
+if = { limit = { check_variable = { dsa_haw_trust_unions > 84 } } set_temp_variable = { var = dsa_step value = 3 } }
+else_if = { limit = { check_variable = { dsa_haw_trust_unions > 69 } } set_temp_variable = { var = dsa_step value = 2 } }
+else_if = { limit = { check_variable = { dsa_haw_trust_unions > 55 } } set_temp_variable = { var = dsa_step value = 1 } }
+else_if = { limit = { check_variable = { dsa_haw_trust_unions < 15 } } set_temp_variable = { var = dsa_step value = -3 } }
+else_if = { limit = { check_variable = { dsa_haw_trust_unions < 30 } } set_temp_variable = { var = dsa_step value = -2 } }
+else_if = { limit = { check_variable = { dsa_haw_trust_unions < 45 } } set_temp_variable = { var = dsa_step value = -1 } }
+multiply_temp_variable = { var = dsa_step value = dsa_haw_power_unions }
+divide_temp_variable = { var = dsa_step value = 50 }
+set_variable = { var = dsa_haw_mod_building value = dsa_step }
+multiply_variable = { var = dsa_haw_mod_building value = 0.04 }
+set_variable = { var = dsa_haw_mod_output value = dsa_step }
+multiply_variable = { var = dsa_haw_mod_output value = 0.02 }
+dsa_haw_hunger_check = yes
+force_update_dynamic_modifier = yes
+"""
+
+# ROOT won a civil war and FROM is gone.
+civil_war_end = """
+if = {
+	limit = { original_tag = HAW }
+	if = {
+		limit = { has_country_flag = dsa_haw_rebels }
+		clr_country_flag = dsa_haw_rebels
+		dsa_haw_rebels_won = yes
+	}
+	else = { dsa_haw_rising_put_down = yes }
+}
+"""
+
+# ---------------------------------------------------------------------------- the food ----
+
+[[meter]]
+id = "fields"
+name = "Food grown at home"
+start = 35   # about a third of the islands' food was grown there in the 1930s (HAW_land.md section 4)
+
+[[meter]]
+id = "ships"
+name = "Food brought by ship"
+start = 20
+
+[[meter]]
+id = "stores"
+name = "The Stockpile"
+start = 100
+
+# ------------------------------------------------------------------- the five interests ----
+
+[[meter]]
+id = "trust_sugar"
+name = "Trust of the sugar companies"
+start = 60
+
+[[meter]]
+id = "power_sugar"
+name = "Power of the sugar companies"
+start = 62
+good = false
+
+[[meter]]
+id = "trust_garrison"
+name = "Trust of the garrison"
+start = 45
+
+[[meter]]
+id = "power_garrison"
+name = "Power of the garrison"
+start = 75
+good = false
+
+[[meter]]
+id = "trust_statehood"
+name = "Trust of the statehood supporters"
+start = 60
+
+[[meter]]
+id = "power_statehood"
+name = "Power of the statehood supporters"
+start = 50
+good = false
+
+[[meter]]
+id = "trust_crown"
+name = "Trust of the royalists"
+start = 40
+
+[[meter]]
+id = "power_crown"
+name = "Power of the royalists"
+start = 35
+good = false
+
+[[meter]]
+id = "trust_unions"
+name = "Trust of the field and dock unions"
+start = 35
+
+[[meter]]
+id = "power_unions"
+name = "Power of the field and dock unions"
+start = 35
+good = false
+
+[[modifier]]
+id = "dsa_haw_five_interests_modifier"
+name = "The Five Interests"
+desc = "What the sugar companies, the garrison, the statehood supporters, the royalists and the unions add to the country or take from it. Each helps a government it trusts and hinders one it does not, and the powerful do more of both."
+icon = "GFX_idea_generic_political_support"
+values = { consumer_goods_factor = "dsa_haw_mod_goods", trade_opinion_factor = "dsa_haw_mod_trade", army_org_factor = "dsa_haw_mod_org", training_time_army_factor = "dsa_haw_mod_training", political_power_factor = "dsa_haw_mod_politics", stability_factor = "dsa_haw_mod_order", conscription_factor = "dsa_haw_mod_recruits", production_speed_buildings_factor = "dsa_haw_mod_building", industrial_capacity_factory = "dsa_haw_mod_output" }
+
+# ------------------------------------------------------------------------- the warnings ----
+
+[[mission]]
+id = "dsa_haw_warning_sugar"
+category = "dsa_haw_islands_category"
+name = "The Owners Arm"
+desc = "The mills on Maui and Kauai have ordered four hundred rifles and called them pest control. The sugar companies are strong enough to fight this government and no longer trust it enough not to. Win back some trust, or break their power, before the rifles are unpacked. The warning ends when their trust is above 34 or their power below 50."
+icon = "generic_prepare_civil_war"
+days = 120
+available = """
+OR = {
+	dsa_haw_trust_sugar_over_34 = yes
+	dsa_haw_power_sugar_under_50 = yes
+}
+"""
+cancel = """
+OR = {
+	has_civil_war = yes
+	has_country_flag = dsa_haw_ruled_by_sugar
+}
+"""
+complete = """
+add_stability = 0.03
+"""
+timeout = """
+country_event = { id = dsa_haw.5 }
+"""
+
+[[mission]]
+id = "dsa_haw_warning_garrison"
+category = "dsa_haw_islands_category"
+name = "The Barracks Are Quiet"
+desc = "At Schofield the officers have stopped inviting anyone from the government to dinner. The garrison is strong enough to take Honolulu before breakfast and trusts us too little to mind doing it. Pay the men, or let the stores that feed them run down, before it comes to that. The warning ends when their trust is above 34 or their power below 50."
+icon = "generic_prepare_civil_war"
+days = 120
+available = """
+OR = {
+	dsa_haw_trust_garrison_over_34 = yes
+	dsa_haw_power_garrison_under_50 = yes
+}
+"""
+cancel = """
+OR = {
+	has_civil_war = yes
+	has_country_flag = dsa_haw_ruled_by_garrison
+}
+"""
+complete = """
+add_stability = 0.03
+"""
+timeout = """
+country_event = { id = dsa_haw.6 }
+"""
+
+[[mission]]
+id = "dsa_haw_warning_unions"
+category = "dsa_haw_islands_category"
+name = "Every Dock and Every Field"
+desc = "The unions have set a day. If nothing changes before it, the cane will stand, the ships will sit, and the men who used to cut and load will be holding Hilo with whatever they have. Win back some trust while there is still a calendar to look at. The warning ends when their trust is above 34 or their power below 50."
+icon = "generic_prepare_civil_war"
+days = 120
+available = """
+OR = {
+	dsa_haw_trust_unions_over_34 = yes
+	dsa_haw_power_unions_under_50 = yes
+}
+"""
+cancel = """
+OR = {
+	has_civil_war = yes
+	has_country_flag = dsa_haw_ruled_by_unions
+}
+"""
+complete = """
+add_stability = 0.03
+"""
+timeout = """
+country_event = { id = dsa_haw.7 }
+"""
+
+# --------------------------------------------------------------------------- the words ----
+
+[[text]]
+id = "dsa_haw_food_line"
+lines = [
+	["has_country_flag = dsa_haw_feeds_itself", "§GThe islands feed themselves. No blockade can starve them.§!"],
+	["has_idea = dsa_haw_famine_spirit", "§RThe stores are empty and there is famine.§!"],
+	["has_idea = dsa_haw_hunger_spirit", "§RThe stores are empty and people are hungry.§!"],
+	["has_idea = dsa_haw_short_commons_spirit", "§RThe stores are empty and everyone eats a little less.§!"],
+	["check_variable = { dsa_haw_gap > 0 }", "§YThe stockpile makes up the difference, and it is running down.§!"],
+	["", "§GThere is enough for now.§!"],
+]
+
+[[text]]
+id = "dsa_haw_ruler_line"
+lines = [
+	["has_country_flag = dsa_haw_ruled_by_statehood", "The Commonwealth governs from the palace."],
+	["has_country_flag = dsa_haw_ruled_by_crown", "The Crown governs from the palace."],
+	["has_country_flag = dsa_haw_ruled_by_sugar", "The companies govern from Merchant Street."],
+	["has_country_flag = dsa_haw_ruled_by_garrison", "The Department governs from Fort Shafter."],
+	["has_country_flag = dsa_haw_ruled_by_unions", "The unions govern from the docks."],
+	["", "An appointed governor holds the palace, and nobody is left to appoint the next one."],
+]
+
+[[cosmetic]]
+tag = "HAW_COMPANY"
+name = "Republic of Hawaii"
+adjective = "Hawaiian"
+flag = "HAW"

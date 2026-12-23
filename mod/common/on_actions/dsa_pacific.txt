@@ -4,6 +4,21 @@ on_actions = {
 	on_startup = {
 		effect = {
 			FED = { dsa_find_voices = yes }
+			HAW = {
+				dsa_haw_engine_start = yes
+				country_event = { id = dsa_haw.1 days = 2 }
+				country_event = { id = dsa_haw.2 days = 5 }
+				if = {
+					limit = { is_ai = yes }
+					random_list = {
+						30 = { dsa_haw_trust_statehood_up_10 = yes }
+						25 = { dsa_haw_trust_crown_up_25 = yes dsa_haw_power_crown_up_10 = yes set_country_flag = dsa_haw_leans_crown }
+						15 = { dsa_haw_trust_sugar_up_10 = yes set_country_flag = dsa_haw_leans_sugar }
+						20 = { dsa_haw_trust_unions_up_25 = yes dsa_haw_power_unions_up_10 = yes set_country_flag = dsa_haw_leans_unions }
+						10 = { set_country_flag = dsa_haw_leans_garrison }
+					}
+				}
+			}
 			if = { limit = { country_exists = JAP } JAP = { country_event = { id = dsa_pacific.1 days = 5 } } }
 			if = { limit = { country_exists = PHI } PHI = { country_event = { id = dsa_pacific.20 days = 4 } } }
 			if = { limit = { country_exists = CHI } CHI = { country_event = { id = dsa_pacific.40 days = 7 } } }
@@ -22,6 +37,14 @@ on_actions = {
 	}
 	on_monthly = {
 		effect = {
+			if = {
+				limit = { original_tag = HAW }
+			dsa_find_voices = yes
+			if = {
+				limit = { has_country_flag = dsa_haw_engine NOT = { has_country_flag = dsa_haw_rebels } }
+				dsa_haw_month = yes
+			}
+			}
 			if = {
 				limit = { original_tag = JAP }
 			dsa_find_voices = yes
