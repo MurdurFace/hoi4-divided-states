@@ -71,6 +71,7 @@ Britain's sleeve. All three start with *The Air Gap*.
 - The strikes of June 1936 won real things. They are not a cause of 1940 in this mod's text.
 - France was an empire; the men who would fly or fight for it included many who could not vote in it.
 - Nothing hints at Vichy as a sensible outcome.
+- Skilled work at the Martin plant was closed to Black workers until a campaign by Baltimore's NAACP, Urban League and CIO in 1940 and 1941 [8].
 
 ## 11. Sources
 
@@ -81,7 +82,8 @@ Britain's sleeve. All three start with *The Air Gap*.
 5. http://www.historyofwar.org/articles/weapons_curtiss_hawk_75.html
 6. https://en.wikipedia.org/wiki/Douglas_A-20_Havoc
 7. https://en.wikipedia.org/wiki/Martin_Maryland
+8. https://baltimoreheritage.github.io/civil-rights-heritage/1930-1965
 
 ## 12. Verification
 
-Opened and read: 1 to 7. The size of the strikes in section 1 is general knowledge **(unverified)**.
+Opened and read: 1 to 7. Source 8 was seen as a search extract. The size of the strikes in section 1 is general knowledge **(unverified)**.

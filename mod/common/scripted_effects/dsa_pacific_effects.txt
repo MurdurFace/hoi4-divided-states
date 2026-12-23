@@ -9,6 +9,48 @@ dsa_find_voices = {
 	375 = { controller = { if = { limit = { dsa_is_state_nation = yes } save_global_event_target_as = dsa_gulf_voice } } }
 	if = { limit = { has_event_target = dsa_gulf_voice } 371 = { controller = { if = { limit = { dsa_is_state_nation = yes NOT = { tag = event_target:dsa_gulf_voice } strength_ratio = { tag = event_target:dsa_gulf_voice ratio > 1 } } save_global_event_target_as = dsa_gulf_voice } } } }
 	else = { 371 = { controller = { if = { limit = { dsa_is_state_nation = yes } save_global_event_target_as = dsa_gulf_voice } } } }
+	clear_global_event_target = dsa_chesapeake_voice
+	361 = { controller = { if = { limit = { dsa_is_state_nation = yes } save_global_event_target_as = dsa_chesapeake_voice } } }
+	clear_global_event_target = dsa_lakes_voice
+	1180 = { controller = { if = { limit = { dsa_is_state_nation = yes } save_global_event_target_as = dsa_lakes_voice } } }
+	if = { limit = { has_event_target = dsa_lakes_voice } 1183 = { controller = { if = { limit = { dsa_is_state_nation = yes NOT = { tag = event_target:dsa_lakes_voice } strength_ratio = { tag = event_target:dsa_lakes_voice ratio > 1 } } save_global_event_target_as = dsa_lakes_voice } } } }
+	else = { 1183 = { controller = { if = { limit = { dsa_is_state_nation = yes } save_global_event_target_as = dsa_lakes_voice } } } }
+	clear_global_event_target = dsa_border_voice
+	1116 = { controller = { if = { limit = { dsa_is_state_nation = yes } save_global_event_target_as = dsa_border_voice } } }
+	clear_global_event_target = dsa_arms_voice
+	set_temp_variable = { dsa_most_arms = 0 }
+	every_country = {
+		if = {
+			limit = { dsa_is_state_nation = yes check_variable = { num_of_military_factories > dsa_most_arms } }
+			set_temp_variable = { dsa_most_arms = num_of_military_factories }
+			save_global_event_target_as = dsa_arms_voice
+		}
+	}
+}
+
+dsa_contract_signed = {
+	if = { limit = { has_idea = dsa_eng_no_arsenal_spirit } remove_ideas = dsa_eng_no_arsenal_spirit }
+	else_if = { limit = { has_idea = dsa_fra_air_gap_spirit } remove_ideas = dsa_fra_air_gap_spirit }
+	else_if = {
+		limit = { has_idea = dsa_american_contracts_spirit }
+		swap_ideas = { remove_idea = dsa_american_contracts_spirit add_idea = dsa_american_contracts_2_spirit }
+	}
+	else_if = { limit = { NOT = { has_idea = dsa_american_contracts_2_spirit } } add_ideas = dsa_american_contracts_spirit }
+}
+
+dsa_contract_sold = {
+	add_cic = 400
+	set_country_flag = dsa_arms_europe
+	dsa_strengthen_works = yes
+	if = {
+		limit = { country_exists = GER GER = { has_government = fascism } }
+		GER = { add_opinion_modifier = { target = PREV modifier = dsa_arms_our_enemies } }
+	}
+}
+
+dsa_end_neutral_promise = {
+	clr_country_flag = dsa_neutral_promise
+	if = { limit = { country_exists = GER } GER = { add_opinion_modifier = { target = PREV modifier = dsa_broke_neutral_promise } } }
 }
 
 dsa_end_pacific_oil = {

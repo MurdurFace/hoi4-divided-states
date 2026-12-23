@@ -1,0 +1,486 @@
+# Britain, France, Germany and the Soviet Union after the collapse (docs/design/world.md section 5). Built by tools/pacific.py,
+# which explains the format. Events are in data/events/europe.toml and spirits in data/ideas/europe.toml.
+# The AI takes any decision weighted above zero, so each `ai` starts from 0 or carries a reason.
+
+# ------------------------------------------------------------------------- opening ----
+
+[[startup]]
+effect = """
+if = { limit = { country_exists = ENG } ENG = { country_event = { id = dsa_europe.1 days = 6 } } }
+if = { limit = { country_exists = FRA } FRA = { country_event = { id = dsa_europe.10 days = 8 } } }
+if = { limit = { country_exists = GER } GER = { country_event = { id = dsa_europe.20 days = 9 } } }
+if = { limit = { country_exists = SOV } SOV = { country_event = { id = dsa_europe.30 days = 10 } } }
+"""
+
+# ------------------------------------------------------------------------- shared effects ----
+
+# For the buyer. The first contract ends the shortage; the next two are worth something.
+[[effect]]
+id = "dsa_contract_signed"
+body = """
+if = { limit = { has_idea = dsa_eng_no_arsenal_spirit } remove_ideas = dsa_eng_no_arsenal_spirit }
+else_if = { limit = { has_idea = dsa_fra_air_gap_spirit } remove_ideas = dsa_fra_air_gap_spirit }
+else_if = {
+	limit = { has_idea = dsa_american_contracts_spirit }
+	swap_ideas = { remove_idea = dsa_american_contracts_spirit add_idea = dsa_american_contracts_2_spirit }
+}
+else_if = { limit = { NOT = { has_idea = dsa_american_contracts_2_spirit } } add_ideas = dsa_american_contracts_spirit }
+"""
+
+# For the state that sells. Berlin takes note.
+[[effect]]
+id = "dsa_contract_sold"
+body = """
+add_cic = 400
+set_country_flag = dsa_arms_europe
+dsa_strengthen_works = yes
+if = {
+	limit = { country_exists = GER GER = { has_government = fascism } }
+	GER = { add_opinion_modifier = { target = PREV modifier = dsa_arms_our_enemies } }
+}
+"""
+
+[[effect]]
+id = "dsa_end_neutral_promise"
+body = """
+clr_country_flag = dsa_neutral_promise
+if = { limit = { country_exists = GER } GER = { add_opinion_modifier = { target = PREV modifier = dsa_broke_neutral_promise } } }
+"""
+
+# ------------------------------------------------------------------------- opinions ----
+
+[[opinion]]
+id = "dsa_arms_our_enemies"
+name = "They arm our enemies"
+value = -20
+[[opinion]]
+id = "dsa_broke_neutral_promise"
+name = "Broke a promise to stay neutral"
+value = -30
+[[opinion]]
+id = "dsa_sells_to_nobody"
+name = "Sells to nobody, by agreement"
+value = 25
+[[opinion]]
+id = "dsa_would_not_sell"
+name = "Would not sell to us"
+value = -10
+[[opinion]]
+id = "dsa_feeds_berlin"
+name = "They feed Berlin's factories"
+value = -25
+[[opinion]]
+id = "dsa_moscows_hand"
+name = "Moscow's hand in America"
+value = -25
+[[opinion]]
+id = "dsa_kept_out_of_america"
+name = "Stayed out of America"
+value = 25
+[[opinion]]
+id = "dsa_comrades"
+name = "They helped us when nobody else would"
+value = 30
+[[opinion]]
+id = "dsa_party_line"
+name = "They want to give us orders"
+value = -20
+[[opinion]]
+id = "dsa_let_them_go"
+name = "Let our people come home"
+value = 25
+[[opinion]]
+id = "dsa_kept_our_people"
+name = "Will not say where our people are"
+value = -40
+
+# ------------------------------------------------------------------------- Britain ----
+
+[[category]]
+id = "dsa_britain_after_america_category"
+tag = "ENG"
+name = "The Other Side of the Atlantic"
+desc = "The factories are still there. The country they were in is not. Each contract has to be asked for separately, and any state may have promised Berlin that it will sell to nobody."
+icon = "GFX_decision_category_generic_arms_trade"
+
+[[decision]]
+category = "dsa_britain_after_america_category"
+id = "dsa_eng_patrol_aircraft"
+name = "Patrol Aircraft from Burbank"
+desc = "The Air Ministry needs something that can look at the North Sea for six hours at a time. A company in [dsa_pacific_voice.GetNameDef] says it can turn its airliner into one."
+icon = "generic_air"
+cost = 40
+cooldown = 365
+visible = "has_capitulated = no dsa_pacific_speaks = yes NOT = { has_idea = dsa_eng_burbank_patrols_spirit }"
+available = "date > 1936.10.1 NOT = { has_war_with = @PACIFIC } @PACIFIC = { NOT = { has_country_flag = dsa_neutral_promise } }"
+effect = "@PACIFIC = { country_event = { id = dsa_europe.2 days = 4 } }"
+ai = """
+base = 8
+modifier = { factor = 2 has_country_flag = dsa_eng_buys }
+modifier = { factor = 2 has_war_with = GER }
+"""
+
+[[decision]]
+category = "dsa_britain_after_america_category"
+id = "dsa_eng_trucks_and_shells"
+name = "Trucks and Shells"
+desc = "No state has more arms works than [dsa_arms_voice.GetNameDef]. The Ministry has a list. It is mostly trucks, shells, and the machines that make shells."
+icon = "generic_trucks"
+cost = 40
+cooldown = 365
+visible = "has_capitulated = no dsa_arms_speaks = yes"
+available = "date > 1937.1.1 NOT = { has_war_with = @ARMS } @ARMS = { NOT = { has_country_flag = dsa_neutral_promise } }"
+effect = "@ARMS = { country_event = { id = dsa_europe.3 days = 4 } }"
+ai = """
+base = 6
+modifier = { factor = 2 has_country_flag = dsa_eng_buys }
+modifier = { factor = 2 has_war_with = GER }
+"""
+
+[[decision]]
+category = "dsa_britain_after_america_category"
+id = "dsa_eng_new_york_loan"
+name = "A Loan in New York"
+desc = "The old debt was owed to a government that no longer exists. The banks in [dsa_atlantic_voice.GetNameDef] do exist, and have long memories. They would want something as security this time."
+icon = "generic_fundraising"
+cost = 50
+cooldown = 730
+visible = "has_capitulated = no dsa_atlantic_speaks = yes NOT = { has_idea = dsa_eng_new_york_credit_spirit }"
+available = "NOT = { has_war_with = @ATLANTIC } OR = { has_war = yes date > 1937.3.1 }"
+effect = "@ATLANTIC = { country_event = { id = dsa_europe.4 days = 5 } }"
+ai = """
+base = 5
+modifier = { factor = 2 has_country_flag = dsa_eng_buys }
+modifier = { factor = 3 has_war_with = GER }
+"""
+
+[[decision]]
+category = "dsa_britain_after_america_category"
+id = "dsa_eng_outbid_berlin"
+name = "Outbid Berlin"
+desc = "One of the states has promised Germany that it will sell arms to nobody. It costs Germany very little and costs us a great deal. Everything has a price, including a promise."
+icon = "generic_break_treaty"
+cost = 60
+cooldown = 180
+visible = "has_capitulated = no any_other_country = { dsa_is_state_nation = yes has_country_flag = dsa_neutral_promise }"
+effect = """
+random_other_country = {
+	limit = { dsa_is_state_nation = yes has_country_flag = dsa_neutral_promise NOT = { has_war_with = ROOT } }
+	country_event = { id = dsa_europe.5 days = 4 }
+}
+"""
+ai = """
+base = 6
+modifier = { factor = 2 has_country_flag = dsa_eng_buys }
+modifier = { factor = 3 has_war_with = GER }
+"""
+
+[[strategy]]
+id = "dsa_eng_rearms_early"
+tag = "ENG"
+when = "has_country_flag = dsa_eng_rearms has_war = no date < 1939.1.1"
+does = [["added_military_to_civilian_factory_ratio", "", 10]]
+
+[[monthly]]
+tag = "ENG"
+effect = """
+# When France falls its American orders are still being built (the real Britain took them over).
+if = {
+	limit = {
+		has_capitulated = no
+		has_war_with = GER
+		NOT = { has_country_flag = dsa_french_orders_asked }
+		country_exists = FRA
+		FRA = { has_capitulated = yes has_country_flag = dsa_fra_has_orders }
+	}
+	set_country_flag = dsa_french_orders_asked
+	country_event = { id = dsa_europe.6 days = 3 }
+}
+if = {
+	limit = { has_capitulated = no dsa_union_is_back = yes NOT = { has_country_flag = dsa_union_noticed } }
+	set_country_flag = dsa_union_noticed
+	country_event = { id = dsa_europe.7 days = 8 }
+}
+"""
+
+# ------------------------------------------------------------------------- France ----
+
+[[category]]
+id = "dsa_france_after_america_category"
+tag = "FRA"
+name = "Aircraft for France"
+desc = "The workshops at home cannot build modern aircraft fast enough. Three American states can. Ask them, or ask London how many squadrons it means to send."
+icon = "GFX_decision_category_generic_arms_trade"
+
+[[decision]]
+category = "dsa_france_after_america_category"
+id = "dsa_fra_buffalo_fighters"
+name = "Fighters from Buffalo"
+desc = "The Curtiss company builds a good fighter in Buffalo, and will build it with French instruments. [dsa_atlantic_voice.GetNameDefCap] would have to let it leave. Our own makers will be furious."
+icon = "generic_air"
+cost = 40
+cooldown = 365
+visible = "has_capitulated = no dsa_atlantic_speaks = yes"
+available = "date > 1937.1.1 NOT = { has_war_with = @ATLANTIC } @ATLANTIC = { NOT = { has_country_flag = dsa_neutral_promise } }"
+effect = "@ATLANTIC = { country_event = { id = dsa_europe.11 days = 4 } }"
+ai = """
+base = 9
+modifier = { factor = 2 has_country_flag = dsa_fra_buys }
+modifier = { factor = 2 has_war_with = GER }
+"""
+
+[[decision]]
+category = "dsa_france_after_america_category"
+id = "dsa_fra_baltimore_bombers"
+name = "Bombers from Baltimore"
+desc = "Mr. Martin's works at Baltimore have a light bomber that the American army did not want. [dsa_chesapeake_voice.GetNameDefCap] would be glad of the wages."
+icon = "generic_air"
+cost = 40
+cooldown = 365
+visible = "has_capitulated = no dsa_chesapeake_speaks = yes"
+available = "date > 1938.1.1 NOT = { has_war_with = @CHESAPEAKE } @CHESAPEAKE = { NOT = { has_country_flag = dsa_neutral_promise } }"
+effect = "@CHESAPEAKE = { country_event = { id = dsa_europe.12 days = 4 } }"
+ai = """
+base = 7
+modifier = { factor = 2 has_country_flag = dsa_fra_buys }
+modifier = { factor = 2 has_war_with = GER }
+"""
+
+[[decision]]
+category = "dsa_france_after_america_category"
+id = "dsa_fra_el_segundo_bombers"
+name = "Bombers from El Segundo"
+desc = "Send an officer to [dsa_pacific_voice.GetNameDef] to fly in the new Douglas bomber. He should travel in plain clothes, and mention it to nobody."
+icon = "generic_air"
+cost = 40
+cooldown = 365
+visible = "has_capitulated = no dsa_pacific_speaks = yes"
+available = "date > 1938.6.1 NOT = { has_war_with = @PACIFIC } @PACIFIC = { NOT = { has_country_flag = dsa_neutral_promise } }"
+effect = "@PACIFIC = { country_event = { id = dsa_europe.13 days = 4 } }"
+ai = """
+base = 7
+modifier = { factor = 2 has_country_flag = dsa_fra_buys }
+modifier = { factor = 2 has_war_with = GER }
+"""
+
+[[decision]]
+category = "dsa_france_after_america_category"
+id = "dsa_fra_plain_answer"
+name = "A Plain Answer from London"
+desc = "In the last war the Americans came in the end. Nobody is coming this time except the British, if they are. Ask them to say so on paper."
+icon = "generic_political_discourse"
+cost = 50
+once = true
+visible = "has_capitulated = no country_exists = ENG has_government = democratic"
+available = "date > 1936.6.1 NOT = { has_war_with = ENG } ENG = { has_capitulated = no }"
+effect = "ENG = { country_event = { id = dsa_europe.14 days = 5 } }"
+ai = """
+base = 8
+modifier = { factor = 3 has_country_flag = dsa_fra_leans }
+"""
+
+[[monthly]]
+tag = "FRA"
+effect = """
+if = {
+	limit = { has_capitulated = no dsa_union_is_back = yes NOT = { has_country_flag = dsa_union_noticed } }
+	set_country_flag = dsa_union_noticed
+	country_event = { id = dsa_europe.16 days = 9 }
+}
+"""
+
+# ------------------------------------------------------------------------- Germany ----
+
+[[category]]
+id = "dsa_germany_after_america_category"
+tag = "GER"
+name = "The Distant Factory"
+desc = "The cotton, the copper and the lard used to come from one country, and so did the armies of 1918. Its pieces can be traded with. Some of them have granted a boycott of our goods and will not open the letter."
+icon = "GFX_decision_category_generic_trade"
+
+[[decision]]
+category = "dsa_germany_after_america_category"
+id = "dsa_ger_cotton_barter"
+name = "Cotton for Machinery"
+desc = "Washington turned this bargain down in 1935: cotton, against German goods and not against money. [dsa_gulf_voice.GetNameDefCap] has the cotton, and fewer people to consult."
+icon = "generic_consumer_goods"
+cost = 35
+cooldown = 365
+visible = "dsa_gulf_speaks = yes has_idea = dsa_ger_lost_cotton_spirit"
+available = "NOT = { has_war_with = @GULF } NOT = { has_war_with = ENG } @GULF = { NOT = { has_idea = dsa_no_german_goods_spirit } }"
+effect = "@GULF = { country_event = { id = dsa_europe.21 days = 4 } }"
+ai = """
+base = 10
+modifier = { factor = 2 has_country_flag = dsa_ger_barters }
+"""
+
+[[decision]]
+category = "dsa_germany_after_america_category"
+id = "dsa_ger_neutral_promise"
+name = "A Promise to Sell to Nobody"
+desc = "[dsa_arms_voice.GetNameDefCap] has more arms works than any other state. We cannot use them. We can pay, a little, to see that nobody else does."
+icon = "generic_political_discourse"
+cost = 50
+cooldown = 365
+visible = "dsa_arms_speaks = yes NOT = { @ARMS = { has_country_flag = dsa_neutral_promise } }"
+available = "date > 1936.6.1 NOT = { has_war_with = @ARMS } @ARMS = { NOT = { has_idea = dsa_no_german_goods_spirit } }"
+effect = "@ARMS = { country_event = { id = dsa_europe.22 days = 4 } }"
+ai = """
+base = 6
+modifier = { factor = 2 has_country_flag = dsa_ger_wants_neutrals }
+modifier = { factor = 2 has_war_with = ENG }
+"""
+
+[[decision]]
+category = "dsa_germany_after_america_category"
+id = "dsa_ger_opel_shares"
+name = "The Opel Shares"
+desc = "The army's best truck works belongs to a company in Detroit, and the company now belongs to a different country from the one that bought it. Write to its government and ask what it would like to happen."
+icon = "generic_motorized"
+cost = 35
+once = true
+visible = "dsa_lakes_speaks = yes has_government = fascism"
+available = "date > 1936.9.1 NOT = { has_war_with = @LAKES }"
+effect = "@LAKES = { country_event = { id = dsa_europe.23 days = 4 } }"
+ai = "base = 8"
+
+# "Later" only holds an AI Germany back for one winter: the date ends it, so the war still comes (W1). The base game holds
+# back a granted war goal on Poland with the same strategy (GER_dont_act_on_danzig_if_things_went_south).
+[[strategy]]
+id = "dsa_ger_one_more_winter"
+tag = "GER"
+when = """
+has_country_flag = dsa_ger_waits
+date < 1940.3.1
+NOT = { has_war_with = ENG }
+NOT = { has_war_with = FRA }
+NOT = { has_war_with = POL }
+"""
+does = [["declare_war", "POL", -2000], ["declare_war", "FRA", -2000], ["declare_war", "BEL", -2000], ["declare_war", "HOL", -2000], ["declare_war", "LUX", -2000]]
+
+[[monthly]]
+tag = "GER"
+effect = """
+# The conference of November 1937, with a different question on the table.
+if = {
+	limit = {
+		date > 1937.10.20
+		date < 1939.1.1
+		has_government = fascism
+		has_war = no
+		NOT = { has_country_flag = dsa_ger_time_asked }
+	}
+	set_country_flag = dsa_ger_time_asked
+	country_event = { id = dsa_europe.24 days = 5 random_days = 10 }
+}
+if = {
+	limit = { has_capitulated = no dsa_union_is_back = yes NOT = { has_country_flag = dsa_union_noticed } }
+	set_country_flag = dsa_union_noticed
+	country_event = { id = dsa_europe.25 days = 7 }
+}
+"""
+
+# ------------------------------------------------------------------------- the Soviet Union ----
+
+[[category]]
+id = "dsa_soviet_after_america_category"
+tag = "SOV"
+name = "The Textbook Case"
+desc = "Capitalism has collapsed in one country, as foretold. It was not foretold that this would alarm the British, whom we need, or that the comrades there might have ideas of their own."
+icon = "GFX_decision_category_generic_foreign_policy"
+
+[[decision]]
+category = "dsa_soviet_after_america_category"
+id = "dsa_sov_aid_the_workers"
+name = "Aid to a Workers' Government"
+desc = "One of the American states is governed by communists. Offer it rifles and money, and advice on how to use both. The advice is not optional. London will notice."
+icon = "generic_army_support"
+cost = 60
+cooldown = 365
+visible = """
+has_government = communism
+any_other_country = { dsa_is_state_nation = yes has_government = communism NOT = { has_country_flag = dsa_moscow_asked } }
+"""
+available = "NOT = { has_country_flag = dsa_sov_promised_london }"
+effect = """
+random_other_country = {
+	limit = { dsa_is_state_nation = yes has_government = communism NOT = { has_country_flag = dsa_moscow_asked } NOT = { has_war_with = ROOT } }
+	set_country_flag = dsa_moscow_asked
+	country_event = { id = dsa_europe.31 days = 5 }
+}
+"""
+ai = """
+base = 4
+modifier = { factor = 4 has_country_flag = dsa_sov_helps }
+modifier = { factor = 0.25 has_country_flag = dsa_sov_front }
+modifier = { factor = 0 has_war_with = GER }
+"""
+
+[[decision]]
+category = "dsa_soviet_after_america_category"
+id = "dsa_sov_party_line"
+name = "The Line from Moscow"
+desc = "The American party's headquarters is in [dsa_atlantic_voice.GetNameDef]. It has been thinking for itself since the collapse. Remind it who does that."
+icon = "generic_speech"
+cost = 35
+once = true
+visible = "has_government = communism dsa_atlantic_speaks = yes"
+available = "NOT = { has_war_with = @ATLANTIC }"
+effect = "@ATLANTIC = { country_event = { id = dsa_europe.32 days = 4 } }"
+ai = "base = 6"
+
+[[decision]]
+category = "dsa_soviet_after_america_category"
+id = "dsa_sov_detroit_machines"
+name = "Machine Tools from the Lakes"
+desc = "Half our automobile industry was drawn in Detroit and our greatest steel town was planned in Cleveland. [dsa_lakes_voice.GetNameDefCap] still makes the machines, and we pay in gold."
+icon = "generic_factory"
+cost = 40
+cooldown = 730
+visible = "dsa_lakes_speaks = yes NOT = { has_idea = dsa_sov_lakes_machines_spirit }"
+available = "NOT = { has_war_with = @LAKES }"
+effect = "@LAKES = { country_event = { id = dsa_europe.33 days = 4 } }"
+ai = """
+base = 8
+modifier = { factor = 2 has_country_flag = dsa_sov_trades }
+"""
+
+[[decision]]
+category = "dsa_soviet_after_america_category"
+id = "dsa_sov_reassure_london"
+name = "Reassure London"
+desc = "Tell the British that we have no plans in America, and mean it, or at least stop having them."
+icon = "generic_civil_support"
+cost = 35
+once = true
+visible = "country_exists = ENG has_government = communism"
+available = "NOT = { has_war_with = ENG } NOT = { has_country_flag = dsa_sov_armed_a_state }"
+effect = "ENG = { country_event = { id = dsa_europe.34 days = 4 } }"
+ai = """
+base = 0
+modifier = { add = 12 has_country_flag = dsa_sov_front }
+modifier = { add = 2 has_country_flag = dsa_sov_trades }
+"""
+
+[[strategy]]
+id = "dsa_sov_popular_front"
+tag = "SOV"
+when = "has_country_flag = dsa_sov_front date < 1939.6.1"
+does = [["befriend", "ENG", 25], ["befriend", "FRA", 25]]
+
+[[monthly]]
+tag = "SOV"
+effect = """
+# The Terror reaches the Americans who went to build socialism. Their families write to the governments they now have.
+if = {
+	limit = { date > 1937.9.1 date < 1939.1.1 has_government = communism NOT = { has_country_flag = dsa_petrozavodsk_asked } }
+	set_country_flag = dsa_petrozavodsk_asked
+	if = { limit = { country_exists = MIN } MIN = { country_event = { id = dsa_europe.35 days = 10 random_days = 60 } } }
+	if = { limit = { country_exists = MCH } MCH = { country_event = { id = dsa_europe.35 days = 10 random_days = 60 } } }
+}
+if = {
+	limit = { has_capitulated = no dsa_union_is_back = yes NOT = { has_country_flag = dsa_union_noticed } }
+	set_country_flag = dsa_union_noticed
+	country_event = { id = dsa_europe.38 days = 9 }
+}
+"""

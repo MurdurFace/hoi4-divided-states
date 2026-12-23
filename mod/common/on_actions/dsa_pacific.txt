@@ -4,6 +4,10 @@ on_actions = {
 	on_startup = {
 		effect = {
 			FED = { dsa_find_voices = yes }
+			if = { limit = { country_exists = ENG } ENG = { country_event = { id = dsa_europe.1 days = 6 } } }
+			if = { limit = { country_exists = FRA } FRA = { country_event = { id = dsa_europe.10 days = 8 } } }
+			if = { limit = { country_exists = GER } GER = { country_event = { id = dsa_europe.20 days = 9 } } }
+			if = { limit = { country_exists = SOV } SOV = { country_event = { id = dsa_europe.30 days = 10 } } }
 			if = { limit = { country_exists = JAP } JAP = { country_event = { id = dsa_pacific.1 days = 5 } } }
 			if = { limit = { country_exists = PHI } PHI = { country_event = { id = dsa_pacific.20 days = 4 } } }
 			if = { limit = { country_exists = CHI } CHI = { country_event = { id = dsa_pacific.40 days = 7 } } }
@@ -22,6 +26,73 @@ on_actions = {
 	}
 	on_monthly = {
 		effect = {
+			if = {
+				limit = { original_tag = ENG }
+			dsa_find_voices = yes
+			# When France falls its American orders are still being built (the real Britain took them over).
+			if = {
+				limit = {
+					has_capitulated = no
+					has_war_with = GER
+					NOT = { has_country_flag = dsa_french_orders_asked }
+					country_exists = FRA
+					FRA = { has_capitulated = yes has_country_flag = dsa_fra_has_orders }
+				}
+				set_country_flag = dsa_french_orders_asked
+				country_event = { id = dsa_europe.6 days = 3 }
+			}
+			if = {
+				limit = { has_capitulated = no dsa_union_is_back = yes NOT = { has_country_flag = dsa_union_noticed } }
+				set_country_flag = dsa_union_noticed
+				country_event = { id = dsa_europe.7 days = 8 }
+			}
+			}
+			if = {
+				limit = { original_tag = FRA }
+			dsa_find_voices = yes
+			if = {
+				limit = { has_capitulated = no dsa_union_is_back = yes NOT = { has_country_flag = dsa_union_noticed } }
+				set_country_flag = dsa_union_noticed
+				country_event = { id = dsa_europe.16 days = 9 }
+			}
+			}
+			if = {
+				limit = { original_tag = GER }
+			dsa_find_voices = yes
+			# The conference of November 1937, with a different question on the table.
+			if = {
+				limit = {
+					date > 1937.10.20
+					date < 1939.1.1
+					has_government = fascism
+					has_war = no
+					NOT = { has_country_flag = dsa_ger_time_asked }
+				}
+				set_country_flag = dsa_ger_time_asked
+				country_event = { id = dsa_europe.24 days = 5 random_days = 10 }
+			}
+			if = {
+				limit = { has_capitulated = no dsa_union_is_back = yes NOT = { has_country_flag = dsa_union_noticed } }
+				set_country_flag = dsa_union_noticed
+				country_event = { id = dsa_europe.25 days = 7 }
+			}
+			}
+			if = {
+				limit = { original_tag = SOV }
+			dsa_find_voices = yes
+			# The Terror reaches the Americans who went to build socialism. Their families write to the governments they now have.
+			if = {
+				limit = { date > 1937.9.1 date < 1939.1.1 has_government = communism NOT = { has_country_flag = dsa_petrozavodsk_asked } }
+				set_country_flag = dsa_petrozavodsk_asked
+				if = { limit = { country_exists = MIN } MIN = { country_event = { id = dsa_europe.35 days = 10 random_days = 60 } } }
+				if = { limit = { country_exists = MCH } MCH = { country_event = { id = dsa_europe.35 days = 10 random_days = 60 } } }
+			}
+			if = {
+				limit = { has_capitulated = no dsa_union_is_back = yes NOT = { has_country_flag = dsa_union_noticed } }
+				set_country_flag = dsa_union_noticed
+				country_event = { id = dsa_europe.38 days = 9 }
+			}
+			}
 			if = {
 				limit = { original_tag = JAP }
 			dsa_find_voices = yes

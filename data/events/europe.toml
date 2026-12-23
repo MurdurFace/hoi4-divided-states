@@ -1,0 +1,951 @@
+# Europe without America (docs/design/world.md section 5; facts from docs/research/foreign/ENG.md, FRA.md, GER.md, SOV.md).
+# Fired by data/world/europe.toml. FROM is the country that asks. Events sent to another nation leave the choice to its
+# player; ai_chance only steers the AI. The plain answers "agrees" and "declines" are dsa_pacific.3 and dsa_pacific.4.
+# Portrayal: no war or persecution is shown as a solution, and no trade makes the German government harmless (docs/lore.md).
+# Kowalski (ideas), the letter writers and the officials without names are invented; the companies are real.
+
+namespace = "dsa_europe"
+
+# ============================================================== Britain ====
+
+[[event]]
+n = 1
+title = "The Debt That Cancelled Itself"
+desc = "Britain owed the United States about four and a half thousand million dollars, and stopped paying in 1933. There is now nobody to owe it to. The Chancellor, Mr. Chamberlain, was told of this at breakfast and is said to have looked pleased for almost a minute.\\n\\nThen the War Office sent over a paper. In the last war the shells, the wheat and finally the men came from across the Atlantic. The factories are still there, in some thirty different countries. The paper asks what the plan is now. It is quite a short paper."
+picture = "GFX_report_event_chamberlain"
+
+[[event.option]]
+name = "Then we had better start early."
+ai_chance = """
+base = 30
+modifier = { factor = 0.7 is_historical_focus_on = yes }
+"""
+effect = """
+set_country_flag = dsa_eng_rearms
+add_ideas = dsa_eng_no_arsenal_spirit
+add_timed_idea = { idea = dsa_eng_early_rearmament_spirit days = 1095 }
+"""
+
+[[event.option]]
+name = "Then we had better not have a war."
+ai_chance = """
+base = 35
+modifier = { factor = 1.4 is_historical_focus_on = yes }
+"""
+effect = """
+set_country_flag = dsa_eng_buys_time
+add_ideas = dsa_eng_no_arsenal_spirit
+add_timed_idea = { idea = dsa_eng_buying_time_spirit days = 730 }
+"""
+
+[[event.option]]
+name = "Then we shall buy from all thirty."
+ai_chance = 35
+effect = """
+set_country_flag = dsa_eng_buys
+add_ideas = dsa_eng_no_arsenal_spirit
+add_political_power = 50
+"""
+
+[[event]]
+n = 2
+title = "Two Hundred Aircraft"
+desc = "Three British officers have been to the Lockheed works at Burbank. They were shown an airliner, and asked, politely, what it would look like with a turret in its back. They want two hundred. It is the largest order anyone at the works has ever seen, and it is for a war that has not been declared. The men on the line would like the work. Some of them were in the last one."
+picture = "GFX_report_event_generic_bombers"
+
+[[event.option]]
+name = "Build them."
+ai_chance = """
+base = 70
+modifier = { factor = 0.3 has_government = fascism }
+modifier = { factor = 0.6 has_war = yes }
+"""
+effect = """
+dsa_contract_sold = yes
+FROM = {
+	add_ideas = dsa_eng_burbank_patrols_spirit
+	dsa_contract_signed = yes
+	add_opinion_modifier = { target = ROOT modifier = dsa_good_customer }
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "We do not sell warplanes to empires."
+ai_chance = 30
+effect = """
+add_stability = 0.02
+FROM = { add_opinion_modifier = { target = ROOT modifier = dsa_would_not_sell } country_event = { id = dsa_pacific.4 days = 1 } }
+"""
+
+[[event]]
+n = 3
+title = "A Shopping List"
+desc = "The British list runs to eleven pages. It asks for trucks, shells, small arms, and the machines for making more of all three. They will pay in gold, and they are too polite to say how badly they want it. A union officer from one of the plants read all eleven pages, and has two questions: what are the wages, and who is it for?"
+picture = "GFX_report_event_generic_lend_lease"
+
+[[event.option]]
+name = "Fill it. Union rates."
+ai_chance = """
+base = 70
+modifier = { factor = 0.3 has_government = fascism }
+modifier = { factor = 0.4 has_war = yes }
+"""
+effect = """
+dsa_contract_sold = yes
+add_stability = 0.01
+FROM = {
+	dsa_contract_signed = yes
+	add_equipment_to_stockpile = { type = infantry_equipment amount = 1500 producer = ROOT }
+	add_opinion_modifier = { target = ROOT modifier = dsa_good_customer }
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "We need our own shells."
+ai_chance = """
+base = 30
+modifier = { factor = 2 has_war = yes }
+"""
+effect = """
+FROM = { add_opinion_modifier = { target = ROOT modifier = dsa_would_not_sell } country_event = { id = dsa_pacific.4 days = 1 } }
+"""
+
+[[event]]
+n = 4
+title = "The British Would Like to Borrow"
+desc = "They have come back. The gentleman from the Treasury began by regretting the matter of the old debt, which he feels has been settled by events. The bankers feel it has not. They are willing to lend, against railroad shares, rubber and tin, and they expect the shares to be left with them for safekeeping. On the sidewalk a man who lost his savings in the crash is asking everyone who comes out whether the bank has any money for him."
+picture = "GFX_report_event_generic_stock_traders"
+
+[[event.option]]
+name = "Lend, on security."
+ai_chance = """
+base = 60
+modifier = { factor = 0.4 has_war = yes }
+modifier = { factor = 0.5 has_government = communism }
+modifier = { factor = 0.5 has_government = fascism }
+"""
+effect = """
+add_political_power = 25
+add_cic = 300
+FROM = {
+	add_timed_idea = { idea = dsa_eng_new_york_credit_spirit days = 1095 }
+	add_opinion_modifier = { target = ROOT modifier = dsa_good_customer }
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "Lend it at home first."
+ai_chance = 40
+effect = """
+add_stability = 0.03
+add_cic = 150
+FROM = { add_opinion_modifier = { target = ROOT modifier = dsa_would_not_sell } country_event = { id = dsa_pacific.4 days = 1 } }
+"""
+
+[[event]]
+n = 5
+title = "What Is the Promise Worth?"
+desc = "We promised Berlin that our arms works would sell to nobody. The British consul has asked, in a general way, what Berlin gives us for that. He then mentioned what London would give. He has left the figure on a piece of paper under his saucer, which seems to be how it is done."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "The promise was a mistake. Reopen the works."
+ai_chance = """
+base = 60
+modifier = { factor = 0.3 has_government = fascism }
+modifier = { factor = 1.5 GER = { has_war = yes } }
+"""
+effect = """
+dsa_end_neutral_promise = yes
+remove_ideas = dsa_sells_to_nobody_spirit
+dsa_contract_sold = yes
+FROM = {
+	dsa_contract_signed = yes
+	add_opinion_modifier = { target = ROOT modifier = dsa_good_customer }
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "Neutral means neutral."
+ai_chance = 40
+effect = """
+add_stability = 0.02
+FROM = { add_opinion_modifier = { target = ROOT modifier = dsa_would_not_sell } country_event = { id = dsa_pacific.4 days = 1 } }
+"""
+
+[[event]]
+n = 6
+title = "The French Orders"
+desc = "There are aircraft in crates on American piers addressed to a country that has just fallen. The makers want to know who is paying. If we take over the contracts we take over the bills as well, and several hundred machines whose dials read in meters. A French purchasing officer in New York has offered to sign everything across to us this afternoon. He asks only that somebody fly them."
+picture = "GFX_report_event_french_british_officers"
+
+[[event.option]]
+name = "All of them. Dials and all."
+ai_chance = 90
+effect = """
+add_political_power = -25
+dsa_contract_signed = yes
+air_experience = 25
+add_war_support = 0.02
+"""
+
+[[event.option]]
+name = "We cannot pay two countries' bills."
+ai_chance = 10
+effect = "add_political_power = 25"
+
+[[event]]
+n = 7
+title = "The Union Returns"
+desc = "There is a United States again, or something that signs itself so. The Foreign Office has drafted a warm telegram. The Treasury has asked that it say nothing about the debt."
+picture = "GFX_report_event_generic_usa_treaty"
+
+[[event.option]]
+name = "Send it, and ask what they are building."
+ai_chance = 70
+effect = """
+add_war_support = 0.05
+dsa_contract_signed = yes
+"""
+
+[[event.option]]
+name = "Send it, and offer to talk about the debt."
+ai_chance = 30
+effect = """
+add_political_power = 75
+add_stability = -0.02
+if = { limit = { country_exists = FED } FED = { add_opinion_modifier = { target = ROOT modifier = dsa_good_customer } } }
+"""
+
+# ============================================================== France ====
+
+[[event]]
+n = 10
+title = "Somebody Else's Airplanes"
+desc = "The army is the largest in western Europe. The air force has a bomber that is slower than some racing cars. The ministry had a quiet idea about this, which was to buy abroad, and the abroad in question has come apart into New York, Maryland, California and the rest.\\n\\nThey may still sell. It would take gold, and the airplane makers would scream, and the mechanics at Toulouse would ask why their own shops are standing half idle. It is a fair question. The other road is to say nothing, and stand closer to the British."
+picture = "GFX_report_event_france_parade"
+
+[[event.option]]
+name = "Pay in gold. Start now."
+ai_chance = 40
+effect = """
+set_country_flag = dsa_fra_buys
+add_ideas = dsa_fra_air_gap_spirit
+add_political_power = 25
+"""
+
+[[event.option]]
+name = "Put our own workshops in order first."
+ai_chance = 30
+effect = """
+set_country_flag = dsa_fra_builds
+add_ideas = dsa_fra_air_gap_spirit
+add_timed_idea = { idea = dsa_fra_workshops_first_spirit days = 1095 }
+"""
+
+[[event.option]]
+name = "Stand closer to the British."
+ai_chance = 30
+effect = """
+set_country_flag = dsa_fra_leans
+add_ideas = dsa_fra_air_gap_spirit
+if = {
+	limit = { country_exists = ENG }
+	ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_common_worry } }
+	add_opinion_modifier = { target = ENG modifier = dsa_common_worry }
+}
+"""
+
+[[event]]
+n = 11
+title = "Fighters for France"
+desc = "The Curtiss works at Buffalo has an order from Paris for a hundred fighters, with French instruments and French guns, and a manual that somebody in Buffalo will have to translate. Buffalo has a great many men on relief and one very large factory with half its lights off. The order only needs somebody's signature to leave the harbor."
+picture = "GFX_report_event_generic_factory"
+
+[[event.option]]
+name = "Turn the lights on."
+ai_chance = """
+base = 70
+modifier = { factor = 0.3 has_government = fascism }
+modifier = { factor = 0.6 has_war = yes }
+"""
+effect = """
+dsa_contract_sold = yes
+FROM = {
+	set_country_flag = dsa_fra_has_orders
+	if = { limit = { NOT = { has_idea = dsa_fra_american_wings_spirit } } add_ideas = dsa_fra_american_wings_spirit }
+	dsa_contract_signed = yes
+	add_opinion_modifier = { target = ROOT modifier = dsa_good_customer }
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "Not for somebody else's war."
+ai_chance = 30
+effect = """
+add_stability = 0.01
+FROM = { add_opinion_modifier = { target = ROOT modifier = dsa_would_not_sell } country_event = { id = dsa_pacific.4 days = 1 } }
+"""
+
+[[event]]
+n = 12
+title = "The Bomber Nobody Here Wanted"
+desc = "Glenn Martin's company built a light bomber for an army competition, lost, and then lost the army. The French will take a hundred and fifteen. The skilled jobs at the works are closed to Black workers. A committee from Baltimore is in the waiting room to say that a government with this much leverage could change that this week."
+picture = "GFX_report_event_generic_bombers"
+
+[[event.option]]
+name = "Sign the order, and let the committee in."
+ai_chance = """
+base = 35
+modifier = { factor = 0.2 has_government = fascism }
+"""
+effect = """
+add_political_power = -15
+dsa_contract_sold = yes
+add_stability = 0.02
+FROM = {
+	set_country_flag = dsa_fra_has_orders
+	dsa_contract_signed = yes
+	add_opinion_modifier = { target = ROOT modifier = dsa_good_customer }
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "Sign the order. One thing at a time."
+ai_chance = 40
+effect = """
+dsa_contract_sold = yes
+add_stability = -0.02
+FROM = {
+	set_country_flag = dsa_fra_has_orders
+	dsa_contract_signed = yes
+	add_opinion_modifier = { target = ROOT modifier = dsa_good_customer }
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "Refuse the order."
+ai_chance = 25
+effect = """
+FROM = { add_opinion_modifier = { target = ROOT modifier = dsa_would_not_sell } country_event = { id = dsa_pacific.4 days = 1 } }
+"""
+
+[[event]]
+n = 13
+title = "The Passenger"
+desc = "A new Douglas bomber crashed today while it was being shown to a customer. The test pilot was killed. The passenger was pulled out alive, speaking French, and it turns out that Paris has been shopping here without mentioning it. Paris would still like a hundred of them. The newspapers would like to know what else is being sold, and to whom, and whether the pilot's widow has been told what he was selling."
+picture = "GFX_report_event_generic_destroyed_vehicles"
+
+[[event.option]]
+name = "Admit it, pay the widow, and sell them."
+ai_chance = """
+base = 65
+modifier = { factor = 0.3 has_government = fascism }
+modifier = { factor = 0.6 has_war = yes }
+"""
+effect = """
+dsa_contract_sold = yes
+add_political_power = -10
+FROM = {
+	set_country_flag = dsa_fra_has_orders
+	dsa_contract_signed = yes
+	air_experience = 15
+	add_opinion_modifier = { target = ROOT modifier = dsa_good_customer }
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "No more passengers."
+ai_chance = 35
+effect = """
+add_political_power = 15
+FROM = { add_opinion_modifier = { target = ROOT modifier = dsa_would_not_sell } country_event = { id = dsa_pacific.4 days = 1 } }
+"""
+
+[[event]]
+n = 14
+title = "The French Ask a Plain Question"
+desc = "How many divisions, and by what day? The French ambassador put it more gracefully than that, but he put it twice. The Americans are not coming this time, he observed, and France has done the arithmetic. The Chiefs of Staff have too. The honest answer is two divisions, in about three weeks."
+picture = "GFX_report_event_french_british_officers"
+
+[[event.option]]
+name = "Say so on paper: an attack on France is an attack on us."
+trigger = "has_government = democratic"
+ai_chance = """
+base = 45
+modifier = { factor = 1.5 has_country_flag = dsa_eng_rearms }
+modifier = { factor = 0.6 has_country_flag = dsa_eng_buys_time }
+"""
+effect = """
+add_political_power = -40
+army_experience = 10
+if = { limit = { NOT = { is_in_faction_with = FROM } } give_guarantee = FROM }
+FROM = {
+	add_stability = 0.03
+	add_war_support = 0.03
+	add_opinion_modifier = { target = ROOT modifier = dsa_common_worry }
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "Two divisions and our warmest regards."
+ai_chance = 55
+effect = """
+FROM = {
+	add_stability = -0.01
+	army_experience = 10
+	country_event = { id = dsa_pacific.4 days = 1 }
+}
+"""
+
+[[event]]
+n = 16
+title = "News of a Cousin"
+desc = "The United States has been proclaimed again. In Paris a crowd carried flowers to the statue by the Pont de Grenelle, which is a small copy, and faces west. The ministry was more practical. It asked how many airplanes they have."
+picture = "GFX_report_event_generic_rally"
+
+[[event.option]]
+name = "Lafayette would have been pleased."
+ai_chance = 50
+effect = """
+add_stability = 0.03
+add_war_support = 0.03
+"""
+
+[[event.option]]
+name = "Ask again about the airplanes."
+ai_chance = 50
+effect = "dsa_contract_signed = yes"
+
+# ============================================================== Germany ====
+
+[[event]]
+n = 20
+title = "The Distant Factory Closes"
+desc = "Two years ago more than half of the cotton and lard that Germany bought abroad came from America, and two-fifths of the copper. The trade had already withered. American buyers had read what was done to Jewish shopkeepers in April 1933, and had stopped buying.\\n\\nIn Berlin the collapse is being toasted as a judgment on democracy. The men at the War Ministry are toasting something else. They lost the last war to a country that could not be reached and did not get tired. They have asked for a map of what is left of it."
+picture = "GFX_report_event_german_reichstag_gathering"
+
+[[event.option]]
+name = "Find out which pieces will trade."
+ai_chance = 40
+effect = """
+set_country_flag = dsa_ger_barters
+add_ideas = dsa_ger_lost_cotton_spirit
+add_political_power = 25
+"""
+
+[[event.option]]
+name = "Find out which pieces will stay out of it."
+ai_chance = 35
+effect = """
+set_country_flag = dsa_ger_wants_neutrals
+add_ideas = dsa_ger_lost_cotton_spirit
+army_experience = 10
+"""
+
+[[event.option]]
+name = "Do without. Make cloth from wood."
+ai_chance = 25
+effect = """
+set_country_flag = dsa_ger_does_without
+add_ideas = dsa_ger_ersatz_spirit
+"""
+
+[[event]]
+n = 21
+title = "Cotton for Machinery"
+desc = "The offer is the one Washington refused in 1935. Germany will take the cotton nobody else is buying, and pay in machinery and in marks that can only be spent in Germany. The gin owners want it badly. A shopkeeper named in no newspaper has come to the capitol with a letter from his sister in Leipzig. She may no longer vote, marry whom she likes, or teach school. He has asked that somebody read it before they sign."
+picture = "GFX_report_event_generic_calm_farmers"
+
+[[event.option]]
+name = "Read it, and refuse."
+ai_chance = """
+base = 50
+modifier = { factor = 0.2 has_government = fascism }
+modifier = { factor = 1.5 has_government = democratic }
+"""
+effect = """
+add_political_power = 15
+add_stability = 0.02
+add_popularity = { ideology = fascism popularity = -0.02 }
+FROM = { add_opinion_modifier = { target = ROOT modifier = dsa_would_not_sell } country_event = { id = dsa_pacific.4 days = 1 } }
+"""
+
+[[event.option]]
+name = "Load the ships."
+ai_chance = 50
+effect = """
+add_cic = 300
+dsa_strengthen_farms = yes
+add_stability = -0.04
+add_popularity = { ideology = fascism popularity = 0.02 }
+if = { limit = { country_exists = ENG } ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_feeds_berlin } } }
+FROM = {
+	remove_ideas = dsa_ger_lost_cotton_spirit
+	add_opinion_modifier = { target = ROOT modifier = dsa_good_customer }
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+"""
+
+[[event]]
+n = 22
+title = "Paid to Do Nothing"
+desc = "Germany would like to buy a promise. If our arms works sell to no country at war, or likely to be, Berlin will pay a sum every quarter and call it a trade fund. The peace societies have wanted exactly this promise for years, and for nothing. They are unhappy to find who else wants it. A veteran of the Argonne asked at the hearing which side a neutral is on when only one side can reach him."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Promise it. We are done with Europe."
+ai_chance = """
+base = 35
+modifier = { factor = 2 has_government = fascism }
+modifier = { factor = 1.5 has_war = yes }
+modifier = { factor = 0.3 has_country_flag = dsa_arms_europe }
+modifier = { factor = 0.3 FROM = { has_war = yes } }
+"""
+effect = """
+set_country_flag = { flag = dsa_neutral_promise value = 1 days = 900 }
+add_timed_idea = { idea = dsa_sells_to_nobody_spirit days = 900 }
+add_political_power = 25
+add_cic = 200
+FROM = {
+	add_political_power = -15
+	add_opinion_modifier = { target = ROOT modifier = dsa_sells_to_nobody }
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "We will sell to whom we like."
+ai_chance = 45
+effect = """
+FROM = { add_opinion_modifier = { target = ROOT modifier = dsa_would_not_sell } country_event = { id = dsa_pacific.4 days = 1 } }
+"""
+
+[[event.option]]
+name = "Tell London what was offered."
+trigger = "country_exists = ENG has_government = democratic"
+ai_chance = 20
+effect = """
+ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_common_worry } }
+add_opinion_modifier = { target = ENG modifier = dsa_common_worry }
+FROM = { add_opinion_modifier = { target = ROOT modifier = dsa_arms_our_enemies } country_event = { id = dsa_pacific.4 days = 1 } }
+"""
+
+[[event]]
+n = 23
+title = "The Opel Shares"
+desc = "General Motors owns the largest automobile maker in Germany. Its new plant at Brandenburg builds a truck, and the German army takes most of them. The letter from Berlin is a polite one. The profits cannot leave Germany. The company may leave them there and keep its shares, or it may make difficulties, in which case somebody will be appointed to run it. The company's own view is that the shares are worth a great deal of money and that politics is not its business."
+picture = "GFX_report_event_generic_truck"
+
+[[event.option]]
+name = "Keep the shares. Say nothing."
+ai_chance = """
+base = 45
+modifier = { factor = 1.5 has_government = fascism }
+"""
+effect = """
+add_political_power = 20
+add_stability = -0.02
+FROM = {
+	add_equipment_to_stockpile = { type = motorized_equipment amount = 150 }
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "Write them off, and publish why."
+ai_chance = """
+base = 35
+modifier = { factor = 0.3 has_government = fascism }
+"""
+effect = """
+add_political_power = -20
+add_stability = 0.03
+if = { limit = { country_exists = ENG } ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_common_worry } } }
+FROM = {
+	add_political_power = -15
+	add_opinion_modifier = { target = ROOT modifier = dsa_refused_us }
+	country_event = { id = dsa_pacific.4 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "Sell them back, for machine tools."
+ai_chance = 20
+effect = """
+add_cic = 300
+FROM = {
+	add_political_power = -10
+	add_equipment_to_stockpile = { type = motorized_equipment amount = 75 }
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+"""
+
+[[event]]
+n = 24
+title = "How Much Time There Is"
+desc = "The conference was called to discuss steel. It lasted four hours and was mostly about war. The commanders were told that Germany's lead in arms would not last: by 1943 the others would have caught up. One of the generals raised the matter of America, as somebody always used to, and was told that there is no such place.\\n\\nThat has settled less than one might think. If nobody is coming to rescue Britain, the war could begin sooner. It could also wait another winter, and be better prepared. It was not suggested that there need not be one."
+picture = "GFX_report_event_german_politician_speech"
+
+[[event.option]]
+name = "Sooner."
+ai_chance = """
+base = 40
+modifier = { factor = 0.6 is_historical_focus_on = yes }
+"""
+effect = """
+set_country_flag = dsa_ger_hurries
+if = { limit = { NOT = { has_completed_focus = GER_fate_of_czechoslovakia } } reduce_focus_completion_cost = { focus = GER_fate_of_czechoslovakia cost = 5 } }
+if = { limit = { NOT = { has_completed_focus = GER_danzig_or_war } } reduce_focus_completion_cost = { focus = GER_danzig_or_war cost = 5 } }
+add_timed_idea = { idea = dsa_ger_rushed_war_spirit days = 900 }
+"""
+
+[[event.option]]
+name = "On the timetable we have."
+ai_chance = """
+base = 35
+modifier = { factor = 1.7 is_historical_focus_on = yes }
+"""
+effect = "army_experience = 10"
+
+[[event.option]]
+name = "One more winter."
+ai_chance = """
+base = 25
+modifier = { factor = 0.8 is_historical_focus_on = yes }
+"""
+effect = """
+set_country_flag = dsa_ger_waits
+add_timed_idea = { idea = dsa_ger_another_winter_spirit days = 850 }
+"""
+
+[[event]]
+n = 25
+title = "There Is Such a Place"
+desc = "The map on the wall had been changed. It will have to be changed back. The United States has been proclaimed again, and the general who asked about it in the first place has had the tact not to come to lunch."
+picture = "GFX_report_event_german_politician_speech"
+
+[[event.option]]
+name = "It will take them ten years."
+ai_chance = 60
+effect = """
+add_political_power = 25
+add_war_support = -0.03
+"""
+
+[[event.option]]
+name = "It took them eighteen months last time."
+ai_chance = 40
+effect = """
+army_experience = 15
+add_stability = -0.02
+"""
+
+# ============================================================== the Soviet Union ====
+
+[[event]]
+n = 30
+title = "The Textbook Case"
+desc = "It has happened, more or less as the textbooks said it would. A great capitalist country has fallen to pieces of its own accord. The textbooks were vaguer about what one does next.\\n\\nThe American party would like instructions. The engineers would like their spare parts, which come from Detroit and Cleveland. Litvinov at the Foreign Commissariat would like everybody to keep very quiet, since he has spent two years persuading London and Paris that we are respectable. In the Ukraine, where there was famine three winters ago, nobody has been asked."
+picture = "GFX_report_event_generic_communist_congress"
+
+[[event.option]]
+name = "Help the American comrades."
+ai_chance = """
+base = 35
+modifier = { factor = 0.7 is_historical_focus_on = yes }
+"""
+effect = """
+set_country_flag = dsa_sov_helps
+add_popularity = { ideology = communism popularity = 0.03 }
+if = { limit = { country_exists = ENG } ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_moscows_hand } } }
+"""
+
+[[event.option]]
+name = "Get the spare parts."
+ai_chance = 30
+effect = """
+set_country_flag = dsa_sov_trades
+add_political_power = 25
+"""
+
+[[event.option]]
+name = "London first. Keep quiet."
+ai_chance = """
+base = 35
+modifier = { factor = 1.4 is_historical_focus_on = yes }
+"""
+effect = """
+set_country_flag = dsa_sov_front
+if = { limit = { country_exists = ENG } ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_kept_out_of_america } } }
+if = { limit = { country_exists = FRA } FRA = { add_opinion_modifier = { target = ROOT modifier = dsa_kept_out_of_america } } }
+"""
+
+[[event]]
+n = 31
+title = "Comrades from Moscow"
+desc = "A freighter is offering rifles, field telephones and money. It is also offering three advisers, who have brought a list of people in our own movement they would like removed. Some of them organized the hunger marches. One of them is in the room.\\n\\nThis government was made here, by miners and tenant farmers and people on relief. It was not made in Moscow. It is also very short of rifles."
+picture = "GFX_report_event_generic_communist_militia"
+
+[[event.option]]
+name = "The rifles, and the advisers."
+ai_chance = 30
+effect = """
+add_equipment_to_stockpile = { type = infantry_equipment amount = 2000 producer = FROM }
+add_equipment_to_stockpile = { type = support_equipment amount = 100 producer = FROM }
+add_timed_idea = { idea = dsa_moscow_line_spirit days = 900 }
+every_neighbor_country = {
+	limit = { dsa_is_state_nation = yes NOT = { has_government = communism } }
+	add_opinion_modifier = { target = ROOT modifier = dsa_moscows_hand }
+}
+FROM = {
+	set_country_flag = dsa_sov_armed_a_state
+	add_equipment_to_stockpile = { type = infantry_equipment amount = -2000 }
+	add_opinion_modifier = { target = ROOT modifier = dsa_good_customer }
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+add_opinion_modifier = { target = FROM modifier = dsa_comrades }
+if = { limit = { country_exists = ENG } ENG = { add_opinion_modifier = { target = FROM modifier = dsa_moscows_hand } add_opinion_modifier = { target = ROOT modifier = dsa_moscows_hand } } }
+"""
+
+[[event.option]]
+name = "The rifles. The advisers can keep their list."
+ai_chance = 40
+effect = """
+add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 producer = FROM }
+add_political_power = 15
+add_stability = 0.02
+every_neighbor_country = {
+	limit = { dsa_is_state_nation = yes has_government = democratic }
+	add_opinion_modifier = { target = ROOT modifier = dsa_moscows_hand }
+}
+FROM = {
+	set_country_flag = dsa_sov_armed_a_state
+	add_equipment_to_stockpile = { type = infantry_equipment amount = -1000 }
+	add_political_power = -15
+	add_opinion_modifier = { target = ROOT modifier = dsa_would_not_sell }
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+if = { limit = { country_exists = ENG } ENG = { add_opinion_modifier = { target = FROM modifier = dsa_moscows_hand } } }
+"""
+
+[[event.option]]
+name = "Thank them, and send the ship home."
+ai_chance = 30
+effect = """
+add_stability = 0.04
+dsa_strengthen_standing = yes
+FROM = { add_opinion_modifier = { target = ROOT modifier = dsa_would_not_sell } country_event = { id = dsa_pacific.4 days = 1 } }
+"""
+
+[[event]]
+n = 32
+title = "The Line from Moscow"
+desc = "The Communist Party's national office is a few floors on East Twelfth Street. Since the collapse it has run rent strikes, a very good lunch counter and a great many meetings. A cable has come. The party is to stop calling the Socialists traitors, make friends with liberals and ministers, and take its advice from abroad again. Most of the members in Harlem had made friends with the ministers two years ago, without a cable."
+picture = "GFX_report_event_generic_rally2"
+
+[[event.option]]
+name = "They can meet with whom they like."
+ai_chance = """
+base = 65
+modifier = { factor = 0.2 has_government = fascism }
+"""
+effect = """
+add_popularity = { ideology = communism popularity = 0.02 }
+add_stability = 0.02
+FROM = { country_event = { id = dsa_pacific.3 days = 1 } }
+"""
+
+[[event.option]]
+name = "Publish the cable."
+ai_chance = 25
+effect = """
+add_political_power = 15
+add_popularity = { ideology = communism popularity = -0.02 }
+add_opinion_modifier = { target = FROM modifier = dsa_party_line }
+FROM = { add_political_power = -10 country_event = { id = dsa_pacific.4 days = 1 } }
+"""
+
+[[event.option]]
+name = "Raid the office."
+ai_chance = """
+base = 10
+modifier = { factor = 5 has_government = fascism }
+"""
+effect = """
+add_political_power = -25
+add_stability = -0.05
+add_popularity = { ideology = communism popularity = 0.01 }
+FROM = { add_opinion_modifier = { target = ROOT modifier = dsa_refused_us } country_event = { id = dsa_pacific.4 days = 1 } }
+"""
+
+[[event]]
+n = 33
+title = "Gold for Lathes"
+desc = "Amtorg, the Soviet trading company, has kept a Detroit office open through all of this and has never once been late with a payment. It wants lathes, presses, and the people who know how to set them up. Six years ago it wanted whole factories, and got them, and Cleveland and Detroit ate that winter. The setters would be paid in gold. They would also be a long way from a consul."
+picture = "GFX_report_event_generic_factory"
+
+[[event.option]]
+name = "Sell the machines. The men go only with return tickets."
+ai_chance = """
+base = 45
+modifier = { factor = 0.3 has_government = fascism }
+"""
+effect = """
+add_cic = 350
+dsa_strengthen_works = yes
+FROM = {
+	add_timed_idea = { idea = dsa_sov_lakes_machines_spirit days = 730 }
+	add_opinion_modifier = { target = ROOT modifier = dsa_good_customer }
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "Sell them whatever they will pay for."
+ai_chance = 30
+effect = """
+add_cic = 500
+add_stability = -0.02
+FROM = {
+	add_timed_idea = { idea = dsa_sov_lakes_machines_spirit days = 1095 }
+	add_opinion_modifier = { target = ROOT modifier = dsa_good_customer }
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "We need the lathes here."
+ai_chance = 25
+effect = """
+dsa_strengthen_works = yes
+FROM = { country_event = { id = dsa_pacific.4 days = 1 } }
+"""
+
+[[event]]
+n = 34
+title = "Mr. Litvinov's Assurances"
+desc = "The Soviet Foreign Commissar has assured us that his government has no designs on the American states, sends them nothing, and wishes only for collective security. The Foreign Office believes about a third of it, and cannot agree on which third. Still, he need not have come."
+picture = "GFX_report_event_SOV_litvinov_beck"
+
+[[event.option]]
+name = "A third is better than nothing."
+ai_chance = """
+base = 65
+modifier = { factor = 1.3 has_country_flag = dsa_eng_rearms }
+"""
+effect = """
+add_opinion_modifier = { target = FROM modifier = dsa_kept_out_of_america }
+FROM = {
+	set_country_flag = { flag = dsa_sov_promised_london value = 1 days = 900 }
+	add_political_power = 25
+	add_opinion_modifier = { target = ROOT modifier = dsa_kept_out_of_america }
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "Thank him for coming."
+ai_chance = 35
+effect = """
+FROM = { add_opinion_modifier = { target = ROOT modifier = dsa_refused_us } country_event = { id = dsa_pacific.4 days = 1 } }
+"""
+
+[[event]]
+n = 35
+title = "The Letters Stopped"
+desc = "In the early thirties whole families of Finnish miners and loggers sold their houses, took their tools and their cars, and sailed to Soviet Karelia to build the workers' state. They had been invited. Several thousand went. They sent home letters about sawmills and brass bands.\\n\\nThe letters stopped this autumn. A woman from the Iron Range has walked in with a photograph of her brother holding a trombone. She was told by the consulate that there is no such person. She would like the government to ask again, more loudly."
+picture = "GFX_report_event_soviet_purge_trial"
+
+[[event.option]]
+name = "Ask loudly. Read the names out."
+ai_chance = """
+base = 45
+modifier = { factor = 0.4 has_government = communism }
+"""
+effect = """
+add_political_power = -20
+add_stability = 0.02
+add_popularity = { ideology = communism popularity = -0.02 }
+FROM = { country_event = { id = dsa_europe.36 days = 6 } }
+"""
+
+[[event.option]]
+name = "Ask quietly."
+ai_chance = 35
+effect = """
+add_political_power = -10
+FROM = { country_event = { id = dsa_europe.36 days = 6 } }
+"""
+
+[[event.option]]
+name = "Tell her there is nothing to be done."
+ai_chance = 20
+effect = "add_stability = -0.03"
+
+[[event]]
+n = 36
+title = "A List of Names from America"
+desc = "[From.GetNameDefCap] has sent a list of its former citizens in Karelia and asks where they are. Many were arrested between August and the first snow, as spies, on the ground that they came from abroad. They had been asked to come from abroad. Some can still be put on a train. For the others there is a form of words."
+picture = "GFX_report_event_soviet_purge_politicians"
+
+[[event.option]]
+name = "Put the ones who are left on a train."
+ai_chance = 20
+effect = """
+add_political_power = -15
+FROM = { add_opinion_modifier = { target = ROOT modifier = dsa_let_them_go } country_event = { id = dsa_europe.37 days = 40 } }
+"""
+
+[[event.option]]
+name = "Use the form of words."
+ai_chance = 80
+effect = """
+add_stability = -0.02
+FROM = { add_opinion_modifier = { target = ROOT modifier = dsa_kept_our_people } country_event = { id = dsa_pacific.4 days = 1 } }
+"""
+
+[[event]]
+n = 37
+title = "Forty-One Passengers"
+desc = "They came off the boat with one suitcase among each family and would not talk to the reporters. The hall on the Iron Range had been swept and there was coffee. Forty-one people came home. The hall had been set for three hundred, because nobody could agree on whom to leave out. The brother with the trombone was not there. His wife had it with her."
+picture = "GFX_report_event_generic_funeral"
+
+[[event.option]]
+name = "Leave the other chairs where they are."
+effect = """
+add_stability = 0.02
+add_manpower = 41
+"""
+
+[[event]]
+n = 38
+title = "The Textbook Is Withdrawn"
+desc = "The United States has been put together again by the people who live there, without consulting the textbook. A new edition is in preparation. In the meantime somebody must decide whether this is a setback for the revolution or a possible friend against Germany."
+picture = "GFX_report_event_soviet_purge_speech"
+
+[[event.option]]
+name = "A possible friend."
+ai_chance = 65
+effect = """
+add_political_power = 25
+add_opinion_modifier = { target = ENG modifier = dsa_common_worry }
+if = { limit = { country_exists = FED } FED = { add_opinion_modifier = { target = ROOT modifier = dsa_common_worry } } }
+"""
+
+[[event.option]]
+name = "A setback, for which somebody is responsible."
+ai_chance = 35
+effect = """
+add_political_power = 40
+add_stability = -0.03
+"""

@@ -86,7 +86,7 @@ SCRIPT_WORDS = {
     "add_idea", "target", "modifier", "factor", "base", "add", "tooltip", "text", "free_building_slots",
     "random_owned_controlled_state", "every_owned_state", "random_owned_state", "every_country", "any_country",
     "any_owned_state", "has_government", "count", "is_capital", "always", "date", "has_completed_focus",
-    "long_name", "trigger", "resource", "state", "ai_chance", "custom_effect_tooltip", "effect_tooltip",
+    "long_name", "trigger", "resource", "focus", "state", "ai_chance", "custom_effect_tooltip", "effect_tooltip",
     "hidden_effect", "has_country_flag", "set_country_flag", "infrastructure",
     "democratic", "neutrality", "fascism", "communism",   # popularity comparisons, e.g. democratic > 0.25
     # event structure, and parameters of strength_ratio, add_timed_idea and declare_war_on
