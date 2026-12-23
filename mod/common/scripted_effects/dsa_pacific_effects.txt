@@ -286,3 +286,118 @@ dsa_chi_drop_patron = {
 	remove_ideas = dsa_chi_berlin_spirit
 	remove_ideas = dsa_chi_nobody_spirit
 }
+
+dsa_title_demand_treaty = {
+	if = { limit = { original_tag = BCL } country_event = { id = dsa_title.1 days = 3 } }
+	else_if = { limit = { original_tag = ABA } country_event = { id = dsa_title.2 days = 3 } }
+	else_if = { limit = { original_tag = SKW } country_event = { id = dsa_title.3 days = 3 } }
+	else_if = { limit = { original_tag = MNB } country_event = { id = dsa_title.4 days = 3 } }
+	else_if = { limit = { original_tag = ONT } country_event = { id = dsa_title.5 days = 3 } }
+	else_if = { limit = { original_tag = QUE } country_event = { id = dsa_title.6 days = 3 } }
+	else_if = { limit = { original_tag = NVS } country_event = { id = dsa_title.7 days = 3 } }
+	else_if = { limit = { original_tag = NBR } country_event = { id = dsa_title.8 days = 3 } }
+	else_if = { limit = { original_tag = PEI } country_event = { id = dsa_title.9 days = 3 } }
+	else_if = { limit = { original_tag = NFL } country_event = { id = dsa_title.10 days = 3 } }
+}
+
+dsa_title_demand_metis = {
+	if = { limit = { original_tag = ABA } country_event = { id = dsa_title.21 days = 3 } }
+	else_if = { limit = { original_tag = SKW } country_event = { id = dsa_title.22 days = 3 } }
+	else_if = { limit = { original_tag = MNB } country_event = { id = dsa_title.23 days = 3 } }
+}
+
+dsa_title_send_the_bill = {
+	set_country_flag = dsa_title_asked_ottawa
+	set_country_flag = { flag = dsa_title_treaty_waiting value = 1 days = 60 }
+	custom_effect_tooltip = dsa_title_tt_send_the_bill
+	hidden_effect = {
+		if = {
+			limit = { original_tag = NFL }
+			ENG = { country_event = { id = dsa_title.31 days = 5 } }
+		}
+		else = { CAN = { country_event = { id = dsa_title.30 days = 3 } } }
+	}
+}
+
+dsa_title_the_promise_is_dropped = {
+	add_stability = -0.08
+	if = { limit = { has_idea = dsa_title_treaties_kept_spirit } remove_ideas = dsa_title_treaties_kept_spirit }
+	if = { limit = { has_idea = dsa_title_before_the_courts_spirit } remove_ideas = dsa_title_before_the_courts_spirit }
+	if = { limit = { has_idea = dsa_title_peace_and_friendship_spirit } remove_ideas = dsa_title_peace_and_friendship_spirit }
+	clr_country_flag = dsa_title_treaty_settled
+	add_timed_idea = { idea = dsa_title_refused_spirit days = 365 }
+	custom_effect_tooltip = dsa_title_tt_grows
+	hidden_effect = {
+		add_to_variable = { dsa_title_treaty = 15 }
+		clamp_variable = { var = dsa_title_treaty min = 0 max = 60 }
+		set_country_flag = { flag = dsa_title_treaty_waiting value = 1 days = 365 }
+	}
+}
+
+dsa_title_grant_treaty = {
+	if = {
+		limit = { OR = { has_country_flag = dsa_title_claims_open has_country_flag = dsa_bcl_heard_the_claim } }
+		add_political_power = -40
+	}
+	else = { add_political_power = -80 }
+	set_country_flag = dsa_title_treaty_settled
+	if = { limit = { has_idea = dsa_title_refused_spirit } remove_ideas = dsa_title_refused_spirit }
+	hidden_effect = { set_variable = { dsa_title_treaty = 0 } }
+}
+
+dsa_title_refuse_treaty = {
+	add_stability = -0.03
+	add_timed_idea = { idea = dsa_title_refused_spirit days = 365 }
+	custom_effect_tooltip = dsa_title_tt_grows
+	hidden_effect = {
+		add_to_variable = { dsa_title_treaty = 5 }
+		clamp_variable = { var = dsa_title_treaty min = 0 max = 60 }
+		set_country_flag = { flag = dsa_title_treaty_waiting value = 1 days = 540 }
+	}
+}
+
+dsa_title_suppress_treaty = {
+	add_stability = -0.08
+	add_political_power = -50
+	add_timed_idea = { idea = dsa_title_suppressed_spirit days = 730 }
+	custom_effect_tooltip = dsa_title_tt_grows
+	hidden_effect = {
+		add_to_variable = { dsa_title_treaty = 10 }
+		clamp_variable = { var = dsa_title_treaty min = 0 max = 60 }
+		set_country_flag = { flag = dsa_title_treaty_waiting value = 1 days = 730 }
+	}
+}
+
+dsa_title_grant_metis = {
+	if = {
+		limit = { OR = { has_country_flag = dsa_title_claims_open has_country_flag = dsa_bcl_heard_the_claim } }
+		add_political_power = -40
+	}
+	else = { add_political_power = -80 }
+	set_country_flag = dsa_title_metis_settled
+	if = { limit = { has_idea = dsa_title_metis_refused_spirit } remove_ideas = dsa_title_metis_refused_spirit }
+	hidden_effect = { set_variable = { dsa_title_metis = 0 } }
+}
+
+dsa_title_refuse_metis = {
+	add_stability = -0.03
+	add_timed_idea = { idea = dsa_title_metis_refused_spirit days = 365 }
+	custom_effect_tooltip = dsa_title_tt_grows
+	hidden_effect = {
+		add_to_variable = { dsa_title_metis = 5 }
+		clamp_variable = { var = dsa_title_metis min = 0 max = 60 }
+		set_country_flag = { flag = dsa_title_metis_waiting value = 1 days = 540 }
+	}
+}
+
+dsa_title_suppress_metis = {
+	add_stability = -0.08
+	add_political_power = -50
+	add_timed_idea = { idea = dsa_title_suppressed_spirit days = 730 }
+	custom_effect_tooltip = dsa_title_tt_grows
+	hidden_effect = {
+		add_to_variable = { dsa_title_metis = 10 }
+		clamp_variable = { var = dsa_title_metis min = 0 max = 60 }
+		set_country_flag = { flag = dsa_title_metis_waiting value = 1 days = 730 }
+	}
+}
