@@ -18,12 +18,14 @@ Then restart the game, so that it loads the rebuilt mod.
 ## Part 1: observer runs
 
 Five runs to January 1945, all on the same version. A run that breaks something is fixed and does not count. The 0.10a
-to 0.10g runs do not count: fixes came after each. 1.0.0 was released before the five were run, so they start with 1.0a.
+to 0.10g runs do not count: fixes came after each. 1.0.0 was released before the five were
+run. Run 1.0a does not count either: AI states addressed the legislature 212 times, each at a lasting 4% of stability,
+and nine governments fell by force. The five start with 1.0b.
 
 1. Start a new 1936 game, not Ironman (the recorder reads plain-text saves), with monthly autosaves.
-2. Start the recorder, with a new name for each run: `python3 tools/observe.py 1.0a`
+2. Start the recorder, with a new name for each run: `python3 tools/observe.py 1.0b`
 3. In the console: `observe`, then speed 5.
-4. Score it at any time, during the run too: `python3 tools/score_run.py 1.0a`. With no name it scores every run
+4. Score it at any time, during the run too: `python3 tools/score_run.py 1.0b`. With no name it scores every run
    together, which is what decides 1.0. A run left going past January 1945 is judged on that month.
 
 What the scorer marks, and how many runs must meet it:
@@ -99,7 +101,7 @@ Settled on 22 December 2026 and recorded in [standards.md](standards.md) section
 1.0 is ready when the scorer passes over five runs to 1945, the multiplayer list is ticked, and
 `python3 tools/release.py` says READY with the version raised. A target that fails is either fixed, or changed in its own document with the reason.
 
-## What to look at in run 1.0a
+## What to look at in run 1.0b
 
 New in 1.0.1 and never run in the game. Each leaves a `DSA-LOG` line in game.log unless noted.
 
@@ -110,5 +112,6 @@ New in 1.0.1 and never run in the game. Each leaves a `DSA-LOG` line in game.log
   suppression should not leave a state better off.
 - **Conquest:** "proclamation of ... begun by", "proclaimed ... by conquest" and "delegates seated by". One or two in a run
   is plenty. If none appear, look first at whether any state holds enough regions.
-- **Focus spirits (no log line):** political power in 1940 against 0.10g. The growing spirits can add 15%.
+- **Focus spirits (no log line):** the `political_power` column of states.csv, recorded since 1.0b, is what each state has
+  unspent. There is no earlier run to compare it with. The growing spirits can add 15%.
 - **The Philippines** and whether the landless United States still counts as existing (lines starting with those words).
