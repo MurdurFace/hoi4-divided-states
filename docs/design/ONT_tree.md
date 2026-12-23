@@ -105,7 +105,7 @@ Every negative spirit has a way out, given in its `source` line in the data. *Ma
 
 Hepburn leads the Liberals, and again the coalition. Harry Nixon follows him if he retires in January. Drew, Sam Lawrence, McCullagh and Salsberg are each promoted by a focus. The Corporate State Committee is *invented* and has no named member, since no fascist of standing was found (section 2).
 Tim Buck is left to Ottawa. Croll and Roebuck leave the cabinet if the constables are sworn in, as they did [1]. Worthington comes home in 1938. Harry Nixon and McCullagh are each written twice, as adviser and as premier, because a role arrives with the whole character.
-There are two generals at the start and three from 1938: the officers commanding at London and Kingston were not found. No portraits: no photograph's rights have been checked.
+There are two generals at the start and three from 1938: the officers commanding at London and Kingston were not found. Hepburn, Nixon and Drew have portraits; everyone else shows the game's generic one.
 
 ## 6. Events
 

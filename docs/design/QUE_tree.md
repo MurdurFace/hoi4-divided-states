@@ -161,6 +161,6 @@ no accent, except in the name of the Université de Montréal.
 ## 11. Open points
 
 - Not run in the game. Look first at: the seat count in the tooltips, the defeat in the House, each change of leader, and the vote.
-- Nobody has portraits. All show the game's generic one.
+- Taschereau, Godbout, Gouin and Duplessis have portraits. Everyone else shows the game's generic one.
 - Ontario has a letter of its own about the broken contracts (`dsa_ont.20`, on its branch). At the merge, event `dsa_que.53`'s acceptance should also call Ontario's `dsa_ont_settle_power`.
 - The commander at Quebec City in 1936 is unknown (section 12).
