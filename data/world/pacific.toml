@@ -13,9 +13,12 @@ every_country = {
 	limit = { OR = { tag = PRC tag = GXC tag = YUN tag = SHX tag = XSM tag = SIK tag = GDC tag = HBC } }
 	country_event = { id = dsa_pacific.41 days = 9 }
 }
-if = {
-	limit = { dsa_pacific_speaks = yes }
-	@PACIFIC = { country_event = { id = dsa_pacific.30 days = 12 } }
+# Asked from Washington: on_startup has no scope of its own, and the trigger needs one.
+FED = {
+	if = {
+		limit = { dsa_pacific_speaks = yes }
+		@PACIFIC = { country_event = { id = dsa_pacific.30 days = 12 } }
+	}
 }
 """
 
@@ -247,8 +250,8 @@ tag = "JAP"
 when = "has_country_flag = dsa_cal_rival NOT = { has_country_flag = dsa_oil_agreement }"
 does = [["contain", "CAL", 50], ["antagonize", "CAL", 25]]
 
-# The base game's plan takes its southern focus in September 1941 whatever has happened. `conquer` adds up, so this holds
-# the attack back until the question has been put and answered (event 12). It affects only an AI Japan.
+# An AI Japan does not take the base game's southern focus (hold_the_south in tools/pacific.py); this also stops it
+# justifying a war in the south by itself before the question has been put and answered (event 12).
 [[strategy]]
 id = "dsa_jap_south_not_yet"
 tag = "JAP"
@@ -266,6 +269,12 @@ id = "dsa_jap_south_now"
 tag = "JAP"
 when = "has_country_flag = dsa_jap_south_open"
 does = [["conquer", "INS", 200], ["conquer", "MAL", 200]]
+
+[[strategy]]
+id = "dsa_jap_manila_now"
+tag = "JAP"
+when = "has_country_flag = dsa_jap_manila_open"
+does = [["conquer", "PHI", 200]]
 
 [[strategy]]
 id = "dsa_jap_manila_left_alone"
@@ -606,7 +615,7 @@ icon = "generic_military"
 cost = 75
 cooldown = 365
 visible = "country_exists = SOV NOT = { has_country_flag = dsa_patron_moscow }"
-available = "NOT = { has_war_with = SOV }"
+available = "NOT = { has_war_with = SOV } SOV = { NOT = { has_non_aggression_pact_with = JAP } NOT = { surrender_progress > 0.3 } }"
 effect = "SOV = { country_event = { id = dsa_pacific.43 days = 5 } }"
 ai = """
 base = 0

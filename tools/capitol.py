@@ -37,7 +37,8 @@ def build(c) -> None:
         size = [f"num_divisions < {tier['below']}"] + ([f"num_divisions > {low - 1}"] if low else [])
         dec = f"{p}_raise_a_regiment_{k}"
         out += [f"\t{dec} = {{", "\t\ticon = generic_military", f"\t\tvisible = {{ {' '.join(size)} }}",
-                f"\t\tavailable = {{ has_manpower > {r['manpower'] - 1} NOT = {{ has_country_flag = {raised} }} }}",
+                f"\t\tavailable = {{ has_manpower > {r['manpower'] - 1} NOT = {{ has_country_flag = {raised} }} "
+                "capital_scope = { is_controlled_by = PREV } }",
                 f"\t\tcost = {tier['cost']}", "\t\tfire_only_once = no", "\t\tcomplete_effect = {",
                 f'\t\t\tlog = "DSA-LOG [GetDateText] regiment raised by [ROOT.GetTag]"',
                 f'\t\t\tif = {{ limit = {{ NOT = {{ has_template = "{t}" }} }} division_template = {{ name = "{t}" '
