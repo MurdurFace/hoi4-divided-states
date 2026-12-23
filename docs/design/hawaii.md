@@ -165,8 +165,11 @@ confederation was never established. New Zealand and Australia are not in any ac
   threw back the assault of a force of about 1,700
   ([Tauranga campaign](https://en.wikipedia.org/wiki/Tauranga_campaign)).
   - *The reward:* a spirit, **Lessons of the Pā**, with deeper and faster entrenchment and cheaper, quicker forts. Starting
-    values: +25% entrenchment, +25% entrenchment speed, +25% fort construction. It is strong because it suits the plan: take an
+    values: +25% entrenchment, +25% entrenchment speed, +25% fort construction, +15% coastal fort effectiveness and 10% less
+    damage from close air support. If it proves too strong in test runs, fort construction goes first. It is strong because it suits the plan: take an
     island with a few marines, dig in, and hold it against anyone.
+  - *Riding out the shelling:* the base game has no modifier that protects against shore bombardment, so the last two stand in
+    for it (`coastal_bunker_effectiveness_factor`, `cas_damage_reduction`).
   - *How it is earned:* only when New Zealand joins as a partner, by a focus that invites Māori officers to teach. It is a craft
     learned from people with a history of using it, not a trait of birth.
   - *If the Crown Unbound invades instead,* the skill is turned on Hawaii: New Zealand's defenders get the spirit.
