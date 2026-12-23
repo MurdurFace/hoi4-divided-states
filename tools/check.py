@@ -208,6 +208,14 @@ def check_portraits() -> None:
         for cid, body in re.findall(r"^\t(\w+) = \{\n(.*?)^\t\}", f.read_text(encoding="utf-8-sig"), re.M | re.S):
             if re.search(r"(corps_commander|field_marshal|navy_leader) = ", body) and "portraits = {" not in body:
                 err(f"{f.relative_to(MOD)}: {cid} is a commander with no portrait")
+            elif "advisor = {" in body and "small = " not in body:
+                err(f"{f.relative_to(MOD)}: {cid} is an advisor with no portrait")
+    # Advisors who arrive later get the role from an effect, and the picture from their own entry all the same.
+    late = (MOD / "common/scripted_effects/dsa_characters.txt").read_text(encoding="utf-8-sig")
+    entries = "".join(f.read_text(encoding="utf-8-sig") for f in sorted((MOD / "common/characters").glob("*.txt")))
+    for cid in sorted(set(re.findall(r"add_advisor_role = \{\s+character = (\w+)", late))):
+        if "small = " not in re.search(rf"^\t{cid} = \{{\n(.*?)^\t\}}", entries, re.M | re.S)[1]:
+            err(f"{cid} arrives as an advisor with no portrait")
 
 
 def check_shared_standard() -> None:

@@ -111,6 +111,20 @@ def tga(width: int, height: int, pixel) -> bytes:
     return header + bytes(rows)
 
 
+def advisor_card(photo: bytes) -> bytes:
+    """A leader's photograph (156x210) shrunk to fit an advisor's slot, 65x67 like the game's own, on a clear ground."""
+    pw, ph = struct.unpack("<HH", photo[12:16])
+    w, h, cw, ch, left, low = 65, 67, 48, 65, 6, 1
+    rows = bytearray(w * h * 4)
+    for y in range(ch):
+        for x in range(cw):
+            box = [18 + 4 * (j * pw + i) for j in range(y * ph // ch, (y + 1) * ph // ch)
+                   for i in range(x * pw // cw, (x + 1) * pw // cw)]
+            at = 4 * ((y + low) * w + x + left)
+            rows[at:at + 4] = bytes(sum(photo[k + n] for k in box) // len(box) for n in range(4))
+    return struct.pack("<BBBHHBHHHHBB", 0, 0, 2, 0, 0, 0, 0, 0, w, h, 32, 8) + bytes(rows)
+
+
 def placeholder_flag(color: list[int]):
     """Plain field in the nation's colour with a white band, until a real flag is supplied."""
     def pixel(u: float, v: float):
@@ -304,11 +318,17 @@ def main() -> None:
             n["portrait"] = f"GFX_portrait_{prefix}_{tag}"
             sprites.append(f'\tspriteType = {{\n\t\tname = "{n["portrait"]}"\n'
                            f'\t\ttexturefile = "gfx/leaders/{prefix}/{tag}.tga"\n\t}}')
+    advisors = {ch["portrait"].removeprefix(f"GFX_portrait_{prefix}_") for _, d in content.load_dir("characters")
+                for ch in d.get("character", []) if "advisor" in ch and "portrait" in ch and "portrait_small" not in ch}
     # The other leaders' photographs, TAG_name.tga, which data/characters/TAG.toml names itself.
     for photo in sorted((ROOT / "assets" / "portraits").glob("???_*.tga")):
         emit(f"gfx/leaders/{prefix}/{photo.name}", photo.read_bytes())
         sprites.append(f'\tspriteType = {{\n\t\tname = "GFX_portrait_{prefix}_{photo.stem}"\n'
                        f'\t\ttexturefile = "gfx/leaders/{prefix}/{photo.name}"\n\t}}')
+        if photo.stem in advisors:
+            emit(f"gfx/leaders/{prefix}/{photo.stem}_small.tga", advisor_card(photo.read_bytes()))
+            sprites.append(f'\tspriteType = {{\n\t\tname = "GFX_portrait_{prefix}_{photo.stem}_small"\n'
+                           f'\t\ttexturefile = "gfx/leaders/{prefix}/{photo.stem}_small.tga"\n\t}}')
     if sprites:
         emit(f"interface/{prefix}_portraits.gfx", "spriteTypes = {\n" + "\n".join(sprites) + "\n}\n")
 

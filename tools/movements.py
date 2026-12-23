@@ -331,7 +331,7 @@ def build_leaders(c, s: dict, movements: dict, leaders: list, var) -> None:
     strengthens it (docs/design/movements.md, "Movement leaders as advisors")."""
     if not leaders:
         return
-    from characters import game_traits, SLOTS
+    from characters import SLOTS, advisor_portrait, game_traits
     from content import load_dir
     p = c.prefix
     traits = game_traits(c.game)
@@ -372,7 +372,8 @@ def build_leaders(c, s: dict, movements: dict, leaders: list, var) -> None:
                   f"{p}_movements_update_drift = yes")
         c.check_script(on_add, f"{where} on_add")
         blocks.append("\n".join([
-            f"\t{cid} = {{", f"\t\tname = {cid}", "\t\tadvisor = {", f"\t\t\tslot = {slot}", f"\t\t\tidea_token = {cid}",
+            f"\t{cid} = {{", f"\t\tname = {cid}",
+            *advisor_portrait(c, {**ch, "advisor": {"slot": slot, "traits": ch.get("traits", [])}}, tag, False, where), "\t\tadvisor = {", f"\t\t\tslot = {slot}", f"\t\t\tidea_token = {cid}",
             f"\t\t\tallowed = {{ original_tag = {tag} }}",
             f"\t\t\tavailable = {{ check_variable = {{ {v} > {s['leader_at'] - 1} }} }}",
             f"\t\t\ton_add = {{ {on_add} }}",

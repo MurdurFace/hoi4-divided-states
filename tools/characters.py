@@ -7,7 +7,10 @@ starting ruling party (if so, that character replaces nations.toml's create_coun
 Each [[character]] has:
   id          unique id, <prefix>_<tag>_<name>
   name        the name shown in game
-  portrait    optional sprite name; without one a commander gets a generic officer, and anyone else the game's own (portrait_small optional)
+  portrait    optional sprite name; without one a commander or an advisor gets a generic one, and a leader the game's own (portrait_small optional)
+              an advisor may give portrait_small alone, for one of the game's own pictures
+  look        whose generic picture an advisor without one gets, when it is not a white man in a suit (or in uniform, for a chief
+              of staff or the high command): see LOOKS. From the source, never guessed from a name
   recruit     false if the character arrives later: it is then recruited at start with no role (the game recruits only
               in history files), and a focus or event runs <id>_arrives = yes to give it its roles, then promotes
               a leader with promote_character (default: recruited at start with its roles)
@@ -38,6 +41,53 @@ import tomllib
 
 from common import DATA
 from content import load_dir, script
+
+# The game's generic advisor pictures, by `look`. It has none of a Native American, so those are the nearest it offers.
+IDEA = "GFX_idea_generic_"
+EUROPE = [f"{IDEA}political_advisor_europe_{i}" for i in range(1, 7)] + [
+    f"{IDEA}{x}" for x in ("communist_revolutionary_commonwealth_2d", "democratic_reformer_commonwealth_2d",
+                           "fascist_demagogue_commonwealth_2d", "army_europe_6")]
+SOUTH = [f"{IDEA}political_advisor_south_america_{i}" for i in range(1, 4)]
+LOOKS = {
+    "woman": [f"{IDEA}political_advisor_female_europe"],
+    "black": [f"{IDEA}political_advisor_african_{i}" for i in range(1, 4)],
+    "black_woman": [f"{IDEA}political_advisor_female_africa"],
+    "latin": SOUTH, "latin_woman": [f"{IDEA}political_advisor_female_south_america"],
+    "native": SOUTH, "native_woman": [f"{IDEA}political_advisor_female_south_america"],
+    "asian": [f"{IDEA}political_advisor_asia_{i}" for i in range(1, 4)],
+}
+
+
+def advisor_faces(ch: dict, canadian: bool) -> list[str]:
+    """The generic pictures that would do for this advisor."""
+    look, slot, home = ch.get("look"), ch["advisor"]["slot"], "ENG" if canadian else "USA"
+    traits = " ".join(ch["advisor"].get("traits", []))
+    officer = look == "officer" or (slot not in ("political_advisor", "theorist") and look != "civilian")
+    if officer and (slot == "air_chief" or "air_" in traits):
+        return [f"{IDEA}air_{'south_america' if look == 'native' else 'europe'}_{i}" for i in range(1, 4)]
+    if look in LOOKS:
+        return LOOKS[look]
+    if officer:
+        return [f"GFX_idea_{home}_generic_{'navy' if slot == 'navy_chief' else 'land'}_{i}" for i in range(1, 4 if slot == "navy_chief" else 6)]
+    return [*EUROPE, f"GFX_idea_{home}_generic_1"]
+
+
+def advisor_portrait(c, ch: dict, tag: str, canadian: bool, where: str) -> list[str]:
+    """The portraits block of an advisor who has no photograph of ours."""
+    small, look = ch.get("portrait_small"), ch.get("look")
+    if look and look not in {*LOOKS, "officer", "civilian"}:
+        c.errors.append(f"{where}: {ch['id']} look '{look}' is not one of {sorted({*LOOKS, 'officer', 'civilian'})}")
+    if not small:
+        used = c.__dict__.setdefault("advisor_cards", {}).setdefault(tag, {})
+        fits = advisor_faces(ch, canadian)
+        # The least used in this country, and among those by the name, so that it stays the same from one build to the next.
+        turn = sum(map(ord, ch["name"])) % len(fits)
+        small = min(fits[turn:] + fits[:turn], key=lambda x: used.get(x, 0))
+        used[small] = used.get(small, 0) + 1
+    if c.refs.gfx and small not in c.refs.gfx:
+        c.errors.append(f"{where}: {ch['id']} portrait {small} does not exist")
+    return ["\t\tportraits = {", f"\t\t\tarmy = {{ small = {small} }}", "\t\t}"]
+
 
 SLOTS = {"political_advisor", "army_chief", "navy_chief", "air_chief", "high_command", "theorist"}
 
@@ -110,7 +160,8 @@ def build(c) -> None:
                 photo = pic.removeprefix(f"GFX_portrait_{c.prefix}_")
                 if pic != photo and "_" in photo and not (DATA.parent / "assets" / "portraits" / f"{photo}.tga").exists():
                     c.errors.append(f"{where}: {cid} has no photograph assets/portraits/{photo}.tga")
-                small = ch.get("portrait_small", pic)
+                # A photograph of ours is far too large for the advisor's slot, so the generator makes a small one.
+                small = ch.get("portrait_small", f"{pic}_small" if "advisor" in ch and pic != photo and "_" in photo else pic)
                 lines += ["\t\tportraits = {", f"\t\t\tcivilian = {{ large = {pic} small = {small} }}",
                           f"\t\t\tarmy = {{ large = {pic} small = {small} }}",
                           f"\t\t\tnavy = {{ large = {pic} small = {small} }}", "\t\t}"]
@@ -129,6 +180,8 @@ def build(c) -> None:
                         c.errors.append(f"{where}: {cid} portrait {sprite} does not exist")
                 lines += ["\t\tportraits = {", f"\t\t\tarmy = {{ large = {pic} small = {pic}_small }}",
                           f"\t\t\tnavy = {{ large = {pic} small = {pic}_small }}", "\t\t}"]
+            elif "advisor" in ch:
+                lines += advisor_portrait(c, ch, tag, tag in canadian, where)
             later = not ch.get("recruit", True)
             arrive = []   # for a character who arrives later: the effect lines that give it its roles
             roles = [r for r in ("leader", "advisor", "general", "admiral") if r in ch]
