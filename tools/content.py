@@ -800,6 +800,8 @@ class Content:
         pacific.build(self)          # after the events and spirits it checks against
         import islands
         islands.build(self)
+        import patrol_craft
+        patrol_craft.build(self)
         import history
         history.build(self)
         import washington
