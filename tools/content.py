@@ -558,6 +558,8 @@ class Content:
         where = f"data/focus/{stem}.toml"
         shared = data.get("focus", [])
         sbyid = {f["id"]: f for f in shared}
+        import random_ai
+        paths = random_ai.loosen_paths(shared)   # the political paths, for the game's historical AI setting
         sexcl = self.check_focuses(where, shared, sbyid)
         roots = [f["id"] for f in shared if not f.get("requires") and not f.get("requires_any")]
 
@@ -646,6 +648,8 @@ class Content:
             gone = self.gone(kept, hidden, sbyid)
             visible = {fid: dx for fid, dx in kept.items() if fid not in gone}
             known = {**{fid: sbyid[fid] for fid in visible}, **{f["id"]: f for f in own}}
+            if not random_ai.loosen_paths(own) and not (paths and paths <= set(visible)) and tag != "FED":
+                self.errors.append(f"{swhere}: no path roots found for the random AI (tools/random_ai.py)")
             for f in own:
                 for p in f.get("requires", []) + f.get("requires_any", []):
                     if p in sbyid and p not in visible:
@@ -795,6 +799,8 @@ class Content:
         patrons.build(self)
         import agendas
         agendas.build(self)
+        import random_ai
+        random_ai.build(self)
         self.build_events()
         import pacific
         pacific.build(self)          # after the events and spirits it checks against
