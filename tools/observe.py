@@ -96,6 +96,7 @@ def parse(text):
             "date": date, "tag": tag,
             "ruling_party": (re.search(r"ruling_party=(\w+)", pol) or [None, ""])[1],
             "stability": fnum(r"\n\t\tstability=([\d.]+)", b),
+            "political_power": fnum(r"\n\t\t\tpolitical_power=(-?[\d.]+)", b),
             **{f"pop_{i}": round(float(pops[i]), 1) if i in pops else "" for i in IDEOS},
             **{m: fnum(rf"\bdsa_mv_{m}=([-\d.]+)", b) for m in MOVES},
             "focuses": len(re.findall(r'\bcompleted="', focus[1])) if (focus := FOCUS_RE.search(b)) else 0,
