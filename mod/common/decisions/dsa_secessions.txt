@@ -293,4 +293,214 @@ dsa_movements_category = {
 		}
 		ai_will_do = { base = 0 modifier = { add = 2 strength_ratio = { tag = NYC ratio > 3 } } modifier = { factor = 0 has_war = yes } }
 	}
+	dsa_sec_concede_superior = {
+		icon = generic_political_discourse
+		allowed = { OR = { tag = MCH tag = WSC } }
+		visible = { OR = { AND = { tag = MCH owns_state = 1090 } AND = { tag = WSC owns_state = 1188 } } check_variable = { dsa_mv_superior > 14 } }
+		cost = 50
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			subtract_from_variable = { var = dsa_mv_superior value = 10 } clamp_variable = { var = dsa_mv_superior min = 0 max = 100 }
+			set_country_flag = dsa_sec_superior_conceded
+			log = "DSA-LOG [GetDateText] secession superior concessions by [ROOT.GetTag]"
+		}
+		ai_will_do = { base = 0 modifier = { add = 3 check_variable = { dsa_mv_superior > 44 } } }
+	}
+	dsa_sec_crack_down_superior = {
+		icon = generic_police_action
+		allowed = { OR = { tag = MCH tag = WSC } }
+		visible = { OR = { AND = { tag = MCH owns_state = 1090 } AND = { tag = WSC owns_state = 1188 } } check_variable = { dsa_mv_superior > 14 } }
+		cost = 50
+		fire_only_once = no
+		days_re_enable = 90
+		complete_effect = {
+			subtract_from_variable = { var = dsa_mv_superior value = 20 } clamp_variable = { var = dsa_mv_superior min = 0 max = 100 }
+			add_stability = -0.03
+			log = "DSA-LOG [GetDateText] secession superior crackdown by [ROOT.GetTag]"
+		}
+		ai_will_do = { base = 0 modifier = { add = 3 check_variable = { dsa_mv_superior > 49 } has_stability > 0.6 } }
+	}
+	dsa_sec_reclaim_superior_MCH = {
+		icon = generic_prepare_civil_war
+		allowed = { tag = MCH }
+		visible = { has_country_flag = dsa_sec_superior_lost country_exists = SUP SUP = { owns_state = 1090 } }
+		available = { NOT = { has_country_flag = dsa_sec_superior_lost_recent } NOT = { has_war_with = SUP } NOT = { is_in_faction_with = SUP } }
+		cost = 75
+		fire_only_once = no
+		days_re_enable = 365
+		complete_effect = {
+			if = { limit = { is_ai = yes } set_country_flag = dsa_sec_superior_rising set_country_flag = { flag = dsa_sec_superior_rising_young value = 1 days = 365 } declare_war_on = { target = SUP type = take_state_focus generator = { 1090 } } log = "DSA-LOG [GetDateText] secession superior MCH goes to war to reclaim 1090" }
+			else = { create_wargoal = { type = take_state_focus target = SUP generator = { 1090 } expire = 365 } log = "DSA-LOG [GetDateText] secession superior MCH prepares to reclaim 1090" }
+		}
+		ai_will_do = { base = 0 modifier = { add = 2 strength_ratio = { tag = SUP ratio > 3 } } modifier = { factor = 0 has_war = yes } }
+	}
+	dsa_sec_reclaim_superior_WSC = {
+		icon = generic_prepare_civil_war
+		allowed = { tag = WSC }
+		visible = { has_country_flag = dsa_sec_superior_lost country_exists = SUP SUP = { owns_state = 1188 } }
+		available = { NOT = { has_country_flag = dsa_sec_superior_lost_recent } NOT = { has_war_with = SUP } NOT = { is_in_faction_with = SUP } }
+		cost = 75
+		fire_only_once = no
+		days_re_enable = 365
+		complete_effect = {
+			if = { limit = { is_ai = yes } set_country_flag = dsa_sec_superior_rising set_country_flag = { flag = dsa_sec_superior_rising_young value = 1 days = 365 } declare_war_on = { target = SUP type = take_state_focus generator = { 1188 } } log = "DSA-LOG [GetDateText] secession superior WSC goes to war to reclaim 1188" }
+			else = { create_wargoal = { type = take_state_focus target = SUP generator = { 1188 } expire = 365 } log = "DSA-LOG [GetDateText] secession superior WSC prepares to reclaim 1188" }
+		}
+		ai_will_do = { base = 0 modifier = { add = 2 strength_ratio = { tag = SUP ratio > 3 } } modifier = { factor = 0 has_war = yes } }
+	}
+	dsa_sec_concede_franklin = {
+		icon = generic_political_discourse
+		allowed = { OR = { tag = TEN } }
+		visible = { OR = { AND = { tag = TEN owns_state = 1165 } } check_variable = { dsa_mv_franklin > 14 } }
+		cost = 50
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			subtract_from_variable = { var = dsa_mv_franklin value = 10 } clamp_variable = { var = dsa_mv_franklin min = 0 max = 100 }
+			set_country_flag = dsa_sec_franklin_conceded
+			log = "DSA-LOG [GetDateText] secession franklin concessions by [ROOT.GetTag]"
+		}
+		ai_will_do = { base = 0 modifier = { add = 3 check_variable = { dsa_mv_franklin > 44 } } }
+	}
+	dsa_sec_crack_down_franklin = {
+		icon = generic_police_action
+		allowed = { OR = { tag = TEN } }
+		visible = { OR = { AND = { tag = TEN owns_state = 1165 } } check_variable = { dsa_mv_franklin > 14 } }
+		cost = 50
+		fire_only_once = no
+		days_re_enable = 90
+		complete_effect = {
+			subtract_from_variable = { var = dsa_mv_franklin value = 20 } clamp_variable = { var = dsa_mv_franklin min = 0 max = 100 }
+			add_stability = -0.03
+			log = "DSA-LOG [GetDateText] secession franklin crackdown by [ROOT.GetTag]"
+		}
+		ai_will_do = { base = 0 modifier = { add = 3 check_variable = { dsa_mv_franklin > 49 } has_stability > 0.6 } }
+	}
+	dsa_sec_reclaim_franklin_TEN = {
+		icon = generic_prepare_civil_war
+		allowed = { tag = TEN }
+		visible = { has_country_flag = dsa_sec_franklin_lost country_exists = FRK FRK = { owns_state = 1165 } }
+		available = { NOT = { has_country_flag = dsa_sec_franklin_lost_recent } NOT = { has_war_with = FRK } NOT = { is_in_faction_with = FRK } }
+		cost = 75
+		fire_only_once = no
+		days_re_enable = 365
+		complete_effect = {
+			if = { limit = { is_ai = yes } set_country_flag = dsa_sec_franklin_rising set_country_flag = { flag = dsa_sec_franklin_rising_young value = 1 days = 365 } declare_war_on = { target = FRK type = take_state_focus generator = { 1165 } } log = "DSA-LOG [GetDateText] secession franklin TEN goes to war to reclaim 1165" }
+			else = { create_wargoal = { type = take_state_focus target = FRK generator = { 1165 } expire = 365 } log = "DSA-LOG [GetDateText] secession franklin TEN prepares to reclaim 1165" }
+		}
+		ai_will_do = { base = 0 modifier = { add = 2 strength_ratio = { tag = FRK ratio > 3 } } modifier = { factor = 0 has_war = yes } }
+	}
+	dsa_sec_concede_lincoln = {
+		icon = generic_political_discourse
+		allowed = { OR = { tag = IDA tag = WSH } }
+		visible = { OR = { AND = { tag = IDA owns_state = 1112 } AND = { tag = WSH owns_state = 1130 } } check_variable = { dsa_mv_lincoln > 14 } }
+		cost = 50
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			subtract_from_variable = { var = dsa_mv_lincoln value = 10 } clamp_variable = { var = dsa_mv_lincoln min = 0 max = 100 }
+			set_country_flag = dsa_sec_lincoln_conceded
+			log = "DSA-LOG [GetDateText] secession lincoln concessions by [ROOT.GetTag]"
+		}
+		ai_will_do = { base = 0 modifier = { add = 3 check_variable = { dsa_mv_lincoln > 44 } } }
+	}
+	dsa_sec_crack_down_lincoln = {
+		icon = generic_police_action
+		allowed = { OR = { tag = IDA tag = WSH } }
+		visible = { OR = { AND = { tag = IDA owns_state = 1112 } AND = { tag = WSH owns_state = 1130 } } check_variable = { dsa_mv_lincoln > 14 } }
+		cost = 50
+		fire_only_once = no
+		days_re_enable = 90
+		complete_effect = {
+			subtract_from_variable = { var = dsa_mv_lincoln value = 20 } clamp_variable = { var = dsa_mv_lincoln min = 0 max = 100 }
+			add_stability = -0.03
+			log = "DSA-LOG [GetDateText] secession lincoln crackdown by [ROOT.GetTag]"
+		}
+		ai_will_do = { base = 0 modifier = { add = 3 check_variable = { dsa_mv_lincoln > 49 } has_stability > 0.6 } }
+	}
+	dsa_sec_reclaim_lincoln_IDA = {
+		icon = generic_prepare_civil_war
+		allowed = { tag = IDA }
+		visible = { has_country_flag = dsa_sec_lincoln_lost country_exists = LNC LNC = { owns_state = 1112 } }
+		available = { NOT = { has_country_flag = dsa_sec_lincoln_lost_recent } NOT = { has_war_with = LNC } NOT = { is_in_faction_with = LNC } }
+		cost = 75
+		fire_only_once = no
+		days_re_enable = 365
+		complete_effect = {
+			if = { limit = { is_ai = yes } set_country_flag = dsa_sec_lincoln_rising set_country_flag = { flag = dsa_sec_lincoln_rising_young value = 1 days = 365 } declare_war_on = { target = LNC type = take_state_focus generator = { 1112 } } log = "DSA-LOG [GetDateText] secession lincoln IDA goes to war to reclaim 1112" }
+			else = { create_wargoal = { type = take_state_focus target = LNC generator = { 1112 } expire = 365 } log = "DSA-LOG [GetDateText] secession lincoln IDA prepares to reclaim 1112" }
+		}
+		ai_will_do = { base = 0 modifier = { add = 2 strength_ratio = { tag = LNC ratio > 3 } } modifier = { factor = 0 has_war = yes } }
+	}
+	dsa_sec_reclaim_lincoln_WSH = {
+		icon = generic_prepare_civil_war
+		allowed = { tag = WSH }
+		visible = { has_country_flag = dsa_sec_lincoln_lost country_exists = LNC LNC = { owns_state = 1130 } }
+		available = { NOT = { has_country_flag = dsa_sec_lincoln_lost_recent } NOT = { has_war_with = LNC } NOT = { is_in_faction_with = LNC } }
+		cost = 75
+		fire_only_once = no
+		days_re_enable = 365
+		complete_effect = {
+			if = { limit = { is_ai = yes } set_country_flag = dsa_sec_lincoln_rising set_country_flag = { flag = dsa_sec_lincoln_rising_young value = 1 days = 365 } declare_war_on = { target = LNC type = take_state_focus generator = { 1130 } } log = "DSA-LOG [GetDateText] secession lincoln WSH goes to war to reclaim 1130" }
+			else = { create_wargoal = { type = take_state_focus target = LNC generator = { 1130 } expire = 365 } log = "DSA-LOG [GetDateText] secession lincoln WSH prepares to reclaim 1130" }
+		}
+		ai_will_do = { base = 0 modifier = { add = 2 strength_ratio = { tag = LNC ratio > 3 } } modifier = { factor = 0 has_war = yes } }
+	}
+	dsa_sec_concede_chicago = {
+		icon = generic_political_discourse
+		allowed = { OR = { tag = ILL } }
+		visible = { OR = { AND = { tag = ILL owns_state = 1162 } } check_variable = { dsa_mv_chicago > 14 } }
+		cost = 50
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			subtract_from_variable = { var = dsa_mv_chicago value = 10 } clamp_variable = { var = dsa_mv_chicago min = 0 max = 100 }
+			set_country_flag = dsa_sec_chicago_conceded
+			log = "DSA-LOG [GetDateText] secession chicago concessions by [ROOT.GetTag]"
+		}
+		ai_will_do = { base = 0 modifier = { add = 3 check_variable = { dsa_mv_chicago > 44 } } }
+	}
+	dsa_sec_crack_down_chicago = {
+		icon = generic_police_action
+		allowed = { OR = { tag = ILL } }
+		visible = { OR = { AND = { tag = ILL owns_state = 1162 } } check_variable = { dsa_mv_chicago > 14 } }
+		cost = 50
+		fire_only_once = no
+		days_re_enable = 90
+		complete_effect = {
+			subtract_from_variable = { var = dsa_mv_chicago value = 20 } clamp_variable = { var = dsa_mv_chicago min = 0 max = 100 }
+			add_stability = -0.03
+			log = "DSA-LOG [GetDateText] secession chicago crackdown by [ROOT.GetTag]"
+		}
+		ai_will_do = { base = 0 modifier = { add = 3 check_variable = { dsa_mv_chicago > 49 } has_stability > 0.6 } }
+	}
+	dsa_sec_settle_chicago = {
+		icon = generic_political_address
+		allowed = { tag = ILL }
+		visible = { owns_state = 1162 NOT = { has_country_flag = dsa_sec_chicago_settled } }
+		cost = 75
+		fire_only_once = yes
+		complete_effect = {
+			subtract_from_variable = { var = dsa_mv_chicago value = 25 } clamp_variable = { var = dsa_mv_chicago min = 0 max = 100 }
+			set_country_flag = dsa_sec_chicago_settled
+			add_stability = -0.03 add_to_variable = { var = dsa_mv_egypt value = 10 } clamp_variable = { var = dsa_mv_egypt min = 0 max = 100 }
+			log = "DSA-LOG [GetDateText] secession chicago settlement by [ROOT.GetTag]"
+		}
+		ai_will_do = { base = 0 modifier = { add = 2 check_variable = { dsa_mv_chicago > 39 } } }
+	}
+	dsa_sec_reclaim_chicago_ILL = {
+		icon = generic_prepare_civil_war
+		allowed = { tag = ILL }
+		visible = { has_country_flag = dsa_sec_chicago_lost country_exists = CHC CHC = { owns_state = 1162 } }
+		available = { NOT = { has_country_flag = dsa_sec_chicago_lost_recent } NOT = { has_war_with = CHC } NOT = { is_in_faction_with = CHC } }
+		cost = 75
+		fire_only_once = no
+		days_re_enable = 365
+		complete_effect = {
+			if = { limit = { is_ai = yes } set_country_flag = dsa_sec_chicago_rising set_country_flag = { flag = dsa_sec_chicago_rising_young value = 1 days = 365 } declare_war_on = { target = CHC type = take_state_focus generator = { 1162 } } log = "DSA-LOG [GetDateText] secession chicago ILL goes to war to reclaim 1162" }
+			else = { create_wargoal = { type = take_state_focus target = CHC generator = { 1162 } expire = 365 } log = "DSA-LOG [GetDateText] secession chicago ILL prepares to reclaim 1162" }
+		}
+		ai_will_do = { base = 0 modifier = { add = 2 strength_ratio = { tag = CHC ratio > 3 } } modifier = { factor = 0 has_war = yes } }
+	}
 }

@@ -134,7 +134,9 @@ class Content:
         self.state_text = state_text    # state id -> (file name, bytes)
         import canada
         self.provinces = canada.load()["nations"]   # tag -> its table: the Canadian provinces and Newfoundland
-        self.countries = nations | self.provinces   # every country whose content is written in data/
+        import secessions
+        self.breakaways = secessions.load()         # tag -> its table: nations that exist only once a region leaves
+        self.countries = nations | self.provinces | self.breakaways   # every country whose content is written in data/
         self.refs = GameRefs(game)
         self.blocs = load(DATA / "blocs.toml") if (DATA / "blocs.toml").exists() else {"blocs": {}, "nations": {}}
         self.errors: list[str] = []
@@ -169,6 +171,8 @@ class Content:
         return traits
 
     def traits(self, tag: str) -> set[str]:
+        if tag in self.breakaways:
+            return set()   # the generated trait triggers list only the states, so the game hides these branches from it
         hand = set(self.blocs["nations"].get(tag, {}).get("traits", []))
         unknown = hand - set(HAND_TRAITS)
         if unknown:
@@ -710,7 +714,7 @@ class Content:
     def check_starting_spirits(self) -> None:
         """Every negative starting spirit needs a way out (docs/standards.md section 6): a focus that removes it
         and that each nation starting with it can actually see."""
-        trait_sets = {t: self.traits(t) for t in self.countries if t in self.blocs["nations"] or t in self.provinces}
+        trait_sets = {t: self.traits(t) for t in self.countries if t in self.blocs["nations"] or t in self.provinces or t in self.breakaways}
         members = self.blocs["nations"]
         leaders = {b["leader"] for b in self.blocs["blocs"].values()}
         for iid, meta in self.idea_meta.items():

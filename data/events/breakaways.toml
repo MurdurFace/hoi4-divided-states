@@ -1,0 +1,196 @@
+# Events the breakaways of 1.7 share (docs/design/breakaways_1_7.md). FROM is the breakaway in 1 to 3, sent by a focus of its
+# tree. The country that receives one always answers for itself; an AI answers by the weights.
+
+namespace = "dsa_breakaway"
+
+[[event]]
+n = 1
+title = "[From.GetNameDefCap] Asks for Recognition"
+desc = "[From.GetNameDefCap] has sent commissioners with a map, a list of debts it will take over and a draft treaty. If we sign, the line between us is settled: no claim, no war to bring it back. If we do not, everybody knows where we stand."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "Sign. What is gone is gone."
+trigger = """
+has_war = no
+FROM = { exists = yes has_war = no is_subject = no }
+"""
+ai_chance = """
+base = 45
+modifier = { factor = 2 strength_ratio = { tag = FROM ratio < 1.5 } }
+modifier = { factor = 1.5 has_stability < 0.4 }
+modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio > 3 } }
+"""
+effect = """
+if = { limit = { FROM = { tag = SUP } } clr_country_flag = dsa_sec_superior_lost }
+if = { limit = { FROM = { tag = FRK } } clr_country_flag = dsa_sec_franklin_lost }
+if = { limit = { FROM = { tag = LNC } } clr_country_flag = dsa_sec_lincoln_lost }
+if = { limit = { FROM = { tag = CHC } } clr_country_flag = dsa_sec_chicago_lost }
+add_political_power = 50
+diplomatic_relation = { country = FROM relation = non_aggression_pact active = yes }
+FROM = { add_stability = 0.05 add_opinion_modifier = { target = ROOT modifier = dsa_breakaway_recognised } country_event = { id = dsa_breakaway.4 days = 1 } }
+log = "DSA-LOG [GetDateText] breakaway [FROM.GetTag] recognised by [ROOT.GetTag]"
+"""
+
+[[event.option]]
+name = "That land is ours."
+ai_chance = 55
+effect = """
+add_war_support = 0.02
+FROM = { add_war_support = 0.05 country_event = { id = dsa_breakaway.5 days = 1 } }
+"""
+
+[[event]]
+n = 2
+title = "[From.GetNameDefCap] Offers to Come Home"
+desc = "The commissioners of [From.GetNameDef] are here again, and this time without a flag. They have tried being a country and found it expensive. They will come back for home rule, their own judges, and a promise that nobody will be tried for leaving."
+picture = "GFX_report_event_generic_handshake"
+
+[[event.option]]
+name = "Welcome them home, on their terms."
+trigger = """
+has_war = no
+FROM = { exists = yes has_war = no is_subject = no }
+"""
+ai_chance = 85
+effect = """
+add_political_power = -50
+add_stability = 0.05
+if = { limit = { tag = MCH FROM = { tag = SUP owns_state = 1090 owns_state = 1188 } country_exists = WSC } WSC = { transfer_state = 1188 clr_country_flag = dsa_sec_superior_lost set_country_flag = { flag = dsa_sec_superior_home_rule value = 1 days = 1095 } } }
+if = { limit = { tag = WSC FROM = { tag = SUP owns_state = 1188 owns_state = 1090 } country_exists = MCH } MCH = { transfer_state = 1090 clr_country_flag = dsa_sec_superior_lost set_country_flag = { flag = dsa_sec_superior_home_rule value = 1 days = 1095 } } }
+if = { limit = { FROM = { tag = SUP } } clr_country_flag = dsa_sec_superior_lost clr_country_flag = dsa_sec_superior_rising set_country_flag = { flag = dsa_sec_superior_home_rule value = 1 days = 1095 } }
+if = { limit = { FROM = { tag = FRK } } clr_country_flag = dsa_sec_franklin_lost clr_country_flag = dsa_sec_franklin_rising set_country_flag = { flag = dsa_sec_franklin_home_rule value = 1 days = 1095 } }
+if = { limit = { tag = IDA FROM = { tag = LNC owns_state = 1112 owns_state = 1130 } country_exists = WSH } WSH = { transfer_state = 1130 clr_country_flag = dsa_sec_lincoln_lost set_country_flag = { flag = dsa_sec_lincoln_home_rule value = 1 days = 1095 } } }
+if = { limit = { tag = WSH FROM = { tag = LNC owns_state = 1130 owns_state = 1112 } country_exists = IDA } IDA = { transfer_state = 1112 clr_country_flag = dsa_sec_lincoln_lost set_country_flag = { flag = dsa_sec_lincoln_home_rule value = 1 days = 1095 } } }
+if = { limit = { FROM = { tag = LNC } } clr_country_flag = dsa_sec_lincoln_lost clr_country_flag = dsa_sec_lincoln_rising set_country_flag = { flag = dsa_sec_lincoln_home_rule value = 1 days = 1095 } }
+if = { limit = { FROM = { tag = CHC } } clr_country_flag = dsa_sec_chicago_lost clr_country_flag = dsa_sec_chicago_rising set_country_flag = { flag = dsa_sec_chicago_home_rule value = 1 days = 1095 } }
+log = "DSA-LOG [GetDateText] breakaway [FROM.GetTag] comes home to [ROOT.GetTag]"
+annex_country = { target = FROM transfer_troops = yes }
+"""
+
+[[event.option]]
+name = "They made their choice."
+ai_chance = 15
+effect = """
+FROM = { country_event = { id = dsa_breakaway.5 days = 1 } }
+"""
+
+[[event]]
+n = 3
+title = "[From.GetNameDefCap] Asks for a Seat"
+desc = "[From.GetNameDefCap] was a region of somebody else's state not long ago. It asks for a seat in our league, and brings a small militia, a long list of grievances and an old capital that will not thank us."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Give them the seat."
+trigger = """
+is_faction_leader = yes
+FROM = { exists = yes is_in_faction = no has_war = no }
+"""
+ai_chance = """
+base = 60
+modifier = { factor = 0.3 has_opinion = { target = FROM value < -10 } }
+"""
+effect = """
+add_to_faction = FROM
+log = "DSA-LOG [GetDateText] breakaway [FROM.GetTag] joins the league of [ROOT.GetTag]"
+"""
+
+[[event.option]]
+name = "Not while their border is in dispute."
+ai_chance = 40
+effect = """
+FROM = { add_political_power = 25 }
+"""
+
+[[event]]
+n = 4
+title = "Recognized"
+desc = "[From.GetNameDefCap] has signed. The post office will forward the mail, the railways will run through, and the old capital has given up its claim to us in writing."
+picture = "GFX_report_event_generic_sign_treaty3"
+
+[[event.option]]
+name = "We are a country."
+ai_chance = 1
+effect = """
+add_political_power = 25
+"""
+
+[[event]]
+n = 5
+title = "[From.GetNameDefCap] Says No"
+desc = "Our commissioners came home from [From.GetNameDef] with their papers unsigned."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "We will ask again when they are politer."
+ai_chance = 1
+effect = """
+add_political_power = 25
+"""
+
+[[event]]
+n = 10
+title = "The State of Superior"
+desc = "The mines are shut, the ferries stop when the ice comes, and Lansing has sent the north policemen or proclamations. In the halls at Marquette, Houghton and Ironwood somebody has found the minutes of the Ontonagon convention of 1858, which asked for a state on Lake Superior. This time people are staying to the end of the meeting."
+picture = "GFX_report_event_generic_rally"
+
+[[event.option]]
+name = "Send commissioners north and listen."
+ai_chance = 55
+effect = """
+add_political_power = -25
+dsa_calm_superior = yes
+dsa_calm_superior = yes
+"""
+
+[[event.option]]
+name = "It is talk. It has been talk for eighty years."
+ai_chance = 45
+effect = """
+add_political_power = 25
+"""
+
+[[event]]
+n = 11
+title = "Superior Across the Line"
+desc = "Superior is a country now, and it begins at the Montreal River, on the edge of our northern counties. They dig the same iron range, cut the same timber and shop at the same co-operatives. The county boards of the North would like to know what they get for staying."
+picture = "GFX_report_event_generic_rally"
+
+[[event.option]]
+name = "Send commissioners north and listen."
+ai_chance = 55
+effect = """
+add_political_power = -25
+dsa_calm_superior = yes
+dsa_calm_superior = yes
+"""
+
+[[event.option]]
+name = "It is talk. It has been talk for eighty years."
+ai_chance = 45
+effect = """
+add_political_power = 25
+"""
+
+[[event]]
+n = 12
+title = "The Mountains Remember Franklin"
+desc = "Nashville no longer asks the eastern counties for anything, and has stopped listening when they speak. At Greeneville, where a convention asked to leave Tennessee in 1861 and the State of Franklin kept its capital in 1785, the courthouse is full again."
+picture = "GFX_report_event_generic_rally"
+
+[[event.option]]
+name = "Send commissioners east and listen."
+ai_chance = 55
+effect = """
+add_political_power = -25
+dsa_calm_franklin = yes
+dsa_calm_franklin = yes
+"""
+
+[[event.option]]
+name = "It is talk. It has been talk for a hundred and fifty years."
+ai_chance = 45
+effect = """
+add_political_power = 25
+"""

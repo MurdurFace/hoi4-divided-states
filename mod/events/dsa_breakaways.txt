@@ -1,0 +1,181 @@
+add_namespace = dsa_breakaway
+
+country_event = {
+	id = dsa_breakaway.1
+	title = dsa_breakaway.1.t
+	desc = dsa_breakaway.1.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = dsa_breakaway.1.a
+		trigger = {
+			has_war = no
+			FROM = { exists = yes has_war = no is_subject = no }
+		}
+		ai_chance = {
+			base = 45
+			modifier = { factor = 2 strength_ratio = { tag = FROM ratio < 1.5 } }
+			modifier = { factor = 1.5 has_stability < 0.4 }
+			modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio > 3 } }
+		}
+		if = { limit = { FROM = { tag = SUP } } clr_country_flag = dsa_sec_superior_lost }
+		if = { limit = { FROM = { tag = FRK } } clr_country_flag = dsa_sec_franklin_lost }
+		if = { limit = { FROM = { tag = LNC } } clr_country_flag = dsa_sec_lincoln_lost }
+		if = { limit = { FROM = { tag = CHC } } clr_country_flag = dsa_sec_chicago_lost }
+		add_political_power = 50
+		diplomatic_relation = { country = FROM relation = non_aggression_pact active = yes }
+		FROM = { add_stability = 0.05 add_opinion_modifier = { target = ROOT modifier = dsa_breakaway_recognised } country_event = { id = dsa_breakaway.4 days = 1 } }
+		log = "DSA-LOG [GetDateText] breakaway [FROM.GetTag] recognised by [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_breakaway.1.b
+		ai_chance = { base = 55 }
+		add_war_support = 0.02
+		FROM = { add_war_support = 0.05 country_event = { id = dsa_breakaway.5 days = 1 } }
+	}
+}
+
+country_event = {
+	id = dsa_breakaway.2
+	title = dsa_breakaway.2.t
+	desc = dsa_breakaway.2.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_breakaway.2.a
+		trigger = {
+			has_war = no
+			FROM = { exists = yes has_war = no is_subject = no }
+		}
+		ai_chance = { base = 85 }
+		add_political_power = -50
+		add_stability = 0.05
+		if = { limit = { tag = MCH FROM = { tag = SUP owns_state = 1090 owns_state = 1188 } country_exists = WSC } WSC = { transfer_state = 1188 clr_country_flag = dsa_sec_superior_lost set_country_flag = { flag = dsa_sec_superior_home_rule value = 1 days = 1095 } } }
+		if = { limit = { tag = WSC FROM = { tag = SUP owns_state = 1188 owns_state = 1090 } country_exists = MCH } MCH = { transfer_state = 1090 clr_country_flag = dsa_sec_superior_lost set_country_flag = { flag = dsa_sec_superior_home_rule value = 1 days = 1095 } } }
+		if = { limit = { FROM = { tag = SUP } } clr_country_flag = dsa_sec_superior_lost clr_country_flag = dsa_sec_superior_rising set_country_flag = { flag = dsa_sec_superior_home_rule value = 1 days = 1095 } }
+		if = { limit = { FROM = { tag = FRK } } clr_country_flag = dsa_sec_franklin_lost clr_country_flag = dsa_sec_franklin_rising set_country_flag = { flag = dsa_sec_franklin_home_rule value = 1 days = 1095 } }
+		if = { limit = { tag = IDA FROM = { tag = LNC owns_state = 1112 owns_state = 1130 } country_exists = WSH } WSH = { transfer_state = 1130 clr_country_flag = dsa_sec_lincoln_lost set_country_flag = { flag = dsa_sec_lincoln_home_rule value = 1 days = 1095 } } }
+		if = { limit = { tag = WSH FROM = { tag = LNC owns_state = 1130 owns_state = 1112 } country_exists = IDA } IDA = { transfer_state = 1112 clr_country_flag = dsa_sec_lincoln_lost set_country_flag = { flag = dsa_sec_lincoln_home_rule value = 1 days = 1095 } } }
+		if = { limit = { FROM = { tag = LNC } } clr_country_flag = dsa_sec_lincoln_lost clr_country_flag = dsa_sec_lincoln_rising set_country_flag = { flag = dsa_sec_lincoln_home_rule value = 1 days = 1095 } }
+		if = { limit = { FROM = { tag = CHC } } clr_country_flag = dsa_sec_chicago_lost clr_country_flag = dsa_sec_chicago_rising set_country_flag = { flag = dsa_sec_chicago_home_rule value = 1 days = 1095 } }
+		log = "DSA-LOG [GetDateText] breakaway [FROM.GetTag] comes home to [ROOT.GetTag]"
+		annex_country = { target = FROM transfer_troops = yes }
+	}
+	option = {
+		name = dsa_breakaway.2.b
+		ai_chance = { base = 15 }
+		FROM = { country_event = { id = dsa_breakaway.5 days = 1 } }
+	}
+}
+
+country_event = {
+	id = dsa_breakaway.3
+	title = dsa_breakaway.3.t
+	desc = dsa_breakaway.3.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_breakaway.3.a
+		trigger = {
+			is_faction_leader = yes
+			FROM = { exists = yes is_in_faction = no has_war = no }
+		}
+		ai_chance = {
+			base = 60
+			modifier = { factor = 0.3 has_opinion = { target = FROM value < -10 } }
+		}
+		add_to_faction = FROM
+		log = "DSA-LOG [GetDateText] breakaway [FROM.GetTag] joins the league of [ROOT.GetTag]"
+	}
+	option = {
+		name = dsa_breakaway.3.b
+		ai_chance = { base = 40 }
+		FROM = { add_political_power = 25 }
+	}
+}
+
+country_event = {
+	id = dsa_breakaway.4
+	title = dsa_breakaway.4.t
+	desc = dsa_breakaway.4.d
+	picture = GFX_report_event_generic_sign_treaty3
+	is_triggered_only = yes
+	option = {
+		name = dsa_breakaway.4.a
+		ai_chance = { base = 1 }
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = dsa_breakaway.5
+	title = dsa_breakaway.5.t
+	desc = dsa_breakaway.5.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_breakaway.5.a
+		ai_chance = { base = 1 }
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = dsa_breakaway.10
+	title = dsa_breakaway.10.t
+	desc = dsa_breakaway.10.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = dsa_breakaway.10.a
+		ai_chance = { base = 55 }
+		add_political_power = -25
+		dsa_calm_superior = yes
+		dsa_calm_superior = yes
+	}
+	option = {
+		name = dsa_breakaway.10.b
+		ai_chance = { base = 45 }
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = dsa_breakaway.11
+	title = dsa_breakaway.11.t
+	desc = dsa_breakaway.11.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = dsa_breakaway.11.a
+		ai_chance = { base = 55 }
+		add_political_power = -25
+		dsa_calm_superior = yes
+		dsa_calm_superior = yes
+	}
+	option = {
+		name = dsa_breakaway.11.b
+		ai_chance = { base = 45 }
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = dsa_breakaway.12
+	title = dsa_breakaway.12.t
+	desc = dsa_breakaway.12.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = dsa_breakaway.12.a
+		ai_chance = { base = 55 }
+		add_political_power = -25
+		dsa_calm_franklin = yes
+		dsa_calm_franklin = yes
+	}
+	option = {
+		name = dsa_breakaway.12.b
+		ai_chance = { base = 45 }
+		add_political_power = 25
+	}
+}
