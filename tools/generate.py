@@ -317,6 +317,7 @@ def main() -> None:
         raise SystemExit("Content problems:\n  " + "\n  ".join(built.errors))
 
     tag_lines, loc, bookmark_entries = [], [], []
+    vanilla_loc: list[str] = []   # names of base game countries, which only a file in replace/ can change
     any_featured = any(n.get("featured") for n in nations.values())
 
     for tag, n in nations.items():
@@ -404,14 +405,17 @@ def main() -> None:
         # Names
         for ideo in IDEOLOGIES:
             full = n["names"][ideo].format(name=name)
-            loc += [f' {tag}_{ideo}: "{full}"', f' {tag}_{ideo}_DEF: "the {full}"', f' {tag}_{ideo}_ADJ: "{adj}"']
-        loc += [f' {tag}: "{name}"', f' {tag}_DEF: "{name}"', f' {tag}_ADJ: "{adj}"',
-                f' {tag}_{prefix.upper()}_BOOKMARK_DESC: "{name} stands alone. The Union is gone, and every former state must find its own way."']
+            names = vanilla_loc if n.get("vanilla_tag") else loc
+            names += [f' {tag}_{ideo}: "{full}"', f' {tag}_{ideo}_DEF: "the {full}"', f' {tag}_{ideo}_ADJ: "{adj}"']
+        names += [f' {tag}: "{name}"', f' {tag}_DEF: "{name}"', f' {tag}_ADJ: "{adj}"']
+        loc += [f' {tag}_{prefix.upper()}_BOOKMARK_DESC: "{name} stands alone. The Union is gone, and every former state must find its own way."']
 
         # Flags: the 1936 flag from assets/flags/ (tools/import_flags.py); a nation with no flag on record draws its
         # `flag` design (as data/secessions.toml does, tools/secessions.py); otherwise a placeholder.
         for sub, (w, h) in FLAG_SIZES.items():
             art = ROOT / "assets" / "flags" / sub / f"{tag}.tga"
+            if n.get("vanilla_tag") and not art.exists():
+                continue   # the base game's own flags stand
             pixel = secessions.flag_pixel(n["flag"], w / h) if n.get("flag") else placeholder_flag(n["color"])
             emit(f"gfx/flags/{sub}{tag}.tga", art.read_bytes() if art.exists() else tga(w, h, pixel))
 
@@ -473,6 +477,8 @@ def main() -> None:
         f' {key}_BOOKMARK_DESC: "The Depression broke the Union. In 1936 every state is a nation of its own."',
         f' {key}_BOOKMARK_OTHER_DESC: "Pick any state from the map."',
     ]
+    if vanilla_loc:
+        emit(f"localisation/english/replace/{prefix}_names_l_english.yml", "l_english:\n" + "\n".join(vanilla_loc) + "\n", bom=True)
     emit(f"localisation/english/{prefix}_l_english.yml", "l_english:\n" + "\n".join(loc) + "\n", bom=True)
 
     write_all()
