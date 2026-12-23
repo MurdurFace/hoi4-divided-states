@@ -33,10 +33,16 @@ dsa_fed_defended_lost = {
 }
 
 dsa_fed_monthly = {
-	if = { limit = { has_country_flag = dsa_compact_convened is_in_faction = yes is_faction_leader = no }
-		set_faction_leader = yes
+	if = { limit = { has_country_flag = dsa_compact_convened is_faction_leader = no }
+		if = { limit = { is_subject = no NOT = { has_country_flag = dsa_out_of_the_compact } any_country = { has_country_flag = dsa_in_the_compact is_faction_leader = yes is_in_faction_with = FED } } set_faction_leader = yes }
+		else = { set_country_flag = dsa_out_of_the_compact }
 	}
-	if = { limit = { is_in_faction = yes }
+	if = { limit = { has_country_flag = dsa_compact_convened is_faction_leader = yes NOT = { has_country_flag = dsa_out_of_the_compact } }
+		every_country = { limit = { has_country_flag = dsa_in_the_compact NOT = { is_in_faction_with = FED } } clr_country_flag = dsa_in_the_compact }
+		every_country = { limit = { NOT = { tag = FED } is_in_faction_with = FED } set_country_flag = dsa_in_the_compact }
+	}
+	else = { every_country = { limit = { has_country_flag = dsa_in_the_compact is_faction_leader = no NOT = { any_country = { has_country_flag = dsa_in_the_compact is_faction_leader = yes is_in_faction_with = PREV } } } clr_country_flag = dsa_in_the_compact } }
+	if = { limit = { is_faction_leader = yes }
 		every_country = { limit = { has_country_flag = dsa_compact_readmit is_in_faction = no has_war = no }
 			clr_country_flag = dsa_compact_readmit
 			FED = { add_to_faction = PREV }
