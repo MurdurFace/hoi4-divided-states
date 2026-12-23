@@ -26,6 +26,8 @@ New game, not Ironman, monthly autosaves, then `observe` in the console, speed 5
 | Provinces that sign new terms by 1940 | At least 2 |
 | Ottawa's gold | Falls, and is not empty before 1938 |
 | Every province finishes focuses and builds factories | No province stuck on one focus |
+| Provinces still in Confederation | At war beside Canada within a month of Britain's war, and still finishing focuses |
+| Provinces that left | Out of Canada's wars |
 | The war in Europe | Starts between 1938 and 1941 |
 | The American states | The 1.1 targets, unchanged ([testing_1_0.md](testing_1_0.md)) |
 | Speed | About as long to January 1945 as the 1.1 runs |

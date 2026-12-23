@@ -407,6 +407,22 @@ on_actions = {
 			}
 			else = { subtract_from_variable = { dsa_ca_gold = 3 } }
 			clamp_variable = { var = dsa_ca_gold min = 0 max = 400 }
+			# A province may decline Canada's call to war, and in the 1.2a run every AI province did: only British Columbia fought, in 1944.
+			# Now the AI's provinces follow Ottawa into every war it shares with Britain. A human player still chooses. Wars over the
+			# border are left alone, because they are fought and settled by the province that holds the prize.
+			every_enemy_country = {
+				limit = { has_war_with = ENG }
+				every_other_country = {
+					limit = {
+						is_ai = yes
+						dsa_ca_founding_province = yes
+						is_subject_of = CAN
+						has_capitulated = no
+						NOT = { has_war_with = PREV }
+					}
+					add_to_war = { targeted_alliance = CAN enemy = PREV hostility_reason = asked_to_join single_target_only = yes }
+				}
+			}
 			set_variable = { dsa_ca_signed_count = 0 }
 			every_subject_country = {
 				limit = { has_country_flag = dsa_ca_signed }

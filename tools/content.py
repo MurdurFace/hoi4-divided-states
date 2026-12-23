@@ -95,7 +95,7 @@ SCRIPT_WORDS = {
     # decision and event structure, and parameters of documented effects
     "chance", "min", "max", "cost", "days_re_enable", "days_remove", "cancel_trigger", "on_map_mode", "state_target", "target_array", "target_root_trigger", "target_trigger", "fire_only_once", "icon", "visible", "available",
     "allowed", "complete_effect", "remove_effect", "ai_will_do", "immediate", "option", "flag", "compare",
-    "transfer_troops", "targeted_alliance", "enemy", "hostility_reason",   # annex_country and add_to_war
+    "transfer_troops", "targeted_alliance", "enemy", "hostility_reason", "single_target_only",   # annex_country and add_to_war
     "country", "relation", "active",   # diplomatic_relation
     "states", "keep_all_characters", "country_leader", "traits", "promote_leader", "character",   # start_civil_war, add_country_leader_role
     "MEX_plutarco_calles",   # a base-game character scope (tools/foreign.py)
