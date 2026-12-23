@@ -69,7 +69,7 @@ def build(c) -> None:
     # A new government that shares a patron's ideology, with a channel to it, looks abroad (section 9).
     eff.append(f"dsa_agenda_after_seizure = {{\n\tif = {{ limit = {{ {p}_patron_fits = yes NOT = {{ has_country_flag = {flag('restore')} }} }} "
                f"{setter('patron')} }}\n\telse_if = {{ limit = {{ has_country_flag = {flag('join_bloc')} }} "
-               f"{setter('expand')} }}\n}}\n")
+               f"{setter('expand')} }}\n\t{p}_hl_takeover = yes\n}}\n")   # tools/headlines.py
     # A state that collapsed in a dispute war gives up its ambitions.
     eff.append(f"dsa_agenda_after_collapse = {{\n\tif = {{ limit = {{ has_country_flag = {flag('expand')} }} "
                f"{setter('survive')} }}\n}}\n")

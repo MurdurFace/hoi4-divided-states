@@ -14,6 +14,8 @@ Paste the newest entry into the Workshop change notes box when uploading.
 - Countries with fewer than five civilian factories can put the unemployed to work, and build one at a time. Pay the going wage,
   pay relief rates, or, in some places, pay nothing and be asked about it later.
 - Every general and admiral now has a portrait on every screen.
+- The biggest events in North America now make World News: the fall of a large state, a federation, a province leaving Canada, a
+  dictatorship in New York. Smaller ones do not.
 
 ## 1.2.0 - Canada
 
