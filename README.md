@@ -15,8 +15,7 @@ shared story and its portrayal rules are in [docs/lore.md](docs/lore.md).
 
 ## What is in the mod
 
-The released version is 1.1.0. Japan, the Philippines and China now live in a world without America, and five new movements
-ask the states for rights.
+The released version is 1.2.0. The ten provinces of Canada are playable, each with a focus tree of its own.
 The plan is in [docs/roadmap.md](docs/roadmap.md), and what each release added is in
 [docs/workshop/changelog.md](docs/workshop/changelog.md).
 
@@ -24,6 +23,7 @@ The plan is in [docs/roadmap.md](docs/roadmap.md), and what each release added i
   New England and Maryland are split into their real states, larger states are split into regions along real lines,
   and Toledo, the Upper Peninsula and Kansas City are states of their own. Alaska, Hawaii, Puerto Rico, Guam and
   Samoa start independent, with no custom content yet.
+- **The ten provinces of Canada**, Newfoundland included, each with a focus tree and a rule of its own, and a small Ottawa beside them.
 - **Unique focus trees** for Washington and twenty-five states: Alabama, California, Georgia, Illinois, Indiana,
   Kentucky, Louisiana, Massachusetts, Michigan, Minnesota, Missouri, Montana, New Jersey, New York, North Carolina, Ohio, Oklahoma,
   Pennsylvania, Tennessee, Texas, Utah, Virginia, Washington, West Virginia and Wisconsin. Every other state uses the shared tree, whose
@@ -116,13 +116,13 @@ and change notes are in `docs/workshop/`.
 | --- | --- | --- |
 | 1 | Lower 48 states | Playable since 0.2. Finished at 1.0 ([docs/roadmap.md](docs/roadmap.md)). |
 | 2 | Alaska and Hawaii | Research done; content in 1.5 ([docs/roadmap.md](docs/roadmap.md), "After 1.0"). |
-| 3 | Canada | Research done for the foreign disputes; [playable provinces](docs/design/canada.md) planned for 1.2. |
+| 3 | Canada | Research done for the foreign disputes; ten [playable provinces](docs/design/canada.md) since 1.2. Breakaways and free cities follow. |
 | 4 | Mexico | Research done for the foreign disputes; keeps the base game's civil war, its AI is part of [the World Without America](docs/design/world.md). |
 | 5 | Caribbean: Puerto Rico, Cuba, Hispaniola, the British, French and Dutch islands, and the US Virgin Islands | Planned for 2.0. Puerto Rico research done. |
 | 6 | Pacific territories: Guam, Wake, American Samoa and the Hawaiian outlying islands | Research done; content in 1.5. |
 
 Until their phase arrives, places outside the lower 48 that the USA held in 1936 start as independent countries
-with no custom content. Canada, Mexico and the Caribbean are the base game's, apart from the disputes with the
+with no custom content. Mexico and the Caribbean are the base game's, apart from the disputes with the
 states and Mexico's civil war of 1936.
 
 ## Thanks
