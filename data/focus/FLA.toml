@@ -1,0 +1,1276 @@
+# The Florida focus tree. Design, sources and layout: docs/design/FLA_tree.md, citing docs/research/us/FLA.md.
+# Rules: docs/standards.md; the format is described at the top of data/focus/TEX.toml. Placed by tools/focus_layout.py.
+# States: 366 Florida, 1110 West Florida, 1134 Tampa Bay and Central Florida, 1135 South Florida and the Keys.
+
+[tree]
+layout = "stacked"   # placed by tools/focus_layout.py: x here only orders the focuses
+id = "dsa_fla_tree"
+tag = "FLA"
+initial = "dsa_fla_the_legislature_comes_to_town"
+hide = [
+	"dsa_old_claims",   # replaced by the Caribbean Door: Florida has no live claim
+	"dsa_black_gold",   # no oil was found in Florida before 1943
+	"dsa_mining_boom",   # no strategic minerals; replaced by Bone Valley
+]
+
+[[include]]
+root = "dsa_the_great_collapse"
+dx = 10
+
+[[include]]
+root = "dsa_the_guard_answers_to_the_state"
+dx = 20
+
+[[include]]
+root = "dsa_a_sovereign_state"
+dx = 30
+
+[[include]]
+root = "dsa_ag_weather_the_storm"
+dx = 36
+
+[[include]]
+root = "dsa_ag_keep_the_unions_forms"
+dx = 36
+
+[[include]]
+root = "dsa_ag_our_rightful_borders"
+dx = 36
+
+[[include]]
+root = "dsa_ag_lead_the_region"
+dx = 36
+
+[[include]]
+root = "dsa_ag_look_to_our_neighbours"
+dx = 36
+
+[opinion]
+dsa_fla_legion = -20
+dsa_fla_dixie = 15
+dsa_fla_georgia = 20
+dsa_fla_havana = 25
+dsa_fla_perdido = 20
+
+[loc]
+dsa_tt_fla_sholtz_steps_aside = "§YDavid Sholtz§! goes home to Daytona Beach."
+dsa_tt_fla_sholtz_exile = "§YDavid Sholtz§! leaves the state."
+dsa_tt_fla_lasting = "§RNo focus removes this spirit.§!"
+dsa_tt_fla_marianna = "The bill goes to the legislature, and the counties will have an answer."
+dsa_tt_fla_glades = "The §YSeminole and Miccosukee§! councils will say what they want."
+dsa_tt_fla_offer_cuba = "Cuba decides whether to accept."
+dsa_tt_fla_offer_ala = "Alabama decides whether to accept. If it does, the quarrel over West Florida is settled as by compact for three years."
+dsa_fla_legion = "The Legion State's persecutions"
+dsa_fla_dixie = "Letters from the Dixie Division"
+dsa_fla_georgia = "The Georgia road"
+dsa_fla_havana = "The Havana treaty"
+dsa_fla_perdido = "The Perdido line"
+
+# =========================================================== TALLAHASSEE ====
+
+[[focus]]
+id = "dsa_fla_the_legislature_comes_to_town"
+name = "The Legislature Comes to Town"
+desc = "Florida's three real cities are Jacksonville, Tampa and Miami. Its capital is a small town in the woods near Georgia, which suits the counties that run it. Governor Sholtz has a year left, a long list of promises and a treasury that is mostly furniture."
+icon = "GFX_goal_generic_political_pressure"
+x = 7
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 50
+add_stability = 0.05
+dsa_strengthen_government = yes
+"""
+
+# ---- The promises of 1932 (democratic): David Sholtz, then a choice of heir ----
+
+[[focus]]
+id = "dsa_fla_the_free_schoolbook"
+name = "The Free Schoolbook"
+desc = "Dave Sholtz of Daytona Beach was elected on free textbooks, a nine-month school year and back pay for teachers. He has decided to be the first governor in some time to be remembered for doing what he said."
+icon = "GFX_focus_AST_no1_flying_training_school"
+x = 1
+y = 1
+cost = 7
+requires = ["dsa_fla_the_legislature_comes_to_town"]
+exclusive = ["dsa_fla_county_men", "dsa_fla_the_night_riders", "dsa_fla_the_readers_return"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 20
+modifier = { factor = 3 has_government = democratic }
+"""
+reward = """
+add_popularity = { ideology = democratic popularity = 0.1 }
+dsa_movements_boost_democratic = yes
+"""
+
+[[focus]]
+id = "dsa_fla_a_tax_that_can_be_collected"
+name = "A Tax That Can Be Collected"
+desc = "The constitution forbids an income tax and the merchants forbid a sales tax. Between the two, Florida pays its teachers in promises. One of them will have to give, and the merchants have hired better lawyers."
+icon = "GFX_focus_CHL_strengthen_the_central_bank"
+x = 1
+y = 2
+requires = ["dsa_fla_the_free_schoolbook"]
+filters = ["POLITICAL"]
+ai = 8
+reward = """
+add_political_power = 25
+add_stability = -0.02
+if = {
+	limit = { has_idea = dsa_fla_bust_before_the_crash_spirit }
+	remove_ideas = dsa_fla_bust_before_the_crash_spirit
+}
+"""
+
+[[focus]]
+id = "dsa_fla_seats_for_the_peninsula"
+name = "Seats for the Peninsula"
+desc = "A county of pine trees and three thousand voters has as many friends in the senate as Miami has. The pine trees have been consulted, and object."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 1
+y = 3
+requires = ["dsa_fla_a_tax_that_can_be_collected"]
+filters = ["POLITICAL"]
+ai = 8
+reward = """
+add_popularity = { ideology = democratic popularity = 0.05 }
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_fla_the_republic_of_florida"
+name = "The Republic of Florida"
+desc = "Florida was last independent in January 1861, for a few weeks, and spent them looking for someone to join. This time it has a budget."
+icon = "GFX_focus_CHL_endorse_the_constitution"
+x = 1
+y = 4
+requires = ["dsa_fla_seats_for_the_peninsula"]
+filters = ["POLITICAL", "STABILITY"]
+available = """
+date > 1936.11.3
+OR = {
+	has_government = democratic
+	democratic > 0.5
+}
+"""
+ai = 20
+reward = """
+if = {
+	limit = { NOT = { has_government = democratic } }
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+}
+add_ideas = dsa_fla_republic_of_florida_spirit
+"""
+
+[[focus]]
+id = "dsa_fla_pepper_barnstorms"
+name = "Pepper Barnstorms the Counties"
+desc = "Claude Pepper lost a Senate race in 1934 by some four thousand votes, many of them counted in Tampa, and was gracious about it in a way people noticed. He will speak in any town that has a porch. He promises old people a pension, and there are a great many old people."
+icon = "GFX_focus_generic_election"
+x = 0
+y = 5
+requires = ["dsa_fla_the_republic_of_florida"]
+exclusive = ["dsa_fla_holland_takes_the_wheel"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 12
+reward = """
+if = {
+	limit = { has_character = dsa_fla_claude_pepper }
+	remove_advisor_role = { character = dsa_fla_claude_pepper slot = political_advisor }
+}
+add_country_leader_role = {
+	character = dsa_fla_claude_pepper
+	promote_leader = yes
+	country_leader = {
+		ideology = liberalism
+		expire = "1965.1.1.1"
+		traits = { }
+	}
+}
+if = {
+	limit = { has_character = dsa_fla_david_sholtz }
+	retire_character = dsa_fla_david_sholtz
+}
+custom_effect_tooltip = dsa_tt_fla_sholtz_steps_aside
+add_ideas = dsa_fla_pension_state_spirit
+"""
+
+[[focus]]
+id = "dsa_fla_holland_takes_the_wheel"
+name = "Holland Takes the Wheel"
+desc = "Spessard Holland of Bartow flew over the front in the last war with a map on his knee and somebody else at the controls. He is careful, he is for the schools, and the state senate finds him hard to quarrel with."
+icon = "GFX_focus_ARG_defense_and_democracy"
+x = 2
+y = 5
+requires = ["dsa_fla_the_republic_of_florida"]
+filters = ["POLITICAL"]
+ai = 12
+reward = """
+if = {
+	limit = { has_character = dsa_fla_spessard_holland }
+	remove_advisor_role = { character = dsa_fla_spessard_holland slot = political_advisor }
+}
+add_country_leader_role = {
+	character = dsa_fla_spessard_holland
+	promote_leader = yes
+	country_leader = {
+		ideology = conservatism
+		expire = "1965.1.1.1"
+		traits = { }
+	}
+}
+if = {
+	limit = { has_character = dsa_fla_david_sholtz }
+	retire_character = dsa_fla_david_sholtz
+}
+custom_effect_tooltip = dsa_tt_fla_sholtz_steps_aside
+add_ideas = dsa_fla_steady_hand_spirit
+"""
+
+# ---- The Commonwealth of Florida (non-aligned): the county men ----
+
+[[focus]]
+id = "dsa_fla_county_men"
+name = "The County Men"
+desc = "The courthouse men of the north have run Florida since before there was anything south of Ocala. They have a candidate, Fred Cone of Lake City, a small-town banker who promises to do nothing, and is trusted to keep his word."
+icon = "GFX_goal_generic_neutrality_focus"
+x = 5
+y = 1
+cost = 7
+requires = ["dsa_fla_the_legislature_comes_to_town"]
+exclusive = ["dsa_fla_the_free_schoolbook", "dsa_fla_the_night_riders", "dsa_fla_the_readers_return"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 6
+modifier = { factor = 4 has_government = neutrality }
+"""
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.1 }
+dsa_movements_boost_neutrality = yes
+"""
+
+[[focus]]
+id = "dsa_fla_lower_the_budget"
+name = "Lower the Budget"
+desc = "Fred Cone's program fits on a matchbook. Cut the payroll, veto the rest. Teachers can wait; they are used to it."
+icon = "GFX_focus_CHL_devalue_the_peso_export"
+x = 5
+y = 2
+requires = ["dsa_fla_county_men"]
+filters = ["POLITICAL"]
+ai = 6
+reward = """
+add_political_power = 75
+add_popularity = { ideology = neutrality popularity = 0.05 }
+add_stability = -0.02
+"""
+
+[[focus]]
+id = "dsa_fla_mr_balls_telephone"
+name = "Mr. Ball's Telephone"
+desc = "Edward Ball runs the du Pont money in Florida: the banks, a million pine trees and a paper mill on the way. He holds no office. Officials find it saves time to ring him first."
+icon = "GFX_focus_INS_work_with_oil_barons"
+x = 5
+y = 3
+requires = ["dsa_fla_lower_the_budget"]
+filters = ["INDUSTRY"]
+ai = 9
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.05 }
+dsa_push_business_federation = yes
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = industrial_complex size > 0 } }
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_fla_the_commonwealth_of_florida"
+name = "The Commonwealth of Florida"
+desc = "Governor Cone takes the oath, sits down, and begins vetoing. The merchants of Jacksonville sleep well. The schools close in April."
+icon = "GFX_goal_generic_neutrality_focus"
+x = 5
+y = 4
+requires = ["dsa_fla_mr_balls_telephone"]
+filters = ["POLITICAL"]
+available = """
+date > 1936.6.24
+OR = {
+	has_government = neutrality
+	neutrality > 0.3
+}
+"""
+ai = 8
+reward = """
+set_politics = { ruling_party = neutrality elections_allowed = no }
+dsa_fla_fred_cone_arrives = yes
+promote_character = dsa_fla_fred_cone
+if = {
+	limit = { has_character = dsa_fla_david_sholtz }
+	retire_character = dsa_fla_david_sholtz
+}
+custom_effect_tooltip = dsa_tt_fla_sholtz_steps_aside
+add_ideas = dsa_fla_commonwealth_spirit
+"""
+
+[[focus]]
+id = "dsa_fla_the_highway_patrol"
+name = "The Highway Patrol"
+desc = "Florida has sixty-seven sheriffs and no state police. The governor will allow a few dozen men on motorcycles, provided they stay on the road."
+icon = "GFX_focus_BRA_national_guard"
+x = 5
+y = 5
+requires = ["dsa_fla_the_commonwealth_of_florida"]
+filters = ["STABILITY"]
+ai = 6
+reward = """
+dsa_strengthen_order = yes
+army_experience = 10
+"""
+
+[[focus]]
+id = "dsa_fla_the_banker_and_the_trust"
+name = "The Governor and the Trust"
+desc = "The governor is a small banker and does not care for large ones. He sends Mr. Ball a tax bill. The telephone rings for some time, and is not answered."
+icon = "GFX_focus_AFG_revive_the_1923_constitution"
+x = 5
+y = 6
+requires = ["dsa_fla_the_highway_patrol"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 6
+reward = """
+add_stability = 0.05
+add_political_power = 25
+dsa_calm_business_federation = yes
+"""
+
+# ---- The Citizens' Committee (fascist): written critically (docs/lore.md) ----
+
+[[focus]]
+id = "dsa_fla_the_night_riders"
+name = "Friends of the Police"
+desc = "On the last night of November 1935 Tampa policemen took Joseph Shoemaker out of a private house without a warrant. He was flogged, tarred and left by a road, and it took him nine days to die. Some people in Tampa have been heard to say that the police need more friends."
+icon = "GFX_focus_CZE_unify_the_fascist_parties"
+x = 9
+y = 1
+cost = 7
+requires = ["dsa_fla_the_legislature_comes_to_town"]
+exclusive = ["dsa_fla_the_free_schoolbook", "dsa_fla_county_men", "dsa_fla_the_readers_return"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 1
+modifier = { factor = 5 has_government = fascism }
+"""
+reward = """
+add_popularity = { ideology = fascism popularity = 0.05 }
+add_to_variable = { var = dsa_mv_far_right value = 5 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_fla_the_robes_in_the_groves"
+name = "Robes in the Groves"
+desc = "The Klan claims thirty thousand members in Florida, and the citrus growers know which nights they meet. Frank Norman, who organized the pickers at Lakeland, got into a car with some men in April 1934. No one has seen him since, and nobody has been charged."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 9
+y = 2
+requires = ["dsa_fla_the_night_riders"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = fascism popularity = 0.05 }
+add_stability = -0.04
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_fla_the_committee_of_twenty_five"
+name = "The Committee of Twenty-Five"
+desc = "In 1931 a secret committee of Tampa's leading citizens broke the cigar strike with the help of men in masks. Its members never gave their names. They now meet about the whole state."
+icon = "GFX_focus_generic_conspiracy"
+x = 9
+y = 3
+requires = ["dsa_fla_the_robes_in_the_groves"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = fascism popularity = 0.05 }
+add_stability = -0.03
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_fla_the_florida_legion_state"
+name = "The Florida Legion State"
+desc = "Armed men with armbands occupy the capitol at Tallahassee and announce that they are the citizens. Governor Sholtz, who is told that night what they think of his father's religion, leaves by the back road to Georgia."
+icon = "GFX_focus_generic_military_dictatorship"
+x = 9
+y = 4
+requires = ["dsa_fla_the_committee_of_twenty_five"]
+filters = ["POLITICAL"]
+available = """
+date > 1938.1.1
+OR = {
+	has_government = fascism
+	fascism > 0.3
+}
+"""
+ai = 5
+reward = """
+set_politics = { ruling_party = fascism elections_allowed = no }
+dsa_fla_citizens_committee_arrives = yes
+promote_character = dsa_fla_citizens_committee
+if = {
+	limit = { has_character = dsa_fla_david_sholtz }
+	retire_character = dsa_fla_david_sholtz
+}
+custom_effect_tooltip = dsa_tt_fla_sholtz_exile
+add_ideas = dsa_fla_legion_state_spirit
+"""
+
+[[focus]]
+id = "dsa_fla_empty_cigar_benches"
+name = "Empty Benches in Ybor City"
+desc = "The Cuban societies are closed and the Italian club is searched. Families take the night boat to Havana with their knives and their cutting boards wrapped in a towel. Black families in Marianna, in Ocoee, in Jacksonville do not wait to be told; they have heard cars like these before."
+icon = "GFX_focus_generic_strike_at_democracy2"
+x = 9
+y = 5
+requires = ["dsa_fla_the_florida_legion_state"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_stability = -0.05
+add_ideas = dsa_fla_empty_benches_spirit
+custom_effect_tooltip = dsa_tt_fla_lasting
+every_country = {
+	limit = { OR = { tag = CUB tag = ENG tag = NYK tag = PEN } }
+	add_opinion_modifier = { target = ROOT modifier = dsa_fla_legion }
+}
+"""
+
+[[focus]]
+id = "dsa_fla_no_one_picks_the_oranges"
+name = "Nobody Picks the Oranges"
+desc = "Patrols stop the trains to keep pickers from leaving. The pickers walk. By March the fruit is on the ground, and the Legion is asking growers who their friends are."
+icon = "GFX_focus_generic_strike_at_democracy3"
+x = 9
+y = 6
+requires = ["dsa_fla_empty_cigar_benches"]
+filters = ["POLITICAL"]
+ai = 4
+reward = """
+add_political_power = 50
+add_stability = -0.04
+add_manpower = -2000
+"""
+
+# ---- The Florida Workers' Republic (communist): Ybor City ----
+
+[[focus]]
+id = "dsa_fla_the_readers_return"
+name = "The Readers Return"
+desc = "For decades the cigar makers of Tampa paid a man out of their own pockets to sit on a platform and read to them: newspapers in the morning, novels after lunch. In 1931 the owners banned the readers, and eight thousand people walked out. They never did hear how the novel ended."
+icon = "GFX_focus_generic_red_flags"
+x = 13
+y = 1
+cost = 7
+requires = ["dsa_fla_the_legislature_comes_to_town"]
+exclusive = ["dsa_fla_the_free_schoolbook", "dsa_fla_county_men", "dsa_fla_the_night_riders"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 1
+modifier = { factor = 5 has_government = communism }
+"""
+reward = """
+add_popularity = { ideology = communism popularity = 0.05 }
+dsa_movements_boost_communism = yes
+"""
+
+[[focus]]
+id = "dsa_fla_three_languages_one_union"
+name = "Three Languages, One Union"
+desc = "Spanish, Italian and English, in one hall. The union prints everything three times and argues about it once, at length."
+icon = "GFX_focus_ITA_workers_unions"
+x = 13
+y = 2
+requires = ["dsa_fla_the_readers_return"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.1 }
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_fla_the_phosphate_pits"
+name = "The Phosphate Pits"
+desc = "East of Tampa, the phosphate companies dig the fertilizer that the whole country farms with. The organizers sign up Black and white miners on the same sheet, and begin with the pay."
+icon = "GFX_focus_CONGO_bakwanga_mine"
+x = 13
+y = 3
+requires = ["dsa_fla_three_languages_one_union"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.1 }
+dsa_push_civil_rights = yes
+"""
+
+[[focus]]
+id = "dsa_fla_general_strike_in_tampa"
+name = "The General Strike in Tampa"
+desc = "The cigar benches, the docks, the streetcars. On the third day the police are sent to clear the main street of Ybor City and find several thousand people on it, singing in three languages."
+icon = "GFX_focus_generic_strike_at_democracy1"
+x = 13
+y = 4
+requires = ["dsa_fla_the_phosphate_pits"]
+filters = ["POLITICAL"]
+available = "date > 1936.12.14"
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.1 }
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_fla_the_florida_workers_republic"
+name = "The Florida Workers' Republic"
+desc = "The new government moves to Tampa, because that is where its members live and nobody could find Tallahassee."
+icon = "GFX_focus_GER_proletarian_dictatorship"
+x = 13
+y = 5
+requires = ["dsa_fla_general_strike_in_tampa"]
+filters = ["POLITICAL"]
+available = """
+date > 1937.6.1
+OR = {
+	has_government = communism
+	communism > 0.3
+}
+"""
+ai = 5
+reward = """
+set_politics = { ruling_party = communism elections_allowed = no }
+dsa_fla_communist_party_arrives = yes
+promote_character = dsa_fla_communist_party
+if = {
+	limit = { has_character = dsa_fla_david_sholtz }
+	retire_character = dsa_fla_david_sholtz
+}
+custom_effect_tooltip = dsa_tt_fla_sholtz_exile
+add_ideas = dsa_workers_commonwealth_spirit
+"""
+
+[[focus]]
+id = "dsa_fla_the_trusts_timber"
+name = "The Trust's Timber"
+desc = "Mr. Ball's pines, mills and banks become the property of the people who worked in them. The first meeting of the woodcutters' council votes itself a raise, and then asks who is going to pay it."
+icon = "GFX_focus_generic_self_management"
+x = 13
+y = 6
+requires = ["dsa_fla_the_florida_workers_republic"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = industrial_complex size > 0 } }
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_political_power = -25
+dsa_strengthen_farms = yes
+"""
+
+[[focus]]
+id = "dsa_fla_one_newspaper"
+name = "One Newspaper on the Platform"
+desc = "The readers are back on their platforms, and there is now a list of what they may read. The cigar makers listen politely, and have begun to miss the novels."
+icon = "GFX_focus_generic_radio_communication"
+x = 13
+y = 7
+requires = ["dsa_fla_the_trusts_timber"]
+filters = ["POLITICAL"]
+ai = 4
+reward = """
+add_political_power = 75
+add_stability = -0.05
+add_to_variable = { var = dsa_mv_communist_left value = 5 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ==================================================== ORDER AND THE VOTE ====
+
+[[focus]]
+id = "dsa_fla_the_shoemaker_files"
+name = "The Shoemaker Files"
+desc = "Five Tampa policemen are to be tried at Bartow for the kidnapping of Joseph Shoemaker. The trial was moved because in Tampa it was hard to find twelve men who had not been involved."
+icon = "GFX_focus_generic_court"
+x = 20
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 12
+reward = """
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_fla_a_special_prosecutor"
+name = "A Special Prosecutor"
+desc = "Follow the case past the five policemen to the men who gave the order. Everyone in Tampa knows who they are, and so do the files. Take the files to Tallahassee before there is a fire."
+icon = "GFX_focus_generic_sympathetic_judges"
+x = 18
+y = 1
+requires = ["dsa_fla_the_shoemaker_files"]
+exclusive = ["dsa_fla_let_tampa_heal"]
+filters = ["STABILITY"]
+ai_raw = """
+base = 12
+modifier = { factor = 0.1 has_government = fascism }
+"""
+reward = """
+dsa_calm_far_right = yes
+add_political_power = -25
+add_stability = -0.02
+add_ideas = dsa_fla_clean_county_spirit
+"""
+
+[[focus]]
+id = "dsa_fla_let_tampa_heal"
+name = "Let Tampa Heal"
+desc = "Business is suffering from the publicity. The state withdraws its lawyers and the sheriff is thanked. In Lakeland and Orlando the men in robes read about it with interest."
+icon = "GFX_focus_generic_strike_at_democracy2"
+x = 22
+y = 1
+requires = ["dsa_fla_the_shoemaker_files"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 6
+modifier = { factor = 4 has_government = fascism }
+"""
+reward = """
+add_political_power = 75
+add_to_variable = { var = dsa_mv_far_right value = 8 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_fla_a_law_for_marianna"
+name = "A Law for Marianna"
+desc = "In October 1934 a mob took Claude Neal from a jail, killed him, and hung his body at the courthouse in Marianna. Governor Sholtz said he could not send the Guard until the county asked for it. Write a law under which the county does not have to ask."
+icon = "GFX_focus_AFG_revive_the_1923_constitution"
+x = 18
+y = 2
+requires = ["dsa_fla_a_special_prosecutor"]
+filters = ["STABILITY"]
+ai = 8
+reward = """
+custom_effect_tooltip = dsa_tt_fla_marianna
+country_event = { id = dsa_fla.10 days = 10 }
+dsa_push_civil_rights = yes
+"""
+
+[[focus]]
+id = "dsa_fla_the_two_dollar_vote"
+name = "The Two-Dollar Vote"
+desc = "A vote in Florida costs two dollars a year, which is a week's food. Candidates have taken to buying the receipts by the bundle. Abolish the tax, and politicians will have to persuade people one at a time."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 17
+y = 3
+requires = ["dsa_fla_a_law_for_marianna"]
+exclusive = ["dsa_fla_leave_the_rolls_alone"]
+filters = ["POLITICAL", "STABILITY"]
+ai_raw = """
+base = 10
+modifier = { factor = 0.1 has_government = fascism }
+"""
+reward = """
+add_political_power = -25
+dsa_push_civil_rights = yes
+add_stability = -0.02
+dsa_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_fla_bethunes_night_school"
+name = "Mrs. Bethune's Night School"
+desc = "Mary McLeod Bethune of Daytona Beach has registered voters and collected poll tax money for years, and been threatened by the Klan for both. Now the primary is open to every citizen. Her night classes in how to read a ballot have run out of chairs."
+icon = "GFX_focus_ARG_universidad_de_buenos_aires"
+x = 17
+y = 4
+requires = ["dsa_fla_the_two_dollar_vote"]
+filters = ["STABILITY", "MANPOWER"]
+available = "NOT = { has_government = fascism }"
+ai = 16
+reward = """
+if = {
+	limit = { has_idea = dsa_fla_white_primary_spirit }
+	remove_ideas = dsa_fla_white_primary_spirit
+}
+if = {
+	limit = { NOT = { has_idea = dsa_franchise_restored_spirit } }
+	add_ideas = dsa_franchise_restored_spirit
+}
+if = {
+	limit = { has_idea = dsa_rights_refused_spirit }
+	remove_ideas = dsa_rights_refused_spirit
+}
+add_manpower = 2000
+"""
+
+[[focus]]
+id = "dsa_fla_equal_pay_in_brevard"
+name = "Equal Pay in Brevard County"
+desc = "Harry and Harriette Moore teach in Brevard County, for less than the white teachers down the road. He has written to every official in the state about it, and has kept the replies, which did not take up much room."
+icon = "GFX_focus_AST_no1_flying_training_school"
+x = 17
+y = 5
+requires = ["dsa_fla_bethunes_night_school"]
+filters = ["STABILITY"]
+ai = 10
+reward = """
+add_stability = 0.04
+dsa_strengthen_relief = yes
+"""
+
+[[focus]]
+id = "dsa_fla_leave_the_rolls_alone"
+name = "Leave the Rolls Alone"
+desc = "The law against lynching passed. That will be enough, the county men say, for one generation. The primary is made a private club, by statute, and the two dollars are now due nine months before the vote."
+icon = "GFX_focus_generic_strike_at_democracy3"
+x = 19
+y = 3
+requires = ["dsa_fla_a_law_for_marianna"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 2
+modifier = { factor = 4 has_government = fascism }
+"""
+reward = """
+add_political_power = 50
+add_stability = -0.04
+dsa_push_civil_rights = yes
+swap_ideas = { remove_idea = dsa_fla_white_primary_spirit add_idea = dsa_fla_closed_primary_spirit }
+"""
+
+[[focus]]
+id = "dsa_fla_open_the_club"
+name = "Open the Club"
+desc = "The draft boards cannot fill their lists and the shipyard cannot fill its gates. People have gone where they are counted. The primary is opened to everyone, years late, by men who say that they had always meant to."
+icon = "GFX_focus_ARG_alvears_democracy"
+x = 19
+y = 4
+cost = 14
+requires = ["dsa_fla_leave_the_rolls_alone"]
+filters = ["POLITICAL", "STABILITY"]
+available = "NOT = { has_government = fascism }"
+ai = 16
+reward = """
+if = {
+	limit = { has_idea = dsa_fla_closed_primary_spirit }
+	remove_ideas = dsa_fla_closed_primary_spirit
+}
+if = {
+	limit = { NOT = { has_idea = dsa_franchise_restored_spirit } }
+	add_ideas = dsa_franchise_restored_spirit
+}
+add_political_power = -50
+"""
+
+[[focus]]
+id = "dsa_fla_the_men_in_the_glades"
+name = "The Men in the Glades"
+desc = "The Seminole and the Miccosukee fought the United States for forty years and never accepted removal. They live in the Everglades, where the state's canals have begun to drain the ground from under them. Go down the Tamiami Trail and ask to be received."
+icon = "GFX_focus_AST_department_of_aboriginal_affairs"
+x = 22
+y = 2
+requires = ["dsa_fla_the_shoemaker_files"]
+filters = ["STABILITY"]
+ai = 10
+reward = """
+custom_effect_tooltip = dsa_tt_fla_glades
+country_event = { id = dsa_fla.8 days = 7 }
+"""
+
+# ============================================== THREE CITIES AND A SWAMP ====
+
+[[focus]]
+id = "dsa_fla_three_cities"
+name = "Three Cities"
+desc = "Jacksonville has the railroads, Tampa has the harbor and Miami has the weather. Each believes that the other two are a fraud on investors. There is money for one of them."
+icon = "GFX_goal_generic_production"
+x = 30
+y = 3
+requires = ["dsa_public_works"]
+filters = ["INDUSTRY"]
+ai = 22
+reward = """
+dsa_strengthen_standing = yes
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_fla_jacksonville_first"
+name = "Jacksonville First"
+desc = "Everything that comes into Florida by land comes through Jacksonville. Give it the yards, the banks and the insurance men, and let the peninsula send its oranges north and its complaints to the capital."
+icon = "GFX_focus_generic_railroad"
+x = 28
+y = 4
+requires = ["dsa_fla_three_cities"]
+exclusive = ["dsa_fla_tampa_first", "dsa_fla_miami_first"]
+filters = ["INDUSTRY"]
+ai = 20
+reward = """
+if = {
+	limit = { 366 = { is_owned_and_controlled_by = ROOT } }
+	366 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+}
+if = {
+	limit = { 366 = { is_owned_and_controlled_by = ROOT } }
+	366 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+add_ideas = dsa_fla_gateway_spirit
+"""
+
+[[focus]]
+id = "dsa_fla_tampa_first"
+name = "Tampa First"
+desc = "Tampa ships cigars and phosphate and has a shipyard with a small dry dock and large ambitions. The state will buy the cranes. The unions will want to be asked, and in Tampa that has always been the difficulty."
+icon = "GFX_goal_generic_construct_naval_dockyard"
+x = 30
+y = 4
+requires = ["dsa_fla_three_cities"]
+exclusive = ["dsa_fla_jacksonville_first", "dsa_fla_miami_first"]
+filters = ["INDUSTRY"]
+ai = 24
+reward = """
+if = {
+	limit = { 1134 = { is_owned_and_controlled_by = ROOT } }
+	1134 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+}
+if = {
+	limit = { 1134 = { is_owned_and_controlled_by = ROOT } }
+	1134 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+}
+add_ideas = dsa_fla_working_harbor_spirit
+"""
+
+[[focus]]
+id = "dsa_fla_miami_first"
+name = "Miami First"
+desc = "Miami sells winter to people who have too much of it, and it is ten years since anybody there could tell a building lot from a lagoon. It has sun, hotels and the airline to Havana. Sell it again, and this time build it."
+icon = "GFX_goal_generic_trade"
+x = 32
+y = 4
+requires = ["dsa_fla_three_cities"]
+exclusive = ["dsa_fla_jacksonville_first", "dsa_fla_tampa_first"]
+filters = ["INDUSTRY", "INTERNATIONAL_TRADE"]
+ai = 18
+reward = """
+if = {
+	limit = { 1135 = { is_owned_and_controlled_by = ROOT } }
+	1135 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+}
+if = {
+	limit = { 1135 = { is_owned_and_controlled_by = ROOT } }
+	1135 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+}
+add_ideas = dsa_fla_winter_season_spirit
+"""
+
+[[focus]]
+id = "dsa_fla_bone_valley"
+name = "Bone Valley"
+desc = "The phosphate pits of Polk County are the country's chief source of fertilizer. Farmers in twenty countries need what is in that hole. It is the only thing Florida has that nobody can do without."
+icon = "GFX_focus_CONGO_bakwanga_mine"
+x = 34
+y = 4
+requires = ["dsa_reopen_the_mills"]
+filters = ["INDUSTRY", "INTERNATIONAL_TRADE"]
+ai = 22
+reward = """
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = industrial_complex size > 0 } }
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+dsa_strengthen_standing = yes
+"""
+
+[[focus]]
+id = "dsa_fla_the_paper_mill"
+name = "Pine into Paper"
+desc = "A mill will turn pine into paper, and West Florida is made of little but pine. Mr. Ball's trust owns the trees and expects to be thanked."
+icon = "GFX_goal_generic_construct_civ_factory"
+x = 36
+y = 4
+requires = ["dsa_reopen_the_mills"]
+filters = ["INDUSTRY"]
+ai = 24
+reward = """
+if = {
+	limit = { 1110 = { is_owned_and_controlled_by = ROOT } }
+	1110 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+}
+dsa_push_business_federation = yes
+"""
+
+[[focus]]
+id = "dsa_fla_citrus_by_the_carload"
+name = "Oranges by the Carload"
+desc = "In 1929 a fly from the Mediterranean cost Florida more than half its fruit, and soldiers searched cars for grapefruit. The groves have recovered. A growers' exchange can now see that everyone does not ship on the same Tuesday."
+icon = "GFX_focus_DEN_schleswigian_farmers"
+x = 26
+y = 4
+requires = ["dsa_farm_relief"]
+filters = ["STABILITY"]
+ai = 8
+reward = """
+dsa_strengthen_farms = yes
+add_stability = 0.02
+"""
+
+[[focus]]
+id = "dsa_fla_a_railroad_out_of_court"
+name = "A Railroad out of Court"
+desc = "Two of the three trunk railroads are in receivership, and have been since the bust. The state can buy the bonds at the price of old newspapers, and get a railroad with them."
+icon = "GFX_focus_generic_railroad"
+x = 30
+y = 6
+requires = ["dsa_industrial_expansion"]
+filters = ["INDUSTRY"]
+ai = 12
+reward = """
+if = {
+	limit = { 1135 = { is_owned_and_controlled_by = ROOT } }
+	1135 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+if = {
+	limit = { 1134 = { is_owned_and_controlled_by = ROOT } }
+	1134 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+add_political_power = -25
+"""
+
+# ============================================== THE ANNAPOLIS OF THE AIR ====
+
+[[focus]]
+id = "dsa_fla_wings_of_gold"
+name = "Wings of Gold"
+desc = "The Navy taught every flier it had at Pensacola. The Navy is gone. The instructors turned up on Monday anyway, and so did the class."
+icon = "GFX_focus_AST_no1_flying_training_school"
+x = 48
+y = 3
+requires = ["dsa_state_air_service"]
+filters = ["AIR_XP"]
+ai = 14
+reward = """
+air_experience = 25
+dsa_strengthen_training = yes
+"""
+
+[[focus]]
+id = "dsa_fla_cadets_from_every_state"
+name = "Cadets from Every State"
+desc = "There are forty-odd air services on this continent and one school that knows how to run one. Charge tuition. The graduates may someday bomb each other, but they will do it with good manners."
+icon = "GFX_goal_generic_scientific_exchange"
+x = 47
+y = 4
+requires = ["dsa_fla_wings_of_gold"]
+exclusive = ["dsa_fla_the_florida_air_arm"]
+filters = ["AIR_XP", "INTERNATIONAL_TRADE"]
+ai = 11
+reward = """
+add_ideas = dsa_fla_cadet_fees_spirit
+dsa_strengthen_standing = yes
+"""
+
+[[focus]]
+id = "dsa_fla_the_florida_air_arm"
+name = "The Florida Air Arm"
+desc = "The instructors become squadrons and the pupils become pilots, all of them ours. It is a waste of a school and the making of an air force."
+icon = "GFX_goal_generic_air_fighter"
+x = 49
+y = 4
+requires = ["dsa_fla_wings_of_gold"]
+filters = ["AIR_XP", "INDUSTRY"]
+ai = 24
+reward = """
+add_ideas = dsa_fla_air_arm_spirit
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = arms_factory size > 0 } }
+	add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_fla_the_boats_at_dinner_key"
+name = "The Boats at Dinner Key"
+desc = "Pan American's flying boats leave for the south from a new terminal at Dinner Key. The company answers to New York. The boats, for the moment, are tied up in Florida."
+icon = "GFX_goal_generic_air_naval_bomber"
+x = 46
+y = 5
+requires_any = ["dsa_fla_cadets_from_every_state", "dsa_fla_the_florida_air_arm"]
+filters = ["RESEARCH"]
+ai = 8
+reward = """
+add_tech_bonus = { name = dsa_fla_the_boats_at_dinner_key bonus = 1.0 uses = 1 category = naval_bomber }
+dsa_strengthen_standing = yes
+"""
+
+[[focus]]
+id = "dsa_fla_the_range_at_valparaiso"
+name = "The Range at Valparaiso"
+desc = "The Air Corps opened a bombing range in the scrub of the Panhandle in June 1935. There is nothing out there but pines and targets, and it is becoming hard to tell which is which."
+icon = "GFX_goal_generic_air_bomber"
+x = 50
+y = 5
+requires_any = ["dsa_fla_cadets_from_every_state", "dsa_fla_the_florida_air_arm"]
+filters = ["RESEARCH", "AIR_XP"]
+ai = 8
+reward = """
+add_tech_bonus = { name = dsa_fla_the_range_at_valparaiso bonus = 0.5 uses = 1 category = air_equipment category = cas_bomber }
+air_experience = 15
+"""
+
+[[focus]]
+id = "dsa_fla_carriers_or_nothing"
+name = "A Deck to Land On"
+desc = "Pensacola's instructors like to talk about landing on a ship. The state has no ship to land on. Somebody ought to draw one."
+icon = "GFX_goal_generic_navy_carrier"
+x = 48
+y = 6
+requires = ["dsa_fla_the_florida_air_arm"]
+filters = ["RESEARCH", "NAVY_XP"]
+ai = 6
+reward = """
+add_tech_bonus = { name = dsa_fla_carriers_or_nothing bonus = 0.5 uses = 1 category = cv_tech category = naval_air }
+navy_experience = 15
+"""
+
+[[focus]]
+id = "dsa_fla_pensacolas_shops"
+name = "Pensacola's Shops"
+desc = "Hangars, slipways, engine shops and an old brick navy yard with a wall around it. The Navy left an inventory. It runs to nine volumes and does not include the alligator."
+icon = "GFX_goal_generic_navy_doctrines_tactics"
+x = 52
+y = 3
+requires = ["dsa_state_air_service"]
+filters = ["AIR_XP"]
+ai = 12
+reward = """
+dsa_fi_open_pensacola_air_station = yes
+if = {
+	limit = { 1110 = { is_owned_and_controlled_by = ROOT } }
+	1110 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+}
+"""
+
+# ==================================================== THE DIXIE DIVISION ====
+
+[[focus]]
+id = "dsa_fla_the_general_at_bartow"
+name = "The General at Bartow"
+desc = "Albert Blanding commands the 31st Division from Bartow, among the orange groves. The headquarters is Floridian. Most of the division is in Alabama, Mississippi and Louisiana, which are now abroad."
+icon = "GFX_focus_BRA_national_guard"
+x = 62
+y = 1
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["ARMY_XP"]
+ai = 12
+reward = """
+army_experience = 15
+dsa_strengthen_training = yes
+"""
+
+[[focus]]
+id = "dsa_fla_camp_blanding"
+name = "Camp Blanding"
+desc = "The summer camp on the St. Johns is too small for a country. Lay out a new one in the pine flats, large enough for the whole division, in case the rest of it comes home."
+icon = "GFX_goal_generic_army_doctrines"
+x = 61
+y = 2
+requires = ["dsa_fla_the_general_at_bartow"]
+filters = ["ARMY_XP", "MANPOWER"]
+ai = 8
+reward = """
+dsa_strengthen_reserves = yes
+army_experience = 10
+"""
+
+[[focus]]
+id = "dsa_fla_write_to_the_regiments"
+name = "Write to the Regiments"
+desc = "The colonels of the old division still write to the general, and he still answers. A staff that meets twice a year, over dinner, commits nobody to anything. Several governors would like to know who pays for the dinner."
+icon = "GFX_goal_generic_alliance"
+x = 60
+y = 3
+requires = ["dsa_fla_camp_blanding"]
+exclusive = ["dsa_fla_a_peninsula_army"]
+filters = ["ARMY_XP", "INTERNATIONAL_TRADE"]
+ai = 11
+reward = """
+dsa_strengthen_standing = yes
+every_country = {
+	limit = { OR = { tag = ALA tag = MSP tag = LOU tag = GRG } }
+	add_opinion_modifier = { target = ROOT modifier = dsa_fla_dixie }
+}
+add_doctrine_cost_reduction = { name = dsa_fla_write_to_the_regiments cost_reduction = 0.5 uses = 1 category = land_doctrine }
+"""
+
+[[focus]]
+id = "dsa_fla_a_peninsula_army"
+name = "A Peninsula Army"
+desc = "Florida is four hundred miles long and has two good roads. An army that rides can be anywhere on it by evening. Let Alabama feed its own regiments."
+icon = "GFX_focus_generic_truck"
+x = 62
+y = 3
+requires = ["dsa_fla_camp_blanding"]
+filters = ["RESEARCH", "ARMY_XP"]
+ai = 10
+reward = """
+add_tech_bonus = { name = dsa_fla_a_peninsula_army bonus = 1.0 uses = 1 category = motorized_equipment }
+army_experience = 15
+"""
+
+[[focus]]
+id = "dsa_fla_the_coast_guns"
+name = "The Guns at Barrancas"
+desc = "The 13th Coast Artillery holds the forts at the mouth of Pensacola Bay, which Florida's own troops marched in and took in January 1861. This time the garrison is already inside, and would like to be paid."
+icon = "GFX_focus_generic_coastal_fort"
+x = 64
+y = 2
+requires = ["dsa_recruit_the_regulars"]
+filters = ["RESEARCH"]
+ai = 8
+reward = """
+if = {
+	limit = { 1110 = { is_owned_and_controlled_by = ROOT } }
+	1110 = { add_building_construction = { type = anti_air_building level = 1 instant_build = yes } }
+}
+add_tech_bonus = { name = dsa_fla_the_coast_guns bonus = 0.5 uses = 1 category = cat_anti_air category = artillery }
+"""
+
+[[focus]]
+id = "dsa_fla_swamp_school"
+name = "A School in the Swamp"
+desc = "Heat, saw grass, mosquitoes and mangroves. Soldiers who can fight in the Everglades can fight anywhere warm, and will be glad to leave."
+icon = "GFX_goal_generic_amphibious_assault"
+x = 66
+y = 2
+requires = ["dsa_recruit_the_regulars"]
+filters = ["RESEARCH", "ARMY_XP"]
+ai = 6
+reward = """
+add_tech_bonus = { name = dsa_fla_swamp_school bonus = 1.0 uses = 1 category = marine_tech }
+army_experience = 10
+"""
+
+# ==================================================== THE CARIBBEAN DOOR ====
+
+[[focus]]
+id = "dsa_fla_ninety_miles"
+name = "Ninety Miles from Havana"
+desc = "Key West is nearer to Havana than to Miami, and always lived that way. Everything Florida buys from America comes down through Georgia. There is another door, at the bottom of the house."
+icon = "GFX_focus_ARG_pan_american_cooperation"
+x = 86
+y = 1
+cost = 5
+requires = ["dsa_a_sovereign_state"]
+filters = ["POLITICAL"]
+ai = 12
+reward = """
+add_political_power = 25
+dsa_strengthen_standing = yes
+"""
+
+[[focus]]
+id = "dsa_fla_a_road_to_the_keys"
+name = "A Road on the Old Trestles"
+desc = "The hurricane of September 1935 took the only railroad to Key West and hundreds of lives. The bridges are still standing. Pour concrete over them, and people can drive to the end of the country."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 85
+y = 2
+requires = ["dsa_fla_ninety_miles"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+if = {
+	limit = { 1135 = { is_owned_and_controlled_by = ROOT } }
+	1135 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_fla_the_havana_boat"
+name = "The Havana Boat"
+desc = "Tampa makes Cuban cigars with Cuban leaf and Cuban hands. Offer Havana a treaty: open ports, one ferry a day, and no questions about who was on it."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 87
+y = 2
+requires = ["dsa_fla_ninety_miles"]
+exclusive = ["dsa_fla_the_georgia_road"]
+filters = ["INTERNATIONAL_TRADE"]
+available = """
+country_exists = CUB
+NOT = { has_war_with = CUB }
+"""
+ai = 12
+reward = """
+custom_effect_tooltip = dsa_tt_fla_offer_cuba
+if = {
+	limit = { country_exists = CUB }
+	CUB = { country_event = { id = dsa_fla.11 days = 1 } }
+}
+"""
+
+[[focus]]
+id = "dsa_fla_the_georgia_road"
+name = "The Georgia Road"
+desc = "All the railroads run north through Georgia. Sign what Atlanta wants signed about rates and tolls, and the oranges will be in Philadelphia by Thursday. Atlanta will not forget that it was asked."
+icon = "GFX_focus_ARG_american_allyship"
+x = 89
+y = 2
+requires = ["dsa_fla_ninety_miles"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 10
+reward = """
+add_ideas = dsa_fla_georgia_road_spirit
+if = {
+	limit = { country_exists = GRG }
+	GRG = { add_opinion_modifier = { target = ROOT modifier = dsa_fla_georgia } }
+	add_opinion_modifier = { target = GRG modifier = dsa_fla_georgia }
+}
+"""
+
+[[focus]]
+id = "dsa_fla_the_line_at_the_perdido"
+name = "The Line at the Perdido"
+desc = "Alabama has wanted Pensacola since 1813 and brings it up when it has been drinking. Offer Montgomery a survey of the line, a free wharf on the bay, and an end to the subject."
+icon = "GFX_focus_generic_treaty"
+x = 91
+y = 2
+requires = ["dsa_a_sovereign_state"]
+filters = ["INTERNATIONAL_TRADE"]
+available = """
+country_exists = ALA
+NOT = { has_war_with = ALA }
+"""
+bypass = "has_global_flag = dsa_dsp_west_florida_settled"
+ai = 12
+reward = """
+custom_effect_tooltip = dsa_tt_fla_offer_ala
+ALA = { country_event = { id = dsa_fla.14 days = 1 } }
+"""
