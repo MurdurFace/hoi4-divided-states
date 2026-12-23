@@ -121,6 +121,124 @@ dsa_ont_dismiss_croll_and_roebuck = {
 	}
 }
 
+dsa_que_check_the_house = {
+	clamp_variable = { var = dsa_que_seats min = 0 max = 90 }
+	if = {
+		limit = {
+			has_country_flag = dsa_que_house_sits
+			check_variable = { dsa_que_seats < 46 }
+			NOT = { has_country_flag = dsa_que_house_voting }
+			NOT = { has_country_flag = dsa_que_election_called }
+		}
+		set_country_flag = dsa_que_house_voting
+		country_event = { id = dsa_que.10 days = 3 }
+	}
+}
+
+dsa_que_lose_one = {
+	if = {
+		limit = { dsa_que_house_open = yes }
+		custom_effect_tooltip = dsa_que_tt_lose_one
+		hidden_effect = { subtract_from_variable = { dsa_que_seats = 1 } dsa_que_check_the_house = yes }
+	}
+}
+
+dsa_que_lose_two = {
+	if = {
+		limit = { dsa_que_house_open = yes }
+		custom_effect_tooltip = dsa_que_tt_lose_two
+		hidden_effect = { subtract_from_variable = { dsa_que_seats = 2 } dsa_que_check_the_house = yes }
+	}
+}
+
+dsa_que_lose_four = {
+	if = {
+		limit = { dsa_que_house_open = yes }
+		custom_effect_tooltip = dsa_que_tt_lose_four
+		hidden_effect = { subtract_from_variable = { dsa_que_seats = 4 } dsa_que_check_the_house = yes }
+	}
+}
+
+dsa_que_win_one = {
+	if = {
+		limit = { dsa_que_house_open = yes }
+		custom_effect_tooltip = dsa_que_tt_win_one
+		hidden_effect = { add_to_variable = { dsa_que_seats = 1 } clamp_variable = { var = dsa_que_seats min = 0 max = 90 } }
+	}
+}
+
+dsa_que_win_two = {
+	if = {
+		limit = { dsa_que_house_open = yes }
+		custom_effect_tooltip = dsa_que_tt_win_two
+		hidden_effect = { add_to_variable = { dsa_que_seats = 2 } clamp_variable = { var = dsa_que_seats min = 0 max = 90 } }
+	}
+}
+
+dsa_que_majority_settled = {
+	if = { limit = { has_idea = dsa_que_knife_edge_spirit } remove_ideas = dsa_que_knife_edge_spirit }
+	hidden_effect = {
+		set_country_flag = dsa_que_house_sits
+		set_country_flag = dsa_que_settled
+		clr_country_flag = dsa_que_house_voting
+		clr_country_flag = dsa_que_election_called
+	}
+}
+
+dsa_que_duplessis_takes_office = {
+	set_politics = { ruling_party = neutrality elections_allowed = yes }
+	add_popularity = { ideology = neutrality popularity = 0.35 }
+	promote_character = dsa_que_maurice_duplessis
+	hidden_effect = {
+		set_country_flag = dsa_que_un_governs
+		clr_country_flag = dsa_que_gouin_governs
+	}
+}
+
+dsa_que_godbout_takes_office = {
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+	if = { limit = { NOT = { democratic > 0.50 } } add_popularity = { ideology = democratic popularity = 0.35 } }
+	dsa_que_adelard_godbout_arrives = yes
+	promote_character = dsa_que_adelard_godbout
+	hidden_effect = {
+		set_party_name = { ideology = democratic long_name = dsa_que_party_liberal name = dsa_que_party_liberal }
+		set_country_flag = dsa_que_liberals_renewed
+		clr_country_flag = dsa_que_un_governs
+		clr_country_flag = dsa_que_gouin_governs
+	}
+}
+
+dsa_que_gouin_takes_office = {
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+	if = { limit = { NOT = { democratic > 0.50 } } add_popularity = { ideology = democratic popularity = 0.35 } }
+	dsa_que_paul_gouin_arrives = yes
+	promote_character = dsa_que_paul_gouin
+	hidden_effect = {
+		set_party_name = { ideology = democratic long_name = dsa_que_party_aln name = dsa_que_party_aln }
+		set_country_flag = dsa_que_gouin_governs
+		clr_country_flag = dsa_que_un_governs
+	}
+}
+
+dsa_que_leave_confederation = {
+	if = { limit = { is_subject_of = CAN } dsa_ca_leave = yes }
+}
+
+dsa_que_close_the_house = {
+	custom_effect_tooltip = dsa_que_tt_house_closed
+	if = { limit = { has_idea = dsa_que_knife_edge_spirit } remove_ideas = dsa_que_knife_edge_spirit }
+	hidden_effect = {
+		clr_country_flag = dsa_que_house_sits
+		clr_country_flag = dsa_que_house_voting
+		clr_country_flag = dsa_que_election_called
+		clr_country_flag = dsa_que_un_governs
+		clr_country_flag = dsa_que_gouin_governs
+		set_country_flag = dsa_que_settled
+		set_country_flag = dsa_que_montreal_aggrieved
+		set_variable = { dsa_que_seats = 0 }
+	}
+}
+
 dsa_ca_raise_standing = {
 	custom_effect_tooltip = dsa_ca_tt_standing_up
 	hidden_effect = {
