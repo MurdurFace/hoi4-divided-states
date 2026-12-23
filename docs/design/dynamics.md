@@ -881,6 +881,7 @@ decided: a stake ladder keeps its exception to A3, so a winner that took one run
 - **The lines as they stand** (first 0.7 run): the armistice offered after `truce_days` gives a side the stake it
   holds (controls) at the time, before surrender is weighed. Under surrender alone neither side of a war over one
   small region got past 10% in two to four months, so Green Bay and Share Our Wealth were drawn.
+- **Conventions** replaced the single offer below after run 1.0b: up to three states at once ([federation.md](federation.md)).
 - **Admission by consent** (D1, `tools/federal.py`): after the proclamation Washington can "Offer Admission to the
   Union" every 270 days (`admit_cooldown`) at 80 legitimacy or more, spending 15 whether or not the offer is accepted. It
   goes to a state no one else's subject that has been in the Compact for two years or recognised Washington
