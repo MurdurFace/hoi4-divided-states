@@ -1,0 +1,1999 @@
+focus_tree = {
+	id = dsa_que_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = QUE
+		}
+	}
+	default = no
+	reset_on_civilwar = no
+	initial_show_position = { focus = dsa_que_a_majority_of_six }
+	continuous_focus_position = { x = 50 y = 1920 }
+
+	shared_focus = dsa_ca_the_provincial_books
+	shared_focus = dsa_ca_the_military_district
+	shared_focus = dsa_ca_the_ottawa_question
+
+	focus = {
+		id = dsa_que_a_majority_of_six
+		icon = GFX_focus_ARG_defense_and_democracy
+		x = 12
+		y = 0
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = dsa_que_open_the_session
+		icon = GFX_focus_generic_conference
+		x = 12
+		y = 1
+		cost = 5
+		prerequisite = { focus = dsa_que_a_majority_of_six }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			add_stability = 0.03
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_que_open_the_books
+		icon = GFX_focus_ARG_the_clean_election
+		x = 1
+		y = 2
+		cost = 5
+		prerequisite = { focus = dsa_que_open_the_session }
+		mutually_exclusive = { focus = dsa_que_hold_gouin_to_the_pact focus = dsa_que_la_nation focus = dsa_que_the_needle_and_the_loom focus = dsa_que_the_public_accounts }
+		available = {
+			has_government = democratic
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 6 has_country_flag = dsa_que_liberals_renewed has_country_flag = dsa_que_settled }
+			modifier = { factor = 0 has_government = neutrality }
+		}
+		completion_reward = {
+			add_stability = 0.05
+			dsa_que_lose_two = yes
+		}
+	}
+
+	focus = {
+		id = dsa_que_call_in_godbout
+		icon = GFX_goal_generic_national_unity
+		x = 1
+		y = 3
+		cost = 5
+		prerequisite = { focus = dsa_que_open_the_books }
+		available = {
+			has_government = democratic
+		}
+		bypass = {
+			has_country_leader = { character = dsa_que_adelard_godbout }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			dsa_que_godbout_takes_office = yes
+			dsa_que_win_two = yes
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = dsa_que_the_province_votes
+		icon = GFX_focus_generic_election
+		x = 1
+		y = 4
+		cost = 7
+		prerequisite = { focus = dsa_que_call_in_godbout }
+		available = {
+			has_government = democratic
+			date > 1936.7.1
+		}
+		bypass = {
+			has_country_flag = dsa_que_settled
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			add_political_power = -50
+			custom_effect_tooltip = dsa_que_tt_seats_54
+			hidden_effect = { set_variable = { dsa_que_seats = 54 } }
+			dsa_que_majority_settled = yes
+			add_popularity = { ideology = democratic popularity = 0.05 }
+			if = { limit = { has_idea = dsa_que_knife_edge_spirit } remove_ideas = dsa_que_knife_edge_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_que_the_mayor_of_saint_hyacinthe
+		icon = GFX_focus_generic_improve_the_administration
+		x = 0
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_que_the_province_votes }
+		available = {
+			has_government = democratic
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_political_power = 75
+			dsa_ca_strengthen_government = yes
+			dsa_que_lose_one = yes
+		}
+	}
+
+	focus = {
+		id = dsa_que_votes_for_women
+		icon = GFX_focus_generic_universal_suffrage
+		x = 2
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_que_the_province_votes }
+		available = {
+			has_government = democratic
+		}
+		bypass = {
+			has_country_flag = dsa_que_women_vote
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 0.2 dsa_que_knife_edge = yes }
+		}
+		completion_reward = {
+			if = {
+				limit = { has_country_flag = dsa_que_delegation_heard }
+				dsa_que_lose_one = yes
+			}
+			else = { dsa_que_lose_two = yes }
+			add_ideas = dsa_que_women_vote_spirit
+			hidden_effect = { set_country_flag = dsa_que_women_vote }
+		}
+	}
+
+	focus = {
+		id = dsa_que_schooling_for_all
+		icon = GFX_focus_generic_education
+		x = 1
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_que_votes_for_women }
+		available = {
+			has_government = democratic
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 0.2 dsa_que_knife_edge = yes }
+		}
+		completion_reward = {
+			add_ideas = dsa_que_schooling_spirit
+			add_political_power = -25
+			dsa_que_lose_two = yes
+		}
+	}
+
+	focus = {
+		id = dsa_que_a_pact_between_equals
+		icon = GFX_focus_generic_treaty
+		x = 3
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_que_votes_for_women }
+		available = {
+			has_government = democratic
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 50
+			dsa_ca_raise_standing = yes
+		}
+	}
+
+	focus = {
+		id = dsa_que_the_public_accounts
+		icon = GFX_focus_generic_commission
+		x = 8
+		y = 2
+		cost = 5
+		prerequisite = { focus = dsa_que_open_the_session }
+		mutually_exclusive = { focus = dsa_que_hold_gouin_to_the_pact focus = dsa_que_la_nation focus = dsa_que_open_the_books focus = dsa_que_the_needle_and_the_loom }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 20
+			modifier = { factor = 4 has_country_flag = dsa_que_un_governs }
+			modifier = { factor = 0.05 has_country_flag = dsa_que_settled has_government = democratic }
+		}
+		completion_reward = {
+			add_popularity = { ideology = neutrality popularity = 0.10 }
+			add_political_power = 50
+			add_stability = -0.03
+			dsa_que_lose_one = yes
+		}
+	}
+
+	focus = {
+		id = dsa_que_the_sherbrooke_caucus
+		icon = GFX_focus_generic_public_meetings
+		x = 8
+		y = 3
+		cost = 5
+		prerequisite = { focus = dsa_que_the_public_accounts }
+		available = {
+			date > 1936.5.7
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			add_popularity = { ideology = neutrality popularity = 0.10 }
+			add_war_support = 0.03
+			hidden_effect = { set_country_flag = dsa_que_un_ready }
+		}
+	}
+
+	focus = {
+		id = dsa_que_seventy_six_seats
+		icon = GFX_focus_generic_vote
+		x = 8
+		y = 4
+		cost = 7
+		prerequisite = { focus = dsa_que_the_sherbrooke_caucus }
+		available = {
+			date > 1936.7.1
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_country_flag = dsa_que_un_governs } }
+				dsa_que_duplessis_takes_office = yes
+				custom_effect_tooltip = dsa_que_tt_seats_76
+				hidden_effect = { set_variable = { dsa_que_seats = 76 } }
+			}
+			dsa_que_majority_settled = yes
+			add_political_power = 50
+			if = { limit = { has_idea = dsa_que_knife_edge_spirit } remove_ideas = dsa_que_knife_edge_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_que_honor_the_program
+		icon = GFX_focus_generic_social_democracy
+		x = 7
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_que_seventy_six_seats }
+		mutually_exclusive = { focus = dsa_que_drop_the_program }
+		available = {
+			has_government = neutrality
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 1 }
+		completion_reward = {
+			dsa_que_lose_four = yes
+			add_political_power = -50
+			add_stability = 0.05
+			add_ideas = dsa_que_labor_code_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_que_drop_the_program
+		icon = GFX_goal_generic_dangerous_deal
+		x = 9
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_que_seventy_six_seats }
+		mutually_exclusive = { focus = dsa_que_honor_the_program }
+		available = {
+			has_government = neutrality
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_political_power = 120
+			hidden_effect = {
+				set_country_flag = dsa_que_programme_dropped
+				country_event = { id = dsa_que.13 days = 180 }
+			}
+			add_popularity = { ideology = democratic popularity = 0.03 }
+		}
+	}
+
+	focus = {
+		id = dsa_que_rural_credit
+		icon = GFX_focus_generic_agricultural_subsidies
+		x = 5
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_que_honor_the_program focus = dsa_que_drop_the_program }
+		available = {
+			has_government = neutrality
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_ideas = dsa_que_farm_credit_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_que_our_powers_all_of_them
+		icon = GFX_focus_generic_self_management
+		x = 7
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_que_honor_the_program focus = dsa_que_drop_the_program }
+		available = {
+			has_government = neutrality
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_ideas = dsa_que_autonomy_spirit
+			dsa_ca_lower_standing = yes
+		}
+	}
+
+	focus = {
+		id = dsa_que_the_padlock_act
+		icon = GFX_focus_generic_crush_the_military
+		x = 9
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_que_honor_the_program focus = dsa_que_drop_the_program }
+		mutually_exclusive = { focus = dsa_que_the_law_we_have }
+		available = {
+			has_government = neutrality
+			date > 1937.3.1
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_ideas = dsa_que_padlock_spirit
+			add_popularity = { ideology = communism popularity = -0.02 }
+			hidden_effect = { country_event = { id = dsa_que.8 days = 230 } }
+		}
+	}
+
+	focus = {
+		id = dsa_que_the_law_we_have
+		icon = GFX_focus_generic_sympathetic_judges
+		x = 11
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_que_honor_the_program focus = dsa_que_drop_the_program }
+		mutually_exclusive = { focus = dsa_que_the_padlock_act }
+		available = {
+			has_government = neutrality
+			date > 1937.3.1
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 2 }
+		completion_reward = {
+			dsa_que_lose_two = yes
+			add_political_power = -25
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = dsa_que_roads_and_bridges
+		icon = GFX_focus_generic_improve_roads
+		x = 5
+		y = 7
+		cost = 10
+		prerequisite = { focus = dsa_que_rural_credit }
+		available = {
+			has_government = neutrality
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			every_owned_state = {
+				limit = { is_controlled_by = ROOT infrastructure < 4 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			dsa_ca_strengthen_works = yes
+			add_stability = -0.02
+		}
+	}
+
+	focus = {
+		id = dsa_que_schools_hospitals_and_parishes
+		icon = GFX_focus_generic_field_hostpital
+		x = 7
+		y = 7
+		cost = 10
+		prerequisite = { focus = dsa_que_our_powers_all_of_them }
+		available = {
+			has_government = neutrality
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_ideas = dsa_que_parishes_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_que_the_second_law
+		icon = GFX_focus_generic_strike_at_democracy1
+		x = 9
+		y = 7
+		cost = 10
+		prerequisite = { focus = dsa_que_the_padlock_act }
+		available = {
+			has_government = neutrality
+			has_idea = dsa_que_padlock_spirit
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 0.3
+		}
+		completion_reward = {
+			if = { limit = { has_idea = dsa_que_padlock_spirit } remove_ideas = dsa_que_padlock_spirit }
+			add_ideas = dsa_que_padlock_wider_spirit
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_que_an_autonomous_quebec
+		icon = GFX_goal_generic_neutrality_focus
+		x = 7
+		y = 8
+		cost = 10
+		prerequisite = { focus = dsa_que_schools_hospitals_and_parishes }
+		available = {
+			has_government = neutrality
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 100
+			dsa_que_win_two = yes
+		}
+	}
+
+	focus = {
+		id = dsa_que_hold_gouin_to_the_pact
+		icon = GFX_focus_generic_social_democracy
+		x = 15
+		y = 2
+		cost = 5
+		prerequisite = { focus = dsa_que_open_the_session }
+		mutually_exclusive = { focus = dsa_que_la_nation focus = dsa_que_open_the_books focus = dsa_que_the_needle_and_the_loom focus = dsa_que_the_public_accounts }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 3
+			modifier = { factor = 8 has_country_flag = dsa_que_gouin_governs }
+			modifier = { factor = 0 has_country_flag = dsa_que_settled NOT = { has_country_flag = dsa_que_gouin_governs } }
+		}
+		completion_reward = {
+			add_political_power = 25
+			add_popularity = { ideology = democratic popularity = 0.05 }
+			dsa_que_lose_one = yes
+		}
+	}
+
+	focus = {
+		id = dsa_que_mr_gouin_walks_out
+		icon = GFX_focus_generic_whispers
+		x = 15
+		y = 3
+		cost = 5
+		prerequisite = { focus = dsa_que_hold_gouin_to_the_pact }
+		available = {
+			date > 1936.5.20
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			add_political_power = 25
+			dsa_que_win_one = yes
+			add_stability = -0.02
+			hidden_effect = { set_country_flag = dsa_que_gouin_leads }
+		}
+	}
+
+	focus = {
+		id = dsa_que_a_government_of_the_program
+		icon = GFX_focus_generic_happy_cheer
+		x = 15
+		y = 4
+		cost = 7
+		prerequisite = { focus = dsa_que_mr_gouin_walks_out }
+		available = {
+			date > 1936.7.1
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_country_flag = dsa_que_gouin_governs } }
+				dsa_que_gouin_takes_office = yes
+				custom_effect_tooltip = dsa_que_tt_seats_52
+				hidden_effect = { set_variable = { dsa_que_seats = 52 } }
+			}
+			dsa_que_majority_settled = yes
+			if = { limit = { has_idea = dsa_que_knife_edge_spirit } remove_ideas = dsa_que_knife_edge_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_que_social_restoration
+		icon = GFX_focus_ITA_workers_unions
+		x = 14
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_que_a_government_of_the_program }
+		available = {
+			has_government = democratic
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_ideas = dsa_que_labor_code_spirit
+			dsa_que_lose_one = yes
+		}
+	}
+
+	focus = {
+		id = dsa_que_clean_elections
+		icon = GFX_focus_ARG_the_clean_election
+		x = 16
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_que_a_government_of_the_program }
+		available = {
+			has_government = democratic
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 0 check_variable = { dsa_que_seats < 50 } }
+		}
+		completion_reward = {
+			add_ideas = dsa_que_clean_elections_spirit
+			dsa_que_lose_four = yes
+		}
+	}
+
+	focus = {
+		id = dsa_que_light_in_the_country
+		icon = GFX_focus_generic_electrification
+		x = 13
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_que_social_restoration }
+		available = {
+			has_government = democratic
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			add_ideas = dsa_que_rural_light_spirit
+			add_political_power = -25
+		}
+	}
+
+	focus = {
+		id = dsa_que_a_council_that_advises
+		icon = GFX_focus_generic_conference
+		x = 15
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_que_social_restoration focus = dsa_que_clean_elections }
+		mutually_exclusive = { focus = dsa_que_a_council_instead }
+		available = {
+			has_government = democratic
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			add_ideas = dsa_que_advisory_council_spirit
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_que_a_council_instead
+		icon = GFX_focus_generic_italy_propaganda
+		x = 17
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_que_social_restoration focus = dsa_que_clean_elections }
+		mutually_exclusive = { focus = dsa_que_a_council_that_advises }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 0
+		}
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = 0.30 }
+			add_stability = -0.08
+			add_political_power = 50
+			dsa_que_lose_four = yes
+			custom_effect_tooltip = dsa_que_tt_opens_the_bundle
+		}
+	}
+
+	focus = {
+		id = dsa_que_the_grandson_of_mercier
+		icon = GFX_goal_generic_major_alliance
+		x = 15
+		y = 7
+		cost = 10
+		prerequisite = { focus = dsa_que_a_council_that_advises }
+		available = {
+			has_government = democratic
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 75
+			dsa_ca_raise_standing = yes
+		}
+	}
+
+	focus = {
+		id = dsa_que_la_nation
+		icon = GFX_focus_generic_printing_press
+		x = 19
+		y = 2
+		cost = 5
+		prerequisite = { focus = dsa_que_open_the_session }
+		mutually_exclusive = { focus = dsa_que_hold_gouin_to_the_pact focus = dsa_que_open_the_books focus = dsa_que_the_needle_and_the_loom focus = dsa_que_the_public_accounts }
+		available = {
+			date > 1936.2.15
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 0
+			modifier = { add = 60 has_government = fascism }
+			modifier = { add = 5 fascism > 0.30 }
+		}
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = 0.12 }
+			add_stability = -0.05
+		}
+	}
+
+	focus = {
+		id = dsa_que_the_students_hall
+		icon = GFX_focus_generic_fascist_propaganda
+		x = 19
+		y = 6
+		cost = 7
+		prerequisite = { focus = dsa_que_la_nation }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 1
+		}
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = 0.18 }
+			add_stability = -0.05
+			dsa_que_lose_two = yes
+		}
+	}
+
+	focus = {
+		id = dsa_que_the_bundle
+		icon = GFX_focus_generic_military_dictatorship
+		x = 19
+		y = 7
+		cost = 10
+		prerequisite = { focus = dsa_que_the_students_hall focus = dsa_que_a_council_instead }
+		available = {
+			OR = { has_government = fascism fascism > 0.30 }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 1
+		}
+		completion_reward = {
+			set_politics = { ruling_party = fascism elections_allowed = no }
+			add_popularity = { ideology = fascism popularity = 0.10 }
+			dsa_que_paul_bouchard_arrives = yes
+			promote_character = dsa_que_paul_bouchard
+			dsa_que_close_the_house = yes
+			add_stability = -0.10
+		}
+	}
+
+	focus = {
+		id = dsa_que_one_newspaper
+		icon = GFX_focus_generic_radio_communication
+		x = 18
+		y = 8
+		cost = 10
+		prerequisite = { focus = dsa_que_the_bundle }
+		available = {
+			has_government = fascism
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = -0.05
+			add_popularity = { ideology = democratic popularity = -0.10 }
+		}
+	}
+
+	focus = {
+		id = dsa_que_the_corporate_state
+		icon = GFX_focus_ITA_generic_fascist_workers
+		x = 20
+		y = 8
+		cost = 10
+		prerequisite = { focus = dsa_que_the_bundle }
+		available = {
+			has_government = fascism
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_ideas = dsa_que_corporate_state_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_que_the_closing_of_the_clubs
+		icon = GFX_focus_generic_strike_at_democracy3
+		x = 18
+		y = 9
+		cost = 10
+		prerequisite = { focus = dsa_que_one_newspaper }
+		available = {
+			has_government = fascism
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 2 }
+		completion_reward = {
+			add_ideas = dsa_que_the_purge_spirit
+			add_manpower = -5000
+		}
+	}
+
+	focus = {
+		id = dsa_que_laurentie_by_decree
+		icon = GFX_focus_generic_annex_country
+		x = 20
+		y = 9
+		cost = 10
+		prerequisite = { focus = dsa_que_the_corporate_state }
+		available = {
+			has_government = fascism
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			if = {
+				limit = { is_subject_of = CAN }
+				dsa_ca_leave = yes
+			}
+			add_stability = -0.05
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = dsa_que_the_roman_friend
+		icon = GFX_focus_generic_italy_first
+		x = 19
+		y = 10
+		cost = 10
+		prerequisite = { focus = dsa_que_laurentie_by_decree }
+		mutually_exclusive = { focus = dsa_que_the_closed_port }
+		available = {
+			has_government = fascism
+			country_exists = ITA
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_ideas = dsa_que_roman_friend_spirit
+			army_experience = 20
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 1500 producer = ITA }
+		}
+	}
+
+	focus = {
+		id = dsa_que_the_closed_port
+		icon = GFX_focus_generic_trade_interdiction
+		x = 21
+		y = 10
+		cost = 10
+		prerequisite = { focus = dsa_que_laurentie_by_decree }
+		mutually_exclusive = { focus = dsa_que_the_roman_friend }
+		available = {
+			has_government = fascism
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 1 }
+		completion_reward = {
+			add_ideas = dsa_que_closed_port_spirit
+			add_war_support = 0.10
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_que_the_needle_and_the_loom
+		icon = GFX_focus_NOR_a_resurgent_labor_movement
+		x = 22
+		y = 2
+		cost = 5
+		prerequisite = { focus = dsa_que_open_the_session }
+		mutually_exclusive = { focus = dsa_que_hold_gouin_to_the_pact focus = dsa_que_la_nation focus = dsa_que_open_the_books focus = dsa_que_the_public_accounts }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 0.3
+			modifier = { add = 60 has_government = communism }
+			modifier = { add = 5 communism > 0.30 }
+		}
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.12 }
+			dsa_que_fred_rose_arrives = yes
+			dsa_que_evariste_dube_arrives = yes
+			add_stability = -0.03
+		}
+	}
+
+	focus = {
+		id = dsa_que_clarte
+		icon = GFX_focus_generic_printing_press
+		x = 22
+		y = 3
+		cost = 7
+		prerequisite = { focus = dsa_que_the_needle_and_the_loom }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.18 }
+			dsa_que_lose_two = yes
+			add_war_support = 0.03
+		}
+	}
+
+	focus = {
+		id = dsa_que_one_union
+		icon = GFX_focus_FIN_finnish_federation_of_trade_unions
+		x = 22
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_que_clarte }
+		available = {
+			OR = { has_government = communism communism > 0.25 }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			set_politics = { ruling_party = communism elections_allowed = no }
+			add_popularity = { ideology = communism popularity = 0.10 }
+			dsa_que_workers_council_arrives = yes
+			promote_character = dsa_que_workers_council
+			dsa_que_close_the_house = yes
+			add_ideas = dsa_que_one_union_spirit
+			add_stability = -0.08
+		}
+	}
+
+	focus = {
+		id = dsa_que_the_dams_to_the_people
+		icon = GFX_focus_generic_hydroelectric_energy
+		x = 22
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_que_one_union }
+		available = {
+			has_government = communism
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			if = { limit = { has_idea = dsa_que_trusts_spirit } remove_ideas = dsa_que_trusts_spirit }
+			if = { limit = { has_idea = dsa_que_trusts_welcome_spirit } remove_ideas = dsa_que_trusts_welcome_spirit }
+			if = {
+				limit = { NOT = { has_idea = dsa_que_hydro_spirit } }
+				add_ideas = dsa_que_hydro_spirit
+			}
+			else = { add_political_power = 50 }
+			add_stability = -0.03
+			hidden_effect = { set_country_flag = dsa_que_trusts_beaten }
+		}
+	}
+
+	focus = {
+		id = dsa_que_peace_with_the_parishes
+		icon = GFX_focus_generic_pope
+		x = 21
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_que_the_dams_to_the_people }
+		mutually_exclusive = { focus = dsa_que_war_on_the_pulpit }
+		available = {
+			has_government = communism
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_ideas = dsa_que_peace_with_parishes_spirit
+			add_political_power = -50
+		}
+	}
+
+	focus = {
+		id = dsa_que_war_on_the_pulpit
+		icon = GFX_focus_generic_strike_at_democracy2
+		x = 23
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_que_the_dams_to_the_people }
+		mutually_exclusive = { focus = dsa_que_peace_with_the_parishes }
+		available = {
+			has_government = communism
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 0.3
+		}
+		completion_reward = {
+			add_ideas = dsa_que_war_on_the_pulpit_spirit
+			add_political_power = 25
+			hidden_effect = { country_event = { id = dsa_que.60 days = 30 } }
+		}
+	}
+
+	focus = {
+		id = dsa_que_a_ballot_the_party_can_lose
+		icon = GFX_focus_generic_vote
+		x = 21
+		y = 7
+		cost = 10
+		prerequisite = { focus = dsa_que_peace_with_the_parishes }
+		available = {
+			has_government = communism
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			custom_effect_tooltip = dsa_que_tt_council_again
+			set_politics = { ruling_party = communism elections_allowed = yes }
+			add_stability = 0.10
+			hidden_effect = { set_country_flag = dsa_que_house_sits set_variable = { dsa_que_seats = 52 } }
+			custom_effect_tooltip = dsa_que_tt_seats_52
+		}
+	}
+
+	focus = {
+		id = dsa_que_is_this_the_end
+		icon = GFX_focus_generic_whispers
+		x = 30
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_ca_a_province_apart }
+		allow_branch = {
+			original_tag = QUE
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = dsa_que_tt_confederation_failed
+				OR = {
+					has_country_flag = dsa_ca_walked_out
+					check_variable = { dsa_ca_standing < 30 }
+					CAN = { has_war = yes }
+					any_other_country = { has_country_flag = dsa_ca_walked_out }
+				}
+			}
+			OR = { has_government = democratic has_government = neutrality }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 0.2 dsa_que_knife_edge = yes }
+		}
+		completion_reward = {
+			add_political_power = 50
+			dsa_que_lose_one = yes
+		}
+	}
+
+	focus = {
+		id = dsa_que_the_francoeur_question
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = 30
+		y = 4
+		cost = 7
+		prerequisite = { focus = dsa_que_is_this_the_end }
+		available = {
+			OR = { has_government = democratic has_government = neutrality }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_war_support = 0.05
+			dsa_que_lose_one = yes
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_que_estates_general_for_everyone
+		icon = GFX_focus_generic_the_council_of_europe
+		x = 29
+		y = 5
+		cost = 15
+		prerequisite = { focus = dsa_que_the_francoeur_question }
+		mutually_exclusive = { focus = dsa_que_estates_general_among_ourselves }
+		available = {
+			OR = { has_government = democratic has_government = neutrality }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_political_power = -50
+			add_stability = 0.03
+			hidden_effect = { set_country_flag = dsa_que_everyone_was_asked }
+		}
+	}
+
+	focus = {
+		id = dsa_que_estates_general_among_ourselves
+		icon = GFX_focus_generic_conspiracy
+		x = 31
+		y = 5
+		cost = 5
+		prerequisite = { focus = dsa_que_the_francoeur_question }
+		mutually_exclusive = { focus = dsa_que_estates_general_for_everyone }
+		available = {
+			OR = { has_government = democratic has_government = neutrality }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 2 }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = -0.05
+			hidden_effect = { set_country_flag = dsa_que_montreal_aggrieved }
+		}
+	}
+
+	focus = {
+		id = dsa_que_a_vote_and_everyone_votes
+		icon = GFX_focus_generic_universal_suffrage
+		x = 30
+		y = 6
+		cost = 7
+		prerequisite = { focus = dsa_que_estates_general_for_everyone focus = dsa_que_estates_general_among_ourselves }
+		available = {
+			OR = { has_government = democratic has_government = neutrality }
+		}
+		bypass = {
+			has_country_flag = dsa_ca_walked_out
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			custom_effect_tooltip = dsa_que_tt_vote_everyone
+			hidden_effect = { country_event = { id = dsa_que.30 days = 7 } }
+		}
+	}
+
+	focus = {
+		id = dsa_que_the_state_of_laurentie
+		icon = GFX_focus_generic_blue_flags
+		x = 30
+		y = 7
+		cost = 10
+		prerequisite = { focus = dsa_que_a_vote_and_everyone_votes }
+		available = {
+			has_country_flag = dsa_ca_walked_out
+			OR = { has_government = democratic has_government = neutrality }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			set_politics = { ruling_party = democratic elections_allowed = yes }
+			if = { limit = { NOT = { democratic > 0.45 } } add_popularity = { ideology = democratic popularity = 0.35 } }
+			dsa_que_the_convention_arrives = yes
+			promote_character = dsa_que_the_convention
+			set_cosmetic_tag = QUE_LAURENTIE
+			if = {
+				limit = { has_country_flag = dsa_que_everyone_was_asked }
+				add_ideas = dsa_que_laurentie_open_spirit
+			}
+			else = { add_ideas = dsa_que_laurentie_narrow_spirit }
+			custom_effect_tooltip = dsa_que_tt_seats_60
+			hidden_effect = { set_variable = { dsa_que_seats = 60 } }
+			dsa_que_majority_settled = yes
+			hidden_effect = {
+				set_party_name = { ideology = democratic long_name = dsa_que_party_convention name = dsa_que_party_convention }
+				set_country_flag = dsa_que_laurentie
+				set_country_flag = dsa_que_women_vote
+				clr_country_flag = dsa_que_un_governs
+				clr_country_flag = dsa_que_gouin_governs
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_que_keep_the_king
+		icon = GFX_focus_generic_british_trade
+		x = 29
+		y = 8
+		cost = 10
+		prerequisite = { focus = dsa_que_the_state_of_laurentie }
+		mutually_exclusive = { focus = dsa_que_a_republic }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_ideas = dsa_que_crown_kept_spirit
+			if = { limit = { country_exists = ENG } ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_que_kept_the_king } } }
+		}
+	}
+
+	focus = {
+		id = dsa_que_a_republic
+		icon = GFX_focus_generic_freedom_council
+		x = 31
+		y = 8
+		cost = 10
+		prerequisite = { focus = dsa_que_the_state_of_laurentie }
+		mutually_exclusive = { focus = dsa_que_keep_the_king }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 2 }
+		completion_reward = {
+			add_ideas = dsa_que_republic_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_que_those_beyond_the_border
+		icon = GFX_focus_generic_immigration
+		x = 30
+		y = 9
+		cost = 10
+		prerequisite = { focus = dsa_que_keep_the_king focus = dsa_que_a_republic }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			add_ideas = dsa_que_beyond_the_border_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_que_the_lapointe_report
+		icon = GFX_focus_generic_commission
+		x = 39
+		y = 7
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 12
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_political_power = 25
+			add_tech_bonus = { name = dsa_que_the_lapointe_report bonus = 0.5 uses = 1 category = industry }
+		}
+	}
+
+	focus = {
+		id = dsa_que_the_electricity_commission
+		icon = GFX_focus_generic_electrification
+		x = 37
+		y = 8
+		cost = 10
+		prerequisite = { focus = dsa_que_the_lapointe_report }
+		mutually_exclusive = { focus = dsa_que_come_and_invest focus = dsa_que_take_the_company }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 0.3 has_government = neutrality }
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_ideas = dsa_que_electricity_commission_spirit
+			dsa_que_lose_one = yes
+		}
+	}
+
+	focus = {
+		id = dsa_que_take_the_company
+		icon = GFX_focus_generic_expropriate_industrialist
+		x = 39
+		y = 8
+		cost = 10
+		prerequisite = { focus = dsa_que_the_lapointe_report }
+		mutually_exclusive = { focus = dsa_que_come_and_invest focus = dsa_que_the_electricity_commission }
+		available = {
+			date > 1936.9.1
+			NOT = { has_country_flag = dsa_que_programme_dropped }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 3
+			modifier = { factor = 0 dsa_que_knife_edge = yes }
+			modifier = { factor = 3 has_country_flag = dsa_que_gouin_governs }
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_ideas = dsa_que_hydro_spirit
+			add_political_power = -75
+			add_stability = -0.03
+			dsa_que_lose_four = yes
+			hidden_effect = { set_country_flag = dsa_que_trusts_beaten }
+			if = { limit = { has_idea = dsa_que_trusts_spirit } remove_ideas = dsa_que_trusts_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_que_come_and_invest
+		icon = GFX_focus_generic_american_investments
+		x = 41
+		y = 8
+		cost = 10
+		prerequisite = { focus = dsa_que_the_lapointe_report }
+		mutually_exclusive = { focus = dsa_que_take_the_company focus = dsa_que_the_electricity_commission }
+		available = {
+			NOT = { has_government = communism }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 0.6
+			modifier = { factor = 5 has_government = neutrality }
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_ideas = dsa_que_trusts_welcome_spirit
+			add_popularity = { ideology = communism popularity = 0.03 }
+			1226 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_que_beauharnois
+		icon = GFX_focus_generic_hydroelectric_energy
+		x = 36
+		y = 9
+		cost = 10
+		prerequisite = { focus = dsa_que_the_electricity_commission focus = dsa_que_take_the_company focus = dsa_que_come_and_invest }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			1226 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_que_arvida
+		icon = GFX_focus_generic_aluminum
+		x = 34
+		y = 10
+		cost = 10
+		prerequisite = { focus = dsa_que_beauharnois }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			863 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_resource = { type = aluminium amount = 8 }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_que_the_mauricie_mills
+		icon = GFX_focus_generic_industry_1
+		x = 36
+		y = 10
+		cost = 10
+		prerequisite = { focus = dsa_que_beauharnois }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			1228 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_que_gold_at_rouyn
+		icon = GFX_focus_generic_expand_gold_mining
+		x = 38
+		y = 10
+		cost = 10
+		prerequisite = { focus = dsa_que_beauharnois }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_cic = 1500
+			add_political_power = 25
+			862 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = dsa_que_newsprint
+		icon = GFX_focus_generic_printing_press
+		x = 36
+		y = 11
+		cost = 10
+		prerequisite = { focus = dsa_que_the_mauricie_mills }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_ideas = dsa_que_newsprint_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_que_the_chrome_of_the_townships
+		icon = GFX_focus_generic_chromium
+		x = 38
+		y = 11
+		cost = 10
+		prerequisite = { focus = dsa_que_gold_at_rouyn }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			468 = {
+				add_resource = { type = chromium amount = 4 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_que_three_universities
+		icon = GFX_focus_generic_university_1
+		x = 36
+		y = 12
+		cost = 10
+		prerequisite = { focus = dsa_que_newsprint }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 6
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = dsa_que_canadian_vickers
+		icon = GFX_focus_generic_aircraft_production
+		x = 41
+		y = 9
+		cost = 10
+		prerequisite = { focus = dsa_que_the_electricity_commission focus = dsa_que_take_the_company focus = dsa_que_come_and_invest }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			1226 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_que_the_norseman
+		icon = GFX_focus_generic_air_research_boost
+		x = 40
+		y = 10
+		cost = 10
+		prerequisite = { focus = dsa_que_canadian_vickers }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			air_experience = 25
+			add_tech_bonus = { name = dsa_que_the_norseman bonus = 1.0 uses = 1 category = light_air }
+		}
+	}
+
+	focus = {
+		id = dsa_que_the_dominion_arsenal
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 42
+		y = 10
+		cost = 10
+		prerequisite = { focus = dsa_que_canadian_vickers }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_ideas = dsa_que_dominion_arsenal_spirit
+			1227 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_que_the_davie_yard
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 42
+		y = 11
+		cost = 10
+		prerequisite = { focus = dsa_que_the_dominion_arsenal }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			1227 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_que_bread_in_montreal
+		icon = GFX_focus_generic_welfare
+		x = 48
+		y = 7
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_stability = 0.03
+			add_political_power = -25
+			dsa_ca_strengthen_relief = yes
+		}
+	}
+
+	focus = {
+		id = dsa_que_carry_the_citys_debt
+		icon = GFX_goal_generic_consumer_goods
+		x = 45
+		y = 8
+		cost = 10
+		prerequisite = { focus = dsa_que_bread_in_montreal }
+		mutually_exclusive = { focus = dsa_que_let_the_city_tax }
+		bypass = {
+			has_idea = dsa_que_montreal_settled_spirit
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 3
+			modifier = { factor = 0.2 dsa_que_knife_edge = yes }
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			if = { limit = { has_idea = dsa_que_montreal_sinks_spirit } remove_ideas = dsa_que_montreal_sinks_spirit }
+			add_ideas = dsa_que_montreal_settled_spirit
+			add_political_power = -50
+			dsa_que_lose_two = yes
+			hidden_effect = { clr_country_flag = dsa_que_montreal_aggrieved }
+		}
+	}
+
+	focus = {
+		id = dsa_que_let_the_city_tax
+		icon = GFX_focus_generic_currency_reforms
+		x = 47
+		y = 8
+		cost = 10
+		prerequisite = { focus = dsa_que_bread_in_montreal }
+		mutually_exclusive = { focus = dsa_que_carry_the_citys_debt }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 3
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_political_power = 50
+			add_stability = -0.03
+		}
+	}
+
+	focus = {
+		id = dsa_que_the_botanical_garden
+		icon = GFX_focus_generic_farmland
+		x = 45
+		y = 9
+		cost = 10
+		prerequisite = { focus = dsa_que_carry_the_citys_debt focus = dsa_que_let_the_city_tax }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 3
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_stability = 0.03
+			add_tech_bonus = { name = dsa_que_the_botanical_garden bonus = 0.5 uses = 1 category = industry }
+			dsa_ca_strengthen_works = yes
+		}
+	}
+
+	focus = {
+		id = dsa_que_the_hospital_boards
+		icon = GFX_focus_generic_bad_medical
+		x = 47
+		y = 9
+		cost = 10
+		prerequisite = { focus = dsa_que_carry_the_citys_debt focus = dsa_que_let_the_city_tax }
+		available = {
+			OR = { has_government = democratic has_government = neutrality }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_political_power = 25
+			hidden_effect = { country_event = { id = dsa_que.20 days = 20 } }
+		}
+	}
+
+	focus = {
+		id = dsa_que_the_road_to_abitibi
+		icon = GFX_focus_generic_land_reclamation
+		x = 50
+		y = 8
+		cost = 10
+		prerequisite = { focus = dsa_que_bread_in_montreal }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			add_political_power = 25
+			dsa_ca_strengthen_primary = yes
+		}
+	}
+
+	focus = {
+		id = dsa_que_ask_before_surveying
+		icon = GFX_focus_AST_department_of_aboriginal_affairs
+		x = 49
+		y = 9
+		cost = 12
+		prerequisite = { focus = dsa_que_the_road_to_abitibi }
+		mutually_exclusive = { focus = dsa_que_survey_first }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 0.2 dsa_que_knife_edge = yes }
+		}
+		completion_reward = {
+			add_ideas = dsa_que_clay_belt_spirit
+			add_political_power = -50
+			dsa_que_lose_one = yes
+		}
+	}
+
+	focus = {
+		id = dsa_que_survey_first
+		icon = GFX_focus_generic_annex_country_2
+		x = 51
+		y = 9
+		cost = 7
+		prerequisite = { focus = dsa_que_the_road_to_abitibi }
+		mutually_exclusive = { focus = dsa_que_ask_before_surveying }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			add_ideas = dsa_que_clay_belt_taken_spirit
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_que_the_new_parishes
+		icon = GFX_focus_generic_low_cost_housing
+		x = 50
+		y = 10
+		cost = 10
+		prerequisite = { focus = dsa_que_ask_before_surveying focus = dsa_que_survey_first }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			862 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			add_manpower = 4000
+			dsa_ca_strengthen_primary = yes
+		}
+	}
+
+	focus = {
+		id = dsa_que_the_twenty_fourth_of_june
+		icon = GFX_focus_generic_blue_flags
+		x = 46
+		y = 10
+		cost = 10
+		prerequisite = { focus = dsa_que_the_botanical_garden focus = dsa_que_the_hospital_boards }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_stability = 0.05
+			add_war_support = 0.03
+		}
+	}
+
+	focus = {
+		id = dsa_que_the_twenty_second
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 49
+		y = 0
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 8
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			army_experience = 15
+			add_manpower = 1000
+			add_war_support = 0.03
+		}
+	}
+
+	focus = {
+		id = dsa_que_orders_in_french
+		icon = GFX_focus_generic_military_academy
+		x = 48
+		y = 1
+		cost = 12
+		prerequisite = { focus = dsa_que_the_twenty_second }
+		mutually_exclusive = { focus = dsa_que_two_languages }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_ideas = dsa_que_language_of_command_spirit
+			add_stability = -0.03
+			add_command_power = -20
+		}
+	}
+
+	focus = {
+		id = dsa_que_two_languages
+		icon = GFX_focus_generic_soldier_salute
+		x = 50
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_que_the_twenty_second }
+		mutually_exclusive = { focus = dsa_que_orders_in_french }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 3
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_ideas = dsa_que_both_languages_spirit
+			add_political_power = -25
+		}
+	}
+
+	focus = {
+		id = dsa_que_a_cable_to_colonel_vanier
+		icon = GFX_focus_generic_phone
+		x = 46
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_que_orders_in_french focus = dsa_que_two_languages }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			dsa_que_georges_vanier_arrives = yes
+			army_experience = 10
+			add_political_power = -25
+		}
+	}
+
+	focus = {
+		id = dsa_que_the_citadel
+		icon = GFX_goal_generic_fortify_city
+		x = 48
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_que_orders_in_french focus = dsa_que_two_languages }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_ideas = dsa_que_citadel_spirit
+			1227 = {
+				add_building_construction = { type = bunker level = 2 province = 12149 instant_build = yes }
+				add_building_construction = { type = coastal_bunker level = 2 province = 12149 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_que_tanks_at_trois_rivieres
+		icon = GFX_focus_generic_tankette
+		x = 50
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_que_orders_in_french focus = dsa_que_two_languages }
+		available = {
+			date > 1936.12.15
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_tech_bonus = { name = dsa_que_tanks_at_trois_rivieres bonus = 1.0 uses = 1 category = armor }
+		}
+	}
+
+	focus = {
+		id = dsa_que_volunteers_only
+		icon = GFX_focus_generic_happy_cheer
+		x = 46
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_que_a_cable_to_colonel_vanier focus = dsa_que_the_citadel }
+		mutually_exclusive = { focus = dsa_que_a_law_of_service }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			add_ideas = dsa_que_no_conscription_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_que_a_law_of_service
+		icon = GFX_focus_generic_manpower
+		x = 48
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_que_a_cable_to_colonel_vanier focus = dsa_que_the_citadel }
+		mutually_exclusive = { focus = dsa_que_volunteers_only }
+		available = {
+			date > 1937.6.1
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			base = 0.5
+			modifier = { factor = 6 has_war = yes }
+			modifier = { factor = 0.2 dsa_que_knife_edge = yes }
+		}
+		completion_reward = {
+			add_ideas = limited_conscription
+			add_stability = -0.10
+			dsa_que_lose_four = yes
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = dsa_que_letters_across_the_line
+		icon = GFX_goal_generic_improve_relations
+		x = 29
+		y = 11
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			add_political_power = 25
+			add_ideas = dsa_que_external_office_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_que_coal_for_newsprint
+		icon = GFX_focus_generic_coal_mining
+		x = 26
+		y = 12
+		cost = 10
+		prerequisite = { focus = dsa_que_letters_across_the_line }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			custom_effect_tooltip = dsa_que_tt_neighbor_decides
+			add_political_power = 25
+			if = {
+				limit = { country_exists = NYK }
+				NYK = { country_event = { id = dsa_que.56 days = 4 } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_que_a_letter_from_lowell
+		icon = GFX_focus_generic_immigration
+		x = 28
+		y = 12
+		cost = 10
+		prerequisite = { focus = dsa_que_letters_across_the_line }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			add_political_power = 25
+			hidden_effect = { country_event = { id = dsa_que.21 days = 14 } }
+		}
+	}
+
+	focus = {
+		id = dsa_que_the_labrador_offer
+		icon = GFX_goal_generic_more_territorial_claims
+		x = 30
+		y = 12
+		cost = 10
+		prerequisite = { focus = dsa_que_letters_across_the_line }
+		available = {
+			date > 1937.1.1
+			NOT = { has_country_flag = dsa_que_labrador_line_accepted }
+			NOT = { has_war_with = NFL }
+		}
+		bypass = {
+			NOT = { country_exists = NFL }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			custom_effect_tooltip = dsa_que_tt_neighbor_decides
+			add_political_power = -50
+			if = {
+				limit = { country_exists = NFL }
+				NFL = { country_event = { id = dsa_que.40 days = 7 } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_que_wheat_through_montreal
+		icon = GFX_focus_generic_merchant_fleet
+		x = 27
+		y = 13
+		cost = 10
+		prerequisite = { focus = dsa_que_coal_for_newsprint focus = dsa_que_a_letter_from_lowell }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			add_ideas = dsa_que_wheat_port_spirit
+		}
+	}
+
+}
