@@ -1,0 +1,975 @@
+# Events for Ontario (docs/design/ONT_tree.md section 6, citing docs/research/ca/ontario.md). FROM is the country that sent the
+# event. Anything that asks another country for something is an event of theirs, and their player decides.
+#   1-8    the quarterly cheque (sent by data/world/ONT.toml)
+#   10-15  dated: the premier comes home, the school tax bill, the impatient north, the judges, Oshawa, forty-four to ten
+#   16-17  the royal commission and the election, sent by focuses
+#   20-22  Quebec: the power contracts      23-25  New York: the seaway     26-28  Manitoba: the Kenora line
+#   29-31  Quebec: the two premiers         32-34  Michigan: two cities, one union
+#   38-39  Ottawa's streets, once Ontario has left
+#   40-44  buying and selling current       45     Christie Pits, on the fascist path
+
+namespace = "dsa_ont"
+
+[[on_action]]
+hook = "on_startup"
+effect = """
+if = {
+	limit = { country_exists = ONT }
+	ONT = {
+		country_event = { id = dsa_ont.10 days = 26 }
+		country_event = { id = dsa_ont.11 days = 99 }
+		country_event = { id = dsa_ont.12 days = 245 }
+		country_event = { id = dsa_ont.13 days = 324 }
+		country_event = { id = dsa_ont.14 days = 463 }
+		country_event = { id = dsa_ont.15 days = 1478 }
+	}
+}
+"""
+
+# ------------------------------------------------------------------------- the quarterly cheque ----
+
+[[event]]
+n = 1
+title = "The Quarterly Cheque"
+desc = "The Treasurer has come up the stairs with the federal share of the income tax. It is made out to the Receiver General, it is dated the last day of the quarter, and it is not signed. Ottawa needs it to keep eight other provinces on their feet. We could use it here. He would like to know before the bank closes."
+picture = "GFX_report_event_generic_read_write"
+trigger = "is_subject_of = CAN"
+
+[[event.option]]
+name = "Sign it. All of it."
+ai_chance = """
+base = 60
+modifier = { factor = 2 has_country_flag = dsa_ont_pays_bills }
+modifier = { factor = 1.5 has_government = democratic }
+modifier = { factor = 0.4 has_country_flag = dsa_ont_bargains }
+modifier = { factor = 0.2 has_country_flag = dsa_ont_keeps_tax }
+modifier = { factor = 10 check_variable = { dsa_ont_withheld > 3 } }
+"""
+effect = "dsa_ont_remit = yes"
+
+[[event.option]]
+name = "Send half, and a letter about the other half."
+ai_chance = """
+base = 35
+modifier = { factor = 3 has_country_flag = dsa_ont_bargains }
+modifier = { factor = 0.4 check_variable = { dsa_ont_bargained > 1 } }
+modifier = { factor = 0.2 has_country_flag = dsa_ont_pays_bills }
+"""
+effect = "country_event = { id = dsa_ont.2 }"
+
+[[event.option]]
+name = "Put it back in the drawer."
+trigger = "NOT = { has_country_flag = dsa_ont_pays_bills }"
+ai_chance = """
+base = 3
+modifier = { add = 80 has_country_flag = dsa_ont_keeps_tax }
+modifier = { factor = 3 has_government = neutrality }
+modifier = { factor = 0.1 check_variable = { dsa_ont_withheld > 3 } }
+"""
+effect = "dsa_ont_withhold = yes"
+
+[[event]]
+n = 2
+title = "The Letter About the Other Half"
+desc = "Half a cheque says that we are partners. The letter says what the other half costs. The deputy minister recommends asking for one thing only, since a list would be mistaken for a grievance."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Leave to sell power across the river."
+ai_chance = 30
+effect = """
+custom_effect_tooltip = dsa_ont_tt_ask_power
+hidden_effect = { clr_country_flag = dsa_ont_asks_mines clr_country_flag = dsa_ont_asks_relief set_country_flag = dsa_ont_asks_power }
+dsa_ont_send_half = yes
+"""
+
+[[event.option]]
+name = "The tax on the mines."
+ai_chance = 35
+effect = """
+custom_effect_tooltip = dsa_ont_tt_ask_mines
+hidden_effect = { clr_country_flag = dsa_ont_asks_power clr_country_flag = dsa_ont_asks_relief set_country_flag = dsa_ont_asks_mines }
+dsa_ont_send_half = yes
+"""
+
+[[event.option]]
+name = "A larger federal share of relief."
+ai_chance = """
+base = 35
+modifier = { factor = 2 has_stability < 0.45 }
+"""
+effect = """
+custom_effect_tooltip = dsa_ont_tt_ask_relief
+hidden_effect = { clr_country_flag = dsa_ont_asks_power clr_country_flag = dsa_ont_asks_mines set_country_flag = dsa_ont_asks_relief }
+dsa_ont_send_half = yes
+"""
+
+[[event]]
+n = 3
+title = "Toronto Has Sent Half"
+desc = "The envelope from Queen's Park held a cheque for half the usual amount and a letter four pages long. The letter begins by praising Confederation. It ends by naming the price of the rest. The Finance Department points out that half is more than we would get by arguing."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Give the premier what he asks."
+trigger = "ONT = { exists = yes }"
+ai_chance = """
+base = 60
+modifier = { factor = 0.5 ONT = { check_variable = { dsa_ont_bargained > 1 } } }
+modifier = { factor = 0.4 ONT = { check_variable = { dsa_ont_bargained > 3 } } }
+modifier = { factor = 1.5 ONT = { has_country_flag = dsa_ont_bargains } }
+modifier = { factor = 1.5 check_variable = { dsa_ca_gold < 60 } }
+"""
+effect = """
+add_political_power = -25
+ONT = { country_event = { id = dsa_ont.4 days = 2 } }
+"""
+
+[[event.option]]
+name = "Thank him for the half."
+ai_chance = 40
+effect = """
+add_political_power = 10
+if = { limit = { country_exists = ONT } ONT = { country_event = { id = dsa_ont.5 days = 2 } } }
+"""
+
+[[event]]
+n = 4
+title = "Ottawa Gives Way"
+desc = "The reply is short, which in Ottawa is a sign of feeling. We may have what we asked for, for the time being and without prejudice. The other premiers will read about it in the morning papers, and at least three of them will ask why nobody told them that this was allowed."
+picture = "GFX_report_event_generic_handshake"
+
+[[event.option]]
+name = "Start selling."
+trigger = "has_country_flag = dsa_ont_asks_power"
+effect = """
+add_cic = 300
+if = { limit = { has_country_flag = dsa_ont_bargains } add_political_power = 30 }
+clr_country_flag = dsa_ont_asks_power
+"""
+
+[[event.option]]
+name = "Tell the Minister of Mines he may collect it."
+trigger = "has_country_flag = dsa_ont_asks_mines"
+effect = """
+add_political_power = 50
+if = { limit = { has_country_flag = dsa_ont_bargains } add_political_power = 30 }
+clr_country_flag = dsa_ont_asks_mines
+"""
+
+[[event.option]]
+name = "Get it to the towns by Monday."
+trigger = "has_country_flag = dsa_ont_asks_relief"
+effect = """
+add_stability = 0.04
+if = { limit = { has_country_flag = dsa_ont_bargains } add_political_power = 30 }
+clr_country_flag = dsa_ont_asks_relief
+"""
+
+[[event.option]]
+name = "Good."
+trigger = "NOT = { has_country_flag = dsa_ont_asks_power } NOT = { has_country_flag = dsa_ont_asks_mines } NOT = { has_country_flag = dsa_ont_asks_relief }"
+effect = "add_political_power = 25"
+
+[[event]]
+n = 5
+title = "Ottawa Thanks Us for the Half"
+desc = "The Prime Minister was glad to receive the cheque and read the letter with interest. He has referred the letter. He does not say to whom."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Referred!"
+ai_chance = 50
+effect = """
+add_political_power = 20
+dsa_ca_lower_standing = yes
+"""
+
+[[event.option]]
+name = "We still have the other half."
+ai_chance = 50
+effect = "add_cic = 75"
+
+[[event]]
+n = 6
+title = "The Cheque That Did Not Come"
+desc = "On the last day of the quarter a clerk was sent to meet the Toronto train, as usual, and came back without anything. Ontario is keeping its income tax. Three million dollars a month has to be found from the vault instead, and the vault has a floor."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Say nothing in public, and write to them again."
+ai_chance = 55
+effect = "add_political_power = -15"
+
+[[event.option]]
+name = "Then the federal orders can go to Montreal."
+trigger = "ONT = { exists = yes }"
+ai_chance = 45
+effect = """
+add_stability = -0.02
+ONT = { add_timed_idea = { idea = dsa_ont_orders_elsewhere_spirit days = 180 } }
+"""
+
+[[event]]
+n = 7
+title = "The Orders Stop Coming"
+desc = "One plow works has sold eleven plows this spring. The car plants have fields full of cars. Nobody in the other provinces has announced a boycott; they have no money, and they remember who has it. A delegation of manufacturers, who cheered when we kept the income tax, is waiting downstairs to explain the tariff to us."
+picture = "GFX_report_event_generic_factory"
+trigger = "is_subject_of = CAN has_country_flag = dsa_ont_withholds"
+
+[[event.option]]
+name = "Send the cheque. All of it, by the night train."
+trigger = "NOT = { has_country_flag = dsa_ont_keeps_tax }"
+ai_chance = 60
+effect = """
+add_political_power = -25
+clr_country_flag = dsa_ont_standing_order
+dsa_ont_remit = yes
+"""
+
+[[event.option]]
+name = "Swallow it, and send the cheque anyway."
+trigger = "has_country_flag = dsa_ont_keeps_tax"
+ai_chance = 30
+effect = """
+add_political_power = -75
+clr_country_flag = dsa_ont_standing_order
+dsa_ont_remit = yes
+"""
+
+[[event.option]]
+name = "Tell them to find other customers."
+ai_chance = 40
+effect = """
+custom_effect_tooltip = dsa_ont_tt_find_customers
+add_stability = -0.03
+"""
+
+[[event]]
+n = 8
+title = "A Cheque from Queen's Park"
+desc = "It came by ordinary mail, made out to the province and signed by the premier of Ontario. There was no speech with it and no conditions. The relief offices will stay open until spring. The older members of the House are looking for the catch."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Write back and say thank you."
+effect = "add_stability = 0.03"
+
+# ------------------------------------------------------------------------- dated ----
+
+# Late January 1936 (dossier sections 5 and 6; source 1). In November Hepburn had told the press that he meant to retire.
+[[event]]
+n = 10
+title = "The Premier Comes Home"
+desc = "Mitchell Hepburn stepped off the Florida train brown, thinner and in good voice. In November he told the reporters that he was finished with politics after one more session: fatigue, he said, and worry. They have come to the station to ask whether he meant it. Harry Nixon, the second man in the cabinet, is standing a little to one side."
+picture = "GFX_report_event_generic_train"
+trigger = "has_government = democratic"
+
+[[event.option]]
+name = "He has never felt better, and they may print that."
+ai_chance = 95
+effect = """
+add_political_power = 50
+add_stability = -0.02
+"""
+
+[[event.option]]
+name = "Let him go home to his onions. Harry Nixon can have the chair."
+ai_chance = 5
+effect = """
+custom_effect_tooltip = dsa_ont_tt_hepburn_retires
+add_stability = 0.05
+hidden_effect = {
+	set_country_flag = dsa_ont_hepburn_retired
+	retire_character = dsa_ont_harry_nixon
+	dsa_ont_harry_nixon_premier_arrives = yes
+}
+promote_character = dsa_ont_harry_nixon_premier
+"""
+
+# 9 April 1936 (section 5, Schools; source 1).
+[[event]]
+n = 11
+title = "Five in the Morning"
+desc = "The House has been sitting all night over who gets the school tax on companies. A Catholic school can claim almost none of it, because a company has no church. The bill would let it claim a share. The galleries are full of men from the Orange lodges who have not gone home either, and there is a by-election coming in Hastings East."
+picture = "GFX_report_event_generic_parliament"
+trigger = "NOT = { has_government = fascism }"
+
+[[event.option]]
+name = "Call the vote. Pass it."
+ai_chance = 70
+effect = """
+add_political_power = -25
+add_stability = -0.03
+set_country_flag = dsa_ont_schools_passed
+custom_effect_tooltip = dsa_ont_tt_schools_passed
+add_popularity = { ideology = democratic popularity = 0.03 }
+"""
+
+[[event.option]]
+name = "Amend it until nobody can object to it."
+ai_chance = 20
+effect = "add_political_power = 15"
+
+[[event.option]]
+name = "Drop it, and send everyone to bed."
+ai_chance = 10
+effect = """
+add_political_power = 40
+add_popularity = { ideology = democratic popularity = -0.03 }
+"""
+
+# 2 September 1936, the Globe's editorial (Breakaway: Northern Ontario; source 31).
+[[event]]
+n = 12
+title = "The Impatient North"
+desc = "The Liberals of Michipicoten, our own party, want a plebiscite on making the north a province. The Globe has written an editorial about it called 'The impatient North', and thinks they only want to be noticed. A new province would normally apply to Canada. With Canada suspended, nobody can tell them which door to knock on."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Notice them. Send Peter Heenan up the line with a budget."
+ai_chance = 55
+effect = """
+add_political_power = -40
+682 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+add_stability = 0.02
+"""
+
+[[event.option]]
+name = "Refer it to the Department of Lands and Forests."
+ai_chance = 35
+effect = "add_stability = -0.02"
+
+[[event.option]]
+name = "The north is Ontario. There will be no vote."
+ai_chance = 10
+effect = """
+add_political_power = 25
+add_stability = -0.05
+set_country_flag = dsa_ont_north_refused
+custom_effect_tooltip = dsa_ont_tt_north_remembers
+"""
+
+# The Court of Appeal on the Power Commission Act, reported 20 November 1936 (section 3, Power; sources 1, 47).
+[[event]]
+n = 13
+title = "The Judges on the Power Act"
+desc = "The Court of Appeal has struck down the act that voided the Quebec contracts, by three judges to two. A contract, it turns out, is a contract. The power companies' lawyers have taken a floor at the hotel. Hydro's engineers, asked for their opinion of the law, said that they would be short of current by Christmas."
+picture = "GFX_report_event_generic_parliament"
+trigger = "OR = { has_idea = dsa_ont_void_contracts_spirit has_idea = dsa_ont_niagara_alone_spirit }"
+
+[[event.option]]
+name = "Settle, at a lower price than the paper says."
+ai_chance = 70
+effect = """
+add_political_power = -60
+dsa_ont_settle_power = yes
+"""
+
+[[event.option]]
+name = "Pass the act again, with different adjectives."
+ai_chance = 30
+effect = """
+add_political_power = 25
+add_stability = -0.05
+if = {
+	limit = { has_idea = dsa_ont_void_contracts_spirit }
+	swap_ideas = { remove_idea = dsa_ont_void_contracts_spirit add_idea = dsa_ont_niagara_alone_spirit }
+}
+"""
+
+# 8 April 1937 (section 6, Oshawa 1937; sources 1, 20, 21).
+[[event]]
+n = 14
+title = "Oshawa"
+desc = "More than four thousand General Motors workers have walked out at Oshawa. They want eight hours, seniority and a union, and the union they have picked is the American one, the CIO. The picket line is orderly and there is hockey on the radio. The mine owners have telephoned from the north. They are not worried about cars. They are worried about who is next."
+picture = "GFX_report_event_generic_strike"
+trigger = "NOT = { has_idea = dsa_ont_union_recognized_spirit } NOT = { has_government = fascism } NOT = { has_government = communism }"
+
+[[event.option]]
+name = "Swear in our own police. No CIO in Ontario."
+trigger = "has_country_flag = dsa_ont_hepburn_retired"
+ai_chance = 15
+effect = """
+add_political_power = 40
+add_stability = -0.05
+dsa_ont_dismiss_croll_and_roebuck = yes
+if = { limit = { NOT = { has_idea = dsa_ont_hussars_spirit } } add_ideas = dsa_ont_hussars_spirit }
+"""
+
+[[event.option]]
+name = "They will not get their paws on the mines. Swear in the constables."
+trigger = "NOT = { has_country_flag = dsa_ont_hepburn_retired }"
+ai_chance = 60
+effect = """
+add_political_power = 60
+add_stability = -0.05
+dsa_ont_dismiss_croll_and_roebuck = yes
+if = { limit = { NOT = { has_idea = dsa_ont_hussars_spirit } } add_ideas = dsa_ont_hussars_spirit }
+"""
+
+[[event.option]]
+name = "Ask the Prime Minister for the Mounted Police."
+trigger = "is_subject_of = CAN"
+ai_chance = 15
+effect = """
+custom_effect_tooltip = dsa_ont_tt_a_few_mounties
+add_political_power = -25
+add_stability = -0.02
+dsa_ca_lower_standing = yes
+"""
+
+[[event.option]]
+name = "Croll is right. Let them sign with whom they like."
+ai_chance = 20
+effect = """
+add_political_power = -50
+add_popularity = { ideology = neutrality popularity = 0.05 }
+add_ideas = dsa_ont_union_recognized_spirit
+"""
+
+# 18 January 1940 (section 6; source 1).
+[[event]]
+n = 15
+title = "Forty-Four to Ten"
+desc = "The premier rose without notice and moved that the House regret the feeble way in which Ottawa is conducting the war. It carried by forty-four to ten. The government benches are Liberal, and so is the Prime Minister. Several members voted, sat down, and then asked their neighbors what they had done."
+picture = "GFX_report_event_generic_parliament"
+trigger = "is_subject_of = CAN CAN = { has_war = yes } has_government = democratic"
+
+[[event.option]]
+name = "Let it stand. Somebody had to say it."
+ai_chance = 70
+effect = """
+add_political_power = 50
+add_war_support = 0.05
+dsa_ca_lower_standing = yes
+"""
+
+[[event.option]]
+name = "Strike it from the record, and offer another battalion."
+ai_chance = 30
+effect = """
+add_political_power = -25
+add_manpower = 5000
+dsa_ca_raise_standing = yes
+"""
+
+# ------------------------------------------------------------------------- sent by focuses ----
+
+# The commission was appointed in August 1937; Hepburn attacked it in 1938 (section 6; source 1).
+[[event]]
+n = 16
+title = "The Commissioners Would Like to Hear From Us"
+desc = "The royal commission on who pays for Canada has reached Toronto with eleven trunks of evidence, much of it about us. It would be useful to it to know why one province should carry the rest. It would be useful to us to have it in writing. The commissioners have been offered a room with a view of the parking lot."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Testify. Open the books and let them add it up."
+ai_chance = """
+base = 50
+modifier = { factor = 2 has_country_flag = dsa_ont_pays_bills }
+modifier = { factor = 0.4 has_country_flag = dsa_ont_keeps_tax }
+"""
+effect = """
+add_stability = 0.05
+dsa_ca_raise_standing = yes
+"""
+
+[[event.option]]
+name = "Read them one page, beginning with 'No'."
+ai_chance = 50
+effect = """
+add_political_power = 75
+dsa_ca_lower_standing = yes
+add_popularity = { ideology = neutrality popularity = 0.03 }
+"""
+
+# Hepburn was re-elected on 6 October 1937 (section 6; source 1).
+[[event]]
+n = 17
+title = "Ontario Votes"
+desc = "Every hall in the province has been booked for a month. The premier has spoken in most of them, sometimes to the same hecklers. There is time for one more speech before the polls open, and it can only be about one thing."
+picture = "GFX_report_event_election_vote"
+
+[[event.option]]
+name = "On what the government has done."
+ai_chance = 50
+effect = """
+add_stability = 0.05
+add_popularity = { ideology = democratic popularity = 0.05 }
+"""
+
+[[event.option]]
+name = "On the Prime Minister."
+trigger = "is_subject_of = CAN"
+ai_chance = 30
+effect = """
+add_political_power = 100
+dsa_ca_lower_standing = yes
+"""
+
+[[event.option]]
+name = "On the relief lines, where nobody else has gone to speak."
+ai_chance = 20
+effect = """
+add_political_power = -25
+add_popularity = { ideology = democratic popularity = 0.08 }
+dsa_ca_strengthen_relief = yes
+"""
+
+# ------------------------------------------------------------------------- the power contracts: Quebec ----
+
+[[event]]
+n = 20
+title = "Ontario Would Like to Pay"
+desc = "In April 1935 Ontario declared its contracts with four of our power companies void, after a sitting of twenty-six hours. It now writes to say that it would like some of the electricity after all. It offers to sign again at a lower price. It regrets nothing, but the letter was sent by registered mail."
+picture = "GFX_report_event_generic_sign_treaty3"
+
+[[event.option]]
+name = "Take the lower price. Water spilled is water lost."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 65
+modifier = { factor = 0 has_war_with = FROM }
+"""
+effect = """
+add_cic = 400
+add_opinion_modifier = { target = FROM modifier = dsa_ont_paid_for_power }
+FROM = { country_event = { id = dsa_ont.21 days = 1 } }
+"""
+
+[[event.option]]
+name = "The price is the price. It is in the contract."
+ai_chance = 35
+effect = """
+add_political_power = 40
+FROM = { country_event = { id = dsa_ont.22 days = 1 } }
+"""
+
+[[event]]
+n = 21
+title = "Quebec Signs"
+desc = "The current was switched on at four in the afternoon. The premier has called the new price a victory for the people of Ontario, and the power companies have called it a victory for contracts. The lights came on for both."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "Never mind who won. Is it on?"
+effect = """
+dsa_ont_settle_power = yes
+add_opinion_modifier = { target = QUE modifier = dsa_ont_paid_for_power }
+"""
+
+[[event]]
+n = 22
+title = "Quebec Has Read the Contract"
+desc = "Quebec's answer enclosed a copy of the contract with one paragraph underlined. We can pay what it says, or we can go without."
+picture = "GFX_report_event_generic_sign_treaty2"
+
+[[event.option]]
+name = "Pay what it says, and do not tell the newspapers."
+ai_chance = 70
+effect = """
+add_political_power = -75
+dsa_ont_settle_power = yes
+"""
+
+[[event.option]]
+name = "Then we go without."
+ai_chance = 30
+effect = """
+add_political_power = 25
+if = { limit = { NOT = { has_idea = dsa_ont_niagara_alone_spirit } } add_ideas = dsa_ont_niagara_alone_spirit }
+"""
+
+# ------------------------------------------------------------------------- the seaway: New York ----
+
+[[event]]
+n = 23
+title = "Ontario Has Changed Its Mind About the Seaway"
+desc = "Queen's Park has never liked the St Lawrence waterway. It wanted to sell power, and it did not trust the canal. It now proposes to build it with us: locks for the ships, a dam at the rapids, and the current split down the middle of the river. Albany's engineers have had the drawings ready since before the Union fell."
+picture = "GFX_report_event_generic_sign_treaty3"
+
+[[event.option]]
+name = "Sign before they change it back."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 75
+modifier = { factor = 0 has_war_with = FROM }
+"""
+effect = """
+dsa_fx_st_lawrence_settle = yes
+set_global_flag = { flag = dsa_fx_st_lawrence_settled value = 1 days = 1095 }
+add_stability = 0.02
+add_cic = 200
+add_opinion_modifier = { target = FROM modifier = dsa_ont_built_the_seaway }
+FROM = { country_event = { id = dsa_ont.24 days = 1 } }
+"""
+
+[[event.option]]
+name = "Not while the river can be had for less."
+ai_chance = 25
+effect = """
+add_political_power = 25
+FROM = { country_event = { id = dsa_ont.25 days = 1 } }
+"""
+
+[[event]]
+n = 24
+title = "Albany Signs"
+desc = "The first barge of cement went down to the rapids this morning. Montreal's grain shippers have protested, the railways have protested, and a farmer near Cornwall has asked what will become of his barn. The barn is a fair question."
+picture = "GFX_report_event_generic_construction_site"
+
+[[event.option]]
+name = "Pay the farmer first, and then the cement."
+effect = """
+1225 = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_opinion_modifier = { target = NYK modifier = dsa_ont_built_the_seaway }
+add_political_power = -25
+"""
+
+[[event]]
+n = 25
+title = "Albany Declines"
+desc = "New York thanks us for our interest and will consider the river in its own time. The rapids go on doing nothing at all, at great speed."
+picture = "GFX_report_event_generic_sign_treaty2"
+
+[[event.option]]
+name = "We never wanted a canal anyway."
+effect = "add_political_power = 25"
+
+# ------------------------------------------------------------------------- the Kenora line: Manitoba ----
+
+[[event]]
+n = 26
+title = "Ontario Writes About Kenora"
+desc = "In 1883 both provinces held elections in Kenora on the same day, and London gave it to Ontario the next year. The town itself asked to join us in 1911 and was not answered. Ontario now offers an agreement: a fixed rate for prairie wheat through the Lakehead and a joint commission for the Lake of the Woods, if the matter of Kenora is closed for good."
+picture = "GFX_report_event_generic_sign_treaty3"
+
+[[event.option]]
+name = "Wheat first. Close it."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 75
+modifier = { factor = 0 has_war_with = FROM }
+"""
+effect = """
+add_ideas = dsa_ont_grain_road_spirit
+add_opinion_modifier = { target = FROM modifier = dsa_ont_closed_kenora }
+FROM = { country_event = { id = dsa_ont.27 days = 1 } }
+"""
+
+[[event.option]]
+name = "Nobody has asked Kenora."
+ai_chance = 25
+effect = """
+add_political_power = 25
+FROM = { country_event = { id = dsa_ont.28 days = 1 } }
+"""
+
+[[event]]
+n = 27
+title = "The Grain Road Is Settled"
+desc = "The rate is fixed, the commission has a boat, and the first trains of the season are already past Kenora. The town was told by telegram. Its reply was civil, and mentioned 1911."
+picture = "GFX_report_event_generic_train"
+
+[[event.option]]
+name = "Send them a road, too."
+ai_chance = 60
+effect = """
+add_ideas = dsa_ont_grain_road_spirit
+add_opinion_modifier = { target = MNB modifier = dsa_ont_closed_kenora }
+add_political_power = -25
+682 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+"""
+
+[[event.option]]
+name = "Wheat is what we came for."
+ai_chance = 40
+effect = """
+add_ideas = dsa_ont_grain_road_spirit
+add_opinion_modifier = { target = MNB modifier = dsa_ont_closed_kenora }
+"""
+
+[[event]]
+n = 28
+title = "Manitoba Would Rather Ask Kenora"
+desc = "Winnipeg will not close the question without the people it is about, and says that we might try the same. The grain goes on moving at whatever the railways feel like charging."
+picture = "GFX_report_event_generic_sign_treaty2"
+
+[[event.option]]
+name = "Kenora has been asked quite enough questions."
+effect = "add_war_support = 0.02\nadd_political_power = 15"
+
+# ------------------------------------------------------------------------- the two premiers: Quebec ----
+
+[[event]]
+n = 29
+title = "A Telephone Call From Toronto"
+desc = "The premier of Ontario proposes that the two largest provinces answer Ottawa together from now on. No treaty, he says, and nothing on paper: only that when one of us refuses, so does the other. He was in excellent spirits. There was a piano playing behind him."
+picture = "GFX_report_event_generic_handshake"
+
+[[event.option]]
+name = "Two noes are harder to refer to a committee."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 50
+modifier = { factor = 2 has_government = neutrality }
+modifier = { factor = 0 has_war_with = FROM }
+"""
+effect = """
+add_timed_idea = { idea = dsa_ont_two_premiers_spirit days = 730 }
+if = { limit = { is_subject_of = CAN } dsa_ca_lower_standing = yes }
+add_opinion_modifier = { target = FROM modifier = dsa_ont_two_noes }
+FROM = { country_event = { id = dsa_ont.30 days = 1 } }
+"""
+
+[[event.option]]
+name = "Our quarrel with Ottawa is not his quarrel with Ottawa."
+ai_chance = 50
+effect = """
+add_political_power = 15
+FROM = { country_event = { id = dsa_ont.31 days = 1 } }
+"""
+
+[[event]]
+n = 30
+title = "The Two Premiers"
+desc = "Ottawa's letters to Toronto and Quebec now get the same answer on the same day. A federal minister has called it a plot. It is mostly long-distance telephone bills."
+picture = "GFX_report_event_generic_handshake"
+
+[[event.option]]
+name = "Charge them to Ottawa."
+effect = """
+add_timed_idea = { idea = dsa_ont_two_premiers_spirit days = 730 }
+if = { limit = { is_subject_of = CAN } dsa_ca_lower_standing = yes }
+add_opinion_modifier = { target = QUE modifier = dsa_ont_two_noes }
+"""
+
+[[event]]
+n = 31
+title = "Quebec Will Quarrel Alone"
+desc = "Quebec was charming about it. It has its own reasons for disliking Ottawa, some of them two hundred years old, and does not wish to have them mixed up with ours."
+picture = "GFX_report_event_generic_sign_treaty2"
+
+[[event.option]]
+name = "His loss."
+effect = "add_political_power = 25"
+
+# ------------------------------------------------------------------------- across the river: Michigan ----
+
+[[event]]
+n = 32
+title = "Two Cities, One Union"
+desc = "Half the men on the Windsor lines have a brother on the Detroit ones. Ontario proposes that a union card be good on both sides of the river, and that neither government send police to break a strike the other would have settled. The car companies have asked us to consider their feelings."
+picture = "GFX_report_event_worker_protests"
+
+[[event.option]]
+name = "Honor the card."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 40
+modifier = { factor = 2 has_government = communism }
+modifier = { factor = 1.5 has_government = democratic }
+modifier = { factor = 0 has_government = fascism }
+modifier = { factor = 0 has_war_with = FROM }
+"""
+effect = """
+add_stability = 0.03
+add_political_power = -25
+add_opinion_modifier = { target = FROM modifier = dsa_ont_one_union }
+FROM = { country_event = { id = dsa_ont.33 days = 1 } }
+"""
+
+[[event.option]]
+name = "The river is a border now."
+ai_chance = 50
+effect = """
+add_political_power = 25
+FROM = { country_event = { id = dsa_ont.34 days = 1 } }
+"""
+
+[[event]]
+n = 33
+title = "Good on Both Sides"
+desc = "The first man to use his card on the other side was a tool-and-die maker from East Windsor. He said that it felt like any other Monday, and that this was the point."
+picture = "GFX_report_event_generic_factory"
+
+[[event.option]]
+name = "Any other Monday will do."
+effect = """
+add_stability = 0.03
+add_opinion_modifier = { target = MCH modifier = dsa_ont_one_union }
+add_tech_bonus = { name = dsa_ont_across_the_river bonus = 0.5 uses = 1 category = motorized_equipment }
+"""
+
+[[event]]
+n = 34
+title = "The River Is a Border"
+desc = "Lansing will not have it. The brothers will go on meeting at supper, where nobody needs a treaty."
+picture = "GFX_report_event_generic_sign_treaty2"
+
+[[event.option]]
+name = "Ask again when the government changes."
+effect = "add_popularity = { ideology = democratic popularity = 0.02 }"
+
+# ------------------------------------------------------------------------- Ottawa's streets ----
+
+[[event]]
+n = 38
+title = "Whose Streets?"
+desc = "The government of Canada sits in Ottawa, and Ottawa is in Ontario. There was never a federal district. In law Parliament stands in an ordinary municipality with a mayor, and until last week the province above him was us. The Attorney General says that our claim is excellent. He also says that the King's representative lives there, and that he would not care to serve the papers himself."
+picture = "GFX_report_event_generic_read_write"
+trigger = "is_subject_of = no country_exists = CAN"
+
+[[event.option]]
+name = "Leave them the streets. They will need somewhere to stand."
+ai_chance = 60
+effect = """
+add_stability = 0.03
+CAN = { add_opinion_modifier = { target = ONT modifier = dsa_ont_left_the_streets } }
+"""
+
+[[event.option]]
+name = "Send Parliament Hill a bill for the water and the paving."
+ai_chance = 40
+effect = """
+add_political_power = 25
+CAN = { country_event = { id = dsa_ont.39 days = 3 } }
+"""
+
+[[event]]
+n = 39
+title = "A Bill for the Paving"
+desc = "Ontario has invoiced the federal government for water, sewers, street lighting and the upkeep of Wellington Street. It is itemized. The amount is reasonable, which is what makes it insulting."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Pay it. We do use the water."
+ai_chance = 60
+effect = """
+subtract_from_variable = { dsa_ca_gold = 2 }
+clamp_variable = { var = dsa_ca_gold min = 0 max = 400 }
+add_stability = 0.01
+if = { limit = { country_exists = ONT } ONT = { add_cic = 100 } }
+"""
+
+[[event.option]]
+name = "Frame it."
+ai_chance = 40
+effect = """
+add_political_power = 25
+if = { limit = { country_exists = ONT } add_opinion_modifier = { target = ONT modifier = dsa_ont_sent_us_a_bill } }
+"""
+
+# ------------------------------------------------------------------------- buying and selling current ----
+
+[[event]]
+n = 40
+title = "Ontario Is Short of Current"
+desc = "Hydro would like to buy one winter's electricity, paid by the month, and would prefer not to discuss 1935. Our reservoirs are full. So are our files."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Sell it to them. In advance."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 65
+modifier = { factor = 0 has_war_with = FROM }
+"""
+effect = """
+add_cic = 250
+FROM = { country_event = { id = dsa_ont.41 days = 1 } }
+"""
+
+[[event.option]]
+name = "Send them a box of candles."
+ai_chance = 35
+effect = """
+add_political_power = 25
+FROM = { country_event = { id = dsa_ont.44 days = 1 } }
+"""
+
+[[event]]
+n = 41
+title = "A Winter's Current"
+desc = "The lakeshore will have its lights at five o'clock. The invoice came first, and by hand."
+picture = "GFX_report_event_generic_construction_site"
+
+[[event.option]]
+name = "Pay it."
+effect = "add_timed_idea = { idea = dsa_ont_winter_current_spirit days = 365 }"
+
+[[event]]
+n = 42
+title = "Night Power From Ontario"
+desc = "The falls run all night on both banks, and Ontario has more than it can use after midnight. It offers the surplus to our mills by the year, at a price that somebody has worked out with a very sharp pencil."
+picture = "GFX_report_event_generic_factory"
+
+[[event.option]]
+name = "Buy it. The mills never close."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 65
+modifier = { factor = 0 has_war_with = FROM }
+"""
+effect = """
+add_political_power = -20
+add_timed_idea = { idea = dsa_ont_night_load_spirit days = 365 }
+FROM = { country_event = { id = dsa_ont.43 days = 1 } }
+"""
+
+[[event.option]]
+name = "We have our own side of the falls."
+ai_chance = 35
+effect = "FROM = { country_event = { id = dsa_ont.44 days = 1 } }"
+
+[[event]]
+n = 43
+title = "Buffalo Buys"
+desc = "The surplus goes across the gorge at midnight and the money comes back at the end of the month."
+picture = "GFX_report_event_generic_stock_traders"
+
+[[event.option]]
+name = "Money for water that has already gone by."
+effect = "add_cic = 350"
+
+[[event]]
+n = 44
+title = "No Sale"
+desc = "[From.GetNameDefCap] has declined, in a sentence and a half."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "We asked."
+effect = "add_political_power = 10"
+
+# ------------------------------------------------------------------------- the fascist path ----
+
+# The riot of 16 August 1933 is real (section 9; source 35). This second meeting is invented.
+[[event]]
+n = 45
+title = "Christie Pits, Again"
+desc = "In August 1933 some young men unrolled a swastika at a ball game in Christie Pits, and the Jewish and Italian boys who had been watching went over and took it away from them. It took six hours. Last night the committee held a parade in the same park, with permits and a band. The same neighborhood came out of its houses, and it had brought its uncles."
+picture = "GFX_report_event_generic_riot"
+trigger = "has_government = fascism"
+
+[[event.option]]
+name = "Call off the parade."
+ai_chance = 50
+effect = """
+add_political_power = -50
+add_popularity = { ideology = fascism popularity = -0.05 }
+"""
+
+[[event.option]]
+name = "Send the constables in behind the band."
+ai_chance = 50
+effect = """
+add_stability = -0.10
+add_political_power = -25
+add_manpower = -3000
+custom_effect_tooltip = dsa_ont_tt_people_leave
+"""
