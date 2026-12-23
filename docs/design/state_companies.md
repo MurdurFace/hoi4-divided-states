@@ -135,8 +135,8 @@ AI answers for itself.
 ## 3. Small states
 
 - **The slot is the leveller.** Every country gets the same number of companies, whatever its size, and exactly one home firm.
-- **A small firm's trait is narrow and useful at home:** cheaper support equipment, trucks that break down less, better coastal craft. A
-  giant's is broad. Neither is a bigger number.
+- **A small firm's trait is narrow and useful at home:** cheaper support equipment, trucks that break down less, better coastal craft. The
+  famous firms start a little ahead (section 5), and a home firm that has risen matches their research bonus.
 - **Poor states rise sooner.** For power tiers 4 and 5 the expansion's growth requirement is cut by a quarter, and without it three military factories are
   enough. This follows [standards.md](../standards.md) section 3: weaker states catch up faster and stop lower.
 - **Where there was no factory of any size** the home firm is the nearest true thing: a railway shop, a mine's foundry, a university workshop or a
@@ -152,17 +152,37 @@ AI answers for itself.
 
 ## 5. Balance
 
-- **Step one changes nothing.** The names are new and the numbers are not. It can ship alone.
+- **Step one changes almost nothing.** Local names carry the generic numbers. Only the base game's companies gain a little. It can ship alone.
 - **Step two** gives every country one more company and at most one more factory. That factory comes out of the budget for focus rewards in standards section
   3 (6 to 10 a game by tier), so it should be counted there. The 1.2.1 public works decisions already let small countries build one, so the two together
   need watching in an observer run.
-- **Giants are not stronger.** Boeing and Douglas get their names and the base game's pictures, but the generic numbers. Otherwise California starts with
-  three first-class aircraft firms and Mississippi with none.
+- **The base game's companies get a modest buff** (decided by the user). See below.
 - **Political power** is the real price without the expansion: 150 a firm, the same as an adviser. Small states will hire one or two, so the home firm
   should be the one worth hiring.
 - **Speed of growth.** The first size costs 700 funds, more after that. A production line earns a tenth of its daily output, so five factories at half
   efficiency earn under one a day. One finished technology earns 500 times its research cost. In practice firms will rise through research, in
   the late 1930s, and size 2 is a guess to be tuned.
+
+### The base game's companies
+
+The base game hardly favours them itself. Without the expansion its American design companies mostly give the same 15% research as the generic
+ones, and differ only in a specialist trait. With it, they use a more specialised tree, and some have their own first trait. So handing them out
+unchanged would barely be noticed. The proposal, with figures **to tune**:
+
+| | Generic or local firm | Base game company | Home firm, once risen |
+| --- | --- | --- | --- |
+| Without the expansion | 15% research, the generic trait | 20% research, its own specialist trait | 20% research, its better trait |
+| With the expansion | 5% research, the generic tree | 7.5% research, its own specialised tree | 7.5% research, the generic tree and its gold trait |
+
+- **Who gets it.** Sixteen American firms in nine states: North American, Lockheed, Douglas and Standard Oil (California); Chrysler, Ford and General
+  Motors (Michigan); Grumman and General Electric (New York); Electric Boat and Sikorsky (Connecticut); Newport News (Virginia); Baldwin
+  (Pennsylvania); Marmon-Herrington (Indiana); Boeing (Washington); Union Pacific (Nebraska). Canada's nine get the same once they are with their provinces.
+- **Smaller bonuses scale.** A firm the base game gives less than 15% (Sikorsky, Union Pacific) gains a third on its own figure, not a flat 5 points.
+- **Who does not.** The seven government bodies: Detroit Arsenal, Army Ordnance, the Tank Destroyer Board, and the four yards and arsenals that are already
+  installations with benefits of their own.
+- **Why it stays modest.** California has three famous aircraft firms, but without the expansion only one can be hired at a time. With it they can all work at
+  once, so that is the case to watch in the observer run.
+- **Indiana** has it both ways: Marmon-Herrington is a base game company and the home firm. It starts with the buff, and rising adds the gold trait only.
 
 ## 6. Size of the work
 
@@ -172,6 +192,7 @@ AI answers for itself.
 | `tools/companies.py` | Writes the ideas, organisations, names, event and checks, like the other generators |
 | Names (step one) | Text for the expansion, about 125 small ideas without it |
 | Home firms (step two) | 63: one trait, one improved twin and three or four sentences of event text each |
+| Base game companies | 16 American and nine Canadian: opened to the state that has the works, with the small buff |
 | Pictures | None needed. The game's generic company pictures and its own for the famous firms |
 | Canada | Move the nine firms from Ottawa to the provinces, and check the focuses that name them |
 | Tests | One start with the expansion, one without, one observer run for the AI and the new factories, and the standing multiplayer test |
@@ -193,7 +214,7 @@ whether the game's growth signal fires for a firm the AI runs.
 ## 8. Choices for the user
 
 1. **How far?** Names only; names and one home firm that can rise (**recommended**); or a written tree for every firm, which is several times the work.
-2. **The giants.** The same numbers as everyone (**recommended**), or their base game strengths, which favour California, Michigan and New York.
+2. **The giants. Decided:** the base game's companies get a modest buff, set out in section 5. The figures are still to tune.
 3. **The reward for rising.** A choice between a factory and a cheaper path (**recommended**), or only a better firm and no factory at all.
 4. **Ottawa's nine firms.** Move them to the provinces (**recommended**), or leave them with Ottawa as a claim it can no longer enforce.
 5. **Hard histories.** Use firms with ugly records and say so (**recommended**), or prefer clean ones where there is a choice.
