@@ -40,6 +40,7 @@ def units(entry: dict) -> list[tuple[str, str]]:
         out += [("Guard Artillery", an[i] if i < len(an) else "") for i in range((art + 1) // 2)]
     cn = entry.get("cavalry_names", [])
     out += [("Guard Cavalry", cn[i] if i < len(cn) else "") for i in range(cav)]
+    out += [("Guard Detachment", n) for n in entry.get("detachment_names", [])]
     if not out:
         out.append(("Guard Detachment", names[0] if names else ""))
     return out
@@ -72,7 +73,7 @@ def army(data: dict, tag: str, adj: str, spots: list[int], population: int) -> t
     s, templates = data["settings"], data["templates"]
     made = units(data["guard"][tag])
     m = data["militia"]
-    made += [(m["template"], f"{i + 1}. {adj} Militia") for i in range(militia(data, len(made), population))]
+    made += [(m["template"], f"{i + 1}. {adj} Militia") for i in range(data["guard"][tag].get("militia", militia(data, len(made), population)))]
     used = sorted({t for t, _ in made})
     blocks = "".join(f'division_template = {{\n\tname = "{t}"\n\tregiments = {{ {templates[t]["regiments"]} }}\n}}\n\n'
                      for t in used)
