@@ -203,7 +203,7 @@ def build(c, union_states: list[int]) -> None:
               f' {proclaim}_desc: "With the Compact behind us and the continent\'s consent, Washington declares the United States of America restored, with a claim to every state of the old Union."']
     # Admission by consent (docs/design/dynamics.md section 12.4). In the fourth 0.6 run Washington proclaimed in July
     # 1937 and sat at 100 legitimacy until 1954 with nothing to spend it on. Now, once proclaimed, it spends
-    # legitimacy to offer one state a year admission to the Union, and the state decides.
+    # legitimacy on conventions that ask states to enter the Union, and each state decides.
     same = " ".join(f"AND = {{ {FED} = {{ has_government = {i} }} has_government = {i} }}" for i in ("democratic", "fascism", "communism"))
     # Washington's own Member States (tools/washington.py) are eligible too: the ladder's last step.
     eligible = (f"{p}_is_state_nation = yes NOT = {{ tag = {FED} }} {p}_may_enter_union = yes OR = {{ is_subject = no is_subject_of = {FED} }} "
@@ -211,30 +211,35 @@ def build(c, union_states: list[int]) -> None:
                 f"OR = {{ AND = {{ is_in_faction_with = {FED} has_country_flag = {{ flag = {p}_compact_member days > {s['admit_member_days']} }} }} "
                 f"has_country_flag = {{ flag = {p}_recognises_washington days > {s['admit_recognised_days']} }} }} "
                 f"OR = {{ {same} AND = {{ {FED} = {{ NOT = {{ has_government = democratic }} }} has_government = neutrality }} }}")
-    admit = f"{p}_fed_offer_admission"
+    admit, seated = f"{p}_fed_offer_admission", f"{p}_convention_seated"
     # The offer is logged when made: in the second 0.8 run only a refusal was, and the legitimacy it cost looked like
-    # an unexplained drop.
-    offer = (f"country_event = {{ id = {p}_compact.3 days = 1 }} "
+    # an unexplained drop. The flag keeps one convention from asking the same state twice.
+    offer = (f"set_country_flag = {{ flag = {seated} value = 1 days = 5 }} country_event = {{ id = {p}_compact.3 days = 1 }} "
              f'log = "DSA-LOG [GetDateText] admission to the Union offered to [THIS.GetTag]"')
+    # Member States first, then those that mean to restore the Union, then anyone eligible.
+    fresh = f"{eligible} NOT = {{ has_country_flag = {seated} }}"
+    order = [f"is_subject_of = {FED}", "has_country_flag = dsa_agenda_restore", ""]
+    invite = "\n".join(
+        f"\t\t\t\t{'if' if n == 0 else 'else_if'} = {{ limit = {{ any_country = {{ {fresh} {who} }} }} "
+        f"random_country = {{ limit = {{ {fresh} {who} }} {offer} }} }}" for n, who in enumerate(order))
     dec += [f"\t{admit} = {{", "\t\ticon = generic_form_nation", f"\t\tallowed = {{ tag = {FED} }}",
             f"\t\tvisible = {{ has_country_flag = {p}_union_proclaimed }}",
             # Not under military rule (docs/design/FED.md section 10, question 3).
             f"\t\tavailable = {{ check_variable = {{ {legit} > {s['admit_threshold'] - 1} }} NOT = {{ has_country_flag = {p}_fed_military_rule }} "
             f"any_country = {{ {eligible} }} }}",
-            "\t\tcost = 25", "\t\tfire_only_once = no", f"\t\tdays_re_enable = {s['admit_cooldown']}",
+            f"\t\tcost = {s['admit_power']}", "\t\tfire_only_once = no", f"\t\tdays_re_enable = {s['admit_cooldown']}",
             "\t\tcomplete_effect = {",
             f"\t\t\tadd_to_variable = {{ var = {legit} value = -{s['admit_cost']} }}",
             f"\t\t\tclamp_variable = {{ var = {legit} min = 0 max = 100 }}",
-            # Restorers first, then anyone eligible.
-            f"\t\t\tif = {{ limit = {{ any_country = {{ {eligible} has_country_flag = dsa_agenda_restore }} }} "
-            f"random_country = {{ limit = {{ {eligible} has_country_flag = dsa_agenda_restore }} {offer} }} }} "
-            f"else = {{ random_country = {{ limit = {{ {eligible} }} {offer} }} }}",
+            f"\t\t\tcustom_effect_tooltip = {p}_tt_convention",
+            "\t\t\thidden_effect = {", *[invite] * s["admit_at_once"], "\t\t\t}",
             "\t\t}", "\t\tai_will_do = { base = 20 }", "\t}"]
-    c.loc += [f' {admit}: "Offer Admission to the Union"',
-              f' {admit}_desc: "Invite a state that has stood with us in the Compact for {s["admit_member_days"] // 365} years, or '
-              f'recognised us for {s["admit_recognised_days"] // 365}, to enter the restored Union as a state of it again. It costs '
-              f'{s["admit_cost"]} legitimacy whether or not they accept, and can be offered every {s["admit_cooldown"]} days. A state at war can '
-              f'enter if we are fighting the same enemies."']
+    c.loc += [f' {admit}: "Call a Convention of the States"',
+              f' {p}_tt_convention: "Up to §Y{s["admit_at_once"]}§! states are asked to enter the Union, Member States first. Each decides for itself."',
+              f' {admit}_desc: "Seat delegates from up to {s["admit_at_once"]} states that have stood with us in the Compact for '
+              f'{s["admit_member_days"] // 365} years, or recognised us for {s["admit_recognised_days"] // 365}, and ask each to enter the '
+              f'restored Union as a state of it again. A convention costs {s["admit_cost"]} legitimacy whoever accepts, and can be called every '
+              f'{s["admit_cooldown"]} days. A state at war can enter if we are fighting the same enemies."']
     dec.append("}")
     c.emit(f"common/decisions/{p}_federal.txt", "\n".join(dec) + "\n")
     c.check_script("\n".join(dec), "tools/federal.py decisions")
@@ -316,7 +321,11 @@ def build(c, union_states: list[int]) -> None:
                      # Years in the Compact and a giant next door (tools/federation.py). In the 0.10a run Washington held
                      # 100 legitimacy for years and admitted three states in nine.
                      f"modifier = {{ add = 15 date > 1940.1.1 is_in_faction_with = {FED} }} "
-                     f"modifier = {{ factor = 2 has_country_flag = {p}_threatened }} "
+                     # A Member State has already taken most of the step.
+                     f"modifier = {{ add = 20 is_subject_of = {FED} }} "
+                     # Fear of another giant brings a state in; fear of Washington itself does not.
+                     f"modifier = {{ factor = 2 has_country_flag = {p}_threatened NOT = {{ has_country_flag = {p}_fears_{FED} }} }} "
+                     f"modifier = {{ factor = 0.6 has_country_flag = {p}_fears_{FED} }} "
                      "modifier = { factor = 2 has_stability < 0.3 } }",
                      f'\t\tlog = "DSA-LOG [GetDateText] admitted to the Union [ROOT.GetTag]"',
                      f"\t\tevery_owned_state = {{ limit = {{ is_core_of = ROOT }} add_core_of = {FED} }}",
@@ -336,7 +345,7 @@ def build(c, union_states: list[int]) -> None:
         "modifier = { factor = 2 OR = { has_country_flag = dsa_agenda_survive has_country_flag = dsa_agenda_join_bloc } } "
         f"modifier = {{ factor = 1.5 {FED} = {{ check_variable = {{ {p}_fed_legitimacy > 79 }} }} }} "
         f"modifier = {{ factor = 1.5 any_neighbor_country = {{ is_in_faction_with = {FED} }} }} "
-        f"modifier = {{ factor = 1.5 has_country_flag = {p}_threatened }} "
+        f"modifier = {{ factor = 1.5 has_country_flag = {p}_threatened NOT = {{ has_country_flag = {p}_fears_{FED} }} }} "
         f"modifier = {{ factor = 0.3 has_country_flag = {p}_rejects_washington }} }}",
         f'\t\tlog = "DSA-LOG [GetDateText] recognised Washington after its envoys [ROOT.GetTag]"',
         f"\t\tif = {{ limit = {{ has_country_flag = {p}_rejects_washington }} clr_country_flag = {p}_rejects_washington "

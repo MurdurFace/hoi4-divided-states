@@ -20,12 +20,13 @@ Then restart the game, so that it loads the rebuilt mod.
 Five runs to January 1945, all on the same version. A run that breaks something is fixed and does not count. The 0.10a
 to 0.10g runs do not count: fixes came after each. 1.0.0 was released before the five were
 run. Run 1.0a does not count either: AI states addressed the legislature 212 times, each at a lasting 4% of stability,
-and nine governments fell by force. The five start with 1.0b.
+and nine governments fell by force. Run 1.0b met 16 of 18 targets, but 41 states
+were left in 1945, and Washington's conventions were added to answer that. The five start with 1.0c.
 
 1. Start a new 1936 game, not Ironman (the recorder reads plain-text saves), with monthly autosaves.
-2. Start the recorder, with a new name for each run: `python3 tools/observe.py 1.0b`
+2. Start the recorder, with a new name for each run: `python3 tools/observe.py 1.0c`
 3. In the console: `observe`, then speed 5.
-4. Score it at any time, during the run too: `python3 tools/score_run.py 1.0b`. With no name it scores every run
+4. Score it at any time, during the run too: `python3 tools/score_run.py 1.0c`. With no name it scores every run
    together, which is what decides 1.0. A run left going past January 1945 is judged on that month.
 
 What the scorer marks, and how many runs must meet it:
@@ -101,13 +102,15 @@ Settled on 22 December 2026 and recorded in [standards.md](standards.md) section
 1.0 is ready when the scorer passes over five runs to 1945, the multiplayer list is ticked, and
 `python3 tools/release.py` says READY with the version raised. A target that fails is either fixed, or changed in its own document with the reason.
 
-## What to look at in run 1.0b
+## What to look at in run 1.0c
 
 New in 1.0.1 and never run in the game. Each leaves a `DSA-LOG` line in game.log unless noted.
 
 - **Regiments:** "regiment raised by". AI armies should not swell. Compare armies in 1941 with run 0.10g.
 - **Volunteers and legislature:** "volunteers called by" should show a number of men above 2,000; "legislature addressed by"
   should be rare.
+- **Conventions:** "admission to the Union offered / admitted / declined". Up to three offers at once. Washington should merge
+  with more than the two of 1.0b, without holding a quarter of the lower 48, and "giant FED" should worry its neighbours.
 - **Civil Rights:** "rights civil_rights granted / refused / suppressed in". Refusal should be the commonest answer, and
   suppression should not leave a state better off.
 - **Conquest:** "proclamation of ... begun by", "proclaimed ... by conquest" and "delegates seated by". One or two in a run
