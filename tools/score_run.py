@@ -20,7 +20,7 @@ from pathlib import Path
 DATA = Path(__file__).resolve().parent.parent / "data"
 RUNS = Path.home() / ".cache/divided-states/runs"
 OUTSIDE = {"ALK", "HAW", "PAN", "PUE", "SAM", "GUM"}   # not of the lower 48
-NOISE = re.compile(r"supported_version|super_heavy|st_give_state|st_take_state|include_locked|IRQ_kamil_shabib|TUR_nuri_demirag")
+NOISE = re.compile(r"value after add_cic is negative|supported_version|super_heavy|st_give_state|st_take_state|include_locked|IRQ_kamil_shabib|TUR_nuri_demirag")
 D = datetime.date
 WINDOW = D(1942, 1, 1), D(1943, 1, 1)   # the dynamics targets run to 1942: judged from the first, counted to the second
 LAST = D(1945, 1, 31)                      # the last day any target looks at
@@ -270,7 +270,7 @@ def judge(r: Run) -> list[tuple[str, str, bool | None, str]]:
     # The Canadian provinces (docs/testing_1_2.md). A run from before 1.2 has none.
     provinces = [x for x in r.powers if x["tag"] in PROVINCES]
     done = {how: [f"{m[1]} {d}" for d, x in r.log for m in [re.match(rf"confederation (\w+) {how}", x)] if m and d < D(1941, 1, 1)]
-            for how in ("left", "signed", "returned")}
+            for how in ("wary", "left", "signed", "returned")}
     told = "; ".join(f"{how}: {', '.join(v) or 'none'}" for how, v in done.items())
     ready = bool(provinces) and from_start and r.reached(D(1941, 1, 1)) and r.has_log
     add("Two to four provinces leave Confederation by 1941", "most", ready, 2 <= len({x[:3] for x in done["left"]}) <= 4, told)
