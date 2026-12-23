@@ -1,0 +1,413 @@
+add_namespace = dsa_breakaway
+
+country_event = {
+	id = dsa_breakaway.1
+	title = dsa_breakaway.1.t
+	desc = dsa_breakaway.1.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { owns_state = 1230 NOT = { has_country_flag = dsa_br_cbr_settled } NOT = { has_global_flag = dsa_br_cbr_born } }
+	immediate = { set_country_flag = { flag = dsa_br_cbr_pending value = 1 days = 60 } log = "DSA-LOG [GetDateText] breakaway CBR asks NVS at [?dsa_br_cbr]" }
+	option = {
+		name = dsa_breakaway.1.a
+		ai_chance = { base = 45 modifier = { factor = 0.3 has_country_flag = dsa_br_cbr_granted } }
+		add_political_power = -50
+		custom_effect_tooltip = dsa_br_tt_home_rule
+		hidden_effect = { subtract_from_variable = { var = dsa_br_cbr value = 30 } clamp_variable = { var = dsa_br_cbr min = 0 max = 100 } set_country_flag = { flag = dsa_br_cbr_home_rule value = 1 days = 365 } set_country_flag = dsa_br_cbr_granted }
+		1230 = { add_dynamic_modifier = { modifier = dsa_br_home_rule_modifier days = 730 } }
+		log = "DSA-LOG [GetDateText] breakaway NVS grants CBR home rule"
+	}
+	option = {
+		name = dsa_breakaway.1.b
+		ai_chance = { base = 20 modifier = { factor = 3 has_stability < 0.35 } modifier = { factor = 3 has_war = yes } modifier = { factor = 3 has_country_flag = dsa_br_cbr_granted } }
+		dsa_br_release_cbr = yes
+	}
+	option = {
+		name = dsa_breakaway.1.c
+		trigger = { check_variable = { dsa_br_cbr < 70 } }
+		ai_chance = { base = 30 }
+		add_stability = -0.05
+		hidden_effect = { subtract_from_variable = { var = dsa_br_cbr value = 10 } clamp_variable = { var = dsa_br_cbr min = 0 max = 100 } }
+		log = "DSA-LOG [GetDateText] breakaway NVS refuses CBR"
+	}
+	option = {
+		name = dsa_breakaway.1.e
+		trigger = { check_variable = { dsa_br_cbr > 69 } }
+		ai_chance = { base = 15 }
+		add_stability = -0.05
+		set_country_flag = { flag = dsa_br_cbr_home_rule value = 1 days = 365 }
+		1230 = { add_dynamic_modifier = { modifier = dsa_br_stopped_modifier days = 365 } }
+		log = "DSA-LOG [GetDateText] breakaway NVS refuses CBR, which stops work"
+	}
+}
+
+country_event = {
+	id = dsa_breakaway.2
+	title = dsa_breakaway.2.t
+	desc = dsa_breakaway.2.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	trigger = { owns_state = 740 NOT = { has_country_flag = dsa_br_vis_settled } NOT = { has_global_flag = dsa_br_vis_born } }
+	immediate = { set_country_flag = { flag = dsa_br_vis_pending value = 1 days = 60 } log = "DSA-LOG [GetDateText] breakaway VIS asks BCL at [?dsa_br_vis]" }
+	option = {
+		name = dsa_breakaway.2.a
+		ai_chance = { base = 45 modifier = { factor = 0.3 has_country_flag = dsa_br_vis_granted } }
+		add_political_power = -50
+		custom_effect_tooltip = dsa_br_tt_home_rule
+		hidden_effect = { subtract_from_variable = { var = dsa_br_vis value = 30 } clamp_variable = { var = dsa_br_vis min = 0 max = 100 } set_country_flag = { flag = dsa_br_vis_home_rule value = 1 days = 365 } set_country_flag = dsa_br_vis_granted }
+		740 = { add_dynamic_modifier = { modifier = dsa_br_home_rule_modifier days = 730 } }
+		log = "DSA-LOG [GetDateText] breakaway BCL grants VIS home rule"
+	}
+	option = {
+		name = dsa_breakaway.2.b
+		ai_chance = { base = 20 modifier = { factor = 3 has_stability < 0.35 } modifier = { factor = 3 has_war = yes } modifier = { factor = 3 has_country_flag = dsa_br_vis_granted } }
+		dsa_br_release_vis = yes
+	}
+	option = {
+		name = dsa_breakaway.2.c
+		trigger = { check_variable = { dsa_br_vis < 70 } }
+		ai_chance = { base = 30 }
+		add_stability = -0.05
+		hidden_effect = { subtract_from_variable = { var = dsa_br_vis value = 10 } clamp_variable = { var = dsa_br_vis min = 0 max = 100 } }
+		log = "DSA-LOG [GetDateText] breakaway BCL refuses VIS"
+	}
+	option = {
+		name = dsa_breakaway.2.e
+		trigger = { check_variable = { dsa_br_vis > 69 } }
+		ai_chance = { base = 15 }
+		add_stability = -0.05
+		set_country_flag = { flag = dsa_br_vis_home_rule value = 1 days = 365 }
+		740 = { add_dynamic_modifier = { modifier = dsa_br_stopped_modifier days = 365 } }
+		log = "DSA-LOG [GetDateText] breakaway BCL refuses VIS, which stops work"
+	}
+}
+
+country_event = {
+	id = dsa_breakaway.3
+	title = dsa_breakaway.3.t
+	desc = dsa_breakaway.3.d
+	picture = GFX_report_event_generic_train
+	is_triggered_only = yes
+	trigger = { owns_state = 682 NOT = { has_country_flag = dsa_br_nto_settled } NOT = { has_global_flag = dsa_br_nto_born } }
+	immediate = { set_country_flag = { flag = dsa_br_nto_pending value = 1 days = 60 } log = "DSA-LOG [GetDateText] breakaway NTO asks ONT at [?dsa_br_nto]" }
+	option = {
+		name = dsa_breakaway.3.a
+		ai_chance = { base = 45 modifier = { factor = 0.3 has_country_flag = dsa_br_nto_granted } }
+		add_political_power = -50
+		custom_effect_tooltip = dsa_br_tt_home_rule
+		hidden_effect = { subtract_from_variable = { var = dsa_br_nto value = 30 } clamp_variable = { var = dsa_br_nto min = 0 max = 100 } set_country_flag = { flag = dsa_br_nto_home_rule value = 1 days = 365 } set_country_flag = dsa_br_nto_granted }
+		682 = { add_dynamic_modifier = { modifier = dsa_br_home_rule_modifier days = 730 } }
+		866 = { add_dynamic_modifier = { modifier = dsa_br_home_rule_modifier days = 730 } }
+		log = "DSA-LOG [GetDateText] breakaway ONT grants NTO home rule"
+	}
+	option = {
+		name = dsa_breakaway.3.b
+		ai_chance = { base = 20 modifier = { factor = 3 has_stability < 0.35 } modifier = { factor = 3 has_war = yes } modifier = { factor = 3 has_country_flag = dsa_br_nto_granted } }
+		dsa_br_release_nto = yes
+	}
+	option = {
+		name = dsa_breakaway.3.c
+		trigger = { check_variable = { dsa_br_nto < 70 } }
+		ai_chance = { base = 30 }
+		add_stability = -0.05
+		hidden_effect = { subtract_from_variable = { var = dsa_br_nto value = 10 } clamp_variable = { var = dsa_br_nto min = 0 max = 100 } }
+		log = "DSA-LOG [GetDateText] breakaway ONT refuses NTO"
+	}
+	option = {
+		name = dsa_breakaway.3.e
+		trigger = { check_variable = { dsa_br_nto > 69 } }
+		ai_chance = { base = 15 }
+		add_stability = -0.05
+		set_country_flag = { flag = dsa_br_nto_home_rule value = 1 days = 365 }
+		682 = { add_dynamic_modifier = { modifier = dsa_br_stopped_modifier days = 365 } }
+		866 = { add_dynamic_modifier = { modifier = dsa_br_stopped_modifier days = 365 } }
+		log = "DSA-LOG [GetDateText] breakaway ONT refuses NTO, which stops work"
+	}
+}
+
+country_event = {
+	id = dsa_breakaway.4
+	title = dsa_breakaway.4.t
+	desc = dsa_breakaway.4.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	trigger = { owns_state = 1229 NOT = { has_country_flag = dsa_br_aca_settled } NOT = { has_global_flag = dsa_br_aca_born } }
+	immediate = { set_country_flag = { flag = dsa_br_aca_pending value = 1 days = 60 } log = "DSA-LOG [GetDateText] breakaway ACA asks NBR at [?dsa_br_aca]" }
+	option = {
+		name = dsa_breakaway.4.a
+		ai_chance = { base = 45 modifier = { factor = 0.3 has_country_flag = dsa_br_aca_granted } }
+		add_political_power = -50
+		custom_effect_tooltip = dsa_br_tt_home_rule
+		hidden_effect = { subtract_from_variable = { var = dsa_br_aca value = 30 } clamp_variable = { var = dsa_br_aca min = 0 max = 100 } set_country_flag = { flag = dsa_br_aca_home_rule value = 1 days = 365 } set_country_flag = dsa_br_aca_granted }
+		1229 = { add_dynamic_modifier = { modifier = dsa_br_home_rule_modifier days = 730 } }
+		log = "DSA-LOG [GetDateText] breakaway NBR grants ACA home rule"
+	}
+	option = {
+		name = dsa_breakaway.4.b
+		ai_chance = { base = 20 modifier = { factor = 3 has_stability < 0.35 } modifier = { factor = 3 has_war = yes } modifier = { factor = 3 has_country_flag = dsa_br_aca_granted } }
+		dsa_br_release_aca = yes
+	}
+	option = {
+		name = dsa_breakaway.4.c
+		trigger = { check_variable = { dsa_br_aca < 70 } }
+		ai_chance = { base = 30 }
+		add_stability = -0.05
+		hidden_effect = { subtract_from_variable = { var = dsa_br_aca value = 10 } clamp_variable = { var = dsa_br_aca min = 0 max = 100 } }
+		log = "DSA-LOG [GetDateText] breakaway NBR refuses ACA"
+	}
+	option = {
+		name = dsa_breakaway.4.e
+		trigger = { check_variable = { dsa_br_aca > 69 } }
+		ai_chance = { base = 15 }
+		add_stability = -0.05
+		set_country_flag = { flag = dsa_br_aca_home_rule value = 1 days = 365 }
+		1229 = { add_dynamic_modifier = { modifier = dsa_br_stopped_modifier days = 365 } }
+		log = "DSA-LOG [GetDateText] breakaway NBR refuses ACA, which stops work"
+	}
+}
+
+country_event = {
+	id = dsa_breakaway.5
+	title = dsa_breakaway.5.t
+	desc = dsa_breakaway.5.d
+	picture = GFX_report_event_generic_rally2
+	is_triggered_only = yes
+	trigger = { owns_state = 1234 NOT = { has_country_flag = dsa_br_win_settled } NOT = { has_global_flag = dsa_br_win_born } }
+	immediate = { set_country_flag = { flag = dsa_br_win_pending value = 1 days = 60 } log = "DSA-LOG [GetDateText] breakaway WIN asks MNB at [?dsa_br_win]" }
+	option = {
+		name = dsa_breakaway.5.a
+		ai_chance = { base = 45 modifier = { factor = 0.3 has_country_flag = dsa_br_win_granted } }
+		add_political_power = -50
+		custom_effect_tooltip = dsa_br_tt_home_rule
+		hidden_effect = { subtract_from_variable = { var = dsa_br_win value = 30 } clamp_variable = { var = dsa_br_win min = 0 max = 100 } set_country_flag = { flag = dsa_br_win_home_rule value = 1 days = 365 } set_country_flag = dsa_br_win_granted }
+		1234 = { add_dynamic_modifier = { modifier = dsa_br_home_rule_modifier days = 730 } }
+		log = "DSA-LOG [GetDateText] breakaway MNB grants WIN home rule"
+	}
+	option = {
+		name = dsa_breakaway.5.b
+		ai_chance = { base = 20 modifier = { factor = 3 has_stability < 0.35 } modifier = { factor = 3 has_war = yes } modifier = { factor = 3 has_country_flag = dsa_br_win_granted } }
+		dsa_br_release_win = yes
+	}
+	option = {
+		name = dsa_breakaway.5.c
+		trigger = { check_variable = { dsa_br_win < 70 } }
+		ai_chance = { base = 30 }
+		add_stability = -0.05
+		hidden_effect = { subtract_from_variable = { var = dsa_br_win value = 10 } clamp_variable = { var = dsa_br_win min = 0 max = 100 } }
+		log = "DSA-LOG [GetDateText] breakaway MNB refuses WIN"
+	}
+	option = {
+		name = dsa_breakaway.5.e
+		trigger = { check_variable = { dsa_br_win > 69 } }
+		ai_chance = { base = 15 }
+		add_stability = -0.05
+		set_country_flag = { flag = dsa_br_win_home_rule value = 1 days = 365 }
+		1234 = { add_dynamic_modifier = { modifier = dsa_br_stopped_modifier days = 365 } }
+		log = "DSA-LOG [GetDateText] breakaway MNB refuses WIN, which stops work"
+	}
+}
+
+country_event = {
+	id = dsa_breakaway.6
+	title = dsa_breakaway.6.t
+	desc = dsa_breakaway.6.d
+	picture = GFX_report_event_generic_stock_traders
+	is_triggered_only = yes
+	trigger = { owns_state = 1226 NOT = { has_country_flag = dsa_br_mtl_settled } NOT = { has_global_flag = dsa_br_mtl_born } }
+	immediate = { set_country_flag = { flag = dsa_br_mtl_pending value = 1 days = 60 } log = "DSA-LOG [GetDateText] breakaway MTL asks QUE at [?dsa_br_mtl]" }
+	option = {
+		name = dsa_breakaway.6.a
+		ai_chance = { base = 45 modifier = { factor = 0.3 has_country_flag = dsa_br_mtl_granted } }
+		add_political_power = -50
+		custom_effect_tooltip = dsa_br_tt_home_rule
+		hidden_effect = { subtract_from_variable = { var = dsa_br_mtl value = 30 } clamp_variable = { var = dsa_br_mtl min = 0 max = 100 } set_country_flag = { flag = dsa_br_mtl_home_rule value = 1 days = 365 } set_country_flag = dsa_br_mtl_granted }
+		1226 = { add_dynamic_modifier = { modifier = dsa_br_home_rule_modifier days = 730 } }
+		log = "DSA-LOG [GetDateText] breakaway QUE grants MTL home rule"
+	}
+	option = {
+		name = dsa_breakaway.6.b
+		ai_chance = { base = 20 modifier = { factor = 3 has_stability < 0.35 } modifier = { factor = 3 has_war = yes } modifier = { factor = 3 has_country_flag = dsa_br_mtl_granted } }
+		dsa_br_release_mtl = yes
+	}
+	option = {
+		name = dsa_breakaway.6.c
+		trigger = { check_variable = { dsa_br_mtl < 70 } }
+		ai_chance = { base = 30 }
+		add_stability = -0.05
+		hidden_effect = { subtract_from_variable = { var = dsa_br_mtl value = 10 } clamp_variable = { var = dsa_br_mtl min = 0 max = 100 } }
+		log = "DSA-LOG [GetDateText] breakaway QUE refuses MTL"
+	}
+	option = {
+		name = dsa_breakaway.6.e
+		trigger = { check_variable = { dsa_br_mtl > 69 } }
+		ai_chance = { base = 15 }
+		add_stability = -0.05
+		set_country_flag = { flag = dsa_br_mtl_home_rule value = 1 days = 365 }
+		1226 = { add_dynamic_modifier = { modifier = dsa_br_stopped_modifier days = 365 } }
+		log = "DSA-LOG [GetDateText] breakaway QUE refuses MTL, which stops work"
+	}
+}
+
+country_event = {
+	id = dsa_breakaway.7
+	title = dsa_breakaway.7.t
+	desc = dsa_breakaway.7.d
+	picture = GFX_report_event_generic_naval_treaty
+	is_triggered_only = yes
+	trigger = { owns_state = 464 NOT = { has_country_flag = dsa_br_hfx_settled } NOT = { has_global_flag = dsa_br_hfx_born } }
+	immediate = { set_country_flag = { flag = dsa_br_hfx_pending value = 1 days = 60 } log = "DSA-LOG [GetDateText] breakaway HFX asks NVS at [?dsa_br_hfx]" }
+	option = {
+		name = dsa_breakaway.7.a
+		ai_chance = { base = 45 modifier = { factor = 0.3 has_country_flag = dsa_br_hfx_granted } }
+		add_political_power = -50
+		custom_effect_tooltip = dsa_br_tt_home_rule
+		hidden_effect = { subtract_from_variable = { var = dsa_br_hfx value = 30 } clamp_variable = { var = dsa_br_hfx min = 0 max = 100 } set_country_flag = { flag = dsa_br_hfx_home_rule value = 1 days = 365 } set_country_flag = dsa_br_hfx_granted }
+		464 = { add_dynamic_modifier = { modifier = dsa_br_home_rule_modifier days = 730 } }
+		log = "DSA-LOG [GetDateText] breakaway NVS grants HFX home rule"
+	}
+	option = {
+		name = dsa_breakaway.7.b
+		ai_chance = { base = 20 modifier = { factor = 3 has_stability < 0.35 } modifier = { factor = 3 has_war = yes } modifier = { factor = 3 has_country_flag = dsa_br_hfx_granted } }
+		dsa_br_release_hfx = yes
+	}
+	option = {
+		name = dsa_breakaway.7.c
+		trigger = { check_variable = { dsa_br_hfx < 70 } }
+		ai_chance = { base = 30 }
+		add_stability = -0.05
+		hidden_effect = { subtract_from_variable = { var = dsa_br_hfx value = 10 } clamp_variable = { var = dsa_br_hfx min = 0 max = 100 } }
+		log = "DSA-LOG [GetDateText] breakaway NVS refuses HFX"
+	}
+	option = {
+		name = dsa_breakaway.7.e
+		trigger = { check_variable = { dsa_br_hfx > 69 } }
+		ai_chance = { base = 15 }
+		add_stability = -0.05
+		set_country_flag = { flag = dsa_br_hfx_home_rule value = 1 days = 365 }
+		464 = { add_dynamic_modifier = { modifier = dsa_br_stopped_modifier days = 365 } }
+		log = "DSA-LOG [GetDateText] breakaway NVS refuses HFX, which stops work"
+	}
+}
+
+country_event = {
+	id = dsa_breakaway.8
+	title = dsa_breakaway.8.t
+	desc = dsa_breakaway.8.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	trigger = { owns_state = 1224 NOT = { has_country_flag = dsa_br_wnd_settled } NOT = { has_global_flag = dsa_br_wnd_born } }
+	immediate = { set_country_flag = { flag = dsa_br_wnd_pending value = 1 days = 60 } log = "DSA-LOG [GetDateText] breakaway WND asks ONT at [?dsa_br_wnd]" }
+	option = {
+		name = dsa_breakaway.8.a
+		ai_chance = { base = 45 modifier = { factor = 0.3 has_country_flag = dsa_br_wnd_granted } }
+		add_political_power = -50
+		custom_effect_tooltip = dsa_br_tt_home_rule
+		hidden_effect = { subtract_from_variable = { var = dsa_br_wnd value = 30 } clamp_variable = { var = dsa_br_wnd min = 0 max = 100 } set_country_flag = { flag = dsa_br_wnd_home_rule value = 1 days = 365 } set_country_flag = dsa_br_wnd_granted }
+		1224 = { add_dynamic_modifier = { modifier = dsa_br_home_rule_modifier days = 730 } }
+		log = "DSA-LOG [GetDateText] breakaway ONT grants WND home rule"
+	}
+	option = {
+		name = dsa_breakaway.8.b
+		ai_chance = { base = 20 modifier = { factor = 3 has_stability < 0.35 } modifier = { factor = 3 has_war = yes } modifier = { factor = 3 has_country_flag = dsa_br_wnd_granted } }
+		dsa_br_release_wnd = yes
+	}
+	option = {
+		name = dsa_breakaway.8.c
+		trigger = { check_variable = { dsa_br_wnd < 70 } }
+		ai_chance = { base = 30 }
+		add_stability = -0.05
+		hidden_effect = { subtract_from_variable = { var = dsa_br_wnd value = 10 } clamp_variable = { var = dsa_br_wnd min = 0 max = 100 } }
+		log = "DSA-LOG [GetDateText] breakaway ONT refuses WND"
+	}
+	option = {
+		name = dsa_breakaway.8.e
+		trigger = { check_variable = { dsa_br_wnd > 69 } }
+		ai_chance = { base = 15 }
+		add_stability = -0.05
+		set_country_flag = { flag = dsa_br_wnd_home_rule value = 1 days = 365 }
+		1224 = { add_dynamic_modifier = { modifier = dsa_br_stopped_modifier days = 365 } }
+		log = "DSA-LOG [GetDateText] breakaway ONT refuses WND, which stops work"
+	}
+}
+
+country_event = {
+	id = dsa_breakaway.9
+	title = dsa_breakaway.9.t
+	desc = dsa_breakaway.9.d
+	picture = GFX_report_event_generic_naval_treaty
+	is_triggered_only = yes
+	trigger = { owns_state = 473 NOT = { has_country_flag = dsa_br_vcv_settled } NOT = { has_global_flag = dsa_br_vcv_born } }
+	immediate = { set_country_flag = { flag = dsa_br_vcv_pending value = 1 days = 60 } log = "DSA-LOG [GetDateText] breakaway VCV asks BCL at [?dsa_br_vcv]" }
+	option = {
+		name = dsa_breakaway.9.a
+		ai_chance = { base = 45 modifier = { factor = 0.3 has_country_flag = dsa_br_vcv_granted } }
+		add_political_power = -50
+		custom_effect_tooltip = dsa_br_tt_home_rule
+		hidden_effect = { subtract_from_variable = { var = dsa_br_vcv value = 30 } clamp_variable = { var = dsa_br_vcv min = 0 max = 100 } set_country_flag = { flag = dsa_br_vcv_home_rule value = 1 days = 365 } set_country_flag = dsa_br_vcv_granted }
+		473 = { add_dynamic_modifier = { modifier = dsa_br_home_rule_modifier days = 730 } }
+		log = "DSA-LOG [GetDateText] breakaway BCL grants VCV home rule"
+	}
+	option = {
+		name = dsa_breakaway.9.b
+		ai_chance = { base = 20 modifier = { factor = 3 has_stability < 0.35 } modifier = { factor = 3 has_war = yes } modifier = { factor = 3 has_country_flag = dsa_br_vcv_granted } }
+		dsa_br_release_vcv = yes
+	}
+	option = {
+		name = dsa_breakaway.9.c
+		trigger = { check_variable = { dsa_br_vcv < 70 } }
+		ai_chance = { base = 30 }
+		add_stability = -0.05
+		hidden_effect = { subtract_from_variable = { var = dsa_br_vcv value = 10 } clamp_variable = { var = dsa_br_vcv min = 0 max = 100 } }
+		log = "DSA-LOG [GetDateText] breakaway BCL refuses VCV"
+	}
+	option = {
+		name = dsa_breakaway.9.e
+		trigger = { check_variable = { dsa_br_vcv > 69 } }
+		ai_chance = { base = 15 }
+		add_stability = -0.05
+		set_country_flag = { flag = dsa_br_vcv_home_rule value = 1 days = 365 }
+		473 = { add_dynamic_modifier = { modifier = dsa_br_stopped_modifier days = 365 } }
+		log = "DSA-LOG [GetDateText] breakaway BCL refuses VCV, which stops work"
+	}
+}
+
+country_event = {
+	id = dsa_breakaway.10
+	title = dsa_breakaway.10.t
+	desc = dsa_breakaway.10.d
+	picture = GFX_report_event_generic_stock_traders
+	is_triggered_only = yes
+	trigger = { owns_state = 276 NOT = { has_country_flag = dsa_br_tor_settled } NOT = { has_global_flag = dsa_br_tor_born } }
+	immediate = { set_country_flag = { flag = dsa_br_tor_pending value = 1 days = 60 } log = "DSA-LOG [GetDateText] breakaway TOR asks ONT at [?dsa_br_tor]" }
+	option = {
+		name = dsa_breakaway.10.a
+		ai_chance = { base = 45 modifier = { factor = 0.3 has_country_flag = dsa_br_tor_granted } }
+		add_political_power = -50
+		custom_effect_tooltip = dsa_br_tt_home_rule
+		hidden_effect = { subtract_from_variable = { var = dsa_br_tor value = 30 } clamp_variable = { var = dsa_br_tor min = 0 max = 100 } set_country_flag = { flag = dsa_br_tor_home_rule value = 1 days = 365 } set_country_flag = dsa_br_tor_granted }
+		276 = { add_dynamic_modifier = { modifier = dsa_br_home_rule_modifier days = 730 } }
+		log = "DSA-LOG [GetDateText] breakaway ONT grants TOR home rule"
+	}
+	option = {
+		name = dsa_breakaway.10.b
+		ai_chance = { base = 20 modifier = { factor = 3 has_stability < 0.35 } modifier = { factor = 3 has_war = yes } modifier = { factor = 3 has_country_flag = dsa_br_tor_granted } }
+		dsa_br_release_tor = yes
+	}
+	option = {
+		name = dsa_breakaway.10.c
+		trigger = { check_variable = { dsa_br_tor < 70 } }
+		ai_chance = { base = 30 }
+		add_stability = -0.05
+		hidden_effect = { subtract_from_variable = { var = dsa_br_tor value = 10 } clamp_variable = { var = dsa_br_tor min = 0 max = 100 } }
+		log = "DSA-LOG [GetDateText] breakaway ONT refuses TOR"
+	}
+	option = {
+		name = dsa_breakaway.10.e
+		trigger = { check_variable = { dsa_br_tor > 69 } }
+		ai_chance = { base = 15 }
+		add_stability = -0.05
+		set_country_flag = { flag = dsa_br_tor_home_rule value = 1 days = 365 }
+		276 = { add_dynamic_modifier = { modifier = dsa_br_stopped_modifier days = 365 } }
+		log = "DSA-LOG [GetDateText] breakaway ONT refuses TOR, which stops work"
+	}
+}

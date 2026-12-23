@@ -25,10 +25,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from check_script import parse  # noqa: E402
+from breakaways import load as load_breakaways  # noqa: E402
 from canada import load as load_canada  # noqa: E402
 from common import DATA, IDEOLOGIES, MOD  # noqa: E402
 
-PROVINCES = load_canada()["nations"]
+PROVINCES = load_canada()["nations"] | load_breakaways()["nations"]   # the breakaways are played from 1936 here too
 
 FACTORIES = {"industrial_complex", "arms_factory", "dockyard"}
 BUDGET = {1: (6, 8), 2: (7, 9), 3: (8, 10), 4: (8, 10), 5: (6, 8)}

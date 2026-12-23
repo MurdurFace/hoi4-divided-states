@@ -1,0 +1,404 @@
+add_namespace = dsa_br_letter
+
+country_event = {
+	id = dsa_br_letter.1
+	title = dsa_br_letter.1.t
+	desc = dsa_br_letter.1.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_br_letter.1.a
+		ai_chance = {
+			base = 80
+			modifier = { factor = 0.3 has_government = fascism }
+		}
+		add_stability = 0.05
+		FROM = { country_event = { id = dsa_br_letter.2 days = 2 } }
+	}
+	option = {
+		name = dsa_br_letter.1.b
+		ai_chance = { base = 15 }
+		FROM = { country_event = { id = dsa_br_letter.3 days = 2 } }
+	}
+}
+
+country_event = {
+	id = dsa_br_letter.2
+	title = dsa_br_letter.2.t
+	desc = dsa_br_letter.2.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+	trigger = {
+		is_subject = no
+	}
+	option = {
+		name = dsa_br_letter.2.a
+		ai_chance = { base = 95 }
+		custom_effect_tooltip = dsa_br_tt_belong
+		dsa_br_become_chartered = yes
+		set_country_flag = { flag = dsa_br_new_here value = 1 days = 730 }
+		if = { limit = { NOT = { has_idea = dsa_br_charter_spirit } } add_ideas = dsa_br_charter_spirit }
+		add_opinion_modifier = { target = FROM modifier = dsa_br_kept_their_word }
+		FROM = { country_event = { id = dsa_br_letter.5 days = 1 } }
+	}
+	option = {
+		name = dsa_br_letter.2.b
+		ai_chance = { base = 5 }
+		add_political_power = 25
+		FROM = { country_event = { id = dsa_br_letter.6 days = 1 } }
+	}
+}
+
+country_event = {
+	id = dsa_br_letter.3
+	title = dsa_br_letter.3.t
+	desc = dsa_br_letter.3.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_br_letter.3.a
+		add_political_power = 40
+	}
+}
+
+country_event = {
+	id = dsa_br_letter.4
+	title = dsa_br_letter.4.t
+	desc = dsa_br_letter.4.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	trigger = {
+		is_subject = no
+	}
+	option = {
+		name = dsa_br_letter.4.a
+		ai_chance = {
+			base = 15
+			modifier = { factor = 4 has_country_flag = dsa_br_may_go_home }
+			modifier = { factor = 3 has_stability < 0.35 }
+			modifier = { factor = 0 has_country_flag = dsa_br_may_join_canada NOT = { has_country_flag = dsa_br_may_go_home } }
+		}
+		custom_effect_tooltip = dsa_br_tt_belong
+		dsa_br_become_chartered = yes
+		set_country_flag = { flag = dsa_br_new_here value = 1 days = 730 }
+		if = { limit = { NOT = { has_idea = dsa_br_charter_spirit } } add_ideas = dsa_br_charter_spirit }
+		add_opinion_modifier = { target = FROM modifier = dsa_br_kept_their_word }
+		FROM = { country_event = { id = dsa_br_letter.5 days = 1 } }
+	}
+	option = {
+		name = dsa_br_letter.4.b
+		ai_chance = { base = 50 }
+		add_political_power = 25
+		FROM = { country_event = { id = dsa_br_letter.6 days = 1 } }
+	}
+}
+
+country_event = {
+	id = dsa_br_letter.5
+	title = dsa_br_letter.5.t
+	desc = dsa_br_letter.5.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_br_letter.5.a
+		add_stability = 0.05
+		add_opinion_modifier = { target = FROM modifier = dsa_br_kept_their_word }
+	}
+}
+
+country_event = {
+	id = dsa_br_letter.6
+	title = dsa_br_letter.6.t
+	desc = dsa_br_letter.6.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_br_letter.6.a
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = dsa_br_letter.10
+	title = dsa_br_letter.10.t
+	desc = dsa_br_letter.10.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_br_letter.10.a
+		ai_chance = { base = 80 }
+		add_stability = 0.03
+		FROM = { country_event = { id = dsa_br_letter.11 days = 2 } }
+	}
+	option = {
+		name = dsa_br_letter.10.b
+		ai_chance = { base = 15 }
+		FROM = { country_event = { id = dsa_br_letter.12 days = 2 } }
+	}
+}
+
+country_event = {
+	id = dsa_br_letter.11
+	title = dsa_br_letter.11.t
+	desc = dsa_br_letter.11.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	trigger = {
+		is_subject = no country_exists = CAN
+	}
+	option = {
+		name = dsa_br_letter.11.a
+		ai_chance = { base = 95 }
+		custom_effect_tooltip = dsa_br_tt_belong
+		CAN = { set_autonomy = { target = ROOT autonomy_state = autonomy_dsa_province } }
+		set_country_flag = dsa_br_in_canada
+		set_country_flag = { flag = dsa_br_new_here value = 1 days = 730 }
+		if = { limit = { NOT = { has_idea = dsa_br_province_of_canada_spirit } } add_ideas = dsa_br_province_of_canada_spirit }
+		if = {
+			limit = { is_in_faction = no ENG = { is_faction_leader = yes } CAN = { is_in_faction_with = ENG } }
+			ENG = { add_to_faction = ROOT }
+		}
+		dsa_br_tell_the_province = yes
+	}
+	option = {
+		name = dsa_br_letter.11.b
+		ai_chance = { base = 5 }
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = dsa_br_letter.12
+	title = dsa_br_letter.12.t
+	desc = dsa_br_letter.12.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_br_letter.12.a
+		add_political_power = 40
+	}
+}
+
+country_event = {
+	id = dsa_br_letter.13
+	title = dsa_br_letter.13.t
+	desc = dsa_br_letter.13.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_br_letter.13.a
+		ai_chance = { base = 70 }
+		add_political_power = 25
+	}
+	option = {
+		name = dsa_br_letter.13.b
+		ai_chance = { base = 30 }
+		add_stability = 0.02
+		reverse_add_opinion_modifier = { target = FROM modifier = dsa_br_took_our_region }
+	}
+}
+
+country_event = {
+	id = dsa_br_letter.14
+	title = dsa_br_letter.14.t
+	desc = dsa_br_letter.14.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_br_letter.14.a
+		ai_chance = {
+			base = 60
+			modifier = { factor = 2 has_war = yes }
+		}
+		add_political_power = 25
+		FROM = { country_event = { id = dsa_br_letter.15 days = 7 } }
+	}
+	option = {
+		name = dsa_br_letter.14.b
+		ai_chance = { base = 25 }
+		FROM = { country_event = { id = dsa_br_letter.16 days = 7 } }
+	}
+}
+
+country_event = {
+	id = dsa_br_letter.15
+	title = dsa_br_letter.15.t
+	desc = dsa_br_letter.15.d
+	picture = GFX_report_event_generic_naval_treaty
+	is_triggered_only = yes
+	trigger = {
+		is_subject = no country_exists = ENG
+	}
+	option = {
+		name = dsa_br_letter.15.a
+		ai_chance = { base = 95 }
+		custom_effect_tooltip = dsa_br_tt_belong
+		ENG = { set_autonomy = { target = ROOT autonomy_state = autonomy_dsa_crown_colony } }
+		set_country_flag = dsa_br_colony
+		set_country_flag = { flag = dsa_br_new_here value = 1 days = 730 }
+		if = { limit = { NOT = { has_idea = dsa_br_crown_colony_spirit } } add_ideas = dsa_br_crown_colony_spirit }
+		if = {
+			limit = { is_in_faction = no ENG = { is_faction_leader = yes } }
+			ENG = { add_to_faction = ROOT }
+		}
+		dsa_br_tell_the_province = yes
+	}
+	option = {
+		name = dsa_br_letter.15.b
+		ai_chance = { base = 5 }
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = dsa_br_letter.16
+	title = dsa_br_letter.16.t
+	desc = dsa_br_letter.16.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_br_letter.16.a
+		add_political_power = 40
+	}
+}
+
+country_event = {
+	id = dsa_br_letter.17
+	title = dsa_br_letter.17.t
+	desc = dsa_br_letter.17.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_br_letter.17.a
+		add_political_power = 15
+	}
+}
+
+country_event = {
+	id = dsa_br_letter.20
+	title = dsa_br_letter.20.t
+	desc = dsa_br_letter.20.d
+	picture = GFX_report_event_generic_train
+	is_triggered_only = yes
+	option = {
+		name = dsa_br_letter.20.a
+		ai_chance = {
+			base = 75
+			modifier = { factor = 0.2 has_government = fascism }
+		}
+		add_cic = 300
+		add_stability = 0.02
+		FROM = { country_event = { id = dsa_br_letter.22 days = 2 } }
+	}
+	option = {
+		name = dsa_br_letter.20.b
+		ai_chance = { base = 25 }
+		add_political_power = 25
+		FROM = { country_event = { id = dsa_br_letter.23 days = 2 } }
+	}
+}
+
+country_event = {
+	id = dsa_br_letter.21
+	title = dsa_br_letter.21.t
+	desc = dsa_br_letter.21.d
+	picture = GFX_report_event_generic_train
+	is_triggered_only = yes
+	option = {
+		name = dsa_br_letter.21.a
+		ai_chance = { base = 80 }
+		add_cic = 300
+		FROM = { country_event = { id = dsa_br_letter.24 days = 2 } }
+	}
+	option = {
+		name = dsa_br_letter.21.b
+		ai_chance = { base = 20 }
+		FROM = { country_event = { id = dsa_br_letter.25 days = 2 } }
+	}
+}
+
+country_event = {
+	id = dsa_br_letter.22
+	title = dsa_br_letter.22.t
+	desc = dsa_br_letter.22.d
+	picture = GFX_report_event_generic_train
+	is_triggered_only = yes
+	option = {
+		name = dsa_br_letter.22.a
+		custom_effect_tooltip = dsa_city_tt_agreement
+		set_country_flag = dsa_city_province_sells
+		hidden_effect = { dsa_city_count_stores = yes }
+		add_opinion_modifier = { target = FROM modifier = dsa_br_sells_us_food }
+	}
+}
+
+country_event = {
+	id = dsa_br_letter.23
+	title = dsa_br_letter.23.t
+	desc = dsa_br_letter.23.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_br_letter.23.a
+		hidden_effect = {
+			add_to_variable = { dsa_city_stores = 5 }
+			dsa_city_check_shelves = yes
+		}
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = dsa_br_letter.24
+	title = dsa_br_letter.24.t
+	desc = dsa_br_letter.24.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_br_letter.24.a
+		custom_effect_tooltip = dsa_city_tt_agreement
+		set_country_flag = dsa_city_supplier_sells
+		hidden_effect = { dsa_city_count_stores = yes }
+		add_opinion_modifier = { target = FROM modifier = dsa_br_sells_us_food }
+	}
+}
+
+country_event = {
+	id = dsa_br_letter.25
+	title = dsa_br_letter.25.t
+	desc = dsa_br_letter.25.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_br_letter.25.a
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = dsa_br_letter.26
+	title = dsa_br_letter.26.t
+	desc = dsa_br_letter.26.d
+	picture = GFX_report_event_generic_truck
+	is_triggered_only = yes
+	option = {
+		name = dsa_br_letter.26.a
+		custom_effect_tooltip = dsa_city_tt_road_closed
+		set_country_flag = { flag = dsa_city_road_closed value = 1 days = 180 }
+		clr_country_flag = dsa_city_province_sells
+		hidden_effect = { dsa_city_count_stores = yes }
+		add_opinion_modifier = { target = FROM modifier = dsa_br_closed_the_road }
+	}
+}
+
+country_event = {
+	id = dsa_br_letter.27
+	title = dsa_br_letter.27.t
+	desc = dsa_br_letter.27.d
+	picture = GFX_report_event_generic_rally_3
+	is_triggered_only = yes
+	option = {
+		name = dsa_br_letter.27.a
+		add_ideas = dsa_city_empty_shelves_spirit
+	}
+}

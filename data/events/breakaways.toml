@@ -1,0 +1,404 @@
+# Letters between a Canadian breakaway and everybody else (docs/design/canada_breakaways.md). FROM is the sender. The decisions
+# that send most of these are in data/world/breakaways.toml.
+#   1 old province: asked for a charter   2, 3 breakaway: signed, refused   4 breakaway: invited home   5, 6 old province: yes, no
+#   10 CAN: asked for a seat   11, 12 breakaway: welcomed, refused   13 old province: its region has joined somebody else
+#   14 ENG: asked for a governor   15, 16 breakaway: yes, no   17 overlord: given notice
+#   20 old province, 21 supplier: asked to sell food   22, 23 city: the province agrees, refuses   24, 25 city: the supplier does
+#   26 city: the road is closed   27 city: the shelves are empty
+
+namespace = "dsa_br_letter"
+
+# ------------------------------------------------------------------- a charter ----
+
+[[event]]
+n = 1
+title = "[FROM.GetNameDefCap] Would Come Home"
+desc = "The delegation arrived on the ordinary train and waited its turn. It has brought a draft. They would keep their council, their purse and their schools, and we would keep our word. Nobody on either side has used the word 'sorry', but one of them asked after the premier's wife."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Sign it, and put the kettle on."
+ai_chance = """
+base = 80
+modifier = { factor = 0.3 has_government = fascism }
+"""
+effect = """
+add_stability = 0.05
+FROM = { country_event = { id = dsa_br_letter.2 days = 2 } }
+"""
+
+[[event.option]]
+name = "They left. They can manage."
+ai_chance = 15
+effect = "FROM = { country_event = { id = dsa_br_letter.3 days = 2 } }"
+
+[[event]]
+n = 2
+title = "The Charter Is Signed"
+desc = "[FROM.GetNameDefCap] has signed our draft with two commas changed. It cannot alter a word of it alone, and neither can we. What remains is for us to sign as well. The clerk has laid out a pen, and a second pen in case of sentiment."
+picture = "GFX_report_event_generic_sign_treaty2"
+trigger = "is_subject = no"
+
+[[event.option]]
+name = "Sign. We are going home, on our own feet."
+ai_chance = 95
+effect = """
+custom_effect_tooltip = dsa_br_tt_belong
+dsa_br_become_chartered = yes
+set_country_flag = { flag = dsa_br_new_here value = 1 days = 730 }
+if = { limit = { NOT = { has_idea = dsa_br_charter_spirit } } add_ideas = dsa_br_charter_spirit }
+add_opinion_modifier = { target = FROM modifier = dsa_br_kept_their_word }
+FROM = { country_event = { id = dsa_br_letter.5 days = 1 } }
+"""
+
+[[event.option]]
+name = "Put the pen down. We have grown used to this."
+ai_chance = 5
+effect = """
+add_political_power = 25
+FROM = { country_event = { id = dsa_br_letter.6 days = 1 } }
+"""
+
+[[event]]
+n = 3
+title = "Not at This Time"
+desc = "[FROM.GetNameDefCap] thanks us for our letter, and regrets that the matter cannot be taken up at this time. The letter does not say what time would suit."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Then we have a country to run."
+effect = "add_political_power = 40"
+
+[[event]]
+n = 4
+title = "An Invitation From [FROM.GetNameDefCap]"
+desc = "It is handwritten, which the clerk thought we should know. Our old province offers a charter. We would keep our council and our purse, and it would keep its hands off both. We may say no, and the letter says so itself, in the second paragraph."
+picture = "GFX_report_event_generic_read_write"
+trigger = "is_subject = no"
+
+[[event.option]]
+name = "Accept. It was never the people we minded."
+ai_chance = """
+base = 15
+modifier = { factor = 4 has_country_flag = dsa_br_may_go_home }
+modifier = { factor = 3 has_stability < 0.35 }
+modifier = { factor = 0 has_country_flag = dsa_br_may_join_canada NOT = { has_country_flag = dsa_br_may_go_home } }
+"""
+effect = """
+custom_effect_tooltip = dsa_br_tt_belong
+dsa_br_become_chartered = yes
+set_country_flag = { flag = dsa_br_new_here value = 1 days = 730 }
+if = { limit = { NOT = { has_idea = dsa_br_charter_spirit } } add_ideas = dsa_br_charter_spirit }
+add_opinion_modifier = { target = FROM modifier = dsa_br_kept_their_word }
+FROM = { country_event = { id = dsa_br_letter.5 days = 1 } }
+"""
+
+[[event.option]]
+name = "Decline, in our best handwriting."
+ai_chance = 50
+effect = """
+add_political_power = 25
+FROM = { country_event = { id = dsa_br_letter.6 days = 1 } }
+"""
+
+[[event]]
+n = 5
+title = "[FROM.GetNameDefCap] Is Home"
+desc = "The charter has two signatures on it and has been read out in both places. Traffic on the road was reported as normal by the evening. That is the part the older members remarked on."
+picture = "GFX_report_event_generic_handshake"
+
+[[event.option]]
+name = "Leave the porch light on in future."
+effect = """
+add_stability = 0.05
+add_opinion_modifier = { target = FROM modifier = dsa_br_kept_their_word }
+"""
+
+[[event]]
+n = 6
+title = "[FROM.GetNameDefCap] Declines"
+desc = "They thank us, and they mean it, and they would rather not. They add that the eggs have been very good this year."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "The offer stands."
+effect = "add_political_power = 25"
+
+# ------------------------------------------------------------------- a seat in Canada ----
+
+[[event]]
+n = 10
+title = "[FROM.GetNameDefCap] Asks for a Seat"
+desc = "The application is in order. It states a population, a debt and a list of public buildings, and asks to be admitted to Confederation as a province. The department points out that Confederation is suspended. The applicant has replied that somebody has to go in first."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Find them a chair."
+ai_chance = 80
+effect = """
+add_stability = 0.03
+FROM = { country_event = { id = dsa_br_letter.11 days = 2 } }
+"""
+
+[[event.option]]
+name = "Not without the province they came out of."
+ai_chance = 15
+effect = "FROM = { country_event = { id = dsa_br_letter.12 days = 2 } }"
+
+[[event]]
+n = 11
+title = "The Newest Province"
+desc = "Ottawa has said yes, in both languages and by return of post. We would keep our own government and our own purse, and Ottawa would speak for us on war and peace. The Prime Minister has asked whether we have a coat of arms. The council has formed a committee."
+picture = "GFX_report_event_generic_sign_treaty1"
+trigger = "is_subject = no country_exists = CAN"
+
+[[event.option]]
+name = "Take the chair."
+ai_chance = 95
+effect = """
+custom_effect_tooltip = dsa_br_tt_belong
+CAN = { set_autonomy = { target = ROOT autonomy_state = autonomy_dsa_province } }
+set_country_flag = dsa_br_in_canada
+set_country_flag = { flag = dsa_br_new_here value = 1 days = 730 }
+if = { limit = { NOT = { has_idea = dsa_br_province_of_canada_spirit } } add_ideas = dsa_br_province_of_canada_spirit }
+if = {
+	limit = { is_in_faction = no ENG = { is_faction_leader = yes } CAN = { is_in_faction_with = ENG } }
+	ENG = { add_to_faction = ROOT }
+}
+dsa_br_tell_the_province = yes
+"""
+
+[[event.option]]
+name = "On reflection, we prefer to stand."
+ai_chance = 5
+effect = "add_political_power = 25"
+
+[[event]]
+n = 12
+title = "Ottawa Would Rather Not"
+desc = "Ottawa sees merit in our application, and would see more in it if our old province had co-signed. It suggests that we ask them. We had thought of that, which is why we asked Ottawa."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Ask again when they need the votes."
+effect = "add_political_power = 40"
+
+[[event]]
+n = 13
+title = "[FROM.GetNameDefCap] Has Found Other Company"
+desc = "The part of our province that left us has been taken in by somebody else, and nobody thought to telephone. The opposition would like to know when the premier learned of it. He learned of it from the opposition."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Send our regards, and mean most of them."
+ai_chance = 70
+effect = "add_political_power = 25"
+
+[[event.option]]
+name = "Object, for the record."
+ai_chance = 30
+effect = """
+add_stability = 0.02
+reverse_add_opinion_modifier = { target = FROM modifier = dsa_br_took_our_region }
+"""
+
+# ------------------------------------------------------------------- a colony of the Crown ----
+
+[[event]]
+n = 14
+title = "[FROM.GetNameDefCap] Asks for a Governor"
+desc = "The Colonial Office has received a request to make a new colony. It has checked the date on the letter. For some years the correspondence has mostly run the other way. The applicant offers an anchorage, a loyal address and a house for the governor with a view."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Send them somebody who can take a joke."
+ai_chance = """
+base = 60
+modifier = { factor = 2 has_war = yes }
+"""
+effect = """
+add_political_power = 25
+FROM = { country_event = { id = dsa_br_letter.15 days = 7 } }
+"""
+
+[[event.option]]
+name = "We are trying to give these away."
+ai_chance = 25
+effect = "FROM = { country_event = { id = dsa_br_letter.16 days = 7 } }"
+
+[[event]]
+n = 15
+title = "The Governor's Trunks"
+desc = "London will have us. A governor has been chosen, and his trunks have been sent ahead. He is to sign what our own council decides, and London is to answer for our defense. The council has asked for that sentence again, more slowly, and is satisfied with it."
+picture = "GFX_report_event_generic_naval_treaty"
+trigger = "is_subject = no country_exists = ENG"
+
+[[event.option]]
+name = "Paint the gate."
+ai_chance = 95
+effect = """
+custom_effect_tooltip = dsa_br_tt_belong
+ENG = { set_autonomy = { target = ROOT autonomy_state = autonomy_dsa_crown_colony } }
+set_country_flag = dsa_br_colony
+set_country_flag = { flag = dsa_br_new_here value = 1 days = 730 }
+if = { limit = { NOT = { has_idea = dsa_br_crown_colony_spirit } } add_ideas = dsa_br_crown_colony_spirit }
+if = {
+	limit = { is_in_faction = no ENG = { is_faction_leader = yes } }
+	ENG = { add_to_faction = ROOT }
+}
+dsa_br_tell_the_province = yes
+"""
+
+[[event.option]]
+name = "Send the trunks back."
+ai_chance = 5
+effect = "add_political_power = 25"
+
+[[event]]
+n = 16
+title = "The Colonial Office Regrets"
+desc = "London is touched, and declines. It has a great many colonies, and several of them have lately been writing to it about leaving."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "We asked nicely."
+effect = "add_political_power = 40"
+
+[[event]]
+n = 17
+title = "[FROM.GetNameDefCap] Gives Notice"
+desc = "They are grateful for the two years, they say, and will be a country again from the first of the month. The letter encloses a check for the postage."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Cash it."
+effect = "add_political_power = 15"
+
+# ------------------------------------------------------------------- food ----
+
+[[event]]
+n = 20
+title = "[FROM.GetNameDefCap] Would Like to Buy Dinner"
+desc = "The city that left us has discovered where milk comes from. It offers to pay the market price, weekly, in money. Our farmers have already said yes, and would now like the government to catch up."
+picture = "GFX_report_event_generic_train"
+
+[[event.option]]
+name = "Sell. A hungry neighbor helps nobody."
+ai_chance = """
+base = 75
+modifier = { factor = 0.2 has_government = fascism }
+"""
+effect = """
+add_cic = 300
+add_stability = 0.02
+FROM = { country_event = { id = dsa_br_letter.22 days = 2 } }
+"""
+
+[[event.option]]
+name = "Let them eat independence."
+ai_chance = 25
+effect = """
+add_political_power = 25
+FROM = { country_event = { id = dsa_br_letter.23 days = 2 } }
+"""
+
+[[event]]
+n = 21
+title = "An Order From [FROM.GetNameDefCap]"
+desc = "It is a city, it is on its own, and it would like food by the trainload, or the boatload, for as long as it lasts. The order runs to nine pages. Page nine is cabbages."
+picture = "GFX_report_event_generic_train"
+
+[[event.option]]
+name = "Fill the order."
+ai_chance = 80
+effect = """
+add_cic = 300
+FROM = { country_event = { id = dsa_br_letter.24 days = 2 } }
+"""
+
+[[event.option]]
+name = "We need it here."
+ai_chance = 20
+effect = "FROM = { country_event = { id = dsa_br_letter.25 days = 2 } }"
+
+[[event]]
+n = 22
+title = "The Milk Train Runs"
+desc = "The first train from [FROM.GetNameDef] came in at ten past five this morning. Nobody made a speech. Several people stood on the platform in their coats and watched it being unloaded."
+picture = "GFX_report_event_generic_train"
+
+[[event.option]]
+name = "Pay them on the day, every week."
+effect = """
+custom_effect_tooltip = dsa_city_tt_agreement
+set_country_flag = dsa_city_province_sells
+hidden_effect = { dsa_city_count_stores = yes }
+add_opinion_modifier = { target = FROM modifier = dsa_br_sells_us_food }
+"""
+
+[[event]]
+n = 23
+title = "No Milk Train"
+desc = "[FROM.GetNameDefCap] will not sell to us. Its farmers have written separately, to say that they would, and that they are looking into another road."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Thank the farmers."
+effect = """
+hidden_effect = {
+	add_to_variable = { dsa_city_stores = 5 }
+	dsa_city_check_shelves = yes
+}
+add_political_power = 25
+"""
+
+[[event]]
+n = 24
+title = "The Order Is Filled"
+desc = "[FROM.GetNameDefCap] will supply us, every week, at a price that is nearly fair. The warehouse foreman reports that they have been generous with the cabbages."
+picture = "GFX_report_event_generic_handshake"
+
+[[event.option]]
+name = "Learn to like cabbage."
+effect = """
+custom_effect_tooltip = dsa_city_tt_agreement
+set_country_flag = dsa_city_supplier_sells
+hidden_effect = { dsa_city_count_stores = yes }
+add_opinion_modifier = { target = FROM modifier = dsa_br_sells_us_food }
+"""
+
+[[event]]
+n = 25
+title = "The Order Is Returned"
+desc = "[FROM.GetNameDefCap] has none to spare this season, and says so with what reads like real regret."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Try again after the harvest."
+effect = "add_political_power = 25"
+
+[[event]]
+n = 26
+title = "The Road Is Closed"
+desc = "There is a barrier across the road, and a policeman beside it who went to school here. Nothing on wheels may come in for six months. By noon there were women walking around the barrier with baskets, and the policeman was looking at the river."
+picture = "GFX_report_event_generic_truck"
+
+[[event.option]]
+name = "Count what is in the warehouses."
+effect = """
+custom_effect_tooltip = dsa_city_tt_road_closed
+set_country_flag = { flag = dsa_city_road_closed value = 1 days = 180 }
+clr_country_flag = dsa_city_province_sells
+hidden_effect = { dsa_city_count_stores = yes }
+add_opinion_modifier = { target = FROM modifier = dsa_br_closed_the_road }
+"""
+
+[[event]]
+n = 27
+title = "Nothing on the Shelves"
+desc = "The last of the flour went on Tuesday. The bakers have opened anyway, so that people have somewhere to be told. We can buy more, ask for more, or share what there is. We cannot grow it on the roof of City Hall, although a member has suggested it."
+picture = "GFX_report_event_generic_rally_3"
+
+[[event.option]]
+name = "Open the emergency kitchens."
+effect = "add_ideas = dsa_city_empty_shelves_spirit"

@@ -11,6 +11,63 @@ dsa_find_voices = {
 	else = { 371 = { controller = { if = { limit = { dsa_is_state_nation = yes } save_global_event_target_as = dsa_gulf_voice } } } }
 }
 
+dsa_city_count_stores = {
+	set_variable = { dsa_city_change = -3 }
+	add_to_variable = { dsa_city_change = dsa_city_gain }
+	if = {
+		limit = { has_country_flag = dsa_city_province_sells dsa_br_old_province_exists = yes }
+		add_to_variable = { dsa_city_change = 3 }
+	}
+	if = {
+		limit = { has_country_flag = dsa_city_supplier_sells dsa_br_supplier_exists = yes }
+		add_to_variable = { dsa_city_change = 3 }
+	}
+	if = {
+		limit = { is_subject = yes }
+		add_to_variable = { dsa_city_change = 3 }
+	}
+	if = {
+		limit = { has_country_flag = dsa_city_road_closed }
+		subtract_from_variable = { dsa_city_change = 4 }
+	}
+}
+
+dsa_city_better_supply = {
+	custom_effect_tooltip = dsa_city_tt_better_supply
+	hidden_effect = {
+		add_to_variable = { dsa_city_gain = 1 }
+		dsa_city_count_stores = yes
+	}
+}
+
+dsa_city_fill_stores = {
+	custom_effect_tooltip = dsa_city_tt_fill_stores
+	hidden_effect = {
+		add_to_variable = { dsa_city_stores = 15 }
+		dsa_city_check_shelves = yes
+	}
+}
+
+dsa_city_check_shelves = {
+	clamp_variable = { var = dsa_city_stores min = 0 max = 100 }
+	if = {
+		limit = { check_variable = { dsa_city_stores < 1 } NOT = { has_idea = dsa_city_empty_shelves_spirit } }
+		country_event = { id = dsa_br_letter.27 }
+	}
+	if = {
+		limit = { check_variable = { dsa_city_stores > 24 } has_idea = dsa_city_empty_shelves_spirit }
+		remove_ideas = dsa_city_empty_shelves_spirit
+	}
+	if = {
+		limit = { check_variable = { dsa_city_stores > 74 } NOT = { has_idea = dsa_city_full_shelves_spirit } }
+		add_ideas = dsa_city_full_shelves_spirit
+	}
+	if = {
+		limit = { check_variable = { dsa_city_stores < 60 } has_idea = dsa_city_full_shelves_spirit }
+		remove_ideas = dsa_city_full_shelves_spirit
+	}
+}
+
 dsa_ca_raise_standing = {
 	custom_effect_tooltip = dsa_ca_tt_standing_up
 	hidden_effect = {
