@@ -275,7 +275,9 @@ def judge(r: Run) -> list[tuple[str, str, bool | None, str]]:
     ready = bool(provinces) and from_start and r.reached(D(1941, 1, 1)) and r.has_log
     add("Two to four provinces leave Confederation by 1941", "most", ready, 2 <= len({x[:3] for x in done["left"]}) <= 4, told)
     add("At least two provinces sign new terms by 1941", "most", ready, len({x[:3] for x in done["signed"]}) >= 2, f"{len(done['signed'])}")
-    last = {x["tag"]: int(x["focuses"]) for x in provinces if x["d"] <= r.end}
+    # A province that voted itself into a Prairie Union is gone, though its row stays in powers.csv.
+    merged = {m[1] for _, x in r.log for m in [re.match(r"entered the Prairie Union of \w+ (\w+)", x)] if m}
+    last = {x["tag"]: int(x["focuses"]) for x in provinces if x["d"] <= r.end and x["tag"] not in merged}
     middle = statistics.median(last.values()) if last else 0
     slow = sorted(t for t, k in last.items() if k < middle * 0.6)
     add("No province's AI is stuck in its focus tree", "all", bool(last) and r.reached(D(1938, 1, 1)), not slow,
