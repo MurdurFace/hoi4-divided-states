@@ -1,0 +1,348 @@
+# Alberta's own rule: Faith against Credit (docs/design/ABA_tree.md). Built by tools/pacific.py, which explains the format.
+#
+# dsa_aba_faith    0 to 100: how far people believe in the dividend. Starts at 70. Falls by 2 a month while the promise is unpaid.
+# dsa_aba_credit   0 to 100: whether anybody will take Alberta's paper. Starts at 40.
+# Change them with dsa_aba_faith_up, _faith_down, _credit_up and _credit_down (10 each). dsa_aba_settle_numbers keeps them in range
+# and gives the spirits that go with them: Faith above 59 or below 30, Credit above 59 or below 25.
+# Flags: dsa_aba_promise_over (paid, confessed or out of office), _oil_flows, _wells_wasted, _certificates_open, _dividend_open, and
+# _bill_banks, _bill_press, _bill_debts for an Act on its way to Ottawa.
+
+[[startup]]
+effect = """
+ABA = {
+	set_variable = { dsa_aba_faith = 70 }
+	set_variable = { dsa_aba_credit = 40 }
+	dsa_aba_settle_numbers = yes
+}
+"""
+
+[[opinion]]
+id = "dsa_aba_leaflets"
+name = "Loudspeakers and leaflets"
+value = -20
+days = 730
+
+[[opinion]]
+id = "dsa_aba_loudspeakers"
+name = "An apology for the loudspeakers"
+value = 15
+days = 730
+
+[[monthly]]
+tag = "ABA"
+effect = """
+if = {
+	limit = { has_country_flag = dsa_aba_promise_over }
+	if = { limit = { check_variable = { dsa_aba_faith < 50 } } add_to_variable = { dsa_aba_faith = 1 } }
+	if = { limit = { check_variable = { dsa_aba_faith > 50 } } subtract_from_variable = { dsa_aba_faith = 1 } }
+}
+else_if = { limit = { has_idea = dsa_aba_dividend_25_spirit } add_to_variable = { dsa_aba_faith = 3 } }
+else_if = { limit = { has_idea = dsa_aba_dividend_5_spirit } add_to_variable = { dsa_aba_faith = 1 } }
+else = { subtract_from_variable = { dsa_aba_faith = 2 } }
+if = { limit = { has_idea = dsa_aba_dividend_25_spirit } subtract_from_variable = { dsa_aba_credit = 7 } }
+if = { limit = { has_idea = dsa_aba_dividend_5_spirit } subtract_from_variable = { dsa_aba_credit = 1 } }
+# Oil is the only thing that raises both.
+if = {
+	limit = { has_country_flag = dsa_aba_oil_flows controls_state = 1239 }
+	add_to_variable = { dsa_aba_faith = 0.5 }
+	add_to_variable = { dsa_aba_credit = 0.5 }
+}
+# A province that has begun to pay its bondholders is no longer in default.
+if = {
+	limit = { has_idea = dsa_balanced_books_spirit }
+	if = { limit = { has_idea = dsa_ca_defaulted_spirit } remove_ideas = dsa_ca_defaulted_spirit }
+	add_to_variable = { dsa_aba_credit = 0.5 }
+}
+if = { limit = { has_idea = dsa_ca_defaulted_spirit } subtract_from_variable = { dsa_aba_credit = 0.5 } }
+dsa_aba_settle_numbers = yes
+# The field that was run flat out begins to fail.
+if = {
+	limit = { date > 1941.1.1 has_country_flag = dsa_aba_wells_wasted controls_state = 1239 NOT = { has_country_flag = dsa_aba_wells_failed } }
+	set_country_flag = dsa_aba_wells_failed
+	1239 = { add_resource = { type = oil amount = -4 } }
+}
+# Either number at its end is a crisis, at most once a year.
+if = {
+	limit = { check_variable = { dsa_aba_credit < 10 } NOT = { has_country_flag = dsa_aba_crisis } }
+	set_country_flag = { flag = dsa_aba_crisis value = 1 days = 365 }
+	country_event = { id = dsa_aba.16 days = 3 }
+}
+else_if = {
+	limit = { check_variable = { dsa_aba_faith < 10 } has_government = neutrality NOT = { has_country_flag = dsa_aba_promise_over } NOT = { has_country_flag = dsa_aba_crisis } }
+	set_country_flag = { flag = dsa_aba_crisis value = 1 days = 365 }
+	country_event = { id = dsa_aba.17 days = 3 }
+}
+"""
+
+[[category]]
+id = "dsa_aba_faith_and_credit_category"
+tag = "ABA"
+name = "Faith and Credit"
+desc = "The government promised every adult $25 a month, and has no right to print money. §YFaith§! is how far people believe it: §Y[?dsa_aba_faith|0]§! out of 100. It falls every month that no cheque comes. §YCredit§! is whether anybody will take our paper: §Y[?dsa_aba_credit|0]§! out of 100. Most things that raise one lower the other. Oil raises both, slowly.\\n\\nIf Faith runs out the backbenchers revolt. If Credit runs out the shops shut."
+icon = "GFX_decision_category_generic_economy"
+
+[[strategy]]
+id = "dsa_aba_mind_the_line"
+tag = "ABA"
+when = "has_government = neutrality"
+does = [["befriend", "MTA", 20], ["conquer", "SKW", -200]]
+
+[[effect]]
+id = "dsa_aba_faith_up"
+body = """
+custom_effect_tooltip = dsa_aba_tt_faith_up
+hidden_effect = {
+	add_to_variable = { dsa_aba_faith = 10 }
+	dsa_aba_settle_numbers = yes
+}
+"""
+
+[[effect]]
+id = "dsa_aba_faith_down"
+body = """
+custom_effect_tooltip = dsa_aba_tt_faith_down
+hidden_effect = {
+	subtract_from_variable = { dsa_aba_faith = 10 }
+	dsa_aba_settle_numbers = yes
+}
+"""
+
+[[effect]]
+id = "dsa_aba_credit_up"
+body = """
+custom_effect_tooltip = dsa_aba_tt_credit_up
+hidden_effect = {
+	add_to_variable = { dsa_aba_credit = 10 }
+	dsa_aba_settle_numbers = yes
+}
+"""
+
+[[effect]]
+id = "dsa_aba_credit_down"
+body = """
+custom_effect_tooltip = dsa_aba_tt_credit_down
+hidden_effect = {
+	subtract_from_variable = { dsa_aba_credit = 10 }
+	dsa_aba_settle_numbers = yes
+}
+"""
+
+[[effect]]
+id = "dsa_aba_settle_numbers"
+body = """
+clamp_variable = { var = dsa_aba_faith min = 0 max = 100 }
+clamp_variable = { var = dsa_aba_credit min = 0 max = 100 }
+if = {
+	limit = { check_variable = { dsa_aba_faith > 59.9 } }
+	if = { limit = { NOT = { has_idea = dsa_aba_faith_high_spirit } } add_ideas = dsa_aba_faith_high_spirit }
+}
+else_if = { limit = { has_idea = dsa_aba_faith_high_spirit } remove_ideas = dsa_aba_faith_high_spirit }
+if = {
+	limit = { check_variable = { dsa_aba_faith < 30 } NOT = { has_country_flag = dsa_aba_promise_over } }
+	if = { limit = { NOT = { has_idea = dsa_aba_faith_low_spirit } } add_ideas = dsa_aba_faith_low_spirit }
+}
+else_if = { limit = { has_idea = dsa_aba_faith_low_spirit } remove_ideas = dsa_aba_faith_low_spirit }
+if = {
+	limit = { check_variable = { dsa_aba_credit > 59.9 } }
+	if = { limit = { NOT = { has_idea = dsa_aba_credit_high_spirit } } add_ideas = dsa_aba_credit_high_spirit }
+}
+else_if = { limit = { has_idea = dsa_aba_credit_high_spirit } remove_ideas = dsa_aba_credit_high_spirit }
+if = {
+	limit = { check_variable = { dsa_aba_credit < 25 } }
+	if = { limit = { NOT = { has_idea = dsa_aba_credit_low_spirit } } add_ideas = dsa_aba_credit_low_spirit }
+}
+else_if = { limit = { has_idea = dsa_aba_credit_low_spirit } remove_ideas = dsa_aba_credit_low_spirit }
+"""
+
+[[effect]]
+id = "dsa_aba_settle_the_promise"
+body = """
+custom_effect_tooltip = dsa_aba_tt_promise_over
+hidden_effect = {
+	set_country_flag = dsa_aba_promise_over
+	dsa_aba_settle_numbers = yes
+}
+"""
+
+[[effect]]
+id = "dsa_aba_end_the_dividend"
+body = """
+if = { limit = { has_idea = dsa_aba_dividend_5_spirit } remove_ideas = dsa_aba_dividend_5_spirit }
+if = { limit = { has_idea = dsa_aba_dividend_25_spirit } remove_ideas = dsa_aba_dividend_25_spirit }
+"""
+
+[[effect]]
+id = "dsa_aba_send_bill"
+body = """
+if = {
+	limit = { is_subject_of = CAN country_exists = CAN }
+	if = { limit = { has_country_flag = dsa_aba_bill_banks } CAN = { country_event = { id = dsa_aba.20 days = 5 } } }
+	else_if = { limit = { has_country_flag = dsa_aba_bill_press } CAN = { country_event = { id = dsa_aba.21 days = 5 } } }
+	else_if = { limit = { has_country_flag = dsa_aba_bill_debts } CAN = { country_event = { id = dsa_aba.22 days = 5 } } }
+}
+else = { dsa_aba_bill_becomes_law = yes }
+"""
+
+[[effect]]
+id = "dsa_aba_bill_becomes_law"
+body = """
+if = {
+	limit = { has_country_flag = dsa_aba_bill_banks }
+	add_ideas = dsa_aba_licensed_bankers_spirit
+	dsa_aba_credit_down = yes
+}
+else_if = {
+	limit = { has_country_flag = dsa_aba_bill_press }
+	add_ideas = dsa_aba_accurate_news_spirit
+}
+else_if = {
+	limit = { has_country_flag = dsa_aba_bill_debts }
+	add_timed_idea = { idea = dsa_aba_debt_moratorium_spirit days = 365 }
+	dsa_aba_credit_down = yes
+}
+dsa_aba_faith_up = yes
+dsa_aba_drop_the_bill = yes
+"""
+
+[[effect]]
+id = "dsa_aba_drop_the_bill"
+body = """
+hidden_effect = {
+	if = { limit = { has_country_flag = dsa_aba_bill_banks } clr_country_flag = dsa_aba_bill_banks }
+	else_if = { limit = { has_country_flag = dsa_aba_bill_press } clr_country_flag = dsa_aba_bill_press }
+	else_if = { limit = { has_country_flag = dsa_aba_bill_debts } clr_country_flag = dsa_aba_bill_debts }
+}
+"""
+
+[[decision]]
+category = "dsa_aba_faith_and_credit_category"
+id = "dsa_aba_sunday_broadcast"
+name = "The Sunday Broadcast"
+desc = "Two hours from the Bible Institute in Calgary, with hymns, prophecy and the banks. It costs nothing but the week's work of the only person in the cabinet who can make people laugh."
+icon = "generic_speech"
+cost = 30
+cooldown = 150
+visible = "has_government = neutrality NOT = { has_country_flag = dsa_aba_promise_over }"
+effect = "dsa_aba_faith_up = yes"
+ai = """
+base = 0
+modifier = { add = 8 check_variable = { dsa_aba_faith < 45 } }
+"""
+
+[[decision]]
+category = "dsa_aba_faith_and_credit_category"
+id = "dsa_aba_issue_certificates"
+name = "Issue Prosperity Certificates"
+desc = "Pay the road gangs in stamped paper for a season. The work is real, the gravel is real, and the paper is real until about November."
+icon = "generic_fundraising"
+cost = 35
+cooldown = 365
+visible = "has_country_flag = dsa_aba_certificates_open has_government = neutrality"
+available = "check_variable = { dsa_aba_credit > 24 } NOT = { has_idea = dsa_aba_certificates_spirit }"
+effect = """
+add_timed_idea = { idea = dsa_aba_certificates_spirit days = 240 }
+dsa_aba_faith_up = yes
+dsa_aba_credit_down = yes
+"""
+ai = """
+base = 2
+modifier = { factor = 0 check_variable = { dsa_aba_credit < 45 } }
+"""
+
+[[decision]]
+category = "dsa_aba_faith_and_credit_category"
+id = "dsa_aba_pay_five_dollars"
+name = "Pay the Dividend: Five Dollars"
+desc = "It is not what was promised. It is what the oil and the treasury branches will bear, posted to every adult on the first of the month. Someone will certainly do the subtraction."
+icon = "generic_welfare"
+cost = 75
+cooldown = 365
+visible = "has_country_flag = dsa_aba_dividend_open NOT = { has_idea = dsa_aba_dividend_5_spirit } NOT = { has_idea = dsa_aba_dividend_25_spirit }"
+available = "has_government = neutrality check_variable = { dsa_aba_credit > 54 }"
+effect = """
+if = { limit = { has_idea = dsa_aba_unpaid_dividend_spirit } remove_ideas = dsa_aba_unpaid_dividend_spirit }
+add_ideas = dsa_aba_dividend_5_spirit
+dsa_aba_faith_up = yes
+dsa_aba_faith_up = yes
+"""
+ai = "base = 10"
+
+[[decision]]
+category = "dsa_aba_faith_and_credit_category"
+id = "dsa_aba_pay_twenty_five_dollars"
+name = "Pay the Dividend: Twenty-Five Dollars"
+desc = "The whole promise, on the first of the month, to every adult who signed. The treasurer has asked for it to be recorded that the treasurer was asked. §RCredit will fall by 7 every month until the shops shut.§!"
+icon = "generic_consumer_goods"
+cost = 100
+cooldown = 730
+visible = "has_country_flag = dsa_aba_dividend_open NOT = { has_idea = dsa_aba_dividend_25_spirit }"
+available = "has_government = neutrality check_variable = { dsa_aba_credit > 24 }"
+effect = """
+if = { limit = { has_idea = dsa_aba_unpaid_dividend_spirit } remove_ideas = dsa_aba_unpaid_dividend_spirit }
+if = { limit = { has_idea = dsa_aba_dividend_5_spirit } remove_ideas = dsa_aba_dividend_5_spirit }
+add_ideas = dsa_aba_dividend_25_spirit
+dsa_aba_faith_up = yes
+dsa_aba_faith_up = yes
+dsa_aba_faith_up = yes
+"""
+ai = """
+base = 0
+modifier = { add = 1 check_variable = { dsa_aba_faith < 20 } }
+"""
+
+[[decision]]
+category = "dsa_aba_faith_and_credit_category"
+id = "dsa_aba_stop_the_dividend"
+name = "Stop the Dividend"
+desc = "No cheque on the first. A short notice in the post offices explains that this is temporary, which is what the last notice said about the emergency."
+icon = "generic_break_treaty"
+cost = 25
+cooldown = 365
+visible = "OR = { has_idea = dsa_aba_dividend_5_spirit has_idea = dsa_aba_dividend_25_spirit }"
+effect = """
+dsa_aba_end_the_dividend = yes
+dsa_aba_faith_down = yes
+dsa_aba_faith_down = yes
+dsa_aba_faith_down = yes
+add_stability = -0.05
+"""
+ai = """
+base = 0
+modifier = { add = 10 has_idea = dsa_aba_dividend_25_spirit check_variable = { dsa_aba_credit < 30 } }
+"""
+
+[[decision]]
+category = "dsa_aba_faith_and_credit_category"
+id = "dsa_aba_pay_a_coupon"
+name = "Pay a Coupon in Full"
+desc = "Pay one half-year's interest, to the cent, to people in London and Montreal who have stopped expecting it. In Edmonton it is reported as a victory for the banks. In London it is not reported, which is the point."
+icon = "generic_decision"
+cost = 40
+cooldown = 240
+effect = """
+dsa_aba_credit_up = yes
+dsa_aba_faith_down = yes
+"""
+ai = """
+base = 1
+modifier = { add = 5 check_variable = { dsa_aba_credit < 40 } }
+"""
+
+[[decision]]
+category = "dsa_aba_faith_and_credit_category"
+id = "dsa_aba_a_holiday_from_debt"
+name = "A Holiday From Debt"
+desc = "Forbid any creditor to take a farm for a year. §YThis is a bill, and Ottawa may have something to say about it.§!"
+icon = "generic_protection"
+cost = 40
+cooldown = 730
+visible = "NOT = { has_government = fascism } date > 1936.9.1"
+available = "NOT = { has_country_flag = dsa_aba_bill_debts } NOT = { has_idea = dsa_aba_debt_moratorium_spirit }"
+effect = """
+set_country_flag = dsa_aba_bill_debts
+dsa_aba_send_bill = yes
+"""
+ai = """
+base = 1
+modifier = { factor = 2 has_government = neutrality }
+"""
