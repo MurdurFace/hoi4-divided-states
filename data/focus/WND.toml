@@ -1,0 +1,658 @@
+# The Windsor focus tree. Design: docs/design/canada_breakaways.md, citing the Windsor section of docs/research/ca/ontario.md.
+# Region: 1224 (Windsor, province 9667). No fascist path: the dossier found nobody. No movement in the 1930s is known to have
+# wanted to join Michigan, so One River is marked as invented in the design note, costs a good deal, and stops at a customs union.
+
+[tree]
+layout = "stacked"   # placed by tools/focus_layout.py: x here only orders the focuses
+id = "dsa_wnd_tree"
+tag = "WND"
+initial = "dsa_wnd_four_towns_one_debt"
+
+[[include]]
+root = "dsa_ca_the_military_district"
+dx = 40
+
+[opinion]
+dsa_wnd_the_parts = 25
+dsa_wnd_border_home = 25
+dsa_wnd_tied_itself = -30
+
+[loc]
+dsa_wnd_the_parts = "Builds our cars with us"
+dsa_wnd_border_home = "Home rule for the Border Cities"
+dsa_wnd_tied_itself = "Tied itself to Michigan"
+
+# ==================== The commission and the council ==============================
+
+[[focus]]
+id = "dsa_wnd_four_towns_one_debt"
+name = "Four Towns, One Debt"
+desc = "Windsor, Walkerville, East Windsor and Sandwich: each went under by itself, and the province then joined them by law. Walkerville voted against it, by four to one. It would still like that mentioned."
+icon = "GFX_goal_generic_national_unity"
+x = 2
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 50
+add_stability = 0.05
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_wnd_the_preacher_at_city_hall"
+name = "The Preacher at City Hall"
+desc = "George Bennett was a traveling preacher, then a streetcar man, and led the streetcar men for eleven years. He speaks to the council as though it might still be saved."
+icon = "GFX_focus_generic_election"
+x = 4
+y = 1
+requires = ["dsa_wnd_four_towns_one_debt"]
+exclusive = ["dsa_wnd_the_accountants_dine", "dsa_wnd_the_line_stops"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = democratic democratic > 0.20 }
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = democratic }
+modifier = { factor = 3 democratic > 0.35 }
+"""
+reward = """
+add_popularity = { ideology = democratic popularity = 0.10 }
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_wnd_the_council_has_the_keys"
+name = "The Council Has the Keys"
+desc = "The Finance Commission was asked for them politely, in open session, and handed them over in a labeled envelope. They are accountants. They had kept a copy, and handed that over too."
+icon = "GFX_focus_generic_court"
+x = 6
+y = 2
+requires = ["dsa_wnd_the_preacher_at_city_hall"]
+filters = ["POLITICAL"]
+ai = 3
+reward = """
+if = {
+	limit = { NOT = { has_government = democratic } }
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+	dsa_promote_real_leader = yes
+}
+dsa_ca_strengthen_government = yes
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_wnd_four_wards_no_seams"
+name = "Four Towns, No Seams"
+desc = "Walkerville gets its street sweeper back, Sandwich its name on the old gaol, and the French parishes a school board that can read their letters. They were here in 1749, before there was a border to be on the wrong side of."
+icon = "GFX_focus_generic_public_meetings"
+x = 8
+y = 3
+requires = ["dsa_wnd_the_council_has_the_keys"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+add_stability = 0.05
+dsa_ca_strengthen_relief = yes
+"""
+
+[[focus]]
+id = "dsa_wnd_crolls_welfare_office"
+name = "Croll Comes Back Across the Hall"
+desc = "David Croll was mayor here at thirty, then a minister in Toronto, and has found it hard to be both at once. He is offered an office and a bicycle."
+icon = "GFX_focus_generic_welfare"
+x = 10
+y = 4
+requires = ["dsa_wnd_four_wards_no_seams"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+dsa_ca_strengthen_relief = yes
+add_political_power = 50
+dsa_ca_strengthen_government = yes
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_wnd_the_accountants_dine"
+name = "The Accountants Stay Late"
+desc = "They were sent to supervise a city, and find themselves with a country. There is no column for it. They have ruled one."
+icon = "GFX_focus_generic_stockpile_currency"
+x = 12
+y = 1
+requires = ["dsa_wnd_four_towns_one_debt"]
+exclusive = ["dsa_wnd_the_preacher_at_city_hall", "dsa_wnd_the_line_stops"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = neutrality neutrality > 0.20 }
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = neutrality }
+modifier = { factor = 3 neutrality > 0.35 }
+"""
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.15 }
+add_cic = 150
+"""
+
+[[focus]]
+id = "dsa_wnd_the_accountants_govern"
+name = "Government by Audit"
+desc = "Every order is initialed twice. There has been no corruption of any kind, and the bus shelters are a disgrace."
+icon = "GFX_focus_generic_commission"
+x = 14
+y = 2
+requires = ["dsa_wnd_the_accountants_dine"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = neutrality neutrality > 0.28 }
+"""
+ai = 3
+reward = """
+if = {
+	limit = { NOT = { has_government = neutrality } }
+	set_politics = { ruling_party = neutrality elections_allowed = yes }
+	dsa_promote_real_leader = yes
+}
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_wnd_the_human_column"
+name = "The Human Column"
+desc = "A junior clerk added a column for what each cut had cost the people it was made from. He was sent for. He was told to do the previous year as well."
+icon = "GFX_focus_generic_field_hostpital"
+x = 16
+y = 3
+requires = ["dsa_wnd_the_accountants_govern"]
+filters = ["STABILITY"]
+ai = 3
+reward = """
+dsa_ca_strengthen_relief = yes
+add_stability = 0.06
+"""
+
+[[focus]]
+id = "dsa_wnd_the_audit_is_closed"
+name = "The Audit Is Closed"
+desc = "The debts are written down, the books are signed and there is to be an election. The commissioners have been asked to stand. They replied that they would need to see the figures."
+icon = "GFX_focus_generic_vote"
+x = 18
+y = 4
+requires = ["dsa_wnd_the_human_column"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+set_politics = { ruling_party = neutrality elections_allowed = yes }
+add_stability = 0.07
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_wnd_the_line_stops"
+name = "The Line Stops"
+desc = "Somebody reached up and pulled a cord. For the first time in eleven years you could hear the river from inside the plant."
+icon = "GFX_focus_generic_workers"
+x = 20
+y = 1
+requires = ["dsa_wnd_four_towns_one_debt"]
+exclusive = ["dsa_wnd_the_preacher_at_city_hall", "dsa_wnd_the_accountants_dine"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = communism communism > 0.20 }
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = communism }
+modifier = { factor = 3 communism > 0.35 }
+"""
+reward = """
+add_popularity = { ideology = communism popularity = 0.15 }
+add_war_support = 0.03
+"""
+
+[[focus]]
+id = "dsa_wnd_the_stewards_vote"
+name = "The Stewards' Council"
+desc = "One steward for every fifty men, chosen on the floor. Their first decree was about the lavatories. Their second was about the constitution, and was shorter."
+icon = "GFX_focus_generic_worker_administration"
+x = 22
+y = 2
+requires = ["dsa_wnd_the_line_stops"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = communism communism > 0.30 }
+"""
+ai = 3
+reward = """
+if = {
+	limit = { NOT = { has_government = communism } }
+	set_politics = { ruling_party = communism elections_allowed = no }
+	dsa_promote_real_leader = yes
+}
+dsa_ca_strengthen_camps = yes
+"""
+
+[[focus]]
+id = "dsa_wnd_the_plant_committee"
+name = "The Plant Committee"
+desc = "The head office is in Detroit, which is a foreign country now. It has been sent a letter explaining who is building the cars, and asking whether it would still like to buy some."
+icon = "GFX_focus_generic_communist_industry"
+x = 24
+y = 3
+requires = ["dsa_wnd_the_stewards_vote"]
+filters = ["INDUSTRY", "POLITICAL"]
+ai = 3
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_wnd_the_wives_council"
+name = "The Women on the Gate"
+desc = "The strike was won by the people who brought the soup. They have asked for half of the seats. The stewards were going to discuss it, but were told that it had been discussed."
+icon = "GFX_focus_generic_women_in_military"
+x = 26
+y = 4
+requires = ["dsa_wnd_the_plant_committee"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+add_stability = 0.08
+dsa_ca_strengthen_relief = yes
+add_political_power = 50
+"""
+
+# ==================== One industry ================================================
+
+[[focus]]
+id = "dsa_wnd_the_plants_reopen"
+name = "The Plants Reopen"
+desc = "Engines on this side, bodies on that side, and a tariff in between that was invented to make people build a second factory. They built it. It is here. It would be a shame not to use it."
+icon = "GFX_goal_generic_production"
+x = 28
+y = 0
+cost = 5
+filters = ["INDUSTRY"]
+ai = 20
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_political_power = 25
+dsa_ca_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_wnd_tool_and_die"
+name = "Tool and Die"
+desc = "The shops that make the tools that make the cars. There are eighty of them, in sheds, and they are the reason that anybody else in this city has a job."
+icon = "GFX_goal_generic_construct_civ_factory"
+x = 30
+y = 1
+requires = ["dsa_wnd_the_plants_reopen"]
+filters = ["INDUSTRY"]
+ai = 6
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_tech_bonus = { name = dsa_wnd_tool_and_die bonus = 0.5 uses = 1 category = industry }
+"""
+
+[[focus]]
+id = "dsa_wnd_the_distillery_town"
+name = "The Distillery Town"
+desc = "Walkerville was built by a whisky, down to the streetlamps. The export trade was very lively in the twenties, about which nobody here remembers anything."
+icon = "GFX_goal_generic_consumer_goods"
+x = 32
+y = 1
+requires = ["dsa_wnd_the_plants_reopen"]
+filters = ["INDUSTRY"]
+ai = 4
+reward = """
+add_cic = 300
+dsa_ca_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_wnd_something_besides_cars"
+name = "Something Besides Cars"
+desc = "Stoves, pumps, bed frames and a very good coffee grinder. The men say it is the same work. It is only that you can carry it home."
+icon = "GFX_focus_generic_refit_civilian_ships"
+x = 34
+y = 2
+requires = ["dsa_wnd_tool_and_die"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+dsa_ca_strengthen_works = yes
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_wnd_trucks_for_everybody"
+name = "Trucks for Everybody"
+desc = "Three governments have asked for trucks. None of them has said what is going to be in the back."
+icon = "GFX_focus_generic_truck"
+x = 36
+y = 2
+requires = ["dsa_wnd_tool_and_die"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+}
+add_tech_bonus = { name = dsa_wnd_trucks_for_everybody bonus = 0.5 uses = 1 category = motorized_equipment }
+"""
+
+[[focus]]
+id = "dsa_wnd_the_salt_under_the_river"
+name = "The Salt Under the River"
+desc = "There is a bed of it, a thousand feet down, laid by a sea that had no customs posts whatever."
+icon = "GFX_focus_generic_mineral_prospecting"
+x = 38
+y = 3
+requires = ["dsa_wnd_something_besides_cars"]
+filters = ["INDUSTRY"]
+ai = 4
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_tech_bonus = { name = dsa_wnd_the_salt_under_the_river bonus = 0.5 uses = 1 category = industry }
+"""
+
+[[focus]]
+id = "dsa_wnd_night_classes"
+name = "Night Classes at the Technical School"
+desc = "The men who run the lathes have been drawing improvements on the backs of their lunch bags for years. Give them paper."
+icon = "GFX_focus_generic_education"
+x = 40
+y = 3
+requires = ["dsa_wnd_trucks_for_everybody"]
+filters = ["RESEARCH"]
+ai = 6
+reward = """
+add_research_slot = 1
+add_tech_bonus = { name = dsa_wnd_night_classes bonus = 0.5 uses = 1 category = motorized_equipment }
+"""
+
+[[focus]]
+id = "dsa_wnd_relief_in_kind"
+name = "Gardens Along the Tracks"
+desc = "The company lets the men grow vegetables on its land, provided that they clock on first. The city will do it without the clock."
+icon = "GFX_focus_generic_farmland"
+x = 42
+y = 1
+requires = ["dsa_wnd_the_plants_reopen"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 6
+reward = """
+dsa_city_better_supply = yes
+dsa_ca_strengthen_relief = yes
+"""
+
+# ==================== The river ===================================================
+
+[[focus]]
+id = "dsa_wnd_the_river_is_open"
+name = "The River Is Open"
+desc = "Half of the families here have a cousin over there. The river is half a mile wide, and the two sides have never been able to keep a straight face about the border for long."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 44
+y = 0
+cost = 5
+filters = ["INDUSTRY"]
+ai = 18
+reward = """
+dsa_city_fill_stores = yes
+add_political_power = 25
+if = {
+	limit = { country_exists = MCH }
+	MCH = { add_opinion_modifier = { target = ROOT modifier = dsa_wnd_the_parts } }
+	add_opinion_modifier = { target = MCH modifier = dsa_wnd_the_parts }
+}
+"""
+
+[[focus]]
+id = "dsa_wnd_tolls_both_ways"
+name = "Tolls Both Ways"
+desc = "The bridge opened in 1929 and the tunnel in 1930, just in time for there to be no money to cross them with. People cross them now. It is a quarter."
+icon = "GFX_focus_generic_concessions"
+x = 46
+y = 1
+requires = ["dsa_wnd_the_river_is_open"]
+filters = ["INDUSTRY"]
+ai = 7
+reward = """
+add_ideas = dsa_wnd_the_tolls_spirit
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_wnd_essex_county_market"
+name = "The County Market"
+desc = "Tomatoes, tobacco, corn and early peas, from the warmest corner of Ontario. It lies all around us, and starts at the last streetcar stop."
+icon = "GFX_focus_generic_truck"
+x = 48
+y = 1
+requires = ["dsa_wnd_the_river_is_open"]
+filters = ["INDUSTRY"]
+ai = 8
+reward = """
+dsa_city_better_supply = yes
+if = {
+	limit = { country_exists = ONT }
+	ONT = { add_opinion_modifier = { target = ROOT modifier = dsa_wnd_border_home } }
+	add_opinion_modifier = { target = ONT modifier = dsa_wnd_border_home }
+}
+"""
+
+[[focus]]
+id = "dsa_wnd_no_tariff_on_parts"
+name = "No Tariff on Parts"
+desc = "An axle may now cross the river as often as it likes. The customs officer has been given the time to think about what he really wanted to do in life."
+icon = "GFX_goal_generic_trade"
+x = 50
+y = 2
+requires = ["dsa_wnd_tolls_both_ways"]
+filters = ["INDUSTRY"]
+ai = 7
+reward = """
+add_ideas = dsa_wnd_the_open_border_spirit
+if = {
+	limit = { country_exists = MCH }
+	MCH = { add_opinion_modifier = { target = ROOT modifier = dsa_wnd_the_parts } }
+	add_opinion_modifier = { target = MCH modifier = dsa_wnd_the_parts }
+}
+"""
+
+[[focus]]
+id = "dsa_wnd_eastern_market"
+name = "An Order From the Eastern Market"
+desc = "Detroit's market has more cabbages than Detroit. A barge brings the difference over on Tuesdays."
+icon = "GFX_focus_generic_supply_line"
+x = 52
+y = 2
+requires = ["dsa_wnd_essex_county_market"]
+filters = ["INDUSTRY"]
+ai = 6
+reward = """
+dsa_city_better_supply = yes
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_wnd_which_way_is_home"
+name = "Which Way Is Home?"
+desc = "We can see one of our neighbors from every window, and the other one sends us bills. It is not such an easy question as that makes it sound."
+icon = "GFX_focus_generic_treaty"
+x = 54
+y = 3
+requires = ["dsa_wnd_no_tariff_on_parts"]
+filters = ["POLITICAL"]
+available = """
+ NOT = { has_idea = dsa_br_first_year_spirit }
+"""
+ai = 9
+reward = """
+add_political_power = 25
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_wnd_home_rule_for_the_border"
+name = "Home Rule for the Border Cities"
+desc = "Go back to Ontario with our own budget, our own relief office and no commission. The regiments would like it. So would the insurance companies."
+icon = "GFX_goal_generic_improve_relations"
+x = 56
+y = 4
+requires = ["dsa_wnd_which_way_is_home"]
+exclusive = ["dsa_wnd_one_river", "dsa_wnd_a_seat_by_the_bridge", "dsa_wnd_an_open_city"]
+filters = ["POLITICAL"]
+available = """
+ country_exists = ONT
+"""
+ai = 8
+reward = """
+custom_effect_tooltip = dsa_br_tt_open_home
+set_country_flag = dsa_br_may_go_home
+add_ideas = dsa_wnd_a_budget_of_its_own_spirit
+if = {
+	limit = { country_exists = ONT }
+	ONT = { add_opinion_modifier = { target = ROOT modifier = dsa_wnd_border_home } }
+	add_opinion_modifier = { target = ONT modifier = dsa_wnd_border_home }
+}
+"""
+
+[[focus]]
+id = "dsa_wnd_one_river"
+name = "One River"
+desc = "A customs union with Michigan, one currency and one timetable. Nobody has ever stood for election on it. The veterans will not forgive it, the French parishes will not vote for it, and Ontario will not forget it. The flag at least stays ours."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 58
+y = 4
+requires = ["dsa_wnd_which_way_is_home"]
+exclusive = ["dsa_wnd_home_rule_for_the_border", "dsa_wnd_a_seat_by_the_bridge", "dsa_wnd_an_open_city"]
+filters = ["POLITICAL"]
+available = """
+ country_exists = MCH
+"""
+ai = 1
+reward = """
+add_ideas = dsa_wnd_one_river_spirit
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+if = {
+	limit = { country_exists = MCH }
+	MCH = { add_opinion_modifier = { target = ROOT modifier = dsa_wnd_the_parts } }
+	add_opinion_modifier = { target = MCH modifier = dsa_wnd_the_parts }
+}
+if = {
+	limit = { country_exists = ONT }
+	ONT = { add_opinion_modifier = { target = ROOT modifier = dsa_wnd_tied_itself } }
+	add_opinion_modifier = { target = ONT modifier = dsa_wnd_tied_itself }
+}
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_wnd_a_seat_by_the_bridge"
+name = "A Province at the Bridge"
+desc = "Canada ends here. We would like it to be written down that it also starts here, depending on which way you are driving."
+icon = "GFX_goal_generic_major_alliance"
+x = 60
+y = 4
+requires = ["dsa_wnd_which_way_is_home"]
+exclusive = ["dsa_wnd_home_rule_for_the_border", "dsa_wnd_one_river", "dsa_wnd_an_open_city"]
+filters = ["POLITICAL"]
+available = """
+ country_exists = CAN
+"""
+ai = 4
+reward = """
+custom_effect_tooltip = dsa_br_tt_open_canada
+set_country_flag = dsa_br_may_join_canada
+if = {
+	limit = { country_exists = CAN }
+	CAN = { add_opinion_modifier = { target = ROOT modifier = dsa_wnd_border_home } }
+	add_opinion_modifier = { target = CAN modifier = dsa_wnd_border_home }
+}
+"""
+
+[[focus]]
+id = "dsa_wnd_an_open_city"
+name = "An Open City"
+desc = "A city with a bridge, a tunnel and no particular loyalties during business hours."
+icon = "GFX_focus_generic_self_management"
+x = 62
+y = 4
+requires = ["dsa_wnd_which_way_is_home"]
+exclusive = ["dsa_wnd_home_rule_for_the_border", "dsa_wnd_one_river", "dsa_wnd_a_seat_by_the_bridge"]
+filters = ["POLITICAL"]
+ai = 3
+reward = """
+add_political_power = 100
+dsa_city_better_supply = yes
+dsa_ca_strengthen_militia = yes
+"""
+
+[[focus]]
+id = "dsa_wnd_one_card_two_cities"
+name = "Two Cities, One Union"
+desc = "The men in the two cities make the same car, at different wages, and each has been told for years that the other would do it for less. Somebody has rented a hall, in the middle of the bridge."
+icon = "GFX_focus_generic_social_democracy"
+x = 64
+y = 4
+requires = ["dsa_wnd_which_way_is_home"]
+filters = ["STABILITY", "INDUSTRY"]
+ai = 5
+reward = """
+add_ideas = dsa_wnd_two_cities_one_union_spirit
+if = {
+	limit = { country_exists = MCH }
+	MCH = { add_opinion_modifier = { target = ROOT modifier = dsa_wnd_the_parts } }
+	add_opinion_modifier = { target = MCH modifier = dsa_wnd_the_parts }
+}
+"""
+
+[[focus]]
+id = "dsa_wnd_the_essex_scottish"
+name = "The Essex Scottish"
+desc = "This border was fought over in 1812, and again in 1838, and there are people who will show you where. The regiment would like it known that it is on good terms with Detroit, and that it has a map."
+icon = "GFX_focus_generic_reinforcing_the_supply_network"
+x = 66
+y = 4
+requires = ["dsa_wnd_which_way_is_home"]
+filters = ["ARMY_XP", "MANPOWER"]
+ai = 4
+reward = """
+dsa_ca_strengthen_militia = yes
+add_manpower = 1500
+add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 500 producer = WND }
+"""
