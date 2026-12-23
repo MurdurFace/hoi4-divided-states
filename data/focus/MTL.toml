@@ -1,0 +1,699 @@
+# The Montreal focus tree. Design: docs/design/canada_breakaways.md, citing the Montreal section of docs/research/ca/quebec.md.
+# Region: 1226 (Montreal, province 4345). The city is mostly French-speaking and Catholic, and the text never makes it an English one.
+# No fascist path: the dossier says that such a Montreal would be an occupation. The Jewish community's support is bargained for.
+
+[tree]
+layout = "stacked"   # placed by tools/focus_layout.py: x here only orders the focuses
+id = "dsa_mtl_tree"
+tag = "MTL"
+initial = "dsa_mtl_the_city_is_bankrupt"
+
+[[include]]
+root = "dsa_ca_the_military_district"
+dx = 40
+
+[opinion]
+dsa_mtl_the_grain = 20
+dsa_mtl_the_switch = 20
+dsa_mtl_the_metropolis = 30
+
+[loc]
+dsa_mtl_the_grain = "Ships its grain through Montreal"
+dsa_mtl_the_switch = "The power contract"
+dsa_mtl_the_metropolis = "The metropolis and its province"
+
+# ==================== The mayor's accounts ========================================
+
+[[focus]]
+id = "dsa_mtl_the_city_is_bankrupt"
+name = "The City Is Bankrupt"
+desc = "It was announced in French and in English, and there was a certain pride in it: nobody else in Canada had gone broke on such a scale. The council meets by candlelight. There is nothing wrong with the lights. It is to make a point."
+icon = "GFX_goal_generic_national_unity"
+x = 2
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 50
+add_stability = 0.05
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_mtl_houde_takes_the_stairs"
+name = "Houde Takes the Stairs"
+desc = "Camillien Houde has been mayor, has resigned as mayor, and has come back up the stairs of City Hall to applause each time. The Main has not forgotten what Houde has said on platforms. It will want more than a speech."
+icon = "GFX_focus_generic_public_meetings"
+x = 4
+y = 1
+requires = ["dsa_mtl_the_city_is_bankrupt"]
+exclusive = ["dsa_mtl_the_port_and_the_city", "dsa_mtl_the_needle_trades"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = neutrality neutrality > 0.20 }
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = neutrality }
+modifier = { factor = 3 neutrality > 0.35 }
+"""
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.10 }
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_mtl_a_plate_for_everyone"
+name = "A Plate for Everyone"
+desc = "Houde governs by handshake, by telephone and by turning up at weddings. The kitchens are open. The accounts are being kept by somebody else, at the council's insistence."
+icon = "GFX_focus_generic_welfare"
+x = 6
+y = 2
+requires = ["dsa_mtl_houde_takes_the_stairs"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = neutrality neutrality > 0.28 }
+"""
+ai = 3
+reward = """
+if = {
+	limit = { NOT = { has_government = neutrality } }
+	set_politics = { ruling_party = neutrality elections_allowed = yes }
+	dsa_promote_real_leader = yes
+}
+dsa_ca_strengthen_relief = yes
+"""
+
+[[focus]]
+id = "dsa_mtl_the_mayor_crosses_the_main"
+name = "The Mayor Crosses the Main"
+desc = "In 1930 a heckler shouted against the Jews, and Houde agreed with him, aloud. The leaders of nearly sixty thousand citizens have not forgotten the date. They will support the mayor's city when the guarantees are law, and they will hold the pen while it is written."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 8
+y = 3
+requires = ["dsa_mtl_a_plate_for_everyone"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+add_stability = 0.05
+add_political_power = -25
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_mtl_the_mayor_stands_again"
+name = "The Mayor Stands Again"
+desc = "Houde calls an election, and is astonished by the number of people who think that it could be lost. The posters are magnificent."
+icon = "GFX_focus_generic_vote"
+x = 10
+y = 4
+requires = ["dsa_mtl_the_mayor_crosses_the_main"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+set_politics = { ruling_party = neutrality elections_allowed = yes }
+add_stability = 0.05
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_mtl_the_port_and_the_city"
+name = "The Port and the City"
+desc = "Aldermen, dockers, bankers, a rabbi, a canon and a man from the tramways. They have been put on one commission in the belief that they cannot all be wrong on the same day."
+icon = "GFX_focus_generic_election"
+x = 12
+y = 1
+requires = ["dsa_mtl_the_city_is_bankrupt"]
+exclusive = ["dsa_mtl_houde_takes_the_stairs", "dsa_mtl_the_needle_trades"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = democratic democratic > 0.20 }
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = democratic }
+modifier = { factor = 3 democratic > 0.35 }
+"""
+reward = """
+add_popularity = { ideology = democratic popularity = 0.10 }
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_mtl_the_commission_governs"
+name = "The Commission Governs"
+desc = "It sits in both languages, and each member is allowed ten minutes. The man from the tramways has never used more than two, and is thought to be the ablest of them."
+icon = "GFX_focus_generic_commission"
+x = 14
+y = 2
+requires = ["dsa_mtl_the_port_and_the_city"]
+filters = ["POLITICAL"]
+ai = 3
+reward = """
+if = {
+	limit = { NOT = { has_government = democratic } }
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+	dsa_promote_real_leader = yes
+}
+dsa_ca_strengthen_government = yes
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_mtl_an_elected_council"
+name = "One City, Every Ward"
+desc = "Women may vote for the council, and stand for it. The province has refused them that nearly every year. The city did it on a Tuesday, between a sewer and a street name."
+icon = "GFX_focus_generic_universal_suffrage"
+x = 16
+y = 3
+requires = ["dsa_mtl_the_commission_governs"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+add_stability = 0.06
+dsa_ca_strengthen_relief = yes
+"""
+
+[[focus]]
+id = "dsa_mtl_the_open_books"
+name = "The Books on the Counter"
+desc = "The accounts are placed on a counter in City Hall, where anybody may turn the pages. There was a queue on the first day. On the second there was one man, with a pencil. He has found eleven thousand dollars."
+icon = "GFX_focus_generic_court"
+x = 18
+y = 4
+requires = ["dsa_mtl_an_elected_council"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+add_political_power = 75
+add_stability = 0.04
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_mtl_the_needle_trades"
+name = "The Needle Trades"
+desc = "The dress shops are staffed by French Canadian girls and Jewish cutters, whom the owners had been relying on never to talk to each other. There was a strike. They talked."
+icon = "GFX_focus_generic_workers"
+x = 20
+y = 1
+requires = ["dsa_mtl_the_city_is_bankrupt"]
+exclusive = ["dsa_mtl_houde_takes_the_stairs", "dsa_mtl_the_port_and_the_city"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = communism communism > 0.08 }
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = communism }
+modifier = { factor = 3 communism > 0.35 }
+"""
+reward = """
+add_popularity = { ideology = communism popularity = 0.15 }
+add_war_support = 0.03
+"""
+
+[[focus]]
+id = "dsa_mtl_the_labor_council"
+name = "The Labor Council"
+desc = "Railwaymen, dressmakers and dockers take the council chamber. The motion to keep the chandeliers was carried by one vote."
+icon = "GFX_focus_generic_worker_administration"
+x = 22
+y = 2
+requires = ["dsa_mtl_the_needle_trades"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = communism communism > 0.28 }
+"""
+ai = 3
+reward = """
+if = {
+	limit = { NOT = { has_government = communism } }
+	set_politics = { ruling_party = communism elections_allowed = no }
+	dsa_promote_real_leader = yes
+}
+dsa_ca_strengthen_camps = yes
+"""
+
+[[focus]]
+id = "dsa_mtl_the_shops_elect"
+name = "The Shops Elect"
+desc = "Every shop with more than ten hands elects a committee. The nuns who run the hospitals have been asked to do so as well. They replied that they had been doing it for two hundred and fifty years."
+icon = "GFX_focus_generic_communist_industry"
+x = 24
+y = 3
+requires = ["dsa_mtl_the_labor_council"]
+filters = ["INDUSTRY", "POLITICAL"]
+ai = 3
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_mtl_nothing_is_padlocked"
+name = "Nothing Is Padlocked"
+desc = "No door in this city is to be locked because of what is printed or said behind it. This applies to the Party's opponents. The Party took some time over that sentence, and has kept to it."
+icon = "GFX_focus_generic_freedom_council"
+x = 26
+y = 4
+requires = ["dsa_mtl_the_shops_elect"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+add_stability = 0.08
+dsa_ca_strengthen_relief = yes
+add_political_power = 50
+"""
+
+# ==================== Bread, bonds and light ======================================
+
+[[focus]]
+id = "dsa_mtl_bread_light_and_the_rent"
+name = "Bread, Light and the Rent"
+desc = "Those are the three questions, and every alderman hears them on the way to work. There are four hundred lawyers in the building, and none of them has been asked about the constitution since the day it was printed."
+icon = "GFX_focus_generic_price_controls"
+x = 28
+y = 0
+cost = 5
+filters = ["INDUSTRY"]
+ai = 20
+reward = """
+dsa_city_fill_stores = yes
+add_political_power = 25
+add_cic = 200
+"""
+
+[[focus]]
+id = "dsa_mtl_bread_at_a_fixed_price"
+name = "Bread at a Fixed Price"
+desc = "One loaf, one price, on the window. The first baker to break it was denounced from two pulpits and a picket line, by noon."
+icon = "GFX_focus_generic_farmland"
+x = 30
+y = 1
+requires = ["dsa_mtl_bread_light_and_the_rent"]
+filters = ["STABILITY", "INDUSTRY"]
+ai = 7
+reward = """
+add_ideas = dsa_mtl_bread_first_spirit
+dsa_ca_strengthen_relief = yes
+"""
+
+[[focus]]
+id = "dsa_mtl_the_chalet_on_the_mountain"
+name = "The Chalet on the Mountain"
+desc = "Houde put the unemployed to work on viaducts, public baths and a chalet on top of Mount Royal, where a man with no job could at least look down on the banks. Do it again, and pay for it this time."
+icon = "GFX_focus_generic_public_works"
+x = 32
+y = 1
+requires = ["dsa_mtl_bread_light_and_the_rent"]
+filters = ["INDUSTRY"]
+ai = 7
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+dsa_ca_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_mtl_the_bonds_are_honored"
+name = "The Bonds Are Honored"
+desc = "The largest creditor of this city works across the street from it. Pay what is due, in installments, and ask that he take his hat off when he comes in."
+icon = "GFX_focus_generic_stockpile_currency"
+x = 34
+y = 2
+requires = ["dsa_mtl_bread_at_a_fixed_price"]
+exclusive = ["dsa_mtl_the_bonds_are_stopped"]
+filters = ["INDUSTRY"]
+ai = 4
+reward = """
+add_ideas = dsa_mtl_saint_james_street_spirit
+add_political_power = -25
+add_cic = 300
+"""
+
+[[focus]]
+id = "dsa_mtl_the_bonds_are_stopped"
+name = "The Coupons Can Wait"
+desc = "The payment falls due on the same day as the relief. There is one sum of money and there are two envelopes. The council has licked the larger one."
+icon = "GFX_focus_generic_crush_capitalism"
+x = 36
+y = 2
+requires = ["dsa_mtl_bread_at_a_fixed_price"]
+exclusive = ["dsa_mtl_the_bonds_are_honored"]
+filters = ["INDUSTRY"]
+ai = 3
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_stability = 0.03
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_mtl_the_rolling_stock_works"
+name = "Locomotives for Six Countries"
+desc = "The shops here built engines for a railway that ran from sea to sea. It now runs through a dozen customs posts, and wears out its brakes at every one. Business is excellent."
+icon = "GFX_focus_generic_railroad"
+x = 38
+y = 2
+requires = ["dsa_mtl_the_chalet_on_the_mountain"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_tech_bonus = { name = dsa_mtl_the_rolling_stock_works bonus = 0.5 uses = 1 category = industry }
+"""
+
+[[focus]]
+id = "dsa_mtl_the_shirt_and_the_shoe"
+name = "The Shirt and the Shoe"
+desc = "Half of the country used to be dressed from a few streets in this city. The country has gone. It has not gone naked."
+icon = "GFX_goal_generic_construct_civ_factory"
+x = 40
+y = 2
+requires = ["dsa_mtl_the_chalet_on_the_mountain"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+dsa_ca_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_mtl_the_flying_boats"
+name = "The Flying Boats"
+desc = "Vickers, Fairchild and Noorduyn build aircraft within a few miles of each other: sturdy things, meant for lakes. Several governments have asked what else they might carry."
+icon = "GFX_goal_generic_air_production"
+x = 42
+y = 3
+requires = ["dsa_mtl_the_rolling_stock_works"]
+filters = ["INDUSTRY", "RESEARCH"]
+ai = 4
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+}
+add_tech_bonus = { name = dsa_mtl_the_flying_boats bonus = 0.5 uses = 1 category = air_equipment }
+"""
+
+[[focus]]
+id = "dsa_mtl_two_universities"
+name = "Two Universities"
+desc = "One is French, one is English, and there is a mountain between them. The city pays for one laboratory, in the middle, with two doors."
+icon = "GFX_focus_generic_university_1"
+x = 44
+y = 3
+requires = ["dsa_mtl_the_shirt_and_the_shoe"]
+filters = ["RESEARCH"]
+ai = 6
+reward = """
+add_research_slot = 1
+add_tech_bonus = { name = dsa_mtl_two_universities bonus = 0.5 uses = 1 category = electronics }
+"""
+
+[[focus]]
+id = "dsa_mtl_the_other_banks"
+name = "The Penny Banks"
+desc = "Not the ones with pillars. The parish savings banks, the credit unions and the loan societies along the Main lend ten dollars at a time, and are paid back."
+icon = "GFX_focus_generic_monetary_union"
+x = 46
+y = 3
+requires_any = ["dsa_mtl_the_bonds_are_honored", "dsa_mtl_the_bonds_are_stopped"]
+filters = ["INDUSTRY"]
+ai = 4
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_stability = 0.02
+"""
+
+[[focus]]
+id = "dsa_mtl_a_room_with_a_bath"
+name = "A Room With a Bath"
+desc = "There are a great many outside staircases in this city, and not enough inside plumbing. The council will pay for the plumbing. It has been asked to leave the staircases alone."
+icon = "GFX_focus_generic_low_cost_housing"
+x = 48
+y = 4
+requires = ["dsa_mtl_two_universities"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 4
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+dsa_ca_strengthen_relief = yes
+"""
+
+# ==================== The harbor ==================================================
+
+[[focus]]
+id = "dsa_mtl_the_harbor_opens"
+name = "The Harbor Opens"
+desc = "The ice goes out in April. The first captain into port is given a gold-headed cane, by a tradition older than the bankruptcy. He is now also given an invoice."
+icon = "GFX_focus_generic_merchant_fleet"
+x = 50
+y = 0
+cost = 5
+filters = ["INDUSTRY"]
+ai = 15
+reward = """
+add_equipment_to_stockpile = { type = convoy_1 amount = 10 producer = MTL }
+dsa_city_fill_stores = yes
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_mtl_the_dues_are_ours"
+name = "The Dues Are Ours"
+desc = "Every ship that ties up here has always paid somebody. For the first time it pays the people who can see it from their windows."
+icon = "GFX_focus_generic_concessions"
+x = 52
+y = 1
+requires = ["dsa_mtl_the_harbor_opens"]
+filters = ["INDUSTRY"]
+ai = 7
+reward = """
+add_ideas = dsa_mtl_the_port_dues_spirit
+if = {
+	limit = { country_exists = SKW }
+	SKW = { add_opinion_modifier = { target = ROOT modifier = dsa_mtl_the_grain } }
+	add_opinion_modifier = { target = SKW modifier = dsa_mtl_the_grain }
+}
+"""
+
+[[focus]]
+id = "dsa_mtl_two_languages_on_the_door"
+name = "Two Languages on the Door"
+desc = "Most of this city speaks French. A good part of it speaks English. The Main speaks Yiddish, and the next street speaks Italian. The law will have two official languages, and will protect the schools and the faith of everybody. It is posted where the padlocks were."
+icon = "GFX_focus_generic_court"
+x = 54
+y = 1
+requires = ["dsa_mtl_the_harbor_opens"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 8
+reward = """
+add_ideas = dsa_mtl_the_guarantees_spirit
+add_political_power = -25
+"""
+
+[[focus]]
+id = "dsa_mtl_a_contract_for_the_rivers"
+name = "A Contract for the Rivers"
+desc = "Our electricity comes from rivers that belong to Quebec. They could put out the lights tomorrow. They would then have nobody to sell to, and both sides know it, and that is as good as a treaty. We have asked for a treaty."
+icon = "GFX_focus_generic_hydroelectric_energy"
+x = 56
+y = 2
+requires = ["dsa_mtl_the_dues_are_ours"]
+filters = ["INDUSTRY"]
+ai = 7
+reward = """
+add_ideas = dsa_mtl_power_agreement_spirit
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+if = {
+	limit = { country_exists = QUE }
+	QUE = { add_opinion_modifier = { target = ROOT modifier = dsa_mtl_the_switch } }
+	add_opinion_modifier = { target = QUE modifier = dsa_mtl_the_switch }
+}
+"""
+
+[[focus]]
+id = "dsa_mtl_market_boats"
+name = "The Market Boats"
+desc = "Farm boats from up and down the river, tying up at the foot of Bonsecours Market as they did a hundred years ago. The city provides the wharf, the scales and a policeman who looks the other way about the cider."
+icon = "GFX_focus_generic_farmland"
+x = 58
+y = 2
+requires = ["dsa_mtl_the_dues_are_ours"]
+filters = ["INDUSTRY"]
+ai = 8
+reward = """
+dsa_city_better_supply = yes
+if = {
+	limit = { country_exists = ONT }
+	ONT = { add_opinion_modifier = { target = ROOT modifier = dsa_mtl_the_grain } }
+	add_opinion_modifier = { target = ONT modifier = dsa_mtl_the_grain }
+}
+"""
+
+[[focus]]
+id = "dsa_mtl_the_grain_elevators"
+name = "A Winter in the Elevators"
+desc = "The elevators on the waterfront hold enough prairie wheat to feed the city until spring. It was always there. It was always somebody else's."
+icon = "GFX_focus_generic_supply_line"
+x = 60
+y = 3
+requires = ["dsa_mtl_market_boats"]
+filters = ["INDUSTRY"]
+ai = 6
+reward = """
+dsa_city_better_supply = yes
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_mtl_the_question_after_bread"
+name = "The Question After Bread"
+desc = "The city is fed, lit and more or less paid for. It can now afford to ask what it is. The aldermen have set aside an evening."
+icon = "GFX_focus_generic_treaty"
+x = 62
+y = 2
+requires = ["dsa_mtl_two_languages_on_the_door"]
+filters = ["POLITICAL"]
+available = """
+ NOT = { has_idea = dsa_br_first_year_spirit }
+"""
+ai = 9
+reward = """
+add_political_power = 25
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_mtl_the_metropolis_comes_home"
+name = "The Metropolis Comes Home"
+desc = "Quebec without Montreal is a body without its lungs, and Montreal without Quebec is a pair of lungs on a table. Go home, with a charter: our purse, our guarantees, our loud mayors."
+icon = "GFX_goal_generic_improve_relations"
+x = 64
+y = 3
+requires = ["dsa_mtl_the_question_after_bread"]
+exclusive = ["dsa_mtl_a_province_on_an_island", "dsa_mtl_everybodys_harbor"]
+filters = ["POLITICAL"]
+available = """
+ country_exists = QUE
+"""
+ai = 10
+reward = """
+custom_effect_tooltip = dsa_br_tt_open_home
+set_country_flag = dsa_br_may_go_home
+if = {
+	limit = { country_exists = QUE }
+	QUE = { add_opinion_modifier = { target = ROOT modifier = dsa_mtl_the_metropolis } }
+	add_opinion_modifier = { target = QUE modifier = dsa_mtl_the_metropolis }
+}
+add_stability = 0.05
+"""
+
+[[focus]]
+id = "dsa_mtl_a_province_on_an_island"
+name = "A Province on an Island"
+desc = "A million people, two languages and one very large deficit. If Canada is to be put together again, it might start with a place that already looks like it."
+icon = "GFX_goal_generic_major_alliance"
+x = 66
+y = 3
+requires = ["dsa_mtl_the_question_after_bread"]
+exclusive = ["dsa_mtl_the_metropolis_comes_home", "dsa_mtl_everybodys_harbor"]
+filters = ["POLITICAL"]
+available = """
+ country_exists = CAN
+"""
+ai = 4
+reward = """
+custom_effect_tooltip = dsa_br_tt_open_canada
+set_country_flag = dsa_br_may_join_canada
+if = {
+	limit = { country_exists = CAN }
+	CAN = { add_opinion_modifier = { target = ROOT modifier = dsa_mtl_the_metropolis } }
+	add_opinion_modifier = { target = CAN modifier = dsa_mtl_the_metropolis }
+}
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_mtl_everybodys_harbor"
+name = "Everybody's Harbor"
+desc = "Belong to nobody, trade with everybody, and keep the relief kitchens open until it works. It has been done in Hamburg and in Venice. We have looked up how both of those ended."
+icon = "GFX_goal_generic_neutrality_focus"
+x = 68
+y = 3
+requires = ["dsa_mtl_the_question_after_bread"]
+exclusive = ["dsa_mtl_the_metropolis_comes_home", "dsa_mtl_a_province_on_an_island"]
+filters = ["POLITICAL"]
+ai = 2
+reward = """
+add_ideas = dsa_mtl_everyones_port_spirit
+dsa_city_better_supply = yes
+add_equipment_to_stockpile = { type = convoy_1 amount = 10 producer = MTL }
+"""
+
+[[focus]]
+id = "dsa_mtl_the_regiments_of_the_city"
+name = "The Regiments of the City"
+desc = "The Black Watch drills on Bleury Street and the Fusiliers Mont-Royal a mile away, and each has long had a private view of the other. They have been given one staff, one mess and two cooks."
+icon = "GFX_focus_generic_reinforcing_the_supply_network"
+x = 70
+y = 3
+requires = ["dsa_mtl_the_question_after_bread"]
+filters = ["ARMY_XP", "MANPOWER"]
+ai = 4
+reward = """
+dsa_ca_strengthen_militia = yes
+add_manpower = 2500
+add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 500 producer = MTL }
+"""
+
+[[focus]]
+id = "dsa_mtl_the_river_below_the_city"
+name = "The River Below the City"
+desc = "Anyone who comes for the city must come by the river or over the bridges. There are guns at both now. They point outward. It was put in the order twice."
+icon = "GFX_focus_generic_coastal_fort"
+x = 72
+y = 4
+requires = ["dsa_mtl_the_regiments_of_the_city"]
+filters = ["ARMY_XP"]
+ai = 3
+reward = """
+if = {
+	limit = { owns_state = 1226 }
+	1226 = { add_building_construction = { type = bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } }
+}
+if = {
+	limit = { owns_state = 1226 }
+	1226 = { add_building_construction = { type = bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } }
+}
+add_tech_bonus = { name = dsa_mtl_the_river_below_the_city bonus = 0.5 uses = 1 category = artillery }
+"""
