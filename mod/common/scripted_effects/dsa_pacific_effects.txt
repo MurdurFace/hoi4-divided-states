@@ -11,6 +11,188 @@ dsa_find_voices = {
 	else = { 371 = { controller = { if = { limit = { dsa_is_state_nation = yes } save_global_event_target_as = dsa_gulf_voice } } } }
 }
 
+dsa_bcl_deal_tokyo = {
+	custom_effect_tooltip = dsa_bcl_tt_deal_tokyo
+	hidden_effect = {
+		add_to_variable = { dsa_bcl_tokyo = 10 }
+		subtract_from_variable = { dsa_bcl_crown = 5 }
+		if = {
+			limit = { NOT = { JAP = { has_country_flag = dsa_oil_agreement } } }
+			subtract_from_variable = { dsa_bcl_california = 5 }
+		}
+		dsa_bcl_count_customers = yes
+		if = {
+			limit = { country_exists = CHI country_exists = JAP CHI = { has_war_with = JAP } }
+			CHI = { add_opinion_modifier = { target = PREV modifier = dsa_sold_to_tokyo } }
+		}
+	}
+}
+
+dsa_bcl_deal_crown = {
+	custom_effect_tooltip = dsa_bcl_tt_deal_crown
+	hidden_effect = {
+		add_to_variable = { dsa_bcl_crown = 10 }
+		subtract_from_variable = { dsa_bcl_tokyo = 5 }
+		subtract_from_variable = { dsa_bcl_olympia = 5 }
+		dsa_bcl_count_customers = yes
+	}
+}
+
+dsa_bcl_deal_california = {
+	custom_effect_tooltip = dsa_bcl_tt_deal_california
+	hidden_effect = {
+		add_to_variable = { dsa_bcl_california = 10 }
+		subtract_from_variable = { dsa_bcl_crown = 5 }
+		subtract_from_variable = { dsa_bcl_olympia = 5 }
+		dsa_bcl_count_customers = yes
+	}
+}
+
+dsa_bcl_deal_olympia = {
+	custom_effect_tooltip = dsa_bcl_tt_deal_olympia
+	hidden_effect = {
+		add_to_variable = { dsa_bcl_olympia = 10 }
+		subtract_from_variable = { dsa_bcl_tokyo = 5 }
+		subtract_from_variable = { dsa_bcl_california = 5 }
+		dsa_bcl_count_customers = yes
+	}
+}
+
+dsa_bcl_lose_tokyo = {
+	custom_effect_tooltip = dsa_bcl_tt_lose_tokyo
+	hidden_effect = { subtract_from_variable = { dsa_bcl_tokyo = 10 } dsa_bcl_count_customers = yes }
+}
+
+dsa_bcl_lose_crown = {
+	custom_effect_tooltip = dsa_bcl_tt_lose_crown
+	hidden_effect = { subtract_from_variable = { dsa_bcl_crown = 10 } dsa_bcl_count_customers = yes }
+}
+
+dsa_bcl_lose_california = {
+	custom_effect_tooltip = dsa_bcl_tt_lose_california
+	hidden_effect = { subtract_from_variable = { dsa_bcl_california = 10 } dsa_bcl_count_customers = yes }
+}
+
+dsa_bcl_lose_olympia = {
+	custom_effect_tooltip = dsa_bcl_tt_lose_olympia
+	hidden_effect = { subtract_from_variable = { dsa_bcl_olympia = 10 } dsa_bcl_count_customers = yes }
+}
+
+dsa_bcl_count_customers = {
+	clamp_variable = { var = dsa_bcl_tokyo min = 0 max = 100 }
+	clamp_variable = { var = dsa_bcl_crown min = 0 max = 100 }
+	clamp_variable = { var = dsa_bcl_california min = 0 max = 100 }
+	clamp_variable = { var = dsa_bcl_olympia min = 0 max = 100 }
+	if = {
+		limit = { country_exists = JAP NOT = { has_war_with = JAP } }
+		if = {
+			limit = { check_variable = { dsa_bcl_tokyo > 59 } NOT = { has_idea = dsa_bcl_yokohama_contract_spirit } }
+			add_ideas = dsa_bcl_yokohama_contract_spirit
+		}
+		if = { limit = { check_variable = { dsa_bcl_tokyo < 50 } } remove_ideas = dsa_bcl_yokohama_contract_spirit }
+		if = {
+			limit = { check_variable = { dsa_bcl_tokyo < 21 } NOT = { has_idea = dsa_bcl_surtax_again_spirit } }
+			add_ideas = dsa_bcl_surtax_again_spirit
+		}
+		if = { limit = { check_variable = { dsa_bcl_tokyo > 29 } } remove_ideas = dsa_bcl_surtax_again_spirit }
+	}
+	else = {
+		remove_ideas = dsa_bcl_yokohama_contract_spirit
+		remove_ideas = dsa_bcl_surtax_again_spirit
+	}
+	if = {
+		limit = { country_exists = ENG NOT = { has_war_with = ENG } }
+		if = {
+			limit = { check_variable = { dsa_bcl_crown > 59 } NOT = { has_idea = dsa_bcl_imperial_preference_spirit } }
+			add_ideas = dsa_bcl_imperial_preference_spirit
+		}
+		if = { limit = { check_variable = { dsa_bcl_crown < 50 } } remove_ideas = dsa_bcl_imperial_preference_spirit }
+		if = {
+			limit = { check_variable = { dsa_bcl_crown < 21 } NOT = { has_idea = dsa_bcl_london_shops_elsewhere_spirit } }
+			add_ideas = dsa_bcl_london_shops_elsewhere_spirit
+		}
+		if = { limit = { check_variable = { dsa_bcl_crown > 29 } } remove_ideas = dsa_bcl_london_shops_elsewhere_spirit }
+	}
+	else = {
+		remove_ideas = dsa_bcl_imperial_preference_spirit
+		remove_ideas = dsa_bcl_london_shops_elsewhere_spirit
+	}
+	if = {
+		limit = { dsa_pacific_speaks = yes NOT = { has_war_with = event_target:dsa_pacific_voice } }
+		if = {
+			limit = { check_variable = { dsa_bcl_california > 59 } NOT = { has_idea = dsa_bcl_san_pedro_run_spirit } }
+			add_ideas = dsa_bcl_san_pedro_run_spirit
+		}
+		if = { limit = { check_variable = { dsa_bcl_california < 50 } } remove_ideas = dsa_bcl_san_pedro_run_spirit }
+		if = {
+			limit = { check_variable = { dsa_bcl_california < 21 } NOT = { has_idea = dsa_bcl_gray_ships_spirit } }
+			add_ideas = dsa_bcl_gray_ships_spirit
+		}
+		if = { limit = { check_variable = { dsa_bcl_california > 29 } } remove_ideas = dsa_bcl_gray_ships_spirit }
+	}
+	else = {
+		remove_ideas = dsa_bcl_san_pedro_run_spirit
+		remove_ideas = dsa_bcl_gray_ships_spirit
+	}
+	if = {
+		limit = { country_exists = WSH NOT = { has_war_with = WSH } }
+		if = {
+			limit = { check_variable = { dsa_bcl_olympia > 59 } NOT = { has_idea = dsa_bcl_open_strait_spirit } }
+			add_ideas = dsa_bcl_open_strait_spirit
+		}
+		if = { limit = { check_variable = { dsa_bcl_olympia < 50 } } remove_ideas = dsa_bcl_open_strait_spirit }
+		if = {
+			limit = { check_variable = { dsa_bcl_olympia < 21 } NOT = { has_idea = dsa_bcl_nobody_loads_spirit } }
+			add_ideas = dsa_bcl_nobody_loads_spirit
+		}
+		if = { limit = { check_variable = { dsa_bcl_olympia > 29 } } remove_ideas = dsa_bcl_nobody_loads_spirit }
+	}
+	else = {
+		remove_ideas = dsa_bcl_open_strait_spirit
+		remove_ideas = dsa_bcl_nobody_loads_spirit
+	}
+}
+
+dsa_bcl_cargo_arrives = {
+	add_timed_idea = { idea = dsa_bcl_coast_cargo_spirit days = 365 }
+}
+
+dsa_bcl_take_yukon = {
+	transfer_state = 864
+	set_country_flag = dsa_bcl_holds_yukon
+}
+
+dsa_bcl_the_twelve_go = {
+	clr_country_flag = dsa_bcl_the_twelve
+	if = { limit = { has_idea = dsa_bcl_council_sits_spirit } remove_ideas = dsa_bcl_council_sits_spirit }
+	if = { limit = { has_idea = dsa_bcl_scapegoats_spirit } remove_ideas = dsa_bcl_scapegoats_spirit }
+	add_popularity = { ideology = fascism popularity = -0.40 }
+	set_politics = { ruling_party = neutrality elections_allowed = yes }
+	promote_character = dsa_bcl_rolf_bruhn
+}
+
+dsa_bcl_china_is_grateful = {
+	if = { limit = { country_exists = CHI } CHI = { add_opinion_modifier = { target = PREV modifier = dsa_stopped_the_tankers } } }
+}
+
+dsa_bcl_china_remembers = {
+	if = { limit = { country_exists = CHI } CHI = { add_opinion_modifier = { target = PREV modifier = dsa_sold_to_tokyo } } }
+}
+
+dsa_bcl_london_is_pleased = {
+	if = { limit = { country_exists = ENG } ENG = { add_opinion_modifier = { target = PREV modifier = dsa_ca_loyal_to_the_crown } } }
+}
+
+dsa_bcl_the_shore_is_pleased = {
+	if = { limit = { country_exists = WSH } WSH = { add_opinion_modifier = { target = PREV modifier = dsa_ca_good_neighbor } } }
+	if = { limit = { dsa_pacific_speaks = yes } event_target:dsa_pacific_voice = { add_opinion_modifier = { target = PREV modifier = dsa_ca_good_neighbor } } }
+}
+
+dsa_bcl_the_clause_is_struck_out = {
+	if = { limit = { country_exists = CHI } CHI = { add_opinion_modifier = { target = PREV modifier = dsa_ended_exclusion } } }
+	if = { limit = { country_exists = JAP } JAP = { add_opinion_modifier = { target = PREV modifier = dsa_ended_exclusion } } }
+}
+
 dsa_ca_raise_standing = {
 	custom_effect_tooltip = dsa_ca_tt_standing_up
 	hidden_effect = {
