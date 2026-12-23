@@ -13,6 +13,8 @@ Paste the newest entry into the Workshop change notes box when uploading.
 - Late in the game, British Columbia may invite Washington and Oregon to talk about a river.
 - Countries with fewer than five civilian factories can put the unemployed to work, and build one at a time. Pay the going wage,
   pay relief rates, or, in some places, pay nothing and be asked about it later.
+- The country selection screen now shows 37 countries, Canada included, with buttons for each region. Each has its own description,
+  its starting spirits and a few of its focuses. Every other country can still be picked on the map.
 - Every general, admiral and advisor now has a portrait on every screen.
 - Requirements for decisions, focuses and advisors are written in plain words, with the number you need and the number you have.
 - The biggest events in North America now make World News: the fall of a large state, a federation, a province leaving Canada, a
