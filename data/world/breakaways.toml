@@ -1,0 +1,295 @@
+# What a Canadian breakaway may do once it exists (docs/design/canada_breakaways.md). Built by tools/pacific.py; the province's
+# side of losing one is in tools/breakaways.py, and the answers are in data/events/breakaways.toml.
+#
+# Belonging. No breakaway is ever annexed. It may take a charter from its old province, enter Canada as a province, or ask London
+# to make it a colony; its own tree decides which it may ask for (dsa_br_may_go_home, dsa_br_may_join_canada, dsa_br_may_ask_london).
+# It is then a subject that keeps its government, its focuses and its player, and it may leave again after two years.
+# The old province's own comings and goings reach it by letters 18, 19 and 28: tools/breakaways.py calls them from dsa_ca_leave,
+# dsa_ca_come_back, the Prairie Union's vote and Columbia's proclamation.
+#
+# The stores. A city cannot feed itself. dsa_city_stores runs from 0 to 100, and dsa_city_change is what the next month will do to
+# it: 3 are eaten, an agreement with the old province or the other supplier brings 3 each, belonging to somebody brings 3, a closed
+# road takes 4, and dsa_city_better_supply (called by focuses) adds 1 a month for good.
+
+[[trigger]]
+id = "dsa_city_can_trade"
+body = "dsa_br_is_free_city = yes has_capitulated = no"
+
+[[effect]]
+id = "dsa_city_count_stores"
+body = """
+set_variable = { dsa_city_change = -3 }
+add_to_variable = { dsa_city_change = dsa_city_gain }
+if = {
+	limit = { has_country_flag = dsa_city_province_sells dsa_br_old_province_exists = yes }
+	add_to_variable = { dsa_city_change = 3 }
+}
+if = {
+	limit = { has_country_flag = dsa_city_supplier_sells dsa_br_supplier_exists = yes }
+	add_to_variable = { dsa_city_change = 3 }
+}
+if = {
+	limit = { is_subject = yes }
+	add_to_variable = { dsa_city_change = 3 }
+}
+if = {
+	limit = { has_country_flag = dsa_city_road_closed }
+	subtract_from_variable = { dsa_city_change = 4 }
+}
+"""
+
+[[effect]]
+id = "dsa_city_better_supply"
+body = """
+custom_effect_tooltip = dsa_city_tt_better_supply
+hidden_effect = {
+	add_to_variable = { dsa_city_gain = 1 }
+	dsa_city_count_stores = yes
+}
+"""
+
+[[effect]]
+id = "dsa_city_fill_stores"
+body = """
+custom_effect_tooltip = dsa_city_tt_fill_stores
+hidden_effect = {
+	add_to_variable = { dsa_city_stores = 15 }
+	dsa_city_check_shelves = yes
+}
+"""
+
+[[effect]]
+id = "dsa_city_check_shelves"
+body = """
+clamp_variable = { var = dsa_city_stores min = 0 max = 100 }
+if = {
+	limit = { check_variable = { dsa_city_stores < 1 } NOT = { has_idea = dsa_city_empty_shelves_spirit } }
+	country_event = { id = dsa_br_letter.27 }
+}
+if = {
+	limit = { check_variable = { dsa_city_stores > 24 } has_idea = dsa_city_empty_shelves_spirit }
+	remove_ideas = dsa_city_empty_shelves_spirit
+}
+if = {
+	limit = { check_variable = { dsa_city_stores > 74 } NOT = { has_idea = dsa_city_full_shelves_spirit } }
+	add_ideas = dsa_city_full_shelves_spirit
+}
+if = {
+	limit = { check_variable = { dsa_city_stores < 60 } has_idea = dsa_city_full_shelves_spirit }
+	remove_ideas = dsa_city_full_shelves_spirit
+}
+"""
+
+[[monthly]]
+tag = ["WIN", "MTL", "HFX", "WND", "VCV", "TOR"]
+effect = """
+dsa_city_count_stores = yes
+add_to_variable = { dsa_city_stores = dsa_city_change }
+dsa_city_check_shelves = yes
+"""
+
+[[opinion]]
+id = "dsa_br_kept_their_word"
+name = "Signed the charter"
+value = 40
+
+[[opinion]]
+id = "dsa_br_sells_us_food"
+name = "Keeps the city fed"
+value = 20
+
+[[opinion]]
+id = "dsa_br_closed_the_road"
+name = "Closed the road"
+value = -40
+
+[[opinion]]
+id = "dsa_br_took_our_region"
+name = "Took in a part of our province"
+value = -20
+
+# ---------------------------------------------------------------- where it belongs ----
+
+[[category]]
+id = "dsa_br_belonging_category"
+tag = ["CBR", "VIS", "NTO", "ACA", "WIN", "MTL", "HFX", "WND", "VCV", "TOR"]
+name = "Whose Country Is This?"
+desc = "We are a country, and it says so on the door. It need not be the end of the matter. A charter from the old province, a seat beside the other provinces, or a governor from London would each cost us something and leave us our own government. Our own plans decide which of them we may ask for, and nobody can ask on our behalf."
+icon = "GFX_decision_category_generic_foreign_policy"
+
+[[decision]]
+category = "dsa_br_belonging_category"
+id = "dsa_br_ask_to_go_home"
+name = "Ask for a Charter"
+desc = "Go back to the old province, on terms: our own council, our own purse, and a charter that it cannot change without us."
+icon = "generic_form_nation"
+cost = 50
+cooldown = 180
+visible = "is_subject = no dsa_br_old_province_exists = yes"
+available = "custom_trigger_tooltip = { tooltip = dsa_br_tt_may_go_home has_country_flag = dsa_br_may_go_home } has_war = no"
+effect = "dsa_br_ask_for_a_charter = yes"
+ai = "base = 12"
+
+[[decision]]
+category = "dsa_br_belonging_category"
+id = "dsa_br_ask_ottawa"
+name = "Ask Ottawa for a Seat"
+desc = "Enter Canada as a province of our own. The British North America Act explains how a province is made. It takes the view that there will be somebody in Ottawa to do it."
+icon = "generic_political_address"
+cost = 75
+cooldown = 180
+visible = "is_subject = no country_exists = CAN"
+available = "custom_trigger_tooltip = { tooltip = dsa_br_tt_may_join_canada has_country_flag = dsa_br_may_join_canada } has_war = no"
+effect = "CAN = { country_event = { id = dsa_br_letter.10 days = 5 } }"
+ai = "base = 10"
+
+[[decision]]
+category = "dsa_br_belonging_category"
+id = "dsa_br_ask_london"
+name = "Ask London for a Governor"
+desc = "A colony of the Crown, with a governor who signs what our own council decides. It sounds like going backward. So did Confederation."
+icon = "generic_monarchy"
+cost = 75
+cooldown = 180
+visible = "is_subject = no country_exists = ENG"
+available = "custom_trigger_tooltip = { tooltip = dsa_br_tt_may_ask_london has_country_flag = dsa_br_may_ask_london } has_war = no"
+effect = "ENG = { country_event = { id = dsa_br_letter.14 days = 7 } }"
+ai = "base = 10"
+
+[[decision]]
+category = "dsa_br_belonging_category"
+id = "dsa_br_go_our_own_way"
+name = "Give Notice"
+desc = "The arrangement was tried in good faith, and two years is long enough to know. We thank them for it, and will be a country again from the first of the month."
+icon = "generic_independence"
+cost = 100
+cooldown = 730
+visible = "is_subject = yes OR = { has_country_flag = dsa_br_chartered has_country_flag = dsa_br_in_canada has_country_flag = dsa_br_colony }"
+available = "NOT = { has_country_flag = dsa_br_new_here }"
+effect = """
+add_stability = -0.05
+OVERLORD = { country_event = { id = dsa_br_letter.17 days = 1 } }
+dsa_br_leave_overlord = yes
+"""
+ai = "base = 0"
+
+# --------------------------------------------------------------- the city's stores ----
+
+[[category]]
+id = "dsa_city_stores_category"
+tag = ["WIN", "MTL", "HFX", "WND", "VCV", "TOR"]
+name = "The City's Stores"
+desc = "No city grows its own dinner. The warehouses hold §Y[?dsa_city_stores|0]§! out of 100, and the next month will change that by §Y[?dsa_city_change|0+]§!. At nothing the shelves are empty and everyone knows whose fault it is. Above 75 they stop asking. We can buy food, ask those who grow it to sell it to us regularly, or ask the city to eat less."
+icon = "GFX_decision_category_generic_economy"
+
+[[decision]]
+category = "dsa_city_stores_category"
+id = "dsa_city_buy_food"
+name = "Buy a Trainload"
+desc = "Flour, potatoes, milk powder and coal, at the price a hungry city is asked to pay."
+icon = "generic_consumer_goods"
+cost = 30
+cooldown = 60
+available = "dsa_city_can_trade = yes check_variable = { dsa_city_stores < 86 }"
+effect = """
+add_cic = -150
+dsa_city_fill_stores = yes
+"""
+ai = """
+base = 0
+modifier = { add = 20 check_variable = { dsa_city_stores < 35 } }
+"""
+
+[[decision]]
+category = "dsa_city_stores_category"
+id = "dsa_city_ask_the_province"
+name = "Ask the Old Province to Sell"
+desc = "Its farmers have wheat, milk and nobody to sell it to. We have two hundred streets of customers. Pride is the only thing in the way, and it does not keep."
+icon = "generic_political_discourse"
+cost = 30
+cooldown = 180
+visible = "NOT = { has_country_flag = dsa_city_province_sells } is_subject = no dsa_br_old_province_exists = yes"
+effect = "dsa_br_ask_the_province_for_food = yes"
+ai = "base = 15"
+
+[[decision]]
+category = "dsa_city_stores_category"
+id = "dsa_city_ask_the_neighbors"
+name = "Ask the Neighbors to Sell"
+desc = "Somebody else grows food too, and has no quarrel with us yet."
+icon = "generic_political_discourse"
+cost = 30
+cooldown = 180
+visible = "NOT = { has_country_flag = dsa_city_supplier_sells } dsa_br_supplier_exists = yes"
+effect = "dsa_br_ask_the_supplier = yes"
+ai = "base = 15"
+
+[[decision]]
+category = "dsa_city_stores_category"
+id = "dsa_city_ration"
+name = "Ration Cards"
+desc = "The same card for the mayor as for everybody else. He has been told to be seen in the queue."
+icon = "generic_welfare"
+cost = 15
+cooldown = 180
+available = "check_variable = { dsa_city_stores < 60 }"
+effect = """
+add_stability = -0.03
+dsa_city_fill_stores = yes
+"""
+ai = """
+base = 0
+modifier = { add = 10 check_variable = { dsa_city_stores < 20 } }
+"""
+
+# ------------------------------------------------------------- the province left behind ----
+
+[[category]]
+id = "dsa_br_left_behind_category"
+tag = ["NVS", "BCL", "ONT", "MNB", "QUE", "NBR", "ABA", "SKW", "CSD"]
+name = "The Ones Who Left"
+desc = "They have their own letterhead now. They still buy our eggs, and their mail still comes to our post office by mistake. We can offer them a charter and mean it."
+icon = "GFX_decision_category_generic_foreign_policy"
+
+[[decision]]
+category = "dsa_br_left_behind_category"
+id = "dsa_br_invite_them_home"
+name = "Invite Them Home"
+desc = "Offer a charter: their own council, their own purse, and our word that we will not touch either. The answer is theirs to give."
+icon = "generic_form_nation"
+cost = 75
+cooldown = 365
+visible = "any_other_country = { dsa_br_left_prev = yes is_subject = no } OR = { is_subject = no is_subject_of = CAN }"
+available = "dsa_ca_quiet_at_home = yes"
+effect = """
+every_other_country = {
+	limit = { dsa_br_left_prev = yes is_subject = no }
+	country_event = { id = dsa_br_letter.4 days = 4 }
+}
+"""
+ai = """
+base = 4
+modifier = { factor = 0 has_government = fascism }
+"""
+
+[[decision]]
+category = "dsa_br_left_behind_category"
+id = "dsa_br_close_the_road"
+name = "Close the Road to the City"
+desc = "Nothing on wheels goes in for six months. The city goes hungry, and so do the farmers who sold to it. There is no version of this in which we come out ahead."
+icon = "generic_break_treaty"
+cost = 50
+cooldown = 365
+visible = "any_other_country = { dsa_br_left_prev = yes dsa_br_is_free_city = yes is_subject = no }"
+effect = """
+add_stability = -0.08
+add_timed_idea = { idea = dsa_br_farmers_without_customers_spirit days = 180 }
+every_other_country = {
+	limit = { dsa_br_left_prev = yes dsa_br_is_free_city = yes is_subject = no }
+	country_event = { id = dsa_br_letter.26 days = 1 }
+}
+"""
+ai = """
+base = 0
+modifier = { add = 1 has_government = fascism }
+"""

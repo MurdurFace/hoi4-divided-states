@@ -300,6 +300,44 @@ dsa_bcl_the_clause_is_struck_out = {
 	if = { limit = { country_exists = JAP } JAP = { add_opinion_modifier = { target = PREV modifier = dsa_ended_exclusion } } }
 }
 
+dsa_csd_proclaim = {
+	custom_effect_tooltip = dsa_csd_tt_proclaim
+	hidden_effect = {
+		if = { limit = { has_government = communism } set_global_flag = dsa_csd_of_the_unions }
+		every_other_country = {
+			limit = { has_country_flag = dsa_csd_delegate }
+			add_ideas = dsa_csd_treaty_partner_spirit
+		}
+		473 = { add_core_of = CSD }
+		release = CSD
+		CSD = {
+			dsa_br_start_csd = yes
+			inherit_technology = BCL
+			if = {
+				limit = { has_global_flag = dsa_csd_of_the_unions }
+				set_politics = { ruling_party = communism elections_allowed = no }
+				set_popularities = { democratic = 32 neutrality = 10 fascism = 1 communism = 57 }
+				dsa_promote_real_leader = yes
+			}
+		}
+		every_owned_state = {
+			limit = { is_core_of = BCL }
+			add_core_of = CSD
+		}
+		every_other_country = {
+			limit = { has_country_flag = dsa_csd_delegate }
+			add_opinion_modifier = { target = CSD modifier = dsa_csd_partners }
+			CSD = { add_opinion_modifier = { target = PREV modifier = dsa_csd_partners } }
+		}
+		dsa_br_charters_before_union = yes
+		if = { limit = { has_character = dsa_bcl_donald_mcdonald } retire_character = dsa_bcl_donald_mcdonald }
+		CSD = {
+			change_tag_from = BCL
+			annex_country = { target = BCL transfer_troops = yes }
+		}
+	}
+}
+
 dsa_mnb_partners_willing = {
 	hidden_effect = { set_country_flag = dsa_mnb_willing }
 }
@@ -1008,6 +1046,63 @@ dsa_skw_harvest = {
 	}
 }
 
+dsa_city_count_stores = {
+	set_variable = { dsa_city_change = -3 }
+	add_to_variable = { dsa_city_change = dsa_city_gain }
+	if = {
+		limit = { has_country_flag = dsa_city_province_sells dsa_br_old_province_exists = yes }
+		add_to_variable = { dsa_city_change = 3 }
+	}
+	if = {
+		limit = { has_country_flag = dsa_city_supplier_sells dsa_br_supplier_exists = yes }
+		add_to_variable = { dsa_city_change = 3 }
+	}
+	if = {
+		limit = { is_subject = yes }
+		add_to_variable = { dsa_city_change = 3 }
+	}
+	if = {
+		limit = { has_country_flag = dsa_city_road_closed }
+		subtract_from_variable = { dsa_city_change = 4 }
+	}
+}
+
+dsa_city_better_supply = {
+	custom_effect_tooltip = dsa_city_tt_better_supply
+	hidden_effect = {
+		add_to_variable = { dsa_city_gain = 1 }
+		dsa_city_count_stores = yes
+	}
+}
+
+dsa_city_fill_stores = {
+	custom_effect_tooltip = dsa_city_tt_fill_stores
+	hidden_effect = {
+		add_to_variable = { dsa_city_stores = 15 }
+		dsa_city_check_shelves = yes
+	}
+}
+
+dsa_city_check_shelves = {
+	clamp_variable = { var = dsa_city_stores min = 0 max = 100 }
+	if = {
+		limit = { check_variable = { dsa_city_stores < 1 } NOT = { has_idea = dsa_city_empty_shelves_spirit } }
+		country_event = { id = dsa_br_letter.27 }
+	}
+	if = {
+		limit = { check_variable = { dsa_city_stores > 24 } has_idea = dsa_city_empty_shelves_spirit }
+		remove_ideas = dsa_city_empty_shelves_spirit
+	}
+	if = {
+		limit = { check_variable = { dsa_city_stores > 74 } NOT = { has_idea = dsa_city_full_shelves_spirit } }
+		add_ideas = dsa_city_full_shelves_spirit
+	}
+	if = {
+		limit = { check_variable = { dsa_city_stores < 60 } has_idea = dsa_city_full_shelves_spirit }
+		remove_ideas = dsa_city_full_shelves_spirit
+	}
+}
+
 dsa_ca_raise_standing = {
 	custom_effect_tooltip = dsa_ca_tt_standing_up
 	hidden_effect = {
@@ -1025,6 +1120,7 @@ dsa_ca_lower_standing = {
 }
 
 dsa_ca_leave = {
+	dsa_br_charters_after_canada = yes
 	if = {
 		limit = { is_subject_of = CAN }
 		CAN = { set_autonomy = { target = PREV autonomy_state = autonomy_free } }
@@ -1050,6 +1146,7 @@ dsa_ca_leave = {
 }
 
 dsa_ca_come_back = {
+	dsa_br_charters_before_canada = yes
 	CAN = { set_autonomy = { target = PREV autonomy_state = autonomy_dsa_province } }
 	if = {
 		limit = { is_in_faction = no ENG = { is_faction_leader = yes } CAN = { is_in_faction_with = ENG } }

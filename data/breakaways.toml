@@ -1,0 +1,477 @@
+# The Canadian breakaways and free cities (docs/design/canada_breakaways.md). tools/breakaways.py turns this into countries,
+# monthly pressure, decisions and one demand each. Their characters, spirits and trees are in the usual folders under their tags.
+#
+# [settings]   the same rules for everyone. Strength runs from 0 to 100 on the province.
+# [defaults]   merged into each nation below.
+# [nations.X]
+#   host, states      the province that holds it, and its regions, the first of which is its capital
+#   host_capital      where the province governs from if it loses its capital with them. It must keep this region for anything to happen
+#   needs             script on the province: while false the wish to go only fades. A nation without `needs` cannot break away:
+#                     Columbia is made by treaty, in data/world/CSD.toml
+#   cause             script, and what it adds each month
+#   kind              "region" or "city". A city has stores to fill (dsa_city_stores) and a supplier besides the old province
+#   flag              an ensign (ensign, shield, chief) or a design (field, vertical, horizontal, waves, cross, corners, disc, star, at, size)
+#   retire            characters of the province who go with it. "theirs > ours": one who governs the province stays, and ours is dropped
+#   granted, gone     script on the province: what home rule changes there, and what it no longer has to carry once the region is gone
+#   heir              what a country must be to stand in for a province that has joined a union, if it holds host_capital
+#   supplier_else     who sells the city food if the first supplier is no longer a country
+# The triggers read what the provinces' own trees and events set (section 5 of the design note).
+
+heirs = ["ABA", "SKW", "CSD"]      # countries that may stand in for a province that joined them, and so may sign a charter
+
+[settings]
+earliest = "1937.1.1"
+threshold = 50
+chance = 15                 # per month at or above the threshold
+fade = 2
+show_at = 20
+listen_cost = 40
+listen_days = 120
+listen_amount = 15
+settle_cost = 100
+home_rule_cost = 50
+home_rule_amount = 30
+refuse_stability = 0.05
+refuse_amount = 10
+stop_at = 70                # from here a refusal means a year without work
+let_go_stability = 0.05
+first_year_days = 365
+rifles = 800
+stores = 50
+ai_listen = 2
+ai_settle = 10
+ai_home_rule = 45
+ai_let_go = 20
+ai_refuse = 30
+
+[defaults]
+ruling_party = "democratic"
+elections_allowed = true
+stability = 0.5
+war_support = 0.1
+research_slots = 2
+convoys = 0
+tier = 5
+
+[loc]
+dsa_br_tt_may_go_home = "One of our own plans has opened talks with the old province."
+dsa_br_tt_may_join_canada = "One of our own plans has opened talks with Ottawa."
+dsa_br_tt_may_ask_london = "One of our own plans has opened talks with London."
+dsa_br_tt_open_home = "We may ask our old province for a §Ycharter§!, by decision."
+dsa_br_tt_open_canada = "We may ask Ottawa to make us a §Yprovince of Canada§!, by decision."
+dsa_br_tt_open_london = "We may ask London to make us a §YCrown colony§!, by decision."
+dsa_br_tt_belong = "We keep our government, our plans and our army. We may §Ygive notice§! after two years."
+dsa_city_tt_better_supply = "The city's §Ystores§! gain §G1§! more every month."
+dsa_city_tt_fill_stores = "The city's §Ystores§! rise by §G15§!."
+dsa_city_tt_agreement = "The city's §Ystores§! gain §G3§! more every month for as long as the agreement lasts."
+dsa_city_tt_road_closed = "The city's §Ystores§! lose §R4§! more every month for six months."
+
+dsa_csd_tt_call = "§YWashington§! and §YOregon§! each decide whether to send delegates. In a month the convention tells us what it proposes, and we may still say no."
+dsa_csd_tt_delegates = "We take part in the talks and stay exactly as independent as we are now. If Columbia is made, we become its §Ytreaty partner§!."
+dsa_csd_tt_proclaim = "British Columbia becomes §YColumbia§!. We go on as the new country, with all our land, our army and our research. Our old plans and spirits give way to new ones, and we are neither in Canada nor under the Crown unless Columbia decides so."
+dsa_csd_tt_may_unite = "One of our own plans has opened the question of a full union."
+dsa_csd_tt_open_union = "We may ask our treaty partners to become §Yone country§! with us, by decision. Each answers for itself."
+dsa_csd_tt_join = "§ROur country ends.§! Our land, our army and our people become part of Columbia."
+
+dsa_csd_tt_salmon = "The sockeye treaty with Washington has been signed."
+dsa_csd_tt_smoke = "The smelter treaty with Washington has been signed."
+
+# ------------------------------------------------------------------- regions ----
+
+[nations.CBR]
+host = "NVS"
+states = [1230]
+host_capital = 464
+kind = "region"
+name = "Cape Breton"
+region = "Cape Breton"
+adjective = "Cape Breton"
+color = [52, 104, 92]
+convoys = 5
+stability = 0.45
+popularities = { democratic = 58, neutrality = 14, fascism = 1, communism = 27 }
+names = { democratic = "Province of Cape Breton", neutrality = "Council of the Towns of Cape Breton", fascism = "Corporate State of Cape Breton", communism = "Miners' Commonwealth of Cape Breton" }
+flag = { field = [0, 88, 62], waves = [245, 245, 245], star = [232, 184, 48], size = 0.2, at = [0.5, 0.34] }
+flag_source = "Invented. The colony of 1784 to 1820 is not known to have had a flag of its own; green for the hills, white for the lake, one star for one island."
+militia = [["Cape Breton Highlanders", 4430, "Militia Detachment"]]
+needs = "has_country_flag = dsa_nvs_cape_breton_wants_canada"
+cause = [
+    { when = "always = yes", amount = 6 },
+    { when = "OR = { has_war = yes has_stability < 0.4 }", amount = 2 },
+]
+retire = ["dsa_nvs_d_w_morrison", "dsa_nvs_clarie_gillis", "dsa_nvs_r_t_chisholm"]
+granted = "if = { limit = { has_idea = dsa_nvs_cape_breton_stays_spirit } remove_ideas = dsa_nvs_cape_breton_stays_spirit } clr_country_flag = dsa_nvs_cape_breton_wants_canada"
+gone = "if = { limit = { has_idea = dsa_nvs_cape_breton_stays_spirit } remove_ideas = dsa_nvs_cape_breton_stays_spirit } clr_country_flag = dsa_nvs_cape_breton_wants_canada"
+[nations.CBR.movement]
+picture = "parliament"
+desc = "Coal, steel, a causeway that nobody has built, and a county seat that used to be a capital. Halifax has heard all of it before."
+title = "The Meeting in the Court House"
+text = "In May 1886 a meeting in the court house at Sydney resolved that if Nova Scotia left Canada, Cape Breton would leave Nova Scotia. The province has now left Canada, and has been told so. The court house is full for the second time this year, and this time there is a motion. The island was a colony of its own until 1820. It has the coal and it has the steel, and the profit on both has always been counted in some other city."
+home_rule = "Give the island its own council and a share of the royalty."
+let_go = "They were a colony before. Let them have it back."
+refuse = "The union of 1820 is not on the agenda."
+stop = "The pits will be idle by Monday."
+
+[nations.VIS]
+host = "BCL"
+states = [740]
+host_capital = 473
+kind = "region"
+name = "Vancouver Island"
+region = "Vancouver Island"
+adjective = "Island"
+color = [66, 122, 168]
+convoys = 5
+stability = 0.55
+popularities = { democratic = 60, neutrality = 28, fascism = 3, communism = 9 }
+names = { democratic = "Province of Vancouver Island", neutrality = "Crown Island of Vancouver", fascism = "Corporate State of Vancouver Island", communism = "Council of the Island Mines" }
+flag = { ensign = [0, 40, 104], shield = [0, 106, 78], chief = [245, 245, 245] }
+flag_source = "A blue ensign, as a colony would have flown. The badge colors are a design; the old colony's own seal is not copied."
+militia = [["Canadian Scottish", 7259, "Militia Detachment"]]
+needs = "date > 1936.6.10"
+cause = [
+    { when = "date < 1938.1.1", amount = 1 },
+    { when = "has_country_flag = dsa_bcl_island_refused", amount = 3 },
+    { when = "has_country_flag = dsa_bcl_ccf_governs", amount = 2 },
+    { when = "has_country_flag = dsa_ca_walked_out", amount = 3 },
+    { when = "has_government = communism", amount = 3 },
+    { when = "OR = { has_government = fascism has_government = neutrality }", amount = 2 },
+    { when = "has_stability < 0.4", amount = 2 },
+    { when = "date > 1938.1.1 NOT = { has_country_flag = dsa_ca_walked_out } has_government = democratic", amount = -2 },
+]
+retire = ["dsa_bcl_sutherland_brown"]
+heir = "original_tag = CSD"
+granted = "clr_country_flag = dsa_bcl_island_refused"
+[nations.VIS.movement]
+picture = "rally"
+desc = "The Island was a colony before the mainland had a wagon road. It was joined to it in 1866 to save money, and has been checking the accounts ever since."
+title = "The Island Association Presents Its Sums"
+text = "The Vancouver Island Provincial Association has done the arithmetic. It says that the Island pays the mainland more than it gets back, and that this has been so since 1866, when two colonies in debt were made into one colony in debt. It asks for a vote. It would like the Island to be a province again, or a colony of the Crown, and is prepared to discuss which. Up-Island, the miners ask who would govern it, and whether they would be from Victoria."
+home_rule = "An Island estimate, voted by Island members."
+let_go = "Hold the vote, and abide by it."
+refuse = "The union of 1866 stands. So does the ferry."
+stop = "The ferries will not."
+
+[nations.NTO]
+host = "ONT"
+states = [682, 866]
+host_capital = 276
+kind = "region"
+name = "Northern Ontario"
+region = "the North"
+adjective = "Northern Ontario"
+color = [78, 104, 58]
+stability = 0.5
+popularities = { democratic = 62, neutrality = 14, fascism = 2, communism = 22 }
+names = { democratic = "Province of Northern Ontario", neutrality = "Northern Ontario Development Commission", fascism = "Corporate State of Northern Ontario", communism = "Workers' Councils of Northern Ontario" }
+flag = { horizontal = [[24, 78, 50], [245, 245, 245], [206, 164, 52]], disc = [40, 60, 90], size = 0.13 }
+flag_source = "Invented. Forest, snow and gold, with a disc for the nickel."
+militia = [["Algonquin Regiment", 602, "Militia Detachment"], ["Lake Superior Regiment", 7366, "Militia Detachment"]]
+needs = "date > 1936.9.1"
+cause = [
+    { when = "always = yes", amount = 0.5 },
+    { when = "has_country_flag = dsa_ont_north_refused", amount = 3 },
+    { when = "has_idea = dsa_ont_taxes_go_south_spirit", amount = 2 },
+    { when = "has_idea = dsa_ont_taxes_stay_north_spirit", amount = -3 },
+    { when = "has_completed_focus = dsa_ont_the_bush_camps", amount = -1 },
+    { when = "is_subject_of = CAN NOT = { has_country_flag = dsa_ca_signed }", amount = 1 },
+    { when = "has_country_flag = dsa_ca_walked_out", amount = 2 },
+    { when = "has_stability < 0.4", amount = 2 },
+    { when = "NOT = { has_government = democratic }", amount = 1 },
+    { when = "has_country_flag = dsa_ca_signed", amount = -1 },
+]
+retire = ["dsa_ont_peter_heenan"]
+granted = "clr_country_flag = dsa_ont_north_refused if = { limit = { has_idea = dsa_ont_taxes_go_south_spirit } swap_ideas = { remove_idea = dsa_ont_taxes_go_south_spirit add_idea = dsa_ont_taxes_stay_north_spirit } }"
+gone = "if = { limit = { has_idea = dsa_ont_taxes_go_south_spirit } remove_ideas = dsa_ont_taxes_go_south_spirit } if = { limit = { has_idea = dsa_ont_taxes_stay_north_spirit } remove_ideas = dsa_ont_taxes_stay_north_spirit }"
+[nations.NTO.movement]
+picture = "train"
+desc = "Most of the land, a tenth of the people and nearly all of the gold. The train south carries the ore, and the train north carries the bill."
+title = "The Impatient North"
+text = "The Globe called it 'The impatient North' in September 1936, and a new province has been proposed up there on and off since 1907. The complaint has not changed: the mines pay their taxes in Toronto, and the roads stop at the first township that votes the wrong way. This time the delegates have a budget with them. A new province needs somebody to admit it, and they have noticed that there is nobody to ask but us."
+home_rule = "A northern minister, a northern office and half the mine tax."
+let_go = "Let them have the mines, and the roads to build."
+refuse = "Queen's Park governs all of Ontario."
+stop = "The headframes will stop turning."
+
+[nations.ACA]
+host = "NBR"
+states = [1229]
+host_capital = 465
+kind = "region"
+name = "Acadia"
+region = "the North Shore and Madawaska"
+adjective = "Acadian"
+color = [92, 124, 196]
+convoys = 5
+stability = 0.55
+popularities = { democratic = 56, neutrality = 36, fascism = 1, communism = 7 }
+names = { democratic = "Province of Acadia", neutrality = "Acadia", fascism = "Corporate State of Acadia", communism = "Council of the Shore and the Woods" }
+flag = { vertical = [[0, 58, 143], [250, 250, 250], [206, 32, 41]], star = [255, 206, 0], size = 0.16, at = [0.165, 0.27] }
+flag_source = "The Acadian flag adopted at the convention at Miscouche in 1884: the tricolor with a gold star in the blue."
+militia = [["North Shore Regiment", 7379, "Militia Detachment"]]
+needs = "has_country_flag = dsa_nbr_north_has_had_enough"
+cause = [
+    { when = "always = yes", amount = 6 },
+    { when = "has_government = fascism", amount = 3 },
+    { when = "has_stability < 0.4", amount = 2 },
+]
+retire = ["dsa_nbr_albert_sormany", "dsa_nbr_calixte_savoie", "dsa_nbr_joseph_enoil_michaud", "dsa_nbr_j_a_leger"]
+# Home rule means their own schools, so the rule goes and leaves its mark, as in the focus What Was Lost.
+granted = "if = { limit = { has_idea = dsa_nbr_one_tongue_spirit } swap_ideas = { remove_idea = dsa_nbr_one_tongue_spirit add_idea = dsa_nbr_what_was_lost_spirit } } clr_country_flag = dsa_nbr_one_tongue clr_country_flag = dsa_nbr_north_has_had_enough dsa_nbr_raise_patience = yes"
+gone = "if = { limit = { has_idea = dsa_nbr_dole_ended_spirit } remove_ideas = dsa_nbr_dole_ended_spirit } clr_country_flag = dsa_nbr_dole_ended clr_country_flag = dsa_nbr_north_has_had_enough"
+[nations.ACA.movement]
+picture = "conference"
+desc = "Nobody here had asked for a country. They asked for schoolbooks their children could read, and were answered by a government that does not want to hear the question in French."
+title = "The Convention Is Called"
+text = "The Acadians have held national conventions since 1881, to choose a saint's day, a flag and an anthem. None of them has ever asked for a country. This one was called because the relief has been cut on the shore, the schools have been told to use one language, and the province that ordered both has stopped answering letters. The motion before it is to govern the North Shore and Madawaska until somebody better can be found."
+home_rule = "Their own schools, and their own men to run them."
+let_go = "We gave them no reason to stay. Let them go."
+refuse = "One province, one set of schoolbooks."
+stop = "The boats will stay on the beach."
+
+[nations.CSD]
+host = "BCL"
+states = [473]
+host_capital = 740
+kind = "region"
+name = "Columbia"
+region = "Columbia"
+adjective = "Columbian"
+tier = 3
+color = [38, 128, 122]
+convoys = 20
+research_slots = 3
+stability = 0.55
+popularities = { democratic = 70, neutrality = 14, fascism = 2, communism = 14 }
+names = { democratic = "Commonwealth of Columbia", neutrality = "Columbia Commission", fascism = "Corporate State of Columbia", communism = "Workers' Commonwealth of Columbia" }
+flag = { field = [0, 74, 112], waves = [245, 245, 245], disc = [240, 190, 60], size = 0.17, at = [0.5, 0.36] }
+flag_source = "Invented. The sun going down over one river."
+militia = [["Coast Battalion", 1408, "Militia Detachment"]]
+
+# -------------------------------------------------------------------- cities ----
+
+[nations.WIN]
+host = "MNB"
+states = [1234]
+host_capital = 1235
+supplier = "SKW"
+supplier_else = "ABA"
+kind = "city"
+name = "Winnipeg"
+region = "Winnipeg"
+adjective = "Winnipeg"
+color = [178, 94, 52]
+stability = 0.45
+popularities = { democratic = 62, neutrality = 18, fascism = 1, communism = 19 }
+names = { democratic = "Free City of Winnipeg", neutrality = "Citizens' Administration of Winnipeg", fascism = "Corporate City of Winnipeg", communism = "Workers' Council of Winnipeg" }
+flag = { horizontal = [[24, 60, 120], [232, 184, 48]], disc = [250, 250, 250], size = 0.2 }
+flag_source = "Invented. Blue for the sky, gold for the wheat, and a white disc for a city between them."
+militia = [["Winnipeg Grenadiers", 4872, "Militia Detachment"], ["Royal Winnipeg Rifles", 4872, "Militia Detachment"]]
+needs = "has_country_flag = dsa_mnb_charter_suspended"
+cause = [
+    { when = "always = yes", amount = 6 },
+    { when = "has_government = fascism", amount = 3 },
+    { when = "has_stability < 0.4", amount = 2 },
+]
+retire = ["dsa_mnb_penner", "dsa_mnb_russell", "dsa_mnb_hyman", "dsa_mnb_riley"]
+heir = "has_country_flag = dsa_prairie_united"
+granted = "clr_country_flag = dsa_mnb_charter_suspended"
+gone = "clr_country_flag = dsa_mnb_charter_suspended"
+[nations.WIN.movement]
+picture = "rally2"
+desc = "A third of the province lives here, and about thirty thousand of them may not vote for their own council. They have run the city by committee before, for six weeks in 1919."
+title = "The City Hall Will Not Take the Order"
+text = "The province has sent the city an order. The mayor has read it to the council, and the council has declined to receive it. Outside, on Main Street, the crowd is about the size of the one in 1919, and the older men in it have remarked on that. In 1919 the strike committee kept the bread and milk moving for six weeks, and was put on trial for it. The council would like to try governing with the keys to the building."
+home_rule = "Withdraw the order. The city keeps its own house."
+let_go = "Let the city go, and put the legislature in Brandon."
+refuse = "The city is a creature of the province."
+stop = "The streetcars will stop at eleven."
+
+[nations.MTL]
+host = "QUE"
+states = [1226]
+host_capital = 1227
+supplier = "ONT"
+kind = "city"
+name = "Montreal"
+region = "Montreal"
+adjective = "Montreal"
+tier = 4
+color = [176, 52, 62]
+convoys = 10
+research_slots = 3
+stability = 0.4
+popularities = { democratic = 44, neutrality = 42, fascism = 5, communism = 9 }
+ruling_party = "neutrality"
+names = { democratic = "Free City and Port of Montreal", neutrality = "Free City of Montreal", fascism = "Corporate City of Montreal", communism = "Workers' Council of Montreal" }
+flag = { field = [250, 250, 250], cross = [206, 32, 41], corners = [[28, 66, 148], [206, 32, 41], [126, 62, 130], [24, 128, 70]] }
+flag_source = "The red cross of the city's arms, as on the flag the city first flew in 1939. Its four emblems (lily, rose, thistle, shamrock) are drawn as discs, so that it is not taken for the flag of England."
+militia = [["Fusiliers Mont-Royal", 4345, "Militia Detachment"], ["Black Watch of Canada", 4345, "Militia Detachment"]]
+needs = "has_country_flag = dsa_que_montreal_aggrieved OR = { has_country_flag = dsa_ca_walked_out NOT = { has_government = democratic } has_idea = dsa_que_montreal_sinks_spirit }"
+cause = [
+    { when = "always = yes", amount = 5 },
+    { when = "has_government = fascism", amount = 4 },
+    { when = "has_idea = dsa_que_montreal_sinks_spirit", amount = 2 },
+    { when = "has_idea = dsa_que_laurentie_open_spirit", amount = -4 },
+    { when = "has_stability < 0.4", amount = 2 },
+]
+retire = ["dsa_que_camillien_houde", "dsa_que_fred_rose", "dsa_que_basil_price", "dsa_que_edouard_leclerc"]
+granted = "if = { limit = { has_idea = dsa_que_montreal_sinks_spirit } remove_ideas = dsa_que_montreal_sinks_spirit } clr_country_flag = dsa_que_montreal_aggrieved"
+gone = "if = { limit = { has_idea = dsa_que_montreal_sinks_spirit } remove_ideas = dsa_que_montreal_sinks_spirit } if = { limit = { has_idea = dsa_que_montreal_settled_spirit } remove_ideas = dsa_que_montreal_settled_spirit } clr_country_flag = dsa_que_montreal_aggrieved"
+[nations.MTL.movement]
+picture = "stock_traders"
+desc = "Its port feeds half the continent and its treasury cannot feed the city. Three in ten of its people are on relief. The quarrel with Quebec City is over who pays, who polices, and who is protected by the law."
+title = "The Mayor's Accounts"
+text = "Montreal is bankrupt. It has said so in both languages. It collects the relief bill, the province collects the taxes, and the banks collect what is left. Now the council wants to keep the port dues, pay its own police, and write into law that every school and every church, chapel and synagogue in the city will go on as before, whatever is decided in Quebec City. The motion passed late at night, with votes from every ward. The council calls it a free city. It has no idea where the milk will come from."
+home_rule = "The port dues, and the guarantees in writing."
+let_go = "A bankrupt city may have its freedom, and its debts."
+refuse = "The metropolis belongs to Quebec."
+stop = "The harbor will close."
+
+[nations.HFX]
+host = "NVS"
+states = [464]
+host_capital = 1231
+supplier = "PEI"
+kind = "city"
+name = "Halifax"
+region = "Halifax"
+adjective = "Halifax"
+color = [58, 84, 132]
+convoys = 20
+stability = 0.5
+ruling_party = "neutrality"
+elections_allowed = false
+popularities = { democratic = 42, neutrality = 46, fascism = 2, communism = 10 }
+names = { democratic = "Free City of Halifax", neutrality = "Port of Halifax", fascism = "Corporate City of Halifax", communism = "Port Workers' Council of Halifax" }
+flag = { field = [12, 44, 92], waves = [245, 245, 245], star = [245, 245, 245], size = 0.18, at = [0.5, 0.34] }
+flag_source = "Invented. A harbor and a star to steer by."
+militia = [["Halifax Rifles", 7361, "Militia Detachment"], ["Princess Louise Fusiliers", 7361, "Militia Detachment"]]
+needs = "country_exists = ENG has_country_flag = dsa_ca_walked_out has_country_flag = dsa_nvs_harbor_closed"
+cause = [
+    { when = "always = yes", amount = 3 },
+    { when = "NOT = { has_government = democratic }", amount = 3 },
+    { when = "ENG = { has_war = yes }", amount = 3 },
+    { when = "has_war_with = ENG", amount = 5 },
+]
+retire = ["dsa_nvs_leonard_murray", "dsa_nvs_h_f_h_hertzberg"]
+granted = "if = { limit = { has_idea = dsa_nvs_closed_port_spirit } remove_ideas = dsa_nvs_closed_port_spirit } clr_country_flag = dsa_nvs_harbor_closed"
+gone = "if = { limit = { has_idea = dsa_nvs_closed_port_spirit } remove_ideas = dsa_nvs_closed_port_spirit } clr_country_flag = dsa_nvs_harbor_closed"
+[nations.HFX.movement]
+picture = "naval_treaty"
+desc = "The best harbor on this side of the Atlantic, and the only one on it that never freezes with a dockyard inside. London and Ottawa both think of it as theirs."
+title = "A Note From London and Ottawa"
+text = "The note is signed twice, once in London and once in Ottawa. Neither government questions our right to go. They do point out that the dockyard is not ours, that the convoys of the last war left from this harbor, and that Danzig is governed by a commission. They propose the same here: a free port, open to everyone, run by a harbor commission until other arrangements are made. The people of Halifax have not been asked. The note regrets this."
+home_rule = "They may lease the dockyard. The city stays ours."
+let_go = "Sign it. We cannot argue with two navies."
+refuse = "Halifax is the capital of Nova Scotia."
+stop = "Then no ships will call."
+
+[nations.WND]
+host = "ONT"
+states = [1224]
+host_capital = 276
+supplier = "MCH"
+kind = "city"
+name = "Windsor"
+region = "the Border Cities"
+adjective = "Windsor"
+color = [108, 116, 134]
+stability = 0.45
+popularities = { democratic = 68, neutrality = 16, fascism = 3, communism = 13 }
+names = { democratic = "Free City of Windsor", neutrality = "Windsor Finance Commission", fascism = "Corporate City of Windsor", communism = "Shop Stewards' Council of Windsor" }
+flag = { horizontal = [[176, 34, 44], [245, 245, 245], [28, 66, 128]], star = [28, 66, 128], size = 0.14 }
+flag_source = "Invented. Two shores and the river between them, with one star for a city made from four."
+militia = [["Essex Scottish", 9667, "Militia Detachment"]]
+needs = "has_idea = dsa_ont_accountants_spirit"
+cause = [
+    { when = "always = yes", amount = 3 },
+    { when = "OR = { has_idea = dsa_ont_no_customers_spirit has_idea = dsa_ont_outside_the_tariff_spirit }", amount = 3 },
+    { when = "has_stability < 0.4", amount = 2 },
+    { when = "OR = { has_government = fascism has_government = neutrality }", amount = 2 },
+]
+retire = ["dsa_ont_david_croll"]
+granted = "if = { limit = { has_idea = dsa_ont_accountants_spirit } swap_ideas = { remove_idea = dsa_ont_accountants_spirit add_idea = dsa_ont_home_rule_spirit } }"
+[nations.WND.movement]
+picture = "factory"
+desc = "Four towns that went bankrupt one after another, and were made into one city by the province's order in 1935. They can see Detroit from the main street, and cannot see Toronto from anywhere."
+title = "Home Rule for the Border Cities"
+text = "Four border towns defaulted on their debts between 1931 and 1934. In July 1935 the province joined them into one city, so that they could be in debt together, and appointed a commission to count the money. The council has now voted to dismiss the commission. The plants here build cars with parts from across the river, half the families have a cousin there, and the tunnel is open all night. The council asks which of its two neighbors has been more use."
+home_rule = "Take the commission away and give them their books."
+let_go = "Let them go. Detroit may have the bill."
+refuse = "The commission stays until the bonds are paid."
+stop = "The assembly lines will stop."
+
+[nations.VCV]
+host = "BCL"
+states = [473]
+host_capital = 740
+supplier = "ABA"
+supplier_else = "SKW"
+kind = "city"
+name = "Vancouver"
+region = "Vancouver"
+adjective = "Vancouver"
+tier = 4
+color = [54, 142, 140]
+convoys = 20
+research_slots = 3
+stability = 0.45
+popularities = { democratic = 66, neutrality = 14, fascism = 3, communism = 17 }
+names = { democratic = "Free Port of Vancouver", neutrality = "Port of Vancouver", fascism = "Corporate City of Vancouver", communism = "Workers' Council of Vancouver" }
+flag = { field = [0, 100, 84], waves = [245, 245, 245], disc = [232, 184, 48], size = 0.15, at = [0.5, 0.36] }
+flag_source = "Invented. The inlet, the forest, and the sun when there is any."
+militia = [["Seaforth Highlanders of Canada", 1408, "Militia Detachment"], ["British Columbia Regiment", 1408, "Militia Detachment"]]
+needs = "OR = { has_government = fascism has_government = communism has_country_flag = dsa_bcl_the_twelve count_triggers = { amount = 2 has_idea = dsa_bcl_surtax_again_spirit has_idea = dsa_bcl_london_shops_elsewhere_spirit has_idea = dsa_bcl_gray_ships_spirit has_idea = dsa_bcl_nobody_loads_spirit } }"
+cause = [
+    { when = "always = yes", amount = 4 },
+    { when = "has_government = fascism", amount = 3 },
+    { when = "has_stability < 0.4", amount = 2 },
+]
+retire = ["dsa_bcl_harry_letson", "dsa_bcl_bertram_hoffmeister"]
+[nations.VCV.movement]
+picture = "naval_treaty"
+desc = "The end of two railways and the beginning of the Pacific. Victoria governs it from across the water, by the afternoon boat."
+title = "The Free Port of Vancouver"
+text = "Half of everyone in the province lives around this inlet, and the province is governed from an island. The council has voted for a free port: its own bonds, its own waterfront, and grain ships from anywhere that will pay in anything. The grain comes from the prairies, the city points out, and has never been to Victoria. The prairies have been asked, and have said that they do not mind who owns the elevator."
+home_rule = "Give the city its harbor and its own bonds."
+let_go = "Victoria can live without the noise."
+refuse = "There is one government in this province."
+stop = "The docks will be empty tomorrow."
+
+[nations.TOR]
+host = "ONT"
+states = [276]
+host_capital = 1222
+supplier = "NYK"
+kind = "city"
+name = "Toronto"
+region = "Toronto"
+adjective = "Toronto"
+tier = 4
+color = [44, 62, 124]
+convoys = 5
+research_slots = 3
+stability = 0.5
+popularities = { democratic = 74, neutrality = 18, fascism = 2, communism = 6 }
+names = { democratic = "Free City of Toronto", neutrality = "Commission of the City of Toronto", fascism = "Corporate City of Toronto", communism = "Workers' Council of Toronto" }
+flag = { ensign = [0, 40, 104], shield = [245, 245, 245], chief = [186, 12, 47] }
+flag_source = "A blue ensign, which nobody at City Hall would think needed explaining. The badge colors are a design."
+militia = [["48th Highlanders of Canada", 3775, "Militia Detachment"], ["Queen's Own Rifles of Canada", 3775, "Militia Detachment"]]
+needs = "has_completed_focus = dsa_ont_hydro_takes_the_mines has_completed_focus = dsa_ont_cancel_the_town_debts OR = { has_government = democratic has_government = communism }"
+cause = [
+    { when = "always = yes", amount = 5 },
+    { when = "has_country_flag = dsa_ca_walked_out", amount = 2 },
+    { when = "has_stability < 0.5", amount = 2 },
+]
+# Somebody who leads the province stays with it, and the city goes without: "theirs > ours".
+retire = ["dsa_ont_j_b_salsberg > dsa_tor_jb_salsberg", "dsa_ont_george_mccullagh_leader > dsa_tor_george_mccullagh", "dsa_ont_george_mccullagh"]
+[nations.TOR.movement]
+picture = "stock_traders"
+desc = "The banks are here, the lodge is here, and the government is two streets away, which has never been thought too far until now."
+title = "The Banks Would Like a Word"
+text = "The government at Queen's Park has taken the mines and struck off the towns' debts. The mines belonged to people on Bay Street, and the debts were owed to them. The banks believe that they are next. They are ten minutes' walk away. A delegation has come up to discuss it, with an alderman, two bank managers, a newspaper owner and a bishop who seems to have been told that it was a lunch. Their proposal is that the city should go its own way, that the province should keep the rest, and that nobody should mention where the electricity comes from."
+home_rule = "The city keeps its council, and the banks keep their doors."
+let_go = "Let them keep the banks. We have the waterfalls."
+refuse = "The province made that money. It stays."
+stop = "The vaults will not open."

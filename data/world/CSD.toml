@@ -1,0 +1,128 @@
+# Columbia (docs/design/canada_breakaways.md): not a breakaway but a union by treaty, which British Columbia may propose late in the
+# game and nobody can be put into. Built by tools/pacific.py; the letters are in data/events/CSD.toml, the country in
+# data/breakaways.toml. British Columbia becomes Columbia, player and all. Washington and Oregon answer for themselves: at first as
+# treaty partners who stay independent, and later, if they say yes a second time, as part of it.
+#
+# The convention needs the focus One Shore and both treaties with Washington, on the sockeye and on the smelter's smoke.
+#
+# Flags: dsa_csd_called (global, the convention), dsa_csd_delegate (a state that sent delegates), dsa_csd_may_unite (from the tree).
+
+[[effect]]
+id = "dsa_csd_proclaim"
+body = """
+custom_effect_tooltip = dsa_csd_tt_proclaim
+hidden_effect = {
+	if = { limit = { has_government = communism } set_global_flag = dsa_csd_of_the_unions }
+	every_other_country = {
+		limit = { has_country_flag = dsa_csd_delegate }
+		add_ideas = dsa_csd_treaty_partner_spirit
+	}
+	473 = { add_core_of = CSD }
+	release = CSD
+	CSD = {
+		dsa_br_start_csd = yes
+		inherit_technology = BCL
+		if = {
+			limit = { has_global_flag = dsa_csd_of_the_unions }
+			set_politics = { ruling_party = communism elections_allowed = no }
+			set_popularities = { democratic = 32 neutrality = 10 fascism = 1 communism = 57 }
+			dsa_promote_real_leader = yes
+		}
+	}
+	every_owned_state = {
+		limit = { is_core_of = BCL }
+		add_core_of = CSD
+	}
+	every_other_country = {
+		limit = { has_country_flag = dsa_csd_delegate }
+		add_opinion_modifier = { target = CSD modifier = dsa_csd_partners }
+		CSD = { add_opinion_modifier = { target = PREV modifier = dsa_csd_partners } }
+	}
+	dsa_br_charters_before_union = yes
+	if = { limit = { has_character = dsa_bcl_donald_mcdonald } retire_character = dsa_bcl_donald_mcdonald }
+	CSD = {
+		change_tag_from = BCL
+		annex_country = { target = BCL transfer_troops = yes }
+	}
+}
+"""
+
+# The two treaties with Washington leave only a flag that lapses after three years (tools/disputes.py), so remember them.
+[[monthly]]
+tag = "BCL"
+effect = """
+if = {
+	limit = { country_exists = WSH NOT = { has_war_with = WSH } }
+	if = { limit = { owns_state = 473 has_global_flag = dsa_fx_fraser_sockeye_settled } set_country_flag = dsa_csd_salmon_signed }
+	if = { limit = { owns_state = 1241 has_global_flag = dsa_fx_trail_smelter_settled } set_country_flag = dsa_csd_smoke_signed }
+}
+"""
+
+[[opinion]]
+id = "dsa_csd_partners"
+name = "Signed the Columbia treaty"
+value = 40
+
+[[category]]
+id = "dsa_csd_convention_category"
+tag = "BCL"
+name = "The Columbia Convention"
+desc = "One river, one run of salmon and one coast, under three governments. Nobody has ever stood for election on joining them. But the union men on the docks already carry the same card, and the fisheries inspectors have been sharing a boat."
+icon = "GFX_decision_category_generic_foreign_policy"
+
+[[decision]]
+category = "dsa_csd_convention_category"
+id = "dsa_csd_call_the_convention"
+name = "Call the Columbia Convention"
+desc = "Invite Washington and Oregon to send delegates. The subject is the river, the fish and the price of lumber. If it should turn into a country, that will be put to a vote."
+icon = "generic_form_nation"
+cost = 100
+once = true
+visible = "date > 1938.6.1 is_subject = no owns_state = 473 has_country_flag = dsa_bcl_flag_shore"
+available = """
+has_war = no
+is_in_faction = no
+custom_trigger_tooltip = { tooltip = dsa_csd_tt_salmon has_country_flag = dsa_csd_salmon_signed }
+custom_trigger_tooltip = { tooltip = dsa_csd_tt_smoke has_country_flag = dsa_csd_smoke_signed }
+OR = { has_government = democratic has_government = communism }
+OR = { country_exists = WSH country_exists = ORE }
+"""
+effect = """
+custom_effect_tooltip = dsa_csd_tt_call
+hidden_effect = {
+	set_global_flag = dsa_csd_called
+	if = { limit = { country_exists = WSH } WSH = { country_event = { id = dsa_columbia.1 days = 5 } } }
+	if = { limit = { country_exists = ORE } ORE = { country_event = { id = dsa_columbia.1 days = 6 } } }
+}
+country_event = { id = dsa_columbia.2 days = 30 }
+"""
+ai = """
+base = 0
+modifier = { add = 1 has_government = democratic has_stability < 0.5 }
+modifier = { add = 3 has_government = communism }
+"""
+
+[[category]]
+id = "dsa_csd_union_category"
+tag = "CSD"
+name = "The Treaty of the River"
+desc = "Washington and Oregon are partners, and governments of their own. They may stay so for good. If we ever ask for more, each will answer for itself, and may say no as often as it likes."
+icon = "GFX_decision_category_generic_foreign_policy"
+
+[[decision]]
+category = "dsa_csd_union_category"
+id = "dsa_csd_ask_for_union"
+name = "Ask the Partners to Join"
+desc = "One country, from the ice to the redwoods. The question is sent to those who signed the treaty and have never taken it back."
+icon = "generic_form_nation"
+cost = 150
+cooldown = 730
+visible = "any_other_country = { has_idea = dsa_csd_treaty_partner_spirit }"
+available = "custom_trigger_tooltip = { tooltip = dsa_csd_tt_may_unite has_country_flag = dsa_csd_may_unite } has_war = no"
+effect = """
+every_other_country = {
+	limit = { has_idea = dsa_csd_treaty_partner_spirit has_war = no is_in_faction = no is_subject = no }
+	country_event = { id = dsa_columbia.4 days = 5 }
+}
+"""
+ai = "base = 5"

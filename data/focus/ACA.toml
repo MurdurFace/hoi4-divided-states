@@ -1,0 +1,591 @@
+# The Acadian focus tree. Design: docs/design/canada_breakaways.md, citing section 11 of docs/research/ca/new_brunswick.md.
+# Region: 1229 (the North Shore and Madawaska, province 7379). Nobody in the 1930s is known to have asked for a separate Acadia,
+# and the text says so. No fascist path. No claims, no transfers, no costumes, and the neighbours who are not Acadian stay in sight.
+
+[tree]
+layout = "stacked"   # placed by tools/focus_layout.py: x here only orders the focuses
+id = "dsa_aca_tree"
+tag = "ACA"
+initial = "dsa_aca_somebody_has_to_govern"
+
+[[include]]
+root = "dsa_ca_the_provincial_books"
+dx = 40
+
+[[include]]
+root = "dsa_ca_the_military_district"
+dx = 80
+
+[opinion]
+dsa_aca_the_cousins = 25
+dsa_aca_the_guarantee = 25
+dsa_aca_the_equals = 30
+
+[loc]
+dsa_aca_the_cousins = "Cousins, not children"
+dsa_aca_the_guarantee = "Guarantees our villages"
+dsa_aca_the_equals = "Met as equals"
+
+# ==================== The convention ==============================================
+
+[[focus]]
+id = "dsa_aca_somebody_has_to_govern"
+name = "Somebody Has to Govern"
+desc = "The province stopped the relief, then the teachers, then the mail. A body that already met on Thursdays about life insurance found itself on Friday in charge of the roads."
+icon = "GFX_goal_generic_national_unity"
+x = 2
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 50
+add_stability = 0.05
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_aca_the_member_from_edmundston"
+name = "The Mayor From Edmundston"
+desc = "Joseph-Enoil Michaud is a practical man. He regards a separate Acadia much as he would a flood: he did not ask for it, and he would like to know who has the boats."
+icon = "GFX_focus_generic_election"
+x = 4
+y = 1
+requires = ["dsa_aca_somebody_has_to_govern"]
+exclusive = ["dsa_aca_the_convention_is_called", "dsa_aca_the_shore_and_the_woods"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = democratic democratic > 0.20 }
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = democratic }
+modifier = { factor = 3 democratic > 0.35 }
+"""
+reward = """
+add_popularity = { ideology = democratic popularity = 0.10 }
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_aca_a_government_of_notaries"
+name = "A Government of Notaries"
+desc = "Everything is done in the proper form, in both languages, with a stamp. It has reassured people more than any speech could, and the speeches have been shortened accordingly."
+icon = "GFX_focus_generic_court"
+x = 6
+y = 2
+requires = ["dsa_aca_the_member_from_edmundston"]
+filters = ["POLITICAL"]
+ai = 3
+reward = """
+if = {
+	limit = { NOT = { has_government = democratic } }
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+	dsa_promote_real_leader = yes
+}
+dsa_ca_strengthen_government = yes
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_aca_the_neighbors_have_seats"
+name = "The Neighbors Have Seats"
+desc = "The north shore is also Irish, Scottish and English, and was home to other peoples before any of these. They have the same vote and the same schools as anyone. It was not a long debate. We remember how it goes otherwise."
+icon = "GFX_focus_generic_universal_suffrage"
+x = 8
+y = 3
+requires = ["dsa_aca_a_government_of_notaries"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+add_stability = 0.06
+dsa_ca_strengthen_relief = yes
+"""
+
+[[focus]]
+id = "dsa_aca_an_opposition_in_bathurst"
+name = "An Opposition in Bathurst"
+desc = "It holds that we ought to go back at once. It is allowed to hold that, at the public expense, in a warm room."
+icon = "GFX_focus_generic_freedom_council"
+x = 10
+y = 4
+requires = ["dsa_aca_the_neighbors_have_seats"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+add_political_power = 75
+add_stability = 0.04
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_aca_the_convention_is_called"
+name = "The Convention Is Called"
+desc = "Acadians have settled things in national conventions since 1881. Dr. Sormany takes the chair. He says that he has never wanted a state and does not want one now, but that the children start school on Tuesday."
+icon = "GFX_focus_generic_conference"
+x = 12
+y = 1
+requires = ["dsa_aca_somebody_has_to_govern"]
+exclusive = ["dsa_aca_the_member_from_edmundston", "dsa_aca_the_shore_and_the_woods"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = neutrality neutrality > 0.20 }
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = neutrality }
+modifier = { factor = 3 neutrality > 0.35 }
+"""
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.10 }
+add_political_power = 25
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_aca_the_doctors_government"
+name = "The Doctor's Government"
+desc = "It runs on the methods of a mutual insurance society: everyone pays a little, nobody is turned away, and the accounts are read out in the church hall once a year."
+icon = "GFX_focus_generic_commission"
+x = 14
+y = 2
+requires = ["dsa_aca_the_convention_is_called"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = neutrality neutrality > 0.28 }
+"""
+ai = 3
+reward = """
+if = {
+	limit = { NOT = { has_government = neutrality } }
+	set_politics = { ruling_party = neutrality elections_allowed = yes }
+	dsa_promote_real_leader = yes
+}
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_aca_the_bishops_are_thanked"
+name = "The Bishops Are Thanked"
+desc = "The Church kept these schools open when nobody else would. It will be thanked, consulted and given a seat in the second row. The bishops say that it is a very good view."
+icon = "GFX_focus_generic_public_meetings"
+x = 16
+y = 3
+requires = ["dsa_aca_the_doctors_government"]
+filters = ["STABILITY"]
+ai = 3
+reward = """
+add_stability = 0.05
+dsa_ca_strengthen_relief = yes
+"""
+
+[[focus]]
+id = "dsa_aca_the_convention_adjourns"
+name = "The Convention Adjourns"
+desc = "A convention is a way to begin. An assembly is elected, the doctor goes back to his patients, and several of them remark that he looks better."
+icon = "GFX_focus_generic_vote"
+x = 18
+y = 4
+requires = ["dsa_aca_the_bishops_are_thanked"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+set_politics = { ruling_party = neutrality elections_allowed = yes }
+add_stability = 0.08
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_aca_the_shore_and_the_woods"
+name = "The Shore and the Woods"
+desc = "Men who fish in the summer cut wood in the winter, and are in debt to one company by water and to another by land. They have been introduced to the word 'both'."
+icon = "GFX_focus_generic_workers"
+x = 20
+y = 1
+requires = ["dsa_aca_somebody_has_to_govern"]
+exclusive = ["dsa_aca_the_member_from_edmundston", "dsa_aca_the_convention_is_called"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = communism communism > 0.06 }
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = communism }
+modifier = { factor = 3 communism > 0.35 }
+"""
+reward = """
+add_popularity = { ideology = communism popularity = 0.15 }
+add_war_support = 0.03
+"""
+
+[[focus]]
+id = "dsa_aca_the_committee_of_the_shore"
+name = "The Committee of the Shore"
+desc = "It meets on the wharf, in rubber boots. It opens with a prayer, about which the Party's man from Montreal has written home."
+icon = "GFX_focus_generic_worker_administration"
+x = 22
+y = 2
+requires = ["dsa_aca_the_shore_and_the_woods"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = communism communism > 0.25 }
+"""
+ai = 3
+reward = """
+if = {
+	limit = { NOT = { has_government = communism } }
+	set_politics = { ruling_party = communism elections_allowed = no }
+	dsa_promote_real_leader = yes
+}
+dsa_ca_strengthen_camps = yes
+"""
+
+[[focus]]
+id = "dsa_aca_boats_in_common"
+name = "Boats in Common"
+desc = "One wharf, one ice house and one price. The boats themselves stay with the men who named them after their daughters."
+icon = "GFX_focus_generic_communist_industry"
+x = 24
+y = 3
+requires = ["dsa_aca_the_committee_of_the_shore"]
+filters = ["INDUSTRY", "POLITICAL"]
+ai = 3
+reward = """
+dsa_ca_strengthen_primary = yes
+dsa_ca_strengthen_works = yes
+add_political_power = 25
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_aca_the_committee_keeps_lent"
+name = "The Committee Keeps Lent"
+desc = "A motion to abolish it was lost by four hundred to one. A motion to hold elections was then passed by the same people, on the ground that they were enjoying themselves."
+icon = "GFX_focus_generic_vote"
+x = 26
+y = 4
+requires = ["dsa_aca_boats_in_common"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+add_stability = 0.08
+dsa_ca_strengthen_relief = yes
+add_political_power = 50
+"""
+
+# ==================== School, credit and fish =====================================
+
+[[focus]]
+id = "dsa_aca_relief_opens_again"
+name = "Relief Opens Again"
+desc = "A dollar and fourteen cents a month was the relief in Gloucester County, when there was any. We cannot afford much more than that. We have made it two dollars, and have written down the names of those who said that it could not be done."
+icon = "GFX_focus_generic_welfare"
+x = 28
+y = 0
+cost = 5
+filters = ["STABILITY", "INDUSTRY"]
+ai = 20
+reward = """
+dsa_ca_strengthen_relief = yes
+add_political_power = 25
+add_cic = 150
+"""
+
+[[focus]]
+id = "dsa_aca_our_own_schools_open"
+name = "Our Own Schools"
+desc = "French schools, with French-trained teachers, and books that were printed for the children who are holding them. This is the whole reason that there is a flag on the building."
+icon = "GFX_focus_generic_education"
+x = 30
+y = 1
+requires = ["dsa_aca_relief_opens_again"]
+filters = ["RESEARCH"]
+ai = 8
+reward = """
+add_ideas = dsa_aca_our_own_schools_spirit
+add_research_slot = 1
+"""
+
+[[focus]]
+id = "dsa_aca_a_caisse_in_every_parish"
+name = "A Caisse in Every Parish"
+desc = "A credit union needs a table, a ledger and twenty people who know one another's business. We are better supplied with the third of these than any country on earth."
+icon = "GFX_focus_generic_monetary_union"
+x = 32
+y = 1
+requires = ["dsa_aca_relief_opens_again"]
+filters = ["INDUSTRY"]
+ai = 7
+reward = """
+add_ideas = dsa_aca_a_caisse_spirit
+dsa_ca_strengthen_primary = yes
+"""
+
+[[focus]]
+id = "dsa_aca_the_port_of_caraquet"
+name = "The Port of Caraquet"
+desc = "Cod, herring and lobster, landed at our own wharf and sold at our own price. The buyers from the big firms came to look, and took their hats off without being asked."
+icon = "GFX_focus_generic_merchant_fleet"
+x = 34
+y = 2
+requires = ["dsa_aca_a_caisse_in_every_parish"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+add_equipment_to_stockpile = { type = convoy_1 amount = 5 producer = ACA }
+add_tech_bonus = { name = dsa_aca_the_port_of_caraquet bonus = 0.5 uses = 1 category = industry }
+if = {
+	limit = { owns_state = 1229 }
+	1229 = { add_building_construction = { type = naval_base level = 1 instant_build = yes province = 7379 } }
+}
+"""
+
+[[focus]]
+id = "dsa_aca_pulp_and_paper"
+name = "Paper at Edmundston"
+desc = "The pulp is made here, and goes through a pipe over the river to become paper in Maine. It is the only export in the world that leaves the country as soup. Some of what the mill's machinists can make will not go through the pipe."
+icon = "GFX_focus_generic_resource_extraction"
+x = 36
+y = 2
+requires = ["dsa_aca_a_caisse_in_every_parish"]
+filters = ["INDUSTRY"]
+ai = 4
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+}
+dsa_ca_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_aca_the_evening_paper"
+name = "L'Évangéline Comes Out"
+desc = "The paper is read aloud in kitchens from Caraquet to Kent. It has a new column, headed 'The Government', and complaints about the length of it."
+icon = "GFX_focus_generic_printing_press"
+x = 38
+y = 2
+requires = ["dsa_aca_our_own_schools_open"]
+filters = ["STABILITY", "POLITICAL"]
+ai = 4
+reward = """
+add_stability = 0.05
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_aca_priests_and_potatoes"
+name = "The New Parishes"
+desc = "Families are clearing farms at the end of the road, with a priest, a plow and a loan. Send the road after them."
+icon = "GFX_focus_generic_farmland"
+x = 40
+y = 3
+requires = ["dsa_aca_the_port_of_caraquet"]
+filters = ["INDUSTRY", "MANPOWER"]
+ai = 3
+reward = """
+if = { limit = { owns_state = 1229 } 1229 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+dsa_ca_strengthen_primary = yes
+add_manpower = 500
+"""
+
+# ==================== Cousins and neighbors =======================================
+
+[[focus]]
+id = "dsa_aca_who_are_our_friends"
+name = "Who Are Our Friends?"
+desc = "Quebec writes warmly, and at length. Ottawa writes briefly. New Brunswick does not write, but its postmaster still forwards the parcels."
+icon = "GFX_focus_generic_treaty"
+x = 42
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 12
+reward = """
+add_political_power = 25
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_aca_cousins_not_children"
+name = "Cousins, Not Children"
+desc = "Quebec has offered teachers, money and guidance. Say thank you for the first two. We were here before Quebec was, by four years, and mention it only when guided."
+icon = "GFX_goal_generic_improve_relations"
+x = 44
+y = 1
+requires = ["dsa_aca_who_are_our_friends"]
+filters = ["POLITICAL", "RESEARCH"]
+available = """
+ country_exists = QUE
+"""
+ai = 6
+reward = """
+add_ideas = dsa_aca_cousins_spirit
+if = {
+	limit = { country_exists = QUE }
+	QUE = { add_opinion_modifier = { target = ROOT modifier = dsa_aca_the_cousins } }
+	add_opinion_modifier = { target = QUE modifier = dsa_aca_the_cousins }
+}
+"""
+
+[[focus]]
+id = "dsa_aca_protected_districts_treaty"
+name = "Protected Districts"
+desc = "Our people live in villages all round the Gulf. We could claim them on a map, and so make every one of them a frontier. Ask instead for a treaty, and offer the same one to the English parishes here."
+icon = "GFX_focus_generic_court"
+x = 46
+y = 1
+requires = ["dsa_aca_who_are_our_friends"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 6
+reward = """
+add_ideas = dsa_aca_protected_districts_spirit
+if = {
+	limit = { country_exists = NVS }
+	NVS = { add_opinion_modifier = { target = ROOT modifier = dsa_aca_the_guarantee } }
+	add_opinion_modifier = { target = NVS modifier = dsa_aca_the_guarantee }
+}
+if = {
+	limit = { country_exists = PEI }
+	PEI = { add_opinion_modifier = { target = ROOT modifier = dsa_aca_the_guarantee } }
+	add_opinion_modifier = { target = PEI modifier = dsa_aca_the_guarantee }
+}
+"""
+
+[[focus]]
+id = "dsa_aca_the_miramichi_question"
+name = "The Miramichi Stays Out"
+desc = "The Miramichi is Irish, Scottish and very large, and it has told us that it is not coming. It said so in two sentences, both of them short. The line will be drawn north of it, and there will be a bridge on the line."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 48
+y = 2
+requires = ["dsa_aca_protected_districts_treaty"]
+filters = ["POLITICAL"]
+ai = 4
+reward = """
+add_stability = 0.04
+if = {
+	limit = { country_exists = NBR }
+	NBR = { add_opinion_modifier = { target = ROOT modifier = dsa_aca_the_guarantee } }
+	add_opinion_modifier = { target = NBR modifier = dsa_aca_the_guarantee }
+}
+"""
+
+[[focus]]
+id = "dsa_aca_where_the_road_ends"
+name = "What It Was For"
+desc = "The schools are open and the boats are out. The convention is recalled, to answer a question that it has been careful not to ask: whether we need to be a country in order to go on like this."
+icon = "GFX_focus_generic_conference"
+x = 50
+y = 2
+requires_any = ["dsa_aca_cousins_not_children", "dsa_aca_protected_districts_treaty"]
+filters = ["POLITICAL"]
+available = """
+ NOT = { has_idea = dsa_br_first_year_spirit }
+"""
+ai = 9
+reward = """
+add_political_power = 25
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_aca_an_equal_province"
+name = "An Equal Province"
+desc = "Go home to New Brunswick, with the schools, the caisses and the two languages in the law. Nobody surrendered. They came to the door, and they had learned to say 'bienvenue', rather badly, and everyone was moved."
+icon = "GFX_goal_generic_national_unity"
+x = 52
+y = 3
+requires = ["dsa_aca_where_the_road_ends"]
+exclusive = ["dsa_aca_the_second_french_province", "dsa_aca_the_small_republic"]
+filters = ["POLITICAL"]
+available = """
+ country_exists = NBR
+"""
+ai = 10
+reward = """
+add_ideas = dsa_aca_an_equal_people_spirit
+custom_effect_tooltip = dsa_br_tt_open_home
+set_country_flag = dsa_br_may_go_home
+if = {
+	limit = { country_exists = NBR }
+	NBR = { add_opinion_modifier = { target = ROOT modifier = dsa_aca_the_equals } }
+	add_opinion_modifier = { target = NBR modifier = dsa_aca_the_equals }
+}
+"""
+
+[[focus]]
+id = "dsa_aca_the_second_french_province"
+name = "The Second French Province"
+desc = "Canada has always had one province to which it was obliged to write in French. It is about to discover that it can do so twice, on the same stamp."
+icon = "GFX_goal_generic_major_alliance"
+x = 54
+y = 3
+requires = ["dsa_aca_where_the_road_ends"]
+exclusive = ["dsa_aca_an_equal_province", "dsa_aca_the_small_republic"]
+filters = ["POLITICAL"]
+available = """
+ country_exists = CAN
+"""
+ai = 5
+reward = """
+add_ideas = dsa_aca_an_equal_people_spirit
+custom_effect_tooltip = dsa_br_tt_open_canada
+set_country_flag = dsa_br_may_join_canada
+if = {
+	limit = { country_exists = CAN }
+	CAN = { add_opinion_modifier = { target = ROOT modifier = dsa_aca_the_equals } }
+	add_opinion_modifier = { target = CAN modifier = dsa_aca_the_equals }
+}
+"""
+
+[[focus]]
+id = "dsa_aca_the_small_republic"
+name = "The Small Country"
+desc = "Nobody planned it, nobody campaigned for it, and it turns out to be perfectly good. It is a little like finding out that you can swim."
+icon = "GFX_focus_generic_self_management"
+x = 56
+y = 3
+requires = ["dsa_aca_where_the_road_ends"]
+exclusive = ["dsa_aca_an_equal_province", "dsa_aca_the_second_french_province"]
+filters = ["POLITICAL"]
+ai = 2
+reward = """
+add_political_power = 100
+add_stability = 0.03
+dsa_ca_strengthen_militia = yes
+"""
+
+[[focus]]
+id = "dsa_aca_the_north_shore_battalion"
+name = "The North Shore Battalion"
+desc = "The 165th Battalion was Acadian, and went to France in the last war. The regiment that kept its colors drills here on Tuesdays, in two languages, and swears in a third."
+icon = "GFX_focus_generic_reinforcing_the_supply_network"
+x = 58
+y = 3
+requires = ["dsa_aca_where_the_road_ends"]
+filters = ["ARMY_XP", "MANPOWER"]
+ai = 4
+reward = """
+dsa_ca_strengthen_militia = yes
+add_manpower = 1500
+add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 500 producer = ACA }
+"""
+
+[[focus]]
+id = "dsa_aca_the_upper_valley"
+name = "The Upper Valley"
+desc = "A river, with Maine on the other bank. It was drawn as a border in 1842, straight through several families, who have been rowing over it to dinner ever since. A few posts, then. Facing no one's aunt."
+icon = "GFX_goal_generic_defence"
+x = 60
+y = 4
+requires = ["dsa_aca_the_north_shore_battalion"]
+filters = ["ARMY_XP"]
+ai = 3
+reward = """
+if = {
+	limit = { owns_state = 1229 }
+	1229 = { add_building_construction = { type = bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } }
+}
+add_tech_bonus = { name = dsa_aca_the_upper_valley bonus = 0.5 uses = 1 category = infantry_weapons }
+"""

@@ -1,0 +1,686 @@
+# The Toronto focus tree. Design: docs/design/canada_breakaways.md, citing the Toronto section of docs/research/ca/ontario.md.
+# Region: 276 (Toronto, province 3775). An invention that only works if Ontario turns on its capital. No fascist path.
+# The lodge is shown as a machine that some fought, not as pageantry.
+
+[tree]
+layout = "stacked"   # placed by tools/focus_layout.py: x here only orders the focuses
+id = "dsa_tor_tree"
+tag = "TOR"
+initial = "dsa_tor_the_city_and_queens_park"
+
+[[include]]
+root = "dsa_ca_the_military_district"
+dx = 40
+
+[opinion]
+dsa_tor_the_switch = 25
+dsa_tor_the_lake = 20
+dsa_tor_the_road_home = 30
+
+[loc]
+dsa_tor_the_switch = "The power agreement"
+dsa_tor_the_lake = "Trade across the lake"
+dsa_tor_the_road_home = "The city and its province"
+
+# ==================== The city and the legislature ================================
+
+[[focus]]
+id = "dsa_tor_the_city_and_queens_park"
+name = "The Quarrel Up the Avenue"
+desc = "The government of Ontario sits at the top of University Avenue, and the banks sit at the bottom of it. The city has put a policeman in the middle. He has been given a whistle."
+icon = "GFX_goal_generic_national_unity"
+x = 2
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 50
+add_stability = 0.05
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_tor_the_mayor_reads_the_minutes"
+name = "The Mayor Reads the Minutes"
+desc = "William Robbins is a Conservative and a union man. He sees no difficulty in this, and never has. He now adds head of state to the list."
+icon = "GFX_focus_generic_election"
+x = 4
+y = 1
+requires = ["dsa_tor_the_city_and_queens_park"]
+exclusive = ["dsa_tor_the_publisher_calls", "dsa_tor_spadina_avenue"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = democratic democratic > 0.20 }
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = democratic }
+modifier = { factor = 3 democratic > 0.35 }
+"""
+reward = """
+add_popularity = { ideology = democratic popularity = 0.10 }
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_tor_the_council_of_a_country"
+name = "The Council of a Country"
+desc = "The board of control becomes a cabinet, the aldermen become a parliament, and the parks department asks whether it is an empire."
+icon = "GFX_focus_generic_court"
+x = 6
+y = 2
+requires = ["dsa_tor_the_mayor_reads_the_minutes"]
+filters = ["POLITICAL"]
+ai = 3
+reward = """
+if = {
+	limit = { NOT = { has_government = democratic } }
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+	dsa_promote_real_leader = yes
+}
+dsa_ca_strengthen_government = yes
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_tor_jobs_by_examination"
+name = "Jobs by Examination"
+desc = "The lodge has filled the city's payroll for two generations. It is thanked for its interest. From now on there is a paper to sit, and the name of your church is not on it."
+icon = "GFX_focus_generic_sympathetic_judges"
+x = 8
+y = 3
+requires = ["dsa_tor_the_council_of_a_country"]
+exclusive = ["dsa_tor_no_lodge_but_labor"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 4
+reward = """
+add_ideas = dsa_tor_an_open_city_hall_spirit
+"""
+
+[[focus]]
+id = "dsa_tor_no_lodge_but_labor"
+name = "Simpson's City"
+desc = "James Simpson was a socialist mayor, and lost, partly for what he said about Catholics. He may come back. The party has a condition, and it is written down, and he has read it aloud in front of the Knights of Columbus."
+icon = "GFX_focus_generic_social_democracy"
+x = 10
+y = 3
+requires = ["dsa_tor_the_council_of_a_country"]
+exclusive = ["dsa_tor_jobs_by_examination"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 2
+reward = """
+promote_character = dsa_tor_james_simpson
+dsa_ca_strengthen_relief = yes
+add_stability = -0.02
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_tor_a_catholic_on_the_board"
+name = "Saint Patrick's Ward"
+desc = "Every newcomer to this city has lived for a time in the same few streets, been overcharged for them and been told that he was lucky. It gets a councillor, a clinic and a sewer."
+icon = "GFX_focus_generic_universal_suffrage"
+x = 12
+y = 4
+requires_any = ["dsa_tor_jobs_by_examination", "dsa_tor_no_lodge_but_labor"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+add_stability = 0.05
+dsa_ca_strengthen_relief = yes
+dsa_ca_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_tor_the_publisher_calls"
+name = "The Publisher Calls"
+desc = "George McCullagh is barely past thirty, owns the morning paper and believes that politics should be run by people who do not need the money. He knows several."
+icon = "GFX_focus_generic_printing_press"
+x = 14
+y = 1
+requires = ["dsa_tor_the_city_and_queens_park"]
+exclusive = ["dsa_tor_the_mayor_reads_the_minutes", "dsa_tor_spadina_avenue"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = neutrality neutrality > 0.20 }
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = neutrality }
+modifier = { factor = 3 neutrality > 0.35 }
+"""
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.15 }
+add_cic = 150
+"""
+
+[[focus]]
+id = "dsa_tor_the_bankers_republic"
+name = "The Bankers' Republic"
+desc = "It has a chairman, a board and an annual meeting. The citizens are described as stakeholders, a word that has had to be explained to them."
+icon = "GFX_focus_generic_industrialists"
+x = 16
+y = 2
+requires = ["dsa_tor_the_publisher_calls"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = neutrality neutrality > 0.28 }
+"""
+ai = 3
+reward = """
+if = {
+	limit = { NOT = { has_government = neutrality } }
+	set_politics = { ruling_party = neutrality elections_allowed = yes }
+	dsa_promote_real_leader = yes
+}
+dsa_ca_strengthen_government = yes
+add_ideas = dsa_tor_bay_street_spirit
+"""
+
+[[focus]]
+id = "dsa_tor_the_city_is_audited"
+name = "The Depositors Object"
+desc = "A bank belongs to whoever has put money in it, as the republic itself has often said. Forty thousand of them have come to the meeting. The hall holds six hundred."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 18
+y = 3
+requires = ["dsa_tor_the_bankers_republic"]
+filters = ["STABILITY"]
+ai = 3
+reward = """
+add_stability = 0.05
+dsa_ca_strengthen_relief = yes
+"""
+
+[[focus]]
+id = "dsa_tor_a_general_meeting"
+name = "A General Meeting"
+desc = "One citizen, one vote, regardless of holdings. The motion was seconded by a widow with eleven dollars, and nobody on the platform cared to be the one to oppose it."
+icon = "GFX_focus_generic_vote"
+x = 20
+y = 4
+requires = ["dsa_tor_the_city_is_audited"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+set_politics = { ruling_party = neutrality elections_allowed = yes }
+add_stability = 0.08
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_tor_spadina_avenue"
+name = "Spadina Avenue"
+desc = "The needle trades have walked out, sat down and marched up. They have also elected people. On the first of January 1936 over twenty thousand voted for a Communist on the Board of Control, in Toronto, and went home to tea."
+icon = "GFX_focus_generic_workers"
+x = 22
+y = 1
+requires = ["dsa_tor_the_city_and_queens_park"]
+exclusive = ["dsa_tor_the_mayor_reads_the_minutes", "dsa_tor_the_publisher_calls"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = communism communism > 0.20 }
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = communism }
+modifier = { factor = 3 communism > 0.35 }
+"""
+reward = """
+add_popularity = { ideology = communism popularity = 0.15 }
+add_war_support = 0.03
+"""
+
+[[focus]]
+id = "dsa_tor_the_council_on_spadina"
+name = "The Council on Spadina"
+desc = "J. B. Salsberg knows the needle trades, and they have a rule: measure first, and cut once. It has been taken as a promise."
+icon = "GFX_focus_generic_worker_administration"
+x = 24
+y = 2
+requires = ["dsa_tor_spadina_avenue"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = communism communism > 0.28 }
+"""
+ai = 3
+reward = """
+if = {
+	limit = { NOT = { has_government = communism } }
+	set_politics = { ruling_party = communism elections_allowed = no }
+	dsa_promote_real_leader = yes
+}
+dsa_ca_strengthen_camps = yes
+"""
+
+[[focus]]
+id = "dsa_tor_the_vaults_are_counted"
+name = "The Vaults Are Counted"
+desc = "The banks fled a left-wing province to a city that has now gone further. One of the managers was heard to laugh. He has been kept on."
+icon = "GFX_focus_generic_communist_industry"
+x = 26
+y = 3
+requires = ["dsa_tor_the_council_on_spadina"]
+filters = ["INDUSTRY", "POLITICAL"]
+ai = 3
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_tor_the_hall_is_hired_out"
+name = "The Hall Is Hired Out"
+desc = "Any party may rent a hall and any crank may rent a box. It used to need a police permit, and the speech had to be in English. Several cranks have already complained about the quality of the box."
+icon = "GFX_focus_generic_freedom_council"
+x = 28
+y = 4
+requires = ["dsa_tor_the_vaults_are_counted"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+add_stability = 0.08
+dsa_ca_strengthen_relief = yes
+add_political_power = 50
+"""
+
+# ==================== The city's living ===========================================
+
+[[focus]]
+id = "dsa_tor_open_on_monday"
+name = "The Banks Open on Monday"
+desc = "Everybody had expected a run. There was a line outside at nine. It turned out to be people who wished to be seen putting money in."
+icon = "GFX_focus_generic_currency_reforms"
+x = 30
+y = 0
+cost = 5
+filters = ["INDUSTRY"]
+ai = 20
+reward = """
+add_cic = 400
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_tor_a_house_on_king_street"
+name = "The Exchange on Bay Street"
+desc = "Half of the gold mines on the continent were paid for from this street, along with a number of mines that had no gold, no shaft and, in one instance, no location."
+icon = "GFX_goal_generic_trade"
+x = 32
+y = 1
+requires = ["dsa_tor_open_on_monday"]
+filters = ["INDUSTRY"]
+ai = 6
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_cic = 200
+"""
+
+[[focus]]
+id = "dsa_tor_the_wards_that_make_things"
+name = "The Wards That Make Things"
+desc = "Eighty-six thousand people work in the factories here. They make stoves, pianos, bacon and farm machinery, and are seldom mentioned in speeches about the city's character."
+icon = "GFX_goal_generic_construct_civ_factory"
+x = 34
+y = 1
+requires = ["dsa_tor_open_on_monday"]
+filters = ["INDUSTRY"]
+ai = 7
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+dsa_ca_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_tor_the_farm_machinery_works"
+name = "The Farm Machinery Works"
+desc = "They once sold a reaper to every farmer on the prairies. The farmers still owe for them. An army has offered cash, for something with tracks."
+icon = "GFX_goal_generic_construction2"
+x = 36
+y = 2
+requires = ["dsa_tor_the_wards_that_make_things"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_tech_bonus = { name = dsa_tor_the_farm_machinery_works bonus = 0.5 uses = 1 category = industry }
+"""
+
+[[focus]]
+id = "dsa_tor_a_small_arms_contract"
+name = "A Small Arms Contract"
+desc = "There is an empty boiler works on Strachan Avenue, a set of drawings and a man who says that he can do it in eighteen months. He has not said what."
+icon = "GFX_goal_generic_construct_mil_factory"
+x = 38
+y = 3
+requires = ["dsa_tor_the_farm_machinery_works"]
+filters = ["INDUSTRY"]
+ai = 4
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+}
+add_tech_bonus = { name = dsa_tor_a_small_arms_contract bonus = 0.5 uses = 1 category = infantry_weapons }
+"""
+
+[[focus]]
+id = "dsa_tor_the_lofts_on_spadina"
+name = "The Lofts on Spadina"
+desc = "Eight floors, eight shops, one staircase. The city inspects the staircase, settles the strike, and orders four thousand overcoats."
+icon = "GFX_focus_generic_women_in_military"
+x = 40
+y = 2
+requires = ["dsa_tor_the_wards_that_make_things"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 5
+reward = """
+add_ideas = dsa_tor_the_garment_strike_won_spirit
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_tor_insulin_and_other_things"
+name = "Insulin and Other Things"
+desc = "Insulin was found in a borrowed laboratory at the university in 1921. The discoverers sold the patent for a dollar each. Bay Street still brings it up."
+icon = "GFX_focus_generic_university_1"
+x = 42
+y = 3
+requires = ["dsa_tor_the_lofts_on_spadina"]
+filters = ["RESEARCH"]
+ai = 6
+reward = """
+add_research_slot = 1
+add_tech_bonus = { name = dsa_tor_insulin_and_other_things bonus = 0.5 uses = 1 category = electronics }
+"""
+
+[[focus]]
+id = "dsa_tor_the_exhibition_goes_on"
+name = "The Exhibition Goes On"
+desc = "Every nation within reach is invited to show its cheese. Eleven are coming. It is the nearest that anybody has got to a peace conference."
+icon = "GFX_focus_generic_happy_cheer"
+x = 44
+y = 2
+requires = ["dsa_tor_a_house_on_king_street"]
+filters = ["STABILITY", "INDUSTRY"]
+ai = 4
+reward = """
+add_ideas = dsa_tor_the_exhibition_spirit
+add_cic = 150
+"""
+
+[[focus]]
+id = "dsa_tor_sunday"
+name = "A Quiet Sunday"
+desc = "In this city the swings in the parks are padlocked on Sundays. A motion to unlock them was put, and carried by one vote, after the longest debate since the declaration of independence."
+icon = "GFX_focus_generic_public_meetings"
+x = 46
+y = 3
+requires = ["dsa_tor_the_exhibition_goes_on"]
+filters = ["STABILITY"]
+ai = 2
+reward = """
+add_stability = 0.04
+add_political_power = 25
+"""
+
+# ==================== The switch ==================================================
+
+[[focus]]
+id = "dsa_tor_the_lights_dip"
+name = "The Lights Dip"
+desc = "They did it at eight in the evening, for one minute. Nobody at the power commission has admitted that it was on purpose. Nobody here has admitted to having lit a candle."
+icon = "GFX_focus_generic_electrification"
+x = 48
+y = 0
+cost = 5
+filters = ["INDUSTRY"]
+ai = 18
+reward = """
+dsa_city_fill_stores = yes
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_tor_a_wire_from_somewhere_else"
+name = "Turbines on the Waterfront"
+desc = "Coal comes over the lake and boils water, and the water turns a wheel. It is dirty, and it costs twice as much. It has one great merit, which is that the switch is on our side of the wall."
+icon = "GFX_focus_generic_energy"
+x = 50
+y = 1
+requires = ["dsa_tor_the_lights_dip"]
+exclusive = ["dsa_tor_the_switch_agreement"]
+filters = ["INDUSTRY"]
+ai = 3
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_tor_the_switch_agreement"
+name = "Both Hands on the Switch"
+desc = "Ontario sells the power and we pay the bill. If either side cheats, it is dark up there and poor down here. Engineers from both sides sit at one panel, and share a thermos."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 52
+y = 1
+requires = ["dsa_tor_the_lights_dip"]
+exclusive = ["dsa_tor_a_wire_from_somewhere_else"]
+filters = ["INDUSTRY", "POLITICAL"]
+available = """
+ country_exists = ONT
+"""
+ai = 5
+reward = """
+if = {
+	limit = { country_exists = ONT }
+	ONT = { add_opinion_modifier = { target = ROOT modifier = dsa_tor_the_switch } }
+	add_opinion_modifier = { target = ONT modifier = dsa_tor_the_switch }
+}
+add_cic = 200
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_tor_coal_from_oswego"
+name = "The Lake Boats"
+desc = "New York is across the water, and would sell its grandmother. We need only flour, coal and apples."
+icon = "GFX_focus_generic_merchant_fleet"
+x = 54
+y = 2
+requires_any = ["dsa_tor_a_wire_from_somewhere_else", "dsa_tor_the_switch_agreement"]
+filters = ["INDUSTRY"]
+ai = 8
+reward = """
+dsa_city_better_supply = yes
+add_equipment_to_stockpile = { type = convoy_1 amount = 10 producer = TOR }
+if = {
+	limit = { country_exists = NYK }
+	NYK = { add_opinion_modifier = { target = ROOT modifier = dsa_tor_the_lake } }
+	add_opinion_modifier = { target = NYK modifier = dsa_tor_the_lake }
+}
+"""
+
+[[focus]]
+id = "dsa_tor_the_market_gardeners"
+name = "The Market Gardeners"
+desc = "The farms of York County start where the streetcars stop. The farmers have no quarrel with us, except about the price of celery."
+icon = "GFX_focus_generic_farmland"
+x = 56
+y = 2
+requires_any = ["dsa_tor_a_wire_from_somewhere_else", "dsa_tor_the_switch_agreement"]
+filters = ["INDUSTRY"]
+ai = 8
+reward = """
+dsa_city_better_supply = yes
+if = {
+	limit = { country_exists = ONT }
+	ONT = { add_opinion_modifier = { target = ROOT modifier = dsa_tor_the_road_home } }
+	add_opinion_modifier = { target = ONT modifier = dsa_tor_the_road_home }
+}
+"""
+
+[[focus]]
+id = "dsa_tor_the_harbor_commission"
+name = "The Harbor Commission"
+desc = "Three miles of new waterfront, made from what was dredged up to make it. It has warehouses on it now. In a pinch it has a winter in it."
+icon = "GFX_focus_generic_supply_line"
+x = 58
+y = 3
+requires = ["dsa_tor_coal_from_oswego"]
+filters = ["INDUSTRY"]
+ai = 6
+reward = """
+add_ideas = dsa_tor_the_harbor_wall_spirit
+dsa_city_better_supply = yes
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_tor_going_home"
+name = "Going Home"
+desc = "There was never a movement to free Toronto. There was never anything to free it from, since it ran the place. We left our own house in a temper, and have been standing on the lawn."
+icon = "GFX_focus_generic_treaty"
+x = 60
+y = 3
+requires = ["dsa_tor_the_market_gardeners"]
+filters = ["POLITICAL"]
+available = """
+ NOT = { has_idea = dsa_br_first_year_spirit }
+"""
+ai = 9
+reward = """
+add_political_power = 25
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_tor_buy_our_way_back"
+name = "Buy Our Way Back"
+desc = "The province needs a loan and the city needs a province. A figure has been written on a piece of paper, folded and slid across a desk. In this city that is what is meant by tears."
+icon = "GFX_goal_generic_improve_relations"
+x = 62
+y = 4
+requires = ["dsa_tor_going_home"]
+exclusive = ["dsa_tor_a_province_called_toronto", "dsa_tor_the_quiet_city"]
+filters = ["POLITICAL"]
+available = """
+ country_exists = ONT
+"""
+ai = 9
+reward = """
+custom_effect_tooltip = dsa_br_tt_open_home
+set_country_flag = dsa_br_may_go_home
+if = {
+	limit = { country_exists = ONT }
+	ONT = { add_opinion_modifier = { target = ROOT modifier = dsa_tor_the_road_home } }
+	add_opinion_modifier = { target = ONT modifier = dsa_tor_the_road_home }
+}
+add_cic = -300
+add_stability = 0.05
+"""
+
+[[focus]]
+id = "dsa_tor_a_province_called_toronto"
+name = "A Province by Itself"
+desc = "Eight hundred thousand people is more than several provinces have. We would not dream of saying which."
+icon = "GFX_goal_generic_major_alliance"
+x = 64
+y = 4
+requires = ["dsa_tor_going_home"]
+exclusive = ["dsa_tor_buy_our_way_back", "dsa_tor_the_quiet_city"]
+filters = ["POLITICAL"]
+available = """
+ country_exists = CAN
+"""
+ai = 4
+reward = """
+custom_effect_tooltip = dsa_br_tt_open_canada
+set_country_flag = dsa_br_may_join_canada
+if = {
+	limit = { country_exists = CAN }
+	CAN = { add_opinion_modifier = { target = ROOT modifier = dsa_tor_the_road_home } }
+	add_opinion_modifier = { target = CAN modifier = dsa_tor_the_road_home }
+}
+"""
+
+[[focus]]
+id = "dsa_tor_the_quiet_city"
+name = "The Quiet Republic"
+desc = "Solvent, sober and shut by ten. Foreigners find it dull. They have started to keep their money here."
+icon = "GFX_focus_generic_self_management"
+x = 66
+y = 4
+requires = ["dsa_tor_going_home"]
+exclusive = ["dsa_tor_buy_our_way_back", "dsa_tor_a_province_called_toronto"]
+filters = ["POLITICAL"]
+ai = 2
+reward = """
+add_political_power = 100
+dsa_city_better_supply = yes
+dsa_ca_strengthen_militia = yes
+"""
+
+[[focus]]
+id = "dsa_tor_the_garrison"
+name = "The Regiments Parade"
+desc = "The Highlanders, the Queen's Own and the Horse Guards have shared one armoury for forty years without agreeing on the hooks. They are put under one command. The hooks are numbered."
+icon = "GFX_focus_generic_reinforcing_the_supply_network"
+x = 68
+y = 4
+requires = ["dsa_tor_going_home"]
+filters = ["ARMY_XP", "MANPOWER"]
+ai = 4
+reward = """
+dsa_ca_strengthen_militia = yes
+add_manpower = 2500
+add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 500 producer = TOR }
+"""
+
+[[focus]]
+id = "dsa_tor_the_fort_again"
+name = "Fort York, Again"
+desc = "It was last needed in 1813, when it did not go well. It is a museum. The guns are being brought up behind the museum, after hours."
+icon = "GFX_goal_generic_fortify_city"
+x = 70
+y = 5
+requires = ["dsa_tor_the_garrison"]
+filters = ["ARMY_XP"]
+ai = 3
+reward = """
+if = {
+	limit = { owns_state = 276 }
+	276 = { add_building_construction = { type = bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } }
+}
+if = {
+	limit = { owns_state = 276 }
+	276 = { add_building_construction = { type = bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } }
+}
+add_tech_bonus = { name = dsa_tor_the_fort_again bonus = 0.5 uses = 1 category = artillery }
+"""

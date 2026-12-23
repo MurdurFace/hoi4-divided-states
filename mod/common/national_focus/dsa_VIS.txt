@@ -1,0 +1,659 @@
+focus_tree = {
+	id = dsa_vis_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = VIS
+		}
+	}
+	default = no
+	reset_on_civilwar = no
+	initial_show_position = { focus = dsa_vis_undo_1866 }
+	continuous_focus_position = { x = 50 y = 1790 }
+
+	shared_focus = dsa_ca_the_provincial_books
+	shared_focus = dsa_ca_the_military_district
+
+	focus = {
+		id = dsa_vis_undo_1866
+		icon = GFX_goal_generic_national_unity
+		x = 2
+		y = 0
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.05
+			dsa_ca_strengthen_government = yes
+		}
+	}
+
+	focus = {
+		id = dsa_vis_the_association_forms_a_government
+		icon = GFX_focus_generic_election
+		x = 0
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_vis_undo_1866 }
+		mutually_exclusive = { focus = dsa_vis_the_editor_sits_down focus = dsa_vis_the_miners_have_a_question }
+		available = {
+			OR = { has_government = democratic democratic > 0.20 }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 20 has_government = democratic }
+			modifier = { factor = 3 democratic > 0.35 }
+		}
+		completion_reward = {
+			add_popularity = { ideology = democratic popularity = 0.10 }
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = dsa_vis_an_island_assembly
+		icon = GFX_goal_generic_political_pressure
+		x = 0
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_vis_the_association_forms_a_government }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_government = democratic } }
+				set_politics = { ruling_party = democratic elections_allowed = yes }
+				dsa_promote_real_leader = yes
+			}
+			dsa_ca_strengthen_government = yes
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_vis_the_colonial_seal
+		icon = GFX_focus_generic_court
+		x = 0
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_vis_an_island_assembly }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_stability = 0.04
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = dsa_vis_everyone_on_the_island
+		icon = GFX_focus_generic_universal_suffrage
+		x = 0
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_vis_the_colonial_seal }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_stability = 0.06
+			dsa_ca_strengthen_relief = yes
+			add_manpower = 500
+		}
+	}
+
+	focus = {
+		id = dsa_vis_the_editor_sits_down
+		icon = GFX_focus_generic_printing_press
+		x = 2
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_vis_undo_1866 }
+		mutually_exclusive = { focus = dsa_vis_the_association_forms_a_government focus = dsa_vis_the_miners_have_a_question }
+		available = {
+			OR = { has_government = neutrality neutrality > 0.15 }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 20 has_government = neutrality }
+			modifier = { factor = 3 neutrality > 0.35 }
+		}
+		completion_reward = {
+			add_popularity = { ideology = neutrality popularity = 0.15 }
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_vis_government_by_editorial
+		icon = GFX_focus_generic_radio_communication
+		x = 2
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_vis_the_editor_sits_down }
+		available = {
+			OR = { has_government = neutrality neutrality > 0.28 }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_government = neutrality } }
+				set_politics = { ruling_party = neutrality elections_allowed = yes }
+				dsa_promote_real_leader = yes
+			}
+			dsa_ca_strengthen_government = yes
+		}
+	}
+
+	focus = {
+		id = dsa_vis_the_letters_page
+		icon = GFX_focus_generic_public_meetings
+		x = 2
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_vis_government_by_editorial }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_stability = 0.05
+			dsa_ca_strengthen_works = yes
+		}
+	}
+
+	focus = {
+		id = dsa_vis_back_to_the_ballot
+		icon = GFX_focus_generic_vote
+		x = 2
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_vis_the_letters_page }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			set_politics = { ruling_party = neutrality elections_allowed = yes }
+			add_stability = 0.08
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = dsa_vis_the_miners_have_a_question
+		icon = GFX_focus_generic_workers
+		x = 4
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_vis_undo_1866 }
+		mutually_exclusive = { focus = dsa_vis_the_association_forms_a_government focus = dsa_vis_the_editor_sits_down }
+		available = {
+			OR = { has_government = communism communism > 0.09 }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 20 has_government = communism }
+			modifier = { factor = 3 communism > 0.35 }
+		}
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.15 }
+			add_war_support = 0.03
+		}
+	}
+
+	focus = {
+		id = dsa_vis_the_council_at_nanaimo
+		icon = GFX_focus_generic_worker_administration
+		x = 4
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_vis_the_miners_have_a_question }
+		available = {
+			OR = { has_government = communism communism > 0.28 }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_government = communism } }
+				set_politics = { ruling_party = communism elections_allowed = no }
+				dsa_promote_real_leader = yes
+			}
+			dsa_ca_strengthen_camps = yes
+		}
+	}
+
+	focus = {
+		id = dsa_vis_coal_logs_and_boats
+		icon = GFX_focus_generic_communist_industry
+		x = 4
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_vis_the_council_at_nanaimo }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			dsa_ca_strengthen_works = yes
+			dsa_ca_strengthen_primary = yes
+			add_political_power = 25
+			add_stability = -0.03
+		}
+	}
+
+	focus = {
+		id = dsa_vis_the_garden_question
+		icon = GFX_focus_generic_self_management
+		x = 4
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_vis_coal_logs_and_boats }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_stability = 0.08
+			dsa_ca_strengthen_relief = yes
+		}
+	}
+
+	focus = {
+		id = dsa_vis_free_port_of_victoria
+		icon = GFX_focus_generic_merchant_fleet
+		x = 8
+		y = 0
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 20
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_ideas = dsa_vis_free_port_spirit
+			add_political_power = 25
+			if = { limit = { has_idea = dsa_vis_the_ferry_bill_spirit } remove_ideas = dsa_vis_the_ferry_bill_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_vis_the_monte_carlo_of_the_west
+		icon = GFX_goal_generic_dangerous_deal
+		x = 7
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_vis_free_port_of_victoria }
+		mutually_exclusive = { focus = dsa_vis_an_island_of_gardens }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_ideas = dsa_vis_the_casino_spirit
+			add_cic = 400
+		}
+	}
+
+	focus = {
+		id = dsa_vis_an_island_of_gardens
+		icon = GFX_focus_generic_happy_cheer
+		x = 9
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_vis_free_port_of_victoria }
+		mutually_exclusive = { focus = dsa_vis_the_monte_carlo_of_the_west }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_stability = 0.05
+			if = { limit = { owns_state = 740 } 740 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+			add_cic = 200
+		}
+	}
+
+	focus = {
+		id = dsa_vis_the_amusement_park_king
+		icon = GFX_focus_generic_industrialists
+		x = 7
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_vis_the_monte_carlo_of_the_west focus = dsa_vis_an_island_of_gardens }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_cic = 300
+			add_political_power = -15
+		}
+	}
+
+	focus = {
+		id = dsa_vis_a_day_in_nanaimo
+		icon = GFX_focus_generic_railroad
+		x = 9
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_vis_the_monte_carlo_of_the_west focus = dsa_vis_an_island_of_gardens }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_stability = 0.05
+			dsa_ca_strengthen_relief = yes
+			if = { limit = { owns_state = 740 } 740 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+			if = { limit = { has_idea = dsa_vis_up_island_spirit } remove_ideas = dsa_vis_up_island_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_vis_doors_not_logs
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 8
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_vis_a_day_in_nanaimo }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_ideas = dsa_vis_our_own_timber_spirit
+			dsa_ca_strengthen_works = yes
+		}
+	}
+
+	focus = {
+		id = dsa_vis_coal_for_the_boats
+		icon = GFX_focus_generic_coal_mining
+		x = 10
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_vis_a_day_in_nanaimo }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 3
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			if = {
+				limit = { owns_state = 740 }
+				add_resource = { type = coal amount = 6 state = 740 }
+			}
+			add_tech_bonus = { name = dsa_vis_coal_for_the_boats bonus = 0.5 uses = 1 category = industry }
+		}
+	}
+
+	focus = {
+		id = dsa_vis_a_yard_at_esquimalt
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 8
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_vis_doors_not_logs }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVY_XP }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			if = {
+				limit = { owns_state = 740 }
+				740 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = dockyard level = 1 instant_build = yes }
+				}
+			}
+			navy_experience = 10
+		}
+	}
+
+	focus = {
+		id = dsa_vis_one_island
+		icon = GFX_goal_generic_improve_relations
+		x = 10
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_vis_coal_for_the_boats }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_ideas = dsa_vis_a_real_island_spirit
+			if = { limit = { has_idea = dsa_vis_up_island_spirit } remove_ideas = dsa_vis_up_island_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_vis_province_or_crown_colony
+		icon = GFX_focus_generic_treaty
+		x = 3
+		y = 6
+		cost = 5
+		available = {
+			NOT = { has_idea = dsa_br_first_year_spirit }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_political_power = 25
+			dsa_ca_strengthen_government = yes
+		}
+	}
+
+	focus = {
+		id = dsa_vis_the_tenth_province
+		icon = GFX_goal_generic_major_alliance
+		x = 0
+		y = 7
+		cost = 10
+		prerequisite = { focus = dsa_vis_province_or_crown_colony }
+		mutually_exclusive = { focus = dsa_vis_nobodys_island focus = dsa_vis_the_afternoon_boat focus = dsa_vis_the_governors_hat }
+		available = {
+			country_exists = CAN
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 6
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			custom_effect_tooltip = dsa_br_tt_open_canada
+			set_country_flag = dsa_br_may_join_canada
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_vis_the_governors_hat
+		icon = GFX_focus_generic_monarchy_1
+		x = 2
+		y = 7
+		cost = 10
+		prerequisite = { focus = dsa_vis_province_or_crown_colony }
+		mutually_exclusive = { focus = dsa_vis_nobodys_island focus = dsa_vis_the_afternoon_boat focus = dsa_vis_the_tenth_province }
+		available = {
+			country_exists = ENG
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 7
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			custom_effect_tooltip = dsa_br_tt_open_london
+			set_country_flag = dsa_br_may_ask_london
+			add_war_support = 0.03
+		}
+	}
+
+	focus = {
+		id = dsa_vis_the_afternoon_boat
+		icon = GFX_focus_generic_british_trade
+		x = 4
+		y = 7
+		cost = 10
+		prerequisite = { focus = dsa_vis_province_or_crown_colony }
+		mutually_exclusive = { focus = dsa_vis_nobodys_island focus = dsa_vis_the_governors_hat focus = dsa_vis_the_tenth_province }
+		available = {
+			country_exists = BCL
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 3
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			custom_effect_tooltip = dsa_br_tt_open_home
+			set_country_flag = dsa_br_may_go_home
+			if = {
+				limit = { country_exists = BCL }
+				BCL = { add_opinion_modifier = { target = ROOT modifier = dsa_vis_the_boat } }
+				add_opinion_modifier = { target = BCL modifier = dsa_vis_the_boat }
+			}
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = dsa_vis_nobodys_island
+		icon = GFX_goal_generic_neutrality_focus
+		x = 6
+		y = 7
+		cost = 10
+		prerequisite = { focus = dsa_vis_province_or_crown_colony }
+		mutually_exclusive = { focus = dsa_vis_the_afternoon_boat focus = dsa_vis_the_governors_hat focus = dsa_vis_the_tenth_province }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_political_power = 100
+			add_stability = 0.03
+			dsa_ca_strengthen_militia = yes
+		}
+	}
+
+	focus = {
+		id = dsa_vis_lease_esquimalt
+		icon = GFX_focus_generic_merchant_fleet
+		x = 2
+		y = 8
+		cost = 10
+		prerequisite = { focus = dsa_vis_the_tenth_province focus = dsa_vis_the_governors_hat focus = dsa_vis_the_afternoon_boat focus = dsa_vis_nobodys_island }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_ideas = dsa_vis_the_naval_lease_spirit
+			if = {
+				limit = { country_exists = ENG }
+				ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_vis_the_lease } }
+				add_opinion_modifier = { target = ENG modifier = dsa_vis_the_lease }
+			}
+			if = {
+				limit = { country_exists = CAN }
+				CAN = { add_opinion_modifier = { target = ROOT modifier = dsa_vis_the_lease } }
+				add_opinion_modifier = { target = CAN modifier = dsa_vis_the_lease }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_vis_the_douglas_purchases
+		icon = GFX_focus_generic_sympathetic_judges
+		x = 4
+		y = 8
+		cost = 10
+		prerequisite = { focus = dsa_vis_the_tenth_province focus = dsa_vis_the_governors_hat focus = dsa_vis_the_afternoon_boat focus = dsa_vis_nobodys_island }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = -25
+			dsa_ca_strengthen_relief = yes
+		}
+	}
+
+	focus = {
+		id = dsa_vis_guns_on_the_strait
+		icon = GFX_focus_generic_coastal_fort
+		x = 1
+		y = 9
+		cost = 10
+		prerequisite = { focus = dsa_vis_lease_esquimalt }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_NAVY_XP }
+		ai_will_do = {
+			base = 3
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			if = {
+				limit = { owns_state = 740 }
+				740 = { add_building_construction = { type = coastal_bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } } }
+			}
+			if = {
+				limit = { owns_state = 740 }
+				740 = { add_building_construction = { type = coastal_bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } } }
+			}
+			add_tech_bonus = { name = dsa_vis_guns_on_the_strait bonus = 0.5 uses = 1 category = artillery }
+		}
+	}
+
+	focus = {
+		id = dsa_vis_the_islands_scottish
+		icon = GFX_focus_generic_reinforcing_the_supply_network
+		x = 3
+		y = 9
+		cost = 10
+		prerequisite = { focus = dsa_vis_lease_esquimalt }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_MANPOWER }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			dsa_ca_strengthen_militia = yes
+			add_manpower = 1000
+			add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 500 producer = VIS }
+		}
+	}
+
+}

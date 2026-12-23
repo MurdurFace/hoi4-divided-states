@@ -275,6 +275,11 @@ def judge(r: Run) -> list[tuple[str, str, bool | None, str]]:
     ready = bool(provinces) and from_start and r.reached(D(1941, 1, 1)) and r.has_log
     add("Two to four provinces leave Confederation by 1941", "most", ready, 2 <= len({x[:3] for x in done["left"]}) <= 4, told)
     add("At least two provinces sign new terms by 1941", "most", ready, len({x[:3] for x in done["signed"]}) >= 2, f"{len(done['signed'])}")
+    # Parts of a province that ask to go (docs/design/canada_breakaways.md). A run from before 1.2.1 has none.
+    parts = {how: [f"{m[1]} {d}" for d, x in r.log for m in [re.match(rf"breakaway {words}", x)] if m] for how, words in (
+        ("asked", r"(\w+) asks"), ("left", r"\w+ lets (\w+) go"), ("home rule", r"\w+ grants (\w+) home rule"), ("refused", r"\w+ refuses (\w+)"))}
+    add("At most three parts of a province break away by 1945", "most", bool(provinces) and from_start and r.reached(late) and r.has_log,
+        len(parts["left"]) <= 3, "; ".join(f"{how}: {', '.join(v) or 'none'}" for how, v in parts.items()))
     # A province that voted itself into a Prairie Union is gone, though its row stays in powers.csv.
     merged = {m[1] for _, x in r.log for m in [re.match(r"entered the Prairie Union of \w+ (\w+)", x)] if m}
     last = {x["tag"]: int(x["focuses"]) for x in provinces if x["d"] <= r.end and x["tag"] not in merged}
