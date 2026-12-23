@@ -9,6 +9,7 @@ One file for each region. Its events and spirits are ordinary ones (data/events,
   [[startup]]   effect
   [[effect]], [[trigger]]        id, body: scripted effects and triggers
   [[opinion]]   id, name, value, optional days
+  [loc]         key = text for tooltips
 
 Who speaks for America (world.md section 4): scripts never name a state. They write @PACIFIC, @ATLANTIC or @GULF, which
 become event targets holding whichever state nation controls California's coast, New York's port, or the stronger of
@@ -133,6 +134,7 @@ def build(c) -> None:
         for kind, out in (("effect", effects), ("trigger", triggers)):
             for e in data.get(kind, []):
                 out.append(f"{e['id']} = {{\n{put(e['body'], 1, name + ': ' + e['id'])}\n}}\n")
+        c.loc += [f' {key}: "{text}"' for key, text in data.get("loc", {}).items()]
         for o in data.get("opinion", []):
             days = f"\n\t\tdays = {o['days']}" if o.get("days") else ""
             opinions.append(f"\t{o['id']} = {{\n\t\tvalue = {o['value']}{days}\n\t}}\n")
