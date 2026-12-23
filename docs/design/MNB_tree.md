@@ -6,7 +6,7 @@ Status: **first version built, untested in game.** Files: [focuses](../../data/f
 the Manitoba dossier, [docs/research/ca/manitoba.md](../research/ca/manitoba.md), cited as "section n" or [n]. Rules:
 [standards.md](../standards.md), [canada_shared.md](canada_shared.md).
 
-Manitoba is tier 4. It keeps the three shared Canadian branches (32 focuses) and adds 60 of its own, 92 in all.
+Manitoba is tier 4. It keeps the three shared Canadian branches (32 focuses) and adds 59 of its own, 91 in all.
 
 ## 1. The rule: the broker
 
@@ -53,10 +53,11 @@ The two shared ones, **The Broker** and **Citizens and Socialists** (section 5: 
 Whittaker dies on 26 October 1938 if in office, and an unnamed front office follows. The path opens only when stability has collapsed, costs something at every
 step and ends in a return to elections.
 
-### The Bay (5), the two cities (5), what was promised (3)
+### The Bay (5), the two cities (5), what was promised (2)
 
 Churchill, a longer season, Canadian Airways [76], one wheat desk [41][43] and the railway shops. *Meet the Mayor* **or** *Hold the Purse* [11], the medical
-school's quota [33][97] and the French schools [44]. The promise of 1870 [57], land along the river (invented) and *Bring Them Home* [67], invented as policy.
+school's quota [33][97] and the French schools [44]. The promise of 1870 [57] and land along the river (invented). Treaty and Title (data/world/treaty_and_title.toml) owns the claim of 1870 as a demand and the closing of the boarding
+schools. *Land Along the River* sets its flag `dsa_title_metis_settled`, and is bypassed if the claim was granted there first.
 
 ### Militia (3), agreements (3)
 
@@ -79,7 +80,7 @@ Winnipeg's regiments [68], Riley [71], the Red River valley at Emerson [CAN 4]; 
 | 27 Jul 1936 | The Hung House | [1][3][5] |
 | 10 Aug 1936 | First Ship at Churchill | [37] |
 | Nov 1936 | The Shirts Come Back | Invented, after 1934 [12][32] |
-| Spring 1937, summer 1938 | The Claim; An Assembly at Red River | Invented, from section 9 |
+| Summer 1938 | An Assembly at Red River | Invented, from sections 9 and 11 |
 | 29 Nov 1937 | The Commission Sits in Winnipeg | [1] |
 | 26 Oct 1938 | Whittaker's death, only if in office | [31] |
 | 1939 | The Pasture | [58] to [61] |
@@ -96,7 +97,8 @@ should go in. No choice pays for silence.
 
 ## 6. Red River, and Winnipeg
 
-**Red River is not a country** (decision K4). It appears as two demands, made by Métis and their neighbours: land, language and a seat at the table. The flag
+**Red River is not a country** (decision K4). It appears as two demands: the claim of 1870 in Treaty and Title, and here an assembly of
+Métis and their neighbours who ask for land, language and a seat at the table. The flag
 `dsa_mnb_failed_the_metis` records a refusal, and nothing uses it yet.
 
 **The Free City of Winnipeg is for a later session. This is its trigger.** The country flag `dsa_mnb_charter_suspended` on Manitoba means that the province has taken over
@@ -131,6 +133,6 @@ Untested: everything in game. Watch the House (do votes and spirits agree after 
 events sent to other countries, the union's annexation while both are Ottawa's subjects, and its flag, which is a placeholder until
 `assets/flags/DSA_PRAIRIE_UNION.tga` and `DSA_PRAIRIE_COMMONWEALTH.tga` exist.
 
-A Canadian reader should check: the lake, the pasture, the promise of 1870 and the residential-school texts, with Métis and First Nations readers before release; the
+A Canadian reader should check: the lake, the pasture and the promise of 1870, with Métis and First Nations readers before release; the
 Assembly's three demands; the medical school's quota, whose best source is a student essay [33]; the tone of the Queen and Webb jokes; and the officers'
 ratings, which are design figures.

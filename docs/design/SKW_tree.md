@@ -5,7 +5,7 @@ Status: **first version built, untested in game.** Files: [focuses](../../data/f
 Saskatchewan dossier, [docs/research/ca/saskatchewan.md](../research/ca/saskatchewan.md), cited as "section n" or [n]. Rules:
 [standards.md](../standards.md), [canada_shared.md](canada_shared.md). The Prairie Union is in [MNB_tree.md](MNB_tree.md).
 
-Saskatchewan is tier 4. It keeps the three shared Canadian branches (32 focuses) and adds 60 of its own, 92 in all.
+Saskatchewan is tier 4. It keeps the three shared Canadian branches (32 focuses) and adds 59 of its own, 91 in all.
 
 ## 1. The rule: the harvest and the members
 
@@ -52,11 +52,11 @@ Williams leads the CCF, not Douglas, who arrives by event in 1942 and only if th
 Membership at every step and ends with its own collapse. *One School, One Language* costs stability and 20 Membership for 50 political power;
 *Diefenbaker for the Defense* is better in every way that lasts.
 
-### The land (5), wheat (6), the north (3)
+### The land (5), wheat (6), the north (2)
 
 Grass, dugouts and rust-proof seed, then *The Wagons Go North* **or** *Stay on the Section* [29][30][86]. *Sell Through the Pool* **or** *Sell on the
-Exchange* [31][33], the Bay line, the hungry cities, and Claybank's fire brick [71]. *The Medicine Chest* [47], *The Road to Goldfields* [69], which
-is asked for and may be refused, and *Home From School* [46], which is invented as policy.
+Exchange* [31][33], the Bay line, the hungry cities, and Claybank's fire brick [71]. *The Medicine Chest* [47] and *The Road to Goldfields* [69], which
+is asked for and may be refused. The treaty and Métis demands, and the closing of the boarding schools, belong to Treaty and Title (data/world/treaty_and_title.toml).
 
 ### Militia (4), neighbors (2)
 
@@ -106,5 +106,5 @@ None. The Riel government at Batoche belongs to Métis history and was not touch
 Untested: everything in game. Watch the yearly event (does it fire each September, and does exactly one harvest spirit remain?), the
 Membership steps, and event 13 when Manitoba is another player's.
 
-A Canadian reader should check: the Medicine Chest, Goldfields and Home From School texts, which should be read by Cree and Dene readers before release; the
+A Canadian reader should check: the Medicine Chest and Goldfields texts, which should be read by Cree and Dene readers before release; the
 traplines event; the Estevan and Regina texts; whether rust and the seed work are fair to the 1930s; and the officers' ratings, which are design figures.
