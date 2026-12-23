@@ -1,6 +1,6 @@
 # Canada: playable provinces, breakaways and free cities
 
-Status: **agreed on 22 December 2026 for 1.2, and revised the same day after the research; the bare start of ten provinces is built, their content is not.** Section 7 has the
+Status: **agreed on 22 December 2026 for 1.2, and revised the same day after the research; the bare start of ten provinces is built and works in the game; their content is not built.** Section 7 has the
 choices, all settled. Each province has a dossier in [docs/research/ca](../research/ca/), written by one researcher
 and checked by another. Its last section lists what is still open. The country as a whole is in [CAN.md](../research/foreign/CAN.md), and the
 regions are in [canada_map.md](canada_map.md).
@@ -102,7 +102,8 @@ No movement for any of these was found. Each is an emergency that somebody else 
 
 ## 6. Order of work
 
-1. **Try the start** on the map: ten provinces, one test run. **Built on 22 December 2026, waiting for the run** ([steps](../testing_1_2_map.md)).
+1. **Try the start** on the map: ten provinces, one test run. **Done on 22 December 2026:** run as Ontario to February 1937. All nine provinces
+   were subjects of Ottawa, and Ottawa of Britain, before the repair ran, and Ontario inherited the St Lawrence and Chicago quarrels. The fallback is not needed.
 2. **Research** (done on 22 December 2026) a dossier for each province, to the standard of the American ones, with a section for each breakaway and
    city inside it. The present dossier was written for border disputes. Each opens with a page in plain language: what
    the place was in 1936, what people there argued about, and what an outsider gets wrong. The user wants to learn
