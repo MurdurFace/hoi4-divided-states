@@ -3286,3 +3286,587 @@ shared_focus = {
 	}
 }
 
+shared_focus = {
+	id = dsa_lg_what_is_the_state_for
+	icon = GFX_goal_generic_national_unity
+	x = 67
+	y = 4
+	cost = 5
+	available = {
+		date > 1943.1.1
+	}
+	available_if_capitulated = yes
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	ai_will_do = {
+		base = 20
+		modifier = { factor = 2 NOT = { dsa_uses_shared_tree = yes } NOT = { tag = FED } }
+	}
+	completion_reward = {
+		add_political_power = 50
+		add_stability = 0.03
+	}
+}
+
+shared_focus = {
+	id = dsa_lg_the_men_come_home
+	icon = GFX_focus_generic_soldier_salute
+	x = 67
+	y = 5
+	cost = 10
+	prerequisite = { focus = dsa_lg_what_is_the_state_for }
+	available = {
+		date > 1945.1.1
+	}
+	available_if_capitulated = yes
+	search_filters = { FOCUS_FILTER_STABILITY }
+	ai_will_do = {
+		base = 12
+	}
+	completion_reward = {
+		dsa_strengthen_relief = yes
+		add_stability = 0.03
+	}
+}
+
+shared_focus = {
+	id = dsa_lg_a_workshop_state
+	icon = GFX_goal_generic_production2
+	x = 53
+	y = 5
+	cost = 10
+	prerequisite = { focus = dsa_lg_what_is_the_state_for }
+	mutually_exclusive = { focus = dsa_lg_a_state_of_schools focus = dsa_lg_a_state_under_arms }
+	available_if_capitulated = yes
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	ai_will_do = {
+		base = 10
+		modifier = { factor = 1.5 OR = { has_country_flag = dsa_agenda_join_bloc has_country_flag = dsa_agenda_build_bloc } }
+		modifier = { factor = 2 NOT = { dsa_uses_shared_tree = yes } NOT = { tag = FED } }
+	}
+	completion_reward = {
+		add_ideas = dsa_lg_workshop_1_spirit
+	}
+}
+
+shared_focus = {
+	id = dsa_lg_roads_to_market
+	icon = GFX_focus_generic_railroad
+	x = 51
+	y = 6
+	cost = 10
+	prerequisite = { focus = dsa_lg_a_workshop_state }
+	available_if_capitulated = yes
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	ai_will_do = {
+		base = 10
+		modifier = { factor = 2 NOT = { dsa_uses_shared_tree = yes } NOT = { tag = FED } }
+	}
+	completion_reward = {
+		random_owned_controlled_state = {
+			limit = { free_building_slots = { building = infrastructure size > 0 } }
+			add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+		}
+		random_owned_controlled_state = {
+			limit = { free_building_slots = { building = infrastructure size > 0 } }
+			add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+		}
+		random_owned_controlled_state = {
+			limit = { free_building_slots = { building = infrastructure size > 0 } }
+			add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+		}
+		dsa_strengthen_works = yes
+	}
+}
+
+shared_focus = {
+	id = dsa_lg_the_second_shift
+	icon = GFX_goal_generic_construct_civ_factory
+	x = 55
+	y = 6
+	cost = 15
+	prerequisite = { focus = dsa_lg_a_workshop_state }
+	available = {
+		date > 1945.1.1
+	}
+	available_if_capitulated = yes
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	ai_will_do = {
+		base = 10
+		modifier = { factor = 2 NOT = { dsa_uses_shared_tree = yes } NOT = { tag = FED } }
+	}
+	completion_reward = {
+		random_owned_controlled_state = {
+			limit = { is_core_of = ROOT }
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+		}
+		random_owned_controlled_state = {
+			limit = { is_core_of = ROOT }
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+		}
+	}
+}
+
+shared_focus = {
+	id = dsa_lg_made_here
+	icon = GFX_goal_generic_trade
+	x = 53
+	y = 7
+	cost = 15
+	prerequisite = { focus = dsa_lg_roads_to_market }
+	prerequisite = { focus = dsa_lg_the_second_shift }
+	available = {
+		date > 1947.1.1
+	}
+	available_if_capitulated = yes
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+	ai_will_do = {
+		base = 10
+		modifier = { factor = 2 NOT = { dsa_uses_shared_tree = yes } NOT = { tag = FED } }
+	}
+	completion_reward = {
+		swap_ideas = { remove_idea = dsa_lg_workshop_1_spirit add_idea = dsa_lg_workshop_2_spirit }
+		add_tech_bonus = { name = dsa_lg_made_here bonus = 0.5 uses = 2 category = industry }
+	}
+}
+
+shared_focus = {
+	id = dsa_lg_a_state_under_arms
+	icon = GFX_goal_generic_special_forces
+	x = 59
+	y = 5
+	cost = 10
+	prerequisite = { focus = dsa_lg_what_is_the_state_for }
+	mutually_exclusive = { focus = dsa_lg_a_state_of_schools focus = dsa_lg_a_workshop_state }
+	available_if_capitulated = yes
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	ai_will_do = {
+		base = 8
+		modifier = { factor = 3 has_country_flag = dsa_agenda_expand }
+		modifier = { factor = 2 has_country_flag = dsa_threatened }
+		modifier = { factor = 0.5 has_country_flag = dsa_agenda_join_bloc }
+		modifier = { factor = 2 NOT = { dsa_uses_shared_tree = yes } NOT = { tag = FED } }
+	}
+	completion_reward = {
+		add_ideas = dsa_lg_under_arms_1_spirit
+	}
+}
+
+shared_focus = {
+	id = dsa_lg_rockets_and_jets
+	icon = GFX_focus_generic_jet_planes
+	x = 57
+	y = 6
+	cost = 15
+	prerequisite = { focus = dsa_lg_a_state_under_arms }
+	available = {
+		date > 1944.6.1
+	}
+	available_if_capitulated = yes
+	search_filters = { FOCUS_FILTER_RESEARCH }
+	ai_will_do = {
+		base = 10
+		modifier = { factor = 2 NOT = { dsa_uses_shared_tree = yes } NOT = { tag = FED } }
+	}
+	completion_reward = {
+		add_tech_bonus = { name = dsa_lg_rockets bonus = 1.0 uses = 1 category = rocketry }
+		add_tech_bonus = { name = dsa_lg_jets bonus = 1.0 uses = 1 category = jet_technology }
+	}
+}
+
+shared_focus = {
+	id = dsa_lg_the_permanent_staff
+	icon = GFX_focus_generic_advanced_military_studies
+	x = 61
+	y = 6
+	cost = 10
+	prerequisite = { focus = dsa_lg_a_state_under_arms }
+	available_if_capitulated = yes
+	search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+	ai_will_do = {
+		base = 10
+		modifier = { factor = 2 NOT = { dsa_uses_shared_tree = yes } NOT = { tag = FED } }
+	}
+	completion_reward = {
+		army_experience = 40
+		add_doctrine_cost_reduction = {
+			name = dsa_lg_the_permanent_staff
+			cost_reduction = 0.5
+			uses = 2
+			category = land_doctrine
+		}
+	}
+}
+
+shared_focus = {
+	id = dsa_lg_a_watch_on_every_line
+	icon = GFX_goal_generic_fortify_city
+	x = 59
+	y = 7
+	cost = 15
+	prerequisite = { focus = dsa_lg_rockets_and_jets }
+	prerequisite = { focus = dsa_lg_the_permanent_staff }
+	available = {
+		date > 1947.1.1
+	}
+	available_if_capitulated = yes
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ARMY_XP }
+	ai_will_do = {
+		base = 10
+		modifier = { factor = 2 NOT = { dsa_uses_shared_tree = yes } NOT = { tag = FED } }
+	}
+	completion_reward = {
+		swap_ideas = { remove_idea = dsa_lg_under_arms_1_spirit add_idea = dsa_lg_under_arms_2_spirit }
+		random_owned_controlled_state = {
+			limit = { is_core_of = ROOT }
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+		}
+		random_owned_controlled_state = {
+			limit = { is_core_of = ROOT }
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+		}
+	}
+}
+
+shared_focus = {
+	id = dsa_lg_a_state_of_schools
+	icon = GFX_focus_generic_university_1
+	x = 65
+	y = 6
+	cost = 10
+	prerequisite = { focus = dsa_lg_what_is_the_state_for }
+	mutually_exclusive = { focus = dsa_lg_a_state_under_arms focus = dsa_lg_a_workshop_state }
+	available_if_capitulated = yes
+	search_filters = { FOCUS_FILTER_RESEARCH }
+	ai_will_do = {
+		base = 9
+		modifier = { factor = 1.5 OR = { has_country_flag = dsa_agenda_survive has_country_flag = dsa_agenda_restore } }
+		modifier = { factor = 2 NOT = { dsa_uses_shared_tree = yes } NOT = { tag = FED } }
+	}
+	completion_reward = {
+		add_ideas = dsa_lg_schools_1_spirit
+	}
+}
+
+shared_focus = {
+	id = dsa_lg_county_hospitals
+	icon = GFX_focus_generic_welfare
+	x = 63
+	y = 7
+	cost = 10
+	prerequisite = { focus = dsa_lg_a_state_of_schools }
+	available_if_capitulated = yes
+	search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_MANPOWER }
+	ai_will_do = {
+		base = 10
+		modifier = { factor = 2 NOT = { dsa_uses_shared_tree = yes } NOT = { tag = FED } }
+	}
+	completion_reward = {
+		dsa_strengthen_relief = yes
+		add_stability = 0.05
+		add_manpower = 5000
+	}
+}
+
+shared_focus = {
+	id = dsa_lg_tuition_for_the_veterans
+	icon = GFX_focus_generic_university_2
+	x = 67
+	y = 7
+	cost = 15
+	prerequisite = { focus = dsa_lg_a_state_of_schools }
+	available = {
+		date > 1945.1.1
+	}
+	available_if_capitulated = yes
+	search_filters = { FOCUS_FILTER_RESEARCH }
+	ai_will_do = {
+		base = 10
+		modifier = { factor = 2 NOT = { dsa_uses_shared_tree = yes } NOT = { tag = FED } }
+	}
+	completion_reward = {
+		add_tech_bonus = { name = dsa_lg_tuition bonus = 0.5 uses = 2 category = industry category = electronics }
+		dsa_strengthen_government = yes
+	}
+}
+
+shared_focus = {
+	id = dsa_lg_the_state_laboratory
+	icon = GFX_focus_research
+	x = 65
+	y = 8
+	cost = 15
+	prerequisite = { focus = dsa_lg_county_hospitals }
+	prerequisite = { focus = dsa_lg_tuition_for_the_veterans }
+	available = {
+		date > 1947.1.1
+	}
+	available_if_capitulated = yes
+	search_filters = { FOCUS_FILTER_RESEARCH }
+	ai_will_do = {
+		base = 10
+		modifier = { factor = 2 NOT = { dsa_uses_shared_tree = yes } NOT = { tag = FED } }
+	}
+	completion_reward = {
+		swap_ideas = { remove_idea = dsa_lg_schools_1_spirit add_idea = dsa_lg_schools_2_spirit }
+		add_research_slot = 1
+	}
+}
+
+shared_focus = {
+	id = dsa_lg_the_league_comes_first
+	icon = GFX_goal_generic_alliance
+	x = 71
+	y = 5
+	cost = 10
+	prerequisite = { focus = dsa_lg_what_is_the_state_for }
+	mutually_exclusive = { focus = dsa_lg_a_hard_border focus = dsa_lg_an_open_table }
+	available = {
+		date > 1944.6.1
+		is_in_faction = yes
+	}
+	available_if_capitulated = yes
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	ai_will_do = {
+		base = 10
+		modifier = { factor = 2 OR = { has_country_flag = dsa_agenda_join_bloc has_country_flag = dsa_agenda_build_bloc } }
+	}
+	completion_reward = {
+		add_political_power = 50
+		set_country_flag = dsa_lg_league_first
+		add_ideas = dsa_lg_league_first_spirit
+	}
+}
+
+shared_focus = {
+	id = dsa_lg_one_set_of_books
+	icon = GFX_goal_generic_positive_trade_relations
+	x = 71
+	y = 6
+	cost = 10
+	prerequisite = { focus = dsa_lg_the_league_comes_first }
+	available = {
+		date > 1946.1.1
+		is_in_faction = yes
+	}
+	available_if_capitulated = yes
+	search_filters = { FOCUS_FILTER_STABILITY }
+	ai_will_do = {
+		base = 10
+	}
+	completion_reward = {
+		add_stability = 0.03
+		add_political_power = 50
+		every_country = {
+			limit = {
+				is_in_faction_with = ROOT
+				NOT = { tag = ROOT }
+				dsa_is_state_nation = yes
+			}
+			add_stability = 0.03
+			add_political_power = 25
+		}
+	}
+}
+
+shared_focus = {
+	id = dsa_lg_one_house
+	icon = GFX_goal_generic_major_alliance
+	x = 71
+	y = 7
+	cost = 15
+	prerequisite = { focus = dsa_lg_one_set_of_books }
+	available = {
+		date > 1947.6.1
+		is_in_faction = yes
+	}
+	available_if_capitulated = yes
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+	ai_will_do = {
+		base = 10
+	}
+	completion_reward = {
+		set_country_flag = dsa_lg_one_house
+		custom_effect_tooltip = dsa_lg_tt_one_house
+		add_stability = 0.05
+	}
+}
+
+shared_focus = {
+	id = dsa_lg_an_open_table
+	icon = GFX_goal_generic_improve_relations
+	x = 75
+	y = 5
+	cost = 10
+	prerequisite = { focus = dsa_lg_what_is_the_state_for }
+	mutually_exclusive = { focus = dsa_lg_a_hard_border focus = dsa_lg_the_league_comes_first }
+	available = {
+		date > 1944.6.1
+	}
+	available_if_capitulated = yes
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	ai_will_do = {
+		base = 9
+		modifier = { factor = 2 has_country_flag = dsa_agenda_survive }
+		modifier = { factor = 0.3 has_country_flag = dsa_agenda_expand }
+	}
+	completion_reward = {
+		add_ideas = dsa_lg_open_table_spirit
+	}
+}
+
+shared_focus = {
+	id = dsa_lg_the_honest_broker
+	icon = GFX_goal_generic_intelligence_exchange
+	x = 75
+	y = 6
+	cost = 10
+	prerequisite = { focus = dsa_lg_an_open_table }
+	available = {
+		date > 1946.1.1
+	}
+	available_if_capitulated = yes
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	ai_will_do = {
+		base = 10
+		modifier = { factor = 2 NOT = { dsa_uses_shared_tree = yes } NOT = { tag = FED } }
+	}
+	completion_reward = {
+		dsa_strengthen_standing = yes
+		every_neighbor_country = {
+			limit = { dsa_is_state_nation = yes }
+			add_opinion_modifier = { target = ROOT modifier = dsa_lg_honest_broker_op }
+		}
+	}
+}
+
+shared_focus = {
+	id = dsa_lg_everybodys_banker
+	icon = GFX_focus_generic_industry_1
+	x = 75
+	y = 7
+	cost = 15
+	prerequisite = { focus = dsa_lg_the_honest_broker }
+	available = {
+		date > 1947.6.1
+	}
+	available_if_capitulated = yes
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	ai_will_do = {
+		base = 10
+		modifier = { factor = 2 NOT = { dsa_uses_shared_tree = yes } NOT = { tag = FED } }
+	}
+	completion_reward = {
+		random_owned_controlled_state = {
+			limit = { is_core_of = ROOT }
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+		}
+		random_owned_controlled_state = {
+			limit = { is_core_of = ROOT }
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+		}
+		add_political_power = 100
+	}
+}
+
+shared_focus = {
+	id = dsa_lg_a_hard_border
+	icon = GFX_goal_generic_defence
+	x = 79
+	y = 5
+	cost = 10
+	prerequisite = { focus = dsa_lg_what_is_the_state_for }
+	mutually_exclusive = { focus = dsa_lg_an_open_table focus = dsa_lg_the_league_comes_first }
+	available = {
+		date > 1944.6.1
+	}
+	available_if_capitulated = yes
+	search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+	ai_will_do = {
+		base = 6
+		modifier = { factor = 3 has_country_flag = dsa_agenda_expand }
+		modifier = { factor = 2 has_country_flag = dsa_threatened }
+	}
+	completion_reward = {
+		add_ideas = dsa_lg_hard_border_spirit
+	}
+}
+
+shared_focus = {
+	id = dsa_lg_the_second_line
+	icon = GFX_goal_generic_military_sphere
+	x = 79
+	y = 6
+	cost = 10
+	prerequisite = { focus = dsa_lg_a_hard_border }
+	available = {
+		date > 1946.1.1
+	}
+	available_if_capitulated = yes
+	search_filters = { FOCUS_FILTER_MANPOWER }
+	ai_will_do = {
+		base = 10
+	}
+	completion_reward = {
+		every_owned_state = {
+			limit = { is_controlled_by = ROOT any_neighbor_state = { NOT = { is_owned_by = ROOT } } }
+			add_building_construction = {
+				type = bunker
+				level = 1
+				instant_build = yes
+				province = { all_provinces = yes limit_to_border = yes }
+			}
+		}
+		dsa_strengthen_reserves = yes
+	}
+}
+
+shared_focus = {
+	id = dsa_lg_unfinished_business
+	icon = GFX_goal_generic_more_territorial_claims
+	x = 79
+	y = 7
+	cost = 15
+	prerequisite = { focus = dsa_lg_the_second_line }
+	available = {
+		date > 1947.6.1
+	}
+	available_if_capitulated = yes
+	search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_ANNEXATION }
+	ai_will_do = {
+		base = 10
+	}
+	completion_reward = {
+		dsa_lg_reopen_disputes = yes
+		add_war_support = 0.05
+	}
+}
+
+shared_focus = {
+	id = dsa_lg_since_the_union
+	icon = GFX_goal_generic_political_pressure
+	x = 67
+	y = 9
+	cost = 10
+	prerequisite = { focus = dsa_lg_made_here focus = dsa_lg_a_watch_on_every_line focus = dsa_lg_the_state_laboratory }
+	available = {
+		date > 1949.1.1
+	}
+	available_if_capitulated = yes
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	ai_will_do = {
+		base = 15
+	}
+	completion_reward = {
+		add_political_power = 100
+		add_stability = 0.05
+		add_war_support = 0.05
+		dsa_strengthen_government = yes
+	}
+}
+

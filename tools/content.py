@@ -777,6 +777,8 @@ class Content:
         federation.build(self)
         import proclaim
         proclaim.build(self)
+        import long_game
+        long_game.build(self)
         import politics
         politics.build(self)
         import strikes
