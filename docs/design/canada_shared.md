@@ -51,5 +51,7 @@ province: what already exists, and where the province's own content goes.
 ## To look at in the first run
 
 - Whether a province that leaves is really free, out of the Allies and at peace.
+- Whether the provinces hold up in Canada's wars. An AI province follows Ottawa into any war it shares with Britain, within a month; a human one may
+  decline. Leaving ends those wars with a white peace.
 - How many provinces sign, leave and return, and when. The log has a line for every decision.
 - The gold: it should fall while Ottawa is generous and never run out in the first year.
