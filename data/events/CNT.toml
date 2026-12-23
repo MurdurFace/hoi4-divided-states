@@ -1,0 +1,314 @@
+# Events for the Connecticut focus tree (docs/design/CNT_tree.md). 1 to 4 are the state's dated events, moved here from
+# data/history/CNT.toml; the others come from focuses or are dated from the start. FROM is the country that sent the event.
+
+namespace = "dsa_cnt"
+
+[[on_action]]
+hook = "on_startup"
+effect = """
+if = {
+	limit = { country_exists = CNT }
+	CNT = {
+		country_event = { id = dsa_cnt.1 days = 78 }
+		country_event = { id = dsa_cnt.2 days = 994 }
+		country_event = { id = dsa_cnt.3 days = 1230 random_days = 60 }
+		country_event = { id = dsa_cnt.4 days = 1352 }
+		country_event = { id = dsa_cnt.11 days = 713 }
+		country_event = { id = dsa_cnt.12 days = 504 }
+	}
+}
+"""
+
+# ---- The River in Hartford: 1936-03-19 (NWE section 6, 12 to 21 March 1936: the Connecticut River crests at a record 37.6 feet at Hartford, a fifth of downtown reachable only by boat [49]; section 4: more than 300 Connecticut Guardsmen patrol flooded Hartford [49]) ----
+
+[[event]]
+n = 1
+title = "The River in Hartford"
+desc = "The Connecticut River has crested at Hartford at 37.6 feet, the highest ever recorded. A fifth of downtown can be reached only by boat, and more than three hundred Guardsmen are patrolling the flooded streets. Every town along the river is asking Hartford for help, and Hartford itself is under water."
+picture = "GFX_report_event_generic_defensive_preparations"
+
+[[event.option]]
+name = "State money for every flooded town, Hartford and the valley alike."
+ai_chance = 60
+effect = """
+add_political_power = -50
+add_stability = 0.03
+"""
+
+[[event.option]]
+name = "Hartford first. The capital and its business must work again."
+ai_chance = 40
+effect = """
+add_political_power = -20
+add_stability = -0.02
+random_owned_controlled_state = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+"""
+
+# ---- The Hurricane at New Haven: 1938-09-21 (NWE section 6, 21 September 1938: the Great New England Hurricane makes landfall near New Haven; New London's waterfront burns for ten hours [77]) ----
+
+[[event]]
+n = 2
+title = "The Hurricane at New Haven"
+desc = "A hurricane has crossed Long Island and come ashore near New Haven. At New London the waterfront caught fire and burned for ten hours before it could be brought under control. Every town along the shore is counting its losses."
+picture = "GFX_report_event_generic_ruins"
+
+[[event.option]]
+name = "Call out the Guard and rebuild the shore at state expense."
+ai_chance = 60
+effect = """
+add_political_power = -50
+add_stability = 0.02
+"""
+
+[[event.option]]
+name = "The towns and their owners must rebuild for themselves."
+ai_chance = 40
+effect = """
+add_stability = -0.03
+add_to_variable = { var = dsa_mv_industrial_unions value = 3 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- A French Order at East Hartford: 1939-05-15 (NWE section 6, 1939: France orders 25 million dollars of Pratt and Whitney engines [55]) ----
+
+[[event]]
+n = 3
+title = "A French Order at East Hartford"
+desc = "The French government has offered Pratt and Whitney twenty-five million dollars for aero-engines. The works at East Hartford would be busy for a year. Our own air arm has been waiting for engines too, and some in the legislature ask whether Connecticut should be arming one side in a European quarrel."
+picture = "GFX_report_event_airplane_factory"
+
+[[event.option]]
+name = "Sell. French gold will keep the works going."
+ai_chance = 60
+effect = """
+add_political_power = 50
+add_war_support = -0.02
+"""
+
+[[event.option]]
+name = "Our own air arm comes first."
+ai_chance = 40
+effect = """
+add_political_power = -25
+add_war_support = 0.03
+"""
+
+# ---- The Machine at Stratford: 1939-09-14 (NWE section 6, 14 September 1939: Sikorsky's VS-300 helicopter lifts off at Stratford [42]) ----
+
+[[event]]
+n = 4
+title = "The Machine at Stratford"
+desc = "At Stratford this morning Igor Sikorsky lifted his VS-300 helicopter off the ground. Sikorsky, who built the S-42 flying boat for Pan American, asks whether the state will help pay for the next one."
+picture = "GFX_report_event_generic_research_lab"
+
+[[event.option]]
+name = "Fund the work. This is the future of flight."
+ai_chance = 50
+effect = """
+add_political_power = -40
+add_war_support = 0.02
+add_to_variable = { var = dsa_mv_technocracy value = 3 }
+clamp_variable = { var = dsa_mv_technocracy min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Let Sikorsky's company pay for its own experiments."
+ai_chance = 50
+effect = """
+add_political_power = 25
+"""
+
+# ---- A Second Hartford Convention (offer to Massachusetts, with replies) ----
+
+[[event]]
+n = 5
+title = "Hartford Invites New England"
+desc = "Connecticut proposes a second Hartford Convention, with a permanent office to follow it: common maps, common rules for the roads, and a promise to consult before anybody does anything. The first one ended badly. Connecticut points out that this time there is no Union to be disloyal to."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Send delegates, and warm coats."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 60
+modifier = { factor = 1.5 has_country_flag = dsa_agenda_build_bloc }
+modifier = { factor = 0.4 has_country_flag = dsa_agenda_expand }
+modifier = { factor = 0 has_war_with = FROM }
+"""
+effect = """
+add_ideas = dsa_cnt_standing_convention_spirit
+add_opinion_modifier = { target = FROM modifier = dsa_cnt_convention }
+FROM = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_cnt_convention }
+	country_event = { id = dsa_cnt.6 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "New England meets in Boston, or not at all."
+ai_chance = 40
+effect = """
+add_political_power = 15
+FROM = { country_event = { id = dsa_cnt.7 days = 1 } }
+"""
+
+# ---- The Convention Opens ----
+
+[[event]]
+n = 6
+title = "The Convention Opens"
+desc = "The delegates have been given the old seating plan. Nobody proposed secession, since there is nothing left to secede from, and the convention passed at once to culverts."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "Take the minutes."
+effect = """
+if = {
+	limit = { NOT = { has_idea = dsa_cnt_standing_convention_spirit } }
+	add_ideas = dsa_cnt_standing_convention_spirit
+}
+"""
+
+# ---- Boston Declines ----
+
+[[event]]
+n = 7
+title = "Boston Declines"
+desc = "Boston will not come to Hartford. It wonders, in turn, whether Hartford has considered coming to Boston."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "We have considered it."
+effect = """
+add_political_power = 20
+"""
+
+# ---- The Five-Fifteen (offer to New York, with replies) ----
+
+[[event]]
+n = 8
+title = "Connecticut Asks About the Trains"
+desc = "Connecticut proposes a treaty for the people who live there and work here: one pass, one fare and no customs inspection between Stamford and Grand Central. Our restaurants, banks and theaters are in favor. So are several thousand desks that are empty until 9:14."
+picture = "GFX_report_event_generic_train"
+
+[[event.option]]
+name = "Sign. The desks need filling."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 60
+modifier = { factor = 1.5 has_country_flag = dsa_agenda_build_bloc }
+modifier = { factor = 0.4 has_country_flag = dsa_agenda_expand }
+modifier = { factor = 0 has_war_with = FROM }
+"""
+effect = """
+add_ideas = dsa_cnt_commuters_treaty_spirit
+add_opinion_modifier = { target = FROM modifier = dsa_cnt_commuters }
+FROM = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_cnt_commuters }
+	country_event = { id = dsa_cnt.9 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "They can move here and pay our taxes."
+ai_chance = 35
+effect = """
+add_political_power = 15
+FROM = { country_event = { id = dsa_cnt.10 days = 1 } }
+"""
+
+# ---- New York Signs ----
+
+[[event]]
+n = 9
+title = "New York Signs"
+desc = "The first train under the treaty left Grand Central at five-fifteen and reached Stamford without anybody being asked for anything. Several passengers complained of the monotony."
+picture = "GFX_report_event_generic_sign_treaty2"
+
+[[event.option]]
+name = "Welcome home."
+effect = """
+if = {
+	limit = { NOT = { has_idea = dsa_cnt_commuters_treaty_spirit } }
+	add_ideas = dsa_cnt_commuters_treaty_spirit
+}
+"""
+
+# ---- New York Declines ----
+
+[[event]]
+n = 10
+title = "New York Declines"
+desc = "New York would prefer that the commuters chose a country. Real estate offices in the Bronx have taken out advertisements."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "They will be home for dinner all the same."
+effect = """
+add_political_power = 20
+"""
+
+# ---- The Town Meeting at Southbury: 14 December 1937 (Connecticut History, https://connecticuthistory.org/?p=39435; not in the dossier) ----
+
+[[event]]
+n = 11
+title = "The Town Meeting at Southbury"
+desc = "The German-American Bund has bought a farm at Kettletown and begun clearing it for a camp. Southbury has no law against camps. What it has is a town meeting. So many people came tonight that it was moved to the church, and a zoning rule was put to the vote under which the land may be used for farming, and for homes, and not for drilling."
+picture = "GFX_report_event_generic_rally"
+trigger = "NOT = { has_government = fascism } NOT = { has_completed_focus = dsa_cnt_over_the_heads_of_southbury }"
+
+[[event.option]]
+name = "The state stands behind the town."
+ai_chance = """
+base = 75
+modifier = { factor = 0 has_government = fascism }
+"""
+effect = """
+add_stability = 0.03
+add_political_power = -15
+add_to_variable = { var = dsa_mv_far_right value = -5 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_nazi_boycott value = 4 }
+clamp_variable = { var = dsa_mv_nazi_boycott min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "It is a matter for Southbury."
+ai_chance = 25
+effect = """
+add_political_power = 10
+add_to_variable = { var = dsa_mv_nazi_boycott value = 4 }
+clamp_variable = { var = dsa_mv_nazi_boycott min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- Mr. Roraback's Chair: died 19 May 1937 (NWE section 2 [102]) ----
+
+[[event]]
+n = 12
+title = "Mr. Roraback's Chair"
+desc = "J. Henry Roraback is dead. For a quarter of a century he chaired the Republican Party of Connecticut and ran the light company, and governors were known to wait in his outer office. The party's young men are being respectful. Several of them are standing quite near the chair."
+picture = "GFX_report_event_generic_funeral"
+trigger = "NOT = { has_government = fascism } NOT = { has_government = communism }"
+
+[[event.option]]
+name = "Let Stratford's Mr. Baldwin have it."
+ai_chance = 50
+effect = """
+add_popularity = { ideology = democratic popularity = 0.02 }
+add_political_power = 25
+"""
+
+[[event.option]]
+name = "Break up the machine while it is in mourning."
+ai_chance = 50
+effect = """
+add_political_power = -25
+dsa_strengthen_government = yes
+add_to_variable = { var = dsa_mv_business_federation value = -4 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
