@@ -46,7 +46,8 @@ def build(c) -> None:
                 f'start_experience_factor = {s["experience"]} start_equipment_factor = {s["equipment"]}"')
         # create_unit only works from a state scope (the documentation says any scope; the game logs "invalid
         # scope state" otherwise), with the country as PREV, as the base game's own uses do.
-        spawn = "capital_scope = { " + " ".join([f"create_unit = {{ {unit} owner = PREV }}"] * n) + " }"
+        spawn = ("capital_scope = { if = { limit = { is_controlled_by = PREV } "
+                 + " ".join([f"create_unit = {{ {unit} owner = PREV }}"] * n) + " } }")
         return " ".join([make_template, spawn]
                         + [f"add_to_variable = {{ var = {COUNT} value = 1 }}",
                            f"add_manpower = -{s['manpower'] * n}",
