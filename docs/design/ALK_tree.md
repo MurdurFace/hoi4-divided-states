@@ -1,0 +1,65 @@
+# The Alaska focus tree
+
+Status: **first version built, untested in game.** Built for 1.5 from [the dossier](../research/us/ALK.md), section 10 above all.
+Cited as [ALK n]. Rules: [standards.md](../standards.md), [lore.md](../lore.md). Files: `ALK.toml` in data/focus, data/ideas,
+data/events, data/history, data/characters and data/world.
+
+Alaska is tier 5: about 65,000 people, no army to speak of, and an economy owned elsewhere. The question of the tree is who it
+belongs to now. It has 51 focuses of its own beside the shared economy, Guard and foreign policy. The shared politics, the farms,
+Old Claims, the state lines and border fortifications are left out.
+
+## 1. Starting spirits
+
+Rule by Appointment, Seattle's Icebox, The Absentee Pack (new) and Sourdoughs and Bush Pilots. The first three have a way out.
+George Parks governs, because Hoover had kept him and Roosevelt's man never came [ALK 13].
+
+## 2. The branches
+
+**Who Governs? (18).** Four roads that exclude one another.
+
+| Road | Focuses | Ends in |
+| --- | --- | --- |
+| The Convention at Juneau (democratic) | The Delegate from Valdez, Four Divisions, A Constitution for the North, Juneau or the Railbelt, Sixty Days Is Not Enough | Dimond as governor and a constitution |
+| The Caretaker Stays (non-aligned) | The Road Commission Governs, A Council of the Divisions, A Government by Habit | Parks, unelected and tolerated |
+| The Owners' Dinner (non-aligned) | The Development Authority, No New Taxes, Coal from Healy | Austin Lathrop's government of owners: factories, less stability, fewer recruits. He opposed statehood in fact [ALK 21][ALK 55]; the government is invented, and he is not written as a fascist |
+| The Fish Strike (communist) | One Hall on the Dock, The Fishermen's Commonwealth | An invented council: no communist organisation was found in Alaska. Needs communism above 5% |
+
+**Break the Seattle Monopoly (10).** A shipping treaty that Washington answers, or Canadian ships through Prince Rupert; then a line of
+our own and a yard at Ketchikan. The end of the fish traps [ALK 78]. Gold as money [ALK 42], and work after Kennecott.
+
+**The North Road (8).** Built on the highway commission Hoover appointed [ALK 57]. British Columbia, or Canada while it is whole,
+answers. A refusal can be bought off with political power. Beside it: airfields, the bush pilots, the university, the railroad shops.
+
+**Citizens of the Territory (7).** Repeal the literacy law of 1925 [ALK 75], one school system, the Wrangell claim [ALK 67], equal
+rights before their real date of 1945 [ALK 27], and a seat for every village. Or **The Signs Stay Up**: 45% fewer recruits, 10%
+less stability, less output, a boycott, no Territorial Guard and no way back. It gives nothing.
+
+**Guard the Northern Gate (8).** The Territorial Guard of 1942 [ALK 35], open only once the literacy law is gone; scouts; hired
+regulars; Sitka, Kodiak, Dutch Harbor and Attu [ALK 30].
+
+**Foreign-Owned Alaska** is a decision category: tax or take over the canneries and the mines, and charter idle steamers.
+
+## 3. Events
+
+The Steamer Did Not Sail (January 1936), A Refuge in the North? (after November 1938, from the Slattery plan [ALK 65]) and its
+sequel, The Chair (Wickersham), The Shops Are Empty, and the answers to the road and the treaty. The six dated events of
+data/history stay; the arrest in Nome and the bill of 1945 no longer come once equal rights are law. The dossier's event on the
+Tlingit and Haida claim is left out, because the Native sovereignty movement already brings that demand ([movements.md](movements.md)).
+
+## 4. Choices for you
+
+The recommendation is built in each case.
+
+| # | Question | Built | The alternative |
+| --- | --- | --- | --- |
+| 1 | Is Lathrop a head of government? | Yes, non-aligned, by a focus the AI seldom takes | An invented board, with no real name |
+| 2 | A fascist road? | None, as none is on record | A generic one, for symmetry |
+| 3 | A communist road? | A short one, with an invented council | None |
+| 4 | Must the Territorial Guard wait for the vote? | Yes: the villages are the Guard | Open to every government |
+| 5 | May a refused road be built anyway? | Yes, for 100 political power | No road without a neighbour |
+
+## 5. Budget and test
+
+On paper an AI game sees 88 focuses and finishes 52, never runs dry, and gains 6.7 factories against a budget of 6 to 8. It ends
+democratic in about 70% of games. A test run should look at whether Washington and British Columbia (or Canada) answer, whether
+the road is ever finished, and whether anyone lands at Attu.
