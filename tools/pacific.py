@@ -10,6 +10,7 @@ list of tags, or "PROVINCES" for the Canadian provinces and Newfoundland. Its ev
   [[startup]]   effect
   [[effect]], [[trigger]]        id, body: scripted effects and triggers
   [[opinion]]   id, name, value, optional days
+  [loc]           text for custom tooltips
 
 Who speaks for America (world.md section 4): scripts never name a state. They write @PACIFIC, @ATLANTIC or @GULF, which
 become event targets holding whichever state nation controls California's coast, New York's port, or the stronger of
@@ -102,6 +103,7 @@ def build(c) -> None:
         with open(path, "rb") as fh:
             data = tomllib.load(fh)
         name = f"data/world/{path.name}"
+        c.loc += [f' {k}: "{v}"' for k, v in data.get("loc", {}).items()]   # [loc]: text for custom tooltips
         tag_of = {}
         for k in data.get("category", []):
             tag_of[k["id"]] = country(k["tag"], p)
