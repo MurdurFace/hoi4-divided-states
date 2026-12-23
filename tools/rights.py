@@ -2,8 +2,8 @@
 "Rights and self-government").
 
 While its demand is unmet such a movement grows slowly, and once strong enough it puts the demand to the state. A grant
-settles it for good and brings a lasting gain; a refusal costs stability and sends people away for a year, and the demand
-returns; suppression weakens the movement and costs the state more than either (docs/lore.md, portrayal rules).
+settles it for good and brings a lasting gain; a refusal costs stability and sends people away for a year (the stability is in
+the refused spirit; it was lost for good until run 1.1a), and the demand returns; suppression weakens the movement and costs the state more than either (docs/lore.md, portrayal rules).
 
 Writes events/dsa_rights.txt and common/on_actions/dsa_rights.txt.
 """
@@ -86,7 +86,7 @@ def build(c) -> None:
                 *(["\t\tadd_popularity = { ideology = democratic popularity = 0.03 }"] if known[mid]["ideology"] == "democratic" else []),
                 f"\t\tadd_ideas = {d['settled']}", *removes, "\t}",
                 "\toption = {", f"\t\tname = {eid}.b", f"\t\t{chance(1)}", f"\t\t{log('refused')}",
-                "\t\tadd_stability = -0.03", f"\t\tadd_timed_idea = {{ idea = {m['refused']} days = 365 }}",
+                f"\t\tadd_timed_idea = {{ idea = {m['refused']} days = 365 }}",
                 f"\t\tadd_to_variable = {{ var = {v} value = {s['refuse_growth']} }}", f"\t\t{keep}", "\t}",
                 "\toption = {", f"\t\tname = {eid}.c", "\t\ttrigger = { NOT = { has_government = communism } }",
                 f"\t\t{chance(2)}", f"\t\t{log('suppressed')}",
