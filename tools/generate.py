@@ -429,10 +429,11 @@ def main() -> None:
         emit(f"common/names/{prefix}_names.txt",
              "".join(f"{line.split(' ')[0]} = {{{body}}}\n\n" for line in tag_lines), bom=True)
 
-    def flag_art(tag: str, n: dict) -> None:
+    def flag_art(tag: str, n: dict, draw) -> None:
         for sub, (w, h) in FLAG_SIZES.items():
             art = ROOT / "assets" / "flags" / sub / f"{tag}.tga"
-            emit(f"gfx/flags/{sub}{tag}.tga", art.read_bytes() if art.exists() else tga(w, h, placeholder_flag(n["color"])))
+            emit(f"gfx/flags/{sub}{tag}.tga", art.read_bytes() if art.exists() else
+                 tga(w, h, draw(n["flag"], w / h) if n.get("flag") else placeholder_flag(n["color"])))
 
     canada.build(game, emit, prefix, state_text, pending_states, flag_art, name_list_body, built)
 

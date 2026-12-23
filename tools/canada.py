@@ -57,6 +57,34 @@ def replace_once(text: str, pattern: str, new: str, where: str) -> str:
     return text
 
 
+def union_flag(u: float, v: float) -> tuple[int, int, int]:
+    """The Union Flag, simply drawn, for the corner of an ensign. u and v run from 0 to 1."""
+    if abs(u - 0.5) < 0.06 or abs(v - 0.5) < 0.10:
+        return 200, 16, 46
+    if abs(u - 0.5) < 0.10 or abs(v - 0.5) < 0.17:
+        return 255, 255, 255
+    off = min(abs(u - v), abs(u - (1 - v)))
+    return (200, 16, 46) if off < 0.04 else (255, 255, 255) if off < 0.11 else (1, 33, 105)
+
+
+def flag_pixel(spec: dict, aspect: float):
+    """A province's flag, drawn here: an ensign with a shield in its fly, or a saltire (data/canada.toml, `flag`)."""
+    field, shield = tuple(spec["field"]), spec.get("shield")
+    chief, saltire = tuple(spec.get("chief", field)), spec.get("saltire")
+
+    def pixel(u: float, v: float):
+        at = 0.5 if saltire else 0.75
+        if shield:
+            x, y = (u - at) * aspect, v - 0.5          # a heater shield, with a white edge
+            for size, inside in ((0.20, True), (0.24, False)):
+                if -size < y < size * 1.35 and abs(x) < size * (1 if y < 0.02 else max(0, 1 - (y / (size * 1.35)) ** 2) ** 0.6):
+                    return (chief if y < -size * 0.35 else tuple(shield)) if inside else (255, 255, 255)
+        if saltire:
+            return tuple(saltire) if min(abs(u - v), abs(u - (1 - v))) < 0.10 else field
+        return union_flag(u * 2, v * 2) if u < 0.5 and v < 0.5 else field
+    return pixel
+
+
 def militia(n: dict) -> str:
     out = []
     for name in dict.fromkeys(t for _, _, t in n["militia"]):
@@ -132,8 +160,8 @@ def build(game, emit, prefix: str, state_text: dict, pending_states: dict, flag_
             full = n["names"][ideo]
             loc += [f' {tag}_{ideo}: "{full}"', f' {tag}_{ideo}_DEF: "{article(full)}"', f' {tag}_{ideo}_ADJ: "{n["adjective"]}"']
         loc += [f' {tag}: "{n["name"]}"', f' {tag}_DEF: "{n["name"]}"', f' {tag}_ADJ: "{n["adjective"]}"']
-        if tag not in vanilla:      # Quebec keeps the base game's flags for now
-            flag_art(tag, n)
+        if tag not in vanilla:      # Quebec keeps the base game's flags
+            flag_art(tag, n, flag_pixel)
 
     emit(f"common/country_tags/{prefix}_canada.txt", "\n".join(tags) + "\n")
     emit(f"common/names/{prefix}_canada_names.txt", "".join(names), bom=True)
