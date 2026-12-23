@@ -1,0 +1,833 @@
+# Events for British Columbia (docs/design/BCL_tree.md section 5), from docs/research/ca/british_columbia.md, cited [n].
+# FROM is the country that sent the event. Decisions that send 30 to 36 are in data/world/BCL.toml.
+#   1 to 7   dated        8 pickets          9 to 12  a customer turns on us
+#   13 to 15 Yukon        16, 17 Alaska      18 CCF election     19 the line changes   20, 21 Trail and the Fraser
+#   30 to 33 buyers       34 to 38 Alberta   40 the council splits
+
+namespace = "dsa_bcl"
+
+[[on_action]]
+hook = "on_startup"
+effect = """
+if = {
+	limit = { country_exists = BCL }
+	BCL = {
+		country_event = { id = dsa_bcl.1 days = 3 }
+		country_event = { id = dsa_bcl.2 days = 48 }
+		country_event = { id = dsa_bcl.3 days = 162 }
+		country_event = { id = dsa_bcl.4 days = 220 }
+		country_event = { id = dsa_bcl.6 days = 517 }
+		country_event = { id = dsa_bcl.7 days = 870 }
+	}
+}
+"""
+
+# ---- 1 January 1936: the trade war with Japan ends [49] ----
+
+[[event]]
+n = 1
+title = "The Surtax Comes Off"
+desc = "At midnight the trade war with Japan ended. Tokyo has dropped the surtax it put on our lumber last July, and Ottawa has dropped the one it put on Japanese goods in August. By breakfast there were four telegrams on the premier's desk, from a buyer in Osaka, a builder in London, a yard in San Pedro and the harbor board in Seattle. Each congratulates the province on its reopening, and hopes that it will not be selling to the other three."
+picture = "GFX_report_event_merchant_ship_01"
+
+[[event.option]]
+name = "Answer Osaka first. They pay in cash."
+ai_chance = 30
+effect = "dsa_bcl_deal_tokyo = yes\nadd_cic = 100"
+
+[[event.option]]
+name = "Answer London first. It is the polite thing."
+ai_chance = 40
+effect = "dsa_bcl_deal_crown = yes\nadd_political_power = 25"
+
+[[event.option]]
+name = "Answer San Pedro first. They are nearest to a decision."
+ai_chance = 10
+effect = "dsa_bcl_deal_california = yes\nadd_political_power = 25"
+
+[[event.option]]
+name = "Answer Seattle first. They will hear of it anyway."
+ai_chance = 20
+effect = "dsa_bcl_deal_olympia = yes\nadd_stability = 0.02"
+
+# ---- 1936: Japanese Canadians ask for the vote; MacInnis moved for it in February [35] [73]. That they stop at Victoria is invented ----
+
+[[event]]
+n = 2
+title = "A Question of Voters"
+desc = "Angus MacInnis has moved in Ottawa that Canadians of Asian descent should have the vote, and a delegation of Japanese Canadians is going east to argue for it. They have called at Victoria on the way, because it is this province's law that keeps them off the list. They were born here, they say, and went to school here. One of them asks the attorney-general which part of that he would like to see in writing.\\n\\nMost of the House, on both sides, would prefer not to have been asked."
+picture = "GFX_report_event_generic_conference"
+trigger = "NOT = { has_government = fascism }"
+
+[[event.option]]
+name = "Say what they say, and say it in the House."
+ai_chance = """
+base = 10
+modifier = { factor = 6 OR = { has_completed_focus = dsa_bcl_the_second_party has_government = communism } }
+"""
+effect = """
+add_stability = -0.04
+add_political_power = -25
+custom_effect_tooltip = dsa_bcl_tt_vote_easier
+hidden_effect = { set_country_flag = dsa_bcl_spoke_for_the_vote }
+"""
+
+[[event.option]]
+name = "Forward it to Ottawa with a covering letter."
+ai_chance = 50
+effect = "add_political_power = -10"
+
+[[event.option]]
+name = "The law is popular. Leave it."
+ai_chance = 40
+effect = """
+add_stability = -0.02
+if = { limit = { country_exists = JAP } dsa_bcl_lose_tokyo = yes }
+"""
+
+# ---- 11 June 1936: the Vancouver Island Provincial Association [46] [90] [91] ----
+
+[[event]]
+n = 3
+title = "The Island Would Like a Word"
+desc = "The Vancouver Island Provincial Association has announced itself. It has a newspaperman, a trust company and a former member of the legislature, and it would like the island to be a province of its own, as it was a colony of its own until 1866. There would be a free port, low taxes and rich visitors. One speaker has pointed out that these buildings would make a very good casino.\\n\\nThey have asked for a hall to meet in. They would like this one."
+picture = "GFX_report_event_generic_rally"
+
+[[event.option]]
+name = "Lend them the hall, and promise the island a dock."
+ai_chance = 45
+effect = """
+add_political_power = -40
+add_stability = 0.02
+740 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+country_event = { id = dsa_bcl.5 days = 215 random_days = 20 }
+"""
+
+[[event.option]]
+name = "Wish them luck. They will need a railway."
+ai_chance = 45
+effect = """
+add_political_power = 15
+country_event = { id = dsa_bcl.5 days = 215 random_days = 20 }
+"""
+
+[[event.option]]
+name = "The union of 1866 is not open for discussion."
+ai_chance = 10
+effect = """
+add_stability = -0.03
+add_political_power = 25
+set_country_flag = dsa_bcl_island_refused
+country_event = { id = dsa_bcl.5 days = 215 random_days = 20 }
+"""
+
+# ---- August 1936: Connell and his party [7] ----
+
+[[event]]
+n = 4
+title = "The Reverend Leader"
+desc = "Robert Connell is a clergyman, a writer on wild flowers and the Leader of the Opposition. This summer his party adopted a platform, and he read it carefully and said that he did not believe in all of it. The party has expelled him. Three members have walked out with him, and are thinking of a name.\\n\\nThe premier's whip reports that the second-largest party in the House is now two parties, neither of them large, and is having difficulty keeping a straight face."
+picture = "GFX_report_event_generic_parliament"
+trigger = "has_government = democratic NOT = { has_completed_focus = dsa_bcl_connells_sermon }"
+
+[[event.option]]
+name = "Offer him a seat on our side."
+ai_chance = 30
+trigger = "NOT = { has_completed_focus = dsa_bcl_the_second_party }"
+effect = """
+add_political_power = -25
+add_stability = 0.03
+"""
+
+[[event.option]]
+name = "Say nothing, and enjoy it."
+ai_chance = 70
+trigger = "NOT = { has_completed_focus = dsa_bcl_the_second_party }"
+effect = "add_political_power = 35"
+
+[[event.option]]
+name = "Let him go. The platform is the platform."
+ai_chance = 60
+trigger = "has_completed_focus = dsa_bcl_the_second_party"
+effect = """
+add_political_power = 25
+add_stability = -0.03
+"""
+
+[[event.option]]
+name = "Ask him to stay, and take out a paragraph."
+ai_chance = 40
+trigger = "has_completed_focus = dsa_bcl_the_second_party"
+effect = """
+add_political_power = -50
+add_stability = 0.03
+"""
+
+# ---- Winter 1936 to 1937: the Duke rumour [46]. Needs the abdication of December 1936 ----
+
+[[event]]
+n = 5
+title = "A Kingdom for the Duke"
+desc = "Several newspapers now have it on good authority that Vancouver Island will secede and crown the Duke of Windsor, who has had some recent experience and is understood to be free. The Provincial Association denies it. The amusement park developer who is paying for the Association's newspaper does not deny it quite as fast.\\n\\nNobody has asked the Duke. Somebody has asked how much the Empress Hotel would charge."
+picture = "GFX_report_event_generic_read_write"
+trigger = "NOT = { has_government = fascism } NOT = { has_government = communism } ENG = { NOT = { has_country_flag = edward_viii_refused_to_abdicate_flag } }"
+
+[[event.option]]
+name = "No comment, and hold the front page."
+ai_chance = 60
+effect = "add_stability = 0.02"
+
+[[event.option]]
+name = "Bring back the free port, and leave the crown out of it."
+ai_chance = 25
+effect = """
+add_political_power = -35
+dsa_ca_strengthen_primary = yes
+"""
+
+[[event.option]]
+name = "Write to London, in case they are not laughing."
+ai_chance = 15
+effect = """
+add_political_power = -15
+dsa_bcl_deal_crown = yes
+"""
+
+# ---- 1 June 1937: the election [5] ----
+
+[[event]]
+n = 6
+title = "The First of June"
+desc = "The province voted yesterday, in good weather. The Liberals have thirty-one seats, the Conservatives have come back from the dead with eight, and the CCF has seven, which is where it started. The premier says that the people have endorsed socialized capitalism. It is possible that they have endorsed having fewer elections."
+picture = "GFX_report_event_election_vote"
+trigger = "has_government = democratic NOT = { has_completed_focus = dsa_bcl_the_second_party } NOT = { has_completed_focus = dsa_bcl_union_government }"
+
+[[event.option]]
+name = "A mandate. Spend it."
+ai_chance = 50
+effect = """
+add_political_power = 75
+add_cic = -100
+"""
+
+[[event.option]]
+name = "A narrower one than it looks. Be careful with it."
+ai_chance = 50
+effect = """
+add_stability = 0.04
+add_political_power = 25
+"""
+
+# ---- 20 May 1938: the unemployed occupy the Post Office [63] ----
+
+[[event]]
+n = 7
+title = "The Post Office"
+desc = "The relief projects closed for the season, and about noon the men walked into the Vancouver Post Office and sat down. They have not broken anything. They have set up a kitchen, a barber and a rota for sweeping the floor, and they buy stamps. They say that they would be glad to leave, and that they would like somewhere to leave to.\\n\\nThe postmaster would like his building back. The constable at the door has been brought a cup of tea."
+picture = "GFX_report_event_gathering_protest"
+
+[[event.option]]
+name = "Find them work, and pay for it."
+ai_chance = """
+base = 40
+modifier = { factor = 2 has_government = communism }
+modifier = { factor = 2 has_completed_focus = dsa_bcl_close_the_camps }
+"""
+effect = """
+add_political_power = -50
+add_cic = -150
+add_stability = 0.05
+dsa_ca_strengthen_relief = yes
+"""
+
+[[event.option]]
+name = "Wait. It is a post office. They will get bored."
+ai_chance = 35
+effect = "add_stability = -0.03"
+
+[[event.option]]
+name = "Clear the building at five in the morning."
+ai_chance = """
+base = 25
+modifier = { factor = 0.3 has_government = democratic has_completed_focus = dsa_bcl_close_the_camps }
+"""
+effect = """
+add_stability = -0.08
+add_popularity = { ideology = communism popularity = 0.04 }
+add_political_power = -25
+"""
+
+# ---- Scrap for Japan: the pickets of 1938 to 1939 [50], when Japan goes to war in China ----
+
+[[event]]
+n = 8
+title = "Scrap for Yokohama"
+desc = "The truck is full of old boilers, bed frames and tram rails, and it has been standing in front of the pier at Victoria since six this morning. In front of the truck are about two hundred people. There are students, two clergymen, a delegation from Chinatown and a woman who says that one of the bed frames was hers and she did not sell it to be dropped on anybody."
+picture = "GFX_report_event_generic_strike"
+
+[[event.option]]
+name = "Back the pickets. The scrap stays here."
+ai_chance = """
+base = 35
+modifier = { factor = 3 has_completed_focus = dsa_bcl_the_second_party }
+modifier = { factor = 3 has_government = communism }
+modifier = { factor = 0.2 has_country_flag = dsa_bcl_flag_tokyo }
+"""
+effect = """
+dsa_bcl_lose_tokyo = yes
+add_stability = 0.02
+if = { limit = { country_exists = CHI } CHI = { add_opinion_modifier = { target = ROOT modifier = dsa_stopped_the_tankers } } }
+"""
+
+[[event.option]]
+name = "Back the shippers. A sale is a sale."
+ai_chance = 35
+effect = """
+dsa_bcl_deal_tokyo = yes
+add_stability = -0.04
+add_cic = 100
+"""
+
+[[event.option]]
+name = "Lose the truck's paperwork until everyone is tired."
+ai_chance = 30
+effect = "add_political_power = -20"
+
+# ---- A customer turns on us ----
+
+[[event]]
+n = 9
+title = "The Surtax Again"
+desc = "The Japanese consul came in person, which he need not have done. Tokyo has counted the British ships and the union rules, and has concluded that British Columbia is no longer a neutral place to buy a log. The surtax goes back on today. He has been happy here, he says, and has a daughter at the high school."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Ask what it would take."
+ai_chance = 60
+effect = """
+add_political_power = -40
+dsa_bcl_deal_tokyo = yes
+"""
+
+[[event.option]]
+name = "We sold lumber before there was a consul."
+ai_chance = 40
+effect = "add_war_support = 0.03"
+
+[[event]]
+n = 10
+title = "A Letter from the High Commissioner"
+desc = "London regrets. It has read about our dealings with its rivals in the Pacific, and it has no wish to interfere. It merely mentions that there is a great deal of timber in the world, and that the Admiralty has begun to wonder which side of Esquimalt its guns should face."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Reassure them, at length."
+ai_chance = 70
+effect = """
+add_political_power = -40
+dsa_bcl_deal_crown = yes
+"""
+
+[[event.option]]
+name = "Tell them that they may face the sea."
+ai_chance = 30
+effect = "add_political_power = 25\nadd_stability = -0.02"
+
+[[event]]
+n = 11
+title = "Gray Ships off the Cape"
+desc = "The lighthouse keeper counted eleven, and thinks there were more in the fog. The American squadron is holding its exercises just outside our waters, as it is entitled to do. It asked the lighthouse for the weather, and thanked him. By noon the fishing fleet had come in, and by evening so had the insurance men."
+picture = "GFX_report_event_merchant_ship_01"
+
+[[event.option]]
+name = "Invite the admiral to lunch, and sell him something."
+ai_chance = 65
+effect = """
+add_political_power = -40
+dsa_bcl_deal_california = yes
+"""
+
+[[event.option]]
+name = "Count them again, and buy a searchlight."
+ai_chance = 35
+effect = "add_war_support = 0.05"
+
+[[event]]
+n = 12
+title = "Nobody Loads for Vancouver"
+desc = "It is painted on a board at the head of the pier in Seattle, with a list of our ships underneath. The dockers' reasons are about hours, and Olympia's are about markets, and for once the two of them agree. In 1935 the same men refused our cargoes to help our own strikers. The sign painter has used the same board."
+picture = "GFX_report_event_generic_strike"
+
+[[event.option]]
+name = "Send our own dockers down to talk to them."
+ai_chance = 65
+effect = """
+add_political_power = -40
+dsa_bcl_deal_olympia = yes
+"""
+
+[[event.option]]
+name = "Load them at night, from our own side."
+ai_chance = 35
+effect = "add_stability = -0.02\nadd_cic = 50"
+
+# ---- Yukon: the talks of 1936 to 1937, and the school at Dawson [62]. One newspaper column by a historian ----
+
+[[event]]
+n = 13
+title = "The School at Dawson"
+desc = "The Yukon is ours for the asking, and there is one small matter. St Mary's in Dawson is a Catholic school with fifteen pupils, and the public has always paid for it. This province does not pay for Catholic schools. The Orange lodges have found out. So have the ministers of Vancouver, who had not previously shown any interest in Dawson.\\n\\nThe territory is larger than most countries in Europe. The grant would not buy a truck."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Pay for fifteen pupils."
+ai_chance = 45
+trigger = "is_subject_of = CAN CAN = { owns_state = 864 }"
+effect = """
+add_stability = -0.03
+add_political_power = -35
+custom_effect_tooltip = dsa_bcl_tt_takes_yukon
+hidden_effect = { dsa_bcl_take_yukon = yes }
+"""
+
+[[event.option]]
+name = "Ask the people of the Yukon what they would like."
+ai_chance = 30
+trigger = "is_subject_of = CAN CAN = { owns_state = 864 }"
+effect = """
+add_political_power = -75
+custom_effect_tooltip = dsa_bcl_tt_takes_yukon
+custom_effect_tooltip = dsa_bcl_tt_yukon_seats
+hidden_effect = {
+	dsa_bcl_take_yukon = yes
+	864 = { add_core_of = ROOT }
+}
+"""
+
+[[event.option]]
+name = "No grant. Not for one pupil."
+ai_chance = 25
+effect = """
+add_political_power = 25
+if = { limit = { is_subject_of = CAN } dsa_ca_lower_standing = yes }
+set_country_flag = dsa_bcl_yukon_lost
+"""
+
+[[event]]
+n = 14
+title = "Victoria Asks for the Yukon"
+desc = "The premier of British Columbia once worked in the Klondike as a government secretary, and it has stayed with him. He proposes that his province should take over the whole territory: the mounted police posts, the river steamers, the debts and the few thousand people. The Yukon Council objects. The Treasury has worked out what the territory costs each year, and does not object at all."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "Agree the terms. It costs more than it earns."
+trigger = "owns_state = 864"
+ai_chance = """
+base = 65
+modifier = { factor = 0.3 FROM = { check_variable = { dsa_ca_standing < 40 } } }
+"""
+effect = """
+add_political_power = 25
+FROM = { country_event = { id = dsa_bcl.13 days = 60 } }
+"""
+
+[[event.option]]
+name = "The territories are held in trust. They are not for sale."
+ai_chance = 35
+effect = "FROM = { country_event = { id = dsa_bcl.15 days = 3 } }"
+
+[[event]]
+n = 15
+title = "Held in Trust"
+desc = "Ottawa will keep the Yukon. The letter speaks of a trust held for all Canadians, and encloses a map, on which somebody has circled the parts of our own north that have no roads."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Build in the north we have."
+effect = """
+add_political_power = 35
+set_country_flag = dsa_bcl_yukon_lost
+"""
+
+# ---- The road to Alaska [48] [67] ----
+
+[[event]]
+n = 16
+title = "A Road from the South"
+desc = "British Columbia proposes to build a road to us. The Americans and the Canadians have had commissions on the subject since 1930, and the last of them put the cost at fourteen million dollars, twelve of it on the Canadian side. Victoria is offering to pay for its own twelve. It would like us to meet it at the border with a grader."
+picture = "GFX_report_event_generic_construction_site"
+
+[[event.option]]
+name = "We will be there. Bring coffee."
+ai_chance = 80
+trigger = "NOT = { has_war_with = FROM }"
+effect = """
+add_political_power = -25
+463 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+add_opinion_modifier = { target = FROM modifier = dsa_bcl_road_op }
+FROM = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_bcl_road_op }
+	country_event = { id = dsa_bcl.17 days = 2 }
+}
+"""
+
+[[event.option]]
+name = "What comes up a road can be anything. No."
+ai_chance = 20
+effect = "FROM = { country_event = { id = dsa_pacific.4 days = 2 } }"
+
+[[event]]
+n = 17
+title = "The First Grader"
+desc = "Alaska has agreed. The two crews will start from opposite ends and argue about which side of the lake to go round. London has asked, in a roundabout way, how much weight the bridges will bear."
+picture = "GFX_report_event_generic_construction_site"
+
+[[event.option]]
+name = "Tell them: a truckload of halibut."
+effect = """
+add_ideas = dsa_bcl_alaska_road_spirit
+set_country_flag = dsa_bcl_road_agreed
+every_owned_state = {
+	limit = { is_controlled_by = ROOT OR = { state = 471 state = 1242 } infrastructure < 5 }
+	add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+}
+"""
+
+# ---- The CCF's election: the focus The Seven Become Forty. Invented; the party won 7 seats in 1933 and in 1937 [4] [5] ----
+
+[[event]]
+n = 18
+title = "Seven, and Then Forty"
+desc = "In 1933 the CCF won seven seats, and the other parties said that it had reached its natural level. The count is still coming in from the logging camps. The Kootenays have gone, and East Vancouver, and Nanaimo, and a riding on the north coast that had to be reached by gasboat. A bank on Granville Street has closed early, out of nerves. It is a Tuesday evening and everything else is open."
+picture = "GFX_report_event_election_vote"
+
+[[event.option]]
+name = "Send for the Lieutenant-Governor's car."
+ai_chance = 90
+effect = """
+set_politics = { ruling_party = democratic elections_allowed = yes }
+set_country_flag = dsa_bcl_ccf_governs
+if = {
+	limit = { has_completed_focus = dsa_bcl_connells_sermon }
+	promote_character = dsa_bcl_robert_connell
+}
+else = { promote_character = dsa_bcl_harold_winch }
+set_party_name = { ideology = democratic long_name = dsa_bcl_ccf_party_long name = dsa_bcl_ccf_party }
+add_stability = -0.03
+add_political_power = 100
+"""
+
+[[event.option]]
+name = "Twenty-two. Not tonight, then. Ask again in a year."
+ai_chance = 10
+effect = """
+add_political_power = 50
+add_stability = 0.05
+country_event = { id = dsa_bcl.18 days = 365 }
+"""
+
+# ---- August 1939: the line changes. Sent by the focus ----
+
+[[event]]
+n = 19
+title = "The Line Changes"
+desc = "A telegram has come from Moscow by way of Toronto. The party has spent four years calling for a front of everybody against fascism, and it has just learned that Germany and the Soviet Union have signed a pact. The new position is that the old position was a mistake. The secretary read it aloud to the committee. Then he read it again. A logger at the back asked whether anyone had told the Spaniards."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "The party is never wrong. Pass it on."
+ai_chance = 50
+effect = """
+add_stability = -0.06
+add_political_power = 50
+if = { limit = { country_exists = SOV } add_opinion_modifier = { target = SOV modifier = dsa_good_customer } }
+"""
+
+[[event.option]]
+name = "The waterfront will make up its own mind."
+ai_chance = 50
+effect = """
+add_stability = 0.04
+add_political_power = -50
+add_popularity = { ideology = democratic popularity = 0.05 }
+"""
+
+# ---- Trail and the Fraser: offers to Washington state (disputes trail_smelter and fraser_sockeye, data/foreign.toml) ----
+
+[[event]]
+n = 20
+title = "Victoria Offers a Sockeye Commission"
+desc = "The Fraser's salmon pass through our sound before they reach their own river, and for thirty years each side has caught as many as it could before the other did. British Columbia proposes one commission, one count and one closing day. The purse-seine men want to know who counts. The fish, so far as can be told, want to go upstream."
+picture = "GFX_report_event_generic_sign_treaty3"
+
+[[event.option]]
+name = "One count. Sign it."
+ai_chance = """
+base = 75
+modifier = { factor = 0 has_war_with = FROM }
+"""
+effect = """
+dsa_fx_fraser_sockeye_treaty = yes
+FROM = { country_event = { id = dsa_pacific.3 days = 1 } }
+"""
+
+[[event.option]]
+name = "Our nets, our sound."
+ai_chance = 25
+effect = "FROM = { dsa_bcl_lose_olympia = yes country_event = { id = dsa_pacific.4 days = 1 } }"
+
+[[event]]
+n = 21
+title = "Clean Air at Northport"
+desc = "British Columbia writes about the smoke. The smelter at Trail will catch its sulfur and make fertilizer of it, and will pay the farmers of Stevens County for what it has already done to their orchards. In return it asks us to renew the tribunal and stop measuring the wind with a lawyer present."
+picture = "GFX_report_event_generic_sign_treaty2"
+
+[[event.option]]
+name = "Accept, and read the terms at Northport first."
+ai_chance = """
+base = 75
+modifier = { factor = 0 has_war_with = FROM }
+"""
+effect = """
+dsa_fx_trail_smelter_treaty = yes
+FROM = { country_event = { id = dsa_pacific.3 days = 1 } }
+"""
+
+[[event.option]]
+name = "Not enough. The orchards are dead."
+ai_chance = 25
+effect = "FROM = { dsa_bcl_lose_olympia = yes country_event = { id = dsa_pacific.4 days = 1 } }"
+
+# ---- The buyers. Each may refuse ----
+
+[[event]]
+n = 30
+title = "Cargoes from British Columbia"
+desc = "The Canadians on the Pacific side have lumber, logs and concentrate for sale, at a price that suggests they need to. It is not a great deal. It is, however, closer than anyone else's, and their premier writes his own letters."
+picture = "GFX_report_event_merchant_ship_01"
+
+[[event.option]]
+name = "Buy it."
+ai_chance = 85
+effect = """
+add_political_power = -10
+dsa_bcl_cargo_arrives = yes
+FROM = {
+	dsa_bcl_deal_tokyo = yes
+	add_cic = 100
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "Not this season."
+ai_chance = 15
+effect = "FROM = { country_event = { id = dsa_pacific.4 days = 1 } }"
+
+[[event]]
+n = 31
+title = "Fir and Goodwill"
+desc = "British Columbia would like to send us timber, at the preference agreed at Ottawa in 1932, and to show the Admiralty round Esquimalt. The Board of Trade is in favor. The Admiralty has asked whether there is anything at Esquimalt to be shown."
+picture = "GFX_report_event_generic_handshake"
+
+[[event.option]]
+name = "Take the timber, and send an officer to look."
+ai_chance = 85
+effect = """
+add_political_power = -10
+dsa_bcl_cargo_arrives = yes
+FROM = {
+	dsa_bcl_deal_crown = yes
+	navy_experience = 5
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "The Baltic is nearer."
+ai_chance = 15
+effect = "FROM = { country_event = { id = dsa_pacific.4 days = 1 } }"
+
+[[event]]
+n = 32
+title = "Lumber from the North"
+desc = "The British Columbians have sent samples. Our own mill owners say that it is poor stuff and that it must not on any account be allowed in, which the builders have taken as a recommendation."
+picture = "GFX_report_event_merchant_ship_01"
+
+[[event.option]]
+name = "Let it in."
+ai_chance = 75
+effect = """
+add_political_power = -10
+dsa_bcl_cargo_arrives = yes
+FROM = {
+	dsa_bcl_deal_california = yes
+	add_cic = 75
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "Listen to the mill owners. They vote."
+ai_chance = 25
+effect = "FROM = { country_event = { id = dsa_pacific.4 days = 1 } }"
+
+[[event]]
+n = 33
+title = "One Rule for the Strait"
+desc = "Victoria proposes that a ship on the strait should be able to take one pilot, on one set of papers, and be loaded at one rate by men from either side. The dockers of Seattle have been asking for this for years and are suspicious of a government that offers it."
+picture = "GFX_report_event_generic_handshake"
+
+[[event.option]]
+name = "Sign it, and see who complains first."
+ai_chance = 75
+effect = """
+add_political_power = -10
+dsa_bcl_cargo_arrives = yes
+FROM = {
+	dsa_bcl_deal_olympia = yes
+	add_stability = 0.02
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "They sell the same shingles as we do."
+ai_chance = 25
+effect = "FROM = { country_event = { id = dsa_pacific.4 days = 1 } }"
+
+# ---- Alberta and the freight rate. The quarrel over who pays for the mountains is invented for the game, on the real one that
+#      McGeer argued against the railways [21] ----
+
+[[event]]
+n = 34
+title = "The Price of a Mountain"
+desc = "British Columbia has sent a bill. It costs more to haul a ton through the Rockies than across the plain, our grain goes that way to the sea, and Victoria would like us to pay half the difference. The minister of agriculture points out that we did not put the mountains there."
+picture = "GFX_report_event_generic_train"
+
+[[event.option]]
+name = "Pay a third, and call it half."
+ai_chance = 40
+effect = """
+add_political_power = -40
+add_ideas = dsa_bcl_joint_rate_spirit
+FROM = { country_event = { id = dsa_bcl.37 days = 2 } }
+"""
+
+[[event.option]]
+name = "They own the mountains. They may keep them."
+ai_chance = 60
+effect = """
+add_political_power = 15
+FROM = {
+	set_country_flag = dsa_bcl_rate_refused
+	country_event = { id = dsa_pacific.4 days = 2 }
+}
+"""
+
+[[event]]
+n = 35
+title = "So Many Cents a Bushel"
+desc = "British Columbia has put a fee on every bushel of our grain that goes through its elevators. There is one port on the Pacific and it is theirs. On the other hand, there is one supply of coal for their furnaces this winter, and a good deal of it is ours."
+picture = "GFX_report_event_aggressive_farmers"
+
+[[event.option]]
+name = "Pay it, and remember it."
+ai_chance = 40
+effect = """
+add_ideas = dsa_bcl_alberta_pays_fee_spirit
+add_political_power = 25
+"""
+
+[[event.option]]
+name = "Tax the coal."
+ai_chance = 60
+effect = """
+add_ideas = dsa_bcl_alberta_pays_fee_spirit
+add_political_power = -25
+FROM = {
+	add_ideas = dsa_bcl_coal_dearer_spirit
+	set_country_flag = dsa_bcl_alberta_answered
+	country_event = { id = dsa_bcl.38 days = 2 }
+}
+"""
+
+[[event]]
+n = 36
+title = "A Meeting at the Great Divide"
+desc = "The British Columbians propose to meet on the line itself, at a siding on top of the Rockies, where neither side has to say that it traveled further. They have brought a draft with one freight rate in it, a terminal open to both, and no fees on anything."
+picture = "GFX_report_event_generic_sign_treaty2"
+
+[[event.option]]
+name = "Sign it before the next train."
+ai_chance = 85
+effect = """
+if = { limit = { has_idea = dsa_bcl_alberta_pays_fee_spirit } remove_ideas = dsa_bcl_alberta_pays_fee_spirit }
+add_political_power = -25
+add_ideas = dsa_bcl_joint_rate_spirit
+add_opinion_modifier = { target = FROM modifier = dsa_bcl_divide_op }
+FROM = { country_event = { id = dsa_bcl.37 days = 2 } }
+"""
+
+[[event.option]]
+name = "Admire the view, and go home."
+ai_chance = 15
+effect = "FROM = { country_event = { id = dsa_pacific.4 days = 2 } }"
+
+[[event]]
+n = 37
+title = "One Rate over the Mountains"
+desc = "Alberta has signed. The board will meet twice a year at the siding, and has voted to buy a stove for it."
+picture = "GFX_report_event_generic_sign_treaty2"
+
+[[event.option]]
+name = "Next stop, the sea."
+effect = """
+set_country_flag = dsa_bcl_divide_signed
+clr_country_flag = dsa_bcl_grain_fee
+clr_country_flag = dsa_bcl_rate_refused
+if = { limit = { has_idea = dsa_bcl_grain_fee_spirit } remove_ideas = dsa_bcl_grain_fee_spirit }
+if = { limit = { has_idea = dsa_bcl_coal_dearer_spirit } remove_ideas = dsa_bcl_coal_dearer_spirit }
+if = { limit = { NOT = { has_idea = dsa_bcl_joint_rate_spirit } } add_ideas = dsa_bcl_joint_rate_spirit }
+add_opinion_modifier = { target = FROM modifier = dsa_bcl_divide_op }
+"""
+
+[[event]]
+n = 38
+title = "Coal Is Up"
+desc = "Alberta has thought about our grain fee and has put a fee of its own on coal. The first cold week of the year began on the same day. The hospitals have written, and so has the Empress Hotel."
+picture = "GFX_report_event_generic_train"
+
+[[event.option]]
+name = "Two can play at this."
+ai_chance = 40
+effect = "add_war_support = 0.03"
+
+[[event.option]]
+name = "Two can also stop."
+ai_chance = 60
+effect = """
+add_political_power = -10
+add_stability = 0.02
+"""
+
+# ---- The council falls out ----
+
+[[event]]
+n = 40
+title = "Eleven, by Last Count"
+desc = "One member of the council has locked another in the Parliament Buildings' map room. Each has issued a notice dissolving the other. The constables at the door have received both, and have gone home to supper. In the street outside, somebody has started taking down the posters, carefully, so that they can be used as evidence."
+picture = "GFX_report_event_generic_riot"
+
+[[event.option]]
+name = "Let the Lieutenant-Governor in. It is over."
+ai_chance = 95
+effect = "dsa_bcl_the_twelve_go = yes"
+
+[[event.option]]
+name = "Find a new twelve."
+ai_chance = 5
+effect = """
+add_stability = -0.10
+add_political_power = -100
+"""
