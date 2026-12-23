@@ -219,6 +219,13 @@ def check_shared_standard() -> None:
         err(problem)
 
 
+def check_requirements(loc_keys: set[str]) -> None:
+    """No requirement shows the player the bare id of a flag or a number (tools/requirements.py)."""
+    from requirements import missing
+    for problem in missing(loc_keys):
+        err(problem)
+
+
 def main() -> None:
     if not (MOD / "descriptor.mod").exists():
         err("mod/descriptor.mod is missing - run tools/generate.py")
@@ -230,7 +237,9 @@ def main() -> None:
     check_late_promotions()
     check_portraits()
     check_shared_standard()
-    check_nations(check_localisation())
+    loc_keys = check_localisation()
+    check_requirements(loc_keys)
+    check_nations(loc_keys)
     if errors:
         print("\n".join(errors))
         print(f"\n{len(errors)} problem(s) found")

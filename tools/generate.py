@@ -19,6 +19,7 @@ import canada
 import content  # noqa: E402
 import forces  # noqa: E402
 import guard  # noqa: E402
+import requirements  # noqa: E402
 import secessions  # noqa: E402
 import splits  # noqa: E402
 from common import (  # noqa: E402
@@ -480,6 +481,15 @@ def main() -> None:
         f' {key}_BOOKMARK_OTHER_DESC: "Pick any state from the map."',
     ]
     emit(f"localisation/english/{prefix}_l_english.yml", "l_english:\n" + "\n".join(loc) + "\n", bom=True)
+
+    # Readable words for the flags and numbers that requirements show (data/requirements.toml).
+    text = {p.relative_to(MOD).as_posix(): d.decode("utf-8") for p, d in pending.items()
+            if p.suffix == ".txt" and p.relative_to(MOD).parts[0] == "common"}
+    changed, words = requirements.build(text)
+    for rel, body in changed.items():
+        emit(rel, body)
+    emit(f"localisation/english/{prefix}_requirements_l_english.yml",
+         "l_english:\n" + "".join(f' {k}: "{v}"\n' for k, v in sorted(words.items())))
 
     write_all()
     MANIFEST.write_text(
