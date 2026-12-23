@@ -15,9 +15,9 @@ shared story and its portrayal rules are in [docs/lore.md](docs/lore.md).
 
 ## What is in the mod
 
-The released version is 1.0.0. It adds twenty-one more state trees, machine politics, the federal installations and
-leagues that become nations.
-The plan to 1.0 is in [docs/roadmap.md](docs/roadmap.md), and what each release added is in
+The released version is 1.0.1. It adds more units and decisions, focuses that leave something behind, conventions that bring
+states back into the Union, and nations proclaimed by conquest.
+The plan is in [docs/roadmap.md](docs/roadmap.md), and what each release added is in
 [docs/workshop/changelog.md](docs/workshop/changelog.md).
 
 - **Every state of the lower 48 as a nation**, plus Washington, D.C. as the federal remnant and the Navajo Nation.

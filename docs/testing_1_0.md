@@ -22,7 +22,8 @@ to 0.10g runs do not count: fixes came after each. 1.0.0 was released before the
 run. Run 1.0a does not count either: AI states addressed the legislature 212 times, each at a lasting 4% of stability,
 and nine governments fell by force. Run 1.0b met 16 of 18 targets, but 41 states
 were left in 1945, and Washington's conventions were added to answer that. The five start with 1.0c.
-Runs 1.0c and 1.0d count.
+Runs 1.0c and 1.0d count, and met every target. 1.0.1 was released on 22 December 2026 after those two; the other three
+and the multiplayer game are still to come.
 
 1. Start a new 1936 game, not Ironman (the recorder reads plain-text saves), with monthly autosaves.
 2. Start the recorder, with a new name for each run: `python3 tools/observe.py 1.0c`
@@ -105,7 +106,7 @@ Settled on 22 December 2026 and recorded in [standards.md](standards.md) section
 
 ## What to look at in run 1.0c
 
-New in 1.0.1 and never run in the game. Each leaves a `DSA-LOG` line in game.log unless noted.
+New in 1.0.1. Each leaves a `DSA-LOG` line in game.log unless noted.
 
 - **Regiments:** "regiment raised by". AI armies should not swell. Compare armies in 1941 with run 0.10g.
 - **Volunteers and legislature:** "volunteers called by" should show a number of men above 2,000; "legislature addressed by"
