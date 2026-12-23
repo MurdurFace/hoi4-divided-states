@@ -1,0 +1,1256 @@
+focus_tree = {
+	id = dsa_mnb_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = MNB
+		}
+	}
+	default = no
+	reset_on_civilwar = no
+	initial_show_position = { focus = dsa_mnb_fifty_five_seats }
+	continuous_focus_position = { x = 50 y = 1920 }
+
+	shared_focus = dsa_ca_the_provincial_books
+	shared_focus = dsa_ca_the_military_district
+	shared_focus = dsa_ca_the_ottawa_question
+
+	focus = {
+		id = dsa_mnb_fifty_five_seats
+		icon = GFX_goal_generic_national_unity
+		x = 10
+		y = 0
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 20
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_government_without_party
+		icon = GFX_focus_generic_conference
+		x = 1
+		y = 1
+		cost = 7
+		prerequisite = { focus = dsa_mnb_fifty_five_seats }
+		mutually_exclusive = { focus = dsa_mnb_farmer_and_woodsworth focus = dsa_mnb_shirts_in_the_square focus = dsa_mnb_the_citizens_committee focus = dsa_mnb_whither_manitoba }
+		available = {
+			OR = { has_government = democratic democratic > 0.20 }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 12 has_government = democratic }
+		}
+		completion_reward = {
+			add_popularity = { ideology = democratic popularity = 0.03 }
+			dsa_ca_strengthen_government = yes
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_garson_at_the_treasury
+		icon = GFX_focus_CHL_strengthen_the_central_bank
+		x = 0
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_mnb_government_without_party }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_ideas = dsa_mnb_garsons_books_spirit
+			add_political_power = -25
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_manitobas_case
+		icon = GFX_focus_generic_concessions
+		x = 2
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_mnb_government_without_party }
+		available = {
+			dsa_mnb_has_the_house = yes
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_political_power = 35
+			dsa_mnb_partners_willing = yes
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_an_all_party_cabinet
+		icon = GFX_goal_generic_alliance
+		x = 0
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_mnb_garson_at_the_treasury focus = dsa_mnb_manitobas_case }
+		available = {
+			OR = { has_war = yes date > 1939.9.1 has_stability < 0.4 }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 3
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			custom_effect_tooltip = dsa_mnb_tt_all_party
+			hidden_effect = {
+				set_country_flag = dsa_mnb_all_party
+				dsa_mnb_settle_house = yes
+			}
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_the_winnipeg_hearings
+		icon = GFX_focus_generic_court
+		x = 2
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_mnb_garson_at_the_treasury focus = dsa_mnb_manitobas_case }
+		available = {
+			date > 1937.11.29
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.03
+			if = { limit = { is_subject_of = CAN } dsa_ca_raise_standing = yes }
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_equal_services
+		icon = GFX_focus_generic_welfare
+		x = 0
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_mnb_an_all_party_cabinet focus = dsa_mnb_the_winnipeg_hearings }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			dsa_ca_strengthen_relief = yes
+			dsa_ca_strengthen_works = yes
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_face_down_hepburn
+		icon = GFX_focus_ARG_support_radical_nationalism
+		x = 2
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_mnb_an_all_party_cabinet focus = dsa_mnb_the_winnipeg_hearings }
+		available = {
+			country_exists = ONT
+			NOT = { has_war_with = ONT }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 3
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_political_power = -15
+			ONT = { country_event = { id = dsa_mnb.20 days = 5 } }
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_fair_terms_for_nine
+		icon = GFX_focus_generic_treaty
+		x = 0
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_mnb_equal_services focus = dsa_mnb_face_down_hepburn }
+		mutually_exclusive = { focus = dsa_mnb_capital_of_the_west }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 50
+			add_ideas = dsa_mnb_fair_terms_spirit
+			if = {
+				limit = { is_subject_of = CAN }
+				dsa_ca_raise_standing = yes
+				dsa_ca_raise_standing = yes
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_capital_of_the_west
+		icon = GFX_focus_ARG_the_buenos_aires_conference
+		x = 2
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_mnb_equal_services focus = dsa_mnb_face_down_hepburn }
+		mutually_exclusive = { focus = dsa_mnb_fair_terms_for_nine }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_political_power = 50
+			1234 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			custom_effect_tooltip = dsa_prairie_tt_ready
+			hidden_effect = { set_country_flag = dsa_prairie_ready }
+			if = { limit = { is_subject_of = CAN } dsa_ca_lower_standing = yes }
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_farmer_and_woodsworth
+		icon = GFX_focus_NOR_a_resurgent_labor_movement
+		x = 6
+		y = 1
+		cost = 7
+		prerequisite = { focus = dsa_mnb_fifty_five_seats }
+		mutually_exclusive = { focus = dsa_mnb_government_without_party focus = dsa_mnb_shirts_in_the_square focus = dsa_mnb_the_citizens_committee focus = dsa_mnb_whither_manitoba }
+		available = {
+			democratic > 0.20
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 2
+		}
+		completion_reward = {
+			add_popularity = { ideology = democratic popularity = 0.05 }
+			dsa_mnb_partner_labor = yes
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_a_government_of_labor
+		icon = GFX_focus_generic_vote
+		x = 6
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_mnb_farmer_and_woodsworth }
+		available = {
+			date > 1936.7.27
+			democratic > 0.45
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			set_politics = { ruling_party = democratic elections_allowed = yes }
+			dsa_mnb_farmer_arrives = yes
+			promote_character = dsa_mnb_farmer
+			if = { limit = { has_idea = dsa_mnb_brackenism_spirit } remove_ideas = dsa_mnb_brackenism_spirit }
+			custom_effect_tooltip = dsa_mnb_tt_house_led
+			hidden_effect = {
+				set_country_flag = dsa_mnb_labor_leads
+				dsa_mnb_settle_house = yes
+			}
+			add_stability = -0.03
+			if = { limit = { has_idea = dsa_mnb_brackenism_spirit } remove_ideas = dsa_mnb_brackenism_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_every_adult_a_vote
+		icon = GFX_focus_generic_election
+		x = 4
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_mnb_a_government_of_labor }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			if = { limit = { has_idea = dsa_mnb_two_cities_spirit } remove_ideas = dsa_mnb_two_cities_spirit }
+			add_stability = 0.05
+			add_popularity = { ideology = democratic popularity = 0.03 }
+			if = { limit = { has_idea = dsa_mnb_two_cities_spirit } remove_ideas = dsa_mnb_two_cities_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_end_the_wage_tax
+		icon = GFX_goal_generic_consumer_goods
+		x = 6
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_mnb_a_government_of_labor }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = -35
+			add_popularity = { ideology = democratic popularity = 0.02 }
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_hymans_law
+		icon = GFX_focus_generic_sympathetic_judges
+		x = 8
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_mnb_a_government_of_labor }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_ideas = dsa_mnb_hymans_law_spirit
+			add_popularity = { ideology = fascism popularity = -0.05 }
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_buy_the_grain_exchange
+		icon = GFX_focus_GER_the_swiss_gold
+		x = 5
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_mnb_every_adult_a_vote focus = dsa_mnb_end_the_wage_tax focus = dsa_mnb_hymans_law }
+		mutually_exclusive = { focus = dsa_mnb_settle_flin_flon }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 3
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			1234 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_political_power = -50
+			add_ideas = dsa_mnb_public_exchange_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_settle_flin_flon
+		icon = GFX_focus_generic_coal_mining
+		x = 7
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_mnb_every_adult_a_vote focus = dsa_mnb_end_the_wage_tax focus = dsa_mnb_hymans_law }
+		mutually_exclusive = { focus = dsa_mnb_buy_the_grain_exchange }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 3
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			867 = { add_resource = { type = steel amount = 3 } }
+			add_stability = 0.05
+			add_ideas = dsa_mnb_northern_contract_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_public_power_for_the_farms
+		icon = GFX_focus_generic_hydroelectric_energy
+		x = 5
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_mnb_buy_the_grain_exchange focus = dsa_mnb_settle_flin_flon }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			1235 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			467 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_amnesty_for_1919
+		icon = GFX_focus_ARG_the_clean_election
+		x = 7
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_mnb_buy_the_grain_exchange focus = dsa_mnb_settle_flin_flon }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 25
+			if = { limit = { has_idea = dsa_mnb_two_cities_spirit } remove_ideas = dsa_mnb_two_cities_spirit }
+			if = { limit = { has_idea = dsa_mnb_two_cities_spirit } remove_ideas = dsa_mnb_two_cities_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_the_citizens_committee
+		icon = GFX_focus_BRA_national_guard
+		x = 11
+		y = 1
+		cost = 7
+		prerequisite = { focus = dsa_mnb_fifty_five_seats }
+		mutually_exclusive = { focus = dsa_mnb_farmer_and_woodsworth focus = dsa_mnb_government_without_party focus = dsa_mnb_shirts_in_the_square focus = dsa_mnb_whither_manitoba }
+		available = {
+			OR = { has_government = neutrality neutrality > 0.20 }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 0
+			modifier = { add = 20 has_government = neutrality }
+			modifier = { add = 2 neutrality > 0.20 }
+		}
+		completion_reward = {
+			add_popularity = { ideology = neutrality popularity = 0.20 }
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_the_emergency_administration
+		icon = GFX_focus_generic_military_dictatorship
+		x = 11
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_mnb_the_citizens_committee }
+		available = {
+			OR = { has_government = neutrality neutrality > 0.30 }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			set_politics = { ruling_party = neutrality elections_allowed = no }
+			dsa_mnb_webb_arrives = yes
+			promote_character = dsa_mnb_webb
+			if = { limit = { has_idea = dsa_mnb_brackenism_spirit } remove_ideas = dsa_mnb_brackenism_spirit }
+			dsa_mnb_settle_house = yes
+			add_stability = -0.03
+			add_ideas = dsa_mnb_emergency_spirit
+			if = { limit = { has_idea = dsa_mnb_brackenism_spirit } remove_ideas = dsa_mnb_brackenism_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_take_over_city_hall
+		icon = GFX_focus_generic_crush_the_military
+		x = 10
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_mnb_the_emergency_administration }
+		mutually_exclusive = { focus = dsa_mnb_a_truce_with_the_mayor }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_political_power = 50
+			add_stability = -0.10
+			custom_effect_tooltip = dsa_mnb_tt_charter
+			hidden_effect = { set_country_flag = dsa_mnb_charter_suspended }
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_a_truce_with_the_mayor
+		icon = GFX_goal_generic_improve_relations
+		x = 12
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_mnb_the_emergency_administration }
+		mutually_exclusive = { focus = dsa_mnb_take_over_city_hall }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			if = { limit = { has_idea = dsa_mnb_two_cities_spirit } remove_ideas = dsa_mnb_two_cities_spirit }
+			add_political_power = -25
+			add_stability = 0.05
+			if = { limit = { has_idea = dsa_mnb_two_cities_spirit } remove_ideas = dsa_mnb_two_cities_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_the_grain_men
+		icon = GFX_goal_generic_trade
+		x = 10
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_mnb_take_over_city_hall focus = dsa_mnb_a_truce_with_the_mayor }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 3
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			1234 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_parade_on_portage
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 12
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_mnb_take_over_city_hall focus = dsa_mnb_a_truce_with_the_mayor }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_MANPOWER }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_manpower = 4000
+			army_experience = 15
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_the_emergency_is_over
+		icon = GFX_focus_ARG_alvears_democracy
+		x = 11
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_mnb_the_grain_men focus = dsa_mnb_parade_on_portage }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			if = { limit = { has_idea = dsa_mnb_emergency_spirit } remove_ideas = dsa_mnb_emergency_spirit }
+			add_stability = 0.08
+			if = { limit = { has_country_flag = dsa_mnb_charter_suspended } clr_country_flag = dsa_mnb_charter_suspended }
+			set_politics = { ruling_party = neutrality elections_allowed = yes }
+			add_popularity = { ideology = democratic popularity = 0.10 }
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_whither_manitoba
+		icon = GFX_focus_generic_red_flags
+		x = 15
+		y = 1
+		cost = 7
+		prerequisite = { focus = dsa_mnb_fifty_five_seats }
+		mutually_exclusive = { focus = dsa_mnb_farmer_and_woodsworth focus = dsa_mnb_government_without_party focus = dsa_mnb_shirts_in_the_square focus = dsa_mnb_the_citizens_committee }
+		available = {
+			OR = { has_government = communism communism > 0.04 }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 0
+			modifier = { add = 20 has_government = communism }
+			modifier = { add = 3 communism > 0.30 }
+		}
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.08 }
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_the_labor_temples
+		icon = GFX_focus_generic_workers
+		x = 14
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_mnb_whither_manitoba }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.12 }
+			dsa_ca_strengthen_relief = yes
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_a_united_front
+		icon = GFX_goal_generic_alliance
+		x = 16
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_mnb_whither_manitoba }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.12 }
+			add_political_power = -15
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_a_workers_government
+		icon = GFX_focus_GER_proletarian_dictatorship
+		x = 15
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_mnb_the_labor_temples focus = dsa_mnb_a_united_front }
+		available = {
+			OR = { has_government = communism communism > 0.25 }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			set_politics = { ruling_party = communism elections_allowed = no }
+			dsa_mnb_litterick_arrives = yes
+			promote_character = dsa_mnb_litterick
+			if = { limit = { has_idea = dsa_mnb_brackenism_spirit } remove_ideas = dsa_mnb_brackenism_spirit }
+			dsa_mnb_settle_house = yes
+			add_stability = -0.08
+			add_ideas = dsa_ca_workers_councils_spirit
+			if = { limit = { has_idea = dsa_mnb_brackenism_spirit } remove_ideas = dsa_mnb_brackenism_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_flin_flon_under_the_miners
+		icon = GFX_focus_CONGO_bakwanga_mine
+		x = 14
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_mnb_a_workers_government }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			867 = { add_resource = { type = steel amount = 4 } }
+			867 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_stability = -0.02
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_a_land_and_tax_strike
+		icon = GFX_focus_DEN_schleswigian_farmers
+		x = 16
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_mnb_a_workers_government }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_political_power = 35
+			add_manpower = 2000
+			add_stability = -0.05
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_orders_from_elsewhere
+		icon = GFX_focus_generic_soviet_politics
+		x = 14
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_mnb_flin_flon_under_the_miners focus = dsa_mnb_a_land_and_tax_strike }
+		mutually_exclusive = { focus = dsa_mnb_a_party_of_our_own }
+		available = {
+			date > 1939.8.23
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 2 }
+		completion_reward = {
+			add_political_power = 75
+			add_stability = -0.08
+			add_war_support = -0.10
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_a_party_of_our_own
+		icon = GFX_focus_generic_self_management
+		x = 16
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_mnb_flin_flon_under_the_miners focus = dsa_mnb_a_land_and_tax_strike }
+		mutually_exclusive = { focus = dsa_mnb_orders_from_elsewhere }
+		available = {
+			date > 1939.8.23
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_stability = 0.03
+			add_war_support = 0.10
+			add_popularity = { ideology = communism popularity = -0.05 }
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_the_price
+		icon = GFX_goal_generic_propaganda
+		x = 15
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_mnb_orders_from_elsewhere focus = dsa_mnb_a_party_of_our_own }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_political_power = 25
+			add_stability = -0.05
+			custom_effect_tooltip = dsa_mnb_tt_nothing
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_shirts_in_the_square
+		icon = GFX_focus_generic_conspiracy
+		x = 18
+		y = 1
+		cost = 7
+		prerequisite = { focus = dsa_mnb_fifty_five_seats }
+		mutually_exclusive = { focus = dsa_mnb_farmer_and_woodsworth focus = dsa_mnb_government_without_party focus = dsa_mnb_the_citizens_committee focus = dsa_mnb_whither_manitoba }
+		available = {
+			OR = { has_government = fascism AND = { fascism > 0.10 has_stability < 0.35 } }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 0
+			modifier = { add = 20 has_government = fascism }
+			modifier = { add = 3 fascism > 0.30 }
+		}
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = 0.15 }
+			add_stability = -0.05
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_the_printers_bill
+		icon = GFX_goal_generic_propaganda
+		x = 18
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_mnb_shirts_in_the_square }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = 0.15 }
+			add_political_power = -50
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_abolish_the_provinces
+		icon = GFX_focus_generic_military_dictatorship
+		x = 18
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_mnb_the_printers_bill }
+		available = {
+			OR = { has_government = fascism fascism > 0.30 }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			set_politics = { ruling_party = fascism elections_allowed = no }
+			if = {
+				limit = { date < 1938.10.26 }
+				dsa_mnb_whittaker_arrives = yes
+				promote_character = dsa_mnb_whittaker
+			}
+			else = {
+				dsa_mnb_the_rump_arrives = yes
+				promote_character = dsa_mnb_the_rump
+			}
+			if = { limit = { has_idea = dsa_mnb_brackenism_spirit } remove_ideas = dsa_mnb_brackenism_spirit }
+			dsa_mnb_settle_house = yes
+			add_stability = -0.10
+			add_ideas = dsa_mnb_shirts_spirit
+			if = { limit = { has_idea = dsa_mnb_brackenism_spirit } remove_ideas = dsa_mnb_brackenism_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_arcands_terms
+		icon = GFX_goal_generic_dangerous_deal
+		x = 18
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_mnb_abolish_the_provinces }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_political_power = 25
+			add_stability = -0.05
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_repeal_hymans_law
+		icon = GFX_focus_generic_strike_at_democracy3
+		x = 18
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_mnb_arcands_terms }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_stability = -0.12
+			add_manpower = -4000
+			if = { limit = { has_idea = dsa_mnb_hymans_law_spirit } remove_ideas = dsa_mnb_hymans_law_spirit }
+			custom_effect_tooltip = dsa_mnb_tt_charter
+			hidden_effect = { set_country_flag = dsa_mnb_charter_suspended }
+			custom_effect_tooltip = dsa_mnb_tt_nothing
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_no_heir
+		icon = GFX_focus_ARG_the_clean_election
+		x = 18
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_mnb_repeal_hymans_law }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			if = { limit = { has_idea = dsa_mnb_shirts_spirit } remove_ideas = dsa_mnb_shirts_spirit }
+			if = { limit = { has_country_flag = dsa_mnb_charter_suspended } clr_country_flag = dsa_mnb_charter_suspended }
+			set_politics = { ruling_party = democratic elections_allowed = yes }
+			dsa_mnb_farmer_arrives = yes
+			promote_character = dsa_mnb_farmer
+			add_popularity = { ideology = democratic popularity = 0.35 }
+			hidden_effect = {
+				set_country_flag = dsa_mnb_labor_leads
+				dsa_mnb_settle_house = yes
+			}
+			add_stability = 0.08
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_the_bay_route
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 22
+		y = 0
+		cost = 10
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = {
+			base = 20
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			867 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			867 = { add_building_construction = { type = naval_base level = 1 province = 5239 instant_build = yes } }
+			add_political_power = 15
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_a_longer_season
+		icon = GFX_goal_generic_scientific_exchange
+		x = 21
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_mnb_the_bay_route }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			custom_effect_tooltip = dsa_mnb_tt_season
+			hidden_effect = { set_country_flag = dsa_mnb_longer_season }
+			add_command_power = 10
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_northern_wings
+		icon = GFX_focus_generic_aircraft_production
+		x = 23
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_mnb_the_bay_route }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			air_experience = 25
+			1234 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+			add_tech_bonus = { name = dsa_mnb_northern_wings bonus = 0.5 uses = 1 category = light_fighter }
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_a_common_wheat_desk
+		icon = GFX_focus_generic_farmland
+		x = 21
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_mnb_a_longer_season focus = dsa_mnb_northern_wings }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_ideas = dsa_mnb_wheat_desk_spirit
+			1234 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_the_shops_at_transcona
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 23
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_mnb_a_longer_season focus = dsa_mnb_northern_wings }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			1234 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_tech_bonus = { name = dsa_mnb_the_shops_at_transcona bonus = 0.5 uses = 1 category = industry }
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_the_two_cities
+		icon = GFX_goal_generic_construction
+		x = 22
+		y = 4
+		cost = 10
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 12
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_political_power = 25
+			add_stability = 0.02
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_meet_the_mayor
+		icon = GFX_goal_generic_improve_relations
+		x = 21
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_mnb_the_two_cities }
+		mutually_exclusive = { focus = dsa_mnb_hold_the_purse }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			if = { limit = { has_idea = dsa_mnb_two_cities_spirit } remove_ideas = dsa_mnb_two_cities_spirit }
+			add_political_power = -50
+			dsa_ca_strengthen_relief = yes
+			if = { limit = { has_idea = dsa_mnb_two_cities_spirit } remove_ideas = dsa_mnb_two_cities_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_hold_the_purse
+		icon = GFX_focus_generic_crush_the_military
+		x = 23
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_mnb_the_two_cities }
+		mutually_exclusive = { focus = dsa_mnb_meet_the_mayor }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 2 }
+		completion_reward = {
+			467 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_political_power = 35
+			add_stability = -0.05
+			dsa_mnb_partner_grumbles = yes
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_the_quota
+		icon = GFX_focus_ARG_universidad_de_buenos_aires
+		x = 21
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_mnb_meet_the_mayor focus = dsa_mnb_hold_the_purse }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			add_stability = 0.03
+			add_ideas = dsa_mnb_open_school_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_the_contest_in_french
+		icon = GFX_focus_ARG_universidad_de_buenos_aires
+		x = 23
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_mnb_meet_the_mayor focus = dsa_mnb_hold_the_purse }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = -15
+			if = { limit = { country_exists = QUE NOT = { has_war_with = QUE } } QUE = { add_political_power = 10 } }
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_the_promise_of_1870
+		icon = GFX_focus_AST_department_of_aboriginal_affairs
+		x = 26
+		y = 0
+		cost = 10
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_political_power = -25
+			add_stability = 0.03
+			hidden_effect = { set_country_flag = dsa_mnb_opened_the_file }
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_land_along_the_river
+		icon = GFX_focus_generic_land_reclamation
+		x = 26
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_mnb_the_promise_of_1870 }
+		bypass = {
+			has_country_flag = dsa_title_metis_settled
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_political_power = -50
+			hidden_effect = { set_country_flag = dsa_title_metis_settled }
+			add_ideas = dsa_mnb_river_lots_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_the_little_black_devils
+		icon = GFX_goal_generic_position_armies
+		x = 14
+		y = 9
+		cost = 10
+		prerequisite = { focus = dsa_ca_the_military_district }
+		allow_branch = {
+			original_tag = MNB
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 2 }
+		completion_reward = {
+			army_experience = 15
+			dsa_ca_strengthen_camps = yes
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_rileys_staff
+		icon = GFX_goal_generic_army_doctrines
+		x = 13
+		y = 10
+		cost = 10
+		prerequisite = { focus = dsa_mnb_the_little_black_devils }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 2 }
+		completion_reward = {
+			add_command_power = 25
+			army_experience = 10
+			add_ideas = dsa_mnb_rileys_staff_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_the_road_from_emerson
+		icon = GFX_goal_generic_fortify_city
+		x = 15
+		y = 10
+		cost = 10
+		prerequisite = { focus = dsa_mnb_the_little_black_devils }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 2 }
+		completion_reward = {
+			467 = { add_building_construction = { type = bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } }
+			army_experience = 5
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_a_letter_to_everyone
+		icon = GFX_focus_generic_treaty
+		x = 23
+		y = 9
+		cost = 7
+		prerequisite = { focus = dsa_ca_the_ottawa_question }
+		allow_branch = {
+			original_tag = MNB
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_political_power = 35
+			dsa_mnb_partners_willing = yes
+			custom_effect_tooltip = dsa_mnb_tt_agreements_cheap
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_treaty_of_the_red_river
+		icon = GFX_focus_AFG_border_guards
+		x = 22
+		y = 10
+		cost = 10
+		prerequisite = { focus = dsa_mnb_a_letter_to_everyone }
+		available = {
+			country_exists = NDK
+			NOT = { has_war_with = NDK }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			467 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			add_stability = 0.02
+			NDK = {
+				add_opinion_modifier = { target = ROOT modifier = dsa_mnb_the_red_river }
+				add_political_power = 25
+			}
+			add_opinion_modifier = { target = NDK modifier = dsa_mnb_the_red_river }
+		}
+	}
+
+	focus = {
+		id = dsa_mnb_the_three_premiers
+		icon = GFX_focus_ARG_the_buenos_aires_conference
+		x = 24
+		y = 10
+		cost = 10
+		prerequisite = { focus = dsa_mnb_a_letter_to_everyone }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			add_political_power = 25
+			custom_effect_tooltip = dsa_prairie_tt_ready
+			hidden_effect = { set_country_flag = dsa_prairie_ready }
+		}
+	}
+
+}

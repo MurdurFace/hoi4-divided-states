@@ -11,6 +11,8 @@ list of tags, or "PROVINCES" for the Canadian provinces and Newfoundland. Its ev
   [[effect]], [[trigger]]        id, body: scripted effects and triggers
   [[opinion]]   id, name, value, optional days
   [loc]           text for custom tooltips
+  [[name]]      id, name, adjective, flag: a cosmetic name a script may give a country with set_cosmetic_tag. Its flag comes
+                from assets/flags/<id>.tga, or is drawn with the shield of the province `flag` names
 
 Who speaks for America (world.md section 4): scripts never name a state. They write @PACIFIC, @ATLANTIC or @GULF, which
 become event targets holding whichever state nation controls California's coast, New York's port, or the stronger of
@@ -24,7 +26,7 @@ from __future__ import annotations
 import re
 import tomllib
 
-from common import DATA
+from common import DATA, IDEOLOGIES
 
 VOICES = {"pacific": [378], "atlantic": [358], "gulf": [375, 371]}   # the regions whose holder speaks
 
@@ -58,6 +60,7 @@ def country(tag: str | list[str], prefix: str) -> str:
 def build(c) -> None:
     from content import script
     p = c.prefix
+    c.cosmetic_flags = {}       # drawn by tools/canada.py
     files = sorted((DATA / "world").glob("*.toml"))
     if not files:
         return
@@ -147,6 +150,11 @@ def build(c) -> None:
             days = f"\n\t\tdays = {o['days']}" if o.get("days") else ""
             opinions.append(f"\t{o['id']} = {{\n\t\tvalue = {o['value']}{days}\n\t}}\n")
             c.loc.append(f' {o["id"]}: "{o["name"]}"')
+
+        for n in data.get("name", []):
+            c.cosmetic_flags[n["id"]] = n["flag"]
+            c.loc += [f' {n["id"]}{k}: "{v}"' for i in ["", *(f"_{x}" for x in IDEOLOGIES)]
+                      for k, v in ((i, n["name"]), (f"{i}_DEF", f"the {n['name']}"), (f"{i}_ADJ", n["adjective"]))]
 
     c.emit(f"common/scripted_effects/{p}_pacific_effects.txt", head + "\n".join(effects))
     c.emit(f"common/scripted_triggers/{p}_pacific_triggers.txt", head + "\n".join(triggers))
