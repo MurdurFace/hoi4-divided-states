@@ -113,6 +113,296 @@ dsa_ont_power_category = {
 	}
 }
 
+dsa_que_house_category = {
+	dsa_que_talk_to_the_waverers = {
+		icon = generic_political_discourse
+		allowed = { original_tag = QUE }
+		visible = {
+			dsa_que_house_open = yes
+		}
+		available = {
+			check_variable = { dsa_que_seats < 75 } NOT = { has_country_flag = dsa_que_house_voting } NOT = { has_country_flag = dsa_que_election_called }
+		}
+		cost = 35
+		fire_only_once = no
+		days_re_enable = 120
+		complete_effect = {
+			dsa_que_win_two = yes
+			add_to_variable = { dsa_que_favors = 1 }
+			if = { limit = { check_variable = { dsa_que_favors > 2 } } add_stability = -0.05 }
+			else_if = { limit = { check_variable = { dsa_que_favors > 1 } } add_stability = -0.03 }
+			else = { add_stability = -0.02 }
+			log = "DSA-LOG [GetDateText] world [ROOT.GetTag] que_talk_to_the_waverers"
+		}
+		ai_will_do = {
+			base = 0
+			modifier = { add = 12 check_variable = { dsa_que_seats < 48 } }
+			modifier = { factor = 0 has_stability < 0.30 }
+		}
+	}
+	dsa_que_go_to_the_country = {
+		icon = generic_political_address
+		allowed = { original_tag = QUE }
+		visible = {
+			dsa_que_house_open = yes
+		}
+		available = {
+			date > 1936.4.1
+			has_war = no
+			NOT = { has_country_flag = dsa_que_house_voting }
+			NOT = { has_country_flag = dsa_que_election_called }
+		}
+		cost = 75
+		fire_only_once = no
+		days_re_enable = 1095
+		complete_effect = {
+			custom_effect_tooltip = dsa_que_tt_election
+			hidden_effect = {
+				set_country_flag = dsa_que_election_called
+				country_event = { id = dsa_que.11 days = 45 }
+			}
+			log = "DSA-LOG [GetDateText] world [ROOT.GetTag] que_go_to_the_country"
+		}
+		ai_will_do = {
+			base = 0
+			modifier = { add = 3 check_variable = { dsa_que_seats < 47 } has_country_flag = dsa_que_liberals_renewed }
+		}
+	}
+	dsa_que_hear_the_delegation = {
+		icon = generic_civil_support
+		allowed = { original_tag = QUE }
+		visible = {
+			dsa_que_house_open = yes NOT = { has_country_flag = dsa_que_women_vote }
+		}
+		available = {
+			date > 1936.3.24
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = dsa_que_tt_women_easier
+			hidden_effect = { set_country_flag = dsa_que_delegation_heard }
+			dsa_que_lose_one = yes
+			add_stability = 0.02
+			log = "DSA-LOG [GetDateText] world [ROOT.GetTag] que_hear_the_delegation"
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 dsa_que_knife_edge = yes }
+			modifier = { factor = 0 has_government = neutrality }
+		}
+	}
+}
+
+dsa_que_amends_category = {
+	dsa_que_take_off_the_locks = {
+		icon = generic_civil_support
+		allowed = { original_tag = QUE }
+		visible = {
+			OR = { has_idea = dsa_que_padlock_spirit has_idea = dsa_que_padlock_wider_spirit }
+		}
+		available = {
+			NOT = { has_government = fascism }
+		}
+		cost = 75
+		fire_only_once = no
+		days_re_enable = 365
+		complete_effect = {
+			if = { limit = { has_idea = dsa_que_padlock_spirit } remove_ideas = dsa_que_padlock_spirit }
+			if = { limit = { has_idea = dsa_que_padlock_wider_spirit } remove_ideas = dsa_que_padlock_wider_spirit }
+			dsa_que_lose_two = yes
+			add_stability = 0.03
+			log = "DSA-LOG [GetDateText] world [ROOT.GetTag] que_take_off_the_locks"
+		}
+		ai_will_do = {
+			base = 0
+			modifier = { add = 20 has_government = democratic }
+			modifier = { add = 1 has_government = neutrality has_stability < 0.35 }
+		}
+	}
+	dsa_que_settle_with_the_city = {
+		icon = generic_fundraising
+		allowed = { original_tag = QUE }
+		visible = {
+			has_idea = dsa_que_montreal_sinks_spirit
+		}
+		available = {
+			NOT = { has_government = fascism }
+		}
+		cost = 100
+		fire_only_once = yes
+		complete_effect = {
+			remove_ideas = dsa_que_montreal_sinks_spirit
+			add_ideas = dsa_que_montreal_settled_spirit
+			hidden_effect = { clr_country_flag = dsa_que_montreal_aggrieved }
+			log = "DSA-LOG [GetDateText] world [ROOT.GetTag] que_settle_with_the_city"
+		}
+		ai_will_do = {
+			base = 20
+		}
+	}
+	dsa_que_go_back_and_ask = {
+		icon = generic_political_discourse
+		allowed = { original_tag = QUE }
+		visible = {
+			has_idea = dsa_que_clay_belt_taken_spirit
+		}
+		available = {
+			NOT = { has_government = fascism }
+		}
+		cost = 100
+		fire_only_once = yes
+		complete_effect = {
+			remove_ideas = dsa_que_clay_belt_taken_spirit
+			add_ideas = dsa_que_clay_belt_spirit
+			dsa_que_lose_two = yes
+			log = "DSA-LOG [GetDateText] world [ROOT.GetTag] que_go_back_and_ask"
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 dsa_que_knife_edge = yes }
+		}
+	}
+	dsa_que_reopen_the_convention = {
+		icon = generic_political_address
+		allowed = { original_tag = QUE }
+		visible = {
+			has_idea = dsa_que_laurentie_narrow_spirit
+		}
+		available = {
+			OR = { has_government = democratic has_government = neutrality }
+		}
+		cost = 100
+		fire_only_once = yes
+		complete_effect = {
+			remove_ideas = dsa_que_laurentie_narrow_spirit
+			add_ideas = dsa_que_laurentie_open_spirit
+			dsa_que_lose_four = yes
+			hidden_effect = { clr_country_flag = dsa_que_montreal_aggrieved }
+			log = "DSA-LOG [GetDateText] world [ROOT.GetTag] que_reopen_the_convention"
+		}
+		ai_will_do = {
+			base = 4
+		}
+	}
+	dsa_que_undo_the_corporate_state = {
+		icon = generic_civil_support
+		allowed = { original_tag = QUE }
+		visible = {
+			OR = {
+				has_idea = dsa_que_corporate_state_spirit
+				has_idea = dsa_que_the_purge_spirit
+				has_idea = dsa_que_roman_friend_spirit
+				has_idea = dsa_que_closed_port_spirit
+			}
+		}
+		available = {
+			NOT = { has_government = fascism }
+		}
+		cost = 100
+		fire_only_once = no
+		days_re_enable = 365
+		complete_effect = {
+			if = { limit = { has_idea = dsa_que_corporate_state_spirit } remove_ideas = dsa_que_corporate_state_spirit }
+			if = { limit = { has_idea = dsa_que_the_purge_spirit } remove_ideas = dsa_que_the_purge_spirit }
+			if = { limit = { has_idea = dsa_que_roman_friend_spirit } remove_ideas = dsa_que_roman_friend_spirit }
+			if = { limit = { has_idea = dsa_que_closed_port_spirit } remove_ideas = dsa_que_closed_port_spirit }
+			add_stability = 0.05
+			log = "DSA-LOG [GetDateText] world [ROOT.GetTag] que_undo_the_corporate_state"
+		}
+		ai_will_do = {
+			base = 50
+		}
+	}
+	dsa_que_unlock_the_churches = {
+		icon = generic_civil_support
+		allowed = { original_tag = QUE }
+		visible = {
+			has_idea = dsa_que_war_on_the_pulpit_spirit
+		}
+		available = {
+			has_war = no
+		}
+		cost = 75
+		fire_only_once = yes
+		complete_effect = {
+			remove_ideas = dsa_que_war_on_the_pulpit_spirit
+			add_stability = 0.05
+			log = "DSA-LOG [GetDateText] world [ROOT.GetTag] que_unlock_the_churches"
+		}
+		ai_will_do = {
+			base = 20
+		}
+	}
+}
+
+dsa_que_neighbors_category = {
+	dsa_que_write_to_vermont = {
+		icon = generic_political_discourse
+		allowed = { original_tag = QUE }
+		visible = {
+			country_exists = VMT NOT = { has_country_flag = dsa_que_lake_settled }
+		}
+		available = {
+			NOT = { has_war_with = VMT }
+		}
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 365
+		complete_effect = {
+			VMT = { country_event = { id = dsa_que.50 days = 5 } }
+			log = "DSA-LOG [GetDateText] world [ROOT.GetTag] que_write_to_vermont"
+		}
+		ai_will_do = {
+			base = 4
+		}
+	}
+	dsa_que_the_ontario_contracts = {
+		icon = generic_electricity
+		allowed = { original_tag = QUE }
+		visible = {
+			country_exists = ONT NOT = { has_country_flag = dsa_que_contracts_renewed }
+		}
+		available = {
+			NOT = { has_war_with = ONT }
+		}
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 365
+		complete_effect = {
+			ONT = { country_event = { id = dsa_que.53 days = 5 } }
+			log = "DSA-LOG [GetDateText] world [ROOT.GetTag] que_the_ontario_contracts"
+		}
+		ai_will_do = {
+			base = 4
+		}
+	}
+	dsa_que_settle_the_labrador_line = {
+		icon = generic_civil_support
+		allowed = { original_tag = QUE }
+		visible = {
+			country_exists = NFL NOT = { has_country_flag = dsa_que_labrador_bought }
+		}
+		available = {
+			date > 1936.6.1 NOT = { has_completed_focus = dsa_que_the_labrador_offer }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			add_stability = -0.02
+			dsa_que_lose_one = yes
+			add_ideas = dsa_que_labrador_settled_spirit
+			hidden_effect = { set_country_flag = dsa_que_labrador_line_accepted }
+			NFL = { add_opinion_modifier = { target = QUE modifier = dsa_que_labrador_asked } }
+			log = "DSA-LOG [GetDateText] world [ROOT.GetTag] que_settle_the_labrador_line"
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 dsa_que_knife_edge = yes }
+		}
+	}
+}
+
 dsa_ca_confederation_category = {
 	dsa_ca_ask_for_a_loan = {
 		icon = generic_fundraising
