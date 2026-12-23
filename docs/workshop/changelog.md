@@ -14,6 +14,8 @@ Paste the newest entry into the Workshop change notes box when uploading.
   training, relief, building, farms, police and envoys. Some move a movement.
 - Proclaim a nation by conquest. Hold three fifths of a league's home regions and you can take its name without asking
   anyone. It is slower than federating by consent, there is more unrest, and each region has to be won over before it is a core.
+- Washington can Call a Convention of the States. Once the Union is restored it asks up to three states at a time to come
+  back in, Member States first, and each decides for itself. A Union that grows large worries the states outside it.
 - The Civil Rights movement grows and makes demands: the vote in twelve states, an end to segregation laws in the border states and Washington, work and equal service elsewhere.
   Grant it, refuse it or suppress it, and live with the answer.
 
