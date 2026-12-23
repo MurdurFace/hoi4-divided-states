@@ -1,7 +1,7 @@
 # Canada on the map
 
-Status: **checked against the base game files (1.20) and built on `dev/1.2` on 22 December 2026; not yet run in the game**
-([how to try it](../testing_1_2_map.md)). The cut made 23 new regions, 1221 to 1243, in `data/splits.toml`; the countries are in `data/canada.toml`.
+Status: **checked against the base game files (1.20) and built on `dev/1.2` and run in the game to February 1937, on 22 December 2026**
+([the test](../testing_1_2_map.md)). The cut made 23 new regions, 1221 to 1243, in `data/splits.toml`; the countries are in `data/canada.toml`.
 The plan below is kept as it was written. Two things differ from it: Regina is map province 12663, not the 12603 of the base game's order of battle, and
 the regional populations of Manitoba, Alberta, British Columbia, Newfoundland and northern Quebec are estimates, marked so in the file. This page answers one question for
 [canada.md](canada.md): does the map have a piece for each province, breakaway and free city? City pieces marked "read from the
