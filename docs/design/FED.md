@@ -40,7 +40,8 @@ no longer recognises:
 ### Military
 - **Real, from the Maryland dossier:** the District's National Guard answered to the President, not a governor,
   and was under an acting commander, Col. John W. Oehmann. Fort Washington held a battalion of the 12th Infantry.
-- Start with 2 weak divisions: a Guard brigade and the War Department's headquarters troops.
+- Start with 2 weak units at 60% equipment (data/guard.toml): the District Guard, three battalions, and the 12th Infantry
+  from Fort Washington, two. Until 1.1 they were two six-battalion divisions at 80%, more than Maryland had.
 - Bolling Field and the Naval Gun Factory at the Navy Yard **(unverified)** give tiny air and naval research
   footholds that no other state has.
 
