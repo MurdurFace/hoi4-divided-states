@@ -1,0 +1,292 @@
+# Ontario's own rule, Carrying Confederation (docs/design/ONT_tree.md section 2). Built by tools/pacific.py, which explains the
+# format. Events are in data/events/ONT.toml, spirits in data/ideas/ONT.toml, and tooltips and opinions in data/focus/ONT.toml.
+#
+# At the end of each quarter event dsa_ont.1 asks whether Ontario remits, sends half and bargains, or withholds. The answer
+# stands until the next one. What fills Ottawa's vault is still the monthly effect on CAN in data/world/canada.toml ($2 million a
+# month); it stops while dsa_ont_withholds is set, and half a cheque takes back $3 million at once.
+#
+# On ONT:  dsa_ont_month      months since the last cheque
+#          dsa_ont_withheld   quarters withheld in a row; from the fifth the home market is lost
+#          dsa_ont_bargained  quarters bargained over in a row; Ottawa grows harder to move
+#          flags dsa_ont_withholds (read by canada.toml), dsa_ont_share_open (the question is live), dsa_ont_standing_order,
+#          dsa_ont_pays_bills, dsa_ont_bargains, dsa_ont_keeps_tax (the three answers in the tree),
+#          dsa_ont_asks_power, _mines and _relief (what the half cheque asks for)
+
+[[startup]]
+effect = """
+ONT = {
+	set_country_flag = dsa_ont_share_open
+	set_variable = { dsa_ont_month = 0 }
+	set_variable = { dsa_ont_withheld = 0 }
+	set_variable = { dsa_ont_bargained = 0 }
+}
+"""
+
+[[monthly]]
+tag = "ONT"
+effect = """
+if = {
+	limit = { is_subject_of = CAN }
+	if = {
+		limit = { NOT = { has_country_flag = dsa_ont_share_open } }
+		# Back in Confederation: the question opens again, with a cheque.
+		set_country_flag = dsa_ont_share_open
+		if = { limit = { has_idea = dsa_ont_outside_the_tariff_spirit } remove_ideas = dsa_ont_outside_the_tariff_spirit }
+		set_variable = { dsa_ont_month = 0 }
+		dsa_ont_remit = yes
+	}
+	add_to_variable = { dsa_ont_month = 1 }
+	if = {
+		limit = { check_variable = { dsa_ont_month > 2 } }
+		set_variable = { dsa_ont_month = 0 }
+		if = {
+			limit = { has_country_flag = dsa_ont_standing_order has_country_flag = dsa_ont_withholds }
+			dsa_ont_withhold = yes
+		}
+		else_if = {
+			limit = { has_country_flag = dsa_ont_standing_order }
+			dsa_ont_remit = yes
+		}
+		else = { country_event = { id = dsa_ont.1 } }
+	}
+}
+else_if = {
+	limit = { has_country_flag = dsa_ont_share_open }
+	# Outside Confederation there is no cheque to write, and no tariff to sell behind.
+	dsa_ont_clear_share = yes
+	clr_country_flag = dsa_ont_share_open
+	clr_country_flag = dsa_ont_withholds
+	clr_country_flag = dsa_ont_standing_order
+	set_variable = { dsa_ont_withheld = 0 }
+	set_variable = { dsa_ont_bargained = 0 }
+	if = {
+		limit = { NOT = { has_completed_focus = dsa_ont_new_customers } }
+		add_ideas = dsa_ont_outside_the_tariff_spirit
+	}
+	if = { limit = { country_exists = CAN } country_event = { id = dsa_ont.38 days = 5 } }
+}
+"""
+
+# ------------------------------------------------------------------------- the three answers ----
+
+[[effect]]
+id = "dsa_ont_clear_share"
+body = """
+if = { limit = { has_idea = dsa_ont_remitting_spirit } remove_ideas = dsa_ont_remitting_spirit }
+if = { limit = { has_idea = dsa_ont_paymaster_spirit } remove_ideas = dsa_ont_paymaster_spirit }
+if = { limit = { has_idea = dsa_ont_half_share_spirit } remove_ideas = dsa_ont_half_share_spirit }
+if = { limit = { has_idea = dsa_ont_withholding_spirit } remove_ideas = dsa_ont_withholding_spirit }
+if = { limit = { has_idea = dsa_ont_no_customers_spirit } remove_ideas = dsa_ont_no_customers_spirit }
+"""
+
+[[effect]]
+id = "dsa_ont_remit"
+body = """
+custom_effect_tooltip = dsa_ont_tt_remit
+hidden_effect = {
+	dsa_ont_clear_share = yes
+	clr_country_flag = dsa_ont_withholds
+	set_variable = { dsa_ont_withheld = 0 }
+	set_variable = { dsa_ont_bargained = 0 }
+}
+if = {
+	limit = { has_country_flag = dsa_ont_pays_bills }
+	add_ideas = dsa_ont_paymaster_spirit
+}
+else = { add_ideas = dsa_ont_remitting_spirit }
+if = {
+	limit = { check_variable = { dsa_ca_standing < 60 } }
+	dsa_ca_raise_standing = yes
+}
+hidden_effect = {
+	CAN = { add_stability = 0.01 }
+	every_other_country = {
+		limit = { dsa_ca_founding_province = yes is_subject_of = CAN }
+		add_opinion_modifier = { target = ONT modifier = dsa_ont_paid_its_share }
+	}
+	log = "DSA-LOG [GetDateText] world [ROOT.GetTag] ont remits"
+}
+"""
+
+[[effect]]
+id = "dsa_ont_send_half"
+body = """
+custom_effect_tooltip = dsa_ont_tt_half
+hidden_effect = {
+	dsa_ont_clear_share = yes
+	clr_country_flag = dsa_ont_withholds
+	set_variable = { dsa_ont_withheld = 0 }
+	add_to_variable = { dsa_ont_bargained = 1 }
+}
+add_ideas = dsa_ont_half_share_spirit
+hidden_effect = {
+	CAN = {
+		subtract_from_variable = { dsa_ca_gold = 3 }
+		clamp_variable = { var = dsa_ca_gold min = 0 max = 400 }
+		country_event = { id = dsa_ont.3 days = 2 }
+	}
+	if = {
+		limit = { check_variable = { dsa_ont_bargained > 1 } }
+		every_other_country = {
+			limit = { dsa_ca_founding_province = yes is_subject_of = CAN }
+			add_opinion_modifier = { target = ONT modifier = dsa_ont_drives_a_bargain }
+		}
+	}
+	log = "DSA-LOG [GetDateText] world [ROOT.GetTag] ont bargains"
+}
+"""
+
+[[effect]]
+id = "dsa_ont_withhold"
+body = """
+custom_effect_tooltip = dsa_ont_tt_withhold
+hidden_effect = {
+	dsa_ont_clear_share = yes
+	set_country_flag = dsa_ont_withholds
+	add_to_variable = { dsa_ont_withheld = 1 }
+	set_variable = { dsa_ont_bargained = 0 }
+}
+if = {
+	limit = { check_variable = { dsa_ont_withheld > 4 } NOT = { has_completed_focus = dsa_ont_new_customers } }
+	add_ideas = dsa_ont_no_customers_spirit
+}
+else = { add_ideas = dsa_ont_withholding_spirit }
+dsa_ca_lower_standing = yes
+hidden_effect = {
+	CAN = { add_stability = -0.02 }
+	# The cheque that Ottawa cannot now send on: one province a quarter finds out whose money it was.
+	random_other_country = {
+		limit = { dsa_ca_founding_province = yes is_subject_of = CAN check_variable = { dsa_ca_standing > 9 } }
+		dsa_ca_lower_standing = yes
+		add_opinion_modifier = { target = ONT modifier = dsa_ont_kept_the_money }
+	}
+	if = {
+		limit = { check_variable = { dsa_ont_withheld < 2 } }
+		CAN = { country_event = { id = dsa_ont.6 days = 3 } }
+	}
+	if = {
+		limit = { check_variable = { dsa_ont_withheld > 4 } check_variable = { dsa_ont_withheld < 6 } NOT = { has_completed_focus = dsa_ont_new_customers } }
+		country_event = { id = dsa_ont.7 days = 7 }
+	}
+	log = "DSA-LOG [GetDateText] world [ROOT.GetTag] ont withholds"
+}
+"""
+
+# ------------------------------------------------------------------------- the power contracts ----
+
+# Either end of the quarrel over the Quebec contracts: a settlement, from whichever side it comes.
+[[effect]]
+id = "dsa_ont_settle_power"
+body = """
+if = { limit = { has_idea = dsa_ont_void_contracts_spirit } remove_ideas = dsa_ont_void_contracts_spirit }
+if = { limit = { has_idea = dsa_ont_niagara_alone_spirit } remove_ideas = dsa_ont_niagara_alone_spirit }
+if = { limit = { NOT = { has_idea = dsa_ont_contracts_settled_spirit } } add_ideas = dsa_ont_contracts_settled_spirit }
+"""
+
+# April 1937: the two ministers who would not go along are out of the cabinet.
+[[effect]]
+id = "dsa_ont_dismiss_croll_and_roebuck"
+body = """
+if = {
+	limit = { NOT = { has_country_flag = dsa_ont_croll_gone } }
+	set_country_flag = dsa_ont_croll_gone
+	retire_character = dsa_ont_david_croll
+	retire_character = dsa_ont_arthur_roebuck
+}
+"""
+
+# ------------------------------------------------------------------------- decisions ----
+
+[[category]]
+id = "dsa_ont_share_category"
+tag = "ONT"
+name = "Carrying Confederation"
+desc = "More than half of the federal income tax is collected in Ontario. At the end of every quarter the Treasurer asks what to do with it: §Gremit§! it, send half and §Ybargain§!, or §Rwithhold§! it. The Bank of Canada holds §Y$[?CAN.dsa_ca_gold|0] million§!, and our cheques keep it there. Quarters withheld in a row: §Y[?dsa_ont_withheld|0]§!. After four of them the other provinces start buying elsewhere."
+icon = "GFX_decision_category_generic_economy"
+
+[[decision]]
+category = "dsa_ont_share_category"
+id = "dsa_ont_give_a_standing_instruction"
+name = "A Standing Instruction"
+desc = "Tell the Treasurer to do the same again every quarter and stop asking. He will remit in full, or withhold, as he did last time. A half cheque counts as an instruction to remit, since nobody can bargain by standing order."
+icon = "generic_political_discourse"
+cost = 15
+cooldown = 30
+visible = "is_subject_of = CAN NOT = { has_country_flag = dsa_ont_standing_order }"
+effect = "set_country_flag = dsa_ont_standing_order\ncustom_effect_tooltip = dsa_ont_tt_standing_order"
+ai = "base = 0"
+
+[[decision]]
+category = "dsa_ont_share_category"
+id = "dsa_ont_withdraw_the_instruction"
+name = "Ask Me Every Quarter"
+desc = "The Treasurer will come up the stairs again on the last day of the quarter, with the cheque in one hand and a pen in the other."
+icon = "generic_political_discourse"
+cost = 0
+cooldown = 30
+visible = "has_country_flag = dsa_ont_standing_order"
+effect = "clr_country_flag = dsa_ont_standing_order\ncustom_effect_tooltip = dsa_ont_tt_no_standing_order"
+ai = "base = 0"
+
+[[decision]]
+category = "dsa_ont_share_category"
+id = "dsa_ont_carry_a_neighbor"
+name = "Carry a Neighbor Through the Winter"
+desc = "One of the other provinces cannot make its relief payments, and Ottawa has nothing to spare. Send a second cheque with that province's name on it, and do not make a speech."
+icon = "generic_welfare"
+cost = 50
+cooldown = 365
+visible = "is_subject_of = CAN"
+available = """
+NOT = { has_country_flag = dsa_ont_withholds }
+any_other_country = { dsa_ca_founding_province = yes is_subject_of = CAN check_variable = { dsa_ca_standing < 40 } }
+"""
+effect = """
+custom_effect_tooltip = dsa_ont_tt_carry
+hidden_effect = {
+	random_other_country = {
+		limit = { dsa_ca_founding_province = yes is_subject_of = CAN check_variable = { dsa_ca_standing < 40 } }
+		dsa_ca_raise_standing = yes
+		add_opinion_modifier = { target = ONT modifier = dsa_ont_carried_us }
+		country_event = { id = dsa_ont.8 days = 2 }
+	}
+}
+add_timed_idea = { idea = dsa_ont_second_cheque_spirit days = 180 }
+"""
+ai = """
+base = 0
+modifier = { add = 4 has_country_flag = dsa_ont_pays_bills }
+"""
+
+[[category]]
+id = "dsa_ont_power_category"
+tag = "ONT"
+name = "The Power Question"
+desc = "Hydro sells current to the towns at cost, and people here speak of it as other places speak of a church. In April 1935 the legislature declared the contracts with four Quebec power companies void. That was cheap when the factories were shut. They are opening again."
+icon = "GFX_decision_category_generic_industry"
+
+[[decision]]
+category = "dsa_ont_power_category"
+id = "dsa_ont_buy_a_winters_current"
+name = "Buy a Winter's Current"
+desc = "The peak comes at five o'clock on a December afternoon, and Niagara cannot carry it alone. Quebec has water to spare and a long memory. Ask for one winter, with no contract and no apology."
+icon = "generic_electricity"
+cost = 35
+cooldown = 365
+visible = "country_exists = QUE OR = { has_idea = dsa_ont_void_contracts_spirit has_idea = dsa_ont_niagara_alone_spirit }"
+available = "NOT = { has_war_with = QUE }"
+effect = "QUE = { country_event = { id = dsa_ont.40 days = 4 } }"
+ai = "base = 4"
+
+[[decision]]
+category = "dsa_ont_power_category"
+id = "dsa_ont_sell_the_night_load"
+name = "Sell the Night Load to Buffalo"
+desc = "Between midnight and six the falls run whether anyone is awake or not. The mills across the river work a night shift, and would pay for what we throw away."
+icon = "generic_electricity"
+cost = 35
+cooldown = 365
+visible = "country_exists = NYK has_completed_focus = dsa_ont_power_but_no_canal"
+available = "NOT = { has_war_with = NYK }"
+effect = "NYK = { country_event = { id = dsa_ont.42 days = 4 } }"
+ai = "base = 5"

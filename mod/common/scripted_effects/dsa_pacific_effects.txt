@@ -11,6 +11,116 @@ dsa_find_voices = {
 	else = { 371 = { controller = { if = { limit = { dsa_is_state_nation = yes } save_global_event_target_as = dsa_gulf_voice } } } }
 }
 
+dsa_ont_clear_share = {
+	if = { limit = { has_idea = dsa_ont_remitting_spirit } remove_ideas = dsa_ont_remitting_spirit }
+	if = { limit = { has_idea = dsa_ont_paymaster_spirit } remove_ideas = dsa_ont_paymaster_spirit }
+	if = { limit = { has_idea = dsa_ont_half_share_spirit } remove_ideas = dsa_ont_half_share_spirit }
+	if = { limit = { has_idea = dsa_ont_withholding_spirit } remove_ideas = dsa_ont_withholding_spirit }
+	if = { limit = { has_idea = dsa_ont_no_customers_spirit } remove_ideas = dsa_ont_no_customers_spirit }
+}
+
+dsa_ont_remit = {
+	custom_effect_tooltip = dsa_ont_tt_remit
+	hidden_effect = {
+		dsa_ont_clear_share = yes
+		clr_country_flag = dsa_ont_withholds
+		set_variable = { dsa_ont_withheld = 0 }
+		set_variable = { dsa_ont_bargained = 0 }
+	}
+	if = {
+		limit = { has_country_flag = dsa_ont_pays_bills }
+		add_ideas = dsa_ont_paymaster_spirit
+	}
+	else = { add_ideas = dsa_ont_remitting_spirit }
+	if = {
+		limit = { check_variable = { dsa_ca_standing < 60 } }
+		dsa_ca_raise_standing = yes
+	}
+	hidden_effect = {
+		CAN = { add_stability = 0.01 }
+		every_other_country = {
+			limit = { dsa_ca_founding_province = yes is_subject_of = CAN }
+			add_opinion_modifier = { target = ONT modifier = dsa_ont_paid_its_share }
+		}
+		log = "DSA-LOG [GetDateText] world [ROOT.GetTag] ont remits"
+	}
+}
+
+dsa_ont_send_half = {
+	custom_effect_tooltip = dsa_ont_tt_half
+	hidden_effect = {
+		dsa_ont_clear_share = yes
+		clr_country_flag = dsa_ont_withholds
+		set_variable = { dsa_ont_withheld = 0 }
+		add_to_variable = { dsa_ont_bargained = 1 }
+	}
+	add_ideas = dsa_ont_half_share_spirit
+	hidden_effect = {
+		CAN = {
+			subtract_from_variable = { dsa_ca_gold = 3 }
+			clamp_variable = { var = dsa_ca_gold min = 0 max = 400 }
+			country_event = { id = dsa_ont.3 days = 2 }
+		}
+		if = {
+			limit = { check_variable = { dsa_ont_bargained > 1 } }
+			every_other_country = {
+				limit = { dsa_ca_founding_province = yes is_subject_of = CAN }
+				add_opinion_modifier = { target = ONT modifier = dsa_ont_drives_a_bargain }
+			}
+		}
+		log = "DSA-LOG [GetDateText] world [ROOT.GetTag] ont bargains"
+	}
+}
+
+dsa_ont_withhold = {
+	custom_effect_tooltip = dsa_ont_tt_withhold
+	hidden_effect = {
+		dsa_ont_clear_share = yes
+		set_country_flag = dsa_ont_withholds
+		add_to_variable = { dsa_ont_withheld = 1 }
+		set_variable = { dsa_ont_bargained = 0 }
+	}
+	if = {
+		limit = { check_variable = { dsa_ont_withheld > 4 } NOT = { has_completed_focus = dsa_ont_new_customers } }
+		add_ideas = dsa_ont_no_customers_spirit
+	}
+	else = { add_ideas = dsa_ont_withholding_spirit }
+	dsa_ca_lower_standing = yes
+	hidden_effect = {
+		CAN = { add_stability = -0.02 }
+		# The cheque that Ottawa cannot now send on: one province a quarter finds out whose money it was.
+		random_other_country = {
+			limit = { dsa_ca_founding_province = yes is_subject_of = CAN check_variable = { dsa_ca_standing > 9 } }
+			dsa_ca_lower_standing = yes
+			add_opinion_modifier = { target = ONT modifier = dsa_ont_kept_the_money }
+		}
+		if = {
+			limit = { check_variable = { dsa_ont_withheld < 2 } }
+			CAN = { country_event = { id = dsa_ont.6 days = 3 } }
+		}
+		if = {
+			limit = { check_variable = { dsa_ont_withheld > 4 } check_variable = { dsa_ont_withheld < 6 } NOT = { has_completed_focus = dsa_ont_new_customers } }
+			country_event = { id = dsa_ont.7 days = 7 }
+		}
+		log = "DSA-LOG [GetDateText] world [ROOT.GetTag] ont withholds"
+	}
+}
+
+dsa_ont_settle_power = {
+	if = { limit = { has_idea = dsa_ont_void_contracts_spirit } remove_ideas = dsa_ont_void_contracts_spirit }
+	if = { limit = { has_idea = dsa_ont_niagara_alone_spirit } remove_ideas = dsa_ont_niagara_alone_spirit }
+	if = { limit = { NOT = { has_idea = dsa_ont_contracts_settled_spirit } } add_ideas = dsa_ont_contracts_settled_spirit }
+}
+
+dsa_ont_dismiss_croll_and_roebuck = {
+	if = {
+		limit = { NOT = { has_country_flag = dsa_ont_croll_gone } }
+		set_country_flag = dsa_ont_croll_gone
+		retire_character = dsa_ont_david_croll
+		retire_character = dsa_ont_arthur_roebuck
+	}
+}
+
 dsa_ca_raise_standing = {
 	custom_effect_tooltip = dsa_ca_tt_standing_up
 	hidden_effect = {
