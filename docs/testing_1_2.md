@@ -17,7 +17,7 @@ Start a new game on 1 January 1936 as Ontario. A crash while loading, or on the 
 
 ## Run 2: observer, to January 1945, about 30 minutes
 
-New game, not Ironman, monthly autosaves, then `observe` in the console, speed 5. It is recorded and scored as before.
+New game, not Ironman, monthly autosaves, then `observe` in the console, speed 5. It is recorded and scored as before; the scorer also judges the leaving, the new terms and the trees of the provinces.
 
 | Look at | Target |
 | --- | --- |
