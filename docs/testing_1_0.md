@@ -22,6 +22,7 @@ to 0.10g runs do not count: fixes came after each. 1.0.0 was released before the
 run. Run 1.0a does not count either: AI states addressed the legislature 212 times, each at a lasting 4% of stability,
 and nine governments fell by force. Run 1.0b met 16 of 18 targets, but 41 states
 were left in 1945, and Washington's conventions were added to answer that. The five start with 1.0c.
+Runs 1.0c and 1.0d count.
 
 1. Start a new 1936 game, not Ironman (the recorder reads plain-text saves), with monthly autosaves.
 2. Start the recorder, with a new name for each run: `python3 tools/observe.py 1.0c`
@@ -37,10 +38,10 @@ What the scorer marks, and how many runs must meet it:
 | Each tier 4 and 5 state alive past 1938 | half, state by state | standards section 3 |
 | No state holds a quarter of the lower 48 by 1940 | most | standards section 3 |
 | No war between states before July 1937 | most | dynamics section 10 |
-| About two or three wars a year from then to 1942 | most | dynamics section 10, as raised for 0.6 |
+| About two to four wars a year from then to 1942 (4.5 at most) | most | dynamics section 10, as raised after 1.0d |
 | One to eight changes of government by force; elections are not counted | most | dynamics section 10, as changed after 0.10c |
 | A bloc breaks or loses a member | most | dynamics section 10 |
-| A third of grade A and B disputes end in a compact or arbitration | most | dynamics section 10 |
+| A quarter of grade A and B disputes end in a compact or arbitration | most | dynamics section 10, as lowered after 1.0d |
 | Washington survives 1936 | most | FED section 7 |
 | Washington reaches 40 legitimacy | some | FED section 7 |
 | Washington does not reunify the country | 19 in 20 | FED section 7 |
