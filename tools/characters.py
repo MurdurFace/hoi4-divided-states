@@ -7,10 +7,11 @@ starting ruling party (if so, that character replaces nations.toml's create_coun
 Each [[character]] has:
   id          unique id, <prefix>_<tag>_<name>
   name        the name shown in game
-  portrait    optional sprite name; without one a commander or an advisor gets a generic one, and a leader the game's own (portrait_small optional)
+  portrait    optional sprite name; without one a character gets one of the game's generic pictures (portrait_small optional)
               an advisor may give portrait_small alone, for one of the game's own pictures
   look        whose generic picture an advisor without one gets, when it is not a white man in a suit (or in uniform, for a chief
-              of staff or the high command): see LOOKS. From the source, never guessed from a name
+              of staff or the high command): see LOOKS. From the source, never guessed from a name. A leader without
+              a portrait uses it too, and "group" is for a leader that is a council or an organisation
   recruit     false if the character arrives later: it is then recruited at start with no role (the game recruits only
               in history files), and a focus or event runs <id>_arrives = yes to give it its roles, then promotes
               a leader with promote_character (default: recruited at start with its roles)
@@ -58,6 +59,36 @@ LOOKS = {
 }
 
 
+# And its generic civilians, for a leader without a photograph: left alone, the game gives some of them a European officer.
+MEN = [f"GFX_portrait_generic_europe_male_{i}" for i in ("01", "02", "03", "04", "05", "06", "08", "09", "10", "12", "14", "15")]
+SOUTH_MEN = [f"GFX_portrait_generic_southamerica_male_{i}" for i in ("05", "06")]
+LEADERS = {
+    "woman": [f"GFX_portrait_generic_europe_female_{i}" for i in ("13", "16")],
+    "black": [f"GFX_portrait_generic_africa_male_{i}" for i in ("01", "03", "05")],
+    "latin": SOUTH_MEN, "native": SOUTH_MEN,
+    "group": ["GFX_portrait_south_america_generic_leader_1"],   # a man in a hat whose face cannot be seen
+}
+KINDS = {*LOOKS, *LEADERS, "officer", "civilian"}
+
+
+def least_used(c, tag: str, name: str, fits: list[str]) -> str:
+    """The picture this country has used least, and among those one chosen by the name, so that it stays the same from one
+    build to the next."""
+    used = c.__dict__.setdefault("generic_faces", {}).setdefault(tag, {})
+    turn = sum(map(ord, name)) % len(fits)
+    face = min(fits[turn:] + fits[:turn], key=lambda x: used.get(x, 0))
+    used[face] = used.get(face, 0) + 1
+    return face
+
+
+def leader_portrait(c, ch: dict, tag: str, where: str) -> str:
+    """The line for the leader's picture of somebody who has no photograph of ours."""
+    face = least_used(c, tag, ch["name"], LEADERS.get(ch.get("look"), MEN))
+    if c.refs.gfx and face not in c.refs.gfx:
+        c.errors.append(f"{where}: {ch['id']} portrait {face} does not exist")
+    return f"\t\t\tcivilian = {{ large = {face} }}"
+
+
 def advisor_faces(ch: dict, canadian: bool) -> list[str]:
     """The generic pictures that would do for this advisor."""
     look, slot, home = ch.get("look"), ch["advisor"]["slot"], "ENG" if canadian else "USA"
@@ -74,19 +105,11 @@ def advisor_faces(ch: dict, canadian: bool) -> list[str]:
 
 def advisor_portrait(c, ch: dict, tag: str, canadian: bool, where: str) -> list[str]:
     """The portraits block of an advisor who has no photograph of ours."""
-    small, look = ch.get("portrait_small"), ch.get("look")
-    if look and look not in {*LOOKS, "officer", "civilian"}:
-        c.errors.append(f"{where}: {ch['id']} look '{look}' is not one of {sorted({*LOOKS, 'officer', 'civilian'})}")
-    if not small:
-        used = c.__dict__.setdefault("advisor_cards", {}).setdefault(tag, {})
-        fits = advisor_faces(ch, canadian)
-        # The least used in this country, and among those by the name, so that it stays the same from one build to the next.
-        turn = sum(map(ord, ch["name"])) % len(fits)
-        small = min(fits[turn:] + fits[:turn], key=lambda x: used.get(x, 0))
-        used[small] = used.get(small, 0) + 1
+    small = ch.get("portrait_small") or least_used(c, tag, ch["name"], advisor_faces(ch, canadian))
     if c.refs.gfx and small not in c.refs.gfx:
         c.errors.append(f"{where}: {ch['id']} portrait {small} does not exist")
-    return ["\t\tportraits = {", f"\t\t\tarmy = {{ small = {small} }}", "\t\t}"]
+    leader = [leader_portrait(c, ch, tag, where)] if "leader" in ch else []
+    return ["\t\tportraits = {", *leader, f"\t\t\tarmy = {{ small = {small} }}", "\t\t}"]
 
 
 SLOTS = {"political_advisor", "army_chief", "navy_chief", "air_chief", "high_command", "theorist"}
@@ -154,6 +177,8 @@ def build(c) -> None:
             lines = [f"\t{cid} = {{", f"\t\tname = {cid}"]
             c.loc.append(f' {cid}: "{ch["name"]}"')
             pic = ch.get("portrait")
+            if ch.get("look") and ch["look"] not in KINDS:
+                c.errors.append(f"{where}: {cid} look '{ch['look']}' is not one of {sorted(KINDS)}")
             if pic:
                 if pic not in c.refs.gfx and not pic.startswith(f"GFX_portrait_{c.prefix}_"):
                     c.errors.append(f"{where}: {cid} portrait {pic} does not exist")
@@ -178,10 +203,13 @@ def build(c) -> None:
                 for sprite in (pic, f"{pic}_small"):
                     if c.refs.gfx and sprite not in c.refs.gfx:
                         c.errors.append(f"{where}: {cid} portrait {sprite} does not exist")
-                lines += ["\t\tportraits = {", f"\t\t\tarmy = {{ large = {pic} small = {pic}_small }}",
+                lines += ["\t\tportraits = {", *([f"\t\t\tcivilian = {{ large = {pic} }}"] if "leader" in ch else []),
+                          f"\t\t\tarmy = {{ large = {pic} small = {pic}_small }}",
                           f"\t\t\tnavy = {{ large = {pic} small = {pic}_small }}", "\t\t}"]
             elif "advisor" in ch:
                 lines += advisor_portrait(c, ch, tag, tag in canadian, where)
+            else:
+                lines += ["\t\tportraits = {", leader_portrait(c, ch, tag, where), "\t\t}"]
             later = not ch.get("recruit", True)
             arrive = []   # for a character who arrives later: the effect lines that give it its roles
             roles = [r for r in ("leader", "advisor", "general", "admiral") if r in ch]

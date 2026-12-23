@@ -481,6 +481,8 @@ def main() -> None:
     bookmark, words = start_screen.build(script, prefix, settings["mod_name"])
     emit(f"common/bookmarks/{prefix}_bookmark.txt", bookmark)
     loc += words
+    gui = "interface/frontendgamesetupview.gui"
+    emit(gui, start_screen.window((game / gui).read_bytes().decode("utf-8-sig").replace("\r\n", "\n")))
     emit(f"localisation/english/{prefix}_l_english.yml", "l_english:\n" + "\n".join(loc) + "\n", bom=True)
 
     # Readable words for the flags and numbers that requirements show (data/requirements.toml).
