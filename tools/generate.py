@@ -22,6 +22,7 @@ import guard  # noqa: E402
 import requirements  # noqa: E402
 import secessions  # noqa: E402
 import splits  # noqa: E402
+import start_screen  # noqa: E402
 from common import (  # noqa: E402
     DATA, IDEOLOGIES, MANIFEST, MOD, ROOT, VANILLA_TAGS,
     enabled_nations, game_dir, load_table, read_vanilla_tags, state_files,
@@ -342,8 +343,7 @@ def main() -> None:
     if built.errors:
         raise SystemExit("Content problems:\n  " + "\n  ".join(built.errors))
 
-    tag_lines, loc, bookmark_entries = [], [], []
-    any_featured = any(n.get("featured") for n in nations.values())
+    tag_lines, loc = [], []
 
     for tag, n in nations.items():
         name = n["name"]
@@ -431,8 +431,7 @@ def main() -> None:
         for ideo in IDEOLOGIES:
             full = n["names"][ideo].format(name=name)
             loc += [f' {tag}_{ideo}: "{full}"', f' {tag}_{ideo}_DEF: "the {full}"', f' {tag}_{ideo}_ADJ: "{adj}"']
-        loc += [f' {tag}: "{name}"', f' {tag}_DEF: "{name}"', f' {tag}_ADJ: "{adj}"',
-                f' {tag}_{prefix.upper()}_BOOKMARK_DESC: "{name} stands alone. The Union is gone, and every former state must find its own way."']
+        loc += [f' {tag}: "{name}"', f' {tag}_DEF: "{name}"', f' {tag}_ADJ: "{adj}"']
 
         # Flags: the 1936 flag from assets/flags/ (tools/import_flags.py); a nation with no flag on record draws its
         # `flag` design (as data/secessions.toml does, tools/secessions.py); otherwise a placeholder.
@@ -440,13 +439,6 @@ def main() -> None:
             art = ROOT / "assets" / "flags" / sub / f"{tag}.tga"
             pixel = secessions.flag_pixel(n["flag"], w / h) if n.get("flag") else placeholder_flag(n["color"])
             emit(f"gfx/flags/{sub}{tag}.tga", art.read_bytes() if art.exists() else tga(w, h, pixel))
-
-        if any_featured and not n.get("featured"):
-            continue  # still playable by clicking it on the map
-        bookmark_entries.append(
-            f'\t\t"{tag}" = {{\n\t\t\thistory = "{tag}_{prefix.upper()}_BOOKMARK_DESC"\n'
-            f"\t\t\tideology = {n['ruling_party']}\n\t\t\tideas = {{ }}\n\t\t\tfocuses = {{ }}\n\t\t}}\n"
-        )
 
     # Name lists for generated generals and advisors. Every new nation borrows the base game's American list
     # for now; per-state lists from the research dossiers can replace it later.
@@ -478,28 +470,17 @@ def main() -> None:
     if tag_lines:
         emit(f"common/country_tags/{prefix}_countries.txt", "\n".join(tag_lines) + "\n")
 
-    first = next(t for t, n in nations.items() if n.get("featured") or not any_featured)
-    key = prefix.upper()
-    emit(f"common/bookmarks/{prefix}_bookmark.txt", (
-        "bookmarks = {\n\tbookmark = {\n"
-        f'\t\tname = "{key}_BOOKMARK_NAME"\n\t\tdesc = "{key}_BOOKMARK_DESC"\n'
-        '\t\tdate = 1936.1.1.12\n\t\tpicture = "GFX_select_date_1936"\n\t\tdefault = yes\n'
-        f'\t\tdefault_country = "{first}"\n\n'
-        + "".join(bookmark_entries)
-        + f'\t\t"---" = {{\n\t\t\thistory = "{key}_BOOKMARK_OTHER_DESC"\n\t\t}}\n\n'
-        "\t\teffect = {\n\t\t\trandomize_weather = 22345\n\t\t}\n\t}\n}\n"
-    ))
     # The base game's own start dates list the USA, which no longer exists. Replace their files with empty ones
     # so only this mod's start date is offered.
     for f in (game / "common" / "bookmarks").glob("*.txt"):
         emit(f"common/bookmarks/{f.name}",
              f"# Emptied by {settings['mod_name']}: the base game's start dates list the USA, which no longer exists.\n")
 
-    loc += [
-        f' {key}_BOOKMARK_NAME: "{settings["mod_name"]}"',
-        f' {key}_BOOKMARK_DESC: "The Depression broke the Union. In 1936 every state is a nation of its own."',
-        f' {key}_BOOKMARK_OTHER_DESC: "Pick any state from the map."',
-    ]
+    # The country selection screen (data/start_screen.toml).
+    script = {p.relative_to(MOD).as_posix(): d.decode("utf-8-sig") for p, d in pending.items() if p.suffix == ".txt"}
+    bookmark, words = start_screen.build(script, prefix, settings["mod_name"])
+    emit(f"common/bookmarks/{prefix}_bookmark.txt", bookmark)
+    loc += words
     emit(f"localisation/english/{prefix}_l_english.yml", "l_english:\n" + "\n".join(loc) + "\n", bom=True)
 
     # Readable words for the flags and numbers that requirements show (data/requirements.toml).
