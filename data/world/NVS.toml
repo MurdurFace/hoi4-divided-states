@@ -1,0 +1,302 @@
+# Nova Scotia's own rule, the threat to leave (docs/design/NVS_tree.md section 3), and its harbor. Built by tools/pacific.py.
+# 
+# dsa_nvs_threat    0 to 100: how seriously Ottawa takes the threat. Starts at 45 and falls by 1 a month as people get on with their work.
+# dsa_nvs_ceiling   the most the threat can be. Starts at 100 and loses 15 each time the threat is used, so it wears out.
+# dsa_nvs_times     how often it has been used.
+# Change them only with dsa_nvs_raise_threat (+10), dsa_nvs_lower_threat (-10) and dsa_nvs_wear_threat.
+# Flags for later: dsa_nvs_cape_breton_wants_canada (the breakaway's trigger), dsa_nvs_harbor_closed (Halifax's).
+
+# ---- The threat ----
+
+[[startup]]
+effect = """
+NVS = {
+	set_variable = { dsa_nvs_threat = 45 }
+	set_variable = { dsa_nvs_ceiling = 100 }
+	set_variable = { dsa_nvs_times = 0 }
+}
+"""
+
+[[effect]]
+id = "dsa_nvs_hold_threat"
+body = """
+clamp_variable = { var = dsa_nvs_threat min = 0 max = 100 }
+if = { limit = { check_variable = { dsa_nvs_threat > dsa_nvs_ceiling } } set_variable = { dsa_nvs_threat = dsa_nvs_ceiling } }
+"""
+
+[[effect]]
+id = "dsa_nvs_raise_threat"
+body = """
+custom_effect_tooltip = dsa_nvs_tt_threat_up
+hidden_effect = {
+	add_to_variable = { dsa_nvs_threat = 10 }
+	dsa_nvs_hold_threat = yes
+}
+"""
+
+[[effect]]
+id = "dsa_nvs_lower_threat"
+body = """
+custom_effect_tooltip = dsa_nvs_tt_threat_down
+hidden_effect = {
+	subtract_from_variable = { dsa_nvs_threat = 10 }
+	dsa_nvs_hold_threat = yes
+}
+"""
+
+[[effect]]
+id = "dsa_nvs_wear_threat"
+body = """
+custom_effect_tooltip = dsa_nvs_tt_threat_used
+hidden_effect = {
+	add_to_variable = { dsa_nvs_times = 1 }
+	subtract_from_variable = { dsa_nvs_threat = 25 }
+	subtract_from_variable = { dsa_nvs_ceiling = 15 }
+	clamp_variable = { var = dsa_nvs_ceiling min = 20 max = 100 }
+	dsa_nvs_hold_threat = yes
+}
+"""
+
+[[effect]]
+id = "dsa_nvs_grant_terms"
+body = """
+if = {
+	limit = { has_country_flag = dsa_nvs_asked_relief }
+	clr_country_flag = dsa_nvs_asked_relief
+	set_country_flag = dsa_nvs_won_relief
+	add_ideas = dsa_nvs_relief_by_need_spirit
+}
+if = {
+	limit = { has_country_flag = dsa_nvs_asked_freight }
+	clr_country_flag = dsa_nvs_asked_freight
+	set_country_flag = dsa_nvs_won_freight
+	add_ideas = dsa_nvs_freight_rates_spirit
+}
+if = {
+	limit = { has_country_flag = dsa_nvs_asked_coal }
+	clr_country_flag = dsa_nvs_asked_coal
+	set_country_flag = dsa_nvs_won_coal
+	add_ideas = dsa_nvs_coal_subvention_spirit
+}
+if = {
+	limit = { has_country_flag = dsa_nvs_asked_harbor }
+	clr_country_flag = dsa_nvs_asked_harbor
+	set_country_flag = dsa_nvs_won_harbor
+	464 = { add_building_construction = { type = naval_base level = 1 instant_build = yes province = 7361 } add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+	add_equipment_to_stockpile = { type = convoy_1 amount = 10 producer = NVS }
+}
+"""
+
+[[trigger]]
+id = "dsa_nvs_has_asked"
+body = "OR = { has_country_flag = dsa_nvs_asked_relief has_country_flag = dsa_nvs_asked_freight has_country_flag = dsa_nvs_asked_coal has_country_flag = dsa_nvs_asked_harbor }"
+
+[[monthly]]
+tag = "NVS"
+effect = """
+subtract_from_variable = { dsa_nvs_threat = 1 }
+dsa_nvs_hold_threat = yes
+# The meeting of 1886, held again once the province has really left.
+if = {
+	limit = { has_country_flag = dsa_ca_walked_out NOT = { has_country_flag = dsa_nvs_sydney_met } owns_state = 1230 }
+	set_country_flag = dsa_nvs_sydney_met
+	country_event = { id = dsa_nvs.9 days = 14 }
+}
+if = {
+	limit = { NOT = { has_country_flag = dsa_ca_walked_out } has_idea = dsa_nvs_cape_breton_stays_spirit }
+	remove_ideas = dsa_nvs_cape_breton_stays_spirit
+	clr_country_flag = dsa_nvs_cape_breton_wants_canada
+}
+"""
+
+[[category]]
+id = "dsa_nvs_threat_category"
+tag = "NVS"
+name = "The Threat to Leave"
+desc = "Twice this province has voted to leave Confederation, and twice it has stayed for better terms. It is the best thing we own. Ottawa takes the threat §Y[?dsa_nvs_threat|0]§! out of 100 seriously. It can never go above §Y[?dsa_nvs_ceiling|0]§! now, because we have used it §Y[?dsa_nvs_times|0]§! times, and each time they believe it a little less. It fades by 1 a month when nobody is shouting."
+icon = "GFX_decision_category_generic_independence"
+
+[[decision]]
+category = "dsa_nvs_threat_category"
+id = "dsa_nvs_ask_relief"
+name = "Terms: Relief by Need"
+desc = "Tell Ottawa that the province cannot stay in a union which pays the most relief where there is the least need. Mention 1886. Leave the figure on a separate sheet."
+icon = "generic_welfare"
+cost = 50
+cooldown = 180
+visible = "is_subject_of = CAN NOT = { has_country_flag = dsa_nvs_won_relief }"
+available = """
+check_variable = { dsa_nvs_threat > 39 }
+dsa_nvs_has_asked = no
+"""
+effect = """
+dsa_nvs_wear_threat = yes
+set_country_flag = dsa_nvs_asked_relief
+CAN = { country_event = { id = dsa_nvs.10 days = 5 } }
+"""
+ai = """
+base = 6
+modifier = { factor = 0 has_country_flag = dsa_ca_ready_to_leave }
+"""
+
+[[decision]]
+category = "dsa_nvs_threat_category"
+id = "dsa_nvs_ask_freight"
+name = "Terms: The Freight Rates"
+desc = "It costs more to send a barrel of apples to Toronto than to Liverpool. The railway belongs to the Dominion. So does the rate book."
+icon = "generic_train"
+cost = 50
+cooldown = 180
+visible = "is_subject_of = CAN NOT = { has_country_flag = dsa_nvs_won_freight }"
+available = """
+check_variable = { dsa_nvs_threat > 39 }
+dsa_nvs_has_asked = no
+"""
+effect = """
+dsa_nvs_wear_threat = yes
+set_country_flag = dsa_nvs_asked_freight
+CAN = { country_event = { id = dsa_nvs.10 days = 5 } }
+"""
+ai = """
+base = 4
+modifier = { factor = 0 has_country_flag = dsa_ca_ready_to_leave }
+"""
+
+[[decision]]
+category = "dsa_nvs_threat_category"
+id = "dsa_nvs_ask_coal"
+name = "Terms: The Coal Subvention"
+desc = "Montreal burns American coal because it comes by a shorter road. Ask Ottawa to pay the difference, or explain to eight thousand miners why it will not."
+icon = "generic_industry"
+cost = 50
+cooldown = 180
+visible = "is_subject_of = CAN NOT = { has_country_flag = dsa_nvs_won_coal }"
+available = """
+check_variable = { dsa_nvs_threat > 39 }
+dsa_nvs_has_asked = no
+"""
+effect = """
+dsa_nvs_wear_threat = yes
+set_country_flag = dsa_nvs_asked_coal
+CAN = { country_event = { id = dsa_nvs.10 days = 5 } }
+"""
+ai = """
+base = 5
+modifier = { factor = 0 has_country_flag = dsa_ca_ready_to_leave }
+"""
+
+[[decision]]
+category = "dsa_nvs_threat_category"
+id = "dsa_nvs_ask_harbor"
+name = "Terms: Money for the Harbor"
+desc = "The harbor is Canada's front door, and the hinges are ours. Ask who is going to pay for the paint."
+icon = "generic_naval"
+cost = 50
+cooldown = 180
+visible = "is_subject_of = CAN NOT = { has_country_flag = dsa_nvs_won_harbor }"
+available = """
+check_variable = { dsa_nvs_threat > 39 }
+dsa_nvs_has_asked = no
+"""
+effect = """
+dsa_nvs_wear_threat = yes
+set_country_flag = dsa_nvs_asked_harbor
+CAN = { country_event = { id = dsa_nvs.10 days = 5 } }
+"""
+ai = """
+base = 4
+modifier = { factor = 0 has_country_flag = dsa_ca_ready_to_leave }
+"""
+
+[[decision]]
+category = "dsa_nvs_threat_category"
+id = "dsa_nvs_a_repeal_meeting"
+name = "A Repeal Meeting"
+desc = "Hire the hall in Yarmouth, where they have wanted out since the halibut fleet left for Boston. The speeches will be reported in Ottawa. They will also be reported in Sydney, where they are not popular."
+icon = "generic_political_rally"
+cost = 25
+cooldown = 240
+visible = "is_subject_of = CAN"
+available = "check_variable = { dsa_nvs_ceiling > dsa_nvs_threat }"
+effect = """
+dsa_nvs_raise_threat = yes
+add_stability = -0.02
+dsa_ca_lower_standing = yes
+"""
+ai = """
+base = 2
+modifier = { factor = 0 check_variable = { dsa_nvs_threat > 60 } }
+modifier = { factor = 0 has_stability < 0.45 }
+"""
+
+[[decision]]
+category = "dsa_nvs_threat_category"
+id = "dsa_nvs_settle_with_sydney"
+name = "Settle With Sydney"
+desc = "Go to the court house, sit at the front, and stay until the last speaker has finished. Offer them a coal board of their own, and mean it."
+icon = "generic_political_discourse"
+cost = 75
+once = true
+visible = "has_idea = dsa_nvs_cape_breton_stays_spirit"
+available = "has_stability > 0.35"
+effect = """
+remove_ideas = dsa_nvs_cape_breton_stays_spirit
+clr_country_flag = dsa_nvs_cape_breton_wants_canada
+add_stability = -0.02
+"""
+ai = "base = 10"
+
+# ---- The harbor ----
+
+[[category]]
+id = "dsa_nvs_harbor_category"
+tag = "NVS"
+name = "Who the Harbor Is For"
+desc = "Halifax is ice-free, deep and closer to Europe than anything else on the mainland. For thirty years nobody has known quite what to do with it. We can bring trade here, but it has to come from somewhere, and the somewhere usually has a harbor too."
+icon = "GFX_decision_category_generic_naval"
+
+[[decision]]
+category = "dsa_nvs_harbor_category"
+id = "dsa_nvs_the_winter_trade"
+name = "Bid for the Winter Trade"
+desc = "From December to April the St. Lawrence is ice, and Canada's mails and grain go out by Saint John or by us. Cut the wharf charges and go after the ships. New Brunswick will have something to say."
+icon = "generic_naval"
+cost = 50
+cooldown = 540
+visible = "country_exists = NBR"
+available = "NOT = { has_war_with = NBR } has_war = no NOT = { has_idea = dsa_nvs_shared_winter_trade_spirit }"
+effect = "NBR = { country_event = { id = dsa_nvs.28 days = 4 } }"
+ai = """
+base = 3
+modifier = { factor = 0 has_idea = dsa_nvs_rate_war_spirit }
+"""
+
+[[decision]]
+category = "dsa_nvs_harbor_category"
+id = "dsa_nvs_end_the_rate_war"
+name = "Put the Rates Back Up"
+desc = "Telephone the harbor master at Saint John. One of them has to go first."
+icon = "generic_political_discourse"
+cost = 25
+once = true
+visible = "has_idea = dsa_nvs_rate_war_spirit"
+effect = """
+remove_ideas = dsa_nvs_rate_war_spirit
+if = { limit = { country_exists = NBR NBR = { has_idea = dsa_nvs_rate_war_spirit } } NBR = { remove_ideas = dsa_nvs_rate_war_spirit } }
+"""
+ai = "base = 10"
+
+[[decision]]
+category = "dsa_nvs_harbor_category"
+id = "dsa_nvs_bunker_coal"
+name = "Bunker Coal for All Comers"
+desc = "Every ship that crosses the Atlantic needs coal, and we have a province of it on the other end of a railway. Quote a price, and do not ask where she is going."
+icon = "generic_industry"
+cost = 25
+cooldown = 365
+available = "NOT = { has_idea = dsa_nvs_two_unions_spirit }"
+effect = """
+add_equipment_to_stockpile = { type = convoy_1 amount = 5 producer = NVS }
+add_cic = 200
+"""
+ai = "base = 5"

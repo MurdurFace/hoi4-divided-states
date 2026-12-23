@@ -4,6 +4,11 @@ on_actions = {
 	on_startup = {
 		effect = {
 			FED = { dsa_find_voices = yes }
+			NVS = {
+				set_variable = { dsa_nvs_threat = 45 }
+				set_variable = { dsa_nvs_ceiling = 100 }
+				set_variable = { dsa_nvs_times = 0 }
+			}
 			CAN = { set_variable = { dsa_ca_gold = 180.5 } set_variable = { dsa_ca_signed_count = 0 } }
 			every_country = {
 				limit = { dsa_ca_founding_province = yes }
@@ -27,6 +32,23 @@ on_actions = {
 	}
 	on_monthly = {
 		effect = {
+			if = {
+				limit = { original_tag = NVS }
+			dsa_find_voices = yes
+			subtract_from_variable = { dsa_nvs_threat = 1 }
+			dsa_nvs_hold_threat = yes
+			# The meeting of 1886, held again once the province has really left.
+			if = {
+				limit = { has_country_flag = dsa_ca_walked_out NOT = { has_country_flag = dsa_nvs_sydney_met } owns_state = 1230 }
+				set_country_flag = dsa_nvs_sydney_met
+				country_event = { id = dsa_nvs.9 days = 14 }
+			}
+			if = {
+				limit = { NOT = { has_country_flag = dsa_ca_walked_out } has_idea = dsa_nvs_cape_breton_stays_spirit }
+				remove_ideas = dsa_nvs_cape_breton_stays_spirit
+				clr_country_flag = dsa_nvs_cape_breton_wants_canada
+			}
+			}
 			if = {
 				limit = { OR = { original_tag = ONT original_tag = QUE original_tag = ABA original_tag = SKW original_tag = MNB original_tag = BCL original_tag = NVS original_tag = NBR original_tag = PEI } }
 			dsa_find_voices = yes
