@@ -3,6 +3,8 @@
 # data/breakaways.toml. British Columbia becomes Columbia, player and all. Washington and Oregon answer for themselves: at first as
 # treaty partners who stay independent, and later, if they say yes a second time, as part of it.
 #
+# The convention needs the focus One Shore and both treaties with Washington, on the sockeye and on the smelter's smoke.
+#
 # Flags: dsa_csd_called (global, the convention), dsa_csd_delegate (a state that sent delegates), dsa_csd_may_unite (from the tree).
 
 [[effect]]
@@ -36,10 +38,23 @@ hidden_effect = {
 		add_opinion_modifier = { target = CSD modifier = dsa_csd_partners }
 		CSD = { add_opinion_modifier = { target = PREV modifier = dsa_csd_partners } }
 	}
+	dsa_br_charters_before_union = yes
+	if = { limit = { has_character = dsa_bcl_donald_mcdonald } retire_character = dsa_bcl_donald_mcdonald }
 	CSD = {
 		change_tag_from = BCL
 		annex_country = { target = BCL transfer_troops = yes }
 	}
+}
+"""
+
+# The two treaties with Washington leave only a flag that lapses after three years (tools/disputes.py), so remember them.
+[[monthly]]
+tag = "BCL"
+effect = """
+if = {
+	limit = { country_exists = WSH NOT = { has_war_with = WSH } }
+	if = { limit = { owns_state = 473 has_global_flag = dsa_fx_fraser_sockeye_settled } set_country_flag = dsa_csd_salmon_signed }
+	if = { limit = { owns_state = 1241 has_global_flag = dsa_fx_trail_smelter_settled } set_country_flag = dsa_csd_smoke_signed }
 }
 """
 
@@ -63,10 +78,12 @@ desc = "Invite Washington and Oregon to send delegates. The subject is the river
 icon = "generic_form_nation"
 cost = 100
 once = true
-visible = "date > 1938.6.1 is_subject = no owns_state = 473"
+visible = "date > 1938.6.1 is_subject = no owns_state = 473 has_country_flag = dsa_bcl_flag_shore"
 available = """
 has_war = no
 is_in_faction = no
+custom_trigger_tooltip = { tooltip = dsa_csd_tt_salmon has_country_flag = dsa_csd_salmon_signed }
+custom_trigger_tooltip = { tooltip = dsa_csd_tt_smoke has_country_flag = dsa_csd_smoke_signed }
 OR = { has_government = democratic has_government = communism }
 OR = { country_exists = WSH country_exists = ORE }
 """
