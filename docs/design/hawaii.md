@@ -236,6 +236,19 @@ shopkeepers and churches.
   and the buyers whose deeds carry its own seal. It is the one government that must break its word to somebody, or pay.
 - **Homestead funding** is a decision that comes round every year, since that is how the argument is mostly carried on. A steady
   budget slowly raises trust among the royalists; a missed year undoes more than one good year gave.
+- **Taking the land can start the war.** From the same player. Seizure is the surest way to a rising of the landowners, by the rules
+  of section 4: it costs the companies all their trust at once, while they still have most of their power.
+  - *The warning:* a mission, *The Owners Arm*, gives the player a few months. Paying for the land, sparing the small owners or
+    breaking the companies' power first can still prevent it.
+  - *The owners' side:* the companies, with whatever small owners were not spared, and hired guards. They ask California or
+    another power for help, as the businessmen of 1893 looked to the United States.
+  - *The government's side:* the landless and whichever interests trust it: the royalists under the Crown, the unions under
+    a workers' government. The garrison goes with whoever pays it, and can decide the war.
+  - *If the owners win,* the company republic returns, as in 1894. If they lose, the land is free to give out, on burnt fields
+    and with the famine worse.
+  - *The line is land, not blood.* Most of the great owners were white and many of the landless were Native Hawaiian, and the text
+    says so. But Asian and Portuguese families farmed and kept shops, and some chiefly families held great estates
+    **(unverified)**, so both sides are mixed. A war of peoples belongs only to the Crown Unbound (section 5), as its crime.
 - **The answer colours the land branches** below. *King Cane* begins by upholding titles, *The Fields to Those Who Work Them* by
   taking them, and the two kingdom branches have to choose.
 
@@ -297,6 +310,7 @@ The base game puts the eight main islands in one state (629) of five provinces. 
 | --- | --- |
 | The famine is over, or Hawaii has a patron, by the end of 1938 | most |
 | A rising, by any interest | some, never all |
+| The AI takes the land without payment | a minority, and a war does not always follow |
 | The garrison takes power | a minority |
 | At least three different governments in 1940 across five runs | the set |
 | A royalist Hawaii brings in Samoa | some |
