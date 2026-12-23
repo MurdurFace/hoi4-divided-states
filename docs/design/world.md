@@ -212,6 +212,13 @@ pact with Tokyo or is losing at home. The Asiatic Fleet's event could not fire (
 States refused 131 rights demands, against 56 in run 1.0d, at 3% of stability each for good; eleven governments fell by force
 before 1942 and median stability was 46% in January 1944. The 3% now lasts a year, with the rest of the refusal.
 
+**Run 1.1b (AI only, to January 1945; not counted, the build changed after it).** 17 of 18 targets. Japan, leaning to its navy and
+refused by California and the Indies, chose the south in February 1940 and left Manila alone; the Netherlands, then
+Britain and France, were at war with Germany already, and France still fell and the Soviet Union still stood. China
+capitulated by October 1942. Median stability was 58% in January 1944 and six governments fell by force before 1943.
+Washington agreed to merge with an Ohio it was at war with and lost its Compact for nothing (the one error in the log):
+the two Unions are now asked only once neither is at war, and the stronger one seldom gives way.
+
 **To look at in the first run**
 - When the southern war starts, and whether the restraint holds: the log has `world JAP`, and `powers.csv` the wars.
 - Whether Japan still declares war on `USA`.

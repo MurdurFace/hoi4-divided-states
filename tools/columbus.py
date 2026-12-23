@@ -157,7 +157,7 @@ def build(c) -> None:
             f"\t\t\tset_country_flag = {p}_columbus_proclaimed",
             f"\t\t\tevery_country = {{ limit = {{ {p}_is_state_nation = yes NOT = {{ tag = {OHI} }} }} country_event = {{ id = {ns}.2 }} }}",
             *([f"\t\t\tif = {{ limit = {{ country_exists = {FED} NOT = {{ is_in_faction_with = {FED} }} }} "
-               f"{FED} = {{ country_event = {{ id = {crisis} days = 2 }} }} }}"] if fed else []),
+               f"country_event = {{ id = {ns}.4 days = 2 }} }}"] if fed else []),
             f"\t\t\t{log('Union proclaimed in Columbus by [ROOT.GetTag]')}", "\t\t}",
             "\t\tai_will_do = { base = 50 }", "\t}"]
     c.loc += [f' {proclaim}: "Proclaim the Union Restored in Columbus"',
@@ -219,16 +219,25 @@ def build(c) -> None:
           event(3, "GFX_report_event_generic_parliament", [
               # The Concord of the Restorations (Ohio's tree) inclines both sides to merge; a player still decides.
               [f"base = 20 modifier = {{ factor = 3 strength_ratio = {{ tag = FROM ratio < 0.5 }} }} "
+               f"modifier = {{ factor = 0.3 strength_ratio = {{ tag = FROM ratio > 1.5 }} }} "
                f"modifier = {{ factor = 10 has_global_flag = {concord} }}", submit,
                "FROM = { add_to_faction = ROOT }", f"if = {{ limit = {{ tag = {OHI} }} clr_country_flag = {begun} }}",
                log("submitted to the other restoration [ROOT.GetTag]")],
               [f"base = 40 modifier = {{ factor = 0.1 has_global_flag = {concord} }}", "create_wargoal = { type = topple_government target = FROM }",
                "FROM = { create_wargoal = { type = topple_government target = ROOT } }",
                log("refused the other restoration [ROOT.GetTag]")]])]
+    # The question waits until neither Union is at war: nobody can join a faction then, and in run 1.1b Washington gave up
+    # its Compact for a merger with an Ohio it was fighting, and joined nothing. Hidden, on the one that proclaimed.
+    claims = f"{OHI} = {{ has_country_flag = {begun} }}"
+    ask = lambda me, other, still: (f"if = {{ limit = {{ tag = {me} country_exists = {other} NOT = {{ is_in_faction_with = {other} }} {still} }} "
+                             f"if = {{ limit = {{ has_war = no {other} = {{ has_war = no }} }} {other} = {{ country_event = {{ id = {crisis} }} }} }} "
+                             f"else = {{ country_event = {{ id = {ns}.4 days = 30 }} }} }}")
+    ev.append("\n".join(["country_event = {", f"\tid = {ns}.4", "\thidden = yes", "\tis_triggered_only = yes", "\timmediate = {",
+                         f"\t\t{ask(OHI, FED, '')}", f"\t\t{ask(FED, OHI, claims)}", "\t}", "}\n"]))
     text = "\n".join(ev)
     c.emit(f"events/{ns}.txt", text)
     c.check_script(text, "tools/columbus.py events")
-    c.known_events.update({f"{ns}.1", f"{ns}.2", f"{ns}.3"})
+    c.known_events.update({f"{ns}.{n}" for n in range(1, 5)})
     c.loc += [f' {ns}.1.t: "The Columbus Compact"',
               f' {ns}.1.d: "Columbus has convened a compact of the states that recognise its restoration, and invites us in: '
               f'a common defence under the Union\'s old forms, with Ohio\'s Guard and Ohio\'s steel behind it."',
