@@ -4,6 +4,12 @@ on_actions = {
 	on_startup = {
 		effect = {
 			FED = { dsa_find_voices = yes }
+			ONT = {
+				set_country_flag = dsa_ont_share_open
+				set_variable = { dsa_ont_month = 0 }
+				set_variable = { dsa_ont_withheld = 0 }
+				set_variable = { dsa_ont_bargained = 0 }
+			}
 			CAN = { set_variable = { dsa_ca_gold = 180.5 } set_variable = { dsa_ca_signed_count = 0 } }
 			every_country = {
 				limit = { dsa_ca_founding_province = yes }
@@ -28,6 +34,50 @@ on_actions = {
 	on_monthly = {
 		effect = {
 			if = {
+				limit = { original_tag = ONT }
+			dsa_find_voices = yes
+			if = {
+				limit = { is_subject_of = CAN }
+				if = {
+					limit = { NOT = { has_country_flag = dsa_ont_share_open } }
+					# Back in Confederation: the question opens again, with a cheque.
+					set_country_flag = dsa_ont_share_open
+					if = { limit = { has_idea = dsa_ont_outside_the_tariff_spirit } remove_ideas = dsa_ont_outside_the_tariff_spirit }
+					set_variable = { dsa_ont_month = 0 }
+					dsa_ont_remit = yes
+				}
+				add_to_variable = { dsa_ont_month = 1 }
+				if = {
+					limit = { check_variable = { dsa_ont_month > 2 } }
+					set_variable = { dsa_ont_month = 0 }
+					if = {
+						limit = { has_country_flag = dsa_ont_standing_order has_country_flag = dsa_ont_withholds }
+						dsa_ont_withhold = yes
+					}
+					else_if = {
+						limit = { has_country_flag = dsa_ont_standing_order }
+						dsa_ont_remit = yes
+					}
+					else = { country_event = { id = dsa_ont.1 } }
+				}
+			}
+			else_if = {
+				limit = { has_country_flag = dsa_ont_share_open }
+				# Outside Confederation there is no cheque to write, and no tariff to sell behind.
+				dsa_ont_clear_share = yes
+				clr_country_flag = dsa_ont_share_open
+				clr_country_flag = dsa_ont_withholds
+				clr_country_flag = dsa_ont_standing_order
+				set_variable = { dsa_ont_withheld = 0 }
+				set_variable = { dsa_ont_bargained = 0 }
+				if = {
+					limit = { NOT = { has_completed_focus = dsa_ont_new_customers } }
+					add_ideas = dsa_ont_outside_the_tariff_spirit
+				}
+				if = { limit = { country_exists = CAN } country_event = { id = dsa_ont.38 days = 5 } }
+			}
+			}
+			if = {
 				limit = { OR = { original_tag = ONT original_tag = QUE original_tag = ABA original_tag = SKW original_tag = MNB original_tag = BCL original_tag = NVS original_tag = NBR original_tag = PEI } }
 			dsa_find_voices = yes
 			if = {
@@ -39,9 +89,9 @@ on_actions = {
 			if = {
 				limit = { original_tag = CAN }
 			dsa_find_voices = yes
-			# Ontario pays over half of Ottawa's income tax, so its remittance is what fills the vault.
+			# Ontario pays over half of Ottawa's income tax, so its remittance is what fills the vault. It may withhold it (data/world/ONT.toml).
 			if = {
-				limit = { ONT = { is_subject_of = CAN } }
+				limit = { ONT = { is_subject_of = CAN NOT = { has_country_flag = dsa_ont_withholds } } }
 				add_to_variable = { dsa_ca_gold = 2 }
 			}
 			else = { subtract_from_variable = { dsa_ca_gold = 3 } }
