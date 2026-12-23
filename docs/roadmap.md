@@ -195,7 +195,7 @@ map files, and two mods that change the same file cannot both load.
 | **1.3** | The long game | Something to do after 1945 |
 | **1.4** | The World Without America: the rest | Britain, France, Germany, the Soviet Union, Mexico's AI and Latin America; historical or random AI |
 | **1.5** | Alaska, Hawaii and the Pacific islands | Their research is done, and they matter more once Japan has a policy in the Pacific |
-| **1.6** | The other half of the map | Focuses for the 23 states still on the shared tree |
+| **1.6** | The other half of the map | Focuses for the 23 states still on the shared tree: four regional branches and four trees ([design/regional_branches.md](design/regional_branches.md)). Built, not yet run in the game |
 | **1.7** | New breakaways | Superior, Franklin, Lincoln and Chicago; federations that can split |
 | **2.0** | The Caribbean | Puerto Rico, Cuba, Hispaniola and the Canal |
 
@@ -241,9 +241,11 @@ up the Polynesian confederation it tried to found in the 1880s. Its theme
 is land reform, botched since 1848 and now the player's to settle. Ideas by the_metal_waffle, to be credited in the
 Workshop description and change note when it ships. The map state is split into four.
 
-**1.6, by region.** Twenty-three trees would be slow to build, and many of these states are absorbed early. So the plan is about
-four regional branches on the shared tree (New England, the Plains, the Mountain West and the Deep South), and trees of their own
-for the strongest few, such as Connecticut, Maryland and Florida.
+**1.6, by region** ([design/regional_branches.md](design/regional_branches.md)). Twenty-three trees would have been slow to
+build, and many of these states are absorbed early. So 19 of them share four regional branches on the shared tree (New
+England, the Plains, the Mountain West and the Deep South), and four have trees of their own: Maryland, Florida,
+Connecticut and Kansas. All of it is built and none of it has been run in the game yet. Nebraska is the next candidate for
+a tree.
 
 **In every release:** a batch of portraits, which nearly every tree's notes still ask for, and small items from those notes, such
 as the forts and arsenals missing from the installations list.

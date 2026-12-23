@@ -2,6 +2,22 @@
 
 Paste the newest entry into the Workshop change notes box when uploading.
 
+## 1.6.0 - the other half of the map (draft)
+
+Not tested in the game yet. Finish a game you have running before you update.
+
+- The 23 states that had no focuses of their own now have some.
+- Maryland, Florida, Connecticut and Kansas have trees of their own, with new spirits, events and leaders.
+  - Maryland has steel, bombers and two arsenals, and its only way to the sea runs past Virginia.
+  - Florida has the Navy's flight school, three cities that want the same money, and a treaty to offer Cuba.
+  - Connecticut makes the continent's guns and submarines, and sits between New York and New England.
+  - Kansas is solvent. Its western counties are blowing away.
+- The other 19 share four regional branches: New England with Delaware, the Plains, the Mountain West with Oregon, and the
+  Deep South. Each has two choices that cannot both be taken, and focuses for each state by name.
+- In the Deep South, keeping the voting rolls closed is playable and is a loss on every line.
+- States can offer treaties to Virginia, Delaware, Cuba, Alabama, Massachusetts, New York, Colorado and Missouri. The other
+  side always decides.
+
 ## 1.1.0 - the Pacific
 
 Tested in AI-only games to 1945. Still not tested in multiplayer. Finish a game you have running before you update.
