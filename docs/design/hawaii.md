@@ -107,7 +107,7 @@ Also suggested by the same player: a restored kingdom that wins its war should f
 | **The Modern Kingdom** (non-aligned) | Picks up where the monarchy left off: Western industry, treaties with the powers, a brilliant court, and the wealth of the ali'i, the chiefly class. Kalākaua's reign is the model | Trade, construction, research, recognition abroad | Land stays in few hands. The unions, and in time ordinary Hawaiians, lose trust |
 | **The Crown Unbound** (fascist) | Rule by decree. The constitution forced on the king in 1887 stripped the Crown of its power; this road takes it all back and more: no legislature, one loyal guard, censors, and rivals in prison | Political power and army strength, quickly | Stability, research and workforce, for good. Every interest but the royalists loses trust, and foreign patrons turn away |
 
-A gentler third road, **Land for the People**, is worth weighing: the Crown shares out the plantations and goes beyond the
+A gentler course within the Modern Kingdom is **Land for the People** (section 7): the Crown shares out the plantations and goes beyond the
 homestead act of 1921 ([HAW] 5). It would be slow, and the ali'i and the companies would both oppose it.
 
 - **The Crown Unbound is invented,** and the text says what it does to people. It is led by a collective, "the Privy Council".
@@ -184,7 +184,35 @@ confederation was never established. New Zealand and Australia are not in any ac
   bonus: the recruits and dock workers it sent away are the ones the landings need.
 - **Who objects:** Japan holds the Marshalls and Carolines next door, so steps 2 and 3 lead towards it, as rival or patron.
 
-## 7. On the map
+## 7. The land
+
+Suggested by the same player: the economic half of the tree should be about land use, with branches opened by politics. Land is
+what the five interests are really fighting over, so this is where the famine, the interests and the economy meet.
+
+**A shared trunk** for every government: survey the land, plant emergency food, then choose what the cane fields become. After
+that, each government opens a branch of its own:
+
+| Government | Branch | Gains | Costs |
+| --- | --- | --- | --- |
+| **Statehood** | *Homesteads and Harbours*: small farms, and industry paid for from the mainland | Building slots, construction | Food still comes by ship, so the famine can return |
+| **Company republic** | *King Cane*: sugar and pineapple for export | Civilian output and trade | The least food; the unions lose trust |
+| **Modern Kingdom, industry** | *The Crown Lands*: leases to industry, for the wealth of the ali'i | Building slots, research | Slower food; the unions lose trust |
+| **Modern Kingdom, farming** | *From the Mountains to the Sea*: a farming kingdom, on the old division of the land into strips from the uplands to the reef, the ahupua'a **(unverified)** | The famine ends for good; stability, recruits, population growth | **Fewer building slots** |
+| **Workers' commonwealth** | *The Fields to Those Who Work Them*: plantations run by the unions | Food and construction | The companies' ships and money leave |
+| **Garrison or Crown Unbound** | *Requisition*: fields worked to military order | Food for the army, quickly | Stability, and a slower harvest every year |
+
+- **Farming against factories is the kingdom's great choice.** Farmland leaves less room to build: fewer slots, for good, in
+  return for a country that can never be starved out. A blockade that ruins an industrial Hawaii hardly touches this one.
+- **It suits island hopping.** The farming kingdom has recruits and few factories, so it wins with marines, digging in
+  and partners in the confederation. It is a different game from the industrial kingdom, not a worse one.
+- **It answers an open question.** *Land for the People* (section 5) becomes this branch's second half: the Crown shares out the
+  land. The ali'i oppose it.
+- **How many slots.** Hawaii is a town in the base game: four slots, before industry technology adds more. The split into four
+  states (section 8) changes that, so the loss is set afterwards. Starting value: -20% (`global_building_slots_factor`), which
+  cancels one level of that technology. What the game does when a state has more buildings than slots must be tested.
+- **Changing course** later is possible, but slow and expensive: a field takes years to become anything else.
+
+## 8. On the map
 
 The base game puts the eight main islands in one state (629) of five provinces. Read from the map file:
 
@@ -200,7 +228,7 @@ The base game puts the eight main islands in one state (629) of five provinces. 
 - **The breakaway** uses the secession system the mainland movements already have. It needs a tag of its own.
 - **Oahu keeps the ID 629** because base game content looks for it there, the raid on Pearl Harbor among it.
 
-## 8. Order of work
+## 9. Order of work
 
 1. **Research the gaps:** food and fuel in store in 1936, food grown on each island, population by island, and the facts of
    section 5. An independent check of the dossier's weakest claims.
@@ -208,7 +236,8 @@ The base game puts the eight main islands in one state (629) of five provinces. 
 3. **The engine:** the famine and the Stockpile, playable with the shared tree.
 4. **The five interests:** trust, power, their bonuses and penalties, the warning, the rising and who takes which side.
 5. **The focus tree:** a shared opening on the famine and the harbour, then a branch for each interest, then the Crown's two
-   roads and the confederation (section 6), with a military branch built on landings. It replaces the "states only" setting in data/nations.toml.
+   roads and the confederation (section 6). Beside it, a land branch for each government (section 7) and a military branch
+   built on landings. It replaces the "states only" setting in data/nations.toml.
 6. **The neighbours:** harbour deals with California, Britain and Japan, through the triggers 1.1 builds ([world.md](world.md)).
 7. **Test:** observer runs, then a game by a player from Hawaii.
 
@@ -224,12 +253,12 @@ The base game puts the eight main islands in one state (629) of five provinces. 
 | Hawaii holds New Zealand | never, unless a player does it |
 | The AI never chooses the deportation branch of section 5 | all |
 
-## 9. Open
+## 10. Open
 
 - How long the garrison's window lasts. Starting value: a year, to be tuned.
 - The numbers in section 4: starting trust and power, and the size of each step.
 - Whether Tonga can be shown: the base game has no state named for it.
-- Whether **Land for the People** (section 5) is a road of its own.
+- How large the farming kingdom's loss of building slots should be (section 7).
 - Whether the outer islands wanted independence more than Oahu did. The plan assumes so; the dossier does not show it.
 - Readers from Hawaii for the text, above all on the kingdom and Native Hawaiian politics.
 - **For Canada too?** If section 4 plays well, Quebec has a similar mix ([canada.md](canada.md)). Canada comes first in the
