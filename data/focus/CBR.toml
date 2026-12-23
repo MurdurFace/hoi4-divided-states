@@ -1,0 +1,600 @@
+# The Cape Breton focus tree. Design: docs/design/canada_breakaways.md, citing the Cape Breton section of docs/research/ca/nova_scotia.md.
+# Region: 1230 (Sydney, province 4430). No fascist path: the dossier found nobody.
+
+[tree]
+layout = "stacked"   # placed by tools/focus_layout.py: x here only orders the focuses
+id = "dsa_cbr_tree"
+tag = "CBR"
+initial = "dsa_cbr_the_court_house_again"
+
+[[include]]
+root = "dsa_ca_the_provincial_books"
+dx = 40
+
+[[include]]
+root = "dsa_ca_the_military_district"
+dx = 80
+
+[opinion]
+dsa_cbr_ore = 25
+dsa_cbr_coal_customer = 20
+dsa_cbr_court_house = 15
+
+[loc]
+dsa_cbr_ore = "The ore agreement"
+dsa_cbr_coal_customer = "Coal at a fair price"
+dsa_cbr_court_house = "Remembers the court house"
+
+# ==================== Who governs the island ======================================
+
+[[focus]]
+id = "dsa_cbr_the_court_house_again"
+name = "The Court House Again"
+desc = "The same building, the same question, and a better turnout than in 1886. That meeting settled everything except what to do next. This one is not leaving until somebody has written it down."
+icon = "GFX_goal_generic_national_unity"
+x = 2
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 50
+add_stability = 0.05
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_cbr_glace_bay_has_a_mayor"
+name = "Glace Bay Has a Mayor"
+desc = "D. W. Morrison runs a town and a union district, and has enemies in both. He has offered to run an island as well. His own left wing says that he will sell it to the company. He says that somebody will have to talk to the company."
+icon = "GFX_focus_generic_election"
+x = 4
+y = 1
+requires = ["dsa_cbr_the_court_house_again"]
+exclusive = ["dsa_cbr_the_towns_agree", "dsa_cbr_the_wash_house_meeting"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = democratic democratic > 0.20 }
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = democratic }
+modifier = { factor = 3 democratic > 0.35 }
+"""
+reward = """
+add_popularity = { ideology = democratic popularity = 0.10 }
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_cbr_the_checkoff_and_the_charter"
+name = "The Union Goes Into the Constitution"
+desc = "The right to join a union, and to have it answered when it writes, becomes the second article. The first article is the name of the island, and it took longer."
+icon = "GFX_focus_generic_court"
+x = 6
+y = 2
+requires = ["dsa_cbr_glace_bay_has_a_mayor"]
+filters = ["POLITICAL"]
+ai = 3
+reward = """
+if = {
+	limit = { NOT = { has_government = democratic } }
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+	dsa_promote_real_leader = yes
+}
+dsa_ca_strengthen_government = yes
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_cbr_one_member_one_lamp"
+name = "One Member, One Lamp"
+desc = "Every district sends a member, the farms and fishing shores as well as the pits. The member from Inverness has pointed out that not everyone on the island is a miner. It has been put in the minutes."
+icon = "GFX_focus_generic_vote"
+x = 8
+y = 3
+requires = ["dsa_cbr_the_checkoff_and_the_charter"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+add_stability = 0.05
+dsa_ca_strengthen_relief = yes
+"""
+
+[[focus]]
+id = "dsa_cbr_the_opposition_is_seated"
+name = "The Opposition Is Seated"
+desc = "The left holds nine seats and uses all of them. Morrison calls them the most tiresome men on the island, and has asked for their microphone to be repaired."
+icon = "GFX_focus_generic_freedom_council"
+x = 10
+y = 4
+requires = ["dsa_cbr_one_member_one_lamp"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+add_political_power = 75
+add_stability = 0.04
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_cbr_the_towns_agree"
+name = "The Towns Agree on Something"
+desc = "Eight mayors, no parties and one stenographer. They have agreed to govern by committee until the finances are in order. The stenographer has been asked not to write down whose finances."
+icon = "GFX_focus_generic_conference"
+x = 12
+y = 1
+requires = ["dsa_cbr_the_court_house_again"]
+exclusive = ["dsa_cbr_glace_bay_has_a_mayor", "dsa_cbr_the_wash_house_meeting"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = neutrality neutrality > 0.20 }
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = neutrality }
+modifier = { factor = 3 neutrality > 0.35 }
+"""
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.15 }
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_cbr_the_council_of_towns"
+name = "The Council of the Towns"
+desc = "It meets on Mondays, in whichever town has coal in the stove. There is no premier. There is a chairman, by rotation, and he does not get a car."
+icon = "GFX_focus_generic_commission"
+x = 14
+y = 2
+requires = ["dsa_cbr_the_towns_agree"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = neutrality neutrality > 0.30 }
+"""
+ai = 3
+reward = """
+if = {
+	limit = { NOT = { has_government = neutrality } }
+	set_politics = { ruling_party = neutrality elections_allowed = yes }
+	dsa_promote_real_leader = yes
+}
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_cbr_the_sewer_party"
+name = "Pipes Before Speeches"
+desc = "The company built rows of houses and no drains. The mayors know the figure for every street. It is the only thing on which they have never needed a vote."
+icon = "GFX_focus_generic_low_cost_housing"
+x = 16
+y = 3
+requires = ["dsa_cbr_the_council_of_towns"]
+filters = ["INDUSTRY"]
+ai = 3
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+dsa_ca_strengthen_relief = yes
+"""
+
+[[focus]]
+id = "dsa_cbr_the_mayors_go_to_the_voters"
+name = "The Mayors Go to the Voters"
+desc = "A committee may be the right way to begin a country. It is a poor way to go on with one. The council calls an election, and two of the mayors promptly lose it."
+icon = "GFX_focus_generic_universal_suffrage"
+x = 18
+y = 4
+requires = ["dsa_cbr_the_sewer_party"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+set_politics = { ruling_party = neutrality elections_allowed = yes }
+add_stability = 0.08
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_cbr_the_wash_house_meeting"
+name = "The Wash House Meeting"
+desc = "The night shift met in the wash house, where the company cannot hear and the managers will not go. The motion was carried, then read out, then carried again."
+icon = "GFX_focus_generic_workers"
+x = 20
+y = 1
+requires = ["dsa_cbr_the_court_house_again"]
+exclusive = ["dsa_cbr_glace_bay_has_a_mayor", "dsa_cbr_the_towns_agree"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = communism communism > 0.20 }
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = communism }
+modifier = { factor = 3 communism > 0.35 }
+"""
+reward = """
+add_popularity = { ideology = communism popularity = 0.15 }
+add_war_support = 0.03
+"""
+
+[[focus]]
+id = "dsa_cbr_the_left_wins_the_vote"
+name = "The Left Wins the Vote"
+desc = "The new executive is elected pit by pit, and every man on it still has his lamp check. The Party sent a telegram of advice from Toronto. It has been filed."
+icon = "GFX_focus_generic_worker_administration"
+x = 22
+y = 2
+requires = ["dsa_cbr_the_wash_house_meeting"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = communism communism > 0.30 }
+"""
+ai = 3
+reward = """
+if = {
+	limit = { NOT = { has_government = communism } }
+	set_politics = { ruling_party = communism elections_allowed = no }
+	dsa_promote_real_leader = yes
+}
+dsa_ca_strengthen_camps = yes
+"""
+
+[[focus]]
+id = "dsa_cbr_the_pits_are_ours"
+name = "The Pits Are Ours"
+desc = "Coal, wharves, stores and houses pass to the districts. The managers may stay if they are any use underground. Two of them are, to general surprise."
+icon = "GFX_focus_generic_communist_industry"
+x = 24
+y = 3
+requires = ["dsa_cbr_the_left_wins_the_vote"]
+filters = ["INDUSTRY", "POLITICAL"]
+ai = 3
+reward = """
+add_ideas = dsa_cbr_our_pits_spirit
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_cbr_the_executive_can_lose"
+name = "An Executive That Can Lose"
+desc = "Any man may be recalled by the pit that sent him, on a count of hands, in daylight. The first to be recalled was the chairman of the committee that wrote the rule."
+icon = "GFX_focus_generic_vote"
+x = 26
+y = 4
+requires = ["dsa_cbr_the_pits_are_ours"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+add_stability = 0.08
+add_political_power = 50
+dsa_ca_strengthen_relief = yes
+"""
+
+# ==================== Coal, steel and the shore ===================================
+
+[[focus]]
+id = "dsa_cbr_the_company_or_the_country"
+name = "The Company or the Country"
+desc = "One firm owns the coal, the steel, the railway and most of the front doors. It has head offices elsewhere, and has always had. The first thing an island government does is ask to see the lease."
+icon = "GFX_focus_generic_coal_mining"
+x = 28
+y = 0
+cost = 5
+filters = ["INDUSTRY"]
+ai = 20
+reward = """
+add_political_power = 25
+add_cic = 200
+dsa_ca_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_cbr_a_contract_for_coal"
+name = "Two Hundred Days in Writing"
+desc = "The company keeps the pits. In return it signs for two hundred days a year, and pays for each one that it cannot find. Its lawyers asked whether this was a joke, and were shown the harbor."
+icon = "GFX_focus_generic_concessions"
+x = 30
+y = 1
+requires = ["dsa_cbr_the_company_or_the_country"]
+exclusive = ["dsa_cbr_a_public_mine_board"]
+filters = ["INDUSTRY"]
+ai = 4
+reward = """
+add_ideas = dsa_cbr_steady_work_spirit
+add_cic = 300
+"""
+
+[[focus]]
+id = "dsa_cbr_a_public_mine_board"
+name = "A Public Mine Board"
+desc = "Royalties go to a board that plans the seams for the next thirty years, and not for the next dividend. The engineers have waited a long time to be asked."
+icon = "GFX_focus_generic_mining_industry"
+x = 32
+y = 1
+requires = ["dsa_cbr_the_company_or_the_country"]
+exclusive = ["dsa_cbr_a_contract_for_coal"]
+filters = ["INDUSTRY"]
+ai = 3
+reward = """
+dsa_ca_strengthen_works = yes
+if = {
+	limit = { owns_state = 1230 }
+	add_resource = { type = coal amount = 8 state = 1230 }
+}
+add_political_power = -25
+"""
+
+[[focus]]
+id = "dsa_cbr_one_union_again"
+name = "One Union Again"
+desc = "Both sides will sit on the same platform. It has been agreed who speaks first, who speaks last, and that nobody will mention 1932 until the sandwiches."
+icon = "GFX_focus_generic_workers"
+x = 34
+y = 2
+requires_any = ["dsa_cbr_a_contract_for_coal", "dsa_cbr_a_public_mine_board"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+add_stability = 0.05
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_cbr_the_steel_plant_relit"
+name = "Relight the Steel Plant"
+desc = "Sydney can make rails for a continent. The continent has stopped buying them all at once. Two furnaces are lit, on orders from people who still have a railway."
+icon = "GFX_focus_generic_steel"
+x = 36
+y = 2
+requires_any = ["dsa_cbr_a_contract_for_coal", "dsa_cbr_a_public_mine_board"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+if = {
+	limit = { owns_state = 1230 }
+	add_resource = { type = steel amount = 8 state = 1230 }
+}
+add_tech_bonus = { name = dsa_cbr_the_steel_plant_relit bonus = 0.5 uses = 1 category = industry }
+"""
+
+[[focus]]
+id = "dsa_cbr_ore_across_the_water"
+name = "Ore Across the Water"
+desc = "The iron comes from Bell Island, in Newfoundland, which has troubles of its own and would like to be paid. Send a boat, a contract and somebody who knows how to talk about the weather."
+icon = "GFX_focus_generic_merchant_fleet"
+x = 38
+y = 3
+requires = ["dsa_cbr_the_steel_plant_relit"]
+filters = ["INDUSTRY"]
+ai = 4
+reward = """
+add_ideas = dsa_cbr_ore_from_bell_island_spirit
+if = {
+	limit = { country_exists = NFL }
+	NFL = { add_opinion_modifier = { target = ROOT modifier = dsa_cbr_ore } }
+	add_opinion_modifier = { target = NFL modifier = dsa_cbr_ore }
+}
+"""
+
+[[focus]]
+id = "dsa_cbr_the_study_clubs"
+name = "The Study Clubs"
+desc = "Father Tompkins believes that poor people are poor because nobody has shown them the books. The clubs show them. Credit unions follow, then a lobster plant, then questions."
+icon = "GFX_focus_generic_education"
+x = 40
+y = 2
+requires_any = ["dsa_cbr_a_contract_for_coal", "dsa_cbr_a_public_mine_board"]
+filters = ["RESEARCH", "STABILITY"]
+ai = 4
+reward = """
+add_ideas = dsa_cbr_co_operative_island_spirit
+dsa_ca_strengthen_primary = yes
+"""
+
+[[focus]]
+id = "dsa_cbr_gaelic_and_french"
+name = "The Gaelic and French Shores"
+desc = "Half the island prays in one of two languages that the school inspector does not speak. The inspector is offered lessons. The other languages of the steel town are to be next."
+icon = "GFX_focus_generic_printing_press"
+x = 42
+y = 3
+requires = ["dsa_cbr_the_study_clubs"]
+filters = ["STABILITY"]
+ai = 3
+reward = """
+add_stability = 0.04
+dsa_ca_strengthen_relief = yes
+"""
+
+[[focus]]
+id = "dsa_cbr_the_eleventh_of_june"
+name = "The Eleventh of June"
+desc = "Davis Day becomes a holiday by law. No speeches from the government: that was the family's one request. The names are read, and then everyone goes home."
+icon = "GFX_focus_generic_happy_cheer"
+x = 44
+y = 3
+requires = ["dsa_cbr_one_union_again", "dsa_cbr_the_study_clubs"]
+filters = ["STABILITY"]
+ai = 3
+reward = """
+add_ideas = dsa_cbr_eleventh_of_june_spirit
+"""
+
+[[focus]]
+id = "dsa_cbr_rails_nails_and_wire"
+name = "Rails, Nails and Shell Steel"
+desc = "The plant learns to make something that is not rails. The first customer is ourselves, and we have been told to expect a discount."
+icon = "GFX_focus_generic_steel_mill"
+x = 46
+y = 4
+requires = ["dsa_cbr_ore_across_the_water"]
+filters = ["INDUSTRY"]
+ai = 4
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+}
+army_experience = 5
+"""
+
+[[focus]]
+id = "dsa_cbr_a_winter_harbor"
+name = "A Harbor for the Winter"
+desc = "Sydney harbor freezes, usually in the week that the coal is wanted most. Breakwaters, an icebreaker on hire, and a berth kept open whatever the thermometer says."
+icon = "GFX_goal_generic_construct_naval_dockyard"
+x = 48
+y = 4
+requires = ["dsa_cbr_ore_across_the_water"]
+filters = ["INDUSTRY"]
+ai = 3
+reward = """
+if = {
+	limit = { owns_state = 1230 }
+	1230 = { add_building_construction = { type = naval_base level = 1 instant_build = yes province = 4430 } }
+}
+add_equipment_to_stockpile = { type = convoy_1 amount = 5 producer = CBR }
+"""
+
+# ==================== Where it ends ===============================================
+
+[[focus]]
+id = "dsa_cbr_whose_island"
+name = "Whose Island Is It?"
+desc = "A colony until 1820, a county since, and a country for some months. The people of the island have opinions on which was best, and all of them can be heard from the street."
+icon = "GFX_focus_generic_treaty"
+x = 50
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+available = """
+ NOT = { has_idea = dsa_br_first_year_spirit }
+"""
+ai = 10
+reward = """
+add_political_power = 25
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_cbr_the_promise_of_1886"
+name = "The Promise of 1886"
+desc = "The meeting in 1886 did not want to leave Canada. It wanted to stay in when Halifax went out. Fifty years later, that is still the easiest letter to write."
+icon = "GFX_goal_generic_improve_relations"
+x = 52
+y = 1
+requires = ["dsa_cbr_whose_island"]
+exclusive = ["dsa_cbr_a_commonwealth_of_miners", "dsa_cbr_home_by_the_ferry"]
+filters = ["POLITICAL"]
+available = """
+ country_exists = CAN
+"""
+ai = 8
+reward = """
+custom_effect_tooltip = dsa_br_tt_open_canada
+set_country_flag = dsa_br_may_join_canada
+if = {
+	limit = { country_exists = CAN }
+	CAN = { add_opinion_modifier = { target = ROOT modifier = dsa_cbr_court_house } }
+	add_opinion_modifier = { target = CAN modifier = dsa_cbr_court_house }
+}
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_cbr_home_by_the_ferry"
+name = "Home by the Ferry"
+desc = "Halifax has learned what the island was worth by doing without it. We would go back for our own council, our own royalty, and an apology that need not be printed."
+icon = "GFX_focus_generic_british_trade"
+x = 54
+y = 1
+requires = ["dsa_cbr_whose_island"]
+exclusive = ["dsa_cbr_a_commonwealth_of_miners", "dsa_cbr_the_promise_of_1886"]
+filters = ["POLITICAL"]
+available = """
+ country_exists = NVS
+"""
+ai = 6
+reward = """
+custom_effect_tooltip = dsa_br_tt_open_home
+set_country_flag = dsa_br_may_go_home
+if = {
+	limit = { country_exists = NVS }
+	NVS = { add_opinion_modifier = { target = ROOT modifier = dsa_cbr_coal_customer } }
+	add_opinion_modifier = { target = NVS modifier = dsa_cbr_coal_customer }
+}
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_cbr_a_commonwealth_of_miners"
+name = "Stand on Our Own Coal"
+desc = "No province, no colony, no company. An island of a hundred and thirty thousand people with a steel mill and a point of view."
+icon = "GFX_focus_generic_self_management"
+x = 56
+y = 1
+requires = ["dsa_cbr_whose_island"]
+exclusive = ["dsa_cbr_the_promise_of_1886", "dsa_cbr_home_by_the_ferry"]
+filters = ["POLITICAL"]
+ai = 2
+reward = """
+add_political_power = 100
+dsa_ca_strengthen_militia = yes
+dsa_ca_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_cbr_customers_for_the_coal"
+name = "Customers for the Coal"
+desc = "Coal is only worth something to somebody who is cold. Montreal, Newfoundland and New England all qualify. Send the price list, and a sample."
+icon = "GFX_goal_generic_trade"
+x = 58
+y = 2
+requires_any = ["dsa_cbr_the_promise_of_1886", "dsa_cbr_home_by_the_ferry", "dsa_cbr_a_commonwealth_of_miners"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+add_cic = 400
+add_tech_bonus = { name = dsa_cbr_customers_for_the_coal bonus = 0.5 uses = 1 category = industry }
+add_equipment_to_stockpile = { type = convoy_1 amount = 5 producer = CBR }
+"""
+
+[[focus]]
+id = "dsa_cbr_the_highlanders"
+name = "The Cape Breton Highlanders"
+desc = "They have a pipe band, a rifle range and a customs officer for a colonel. The pipes are in better order than the rifles."
+icon = "GFX_focus_generic_reinforcing_the_supply_network"
+x = 60
+y = 2
+requires_any = ["dsa_cbr_the_promise_of_1886", "dsa_cbr_home_by_the_ferry", "dsa_cbr_a_commonwealth_of_miners"]
+filters = ["ARMY_XP", "MANPOWER"]
+ai = 3
+reward = """
+dsa_ca_strengthen_militia = yes
+add_manpower = 1500
+add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 500 producer = CBR }
+"""
+
+[[focus]]
+id = "dsa_cbr_guns_at_the_harbor_mouth"
+name = "Guns at the Harbor Mouth"
+desc = "The coal, the steel and the ore boats all come through one gap. Anybody with a chart can see it, and several people have charts."
+icon = "GFX_focus_generic_coastal_fort"
+x = 62
+y = 3
+requires = ["dsa_cbr_the_highlanders"]
+filters = ["ARMY_XP"]
+ai = 3
+reward = """
+if = {
+	limit = { owns_state = 1230 }
+	1230 = { add_building_construction = { type = coastal_bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } } }
+}
+if = {
+	limit = { owns_state = 1230 }
+	1230 = { add_building_construction = { type = coastal_bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } } }
+}
+add_tech_bonus = { name = dsa_cbr_guns_at_the_harbor_mouth bonus = 0.5 uses = 1 category = artillery }
+"""

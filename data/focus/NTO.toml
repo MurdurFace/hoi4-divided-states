@@ -1,0 +1,589 @@
+# The Northern Ontario focus tree. Design: docs/design/canada_breakaways.md, citing the Northern Ontario section of docs/research/ca/ontario.md.
+# Regions: 682 (Sudbury, province 7899) and 866, the far north. No fascist path: the dossier found nobody.
+# The tag is NTO because NOT is a word of the game's script.
+
+[tree]
+layout = "stacked"   # placed by tools/focus_layout.py: x here only orders the focuses
+id = "dsa_nto_tree"
+tag = "NTO"
+initial = "dsa_nto_the_impatient_north"
+
+[[include]]
+root = "dsa_ca_the_provincial_books"
+dx = 40
+
+[[include]]
+root = "dsa_ca_the_military_district"
+dx = 80
+
+[opinion]
+dsa_nto_the_nickel = 25
+dsa_nto_paid_the_north = 20
+dsa_nto_the_grain_road = 20
+
+[loc]
+dsa_nto_the_nickel = "Sells us nickel"
+dsa_nto_paid_the_north = "Settled the northern accounts"
+dsa_nto_the_grain_road = "The grain road to the Lakehead"
+
+# ==================== A government in the north ===================================
+
+[[focus]]
+id = "dsa_nto_the_impatient_north"
+name = "The Impatient North"
+desc = "That was the Globe's headline, and the editor meant it as a scolding. It has been painted on a bedsheet and hung from the hotel in Sudbury."
+icon = "GFX_goal_generic_national_unity"
+x = 2
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 50
+add_stability = 0.05
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_nto_heenan_comes_home"
+name = "Heenan Comes Home"
+desc = "Peter Heenan drove locomotives out of Kenora before he drove a ministry. He told Toronto in 1922 that the north was serious. Toronto laughed, and gave him a department. He has brought the keys back."
+icon = "GFX_focus_generic_election"
+x = 4
+y = 1
+requires = ["dsa_nto_the_impatient_north"]
+exclusive = ["dsa_nto_the_managers_dine", "dsa_nto_the_labour_temple"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = democratic democratic > 0.20 }
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = democratic }
+modifier = { factor = 3 democratic > 0.35 }
+"""
+reward = """
+add_popularity = { ideology = democratic popularity = 0.10 }
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_nto_a_legislature_in_sudbury"
+name = "A Legislature in Sudbury"
+desc = "Port Arthur has the harbor, North Bay has the railway, and Sudbury has the middle. It gets the capital. The other two get a grievance each, which is what they had before."
+icon = "GFX_goal_generic_political_pressure"
+x = 6
+y = 2
+requires = ["dsa_nto_heenan_comes_home"]
+filters = ["POLITICAL"]
+ai = 3
+reward = """
+if = {
+	limit = { NOT = { has_government = democratic } }
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+	dsa_promote_real_leader = yes
+}
+dsa_ca_strengthen_government = yes
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_nto_the_ballot_goes_by_canoe"
+name = "The Ballot Goes by Canoe"
+desc = "Most of the people in the far north are First Nations, and none of the old movements asked what they thought. A new country may ask. The vote is offered to all of them, and costs nobody a treaty right."
+icon = "GFX_focus_generic_universal_suffrage"
+x = 8
+y = 3
+requires = ["dsa_nto_a_legislature_in_sudbury"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+add_stability = 0.05
+dsa_ca_strengthen_relief = yes
+"""
+
+[[focus]]
+id = "dsa_nto_a_member_for_every_line"
+name = "A Member for Every Railway"
+desc = "Three railways, and a riding for each stretch of track. Members report to the station on Saturdays, where they can be found, and frequently are."
+icon = "GFX_focus_generic_vote"
+x = 10
+y = 4
+requires = ["dsa_nto_the_ballot_goes_by_canoe"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+add_political_power = 75
+add_stability = 0.04
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_nto_the_managers_dine"
+name = "The Managers Dine"
+desc = "The men who run the mines have never wanted to run a country. They have merely noticed, over the fish, that nobody else present has met a payroll."
+icon = "GFX_focus_generic_industrialists"
+x = 12
+y = 1
+requires = ["dsa_nto_the_impatient_north"]
+exclusive = ["dsa_nto_heenan_comes_home", "dsa_nto_the_labour_temple"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = neutrality neutrality > 0.20 }
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = neutrality }
+modifier = { factor = 3 neutrality > 0.35 }
+"""
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.15 }
+add_cic = 150
+"""
+
+[[focus]]
+id = "dsa_nto_the_companies_will_see_to_it"
+name = "The Companies Will See to It"
+desc = "A committee of managers takes the ministries for the duration. The duration of what was asked, and will be looked into."
+icon = "GFX_focus_generic_commission"
+x = 14
+y = 2
+requires = ["dsa_nto_the_managers_dine"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = neutrality neutrality > 0.30 }
+"""
+ai = 3
+reward = """
+if = {
+	limit = { NOT = { has_government = neutrality } }
+	set_politics = { ruling_party = neutrality elections_allowed = yes }
+	dsa_promote_real_leader = yes
+}
+add_ideas = dsa_nto_the_companies_govern_spirit
+"""
+
+[[focus]]
+id = "dsa_nto_the_men_want_a_word"
+name = "The Men Want a Word"
+desc = "The managers can beat a strike. They have worked out what it would cost, and then what eight hours would cost, and have written the second figure on the board without comment."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 16
+y = 3
+requires = ["dsa_nto_the_companies_will_see_to_it"]
+filters = ["STABILITY"]
+ai = 3
+reward = """
+add_stability = 0.05
+if = { limit = { has_idea = dsa_nto_the_companies_govern_spirit } remove_ideas = dsa_nto_the_companies_govern_spirit }
+add_ideas = dsa_nto_eight_hours_underground_spirit
+add_political_power = -25
+"""
+
+[[focus]]
+id = "dsa_nto_the_committee_adjourns"
+name = "The Committee Adjourns"
+desc = "The managers go back to managing. They leave the books balanced, an election called, and a note about the furnace."
+icon = "GFX_focus_generic_vote"
+x = 18
+y = 4
+requires = ["dsa_nto_the_men_want_a_word"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+set_politics = { ruling_party = neutrality elections_allowed = yes }
+add_stability = 0.05
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_nto_the_labour_temple"
+name = "The Labour Temple"
+desc = "The Finns of Port Arthur built it themselves, with a stage, a library and very good coffee. On Sunday the bush workers met the miners there. Each had assumed that the other had it easier."
+icon = "GFX_focus_generic_workers"
+x = 20
+y = 1
+requires = ["dsa_nto_the_impatient_north"]
+exclusive = ["dsa_nto_heenan_comes_home", "dsa_nto_the_managers_dine"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = communism communism > 0.20 }
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = communism }
+modifier = { factor = 3 communism > 0.35 }
+"""
+reward = """
+add_popularity = { ideology = communism popularity = 0.15 }
+add_war_support = 0.03
+"""
+
+[[focus]]
+id = "dsa_nto_the_bush_and_the_mines"
+name = "The Bush and the Mines"
+desc = "Delegates come from every camp and every shaft, on snowshoes where necessary. Meetings begin when everyone has thawed."
+icon = "GFX_focus_generic_worker_administration"
+x = 22
+y = 2
+requires = ["dsa_nto_the_labour_temple"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = communism communism > 0.30 }
+"""
+ai = 3
+reward = """
+if = {
+	limit = { NOT = { has_government = communism } }
+	set_politics = { ruling_party = communism elections_allowed = no }
+	dsa_promote_real_leader = yes
+}
+dsa_ca_strengthen_camps = yes
+"""
+
+[[focus]]
+id = "dsa_nto_the_headframe_vote"
+name = "The Headframe Vote"
+desc = "Each mine votes on who is to run it. Three have kept their manager. He has been told that it was close."
+icon = "GFX_focus_generic_communist_industry"
+x = 24
+y = 3
+requires = ["dsa_nto_the_bush_and_the_mines"]
+filters = ["INDUSTRY", "POLITICAL"]
+ai = 3
+reward = """
+dsa_ca_strengthen_works = yes
+dsa_ca_strengthen_primary = yes
+add_stability = -0.03
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_nto_no_more_camps_without_sheets"
+name = "No Camp Without Sheets"
+desc = "Clean bunks, a doctor, and pay for the hours spent walking to the cut. It is the program, the whole program, and the companies had called it revolution."
+icon = "GFX_focus_generic_low_cost_housing"
+x = 26
+y = 4
+requires = ["dsa_nto_the_headframe_vote"]
+filters = ["STABILITY"]
+ai = 3
+reward = """
+add_stability = 0.08
+dsa_ca_strengthen_relief = yes
+"""
+
+# ==================== What is under the ground ====================================
+
+[[focus]]
+id = "dsa_nto_the_night_train_south"
+name = "Stop the Night Train South"
+desc = "Every payday the mine tax went to Toronto, and every spring some gravel came back. The figure usually given is three cents on the dollar. The train has been stopped at North Bay and the box taken off."
+icon = "GFX_focus_generic_railroad"
+x = 28
+y = 0
+cost = 5
+filters = ["INDUSTRY"]
+ai = 20
+reward = """
+add_ideas = dsa_nto_the_mine_tax_spirit
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_nto_the_road_goes_through"
+name = "The Road Goes Through"
+desc = "One road from the Quebec line to Manitoba. It has been promised at eleven elections. It turns out to need dynamite, and we have a great deal of dynamite."
+icon = "GFX_focus_generic_improve_roads"
+x = 30
+y = 1
+requires = ["dsa_nto_the_night_train_south"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+if = { limit = { owns_state = 682 } 682 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+if = { limit = { owns_state = 682 } 682 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+dsa_ca_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_nto_gold_does_not_care"
+name = "Gold Does Not Care"
+desc = "The worse the world gets, the better the price. Kirkland Lake has had a very good Depression. It would like this not to be repeated outside the room."
+icon = "GFX_focus_generic_expand_gold_mining"
+x = 32
+y = 1
+requires = ["dsa_nto_the_night_train_south"]
+filters = ["INDUSTRY"]
+ai = 4
+reward = """
+add_cic = 500
+add_ideas = dsa_nto_gold_in_the_vault_spirit
+"""
+
+[[focus]]
+id = "dsa_nto_the_worlds_nickel"
+name = "Four-Fifths of the World's Nickel"
+desc = "It comes out of the ground at Sudbury, and armies cannot make good steel without it. Several governments have lately become very civil. We shall want to know what each of them is building."
+icon = "GFX_focus_generic_mining_industry"
+x = 34
+y = 2
+requires = ["dsa_nto_gold_does_not_care"]
+filters = ["INDUSTRY"]
+ai = 4
+reward = """
+if = {
+	limit = { owns_state = 682 }
+	add_resource = { type = aluminium amount = 6 state = 682 }
+}
+if = {
+	limit = { country_exists = ENG }
+	ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_nto_the_nickel } }
+	add_opinion_modifier = { target = ENG modifier = dsa_nto_the_nickel }
+}
+add_cic = 200
+"""
+
+[[focus]]
+id = "dsa_nto_eight_hours"
+name = "Eight Hours Underground"
+desc = "The owners complained of Toronto's taxes. The miners complained of the owners. A free north that only settles the first of these will not hear the end of the second."
+icon = "GFX_focus_generic_self_management"
+x = 36
+y = 2
+requires = ["dsa_nto_the_road_goes_through"]
+filters = ["STABILITY", "INDUSTRY"]
+available = """
+ NOT = { has_idea = dsa_nto_eight_hours_underground_spirit }
+"""
+ai = 4
+reward = """
+add_ideas = dsa_nto_eight_hours_underground_spirit
+"""
+
+[[focus]]
+id = "dsa_nto_paper_by_the_mile"
+name = "Paper by the Mile"
+desc = "The mills made newsprint for American papers, and there are now more American governments than ever, each with something to announce."
+icon = "GFX_focus_generic_resource_extraction"
+x = 38
+y = 2
+requires = ["dsa_nto_the_road_goes_through"]
+filters = ["INDUSTRY"]
+ai = 4
+reward = """
+add_tech_bonus = { name = dsa_nto_paper_by_the_mile bonus = 0.5 uses = 1 category = industry }
+dsa_ca_strengthen_primary = yes
+"""
+
+[[focus]]
+id = "dsa_nto_the_lakehead"
+name = "The Lakehead"
+desc = "All the prairie wheat that goes east goes through two towns on Lake Superior. They dislike each other, and have done for sixty years. Put one harbor board over both, and stand well back."
+icon = "GFX_focus_generic_supply_line"
+x = 40
+y = 3
+requires = ["dsa_nto_paper_by_the_mile"]
+filters = ["INDUSTRY"]
+ai = 3
+reward = """
+if = { limit = { owns_state = 682 } 682 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+add_cic = 200
+if = {
+	limit = { country_exists = MNB }
+	MNB = { add_opinion_modifier = { target = ROOT modifier = dsa_nto_the_grain_road } }
+	add_opinion_modifier = { target = MNB modifier = dsa_nto_the_grain_road }
+}
+"""
+
+[[focus]]
+id = "dsa_nto_a_smelter_that_finishes"
+name = "A Smelter That Finishes"
+desc = "The matte is shipped away to be refined by somebody else, who then makes the armor plate. Finish the job here."
+icon = "GFX_focus_generic_steel_mill"
+x = 42
+y = 3
+requires = ["dsa_nto_the_worlds_nickel"]
+filters = ["INDUSTRY"]
+ai = 4
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+}
+add_tech_bonus = { name = dsa_nto_a_smelter_that_finishes bonus = 0.5 uses = 1 category = industry }
+"""
+
+[[focus]]
+id = "dsa_nto_a_university_in_the_bush"
+name = "A University in the Bush"
+desc = "The north sends its young people south to be educated, and the south keeps them. A school of mines first, then medicine, then the subjects that people actually want to study."
+icon = "GFX_focus_generic_university_1"
+x = 44
+y = 3
+requires = ["dsa_nto_eight_hours"]
+filters = ["RESEARCH"]
+available = """
+has_completed_focus = dsa_nto_the_worlds_nickel
+"""
+ai = 5
+reward = """
+add_research_slot = 1
+add_ideas = dsa_nto_four_languages_spirit
+"""
+
+# ==================== Nobody to ask ===============================================
+
+[[focus]]
+id = "dsa_nto_nobody_to_ask"
+name = "Nobody to Ask"
+desc = "We have the petition, the budget and the map. The law says that a new province is admitted by the Parliament of Canada. The letter has come back marked 'not known at this address'."
+icon = "GFX_focus_generic_treaty"
+x = 46
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+available = """
+ NOT = { has_idea = dsa_br_first_year_spirit }
+"""
+ai = 10
+reward = """
+add_political_power = 25
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_nto_the_tenth_chair"
+name = "The Tenth Chair"
+desc = "None of the northern movements ever wanted to leave Canada. They wanted to come in by their own door. Address the next letter to the Prime Minister personally."
+icon = "GFX_goal_generic_major_alliance"
+x = 48
+y = 1
+requires = ["dsa_nto_nobody_to_ask"]
+exclusive = ["dsa_nto_a_deal_with_queens_park", "dsa_nto_the_shield_alone"]
+filters = ["POLITICAL"]
+available = """
+ country_exists = CAN
+"""
+ai = 9
+reward = """
+custom_effect_tooltip = dsa_br_tt_open_canada
+set_country_flag = dsa_br_may_join_canada
+if = {
+	limit = { country_exists = CAN }
+	CAN = { add_opinion_modifier = { target = ROOT modifier = dsa_nto_paid_the_north } }
+	add_opinion_modifier = { target = CAN modifier = dsa_nto_paid_the_north }
+}
+"""
+
+[[focus]]
+id = "dsa_nto_a_deal_with_queens_park"
+name = "A Deal With Queen's Park"
+desc = "The south has the people, the farms and the hospitals. It has had time to miss the gold. We would go back for half the mine tax and the end of the phrase 'New Ontario'."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 50
+y = 1
+requires = ["dsa_nto_nobody_to_ask"]
+exclusive = ["dsa_nto_the_tenth_chair", "dsa_nto_the_shield_alone"]
+filters = ["POLITICAL"]
+available = """
+ country_exists = ONT
+"""
+ai = 4
+reward = """
+custom_effect_tooltip = dsa_br_tt_open_home
+set_country_flag = dsa_br_may_go_home
+if = {
+	limit = { country_exists = ONT }
+	ONT = { add_opinion_modifier = { target = ROOT modifier = dsa_nto_paid_the_north } }
+	add_opinion_modifier = { target = ONT modifier = dsa_nto_paid_the_north }
+}
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_nto_the_shield_alone"
+name = "The Shield Alone"
+desc = "Rock, water, gold and four months of summer, if you count May. Nobody has ever made a country out of it who could also have made a country somewhere easier."
+icon = "GFX_goal_generic_neutrality_focus"
+x = 52
+y = 1
+requires = ["dsa_nto_nobody_to_ask"]
+exclusive = ["dsa_nto_the_tenth_chair", "dsa_nto_a_deal_with_queens_park"]
+filters = ["POLITICAL"]
+ai = 2
+reward = """
+add_political_power = 100
+add_stability = 0.03
+dsa_ca_strengthen_militia = yes
+"""
+
+[[focus]]
+id = "dsa_nto_kenora_looks_west"
+name = "Kenora Looks West"
+desc = "Kenora does its shopping in Winnipeg, and has started to hum the tune. Give it a district office, a judge and a reason to look east."
+icon = "GFX_focus_generic_public_meetings"
+x = 54
+y = 2
+requires_any = ["dsa_nto_the_tenth_chair", "dsa_nto_a_deal_with_queens_park", "dsa_nto_the_shield_alone"]
+filters = ["STABILITY"]
+ai = 3
+reward = """
+add_stability = 0.04
+add_political_power = 25
+if = { limit = { owns_state = 866 } 866 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+"""
+
+[[focus]]
+id = "dsa_nto_the_algonquins"
+name = "The Algonquin Regiment"
+desc = "Miners, trappers and men who can drop a tree on a mark. They do not salute well. Nobody who has seen them move through the bush has brought it up twice."
+icon = "GFX_focus_generic_reinforcing_the_supply_network"
+x = 56
+y = 2
+requires_any = ["dsa_nto_the_tenth_chair", "dsa_nto_a_deal_with_queens_park", "dsa_nto_the_shield_alone"]
+filters = ["ARMY_XP", "MANPOWER"]
+ai = 3
+reward = """
+dsa_ca_strengthen_militia = yes
+add_manpower = 2000
+add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 500 producer = NTO }
+"""
+
+[[focus]]
+id = "dsa_nto_doctors_by_air"
+name = "Doctors by Air"
+desc = "The nearest hospital may be three hundred miles away with a lake in between. Put a doctor in a float plane, and let the pilot worry about the ice."
+icon = "GFX_focus_generic_field_hostpital"
+x = 58
+y = 3
+requires = ["dsa_nto_kenora_looks_west"]
+filters = ["STABILITY"]
+ai = 3
+reward = """
+dsa_ca_strengthen_relief = yes
+if = {
+	limit = { owns_state = 682 }
+	682 = { add_building_construction = { type = air_base level = 1 instant_build = yes } }
+}
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_nto_the_winter_line"
+name = "The Winter Line"
+desc = "Anyone may invade the north in July, and be welcome to the flies. We have made a study of what happens to them in January."
+icon = "GFX_focus_generic_forest_brothers"
+x = 60
+y = 3
+requires = ["dsa_nto_the_algonquins"]
+filters = ["ARMY_XP"]
+ai = 3
+reward = """
+if = {
+	limit = { owns_state = 682 }
+	682 = { add_building_construction = { type = bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } }
+}
+add_tech_bonus = { name = dsa_nto_the_winter_line bonus = 0.5 uses = 1 category = infantry_weapons }
+army_experience = 10
+"""
