@@ -441,6 +441,7 @@ def build(c) -> None:
                       f"custom_effect_tooltip = {p}_lg_tt_congress",
                       f"hidden_effect = {{ every_country = {{ limit = {{ {other} {claimant} }} country_event = {{ id = {NS}.5 days = 3 }} }} "
                       f"if = {{ limit = {{ tag = {FED} }} every_country = {{ limit = {{ {other} {backs('ROOT')} {p}_may_enter_union = yes NOT = {{ has_country_flag = {p}_admission_declined }} {fits} }} country_event = {{ id = {p}_compact.3 days = 2 }} }} }} "
+                      f"else_if = {{ limit = {{ {p}_columbus_is_the_union = yes tag = {OHI} }} every_country = {{ limit = {{ {other} {backs('ROOT')} {p}_may_enter_columbus = yes {fits} }} country_event = {{ id = {p}_columbus_union.2 days = 2 }} }} }} "
                       f"else_if = {{ limit = {{ NOT = {{ {restoring} }} }} every_country = {{ limit = {{ {other} {backs('ROOT')} {fits} }} {offer} }} }} "
                       f"{to_players(18)} }}", log("[ROOT.GetTag] called the Continental Congress")],
                      "base = 50"),

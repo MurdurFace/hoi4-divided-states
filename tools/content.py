@@ -778,6 +778,8 @@ class Content:
         federation.build(self)
         import proclaim
         proclaim.build(self)
+        import columbus_union
+        columbus_union.build(self)
         import long_game
         long_game.build(self)
         import politics
