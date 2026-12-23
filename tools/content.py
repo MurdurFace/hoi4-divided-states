@@ -842,6 +842,8 @@ class Content:
         patrons.build(self)
         import agendas
         agendas.build(self)
+        import headlines
+        headlines.build(self)
         self.build_events()
         import pacific
         pacific.build(self)          # after the events and spirits it checks against

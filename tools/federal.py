@@ -11,6 +11,7 @@ from __future__ import annotations
 import tomllib
 
 from common import DATA, ROOT
+from headlines import by_consent
 
 FED = "FED"
 
@@ -198,7 +199,7 @@ def build(c, union_states: list[int]) -> None:
             # Ohio's rival restoration must answer (tools/columbus.py).
             f"\t\t\tif = {{ limit = {{ country_exists = OHI OHI = {{ has_country_flag = {p}_columbus_restoration }} "
             f"NOT = {{ is_in_faction_with = OHI }} }} country_event = {{ id = {p}_columbus.4 days = 2 }} }}",
-            "\t\t}", "\t\tai_will_do = { base = 50 }", "\t}"]
+            f"\t\t\t{p}_hl_union = yes", "\t\t}", "\t\tai_will_do = { base = 50 }", "\t}"]
     c.loc += [f' {proclaim}: "Proclaim the Restored Union"',
               f' {proclaim}_desc: "With the Compact behind us and the continent\'s consent, Washington declares the United States of America restored, with a claim to every state of the old Union."']
     # Admission by consent (docs/design/dynamics.md section 12.4). In the fourth 0.6 run Washington proclaimed in July
@@ -329,7 +330,7 @@ def build(c, union_states: list[int]) -> None:
                      "modifier = { factor = 2 has_stability < 0.3 } }",
                      f'\t\tlog = "DSA-LOG [GetDateText] admitted to the Union [ROOT.GetTag]"',
                      f"\t\tevery_owned_state = {{ limit = {{ is_core_of = ROOT }} add_core_of = {FED} }}",
-                     f"\t\t{FED} = {{ annex_country = {{ target = ROOT transfer_troops = yes }} }}", "\t}",
+                     "\t\t" + by_consent(p, f"{FED} = {{ annex_country = {{ target = ROOT transfer_troops = yes }} }}"), "\t}",
                      "\toption = {", f"\t\tname = {p}_compact.3.b", "\t\tai_chance = { base = 40 }",
                      f'\t\tlog = "DSA-LOG [GetDateText] declined admission to the Union [ROOT.GetTag]"',
                      f"\t\tset_country_flag = {{ flag = {p}_admission_declined value = 1 days = {s['admit_declined_days']} }}", "\t}",
