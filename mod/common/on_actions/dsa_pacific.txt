@@ -24,11 +24,29 @@ on_actions = {
 				set_variable = { dsa_mnb_votes = 38 }
 				set_variable = { dsa_mnb_agreements = 0 }
 			}
+			NBR = {
+				set_variable = { dsa_nbr_room = 2 }
+				set_variable = { dsa_nbr_users = 0 }
+				set_variable = { dsa_nbr_patience = 40 }
+			}
+			NFL = {
+				set_variable = { dsa_nfl_solvency = 20 }
+				set_variable = { dsa_nfl_consent = 25 }
+			}
+			NVS = {
+				set_variable = { dsa_nvs_threat = 45 }
+				set_variable = { dsa_nvs_ceiling = 100 }
+				set_variable = { dsa_nvs_times = 0 }
+			}
 			ONT = {
 				set_country_flag = dsa_ont_share_open
 				set_variable = { dsa_ont_month = 0 }
 				set_variable = { dsa_ont_withheld = 0 }
 				set_variable = { dsa_ont_bargained = 0 }
+			}
+			PEI = {
+				set_variable = { dsa_pei_hands = 2000 }
+				set_variable = { dsa_pei_unopposed = 20 }
 			}
 			QUE = {
 				set_variable = { dsa_que_seats = 48 }
@@ -194,6 +212,96 @@ on_actions = {
 			dsa_mnb_settle_house = yes
 			}
 			if = {
+				limit = { original_tag = NBR }
+			dsa_find_voices = yes
+			# A neighbor that is gone or at war with us does not run trains here.
+			if = {
+				limit = { has_idea = dsa_nbr_corridor_maine_spirit OR = { NOT = { country_exists = MNE } has_war_with = MNE } }
+				remove_ideas = dsa_nbr_corridor_maine_spirit
+				dsa_nbr_free_a_place = yes
+			}
+			if = {
+				limit = { has_idea = dsa_nbr_corridor_quebec_spirit OR = { NOT = { country_exists = QUE } has_war_with = QUE } }
+				remove_ideas = dsa_nbr_corridor_quebec_spirit
+				dsa_nbr_free_a_place = yes
+			}
+			if = {
+				limit = { has_idea = dsa_nbr_corridor_britain_spirit OR = { NOT = { country_exists = ENG } has_war_with = ENG } }
+				remove_ideas = dsa_nbr_corridor_britain_spirit
+				dsa_nbr_free_a_place = yes
+			}
+			if = {
+				limit = { has_idea = dsa_nbr_corridor_ottawa_spirit OR = { NOT = { country_exists = CAN } has_war_with = CAN } }
+				remove_ideas = dsa_nbr_corridor_ottawa_spirit
+				dsa_nbr_free_a_place = yes
+			}
+			if = {
+				limit = { date > 1936.9.1 country_exists = MNE NOT = { has_idea = dsa_nbr_corridor_maine_spirit } NOT = { has_country_flag = dsa_nbr_vanceboro } NOT = { has_war_with = MNE } }
+				set_country_flag = dsa_nbr_vanceboro
+				country_event = { id = dsa_nbr.29 days = 10 }
+			}
+			if = {
+				limit = { has_country_flag = dsa_nbr_one_tongue }
+				subtract_from_variable = { dsa_nbr_patience = 3 }
+			}
+			else_if = {
+				limit = { has_country_flag = dsa_nbr_two_official }
+				add_to_variable = { dsa_nbr_patience = 1 }
+			}
+			clamp_variable = { var = dsa_nbr_patience min = 0 max = 100 }
+			# The three things the dossier asks for together: the rule, the relief and the rest of Canada, all gone.
+			if = {
+				limit = {
+					has_country_flag = dsa_nbr_one_tongue
+					has_country_flag = dsa_nbr_dole_ended
+					check_variable = { dsa_nbr_patience < 10 }
+					NOT = { has_country_flag = dsa_nbr_north_has_had_enough }
+					NOT = { has_global_flag = dsa_ca_new_confederation }
+				}
+				set_country_flag = dsa_nbr_north_has_had_enough
+				country_event = { id = dsa_nbr.34 days = 7 }
+			}
+			}
+			if = {
+				limit = { original_tag = NFL }
+			dsa_find_voices = yes
+			if = { limit = { dsa_nfl_ore_contracted = yes } add_to_variable = { dsa_nfl_solvency = 1 } }
+			if = { limit = { OR = { has_idea = dsa_nfl_the_dole_spirit has_idea = dsa_nfl_the_double_dole_spirit } } subtract_from_variable = { dsa_nfl_solvency = 0.5 } }
+			if = { limit = { has_war = yes } add_to_variable = { dsa_nfl_solvency = 1 } }
+			if = {
+				limit = { has_government = democratic }
+				add_to_variable = { dsa_nfl_consent = 1 }
+			}
+			else_if = {
+				limit = { NOT = { has_government = communism } check_variable = { dsa_nfl_consent > 30 } }
+				subtract_from_variable = { dsa_nfl_consent = 0.5 }
+			}
+			clamp_variable = { var = dsa_nfl_solvency min = 0 max = 100 }
+			clamp_variable = { var = dsa_nfl_consent min = 0 max = 100 }
+			if = {
+				limit = { country_exists = ENG country_exists = GER ENG = { has_war_with = GER } NOT = { has_country_flag = dsa_nfl_botwood } }
+				set_country_flag = dsa_nfl_botwood
+				country_event = { id = dsa_nfl.7 days = 2 }
+			}
+			}
+			if = {
+				limit = { original_tag = NVS }
+			dsa_find_voices = yes
+			subtract_from_variable = { dsa_nvs_threat = 1 }
+			dsa_nvs_hold_threat = yes
+			# The meeting of 1886, held again once the province has really left.
+			if = {
+				limit = { has_country_flag = dsa_ca_walked_out NOT = { has_country_flag = dsa_nvs_sydney_met } owns_state = 1230 }
+				set_country_flag = dsa_nvs_sydney_met
+				country_event = { id = dsa_nvs.9 days = 14 }
+			}
+			if = {
+				limit = { NOT = { has_country_flag = dsa_ca_walked_out } has_idea = dsa_nvs_cape_breton_stays_spirit }
+				remove_ideas = dsa_nvs_cape_breton_stays_spirit
+				clr_country_flag = dsa_nvs_cape_breton_wants_canada
+			}
+			}
+			if = {
 				limit = { original_tag = ONT }
 			dsa_find_voices = yes
 			if = {
@@ -235,6 +343,26 @@ on_actions = {
 					add_ideas = dsa_ont_outside_the_tariff_spirit
 				}
 				if = { limit = { country_exists = CAN } country_event = { id = dsa_ont.38 days = 5 } }
+			}
+			}
+			if = {
+				limit = { original_tag = PEI }
+			dsa_find_voices = yes
+			# People leave for the mainland, fewer of them if there is something to stay for.
+			subtract_from_variable = { dsa_pei_hands = 15 }
+			if = { limit = { has_idea = dsa_pei_credit_unions_spirit } add_to_variable = { dsa_pei_hands = 10 } }
+			if = { limit = { has_country_flag = dsa_pei_something_to_stay_for } add_to_variable = { dsa_pei_hands = 10 } }
+			if = { limit = { has_government = fascism } subtract_from_variable = { dsa_pei_hands = 30 } }
+			clamp_variable = { var = dsa_pei_hands min = 0 max = 9000 }
+			if = {
+				limit = { check_variable = { dsa_pei_unopposed > 59 } }
+				set_variable = { dsa_pei_unopposed = 10 }
+				if = {
+					limit = { NOT = { has_country_flag = dsa_pei_first_foolish_law } }
+					set_country_flag = dsa_pei_first_foolish_law
+					country_event = { id = dsa_pei.3 days = 10 }
+				}
+				else = { country_event = { id = dsa_pei.4 days = 10 } }
 			}
 			}
 			if = {

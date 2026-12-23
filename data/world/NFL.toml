@@ -1,0 +1,336 @@
+# Newfoundland's own rule, Solvency and Consent (docs/design/NFL_tree.md section 3). Built by tools/pacific.py.
+# 
+# dsa_nfl_solvency   0 to 100: how nearly the country pays its own way. Starts at 20.
+# dsa_nfl_consent    0 to 100: how far the government rests on the people it governs. Starts at 25.
+# In 1933 London promised self-government back once the country was self-supporting and its people asked for it. With both at 60
+# the National Convention can meet and choose. Change them with dsa_nfl_raise_* and dsa_nfl_lower_* (10 each).
+
+# ---- Solvency and Consent ----
+
+[[startup]]
+effect = """
+NFL = {
+	set_variable = { dsa_nfl_solvency = 20 }
+	set_variable = { dsa_nfl_consent = 25 }
+}
+"""
+
+[[effect]]
+id = "dsa_nfl_raise_solvency"
+body = """
+custom_effect_tooltip = dsa_nfl_tt_solvency_up
+hidden_effect = { add_to_variable = { dsa_nfl_solvency = 10 } clamp_variable = { var = dsa_nfl_solvency min = 0 max = 100 } }
+"""
+
+[[effect]]
+id = "dsa_nfl_lower_solvency"
+body = """
+custom_effect_tooltip = dsa_nfl_tt_solvency_down
+hidden_effect = { subtract_from_variable = { dsa_nfl_solvency = 10 } clamp_variable = { var = dsa_nfl_solvency min = 0 max = 100 } }
+"""
+
+[[effect]]
+id = "dsa_nfl_raise_consent"
+body = """
+custom_effect_tooltip = dsa_nfl_tt_consent_up
+hidden_effect = { add_to_variable = { dsa_nfl_consent = 10 } clamp_variable = { var = dsa_nfl_consent min = 0 max = 100 } }
+"""
+
+[[effect]]
+id = "dsa_nfl_lower_consent"
+body = """
+custom_effect_tooltip = dsa_nfl_tt_consent_down
+hidden_effect = { subtract_from_variable = { dsa_nfl_consent = 10 } clamp_variable = { var = dsa_nfl_consent min = 0 max = 100 } }
+"""
+
+[[effect]]
+id = "dsa_nfl_raise_the_regiment"
+body = """
+if = {
+	limit = { NOT = { has_template = "Newfoundland Regiment" } }
+	division_template = { name = "Newfoundland Regiment" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } infantry = { x = 1 y = 2 } } }
+}
+capital_scope = {
+	if = {
+		limit = { is_controlled_by = PREV }
+		create_unit = { division = "name = \\"Newfoundland Regiment\\" division_template = \\"Newfoundland Regiment\\" start_experience_factor = 0.2 start_equipment_factor = 0.4" owner = PREV }
+	}
+}
+"""
+
+[[effect]]
+id = "dsa_nfl_become_self_governing"
+body = """
+if = {
+	limit = { is_subject_of = ENG }
+	ENG = { set_autonomy = { target = PREV autonomy_state = autonomy_free } }
+}
+if = { limit = { has_idea = dsa_nfl_commission_spirit } remove_ideas = dsa_nfl_commission_spirit }
+if = { limit = { has_idea = dsa_nfl_grant_in_aid_spirit } remove_ideas = dsa_nfl_grant_in_aid_spirit }
+if = {
+	limit = { NOT = { has_government = democratic } }
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+	dsa_promote_real_leader = yes
+}
+add_ideas = dsa_nfl_dominion_restored_spirit
+if = { limit = { has_country_flag = dsa_nfl_chose_boston } add_ideas = dsa_nfl_economic_union_spirit }
+set_country_flag = dsa_nfl_dominion_restored
+"""
+
+[[effect]]
+id = "dsa_nfl_become_canadian"
+body = """
+if = {
+	limit = { is_subject_of = ENG }
+	ENG = { set_autonomy = { target = PREV autonomy_state = autonomy_free } }
+}
+CAN = { set_autonomy = { target = PREV autonomy_state = autonomy_dsa_province } }
+if = { limit = { has_idea = dsa_nfl_commission_spirit } remove_ideas = dsa_nfl_commission_spirit }
+if = { limit = { has_idea = dsa_nfl_grant_in_aid_spirit } remove_ideas = dsa_nfl_grant_in_aid_spirit }
+if = {
+	limit = { NOT = { has_government = democratic } }
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+	dsa_promote_real_leader = yes
+}
+add_ideas = dsa_nfl_tenth_province_spirit
+set_country_flag = dsa_nfl_joined_canada
+"""
+
+[[trigger]]
+id = "dsa_nfl_ore_contracted"
+body = "OR = { has_idea = dsa_nfl_ore_germany_spirit has_idea = dsa_nfl_ore_sydney_spirit has_idea = dsa_nfl_ore_britain_spirit has_idea = dsa_nvs_ore_contract_nfl_spirit }"
+
+[[monthly]]
+tag = "NFL"
+effect = """
+if = { limit = { dsa_nfl_ore_contracted = yes } add_to_variable = { dsa_nfl_solvency = 1 } }
+if = { limit = { OR = { has_idea = dsa_nfl_the_dole_spirit has_idea = dsa_nfl_the_double_dole_spirit } } subtract_from_variable = { dsa_nfl_solvency = 0.5 } }
+if = { limit = { has_war = yes } add_to_variable = { dsa_nfl_solvency = 1 } }
+if = {
+	limit = { has_government = democratic }
+	add_to_variable = { dsa_nfl_consent = 1 }
+}
+else_if = {
+	limit = { NOT = { has_government = communism } check_variable = { dsa_nfl_consent > 30 } }
+	subtract_from_variable = { dsa_nfl_consent = 0.5 }
+}
+clamp_variable = { var = dsa_nfl_solvency min = 0 max = 100 }
+clamp_variable = { var = dsa_nfl_consent min = 0 max = 100 }
+if = {
+	limit = { country_exists = ENG country_exists = GER ENG = { has_war_with = GER } NOT = { has_country_flag = dsa_nfl_botwood } }
+	set_country_flag = dsa_nfl_botwood
+	country_event = { id = dsa_nfl.7 days = 2 }
+}
+"""
+
+[[category]]
+id = "dsa_nfl_future_category"
+tag = "NFL"
+name = "Solvency and Consent"
+desc = "In 1933 London promised that we could govern ourselves again when we were self-supporting and when we asked. Our §Ysolvency§! is §Y[?dsa_nfl_solvency|0]§! out of 100, and falls while the country is on the dole. The people's §Yconsent§! to being governed is §Y[?dsa_nfl_consent|0]§! out of 100, and wears away under a government they cannot vote out. With both at §Y60§!, a National Convention can choose what we are to be."
+icon = "GFX_decision_category_generic_independence"
+
+[[decision]]
+category = "dsa_nfl_future_category"
+id = "dsa_nfl_a_public_meeting"
+name = "A Public Meeting"
+desc = "Hire the hall, put a commissioner on the platform and let people ask him things. There is no agenda. There never needed to be."
+icon = "generic_political_rally"
+cost = 25
+cooldown = 150
+available = "has_stability > 0.30"
+effect = """
+dsa_nfl_raise_consent = yes
+add_stability = -0.02
+"""
+ai = """
+base = 4
+modifier = { factor = 0 check_variable = { dsa_nfl_consent > 75 } }
+modifier = { factor = 0 has_government = fascism }
+"""
+
+[[decision]]
+category = "dsa_nfl_future_category"
+id = "dsa_nfl_the_national_convention"
+name = "Call the National Convention"
+desc = "Forty-five members, elected from every bay on the island and, for the first time, from Labrador. They will argue until they are hoarse, and then the country will vote. Whatever it says will be done."
+icon = "generic_form_nation"
+cost = 100
+once = true
+visible = "NOT = { has_country_flag = dsa_nfl_dominion_restored } NOT = { has_country_flag = dsa_nfl_joined_canada }"
+available = """
+date > 1937.3.1
+has_war = no
+OR = {
+	check_variable = { var = dsa_nfl_solvency value = 59 compare = greater_than tooltip = dsa_nfl_tt_need_solvency }
+	AND = { has_country_flag = dsa_nfl_question_asked check_variable = { var = dsa_nfl_solvency value = 49 compare = greater_than } }
+}
+check_variable = { var = dsa_nfl_consent value = 59 compare = greater_than tooltip = dsa_nfl_tt_need_consent }
+NOT = { has_government = fascism }
+"""
+effect = """
+add_stability = -0.03
+country_event = { id = dsa_nfl.20 days = 60 }
+"""
+ai = "base = 20"
+
+[[decision]]
+category = "dsa_nfl_future_category"
+id = "dsa_nfl_ask_again"
+name = "Ask London Again"
+desc = "The country voted, and London found the time unripe. Send the same letter with a later date on it."
+icon = "generic_political_address"
+cost = 50
+cooldown = 365
+visible = "is_subject_of = ENG has_completed_focus = dsa_nfl_the_dominions_office has_country_flag = dsa_nfl_put_off"
+available = "has_war = no"
+effect = """
+hidden_effect = { set_country_flag = dsa_nfl_chose_dominion }
+ENG = { country_event = { id = dsa_nfl.21 days = 5 } }
+"""
+ai = "base = 20"
+
+# ---- The mine under the sea ----
+
+[[category]]
+id = "dsa_nfl_ore_category"
+tag = "NFL"
+name = "The Bell Island Contract"
+desc = "The iron at Wabana goes out under Conception Bay, and the men follow it. In a bad year the mine works two days a week, and the island lives on flour. Each year somebody has to decide who gets the ore. The mine is owned in Nova Scotia, and until now nobody here was asked."
+icon = "GFX_decision_category_generic_trade"
+
+[[decision]]
+category = "dsa_nfl_ore_category"
+id = "dsa_nfl_ore_for_germany"
+name = "Sell the Ore to Germany"
+desc = "They pay the most and they pay at once, and they have been buying since 1898. If we refuse, more than a thousand men go back on the dole by Christmas. If we sell, we know what it is for."
+icon = "generic_industry"
+cost = 25
+cooldown = 365
+visible = "country_exists = GER"
+available = """
+dsa_nfl_ore_contracted = no
+NOT = { has_war_with = GER }
+ENG = { NOT = { has_war_with = GER } }
+"""
+effect = """
+add_timed_idea = { idea = dsa_nfl_ore_germany_spirit days = 360 }
+dsa_nfl_raise_solvency = yes
+if = { limit = { date > 1938.1.1 country_exists = ENG } ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_nfl_sold_to_germany } } }
+"""
+ai = """
+base = 6
+modifier = { factor = 0 date > 1939.1.1 }
+"""
+
+[[decision]]
+category = "dsa_nfl_ore_category"
+id = "dsa_nfl_ore_to_sydney"
+name = "Sell the Ore to Sydney"
+desc = "It is a steady price from people who owe us a favor. Nova Scotia's furnaces were built for this ore. So were a good many Cape Breton marriages."
+icon = "generic_train"
+cost = 25
+cooldown = 365
+visible = "country_exists = NVS"
+available = "dsa_nfl_ore_contracted = no NOT = { has_war_with = NVS }"
+effect = "NVS = { country_event = { id = dsa_nfl.40 days = 3 } }"
+ai = "base = 3"
+
+[[decision]]
+category = "dsa_nfl_ore_category"
+id = "dsa_nfl_ore_for_britain"
+name = "Sell the Ore to Britain"
+desc = "Britain pays last and least, and takes the rest off what we owe. The Admiralty would rather that we sold to it than to some others. It has not offered to pay more on that account."
+icon = "generic_naval"
+cost = 25
+cooldown = 365
+visible = "country_exists = ENG"
+available = "dsa_nfl_ore_contracted = no"
+effect = """
+add_timed_idea = { idea = dsa_nfl_ore_britain_spirit days = 360 }
+add_political_power = 25
+"""
+ai = """
+base = 3
+modifier = { factor = 5 date > 1939.1.1 }
+"""
+
+[[decision]]
+category = "dsa_nfl_ore_category"
+id = "dsa_nfl_ask_for_a_grant"
+name = "Ask for a Grant-in-Aid"
+desc = "The deficit goes to London in a tin box. It comes back filled, with a list of things that we are to stop doing."
+icon = "generic_fundraising"
+cost = 25
+cooldown = 365
+visible = "is_subject_of = ENG"
+available = "NOT = { has_idea = dsa_nfl_grant_in_aid_spirit }"
+effect = "ENG = { country_event = { id = dsa_nfl.49 days = 5 } }"
+ai = """
+base = 2
+modifier = { factor = 0 check_variable = { dsa_nfl_solvency > 45 } }
+"""
+
+# ---- Labrador ----
+
+[[category]]
+id = "dsa_nfl_labrador_category"
+tag = "NFL"
+name = "Labrador"
+desc = "A hundred thousand square miles, 4,716 people, thirty-nine radios and no vote. It has been offered for sale twice already. Nobody who did the offering had been to see it, and nobody who lives there was consulted. Whatever we decide, that ought to be said out loud."
+icon = "GFX_decision_category_generic_political_actions"
+
+[[decision]]
+category = "dsa_nfl_labrador_category"
+id = "dsa_nfl_sell_labrador"
+name = "Sell Labrador to Quebec"
+desc = "It would pay off much of the debt in one afternoon. Quebec has claimed the place since before the award of 1927. The people who live in it have not been asked whether they are for sale."
+icon = "generic_break_treaty"
+cost = 75
+once = true
+visible = "has_country_flag = dsa_nfl_labrador_for_sale owns_state = 332"
+available = "country_exists = QUE NOT = { has_war_with = QUE }"
+effect = """
+dsa_nfl_lower_consent = yes
+QUE = { country_event = { id = dsa_nfl.30 days = 5 } }
+"""
+ai = "base = 0"
+
+[[decision]]
+category = "dsa_nfl_labrador_category"
+id = "dsa_nfl_pledge_to_ottawa"
+name = "Pledge Labrador to Ottawa"
+desc = "Borrow from the Bank of Canada, and leave Labrador on the counter as security. It is a loan, not a sale. The people who live on the counter will have to take our word for it."
+icon = "generic_fundraising"
+cost = 50
+once = true
+visible = "has_country_flag = dsa_nfl_labrador_for_sale owns_state = 332"
+available = "country_exists = CAN CAN = { check_variable = { dsa_ca_gold > 30 } }"
+effect = "CAN = { country_event = { id = dsa_nfl.33 days = 5 } }"
+ai = "base = 1"
+
+[[decision]]
+category = "dsa_nfl_labrador_category"
+id = "dsa_nfl_pledge_to_new_york"
+name = "Pledge Labrador to the Americans"
+desc = "The publishers of [dsa_atlantic_voice.GetNameDef] print on our paper, and would like to be sure of the next fifty years of trees. They would lend a good deal to be sure. They think of Labrador as a warehouse, and nobody has told them about the tenants."
+icon = "generic_fundraising"
+cost = 50
+once = true
+visible = "has_country_flag = dsa_nfl_labrador_for_sale owns_state = 332 dsa_atlantic_speaks = yes"
+available = "NOT = { has_war_with = @ATLANTIC }"
+effect = "@ATLANTIC = { country_event = { id = dsa_nfl.33 days = 5 } }"
+ai = "base = 1"
+
+[[decision]]
+category = "dsa_nfl_labrador_category"
+id = "dsa_nfl_mark_the_boundary"
+name = "Mark the Boundary"
+desc = "Send the Rangers up the rivers with a bundle of iron stakes and the text of the award. Quebec will object. It is best to object with somebody standing there."
+icon = "generic_mountain_fortification"
+cost = 50
+cooldown = 730
+visible = "has_country_flag = dsa_nfl_height_of_land owns_state = 332"
+available = "country_exists = QUE NOT = { has_war_with = QUE }"
+effect = "QUE = { country_event = { id = dsa_nfl.36 days = 10 } }"
+ai = "base = 3"
