@@ -1,0 +1,1536 @@
+# The Newfoundland focus tree. Design, sources and layout: docs/design/NFL_tree.md, citing docs/research/ca/newfoundland.md.
+# Rules: docs/standards.md. Newfoundland was never a Canadian province, so this tree keeps no branch of data/focus/canada.toml:
+# their text is about provinces and Ottawa. It has a London branch in place of the Ottawa one.
+
+[tree]
+layout = "stacked"   # placed by tools/focus_layout.py: x here only orders the focuses
+id = "dsa_nfl_tree"
+tag = "NFL"
+initial = "dsa_nfl_the_newfoundland_hotel"
+
+[opinion]
+dsa_nfl_ore_deal = 20
+dsa_nfl_boston_treaty = 30
+dsa_nfl_lease = 30
+dsa_nfl_boundary = -25
+dsa_nfl_surveyed = 15
+dsa_nfl_sold_to_germany = -20
+dsa_nfl_took_the_mills = -40
+dsa_nfl_kept_promise = 40
+
+[loc]
+dsa_nfl_ore_deal = "Ore for Sydney"
+dsa_nfl_boston_treaty = "The Boston treaty"
+dsa_nfl_lease = "A lease on the coast"
+dsa_nfl_boundary = "The Labrador boundary"
+dsa_nfl_surveyed = "Marked the boundary together"
+dsa_nfl_sold_to_germany = "Sells iron to Germany"
+dsa_nfl_took_the_mills = "Took the paper towns"
+dsa_nfl_kept_promise = "Kept the promise of 1933"
+dsa_nfl_tt_solvency_up = "§YSolvency§! rises by §G10§!."
+dsa_nfl_tt_solvency_down = "§YSolvency§! falls by §R10§!."
+dsa_nfl_tt_consent_up = "§YConsent§! rises by §G10§!."
+dsa_nfl_tt_consent_down = "§YConsent§! falls by §R10§!."
+dsa_nfl_tt_need_solvency = "§YSolvency§! is at least §Y60§!."
+dsa_nfl_tt_need_consent = "§YConsent§! is at least §Y60§!."
+dsa_nfl_tt_need_consent_50 = "§YConsent§! is at least §Y50§!, or the democratic party has §Y50%§! support."
+dsa_nfl_tt_ask_mas = "Massachusetts decides whether to sign."
+dsa_nfl_tt_ask_nvs = "Nova Scotia decides whether to buy."
+dsa_nfl_tt_ask_lessee = "The other government decides whether to take it."
+dsa_nfl_tt_canada_on_ballot = "Union with Canada can stand on the ballot of a §YNational Convention§!, once a new Confederation has been proclaimed."
+dsa_nfl_tt_labrador_sale = "Unlocks the decisions to §Rsell or pledge Labrador§!."
+dsa_nfl_tt_boundary = "Unlocks the decision to §Ymark the boundary§! with Quebec."
+dsa_nfl_tt_lasting = "§RNo focus removes this spirit.§!"
+dsa_nfl_tt_convention_cheaper = "A §YNational Convention§! may be called with a §Ysolvency§! of only §Y50§!."
+
+# ---- The Newfoundland Hotel: politics ----
+
+[[focus]]
+id = "dsa_nfl_the_newfoundland_hotel"
+name = "The Newfoundland Hotel"
+desc = "In February 1934 a country with its own parliament signed it away in the ballroom of the best hotel in St. John's. There are seven men in the Commission now. They were all appointed, they are mostly honest, and none of them can be thrown out."
+icon = "GFX_focus_generic_commission"
+x = 14
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 50
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_nfl_a_rest_from_politics"
+name = "A Rest From Politics"
+desc = "That was the royal commission's phrase for it. The patient has now been resting for two years. He has begun to ask what the doctors are doing, and whether he will be sent the bill."
+icon = "GFX_goal_generic_neutrality_focus"
+x = 3
+y = 1
+cost = 7
+requires = ["dsa_nfl_the_newfoundland_hotel"]
+exclusive = ["dsa_nfl_a_meeting_at_the_majestic", "dsa_nfl_the_march_on_government_house", "dsa_nfl_the_rest_without_end"]
+filters = ["POLITICAL"]
+available = "OR = { has_government = neutrality neutrality > 0.30 }"
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = neutrality }
+modifier = { factor = 3 neutrality > 0.30 }
+"""
+reward = """
+add_political_power = 75
+add_popularity = { ideology = neutrality popularity = 0.05 }
+"""
+
+[[focus]]
+id = "dsa_nfl_cottage_hospitals"
+name = "Cottage Hospitals"
+desc = "There are 83 doctors for some thirteen hundred settlements, and most settlements have no road. Build small wooden hospitals, with a nurse in each and a boat at the wharf. Seven are to open this year. The Treasury has asked whether seven are needed."
+icon = "GFX_focus_generic_welfare"
+x = 3
+y = 2
+cost = 7
+requires = ["dsa_nfl_a_rest_from_politics"]
+filters = ["STABILITY", "MANPOWER"]
+ai = 8
+reward = """
+add_stability = 0.05
+add_ideas = dsa_nfl_cottage_hospitals_spirit
+dsa_nfl_lower_solvency = yes
+"""
+
+[[focus]]
+id = "dsa_nfl_extend_the_rangers"
+name = "Extend the Rangers"
+desc = "A Newfoundland Ranger is policeman, game warden, customs officer, relieving officer and truant officer, usually on the same day and by dog team. There are about thirty of them. In most places he is the first civil servant anybody has met."
+icon = "GFX_goal_generic_position_armies"
+x = 1
+y = 3
+requires = ["dsa_nfl_cottage_hospitals"]
+filters = ["POLITICAL", "ARMY_XP"]
+ai = 5
+reward = """
+add_stability = 0.03
+army_experience = 10
+add_ideas = dsa_nfl_rangers_spirit
+"""
+
+[[focus]]
+id = "dsa_nfl_brown_flour"
+name = "Brown Flour"
+desc = "People on relief live on white flour, and the disease it gives them is called beriberi. The Commission's doctors have ordered brown flour in its place. It would work. It is also hated, from here to the Straits, by everybody who has to eat it."
+icon = "GFX_focus_generic_agricultural_subsidies"
+x = 5
+y = 3
+requires = ["dsa_nfl_cottage_hospitals"]
+filters = ["STABILITY"]
+ai = 5
+reward = """
+add_ideas = dsa_nfl_brown_flour_spirit
+add_stability = -0.03
+dsa_nfl_lower_consent = yes
+"""
+
+[[focus]]
+id = "dsa_nfl_challenge_the_school_boards"
+name = "Challenge the School Boards"
+desc = "Every school belongs to a church, and one child in four is not in any of them. The British commissioners tried to change this in 1935. The churches, which had not agreed on anything since the Reformation, agreed at once. Try again."
+icon = "GFX_focus_ARG_universidad_de_buenos_aires"
+x = 1
+y = 4
+requires = ["dsa_nfl_extend_the_rangers"]
+exclusive = ["dsa_nfl_a_grant_for_every_church"]
+filters = ["RESEARCH", "STABILITY"]
+ai = 2
+reward = """
+add_ideas = dsa_nfl_public_schools_spirit
+add_stability = -0.05
+dsa_nfl_lower_consent = yes
+"""
+
+[[focus]]
+id = "dsa_nfl_a_grant_for_every_church"
+name = "A Grant for Every Church"
+desc = "The school grant was cut in half in 1932. Put it back, share it by the census as before, and leave the catechism to those who understand it. The children in Labrador will get what is left over, which is what they always got."
+icon = "GFX_focus_generic_concessions"
+x = 3
+y = 4
+requires = ["dsa_nfl_extend_the_rangers"]
+exclusive = ["dsa_nfl_challenge_the_school_boards"]
+filters = ["STABILITY"]
+ai = 4
+reward = """
+add_stability = 0.05
+add_political_power = 25
+dsa_nfl_lower_solvency = yes
+"""
+
+[[focus]]
+id = "dsa_nfl_markland"
+name = "Land Settlement at Markland"
+desc = "Take families off the dole, give them an acre of stumps and call it a farm. The soil at Markland is thin, the summer is short, and most of the settlers used to be fishermen. It costs a great deal, and people keep being shown it."
+icon = "GFX_focus_generic_land_reclamation"
+x = 6
+y = 4
+requires = ["dsa_nfl_brown_flour"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 4
+reward = """
+add_manpower = 500
+add_stability = 0.02
+dsa_ca_strengthen_primary = yes
+dsa_nfl_lower_solvency = yes
+"""
+
+[[focus]]
+id = "dsa_nfl_coakers_advisory_council"
+name = "Mr. Coaker's Advisory Council"
+desc = "In November 1935 William Coaker, who once had twenty thousand fishermen behind him, wrote to ask if local people might be allowed to advise. He was told no, politely. He is ill now, and he has written again. Say yes."
+icon = "GFX_focus_generic_conference"
+x = 4
+y = 5
+requires_any = ["dsa_nfl_challenge_the_school_boards", "dsa_nfl_a_grant_for_every_church", "dsa_nfl_markland"]
+filters = ["POLITICAL"]
+ai = 8
+reward = """
+dsa_nfl_raise_consent = yes
+dsa_nfl_raise_consent = yes
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_nfl_a_commission_that_explains_itself"
+name = "A Commission That Explains Itself"
+desc = "Laws are made in a closed room and printed in the Gazette. From now on the estimates are published first, and a commissioner sits on a platform while people shout at him. Two have volunteered. Lodge did not."
+icon = "GFX_goal_generic_propaganda"
+x = 4
+y = 6
+requires = ["dsa_nfl_coakers_advisory_council"]
+filters = ["POLITICAL"]
+ai = 8
+reward = """
+dsa_nfl_raise_consent = yes
+dsa_nfl_raise_consent = yes
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_nfl_a_meeting_at_the_majestic"
+name = "A Meeting at the Majestic"
+desc = "On 5 April 1932 two thousand people left the Majestic Theatre with a petition. By evening there were ten thousand, the parliament was a wreck and the prime minister had gone out by a side door. The theater is booked again. There are ushers this time."
+icon = "GFX_focus_generic_support_the_left_right"
+x = 10
+y = 1
+cost = 7
+requires = ["dsa_nfl_the_newfoundland_hotel"]
+exclusive = ["dsa_nfl_a_rest_from_politics", "dsa_nfl_the_march_on_government_house", "dsa_nfl_the_rest_without_end"]
+filters = ["POLITICAL"]
+available = "OR = { has_government = democratic democratic > 0.30 }"
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = democratic }
+modifier = { factor = 3 democratic > 0.30 }
+"""
+reward = """
+add_popularity = { ideology = democratic popularity = 0.10 }
+dsa_nfl_raise_consent = yes
+"""
+
+[[focus]]
+id = "dsa_nfl_hear_sir_richard"
+name = "Hear Sir Richard"
+desc = "Sir Richard Squires was chased out of office by a mob, and thinks he could win an election tomorrow. He may be right. He is clever, he remembers everybody's name, and several ledgers from his last government have never been found."
+icon = "GFX_focus_mex_jefe_maximo"
+x = 8
+y = 2
+cost = 7
+requires = ["dsa_nfl_a_meeting_at_the_majestic"]
+exclusive = ["dsa_nfl_anyone_but_squires"]
+filters = ["POLITICAL"]
+ai = 3
+reward = """
+add_popularity = { ideology = democratic popularity = 0.10 }
+add_political_power = 75
+add_stability = -0.05
+hidden_effect = { set_country_flag = dsa_nfl_squires_chosen }
+"""
+
+[[focus]]
+id = "dsa_nfl_anyone_but_squires"
+name = "Anyone but Squires"
+desc = "Gordon Bradley is a lawyer who voted against giving up the parliament and has said so ever since. He brings no scandal. He also brings no band, no torches and no free rum, and some districts have asked if this is an oversight."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 12
+y = 2
+cost = 7
+requires = ["dsa_nfl_a_meeting_at_the_majestic"]
+exclusive = ["dsa_nfl_hear_sir_richard"]
+filters = ["POLITICAL"]
+ai = 4
+reward = """
+add_popularity = { ideology = democratic popularity = 0.05 }
+add_stability = 0.05
+hidden_effect = { set_country_flag = dsa_nfl_bradley_chosen }
+"""
+
+[[focus]]
+id = "dsa_nfl_an_elected_commission"
+name = "An Elected Commission"
+desc = "Coaker proposed this in 1925: a commission chosen by the voters, and no parties. It is less than a parliament and a great deal more than what we have. London cannot find a rule against it, and is still looking."
+icon = "GFX_focus_generic_vote"
+x = 10
+y = 3
+requires_any = ["dsa_nfl_hear_sir_richard", "dsa_nfl_anyone_but_squires"]
+filters = ["POLITICAL"]
+ai = 6
+reward = """
+dsa_nfl_raise_consent = yes
+dsa_nfl_raise_consent = yes
+add_popularity = { ideology = democratic popularity = 0.05 }
+"""
+
+[[focus]]
+id = "dsa_nfl_bring_back_cashin"
+name = "Bring Back Major Cashin"
+desc = "Peter Cashin was the finance minister who stood up in 1932 and said that the minutes had been falsified. Then he left. He has been sent the fare home, and he has wired back to ask who signed the check and out of what account."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 8
+y = 4
+requires = ["dsa_nfl_an_elected_commission"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+dsa_nfl_peter_cashin_arrives = yes
+dsa_nfl_raise_consent = yes
+add_stability = -0.02
+"""
+
+[[focus]]
+id = "dsa_nfl_reopen_the_colonial_building"
+name = "Reopen the Colonial Building"
+desc = "The windows have been mended, and the piano that went into Bannerman Park in 1932 has been replaced by a smaller one. The Speaker's chair was found in a boarding house. The members will sit where they always sat, and the public gallery has a new railing."
+icon = "GFX_focus_AFG_revive_the_1923_constitution"
+x = 12
+y = 4
+requires = ["dsa_nfl_an_elected_commission"]
+filters = ["POLITICAL"]
+available = """
+custom_trigger_tooltip = {
+	tooltip = dsa_nfl_tt_need_consent_50
+	OR = {
+		check_variable = { var = dsa_nfl_consent value = 49 compare = greater_than }
+		democratic > 0.50
+	}
+}
+"""
+ai = 8
+reward = """
+set_politics = { ruling_party = democratic elections_allowed = yes }
+if = {
+	limit = { has_country_flag = dsa_nfl_squires_chosen }
+	dsa_nfl_richard_squires_arrives = yes
+	promote_character = dsa_nfl_richard_squires
+}
+else = {
+	dsa_nfl_gordon_bradley_arrives = yes
+	promote_character = dsa_nfl_gordon_bradley
+}
+dsa_nfl_raise_consent = yes
+"""
+
+[[focus]]
+id = "dsa_nfl_the_bonavista_platform"
+name = "The Bonavista Platform"
+desc = "The Fishermen's Protective Union wrote it in 1912: fair grading of fish, night schools, old-age pensions, a minimum wage and the right to throw out a member who forgot them. It won eight seats of nine. It was not, in the end, carried out."
+icon = "GFX_focus_generic_workers_and_farmers_rise"
+x = 10
+y = 5
+requires = ["dsa_nfl_reopen_the_colonial_building"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 5
+reward = """
+add_stability = 0.05
+dsa_ca_strengthen_primary = yes
+add_ideas = dsa_nfl_bonavista_spirit
+dsa_nfl_lower_solvency = yes
+"""
+
+[[focus]]
+id = "dsa_nfl_a_house_with_an_opposition"
+name = "A House With an Opposition"
+desc = "For two years nobody has been paid to say that the government is wrong. There are now eleven people paid to do it. The government finds this trying, and the price of a load of gravel has come down by a third."
+icon = "GFX_goal_generic_national_unity"
+x = 13
+y = 6
+requires = ["dsa_nfl_reopen_the_colonial_building"]
+filters = ["POLITICAL"]
+available = "has_government = democratic"
+ai = 5
+reward = """
+add_stability = 0.05
+dsa_nfl_raise_solvency = yes
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_nfl_the_march_on_government_house"
+name = "The March on Government House"
+desc = "In January 1935 the Unemployed Committee marched to the governor's gate and was stopped there. In May the police used batons and a jury found the leaders not guilty. The Committee has no party, no money and no rifles. It has a grievance and a good drum."
+icon = "GFX_focus_generic_red_flags"
+x = 19
+y = 1
+cost = 7
+requires = ["dsa_nfl_the_newfoundland_hotel"]
+exclusive = ["dsa_nfl_a_rest_from_politics", "dsa_nfl_a_meeting_at_the_majestic", "dsa_nfl_the_rest_without_end"]
+filters = ["POLITICAL"]
+available = "OR = { has_government = communism communism > 0.05 }"
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = communism }
+modifier = { factor = 3 communism > 0.30 }
+"""
+reward = """
+add_popularity = { ideology = communism popularity = 0.15 }
+dsa_nfl_raise_consent = yes
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_nfl_double_the_dole"
+name = "Double the Dole"
+desc = "The ration is worth about two dollars a month. It covers half of what a body needs, and the committee has worked out which half. Double it."
+icon = "GFX_focus_generic_welfare"
+x = 19
+y = 2
+cost = 7
+requires = ["dsa_nfl_the_march_on_government_house"]
+filters = ["STABILITY"]
+ai = 6
+reward = """
+if = {
+	limit = { has_idea = dsa_nfl_the_dole_spirit }
+	swap_ideas = { remove_idea = dsa_nfl_the_dole_spirit add_idea = dsa_nfl_the_double_dole_spirit }
+}
+else = { add_ideas = dsa_nfl_the_double_dole_spirit }
+add_stability = 0.05
+add_popularity = { ideology = communism popularity = 0.05 }
+dsa_nfl_lower_solvency = yes
+"""
+
+[[focus]]
+id = "dsa_nfl_publish_the_bradley_report"
+name = "Publish the Bradley Report"
+desc = "In 1934 the Commission had a lawyer find out what the loggers earned. He found that it was about twenty dollars a month after the company store. The Commission thanked him and locked it in a drawer. The drawer has been opened."
+icon = "GFX_focus_generic_radio_communication"
+x = 17
+y = 3
+requires = ["dsa_nfl_double_the_dole"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.10 }
+dsa_nfl_raise_consent = yes
+add_war_support = 0.03
+"""
+
+[[focus]]
+id = "dsa_nfl_the_committee_sits"
+name = "The Committee Sits"
+desc = "The longshoremen will not load and the constables will not charge. The Unemployed Committee has moved into the Colonial Building, which was empty. Its first act is to elect somebody to look after the furnace. He is the first man there in years to be working full time."
+icon = "GFX_focus_generic_communist"
+x = 21
+y = 3
+cost = 7
+requires = ["dsa_nfl_double_the_dole"]
+filters = ["POLITICAL"]
+available = "OR = { has_government = communism communism > 0.30 }"
+ai = 7
+reward = """
+set_politics = { ruling_party = communism elections_allowed = no }
+dsa_nfl_unemployed_committee_arrives = yes
+promote_character = dsa_nfl_unemployed_committee
+if = { limit = { has_idea = dsa_nfl_commission_spirit } remove_ideas = dsa_nfl_commission_spirit }
+add_ideas = dsa_nfl_committee_government_spirit
+dsa_nfl_raise_consent = yes
+"""
+
+[[focus]]
+id = "dsa_nfl_one_union_on_bell_island"
+name = "One Union on Bell Island"
+desc = "The iron miners have had no union since 1926. They work under the sea, by lamplight, for a company in another country. The meeting was held in the parish hall, and it was the parish priest who counted the hands."
+icon = "GFX_focus_ITA_workers_unions"
+x = 17
+y = 4
+requires_any = ["dsa_nfl_publish_the_bradley_report", "dsa_nfl_the_committee_sits"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 5
+reward = """
+add_stability = 0.03
+add_ideas = dsa_nfl_one_union_spirit
+"""
+
+[[focus]]
+id = "dsa_nfl_take_the_company_towns"
+name = "Take the Company Towns"
+desc = "In Grand Falls the paper company owns the mill, the houses and the say in who may live in them. The say is now ours. The mill manager has gone home by the first boat, and has taken the drawings with him."
+icon = "GFX_focus_IRQ_nationalize_the_anglo_iraqi_oil_company"
+x = 21
+y = 4
+requires = ["dsa_nfl_the_committee_sits"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+random_owned_controlled_state = {
+	limit = { state = 1243 }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+dsa_nfl_lower_solvency = yes
+add_stability = -0.03
+if = { limit = { country_exists = ENG } ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_nfl_took_the_mills } } }
+"""
+
+[[focus]]
+id = "dsa_nfl_commonwealth_of_the_coast"
+name = "A Commonwealth of the Coast"
+desc = "The Committee writes to the miners of Cape Breton, the mill hands of Fall River and anybody else who has lately taken over a building. It proposes a common price for fish. The replies are warm, and several of them ask whether we have any flour."
+icon = "GFX_goal_generic_major_alliance"
+x = 19
+y = 5
+requires = ["dsa_nfl_one_union_on_bell_island", "dsa_nfl_take_the_company_towns"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+dsa_nfl_raise_consent = yes
+add_war_support = 0.05
+add_political_power = 50
+dsa_ca_strengthen_primary = yes
+"""
+
+[[focus]]
+id = "dsa_nfl_the_rest_without_end"
+name = "The Rest Without End"
+desc = "Certain officials and certain gentlemen of Water Street have found the last two years restful. There have been no speeches, no elections and no questions about contracts. They wonder, over a good dinner, why it should ever stop."
+icon = "GFX_focus_generic_conspiracy"
+x = 26
+y = 1
+cost = 7
+requires = ["dsa_nfl_the_newfoundland_hotel"]
+exclusive = ["dsa_nfl_a_rest_from_politics", "dsa_nfl_a_meeting_at_the_majestic", "dsa_nfl_the_march_on_government_house"]
+filters = ["POLITICAL"]
+available = "OR = { has_government = fascism fascism > 0.08 }"
+ai_raw = """
+base = 0
+modifier = { add = 20 has_government = fascism }
+modifier = { add = 3 fascism > 0.30 }
+"""
+reward = """
+add_popularity = { ideology = fascism popularity = 0.15 }
+dsa_nfl_lower_consent = yes
+"""
+
+[[focus]]
+id = "dsa_nfl_the_permanent_commission"
+name = "The Permanent Commission"
+desc = "A notice in the Gazette removes the word 'temporary.' The new Commission does not print the names of its members. If you ask at the desk you are given a form. The form asks for your name."
+icon = "GFX_focus_generic_annex_country"
+x = 26
+y = 2
+cost = 7
+requires = ["dsa_nfl_the_rest_without_end"]
+filters = ["POLITICAL"]
+available = "OR = { has_government = fascism fascism > 0.30 }"
+ai = 5
+reward = """
+set_politics = { ruling_party = fascism elections_allowed = no }
+dsa_nfl_permanent_commission_arrives = yes
+promote_character = dsa_nfl_permanent_commission
+if = {
+	limit = { has_idea = dsa_nfl_commission_spirit }
+	swap_ideas = { remove_idea = dsa_nfl_commission_spirit add_idea = dsa_nfl_permanent_commission_spirit }
+}
+else = { add_ideas = dsa_nfl_permanent_commission_spirit }
+dsa_nfl_lower_consent = yes
+add_stability = -0.05
+custom_effect_tooltip = dsa_nfl_tt_lasting
+"""
+
+[[focus]]
+id = "dsa_nfl_the_notice_board"
+name = "The Notice Board"
+desc = "The Daily News and the Evening Telegram have been combined, simplified and reduced to one sheet, which is pinned up outside the post office. It has the weather, the price of fish and a list of things that are forbidden. The weather is still accurate."
+icon = "GFX_focus_generic_strike_at_democracy2"
+x = 26
+y = 3
+requires = ["dsa_nfl_the_permanent_commission"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_political_power = 25
+dsa_nfl_lower_consent = yes
+add_popularity = { ideology = democratic popularity = 0.03 }
+"""
+
+[[focus]]
+id = "dsa_nfl_the_books_are_closed"
+name = "The Books Are Closed"
+desc = "The accounts are no longer published. The committee says that the country is solvent. Three clerks who thought otherwise have been sent to count nets in the Straits, and two of the merchants on the committee have bought a third merchant."
+icon = "GFX_focus_generic_strike_at_democracy3"
+x = 26
+y = 4
+requires = ["dsa_nfl_the_notice_board"]
+filters = ["POLITICAL", "INDUSTRY"]
+ai = 5
+reward = """
+dsa_nfl_lower_solvency = yes
+add_political_power = 50
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_nfl_nobody_leaves_without_a_card"
+name = "Nobody Leaves Without a Card"
+desc = "Young men have been going to Boston for eighty years, and it was how the island fed itself. Now they need a card to board the boat. There are eleven thousand miles of coast and thirty Rangers, so they go anyway, and do not write home, in case the letters are read."
+icon = "GFX_focus_generic_immigration"
+x = 26
+y = 5
+requires = ["dsa_nfl_the_books_are_closed"]
+filters = ["POLITICAL", "MANPOWER"]
+ai = 5
+reward = """
+add_manpower = -1500
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_nfl_a_quiet_country"
+name = "A Quiet Country"
+desc = "It is very quiet. The harbor police have a launch and a searchlight. At night the searchlight goes along the wharves, one after another, and in the outports they put out their lamps when they see the boat."
+icon = "GFX_goal_generic_fortify_city"
+x = 26
+y = 6
+requires = ["dsa_nfl_nobody_leaves_without_a_card"]
+filters = ["POLITICAL", "ARMY_XP"]
+ai = 5
+reward = """
+army_experience = 10
+331 = { add_building_construction = { type = coastal_bunker level = 1 instant_build = yes province = 12505 } }
+add_war_support = -0.05
+"""
+
+# ---- The ledger: fish, paper, ore and a runway ----
+
+[[focus]]
+id = "dsa_nfl_the_treasurys_ledger"
+name = "The Treasury's Ledger"
+desc = "Revenue is $9.8 million and spending is $11.9 million. The British Treasury makes up the difference, and would like that remembered. Everything the country owes was borrowed for a railway or a war."
+icon = "GFX_goal_generic_trade"
+x = 40
+y = 0
+cost = 5
+filters = ["INDUSTRY"]
+ai = 18
+reward = """
+add_political_power = 25
+add_cic = 200
+"""
+
+[[focus]]
+id = "dsa_nfl_the_fisheries_board"
+name = "The Fisheries Board"
+desc = "Thirty-four thousand men fish for cod, and until now every merchant has shipped when he liked and undersold his neighbor in Oporto. One board will grade it and time it. Several merchants are ruined by the idea and expect to be ruined every year."
+icon = "GFX_focus_generic_farmland"
+x = 35
+y = 1
+requires = ["dsa_nfl_the_treasurys_ledger"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 7
+reward = """
+dsa_nfl_raise_solvency = yes
+dsa_ca_strengthen_primary = yes
+"""
+
+[[focus]]
+id = "dsa_nfl_cash_for_fish"
+name = "Cash for Fish"
+desc = "The merchant lends the twine in spring and takes the fish in fall, at a price he sets on the wharf. Some families have never handled a dollar bill. By law, from this season, fish is paid for in money. A good many merchants will not lend twine again."
+icon = "GFX_focus_generic_currency_reforms"
+x = 33
+y = 2
+requires = ["dsa_nfl_the_fisheries_board"]
+exclusive = ["dsa_nfl_the_fishermens_co_operatives"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 4
+reward = """
+if = { limit = { has_idea = dsa_nfl_truck_system_spirit } remove_ideas = dsa_nfl_truck_system_spirit }
+add_ideas = dsa_nfl_cash_for_fish_spirit
+add_stability = -0.03
+dsa_nfl_raise_consent = yes
+"""
+
+[[focus]]
+id = "dsa_nfl_the_fishermens_co_operatives"
+name = "The Fishermen's Co-operatives"
+desc = "Joe Smallwood of Bonavista has signed up eight thousand fishermen, or says he has. He is small, poor, bow-tied and impossible to interrupt. Lend his co-operative the money for salt, and send somebody along to write down what it was spent on."
+icon = "GFX_focus_generic_self_management"
+x = 37
+y = 2
+requires = ["dsa_nfl_the_fisheries_board"]
+exclusive = ["dsa_nfl_cash_for_fish"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 4
+reward = """
+if = { limit = { has_idea = dsa_nfl_truck_system_spirit } remove_ideas = dsa_nfl_truck_system_spirit }
+add_ideas = dsa_nfl_co_operative_stores_spirit
+dsa_nfl_lower_solvency = yes
+"""
+
+[[focus]]
+id = "dsa_nfl_the_fresh_fish_plant"
+name = "The Fresh-Fish Plant"
+desc = "Salt cod is sold to Catholics in hot countries who have less money every year. Frozen cod could be sold to anybody with a stove. It needs a plant, a cold store and an engineer who does not mind the smell."
+icon = "GFX_goal_generic_construct_civ_factory"
+x = 35
+y = 3
+requires_any = ["dsa_nfl_cash_for_fish", "dsa_nfl_the_fishermens_co_operatives"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+random_owned_controlled_state = {
+	limit = { state = 331 }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+dsa_nfl_raise_solvency = yes
+"""
+
+[[focus]]
+id = "dsa_nfl_the_fishery_laboratory"
+name = "A Fishery Laboratory"
+desc = "For four hundred years people have known where the cod were by going to look. Two biologists have a boat, a thermometer and a theory. The skippers find the theory very funny, and have started to bring them samples."
+icon = "GFX_goal_generic_scientific_exchange"
+x = 33
+y = 4
+requires = ["dsa_nfl_the_fresh_fish_plant"]
+filters = ["RESEARCH"]
+ai = 5
+reward = "add_research_slot = 1"
+
+[[focus]]
+id = "dsa_nfl_work_not_flour"
+name = "Work, Not Flour"
+desc = "A quarter of the people are on relief, and most of them would sooner have an ax. Roads, wharves and drains, paid in cash on Saturday. The relieving officers will have to be found some work too."
+icon = "GFX_focus_generic_workers"
+x = 37
+y = 4
+requires = ["dsa_nfl_the_fresh_fish_plant"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 9
+reward = """
+if = { limit = { has_idea = dsa_nfl_the_dole_spirit } remove_ideas = dsa_nfl_the_dole_spirit }
+if = { limit = { has_idea = dsa_nfl_the_double_dole_spirit } remove_ideas = dsa_nfl_the_double_dole_spirit }
+random_owned_controlled_state = {
+	limit = { state = 331 }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_stability = 0.05
+dsa_nfl_raise_consent = yes
+"""
+
+[[focus]]
+id = "dsa_nfl_the_paper_towns"
+name = "The Paper Towns"
+desc = "Grand Falls and Corner Brook make newsprint for London and New York. New York now has fewer advertisements and more customs houses. The machines are among the best in the world, and are running about half the time."
+icon = "GFX_goal_generic_construction2"
+x = 42
+y = 1
+requires = ["dsa_nfl_the_treasurys_ledger"]
+filters = ["INDUSTRY"]
+ai = 6
+reward = """
+random_owned_controlled_state = {
+	limit = { state = 1243 }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+dsa_nfl_raise_solvency = yes
+"""
+
+[[focus]]
+id = "dsa_nfl_pay_the_loggers"
+name = "Pay the Loggers"
+desc = "Nine thousand men cut the wood, at about $1.40 a cord, in camps with a stove at one end and frost at the other. Put a floor under the price and a floor under the bunkhouse. The companies have mentioned Sweden."
+icon = "GFX_focus_NOR_a_resurgent_labor_movement"
+x = 40
+y = 2
+requires = ["dsa_nfl_the_paper_towns"]
+exclusive = ["dsa_nfl_keep_the_mills_sweet"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 3
+reward = """
+add_stability = 0.05
+dsa_nfl_raise_consent = yes
+add_ideas = dsa_nfl_loggers_wage_spirit
+"""
+
+[[focus]]
+id = "dsa_nfl_keep_the_mills_sweet"
+name = "Keep the Mills Sweet"
+desc = "Two companies pay for half the ships that call here. Give them cheap timber, cheap water and no trouble, and they will put in another machine. The loggers will hear about it from the walking boss."
+icon = "GFX_focus_generic_concessions"
+x = 44
+y = 2
+requires = ["dsa_nfl_the_paper_towns"]
+exclusive = ["dsa_nfl_pay_the_loggers"]
+filters = ["INDUSTRY"]
+ai = 4
+reward = """
+add_ideas = dsa_nfl_mill_agreement_spirit
+dsa_nfl_raise_solvency = yes
+dsa_nfl_lower_consent = yes
+"""
+
+[[focus]]
+id = "dsa_nfl_the_buchans_concentrates"
+name = "The Buchans Mill"
+desc = "Lead, zinc, copper, silver and a little gold, from a hill in the middle of nowhere. The man who found it in 1905 was paid two dollars and fifty cents. An American company has done rather better since."
+icon = "GFX_focus_CONGO_bakwanga_mine"
+x = 42
+y = 3
+requires_any = ["dsa_nfl_pay_the_loggers", "dsa_nfl_keep_the_mills_sweet"]
+filters = ["INDUSTRY", "RESEARCH"]
+ai = 4
+reward = """
+add_tech_bonus = { name = dsa_nfl_the_buchans_concentrates bonus = 0.75 uses = 1 category = industry }
+dsa_nfl_raise_solvency = yes
+"""
+
+[[focus]]
+id = "dsa_nfl_the_second_machine"
+name = "The Second Paper Machine"
+desc = "It weighs six hundred tons and came from Lancashire in crates numbered in the wrong order. When it runs, the whole of Corner Brook hums at a pitch slightly below middle C. People sleep badly when it stops."
+icon = "GFX_goal_generic_construction"
+x = 44
+y = 4
+requires = ["dsa_nfl_the_buchans_concentrates"]
+filters = ["INDUSTRY"]
+ai = 4
+reward = """
+random_owned_controlled_state = {
+	limit = { state = 1243 }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_nfl_the_wabana_mines"
+name = "The Wabana Mines"
+desc = "The iron runs out under Conception Bay, and the men walk down to it below the sea. It is good ore. It is owned in Nova Scotia, and its best customer is Germany, which has lately been wanting a great deal."
+icon = "GFX_focus_generic_mineral_prospecting"
+x = 48
+y = 1
+requires = ["dsa_nfl_the_treasurys_ledger"]
+filters = ["INDUSTRY"]
+ai = 7
+reward = """
+add_resource = { type = steel amount = 4 state = 331 }
+dsa_nfl_raise_solvency = yes
+"""
+
+[[focus]]
+id = "dsa_nfl_the_railway_shops"
+name = "The Railway Shops"
+desc = "The government bought the railway in 1923 and has lost money on it nearly every year, but the shops at St. John's can make nearly anything out of nearly nothing. They have had to. Let them try rifle parts."
+icon = "GFX_goal_generic_construct_mil_factory"
+x = 46
+y = 2
+requires = ["dsa_nfl_the_wabana_mines"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+random_owned_controlled_state = {
+	limit = { state = 331 }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_nfl_the_dry_dock"
+name = "The Dry Dock"
+desc = "Ships that lose an argument with the ice come here to be mended. With three more cranes, somebody might be persuaded to have one built."
+icon = "GFX_goal_generic_construct_naval_dockyard"
+x = 50
+y = 2
+requires = ["dsa_nfl_the_wabana_mines"]
+filters = ["INDUSTRY", "NAVY_XP"]
+ai = 6
+reward = """
+random_owned_controlled_state = {
+	limit = { state = 331 }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = dockyard level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_nfl_the_narrow_gauge"
+name = "The Narrow Gauge"
+desc = "It is 547 miles from St. John's to Port aux Basques and the express takes a day and a night, if there is no wind at the Gaff Topsails. New rail, new ballast and a man to watch the wind."
+icon = "GFX_focus_generic_railroad"
+x = 46
+y = 3
+requires = ["dsa_nfl_the_railway_shops"]
+filters = ["INDUSTRY"]
+ai = 4
+reward = """
+331 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+1243 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+"""
+
+[[focus]]
+id = "dsa_nfl_a_forge_for_the_ore"
+name = "A Forge for the Ore"
+desc = "For forty years the ore has gone out as rock and come back as stoves. A small forge will not change that. It will make anchors, sled runners and shell cases, which is three things more than last year."
+icon = "GFX_goal_generic_production"
+x = 48
+y = 4
+requires = ["dsa_nfl_the_railway_shops", "dsa_nfl_the_dry_dock"]
+filters = ["INDUSTRY", "RESEARCH"]
+ai = 4
+reward = """
+random_owned_controlled_state = {
+	limit = { state = 331 }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+}
+add_tech_bonus = { name = dsa_nfl_a_forge_for_the_ore bonus = 0.5 uses = 1 category = construction_tech }
+"""
+
+[[focus]]
+id = "dsa_nfl_the_newfoundland_airport"
+name = "The Newfoundland Airport"
+desc = "On a plateau near Gander Lake, 216 miles from the capital by rail and nowhere near anything else, they are laying out four runways. There has never been an airplane large enough to need them. The engineers say that there will be."
+icon = "GFX_goal_generic_build_airforce"
+x = 54
+y = 1
+requires = ["dsa_nfl_the_treasurys_ledger"]
+filters = ["INDUSTRY", "AIR_XP"]
+ai = 7
+reward = """
+1243 = { add_building_construction = { type = air_base level = 3 instant_build = yes } }
+random_owned_controlled_state = {
+	limit = { state = 1243 }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+dsa_nfl_raise_solvency = yes
+"""
+
+[[focus]]
+id = "dsa_nfl_flying_boats_at_botwood"
+name = "Flying Boats at Botwood"
+desc = "The great flying boats will come down at Botwood to take on fuel and let the passengers stretch. The town has put up a waiting room with electric light. The passengers are said to be film stars, and children have been sitting on the hill since Tuesday."
+icon = "GFX_goal_generic_air_naval_bomber"
+x = 52
+y = 2
+requires = ["dsa_nfl_the_newfoundland_airport"]
+filters = ["AIR_XP", "RESEARCH"]
+ai = 4
+reward = """
+air_experience = 20
+add_tech_bonus = { name = dsa_nfl_flying_boats_at_botwood bonus = 1.0 uses = 1 category = naval_bomber }
+dsa_nfl_raise_solvency = yes
+"""
+
+[[focus]]
+id = "dsa_nfl_weather_from_the_edge"
+name = "Weather From the Edge"
+desc = "The weather in Europe on Thursday is over Newfoundland on Monday. Nobody had thought to charge for it."
+icon = "GFX_goal_generic_radar"
+x = 56
+y = 2
+requires = ["dsa_nfl_the_newfoundland_airport"]
+filters = ["RESEARCH"]
+ai = 4
+reward = "add_tech_bonus = { name = dsa_nfl_weather_from_the_edge bonus = 1.0 uses = 1 category = electronics }"
+
+# ---- The London branch ----
+
+[[focus]]
+id = "dsa_nfl_the_dominions_office"
+name = "The Dominions Office"
+desc = "Letters about herring, hymn books and drains go to a building in Whitehall and come back in six weeks with initials on them. It is a courteous way to be governed. The man who handles our file has been as far west as Bristol."
+icon = "GFX_focus_generic_british_trade"
+x = 66
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 14
+reward = "add_political_power = 50"
+
+[[focus]]
+id = "dsa_nfl_the_promise_of_1933"
+name = "The Promise of 1933"
+desc = "Self-government is to be given back when the country is self-supporting, and its people ask for it. That is what was said. Nobody has written down who does the sums, or how they are supposed to ask. Request the page and frame it."
+icon = "GFX_focus_CHL_endorse_the_constitution"
+x = 64
+y = 1
+requires = ["dsa_nfl_the_dominions_office"]
+filters = ["POLITICAL"]
+ai = 8
+reward = """
+dsa_nfl_raise_consent = yes
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_nfl_the_development_fund"
+name = "The Colonial Development Fund"
+desc = "We were a dominion on the same shelf as Australia, and may now apply to a fund for colonies. The forms are the same ones they use in Nyasaland. There is £670,500 on the other end of them, so somebody will have to swallow it."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 69
+y = 1
+requires = ["dsa_nfl_the_dominions_office"]
+filters = ["INDUSTRY"]
+ai = 6
+reward = """
+1243 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+331 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+dsa_ca_strengthen_primary = yes
+dsa_nfl_lower_consent = yes
+"""
+
+[[focus]]
+id = "dsa_nfl_a_local_man"
+name = "A Local Man in Every Office"
+desc = "Three of the seven commissioners are from here. London's men hold the money, the resources and the public works. Appoint local men as secretaries, and let them see the figures. The British commissioners will be home in two years. Somebody has to know where the files are."
+icon = "GFX_focus_generic_self_management"
+x = 62
+y = 2
+requires = ["dsa_nfl_the_promise_of_1933"]
+filters = ["POLITICAL"]
+ai = 6
+reward = """
+dsa_nfl_raise_consent = yes
+add_stability = 0.02
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_nfl_another_grant"
+name = "Another Grant-in-Aid"
+desc = "The deficit is paid from London, on conditions. Ask for more of the money and take more of the conditions. An inspector of expenditure will be sailing on the Nova Scotia, with his own pencils."
+icon = "GFX_goal_generic_consumer_goods"
+x = 65
+y = 2
+requires = ["dsa_nfl_the_promise_of_1933"]
+exclusive = ["dsa_nfl_our_own_accounts"]
+filters = ["INDUSTRY"]
+ai = 4
+reward = """
+dsa_nfl_raise_solvency = yes
+dsa_nfl_raise_solvency = yes
+dsa_nfl_lower_consent = yes
+add_ideas = dsa_nfl_grant_in_aid_spirit
+"""
+
+[[focus]]
+id = "dsa_nfl_our_own_accounts"
+name = "Our Own Accounts"
+desc = "Stop asking. Spend what comes in at the customs house, publish it every quarter and let people see how little there is. It will be a thin winter, and it will be our own."
+icon = "GFX_focus_CHL_strengthen_the_central_bank"
+x = 68
+y = 2
+requires = ["dsa_nfl_the_promise_of_1933"]
+exclusive = ["dsa_nfl_another_grant"]
+filters = ["INDUSTRY"]
+ai = 4
+reward = """
+dsa_nfl_raise_consent = yes
+dsa_nfl_raise_consent = yes
+dsa_nfl_lower_solvency = yes
+add_ideas = dsa_nfl_own_accounts_spirit
+"""
+
+[[focus]]
+id = "dsa_nfl_renegotiate_the_guarantee"
+name = "Renegotiate the Guarantee"
+desc = "Britain stands behind the bonds at three per cent, and has never had to pay one. Thirty-five million dollars of them were for sending men to Beaumont-Hamel. There is a feeling that somebody might mention this. Mention it."
+icon = "GFX_focus_generic_treaty"
+x = 66
+y = 3
+requires_any = ["dsa_nfl_another_grant", "dsa_nfl_our_own_accounts"]
+filters = ["INDUSTRY", "POLITICAL"]
+ai = 6
+reward = """
+dsa_nfl_raise_solvency = yes
+dsa_nfl_raise_solvency = yes
+add_political_power = -25
+"""
+
+[[focus]]
+id = "dsa_nfl_the_question_in_the_commons"
+name = "A Question in the Commons"
+desc = "A Labour member has asked the Secretary of State how long a country may be governed without a vote before it stops being an emergency. The Secretary of State will look into it. Three Conservatives were seen to nod."
+icon = "GFX_focus_generic_election"
+x = 64
+y = 4
+requires = ["dsa_nfl_renegotiate_the_guarantee"]
+filters = ["POLITICAL"]
+ai = 6
+reward = """
+dsa_nfl_raise_consent = yes
+custom_effect_tooltip = dsa_nfl_tt_convention_cheaper
+hidden_effect = { set_country_flag = dsa_nfl_question_asked }
+"""
+
+[[focus]]
+id = "dsa_nfl_a_house_on_victoria_street"
+name = "A House on Victoria Street"
+desc = "We used to have a High Commissioner in London, and the brass plate is still in the storeroom. Put it back up. He will have a desk, a telephone and a barrel of salt fish to give to ministers at Christmas."
+icon = "GFX_goal_generic_improve_relations"
+x = 68
+y = 4
+requires = ["dsa_nfl_renegotiate_the_guarantee"]
+filters = ["POLITICAL", "INTERNATIONAL_TRADE"]
+ai = 4
+reward = """
+add_political_power = 50
+add_stability = 0.02
+add_ideas = dsa_nfl_high_commissioner_spirit
+"""
+
+# ---- Whose doorstep? ----
+
+[[focus]]
+id = "dsa_nfl_whose_doorstep"
+name = "Whose Doorstep?"
+desc = "Halfway between two continents there is a rock with four good harbors, a runway and no army. Everybody who has looked at a map has written us a very friendly letter."
+icon = "GFX_focus_generic_western_pacific"
+x = 80
+y = 0
+cost = 5
+filters = ["POLITICAL", "INTERNATIONAL_TRADE"]
+ai = 14
+reward = """
+add_political_power = 25
+if = { limit = { country_exists = ENG } ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_nfl_lease } } }
+"""
+
+[[focus]]
+id = "dsa_nfl_ore_for_sydney"
+name = "Ore for Sydney"
+desc = "Nova Scotia has the coal and we have the iron, and the same company has always set the price of both. There is a government at each end now. Offer Sydney a year of ore, and ask about the price of coal."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 75
+y = 1
+requires = ["dsa_nfl_whose_doorstep"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 6
+reward = """
+custom_effect_tooltip = dsa_nfl_tt_ask_nvs
+if = { limit = { country_exists = NVS } NVS = { country_event = { id = dsa_nfl.40 days = 3 } } }
+"""
+
+[[focus]]
+id = "dsa_nfl_the_boston_states"
+name = "The Boston States"
+desc = "When people here say 'the States' they mean Boston. Half the outports have a daughter in service there. There is no United States to make a treaty with any more, but there is still a Massachusetts, and it still eats fish on Fridays."
+icon = "GFX_focus_generic_immigration"
+x = 78
+y = 1
+requires = ["dsa_nfl_whose_doorstep"]
+filters = ["POLITICAL", "INTERNATIONAL_TRADE"]
+ai = 6
+reward = """
+custom_effect_tooltip = dsa_nfl_tt_ask_mas
+if = { limit = { country_exists = MAS } MAS = { country_event = { id = dsa_nfl.43 days = 3 } } }
+"""
+
+[[focus]]
+id = "dsa_nfl_a_letter_to_ottawa"
+name = "A Letter to Ottawa"
+desc = "In 1869 we were asked to join Canada and voted no. In 1931 we offered Canada Labrador, and Canada said no. Neither party has written since. It would be a short letter, and nobody here is much in favor of sending it."
+icon = "GFX_focus_generic_conference"
+x = 81
+y = 1
+requires = ["dsa_nfl_whose_doorstep"]
+filters = ["POLITICAL"]
+ai = 3
+reward = """
+custom_effect_tooltip = dsa_nfl_tt_canada_on_ballot
+hidden_effect = { set_country_flag = dsa_nfl_letter_to_ottawa }
+dsa_nfl_lower_consent = yes
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_nfl_lease_to_london"
+name = "The Admiralty's Lease"
+desc = "The Navy may have Argentia, a coaling wharf and ninety-nine years. In return London builds the wharf, pays the rent and stops calling us a colony in the correspondence."
+icon = "GFX_goal_generic_navy_doctrines_tactics"
+x = 83
+y = 1
+requires = ["dsa_nfl_whose_doorstep"]
+exclusive = ["dsa_nfl_lease_to_boston", "dsa_nfl_the_crossroads"]
+filters = ["NAVY_XP", "INTERNATIONAL_TRADE"]
+ai = 5
+reward = """
+custom_effect_tooltip = dsa_nfl_tt_ask_lessee
+if = { limit = { country_exists = ENG } ENG = { country_event = { id = dsa_nfl.46 days = 3 } } }
+"""
+
+[[focus]]
+id = "dsa_nfl_lease_to_boston"
+name = "The Boston Lease"
+desc = "Massachusetts has a navy yard, a number of ships that used to be somebody else's, and no base east of Cape Cod. Stephenville is flat and Argentia is deep. They pay in dollars, and they are said to be good dancers."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 86
+y = 1
+requires = ["dsa_nfl_whose_doorstep"]
+exclusive = ["dsa_nfl_lease_to_london", "dsa_nfl_the_crossroads"]
+filters = ["NAVY_XP", "INTERNATIONAL_TRADE"]
+ai = 3
+reward = """
+custom_effect_tooltip = dsa_nfl_tt_ask_lessee
+if = { limit = { country_exists = MAS } MAS = { country_event = { id = dsa_nfl.46 days = 3 } } }
+"""
+
+[[focus]]
+id = "dsa_nfl_the_crossroads"
+name = "The Crossroads of the Atlantic"
+desc = "Landing rights for anybody who pays, fuel for anybody who asks nicely, and a flag of no particular alarm to anyone. We will be friends with all of them for as long as they are not fighting each other over us."
+icon = "GFX_goal_generic_neutrality_focus"
+x = 89
+y = 1
+requires = ["dsa_nfl_whose_doorstep"]
+exclusive = ["dsa_nfl_lease_to_london", "dsa_nfl_lease_to_boston"]
+filters = ["STABILITY", "INTERNATIONAL_TRADE"]
+ai = 4
+reward = """
+add_ideas = dsa_nfl_crossroads_spirit
+dsa_nfl_raise_solvency = yes
+add_cic = 200
+"""
+
+[[focus]]
+id = "dsa_nfl_the_caribbean_run"
+name = "The Caribbean Run"
+desc = "Salt fish out to Barbados and Jamaica, molasses and rum back. The schooners have done it since before there was a government to tax it. Now that Spain is not buying, do it properly."
+icon = "GFX_focus_generic_coffee"
+x = 76
+y = 2
+requires = ["dsa_nfl_ore_for_sydney"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 4
+reward = """
+add_equipment_to_stockpile = { type = convoy_1 amount = 15 producer = NFL }
+dsa_nfl_raise_solvency = yes
+"""
+
+[[focus]]
+id = "dsa_nfl_a_price_for_labrador"
+name = "A Price for Labrador"
+desc = "It was offered to Quebec in 1925 and to Canada in 1931. It is a hundred thousand square miles, and 4,716 people live there. They were not asked in 1925 or in 1931, and it has been pointed out that they are not being asked now."
+icon = "GFX_focus_generic_annex_country_2"
+x = 78
+y = 2
+requires = ["dsa_nfl_whose_doorstep"]
+exclusive = ["dsa_nfl_the_height_of_land"]
+filters = ["POLITICAL"]
+ai = 1
+reward = """
+custom_effect_tooltip = dsa_nfl_tt_labrador_sale
+hidden_effect = { set_country_flag = dsa_nfl_labrador_for_sale }
+add_political_power = 25
+dsa_nfl_lower_consent = yes
+"""
+
+[[focus]]
+id = "dsa_nfl_the_height_of_land"
+name = "The Height of Land"
+desc = "The Privy Council gave us every river that runs to the Atlantic, back to where the water turns. Quebec has never accepted it. Send Rangers in by canoe, to find out where the line is and who has been living on both sides of it for longer than there has been one."
+icon = "GFX_focus_generic_mountain_training"
+x = 82
+y = 2
+requires = ["dsa_nfl_whose_doorstep"]
+exclusive = ["dsa_nfl_a_price_for_labrador"]
+filters = ["POLITICAL", "ARMY_XP"]
+ai = 5
+reward = """
+custom_effect_tooltip = dsa_nfl_tt_boundary
+hidden_effect = { set_country_flag = dsa_nfl_height_of_land }
+add_war_support = 0.05
+army_experience = 10
+"""
+
+[[focus]]
+id = "dsa_nfl_ask_the_coast"
+name = "Ask the Coast"
+desc = "Labrador has never had a vote, a member or a road. Its families hunt, fish and trap, and have been managed for a century and a half by missions, traders and people from St. John's in July. A Ranger is sent to every settlement, with one instruction: write down what they say."
+icon = "GFX_focus_AST_department_of_aboriginal_affairs"
+x = 82
+y = 3
+requires = ["dsa_nfl_the_height_of_land"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 5
+reward = """
+dsa_nfl_raise_consent = yes
+add_stability = 0.03
+add_ideas = dsa_nfl_labrador_asked_spirit
+"""
+
+[[focus]]
+id = "dsa_nfl_convoy_haven"
+name = "Convoy Haven"
+desc = "If there is another war it will be fought past our front door by ships that need water, stitches and somewhere to lie. The harbor of St. John's is a mile long and has a neck like a bottle. Put a cork in it."
+icon = "GFX_goal_generic_navy_anti_submarine"
+x = 86
+y = 2
+requires_any = ["dsa_nfl_lease_to_london", "dsa_nfl_lease_to_boston", "dsa_nfl_the_crossroads"]
+filters = ["NAVY_XP", "INDUSTRY"]
+ai = 4
+reward = """
+331 = { add_building_construction = { type = naval_base level = 2 instant_build = yes province = 12505 } }
+add_equipment_to_stockpile = { type = convoy_1 amount = 15 producer = NFL }
+add_ideas = dsa_nfl_convoy_haven_spirit
+"""
+
+# ---- The Regiment and the Rangers ----
+
+[[focus]]
+id = "dsa_nfl_thirty_men_and_a_dog_team"
+name = "Thirty Men and a Dog Team"
+desc = "The Royal Newfoundland Regiment was disbanded in 1919. The armed forces now consist of the Rangers, the Constabulary and a cannon on Signal Hill that is let off at noon. It is wise to stand well back from it."
+icon = "GFX_goal_generic_position_armies"
+x = 98
+y = 0
+cost = 5
+filters = ["ARMY_XP"]
+ai = 12
+reward = """
+army_experience = 10
+dsa_ca_strengthen_militia = yes
+"""
+
+[[focus]]
+id = "dsa_nfl_the_caribou_badge"
+name = "The Caribou Badge"
+desc = "On 1 July 1916 it went over at Beaumont-Hamel, and 68 men answered the roll next morning. There is no family on the island that does not know the number. Raise the Regiment again. Take the names slowly."
+icon = "GFX_goal_generic_allies_build_infantry"
+x = 95
+y = 1
+requires = ["dsa_nfl_thirty_men_and_a_dog_team"]
+filters = ["ARMY_XP", "MANPOWER"]
+ai = 7
+reward = """
+dsa_nfl_raise_the_regiment = yes
+add_war_support = 0.05
+"""
+
+[[focus]]
+id = "dsa_nfl_a_regiment_for_overseas"
+name = "A Regiment for Overseas"
+desc = "They went last time because they were asked, and they would go again. Train them for France. The recruiting sergeant has been told not to make a speech."
+icon = "GFX_goal_generic_army_doctrines"
+x = 93
+y = 2
+requires = ["dsa_nfl_the_caribou_badge"]
+exclusive = ["dsa_nfl_a_home_guard"]
+filters = ["ARMY_XP"]
+ai = 3
+reward = """
+army_experience = 25
+add_war_support = 0.05
+add_stability = -0.03
+add_ideas = dsa_nfl_overseas_regiment_spirit
+"""
+
+[[focus]]
+id = "dsa_nfl_a_home_guard"
+name = "A Guard for Home"
+desc = "Not one man for anybody else's hill. The new Regiment guards the runway, the mine and the harbor, and sleeps in its own bed on Sundays. Some of the old soldiers are ashamed of this, and more of them are not."
+icon = "GFX_goal_generic_defence"
+x = 97
+y = 2
+requires = ["dsa_nfl_the_caribou_badge"]
+exclusive = ["dsa_nfl_a_regiment_for_overseas"]
+filters = ["ARMY_XP"]
+ai = 4
+reward = """
+army_experience = 10
+add_stability = 0.03
+add_ideas = dsa_nfl_home_guard_spirit
+"""
+
+[[focus]]
+id = "dsa_nfl_the_sealing_guns"
+name = "The Sealing Guns"
+desc = "The long guns over the mantelpieces were made for seals, and some were made for Napoleon. Their owners can hit a swimming head at two hundred yards from a moving boat. All that is wanted is something from this century to do it with."
+icon = "GFX_goal_generic_small_arms"
+x = 93
+y = 3
+requires_any = ["dsa_nfl_a_regiment_for_overseas", "dsa_nfl_a_home_guard"]
+filters = ["RESEARCH"]
+ai = 4
+reward = "add_tech_bonus = { name = dsa_nfl_the_sealing_guns bonus = 1.0 uses = 1 category = infantry_weapons }"
+
+[[focus]]
+id = "dsa_nfl_men_who_know_ice"
+name = "Men Who Know Ice"
+desc = "In the spring of 1914 seventy-seven men of the Newfoundland froze to death on the floes because a message went astray. Those who came back know what they would have done. They will teach it, and they will not be hurried."
+icon = "GFX_focus_generic_hill_training"
+x = 97
+y = 3
+requires_any = ["dsa_nfl_a_regiment_for_overseas", "dsa_nfl_a_home_guard"]
+filters = ["ARMY_XP"]
+ai = 4
+reward = """
+army_experience = 15
+dsa_ca_strengthen_camps = yes
+"""
+
+[[focus]]
+id = "dsa_nfl_sailors_first"
+name = "Sailors First"
+desc = "A Newfoundlander asked to dig a trench will do it. A Newfoundlander put into a small boat in a gale will ask what is for supper. Send the Navy what it wants, and send it with its own mug."
+icon = "GFX_goal_generic_build_navy"
+x = 101
+y = 1
+requires = ["dsa_nfl_thirty_men_and_a_dog_team"]
+filters = ["NAVY_XP", "MANPOWER"]
+ai = 5
+reward = """
+navy_experience = 25
+add_equipment_to_stockpile = { type = convoy_1 amount = 10 producer = NFL }
+add_ideas = dsa_nfl_sailors_first_spirit
+"""
+
+[[focus]]
+id = "dsa_nfl_the_guns_at_the_narrows"
+name = "The Guns at the Narrows"
+desc = "The way into St. John's is so narrow that in the French wars they closed it with a chain. The ring-bolt is still in the rock. Two six-inch guns would be more usual now, but nobody has offered to take out the ring-bolt."
+icon = "GFX_goal_generic_fortify_city"
+x = 100
+y = 2
+requires = ["dsa_nfl_sailors_first"]
+filters = ["ARMY_XP", "RESEARCH"]
+ai = 4
+reward = """
+331 = { add_building_construction = { type = coastal_bunker level = 2 instant_build = yes province = 12505 } }
+add_tech_bonus = { name = dsa_nfl_the_guns_at_the_narrows bonus = 0.75 uses = 1 category = artillery }
+"""
+
+[[focus]]
+id = "dsa_nfl_the_coast_watch"
+name = "The Coast Watch"
+desc = "There is somebody looking at the sea from every headland on the island, and there always has been. Give them a wireless set and a list of what to look for. The first week they reported four whales, a bishop and a German."
+icon = "GFX_focus_generic_naval_discipline"
+x = 103
+y = 2
+requires = ["dsa_nfl_sailors_first"]
+filters = ["NAVY_XP", "RESEARCH"]
+ai = 4
+reward = """
+add_tech_bonus = { name = dsa_nfl_the_coast_watch bonus = 1.0 uses = 1 category = asw_tech }
+navy_experience = 10
+"""
+
+[[focus]]
+id = "dsa_nfl_guard_the_runway"
+name = "Guard the Runway"
+desc = "Four runways and a tent are an invitation. Anti-aircraft guns, a few fighters, and a fence to keep out the caribou, who have been using the longest runway since it was cleared."
+icon = "GFX_goal_generic_air_fighter"
+x = 99
+y = 4
+requires_any = ["dsa_nfl_men_who_know_ice", "dsa_nfl_the_guns_at_the_narrows"]
+filters = ["AIR_XP", "RESEARCH"]
+ai = 3
+reward = """
+1243 = { add_building_construction = { type = anti_air_building level = 1 instant_build = yes } }
+add_tech_bonus = { name = dsa_nfl_guard_the_runway bonus = 0.75 uses = 1 category = light_fighter }
+"""
+
+[[focus]]
+id = "dsa_nfl_the_roll_call"
+name = "The Roll Call"
+desc = "An officer who was there in 1916 reads the plan for every exercise before it is approved. He asks one question. If nobody in the room can answer it, the exercise is not held."
+icon = "GFX_goal_generic_military_deal"
+x = 95
+y = 4
+requires = ["dsa_nfl_the_sealing_guns", "dsa_nfl_men_who_know_ice"]
+filters = ["ARMY_XP"]
+ai = 4
+reward = """
+army_experience = 25
+add_tech_bonus = { name = dsa_nfl_the_roll_call bonus = 0.5 uses = 1 category = land_doctrine }
+"""
+
+# ---- The Barrelman ----
+
+[[focus]]
+id = "dsa_nfl_the_book_of_newfoundland"
+name = "The Book of Newfoundland"
+desc = "Smallwood wants to put the whole country into two volumes: the songs, the ships, the fires, the prices and the best way to cook a flipper. He has a publisher, a deadline and no money. He has not had any money since 1931, and it has not stopped him yet."
+icon = "GFX_goal_generic_propaganda"
+x = 108
+y = 0
+cost = 7
+filters = ["POLITICAL", "STABILITY"]
+ai = 6
+reward = """
+add_stability = 0.03
+dsa_nfl_raise_consent = yes
+"""
+
+[[focus]]
+id = "dsa_nfl_the_barrelman"
+name = "The Barrelman"
+desc = "Every evening for a quarter of an hour somebody on the wireless tells Newfoundlanders how clever, brave and unlucky they have been. There are 7,240 sets in the country, and a kitchen full of people around each. It is paid for by a man with something to sell."
+icon = "GFX_focus_generic_radio_communication"
+x = 108
+y = 1
+requires = ["dsa_nfl_the_book_of_newfoundland"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 5
+reward = """
+dsa_nfl_raise_consent = yes
+add_war_support = 0.03
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_nfl_the_pink_white_and_green"
+name = "The Pink, White and Green"
+desc = "It was never the flag of a republic, because there never was one. It belonged to a benefit society, and to wedding parties, and people liked it. Adopt it. In half the island they will cry, and in the other half they will ask what is wrong with the one we have."
+icon = "GFX_focus_generic_blue_flags"
+x = 106
+y = 2
+requires = ["dsa_nfl_the_barrelman"]
+exclusive = ["dsa_nfl_the_red_ensign"]
+filters = ["POLITICAL"]
+ai = 3
+reward = """
+dsa_nfl_raise_consent = yes
+add_stability = -0.02
+add_ideas = dsa_nfl_tricolor_spirit
+"""
+
+[[focus]]
+id = "dsa_nfl_the_red_ensign"
+name = "The Ensign and the Ode"
+desc = "The merchant flag has a badge of 1904, in which Mercury presents a kneeling fisherman to Britannia. Nobody has ever been able to say what Mercury is doing there. It has been around the Horn, and people stand up for the Ode without being told."
+icon = "GFX_focus_generic_british_trade"
+x = 110
+y = 2
+requires = ["dsa_nfl_the_barrelman"]
+exclusive = ["dsa_nfl_the_pink_white_and_green"]
+filters = ["POLITICAL"]
+ai = 4
+reward = """
+add_stability = 0.05
+add_ideas = dsa_nfl_ensign_spirit
+"""

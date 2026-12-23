@@ -11,6 +11,295 @@ dsa_find_voices = {
 	else = { 371 = { controller = { if = { limit = { dsa_is_state_nation = yes } save_global_event_target_as = dsa_gulf_voice } } } }
 }
 
+dsa_aba_faith_up = {
+	custom_effect_tooltip = dsa_aba_tt_faith_up
+	hidden_effect = {
+		add_to_variable = { dsa_aba_faith = 10 }
+		dsa_aba_settle_numbers = yes
+	}
+}
+
+dsa_aba_faith_down = {
+	custom_effect_tooltip = dsa_aba_tt_faith_down
+	hidden_effect = {
+		subtract_from_variable = { dsa_aba_faith = 10 }
+		dsa_aba_settle_numbers = yes
+	}
+}
+
+dsa_aba_credit_up = {
+	custom_effect_tooltip = dsa_aba_tt_credit_up
+	hidden_effect = {
+		add_to_variable = { dsa_aba_credit = 10 }
+		dsa_aba_settle_numbers = yes
+	}
+}
+
+dsa_aba_credit_down = {
+	custom_effect_tooltip = dsa_aba_tt_credit_down
+	hidden_effect = {
+		subtract_from_variable = { dsa_aba_credit = 10 }
+		dsa_aba_settle_numbers = yes
+	}
+}
+
+dsa_aba_settle_numbers = {
+	clamp_variable = { var = dsa_aba_faith min = 0 max = 100 }
+	clamp_variable = { var = dsa_aba_credit min = 0 max = 100 }
+	if = {
+		limit = { check_variable = { dsa_aba_faith > 59.9 } }
+		if = { limit = { NOT = { has_idea = dsa_aba_faith_high_spirit } } add_ideas = dsa_aba_faith_high_spirit }
+	}
+	else_if = { limit = { has_idea = dsa_aba_faith_high_spirit } remove_ideas = dsa_aba_faith_high_spirit }
+	if = {
+		limit = { check_variable = { dsa_aba_faith < 30 } NOT = { has_country_flag = dsa_aba_promise_over } }
+		if = { limit = { NOT = { has_idea = dsa_aba_faith_low_spirit } } add_ideas = dsa_aba_faith_low_spirit }
+	}
+	else_if = { limit = { has_idea = dsa_aba_faith_low_spirit } remove_ideas = dsa_aba_faith_low_spirit }
+	if = {
+		limit = { check_variable = { dsa_aba_credit > 59.9 } }
+		if = { limit = { NOT = { has_idea = dsa_aba_credit_high_spirit } } add_ideas = dsa_aba_credit_high_spirit }
+	}
+	else_if = { limit = { has_idea = dsa_aba_credit_high_spirit } remove_ideas = dsa_aba_credit_high_spirit }
+	if = {
+		limit = { check_variable = { dsa_aba_credit < 25 } }
+		if = { limit = { NOT = { has_idea = dsa_aba_credit_low_spirit } } add_ideas = dsa_aba_credit_low_spirit }
+	}
+	else_if = { limit = { has_idea = dsa_aba_credit_low_spirit } remove_ideas = dsa_aba_credit_low_spirit }
+}
+
+dsa_aba_settle_the_promise = {
+	custom_effect_tooltip = dsa_aba_tt_promise_over
+	hidden_effect = {
+		set_country_flag = dsa_aba_promise_over
+		dsa_aba_settle_numbers = yes
+	}
+}
+
+dsa_aba_end_the_dividend = {
+	if = { limit = { has_idea = dsa_aba_dividend_5_spirit } remove_ideas = dsa_aba_dividend_5_spirit }
+	if = { limit = { has_idea = dsa_aba_dividend_25_spirit } remove_ideas = dsa_aba_dividend_25_spirit }
+}
+
+dsa_aba_send_bill = {
+	if = {
+		limit = { is_subject_of = CAN country_exists = CAN }
+		if = { limit = { has_country_flag = dsa_aba_bill_banks } CAN = { country_event = { id = dsa_aba.20 days = 5 } } }
+		else_if = { limit = { has_country_flag = dsa_aba_bill_press } CAN = { country_event = { id = dsa_aba.21 days = 5 } } }
+		else_if = { limit = { has_country_flag = dsa_aba_bill_debts } CAN = { country_event = { id = dsa_aba.22 days = 5 } } }
+	}
+	else = { dsa_aba_bill_becomes_law = yes }
+}
+
+dsa_aba_bill_becomes_law = {
+	if = {
+		limit = { has_country_flag = dsa_aba_bill_banks }
+		add_ideas = dsa_aba_licensed_bankers_spirit
+		dsa_aba_credit_down = yes
+	}
+	else_if = {
+		limit = { has_country_flag = dsa_aba_bill_press }
+		add_ideas = dsa_aba_accurate_news_spirit
+	}
+	else_if = {
+		limit = { has_country_flag = dsa_aba_bill_debts }
+		add_timed_idea = { idea = dsa_aba_debt_moratorium_spirit days = 365 }
+		dsa_aba_credit_down = yes
+	}
+	dsa_aba_faith_up = yes
+	dsa_aba_drop_the_bill = yes
+}
+
+dsa_aba_drop_the_bill = {
+	hidden_effect = {
+		if = { limit = { has_country_flag = dsa_aba_bill_banks } clr_country_flag = dsa_aba_bill_banks }
+		else_if = { limit = { has_country_flag = dsa_aba_bill_press } clr_country_flag = dsa_aba_bill_press }
+		else_if = { limit = { has_country_flag = dsa_aba_bill_debts } clr_country_flag = dsa_aba_bill_debts }
+	}
+}
+
+dsa_bcl_deal_tokyo = {
+	custom_effect_tooltip = dsa_bcl_tt_deal_tokyo
+	hidden_effect = {
+		add_to_variable = { dsa_bcl_tokyo = 10 }
+		subtract_from_variable = { dsa_bcl_crown = 5 }
+		if = {
+			limit = { NOT = { JAP = { has_country_flag = dsa_oil_agreement } } }
+			subtract_from_variable = { dsa_bcl_california = 5 }
+		}
+		dsa_bcl_count_customers = yes
+		if = {
+			limit = { country_exists = CHI country_exists = JAP CHI = { has_war_with = JAP } }
+			CHI = { add_opinion_modifier = { target = PREV modifier = dsa_sold_to_tokyo } }
+		}
+	}
+}
+
+dsa_bcl_deal_crown = {
+	custom_effect_tooltip = dsa_bcl_tt_deal_crown
+	hidden_effect = {
+		add_to_variable = { dsa_bcl_crown = 10 }
+		subtract_from_variable = { dsa_bcl_tokyo = 5 }
+		subtract_from_variable = { dsa_bcl_olympia = 5 }
+		dsa_bcl_count_customers = yes
+	}
+}
+
+dsa_bcl_deal_california = {
+	custom_effect_tooltip = dsa_bcl_tt_deal_california
+	hidden_effect = {
+		add_to_variable = { dsa_bcl_california = 10 }
+		subtract_from_variable = { dsa_bcl_crown = 5 }
+		subtract_from_variable = { dsa_bcl_olympia = 5 }
+		dsa_bcl_count_customers = yes
+	}
+}
+
+dsa_bcl_deal_olympia = {
+	custom_effect_tooltip = dsa_bcl_tt_deal_olympia
+	hidden_effect = {
+		add_to_variable = { dsa_bcl_olympia = 10 }
+		subtract_from_variable = { dsa_bcl_tokyo = 5 }
+		subtract_from_variable = { dsa_bcl_california = 5 }
+		dsa_bcl_count_customers = yes
+	}
+}
+
+dsa_bcl_lose_tokyo = {
+	custom_effect_tooltip = dsa_bcl_tt_lose_tokyo
+	hidden_effect = { subtract_from_variable = { dsa_bcl_tokyo = 10 } dsa_bcl_count_customers = yes }
+}
+
+dsa_bcl_lose_crown = {
+	custom_effect_tooltip = dsa_bcl_tt_lose_crown
+	hidden_effect = { subtract_from_variable = { dsa_bcl_crown = 10 } dsa_bcl_count_customers = yes }
+}
+
+dsa_bcl_lose_california = {
+	custom_effect_tooltip = dsa_bcl_tt_lose_california
+	hidden_effect = { subtract_from_variable = { dsa_bcl_california = 10 } dsa_bcl_count_customers = yes }
+}
+
+dsa_bcl_lose_olympia = {
+	custom_effect_tooltip = dsa_bcl_tt_lose_olympia
+	hidden_effect = { subtract_from_variable = { dsa_bcl_olympia = 10 } dsa_bcl_count_customers = yes }
+}
+
+dsa_bcl_count_customers = {
+	clamp_variable = { var = dsa_bcl_tokyo min = 0 max = 100 }
+	clamp_variable = { var = dsa_bcl_crown min = 0 max = 100 }
+	clamp_variable = { var = dsa_bcl_california min = 0 max = 100 }
+	clamp_variable = { var = dsa_bcl_olympia min = 0 max = 100 }
+	if = {
+		limit = { country_exists = JAP NOT = { has_war_with = JAP } }
+		if = {
+			limit = { check_variable = { dsa_bcl_tokyo > 59 } NOT = { has_idea = dsa_bcl_yokohama_contract_spirit } }
+			add_ideas = dsa_bcl_yokohama_contract_spirit
+		}
+		if = { limit = { check_variable = { dsa_bcl_tokyo < 50 } } remove_ideas = dsa_bcl_yokohama_contract_spirit }
+		if = {
+			limit = { check_variable = { dsa_bcl_tokyo < 21 } NOT = { has_idea = dsa_bcl_surtax_again_spirit } }
+			add_ideas = dsa_bcl_surtax_again_spirit
+		}
+		if = { limit = { check_variable = { dsa_bcl_tokyo > 29 } } remove_ideas = dsa_bcl_surtax_again_spirit }
+	}
+	else = {
+		remove_ideas = dsa_bcl_yokohama_contract_spirit
+		remove_ideas = dsa_bcl_surtax_again_spirit
+	}
+	if = {
+		limit = { country_exists = ENG NOT = { has_war_with = ENG } }
+		if = {
+			limit = { check_variable = { dsa_bcl_crown > 59 } NOT = { has_idea = dsa_bcl_imperial_preference_spirit } }
+			add_ideas = dsa_bcl_imperial_preference_spirit
+		}
+		if = { limit = { check_variable = { dsa_bcl_crown < 50 } } remove_ideas = dsa_bcl_imperial_preference_spirit }
+		if = {
+			limit = { check_variable = { dsa_bcl_crown < 21 } NOT = { has_idea = dsa_bcl_london_shops_elsewhere_spirit } }
+			add_ideas = dsa_bcl_london_shops_elsewhere_spirit
+		}
+		if = { limit = { check_variable = { dsa_bcl_crown > 29 } } remove_ideas = dsa_bcl_london_shops_elsewhere_spirit }
+	}
+	else = {
+		remove_ideas = dsa_bcl_imperial_preference_spirit
+		remove_ideas = dsa_bcl_london_shops_elsewhere_spirit
+	}
+	if = {
+		limit = { dsa_pacific_speaks = yes NOT = { has_war_with = event_target:dsa_pacific_voice } }
+		if = {
+			limit = { check_variable = { dsa_bcl_california > 59 } NOT = { has_idea = dsa_bcl_san_pedro_run_spirit } }
+			add_ideas = dsa_bcl_san_pedro_run_spirit
+		}
+		if = { limit = { check_variable = { dsa_bcl_california < 50 } } remove_ideas = dsa_bcl_san_pedro_run_spirit }
+		if = {
+			limit = { check_variable = { dsa_bcl_california < 21 } NOT = { has_idea = dsa_bcl_gray_ships_spirit } }
+			add_ideas = dsa_bcl_gray_ships_spirit
+		}
+		if = { limit = { check_variable = { dsa_bcl_california > 29 } } remove_ideas = dsa_bcl_gray_ships_spirit }
+	}
+	else = {
+		remove_ideas = dsa_bcl_san_pedro_run_spirit
+		remove_ideas = dsa_bcl_gray_ships_spirit
+	}
+	if = {
+		limit = { country_exists = WSH NOT = { has_war_with = WSH } }
+		if = {
+			limit = { check_variable = { dsa_bcl_olympia > 59 } NOT = { has_idea = dsa_bcl_open_strait_spirit } }
+			add_ideas = dsa_bcl_open_strait_spirit
+		}
+		if = { limit = { check_variable = { dsa_bcl_olympia < 50 } } remove_ideas = dsa_bcl_open_strait_spirit }
+		if = {
+			limit = { check_variable = { dsa_bcl_olympia < 21 } NOT = { has_idea = dsa_bcl_nobody_loads_spirit } }
+			add_ideas = dsa_bcl_nobody_loads_spirit
+		}
+		if = { limit = { check_variable = { dsa_bcl_olympia > 29 } } remove_ideas = dsa_bcl_nobody_loads_spirit }
+	}
+	else = {
+		remove_ideas = dsa_bcl_open_strait_spirit
+		remove_ideas = dsa_bcl_nobody_loads_spirit
+	}
+}
+
+dsa_bcl_cargo_arrives = {
+	add_timed_idea = { idea = dsa_bcl_coast_cargo_spirit days = 365 }
+}
+
+dsa_bcl_take_yukon = {
+	transfer_state = 864
+	set_country_flag = dsa_bcl_holds_yukon
+}
+
+dsa_bcl_the_twelve_go = {
+	clr_country_flag = dsa_bcl_the_twelve
+	if = { limit = { has_idea = dsa_bcl_council_sits_spirit } remove_ideas = dsa_bcl_council_sits_spirit }
+	if = { limit = { has_idea = dsa_bcl_scapegoats_spirit } remove_ideas = dsa_bcl_scapegoats_spirit }
+	add_popularity = { ideology = fascism popularity = -0.40 }
+	set_politics = { ruling_party = neutrality elections_allowed = yes }
+	promote_character = dsa_bcl_rolf_bruhn
+}
+
+dsa_bcl_china_is_grateful = {
+	if = { limit = { country_exists = CHI } CHI = { add_opinion_modifier = { target = PREV modifier = dsa_stopped_the_tankers } } }
+}
+
+dsa_bcl_china_remembers = {
+	if = { limit = { country_exists = CHI } CHI = { add_opinion_modifier = { target = PREV modifier = dsa_sold_to_tokyo } } }
+}
+
+dsa_bcl_london_is_pleased = {
+	if = { limit = { country_exists = ENG } ENG = { add_opinion_modifier = { target = PREV modifier = dsa_ca_loyal_to_the_crown } } }
+}
+
+dsa_bcl_the_shore_is_pleased = {
+	if = { limit = { country_exists = WSH } WSH = { add_opinion_modifier = { target = PREV modifier = dsa_ca_good_neighbor } } }
+	if = { limit = { dsa_pacific_speaks = yes } event_target:dsa_pacific_voice = { add_opinion_modifier = { target = PREV modifier = dsa_ca_good_neighbor } } }
+}
+
+dsa_bcl_the_clause_is_struck_out = {
+	if = { limit = { country_exists = CHI } CHI = { add_opinion_modifier = { target = PREV modifier = dsa_ended_exclusion } } }
+	if = { limit = { country_exists = JAP } JAP = { add_opinion_modifier = { target = PREV modifier = dsa_ended_exclusion } } }
+}
+
 dsa_csd_proclaim = {
 	custom_effect_tooltip = dsa_csd_tt_proclaim
 	hidden_effect = {
@@ -44,6 +333,714 @@ dsa_csd_proclaim = {
 			change_tag_from = BCL
 			annex_country = { target = BCL transfer_troops = yes }
 		}
+	}
+}
+
+dsa_mnb_partners_willing = {
+	hidden_effect = { set_country_flag = dsa_mnb_willing }
+}
+
+dsa_mnb_count_agreements = {
+	if = { limit = { has_country_flag = dsa_mnb_deal_skw OR = { NOT = { country_exists = SKW } has_war_with = SKW } } clr_country_flag = dsa_mnb_deal_skw }
+	if = { limit = { has_country_flag = dsa_mnb_deal_aba OR = { NOT = { country_exists = ABA } has_war_with = ABA } } clr_country_flag = dsa_mnb_deal_aba }
+	if = { limit = { has_country_flag = dsa_mnb_deal_ont OR = { NOT = { country_exists = ONT } has_war_with = ONT } } clr_country_flag = dsa_mnb_deal_ont }
+	if = { limit = { has_country_flag = dsa_mnb_deal_ndk OR = { NOT = { country_exists = NDK } has_war_with = NDK } } clr_country_flag = dsa_mnb_deal_ndk }
+	if = { limit = { has_country_flag = dsa_mnb_deal_min OR = { NOT = { country_exists = MIN } has_war_with = MIN } } clr_country_flag = dsa_mnb_deal_min }
+	if = { limit = { has_country_flag = dsa_mnb_deal_eng OR = { NOT = { country_exists = ENG } has_war_with = ENG } } clr_country_flag = dsa_mnb_deal_eng }
+	set_variable = { dsa_mnb_agreements = 0 }
+	if = { limit = { has_country_flag = dsa_mnb_deal_skw } add_to_variable = { dsa_mnb_agreements = 1 } }
+	if = { limit = { has_country_flag = dsa_mnb_deal_aba } add_to_variable = { dsa_mnb_agreements = 1 } }
+	if = { limit = { has_country_flag = dsa_mnb_deal_ont } add_to_variable = { dsa_mnb_agreements = 1 } }
+	if = { limit = { has_country_flag = dsa_mnb_deal_ndk } add_to_variable = { dsa_mnb_agreements = 1 } }
+	if = { limit = { has_country_flag = dsa_mnb_deal_min } add_to_variable = { dsa_mnb_agreements = 1 } }
+	if = { limit = { has_country_flag = dsa_mnb_deal_eng } add_to_variable = { dsa_mnb_agreements = 1 } }
+	if = {
+		limit = { check_variable = { dsa_mnb_agreements > 4 } }
+		if = {
+			limit = { NOT = { has_idea = dsa_mnb_broker_3_spirit } }
+			dsa_mnb_clear_the_broker = yes
+			add_ideas = dsa_mnb_broker_3_spirit
+		}
+	}
+	else_if = {
+		limit = { check_variable = { dsa_mnb_agreements > 2 } }
+		if = {
+			limit = { NOT = { has_idea = dsa_mnb_broker_2_spirit } }
+			dsa_mnb_clear_the_broker = yes
+			add_ideas = dsa_mnb_broker_2_spirit
+		}
+	}
+	else_if = {
+		limit = { check_variable = { dsa_mnb_agreements > 0 } }
+		if = {
+			limit = { NOT = { has_idea = dsa_mnb_broker_1_spirit } }
+			dsa_mnb_clear_the_broker = yes
+			add_ideas = dsa_mnb_broker_1_spirit
+		}
+	}
+	else = { dsa_mnb_clear_the_broker = yes }
+}
+
+dsa_mnb_clear_the_broker = {
+	if = { limit = { has_idea = dsa_mnb_broker_1_spirit } remove_ideas = dsa_mnb_broker_1_spirit }
+	if = { limit = { has_idea = dsa_mnb_broker_2_spirit } remove_ideas = dsa_mnb_broker_2_spirit }
+	if = { limit = { has_idea = dsa_mnb_broker_3_spirit } remove_ideas = dsa_mnb_broker_3_spirit }
+}
+
+dsa_mnb_house_is_hung = {
+	hidden_effect = {
+		set_country_flag = dsa_mnb_hung
+		set_variable = { dsa_mnb_seats = 23 }
+		dsa_mnb_settle_house = yes
+	}
+}
+
+dsa_mnb_settle_house = {
+	if = {
+		limit = { NOT = { has_government = democratic } }
+		dsa_mnb_clear_the_partners = yes
+		if = { limit = { has_idea = dsa_mnb_one_vote_short_spirit } remove_ideas = dsa_mnb_one_vote_short_spirit }
+	}
+	else = {
+		set_variable = { dsa_mnb_votes = dsa_mnb_seats }
+		if = { limit = { has_country_flag = dsa_mnb_with_social_credit } add_to_variable = { dsa_mnb_votes = 5 } }
+		if = { limit = { has_country_flag = dsa_mnb_with_conservatives } add_to_variable = { dsa_mnb_votes = 16 } }
+		if = { limit = { has_country_flag = dsa_mnb_with_labor } add_to_variable = { dsa_mnb_votes = 7 } }
+		if = {
+			limit = { has_country_flag = dsa_mnb_labor_leads }
+			dsa_mnb_clear_the_partners = yes
+			set_variable = { dsa_mnb_votes = 31 }
+		}
+		if = {
+			limit = { has_country_flag = dsa_mnb_all_party }
+			dsa_mnb_clear_the_partners = yes
+			set_variable = { dsa_mnb_votes = 51 }
+		}
+		if = {
+			limit = { check_variable = { dsa_mnb_votes < 28 } }
+			if = { limit = { NOT = { has_idea = dsa_mnb_one_vote_short_spirit } } add_ideas = dsa_mnb_one_vote_short_spirit }
+		}
+		else_if = { limit = { has_idea = dsa_mnb_one_vote_short_spirit } remove_ideas = dsa_mnb_one_vote_short_spirit }
+	}
+}
+
+dsa_mnb_clear_the_partners = {
+	clr_country_flag = dsa_mnb_with_social_credit
+	clr_country_flag = dsa_mnb_with_conservatives
+	clr_country_flag = dsa_mnb_with_labor
+	if = { limit = { has_idea = dsa_mnb_partner_social_credit_spirit } remove_ideas = dsa_mnb_partner_social_credit_spirit }
+	if = { limit = { has_idea = dsa_mnb_partner_conservatives_spirit } remove_ideas = dsa_mnb_partner_conservatives_spirit }
+	if = { limit = { has_idea = dsa_mnb_partner_labor_spirit } remove_ideas = dsa_mnb_partner_labor_spirit }
+}
+
+dsa_mnb_partner_social_credit = {
+	custom_effect_tooltip = dsa_mnb_tt_partner_social_credit
+	hidden_effect = {
+		dsa_mnb_clear_the_partners = yes
+		set_country_flag = dsa_mnb_with_social_credit
+		add_ideas = dsa_mnb_partner_social_credit_spirit
+		dsa_mnb_settle_house = yes
+		country_event = { id = dsa_mnb.12 days = 330 }
+	}
+}
+
+dsa_mnb_partner_conservatives = {
+	custom_effect_tooltip = dsa_mnb_tt_partner_conservatives
+	hidden_effect = {
+		dsa_mnb_clear_the_partners = yes
+		set_country_flag = dsa_mnb_with_conservatives
+		add_ideas = dsa_mnb_partner_conservatives_spirit
+		dsa_mnb_settle_house = yes
+		country_event = { id = dsa_mnb.13 days = 330 }
+	}
+}
+
+dsa_mnb_partner_labor = {
+	custom_effect_tooltip = dsa_mnb_tt_partner_labor
+	hidden_effect = {
+		dsa_mnb_clear_the_partners = yes
+		set_country_flag = dsa_mnb_with_labor
+		add_ideas = dsa_mnb_partner_labor_spirit
+		dsa_mnb_settle_house = yes
+		country_event = { id = dsa_mnb.14 days = 330 }
+	}
+}
+
+dsa_mnb_lose_the_partner = {
+	custom_effect_tooltip = dsa_mnb_tt_no_partner
+	hidden_effect = {
+		dsa_mnb_clear_the_partners = yes
+		dsa_mnb_settle_house = yes
+	}
+}
+
+dsa_mnb_partner_grumbles = {
+	if = {
+		limit = { has_country_flag = dsa_mnb_with_labor }
+		dsa_mnb_lose_the_partner = yes
+	}
+}
+
+dsa_mnb_open_the_bay = {
+	if = {
+		limit = {
+			controls_state = 867
+			NOT = { AND = { country_exists = ENG ENG = { has_war = yes } } }
+		}
+		if = {
+			limit = { has_country_flag = dsa_mnb_longer_season }
+			add_timed_idea = { idea = dsa_mnb_bay_open_spirit days = 110 }
+		}
+		else = { add_timed_idea = { idea = dsa_mnb_bay_open_spirit days = 80 } }
+		if = { limit = { date < 1937.1.1 } country_event = { id = dsa_mnb.9 days = 1 } }
+	}
+}
+
+dsa_nbr_take_a_place = {
+	hidden_effect = { add_to_variable = { dsa_nbr_users = 1 } }
+}
+
+dsa_nbr_free_a_place = {
+	hidden_effect = { subtract_from_variable = { dsa_nbr_users = 1 } clamp_variable = { var = dsa_nbr_users min = 0 max = 4 } }
+}
+
+dsa_nbr_raise_patience = {
+	custom_effect_tooltip = dsa_nbr_tt_patience_up
+	hidden_effect = { add_to_variable = { dsa_nbr_patience = 15 } clamp_variable = { var = dsa_nbr_patience min = 0 max = 100 } }
+}
+
+dsa_nbr_lower_patience = {
+	custom_effect_tooltip = dsa_nbr_tt_patience_down
+	hidden_effect = { subtract_from_variable = { dsa_nbr_patience = 15 } clamp_variable = { var = dsa_nbr_patience min = 0 max = 100 } }
+}
+
+dsa_nbr_shut_the_valve = {
+	set_country_flag = dsa_nbr_valve_closed
+	add_ideas = dsa_nbr_valve_closed_spirit
+	if = { limit = { country_exists = MNE } MNE = { add_opinion_modifier = { target = ROOT modifier = dsa_nbr_valve_closed } } }
+	hidden_effect = { country_event = { id = dsa_nbr.30 days = 60 } }
+}
+
+dsa_nbr_open_the_valve = {
+	custom_effect_tooltip = dsa_nbr_tt_valve_open
+	clr_country_flag = dsa_nbr_valve_closed
+	if = { limit = { has_idea = dsa_nbr_valve_closed_spirit } remove_ideas = dsa_nbr_valve_closed_spirit }
+}
+
+dsa_nbr_recognize_the_zone = {
+	dsa_nbr_open_the_valve = yes
+	set_country_flag = dsa_nbr_republic
+	add_ideas = dsa_nbr_free_zone_spirit
+	if = { limit = { country_exists = MNE } MNE = { add_ideas = dsa_nbr_free_zone_mne_spirit } }
+	hidden_effect = {
+		country_event = { id = dsa_nbr.31 days = 60 }
+		country_event = { id = dsa_nbr.32 days = 330 }
+	}
+}
+
+dsa_nfl_raise_solvency = {
+	custom_effect_tooltip = dsa_nfl_tt_solvency_up
+	hidden_effect = { add_to_variable = { dsa_nfl_solvency = 10 } clamp_variable = { var = dsa_nfl_solvency min = 0 max = 100 } }
+}
+
+dsa_nfl_lower_solvency = {
+	custom_effect_tooltip = dsa_nfl_tt_solvency_down
+	hidden_effect = { subtract_from_variable = { dsa_nfl_solvency = 10 } clamp_variable = { var = dsa_nfl_solvency min = 0 max = 100 } }
+}
+
+dsa_nfl_raise_consent = {
+	custom_effect_tooltip = dsa_nfl_tt_consent_up
+	hidden_effect = { add_to_variable = { dsa_nfl_consent = 10 } clamp_variable = { var = dsa_nfl_consent min = 0 max = 100 } }
+}
+
+dsa_nfl_lower_consent = {
+	custom_effect_tooltip = dsa_nfl_tt_consent_down
+	hidden_effect = { subtract_from_variable = { dsa_nfl_consent = 10 } clamp_variable = { var = dsa_nfl_consent min = 0 max = 100 } }
+}
+
+dsa_nfl_raise_the_regiment = {
+	if = {
+		limit = { NOT = { has_template = "Newfoundland Regiment" } }
+		division_template = { name = "Newfoundland Regiment" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } infantry = { x = 1 y = 2 } } }
+	}
+	capital_scope = {
+		if = {
+			limit = { is_controlled_by = PREV }
+			create_unit = { division = "name = \"Newfoundland Regiment\" division_template = \"Newfoundland Regiment\" start_experience_factor = 0.2 start_equipment_factor = 0.4" owner = PREV }
+		}
+	}
+}
+
+dsa_nfl_become_self_governing = {
+	if = {
+		limit = { is_subject_of = ENG }
+		ENG = { set_autonomy = { target = PREV autonomy_state = autonomy_free } }
+	}
+	if = { limit = { has_idea = dsa_nfl_commission_spirit } remove_ideas = dsa_nfl_commission_spirit }
+	if = { limit = { has_idea = dsa_nfl_grant_in_aid_spirit } remove_ideas = dsa_nfl_grant_in_aid_spirit }
+	if = {
+		limit = { NOT = { has_government = democratic } }
+		set_politics = { ruling_party = democratic elections_allowed = yes }
+		dsa_promote_real_leader = yes
+	}
+	add_ideas = dsa_nfl_dominion_restored_spirit
+	if = { limit = { has_country_flag = dsa_nfl_chose_boston } add_ideas = dsa_nfl_economic_union_spirit }
+	set_country_flag = dsa_nfl_dominion_restored
+}
+
+dsa_nfl_become_canadian = {
+	if = {
+		limit = { is_subject_of = ENG }
+		ENG = { set_autonomy = { target = PREV autonomy_state = autonomy_free } }
+	}
+	CAN = { set_autonomy = { target = PREV autonomy_state = autonomy_dsa_province } }
+	if = { limit = { has_idea = dsa_nfl_commission_spirit } remove_ideas = dsa_nfl_commission_spirit }
+	if = { limit = { has_idea = dsa_nfl_grant_in_aid_spirit } remove_ideas = dsa_nfl_grant_in_aid_spirit }
+	if = {
+		limit = { NOT = { has_government = democratic } }
+		set_politics = { ruling_party = democratic elections_allowed = yes }
+		dsa_promote_real_leader = yes
+	}
+	add_ideas = dsa_nfl_tenth_province_spirit
+	set_country_flag = dsa_nfl_joined_canada
+}
+
+dsa_nvs_hold_threat = {
+	clamp_variable = { var = dsa_nvs_threat min = 0 max = 100 }
+	if = { limit = { check_variable = { dsa_nvs_threat > dsa_nvs_ceiling } } set_variable = { dsa_nvs_threat = dsa_nvs_ceiling } }
+}
+
+dsa_nvs_raise_threat = {
+	custom_effect_tooltip = dsa_nvs_tt_threat_up
+	hidden_effect = {
+		add_to_variable = { dsa_nvs_threat = 10 }
+		dsa_nvs_hold_threat = yes
+	}
+}
+
+dsa_nvs_lower_threat = {
+	custom_effect_tooltip = dsa_nvs_tt_threat_down
+	hidden_effect = {
+		subtract_from_variable = { dsa_nvs_threat = 10 }
+		dsa_nvs_hold_threat = yes
+	}
+}
+
+dsa_nvs_wear_threat = {
+	custom_effect_tooltip = dsa_nvs_tt_threat_used
+	hidden_effect = {
+		add_to_variable = { dsa_nvs_times = 1 }
+		subtract_from_variable = { dsa_nvs_threat = 25 }
+		subtract_from_variable = { dsa_nvs_ceiling = 15 }
+		clamp_variable = { var = dsa_nvs_ceiling min = 20 max = 100 }
+		dsa_nvs_hold_threat = yes
+	}
+}
+
+dsa_nvs_grant_terms = {
+	if = {
+		limit = { has_country_flag = dsa_nvs_asked_relief }
+		clr_country_flag = dsa_nvs_asked_relief
+		set_country_flag = dsa_nvs_won_relief
+		add_ideas = dsa_nvs_relief_by_need_spirit
+	}
+	if = {
+		limit = { has_country_flag = dsa_nvs_asked_freight }
+		clr_country_flag = dsa_nvs_asked_freight
+		set_country_flag = dsa_nvs_won_freight
+		add_ideas = dsa_nvs_freight_rates_spirit
+	}
+	if = {
+		limit = { has_country_flag = dsa_nvs_asked_coal }
+		clr_country_flag = dsa_nvs_asked_coal
+		set_country_flag = dsa_nvs_won_coal
+		add_ideas = dsa_nvs_coal_subvention_spirit
+	}
+	if = {
+		limit = { has_country_flag = dsa_nvs_asked_harbor }
+		clr_country_flag = dsa_nvs_asked_harbor
+		set_country_flag = dsa_nvs_won_harbor
+		464 = { add_building_construction = { type = naval_base level = 1 instant_build = yes province = 7361 } add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+		add_equipment_to_stockpile = { type = convoy_1 amount = 10 producer = NVS }
+	}
+}
+
+dsa_ont_clear_share = {
+	if = { limit = { has_idea = dsa_ont_remitting_spirit } remove_ideas = dsa_ont_remitting_spirit }
+	if = { limit = { has_idea = dsa_ont_paymaster_spirit } remove_ideas = dsa_ont_paymaster_spirit }
+	if = { limit = { has_idea = dsa_ont_half_share_spirit } remove_ideas = dsa_ont_half_share_spirit }
+	if = { limit = { has_idea = dsa_ont_withholding_spirit } remove_ideas = dsa_ont_withholding_spirit }
+	if = { limit = { has_idea = dsa_ont_no_customers_spirit } remove_ideas = dsa_ont_no_customers_spirit }
+}
+
+dsa_ont_remit = {
+	custom_effect_tooltip = dsa_ont_tt_remit
+	hidden_effect = {
+		dsa_ont_clear_share = yes
+		clr_country_flag = dsa_ont_withholds
+		set_variable = { dsa_ont_withheld = 0 }
+		set_variable = { dsa_ont_bargained = 0 }
+	}
+	if = {
+		limit = { has_country_flag = dsa_ont_pays_bills }
+		add_ideas = dsa_ont_paymaster_spirit
+	}
+	else = { add_ideas = dsa_ont_remitting_spirit }
+	if = {
+		limit = { check_variable = { dsa_ca_standing < 60 } }
+		dsa_ca_raise_standing = yes
+	}
+	hidden_effect = {
+		CAN = { add_stability = 0.01 }
+		every_other_country = {
+			limit = { dsa_ca_founding_province = yes is_subject_of = CAN }
+			add_opinion_modifier = { target = ONT modifier = dsa_ont_paid_its_share }
+		}
+		log = "DSA-LOG [GetDateText] world [ROOT.GetTag] ont remits"
+	}
+}
+
+dsa_ont_send_half = {
+	custom_effect_tooltip = dsa_ont_tt_half
+	hidden_effect = {
+		dsa_ont_clear_share = yes
+		clr_country_flag = dsa_ont_withholds
+		set_variable = { dsa_ont_withheld = 0 }
+		add_to_variable = { dsa_ont_bargained = 1 }
+	}
+	add_ideas = dsa_ont_half_share_spirit
+	hidden_effect = {
+		CAN = {
+			subtract_from_variable = { dsa_ca_gold = 3 }
+			clamp_variable = { var = dsa_ca_gold min = 0 max = 400 }
+			country_event = { id = dsa_ont.3 days = 2 }
+		}
+		if = {
+			limit = { check_variable = { dsa_ont_bargained > 1 } }
+			every_other_country = {
+				limit = { dsa_ca_founding_province = yes is_subject_of = CAN }
+				add_opinion_modifier = { target = ONT modifier = dsa_ont_drives_a_bargain }
+			}
+		}
+		log = "DSA-LOG [GetDateText] world [ROOT.GetTag] ont bargains"
+	}
+}
+
+dsa_ont_withhold = {
+	custom_effect_tooltip = dsa_ont_tt_withhold
+	hidden_effect = {
+		dsa_ont_clear_share = yes
+		set_country_flag = dsa_ont_withholds
+		add_to_variable = { dsa_ont_withheld = 1 }
+		set_variable = { dsa_ont_bargained = 0 }
+	}
+	if = {
+		limit = { check_variable = { dsa_ont_withheld > 4 } NOT = { has_completed_focus = dsa_ont_new_customers } }
+		add_ideas = dsa_ont_no_customers_spirit
+	}
+	else = { add_ideas = dsa_ont_withholding_spirit }
+	dsa_ca_lower_standing = yes
+	hidden_effect = {
+		CAN = { add_stability = -0.02 }
+		# The cheque that Ottawa cannot now send on: one province a quarter finds out whose money it was.
+		random_other_country = {
+			limit = { dsa_ca_founding_province = yes is_subject_of = CAN check_variable = { dsa_ca_standing > 9 } }
+			dsa_ca_lower_standing = yes
+			add_opinion_modifier = { target = ONT modifier = dsa_ont_kept_the_money }
+		}
+		if = {
+			limit = { check_variable = { dsa_ont_withheld < 2 } }
+			CAN = { country_event = { id = dsa_ont.6 days = 3 } }
+		}
+		if = {
+			limit = { check_variable = { dsa_ont_withheld > 4 } check_variable = { dsa_ont_withheld < 6 } NOT = { has_completed_focus = dsa_ont_new_customers } }
+			country_event = { id = dsa_ont.7 days = 7 }
+		}
+		log = "DSA-LOG [GetDateText] world [ROOT.GetTag] ont withholds"
+	}
+}
+
+dsa_ont_settle_power = {
+	if = { limit = { has_idea = dsa_ont_void_contracts_spirit } remove_ideas = dsa_ont_void_contracts_spirit }
+	if = { limit = { has_idea = dsa_ont_niagara_alone_spirit } remove_ideas = dsa_ont_niagara_alone_spirit }
+	if = { limit = { NOT = { has_idea = dsa_ont_contracts_settled_spirit } } add_ideas = dsa_ont_contracts_settled_spirit }
+}
+
+dsa_ont_dismiss_croll_and_roebuck = {
+	if = {
+		limit = { NOT = { has_country_flag = dsa_ont_croll_gone } }
+		set_country_flag = dsa_ont_croll_gone
+		retire_character = dsa_ont_david_croll
+		retire_character = dsa_ont_arthur_roebuck
+	}
+}
+
+dsa_pei_more_hands = {
+	custom_effect_tooltip = dsa_pei_tt_more_hands
+	hidden_effect = { add_to_variable = { dsa_pei_hands = 300 } }
+}
+
+dsa_pei_fewer_hands = {
+	custom_effect_tooltip = dsa_pei_tt_fewer_hands
+	hidden_effect = { subtract_from_variable = { dsa_pei_hands = 300 } clamp_variable = { var = dsa_pei_hands min = 0 max = 9000 } }
+}
+
+dsa_pei_nobody_says_no = {
+	custom_effect_tooltip = dsa_pei_tt_unopposed_up
+	hidden_effect = { add_to_variable = { dsa_pei_unopposed = 20 } clamp_variable = { var = dsa_pei_unopposed min = 0 max = 100 } }
+}
+
+dsa_pei_somebody_says_no = {
+	custom_effect_tooltip = dsa_pei_tt_unopposed_down
+	hidden_effect = { subtract_from_variable = { dsa_pei_unopposed = 20 } clamp_variable = { var = dsa_pei_unopposed min = 0 max = 100 } }
+}
+
+dsa_que_check_the_house = {
+	clamp_variable = { var = dsa_que_seats min = 0 max = 90 }
+	if = {
+		limit = {
+			has_country_flag = dsa_que_house_sits
+			check_variable = { dsa_que_seats < 46 }
+			NOT = { has_country_flag = dsa_que_house_voting }
+			NOT = { has_country_flag = dsa_que_election_called }
+		}
+		set_country_flag = dsa_que_house_voting
+		country_event = { id = dsa_que.10 days = 3 }
+	}
+}
+
+dsa_que_lose_one = {
+	if = {
+		limit = { dsa_que_house_open = yes }
+		custom_effect_tooltip = dsa_que_tt_lose_one
+		hidden_effect = { subtract_from_variable = { dsa_que_seats = 1 } dsa_que_check_the_house = yes }
+	}
+}
+
+dsa_que_lose_two = {
+	if = {
+		limit = { dsa_que_house_open = yes }
+		custom_effect_tooltip = dsa_que_tt_lose_two
+		hidden_effect = { subtract_from_variable = { dsa_que_seats = 2 } dsa_que_check_the_house = yes }
+	}
+}
+
+dsa_que_lose_four = {
+	if = {
+		limit = { dsa_que_house_open = yes }
+		custom_effect_tooltip = dsa_que_tt_lose_four
+		hidden_effect = { subtract_from_variable = { dsa_que_seats = 4 } dsa_que_check_the_house = yes }
+	}
+}
+
+dsa_que_win_one = {
+	if = {
+		limit = { dsa_que_house_open = yes }
+		custom_effect_tooltip = dsa_que_tt_win_one
+		hidden_effect = { add_to_variable = { dsa_que_seats = 1 } clamp_variable = { var = dsa_que_seats min = 0 max = 90 } }
+	}
+}
+
+dsa_que_win_two = {
+	if = {
+		limit = { dsa_que_house_open = yes }
+		custom_effect_tooltip = dsa_que_tt_win_two
+		hidden_effect = { add_to_variable = { dsa_que_seats = 2 } clamp_variable = { var = dsa_que_seats min = 0 max = 90 } }
+	}
+}
+
+dsa_que_majority_settled = {
+	if = { limit = { has_idea = dsa_que_knife_edge_spirit } remove_ideas = dsa_que_knife_edge_spirit }
+	hidden_effect = {
+		set_country_flag = dsa_que_house_sits
+		set_country_flag = dsa_que_settled
+		clr_country_flag = dsa_que_house_voting
+		clr_country_flag = dsa_que_election_called
+	}
+}
+
+dsa_que_duplessis_takes_office = {
+	set_politics = { ruling_party = neutrality elections_allowed = yes }
+	add_popularity = { ideology = neutrality popularity = 0.35 }
+	promote_character = dsa_que_maurice_duplessis
+	hidden_effect = {
+		set_country_flag = dsa_que_un_governs
+		clr_country_flag = dsa_que_gouin_governs
+	}
+}
+
+dsa_que_godbout_takes_office = {
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+	if = { limit = { NOT = { democratic > 0.50 } } add_popularity = { ideology = democratic popularity = 0.35 } }
+	dsa_que_adelard_godbout_arrives = yes
+	promote_character = dsa_que_adelard_godbout
+	hidden_effect = {
+		set_party_name = { ideology = democratic long_name = dsa_que_party_liberal name = dsa_que_party_liberal }
+		set_country_flag = dsa_que_liberals_renewed
+		clr_country_flag = dsa_que_un_governs
+		clr_country_flag = dsa_que_gouin_governs
+	}
+}
+
+dsa_que_gouin_takes_office = {
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+	if = { limit = { NOT = { democratic > 0.50 } } add_popularity = { ideology = democratic popularity = 0.35 } }
+	dsa_que_paul_gouin_arrives = yes
+	promote_character = dsa_que_paul_gouin
+	hidden_effect = {
+		set_party_name = { ideology = democratic long_name = dsa_que_party_aln name = dsa_que_party_aln }
+		set_country_flag = dsa_que_gouin_governs
+		clr_country_flag = dsa_que_un_governs
+	}
+}
+
+dsa_que_leave_confederation = {
+	if = { limit = { is_subject_of = CAN } dsa_ca_leave = yes }
+}
+
+dsa_que_close_the_house = {
+	custom_effect_tooltip = dsa_que_tt_house_closed
+	if = { limit = { has_idea = dsa_que_knife_edge_spirit } remove_ideas = dsa_que_knife_edge_spirit }
+	hidden_effect = {
+		clr_country_flag = dsa_que_house_sits
+		clr_country_flag = dsa_que_house_voting
+		clr_country_flag = dsa_que_election_called
+		clr_country_flag = dsa_que_un_governs
+		clr_country_flag = dsa_que_gouin_governs
+		set_country_flag = dsa_que_settled
+		set_country_flag = dsa_que_montreal_aggrieved
+		set_variable = { dsa_que_seats = 0 }
+	}
+}
+
+dsa_skw_members_up = {
+	custom_effect_tooltip = dsa_skw_tt_members_up
+	hidden_effect = {
+		add_to_variable = { dsa_skw_members = 8 }
+		dsa_skw_settle_members = yes
+	}
+}
+
+dsa_skw_members_down = {
+	custom_effect_tooltip = dsa_skw_tt_members_down
+	hidden_effect = {
+		subtract_from_variable = { dsa_skw_members = 10 }
+		dsa_skw_settle_members = yes
+	}
+}
+
+dsa_skw_care_up = {
+	custom_effect_tooltip = dsa_skw_tt_care
+	hidden_effect = { add_to_variable = { dsa_skw_care = 1 } }
+}
+
+dsa_skw_market_up = {
+	custom_effect_tooltip = dsa_skw_tt_market
+	hidden_effect = { add_to_variable = { dsa_skw_markets = 1 } }
+}
+
+dsa_skw_settle_members = {
+	clamp_variable = { var = dsa_skw_members min = 0 max = 100 }
+	if = {
+		limit = { check_variable = { dsa_skw_members > 74.9 } }
+		if = {
+			limit = { NOT = { has_idea = dsa_skw_members_3_spirit } }
+			if = { limit = { has_idea = dsa_skw_members_1_spirit } remove_ideas = dsa_skw_members_1_spirit }
+			if = { limit = { has_idea = dsa_skw_members_2_spirit } remove_ideas = dsa_skw_members_2_spirit }
+			add_ideas = dsa_skw_members_3_spirit
+		}
+	}
+	else_if = {
+		limit = { check_variable = { dsa_skw_members > 54.9 } }
+		if = {
+			limit = { NOT = { has_idea = dsa_skw_members_2_spirit } }
+			if = { limit = { has_idea = dsa_skw_members_1_spirit } remove_ideas = dsa_skw_members_1_spirit }
+			if = { limit = { has_idea = dsa_skw_members_3_spirit } remove_ideas = dsa_skw_members_3_spirit }
+			add_ideas = dsa_skw_members_2_spirit
+		}
+	}
+	else_if = {
+		limit = { check_variable = { dsa_skw_members > 34.9 } }
+		if = {
+			limit = { NOT = { has_idea = dsa_skw_members_1_spirit } }
+			if = { limit = { has_idea = dsa_skw_members_2_spirit } remove_ideas = dsa_skw_members_2_spirit }
+			if = { limit = { has_idea = dsa_skw_members_3_spirit } remove_ideas = dsa_skw_members_3_spirit }
+			add_ideas = dsa_skw_members_1_spirit
+		}
+	}
+	else = {
+		if = { limit = { has_idea = dsa_skw_members_1_spirit } remove_ideas = dsa_skw_members_1_spirit }
+		if = { limit = { has_idea = dsa_skw_members_2_spirit } remove_ideas = dsa_skw_members_2_spirit }
+		if = { limit = { has_idea = dsa_skw_members_3_spirit } remove_ideas = dsa_skw_members_3_spirit }
+	}
+}
+
+dsa_skw_clear_the_harvest = {
+	if = { limit = { has_idea = dsa_skw_the_dust_spirit } remove_ideas = dsa_skw_the_dust_spirit }
+	if = { limit = { has_idea = dsa_skw_harvest_black_spirit } remove_ideas = dsa_skw_harvest_black_spirit }
+	if = { limit = { has_idea = dsa_skw_harvest_poor_spirit } remove_ideas = dsa_skw_harvest_poor_spirit }
+	if = { limit = { has_idea = dsa_skw_harvest_fair_spirit } remove_ideas = dsa_skw_harvest_fair_spirit }
+	if = { limit = { has_idea = dsa_skw_harvest_good_spirit } remove_ideas = dsa_skw_harvest_good_spirit }
+	if = { limit = { has_idea = dsa_skw_harvest_bumper_spirit } remove_ideas = dsa_skw_harvest_bumper_spirit }
+}
+
+dsa_skw_harvest = {
+	# What the sky does. The years to 1939 follow the record; after that the middle is fair, and it can go either way.
+	if = { limit = { date < 1937.1.1 } set_variable = { dsa_skw_crop = 1 } }
+	else_if = { limit = { date < 1938.1.1 } set_variable = { dsa_skw_crop = -5 } }
+	else_if = { limit = { date < 1939.1.1 } set_variable = { dsa_skw_crop = 1 } }
+	else = { set_variable = { dsa_skw_crop = 2.25 } }
+	if = {
+		limit = { date > 1938.1.1 }
+		random_list = {
+			25 = { add_to_variable = { dsa_skw_crop = 0.75 } }
+			50 = { }
+			25 = { subtract_from_variable = { dsa_skw_crop = 0.75 } }
+		}
+		# Rust, unless the seed laboratory has bred it out.
+		random = {
+			chance = 15
+			if = { limit = { NOT = { has_country_flag = dsa_skw_rust_beaten } } subtract_from_variable = { dsa_skw_crop = 1 } }
+		}
+	}
+	# What people do.
+	set_temp_variable = { dsa_skw_kept = dsa_skw_care }
+	multiply_temp_variable = { dsa_skw_kept = 0.5 }
+	add_to_variable = { dsa_skw_crop = dsa_skw_kept }
+	if = {
+		limit = { has_country_flag = dsa_skw_seed_lent }
+		add_to_variable = { dsa_skw_crop = 0.5 }
+		clr_country_flag = dsa_skw_seed_lent
+	}
+	# The first crop was sown before anybody did anything about it.
+	if = { limit = { date < 1937.1.1 } set_variable = { dsa_skw_crop = 1 } }
+	# What it fetches.
+	if = { limit = { check_variable = { dsa_skw_crop > 2.7 } check_variable = { dsa_skw_markets < 2 } } subtract_from_variable = { dsa_skw_crop = 1 } }
+	dsa_skw_clear_the_harvest = yes
+	if = {
+		limit = { check_variable = { dsa_skw_crop < 0.75 } }
+		add_ideas = dsa_skw_harvest_black_spirit
+		if = { limit = { date < 1938.1.1 } country_event = { id = dsa_skw.31 days = 5 } }
+		else = { country_event = { id = dsa_skw.35 days = 5 } }
+	}
+	else_if = {
+		limit = { check_variable = { dsa_skw_crop < 1.75 } }
+		add_ideas = dsa_skw_harvest_poor_spirit
+		country_event = { id = dsa_skw.30 days = 5 }
+	}
+	else_if = {
+		limit = { check_variable = { dsa_skw_crop < 2.75 } }
+		add_ideas = dsa_skw_harvest_fair_spirit
+		country_event = { id = dsa_skw.32 days = 5 }
+	}
+	else_if = {
+		limit = { check_variable = { dsa_skw_crop < 3.75 } }
+		add_ideas = dsa_skw_harvest_good_spirit
+		country_event = { id = dsa_skw.33 days = 5 }
+	}
+	else = {
+		add_ideas = dsa_skw_harvest_bumper_spirit
+		country_event = { id = dsa_skw.34 days = 5 }
 	}
 }
 
@@ -128,6 +1125,7 @@ dsa_ca_leave = {
 	if = { limit = { is_in_faction = yes } leave_faction = yes }
 	set_country_flag = dsa_ca_walked_out
 	clr_country_flag = dsa_ca_signed
+	log = "DSA-LOG [GetDateText] confederation [THIS.GetTag] left"
 	if = { limit = { has_idea = dsa_ca_suspended_spirit } remove_ideas = dsa_ca_suspended_spirit }
 	if = { limit = { has_idea = dsa_ca_new_terms_spirit } remove_ideas = dsa_ca_new_terms_spirit }
 	if = { limit = { has_idea = dsa_ca_new_confederation_spirit } remove_ideas = dsa_ca_new_confederation_spirit }
@@ -147,6 +1145,7 @@ dsa_ca_come_back = {
 		ENG = { add_to_faction = PREV }
 	}
 	clr_country_flag = dsa_ca_walked_out
+	log = "DSA-LOG [GetDateText] confederation [THIS.GetTag] returned"
 	clr_country_flag = dsa_ca_ready_to_leave
 	if = { limit = { has_idea = dsa_ca_cut_off_spirit } remove_ideas = dsa_ca_cut_off_spirit }
 	if = { limit = { has_idea = dsa_ca_on_our_own_spirit } remove_ideas = dsa_ca_on_our_own_spirit }
@@ -196,4 +1195,146 @@ dsa_chi_drop_patron = {
 	remove_ideas = dsa_chi_london_spirit
 	remove_ideas = dsa_chi_berlin_spirit
 	remove_ideas = dsa_chi_nobody_spirit
+}
+
+dsa_prairie_join = {
+	if = {
+		limit = { NOT = { has_country_flag = dsa_prairie_member } }
+		set_country_flag = dsa_prairie_member
+		add_ideas = dsa_prairie_pool_spirit
+	}
+}
+
+dsa_prairie_leave = {
+	if = {
+		limit = { has_country_flag = dsa_prairie_member }
+		clr_country_flag = dsa_prairie_member
+		if = { limit = { has_idea = dsa_prairie_pool_spirit } remove_ideas = dsa_prairie_pool_spirit }
+	}
+}
+
+dsa_prairie_unite = {
+	if = {
+		limit = { NOT = { has_country_flag = dsa_prairie_united } }
+		set_country_flag = dsa_prairie_united
+		if = { limit = { original_tag = SKW } set_cosmetic_tag = DSA_PRAIRIE_COMMONWEALTH }
+		else = { set_cosmetic_tag = DSA_PRAIRIE_UNION }
+		add_ideas = dsa_prairie_legislature_spirit
+		if = { limit = { country_exists = CAN } CAN = { country_event = { id = dsa_prairie.7 days = 5 } } }
+	}
+}
+
+dsa_title_demand_treaty = {
+	if = { limit = { original_tag = BCL } country_event = { id = dsa_title.1 days = 3 } }
+	else_if = { limit = { original_tag = ABA } country_event = { id = dsa_title.2 days = 3 } }
+	else_if = { limit = { original_tag = SKW } country_event = { id = dsa_title.3 days = 3 } }
+	else_if = { limit = { original_tag = MNB } country_event = { id = dsa_title.4 days = 3 } }
+	else_if = { limit = { original_tag = ONT } country_event = { id = dsa_title.5 days = 3 } }
+	else_if = { limit = { original_tag = QUE } country_event = { id = dsa_title.6 days = 3 } }
+	else_if = { limit = { original_tag = NVS } country_event = { id = dsa_title.7 days = 3 } }
+	else_if = { limit = { original_tag = NBR } country_event = { id = dsa_title.8 days = 3 } }
+	else_if = { limit = { original_tag = PEI } country_event = { id = dsa_title.9 days = 3 } }
+	else_if = { limit = { original_tag = NFL } country_event = { id = dsa_title.10 days = 3 } }
+}
+
+dsa_title_demand_metis = {
+	if = { limit = { original_tag = ABA } country_event = { id = dsa_title.21 days = 3 } }
+	else_if = { limit = { original_tag = SKW } country_event = { id = dsa_title.22 days = 3 } }
+	else_if = { limit = { original_tag = MNB } country_event = { id = dsa_title.23 days = 3 } }
+}
+
+dsa_title_send_the_bill = {
+	set_country_flag = dsa_title_asked_ottawa
+	set_country_flag = { flag = dsa_title_treaty_waiting value = 1 days = 60 }
+	custom_effect_tooltip = dsa_title_tt_send_the_bill
+	hidden_effect = {
+		if = {
+			limit = { original_tag = NFL }
+			ENG = { country_event = { id = dsa_title.31 days = 5 } }
+		}
+		else = { CAN = { country_event = { id = dsa_title.30 days = 3 } } }
+	}
+}
+
+dsa_title_the_promise_is_dropped = {
+	add_stability = -0.08
+	if = { limit = { has_idea = dsa_title_treaties_kept_spirit } remove_ideas = dsa_title_treaties_kept_spirit }
+	if = { limit = { has_idea = dsa_title_before_the_courts_spirit } remove_ideas = dsa_title_before_the_courts_spirit }
+	if = { limit = { has_idea = dsa_title_peace_and_friendship_spirit } remove_ideas = dsa_title_peace_and_friendship_spirit }
+	clr_country_flag = dsa_title_treaty_settled
+	add_timed_idea = { idea = dsa_title_refused_spirit days = 365 }
+	custom_effect_tooltip = dsa_title_tt_grows
+	hidden_effect = {
+		add_to_variable = { dsa_title_treaty = 15 }
+		clamp_variable = { var = dsa_title_treaty min = 0 max = 60 }
+		set_country_flag = { flag = dsa_title_treaty_waiting value = 1 days = 365 }
+	}
+}
+
+dsa_title_grant_treaty = {
+	if = {
+		limit = { OR = { has_country_flag = dsa_title_claims_open has_country_flag = dsa_bcl_heard_the_claim } }
+		add_political_power = -40
+	}
+	else = { add_political_power = -80 }
+	set_country_flag = dsa_title_treaty_settled
+	if = { limit = { has_idea = dsa_title_refused_spirit } remove_ideas = dsa_title_refused_spirit }
+	hidden_effect = { set_variable = { dsa_title_treaty = 0 } }
+}
+
+dsa_title_refuse_treaty = {
+	add_stability = -0.03
+	add_timed_idea = { idea = dsa_title_refused_spirit days = 365 }
+	custom_effect_tooltip = dsa_title_tt_grows
+	hidden_effect = {
+		add_to_variable = { dsa_title_treaty = 5 }
+		clamp_variable = { var = dsa_title_treaty min = 0 max = 60 }
+		set_country_flag = { flag = dsa_title_treaty_waiting value = 1 days = 540 }
+	}
+}
+
+dsa_title_suppress_treaty = {
+	add_stability = -0.08
+	add_political_power = -50
+	add_timed_idea = { idea = dsa_title_suppressed_spirit days = 730 }
+	custom_effect_tooltip = dsa_title_tt_grows
+	hidden_effect = {
+		add_to_variable = { dsa_title_treaty = 10 }
+		clamp_variable = { var = dsa_title_treaty min = 0 max = 60 }
+		set_country_flag = { flag = dsa_title_treaty_waiting value = 1 days = 730 }
+	}
+}
+
+dsa_title_grant_metis = {
+	if = {
+		limit = { OR = { has_country_flag = dsa_title_claims_open has_country_flag = dsa_bcl_heard_the_claim } }
+		add_political_power = -40
+	}
+	else = { add_political_power = -80 }
+	set_country_flag = dsa_title_metis_settled
+	if = { limit = { has_idea = dsa_title_metis_refused_spirit } remove_ideas = dsa_title_metis_refused_spirit }
+	hidden_effect = { set_variable = { dsa_title_metis = 0 } }
+}
+
+dsa_title_refuse_metis = {
+	add_stability = -0.03
+	add_timed_idea = { idea = dsa_title_metis_refused_spirit days = 365 }
+	custom_effect_tooltip = dsa_title_tt_grows
+	hidden_effect = {
+		add_to_variable = { dsa_title_metis = 5 }
+		clamp_variable = { var = dsa_title_metis min = 0 max = 60 }
+		set_country_flag = { flag = dsa_title_metis_waiting value = 1 days = 540 }
+	}
+}
+
+dsa_title_suppress_metis = {
+	add_stability = -0.08
+	add_political_power = -50
+	add_timed_idea = { idea = dsa_title_suppressed_spirit days = 730 }
+	custom_effect_tooltip = dsa_title_tt_grows
+	hidden_effect = {
+		add_to_variable = { dsa_title_metis = 10 }
+		clamp_variable = { var = dsa_title_metis min = 0 max = 60 }
+		set_country_flag = { flag = dsa_title_metis_waiting value = 1 days = 730 }
+	}
 }

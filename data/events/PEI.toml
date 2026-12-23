@@ -1,0 +1,515 @@
+# Events for Prince Edward Island (data/focus/PEI.toml, data/world/PEI.toml; docs/design/PEI_tree.md section 5). FROM is the sender.
+# 1 Lea dies, 10 January 1936   2 Campbell, 14 January   3, 4 a foolish law   5 the ice   6 the park   7 Paris   8 the Nellie J. Banks   9 May 1939
+# 20, 21, 22 NBR: the ferry dues   23, 24, 25 MAS: certified seed   26, 27, 28 NVS and NBR: the conference
+# 29, 30, 31 NVS and NBR: union, our way   32, 33, 34 ENG and CAN: a guarantee   35 the plebiscite
+
+namespace = "dsa_pei"
+
+# ---- The dated events: 10 and 14 January 1936, the winter of 1937, spring 1937, spring 1938, August 1938, May 1939 ----
+
+[[on_action]]
+hook = "on_startup"
+effect = """
+if = {
+	limit = { country_exists = PEI }
+	PEI = {
+		country_event = { id = dsa_pei.1 days = 9 }
+		country_event = { id = dsa_pei.2 days = 13 }
+		country_event = { id = dsa_pei.5 days = 406 }
+		country_event = { id = dsa_pei.6 days = 480 }
+		country_event = { id = dsa_pei.7 days = 820 }
+		country_event = { id = dsa_pei.8 days = 946 }
+		country_event = { id = dsa_pei.9 days = 1231 }
+	}
+}
+"""
+
+[[event]]
+n = 1
+title = "The Premier Is Dead"
+desc = "Walter Lea fought the election from his bed and won every seat. He went to Ottawa in December and came home with pneumonia, and he died today. He raised cattle and heavy horses, and never thought that being premier was the more important of the two. Two papers were lying on the blanket. He had asked for one of them to be finished."
+picture = "GFX_report_event_generic_funeral"
+
+[[event.option]]
+name = "The relief bill."
+ai_chance = 60
+effect = """
+add_stability = 0.04
+add_political_power = -25
+dsa_pei_more_hands = yes
+"""
+
+[[event.option]]
+name = "The letter about the seed potatoes."
+ai_chance = 40
+effect = """
+add_political_power = 50
+add_cic = 200
+"""
+
+[[event]]
+n = 2
+title = "Mr. Campbell Takes the Oath"
+desc = "For four days nobody was quite sure who was in charge, and nothing went wrong. Thane Campbell was sworn in this morning. He is forty, has read everything on the desk, and has asked for the other half of it."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Get him the other half."
+effect = """
+if = {
+	limit = { has_government = democratic }
+	dsa_pei_thane_campbell_arrives = yes
+	promote_character = dsa_pei_thane_campbell
+}
+else = { dsa_pei_thane_campbell_arrives = yes }
+if = { limit = { has_character = dsa_pei_walter_lea } retire_character = dsa_pei_walter_lea }
+add_political_power = 25
+"""
+
+[[event]]
+n = 3
+title = "An Act Respecting the Price of Potatoes"
+desc = "In March the House fixed the price of potatoes, by thirty votes to none. It fixed it too high. Nobody has bought one since. It is now November, and there is a wall of them along the railway line at Emerald. Several members remember thinking at the time that there was something odd about the figure."
+picture = "GFX_report_event_generic_calm_farmers"
+
+[[event.option]]
+name = "Repeal it, and say that we were wrong."
+ai_chance = 60
+effect = """
+add_political_power = -75
+add_stability = 0.02
+dsa_pei_somebody_says_no = yes
+"""
+
+[[event.option]]
+name = "Leave it. We cannot be seen to change our minds."
+ai_chance = 40
+effect = "add_ideas = dsa_pei_foolish_law_spirit"
+
+[[event]]
+n = 4
+title = "An Act to Tidy the Statutes"
+desc = "The bill was forty pages long and repealed four hundred old laws that nobody needed. It passed in eleven minutes. One of them, it turns out, was the one that allowed the government to collect taxes. A farmer at Tignish noticed. He has written a very civil letter, enclosing nothing."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Call the House, pass it again, and thank the man at Tignish."
+ai_chance = 60
+effect = """
+add_political_power = -75
+add_stability = 0.02
+dsa_pei_somebody_says_no = yes
+"""
+
+[[event.option]]
+name = "Say nothing, and hope that he does not talk."
+ai_chance = 40
+effect = "add_ideas = dsa_pei_foolish_law_spirit"
+
+[[event]]
+n = 5
+title = "The Boat Is Late"
+desc = "The ice has come down into the strait and set. The ferry is stuck a mile off Tormentine with the mail, two hundred people and a prize ram. New Brunswick has chosen this week to send us a bill for the use of its wharf. It charges by the cow. They have a wharf and we have not, and it is a very good time to say so."
+picture = "GFX_report_event_merchant_ship_01"
+
+[[event.option]]
+name = "Offer them a fair rate, for good."
+ai_chance = 60
+effect = """
+custom_effect_tooltip = dsa_pei_tt_ask_nbr
+if = { limit = { country_exists = NBR } NBR = { country_event = { id = dsa_pei.20 days = 3 } } }
+"""
+
+[[event.option]]
+name = "Pay nothing. Send iceboats, as our grandfathers did."
+ai_chance = 40
+effect = """
+add_ideas = dsa_pei_ferry_dues_spirit
+add_war_support = 0.05
+if = { limit = { country_exists = NBR } NBR = { add_opinion_modifier = { target = ROOT modifier = dsa_pei_ferry_quarrel } } }
+"""
+
+[[event]]
+n = 6
+title = "They Want the Farm"
+desc = "The new park on the north shore needs land, and some of the land has people on it. They have had a letter with a figure in it. One old man at Cavendish says that his grandfather was put off this same farm by an agent with a paper, and got it back. He would like to know what was the point of that."
+picture = "GFX_report_event_generic_calm_farmers"
+
+[[event.option]]
+name = "Set up a commission. Let them name a fair price."
+ai_chance = 55
+effect = """
+add_political_power = -50
+add_stability = 0.03
+if = { limit = { NOT = { has_idea = dsa_pei_summer_people_spirit } } add_ideas = dsa_pei_summer_people_spirit }
+"""
+
+[[event.option]]
+name = "Take it. It is the best beach in Canada."
+ai_chance = 20
+effect = """
+add_political_power = 50
+add_stability = -0.06
+if = { limit = { NOT = { has_idea = dsa_pei_summer_people_spirit } } add_ideas = dsa_pei_summer_people_spirit }
+"""
+
+[[event.option]]
+name = "Draw the line around the farms."
+ai_chance = 25
+effect = "add_stability = 0.04"
+
+[[event]]
+n = 7
+title = "Fashion Changes in Paris"
+desc = "A small item on page six says that this year's coats have plain collars. By the end of the week the London buyer has stopped answering. On the Island there are over a thousand fox ranches. The foxes still have to be fed every morning, and they eat better than we do."
+picture = "GFX_report_event_generic_stock_traders"
+trigger = "has_idea = dsa_pei_silver_fox_spirit"
+
+[[event.option]]
+name = "Feed them, and wait for next year."
+ai_chance = 45
+effect = """
+add_stability = -0.02
+add_political_power = -25
+if = { limit = { has_idea = dsa_pei_fox_pool_spirit } remove_ideas = dsa_pei_fox_pool_spirit }
+"""
+
+[[event.option]]
+name = "Buy the foxes from the ranchers, and close the pens."
+ai_chance = 55
+effect = """
+if = { limit = { has_idea = dsa_pei_silver_fox_spirit } remove_ideas = dsa_pei_silver_fox_spirit }
+if = { limit = { has_idea = dsa_pei_fox_pool_spirit } remove_ideas = dsa_pei_fox_pool_spirit }
+add_cic = -300
+add_stability = 0.03
+dsa_pei_more_hands = yes
+"""
+
+[[event]]
+n = 8
+title = "The Nellie J. Banks"
+desc = "The police cutter has brought in the schooner Nellie J. Banks, which has been lying off the north shore for years with rum in her. Everybody on the wharf seems to know Captain Dicks. He has asked for a receipt for the cargo. He wishes it to be exact, as he says there was a good deal of it when he was boarded."
+picture = "GFX_report_event_merchant_ship_01"
+
+[[event.option]]
+name = "Try him, and burn the boat's papers with ceremony."
+ai_chance = 40
+effect = """
+add_stability = 0.03
+add_political_power = 15
+if = { limit = { has_idea = dsa_pei_wet_shore_spirit } remove_ideas = dsa_pei_wet_shore_spirit }
+"""
+
+[[event.option]]
+name = "Fine him, and let him go home. It has been a long war."
+ai_chance = 40
+effect = """
+add_political_power = 40
+add_stability = 0.01
+"""
+
+[[event.option]]
+name = "Weigh the cargo again. Something may have evaporated."
+ai_chance = 20
+effect = """
+add_cic = 200
+add_stability = -0.03
+"""
+
+[[event]]
+n = 9
+title = "Somebody Lost"
+desc = "Mr. Campbell has won again. He has not won everything. Dr. MacMillan, who was premier once and lost his own seat in 1935, is back across the floor with some Conservatives and a list. The Speaker has taken the bell out of the drawer. When it rang for the first time in four years, both sides clapped."
+picture = "GFX_report_event_election_vote"
+trigger = "has_government = democratic"
+
+[[event.option]]
+name = "Welcome back. We have made some mistakes for you to find."
+ai_chance = 85
+effect = """
+if = { limit = { has_idea = dsa_pei_clean_sweep_spirit } remove_ideas = dsa_pei_clean_sweep_spirit }
+dsa_pei_somebody_says_no = yes
+dsa_pei_somebody_says_no = yes
+add_stability = 0.04
+"""
+
+[[event.option]]
+name = "Dr. MacMillan forms a government, by one seat."
+ai_chance = 15
+effect = """
+if = { limit = { has_idea = dsa_pei_clean_sweep_spirit } remove_ideas = dsa_pei_clean_sweep_spirit }
+dsa_pei_w_j_p_macmillan_arrives = yes
+promote_character = dsa_pei_w_j_p_macmillan
+dsa_pei_somebody_says_no = yes
+add_political_power = 50
+"""
+
+# ---- The boat, the seed and the neighbors ----
+
+[[event]]
+n = 20
+title = "The Island Would Like to Talk About the Wharf"
+desc = "The Island cannot reach the railway except by our wharf at Cape Tormentine. It has offered a fair rate, in perpetuity, and a crate of lobster. The Treasury thinks that we could charge a good deal more. The crate has been opened, and the Treasury is now less certain."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "A fair rate. They are eighty-eight thousand people and a boat."
+ai_chance = 75
+effect = """
+add_political_power = 15
+if = { limit = { country_exists = PEI } PEI = { add_opinion_modifier = { target = ROOT modifier = dsa_pei_ferry_deal } } }
+FROM = { country_event = { id = dsa_pei.21 days = 1 } }
+"""
+
+[[event.option]]
+name = "By the cow, as before."
+ai_chance = 25
+effect = """
+add_political_power = 30
+FROM = { country_event = { id = dsa_pei.22 days = 1 } }
+"""
+
+[[event]]
+n = 21
+title = "Babies Travel Free"
+desc = "It was settled on the wharf, in a wind, by two men who both wanted to go indoors."
+picture = "GFX_report_event_generic_handshake"
+
+[[event.option]]
+name = "Run the boat."
+effect = """
+if = { limit = { has_idea = dsa_pei_ferry_dues_spirit } remove_ideas = dsa_pei_ferry_dues_spirit }
+add_ideas = dsa_pei_ferry_deal_spirit
+if = { limit = { country_exists = NBR } NBR = { add_opinion_modifier = { target = ROOT modifier = dsa_pei_ferry_deal } } }
+"""
+
+[[event]]
+n = 22
+title = "By the Cow"
+desc = "New Brunswick has thought it over, and will charge by the cow. It has also defined a cow."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Pay, and remember it."
+ai_chance = 60
+effect = "add_ideas = dsa_pei_ferry_dues_spirit"
+
+[[event.option]]
+name = "Send the cattle to Pictou instead. It is farther."
+ai_chance = 40
+effect = """
+add_equipment_to_stockpile = { type = convoy_1 amount = 5 producer = PEI }
+add_political_power = -25
+if = { limit = { country_exists = NBR } NBR = { add_opinion_modifier = { target = ROOT modifier = dsa_pei_ferry_quarrel } } }
+"""
+
+[[event]]
+n = 23
+title = "A Sack of Potatoes"
+desc = "A polite man from Prince Edward Island is at the customs house in Boston with one sack. He says that if you plant these you will not have blight, and that if you do he will come back and apologize. He used to sell to a dozen states and is going around them one at a time."
+picture = "GFX_report_event_generic_calm_farmers"
+
+[[event.option]]
+name = "Buy his seed."
+ai_chance = 80
+effect = """
+if = { limit = { country_exists = PEI } PEI = { add_opinion_modifier = { target = ROOT modifier = dsa_pei_seed_deal } } }
+FROM = { country_event = { id = dsa_pei.24 days = 1 } }
+"""
+
+[[event.option]]
+name = "We have farmers of our own."
+ai_chance = 20
+effect = """
+add_political_power = 20
+FROM = { country_event = { id = dsa_pei.25 days = 1 } }
+"""
+
+[[event]]
+n = 24
+title = "A Tag on Every Sack"
+desc = "Boston will take it, duty free, if it is certified. Each sack is to have a tag with the grower's name on it. This has done more for quality than any inspector."
+picture = "GFX_report_event_generic_handshake"
+
+[[event.option]]
+name = "Tie on the tags."
+effect = """
+add_ideas = dsa_pei_seed_deal_spirit
+if = { limit = { country_exists = MAS } MAS = { add_opinion_modifier = { target = ROOT modifier = dsa_pei_seed_deal } } }
+"""
+
+[[event]]
+n = 25
+title = "Boston Has Farmers of Its Own"
+desc = "They kept the sack."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Try the next customs house."
+effect = """
+add_political_power = 25
+add_cic = 100
+"""
+
+[[event]]
+n = 26
+title = "An Invitation to Charlottetown"
+desc = "The Island is holding a conference, and hopes that we will come. There is no agenda, but there is a menu. The last time that three Maritime governments met in that room, they were interrupted and it became Canada."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Go. Take somebody who can say no."
+ai_chance = 80
+effect = """
+if = { limit = { country_exists = PEI } PEI = { add_opinion_modifier = { target = ROOT modifier = dsa_pei_conference } } }
+if = { limit = { is_subject_of = CAN } dsa_ca_raise_standing = yes }
+FROM = { country_event = { id = dsa_pei.27 days = 1 } }
+"""
+
+[[event.option]]
+name = "Once was enough."
+ai_chance = 20
+effect = """
+add_political_power = 20
+FROM = { country_event = { id = dsa_pei.28 days = 1 } }
+"""
+
+[[event]]
+n = 27
+title = "[FROM.GetNameDefCap] Comes to Charlottetown"
+desc = "They came on the evening boat. This time there was somebody to meet it, with a band, a car and the premier's umbrella."
+picture = "GFX_report_event_generic_handshake"
+
+[[event.option]]
+name = "Show them the table."
+effect = """
+if = { limit = { NOT = { has_idea = dsa_pei_conference_spirit } } add_ideas = dsa_pei_conference_spirit }
+else = { add_political_power = 50 }
+reverse_add_opinion_modifier = { target = FROM modifier = dsa_pei_conference }
+"""
+
+[[event]]
+n = 28
+title = "[FROM.GetNameDefCap] Stays at Home"
+desc = "They have looked up what happened in 1864."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Keep a chair."
+effect = "add_political_power = 20"
+
+[[event]]
+n = 29
+title = "One Vote Each"
+desc = "The Island proposes a Maritime union in which it would have the same vote as we do, and the capital. We have about five times as many people. It says that this is exactly why it is asking."
+picture = "GFX_report_event_generic_sign_treaty3"
+
+[[event.option]]
+name = "Agree. It is the only way it will ever happen."
+ai_chance = 50
+effect = """
+if = { limit = { country_exists = PEI } PEI = { add_opinion_modifier = { target = ROOT modifier = dsa_pei_friend } } }
+FROM = { country_event = { id = dsa_pei.30 days = 1 } }
+"""
+
+[[event.option]]
+name = "One vote each, and the capital somewhere with a hotel."
+ai_chance = 50
+effect = """
+add_political_power = 20
+FROM = { country_event = { id = dsa_pei.31 days = 1 } }
+"""
+
+[[event]]
+n = 30
+title = "[FROM.GetNameDefCap] Agrees to One Vote Each"
+desc = "They signed. Then they asked if they might see the plans for the capital, and somebody had to go and draw some."
+picture = "GFX_report_event_generic_sign_treaty2"
+
+[[event.option]]
+name = "It is a good room. It only needs heating."
+effect = """
+if = { limit = { NOT = { has_idea = dsa_pei_union_spirit } } add_ideas = dsa_pei_union_spirit }
+else = { add_political_power = 50 }
+"""
+
+[[event]]
+n = 31
+title = "[FROM.GetNameDefCap] Has Counted"
+desc = "They have counted heads, and find that they have more of them."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "We only wanted to be asked."
+effect = "add_political_power = 25"
+
+[[event]]
+n = 32
+title = "The Island Would Like a Promise"
+desc = "Prince Edward Island has written to ask whether we would mind if somebody took it. It has no fleet, one regiment and a very good hand. It does not want troops. It would like us to say so, out loud, in advance. Potatoes are enclosed."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Say so."
+ai_chance = 75
+effect = """
+give_guarantee = PEI
+FROM = { country_event = { id = dsa_pei.33 days = 1 } }
+"""
+
+[[event.option]]
+name = "Thank it for the potatoes."
+ai_chance = 25
+effect = """
+add_political_power = 15
+FROM = { country_event = { id = dsa_pei.34 days = 1 } }
+"""
+
+[[event]]
+n = 33
+title = "[FROM.GetNameDefCap] Has Said So"
+desc = "It is one sentence, and it was said in public. That is about as well as anybody can be defended."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "Frame it, and send more potatoes."
+effect = """
+reverse_add_opinion_modifier = { target = FROM modifier = dsa_pei_friend }
+add_stability = 0.03
+add_political_power = 15
+"""
+
+[[event]]
+n = 34
+title = "[FROM.GetNameDefCap] Thanks Us for the Potatoes"
+desc = "They were delicious, it seems."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Send turnips next time."
+effect = "add_political_power = 20"
+
+[[event]]
+n = 35
+title = "The Vote on Drink"
+desc = "Both sides have been out with cars since daybreak. The temperance women have the better sandwiches, and the other side is not allowed to say what it has. In some houses the husband and wife have driven to the poll together, to cancel each other out."
+picture = "GFX_report_event_election_vote"
+
+[[event.option]]
+name = "Dry, by a few hundred."
+ai_chance = 50
+effect = """
+if = { limit = { has_idea = dsa_pei_wet_shore_spirit } remove_ideas = dsa_pei_wet_shore_spirit }
+if = { limit = { NOT = { has_idea = dsa_pei_dry_island_spirit } } add_ideas = dsa_pei_dry_island_spirit }
+add_stability = 0.03
+"""
+
+[[event.option]]
+name = "Wet, and by a long way."
+ai_chance = 50
+effect = """
+if = { limit = { has_idea = dsa_pei_wet_shore_spirit } remove_ideas = dsa_pei_wet_shore_spirit }
+if = { limit = { has_idea = dsa_pei_dry_island_spirit } remove_ideas = dsa_pei_dry_island_spirit }
+add_ideas = dsa_pei_licensed_spirit
+add_political_power = 25
+"""

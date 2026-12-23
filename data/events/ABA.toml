@@ -1,0 +1,662 @@
+# Alberta's events (data/focus/ABA.toml, data/world/ABA.toml; docs/design/ABA_tree.md), citing docs/research/ca/alberta.md. FROM is the
+# sender. Dated ones are scheduled below, in days from 1 January 1936:
+#   6 Blairmore (17 February)        2 the first of April   18 who keeps the promises
+#   3 a column of oil (16 June)             15 a file (autumn 1936)          5 the Corona Hotel (March 1937)
+#   10 land sales (1942)                    11 Aberhart dies (23 May 1943)
+# The Ewing report of 15 February 1936 is in data/events/treaty_and_title.toml.
+# Fired by the story: 4 the stamp, 7 and 8 the Major, 12 to 14 Saskatchewan, 16 and 17 a number at its end, 20 to 25 and 30 a bill.
+
+namespace = "dsa_aba"
+
+[[on_action]]
+hook = "on_startup"
+effect = """
+ABA = {
+	country_event = { id = dsa_aba.6 days = 47 }
+	country_event = { id = dsa_aba.2 days = 91 }
+	country_event = { id = dsa_aba.18 days = 140 }
+	country_event = { id = dsa_aba.3 days = 167 }
+	country_event = { id = dsa_aba.15 days = 300 }
+	country_event = { id = dsa_aba.5 days = 425 }
+	country_event = { id = dsa_aba.10 days = 2232 }
+	country_event = { id = dsa_aba.11 days = 2699 }
+}
+"""
+
+[[event]]
+n = 2
+title = "The First of April"
+desc = "Three million two hundred thousand dollars of bonds fall due today, most of it for telephones. The sinking fund has five hundred and fifty thousand in it. Ottawa will lend the rest, if a council it controls may supervise our borrowing. Outside the treasury a reporter asks the premier if it is an April Fool. The premier does not see why it should be."
+picture = "GFX_report_event_generic_stock_traders"
+
+[[event.option]]
+name = "We cannot pay, and we will say so."
+ai_chance = """
+base = 70
+modifier = { factor = 0.2 has_government = democratic }
+"""
+trigger = "NOT = { has_completed_focus = dsa_ca_pay_the_bondholders }"
+effect = """
+if = { limit = { NOT = { has_idea = dsa_ca_defaulted_spirit } } add_ideas = dsa_ca_defaulted_spirit }
+dsa_aba_credit_down = yes
+dsa_aba_faith_up = yes
+if = { limit = { is_subject_of = CAN } dsa_ca_lower_standing = yes }
+"""
+
+[[event.option]]
+name = "Pay it, and stop the relief cheques until June."
+ai_chance = """
+base = 15
+modifier = { factor = 5 has_completed_focus = dsa_ca_pay_the_bondholders }
+"""
+effect = """
+dsa_aba_credit_up = yes
+dsa_aba_faith_down = yes
+add_stability = -0.05
+add_political_power = -30
+"""
+
+[[event.option]]
+name = "Take Ottawa's loan, and Ottawa's council."
+ai_chance = """
+base = 15
+modifier = { factor = 3 has_government = democratic }
+"""
+trigger = "is_subject_of = CAN"
+effect = """
+dsa_ca_raise_standing = yes
+add_timed_idea = { idea = dsa_ca_ottawa_loan_spirit days = 365 }
+dsa_aba_faith_down = yes
+dsa_aba_faith_down = yes
+add_political_power = -25
+"""
+
+[[event]]
+n = 3
+title = "A Column of Oil"
+desc = "Turner Valley Royalties No. 1 came in this afternoon, at more than six thousand eight hundred feet. Robert Brown had been drilling for two years on other people's money and, toward the end, on their patience. There is oil on Brown's hat, and on the hats of several bankers who drove out from Calgary to stand near it."
+picture = "GFX_report_event_generic_construction_site"
+trigger = "controls_state = 1239"
+
+[[event.option]]
+name = "Let Brown's friends lease the rest of the valley."
+ai_chance = 45
+effect = """
+dsa_aba_credit_up = yes
+add_political_power = 30
+add_stability = -0.02
+"""
+
+[[event.option]]
+name = "The province owns the mineral rights. Take the royalty in full."
+ai_chance = 55
+effect = """
+dsa_aba_faith_up = yes
+add_political_power = 25
+"""
+
+[[event]]
+n = 4
+title = "A Stamp Every Week"
+desc = "A shopkeeper in Ponoka has eleven certificates in the till. Each has a row of one-cent stamps on the back, and one has come unstuck. The wholesaler in Edmonton will take them. The government that printed them will not accept them for most taxes, which the shopkeeper has now heard from three people and would like to hear from the government."
+picture = "GFX_report_event_generic_calm_farmers"
+
+[[event.option]]
+name = "Buy them back at face value, once a month."
+ai_chance = 60
+effect = """
+dsa_aba_credit_up = yes
+add_political_power = -25
+"""
+
+[[event.option]]
+name = "Explain on the radio that confidence is a form of money."
+ai_chance = 40
+effect = """
+dsa_aba_faith_up = yes
+dsa_aba_credit_down = yes
+"""
+
+[[event]]
+n = 5
+title = "The Corona Hotel"
+desc = "The eighteen months are up. On Sunday the premier told the radio audience that there was no dividend yet. On Monday the treasurer brought in an ordinary budget. Since then some twenty of our own members have been meeting at the Corona Hotel, and they will not vote a dollar of it. They want the twenty-five, or the premier's chair, and have ordered sandwiches."
+picture = "GFX_report_event_generic_conference"
+trigger = "has_government = neutrality NOT = { has_country_flag = dsa_aba_promise_over } NOT = { has_idea = dsa_aba_dividend_5_spirit } NOT = { has_idea = dsa_aba_dividend_25_spirit }"
+
+[[event.option]]
+name = "Give them a board, with experts, and pass the budget."
+ai_chance = 60
+effect = """
+add_political_power = -50
+dsa_aba_faith_up = yes
+dsa_aba_credit_down = yes
+add_stability = 0.03
+"""
+
+[[event.option]]
+name = "Tell them the truth: no province can do it."
+ai_chance = 15
+effect = """
+dsa_aba_settle_the_promise = yes
+if = { limit = { has_idea = dsa_aba_unpaid_dividend_spirit } remove_ideas = dsa_aba_unpaid_dividend_spirit }
+dsa_aba_faith_down = yes
+dsa_aba_faith_down = yes
+dsa_aba_faith_down = yes
+dsa_aba_credit_up = yes
+dsa_aba_credit_up = yes
+"""
+
+[[event.option]]
+name = "Expel them, and govern with who is left."
+ai_chance = 25
+effect = """
+add_stability = -0.08
+add_political_power = 50
+dsa_aba_faith_down = yes
+"""
+
+[[event]]
+n = 6
+title = "The Council and the Mayor"
+desc = "Blairmore's council, elected by the miners, has asked its own mayor to resign, and the mayor has refused. Bill Knight says that nobody ever proved the mayor was a Communist. Three of the councillors say that nobody could have. The main street is Tim Buck Boulevard to the council and Victoria Street to the land office. Some merchants have asked us to appoint an administrator."
+picture = "GFX_report_event_gathering_protest"
+
+[[event.option]]
+name = "It is a town council. Leave it alone."
+ai_chance = 65
+effect = """
+add_stability = 0.02
+add_popularity = { ideology = communism popularity = 0.01 }
+"""
+
+[[event.option]]
+name = "Send an administrator, and the old street signs."
+ai_chance = 15
+effect = """
+add_political_power = 25
+add_stability = -0.04
+add_popularity = { ideology = communism popularity = 0.03 }
+"""
+
+[[event.option]]
+name = "Offer the town a relief grant, whoever is mayor."
+ai_chance = 20
+effect = """
+add_political_power = -25
+add_stability = 0.04
+"""
+
+[[event]]
+n = 7
+title = "The Major Replies"
+desc = "The letter from London is nine pages long. Major Douglas will not come while the premier is in charge of the premier's own theory. The Major offers two of his men instead. Page six explains who is behind the banks. It does not use the word Jews. It is written so that the reader will."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Take the two experts, and lose page six."
+ai_chance = 55
+effect = """
+dsa_aba_faith_up = yes
+dsa_aba_credit_down = yes
+country_event = { id = dsa_aba.8 days = 30 }
+"""
+
+[[event.option]]
+name = "Thank the Major, and do without."
+ai_chance = 35
+effect = """
+dsa_aba_faith_down = yes
+dsa_aba_credit_up = yes
+add_political_power = 25
+"""
+
+[[event.option]]
+name = "Publish the letter, and say what is wrong with it."
+ai_chance = 10
+effect = """
+add_stability = 0.04
+dsa_aba_faith_down = yes
+add_popularity = { ideology = fascism popularity = -0.02 }
+"""
+
+[[event]]
+n = 8
+title = "A Letter From a Shopkeeper"
+desc = "A man who keeps a dry-goods shop on 97th Street in Edmonton has written to the premier. He voted for the dividend. His name is one that people ask him to spell. Lately, when customers talk about the bankers, they stop when he comes back into the room. He would like to know, for his own information, what the word means."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Answer him on the radio, on Sunday, by name if he allows it."
+ai_chance = 60
+effect = """
+add_stability = 0.04
+add_political_power = -25
+dsa_aba_faith_down = yes
+"""
+
+[[event.option]]
+name = "Send the usual reply."
+ai_chance = 40
+effect = """
+add_stability = -0.03
+add_popularity = { ideology = fascism popularity = 0.02 }
+"""
+
+[[event]]
+n = 10
+title = "The Land Sales Bill"
+desc = "A bill is before the House to forbid the sale of land to Hutterites. Its supporters say that the colonies buy too much, spend too little in town, and will not fight. All of this is said about other people too, but there is no bill about them. An elder has come to Edmonton, and is waiting on the bench outside with his hat on his knees."
+picture = "GFX_report_event_aggressive_farmers"
+trigger = "NOT = { has_government = communism }"
+
+[[event.option]]
+name = "Withdraw the bill."
+ai_chance = """
+base = 45
+modifier = { factor = 4 has_country_flag = dsa_aba_hutterites_protected }
+"""
+effect = """
+add_political_power = -35
+add_stability = 0.02
+"""
+
+[[event.option]]
+name = "Pass it."
+ai_chance = """
+base = 55
+modifier = { factor = 0 has_country_flag = dsa_aba_hutterites_protected }
+"""
+trigger = "NOT = { has_country_flag = dsa_aba_hutterites_protected }"
+effect = """
+add_ideas = dsa_aba_land_ban_spirit
+add_popularity = { ideology = neutrality popularity = 0.02 }
+"""
+
+[[event]]
+n = 11
+title = "The Voice on the Radio Stops"
+desc = "William Aberhart died this morning, in Vancouver, at sixty-four. The premier had held the office for almost eight years and the promise for longer. Letters are coming in from people who never got a cent, and most of them are kind. Ernest Manning, who came to Calgary as a farm boy because of a voice on the radio, will take the oath."
+picture = "GFX_report_event_generic_funeral"
+trigger = "has_country_leader = { character = dsa_aba_aberhart }"
+
+[[event.option]]
+name = "Play the hymn that he liked."
+effect = """
+retire_character = dsa_aba_aberhart
+if = {
+	limit = { has_government = neutrality }
+	dsa_aba_manning_arrives = yes
+	promote_character = dsa_aba_manning
+}
+add_stability = -0.03
+dsa_aba_credit_up = yes
+"""
+
+[[event]]
+n = 12
+title = "Visitors From Alberta"
+desc = "Eleven cars from Alberta have crossed at Lloydminster, with loudspeakers on the roofs and leaflets in the back. They are holding meetings in our towns. The speakers explain that every adult could have twenty-five dollars a month, and ask who is stopping it. They are drawing good crowds. In fairness, so did the traveling dentist."
+picture = "GFX_report_event_generic_rally"
+
+[[event.option]]
+name = "It is a free country. Send someone to ask them questions."
+ai_chance = 55
+effect = """
+add_stability = 0.02
+add_political_power = -25
+FROM = { country_event = { id = dsa_aba.13 days = 3 } }
+"""
+
+[[event.option]]
+name = "Ask each speaker how much their own neighbors have been paid."
+ai_chance = 30
+effect = """
+add_political_power = 25
+add_opinion_modifier = { target = FROM modifier = dsa_aba_leaflets }
+FROM = { country_event = { id = dsa_aba.14 days = 3 } }
+"""
+
+[[event.option]]
+name = "Turn them back at the line."
+ai_chance = 15
+effect = """
+add_stability = -0.03
+add_opinion_modifier = { target = FROM modifier = dsa_aba_leaflets }
+FROM = {
+	add_opinion_modifier = { target = PREV modifier = dsa_aba_leaflets }
+	country_event = { id = dsa_aba.14 days = 3 }
+}
+"""
+
+[[event]]
+n = 13
+title = "A Courteous Reception"
+desc = "Our speakers are home from Saskatchewan. They were given coffee in every town. They were also asked, politely and in every town, whether anybody in Alberta had actually been paid. One has asked to be excused from the next tour."
+picture = "GFX_report_event_generic_handshake"
+
+[[event.option]]
+name = "Send them out again with better answers."
+ai_chance = 60
+effect = """
+add_political_power = -15
+dsa_aba_faith_up = yes
+"""
+
+[[event.option]]
+name = "Perhaps we should have some."
+ai_chance = 40
+effect = "dsa_aba_credit_up = yes"
+
+[[event]]
+n = 14
+title = "A Cool Reception"
+desc = "The tour of Saskatchewan has ended early. Regina made a joke of it, or a police matter of it, depending on the town. The cars are back at Lloydminster, and the speakers have a new story about who is afraid of the truth."
+picture = "GFX_report_event_generic_truck"
+
+[[event.option]]
+name = "Use the story on Sunday."
+ai_chance = 60
+effect = """
+dsa_aba_faith_up = yes
+add_war_support = 0.02
+"""
+
+[[event.option]]
+name = "Write to Regina and apologize for the loudspeakers."
+ai_chance = 40
+effect = """
+add_political_power = -15
+SKW = { add_opinion_modifier = { target = ROOT modifier = dsa_aba_loudspeakers } }
+"""
+
+[[event]]
+n = 15
+title = "A File in Ponoka"
+desc = "Nobody told the girl what the operation was. She had been in the institution for two years, for reasons that take up one line of the form. The matron, who has worked there since before the law, has brought the file to Edmonton herself, on her day off, and put it on the desk of a clerk. It is an ordinary file. There are several hundred."
+picture = "GFX_report_event_generic_research_lab"
+trigger = "has_idea = dsa_aba_the_board_sits_spirit"
+
+[[event.option]]
+name = "Suspend the board's sittings while the Act is looked at."
+ai_chance = 45
+effect = """
+add_political_power = -35
+add_stability = 0.03
+"""
+
+[[event.option]]
+name = "Thank the matron, and return the file."
+ai_chance = 55
+effect = "add_stability = -0.03"
+
+[[event]]
+n = 16
+title = "No Scrip Taken Here"
+desc = "The wholesalers met on Tuesday, and on Wednesday no shop in Edmonton would take the government's paper. By Friday the farmers would not either. A teacher in Red Deer has been paid with a side of beef. The treasury reports that it has plenty of money, and has been asked not to describe it that way."
+picture = "GFX_report_event_generic_ruins"
+trigger = "check_variable = { dsa_aba_credit < 15 }"
+
+[[event.option]]
+name = "Stop the presses, and buy back what we can."
+ai_chance = 65
+effect = """
+dsa_aba_end_the_dividend = yes
+add_timed_idea = { idea = dsa_aba_morning_after_spirit days = 365 }
+set_variable = { dsa_aba_credit = 30 }
+dsa_aba_faith_down = yes
+dsa_aba_settle_numbers = yes
+"""
+
+[[event.option]]
+name = "Make it an offense to refuse it."
+ai_chance = 35
+effect = """
+dsa_aba_end_the_dividend = yes
+add_timed_idea = { idea = dsa_aba_morning_after_spirit days = 540 }
+add_stability = -0.05
+add_political_power = 50
+set_variable = { dsa_aba_credit = 25 }
+dsa_aba_settle_numbers = yes
+"""
+
+[[event]]
+n = 17
+title = "Nobody Is Listening"
+desc = "The Sunday broadcast went out as usual, and the telephone did not ring. On Monday nineteen members crossed the floor, or tried to. There were not enough chairs on the other side. They say that they were elected to deliver a dividend, and would at least like to be able to tell people that they had asked."
+picture = "GFX_report_event_generic_parliament"
+trigger = "has_government = neutrality NOT = { has_country_flag = dsa_aba_promise_over } check_variable = { dsa_aba_faith < 15 }"
+
+[[event.option]]
+name = "Give up the promise, and ask to be judged on the rest."
+ai_chance = 60
+effect = """
+dsa_aba_settle_the_promise = yes
+if = { limit = { has_idea = dsa_aba_unpaid_dividend_spirit } remove_ideas = dsa_aba_unpaid_dividend_spirit }
+set_variable = { dsa_aba_faith = 35 }
+dsa_aba_settle_numbers = yes
+dsa_aba_credit_up = yes
+add_political_power = -50
+"""
+
+[[event.option]]
+name = "Promise it again, louder."
+ai_chance = 40
+effect = """
+set_variable = { dsa_aba_faith = 30 }
+dsa_aba_settle_numbers = yes
+dsa_aba_credit_down = yes
+add_stability = -0.08
+add_popularity = { ideology = democratic popularity = 0.08 }
+"""
+
+[[event]]
+n = 18
+title = "Who Keeps the Promises?"
+desc = "Chiefs from three treaty areas have come to Edmonton with their copies of the treaties, and with interpreters who are better lawyers than ours. Ottawa's agents have not been paid, and the ration house at one agency is locked. They did not come for a favor. They came to find out which government is the Crown this month."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "The treaties bind whoever governs. Unlock the ration house."
+ai_chance = 45
+effect = """
+add_political_power = -35
+add_stability = 0.04
+"""
+
+[[event.option]]
+name = "Pay the agents, and write to Ottawa for the money."
+ai_chance = 40
+effect = """
+add_political_power = -20
+if = { limit = { is_subject_of = CAN } dsa_ca_lower_standing = yes }
+"""
+
+[[event.option]]
+name = "It is a federal matter."
+ai_chance = 15
+effect = """
+add_stability = -0.04
+add_political_power = 15
+"""
+
+[[event]]
+n = 20
+title = "Alberta Licenses the Bankers"
+desc = "Edmonton has passed an Act by which every bank and bank clerk in Alberta must be licensed by the province, and may not appeal to a court. The banks have sent eleven lawyers. Under the constitution we may disallow a provincial Act within a year. The power is legal, it is unpopular, and Alberta's premier will read the telegram out on the radio."
+picture = "GFX_report_event_generic_stock_traders"
+
+[[event.option]]
+name = "Disallow it."
+ai_chance = """
+base = 65
+modifier = { factor = 0.4 has_global_flag = dsa_ca_new_confederation }
+"""
+effect = """
+add_political_power = 15
+FROM = { country_event = { id = dsa_aba.24 days = 2 } }
+"""
+
+[[event.option]]
+name = "Offer to refinance their debt if they withdraw it."
+ai_chance = 20
+effect = """
+CAN = { subtract_from_variable = { dsa_ca_gold = 8 } }
+FROM = { country_event = { id = dsa_aba.25 days = 2 } }
+"""
+
+[[event.option]]
+name = "Let it stand, and let the courts have the pleasure."
+ai_chance = 15
+effect = """
+add_stability = -0.02
+FROM = { country_event = { id = dsa_aba.23 days = 2 } }
+"""
+
+[[event]]
+n = 21
+title = "An Act About Newspapers"
+desc = "Alberta's new Act would make newspapers print the government's corrections and name whoever they talked to. The lieutenant-governor has not signed it. He has sent it to us in a sealed bag, with a note that says only that he would be grateful for advice."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Advise him not to sign."
+ai_chance = 70
+effect = """
+add_political_power = 15
+FROM = { country_event = { id = dsa_aba.24 days = 2 } }
+"""
+
+[[event.option]]
+name = "Offer relief money if it is withdrawn."
+ai_chance = 15
+effect = """
+CAN = { subtract_from_variable = { dsa_ca_gold = 5 } }
+FROM = { country_event = { id = dsa_aba.25 days = 2 } }
+"""
+
+[[event.option]]
+name = "It is their province and their newspapers."
+ai_chance = 15
+effect = """
+add_stability = -0.02
+FROM = { country_event = { id = dsa_aba.23 days = 2 } }
+"""
+
+[[event]]
+n = 22
+title = "A Holiday From Debt"
+desc = "Alberta means to forbid any creditor to take a farm for a year. The mortgage companies of Toronto and Montreal hold a good many of them, and have reminded us that they also hold a good many of our bonds. The farms are not worth what is owed on them. Everybody in the room knows this, and nobody has said it."
+picture = "GFX_report_event_aggressive_farmers"
+
+[[event.option]]
+name = "Disallow it."
+ai_chance = 40
+effect = """
+add_political_power = 15
+FROM = { country_event = { id = dsa_aba.24 days = 2 } }
+"""
+
+[[event.option]]
+name = "Share the loss: a smaller debt, and we guarantee it."
+ai_chance = 25
+effect = """
+CAN = { subtract_from_variable = { dsa_ca_gold = 8 } }
+FROM = { country_event = { id = dsa_aba.25 days = 2 } }
+"""
+
+[[event.option]]
+name = "Let it stand."
+ai_chance = 35
+effect = """
+add_stability = -0.02
+FROM = { country_event = { id = dsa_aba.23 days = 2 } }
+"""
+
+[[event]]
+n = 23
+title = "Ottawa Lets It Stand"
+desc = "The telegram says that the government of Canada does not propose to intervene. The cabinet had prepared a speech for the other answer, and it was a very good speech. The Act is law tomorrow morning."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Then we had better find out if it works."
+effect = "dsa_aba_bill_becomes_law = yes"
+
+[[event]]
+n = 24
+title = "Disallowed"
+desc = "Ottawa has canceled the Act. It was law for less time than it took to print. In the hall at Bassano the news was cheered, because it proves that there is somebody to blame, and they have an address."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Read the telegram aloud on Sunday, slowly."
+ai_chance = 60
+effect = """
+dsa_aba_faith_up = yes
+dsa_aba_faith_up = yes
+dsa_ca_lower_standing = yes
+dsa_aba_drop_the_bill = yes
+"""
+
+[[event.option]]
+name = "Take the point. Try something a province can do."
+ai_chance = 40
+effect = """
+dsa_aba_credit_up = yes
+add_political_power = 25
+dsa_aba_drop_the_bill = yes
+"""
+
+[[event]]
+n = 25
+title = "Ottawa Offers a Trade"
+desc = "Ottawa will not say that it would have disallowed the Act. It says that if the Act were to disappear by itself, a part of the provincial debt might do the same. The treasurer has asked for the offer to be repeated, and then for a glass of water."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "Withdraw the Act."
+ai_chance = 50
+effect = """
+dsa_aba_credit_up = yes
+dsa_aba_credit_up = yes
+dsa_aba_faith_down = yes
+dsa_ca_raise_standing = yes
+add_political_power = 30
+dsa_aba_drop_the_bill = yes
+"""
+
+[[event.option]]
+name = "We are not for sale. Pass it again."
+ai_chance = 50
+effect = """
+dsa_aba_faith_up = yes
+add_political_power = -25
+dsa_ca_lower_standing = yes
+dsa_aba_drop_the_bill = yes
+"""
+
+[[event]]
+n = 30
+title = "The Lieutenant-Governor's Pen"
+desc = "The lieutenant-governor will sign the bill, if the attorney general can say that it is within the powers of a province. John Hugill is the attorney general, a Calgary lawyer who never quite believed in the theory. Hugill looks at the premier, looks at the bill, and waits to be told whether an honest answer is wanted."
+picture = "GFX_report_event_generic_sign_treaty3"
+
+[[event.option]]
+name = "Let Hugill answer."
+ai_chance = 40
+effect = """
+dsa_aba_credit_up = yes
+add_political_power = -15
+dsa_aba_send_bill = yes
+"""
+
+[[event.option]]
+name = "Thank Hugill for past services."
+ai_chance = 60
+effect = """
+dsa_aba_faith_up = yes
+add_stability = -0.03
+set_country_flag = dsa_aba_hugill_out
+dsa_aba_send_bill = yes
+"""

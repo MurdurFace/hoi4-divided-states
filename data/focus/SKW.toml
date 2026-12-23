@@ -1,0 +1,1087 @@
+# The Saskatchewan focus tree. Design and sources: docs/design/SKW_tree.md, citing docs/research/ca/saskatchewan.md. The shared
+# Canadian branches come from data/focus/canada.toml; the harvest and Co-operative Membership are in data/world/SKW.toml.
+
+[tree]
+layout = "stacked"   # placed by tools/focus_layout.py: x here only orders the focuses
+id = "dsa_skw_tree"
+tag = "SKW"
+initial = "dsa_skw_the_seventh_bad_year"
+
+[[include]]
+root = "dsa_ca_the_provincial_books"
+dx = 40
+
+[[include]]
+root = "dsa_ca_the_military_district"
+dx = 40
+
+[[include]]
+root = "dsa_ca_the_ottawa_question"
+dx = 40
+
+[opinion]
+dsa_skw_buys_our_wheat = 20
+dsa_skw_the_twin = 25
+
+[loc]
+dsa_skw_buys_our_wheat = "Buys our wheat"
+dsa_skw_the_twin = "The same weather on both sides of the line"
+dsa_skw_tt_members_up = "§YCo-operative Membership§! rises by §G8§!."
+dsa_skw_tt_members_down = "§YCo-operative Membership§! falls by §R10§!."
+dsa_skw_tt_care = "§YCare of the land§! rises by §G1§!: every harvest from now on is a little better."
+dsa_skw_tt_market = "§YMarkets§! rise by §G1§!. A good crop needs at least two places to go."
+dsa_skw_tt_harvest = "The crop is counted each §YSeptember§!."
+dsa_skw_tt_nothing = "§RNothing here brings the members back.§!"
+dsa_skw_tt_douglas = "In 1942 the party may ask §YTommy Douglas§! to come home from Ottawa."
+
+[[focus]]
+id = "dsa_skw_the_seventh_bad_year"
+name = "The Seventh Bad Year"
+desc = "The last census man counted eleven thousand empty farms, and wrote down the acreage of each. In the south the fence posts have drifted over, so that a cow may walk from one bankrupt neighbor to the next. William Patterson has been premier for two months. The premier would like to begin with something small that works."
+icon = "GFX_focus_generic_farmland"
+x = 10
+y = 0
+cost = 5
+filters = ["POLITICAL", "STABILITY"]
+ai = 20
+reward = """
+add_political_power = 50
+add_stability = 0.05
+custom_effect_tooltip = dsa_skw_tt_harvest
+"""
+
+# ---- Hold On: the Liberal path ----
+
+[[focus]]
+id = "dsa_skw_the_quiet_premier"
+name = "The Quiet Premier"
+desc = "William Patterson was a bank clerk, a cavalryman and a treasurer, and people who have met the premier twice are introduced again. A government that nobody hates and nobody listens to can get a good deal done before lunch."
+icon = "GFX_goal_generic_national_unity"
+x = 2
+y = 1
+cost = 7
+requires = ["dsa_skw_the_seventh_bad_year"]
+exclusive = ["dsa_skw_fourteen_points", "dsa_skw_above_party", "dsa_skw_unseated_in_april", "dsa_skw_an_office_on_a_regina_street"]
+filters = ["POLITICAL", "STABILITY"]
+available = "OR = { has_government = democratic democratic > 0.20 }"
+ai_raw = """
+base = 1
+modifier = { factor = 12 has_government = democratic }
+"""
+reward = """
+add_popularity = { ideology = democratic popularity = 0.03 }
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_skw_a_letter_from_jimmy"
+name = "A Letter From Jimmy"
+desc = "James Gardiner ran Saskatchewan until November, and is now Ottawa's Minister of Agriculture. He writes every week. The letters are full of good advice about who should be a road inspector."
+icon = "GFX_goal_generic_intelligence_exchange"
+x = 0
+y = 2
+cost = 7
+requires = ["dsa_skw_the_quiet_premier"]
+filters = ["POLITICAL"]
+ai = 4
+reward = """
+add_political_power = 75
+if = { limit = { is_subject_of = CAN } dsa_ca_raise_standing = yes }
+"""
+
+[[focus]]
+id = "dsa_skw_the_bank_goes_through_the_books"
+name = "The Bank Goes Through the Books"
+desc = "Four polite men from the Bank of Canada have taken over the committee room. They have asked for a ledger from 1929, and for a stronger lamp. Every night one of them walks around the legislature twice before going to bed."
+icon = "GFX_focus_CHL_strengthen_the_central_bank"
+x = 2
+y = 2
+requires = ["dsa_skw_the_quiet_premier"]
+filters = ["INDUSTRY"]
+ai = 4
+reward = """
+add_political_power = -25
+add_stability = 0.02
+dsa_ca_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_skw_everybody_writes_something_off"
+name = "Everybody Writes Something Off"
+desc = "Sixty-two thousand farms carry mortgages of a hundred and eighty-eight million dollars, on land that would not fetch it. The lenders, the farmers and the province sit down together. Each gives up something that it was never going to get."
+icon = "GFX_focus_generic_concessions"
+x = 1
+y = 3
+requires_any = ["dsa_skw_a_letter_from_jimmy", "dsa_skw_the_bank_goes_through_the_books"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 5
+reward = """
+dsa_skw_members_up = yes
+add_stability = 0.05
+dsa_ca_strengthen_primary = yes
+"""
+
+[[focus]]
+id = "dsa_skw_a_penny_for_the_schools"
+name = "A Penny for the Schools"
+desc = "Teachers are owed two years' wages in some districts, and have been paid in firewood in others. A small tax on everything sold will pay them. It is the least popular thing the premier has ever done, and the first that anybody has noticed."
+icon = "GFX_focus_ARG_universidad_de_buenos_aires"
+x = 3
+y = 3
+requires_any = ["dsa_skw_a_letter_from_jimmy", "dsa_skw_the_bank_goes_through_the_books"]
+filters = ["POLITICAL", "RESEARCH"]
+ai = 4
+reward = """
+add_stability = -0.03
+add_ideas = dsa_skw_schools_paid_spirit
+"""
+
+[[focus]]
+id = "dsa_skw_nobody_fires_jimmy"
+name = "Nobody Fires Jimmy"
+desc = "The machine can find four hundred votes in a snowstorm. Leave it alone, keep it oiled, and do not ask why the highway department needs so many inspectors in a province with so few highways."
+icon = "GFX_focus_generic_military_dictatorship"
+x = 0
+y = 4
+requires_any = ["dsa_skw_everybody_writes_something_off", "dsa_skw_a_penny_for_the_schools"]
+exclusive = ["dsa_skw_a_party_of_our_own"]
+filters = ["POLITICAL"]
+ai = 3
+reward = """
+if = { limit = { has_idea = dsa_skw_the_machine_spirit } remove_ideas = dsa_skw_the_machine_spirit }
+add_ideas = dsa_skw_machine_oiled_spirit
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_skw_a_party_of_our_own"
+name = "A Party of Our Own"
+desc = "The premier has read a list of the party workers on the public payroll, and then read it again aloud, to the cabinet. Jobs will be given by examination. In Ottawa the Minister of Agriculture is said to have thrown a hat."
+icon = "GFX_focus_generic_vote"
+x = 2
+y = 4
+requires_any = ["dsa_skw_everybody_writes_something_off", "dsa_skw_a_penny_for_the_schools"]
+exclusive = ["dsa_skw_nobody_fires_jimmy"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+if = { limit = { has_idea = dsa_skw_the_machine_spirit } remove_ideas = dsa_skw_the_machine_spirit }
+add_political_power = -50
+dsa_skw_members_up = yes
+add_stability = 0.05
+if = { limit = { is_subject_of = CAN } dsa_ca_lower_standing = yes }
+"""
+
+[[focus]]
+id = "dsa_skw_the_fairer_bargain"
+name = "The Fairer Bargain"
+desc = "Ottawa collects the taxes that grow, and the provinces pay for the things that hurt. Draft a new share-out: the debt and the relief to go one way, the income tax the other. Send it with a table of figures and no adjectives."
+icon = "GFX_focus_generic_treaty"
+x = 1
+y = 5
+requires_any = ["dsa_skw_nobody_fires_jimmy", "dsa_skw_a_party_of_our_own"]
+filters = ["POLITICAL"]
+ai = 3
+reward = """
+add_stability = 0.03
+add_political_power = 50
+if = {
+	limit = { is_subject_of = CAN }
+	dsa_ca_raise_standing = yes
+	dsa_ca_raise_standing = yes
+}
+"""
+
+# ---- The Co-operative Commonwealth ----
+
+[[focus]]
+id = "dsa_skw_fourteen_points"
+name = "Fourteen Points"
+desc = "The Regina Manifesto was adopted in this city in 1933. It has fourteen points, among them crop insurance, public doctors and an end to capitalism. Read them again, slowly, as people who might have to do them on a Monday."
+icon = "GFX_focus_NOR_a_resurgent_labor_movement"
+x = 7
+y = 1
+cost = 7
+requires = ["dsa_skw_the_seventh_bad_year"]
+exclusive = ["dsa_skw_the_quiet_premier", "dsa_skw_above_party", "dsa_skw_unseated_in_april", "dsa_skw_an_office_on_a_regina_street"]
+filters = ["POLITICAL"]
+available = "democratic > 0.20"
+ai_raw = "base = 2"
+reward = """
+add_popularity = { ideology = democratic popularity = 0.05 }
+dsa_skw_members_up = yes
+"""
+
+[[focus]]
+id = "dsa_skw_the_member_for_wadena"
+name = "The Member for Wadena"
+desc = "George Hara Williams farms at Semans, fought in the cavalry, and leads five members who make as much noise as fifteen. The Liberals have a large majority and no idea what to do with it. Several of them have begun to vote with the noise."
+icon = "GFX_focus_DEN_schleswigian_farmers"
+x = 7
+y = 2
+requires = ["dsa_skw_fourteen_points"]
+filters = ["POLITICAL"]
+available = "democratic > 0.45"
+ai = 5
+reward = """
+set_politics = { ruling_party = democratic elections_allowed = yes }
+dsa_skw_williams_arrives = yes
+promote_character = dsa_skw_williams
+if = { limit = { has_idea = dsa_skw_the_machine_spirit } remove_ideas = dsa_skw_the_machine_spirit }
+add_stability = -0.03
+dsa_skw_members_up = yes
+"""
+
+[[focus]]
+id = "dsa_skw_no_more_foreclosures"
+name = "No More Foreclosures"
+desc = "No family will lose the home quarter for debt. That is the whole of the Act, and it fits on a postcard. The mortgage companies have replied at greater length."
+icon = "GFX_focus_generic_low_cost_housing"
+x = 6
+y = 3
+requires = ["dsa_skw_the_member_for_wadena"]
+filters = ["STABILITY"]
+ai = 4
+reward = """
+add_ideas = dsa_skw_farm_security_spirit
+dsa_skw_members_up = yes
+"""
+
+[[focus]]
+id = "dsa_skw_the_refinery_belongs_to_us"
+name = "The Refinery Belongs to Us"
+desc = "The oil companies raised the price of tractor fuel, so in 1935 some farmers built a refinery at Regina. It makes five hundred barrels a day. Everything in it is second-hand except the idea."
+icon = "GFX_goal_generic_oil_refinery"
+x = 8
+y = 3
+requires = ["dsa_skw_the_member_for_wadena"]
+filters = ["INDUSTRY"]
+ai = 4
+reward = """
+469 = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+}
+dsa_skw_members_up = yes
+"""
+
+[[focus]]
+id = "dsa_skw_a_doctor_in_every_district"
+name = "A Doctor in Every District"
+desc = "In 1915 the farmers around Holdfast paid a doctor a salary to stay. Then the next district did. Nobody planned it, and nobody in Toronto believes it. Pay for one everywhere, until a sick child is only a sick child and not a bill."
+icon = "GFX_focus_generic_welfare"
+x = 7
+y = 4
+cost = 15
+requires_any = ["dsa_skw_no_more_foreclosures", "dsa_skw_the_refinery_belongs_to_us"]
+filters = ["STABILITY"]
+ai = 5
+reward = """
+add_ideas = dsa_skw_municipal_doctors_spirit
+dsa_skw_members_up = yes
+"""
+
+[[focus]]
+id = "dsa_skw_a_bank_like_bismarcks"
+name = "A Bank Like Bismarck's"
+desc = "North Dakota's farmers voted themselves a state bank in 1919. It was called Bolshevism, and it is now called the bank. Send two people down on the train to see how it is done, and whether it is as dull as they say."
+icon = "GFX_focus_CHL_strengthen_the_central_bank"
+x = 5
+y = 5
+requires = ["dsa_skw_a_doctor_in_every_district"]
+filters = ["INDUSTRY"]
+ai = 3
+reward = """
+1237 = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+if = {
+	limit = { country_exists = NDK NOT = { has_war_with = NDK } }
+	NDK = { add_opinion_modifier = { target = ROOT modifier = dsa_skw_the_twin } }
+}
+"""
+
+[[focus]]
+id = "dsa_skw_lights_on_the_farm"
+name = "Lights on the Farm"
+desc = "The Power Commission sells electricity to towns. Between the towns it is dark. There is coal under the Souris valley that will burn if it is asked nicely, and enough poles, if the members dig the holes."
+icon = "GFX_focus_generic_hydroelectric_energy"
+x = 7
+y = 5
+requires = ["dsa_skw_a_doctor_in_every_district"]
+filters = ["INDUSTRY"]
+ai = 3
+reward = """
+469 = { add_resource = { type = coal amount = 2 } }
+469 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+dsa_ca_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_skw_the_miners_eight_hours"
+name = "The Miners' Union"
+desc = "Estevan's miners struck in 1931 for a union, and three of them were shot dead in the street. They got eight hours, and no union. Recognize it. The company has asked for time. It has had five years."
+icon = "GFX_focus_generic_coal_mining"
+x = 9
+y = 5
+requires = ["dsa_skw_a_doctor_in_every_district"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+add_stability = 0.03
+add_popularity = { ideology = democratic popularity = 0.02 }
+dsa_skw_members_up = yes
+"""
+
+[[focus]]
+id = "dsa_skw_not_our_war"
+name = "Not Our War"
+desc = "The manifesto says that we will not fight to save the world for the people who own it. The older members remember who came home from the last one. We will grow wheat, and sell bandages at cost."
+icon = "GFX_goal_generic_neutrality_focus"
+x = 6
+y = 6
+requires_any = ["dsa_skw_a_bank_like_bismarcks", "dsa_skw_lights_on_the_farm", "dsa_skw_the_miners_eight_hours"]
+exclusive = ["dsa_skw_the_sergeant_from_semans"]
+filters = ["STABILITY"]
+ai = 2
+reward = """
+add_stability = 0.05
+add_war_support = -0.10
+add_ideas = dsa_skw_not_our_war_spirit
+"""
+
+[[focus]]
+id = "dsa_skw_the_sergeant_from_semans"
+name = "A Farmer in Uniform"
+desc = "George Williams knows what the manifesto says about wars, having voted for it. He has also read the newspapers from Berlin. Some wars are not about markets, he tells the convention, and he has kept his boots."
+icon = "GFX_goal_generic_allies_build_infantry"
+x = 8
+y = 6
+requires_any = ["dsa_skw_a_bank_like_bismarcks", "dsa_skw_lights_on_the_farm", "dsa_skw_the_miners_eight_hours"]
+exclusive = ["dsa_skw_not_our_war"]
+filters = ["WAR_SUPPORT", "MANPOWER"]
+ai = 3
+reward = """
+add_war_support = 0.10
+add_manpower = 5000
+army_experience = 15
+dsa_ca_strengthen_militia = yes
+"""
+
+# ---- Above Party: the non-aligned path ----
+
+[[focus]]
+id = "dsa_skw_above_party"
+name = "Above Party"
+desc = "From 1929 the province had a government of Conservatives, Progressives and independents, who called themselves co-operative and mostly were. The voters removed every one of them in 1934. There is talk of asking them back, on the ground that things have become worse."
+icon = "GFX_focus_generic_conference"
+x = 13
+y = 1
+cost = 7
+requires = ["dsa_skw_the_seventh_bad_year"]
+exclusive = ["dsa_skw_the_quiet_premier", "dsa_skw_fourteen_points", "dsa_skw_unseated_in_april", "dsa_skw_an_office_on_a_regina_street"]
+filters = ["POLITICAL"]
+available = "OR = { has_government = neutrality neutrality > 0.20 }"
+ai_raw = """
+base = 0
+modifier = { add = 20 has_government = neutrality }
+modifier = { add = 2 neutrality > 0.20 }
+"""
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.15 }
+"""
+
+[[focus]]
+id = "dsa_skw_the_co_operative_government"
+name = "The Co-operative Government Again"
+desc = "James Anderson was a school inspector, and governed like one. He says that the crisis needs a cabinet with no party in it. His old colleagues agree, and would each like it to be understood that they have no party in particular."
+icon = "GFX_focus_CHL_endorse_the_constitution"
+x = 13
+y = 2
+requires = ["dsa_skw_above_party"]
+filters = ["POLITICAL"]
+available = "OR = { has_government = neutrality neutrality > 0.30 }"
+ai = 5
+reward = """
+set_politics = { ruling_party = neutrality elections_allowed = yes }
+dsa_skw_anderson_arrives = yes
+promote_character = dsa_skw_anderson
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_skw_the_relief_commission_returns"
+name = "The Relief Commission Returns"
+desc = "Henry Black's commission fed a third of the province in its first winter, and spent three cents in the dollar on running itself. The Liberals closed it. The files are still in order, and so, it turns out, are most of the clerks."
+icon = "GFX_focus_generic_welfare"
+x = 12
+y = 3
+requires = ["dsa_skw_the_co_operative_government"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 4
+reward = """
+dsa_ca_strengthen_relief = yes
+dsa_ca_strengthen_relief = yes
+"""
+
+[[focus]]
+id = "dsa_skw_close_the_patronage_office"
+name = "Close the Patronage Office"
+desc = "A small room beside the highway department has two chairs, one telephone and no sign. Close it. Jobs will go to those who pass an examination, which will be printed in English and marked by strangers."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 14
+y = 3
+requires = ["dsa_skw_the_co_operative_government"]
+filters = ["POLITICAL"]
+ai = 4
+reward = """
+if = { limit = { has_idea = dsa_skw_the_machine_spirit } remove_ideas = dsa_skw_the_machine_spirit }
+add_political_power = 25
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_skw_one_school_one_language"
+name = "One School, One Language"
+desc = "Anderson wrote a book about how to make foreigners into Canadians, and has never seen a reason to revise it. No other language in the playground, and no crucifix on the wall. In Rosthern, Yorkton and Gravelbourg the co-op meetings are suddenly half empty."
+icon = "GFX_focus_ARG_universidad_de_buenos_aires"
+x = 11
+y = 4
+requires_any = ["dsa_skw_the_relief_commission_returns", "dsa_skw_close_the_patronage_office"]
+exclusive = ["dsa_skw_diefenbaker_for_the_defense"]
+filters = ["POLITICAL"]
+ai = 1
+reward = """
+add_political_power = 50
+add_stability = -0.08
+dsa_skw_members_down = yes
+dsa_skw_members_down = yes
+add_ideas = dsa_skw_one_language_spirit
+"""
+
+[[focus]]
+id = "dsa_skw_diefenbaker_for_the_defense"
+name = "Diefenbaker for the Defense"
+desc = "John Diefenbaker of Prince Albert defends people whom nobody else will, and has a name that people ask about. Diefenbaker wants a bill of rights: one sort of citizen, whatever the grandparents spoke. Ten rivals for the leadership have found that they were not really running."
+icon = "GFX_focus_generic_court"
+x = 14
+y = 4
+requires_any = ["dsa_skw_the_relief_commission_returns", "dsa_skw_close_the_patronage_office"]
+exclusive = ["dsa_skw_one_school_one_language"]
+filters = ["POLITICAL", "STABILITY"]
+available = "date > 1936.10.28"
+ai = 4
+reward = """
+dsa_skw_diefenbaker_arrives = yes
+if = { limit = { has_government = neutrality } promote_character = dsa_skw_diefenbaker }
+add_ideas = dsa_skw_bill_of_rights_spirit
+dsa_skw_members_up = yes
+"""
+
+[[focus]]
+id = "dsa_skw_our_own_resources"
+name = "Our Own Resources"
+desc = "Until 1930 Ottawa owned the province's coal, timber and minerals, and Anderson went and got them. Nobody has found out what they are yet. Pay for a survey, and tell the surveyors to ask whose camp it is before they walk through it."
+icon = "GFX_focus_CONGO_bakwanga_mine"
+x = 13
+y = 5
+requires_any = ["dsa_skw_one_school_one_language", "dsa_skw_diefenbaker_for_the_defense"]
+filters = ["INDUSTRY"]
+ai = 3
+reward = """
+1237 = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+865 = { add_resource = { type = steel amount = 2 } }
+"""
+
+[[focus]]
+id = "dsa_skw_the_emergency_ends"
+name = "The Emergency Ends"
+desc = "A government above parties has governed for some time, and has begun to look like one. Give the powers back, name a day, and let the parties be parties again. The premier will go home and find out what people really thought."
+icon = "GFX_focus_generic_vote"
+x = 13
+y = 6
+requires = ["dsa_skw_our_own_resources"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+add_stability = 0.05
+add_political_power = 50
+add_popularity = { ideology = democratic popularity = 0.10 }
+set_politics = { ruling_party = neutrality elections_allowed = yes }
+"""
+
+# ---- The People's Front ----
+
+[[focus]]
+id = "dsa_skw_unseated_in_april"
+name = "Unseated"
+desc = "T. G. McManus was elected an alderman of Regina, as a Communist, by people who could read. The law may unseat a man for owing the city money, and this city's relief is money. Half of his ward could be unseated on the same ground, and is waiting outside to say so."
+icon = "GFX_focus_generic_strike_at_democracy1"
+x = 18
+y = 1
+cost = 7
+requires = ["dsa_skw_the_seventh_bad_year"]
+exclusive = ["dsa_skw_the_quiet_premier", "dsa_skw_fourteen_points", "dsa_skw_above_party", "dsa_skw_an_office_on_a_regina_street"]
+filters = ["POLITICAL"]
+available = "OR = { has_government = communism communism > 0.04 }"
+ai_raw = """
+base = 0
+modifier = { add = 20 has_government = communism }
+modifier = { add = 3 communism > 0.30 }
+"""
+reward = """
+add_popularity = { ideology = communism popularity = 0.10 }
+"""
+
+[[focus]]
+id = "dsa_skw_committees_of_the_dried_out"
+name = "Committees of the Dried-Out"
+desc = "In the south-west the farm committees meet in schoolhouses, and ask for seed, coal and flour in that order. One of the reeves says quite openly what party he belongs to. Nobody much minds, since he also got the coal."
+icon = "GFX_focus_DEN_schleswigian_farmers"
+x = 17
+y = 2
+requires = ["dsa_skw_unseated_in_april"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.12 }
+dsa_skw_members_up = yes
+"""
+
+[[focus]]
+id = "dsa_skw_remember_estevan"
+name = "Remember Estevan"
+desc = "Peter Markunas, Nick Nargan and Julian Gryshko were shot by police at Estevan on 29 September 1931. Their names are read aloud, and then the names of the wounded, and then everybody goes home without a word. It has frightened the government more than a riot would have."
+icon = "GFX_focus_generic_red_flags"
+x = 19
+y = 2
+requires = ["dsa_skw_unseated_in_april"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.12 }
+add_stability = -0.02
+"""
+
+[[focus]]
+id = "dsa_skw_peel_off_the_ccf"
+name = "A Hand to the CCF"
+desc = "The Co-operative Commonwealth has members in every town, and the party has none in most. Offer them an alliance against hunger and Hitler. Most will say no, and will ask what happened at the last party that accepted."
+icon = "GFX_goal_generic_alliance"
+x = 18
+y = 3
+requires_any = ["dsa_skw_committees_of_the_dried_out", "dsa_skw_remember_estevan"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.12 }
+add_political_power = -25
+dsa_skw_members_down = yes
+"""
+
+[[focus]]
+id = "dsa_skw_the_peoples_front"
+name = "The People's Front"
+desc = "The delegates march up the drive to the legislature, past the lawn that the unemployed were paid to water. McManus asks the clerk for the keys. The clerk asks for a receipt, and is given one, and will show it to people for forty years."
+icon = "GFX_focus_GER_proletarian_dictatorship"
+x = 18
+y = 4
+requires = ["dsa_skw_peel_off_the_ccf"]
+filters = ["POLITICAL"]
+available = "OR = { has_government = communism communism > 0.35 }"
+ai = 5
+reward = """
+set_politics = { ruling_party = communism elections_allowed = no }
+dsa_skw_mcmanus_arrives = yes
+promote_character = dsa_skw_mcmanus
+if = { limit = { has_idea = dsa_skw_the_machine_spirit } remove_ideas = dsa_skw_the_machine_spirit }
+add_stability = -0.05
+add_ideas = dsa_ca_workers_councils_spirit
+"""
+
+[[focus]]
+id = "dsa_skw_the_pool_is_nationalized"
+name = "The Pool Is Nationalized"
+desc = "The Wheat Pool belongs to its members, who built it. It will now belong to the people, who are the same members, but may no longer vote on it. The elevators run at full stretch. At the annual meeting there are eleven chairs."
+icon = "GFX_focus_generic_communist_industry"
+x = 17
+y = 5
+requires = ["dsa_skw_the_peoples_front"]
+filters = ["INDUSTRY"]
+ai = 3
+reward = """
+1236 = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+469 = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+dsa_skw_members_down = yes
+dsa_skw_members_down = yes
+dsa_skw_members_down = yes
+"""
+
+[[focus]]
+id = "dsa_skw_a_friend_far_away"
+name = "A Friend Far Away"
+desc = "Moscow has promised a shipload of tractors. We have written back to explain where Saskatchewan is. The Soviet government has great confidence in the workers of the nearest port, and would like to know which it is."
+icon = "GFX_goal_generic_war_with_comintern"
+x = 19
+y = 5
+requires = ["dsa_skw_the_peoples_front"]
+filters = ["POLITICAL"]
+ai = 3
+reward = """
+add_tech_bonus = { name = dsa_skw_a_friend_far_away bonus = 0.5 uses = 1 category = motorized_equipment }
+add_political_power = 25
+add_war_support = 0.05
+"""
+
+# ---- The Western Committee: small, weak and unnamed ----
+
+[[focus]]
+id = "dsa_skw_an_office_on_a_regina_street"
+name = "An Office on a Regina Street"
+desc = "There is a desk, a flag and a man who will not give his name to the telephone company. The police describe the membership as trivial. After two harvests like these, trivial is one of the larger parties."
+icon = "GFX_focus_generic_conspiracy"
+x = 24
+y = 1
+cost = 7
+requires = ["dsa_skw_the_seventh_bad_year"]
+exclusive = ["dsa_skw_the_quiet_premier", "dsa_skw_fourteen_points", "dsa_skw_above_party", "dsa_skw_unseated_in_april"]
+filters = ["POLITICAL"]
+available = "OR = { has_government = fascism fascism > 0.10 }"
+ai_raw = """
+base = 0
+modifier = { add = 20 has_government = fascism }
+modifier = { add = 3 fascism > 0.30 }
+"""
+reward = """
+add_popularity = { ideology = fascism popularity = 0.15 }
+dsa_skw_members_down = yes
+"""
+
+[[focus]]
+id = "dsa_skw_a_list_of_the_absent"
+name = "A List of Those Absent"
+desc = "The Committee has hired a hall. It was not full, so somebody stood at the door and wrote down who had not come. The list has the names of most of the town on it, and is the first thing the Committee has organized successfully."
+icon = "GFX_focus_generic_strike_at_democracy2"
+x = 24
+y = 2
+requires = ["dsa_skw_an_office_on_a_regina_street"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = fascism popularity = 0.15 }
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_skw_one_province_one_voice"
+name = "One Province, One Voice"
+desc = "The Western Committee has taken office, in the sense that it is in the office. There is one voice, and it reads its announcements from a card. The members of the Committee are not named on the card."
+icon = "GFX_focus_generic_military_dictatorship"
+x = 24
+y = 3
+requires = ["dsa_skw_a_list_of_the_absent"]
+filters = ["POLITICAL"]
+available = "OR = { has_government = fascism fascism > 0.30 }"
+ai = 5
+reward = """
+set_politics = { ruling_party = fascism elections_allowed = no }
+dsa_skw_committee_arrives = yes
+promote_character = dsa_skw_committee
+if = { limit = { has_idea = dsa_skw_the_machine_spirit } remove_ideas = dsa_skw_the_machine_spirit }
+add_stability = -0.08
+add_ideas = dsa_skw_the_committee_spirit
+dsa_skw_members_down = yes
+"""
+
+[[focus]]
+id = "dsa_skw_the_corporate_farm"
+name = "The Corporate Farm"
+desc = "Twelve quarter sections make one large farm, with one manager, who comes from the Committee and has seen wheat. The twelve families may stay on as employees. Nine of them left in the night, and took the seed drill."
+icon = "GFX_focus_generic_farmland"
+x = 24
+y = 4
+requires = ["dsa_skw_one_province_one_voice"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+dsa_skw_members_down = yes
+add_manpower = -3000
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_skw_who_is_a_canadian"
+name = "Who Is a Canadian?"
+desc = "Every household must state where its grandparents were born. The answers are Kiev, Trondheim, Odessa, Dakota, Leeds and, in a good many cases, here, before any of you came. The Committee has not decided what to do about the last kind."
+icon = "GFX_focus_generic_crush_the_military"
+x = 24
+y = 5
+requires = ["dsa_skw_the_corporate_farm"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+dsa_skw_members_down = yes
+dsa_skw_members_down = yes
+add_stability = -0.05
+custom_effect_tooltip = dsa_skw_tt_nothing
+"""
+
+[[focus]]
+id = "dsa_skw_the_halls_are_empty"
+name = "The Halls Are Empty"
+desc = "Nobody rose up. People stopped bringing their grain in, then their cream, and then themselves. On a Tuesday the Committee sent for the police band to play in the square, and the band had gone too. The office is to let."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 24
+y = 6
+requires = ["dsa_skw_who_is_a_canadian"]
+filters = ["POLITICAL"]
+ai = 8
+reward = """
+if = { limit = { has_idea = dsa_skw_the_committee_spirit } remove_ideas = dsa_skw_the_committee_spirit }
+set_politics = { ruling_party = democratic elections_allowed = yes }
+dsa_skw_williams_arrives = yes
+promote_character = dsa_skw_williams
+add_popularity = { ideology = democratic popularity = 0.30 }
+add_stability = 0.05
+dsa_skw_members_up = yes
+"""
+
+# ---- The land ----
+
+[[focus]]
+id = "dsa_skw_grass_on_the_blow_dirt"
+name = "Grass on the Blow Dirt"
+desc = "Some of this land should never have been plowed, and everyone who plowed it was told that it should. Seed it back to grass, fence it, and let the neighbors graze it in common. It will take ten years, and look like nothing for the first four."
+icon = "GFX_focus_generic_land_reclamation"
+x = 30
+y = 0
+filters = ["INDUSTRY", "STABILITY"]
+ai = 20
+reward = """
+if = { limit = { has_idea = dsa_skw_the_dust_spirit } remove_ideas = dsa_skw_the_dust_spirit }
+dsa_skw_care_up = yes
+"""
+
+[[focus]]
+id = "dsa_skw_dugouts_and_strips"
+name = "Dugouts and Strips"
+desc = "Plow in strips across the wind, and dig a hole behind the barn to hold the snow. A man from the experimental farm shows how. An old woman at the back says that her people did it that way in the Ukraine, and nobody asked."
+icon = "GFX_focus_generic_farmland"
+x = 29
+y = 1
+requires = ["dsa_skw_grass_on_the_blow_dirt"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+dsa_skw_care_up = yes
+dsa_ca_strengthen_primary = yes
+"""
+
+[[focus]]
+id = "dsa_skw_the_seed_laboratory"
+name = "The Seed Laboratory"
+desc = "Rust is a fungus that comes up from the south on the wind, and can turn a good field orange in a week. At Saskatoon they are breeding wheat that it does not like. They have eleven rows of it, a fence, and a dog."
+icon = "GFX_goal_generic_scientific_exchange"
+x = 31
+y = 1
+requires = ["dsa_skw_grass_on_the_blow_dirt"]
+filters = ["RESEARCH"]
+ai = 5
+reward = """
+dsa_skw_care_up = yes
+add_tech_bonus = { name = dsa_skw_the_seed_laboratory bonus = 0.5 uses = 1 category = industry }
+hidden_effect = { set_country_flag = dsa_skw_rust_beaten }
+"""
+
+[[focus]]
+id = "dsa_skw_the_wagons_go_north"
+name = "The Wagons Go North"
+desc = "Forty-five thousand people have left the dust for the edge of the forest, with a cow, a stove and a loan of three hundred dollars. Help the rest go. There is timber there, and water. There are also people, who were hunting on it already."
+icon = "GFX_focus_generic_immigration"
+x = 28
+y = 2
+requires_any = ["dsa_skw_dugouts_and_strips", "dsa_skw_the_seed_laboratory"]
+exclusive = ["dsa_skw_stay_on_the_section"]
+filters = ["INDUSTRY", "MANPOWER"]
+ai = 3
+reward = """
+1238 = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+country_event = { id = dsa_skw.8 days = 5 }
+"""
+
+[[focus]]
+id = "dsa_skw_stay_on_the_section"
+name = "Stay on the Section"
+desc = "Pay families to stay where they are, with seed, feed and a cheque for not plowing the worst of it. It costs more than a train ticket north. It keeps the school open, and the hall, and the hockey team, which is down to nine."
+icon = "GFX_goal_generic_defence"
+x = 32
+y = 2
+requires_any = ["dsa_skw_dugouts_and_strips", "dsa_skw_the_seed_laboratory"]
+exclusive = ["dsa_skw_the_wagons_go_north"]
+filters = ["STABILITY"]
+ai = 3
+reward = """
+add_political_power = -50
+dsa_skw_members_up = yes
+add_stability = 0.05
+add_ideas = dsa_skw_stay_put_spirit
+"""
+
+# ---- Wheat, and who buys it ----
+
+[[focus]]
+id = "dsa_skw_who_sells_the_wheat"
+name = "Who Sells the Wheat?"
+desc = "The crop is grown in the open and sold in a room in Winnipeg, where men shout at each other for four hours and go to lunch. The farmers have thought about that room for thirty years."
+icon = "GFX_goal_generic_trade"
+x = 38
+y = 0
+cost = 7
+filters = ["INDUSTRY", "INTERNATIONAL_TRADE"]
+ai = 15
+reward = """
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_skw_sell_through_the_pool"
+name = "Sell Through the Pool"
+desc = "One seller for the whole crop, owned by the people who grew it. It was tried until 1929, when the Pool promised more than the world would pay and the banks came for the difference. This time promise less."
+icon = "GFX_focus_generic_agricultural_subsidies"
+x = 37
+y = 1
+requires = ["dsa_skw_who_sells_the_wheat"]
+exclusive = ["dsa_skw_sell_on_the_exchange"]
+filters = ["INDUSTRY", "INTERNATIONAL_TRADE"]
+ai = 4
+reward = """
+dsa_skw_market_up = yes
+dsa_skw_members_up = yes
+add_ideas = dsa_skw_one_seller_spirit
+if = { limit = { country_exists = MNB NOT = { has_war_with = MNB } } MNB = { country_event = { id = dsa_skw.13 days = 7 } } }
+"""
+
+[[focus]]
+id = "dsa_skw_sell_on_the_exchange"
+name = "Sell on the Exchange"
+desc = "Winnipeg will take all of it, today, for cash. The price is written on a blackboard by a boy with a cloth in his other hand. It is quick, it is honest in its way, and the elevator companies will build where they are welcome."
+icon = "GFX_focus_GER_the_swiss_gold"
+x = 39
+y = 1
+requires = ["dsa_skw_who_sells_the_wheat"]
+exclusive = ["dsa_skw_sell_through_the_pool"]
+filters = ["INDUSTRY", "INTERNATIONAL_TRADE"]
+ai = 2
+reward = """
+dsa_skw_market_up = yes
+469 = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_political_power = 50
+dsa_skw_members_down = yes
+"""
+
+[[focus]]
+id = "dsa_skw_the_bay_line"
+name = "The Bay Line"
+desc = "There is a railway to Churchill, on Hudson Bay, and an elevator at the end of it. It is a thousand miles nearer to Liverpool than anybody in Montreal likes to admit. It is open for about ten weeks. It belongs to Manitoba, who would like some company."
+icon = "GFX_focus_generic_railroad"
+x = 36
+y = 2
+requires_any = ["dsa_skw_sell_through_the_pool", "dsa_skw_sell_on_the_exchange"]
+filters = ["INDUSTRY", "INTERNATIONAL_TRADE"]
+ai = 3
+reward = """
+dsa_skw_market_up = yes
+1238 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+if = {
+	limit = { country_exists = MNB NOT = { has_war_with = MNB } }
+	MNB = {
+		add_opinion_modifier = { target = ROOT modifier = dsa_skw_buys_our_wheat }
+		add_political_power = 25
+	}
+}
+"""
+
+[[focus]]
+id = "dsa_skw_wheat_for_whoever_pays"
+name = "Wheat for Whoever Pays"
+desc = "A hundred and twenty million bushels, in a poor year, from fewer than a million people. There are hungry cities on every side of us, with governments that did not exist when the last contract was signed. Write to all of them."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 38
+y = 2
+requires_any = ["dsa_skw_sell_through_the_pool", "dsa_skw_sell_on_the_exchange"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 4
+reward = """
+dsa_skw_market_up = yes
+add_ideas = dsa_skw_wheat_deals_spirit
+"""
+
+[[focus]]
+id = "dsa_skw_fire_brick_from_claybank"
+name = "Fire Brick From Claybank"
+desc = "The clay in the hills south of Moose Jaw will stand any heat that a railway can make. The works at Claybank have lined half the fireboxes in the West. Whoever builds a steel mill in this new country will have to write to a village of about sixty people."
+icon = "GFX_goal_generic_production"
+x = 40
+y = 2
+requires_any = ["dsa_skw_sell_through_the_pool", "dsa_skw_sell_on_the_exchange"]
+filters = ["INDUSTRY"]
+ai = 3
+reward = """
+1236 = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_tech_bonus = { name = dsa_skw_fire_brick_from_claybank bonus = 0.5 uses = 1 category = construction_tech }
+"""
+
+# ---- The north, and what is owed ----
+
+[[focus]]
+id = "dsa_skw_the_medicine_chest"
+name = "The Medicine Chest"
+desc = "Treaty Six was signed in 1876. It promises that a medicine chest shall be kept for those who signed it. Lawyers in Ottawa have decided that this meant a box. Read it as they were told it at the time, as a promise of care, and pay for doctors where people ask for them."
+icon = "GFX_focus_AST_department_of_aboriginal_affairs"
+x = 45
+y = 0
+filters = ["POLITICAL", "STABILITY"]
+ai = 8
+reward = """
+add_political_power = -50
+add_stability = 0.05
+add_ideas = dsa_skw_medicine_chest_spirit
+"""
+
+[[focus]]
+id = "dsa_skw_the_road_to_goldfields"
+name = "The Road to Goldfields"
+desc = "There is gold on Lake Athabasca, and a town of tents that has already named a hotel. There is no road. The land is under treaty, and is used, and the people who use it have never been asked anything that began with the word please."
+icon = "GFX_focus_CONGO_bakwanga_mine"
+x = 44
+y = 1
+requires = ["dsa_skw_the_medicine_chest"]
+filters = ["INDUSTRY"]
+ai = 3
+reward = """
+country_event = { id = dsa_skw.9 days = 7 }
+"""
+
+# ---- The militia, hung from the shared branch ----
+
+[[focus]]
+id = "dsa_skw_the_south_saskatchewans"
+name = "The South Saskatchewans"
+desc = "Weyburn has half a regiment and Estevan has the other half. For a generation each has explained why the other should be the one to change its badge. Merge them. The band will be excellent, as there will be two of everything."
+icon = "GFX_goal_generic_position_armies"
+x = 78
+y = 1
+requires = ["dsa_ca_the_military_district"]
+filters = ["ARMY_XP"]
+ai = 2
+reward = """
+army_experience = 15
+dsa_ca_strengthen_camps = yes
+"""
+
+[[focus]]
+id = "dsa_skw_guns_in_the_car_plant"
+name = "Guns in the Car Plant"
+desc = "General Motors built a plant in Regina in 1927 and closed it in 1929. The roof is sound and the cranes still run. Nothing is lost by trying whether a building meant for sedans can make anti-tank guns, since nobody here was going to buy a sedan."
+icon = "GFX_goal_generic_construct_mil_factory"
+x = 77
+y = 2
+requires = ["dsa_skw_the_south_saskatchewans"]
+filters = ["INDUSTRY"]
+ai = 4
+reward = """
+469 = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+}
+add_tech_bonus = { name = dsa_skw_guns_in_the_car_plant bonus = 0.5 uses = 1 category = artillery }
+"""
+
+[[focus]]
+id = "dsa_skw_twenty_airfields"
+name = "Twenty Airfields"
+desc = "The country is flat, empty and nearly always clear, which has never before been an advantage. A learner may come down anywhere. Twenty fields, a windsock at each, and a farmer's wife who will take in the ones who miss."
+icon = "GFX_focus_AST_no1_flying_training_school"
+x = 79
+y = 2
+requires = ["dsa_skw_the_south_saskatchewans"]
+filters = ["AIR_XP"]
+ai = 3
+reward = """
+1236 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+1237 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+air_experience = 25
+add_ideas = dsa_skw_airfields_spirit
+"""
+
+[[focus]]
+id = "dsa_skw_mackenzies_engineers"
+name = "Mackenzie's Engineers"
+desc = "C. J. Mackenzie, the dean of engineering at Saskatoon, built the Broadway Bridge with men on relief, and has a workshop, forty students and no money. They have been asked what the militia needs most. They have asked, reasonably, to see the militia."
+icon = "GFX_goal_generic_scientific_exchange"
+x = 78
+y = 3
+requires_any = ["dsa_skw_guns_in_the_car_plant", "dsa_skw_twenty_airfields"]
+filters = ["RESEARCH"]
+ai = 3
+reward = """
+add_research_slot = 1
+"""
+
+# ---- Neighbors, hung from the shared branch ----
+
+[[focus]]
+id = "dsa_skw_the_twin_across_the_line"
+name = "The Twin Across the Line"
+desc = "North Dakota has our wheat, our Norwegians and our weather, along with a farmers' bank and a governor who shouts. If a surveyor had held the string differently in 1818, we would be complaining about the same senator."
+icon = "GFX_focus_AFG_border_guards"
+x = 91
+y = 1
+requires = ["dsa_ca_the_ottawa_question"]
+filters = ["POLITICAL", "INTERNATIONAL_TRADE"]
+available = """
+country_exists = NDK
+NOT = { has_war_with = NDK }
+"""
+ai = 3
+reward = """
+dsa_skw_market_up = yes
+NDK = { add_opinion_modifier = { target = ROOT modifier = dsa_skw_the_twin } }
+add_opinion_modifier = { target = NDK modifier = dsa_skw_the_twin }
+"""
+
+[[focus]]
+id = "dsa_skw_a_commonwealth_of_three"
+name = "A Commonwealth of Three"
+desc = "The farmers of three provinces have the same enemies and the same banker, and might as well have the same government. We bring no money to it. We bring people who will come to a meeting in January."
+icon = "GFX_focus_ARG_the_buenos_aires_conference"
+x = 93
+y = 1
+requires = ["dsa_ca_the_ottawa_question"]
+filters = ["POLITICAL"]
+ai = 3
+reward = """
+add_political_power = 25
+dsa_skw_members_up = yes
+custom_effect_tooltip = dsa_prairie_tt_ready
+hidden_effect = { set_country_flag = dsa_prairie_ready }
+"""

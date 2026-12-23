@@ -1,0 +1,496 @@
+# Quebec's own rule: the House of Ninety (docs/design/QUE_tree.md section 2). Built by tools/pacific.py.
+#
+# dsa_que_seats        the government's seats in the Legislative Assembly, out of 90. 48 on 1 January 1936, which is a majority of six.
+#                      46 is a majority. A bold focus or event loses some; below 46 the government is beaten in the House (event 10).
+# dsa_que_favors       how many times waverers have been paid for. Each time costs more stability than the last.
+# Flags: dsa_que_house_sits (cleared when a regime closes the House), dsa_que_house_voting (a defeat is on its way),
+#   dsa_que_election_called, dsa_que_liberals_renewed (Godbout leads or the books were opened), dsa_que_gouin_leads (the ALN's path),
+#   dsa_que_un_ready (the Sherbrooke caucus has met), dsa_que_women_vote, dsa_que_montreal_aggrieved (read by the free city, later).
+
+[[startup]]
+effect = """
+QUE = {
+	set_variable = { dsa_que_seats = 48 }
+	set_variable = { dsa_que_favors = 0 }
+	set_country_flag = dsa_que_house_sits
+	# The base game gives Quebec parties that did not exist.
+	set_party_name = { ideology = democratic long_name = dsa_que_party_liberal name = dsa_que_party_liberal }
+	set_party_name = { ideology = neutrality long_name = dsa_que_party_un name = dsa_que_party_un }
+	set_party_name = { ideology = fascism long_name = dsa_que_party_nation name = dsa_que_party_nation }
+	set_party_name = { ideology = communism long_name = dsa_que_party_communist name = dsa_que_party_communist }
+}
+"""
+
+[[trigger]]
+id = "dsa_que_house_open"
+body = """
+original_tag = QUE
+has_country_flag = dsa_que_house_sits
+"""
+
+# Used by the AI, which should not take a bold focus it cannot survive.
+[[trigger]]
+id = "dsa_que_knife_edge"
+body = """
+dsa_que_house_open = yes
+check_variable = { dsa_que_seats < 50 }
+"""
+
+[[effect]]
+id = "dsa_que_check_the_house"
+body = """
+clamp_variable = { var = dsa_que_seats min = 0 max = 90 }
+if = {
+	limit = {
+		has_country_flag = dsa_que_house_sits
+		check_variable = { dsa_que_seats < 46 }
+		NOT = { has_country_flag = dsa_que_house_voting }
+		NOT = { has_country_flag = dsa_que_election_called }
+	}
+	set_country_flag = dsa_que_house_voting
+	country_event = { id = dsa_que.10 days = 3 }
+}
+"""
+
+[[effect]]
+id = "dsa_que_lose_one"
+body = """
+if = {
+	limit = { dsa_que_house_open = yes }
+	custom_effect_tooltip = dsa_que_tt_lose_one
+	hidden_effect = { subtract_from_variable = { dsa_que_seats = 1 } dsa_que_check_the_house = yes }
+}
+"""
+
+[[effect]]
+id = "dsa_que_lose_two"
+body = """
+if = {
+	limit = { dsa_que_house_open = yes }
+	custom_effect_tooltip = dsa_que_tt_lose_two
+	hidden_effect = { subtract_from_variable = { dsa_que_seats = 2 } dsa_que_check_the_house = yes }
+}
+"""
+
+[[effect]]
+id = "dsa_que_lose_four"
+body = """
+if = {
+	limit = { dsa_que_house_open = yes }
+	custom_effect_tooltip = dsa_que_tt_lose_four
+	hidden_effect = { subtract_from_variable = { dsa_que_seats = 4 } dsa_que_check_the_house = yes }
+}
+"""
+
+[[effect]]
+id = "dsa_que_win_one"
+body = """
+if = {
+	limit = { dsa_que_house_open = yes }
+	custom_effect_tooltip = dsa_que_tt_win_one
+	hidden_effect = { add_to_variable = { dsa_que_seats = 1 } clamp_variable = { var = dsa_que_seats min = 0 max = 90 } }
+}
+"""
+
+[[effect]]
+id = "dsa_que_win_two"
+body = """
+if = {
+	limit = { dsa_que_house_open = yes }
+	custom_effect_tooltip = dsa_que_tt_win_two
+	hidden_effect = { add_to_variable = { dsa_que_seats = 2 } clamp_variable = { var = dsa_que_seats min = 0 max = 90 } }
+}
+"""
+
+# A government with a majority that no single afternoon can lose. Every way out of the knife edge ends here.
+[[effect]]
+id = "dsa_que_majority_settled"
+body = """
+if = { limit = { has_idea = dsa_que_knife_edge_spirit } remove_ideas = dsa_que_knife_edge_spirit }
+hidden_effect = {
+	set_country_flag = dsa_que_house_sits
+	set_country_flag = dsa_que_settled
+	clr_country_flag = dsa_que_house_voting
+	clr_country_flag = dsa_que_election_called
+}
+"""
+
+# Maurice Duplessis takes office. Used by the focus, by the election and by a defeat in the House.
+[[effect]]
+id = "dsa_que_duplessis_takes_office"
+body = """
+set_politics = { ruling_party = neutrality elections_allowed = yes }
+add_popularity = { ideology = neutrality popularity = 0.35 }
+promote_character = dsa_que_maurice_duplessis
+hidden_effect = {
+	set_country_flag = dsa_que_un_governs
+	clr_country_flag = dsa_que_gouin_governs
+}
+"""
+
+[[effect]]
+id = "dsa_que_godbout_takes_office"
+body = """
+set_politics = { ruling_party = democratic elections_allowed = yes }
+if = { limit = { NOT = { democratic > 0.50 } } add_popularity = { ideology = democratic popularity = 0.35 } }
+dsa_que_adelard_godbout_arrives = yes
+promote_character = dsa_que_adelard_godbout
+hidden_effect = {
+	set_party_name = { ideology = democratic long_name = dsa_que_party_liberal name = dsa_que_party_liberal }
+	set_country_flag = dsa_que_liberals_renewed
+	clr_country_flag = dsa_que_un_governs
+	clr_country_flag = dsa_que_gouin_governs
+}
+"""
+
+[[effect]]
+id = "dsa_que_gouin_takes_office"
+body = """
+set_politics = { ruling_party = democratic elections_allowed = yes }
+if = { limit = { NOT = { democratic > 0.50 } } add_popularity = { ideology = democratic popularity = 0.35 } }
+dsa_que_paul_gouin_arrives = yes
+promote_character = dsa_que_paul_gouin
+hidden_effect = {
+	set_party_name = { ideology = democratic long_name = dsa_que_party_aln name = dsa_que_party_aln }
+	set_country_flag = dsa_que_gouin_governs
+	clr_country_flag = dsa_que_un_governs
+}
+"""
+
+# The vote was yes: the shared effect takes Quebec out of Canada, unless it has already gone.
+[[effect]]
+id = "dsa_que_leave_confederation"
+body = "if = { limit = { is_subject_of = CAN } dsa_ca_leave = yes }"
+
+# A regime that has no use for ninety members.
+[[effect]]
+id = "dsa_que_close_the_house"
+body = """
+custom_effect_tooltip = dsa_que_tt_house_closed
+if = { limit = { has_idea = dsa_que_knife_edge_spirit } remove_ideas = dsa_que_knife_edge_spirit }
+hidden_effect = {
+	clr_country_flag = dsa_que_house_sits
+	clr_country_flag = dsa_que_house_voting
+	clr_country_flag = dsa_que_election_called
+	clr_country_flag = dsa_que_un_governs
+	clr_country_flag = dsa_que_gouin_governs
+	set_country_flag = dsa_que_settled
+	set_country_flag = dsa_que_montreal_aggrieved
+	set_variable = { dsa_que_seats = 0 }
+}
+"""
+
+[[opinion]]
+id = "dsa_que_a_fair_dam"
+name = "Settled the level of Lake Memphremagog"
+value = 25
+
+[[opinion]]
+id = "dsa_que_the_lake_stays_up"
+name = "Holds the lake up against us"
+value = -20
+
+[[opinion]]
+id = "dsa_que_power_contracts"
+name = "Power contracts honored"
+value = 25
+
+[[opinion]]
+id = "dsa_que_contracts_void"
+name = "Tore up our power contracts"
+value = -20
+
+[[opinion]]
+id = "dsa_que_labrador_asked"
+name = "Asked before it bought"
+value = 15
+
+[[opinion]]
+id = "dsa_que_labrador_pressed"
+name = "Pressed a bankrupt for its land"
+value = -30
+
+[[opinion]]
+id = "dsa_que_newsprint_for_coal"
+name = "Newsprint for coal"
+value = 25
+
+[[opinion]]
+id = "dsa_que_padlocks"
+name = "Padlocks newspapers"
+value = -15
+
+# --------------------------------------------------------------------------- the House ----
+
+[[category]]
+id = "dsa_que_house_category"
+tag = "QUE"
+name = "The House of Ninety"
+desc = "The government has §Y[?dsa_que_seats|0]§! of the 90 seats in the Legislative Assembly, and needs §Y46§!. Bold laws cost members, and their tooltips say how many. If the government falls below 46, it is beaten in the House, and somebody else is asked to try. An election or a coalition ends the danger. Buying members puts it off."
+icon = "GFX_decision_category_generic_democracy"
+
+[[decision]]
+category = "dsa_que_house_category"
+id = "dsa_que_talk_to_the_waverers"
+name = "Talk to the Waverers"
+desc = "Two members have doubts. One of them has doubts about a bridge, and the other about his brother-in-law's appointment. Both could be settled by Thursday, and everybody would know how. It costs more respect each time."
+icon = "generic_political_discourse"
+cost = 35
+cooldown = 120
+visible = "dsa_que_house_open = yes"
+available = "check_variable = { dsa_que_seats < 75 } NOT = { has_country_flag = dsa_que_house_voting } NOT = { has_country_flag = dsa_que_election_called }"
+effect = """
+dsa_que_win_two = yes
+add_to_variable = { dsa_que_favors = 1 }
+if = { limit = { check_variable = { dsa_que_favors > 2 } } add_stability = -0.05 }
+else_if = { limit = { check_variable = { dsa_que_favors > 1 } } add_stability = -0.03 }
+else = { add_stability = -0.02 }
+"""
+ai = """
+base = 0
+modifier = { add = 12 check_variable = { dsa_que_seats < 48 } }
+modifier = { factor = 0 has_stability < 0.30 }
+"""
+
+[[decision]]
+category = "dsa_que_house_category"
+id = "dsa_que_go_to_the_country"
+name = "Dissolve the House"
+desc = "Ask the Lieutenant-Governor for an election and put the question to the province. The Liberals won every election here from 1897 to 1935, and it is no longer considered rude to say that this may stop."
+icon = "generic_political_address"
+cost = 75
+cooldown = 1095
+visible = "dsa_que_house_open = yes"
+available = """
+date > 1936.4.1
+has_war = no
+NOT = { has_country_flag = dsa_que_house_voting }
+NOT = { has_country_flag = dsa_que_election_called }
+"""
+effect = """
+custom_effect_tooltip = dsa_que_tt_election
+hidden_effect = {
+	set_country_flag = dsa_que_election_called
+	country_event = { id = dsa_que.11 days = 45 }
+}
+"""
+ai = """
+base = 0
+modifier = { add = 3 check_variable = { dsa_que_seats < 47 } has_country_flag = dsa_que_liberals_renewed }
+"""
+
+[[decision]]
+category = "dsa_que_house_category"
+id = "dsa_que_hear_the_delegation"
+name = "Hear the Suffrage Delegation"
+desc = "Idola Saint-Jean and Thérèse Casgrain have asked for an hour of the premier's time, as they do every year. Give it to them in public, and let the members explain their votes afterward."
+icon = "generic_civil_support"
+cost = 50
+once = true
+visible = "dsa_que_house_open = yes NOT = { has_country_flag = dsa_que_women_vote }"
+available = "date > 1936.3.24"
+effect = """
+custom_effect_tooltip = dsa_que_tt_women_easier
+hidden_effect = { set_country_flag = dsa_que_delegation_heard }
+dsa_que_lose_one = yes
+add_stability = 0.02
+"""
+ai = """
+base = 1
+modifier = { factor = 0 dsa_que_knife_edge = yes }
+modifier = { factor = 0 has_government = neutrality }
+"""
+
+# ---------------------------------------------------------------- what has to be put right ----
+
+[[category]]
+id = "dsa_que_amends_category"
+tag = "QUE"
+name = "What Has to Be Put Right"
+desc = "Some things were done here that need not have been, and most of them can still be undone. It costs more than not doing them would have."
+icon = "GFX_decision_category_generic_political_actions"
+
+[[decision]]
+category = "dsa_que_amends_category"
+id = "dsa_que_take_off_the_locks"
+name = "Take Off the Locks"
+desc = "Repeal the Act, return the keys, and pay for the printing presses. The files on who was watched will be opened to the people in them, which several members would rather avoid."
+icon = "generic_civil_support"
+cost = 75
+cooldown = 365
+visible = "OR = { has_idea = dsa_que_padlock_spirit has_idea = dsa_que_padlock_wider_spirit }"
+available = "NOT = { has_government = fascism }"
+effect = """
+if = { limit = { has_idea = dsa_que_padlock_spirit } remove_ideas = dsa_que_padlock_spirit }
+if = { limit = { has_idea = dsa_que_padlock_wider_spirit } remove_ideas = dsa_que_padlock_wider_spirit }
+dsa_que_lose_two = yes
+add_stability = 0.03
+"""
+ai = """
+base = 0
+modifier = { add = 20 has_government = democratic }
+modifier = { add = 1 has_government = neutrality has_stability < 0.35 }
+"""
+
+[[decision]]
+category = "dsa_que_amends_category"
+id = "dsa_que_settle_with_the_city"
+name = "Settle With Montreal"
+desc = "The city defaulted while the province looked out of the window. Take over the debt, late and with interest."
+icon = "generic_fundraising"
+cost = 100
+once = true
+visible = "has_idea = dsa_que_montreal_sinks_spirit"
+available = "NOT = { has_government = fascism }"
+effect = """
+remove_ideas = dsa_que_montreal_sinks_spirit
+add_ideas = dsa_que_montreal_settled_spirit
+hidden_effect = { clr_country_flag = dsa_que_montreal_aggrieved }
+"""
+ai = "base = 20"
+
+[[decision]]
+category = "dsa_que_amends_category"
+id = "dsa_que_go_back_and_ask"
+name = "Go Back and Ask"
+desc = "Send commissioners to Abitibi and Témiscamingue to hear the people whose land was surveyed without them. Some lots will have to be given back, with the barns on them."
+icon = "generic_political_discourse"
+cost = 100
+once = true
+visible = "has_idea = dsa_que_clay_belt_taken_spirit"
+available = "NOT = { has_government = fascism }"
+effect = """
+remove_ideas = dsa_que_clay_belt_taken_spirit
+add_ideas = dsa_que_clay_belt_spirit
+dsa_que_lose_two = yes
+"""
+ai = """
+base = 1
+modifier = { factor = 0 dsa_que_knife_edge = yes }
+"""
+
+[[decision]]
+category = "dsa_que_amends_category"
+id = "dsa_que_reopen_the_convention"
+name = "Reopen the Convention"
+desc = "Invite the people who were left out the first time. They will want the first chapter rewritten, and they will be right."
+icon = "generic_political_address"
+cost = 100
+once = true
+visible = "has_idea = dsa_que_laurentie_narrow_spirit"
+available = "OR = { has_government = democratic has_government = neutrality }"
+effect = """
+remove_ideas = dsa_que_laurentie_narrow_spirit
+add_ideas = dsa_que_laurentie_open_spirit
+dsa_que_lose_four = yes
+hidden_effect = { clr_country_flag = dsa_que_montreal_aggrieved }
+"""
+ai = "base = 4"
+
+[[decision]]
+category = "dsa_que_amends_category"
+id = "dsa_que_undo_the_corporate_state"
+name = "Undo the Corporate State"
+desc = "Open the clubs, print the names of those who gave the orders, and send tickets to the people who left. Not all of them will use the tickets. The Consul's car goes back by the first ship."
+icon = "generic_civil_support"
+cost = 100
+cooldown = 365
+visible = """
+OR = {
+	has_idea = dsa_que_corporate_state_spirit
+	has_idea = dsa_que_the_purge_spirit
+	has_idea = dsa_que_roman_friend_spirit
+	has_idea = dsa_que_closed_port_spirit
+}
+"""
+available = "NOT = { has_government = fascism }"
+effect = """
+if = { limit = { has_idea = dsa_que_corporate_state_spirit } remove_ideas = dsa_que_corporate_state_spirit }
+if = { limit = { has_idea = dsa_que_the_purge_spirit } remove_ideas = dsa_que_the_purge_spirit }
+if = { limit = { has_idea = dsa_que_roman_friend_spirit } remove_ideas = dsa_que_roman_friend_spirit }
+if = { limit = { has_idea = dsa_que_closed_port_spirit } remove_ideas = dsa_que_closed_port_spirit }
+add_stability = 0.05
+"""
+ai = "base = 50"
+
+[[decision]]
+category = "dsa_que_amends_category"
+id = "dsa_que_unlock_the_churches"
+name = "Unlock the Churches"
+desc = "Give back the keys and the hospitals, and say that it was a mistake. The word in French is erreur, and the bishops will want to hear it said."
+icon = "generic_civil_support"
+cost = 75
+once = true
+visible = "has_idea = dsa_que_war_on_the_pulpit_spirit"
+available = "has_war = no"
+effect = """
+remove_ideas = dsa_que_war_on_the_pulpit_spirit
+add_stability = 0.05
+"""
+ai = "base = 20"
+
+# ----------------------------------------------------------------------- the neighbors ----
+
+[[category]]
+id = "dsa_que_neighbors_category"
+tag = "QUE"
+name = "The Neighbors' Affairs"
+desc = "A lake that belongs partly to Vermont, power contracts that Ontario tore up in 1935, and a line drawn across Labrador in London. None of these is worth a war. Each of them is worth a letter."
+icon = "GFX_decision_category_generic_foreign_policy"
+
+[[decision]]
+category = "dsa_que_neighbors_category"
+id = "dsa_que_write_to_vermont"
+name = "Write to Vermont About the Dam"
+desc = "Dominion Textile's dam at Magog holds Lake Memphremagog high for the mill, and the water stands in Vermont's hayfields. The settlement of November 1935 was between two federal governments, and one of them is gone. Offer Vermont a gauge of its own and a say in the gates."
+icon = "generic_political_discourse"
+cost = 25
+cooldown = 365
+visible = "country_exists = VMT NOT = { has_country_flag = dsa_que_lake_settled }"
+available = "NOT = { has_war_with = VMT }"
+effect = "VMT = { country_event = { id = dsa_que.50 days = 5 } }"
+ai = "base = 4"
+
+[[decision]]
+category = "dsa_que_neighbors_category"
+id = "dsa_que_the_ontario_contracts"
+name = "The Broken Power Contracts"
+desc = "In 1935 Mitchell Hepburn's government declared Ontario's contracts with the Quebec power companies void. Ontario has since found that factories run on electricity. Offer it the same current at a lower price, on condition that somebody apologizes."
+icon = "generic_electricity"
+cost = 25
+cooldown = 365
+visible = "country_exists = ONT NOT = { has_country_flag = dsa_que_contracts_renewed }"
+available = "NOT = { has_war_with = ONT }"
+effect = "ONT = { country_event = { id = dsa_que.53 days = 5 } }"
+ai = "base = 4"
+
+[[decision]]
+category = "dsa_que_neighbors_category"
+id = "dsa_que_settle_the_labrador_line"
+name = "Accept the Labrador Line"
+desc = "The judgment of 1927 is unpopular here, and it is the law. Say so once, in writing, and ask Newfoundland what it would take to share a railway to the coast."
+icon = "generic_civil_support"
+cost = 50
+once = true
+visible = "country_exists = NFL NOT = { has_country_flag = dsa_que_labrador_bought }"
+available = "date > 1936.6.1 NOT = { has_completed_focus = dsa_que_the_labrador_offer }"
+effect = """
+add_stability = -0.02
+dsa_que_lose_one = yes
+add_ideas = dsa_que_labrador_settled_spirit
+hidden_effect = { set_country_flag = dsa_que_labrador_line_accepted }
+NFL = { add_opinion_modifier = { target = QUE modifier = dsa_que_labrador_asked } }
+"""
+ai = """
+base = 1
+modifier = { factor = 0 dsa_que_knife_edge = yes }
+"""
+
+# ------------------------------------------------------------------------------ the AI ----
+
+# Hepburn and Duplessis worked together against Ottawa.
+[[strategy]]
+id = "dsa_que_the_two_premiers"
+tag = "QUE"
+when = "has_country_flag = dsa_que_un_governs country_exists = ONT"
+does = [["befriend", "ONT", 50]]

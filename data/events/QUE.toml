@@ -1,0 +1,978 @@
+# Quebec's events (docs/design/QUE_tree.md). Dated ones follow docs/research/ca/quebec.md section 6; days count from 1 January 1936.
+#   1 La Nation, 15 Feb 1936      2 the House meets, 24 Mar 1936     3 the accountant, 7 May 1936    4 the premier, 11 Jun 1936
+#   5 Sherbrooke, 20 Jun 1936     6 the election, 17 Aug 1936        7 the mayor, 31 Aug 1936        8 the first padlock, after the Act
+#   9 the election of 25 Oct 1939
+#   10 a defeat in the House      11 an election called by the player      12 the suffrage delegation, each spring
+#   13 Dr. Hamel's party          14 the abbé Groulx's sentence, June 1937
+#   20 the interns   21 a letter from Lowell   30, 31 the vote on independence
+#   40 to 42 Labrador (Newfoundland)   50 to 52 the dam (Vermont)   53 to 55 power contracts (Ontario)   56 to 58 coal (New York)
+#   60 the parishes rise
+
+namespace = "dsa_que"
+
+[[on_action]]
+hook = "on_startup"
+effect = """
+if = {
+	limit = { country_exists = QUE }
+	QUE = {
+		country_event = { id = dsa_que.1 days = 45 }
+		country_event = { id = dsa_que.2 days = 83 }
+		country_event = { id = dsa_que.3 days = 127 }
+		country_event = { id = dsa_que.4 days = 162 }
+		country_event = { id = dsa_que.5 days = 171 }
+		country_event = { id = dsa_que.6 days = 229 }
+		country_event = { id = dsa_que.7 days = 243 }
+		country_event = { id = dsa_que.12 days = 461 }
+		country_event = { id = dsa_que.14 days = 545 }
+		country_event = { id = dsa_que.9 days = 1393 }
+	}
+}
+"""
+
+# ------------------------------------------------------------------------------- 1936 ----
+
+[[event]]
+n = 1
+title = "A New Weekly"
+desc = "La Nation went on sale in Quebec City this morning. Its editor, Paul Bouchard, is a young lawyer who studied at Oxford and came home admiring Mussolini. He wants a French state, and he does not want parliaments. The printers were asked for three thousand copies. By evening a good number of them were wrapped around fish."
+picture = "GFX_report_event_generic_read_write"
+trigger = "NOT = { has_government = fascism }"
+
+[[event.option]]
+name = "It is a free country. It is also a very small paper."
+ai_chance = 70
+effect = """
+add_political_power = 25
+add_popularity = { ideology = fascism popularity = 0.02 }
+"""
+
+[[event.option]]
+name = "Answer it, column by column, under a minister's name."
+ai_chance = 30
+effect = """
+add_political_power = -25
+add_stability = 0.02
+"""
+
+[[event]]
+n = 2
+title = "The House Meets"
+desc = "The members of the nineteenth Legislature took their seats this afternoon: the Liberals on one side, everybody else on the other, and the gap between them narrow enough to pass a note across. Mr. Duplessis arrived with a stack of order papers and a cold, and spoke for two hours. The government has [?dsa_que_seats|0] of the 90 seats. One of its members has gone to Florida for his chest."
+picture = "GFX_report_event_generic_parliament"
+trigger = "dsa_que_house_open = yes has_government = democratic NOT = { has_country_flag = dsa_que_settled }"
+
+[[event.option]]
+name = "Pair off the absent, and count again at supper."
+ai_chance = 60
+effect = "add_political_power = -15"
+
+[[event.option]]
+name = "Bring him back on a stretcher."
+ai_chance = 25
+effect = """
+dsa_que_win_one = yes
+add_stability = -0.02
+"""
+
+[[event.option]]
+name = "Offer the other side a debate on whatever it likes."
+ai_chance = 15
+effect = """
+dsa_que_lose_one = yes
+add_stability = 0.04
+"""
+
+[[event]]
+n = 3
+title = "The Accountant"
+desc = "The Public Accounts Committee has called the accountant of the Legislative Assembly. He is the premier's brother Antoine. Mr. Duplessis asked him where the House's money was kept, and at what interest, and who had the interest. Mr. Antoine Taschereau explained that he had been keeping it himself. He said that there was nothing in that to be ashamed of. The stenographer asked him to repeat it."
+picture = "GFX_report_event_generic_parliament"
+trigger = "dsa_que_house_open = yes has_government = democratic NOT = { has_country_flag = dsa_que_settled }"
+
+[[event.option]]
+name = "Let the committee ask everything. The brother resigns."
+ai_chance = 60
+effect = """
+if = {
+	limit = { NOT = { has_completed_focus = dsa_que_open_the_books } }   # those who would leave over it have already gone
+	dsa_que_lose_one = yes
+}
+add_stability = 0.03
+"""
+
+[[event.option]]
+name = "Close the committee before it reaches the next name."
+ai_chance = 40
+effect = """
+add_stability = -0.06
+add_popularity = { ideology = neutrality popularity = 0.05 }
+add_political_power = 15
+"""
+
+[[event]]
+n = 4
+title = "The Premier's Letter"
+desc = "Louis-Alexandre Taschereau has been premier for sixteen years. He has outlasted several leaders of the opposition and most of a depression. This morning he wrote to the Lieutenant-Governor. The letter suggests Mr. Godbout, the Minister of Agriculture, who was found in a field. The party has asked the premier not to send it, though not very loudly."
+picture = "GFX_report_event_generic_read_write"
+trigger = "has_government = democratic has_country_leader = { character = dsa_que_louis_alexandre_taschereau }"
+
+[[event.option]]
+name = "Send for Mr. Godbout."
+ai_chance = 85
+effect = """
+dsa_que_godbout_takes_office = yes
+dsa_que_win_one = yes
+"""
+
+[[event.option]]
+name = "Tear it up. He has survived worse Junes."
+ai_chance = 15
+effect = """
+dsa_que_lose_two = yes
+add_political_power = 40
+add_stability = -0.04
+"""
+
+[[event]]
+n = 5
+title = "Sherbrooke"
+desc = "Paul Gouin has walked out of the alliance he signed. Three days later, at Sherbrooke, some twenty of his members walked back in without him. Mr. Duplessis received them at the door and knew all their names. He now has one party where there used to be two, and it is his. It is to be called the Union nationale. Gouin is said to be drafting a statement."
+picture = "GFX_report_event_generic_rally"
+trigger = "has_government = democratic NOT = { has_country_flag = dsa_que_settled } NOT = { has_country_flag = dsa_que_un_ready }"
+
+[[event.option]]
+name = "Let them have their caucus."
+ai_chance = 75
+effect = """
+add_popularity = { ideology = neutrality popularity = 0.12 }
+add_political_power = 25
+hidden_effect = { set_country_flag = dsa_que_un_ready }
+"""
+
+[[event.option]]
+name = "Find the ones who did not go, and offer them lunch."
+ai_chance = 25
+effect = """
+dsa_que_win_two = yes
+add_political_power = -50
+add_stability = -0.02
+hidden_effect = { set_country_flag = dsa_que_un_ready }
+"""
+
+[[event]]
+n = 6
+title = "The Seventeenth of August"
+desc = "The province voted today, in a heat that closed two polling stations. The Liberals have not lost an election here since 1897, and most of the people voting have never known anything else. The first returns are from the city wards, the next from the river, and the last will come from the Gaspé by telephone when somebody finds the operator."
+picture = "GFX_report_event_election_vote"
+trigger = "dsa_que_house_open = yes NOT = { has_country_flag = dsa_que_settled } NOT = { has_country_flag = dsa_que_election_called }"
+
+[[event.option]]
+name = "Seventy-six to fourteen. The Union nationale has taken nearly everything."
+ai_chance = """
+base = 90
+modifier = { factor = 0.2 has_completed_focus = dsa_que_open_the_books }
+modifier = { factor = 0.2 has_completed_focus = dsa_que_hold_gouin_to_the_pact }
+"""
+effect = """
+dsa_que_duplessis_takes_office = yes
+custom_effect_tooltip = dsa_que_tt_seats_76
+hidden_effect = { set_variable = { dsa_que_seats = 76 } }
+dsa_que_majority_settled = yes
+"""
+
+[[event.option]]
+name = "The Liberals hold, by eight ridings and a great deal of confession."
+trigger = "has_completed_focus = dsa_que_open_the_books has_country_flag = dsa_que_liberals_renewed"
+ai_chance = 60
+effect = """
+custom_effect_tooltip = dsa_que_tt_seats_50
+hidden_effect = { set_variable = { dsa_que_seats = 50 } }
+dsa_que_majority_settled = yes
+add_political_power = -50
+"""
+
+[[event.option]]
+name = "Nobody has a majority, and Mr. Gouin has the balance."
+trigger = "has_completed_focus = dsa_que_hold_gouin_to_the_pact"
+ai_chance = 60
+effect = """
+dsa_que_gouin_takes_office = yes
+custom_effect_tooltip = dsa_que_tt_seats_50
+hidden_effect = { set_variable = { dsa_que_seats = 50 } }
+dsa_que_majority_settled = yes
+add_political_power = -25
+"""
+
+[[event.option]]
+name = "There was no vote. The House will sit until its time is up."
+ai_chance = 1
+effect = """
+add_stability = -0.08
+add_political_power = -50
+dsa_que_lose_one = yes
+"""
+
+[[event]]
+n = 7
+title = "The Mayor Resigns"
+desc = "Camillien Houde has resigned as mayor of Montreal. The city has voted for men who promised to abolish his sales tax, and he says that without it the relief offices will close by Christmas. His letter also says that a wave of nationalism may carry Quebec out of Confederation. It is a good letter. The city's bankers read the part about the tax, underlined it, and telephoned."
+picture = "GFX_report_event_generic_read_write"
+trigger = "NOT = { has_government = fascism } NOT = { has_government = communism } NOT = { has_idea = dsa_que_montreal_settled_spirit }"
+
+[[event.option]]
+name = "Pay the city's bills, and read them first."
+ai_chance = """
+base = 45
+modifier = { factor = 0.3 dsa_que_knife_edge = yes }
+"""
+effect = """
+add_ideas = dsa_que_montreal_settled_spirit
+add_political_power = -75
+dsa_que_lose_one = yes
+"""
+
+[[event.option]]
+name = "Leave the tax alone, whatever was said on the platform."
+ai_chance = 45
+effect = """
+add_stability = -0.04
+dsa_que_lose_two = yes
+add_political_power = 25
+"""
+
+[[event.option]]
+name = "Abolish the tax. Montreal is rich."
+ai_chance = 10
+effect = """
+add_political_power = 75
+add_ideas = dsa_que_montreal_sinks_spirit
+hidden_effect = { set_country_flag = dsa_que_montreal_aggrieved }
+"""
+
+# ------------------------------------------------------------------------------- later ----
+
+[[event]]
+n = 8
+title = "The First Lock"
+desc = "The provincial police padlocked the offices of the newspaper Clarté this morning. They took the typewriters, the subscription list and a cat. Nobody has been charged with anything, because under the Act nobody needs to be. The landlord, who had not read the paper, has been told that he may go before a judge and prove that he is innocent. By noon a union local two streets away had carried its own files out by the back stairs."
+picture = "GFX_report_event_gathering_protest"
+trigger = "has_idea = dsa_que_padlock_spirit"
+
+[[event.option]]
+name = "The law is the law."
+ai_chance = 60
+effect = """
+add_stability = -0.03
+add_war_support = -0.03
+every_neighbor_country = {
+	limit = { has_government = democratic }
+	add_opinion_modifier = { target = ROOT modifier = dsa_que_padlocks }
+}
+"""
+
+[[event.option]]
+name = "Lock the next one quietly."
+ai_chance = 30
+effect = """
+add_political_power = -25
+add_stability = -0.02
+add_popularity = { ideology = communism popularity = 0.02 }
+"""
+
+[[event.option]]
+name = "This is not what we said it was for. Take it off, and repeal it."
+ai_chance = 10
+effect = """
+remove_ideas = dsa_que_padlock_spirit
+dsa_que_lose_two = yes
+add_political_power = -40
+add_stability = 0.03
+"""
+
+[[event]]
+n = 9
+title = "October 1939"
+desc = "Mr. Duplessis has called an election early, over what anybody in Ottawa may ask of Quebec. He expected the question to answer itself. Adélard Godbout has spent the last few years at county fairs, talking about drainage, and has told every crowd that no one will be sent overseas against his will. The crowds have begun to listen to Mr. Godbout. This has not happened before."
+picture = "GFX_report_event_election_vote"
+trigger = "has_government = neutrality has_country_flag = dsa_que_un_governs dsa_que_house_open = yes NOT = { has_country_flag = dsa_que_election_called }"
+
+[[event.option]]
+name = "Seventy seats for Mr. Godbout. Mr. Duplessis goes home to Trois-Rivières."
+ai_chance = 75
+effect = """
+dsa_que_godbout_takes_office = yes
+custom_effect_tooltip = dsa_que_tt_seats_70
+hidden_effect = { set_variable = { dsa_que_seats = 70 } }
+if = { limit = { has_idea = dsa_que_padlock_wider_spirit } remove_ideas = dsa_que_padlock_wider_spirit add_ideas = dsa_que_padlock_spirit }
+"""
+
+[[event.option]]
+name = "Mr. Duplessis holds on, with fifty."
+ai_chance = 25
+effect = """
+custom_effect_tooltip = dsa_que_tt_seats_50
+hidden_effect = { set_variable = { dsa_que_seats = 50 } }
+add_political_power = -75
+add_stability = -0.05
+"""
+
+[[event]]
+n = 10
+title = "Beaten in the House"
+desc = "The division bells rang for ten minutes. The whips had counted, and then counted the washrooms. When the clerk read out the figures there was a silence, and then the kind of noise that is heard in a stadium. The government has [?dsa_que_seats|0] members and needs 46. The Lieutenant-Governor's car has been seen with its engine running."
+picture = "GFX_report_event_generic_parliament"
+trigger = "dsa_que_house_open = yes"
+
+[[event.option]]
+name = "Resign, and let Mr. Duplessis try, with whoever will sit with him."
+trigger = "has_government = democratic"
+ai_chance = 60
+effect = """
+dsa_que_duplessis_takes_office = yes
+custom_effect_tooltip = dsa_que_tt_seats_52
+hidden_effect = { set_variable = { dsa_que_seats = 52 } }
+dsa_que_majority_settled = yes
+"""
+
+[[event.option]]
+name = "Resign, and let Mr. Godbout try."
+trigger = "NOT = { has_government = democratic }"
+ai_chance = 60
+effect = """
+dsa_que_godbout_takes_office = yes
+custom_effect_tooltip = dsa_que_tt_seats_50
+hidden_effect = { set_variable = { dsa_que_seats = 50 } }
+dsa_que_majority_settled = yes
+"""
+
+[[event.option]]
+name = "Dissolve the House. Let the province sort it out."
+trigger = "has_war = no"
+ai_chance = 35
+effect = """
+custom_effect_tooltip = dsa_que_tt_election
+add_stability = -0.05
+add_political_power = -50
+hidden_effect = {
+	clr_country_flag = dsa_que_house_voting
+	set_country_flag = dsa_que_election_called
+	country_event = { id = dsa_que.11 days = 45 }
+}
+"""
+
+[[event.option]]
+name = "Ask for a recount, and spend the night finding members."
+trigger = "NOT = { has_country_flag = dsa_que_bought_the_night }"
+ai_chance = 5
+effect = """
+custom_effect_tooltip = dsa_que_tt_seats_46
+add_political_power = -75
+add_stability = -0.06
+hidden_effect = {
+	set_country_flag = dsa_que_bought_the_night
+	set_variable = { dsa_que_seats = 46 }
+	clr_country_flag = dsa_que_house_voting
+}
+"""
+
+[[event]]
+n = 11
+title = "The Province Has Voted"
+desc = "The boxes are in, except for one that fell off a boat. In the hotels the losers have stopped shaking hands. In the villages the notary is reading the figures from his gallery, slowly, to people who have already heard them on the radio and would like to hear them again."
+picture = "GFX_report_event_election_vote"
+trigger = "dsa_que_house_open = yes"
+
+[[event.option]]
+name = "The Union nationale, with a clear majority."
+ai_chance = """
+base = 40
+modifier = { factor = 0.6 has_country_flag = dsa_que_un_governs }
+"""
+effect = """
+if = { limit = { NOT = { has_country_flag = dsa_que_un_governs } } dsa_que_duplessis_takes_office = yes }
+custom_effect_tooltip = dsa_que_tt_seats_60
+hidden_effect = { set_variable = { dsa_que_seats = 60 } }
+dsa_que_majority_settled = yes
+"""
+
+[[event.option]]
+name = "Mr. Godbout's Liberals, and not by much."
+trigger = "OR = { has_country_flag = dsa_que_liberals_renewed has_country_flag = dsa_que_un_governs }"
+ai_chance = 50
+effect = """
+if = {
+	limit = { NOT = { has_country_leader = { character = dsa_que_adelard_godbout } } }
+	dsa_que_godbout_takes_office = yes
+}
+custom_effect_tooltip = dsa_que_tt_seats_52
+hidden_effect = { set_variable = { dsa_que_seats = 52 } }
+dsa_que_majority_settled = yes
+"""
+
+[[event.option]]
+name = "Mr. Gouin's list. He looks as surprised as anyone."
+trigger = "OR = { has_country_flag = dsa_que_gouin_leads has_country_flag = dsa_que_gouin_governs }"
+ai_chance = 40
+effect = """
+if = { limit = { NOT = { has_country_flag = dsa_que_gouin_governs } } dsa_que_gouin_takes_office = yes }
+custom_effect_tooltip = dsa_que_tt_seats_52
+hidden_effect = { set_variable = { dsa_que_seats = 52 } }
+dsa_que_majority_settled = yes
+"""
+
+[[event.option]]
+name = "The convention's own candidates, from every county."
+trigger = "has_country_flag = dsa_que_laurentie"
+ai_chance = 100
+effect = """
+custom_effect_tooltip = dsa_que_tt_seats_54
+hidden_effect = { set_variable = { dsa_que_seats = 54 } }
+dsa_que_majority_settled = yes
+"""
+
+[[event]]
+n = 12
+title = "The Women at the Door"
+desc = "It is spring, and the delegation has come up on the morning train again. Idola Saint-Jean has the bill in her bag, and Thérèse Casgrain has the names of the members who promised to vote for it last year. The members have found that they are needed in their ridings. It is the only parliament in the country that these women may not vote for."
+picture = "GFX_report_event_gathering_protest"
+trigger = "NOT = { has_country_flag = dsa_que_women_vote } NOT = { has_government = fascism }"
+
+[[event.option]]
+name = "Pass the bill."
+ai_chance = """
+base = 2
+modifier = { factor = 0 dsa_que_knife_edge = yes }
+modifier = { factor = 60 date > 1940.1.1 has_government = democratic }
+modifier = { factor = 40 has_government = communism }
+"""
+effect = """
+add_ideas = dsa_que_women_vote_spirit
+hidden_effect = { set_country_flag = dsa_que_women_vote }
+dsa_que_lose_four = yes
+add_political_power = -50
+"""
+
+[[event.option]]
+name = "Vote on it, and lose, and say that it was close."
+ai_chance = 40
+effect = """
+dsa_que_lose_one = yes
+add_stability = 0.02
+hidden_effect = {
+	set_country_flag = dsa_que_delegation_heard
+	country_event = { id = dsa_que.12 days = 365 }
+}
+"""
+
+[[event.option]]
+name = "The premier is at lunch. The premier will be at lunch all week."
+ai_chance = 58
+effect = """
+add_stability = -0.02
+add_political_power = 15
+hidden_effect = { country_event = { id = dsa_que.12 days = 365 } }
+"""
+
+[[event]]
+n = 13
+title = "The Dentist Leaves"
+desc = "Dr. Philippe Hamel joined this party to break the power companies, and has now watched it have dinner with them. He has crossed the floor with Mr. Grégoire and a few others and a file eleven inches thick. They are calling themselves the Parti national. The premier wished them well and had their telephones disconnected by six."
+picture = "GFX_report_event_generic_parliament"
+trigger = "has_country_flag = dsa_que_programme_dropped has_government = neutrality"
+
+[[event.option]]
+name = "Let them go. The majority can stand it."
+ai_chance = 85
+effect = """
+dsa_que_lose_four = yes
+add_stability = 0.02
+"""
+
+[[event.option]]
+name = "Read the file."
+ai_chance = 15
+effect = """
+add_political_power = -75
+dsa_que_lose_two = yes
+hidden_effect = { clr_country_flag = dsa_que_programme_dropped }
+add_popularity = { ideology = democratic popularity = 0.05 }
+"""
+
+[[event]]
+n = 14
+title = "One Sentence"
+desc = "The abbé Lionel Groulx, priest and historian, has told a congress on the French language that we shall have our French state. It was on every front page by morning. Half the province applauded and the other half wrote to the bishop. He has since explained that he meant a French state inside Confederation. It was then pointed out to him that Confederation is suspended."
+picture = "GFX_report_event_generic_rally"
+trigger = "NOT = { has_government = communism }"
+
+[[event.option]]
+name = "Applaud, and do not ask what he meant."
+ai_chance = 45
+effect = """
+add_war_support = 0.04
+add_stability = -0.02
+if = { limit = { is_subject_of = CAN } dsa_ca_lower_standing = yes }
+"""
+
+[[event.option]]
+name = "Agree with the explanation."
+ai_chance = 45
+effect = """
+add_stability = 0.02
+add_political_power = -15
+"""
+
+[[event.option]]
+name = "Ask what happens to the French Canadians outside it."
+ai_chance = 10
+effect = """
+add_political_power = 25
+add_war_support = -0.02
+"""
+
+[[event]]
+n = 20
+title = "The Interns"
+desc = "A hospital has given a post to a young Jewish doctor, who had the best marks in the class. The other interns have put down their stethoscopes and will not pick them up until he leaves. The board would like the province to say something. It would like the province to say that this is regrettable, and that the doctor might be happier elsewhere. He has gone on doing his rounds, alone, for thirty hours."
+picture = "GFX_report_event_generic_strike"
+
+[[event.option]]
+name = "He stays. Any intern who is not at work by Monday is not an intern."
+ai_chance = 45
+effect = """
+add_political_power = -40
+dsa_que_lose_one = yes
+add_stability = 0.02
+add_tech_bonus = { name = dsa_que_the_interns bonus = 0.5 uses = 1 category = support_tech }
+"""
+
+[[event.option]]
+name = "It is a matter for the hospital."
+ai_chance = 45
+effect = """
+add_stability = -0.03
+add_political_power = 15
+"""
+
+[[event.option]]
+name = "Ask him to resign, for the sake of the patients."
+ai_chance = 10
+effect = """
+add_stability = -0.05
+add_popularity = { ideology = fascism popularity = 0.05 }
+add_timed_idea = { idea = dsa_que_empty_ward_spirit days = 730 }
+"""
+
+[[event]]
+n = 21
+title = "A Letter From Lowell"
+desc = "It is four pages, in a schoolteacher's French, signed by a parish priest and four hundred heads of families. The mill has closed. Some of them were born in Beauce and some have never seen it, and they would like to come home, if that is still the word. They can weave, drive, cook, keep accounts and mend a loom. They ask us not to pay the fare, only to say that there is something at the other end of it."
+picture = "GFX_report_event_generic_train"
+
+[[event.option]]
+name = "There is land in the north, and we will help to clear it."
+ai_chance = 40
+effect = """
+add_manpower = 3000
+add_political_power = -25
+dsa_ca_strengthen_primary = yes
+"""
+
+[[event.option]]
+name = "There is work in the mills here, on the second shift."
+ai_chance = 40
+effect = """
+add_manpower = 3000
+add_stability = -0.02
+add_popularity = { ideology = communism popularity = 0.02 }
+dsa_ca_strengthen_works = yes
+"""
+
+[[event.option]]
+name = "Write back that there is nothing. It is true."
+ai_chance = 20
+effect = """
+add_stability = -0.03
+add_cic = 300
+"""
+
+# --------------------------------------------------------------------------- Laurentie ----
+
+[[event]]
+n = 30
+title = "Oui ou Non"
+desc = "They voted in church halls, in schools, and in a dining car stopped at Rivière-du-Loup. Women voted for the first time in a provincial matter, and stood in line longest. The count is still going on. Whatever it says, the neighbors who voted the other way will be at the same Mass, or the same synagogue, or the same streetcar stop on Monday."
+picture = "GFX_report_event_election_vote"
+
+[[event.option]]
+name = "Yes, by four points, and with Montreal."
+trigger = "has_country_flag = dsa_que_everyone_was_asked"
+ai_chance = 70
+effect = """
+dsa_que_leave_confederation = yes
+add_stability = 0.03
+"""
+
+[[event.option]]
+name = "Yes, by a hair, and without Montreal."
+trigger = "NOT = { has_country_flag = dsa_que_everyone_was_asked }"
+ai_chance = 55
+effect = """
+dsa_que_leave_confederation = yes
+add_stability = -0.10
+hidden_effect = { set_country_flag = dsa_que_montreal_aggrieved }
+"""
+
+[[event.option]]
+name = "No."
+ai_chance = 40
+effect = """
+add_stability = 0.03
+add_political_power = -50
+add_war_support = -0.05
+hidden_effect = { country_event = { id = dsa_que.31 days = 720 } }
+"""
+
+[[event]]
+n = 31
+title = "The Question Again"
+desc = "It has been two years since the province voted no. Nobody has taken down all the posters. Confederation is where it was, which is nowhere in particular, and the people who lost would like to know whether anybody has changed his mind."
+picture = "GFX_report_event_generic_rally"
+trigger = "is_subject_of = CAN OR = { has_government = democratic has_government = neutrality }"
+
+[[event.option]]
+name = "Ask it again."
+ai_chance = 30
+effect = """
+add_political_power = -75
+add_stability = -0.05
+custom_effect_tooltip = dsa_que_tt_vote_everyone
+hidden_effect = { country_event = { id = dsa_que.30 days = 30 } }
+"""
+
+[[event.option]]
+name = "It was answered."
+ai_chance = 70
+effect = "add_stability = 0.03"
+
+# --------------------------------------------------------------------------- Labrador ----
+
+[[event]]
+n = 40
+title = "[FROM.GetNameDefCap] Would Like to Buy Labrador"
+desc = "The letter is courteous, and mentions the year 1925, when we were the ones asking. The price would clear a good part of our debt. In return Quebec would have the whole of the interior and the coast, down to the last cod. Some thousands of people live there: trappers, fishing families, and those who were there before either. Nobody has asked them. The letter does not suggest it."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "Sell. The creditors can count better than we can."
+trigger = "FROM = { exists = yes } owns_state = 332"
+ai_chance = 15
+effect = """
+add_cic = 4000
+add_political_power = 75
+add_stability = -0.10
+FROM = {
+	transfer_state = 332
+	332 = { add_core_of = FROM }
+	country_event = { id = dsa_que.41 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "Refuse, but talk about a railway to the coast."
+ai_chance = 50
+effect = """
+add_political_power = 25
+FROM = { country_event = { id = dsa_que.42 days = 1 } }
+"""
+
+[[event.option]]
+name = "Refuse, and ask the people of Labrador to send somebody to say so."
+ai_chance = 35
+effect = """
+add_stability = 0.03
+add_opinion_modifier = { target = FROM modifier = dsa_que_labrador_pressed }
+FROM = { country_event = { id = dsa_que.42 days = 1 } }
+"""
+
+[[event]]
+n = 41
+title = "Labrador Is Ours"
+desc = "The deed came by registered mail. The map in every classroom will have to be repainted, and the schools have been waiting since 1927 to do it. A survey party sent to look at the purchase met a trapper on the third day, who asked them who they were, and then who had sold it."
+picture = "GFX_report_event_generic_sign_treaty2"
+
+[[event.option]]
+name = "Send him a proper answer, and a magistrate who listens."
+ai_chance = 60
+effect = """
+add_ideas = dsa_que_labrador_debt_spirit
+add_political_power = -25
+add_war_support = 0.03
+hidden_effect = { set_country_flag = dsa_que_labrador_bought }
+"""
+
+[[event.option]]
+name = "Send him a map."
+ai_chance = 40
+effect = """
+add_ideas = dsa_que_labrador_debt_spirit
+add_stability = -0.05
+add_political_power = 25
+hidden_effect = { set_country_flag = dsa_que_labrador_bought }
+"""
+
+[[event]]
+n = 42
+title = "Labrador Is Not for Sale"
+desc = "The reply from St. John's thanks us for our interest, and says that Labrador is where the Privy Council left it. The clerk who opened it notes that they used our own envelope, turned inside out."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Then we will accept the line."
+ai_chance = 60
+effect = """
+add_stability = -0.02
+add_ideas = dsa_que_labrador_settled_spirit
+hidden_effect = { set_country_flag = dsa_que_labrador_line_accepted }
+"""
+
+[[event.option]]
+name = "Leave it colored blue on our maps."
+ai_chance = 40
+effect = """
+add_war_support = 0.03
+FROM = { add_opinion_modifier = { target = ROOT modifier = dsa_que_labrador_pressed } }
+"""
+
+# --------------------------------------------------------------------- the dam at Magog ----
+
+[[event]]
+n = 50
+title = "A Letter About the Lake"
+desc = "Lake Memphremagog is partly ours, and the dam that sets its level is entirely Quebec's. It belongs to a textile company, which likes the water high. Our farmers at Newport like it out of their hay. Washington and Ottawa agreed on the levels in November 1935, and then one of them stopped answering. [FROM.GetNameDefCap] now offers us a gauge, a telephone and half the say."
+picture = "GFX_report_event_generic_handshake"
+
+[[event.option]]
+name = "Accept, and send a man who can read a gauge."
+trigger = "FROM = { exists = yes }"
+ai_chance = 75
+effect = """
+add_stability = 0.02
+add_opinion_modifier = { target = FROM modifier = dsa_que_a_fair_dam }
+FROM = { country_event = { id = dsa_que.51 days = 1 } }
+"""
+
+[[event.option]]
+name = "Half the say is not enough. We want the gates open by June."
+ai_chance = 25
+effect = """
+add_political_power = 25
+FROM = { country_event = { id = dsa_que.52 days = 1 } }
+"""
+
+[[event]]
+n = 51
+title = "The Gauge at Newport"
+desc = "Vermont has agreed. There are now two gauges on Lake Memphremagog, one at each end, and two men who telephone each other every Friday to read them out. They disagree by half an inch. Dominion Textile has asked who is paying for the water it is no longer allowed to keep."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "The company is. It has been warned."
+ai_chance = 50
+effect = """
+add_opinion_modifier = { target = FROM modifier = dsa_que_a_fair_dam }
+dsa_que_lose_one = yes
+add_stability = 0.02
+hidden_effect = { set_country_flag = dsa_que_lake_settled }
+"""
+
+[[event.option]]
+name = "We are, this once."
+ai_chance = 50
+effect = """
+add_opinion_modifier = { target = FROM modifier = dsa_que_a_fair_dam }
+add_political_power = -40
+hidden_effect = { set_country_flag = dsa_que_lake_settled }
+"""
+
+[[event]]
+n = 52
+title = "Vermont Wants the Gates Open"
+desc = "The answer from Montpelier is short, and has a photograph of a cow standing in the lake. It wants the gates open by June. The mill at Magog employs a large part of Magog, and says that it will close if they are."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Open them."
+ai_chance = 35
+effect = """
+add_stability = -0.03
+FROM = { add_opinion_modifier = { target = ROOT modifier = dsa_que_a_fair_dam } }
+hidden_effect = { set_country_flag = dsa_que_lake_settled }
+"""
+
+[[event.option]]
+name = "The gates stay as they are. So does the cow."
+ai_chance = 65
+effect = """
+add_political_power = 25
+FROM = { add_opinion_modifier = { target = ROOT modifier = dsa_que_the_lake_stays_up } }
+"""
+
+# --------------------------------------------------------------------- Ontario's current ----
+
+[[event]]
+n = 53
+title = "[FROM.GetNameDefCap] Offers to Sell Us Electricity"
+desc = "We have been here before. In 1935 this government declared the contracts with the Quebec power companies void, and enjoyed doing it. Since then the factories have gone on wanting current. Quebec now offers the same water at a lower price, and has enclosed a draft of the apology."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "Sign the contract, and lose the apology in the mail."
+trigger = "FROM = { exists = yes }"
+ai_chance = 65
+effect = """
+add_political_power = -25
+add_ideas = dsa_que_current_from_quebec_spirit
+add_opinion_modifier = { target = FROM modifier = dsa_que_power_contracts }
+FROM = { country_event = { id = dsa_que.54 days = 1 } }
+"""
+
+[[event.option]]
+name = "We have rivers of our own."
+ai_chance = 35
+effect = """
+add_political_power = 25
+FROM = { country_event = { id = dsa_que.55 days = 1 } }
+"""
+
+[[event]]
+n = 54
+title = "Ontario Signs"
+desc = "The current began to flow at midnight. There was no apology in the envelope, only a note that said it must have fallen out. The companies would like the money. So would the province, which owns the rivers."
+picture = "GFX_report_event_generic_sign_treaty2"
+
+[[event.option]]
+name = "A royalty on every kilowatt."
+ai_chance = 60
+effect = """
+add_ideas = dsa_que_export_power_spirit
+dsa_que_lose_one = yes
+add_opinion_modifier = { target = FROM modifier = dsa_que_power_contracts }
+hidden_effect = { set_country_flag = dsa_que_contracts_renewed }
+"""
+
+[[event.option]]
+name = "Let the companies have it. They have promised a smelter."
+ai_chance = 40
+effect = """
+add_cic = 1500
+add_political_power = -15
+add_opinion_modifier = { target = FROM modifier = dsa_que_power_contracts }
+hidden_effect = { set_country_flag = dsa_que_contracts_renewed }
+"""
+
+[[event]]
+n = 55
+title = "Ontario Has Rivers of Its Own"
+desc = "The premier of Ontario has replied that he would sooner burn the furniture. The Montreal papers have printed it, with an estimate of how long the furniture would last."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Ask again when it is cold."
+ai_chance = 70
+effect = "add_political_power = 15"
+
+[[event.option]]
+name = "Say in public what a broken contract is worth."
+ai_chance = 30
+effect = """
+add_war_support = 0.02
+FROM = { add_opinion_modifier = { target = ROOT modifier = dsa_que_contracts_void } }
+"""
+
+# ----------------------------------------------------------------------- New York's coal ----
+
+[[event]]
+n = 56
+title = "[FROM.GetNameDefCap] Proposes Coal for Newsprint"
+desc = "Our newspapers are printed on Quebec's trees, and Quebec's furnaces burn coal that comes up through our yards. Until this year nobody had to write that down. Quebec has now done so, on very good paper."
+picture = "GFX_report_event_generic_handshake"
+
+[[event.option]]
+name = "Agree. An editor without paper is a terrible thing."
+trigger = "FROM = { exists = yes }"
+ai_chance = 80
+effect = """
+add_ideas = dsa_que_newsprint_contract_spirit
+add_opinion_modifier = { target = FROM modifier = dsa_que_newsprint_for_coal }
+FROM = { country_event = { id = dsa_que.57 days = 1 } }
+"""
+
+[[event.option]]
+name = "We will buy from Maine."
+ai_chance = 20
+effect = """
+add_political_power = 25
+FROM = { country_event = { id = dsa_que.58 days = 1 } }
+"""
+
+[[event]]
+n = 57
+title = "The Coal Comes Up"
+desc = "The first train was forty cars long, and a man at Rouses Point waved it through without looking up from his newspaper. The newspaper was one of ours, in a manner of speaking."
+picture = "GFX_report_event_generic_train"
+
+[[event.option]]
+name = "Coal for the mills first."
+ai_chance = 50
+effect = """
+add_ideas = dsa_que_coal_contract_spirit
+add_opinion_modifier = { target = FROM modifier = dsa_que_newsprint_for_coal }
+"""
+
+[[event.option]]
+name = "Coal for the houses first."
+ai_chance = 50
+effect = """
+add_stability = 0.05
+add_opinion_modifier = { target = FROM modifier = dsa_que_newsprint_for_coal }
+"""
+
+[[event]]
+n = 58
+title = "New York Will Buy From Maine"
+desc = "Albany has declined, in a letter typed on our paper."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Ask Nova Scotia about coal."
+effect = "add_political_power = 25"
+
+# --------------------------------------------------------------------------- the pulpit ----
+
+[[event]]
+n = 60
+title = "The Bells"
+desc = "The council had forgotten about the bells. They began at one end of the river at six in the morning, and by noon they were ringing in every parish from Hull to the Gaspé. Men have come out of the fields with scythes and hunting rifles, and stand in the church doors. They have not fired. Half of the militia sent to disperse them were baptized inside."
+picture = "GFX_report_event_generic_riot"
+trigger = "has_idea = dsa_que_war_on_the_pulpit_spirit"
+
+[[event.option]]
+name = "Give back the keys, and say why."
+ai_chance = 80
+effect = """
+remove_ideas = dsa_que_war_on_the_pulpit_spirit
+add_political_power = -100
+add_popularity = { ideology = communism popularity = -0.10 }
+"""
+
+[[event.option]]
+name = "Clear the doors."
+ai_chance = 20
+effect = """
+add_stability = -0.15
+add_war_support = -0.10
+add_manpower = -4000
+add_popularity = { ideology = communism popularity = -0.20 }
+"""

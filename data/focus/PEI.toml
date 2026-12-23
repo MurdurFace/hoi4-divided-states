@@ -1,0 +1,1118 @@
+# The Prince Edward Island focus tree. Design, sources and layout: docs/design/PEI_tree.md, citing docs/research/ca/prince_edward_island.md.
+# Rules: docs/standards.md. The shared economy, militia and Ottawa branches come from data/focus/canada.toml.
+# The Island is one province with four building slots, so every factory here brings its own slot.
+
+[tree]
+layout = "stacked"   # placed by tools/focus_layout.py: x here only orders the focuses
+id = "dsa_pei_tree"
+tag = "PEI"
+initial = "dsa_pei_thirty_seats_of_thirty"
+hide = [
+	"dsa_ca_branch_plants",   # there are none (takes A Provincial Arsenal and Tools of Our Own with it)
+]
+
+[[include]]
+root = "dsa_ca_the_provincial_books"
+dx = 40
+
+[[include]]
+root = "dsa_ca_the_military_district"
+dx = 60
+
+[[include]]
+root = "dsa_ca_the_ottawa_question"
+dx = 80
+
+[opinion]
+dsa_pei_ferry_deal = 20
+dsa_pei_ferry_quarrel = -20
+dsa_pei_seed_deal = 20
+dsa_pei_conference = 20
+dsa_pei_friend = 15
+dsa_pei_rum = -10
+
+[loc]
+dsa_pei_ferry_deal = "The boat runs"
+dsa_pei_ferry_quarrel = "The Tormentine dues"
+dsa_pei_seed_deal = "Certified seed"
+dsa_pei_conference = "A conference at Charlottetown"
+dsa_pei_friend = "A friend of everybody"
+dsa_pei_rum = "Looks the other way"
+dsa_pei_tt_more_hands = "§G300§! more §Ypairs of hands§! are free."
+dsa_pei_tt_fewer_hands = "§R300§! §Ypairs of hands§! are taken up for good."
+dsa_pei_tt_have_hands = "At least §Y300§! §Ypairs of hands§! are free."
+dsa_pei_tt_unopposed_up = "Another law goes through with §Rnobody against it§!."
+dsa_pei_tt_unopposed_down = "Somebody §Gsays no§!. The count of unopposed laws falls by §G20§!."
+dsa_pei_tt_ask_nbr = "New Brunswick decides what to say."
+dsa_pei_tt_ask_mas = "Massachusetts decides whether to buy."
+dsa_pei_tt_ask_neighbors = "Nova Scotia and New Brunswick each decide whether to come."
+dsa_pei_tt_ask_guarantee = "London and Ottawa each decide whether to promise."
+dsa_pei_tt_plebiscite = "The Island §Yvotes§! on drink."
+dsa_pei_tt_lasting = "§RNo focus removes this spirit.§!"
+dsa_pei_tt_stay = "Fewer young people leave each month."
+
+# ---- Thirty Seats of Thirty: politics ----
+
+[[focus]]
+id = "dsa_pei_thirty_seats_of_thirty"
+name = "Thirty Seats of Thirty"
+desc = "In July the Liberals won every seat in the House. Two voters in five had asked for something else, and got nothing. The first session lasted one day. The Speaker has a bell for keeping order, and has put it away in a drawer."
+icon = "GFX_focus_AFG_revive_the_1923_constitution"
+x = 13
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 75
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_pei_a_lawyer_of_forty"
+name = "A Lawyer of Forty"
+desc = "Thane Campbell of Summerside was a Rhodes Scholar and Attorney General, and now has to be premier. He is careful with money, his own and other people's. He has asked the members to sit on both sides of the House, so that he has someone to look at."
+icon = "GFX_focus_ARG_defense_and_democracy"
+x = 4
+y = 1
+cost = 7
+requires = ["dsa_pei_thirty_seats_of_thirty"]
+exclusive = ["dsa_pei_farmer_jones", "dsa_pei_a_quiet_word", "dsa_pei_the_league_meets_again"]
+filters = ["POLITICAL"]
+available = "OR = { has_government = democratic democratic > 0.20 }"
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = democratic }
+modifier = { factor = 3 democratic > 0.30 }
+"""
+reward = """
+add_popularity = { ideology = democratic popularity = 0.03 }
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_pei_an_opposition_of_our_own"
+name = "An Opposition of Our Own"
+desc = "Six Liberals are asked to move across the floor and disagree. They were shy about it to begin with. By the second week they had found four mistakes in the road bill, and one of them had to be asked to stop."
+icon = "GFX_focus_generic_election"
+x = 2
+y = 2
+cost = 7
+requires = ["dsa_pei_a_lawyer_of_forty"]
+exclusive = ["dsa_pei_all_in_favor"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+if = { limit = { has_idea = dsa_pei_clean_sweep_spirit } remove_ideas = dsa_pei_clean_sweep_spirit }
+add_ideas = dsa_pei_loyal_opposition_spirit
+dsa_pei_somebody_says_no = yes
+"""
+
+[[focus]]
+id = "dsa_pei_all_in_favor"
+name = "All in Favor"
+desc = "The whole program went through between lunch and the four o'clock train. Nobody read it aloud, because nobody asked. It is a wonderful way to govern, and the Clerk has begun to look worried."
+icon = "GFX_focus_generic_vote"
+x = 6
+y = 2
+cost = 7
+requires = ["dsa_pei_a_lawyer_of_forty"]
+exclusive = ["dsa_pei_an_opposition_of_our_own"]
+filters = ["POLITICAL"]
+ai = 3
+reward = """
+add_political_power = 150
+dsa_pei_nobody_says_no = yes
+dsa_pei_nobody_says_no = yes
+"""
+
+[[focus]]
+id = "dsa_pei_the_first_public_service_act"
+name = "The First Public Service Act"
+desc = "Until now a change of government changed the postmaster, the road boss and the man who lit the stove. From today you pass an examination. The man who lit the stove got the highest mark."
+icon = "GFX_focus_generic_commission"
+x = 4
+y = 3
+requires_any = ["dsa_pei_an_opposition_of_our_own", "dsa_pei_all_in_favor"]
+filters = ["POLITICAL"]
+ai = 6
+reward = "add_ideas = dsa_pei_public_service_spirit"
+
+[[focus]]
+id = "dsa_pei_balance_the_books"
+name = "Balance the Books"
+desc = "The debt is small and the budget is in the red. The premier has found the savings himself, with a pencil, going home on the train. Some of them were coal for the schools."
+icon = "GFX_focus_CHL_strengthen_the_central_bank"
+x = 2
+y = 4
+requires = ["dsa_pei_the_first_public_service_act"]
+exclusive = ["dsa_pei_a_sanatorium_bed"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+add_ideas = dsa_pei_tight_budget_spirit
+add_cic = 300
+add_stability = -0.02
+"""
+
+[[focus]]
+id = "dsa_pei_a_sanatorium_bed"
+name = "A Sanatorium Bed"
+desc = "Tuberculosis is common here, and there is no money for it. It takes one person in a house and then waits. Pay for the beds. Each one that empties the right way is a pair of hands, and also somebody's sister."
+icon = "GFX_focus_generic_welfare"
+x = 6
+y = 4
+requires = ["dsa_pei_the_first_public_service_act"]
+exclusive = ["dsa_pei_balance_the_books"]
+filters = ["STABILITY", "MANPOWER"]
+ai = 5
+reward = """
+add_political_power = -50
+add_stability = 0.04
+dsa_pei_more_hands = yes
+add_ideas = dsa_pei_sanatorium_spirit
+"""
+
+[[focus]]
+id = "dsa_pei_whose_police"
+name = "Whose Police?"
+desc = "The Mounted Police have done our policing since 1932, on contract to a Dominion that is not answering letters. There is a corporal in every town, and nobody to pay him. He has been asked to choose, and has asked whether he can keep the horse."
+icon = "GFX_goal_generic_position_armies"
+x = 4
+y = 5
+requires_any = ["dsa_pei_balance_the_books", "dsa_pei_a_sanatorium_bed"]
+filters = ["POLITICAL", "ARMY_XP"]
+ai = 5
+reward = """
+army_experience = 5
+add_stability = 0.03
+dsa_ca_strengthen_militia = yes
+"""
+
+[[focus]]
+id = "dsa_pei_farmer_jones"
+name = "Farmer Jones"
+desc = "Walter Jones of Pownal wrote the book on raising foxes and won the medal for the best farm on the Island. He sits in the House as a Liberal and thinks it a poor use of daylight. The country is a farm of more than a million acres, and his friends say that nobody is running it."
+icon = "GFX_focus_generic_farmland"
+x = 11
+y = 1
+cost = 7
+requires = ["dsa_pei_thirty_seats_of_thirty"]
+exclusive = ["dsa_pei_a_lawyer_of_forty", "dsa_pei_a_quiet_word", "dsa_pei_the_league_meets_again"]
+filters = ["POLITICAL"]
+available = "OR = { has_government = neutrality has_stability < 0.40 date > 1937.6.1 }"
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = neutrality }
+modifier = { factor = 3 neutrality > 0.30 }
+"""
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.20 }
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_pei_the_farm_interest_ministry"
+name = "The Farm Interest Ministry"
+desc = "There are five ministers, all farmers, and they meet at six in the morning. The agenda is seed, freight, feed and prices. Two lawyers who asked to attend were each given a fork."
+icon = "GFX_focus_generic_agricultural_subsidies"
+x = 11
+y = 2
+cost = 7
+requires = ["dsa_pei_farmer_jones"]
+filters = ["POLITICAL"]
+available = "OR = { has_government = neutrality neutrality > 0.25 }"
+ai = 6
+reward = """
+set_politics = { ruling_party = neutrality elections_allowed = no }
+dsa_pei_j_walter_jones_arrives = yes
+promote_character = dsa_pei_j_walter_jones
+add_ideas = dsa_pei_farm_ministry_spirit
+if = { limit = { has_idea = dsa_pei_clean_sweep_spirit } remove_ideas = dsa_pei_clean_sweep_spirit }
+"""
+
+[[focus]]
+id = "dsa_pei_the_best_bull_on_the_island"
+name = "The Best Bull on the Island"
+desc = "The ministry has bought a bull. It goes from farm to farm on a truck, by timetable, and has met more voters than the premier. The milk will be better in three years. He is a patient man, about cattle."
+icon = "GFX_goal_generic_consumer_goods"
+x = 9
+y = 3
+requires = ["dsa_pei_the_farm_interest_ministry"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+dsa_ca_strengthen_primary = yes
+add_cic = 300
+"""
+
+[[focus]]
+id = "dsa_pei_no_strike_at_the_packers"
+name = "No Strike at the Packers"
+desc = "The meat packers want more pay, and the hogs will not wait. The premier takes over the plant, and lets it be known that a union with a head office on the mainland is no union here. The hogs go out on time. A good many men will not say good morning to him again."
+icon = "GFX_focus_generic_sympathetic_judges"
+x = 13
+y = 3
+requires = ["dsa_pei_the_farm_interest_ministry"]
+exclusive = ["dsa_pei_a_share_for_the_packers"]
+filters = ["INDUSTRY"]
+ai = 3
+reward = """
+add_cic = 400
+add_stability = -0.06
+add_popularity = { ideology = communism popularity = 0.03 }
+"""
+
+[[focus]]
+id = "dsa_pei_a_share_for_the_packers"
+name = "A Share for the Packers"
+desc = "The farmers own the plant and the packers know how it works. He does not like unions, and said so for half an hour. Then he did the sum on the back of a feed bill, and it came out in their favor."
+icon = "GFX_focus_NOR_a_resurgent_labor_movement"
+x = 10
+y = 4
+requires = ["dsa_pei_the_farm_interest_ministry"]
+exclusive = ["dsa_pei_no_strike_at_the_packers"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 4
+reward = """
+add_stability = 0.04
+add_political_power = -25
+add_ideas = dsa_pei_packers_share_spirit
+"""
+
+[[focus]]
+id = "dsa_pei_home_before_dark"
+name = "Home Before Dark"
+desc = "He never meant to stay. The books are in order, the seed is in the ground and there is an election on Tuesday. He may stand in it. He has not decided, and it depends on the hay."
+icon = "GFX_goal_generic_national_unity"
+x = 11
+y = 5
+requires_any = ["dsa_pei_no_strike_at_the_packers", "dsa_pei_a_share_for_the_packers"]
+filters = ["POLITICAL"]
+available = "date > 1938.1.1"
+ai = 8
+reward = """
+if = { limit = { has_idea = dsa_pei_farm_ministry_spirit } remove_ideas = dsa_pei_farm_ministry_spirit }
+set_politics = { ruling_party = neutrality elections_allowed = yes }
+add_stability = 0.05
+add_popularity = { ideology = democratic popularity = 0.10 }
+"""
+
+[[focus]]
+id = "dsa_pei_a_quiet_word"
+name = "A Quiet Word"
+desc = "Someone has had a quiet word with the editor, and someone else with the druggist. It is only a suggestion. In a place this size it does not take much. Everybody knows where everybody lives."
+icon = "GFX_focus_generic_conspiracy"
+x = 18
+y = 1
+cost = 7
+requires = ["dsa_pei_thirty_seats_of_thirty"]
+exclusive = ["dsa_pei_a_lawyer_of_forty", "dsa_pei_farmer_jones", "dsa_pei_the_league_meets_again"]
+filters = ["POLITICAL"]
+available = "OR = { has_government = fascism fascism > 0.08 }"
+ai_raw = """
+base = 0
+modifier = { add = 20 has_government = fascism }
+modifier = { add = 3 fascism > 0.30 }
+"""
+reward = """
+add_popularity = { ideology = fascism popularity = 0.15 }
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_pei_the_committee_of_public_order"
+name = "The Committee of Public Order"
+desc = "It meets in Province House, where Canada was first talked about, and has put a man on the door. No names are given out. Everybody knows the names. They are not said, and that is new."
+icon = "GFX_focus_generic_annex_country"
+x = 18
+y = 2
+cost = 7
+requires = ["dsa_pei_a_quiet_word"]
+filters = ["POLITICAL"]
+available = "OR = { has_government = fascism fascism > 0.30 }"
+ai = 5
+reward = """
+set_politics = { ruling_party = fascism elections_allowed = no }
+dsa_pei_committee_of_public_order_arrives = yes
+promote_character = dsa_pei_committee_of_public_order
+add_ideas = dsa_pei_public_order_spirit
+custom_effect_tooltip = dsa_pei_tt_lasting
+"""
+
+[[focus]]
+id = "dsa_pei_everybody_is_known"
+name = "Everybody Is Known"
+desc = "Elsewhere it takes files to do this. Here it takes one woman at the telephone exchange. She was asked to write down who rang whom. She resigned, and so did the next one, and the exchange is now closed."
+icon = "GFX_focus_generic_strike_at_democracy2"
+x = 18
+y = 3
+requires = ["dsa_pei_the_committee_of_public_order"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_political_power = 25
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_pei_the_kitchens_go_quiet"
+name = "The Kitchens Go Quiet"
+desc = "People used to call in without knocking. Now they knock. It is a small sound, and older people say that it is the worst of it."
+icon = "GFX_focus_generic_strike_at_democracy3"
+x = 18
+y = 4
+requires = ["dsa_pei_everybody_is_known"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_stability = -0.05
+army_experience = 5
+"""
+
+[[focus]]
+id = "dsa_pei_the_boat_leaves_full"
+name = "The Boat Leaves Full"
+desc = "The ferry goes over full and comes back empty. The committee has thought of stopping it, and has worked out what the Island would eat by April. So it stands on the dock and takes down names."
+icon = "GFX_focus_generic_immigration"
+x = 18
+y = 5
+requires = ["dsa_pei_the_kitchens_go_quiet"]
+filters = ["POLITICAL", "MANPOWER"]
+ai = 5
+reward = """
+dsa_pei_fewer_hands = yes
+dsa_pei_fewer_hands = yes
+add_manpower = -800
+"""
+
+[[focus]]
+id = "dsa_pei_a_tidy_island"
+name = "A Tidy Island"
+desc = "The hedges are cut and the roads are swept. There is a gun at the harbor mouth, facing in. On the back roads you pass one house in five with boards on the windows, and the committee has ordered that the boards be painted."
+icon = "GFX_goal_generic_fortify_city"
+x = 18
+y = 6
+requires = ["dsa_pei_the_boat_leaves_full"]
+filters = ["POLITICAL", "ARMY_XP"]
+ai = 5
+reward = """
+army_experience = 5
+add_stability = -0.03
+1233 = { add_building_construction = { type = coastal_bunker level = 1 instant_build = yes province = 4360 } }
+"""
+
+[[focus]]
+id = "dsa_pei_the_league_meets_again"
+name = "The League Meets Again"
+desc = "In 1864 the Tenant League swore to pay no more rent to landlords who had never seen the place, and troops were sent. Its grandchildren own their farms and owe the bank instead. Somebody has found the old tin trumpet that used to give warning of the sheriff."
+icon = "GFX_focus_generic_red_flags"
+x = 24
+y = 1
+cost = 7
+requires = ["dsa_pei_thirty_seats_of_thirty"]
+exclusive = ["dsa_pei_a_lawyer_of_forty", "dsa_pei_farmer_jones", "dsa_pei_a_quiet_word"]
+filters = ["POLITICAL"]
+available = "OR = { has_government = communism communism > 0.05 }"
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = communism }
+modifier = { factor = 3 communism > 0.30 }
+"""
+reward = """
+add_popularity = { ideology = communism popularity = 0.15 }
+add_war_support = 0.03
+"""
+
+[[focus]]
+id = "dsa_pei_the_fishermens_and_tenants_league"
+name = "The Fishermen's and Tenants' League"
+desc = "Three hundred people walked into Province House and sat down. There was nobody there to resist them, except the janitor, who asked them to wipe their feet. They did. The League has governed since then, and he still asks."
+icon = "GFX_focus_generic_communist"
+x = 24
+y = 2
+cost = 7
+requires = ["dsa_pei_the_league_meets_again"]
+filters = ["POLITICAL"]
+available = "OR = { has_government = communism communism > 0.30 }"
+ai = 5
+reward = """
+set_politics = { ruling_party = communism elections_allowed = no }
+dsa_pei_tenants_league_arrives = yes
+promote_character = dsa_pei_tenants_league
+if = { limit = { has_idea = dsa_pei_clean_sweep_spirit } remove_ideas = dsa_pei_clean_sweep_spirit }
+add_ideas = dsa_ca_workers_councils_spirit
+add_stability = -0.04
+"""
+
+[[focus]]
+id = "dsa_pei_no_rent_no_interest"
+name = "No Rent, No Interest"
+desc = "Farm debts are frozen for five years. The bank in Halifax calls it theft. It was also called theft in 1875, when the Island made the landlords sell, and nobody has offered them the land back since."
+icon = "GFX_focus_generic_concessions"
+x = 22
+y = 3
+requires = ["dsa_pei_the_fishermens_and_tenants_league"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 5
+reward = """
+add_stability = 0.05
+add_political_power = 25
+add_cic = -200
+"""
+
+[[focus]]
+id = "dsa_pei_the_boats_belong_to_the_crews"
+name = "The Boats Belong to the Crews"
+desc = "So do the traps, the ice and the smell. The dealers have gone over to Shediac and are offering a cent less. It turns out that a lobster does not know who owns the boat."
+icon = "GFX_focus_generic_communist_industry"
+x = 26
+y = 3
+requires = ["dsa_pei_the_fishermens_and_tenants_league"]
+filters = ["INDUSTRY", "NAVY_XP"]
+ai = 5
+reward = """
+add_equipment_to_stockpile = { type = convoy_1 amount = 10 producer = PEI }
+add_stability = 0.02
+dsa_pei_more_hands = yes
+"""
+
+[[focus]]
+id = "dsa_pei_whose_land_was_it"
+name = "Whose Land Was It?"
+desc = "London drew lots for the Island in 1767, and gave it all away in one day. The League has always told this as the story of the farmers. A schoolteacher got up and said that there were people living on the land already, and that they had never been in the story. It was quiet. Then somebody moved that she write it down."
+icon = "GFX_focus_AST_department_of_aboriginal_affairs"
+x = 24
+y = 4
+requires = ["dsa_pei_no_rent_no_interest", "dsa_pei_the_boats_belong_to_the_crews"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 5
+reward = """
+add_stability = 0.03
+add_ideas = dsa_pei_whole_story_spirit
+"""
+
+[[focus]]
+id = "dsa_pei_a_show_of_hands"
+name = "A Show of Hands"
+desc = "Every parish votes in its own hall, with hands up and the lamps lit. It takes all evening. Mainland comrades have pointed out that this is not the usual method. They were asked to put their hands up if they minded."
+icon = "GFX_focus_generic_workers_and_farmers_rise"
+x = 24
+y = 5
+requires = ["dsa_pei_whose_land_was_it"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_war_support = 0.05
+add_political_power = 50
+dsa_pei_somebody_says_no = yes
+"""
+
+# ---- Potatoes, pelts and lobster ----
+
+[[focus]]
+id = "dsa_pei_potatoes_pelts_and_lobster"
+name = "Potatoes, Pelts and Lobster"
+desc = "Those are the things that we make. All three were bought by Americans, and the Americans have come apart. Everybody here can eat, which is more than some can say. Hardly anybody has seen a dollar since the fall."
+icon = "GFX_goal_generic_trade"
+x = 45
+y = 0
+cost = 5
+filters = ["INDUSTRY", "INTERNATIONAL_TRADE"]
+ai = 20
+reward = """
+add_cic = 300
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_pei_certified_seed"
+name = "Certified Seed"
+desc = "An Island potato grows up clean, because the winter kills everything that might be wrong with it. Farmers from Maine to Virginia used to plant them. Somebody has to go and find out which of those places still has a customs house, and be polite in it."
+icon = "GFX_focus_generic_agricultural_subsidies"
+x = 41
+y = 1
+requires = ["dsa_pei_potatoes_pelts_and_lobster"]
+filters = ["INDUSTRY", "INTERNATIONAL_TRADE"]
+ai = 8
+reward = """
+custom_effect_tooltip = dsa_pei_tt_ask_mas
+if = { limit = { country_exists = MAS } MAS = { country_event = { id = dsa_pei.23 days = 3 } } }
+dsa_ca_strengthen_primary = yes
+"""
+
+[[focus]]
+id = "dsa_pei_the_starch_works"
+name = "The Starch Works"
+desc = "In 1934 there were so many potatoes that they fetched twenty-six cents a hundredweight. What cannot be eaten can be boiled down for shirts. The first building we have put up in years smells like a wet Monday."
+icon = "GFX_goal_generic_construct_civ_factory"
+x = 40
+y = 2
+requires = ["dsa_pei_certified_seed"]
+filters = ["INDUSTRY"]
+available = "custom_trigger_tooltip = { tooltip = dsa_pei_tt_have_hands dsa_pei_have_hands = yes }"
+ai = 6
+reward = """
+random_owned_controlled_state = {
+	limit = { state = 1233 }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+dsa_pei_fewer_hands = yes
+"""
+
+[[focus]]
+id = "dsa_pei_one_pelt_in_four"
+name = "One Pelt in Four"
+desc = "The Island found out how to raise silver foxes in a pen, and then unwisely told people. If only one pelt in four goes to London the price will hold. This depends on hundreds of ranchers all keeping a secret."
+icon = "GFX_focus_generic_currency_reforms"
+x = 45
+y = 1
+requires = ["dsa_pei_potatoes_pelts_and_lobster"]
+exclusive = ["dsa_pei_pelt_out"]
+filters = ["INDUSTRY"]
+ai = 4
+reward = "add_ideas = dsa_pei_fox_pool_spirit"
+
+[[focus]]
+id = "dsa_pei_pelt_out"
+name = "Pelt Out"
+desc = "Sell the lot now, while a duchess will still wear one. It will be a good winter and then there will be no more foxes. Children have been told not to give them names, and it is too late for that."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 49
+y = 1
+requires = ["dsa_pei_potatoes_pelts_and_lobster"]
+exclusive = ["dsa_pei_one_pelt_in_four"]
+filters = ["INDUSTRY", "MANPOWER"]
+ai = 3
+reward = """
+if = { limit = { has_idea = dsa_pei_silver_fox_spirit } remove_ideas = dsa_pei_silver_fox_spirit }
+add_cic = 1000
+dsa_pei_more_hands = yes
+"""
+
+[[focus]]
+id = "dsa_pei_canneries_at_the_harbor"
+name = "Canneries at the Harbor"
+desc = "A lobster used to be what you had for lunch if your father was poor. Now it goes to Boston in a tin with a picture on it. Two canneries, with steam, and a floor that can be hosed."
+icon = "GFX_goal_generic_construction"
+x = 44
+y = 2
+requires_any = ["dsa_pei_one_pelt_in_four", "dsa_pei_pelt_out"]
+filters = ["INDUSTRY"]
+ai = 6
+reward = """
+random_owned_controlled_state = {
+	limit = { state = 1233 }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+dsa_pei_fewer_hands = yes
+"""
+
+[[focus]]
+id = "dsa_pei_the_summer_people"
+name = "The Summer People"
+desc = "A farm near Cavendish was put into a book about an orphan, and people come from all over to look at it. They ask to see her room. She was made up. They know that, and would like to see it all the same."
+icon = "GFX_focus_generic_immigration"
+x = 49
+y = 2
+requires_any = ["dsa_pei_one_pelt_in_four", "dsa_pei_pelt_out"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 5
+reward = """
+add_ideas = dsa_pei_summer_people_spirit
+add_cic = 300
+"""
+
+[[focus]]
+id = "dsa_pei_a_second_boat"
+name = "A Second Boat"
+desc = "One icebreaking ferry connects us to the world, and New Brunswick owns the wharf at the other end. With a second boat we could land anywhere from Shediac to Pictou. It would cost most of what we have."
+icon = "GFX_goal_generic_construct_naval_dockyard"
+x = 42
+y = 3
+cost = 7
+requires = ["dsa_pei_canneries_at_the_harbor"]
+exclusive = ["dsa_pei_sweeten_tormentine"]
+filters = ["INDUSTRY", "NAVY_XP"]
+ai = 5
+reward = """
+random_owned_controlled_state = {
+	limit = { state = 1233 }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = dockyard level = 1 instant_build = yes }
+}
+add_ideas = dsa_pei_second_boat_spirit
+add_cic = -300
+add_equipment_to_stockpile = { type = convoy_1 amount = 10 producer = PEI }
+"""
+
+[[focus]]
+id = "dsa_pei_sweeten_tormentine"
+name = "Sweeten Tormentine"
+desc = "It would be cheaper to be nice to New Brunswick. Pay the dues, send a crate of lobster at Christmas and never mention the railway in front of them."
+icon = "GFX_focus_generic_treaty"
+x = 46
+y = 3
+requires = ["dsa_pei_canneries_at_the_harbor"]
+exclusive = ["dsa_pei_a_second_boat"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 4
+reward = """
+custom_effect_tooltip = dsa_pei_tt_ask_nbr
+if = { limit = { country_exists = NBR } NBR = { country_event = { id = dsa_pei.20 days = 3 } } }
+add_political_power = -25
+"""
+
+[[focus]]
+id = "dsa_pei_look_the_other_way"
+name = "Look the Other Way"
+desc = "The Island has been dry since 1901. On a clear night you can see the schooners waiting outside the limit, with all their lamps lit, like a town. A small charge on what is not there would pay for a school a year."
+icon = "GFX_focus_generic_self_management"
+x = 50
+y = 3
+requires = ["dsa_pei_the_summer_people"]
+exclusive = ["dsa_pei_seize_every_keg"]
+filters = ["INDUSTRY"]
+ai = 3
+reward = """
+add_ideas = dsa_pei_wet_shore_spirit
+if = { limit = { country_exists = CAN } CAN = { add_opinion_modifier = { target = ROOT modifier = dsa_pei_rum } } }
+add_stability = -0.02
+"""
+
+[[focus]]
+id = "dsa_pei_seize_every_keg"
+name = "Seize Every Keg"
+desc = "A good many women have voted for this law at every chance they were given, and they had their reasons, and some of those had come home on Saturday nights. Give the law a fast boat. It should be painted gray, and nobody's cousin should be on it."
+icon = "GFX_goal_generic_navy_anti_submarine"
+x = 54
+y = 3
+requires = ["dsa_pei_the_summer_people"]
+exclusive = ["dsa_pei_look_the_other_way"]
+filters = ["NAVY_XP", "STABILITY"]
+ai = 3
+reward = """
+add_ideas = dsa_pei_dry_island_spirit
+navy_experience = 10
+add_stability = 0.02
+"""
+
+[[focus]]
+id = "dsa_pei_one_more_plebiscite"
+name = "One More Plebiscite"
+desc = "The last vote kept the Island dry, by about as many people as fit in a church. Both sides have been waiting for the next one ever since, in the same pews. Ask again."
+icon = "GFX_focus_generic_vote"
+x = 52
+y = 4
+requires_any = ["dsa_pei_look_the_other_way", "dsa_pei_seize_every_keg"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 4
+reward = """
+custom_effect_tooltip = dsa_pei_tt_plebiscite
+country_event = { id = dsa_pei.35 days = 5 }
+"""
+
+[[focus]]
+id = "dsa_pei_the_experimental_farm"
+name = "The Experimental Farm"
+desc = "They have forty kinds of potato in forty rows, and a man who can tell them apart in the dark. He is working on one that the blight does not like. The blight has been informed."
+icon = "GFX_goal_generic_scientific_exchange"
+x = 44
+y = 4
+requires_any = ["dsa_pei_a_second_boat", "dsa_pei_sweeten_tormentine"]
+filters = ["RESEARCH"]
+ai = 5
+reward = """
+add_tech_bonus = { name = dsa_pei_the_experimental_farm bonus = 1.0 uses = 1 category = industry }
+dsa_ca_strengthen_primary = yes
+"""
+
+[[focus]]
+id = "dsa_pei_fox_wire_and_radio_masts"
+name = "Fox Wire and Radio Masts"
+desc = "There are hundreds of miles of good wire around pens with nothing in them, and Charlottetown had one of the first radio stations in this part of the world. A young man at the college says that these two facts are connected."
+icon = "GFX_goal_generic_radar"
+x = 48
+y = 4
+requires_any = ["dsa_pei_a_second_boat", "dsa_pei_sweeten_tormentine"]
+filters = ["RESEARCH"]
+ai = 4
+reward = """
+add_tech_bonus = { name = dsa_pei_fox_wire_and_radio_masts bonus = 1.0 uses = 1 category = electronics }
+random_owned_controlled_state = {
+	limit = { state = 1233 }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_pei_lights_on_the_back_roads"
+name = "Lights on the Back Roads"
+desc = "Charlottetown has electric light, and so has Summerside, and between the two it is dark. Run a wire along the railway line. People have been told that it will mean two more hours of work a day, and have asked if it can be sent back."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 46
+y = 5
+requires_any = ["dsa_pei_the_experimental_farm", "dsa_pei_fox_wire_and_radio_masts"]
+filters = ["INDUSTRY"]
+ai = 4
+reward = """
+1233 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+dsa_pei_more_hands = yes
+"""
+
+[[focus]]
+id = "dsa_pei_the_hundred_year_lease"
+name = "The Hundred-Year Lease"
+desc = "A syndicate would like the north shore, for a hotel, on a lease of a century. Half the grandfathers on the Island paid rent to a man they never saw. Offer the syndicate ten years, renewable by the people who live there, and watch its face."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 50
+y = 5
+requires = ["dsa_pei_fox_wire_and_radio_masts"]
+filters = ["INDUSTRY"]
+ai = 3
+reward = """
+add_cic = 600
+add_stability = 0.02
+"""
+
+# ---- Kitchen meetings ----
+
+[[focus]]
+id = "dsa_pei_rustico_remembered"
+name = "Rustico Remembered"
+desc = "In the 1860s Father Belcourt and the Acadian farmers of Rustico opened a bank of their own. It was very small, and it paid what it owed. It was closed by a law made for bigger ones. The building is still there, and it is about the size of a good barn."
+icon = "GFX_focus_CHL_strengthen_the_central_bank"
+x = 66
+y = 0
+cost = 5
+filters = ["INDUSTRY", "STABILITY"]
+ai = 14
+reward = """
+add_political_power = 25
+add_stability = 0.02
+"""
+
+[[focus]]
+id = "dsa_pei_study_clubs"
+name = "Study Clubs"
+desc = "Ten neighbors, one lamp and a pamphlet from Antigonish. By Christmas they know what the dealer pays in Halifax for what he bought from them at the wharf. By spring they have stopped being angry about it, and started to do sums."
+icon = "GFX_focus_generic_self_management"
+x = 64
+y = 1
+requires = ["dsa_pei_rustico_remembered"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 6
+reward = """
+add_ideas = dsa_pei_study_clubs_spirit
+dsa_pei_somebody_says_no = yes
+"""
+
+[[focus]]
+id = "dsa_pei_the_society_of_saint_thomas"
+name = "French at the Kitchen Table"
+desc = "One Islander in nine has French as a mother tongue, and a society of teachers has been paying for lessons out of a collection plate. Mr. Blanchard has a list of schools without a French book. Buy the books. It comes to less than the bull."
+icon = "GFX_focus_ARG_universidad_de_buenos_aires"
+x = 68
+y = 1
+requires = ["dsa_pei_rustico_remembered"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 4
+reward = """
+add_stability = 0.03
+add_political_power = 15
+dsa_pei_more_hands = yes
+"""
+
+[[focus]]
+id = "dsa_pei_a_credit_union_in_every_district"
+name = "A Credit Union in Every District"
+desc = "There will soon be more credit unions here than post offices. The money is kept in a cash box, and the box in a different kitchen every month. Nobody has ever run off with one. There is only the one boat."
+icon = "GFX_goal_generic_consumer_goods"
+x = 64
+y = 2
+requires = ["dsa_pei_study_clubs"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 6
+reward = """
+add_ideas = dsa_pei_credit_unions_spirit
+custom_effect_tooltip = dsa_pei_tt_stay
+"""
+
+[[focus]]
+id = "dsa_pei_fishermen_own_the_cannery"
+name = "Fishermen Own the Cannery"
+desc = "They bought it for less than it was worth from a man who thought that they would be back in a year to sell it to him. That was two years ago. He has asked if there are any shares."
+icon = "GFX_focus_generic_workers"
+x = 62
+y = 3
+requires = ["dsa_pei_a_credit_union_in_every_district"]
+exclusive = ["dsa_pei_the_island_bank"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 4
+reward = """
+add_ideas = dsa_pei_own_cannery_spirit
+random_owned_controlled_state = {
+	limit = { state = 1233 }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_pei_the_island_bank"
+name = "The Island Bank"
+desc = "Put all the cash boxes together and it comes to a bank. It has a counter, a clock and a manager with a tie. The older members come in to look at the money, and count it, and go home again."
+icon = "GFX_goal_generic_trade"
+x = 66
+y = 3
+requires = ["dsa_pei_a_credit_union_in_every_district"]
+exclusive = ["dsa_pei_fishermen_own_the_cannery"]
+filters = ["INDUSTRY"]
+ai = 4
+reward = """
+add_ideas = dsa_pei_island_bank_spirit
+random_owned_controlled_state = {
+	limit = { state = 1233 }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_pei_something_to_stay_for"
+name = "Something to Stay For"
+desc = "For sixty years the Island's best crop has been its children, exported at eighteen. They are asked in a school essay what would keep them here. Most say a job. One says a movie house, and one says, 'if anybody asked.'"
+icon = "GFX_goal_generic_national_unity"
+x = 64
+y = 4
+requires_any = ["dsa_pei_fishermen_own_the_cannery", "dsa_pei_the_island_bank"]
+filters = ["STABILITY", "MANPOWER"]
+ai = 6
+reward = """
+dsa_pei_more_hands = yes
+dsa_pei_more_hands = yes
+custom_effect_tooltip = dsa_pei_tt_stay
+hidden_effect = { set_country_flag = dsa_pei_something_to_stay_for }
+"""
+
+[[focus]]
+id = "dsa_pei_teach_the_mainland"
+name = "Teach the Mainland"
+desc = "Visitors have come from Iowa, Quebec and Denmark to find out how it is done. They are put up in farmhouses and made to dry the dishes. That is how it is done, but they generally ask for something in writing."
+icon = "GFX_goal_generic_propaganda"
+x = 67
+y = 5
+requires = ["dsa_pei_something_to_stay_for"]
+filters = ["POLITICAL", "INTERNATIONAL_TRADE"]
+ai = 4
+reward = """
+add_political_power = 75
+add_stability = 0.02
+if = { limit = { country_exists = NVS } NVS = { add_opinion_modifier = { target = ROOT modifier = dsa_pei_friend } } }
+if = { limit = { country_exists = NBR } NBR = { add_opinion_modifier = { target = ROOT modifier = dsa_pei_friend } } }
+if = { limit = { country_exists = QUE } QUE = { add_opinion_modifier = { target = ROOT modifier = dsa_pei_friend } } }
+if = { limit = { country_exists = MNE } MNE = { add_opinion_modifier = { target = ROOT modifier = dsa_pei_friend } } }
+"""
+
+# ---- The regiment ----
+
+[[focus]]
+id = "dsa_pei_eight_hundred_men"
+name = "Eight Hundred Men"
+desc = "The Highlanders, the Light Horse and the gunners all want the same men, and generally have them. Some hold rank in all three. Put them in one regiment, and find out how many there really are."
+icon = "GFX_goal_generic_allies_build_infantry"
+x = 78
+y = 2
+requires = ["dsa_ca_the_military_district"]
+filters = ["ARMY_XP", "MANPOWER"]
+ai = 5
+reward = """
+army_experience = 15
+dsa_ca_strengthen_militia = yes
+"""
+
+[[focus]]
+id = "dsa_pei_a_name_on_every_rifle"
+name = "A Name on Every Rifle"
+desc = "In this regiment an officer knows every man in his company, and their mothers. It makes him more careful. David Stewart of Georgetown is very young for a battalion, and gets one."
+icon = "GFX_goal_generic_small_arms"
+x = 76
+y = 3
+requires = ["dsa_pei_eight_hundred_men"]
+exclusive = ["dsa_pei_nobody_overseas"]
+filters = ["ARMY_XP"]
+ai = 4
+reward = """
+dsa_pei_j_david_stewart_arrives = yes
+add_ideas = dsa_pei_known_men_spirit
+"""
+
+[[focus]]
+id = "dsa_pei_nobody_overseas"
+name = "Not One Boat Overseas"
+desc = "A city can lose a battalion and still get the harvest in. We could not. The regiment stays on the Island, by law. There was some shame about it at the Legion, and some mothers who did not feel any."
+icon = "GFX_goal_generic_neutrality_focus"
+x = 80
+y = 3
+requires = ["dsa_pei_eight_hundred_men"]
+exclusive = ["dsa_pei_a_name_on_every_rifle"]
+filters = ["ARMY_XP", "MANPOWER"]
+ai = 3
+reward = """
+add_ideas = dsa_pei_nobody_overseas_spirit
+dsa_pei_more_hands = yes
+"""
+
+[[focus]]
+id = "dsa_pei_the_battery_at_the_harbor"
+name = "The Battery at the Harbor"
+desc = "The gunners of Charlottetown were good in the last war, and have the same guns. The harbor is guarded on three sides by sandbars. The bars have sunk more ships than the battery has, and the battery is trying not to take it personally."
+icon = "GFX_goal_generic_fortify_city"
+x = 78
+y = 4
+requires_any = ["dsa_pei_a_name_on_every_rifle", "dsa_pei_nobody_overseas"]
+filters = ["ARMY_XP", "RESEARCH"]
+ai = 4
+reward = """
+1233 = { add_building_construction = { type = coastal_bunker level = 1 instant_build = yes province = 4360 } }
+add_tech_bonus = { name = dsa_pei_the_battery_at_the_harbor bonus = 0.5 uses = 1 category = artillery }
+"""
+
+# ---- Terms of union ----
+
+[[focus]]
+id = "dsa_pei_the_ledger_of_1873"
+name = "The Ledger of 1873"
+desc = "We were the hosts in 1864, and then we stayed out for nine years. A railway nearly ruined us, and Canada paid for it, on terms: the debt, the landlords and a boat all year round. It is written down. We have kept our copy, and theirs seems to have been mislaid."
+icon = "GFX_focus_CHL_endorse_the_constitution"
+x = 94
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 16
+reward = """
+add_political_power = 50
+add_stability = 0.02
+"""
+
+[[focus]]
+id = "dsa_pei_conference_at_charlottetown"
+name = "A Conference at Charlottetown"
+desc = "The same room, the same table, and as far as possible the same chairs. Last time there was a circus in town and nobody was at the wharf to meet the Canadians. This time somebody will be at the wharf."
+icon = "GFX_focus_generic_conference"
+x = 94
+y = 1
+cost = 7
+requires = ["dsa_pei_the_ledger_of_1873"]
+filters = ["POLITICAL", "INTERNATIONAL_TRADE"]
+ai = 6
+reward = """
+custom_effect_tooltip = dsa_pei_tt_ask_neighbors
+if = { limit = { country_exists = NVS } NVS = { country_event = { id = dsa_pei.26 days = 3 } } }
+if = { limit = { country_exists = NBR } NBR = { country_event = { id = dsa_pei.26 days = 3 } } }
+"""
+
+[[focus]]
+id = "dsa_pei_better_terms_or_none"
+name = "Better Terms or None"
+desc = "The Island will come back into Canada on the day that Canada can show the boat, the money and a member of the cabinet who knows where we are. We can wait. We waited nine years the last time, and were asked twice."
+icon = "GFX_focus_generic_treaty"
+x = 91
+y = 2
+requires = ["dsa_pei_conference_at_charlottetown"]
+exclusive = ["dsa_pei_we_did_without_them_before"]
+filters = ["POLITICAL"]
+available = "is_subject_of = CAN"
+ai = 5
+reward = """
+dsa_ca_raise_standing = yes
+custom_effect_tooltip = dsa_ca_tt_terms_easier
+hidden_effect = { set_country_flag = dsa_ca_at_the_table }
+"""
+
+[[focus]]
+id = "dsa_pei_the_boat_in_writing"
+name = "The Boat, in Writing"
+desc = "'Continuous communication,' it says. In practice it meant an iceboat for forty years, with the passengers getting out to push. A clause is added that defines 'continuous.' Another defines 'boat.'"
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 90
+y = 3
+requires = ["dsa_pei_better_terms_or_none"]
+filters = ["INDUSTRY"]
+available = "is_subject_of = CAN"
+ai = 5
+reward = """
+1233 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+add_stability = 0.03
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_pei_union_our_way"
+name = "Maritime Union, Our Way"
+desc = "One vote for each province, and the capital at Charlottetown. It is not what the other two had in mind. We have pointed out that it is the only town none of them is jealous of."
+icon = "GFX_goal_generic_alliance"
+x = 94
+y = 2
+requires = ["dsa_pei_conference_at_charlottetown"]
+filters = ["POLITICAL", "INTERNATIONAL_TRADE"]
+ai = 4
+reward = """
+custom_effect_tooltip = dsa_pei_tt_ask_neighbors
+if = { limit = { country_exists = NVS } NVS = { country_event = { id = dsa_pei.29 days = 3 } } }
+if = { limit = { country_exists = NBR } NBR = { country_event = { id = dsa_pei.29 days = 3 } } }
+"""
+
+[[focus]]
+id = "dsa_pei_a_friend_of_everybody"
+name = "A Friend of Everybody"
+desc = "We cannot defend ourselves against anybody. So the plan is to be the one place that everybody would be embarrassed to see harmed. Write to London and to Ottawa, and ask each of them to promise. Send potatoes."
+icon = "GFX_goal_generic_improve_relations"
+x = 94
+y = 3
+requires = ["dsa_pei_union_our_way"]
+filters = ["POLITICAL", "INTERNATIONAL_TRADE"]
+ai = 5
+reward = """
+custom_effect_tooltip = dsa_pei_tt_ask_guarantee
+if = { limit = { country_exists = ENG } ENG = { country_event = { id = dsa_pei.32 days = 3 } } }
+if = { limit = { country_exists = CAN } CAN = { country_event = { id = dsa_pei.32 days = 3 } } }
+"""
+
+[[focus]]
+id = "dsa_pei_we_did_without_them_before"
+name = "We Did Without Them Before"
+desc = "From 1864 to 1873 the Island ran itself, with its own stamps and a great deal of advice. It went well enough until somebody built a railway. We have the railway now. It is paid for."
+icon = "GFX_focus_generic_self_management"
+x = 97
+y = 2
+requires = ["dsa_pei_conference_at_charlottetown"]
+exclusive = ["dsa_pei_better_terms_or_none"]
+filters = ["POLITICAL"]
+ai = 2
+reward = """
+dsa_ca_lower_standing = yes
+custom_effect_tooltip = dsa_ca_tt_vote_easier
+hidden_effect = { set_country_flag = dsa_ca_ready_to_leave }
+add_war_support = 0.03
+"""
+
+[[focus]]
+id = "dsa_pei_eighty_eight_thousand"
+name = "Eighty-Eight Thousand"
+desc = "It is now very nearly the smallest country on the continent, with one boat, one regiment and a House of thirty. A professor has written to say that it is not possible. He was sent a reply on the new notepaper, and an invitation to come and see."
+icon = "GFX_goal_generic_major_alliance"
+x = 97
+y = 3
+requires = ["dsa_pei_we_did_without_them_before"]
+filters = ["POLITICAL"]
+available = "has_country_flag = dsa_ca_walked_out"
+ai = 5
+reward = """
+add_ideas = dsa_pei_dominion_spirit
+add_stability = 0.05
+dsa_pei_more_hands = yes
+"""

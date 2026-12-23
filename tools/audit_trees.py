@@ -77,8 +77,8 @@ class Game:
             got = [self.test(a, b) for a, b in v]
             return True if True in got else None if None in got else False
         if k == "NOT":
-            got = self.all(v)
-            return None if got is None else not got
+            got = [self.test(a, b) for a, b in v]   # as in the game, true only if nothing inside it is true
+            return False if True in got else None if None in got else True
         if k == "AND":
             return self.all(v)
         if k == "custom_trigger_tooltip":
