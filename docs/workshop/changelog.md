@@ -15,6 +15,8 @@ Paste the newest entry into the Workshop change notes box when uploading.
   pay relief rates, or, in some places, pay nothing and be asked about it later.
 - Every general and admiral now has a portrait on every screen.
 - Requirements for decisions, focuses and advisors are written in plain words, with the number you need and the number you have.
+- The biggest events in North America now make World News: the fall of a large state, a federation, a province leaving Canada, a
+  dictatorship in New York. Smaller ones do not.
 
 ## 1.2.0 - Canada
 
