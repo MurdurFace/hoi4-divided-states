@@ -1,6 +1,6 @@
 # The World Without America
 
-Status: **agreed on 22 December 2026. The Pacific is built for 1.1 (section 9) and was run three times before its release; 1.4 is not built.** The choices, all settled, are in section 8. How the game works
+Status: **agreed on 22 December 2026. The Pacific is built for 1.1 (section 9) and was run three times before its release. Europe, Latin America and the historical or random AI are built for 1.4 (section 10) and have not been run in the game.** The choices, all settled, are in section 8. How the game works
 today was checked against the game files (1.20) and the seven 0.10 observer runs. Everything about how it should behave is
 **design**. The history behind each country still has to be researched and sourced (section 7).
 
@@ -229,3 +229,63 @@ the Union in 1939 and held 12% of the lower 48. Six of 28 disputes were settled 
 - Whether Japan still declares war on `USA`.
 - Whether the AI of the three countries spends too much political power on decisions.
 - Whether the starting penalties slow Japan enough to change its war in China.
+
+## 10. Europe and the Americas, as built for 1.4
+
+**Status: built and checked by the tools. No game has been run with it.**
+
+Data in `data/world/europe.toml` and `americas.toml`, with events and spirits of the same names in `data/events/` and
+`data/ideas/`. The dossiers are in `docs/research/foreign/`. The format is the Pacific's (section 9).
+
+**Who speaks for America** gains five voices: `@CHESAPEAKE` (Baltimore), `@LAKES` (the stronger of Detroit and Cleveland), `@BORDER`
+(San Antonio), and `@ARMS`, the state nation with the most military factories, which section 4 asked for.
+
+| Country | Opening | Decisions | Later |
+| --- | --- | --- | --- |
+| **Britain** | Rearm early, buy time, or buy from the states | Aircraft from Burbank; trucks and shells; a loan in New York; outbid Berlin | Takes over France's orders when France falls |
+| **France** | Buy now, the workshops first, or closer to Britain | Fighters from Buffalo; bombers from Baltimore and El Segundo; a plain answer from London | |
+| **Germany** | Barter, neutral promises, or do without | Cotton from the Gulf; pay the best-armed state to sell to nobody; the Opel shares | How much time there is (autumn 1937) |
+| **The Soviet Union** | Help the comrades, trade, or keep London | Aid to a communist state; the party line; machines from the Lakes; reassure London | The Americans in Karelia (1937) |
+| **Mexico** | Who is up there | In the civil war, each side may look once to San Antonio or Los Angeles; afterwards, a border table | |
+| **Brazil** | Lead, sell, or look inward | Coffee for New York or for marks; two bids for a steel mill; Natal; first place, or an understanding | |
+| **Argentina** | Lead, sell, or keep faith with London | Beef; first place, or an understanding | The Buenos Aires conference (late 1936) |
+| **Cuba** | Neutral, or looking for a friend | Sugar for three buyers; Guantánamo, kept or leased | |
+| **Panama** | Neutral, or looking for a protector | Three protectors; one roll | An expansionist state looks at the Canal (from 1938) |
+
+All nine notice a restored Union.
+
+**The war in Europe.** Germany's answer in 1937 moves it, and none of the answers prevents it (W1).
+- *Sooner* takes 35 days each off `GER_fate_of_czechoslovakia` and `GER_danzig_or_war`, at the price of a rushed army.
+- *On the timetable* changes nothing.
+- *One more winter* holds an AI Germany back from Poland, France and the Low Countries until 1 March 1940 at the latest, with
+  `declare_war` strategies of -2000. The base game holds back a granted war goal on Poland the same way.
+- AI weights are 40, 35 and 25; with historical AI on, 24, 60 and 20.
+
+**A sale is an offer.** Every purchase is an event to the state that would sell, and its player answers. The first contract
+ends Britain's or France's shortage, the next two help its factories.
+
+**Historical or random AI** (`tools/random_ai.py`). It reads the base game's setting. On, the default, the states behave as
+before. Off, a tree's four political paths weigh about the same, with double for the one that suits the government,
+among those the tree's own conditions allow. Three days in, each AI state draws its agenda again and keeps its dossier's
+about half the time. Washington and players' states never draw. The openings in Europe also lean towards history when it is on.
+
+**Differences from the plan in section 5**
+- Aircraft are spirits, not wings, because aircraft types differ between expansions. Rifles and trucks are real equipment.
+- Mexico's border table changes opinion and stability only, so it does not settle the disputes in [foreign.md](foreign.md).
+- Cuba and Panama are light, and wait for 2.0.
+
+**To look at in the first run**
+- **When Germany attacks Poland,** and after which answer. After *One more winter*, whether the hold works: 1.1 showed that
+  `conquer` strategies do not stop a granted war goal, and `declare_war` is untested here. If Germany attacks in 1939 after
+  that answer, the hold has failed.
+- Whether a general war still starts between 1938 and 1941 in most runs, and whether Germany after *One more winter* goes on with
+  its plan or stalls.
+- Whether any of the nine spends so much political power on decisions that its own focuses or laws suffer.
+- Whether `@ARMS` finds a state (`dsa_arms_speaks`), and whether it keeps changing hands.
+- How many contracts Britain and France sign by 1940, and whether the war goes differently for them.
+- Which side of Mexico's war gets the rifles, and whether 1,500 of them decide it.
+- Whether Moscow's aid goes to a state that is still communist when it arrives.
+- Whether anybody demands the Canal. It should be rare.
+- **With historical AI off:** which paths and agendas the states take, whether the errors log is clean on paths that have
+  never been played, and whether more states collapse. This needs its own runs.
+- In multiplayer, whether a player's state keeps its dossier's agenda after the third day.
