@@ -7,7 +7,7 @@ starting ruling party (if so, that character replaces nations.toml's create_coun
 Each [[character]] has:
   id          unique id, <prefix>_<tag>_<name>
   name        the name shown in game
-  portrait    optional sprite name; without one the game shows its generic portrait (portrait_small optional)
+  portrait    optional sprite name; without one a commander gets a generic officer, and anyone else the game's own (portrait_small optional)
   recruit     false if the character arrives later: it is then recruited at start with no role (the game recruits only
               in history files), and a focus or event runs <id>_arrives = yes to give it its roles, then promotes
               a leader with promote_character (default: recruited at start with its roles)
@@ -34,6 +34,7 @@ only replaces a leader the game invented after an election, a coup or a movement
 from __future__ import annotations
 
 import re
+import tomllib
 
 from common import DATA
 from content import load_dir, script
@@ -77,6 +78,8 @@ def build(c) -> None:
     traits = game_traits(c.game)
     ideologies = sub_ideologies(c.game)
     seen: set[str] = set()
+    canadian = {t for f in ("canada", "breakaways")
+                for t in tomllib.loads((DATA / f"{f}.toml").read_text(encoding="utf-8"))["nations"]}
     arrivals: list[str] = []
     promote: dict[str, dict[str, tuple[str, bool]]] = {}   # tag -> ruling party -> (leader, arrives later)
     tree_leaders: dict[str, dict[str, list[tuple[str, bool]]]] = {}   # the same for states with their own tree, in order
@@ -87,6 +90,7 @@ def build(c) -> None:
             c.errors.append(f"{where}: {tag} is not a generated nation")
             continue
         blocks, recruits = [], []
+        faces: set[tuple[str, int]] = set()   # the generic officer portraits this country has used
         for ch in data.get("character", []):
             cid = ch["id"]
             if cid in seen:
@@ -108,7 +112,23 @@ def build(c) -> None:
                     c.errors.append(f"{where}: {cid} has no photograph assets/portraits/{photo}.tga")
                 small = ch.get("portrait_small", pic)
                 lines += ["\t\tportraits = {", f"\t\t\tcivilian = {{ large = {pic} small = {small} }}",
-                          f"\t\t\tarmy = {{ large = {pic} small = {small} }}", "\t\t}"]
+                          f"\t\t\tarmy = {{ large = {pic} small = {small} }}",
+                          f"\t\t\tnavy = {{ large = {pic} small = {small} }}", "\t\t}"]
+            elif "general" in ch or "admiral" in ch:
+                # The game fills in a commander's missing face on some screens and leaves others blank, so name one here.
+                kind, last = ("navy", 3) if "admiral" in ch and "general" not in ch else ("land", 9)
+                # Chosen by the name, so that an officer who serves a province and then its breakaway keeps his face.
+                origin = "Britain" if tag in canadian else "USA"
+                turn = sum(map(ord, ch["name"])) % last
+                while (kind, turn) in faces and len([k for k, _ in faces if k == kind]) < last:
+                    turn = (turn + 1) % last
+                faces.add((kind, turn))
+                pic = f"GFX_Portrait_{origin}_Generic_{kind}_{turn + 1}"
+                for sprite in (pic, f"{pic}_small"):
+                    if c.refs.gfx and sprite not in c.refs.gfx:
+                        c.errors.append(f"{where}: {cid} portrait {sprite} does not exist")
+                lines += ["\t\tportraits = {", f"\t\t\tarmy = {{ large = {pic} small = {pic}_small }}",
+                          f"\t\t\tnavy = {{ large = {pic} small = {pic}_small }}", "\t\t}"]
             later = not ch.get("recruit", True)
             arrive = []   # for a character who arrives later: the effect lines that give it its roles
             roles = [r for r in ("leader", "advisor", "general", "admiral") if r in ch]
