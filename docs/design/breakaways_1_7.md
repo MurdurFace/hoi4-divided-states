@@ -92,7 +92,8 @@ of government it entered under.
 - **Never in the first two years after a member enters, and never for conquered land.** Conquest and proclamation are not
   touched. Only consent can be withdrawn.
 - **Warning.** One restless member at a time gets a visible mission of 180 days. It ends by itself if the cause ends. A
-  decision (50 political power) buys three quiet years.
+  decision (50 political power) buys three quiet years. An AI takes it unless it is at war or below 45 percent stability.
+  If the cause ends by itself, the matter rests for a year and a half.
 - **The question.** If the time runs out, the federation's government is asked: restore the member's terms (75 political
   power, three quiet years), let it go in peace, or refuse. Refusing costs 8 percent stability and the matter rests for a
   year and a half. It never starts a war or a rising, and nothing leaves without the federation's answer.
@@ -100,6 +101,21 @@ of government it entered under.
   federation's player decides. If the federation's player lets the member go, they are asked whether to go with it.
 - **The map still consolidates.** A federation that keeps an elected government never meets the rule. An AI restores the
   terms most of the time.
+
+- **Last member out.** When the last member leaves a nation made by consent, the league's name goes with it.
+- **Not covered.** If one federation enters another, it counts there as a single member, and its own members' terms are not
+  passed on.
+
+### What a test run should look at
+
+- `DSA-LOG` lines: `secession superior wakes`, `secession ... demand`, `lets ... go`, `breakaway ... recognised`,
+  `breakaway ... comes home`, `restless member`, `leaves the federation of`.
+- Does a new country get its own tree, its spirits and its militia, and does going with it move the player? Does the old
+  country's AI take over?
+- A member released from a federation: is it free and not a puppet, with its own land, leader, focus tree and two divisions?
+- Does the mission show the member's name, and end by itself when the emergency ends?
+- Does a federation run by an AI keep most of its members to 1945?
+- Chicago: how much of Illinois is left to play after it goes?
 
 ## 6. Choices for the user
 

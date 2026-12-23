@@ -148,6 +148,7 @@ def build(c) -> None:
                             + " ".join(f"modifier = {{ factor = 1.2 {p}_charter_values_{n} = yes }}" for n in upto),
                      log("entered the federation of [FROM.GetTag] [ROOT.GetTag]"),
                      "every_owned_state = { limit = { is_core_of = ROOT } add_core_of = FROM }",
+                     f"{p}_remember_member = yes",   # tools/federation_split.py: a member may leave if it is treated badly
                      f"FROM = {{ save_event_target_as = {p}_the_federation {p}_federation_grows = yes }}",
                      f"every_country = {{ limit = {{ is_ai = no {p}_is_state_nation = yes NOT = {{ tag = ROOT }} }} country_event = {{ id = {NS}.3 }} }}",
                      "FROM = { annex_country = { target = ROOT transfer_troops = yes } }",

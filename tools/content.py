@@ -799,6 +799,8 @@ class Content:
         charters.build(self)
         import federation
         federation.build(self)
+        import federation_split
+        federation_split.build(self)
         import proclaim
         proclaim.build(self)
         import politics

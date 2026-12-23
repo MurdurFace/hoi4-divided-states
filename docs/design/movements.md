@@ -585,10 +585,8 @@ Hills two of South Dakota's 12. Each clears the two-province floor. The lists th
 
 ### Not in this release
 
-Lincoln [IDA], Superior [MCH][WSC], Franklin [TEN] and Chicago [ILL] stay on the "later" list in
-[dynamics.md](dynamics.md) section 10. Lincoln already has a dispute (Washington's claim on the Idaho panhandle), and
-a Chicago secession from Illinois would leave Egypt and downstate with the smaller half, which is a different game.
-The same rules carry all four if they are added.
+Lincoln, Superior, Franklin and Chicago were left for later here. They were added in 1.7 under the same rules, with one
+addition, a cause that wakes a sleeping movement: see [breakaways_1_7.md](breakaways_1_7.md).
 
 ### Built (0.9)
 

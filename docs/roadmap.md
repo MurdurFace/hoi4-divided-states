@@ -196,7 +196,7 @@ map files, and two mods that change the same file cannot both load.
 | **1.4** | The World Without America: the rest | Britain, France, Germany, the Soviet Union, Mexico's AI and Latin America; historical or random AI |
 | **1.5** | Alaska, Hawaii and the Pacific islands | Their research is done, and they matter more once Japan has a policy in the Pacific |
 | **1.6** | The other half of the map | Focuses for the 23 states still on the shared tree |
-| **1.7** | New breakaways | Superior, Franklin, Lincoln and Chicago; federations that can split |
+| **1.7** | New breakaways | Superior, Franklin, Lincoln and Chicago, each with its own tree; federations that can split ([design/breakaways_1_7.md](design/breakaways_1_7.md)). **Built, not yet played** |
 | **2.0** | The Caribbean | Puerto Rico, Cuba, Hispaniola and the Canal |
 
 **1.0.1, the first players' requests.** From friends playing solo on 1.0.0, Virginia among their states. Built before the five
@@ -244,6 +244,11 @@ Workshop description and change note when it ships. The map state is split into 
 **1.6, by region.** Twenty-three trees would be slow to build, and many of these states are absorbed early. So the plan is about
 four regional branches on the shared tree (New England, the Plains, the Mountain West and the Deep South), and trees of their own
 for the strongest few, such as Connecticut, Maryland and Florida.
+
+**1.7, new breakaways** ([design/breakaways_1_7.md](design/breakaways_1_7.md)). Superior and Franklin have no basis in the 1930s,
+so each sleeps until its state gives it a reason. Lincoln and Chicago, asked for in the 1920s, start awake and weak. A player
+who loses a region to one of the four may go with it. A member that entered a federation by consent may ask to leave if it is
+badly treated, and the federation decides. The design note lists six choices for the user.
 
 **In every release:** a batch of portraits, which nearly every tree's notes still ask for, and small items from those notes, such
 as the forts and arsenals missing from the installations list.

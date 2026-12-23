@@ -2,6 +2,20 @@
 
 Paste the newest entry into the Workshop change notes box when uploading.
 
+## 1.7.0 - new breakaways (draft)
+
+Not tested in a game yet.
+
+- Four new countries can break away: Superior, Franklin, Lincoln and Chicago. Each has its own focus tree and its own flag.
+- Superior and Franklin appear only if Michigan or Tennessee gives them a reason. Lincoln and Chicago were asked for in the
+  1920s, and both start weak.
+- If your country loses a region to one of the four, you are asked whether to go with it and play the new country.
+- A new country can ask its old capital for recognition, ask for terms to come home, or ask a neighboring league for a seat.
+- Illinois can redraw its legislative districts to keep Chicago. The south will not like it.
+- A state that joined your federation by its own vote may ask to leave if you turn to emergency rule or to a government it
+  never agreed to. You have half a year to put it right, and then the answer is yours. It never starts a war, and land you
+  took by conquest is not affected.
+
 ## 1.1.0 - the Pacific
 
 Tested in AI-only games to 1945. Still not tested in multiplayer. Finish a game you have running before you update.
