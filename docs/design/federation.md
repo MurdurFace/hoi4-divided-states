@@ -44,8 +44,11 @@ build its own league, dislikes the leader, or if the leader is itself a giant.
 **Reopening the conference.** From 1938 a leader can invite the free states on its league's borders once a year (50
 political power), and also leagues of one, which dissolve if their leader accepts. This is what the lone leaders lacked.
 
-Washington has no charter and does not use this. It admits states by its own ladder (dynamics.md section 12.4), now
-every 270 days rather than a year, and a state in the Compact after 1940, or one that fears a giant, accepts more often.
+Washington has no charter and does not use this. It admits states by its own ladder (dynamics.md section 12.4). In run 1.0b
+it led eighteen states, sixteen of them Member States, and had merged with two by 1945, because it asked one state at a
+time and most said no. Now, once the Union is proclaimed, it can **Call a Convention of the States** every 270 days (50
+political power, 15 legitimacy). Up to three states are asked, Member States first, and each decides for itself. A Member
+State, a state in the Compact after 1940 and one that fears another giant accept more often.
 
 The leader keeps its own flag under the new name until a federation has one of its own.
 
@@ -61,8 +64,9 @@ Consent stays the better way: 100 political power for the whole league, cores at
 
 A **giant** holds at least three more regions than it started with, counted from the map each month. It stops being one
 if it loses them. A state is **threatened** when a giant outside its league, with an army half as strong again as its own, is its
-neighbour or its neighbour's neighbour. A state that recognises Washington does not fear Washington, which grows only
-by consent.
+neighbour or its neighbour's neighbour. A state that recognises Washington does not fear it while it is
+small, since it grows only by consent. Once Washington holds 12 regions it frightens those outside its Compact as well,
+and a state that fears Washington is less likely to enter the Union, not more.
 
 A threatened state:
 - gets an event, at most every two years: ask the nearest league in, recognise Washington, guarantee threatened
