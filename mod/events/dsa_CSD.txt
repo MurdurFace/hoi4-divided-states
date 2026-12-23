@@ -1,0 +1,128 @@
+add_namespace = dsa_columbia
+
+country_event = {
+	id = dsa_columbia.1
+	title = dsa_columbia.1.t
+	desc = dsa_columbia.1.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_columbia.1.a
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.3 has_government = fascism }
+			modifier = { factor = 0.4 has_war = yes }
+		}
+		custom_effect_tooltip = dsa_csd_tt_delegates
+		set_country_flag = dsa_csd_delegate
+	}
+	option = {
+		name = dsa_columbia.1.b
+		ai_chance = { base = 45 }
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = dsa_columbia.2
+	title = dsa_columbia.2.t
+	desc = dsa_columbia.2.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	trigger = {
+		owns_state = 473 has_capitulated = no
+	}
+	option = {
+		name = dsa_columbia.2.a
+		trigger = {
+			has_war = no is_subject = no any_other_country = { has_country_flag = dsa_csd_delegate }
+		}
+		ai_chance = { base = 70 }
+		dsa_csd_proclaim = yes
+	}
+	option = {
+		name = dsa_columbia.2.b
+		trigger = {
+			any_other_country = { has_country_flag = dsa_csd_delegate }
+		}
+		ai_chance = { base = 30 }
+		add_stability = 0.03
+		add_cic = 300
+		every_other_country = {
+			limit = { has_country_flag = dsa_csd_delegate }
+			add_opinion_modifier = { target = ROOT modifier = dsa_csd_partners }
+		}
+	}
+	option = {
+		name = dsa_columbia.2.c
+		trigger = {
+			NOT = { any_other_country = { has_country_flag = dsa_csd_delegate } }
+		}
+		ai_chance = { base = 100 }
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = dsa_columbia.4
+	title = dsa_columbia.4.t
+	desc = dsa_columbia.4.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	trigger = {
+		has_idea = dsa_csd_treaty_partner_spirit
+	}
+	option = {
+		name = dsa_columbia.4.a
+		ai_chance = { base = 70 }
+		FROM = { country_event = { id = dsa_columbia.6 days = 1 } }
+	}
+	option = {
+		name = dsa_columbia.4.b
+		trigger = {
+			has_war = no is_in_faction = no is_subject = no FROM = { exists = yes has_war = no }
+		}
+		ai_chance = {
+			base = 15
+			modifier = { factor = 2 has_stability < 0.4 }
+			modifier = { factor = 0.3 has_stability > 0.7 }
+		}
+		custom_effect_tooltip = dsa_csd_tt_join
+		hidden_effect = {
+			every_owned_state = { limit = { is_core_of = ROOT } add_core_of = FROM }
+			FROM = { country_event = { id = dsa_columbia.5 days = 1 } }
+			FROM = { annex_country = { target = ROOT transfer_troops = yes } }
+		}
+	}
+	option = {
+		name = dsa_columbia.4.c
+		ai_chance = { base = 5 }
+		remove_ideas = dsa_csd_treaty_partner_spirit
+		add_political_power = 25
+		FROM = { country_event = { id = dsa_columbia.6 days = 1 } }
+	}
+}
+
+country_event = {
+	id = dsa_columbia.5
+	title = dsa_columbia.5.t
+	desc = dsa_columbia.5.d
+	picture = GFX_report_event_generic_rally2
+	is_triggered_only = yes
+	option = {
+		name = dsa_columbia.5.a
+		add_stability = 0.05
+	}
+}
+
+country_event = {
+	id = dsa_columbia.6
+	title = dsa_columbia.6.t
+	desc = dsa_columbia.6.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_columbia.6.a
+		add_political_power = 25
+	}
+}

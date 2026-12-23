@@ -1,0 +1,611 @@
+focus_tree = {
+	id = dsa_csd_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = CSD
+		}
+	}
+	default = no
+	reset_on_civilwar = no
+	initial_show_position = { focus = dsa_csd_the_columbia_convention }
+	continuous_focus_position = { x = 50 y = 1660 }
+
+	shared_focus = dsa_ca_the_provincial_books
+	shared_focus = dsa_ca_the_military_district
+
+	focus = {
+		id = dsa_csd_the_columbia_convention
+		icon = GFX_goal_generic_national_unity
+		x = 2
+		y = 0
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.05
+			dsa_ca_strengthen_government = yes
+		}
+	}
+
+	focus = {
+		id = dsa_csd_the_commission_of_three
+		icon = GFX_focus_generic_election
+		x = 0
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_csd_the_columbia_convention }
+		mutually_exclusive = { focus = dsa_csd_the_engineers_are_asked focus = dsa_csd_the_union_card }
+		available = {
+			OR = { has_government = democratic democratic > 0.20 }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 20 has_government = democratic }
+			modifier = { factor = 3 democratic > 0.35 }
+		}
+		completion_reward = {
+			add_popularity = { ideology = democratic popularity = 0.10 }
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = dsa_csd_an_assembly_by_the_sea
+		icon = GFX_focus_generic_court
+		x = 0
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_csd_the_commission_of_three }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_government = democratic } }
+				set_politics = { ruling_party = democratic elections_allowed = yes }
+				dsa_promote_real_leader = yes
+			}
+			dsa_ca_strengthen_government = yes
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_csd_the_vote_on_both_sides
+		icon = GFX_focus_generic_universal_suffrage
+		x = 0
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_csd_an_assembly_by_the_sea }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_ideas = dsa_csd_leveled_up_spirit
+			dsa_ca_strengthen_relief = yes
+		}
+	}
+
+	focus = {
+		id = dsa_csd_the_seventh_reading
+		icon = GFX_focus_generic_freedom_council
+		x = 0
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_csd_the_vote_on_both_sides }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.04
+			dsa_ca_strengthen_government = yes
+		}
+	}
+
+	focus = {
+		id = dsa_csd_the_engineers_are_asked
+		icon = GFX_focus_generic_conference
+		x = 2
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_csd_the_columbia_convention }
+		mutually_exclusive = { focus = dsa_csd_the_commission_of_three focus = dsa_csd_the_union_card }
+		available = {
+			OR = { has_government = neutrality neutrality > 0.20 }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 20 has_government = neutrality }
+			modifier = { factor = 3 neutrality > 0.35 }
+		}
+		completion_reward = {
+			add_popularity = { ideology = neutrality popularity = 0.15 }
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_csd_the_board_of_the_river
+		icon = GFX_focus_generic_commission
+		x = 2
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_csd_the_engineers_are_asked }
+		available = {
+			OR = { has_government = neutrality neutrality > 0.28 }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_government = neutrality } }
+				set_politics = { ruling_party = neutrality elections_allowed = yes }
+				dsa_promote_real_leader = yes
+			}
+			dsa_ca_strengthen_government = yes
+		}
+	}
+
+	focus = {
+		id = dsa_csd_the_board_holds_hearings
+		icon = GFX_focus_generic_public_meetings
+		x = 2
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_csd_the_board_of_the_river }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_stability = 0.05
+			dsa_ca_strengthen_relief = yes
+		}
+	}
+
+	focus = {
+		id = dsa_csd_the_board_is_elected
+		icon = GFX_focus_generic_vote
+		x = 2
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_csd_the_board_holds_hearings }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			set_politics = { ruling_party = neutrality elections_allowed = yes }
+			add_stability = 0.08
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = dsa_csd_the_union_card
+		icon = GFX_focus_generic_workers
+		x = 4
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_csd_the_columbia_convention }
+		mutually_exclusive = { focus = dsa_csd_the_commission_of_three focus = dsa_csd_the_engineers_are_asked }
+		available = {
+			OR = { has_government = communism communism > 0.20 }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 20 has_government = communism }
+			modifier = { factor = 3 communism > 0.35 }
+		}
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.15 }
+			add_war_support = 0.03
+		}
+	}
+
+	focus = {
+		id = dsa_csd_the_council_of_the_coast
+		icon = GFX_focus_generic_worker_administration
+		x = 4
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_csd_the_union_card }
+		available = {
+			OR = { has_government = communism communism > 0.30 }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_government = communism } }
+				set_politics = { ruling_party = communism elections_allowed = no }
+				dsa_promote_real_leader = yes
+			}
+			dsa_ca_strengthen_camps = yes
+		}
+	}
+
+	focus = {
+		id = dsa_csd_the_camps_and_the_mills
+		icon = GFX_focus_generic_communist_industry
+		x = 4
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_csd_the_council_of_the_coast }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			dsa_ca_strengthen_works = yes
+			dsa_ca_strengthen_primary = yes
+			add_political_power = 25
+			add_stability = -0.03
+		}
+	}
+
+	focus = {
+		id = dsa_csd_the_right_to_be_outvoted
+		icon = GFX_focus_generic_freedom_council
+		x = 4
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_csd_the_camps_and_the_mills }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_stability = 0.08
+			dsa_ca_strengthen_relief = yes
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = dsa_csd_one_salmon_commission
+		icon = GFX_focus_generic_merchant_fleet
+		x = 8
+		y = 0
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 20
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_ideas = dsa_csd_one_salmon_spirit
+			if = {
+				limit = { country_exists = WSH }
+				WSH = { add_opinion_modifier = { target = ROOT modifier = dsa_csd_the_river } }
+				add_opinion_modifier = { target = WSH modifier = dsa_csd_the_river }
+			}
+			if = {
+				limit = { country_exists = ORE }
+				ORE = { add_opinion_modifier = { target = ROOT modifier = dsa_csd_the_river } }
+				add_opinion_modifier = { target = ORE modifier = dsa_csd_the_river }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_csd_clean_air_at_northport
+		icon = GFX_goal_generic_improve_relations
+		x = 7
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_csd_one_salmon_commission }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			if = {
+				limit = { country_exists = WSH }
+				WSH = { add_opinion_modifier = { target = ROOT modifier = dsa_csd_clean_air } }
+				add_opinion_modifier = { target = WSH modifier = dsa_csd_clean_air }
+			}
+			add_stability = 0.03
+			add_cic = -150
+		}
+	}
+
+	focus = {
+		id = dsa_csd_the_coast_contract
+		icon = GFX_focus_generic_self_management
+		x = 9
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_csd_one_salmon_commission }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 7
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_ideas = dsa_csd_coast_contract_spirit
+			dsa_ca_strengthen_works = yes
+			if = { limit = { has_idea = dsa_csd_the_price_of_lumber_spirit } remove_ideas = dsa_csd_the_price_of_lumber_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_csd_power_on_the_river
+		icon = GFX_focus_generic_hydroelectric_energy
+		x = 7
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_csd_clean_air_at_northport }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 6
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_ideas = dsa_csd_power_on_the_columbia_spirit
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_csd_metals_from_trail
+		icon = GFX_focus_generic_mining_industry
+		x = 7
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_csd_power_on_the_river }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			if = {
+				limit = { owns_state = 1241 }
+				add_resource = { type = aluminium amount = 6 state = 1241 }
+			}
+			add_cic = 200
+		}
+	}
+
+	focus = {
+		id = dsa_csd_the_road_north
+		icon = GFX_focus_generic_improve_roads
+		x = 9
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_csd_the_coast_contract }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			every_owned_state = {
+				limit = { is_controlled_by = ROOT infrastructure < 5 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			dsa_ca_strengthen_works = yes
+		}
+	}
+
+	focus = {
+		id = dsa_csd_two_universities_one_lab
+		icon = GFX_focus_generic_university_1
+		x = 9
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_csd_the_road_north }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 6
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_research_slot = 1
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_csd_king_or_president
+		icon = GFX_focus_generic_treaty
+		x = 14
+		y = 0
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 14
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_political_power = 25
+			dsa_ca_strengthen_government = yes
+		}
+	}
+
+	focus = {
+		id = dsa_csd_the_king_stays_on_the_coin
+		icon = GFX_focus_generic_monarchy_1
+		x = 12
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_csd_king_or_president }
+		mutually_exclusive = { focus = dsa_csd_a_president_in_the_rain focus = dsa_csd_the_question_is_dropped }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_stability = 0.05
+			if = {
+				limit = { country_exists = ENG }
+				ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_csd_kept_the_crown } }
+				add_opinion_modifier = { target = ENG modifier = dsa_csd_kept_the_crown }
+			}
+			add_war_support = 0.03
+			if = { limit = { has_idea = dsa_csd_nobody_sang_spirit } remove_ideas = dsa_csd_nobody_sang_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_csd_a_president_in_the_rain
+		icon = GFX_goal_generic_political_pressure
+		x = 14
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_csd_king_or_president }
+		mutually_exclusive = { focus = dsa_csd_the_king_stays_on_the_coin focus = dsa_csd_the_question_is_dropped }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_political_power = 100
+			if = {
+				limit = { country_exists = ENG }
+				ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_csd_left_the_crown } }
+				add_opinion_modifier = { target = ENG modifier = dsa_csd_left_the_crown }
+			}
+			if = {
+				limit = { country_exists = WSH }
+				WSH = { add_opinion_modifier = { target = ROOT modifier = dsa_csd_the_river } }
+				add_opinion_modifier = { target = WSH modifier = dsa_csd_the_river }
+			}
+			if = {
+				limit = { country_exists = ORE }
+				ORE = { add_opinion_modifier = { target = ROOT modifier = dsa_csd_the_river } }
+				add_opinion_modifier = { target = ORE modifier = dsa_csd_the_river }
+			}
+			if = { limit = { has_idea = dsa_csd_nobody_sang_spirit } remove_ideas = dsa_csd_nobody_sang_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_csd_the_question_is_dropped
+		icon = GFX_goal_generic_consumer_goods
+		x = 16
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_csd_king_or_president }
+		mutually_exclusive = { focus = dsa_csd_a_president_in_the_rain focus = dsa_csd_the_king_stays_on_the_coin }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_stability = 0.03
+			add_political_power = 50
+			add_cic = 150
+			if = { limit = { has_idea = dsa_csd_nobody_sang_spirit } remove_ideas = dsa_csd_nobody_sang_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_csd_neighbors_to_everyone
+		icon = GFX_goal_generic_neutrality_focus
+		x = 14
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_csd_the_king_stays_on_the_coin focus = dsa_csd_a_president_in_the_rain focus = dsa_csd_the_question_is_dropped }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_stability = 0.04
+			dsa_ca_strengthen_militia = yes
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_csd_the_vote_down_the_river
+		icon = GFX_goal_generic_major_alliance
+		x = 13
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_csd_neighbors_to_everyone }
+		available = {
+			date > 1940.1.1
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			add_ideas = dsa_csd_one_coast_spirit
+			custom_effect_tooltip = dsa_csd_tt_open_union
+			set_country_flag = dsa_csd_may_unite
+		}
+	}
+
+	focus = {
+		id = dsa_csd_the_coast_batteries
+		icon = GFX_focus_generic_coastal_fort
+		x = 15
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_csd_neighbors_to_everyone }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_NAVY_XP }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			if = {
+				limit = { owns_state = 740 }
+				740 = { add_building_construction = { type = coastal_bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } } }
+			}
+			if = {
+				limit = { owns_state = 473 }
+				473 = { add_building_construction = { type = coastal_bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } } }
+			}
+			add_tech_bonus = { name = dsa_csd_the_coast_batteries bonus = 0.5 uses = 1 category = artillery }
+		}
+	}
+
+	focus = {
+		id = dsa_csd_the_forest_battalions
+		icon = GFX_focus_generic_forest_brothers
+		x = 15
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_csd_the_coast_batteries }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_MANPOWER }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			dsa_ca_strengthen_militia = yes
+			add_manpower = 2500
+			add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 500 producer = CSD }
+		}
+	}
+
+}
