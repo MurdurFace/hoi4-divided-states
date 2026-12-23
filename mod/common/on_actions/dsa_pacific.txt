@@ -5,6 +5,14 @@ on_actions = {
 		effect = {
 			FED = { dsa_find_voices = yes }
 			ALK = { country_event = { id = dsa_alk.1 days = 12 } }
+			GUM = {
+				set_politics = { ruling_party = neutrality elections_allowed = no }
+				set_popularities = { democratic = 45 neutrality = 53 fascism = 1 communism = 1 }
+				create_country_leader = { name = "Baltazar J. Bordallo" desc = "" picture = "gfx/leaders/USA/Portrait_USA_Generic_3.dds" expire = "1965.1.1.1" ideology = liberalism traits = { } }
+				create_country_leader = { name = "George A. Alexander" desc = "" picture = "gfx/leaders/USA/Portrait_USA_Generic_2.dds" expire = "1965.1.1.1" ideology = despotism traits = { } }
+				add_ideas = { dsa_gum_captains_island_spirit dsa_gum_unfortified_spirit dsa_gum_nationals_spirit dsa_gum_clipper_stop_spirit }
+				country_event = { id = dsa_gum.1 days = 9 }
+			}
 			HAW = {
 				dsa_haw_engine_start = yes
 				country_event = { id = dsa_haw.1 days = 2 }
@@ -19,6 +27,14 @@ on_actions = {
 						10 = { set_country_flag = dsa_haw_leans_garrison }
 					}
 				}
+			}
+			SAM = {
+				set_politics = { ruling_party = neutrality elections_allowed = no }
+				set_popularities = { democratic = 48 neutrality = 50 fascism = 1 communism = 1 }
+				create_country_leader = { name = "Tuiasosopo Mariota" desc = "" picture = "gfx/leaders/USA/Portrait_USA_Generic_3.dds" expire = "1965.1.1.1" ideology = conservatism traits = { } }
+				create_country_leader = { name = "Otto C. Dowling" desc = "" picture = "gfx/leaders/USA/Portrait_USA_Generic_1.dds" expire = "1965.1.1.1" ideology = despotism traits = { } }
+				add_ideas = { dsa_sam_relief_ship_spirit dsa_sam_faamatai_spirit dsa_sam_fita_fita_spirit dsa_sam_quarantine_spirit }
+				country_event = { id = dsa_sam.1 days = 16 }
 			}
 			if = { limit = { country_exists = JAP } JAP = { country_event = { id = dsa_pacific.1 days = 5 } } }
 			if = { limit = { country_exists = PHI } PHI = { country_event = { id = dsa_pacific.20 days = 4 } } }
@@ -53,16 +69,38 @@ on_actions = {
 			}
 			}
 			if = {
-				limit = { original_tag = HAW }
+				limit = { original_tag = GUM }
 			dsa_find_voices = yes
 			if = {
-				limit = { has_country_flag = dsa_haw_engine NOT = { has_country_flag = dsa_haw_rebels } }
-				dsa_haw_month = yes
+				limit = { date > 1936.8.1 NOT = { has_country_flag = dsa_gum_e2 } }
+				set_country_flag = dsa_gum_e2
+				country_event = { id = dsa_gum.2 days = 8 }
+			}
+			if = {
+				limit = { date > 1936.10.1 NOT = { has_country_flag = dsa_gum_e3 } }
+				set_country_flag = dsa_gum_e3
+				country_event = { id = dsa_gum.3 days = 20 }
+			}
+			if = {
+				limit = { date > 1936.11.1 NOT = { has_country_flag = dsa_gum_e4 } }
+				set_country_flag = dsa_gum_e4
+				country_event = { id = dsa_gum.4 days = 6 }
 			}
 			}
 			if = {
 				limit = { original_tag = JAP }
 			dsa_find_voices = yes
+			if = {
+				limit = {
+					date > 1938.6.1
+					country_exists = GUM
+					NOT = { has_global_flag = dsa_gum_note_considered }
+					NOT = { has_war_with = GUM }
+					GUM = { is_subject = no is_in_faction = no controls_state = 638 NOT = { has_country_flag = dsa_gum_protected } }
+				}
+				set_global_flag = dsa_gum_note_considered
+				country_event = { id = dsa_gum.5 days = 9 }
+			}
 			# The agreement ends if Japan attacks what California cares about, or if the coast changes hands.
 			if = {
 				limit = {
@@ -129,6 +167,38 @@ on_actions = {
 				limit = { dsa_union_is_back = yes NOT = { has_country_flag = dsa_union_noticed } }
 				set_country_flag = dsa_union_noticed
 				country_event = { id = dsa_pacific.60 days = 10 }
+			}
+			}
+			if = {
+				limit = { original_tag = HAW }
+			dsa_find_voices = yes
+			if = {
+				limit = { has_country_flag = dsa_haw_engine NOT = { has_country_flag = dsa_haw_rebels } }
+				dsa_haw_month = yes
+			}
+			}
+			if = {
+				limit = { original_tag = SAM }
+			dsa_find_voices = yes
+			if = {
+				limit = { date > 1936.9.15 NOT = { has_country_flag = dsa_sam_e2 } }
+				set_country_flag = dsa_sam_e2
+				country_event = { id = dsa_sam.2 days = 18 }
+			}
+			if = {
+				limit = { date > 1937.3.1 NOT = { has_country_flag = dsa_sam_e3 } }
+				set_country_flag = dsa_sam_e3
+				country_event = { id = dsa_sam.3 days = 20 }
+			}
+			if = {
+				limit = { date > 1937.4.25 NOT = { has_country_flag = dsa_sam_e4 } }
+				set_country_flag = dsa_sam_e4
+				country_event = { id = dsa_sam.4 days = 8 }
+			}
+			if = {
+				limit = { date > 1938.1.1 NOT = { has_country_flag = dsa_sam_e5 } }
+				set_country_flag = dsa_sam_e5
+				country_event = { id = dsa_sam.5 days = 9 }
 			}
 			}
 			if = {

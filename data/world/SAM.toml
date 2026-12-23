@@ -1,0 +1,166 @@
+# American Samoa: a captain whose relief never sailed, and the chiefs who asked for a say (tools/pacific.py). Its spirits are
+# in data/ideas/SAM.toml, its events in data/events/SAM.toml. Facts: docs/research/us/SAM.md; section 10 marks what is
+# invented. Captain Milne, who really took over on 20 January 1936, never arrives.
+
+[loc]
+dsa_tt_sam_protector = "Their government decides whether to guarantee our independence."
+dsa_tt_sam_one_samoa = "New Zealand decides whether Western Samoa may join us."
+
+[[startup]]
+effect = """
+SAM = {
+	set_politics = { ruling_party = neutrality elections_allowed = no }
+	set_popularities = { democratic = 48 neutrality = 50 fascism = 1 communism = 1 }
+	create_country_leader = { name = "Tuiasosopo Mariota" desc = "" picture = "gfx/leaders/USA/Portrait_USA_Generic_3.dds" expire = "1965.1.1.1" ideology = conservatism traits = { } }
+	create_country_leader = { name = "Otto C. Dowling" desc = "" picture = "gfx/leaders/USA/Portrait_USA_Generic_1.dds" expire = "1965.1.1.1" ideology = despotism traits = { } }
+	add_ideas = { dsa_sam_relief_ship_spirit dsa_sam_faamatai_spirit dsa_sam_fita_fita_spirit dsa_sam_quarantine_spirit }
+	country_event = { id = dsa_sam.1 days = 16 }
+}
+"""
+
+[[monthly]]
+tag = "SAM"
+effect = """
+if = {
+	limit = { date > 1936.9.15 NOT = { has_country_flag = dsa_sam_e2 } }
+	set_country_flag = dsa_sam_e2
+	country_event = { id = dsa_sam.2 days = 18 }
+}
+if = {
+	limit = { date > 1937.3.1 NOT = { has_country_flag = dsa_sam_e3 } }
+	set_country_flag = dsa_sam_e3
+	country_event = { id = dsa_sam.3 days = 20 }
+}
+if = {
+	limit = { date > 1937.4.25 NOT = { has_country_flag = dsa_sam_e4 } }
+	set_country_flag = dsa_sam_e4
+	country_event = { id = dsa_sam.4 days = 8 }
+}
+if = {
+	limit = { date > 1938.1.1 NOT = { has_country_flag = dsa_sam_e5 } }
+	set_country_flag = dsa_sam_e5
+	country_event = { id = dsa_sam.5 days = 9 }
+}
+"""
+
+[[category]]
+id = "dsa_sam_category"
+tag = "SAM"
+name = "The Harbor and the Fono"
+icon = "generic_political_discourse"
+desc = "One of the best harbors in the South Pacific, a tug, a wharf and a hundred guardsmen. The other half of Samoa can be seen from the hills on a clear day and is governed from New Zealand."
+
+[[decision]]
+category = "dsa_sam_category"
+id = "dsa_sam_ask_hawaii"
+name = "Ask Honolulu"
+desc = "Honolulu has more captains than it can feed. It might like a harbor that feeds itself."
+icon = "generic_political_address"
+cost = 35
+once = true
+visible = """
+country_exists = HAW
+is_subject = no
+NOT = { has_country_flag = dsa_sam_protected }
+"""
+available = """
+NOT = { has_war_with = HAW }
+"""
+effect = """
+custom_effect_tooltip = dsa_tt_sam_protector
+HAW = { country_event = { id = dsa_sam.8 days = 3 } }
+"""
+ai = """
+base = 5
+"""
+
+[[decision]]
+category = "dsa_sam_category"
+id = "dsa_sam_ask_wellington"
+name = "Ask Wellington"
+desc = "New Zealand already has the other half. It would be an awkward letter to write, and a short voyage to post."
+icon = "generic_political_address"
+cost = 35
+once = true
+visible = """
+country_exists = NZL
+is_subject = no
+NOT = { has_country_flag = dsa_sam_protected }
+"""
+available = """
+NOT = { has_war_with = NZL }
+"""
+effect = """
+custom_effect_tooltip = dsa_tt_sam_protector
+NZL = { country_event = { id = dsa_sam.8 days = 3 } }
+"""
+ai = """
+base = 5
+"""
+
+[[decision]]
+category = "dsa_sam_category"
+id = "dsa_sam_bring_ripley_home"
+name = "Bring Ripley Home"
+desc = "Samuel Ripley was deported in 1920 for asking questions, and turned back at the dock in 1921 for asking them again. He is an electrician in California. Send him a ticket."
+icon = "generic_welfare"
+cost = 35
+once = true
+effect = """
+add_stability = 0.05
+add_popularity = { ideology = democratic popularity = 0.10 }
+country_event = { id = dsa_sam.6 days = 30 }
+"""
+ai = """
+base = 5
+"""
+
+[[decision]]
+category = "dsa_sam_category"
+id = "dsa_sam_one_samoa"
+name = "One Samoa"
+desc = "Two governments drew a line between cousins in 1899. Ask Wellington, politely, whether it still needs its side."
+icon = "generic_form_nation"
+cost = 75
+once = true
+visible = """
+country_exists = NZL
+NZL = { owns_state = 726 }
+"""
+available = """
+has_government = democratic
+date > 1938.1.1
+NOT = { has_war_with = NZL }
+"""
+effect = """
+custom_effect_tooltip = dsa_tt_sam_one_samoa
+NZL = { country_event = { id = dsa_sam.9 days = 5 } }
+"""
+ai = """
+base = 4
+"""
+
+[[decision]]
+category = "dsa_sam_category"
+id = "dsa_sam_ask_them_back"
+name = "Ask the Chiefs Back"
+desc = "The captain has governed by himself for a year and has got through his patience, his tobacco and most of the regulations. Tuiasosopo Mariota is still willing to call."
+icon = "generic_political_rally"
+cost = 50
+once = true
+visible = """
+has_country_flag = dsa_sam_captain_stays
+"""
+available = "date > 1937.6.1"
+effect = """
+if = { limit = { has_idea = dsa_sam_relief_ship_spirit } remove_ideas = dsa_sam_relief_ship_spirit }
+add_ideas = dsa_sam_fono_spirit
+set_politics = { ruling_party = democratic elections_allowed = yes }
+add_popularity = { ideology = democratic popularity = 0.2 }
+"""
+ai = "base = 5"
+
+[[opinion]]
+id = "dsa_sam_grateful"
+name = "Gave us their word"
+value = 40

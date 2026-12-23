@@ -173,10 +173,22 @@ def find_workshop_id(settings: dict) -> str:
     return ""
 
 
+def country_names(tag: str, name: str, n: dict) -> list[str]:
+    adj, out = n["adjective"], []
+    for ideo in IDEOLOGIES:
+        full = n["names"][ideo].format(name=name)
+        out += [f' {tag}_{ideo}: "{full}"', f' {tag}_{ideo}_DEF: "the {full}"', f' {tag}_{ideo}_ADJ: "{adj}"']
+    return out + [f' {tag}: "{name}"', f' {tag}_DEF: "{name}"', f' {tag}_ADJ: "{adj}"']
+
+
 def emit_territory_forces(game: Path, tag: str, n: dict, federal) -> None:
     """A territory that keeps its base game country gets that country's history plus the federal forces
     based on its soil, and the technology their templates need."""
     army = federal.army.get(tag)
+    raw = next((game / "history" / "countries").glob(f"{tag} - *.txt")).read_bytes().decode("utf-8-sig")
+    own = re.sub(r"(?m)^capital = \d+", f"capital = {n['capital']}", raw, count=1)
+    if own != raw and not (army or tag in federal.naval or tag in federal.air):   # its capital lies in another country
+        emit(f"history/countries/{next((game / 'history' / 'countries').glob(f'{tag} - *.txt')).name}", own)
     if not (army or tag in federal.naval or tag in federal.air):
         return
     src = next((game / "history" / "countries").glob(f"{tag} - *.txt"))
@@ -337,6 +349,8 @@ def main() -> None:
         # plus any federal forces based there.
         if n.get("content") == "states_only":
             emit_territory_forces(game, tag, n, federal)
+            if "adjective" in n:   # a territory with content of its own (data/world/<TAG>.toml) also has names of its own
+                vanilla_loc += country_names(tag, name, n)
             continue
         adj = n["adjective"]
         n["color"] = n.get("color") or auto_color(tag)
@@ -403,11 +417,7 @@ def main() -> None:
         ))
 
         # Names
-        for ideo in IDEOLOGIES:
-            full = n["names"][ideo].format(name=name)
-            names = vanilla_loc if n.get("vanilla_tag") else loc
-            names += [f' {tag}_{ideo}: "{full}"', f' {tag}_{ideo}_DEF: "the {full}"', f' {tag}_{ideo}_ADJ: "{adj}"']
-        names += [f' {tag}: "{name}"', f' {tag}_DEF: "{name}"', f' {tag}_ADJ: "{adj}"']
+        (vanilla_loc if n.get("vanilla_tag") else loc).extend(country_names(tag, name, n))
         loc += [f' {tag}_{prefix.upper()}_BOOKMARK_DESC: "{name} stands alone. The Union is gone, and every former state must find its own way."']
 
         # Flags: the 1936 flag from assets/flags/ (tools/import_flags.py); a nation with no flag on record draws its
