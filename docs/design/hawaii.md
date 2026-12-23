@@ -159,6 +159,18 @@ confederation was never established. New Zealand and Australia are not in any ac
   millions at a stroke would break the balance.
 - **Fighting by island hopping.** Hawaii's few recruits go furthest in small landings, so its military branch is marines,
   transport, naval bombers and harbours. One division can decide an island. Each harbour taken extends the reach of the next.
+- **The gunfighter pā.** Suggested by the same player: New Zealand should bring Māori skill at digging in. In the wars of the
+  1840s and 1860s Māori engineers built earthwork forts with firing trenches and bunkers, some in two to fifteen days
+  ([pā](https://en.wikipedia.org/wiki/P%C4%81)). At Gate Pā in 1864 a garrison of a few hundred sat out a day's shelling and
+  threw back the assault of a force of about 1,700
+  ([Tauranga campaign](https://en.wikipedia.org/wiki/Tauranga_campaign)).
+  - *The reward:* a spirit, **Lessons of the Pā**, with deeper and faster entrenchment and cheaper, quicker forts. Starting
+    values: +25% entrenchment, +25% entrenchment speed, +25% fort construction. It is strong because it suits the plan: take an
+    island with a few marines, dig in, and hold it against anyone.
+  - *How it is earned:* only when New Zealand joins as a partner, by a focus that invites Māori officers to teach. It is a craft
+    learned from people with a history of using it, not a trait of birth.
+  - *If the Crown Unbound invades instead,* the skill is turned on Hawaii: New Zealand's defenders get the spirit.
+  - *Two cautions for the text:* Māori did not invent trench warfare, though it is often said, and some fought beside the British.
 - **After deportations** (section 5) this is the only kind of war the kingdom can still fight. It is making do with less, not a
   bonus: the recruits and dock workers it sent away are the ones the landings need.
 - **Who objects:** Japan holds the Marshalls and Carolines next door, so steps 2 and 3 lead towards it, as rival or patron.
