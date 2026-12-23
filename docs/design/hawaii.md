@@ -218,6 +218,27 @@ wrong:
 - **The past is in play.** The royalists ask for the Crown lands back, the unions for the plantations, the companies for their
   titles to be upheld. No answer satisfies all three.
 
+**Two just claims to one field.** From the same player, who sees the argument still going on in Hawaii today. On one side are
+Native Hawaiians who were shortchanged by the last reform. On the other are people who bought their land fairly, under laws the
+kingdom itself passed, and who would lose it to mend a mistake made by a government that no longer exists. Neither side is
+the villain, and the text gives each its best case. The owners are not only the companies: they include small farmers,
+shopkeepers and churches.
+
+| Answer | Who is pleased | What it costs |
+| --- | --- | --- |
+| **Uphold every title** | Companies, small owners, foreign lenders | Royalists lose trust, and the old wrong stands |
+| **Buy the land back** at a fair price | Nearly everyone, a little | The dearest by far: years of civilian output and political power, or a foreign loan with strings |
+| **Take it back** without payment | Royalists and landless families at first | Companies and small owners turn against the government; trade falls; the owners' home countries protest |
+| **Fund the homesteads** on public land | Some of each side | Cheap and slow. Every year the money is voted again, and cutting it is always tempting |
+
+- **Until you bring it back yourself.** Any other government can say that the kingdom's mistakes died with the kingdom. A restored
+  Crown cannot. On the day it returns, an event, *The Kingdom's Debts*, puts both claims before it: the families it failed in 1850
+  and the buyers whose deeds carry its own seal. It is the one government that must break its word to somebody, or pay.
+- **Homestead funding** is a decision that comes round every year, since that is how the argument is mostly carried on. A steady
+  budget slowly raises trust among the royalists; a missed year undoes more than one good year gave.
+- **The answer colours the land branches** below. *King Cane* begins by upholding titles, *The Fields to Those Who Work Them* by
+  taking them, and the two kingdom branches have to choose.
+
 **A shared trunk** for every government: survey the land, plant emergency food, then choose what the cane fields become.
 After that, each government opens a branch of its own:
 
@@ -284,6 +305,8 @@ The base game puts the eight main islands in one state (629) of five provinces. 
 
 ## 10. Open
 
+- How land was really held in 1936: how much by the companies, by the Crown's old estates, by small owners and by the
+  homesteads. The answers in section 7 cannot be priced without it.
 - Whether the quick or careful choice needs a number of its own, or can be told with the companies' power and an event a few
   years later. The second is simpler, and preferred.
 - How long the garrison's window lasts. Starting value: a year, to be tuned.
