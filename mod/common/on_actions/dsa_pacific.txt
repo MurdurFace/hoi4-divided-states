@@ -4,6 +4,7 @@ on_actions = {
 	on_startup = {
 		effect = {
 			FED = { dsa_find_voices = yes }
+			ALK = { country_event = { id = dsa_alk.1 days = 12 } }
 			HAW = {
 				dsa_haw_engine_start = yes
 				country_event = { id = dsa_haw.1 days = 2 }
@@ -37,6 +38,20 @@ on_actions = {
 	}
 	on_monthly = {
 		effect = {
+			if = {
+				limit = { original_tag = ALK }
+			dsa_find_voices = yes
+			if = {
+				limit = { date > 1938.11.20 NOT = { has_country_flag = dsa_alk_refuge_asked } country_exists = GER }
+				set_country_flag = dsa_alk_refuge_asked
+				country_event = { id = dsa_alk.2 days = 5 }
+			}
+			if = {
+				limit = { date > 1940.3.1 has_country_flag = dsa_alk_refuge NOT = { has_country_flag = dsa_alk_second_boat } }
+				set_country_flag = dsa_alk_second_boat
+				country_event = { id = dsa_alk.3 days = 5 }
+			}
+			}
 			if = {
 				limit = { original_tag = HAW }
 			dsa_find_voices = yes

@@ -1,0 +1,241 @@
+# Alaska's events (docs/design/ALK_tree.md). Facts: docs/research/us/ALK.md. Fired by data/world/ALK.toml and the focus
+# tree. The six dated historical events are in data/history/ALK.toml.
+
+namespace = "dsa_alk"
+
+[[event]]
+n = 1
+title = "The Steamer Did Not Sail"
+desc = "The January boat is still tied up in Seattle. The Alaska Steamship Company regrets that it can no longer accept drafts on the Treasury of the United States, and asks what else we have.\\n\\nJuneau has flour for some weeks. The nearest other ships are Canadian, and until this month it was against the law to use them. The nearest other money is inside the mountain behind the capitol."
+picture = "GFX_report_event_merchant_ship_01"
+
+[[event.option]]
+name = "Pay in gold. It is what we have."
+ai_chance = 45
+effect = """
+add_political_power = -25
+add_stability = 0.03
+"""
+
+[[event.option]]
+name = "Ask the government in Olympia to have a word with them."
+ai_chance = 30
+effect = """
+add_political_power = -10
+if = { limit = { country_exists = WSH } add_opinion_modifier = { target = WSH modifier = dsa_alk_shipping_treaty } WSH = { add_opinion_modifier = { target = ROOT modifier = dsa_alk_shipping_treaty } } }
+"""
+
+[[event.option]]
+name = "Telegraph Prince Rupert."
+ai_chance = 25
+effect = """
+add_stability = -0.02
+add_equipment_to_stockpile = { type = convoy_1 amount = 5 }
+"""
+
+[[event]]
+n = 2
+title = "A Refuge in the North?"
+desc = "A letter has come from Europe, and then several hundred. They are from families who must leave Germany and have nowhere that will have them. Most are Jewish. Some enclose photographs of their tools.\\n\\nSkagway, Petersburg and Seward say let them come. Other towns have said no, and some of what they said will not be read into the record. There is no quota to hide behind now. It is our door."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Let them come. We have room, and we know what winter is."
+ai_chance = 55
+effect = """
+add_manpower = 4000
+add_stability = -0.03
+set_country_flag = dsa_alk_refuge
+add_tech_bonus = { name = dsa_alk_refuge bonus = 0.5 uses = 1 category = industry }
+"""
+
+[[event.option]]
+name = "Write back that there is no place for them here."
+ai_chance = 45
+effect = """
+add_political_power = 25
+add_stability = -0.01
+"""
+
+[[event]]
+n = 3
+title = "The Second Boat"
+desc = "The settlers at Seward have a bakery, a machine shop and a choir that disagrees with itself in four languages. They have asked whether their cousins may come as well.\\n\\nThe mayor, who voted against the first boat, has come to Juneau to speak for the second. He would like it noted that he was misquoted."
+picture = "GFX_report_event_generic_handshake"
+
+[[event.option]]
+name = "Send the ship."
+ai_chance = 90
+effect = """
+add_manpower = 3000
+add_stability = 0.03
+463 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+"""
+
+[[event.option]]
+name = "One boat was enough."
+ai_chance = 10
+effect = """
+add_political_power = 15
+"""
+
+[[event]]
+n = 4
+title = "The Chair"
+desc = "The convention cannot begin until it has a chairman. Judge James Wickersham has offered himself. He is seventy-eight, wrote the first statehood bill in 1916 and has a grudge against most of the men in the room, all of them documented.\\n\\nThe younger delegates would like someone who will be alive for the second session."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "The Judge. He has waited twenty years."
+trigger = """
+NOT = { date > 1939.10.24 }
+"""
+ai_chance = 60
+effect = """
+add_stability = 0.03
+add_political_power = 25
+"""
+
+[[event.option]]
+name = "Somebody younger, and thank the Judge."
+ai_chance = 40
+effect = """
+add_political_power = 50
+add_stability = -0.01
+"""
+
+[[event]]
+n = 5
+title = "The Shops Are Empty"
+desc = "In Juneau, Ketchikan and Sitka the Brotherhood and the Sisterhood have stopped buying from any shop with a sign in its window. They did this once before, in the twenties, and it worked.\\n\\nA dry-goods merchant has counted his takings and taken down his sign. His neighbor has put up a larger one."
+picture = "GFX_report_event_gathering_protest"
+
+[[event.option]]
+name = "Leave it to the shopkeepers."
+ai_chance = 60
+effect = """
+add_stability = -0.03
+add_political_power = -25
+"""
+
+[[event.option]]
+name = "Arrest the pickets."
+ai_chance = 40
+effect = """
+add_stability = -0.06
+add_political_power = -25
+dsa_push_native_sovereignty = yes
+"""
+
+[[event]]
+n = 6
+title = "A Road from the North"
+desc = "Alaska proposes a highway. It would run from Fairbanks through the Yukon and British Columbia to the railheads in the south. President Hoover's commission surveyed the idea once, and Alaska has kept the maps.\\n\\nIt asks for our permission, some of our gravel, and a promise that the two ends will meet."
+picture = "GFX_report_event_generic_construction_site"
+
+[[event.option]]
+name = "Agreed. Bring the maps."
+ai_chance = 75
+effect = """
+add_political_power = -25
+add_opinion_modifier = { target = FROM modifier = dsa_alk_road_partners }
+FROM = { country_event = { id = dsa_alk.7 days = 2 } }
+"""
+
+[[event.option]]
+name = "We have nobody up there to drive on it."
+ai_chance = 25
+effect = """
+add_political_power = 10
+FROM = { country_event = { id = dsa_alk.8 days = 2 } }
+"""
+
+[[event]]
+n = 7
+title = "The Two Ends Will Meet"
+desc = "Our neighbors have agreed to the road. A surveyor from each side has been sent to the border to find out where it is."
+picture = "GFX_report_event_generic_handshake"
+
+[[event.option]]
+name = "Start digging."
+ai_chance = 1
+effect = """
+set_country_flag = dsa_alk_road_agreed
+add_opinion_modifier = { target = FROM modifier = dsa_alk_road_partners }
+"""
+
+[[event]]
+n = 8
+title = "No Road"
+desc = "Our neighbors have declined, with regret, on good paper. The commission's report goes back in the drawer. It is a deep drawer."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Ask again, with a contribution to the gravel."
+ai_chance = 70
+effect = """
+add_political_power = -100
+set_country_flag = dsa_alk_road_agreed
+custom_effect_tooltip = dsa_tt_alk_paid_for_gravel
+"""
+
+[[event.option]]
+name = "Then we will fly."
+ai_chance = 30
+effect = """
+air_experience = 15
+"""
+
+[[event]]
+n = 10
+title = "Alaska Wants a Timetable"
+desc = "Alaska proposes a shipping treaty. Our companies would keep the trade, at fixed rates, and would undertake to sail when they say they will. The companies have described this last clause as hostile."
+picture = "GFX_report_event_merchant_ship_01"
+
+[[event.option]]
+name = "Sign it. They are our best customers."
+ai_chance = 70
+effect = """
+add_political_power = 25
+add_opinion_modifier = { target = FROM modifier = dsa_alk_shipping_treaty }
+FROM = { country_event = { id = dsa_alk.11 days = 2 } }
+"""
+
+[[event.option]]
+name = "The rates are the rates."
+ai_chance = 30
+effect = """
+add_political_power = 10
+FROM = { country_event = { id = dsa_alk.12 days = 2 } }
+"""
+
+[[event]]
+n = 11
+title = "The Boat Is on Time"
+desc = "Washington has signed. The first steamer under the treaty reached Ketchikan at ten past nine, as printed. A crowd had gathered to see whether it would."
+picture = "GFX_report_event_merchant_ship_01"
+
+[[event.option]]
+name = "Set the clocks by it."
+ai_chance = 1
+effect = """
+add_stability = 0.03
+add_opinion_modifier = { target = FROM modifier = dsa_alk_shipping_treaty }
+if = {
+	limit = { has_idea = dsa_alk_seattles_icebox_spirit }
+	remove_ideas = dsa_alk_seattles_icebox_spirit
+}
+"""
+
+[[event]]
+n = 12
+title = "The Rates Are the Rates"
+desc = "Washington has declined the treaty. The Alaska Steamship Company has enclosed its new tariff, which is the old tariff with a line drawn under it."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Then we shall need boats of our own."
+ai_chance = 1
+effect = """
+add_political_power = 50
+"""

@@ -1,0 +1,995 @@
+focus_tree = {
+	id = dsa_alk_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = ALK
+		}
+	}
+	default = no
+	reset_on_civilwar = no
+	initial_show_position = { focus = dsa_alk_no_one_to_appoint_him }
+	continuous_focus_position = { x = 50 y = 1920 }
+
+	shared_focus = dsa_the_great_collapse
+	shared_focus = dsa_the_guard_answers_to_the_state
+	shared_focus = dsa_a_sovereign_state
+	shared_focus = dsa_ag_weather_the_storm
+
+	focus = {
+		id = dsa_alk_no_one_to_appoint_him
+		icon = GFX_goal_generic_national_unity
+		x = 7
+		y = 0
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 30
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_political_power = 50
+			dsa_strengthen_government = yes
+		}
+	}
+
+	focus = {
+		id = dsa_alk_the_convention_at_juneau
+		icon = GFX_goal_support_democracy
+		x = 1
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_alk_no_one_to_appoint_him }
+		mutually_exclusive = { focus = dsa_alk_the_caretaker_stays focus = dsa_alk_the_fish_strike focus = dsa_alk_the_owners_dinner }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 30 }
+		completion_reward = {
+			add_popularity = { ideology = democratic popularity = 0.05 }
+			dsa_movements_boost_democratic = yes
+			country_event = { id = dsa_alk.4 days = 3 }
+		}
+	}
+
+	focus = {
+		id = dsa_alk_the_delegate_from_valdez
+		icon = GFX_goal_generic_political_pressure
+		x = 0
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_alk_the_convention_at_juneau }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			if = {
+				limit = { has_character = dsa_alk_anthony_dimond }
+				remove_advisor_role = { character = dsa_alk_anthony_dimond slot = political_advisor }
+				add_country_leader_role = {
+					character = dsa_alk_anthony_dimond
+					promote_leader = yes
+					country_leader = {
+						ideology = liberalism
+						expire = "1953.5.28.1"
+						traits = { }
+					}
+				}
+			}
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = dsa_alk_four_divisions
+		icon = GFX_goal_generic_forceful_treaty
+		x = 2
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_alk_the_convention_at_juneau }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_alk_a_constitution_for_the_north
+		icon = GFX_goal_generic_national_unity
+		x = 1
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_alk_the_delegate_from_valdez }
+		prerequisite = { focus = dsa_alk_four_divisions }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 30 }
+		completion_reward = {
+			if = { limit = { has_idea = dsa_alk_rule_by_appointment_spirit } remove_ideas = dsa_alk_rule_by_appointment_spirit }
+			set_politics = { ruling_party = democratic elections_allowed = yes }
+			add_ideas = dsa_alk_constitution_spirit
+			if = { limit = { has_idea = dsa_alk_rule_by_appointment_spirit } remove_ideas = dsa_alk_rule_by_appointment_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_alk_juneau_or_the_railbelt
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 0
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_alk_a_constitution_for_the_north }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			463 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			dsa_strengthen_works = yes
+			add_political_power = -25
+		}
+	}
+
+	focus = {
+		id = dsa_alk_sixty_days_is_not_enough
+		icon = GFX_goal_generic_political_pressure
+		x = 2
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_alk_a_constitution_for_the_north }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_political_power = 100
+			dsa_strengthen_government = yes
+		}
+	}
+
+	focus = {
+		id = dsa_alk_the_caretaker_stays
+		icon = GFX_goal_generic_neutrality_focus
+		x = 5
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_alk_no_one_to_appoint_him }
+		mutually_exclusive = { focus = dsa_alk_the_convention_at_juneau focus = dsa_alk_the_fish_strike focus = dsa_alk_the_owners_dinner }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			set_politics = { ruling_party = neutrality elections_allowed = no }
+			add_popularity = { ideology = neutrality popularity = 0.15 }
+			dsa_movements_boost_neutrality = yes
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = dsa_alk_the_road_commission_governs
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 4
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_alk_the_caretaker_stays }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			463 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			dsa_strengthen_works = yes
+		}
+	}
+
+	focus = {
+		id = dsa_alk_a_council_of_the_divisions
+		icon = GFX_goal_generic_military_sphere
+		x = 6
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_alk_the_caretaker_stays }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = dsa_alk_a_government_by_habit
+		icon = GFX_goal_generic_national_unity
+		x = 5
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_alk_the_road_commission_governs }
+		prerequisite = { focus = dsa_alk_a_council_of_the_divisions }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			if = { limit = { has_idea = dsa_alk_rule_by_appointment_spirit } remove_ideas = dsa_alk_rule_by_appointment_spirit }
+			add_ideas = dsa_alk_caretaker_state_spirit
+			if = { limit = { has_idea = dsa_alk_rule_by_appointment_spirit } remove_ideas = dsa_alk_rule_by_appointment_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_alk_the_owners_dinner
+		icon = GFX_goal_generic_trade
+		x = 9
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_alk_no_one_to_appoint_him }
+		mutually_exclusive = { focus = dsa_alk_the_caretaker_stays focus = dsa_alk_the_convention_at_juneau focus = dsa_alk_the_fish_strike }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_popularity = { ideology = neutrality popularity = 0.2 }
+			dsa_movements_suppress_democratic = yes
+			add_political_power = 50
+			add_stability = -0.03
+		}
+	}
+
+	focus = {
+		id = dsa_alk_the_development_authority
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 9
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_alk_the_owners_dinner }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			if = { limit = { has_idea = dsa_alk_rule_by_appointment_spirit } remove_ideas = dsa_alk_rule_by_appointment_spirit }
+			set_politics = { ruling_party = neutrality elections_allowed = no }
+			dsa_alk_austin_lathrop_arrives = yes
+			promote_character = dsa_alk_austin_lathrop
+			add_ideas = dsa_alk_development_authority_spirit
+			if = { limit = { has_idea = dsa_alk_rule_by_appointment_spirit } remove_ideas = dsa_alk_rule_by_appointment_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_alk_no_new_taxes
+		icon = GFX_goal_generic_consumer_goods
+		x = 8
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_alk_the_development_authority }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			463 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			add_stability = -0.03
+			add_popularity = { ideology = communism popularity = 0.03 }
+		}
+	}
+
+	focus = {
+		id = dsa_alk_coal_from_healy
+		icon = GFX_focus_generic_coal_mining
+		x = 10
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_alk_the_development_authority }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			463 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			dsa_strengthen_works = yes
+		}
+	}
+
+	focus = {
+		id = dsa_alk_the_fish_strike
+		icon = GFX_goal_support_communism
+		x = 12
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_alk_no_one_to_appoint_him }
+		mutually_exclusive = { focus = dsa_alk_the_caretaker_stays focus = dsa_alk_the_convention_at_juneau focus = dsa_alk_the_owners_dinner }
+		available = {
+			communism > 0.05
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 2 }
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.15 }
+			dsa_push_industrial_unions = yes
+			dsa_movements_boost_communism = yes
+			add_stability = -0.05
+		}
+	}
+
+	focus = {
+		id = dsa_alk_one_hall_on_the_dock
+		icon = GFX_goal_generic_propaganda
+		x = 12
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_alk_the_fish_strike }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 30 }
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.2 }
+			dsa_push_pacific_labor = yes
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = dsa_alk_the_fishermens_commonwealth
+		icon = GFX_goal_generic_national_unity
+		x = 12
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_alk_one_hall_on_the_dock }
+		available = {
+			date > 1937.6.1
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 30 }
+		completion_reward = {
+			if = { limit = { has_idea = dsa_alk_rule_by_appointment_spirit } remove_ideas = dsa_alk_rule_by_appointment_spirit }
+			set_politics = { ruling_party = communism elections_allowed = no }
+			add_popularity = { ideology = communism popularity = 0.2 }
+			add_ideas = dsa_alk_fishermens_commonwealth_spirit
+			if = { limit = { has_idea = dsa_alk_rule_by_appointment_spirit } remove_ideas = dsa_alk_rule_by_appointment_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_alk_everything_comes_from_seattle
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 19
+		y = 0
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = {
+			base = 35
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_political_power = 25
+			custom_effect_tooltip = dsa_tt_alk_foreign_owned
+		}
+	}
+
+	focus = {
+		id = dsa_alk_a_treaty_with_washington
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 15
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_alk_everything_comes_from_seattle }
+		mutually_exclusive = { focus = dsa_alk_ships_through_prince_rupert }
+		available = {
+			country_exists = WSH
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = {
+			base = 20
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			custom_effect_tooltip = dsa_tt_alk_offer_washington
+			if = { limit = { country_exists = WSH } WSH = { country_event = { id = dsa_alk.10 days = 2 } } }
+		}
+	}
+
+	focus = {
+		id = dsa_alk_ships_through_prince_rupert
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 17
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_alk_everything_comes_from_seattle }
+		mutually_exclusive = { focus = dsa_alk_a_treaty_with_washington }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = {
+			base = 15
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			if = { limit = { has_idea = dsa_alk_seattles_icebox_spirit } remove_ideas = dsa_alk_seattles_icebox_spirit }
+			add_ideas = dsa_alk_canadian_bottoms_spirit
+			add_political_power = 25
+			if = { limit = { has_idea = dsa_alk_seattles_icebox_spirit } remove_ideas = dsa_alk_seattles_icebox_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_alk_a_territorial_steamship_line
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 16
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_alk_a_treaty_with_washington focus = dsa_alk_ships_through_prince_rupert }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = {
+			base = 20
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			if = { limit = { has_idea = dsa_alk_seattles_icebox_spirit } remove_ideas = dsa_alk_seattles_icebox_spirit }
+			if = { limit = { has_idea = dsa_alk_canadian_bottoms_spirit } remove_ideas = dsa_alk_canadian_bottoms_spirit }
+			add_ideas = dsa_alk_steamship_line_spirit
+			add_equipment_to_stockpile = { type = convoy_1 amount = 10 }
+			if = { limit = { has_idea = dsa_alk_seattles_icebox_spirit } remove_ideas = dsa_alk_seattles_icebox_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_alk_a_yard_at_ketchikan
+		icon = GFX_goal_generic_build_navy
+		x = 16
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_alk_a_territorial_steamship_line }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVY_XP }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			463 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = dsa_alk_abolish_the_traps
+		icon = GFX_focus_PHI_rally_the_fisherfolk
+		x = 19
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_alk_everything_comes_from_seattle }
+		available = {
+			NOT = { has_idea = dsa_alk_development_authority_spirit }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 20
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			if = { limit = { has_idea = dsa_alk_absentee_pack_spirit } remove_ideas = dsa_alk_absentee_pack_spirit }
+			add_ideas = dsa_alk_open_streams_spirit
+			add_stability = 0.05
+			if = { limit = { country_exists = CAL } CAL = { add_opinion_modifier = { target = ROOT modifier = dsa_alk_took_the_canneries } } }
+			custom_effect_tooltip = dsa_tt_alk_cannot_sail
+			if = { limit = { has_idea = dsa_alk_absentee_pack_spirit } remove_ideas = dsa_alk_absentee_pack_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_alk_canneries_of_our_own
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 19
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_alk_abolish_the_traps }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 15
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			463 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			dsa_strengthen_farms = yes
+		}
+	}
+
+	focus = {
+		id = dsa_alk_a_government_that_pays_in_gold
+		icon = GFX_focus_generic_expand_gold_mining
+		x = 22
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_alk_everything_comes_from_seattle }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = {
+			base = 25
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_ideas = dsa_alk_pays_in_gold_spirit
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_alk_the_dredges_of_fairbanks
+		icon = GFX_focus_generic_mineral_prospecting
+		x = 21
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_alk_a_government_that_pays_in_gold }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			463 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			add_tech_bonus = { name = dsa_alk_dredges bonus = 0.5 uses = 1 category = excavation_tech }
+		}
+	}
+
+	focus = {
+		id = dsa_alk_after_kennecott
+		icon = GFX_focus_generic_railroad
+		x = 23
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_alk_a_government_that_pays_in_gold }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			dsa_strengthen_works = yes
+			add_stability = 0.03
+			463 = { add_resource = { type = chromium amount = 2 } }
+		}
+	}
+
+	focus = {
+		id = dsa_alk_the_north_road
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 17
+		y = 5
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 25
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_political_power = 25
+			dsa_strengthen_works = yes
+		}
+	}
+
+	focus = {
+		id = dsa_alk_letters_to_the_neighbors
+		icon = GFX_goal_generic_improve_relations
+		x = 15
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_alk_the_north_road }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			custom_effect_tooltip = dsa_tt_alk_offer_north
+			if = {
+				limit = { country_exists = BCL }
+				BCL = { country_event = { id = dsa_alk.6 days = 2 } }
+			}
+			else_if = {
+				limit = { country_exists = CAN }
+				CAN = { country_event = { id = dsa_alk.6 days = 2 } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_alk_the_first_two_hundred_miles
+		icon = GFX_focus_generic_railroad
+		x = 15
+		y = 7
+		cost = 14
+		prerequisite = { focus = dsa_alk_letters_to_the_neighbors }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			463 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			add_ideas = dsa_alk_road_gangs_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_alk_open_to_traffic
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 15
+		y = 8
+		cost = 14
+		prerequisite = { focus = dsa_alk_the_first_two_hundred_miles }
+		available = {
+			has_country_flag = dsa_alk_road_agreed
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 25 }
+		completion_reward = {
+			if = { limit = { has_idea = dsa_alk_road_gangs_spirit } remove_ideas = dsa_alk_road_gangs_spirit }
+			add_ideas = dsa_alk_north_road_spirit
+			463 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = dsa_alk_a_chain_of_airfields
+		icon = GFX_goal_generic_air_production
+		x = 17
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_alk_the_north_road }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = {
+			base = 18
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			463 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+			air_experience = 10
+		}
+	}
+
+	focus = {
+		id = dsa_alk_the_bush_pilots
+		icon = GFX_goal_generic_air_fighter
+		x = 17
+		y = 7
+		cost = 10
+		prerequisite = { focus = dsa_alk_a_chain_of_airfields }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			air_experience = 20
+			add_tech_bonus = { name = dsa_alk_bush bonus = 0.5 uses = 1 category = air_equipment }
+		}
+	}
+
+	focus = {
+		id = dsa_alk_school_of_the_cold
+		icon = GFX_goal_generic_scientific_exchange
+		x = 19
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_alk_the_north_road }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 25
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = dsa_alk_the_railroad_shops
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 19
+		y = 7
+		cost = 10
+		prerequisite = { focus = dsa_alk_school_of_the_cold }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 12
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			463 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = dsa_alk_half_the_people
+		icon = GFX_goal_generic_political_pressure
+		x = 28
+		y = 0
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS }
+		ai_will_do = { base = 25 }
+		completion_reward = {
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_alk_repeal_the_literacy_law
+		icon = GFX_goal_support_democracy
+		x = 27
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_alk_half_the_people }
+		mutually_exclusive = { focus = dsa_alk_the_signs_stay_up }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS FOCUS_FILTER_MANPOWER }
+		ai_will_do = { base = 30 }
+		completion_reward = {
+			add_stability = 0.03
+			add_manpower = 1000
+			dsa_push_native_sovereignty = yes
+		}
+	}
+
+	focus = {
+		id = dsa_alk_one_school
+		icon = GFX_goal_generic_scientific_exchange
+		x = 26
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_alk_repeal_the_literacy_law }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			dsa_strengthen_relief = yes
+			add_stability = 0.02
+			add_political_power = -25
+		}
+	}
+
+	focus = {
+		id = dsa_alk_the_wrangell_claim
+		icon = GFX_goal_generic_forceful_treaty
+		x = 28
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_alk_repeal_the_literacy_law }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS }
+		ai_will_do = { base = 18 }
+		completion_reward = {
+			if = { limit = { NOT = { has_idea = dsa_treaties_kept_spirit } } add_ideas = dsa_treaties_kept_spirit }
+			dsa_calm_native_sovereignty = yes
+			add_political_power = -75
+		}
+	}
+
+	focus = {
+		id = dsa_alk_equal_rights
+		icon = GFX_goal_generic_national_unity
+		x = 26
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_alk_one_school }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 25 }
+		completion_reward = {
+			set_country_flag = dsa_alk_equal_rights
+			add_ideas = dsa_alk_equal_rights_spirit
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = dsa_alk_a_seat_for_every_village
+		icon = GFX_goal_generic_political_pressure
+		x = 28
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_alk_equal_rights }
+		prerequisite = { focus = dsa_alk_the_wrangell_claim }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS FOCUS_FILTER_MANPOWER }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			add_manpower = 2000
+			dsa_strengthen_government = yes
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = dsa_alk_the_signs_stay_up
+		icon = GFX_goal_generic_dangerous_deal
+		x = 29
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_alk_half_the_people }
+		mutually_exclusive = { focus = dsa_alk_repeal_the_literacy_law }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 5 has_idea = dsa_alk_development_authority_spirit }
+		}
+		completion_reward = {
+			add_ideas = dsa_alk_signs_stay_up_spirit
+			custom_effect_tooltip = dsa_tt_alk_lasting
+			custom_effect_tooltip = dsa_tt_alk_one_school_choice
+			dsa_push_native_sovereignty = yes
+			add_stability = -0.05
+			every_other_country = { limit = { has_government = democratic dsa_is_state_nation = yes } add_opinion_modifier = { target = ROOT modifier = dsa_alk_signs_in_the_windows } }
+			country_event = { id = dsa_alk.5 days = 60 }
+		}
+	}
+
+	focus = {
+		id = dsa_alk_two_companies_at_chilkoot
+		icon = GFX_goal_generic_position_armies
+		x = 1
+		y = 6
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 25
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			army_experience = 5
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_alk_the_territorial_guard
+		icon = GFX_goal_generic_military_sphere
+		x = 0
+		y = 7
+		cost = 10
+		prerequisite = { focus = dsa_alk_two_companies_at_chilkoot }
+		available = {
+			has_completed_focus = dsa_alk_repeal_the_literacy_law
+			NOT = { has_idea = dsa_alk_signs_stay_up_spirit }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 30
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_ideas = dsa_alk_territorial_guard_spirit
+			army_experience = 10
+			add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 1000 }
+		}
+	}
+
+	focus = {
+		id = dsa_alk_scouts_of_the_north
+		icon = GFX_focus_generic_winter_warfare
+		x = 0
+		y = 8
+		cost = 10
+		prerequisite = { focus = dsa_alk_the_territorial_guard }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 15
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			army_experience = 15
+			add_tech_bonus = { name = dsa_alk_scouts bonus = 1 uses = 1 category = mountaineers_tech }
+			add_ideas = dsa_alk_scouts_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_alk_hired_regulars
+		icon = GFX_goal_generic_small_arms
+		x = 2
+		y = 7
+		cost = 10
+		prerequisite = { focus = dsa_alk_two_companies_at_chilkoot }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 12
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_manpower = 1500
+			add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 1000 }
+			add_political_power = -50
+		}
+	}
+
+	focus = {
+		id = dsa_alk_seaplanes_at_sitka
+		icon = GFX_goal_generic_air_naval_bomber
+		x = 2
+		y = 8
+		cost = 10
+		prerequisite = { focus = dsa_alk_the_territorial_guard focus = dsa_alk_hired_regulars }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_NAVY_XP }
+		ai_will_do = {
+			base = 14
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			463 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+			add_tech_bonus = { name = dsa_alk_seaplanes bonus = 0.5 uses = 1 category = naval_air }
+		}
+	}
+
+	focus = {
+		id = dsa_alk_kodiak_and_dutch_harbor
+		icon = GFX_goal_generic_fortify_city
+		x = 1
+		y = 9
+		cost = 10
+		prerequisite = { focus = dsa_alk_seaplanes_at_sitka }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		ai_will_do = { base = 14 }
+		completion_reward = {
+			463 = { add_building_construction = { type = radar_station level = 1 instant_build = yes } }
+			463 = { add_building_construction = { type = anti_air_building level = 2 instant_build = yes } }
+			navy_experience = 10
+		}
+	}
+
+	focus = {
+		id = dsa_alk_the_last_island
+		icon = GFX_focus_generic_western_pacific
+		x = 1
+		y = 10
+		cost = 10
+		prerequisite = { focus = dsa_alk_kodiak_and_dutch_harbor }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			650 = { add_building_construction = { type = air_base level = 1 instant_build = yes } }
+			army_experience = 10
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = dsa_alk_whoever_holds_alaska
+		icon = GFX_goal_generic_military_deal
+		x = 3
+		y = 9
+		cost = 10
+		prerequisite = { focus = dsa_alk_seaplanes_at_sitka }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_war_support = 0.05
+			dsa_strengthen_standing = yes
+			add_political_power = 50
+		}
+	}
+
+}
