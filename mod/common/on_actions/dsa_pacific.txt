@@ -4,6 +4,10 @@ on_actions = {
 	on_startup = {
 		effect = {
 			FED = { dsa_find_voices = yes }
+			NFL = {
+				set_variable = { dsa_nfl_solvency = 20 }
+				set_variable = { dsa_nfl_consent = 25 }
+			}
 			NVS = {
 				set_variable = { dsa_nvs_threat = 45 }
 				set_variable = { dsa_nvs_ceiling = 100 }
@@ -32,6 +36,28 @@ on_actions = {
 	}
 	on_monthly = {
 		effect = {
+			if = {
+				limit = { original_tag = NFL }
+			dsa_find_voices = yes
+			if = { limit = { dsa_nfl_ore_contracted = yes } add_to_variable = { dsa_nfl_solvency = 1 } }
+			if = { limit = { OR = { has_idea = dsa_nfl_the_dole_spirit has_idea = dsa_nfl_the_double_dole_spirit } } subtract_from_variable = { dsa_nfl_solvency = 0.5 } }
+			if = { limit = { has_war = yes } add_to_variable = { dsa_nfl_solvency = 1 } }
+			if = {
+				limit = { has_government = democratic }
+				add_to_variable = { dsa_nfl_consent = 1 }
+			}
+			else_if = {
+				limit = { NOT = { has_government = communism } check_variable = { dsa_nfl_consent > 30 } }
+				subtract_from_variable = { dsa_nfl_consent = 0.5 }
+			}
+			clamp_variable = { var = dsa_nfl_solvency min = 0 max = 100 }
+			clamp_variable = { var = dsa_nfl_consent min = 0 max = 100 }
+			if = {
+				limit = { country_exists = ENG country_exists = GER ENG = { has_war_with = GER } NOT = { has_country_flag = dsa_nfl_botwood } }
+				set_country_flag = dsa_nfl_botwood
+				country_event = { id = dsa_nfl.7 days = 2 }
+			}
+			}
 			if = {
 				limit = { original_tag = NVS }
 			dsa_find_voices = yes
