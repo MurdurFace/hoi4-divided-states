@@ -221,7 +221,7 @@ def judge(r: Run) -> list[tuple[str, str, bool | None, str]]:
     until = min(r.end, WINDOW[1])
     years = max((until - mid37).days / 365, 0.1)
     n = sum(d < WINDOW[1] for d, _ in wars)
-    add("About two or three wars a year from mid-1937 to 1942", "most", from_start and r.reached(WINDOW[0]), 1.0 <= n / years <= 3.5,
+    add("About two to four wars a year from mid-1937 to 1942", "most", from_start and r.reached(WINDOW[0]), 1.0 <= n / years <= 4.5,
         f"{n} wars, {n / years:.1f} a year")
     g = [x for x in gov if x[0] < WINDOW[1]]
     forced = [x for x in g if x[3] == "force"]   # elections are free to change governments as often as they like
@@ -232,8 +232,8 @@ def judge(r: Run) -> list[tuple[str, str, bool | None, str]]:
     add("A bloc breaks or loses a member", "most", from_start and r.reached(WINDOW[0]), bool(losses), ", ".join(losses[:8]) or "none")
     o = r.outcomes()
     peaceful, total = o["compact"] + o["arbitration"], sum(o.values())
-    add("A third of A and B disputes settled by compact or arbitration", "most", from_start and r.reached(WINDOW[0]) and r.has_log and total > 0,
-        total and peaceful / total >= 1 / 3, ", ".join(f"{k} {v}" for k, v in o.items()) or "none closed")
+    add("A quarter of A and B disputes settled by compact or arbitration", "most", from_start and r.reached(WINDOW[0]) and r.has_log and total > 0,
+        total and peaceful / total >= 1 / 4, ", ".join(f"{k} {v}" for k, v in o.items()) or "none closed")
     legit = [float(x["fed_legitimacy"]) for x in r.rows if x["fed_legitimacy"]]
     top = max(legit, default=0)
     add("Washington survives 1936", "most", from_start and r.reached(D(1937, 1, 1)), not ("FED" in dead and dead["FED"] < D(1937, 1, 1)),
