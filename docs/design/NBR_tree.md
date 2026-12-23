@@ -5,14 +5,14 @@ numbered sources or by section. What every province shares is in [canada_shared.
 
 | File | Holds |
 | --- | --- |
-| [data/focus/NBR.toml](../../data/focus/NBR.toml) | 64 focuses of its own, 95 seen with the shared branches |
+| [data/focus/NBR.toml](../../data/focus/NBR.toml) | 64 focuses of its own, 92 seen with the shared branches |
 | [data/world/NBR.toml](../../data/world/NBR.toml) | The corridor, the patience of the French-speaking third |
 | [data/ideas/NBR.toml](../../data/ideas/NBR.toml), [events](../../data/events/NBR.toml), [characters](../../data/characters/NBR.toml) | Spirits, 33 events, 17 people |
 
 ## 1. What it keeps
 
-The shared economy, militia and Ottawa branches. Hidden: *The Branch Plants* (with the arsenal and tools behind it), replaced by *The Crown Woods*; *A Marketing Board*,
-replaced by *Seed Potatoes*; and *The Second Shift*, to hold a tier 5 country to its budget.
+The shared economy, militia and Ottawa branches. Hidden: *The Branch Plants* (with the arsenal and tools behind it), replaced by *The Crown Woods*, and *A Marketing Board*,
+replaced by *Seed Potatoes*. On paper the AI gains 7.3 factories (budget 6 to 8), about 10 research bonuses, and finishes 53 focuses by 1945.
 
 ## 2. What a player must give up
 

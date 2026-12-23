@@ -1,0 +1,287 @@
+# Prince Edward Island's own rule: people are the currency, and nobody says no (docs/design/PEI_tree.md section 3). Built by tools/pacific.py.
+# 
+# dsa_pei_hands      people free to take on something new. Starts at 2,000. A job takes some and gives them back when it ends
+# dsa_pei_unopposed  0 to 100: how many laws have gone through without a voice against them. At 60 a foolish one is found out
+
+# ---- Hands ----
+
+[[startup]]
+effect = """
+PEI = {
+	set_variable = { dsa_pei_hands = 2000 }
+	set_variable = { dsa_pei_unopposed = 20 }
+}
+"""
+
+[[effect]]
+id = "dsa_pei_more_hands"
+body = """
+custom_effect_tooltip = dsa_pei_tt_more_hands
+hidden_effect = { add_to_variable = { dsa_pei_hands = 300 } }
+"""
+
+[[effect]]
+id = "dsa_pei_fewer_hands"
+body = """
+custom_effect_tooltip = dsa_pei_tt_fewer_hands
+hidden_effect = { subtract_from_variable = { dsa_pei_hands = 300 } clamp_variable = { var = dsa_pei_hands min = 0 max = 9000 } }
+"""
+
+[[effect]]
+id = "dsa_pei_nobody_says_no"
+body = """
+custom_effect_tooltip = dsa_pei_tt_unopposed_up
+hidden_effect = { add_to_variable = { dsa_pei_unopposed = 20 } clamp_variable = { var = dsa_pei_unopposed min = 0 max = 100 } }
+"""
+
+[[effect]]
+id = "dsa_pei_somebody_says_no"
+body = """
+custom_effect_tooltip = dsa_pei_tt_unopposed_down
+hidden_effect = { subtract_from_variable = { dsa_pei_unopposed = 20 } clamp_variable = { var = dsa_pei_unopposed min = 0 max = 100 } }
+"""
+
+[[trigger]]
+id = "dsa_pei_have_hands"
+body = "check_variable = { var = dsa_pei_hands value = 299 compare = greater_than }"
+
+[[monthly]]
+tag = "PEI"
+effect = """
+# People leave for the mainland, fewer of them if there is something to stay for.
+subtract_from_variable = { dsa_pei_hands = 15 }
+if = { limit = { has_idea = dsa_pei_credit_unions_spirit } add_to_variable = { dsa_pei_hands = 10 } }
+if = { limit = { has_country_flag = dsa_pei_something_to_stay_for } add_to_variable = { dsa_pei_hands = 10 } }
+if = { limit = { has_government = fascism } subtract_from_variable = { dsa_pei_hands = 30 } }
+clamp_variable = { var = dsa_pei_hands min = 0 max = 9000 }
+if = {
+	limit = { check_variable = { dsa_pei_unopposed > 59 } }
+	set_variable = { dsa_pei_unopposed = 10 }
+	if = {
+		limit = { NOT = { has_country_flag = dsa_pei_first_foolish_law } }
+		set_country_flag = dsa_pei_first_foolish_law
+		country_event = { id = dsa_pei.3 days = 10 }
+	}
+	else = { country_event = { id = dsa_pei.4 days = 10 } }
+}
+"""
+
+[[category]]
+id = "dsa_pei_hands_category"
+tag = "PEI"
+name = "Eighty-Eight Thousand People"
+desc = "This country has one thing to spend, and it is people. §Y[?dsa_pei_hands|0]§! pairs of hands are free. Every job takes some, and gives them back only when it is stopped. A few leave on the boat each month. There is also nobody in the House to say no. The count of laws that nobody opposed stands at §Y[?dsa_pei_unopposed|0]§!, and at §R60§! we will find out what was in one of them."
+icon = "GFX_decision_category_generic_civil_support"
+
+[[decision]]
+category = "dsa_pei_hands_category"
+id = "dsa_pei_hire_harvest"
+name = "600 Hands for the Harvest"
+desc = "Two weeks off school, and everybody's back hurts. It is the only work on the Island that nobody has ever tried to get out of."
+icon = "generic_welfare"
+cost = 15
+cooldown = 90
+visible = "NOT = { has_idea = dsa_pei_hands_harvest_spirit }"
+available = "check_variable = { var = dsa_pei_hands value = 599 compare = greater_than }"
+effect = """
+hidden_effect = { subtract_from_variable = { dsa_pei_hands = 600 } }
+add_ideas = dsa_pei_hands_harvest_spirit
+"""
+ai = "base = 8"
+
+[[decision]]
+category = "dsa_pei_hands_category"
+id = "dsa_pei_free_harvest"
+name = "Send the Harvest Hands Home"
+desc = "Six hundred people will be free for something else. The potatoes will have to look after themselves."
+icon = "generic_political_discourse"
+cost = 10
+cooldown = 90
+visible = "has_idea = dsa_pei_hands_harvest_spirit"
+effect = """
+hidden_effect = { add_to_variable = { dsa_pei_hands = 600 } }
+if = { limit = { has_idea = dsa_pei_hands_harvest_spirit } remove_ideas = dsa_pei_hands_harvest_spirit }
+"""
+ai = "base = 0"
+
+[[decision]]
+category = "dsa_pei_hands_category"
+id = "dsa_pei_hire_foxes"
+name = "400 Hands for the Foxes"
+desc = "They must be fed, brushed and kept from being startled. It is steady work, and you get bitten."
+icon = "generic_industry"
+cost = 15
+cooldown = 90
+visible = "NOT = { has_idea = dsa_pei_hands_foxes_spirit } has_idea = dsa_pei_silver_fox_spirit"
+available = "check_variable = { var = dsa_pei_hands value = 399 compare = greater_than }"
+effect = """
+hidden_effect = { subtract_from_variable = { dsa_pei_hands = 400 } }
+add_ideas = dsa_pei_hands_foxes_spirit
+"""
+ai = "base = 5"
+
+[[decision]]
+category = "dsa_pei_hands_category"
+id = "dsa_pei_free_foxes"
+name = "Take the Hands Off the Foxes"
+desc = "The foxes will miss them. The feeling is not returned."
+icon = "generic_political_discourse"
+cost = 10
+cooldown = 90
+visible = "has_idea = dsa_pei_hands_foxes_spirit"
+effect = """
+hidden_effect = { add_to_variable = { dsa_pei_hands = 400 } }
+if = { limit = { has_idea = dsa_pei_hands_foxes_spirit } remove_ideas = dsa_pei_hands_foxes_spirit }
+"""
+ai = """
+base = 0
+modifier = { add = 5 NOT = { has_idea = dsa_pei_silver_fox_spirit } }
+"""
+
+[[decision]]
+category = "dsa_pei_hands_category"
+id = "dsa_pei_hire_boats"
+name = "500 Hands for the Boats"
+desc = "The lobster season is eight weeks long and starts at four in the morning. A boy who can bait a trap is a man for as long as it lasts."
+icon = "generic_naval"
+cost = 15
+cooldown = 90
+visible = "NOT = { has_idea = dsa_pei_hands_boats_spirit }"
+available = "check_variable = { var = dsa_pei_hands value = 499 compare = greater_than }"
+effect = """
+hidden_effect = { subtract_from_variable = { dsa_pei_hands = 500 } }
+add_ideas = dsa_pei_hands_boats_spirit
+"""
+ai = "base = 6"
+
+[[decision]]
+category = "dsa_pei_hands_category"
+id = "dsa_pei_free_boats"
+name = "Bring the Boats In"
+desc = "Five hundred people come ashore, and there is lobster for supper for a week."
+icon = "generic_political_discourse"
+cost = 10
+cooldown = 90
+visible = "has_idea = dsa_pei_hands_boats_spirit"
+effect = """
+hidden_effect = { add_to_variable = { dsa_pei_hands = 500 } }
+if = { limit = { has_idea = dsa_pei_hands_boats_spirit } remove_ideas = dsa_pei_hands_boats_spirit }
+"""
+ai = "base = 0"
+
+[[decision]]
+category = "dsa_pei_hands_category"
+id = "dsa_pei_hire_works"
+name = "300 Hands for the Roads"
+desc = "The soil is red, deep and beautiful, and a car can sink into it up to the doors. Three hundred men and some gravel would help."
+icon = "generic_train"
+cost = 15
+cooldown = 90
+visible = "NOT = { has_idea = dsa_pei_hands_works_spirit }"
+available = "check_variable = { var = dsa_pei_hands value = 299 compare = greater_than }"
+effect = """
+hidden_effect = { subtract_from_variable = { dsa_pei_hands = 300 } }
+add_ideas = dsa_pei_hands_works_spirit
+"""
+ai = "base = 7"
+
+[[decision]]
+category = "dsa_pei_hands_category"
+id = "dsa_pei_free_works"
+name = "Put the Shovels Away"
+desc = "The road goes as far as it goes."
+icon = "generic_political_discourse"
+cost = 10
+cooldown = 90
+visible = "has_idea = dsa_pei_hands_works_spirit"
+effect = """
+hidden_effect = { add_to_variable = { dsa_pei_hands = 300 } }
+if = { limit = { has_idea = dsa_pei_hands_works_spirit } remove_ideas = dsa_pei_hands_works_spirit }
+"""
+ai = "base = 0"
+
+[[decision]]
+category = "dsa_pei_hands_category"
+id = "dsa_pei_hire_highlanders"
+name = "800 Hands for the Highlanders"
+desc = "Eight hundred men is nearly one from every road on the Island. In a big country it would be a rounding error."
+icon = "generic_civil_support"
+cost = 15
+cooldown = 90
+visible = "NOT = { has_idea = dsa_pei_hands_highlanders_spirit }"
+available = "check_variable = { var = dsa_pei_hands value = 799 compare = greater_than }"
+effect = """
+hidden_effect = { subtract_from_variable = { dsa_pei_hands = 800 } }
+add_ideas = dsa_pei_hands_highlanders_spirit
+"""
+ai = """
+base = 1
+modifier = { add = 15 has_war = yes }
+"""
+
+[[decision]]
+category = "dsa_pei_hands_category"
+id = "dsa_pei_free_highlanders"
+name = "Send the Highlanders Home"
+desc = "They hand in the kilts and keep the boots."
+icon = "generic_political_discourse"
+cost = 10
+cooldown = 90
+visible = "has_idea = dsa_pei_hands_highlanders_spirit"
+available = "has_war = no"
+effect = """
+hidden_effect = { add_to_variable = { dsa_pei_hands = 800 } }
+if = { limit = { has_idea = dsa_pei_hands_highlanders_spirit } remove_ideas = dsa_pei_hands_highlanders_spirit }
+"""
+ai = "base = 1"
+
+# ---- Before lunch ----
+
+[[decision]]
+category = "dsa_pei_hands_category"
+id = "dsa_pei_pass_it_before_lunch"
+name = "Pass It Before Lunch"
+desc = "Thirty hands go up. It saves a great deal of time. If there is anything wrong with it, somebody will be sure to mention it later."
+icon = "generic_political_address"
+cost = 0
+cooldown = 120
+visible = "has_idea = dsa_pei_clean_sweep_spirit"
+effect = """
+add_political_power = 60
+dsa_pei_nobody_says_no = yes
+"""
+ai = "base = 2"
+
+[[decision]]
+category = "dsa_pei_hands_category"
+id = "dsa_pei_read_it_aloud"
+name = "Read It Aloud First"
+desc = "The Clerk reads the whole bill, slowly, with the windows shut. By page nine somebody always has a question."
+icon = "generic_political_discourse"
+cost = 40
+cooldown = 120
+visible = "check_variable = { dsa_pei_unopposed > 19 }"
+effect = """
+dsa_pei_somebody_says_no = yes
+add_stability = 0.01
+"""
+ai = """
+base = 1
+modifier = { add = 8 check_variable = { dsa_pei_unopposed > 39 } }
+"""
+
+[[decision]]
+category = "dsa_pei_hands_category"
+id = "dsa_pei_the_tormentine_dues"
+name = "Refuse the Tormentine Dues"
+desc = "They charge by the cow. Stop paying, print the bill in every newspaper on the mainland, and let New Brunswick explain it."
+icon = "generic_break_treaty"
+cost = 35
+cooldown = 365
+visible = "has_idea = dsa_pei_ferry_dues_spirit country_exists = NBR"
+available = "NOT = { has_war_with = NBR }"
+effect = """
+if = { limit = { country_exists = NBR } NBR = { add_opinion_modifier = { target = ROOT modifier = dsa_pei_ferry_quarrel } } }
+NBR = { country_event = { id = dsa_pei.20 days = 5 } }
+"""
+ai = "base = 6"
