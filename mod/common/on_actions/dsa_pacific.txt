@@ -4,6 +4,11 @@ on_actions = {
 	on_startup = {
 		effect = {
 			FED = { dsa_find_voices = yes }
+			ABA = {
+				set_variable = { dsa_aba_faith = 70 }
+				set_variable = { dsa_aba_credit = 40 }
+				dsa_aba_settle_numbers = yes
+			}
 			CAN = { set_variable = { dsa_ca_gold = 180.5 } set_variable = { dsa_ca_signed_count = 0 } }
 			every_country = {
 				limit = { dsa_ca_founding_province = yes }
@@ -27,6 +32,51 @@ on_actions = {
 	}
 	on_monthly = {
 		effect = {
+			if = {
+				limit = { original_tag = ABA }
+			dsa_find_voices = yes
+			if = {
+				limit = { has_country_flag = dsa_aba_promise_over }
+				if = { limit = { check_variable = { dsa_aba_faith < 50 } } add_to_variable = { dsa_aba_faith = 1 } }
+				if = { limit = { check_variable = { dsa_aba_faith > 50 } } subtract_from_variable = { dsa_aba_faith = 1 } }
+			}
+			else_if = { limit = { has_idea = dsa_aba_dividend_25_spirit } add_to_variable = { dsa_aba_faith = 3 } }
+			else_if = { limit = { has_idea = dsa_aba_dividend_5_spirit } add_to_variable = { dsa_aba_faith = 1 } }
+			else = { subtract_from_variable = { dsa_aba_faith = 2 } }
+			if = { limit = { has_idea = dsa_aba_dividend_25_spirit } subtract_from_variable = { dsa_aba_credit = 7 } }
+			if = { limit = { has_idea = dsa_aba_dividend_5_spirit } subtract_from_variable = { dsa_aba_credit = 1 } }
+			# Oil is the only thing that raises both.
+			if = {
+				limit = { has_country_flag = dsa_aba_oil_flows controls_state = 1239 }
+				add_to_variable = { dsa_aba_faith = 0.5 }
+				add_to_variable = { dsa_aba_credit = 0.5 }
+			}
+			# A province that has begun to pay its bondholders is no longer in default.
+			if = {
+				limit = { has_idea = dsa_balanced_books_spirit }
+				if = { limit = { has_idea = dsa_ca_defaulted_spirit } remove_ideas = dsa_ca_defaulted_spirit }
+				add_to_variable = { dsa_aba_credit = 0.5 }
+			}
+			if = { limit = { has_idea = dsa_ca_defaulted_spirit } subtract_from_variable = { dsa_aba_credit = 0.5 } }
+			dsa_aba_settle_numbers = yes
+			# The field that was run flat out begins to fail.
+			if = {
+				limit = { date > 1941.1.1 has_country_flag = dsa_aba_wells_wasted controls_state = 1239 NOT = { has_country_flag = dsa_aba_wells_failed } }
+				set_country_flag = dsa_aba_wells_failed
+				1239 = { add_resource = { type = oil amount = -4 } }
+			}
+			# Either number at its end is a crisis, at most once a year.
+			if = {
+				limit = { check_variable = { dsa_aba_credit < 10 } NOT = { has_country_flag = dsa_aba_crisis } }
+				set_country_flag = { flag = dsa_aba_crisis value = 1 days = 365 }
+				country_event = { id = dsa_aba.16 days = 3 }
+			}
+			else_if = {
+				limit = { check_variable = { dsa_aba_faith < 10 } has_government = neutrality NOT = { has_country_flag = dsa_aba_promise_over } NOT = { has_country_flag = dsa_aba_crisis } }
+				set_country_flag = { flag = dsa_aba_crisis value = 1 days = 365 }
+				country_event = { id = dsa_aba.17 days = 3 }
+			}
+			}
 			if = {
 				limit = { OR = { original_tag = ONT original_tag = QUE original_tag = ABA original_tag = SKW original_tag = MNB original_tag = BCL original_tag = NVS original_tag = NBR original_tag = PEI } }
 			dsa_find_voices = yes
@@ -190,6 +240,24 @@ on_actions = {
 				limit = { dsa_union_is_back = yes NOT = { has_country_flag = dsa_union_noticed } }
 				set_country_flag = dsa_union_noticed
 				country_event = { id = dsa_pacific.62 days = 14 }
+			}
+			}
+			if = {
+				limit = { OR = { original_tag = ABA original_tag = SKW original_tag = MNB } }
+			dsa_find_voices = yes
+			if = {
+				limit = {
+					has_country_flag = dsa_prairie_member
+					any_other_country = { has_country_flag = dsa_prairie_member has_war_with = PREV }
+				}
+				set_global_flag = { flag = dsa_prairie_table_broken value = 1 days = 1095 }
+				every_country = {
+					limit = { has_country_flag = dsa_prairie_member }
+					dsa_prairie_leave = yes
+					if = { limit = { has_idea = dsa_prairie_legislature_spirit } remove_ideas = dsa_prairie_legislature_spirit }
+					add_timed_idea = { idea = dsa_prairie_broken_spirit days = 1095 }
+					country_event = { id = dsa_prairie.8 days = 1 }
+				}
 			}
 			}
 		}

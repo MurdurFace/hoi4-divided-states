@@ -134,6 +134,8 @@ def build(game, emit, prefix: str, state_text: dict, pending_states: dict, flag_
         loc += [f' {tag}: "{n["name"]}"', f' {tag}_DEF: "{n["name"]}"', f' {tag}_ADJ: "{n["adjective"]}"']
         if tag not in vanilla:      # Quebec keeps the base game's flags for now
             flag_art(tag, n)
+    for alias, tag in content.cosmetic_flags.items():      # [[name]] in data/world
+        flag_art(alias, nations[tag])
 
     emit(f"common/country_tags/{prefix}_canada.txt", "\n".join(tags) + "\n")
     emit(f"common/names/{prefix}_canada_names.txt", "".join(names), bom=True)

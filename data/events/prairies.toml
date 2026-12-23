@@ -1,0 +1,163 @@
+# The Prairie Union (data/world/prairies.toml; docs/design/MNB_tree.md). FROM is the sender. 1 an invitation, 2 and 3 the answer,
+# 4 one legislature, 5 and 6 the answer, 7 Ottawa hears of it, 8 the table is broken.
+
+namespace = "dsa_prairie"
+
+[[event]]
+n = 1
+title = "An Invitation to the Prairie Conference"
+desc = "In 1932 John Bracken of Manitoba pointed out that three prairie provinces keep three legislatures, three sets of deputy ministers and three asylums, and can afford about one of each. [FROM.GetName] has now sent an invitation to talk about it. The first meeting would share a health board and a wheat office. Nobody would give up a flag, a premier or a grudge."
+picture = "GFX_report_event_generic_conference"
+trigger = "NOT = { has_country_flag = dsa_prairie_member } NOT = { has_war_with = FROM } FROM = { exists = yes }"
+
+[[event.option]]
+name = "Send a delegation, and a list of our own."
+ai_chance = """
+base = 60
+modifier = { factor = 1.5 has_government = democratic }
+modifier = { factor = 0.3 has_government = fascism }
+modifier = { factor = 0.5 NOT = { has_opinion = { target = FROM value > -10 } } }
+"""
+effect = """
+dsa_prairie_join = yes
+FROM = { dsa_prairie_join = yes }
+FROM = { country_event = { id = dsa_prairie.2 days = 2 } }
+"""
+
+[[event.option]]
+name = "We can waste our own money, thank you."
+ai_chance = 40
+effect = """
+add_political_power = 15
+FROM = { country_event = { id = dsa_prairie.3 days = 2 } }
+"""
+
+[[event]]
+n = 2
+title = "They Are Coming to Winnipeg"
+desc = "[FROM.GetName] will come to the Prairie Conference. The delegates have asked for a room with a stove, and for the word union to be left off the letterhead until everyone has read it."
+picture = "GFX_report_event_generic_handshake"
+
+[[event.option]]
+name = "Leave it off. They will get used to the room."
+effect = """
+add_opinion_modifier = { target = FROM modifier = dsa_prairie_shared_table }
+FROM = { add_opinion_modifier = { target = PREV modifier = dsa_prairie_shared_table } }
+"""
+
+[[event]]
+n = 3
+title = "A Polite Refusal"
+desc = "[FROM.GetName] regrets that it cannot attend. The letter gives three reasons, and the third contradicts the first. It wishes the conference every success, and asks for a copy of the figures."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Send the figures."
+ai_chance = 70
+effect = "add_political_power = 10"
+
+[[event.option]]
+name = "Send the figures, with our own arithmetic in the margin."
+ai_chance = 30
+effect = """
+add_political_power = 20
+FROM = { add_opinion_modifier = { target = ROOT modifier = dsa_prairie_margin_notes } }
+"""
+
+[[event]]
+n = 4
+title = "One Legislature"
+desc = "[FROM.GetName] has put the question that the Prairie Conference was careful not to put: one legislature, one premier, one debt. The savings come to several million dollars a year. Ours would be the smaller share of a larger government, a long way from here. §RIf we say yes, our province joins theirs, and our own government ends.§!"
+picture = "GFX_report_event_generic_parliament"
+trigger = "has_country_flag = dsa_prairie_member has_war = no FROM = { exists = yes has_war = no has_country_flag = dsa_prairie_member }"
+
+[[event.option]]
+name = "Vote ourselves out of office."
+ai_chance = """
+base = 35
+modifier = { factor = 2 has_stability < 0.4 }
+modifier = { factor = 1.5 has_opinion = { target = FROM value > 25 } }
+modifier = { factor = 0.1 NOT = { has_government = democratic } }
+modifier = { factor = 0.1 FROM = { OR = { has_government = fascism has_government = communism } } }
+"""
+effect = """
+log = "DSA-LOG [GetDateText] entered the Prairie Union of [FROM.GetTag] [ROOT.GetTag]"
+every_owned_state = { limit = { is_core_of = ROOT } add_core_of = FROM }
+FROM = { dsa_prairie_unite = yes }
+FROM = { country_event = { id = dsa_prairie.5 days = 1 } }
+FROM = { annex_country = { target = ROOT transfer_troops = yes } }
+"""
+
+[[event.option]]
+name = "Keep the conference, and keep our own Speaker."
+ai_chance = 50
+effect = """
+add_political_power = 25
+FROM = { country_event = { id = dsa_prairie.6 days = 1 } }
+"""
+
+[[event.option]]
+name = "Read it aloud to them, slowly, and go home."
+ai_chance = """
+base = 15
+modifier = { factor = 0 has_government = democratic }
+"""
+effect = """
+dsa_prairie_leave = yes
+FROM = { country_event = { id = dsa_prairie.6 days = 1 } }
+"""
+
+[[event]]
+n = 5
+title = "The Last Session"
+desc = "The other legislature met for the last time on Friday. It passed the Union bill, thanked the pages, and could not agree on who should have the clock. The mace is on its way here by train, in a crate marked farm machinery."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Find them seats, and find the clock a wall."
+effect = """
+add_political_power = 50
+add_stability = 0.03
+"""
+
+[[event]]
+n = 6
+title = "Not This Year"
+desc = "The answer is no. It is a friendly no, with a paragraph about the value of the Conference. Their premier has privately let it be known that the savings are not in doubt. What nobody could settle was which capital would become a town with a very large building in it."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "The table is still there."
+effect = "add_political_power = 25"
+
+[[event]]
+n = 7
+title = "The Prairies Agree"
+desc = "Two prairie governments have become one. Nothing in the suspended terms of 1867 says that they may, and nothing that is still in force says that they may not. The law officers have asked for a week. The Prime Minister has consulted several authorities, some of them living, and wishes to hear what the cabinet thinks before he says what he does."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Bless it. It is one fewer deputation."
+ai_chance = 65
+effect = """
+add_political_power = 25
+FROM = { if = { limit = { is_subject_of = CAN } dsa_ca_raise_standing = yes } }
+"""
+
+[[event.option]]
+name = "Object to it in writing, and do nothing else."
+ai_chance = 35
+effect = """
+add_political_power = 15
+FROM = { if = { limit = { is_subject_of = CAN } dsa_ca_lower_standing = yes } }
+"""
+
+[[event]]
+n = 8
+title = "The Table Is Broken"
+desc = "Two members of the Prairie Conference are at war with each other. The shared health board met this morning, because nobody had told it not to. It adjourned at noon, and the doctors shook hands in the corridor and went home to different armies."
+picture = "GFX_report_event_generic_ruins"
+
+[[event.option]]
+name = "Nobody will sit down with us again for a long time."
+effect = "add_stability = -0.05"
