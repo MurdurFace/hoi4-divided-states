@@ -45,7 +45,7 @@ province: what already exists, and where the province's own content goes.
 | | Question | Built |
 | --- | --- | --- |
 | S1 | Does Ottawa fight to keep a province? | **No.** It has one militia division and a police force. It can be generous or close the account |
-| S2 | How many AI provinces should leave? | Two or three of nine by 1940, decided by standing and by each tree. To be measured in the first run |
+| S2 | How many AI provinces should leave? | Two or three of nine by 1940, decided by standing and by each tree. In the 1.2a run none left, because every AI province asked until Ottawa signed. Now each one rolls at the start whether it means to leave (`dsa_ca_wary`: Quebec and Alberta 55 percent, Nova Scotia and British Columbia 45, Ontario and Saskatchewan 35, the rest 25). Such a province asks Ottawa for nothing and votes once its standing is under 35 |
 | S3 | What happens to a province's wars when it leaves? | They end, and it leaves the Allies |
 
 ## To look at in the first run

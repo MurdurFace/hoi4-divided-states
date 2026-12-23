@@ -5,7 +5,7 @@
 #                     the province has signed new terms. Change it with dsa_ca_raise_standing and dsa_ca_lower_standing (10 each).
 # dsa_ca_gold         on CAN: the Bank of Canada's gold in millions of dollars. 180.5 on 31 December 1935 (Ontario's dossier).
 # Flags on a province: dsa_ca_at_the_table, dsa_ca_ready_to_leave (from the shared tree), dsa_ca_signed (new terms),
-# dsa_ca_walked_out (it has left). Global: dsa_ca_new_confederation.
+# dsa_ca_walked_out (it has left), dsa_ca_wary (rolled at the start; only the AI's weights read it). Global: dsa_ca_new_confederation.
 # dsa_ca_leave        the province leaves Canada, its wars and the Allies. Run it in the province's scope.
 # dsa_ca_come_back    the opposite.
 
@@ -15,6 +15,21 @@ CAN = { set_variable = { dsa_ca_gold = 180.5 } set_variable = { dsa_ca_signed_co
 every_country = {
 	limit = { dsa_ca_founding_province = yes }
 	set_variable = { dsa_ca_standing = 50 }
+}
+# Which provinces, played by the AI, mean to leave this time: three or four of nine on average, and different ones each game.
+# In the 1.2a run every one of them asked for terms until Ottawa signed, and none left.
+QUE = { random = { chance = 55 set_country_flag = dsa_ca_wary } }
+ABA = { random = { chance = 55 set_country_flag = dsa_ca_wary } }
+NVS = { random = { chance = 45 set_country_flag = dsa_ca_wary } }
+BCL = { random = { chance = 45 set_country_flag = dsa_ca_wary } }
+SKW = { random = { chance = 35 set_country_flag = dsa_ca_wary } }
+ONT = { random = { chance = 35 set_country_flag = dsa_ca_wary } }
+MNB = { random = { chance = 25 set_country_flag = dsa_ca_wary } }
+NBR = { random = { chance = 25 set_country_flag = dsa_ca_wary } }
+PEI = { random = { chance = 25 set_country_flag = dsa_ca_wary } }
+every_country = {
+	limit = { dsa_ca_founding_province = yes has_country_flag = dsa_ca_wary }
+	log = "DSA-LOG [GetDateText] confederation [THIS.GetTag] wary"
 }
 """
 
@@ -157,6 +172,7 @@ effect = "CAN = { country_event = { id = dsa_confederation.1 days = 5 } }"
 ai = """
 base = 5
 modifier = { factor = 0 has_idea = dsa_ca_ottawa_loan_spirit }
+modifier = { factor = 0 has_country_flag = dsa_ca_wary }
 modifier = { factor = 0 has_country_flag = dsa_ca_ready_to_leave }
 """
 
@@ -174,6 +190,7 @@ effect = "CAN = { country_event = { id = dsa_confederation.4 days = 7 } }"
 ai = """
 base = 5
 modifier = { factor = 3 has_country_flag = dsa_ca_at_the_table }
+modifier = { factor = 0 has_country_flag = dsa_ca_wary }
 modifier = { factor = 0 has_country_flag = dsa_ca_ready_to_leave }
 """
 
@@ -202,6 +219,7 @@ ai = """
 base = 0
 modifier = { add = 4 has_country_flag = dsa_ca_ready_to_leave }
 modifier = { add = 4 check_variable = { dsa_ca_standing < 20 } NOT = { has_country_flag = dsa_ca_at_the_table } }
+modifier = { add = 4 has_country_flag = dsa_ca_wary check_variable = { dsa_ca_standing < 35 } }
 modifier = { add = 2 has_government = communism }
 modifier = { add = 2 has_government = fascism }
 modifier = { factor = 0 has_country_flag = dsa_ca_signed }
@@ -222,8 +240,9 @@ available = "has_war = no country_exists = CAN CAN = { has_capitulated = no }"
 effect = "CAN = { country_event = { id = dsa_confederation.12 days = 5 } }"
 ai = """
 base = 0
-modifier = { add = 3 has_government = democratic has_global_flag = dsa_ca_new_confederation }
+modifier = { add = 3 has_government = democratic has_global_flag = dsa_ca_new_confederation NOT = { has_country_flag = dsa_ca_wary } }
 modifier = { add = 3 has_government = democratic is_in_faction = no has_stability < 0.35 }
+modifier = { factor = 0 has_idea = dsa_ca_on_our_own_spirit }
 """
 
 # ------------------------------------------------------------------- Ottawa's side ----
