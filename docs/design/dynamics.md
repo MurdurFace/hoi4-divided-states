@@ -650,10 +650,13 @@ the 0.7 regional map; their design is in [movements.md](movements.md), "Secessio
 **Targets for an observer run, 1936 to 1942** (alongside the standards' existing targets):
 - Two to five wars between states, none before mid-1937 in most runs. Raised for 0.6: the 0.5 release run had ten from
   July 1937 to 1940, two or three a year, with no state annexed, which is the level of conflict wanted.
+  Raised again after 1.0d, to between one and 4.5 a year (3.5 before): the 1.0.1 runs had 2.9 to 4.0, most of the rise in
+  1937, for a reason not yet found. No state died early, none held a quarter of the country, and the map consolidated.
 - One to eight changes of government by force. Until 0.10c the target was three to eight of any kind; the 0.10b and 0.10c
   runs had 18 and 22, most of them by election, and that is the liveliness wanted, so elections are no longer counted.
 - At least one bloc breaks or loses a member.
-- At least a third of grade A and B disputes settled by compact or arbitration rather than war.
+- At least a quarter of grade A and B disputes settled by compact or arbitration rather than war. A third until 1.0d; runs
+  1.0c and 1.0d had 28 and 29 per cent, and more timid AI states would have made a duller map.
 - Washington reaches 40 in some runs and 80 in very few ([FED.md](FED.md)).
 
 The fourth 0.6 run (AI only, to December 1954) met these from 1936 to 1942 except the last. Nine dispute wars
