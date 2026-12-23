@@ -34,7 +34,7 @@ in Michigan or Minnesota, is it a comrade to be helped, a rival to be controlled
 - **Amtorg**, the Soviet trading company in New York, opened in 1924 at 261 Fifth Avenue, with branches that included Detroit [3].
 - **Engineers and machines.** Ford signed on 31 May 1929 for the works at Gorky. Albert Kahn of Detroit designed factories;
   Arthur McKee of Cleveland planned the steel town of Magnitogorsk in 1930 [3][4]. Purchases were $33.1 million in the year 1927 to 1928 [5].
-- **The American party** had about 66,000 members in 1939. In September 1939 it changed its line on the war after word came from Moscow [2].
+- **The American party** had its headquarters at 35 East 12th Street, New York (Browder's own testimony, seen in a search extract). It had about 66,000 members in 1939. In September 1939 it changed its line on the war after word came from Moscow [2].
 - **People who went.** More than 6,000 North American Finns moved to Soviet Karelia in the early 1930s, at Soviet invitation, many from
   Minnesota and Michigan. They were courted, then suspected, and many were shot or imprisoned in the Great Terror [6][7].
 

@@ -10,9 +10,9 @@ One file for each region. Its events and spirits are ordinary ones (data/events,
   [[effect]], [[trigger]]        id, body: scripted effects and triggers
   [[opinion]]   id, name, value, optional days
 
-Who speaks for America (world.md section 4): scripts never name a state. They write @PACIFIC, @ATLANTIC or @GULF, which
-become event targets holding whichever state nation controls California's coast, New York's port, or the stronger of
-Houston and New Orleans. They are refreshed every month. Guard each use with dsa_<voice>_speaks = yes, because a voice can
+Who speaks for America (world.md section 4): scripts never name a state. They write @PACIFIC, @ATLANTIC, @GULF and so on,
+which become event targets holding whichever state nation controls the regions in VOICES, the stronger one where there are
+two. @ARMS is the state nation with the most military factories. They are refreshed every month. Guard each use with dsa_<voice>_speaks = yes, because a voice can
 fall silent. dsa_union_is_back is true once Washington or Ohio has proclaimed the Union again.
 
 The game's own plans for an AI Japan are written out again without the focus that opens the southern war (hold_the_south).
@@ -24,7 +24,10 @@ import tomllib
 
 from common import DATA
 
-VOICES = {"pacific": [378], "atlantic": [358], "gulf": [375, 371]}   # the regions whose holder speaks
+# The regions whose holder speaks: California's coast; New York's port; Houston, New Orleans; Baltimore; Detroit, Cleveland;
+# San Antonio.
+VOICES = {"pacific": [378], "atlantic": [358], "gulf": [375, 371], "chesapeake": [361], "lakes": [1180, 1183], "border": [1116]}
+ARMS = "arms"   # no region: whoever has the most military factories
 
 SOUTHERN_FOCUS = "JAP_strike_the_southern_road"
 
@@ -59,7 +62,7 @@ def build(c) -> None:
         """Fill in the voices, check the script, and indent it."""
         text = re.sub(r"@([A-Z]+)", lambda m: f"event_target:{p}_{m[1].lower()}_voice", raw)
         for v in set(re.findall(r"@([A-Z]+)", raw)):
-            if v.lower() not in VOICES:
+            if v.lower() not in (*VOICES, ARMS):
                 c.errors.append(f"{where}: unknown voice @{v}")
         for ev in re.findall(r"id\s*=\s*(dsa_\w+\.\d+)", text):
             if ev not in c.known_events:
@@ -82,8 +85,18 @@ def build(c) -> None:
                 find.append(f"\tif = {{ limit = {{ has_event_target = {target} }} {take % stronger} }}\n\telse = {{ {take % ''} }}")
             else:
                 find.append("\t" + take % "")
+    arms = f"{p}_{ARMS}_voice"
+    find.append(f"""\tclear_global_event_target = {arms}
+\tset_temp_variable = {{ {p}_most_arms = 0 }}
+\tevery_country = {{
+\t\tif = {{
+\t\t\tlimit = {{ {p}_is_state_nation = yes check_variable = {{ num_of_military_factories > {p}_most_arms }} }}
+\t\t\tset_temp_variable = {{ {p}_most_arms = num_of_military_factories }}
+\t\t\tsave_global_event_target_as = {arms}
+\t\t}}
+\t}}""")
     effects = [f"{p}_find_voices = {{\n" + "\n".join(find) + "\n}\n"]
-    triggers = [f"{p}_{v}_speaks = {{\n\thas_event_target = {p}_{v}_voice\n\tevent_target:{p}_{v}_voice = {{ exists = yes }}\n}}\n" for v in VOICES]
+    triggers = [f"{p}_{v}_speaks = {{\n\thas_event_target = {p}_{v}_voice\n\tevent_target:{p}_{v}_voice = {{ exists = yes }}\n}}\n" for v in (*VOICES, ARMS)]
     triggers.append(f"{p}_union_is_back = {{\n\tOR = {{\n\t\tFED = {{ exists = yes has_country_flag = {p}_union_proclaimed }}\n"
                     f"\t\tOHI = {{ exists = yes has_country_flag = {p}_columbus_proclaimed }}\n\t}}\n}}\n")
 
