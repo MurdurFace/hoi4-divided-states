@@ -236,7 +236,10 @@ Alaska and Hawaii because every player who carries on past 1945 meets it. To be 
 
 **1.5, Hawaii** ([design/hawaii.md](design/hawaii.md)). A famine from the first day, and five interests to balance: sugar companies,
 garrison, statehood supporters, royalists and unions. Each has trust and power, and a powerful, angry one can start a
-civil war. The outer islands can leave, and a restored kingdom has two roads. The map state is split into four.
+civil war. The outer islands can leave, and a restored kingdom has two roads, and can take
+up the Polynesian confederation it tried to found in the 1880s. Its theme
+is land reform, botched since 1848 and now the player's to settle. Ideas by the_metal_waffle, to be credited in the
+Workshop description and change note when it ships. The map state is split into four.
 
 **1.6, by region.** Twenty-three trees would be slow to build, and many of these states are absorbed early. So the plan is about
 four regional branches on the shared tree (New England, the Plains, the Mountain West and the Deep South), and trees of their own
