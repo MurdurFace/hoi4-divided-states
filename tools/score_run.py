@@ -111,7 +111,8 @@ class Run:
         outside the disputes, and secession wars."""
         out, before = [], set()
         for r in self.rows:
-            now = {f.removesuffix("_war") for f in r["dispute_globals"].split() if f.endswith("_war")}
+            # A bloc that joins a dispute's war sets a second flag, <dispute>_compact_war. It is the same war.
+            now = {f.removesuffix("_war") for f in r["dispute_globals"].split() if f.endswith("_war") and not f.endswith("_compact_war")}
             out += [(r["d"], w) for w in sorted(now - before)]
             before = now
         # A war can start and end between two autosaves, and then only the log shows it.
