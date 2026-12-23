@@ -1,0 +1,1130 @@
+# The Manitoba focus tree. Design and sources: docs/design/MNB_tree.md, citing docs/research/ca/manitoba.md. The shared Canadian
+# branches come from data/focus/canada.toml; agreements, the House and Churchill are in data/world/MNB.toml.
+
+[tree]
+layout = "stacked"   # placed by tools/focus_layout.py: x here only orders the focuses
+id = "dsa_mnb_tree"
+tag = "MNB"
+initial = "dsa_mnb_fifty_five_seats"
+
+[[include]]
+root = "dsa_ca_the_provincial_books"
+dx = 40
+
+[[include]]
+root = "dsa_ca_the_military_district"
+dx = 40
+
+[[include]]
+root = "dsa_ca_the_ottawa_question"
+dx = 40
+
+[opinion]
+dsa_mnb_the_red_river = 25
+
+[loc]
+dsa_mnb_the_red_river = "The Red River works"
+dsa_mnb_tt_house_led = "Labor leads the House with §Y31§! of 55 seats, and needs no partner."
+dsa_mnb_tt_all_party = "Every party is in the cabinet: §Y51§! of 55 votes, for as long as the war or the emergency lasts."
+dsa_mnb_tt_needs_house = "The government has at least §Y28§! votes of 55"
+dsa_mnb_tt_needs_house_NOT = "The government has fewer than §Y28§! votes of 55"
+dsa_mnb_tt_partner_social_credit = "§YSocial Credit§! (5 seats) will keep us in office."
+dsa_mnb_tt_partner_conservatives = "The §YConservatives§! (16 seats) will keep us in office."
+dsa_mnb_tt_partner_labor = "§YIndependent Labor§! (7 seats) will keep us in office."
+dsa_mnb_tt_no_partner = "No party will keep us in office."
+dsa_mnb_tt_agreement = "We have one more §Yagreement§! in force. The rewards come at 1, 3 and 5."
+dsa_mnb_tt_season = "Churchill's season is a §Gmonth longer§! each year."
+dsa_mnb_tt_agreements_cheap = "Every partner is §Gmore likely§! to sign an agreement with us."
+dsa_mnb_tt_charter = "§RWinnipeg's charter is suspended.§! The city will remember who did it."
+dsa_mnb_tt_nothing = "§RNothing is gained by this.§!"
+
+[[focus]]
+id = "dsa_mnb_fifty_five_seats"
+name = "Fifty-Five Seats"
+desc = "John Bracken taught farmers how to grow corn, and was asked to be premier by a party that had won an election without having a leader. That was in 1922. Bracken has no party to speak of, balances the books, and has outlived every colleague who said that it could not go on."
+icon = "GFX_goal_generic_national_unity"
+x = 10
+y = 0
+cost = 5
+filters = ["POLITICAL", "STABILITY"]
+ai = 20
+reward = """
+add_political_power = 50
+add_stability = 0.05
+"""
+
+# ---- Bracken, and fair terms ----
+
+[[focus]]
+id = "dsa_mnb_government_without_party"
+name = "Government Without Party"
+desc = "The premier does not see why a province should be fought over. It should be managed, like a good herd. This makes the premier hard to campaign against, and harder to remember."
+icon = "GFX_focus_generic_conference"
+x = 3
+y = 1
+cost = 7
+requires = ["dsa_mnb_fifty_five_seats"]
+exclusive = ["dsa_mnb_farmer_and_woodsworth", "dsa_mnb_the_citizens_committee", "dsa_mnb_whither_manitoba", "dsa_mnb_shirts_in_the_square"]
+filters = ["POLITICAL", "STABILITY"]
+available = "OR = { has_government = democratic democratic > 0.20 }"
+ai_raw = """
+base = 1
+modifier = { factor = 12 has_government = democratic }
+"""
+reward = """
+add_popularity = { ideology = democratic popularity = 0.03 }
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_mnb_garson_at_the_treasury"
+name = "Garson at the Treasury"
+desc = "Stuart Garson has found out what each department spends on string. He pays the interest first, then the teachers, and then sends Ottawa an itemized account of everything that is really Ottawa's fault."
+icon = "GFX_focus_CHL_strengthen_the_central_bank"
+x = 1
+y = 2
+requires = ["dsa_mnb_government_without_party"]
+filters = ["INDUSTRY"]
+ai = 4
+reward = """
+add_ideas = dsa_mnb_garsons_books_spirit
+add_political_power = -25
+"""
+
+[[focus]]
+id = "dsa_mnb_manitobas_case"
+name = "Manitoba's Case"
+desc = "Garson and William Major, the attorney general, are writing the brief for a new Confederation. It has nine parts and forty tables. It is the most angry document that either of them has ever produced, and it contains no adjectives."
+icon = "GFX_focus_generic_concessions"
+x = 4
+y = 2
+requires = ["dsa_mnb_government_without_party"]
+filters = ["POLITICAL"]
+available = "dsa_mnb_has_the_house = yes"
+ai = 5
+reward = """
+add_political_power = 35
+dsa_mnb_partners_willing = yes
+"""
+
+[[focus]]
+id = "dsa_mnb_an_all_party_cabinet"
+name = "An All-Party Cabinet"
+desc = "Sixteen Conservatives, seven Labor members, five Social Crediters and ourselves will sit around one table, and each has asked not to be put next to one of the others. The seating took until March. After that it was surprisingly quiet."
+icon = "GFX_goal_generic_alliance"
+x = 1
+y = 3
+requires_any = ["dsa_mnb_garson_at_the_treasury", "dsa_mnb_manitobas_case"]
+filters = ["POLITICAL", "STABILITY"]
+available = "OR = { has_war = yes date > 1939.9.1 has_stability < 0.4 }"
+ai = 3
+reward = """
+custom_effect_tooltip = dsa_mnb_tt_all_party
+hidden_effect = {
+	set_country_flag = dsa_mnb_all_party
+	dsa_mnb_settle_house = yes
+}
+add_stability = 0.05
+"""
+
+[[focus]]
+id = "dsa_mnb_the_winnipeg_hearings"
+name = "The Winnipeg Hearings"
+desc = "The commission on Confederation could have opened in any of nine capitals, and has chosen ours. For a week the hotels are full of accountants. Children are brought to look at them."
+icon = "GFX_focus_generic_court"
+x = 4
+y = 3
+requires_any = ["dsa_mnb_garson_at_the_treasury", "dsa_mnb_manitobas_case"]
+filters = ["POLITICAL"]
+available = "date > 1937.11.29"
+ai = 5
+reward = """
+add_political_power = 50
+add_stability = 0.03
+if = { limit = { is_subject_of = CAN } dsa_ca_raise_standing = yes }
+"""
+
+[[focus]]
+id = "dsa_mnb_equal_services"
+name = "Equal Services"
+desc = "A child in Dauphin should have as good a school as a child in Toronto, without anybody having to find gold under Dauphin. Ottawa should take the debts and the unemployed, and the income tax to pay for them. Every province agrees with the first half."
+icon = "GFX_focus_generic_welfare"
+x = 3
+y = 4
+requires_any = ["dsa_mnb_an_all_party_cabinet", "dsa_mnb_the_winnipeg_hearings"]
+filters = ["STABILITY"]
+ai = 4
+reward = """
+dsa_ca_strengthen_relief = yes
+dsa_ca_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_mnb_face_down_hepburn"
+name = "Face Down Hepburn"
+desc = "The premier of Ontario grows onions, drinks whisky, and will not send a dollar west to pay for other people's wheat. He says so on the radio, and is very funny. Go to Toronto and be dull at him until he gives in."
+icon = "GFX_focus_ARG_support_radical_nationalism"
+x = 5
+y = 4
+requires_any = ["dsa_mnb_an_all_party_cabinet", "dsa_mnb_the_winnipeg_hearings"]
+filters = ["POLITICAL"]
+available = """
+country_exists = ONT
+NOT = { has_war_with = ONT }
+"""
+ai = 3
+reward = """
+add_political_power = -15
+ONT = { country_event = { id = dsa_mnb.20 days = 5 } }
+"""
+
+[[focus]]
+id = "dsa_mnb_fair_terms_for_nine"
+name = "Fair Terms for Nine"
+desc = "Manitoba was the fifth province in, and has been arguing about the terms since the week it signed. Nobody is better placed to write the next set. The draft has a clause for everyone, including two that Quebec wrote itself."
+icon = "GFX_focus_generic_treaty"
+x = 3
+y = 5
+requires_any = ["dsa_mnb_equal_services", "dsa_mnb_face_down_hepburn"]
+exclusive = ["dsa_mnb_capital_of_the_west"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+add_stability = 0.05
+add_political_power = 50
+add_ideas = dsa_mnb_fair_terms_spirit
+if = {
+	limit = { is_subject_of = CAN }
+	dsa_ca_raise_standing = yes
+	dsa_ca_raise_standing = yes
+}
+"""
+
+[[focus]]
+id = "dsa_mnb_capital_of_the_west"
+name = "Capital of the West"
+desc = "In 1932 the premier proposed one government for the three prairie provinces. A newspaper reported academic interest, which is what one shows a slide lecture. There is more than academic interest now. There is a deficit in all three."
+icon = "GFX_focus_ARG_the_buenos_aires_conference"
+x = 5
+y = 5
+requires_any = ["dsa_mnb_equal_services", "dsa_mnb_face_down_hepburn"]
+exclusive = ["dsa_mnb_fair_terms_for_nine"]
+filters = ["POLITICAL"]
+ai = 3
+reward = """
+add_political_power = 50
+1234 = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+custom_effect_tooltip = dsa_prairie_tt_ready
+hidden_effect = { set_country_flag = dsa_prairie_ready }
+if = { limit = { is_subject_of = CAN } dsa_ca_lower_standing = yes }
+"""
+
+# ---- Labor ----
+
+[[focus]]
+id = "dsa_mnb_farmer_and_woodsworth"
+name = "Farmer and Woodsworth"
+desc = "S. J. Farmer was mayor of Winnipeg once, and is an accountant by temperament. J. S. Woodsworth was a minister, and is a conscience by profession. Between them they mean to join the city's labor party to the country's, and to be home in time for supper."
+icon = "GFX_focus_NOR_a_resurgent_labor_movement"
+x = 9
+y = 1
+cost = 7
+requires = ["dsa_mnb_fifty_five_seats"]
+exclusive = ["dsa_mnb_government_without_party", "dsa_mnb_the_citizens_committee", "dsa_mnb_whither_manitoba", "dsa_mnb_shirts_in_the_square"]
+filters = ["POLITICAL"]
+available = "democratic > 0.20"
+ai_raw = "base = 2"
+reward = """
+add_popularity = { ideology = democratic popularity = 0.05 }
+dsa_mnb_partner_labor = yes
+"""
+
+[[focus]]
+id = "dsa_mnb_a_government_of_labor"
+name = "A Labor Government"
+desc = "Seven members were elected for labor, and enough of the others have remembered that they were poor once. S. J. Farmer has been asked to form a government. The bond market fell in the morning, and after lunch it read the speech and went back up."
+icon = "GFX_focus_generic_vote"
+x = 9
+y = 2
+requires = ["dsa_mnb_farmer_and_woodsworth"]
+filters = ["POLITICAL"]
+available = """
+date > 1936.7.27
+democratic > 0.45
+"""
+ai = 5
+reward = """
+set_politics = { ruling_party = democratic elections_allowed = yes }
+dsa_mnb_farmer_arrives = yes
+promote_character = dsa_mnb_farmer
+if = { limit = { has_idea = dsa_mnb_brackenism_spirit } remove_ideas = dsa_mnb_brackenism_spirit }
+custom_effect_tooltip = dsa_mnb_tt_house_led
+hidden_effect = {
+	set_country_flag = dsa_mnb_labor_leads
+	dsa_mnb_settle_house = yes
+}
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_mnb_every_adult_a_vote"
+name = "Every Adult a Vote"
+desc = "In 1935 the city council gave every adult a vote in city elections, and the province took it away again. Thirty thousand people in Winnipeg may not vote for mayor. A man who owns a shop in each of three wards may do it three times."
+icon = "GFX_focus_generic_election"
+x = 7
+y = 3
+requires = ["dsa_mnb_a_government_of_labor"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 4
+reward = """
+if = { limit = { has_idea = dsa_mnb_two_cities_spirit } remove_ideas = dsa_mnb_two_cities_spirit }
+add_stability = 0.05
+add_popularity = { ideology = democratic popularity = 0.03 }
+"""
+
+[[focus]]
+id = "dsa_mnb_end_the_wage_tax"
+name = "End the Wage Tax"
+desc = "Two cents of every dollar earned in Manitoba goes to the treasury before it goes home. It was brought in to keep Ottawa's hands off the books. Repeal it, and find the money among people who have more than one dollar."
+icon = "GFX_goal_generic_consumer_goods"
+x = 9
+y = 3
+requires = ["dsa_mnb_a_government_of_labor"]
+filters = ["STABILITY"]
+ai = 4
+reward = """
+add_stability = 0.05
+add_political_power = -35
+add_popularity = { ideology = democratic popularity = 0.02 }
+"""
+
+[[focus]]
+id = "dsa_mnb_hymans_law"
+name = "Hyman's Law"
+desc = "Marcus Hyman wrote the first law in Canada against printing hatred of a whole people. It passed in 1934 without a vote against, and shut down the shirts' newspaper within a year. Extend it to the radio, the lease and the hotel desk."
+icon = "GFX_focus_generic_sympathetic_judges"
+x = 11
+y = 3
+requires = ["dsa_mnb_a_government_of_labor"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 4
+reward = """
+add_ideas = dsa_mnb_hymans_law_spirit
+add_popularity = { ideology = fascism popularity = -0.05 }
+"""
+
+[[focus]]
+id = "dsa_mnb_buy_the_grain_exchange"
+name = "Buy the Grain Exchange"
+desc = "It could be seized, and it will be bought: every seat, at yesterday's price, with a receipt. The brokers feel insulted by how fair it is. The trading floor would make a good gymnasium, says the minister, who is not joking."
+icon = "GFX_focus_GER_the_swiss_gold"
+x = 8
+y = 4
+requires_any = ["dsa_mnb_every_adult_a_vote", "dsa_mnb_end_the_wage_tax", "dsa_mnb_hymans_law"]
+exclusive = ["dsa_mnb_settle_flin_flon"]
+filters = ["INDUSTRY"]
+ai = 3
+reward = """
+1234 = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_political_power = -50
+add_ideas = dsa_mnb_public_exchange_spirit
+"""
+
+[[focus]]
+id = "dsa_mnb_settle_flin_flon"
+name = "Settle Flin Flon"
+desc = "In 1934 the miners struck, ninety police arrived, and a young woman went to jail for making a speech. They want their union recognized, and the other half of their pay cut back. The owners live in New York and will be very sorry to hear of it."
+icon = "GFX_focus_generic_coal_mining"
+x = 10
+y = 4
+requires_any = ["dsa_mnb_every_adult_a_vote", "dsa_mnb_end_the_wage_tax", "dsa_mnb_hymans_law"]
+exclusive = ["dsa_mnb_buy_the_grain_exchange"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 3
+reward = """
+867 = { add_resource = { type = steel amount = 3 } }
+add_stability = 0.05
+add_ideas = dsa_mnb_northern_contract_spirit
+"""
+
+[[focus]]
+id = "dsa_mnb_public_power_for_the_farms"
+name = "Public Power for the Farms"
+desc = "Winnipeg's own electric company sells the cheapest power on the continent to anyone inside the city limits. One mile outside them, people are reading by coal oil. The river does not know where the city limits are."
+icon = "GFX_focus_generic_hydroelectric_energy"
+x = 8
+y = 5
+requires_any = ["dsa_mnb_buy_the_grain_exchange", "dsa_mnb_settle_flin_flon"]
+filters = ["INDUSTRY"]
+ai = 4
+reward = """
+1235 = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+467 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+"""
+
+[[focus]]
+id = "dsa_mnb_amnesty_for_1919"
+name = "Amnesty for 1919"
+desc = "Seven men were convicted for leading a strike. One has since been elected mayor, others have sat in this House, and one runs a trade school. Pardon them, the living and the dead. The Citizens' Committee may send its regrets, or keep them."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 10
+y = 5
+requires_any = ["dsa_mnb_buy_the_grain_exchange", "dsa_mnb_settle_flin_flon"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+add_stability = 0.05
+add_political_power = 25
+if = { limit = { has_idea = dsa_mnb_two_cities_spirit } remove_ideas = dsa_mnb_two_cities_spirit }
+"""
+
+# ---- The Citizens: an emergency government ----
+
+[[focus]]
+id = "dsa_mnb_the_citizens_committee"
+name = "The Citizens' Committee"
+desc = "It ran the other side of the strike in 1919, and never entirely went home. It has a letterhead, a bank account and a number of men with good overcoats, who feel that the time for politics has passed. It usually passes when they are losing."
+icon = "GFX_focus_BRA_national_guard"
+x = 14
+y = 1
+cost = 7
+requires = ["dsa_mnb_fifty_five_seats"]
+exclusive = ["dsa_mnb_government_without_party", "dsa_mnb_farmer_and_woodsworth", "dsa_mnb_whither_manitoba", "dsa_mnb_shirts_in_the_square"]
+filters = ["POLITICAL"]
+available = "OR = { has_government = neutrality neutrality > 0.20 }"
+ai_raw = """
+base = 0
+modifier = { add = 20 has_government = neutrality }
+modifier = { add = 2 neutrality > 0.20 }
+"""
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.20 }
+"""
+
+[[focus]]
+id = "dsa_mnb_the_emergency_administration"
+name = "The Emergency Administration"
+desc = "Colonel Ralph Webb lost a leg in France and was mayor of Winnipeg for most of ten years. Webb has agreed to take charge until the emergency is over, and has asked for a definition of the emergency. The committee is working on it."
+icon = "GFX_focus_generic_military_dictatorship"
+x = 14
+y = 2
+requires = ["dsa_mnb_the_citizens_committee"]
+filters = ["POLITICAL"]
+available = "OR = { has_government = neutrality neutrality > 0.30 }"
+ai = 5
+reward = """
+set_politics = { ruling_party = neutrality elections_allowed = no }
+dsa_mnb_webb_arrives = yes
+promote_character = dsa_mnb_webb
+if = { limit = { has_idea = dsa_mnb_brackenism_spirit } remove_ideas = dsa_mnb_brackenism_spirit }
+dsa_mnb_settle_house = yes
+add_stability = -0.03
+add_ideas = dsa_mnb_emergency_spirit
+"""
+
+[[focus]]
+id = "dsa_mnb_take_over_city_hall"
+name = "Take Over City Hall"
+desc = "The mayor of Winnipeg went to prison in 1919, and was elected afterward by people who knew it. Suspend the charter, send in a commissioner, and change the locks. The mayor has asked if the commissioner would like to be shown where the relief files are."
+icon = "GFX_focus_generic_crush_the_military"
+x = 13
+y = 3
+requires = ["dsa_mnb_the_emergency_administration"]
+exclusive = ["dsa_mnb_a_truce_with_the_mayor"]
+filters = ["POLITICAL"]
+ai = 1
+reward = """
+add_political_power = 50
+add_stability = -0.10
+custom_effect_tooltip = dsa_mnb_tt_charter
+hidden_effect = { set_country_flag = dsa_mnb_charter_suspended }
+"""
+
+[[focus]]
+id = "dsa_mnb_a_truce_with_the_mayor"
+name = "A Truce With the Mayor"
+desc = "Colonel Webb and John Queen have run against each other, shouted at each other, and shared a taxi. They meet in the back room of a cafe. The city will keep its council. The province will pay for the relief. Neither will say who suggested it."
+icon = "GFX_goal_generic_improve_relations"
+x = 15
+y = 3
+requires = ["dsa_mnb_the_emergency_administration"]
+exclusive = ["dsa_mnb_take_over_city_hall"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 4
+reward = """
+if = { limit = { has_idea = dsa_mnb_two_cities_spirit } remove_ideas = dsa_mnb_two_cities_spirit }
+add_political_power = -25
+add_stability = 0.05
+"""
+
+[[focus]]
+id = "dsa_mnb_the_grain_men"
+name = "The Grain Men"
+desc = "James Richardson owns elevators, a brokerage and most of the airplanes in the north, and answers his own telephone. Ask the grain men to lend the province their credit. They have more of it than we do, and have been meaning to mention that."
+icon = "GFX_goal_generic_trade"
+x = 13
+y = 4
+requires_any = ["dsa_mnb_take_over_city_hall", "dsa_mnb_a_truce_with_the_mayor"]
+filters = ["INDUSTRY"]
+ai = 3
+reward = """
+1234 = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_mnb_parade_on_portage"
+name = "A Parade on Portage Avenue"
+desc = "It is a hundred and thirty-two feet wide, so eight companies can march abreast, and it was thirty below. The colonel took the salute standing on the one leg for fifty minutes. The regiments have been full ever since."
+icon = "GFX_goal_generic_allies_build_infantry"
+x = 15
+y = 4
+requires_any = ["dsa_mnb_take_over_city_hall", "dsa_mnb_a_truce_with_the_mayor"]
+filters = ["ARMY_XP", "MANPOWER"]
+ai = 3
+reward = """
+add_manpower = 4000
+army_experience = 15
+add_war_support = 0.05
+"""
+
+[[focus]]
+id = "dsa_mnb_the_emergency_is_over"
+name = "The Emergency Is Over"
+desc = "Somebody has found the definition. By its terms the emergency ended in the spring. Colonel Webb read it, laughed, and named a date for the election, to the great annoyance of several men in good overcoats."
+icon = "GFX_focus_ARG_alvears_democracy"
+x = 14
+y = 5
+requires_any = ["dsa_mnb_the_grain_men", "dsa_mnb_parade_on_portage"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+if = { limit = { has_idea = dsa_mnb_emergency_spirit } remove_ideas = dsa_mnb_emergency_spirit }
+add_stability = 0.08
+if = { limit = { has_country_flag = dsa_mnb_charter_suspended } clr_country_flag = dsa_mnb_charter_suspended }
+set_politics = { ruling_party = neutrality elections_allowed = yes }
+add_popularity = { ideology = democratic popularity = 0.10 }
+"""
+
+# ---- The Communist path ----
+
+[[focus]]
+id = "dsa_mnb_whither_manitoba"
+name = "Whither Manitoba?"
+desc = "James Litterick was a miner in Glasgow and runs the party in Manitoba. Litterick has made a speech with this title, and is in no doubt about the answer. The North End has heard it standing, for two hours, in February."
+icon = "GFX_focus_generic_red_flags"
+x = 19
+y = 1
+cost = 7
+requires = ["dsa_mnb_fifty_five_seats"]
+exclusive = ["dsa_mnb_government_without_party", "dsa_mnb_farmer_and_woodsworth", "dsa_mnb_the_citizens_committee", "dsa_mnb_shirts_in_the_square"]
+filters = ["POLITICAL"]
+available = "OR = { has_government = communism communism > 0.04 }"
+ai_raw = """
+base = 0
+modifier = { add = 20 has_government = communism }
+modifier = { add = 3 communism > 0.30 }
+"""
+reward = """
+add_popularity = { ideology = communism popularity = 0.08 }
+"""
+
+[[focus]]
+id = "dsa_mnb_the_labor_temples"
+name = "The Labor Temples"
+desc = "Volunteers built the Ukrainian Labor Temple in 1918, and gave it two galleries. It has a choir, a mandolin orchestra, a printing press and a soup kitchen, and the police have a man in the third row who has learned most of the songs."
+icon = "GFX_focus_generic_workers"
+x = 18
+y = 2
+requires = ["dsa_mnb_whither_manitoba"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.12 }
+dsa_ca_strengthen_relief = yes
+"""
+
+[[focus]]
+id = "dsa_mnb_a_united_front"
+name = "A United Front"
+desc = "Ask the labor party to stand with us against the shirts and the hunger. They have been asked before. They recall what they were called in the same newspaper the week before that. A few come anyway."
+icon = "GFX_goal_generic_alliance"
+x = 20
+y = 2
+requires = ["dsa_mnb_whither_manitoba"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.12 }
+add_political_power = -15
+"""
+
+[[focus]]
+id = "dsa_mnb_a_workers_government"
+name = "A Workers' Government"
+desc = "Jacob Penner has been an alderman of the North End since 1933, and knows where the drains are. Litterick knows the program. By evening the red flag is over the legislature, just below the Golden Boy, who looks as if he had been expecting somebody else."
+icon = "GFX_focus_GER_proletarian_dictatorship"
+x = 19
+y = 3
+requires_any = ["dsa_mnb_the_labor_temples", "dsa_mnb_a_united_front"]
+filters = ["POLITICAL"]
+available = "OR = { has_government = communism communism > 0.25 }"
+ai = 5
+reward = """
+set_politics = { ruling_party = communism elections_allowed = no }
+dsa_mnb_litterick_arrives = yes
+promote_character = dsa_mnb_litterick
+if = { limit = { has_idea = dsa_mnb_brackenism_spirit } remove_ideas = dsa_mnb_brackenism_spirit }
+dsa_mnb_settle_house = yes
+add_stability = -0.08
+add_ideas = dsa_ca_workers_councils_spirit
+"""
+
+[[focus]]
+id = "dsa_mnb_flin_flon_under_the_miners"
+name = "Flin Flon Under the Miners"
+desc = "The mine, the smelter and the town all belong to a company in New York, down to the lampposts. They have been taken over by the people who work in them. Production is up, breakages are up, and New York has written in the strongest terms to a government that no longer exists."
+icon = "GFX_focus_CONGO_bakwanga_mine"
+x = 18
+y = 4
+requires = ["dsa_mnb_a_workers_government"]
+filters = ["INDUSTRY"]
+ai = 4
+reward = """
+867 = { add_resource = { type = steel amount = 4 } }
+867 = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_stability = -0.02
+"""
+
+[[focus]]
+id = "dsa_mnb_a_land_and_tax_strike"
+name = "The Farms Divide"
+desc = "The party has told the farmers to pay no rent, no tax and no mortgage. Half of them have not paid for years, and are pleased to be thanked for it. The other half own their land, and have started to count their rifles."
+icon = "GFX_focus_DEN_schleswigian_farmers"
+x = 20
+y = 4
+requires = ["dsa_mnb_a_workers_government"]
+filters = ["POLITICAL"]
+ai = 3
+reward = """
+add_political_power = 35
+add_manpower = 2000
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_mnb_orders_from_elsewhere"
+name = "Orders From Elsewhere"
+desc = "A cable has come. The war against fascism, which we have demanded for five years, is an imperialist war as of Tuesday. Everybody is to say so. Litterick has read it four times, and asked the clerk if there was a second page."
+icon = "GFX_focus_generic_soviet_politics"
+x = 18
+y = 5
+requires_any = ["dsa_mnb_flin_flon_under_the_miners", "dsa_mnb_a_land_and_tax_strike"]
+exclusive = ["dsa_mnb_a_party_of_our_own"]
+filters = ["POLITICAL"]
+available = "date > 1939.8.23"
+ai = 2
+reward = """
+add_political_power = 75
+add_stability = -0.08
+add_war_support = -0.10
+"""
+
+[[focus]]
+id = "dsa_mnb_a_party_of_our_own"
+name = "No Second Page"
+desc = "The cable from Moscow has been put in the stove. The party in Manitoba will decide for itself what it thinks about Hitler, which did not take long. A third of the members have resigned, and several more have joined, for the first time, on purpose."
+icon = "GFX_focus_generic_self_management"
+x = 20
+y = 5
+requires_any = ["dsa_mnb_flin_flon_under_the_miners", "dsa_mnb_a_land_and_tax_strike"]
+exclusive = ["dsa_mnb_orders_from_elsewhere"]
+filters = ["POLITICAL", "STABILITY"]
+available = "date > 1939.8.23"
+ai = 3
+reward = """
+add_stability = 0.03
+add_war_support = 0.10
+add_popularity = { ideology = communism popularity = -0.05 }
+"""
+
+[[focus]]
+id = "dsa_mnb_the_price"
+name = "The Price"
+desc = "Two newspapers are closed, and the churches need a permit for a supper. A list is kept of who has asked to leave. Somebody has painted the names of the missing on the wall of the Labor Temple, in the same hand as the old slogans."
+icon = "GFX_goal_generic_propaganda"
+x = 19
+y = 6
+requires_any = ["dsa_mnb_orders_from_elsewhere", "dsa_mnb_a_party_of_our_own"]
+filters = ["POLITICAL"]
+ai = 3
+reward = """
+add_political_power = 25
+add_stability = -0.05
+custom_effect_tooltip = dsa_mnb_tt_nothing
+"""
+
+# ---- The shirts: the weakest movement in the province ----
+
+[[focus]]
+id = "dsa_mnb_shirts_in_the_square"
+name = "Shirts in the Square"
+desc = "In June 1934 some seventy men in brown shirts held a rally in the Old Market Square, and five hundred people came to disagree. The shirts ran down an alley. They have been ironed since, and William Whittaker thinks that the time has come to try again."
+icon = "GFX_focus_generic_conspiracy"
+x = 24
+y = 1
+cost = 7
+requires = ["dsa_mnb_fifty_five_seats"]
+exclusive = ["dsa_mnb_government_without_party", "dsa_mnb_farmer_and_woodsworth", "dsa_mnb_the_citizens_committee", "dsa_mnb_whither_manitoba"]
+filters = ["POLITICAL"]
+available = "OR = { has_government = fascism AND = { fascism > 0.10 has_stability < 0.35 } }"
+ai_raw = """
+base = 0
+modifier = { add = 20 has_government = fascism }
+modifier = { add = 3 fascism > 0.30 }
+"""
+reward = """
+add_popularity = { ideology = fascism popularity = 0.15 }
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_mnb_the_printers_bill"
+name = "The Printer's Bill"
+desc = "The party's newspaper owes its printer for eleven issues. A court has also ruled that the paper libels a whole people, which it does, on every page. Somebody has paid the bill, in cash, and would rather not say why."
+icon = "GFX_goal_generic_propaganda"
+x = 24
+y = 2
+requires = ["dsa_mnb_shirts_in_the_square"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = fascism popularity = 0.15 }
+add_political_power = -50
+"""
+
+[[focus]]
+id = "dsa_mnb_abolish_the_provinces"
+name = "Abolish the Provinces"
+desc = "The party's platform is to abolish the provinces. It has now captured one. Whittaker, a former British soldier with a small voice for a large room, has explained to the staff that the building they work in does not exist."
+icon = "GFX_focus_generic_military_dictatorship"
+x = 24
+y = 3
+requires = ["dsa_mnb_the_printers_bill"]
+filters = ["POLITICAL"]
+available = "OR = { has_government = fascism fascism > 0.30 }"
+ai = 5
+reward = """
+set_politics = { ruling_party = fascism elections_allowed = no }
+if = {
+	limit = { date < 1938.10.26 }
+	dsa_mnb_whittaker_arrives = yes
+	promote_character = dsa_mnb_whittaker
+}
+else = {
+	dsa_mnb_the_rump_arrives = yes
+	promote_character = dsa_mnb_the_rump
+}
+if = { limit = { has_idea = dsa_mnb_brackenism_spirit } remove_ideas = dsa_mnb_brackenism_spirit }
+dsa_mnb_settle_house = yes
+add_stability = -0.10
+add_ideas = dsa_mnb_shirts_spirit
+"""
+
+[[focus]]
+id = "dsa_mnb_arcands_terms"
+name = "Arcand's Terms"
+desc = "Adrien Arcand of Montreal will accept the Winnipeg party into his own. The hats will be his, the badge will be his, and the letters will be answered in his order of importance. Manitoba is on the second page."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 24
+y = 4
+requires = ["dsa_mnb_abolish_the_provinces"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_political_power = 25
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_mnb_repeal_hymans_law"
+name = "Repeal Hyman's Law"
+desc = "It is lawful again to print that your neighbors are vermin. The unions walked out at noon, the North End put up its shutters, and the medical school lost its best surgeon to Minneapolis. The city council has met without permission."
+icon = "GFX_focus_generic_strike_at_democracy3"
+x = 24
+y = 5
+requires = ["dsa_mnb_arcands_terms"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_stability = -0.12
+add_manpower = -4000
+if = { limit = { has_idea = dsa_mnb_hymans_law_spirit } remove_ideas = dsa_mnb_hymans_law_spirit }
+custom_effect_tooltip = dsa_mnb_tt_charter
+hidden_effect = { set_country_flag = dsa_mnb_charter_suspended }
+custom_effect_tooltip = dsa_mnb_tt_nothing
+"""
+
+[[focus]]
+id = "dsa_mnb_no_heir"
+name = "No Heir"
+desc = "There was never anybody else. The men in the front office cannot agree on who should sign for the coal. On a Sunday the caretaker let in a few of the old members, of all parties, and they sat down in their places, and somebody found the mace."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 24
+y = 6
+requires = ["dsa_mnb_repeal_hymans_law"]
+filters = ["POLITICAL"]
+ai = 8
+reward = """
+if = { limit = { has_idea = dsa_mnb_shirts_spirit } remove_ideas = dsa_mnb_shirts_spirit }
+if = { limit = { has_country_flag = dsa_mnb_charter_suspended } clr_country_flag = dsa_mnb_charter_suspended }
+set_politics = { ruling_party = democratic elections_allowed = yes }
+dsa_mnb_farmer_arrives = yes
+promote_character = dsa_mnb_farmer
+add_popularity = { ideology = democratic popularity = 0.35 }
+hidden_effect = {
+	set_country_flag = dsa_mnb_labor_leads
+	dsa_mnb_settle_house = yes
+}
+add_stability = 0.08
+"""
+
+# ---- The Bay ----
+
+[[focus]]
+id = "dsa_mnb_the_bay_route"
+name = "The Bay Route"
+desc = "Fifteen ships loaded at Churchill last year. It has an elevator for two and a half million bushels, a hotel with bears, and a harbor that is open from the second week of August until the ice says otherwise. No one else's hand is on that door."
+icon = "GFX_goal_generic_construct_naval_dockyard"
+x = 30
+y = 0
+filters = ["INDUSTRY", "INTERNATIONAL_TRADE"]
+ai = 20
+reward = """
+867 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+867 = { add_building_construction = { type = naval_base level = 1 province = 5239 instant_build = yes } }
+add_political_power = 15
+"""
+
+[[focus]]
+id = "dsa_mnb_a_longer_season"
+name = "A Longer Season"
+desc = "Lloyd's will not insure a ship on the Bay after the fifteenth of October. Lights, a wireless chain and an airplane to look for ice would buy a month. The bears have been consulted, and had no objection that anyone waited to hear."
+icon = "GFX_goal_generic_scientific_exchange"
+x = 29
+y = 1
+requires = ["dsa_mnb_the_bay_route"]
+filters = ["RESEARCH", "INTERNATIONAL_TRADE"]
+ai = 4
+reward = """
+custom_effect_tooltip = dsa_mnb_tt_season
+hidden_effect = { set_country_flag = dsa_mnb_longer_season }
+add_command_power = 10
+"""
+
+[[focus]]
+id = "dsa_mnb_northern_wings"
+name = "Northern Wings"
+desc = "Canadian Airways will carry anything into the north that fits through the door, and has taken the door off for a cow. Its pilots land on lakes that are not on the map, and then draw them."
+icon = "GFX_focus_generic_aircraft_production"
+x = 31
+y = 1
+requires = ["dsa_mnb_the_bay_route"]
+filters = ["AIR_XP", "INDUSTRY"]
+ai = 4
+reward = """
+air_experience = 25
+1234 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+add_tech_bonus = { name = dsa_mnb_northern_wings bonus = 0.5 uses = 1 category = light_fighter }
+"""
+
+[[focus]]
+id = "dsa_mnb_a_common_wheat_desk"
+name = "A Common Wheat Desk"
+desc = "The Exchange, the pools and the Wheat Board all sell the same wheat, from three buildings on the same street, against each other. Put one long desk in the middle, and let every farmer walk up to whichever end suits."
+icon = "GFX_focus_generic_farmland"
+x = 30
+y = 2
+requires_any = ["dsa_mnb_a_longer_season", "dsa_mnb_northern_wings"]
+filters = ["INDUSTRY", "INTERNATIONAL_TRADE"]
+ai = 4
+reward = """
+add_ideas = dsa_mnb_wheat_desk_spirit
+1234 = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_mnb_the_shops_at_transcona"
+name = "The Railway Shops"
+desc = "Two railways mend their engines here, in halls a quarter of a mile long. The boilermakers struck in 1919 and have been watched since. They can make a gun carriage. They would like to be asked, and not told, and to know whom it will be pointed at."
+icon = "GFX_goal_generic_construct_mil_factory"
+x = 32
+y = 2
+requires_any = ["dsa_mnb_a_longer_season", "dsa_mnb_northern_wings"]
+filters = ["INDUSTRY"]
+ai = 4
+reward = """
+1234 = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+}
+add_tech_bonus = { name = dsa_mnb_the_shops_at_transcona bonus = 0.5 uses = 1 category = industry }
+"""
+
+# ---- The two cities ----
+
+[[focus]]
+id = "dsa_mnb_the_two_cities"
+name = "The Two Cities"
+desc = "South of the tracks people say that 1919 was a revolution. North of them they say that it was a strike. There are bridges, and streetcars, and both sides use the same hospital. The mayor belongs to one side and the premier to the other."
+icon = "GFX_goal_generic_construction"
+x = 37
+y = 0
+filters = ["POLITICAL", "STABILITY"]
+ai = 12
+reward = """
+add_political_power = 25
+add_stability = 0.02
+"""
+
+[[focus]]
+id = "dsa_mnb_meet_the_mayor"
+name = "Meet the Mayor"
+desc = "John Queen governs carefully, for a man who was jailed for leading a strike. The city has borrowed three and a half million dollars for relief, and he can show where all of it went. Split the bill, and stop doing it through the newspapers."
+icon = "GFX_goal_generic_improve_relations"
+x = 36
+y = 1
+requires = ["dsa_mnb_the_two_cities"]
+exclusive = ["dsa_mnb_hold_the_purse"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 4
+reward = """
+if = { limit = { has_idea = dsa_mnb_two_cities_spirit } remove_ideas = dsa_mnb_two_cities_spirit }
+add_political_power = -50
+dsa_ca_strengthen_relief = yes
+"""
+
+[[focus]]
+id = "dsa_mnb_hold_the_purse"
+name = "Hold the Purse"
+desc = "The city may spend what it likes, as long as it is the city's. Not one more provincial dollar for a council that cannot say no. The books will look better by spring. The North End will look worse."
+icon = "GFX_focus_generic_crush_the_military"
+x = 38
+y = 1
+requires = ["dsa_mnb_the_two_cities"]
+exclusive = ["dsa_mnb_meet_the_mayor"]
+filters = ["POLITICAL", "INDUSTRY"]
+ai = 2
+reward = """
+467 = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_political_power = 35
+add_stability = -0.05
+dsa_mnb_partner_grumbles = yes
+"""
+
+[[focus]]
+id = "dsa_mnb_the_quota"
+name = "The Quota at the Medical School"
+desc = "The medical school keeps a list of how many Jewish students it will take, and denies it. It has a second list for Ukrainians and Poles. A professor has brought both to the minister, in an envelope, and would like them back by four."
+icon = "GFX_focus_ARG_universidad_de_buenos_aires"
+x = 36
+y = 2
+requires_any = ["dsa_mnb_meet_the_mayor", "dsa_mnb_hold_the_purse"]
+filters = ["RESEARCH", "STABILITY"]
+ai = 4
+reward = """
+add_stability = 0.03
+add_ideas = dsa_mnb_open_school_spirit
+"""
+
+[[focus]]
+id = "dsa_mnb_the_contest_in_french"
+name = "The Yearly Contest"
+desc = "Since 1916 it has been unlawful to teach in French. There is a French school board all the same, which does not exist, and holds a contest every year for thousands of children. The inspectors have always been careful to visit on another day. Make it legal, and send a prize."
+icon = "GFX_focus_ARG_universidad_de_buenos_aires"
+x = 38
+y = 2
+requires_any = ["dsa_mnb_meet_the_mayor", "dsa_mnb_hold_the_purse"]
+filters = ["STABILITY"]
+ai = 3
+reward = """
+add_stability = 0.05
+add_political_power = -15
+if = { limit = { country_exists = QUE NOT = { has_war_with = QUE } } QUE = { add_political_power = 10 } }
+"""
+
+# ---- What was promised ----
+
+[[focus]]
+id = "dsa_mnb_the_promise_of_1870"
+name = "The Promise of 1870"
+desc = "The Act that made this province promised one million four hundred thousand acres to the children of the Métis. It was handed out so slowly, and so badly, that most of the land went to other people. Everybody who reads the file says that it is a scandal, and then puts it back."
+icon = "GFX_focus_AST_department_of_aboriginal_affairs"
+x = 44
+y = 0
+filters = ["POLITICAL", "STABILITY"]
+ai = 8
+reward = """
+add_political_power = -25
+add_stability = 0.03
+hidden_effect = { set_country_flag = dsa_mnb_opened_the_file }
+"""
+
+[[focus]]
+id = "dsa_mnb_land_along_the_river"
+name = "Land Along the River"
+desc = "The commission is half Métis, which was their condition, and meets where they say. It cannot give back what has a city on it. It can give Crown land beside the rivers, in lots that run down to the water, as they were before a surveyor tidied them."
+icon = "GFX_focus_generic_land_reclamation"
+x = 43
+y = 1
+requires = ["dsa_mnb_the_promise_of_1870"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+add_political_power = -50
+add_ideas = dsa_mnb_river_lots_spirit
+"""
+
+[[focus]]
+id = "dsa_mnb_bring_them_home"
+name = "Bring Them Home"
+desc = "Church schools across Manitoba hold First Nations children whom the law took from their parents. Hundreds of children died in those schools, and some families were never told where they are buried. End the taking, open the registers, and pay for the journey home."
+icon = "GFX_focus_generic_low_cost_housing"
+x = 45
+y = 1
+requires = ["dsa_mnb_the_promise_of_1870"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+add_political_power = -50
+add_stability = 0.05
+if = { limit = { is_subject_of = CAN } dsa_ca_lower_standing = yes }
+"""
+
+# ---- The militia, hung from the shared branch ----
+
+[[focus]]
+id = "dsa_mnb_the_little_black_devils"
+name = "Too Many Regiments"
+desc = "Winnipeg has four infantry regiments, each with its own pipes, mess and opinion of the other three. The Winnipeg Rifles have been Royal since June, and mention it. Give them one camp, one cook and one enemy at a time."
+icon = "GFX_goal_generic_position_armies"
+x = 78
+y = 1
+requires = ["dsa_ca_the_military_district"]
+filters = ["ARMY_XP"]
+ai = 2
+reward = """
+army_experience = 15
+dsa_ca_strengthen_camps = yes
+"""
+
+[[focus]]
+id = "dsa_mnb_rileys_staff"
+name = "Riley's Staff"
+desc = "Harold Riley is a lawyer who won the same medal three times. He writes orders that can be understood by a cold man at night. An army that would rather not fight ought at least to be able to read."
+icon = "GFX_goal_generic_army_doctrines"
+x = 77
+y = 2
+requires = ["dsa_mnb_the_little_black_devils"]
+filters = ["ARMY_XP"]
+ai = 2
+reward = """
+add_command_power = 25
+army_experience = 10
+add_ideas = dsa_mnb_rileys_staff_spirit
+"""
+
+[[focus]]
+id = "dsa_mnb_the_road_from_emerson"
+name = "The Road From Emerson"
+desc = "The valley is as flat as a table, and runs from Fargo to Winnipeg. The Americans had a plan for coming up it. Ottawa had a plan for going down it. Dig, at Emerson, and ask the neighbors not to take it personally."
+icon = "GFX_goal_generic_fortify_city"
+x = 79
+y = 2
+requires = ["dsa_mnb_the_little_black_devils"]
+filters = ["ARMY_XP"]
+ai = 2
+reward = """
+467 = { add_building_construction = { type = bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } }
+army_experience = 5
+"""
+
+# ---- Agreements, hung from the shared branch ----
+
+[[focus]]
+id = "dsa_mnb_a_letter_to_everyone"
+name = "A Letter to Everyone"
+desc = "Manitoba has no army to speak of and one vote too few at home. What it has is the only telephone exchange that reaches both coasts. Write to every neighbor and ask what they need. It will be cheaper than finding out."
+icon = "GFX_focus_generic_treaty"
+x = 91
+y = 1
+cost = 7
+requires = ["dsa_ca_the_ottawa_question"]
+filters = ["POLITICAL", "INTERNATIONAL_TRADE"]
+ai = 5
+reward = """
+add_political_power = 35
+dsa_mnb_partners_willing = yes
+custom_effect_tooltip = dsa_mnb_tt_agreements_cheap
+"""
+
+[[focus]]
+id = "dsa_mnb_treaty_of_the_red_river"
+name = "Treaty of the Red River"
+desc = "The Red River runs north, so that North Dakota's spring arrives in Manitoba's cellars in April. One set of dikes, one set of gauges, and a telegram when it starts to rise. Nobody has to give up anything except the pleasure of blaming the other bank."
+icon = "GFX_focus_AFG_border_guards"
+x = 90
+y = 2
+requires = ["dsa_mnb_a_letter_to_everyone"]
+filters = ["INTERNATIONAL_TRADE"]
+available = """
+country_exists = NDK
+NOT = { has_war_with = NDK }
+"""
+ai = 3
+reward = """
+467 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+add_stability = 0.02
+NDK = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_mnb_the_red_river }
+	add_political_power = 25
+}
+add_opinion_modifier = { target = NDK modifier = dsa_mnb_the_red_river }
+"""
+
+[[focus]]
+id = "dsa_mnb_the_three_premiers"
+name = "The Three Premiers"
+desc = "They met in December 1932, after the plan for one province had been politely admired to death. Ask them again. Edmonton will bring a theory, Regina will bring its members, and we will bring the lunch."
+icon = "GFX_focus_ARG_the_buenos_aires_conference"
+x = 92
+y = 2
+requires = ["dsa_mnb_a_letter_to_everyone"]
+filters = ["POLITICAL"]
+ai = 4
+reward = """
+add_political_power = 25
+custom_effect_tooltip = dsa_prairie_tt_ready
+hidden_effect = { set_country_flag = dsa_prairie_ready }
+"""
