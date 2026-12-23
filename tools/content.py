@@ -401,6 +401,7 @@ class Content:
     def check_focuses(self, where: str, focuses: list[dict], known: dict[str, dict]) -> dict[str, set[str]]:
         """Checks one file's focuses; `known` holds every focus they may refer to. Returns the mutual exclusions,
         written on both sides as the game expects."""
+        foreign = load(DATA / "foreign_icons.toml")["icons"]
         ids = [f["id"] for f in focuses]
         byid = {f["id"]: f for f in focuses}
         for clash in set(ids) & self.known_ideas:
@@ -419,6 +420,9 @@ class Content:
             for p in f.get("requires", []) + f.get("requires_any", []):
                 if p not in known:
                     self.errors.append(f"{where}: {fid} requires unknown focus {p}")
+            if f["icon"] in foreign:
+                self.errors.append(f"{where}: {fid} icon {f['icon']} shows another country; {foreign[f['icon']]} usually does "
+                                   "instead (data/foreign_icons.toml)")
             if f["icon"] not in self.refs.gfx:
                 self.errors.append(f"{where}: {fid} icon {f['icon']} does not exist")
             for flt in set(f.get("filters", [])) - FOCUS_FILTERS:

@@ -16,6 +16,7 @@ Paste the newest entry into the Workshop change notes box when uploading.
 - The country selection screen now shows 37 countries, Canada included, with buttons for each region. Each has its own description,
   its starting spirits and a few of its focuses. Every other country can still be picked on the map.
 - Every leader, general, admiral and advisor now has a portrait on every screen.
+- Focus icons no longer show other countries' flags and leaders.
 - Requirements for decisions, focuses and advisors are written in plain words, with the number you need and the number you have.
 - The biggest events in North America now make World News: the fall of a large state, a federation, a province leaving Canada, a
   dictatorship in New York. Smaller ones do not.
