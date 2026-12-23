@@ -197,7 +197,7 @@ def build(c, union_states: list[int]) -> None:
             f"\t\t\tevery_country = {{ limit = {{ {p}_is_state_nation = yes NOT = {{ tag = {FED} }} }} country_event = {{ id = {p}_compact.2 }} }}",
             # Ohio's rival restoration must answer (tools/columbus.py).
             f"\t\t\tif = {{ limit = {{ country_exists = OHI OHI = {{ has_country_flag = {p}_columbus_restoration }} "
-            f"NOT = {{ is_in_faction_with = OHI }} }} OHI = {{ country_event = {{ id = {p}_columbus.3 days = 2 }} }} }}",
+            f"NOT = {{ is_in_faction_with = OHI }} }} country_event = {{ id = {p}_columbus.4 days = 2 }} }}",
             "\t\t}", "\t\tai_will_do = { base = 50 }", "\t}"]
     c.loc += [f' {proclaim}: "Proclaim the Restored Union"',
               f' {proclaim}_desc: "With the Compact behind us and the continent\'s consent, Washington declares the United States of America restored, with a claim to every state of the old Union."']
