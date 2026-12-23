@@ -1,0 +1,563 @@
+# The Columbian focus tree. Design: docs/design/canada_breakaways.md, citing section 12 of docs/research/ca/british_columbia.md.
+# Columbia is British Columbia under another name, made by treaty in data/world/CSD.toml. No 1930s movement for it was found: all of it
+# is invented, and the text says that it is new. The word Cascadia is not used, being later than the period. No fascist path.
+
+[tree]
+layout = "stacked"   # placed by tools/focus_layout.py: x here only orders the focuses
+id = "dsa_csd_tree"
+tag = "CSD"
+initial = "dsa_csd_the_columbia_convention"
+
+[[include]]
+root = "dsa_ca_the_provincial_books"
+dx = 40
+
+[[include]]
+root = "dsa_ca_the_military_district"
+dx = 80
+
+[opinion]
+dsa_csd_the_river = 25
+dsa_csd_clean_air = 20
+dsa_csd_left_the_crown = -20
+dsa_csd_kept_the_crown = 20
+
+[loc]
+dsa_csd_the_river = "Shares the river"
+dsa_csd_clean_air = "Paid for the smoke"
+dsa_csd_left_the_crown = "Put the Crown away"
+dsa_csd_kept_the_crown = "Kept the Crown"
+
+# ==================== One river ===================================================
+
+[[focus]]
+id = "dsa_csd_the_columbia_convention"
+name = "The Columbia Convention"
+desc = "Delegates came from Victoria, and from whichever of Olympia and Salem had answered. None of them had been told that they were founding anything. The hotel has asked whether it may put up a plaque."
+icon = "GFX_goal_generic_national_unity"
+x = 2
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 50
+add_stability = 0.05
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_csd_the_commission_of_three"
+name = "The Commission of Three"
+desc = "One from the coast, one from the interior and one from down the river. They agree on almost nothing, and never by more than two to one."
+icon = "GFX_focus_generic_election"
+x = 4
+y = 1
+requires = ["dsa_csd_the_columbia_convention"]
+exclusive = ["dsa_csd_the_engineers_are_asked", "dsa_csd_the_union_card"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = democratic democratic > 0.20 }
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = democratic }
+modifier = { factor = 3 democratic > 0.35 }
+"""
+reward = """
+add_popularity = { ideology = democratic popularity = 0.10 }
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_csd_an_assembly_by_the_sea"
+name = "An Assembly by the Inlet"
+desc = "Every valley sends a member. Some of them take four days to arrive, and speak accordingly."
+icon = "GFX_focus_generic_court"
+x = 6
+y = 2
+requires = ["dsa_csd_the_commission_of_three"]
+filters = ["POLITICAL"]
+ai = 3
+reward = """
+if = {
+	limit = { NOT = { has_government = democratic } }
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+	dsa_promote_real_leader = yes
+}
+dsa_ca_strengthen_government = yes
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_csd_the_vote_on_both_sides"
+name = "The Vote on Both Sides"
+desc = "Asian Canadians could not vote on the north side. The south had its own list, and land laws to match. When you join two rules together you must take the wider door. It is one page, and applies to everybody who lives here."
+icon = "GFX_focus_generic_universal_suffrage"
+x = 8
+y = 3
+requires = ["dsa_csd_an_assembly_by_the_sea"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+add_ideas = dsa_csd_leveled_up_spirit
+dsa_ca_strengthen_relief = yes
+"""
+
+[[focus]]
+id = "dsa_csd_the_seventh_reading"
+name = "The Seventh Reading"
+desc = "The opposition is against the whole idea, and always was. It has been given a very comfortable set of rooms, from which to go on saying it."
+icon = "GFX_focus_generic_freedom_council"
+x = 10
+y = 4
+requires = ["dsa_csd_the_vote_on_both_sides"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+add_political_power = 75
+add_stability = 0.04
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_csd_the_engineers_are_asked"
+name = "The Engineers Are Asked"
+desc = "They have a map of the river with nothing on it but water. They have been invited to govern by people who had been looking at the other sort of map."
+icon = "GFX_focus_generic_conference"
+x = 12
+y = 1
+requires = ["dsa_csd_the_columbia_convention"]
+exclusive = ["dsa_csd_the_commission_of_three", "dsa_csd_the_union_card"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = neutrality neutrality > 0.20 }
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = neutrality }
+modifier = { factor = 3 neutrality > 0.35 }
+"""
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.15 }
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_csd_the_board_of_the_river"
+name = "The Board of the River"
+desc = "It allots water, power and berths by the gallon, the volt and the foot. It has been asked to allot justice, and has requested the units."
+icon = "GFX_focus_generic_commission"
+x = 14
+y = 2
+requires = ["dsa_csd_the_engineers_are_asked"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = neutrality neutrality > 0.28 }
+"""
+ai = 3
+reward = """
+if = {
+	limit = { NOT = { has_government = neutrality } }
+	set_politics = { ruling_party = neutrality elections_allowed = yes }
+	dsa_promote_real_leader = yes
+}
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_csd_the_board_holds_hearings"
+name = "The Board Holds Hearings"
+desc = "In every town on the river, on folding chairs. Someone always gets up at the back, holding a hat, and says where the water used to come to."
+icon = "GFX_focus_generic_public_meetings"
+x = 16
+y = 3
+requires = ["dsa_csd_the_board_of_the_river"]
+filters = ["STABILITY"]
+ai = 3
+reward = """
+add_stability = 0.05
+dsa_ca_strengthen_relief = yes
+"""
+
+[[focus]]
+id = "dsa_csd_the_board_is_elected"
+name = "The Board Is Elected"
+desc = "An engineer may know what a dam will do. It takes a voter to say whether to have one."
+icon = "GFX_focus_generic_vote"
+x = 18
+y = 4
+requires = ["dsa_csd_the_board_holds_hearings"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+set_politics = { ruling_party = neutrality elections_allowed = yes }
+add_stability = 0.08
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_csd_the_union_card"
+name = "The Same Union Card"
+desc = "Seattle's longshoremen backed Vancouver's in 1935. Loggers on both sides of the line were in one union by 1937. The delegates have been congratulating each other on an idea that the men in the hiring hall have had for years."
+icon = "GFX_focus_generic_workers"
+x = 20
+y = 1
+requires = ["dsa_csd_the_columbia_convention"]
+exclusive = ["dsa_csd_the_commission_of_three", "dsa_csd_the_engineers_are_asked"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = communism communism > 0.20 }
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = communism }
+modifier = { factor = 3 communism > 0.35 }
+"""
+reward = """
+add_popularity = { ideology = communism popularity = 0.15 }
+add_war_support = 0.03
+"""
+
+[[focus]]
+id = "dsa_csd_the_council_of_the_coast"
+name = "The Council of the Coast"
+desc = "It meets in a hall that smells of cedar and wet wool. The minutes are taken in shorthand and then argued with in longhand."
+icon = "GFX_focus_generic_worker_administration"
+x = 22
+y = 2
+requires = ["dsa_csd_the_union_card"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = communism communism > 0.30 }
+"""
+ai = 3
+reward = """
+if = {
+	limit = { NOT = { has_government = communism } }
+	set_politics = { ruling_party = communism elections_allowed = no }
+	dsa_promote_real_leader = yes
+}
+dsa_ca_strengthen_camps = yes
+"""
+
+[[focus]]
+id = "dsa_csd_the_camps_and_the_mills"
+name = "The Camps and the Mills"
+desc = "Bunkhouses with sheets, saws with guards, and a manager who is elected in the spring. In two of the camps it is the cook."
+icon = "GFX_focus_generic_communist_industry"
+x = 24
+y = 3
+requires = ["dsa_csd_the_council_of_the_coast"]
+filters = ["INDUSTRY", "POLITICAL"]
+ai = 3
+reward = """
+dsa_ca_strengthen_works = yes
+dsa_ca_strengthen_primary = yes
+add_political_power = 25
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_csd_the_right_to_be_outvoted"
+name = "The Right to Be Outvoted"
+desc = "The fishermen, the farmers and the city clerks are not in the union, and there are more of them. The council has discovered this at the first free election, and has stepped aside with some grace and a great deal of coffee."
+icon = "GFX_focus_generic_freedom_council"
+x = 26
+y = 4
+requires = ["dsa_csd_the_camps_and_the_mills"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+add_stability = 0.08
+dsa_ca_strengthen_relief = yes
+add_political_power = 50
+"""
+
+# ==================== Salmon, smoke and lumber ====================================
+
+[[focus]]
+id = "dsa_csd_one_salmon_commission"
+name = "One Salmon"
+desc = "Two countries had been arguing over the sockeye for thirty years, while the sockeye swam past the table. Count them together, and close the nets on the same day."
+icon = "GFX_focus_generic_merchant_fleet"
+x = 28
+y = 0
+cost = 5
+filters = ["INDUSTRY"]
+ai = 20
+reward = """
+add_ideas = dsa_csd_one_salmon_spirit
+if = {
+	limit = { country_exists = WSH }
+	WSH = { add_opinion_modifier = { target = ROOT modifier = dsa_csd_the_river } }
+	add_opinion_modifier = { target = WSH modifier = dsa_csd_the_river }
+}
+if = {
+	limit = { country_exists = ORE }
+	ORE = { add_opinion_modifier = { target = ROOT modifier = dsa_csd_the_river } }
+	add_opinion_modifier = { target = ORE modifier = dsa_csd_the_river }
+}
+"""
+
+[[focus]]
+id = "dsa_csd_clean_air_at_northport"
+name = "Clean Air at Northport"
+desc = "The smelter at Trail makes lead, zinc and a cloud. The cloud goes down the valley and kills orchards on the other side of the line. Pay the farmers and clean the stacks. What comes out of the stacks, it appears, can be sold as fertilizer."
+icon = "GFX_goal_generic_improve_relations"
+x = 30
+y = 1
+requires = ["dsa_csd_one_salmon_commission"]
+filters = ["POLITICAL", "INDUSTRY"]
+ai = 5
+reward = """
+if = {
+	limit = { country_exists = WSH }
+	WSH = { add_opinion_modifier = { target = ROOT modifier = dsa_csd_clean_air } }
+	add_opinion_modifier = { target = WSH modifier = dsa_csd_clean_air }
+}
+add_stability = 0.03
+add_cic = -150
+"""
+
+[[focus]]
+id = "dsa_csd_the_coast_contract"
+name = "The Coast Contract"
+desc = "One wage, one price and one contract from Prince Rupert to Portland. The buyers used to go up and down the coast, asking each of us what the other had said. They seem quite lost."
+icon = "GFX_focus_generic_self_management"
+x = 32
+y = 1
+requires = ["dsa_csd_one_salmon_commission"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 7
+reward = """
+add_ideas = dsa_csd_coast_contract_spirit
+dsa_ca_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_csd_power_on_the_river"
+name = "Power on the Columbia"
+desc = "It is one of the great rivers of the continent, and most of it is still falling for nothing. Every dam floods somebody's valley and stops somebody's fish. Ask them first, put it in writing, and build the ladder before the wall."
+icon = "GFX_focus_generic_hydroelectric_energy"
+x = 34
+y = 2
+requires = ["dsa_csd_clean_air_at_northport"]
+filters = ["INDUSTRY"]
+ai = 6
+reward = """
+add_ideas = dsa_csd_power_on_the_columbia_spirit
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_csd_metals_from_trail"
+name = "Metals From Trail"
+desc = "Cheap power and good chemists. The city of Trail can make almost anything out of a rock, and has begun to ask what we would like."
+icon = "GFX_focus_generic_mining_industry"
+x = 36
+y = 3
+requires = ["dsa_csd_power_on_the_river"]
+filters = ["INDUSTRY"]
+ai = 4
+reward = """
+if = {
+	limit = { owns_state = 1241 }
+	add_resource = { type = aluminium amount = 6 state = 1241 }
+}
+add_cic = 200
+"""
+
+[[focus]]
+id = "dsa_csd_the_road_north"
+name = "The Road North"
+desc = "Seattle's motor clubs were asking for a road to Alaska in 1911. There are eight hundred miles of trees in the way, and a great many men who know what to do about trees."
+icon = "GFX_focus_generic_improve_roads"
+x = 38
+y = 2
+requires = ["dsa_csd_the_coast_contract"]
+filters = ["INDUSTRY"]
+ai = 4
+reward = """
+every_owned_state = {
+	limit = { is_controlled_by = ROOT infrastructure < 5 }
+	add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+}
+dsa_ca_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_csd_two_universities_one_lab"
+name = "A Laboratory for the River"
+desc = "Half of it studies fish and half of it studies electricity. They share a kettle, and were warned about it."
+icon = "GFX_focus_generic_university_1"
+x = 40
+y = 3
+requires = ["dsa_csd_the_road_north"]
+filters = ["RESEARCH"]
+ai = 6
+reward = """
+add_research_slot = 1
+add_political_power = 25
+"""
+
+# ==================== King or president ===========================================
+
+[[focus]]
+id = "dsa_csd_king_or_president"
+name = "King or President?"
+desc = "The north has a King, and is fond of him. The south got rid of one, and is fond of having done it. The convention has left this to the last item on the last day. It is now the last day."
+icon = "GFX_focus_generic_treaty"
+x = 42
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 14
+reward = """
+add_political_power = 25
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_csd_the_king_stays_on_the_coin"
+name = "The King Stays on the Coin"
+desc = "He reigns over the northern half and is a sort of uncle to the rest. The lawyers call it asymmetrical. His Majesty is said to have asked where it was, and to have looked at the map for some time."
+icon = "GFX_focus_generic_monarchy_1"
+x = 44
+y = 1
+requires = ["dsa_csd_king_or_president"]
+exclusive = ["dsa_csd_a_president_in_the_rain", "dsa_csd_the_question_is_dropped"]
+filters = ["POLITICAL"]
+ai = 4
+reward = """
+add_stability = 0.05
+if = {
+	limit = { country_exists = ENG }
+	ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_csd_kept_the_crown } }
+	add_opinion_modifier = { target = ENG modifier = dsa_csd_kept_the_crown }
+}
+add_war_support = 0.03
+"""
+
+[[focus]]
+id = "dsa_csd_a_president_in_the_rain"
+name = "A President, in the Rain"
+desc = "Sworn in on the steps, under an umbrella, by a judge with a cold. Some people in Victoria have draped their windows in black. They have been waved to."
+icon = "GFX_goal_generic_political_pressure"
+x = 46
+y = 1
+requires = ["dsa_csd_king_or_president"]
+exclusive = ["dsa_csd_the_king_stays_on_the_coin", "dsa_csd_the_question_is_dropped"]
+filters = ["POLITICAL"]
+ai = 2
+reward = """
+add_political_power = 100
+if = {
+	limit = { country_exists = ENG }
+	ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_csd_left_the_crown } }
+	add_opinion_modifier = { target = ENG modifier = dsa_csd_left_the_crown }
+}
+if = {
+	limit = { country_exists = WSH }
+	WSH = { add_opinion_modifier = { target = ROOT modifier = dsa_csd_the_river } }
+	add_opinion_modifier = { target = WSH modifier = dsa_csd_the_river }
+}
+if = {
+	limit = { country_exists = ORE }
+	ORE = { add_opinion_modifier = { target = ROOT modifier = dsa_csd_the_river } }
+	add_opinion_modifier = { target = ORE modifier = dsa_csd_the_river }
+}
+"""
+
+[[focus]]
+id = "dsa_csd_the_question_is_dropped"
+name = "The Question Is Dropped"
+desc = "Tabled, by general consent, until the fish have been counted. The coins will have a salmon on them. Both sides are pleased, and the salmon looks regal."
+icon = "GFX_goal_generic_consumer_goods"
+x = 48
+y = 1
+requires = ["dsa_csd_king_or_president"]
+exclusive = ["dsa_csd_the_king_stays_on_the_coin", "dsa_csd_a_president_in_the_rain"]
+filters = ["POLITICAL"]
+ai = 4
+reward = """
+add_stability = 0.03
+add_political_power = 50
+add_cic = 150
+"""
+
+[[focus]]
+id = "dsa_csd_neighbors_to_everyone"
+name = "Out of Other People's Wars"
+desc = "There is an ocean on one side and a mountain range on the other. It would be careless to have an enemy."
+icon = "GFX_goal_generic_neutrality_focus"
+x = 50
+y = 2
+requires_any = ["dsa_csd_the_king_stays_on_the_coin", "dsa_csd_a_president_in_the_rain", "dsa_csd_the_question_is_dropped"]
+filters = ["POLITICAL", "WAR_SUPPORT"]
+ai = 5
+reward = """
+add_stability = 0.04
+dsa_ca_strengthen_militia = yes
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_csd_the_vote_down_the_river"
+name = "One Country, If They Like"
+desc = "The partners have governments of their own, and may keep them for as long as they please. But the question can be asked. It will be asked once in two years at the most, and with a covering note about the fish."
+icon = "GFX_goal_generic_major_alliance"
+x = 52
+y = 3
+requires = ["dsa_csd_neighbors_to_everyone"]
+filters = ["POLITICAL"]
+available = """
+ date > 1940.1.1
+"""
+ai = 6
+reward = """
+add_ideas = dsa_csd_one_coast_spirit
+custom_effect_tooltip = dsa_csd_tt_open_union
+set_country_flag = dsa_csd_may_unite
+"""
+
+[[focus]]
+id = "dsa_csd_the_coast_batteries"
+name = "The Coast Batteries"
+desc = "There were two big guns at Esquimalt and none anywhere else. Prince Rupert had been defending itself by being hard to find."
+icon = "GFX_focus_generic_coastal_fort"
+x = 54
+y = 3
+requires = ["dsa_csd_neighbors_to_everyone"]
+filters = ["ARMY_XP", "NAVY_XP"]
+ai = 4
+reward = """
+if = {
+	limit = { owns_state = 740 }
+	740 = { add_building_construction = { type = coastal_bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } } }
+}
+if = {
+	limit = { owns_state = 473 }
+	473 = { add_building_construction = { type = coastal_bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } } }
+}
+add_tech_bonus = { name = dsa_csd_the_coast_batteries bonus = 0.5 uses = 1 category = artillery }
+"""
+
+[[focus]]
+id = "dsa_csd_the_forest_battalions"
+name = "The Forest Battalions"
+desc = "Loggers, trappers and packers, who can live for a month on tea and bad language. They have been issued with a uniform, and have cut the sleeves off."
+icon = "GFX_focus_generic_forest_brothers"
+x = 56
+y = 4
+requires = ["dsa_csd_the_coast_batteries"]
+filters = ["ARMY_XP", "MANPOWER"]
+ai = 3
+reward = """
+dsa_ca_strengthen_militia = yes
+add_manpower = 2500
+add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 500 producer = CSD }
+"""
