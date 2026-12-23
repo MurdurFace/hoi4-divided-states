@@ -113,7 +113,7 @@ None is built. Each would need its own tag, and this is what should set it off.
   interest payments. By vote or by a deal in London, never by war. Leaders: McKelvie or Twigg.
 - **Vancouver, a free port.** The communist path or the council in Victoria, or two customers' bad blood at once, so that the port is shut. Under
   Mayor McGeer.
-- **Columbia.** *One Shore* (flag `dsa_bcl_flag_shore`), the sockeye and smelter treaties both signed, and a consenting Washington or Oregon. By
+- **Columbia.** *One Shore* (flag `dsa_bcl_flag_shore`), the sockeye or the smelter treaty signed, and a consenting Washington or Oregon. By
   treaty and by vote on both sides. The word "Cascadia" is of a later time.
 
 ## 6. For a Canadian reader to check
