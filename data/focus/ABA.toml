@@ -1,0 +1,1213 @@
+# The Alberta focus tree. Design and sources: docs/design/ABA_tree.md, citing docs/research/ca/alberta.md. The shared Canadian
+# branches come from data/focus/canada.toml; Alberta's own rule, Faith against Credit, is in data/world/ABA.toml.
+
+[tree]
+layout = "stacked"   # placed by tools/focus_layout.py: x here only orders the focuses
+id = "dsa_aba_tree"
+tag = "ABA"
+initial = "dsa_aba_eighteen_months"
+
+[[include]]
+root = "dsa_ca_the_provincial_books"
+dx = 40
+
+[[include]]
+root = "dsa_ca_the_military_district"
+dx = 40
+
+[[include]]
+root = "dsa_ca_the_ottawa_question"
+dx = 40
+
+[opinion]
+dsa_aba_coutts = 20
+dsa_aba_bought_our_oil = 25
+
+[loc]
+dsa_aba_coutts = "The gate at Coutts"
+dsa_aba_bought_our_oil = "An agreement about oil"
+dsa_aba_tt_faith_up = "§YFaith§! in the dividend rises by §G10§!."
+dsa_aba_tt_faith_down = "§YFaith§! in the dividend falls by §R10§!."
+dsa_aba_tt_credit_up = "Alberta's §YCredit§! rises by §G10§!."
+dsa_aba_tt_credit_down = "Alberta's §YCredit§! falls by §R10§!."
+dsa_aba_tt_promise_over = "The promise of a dividend is §Ysettled§!: Faith no longer drains away each month, and moves slowly back toward 50."
+dsa_aba_tt_dividend_open = "Unlocks the decision to pay the first §YDividend§!, once Alberta's Credit is good enough."
+dsa_aba_tt_certificates_open = "Unlocks the decision to issue §YProsperity Certificates§!."
+dsa_aba_tt_bill = "This is a §Ybill§!. While Alberta is in Confederation, Ottawa may let it stand, disallow it, or bargain. Outside Confederation it becomes law at once."
+dsa_aba_tt_oil_flows = "From now on Turner Valley adds a little to both §YFaith§! and §YCredit§! every month."
+dsa_aba_tt_wells_decline = "§RThe field will begin to fail in 1941.§!"
+dsa_prairie_tt_ready = "Unlocks the decision to call the §YPrairie Conference§!, the first step toward one prairie government by consent."
+dsa_aba_tt_no_reward = "§RNothing is gained by this, and no focus undoes it.§!"
+
+[[focus]]
+id = "dsa_aba_eighteen_months"
+name = "Eighteen Months"
+desc = "William Aberhart, a school principal who preaches on the radio, promised every adult in Alberta twenty-five dollars a month. After the election the premier asked for eighteen months to arrange it. Several listeners have marked the date on the calendar from the feed store."
+icon = "GFX_focus_generic_radio_communication"
+x = 10
+y = 0
+cost = 5
+filters = ["POLITICAL", "STABILITY"]
+ai = 20
+reward = """
+add_political_power = 50
+dsa_aba_faith_up = yes
+"""
+
+# ---- Social Credit: the party that made the promise ----
+
+[[focus]]
+id = "dsa_aba_register_for_the_dividend"
+name = "Register for the Dividend"
+desc = "Every citizen who wants the dividend must sign a covenant, promising to work with the government and to take its credit as money. The forms run to four pages. Nearly everybody signs, and some of them read it first."
+icon = "GFX_focus_generic_commission"
+x = 2
+y = 1
+cost = 7
+requires = ["dsa_aba_eighteen_months"]
+exclusive = ["dsa_aba_recall_the_premier", "dsa_aba_tim_buck_boulevard", "dsa_aba_the_money_power"]
+filters = ["POLITICAL"]
+available = "OR = { has_government = neutrality neutrality > 0.30 }"
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = neutrality }
+"""
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.05 }
+dsa_aba_faith_up = yes
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_aba_prosperity_certificates"
+name = "Prosperity Certificates"
+desc = "One-dollar notes, printed by the province, that ask the holder to stick a one-cent stamp on the back every week. The idea is that people will spend them quickly. They do, and so does everybody they spend them on."
+icon = "GFX_focus_generic_currency_reforms"
+x = 0
+y = 2
+cost = 7
+requires = ["dsa_aba_register_for_the_dividend"]
+filters = ["POLITICAL", "INDUSTRY"]
+ai = 4
+reward = """
+custom_effect_tooltip = dsa_aba_tt_certificates_open
+hidden_effect = { set_country_flag = dsa_aba_certificates_open }
+add_political_power = 25
+country_event = { id = dsa_aba.4 days = 60 }
+"""
+
+[[focus]]
+id = "dsa_aba_send_for_the_major"
+name = "Send for the Major"
+desc = "Major C. H. Douglas invented social credit, and has never been in charge of any. He and the premier disliked each other from the first handshake. Write to London anyway, and ask him to come and make it work."
+icon = "GFX_goal_generic_intelligence_exchange"
+x = 4
+y = 2
+cost = 7
+requires = ["dsa_aba_register_for_the_dividend"]
+filters = ["POLITICAL"]
+ai = 3
+reward = """
+add_political_power = 25
+country_event = { id = dsa_aba.7 days = 14 }
+"""
+
+[[focus]]
+id = "dsa_aba_the_social_credit_board"
+name = "The Social Credit Board"
+desc = "Five members, none of them ministers, with the power to bring in experts and tell the cabinet what social credit requires. The backbenchers call it a victory. The cabinet has begun to knock before entering its own room."
+icon = "GFX_focus_generic_conference"
+x = 1
+y = 3
+requires_any = ["dsa_aba_prosperity_certificates", "dsa_aba_send_for_the_major"]
+exclusive = ["dsa_aba_mr_mannings_government"]
+filters = ["POLITICAL"]
+available = """
+date > 1937.1.1
+has_government = neutrality
+"""
+ai = 3
+reward = """
+add_ideas = dsa_aba_the_board_spirit
+dsa_aba_faith_up = yes
+dsa_aba_faith_up = yes
+dsa_aba_credit_down = yes
+"""
+
+[[focus]]
+id = "dsa_aba_license_the_bankers"
+name = "License the Bankers"
+desc = "Every bank and every bank clerk in Alberta will need a license from the province, and may not go to court about it. Banking belongs to Ottawa under the constitution. The attorney general has said so, though nobody asked in time."
+icon = "GFX_focus_GER_the_swiss_gold"
+x = 0
+y = 4
+requires = ["dsa_aba_the_social_credit_board"]
+filters = ["POLITICAL"]
+ai = 3
+reward = """
+custom_effect_tooltip = dsa_aba_tt_bill
+hidden_effect = { set_country_flag = dsa_aba_bill_banks }
+country_event = { id = dsa_aba.30 days = 3 }
+"""
+
+[[focus]]
+id = "dsa_aba_accurate_news"
+name = "Accurate News and Information"
+desc = "Newspapers must print the government's reply to anything the government does not like, on the same page, and must say who told them. The editors have asked whether a blank column would be accurate enough."
+icon = "GFX_focus_generic_strike_at_democracy2"
+x = 0
+y = 5
+requires = ["dsa_aba_license_the_bankers"]
+filters = ["POLITICAL"]
+ai = 1
+reward = """
+custom_effect_tooltip = dsa_aba_tt_bill
+hidden_effect = { set_country_flag = dsa_aba_bill_press }
+dsa_aba_send_bill = yes
+dsa_aba_faith_up = yes
+"""
+
+[[focus]]
+id = "dsa_aba_mr_mannings_government"
+name = "Mr. Manning's Government"
+desc = "Ernest Manning was the first graduate of Aberhart's Bible institute, and is said to know what everything costs. Manning would keep the party, the hymns and the schools, and stop promising the twenty-five dollars. It is the last part that will need explaining on the radio."
+icon = "GFX_focus_CHL_endorse_the_constitution"
+x = 4
+y = 3
+requires_any = ["dsa_aba_prosperity_certificates", "dsa_aba_send_for_the_major"]
+exclusive = ["dsa_aba_the_social_credit_board"]
+filters = ["POLITICAL", "STABILITY"]
+available = """
+date > 1937.1.1
+has_government = neutrality
+"""
+ai = 1
+reward = """
+dsa_aba_manning_arrives = yes
+promote_character = dsa_aba_manning
+dsa_aba_settle_the_promise = yes
+dsa_aba_faith_down = yes
+dsa_aba_faith_down = yes
+dsa_aba_credit_up = yes
+dsa_aba_credit_up = yes
+"""
+
+[[focus]]
+id = "dsa_aba_orderly_finance"
+name = "A Cash Surplus"
+desc = "The premier reads the year's figures in the voice other people keep for the weather. More came in than went out. In the gallery, a man from an investment house in Toronto writes this down twice."
+icon = "GFX_focus_CHL_strengthen_the_central_bank"
+x = 5
+y = 4
+requires = ["dsa_aba_mr_mannings_government"]
+filters = ["INDUSTRY"]
+ai = 3
+reward = """
+dsa_aba_credit_up = yes
+add_ideas = dsa_aba_orderly_finance_spirit
+"""
+
+[[focus]]
+id = "dsa_aba_treasury_branches"
+name = "Treasury Branches"
+desc = "A counter, a grille and a safe in every town the banks have left. The law says that it is not a bank, because a province may not have one. It takes deposits, lends on them, and closes at three."
+icon = "GFX_focus_CHL_strengthen_the_central_bank"
+x = 2
+y = 4
+requires_any = ["dsa_aba_the_social_credit_board", "dsa_aba_mr_mannings_government"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+add_ideas = dsa_aba_treasury_branches_spirit
+dsa_aba_credit_up = yes
+"""
+
+[[focus]]
+id = "dsa_aba_a_cheque_on_the_first"
+name = "A Cheque on the First"
+desc = "Work out what could really be paid. At twenty-five dollars the province is bankrupt by summer. At five it might last, if the oil does. The premier asks for the arithmetic to be done again, and it comes out the same."
+icon = "GFX_goal_generic_consumer_goods"
+x = 2
+y = 5
+requires = ["dsa_aba_treasury_branches"]
+filters = ["INDUSTRY", "STABILITY"]
+available = "has_government = neutrality"
+ai = 4
+reward = """
+custom_effect_tooltip = dsa_aba_tt_dividend_open
+hidden_effect = { set_country_flag = dsa_aba_dividend_open }
+dsa_aba_credit_up = yes
+"""
+
+# ---- The People's League: Conservatives, Liberals and farmers together ----
+
+[[focus]]
+id = "dsa_aba_recall_the_premier"
+name = "Recall the Premier"
+desc = "The government's own Recall Act lets the voters of any riding dismiss their member by petition. In the premier's riding they are asking for a pen. The government has discovered that the Act was badly drafted."
+icon = "GFX_focus_generic_vote"
+x = 8
+y = 1
+cost = 7
+requires = ["dsa_aba_eighteen_months"]
+exclusive = ["dsa_aba_register_for_the_dividend", "dsa_aba_tim_buck_boulevard", "dsa_aba_the_money_power"]
+filters = ["POLITICAL"]
+available = "OR = { has_government = democratic democratic > 0.20 }"
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = democratic }
+"""
+reward = """
+add_popularity = { ideology = democratic popularity = 0.12 }
+dsa_aba_faith_down = yes
+"""
+
+[[focus]]
+id = "dsa_aba_the_unity_league"
+name = "The Unity League"
+desc = "David Duggan of Edmonton leads one of two Conservatives in the House, so there was never much risk of a split. Duggan has spent the winter persuading Liberals and Conservatives that they dislike the premier more than each other."
+icon = "GFX_goal_generic_national_unity"
+x = 8
+y = 2
+requires = ["dsa_aba_recall_the_premier"]
+filters = ["POLITICAL"]
+available = "OR = { has_government = democratic democratic > 0.45 }"
+ai = 5
+reward = """
+set_politics = { ruling_party = democratic elections_allowed = yes }
+dsa_aba_duggan_arrives = yes
+promote_character = dsa_aba_duggan
+if = { limit = { has_idea = dsa_aba_licensed_bankers_spirit } remove_ideas = dsa_aba_licensed_bankers_spirit }
+dsa_aba_settle_the_promise = yes
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_aba_meet_the_bondholders"
+name = "Meet the Bondholders"
+desc = "They have a committee, with members in Montreal, London and several American countries that did not exist when they bought the bonds. Offer them full interest on a smaller debt, and lunch."
+icon = "GFX_focus_generic_treaty"
+x = 7
+y = 3
+requires = ["dsa_aba_the_unity_league"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+if = { limit = { has_idea = dsa_ca_defaulted_spirit } remove_ideas = dsa_ca_defaulted_spirit }
+dsa_aba_credit_up = yes
+dsa_aba_credit_up = yes
+add_political_power = -25
+"""
+
+[[focus]]
+id = "dsa_aba_freedom_of_the_press"
+name = "Freedom of the Press"
+desc = "The Edmonton Journal has fought the last government in print for a year, with some skill. Put into law that no cabinet may do to a newspaper what was nearly done to this one. The Journal finds two errors in the draft and publishes them."
+icon = "GFX_focus_CHL_endorse_the_constitution"
+x = 10
+y = 3
+requires = ["dsa_aba_the_unity_league"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 4
+reward = """
+if = { limit = { has_idea = dsa_aba_accurate_news_spirit } remove_ideas = dsa_aba_accurate_news_spirit }
+add_ideas = dsa_aba_free_press_spirit
+"""
+
+[[focus]]
+id = "dsa_aba_the_farmers_return"
+name = "The Farmers Return"
+desc = "The United Farmers governed for fourteen years and lost every seat in one evening. They still have the halls, the secretaries and the mailing list. Ask them to run the farm program, and not to mention 1935."
+icon = "GFX_focus_DEN_schleswigian_farmers"
+x = 6
+y = 4
+requires_any = ["dsa_aba_meet_the_bondholders", "dsa_aba_freedom_of_the_press"]
+exclusive = ["dsa_aba_the_calgary_programme"]
+filters = ["INDUSTRY"]
+ai = 3
+reward = """
+add_popularity = { ideology = democratic popularity = 0.05 }
+dsa_ca_strengthen_primary = yes
+dsa_ca_strengthen_primary = yes
+"""
+
+[[focus]]
+id = "dsa_aba_the_calgary_programme"
+name = "The Calgary Program"
+desc = "The Co-operative Commonwealth Federation was founded in Calgary in 1932, by farmers and labor men who meant to replace the whole system by voting. William Irvine, a clergyman and newspaper man, would like to begin with the hospitals."
+icon = "GFX_focus_NOR_a_resurgent_labor_movement"
+x = 9
+y = 4
+requires_any = ["dsa_aba_meet_the_bondholders", "dsa_aba_freedom_of_the_press"]
+exclusive = ["dsa_aba_the_farmers_return"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 2
+reward = """
+set_politics = { ruling_party = democratic elections_allowed = yes }
+dsa_aba_irvine_arrives = yes
+promote_character = dsa_aba_irvine
+dsa_ca_strengthen_relief = yes
+dsa_ca_strengthen_relief = yes
+dsa_aba_credit_down = yes
+"""
+
+[[focus]]
+id = "dsa_aba_what_a_province_can_do"
+name = "What a Province Can Do"
+desc = "No dividend, no license for bankers, and no new kind of money. A government of ordinary powers uses all of them: roads, clinics, seed and schools. It is astonishing how many there were."
+icon = "GFX_focus_generic_welfare"
+x = 8
+y = 5
+requires_any = ["dsa_aba_the_farmers_return", "dsa_aba_the_calgary_programme"]
+filters = ["STABILITY"]
+ai = 3
+reward = """
+dsa_ca_strengthen_works = yes
+1240 = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_aba_a_new_loan_council"
+name = "A Loan Council on Written Terms"
+desc = "In 1936 Alberta would not let Ottawa supervise its borrowing in return for a loan. The offer can be improved: a council where the provinces have votes, written rules, and a chairman who has met a farmer."
+icon = "GFX_focus_generic_conference"
+x = 8
+y = 6
+requires = ["dsa_aba_what_a_province_can_do"]
+filters = ["POLITICAL"]
+ai = 3
+reward = """
+dsa_aba_credit_up = yes
+if = {
+	limit = { is_subject_of = CAN }
+	dsa_ca_raise_standing = yes
+	dsa_ca_raise_standing = yes
+}
+else = { add_political_power = 75 }
+"""
+
+# ---- The Pass and the Square: the Communist path ----
+
+[[focus]]
+id = "dsa_aba_tim_buck_boulevard"
+name = "Tim Buck Boulevard"
+desc = "Blairmore, a coal town in the Crowsnest Pass, elected a council from the miners' union and named its main street after the leader of the Communist Party. It also gave the schoolchildren a holiday and taxed pedigree dogs. The rest of the province is invited to consider the example."
+icon = "GFX_focus_generic_red_flags"
+x = 13
+y = 1
+cost = 7
+requires = ["dsa_aba_eighteen_months"]
+exclusive = ["dsa_aba_register_for_the_dividend", "dsa_aba_recall_the_premier", "dsa_aba_the_money_power"]
+filters = ["POLITICAL"]
+available = "OR = { has_government = communism communism > 0.04 }"
+ai_raw = """
+base = 0
+modifier = { add = 20 has_government = communism }
+modifier = { add = 3 communism > 0.30 }
+"""
+reward = """
+add_popularity = { ideology = communism popularity = 0.10 }
+"""
+
+[[focus]]
+id = "dsa_aba_remember_market_square"
+name = "Remember Market Square"
+desc = "In December 1932 thousands of hungry people filled Market Square in Edmonton, and mounted police rode into them. The same people are still hungry. This time they have marshals, a kitchen and a lawyer."
+icon = "GFX_focus_generic_strike_at_democracy1"
+x = 13
+y = 2
+requires = ["dsa_aba_tim_buck_boulevard"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.12 }
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_aba_a_front_with_the_study_groups"
+name = "A Front with the Study Groups"
+desc = "Social Credit has a study group on every concession road, full of people who were promised something and did not get it. Go to the meetings, listen first, and suggest that wages might be easier to arrange than dividends."
+icon = "GFX_goal_generic_alliance"
+x = 12
+y = 3
+requires = ["dsa_aba_remember_market_square"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.12 }
+dsa_aba_faith_down = yes
+"""
+
+[[focus]]
+id = "dsa_aba_one_union_in_the_pass"
+name = "One Union in the Pass"
+desc = "The strike of 1932 lasted seven months and split every town in the Crowsnest between two unions. Nobody who lived through it wants another. One union, one agreement, and the pumps kept running whatever happens."
+icon = "GFX_focus_generic_coal_mining"
+x = 14
+y = 3
+requires = ["dsa_aba_remember_market_square"]
+filters = ["POLITICAL", "INDUSTRY"]
+ai = 5
+reward = """
+1240 = { add_resource = { type = coal amount = 2 } }
+add_popularity = { ideology = communism popularity = 0.05 }
+"""
+
+[[focus]]
+id = "dsa_aba_the_workers_and_farmers_province"
+name = "The Workers' and Farmers' Province"
+desc = "Jan Lakeman lost a railway job and a union card for visiting Moscow in 1929, and has been organizing the unemployed ever since. The caretaker of the Legislative Building shows the new premier where the light switches are."
+icon = "GFX_focus_GER_proletarian_dictatorship"
+x = 13
+y = 4
+requires_any = ["dsa_aba_a_front_with_the_study_groups", "dsa_aba_one_union_in_the_pass"]
+filters = ["POLITICAL"]
+available = "OR = { has_government = communism communism > 0.35 }"
+ai = 5
+reward = """
+set_politics = { ruling_party = communism elections_allowed = no }
+dsa_aba_lakeman_arrives = yes
+promote_character = dsa_aba_lakeman
+dsa_aba_settle_the_promise = yes
+add_stability = -0.05
+add_ideas = dsa_ca_workers_councils_spirit
+"""
+
+[[focus]]
+id = "dsa_aba_nationalize_royalite"
+name = "Nationalize Royalite"
+desc = "Royalite belongs to Imperial Oil, which belongs to people in New Jersey. The wells now belong to Alberta. The company's drillers have been asked to stay, and its lawyers have not."
+icon = "GFX_focus_IRQ_nationalize_the_anglo_iraqi_oil_company"
+x = 12
+y = 5
+requires = ["dsa_aba_the_workers_and_farmers_province"]
+filters = ["INDUSTRY"]
+ai = 4
+reward = """
+1239 = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+dsa_aba_credit_down = yes
+dsa_aba_credit_down = yes
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_aba_farm_debts_canceled"
+name = "Farm Debts Canceled"
+desc = "Every mortgage over two thousand dollars is written off, and every one under it as well. There is dancing in the hall at Vegreville. No bank, company or uncle will ever lend a farmer money again without the government's signature."
+icon = "GFX_focus_generic_agricultural_subsidies"
+x = 14
+y = 5
+requires = ["dsa_aba_the_workers_and_farmers_province"]
+filters = ["STABILITY"]
+ai = 4
+reward = """
+add_stability = 0.08
+dsa_aba_credit_down = yes
+dsa_aba_credit_down = yes
+dsa_ca_strengthen_primary = yes
+"""
+
+[[focus]]
+id = "dsa_aba_miners_battalions"
+name = "The Miners' Battalions"
+desc = "Men who can timber a roof, handle powder and trust each other in the dark need very little training, and object to most of it. Their officers are elected. So far they have elected good ones."
+icon = "GFX_goal_generic_allies_build_infantry"
+x = 13
+y = 6
+requires_any = ["dsa_aba_nationalize_royalite", "dsa_aba_farm_debts_canceled"]
+filters = ["ARMY_XP", "MANPOWER"]
+ai = 3
+reward = """
+army_experience = 25
+add_manpower = 4000
+dsa_ca_strengthen_militia = yes
+"""
+
+# ---- The Provincial Credit Commission: an invented committee, and a failure ----
+
+[[focus]]
+id = "dsa_aba_the_money_power"
+name = "The Money Power"
+desc = "Somebody must be hiding the dividend. The committee has a list of who, and it is mostly people with foreign names who keep shops. It does not include anybody who has ever controlled any money."
+icon = "GFX_focus_generic_conspiracy"
+x = 18
+y = 1
+cost = 7
+requires = ["dsa_aba_eighteen_months"]
+exclusive = ["dsa_aba_register_for_the_dividend", "dsa_aba_recall_the_premier", "dsa_aba_tim_buck_boulevard"]
+filters = ["POLITICAL"]
+available = "OR = { has_government = fascism fascism > 0.10 check_variable = { dsa_aba_faith < 20 } }"
+ai_raw = """
+base = 0
+modifier = { add = 20 has_government = fascism }
+modifier = { add = 3 fascism > 0.30 }
+"""
+reward = """
+add_popularity = { ideology = fascism popularity = 0.15 }
+add_stability = -0.05
+dsa_aba_credit_down = yes
+"""
+
+[[focus]]
+id = "dsa_aba_loyalty_pledges"
+name = "Loyalty Pledges"
+desc = "Every member of the legislature is handed a pledge to sign. Those who ask what it says are noted. The civil service is next, and then the teachers, who can read upside down."
+icon = "GFX_focus_generic_strike_at_democracy1"
+x = 18
+y = 2
+requires = ["dsa_aba_the_money_power"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = fascism popularity = 0.15 }
+add_stability = -0.05
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_aba_an_end_to_parties"
+name = "An End to Parties"
+desc = "The Provincial Credit Commission has taken over the government, for the duration of the emergency that it declared. Parties are abolished as divisive. The members of the Commission are not named, on the ground that names are divisive too."
+icon = "GFX_focus_generic_military_dictatorship"
+x = 18
+y = 3
+requires = ["dsa_aba_loyalty_pledges"]
+filters = ["POLITICAL"]
+available = "OR = { has_government = fascism fascism > 0.30 }"
+ai = 5
+reward = """
+set_politics = { ruling_party = fascism elections_allowed = no }
+dsa_aba_commission_arrives = yes
+promote_character = dsa_aba_commission
+dsa_aba_settle_the_promise = yes
+add_stability = -0.08
+add_ideas = dsa_aba_commission_rule_spirit
+"""
+
+[[focus]]
+id = "dsa_aba_open_ballots"
+name = "Open Ballots"
+desc = "The secret ballot is ended, so that loyal citizens may be seen to be loyal. The first vote is ninety-seven per cent in favor. The doctors at Lamont and half the teachers in Lethbridge have gone to Montana."
+icon = "GFX_focus_generic_strike_at_democracy3"
+x = 18
+y = 4
+requires = ["dsa_aba_an_end_to_parties"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_political_power = 50
+add_stability = -0.05
+add_manpower = -3000
+custom_effect_tooltip = dsa_aba_tt_no_reward
+"""
+
+[[focus]]
+id = "dsa_aba_the_registered_citizen"
+name = "The Registered Citizen"
+desc = "The dividend is paid at last: in coupons, to the obedient, for goods that the shops do not have. Those struck off the register include most of the people who used to bring the goods."
+icon = "GFX_focus_generic_crush_the_military"
+x = 18
+y = 5
+requires = ["dsa_aba_open_ballots"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 5
+reward = """
+dsa_aba_credit_down = yes
+dsa_aba_credit_down = yes
+dsa_aba_credit_down = yes
+add_political_power = -50
+add_manpower = -3000
+"""
+
+[[focus]]
+id = "dsa_aba_the_books_are_opened"
+name = "The Books Are Opened"
+desc = "A bookkeeper at the Commission has walked out with the ledgers in a grain sack. By evening there are copies in every elevator office. Nobody storms anything. People simply stop doing what they are told, and the committee turns out to have been eleven men."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 18
+y = 6
+requires = ["dsa_aba_the_registered_citizen"]
+filters = ["POLITICAL"]
+ai = 8
+reward = """
+if = { limit = { has_idea = dsa_aba_commission_rule_spirit } remove_ideas = dsa_aba_commission_rule_spirit }
+set_politics = { ruling_party = democratic elections_allowed = yes }
+dsa_aba_duggan_arrives = yes
+promote_character = dsa_aba_duggan
+add_popularity = { ideology = democratic popularity = 0.30 }
+add_stability = 0.05
+dsa_aba_credit_up = yes
+"""
+
+# ---- Turner Valley: oil raises both numbers, slowly ----
+
+[[focus]]
+id = "dsa_aba_royalties_no_1"
+name = "Royalties No. 1"
+desc = "Robert Brown borrowed for two years to drill for oil under the gas at Turner Valley, when every geologist with a salary said there was none. On 16 June 1936 the well came in. Brown has asked the geologists to put that in writing."
+icon = "GFX_focus_IRQ_anglo_iraqi_oil_expansion"
+x = 26
+y = 0
+cost = 7
+filters = ["INDUSTRY"]
+available = "date > 1936.6.16"
+ai = 20
+reward = """
+1239 = { add_resource = { type = oil amount = 1 } }
+custom_effect_tooltip = dsa_aba_tt_oil_flows
+hidden_effect = { set_country_flag = dsa_aba_oil_flows }
+dsa_aba_credit_up = yes
+"""
+
+[[focus]]
+id = "dsa_aba_boom_in_the_valley"
+name = "Boom in the Valley"
+desc = "Let anybody drill who can borrow a rig. The gas is burned off at the wellhead, and on a clear night in Calgary one can read a newspaper by it. The engineers say that this is the pressure that brings up the oil. They are asked not to say it so loudly."
+icon = "GFX_focus_INS_work_with_oil_barons"
+x = 24
+y = 1
+requires = ["dsa_aba_royalties_no_1"]
+exclusive = ["dsa_aba_the_conservation_board"]
+filters = ["INDUSTRY"]
+ai = 2
+reward = """
+1239 = { add_resource = { type = oil amount = 5 } }
+dsa_aba_credit_up = yes
+dsa_aba_faith_up = yes
+custom_effect_tooltip = dsa_aba_tt_wells_decline
+hidden_effect = { set_country_flag = dsa_aba_wells_wasted }
+"""
+
+[[focus]]
+id = "dsa_aba_the_conservation_board"
+name = "The Conservation Board"
+desc = "One board to say how fast each well may run, and to put out the flares that light Hell's Half Acre. The producers are united for the first time in the history of the valley. They are united against the board."
+icon = "GFX_focus_generic_commission"
+x = 28
+y = 1
+requires = ["dsa_aba_royalties_no_1"]
+exclusive = ["dsa_aba_boom_in_the_valley"]
+filters = ["INDUSTRY"]
+ai = 3
+reward = """
+1239 = { add_resource = { type = oil amount = 2 } }
+add_political_power = -25
+add_ideas = dsa_aba_conservation_spirit
+"""
+
+[[focus]]
+id = "dsa_aba_the_calgary_refinery"
+name = "The Calgary Refinery"
+desc = "Crude goes out of Alberta by the tank car, and comes back as gasoline at a price set by somebody else. Enlarge the refinery at Calgary until the car only has to go one way."
+icon = "GFX_goal_generic_oil_refinery"
+x = 26
+y = 2
+requires_any = ["dsa_aba_boom_in_the_valley", "dsa_aba_the_conservation_board"]
+filters = ["INDUSTRY"]
+ai = 4
+reward = """
+1239 = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+}
+dsa_aba_credit_up = yes
+"""
+
+[[focus]]
+id = "dsa_aba_a_pipe_to_regina"
+name = "A Pipe to Regina"
+desc = "The farmers of Saskatchewan own a refinery in Regina and have no oil. We have oil. It is five hundred miles of flat ground, and for once both governments can see each other's end of the bargain."
+icon = "GFX_focus_generic_railroad"
+x = 24
+y = 3
+requires = ["dsa_aba_the_calgary_refinery"]
+exclusive = ["dsa_aba_a_pipe_to_the_coast", "dsa_aba_a_pipe_to_montana"]
+filters = ["INDUSTRY", "INTERNATIONAL_TRADE"]
+available = """
+country_exists = SKW
+NOT = { has_war_with = SKW }
+"""
+ai = 3
+reward = """
+add_ideas = dsa_aba_pipeline_spirit
+1239 = { add_resource = { type = oil amount = 1 } }
+SKW = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_aba_bought_our_oil }
+	add_political_power = 25
+}
+"""
+
+[[focus]]
+id = "dsa_aba_a_pipe_to_the_coast"
+name = "A Pipe to the Coast"
+desc = "Over the Rockies to tidewater, where ships burn more in a day than Alberta burns in a week. The engineers have walked the pass twice, and came back with a price and a frostbitten surveyor."
+icon = "GFX_goal_generic_construct_naval_dockyard"
+x = 26
+y = 3
+requires = ["dsa_aba_the_calgary_refinery"]
+exclusive = ["dsa_aba_a_pipe_to_regina", "dsa_aba_a_pipe_to_montana"]
+filters = ["INDUSTRY", "INTERNATIONAL_TRADE"]
+available = """
+country_exists = BCL
+NOT = { has_war_with = BCL }
+"""
+ai = 2
+reward = """
+add_ideas = dsa_aba_pipeline_spirit
+dsa_aba_credit_up = yes
+BCL = { add_opinion_modifier = { target = ROOT modifier = dsa_aba_bought_our_oil } }
+add_political_power = -25
+"""
+
+[[focus]]
+id = "dsa_aba_a_pipe_to_montana"
+name = "A Pipe to Montana"
+desc = "South through Coutts to the refineries of Montana, whose government pays in silver and does not ask about dividends. In Ottawa this is described as a pity."
+icon = "GFX_goal_generic_trade"
+x = 28
+y = 3
+requires = ["dsa_aba_the_calgary_refinery"]
+exclusive = ["dsa_aba_a_pipe_to_regina", "dsa_aba_a_pipe_to_the_coast"]
+filters = ["INDUSTRY", "INTERNATIONAL_TRADE"]
+available = """
+country_exists = MTA
+NOT = { has_war_with = MTA }
+"""
+ai = 1
+reward = """
+add_ideas = dsa_aba_pipeline_spirit
+add_political_power = 40
+MTA = { add_opinion_modifier = { target = ROOT modifier = dsa_aba_bought_our_oil } }
+if = { limit = { is_subject_of = CAN } dsa_ca_lower_standing = yes }
+"""
+
+[[focus]]
+id = "dsa_aba_tar_on_the_athabasca"
+name = "Tar on the Athabasca"
+desc = "North of Edmonton the river cuts through sand that is black and smells of roads. There is more oil in it than in the whole valley. Nobody has found a way of getting it out that costs less than the oil."
+icon = "GFX_goal_generic_scientific_exchange"
+x = 29
+y = 4
+requires_any = ["dsa_aba_a_pipe_to_regina", "dsa_aba_a_pipe_to_the_coast", "dsa_aba_a_pipe_to_montana"]
+filters = ["RESEARCH"]
+ai = 2
+reward = """
+add_tech_bonus = { name = dsa_aba_tar_on_the_athabasca bonus = 1.0 uses = 1 category = synth_resources }
+add_political_power = -25
+"""
+
+[[focus]]
+id = "dsa_aba_drill_at_leduc"
+name = "Drill at Leduc"
+desc = "Every well for ten years has been dry, and there have been more than a hundred of them. The crews have a joke about it, and have stopped telling it. There is a farm near Leduc that nobody has tried."
+icon = "GFX_focus_IRQ_anglo_iraqi_oil_expansion"
+x = 26
+y = 5
+requires_any = ["dsa_aba_a_pipe_to_regina", "dsa_aba_a_pipe_to_the_coast", "dsa_aba_a_pipe_to_montana"]
+filters = ["INDUSTRY"]
+available = "date > 1945.1.1"
+ai = 5
+reward = """
+470 = { add_resource = { type = oil amount = 6 } }
+dsa_aba_credit_up = yes
+dsa_aba_faith_up = yes
+"""
+
+# ---- What the paper is worth: the ordinary economy ----
+
+[[focus]]
+id = "dsa_aba_what_the_land_pays"
+name = "What the Land Pays"
+desc = "Take away the pamphlets, and Alberta is wheat, cattle and coal. The deputy minister has made a list of what each earned last year. It is a short list and it does not take long to read."
+icon = "GFX_focus_generic_farmland"
+x = 35
+y = 0
+cost = 7
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+dsa_aba_credit_up = yes
+"""
+
+[[focus]]
+id = "dsa_aba_the_dry_belt"
+name = "The Dry Belt"
+desc = "The south-east was settled in the wet years, by people who had been told that rain follows the plow. It does not. Move those who want to go, turn the empty quarter sections back to grass, and water what can be watered."
+icon = "GFX_focus_generic_land_reclamation"
+x = 33
+y = 1
+requires = ["dsa_aba_what_the_land_pays"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 4
+reward = """
+add_stability = 0.03
+dsa_ca_strengthen_primary = yes
+1240 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+"""
+
+[[focus]]
+id = "dsa_aba_sugar_from_lethbridge"
+name = "Sugar From Lethbridge"
+desc = "Irrigated beets, a factory at each end of the ditch, and families hired by the acre to thin and hoe. The growers want a price. The families, who are mostly new to the country, would like a rate in writing too, and get one."
+icon = "GFX_goal_generic_consumer_goods"
+x = 32
+y = 2
+requires = ["dsa_aba_the_dry_belt"]
+filters = ["INDUSTRY"]
+ai = 4
+reward = """
+1240 = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+dsa_ca_strengthen_primary = yes
+"""
+
+[[focus]]
+id = "dsa_aba_gas_in_medicine_hat"
+name = "Gas for the Kilns"
+desc = "Medicine Hat sits on so much natural gas that the street lamps were left burning all day, because it cost more to turn them off. It fires brick, tile and crockery, and could fire a good deal else."
+icon = "GFX_goal_generic_production"
+x = 34
+y = 2
+requires = ["dsa_aba_the_dry_belt"]
+filters = ["INDUSTRY"]
+ai = 3
+reward = """
+add_tech_bonus = { name = dsa_aba_gas_in_medicine_hat bonus = 0.5 uses = 1 category = industry }
+dsa_aba_credit_up = yes
+"""
+
+[[focus]]
+id = "dsa_aba_household_coal"
+name = "Household Coal"
+desc = "Drumheller coal heats kitchens. Crowsnest coal drives trains. One trade dies in the summer and the other whenever the railways are poor. Let the two share a selling office, and stop cutting each other's price."
+icon = "GFX_focus_generic_coal_mining"
+x = 36
+y = 1
+requires = ["dsa_aba_what_the_land_pays"]
+filters = ["INDUSTRY"]
+ai = 3
+reward = """
+1240 = { add_resource = { type = coal amount = 2 } }
+470 = { add_resource = { type = coal amount = 1 } }
+"""
+
+[[focus]]
+id = "dsa_aba_a_prize_for_calgary"
+name = "The Prize for Calgary"
+desc = "Calgary wanted to be the capital, and has never been told a good reason why it is not. Give it the new plants: the cattle, the oil offices and the Canadian Pacific are there already. Edmonton will take it quietly, as Edmonton takes everything, for years."
+icon = "GFX_goal_generic_construction"
+x = 37
+y = 2
+requires_any = ["dsa_aba_household_coal", "dsa_aba_the_dry_belt"]
+exclusive = ["dsa_aba_a_prize_for_edmonton"]
+filters = ["INDUSTRY"]
+ai = 3
+reward = """
+1239 = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+dsa_aba_credit_up = yes
+470 = { add_manpower = -1000 }
+"""
+
+[[focus]]
+id = "dsa_aba_a_prize_for_edmonton"
+name = "The Prize for Edmonton"
+desc = "Edmonton has the government, the university, and everything between here and the Arctic. Put the new plants beside the yards where two railways meet. The cattlemen in Calgary say that it is just what they would expect."
+icon = "GFX_goal_generic_construction"
+x = 39
+y = 2
+requires_any = ["dsa_aba_household_coal", "dsa_aba_the_dry_belt"]
+exclusive = ["dsa_aba_a_prize_for_calgary"]
+filters = ["INDUSTRY"]
+ai = 3
+reward = """
+470 = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+470 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+dsa_aba_faith_up = yes
+"""
+
+[[focus]]
+id = "dsa_aba_the_ogden_shops"
+name = "The Railway Shops"
+desc = "There is no arms works in Alberta. There are three shops that rebuild locomotives, with cranes that can lift one, and men who can work to a hair. What they are asked to build next depends on what the neighbors are building."
+icon = "GFX_goal_generic_construct_mil_factory"
+x = 37
+y = 3
+requires_any = ["dsa_aba_a_prize_for_calgary", "dsa_aba_a_prize_for_edmonton"]
+filters = ["INDUSTRY"]
+ai = 4
+reward = """
+1239 = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+}
+add_tech_bonus = { name = dsa_aba_the_ogden_shops bonus = 0.5 uses = 1 category = motorized_equipment }
+"""
+
+[[focus]]
+id = "dsa_aba_the_peace_country"
+name = "The Peace Country"
+desc = "The last good land in the province lies four hundred miles north-west, and there is a road for most of it. Settlers want land. First Nations and Métis families already live by it. Survey the traplines before the farms, and in that order."
+icon = "GFX_focus_generic_immigration"
+x = 39
+y = 3
+requires_any = ["dsa_aba_a_prize_for_calgary", "dsa_aba_a_prize_for_edmonton"]
+filters = ["INDUSTRY", "MANPOWER"]
+ai = 3
+reward = """
+add_manpower = 3000
+470 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+add_stability = 0.02
+"""
+
+# ---- The people of the province ----
+
+[[focus]]
+id = "dsa_aba_the_road_allowances"
+name = "The Road Allowances"
+desc = "Beside every road in Alberta runs a strip of land that belongs to nobody. Many Métis families live on it, because everything beside it was surveyed, sold and fenced. A royal commission has now noticed them. Their own association noticed some time ago."
+icon = "GFX_focus_AST_department_of_aboriginal_affairs"
+x = 45
+y = 0
+cost = 7
+filters = ["POLITICAL", "STABILITY"]
+ai = 10
+reward = """
+add_stability = 0.02
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_aba_farm_colonies"
+name = "Farm Colonies"
+desc = "The commission recommends colonies on Crown land, run by the province, as relief. It is careful to say that nobody is owed anything. It is land, and a school, and it can be taken back."
+icon = "GFX_focus_DEN_schleswigian_farmers"
+x = 43
+y = 1
+requires = ["dsa_aba_the_road_allowances"]
+exclusive = ["dsa_aba_land_as_a_right"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 2
+reward = """
+add_stability = 0.03
+add_manpower = 500
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_aba_land_as_a_right"
+name = "Land as a Right"
+desc = "The Métis association's leaders sat across the table as equals and refused the word charity. The land will be held by the settlements themselves, with their own councils, and no minister can cancel it. It costs more, and it is what was asked for."
+icon = "GFX_focus_CHL_endorse_the_constitution"
+x = 46
+y = 1
+requires = ["dsa_aba_the_road_allowances"]
+exclusive = ["dsa_aba_farm_colonies"]
+filters = ["POLITICAL", "STABILITY"]
+bypass = "has_country_flag = dsa_title_metis_settled"
+ai = 2
+reward = """
+add_political_power = -75
+hidden_effect = { set_country_flag = dsa_title_metis_settled }
+add_ideas = dsa_aba_settlements_spirit
+"""
+
+[[focus]]
+id = "dsa_aba_repeal_the_sterilization_act"
+name = "Repeal the Sterilization Act"
+desc = "Since 1928 a board in Edmonton has decided who may have children. Respectable people asked for the law, of every party, and most of them have not thought about it since. Repeal it, close the board, and unlock the files for the people whose names are in them."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 48
+y = 1
+requires = ["dsa_aba_the_road_allowances"]
+filters = ["POLITICAL", "STABILITY"]
+available = "NOT = { has_government = fascism }"
+ai = 4
+reward = """
+add_political_power = -50
+add_popularity = { ideology = democratic popularity = 0.02 }
+"""
+
+[[focus]]
+id = "dsa_aba_who_keeps_the_treaties"
+name = "Who Keeps the Treaties?"
+desc = "Three treaties cover this province, made with the Crown and kept, where they were kept at all, by Ottawa. Confederation is suspended. The treaties are not. Say aloud that whoever governs here is bound by them, and begin by asking those who signed what is still owed."
+icon = "GFX_focus_generic_treaty"
+x = 50
+y = 1
+requires = ["dsa_aba_the_road_allowances"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+add_political_power = -50
+add_stability = 0.05
+add_ideas = dsa_aba_treaties_spirit
+"""
+
+[[focus]]
+id = "dsa_aba_consolidate_the_schools"
+name = "Consolidate the Schools"
+desc = "Aberhart was a principal before he was a premier, and it shows. Fifty one-room districts are joined into one, with a high school, a bus and a teacher who is paid in the month they earned it. People who loathe the government send their children."
+icon = "GFX_focus_ARG_universidad_de_buenos_aires"
+x = 45
+y = 2
+requires_any = ["dsa_aba_farm_colonies", "dsa_aba_land_as_a_right", "dsa_aba_repeal_the_sterilization_act", "dsa_aba_who_keeps_the_treaties"]
+filters = ["RESEARCH"]
+ai = 5
+reward = """
+add_ideas = dsa_aba_schools_spirit
+"""
+
+[[focus]]
+id = "dsa_aba_the_colonies_on_the_belly_river"
+name = "A Quiet People"
+desc = "The Hutterites came north in 1918, after being harassed in the United States for refusing to fight. They farm in common, pay cash and keep to themselves, which some of the neighbors find sinister. Write it down that they may buy land, and will never be drafted."
+icon = "GFX_goal_generic_neutrality_focus"
+x = 47
+y = 3
+requires = ["dsa_aba_consolidate_the_schools"]
+filters = ["STABILITY"]
+ai = 3
+reward = """
+dsa_ca_strengthen_primary = yes
+add_manpower = -500
+add_stability = 0.02
+hidden_effect = { set_country_flag = dsa_aba_hutterites_protected }
+"""
+
+# ---- The militia, hung from the shared branch ----
+
+[[focus]]
+id = "dsa_aba_currie_barracks"
+name = "Currie Barracks"
+desc = "Built outside Calgary since 1934, largely by men on relief, and nearly finished. The plaster is still wet, the kitchens are excellent, and there is room for ten times as many soldiers as we have."
+icon = "GFX_goal_generic_construction2"
+x = 78
+y = 1
+requires = ["dsa_ca_the_military_district"]
+filters = ["ARMY_XP"]
+ai = 2
+reward = """
+army_experience = 10
+dsa_ca_strengthen_camps = yes
+"""
+
+[[focus]]
+id = "dsa_aba_tanks_on_paper"
+name = "A Tank Regiment, on Paper"
+desc = "The Calgary Regiment has been told that it is now a tank unit. It has not been told where the tanks are. The men have marked one out on the drill-hall floor in chalk, at full size, and are learning to get in and out of it."
+icon = "GFX_goal_generic_army_motorized"
+x = 78
+y = 2
+requires = ["dsa_aba_currie_barracks"]
+filters = ["RESEARCH", "ARMY_XP"]
+available = "date > 1936.12.15"
+ai = 2
+reward = """
+add_tech_bonus = { name = dsa_aba_tanks_on_paper bonus = 1.0 uses = 1 category = armor }
+army_experience = 10
+"""
+
+[[focus]]
+id = "dsa_aba_the_light_horse"
+name = "Ranch Horses"
+desc = "The Fifteenth Alberta Light Horse was made out of two weaker regiments in February 1936. It has no shortage of riders. Several brought their own cattle to the last camp, there being nobody at home to mind them."
+icon = "GFX_goal_generic_cavalry"
+x = 80
+y = 2
+requires = ["dsa_aba_currie_barracks"]
+filters = ["ARMY_XP"]
+ai = 2
+reward = """
+army_experience = 20
+add_ideas = dsa_aba_light_horse_spirit
+"""
+
+[[focus]]
+id = "dsa_aba_griesbachs_veterans"
+name = "Griesbach's Veterans"
+desc = "William Griesbach was mayor of Edmonton, led the Forty-Ninth Battalion in France, and sits in the Senate. The old battalion would follow Griesbach anywhere. A leaflet once put the general's name on a list of enemies of Social Credit, and they remember that too."
+icon = "GFX_focus_CHL_mobilize_the_veteran_legionaries"
+x = 79
+y = 3
+requires_any = ["dsa_aba_tanks_on_paper", "dsa_aba_the_light_horse"]
+filters = ["ARMY_XP", "MANPOWER"]
+ai = 2
+reward = """
+add_manpower = 3000
+army_experience = 15
+dsa_ca_strengthen_militia = yes
+"""
+
+# ---- Neighbors, hung from the shared branch ----
+
+[[focus]]
+id = "dsa_aba_the_gate_at_coutts"
+name = "The Gate at Coutts"
+desc = "The only good road out of Alberta that does not lead to more of Canada runs south through Coutts. The oil field there lies on the line itself, and the rivers cross it without asking. Write to Helena before somebody is rude about water."
+icon = "GFX_focus_AFG_border_guards"
+x = 91
+y = 1
+requires = ["dsa_ca_the_ottawa_question"]
+filters = ["POLITICAL", "INTERNATIONAL_TRADE"]
+available = """
+country_exists = MTA
+NOT = { has_war_with = MTA }
+"""
+ai = 3
+reward = """
+dsa_aba_credit_up = yes
+MTA = { add_opinion_modifier = { target = ROOT modifier = dsa_aba_coutts } }
+add_opinion_modifier = { target = MTA modifier = dsa_aba_coutts }
+"""
+
+[[focus]]
+id = "dsa_aba_social_credit_crosses_the_line"
+name = "Social Credit Crosses the Line"
+desc = "Saskatchewan has the same drought, the same debts and a different cure. Send speakers across in borrowed cars, with a film projector and a hundred thousand leaflets. The government in Regina will be delighted."
+icon = "GFX_goal_generic_propaganda"
+x = 93
+y = 1
+requires = ["dsa_ca_the_ottawa_question"]
+filters = ["POLITICAL"]
+available = """
+country_exists = SKW
+has_government = neutrality
+NOT = { has_war_with = SKW }
+"""
+ai = 3
+reward = """
+dsa_aba_faith_up = yes
+SKW = { country_event = { id = dsa_aba.12 days = 5 } }
+"""
+
+[[focus]]
+id = "dsa_aba_one_prairie_government"
+name = "One Prairie Government"
+desc = "In 1932 the premier of Manitoba proposed one government for the three prairie provinces, to save the cost of three. Our farmers' government saw some merit in it, and nobody did anything. Ask for the papers."
+icon = "GFX_focus_ARG_the_buenos_aires_conference"
+x = 92
+y = 2
+requires_any = ["dsa_aba_the_gate_at_coutts", "dsa_aba_social_credit_crosses_the_line"]
+filters = ["POLITICAL"]
+ai = 3
+reward = """
+add_political_power = 25
+custom_effect_tooltip = dsa_prairie_tt_ready
+hidden_effect = { set_country_flag = dsa_prairie_ready }
+"""

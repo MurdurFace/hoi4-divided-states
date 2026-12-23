@@ -1,0 +1,262 @@
+# Saskatchewan's own rule: the harvest and Co-operative Membership (docs/design/SKW_tree.md). Built by tools/pacific.py, which
+# explains the format.
+#
+# dsa_skw_members   0 to 100, starts at 20. Grows by a quarter of a point a month, and by a point more after a good crop. Spirits at 35, 55 and 75.
+#                   Change it with dsa_skw_members_up (8) and dsa_skw_members_down (10).
+# dsa_skw_care      how well the land is kept, 0 to 3, from focuses. Each adds half a step to every harvest.
+# dsa_skw_markets   how many places the wheat can go. With fewer than two, a good crop is worth a step less.
+# dsa_skw_harvest   runs each 1 September from hidden event 90. It scores the crop from the year, chance, care, seed and rust, then sets one
+#                   of five spirits and reports it. 1937 fails whatever anybody does.
+
+[[startup]]
+effect = """
+SKW = {
+	set_variable = { dsa_skw_members = 20 }
+	set_variable = { dsa_skw_care = 0 }
+	set_variable = { dsa_skw_markets = 0 }
+}
+"""
+
+[[opinion]]
+id = "dsa_skw_went_around_us"
+name = "Went around the Exchange"
+value = -15
+days = 730
+
+[[opinion]]
+id = "dsa_skw_raised_the_rate"
+name = "Raised the rate on grain"
+value = -20
+days = 730
+
+[[opinion]]
+id = "dsa_skw_a_desk"
+name = "Took the desk in Winnipeg"
+value = 20
+
+[[monthly]]
+tag = "SKW"
+effect = """
+add_to_variable = { dsa_skw_members = 0.25 }
+if = { limit = { OR = { has_idea = dsa_skw_harvest_good_spirit has_idea = dsa_skw_harvest_bumper_spirit } } add_to_variable = { dsa_skw_members = 0.5 } }
+if = { limit = { has_government = fascism } subtract_from_variable = { dsa_skw_members = 2 } }
+dsa_skw_settle_members = yes
+"""
+
+[[category]]
+id = "dsa_skw_harvest_category"
+tag = "SKW"
+name = "The Harvest and the Members"
+desc = "The crop is counted each §YSeptember§!, and decides the year. Care of the land is §Y[?dsa_skw_care|0]§! of 3, and there are §Y[?dsa_skw_markets|0]§! places to sell it. A big crop with nowhere to go is worth less.\\n\\n§YCo-operative Membership§! is §Y[?dsa_skw_members|0]§! out of 100. It grows slowly, pays late, and is lost quickly. Its rewards come at 35, 55 and 75."
+icon = "GFX_decision_category_generic_economy"
+
+[[strategy]]
+id = "dsa_skw_mind_the_line"
+tag = "SKW"
+when = "NOT = { has_government = fascism }"
+does = [["befriend", "NDK", 20], ["befriend", "MNB", 20], ["conquer", "ABA", -200]]
+
+[[effect]]
+id = "dsa_skw_members_up"
+body = """
+custom_effect_tooltip = dsa_skw_tt_members_up
+hidden_effect = {
+	add_to_variable = { dsa_skw_members = 8 }
+	dsa_skw_settle_members = yes
+}
+"""
+
+[[effect]]
+id = "dsa_skw_members_down"
+body = """
+custom_effect_tooltip = dsa_skw_tt_members_down
+hidden_effect = {
+	subtract_from_variable = { dsa_skw_members = 10 }
+	dsa_skw_settle_members = yes
+}
+"""
+
+[[effect]]
+id = "dsa_skw_care_up"
+body = """
+custom_effect_tooltip = dsa_skw_tt_care
+hidden_effect = { add_to_variable = { dsa_skw_care = 1 } }
+"""
+
+[[effect]]
+id = "dsa_skw_market_up"
+body = """
+custom_effect_tooltip = dsa_skw_tt_market
+hidden_effect = { add_to_variable = { dsa_skw_markets = 1 } }
+"""
+
+[[effect]]
+id = "dsa_skw_settle_members"
+body = """
+clamp_variable = { var = dsa_skw_members min = 0 max = 100 }
+if = {
+	limit = { check_variable = { dsa_skw_members > 74.9 } }
+	if = {
+		limit = { NOT = { has_idea = dsa_skw_members_3_spirit } }
+		if = { limit = { has_idea = dsa_skw_members_1_spirit } remove_ideas = dsa_skw_members_1_spirit }
+		if = { limit = { has_idea = dsa_skw_members_2_spirit } remove_ideas = dsa_skw_members_2_spirit }
+		add_ideas = dsa_skw_members_3_spirit
+	}
+}
+else_if = {
+	limit = { check_variable = { dsa_skw_members > 54.9 } }
+	if = {
+		limit = { NOT = { has_idea = dsa_skw_members_2_spirit } }
+		if = { limit = { has_idea = dsa_skw_members_1_spirit } remove_ideas = dsa_skw_members_1_spirit }
+		if = { limit = { has_idea = dsa_skw_members_3_spirit } remove_ideas = dsa_skw_members_3_spirit }
+		add_ideas = dsa_skw_members_2_spirit
+	}
+}
+else_if = {
+	limit = { check_variable = { dsa_skw_members > 34.9 } }
+	if = {
+		limit = { NOT = { has_idea = dsa_skw_members_1_spirit } }
+		if = { limit = { has_idea = dsa_skw_members_2_spirit } remove_ideas = dsa_skw_members_2_spirit }
+		if = { limit = { has_idea = dsa_skw_members_3_spirit } remove_ideas = dsa_skw_members_3_spirit }
+		add_ideas = dsa_skw_members_1_spirit
+	}
+}
+else = {
+	if = { limit = { has_idea = dsa_skw_members_1_spirit } remove_ideas = dsa_skw_members_1_spirit }
+	if = { limit = { has_idea = dsa_skw_members_2_spirit } remove_ideas = dsa_skw_members_2_spirit }
+	if = { limit = { has_idea = dsa_skw_members_3_spirit } remove_ideas = dsa_skw_members_3_spirit }
+}
+"""
+
+[[effect]]
+id = "dsa_skw_clear_the_harvest"
+body = """
+if = { limit = { has_idea = dsa_skw_the_dust_spirit } remove_ideas = dsa_skw_the_dust_spirit }
+if = { limit = { has_idea = dsa_skw_harvest_black_spirit } remove_ideas = dsa_skw_harvest_black_spirit }
+if = { limit = { has_idea = dsa_skw_harvest_poor_spirit } remove_ideas = dsa_skw_harvest_poor_spirit }
+if = { limit = { has_idea = dsa_skw_harvest_fair_spirit } remove_ideas = dsa_skw_harvest_fair_spirit }
+if = { limit = { has_idea = dsa_skw_harvest_good_spirit } remove_ideas = dsa_skw_harvest_good_spirit }
+if = { limit = { has_idea = dsa_skw_harvest_bumper_spirit } remove_ideas = dsa_skw_harvest_bumper_spirit }
+"""
+
+[[effect]]
+id = "dsa_skw_harvest"
+body = """
+# What the sky does. The years to 1939 follow the record; after that the middle is fair, and it can go either way.
+if = { limit = { date < 1937.1.1 } set_variable = { dsa_skw_crop = 1 } }
+else_if = { limit = { date < 1938.1.1 } set_variable = { dsa_skw_crop = -5 } }
+else_if = { limit = { date < 1939.1.1 } set_variable = { dsa_skw_crop = 1 } }
+else = { set_variable = { dsa_skw_crop = 2.25 } }
+if = {
+	limit = { date > 1938.1.1 }
+	random_list = {
+		25 = { add_to_variable = { dsa_skw_crop = 0.75 } }
+		50 = { }
+		25 = { subtract_from_variable = { dsa_skw_crop = 0.75 } }
+	}
+	# Rust, unless the seed laboratory has bred it out.
+	random = {
+		chance = 15
+		if = { limit = { NOT = { has_country_flag = dsa_skw_rust_beaten } } subtract_from_variable = { dsa_skw_crop = 1 } }
+	}
+}
+# What people do.
+set_temp_variable = { dsa_skw_kept = dsa_skw_care }
+multiply_temp_variable = { dsa_skw_kept = 0.5 }
+add_to_variable = { dsa_skw_crop = dsa_skw_kept }
+if = {
+	limit = { has_country_flag = dsa_skw_seed_lent }
+	add_to_variable = { dsa_skw_crop = 0.5 }
+	clr_country_flag = dsa_skw_seed_lent
+}
+# The first crop was sown before anybody did anything about it.
+if = { limit = { date < 1937.1.1 } set_variable = { dsa_skw_crop = 1 } }
+# What it fetches.
+if = { limit = { check_variable = { dsa_skw_crop > 2.7 } check_variable = { dsa_skw_markets < 2 } } subtract_from_variable = { dsa_skw_crop = 1 } }
+dsa_skw_clear_the_harvest = yes
+if = {
+	limit = { check_variable = { dsa_skw_crop < 0.75 } }
+	add_ideas = dsa_skw_harvest_black_spirit
+	if = { limit = { date < 1938.1.1 } country_event = { id = dsa_skw.31 days = 5 } }
+	else = { country_event = { id = dsa_skw.35 days = 5 } }
+}
+else_if = {
+	limit = { check_variable = { dsa_skw_crop < 1.75 } }
+	add_ideas = dsa_skw_harvest_poor_spirit
+	country_event = { id = dsa_skw.30 days = 5 }
+}
+else_if = {
+	limit = { check_variable = { dsa_skw_crop < 2.75 } }
+	add_ideas = dsa_skw_harvest_fair_spirit
+	country_event = { id = dsa_skw.32 days = 5 }
+}
+else_if = {
+	limit = { check_variable = { dsa_skw_crop < 3.75 } }
+	add_ideas = dsa_skw_harvest_good_spirit
+	country_event = { id = dsa_skw.33 days = 5 }
+}
+else = {
+	add_ideas = dsa_skw_harvest_bumper_spirit
+	country_event = { id = dsa_skw.34 days = 5 }
+}
+"""
+
+[[decision]]
+category = "dsa_skw_harvest_category"
+id = "dsa_skw_lend_the_seed"
+name = "Lend the Seed"
+desc = "Seed for every farm that has eaten its own, to be paid back in the fall, or the fall after. §GThe next harvest will be half a step better.§!"
+icon = "generic_consumer_goods"
+cost = 40
+cooldown = 330
+visible = "date > 1937.10.1 NOT = { has_country_flag = dsa_skw_seed_lent }"
+effect = "set_country_flag = dsa_skw_seed_lent"
+ai = "base = 3"
+
+[[decision]]
+category = "dsa_skw_harvest_category"
+id = "dsa_skw_a_membership_drive"
+name = "A Membership Drive"
+desc = "Someone goes to every farm with a receipt book, a dollar's worth of patience and a pie. A share costs what it costs, and may be paid in eggs."
+icon = "generic_political_rally"
+cost = 60
+cooldown = 270
+visible = "NOT = { has_government = fascism }"
+available = "check_variable = { dsa_skw_members < 95 }"
+effect = "dsa_skw_members_up = yes"
+ai = "base = 4"
+
+[[decision]]
+category = "dsa_skw_harvest_category"
+id = "dsa_skw_keep_the_sheriff_home"
+name = "Keep the Sheriff Home"
+desc = "No farm sales for a year. The lenders will write to the newspapers in Toronto, and the newspapers in Toronto will print it."
+icon = "generic_protection"
+cost = 35
+cooldown = 540
+visible = "NOT = { has_idea = dsa_skw_farm_security_spirit } NOT = { has_government = fascism }"
+effect = """
+add_timed_idea = { idea = dsa_skw_no_foreclosures_spirit days = 365 }
+dsa_skw_members_up = yes
+"""
+ai = """
+base = 1
+modifier = { factor = 3 OR = { has_idea = dsa_skw_harvest_black_spirit has_idea = dsa_skw_harvest_poor_spirit } }
+"""
+
+[[decision]]
+category = "dsa_skw_harvest_category"
+id = "dsa_skw_let_them_collect"
+name = "Let the Companies Collect"
+desc = "The mortgage companies have waited a long time, and would be grateful. There will be auctions on Saturday mornings, and nobody will bid. The neighbors will stand there in a row with their hands in their pockets."
+icon = "generic_confiscation"
+cost = 0
+cooldown = 365
+visible = "NOT = { has_idea = dsa_skw_farm_security_spirit } NOT = { has_idea = dsa_skw_no_foreclosures_spirit }"
+effect = """
+add_political_power = 60
+add_stability = -0.04
+dsa_skw_members_down = yes
+dsa_skw_members_down = yes
+"""
+ai = "base = 0"

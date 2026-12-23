@@ -1,0 +1,534 @@
+# Manitoba's events (data/focus/MNB.toml, data/world/MNB.toml; docs/design/MNB_tree.md), citing docs/research/ca/manitoba.md. FROM is the
+# sender. Dated ones are scheduled below, in days from 1 January 1936:
+#   2 the mayor's casting vote (February 1936)   3 smoke at the lake (summer 1936)   1 the hung House (27 July 1936)   9 first ship (August 1936)
+#   6 the shirts come back (November 1936)   4 the hearings (29 November 1937)   16 the assembly (summer 1938)
+#   8 Whittaker (26 October 1938)   5 the pasture (1939)   10 the temples (June 1940)   11 Bracken goes to Ottawa (10 December 1942)
+# 12 to 14 are a partner's price. 20 to 22 are Ontario. 40 to 42 are agreements. 90 opens Churchill each August.
+# Red River is not a country here: 16 is its demand, beside the claim of 1870 in data/events/treaty_and_title.toml. No text names a First Nation or a Métis community.
+
+namespace = "dsa_mnb"
+
+[[on_action]]
+hook = "on_startup"
+effect = """
+MNB = {
+	country_event = { id = dsa_mnb.2 days = 40 }
+	country_event = { id = dsa_mnb.3 days = 180 }
+	country_event = { id = dsa_mnb.1 days = 208 }
+	country_event = { id = dsa_mnb.90 days = 222 }
+	country_event = { id = dsa_mnb.6 days = 330 }
+	country_event = { id = dsa_mnb.4 days = 698 }
+	country_event = { id = dsa_mnb.16 days = 930 }
+	country_event = { id = dsa_mnb.8 days = 1029 }
+	country_event = { id = dsa_mnb.5 days = 1260 }
+	country_event = { id = dsa_mnb.10 days = 1620 }
+	country_event = { id = dsa_mnb.11 days = 2535 }
+}
+"""
+
+[[event]]
+n = 1
+title = "The Hung House"
+desc = "Yesterday's vote returned twenty-three of our members to a House of fifty-five. There are sixteen Conservatives, seven Labor members, five from Social Credit, three who answer to nobody, and James Litterick, a Communist. Winnipeg elected its ten members together. They include the general who put down the strike of 1919 and a man who went to jail for leading it. The clerk is working on the seating."
+picture = "GFX_report_event_election_vote"
+trigger = "has_government = democratic NOT = { has_country_flag = dsa_mnb_labor_leads }"
+
+[[event.option]]
+name = "Take Social Credit's five votes. That makes twenty-eight, exactly."
+ai_chance = 65
+effect = """
+dsa_mnb_house_is_hung = yes
+dsa_mnb_partner_social_credit = yes
+"""
+
+[[event.option]]
+name = "Offer the Conservatives half the cabinet."
+ai_chance = 15
+effect = """
+dsa_mnb_house_is_hung = yes
+dsa_mnb_partner_conservatives = yes
+add_political_power = -50
+"""
+
+[[event.option]]
+name = "Ask Labor, and see what it costs."
+ai_chance = 15
+effect = """
+dsa_mnb_house_is_hung = yes
+dsa_mnb_partner_labor = yes
+add_political_power = -25
+"""
+
+[[event.option]]
+name = "Govern alone, one vote at a time."
+ai_chance = 5
+effect = """
+dsa_mnb_house_is_hung = yes
+add_political_power = 50
+"""
+
+[[event]]
+n = 2
+title = "The Mayor's Casting Vote"
+desc = "Winnipeg's council has split nine to nine on relief, and John Queen, the mayor, has broken the tie. The city wants the province to pay half. Queen came across to say so himself. In 1919 the province had him jailed for a year. He remarks that the chairs are better on this side of the building."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Pay half."
+ai_chance = 55
+effect = """
+add_political_power = -35
+add_stability = 0.04
+"""
+
+[[event.option]]
+name = "Pay a quarter, and send an auditor."
+ai_chance = 35
+effect = "add_political_power = -10"
+
+[[event.option]]
+name = "Suspend the charter, and run the city ourselves."
+ai_chance = 10
+effect = """
+add_political_power = 50
+add_stability = -0.10
+custom_effect_tooltip = dsa_mnb_tt_charter
+hidden_effect = { set_country_flag = dsa_mnb_charter_suspended }
+"""
+
+[[event]]
+n = 3
+title = "Smoke at the Lake"
+desc = "The wardens of the new national park want the lake for bathers. A First Nations community has a fishing reserve on its shore, set aside by the government, with houses and barns and a graveyard. The wardens say that the people must go before the season starts, and they have brought coal oil. The park belongs to Ottawa. The road to it belongs to us."
+picture = "GFX_report_event_generic_ruins"
+
+[[event.option]]
+name = "Close the road, and send our own police to stand at the gate."
+ai_chance = 40
+effect = """
+add_political_power = -35
+add_stability = 0.03
+if = { limit = { is_subject_of = CAN } dsa_ca_lower_standing = yes }
+"""
+
+[[event.option]]
+name = "Write to Ottawa."
+ai_chance = 35
+effect = """
+add_political_power = -5
+add_stability = -0.02
+"""
+
+[[event.option]]
+name = "It is a federal matter."
+ai_chance = 25
+effect = "add_stability = -0.04"
+
+[[event]]
+n = 4
+title = "The Commission Sits in Winnipeg"
+desc = "The commission on Dominion and provincial finance opened its hearings here this morning. Manitoba spoke first, for two days, and handed in nine volumes. One commissioner asked what would happen if nothing were done. Our treasurer thought about it for some time and said that this was what was happening."
+picture = "GFX_report_event_generic_conference"
+trigger = "has_government = democratic"
+
+[[event.option]]
+name = "Say what a fair share would be, to the dollar."
+ai_chance = 60
+effect = """
+add_political_power = 25
+if = { limit = { is_subject_of = CAN } dsa_ca_raise_standing = yes }
+"""
+
+[[event.option]]
+name = "Say what we will do if we do not get one."
+ai_chance = 40
+effect = """
+add_political_power = 50
+if = { limit = { is_subject_of = CAN } dsa_ca_lower_standing = yes }
+"""
+
+[[event]]
+n = 5
+title = "The Pasture"
+desc = "About two hundred and fifty Métis live in a village near the Saskatchewan line, on sand that nobody else wanted. Under a law for the relief of drought the land is to be a community pasture. Families whose taxes are paid will be compensated. Few can pay taxes on sand. The men who are to clear the houses have asked what to do about the dogs."
+picture = "GFX_report_event_generic_ruins"
+
+[[event.option]]
+name = "Leave the village where it is. Find another pasture."
+ai_chance = """
+base = 55
+modifier = { factor = 2 has_country_flag = dsa_mnb_opened_the_file }
+"""
+effect = """
+add_political_power = -40
+add_stability = 0.04
+"""
+
+[[event.option]]
+name = "Move them, and pay every family, taxes or no taxes."
+ai_chance = 25
+effect = """
+add_political_power = -50
+add_stability = -0.03
+"""
+
+[[event.option]]
+name = "Follow the law as it is written."
+ai_chance = 20
+effect = """
+add_stability = -0.08
+set_country_flag = dsa_mnb_failed_the_metis
+"""
+
+[[event]]
+n = 6
+title = "The Shirts Come Back"
+desc = "William Whittaker's Nationalists have asked for a permit to march to the Old Market Square. The last time, in 1934, about five hundred people came to stop them, and more than twenty were hurt. There are perhaps ninety of them now. There is also a law against what they shout, written by a member of this House, and it has not been tried on a parade."
+picture = "GFX_report_event_gathering_protest"
+trigger = "NOT = { has_government = fascism }"
+
+[[event.option]]
+name = "Use Hyman's law. Take down what they say, and read it out in court."
+ai_chance = 60
+effect = """
+add_political_power = -20
+add_stability = 0.03
+add_popularity = { ideology = fascism popularity = -0.02 }
+"""
+
+[[event.option]]
+name = "Ban both sides from the square."
+ai_chance = 30
+effect = """
+add_political_power = 10
+add_popularity = { ideology = fascism popularity = 0.01 }
+"""
+
+[[event.option]]
+name = "Let them march. Somebody will be there to meet them."
+ai_chance = 10
+effect = """
+add_stability = -0.04
+add_popularity = { ideology = communism popularity = 0.02 }
+"""
+
+[[event]]
+n = 8
+title = "A Funeral on Selkirk Avenue"
+desc = "William Whittaker died today, after a long illness. The party has no one in Winnipeg to put in his place, and has spent the afternoon finding that out. The shirts will be worn at the funeral. Several of them were lent."
+picture = "GFX_report_event_generic_funeral"
+trigger = "has_country_leader = { character = dsa_mnb_whittaker }"
+
+[[event.option]]
+name = "The front office will manage. Somebody must know where the keys are."
+effect = """
+retire_character = dsa_mnb_whittaker
+dsa_mnb_the_rump_arrives = yes
+promote_character = dsa_mnb_the_rump
+add_stability = -0.10
+add_political_power = -50
+"""
+
+[[event]]
+n = 9
+title = "First Ship at Churchill"
+desc = "The first ship of the year is alongside at Churchill, eleven days from the Tyne, with coal, whisky and a crated piano. She will take on wheat. The harbor will freeze in about ten weeks. The whole town came down to the dock, which did not take long, and so did a polar bear, which was asked to leave."
+picture = "GFX_report_event_merchant_ship_01"
+
+[[event.option]]
+name = "Fill her, and send word that there is more."
+ai_chance = 60
+effect = "add_political_power = 25"
+
+[[event.option]]
+name = "Fill her with everybody's wheat, at the same rate."
+ai_chance = 40
+effect = """
+add_political_power = 10
+dsa_mnb_partners_willing = yes
+"""
+
+[[event]]
+n = 10
+title = "The Temples"
+desc = "Ottawa has outlawed the Communist Party, and its police have a list. It has Jacob Penner on it, an alderman of this city, and every Ukrainian Labor Temple in Manitoba. The halls were built by hand, by people who paid for the bricks a few at a time. The officer would like the province's help with the doors."
+picture = "GFX_report_event_generic_riot"
+trigger = "is_subject_of = CAN has_war = yes NOT = { has_government = communism }"
+
+[[event.option]]
+name = "Arrest those who have done something. Leave the halls alone."
+ai_chance = 45
+effect = """
+add_political_power = -25
+add_stability = 0.03
+dsa_ca_lower_standing = yes
+"""
+
+[[event.option]]
+name = "It is their list and their law. Open the doors."
+ai_chance = 55
+effect = """
+add_stability = -0.04
+dsa_ca_raise_standing = yes
+"""
+
+[[event]]
+n = 11
+title = "A Change of Name"
+desc = "The national Conservatives want John Bracken to lead them. Bracken has been premier for twenty years, and has never been a Conservative. The premier has asked for one change, to the party's name: it is to put the word Progressive in front. They have agreed, and are explaining it to each other."
+picture = "GFX_report_event_generic_parliament"
+trigger = "has_country_leader = { character = dsa_mnb_bracken }"
+
+[[event.option]]
+name = "Let the premier go, with thanks. Stuart Garson will take over."
+ai_chance = 75
+effect = """
+retire_character = dsa_mnb_bracken
+dsa_mnb_garson_arrives = yes
+promote_character = dsa_mnb_garson
+add_stability = 0.03
+"""
+
+[[event.option]]
+name = "Ask the premier to stay until the work is done."
+ai_chance = 25
+effect = "add_political_power = 50"
+
+[[event]]
+n = 12
+title = "Five Pamphlets"
+desc = "Social Credit's five members have come to see the premier together, as they always do. They have voted for two budgets that they consider wicked. They would now like a small bureau to study the money question, with a sign on the door."
+picture = "GFX_report_event_generic_read_write"
+trigger = "has_country_flag = dsa_mnb_with_social_credit"
+
+[[event.option]]
+name = "Give them a bureau, a sign and one typewriter."
+ai_chance = 70
+effect = "add_political_power = -30"
+
+[[event.option]]
+name = "Decline. Arithmetic has been studied."
+ai_chance = 30
+effect = "dsa_mnb_lose_the_partner = yes"
+
+[[event]]
+n = 13
+title = "The Price of Sixteen"
+desc = "Errick Willis has been a loyal colleague for most of a year. The Conservatives now want the relief list cut by a tenth, and a cadet corps in every high school. Willis put it gracefully, and then sat down to wait, as curlers do."
+picture = "GFX_report_event_generic_conference"
+trigger = "has_country_flag = dsa_mnb_with_conservatives"
+
+[[event.option]]
+name = "Cut the list."
+ai_chance = 35
+effect = """
+add_stability = -0.05
+add_political_power = 25
+"""
+
+[[event.option]]
+name = "Give them the cadets, and not the list."
+ai_chance = 45
+effect = """
+add_political_power = -30
+add_war_support = 0.02
+"""
+
+[[event.option]]
+name = "Tell them no."
+ai_chance = 20
+effect = "dsa_mnb_lose_the_partner = yes"
+
+[[event]]
+n = 14
+title = "The Price of Seven"
+desc = "Seven Labor members have kept the government in office, and have been called names for it at every meeting north of the tracks. They want the vote in city elections for every adult. The premier's own members own a good deal of property in a good many wards."
+picture = "GFX_report_event_generic_conference"
+trigger = "has_country_flag = dsa_mnb_with_labor"
+
+[[event.option]]
+name = "Give every adult the vote."
+ai_chance = 50
+effect = """
+add_political_power = -40
+add_stability = 0.04
+if = { limit = { has_idea = dsa_mnb_two_cities_spirit } remove_ideas = dsa_mnb_two_cities_spirit }
+"""
+
+[[event.option]]
+name = "Next session, perhaps."
+ai_chance = 50
+effect = "dsa_mnb_lose_the_partner = yes"
+
+[[event]]
+n = 16
+title = "An Assembly at Red River"
+desc = "In the winter of 1869 the people of Red River elected an assembly, wrote a list of rights and negotiated their way into Canada. It is being talked about again, in kitchens and on church steps, by Métis and by some of their neighbors, French, English and Scots. They are asking for three things: land, their own language in the schools, and a seat at any table where the terms of 1867 are discussed. They are not asking to leave. They note that they were never very sure who was asking whom to stay."
+picture = "GFX_report_event_generic_rally"
+
+[[event.option]]
+name = "Give them a seat at the table, and speak after them."
+ai_chance = """
+base = 45
+modifier = { factor = 2 has_country_flag = dsa_mnb_opened_the_file }
+"""
+effect = """
+add_political_power = -35
+add_stability = 0.05
+clr_country_flag = dsa_mnb_failed_the_metis
+"""
+
+[[event.option]]
+name = "Take the list. Answer it in writing."
+ai_chance = 40
+effect = "add_political_power = -10"
+
+[[event.option]]
+name = "Send two policemen to take down who was there."
+ai_chance = 15
+effect = """
+add_stability = -0.07
+set_country_flag = dsa_mnb_failed_the_metis
+"""
+
+[[event]]
+n = 20
+title = "A Dull Man From Winnipeg"
+desc = "The premier of Manitoba is here, and has been here for three days. The proposal is that the richer provinces should help to pay for the poorer ones, through a common fund, by formula. There are tables. Someone in the cabinet pointed out that a good part of what is sold to the prairies is made in Ontario. That was on table thirty-one."
+picture = "GFX_report_event_generic_conference"
+trigger = "country_exists = MNB"
+
+[[event.option]]
+name = "Sign a smaller version of it."
+ai_chance = """
+base = 35
+modifier = { factor = 2 is_subject_of = CAN }
+"""
+effect = """
+add_political_power = 10
+MNB = { country_event = { id = dsa_mnb.21 days = 3 } }
+"""
+
+[[event.option]]
+name = "Say no, on the radio, with jokes."
+ai_chance = 50
+effect = """
+add_political_power = 30
+MNB = { country_event = { id = dsa_mnb.22 days = 3 } }
+"""
+
+[[event.option]]
+name = "Offer to buy their wheat instead, at a fixed price."
+ai_chance = 15
+effect = """
+MNB = {
+	add_opinion_modifier = { target = PREV modifier = dsa_mnb_fixed_price }
+	country_event = { id = dsa_mnb.21 days = 3 }
+}
+"""
+
+[[event]]
+n = 21
+title = "Ontario Signs Something"
+desc = "Ontario has agreed to a smaller sum than we asked for, on easier terms than we expected. The premier came home by the slow train, and slept through Kenora. In Toronto they are already calling it their idea."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "Let them."
+effect = """
+add_political_power = 40
+add_stability = 0.03
+add_opinion_modifier = { target = ONT modifier = dsa_mnb_fixed_price }
+"""
+
+[[event]]
+n = 22
+title = "Ontario Says No"
+desc = "The premier of Ontario told eight thousand people in a hockey rink that he would not be milked to feed another man's cow. It was a good speech, and he did a voice. Our own premier heard it on a hotel radio, and asked the desk for an early call."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Print our figures beside his jokes."
+ai_chance = 60
+effect = """
+add_political_power = 25
+add_stability = 0.02
+add_opinion_modifier = { target = ONT modifier = dsa_mnb_the_voice }
+"""
+
+[[event.option]]
+name = "Charge Ontario's freight what it costs to carry."
+ai_chance = 40
+effect = """
+add_political_power = 20
+ONT = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_mnb_freight_bill }
+	add_political_power = -20
+}
+add_opinion_modifier = { target = ONT modifier = dsa_mnb_the_voice }
+"""
+
+[[event]]
+n = 40
+title = "An Agreement With Manitoba"
+desc = "Two civil servants from Winnipeg are here with a draft. It covers freight, mail, grain doors and what to do about stray cattle. It commits nobody to an army or an opinion. They have left blanks where our own complaints should go, and have brought a spare pen."
+picture = "GFX_report_event_generic_sign_treaty2"
+trigger = "country_exists = MNB NOT = { has_war_with = MNB }"
+
+[[event.option]]
+name = "Fill in the blanks, and sign it."
+ai_chance = """
+base = 55
+modifier = { factor = 1.6 MNB = { has_country_flag = dsa_mnb_willing } }
+modifier = { factor = 0.4 NOT = { has_opinion = { target = MNB value > -20 } } }
+"""
+effect = """
+add_political_power = 20
+add_opinion_modifier = { target = MNB modifier = dsa_mnb_an_agreement }
+MNB = { country_event = { id = dsa_mnb.41 days = 2 } }
+"""
+
+[[event.option]]
+name = "Keep the pen."
+ai_chance = 40
+effect = "MNB = { country_event = { id = dsa_mnb.42 days = 2 } }"
+
+[[event]]
+n = 41
+title = "Signed"
+desc = "[FROM.GetName] has signed, after changing one comma. It is the sort of agreement that nobody will ever write a song about. The freight moved on Monday."
+picture = "GFX_report_event_generic_handshake"
+
+[[event.option]]
+name = "File it with the others."
+effect = """
+if = { limit = { FROM = { original_tag = SKW } } set_country_flag = dsa_mnb_deal_skw }
+if = { limit = { FROM = { original_tag = ABA } } set_country_flag = dsa_mnb_deal_aba }
+if = { limit = { FROM = { original_tag = ONT } } set_country_flag = dsa_mnb_deal_ont }
+if = { limit = { FROM = { original_tag = NDK } } set_country_flag = dsa_mnb_deal_ndk }
+if = { limit = { FROM = { original_tag = MIN } } set_country_flag = dsa_mnb_deal_min }
+if = { limit = { FROM = { original_tag = ENG } } set_country_flag = dsa_mnb_deal_eng }
+add_opinion_modifier = { target = FROM modifier = dsa_mnb_an_agreement }
+custom_effect_tooltip = dsa_mnb_tt_agreement
+hidden_effect = { dsa_mnb_count_agreements = yes }
+"""
+
+[[event]]
+n = 42
+title = "Not Signed"
+desc = "[FROM.GetName] will not sign for now. Our people were given lunch, and a full account of what is wrong with Winnipeg. They have written it down, since it may be useful for the next draft."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "We will be back in the spring."
+effect = "add_political_power = 5"
+
+[[event]]
+n = 90
+hidden = true
+
+[[event.option]]
+effect = """
+dsa_mnb_open_the_bay = yes
+country_event = { id = dsa_mnb.90 days = 365 }
+"""

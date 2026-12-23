@@ -1,0 +1,167 @@
+# The Prairie Union: one government for the prairies, by consent (docs/design/MNB_tree.md). Built by tools/pacific.py.
+#
+# dsa_prairie_ready      this province may call the Conference (a focus in each tree sets it)
+# dsa_prairie_member     sits at the Conference. After a year of it a member may propose one legislature.
+# dsa_prairie_united     has taken in another province by its own vote, and carries the Union's name
+# dsa_prairie_table_broken (global)  two members went to war. No conference can be called for three years.
+# Nobody is ever taken in without saying yes in event dsa_prairie.4, and Ottawa's opinion (event 7) stops nothing.
+
+[[name]]
+id = "DSA_PRAIRIE_UNION"
+name = "Prairie Union"
+adjective = "Prairie"
+flag = "MNB"
+
+[[name]]
+id = "DSA_PRAIRIE_COMMONWEALTH"
+name = "Prairie Commonwealth"
+adjective = "Prairie"
+flag = "SKW"
+
+[[opinion]]
+id = "dsa_prairie_shared_table"
+name = "The Prairie Conference"
+value = 25
+
+[[opinion]]
+id = "dsa_prairie_margin_notes"
+name = "Notes in the margin"
+value = -10
+days = 365
+
+[[monthly]]
+tag = ["ABA", "SKW", "MNB"]
+effect = """
+if = {
+	limit = {
+		has_country_flag = dsa_prairie_member
+		any_other_country = { has_country_flag = dsa_prairie_member has_war_with = PREV }
+	}
+	set_global_flag = { flag = dsa_prairie_table_broken value = 1 days = 1095 }
+	every_country = {
+		limit = { has_country_flag = dsa_prairie_member }
+		dsa_prairie_leave = yes
+		if = { limit = { has_idea = dsa_prairie_legislature_spirit } remove_ideas = dsa_prairie_legislature_spirit }
+		add_timed_idea = { idea = dsa_prairie_broken_spirit days = 1095 }
+		country_event = { id = dsa_prairie.8 days = 1 }
+	}
+}
+"""
+
+[[category]]
+id = "dsa_prairie_category"
+tag = ["ABA", "SKW", "MNB"]
+name = "One Prairie Government"
+desc = "Manitoba's premier proposed it in 1932, to save the cost of two legislatures. First a Conference, which shares offices and commits nobody. After a year at the table, any member may propose §Yone legislature§!, and each of the others may say no.\\n\\nIt works only by consent. A war between members ends it for years."
+icon = "GFX_decision_category_generic_formable_nations"
+
+[[effect]]
+id = "dsa_prairie_join"
+body = """
+if = {
+	limit = { NOT = { has_country_flag = dsa_prairie_member } }
+	set_country_flag = dsa_prairie_member
+	add_ideas = dsa_prairie_pool_spirit
+}
+"""
+
+[[effect]]
+id = "dsa_prairie_leave"
+body = """
+if = {
+	limit = { has_country_flag = dsa_prairie_member }
+	clr_country_flag = dsa_prairie_member
+	if = { limit = { has_idea = dsa_prairie_pool_spirit } remove_ideas = dsa_prairie_pool_spirit }
+}
+"""
+
+[[effect]]
+id = "dsa_prairie_unite"
+body = """
+if = {
+	limit = { NOT = { has_country_flag = dsa_prairie_united } }
+	set_country_flag = dsa_prairie_united
+	if = { limit = { original_tag = SKW } set_cosmetic_tag = DSA_PRAIRIE_COMMONWEALTH }
+	else = { set_cosmetic_tag = DSA_PRAIRIE_UNION }
+	add_ideas = dsa_prairie_legislature_spirit
+	if = { limit = { country_exists = CAN } CAN = { country_event = { id = dsa_prairie.7 days = 5 } } }
+}
+"""
+
+[[trigger]]
+id = "dsa_prairie_someone_to_ask"
+body = """
+OR = {
+	AND = { NOT = { original_tag = ABA } country_exists = ABA NOT = { has_war_with = ABA } ABA = { NOT = { has_country_flag = dsa_prairie_member } } }
+	AND = { NOT = { original_tag = SKW } country_exists = SKW NOT = { has_war_with = SKW } SKW = { NOT = { has_country_flag = dsa_prairie_member } } }
+	AND = { NOT = { original_tag = MNB } country_exists = MNB NOT = { has_war_with = MNB } MNB = { NOT = { has_country_flag = dsa_prairie_member } } }
+}
+"""
+
+[[trigger]]
+id = "dsa_prairie_someone_at_the_table"
+body = """
+any_other_country = { has_country_flag = dsa_prairie_member has_war = no }
+"""
+
+[[decision]]
+category = "dsa_prairie_category"
+id = "dsa_prairie_call_the_conference"
+name = "Call the Prairie Conference"
+desc = "Invite the other prairie governments to share a health board, a wheat office and the cost of both. Each may refuse. Those who come are not promising anything except to come."
+icon = "generic_political_discourse"
+cost = 50
+cooldown = 365
+visible = "has_country_flag = dsa_prairie_ready"
+available = "has_war = no NOT = { has_global_flag = dsa_prairie_table_broken } dsa_prairie_someone_to_ask = yes"
+effect = """
+every_other_country = {
+	limit = {
+		OR = { original_tag = ABA original_tag = SKW original_tag = MNB }
+		NOT = { has_country_flag = dsa_prairie_member }
+		NOT = { has_war_with = ROOT }
+	}
+	country_event = { id = dsa_prairie.1 days = 7 }
+}
+"""
+ai = """
+base = 4
+modifier = { factor = 0 has_government = fascism }
+"""
+
+[[decision]]
+category = "dsa_prairie_category"
+id = "dsa_prairie_propose_one_legislature"
+name = "Propose One Legislature"
+desc = "One premier, one treasury and one debt. The other members will each vote on whether to join us and end their own government. Bring figures, and do not bring a map of where the capital will be."
+icon = "generic_form_nation"
+cost = 125
+cooldown = 730
+visible = "has_country_flag = dsa_prairie_member"
+available = "has_war = no has_country_flag = { flag = dsa_prairie_member days > 365 } NOT = { has_global_flag = dsa_prairie_table_broken } dsa_prairie_someone_at_the_table = yes has_stability > 0.5"
+effect = """
+every_other_country = {
+	limit = {
+		has_country_flag = dsa_prairie_member
+		has_war = no
+	}
+	country_event = { id = dsa_prairie.4 days = 14 }
+}
+"""
+ai = """
+base = 1
+modifier = { factor = 0 NOT = { has_government = democratic } }
+modifier = { factor = 3 original_tag = MNB }
+"""
+
+[[decision]]
+category = "dsa_prairie_category"
+id = "dsa_prairie_leave_the_conference"
+name = "Leave the Conference"
+desc = "Recall the delegation and take our own asylum back. It is still full."
+icon = "generic_break_treaty"
+cost = 25
+cooldown = 365
+visible = "has_country_flag = dsa_prairie_member NOT = { has_country_flag = dsa_prairie_united }"
+effect = "dsa_prairie_leave = yes"
+ai = "base = 0"

@@ -1,0 +1,584 @@
+# Saskatchewan's events (data/focus/SKW.toml, data/world/SKW.toml; docs/design/SKW_tree.md), citing docs/research/ca/saskatchewan.md. FROM is
+# the sender. Dated ones are scheduled below, in days from 1 January 1936:
+#   1 the trials (January 1936)   2 the aldermen (7 April)   3 the delegation (9 September)   10 a leader of the Conservatives (28 October)
+#   4 the man in Ottawa (spring 1937)   12 cheese and codfish (October 1937)   5 the election (8 June 1938)
+#   6 the committee on secession (21 October 1938)   7 rain (May 1939)   17 veterans at the door (June 1940)   11 Douglas (1942)
+# 90 counts the crop each 1 September, and one of 30 to 35 reports it. 8, 9 and 13 to 15 are fired by focuses.
+
+namespace = "dsa_skw"
+
+[[on_action]]
+hook = "on_startup"
+effect = """
+SKW = {
+	country_event = { id = dsa_skw.1 days = 24 }
+	country_event = { id = dsa_skw.2 days = 97 }
+	country_event = { id = dsa_skw.90 days = 244 }
+	country_event = { id = dsa_skw.3 days = 252 }
+	country_event = { id = dsa_skw.10 days = 301 }
+	country_event = { id = dsa_skw.4 days = 480 }
+	country_event = { id = dsa_skw.12 days = 650 }
+	country_event = { id = dsa_skw.5 days = 889 }
+	country_event = { id = dsa_skw.6 days = 1024 }
+	country_event = { id = dsa_skw.7 days = 1235 }
+	country_event = { id = dsa_skw.17 days = 1630 }
+	country_event = { id = dsa_skw.11 days = 2380 }
+}
+"""
+
+[[event]]
+n = 1
+title = "The Trials"
+desc = "On the first of July last year the police went into a legal meeting in Market Square, in Regina, with clubs and tear gas. Charles Millar, a city detective, was killed that night. Nicholas Schaack, a farm laborer, was struck on the head and died in October. A commission has blamed the men who were hit. Some two dozen of them are to be tried this spring, and the Attorney General would like to know how hard to try."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Drop the charges."
+ai_chance = 35
+effect = """
+dsa_skw_members_up = yes
+add_political_power = -25
+if = { limit = { is_subject_of = CAN } dsa_ca_lower_standing = yes }
+"""
+
+[[event.option]]
+name = "Let the courts do their work."
+ai_chance = 55
+effect = """
+dsa_skw_members_down = yes
+add_political_power = 25
+"""
+
+[[event.option]]
+name = "Drop them, and ask who gave the order."
+ai_chance = 10
+effect = """
+dsa_skw_members_up = yes
+add_stability = -0.05
+add_political_power = -50
+add_popularity = { ideology = communism popularity = 0.02 }
+"""
+
+[[event]]
+n = 2
+title = "Two Aldermen"
+desc = "A court has unseated two of Regina's aldermen, T. G. McManus and Peter Mikkelson, because they owe the city money. What they owe is relief. The law was written for contractors. By this reading about a third of the voters of Regina may choose an alderman and may not be one."
+picture = "GFX_report_event_gathering_protest"
+
+[[event.option]]
+name = "The law is the law."
+ai_chance = 50
+effect = """
+add_popularity = { ideology = communism popularity = 0.02 }
+add_political_power = 15
+"""
+
+[[event.option]]
+name = "Change the law before the by-election."
+ai_chance = 50
+effect = """
+add_political_power = -25
+add_stability = 0.02
+dsa_skw_members_up = yes
+"""
+
+[[event]]
+n = 3
+title = "The Delegation From the South-West"
+desc = "Fourteen farmers have come to Regina from the dried-out country in the back of a grain truck. They want coal before the frost, feed for the horses, and boots for the children in sizes that they have written down. They have not come to argue, one of them says. They did that last year."
+picture = "GFX_report_event_generic_calm_farmers"
+
+[[event.option]]
+name = "Give them what is on the list."
+ai_chance = 60
+effect = """
+add_political_power = -35
+add_stability = 0.03
+dsa_skw_members_up = yes
+"""
+
+[[event.option]]
+name = "Give them coal, and a letter for Ottawa."
+ai_chance = 40
+effect = """
+add_political_power = -10
+if = { limit = { is_subject_of = CAN } dsa_ca_raise_standing = yes }
+"""
+
+[[event]]
+n = 4
+title = "The Man in Ottawa"
+desc = "James Gardiner has let it be known that he might come home. He would not wish to push anybody. He merely observes that the province is in difficulties, that people remember who used to run it, and that he has kept up the lease on his house. The premier read the letter standing up, and then sat down."
+picture = "GFX_report_event_generic_read_write"
+trigger = "has_government = democratic has_country_leader = { character = dsa_skw_patterson } is_subject_of = CAN"
+
+[[event.option]]
+name = "Tell him that he is far too valuable where he is."
+ai_chance = 60
+effect = """
+if = { limit = { has_idea = dsa_skw_the_machine_spirit } add_political_power = 25 }
+dsa_ca_raise_standing = yes
+"""
+
+[[event.option]]
+name = "Ask him to stay away, and to stop writing to the road inspectors."
+ai_chance = 40
+effect = """
+add_political_power = -25
+add_stability = 0.03
+dsa_ca_lower_standing = yes
+"""
+
+[[event]]
+n = 5
+title = "The Eighth of June"
+desc = "Saskatchewan votes today. In most other places this week, somebody is explaining that an election is a luxury. At Swift Current the polls opened at eight, and there was a line at six, with a thermos going up and down it."
+picture = "GFX_report_event_election_vote"
+trigger = "has_government = democratic has_war = no"
+
+[[event.option]]
+name = "Count them all, and then count them again."
+ai_chance = 85
+effect = """
+add_stability = 0.05
+add_political_power = 25
+if = {
+	limit = { check_variable = { dsa_skw_members > 45 } NOT = { has_country_leader = { character = dsa_skw_williams } } }
+	dsa_skw_members_up = yes
+}
+"""
+
+[[event.option]]
+name = "Put it off a year, because of the emergency."
+ai_chance = 15
+effect = """
+add_political_power = 50
+add_stability = -0.08
+dsa_skw_members_down = yes
+"""
+
+[[event]]
+n = 6
+title = "The Committee on Secession"
+desc = "The United Farmers of Canada, meeting at Saskatoon, have told their board to prepare material on a self-governing western state, inside the Empire, with one elected government. William Van Allen of Shaunavon moved it. The president, George Bickerton, seconded. It was debated for an afternoon, between a motion on freight rates and one on gophers."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Send them our own figures on one prairie government."
+ai_chance = 50
+effect = """
+set_country_flag = dsa_prairie_ready
+custom_effect_tooltip = dsa_prairie_tt_ready
+add_political_power = 10
+"""
+
+[[event.option]]
+name = "Thank them for their interest in the constitution."
+ai_chance = 50
+effect = "add_political_power = 25"
+
+[[event]]
+n = 7
+title = "Rain"
+desc = "It began on Thursday night. In Moose Jaw people came out of the picture house and stood in it. By Sunday the ditches were running, and a four-year-old at Assiniboia, who had never seen it do that for more than an hour, asked her father if it was broken."
+picture = "GFX_report_event_generic_calm_farmers"
+trigger = "NOT = { has_war = yes }"
+
+[[event.option]]
+name = "Let it rain."
+effect = """
+add_stability = 0.05
+dsa_skw_members_up = yes
+"""
+
+[[event]]
+n = 8
+title = "Whose Traplines?"
+desc = "The wagons have reached the edge of the forest, and the surveyor has reached a cabin. It has a stove, a woman, and a wall of stretched skins, and it is in the middle of the north-east quarter of section nine. She says that her family has trapped here since before there was a nine."
+picture = "GFX_report_event_generic_truck"
+
+[[event.option]]
+name = "Move the survey, and mark the traplines on the map first."
+ai_chance = 65
+effect = """
+add_political_power = -25
+add_stability = 0.03
+"""
+
+[[event.option]]
+name = "The settlers have a paper. The woman does not."
+ai_chance = 35
+effect = """
+add_political_power = 15
+add_stability = -0.05
+dsa_skw_members_down = yes
+"""
+
+[[event]]
+n = 9
+title = "An Answer From the Lake"
+desc = "We asked. The men and women who came to the meeting at the lake listened for two days, and asked what a mine does to fish. They will agree to a road and a mine, with wages, a share, and a say over where the tailings go. If the answer to any of those is no, then so is theirs."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "Sign it as they wrote it."
+ai_chance = 70
+effect = """
+865 = { add_resource = { type = steel amount = 3 } }
+865 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+add_stability = 0.02
+add_political_power = -25
+"""
+
+[[event.option]]
+name = "Then there will be no road. Thank them."
+ai_chance = 20
+effect = """
+add_political_power = 25
+add_stability = 0.03
+"""
+
+[[event.option]]
+name = "Build it anyway."
+ai_chance = 10
+effect = """
+865 = { add_resource = { type = steel amount = 3 } }
+add_stability = -0.08
+dsa_skw_members_down = yes
+dsa_skw_members_down = yes
+"""
+
+[[event]]
+n = 10
+title = "Ten Withdrawals"
+desc = "The Conservatives of Saskatchewan have not one seat, and met today to choose who should lead them. Eleven names were put up, and ten were taken down again. That leaves John Diefenbaker, a lawyer from Prince Albert. He thanked the convention for its confidence, and somebody at the back asked for his bus fare."
+picture = "GFX_report_event_election_vote"
+
+[[event.option]]
+name = "Wish him luck."
+ai_chance = 60
+effect = """
+add_popularity = { ideology = neutrality popularity = 0.02 }
+add_stability = 0.01
+"""
+
+[[event.option]]
+name = "Ask him to look at the relief contracts."
+ai_chance = 40
+effect = """
+add_political_power = -15
+dsa_skw_members_up = yes
+"""
+
+[[event]]
+n = 11
+title = "The Preacher From Weyburn"
+desc = "Tommy Douglas has sat in Ottawa since 1935 and can make a hall laugh at a mortgage. The party in Saskatchewan wants him home, to lead it. George Williams built that party, one kitchen at a time. Williams is ill, and tired, and has heard the joke about the mortgage before."
+picture = "GFX_report_event_generic_rally"
+trigger = "has_government = democratic has_country_leader = { character = dsa_skw_williams }"
+
+[[event.option]]
+name = "Bring Douglas home, and thank Williams properly."
+ai_chance = 70
+effect = """
+dsa_skw_douglas_arrives = yes
+promote_character = dsa_skw_douglas
+add_stability = 0.05
+dsa_skw_members_up = yes
+"""
+
+[[event.option]]
+name = "Williams stays until Williams says otherwise."
+ai_chance = 30
+effect = """
+add_war_support = 0.05
+army_experience = 10
+add_political_power = 25
+"""
+
+[[event]]
+n = 12
+title = "Cheese and Codfish"
+desc = "Boxcars have come from the East, full of apples, turnips, cheese and dried cod. Churches in Ontario and the Maritimes filled them. Several of those provinces no longer answer each other's letters. The cod is stiff as a shingle, and nobody has thought to send instructions. A family near Shaunavon has used one to mend the roof."
+picture = "GFX_report_event_generic_train"
+
+[[event.option]]
+name = "Write to thank them, and ask how one cooks it."
+ai_chance = 70
+effect = """
+add_stability = 0.04
+add_political_power = 15
+"""
+
+[[event.option]]
+name = "Hand it out through the co-ops, so that nobody has to ask twice."
+ai_chance = 30
+effect = """
+dsa_skw_members_up = yes
+add_stability = 0.02
+"""
+
+[[event]]
+n = 13
+title = "The Pool Goes Around the Exchange"
+desc = "Saskatchewan will no longer sell its wheat on the Winnipeg Grain Exchange. Its Pool will sell the whole crop from one desk, to whoever it likes. A third of the men on our trading floor have nothing to shout about. They have come across the street to shout here."
+picture = "GFX_report_event_generic_stock_traders"
+trigger = "country_exists = SKW NOT = { has_war_with = SKW }"
+
+[[event.option]]
+name = "Offer the Pool a desk, a telephone and an honest rate."
+ai_chance = 50
+effect = """
+add_political_power = -20
+SKW = { country_event = { id = dsa_skw.14 days = 4 } }
+"""
+
+[[event.option]]
+name = "Raise the rate on their grain through our yards."
+ai_chance = 30
+effect = """
+add_political_power = 25
+add_opinion_modifier = { target = SKW modifier = dsa_skw_went_around_us }
+SKW = {
+	add_opinion_modifier = { target = PREV modifier = dsa_skw_raised_the_rate }
+	country_event = { id = dsa_skw.15 days = 4 }
+}
+"""
+
+[[event.option]]
+name = "Let them go. The room was getting stuffy."
+ai_chance = 20
+effect = "add_stability = -0.02"
+
+[[event]]
+n = 14
+title = "A Desk in Winnipeg"
+desc = "Winnipeg has offered the Pool a desk of its own in the building that it was founded to destroy. There is a window. Some of the older members would sooner sell wheat from a tent."
+picture = "GFX_report_event_generic_handshake"
+
+[[event.option]]
+name = "Take the desk."
+ai_chance = 65
+effect = """
+dsa_skw_market_up = yes
+MNB = { add_opinion_modifier = { target = ROOT modifier = dsa_skw_a_desk } }
+"""
+
+[[event.option]]
+name = "We would sooner have the tent."
+ai_chance = 35
+effect = """
+dsa_skw_members_up = yes
+add_political_power = -10
+"""
+
+[[event]]
+n = 15
+title = "The Rate Goes Up"
+desc = "Manitoba has raised the charge on every bushel that passes through the Winnipeg yards, and nearly every bushel does. Its premier calls it an adjustment. A farmer from Kindersley has worked out what it comes to on his own crop, and has asked what else is being adjusted."
+picture = "GFX_report_event_generic_train"
+
+[[event.option]]
+name = "Pay it, and keep the receipts."
+ai_chance = 45
+effect = "add_political_power = -25"
+
+[[event.option]]
+name = "Send it by Churchill, or by Vancouver, or by wheelbarrow."
+ai_chance = 35
+effect = """
+dsa_skw_members_up = yes
+add_political_power = -15
+"""
+
+[[event.option]]
+name = "Tax everything that comes from Winnipeg."
+ai_chance = 20
+effect = """
+add_stability = 0.02
+MNB = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_skw_raised_the_rate }
+	add_political_power = -20
+}
+"""
+
+[[event]]
+n = 17
+title = "Veterans at the Door"
+desc = "Since the war in Europe turned bad, a corps of veterans has been formed for civil security. In several towns its members have gone at night to the doors of Doukhobors, Mennonites and Jehovah's Witnesses, to ask them why they will not fight. A grandmother near Blaine Lake answered the door with a loaf of bread, that being the custom. Nobody had told them what to do about bread."
+picture = "GFX_report_event_gathering_protest"
+trigger = "date > 1940.5.1 NOT = { has_government = fascism }"
+
+[[event.option]]
+name = "Disband the night patrols, and send someone to apologize."
+ai_chance = 60
+effect = """
+add_political_power = -25
+add_stability = 0.03
+dsa_skw_members_up = yes
+"""
+
+[[event.option]]
+name = "Remind them to be polite."
+ai_chance = 40
+effect = """
+add_war_support = 0.03
+add_stability = -0.03
+dsa_skw_members_down = yes
+"""
+
+[[event]]
+n = 30
+title = "A Poor Harvest"
+desc = "The crop is in, and it did not take long. The wheat stood about as high as a boot. There will be seed for the spring and flour for the winter, and very little to put against the note at the bank."
+picture = "GFX_report_event_generic_calm_farmers"
+
+[[event.option]]
+name = "Lend the seed for next year."
+ai_chance = 60
+effect = """
+add_political_power = -20
+dsa_skw_members_up = yes
+"""
+
+[[event.option]]
+name = "Everybody will have to manage."
+ai_chance = 40
+effect = "add_political_power = 15"
+
+[[event]]
+n = 31
+title = "Black Harvest"
+desc = "There is no crop. It is the worst on record, at about two and a half bushels to the acre, and in the south there is nothing at all. Two farm families in three are destitute. A man at Mossbank took his whole harvest to the elevator in the back seat of a Ford. The agent weighed it with great care, wrote out the ticket, and shook his hand."
+picture = "GFX_report_event_aggressive_farmers"
+
+[[event.option]]
+name = "Every member of the legislature will take a month's pay in flour."
+ai_chance = 55
+effect = """
+add_political_power = -50
+add_stability = 0.02
+dsa_skw_members_up = yes
+"""
+
+[[event.option]]
+name = "Feed the dry south first, whatever it costs."
+ai_chance = 30
+effect = """
+add_political_power = -75
+add_stability = 0.05
+dsa_skw_members_up = yes
+"""
+
+[[event.option]]
+name = "Where the grass was sown, the soil stayed down. Show people that."
+ai_chance = 80
+trigger = "check_variable = { dsa_skw_care > 1 }"
+effect = """
+add_political_power = -25
+add_stability = 0.05
+dsa_skw_members_up = yes
+"""
+
+[[event.option]]
+name = "Let the lenders have the land. There is nobody on it."
+ai_chance = 15
+effect = """
+add_political_power = 50
+add_stability = -0.08
+dsa_skw_members_down = yes
+dsa_skw_members_down = yes
+"""
+
+[[event]]
+n = 32
+title = "A Fair Harvest"
+desc = "It was a fair crop. It rained when it should have, more or less, and the rust stayed south. People have started to pay for things. One storekeeper has been handed eleven dollars that he had written off in 1931, and has had to go into the back for a while."
+picture = "GFX_report_event_generic_calm_farmers"
+
+[[event.option]]
+name = "Pay down the notes."
+ai_chance = 50
+effect = "add_political_power = 30"
+
+[[event.option]]
+name = "Fix the hall."
+ai_chance = 50
+effect = "dsa_skw_members_up = yes"
+
+[[event]]
+n = 33
+title = "A Good Harvest"
+desc = "The grain trains are running day and night. For the first time in years the railways are short of cars, instead of short of anything to put in them. The bank manager at Biggar has begun to say good morning first."
+picture = "GFX_report_event_generic_train"
+
+[[event.option]]
+name = "Put it away against the next bad one."
+ai_chance = 45
+effect = """
+add_political_power = 40
+add_stability = 0.02
+"""
+
+[[event.option]]
+name = "It is a good year to join something."
+ai_chance = 55
+effect = """
+dsa_skw_members_up = yes
+add_political_power = 15
+"""
+
+[[event]]
+n = 34
+title = "A Bumper Crop"
+desc = "It is the largest crop anyone can remember, and some of them can remember a good many. There is wheat on the curling rink. Two brothers at Kindersley who have not spoken since 1922 were seen on the same wagon."
+picture = "GFX_report_event_generic_train"
+
+[[event.option]]
+name = "Build something with it."
+ai_chance = 45
+effect = """
+add_political_power = 60
+add_stability = 0.03
+"""
+
+[[event.option]]
+name = "Put it in the co-op, and declare a dividend. A real one."
+ai_chance = 55
+effect = """
+dsa_skw_members_up = yes
+dsa_skw_members_up = yes
+add_political_power = 20
+"""
+
+[[event]]
+n = 35
+title = "Another Black Year"
+desc = "The crop has failed again. It was the heat this time, or the hoppers, or both. The older people have stopped saying that it cannot last. They are not despairing. They have only stopped saying it."
+picture = "GFX_report_event_aggressive_farmers"
+
+[[event.option]]
+name = "Send what there is to where there is nothing."
+ai_chance = 65
+effect = """
+add_political_power = -40
+dsa_skw_members_up = yes
+"""
+
+[[event.option]]
+name = "Let those go who want to go."
+ai_chance = 35
+effect = """
+add_manpower = -2000
+add_political_power = 15
+"""
+
+[[event]]
+n = 90
+hidden = true
+
+[[event.option]]
+effect = """
+dsa_skw_harvest = yes
+country_event = { id = dsa_skw.90 days = 365 }
+"""
