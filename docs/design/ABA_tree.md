@@ -7,7 +7,7 @@ Rules: [standards.md](../standards.md), [canada_shared.md](canada_shared.md). Th
 [MNB_tree.md](MNB_tree.md).
 
 Alberta is tier 3. It keeps three shared Canadian branches (the provincial books, the military district, the Ottawa question: 32
-focuses) and adds 66 of its own, 98 in all. A game reaches about half.
+focuses) and adds 65 of its own, 97 in all. A game reaches about half.
 
 ## 1. The rule: Faith against Credit
 
@@ -65,12 +65,15 @@ and its last focus is the way out, back to a democratic government.
 with better fuel and a field that lasts [48]. After the refinery, one pipeline of three: Regina, the coast or Montana (all invented; no such
 line existed). Then the Athabasca sands, and *Drill at Leduc*, not before 1945 and after a hundred dry wells.
 
-### What the Land Pays (9), The Road Allowances (8)
+### What the Land Pays (9), The Road Allowances (7)
 
 The dry belt, Lethbridge sugar, Medicine Hat gas, two kinds of coal [49], the prize for Calgary **or** Edmonton [83], the railway shops and
 the Peace country. Then the Métis settlements as *Farm Colonies* **or** *Land as a Right* (section 9, the Ewing report and the law of 1938),
-the sterilization law, the treaties, the large school divisions [1], the residential schools and the Hutterites.
-*The Children at Home* is invented as policy. The schools were the wrong it says they were; a reader should check its wording.
+the sterilization law, the treaties, the large school divisions [1] and the Hutterites.
+
+**Treaty and Title** (data/world/treaty_and_title.toml, built beside this tree) owns the Ewing report, the Métis association's demands and the closing of the boarding schools,
+so none of them is repeated here. *Land as a Right* sets its flag `dsa_title_metis_settled`, so that the claim is not brought again, and is bypassed if the claim
+was granted there first.
 
 ### Militia (4), neighbors (3)
 
@@ -90,7 +93,6 @@ Coutts, organisers sent into Saskatchewan, and *One Prairie Government*, which o
 
 | When | Event | Source |
 | --- | --- | --- |
-| 15 Feb 1936 | The Ewing Report | [59] |
 | 17 Feb 1936 | The Council and the Mayor (Blairmore) | [38][98] |
 | 1 Apr 1936 | The First of April: the default | Section 6 |
 | May 1936 | Who Keeps the Promises? | Invented, from section 9 |
@@ -118,6 +120,6 @@ None (section 10). Calgary against Edmonton is a quarrel over prizes and Blairmo
 Untested: everything in game. Watch the bill events (Canada must exist and answer), the tooltips of the numbers, and whether an AI ever runs
 Credit to nothing.
 
-A Canadian reader should check: the tone of the Ewing, Ponoka, treaty and residential-school texts; the Major's letter; "Hell's Half Acre" as a
+A Canadian reader should check: the tone of the Ponoka and treaty texts; the Major's letter; "Hell's Half Acre" as a
 local name; that Bill Knight, Hugill and Henry Wise Wood are fair as advisers; and the officers' ratings, which are design figures. The revolt
 of 1937 rests mostly on one article [17].
