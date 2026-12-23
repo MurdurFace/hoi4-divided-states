@@ -505,6 +505,9 @@ conflict and not an escape from it.
   goal of its own. States that fear foreign meddling get a reason to join the Union Compact, which the observer
   runs showed they lack.
 - States that share the patron's ideology are not threatened: a fascist neighbour of an Axis state may follow it.
+- When the patron is a democracy, only fascist and communist neighbours get the war goal. In the 1.2a run Illinois joined
+  the Allies by diplomacy, which gave every neighbour one whatever its government; democratic Wisconsin and non-aligned
+  Indiana went to war with it and were taken into the Axis.
 
 ### 9.4 What it needs first, and the risks
 

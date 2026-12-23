@@ -3,7 +3,7 @@
 A state with a channel to a patron can climb a four-step ladder towards it: a consulate, a trade agreement, a
 military mission, then alignment (its faction, or a protectorate for Britain). Each step is a decision for the
 state and an event for the patron, so a human great power answers for itself. The military mission and alignment
-trigger the Monroe reaction: every neighbouring state of another ideology gets a war goal on the client, and
+trigger the Monroe reaction: every neighbouring state it alarms (dsa_alarmed_by_client_of_TAG) gets a war goal on it, and
 Washington gains legitimacy and the choice of a war goal of its own. Patrons befriend and then protect their clients
 through AI strategies. The "seek a patron" agenda (tools/agendas.py) weights the ladder.
 """
@@ -48,6 +48,13 @@ def build(c) -> None:
         trig.append(f"{p}_shares_ideology_with_{tag} = {{\n\tOR = {{ " + " ".join(
             f"AND = {{ has_government = {i} {tag} = {{ has_government = {i} }} }}" for i in IDEOLOGIES) + " }\n}\n")
         trig.append(f"{p}_patron_channel_{tag} = {{\n\tOR = {{ " + " ".join(f"tag = {t}" for t in sorted(pt["channels"])) + " }\n}\n")
+    # A neighbour that a client of this patron alarms enough for a war goal. In the 1.2a run every neighbour of Illinois got
+    # one when it joined the Allies, whatever its government: non-aligned Indiana and democratic Wisconsin declared war on
+    # it and so ended up in the Axis. A democracy's client now alarms only the dictatorships.
+    for tag in patrons:
+        trig.append(f"{p}_alarmed_by_client_of_{tag} = {{\n\tNOT = {{ {shares(tag)} }}\n\tif = {{\n"
+                    f"\t\tlimit = {{ {tag} = {{ has_government = democratic }} }}\n"
+                    f"\t\tOR = {{ has_government = fascism has_government = communism }}\n\t}}\n}}\n")
     # A state that might take the patron agenda: a channel to a patron outside the democracies whose ideology it now shares.
     trig.append(f"{p}_patron_fits = {{\n\tNOT = {{ has_government = democratic }}\n\tOR = {{\n" + "\n".join(
         f"\t\tAND = {{ {p}_patron_channel_{tag} = yes country_exists = {tag} {shares(tag)} }}" for tag in patrons) + "\n\t}\n}\n")
@@ -127,7 +134,7 @@ def build(c) -> None:
                         "{ building = industrial_complex size > 0 } } add_building_construction = { type = industrial_complex "
                         "level = 1 instant_build = yes } } }"]
             else:
-                monroe = (f"FROM = {{ every_neighbor_country = {{ limit = {{ {p}_is_state_nation = yes NOT = {{ {shares(tag)} }} }} "
+                monroe = (f"FROM = {{ every_neighbor_country = {{ limit = {{ {p}_is_state_nation = yes {p}_alarmed_by_client_of_{tag} = yes }} "
                           f"create_wargoal = {{ type = topple_government target = PREV expire = 180 }} }} }}")
                 yes.append(monroe)
                 if step == 3:
@@ -222,7 +229,8 @@ def build(c) -> None:
     for tag, pt in patrons.items():
         eff = [f"set_country_flag = {flag(tag, 4)}",
                f"add_opinion_modifier = {{ target = FROM modifier = {p}_patron_client }}",
-               f"every_neighbor_country = {{ limit = {{ {p}_is_state_nation = yes NOT = {{ is_in_faction_with = ROOT }} }} "
+               f"every_neighbor_country = {{ limit = {{ {p}_is_state_nation = yes {p}_alarmed_by_client_of_{tag} = yes "
+               f"NOT = {{ is_in_faction_with = ROOT }} }} "
                f"create_wargoal = {{ type = topple_government target = ROOT expire = 180 }} }}",
                log(f"patron alignment joined {tag} by diplomacy [ROOT.GetTag]")]
         if fed:
