@@ -11,6 +11,48 @@ dsa_find_voices = {
 	else = { 371 = { controller = { if = { limit = { dsa_is_state_nation = yes } save_global_event_target_as = dsa_gulf_voice } } } }
 }
 
+dsa_nbr_take_a_place = {
+	hidden_effect = { add_to_variable = { dsa_nbr_users = 1 } }
+}
+
+dsa_nbr_free_a_place = {
+	hidden_effect = { subtract_from_variable = { dsa_nbr_users = 1 } clamp_variable = { var = dsa_nbr_users min = 0 max = 4 } }
+}
+
+dsa_nbr_raise_patience = {
+	custom_effect_tooltip = dsa_nbr_tt_patience_up
+	hidden_effect = { add_to_variable = { dsa_nbr_patience = 15 } clamp_variable = { var = dsa_nbr_patience min = 0 max = 100 } }
+}
+
+dsa_nbr_lower_patience = {
+	custom_effect_tooltip = dsa_nbr_tt_patience_down
+	hidden_effect = { subtract_from_variable = { dsa_nbr_patience = 15 } clamp_variable = { var = dsa_nbr_patience min = 0 max = 100 } }
+}
+
+dsa_nbr_shut_the_valve = {
+	set_country_flag = dsa_nbr_valve_closed
+	add_ideas = dsa_nbr_valve_closed_spirit
+	if = { limit = { country_exists = MNE } MNE = { add_opinion_modifier = { target = ROOT modifier = dsa_nbr_valve_closed } } }
+	hidden_effect = { country_event = { id = dsa_nbr.30 days = 60 } }
+}
+
+dsa_nbr_open_the_valve = {
+	custom_effect_tooltip = dsa_nbr_tt_valve_open
+	clr_country_flag = dsa_nbr_valve_closed
+	if = { limit = { has_idea = dsa_nbr_valve_closed_spirit } remove_ideas = dsa_nbr_valve_closed_spirit }
+}
+
+dsa_nbr_recognize_the_zone = {
+	dsa_nbr_open_the_valve = yes
+	set_country_flag = dsa_nbr_republic
+	add_ideas = dsa_nbr_free_zone_spirit
+	if = { limit = { country_exists = MNE } MNE = { add_ideas = dsa_nbr_free_zone_mne_spirit } }
+	hidden_effect = {
+		country_event = { id = dsa_nbr.31 days = 60 }
+		country_event = { id = dsa_nbr.32 days = 330 }
+	}
+}
+
 dsa_nfl_raise_solvency = {
 	custom_effect_tooltip = dsa_nfl_tt_solvency_up
 	hidden_effect = { add_to_variable = { dsa_nfl_solvency = 10 } clamp_variable = { var = dsa_nfl_solvency min = 0 max = 100 } }

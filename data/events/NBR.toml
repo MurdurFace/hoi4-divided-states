@@ -1,0 +1,754 @@
+# Events for New Brunswick (data/focus/NBR.toml, data/world/NBR.toml; docs/design/NBR_tree.md section 6). FROM is the sender.
+# 1 the pipe   2 Veniot   3 the dole   4 potatoes   5 the Miramichi   6 Minto   7 the election of 1939   8 McNair   9 one big reserve
+# 20, 21, 22 MNE: the pulp treaty   23 MNE, 24 QUE, 25 ENG, 26 CAN: a right of way   27, 28 granted, refused   29 Vanceboro
+# 30 to 33 the Republic of Madawaska   34 the north shore governs itself
+# 35, 36, 37 MNE: seed potatoes   38, 39, 40 MNE and QUE: the northeast pact   41, 42, 43 ENG: Loyal Alone
+
+namespace = "dsa_nbr"
+
+# ---- The dated events: the pipe, 6 July 1936, August 1936, fall 1936, 20 August 1937, October 1937, 20 November 1939, 13 March 1940; the reserve plan is moved in time ----
+
+[[on_action]]
+hook = "on_startup"
+effect = """
+if = {
+	limit = { country_exists = NBR }
+	NBR = {
+		country_event = { id = dsa_nbr.1 days = 40 }
+		country_event = { id = dsa_nbr.2 days = 187 }
+		country_event = { id = dsa_nbr.3 days = 213 }
+		country_event = { id = dsa_nbr.4 days = 280 }
+		country_event = { id = dsa_nbr.5 days = 597 }
+		country_event = { id = dsa_nbr.6 days = 653 }
+		country_event = { id = dsa_nbr.7 days = 1419 }
+		country_event = { id = dsa_nbr.8 days = 1533 }
+		country_event = { id = dsa_nbr.9 days = 480 }
+	}
+}
+"""
+
+[[event]]
+n = 1
+title = "A Mile of Pipe"
+desc = "The pulp from Edmundston crosses to Maine in a pipe about a mile long. While there was a United States, nobody minded. Maine is a country now, and has discovered that it has a customs service. It wants a duty by the ton. If the valve is shut, the largest mill in the north stops by nightfall."
+picture = "GFX_report_event_generic_factory"
+
+[[event.option]]
+name = "Offer Maine a treaty before anybody loses his temper."
+ai_chance = 50
+effect = """
+add_political_power = -25
+if = { limit = { country_exists = MNE } MNE = { country_event = { id = dsa_nbr.20 days = 3 } } }
+"""
+
+[[event.option]]
+name = "Pay the duty."
+ai_chance = 25
+effect = "add_timed_idea = { idea = dsa_nbr_pulp_duty_spirit days = 365 }"
+
+[[event.option]]
+name = "Shut the valve. They need it more than we do."
+ai_chance = 25
+effect = "dsa_nbr_shut_the_valve = yes"
+
+[[event]]
+n = 2
+title = "Mr. Veniot's Funeral"
+desc = "Pierre-Jean Veniot has died. He was the first Acadian to be premier, and he wanted the rivers to make public power. The lumber companies did not care for that, and leaflets were put about in 1925 on the subject of his church. He lost. The road to the church is full of cars today, and some of them belong to people who wrote the leaflets."
+picture = "GFX_report_event_generic_funeral"
+
+[[event.option]]
+name = "The premier will speak, in both languages."
+ai_chance = 60
+effect = """
+dsa_nbr_raise_patience = yes
+add_political_power = -15
+"""
+
+[[event.option]]
+name = "Build the power line, and say whose idea it was."
+ai_chance = 40
+effect = """
+add_political_power = -50
+1229 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+add_stability = 0.02
+"""
+
+[[event]]
+n = 3
+title = "The Dole Ends on Saturday"
+desc = "There is no money for relief after this week. The banks will not lend it, and Ottawa will only match what we can find. The lowest rate in the country could become no rate at all, and we would be the first government to do it. In Gloucester County alone twelve thousand people were on the list last winter."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "End it. Say that there will be work instead."
+ai_chance = 45
+effect = """
+add_ideas = dsa_nbr_dole_ended_spirit
+add_political_power = 100
+hidden_effect = { set_country_flag = dsa_nbr_dole_ended }
+dsa_nbr_lower_patience = yes
+"""
+
+[[event.option]]
+name = "End it in the towns. Keep a list for the north shore, and tell no one."
+ai_chance = 35
+effect = """
+add_political_power = 25
+add_stability = -0.02
+"""
+
+[[event.option]]
+name = "Keep paying. Let the banks come here and tell people themselves."
+ai_chance = 20
+effect = """
+add_political_power = -75
+add_stability = 0.04
+add_cic = -400
+"""
+
+[[event]]
+n = 4
+title = "Too Many Potatoes"
+desc = "It has been a perfect summer in the upper valley, and it has ruined everybody. In 1934 there were so many potatoes that they sold for thirty-three cents a hundredweight, and here they all are again. A farmer near Hartland has painted a sign: 'Free, if you take the barrel.'"
+picture = "GFX_report_event_generic_calm_farmers"
+
+[[event.option]]
+name = "Buy them, and send them to people who have none."
+ai_chance = 50
+effect = """
+add_political_power = -50
+add_stability = 0.04
+"""
+
+[[event.option]]
+name = "Burn a third in the starch works and hold the price."
+ai_chance = 25
+effect = """
+add_political_power = 25
+add_stability = -0.02
+"""
+
+[[event.option]]
+name = "Let the price fall. It knows the way."
+ai_chance = 25
+effect = "add_stability = -0.04"
+
+[[event]]
+n = 5
+title = "The Union Jack on the Miramichi"
+desc = "More than a thousand mill hands are walking down the river, from one mill to the next, and each mill stops as they reach it. A storekeeper called McEachreon is in front with a Union Jack. They want twenty-eight cents an hour. It is forty miles long, it is perfectly orderly, and the police would like to be told what the charge is."
+picture = "GFX_report_event_gathering_protest"
+
+[[event.option]]
+name = "Send mediators. Twenty-eight cents is not the end of the world."
+ai_chance = 65
+effect = """
+add_stability = 0.03
+add_political_power = -25
+if = { limit = { NOT = { has_idea = dsa_nbr_twenty_eight_cents_spirit } } add_ideas = dsa_nbr_twenty_eight_cents_spirit }
+"""
+
+[[event.option]]
+name = "Say nothing, and see who gets tired."
+ai_chance = 25
+effect = "add_stability = -0.03"
+
+[[event.option]]
+name = "Send the police against it."
+ai_chance = 10
+effect = """
+add_stability = -0.08
+add_war_support = -0.05
+add_popularity = { ideology = communism popularity = 0.08 }
+"""
+
+[[event]]
+n = 6
+title = "Seven Hundred and Sixty-Two to Fifteen"
+desc = "The coal miners at Minto have come out for a union, a thousand of them. Offered the government's terms, they voted 762 to 15 to stay out. The operators own the houses, and have sent eviction notices to four hundred families. It is October. The Attorney General regards it as a test of who governs."
+picture = "GFX_report_event_generic_strike"
+
+[[event.option]]
+name = "No evictions. Recognize the union."
+ai_chance = 35
+effect = """
+add_stability = 0.03
+add_political_power = -50
+add_war_support = 0.02
+if = { limit = { NOT = { has_idea = dsa_nbr_labor_act_spirit } } add_stability = 0.02 }
+"""
+
+[[event.option]]
+name = "Stop the evictions, but not the operators."
+ai_chance = 35
+effect = """
+add_political_power = -25
+add_stability = -0.01
+"""
+
+[[event.option]]
+name = "Let the notices stand until they go back."
+ai_chance = 30
+effect = """
+add_stability = -0.06
+add_political_power = 50
+add_popularity = { ideology = communism popularity = 0.05 }
+"""
+
+[[event]]
+n = 7
+title = "The November Election"
+desc = "It is snowing in Restigouche, and the government is asking for another term. The Conservatives have found their voice and some money. It will be a good deal closer than last time."
+picture = "GFX_report_event_election_vote"
+trigger = "has_government = democratic"
+
+[[event.option]]
+name = "The government, by a reduced majority."
+ai_chance = 80
+effect = """
+add_political_power = 50
+add_stability = 0.04
+add_popularity = { ideology = democratic popularity = 0.03 }
+"""
+
+[[event.option]]
+name = "Hung, and three weeks of telephone calls."
+ai_chance = 20
+effect = """
+add_political_power = -50
+add_stability = -0.02
+"""
+
+[[event]]
+n = 8
+title = "Mr. Dysart Goes to the Bench"
+desc = "He is tired, and has asked for nothing but a county court with a stove. John McNair lost his own seat in the last election, which he regards as a technicality, and is ready to take over."
+picture = "GFX_report_event_generic_handshake"
+trigger = "has_government = democratic has_country_leader = { character = dsa_nbr_allison_dysart }"
+
+[[event.option]]
+name = "Thank the one, and swear in the other."
+ai_chance = 90
+effect = """
+if = {
+	limit = { NOT = { has_character = dsa_nbr_john_mcnair } }
+	dsa_nbr_john_mcnair_arrives = yes
+}
+promote_character = dsa_nbr_john_mcnair
+add_political_power = 50
+"""
+
+[[event.option]]
+name = "Ask him for one more year."
+ai_chance = 10
+effect = """
+add_political_power = 25
+add_stability = 0.02
+"""
+
+[[event]]
+n = 9
+title = "A Plan for One Big Reserve"
+desc = "A plan has come from the men who administer the Indian Act. The scattered reserves would be closed, and everybody moved to a few large ones, where a doctor and an accountant could reach them more cheaply. The people concerned were not told until it was drawn up. They have since held meetings, revived a council and sent a petition. It is better argued than the plan."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "It is their home. The plan is dropped, and the petition is printed."
+ai_chance = 65
+effect = """
+add_stability = 0.03
+add_political_power = -25
+"""
+
+[[event.option]]
+name = "Nobody moves who does not agree to."
+ai_chance = 30
+effect = """
+add_political_power = -15
+add_stability = 0.01
+"""
+
+[[event.option]]
+name = "Go ahead with it."
+ai_chance = 5
+effect = """
+add_stability = -0.06
+add_political_power = -50
+add_war_support = -0.03
+"""
+
+# ---- The pipe and the right of way ----
+
+[[event]]
+n = 20
+title = "A Treaty About a Pipe"
+desc = "New Brunswick would like to go on pumping pulp under our customs house for nothing. The mill at Madawaska makes paper out of it, and has several hundred families who feel strongly about the matter. The new customs service is disappointed. It had bought a gauge."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "Sign it, and give the gauge to a museum."
+ai_chance = 75
+effect = """
+if = { limit = { country_exists = NBR } NBR = { add_opinion_modifier = { target = ROOT modifier = dsa_nbr_pulp_treaty } } }
+FROM = { country_event = { id = dsa_nbr.21 days = 1 } }
+"""
+
+[[event.option]]
+name = "A duty is a duty."
+ai_chance = 25
+effect = """
+add_political_power = 25
+FROM = { country_event = { id = dsa_nbr.22 days = 1 } }
+"""
+
+[[event]]
+n = 21
+title = "The Pipe Is Left Alone"
+desc = "The treaty is two pages long. The pipe is described in it as 'the said pipe' thirty-one times."
+picture = "GFX_report_event_generic_sign_treaty2"
+
+[[event.option]]
+name = "Let it run."
+effect = """
+if = { limit = { has_idea = dsa_nbr_pulp_duty_spirit } remove_ideas = dsa_nbr_pulp_duty_spirit }
+add_cic = 400
+if = { limit = { country_exists = MNE } MNE = { add_opinion_modifier = { target = ROOT modifier = dsa_nbr_pulp_treaty } } }
+"""
+
+[[event]]
+n = 22
+title = "Maine Wants Its Duty"
+desc = "Augusta is sorry, and has roads to pay for."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Pay it, for a year."
+ai_chance = 50
+effect = "add_timed_idea = { idea = dsa_nbr_pulp_duty_spirit days = 365 }"
+
+[[event.option]]
+name = "Shut the valve."
+ai_chance = 50
+effect = "dsa_nbr_shut_the_valve = yes"
+
+[[event]]
+n = 23
+title = "Trains Across Our Woods"
+desc = "The short line from Montreal to Saint John crosses the middle of our state, and has since 1889. The agreements were made with railways in a country that no longer exists. New Brunswick would like to make them again. The trains frighten the moose, and they employ half of Brownville Junction."
+picture = "GFX_report_event_generic_train"
+
+[[event.option]]
+name = "Let them through. Charge for the water."
+ai_chance = 75
+effect = """
+if = { limit = { country_exists = NBR } NBR = { add_opinion_modifier = { target = ROOT modifier = dsa_nbr_right_of_way } } }
+add_cic = 200
+FROM = { country_event = { id = dsa_nbr.27 days = 1 } }
+"""
+
+[[event.option]]
+name = "Not until we see who else is using it."
+ai_chance = 25
+effect = """
+add_political_power = 25
+FROM = { country_event = { id = dsa_nbr.28 days = 1 } }
+"""
+
+[[event]]
+n = 24
+title = "A Way to the Winter Sea"
+desc = "New Brunswick offers our trains a road to open water in January, by the north shore. We should like it better if it were ours, and they would like it better if we did not say so."
+picture = "GFX_report_event_generic_train"
+
+[[event.option]]
+name = "Accept. Send the French-speaking inspectors."
+ai_chance = 70
+effect = """
+if = { limit = { country_exists = NBR } NBR = { add_opinion_modifier = { target = ROOT modifier = dsa_nbr_right_of_way } } }
+FROM = { country_event = { id = dsa_nbr.27 days = 1 } }
+"""
+
+[[event.option]]
+name = "We have a harbor. It opens in April."
+ai_chance = 30
+effect = """
+add_political_power = 25
+FROM = { country_event = { id = dsa_nbr.28 days = 1 } }
+"""
+
+[[event]]
+n = 25
+title = "The Winter Mails"
+desc = "New Brunswick would like the winter mails to land at Saint John. The Post Office has no objection. Halifax will have one, by the next boat. The Loyalist Society has enclosed a history of itself."
+picture = "GFX_report_event_merchant_ship_01"
+
+[[event.option]]
+name = "Saint John it is."
+ai_chance = 70
+effect = """
+if = { limit = { country_exists = NBR } NBR = { add_opinion_modifier = { target = ROOT modifier = dsa_nbr_right_of_way } } }
+FROM = { country_event = { id = dsa_nbr.27 days = 1 } }
+"""
+
+[[event.option]]
+name = "Halifax will sulk."
+ai_chance = 30
+effect = """
+add_political_power = 15
+FROM = { country_event = { id = dsa_nbr.28 days = 1 } }
+"""
+
+[[event]]
+n = 26
+title = "First Call on the Track"
+desc = "Fredericton offers the government railway first call on every line in the province. It is the kind of thing that a Dominion used to be able to order. It is rather pleasant to be asked."
+picture = "GFX_report_event_generic_train"
+
+[[event.option]]
+name = "Accept, and pay on time."
+ai_chance = 80
+effect = """
+if = { limit = { country_exists = NBR } NBR = { add_opinion_modifier = { target = ROOT modifier = dsa_nbr_right_of_way } } }
+subtract_from_variable = { dsa_ca_gold = 5 }
+clamp_variable = { var = dsa_ca_gold min = 0 max = 400 }
+FROM = { country_event = { id = dsa_nbr.27 days = 1 } }
+"""
+
+[[event.option]]
+name = "The railway has enough track that it cannot afford."
+ai_chance = 20
+effect = """
+add_political_power = 15
+FROM = { country_event = { id = dsa_nbr.28 days = 1 } }
+"""
+
+[[event]]
+n = 27
+title = "[FROM.GetNameDefCap] Takes the Right of Way"
+desc = "It is signed. A timetable has been printed, and there is already a complaint about it."
+picture = "GFX_report_event_generic_sign_treaty3"
+
+[[event.option]]
+name = "Let them through."
+effect = """
+if = { limit = { FROM = { original_tag = MNE } } add_ideas = dsa_nbr_corridor_maine_spirit }
+if = { limit = { FROM = { original_tag = QUE } } add_ideas = dsa_nbr_corridor_quebec_spirit }
+if = { limit = { FROM = { original_tag = ENG } } add_ideas = dsa_nbr_corridor_britain_spirit }
+if = {
+	limit = { FROM = { original_tag = CAN } }
+	add_ideas = dsa_nbr_corridor_ottawa_spirit
+	dsa_ca_raise_standing = yes
+}
+"""
+
+[[event]]
+n = 28
+title = "[FROM.GetNameDefCap] Will Not Use It"
+desc = "The answer is no. The place on the line is free for somebody else."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "There is always somebody else."
+effect = """
+dsa_nbr_free_a_place = yes
+add_political_power = 25
+"""
+
+[[event]]
+n = 29
+title = "The Train Stops at Vanceboro"
+desc = "The Montreal express was halted this morning on the bridge at Vanceboro by a man with a lantern and a letter. Maine has nothing against the train. It simply cannot find the piece of paper that says why the train is there. A hundred and forty people are in the station restaurant, which seats thirty."
+picture = "GFX_report_event_generic_train"
+
+[[event.option]]
+name = "Send somebody to Augusta with a new piece of paper."
+ai_chance = 60
+effect = """
+add_political_power = -50
+if = { limit = { country_exists = MNE } MNE = { add_opinion_modifier = { target = ROOT modifier = dsa_nbr_right_of_way } } }
+add_stability = 0.01
+"""
+
+[[event.option]]
+name = "Send the trains around by the north shore. It takes nine hours longer."
+ai_chance = 40
+effect = """
+1229 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+add_cic = -300
+"""
+
+# ---- The Republic of Madawaska ----
+
+[[event]]
+n = 30
+title = "The Free Zone of Edmundston"
+desc = "The valve has been shut for two months. Last night the town council, the mill and the chamber of commerce of Edmundston met in the same room and declared a free zone. Pulp will cross, customs men will not. Somebody remembered that a republic was proclaimed here once, in 1827, by an American whom nobody followed. By midnight there was a flag on the town hall. It is not clear how serious they are. They do not seem to be sure either."
+picture = "GFX_report_event_gathering_protest"
+
+[[event.option]]
+name = "Recognize it, for a year. See what it costs us."
+ai_chance = 50
+effect = "dsa_nbr_recognize_the_zone = yes"
+
+[[event.option]]
+name = "Ask the mayor what he would take to stop."
+ai_chance = 35
+effect = """
+add_political_power = -50
+dsa_nbr_open_the_valve = yes
+add_ideas = dsa_nbr_valley_terms_spirit
+dsa_nbr_raise_patience = yes
+"""
+
+[[event.option]]
+name = "Send constables."
+ai_chance = 15
+effect = """
+add_stability = -0.05
+dsa_nbr_lower_patience = yes
+hidden_effect = { set_country_flag = dsa_nbr_constables_sent }
+country_event = { id = dsa_nbr.33 days = 20 }
+"""
+
+[[event]]
+n = 31
+title = "The Doctor Draws a Coat of Arms"
+desc = "Dr. Laporte came to Edmundston a few years ago to practice medicine. He also paints. Between two confinements and a broken leg he has designed the Republic a coat of arms, and everyone is delighted with it. The mayor has been made president, for life or until supper. An old man from up the river said that his people had been in the valley before any of these countries, and that nobody had ever sent them a coat of arms. He was asked to sit at the front."
+picture = "GFX_report_event_generic_dancing"
+
+[[event.option]]
+name = "Ask for a signed copy."
+ai_chance = 70
+effect = """
+add_stability = 0.02
+add_political_power = 15
+dsa_nbr_raise_patience = yes
+"""
+
+[[event.option]]
+name = "Remind the doctor what country he is in."
+ai_chance = 30
+effect = """
+add_political_power = 25
+add_stability = -0.02
+"""
+
+[[event]]
+n = 32
+title = "The Republic Considers Its Position"
+desc = "It has been nearly a year. The mill has not missed a shift, the band has learned a second tune, and the president has written to say that a republic is a great deal of paperwork. He suggests that the bridges and the pipe stay free, and that otherwise everybody goes back to being what he was. He would like to keep the flag."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Agreed. Keep the flag."
+ai_chance = 85
+effect = """
+if = { limit = { has_idea = dsa_nbr_free_zone_spirit } remove_ideas = dsa_nbr_free_zone_spirit }
+MNE = { if = { limit = { has_idea = dsa_nbr_free_zone_mne_spirit } remove_ideas = dsa_nbr_free_zone_mne_spirit } }
+add_ideas = dsa_nbr_valley_terms_spirit
+add_stability = 0.03
+dsa_nbr_raise_patience = yes
+clr_country_flag = dsa_nbr_republic
+"""
+
+[[event.option]]
+name = "Back to normal, all of it, on Monday."
+ai_chance = 15
+effect = """
+if = { limit = { has_idea = dsa_nbr_free_zone_spirit } remove_ideas = dsa_nbr_free_zone_spirit }
+MNE = { if = { limit = { has_idea = dsa_nbr_free_zone_mne_spirit } remove_ideas = dsa_nbr_free_zone_mne_spirit } }
+add_political_power = 50
+add_stability = -0.03
+dsa_nbr_lower_patience = yes
+clr_country_flag = dsa_nbr_republic
+"""
+
+[[event]]
+n = 33
+title = "Constables at the Town Hall"
+desc = "Thirty constables came up on the night train. The town had been told, and met them with the band. There was no fight. Nobody would sell them breakfast, rent them a room or tell them where the valve was. On the third day the sergeant asked the mayor, privately, if there was some way of ending this."
+picture = "GFX_report_event_generic_handshake"
+
+[[event.option]]
+name = "There is. Open the valve, and bring them home."
+effect = """
+add_political_power = -50
+add_stability = -0.02
+dsa_nbr_open_the_valve = yes
+"""
+
+[[event]]
+n = 34
+title = "The North Shore Looks After Itself"
+desc = "No relief comes north any more, and no French goes into the schools. So the parishes have started to do without. The Assumption Society pays the teachers, the co-operatives feed the families and disputes go to a committee in Bathurst that nobody appointed. They have not declared anything. They have simply stopped asking. A deputy minister who went to complain was given a receipt."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Leave them to it. It is more than we are doing."
+ai_chance = 50
+effect = """
+add_stability = -0.03
+add_political_power = -25
+"""
+
+[[event.option]]
+name = "Send the relief back, and an apology with it."
+ai_chance = 40
+effect = """
+add_political_power = -100
+if = { limit = { has_idea = dsa_nbr_dole_ended_spirit } remove_ideas = dsa_nbr_dole_ended_spirit }
+dsa_nbr_raise_patience = yes
+clr_country_flag = dsa_nbr_north_has_had_enough
+"""
+
+[[event.option]]
+name = "Forbid the committee."
+ai_chance = 10
+effect = """
+add_stability = -0.08
+dsa_nbr_lower_patience = yes
+"""
+
+# ---- Potatoes, the pact and the King ----
+
+[[event]]
+n = 35
+title = "Seed From Across the River"
+desc = "New Brunswick proposes to sell us seed potatoes and to stop competing with us in Boston. Aroostook County has looked at this from every side for the trick in it."
+picture = "GFX_report_event_generic_calm_farmers"
+
+[[event.option]]
+name = "There is no trick. Sign it."
+ai_chance = 75
+effect = """
+if = { limit = { country_exists = NBR } NBR = { add_opinion_modifier = { target = ROOT modifier = dsa_nbr_potato_deal } } }
+add_cic = 200
+FROM = { country_event = { id = dsa_nbr.36 days = 1 } }
+"""
+
+[[event.option]]
+name = "We grow our own."
+ai_chance = 25
+effect = """
+add_political_power = 25
+FROM = { country_event = { id = dsa_nbr.37 days = 1 } }
+"""
+
+[[event]]
+n = 36
+title = "Seed for Aroostook"
+desc = "It was settled in a barn at Fort Fairfield. Both sides brought samples, and both sides cooked them."
+picture = "GFX_report_event_generic_handshake"
+
+[[event.option]]
+name = "Ship the seed."
+effect = """
+add_ideas = dsa_nbr_potato_deal_spirit
+if = { limit = { country_exists = MNE } MNE = { add_opinion_modifier = { target = ROOT modifier = dsa_nbr_potato_deal } } }
+"""
+
+[[event]]
+n = 37
+title = "Aroostook Grows Its Own"
+desc = "They thank us, and say that they have been growing potatoes for some time."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "So have we."
+effect = "add_political_power = 25"
+
+[[event]]
+n = 38
+title = "One Rate Book"
+desc = "New Brunswick wants a pact among the three governments that the railway crosses. One rate, one set of rules, and no stopping trains on bridges. It is dull, sensible and forty pages long, and there is a whole section on cows."
+picture = "GFX_report_event_generic_sign_treaty3"
+
+[[event.option]]
+name = "Sign."
+ai_chance = 75
+effect = """
+add_ideas = dsa_nbr_northeast_pact_spirit
+if = { limit = { country_exists = NBR } NBR = { add_opinion_modifier = { target = ROOT modifier = dsa_nbr_northeast_pact } } }
+FROM = { country_event = { id = dsa_nbr.39 days = 1 } }
+"""
+
+[[event.option]]
+name = "We like our own rates."
+ai_chance = 25
+effect = """
+add_political_power = 25
+FROM = { country_event = { id = dsa_nbr.40 days = 1 } }
+"""
+
+[[event]]
+n = 39
+title = "[FROM.GetNameDefCap] Signs the Rate Book"
+desc = "They signed on the last page, and corrected a figure on the ninth."
+picture = "GFX_report_event_generic_sign_treaty2"
+
+[[event.option]]
+name = "File it, and run the trains."
+effect = """
+if = {
+	limit = { NOT = { has_idea = dsa_nbr_northeast_pact_spirit } }
+	add_ideas = dsa_nbr_northeast_pact_spirit
+}
+else = { add_political_power = 50 }
+"""
+
+[[event]]
+n = 40
+title = "[FROM.GetNameDefCap] Keeps Its Own Rates"
+desc = "They read all forty pages, and returned them with the tea rings."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Leave a space for the signature."
+effect = "add_political_power = 25"
+
+[[event]]
+n = 41
+title = "A Loyal Address From Fredericton"
+desc = "New Brunswick begs to remind His Majesty that its people left the United States for his great-great-great-grandfather's sake. They would like to be his directly, without going through Ottawa. The Palace is touched. The Dominions Office wants to know who would pay for it."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Send a warm reply, with nothing in it."
+ai_chance = 60
+effect = """
+add_political_power = 15
+FROM = { country_event = { id = dsa_nbr.43 days = 1 } }
+"""
+
+[[event.option]]
+name = "Say that the King does not refuse loyalty."
+ai_chance = 40
+effect = """
+if = { limit = { country_exists = NBR } NBR = { add_opinion_modifier = { target = ROOT modifier = dsa_nbr_right_of_way } } }
+FROM = { country_event = { id = dsa_nbr.42 days = 1 } }
+"""
+
+[[event]]
+n = 42
+title = "The King Does Not Refuse Loyalty"
+desc = "It is a single sentence, and it has been framed. Lawyers in Fredericton have been holding it up to the light."
+picture = "GFX_report_event_generic_handshake"
+
+[[event.option]]
+name = "It will do."
+effect = """
+custom_effect_tooltip = dsa_ca_tt_vote_easier
+hidden_effect = { set_country_flag = dsa_ca_ready_to_leave }
+add_war_support = 0.03
+"""
+
+[[event]]
+n = 43
+title = "A Warm Reply"
+desc = "It is a very warm reply. It has been read four times, and nobody can find the answer in it."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Write again at Christmas."
+effect = "add_political_power = 25"
