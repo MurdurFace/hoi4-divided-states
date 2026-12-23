@@ -2,6 +2,24 @@
 
 Paste the newest entry into the Workshop change notes box when uploading.
 
+## 1.4.0 - the rest of the world (draft)
+
+Not yet tested in the game. Finish a game you have running before you update.
+
+- Britain, France, Germany, the Soviet Union, Mexico, Brazil, Argentina, Cuba and Panama now notice that the United States is
+  gone. Each opens with the news, and has decisions of its own.
+- Britain and France can buy aircraft, trucks and shells from the American states, one contract at a time. When France
+  falls, Britain may take over its orders.
+- Germany can pay the best-armed state to sell to nobody, and Britain can outbid it. In late 1937 Germany decides whether the war
+  comes sooner, on time, or a winter later.
+- Moscow can help a communist state government, with advice attached, or stay out of America and keep London's goodwill.
+- Each side of Mexico's civil war can look north for rifles, or for a closed border.
+- Brazil and Argentina look for new buyers and contest first place in the south. Or share it.
+- Cuba needs a buyer for its sugar. Panama has a canal and no navy.
+- Your state is always asked before it sells anything to anyone.
+- "Historical AI focuses" in the game's rules now matters to the states. Leave it on for the paths and agendas you
+  know. Turn it off and AI states may take other political paths, and may want different things.
+
 ## 1.1.0 - the Pacific
 
 Tested in AI-only games to 1945. Still not tested in multiplayer. Finish a game you have running before you update.
