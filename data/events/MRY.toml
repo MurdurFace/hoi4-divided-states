@@ -1,0 +1,407 @@
+# Events for the Maryland focus tree (docs/design/MRY_tree.md). 1 to 6 are the state's dated events, moved here from
+# data/history/MRY.toml; the others come from focuses or are dated from the start. FROM is the country that sent the event.
+
+namespace = "dsa_mry"
+
+[[on_action]]
+hook = "on_startup"
+effect = """
+if = {
+	limit = { country_exists = MRY }
+	MRY = {
+		country_event = { id = dsa_mry.1 days = 14 }
+		country_event = { id = dsa_mry.2 days = 54 }
+		country_event = { id = dsa_mry.3 days = 77 }
+		country_event = { id = dsa_mry.4 days = 305 random_days = 30 }
+		country_event = { id = dsa_mry.5 days = 470 random_days = 60 }
+		country_event = { id = dsa_mry.6 days = 2905 random_days = 10 }
+		country_event = { id = dsa_mry.14 days = 20 }
+	}
+}
+"""
+
+# ---- The Court of Appeals Rules: 1936-01-15 (MRY section 6, 15 January 1936: the Maryland Court of Appeals unanimously affirms Murray v. Pearson; the University of Maryland law school must admit Donald Murray [19]) ----
+
+[[event]]
+n = 1
+title = "The Court of Appeals Rules"
+desc = "The Court of Appeals has ruled unanimously that the University of Maryland must admit Donald Murray to its law school. No higher court remains to appeal to. The university has always shut out Black students, and the government must decide whether it will enforce the ruling in full or only as far as the court compels."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "The court has spoken. The university will obey."
+ai_chance = 50
+effect = """
+add_political_power = -25
+add_stability = -0.02
+add_to_variable = { var = dsa_mv_civil_rights value = 4 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Admit Murray, and fight every case that follows."
+ai_chance = 50
+effect = """
+add_political_power = 25
+add_stability = -0.03
+add_to_variable = { var = dsa_mv_civil_rights value = 6 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- Ritchie Is Dead: 1936-02-24 (MRY section 6, 24 February 1936: Albert Ritchie dies in Baltimore [5]; section 5: fifteen years governor on states' rights, low taxes and opposition to federal power; lost to Nice in 1934 by 6,149 votes [5][2]) ----
+
+[[event]]
+n = 2
+title = "Ritchie Is Dead"
+desc = "Albert Ritchie died today in Baltimore. He was governor for fifteen years and preached states' rights, low taxes and resistance to Washington long before the Union fell. He lost to Governor Nice by 6,149 votes little more than a year ago. Now his Democrats want a state funeral."
+picture = "GFX_report_event_generic_funeral"
+
+[[event.option]]
+name = "A state funeral at Annapolis, with full honours."
+ai_chance = 60
+effect = """
+add_political_power = -25
+add_stability = 0.03
+"""
+
+[[event.option]]
+name = "A wreath from the governor. The Democrats may bury their own."
+ai_chance = 40
+effect = """
+add_political_power = 25
+add_stability = -0.02
+"""
+
+# ---- The Potomac Rises: 1936-03-18 (MRY section 6, 17 to 20 March 1936: Potomac flood; Cumberland badly damaged; the river crests 47.6 feet at Hancock; the Guard is called out [59]) ----
+
+[[event]]
+n = 3
+title = "The Potomac Rises"
+desc = "The Potomac is in flood. Cumberland is badly damaged, and at Hancock the river has crested at 47.6 feet. The Guard has been called out. The towns on the river ask Annapolis for money to rebuild, and the treasury of a state that would not tax itself for relief is thin."
+picture = "GFX_report_event_generic_defensive_preparations"
+
+[[event.option]]
+name = "Send the Guard and the money to Cumberland."
+ai_chance = 60
+effect = """
+add_political_power = -50
+add_stability = 0.03
+"""
+
+[[event.option]]
+name = "The Guard will keep order. The towns must rebuild themselves."
+ai_chance = 40
+effect = """
+add_political_power = 15
+add_stability = -0.03
+"""
+
+# ---- The Seamen's Strike: 1936-11-01 (MRY section 6, 1936 to 1937: east coast seamen's strike; 44 of roughly 300 idled ships tied up at Baltimore; Pat Whelan heads the Baltimore strike committee [11]; section 10 dates it to autumn 1936 [11]) ----
+
+[[event]]
+n = 4
+title = "The Seamen's Strike"
+desc = "The seamen have struck up and down the coast, and forty-four of the three hundred ships they have idled are tied up in Baltimore harbour. Pat Whelan heads the Baltimore strike committee. The shipowners want the Guard on the piers; the strikers say they will not be moved."
+picture = "GFX_report_event_generic_strike"
+trigger = "NOT = { has_government = communism }"
+
+[[event.option]]
+name = "Recognise the strike committee and bring the owners to terms."
+ai_chance = 40
+effect = """
+add_political_power = -40
+add_stability = -0.02
+add_to_variable = { var = dsa_mv_industrial_unions value = 6 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_business_federation value = -4 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Send the Guard to clear the piers."
+ai_chance = 35
+effect = """
+add_stability = -0.04
+add_war_support = 0.02
+add_to_variable = { var = dsa_mv_industrial_unions value = -4 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_communist_left value = 4 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Leave it to the shipowners and the seamen."
+ai_chance = 25
+effect = """
+add_political_power = 20
+add_to_variable = { var = dsa_mv_industrial_unions value = 3 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- An Income Tax for Maryland: 1937-04-15 (MRY section 6, 1937: Maryland enacts its first income tax, for schools and welfare [29]; section 5: a state that would not tax itself for relief [1]) ----
+
+[[event]]
+n = 5
+title = "An Income Tax for Maryland"
+desc = "For the first time the legislature has before it an income tax, to pay for the schools and for relief. The Free State has always prided itself on cheap government. But the relief rolls are long and nobody else is going to pay."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Pass the tax. The schools and the poor cannot wait."
+ai_chance = 60
+effect = """
+add_political_power = -40
+add_stability = 0.03
+add_to_variable = { var = dsa_mv_business_federation value = -3 }
+clamp_variable = { var = dsa_mv_business_federation min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "No income tax in the Free State."
+ai_chance = 40
+effect = """
+add_political_power = 25
+add_stability = -0.03
+add_to_variable = { var = dsa_mv_social_justice value = 4 }
+clamp_variable = { var = dsa_mv_social_justice min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- The Walkout at Point Breeze: 1943-12-15 (MRY section 6, 1943: hate strikes at Bethlehem's yard over Black riveters and at Western Electric Point Breeze over integrated facilities; the Army seizes the Western Electric plant in December [43]) ----
+
+[[event]]
+n = 6
+title = "The Walkout at Point Breeze"
+desc = "White workers at Western Electric's Point Breeze works have walked out rather than share facilities with Black workers, as others did earlier this year at Bethlehem's yard over Black riveters. The plant is idle. The company asks whether the government will take it over and run it, or give the strikers the separate facilities they demand."
+picture = "GFX_report_event_worker_protests"
+
+[[event.option]]
+name = "Seize the plant with the Guard and keep the facilities shared."
+ai_chance = 50
+effect = """
+add_political_power = -40
+add_stability = -0.02
+add_to_variable = { var = dsa_mv_civil_rights value = 4 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_far_right value = 3 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[event.option]]
+name = "Give the strikers their separate facilities."
+ai_chance = 50
+effect = """
+add_stability = -0.03
+add_war_support = -0.02
+add_to_variable = { var = dsa_mv_civil_rights value = 6 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- The Potomac Commission (offer to Virginia, with replies; dispute oyster_wars) ----
+
+[[event]]
+n = 7
+title = "Maryland Proposes a Potomac Commission"
+desc = "Annapolis proposes a joint commission for the Potomac: one license for every dredge, one court for every quarrel, and patrol boats that carry both flags. The compact of 1785 promised something of the sort. The oystermen on both banks have been settling matters with rifles since 1865."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "Sign it. The river is wide enough."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 55
+modifier = { factor = 1.5 has_country_flag = dsa_agenda_survive }
+modifier = { factor = 0.4 has_country_flag = dsa_agenda_expand }
+modifier = { factor = 0 has_war_with = FROM }
+"""
+effect = """
+dsa_dsp_oyster_wars_settle = yes
+set_global_flag = { flag = dsa_dsp_oyster_wars_settled value = 1 days = 1095 }
+add_opinion_modifier = { target = FROM modifier = dsa_mry_potomac }
+FROM = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_mry_potomac }
+	country_event = { id = dsa_mry.8 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "The beds on our side are ours."
+ai_chance = 45
+effect = """
+FROM = { country_event = { id = dsa_mry.9 days = 1 } }
+"""
+
+# ---- Virginia Signs ----
+
+[[event]]
+n = 8
+title = "Virginia Signs"
+desc = "The Potomac Commission has its first member who did not already want it. The patrol boats are to be repainted, and there has been one argument, about the color."
+picture = "GFX_report_event_generic_sign_treaty2"
+
+[[event.option]]
+name = "Send the first case to the new court."
+effect = """
+add_stability = 0.02
+"""
+
+# ---- Virginia Declines ----
+
+[[event]]
+n = 9
+title = "Virginia Declines"
+desc = "Richmond regrets that it cannot submit Virginia's watermen to a foreign court. The rifles stay in the boats."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Then ours stay loaded."
+effect = """
+add_political_power = 10
+"""
+
+# ---- Wilmington Decides (offer to Delaware, with replies) ----
+
+[[event]]
+n = 10
+title = "Maryland Offers a Customs Union"
+desc = "Annapolis offers Delaware a customs union: one tariff around the whole peninsula, a deeper canal, and a shared coast guard. Our chemists would gain a market and a port. Our legislature would find that a good many decisions had already been made in Baltimore."
+picture = "GFX_report_event_generic_handshake"
+
+[[event.option]]
+name = "Join the customs union."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 55
+modifier = { factor = 1.5 has_country_flag = dsa_agenda_survive }
+modifier = { factor = 0.4 has_country_flag = dsa_agenda_expand }
+modifier = { factor = 0 has_war_with = FROM }
+"""
+effect = """
+add_ideas = dsa_mry_bay_customs_spirit
+add_opinion_modifier = { target = FROM modifier = dsa_mry_customs }
+FROM = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_mry_customs }
+	country_event = { id = dsa_mry.11 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "Delaware was the first state, and will not be the last county."
+ai_chance = 45
+effect = """
+add_stability = 0.02
+FROM = { country_event = { id = dsa_mry.12 days = 1 } }
+"""
+
+# ---- Delaware Joins ----
+
+[[event]]
+n = 11
+title = "Delaware Joins"
+desc = "Delaware's legislature has approved the customs union, after a recess in which a number of telephone calls were made to Wilmington."
+picture = "GFX_report_event_generic_sign_treaty3"
+
+[[event.option]]
+name = "One customs house will do for both of us."
+effect = """
+if = {
+	limit = { NOT = { has_idea = dsa_mry_bay_customs_spirit } }
+	add_ideas = dsa_mry_bay_customs_spirit
+}
+"""
+
+# ---- Delaware Stays Out ----
+
+[[event]]
+n = 12
+title = "Delaware Stays Out"
+desc = "Delaware will keep its own customs men, both of them."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "We will ask again when the canal is deeper."
+effect = """
+add_political_power = 10
+"""
+
+# ---- Trouble at Salisbury: sent by The Armwood Case. Invented; the riot of November 1933 it recalls is real (MRY sections 5 and 9 [55]) ----
+
+[[event]]
+n = 13
+title = "Trouble at Salisbury"
+desc = "The attorney general has sent for the nine men named in the Armwood case, and four are in custody at the Salisbury armory. A crowd has filled the street outside, as it did in 1933. That time the Guard withdrew under a shower of bricks, and the men were home by evening. Black families on the Shore remember which side of the street the law was on. They are watching from behind their curtains to see where it stands now."
+picture = "GFX_report_event_generic_riot"
+
+[[event.option]]
+name = "The Guard stays, and the prisoners go to Annapolis for trial."
+ai_chance = """
+base = 70
+modifier = { factor = 0.1 has_government = fascism }
+"""
+effect = """
+if = {
+	limit = { has_idea = dsa_mry_two_marylands_spirit }
+	remove_ideas = dsa_mry_two_marylands_spirit
+}
+add_stability = -0.02
+add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+dsa_strengthen_order = yes
+"""
+
+[[event.option]]
+name = "Release them. The Shore will not be governed by bayonets."
+ai_chance = 30
+effect = """
+add_political_power = 25
+add_stability = -0.03
+add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_far_right value = 5 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ---- Payday at Fort Meade: invented, on MRY section 4 and the lore's rule for Regular Army units ----
+
+[[event]]
+n = 14
+title = "Payday at Fort Meade"
+desc = "The regulars at Meade, Hoyle, Howard and Aberdeen have not been paid since the autumn. Their officers have written to Annapolis, very correctly, to ask who their employer is. There is enough in the treasury to pay all of them for a while or some of them for good."
+picture = "GFX_report_event_generic_army"
+
+[[event.option]]
+name = "Pay them all, and find the money afterward."
+ai_chance = 40
+effect = """
+add_political_power = -50
+add_manpower = 1000
+army_experience = 10
+"""
+
+[[event.option]]
+name = "Pay the tank men and the ordnance men. The rest may go home."
+ai_chance = 40
+effect = """
+add_political_power = -15
+army_experience = 15
+add_manpower = -500
+"""
+
+[[event.option]]
+name = "Maryland did not hire them."
+ai_chance = 20
+effect = """
+add_political_power = 25
+add_manpower = -1500
+add_stability = -0.02
+"""

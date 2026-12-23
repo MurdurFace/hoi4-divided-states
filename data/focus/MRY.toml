@@ -1,0 +1,1273 @@
+# The Maryland focus tree. Design, sources and layout: docs/design/MRY_tree.md, citing docs/research/us/MRY.md.
+# Rules: docs/standards.md; the format is described at the top of data/focus/TEX.toml. Placed by tools/focus_layout.py.
+# States: 361 Baltimore and Annapolis, 1093 Southern Maryland, 1217 the Eastern Shore, 1218 Western Maryland.
+
+[tree]
+layout = "stacked"   # placed by tools/focus_layout.py: x here only orders the focuses
+id = "dsa_mry_tree"
+tag = "MRY"
+initial = "dsa_mry_the_assembly_is_called"
+hide = [
+	"dsa_old_claims",   # replaced by the Bay and Its Neighbors: the dossier's claims are weak
+]
+
+[[include]]
+root = "dsa_the_great_collapse"
+dx = 10
+
+[[include]]
+root = "dsa_the_guard_answers_to_the_state"
+dx = 20
+
+[[include]]
+root = "dsa_a_sovereign_state"
+dx = 30
+
+[[include]]
+root = "dsa_ag_weather_the_storm"
+dx = 36
+
+[[include]]
+root = "dsa_ag_keep_the_unions_forms"
+dx = 36
+
+[[include]]
+root = "dsa_ag_our_rightful_borders"
+dx = 36
+
+[[include]]
+root = "dsa_ag_lead_the_region"
+dx = 36
+
+[[include]]
+root = "dsa_ag_look_to_our_neighbours"
+dx = 36
+
+[opinion]
+dsa_mry_lists = -20
+dsa_mry_fourth = -15
+dsa_mry_edgewood_closed = 15
+dsa_mry_edgewood_kept = -15
+dsa_mry_capes = 20
+dsa_mry_canal = 15
+dsa_mry_city = 20
+dsa_mry_potomac = 20
+dsa_mry_customs = 25
+
+[loc]
+dsa_tt_mry_nice_steps_aside = "§YHarry W. Nice§! goes home to Baltimore and his law practice."
+dsa_tt_mry_nice_exile = "§YHarry W. Nice§! leaves the state."
+dsa_tt_mry_lasting = "§RNo focus removes this spirit.§!"
+dsa_tt_mry_salisbury = "The state will make its arrests at §YSalisbury§!. The Shore will have an answer."
+dsa_tt_mry_offer_vir = "Virginia decides whether to accept. If it does, the Oyster Wars are settled as by compact for three years."
+dsa_tt_mry_offer_del = "Delaware decides whether to accept."
+dsa_mry_lists = "The Committee's lists"
+dsa_mry_fourth = "A fourth attempt at disfranchisement"
+dsa_mry_edgewood_closed = "Closed Edgewood Arsenal"
+dsa_mry_edgewood_kept = "Keeps poison gas at Edgewood"
+dsa_mry_capes = "Compact for the Capes"
+dsa_mry_canal = "Trade by the canal"
+dsa_mry_city = "Bread for Washington"
+dsa_mry_potomac = "The Potomac Commission"
+dsa_mry_customs = "Customs union with Delaware"
+
+# ============================================================= ANNAPOLIS ====
+
+[[focus]]
+id = "dsa_mry_the_assembly_is_called"
+name = "The Assembly Is Called"
+desc = "Maryland's legislature used to meet every other year, vote a budget and go home before the shad ran. Governor Nice has called it back to Annapolis to decide what kind of country this is. The opposition has a majority of seventy-five."
+icon = "GFX_goal_generic_national_unity"
+x = 7
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 50
+add_stability = 0.05
+dsa_strengthen_government = yes
+"""
+
+# ---- The Governor's Hand (democratic): Harry Nice, then a choice of heir ----
+
+[[focus]]
+id = "dsa_mry_the_governors_hand"
+name = "The Governor's Hand"
+desc = "Harry Nice beat Albert Ritchie by some six thousand votes, with the help of Black Baltimore, the businessmen and everyone who was tired of fifteen years of Ritchie. It is a strange coalition. It is the only one he has."
+icon = "GFX_focus_ARG_alvears_democracy"
+x = 1
+y = 1
+cost = 7
+requires = ["dsa_mry_the_assembly_is_called"]
+exclusive = ["dsa_mry_ritchies_mourners", "dsa_mry_banners_at_lehmann_hall", "dsa_mry_the_seamens_halls"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 20
+modifier = { factor = 3 has_government = democratic }
+"""
+reward = """
+add_popularity = { ideology = democratic popularity = 0.1 }
+dsa_movements_boost_democratic = yes
+"""
+
+[[focus]]
+id = "dsa_mry_relief_from_annapolis"
+name = "Relief from Annapolis"
+desc = "Baltimore built its own relief system because the state would not. Now the counties have lines outside the courthouse too, and nobody in Washington to send the bill to."
+icon = "GFX_focus_generic_welfare"
+x = 1
+y = 2
+requires = ["dsa_mry_the_governors_hand"]
+filters = ["STABILITY"]
+ai = 8
+reward = """
+dsa_strengthen_relief = yes
+add_stability = 0.02
+"""
+
+[[focus]]
+id = "dsa_mry_half_the_people"
+name = "Half the People"
+desc = "Baltimore holds about half the people of Maryland and is outvoted by tobacco barns. Draw the districts again. The barns will fight it line by line."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 1
+y = 3
+requires = ["dsa_mry_relief_from_annapolis"]
+filters = ["POLITICAL"]
+ai = 8
+reward = """
+add_popularity = { ideology = democratic popularity = 0.05 }
+add_political_power = 25
+add_stability = -0.02
+"""
+
+[[focus]]
+id = "dsa_mry_a_constitution_for_the_free_state"
+name = "A Constitution for the Free State"
+desc = "The state constitution assumed that somebody else would coin the money, run the post and declare the wars. Three hundred delegates and one hot summer should be enough to fix it."
+icon = "GFX_focus_CHL_endorse_the_constitution"
+x = 1
+y = 4
+requires = ["dsa_mry_half_the_people"]
+filters = ["POLITICAL"]
+ai = 8
+reward = """
+dsa_strengthen_government = yes
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_mry_the_free_state_of_maryland"
+name = "The Free State of Maryland"
+desc = "A Baltimore editor made up the nickname during Prohibition, as a joke about beer. It is now on the coins."
+icon = "GFX_goal_generic_national_unity"
+x = 1
+y = 5
+requires = ["dsa_mry_a_constitution_for_the_free_state"]
+filters = ["POLITICAL", "STABILITY"]
+available = """
+OR = {
+	has_government = democratic
+	democratic > 0.5
+}
+"""
+ai = 20
+reward = """
+if = {
+	limit = { NOT = { has_government = democratic } }
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+}
+add_ideas = dsa_mry_free_state_of_maryland_spirit
+"""
+
+[[focus]]
+id = "dsa_mry_four_more_years_of_nice"
+name = "Four More Years of Nice"
+desc = "The governor asks to be judged on what was built. His coalition of businessmen and Black wards has held, against every expectation, including his own."
+icon = "GFX_focus_generic_election"
+x = 0
+y = 6
+requires = ["dsa_mry_the_free_state_of_maryland"]
+exclusive = ["dsa_mry_the_ritchie_inheritance"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 8
+reward = """
+add_ideas = dsa_mry_nices_coalition_spirit
+dsa_push_civil_rights = yes
+"""
+
+[[focus]]
+id = "dsa_mry_the_ritchie_inheritance"
+name = "The Ritchie Inheritance"
+desc = "Herbert O'Conor is the attorney general, a Democrat, barely forty and very tidy. He takes Ritchie's party and promises to run Ritchie's state on time."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 2
+y = 6
+requires = ["dsa_mry_the_free_state_of_maryland"]
+filters = ["POLITICAL"]
+available = "date > 1938.11.8"
+ai = 14
+reward = """
+if = {
+	limit = { has_character = dsa_mry_herbert_oconor }
+	remove_advisor_role = { character = dsa_mry_herbert_oconor slot = political_advisor }
+}
+add_country_leader_role = {
+	character = dsa_mry_herbert_oconor
+	promote_leader = yes
+	country_leader = {
+		ideology = liberalism
+		expire = "1965.1.1.1"
+		traits = { }
+	}
+}
+if = {
+	limit = { has_character = dsa_mry_harry_nice }
+	retire_character = dsa_mry_harry_nice
+}
+custom_effect_tooltip = dsa_tt_mry_nice_steps_aside
+add_ideas = dsa_mry_oconors_reform_spirit
+"""
+
+# ---- The Old Line (non-aligned): Ritchie's creed under Millard Tydings ----
+
+[[focus]]
+id = "dsa_mry_ritchies_mourners"
+name = "Ritchie's Mourners"
+desc = "Albert Ritchie said for fifteen years that Washington should leave the states alone, and died just after it did. His friends have the largest funeral in the state's history to organize, and a party to inherit."
+icon = "GFX_goal_generic_neutrality_focus"
+x = 5
+y = 1
+cost = 7
+requires = ["dsa_mry_the_assembly_is_called"]
+exclusive = ["dsa_mry_the_governors_hand", "dsa_mry_banners_at_lehmann_hall", "dsa_mry_the_seamens_halls"]
+filters = ["POLITICAL"]
+available = "date > 1936.2.24"
+ai_raw = """
+base = 3
+modifier = { factor = 5 has_government = neutrality }
+"""
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.1 }
+dsa_movements_boost_neutrality = yes
+"""
+
+[[focus]]
+id = "dsa_mry_the_senator_comes_home"
+name = "The Senator Comes Home"
+desc = "Millard Tydings went to the Senate in 1927 and has no Senate to go to. He won the Distinguished Service Cross with a machine-gun battalion, and he has a low opinion of budgets that do not balance."
+icon = "GFX_focus_ARG_american_allyship"
+x = 5
+y = 2
+requires = ["dsa_mry_ritchies_mourners"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+dsa_mry_millard_tydings_arrives = yes
+add_popularity = { ideology = neutrality popularity = 0.05 }
+"""
+
+[[focus]]
+id = "dsa_mry_the_least_government"
+name = "The Least Government"
+desc = "Cut the departments, cut the clerks, and send the rest of the money back to the counties that raised it. The relief office closes on the first of the month."
+icon = "GFX_focus_CHL_strengthen_the_central_bank"
+x = 5
+y = 3
+requires = ["dsa_mry_the_senator_comes_home"]
+filters = ["INDUSTRY", "POLITICAL"]
+ai = 5
+reward = """
+add_political_power = 75
+add_popularity = { ideology = neutrality popularity = 0.05 }
+add_stability = -0.02
+"""
+
+[[focus]]
+id = "dsa_mry_the_old_line_state"
+name = "The Old Line State"
+desc = "Washington's army called them the Old Line because they stood at Brooklyn while everyone else ran. Tydings will govern as if the assembly were a regiment that could not quite be trusted to do the same."
+icon = "GFX_goal_generic_neutrality_focus"
+x = 5
+y = 4
+requires = ["dsa_mry_the_least_government"]
+filters = ["POLITICAL"]
+available = """
+date > 1936.11.3
+OR = {
+	has_government = neutrality
+	neutrality > 0.3
+}
+"""
+ai = 5
+reward = """
+set_politics = { ruling_party = neutrality elections_allowed = no }
+dsa_mry_millard_tydings_arrives = yes
+promote_character = dsa_mry_millard_tydings
+if = {
+	limit = { has_character = dsa_mry_harry_nice }
+	retire_character = dsa_mry_harry_nice
+}
+custom_effect_tooltip = dsa_tt_mry_nice_steps_aside
+add_ideas = dsa_mry_old_line_spirit
+"""
+
+[[focus]]
+id = "dsa_mry_nobodys_soldiers"
+name = "Nobody's Soldiers but Ours"
+desc = "A state that wants to be left alone needs somebody at the door. The president of Maryland inspects the machine guns himself, and finds fault."
+icon = "GFX_goal_generic_position_armies"
+x = 5
+y = 5
+requires = ["dsa_mry_the_old_line_state"]
+filters = ["ARMY_XP", "MANPOWER"]
+ai = 5
+reward = """
+army_experience = 20
+dsa_strengthen_reserves = yes
+add_war_support = 0.05
+"""
+
+[[focus]]
+id = "dsa_mry_independence_for_everyone"
+name = "Independence for Everyone"
+desc = "A people that wishes to govern itself should be let alone to do it. The president of Maryland will say so to anyone who asks us to join something, and will congratulate anyone who leaves."
+icon = "GFX_focus_ARG_the_buenos_aires_conference"
+x = 5
+y = 6
+requires = ["dsa_mry_nobodys_soldiers"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 5
+reward = """
+dsa_strengthen_standing = yes
+add_political_power = 25
+"""
+
+# ---- The Committee of Public Safety (fascist): written critically (docs/lore.md) ----
+
+[[focus]]
+id = "dsa_mry_banners_at_lehmann_hall"
+name = "Banners at Lehmann Hall"
+desc = "In May 1935 the Friends of New Germany hung their banners in a Baltimore singing hall. Most of the city's German families stayed away, and Archbishop Curley had already said what he thought of Berlin. The people who did come were very pleased with the turnout."
+icon = "GFX_focus_CZE_unify_the_fascist_parties"
+x = 9
+y = 1
+cost = 7
+requires = ["dsa_mry_the_assembly_is_called"]
+exclusive = ["dsa_mry_the_governors_hand", "dsa_mry_ritchies_mourners", "dsa_mry_the_seamens_halls"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 1
+modifier = { factor = 5 has_government = fascism }
+"""
+reward = """
+add_popularity = { ideology = fascism popularity = 0.05 }
+add_to_variable = { var = dsa_mv_far_right value = 5 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_mry_the_silent_shore"
+name = "The Silent Shore"
+desc = "In Somerset and Wicomico there are men who dragged George Armwood out of a jail in front of the state police and were never charged. The Friends drive across to Princess Anne and tell them they were right."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 9
+y = 2
+requires = ["dsa_mry_banners_at_lehmann_hall"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = fascism popularity = 0.05 }
+add_stability = -0.03
+add_to_variable = { var = dsa_mv_civil_rights value = 5 }
+clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_mry_guards_on_the_piers"
+name = "Guards on the Piers"
+desc = "Shipowners who are tired of strikes pay for men in armbands to stand at the gangways. The seamen are beaten in ones and twos, on the way home."
+icon = "GFX_focus_generic_strike_at_democracy1"
+x = 9
+y = 3
+requires = ["dsa_mry_the_silent_shore"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = fascism popularity = 0.05 }
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_mry_the_committee_of_public_safety"
+name = "The Committee of Public Safety"
+desc = "There is no leader whose name anyone would know. A committee has taken the State House, and it signs its orders as a committee, so that nobody will have to answer for them."
+icon = "GFX_focus_generic_military_dictatorship"
+x = 9
+y = 4
+requires = ["dsa_mry_guards_on_the_piers"]
+filters = ["POLITICAL"]
+available = """
+date > 1938.1.1
+OR = {
+	has_government = fascism
+	fascism > 0.3
+}
+"""
+ai = 5
+reward = """
+set_politics = { ruling_party = fascism elections_allowed = no }
+dsa_mry_friends_of_new_germany_arrives = yes
+promote_character = dsa_mry_friends_of_new_germany
+if = {
+	limit = { has_character = dsa_mry_harry_nice }
+	retire_character = dsa_mry_harry_nice
+}
+custom_effect_tooltip = dsa_tt_mry_nice_exile
+add_ideas = dsa_mry_committee_spirit
+"""
+
+[[focus]]
+id = "dsa_mry_the_lists"
+name = "The Lists"
+desc = "Shops are marked. Jewish doctors are struck off, the Afro-American is closed, and the priests who objected are watched. In Baltimore's rowhouses people pack what they can carry and take the night train to Philadelphia. The Committee announces that the city is calmer."
+icon = "GFX_focus_generic_strike_at_democracy2"
+x = 9
+y = 5
+requires = ["dsa_mry_the_committee_of_public_safety"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_stability = -0.05
+add_ideas = dsa_mry_empty_rowhouses_spirit
+custom_effect_tooltip = dsa_tt_mry_lasting
+every_country = {
+	limit = { OR = { tag = PEN tag = NYK tag = DEL tag = ENG } }
+	add_opinion_modifier = { target = ROOT modifier = dsa_mry_lists }
+}
+"""
+
+[[focus]]
+id = "dsa_mry_orders_no_one_signed"
+name = "Orders No One Signed"
+desc = "The Committee has enemies in the assembly, the archdiocese, the union halls and the Guard. It has begun to have them in the Committee. The machinists at Middle River are leaving for Ohio."
+icon = "GFX_focus_generic_strike_at_democracy3"
+x = 9
+y = 6
+requires = ["dsa_mry_the_lists"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_political_power = 50
+add_stability = -0.03
+add_manpower = -2000
+"""
+
+# ---- The Chesapeake Workers' Commonwealth (communist): the waterfront ----
+
+[[focus]]
+id = "dsa_mry_the_seamens_halls"
+name = "The Seamen's Halls"
+desc = "In 1934 the seamen of Baltimore threw the crooks out of the relief office and the hiring hall and ran both themselves for months, without a single kickback. Many of them would like to run something larger."
+icon = "GFX_focus_generic_red_flags"
+x = 13
+y = 1
+cost = 7
+requires = ["dsa_mry_the_assembly_is_called"]
+exclusive = ["dsa_mry_the_governors_hand", "dsa_mry_ritchies_mourners", "dsa_mry_banners_at_lehmann_hall"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 2
+modifier = { factor = 5 has_government = communism }
+"""
+reward = """
+add_popularity = { ideology = communism popularity = 0.05 }
+dsa_movements_boost_communism = yes
+"""
+
+[[focus]]
+id = "dsa_mry_whelans_committee"
+name = "The Strike Committee"
+desc = "Pat Whelan's committee puts Black and white seamen in one room to vote on one motion. It is against the custom of the city."
+icon = "GFX_focus_ITA_workers_unions"
+x = 13
+y = 2
+requires = ["dsa_mry_the_seamens_halls"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.05 }
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_mry_the_steel_side"
+name = "The Steel Side"
+desc = "Sparrows Point is a company town with a company police force and a company store. The steel organizers go in with the lunch pails, one at a time."
+icon = "GFX_focus_IRQ_found_the_state_company_for_iron_and_steel"
+x = 13
+y = 3
+requires = ["dsa_mry_whelans_committee"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.1 }
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_mry_the_harbor_stops"
+name = "The Harbor Stops"
+desc = "The tugs tie up first, then the piers, the streetcars and the bakeries. By the fourth day the only thing moving in Baltimore is the strike committee's milk truck."
+icon = "GFX_focus_generic_strike_at_democracy1"
+x = 13
+y = 4
+requires = ["dsa_mry_the_steel_side"]
+filters = ["POLITICAL"]
+available = "date > 1936.11.1"
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.1 }
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_mry_chesapeake_commonwealth"
+name = "The Chesapeake Workers' Commonwealth"
+desc = "The councils of the harbor, the mill and the railroad shops elect a government, and choose as its secretary a philosophy instructor from Johns Hopkins, who is as surprised as anyone."
+icon = "GFX_focus_GER_proletarian_dictatorship"
+x = 13
+y = 5
+requires = ["dsa_mry_the_harbor_stops"]
+filters = ["POLITICAL"]
+available = """
+date > 1937.1.1
+OR = {
+	has_government = communism
+	communism > 0.3
+}
+"""
+ai = 5
+reward = """
+set_politics = { ruling_party = communism elections_allowed = no }
+dsa_mry_albert_blumberg_arrives = yes
+promote_character = dsa_mry_albert_blumberg
+if = {
+	limit = { has_character = dsa_mry_harry_nice }
+	retire_character = dsa_mry_harry_nice
+}
+custom_effect_tooltip = dsa_tt_mry_nice_exile
+add_ideas = dsa_workers_commonwealth_spirit
+"""
+
+[[focus]]
+id = "dsa_mry_one_hiring_hall"
+name = "One Hiring Hall"
+desc = "There is one list for every job on the water, in the order men signed it. It is the first list in Baltimore that does not note anyone's color."
+icon = "GFX_focus_ITA_workers_unions"
+x = 13
+y = 6
+requires = ["dsa_mry_chesapeake_commonwealth"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = industrial_complex size > 0 } }
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+dsa_push_civil_rights = yes
+add_political_power = -25
+"""
+
+[[focus]]
+id = "dsa_mry_the_party_line"
+name = "The Line from the Center"
+desc = "The Party would like the hiring halls to elect the right people. Some of the seamen who threw out the last crooks have begun to recognize the tone of voice."
+icon = "GFX_focus_generic_conspiracy"
+x = 13
+y = 7
+requires = ["dsa_mry_one_hiring_hall"]
+filters = ["POLITICAL"]
+ai = 4
+reward = """
+add_political_power = 75
+add_stability = -0.05
+add_to_variable = { var = dsa_mv_communist_left value = 5 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ========================================================= TWO MARYLANDS ====
+
+[[focus]]
+id = "dsa_mry_two_marylands"
+name = "Two Marylands"
+desc = "The bay divides the state, and so does nearly everything else. On one side is a city of eight hundred thousand with an opera and a waterfront. On the other, in October 1933, a crowd took George Armwood from a jail and killed him, and a grand jury found that nobody could be named."
+icon = "GFX_focus_AFG_revive_the_1923_constitution"
+x = 20
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 12
+reward = """
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_mry_the_armwood_case"
+name = "The Armwood Case"
+desc = "The state police gave the names of nine men to the attorney general, and a county jury set them aside. Under a new law, a lynching is tried in Annapolis, before a jury from the whole state. Bring the nine names."
+icon = "GFX_focus_generic_court"
+x = 18
+y = 1
+requires = ["dsa_mry_two_marylands"]
+exclusive = ["dsa_mry_a_fourth_amendment"]
+filters = ["STABILITY"]
+ai_raw = """
+base = 12
+modifier = { factor = 0.1 has_government = fascism }
+"""
+reward = """
+custom_effect_tooltip = dsa_tt_mry_salisbury
+country_event = { id = dsa_mry.13 days = 10 }
+dsa_push_civil_rights = yes
+"""
+
+[[focus]]
+id = "dsa_mry_the_teachers_pay"
+name = "The Teachers' Pay"
+desc = "A Black teacher in Maryland earns about half what a white one does for the same certificate and larger classes. A young Baltimore lawyer, Thurgood Marshall, has filed the papers in county after county. Save him the train fare."
+icon = "GFX_focus_ARG_universidad_de_buenos_aires"
+x = 18
+y = 2
+requires = ["dsa_mry_the_armwood_case"]
+filters = ["STABILITY"]
+ai = 8
+reward = """
+dsa_strengthen_relief = yes
+dsa_push_civil_rights = yes
+add_political_power = -25
+"""
+
+[[focus]]
+id = "dsa_mry_the_gates_at_middle_river"
+name = "The Gates at Middle River"
+desc = "The aircraft works and the shipyards are short of hands, and they turn hands away because of their color. No state contract will go to a gate that does. Some white workers will walk out over it. The contract will still say what it says."
+icon = "GFX_goal_generic_construct_civ_factory"
+x = 18
+y = 3
+requires = ["dsa_mry_the_teachers_pay"]
+filters = ["INDUSTRY", "MANPOWER"]
+available = "date > 1937.1.1"
+ai = 8
+reward = """
+add_ideas = dsa_fair_employment_spirit
+add_manpower = 2000
+"""
+
+[[focus]]
+id = "dsa_mry_nobody_walks_back"
+name = "Nobody Walks Back"
+desc = "The walkouts came and were faced down. The university has Black students in more than one school, and in Princess Anne a sheriff has arrested a white man on a Black woman's word. It went to trial."
+icon = "GFX_goal_generic_national_unity"
+x = 18
+y = 4
+requires = ["dsa_mry_the_gates_at_middle_river"]
+filters = ["STABILITY"]
+available = "date > 1939.1.1"
+ai = 8
+reward = """
+add_stability = 0.05
+if = {
+	limit = { has_idea = dsa_rights_refused_spirit }
+	remove_ideas = dsa_rights_refused_spirit
+}
+dsa_strengthen_standing = yes
+"""
+
+[[focus]]
+id = "dsa_mry_a_fourth_amendment"
+name = "A Fourth Amendment"
+desc = "Between 1905 and 1911 three amendments to take the vote from Black Marylanders went to the people, and the people threw out all three. Immigrants could see that the same tests would be used on them. The men who want a fourth have learned from this to hold the referendum in fewer places."
+icon = "GFX_focus_generic_strike_at_democracy2"
+x = 22
+y = 1
+requires = ["dsa_mry_two_marylands"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 1
+modifier = { factor = 6 has_government = fascism }
+"""
+reward = """
+add_ideas = dsa_mry_fourth_amendment_spirit
+add_stability = -0.05
+add_political_power = -50
+dsa_push_civil_rights = yes
+every_country = {
+	limit = { OR = { tag = PEN tag = DEL tag = NYK } }
+	add_opinion_modifier = { target = ROOT modifier = dsa_mry_fourth }
+}
+"""
+
+[[focus]]
+id = "dsa_mry_beaten_a_fourth_time"
+name = "Beaten a Fourth Time"
+desc = "The Afro-American printed the amendment every day for a year. Baltimore's Italians, Poles and Bohemians read it, and so did the boycott committees. It is repealed by the same margin as the others. The families who left for Pennsylvania are not coming back to celebrate."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 22
+y = 2
+cost = 14
+requires = ["dsa_mry_a_fourth_amendment"]
+filters = ["POLITICAL"]
+available = "NOT = { has_government = fascism }"
+ai = 16
+reward = """
+if = {
+	limit = { has_idea = dsa_mry_fourth_amendment_spirit }
+	remove_ideas = dsa_mry_fourth_amendment_spirit
+}
+add_political_power = -25
+add_stability = 0.02
+dsa_push_civil_rights = yes
+"""
+
+[[focus]]
+id = "dsa_mry_a_ferry_to_the_shore"
+name = "A Ferry to the Shore"
+desc = "There is no bridge across the bay. A farmer in Cambridge can be in Delaware in half an hour and in his own capital by evening, if the ferry runs. Run more ferries, and pave the road to meet them."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 20
+y = 1
+requires = ["dsa_mry_two_marylands"]
+filters = ["INDUSTRY"]
+ai = 8
+reward = """
+if = {
+	limit = { 1217 = { is_owned_and_controlled_by = ROOT } }
+	1217 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+dsa_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_mry_the_oyster_and_the_ledger"
+name = "Oysters and Tomatoes"
+desc = "The Shore cans tomatoes, tongs oysters and suspects Baltimore of living off both. A state marketing board will at least let it see the ledger."
+icon = "GFX_focus_DEN_schleswigian_farmers"
+x = 20
+y = 2
+requires = ["dsa_mry_a_ferry_to_the_shore"]
+filters = ["STABILITY"]
+ai = 8
+reward = """
+dsa_strengthen_farms = yes
+add_stability = 0.02
+"""
+
+# ============================================= ARSENAL OF THE CHESAPEAKE ====
+
+[[focus]]
+id = "dsa_mry_sparrows_point"
+name = "Sparrows Point"
+desc = "The Bethlehem works at Sparrows Point takes ore off the ships at one end and rolls plate out at the other. Nobody else on the coast can do both in the same yard, and at the moment most of the furnaces are cold."
+icon = "GFX_focus_IRQ_found_the_state_company_for_iron_and_steel"
+x = 33
+y = 4
+requires = ["dsa_reopen_the_mills"]
+filters = ["INDUSTRY"]
+ai = 14
+reward = """
+if = {
+	limit = { 361 = { is_owned_and_controlled_by = ROOT } }
+	361 = { add_resource = { type = steel amount = 8 } }
+}
+dsa_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_mry_bethlehems_terms"
+name = "Bethlehem's Terms"
+desc = "The company will light every furnace if the state keeps its police out, its taxes down and the union on the far side of the fence. It has its own town out there already. Now it will have its own law."
+icon = "GFX_focus_INS_work_with_oil_barons"
+x = 32
+y = 5
+requires = ["dsa_mry_sparrows_point"]
+exclusive = ["dsa_mry_a_state_share"]
+filters = ["INDUSTRY"]
+ai = 9
+reward = """
+add_ideas = dsa_mry_bethlehems_terms_spirit
+dsa_push_business_federation = yes
+"""
+
+[[focus]]
+id = "dsa_mry_a_state_share"
+name = "A State Share in the Works"
+desc = "Maryland will buy ore ships and coal contracts for the works and take its payment in shares. There will be a public man on the board and a union in the rolling mill. The company calls it robbery and asks when the ore will arrive."
+icon = "GFX_focus_FIN_finnish_federation_of_trade_unions"
+x = 34
+y = 5
+requires = ["dsa_mry_sparrows_point"]
+filters = ["INDUSTRY"]
+ai = 11
+reward = """
+add_ideas = dsa_mry_state_share_spirit
+dsa_push_industrial_unions = yes
+add_political_power = -25
+"""
+
+[[focus]]
+id = "dsa_mry_the_ways_at_the_point"
+name = "The Ways at the Point"
+desc = "Next to the mill is a shipyard that has built tankers and freighters and could build whatever fits. The plate only has to cross the road."
+icon = "GFX_goal_generic_construct_naval_dockyard"
+x = 33
+y = 6
+requires_any = ["dsa_mry_bethlehems_terms", "dsa_mry_a_state_share"]
+filters = ["INDUSTRY"]
+ai = 24
+reward = """
+if = {
+	limit = { 361 = { is_owned_and_controlled_by = ROOT } }
+	361 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_mry_key_highway"
+name = "Key Highway"
+desc = "The port of Baltimore is a day nearer to Ohio than New York is, and has never let anyone forget it. Dredge the channel and light the piers."
+icon = "GFX_goal_generic_trade"
+x = 30
+y = 6
+requires = ["dsa_ports_and_yards"]
+filters = ["INDUSTRY", "INTERNATIONAL_TRADE"]
+ai = 8
+reward = """
+dsa_strengthen_standing = yes
+if = {
+	limit = { 361 = { is_owned_and_controlled_by = ROOT } }
+	361 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_mry_the_first_railroad"
+name = "The First Railroad"
+desc = "The Baltimore and Ohio was the first railroad in America, and it now crosses three frontiers before it reaches a coalfield. Rebuild the line through Cumberland while the flood damage is still open."
+icon = "GFX_focus_generic_railroad"
+x = 27
+y = 3
+requires = ["dsa_public_works"]
+filters = ["INDUSTRY"]
+ai = 8
+reward = """
+if = {
+	limit = { 1218 = { is_owned_and_controlled_by = ROOT } }
+	1218 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+dsa_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_mry_middle_river"
+name = "Middle River"
+desc = "Glenn Martin builds the fastest bomber the Army ever bought and the flying boat that crossed the Pacific. The Army is gone, and Pan American is in New York. He has a very large hangar and a proposal."
+icon = "GFX_focus_generic_aircraft_production"
+x = 42
+y = 4
+requires = ["dsa_state_university_research"]
+filters = ["RESEARCH", "AIR_XP"]
+ai = 12
+reward = """
+add_tech_bonus = { name = dsa_mry_middle_river bonus = 0.5 uses = 1 category = air_equipment }
+air_experience = 15
+"""
+
+[[focus]]
+id = "dsa_mry_bombers_for_the_states"
+name = "Bombers for the States"
+desc = "Every state with a border wants bombers, and only a few places can build them. Sell to all of them. It is not a policy that makes friends, but it makes customers."
+icon = "GFX_goal_generic_air_bomber"
+x = 41
+y = 5
+requires = ["dsa_mry_middle_river"]
+exclusive = ["dsa_mry_boats_for_the_ocean"]
+filters = ["INDUSTRY", "RESEARCH"]
+ai = 20
+reward = """
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = arms_factory size > 0 } }
+	add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+}
+add_tech_bonus = { name = dsa_mry_bombers_for_the_states bonus = 1.0 uses = 1 category = tactical_bomber }
+"""
+
+[[focus]]
+id = "dsa_mry_boats_for_the_ocean"
+name = "Boats for the Ocean"
+desc = "The China Clipper was built here. A flying boat can find a submarine, carry the mail or fetch a man off a raft, and nobody objects to buying one."
+icon = "GFX_goal_generic_air_naval_bomber"
+x = 43
+y = 5
+requires = ["dsa_mry_middle_river"]
+filters = ["INDUSTRY", "RESEARCH"]
+ai = 20
+reward = """
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = arms_factory size > 0 } }
+	add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+}
+add_tech_bonus = { name = dsa_mry_boats_for_the_ocean bonus = 1.0 uses = 1 category = naval_bomber }
+dsa_strengthen_standing = yes
+"""
+
+[[focus]]
+id = "dsa_mry_trainers_at_hagerstown"
+name = "Trainers from Hagerstown"
+desc = "Sherman Fairchild's company at Hagerstown builds small, honest aeroplanes that forgive mistakes. Put a pupil in the front seat."
+icon = "GFX_focus_AST_no1_flying_training_school"
+x = 42
+y = 6
+requires_any = ["dsa_mry_bombers_for_the_states", "dsa_mry_boats_for_the_ocean"]
+filters = ["AIR_XP", "INDUSTRY"]
+ai = 22
+reward = """
+air_experience = 20
+if = {
+	limit = { 1218 = { is_owned_and_controlled_by = ROOT } }
+	1218 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+}
+"""
+
+# ================================================ THE LINE AND THE GUARD ====
+
+[[focus]]
+id = "dsa_mry_the_maryland_line"
+name = "The Maryland Line"
+desc = "Milton Reckord is adjutant general, commander of the Guard and quartermaster, and commands a division whose other half is now in Virginia. He proposes to turn what he has left into an army with one payroll and one name."
+icon = "GFX_focus_BRA_national_guard"
+x = 62
+y = 1
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["ARMY_XP"]
+ai = 12
+reward = """
+army_experience = 15
+dsa_strengthen_training = yes
+"""
+
+[[focus]]
+id = "dsa_mry_first_separate_company"
+name = "The First Separate Company"
+desc = "Maryland's Guard has one Black company, and the word separate is in its name. Take the word out. Its sergeants have waited since the last war for a commission."
+icon = "GFX_goal_generic_allies_build_infantry"
+x = 61
+y = 2
+requires = ["dsa_mry_the_maryland_line"]
+exclusive = ["dsa_mry_as_it_was_mustered"]
+filters = ["MANPOWER"]
+ai = 10
+reward = """
+add_manpower = 2000
+dsa_push_civil_rights = yes
+dsa_strengthen_reserves = yes
+"""
+
+[[focus]]
+id = "dsa_mry_as_it_was_mustered"
+name = "As It Was Mustered"
+desc = "The company stays separate and stays one company. Black volunteers who come to the armory are thanked and sent home, and most of them do not come twice."
+icon = "GFX_focus_generic_strike_at_democracy2"
+x = 63
+y = 2
+requires = ["dsa_mry_the_maryland_line"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 3
+modifier = { factor = 4 has_government = fascism }
+"""
+reward = """
+add_political_power = 25
+add_manpower = -500
+dsa_push_civil_rights = yes
+"""
+
+[[focus]]
+id = "dsa_mry_tanks_at_meade"
+name = "Tanks at Meade"
+desc = "The Army kept its light tanks at Fort Meade, and half of the regiment is still there with the manuals and the spare tracks. Nobody else on this coast has either."
+icon = "GFX_goal_generic_army_motorized"
+x = 64
+y = 2
+requires = ["dsa_recruit_the_regulars"]
+filters = ["RESEARCH", "ARMY_XP"]
+ai = 11
+reward = """
+add_tech_bonus = { name = dsa_mry_tanks_at_meade bonus = 1.0 uses = 1 category = armor }
+army_experience = 10
+"""
+
+[[focus]]
+id = "dsa_mry_the_ranges_at_aberdeen"
+name = "The Ranges at Aberdeen"
+desc = "Everything the Army ever thought of buying was fired at Aberdeen first. The ordnance men have forty years of notes on what does not work."
+icon = "GFX_goal_generic_army_artillery"
+x = 66
+y = 2
+requires = ["dsa_recruit_the_regulars"]
+filters = ["RESEARCH"]
+ai = 12
+reward = """
+dsa_fi_open_aberdeen_proving_ground = yes
+add_tech_bonus = { name = dsa_mry_the_ranges_at_aberdeen bonus = 0.5 uses = 1 category = artillery }
+"""
+
+[[focus]]
+id = "dsa_mry_close_edgewood"
+name = "Close Edgewood"
+desc = "Edgewood Arsenal makes poison gas. Lock the filling plant, let the neighbors send inspectors, and give the chemists something else to do."
+icon = "GFX_focus_generic_treaty"
+x = 65
+y = 3
+requires = ["dsa_mry_the_ranges_at_aberdeen"]
+exclusive = ["dsa_mry_keep_edgewood"]
+filters = ["STABILITY"]
+ai = 11
+reward = """
+dsa_strengthen_standing = yes
+add_stability = 0.03
+every_country = {
+	limit = { OR = { tag = VIR tag = PEN tag = DEL tag = NYK tag = ENG } }
+	add_opinion_modifier = { target = ROOT modifier = dsa_mry_edgewood_closed }
+}
+"""
+
+[[focus]]
+id = "dsa_mry_keep_edgewood"
+name = "Keep Edgewood"
+desc = "Every government says it keeps gas only because the others do. Marylanders downwind of the plant have heard it before. The neighbors have begun to buy masks."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 67
+y = 3
+requires = ["dsa_mry_the_ranges_at_aberdeen"]
+filters = ["RESEARCH"]
+ai = 5
+reward = """
+add_tech_bonus = { name = dsa_mry_keep_edgewood bonus = 0.5 uses = 1 category = support_tech category = industry }
+add_stability = -0.03
+every_country = {
+	limit = { OR = { tag = VIR tag = PEN tag = DEL tag = NYK tag = WVA tag = ENG } }
+	add_opinion_modifier = { target = ROOT modifier = dsa_mry_edgewood_kept }
+}
+"""
+
+[[focus]]
+id = "dsa_mry_the_blue_and_the_gray"
+name = "The Blue and the Gray"
+desc = "The 29th Division wears a blue and gray badge because it was raised on both sides of the Potomac. It was the Army's one good joke about the Civil War. Write to the regiments on the other bank, whatever Richmond thinks."
+icon = "GFX_goal_generic_alliance"
+x = 62
+y = 3
+requires_any = ["dsa_mry_first_separate_company", "dsa_mry_as_it_was_mustered"]
+filters = ["ARMY_XP"]
+ai = 8
+reward = """
+add_doctrine_cost_reduction = { name = dsa_mry_the_blue_and_the_gray cost_reduction = 0.5 uses = 1 category = land_doctrine }
+army_experience = 10
+"""
+
+[[focus]]
+id = "dsa_mry_the_yard_at_annapolis"
+name = "The Yard at Annapolis"
+desc = "The Naval Academy has two thousand midshipmen, an admiral, a chapel with John Paul Jones in it, and no Navy. It can still teach."
+icon = "GFX_goal_generic_navy_doctrines_tactics"
+x = 70
+y = 2
+requires = ["dsa_state_navy"]
+filters = ["NAVY_XP"]
+ai = 12
+reward = """
+navy_experience = 20
+add_doctrine_cost_reduction = { name = dsa_mry_the_yard_at_annapolis cost_reduction = 0.5 uses = 1 category = naval_doctrine }
+"""
+
+[[focus]]
+id = "dsa_mry_a_school_for_every_flag"
+name = "A School for Every Flag"
+desc = "Take cadets from any state that pays the fee. In ten years half the navies on the continent will be run by people who shared a dormitory in Maryland."
+icon = "GFX_focus_ARG_universidad_de_buenos_aires"
+x = 69
+y = 3
+requires = ["dsa_mry_the_yard_at_annapolis"]
+exclusive = ["dsa_mry_officers_for_maryland"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 10
+reward = """
+dsa_strengthen_standing = yes
+dsa_strengthen_standing = yes
+"""
+
+[[focus]]
+id = "dsa_mry_officers_for_maryland"
+name = "Officers for Maryland"
+desc = "We do not have many ships, and we will not train other people to sink them. The Academy will teach Marylanders to do one thing well, which is to close the bay."
+icon = "GFX_goal_generic_build_navy"
+x = 71
+y = 3
+requires = ["dsa_mry_the_yard_at_annapolis"]
+filters = ["NAVY_XP", "RESEARCH"]
+ai = 9
+reward = """
+navy_experience = 25
+add_tech_bonus = { name = dsa_mry_officers_for_maryland bonus = 0.5 uses = 1 category = dd_tech category = ss_tech }
+"""
+
+# ============================================= THE BAY AND ITS NEIGHBORS ====
+
+[[focus]]
+id = "dsa_mry_the_mouth_of_the_bay"
+name = "The Mouth of the Bay"
+desc = "Every ship for Baltimore passes Norfolk, and Norfolk is in Virginia. There is one other way out: a canal through Delaware, fourteen miles long, that nobody used to think about. The state cannot depend on both neighbors at once."
+icon = "GFX_goal_generic_navy_doctrines_tactics"
+x = 86
+y = 1
+cost = 5
+requires = ["dsa_a_sovereign_state"]
+filters = ["POLITICAL"]
+ai = 12
+reward = """
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_mry_a_compact_for_the_capes"
+name = "A Compact for the Capes"
+desc = "Agree with Richmond that the channel is open to both in peace and closed to others in war. It will mean pretending not to notice a good deal about Richmond."
+icon = "GFX_goal_generic_alliance"
+x = 85
+y = 2
+requires = ["dsa_mry_the_mouth_of_the_bay"]
+exclusive = ["dsa_mry_the_canal_road"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 11
+reward = """
+add_ideas = dsa_mry_open_capes_spirit
+if = {
+	limit = { country_exists = VIR }
+	VIR = { add_opinion_modifier = { target = ROOT modifier = dsa_mry_capes } }
+	add_opinion_modifier = { target = VIR modifier = dsa_mry_capes }
+}
+"""
+
+[[focus]]
+id = "dsa_mry_the_canal_road"
+name = "The Canal Road"
+desc = "Deepen the canal and trade northward, through friends on the Delaware. Virginia may keep its Capes, and watch the ships not use them."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 87
+y = 2
+requires = ["dsa_mry_the_mouth_of_the_bay"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 9
+reward = """
+add_ideas = dsa_mry_canal_road_spirit
+if = {
+	limit = { country_exists = DEL }
+	DEL = { add_opinion_modifier = { target = ROOT modifier = dsa_mry_canal } }
+	add_opinion_modifier = { target = DEL modifier = dsa_mry_canal }
+}
+if = {
+	limit = { country_exists = PEN }
+	PEN = { add_opinion_modifier = { target = ROOT modifier = dsa_mry_canal } }
+	add_opinion_modifier = { target = PEN modifier = dsa_mry_canal }
+}
+"""
+
+[[focus]]
+id = "dsa_mry_the_potomac_commission"
+name = "The Potomac Commission"
+desc = "Propose that one commission license every dredge on the Potomac and that the oystermen of both states be tried by it. They have been trying each other, by rifle, since 1865."
+icon = "GFX_focus_generic_treaty"
+x = 84
+y = 3
+requires = ["dsa_mry_a_compact_for_the_capes"]
+filters = ["INTERNATIONAL_TRADE"]
+available = """
+country_exists = VIR
+NOT = { has_war_with = VIR }
+"""
+bypass = "has_global_flag = dsa_dsp_oyster_wars_settled"
+ai = 12
+reward = """
+custom_effect_tooltip = dsa_tt_mry_offer_vir
+VIR = { country_event = { id = dsa_mry.7 days = 1 } }
+"""
+
+[[focus]]
+id = "dsa_mry_wilmington_decides"
+name = "Wilmington Decides"
+desc = "Delaware is three counties, one company and a canal. Offer it a customs union and a shared coast guard, and see whether the du Ponts prefer us to Philadelphia."
+icon = "GFX_focus_ARG_american_allyship"
+x = 88
+y = 3
+requires = ["dsa_mry_the_canal_road"]
+filters = ["INTERNATIONAL_TRADE"]
+available = """
+country_exists = DEL
+NOT = { has_war_with = DEL }
+"""
+ai = 12
+reward = """
+custom_effect_tooltip = dsa_tt_mry_offer_del
+DEL = { country_event = { id = dsa_mry.10 days = 1 } }
+"""
+
+[[focus]]
+id = "dsa_mry_the_oyster_navy"
+name = "The Oyster Navy"
+desc = "Maryland has kept armed boats on the bay since 1868 to chase oyster pirates. It is the oldest navy any American state has, and the only one that has been in continuous action."
+icon = "GFX_goal_generic_build_navy"
+x = 86
+y = 3
+requires = ["dsa_mry_the_mouth_of_the_bay"]
+filters = ["NAVY_XP"]
+ai = 8
+reward = """
+navy_experience = 15
+dsa_strengthen_order = yes
+"""
+
+[[focus]]
+id = "dsa_mry_the_city_next_door"
+name = "The City Next Door"
+desc = "Washington has embassies, archives, half a million people and nothing to eat but what comes down the road from Maryland. Neither of us should pretend that this is a relationship between equals. Neither of us should say so aloud."
+icon = "GFX_focus_ARG_the_buenos_aires_conference"
+x = 90
+y = 2
+requires = ["dsa_answer_washington"]
+filters = ["INTERNATIONAL_TRADE"]
+available = """
+country_exists = FED
+NOT = { has_war_with = FED }
+"""
+ai = 12
+reward = """
+dsa_strengthen_standing = yes
+if = {
+	limit = { country_exists = FED }
+	FED = { add_opinion_modifier = { target = ROOT modifier = dsa_mry_city } }
+	add_opinion_modifier = { target = FED modifier = dsa_mry_city }
+}
+add_political_power = 25
+"""
