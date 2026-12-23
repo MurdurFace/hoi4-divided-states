@@ -27,8 +27,8 @@ state nations, use the states' agendas and blocs, and end in a rising. None of t
 - A region can leave once in a game. If the province's capital goes with it, the province governs from another region it still holds.
 - A player who lets the event time out gets home rule.
 
-**Columbia** has no wish to go. From June 1938 a British Columbia outside Confederation, which has chosen *One Shore* and signed both treaties with Washington, may call a convention by decision (`data/world/CSD.toml`).
-Washington and Oregon each decide whether to send delegates. British Columbia then becomes Columbia, player and all, or keeps the fish treaty and nothing
+**Columbia** has no wish to go. From June 1938 a British Columbia outside Confederation, which has chosen *One Shore* and signed a treaty with Washington, on the sockeye or the smelter, may call a convention by decision (`data/world/CSD.toml`).
+Washington and Oregon each decide whether to send delegates. British Columbia then becomes Columbia, player and all, or keeps its treaty and nothing
 else. The states stay independent as treaty partners. A late focus lets Columbia ask them to join; yes ends their country and the text says so in red.
 
 ## 2. Belonging again
@@ -99,7 +99,7 @@ Merged with `dev/1.2` and wired on 23 December 2026. Every flag, spirit and focu
 | `MTL` | `dsa_que_montreal_aggrieved`, and one of: out of Canada, not democratic, *Montreal in Default* | Up: fascism, the default. Down: *A Country Everyone Signed* | *Montreal in Default* goes |
 | `VIS` | From 11 June 1936, the day its association was announced | Up: `dsa_bcl_island_refused`, a CCF government, out of Canada, a government that is not democratic. Down: a democratic British Columbia in Canada after 1938 | The refusal is forgotten |
 | `VCV` | Fascism, communism, the council of twelve, or two of the four customers with bad blood at once | A fascist government; low stability | Nothing else |
-| `CSD` | *One Shore*, both treaties with Washington, June 1938, and out of Canada | A decision, not a movement | |
+| `CSD` | *One Shore*, either treaty with Washington, June 1938, and out of Canada | A decision, not a movement | |
 
 The other session's flags for its two treaties lapse after three years, so `data/world/CSD.toml` remembers them. It cannot tell a treaty from another peaceful settlement of the same quarrel.
 
@@ -183,10 +183,12 @@ if the ground goes back.
 
 ## 10. Choices for the user
 
+Settled on 23 December 2026: number 4 changed; the others stay as built until a run says otherwise.
+
 1. **Going home** makes a chartered country and does not hand the region back. Keep it so?
 2. **No fascist path** in any of the eleven trees, because the dossiers found nobody. Is that acceptable?
 3. **Windsor and Michigan** stops at a customs union. Is that enough?
-4. **Columbia is now rare.** It needs *One Shore*, both treaties and a British Columbia outside Canada, and Washington may refuse either treaty. Drop the second treaty if it should be easier.
+4. **Columbia** needed both treaties, and Washington may refuse either. Decided 23 December 2026: one is enough.
 5. **Cape Breton, Acadia and Halifax are rare too**, since each follows a choice that the AI seldom makes. A player can always bring them about.
 6. **Home rule now changes the province**: it ends the one-language rule, opens the closed port and restores Winnipeg's charter. Is one answer too cheap a way out of those?
 
