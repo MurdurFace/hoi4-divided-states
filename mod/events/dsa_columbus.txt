@@ -40,7 +40,7 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = dsa_columbus.3.a
-		ai_chance = { base = 20 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.5 } } modifier = { factor = 10 has_global_flag = dsa_restorations_concord } }
+		ai_chance = { base = 20 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.5 } } modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio > 1.5 } } modifier = { factor = 10 has_global_flag = dsa_restorations_concord } }
 		if = { limit = { is_faction_leader = yes } dismantle_faction = yes } else_if = { limit = { is_in_faction = yes } leave_faction = yes }
 		FROM = { add_to_faction = ROOT }
 		if = { limit = { tag = OHI } clr_country_flag = dsa_columbus_restoration }
@@ -52,5 +52,15 @@ country_event = {
 		create_wargoal = { type = topple_government target = FROM }
 		FROM = { create_wargoal = { type = topple_government target = ROOT } }
 		log = "DSA-LOG [GetDateText] refused the other restoration [ROOT.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_columbus.4
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = { limit = { tag = OHI country_exists = FED NOT = { is_in_faction_with = FED }  } if = { limit = { has_war = no FED = { has_war = no } } FED = { country_event = { id = dsa_columbus.3 } } } else = { country_event = { id = dsa_columbus.4 days = 30 } } }
+		if = { limit = { tag = FED country_exists = OHI NOT = { is_in_faction_with = OHI } OHI = { has_country_flag = dsa_columbus_restoration } } if = { limit = { has_war = no OHI = { has_war = no } } OHI = { country_event = { id = dsa_columbus.3 } } } else = { country_event = { id = dsa_columbus.4 days = 30 } } }
 	}
 }
