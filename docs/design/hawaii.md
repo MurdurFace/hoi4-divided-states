@@ -170,6 +170,12 @@ confederation was never established. New Zealand and Australia are not in any ac
     island with a few marines, dig in, and hold it against anyone.
   - *Riding out the shelling:* the base game has no modifier that protects against shore bombardment, so the last two stand in
     for it (`coastal_bunker_effectiveness_factor`, `cas_damage_reduction`).
+  - *A second step, **The Fortified Village**:* also from the same player. Before the gunfighter pā, a pā was often a
+    fortified place to live, not only a military work. A follow-up focus carries the idea home: workshops, stores and shelters
+    spread out and dug in. Starting values: -15% factory bomb vulnerability (`industry_air_damage_factor`) and +10% factory
+    repair speed (`industry_repair_factor`). It is a spirit of its own, so that the army's and the home front's rewards are
+    chosen and tuned apart. Hawaii is planned to start with two civilian factories ([HAW] 3), so it is worth little until the
+    kingdom has built more: it belongs late in the tree.
   - *How it is earned:* only when New Zealand joins as a partner, by a focus that invites Māori officers to teach. It is a craft
     learned from people with a history of using it, not a trait of birth.
   - *If the Crown Unbound invades instead,* the skill is turned on Hawaii: New Zealand's defenders get the spirit.
