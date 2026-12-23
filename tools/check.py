@@ -203,6 +203,11 @@ def check_portraits() -> None:
             for name in sorted(set(re.findall(r"GFX_portrait_dsa_\w+", f.read_text(encoding="utf-8-sig")))):
                 if name not in sprites:
                     err(f"{f.relative_to(MOD)}: {name} is not in interface/dsa_portraits.gfx")
+    # A commander without a portrait of his own has a face on some of the game's screens and none on others.
+    for f in sorted((MOD / "common/characters").glob("*.txt")):
+        for cid, body in re.findall(r"^\t(\w+) = \{\n(.*?)^\t\}", f.read_text(encoding="utf-8-sig"), re.M | re.S):
+            if re.search(r"(corps_commander|field_marshal|navy_leader) = ", body) and "portraits = {" not in body:
+                err(f"{f.relative_to(MOD)}: {cid} is a commander with no portrait")
 
 
 def check_shared_standard() -> None:
