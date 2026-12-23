@@ -15,8 +15,8 @@ shared story and its portrayal rules are in [docs/lore.md](docs/lore.md).
 
 ## What is in the mod
 
-The released version is 1.0.1. It adds more units and decisions, focuses that leave something behind, conventions that bring
-states back into the Union, and nations proclaimed by conquest.
+The released version is 1.1.0. Japan, the Philippines and China now live in a world without America, and five new movements
+ask the states for rights.
 The plan is in [docs/roadmap.md](docs/roadmap.md), and what each release added is in
 [docs/workshop/changelog.md](docs/workshop/changelog.md).
 

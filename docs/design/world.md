@@ -1,6 +1,6 @@
 # The World Without America
 
-Status: **agreed on 22 December 2026. The Pacific is built for 1.1 (section 9), untested in the game; 1.4 is not built.** The choices, all settled, are in section 8. How the game works
+Status: **agreed on 22 December 2026. The Pacific is built for 1.1 (section 9) and was run three times before its release; 1.4 is not built.** The choices, all settled, are in section 8. How the game works
 today was checked against the game files (1.20) and the seven 0.10 observer runs. Everything about how it should behave is
 **design**. The history behind each country still has to be researched and sourced (section 7).
 
@@ -218,6 +218,11 @@ Britain and France, were at war with Germany already, and France still fell and 
 capitulated by October 1942. Median stability was 58% in January 1944 and six governments fell by force before 1943.
 Washington agreed to merge with an Ohio it was at war with and lost its Compact for nothing (the one error in the log):
 the two Unions are now asked only once neither is at war, and the stronger one seldom gives way.
+
+**Run 1.1c (AI only, to January 1945, on the released build).** 17 of 18 targets and no errors. Japan, leaning to its army, bought oil from
+California and took a quota from the Indies, then chose the south in October 1940, eight months later than in 1.1b, and left
+Manila alone. China was still fighting in 1945. Washington, now starting with 5 battalions, survived 1936, restored
+the Union in 1939 and held 12% of the lower 48. Six of 28 disputes were settled in peace (21%, against a quarter).
 
 **To look at in the first run**
 - When the southern war starts, and whether the restraint holds: the log has `world JAP`, and `powers.csv` the wars.
