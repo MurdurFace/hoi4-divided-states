@@ -1,0 +1,107 @@
+# The long game (docs/design/long_game.md), built by tools/long_game.py. All numbers are starting values for test games.
+# Costs are political power unless a comment says otherwise.
+
+[union]
+from = "1945.12.31"           # the question of the Union opens after this date
+contest_from = "1946.12.31"
+congress_from = "1947.12.31"
+claim_cost = 150
+ask_cost = 50
+ask_cooldown = 270            # days before the same state is asked again by the same claimant
+back_cost = 25                # to recognise a claimant unasked, or to take a recognition back
+place_cost = 75
+place_after = 365             # a state must have backed a claimant this long before it is asked to enter
+place_declined_days = 730
+contest_cost = 100
+contest_cooldown = 540
+congress_cost = 200
+renounced_days = 1095         # a state that lost its claim waits this long to claim again
+lost_legitimacy = -20         # Washington or Columbus losing a contest: they keep their claim and lose this
+rival_strength = 0.6          # an AI claims only if its army is at least this share of every rival claimant's
+contest_strength = 0.9        # ...and contests a claim only against an army it at least roughly matches
+enter_base = 14               # an AI's weight for entering a claimant's nation (refusing is 40)
+settle_regions = 4            # regions an AI victor takes in a war over a claim, never the capital
+annex_max_states = 3          # a loser with no more regions than this is annexed
+
+[after_the_war]
+demobilise_from = "1945.6.1"
+orders_stop_days = 270        # from the men coming home to the slump or the boom
+place_for_every_man = 100
+buy_out_cost = 100
+reconvert_cost = 75
+reconvert_plants = 2
+mission_from = "1946.6.1"
+mission_days = 900            # the least time between two foreign missions to one state
+mission_chance = 10           # percent each month once a mission is due
+recognition_cost = 100
+
+[region]
+cost = 40
+compliance = 15
+cooldown = 365
+ai_power = 90                 # an AI keeps its political power for other things below this
+
+# Public works: each once, started for its price and finished after `days`. An AI starts one only with ai_spare more than the price.
+[works]
+from = "1943.1.1"
+days = 180
+ai_spare = 75
+
+[[work]]
+id = "state_highway"
+name = "Build the State Highway"
+desc = "Four lanes from one end of the state to the other, with a proper bridge over everything. It will be finished the year after the governor who gets the plaque leaves office."
+icon = "generic_construction"
+cost = 100
+reward = """
+random_owned_controlled_state = {
+	limit = { is_core_of = ROOT free_building_slots = { building = infrastructure size > 0 } }
+	add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+}
+random_owned_controlled_state = {
+	limit = { is_core_of = ROOT free_building_slots = { building = infrastructure size > 0 } }
+	add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+}
+dsa_strengthen_works = yes
+"""
+
+[[work]]
+id = "river_works"
+name = "Dam the River"
+desc = "The river floods one year in four and is a ditch the other three. The engineers would like it to do the same thing every year, and to light some lamps on the way."
+icon = "generic_electricity"
+cost = 150
+reward = """
+random_owned_controlled_state = {
+	limit = { is_core_of = ROOT }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+dsa_strengthen_farms = yes
+"""
+
+[[work]]
+id = "laboratories"
+name = "Endow the State Laboratories"
+desc = "Money for the people who test the seed, the steel and the drinking water, and enough over for them to work on something nobody asked for."
+icon = "generic_research"
+cost = 200
+reward = """
+add_tech_bonus = { name = dsa_lg_laboratories bonus = 0.5 uses = 2 category = industry category = electronics }
+add_ideas = dsa_lg_laboratories_spirit
+"""
+
+[[work]]
+id = "great_terminal"
+name = "Raise the Great Terminal"
+desc = "Rail, road, water and air freight under one roof, with a clock that can be read from the next county. Whatever moves on this part of the continent will stop here first."
+icon = "generic_train"
+cost = 250
+reward = """
+random_owned_controlled_state = {
+	limit = { is_core_of = ROOT }
+	add_extra_state_shared_building_slots = 2
+	add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+}
+dsa_strengthen_standing = yes
+"""

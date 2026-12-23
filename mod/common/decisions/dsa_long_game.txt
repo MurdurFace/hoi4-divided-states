@@ -1,0 +1,106 @@
+dsa_lg_union_category = {
+	dsa_lg_claim_the_succession = {
+		icon = generic_form_nation
+		visible = { date > 1945.12.31 NOT = { dsa_lg_claimant = yes } NOT = { OR = { tag = FED AND = { tag = OHI has_country_flag = dsa_columbus_restoration } } } has_country_flag = dsa_giant }
+		available = { has_war = no is_subject = no NOT = { has_country_flag = dsa_lg_renounced } NOT = { has_global_flag = dsa_lg_congress } }
+		cost = 150
+		fire_only_once = no
+		complete_effect = {
+			dsa_lg_drop_backing = yes
+			set_country_flag = dsa_lg_claim
+			add_ideas = dsa_lg_claimant_spirit
+			hidden_effect = { dsa_lg_count = yes every_country = { limit = { is_ai = no dsa_is_state_nation = yes NOT = { tag = ROOT } } country_event = { id = dsa_long_game.11 days = 1 } } }
+			log = "DSA-LOG [GetDateText] long game: [ROOT.GetTag] claimed the succession"
+		}
+		ai_will_do = { base = 20 modifier = { factor = 0 any_other_country = { dsa_lg_claimant = yes OR = { is_in_faction_with = ROOT strength_ratio = { tag = ROOT ratio > 1.67 } } } } }
+	}
+	dsa_lg_ask_for_recognition = {
+		icon = generic_political_discourse
+		targets = { ALA ALK ARK ARZ CAL CLR CNT DEL DIN FED FLA GRG IDA IDN ILL IOW KNS KTY LOU MAS MCH MIN MNE MRY MSO MSP MTA NCA NDK NEB NEV NHA NJE NMX NYK OHI OKL ORE PEN RIS SCA SDK TEN TEX UTA VIR VMT WSC WSH WVA WYO }
+		target_root_trigger = { date > 1945.12.31 dsa_lg_claimant = yes }
+		target_trigger = { FROM = { exists = yes dsa_is_state_nation = yes NOT = { tag = ROOT } is_subject = no NOT = { dsa_lg_claimant = yes } NOT = { OR = { AND = { has_country_flag = dsa_lg_backer check_variable = { dsa_lg_heir = ROOT } } AND = { has_country_flag = dsa_recognises_washington ROOT = { tag = FED } } AND = { has_country_flag = dsa_recognises_columbus ROOT = { tag = OHI } } } } } }
+		available = { is_subject = no NOT = { has_war_with = FROM } }
+		cost = 50
+		fire_only_once = no
+		days_re_enable = 270
+		complete_effect = {
+			FROM = { country_event = { id = dsa_long_game.1 days = 2 } }
+			log = "DSA-LOG [GetDateText] long game: [ROOT.GetTag] asked [FROM.GetTag] for recognition"
+		}
+		ai_will_do = { base = 4 modifier = { factor = 3 FROM = { is_in_faction_with = ROOT } } modifier = { factor = 2 FROM = { is_neighbor_of = ROOT } } modifier = { factor = 0 NOT = { has_political_power > 100 } } }
+	}
+	dsa_lg_offer_a_place = {
+		icon = generic_form_nation
+		targets = { ALA ALK ARK ARZ CAL CLR CNT DEL DIN FED FLA GRG IDA IDN ILL IOW KNS KTY LOU MAS MCH MIN MNE MRY MSO MSP MTA NCA NDK NEB NEV NHA NJE NMX NYK OHI OKL ORE PEN RIS SCA SDK TEN TEX UTA VIR VMT WSC WSH WVA WYO }
+		target_root_trigger = { date > 1945.12.31 dsa_lg_claimant = yes NOT = { OR = { tag = FED AND = { tag = OHI has_country_flag = dsa_columbus_restoration } } } }
+		target_trigger = { FROM = { exists = yes dsa_is_state_nation = yes NOT = { tag = ROOT } has_country_flag = { flag = dsa_lg_backer days > 365 } check_variable = { dsa_lg_heir = ROOT } NOT = { has_country_flag = dsa_lg_place_declined } NOT = { has_country_flag = dsa_lg_place_offered } } }
+		available = { has_war = no FROM = { is_subject = no has_war = no OR = { AND = { OR = { has_government = democratic has_government = neutrality } ROOT = { OR = { has_government = democratic has_government = neutrality } } } AND = { has_government = fascism ROOT = { has_government = fascism } } AND = { has_government = communism ROOT = { has_government = communism } } } } }
+		cost = 75
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			FROM = { set_country_flag = { flag = dsa_lg_place_offered value = 1 days = 30 } country_event = { id = dsa_long_game.2 days = 2 } }
+			log = "DSA-LOG [GetDateText] long game: [ROOT.GetTag] offered [FROM.GetTag] a place in its nation"
+		}
+		ai_will_do = { base = 20 }
+	}
+	dsa_lg_contest_a_claim = {
+		icon = generic_political_address
+		targets = { ALA ALK ARK ARZ CAL CLR CNT DEL DIN FED FLA GRG IDA IDN ILL IOW KNS KTY LOU MAS MCH MIN MNE MRY MSO MSP MTA NCA NDK NEB NEV NHA NJE NMX NYK OHI OKL ORE PEN RIS SCA SDK TEN TEX UTA VIR VMT WSC WSH WVA WYO }
+		target_root_trigger = { date > 1946.12.31 dsa_lg_claimant = yes }
+		target_trigger = { FROM = { exists = yes dsa_is_state_nation = yes NOT = { tag = ROOT } dsa_lg_claimant = yes NOT = { AND = { OR = { tag = FED tag = OHI } ROOT = { OR = { tag = FED AND = { tag = OHI has_country_flag = dsa_columbus_restoration } } } } } } }
+		available = { has_war = no is_subject = no FROM = { has_war = no } NOT = { is_in_faction_with = FROM } }
+		cost = 100
+		fire_only_once = no
+		days_re_enable = 540
+		complete_effect = {
+			FROM = { country_event = { id = dsa_long_game.3 days = 2 } }
+			log = "DSA-LOG [GetDateText] long game: [ROOT.GetTag] contested the claim of [FROM.GetTag]"
+		}
+		ai_will_do = { base = 8 modifier = { factor = 0.2 NOT = { FROM = { is_neighbor_of = ROOT } } } modifier = { factor = 0 strength_ratio = { tag = FROM ratio < 0.9 } } modifier = { factor = 0.5 has_stability < 0.4 } }
+	}
+	dsa_lg_call_the_congress = {
+		icon = generic_civil_support
+		visible = { date > 1947.12.31 dsa_lg_claimant = yes NOT = { has_global_flag = dsa_lg_congress } }
+		available = { has_war = no is_subject = no custom_trigger_tooltip = { tooltip = dsa_lg_tt_half check_variable = { var = dsa_lg_support value = dsa_lg_needed compare = greater_than_or_equals } } }
+		cost = 200
+		fire_only_once = no
+		complete_effect = {
+			set_global_flag = dsa_lg_congress
+			set_country_flag = dsa_lg_lawful_heir
+			if = { limit = { has_idea = dsa_lg_claimant_spirit } remove_ideas = dsa_lg_claimant_spirit }
+			add_ideas = dsa_lg_lawful_heir_spirit
+			custom_effect_tooltip = dsa_lg_tt_congress
+			hidden_effect = { every_country = { limit = { exists = yes dsa_is_state_nation = yes NOT = { tag = ROOT } dsa_lg_claimant = yes } country_event = { id = dsa_long_game.5 days = 3 } } if = { limit = { tag = FED } every_country = { limit = { exists = yes dsa_is_state_nation = yes NOT = { tag = ROOT } OR = { AND = { has_country_flag = dsa_lg_backer check_variable = { dsa_lg_heir = ROOT } } AND = { has_country_flag = dsa_recognises_washington ROOT = { tag = FED } } AND = { has_country_flag = dsa_recognises_columbus ROOT = { tag = OHI } } } dsa_may_enter_union = yes NOT = { has_country_flag = dsa_admission_declined } is_subject = no has_war = no OR = { AND = { OR = { has_government = democratic has_government = neutrality } ROOT = { OR = { has_government = democratic has_government = neutrality } } } AND = { has_government = fascism ROOT = { has_government = fascism } } AND = { has_government = communism ROOT = { has_government = communism } } } } country_event = { id = dsa_compact.3 days = 2 } } } else_if = { limit = { NOT = { OR = { tag = FED AND = { tag = OHI has_country_flag = dsa_columbus_restoration } } } } every_country = { limit = { exists = yes dsa_is_state_nation = yes NOT = { tag = ROOT } OR = { AND = { has_country_flag = dsa_lg_backer check_variable = { dsa_lg_heir = ROOT } } AND = { has_country_flag = dsa_recognises_washington ROOT = { tag = FED } } AND = { has_country_flag = dsa_recognises_columbus ROOT = { tag = OHI } } } is_subject = no has_war = no OR = { AND = { OR = { has_government = democratic has_government = neutrality } ROOT = { OR = { has_government = democratic has_government = neutrality } } } AND = { has_government = fascism ROOT = { has_government = fascism } } AND = { has_government = communism ROOT = { has_government = communism } } } } country_event = { id = dsa_long_game.2 days = 2 } } } every_country = { limit = { is_ai = no dsa_is_state_nation = yes NOT = { tag = ROOT } } country_event = { id = dsa_long_game.18 days = 1 } } }
+			log = "DSA-LOG [GetDateText] long game: [ROOT.GetTag] called the Continental Congress"
+		}
+		ai_will_do = { base = 50 }
+	}
+	dsa_lg_recognise_a_claimant = {
+		icon = generic_political_discourse
+		targets = { ALA ALK ARK ARZ CAL CLR CNT DEL DIN FED FLA GRG IDA IDN ILL IOW KNS KTY LOU MAS MCH MIN MNE MRY MSO MSP MTA NCA NDK NEB NEV NHA NJE NMX NYK OHI OKL ORE PEN RIS SCA SDK TEN TEX UTA VIR VMT WSC WSH WVA WYO }
+		target_root_trigger = { date > 1945.12.31 NOT = { dsa_lg_claimant = yes } }
+		target_trigger = { FROM = { exists = yes dsa_is_state_nation = yes NOT = { tag = ROOT } dsa_lg_claimant = yes ROOT = { NOT = { OR = { AND = { has_country_flag = dsa_lg_backer check_variable = { dsa_lg_heir = PREV } } AND = { has_country_flag = dsa_recognises_washington PREV = { tag = FED } } AND = { has_country_flag = dsa_recognises_columbus PREV = { tag = OHI } } } } } } }
+		available = { is_subject = no NOT = { has_war_with = FROM } }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 90
+		complete_effect = {
+			dsa_lg_back_from = yes
+		}
+		ai_will_do = { base = 0 modifier = { add = 3 is_in_faction_with = FROM NOT = { dsa_lg_backs_a_claimant = yes } } }
+	}
+	dsa_lg_take_it_back = {
+		icon = generic_break_treaty
+		visible = { date > 1945.12.31 dsa_lg_backs_a_claimant = yes NOT = { dsa_lg_claimant = yes } }
+		available = { is_subject = no }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 90
+		complete_effect = {
+			dsa_lg_drop_backing = yes
+			log = "DSA-LOG [GetDateText] long game: [ROOT.GetTag] took back its recognition"
+		}
+		ai_will_do = { base = 0 }
+	}
+}

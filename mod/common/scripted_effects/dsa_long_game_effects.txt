@@ -33,3 +33,65 @@ dsa_lg_reopen_disputes = {
 		if = { limit = { OR = { tag = ORE tag = WSH } NOT = { has_global_flag = dsa_dsp_clark_county_war } } clr_country_flag = dsa_dsp_clark_county_satisfied clr_country_flag = dsa_dsp_clark_county_humbled clr_global_flag = dsa_dsp_clark_county_settled }
 	}
 }
+
+dsa_lg_drop_backing = {
+	if = { limit = { has_country_flag = dsa_lg_backer } clr_country_flag = dsa_lg_backer clear_variable = dsa_lg_heir }
+	if = { limit = { has_country_flag = dsa_recognises_washington } clr_country_flag = dsa_recognises_washington dsa_fed_rejected = yes }
+	if = { limit = { has_country_flag = dsa_recognises_columbus } clr_country_flag = dsa_recognises_columbus }
+}
+
+dsa_lg_back_from = {
+	if = { limit = { FROM = { tag = FED } } if = { limit = { has_country_flag = dsa_lg_backer } clr_country_flag = dsa_lg_backer clear_variable = dsa_lg_heir } if = { limit = { has_country_flag = dsa_recognises_columbus } clr_country_flag = dsa_recognises_columbus } clr_country_flag = dsa_rejects_washington if = { limit = { has_idea = dsa_sovereign_mandate_spirit } remove_ideas = dsa_sovereign_mandate_spirit } if = { limit = { NOT = { has_country_flag = dsa_recognises_washington } } set_country_flag = dsa_recognises_washington dsa_fed_recognised = yes } }
+	else_if = { limit = { FROM = { tag = OHI has_country_flag = dsa_columbus_restoration } } if = { limit = { has_country_flag = dsa_lg_backer } clr_country_flag = dsa_lg_backer clear_variable = dsa_lg_heir } if = { limit = { has_country_flag = dsa_recognises_washington } clr_country_flag = dsa_recognises_washington dsa_fed_rejected = yes } if = { limit = { NOT = { has_country_flag = dsa_recognises_columbus } } dsa_col_recognise = yes } }
+	else = { if = { limit = { has_country_flag = dsa_lg_backer } clr_country_flag = dsa_lg_backer clear_variable = dsa_lg_heir } if = { limit = { has_country_flag = dsa_recognises_washington } clr_country_flag = dsa_recognises_washington dsa_fed_rejected = yes } if = { limit = { has_country_flag = dsa_recognises_columbus } clr_country_flag = dsa_recognises_columbus } set_country_flag = dsa_lg_backer set_variable = { dsa_lg_heir = FROM } }
+	log = "DSA-LOG [GetDateText] long game: [THIS.GetTag] backs [FROM.GetTag]"
+}
+
+dsa_lg_count = {
+	set_variable = { var = dsa_lg_support value = 0 }
+	set_variable = { var = dsa_lg_needed value = 0 }
+	every_country = { limit = { dsa_is_state_nation = yes NOT = { dsa_lg_claimant = yes } } PREV = { add_to_variable = { var = dsa_lg_needed value = 1 } } if = { limit = { OR = { AND = { has_country_flag = dsa_lg_backer check_variable = { dsa_lg_heir = PREV } } AND = { has_country_flag = dsa_recognises_washington PREV = { tag = FED } } AND = { has_country_flag = dsa_recognises_columbus PREV = { tag = OHI } } } } PREV = { add_to_variable = { var = dsa_lg_support value = 1 } } } }
+	divide_variable = { var = dsa_lg_needed value = 2 }
+	round_variable = dsa_lg_needed
+	clamp_variable = { var = dsa_lg_needed min = 1 max = 60 }
+}
+
+dsa_lg_lose_claim = {
+	if = { limit = { tag = FED } add_to_variable = { var = dsa_fed_legitimacy value = -20 } clamp_variable = { var = dsa_fed_legitimacy min = 0 max = 100 } }
+	else_if = { limit = { tag = OHI has_country_flag = dsa_columbus_restoration } add_to_variable = { var = dsa_col_legitimacy value = -20 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } }
+	else = { clr_country_flag = dsa_lg_claim set_country_flag = { flag = dsa_lg_renounced value = 1 days = 1095 } }
+	if = { limit = { has_idea = dsa_lg_claimant_spirit } remove_ideas = dsa_lg_claimant_spirit }
+	if = { limit = { has_idea = dsa_lg_lawful_heir_spirit } remove_ideas = dsa_lg_lawful_heir_spirit }
+	clr_country_flag = dsa_lg_lawful_heir
+	add_stability = -0.05
+	log = "DSA-LOG [GetDateText] long game: [THIS.GetTag] lost its claim"
+}
+
+dsa_lg_settle_union_war = {
+	random_country = { limit = { has_country_flag = dsa_lg_union_war has_war_with = ROOT } save_event_target_as = dsa_lg_victor }
+	log = "DSA-LOG [GetDateText] long game: [ROOT.GetTag] lost the war over the claim to [dsa_lg_victor.GetTag]"
+	dsa_lg_lose_claim = yes
+	clr_country_flag = dsa_lg_union_war
+	event_target:dsa_lg_victor = { clr_country_flag = dsa_lg_union_war }
+	if = { limit = { check_variable = { num_owned_states < 4 } }
+		event_target:dsa_lg_victor = { annex_country = { target = ROOT transfer_troops = yes } }
+	}
+	else = {
+		set_temp_variable = { var = dsa_lg_taken value = 0 }
+		every_owned_state = { limit = { is_capital = no controller = { OR = { tag = event_target:dsa_lg_victor is_in_faction_with = event_target:dsa_lg_victor } } } if = { limit = { check_variable = { var = dsa_lg_taken value = 4 compare = less_than } } event_target:dsa_lg_victor = { transfer_state = PREV } add_to_temp_variable = { var = dsa_lg_taken value = 1 } } }
+		every_country = { limit = { dsa_is_state_nation = yes has_war_with = ROOT } white_peace = { tag = ROOT } if = { limit = { has_war_with = ROOT } start_peace_conference = { tag = ROOT score_factor = 0 winner_scope = LIMITED loser_scope = LIMITED } } }
+	}
+	every_country = { limit = { dsa_is_state_nation = yes is_ai = yes OR = { tag = event_target:dsa_lg_victor is_in_faction_with = event_target:dsa_lg_victor } } every_country = { limit = { dsa_is_state_nation = yes is_ai = yes has_war_with = PREV NOT = { dsa_in_dispute_war = yes } } PREV = { white_peace = { tag = PREV } if = { limit = { has_war_with = PREV } start_peace_conference = { tag = PREV score_factor = 0 winner_scope = LIMITED loser_scope = LIMITED } } } } }
+}
+
+dsa_lg_monthly = {
+	if = { limit = { has_country_flag = dsa_lg_union_war has_war = no } clr_country_flag = dsa_lg_union_war }
+	if = { limit = { has_country_flag = dsa_lg_claim is_subject = yes } dsa_lg_lose_claim = yes }
+	if = { limit = { dsa_lg_claimant = yes } dsa_lg_count = yes }
+	if = { limit = { has_country_flag = dsa_lg_backer OR = { has_country_flag = dsa_recognises_washington has_country_flag = dsa_recognises_columbus dsa_lg_claimant = yes NOT = { has_variable = dsa_lg_heir } NOT = { var:dsa_lg_heir = { exists = yes dsa_lg_claimant = yes } } } } if = { limit = { has_country_flag = dsa_lg_backer } clr_country_flag = dsa_lg_backer clear_variable = dsa_lg_heir } }
+	if = { limit = { has_global_flag = dsa_lg_congress NOT = { any_country = { has_country_flag = dsa_lg_lawful_heir exists = yes } } } clr_global_flag = dsa_lg_congress log = "DSA-LOG [GetDateText] long game: no lawful heir is left" }
+	if = { limit = { date > 1945.6.1 has_war = no NOT = { has_country_flag = dsa_lg_demobilised } NOT = { has_country_flag = dsa_lg_trains_due } } set_country_flag = { flag = dsa_lg_trains_due value = 1 days = 150 } country_event = { id = dsa_long_game.6 days = 5 random_days = 110 } }
+	if = { limit = { date > 1946.6.1 has_war = no is_subject = no NOT = { dsa_lg_in_foreign_alliance = yes } NOT = { has_country_flag = dsa_lg_mission_wait } }
+		random = { chance = 10 set_country_flag = { flag = dsa_lg_mission_wait value = 1 days = 900 } random_country = { limit = { is_major = yes is_ai = yes has_capitulated = no is_subject = no NOT = { dsa_is_state_nation = yes } NOT = { has_war_with = ROOT } } country_event = { id = dsa_long_game.20 } } }
+	}
+}

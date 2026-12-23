@@ -467,6 +467,8 @@ def build(c) -> None:
            f"\ton_capitulation_immediate = {{\n\t\teffect = {{\n\t\t\tif = {{ limit = {{ {p}_is_state_nation = yes }} "
            f"{log('capitulation of [ROOT.GetTag] to [FROM.GetTag]')} }}\n"
            f"\t\t\tif = {{ limit = {{ {p}_is_state_nation = yes NOT = {{ {p}_restorations_war_lost = yes }} "
+           # Nor a war over a claim to the Union (tools/long_game.py).
+           f"NOT = {{ {p}_lg_war_lost = yes }} "
            f"NOT = {{ {p}_in_dispute_war = yes }} any_country = {{ {p}_is_state_nation = yes has_war_with = ROOT }} "
            f"NOT = {{ any_country = {{ is_ai = no has_war_with = ROOT }} }} }} "
            f"{log('capitulated outside the disputes [ROOT.GetTag]')} "

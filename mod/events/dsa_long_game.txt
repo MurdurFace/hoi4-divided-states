@@ -1,0 +1,368 @@
+add_namespace = dsa_long_game
+
+country_event = {
+	id = dsa_long_game.1
+	title = dsa_long_game.1.t
+	desc = dsa_long_game.1.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_long_game.1.a
+		ai_chance = { base = 45 }
+		log = "DSA-LOG [GetDateText] long game: [ROOT.GetTag] would not back [FROM.GetTag]"
+		FROM = { if = { limit = { is_ai = no } country_event = { id = dsa_long_game.14 days = 1 } } }
+	}
+	option = {
+		name = dsa_long_game.1.b
+		trigger = { FROM = { exists = yes dsa_lg_claimant = yes } }
+		ai_chance = { base = 25 modifier = { factor = 4 is_in_faction_with = FROM } modifier = { factor = 1.5 is_neighbor_of = FROM } modifier = { factor = 1.5 has_opinion = { target = FROM value > 25 } } modifier = { factor = 0.3 has_opinion = { target = FROM value < 0 } } modifier = { factor = 0.3 dsa_lg_backs_a_claimant = yes } modifier = { factor = 0.5 NOT = { OR = { AND = { OR = { has_government = democratic has_government = neutrality } FROM = { OR = { has_government = democratic has_government = neutrality } } } AND = { has_government = fascism FROM = { has_government = fascism } } AND = { has_government = communism FROM = { has_government = communism } } } } } modifier = { factor = 2 FROM = { has_country_flag = dsa_lg_recognised_abroad } } modifier = { factor = 0.3 has_country_flag = dsa_giant } modifier = { factor = 2 has_country_flag = dsa_agenda_restore FROM = { OR = { tag = FED tag = OHI } } } modifier = { factor = 0.3 has_country_flag = dsa_agenda_expand } }
+		dsa_lg_back_from = yes
+		FROM = { if = { limit = { is_ai = no } country_event = { id = dsa_long_game.15 days = 1 } } }
+	}
+}
+
+country_event = {
+	id = dsa_long_game.2
+	title = dsa_long_game.2.t
+	desc = dsa_long_game.2.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = dsa_long_game.2.a
+		ai_chance = { base = 40 }
+		set_country_flag = { flag = dsa_lg_place_declined value = 1 days = 730 }
+		log = "DSA-LOG [GetDateText] long game: [ROOT.GetTag] would not enter the nation of [FROM.GetTag]"
+		FROM = { if = { limit = { is_ai = no } country_event = { id = dsa_long_game.16 days = 1 } } }
+	}
+	option = {
+		name = dsa_long_game.2.b
+		trigger = { has_war = no is_subject = no FROM = { exists = yes has_war = no dsa_lg_claimant = yes } OR = { AND = { OR = { has_government = democratic has_government = neutrality } FROM = { OR = { has_government = democratic has_government = neutrality } } } AND = { has_government = fascism FROM = { has_government = fascism } } AND = { has_government = communism FROM = { has_government = communism } } } }
+		ai_chance = { base = 14 modifier = { factor = 2 is_in_faction_with = FROM } modifier = { factor = 1.6 OR = { has_country_flag = dsa_agenda_survive has_country_flag = dsa_agenda_join_bloc } } modifier = { factor = 1.5 has_country_flag = dsa_threatened } modifier = { factor = 1.5 FROM = { has_country_flag = dsa_lg_lawful_heir } } modifier = { factor = 0.3 OR = { dsa_tier_1 = yes dsa_tier_2 = yes } } modifier = { factor = 0.2 OR = { has_country_flag = dsa_giant has_country_flag = dsa_agenda_expand } } modifier = { factor = 2 OR = { has_country_flag = dsa_lg_one_house FROM = { has_country_flag = dsa_lg_one_house } } } }
+		log = "DSA-LOG [GetDateText] long game: [ROOT.GetTag] entered the nation of [FROM.GetTag]"
+		every_owned_state = { limit = { is_core_of = ROOT } add_core_of = FROM }
+		FROM = { save_event_target_as = dsa_the_federation dsa_federation_grows = yes }
+		every_country = { limit = { is_ai = no dsa_is_state_nation = yes NOT = { tag = ROOT } } country_event = { id = dsa_federation.3 } }
+		FROM = { annex_country = { target = ROOT transfer_troops = yes } }
+	}
+}
+
+country_event = {
+	id = dsa_long_game.3
+	title = dsa_long_game.3.t
+	desc = dsa_long_game.3.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { dsa_lg_claimant = yes has_war = no FROM = { exists = yes dsa_lg_claimant = yes } }
+	option = {
+		name = dsa_long_game.3.a
+		ai_chance = { base = 35 modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.7 } } }
+		log = "DSA-LOG [GetDateText] long game: [ROOT.GetTag] refused [FROM.GetTag] over its claim"
+		FROM = { country_event = { id = dsa_long_game.4 days = 1 } }
+	}
+	option = {
+		name = dsa_long_game.3.b
+		ai_chance = { base = 35 modifier = { factor = 2 check_variable = { dsa_lg_support > FROM.dsa_lg_support } } modifier = { factor = 0.5 check_variable = { dsa_lg_support < FROM.dsa_lg_support } } }
+		custom_effect_tooltip = dsa_long_game.3.b.tt
+		hidden_effect = { dsa_lg_count = yes FROM = { dsa_lg_count = yes } if = { limit = { check_variable = { dsa_lg_support > FROM.dsa_lg_support } } FROM = { save_event_target_as = dsa_lg_loser dsa_lg_lose_claim = yes country_event = { id = dsa_long_game.13 days = 1 } } ROOT = { add_stability = 0.05 add_political_power = 50 country_event = { id = dsa_long_game.12 days = 1 } } } else_if = { limit = { check_variable = { dsa_lg_support < FROM.dsa_lg_support } } ROOT = { save_event_target_as = dsa_lg_loser dsa_lg_lose_claim = yes country_event = { id = dsa_long_game.13 days = 1 } } FROM = { add_stability = 0.05 add_political_power = 50 country_event = { id = dsa_long_game.12 days = 1 } } } else = { log = "DSA-LOG [GetDateText] long game: the states were split over [ROOT.GetTag] and [FROM.GetTag]" country_event = { id = dsa_long_game.17 days = 1 } FROM = { country_event = { id = dsa_long_game.17 days = 1 } } } }
+		log = "DSA-LOG [GetDateText] long game: [ROOT.GetTag] and [FROM.GetTag] put their claims to the states"
+	}
+	option = {
+		name = dsa_long_game.3.c
+		ai_chance = { base = 10 modifier = { factor = 6 strength_ratio = { tag = FROM ratio < 0.5 } } modifier = { factor = 0 strength_ratio = { tag = FROM ratio > 0.9 } } }
+		log = "DSA-LOG [GetDateText] long game: [ROOT.GetTag] stepped down for [FROM.GetTag]"
+		ROOT = { save_event_target_as = dsa_lg_loser dsa_lg_lose_claim = yes country_event = { id = dsa_long_game.13 days = 1 } } FROM = { add_stability = 0.05 add_political_power = 50 country_event = { id = dsa_long_game.12 days = 1 } }
+		if = { limit = { NOT = { dsa_lg_claimant = yes } } dsa_lg_back_from = yes }
+	}
+}
+
+country_event = {
+	id = dsa_long_game.4
+	title = dsa_long_game.4.t
+	desc = dsa_long_game.4.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+	option = {
+		name = dsa_long_game.4.a
+		ai_chance = { base = 40 modifier = { factor = 0.4 has_country_flag = dsa_agenda_expand } }
+		add_stability = -0.03
+		add_war_support = -0.03
+		log = "DSA-LOG [GetDateText] long game: [ROOT.GetTag] let the claim of [FROM.GetTag] stand"
+	}
+	option = {
+		name = dsa_long_game.4.b
+		trigger = { has_war = no FROM = { exists = yes has_war = no dsa_lg_claimant = yes } NOT = { is_in_faction_with = FROM } }
+		ai_chance = { base = 35 modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.4 } } modifier = { factor = 0.2 strength_ratio = { tag = FROM ratio < 1 } } modifier = { factor = 0.4 has_war_support < 0.3 } }
+		set_country_flag = dsa_lg_union_war
+		FROM = { set_country_flag = dsa_lg_union_war }
+		log = "DSA-LOG [GetDateText] long game: [ROOT.GetTag] went to war with [FROM.GetTag] over the Union"
+		declare_war_on = { target = FROM type = topple_government }
+	}
+}
+
+country_event = {
+	id = dsa_long_game.5
+	title = dsa_long_game.5.t
+	desc = dsa_long_game.5.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { dsa_lg_claimant = yes }
+	option = {
+		name = dsa_long_game.5.a
+		ai_chance = { base = 50 modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 0.8 } } }
+		add_timed_idea = { idea = dsa_lg_standing_apart_spirit days = 1095 }
+		log = "DSA-LOG [GetDateText] long game: [ROOT.GetTag] stands apart from the Congress of [FROM.GetTag]"
+	}
+	option = {
+		name = dsa_long_game.5.b
+		ai_chance = { base = 30 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.5 } } }
+		log = "DSA-LOG [GetDateText] long game: [ROOT.GetTag] acknowledged the Congress of [FROM.GetTag]"
+		dsa_lg_lose_claim = yes
+		if = { limit = { NOT = { dsa_lg_claimant = yes } } dsa_lg_back_from = yes }
+	}
+}
+
+country_event = {
+	id = dsa_long_game.6
+	title = dsa_long_game.6.t
+	desc = dsa_long_game.6.d
+	picture = GFX_report_event_generic_train
+	is_triggered_only = yes
+	trigger = { has_war = no NOT = { has_country_flag = dsa_lg_demobilised } }
+	immediate = { set_country_flag = dsa_lg_demobilised }
+	option = {
+		name = dsa_long_game.6.a
+		ai_chance = { base = 50 modifier = { factor = 0.4 has_country_flag = dsa_agenda_expand } }
+		add_timed_idea = { idea = dsa_lg_men_home_spirit days = 730 }
+		add_war_support = -0.05
+		log = "DSA-LOG [GetDateText] long game: [ROOT.GetTag] sent the men home"
+		country_event = { id = dsa_long_game.21 days = 270 }
+	}
+	option = {
+		name = dsa_long_game.6.b
+		ai_chance = { base = 20 modifier = { factor = 3 has_country_flag = dsa_agenda_expand } modifier = { factor = 2 has_country_flag = dsa_threatened } }
+		add_timed_idea = { idea = dsa_lg_standing_army_spirit days = 730 }
+		log = "DSA-LOG [GetDateText] long game: [ROOT.GetTag] kept the men under arms"
+		country_event = { id = dsa_long_game.21 days = 270 }
+	}
+	option = {
+		name = dsa_long_game.6.c
+		trigger = { has_political_power > 99 }
+		ai_chance = { base = 60 }
+		add_political_power = -100
+		add_timed_idea = { idea = dsa_lg_place_for_every_man_spirit days = 730 }
+		dsa_strengthen_relief = yes
+		log = "DSA-LOG [GetDateText] long game: [ROOT.GetTag] found a place for every man"
+		country_event = { id = dsa_long_game.21 days = 270 }
+	}
+}
+
+country_event = {
+	id = dsa_long_game.7
+	title = dsa_long_game.7.t
+	desc = dsa_long_game.7.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	option = {
+		name = dsa_long_game.7.a
+		ai_chance = { base = 40 }
+		add_timed_idea = { idea = dsa_lg_slump_spirit days = 540 }
+		log = "DSA-LOG [GetDateText] long game: slump in [ROOT.GetTag], ridden out"
+	}
+	option = {
+		name = dsa_long_game.7.b
+		trigger = { has_political_power > 99 }
+		ai_chance = { base = 60 }
+		add_political_power = -100
+		add_timed_idea = { idea = dsa_lg_slump_spirit days = 150 }
+		log = "DSA-LOG [GetDateText] long game: slump in [ROOT.GetTag], bought out"
+	}
+	option = {
+		name = dsa_long_game.7.c
+		ai_chance = { base = 20 modifier = { factor = 3 OR = { has_country_flag = dsa_agenda_expand has_war = yes } } }
+		add_timed_idea = { idea = dsa_lg_war_orders_spirit days = 730 }
+		log = "DSA-LOG [GetDateText] long game: slump in [ROOT.GetTag], orders kept up"
+	}
+}
+
+country_event = {
+	id = dsa_long_game.8
+	title = dsa_long_game.8.t
+	desc = dsa_long_game.8.d
+	picture = GFX_report_event_generic_stock_traders
+	is_triggered_only = yes
+	option = {
+		name = dsa_long_game.8.a
+		ai_chance = { base = 50 }
+		random_owned_controlled_state = { limit = { is_core_of = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		log = "DSA-LOG [GetDateText] long game: boom in [ROOT.GetTag], put into plants"
+	}
+	option = {
+		name = dsa_long_game.8.b
+		ai_chance = { base = 25 }
+		add_stability = 0.05
+		dsa_strengthen_relief = yes
+		log = "DSA-LOG [GetDateText] long game: boom in [ROOT.GetTag], put into the counties"
+	}
+	option = {
+		name = dsa_long_game.8.c
+		ai_chance = { base = 25 }
+		add_tech_bonus = { name = dsa_lg_boom bonus = 0.5 uses = 2 category = industry }
+		log = "DSA-LOG [GetDateText] long game: boom in [ROOT.GetTag], put into research"
+	}
+}
+
+country_event = {
+	id = dsa_long_game.9
+	title = dsa_long_game.9.t
+	desc = dsa_long_game.9.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	trigger = { has_war = no NOT = { has_war_with = FROM } }
+	option = {
+		name = dsa_long_game.9.a
+		ai_chance = { base = 30 }
+		add_political_power = 25
+		add_stability = 0.01
+		log = "DSA-LOG [GetDateText] long game: [ROOT.GetTag] sent the mission from [FROM.GetTag] home"
+	}
+	option = {
+		name = dsa_long_game.9.b
+		ai_chance = { base = 25 modifier = { factor = 2 OR = { has_government = democratic has_government = neutrality } FROM = { has_government = democratic } } modifier = { factor = 0.5 has_opinion = { target = FROM value < 0 } } }
+		random_owned_controlled_state = { limit = { is_core_of = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		add_timed_idea = { idea = dsa_lg_foreign_credit_spirit days = 900 }
+		if = { limit = { FROM = { has_government = democratic } } add_popularity = { ideology = democratic popularity = 0.05 } } if = { limit = { FROM = { has_government = neutrality } } add_popularity = { ideology = neutrality popularity = 0.05 } } if = { limit = { FROM = { has_government = fascism } } add_popularity = { ideology = fascism popularity = 0.05 } } if = { limit = { FROM = { has_government = communism } } add_popularity = { ideology = communism popularity = 0.05 } }
+		log = "DSA-LOG [GetDateText] long game: [ROOT.GetTag] took credit from [FROM.GetTag]"
+	}
+	option = {
+		name = dsa_long_game.9.c
+		ai_chance = { base = 40 }
+		add_timed_idea = { idea = dsa_lg_foreign_treaty_spirit days = 730 }
+		add_opinion_modifier = { target = FROM modifier = dsa_lg_mission_op }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = dsa_lg_mission_op } }
+		log = "DSA-LOG [GetDateText] long game: [ROOT.GetTag] signed a trade treaty with [FROM.GetTag]"
+	}
+	option = {
+		name = dsa_long_game.9.e
+		trigger = { dsa_lg_claimant = yes NOT = { has_country_flag = dsa_lg_recognised_abroad } has_political_power > 99 }
+		ai_chance = { base = 80 }
+		add_political_power = -100
+		set_country_flag = dsa_lg_recognised_abroad
+		add_war_support = 0.05
+		custom_effect_tooltip = dsa_long_game.9.e.tt
+		log = "DSA-LOG [GetDateText] long game: [ROOT.GetTag] was recognised as the Union's heir by [FROM.GetTag]"
+	}
+}
+
+country_event = {
+	id = dsa_long_game.11
+	title = dsa_long_game.11.t
+	desc = dsa_long_game.11.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_long_game.11.a
+		ai_chance = { base = 1 }
+	}
+}
+
+country_event = {
+	id = dsa_long_game.12
+	title = dsa_long_game.12.t
+	desc = dsa_long_game.12.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_long_game.12.a
+		ai_chance = { base = 1 }
+	}
+}
+
+country_event = {
+	id = dsa_long_game.13
+	title = dsa_long_game.13.t
+	desc = dsa_long_game.13.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_long_game.13.a
+		ai_chance = { base = 1 }
+	}
+}
+
+country_event = {
+	id = dsa_long_game.14
+	title = dsa_long_game.14.t
+	desc = dsa_long_game.14.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_long_game.14.a
+		ai_chance = { base = 1 }
+	}
+}
+
+country_event = {
+	id = dsa_long_game.15
+	title = dsa_long_game.15.t
+	desc = dsa_long_game.15.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+	option = {
+		name = dsa_long_game.15.a
+		ai_chance = { base = 1 }
+	}
+}
+
+country_event = {
+	id = dsa_long_game.16
+	title = dsa_long_game.16.t
+	desc = dsa_long_game.16.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_long_game.16.a
+		ai_chance = { base = 1 }
+	}
+}
+
+country_event = {
+	id = dsa_long_game.17
+	title = dsa_long_game.17.t
+	desc = dsa_long_game.17.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_long_game.17.a
+		ai_chance = { base = 1 }
+	}
+}
+
+country_event = {
+	id = dsa_long_game.18
+	title = dsa_long_game.18.t
+	desc = dsa_long_game.18.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_long_game.18.a
+		ai_chance = { base = 1 }
+	}
+}
+
+country_event = {
+	id = dsa_long_game.20
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		FROM = { country_event = { id = dsa_long_game.9 days = 2 } }
+	}
+}
+
+country_event = {
+	id = dsa_long_game.21
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = { limit = { check_variable = { num_of_military_factories > num_of_civilian_factories } } country_event = { id = dsa_long_game.7 } } else = { country_event = { id = dsa_long_game.8 } }
+	}
+}
