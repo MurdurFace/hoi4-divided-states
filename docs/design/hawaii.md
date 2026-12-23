@@ -129,7 +129,41 @@ homestead act of 1921 ([HAW] 5). It would be slow, and the ali'i and the compani
   written the same way.
 - **Too many mouths** is answered by food, ships and passage home (section 3), on every road.
 
-## 6. On the map
+## 6. The Pacific Confederation
+
+Suggested by the same player: a restored kingdom should take up Kalākaua's Polynesian confederation, and reach far enough to
+matter in the war. The history was read from Wikipedia only ([confederation](https://en.wikipedia.org/wiki/Polynesian_confederation),
+[Bush](https://en.wikipedia.org/wiki/John_E._Bush_(Hawaii_politician)), [Laupepa](https://en.wikipedia.org/wiki/Malietoa_Laupepa),
+[Kaimiloa](https://en.wikipedia.org/wiki/Kaimiloa)) and needs a proper source before it is written into the game.
+
+**What happened.** The Hawaiian government resolved in 1880 to lead a confederation of Polynesia. In February 1887 Malietoa
+Laupepa of Samoa signed a deed of federation with Hawaii: an alliance, not fealty or annexation. The envoy, John E. Bush, was
+also told to approach Tonga and the Gilbert Islands. The kingdom's one warship, the *Kaimiloa*, followed him to Samoa.
+Germany objected, the coup of 1887 brought down the government behind the plan, and the mission was called home. The
+confederation was never established. New Zealand and Australia are not in any account read.
+
+**In the game** it follows the choice in section 5, once Hawaii can feed itself. Each step is harder than the last:
+
+| Step | Where (base game state) | Held in 1936 by | How |
+| --- | --- | --- | --- |
+| 1. The near islands | Midway 631, Johnston 630, Phoenix 642, Line Islands 727 | Hawaii, already its cores | Harbours and airfields |
+| 2. Samoa | American Samoa 1072; Western Samoa 726 | Samoa; New Zealand | Renew the deed of 1887. The first is a neighbour to invite, the second a quarrel with New Zealand |
+| 3. The wider ocean | Gilberts 639, Ellice 643, Fiji 636, Tahiti 641 | Britain; France | Buy, bargain, or take them while Europe is at war |
+| 4. New Zealand | 284, 723 and the rest | New Zealand | **Invented.** A partner in the confederation, or an enemy |
+
+- **The Modern Kingdom invites.** Islands that join keep their own government. After years of good terms they can vote to
+  become cores. New Zealand can join as an equal ally, if Britain is losing or gone. That is the peaceful way to real weight.
+- **The Crown Unbound conquers.** It gets war goals and claims, not cores: islands taken by force are occupied and resist.
+  Attacking New Zealand means war with Britain and its allies. The road is open, and it is meant to be a long shot.
+- **Australia** is a trading partner or an enemy, never a core. It is not Polynesian, and a kingdom of 370,000 that gained its
+  millions at a stroke would break the balance.
+- **Fighting by island hopping.** Hawaii's few recruits go furthest in small landings, so its military branch is marines,
+  transport, naval bombers and harbours. One division can decide an island. Each harbour taken extends the reach of the next.
+- **After deportations** (section 5) this is the only kind of war the kingdom can still fight. It is making do with less, not a
+  bonus: the recruits and dock workers it sent away are the ones the landings need.
+- **Who objects:** Japan holds the Marshalls and Carolines next door, so steps 2 and 3 lead towards it, as rival or patron.
+
+## 7. On the map
 
 The base game puts the eight main islands in one state (629) of five provinces. Read from the map file:
 
@@ -145,7 +179,7 @@ The base game puts the eight main islands in one state (629) of five provinces. 
 - **The breakaway** uses the secession system the mainland movements already have. It needs a tag of its own.
 - **Oahu keeps the ID 629** because base game content looks for it there, the raid on Pearl Harbor among it.
 
-## 7. Order of work
+## 8. Order of work
 
 1. **Research the gaps:** food and fuel in store in 1936, food grown on each island, population by island, and the facts of
    section 5. An independent check of the dossier's weakest claims.
@@ -153,7 +187,7 @@ The base game puts the eight main islands in one state (629) of five provinces. 
 3. **The engine:** the famine and the Stockpile, playable with the shared tree.
 4. **The five interests:** trust, power, their bonuses and penalties, the warning, the rising and who takes which side.
 5. **The focus tree:** a shared opening on the famine and the harbour, then a branch for each interest, then the Crown's two
-   roads. It replaces the "states only" setting in data/nations.toml.
+   roads and the confederation (section 6), with a military branch built on landings. It replaces the "states only" setting in data/nations.toml.
 6. **The neighbours:** harbour deals with California, Britain and Japan, through the triggers 1.1 builds ([world.md](world.md)).
 7. **Test:** observer runs, then a game by a player from Hawaii.
 
@@ -165,12 +199,15 @@ The base game puts the eight main islands in one state (629) of five provinces. 
 | A rising, by any interest | some, never all |
 | The garrison takes power | a minority |
 | At least three different governments in 1940 across five runs | the set |
+| A royalist Hawaii brings in Samoa | some |
+| Hawaii holds New Zealand | never, unless a player does it |
 | The AI never chooses the deportation branch of section 5 | all |
 
-## 8. Open
+## 9. Open
 
 - How long the garrison's window lasts. Starting value: a year, to be tuned.
 - The numbers in section 4: starting trust and power, and the size of each step.
+- Whether Tonga can be shown: the base game has no state named for it.
 - Whether **Land for the People** (section 5) is a road of its own.
 - Whether the outer islands wanted independence more than Oahu did. The plan assumes so; the dossier does not show it.
 - Readers from Hawaii for the text, above all on the kingdom and Native Hawaiian politics.
