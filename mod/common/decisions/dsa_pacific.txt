@@ -153,6 +153,85 @@ dsa_aba_faith_and_credit_category = {
 	}
 }
 
+dsa_skw_harvest_category = {
+	dsa_skw_lend_the_seed = {
+		icon = generic_consumer_goods
+		allowed = { original_tag = SKW }
+		visible = {
+			date > 1937.10.1 NOT = { has_country_flag = dsa_skw_seed_lent }
+		}
+		cost = 40
+		fire_only_once = no
+		days_re_enable = 330
+		complete_effect = {
+			set_country_flag = dsa_skw_seed_lent
+			log = "DSA-LOG [GetDateText] world [ROOT.GetTag] skw_lend_the_seed"
+		}
+		ai_will_do = {
+			base = 3
+		}
+	}
+	dsa_skw_a_membership_drive = {
+		icon = generic_political_rally
+		allowed = { original_tag = SKW }
+		visible = {
+			NOT = { has_government = fascism }
+		}
+		available = {
+			check_variable = { dsa_skw_members < 95 }
+		}
+		cost = 60
+		fire_only_once = no
+		days_re_enable = 270
+		complete_effect = {
+			dsa_skw_members_up = yes
+			log = "DSA-LOG [GetDateText] world [ROOT.GetTag] skw_a_membership_drive"
+		}
+		ai_will_do = {
+			base = 4
+		}
+	}
+	dsa_skw_keep_the_sheriff_home = {
+		icon = generic_protection
+		allowed = { original_tag = SKW }
+		visible = {
+			NOT = { has_idea = dsa_skw_farm_security_spirit } NOT = { has_government = fascism }
+		}
+		cost = 35
+		fire_only_once = no
+		days_re_enable = 540
+		complete_effect = {
+			add_timed_idea = { idea = dsa_skw_no_foreclosures_spirit days = 365 }
+			dsa_skw_members_up = yes
+			log = "DSA-LOG [GetDateText] world [ROOT.GetTag] skw_keep_the_sheriff_home"
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 3 OR = { has_idea = dsa_skw_harvest_black_spirit has_idea = dsa_skw_harvest_poor_spirit } }
+		}
+	}
+	dsa_skw_let_them_collect = {
+		icon = generic_confiscation
+		allowed = { original_tag = SKW }
+		visible = {
+			NOT = { has_idea = dsa_skw_farm_security_spirit } NOT = { has_idea = dsa_skw_no_foreclosures_spirit }
+		}
+		cost = 0
+		fire_only_once = no
+		days_re_enable = 365
+		complete_effect = {
+			add_political_power = 60
+			add_stability = -0.04
+			dsa_skw_members_down = yes
+			dsa_skw_members_down = yes
+			log = "DSA-LOG [GetDateText] world [ROOT.GetTag] skw_let_them_collect"
+		}
+		ai_will_do = {
+			base = 0
+		}
+	}
+}
+
 dsa_ca_confederation_category = {
 	dsa_ca_ask_for_a_loan = {
 		icon = generic_fundraising

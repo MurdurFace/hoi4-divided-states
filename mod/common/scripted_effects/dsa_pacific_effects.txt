@@ -118,6 +118,137 @@ dsa_aba_drop_the_bill = {
 	}
 }
 
+dsa_skw_members_up = {
+	custom_effect_tooltip = dsa_skw_tt_members_up
+	hidden_effect = {
+		add_to_variable = { dsa_skw_members = 8 }
+		dsa_skw_settle_members = yes
+	}
+}
+
+dsa_skw_members_down = {
+	custom_effect_tooltip = dsa_skw_tt_members_down
+	hidden_effect = {
+		subtract_from_variable = { dsa_skw_members = 10 }
+		dsa_skw_settle_members = yes
+	}
+}
+
+dsa_skw_care_up = {
+	custom_effect_tooltip = dsa_skw_tt_care
+	hidden_effect = { add_to_variable = { dsa_skw_care = 1 } }
+}
+
+dsa_skw_market_up = {
+	custom_effect_tooltip = dsa_skw_tt_market
+	hidden_effect = { add_to_variable = { dsa_skw_markets = 1 } }
+}
+
+dsa_skw_settle_members = {
+	clamp_variable = { var = dsa_skw_members min = 0 max = 100 }
+	if = {
+		limit = { check_variable = { dsa_skw_members > 74.9 } }
+		if = {
+			limit = { NOT = { has_idea = dsa_skw_members_3_spirit } }
+			if = { limit = { has_idea = dsa_skw_members_1_spirit } remove_ideas = dsa_skw_members_1_spirit }
+			if = { limit = { has_idea = dsa_skw_members_2_spirit } remove_ideas = dsa_skw_members_2_spirit }
+			add_ideas = dsa_skw_members_3_spirit
+		}
+	}
+	else_if = {
+		limit = { check_variable = { dsa_skw_members > 54.9 } }
+		if = {
+			limit = { NOT = { has_idea = dsa_skw_members_2_spirit } }
+			if = { limit = { has_idea = dsa_skw_members_1_spirit } remove_ideas = dsa_skw_members_1_spirit }
+			if = { limit = { has_idea = dsa_skw_members_3_spirit } remove_ideas = dsa_skw_members_3_spirit }
+			add_ideas = dsa_skw_members_2_spirit
+		}
+	}
+	else_if = {
+		limit = { check_variable = { dsa_skw_members > 34.9 } }
+		if = {
+			limit = { NOT = { has_idea = dsa_skw_members_1_spirit } }
+			if = { limit = { has_idea = dsa_skw_members_2_spirit } remove_ideas = dsa_skw_members_2_spirit }
+			if = { limit = { has_idea = dsa_skw_members_3_spirit } remove_ideas = dsa_skw_members_3_spirit }
+			add_ideas = dsa_skw_members_1_spirit
+		}
+	}
+	else = {
+		if = { limit = { has_idea = dsa_skw_members_1_spirit } remove_ideas = dsa_skw_members_1_spirit }
+		if = { limit = { has_idea = dsa_skw_members_2_spirit } remove_ideas = dsa_skw_members_2_spirit }
+		if = { limit = { has_idea = dsa_skw_members_3_spirit } remove_ideas = dsa_skw_members_3_spirit }
+	}
+}
+
+dsa_skw_clear_the_harvest = {
+	if = { limit = { has_idea = dsa_skw_the_dust_spirit } remove_ideas = dsa_skw_the_dust_spirit }
+	if = { limit = { has_idea = dsa_skw_harvest_black_spirit } remove_ideas = dsa_skw_harvest_black_spirit }
+	if = { limit = { has_idea = dsa_skw_harvest_poor_spirit } remove_ideas = dsa_skw_harvest_poor_spirit }
+	if = { limit = { has_idea = dsa_skw_harvest_fair_spirit } remove_ideas = dsa_skw_harvest_fair_spirit }
+	if = { limit = { has_idea = dsa_skw_harvest_good_spirit } remove_ideas = dsa_skw_harvest_good_spirit }
+	if = { limit = { has_idea = dsa_skw_harvest_bumper_spirit } remove_ideas = dsa_skw_harvest_bumper_spirit }
+}
+
+dsa_skw_harvest = {
+	# What the sky does. The years to 1939 follow the record; after that the middle is fair, and it can go either way.
+	if = { limit = { date < 1937.1.1 } set_variable = { dsa_skw_crop = 1 } }
+	else_if = { limit = { date < 1938.1.1 } set_variable = { dsa_skw_crop = -5 } }
+	else_if = { limit = { date < 1939.1.1 } set_variable = { dsa_skw_crop = 1 } }
+	else = { set_variable = { dsa_skw_crop = 2.25 } }
+	if = {
+		limit = { date > 1938.1.1 }
+		random_list = {
+			25 = { add_to_variable = { dsa_skw_crop = 0.75 } }
+			50 = { }
+			25 = { subtract_from_variable = { dsa_skw_crop = 0.75 } }
+		}
+		# Rust, unless the seed laboratory has bred it out.
+		random = {
+			chance = 15
+			if = { limit = { NOT = { has_country_flag = dsa_skw_rust_beaten } } subtract_from_variable = { dsa_skw_crop = 1 } }
+		}
+	}
+	# What people do.
+	set_temp_variable = { dsa_skw_kept = dsa_skw_care }
+	multiply_temp_variable = { dsa_skw_kept = 0.5 }
+	add_to_variable = { dsa_skw_crop = dsa_skw_kept }
+	if = {
+		limit = { has_country_flag = dsa_skw_seed_lent }
+		add_to_variable = { dsa_skw_crop = 0.5 }
+		clr_country_flag = dsa_skw_seed_lent
+	}
+	# The first crop was sown before anybody did anything about it.
+	if = { limit = { date < 1937.1.1 } set_variable = { dsa_skw_crop = 1 } }
+	# What it fetches.
+	if = { limit = { check_variable = { dsa_skw_crop > 2.7 } check_variable = { dsa_skw_markets < 2 } } subtract_from_variable = { dsa_skw_crop = 1 } }
+	dsa_skw_clear_the_harvest = yes
+	if = {
+		limit = { check_variable = { dsa_skw_crop < 0.75 } }
+		add_ideas = dsa_skw_harvest_black_spirit
+		if = { limit = { date < 1938.1.1 } country_event = { id = dsa_skw.31 days = 5 } }
+		else = { country_event = { id = dsa_skw.35 days = 5 } }
+	}
+	else_if = {
+		limit = { check_variable = { dsa_skw_crop < 1.75 } }
+		add_ideas = dsa_skw_harvest_poor_spirit
+		country_event = { id = dsa_skw.30 days = 5 }
+	}
+	else_if = {
+		limit = { check_variable = { dsa_skw_crop < 2.75 } }
+		add_ideas = dsa_skw_harvest_fair_spirit
+		country_event = { id = dsa_skw.32 days = 5 }
+	}
+	else_if = {
+		limit = { check_variable = { dsa_skw_crop < 3.75 } }
+		add_ideas = dsa_skw_harvest_good_spirit
+		country_event = { id = dsa_skw.33 days = 5 }
+	}
+	else = {
+		add_ideas = dsa_skw_harvest_bumper_spirit
+		country_event = { id = dsa_skw.34 days = 5 }
+	}
+}
+
 dsa_ca_raise_standing = {
 	custom_effect_tooltip = dsa_ca_tt_standing_up
 	hidden_effect = {
