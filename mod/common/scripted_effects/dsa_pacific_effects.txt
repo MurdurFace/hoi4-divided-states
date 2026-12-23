@@ -11,6 +11,73 @@ dsa_find_voices = {
 	else = { 371 = { controller = { if = { limit = { dsa_is_state_nation = yes } save_global_event_target_as = dsa_gulf_voice } } } }
 }
 
+dsa_nfl_raise_solvency = {
+	custom_effect_tooltip = dsa_nfl_tt_solvency_up
+	hidden_effect = { add_to_variable = { dsa_nfl_solvency = 10 } clamp_variable = { var = dsa_nfl_solvency min = 0 max = 100 } }
+}
+
+dsa_nfl_lower_solvency = {
+	custom_effect_tooltip = dsa_nfl_tt_solvency_down
+	hidden_effect = { subtract_from_variable = { dsa_nfl_solvency = 10 } clamp_variable = { var = dsa_nfl_solvency min = 0 max = 100 } }
+}
+
+dsa_nfl_raise_consent = {
+	custom_effect_tooltip = dsa_nfl_tt_consent_up
+	hidden_effect = { add_to_variable = { dsa_nfl_consent = 10 } clamp_variable = { var = dsa_nfl_consent min = 0 max = 100 } }
+}
+
+dsa_nfl_lower_consent = {
+	custom_effect_tooltip = dsa_nfl_tt_consent_down
+	hidden_effect = { subtract_from_variable = { dsa_nfl_consent = 10 } clamp_variable = { var = dsa_nfl_consent min = 0 max = 100 } }
+}
+
+dsa_nfl_raise_the_regiment = {
+	if = {
+		limit = { NOT = { has_template = "Newfoundland Regiment" } }
+		division_template = { name = "Newfoundland Regiment" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } infantry = { x = 1 y = 2 } } }
+	}
+	capital_scope = {
+		if = {
+			limit = { is_controlled_by = PREV }
+			create_unit = { division = "name = \"Newfoundland Regiment\" division_template = \"Newfoundland Regiment\" start_experience_factor = 0.2 start_equipment_factor = 0.4" owner = PREV }
+		}
+	}
+}
+
+dsa_nfl_become_self_governing = {
+	if = {
+		limit = { is_subject_of = ENG }
+		ENG = { set_autonomy = { target = PREV autonomy_state = autonomy_free } }
+	}
+	if = { limit = { has_idea = dsa_nfl_commission_spirit } remove_ideas = dsa_nfl_commission_spirit }
+	if = { limit = { has_idea = dsa_nfl_grant_in_aid_spirit } remove_ideas = dsa_nfl_grant_in_aid_spirit }
+	if = {
+		limit = { NOT = { has_government = democratic } }
+		set_politics = { ruling_party = democratic elections_allowed = yes }
+		dsa_promote_real_leader = yes
+	}
+	add_ideas = dsa_nfl_dominion_restored_spirit
+	if = { limit = { has_country_flag = dsa_nfl_chose_boston } add_ideas = dsa_nfl_economic_union_spirit }
+	set_country_flag = dsa_nfl_dominion_restored
+}
+
+dsa_nfl_become_canadian = {
+	if = {
+		limit = { is_subject_of = ENG }
+		ENG = { set_autonomy = { target = PREV autonomy_state = autonomy_free } }
+	}
+	CAN = { set_autonomy = { target = PREV autonomy_state = autonomy_dsa_province } }
+	if = { limit = { has_idea = dsa_nfl_commission_spirit } remove_ideas = dsa_nfl_commission_spirit }
+	if = { limit = { has_idea = dsa_nfl_grant_in_aid_spirit } remove_ideas = dsa_nfl_grant_in_aid_spirit }
+	if = {
+		limit = { NOT = { has_government = democratic } }
+		set_politics = { ruling_party = democratic elections_allowed = yes }
+		dsa_promote_real_leader = yes
+	}
+	add_ideas = dsa_nfl_tenth_province_spirit
+	set_country_flag = dsa_nfl_joined_canada
+}
+
 dsa_nvs_hold_threat = {
 	clamp_variable = { var = dsa_nvs_threat min = 0 max = 100 }
 	if = { limit = { check_variable = { dsa_nvs_threat > dsa_nvs_ceiling } } set_variable = { dsa_nvs_threat = dsa_nvs_ceiling } }
