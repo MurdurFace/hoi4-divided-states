@@ -2,12 +2,14 @@
 
 Paste the newest entry into the Workshop change notes box when uploading.
 
-## 1.1.0 (draft) - the Pacific
+## 1.1.0 - the Pacific
+
+Tested in AI-only games to 1945. Still not tested in multiplayer. Finish a game you have running before you update.
 
 - Japan, the Philippines and China now live in a world without America. Each opens with the news, and has decisions of its own.
 - Japan can buy oil from whoever holds California's coast, cotton from the Gulf and silk credit from New York, press the
-  Dutch, or try to limit the Pacific fleet. Its war in the south no longer comes on a fixed date. It depends on Europe and on
-  how much oil Japan can still buy.
+  Dutch, or try to limit the Pacific fleet. Its war in the south no longer comes on a fixed date, and may not come at all. It
+  depends on Europe and on how much oil Japan can still buy.
 - The Philippines must pay the Scouts, find a buyer for the harvest, and choose between London, California and Tokyo.
 - China has silver to sell and must choose a patron: Moscow, London, Berlin or nobody. It can also ask the American states to
   end exclusion.
@@ -15,6 +17,11 @@ Paste the newest entry into the Workshop change notes box when uploading.
 - Five new movements ask the states for rights: Black self-determination, Mexican American rights, Native sovereignty,
   Pacific labor and exclusion, and the boycott of Nazi Germany. Each demand names the people who make it.
 - A state that joins the boycott of Nazi Germany can no longer trade or ally with it.
+- Refusing a demand for rights costs stability for a year, not for good.
+- Washington, D.C. starts with 5 battalions, not 12. It had a bigger army than Maryland.
+- Washington and Ohio talk about merging their Unions only when both are at peace.
+- Raise a Regiment needs a capital you still hold.
+- The mod now replaces the base game's focus plans for AI Japan, so it will clash with other mods that change them.
 
 ## 1.0.1 - what the first players asked for
 
