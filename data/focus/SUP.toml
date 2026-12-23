@@ -1,0 +1,594 @@
+# The Superior focus tree: the State of Superior, asked for in 1858 and caused by Lansing.
+# Design, sources and choices: docs/design/breakaways_1_7.md. The format is described at the top of data/focus/TEX.toml.
+# x only orders the focuses; tools/focus_layout.py places them.
+
+[tree]
+layout = "stacked"
+id = "dsa_sup_tree"
+tag = "SUP"
+initial = "dsa_sup_minutes_of_1858"
+hide = []
+
+[[include]]
+root = "dsa_the_great_collapse"
+dx = 100
+
+[[include]]
+root = "dsa_the_guard_answers_to_the_state"
+dx = 140
+
+[opinion]
+dsa_sup_wholesale_op = 10
+dsa_sup_ore_docks_op = 10
+dsa_sup_forest_op = 10
+dsa_sup_soo_op = 15
+
+[loc]
+dsa_tt_sup_recognition = "Our old capital is asked to recognize us. If it signs, it §Ydrops its claim§! and we have a non-aggression pact."
+dsa_tt_sup_home = "Our old capital is asked to take us back with §Yhome rule§!. If it accepts, §Rour country ends§!."
+dsa_tt_sup_league = "The leader of a neighboring league is asked for a seat. It may refuse."
+
+# ---- The convention ----
+
+[[focus]]
+id = "dsa_sup_minutes_of_1858"
+name = "The Minutes of 1858"
+desc = "The convention at Ontonagon in 1858 asked for a state on Lake Superior and was told to wait. The clerk reads its minutes aloud, and the new convention adopts them as its own."
+icon = "GFX_goal_generic_national_unity"
+x = 0
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 50
+add_stability = 0.03
+"""
+
+# ---- A state like any other ----
+
+[[focus]]
+id = "dsa_sup_a_state_like_any_other"
+name = "A State Like Any Other"
+desc = "A governor, two houses and a supreme court, on the model of the state we left. Dull government is what the north was never given."
+icon = "GFX_focus_CHL_endorse_the_constitution"
+x = 0
+y = 1
+requires = ["dsa_sup_minutes_of_1858"]
+exclusive = ["dsa_sup_the_cooperative_road", "dsa_sup_the_managers_council"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 12
+reward = """
+add_stability = 0.05
+dsa_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_sup_capital_at_marquette"
+name = "The Capital at Marquette"
+desc = "Houghton has the college, the Soo has the locks, and Ironwood has the grievance. Marquette has the courthouse and the railroad, and nobody hates it enough to stop it."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 0
+y = 2
+requires = ["dsa_sup_a_state_like_any_other"]
+filters = ["POLITICAL", "INDUSTRY"]
+ai = 10
+reward = """
+if = {
+	limit = { 1090 = { is_owned_and_controlled_by = ROOT } }
+	1090 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_sup_county_boards_vote"
+name = "The County Boards Vote"
+desc = "Fifteen northern counties never agreed on anything but Lansing. Each board votes on the constitution separately, and the count is published by township."
+icon = "GFX_focus_generic_election"
+x = 2
+y = 2
+requires = ["dsa_sup_a_state_like_any_other"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_popularity = { ideology = democratic popularity = 0.05 }
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_sup_ore_tax"
+name = "A Tax on Every Ton"
+desc = "The ore left and the money left with it. A tax by the ton, paid at the dock, keeps a share of the hill in the county that dug it."
+icon = "GFX_goal_generic_consumer_goods"
+x = 0
+y = 3
+requires = ["dsa_sup_capital_at_marquette", "dsa_sup_county_boards_vote"]
+filters = ["POLITICAL", "INDUSTRY"]
+ai = 10
+reward = """
+add_ideas = dsa_sup_ton_tax_spirit
+"""
+
+[[focus]]
+id = "dsa_sup_the_state_of_superior"
+name = "The State of Superior"
+desc = "Eighty years late, give or take, the state has a seal, a budget and a snowplow in every county. The schoolbooks will need a new map."
+icon = "GFX_goal_generic_political_pressure"
+x = 0
+y = 4
+requires = ["dsa_sup_ore_tax"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 10
+reward = """
+if = { limit = { has_idea = dsa_newly_independent_spirit } remove_ideas = dsa_newly_independent_spirit }
+add_ideas = dsa_sup_state_of_superior_spirit
+add_stability = 0.05
+"""
+
+# ---- The co-operative road ----
+
+[[focus]]
+id = "dsa_sup_the_cooperative_road"
+name = "The Co-operative Road"
+desc = "The Finnish towns of the north have run their own stores, creameries and halls for twenty years. The convention asks them to show the rest of the country how it is done."
+icon = "GFX_focus_FIN_finnish_federation_of_trade_unions"
+x = 2
+y = 1
+requires = ["dsa_sup_minutes_of_1858"]
+exclusive = ["dsa_sup_a_state_like_any_other", "dsa_sup_the_managers_council"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 9
+reward = """
+dsa_strengthen_relief = yes
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_sup_stores_from_superior"
+name = "The Wholesale at Superior"
+desc = "Nineteen co-operative stores founded a wholesale house in the city of Superior in 1917, with its own coffee and its own bookkeepers. Its trucks now cross a border, and nobody stops them."
+icon = "GFX_goal_generic_trade"
+x = 4
+y = 2
+requires = ["dsa_sup_the_cooperative_road"]
+filters = ["INDUSTRY", "POLITICAL"]
+ai = 10
+reward = """
+every_neighbor_country = { add_opinion_modifier = { target = ROOT modifier = dsa_sup_wholesale_op } }
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_sup_halls_open_to_all"
+name = "Halls Open to All"
+desc = "Temperance halls, church halls and workers' halls stood on the same street and did not speak. The co-operative board pays the heating bill for any hall that opens its door to the others."
+icon = "GFX_goal_generic_improve_relations"
+x = 6
+y = 2
+requires = ["dsa_sup_the_cooperative_road"]
+filters = ["STABILITY", "POLITICAL"]
+ai = 10
+reward = """
+add_stability = 0.05
+add_popularity = { ideology = democratic popularity = 0.05 }
+"""
+
+[[focus]]
+id = "dsa_sup_mines_in_common"
+name = "A Shaft Held in Common"
+desc = "A closed shaft is worth little to its owners and everything to its town. The state buys the first of them at the tax valuation and leases it to the men who worked it."
+icon = "GFX_focus_generic_self_management"
+x = 2
+y = 3
+requires = ["dsa_sup_stores_from_superior", "dsa_sup_halls_open_to_all"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+if = {
+	limit = { 1090 = { is_owned_and_controlled_by = ROOT } }
+	1090 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_sup_the_cooperative_commonwealth"
+name = "The Co-operative Commonwealth"
+desc = "One member, one vote, in the store, in the shaft and in the capitol. It is slow, it is argued over in three languages, and it does not close in winter."
+icon = "GFX_focus_generic_self_management"
+x = 2
+y = 4
+requires = ["dsa_sup_mines_in_common"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 10
+reward = """
+if = { limit = { has_idea = dsa_newly_independent_spirit } remove_ideas = dsa_newly_independent_spirit }
+add_ideas = dsa_sup_commonwealth_spirit
+"""
+
+# ---- The mine managers ----
+
+[[focus]]
+id = "dsa_sup_the_managers_council"
+name = "The Managers' Council"
+desc = "The mining companies kept the streets, the houses and the doctors of the copper towns before there was a state to do it. They offer to do it again, and they do not offer to be voted out."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 4
+y = 1
+requires = ["dsa_sup_minutes_of_1858"]
+exclusive = ["dsa_sup_a_state_like_any_other", "dsa_sup_the_cooperative_road"]
+filters = ["POLITICAL", "INDUSTRY"]
+ai = 2
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.15 }
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_sup_company_houses"
+name = "Company Houses"
+desc = "Rent comes out of the pay envelope, and so do the doctor and the coal. The books balance, and a man who quarrels with the foreman loses his roof."
+icon = "GFX_focus_generic_low_cost_housing"
+x = 8
+y = 2
+requires = ["dsa_sup_the_managers_council"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+dsa_strengthen_works = yes
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_sup_a_council_government"
+name = "Government by the Council"
+desc = "The convention is thanked and sent home. The council meets in the office at Calumet, and its minutes are not published."
+icon = "GFX_goal_generic_neutrality_focus"
+x = 4
+y = 3
+requires = ["dsa_sup_company_houses"]
+filters = ["POLITICAL"]
+available = """
+OR = {
+	has_government = neutrality
+	neutrality > 0.30
+}
+"""
+ai = 4
+reward = """
+create_country_leader = { name = "The Council of Mine Managers" desc = "" picture = "gfx/leaders/USA/Portrait_USA_Generic_2.dds" ideology = oligarchism traits = { } }
+set_politics = { ruling_party = neutrality elections_allowed = no }
+add_ideas = dsa_sup_company_state_spirit
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_sup_the_council_and_the_union"
+name = "The Council Meets the Union"
+desc = "In 1913 the companies of the copper country waited nine months and broke the union, and the towns never forgave them. The council can wait again, or it can open the door."
+icon = "GFX_focus_NOR_a_resurgent_labor_movement"
+x = 4
+y = 4
+requires = ["dsa_sup_a_council_government"]
+filters = ["STABILITY", "POLITICAL"]
+ai = 8
+reward = """
+if = {
+	limit = { has_idea = dsa_sup_company_state_spirit }
+	swap_ideas = { remove_idea = dsa_sup_company_state_spirit add_idea = dsa_sup_company_state_unions_spirit }
+}
+if = { limit = { has_idea = dsa_newly_independent_spirit } remove_ideas = dsa_newly_independent_spirit }
+"""
+
+# ---- The north remembers ----
+
+[[focus]]
+id = "dsa_sup_italian_hall"
+name = "Remember Italian Hall"
+desc = "On Christmas Eve 1913 somebody shouted fire at a strikers' party in Calumet. There was no fire, and more than seventy people died on the stairs, most of them children. The state gives the day a name and the families a stone."
+icon = "GFX_focus_generic_workers"
+x = 6
+y = 1
+requires = ["dsa_sup_minutes_of_1858"]
+filters = ["STABILITY"]
+ai = 10
+reward = """
+add_stability = 0.05
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_sup_college_at_houghton"
+name = "The College at Houghton"
+desc = "The mining college sent engineers to every continent and had few jobs for them at home. It opens its laboratories to a country that needs all of them."
+icon = "GFX_focus_ARG_universidad_de_buenos_aires"
+x = 10
+y = 2
+requires = ["dsa_sup_italian_hall"]
+filters = ["RESEARCH"]
+ai = 10
+reward = """
+add_tech_bonus = { name = dsa_sup_college_at_houghton bonus = 1.0 uses = 1 category = industry }
+"""
+
+[[focus]]
+id = "dsa_sup_winter_roads"
+name = "Plow the Winter Roads"
+desc = "Two hundred inches of snow is weather, not a disaster, if the plows are paid for. The highway crews get trucks, and the school buses run in January."
+icon = "GFX_focus_generic_road_investment"
+x = 6
+y = 3
+requires = ["dsa_sup_college_at_houghton"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 10
+reward = """
+if = {
+	limit = { 1090 = { is_owned_and_controlled_by = ROOT } }
+	1090 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+if = { limit = { has_idea = dsa_sup_long_winter_spirit } remove_ideas = dsa_sup_long_winter_spirit }
+dsa_strengthen_standing = yes
+"""
+
+[[focus]]
+id = "dsa_sup_ski_companies"
+name = "The Ski Companies"
+desc = "Men who ski to work can ski to a border. The Guard forms companies that need no road and mind no blizzard."
+icon = "GFX_goal_generic_army_doctrines"
+x = 6
+y = 4
+requires = ["dsa_sup_winter_roads"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = """
+army_experience = 15
+add_ideas = dsa_sup_ski_companies_spirit
+"""
+
+# ---- Iron, copper and timber ----
+
+[[focus]]
+id = "dsa_sup_taking_the_hill"
+name = "What Is Left in the Hill"
+desc = "The copper mines raised 266 million pounds in 1916 and very little since. The new state surveys what is left, what it would cost and who would buy it."
+icon = "GFX_focus_CONGO_bakwanga_mine"
+x = 2
+y = 0
+cost = 5
+filters = ["INDUSTRY"]
+ai = 20
+reward = """
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_sup_keweenaw_reopens"
+name = "The Keweenaw Pumps"
+desc = "Let the pumps stop and the lake has the mine for good. The state pays for the pumping until the price of copper comes back."
+icon = "GFX_goal_generic_production"
+x = 8
+y = 1
+requires = ["dsa_sup_taking_the_hill"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+if = { limit = { has_idea = dsa_sup_dead_shafts_spirit } remove_ideas = dsa_sup_dead_shafts_spirit }
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_sup_gogebic_range"
+name = "One Range, One Border"
+desc = "The Gogebic Range runs under the Montreal River without noticing it. The mines on our side deepen their shafts, and the ones across the river send their ore to our docks."
+icon = "GFX_focus_CONGO_bakwanga_mine"
+x = 10
+y = 1
+requires = ["dsa_sup_taking_the_hill"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+if = {
+	limit = { 1090 = { is_owned_and_controlled_by = ROOT } }
+	1090 = { add_resource = { type = steel amount = 4 } }
+}
+if = {
+	limit = { 1188 = { is_owned_and_controlled_by = ROOT } }
+	1188 = { add_resource = { type = steel amount = 4 } }
+}
+"""
+
+[[focus]]
+id = "dsa_sup_ore_docks"
+name = "The Ore Docks"
+desc = "Marquette and Escanaba load a freighter in hours from timber and steel piers as long as a street. New chutes, new cranes, and the harbor kept open two weeks longer."
+icon = "GFX_focus_generic_railroad"
+x = 12
+y = 2
+requires = ["dsa_sup_keweenaw_reopens", "dsa_sup_gogebic_range"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+if = {
+	limit = { 1090 = { is_owned_and_controlled_by = ROOT } }
+	1090 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+every_neighbor_country = { add_opinion_modifier = { target = ROOT modifier = dsa_sup_ore_docks_op } }
+"""
+
+[[focus]]
+id = "dsa_sup_a_furnace_of_our_own"
+name = "A Furnace of Our Own"
+desc = "For eighty years the ore went down the lake and came back as rails with a price on them. One furnace will not frighten Gary, but it will be ours."
+icon = "GFX_focus_IRQ_found_the_state_company_for_iron_and_steel"
+x = 8
+y = 3
+requires = ["dsa_sup_ore_docks"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+if = {
+	limit = { 1090 = { is_owned_and_controlled_by = ROOT } }
+	1090 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_sup_cutover_farms"
+name = "The Cutover"
+desc = "The lumber companies sold the stumps as farms, and families broke their backs on them. The state buys back the worst land, pays fairly and plants trees."
+icon = "GFX_focus_generic_farmland"
+x = 12
+y = 1
+requires = ["dsa_sup_taking_the_hill"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 10
+reward = """
+dsa_strengthen_farms = yes
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_sup_the_menominee_forest"
+name = "The Menominee Forest"
+desc = "The Menominee cut their forest by the tree, not by the section, and it still stands; they went to court in 1934 over how outsiders had managed it. The state signs with them as a neighbor and asks their foresters to teach."
+icon = "GFX_focus_generic_treaty"
+x = 14
+y = 2
+requires = ["dsa_sup_cutover_farms"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 10
+reward = """
+add_political_power = 50
+every_neighbor_country = { add_opinion_modifier = { target = ROOT modifier = dsa_sup_forest_op } }
+"""
+
+# ---- Lansing, Madison and the lake ----
+
+[[focus]]
+id = "dsa_sup_letters_across_the_straits"
+name = "Letters Across the Straits"
+desc = "The ferries across the Straits are the only road to Lansing. A letter goes with every boat, polite, numbered and copied to the newspapers."
+icon = "GFX_goal_generic_improve_relations"
+x = 4
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 25
+dsa_strengthen_standing = yes
+"""
+
+[[focus]]
+id = "dsa_sup_recognition"
+name = "A Line at the Straits"
+desc = "The convention offers a treaty: our share of the debt, free passage for the ferries, and an end to the argument. It takes two signatures."
+icon = "GFX_focus_generic_treaty"
+x = 14
+y = 1
+requires = ["dsa_sup_letters_across_the_straits"]
+exclusive = ["dsa_sup_terms_of_return"]
+filters = ["POLITICAL"]
+available = """
+OR = {
+	MCH = { exists = yes has_country_flag = dsa_sec_superior_lost NOT = { has_war_with = ROOT } }
+	WSC = { exists = yes has_country_flag = dsa_sec_superior_lost NOT = { has_war_with = ROOT } }
+}
+"""
+ai = 15
+reward = """
+if = {
+	limit = { MCH = { exists = yes has_country_flag = dsa_sec_superior_lost NOT = { has_war_with = ROOT } } }
+	MCH = { country_event = { id = dsa_breakaway.1 days = 1 } }
+}
+if = {
+	limit = { WSC = { exists = yes has_country_flag = dsa_sec_superior_lost NOT = { has_war_with = ROOT } } }
+	WSC = { country_event = { id = dsa_breakaway.1 days = 1 } }
+}
+custom_effect_tooltip = dsa_tt_sup_recognition
+"""
+
+[[focus]]
+id = "dsa_sup_terms_of_return"
+name = "The Terms of Return"
+desc = "Independence is a cold house with a small stove. If they will promise home rule, a road and a bridge survey, the north will come back, and it will bring the minutes."
+icon = "GFX_focus_generic_conference"
+x = 16
+y = 1
+requires = ["dsa_sup_letters_across_the_straits"]
+exclusive = ["dsa_sup_recognition"]
+filters = ["POLITICAL"]
+available = """
+has_war = no
+OR = {
+	MCH = { exists = yes has_country_flag = dsa_sec_superior_lost NOT = { has_war_with = ROOT } has_war = no }
+	WSC = { exists = yes has_country_flag = dsa_sec_superior_lost NOT = { has_war_with = ROOT } has_war = no }
+}
+"""
+ai = 1
+reward = """
+if = {
+	limit = { MCH = { exists = yes has_country_flag = dsa_sec_superior_lost NOT = { has_war_with = ROOT } } }
+	MCH = { country_event = { id = dsa_breakaway.2 days = 1 } }
+}
+else_if = {
+	limit = { WSC = { exists = yes has_country_flag = dsa_sec_superior_lost NOT = { has_war_with = ROOT } } }
+	WSC = { country_event = { id = dsa_breakaway.2 days = 1 } }
+}
+custom_effect_tooltip = dsa_tt_sup_home
+"""
+
+[[focus]]
+id = "dsa_sup_the_soo"
+name = "Keys to the Soo"
+desc = "Every ton from the upper lake goes through the locks at Sault Ste. Marie. Whoever keeps them is worth talking to. The Guard moves into Fort Brady and is told to be courteous."
+icon = "GFX_goal_generic_fortify_city"
+x = 18
+y = 1
+requires = ["dsa_sup_letters_across_the_straits"]
+filters = ["ARMY_XP", "POLITICAL"]
+ai = 10
+reward = """
+if = {
+	limit = { 1090 = { is_owned_and_controlled_by = ROOT } }
+	1090 = { add_building_construction = { type = bunker level = 1 instant_build = yes province = 751 } }
+}
+every_neighbor_country = { add_opinion_modifier = { target = ROOT modifier = dsa_sup_soo_op } }
+"""
+
+[[focus]]
+id = "dsa_sup_a_seat_at_the_table"
+name = "A Seat at the Table"
+desc = "A small country with a long border needs friends who own more than one snowplow. We ask the league next door for a chair."
+icon = "GFX_goal_generic_alliance"
+x = 16
+y = 2
+requires = ["dsa_sup_the_soo"]
+filters = ["POLITICAL"]
+available = """
+is_in_faction = no
+any_neighbor_country = { is_faction_leader = yes NOT = { has_war_with = ROOT } }
+"""
+ai = 12
+reward = """
+random_neighbor_country = {
+	limit = { is_faction_leader = yes NOT = { has_war_with = ROOT } }
+	country_event = { id = dsa_breakaway.3 days = 1 }
+}
+custom_effect_tooltip = dsa_tt_sup_league
+"""
+
+[[focus]]
+id = "dsa_sup_isle_royale"
+name = "Isle Royale"
+desc = "Wolves have not found it and tourists have. An island of moose, copper pits older than any state, and nothing anybody needs to own. The convention makes it a park for good."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 18
+y = 2
+requires = ["dsa_sup_the_soo"]
+filters = ["STABILITY"]
+ai = 10
+reward = """
+add_stability = 0.03
+add_political_power = 25
+"""

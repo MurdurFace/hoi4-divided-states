@@ -1,0 +1,589 @@
+focus_tree = {
+	id = dsa_frk_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = FRK
+		}
+	}
+	default = no
+	reset_on_civilwar = no
+	initial_show_position = { focus = dsa_frk_seviers_other_state }
+	continuous_focus_position = { x = 50 y = 2050 }
+
+	shared_focus = dsa_the_great_collapse
+	shared_focus = dsa_the_guard_answers_to_the_state
+
+	focus = {
+		id = dsa_frk_seviers_other_state
+		icon = GFX_goal_generic_national_unity
+		x = 5
+		y = 0
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = dsa_frk_the_courthouse_republic
+		icon = GFX_focus_generic_court
+		x = 1
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_frk_seviers_other_state }
+		mutually_exclusive = { focus = dsa_frk_the_mountain_neutrals focus = dsa_frk_the_valley_and_its_plants }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 12 }
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_frk_no_poll_tax
+		icon = GFX_focus_ARG_the_clean_election
+		x = 0
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_frk_the_courthouse_republic }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_popularity = { ideology = democratic popularity = 0.1 }
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = dsa_frk_the_sheriffs_accounts
+		icon = GFX_goal_generic_political_pressure
+		x = 2
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_frk_the_courthouse_republic }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			dsa_strengthen_order = yes
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_frk_two_parties_one_bench
+		icon = GFX_goal_generic_improve_relations
+		x = 1
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_frk_no_poll_tax }
+		prerequisite = { focus = dsa_frk_the_sheriffs_accounts }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			dsa_strengthen_government = yes
+			if = { limit = { has_idea = dsa_frk_old_quarrels_spirit } remove_ideas = dsa_frk_old_quarrels_spirit }
+			if = { limit = { has_idea = dsa_frk_old_quarrels_spirit } remove_ideas = dsa_frk_old_quarrels_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_frk_the_free_state_of_franklin
+		icon = GFX_focus_CHL_endorse_the_constitution
+		x = 1
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_frk_two_parties_one_bench }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			if = { limit = { has_idea = dsa_newly_independent_spirit } remove_ideas = dsa_newly_independent_spirit }
+			add_ideas = dsa_frk_courthouse_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_frk_the_valley_and_its_plants
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 5
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_frk_seviers_other_state }
+		mutually_exclusive = { focus = dsa_frk_the_courthouse_republic focus = dsa_frk_the_mountain_neutrals }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 9 }
+		completion_reward = {
+			dsa_strengthen_works = yes
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_frk_alcoas_smelter
+		icon = GFX_goal_generic_production
+		x = 4
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_frk_the_valley_and_its_plants }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			if = {
+				limit = { 1165 = { is_owned_and_controlled_by = ROOT } }
+				1165 = { add_resource = { type = aluminium amount = 8 } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_frk_thirty_hours_two_shifts
+		icon = GFX_focus_generic_workers
+		x = 6
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_frk_the_valley_and_its_plants }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_stability = 0.05
+			dsa_strengthen_relief = yes
+		}
+	}
+
+	focus = {
+		id = dsa_frk_the_right_to_organize
+		icon = GFX_focus_ITA_workers_unions
+		x = 5
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_frk_alcoas_smelter }
+		prerequisite = { focus = dsa_frk_thirty_hours_two_shifts }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			if = { limit = { has_idea = dsa_frk_company_towns_spirit } remove_ideas = dsa_frk_company_towns_spirit }
+			add_stability = 0.05
+			if = { limit = { has_idea = dsa_frk_company_towns_spirit } remove_ideas = dsa_frk_company_towns_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_frk_the_plant_compact
+		icon = GFX_focus_generic_self_management
+		x = 5
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_frk_the_right_to_organize }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			if = { limit = { has_idea = dsa_newly_independent_spirit } remove_ideas = dsa_newly_independent_spirit }
+			add_ideas = dsa_frk_plant_compact_spirit
+			if = { limit = { has_idea = dsa_frk_old_quarrels_spirit } remove_ideas = dsa_frk_old_quarrels_spirit }
+			if = { limit = { has_idea = dsa_frk_old_quarrels_spirit } remove_ideas = dsa_frk_old_quarrels_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_frk_the_mountain_neutrals
+		icon = GFX_goal_generic_neutrality_focus
+		x = 9
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_frk_seviers_other_state }
+		mutually_exclusive = { focus = dsa_frk_a_seat_at_the_table focus = dsa_frk_the_courthouse_republic focus = dsa_frk_the_valley_and_its_plants }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_war_support = -0.05
+			add_stability = 0.08
+		}
+	}
+
+	focus = {
+		id = dsa_frk_gaps_and_passes
+		icon = GFX_goal_generic_fortify_city
+		x = 8
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_frk_the_mountain_neutrals }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			if = {
+				limit = { 1165 = { is_owned_and_controlled_by = ROOT } }
+				1165 = { add_building_construction = { type = bunker level = 2 instant_build = yes province = 10657 } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_frk_nobodys_war
+		icon = GFX_focus_generic_treaty
+		x = 10
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_frk_the_mountain_neutrals }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			every_neighbor_country = { add_opinion_modifier = { target = ROOT modifier = dsa_frk_nobodys_war_op } }
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_frk_the_armed_neutrality
+		icon = GFX_goal_generic_defence
+		x = 9
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_frk_gaps_and_passes }
+		prerequisite = { focus = dsa_frk_nobodys_war }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			if = { limit = { has_idea = dsa_newly_independent_spirit } remove_ideas = dsa_newly_independent_spirit }
+			add_ideas = dsa_frk_armed_neutrality_spirit
+			if = { limit = { has_idea = dsa_frk_old_quarrels_spirit } remove_ideas = dsa_frk_old_quarrels_spirit }
+			if = { limit = { has_idea = dsa_frk_old_quarrels_spirit } remove_ideas = dsa_frk_old_quarrels_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_frk_what_the_valley_has
+		icon = GFX_goal_generic_production
+		x = 16
+		y = 0
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 20
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_frk_cove_creek
+		icon = GFX_focus_generic_hydroelectric_energy
+		x = 13
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_frk_what_the_valley_has }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			if = {
+				limit = { 1165 = { is_owned_and_controlled_by = ROOT } }
+				1165 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+			if = { limit = { has_idea = dsa_frk_unlit_valley_spirit } remove_ideas = dsa_frk_unlit_valley_spirit }
+			if = { limit = { has_idea = dsa_frk_unlit_valley_spirit } remove_ideas = dsa_frk_unlit_valley_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_frk_fair_price_for_the_valley_floor
+		icon = GFX_focus_generic_welfare
+		x = 13
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_frk_cove_creek }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = -25
+		}
+	}
+
+	focus = {
+		id = dsa_frk_wires_up_the_hollows
+		icon = GFX_focus_generic_hydroelectric_energy
+		x = 13
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_frk_fair_price_for_the_valley_floor }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			dsa_strengthen_works = yes
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = dsa_frk_the_camera_works
+		icon = GFX_goal_generic_scientific_exchange
+		x = 15
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_frk_what_the_valley_has }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_tech_bonus = { name = dsa_frk_the_camera_works bonus = 1.0 uses = 1 category = industry }
+		}
+	}
+
+	focus = {
+		id = dsa_frk_a_rolling_mill
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 15
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_frk_cove_creek }
+		prerequisite = { focus = dsa_frk_the_camera_works }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			if = {
+				limit = { 1165 = { is_owned_and_controlled_by = ROOT } }
+				1165 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_frk_clinch_river_coal
+		icon = GFX_focus_CONGO_bakwanga_mine
+		x = 17
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_frk_what_the_valley_has }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			if = {
+				limit = { 1165 = { is_owned_and_controlled_by = ROOT } }
+				1165 = { add_resource = { type = coal amount = 6 } }
+			}
+			if = {
+				limit = { 1165 = { is_owned_and_controlled_by = ROOT } }
+				1165 = { add_resource = { type = steel amount = 3 } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_frk_the_smokies
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 17
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_frk_clinch_river_coal }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_stability = 0.03
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_frk_the_nashville_road
+		icon = GFX_goal_generic_improve_relations
+		x = 15
+		y = 5
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 20
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_political_power = 25
+			dsa_strengthen_standing = yes
+		}
+	}
+
+	focus = {
+		id = dsa_frk_recognition
+		icon = GFX_focus_generic_treaty
+		x = 13
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_frk_the_nashville_road }
+		mutually_exclusive = { focus = dsa_frk_terms_of_return }
+		available = {
+			OR = {
+				TEN = { exists = yes has_country_flag = dsa_sec_franklin_lost NOT = { has_war_with = ROOT } }
+			}
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			if = {
+				limit = { TEN = { exists = yes has_country_flag = dsa_sec_franklin_lost NOT = { has_war_with = ROOT } } }
+				TEN = { country_event = { id = dsa_breakaway.1 days = 1 } }
+			}
+			custom_effect_tooltip = dsa_tt_frk_recognition
+		}
+	}
+
+	focus = {
+		id = dsa_frk_terms_of_return
+		icon = GFX_focus_generic_conference
+		x = 15
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_frk_the_nashville_road }
+		mutually_exclusive = { focus = dsa_frk_recognition }
+		available = {
+			has_war = no
+			OR = {
+				TEN = { exists = yes has_country_flag = dsa_sec_franklin_lost NOT = { has_war_with = ROOT } has_war = no }
+			}
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 1 }
+		completion_reward = {
+			if = {
+				limit = { TEN = { exists = yes has_country_flag = dsa_sec_franklin_lost NOT = { has_war_with = ROOT } } }
+				TEN = { country_event = { id = dsa_breakaway.2 days = 1 } }
+			}
+			custom_effect_tooltip = dsa_tt_frk_home
+		}
+	}
+
+	focus = {
+		id = dsa_frk_kin_across_the_line
+		icon = GFX_goal_generic_improve_relations
+		x = 17
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_frk_the_nashville_road }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			every_neighbor_country = { add_opinion_modifier = { target = ROOT modifier = dsa_frk_kin_op } }
+		}
+	}
+
+	focus = {
+		id = dsa_frk_a_seat_at_the_table
+		icon = GFX_goal_generic_alliance
+		x = 15
+		y = 7
+		cost = 10
+		prerequisite = { focus = dsa_frk_kin_across_the_line }
+		mutually_exclusive = { focus = dsa_frk_the_mountain_neutrals }
+		available = {
+			is_in_faction = no
+			any_neighbor_country = { is_faction_leader = yes NOT = { has_war_with = ROOT } }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 12 }
+		completion_reward = {
+			random_neighbor_country = {
+				limit = { is_faction_leader = yes NOT = { has_war_with = ROOT } }
+				country_event = { id = dsa_breakaway.3 days = 1 }
+			}
+			custom_effect_tooltip = dsa_tt_frk_league
+		}
+	}
+
+	focus = {
+		id = dsa_frk_the_117th
+		icon = GFX_focus_BRA_national_guard
+		x = 17
+		y = 7
+		cost = 10
+		prerequisite = { focus = dsa_frk_kin_across_the_line }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			army_experience = 15
+			dsa_strengthen_training = yes
+			if = { limit = { has_idea = dsa_frk_company_towns_spirit } remove_ideas = dsa_frk_company_towns_spirit }
+			if = { limit = { has_idea = dsa_frk_company_towns_spirit } remove_ideas = dsa_frk_company_towns_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_frk_squirrel_rifles
+		icon = GFX_goal_generic_small_arms
+		x = 17
+		y = 8
+		cost = 10
+		prerequisite = { focus = dsa_frk_the_117th }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_tech_bonus = { name = dsa_frk_squirrel_rifles bonus = 1.0 uses = 1 category = infantry_weapons }
+		}
+	}
+
+	focus = {
+		id = dsa_frk_the_county_schools
+		icon = GFX_focus_generic_welfare
+		x = 19
+		y = 7
+		cost = 10
+		prerequisite = { focus = dsa_frk_kin_across_the_line }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_RESEARCH }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			dsa_strengthen_relief = yes
+			add_political_power = 25
+		}
+	}
+
+}

@@ -1,0 +1,637 @@
+focus_tree = {
+	id = dsa_sup_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = SUP
+		}
+	}
+	default = no
+	reset_on_civilwar = no
+	initial_show_position = { focus = dsa_sup_minutes_of_1858 }
+	continuous_focus_position = { x = 50 y = 1920 }
+
+	shared_focus = dsa_the_great_collapse
+	shared_focus = dsa_the_guard_answers_to_the_state
+
+	focus = {
+		id = dsa_sup_minutes_of_1858
+		icon = GFX_goal_generic_national_unity
+		x = 6
+		y = 0
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 20
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = dsa_sup_a_state_like_any_other
+		icon = GFX_focus_CHL_endorse_the_constitution
+		x = 1
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_sup_minutes_of_1858 }
+		mutually_exclusive = { focus = dsa_sup_the_cooperative_road focus = dsa_sup_the_managers_council }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 12 }
+		completion_reward = {
+			add_stability = 0.05
+			dsa_strengthen_government = yes
+		}
+	}
+
+	focus = {
+		id = dsa_sup_capital_at_marquette
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 0
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_sup_a_state_like_any_other }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			if = {
+				limit = { 1090 = { is_owned_and_controlled_by = ROOT } }
+				1090 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_sup_county_boards_vote
+		icon = GFX_focus_generic_election
+		x = 2
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_sup_a_state_like_any_other }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_popularity = { ideology = democratic popularity = 0.05 }
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = dsa_sup_ore_tax
+		icon = GFX_goal_generic_consumer_goods
+		x = 1
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_sup_capital_at_marquette }
+		prerequisite = { focus = dsa_sup_county_boards_vote }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_ideas = dsa_sup_ton_tax_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_sup_the_state_of_superior
+		icon = GFX_goal_generic_political_pressure
+		x = 1
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_sup_ore_tax }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			if = { limit = { has_idea = dsa_newly_independent_spirit } remove_ideas = dsa_newly_independent_spirit }
+			add_ideas = dsa_sup_state_of_superior_spirit
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = dsa_sup_the_cooperative_road
+		icon = GFX_focus_FIN_finnish_federation_of_trade_unions
+		x = 5
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_sup_minutes_of_1858 }
+		mutually_exclusive = { focus = dsa_sup_a_state_like_any_other focus = dsa_sup_the_managers_council }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 9 }
+		completion_reward = {
+			dsa_strengthen_relief = yes
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_sup_stores_from_superior
+		icon = GFX_goal_generic_trade
+		x = 4
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_sup_the_cooperative_road }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			every_neighbor_country = { add_opinion_modifier = { target = ROOT modifier = dsa_sup_wholesale_op } }
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_sup_halls_open_to_all
+		icon = GFX_goal_generic_improve_relations
+		x = 6
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_sup_the_cooperative_road }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_stability = 0.05
+			add_popularity = { ideology = democratic popularity = 0.05 }
+		}
+	}
+
+	focus = {
+		id = dsa_sup_mines_in_common
+		icon = GFX_focus_generic_self_management
+		x = 5
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_sup_stores_from_superior }
+		prerequisite = { focus = dsa_sup_halls_open_to_all }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			if = {
+				limit = { 1090 = { is_owned_and_controlled_by = ROOT } }
+				1090 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_sup_the_cooperative_commonwealth
+		icon = GFX_focus_generic_self_management
+		x = 5
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_sup_mines_in_common }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			if = { limit = { has_idea = dsa_newly_independent_spirit } remove_ideas = dsa_newly_independent_spirit }
+			add_ideas = dsa_sup_commonwealth_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_sup_the_managers_council
+		icon = GFX_goal_generic_dangerous_deal
+		x = 8
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_sup_minutes_of_1858 }
+		mutually_exclusive = { focus = dsa_sup_a_state_like_any_other focus = dsa_sup_the_cooperative_road }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 2 }
+		completion_reward = {
+			add_popularity = { ideology = neutrality popularity = 0.15 }
+			add_stability = -0.05
+		}
+	}
+
+	focus = {
+		id = dsa_sup_company_houses
+		icon = GFX_focus_generic_low_cost_housing
+		x = 8
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_sup_the_managers_council }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			dsa_strengthen_works = yes
+			add_stability = -0.03
+		}
+	}
+
+	focus = {
+		id = dsa_sup_a_council_government
+		icon = GFX_goal_generic_neutrality_focus
+		x = 8
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_sup_company_houses }
+		available = {
+			OR = {
+				has_government = neutrality
+				neutrality > 0.30
+			}
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			create_country_leader = { name = "The Council of Mine Managers" desc = "" picture = "gfx/leaders/USA/Portrait_USA_Generic_2.dds" ideology = oligarchism traits = { } }
+			set_politics = { ruling_party = neutrality elections_allowed = no }
+			add_ideas = dsa_sup_company_state_spirit
+			add_stability = -0.05
+		}
+	}
+
+	focus = {
+		id = dsa_sup_the_council_and_the_union
+		icon = GFX_focus_NOR_a_resurgent_labor_movement
+		x = 8
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_sup_a_council_government }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			if = {
+				limit = { has_idea = dsa_sup_company_state_spirit }
+				swap_ideas = { remove_idea = dsa_sup_company_state_spirit add_idea = dsa_sup_company_state_unions_spirit }
+			}
+			if = { limit = { has_idea = dsa_newly_independent_spirit } remove_ideas = dsa_newly_independent_spirit }
+			if = { limit = { has_idea = dsa_sup_company_state_spirit } remove_ideas = dsa_sup_company_state_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_sup_italian_hall
+		icon = GFX_focus_generic_workers
+		x = 10
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_sup_minutes_of_1858 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_sup_college_at_houghton
+		icon = GFX_focus_ARG_universidad_de_buenos_aires
+		x = 10
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_sup_italian_hall }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_tech_bonus = { name = dsa_sup_college_at_houghton bonus = 1.0 uses = 1 category = industry }
+		}
+	}
+
+	focus = {
+		id = dsa_sup_winter_roads
+		icon = GFX_focus_generic_road_investment
+		x = 10
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_sup_college_at_houghton }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			if = {
+				limit = { 1090 = { is_owned_and_controlled_by = ROOT } }
+				1090 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+			if = { limit = { has_idea = dsa_sup_long_winter_spirit } remove_ideas = dsa_sup_long_winter_spirit }
+			dsa_strengthen_standing = yes
+			if = { limit = { has_idea = dsa_sup_long_winter_spirit } remove_ideas = dsa_sup_long_winter_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_sup_ski_companies
+		icon = GFX_goal_generic_army_doctrines
+		x = 10
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_sup_winter_roads }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			army_experience = 15
+			add_ideas = dsa_sup_ski_companies_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_sup_taking_the_hill
+		icon = GFX_focus_CONGO_bakwanga_mine
+		x = 16
+		y = 0
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 20
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_sup_keweenaw_reopens
+		icon = GFX_goal_generic_production
+		x = 13
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_sup_taking_the_hill }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			if = { limit = { has_idea = dsa_sup_dead_shafts_spirit } remove_ideas = dsa_sup_dead_shafts_spirit }
+			add_stability = 0.03
+			if = { limit = { has_idea = dsa_sup_dead_shafts_spirit } remove_ideas = dsa_sup_dead_shafts_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_sup_gogebic_range
+		icon = GFX_focus_CONGO_bakwanga_mine
+		x = 15
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_sup_taking_the_hill }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			if = {
+				limit = { 1090 = { is_owned_and_controlled_by = ROOT } }
+				1090 = { add_resource = { type = steel amount = 4 } }
+			}
+			if = {
+				limit = { 1188 = { is_owned_and_controlled_by = ROOT } }
+				1188 = { add_resource = { type = steel amount = 4 } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_sup_ore_docks
+		icon = GFX_focus_generic_railroad
+		x = 14
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_sup_keweenaw_reopens }
+		prerequisite = { focus = dsa_sup_gogebic_range }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			if = {
+				limit = { 1090 = { is_owned_and_controlled_by = ROOT } }
+				1090 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+			every_neighbor_country = { add_opinion_modifier = { target = ROOT modifier = dsa_sup_ore_docks_op } }
+		}
+	}
+
+	focus = {
+		id = dsa_sup_a_furnace_of_our_own
+		icon = GFX_focus_IRQ_found_the_state_company_for_iron_and_steel
+		x = 14
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_sup_ore_docks }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			if = {
+				limit = { 1090 = { is_owned_and_controlled_by = ROOT } }
+				1090 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_sup_cutover_farms
+		icon = GFX_focus_generic_farmland
+		x = 17
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_sup_taking_the_hill }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			dsa_strengthen_farms = yes
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = dsa_sup_the_menominee_forest
+		icon = GFX_focus_generic_treaty
+		x = 17
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_sup_cutover_farms }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_political_power = 50
+			every_neighbor_country = { add_opinion_modifier = { target = ROOT modifier = dsa_sup_forest_op } }
+		}
+	}
+
+	focus = {
+		id = dsa_sup_letters_across_the_straits
+		icon = GFX_goal_generic_improve_relations
+		x = 15
+		y = 5
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			add_political_power = 25
+			dsa_strengthen_standing = yes
+		}
+	}
+
+	focus = {
+		id = dsa_sup_recognition
+		icon = GFX_focus_generic_treaty
+		x = 13
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_sup_letters_across_the_straits }
+		mutually_exclusive = { focus = dsa_sup_terms_of_return }
+		available = {
+			OR = {
+				MCH = { exists = yes has_country_flag = dsa_sec_superior_lost NOT = { has_war_with = ROOT } }
+				WSC = { exists = yes has_country_flag = dsa_sec_superior_lost NOT = { has_war_with = ROOT } }
+			}
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 15 }
+		completion_reward = {
+			if = {
+				limit = { MCH = { exists = yes has_country_flag = dsa_sec_superior_lost NOT = { has_war_with = ROOT } } }
+				MCH = { country_event = { id = dsa_breakaway.1 days = 1 } }
+			}
+			if = {
+				limit = { WSC = { exists = yes has_country_flag = dsa_sec_superior_lost NOT = { has_war_with = ROOT } } }
+				WSC = { country_event = { id = dsa_breakaway.1 days = 1 } }
+			}
+			custom_effect_tooltip = dsa_tt_sup_recognition
+		}
+	}
+
+	focus = {
+		id = dsa_sup_terms_of_return
+		icon = GFX_focus_generic_conference
+		x = 15
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_sup_letters_across_the_straits }
+		mutually_exclusive = { focus = dsa_sup_recognition }
+		available = {
+			has_war = no
+			OR = {
+				MCH = { exists = yes has_country_flag = dsa_sec_superior_lost NOT = { has_war_with = ROOT } has_war = no }
+				WSC = { exists = yes has_country_flag = dsa_sec_superior_lost NOT = { has_war_with = ROOT } has_war = no }
+			}
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 1 }
+		completion_reward = {
+			if = {
+				limit = { MCH = { exists = yes has_country_flag = dsa_sec_superior_lost NOT = { has_war_with = ROOT } } }
+				MCH = { country_event = { id = dsa_breakaway.2 days = 1 } }
+			}
+			else_if = {
+				limit = { WSC = { exists = yes has_country_flag = dsa_sec_superior_lost NOT = { has_war_with = ROOT } } }
+				WSC = { country_event = { id = dsa_breakaway.2 days = 1 } }
+			}
+			custom_effect_tooltip = dsa_tt_sup_home
+		}
+	}
+
+	focus = {
+		id = dsa_sup_the_soo
+		icon = GFX_goal_generic_fortify_city
+		x = 17
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_sup_letters_across_the_straits }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			if = {
+				limit = { 1090 = { is_owned_and_controlled_by = ROOT } }
+				1090 = { add_building_construction = { type = bunker level = 1 instant_build = yes province = 751 } }
+			}
+			every_neighbor_country = { add_opinion_modifier = { target = ROOT modifier = dsa_sup_soo_op } }
+		}
+	}
+
+	focus = {
+		id = dsa_sup_a_seat_at_the_table
+		icon = GFX_goal_generic_alliance
+		x = 16
+		y = 7
+		cost = 10
+		prerequisite = { focus = dsa_sup_the_soo }
+		available = {
+			is_in_faction = no
+			any_neighbor_country = { is_faction_leader = yes NOT = { has_war_with = ROOT } }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 12 }
+		completion_reward = {
+			random_neighbor_country = {
+				limit = { is_faction_leader = yes NOT = { has_war_with = ROOT } }
+				country_event = { id = dsa_breakaway.3 days = 1 }
+			}
+			custom_effect_tooltip = dsa_tt_sup_league
+		}
+	}
+
+	focus = {
+		id = dsa_sup_isle_royale
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 18
+		y = 7
+		cost = 10
+		prerequisite = { focus = dsa_sup_the_soo }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_stability = 0.03
+			add_political_power = 25
+		}
+	}
+
+}

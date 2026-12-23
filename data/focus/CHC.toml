@@ -1,0 +1,564 @@
+# The Chicago focus tree: the State of Chicago, asked for by the City Council in 1925.
+# Design, sources and choices: docs/design/breakaways_1_7.md. The format is described at the top of data/focus/TEX.toml.
+# x only orders the focuses; tools/focus_layout.py places them.
+
+[tree]
+layout = "stacked"
+id = "dsa_chc_tree"
+tag = "CHC"
+initial = "dsa_chc_without_a_dissent"
+hide = []
+
+[[include]]
+root = "dsa_the_great_collapse"
+dx = 100
+
+[[include]]
+root = "dsa_the_guard_answers_to_the_state"
+dx = 140
+
+[opinion]
+dsa_chc_stockyards_op = 10
+dsa_chc_clean_canal_op = 10
+dsa_chc_free_port_op = 10
+
+[loc]
+dsa_tt_chc_recognition = "Springfield is asked to recognize us. If it signs, it §Ydrops its claim§! and we have a non-aggression pact."
+dsa_tt_chc_home = "Springfield is asked to take us back with §Yhome rule§!. If it accepts, §Rour country ends§!."
+dsa_tt_chc_league = "The leader of a neighboring league is asked for a seat. It may refuse."
+
+# ---- City Hall ----
+
+[[focus]]
+id = "dsa_chc_without_a_dissent"
+name = "Passed Without a Dissent"
+desc = "In June 1925 the City Council asked its lawyer how Chicago might leave Illinois, and not one alderman voted no. The lawyer's answer has finally arrived."
+icon = "GFX_goal_generic_national_unity"
+x = 0
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 50
+add_stability = 0.03
+"""
+
+# ---- The Organization ----
+
+[[focus]]
+id = "dsa_chc_the_organizations_city"
+name = "The Organization's City"
+desc = "Mayor Kelly and Mr. Nash have fifty wards, a captain in every precinct and a job for each of them. A country is only a larger ward."
+icon = "GFX_goal_generic_political_pressure"
+x = 0
+y = 1
+requires = ["dsa_chc_without_a_dissent"]
+exclusive = ["dsa_chc_a_charter_for_the_city", "dsa_chc_the_labor_city"]
+filters = ["POLITICAL"]
+ai = 12
+reward = """
+add_political_power = 75
+dsa_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_chc_a_captain_in_every_precinct"
+name = "A Captain in Every Precinct"
+desc = "A ton of coal, a word with the judge, a turkey at Christmas. The captain knows who is out of work, and he knows how they vote."
+icon = "GFX_focus_generic_welfare"
+x = 0
+y = 2
+requires = ["dsa_chc_the_organizations_city"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 10
+reward = """
+dsa_strengthen_relief = yes
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_chc_an_understanding"
+name = "An Understanding"
+desc = "The gambling rooms pay to stay open, and everybody downtown knows whom they pay. It keeps the treasury out of the newspapers."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 2
+y = 2
+requires = ["dsa_chc_the_organizations_city"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_political_power = 75
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_chc_the_ward_republic"
+name = "The Ward Republic"
+desc = "The city runs. The streets are plowed, the lake front is lit, and nobody has seen a contested ballot in years."
+icon = "GFX_focus_generic_self_management"
+x = 0
+y = 3
+requires = ["dsa_chc_a_captain_in_every_precinct"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 10
+reward = """
+if = { limit = { has_idea = dsa_newly_independent_spirit } remove_ideas = dsa_newly_independent_spirit }
+add_ideas = dsa_chc_ward_republic_spirit
+"""
+
+# ---- The reformers ----
+
+[[focus]]
+id = "dsa_chc_a_charter_for_the_city"
+name = "A Charter for the City"
+desc = "The lawyers, the settlement houses and the professors have wanted a new charter for thirty years, and Springfield always had other business. Springfield is now abroad."
+icon = "GFX_focus_CHL_endorse_the_constitution"
+x = 2
+y = 1
+requires = ["dsa_chc_without_a_dissent"]
+exclusive = ["dsa_chc_the_organizations_city", "dsa_chc_the_labor_city"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 9
+reward = """
+add_popularity = { ideology = democratic popularity = 0.15 }
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_chc_count_the_ballots"
+name = "Count the Ballots Twice"
+desc = "Volunteers sit in every polling place with a pencil and a lunch. Several precincts turn out to have more voters than beds."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 4
+y = 2
+requires = ["dsa_chc_a_charter_for_the_city"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_popularity = { ideology = democratic popularity = 0.1 }
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_chc_fifty_wards_drawn_fairly"
+name = "Fifty Wards, Drawn Fairly"
+desc = "We left Illinois over a map that nobody would redraw. It would be awkward not to redraw our own."
+icon = "GFX_goal_generic_improve_relations"
+x = 6
+y = 2
+requires = ["dsa_chc_a_charter_for_the_city"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 10
+reward = """
+add_stability = 0.05
+dsa_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_chc_the_state_of_chicago"
+name = "The State of Chicago"
+desc = "An elected council, a hired manager and a police board that answers letters. Mr. Kelly is invited to run for office like anybody else."
+icon = "GFX_focus_generic_election"
+x = 2
+y = 3
+requires = ["dsa_chc_count_the_ballots", "dsa_chc_fifty_wards_drawn_fairly"]
+filters = ["POLITICAL", "STABILITY"]
+available = """
+OR = {
+	has_government = democratic
+	democratic > 0.30
+}
+"""
+ai = 12
+reward = """
+create_country_leader = { name = "The Charter Convention" desc = "" picture = "gfx/leaders/USA/Portrait_USA_Generic_2.dds" ideology = liberalism traits = { } }
+set_politics = { ruling_party = democratic elections_allowed = yes }
+if = { limit = { has_idea = dsa_newly_independent_spirit } remove_ideas = dsa_newly_independent_spirit }
+add_ideas = dsa_chc_chartered_city_spirit
+"""
+
+# ---- The labor city ----
+
+[[focus]]
+id = "dsa_chc_the_labor_city"
+name = "The Labor City"
+desc = "Packing, steel, clothing, printing, rail: no city on the continent has more union halls, and none has buried more strikers. The delegates ask for the council chamber."
+icon = "GFX_focus_NOR_a_resurgent_labor_movement"
+x = 4
+y = 1
+requires = ["dsa_chc_without_a_dissent"]
+exclusive = ["dsa_chc_the_organizations_city", "dsa_chc_a_charter_for_the_city"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.12 }
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_chc_back_of_the_yards"
+name = "Back of the Yards"
+desc = "The packers hired Pole against Lithuanian and white against Black, and broke every strike that way. The parishes and the union now share a meeting room and a coffee urn."
+icon = "GFX_focus_generic_workers"
+x = 8
+y = 2
+requires = ["dsa_chc_the_labor_city"]
+filters = ["STABILITY"]
+ai = 10
+reward = """
+add_popularity = { ideology = communism popularity = 0.1 }
+add_stability = 0.05
+"""
+
+[[focus]]
+id = "dsa_chc_the_eight_hour_day"
+name = "The Eight-Hour Day"
+desc = "They marched for it here on the first of May 1886, and four men were hanged after the bomb in the Haymarket. The law is one sentence long."
+icon = "GFX_focus_ITA_workers_unions"
+x = 10
+y = 2
+requires = ["dsa_chc_the_labor_city"]
+filters = ["STABILITY", "INDUSTRY"]
+ai = 10
+reward = """
+dsa_strengthen_works = yes
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_chc_the_chicago_commune"
+name = "The Chicago Council of Labor"
+desc = "Delegates from the yards, the mills and the needle trades sit where the aldermen sat. The aldermen are found other work."
+icon = "GFX_focus_generic_red_flags"
+x = 4
+y = 3
+requires = ["dsa_chc_back_of_the_yards", "dsa_chc_the_eight_hour_day"]
+filters = ["POLITICAL"]
+available = """
+OR = {
+	has_government = communism
+	communism > 0.25
+}
+"""
+ai = 6
+reward = """
+create_country_leader = { name = "The Chicago Council of Labor" desc = "" picture = "gfx/leaders/USA/Portrait_USA_Generic_2.dds" ideology = marxism traits = { } }
+set_politics = { ruling_party = communism elections_allowed = no }
+if = { limit = { has_idea = dsa_newly_independent_spirit } remove_ideas = dsa_newly_independent_spirit }
+add_ideas = dsa_chc_council_of_labor_spirit
+add_stability = -0.05
+"""
+
+# ---- Steel, meat and rail ----
+
+[[focus]]
+id = "dsa_chc_city_of_the_big_payrolls"
+name = "What the City Makes"
+desc = "Harvesters, sleeping cars, telephones, radios and half the meat on the continent. The first job is to find out who still has orders."
+icon = "GFX_goal_generic_production"
+x = 2
+y = 0
+cost = 5
+filters = ["INDUSTRY"]
+ai = 20
+reward = """
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_chc_pay_the_teachers"
+name = "Pay the Teachers"
+desc = "The teachers went months without wages and marched on the banks in 1933. The treasury pays them first, in real money, with the arrears."
+icon = "GFX_focus_generic_welfare"
+x = 6
+y = 1
+requires = ["dsa_chc_city_of_the_big_payrolls"]
+filters = ["STABILITY", "POLITICAL"]
+ai = 10
+reward = """
+if = { limit = { has_idea = dsa_chc_unpaid_city_spirit } remove_ideas = dsa_chc_unpaid_city_spirit }
+add_stability = 0.05
+add_political_power = -25
+"""
+
+[[focus]]
+id = "dsa_chc_neighborhood_banks"
+name = "The Neighborhood Banks"
+desc = "There were a hundred and ninety-nine banks outside the Loop, and in 1933 thirty-three were open. A city bank takes over the ledgers and the savings of people who had given them up."
+icon = "GFX_focus_CHL_strengthen_the_central_bank"
+x = 12
+y = 2
+requires = ["dsa_chc_pay_the_teachers"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 10
+reward = """
+add_ideas = dsa_chc_city_bank_spirit
+"""
+
+[[focus]]
+id = "dsa_chc_the_calumet_mills"
+name = "The Calumet Mills"
+desc = "The mills on the Calumet can roll more steel than most countries. They want ore, coal and a government that will not ask who gets it."
+icon = "GFX_goal_generic_construct_mil_factory"
+x = 8
+y = 1
+requires = ["dsa_chc_city_of_the_big_payrolls"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+if = {
+	limit = { 1162 = { is_owned_and_controlled_by = ROOT } }
+	1162 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_chc_diesels_at_la_grange"
+name = "Diesels at La Grange"
+desc = "A new plant west of the city builds locomotives that carry no water and no fireman. The railroads are suspicious, and they are also ordering."
+icon = "GFX_focus_generic_railroad"
+x = 14
+y = 2
+requires = ["dsa_chc_the_calumet_mills"]
+filters = ["INDUSTRY", "RESEARCH"]
+ai = 10
+reward = """
+add_tech_bonus = { name = dsa_chc_diesels_at_la_grange bonus = 1.0 uses = 1 category = motorized_equipment }
+if = {
+	limit = { 1162 = { is_owned_and_controlled_by = ROOT } }
+	1162 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_chc_the_stockyards"
+name = "The Yards"
+desc = "Everything that walks between the Rockies and the Ohio comes here to be weighed. Inspectors who cannot be bought are put on every killing floor."
+icon = "GFX_focus_generic_farmland"
+x = 10
+y = 1
+requires = ["dsa_chc_city_of_the_big_payrolls"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+every_neighbor_country = { add_opinion_modifier = { target = ROOT modifier = dsa_chc_stockyards_op } }
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_chc_the_busiest_airport"
+name = "The Busiest Airport in the World"
+desc = "Municipal Airport is one square mile of cinders and runways, and nowhere on earth sees more airplanes. The Guard takes one corner."
+icon = "GFX_goal_generic_build_airforce"
+x = 6
+y = 3
+requires = ["dsa_chc_diesels_at_la_grange"]
+filters = ["AIR_XP"]
+ai = 10
+reward = """
+if = {
+	limit = { 1162 = { is_owned_and_controlled_by = ROOT } }
+	1162 = { add_building_construction = { type = air_base level = 1 instant_build = yes } }
+}
+add_tech_bonus = { name = dsa_chc_the_busiest_airport bonus = 1.0 uses = 1 category = air_equipment }
+"""
+
+[[focus]]
+id = "dsa_chc_the_midway"
+name = "The University on the Midway"
+desc = "The university has physicists, sociologists and economists. All of them have opinions on how to run a country, and some of the opinions are useful."
+icon = "GFX_focus_ARG_universidad_de_buenos_aires"
+x = 8
+y = 3
+requires = ["dsa_chc_neighborhood_banks"]
+filters = ["RESEARCH"]
+ai = 10
+reward = """
+add_tech_bonus = { name = dsa_chc_the_midway bonus = 1.0 uses = 1 category = electronics }
+dsa_strengthen_training = yes
+"""
+
+[[focus]]
+id = "dsa_chc_the_canal_runs_backward"
+name = "The River That Runs Backward"
+desc = "Chicago turned its river around in 1900 and sent its sewage to the Illinois. Now the canal crosses a border, and everybody downstream has a government. The city builds the treatment works."
+icon = "GFX_focus_generic_hydroelectric_energy"
+x = 16
+y = 2
+requires = ["dsa_chc_the_stockyards"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 10
+reward = """
+every_neighbor_country = { add_opinion_modifier = { target = ROOT modifier = dsa_chc_clean_canal_op } }
+add_political_power = -25
+add_stability = 0.03
+"""
+
+# ---- The neighborhoods ----
+
+[[focus]]
+id = "dsa_chc_the_black_belt"
+name = "Bronzeville"
+desc = "More than two hundred thousand people are held to a strip of the South Side by covenants written into the deeds of every street around it. The city's courts will no longer enforce them, and the city says so in both newspapers."
+icon = "GFX_focus_generic_low_cost_housing"
+x = 18
+y = 2
+requires = ["dsa_chc_the_stockyards"]
+filters = ["STABILITY", "POLITICAL"]
+ai = 10
+reward = """
+if = { limit = { has_idea = dsa_chc_covenants_spirit } remove_ideas = dsa_chc_covenants_spirit }
+add_stability = 0.05
+"""
+
+[[focus]]
+id = "dsa_chc_the_eighth_infantry"
+name = "The Eighth Infantry"
+desc = "The Eighth Illinois had Black officers from its colonel down when the army said it could not be done, and it has the best armory in the city. It is the first regiment of the new country."
+icon = "GFX_focus_BRA_national_guard"
+x = 10
+y = 3
+requires = ["dsa_chc_the_black_belt"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = """
+army_experience = 15
+dsa_strengthen_reserves = yes
+"""
+
+[[focus]]
+id = "dsa_chc_an_inquiry_into_the_police"
+name = "An Inquiry into the Police"
+desc = "The city's police have clubbed and shot strikers and called it order. An open inquiry takes the names, the badge numbers and the testimony of the widows, and sends the record to a grand jury."
+icon = "GFX_focus_generic_court"
+x = 12
+y = 3
+requires = ["dsa_chc_the_black_belt"]
+filters = ["STABILITY", "POLITICAL"]
+ai = 10
+reward = """
+add_stability = 0.05
+dsa_strengthen_order = yes
+"""
+
+# ---- Springfield and the lakes ----
+
+[[focus]]
+id = "dsa_chc_a_road_to_springfield"
+name = "The Alton Road to Springfield"
+desc = "The trains still run. A commissioner takes the morning express, in a good suit, with the city's books under his arm to show what it always paid in."
+icon = "GFX_goal_generic_improve_relations"
+x = 4
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 25
+dsa_strengthen_standing = yes
+"""
+
+[[focus]]
+id = "dsa_chc_recognition"
+name = "The County Line"
+desc = "It is only the county line. Illinois keeps the farms, the coal and its capital, and we pay our share of the bonds. It would like the city back. It may settle for the money."
+icon = "GFX_focus_generic_treaty"
+x = 12
+y = 1
+requires = ["dsa_chc_a_road_to_springfield"]
+exclusive = ["dsa_chc_terms_of_return"]
+filters = ["POLITICAL"]
+available = """
+OR = {
+	ILL = { exists = yes has_country_flag = dsa_sec_chicago_lost NOT = { has_war_with = ROOT } }
+}
+"""
+ai = 15
+reward = """
+if = {
+	limit = { ILL = { exists = yes has_country_flag = dsa_sec_chicago_lost NOT = { has_war_with = ROOT } } }
+	ILL = { country_event = { id = dsa_breakaway.1 days = 1 } }
+}
+custom_effect_tooltip = dsa_tt_chc_recognition
+"""
+
+[[focus]]
+id = "dsa_chc_terms_of_return"
+name = "Seats for Our People"
+desc = "We asked for a fair map in 1911 and in 1921. If Springfield will draw one, and leave the city its own charter, there was never anything else to fight about."
+icon = "GFX_focus_generic_conference"
+x = 14
+y = 1
+requires = ["dsa_chc_a_road_to_springfield"]
+exclusive = ["dsa_chc_recognition"]
+filters = ["POLITICAL"]
+available = """
+has_war = no
+OR = {
+	ILL = { exists = yes has_country_flag = dsa_sec_chicago_lost NOT = { has_war_with = ROOT } has_war = no }
+}
+"""
+ai = 1
+reward = """
+if = {
+	limit = { ILL = { exists = yes has_country_flag = dsa_sec_chicago_lost NOT = { has_war_with = ROOT } } }
+	ILL = { country_event = { id = dsa_breakaway.2 days = 1 } }
+}
+custom_effect_tooltip = dsa_tt_chc_home
+"""
+
+[[focus]]
+id = "dsa_chc_port_of_five_lakes"
+name = "A Port on Five Lakes"
+desc = "Ore from Superior, wheat from Duluth, coal from Erie: it all comes to our breakwater in the end. A free port keeps it coming whatever flag the ship has."
+icon = "GFX_goal_generic_trade"
+x = 16
+y = 1
+requires = ["dsa_chc_a_road_to_springfield"]
+filters = ["INDUSTRY", "POLITICAL"]
+ai = 10
+reward = """
+every_neighbor_country = { add_opinion_modifier = { target = ROOT modifier = dsa_chc_free_port_op } }
+if = {
+	limit = { 1162 = { is_owned_and_controlled_by = ROOT } }
+	1162 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_chc_a_seat_at_the_table"
+name = "A Seat at the Table"
+desc = "We are the largest city for seven hundred miles and one of the smallest countries. A league next door would mend that."
+icon = "GFX_goal_generic_alliance"
+x = 20
+y = 2
+requires = ["dsa_chc_port_of_five_lakes"]
+filters = ["POLITICAL"]
+available = """
+is_in_faction = no
+any_neighbor_country = { is_faction_leader = yes NOT = { has_war_with = ROOT } }
+"""
+ai = 12
+reward = """
+random_neighbor_country = {
+	limit = { is_faction_leader = yes NOT = { has_war_with = ROOT } }
+	country_event = { id = dsa_breakaway.3 days = 1 }
+}
+custom_effect_tooltip = dsa_tt_chc_league
+"""
+
+[[focus]]
+id = "dsa_chc_fort_sheridan"
+name = "The Forts on the North Shore"
+desc = "The army left a cavalry post and a naval school on the lake front, and the city never owned either. The Guard asks for the use of the barracks and gets a very long lease."
+icon = "GFX_goal_generic_army_doctrines"
+x = 22
+y = 2
+requires = ["dsa_chc_port_of_five_lakes"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = """
+army_experience = 10
+dsa_strengthen_training = yes
+"""

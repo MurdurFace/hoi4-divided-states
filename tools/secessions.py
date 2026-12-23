@@ -294,7 +294,7 @@ def build(c) -> None:
                      f"\tadd_timed_idea = {{ idea = {p}_newly_independent_spirit days = {s['newly_independent_days']} }}",
                      *[f"\tadd_ideas = {i}" for i in c.start_ideas.get(tag, [])],
                      # The game chooses a tree when a country first appears; said again here so that it cannot keep the generic one.
-                     *([f"\tload_focus_tree = {{ tree = {p}_{tag.lower()}_tree }}"] if (DATA / "focus" / f"{tag}.toml").exists() else []),
+                     *([f"\tload_focus_tree = {p}_{tag.lower()}_tree"] if (DATA / "focus" / f"{tag}.toml").exists() else []),
                      "}\n"]
             eff.append("\n".join(setup))
             # A human host may play on as a new nation that has a tree of its own.

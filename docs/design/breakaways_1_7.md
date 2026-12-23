@@ -72,11 +72,11 @@ three exclusive roads after a founding focus.
 | Superior | A state like any other; the co-operative road; the mine managers' council | Copper, iron, ore docks, cutover farms, forests | The 1913 to 1914 copper strike and Italian Hall [S3]; Central Co-operative Wholesale, Superior, Wis. [S4]; Calumet and Hecla [MCH 53]; the Soo Locks and ore docks [MCH 54]; the Gogebic mines [WSC 45]; the Menominee forest [WSC 51]; the mining college at Houghton |
 | Franklin | The courthouse republic; the valley's plants; the mountain neutrals | Aluminum, rayon and film, the Cove Creek dam site, the Smokies | Alcoa [TEN 29]; Tennessee Eastman [TEN 30]; Bemberg [TEN 5]; Cove Creek [TEN 33]; the 117th Infantry [TEN 38]; Sevier's state [F1] |
 | Lincoln | The two valleys' state; the Spokane businessmen's state; the workers of the woods and mines | Silver, lead, white pine, wheat, falling water | Bunker Hill [IDA 42]; Sunshine [IDA 43]; Potlatch [IDA 45]; the 1936 strike in the woods [IDA 31]; the Nez Perce treaties [IDA 63]; Washington Water Power [WSH 52]; the 161st Infantry, Felts Field [WSH 32] |
-| Chicago | The Organization's city; the reformers' charter; the labor city | Steel, stockyards, rail, the port and the canal | Kelly and Nash [ILL 22][ILL 23]; the university; the Hansberry case; the Memorial Day killings at Republic Steel; the Sanitary Canal; the 8th Infantry's armory in Bronzeville |
+| Chicago | The Organization's city; the reformers' charter; the labor city | Steel, stockyards, rail, the port and the canal | Kelly and Nash [ILL 22][ILL 23]; the university; the covenants of the Hansberry case; police shootings of strikers; the Sanitary Canal; the 8th Infantry's armory in Bronzeville |
 
 Portrayal follows `docs/lore.md`. The mine managers' council and the closed roads cost stability and are never the
 efficient choice. The Nez Perce focus is about treaty rights and pays for keeping them. Chicago's focuses on the covenants
-and the Republic Steel dead reward the inquiry and the end of the covenants, not the police.
+and the police reward the end of the covenants and an open inquiry.
 
 **Invented:** all four conventions, every government after independence, the countries' flags except Chicago's (after the
 city's flag of 1917), and every treaty. **Left out as unverified:** any 1930s leader or party for the four.
