@@ -125,6 +125,11 @@ Until their phase arrives, places outside the lower 48 that the USA held in 1936
 with no custom content. Canada, Mexico and the Caribbean are the base game's, apart from the disputes with the
 states and Mexico's civil war of 1936.
 
+## Thanks
+
+- **the_metal_waffle**, for most of the ideas behind Hawaii ([docs/design/hawaii.md](docs/design/hawaii.md)): the famine, the
+  five interests, the garrison's short window, the restored kingdom and its Pacific confederation, and land reform as the theme.
+
 ## Contributing and licence
 
 Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). The research dossiers are working drafts
