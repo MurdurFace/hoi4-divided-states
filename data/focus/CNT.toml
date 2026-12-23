@@ -1,0 +1,1191 @@
+# The Connecticut focus tree. Design, sources and layout: docs/design/CNT_tree.md, citing docs/research/us/NWE.md.
+# Rules: docs/standards.md; the format is described at the top of data/focus/TEX.toml. Placed by tools/focus_layout.py.
+# States: 1086 Hartford and the Valley, 1179 the Shore.
+
+[tree]
+layout = "stacked"   # placed by tools/focus_layout.py: x here only orders the focuses
+id = "dsa_cnt_tree"
+tag = "CNT"
+initial = "dsa_cnt_the_general_assembly_sits"
+hide = [
+	"dsa_old_claims",   # replaced by Between Two Cities: no live claim was found
+	"dsa_black_gold",   # there is no oil in Connecticut
+	"dsa_mining_boom",   # nothing in the ground
+]
+
+[[include]]
+root = "dsa_the_great_collapse"
+dx = 10
+
+[[include]]
+root = "dsa_the_guard_answers_to_the_state"
+dx = 20
+
+[[include]]
+root = "dsa_a_sovereign_state"
+dx = 30
+
+[[include]]
+root = "dsa_ag_weather_the_storm"
+dx = 36
+
+[[include]]
+root = "dsa_ag_keep_the_unions_forms"
+dx = 36
+
+[[include]]
+root = "dsa_ag_our_rightful_borders"
+dx = 36
+
+[[include]]
+root = "dsa_ag_lead_the_region"
+dx = 36
+
+[[include]]
+root = "dsa_ag_look_to_our_neighbours"
+dx = 36
+
+[opinion]
+dsa_cnt_national_state = -20
+dsa_cnt_trustees = 10
+dsa_cnt_forty_third = 15
+dsa_cnt_boats_for_sale = -10
+dsa_cnt_convention = 20
+dsa_cnt_commuters = 20
+dsa_cnt_brokers = 10
+
+[loc]
+dsa_tt_cnt_cross_steps_aside = "§YWilbur L. Cross§! goes home to New Haven to write his memoirs."
+dsa_tt_cnt_cross_exile = "§YWilbur L. Cross§! leaves the state."
+dsa_tt_cnt_lasting = "§RNo focus removes this spirit.§!"
+dsa_tt_cnt_laughlin = "No later government will be able to say that it did not know."
+dsa_tt_cnt_offer_mas = "Massachusetts decides whether to come. If it does, both states gain a standing convention."
+dsa_tt_cnt_offer_nyk = "New York decides whether to accept."
+dsa_cnt_national_state = "The National State's persecutions"
+dsa_cnt_trustees = "The New Haven's trustees"
+dsa_cnt_forty_third = "The 43rd Division's staff"
+dsa_cnt_boats_for_sale = "Sells submarines to anyone"
+dsa_cnt_convention = "The Hartford Convention"
+dsa_cnt_commuters = "The commuters' treaty"
+dsa_cnt_brokers = "Honest brokers"
+
+# ============================================================== HARTFORD ====
+
+[[focus]]
+id = "dsa_cnt_the_general_assembly_sits"
+name = "The General Assembly Sits"
+desc = "Governor Cross spent most of his life at Yale, editing other people's sentences. He has now been handed a declaration of sovereignty with two mistakes in it. The Republicans hold most of the small towns, and would like a word about both."
+icon = "GFX_focus_CHL_endorse_the_constitution"
+x = 7
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 50
+add_stability = 0.05
+dsa_strengthen_government = yes
+"""
+
+# ---- The Professor (democratic): Wilbur Cross, then a choice of heir ----
+
+[[focus]]
+id = "dsa_cnt_the_professors_bills"
+name = "The Professor's Bills"
+desc = "Wilbur Cross was dean of the Yale Graduate School, retired, and ran for governor to have something to do. He has since outlasted a party machine that was older than most of his students."
+icon = "GFX_focus_ARG_alvears_democracy"
+x = 1
+y = 1
+cost = 7
+requires = ["dsa_cnt_the_general_assembly_sits"]
+exclusive = ["dsa_cnt_the_roofers_budget", "dsa_cnt_a_camp_at_kettletown", "dsa_cnt_the_brass_valley_meets"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 20
+modifier = { factor = 3 has_government = democratic }
+"""
+reward = """
+add_popularity = { ideology = democratic popularity = 0.1 }
+dsa_movements_boost_democratic = yes
+"""
+
+[[focus]]
+id = "dsa_cnt_no_child_in_the_mill"
+name = "No Child in the Mill"
+desc = "The governor's child labor and minimum wage laws were written for one state among forty-eight, and mill owners threatened to move next door. Next door is now abroad."
+icon = "GFX_focus_generic_welfare"
+x = 1
+y = 2
+requires = ["dsa_cnt_the_professors_bills"]
+filters = ["STABILITY"]
+ai = 8
+reward = """
+dsa_strengthen_relief = yes
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_cnt_the_reorganization_bill"
+name = "The Reorganization Bill"
+desc = "The state has a great many boards. Some of them have not met in years, and two were found to be the same board. The professor has marked the list in red pencil."
+icon = "GFX_focus_AFG_revive_the_1923_constitution"
+x = 1
+y = 3
+requires = ["dsa_cnt_no_child_in_the_mill"]
+filters = ["POLITICAL"]
+ai = 8
+reward = """
+add_popularity = { ideology = democratic popularity = 0.05 }
+dsa_strengthen_government = yes
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_cnt_the_state_of_connecticut"
+name = "The State of Connecticut"
+desc = "The new constitution is short and has no adjectives in it. The assembly adopts it before lunch, and it is thought that this may be a record."
+icon = "GFX_goal_generic_national_unity"
+x = 1
+y = 4
+requires = ["dsa_cnt_the_reorganization_bill"]
+filters = ["POLITICAL", "STABILITY"]
+available = """
+date > 1936.11.3
+OR = {
+	has_government = democratic
+	democratic > 0.5
+}
+"""
+ai = 20
+reward = """
+if = {
+	limit = { NOT = { has_government = democratic } }
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+}
+add_ideas = dsa_cnt_steady_habits_spirit
+"""
+
+[[focus]]
+id = "dsa_cnt_one_more_term"
+name = "One More Term for the Professor"
+desc = "Cross is seventy-six. He says that he will stop when he has finished the chapter."
+icon = "GFX_focus_generic_election"
+x = 0
+y = 5
+requires = ["dsa_cnt_the_state_of_connecticut"]
+exclusive = ["dsa_cnt_the_man_from_stratford"]
+filters = ["POLITICAL", "STABILITY"]
+available = "date > 1938.6.1"
+ai = 10
+reward = """
+if = {
+	limit = { has_idea = dsa_cnt_scholar_governor_spirit }
+	remove_ideas = dsa_cnt_scholar_governor_spirit
+}
+add_ideas = dsa_cnt_the_professors_state_spirit
+"""
+
+[[focus]]
+id = "dsa_cnt_the_man_from_stratford"
+name = "The Man from Stratford"
+desc = "Raymond Baldwin runs the town of Stratford, where they build flying boats. He is a Republican who gets on with the unions and with the manufacturers, and each side suspects him of preferring the other."
+icon = "GFX_focus_ARG_defense_and_democracy"
+x = 2
+y = 5
+requires = ["dsa_cnt_the_state_of_connecticut"]
+filters = ["POLITICAL"]
+available = "date > 1938.11.8"
+ai = 13
+reward = """
+if = {
+	limit = { has_character = dsa_cnt_raymond_baldwin }
+	remove_advisor_role = { character = dsa_cnt_raymond_baldwin slot = political_advisor }
+}
+add_country_leader_role = {
+	character = dsa_cnt_raymond_baldwin
+	promote_leader = yes
+	country_leader = {
+		ideology = conservatism
+		expire = "1965.1.1.1"
+		traits = { }
+	}
+}
+if = {
+	limit = { has_character = dsa_cnt_wilbur_cross }
+	retire_character = dsa_cnt_wilbur_cross
+}
+custom_effect_tooltip = dsa_tt_cnt_cross_steps_aside
+if = {
+	limit = { has_idea = dsa_cnt_scholar_governor_spirit }
+	remove_ideas = dsa_cnt_scholar_governor_spirit
+}
+add_ideas = dsa_cnt_baldwins_plants_spirit
+"""
+
+# ---- The Nutmeg State (non-aligned): Jasper McLevy of Bridgeport ----
+
+[[focus]]
+id = "dsa_cnt_the_roofers_budget"
+name = "The Roofer's Budget"
+desc = "In 1933 Bridgeport was so tired of thieves that it elected a Socialist. Jasper McLevy turned out to be a roofer from the thrifty end of the movement. He has not nationalized anything. He has found where the paper clips were going."
+icon = "GFX_focus_CHL_devalue_the_peso_export"
+x = 5
+y = 1
+cost = 7
+requires = ["dsa_cnt_the_general_assembly_sits"]
+exclusive = ["dsa_cnt_the_professors_bills", "dsa_cnt_a_camp_at_kettletown", "dsa_cnt_the_brass_valley_meets"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 4
+modifier = { factor = 5 has_government = neutrality }
+"""
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.1 }
+dsa_movements_boost_neutrality = yes
+"""
+
+[[focus]]
+id = "dsa_cnt_sealed_bids"
+name = "Sealed Bids"
+desc = "Every contract is opened in public, by a man in an old overcoat who reads the figures aloud. Several firms have withdrawn on learning of the procedure."
+icon = "GFX_focus_AFG_revive_the_1923_constitution"
+x = 5
+y = 2
+requires = ["dsa_cnt_the_roofers_budget"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_political_power = 75
+add_popularity = { ideology = neutrality popularity = 0.05 }
+dsa_push_production_for_use = yes
+"""
+
+[[focus]]
+id = "dsa_cnt_a_party_of_janitors"
+name = "Clerks, Janitors and Aldermen"
+desc = "McLevy's people are toolmakers, clerks and janitors who read pamphlets at lunch. They run for school board first. They have never lost a ledger."
+icon = "GFX_focus_ITA_workers_unions"
+x = 5
+y = 3
+requires = ["dsa_cnt_sealed_bids"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.1 }
+add_stability = 0.02
+"""
+
+[[focus]]
+id = "dsa_cnt_the_nutmeg_state"
+name = "The Nutmeg State"
+desc = "Connecticut peddlers were once accused of selling wooden nutmegs. The new government has adopted the name and will be auditing the nutmegs."
+icon = "GFX_goal_generic_neutrality_focus"
+x = 5
+y = 4
+requires = ["dsa_cnt_a_party_of_janitors"]
+filters = ["POLITICAL"]
+available = """
+date > 1936.11.3
+OR = {
+	has_government = neutrality
+	neutrality > 0.3
+}
+"""
+ai = 5
+reward = """
+set_politics = { ruling_party = neutrality elections_allowed = no }
+dsa_cnt_jasper_mclevy_arrives = yes
+promote_character = dsa_cnt_jasper_mclevy
+if = {
+	limit = { has_character = dsa_cnt_wilbur_cross }
+	retire_character = dsa_cnt_wilbur_cross
+}
+custom_effect_tooltip = dsa_tt_cnt_cross_steps_aside
+if = {
+	limit = { has_idea = dsa_cnt_scholar_governor_spirit }
+	remove_ideas = dsa_cnt_scholar_governor_spirit
+}
+add_ideas = dsa_cnt_nutmeg_spirit
+"""
+
+[[focus]]
+id = "dsa_cnt_the_state_light_company"
+name = "The State Light Company"
+desc = "The chairman of the Republican Party was also the president of the light company, which saved on telephone calls. The state buys the wires, on a sealed bid."
+icon = "GFX_focus_generic_hydroelectric_energy"
+x = 5
+y = 5
+requires = ["dsa_cnt_the_nutmeg_state"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = industrial_complex size > 0 } }
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_political_power = -25
+dsa_calm_business_federation = yes
+"""
+
+[[focus]]
+id = "dsa_cnt_the_unplowed_road"
+name = "The Unplowed Road"
+desc = "The president has declined to buy new snowplows, a new flag or a new car. There are complaints. There is also a surplus, the only one in New England, and he will show you the passbook."
+icon = "GFX_goal_generic_military_deal"
+x = 5
+y = 6
+requires = ["dsa_cnt_the_state_light_company"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_political_power = 50
+add_stability = 0.02
+"""
+
+# ---- The Connecticut National State (fascist): written critically (docs/lore.md) ----
+
+[[focus]]
+id = "dsa_cnt_a_camp_at_kettletown"
+name = "A Camp at Kettletown"
+desc = "The German-American Bund wants land in the Connecticut hills for a camp with a parade ground, two hours from New York. The people of Southbury have read what the parades are for. The Bund's friends in Hartford think that the people of Southbury should mind their own business."
+icon = "GFX_focus_CZE_unify_the_fascist_parties"
+x = 9
+y = 1
+cost = 7
+requires = ["dsa_cnt_the_general_assembly_sits"]
+exclusive = ["dsa_cnt_the_professors_bills", "dsa_cnt_the_roofers_budget", "dsa_cnt_the_brass_valley_meets"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 1
+modifier = { factor = 5 has_government = fascism }
+"""
+reward = """
+add_popularity = { ideology = fascism popularity = 0.05 }
+add_to_variable = { var = dsa_mv_far_right value = 5 }
+clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_nazi_boycott value = 5 }
+clamp_variable = { var = dsa_mv_nazi_boycott min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_cnt_over_the_heads_of_southbury"
+name = "Over the Heads of Southbury"
+desc = "A town meeting votes the camp down. The camp opens. At night the farmers nearby can hear the singing, and see who drives up from Hartford to join in."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 9
+y = 2
+requires = ["dsa_cnt_a_camp_at_kettletown"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = fascism popularity = 0.05 }
+add_stability = -0.04
+"""
+
+[[focus]]
+id = "dsa_cnt_the_wrong_names"
+name = "The Wrong Names"
+desc = "The Bund's friends in the gun shops have made a list of toolmakers with the wrong names. The best barrel man at one works is on it. He has made rifles for this state for thirty years, and is walked to the gate by two boys."
+icon = "GFX_focus_generic_strike_at_democracy2"
+x = 9
+y = 3
+requires = ["dsa_cnt_over_the_heads_of_southbury"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = fascism popularity = 0.05 }
+add_stability = -0.04
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+add_to_variable = { var = dsa_mv_nazi_boycott value = 5 }
+clamp_variable = { var = dsa_mv_nazi_boycott min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_cnt_the_national_state"
+name = "The Connecticut National State"
+desc = "Uniforms on the capitol lawn. The professor is allowed to take one suitcase of books and is asked to open it."
+icon = "GFX_focus_generic_military_dictatorship"
+x = 9
+y = 4
+requires = ["dsa_cnt_the_wrong_names"]
+filters = ["POLITICAL"]
+available = """
+date > 1938.6.1
+OR = {
+	has_government = fascism
+	fascism > 0.3
+}
+"""
+ai = 5
+reward = """
+set_politics = { ruling_party = fascism elections_allowed = no }
+dsa_cnt_the_bund_arrives = yes
+promote_character = dsa_cnt_the_bund
+if = {
+	limit = { has_character = dsa_cnt_wilbur_cross }
+	retire_character = dsa_cnt_wilbur_cross
+}
+custom_effect_tooltip = dsa_tt_cnt_cross_exile
+if = {
+	limit = { has_idea = dsa_cnt_scholar_governor_spirit }
+	remove_ideas = dsa_cnt_scholar_governor_spirit
+}
+add_ideas = dsa_cnt_national_state_spirit
+"""
+
+[[focus]]
+id = "dsa_cnt_the_laughlin_plan"
+name = "The Laughlin Plan"
+desc = "In a file at Hartford there is a plan by the eugenicist Harry Laughlin for sorting the people of Connecticut into those who may have children and those who may not. Governor Cross had left it in the file. Clerks are now going from town to town with the forms. In Bridgeport and New Haven people hide their grandparents, their brothers and their papers, and those who can get to New York go."
+icon = "GFX_focus_generic_strike_at_democracy3"
+x = 9
+y = 5
+requires = ["dsa_cnt_the_national_state"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_stability = -0.06
+add_ideas = dsa_cnt_the_sorted_spirit
+custom_effect_tooltip = dsa_tt_cnt_lasting
+every_country = {
+	limit = { OR = { tag = NYK tag = MAS tag = RIS tag = ENG tag = VMT } }
+	add_opinion_modifier = { target = ROOT modifier = dsa_cnt_national_state }
+}
+"""
+
+[[focus]]
+id = "dsa_cnt_the_silent_lathes"
+name = "The Silent Lathes"
+desc = "Barrels come out of the shops a hair too wide. No one can say whose lathe it was. There are not enough toolmakers left to find out."
+icon = "GFX_focus_generic_strike_at_democracy1"
+x = 9
+y = 6
+requires = ["dsa_cnt_the_laughlin_plan"]
+filters = ["POLITICAL"]
+ai = 4
+reward = """
+add_political_power = 50
+add_stability = -0.04
+add_manpower = -2000
+"""
+
+# ---- The Connecticut Workers' Commonwealth (communist) ----
+
+[[focus]]
+id = "dsa_cnt_the_brass_valley_meets"
+name = "The Brass Valley Meets"
+desc = "Waterbury and the towns below it make most of the country's brass: the buttons, the shell cases, the faucets. The people who make it came from a dozen countries, and were kept in a dozen clubs by foremen who found that useful."
+icon = "GFX_focus_generic_red_flags"
+x = 13
+y = 1
+cost = 7
+requires = ["dsa_cnt_the_general_assembly_sits"]
+exclusive = ["dsa_cnt_the_professors_bills", "dsa_cnt_the_roofers_budget", "dsa_cnt_a_camp_at_kettletown"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 1
+modifier = { factor = 5 has_government = communism }
+"""
+reward = """
+add_popularity = { ideology = communism popularity = 0.05 }
+dsa_movements_boost_communism = yes
+"""
+
+[[focus]]
+id = "dsa_cnt_the_flying_squadrons"
+name = "The Flying Squadrons"
+desc = "In the great textile strike of 1934, pickets went from mill to mill by car, and a mill that had been working at nine was out by ten. The cars still run."
+icon = "GFX_focus_generic_truck"
+x = 13
+y = 2
+requires = ["dsa_cnt_the_brass_valley_meets"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.1 }
+add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+[[focus]]
+id = "dsa_cnt_the_toolmakers_vote"
+name = "The Toolmakers Vote"
+desc = "Skilled men are slow to join anything. They want to see the drawings first. When the toolmakers of Hartford and New Haven do sign, the owners stop laughing."
+icon = "GFX_focus_FIN_finnish_federation_of_trade_unions"
+x = 13
+y = 3
+requires = ["dsa_cnt_the_flying_squadrons"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.1 }
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_cnt_the_quiet_factories"
+name = "The Quiet Factories"
+desc = "Nobody marches. At noon on a Tuesday every belt in the valley stops, and people sit down beside their machines and unwrap their sandwiches. They have brought enough for a week."
+icon = "GFX_focus_generic_strike_at_democracy1"
+x = 13
+y = 4
+requires = ["dsa_cnt_the_toolmakers_vote"]
+filters = ["POLITICAL"]
+available = "date > 1937.1.1"
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.1 }
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_cnt_the_workers_commonwealth"
+name = "The Connecticut Workers' Commonwealth"
+desc = "Isadore Wofsy ran for governor and got twelve hundred votes. The shop councils have now elected him without a campaign, and he is said to be looking for the twelve hundred."
+icon = "GFX_focus_GER_proletarian_dictatorship"
+x = 13
+y = 5
+requires = ["dsa_cnt_the_quiet_factories"]
+filters = ["POLITICAL"]
+available = """
+date > 1938.1.1
+OR = {
+	has_government = communism
+	communism > 0.3
+}
+"""
+ai = 5
+reward = """
+set_politics = { ruling_party = communism elections_allowed = no }
+dsa_cnt_isadore_wofsy_arrives = yes
+promote_character = dsa_cnt_isadore_wofsy
+if = {
+	limit = { has_character = dsa_cnt_wilbur_cross }
+	retire_character = dsa_cnt_wilbur_cross
+}
+custom_effect_tooltip = dsa_tt_cnt_cross_exile
+if = {
+	limit = { has_idea = dsa_cnt_scholar_governor_spirit }
+	remove_ideas = dsa_cnt_scholar_governor_spirit
+}
+add_ideas = dsa_workers_commonwealth_spirit
+"""
+
+[[focus]]
+id = "dsa_cnt_guns_without_owners"
+name = "Guns Without Owners"
+desc = "The most famous names in American firearms are painted out over the factory doors. The new sign says Works Number One. Orders are up, and nobody has decided yet what the orders are for."
+icon = "GFX_goal_generic_construct_mil_factory"
+x = 13
+y = 6
+requires = ["dsa_cnt_the_workers_commonwealth"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = arms_factory size > 0 } }
+	add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+}
+add_political_power = -25
+"""
+
+[[focus]]
+id = "dsa_cnt_the_shop_rules"
+name = "The Shop Rules"
+desc = "A man from the Party has been placed in every shop to improve its spirit. The toolmakers have measured him and found him out of true."
+icon = "GFX_focus_generic_conspiracy"
+x = 13
+y = 7
+requires = ["dsa_cnt_guns_without_owners"]
+filters = ["POLITICAL"]
+ai = 4
+reward = """
+add_political_power = 75
+add_stability = -0.05
+add_to_variable = { var = dsa_mv_communist_left value = 5 }
+clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+dsa_movements_update_drift = yes
+"""
+
+# ========================================================= THE GUNMAKERS ====
+
+[[focus]]
+id = "dsa_cnt_the_gunmakers_order_book"
+name = "The Gunmakers' Order Book"
+desc = "Colt at Hartford, Winchester at New Haven, Remington at Bridgeport. Half the frontier was won and lost with things made along one short railroad line. There are now some fifty new armies on the continent, and all of them have written."
+icon = "GFX_goal_generic_small_arms"
+x = 33
+y = 5
+requires = ["dsa_state_arsenal"]
+filters = ["INDUSTRY", "RESEARCH"]
+ai = 14
+reward = """
+add_tech_bonus = { name = dsa_cnt_the_gunmakers_order_book bonus = 1.0 uses = 1 category = infantry_weapons }
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_cnt_sell_to_all_comers"
+name = "Sell to All Comers"
+desc = "Money is money, and a rifle does not ask who is carrying it. In the last war but one, both sides had Connecticut guns, and both sides paid."
+icon = "GFX_goal_generic_trade"
+x = 32
+y = 6
+requires = ["dsa_cnt_the_gunmakers_order_book"]
+exclusive = ["dsa_cnt_arm_our_own"]
+filters = ["INDUSTRY", "INTERNATIONAL_TRADE"]
+ai = 20
+reward = """
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = arms_factory size > 0 } }
+	add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+}
+add_ideas = dsa_cnt_sold_in_hartford_spirit
+add_stability = -0.02
+"""
+
+[[focus]]
+id = "dsa_cnt_arm_our_own"
+name = "For the Defense of These Towns"
+desc = "No Connecticut gun will be sold to a government that might point it at a neighbor. That leaves the Guard, and one or two countries in the Pacific."
+icon = "GFX_focus_BRA_national_guard"
+x = 34
+y = 6
+requires = ["dsa_cnt_the_gunmakers_order_book"]
+exclusive = ["dsa_cnt_sell_to_all_comers"]
+filters = ["INDUSTRY", "WAR_SUPPORT"]
+ai = 18
+reward = """
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = arms_factory size > 0 } }
+	add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+}
+add_ideas = dsa_cnt_home_orders_spirit
+add_war_support = 0.03
+"""
+
+[[focus]]
+id = "dsa_cnt_the_brass_mills"
+name = "The Brass Mills"
+desc = "Scovill, Chase and American Brass can turn out cartridge cases or lipstick tubes on the same presses. Lipstick has held up better in the slump than one would think."
+icon = "GFX_goal_generic_production"
+x = 36
+y = 4
+requires = ["dsa_reopen_the_mills"]
+filters = ["INDUSTRY"]
+ai = 22
+reward = """
+if = {
+	limit = { 1179 = { is_owned_and_controlled_by = ROOT } }
+	1179 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+}
+dsa_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_cnt_east_hartford"
+name = "East Hartford"
+desc = "Pratt and Whitney has been making aero-engines for ten years, on a site with room for a good deal more. The Wasp and the Hornet pull a good many of the airliners in this country, whatever this country is now. Frederick Rentschler would like the state to stand well back."
+icon = "GFX_focus_generic_aircraft_production"
+x = 42
+y = 4
+requires = ["dsa_state_university_research"]
+filters = ["RESEARCH"]
+ai = 14
+reward = """
+add_tech_bonus = { name = dsa_cnt_east_hartford bonus = 0.5 uses = 1 category = air_equipment }
+air_experience = 10
+"""
+
+[[focus]]
+id = "dsa_cnt_engines_for_the_world"
+name = "Engines for the World"
+desc = "Anyone can glue wings together. Very few people can make nine cylinders agree with one another. Sell the engines, and let other countries have the crashes."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 41
+y = 5
+requires = ["dsa_cnt_east_hartford"]
+exclusive = ["dsa_cnt_airframes_at_stratford"]
+filters = ["INDUSTRY", "INTERNATIONAL_TRADE"]
+ai = 20
+reward = """
+if = {
+	limit = { 1086 = { is_owned_and_controlled_by = ROOT } }
+	1086 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+}
+add_ideas = dsa_cnt_engine_trade_spirit
+"""
+
+[[focus]]
+id = "dsa_cnt_airframes_at_stratford"
+name = "Wings at Stratford"
+desc = "Igor Sikorsky builds flying boats at Stratford beside the Housatonic, in a hat. Put the engines in our own aircraft and keep both ends of the business."
+icon = "GFX_goal_generic_air_fighter"
+x = 43
+y = 5
+requires = ["dsa_cnt_east_hartford"]
+exclusive = ["dsa_cnt_engines_for_the_world"]
+filters = ["INDUSTRY", "RESEARCH"]
+ai = 20
+reward = """
+if = {
+	limit = { 1179 = { is_owned_and_controlled_by = ROOT } }
+	1179 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+}
+add_tech_bonus = { name = dsa_cnt_airframes_at_stratford bonus = 1.0 uses = 1 category = light_fighter category = naval_air }
+"""
+
+[[focus]]
+id = "dsa_cnt_mr_sikorskys_windmill"
+name = "Mr. Sikorsky's Windmill"
+desc = "Mr. Sikorsky has an idea for an aircraft that goes straight up. He has been having it since Kiev. He proposes to test it himself, in the same hat."
+icon = "GFX_focus_generic_air_research_boost"
+x = 42
+y = 6
+requires_any = ["dsa_cnt_engines_for_the_world", "dsa_cnt_airframes_at_stratford"]
+filters = ["RESEARCH"]
+ai = 8
+reward = """
+add_tech_bonus = { name = dsa_cnt_mr_sikorskys_windmill bonus = 0.5 uses = 1 category = support_tech category = electronics }
+dsa_push_technocracy = yes
+"""
+
+[[focus]]
+id = "dsa_cnt_the_new_haven"
+name = "The New Haven"
+desc = "The New York, New Haven and Hartford Railroad runs from Grand Central to Boston, and has been bankrupt since October. It still carries everything Connecticut makes. It would be pleasant to know who owns it."
+icon = "GFX_focus_generic_railroad"
+x = 29
+y = 6
+requires = ["dsa_industrial_expansion"]
+filters = ["INDUSTRY"]
+ai = 12
+reward = """
+dsa_strengthen_works = yes
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_cnt_buy_the_railroad"
+name = "Buy the Railroad"
+desc = "The state pays pennies on the dollar for the track, the stations and Cedar Hill yard. The trains begin to run on time, about which the governor asks people not to make jokes."
+icon = "GFX_goal_generic_construction"
+x = 28
+y = 7
+requires = ["dsa_cnt_the_new_haven"]
+exclusive = ["dsa_cnt_the_trustees_terms"]
+filters = ["INDUSTRY"]
+ai = 12
+reward = """
+if = {
+	limit = { has_idea = dsa_cnt_new_haven_receivership_spirit }
+	remove_ideas = dsa_cnt_new_haven_receivership_spirit
+}
+if = {
+	limit = { 1179 = { is_owned_and_controlled_by = ROOT } }
+	1179 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+if = {
+	limit = { 1086 = { is_owned_and_controlled_by = ROOT } }
+	1086 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+add_political_power = -50
+add_ideas = dsa_cnt_state_railroad_spirit
+"""
+
+[[focus]]
+id = "dsa_cnt_the_trustees_terms"
+name = "The Trustees' Terms"
+desc = "The bondholders live in New York and will run the road themselves if the state gives up its say in the fares. The line to Grand Central is repainted. The branch lines are advertised as scenic walks."
+icon = "GFX_focus_GER_the_swiss_gold"
+x = 30
+y = 7
+requires = ["dsa_cnt_the_new_haven"]
+exclusive = ["dsa_cnt_buy_the_railroad"]
+filters = ["INDUSTRY", "INTERNATIONAL_TRADE"]
+ai = 11
+reward = """
+if = {
+	limit = { has_idea = dsa_cnt_new_haven_receivership_spirit }
+	remove_ideas = dsa_cnt_new_haven_receivership_spirit
+}
+add_political_power = 50
+if = {
+	limit = { 1179 = { is_owned_and_controlled_by = ROOT } }
+	1179 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+}
+if = {
+	limit = { country_exists = NYK }
+	NYK = { add_opinion_modifier = { target = ROOT modifier = dsa_cnt_trustees } }
+	add_opinion_modifier = { target = NYK modifier = dsa_cnt_trustees }
+}
+dsa_push_business_federation = yes
+"""
+
+# ========================================================= STEADY HABITS ====
+
+[[focus]]
+id = "dsa_cnt_a_land_of_steady_habits"
+name = "A Land of Steady Habits"
+desc = "Connecticut is proud of never having been excited. It has an old university, a new flood, several hundred church suppers and a file at the capitol that the governor would prefer not to discuss."
+icon = "GFX_focus_generic_sympathetic_judges"
+x = 20
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 12
+reward = """
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_cnt_burn_the_laughlin_report"
+name = "Close the Laughlin File"
+desc = "A state commission asked Harry Laughlin, an authority on breeding, to survey the people of Connecticut. He proposed that a number of them be prevented from having children. The report was never carried out. Read it into the record, name the men who asked for it, and forbid it by law."
+icon = "GFX_focus_generic_court"
+x = 18
+y = 1
+requires = ["dsa_cnt_a_land_of_steady_habits"]
+exclusive = ["dsa_cnt_leave_it_in_the_file"]
+filters = ["STABILITY"]
+available = "NOT = { has_government = fascism }"
+ai = 14
+reward = """
+add_stability = 0.04
+add_political_power = -15
+custom_effect_tooltip = dsa_tt_cnt_laughlin
+"""
+
+[[focus]]
+id = "dsa_cnt_leave_it_in_the_file"
+name = "Leave It in the File"
+desc = "Some respectable people signed that report, and one or two give generously. The file goes back in the drawer. The people it describes were never told that it exists, but one of the typists has a brother."
+icon = "GFX_goal_generic_military_deal"
+x = 22
+y = 1
+requires = ["dsa_cnt_a_land_of_steady_habits"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_political_power = 25
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_cnt_chairs_at_new_haven"
+name = "Chairs at New Haven"
+desc = "Physicists, doctors and a man who knows everything about Etruscan verbs have been dismissed from German universities for having the wrong grandparents. New Haven has chairs, libraries and weather that will not surprise them."
+icon = "GFX_focus_ARG_universidad_de_buenos_aires"
+x = 18
+y = 2
+requires = ["dsa_cnt_burn_the_laughlin_report"]
+filters = ["RESEARCH"]
+ai = 12
+reward = """
+add_ideas = dsa_cnt_the_exiles_chairs_spirit
+dsa_push_nazi_boycott = yes
+add_political_power = -25
+"""
+
+[[focus]]
+id = "dsa_cnt_the_same_gate"
+name = "The Same Gate"
+desc = "A Black machinist with papers from a Southern shipyard is offered a broom at the gun works. State contracts will now go to the plants that offer him a lathe. Several foremen have discovered that they had a lathe all along."
+icon = "GFX_goal_generic_construct_civ_factory"
+x = 20
+y = 1
+requires = ["dsa_cnt_a_land_of_steady_habits"]
+filters = ["INDUSTRY", "STABILITY"]
+available = "date > 1937.1.1"
+ai = 12
+reward = """
+add_ideas = dsa_fair_employment_spirit
+add_political_power = -25
+add_manpower = 1000
+"""
+
+[[focus]]
+id = "dsa_cnt_the_flood_wall"
+name = "The Flood Wall"
+desc = "In March the river came thirty-seven feet up into Hartford, and people rowed to the bank. A dike will cost less than another spring like that, and Hartford is full of men who do that kind of sum for a living."
+icon = "GFX_focus_generic_land_reclamation"
+x = 22
+y = 2
+requires = ["dsa_cnt_a_land_of_steady_habits"]
+filters = ["INDUSTRY", "STABILITY"]
+available = "date > 1936.4.1"
+ai = 12
+reward = """
+if = {
+	limit = { 1086 = { is_owned_and_controlled_by = ROOT } }
+	1086 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+dsa_strengthen_works = yes
+add_stability = 0.02
+"""
+
+# ========================================= THE FORTY-THIRD AND THE BOATS ====
+
+[[focus]]
+id = "dsa_cnt_the_architects_division"
+name = "The Architect's Division"
+desc = "Morris Payne designs buildings in New London and commands the 43rd Division from Hartford. Half of it is in Maine, Vermont and Rhode Island. He has drawn up a plan, to scale."
+icon = "GFX_focus_BRA_national_guard"
+x = 62
+y = 1
+requires = ["dsa_the_guard_answers_to_the_state"]
+filters = ["ARMY_XP"]
+ai = 12
+reward = """
+army_experience = 15
+dsa_strengthen_training = yes
+"""
+
+[[focus]]
+id = "dsa_cnt_letters_to_three_capitals"
+name = "Letters to Three Capitals"
+desc = "Augusta, Montpelier and Providence each have a piece of the 43rd and none can use it alone. Propose one staff, one summer camp and one set of maps. Nobody has to salute anybody new."
+icon = "GFX_goal_generic_alliance"
+x = 61
+y = 2
+requires = ["dsa_cnt_the_architects_division"]
+exclusive = ["dsa_cnt_a_brigade_of_our_own"]
+filters = ["ARMY_XP", "INTERNATIONAL_TRADE"]
+ai = 12
+reward = """
+dsa_strengthen_standing = yes
+every_country = {
+	limit = { OR = { tag = MNE tag = VMT tag = RIS } }
+	add_opinion_modifier = { target = ROOT modifier = dsa_cnt_forty_third }
+}
+add_doctrine_cost_reduction = { name = dsa_cnt_letters_to_three_capitals cost_reduction = 0.5 uses = 1 category = land_doctrine }
+"""
+
+[[focus]]
+id = "dsa_cnt_a_brigade_of_our_own"
+name = "A Brigade of Our Own"
+desc = "James Haggerty's 85th Brigade has a regiment at Hartford and another at New Haven, and has never needed Vermont for anything. Fill it up with our own people."
+icon = "GFX_goal_generic_allies_build_infantry"
+x = 63
+y = 2
+requires = ["dsa_cnt_the_architects_division"]
+filters = ["ARMY_XP", "MANPOWER"]
+ai = 10
+reward = """
+dsa_strengthen_reserves = yes
+army_experience = 15
+"""
+
+[[focus]]
+id = "dsa_cnt_the_tank_company_at_branford"
+name = "Tanks from the Machine Shops"
+desc = "The Guard has a tank company, with more mechanics in it than tanks. Every one of the mechanics has a drawing of a better tank."
+icon = "GFX_goal_generic_army_motorized"
+x = 65
+y = 2
+requires = ["dsa_recruit_the_regulars"]
+filters = ["RESEARCH", "ARMY_XP"]
+ai = 8
+reward = """
+add_tech_bonus = { name = dsa_cnt_the_tank_company_at_branford bonus = 0.5 uses = 1 category = armor category = motorized_equipment }
+army_experience = 10
+"""
+
+[[focus]]
+id = "dsa_cnt_the_fliers_general"
+name = "The Flying Adjutant"
+desc = "William Ladd is adjutant general of Connecticut and still flies with the observation squadron. Colonels have learned to look up before saying anything about the staff."
+icon = "GFX_goal_generic_build_airforce"
+x = 67
+y = 2
+requires = ["dsa_state_air_service"]
+filters = ["AIR_XP"]
+ai = 10
+reward = """
+air_experience = 20
+dsa_strengthen_training = yes
+"""
+
+[[focus]]
+id = "dsa_cnt_the_boats_at_groton"
+name = "The Boats at Groton"
+desc = "Electric Boat at Groton builds submarines, and across the river is the base where the Navy taught men to live in them. The company has a yard full of steel, one customer, and the customer has dissolved."
+icon = "GFX_goal_generic_navy_submarine"
+x = 72
+y = 2
+requires = ["dsa_state_navy"]
+filters = ["NAVY_XP", "RESEARCH"]
+ai = 16
+reward = """
+add_tech_bonus = { name = dsa_cnt_the_boats_at_groton bonus = 1.0 uses = 1 category = ss_tech }
+navy_experience = 10
+"""
+
+[[focus]]
+id = "dsa_cnt_boats_for_any_flag"
+name = "Boats for Any Flag"
+desc = "The company has sold submarines to both sides of a quarrel before, and a Senate committee was rude about it. There is no Senate now. The neighbors have started counting periscopes."
+icon = "GFX_goal_generic_trade"
+x = 71
+y = 3
+requires = ["dsa_cnt_the_boats_at_groton"]
+exclusive = ["dsa_cnt_the_sound_flotilla"]
+filters = ["INDUSTRY", "NAVY_XP"]
+ai = 14
+reward = """
+if = {
+	limit = { 1179 = { is_owned_and_controlled_by = ROOT } }
+	1179 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+}
+add_political_power = 50
+add_stability = -0.03
+every_country = {
+	limit = { OR = { tag = MAS tag = NYK tag = RIS } }
+	add_opinion_modifier = { target = ROOT modifier = dsa_cnt_boats_for_sale }
+}
+"""
+
+[[focus]]
+id = "dsa_cnt_the_sound_flotilla"
+name = "The Sound Flotilla"
+desc = "Keep the boats. Long Island Sound is a hundred miles long and has two ends. A small state with ten submarines in it will be spoken to politely."
+icon = "GFX_goal_generic_build_navy"
+x = 73
+y = 3
+requires = ["dsa_cnt_the_boats_at_groton"]
+exclusive = ["dsa_cnt_boats_for_any_flag"]
+filters = ["INDUSTRY", "NAVY_XP"]
+ai = 17
+reward = """
+if = {
+	limit = { 1179 = { is_owned_and_controlled_by = ROOT } }
+	1179 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+}
+add_ideas = dsa_cnt_sound_flotilla_spirit
+navy_experience = 15
+"""
+
+[[focus]]
+id = "dsa_cnt_the_hundred_foot_tank"
+name = "The Hundred-Foot Tank"
+desc = "At the submarine base is a tower with a hundred feet of water in it. Recruits are let in at the bottom and are expected at the top. Everyone who has done it says the same thing, which is nothing, for about a minute."
+icon = "GFX_goal_generic_navy_doctrines_tactics"
+x = 72
+y = 4
+requires_any = ["dsa_cnt_boats_for_any_flag", "dsa_cnt_the_sound_flotilla"]
+filters = ["NAVY_XP"]
+ai = 9
+reward = """
+add_doctrine_cost_reduction = { name = dsa_cnt_the_hundred_foot_tank cost_reduction = 0.5 uses = 1 category = naval_doctrine }
+navy_experience = 15
+"""
+
+# ==================================================== BETWEEN TWO CITIES ====
+
+[[focus]]
+id = "dsa_cnt_between_two_cities"
+name = "Between Two Cities"
+desc = "One end of Connecticut reads the New York papers and the other reads the Boston ones. A hundred trains a day go from Stamford into another country and come back in time for dinner. Sooner or later somebody will ask which side we are on."
+icon = "GFX_goal_generic_political_pressure"
+x = 86
+y = 1
+cost = 5
+requires = ["dsa_a_sovereign_state"]
+filters = ["POLITICAL"]
+ai = 12
+reward = """
+add_political_power = 25
+dsa_strengthen_standing = yes
+"""
+
+[[focus]]
+id = "dsa_cnt_a_second_hartford_convention"
+name = "A Second Hartford Convention"
+desc = "The last time New England met at Hartford was in the winter of 1814. It aired its grievances with great care, and by the time it had finished the war was over and everyone took it for treason. The hall is still available."
+icon = "GFX_focus_ARG_the_buenos_aires_conference"
+x = 85
+y = 2
+requires = ["dsa_cnt_between_two_cities"]
+exclusive = ["dsa_cnt_the_five_fifteen"]
+filters = ["INTERNATIONAL_TRADE"]
+available = """
+country_exists = MAS
+NOT = { has_war_with = MAS }
+"""
+ai = 14
+reward = """
+custom_effect_tooltip = dsa_tt_cnt_offer_mas
+MAS = { country_event = { id = dsa_cnt.5 days = 1 } }
+"""
+
+[[focus]]
+id = "dsa_cnt_the_five_fifteen"
+name = "The Five-Fifteen from Grand Central"
+desc = "Fairfield County works in New York and sleeps in Connecticut. Ask Albany for one pass, one fare and no customs men in the dining car. In return New York will want to know that we have no other plans."
+icon = "GFX_focus_generic_railroad"
+x = 87
+y = 2
+requires = ["dsa_cnt_between_two_cities"]
+filters = ["INTERNATIONAL_TRADE"]
+available = """
+country_exists = NYK
+NOT = { has_war_with = NYK }
+"""
+ai = 9
+reward = """
+custom_effect_tooltip = dsa_tt_cnt_offer_nyk
+NYK = { country_event = { id = dsa_cnt.8 days = 1 } }
+"""
+
+[[focus]]
+id = "dsa_cnt_the_councils_clerk"
+name = "The Council's Clerk"
+desc = "Boston has the seat, the speeches and the photographs. Connecticut asked only to write the minutes. It is surprising what a thing turns out to have decided."
+icon = "GFX_goal_generic_scientific_exchange"
+x = 84
+y = 3
+requires = ["dsa_cnt_a_second_hartford_convention"]
+filters = ["POLITICAL", "INTERNATIONAL_TRADE"]
+ai = 10
+reward = """
+dsa_strengthen_standing = yes
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_cnt_the_line_at_greenwich"
+name = "The Line at Greenwich"
+desc = "A friendly border is still a border. Put up a small, handsome customs house at Greenwich, with a flag, and let the commuters wave their passes at it."
+icon = "GFX_focus_AFG_border_guards"
+x = 88
+y = 3
+requires = ["dsa_cnt_the_five_fifteen"]
+filters = ["WAR_SUPPORT"]
+ai = 8
+reward = """
+dsa_strengthen_order = yes
+add_war_support = 0.03
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_cnt_honest_brokers"
+name = "Honest Brokers"
+desc = "Albany and Boston do not trust each other, and both trust Hartford a little. That is worth a commission. Offer a room, a stenographer and an actuary."
+icon = "GFX_focus_generic_treaty"
+x = 86
+y = 3
+requires = ["dsa_cnt_between_two_cities"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 12
+reward = """
+add_ideas = dsa_cnt_honest_brokers_spirit
+every_country = {
+	limit = { OR = { tag = MAS tag = NYK tag = RIS } }
+	add_opinion_modifier = { target = ROOT modifier = dsa_cnt_brokers }
+}
+"""
