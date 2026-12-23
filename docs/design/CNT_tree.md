@@ -24,7 +24,7 @@ drawer, and which of its two large neighbours it sits beside.
 | Foreign policy | **Kept**, less Old Claims | The colonial claims are unverified in the dossier; Between Two Cities replaces it |
 | Agendas | **Kept** | Connecticut's agenda is `join_bloc` |
 
-Size: 58 focuses of its own, 105 seen, about 55 done by 1945 in the audit's estimate, with about 10 factories, the top
+Size: 58 focuses of its own, 109 seen, about 55 done by 1945 in the audit's estimate, with about 10 factories, the top
 of its tier's budget. It is a small tree next to Maryland's, for a state of two regions.
 
 ## 2. The branches
@@ -65,7 +65,7 @@ of its tier's budget. It is a small tree next to Maryland's, for a state of two 
 | --- | --- | --- |
 | The Architect's Division, and a choice: Letters to Three Capitals, or A Brigade of Our Own | Friends in three states and doctrine, or reserves and experience | Payne and Haggerty [NWE 36][NWE 84][NWE 106] |
 | Tanks from the Machine Shops; The Flying Adjutant | Armor research; air experience | the 43rd Tank Company; Ladd [NWE 104][NWE 105] |
-| The Boats at Groton, and a choice: Boats for Any Flag, or The Sound Flotilla | A dockyard either way; 50 PP and worried neighbours, or a naval spirit | Electric Boat and the Nye Committee [NWE 54] |
+| The Boats at Groton, and a choice: Boats for Any Flag, or The Sound Flotilla | A naval base and submarine research; then a dockyard either way; 50 PP and worried neighbours, or a naval spirit | Electric Boat and the Nye Committee [NWE 54] |
 | The Hundred-Foot Tank | Naval doctrine | the escape training tank, 1930 [NWE 67] |
 
 ### 2.5 Between Two Cities (6)
@@ -99,6 +99,9 @@ was split between meetings, so the game text gives neither.
 
 ## 6. Open questions
 
+- The map gives Connecticut a dockyard and no naval base, so the shared State Navy focus, which asks for a port, is hidden
+  from it. The Boats at Groton hangs from the Guard instead and builds the base. A base on the map from the start would be
+  truer to New London.
 - `dsa_cnt_the_bund` is a new collective leader for the fascist path, so the game no longer generates one.
 - Massachusetts can offer Connecticut a federal New England (dsa_mas.7) after Connecticut has offered its convention.
   Both can stand, but the two texts do not mention each other.
