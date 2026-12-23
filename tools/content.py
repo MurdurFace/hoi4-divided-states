@@ -666,9 +666,14 @@ class Content:
             gone = self.gone(kept, hidden, sbyid)
             visible = {fid: dx for fid, dx in kept.items() if fid not in gone}
             known = {**{fid: sbyid[fid] for fid in visible}, **{f["id"]: f for f in own}}
+            leaders = {b["leader"] for b in self.blocs["blocs"].values()}
+            never = {fid for fid in kept if not self.branch_visible(sbyid[fid].get("allow_branch", ""), tag, self.traits(tag),
+                                                                    self.blocs["nations"].get(tag, {}), leaders)}
+            unseen = self.gone(kept, never | hidden, sbyid)    # also those whose branch never opens for this country
             for f in own:
-                for p in f.get("requires", []) + f.get("requires_any", []):
-                    if p in sbyid and p not in visible:
+                every, some = f.get("requires", []), f.get("requires_any", [])
+                for p in every + some:
+                    if p in sbyid and (p not in visible or p in unseen and (p in every or all(q in unseen for q in some))):
                         self.errors.append(f"{swhere}: {f['id']} requires {p}, which {tag} does not see")
                 if f["id"] in sbyid:
                     self.errors.append(f"{swhere}: {f['id']} has the id of a shared focus")
