@@ -74,7 +74,7 @@ costs stability, people, trade and two friends, and the AI never takes it. The c
 | 3 | 11 June 1936 | The Island Would Like a Word | Real association and date [46] [90] [91]. The request for the hall is invented |
 | 4 | August 1936 | The Reverend Leader | Real expulsion [7]. The dossier says three others left with him |
 | 5 | January 1937 | A Kingdom for the Duke | Real rumour [46]. Does not fire if Edward VIII kept the throne |
-| 6 | 1 June 1937 | The First of June | Real result: 31, 8, 7 [5] |
+| 6 | 2 June 1937, the day after the vote | The First of June | Real result: 31, 8, 7 [5] |
 | 7 | 20 May 1938 | The Post Office | Real occupation [63] |
 | 8 | When Japan is at war with China | Scrap for Yokohama | Real pickets of 1938 to 1939 [50] |
 | 13 to 15 | After *The Yukon Terms* | The Yukon and the school at Dawson | Real talks. The school's role rests on **one newspaper column** [62] |

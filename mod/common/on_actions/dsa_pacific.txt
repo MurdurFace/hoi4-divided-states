@@ -33,6 +33,19 @@ on_actions = {
 					event_target:dsa_pacific_voice = { country_event = { id = dsa_pacific.30 days = 12 } }
 				}
 			}
+			if = { limit = { country_exists = BCL } BCL = { set_variable = { dsa_title_treaty = 35 } } }
+			if = { limit = { country_exists = ABA } ABA = { set_variable = { dsa_title_treaty = 35 } } }
+			if = { limit = { country_exists = SKW } SKW = { set_variable = { dsa_title_treaty = 35 } } }
+			if = { limit = { country_exists = MNB } MNB = { set_variable = { dsa_title_treaty = 20 } } }
+			if = { limit = { country_exists = ONT } ONT = { set_variable = { dsa_title_treaty = 35 } } }
+			if = { limit = { country_exists = QUE } QUE = { set_variable = { dsa_title_treaty = 25 } } }
+			if = { limit = { country_exists = NVS } NVS = { set_variable = { dsa_title_treaty = 25 } } }
+			if = { limit = { country_exists = NBR } NBR = { set_variable = { dsa_title_treaty = 15 } } }
+			if = { limit = { country_exists = PEI } PEI = { set_variable = { dsa_title_treaty = 15 } } }
+			if = { limit = { country_exists = NFL } NFL = { set_variable = { dsa_title_treaty = 15 } } }
+			if = { limit = { country_exists = ABA } ABA = { set_variable = { dsa_title_metis = 35 } } }
+			if = { limit = { country_exists = SKW } SKW = { set_variable = { dsa_title_metis = 25 } } }
+			if = { limit = { country_exists = MNB } MNB = { set_variable = { dsa_title_metis = 20 } } }
 		}
 	}
 	on_monthly = {
@@ -261,6 +274,45 @@ on_actions = {
 				limit = { dsa_union_is_back = yes NOT = { has_country_flag = dsa_union_noticed } }
 				set_country_flag = dsa_union_noticed
 				country_event = { id = dsa_pacific.62 days = 14 }
+			}
+			}
+			if = {
+				limit = { dsa_is_province = yes }
+			dsa_find_voices = yes
+			if = {
+				limit = { NOT = { has_country_flag = dsa_title_treaty_settled } check_variable = { dsa_title_treaty > 0 } }
+				add_to_variable = { dsa_title_treaty = 0.5 }
+				clamp_variable = { var = dsa_title_treaty min = 0 max = 60 }
+				if = {
+					limit = { check_variable = { dsa_title_treaty > 24 } date > 1936.3.1 NOT = { has_country_flag = dsa_title_treaty_waiting } }
+					random = {
+						chance = 10
+						set_country_flag = { flag = dsa_title_treaty_waiting value = 1 days = 60 }
+						dsa_title_demand_treaty = yes
+					}
+				}
+			}
+			if = {
+				limit = { has_country_flag = dsa_ca_walked_out NOT = { has_country_flag = dsa_title_left } }
+				set_country_flag = dsa_title_left
+				country_event = { id = dsa_title.40 days = 10 }
+			}
+			}
+			if = {
+				limit = { OR = { original_tag = ABA original_tag = SKW original_tag = MNB } }
+			dsa_find_voices = yes
+			if = {
+				limit = { NOT = { has_country_flag = dsa_title_metis_settled } check_variable = { dsa_title_metis > 0 } }
+				add_to_variable = { dsa_title_metis = 0.5 }
+				clamp_variable = { var = dsa_title_metis min = 0 max = 60 }
+				if = {
+					limit = { check_variable = { dsa_title_metis > 24 } date > 1936.3.1 NOT = { has_country_flag = dsa_title_metis_waiting } }
+					random = {
+						chance = 10
+						set_country_flag = { flag = dsa_title_metis_waiting value = 1 days = 60 }
+						dsa_title_demand_metis = yes
+					}
+				}
 			}
 			}
 		}
