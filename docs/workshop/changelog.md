@@ -2,6 +2,25 @@
 
 Paste the newest entry into the Workshop change notes box when uploading.
 
+## 1.2.0 - Canada
+
+Finish a game you have running before you update: the map has changed.
+
+- All ten provinces are playable, Newfoundland included, and each has a focus tree of its own. Nine start as provinces of
+  Canada, with Ottawa as a small country beside them.
+- Confederation is suspended. Ottawa has a limited store of gold. Ask it for a loan, sign new terms, hold a vote on leaving, or
+  leave and come back. If five provinces sign, Ottawa can proclaim a new Confederation.
+- Every province has a rule of its own:
+  - Ontario decides whether to send Ottawa its share. Quebec governs with a majority of six.
+  - Alberta has promised a dividend and cannot print money. Saskatchewan waits for the harvest. Manitoba bargains.
+  - British Columbia sells to rival customers. Nova Scotia threatens to leave, and New Brunswick holds the corridor to the sea.
+  - Prince Edward Island has few people to spend. Newfoundland chooses between solvency and consent.
+- Alberta, Saskatchewan and Manitoba can form a Prairie Union, if each agrees.
+- First Nations and Métis organizations bring demands over treaties, land and hunting. Grant them, refuse them, suppress them, or
+  send them to Ottawa.
+- The American states still have their border disputes with Canada.
+- The mod now also changes Canada's map and history, so it will clash with other mods that do.
+
 ## 1.1.0 - the Pacific
 
 Tested in AI-only games to 1945. Still not tested in multiplayer. Finish a game you have running before you update.

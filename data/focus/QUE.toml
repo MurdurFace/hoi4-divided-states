@@ -1,0 +1,1943 @@
+# The Quebec focus tree. Design, sources and layout: docs/design/QUE_tree.md, citing docs/research/ca/quebec.md. Rules: docs/standards.md.
+# The seats that bold focuses cost, and what happens when they run out, are in data/world/QUE.toml. Fields as in TEX.toml.
+
+[tree]
+layout = "stacked"   # placed by tools/focus_layout.py: x here only orders the focuses
+id = "dsa_que_tree"
+tag = "QUE"
+initial = "dsa_que_a_majority_of_six"
+hide = [
+	"dsa_ca_the_primary_producer",   # replaced by the clay belt, rural credit and newsprint
+	"dsa_ca_the_power_line",         # replaced by The Lapointe Report and what follows it
+	"dsa_ca_branch_plants",          # replaced by Vickers, the Dominion Arsenal and the Davie yard
+	"dsa_ca_the_crown_and_the_province",   # replaced by the choice between the Crown and a republic
+]
+
+[[include]]
+root = "dsa_ca_the_provincial_books"
+
+[[include]]
+root = "dsa_ca_the_military_district"
+
+[[include]]
+root = "dsa_ca_the_ottawa_question"
+
+[opinion]
+dsa_que_kept_the_king = 30
+
+[loc]
+dsa_que_kept_the_king = "Kept the King"
+dsa_que_party_liberal = "Liberal Party"
+dsa_que_party_aln = "Action libérale nationale"
+dsa_que_party_un = "Union nationale"
+dsa_que_party_nation = "La Nation"
+dsa_que_party_communist = "Communist Party"
+dsa_que_party_convention = "The Convention"
+QUE_LAURENTIE = "Laurentie"
+QUE_LAURENTIE_DEF = "Laurentie"
+QUE_LAURENTIE_ADJ = "Laurentian"
+QUE_LAURENTIE_democratic = "State of Laurentie"
+QUE_LAURENTIE_democratic_DEF = "the State of Laurentie"
+QUE_LAURENTIE_democratic_ADJ = "Laurentian"
+QUE_LAURENTIE_neutrality = "State of Laurentie"
+QUE_LAURENTIE_neutrality_DEF = "the State of Laurentie"
+QUE_LAURENTIE_neutrality_ADJ = "Laurentian"
+QUE_LAURENTIE_fascism = "Corporate State of Laurentie"
+QUE_LAURENTIE_fascism_DEF = "the Corporate State of Laurentie"
+QUE_LAURENTIE_fascism_ADJ = "Laurentian"
+QUE_LAURENTIE_communism = "Workers' Republic of Laurentie"
+QUE_LAURENTIE_communism_DEF = "the Workers' Republic of Laurentie"
+QUE_LAURENTIE_communism_ADJ = "Laurentian"
+dsa_que_tt_lose_one = "§ROne member§! leaves the government. We hold §Y[?dsa_que_seats|0]§! of 90 seats now, and need 46."
+dsa_que_tt_lose_two = "§RTwo members§! leave the government. We hold §Y[?dsa_que_seats|0]§! of 90 seats now, and need 46."
+dsa_que_tt_lose_four = "§RFour members§! leave the government. We hold §Y[?dsa_que_seats|0]§! of 90 seats now, and need 46."
+dsa_que_tt_win_one = "§GOne member§! joins the government."
+dsa_que_tt_win_two = "§GTwo members§! join the government."
+dsa_que_tt_house_closed = "§RThe Legislative Assembly is closed.§! Nobody counts seats any more."
+dsa_que_tt_election = "The province votes in §Y45§! days. Until then, no vote in the House can bring the government down."
+dsa_que_tt_women_easier = "The bill for the women's vote will cost §Gone member less§!."
+dsa_que_tt_seats_76 = "The government now holds §G76§! of the 90 seats."
+dsa_que_tt_seats_70 = "The government now holds §G70§! of the 90 seats."
+dsa_que_tt_seats_60 = "The government now holds §G60§! of the 90 seats."
+dsa_que_tt_seats_54 = "The government now holds §G54§! of the 90 seats."
+dsa_que_tt_seats_52 = "The government now holds §Y52§! of the 90 seats."
+dsa_que_tt_seats_50 = "The government now holds §Y50§! of the 90 seats."
+dsa_que_tt_seats_46 = "The government now holds §R46§! of the 90 seats, which is just enough."
+dsa_que_tt_confederation_failed = "Confederation has failed: we have left it, Ottawa is at war, a province has walked out, or our standing with Ottawa is below §Y30§!"
+dsa_que_tt_vote_everyone = "The province votes on independence. §YThe vote can be lost.§!"
+dsa_que_tt_opens_the_bundle = "Opens §RThe Bundle§!, the first step of a one-party state."
+dsa_que_tt_neighbor_decides = "The other government decides whether to agree."
+dsa_que_tt_council_again = "§GThe Assembly sits again§!, and the council can be voted out."
+
+# =================================================== THE HOUSE OF NINETY ====
+
+[[focus]]
+id = "dsa_que_a_majority_of_six"
+name = "A Majority of Six"
+desc = "The Liberals won 48 seats of 90 in November. The premier has replaced the ministers who lost theirs, and the new House does not meet until March. Until then it is possible to believe that everything will be all right."
+icon = "GFX_focus_ARG_defense_and_democracy"
+x = 15
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_que_open_the_session"
+name = "Open the Session"
+desc = "The Lieutenant-Governor reads the speech from the throne, and forty-two men across the aisle listen for anything they can use. Some of the members behind the premier are listening the same way."
+icon = "GFX_focus_generic_conference"
+x = 15
+y = 1
+cost = 5
+requires = ["dsa_que_a_majority_of_six"]
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_stability = 0.03
+add_political_power = 25
+"""
+
+# ---- The Liberals: Godbout, and what the party could still be ----
+
+[[focus]]
+id = "dsa_que_open_the_books"
+name = "Open the Books"
+desc = "The opposition wants to see who was paid, for what, and whose cousin he was. Show them before they find it. The premier may not survive it, but the party might."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 1
+y = 2
+cost = 5
+requires = ["dsa_que_open_the_session"]
+exclusive = ["dsa_que_the_public_accounts", "dsa_que_hold_gouin_to_the_pact", "dsa_que_la_nation", "dsa_que_the_needle_and_the_loom"]
+filters = ["POLITICAL"]
+available = """
+has_government = democratic
+"""
+ai_raw = """
+base = 5
+modifier = { factor = 6 has_country_flag = dsa_que_liberals_renewed has_country_flag = dsa_que_settled }
+modifier = { factor = 0 has_government = neutrality }
+"""
+reward = """
+add_stability = 0.05
+dsa_que_lose_two = yes
+"""
+
+[[focus]]
+id = "dsa_que_call_in_godbout"
+name = "Call In Godbout"
+desc = "Adélard Godbout is an agronomist. He has been a minister for six years, and nobody has found anything on him, though people have looked."
+icon = "GFX_goal_generic_national_unity"
+x = 1
+y = 3
+cost = 5
+requires = ["dsa_que_open_the_books"]
+filters = ["POLITICAL"]
+available = """
+has_government = democratic
+"""
+bypass = """
+has_country_leader = { character = dsa_que_adelard_godbout }
+"""
+ai = 20
+reward = """
+dsa_que_godbout_takes_office = yes
+dsa_que_win_two = yes
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_que_the_province_votes"
+name = "The Province Votes"
+desc = "Go to the people with a new premier and an open ledger. It will not be a triumph. It has to be six or seven ridings better than a disaster."
+icon = "GFX_focus_generic_election"
+x = 1
+y = 4
+cost = 7
+requires = ["dsa_que_call_in_godbout"]
+filters = ["POLITICAL"]
+available = """
+has_government = democratic
+date > 1936.7.1
+"""
+bypass = """
+has_country_flag = dsa_que_settled
+"""
+ai = 20
+reward = """
+add_political_power = -50
+custom_effect_tooltip = dsa_que_tt_seats_54
+hidden_effect = { set_variable = { dsa_que_seats = 54 } }
+dsa_que_majority_settled = yes
+add_popularity = { ideology = democratic popularity = 0.05 }
+"""
+
+[[focus]]
+id = "dsa_que_the_mayor_of_saint_hyacinthe"
+name = "The Mayor of Saint-Hyacinthe"
+desc = "T.-D. Bouchard runs a town, a newspaper and the wing of the party that thinks a public service should belong to the public. Give him a larger department and a smaller office."
+icon = "GFX_focus_generic_improve_the_administration"
+x = 0
+y = 5
+requires = ["dsa_que_the_province_votes"]
+filters = ["POLITICAL"]
+available = """
+has_government = democratic
+"""
+ai = 3
+reward = """
+add_political_power = 75
+dsa_ca_strengthen_government = yes
+dsa_que_lose_one = yes
+"""
+
+[[focus]]
+id = "dsa_que_votes_for_women"
+name = "Votes for Women"
+desc = "Women here have voted for Ottawa's Parliament since 1918, and may not vote for the one down the street. Bills to change that have failed every time. Whip this one."
+icon = "GFX_focus_generic_universal_suffrage"
+x = 2
+y = 5
+requires = ["dsa_que_the_province_votes"]
+filters = ["POLITICAL", "STABILITY"]
+available = """
+has_government = democratic
+"""
+bypass = """
+has_country_flag = dsa_que_women_vote
+"""
+ai_raw = """
+base = 5
+modifier = { factor = 0.2 dsa_que_knife_edge = yes }
+"""
+reward = """
+if = {
+	limit = { has_country_flag = dsa_que_delegation_heard }
+	dsa_que_lose_one = yes
+}
+else = { dsa_que_lose_two = yes }
+add_ideas = dsa_que_women_vote_spirit
+hidden_effect = { set_country_flag = dsa_que_women_vote }
+"""
+
+[[focus]]
+id = "dsa_que_schooling_for_all"
+name = "Schooling for All"
+desc = "Free, and compulsory until fourteen. The bishops will negotiate. They have been doing it for longer than we have, so allow time."
+icon = "GFX_focus_generic_education"
+x = 1
+y = 6
+requires = ["dsa_que_votes_for_women"]
+filters = ["RESEARCH", "STABILITY"]
+available = """
+has_government = democratic
+"""
+ai_raw = """
+base = 5
+modifier = { factor = 0.2 dsa_que_knife_edge = yes }
+"""
+reward = """
+add_ideas = dsa_que_schooling_spirit
+add_political_power = -25
+dsa_que_lose_two = yes
+"""
+
+[[focus]]
+id = "dsa_que_a_pact_between_equals"
+name = "A Pact Between Equals"
+desc = "If Confederation is to be written again, Quebec will hold one of the pens. The clause on languages goes first, in both of them."
+icon = "GFX_focus_generic_treaty"
+x = 3
+y = 6
+requires = ["dsa_que_votes_for_women"]
+filters = ["POLITICAL"]
+available = """
+has_government = democratic
+"""
+ai = 3
+reward = """
+add_stability = 0.05
+add_political_power = 50
+dsa_ca_raise_standing = yes
+"""
+
+# ---- The Union nationale: Duplessis ----
+
+[[focus]]
+id = "dsa_que_the_public_accounts"
+name = "The Public Accounts"
+desc = "Maurice Duplessis has the committee, the witnesses and the morning papers. He asks small questions about gravel, and waits. He is said to be enjoying himself."
+icon = "GFX_focus_generic_commission"
+x = 7
+y = 2
+cost = 5
+requires = ["dsa_que_open_the_session"]
+exclusive = ["dsa_que_open_the_books", "dsa_que_hold_gouin_to_the_pact", "dsa_que_la_nation", "dsa_que_the_needle_and_the_loom"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 20
+modifier = { factor = 4 has_country_flag = dsa_que_un_governs }
+modifier = { factor = 0.05 has_country_flag = dsa_que_settled has_government = democratic }
+"""
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.10 }
+add_political_power = 50
+add_stability = -0.03
+dsa_que_lose_one = yes
+"""
+
+[[focus]]
+id = "dsa_que_the_sherbrooke_caucus"
+name = "The Sherbrooke Caucus"
+desc = "At Sherbrooke, behind closed doors, the opposition stops being an alliance and becomes a party. Mr. Gouin is not in the room. His program is, for the moment."
+icon = "GFX_focus_generic_public_meetings"
+x = 7
+y = 3
+cost = 5
+requires = ["dsa_que_the_public_accounts"]
+filters = ["POLITICAL"]
+available = """
+date > 1936.5.7
+"""
+ai = 20
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.10 }
+add_war_support = 0.03
+hidden_effect = { set_country_flag = dsa_que_un_ready }
+"""
+
+[[focus]]
+id = "dsa_que_seventy_six_seats"
+name = "Seventy-Six Seats"
+desc = "The Liberals have governed since 1897. On the seventeenth of August the last returns come in from the Gaspé by telephone, and they do not change anything."
+icon = "GFX_focus_generic_vote"
+x = 7
+y = 4
+cost = 7
+requires = ["dsa_que_the_sherbrooke_caucus"]
+filters = ["POLITICAL"]
+available = """
+date > 1936.7.1
+"""
+ai = 20
+reward = """
+if = {
+	limit = { NOT = { has_country_flag = dsa_que_un_governs } }
+	dsa_que_duplessis_takes_office = yes
+	custom_effect_tooltip = dsa_que_tt_seats_76
+	hidden_effect = { set_variable = { dsa_que_seats = 76 } }
+}
+dsa_que_majority_settled = yes
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_que_honor_the_program"
+name = "Honor Mr. Gouin's Program"
+desc = "It was signed on the seventh of November, and it was the reason half of these members were elected. Dr. Hamel gets his file on the power companies. The old Conservatives get to be in government, and are told that this is enough."
+icon = "GFX_focus_generic_social_democracy"
+x = 6
+y = 5
+requires = ["dsa_que_seventy_six_seats"]
+exclusive = ["dsa_que_drop_the_program"]
+filters = ["POLITICAL"]
+available = """
+has_government = neutrality
+"""
+ai = 1
+reward = """
+dsa_que_lose_four = yes
+add_political_power = -50
+add_stability = 0.05
+add_ideas = dsa_que_labor_code_spirit
+"""
+
+[[focus]]
+id = "dsa_que_drop_the_program"
+name = "Drop the Program"
+desc = "A platform is something you stand on to get aboard a train. The premier has found that the power companies are run by reasonable men. Dr. Hamel has found out who his friends were."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 8
+y = 5
+requires = ["dsa_que_seventy_six_seats"]
+exclusive = ["dsa_que_honor_the_program"]
+filters = ["POLITICAL"]
+available = """
+has_government = neutrality
+"""
+ai = 8
+reward = """
+add_political_power = 120
+hidden_effect = {
+	set_country_flag = dsa_que_programme_dropped
+	country_event = { id = dsa_que.13 days = 180 }
+}
+add_popularity = { ideology = democratic popularity = 0.03 }
+"""
+
+[[focus]]
+id = "dsa_que_rural_credit"
+name = "Rural Credit"
+desc = "Farm loans at a rate a farmer can pay. The countryside has waited for this through a good many speeches, and it votes."
+icon = "GFX_focus_generic_agricultural_subsidies"
+x = 5
+y = 6
+requires_any = ["dsa_que_honor_the_program", "dsa_que_drop_the_program"]
+filters = ["INDUSTRY", "STABILITY"]
+available = """
+has_government = neutrality
+"""
+ai = 5
+reward = """
+add_ideas = dsa_que_farm_credit_spirit
+"""
+
+[[focus]]
+id = "dsa_que_our_powers_all_of_them"
+name = "Our Powers, All of Them"
+desc = "Ottawa has put down several powers and not come back for them. Taxes, labor and rivers were ours in 1867, in writing. Pick them up."
+icon = "GFX_focus_generic_self_management"
+x = 7
+y = 6
+requires_any = ["dsa_que_honor_the_program", "dsa_que_drop_the_program"]
+filters = ["POLITICAL"]
+available = """
+has_government = neutrality
+"""
+ai = 5
+reward = """
+add_ideas = dsa_que_autonomy_spirit
+dsa_ca_lower_standing = yes
+"""
+
+[[focus]]
+id = "dsa_que_the_padlock_act"
+name = "The Padlock Act"
+desc = "The attorney general, who is also the premier, may lock any building where communism is spread. No trial is needed, and the owner has to prove that he is innocent. The Act does not say what communism is. A member asked, and was told that no definition was necessary."
+icon = "GFX_focus_generic_crush_the_military"
+x = 9
+y = 6
+requires_any = ["dsa_que_honor_the_program", "dsa_que_drop_the_program"]
+exclusive = ["dsa_que_the_law_we_have"]
+filters = ["POLITICAL"]
+available = """
+has_government = neutrality
+date > 1937.3.1
+"""
+ai = 8
+reward = """
+add_ideas = dsa_que_padlock_spirit
+add_popularity = { ideology = communism popularity = -0.02 }
+hidden_effect = { country_event = { id = dsa_que.8 days = 230 } }
+"""
+
+[[focus]]
+id = "dsa_que_the_law_we_have"
+name = "The Law We Have"
+desc = "There is a criminal code. It covers bombs, riots and theft, and it has judges in it. Anybody who wants to be a communist in a rented room may go on doing so. The cardinal's office would like a word, and several members would like two."
+icon = "GFX_focus_generic_sympathetic_judges"
+x = 11
+y = 6
+requires_any = ["dsa_que_honor_the_program", "dsa_que_drop_the_program"]
+exclusive = ["dsa_que_the_padlock_act"]
+filters = ["POLITICAL"]
+available = """
+has_government = neutrality
+date > 1937.3.1
+"""
+ai = 2
+reward = """
+dsa_que_lose_two = yes
+add_political_power = -25
+add_stability = 0.05
+"""
+
+[[focus]]
+id = "dsa_que_roads_and_bridges"
+name = "Roads and Bridges"
+desc = "The province is large, the roads are bad, and an election is never more than five years away. A bridge can be opened twice if the first ribbon was cut in the rain."
+icon = "GFX_focus_generic_improve_roads"
+x = 5
+y = 7
+requires = ["dsa_que_rural_credit"]
+filters = ["INDUSTRY"]
+available = """
+has_government = neutrality
+"""
+ai = 5
+reward = """
+every_owned_state = {
+	limit = { is_controlled_by = ROOT infrastructure < 4 }
+	add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+}
+dsa_ca_strengthen_works = yes
+add_stability = -0.02
+"""
+
+[[focus]]
+id = "dsa_que_schools_hospitals_and_parishes"
+name = "Schools, Hospitals and Parishes"
+desc = "The Church runs them, and the province could not afford to. Say so plainly, pay the grants on time, and leave the curriculum where it is."
+icon = "GFX_focus_generic_field_hostpital"
+x = 7
+y = 7
+requires = ["dsa_que_our_powers_all_of_them"]
+filters = ["STABILITY"]
+available = """
+has_government = neutrality
+"""
+ai = 3
+reward = """
+add_ideas = dsa_que_parishes_spirit
+"""
+
+[[focus]]
+id = "dsa_que_the_second_law"
+name = "The Second Law Is Easier"
+desc = "A permit for each meeting, and a reason for each permit. The first Act needed three speeches and an apology. This one went through on a Thursday, between two bills about roads."
+icon = "GFX_focus_generic_strike_at_democracy1"
+x = 9
+y = 7
+requires = ["dsa_que_the_padlock_act"]
+filters = ["POLITICAL"]
+available = """
+has_government = neutrality
+has_idea = dsa_que_padlock_spirit
+"""
+ai_raw = """
+base = 0.3
+"""
+reward = """
+if = { limit = { has_idea = dsa_que_padlock_spirit } remove_ideas = dsa_que_padlock_spirit }
+add_ideas = dsa_que_padlock_wider_spirit
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_que_an_autonomous_quebec"
+name = "An Autonomous Quebec"
+desc = "Not in, exactly, and not out. The premier has explained the position to reporters from Toronto on eleven occasions, and has been careful never to explain it the same way twice."
+icon = "GFX_goal_generic_neutrality_focus"
+x = 7
+y = 8
+requires = ["dsa_que_schools_hospitals_and_parishes"]
+filters = ["POLITICAL"]
+available = """
+has_government = neutrality
+"""
+ai = 5
+reward = """
+add_stability = 0.05
+add_political_power = 100
+dsa_que_win_two = yes
+"""
+
+# ---- The Action libérale nationale: Gouin ----
+
+[[focus]]
+id = "dsa_que_hold_gouin_to_the_pact"
+name = "Hold Them to the Pact"
+desc = "Paul Gouin signed two agreements in November, a public one about principles and a private one about seats. He believed the public one. Back him, and find out who else did."
+icon = "GFX_focus_generic_social_democracy"
+x = 15
+y = 2
+cost = 5
+requires = ["dsa_que_open_the_session"]
+exclusive = ["dsa_que_open_the_books", "dsa_que_the_public_accounts", "dsa_que_la_nation", "dsa_que_the_needle_and_the_loom"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 3
+modifier = { factor = 8 has_country_flag = dsa_que_gouin_governs }
+modifier = { factor = 0 has_country_flag = dsa_que_settled NOT = { has_country_flag = dsa_que_gouin_governs } }
+"""
+reward = """
+add_political_power = 25
+add_popularity = { ideology = democratic popularity = 0.05 }
+dsa_que_lose_one = yes
+"""
+
+[[focus]]
+id = "dsa_que_mr_gouin_walks_out"
+name = "Mr. Gouin Walks Out"
+desc = "He leaves the alliance on a Wednesday in June, with a statement, a good name and very little money. The question is how many of his twenty-five colleagues can read a statement."
+icon = "GFX_focus_generic_whispers"
+x = 15
+y = 3
+cost = 5
+requires = ["dsa_que_hold_gouin_to_the_pact"]
+filters = ["POLITICAL"]
+available = """
+date > 1936.5.20
+"""
+ai = 20
+reward = """
+add_political_power = 25
+dsa_que_win_one = yes
+add_stability = -0.02
+hidden_effect = { set_country_flag = dsa_que_gouin_leads }
+"""
+
+[[focus]]
+id = "dsa_que_a_government_of_the_program"
+name = "A Government of the Program"
+desc = "No party has a majority. The Liberals will not have Duplessis and the Conservatives will not have the Liberals. That leaves a tank lieutenant with a pamphlet."
+icon = "GFX_focus_generic_happy_cheer"
+x = 15
+y = 4
+cost = 7
+requires = ["dsa_que_mr_gouin_walks_out"]
+filters = ["POLITICAL"]
+available = """
+date > 1936.7.1
+"""
+ai = 20
+reward = """
+if = {
+	limit = { NOT = { has_country_flag = dsa_que_gouin_governs } }
+	dsa_que_gouin_takes_office = yes
+	custom_effect_tooltip = dsa_que_tt_seats_52
+	hidden_effect = { set_variable = { dsa_que_seats = 52 } }
+}
+dsa_que_majority_settled = yes
+"""
+
+[[focus]]
+id = "dsa_que_social_restoration"
+name = "The Social Restoration"
+desc = "The program was drafted by Jesuits, laymen and young lawyers, and has pensions, a minimum wage and a good deal about the family. The unions have asked to see the parts about wages."
+icon = "GFX_focus_ITA_workers_unions"
+x = 14
+y = 5
+requires = ["dsa_que_a_government_of_the_program"]
+filters = ["INDUSTRY", "STABILITY"]
+available = """
+has_government = democratic
+"""
+ai = 5
+reward = """
+add_ideas = dsa_que_labor_code_spirit
+dsa_que_lose_one = yes
+"""
+
+[[focus]]
+id = "dsa_que_clean_elections"
+name = "Clean Elections"
+desc = "No more votes bought with a bottle or a promise of coal, and no more voting in the name of the dead. Several members have asked how, in that case, anybody is supposed to win."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 16
+y = 5
+requires = ["dsa_que_a_government_of_the_program"]
+filters = ["POLITICAL"]
+available = """
+has_government = democratic
+"""
+ai_raw = """
+base = 4
+modifier = { factor = 0 check_variable = { dsa_que_seats < 50 } }
+"""
+reward = """
+add_ideas = dsa_que_clean_elections_spirit
+dsa_que_lose_four = yes
+"""
+
+[[focus]]
+id = "dsa_que_light_in_the_country"
+name = "Light in the Country"
+desc = "The dams light Montreal, and there are farms in sight of the wires that still use oil lamps. Run the line up every concession road. It is slow and dear, and nobody will ever vote to take it down."
+icon = "GFX_focus_generic_electrification"
+x = 14
+y = 6
+cost = 10
+requires = ["dsa_que_social_restoration"]
+filters = ["INDUSTRY", "STABILITY"]
+available = """
+has_government = democratic
+"""
+ai = 4
+reward = """
+add_ideas = dsa_que_rural_light_spirit
+add_political_power = -25
+"""
+
+[[focus]]
+id = "dsa_que_a_council_that_advises"
+name = "A Council That Advises"
+desc = "Employers and workers in one chamber, twice a year, to tell the House what it has got wrong. The House remains the one that votes."
+icon = "GFX_focus_generic_conference"
+x = 15
+y = 6
+requires_any = ["dsa_que_social_restoration", "dsa_que_clean_elections"]
+exclusive = ["dsa_que_a_council_instead"]
+filters = ["POLITICAL"]
+available = """
+has_government = democratic
+"""
+ai = 6
+reward = """
+add_ideas = dsa_que_advisory_council_spirit
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_que_a_council_instead"
+name = "A Council Instead of a House"
+desc = "Some of the program's younger friends say that parties are the disease. Let the trades and professions govern directly, with nobody in opposition. They have an example in mind, and it is in Italy."
+icon = "GFX_focus_generic_italy_propaganda"
+x = 17
+y = 6
+requires_any = ["dsa_que_social_restoration", "dsa_que_clean_elections"]
+exclusive = ["dsa_que_a_council_that_advises"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 0
+"""
+reward = """
+add_popularity = { ideology = fascism popularity = 0.30 }
+add_stability = -0.08
+add_political_power = 50
+dsa_que_lose_four = yes
+custom_effect_tooltip = dsa_que_tt_opens_the_bundle
+"""
+
+[[focus]]
+id = "dsa_que_the_grandson_of_mercier"
+name = "The Grandson of Mercier"
+desc = "Paul Gouin is the son of one premier and the grandson of another, and grew up hearing at dinner what Ottawa owed the province. He has gone to collect it, with a list."
+icon = "GFX_goal_generic_major_alliance"
+x = 15
+y = 7
+requires = ["dsa_que_a_council_that_advises"]
+filters = ["POLITICAL"]
+available = """
+has_government = democratic
+"""
+ai = 3
+reward = """
+add_stability = 0.05
+add_political_power = 75
+dsa_ca_raise_standing = yes
+"""
+
+# ---- The dark path: Paul Bouchard, La Nation ----
+
+[[focus]]
+id = "dsa_que_la_nation"
+name = "La Nation"
+desc = "A weekly paper in Quebec City, edited by a lawyer with an Oxford diploma who admires Mussolini. It prints more copies than it sells. It wants a French state, one party, and somebody to blame."
+icon = "GFX_focus_generic_printing_press"
+x = 21
+y = 2
+cost = 5
+requires = ["dsa_que_open_the_session"]
+exclusive = ["dsa_que_open_the_books", "dsa_que_the_public_accounts", "dsa_que_hold_gouin_to_the_pact", "dsa_que_the_needle_and_the_loom"]
+filters = ["POLITICAL"]
+available = """
+date > 1936.2.15
+"""
+ai_raw = """
+base = 0
+modifier = { add = 60 has_government = fascism }
+modifier = { add = 5 fascism > 0.30 }
+"""
+reward = """
+add_popularity = { ideology = fascism popularity = 0.12 }
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_que_the_students_hall"
+name = "The Students' Hall"
+desc = "Three hundred young men, a borrowed hall and a great deal of singing. The speeches are about dignity. By the second hour they are about the shopkeepers on St. Lawrence Boulevard, and somebody has already gone to break a window."
+icon = "GFX_focus_generic_fascist_propaganda"
+x = 21
+y = 3
+cost = 7
+requires = ["dsa_que_la_nation"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 1
+"""
+reward = """
+add_popularity = { ideology = fascism popularity = 0.18 }
+add_stability = -0.05
+dsa_que_lose_two = yes
+"""
+
+[[focus]]
+id = "dsa_que_the_bundle"
+name = "The Bundle"
+desc = "Forty men with rods and a borrowed uniform walk into the Assembly on a day when it is not sitting. Paul Bouchard signs the first decree at a desk that turns out to be the librarian's. Nobody in Montreal has been told."
+icon = "GFX_focus_generic_military_dictatorship"
+x = 21
+y = 4
+requires_any = ["dsa_que_the_students_hall", "dsa_que_a_council_instead"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = fascism fascism > 0.30 }
+"""
+ai_raw = """
+base = 1
+"""
+reward = """
+set_politics = { ruling_party = fascism elections_allowed = no }
+add_popularity = { ideology = fascism popularity = 0.10 }
+dsa_que_paul_bouchard_arrives = yes
+promote_character = dsa_que_paul_bouchard
+dsa_que_close_the_house = yes
+add_stability = -0.10
+"""
+
+[[focus]]
+id = "dsa_que_one_newspaper"
+name = "One Newspaper"
+desc = "La Nation now appears daily, and is the only one that does. The crossword has been checked for messages."
+icon = "GFX_focus_generic_radio_communication"
+x = 20
+y = 5
+requires = ["dsa_que_the_bundle"]
+filters = ["POLITICAL"]
+available = """
+has_government = fascism
+"""
+ai = 3
+reward = """
+add_political_power = 50
+add_stability = -0.05
+add_popularity = { ideology = democratic popularity = -0.10 }
+"""
+
+[[focus]]
+id = "dsa_que_the_corporate_state"
+name = "The Corporate State"
+desc = "Twenty-two corporations, with a president each, arranged in a circle on a large sheet of paper. The mills run a little worse than before, and may no longer say so."
+icon = "GFX_focus_ITA_generic_fascist_workers"
+x = 22
+y = 5
+requires = ["dsa_que_the_bundle"]
+filters = ["POLITICAL"]
+available = """
+has_government = fascism
+"""
+ai = 3
+reward = """
+add_ideas = dsa_que_corporate_state_spirit
+"""
+
+[[focus]]
+id = "dsa_que_the_closing_of_the_clubs"
+name = "The Closing of the Clubs"
+desc = "Lodges, unions, the English debating society, the Jewish library. The lists were typed by a boy of nineteen. Families who have lived here for three generations are on the night train to Toronto, and they are the people who knew how things worked."
+icon = "GFX_focus_generic_strike_at_democracy3"
+x = 20
+y = 6
+requires = ["dsa_que_one_newspaper"]
+filters = ["POLITICAL"]
+available = """
+has_government = fascism
+"""
+ai = 2
+reward = """
+add_ideas = dsa_que_the_purge_spirit
+add_manpower = -5000
+"""
+
+[[focus]]
+id = "dsa_que_laurentie_by_decree"
+name = "Laurentie by Decree"
+desc = "The French state is proclaimed on the radio. No one was asked, and the applause is a recording. Priests, professors and old nationalists who had dreamed of such a day turn off the set, because it was not supposed to sound like that."
+icon = "GFX_focus_generic_annex_country"
+x = 22
+y = 6
+requires = ["dsa_que_the_corporate_state"]
+filters = ["POLITICAL"]
+available = """
+has_government = fascism
+"""
+ai = 3
+reward = """
+if = {
+	limit = { is_subject_of = CAN }
+	dsa_ca_leave = yes
+}
+add_stability = -0.05
+add_war_support = 0.05
+"""
+
+[[focus]]
+id = "dsa_que_the_roman_friend"
+name = "The Roman Friend"
+desc = "Rome sends a consul, eleven officers and a contract. The contract is long and in Italian. The rifles are good."
+icon = "GFX_focus_generic_italy_first"
+x = 21
+y = 7
+requires = ["dsa_que_laurentie_by_decree"]
+exclusive = ["dsa_que_the_closed_port"]
+filters = ["POLITICAL"]
+available = """
+has_government = fascism
+country_exists = ITA
+"""
+ai = 3
+reward = """
+add_ideas = dsa_que_roman_friend_spirit
+army_experience = 20
+add_equipment_to_stockpile = { type = infantry_equipment amount = 1500 producer = ITA }
+"""
+
+[[focus]]
+id = "dsa_que_the_closed_port"
+name = "The Closed Port"
+desc = "We need nobody. The harbormaster has been told to repeat this to the underwriters, who had already stopped coming."
+icon = "GFX_focus_generic_trade_interdiction"
+x = 23
+y = 7
+requires = ["dsa_que_laurentie_by_decree"]
+exclusive = ["dsa_que_the_roman_friend"]
+filters = ["POLITICAL"]
+available = """
+has_government = fascism
+"""
+ai = 1
+reward = """
+add_ideas = dsa_que_closed_port_spirit
+add_war_support = 0.10
+add_political_power = 25
+"""
+
+# ---- The long shot: a workers' council ----
+
+[[focus]]
+id = "dsa_que_the_needle_and_the_loom"
+name = "The Needle and the Loom"
+desc = "Dressmakers on piece rates, weavers on short time. The Party in Quebec is small, half illegal, and has few members who speak French. The shop floor speaks French. Somebody will have to translate."
+icon = "GFX_focus_NOR_a_resurgent_labor_movement"
+x = 27
+y = 2
+cost = 5
+requires = ["dsa_que_open_the_session"]
+exclusive = ["dsa_que_open_the_books", "dsa_que_the_public_accounts", "dsa_que_hold_gouin_to_the_pact", "dsa_que_la_nation"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 0.3
+modifier = { add = 60 has_government = communism }
+modifier = { add = 5 communism > 0.30 }
+"""
+reward = """
+add_popularity = { ideology = communism popularity = 0.12 }
+dsa_que_fred_rose_arrives = yes
+dsa_que_evariste_dube_arrives = yes
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_que_clarte"
+name = "Clarté"
+desc = "A paper in French, sold at factory gates by people who run fast. It prints wages, by firm, with the names of the directors beside them."
+icon = "GFX_focus_generic_printing_press"
+x = 27
+y = 3
+cost = 7
+requires = ["dsa_que_the_needle_and_the_loom"]
+filters = ["POLITICAL"]
+ai = 3
+reward = """
+add_popularity = { ideology = communism popularity = 0.18 }
+dsa_que_lose_two = yes
+add_war_support = 0.03
+"""
+
+[[focus]]
+id = "dsa_que_one_union"
+name = "One Union"
+desc = "The Catholic unions and the international unions strike on the same day, for the first time and to the surprise of both. By evening the government has gone home. A council of shop delegates is meeting in a hired theater, and is trying to find the switch for the stage lights."
+icon = "GFX_focus_FIN_finnish_federation_of_trade_unions"
+x = 27
+y = 4
+requires = ["dsa_que_clarte"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = communism communism > 0.25 }
+"""
+ai = 3
+reward = """
+set_politics = { ruling_party = communism elections_allowed = no }
+add_popularity = { ideology = communism popularity = 0.10 }
+dsa_que_workers_council_arrives = yes
+promote_character = dsa_que_workers_council
+dsa_que_close_the_house = yes
+add_ideas = dsa_que_one_union_spirit
+add_stability = -0.08
+"""
+
+[[focus]]
+id = "dsa_que_the_dams_to_the_people"
+name = "The Dams to the People"
+desc = "The companies are taken in an afternoon. Keeping the turbines running takes the same engineers as before, at the same wages, and they have asked for that in writing."
+icon = "GFX_focus_generic_hydroelectric_energy"
+x = 27
+y = 5
+requires = ["dsa_que_one_union"]
+filters = ["INDUSTRY"]
+available = """
+has_government = communism
+"""
+ai = 8
+reward = """
+if = { limit = { has_idea = dsa_que_trusts_spirit } remove_ideas = dsa_que_trusts_spirit }
+if = { limit = { has_idea = dsa_que_trusts_welcome_spirit } remove_ideas = dsa_que_trusts_welcome_spirit }
+if = {
+	limit = { NOT = { has_idea = dsa_que_hydro_spirit } }
+	add_ideas = dsa_que_hydro_spirit
+}
+else = { add_political_power = 50 }
+add_stability = -0.03
+hidden_effect = { set_country_flag = dsa_que_trusts_beaten }
+"""
+
+[[focus]]
+id = "dsa_que_peace_with_the_parishes"
+name = "Peace With the Parishes"
+desc = "A council that means to govern this province will do it with the parishes or not at all. Offer the bishops a truce: their schools and their hospitals, and our wages. Some comrades call it surrender. They have not met the bishops."
+icon = "GFX_focus_generic_pope"
+x = 26
+y = 6
+requires = ["dsa_que_the_dams_to_the_people"]
+exclusive = ["dsa_que_war_on_the_pulpit"]
+filters = ["POLITICAL"]
+available = """
+has_government = communism
+"""
+ai = 10
+reward = """
+add_ideas = dsa_que_peace_with_parishes_spirit
+add_political_power = -50
+"""
+
+[[focus]]
+id = "dsa_que_war_on_the_pulpit"
+name = "War on the Pulpit"
+desc = "Inventory the churches, close the convents, and send the priests to work. It has been tried in other countries. The comrade who proposed it would rather not say how it went."
+icon = "GFX_focus_generic_strike_at_democracy2"
+x = 28
+y = 6
+requires = ["dsa_que_the_dams_to_the_people"]
+exclusive = ["dsa_que_peace_with_the_parishes"]
+filters = ["POLITICAL"]
+available = """
+has_government = communism
+"""
+ai_raw = """
+base = 0.3
+"""
+reward = """
+add_ideas = dsa_que_war_on_the_pulpit_spirit
+add_political_power = 25
+hidden_effect = { country_event = { id = dsa_que.60 days = 30 } }
+"""
+
+[[focus]]
+id = "dsa_que_a_ballot_the_party_can_lose"
+name = "A Ballot the Party Can Lose"
+desc = "Reopen the Assembly, print ballots with more than one name on them, and count them in public. It is what the council said it was for."
+icon = "GFX_focus_generic_vote"
+x = 26
+y = 7
+requires = ["dsa_que_peace_with_the_parishes"]
+filters = ["POLITICAL"]
+available = """
+has_government = communism
+"""
+ai = 6
+reward = """
+custom_effect_tooltip = dsa_que_tt_council_again
+set_politics = { ruling_party = communism elections_allowed = yes }
+add_stability = 0.10
+hidden_effect = { set_country_flag = dsa_que_house_sits set_variable = { dsa_que_seats = 52 } }
+custom_effect_tooltip = dsa_que_tt_seats_52
+"""
+
+# ============================================================= LAURENTIE ====
+
+[[focus]]
+id = "dsa_que_is_this_the_end"
+name = "Is This the End of Confederation?"
+desc = "A Jesuit has published a book under that title. He thinks a separate Quebec could not live. He was writing about a Confederation that was still there. The abbé Groulx expected it to break by itself some day, and said that nobody should push. Well, nobody pushed."
+icon = "GFX_focus_generic_whispers"
+x = 60
+y = 3
+requires = ["dsa_ca_a_province_apart"]
+filters = ["POLITICAL"]
+available = """
+custom_trigger_tooltip = {
+	tooltip = dsa_que_tt_confederation_failed
+	OR = {
+		has_country_flag = dsa_ca_walked_out
+		check_variable = { dsa_ca_standing < 30 }
+		CAN = { has_war = yes }
+		any_other_country = { has_country_flag = dsa_ca_walked_out }
+	}
+}
+OR = { has_government = democratic has_government = neutrality }
+"""
+ai_raw = """
+base = 2
+modifier = { factor = 0.2 dsa_que_knife_edge = yes }
+"""
+reward = """
+add_political_power = 50
+dsa_que_lose_one = yes
+"""
+
+[[focus]]
+id = "dsa_que_the_francoeur_question"
+name = "The Francœur Question"
+desc = "In January 1918 the Assembly debated whether Quebec should accept the end of the federal pact, if the other provinces thought it in the way. Joseph-Napoléon Francœur withdrew the motion without a vote. He still has the paper."
+icon = "GFX_focus_generic_diplomatic_treaty"
+x = 60
+y = 4
+cost = 7
+requires = ["dsa_que_is_this_the_end"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = democratic has_government = neutrality }
+"""
+ai = 3
+reward = """
+add_war_support = 0.05
+dsa_que_lose_one = yes
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_que_estates_general_for_everyone"
+name = "Estates General, for Everyone"
+desc = "A convention to write a constitution, with seats for the English, the Jews, the First Nations and the unions, and an interpreter for each. It will take twice as long and be argued over in four languages, and everybody will be able to say that they were there."
+icon = "GFX_focus_generic_the_council_of_europe"
+x = 59
+y = 5
+cost = 15
+requires = ["dsa_que_the_francoeur_question"]
+exclusive = ["dsa_que_estates_general_among_ourselves"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = democratic has_government = neutrality }
+"""
+ai = 3
+reward = """
+add_political_power = -50
+add_stability = 0.03
+hidden_effect = { set_country_flag = dsa_que_everyone_was_asked }
+"""
+
+[[focus]]
+id = "dsa_que_estates_general_among_ourselves"
+name = "Estates General, Among Ourselves"
+desc = "It would go faster with only the people who agree. The hall is smaller, the speeches are shorter, and Montreal reads about it in the newspaper."
+icon = "GFX_focus_generic_conspiracy"
+x = 61
+y = 5
+cost = 5
+requires = ["dsa_que_the_francoeur_question"]
+exclusive = ["dsa_que_estates_general_for_everyone"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = democratic has_government = neutrality }
+"""
+ai = 2
+reward = """
+add_political_power = 50
+add_stability = -0.05
+hidden_effect = { set_country_flag = dsa_que_montreal_aggrieved }
+"""
+
+[[focus]]
+id = "dsa_que_a_vote_and_everyone_votes"
+name = "A Vote, and Everyone Votes"
+desc = "One question, on one day, in both languages. Women will vote on whether to have a country before they have voted for a deputy. Somebody should have thought of that sooner, and Mrs. Casgrain says that somebody did."
+icon = "GFX_focus_generic_universal_suffrage"
+x = 60
+y = 6
+cost = 7
+requires_any = ["dsa_que_estates_general_for_everyone", "dsa_que_estates_general_among_ourselves"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = democratic has_government = neutrality }
+"""
+bypass = """
+has_country_flag = dsa_ca_walked_out
+"""
+ai = 5
+reward = """
+custom_effect_tooltip = dsa_que_tt_vote_everyone
+hidden_effect = { country_event = { id = dsa_que.30 days = 7 } }
+"""
+
+[[focus]]
+id = "dsa_que_the_state_of_laurentie"
+name = "The State of Laurentie"
+desc = "The name comes from the mountains, and from a history lesson that some of the ministers had from the same teacher. The convention governs until the first elections. It has chosen no president, because it could not agree on one and was in a hurry to go home for the harvest."
+icon = "GFX_focus_generic_blue_flags"
+x = 60
+y = 7
+requires = ["dsa_que_a_vote_and_everyone_votes"]
+filters = ["POLITICAL"]
+available = """
+has_country_flag = dsa_ca_walked_out
+OR = { has_government = democratic has_government = neutrality }
+"""
+ai = 8
+reward = """
+set_politics = { ruling_party = democratic elections_allowed = yes }
+if = { limit = { NOT = { democratic > 0.45 } } add_popularity = { ideology = democratic popularity = 0.35 } }
+dsa_que_the_convention_arrives = yes
+promote_character = dsa_que_the_convention
+set_cosmetic_tag = QUE_LAURENTIE
+if = {
+	limit = { has_country_flag = dsa_que_everyone_was_asked }
+	add_ideas = dsa_que_laurentie_open_spirit
+}
+else = { add_ideas = dsa_que_laurentie_narrow_spirit }
+custom_effect_tooltip = dsa_que_tt_seats_60
+hidden_effect = { set_variable = { dsa_que_seats = 60 } }
+dsa_que_majority_settled = yes
+hidden_effect = {
+	set_party_name = { ideology = democratic long_name = dsa_que_party_convention name = dsa_que_party_convention }
+	set_country_flag = dsa_que_laurentie
+	set_country_flag = dsa_que_women_vote
+	clr_country_flag = dsa_que_un_governs
+	clr_country_flag = dsa_que_gouin_governs
+}
+"""
+
+[[focus]]
+id = "dsa_que_keep_the_king"
+name = "Keep the King"
+desc = "He comes with a market attached. Not everybody will sing the song, but the buyers in London and Liverpool will hear it."
+icon = "GFX_focus_generic_british_trade"
+x = 59
+y = 8
+requires = ["dsa_que_the_state_of_laurentie"]
+exclusive = ["dsa_que_a_republic"]
+filters = ["POLITICAL"]
+ai = 3
+reward = """
+add_ideas = dsa_que_crown_kept_spirit
+if = { limit = { country_exists = ENG } ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_que_kept_the_king } } }
+"""
+
+[[focus]]
+id = "dsa_que_a_republic"
+name = "A Republic on the St. Lawrence"
+desc = "It was declared once before, in 1838, and lasted about as long as the ammunition. This one has a treasury, a customs service and dams."
+icon = "GFX_focus_generic_freedom_council"
+x = 61
+y = 8
+requires = ["dsa_que_the_state_of_laurentie"]
+exclusive = ["dsa_que_keep_the_king"]
+filters = ["POLITICAL"]
+ai = 2
+reward = """
+add_ideas = dsa_que_republic_spirit
+"""
+
+[[focus]]
+id = "dsa_que_those_beyond_the_border"
+name = "Those Beyond the Border"
+desc = "There are French Canadians in Ontario, in the west and in every mill town in New England. The strongest argument against leaving was always that we would leave them behind. Send teachers and schoolbooks, and claim nothing."
+icon = "GFX_focus_generic_immigration"
+x = 60
+y = 9
+requires_any = ["dsa_que_keep_the_king", "dsa_que_a_republic"]
+filters = ["MANPOWER", "STABILITY"]
+ai = 4
+reward = """
+add_ideas = dsa_que_beyond_the_border_spirit
+"""
+
+# ==================================================== THE POWER QUESTION ====
+
+[[focus]]
+id = "dsa_que_the_lapointe_report"
+name = "The Lapointe Report"
+desc = "The commission on electricity reported a year ago. It asked for a public regulator, and noted that Montreal Light, Heat and Power had declined to let it see the books. The report has been taken under advisement, which means that it is under a lamp."
+icon = "GFX_focus_generic_commission"
+x = 36
+y = 0
+cost = 5
+filters = ["INDUSTRY"]
+ai = 12
+reward = """
+add_political_power = 25
+add_tech_bonus = { name = dsa_que_the_lapointe_report bonus = 0.5 uses = 1 category = industry }
+"""
+
+[[focus]]
+id = "dsa_que_the_electricity_commission"
+name = "The Electricity Commission"
+desc = "Three commissioners, one stenographer, and the right to ask what a kilowatt costs. It is less than Dr. Hamel wants and more than Sir Herbert Holt has ever put up with."
+icon = "GFX_focus_generic_electrification"
+x = 34
+y = 1
+requires = ["dsa_que_the_lapointe_report"]
+exclusive = ["dsa_que_take_the_company", "dsa_que_come_and_invest"]
+filters = ["INDUSTRY"]
+ai_raw = """
+base = 5
+modifier = { factor = 0.3 has_government = neutrality }
+"""
+reward = """
+add_ideas = dsa_que_electricity_commission_spirit
+dsa_que_lose_one = yes
+"""
+
+[[focus]]
+id = "dsa_que_take_the_company"
+name = "Take the Company"
+desc = "Montreal Light, Heat and Power, with its dams, its gas works and its closed books, bought at a price set by a court. We will be paying for it for years. Then again, so were the customers."
+icon = "GFX_focus_generic_expropriate_industrialist"
+x = 36
+y = 1
+requires = ["dsa_que_the_lapointe_report"]
+exclusive = ["dsa_que_the_electricity_commission", "dsa_que_come_and_invest"]
+filters = ["INDUSTRY"]
+available = """
+date > 1936.9.1
+NOT = { has_country_flag = dsa_que_programme_dropped }
+"""
+ai_raw = """
+base = 3
+modifier = { factor = 0 dsa_que_knife_edge = yes }
+modifier = { factor = 3 has_country_flag = dsa_que_gouin_governs }
+"""
+reward = """
+add_ideas = dsa_que_hydro_spirit
+add_political_power = -75
+add_stability = -0.03
+dsa_que_lose_four = yes
+hidden_effect = { set_country_flag = dsa_que_trusts_beaten }
+"""
+
+[[focus]]
+id = "dsa_que_come_and_invest"
+name = "Come and Invest"
+desc = "A letter to every boardroom from Chicago to London: cheap water, cheap hands, and a government that will not ask about either. The Trusts stay, and they bring friends."
+icon = "GFX_focus_generic_american_investments"
+x = 38
+y = 1
+requires = ["dsa_que_the_lapointe_report"]
+exclusive = ["dsa_que_the_electricity_commission", "dsa_que_take_the_company"]
+filters = ["INDUSTRY"]
+available = """
+NOT = { has_government = communism }
+"""
+ai_raw = """
+base = 0.6
+modifier = { factor = 5 has_government = neutrality }
+"""
+reward = """
+add_ideas = dsa_que_trusts_welcome_spirit
+add_popularity = { ideology = communism popularity = 0.03 }
+1226 = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_que_beauharnois"
+name = "Beauharnois"
+desc = "The works at Beauharnois stand upstream of Montreal, and whoever holds them can turn off its lights. Finish them, and put somebody sensible in charge of the switch."
+icon = "GFX_focus_generic_hydroelectric_energy"
+x = 36
+y = 2
+requires_any = ["dsa_que_the_electricity_commission", "dsa_que_take_the_company", "dsa_que_come_and_invest"]
+filters = ["INDUSTRY"]
+ai = 4
+reward = """
+1226 = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_que_arvida"
+name = "Arvida"
+desc = "The smelter on the Saguenay poured its first metal in 1926 and is now the largest in Canada. It takes in bauxite and a small river's worth of electricity. There is more river."
+icon = "GFX_focus_generic_aluminum"
+x = 34
+y = 3
+requires = ["dsa_que_beauharnois"]
+filters = ["INDUSTRY"]
+ai = 4
+reward = """
+863 = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+	add_resource = { type = aluminium amount = 8 }
+}
+"""
+
+[[focus]]
+id = "dsa_que_the_mauricie_mills"
+name = "The Mauricie Mills"
+desc = "Trois-Rivières smells of paper, which is to say of sulfur and wages. Some of the machines have been cold for years. Light the boilers."
+icon = "GFX_focus_generic_industry_1"
+x = 36
+y = 3
+requires = ["dsa_que_beauharnois"]
+filters = ["INDUSTRY"]
+ai = 4
+reward = """
+1228 = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_que_gold_at_rouyn"
+name = "Gold at Rouyn"
+desc = "Half a million ounces a year, and copper beside it, from towns that were bush ten years ago. The bush was somebody's before that, and nobody signed for it. The royalties go to the treasury for now, and the question goes on file."
+icon = "GFX_focus_generic_expand_gold_mining"
+x = 38
+y = 3
+requires = ["dsa_que_beauharnois"]
+filters = ["INDUSTRY"]
+ai = 3
+reward = """
+add_cic = 1500
+add_political_power = 25
+862 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+"""
+
+[[focus]]
+id = "dsa_que_newsprint"
+name = "Paper for Everybody's Quarrels"
+desc = "The newspapers of New York, Boston and Chicago are printed on our spruce. There used to be one American government for them to complain about, and now there are dozens."
+icon = "GFX_focus_generic_printing_press"
+x = 35
+y = 4
+requires = ["dsa_que_the_mauricie_mills"]
+filters = ["INDUSTRY", "INTERNATIONAL_TRADE"]
+ai = 4
+reward = """
+add_ideas = dsa_que_newsprint_spirit
+"""
+
+[[focus]]
+id = "dsa_que_the_chrome_of_the_townships"
+name = "Asbestos and Chrome"
+desc = "The Eastern Townships dug 210,000 tons of asbestos last year, nearly half as much again as the year before, and a little chrome beside it. There is a use for the chrome now."
+icon = "GFX_focus_generic_chromium"
+x = 37
+y = 4
+requires = ["dsa_que_gold_at_rouyn"]
+filters = ["INDUSTRY"]
+ai = 3
+reward = """
+468 = {
+	add_resource = { type = chromium amount = 4 }
+	add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_que_three_universities"
+name = "Three Universities"
+desc = "Laval, Montréal and McGill. Two teach in French, one in English, and the three have never shared a laboratory. Pay for one, and put the door in the middle."
+icon = "GFX_focus_generic_university_1"
+x = 35
+y = 5
+requires = ["dsa_que_newsprint"]
+filters = ["RESEARCH"]
+ai = 6
+reward = """
+add_research_slot = 1
+"""
+
+[[focus]]
+id = "dsa_que_canadian_vickers"
+name = "Canadian Vickers"
+desc = "The Vickers works in Montreal has built ships, and since 1923 airplanes, and could build a good many more of either if somebody ordered them."
+icon = "GFX_focus_generic_aircraft_production"
+x = 40
+y = 2
+requires_any = ["dsa_que_the_electricity_commission", "dsa_que_take_the_company", "dsa_que_come_and_invest"]
+filters = ["INDUSTRY"]
+ai = 4
+reward = """
+1226 = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_que_the_norseman"
+name = "The Norseman"
+desc = "A small firm at Cartierville builds an airplane for lakes, snow and people who land badly. The first one flew in 1935. The pilots like it, and they do not like anything."
+icon = "GFX_focus_generic_air_research_boost"
+x = 40
+y = 3
+requires = ["dsa_que_canadian_vickers"]
+filters = ["RESEARCH", "AIR_XP"]
+ai = 2
+reward = """
+air_experience = 25
+add_tech_bonus = { name = dsa_que_the_norseman bonus = 1.0 uses = 1 category = light_air }
+"""
+
+[[focus]]
+id = "dsa_que_the_dominion_arsenal"
+name = "The Dominion Arsenal"
+desc = "The only real munitions works in the province stands under the walls of Quebec City, and belongs to Ottawa. The workers live here, and so do the keys."
+icon = "GFX_goal_generic_construct_mil_factory"
+x = 42
+y = 3
+requires = ["dsa_que_canadian_vickers"]
+filters = ["INDUSTRY"]
+ai = 4
+reward = """
+add_ideas = dsa_que_dominion_arsenal_spirit
+1227 = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_que_the_davie_yard"
+name = "The Davie Yard"
+desc = "At Lauzon, down the river from the Citadel, there is a shipyard with more slipways than orders."
+icon = "GFX_goal_generic_construct_naval_dockyard"
+x = 41
+y = 4
+requires = ["dsa_que_the_dominion_arsenal"]
+filters = ["INDUSTRY"]
+ai = 2
+reward = """
+1227 = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = dockyard level = 1 instant_build = yes }
+}
+"""
+
+# ============================================== BREAD, LAND AND THE CITY ====
+
+[[focus]]
+id = "dsa_que_bread_in_montreal"
+name = "Bread in Montreal"
+desc = "Nearly one Montrealer in three has been on relief, and more than that in the French wards. The city borrows to pay it. The banks it borrows from can see the lines from their windows."
+icon = "GFX_focus_generic_welfare"
+x = 52
+y = 0
+cost = 5
+filters = ["STABILITY"]
+ai = 10
+reward = """
+add_stability = 0.03
+add_political_power = -25
+dsa_ca_strengthen_relief = yes
+"""
+
+[[focus]]
+id = "dsa_que_carry_the_citys_debt"
+name = "Carry the City's Debt"
+desc = "Montreal cannot pay, and it is most of the province's income. Take over part of the debt, in exchange for a look at the accounts. The countryside will ask why, and it has more seats."
+icon = "GFX_goal_generic_consumer_goods"
+x = 51
+y = 1
+requires = ["dsa_que_bread_in_montreal"]
+exclusive = ["dsa_que_let_the_city_tax"]
+filters = ["STABILITY", "INDUSTRY"]
+bypass = """
+has_idea = dsa_que_montreal_settled_spirit
+"""
+ai_raw = """
+base = 3
+modifier = { factor = 0.2 dsa_que_knife_edge = yes }
+"""
+reward = """
+if = { limit = { has_idea = dsa_que_montreal_sinks_spirit } remove_ideas = dsa_que_montreal_sinks_spirit }
+add_ideas = dsa_que_montreal_settled_spirit
+add_political_power = -50
+dsa_que_lose_two = yes
+hidden_effect = { clr_country_flag = dsa_que_montreal_aggrieved }
+"""
+
+[[focus]]
+id = "dsa_que_let_the_city_tax"
+name = "Let the City Tax Itself"
+desc = "Mayor Houde's sales tax is unpopular, unfair and the only thing keeping the relief offices open. Leave it alone and let him be hated for it. He is used to crowds."
+icon = "GFX_focus_generic_currency_reforms"
+x = 53
+y = 1
+requires = ["dsa_que_bread_in_montreal"]
+exclusive = ["dsa_que_carry_the_citys_debt"]
+filters = ["INDUSTRY"]
+ai = 3
+reward = """
+add_political_power = 50
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_que_the_botanical_garden"
+name = "The Botanical Garden"
+desc = "Brother Marie-Victorin wants the unemployed to build him a garden with every plant that grows in the cold. He is a botanist, a monk and a very persistent man. It would be cheaper to say yes."
+icon = "GFX_focus_generic_farmland"
+x = 51
+y = 2
+requires_any = ["dsa_que_carry_the_citys_debt", "dsa_que_let_the_city_tax"]
+filters = ["RESEARCH", "STABILITY"]
+ai = 3
+reward = """
+add_stability = 0.03
+add_tech_bonus = { name = dsa_que_the_botanical_garden bonus = 0.5 uses = 1 category = industry }
+dsa_ca_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_que_the_hospital_boards"
+name = "The Hospital Boards"
+desc = "Two years ago the interns of a Montreal hospital walked out because it had hired a Jewish doctor, and he resigned to end it. McGill caps its Jewish medical students and calls that a standard. It will happen again, and the province pays part of the bills."
+icon = "GFX_focus_generic_bad_medical"
+x = 53
+y = 2
+requires_any = ["dsa_que_carry_the_citys_debt", "dsa_que_let_the_city_tax"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = democratic has_government = neutrality }
+"""
+ai = 3
+reward = """
+add_political_power = 25
+hidden_effect = { country_event = { id = dsa_que.20 days = 20 } }
+"""
+
+[[focus]]
+id = "dsa_que_the_road_to_abitibi"
+name = "The Road to Abitibi"
+desc = "The plan is to move families from the relief lines to farms in the north. The Church helps to fill the trains. The clay is good, the summer is short, and the map in the minister's office shows nobody living there. The map is wrong."
+icon = "GFX_focus_generic_land_reclamation"
+x = 55
+y = 1
+requires = ["dsa_que_bread_in_montreal"]
+filters = ["MANPOWER"]
+ai = 4
+reward = """
+add_political_power = 25
+dsa_ca_strengthen_primary = yes
+"""
+
+[[focus]]
+id = "dsa_que_ask_before_surveying"
+name = "Ask Before Surveying"
+desc = "People already live, hunt and trap on that land. No treaty gave it up. Send the commissioners before the surveyors, and be ready to hear no about some of it."
+icon = "GFX_focus_AST_department_of_aboriginal_affairs"
+x = 54
+y = 2
+cost = 12
+requires = ["dsa_que_the_road_to_abitibi"]
+exclusive = ["dsa_que_survey_first"]
+filters = ["MANPOWER", "STABILITY"]
+ai_raw = """
+base = 2
+modifier = { factor = 0.2 dsa_que_knife_edge = yes }
+"""
+reward = """
+add_ideas = dsa_que_clay_belt_spirit
+add_political_power = -50
+dsa_que_lose_one = yes
+"""
+
+[[focus]]
+id = "dsa_que_survey_first"
+name = "Survey First"
+desc = "The families are at the station now. Lay out the lots, build the chapels, and deal with complaints as they arrive. They will arrive."
+icon = "GFX_focus_generic_annex_country_2"
+x = 56
+y = 2
+cost = 7
+requires = ["dsa_que_the_road_to_abitibi"]
+exclusive = ["dsa_que_ask_before_surveying"]
+filters = ["MANPOWER"]
+ai = 4
+reward = """
+add_ideas = dsa_que_clay_belt_taken_spirit
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_que_the_new_parishes"
+name = "The New Parishes"
+desc = "A chapel, a school and a sawmill, in that order. Some of the settlers were weavers in Hochelaga last spring. They have learned to be cold in a different way."
+icon = "GFX_focus_generic_low_cost_housing"
+x = 55
+y = 3
+requires_any = ["dsa_que_ask_before_surveying", "dsa_que_survey_first"]
+filters = ["MANPOWER", "INDUSTRY"]
+ai = 4
+reward = """
+862 = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+}
+add_manpower = 4000
+dsa_ca_strengthen_primary = yes
+"""
+
+[[focus]]
+id = "dsa_que_the_twenty_fourth_of_june"
+name = "The Twenty-Fourth of June"
+desc = "Saint-Jean-Baptiste: floats, brass bands, and speeches that finish well after the ice cream does. For one day nobody asks what a French Canadian is, because the street is full of them."
+icon = "GFX_focus_generic_blue_flags"
+x = 53
+y = 3
+requires_any = ["dsa_que_the_botanical_garden", "dsa_que_the_hospital_boards"]
+filters = ["STABILITY"]
+ai = 3
+reward = """
+add_stability = 0.05
+add_war_support = 0.03
+"""
+
+# ===================================================== THE TWENTY-SECOND ====
+
+[[focus]]
+id = "dsa_que_the_twenty_second"
+name = "The Twenty-Second"
+desc = "The Royal 22e Régiment is the only regular regiment that gives its orders in French, and it fits inside the Citadel with room to spare. Every other army in the last war knew its number."
+icon = "GFX_goal_generic_allies_build_infantry"
+x = 68
+y = 0
+cost = 5
+filters = ["ARMY_XP"]
+ai = 8
+reward = """
+army_experience = 15
+add_manpower = 1000
+add_war_support = 0.03
+"""
+
+[[focus]]
+id = "dsa_que_orders_in_french"
+name = "Orders in French"
+desc = "The army has done very little to train French-speaking officers in French, and then wondered in print why there were so few. Change the language and not the recruits. Montreal's English regiments will not enjoy it."
+icon = "GFX_focus_generic_military_academy"
+x = 67
+y = 1
+cost = 12
+requires = ["dsa_que_the_twenty_second"]
+exclusive = ["dsa_que_two_languages"]
+filters = ["ARMY_XP", "MANPOWER"]
+ai = 4
+reward = """
+add_ideas = dsa_que_language_of_command_spirit
+add_stability = -0.03
+add_command_power = -20
+"""
+
+[[focus]]
+id = "dsa_que_two_languages"
+name = "Two Languages, One Mess"
+desc = "The Black Watch keeps its bagpipes, the Fusiliers Mont-Royal keep their songs, and the staff learns both. It is a compromise, and like most of them it costs a little on each side."
+icon = "GFX_focus_generic_soldier_salute"
+x = 69
+y = 1
+requires = ["dsa_que_the_twenty_second"]
+exclusive = ["dsa_que_orders_in_french"]
+filters = ["ARMY_XP"]
+ai = 3
+reward = """
+add_ideas = dsa_que_both_languages_spirit
+add_political_power = -25
+"""
+
+[[focus]]
+id = "dsa_que_a_cable_to_colonel_vanier"
+name = "A Cable to Colonel Vanier"
+desc = "Georges Vanier fought with the Twenty-Second, left the army in 1930, and has been in London ever since, being polite on Canada's behalf. Ask him to come home and be blunt."
+icon = "GFX_focus_generic_phone"
+x = 67
+y = 2
+requires_any = ["dsa_que_orders_in_french", "dsa_que_two_languages"]
+filters = ["ARMY_XP"]
+ai = 4
+reward = """
+dsa_que_georges_vanier_arrives = yes
+army_experience = 10
+add_political_power = -25
+"""
+
+[[focus]]
+id = "dsa_que_the_citadel"
+name = "The Citadel and the Narrows"
+desc = "Wolfe got past them once, in the dark. It has been thought about since."
+icon = "GFX_goal_generic_fortify_city"
+x = 69
+y = 2
+requires_any = ["dsa_que_orders_in_french", "dsa_que_two_languages"]
+filters = ["ARMY_XP"]
+ai = 3
+reward = """
+add_ideas = dsa_que_citadel_spirit
+1227 = {
+	add_building_construction = { type = bunker level = 2 province = 12149 instant_build = yes }
+	add_building_construction = { type = coastal_bunker level = 2 province = 12149 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_que_tanks_at_trois_rivieres"
+name = "Tanks at Trois-Rivières"
+desc = "The Three Rivers Regiment has been told that it is now a tank regiment. It has been sent a manual. It has asked about the tanks."
+icon = "GFX_focus_generic_tankette"
+x = 71
+y = 2
+requires_any = ["dsa_que_orders_in_french", "dsa_que_two_languages"]
+filters = ["RESEARCH"]
+available = """
+date > 1936.12.15
+"""
+ai = 1
+reward = """
+add_tech_bonus = { name = dsa_que_tanks_at_trois_rivieres bonus = 1.0 uses = 1 category = armor }
+"""
+
+[[focus]]
+id = "dsa_que_volunteers_only"
+name = "Volunteers Only"
+desc = "Nobody here has forgotten conscription in 1917. Put it in law: anybody may go overseas, and nobody will be sent. Then ask for volunteers, and see."
+icon = "GFX_focus_generic_happy_cheer"
+x = 68
+y = 3
+requires_any = ["dsa_que_a_cable_to_colonel_vanier", "dsa_que_the_citadel"]
+exclusive = ["dsa_que_a_law_of_service"]
+filters = ["MANPOWER", "STABILITY"]
+ai = 6
+reward = """
+add_ideas = dsa_que_no_conscription_spirit
+"""
+
+[[focus]]
+id = "dsa_que_a_law_of_service"
+name = "A Law of Service"
+desc = "Every able man, by lot, for the defense of the province and nowhere else. The last three words are underlined in the bill. Nobody in the galleries believes them."
+icon = "GFX_focus_generic_manpower"
+x = 70
+y = 3
+requires_any = ["dsa_que_a_cable_to_colonel_vanier", "dsa_que_the_citadel"]
+exclusive = ["dsa_que_volunteers_only"]
+filters = ["MANPOWER"]
+available = """
+date > 1937.6.1
+"""
+ai_raw = """
+base = 0.5
+modifier = { factor = 6 has_war = yes }
+modifier = { factor = 0.2 dsa_que_knife_edge = yes }
+"""
+reward = """
+add_ideas = limited_conscription
+add_stability = -0.10
+dsa_que_lose_four = yes
+add_war_support = 0.05
+"""
+
+# =============================================== LETTERS ACROSS THE LINE ====
+
+[[focus]]
+id = "dsa_que_letters_across_the_line"
+name = "Letters Across the Line"
+desc = "New York, Vermont, New Hampshire and Maine to the south, Ontario to the west, a bankrupt colony to the east. Quebec has more borders than most countries, and until this year had no one whose job was to write to them."
+icon = "GFX_goal_generic_improve_relations"
+x = 78
+y = 0
+cost = 5
+filters = ["INTERNATIONAL_TRADE"]
+ai = 6
+reward = """
+add_political_power = 25
+add_ideas = dsa_que_external_office_spirit
+"""
+
+[[focus]]
+id = "dsa_que_coal_for_newsprint"
+name = "Coal for Newsprint"
+desc = "There is no coal in this province. The coal comes up through New York, the credit used to, and the newsprint goes down. Put it in one contract, before somebody in Albany thinks of a tariff."
+icon = "GFX_focus_generic_coal_mining"
+x = 77
+y = 1
+requires = ["dsa_que_letters_across_the_line"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 5
+reward = """
+custom_effect_tooltip = dsa_que_tt_neighbor_decides
+add_political_power = 25
+if = {
+	limit = { country_exists = NYK }
+	NYK = { country_event = { id = dsa_que.56 days = 4 } }
+}
+"""
+
+[[focus]]
+id = "dsa_que_a_letter_from_lowell"
+name = "A Letter From Lowell"
+desc = "Several hundred thousand people of French Canadian birth or parentage live in the mill towns of New England. The mills are closing, and the letters home have changed."
+icon = "GFX_focus_generic_immigration"
+x = 79
+y = 1
+requires = ["dsa_que_letters_across_the_line"]
+filters = ["MANPOWER"]
+ai = 4
+reward = """
+add_political_power = 25
+hidden_effect = { country_event = { id = dsa_que.21 days = 14 } }
+"""
+
+[[focus]]
+id = "dsa_que_the_labrador_offer"
+name = "The Labrador Offer"
+desc = "Newfoundland offered to sell Labrador in 1925, and Taschereau said no. In 1927 the Privy Council in London gave it to Newfoundland for nothing. Now Newfoundland is broke, and governed by seven men who like tidy accounts. The people who live there have still not been asked by anybody."
+icon = "GFX_goal_generic_more_territorial_claims"
+x = 81
+y = 1
+requires = ["dsa_que_letters_across_the_line"]
+filters = ["POLITICAL"]
+available = """
+date > 1937.1.1
+NOT = { has_country_flag = dsa_que_labrador_line_accepted }
+NOT = { has_war_with = NFL }
+"""
+bypass = """
+NOT = { country_exists = NFL }
+"""
+ai = 3
+reward = """
+custom_effect_tooltip = dsa_que_tt_neighbor_decides
+add_political_power = -50
+if = {
+	limit = { country_exists = NFL }
+	NFL = { country_event = { id = dsa_que.40 days = 7 } }
+}
+"""
+
+[[focus]]
+id = "dsa_que_wheat_through_montreal"
+name = "Wheat Through Montreal"
+desc = "For most of the year the river is open, and the prairie's wheat comes down it to the elevators at Montreal. Dredge it, light it, and send the bill to whoever is hungry."
+icon = "GFX_focus_generic_merchant_fleet"
+x = 78
+y = 2
+requires_any = ["dsa_que_coal_for_newsprint", "dsa_que_a_letter_from_lowell"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 4
+reward = """
+add_ideas = dsa_que_wheat_port_spirit
+"""

@@ -1,0 +1,1200 @@
+# The New Brunswick focus tree. Design, sources and layout: docs/design/NBR_tree.md, citing docs/research/ca/new_brunswick.md.
+# Rules: docs/standards.md. The shared economy, militia and Ottawa branches come from data/focus/canada.toml.
+
+[tree]
+layout = "stacked"   # placed by tools/focus_layout.py: x here only orders the focuses
+id = "dsa_nbr_tree"
+tag = "NBR"
+initial = "dsa_nbr_the_house_at_fredericton"
+hide = [
+	"dsa_ca_branch_plants",   # replaced by The Crown Woods (takes A Provincial Arsenal and Tools of Our Own with it)
+	"dsa_ca_a_marketing_board",   # replaced by Seed Potatoes
+]
+
+[[include]]
+root = "dsa_ca_the_provincial_books"
+dx = 40
+
+[[include]]
+root = "dsa_ca_the_military_district"
+dx = 60
+
+[[include]]
+root = "dsa_ca_the_ottawa_question"
+dx = 80
+
+[opinion]
+dsa_nbr_pulp_treaty = 25
+dsa_nbr_valve_closed = -20
+dsa_nbr_right_of_way = 20
+dsa_nbr_turned_off = -20
+dsa_nbr_potato_deal = 15
+dsa_nbr_potato_war = -20
+dsa_nbr_northeast_pact = 25
+
+[loc]
+dsa_nbr_pulp_treaty = "The mile of pipe"
+dsa_nbr_valve_closed = "Closed the valve"
+dsa_nbr_right_of_way = "A right of way"
+dsa_nbr_turned_off = "Turned off the line"
+dsa_nbr_potato_deal = "Seed potatoes"
+dsa_nbr_potato_war = "The potato war"
+dsa_nbr_northeast_pact = "The northeast corridor"
+dsa_nbr_tt_patience_up = "The §Ypatience§! of the French-speaking third rises by §G15§!."
+dsa_nbr_tt_patience_down = "The §Ypatience§! of the French-speaking third falls by §R15§!."
+dsa_nbr_tt_room = "The corridor can carry §Yone more§! user."
+dsa_nbr_tt_need_room = "There is room on the line."
+dsa_nbr_tt_need_patience = "The §Ypatience§! of the French-speaking third is at least §Y60§!."
+dsa_nbr_tt_ask_maine = "Maine decides what to say."
+dsa_nbr_tt_ask_pact = "Maine and Quebec each decide whether to sign."
+dsa_nbr_tt_ask_london = "London decides what to say."
+dsa_nbr_tt_lasting = "§RNo focus removes all of this.§!"
+dsa_nbr_tt_later_harm = "The harm will grow for as long as the rule stands."
+dsa_nbr_tt_valve_open = "The valve at Edmundston opens again."
+
+# ---- The House at Fredericton: politics ----
+
+[[focus]]
+id = "dsa_nbr_the_house_at_fredericton"
+name = "The House at Fredericton"
+desc = "Forty-eight members sit in a small capital on a wide river, forty-three of them on the same side. They were elected to bring in pensions and find work. They have since been told that the country they are a province of has been put away for the time being."
+icon = "GFX_focus_AFG_revive_the_1923_constitution"
+x = 14
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 50
+add_stability = 0.05
+"""
+
+[[focus]]
+id = "dsa_nbr_dysarts_bargain"
+name = "Dysart's Bargain"
+desc = "Allison Dysart is a Catholic lawyer from a French-speaking county, and got elected anyway, which is how you know that things were bad. He promises little and says it slowly. So far he has done about half of it."
+icon = "GFX_focus_ARG_defense_and_democracy"
+x = 4
+y = 1
+cost = 7
+requires = ["dsa_nbr_the_house_at_fredericton"]
+exclusive = ["dsa_nbr_the_surgeon_is_sent_for", "dsa_nbr_the_circular_in_the_porch", "dsa_nbr_the_farmer_labor_union"]
+filters = ["POLITICAL"]
+available = "OR = { has_government = democratic democratic > 0.20 }"
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = democratic }
+modifier = { factor = 3 democratic > 0.30 }
+"""
+reward = """
+add_popularity = { ideology = democratic popularity = 0.05 }
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_nbr_pensions_first"
+name = "Pensions First"
+desc = "Old people in the back settlements have been living on their neighbors, who have been living on potatoes. The pension will come to about thirteen dollars a month. Several people have written to ask what they will be expected to do for it."
+icon = "GFX_focus_generic_welfare"
+x = 4
+y = 2
+cost = 7
+requires = ["dsa_nbr_dysarts_bargain"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 8
+reward = """
+add_ideas = dsa_nbr_pensions_spirit
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_nbr_work_on_the_roads"
+name = "Work on the Roads"
+desc = "A man on relief gets the lowest rate in the country, for doing nothing. Give him a shovel and twice as much. It adds to the debt, but in ten years there will be a road there, and nobody has ever driven to market on a balanced budget."
+icon = "GFX_focus_generic_railroad"
+x = 2
+y = 3
+requires = ["dsa_nbr_pensions_first"]
+exclusive = ["dsa_nbr_new_settlements"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 5
+reward = """
+465 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+1229 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+dsa_ca_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_nbr_new_settlements"
+name = "New Settlements"
+desc = "Give a family a hundred acres of trees, a stove and an ax, and strike them off the relief list. Thousands have gone already. The land is nearly free, for reasons that become clear in June."
+icon = "GFX_focus_generic_land_reclamation"
+x = 6
+y = 3
+requires = ["dsa_nbr_pensions_first"]
+exclusive = ["dsa_nbr_work_on_the_roads"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 4
+reward = """
+add_manpower = 2000
+add_stability = 0.02
+dsa_ca_strengthen_primary = yes
+add_ideas = dsa_nbr_new_settlements_spirit
+"""
+
+[[focus]]
+id = "dsa_nbr_mr_mcnairs_test"
+name = "Mr. McNair's Test Case"
+desc = "The Attorney General was a Rhodes Scholar and a lieutenant in the war, and has never been known to raise his voice. He would like to know if the province is run from Fredericton or from the pit gates at Minto. It is a good question. Decide who gets to answer."
+icon = "GFX_focus_generic_court"
+x = 4
+y = 4
+requires_any = ["dsa_nbr_work_on_the_roads", "dsa_nbr_new_settlements"]
+filters = ["POLITICAL"]
+ai = 5
+reward = "add_political_power = 75"
+
+[[focus]]
+id = "dsa_nbr_a_labor_relations_act"
+name = "A Labor Relations Act"
+desc = "A union may sign up members, and an employer must talk to it. That is all the bill says. The coal operators have asked for time to study it, and have been studying it since the House rose."
+icon = "GFX_focus_NOR_a_resurgent_labor_movement"
+x = 2
+y = 5
+requires = ["dsa_nbr_mr_mcnairs_test"]
+exclusive = ["dsa_nbr_the_province_decides"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 5
+reward = """
+add_ideas = dsa_nbr_labor_act_spirit
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_nbr_the_province_decides"
+name = "The Province Decides"
+desc = "Every dispute goes to a board, the board reports to the minister, and nobody strikes until he has read it. He is a slow reader. The mills run on time, and wages stay where they were in 1932."
+icon = "GFX_focus_generic_sympathetic_judges"
+x = 6
+y = 5
+requires = ["dsa_nbr_mr_mcnairs_test"]
+exclusive = ["dsa_nbr_a_labor_relations_act"]
+filters = ["POLITICAL", "INDUSTRY"]
+ai = 3
+reward = """
+add_ideas = dsa_nbr_board_of_inquiry_spirit
+add_stability = -0.04
+"""
+
+[[focus]]
+id = "dsa_nbr_an_orderly_succession"
+name = "An Orderly Succession"
+desc = "Mr. Dysart has had enough, and would like to be a judge. Mr. McNair has been ready for some time and has been polite about it. They shake hands on the steps, and the newspaper can find nobody who is angry."
+icon = "GFX_goal_generic_national_unity"
+x = 4
+y = 6
+requires_any = ["dsa_nbr_a_labor_relations_act", "dsa_nbr_the_province_decides"]
+filters = ["POLITICAL"]
+available = """
+has_government = democratic
+date > 1937.6.1
+"""
+ai = 5
+reward = """
+if = {
+	limit = { NOT = { has_character = dsa_nbr_john_mcnair } }
+	dsa_nbr_john_mcnair_arrives = yes
+}
+promote_character = dsa_nbr_john_mcnair
+add_stability = 0.05
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_nbr_the_surgeon_is_sent_for"
+name = "The Surgeon Is Sent For"
+desc = "The banks will not carry the province past Friday, and the House has gone home rather than vote on it. Murray MacLaren, the Lieutenant-Governor, ran a field hospital in the war. He has asked to see the figures, and has gone very quiet."
+icon = "GFX_focus_generic_conference"
+x = 11
+y = 1
+cost = 7
+requires = ["dsa_nbr_the_house_at_fredericton"]
+exclusive = ["dsa_nbr_dysarts_bargain", "dsa_nbr_the_circular_in_the_porch", "dsa_nbr_the_farmer_labor_union"]
+filters = ["POLITICAL"]
+available = "OR = { has_government = neutrality has_stability < 0.40 }"
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = neutrality }
+modifier = { factor = 3 neutrality > 0.30 }
+"""
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.15 }
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_nbr_the_emergency_administration"
+name = "The Emergency Administration"
+desc = "He governs by signature, from a house with a good view of the river. He says that it is like triage: you decide what can wait. Then the things that can wait begin writing to you."
+icon = "GFX_focus_generic_commission"
+x = 11
+y = 2
+cost = 7
+requires = ["dsa_nbr_the_surgeon_is_sent_for"]
+filters = ["POLITICAL"]
+available = "OR = { has_government = neutrality neutrality > 0.25 }"
+ai = 6
+reward = """
+set_politics = { ruling_party = neutrality elections_allowed = no }
+dsa_nbr_murray_maclaren_arrives = yes
+promote_character = dsa_nbr_murray_maclaren
+add_ideas = dsa_nbr_emergency_spirit
+"""
+
+[[focus]]
+id = "dsa_nbr_what_can_wait"
+name = "What Can Wait"
+desc = "Schools can wait, and so can bridges. The bondholders cannot. The teachers have been paid in promises, and several have asked whether the grocer has been told that it is an emergency."
+icon = "GFX_focus_generic_strike_at_democracy1"
+x = 9
+y = 3
+requires = ["dsa_nbr_the_emergency_administration"]
+exclusive = ["dsa_nbr_what_cannot"]
+filters = ["INDUSTRY"]
+ai = 4
+reward = """
+add_political_power = 100
+add_stability = -0.05
+add_cic = 400
+"""
+
+[[focus]]
+id = "dsa_nbr_what_cannot"
+name = "What Cannot"
+desc = "He has seen what hunger does to a child's legs, and does not need a board of inquiry. Every county gets a nurse and a milk order. The banks have written to him, and he has written back in his own hand, which nobody at the bank can read."
+icon = "GFX_focus_generic_welfare"
+x = 13
+y = 3
+requires = ["dsa_nbr_the_emergency_administration"]
+exclusive = ["dsa_nbr_what_can_wait"]
+filters = ["STABILITY"]
+ai = 5
+reward = """
+add_stability = 0.05
+add_political_power = -25
+add_ideas = dsa_nbr_county_nurses_spirit
+"""
+
+[[focus]]
+id = "dsa_nbr_close_the_file"
+name = "Close the File"
+desc = "An emergency is easy to begin. Every morning there is a reason for one more week. The surgeon has set a date for the election, told the newspapers, and given the key of his desk to somebody else, so that he cannot change his mind."
+icon = "GFX_goal_generic_national_unity"
+x = 11
+y = 4
+requires_any = ["dsa_nbr_what_can_wait", "dsa_nbr_what_cannot"]
+filters = ["POLITICAL"]
+available = "date > 1938.1.1"
+ai = 8
+reward = """
+if = { limit = { has_idea = dsa_nbr_emergency_spirit } remove_ideas = dsa_nbr_emergency_spirit }
+set_politics = { ruling_party = neutrality elections_allowed = yes }
+add_stability = 0.05
+add_popularity = { ideology = democratic popularity = 0.10 }
+"""
+
+[[focus]]
+id = "dsa_nbr_the_circular_in_the_porch"
+name = "The Circular in the Porch"
+desc = "It was left in church porches in the river counties on a Saturday night. It says that the premier is a Catholic, that French is being taught to children, and that something should be done. It is printed on good paper, and it is not signed."
+icon = "GFX_focus_generic_conspiracy"
+x = 18
+y = 1
+cost = 7
+requires = ["dsa_nbr_the_house_at_fredericton"]
+exclusive = ["dsa_nbr_dysarts_bargain", "dsa_nbr_the_surgeon_is_sent_for", "dsa_nbr_the_farmer_labor_union"]
+filters = ["POLITICAL"]
+available = "OR = { has_government = fascism fascism > 0.08 }"
+ai_raw = """
+base = 0
+modifier = { add = 20 has_government = fascism }
+modifier = { add = 3 fascism > 0.30 }
+"""
+reward = """
+add_popularity = { ideology = fascism popularity = 0.15 }
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_nbr_the_defense_committee"
+name = "The Defense Committee"
+desc = "They are respectable men, and say so. They hold their first meeting in the House with the public gallery shut. One member asks what exactly they are defending, and the chairman moves to the next item."
+icon = "GFX_focus_generic_annex_country"
+x = 18
+y = 2
+cost = 7
+requires = ["dsa_nbr_the_circular_in_the_porch"]
+filters = ["POLITICAL"]
+available = "OR = { has_government = fascism fascism > 0.30 }"
+ai = 5
+reward = """
+set_politics = { ruling_party = fascism elections_allowed = no }
+dsa_nbr_defense_committee_arrives = yes
+promote_character = dsa_nbr_defense_committee
+add_ideas = dsa_nbr_committee_rule_spirit
+"""
+
+[[focus]]
+id = "dsa_nbr_one_school_one_tongue"
+name = "One School, One Tongue"
+desc = "From Monday no other language than English may be spoken in a school, including in the yard. One child in three does not speak it at home. In a school near Caraquet the teacher read out the order in English, as instructed. Then nobody said anything at all, for the rest of the day."
+icon = "GFX_focus_generic_strike_at_democracy2"
+x = 18
+y = 3
+cost = 7
+requires = ["dsa_nbr_the_defense_committee"]
+exclusive = ["dsa_nbr_bring_back_regulation_32"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 5
+reward = """
+custom_effect_tooltip = dsa_nbr_tt_later_harm
+if = {
+	limit = { has_idea = dsa_nbr_two_languages_spirit }
+	swap_ideas = { remove_idea = dsa_nbr_two_languages_spirit add_idea = dsa_nbr_one_tongue_spirit }
+}
+else = { add_ideas = dsa_nbr_one_tongue_spirit }
+hidden_effect = { set_country_flag = dsa_nbr_one_tongue }
+dsa_nbr_lower_patience = yes
+dsa_nbr_lower_patience = yes
+"""
+
+[[focus]]
+id = "dsa_nbr_dismissals_in_moncton"
+name = "Dismissals in Moncton"
+desc = "Shop assistants, two nurses, the whole night shift of a bakery, and a clerk who had answered the telephone politely in the wrong language. By the end of the month the shops on Main Street have half their customers, and the committee has begun a list of people who do not shop."
+icon = "GFX_focus_generic_strike_at_democracy3"
+x = 18
+y = 4
+requires = ["dsa_nbr_one_school_one_tongue"]
+filters = ["POLITICAL", "INDUSTRY"]
+ai = 5
+reward = """
+add_stability = -0.05
+add_manpower = -2000
+add_ideas = dsa_nbr_dismissals_spirit
+dsa_nbr_lower_patience = yes
+"""
+
+[[focus]]
+id = "dsa_nbr_the_empty_benches"
+name = "The Empty Benches"
+desc = "Attendance on the north shore is down by two-thirds. An inspector went to find out why. In one parish after another he was given tea and told that the children were sick. Late one evening he heard them, in a barn, doing arithmetic."
+icon = "GFX_focus_generic_immigration"
+x = 18
+y = 5
+requires = ["dsa_nbr_dismissals_in_moncton"]
+filters = ["POLITICAL", "MANPOWER"]
+ai = 5
+reward = """
+add_stability = -0.03
+add_political_power = -25
+dsa_nbr_lower_patience = yes
+"""
+
+[[focus]]
+id = "dsa_nbr_what_was_lost"
+name = "What Was Lost"
+desc = "The committee has gone, over the price of coal, and the House sits with its gallery open. The rule is withdrawn. The teachers are asked to come back, and some do. There is no way to give a child back two years. A woman from Tracadie sent the ministry her son's reader, with the date he stopped written on it, and no letter."
+icon = "GFX_focus_generic_concessions"
+x = 18
+y = 6
+requires = ["dsa_nbr_the_empty_benches"]
+filters = ["POLITICAL", "STABILITY"]
+available = "date > 1938.6.1"
+ai = 8
+reward = """
+set_politics = { ruling_party = democratic elections_allowed = yes }
+if = {
+	limit = { NOT = { has_character = dsa_nbr_john_mcnair } }
+	dsa_nbr_john_mcnair_arrives = yes
+}
+promote_character = dsa_nbr_john_mcnair
+if = { limit = { has_idea = dsa_nbr_committee_rule_spirit } remove_ideas = dsa_nbr_committee_rule_spirit }
+custom_effect_tooltip = dsa_nbr_tt_lasting
+if = {
+	limit = { has_idea = dsa_nbr_one_tongue_spirit }
+	swap_ideas = { remove_idea = dsa_nbr_one_tongue_spirit add_idea = dsa_nbr_what_was_lost_spirit }
+}
+else = { add_ideas = dsa_nbr_what_was_lost_spirit }
+if = { limit = { has_idea = dsa_nbr_dismissals_spirit } remove_ideas = dsa_nbr_dismissals_spirit }
+clr_country_flag = dsa_nbr_one_tongue
+dsa_nbr_raise_patience = yes
+"""
+
+[[focus]]
+id = "dsa_nbr_the_farmer_labor_union"
+name = "The Farmer-Labor Union"
+desc = "It began in a hall at Nelson, on the Miramichi. The mills pay as little as seventeen and a half cents an hour for a ten-hour day. The members fish in June, farm in July, cut in winter and are poor all year round, and they have worked out what these things have in common."
+icon = "GFX_focus_generic_workers_and_farmers_rise"
+x = 25
+y = 1
+cost = 7
+requires = ["dsa_nbr_the_house_at_fredericton"]
+exclusive = ["dsa_nbr_dysarts_bargain", "dsa_nbr_the_surgeon_is_sent_for", "dsa_nbr_the_circular_in_the_porch"]
+filters = ["POLITICAL"]
+available = "OR = { has_government = communism communism > 0.05 AND = { has_government = democratic date > 1936.6.1 } }"
+ai_raw = """
+base = 2
+modifier = { add = 20 has_government = communism }
+modifier = { factor = 0.2 has_government = democratic }
+"""
+reward = """
+add_popularity = { ideology = communism popularity = 0.05 }
+add_popularity = { ideology = democratic popularity = 0.05 }
+add_war_support = 0.03
+"""
+
+[[focus]]
+id = "dsa_nbr_twenty_eight_cents"
+name = "Twenty-Eight Cents"
+desc = "That is the figure: twenty-eight cents an hour, for a nine-hour day. The mill owners say that it would ruin them. It works out at about the price of a cigar for each owner each day, and somebody has chalked the sum on the mill gate."
+icon = "GFX_focus_ITA_workers_unions"
+x = 25
+y = 2
+requires = ["dsa_nbr_the_farmer_labor_union"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 6
+reward = """
+add_ideas = dsa_nbr_twenty_eight_cents_spirit
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_nbr_the_convention_at_moncton"
+name = "The Convention at Moncton"
+desc = "The Co-operative Commonwealth Federation met there in 1933, with ninety-eight delegates. It ran nobody in 1935. This time it has Harry Girvan of Coal Creek, a film projectionist from Saint John, and more delegates than chairs."
+icon = "GFX_focus_generic_vote"
+x = 23
+y = 3
+cost = 7
+requires = ["dsa_nbr_twenty_eight_cents"]
+exclusive = ["dsa_nbr_the_workers_council"]
+filters = ["POLITICAL"]
+available = "OR = { has_government = democratic democratic > 0.30 }"
+ai = 7
+reward = """
+set_politics = { ruling_party = democratic elections_allowed = yes }
+dsa_nbr_harry_girvan_arrives = yes
+promote_character = dsa_nbr_harry_girvan
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_nbr_the_workers_council"
+name = "The Workers' Council"
+desc = "There are no Communists on the Miramichi, or there were none last year. There are mill hands who cannot feed a family, and miners who may be put out of their houses. They have the river, the coal and the telephone exchange, and somebody has sent away for a book."
+icon = "GFX_focus_generic_communist"
+x = 27
+y = 3
+cost = 7
+requires = ["dsa_nbr_twenty_eight_cents"]
+exclusive = ["dsa_nbr_the_convention_at_moncton"]
+filters = ["POLITICAL"]
+available = "OR = { has_government = communism communism > 0.30 }"
+ai = 5
+reward = """
+set_politics = { ruling_party = communism elections_allowed = no }
+dsa_nbr_workers_council_arrives = yes
+promote_character = dsa_nbr_workers_council
+add_ideas = dsa_ca_workers_councils_spirit
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_nbr_public_woods"
+name = "Public Woods"
+desc = "The trees always did belong to the Crown. The companies had the use of them, the roads through them and the right to tell other people to get out. Now a man may cut his own firewood without a lawyer."
+icon = "GFX_focus_IRQ_nationalize_the_anglo_iraqi_oil_company"
+x = 24
+y = 4
+requires_any = ["dsa_nbr_the_convention_at_moncton", "dsa_nbr_the_workers_council"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+add_ideas = dsa_nbr_public_woods_spirit
+random_owned_controlled_state = {
+	limit = { state = 465 }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_nbr_the_company_houses_at_minto"
+name = "The Company Houses at Minto"
+desc = "Four hundred families live in houses that belong to the coal operators, and could be put out of them in a week. The deeds are transferred in one morning. An old woman asked who she should pay now, and could not be made to believe the answer."
+icon = "GFX_focus_generic_welfare"
+x = 27
+y = 5
+requires = ["dsa_nbr_public_woods"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 5
+reward = """
+add_stability = 0.05
+add_manpower = 1000
+"""
+
+[[focus]]
+id = "dsa_nbr_a_flag_on_the_miramichi"
+name = "A Flag on the Miramichi"
+desc = "They have always marched behind the Union Jack, because it was the flag they had, and because it annoyed the police. A delegate from Montreal suggests something redder. He is thanked and given a sandwich."
+icon = "GFX_goal_generic_major_alliance"
+x = 23
+y = 5
+requires = ["dsa_nbr_public_woods"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_war_support = 0.05
+add_political_power = 50
+dsa_nbr_raise_patience = yes
+"""
+
+# ---- The school question ----
+
+[[focus]]
+id = "dsa_nbr_the_school_question"
+name = "The School Question"
+desc = "One person in three speaks French. In 1928 a regulation let their schools use it a little. The Orange lodges and the Klan objected, and the next year it was gone. The premier would sooner discuss anything else. He has discussed potatoes for a month."
+icon = "GFX_focus_ARG_universidad_de_buenos_aires"
+x = 34
+y = 0
+cost = 5
+filters = ["POLITICAL", "STABILITY"]
+ai = 14
+reward = """
+add_political_power = 25
+add_stability = -0.02
+"""
+
+[[focus]]
+id = "dsa_nbr_bring_back_regulation_32"
+name = "Bring Back Regulation 32"
+desc = "French in the schools, wherever the parents want it. It is one page long, and has been lying in a drawer with the word 'withdrawn' across it. There will be meetings. The people who hold them hold good land on the river, and they vote."
+icon = "GFX_focus_ARG_alvears_democracy"
+x = 32
+y = 1
+cost = 7
+requires = ["dsa_nbr_the_school_question"]
+exclusive = ["dsa_nbr_leave_the_rule_alone", "dsa_nbr_one_school_one_tongue"]
+filters = ["POLITICAL", "STABILITY"]
+available = "NOT = { has_government = fascism }"
+ai = 5
+reward = """
+add_ideas = dsa_nbr_regulation_32_spirit
+dsa_nbr_raise_patience = yes
+add_stability = -0.04
+"""
+
+[[focus]]
+id = "dsa_nbr_leave_the_rule_alone"
+name = "Leave the Rule Alone"
+desc = "The law says one thing and the teachers do another. In Kent and Gloucester they shut the door and teach in French, and the inspector knocks loudly before he comes in. It is a very quiet arrangement. Nobody would have to defend it, or could."
+icon = "GFX_goal_generic_neutrality_focus"
+x = 36
+y = 1
+requires = ["dsa_nbr_the_school_question"]
+exclusive = ["dsa_nbr_bring_back_regulation_32"]
+filters = ["POLITICAL"]
+ai = 3
+reward = """
+add_political_power = 100
+add_stability = 0.03
+dsa_nbr_lower_patience = yes
+"""
+
+[[focus]]
+id = "dsa_nbr_a_french_normal_school"
+name = "A Normal School in French"
+desc = "Teachers in the French districts have been trained in English to teach French children from English books. It is a tribute to them that anybody can read. Give them a college of their own."
+icon = "GFX_goal_generic_scientific_exchange"
+x = 31
+y = 2
+requires = ["dsa_nbr_bring_back_regulation_32"]
+filters = ["RESEARCH", "STABILITY"]
+ai = 5
+reward = """
+add_ideas = dsa_nbr_normal_school_spirit
+dsa_nbr_raise_patience = yes
+"""
+
+[[focus]]
+id = "dsa_nbr_an_acadian_at_the_table"
+name = "A Minister From Edmundston"
+desc = "Joseph-Enoil Michaud was mayor of Edmundston and is minister of fisheries in Ottawa, where there is not much of a country left to have fisheries in. Ask him home. He knows Maine, Quebec and the price of pulp, and is said to find most things rather funny."
+icon = "GFX_focus_generic_support_the_left_right"
+x = 34
+y = 2
+requires_any = ["dsa_nbr_bring_back_regulation_32", "dsa_nbr_leave_the_rule_alone"]
+filters = ["POLITICAL"]
+ai = 4
+reward = """
+dsa_nbr_joseph_enoil_michaud_arrives = yes
+dsa_nbr_raise_patience = yes
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_nbr_a_caisse_in_every_parish"
+name = "A Caisse in Every Parish"
+desc = "The Assumption Society sells insurance and pays for scholarships. Its people would like to lend money too, a few dollars at a time, to fishermen who have owed the same merchant since their grandfathers did. They ask only for a law that says they may."
+icon = "GFX_focus_CHL_strengthen_the_central_bank"
+x = 36
+y = 3
+requires = ["dsa_nbr_an_acadian_at_the_table"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 5
+reward = """
+add_ideas = dsa_nbr_caisse_spirit
+dsa_nbr_raise_patience = yes
+"""
+
+[[focus]]
+id = "dsa_nbr_two_official_languages"
+name = "Two Official Languages"
+desc = "The laws, the courts and the tax notices, in both. Nobody on the continent has tried it by choice. The printer wants to know which goes on the left. It has been suggested that they take turns."
+icon = "GFX_focus_CHL_endorse_the_constitution"
+x = 32
+y = 3
+cost = 7
+requires = ["dsa_nbr_a_french_normal_school", "dsa_nbr_an_acadian_at_the_table"]
+filters = ["POLITICAL", "STABILITY"]
+available = """
+custom_trigger_tooltip = {
+	tooltip = dsa_nbr_tt_need_patience
+	check_variable = { var = dsa_nbr_patience value = 59 compare = greater_than }
+}
+"""
+ai = 6
+reward = """
+if = { limit = { has_idea = dsa_nbr_two_languages_spirit } remove_ideas = dsa_nbr_two_languages_spirit }
+add_ideas = dsa_nbr_two_official_spirit
+add_stability = 0.05
+hidden_effect = { set_country_flag = dsa_nbr_two_official }
+"""
+
+# ---- The corridor ----
+
+[[focus]]
+id = "dsa_nbr_the_corridor"
+name = "The Corridor"
+desc = "The short line from Montreal to the sea runs across Maine. The pulp for a big paper mill in Maine runs through a pipe from Edmundston. The river is a border for part of its length. We are a hallway. Somebody ought to be charging for the use of it."
+icon = "GFX_focus_generic_railroad"
+x = 44
+y = 0
+cost = 5
+filters = ["POLITICAL", "INTERNATIONAL_TRADE"]
+ai = 20
+reward = """
+add_political_power = 50
+add_cic = 200
+"""
+
+[[focus]]
+id = "dsa_nbr_the_mile_of_pipe"
+name = "The Mile of Pipe"
+desc = "Wood goes in at one end in Canada, and comes out at the other as paper in Maine. It takes about a mile and ignores the customs house entirely. Put it in a treaty, before some official notices it again."
+icon = "GFX_focus_generic_treaty"
+x = 42
+y = 1
+requires = ["dsa_nbr_the_corridor"]
+filters = ["INDUSTRY", "INTERNATIONAL_TRADE"]
+ai = 9
+reward = """
+if = {
+	limit = { has_country_flag = dsa_nbr_valve_closed }
+	dsa_nbr_open_the_valve = yes
+}
+random_owned_controlled_state = {
+	limit = { state = 1229 }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+if = { limit = { country_exists = MNE } MNE = { add_opinion_modifier = { target = ROOT modifier = dsa_nbr_pulp_treaty } } }
+"""
+
+[[focus]]
+id = "dsa_nbr_double_the_track"
+name = "A Second Track to McAdam"
+desc = "Two trains cannot use the same rail in opposite directions. This has been tried. A second track as far as McAdam means one more country can be told yes."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 46
+y = 1
+cost = 7
+requires = ["dsa_nbr_the_corridor"]
+filters = ["INDUSTRY"]
+ai = 8
+reward = """
+custom_effect_tooltip = dsa_nbr_tt_room
+hidden_effect = { add_to_variable = { dsa_nbr_room = 1 } }
+465 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+"""
+
+[[focus]]
+id = "dsa_nbr_the_free_transit_act"
+name = "The Free Transit Act"
+desc = "Sealed cars and sealed pipes pass without duty, search or remark, whoever owns them. We will make our money from the sandwiches. All the neighbors approve, and that has not happened before."
+icon = "GFX_focus_generic_sympathetic_judges"
+x = 41
+y = 2
+requires = ["dsa_nbr_the_mile_of_pipe"]
+exclusive = ["dsa_nbr_the_toll_gate"]
+filters = ["POLITICAL", "INTERNATIONAL_TRADE"]
+ai = 4
+reward = """
+add_ideas = dsa_nbr_free_transit_spirit
+if = { limit = { country_exists = MNE } MNE = { add_opinion_modifier = { target = ROOT modifier = dsa_nbr_right_of_way } } }
+if = { limit = { country_exists = QUE } QUE = { add_opinion_modifier = { target = ROOT modifier = dsa_nbr_right_of_way } } }
+"""
+
+[[focus]]
+id = "dsa_nbr_the_toll_gate"
+name = "The Toll Gate"
+desc = "So much a ton, so much a car, and so much for looking inside. It pays off debt. It has also taught two railway companies and a paper mill to buy maps, and to look for a way around us."
+icon = "GFX_focus_generic_currency_reforms"
+x = 45
+y = 2
+requires = ["dsa_nbr_the_mile_of_pipe"]
+exclusive = ["dsa_nbr_the_free_transit_act"]
+filters = ["INDUSTRY"]
+ai = 3
+reward = """
+add_ideas = dsa_nbr_toll_gate_spirit
+if = { limit = { country_exists = MNE } MNE = { add_opinion_modifier = { target = ROOT modifier = dsa_nbr_turned_off } } }
+if = { limit = { country_exists = QUE } QUE = { add_opinion_modifier = { target = ROOT modifier = dsa_nbr_turned_off } } }
+"""
+
+[[focus]]
+id = "dsa_nbr_seed_potatoes"
+name = "Seed Potatoes"
+desc = "We grow seed potatoes and Aroostook County grows eating potatoes, on the same soil, across the same river. One side could sell to the other for ever. It only needs somebody to say so in Augusta."
+icon = "GFX_focus_generic_agricultural_subsidies"
+x = 40
+y = 3
+requires_any = ["dsa_nbr_the_free_transit_act", "dsa_nbr_the_toll_gate"]
+exclusive = ["dsa_nbr_the_potato_war"]
+filters = ["INDUSTRY", "INTERNATIONAL_TRADE"]
+ai = 5
+reward = """
+custom_effect_tooltip = dsa_nbr_tt_ask_maine
+if = { limit = { country_exists = MNE } MNE = { country_event = { id = dsa_nbr.35 days = 3 } } }
+"""
+
+[[focus]]
+id = "dsa_nbr_the_potato_war"
+name = "The Potato War"
+desc = "Aroostook sells into Boston at a price that nobody can live on. We can sell at a price that nobody can live on too, and we have had more practice. Load the cars."
+icon = "GFX_focus_generic_farmland"
+x = 44
+y = 3
+requires_any = ["dsa_nbr_the_free_transit_act", "dsa_nbr_the_toll_gate"]
+exclusive = ["dsa_nbr_seed_potatoes"]
+filters = ["INDUSTRY"]
+ai = 2
+reward = """
+add_ideas = dsa_nbr_potato_war_spirit
+if = { limit = { country_exists = MNE } MNE = { add_opinion_modifier = { target = ROOT modifier = dsa_nbr_potato_war } } }
+add_cic = 400
+"""
+
+[[focus]]
+id = "dsa_nbr_grain_in_january"
+name = "Grain in January"
+desc = "From December to April the St. Lawrence is a road, and the wheat of the continent has to find the sea somewhere else. Saint John does not freeze. It has never quite known how to say this without sounding pleased."
+icon = "GFX_goal_generic_trade"
+x = 48
+y = 2
+requires = ["dsa_nbr_double_the_track"]
+filters = ["INDUSTRY", "NAVY_XP"]
+ai = 5
+reward = """
+add_equipment_to_stockpile = { type = convoy_1 amount = 10 producer = NBR }
+add_ideas = dsa_nbr_winter_port_spirit
+"""
+
+[[focus]]
+id = "dsa_nbr_rebuild_the_west_side"
+name = "Rebuild the West Side"
+desc = "The fire of June 1931 took the immigration hall, much of the West Side and ten million dollars. The passenger ships went to Halifax the next winter. Build it back in concrete, and send Halifax a photograph."
+icon = "GFX_goal_generic_construct_naval_dockyard"
+x = 48
+y = 3
+requires = ["dsa_nbr_grain_in_january"]
+filters = ["INDUSTRY", "NAVY_XP"]
+ai = 6
+reward = """
+random_owned_controlled_state = {
+	limit = { state = 465 }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = dockyard level = 1 instant_build = yes }
+}
+465 = { add_building_construction = { type = naval_base level = 1 instant_build = yes province = 4285 } }
+"""
+
+[[focus]]
+id = "dsa_nbr_boats_again_at_saint_john"
+name = "Boats Again at Saint John"
+desc = "This was once one of the great shipbuilding towns of the world, when ships were made of trees. There is a dry dock, and there are men who remember it. Several of them are under eighty."
+icon = "GFX_goal_generic_build_navy"
+x = 50
+y = 4
+requires = ["dsa_nbr_rebuild_the_west_side"]
+filters = ["NAVY_XP", "RESEARCH"]
+ai = 4
+reward = """
+navy_experience = 15
+add_equipment_to_stockpile = { type = convoy_1 amount = 10 producer = NBR }
+add_tech_bonus = { name = dsa_nbr_boats_again_at_saint_john bonus = 1.0 uses = 1 category = dd_tech }
+"""
+
+[[focus]]
+id = "dsa_nbr_the_northeast_corridor"
+name = "The Northeast Corridor"
+desc = "Maine has the short road, Quebec has the traffic, and we have the harbor. Put all three in one agreement, with one rate book and one set of rules about cows on the track. It would outlast any government that signs it, which is the attraction."
+icon = "GFX_goal_generic_alliance"
+x = 45
+y = 5
+cost = 7
+requires_any = ["dsa_nbr_seed_potatoes", "dsa_nbr_the_potato_war"]
+filters = ["POLITICAL", "INTERNATIONAL_TRADE"]
+available = "NOT = { has_government = fascism }"
+ai = 5
+reward = """
+custom_effect_tooltip = dsa_nbr_tt_ask_pact
+if = { limit = { country_exists = MNE } MNE = { country_event = { id = dsa_nbr.38 days = 3 } } }
+if = { limit = { country_exists = QUE } QUE = { country_event = { id = dsa_nbr.38 days = 3 } } }
+"""
+
+# ---- The woods ----
+
+[[focus]]
+id = "dsa_nbr_the_crown_woods"
+name = "The Crown Woods"
+desc = "Forest covers most of the province and the Crown owns a great deal of it. Two or three companies hold the best on long leases. They pay very little for the trees and not much more for the men."
+icon = "GFX_focus_generic_workers"
+x = 58
+y = 0
+cost = 5
+filters = ["INDUSTRY"]
+ai = 16
+reward = """
+add_cic = 200
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_nbr_read_the_leases"
+name = "Read the Leases"
+desc = "Nobody in the department had read them to the end. On page nineteen it says that a lease which is not worked goes back to the Crown. A good third of them have not been worked since 1929. A clerk has been given a chair and a box of pins."
+icon = "GFX_focus_generic_commission"
+x = 56
+y = 1
+requires = ["dsa_nbr_the_crown_woods"]
+exclusive = ["dsa_nbr_let_the_companies_cut"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+add_ideas = dsa_nbr_leases_read_spirit
+add_stability = 0.02
+"""
+
+[[focus]]
+id = "dsa_nbr_let_the_companies_cut"
+name = "Let the Companies Cut"
+desc = "Longer leases and lower dues, in return for two new machines and a payroll. The company's engineer has sent a drawing. It shows a very large mill and, to give the scale, one very small man."
+icon = "GFX_focus_generic_concessions"
+x = 60
+y = 1
+requires = ["dsa_nbr_the_crown_woods"]
+exclusive = ["dsa_nbr_read_the_leases"]
+filters = ["INDUSTRY"]
+ai = 4
+reward = """
+random_owned_controlled_state = {
+	limit = { state = 1229 }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_stability = -0.03
+add_popularity = { ideology = communism popularity = 0.03 }
+"""
+
+[[focus]]
+id = "dsa_nbr_the_edmundston_mill"
+name = "The Edmundston Mill"
+desc = "It cooks a forest a year into something like porridge. The chemists say that nearly anything could be made from it, given time. They have already made some things that they are not able to identify."
+icon = "GFX_goal_generic_construction2"
+x = 57
+y = 2
+requires_any = ["dsa_nbr_read_the_leases", "dsa_nbr_let_the_companies_cut"]
+filters = ["INDUSTRY", "RESEARCH"]
+ai = 5
+reward = """
+add_tech_bonus = { name = dsa_nbr_the_edmundston_mill bonus = 1.0 uses = 1 category = industry }
+dsa_ca_strengthen_primary = yes
+"""
+
+[[focus]]
+id = "dsa_nbr_the_golden_ball"
+name = "The Golden Ball"
+desc = "Mr. K. C. Irving of Bouctouche sells oil, trucks and tires from a building with a golden ball on the roof. He is thirty-six, and has been seen counting other people's trucks. Give him a contract, and read it first."
+icon = "GFX_goal_generic_oil_refinery"
+x = 61
+y = 2
+requires_any = ["dsa_nbr_read_the_leases", "dsa_nbr_let_the_companies_cut"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+random_owned_controlled_state = {
+	limit = { state = 465 }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_ideas = dsa_nbr_golden_ball_spirit
+"""
+
+[[focus]]
+id = "dsa_nbr_minto_power"
+name = "Minto Power"
+desc = "The coal at Minto lies in a seam so thin that men mine it on their sides. It is not good enough to export. Burned where it is dug, it will light Fredericton and run a machine shop."
+icon = "GFX_focus_generic_coal_mining"
+x = 59
+y = 3
+requires = ["dsa_nbr_the_edmundston_mill", "dsa_nbr_the_golden_ball"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+random_owned_controlled_state = {
+	limit = { state = 465 }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+}
+add_resource = { type = coal amount = 3 state = 465 }
+"""
+
+[[focus]]
+id = "dsa_nbr_veneer"
+name = "Veneer"
+desc = "Take a birch, peel it like an apple, and glue it back together crosswise. It comes out lighter than steel and does not rust. Someone has asked if you could make an airplane out of it, and nobody laughed as much as he had expected."
+icon = "GFX_goal_generic_construct_civ_factory"
+x = 62
+y = 4
+requires = ["dsa_nbr_minto_power"]
+filters = ["INDUSTRY", "AIR_XP"]
+ai = 4
+reward = "add_tech_bonus = { name = dsa_nbr_veneer bonus = 0.75 uses = 1 category = light_air }"
+
+[[focus]]
+id = "dsa_nbr_a_school_of_forestry"
+name = "A School of Forestry"
+desc = "The university at Fredericton teaches men how to grow a tree as well as how to get rid of one. Enrollment is small. It takes sixty years to find out who passed."
+icon = "GFX_goal_generic_scientific_exchange"
+x = 56
+y = 4
+requires = ["dsa_nbr_minto_power"]
+filters = ["RESEARCH"]
+ai = 4
+reward = """
+add_tech_bonus = { name = dsa_nbr_a_school_of_forestry bonus = 0.75 uses = 1 category = industry }
+dsa_ca_strengthen_primary = yes
+"""
+
+# ---- The regiments ----
+
+[[focus]]
+id = "dsa_nbr_the_carleton_and_york"
+name = "The Carleton and York"
+desc = "The Carleton Light Infantry and the York Regiment are to become one, with one mess, one band and two sets of silver. Hardy Ganong of St. Stephen will be asked to command it. He has been told that the enemy is chiefly the other half."
+icon = "GFX_goal_generic_allies_build_infantry"
+x = 76
+y = 2
+requires = ["dsa_ca_the_military_district"]
+filters = ["ARMY_XP"]
+ai = 5
+reward = """
+army_experience = 20
+dsa_ca_strengthen_militia = yes
+dsa_ca_strengthen_camps = yes
+"""
+
+[[focus]]
+id = "dsa_nbr_the_north_shore_regiment"
+name = "The North Shore Regiment"
+desc = "It keeps the name of the Acadian battalion of the last war, and half of it says its prayers in French. Let the orders be given in whatever the platoon speaks. The drill sergeant has bought a dictionary and is said to be frightening in both."
+icon = "GFX_goal_generic_army_doctrines"
+x = 74
+y = 3
+requires = ["dsa_nbr_the_carleton_and_york"]
+filters = ["ARMY_XP", "STABILITY"]
+available = "NOT = { has_country_flag = dsa_nbr_one_tongue }"
+ai = 4
+reward = """
+add_ideas = dsa_nbr_north_shore_spirit
+dsa_nbr_raise_patience = yes
+"""
+
+[[focus]]
+id = "dsa_nbr_the_fundy_guns"
+name = "The Fundy Guns"
+desc = "The tide in the bay goes up and down by more than the height of a house. A gunner at Saint John has to know the time as well as the range. An enemy who does not will find himself sitting on the mud, being looked at."
+icon = "GFX_goal_generic_fortify_city"
+x = 78
+y = 3
+requires = ["dsa_nbr_the_carleton_and_york"]
+filters = ["ARMY_XP", "RESEARCH"]
+ai = 4
+reward = """
+465 = { add_building_construction = { type = coastal_bunker level = 1 instant_build = yes province = 4285 } }
+add_tech_bonus = { name = dsa_nbr_the_fundy_guns bonus = 0.5 uses = 1 category = artillery }
+"""
+
+[[focus]]
+id = "dsa_nbr_the_sergeant_at_arms"
+name = "Send for the Sergeant-at-Arms"
+desc = "Milton Gregg won the Victoria Cross in 1918. He now carries the mace into the House of Commons at Ottawa, when there is one. His own province would like him back, and would let him put the thing down."
+icon = "GFX_focus_CHL_mobilize_the_veteran_legionaries"
+x = 76
+y = 4
+requires_any = ["dsa_nbr_the_north_shore_regiment", "dsa_nbr_the_fundy_guns"]
+filters = ["ARMY_XP"]
+ai = 4
+reward = """
+dsa_nbr_milton_gregg_arrives = yes
+add_war_support = 0.05
+"""
+
+# ---- The compact ----
+
+[[focus]]
+id = "dsa_nbr_a_compact_can_be_suspended"
+name = "A Compact Can Be Suspended"
+desc = "The view in Fredericton is that Confederation was a bargain among provinces. A bargain can lapse, and it can be made again, and next time one could read it. Ontario says that it was never a bargain. Ontario did well out of it."
+icon = "GFX_focus_generic_court"
+x = 92
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 14
+reward = """
+add_political_power = 50
+add_stability = 0.02
+"""
+
+[[focus]]
+id = "dsa_nbr_patersons_terms"
+name = "Mr. Paterson's Terms"
+desc = "A. P. Paterson has been explaining Maritime Rights since the last decade, to anybody who stands still. Lower freight rates, our own ports and money according to need. He has it down to eleven minutes. Send him to Ottawa, and let him take the long version."
+icon = "GFX_focus_generic_conference"
+x = 90
+y = 1
+cost = 7
+requires = ["dsa_nbr_a_compact_can_be_suspended"]
+exclusive = ["dsa_nbr_loyal_alone"]
+filters = ["POLITICAL"]
+available = "is_subject_of = CAN"
+ai = 5
+reward = """
+dsa_ca_raise_standing = yes
+custom_effect_tooltip = dsa_ca_tt_terms_easier
+hidden_effect = { set_country_flag = dsa_ca_at_the_table }
+"""
+
+[[focus]]
+id = "dsa_nbr_by_need_not_by_match"
+name = "By Need, Not by Match"
+desc = "Ottawa gave a dollar for relief wherever a province could find another to put beside it. So the poorest got the least, and it was explained to us that this was fair. Ask for the arithmetic to be done the other way up."
+icon = "GFX_focus_generic_vote"
+x = 88
+y = 2
+requires = ["dsa_nbr_patersons_terms"]
+filters = ["INDUSTRY"]
+available = "is_subject_of = CAN"
+ai = 5
+reward = """
+if = { limit = { has_idea = dsa_nbr_debt_charges_spirit } remove_ideas = dsa_nbr_debt_charges_spirit }
+add_ideas = dsa_nbr_by_need_spirit
+add_political_power = -50
+"""
+
+[[focus]]
+id = "dsa_nbr_a_tilley_signs_again"
+name = "A Tilley Signs Again"
+desc = "Leonard Tilley's father was one of the men who made Confederation. The son was premier until last July, when the voters made him a judge. He would come down from the bench for this. He says that he would like to see what his father actually signed."
+icon = "GFX_focus_CHL_endorse_the_constitution"
+x = 91
+y = 3
+requires = ["dsa_nbr_patersons_terms"]
+filters = ["POLITICAL"]
+available = """
+is_subject_of = CAN
+has_government = democratic
+"""
+ai = 3
+reward = """
+dsa_nbr_leonard_tilley_arrives = yes
+promote_character = dsa_nbr_leonard_tilley
+dsa_ca_raise_standing = yes
+add_popularity = { ideology = democratic popularity = 0.05 }
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_nbr_pay_it_off_slowly"
+name = "Pay It Off Slowly"
+desc = "At the worst of it, fifty-five cents in every dollar went to people who had lent us the money for a road. It is less now. Pay a little more than is due each quarter. Nobody will write a song about it."
+icon = "GFX_focus_generic_currency_reforms"
+x = 92
+y = 1
+requires = ["dsa_nbr_a_compact_can_be_suspended"]
+filters = ["INDUSTRY"]
+ai = 6
+reward = """
+if = { limit = { has_idea = dsa_nbr_debt_charges_spirit } remove_ideas = dsa_nbr_debt_charges_spirit }
+add_political_power = -50
+add_stability = 0.02
+"""
+
+[[focus]]
+id = "dsa_nbr_loyal_alone"
+name = "Loyal Alone"
+desc = "The ancestors of half this province lost everything in 1783 for the sake of a king, and have mentioned it since. They were loyal to him, not to a railway committee in Ottawa. It might be simpler to write to him direct."
+icon = "GFX_focus_generic_british_trade"
+x = 95
+y = 1
+requires = ["dsa_nbr_a_compact_can_be_suspended"]
+exclusive = ["dsa_nbr_patersons_terms"]
+filters = ["POLITICAL"]
+ai = 2
+reward = """
+custom_effect_tooltip = dsa_nbr_tt_ask_london
+if = { limit = { country_exists = ENG } ENG = { country_event = { id = dsa_nbr.41 days = 5 } } }
+dsa_ca_lower_standing = yes
+"""
+
+[[focus]]
+id = "dsa_nbr_the_dominion_of_new_brunswick"
+name = "The Dominion of New Brunswick"
+desc = "It is a small one, with a good harbor, two languages and a very long front door. The King is on the stamps already. We only have to change what it says underneath, and decide how many times to say it."
+icon = "GFX_goal_generic_national_unity"
+x = 95
+y = 2
+requires = ["dsa_nbr_loyal_alone"]
+filters = ["POLITICAL"]
+available = "has_country_flag = dsa_ca_walked_out"
+ai = 5
+reward = """
+add_ideas = dsa_nbr_dominion_spirit
+add_stability = 0.05
+dsa_ca_strengthen_government = yes
+dsa_ca_strengthen_militia = yes
+"""

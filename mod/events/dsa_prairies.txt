@@ -1,0 +1,160 @@
+add_namespace = dsa_prairie
+
+country_event = {
+	id = dsa_prairie.1
+	title = dsa_prairie.1.t
+	desc = dsa_prairie.1.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	trigger = {
+		NOT = { has_country_flag = dsa_prairie_member } NOT = { has_war_with = FROM } FROM = { exists = yes }
+	}
+	option = {
+		name = dsa_prairie.1.a
+		ai_chance = {
+			base = 60
+			modifier = { factor = 1.5 has_government = democratic }
+			modifier = { factor = 0.3 has_government = fascism }
+			modifier = { factor = 0.5 NOT = { has_opinion = { target = FROM value > -10 } } }
+		}
+		dsa_prairie_join = yes
+		FROM = { dsa_prairie_join = yes }
+		FROM = { country_event = { id = dsa_prairie.2 days = 2 } }
+	}
+	option = {
+		name = dsa_prairie.1.b
+		ai_chance = { base = 40 }
+		add_political_power = 15
+		FROM = { country_event = { id = dsa_prairie.3 days = 2 } }
+	}
+}
+
+country_event = {
+	id = dsa_prairie.2
+	title = dsa_prairie.2.t
+	desc = dsa_prairie.2.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_prairie.2.a
+		add_opinion_modifier = { target = FROM modifier = dsa_prairie_shared_table }
+		FROM = { add_opinion_modifier = { target = PREV modifier = dsa_prairie_shared_table } }
+	}
+}
+
+country_event = {
+	id = dsa_prairie.3
+	title = dsa_prairie.3.t
+	desc = dsa_prairie.3.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_prairie.3.a
+		ai_chance = { base = 70 }
+		add_political_power = 10
+	}
+	option = {
+		name = dsa_prairie.3.b
+		ai_chance = { base = 30 }
+		add_political_power = 20
+		FROM = { add_opinion_modifier = { target = ROOT modifier = dsa_prairie_margin_notes } }
+	}
+}
+
+country_event = {
+	id = dsa_prairie.4
+	title = dsa_prairie.4.t
+	desc = dsa_prairie.4.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = dsa_prairie_member has_war = no FROM = { exists = yes has_war = no has_country_flag = dsa_prairie_member }
+	}
+	option = {
+		name = dsa_prairie.4.a
+		ai_chance = {
+			base = 35
+			modifier = { factor = 2 has_stability < 0.4 }
+			modifier = { factor = 1.5 has_opinion = { target = FROM value > 25 } }
+			modifier = { factor = 0.1 NOT = { has_government = democratic } }
+			modifier = { factor = 0.1 FROM = { OR = { has_government = fascism has_government = communism } } }
+		}
+		log = "DSA-LOG [GetDateText] entered the Prairie Union of [FROM.GetTag] [ROOT.GetTag]"
+		every_owned_state = { limit = { is_core_of = ROOT } add_core_of = FROM }
+		FROM = { dsa_prairie_unite = yes }
+		FROM = { country_event = { id = dsa_prairie.5 days = 1 } }
+		FROM = { annex_country = { target = ROOT transfer_troops = yes } }
+	}
+	option = {
+		name = dsa_prairie.4.b
+		ai_chance = { base = 50 }
+		add_political_power = 25
+		FROM = { country_event = { id = dsa_prairie.6 days = 1 } }
+	}
+	option = {
+		name = dsa_prairie.4.c
+		ai_chance = {
+			base = 15
+			modifier = { factor = 0 has_government = democratic }
+		}
+		dsa_prairie_leave = yes
+		FROM = { country_event = { id = dsa_prairie.6 days = 1 } }
+	}
+}
+
+country_event = {
+	id = dsa_prairie.5
+	title = dsa_prairie.5.t
+	desc = dsa_prairie.5.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_prairie.5.a
+		add_political_power = 50
+		add_stability = 0.03
+	}
+}
+
+country_event = {
+	id = dsa_prairie.6
+	title = dsa_prairie.6.t
+	desc = dsa_prairie.6.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_prairie.6.a
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = dsa_prairie.7
+	title = dsa_prairie.7.t
+	desc = dsa_prairie.7.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_prairie.7.a
+		ai_chance = { base = 65 }
+		add_political_power = 25
+		FROM = { if = { limit = { is_subject_of = CAN } dsa_ca_raise_standing = yes } }
+	}
+	option = {
+		name = dsa_prairie.7.b
+		ai_chance = { base = 35 }
+		add_political_power = 15
+		FROM = { if = { limit = { is_subject_of = CAN } dsa_ca_lower_standing = yes } }
+	}
+}
+
+country_event = {
+	id = dsa_prairie.8
+	title = dsa_prairie.8.t
+	desc = dsa_prairie.8.d
+	picture = GFX_report_event_generic_ruins
+	is_triggered_only = yes
+	option = {
+		name = dsa_prairie.8.a
+		add_stability = -0.05
+	}
+}

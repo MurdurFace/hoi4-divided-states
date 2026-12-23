@@ -6,7 +6,8 @@ Writes to ~/.cache/divided-states/runs/<run name>/ (or --out):
   summary.csv   one row per autosave: Washington, the Compact, wars, annexed states, regions that changed hands
   states.csv    one row per nation per autosave: government, stability, movements, focuses finished
   blocs.csv     one row per faction per autosave
-  powers.csv    one row per great or Pacific power per autosave: government, faction, wars, our flags
+  powers.csv    one row per great or Pacific power, and per Canadian province, per autosave: government, faction, wars,
+                focuses finished, our flags
   events.txt    Divided States events, the first time each is seen fired
   game.log, error.log   copies of the game's own logs, refreshed with each autosave (the game wipes its own at start)
 --once reads the autosave that is there now and stops. Saves must be plain text (not Ironman). It only reads the
@@ -25,7 +26,8 @@ MOVES = ["share_our_wealth", "social_justice", "farmer_labor", "production_for_u
          "industrial_unions", "business_federation", "veterans_legions", "far_right", "communist_left",
          "civil_rights", "technocracy", "black_self_determination", "mexican_american_rights", "native_sovereignty",
          "pacific_labor", "nazi_boycott"]
-POWERS = ["JAP", "CHI", "PHI", "PRC", "HOL", "INS", "ENG", "FRA", "GER", "ITA", "SOV", "USA"]   # powers.csv
+POWERS = ["JAP", "CHI", "PHI", "PRC", "HOL", "INS", "ENG", "FRA", "GER", "ITA", "SOV", "USA",
+          "CAN", "ONT", "QUE", "ABA", "SKW", "MNB", "BCL", "NVS", "NBR", "PEI", "NFL"]   # powers.csv
 
 TAG_RE = re.compile(r"\n\t([A-Z][A-Z0-9]{2})=\{")
 DSP_RE = re.compile(r"\b(dsa_dsp_\w+?_(?:press|standoff|young|war|truce_wait|settled|attacker|no_surrender))=")
@@ -182,6 +184,7 @@ def powers(text):
                      "ruling_party": (re.search(r"ruling_party=(\w+)", b) or [None, ""])[1],
                      "faction": faction.get(m[1], ""),
                      "at_war_with": " ".join(sorted({y if x == m[1] else x for x, y in wars if m[1] in (x, y)})),
+                     "focuses": len(re.findall(r'\bcompleted="', focus[1])) if (focus := FOCUS_RE.search(b)) else 0,
                      "flags": " ".join(sorted(set(re.findall(r"\n\t+(dsa_\w+)=\{", b)) - {"dsa_mv"}))[:600]})
     return rows
 

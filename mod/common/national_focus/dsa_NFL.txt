@@ -1,0 +1,1699 @@
+focus_tree = {
+	id = dsa_nfl_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = NFL
+		}
+	}
+	default = no
+	reset_on_civilwar = no
+	initial_show_position = { focus = dsa_nfl_the_newfoundland_hotel }
+	continuous_focus_position = { x = 50 y = 1920 }
+
+
+	focus = {
+		id = dsa_nfl_the_newfoundland_hotel
+		icon = GFX_focus_generic_commission
+		x = 9
+		y = 0
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 20
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_a_rest_from_politics
+		icon = GFX_goal_generic_neutrality_focus
+		x = 2
+		y = 1
+		cost = 7
+		prerequisite = { focus = dsa_nfl_the_newfoundland_hotel }
+		mutually_exclusive = { focus = dsa_nfl_a_meeting_at_the_majestic focus = dsa_nfl_the_march_on_government_house focus = dsa_nfl_the_rest_without_end }
+		available = {
+			OR = { has_government = neutrality neutrality > 0.30 }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 20 has_government = neutrality }
+			modifier = { factor = 3 neutrality > 0.30 }
+		}
+		completion_reward = {
+			add_political_power = 75
+			add_popularity = { ideology = neutrality popularity = 0.05 }
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_cottage_hospitals
+		icon = GFX_focus_generic_welfare
+		x = 2
+		y = 2
+		cost = 7
+		prerequisite = { focus = dsa_nfl_a_rest_from_politics }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_MANPOWER }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_stability = 0.05
+			add_ideas = dsa_nfl_cottage_hospitals_spirit
+			dsa_nfl_lower_solvency = yes
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_extend_the_rangers
+		icon = GFX_goal_generic_position_armies
+		x = 1
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_nfl_cottage_hospitals }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_stability = 0.03
+			army_experience = 10
+			add_ideas = dsa_nfl_rangers_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_brown_flour
+		icon = GFX_focus_generic_agricultural_subsidies
+		x = 4
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_nfl_cottage_hospitals }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_ideas = dsa_nfl_brown_flour_spirit
+			add_stability = -0.03
+			dsa_nfl_lower_consent = yes
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_challenge_the_school_boards
+		icon = GFX_focus_ARG_universidad_de_buenos_aires
+		x = 0
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_nfl_extend_the_rangers }
+		mutually_exclusive = { focus = dsa_nfl_a_grant_for_every_church }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 2 }
+		completion_reward = {
+			add_ideas = dsa_nfl_public_schools_spirit
+			add_stability = -0.05
+			dsa_nfl_lower_consent = yes
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_a_grant_for_every_church
+		icon = GFX_focus_generic_concessions
+		x = 2
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_nfl_extend_the_rangers }
+		mutually_exclusive = { focus = dsa_nfl_challenge_the_school_boards }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 25
+			dsa_nfl_lower_solvency = yes
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_markland
+		icon = GFX_focus_generic_land_reclamation
+		x = 4
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_nfl_brown_flour }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			add_manpower = 500
+			add_stability = 0.02
+			dsa_ca_strengthen_primary = yes
+			dsa_nfl_lower_solvency = yes
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_coakers_advisory_council
+		icon = GFX_focus_generic_conference
+		x = 4
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_nfl_challenge_the_school_boards focus = dsa_nfl_a_grant_for_every_church focus = dsa_nfl_markland }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			dsa_nfl_raise_consent = yes
+			dsa_nfl_raise_consent = yes
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_a_commission_that_explains_itself
+		icon = GFX_goal_generic_propaganda
+		x = 4
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_nfl_coakers_advisory_council }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			dsa_nfl_raise_consent = yes
+			dsa_nfl_raise_consent = yes
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_a_meeting_at_the_majestic
+		icon = GFX_focus_generic_support_the_left_right
+		x = 7
+		y = 1
+		cost = 7
+		prerequisite = { focus = dsa_nfl_the_newfoundland_hotel }
+		mutually_exclusive = { focus = dsa_nfl_a_rest_from_politics focus = dsa_nfl_the_march_on_government_house focus = dsa_nfl_the_rest_without_end }
+		available = {
+			OR = { has_government = democratic democratic > 0.30 }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 20 has_government = democratic }
+			modifier = { factor = 3 democratic > 0.30 }
+		}
+		completion_reward = {
+			add_popularity = { ideology = democratic popularity = 0.10 }
+			dsa_nfl_raise_consent = yes
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_hear_sir_richard
+		icon = GFX_focus_mex_jefe_maximo
+		x = 6
+		y = 2
+		cost = 7
+		prerequisite = { focus = dsa_nfl_a_meeting_at_the_majestic }
+		mutually_exclusive = { focus = dsa_nfl_anyone_but_squires }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_popularity = { ideology = democratic popularity = 0.10 }
+			add_political_power = 75
+			add_stability = -0.05
+			hidden_effect = { set_country_flag = dsa_nfl_squires_chosen }
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_anyone_but_squires
+		icon = GFX_focus_ARG_the_clean_election
+		x = 8
+		y = 2
+		cost = 7
+		prerequisite = { focus = dsa_nfl_a_meeting_at_the_majestic }
+		mutually_exclusive = { focus = dsa_nfl_hear_sir_richard }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			add_popularity = { ideology = democratic popularity = 0.05 }
+			add_stability = 0.05
+			hidden_effect = { set_country_flag = dsa_nfl_bradley_chosen }
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_an_elected_commission
+		icon = GFX_focus_generic_vote
+		x = 7
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_nfl_hear_sir_richard focus = dsa_nfl_anyone_but_squires }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			dsa_nfl_raise_consent = yes
+			dsa_nfl_raise_consent = yes
+			add_popularity = { ideology = democratic popularity = 0.05 }
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_bring_back_cashin
+		icon = GFX_goal_generic_dangerous_deal
+		x = 6
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_nfl_an_elected_commission }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			dsa_nfl_peter_cashin_arrives = yes
+			dsa_nfl_raise_consent = yes
+			add_stability = -0.02
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_reopen_the_colonial_building
+		icon = GFX_focus_AFG_revive_the_1923_constitution
+		x = 8
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_nfl_an_elected_commission }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = dsa_nfl_tt_need_consent_50
+				OR = {
+					check_variable = { var = dsa_nfl_consent value = 49 compare = greater_than }
+					democratic > 0.50
+				}
+			}
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			set_politics = { ruling_party = democratic elections_allowed = yes }
+			if = {
+				limit = { has_country_flag = dsa_nfl_squires_chosen }
+				dsa_nfl_richard_squires_arrives = yes
+				promote_character = dsa_nfl_richard_squires
+			}
+			else = {
+				dsa_nfl_gordon_bradley_arrives = yes
+				promote_character = dsa_nfl_gordon_bradley
+			}
+			dsa_nfl_raise_consent = yes
+			if = { limit = { has_idea = dsa_nfl_commission_spirit } remove_ideas = dsa_nfl_commission_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_the_bonavista_platform
+		icon = GFX_focus_generic_workers_and_farmers_rise
+		x = 7
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_nfl_reopen_the_colonial_building }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_stability = 0.05
+			dsa_ca_strengthen_primary = yes
+			add_ideas = dsa_nfl_bonavista_spirit
+			dsa_nfl_lower_solvency = yes
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_a_house_with_an_opposition
+		icon = GFX_goal_generic_national_unity
+		x = 9
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_nfl_reopen_the_colonial_building }
+		available = {
+			has_government = democratic
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_stability = 0.05
+			dsa_nfl_raise_solvency = yes
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_the_march_on_government_house
+		icon = GFX_focus_generic_red_flags
+		x = 12
+		y = 1
+		cost = 7
+		prerequisite = { focus = dsa_nfl_the_newfoundland_hotel }
+		mutually_exclusive = { focus = dsa_nfl_a_meeting_at_the_majestic focus = dsa_nfl_a_rest_from_politics focus = dsa_nfl_the_rest_without_end }
+		available = {
+			OR = { has_government = communism communism > 0.05 }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 20 has_government = communism }
+			modifier = { factor = 3 communism > 0.30 }
+		}
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.15 }
+			dsa_nfl_raise_consent = yes
+			add_stability = -0.03
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_double_the_dole
+		icon = GFX_focus_generic_welfare
+		x = 12
+		y = 2
+		cost = 7
+		prerequisite = { focus = dsa_nfl_the_march_on_government_house }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 6
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			if = {
+				limit = { has_idea = dsa_nfl_the_dole_spirit }
+				swap_ideas = { remove_idea = dsa_nfl_the_dole_spirit add_idea = dsa_nfl_the_double_dole_spirit }
+			}
+			else = { add_ideas = dsa_nfl_the_double_dole_spirit }
+			add_stability = 0.05
+			add_popularity = { ideology = communism popularity = 0.05 }
+			dsa_nfl_lower_solvency = yes
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_publish_the_bradley_report
+		icon = GFX_focus_generic_radio_communication
+		x = 11
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_nfl_double_the_dole }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.10 }
+			dsa_nfl_raise_consent = yes
+			add_war_support = 0.03
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_the_committee_sits
+		icon = GFX_focus_generic_communist
+		x = 13
+		y = 3
+		cost = 7
+		prerequisite = { focus = dsa_nfl_double_the_dole }
+		available = {
+			OR = { has_government = communism communism > 0.30 }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 7
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			set_politics = { ruling_party = communism elections_allowed = no }
+			dsa_nfl_unemployed_committee_arrives = yes
+			promote_character = dsa_nfl_unemployed_committee
+			if = { limit = { has_idea = dsa_nfl_commission_spirit } remove_ideas = dsa_nfl_commission_spirit }
+			add_ideas = dsa_nfl_committee_government_spirit
+			dsa_nfl_raise_consent = yes
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_one_union_on_bell_island
+		icon = GFX_focus_ITA_workers_unions
+		x = 11
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_nfl_publish_the_bradley_report focus = dsa_nfl_the_committee_sits }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_stability = 0.03
+			add_ideas = dsa_nfl_one_union_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_take_the_company_towns
+		icon = GFX_focus_IRQ_nationalize_the_anglo_iraqi_oil_company
+		x = 13
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_nfl_the_committee_sits }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { state = 1243 }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			dsa_nfl_lower_solvency = yes
+			add_stability = -0.03
+			if = { limit = { country_exists = ENG } ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_nfl_took_the_mills } } }
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_commonwealth_of_the_coast
+		icon = GFX_goal_generic_major_alliance
+		x = 12
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_nfl_one_union_on_bell_island }
+		prerequisite = { focus = dsa_nfl_take_the_company_towns }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			dsa_nfl_raise_consent = yes
+			add_war_support = 0.05
+			add_political_power = 50
+			dsa_ca_strengthen_primary = yes
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_the_rest_without_end
+		icon = GFX_focus_generic_conspiracy
+		x = 15
+		y = 1
+		cost = 7
+		prerequisite = { focus = dsa_nfl_the_newfoundland_hotel }
+		mutually_exclusive = { focus = dsa_nfl_a_meeting_at_the_majestic focus = dsa_nfl_a_rest_from_politics focus = dsa_nfl_the_march_on_government_house }
+		available = {
+			OR = { has_government = fascism fascism > 0.08 }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 0
+			modifier = { add = 20 has_government = fascism }
+			modifier = { add = 3 fascism > 0.30 }
+		}
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = 0.15 }
+			dsa_nfl_lower_consent = yes
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_the_permanent_commission
+		icon = GFX_focus_generic_annex_country
+		x = 15
+		y = 2
+		cost = 7
+		prerequisite = { focus = dsa_nfl_the_rest_without_end }
+		available = {
+			OR = { has_government = fascism fascism > 0.30 }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			set_politics = { ruling_party = fascism elections_allowed = no }
+			dsa_nfl_permanent_commission_arrives = yes
+			promote_character = dsa_nfl_permanent_commission
+			if = {
+				limit = { has_idea = dsa_nfl_commission_spirit }
+				swap_ideas = { remove_idea = dsa_nfl_commission_spirit add_idea = dsa_nfl_permanent_commission_spirit }
+			}
+			else = { add_ideas = dsa_nfl_permanent_commission_spirit }
+			dsa_nfl_lower_consent = yes
+			add_stability = -0.05
+			custom_effect_tooltip = dsa_nfl_tt_lasting
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_the_notice_board
+		icon = GFX_focus_generic_strike_at_democracy2
+		x = 15
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_nfl_the_permanent_commission }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_political_power = 25
+			dsa_nfl_lower_consent = yes
+			add_popularity = { ideology = democratic popularity = 0.03 }
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_the_books_are_closed
+		icon = GFX_focus_generic_strike_at_democracy3
+		x = 15
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_nfl_the_notice_board }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			dsa_nfl_lower_solvency = yes
+			add_political_power = 50
+			add_stability = -0.03
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_nobody_leaves_without_a_card
+		icon = GFX_focus_generic_immigration
+		x = 15
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_nfl_the_books_are_closed }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_manpower = -1500
+			add_stability = -0.05
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_a_quiet_country
+		icon = GFX_goal_generic_fortify_city
+		x = 15
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_nfl_nobody_leaves_without_a_card }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			army_experience = 10
+			331 = { add_building_construction = { type = coastal_bunker level = 1 instant_build = yes province = 12505 } }
+			add_war_support = -0.05
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_the_treasurys_ledger
+		icon = GFX_goal_generic_trade
+		x = 25
+		y = 0
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 18
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_political_power = 25
+			add_cic = 200
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_the_fisheries_board
+		icon = GFX_focus_generic_farmland
+		x = 19
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_nfl_the_treasurys_ledger }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 7
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			dsa_nfl_raise_solvency = yes
+			dsa_ca_strengthen_primary = yes
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_cash_for_fish
+		icon = GFX_focus_generic_currency_reforms
+		x = 18
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_nfl_the_fisheries_board }
+		mutually_exclusive = { focus = dsa_nfl_the_fishermens_co_operatives }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			if = { limit = { has_idea = dsa_nfl_truck_system_spirit } remove_ideas = dsa_nfl_truck_system_spirit }
+			add_ideas = dsa_nfl_cash_for_fish_spirit
+			add_stability = -0.03
+			dsa_nfl_raise_consent = yes
+			if = { limit = { has_idea = dsa_nfl_truck_system_spirit } remove_ideas = dsa_nfl_truck_system_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_the_fishermens_co_operatives
+		icon = GFX_focus_generic_self_management
+		x = 20
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_nfl_the_fisheries_board }
+		mutually_exclusive = { focus = dsa_nfl_cash_for_fish }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			if = { limit = { has_idea = dsa_nfl_truck_system_spirit } remove_ideas = dsa_nfl_truck_system_spirit }
+			add_ideas = dsa_nfl_co_operative_stores_spirit
+			dsa_nfl_lower_solvency = yes
+			if = { limit = { has_idea = dsa_nfl_truck_system_spirit } remove_ideas = dsa_nfl_truck_system_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_the_fresh_fish_plant
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 19
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_nfl_cash_for_fish focus = dsa_nfl_the_fishermens_co_operatives }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { state = 331 }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			dsa_nfl_raise_solvency = yes
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_the_fishery_laboratory
+		icon = GFX_goal_generic_scientific_exchange
+		x = 18
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_nfl_the_fresh_fish_plant }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_work_not_flour
+		icon = GFX_focus_generic_workers
+		x = 20
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_nfl_the_fresh_fish_plant }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 9
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			if = { limit = { has_idea = dsa_nfl_the_dole_spirit } remove_ideas = dsa_nfl_the_dole_spirit }
+			if = { limit = { has_idea = dsa_nfl_the_double_dole_spirit } remove_ideas = dsa_nfl_the_double_dole_spirit }
+			random_owned_controlled_state = {
+				limit = { state = 331 }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_stability = 0.05
+			dsa_nfl_raise_consent = yes
+			if = { limit = { has_idea = dsa_nfl_the_dole_spirit } remove_ideas = dsa_nfl_the_dole_spirit }
+			if = { limit = { has_idea = dsa_nfl_the_double_dole_spirit } remove_ideas = dsa_nfl_the_double_dole_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_the_paper_towns
+		icon = GFX_goal_generic_construction2
+		x = 23
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_nfl_the_treasurys_ledger }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 6
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { state = 1243 }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			dsa_nfl_raise_solvency = yes
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_pay_the_loggers
+		icon = GFX_focus_NOR_a_resurgent_labor_movement
+		x = 22
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_nfl_the_paper_towns }
+		mutually_exclusive = { focus = dsa_nfl_keep_the_mills_sweet }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 3
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_stability = 0.05
+			dsa_nfl_raise_consent = yes
+			add_ideas = dsa_nfl_loggers_wage_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_keep_the_mills_sweet
+		icon = GFX_focus_generic_concessions
+		x = 24
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_nfl_the_paper_towns }
+		mutually_exclusive = { focus = dsa_nfl_pay_the_loggers }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_ideas = dsa_nfl_mill_agreement_spirit
+			dsa_nfl_raise_solvency = yes
+			dsa_nfl_lower_consent = yes
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_the_buchans_concentrates
+		icon = GFX_focus_CONGO_bakwanga_mine
+		x = 23
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_nfl_pay_the_loggers focus = dsa_nfl_keep_the_mills_sweet }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_tech_bonus = { name = dsa_nfl_the_buchans_concentrates bonus = 0.75 uses = 1 category = industry }
+			dsa_nfl_raise_solvency = yes
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_the_second_machine
+		icon = GFX_goal_generic_construction
+		x = 23
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_nfl_the_buchans_concentrates }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { state = 1243 }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_the_wabana_mines
+		icon = GFX_focus_generic_mineral_prospecting
+		x = 27
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_nfl_the_treasurys_ledger }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 7
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_resource = { type = steel amount = 4 state = 331 }
+			dsa_nfl_raise_solvency = yes
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_the_railway_shops
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 26
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_nfl_the_wabana_mines }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { state = 331 }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_the_dry_dock
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 28
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_nfl_the_wabana_mines }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVY_XP }
+		ai_will_do = {
+			base = 6
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { state = 331 }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_the_narrow_gauge
+		icon = GFX_focus_generic_railroad
+		x = 26
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_nfl_the_railway_shops }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			331 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			1243 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_a_forge_for_the_ore
+		icon = GFX_goal_generic_production
+		x = 28
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_nfl_the_railway_shops }
+		prerequisite = { focus = dsa_nfl_the_dry_dock }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { state = 331 }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_tech_bonus = { name = dsa_nfl_a_forge_for_the_ore bonus = 0.5 uses = 1 category = construction_tech }
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_the_newfoundland_airport
+		icon = GFX_goal_generic_build_airforce
+		x = 31
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_nfl_the_treasurys_ledger }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_AIR_XP }
+		ai_will_do = {
+			base = 7
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			1243 = { add_building_construction = { type = air_base level = 3 instant_build = yes } }
+			random_owned_controlled_state = {
+				limit = { state = 1243 }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			dsa_nfl_raise_solvency = yes
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_flying_boats_at_botwood
+		icon = GFX_goal_generic_air_naval_bomber
+		x = 30
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_nfl_the_newfoundland_airport }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			air_experience = 20
+			add_tech_bonus = { name = dsa_nfl_flying_boats_at_botwood bonus = 1.0 uses = 1 category = naval_bomber }
+			dsa_nfl_raise_solvency = yes
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_weather_from_the_edge
+		icon = GFX_goal_generic_radar
+		x = 32
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_nfl_the_newfoundland_airport }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_tech_bonus = { name = dsa_nfl_weather_from_the_edge bonus = 1.0 uses = 1 category = electronics }
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_the_dominions_office
+		icon = GFX_focus_generic_british_trade
+		x = 3
+		y = 8
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 14 }
+		completion_reward = {
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_the_promise_of_1933
+		icon = GFX_focus_CHL_endorse_the_constitution
+		x = 2
+		y = 9
+		cost = 10
+		prerequisite = { focus = dsa_nfl_the_dominions_office }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			dsa_nfl_raise_consent = yes
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_the_development_fund
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 4
+		y = 9
+		cost = 10
+		prerequisite = { focus = dsa_nfl_the_dominions_office }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			1243 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			331 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			dsa_ca_strengthen_primary = yes
+			dsa_nfl_lower_consent = yes
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_a_local_man
+		icon = GFX_focus_generic_self_management
+		x = 0
+		y = 10
+		cost = 10
+		prerequisite = { focus = dsa_nfl_the_promise_of_1933 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			dsa_nfl_raise_consent = yes
+			add_stability = 0.02
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_another_grant
+		icon = GFX_goal_generic_consumer_goods
+		x = 2
+		y = 10
+		cost = 10
+		prerequisite = { focus = dsa_nfl_the_promise_of_1933 }
+		mutually_exclusive = { focus = dsa_nfl_our_own_accounts }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			dsa_nfl_raise_solvency = yes
+			dsa_nfl_raise_solvency = yes
+			dsa_nfl_lower_consent = yes
+			add_ideas = dsa_nfl_grant_in_aid_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_our_own_accounts
+		icon = GFX_focus_CHL_strengthen_the_central_bank
+		x = 4
+		y = 10
+		cost = 10
+		prerequisite = { focus = dsa_nfl_the_promise_of_1933 }
+		mutually_exclusive = { focus = dsa_nfl_another_grant }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			dsa_nfl_raise_consent = yes
+			dsa_nfl_raise_consent = yes
+			dsa_nfl_lower_solvency = yes
+			add_ideas = dsa_nfl_own_accounts_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_renegotiate_the_guarantee
+		icon = GFX_focus_generic_treaty
+		x = 3
+		y = 11
+		cost = 10
+		prerequisite = { focus = dsa_nfl_another_grant focus = dsa_nfl_our_own_accounts }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			dsa_nfl_raise_solvency = yes
+			dsa_nfl_raise_solvency = yes
+			add_political_power = -25
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_the_question_in_the_commons
+		icon = GFX_focus_generic_election
+		x = 2
+		y = 12
+		cost = 10
+		prerequisite = { focus = dsa_nfl_renegotiate_the_guarantee }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			dsa_nfl_raise_consent = yes
+			custom_effect_tooltip = dsa_nfl_tt_convention_cheaper
+			hidden_effect = { set_country_flag = dsa_nfl_question_asked }
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_a_house_on_victoria_street
+		icon = GFX_goal_generic_improve_relations
+		x = 4
+		y = 12
+		cost = 10
+		prerequisite = { focus = dsa_nfl_renegotiate_the_guarantee }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.02
+			add_ideas = dsa_nfl_high_commissioner_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_whose_doorstep
+		icon = GFX_focus_generic_western_pacific
+		x = 24
+		y = 6
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 14 }
+		completion_reward = {
+			add_political_power = 25
+			if = { limit = { country_exists = ENG } ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_nfl_lease } } }
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_ore_for_sydney
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 18
+		y = 7
+		cost = 10
+		prerequisite = { focus = dsa_nfl_whose_doorstep }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			custom_effect_tooltip = dsa_nfl_tt_ask_nvs
+			if = { limit = { country_exists = NVS } NVS = { country_event = { id = dsa_nfl.40 days = 3 } } }
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_the_boston_states
+		icon = GFX_focus_generic_immigration
+		x = 22
+		y = 7
+		cost = 10
+		prerequisite = { focus = dsa_nfl_whose_doorstep }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			custom_effect_tooltip = dsa_nfl_tt_ask_mas
+			if = { limit = { country_exists = MAS } MAS = { country_event = { id = dsa_nfl.43 days = 3 } } }
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_a_letter_to_ottawa
+		icon = GFX_focus_generic_conference
+		x = 24
+		y = 7
+		cost = 10
+		prerequisite = { focus = dsa_nfl_whose_doorstep }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			custom_effect_tooltip = dsa_nfl_tt_canada_on_ballot
+			hidden_effect = { set_country_flag = dsa_nfl_letter_to_ottawa }
+			dsa_nfl_lower_consent = yes
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_lease_to_london
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		x = 28
+		y = 7
+		cost = 10
+		prerequisite = { focus = dsa_nfl_whose_doorstep }
+		mutually_exclusive = { focus = dsa_nfl_lease_to_boston focus = dsa_nfl_the_crossroads }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			custom_effect_tooltip = dsa_nfl_tt_ask_lessee
+			if = { limit = { country_exists = ENG } ENG = { country_event = { id = dsa_nfl.46 days = 3 } } }
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_lease_to_boston
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 30
+		y = 7
+		cost = 10
+		prerequisite = { focus = dsa_nfl_whose_doorstep }
+		mutually_exclusive = { focus = dsa_nfl_lease_to_london focus = dsa_nfl_the_crossroads }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			custom_effect_tooltip = dsa_nfl_tt_ask_lessee
+			if = { limit = { country_exists = MAS } MAS = { country_event = { id = dsa_nfl.46 days = 3 } } }
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_the_crossroads
+		icon = GFX_goal_generic_neutrality_focus
+		x = 32
+		y = 7
+		cost = 10
+		prerequisite = { focus = dsa_nfl_whose_doorstep }
+		mutually_exclusive = { focus = dsa_nfl_lease_to_boston focus = dsa_nfl_lease_to_london }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			add_ideas = dsa_nfl_crossroads_spirit
+			dsa_nfl_raise_solvency = yes
+			add_cic = 200
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_the_caribbean_run
+		icon = GFX_focus_generic_coffee
+		x = 18
+		y = 8
+		cost = 10
+		prerequisite = { focus = dsa_nfl_ore_for_sydney }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = convoy_1 amount = 15 producer = NFL }
+			dsa_nfl_raise_solvency = yes
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_a_price_for_labrador
+		icon = GFX_focus_generic_annex_country_2
+		x = 20
+		y = 8
+		cost = 10
+		prerequisite = { focus = dsa_nfl_whose_doorstep }
+		mutually_exclusive = { focus = dsa_nfl_the_height_of_land }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 1 }
+		completion_reward = {
+			custom_effect_tooltip = dsa_nfl_tt_labrador_sale
+			hidden_effect = { set_country_flag = dsa_nfl_labrador_for_sale }
+			add_political_power = 25
+			dsa_nfl_lower_consent = yes
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_the_height_of_land
+		icon = GFX_focus_generic_mountain_training
+		x = 26
+		y = 8
+		cost = 10
+		prerequisite = { focus = dsa_nfl_whose_doorstep }
+		mutually_exclusive = { focus = dsa_nfl_a_price_for_labrador }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			custom_effect_tooltip = dsa_nfl_tt_boundary
+			hidden_effect = { set_country_flag = dsa_nfl_height_of_land }
+			add_war_support = 0.05
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_ask_the_coast
+		icon = GFX_focus_AST_department_of_aboriginal_affairs
+		x = 26
+		y = 9
+		cost = 10
+		prerequisite = { focus = dsa_nfl_the_height_of_land }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			dsa_nfl_raise_consent = yes
+			add_stability = 0.03
+			add_ideas = dsa_nfl_labrador_asked_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_convoy_haven
+		icon = GFX_goal_generic_navy_anti_submarine
+		x = 30
+		y = 8
+		cost = 10
+		prerequisite = { focus = dsa_nfl_lease_to_london focus = dsa_nfl_lease_to_boston focus = dsa_nfl_the_crossroads }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			331 = { add_building_construction = { type = naval_base level = 2 instant_build = yes province = 12505 } }
+			add_equipment_to_stockpile = { type = convoy_1 amount = 15 producer = NFL }
+			add_ideas = dsa_nfl_convoy_haven_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_thirty_men_and_a_dog_team
+		icon = GFX_goal_generic_position_armies
+		x = 10
+		y = 8
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 12
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			army_experience = 10
+			dsa_ca_strengthen_militia = yes
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_the_caribou_badge
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 8
+		y = 9
+		cost = 10
+		prerequisite = { focus = dsa_nfl_thirty_men_and_a_dog_team }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			base = 7
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			dsa_nfl_raise_the_regiment = yes
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_a_regiment_for_overseas
+		icon = GFX_goal_generic_army_doctrines
+		x = 7
+		y = 10
+		cost = 10
+		prerequisite = { focus = dsa_nfl_the_caribou_badge }
+		mutually_exclusive = { focus = dsa_nfl_a_home_guard }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 3
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			army_experience = 25
+			add_war_support = 0.05
+			add_stability = -0.03
+			add_ideas = dsa_nfl_overseas_regiment_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_a_home_guard
+		icon = GFX_goal_generic_defence
+		x = 9
+		y = 10
+		cost = 10
+		prerequisite = { focus = dsa_nfl_the_caribou_badge }
+		mutually_exclusive = { focus = dsa_nfl_a_regiment_for_overseas }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			army_experience = 10
+			add_stability = 0.03
+			add_ideas = dsa_nfl_home_guard_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_the_sealing_guns
+		icon = GFX_goal_generic_small_arms
+		x = 7
+		y = 11
+		cost = 10
+		prerequisite = { focus = dsa_nfl_a_regiment_for_overseas focus = dsa_nfl_a_home_guard }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_tech_bonus = { name = dsa_nfl_the_sealing_guns bonus = 1.0 uses = 1 category = infantry_weapons }
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_men_who_know_ice
+		icon = GFX_focus_generic_hill_training
+		x = 9
+		y = 11
+		cost = 10
+		prerequisite = { focus = dsa_nfl_a_regiment_for_overseas focus = dsa_nfl_a_home_guard }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			army_experience = 15
+			dsa_ca_strengthen_camps = yes
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_sailors_first
+		icon = GFX_goal_generic_build_navy
+		x = 12
+		y = 9
+		cost = 10
+		prerequisite = { focus = dsa_nfl_thirty_men_and_a_dog_team }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			navy_experience = 25
+			add_equipment_to_stockpile = { type = convoy_1 amount = 10 producer = NFL }
+			add_ideas = dsa_nfl_sailors_first_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_the_guns_at_the_narrows
+		icon = GFX_goal_generic_fortify_city
+		x = 11
+		y = 11
+		cost = 10
+		prerequisite = { focus = dsa_nfl_sailors_first }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			331 = { add_building_construction = { type = coastal_bunker level = 2 instant_build = yes province = 12505 } }
+			add_tech_bonus = { name = dsa_nfl_the_guns_at_the_narrows bonus = 0.75 uses = 1 category = artillery }
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_the_coast_watch
+		icon = GFX_focus_generic_naval_discipline
+		x = 13
+		y = 10
+		cost = 10
+		prerequisite = { focus = dsa_nfl_sailors_first }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_tech_bonus = { name = dsa_nfl_the_coast_watch bonus = 1.0 uses = 1 category = asw_tech }
+			navy_experience = 10
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_guard_the_runway
+		icon = GFX_goal_generic_air_fighter
+		x = 11
+		y = 12
+		cost = 10
+		prerequisite = { focus = dsa_nfl_men_who_know_ice focus = dsa_nfl_the_guns_at_the_narrows }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 3
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			1243 = { add_building_construction = { type = anti_air_building level = 1 instant_build = yes } }
+			add_tech_bonus = { name = dsa_nfl_guard_the_runway bonus = 0.75 uses = 1 category = light_fighter }
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_the_roll_call
+		icon = GFX_goal_generic_military_deal
+		x = 8
+		y = 12
+		cost = 10
+		prerequisite = { focus = dsa_nfl_the_sealing_guns }
+		prerequisite = { focus = dsa_nfl_men_who_know_ice }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			army_experience = 25
+			add_tech_bonus = { name = dsa_nfl_the_roll_call bonus = 0.5 uses = 1 category = land_doctrine }
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_the_book_of_newfoundland
+		icon = GFX_goal_generic_propaganda
+		x = 17
+		y = 11
+		cost = 7
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			add_stability = 0.03
+			dsa_nfl_raise_consent = yes
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_the_barrelman
+		icon = GFX_focus_generic_radio_communication
+		x = 17
+		y = 12
+		cost = 10
+		prerequisite = { focus = dsa_nfl_the_book_of_newfoundland }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			dsa_nfl_raise_consent = yes
+			add_war_support = 0.03
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_the_pink_white_and_green
+		icon = GFX_focus_generic_blue_flags
+		x = 16
+		y = 13
+		cost = 10
+		prerequisite = { focus = dsa_nfl_the_barrelman }
+		mutually_exclusive = { focus = dsa_nfl_the_red_ensign }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			dsa_nfl_raise_consent = yes
+			add_stability = -0.02
+			add_ideas = dsa_nfl_tricolor_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_nfl_the_red_ensign
+		icon = GFX_focus_generic_british_trade
+		x = 18
+		y = 13
+		cost = 10
+		prerequisite = { focus = dsa_nfl_the_barrelman }
+		mutually_exclusive = { focus = dsa_nfl_the_pink_white_and_green }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			add_stability = 0.05
+			add_ideas = dsa_nfl_ensign_spirit
+		}
+	}
+
+}

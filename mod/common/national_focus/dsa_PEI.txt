@@ -1,0 +1,1216 @@
+focus_tree = {
+	id = dsa_pei_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = PEI
+		}
+	}
+	default = no
+	reset_on_civilwar = no
+	initial_show_position = { focus = dsa_pei_thirty_seats_of_thirty }
+	continuous_focus_position = { x = 50 y = 1920 }
+
+	shared_focus = dsa_ca_the_provincial_books
+	shared_focus = dsa_ca_the_military_district
+	shared_focus = dsa_ca_the_ottawa_question
+
+	focus = {
+		id = dsa_pei_thirty_seats_of_thirty
+		icon = GFX_focus_AFG_revive_the_1923_constitution
+		x = 7
+		y = 0
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = dsa_pei_a_lawyer_of_forty
+		icon = GFX_focus_ARG_defense_and_democracy
+		x = 1
+		y = 1
+		cost = 7
+		prerequisite = { focus = dsa_pei_thirty_seats_of_thirty }
+		mutually_exclusive = { focus = dsa_pei_a_quiet_word focus = dsa_pei_farmer_jones focus = dsa_pei_the_league_meets_again }
+		available = {
+			OR = { has_government = democratic democratic > 0.20 }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 20 has_government = democratic }
+			modifier = { factor = 3 democratic > 0.30 }
+		}
+		completion_reward = {
+			add_popularity = { ideology = democratic popularity = 0.03 }
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = dsa_pei_an_opposition_of_our_own
+		icon = GFX_focus_generic_election
+		x = 0
+		y = 2
+		cost = 7
+		prerequisite = { focus = dsa_pei_a_lawyer_of_forty }
+		mutually_exclusive = { focus = dsa_pei_all_in_favor }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			if = { limit = { has_idea = dsa_pei_clean_sweep_spirit } remove_ideas = dsa_pei_clean_sweep_spirit }
+			add_ideas = dsa_pei_loyal_opposition_spirit
+			dsa_pei_somebody_says_no = yes
+			if = { limit = { has_idea = dsa_pei_clean_sweep_spirit } remove_ideas = dsa_pei_clean_sweep_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_pei_all_in_favor
+		icon = GFX_focus_generic_vote
+		x = 2
+		y = 2
+		cost = 7
+		prerequisite = { focus = dsa_pei_a_lawyer_of_forty }
+		mutually_exclusive = { focus = dsa_pei_an_opposition_of_our_own }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_political_power = 150
+			dsa_pei_nobody_says_no = yes
+			dsa_pei_nobody_says_no = yes
+		}
+	}
+
+	focus = {
+		id = dsa_pei_the_first_public_service_act
+		icon = GFX_focus_generic_commission
+		x = 1
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_pei_an_opposition_of_our_own focus = dsa_pei_all_in_favor }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			add_ideas = dsa_pei_public_service_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_pei_balance_the_books
+		icon = GFX_focus_CHL_strengthen_the_central_bank
+		x = 0
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_pei_the_first_public_service_act }
+		mutually_exclusive = { focus = dsa_pei_a_sanatorium_bed }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_ideas = dsa_pei_tight_budget_spirit
+			add_cic = 300
+			add_stability = -0.02
+		}
+	}
+
+	focus = {
+		id = dsa_pei_a_sanatorium_bed
+		icon = GFX_focus_generic_welfare
+		x = 2
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_pei_the_first_public_service_act }
+		mutually_exclusive = { focus = dsa_pei_balance_the_books }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_MANPOWER }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_political_power = -50
+			add_stability = 0.04
+			dsa_pei_more_hands = yes
+			add_ideas = dsa_pei_sanatorium_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_pei_whose_police
+		icon = GFX_goal_generic_position_armies
+		x = 1
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_pei_balance_the_books focus = dsa_pei_a_sanatorium_bed }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			army_experience = 5
+			add_stability = 0.03
+			dsa_ca_strengthen_militia = yes
+		}
+	}
+
+	focus = {
+		id = dsa_pei_farmer_jones
+		icon = GFX_focus_generic_farmland
+		x = 5
+		y = 1
+		cost = 7
+		prerequisite = { focus = dsa_pei_thirty_seats_of_thirty }
+		mutually_exclusive = { focus = dsa_pei_a_lawyer_of_forty focus = dsa_pei_a_quiet_word focus = dsa_pei_the_league_meets_again }
+		available = {
+			OR = { has_government = neutrality has_stability < 0.40 date > 1937.6.1 }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 20 has_government = neutrality }
+			modifier = { factor = 3 neutrality > 0.30 }
+		}
+		completion_reward = {
+			add_popularity = { ideology = neutrality popularity = 0.20 }
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_pei_the_farm_interest_ministry
+		icon = GFX_focus_generic_agricultural_subsidies
+		x = 5
+		y = 2
+		cost = 7
+		prerequisite = { focus = dsa_pei_farmer_jones }
+		available = {
+			OR = { has_government = neutrality neutrality > 0.25 }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			set_politics = { ruling_party = neutrality elections_allowed = no }
+			dsa_pei_j_walter_jones_arrives = yes
+			promote_character = dsa_pei_j_walter_jones
+			add_ideas = dsa_pei_farm_ministry_spirit
+			if = { limit = { has_idea = dsa_pei_clean_sweep_spirit } remove_ideas = dsa_pei_clean_sweep_spirit }
+			if = { limit = { has_idea = dsa_pei_clean_sweep_spirit } remove_ideas = dsa_pei_clean_sweep_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_pei_the_best_bull_on_the_island
+		icon = GFX_goal_generic_consumer_goods
+		x = 4
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_pei_the_farm_interest_ministry }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			dsa_ca_strengthen_primary = yes
+			add_cic = 300
+		}
+	}
+
+	focus = {
+		id = dsa_pei_no_strike_at_the_packers
+		icon = GFX_focus_generic_sympathetic_judges
+		x = 7
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_pei_the_farm_interest_ministry }
+		mutually_exclusive = { focus = dsa_pei_a_share_for_the_packers }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_cic = 400
+			add_stability = -0.06
+			add_popularity = { ideology = communism popularity = 0.03 }
+		}
+	}
+
+	focus = {
+		id = dsa_pei_a_share_for_the_packers
+		icon = GFX_focus_NOR_a_resurgent_labor_movement
+		x = 5
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_pei_the_farm_interest_ministry }
+		mutually_exclusive = { focus = dsa_pei_no_strike_at_the_packers }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			add_stability = 0.04
+			add_political_power = -25
+			add_ideas = dsa_pei_packers_share_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_pei_home_before_dark
+		icon = GFX_goal_generic_national_unity
+		x = 6
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_pei_no_strike_at_the_packers focus = dsa_pei_a_share_for_the_packers }
+		available = {
+			date > 1938.1.1
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			if = { limit = { has_idea = dsa_pei_farm_ministry_spirit } remove_ideas = dsa_pei_farm_ministry_spirit }
+			set_politics = { ruling_party = neutrality elections_allowed = yes }
+			add_stability = 0.05
+			add_popularity = { ideology = democratic popularity = 0.10 }
+			if = { limit = { has_idea = dsa_pei_farm_ministry_spirit } remove_ideas = dsa_pei_farm_ministry_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_pei_a_quiet_word
+		icon = GFX_focus_generic_conspiracy
+		x = 9
+		y = 1
+		cost = 7
+		prerequisite = { focus = dsa_pei_thirty_seats_of_thirty }
+		mutually_exclusive = { focus = dsa_pei_a_lawyer_of_forty focus = dsa_pei_farmer_jones focus = dsa_pei_the_league_meets_again }
+		available = {
+			OR = { has_government = fascism fascism > 0.08 }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 0
+			modifier = { add = 20 has_government = fascism }
+			modifier = { add = 3 fascism > 0.30 }
+		}
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = 0.15 }
+			add_stability = -0.05
+		}
+	}
+
+	focus = {
+		id = dsa_pei_the_committee_of_public_order
+		icon = GFX_focus_generic_annex_country
+		x = 9
+		y = 2
+		cost = 7
+		prerequisite = { focus = dsa_pei_a_quiet_word }
+		available = {
+			OR = { has_government = fascism fascism > 0.30 }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			set_politics = { ruling_party = fascism elections_allowed = no }
+			dsa_pei_committee_of_public_order_arrives = yes
+			promote_character = dsa_pei_committee_of_public_order
+			add_ideas = dsa_pei_public_order_spirit
+			custom_effect_tooltip = dsa_pei_tt_lasting
+		}
+	}
+
+	focus = {
+		id = dsa_pei_everybody_is_known
+		icon = GFX_focus_generic_strike_at_democracy2
+		x = 9
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_pei_the_committee_of_public_order }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_political_power = 25
+			add_stability = -0.05
+		}
+	}
+
+	focus = {
+		id = dsa_pei_the_kitchens_go_quiet
+		icon = GFX_focus_generic_strike_at_democracy3
+		x = 9
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_pei_everybody_is_known }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_stability = -0.05
+			army_experience = 5
+		}
+	}
+
+	focus = {
+		id = dsa_pei_the_boat_leaves_full
+		icon = GFX_focus_generic_immigration
+		x = 9
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_pei_the_kitchens_go_quiet }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			dsa_pei_fewer_hands = yes
+			dsa_pei_fewer_hands = yes
+			add_manpower = -800
+		}
+	}
+
+	focus = {
+		id = dsa_pei_a_tidy_island
+		icon = GFX_goal_generic_fortify_city
+		x = 9
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_pei_the_boat_leaves_full }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			army_experience = 5
+			add_stability = -0.03
+			1233 = { add_building_construction = { type = coastal_bunker level = 1 instant_build = yes province = 4360 } }
+		}
+	}
+
+	focus = {
+		id = dsa_pei_the_league_meets_again
+		icon = GFX_focus_generic_red_flags
+		x = 12
+		y = 1
+		cost = 7
+		prerequisite = { focus = dsa_pei_thirty_seats_of_thirty }
+		mutually_exclusive = { focus = dsa_pei_a_lawyer_of_forty focus = dsa_pei_a_quiet_word focus = dsa_pei_farmer_jones }
+		available = {
+			OR = { has_government = communism communism > 0.05 }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 20 has_government = communism }
+			modifier = { factor = 3 communism > 0.30 }
+		}
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.15 }
+			add_war_support = 0.03
+		}
+	}
+
+	focus = {
+		id = dsa_pei_the_fishermens_and_tenants_league
+		icon = GFX_focus_generic_communist
+		x = 12
+		y = 2
+		cost = 7
+		prerequisite = { focus = dsa_pei_the_league_meets_again }
+		available = {
+			OR = { has_government = communism communism > 0.30 }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			set_politics = { ruling_party = communism elections_allowed = no }
+			dsa_pei_tenants_league_arrives = yes
+			promote_character = dsa_pei_tenants_league
+			if = { limit = { has_idea = dsa_pei_clean_sweep_spirit } remove_ideas = dsa_pei_clean_sweep_spirit }
+			add_ideas = dsa_ca_workers_councils_spirit
+			add_stability = -0.04
+			if = { limit = { has_idea = dsa_pei_clean_sweep_spirit } remove_ideas = dsa_pei_clean_sweep_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_pei_no_rent_no_interest
+		icon = GFX_focus_generic_concessions
+		x = 11
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_pei_the_fishermens_and_tenants_league }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 25
+			add_cic = -200
+		}
+	}
+
+	focus = {
+		id = dsa_pei_the_boats_belong_to_the_crews
+		icon = GFX_focus_generic_communist_industry
+		x = 13
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_pei_the_fishermens_and_tenants_league }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVY_XP }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = convoy_1 amount = 10 producer = PEI }
+			add_stability = 0.02
+			dsa_pei_more_hands = yes
+		}
+	}
+
+	focus = {
+		id = dsa_pei_whose_land_was_it
+		icon = GFX_focus_AST_department_of_aboriginal_affairs
+		x = 12
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_pei_no_rent_no_interest }
+		prerequisite = { focus = dsa_pei_the_boats_belong_to_the_crews }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_stability = 0.03
+			add_ideas = dsa_pei_whole_story_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_pei_a_show_of_hands
+		icon = GFX_focus_generic_workers_and_farmers_rise
+		x = 12
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_pei_whose_land_was_it }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_war_support = 0.05
+			add_political_power = 50
+			dsa_pei_somebody_says_no = yes
+		}
+	}
+
+	focus = {
+		id = dsa_pei_potatoes_pelts_and_lobster
+		icon = GFX_goal_generic_trade
+		x = 18
+		y = 0
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = {
+			base = 20
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_cic = 300
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_pei_certified_seed
+		icon = GFX_focus_generic_agricultural_subsidies
+		x = 16
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_pei_potatoes_pelts_and_lobster }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = {
+			base = 8
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			custom_effect_tooltip = dsa_pei_tt_ask_mas
+			if = { limit = { country_exists = MAS } MAS = { country_event = { id = dsa_pei.23 days = 3 } } }
+			dsa_ca_strengthen_primary = yes
+		}
+	}
+
+	focus = {
+		id = dsa_pei_the_starch_works
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 16
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_pei_certified_seed }
+		available = {
+			custom_trigger_tooltip = { tooltip = dsa_pei_tt_have_hands dsa_pei_have_hands = yes }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 6
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { state = 1233 }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			dsa_pei_fewer_hands = yes
+		}
+	}
+
+	focus = {
+		id = dsa_pei_one_pelt_in_four
+		icon = GFX_focus_generic_currency_reforms
+		x = 19
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_pei_potatoes_pelts_and_lobster }
+		mutually_exclusive = { focus = dsa_pei_pelt_out }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_ideas = dsa_pei_fox_pool_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_pei_pelt_out
+		icon = GFX_goal_generic_dangerous_deal
+		x = 21
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_pei_potatoes_pelts_and_lobster }
+		mutually_exclusive = { focus = dsa_pei_one_pelt_in_four }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			base = 3
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			if = { limit = { has_idea = dsa_pei_silver_fox_spirit } remove_ideas = dsa_pei_silver_fox_spirit }
+			add_cic = 1000
+			dsa_pei_more_hands = yes
+			if = { limit = { has_idea = dsa_pei_silver_fox_spirit } remove_ideas = dsa_pei_silver_fox_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_pei_canneries_at_the_harbor
+		icon = GFX_goal_generic_construction
+		x = 18
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_pei_one_pelt_in_four focus = dsa_pei_pelt_out }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 6
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { state = 1233 }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			dsa_pei_fewer_hands = yes
+		}
+	}
+
+	focus = {
+		id = dsa_pei_the_summer_people
+		icon = GFX_focus_generic_immigration
+		x = 22
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_pei_one_pelt_in_four focus = dsa_pei_pelt_out }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_ideas = dsa_pei_summer_people_spirit
+			add_cic = 300
+		}
+	}
+
+	focus = {
+		id = dsa_pei_a_second_boat
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 17
+		y = 3
+		cost = 7
+		prerequisite = { focus = dsa_pei_canneries_at_the_harbor }
+		mutually_exclusive = { focus = dsa_pei_sweeten_tormentine }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVY_XP }
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { state = 1233 }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
+			}
+			add_ideas = dsa_pei_second_boat_spirit
+			add_cic = -300
+			add_equipment_to_stockpile = { type = convoy_1 amount = 10 producer = PEI }
+		}
+	}
+
+	focus = {
+		id = dsa_pei_sweeten_tormentine
+		icon = GFX_focus_generic_treaty
+		x = 19
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_pei_canneries_at_the_harbor }
+		mutually_exclusive = { focus = dsa_pei_a_second_boat }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			custom_effect_tooltip = dsa_pei_tt_ask_nbr
+			if = { limit = { country_exists = NBR } NBR = { country_event = { id = dsa_pei.20 days = 3 } } }
+			add_political_power = -25
+		}
+	}
+
+	focus = {
+		id = dsa_pei_look_the_other_way
+		icon = GFX_focus_generic_self_management
+		x = 21
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_pei_the_summer_people }
+		mutually_exclusive = { focus = dsa_pei_seize_every_keg }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_ideas = dsa_pei_wet_shore_spirit
+			if = { limit = { country_exists = CAN } CAN = { add_opinion_modifier = { target = ROOT modifier = dsa_pei_rum } } }
+			add_stability = -0.02
+		}
+	}
+
+	focus = {
+		id = dsa_pei_seize_every_keg
+		icon = GFX_goal_generic_navy_anti_submarine
+		x = 23
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_pei_the_summer_people }
+		mutually_exclusive = { focus = dsa_pei_look_the_other_way }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_ideas = dsa_pei_dry_island_spirit
+			navy_experience = 10
+			add_stability = 0.02
+		}
+	}
+
+	focus = {
+		id = dsa_pei_one_more_plebiscite
+		icon = GFX_focus_generic_vote
+		x = 22
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_pei_look_the_other_way focus = dsa_pei_seize_every_keg }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			custom_effect_tooltip = dsa_pei_tt_plebiscite
+			country_event = { id = dsa_pei.35 days = 5 }
+		}
+	}
+
+	focus = {
+		id = dsa_pei_the_experimental_farm
+		icon = GFX_goal_generic_scientific_exchange
+		x = 17
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_pei_a_second_boat focus = dsa_pei_sweeten_tormentine }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_tech_bonus = { name = dsa_pei_the_experimental_farm bonus = 1.0 uses = 1 category = industry }
+			dsa_ca_strengthen_primary = yes
+		}
+	}
+
+	focus = {
+		id = dsa_pei_fox_wire_and_radio_masts
+		icon = GFX_goal_generic_radar
+		x = 19
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_pei_a_second_boat focus = dsa_pei_sweeten_tormentine }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_tech_bonus = { name = dsa_pei_fox_wire_and_radio_masts bonus = 1.0 uses = 1 category = electronics }
+			random_owned_controlled_state = {
+				limit = { state = 1233 }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_pei_lights_on_the_back_roads
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 17
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_pei_the_experimental_farm focus = dsa_pei_fox_wire_and_radio_masts }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			1233 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			dsa_pei_more_hands = yes
+		}
+	}
+
+	focus = {
+		id = dsa_pei_the_hundred_year_lease
+		icon = GFX_goal_generic_dangerous_deal
+		x = 19
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_pei_fox_wire_and_radio_masts }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_cic = 600
+			add_stability = 0.02
+		}
+	}
+
+	focus = {
+		id = dsa_pei_rustico_remembered
+		icon = GFX_focus_CHL_strengthen_the_central_bank
+		x = 18
+		y = 7
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 14
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_political_power = 25
+			add_stability = 0.02
+		}
+	}
+
+	focus = {
+		id = dsa_pei_study_clubs
+		icon = GFX_focus_generic_self_management
+		x = 17
+		y = 8
+		cost = 10
+		prerequisite = { focus = dsa_pei_rustico_remembered }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 6
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_ideas = dsa_pei_study_clubs_spirit
+			dsa_pei_somebody_says_no = yes
+		}
+	}
+
+	focus = {
+		id = dsa_pei_the_society_of_saint_thomas
+		icon = GFX_focus_ARG_universidad_de_buenos_aires
+		x = 19
+		y = 8
+		cost = 10
+		prerequisite = { focus = dsa_pei_rustico_remembered }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			add_stability = 0.03
+			add_political_power = 15
+			dsa_pei_more_hands = yes
+		}
+	}
+
+	focus = {
+		id = dsa_pei_a_credit_union_in_every_district
+		icon = GFX_goal_generic_consumer_goods
+		x = 17
+		y = 9
+		cost = 10
+		prerequisite = { focus = dsa_pei_study_clubs }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 6
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_ideas = dsa_pei_credit_unions_spirit
+			custom_effect_tooltip = dsa_pei_tt_stay
+		}
+	}
+
+	focus = {
+		id = dsa_pei_fishermen_own_the_cannery
+		icon = GFX_focus_generic_workers
+		x = 16
+		y = 10
+		cost = 10
+		prerequisite = { focus = dsa_pei_a_credit_union_in_every_district }
+		mutually_exclusive = { focus = dsa_pei_the_island_bank }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_ideas = dsa_pei_own_cannery_spirit
+			random_owned_controlled_state = {
+				limit = { state = 1233 }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_pei_the_island_bank
+		icon = GFX_goal_generic_trade
+		x = 18
+		y = 10
+		cost = 10
+		prerequisite = { focus = dsa_pei_a_credit_union_in_every_district }
+		mutually_exclusive = { focus = dsa_pei_fishermen_own_the_cannery }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_ideas = dsa_pei_island_bank_spirit
+			random_owned_controlled_state = {
+				limit = { state = 1233 }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_pei_something_to_stay_for
+		icon = GFX_goal_generic_national_unity
+		x = 17
+		y = 11
+		cost = 10
+		prerequisite = { focus = dsa_pei_fishermen_own_the_cannery focus = dsa_pei_the_island_bank }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_MANPOWER }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			dsa_pei_more_hands = yes
+			dsa_pei_more_hands = yes
+			custom_effect_tooltip = dsa_pei_tt_stay
+			hidden_effect = { set_country_flag = dsa_pei_something_to_stay_for }
+		}
+	}
+
+	focus = {
+		id = dsa_pei_teach_the_mainland
+		icon = GFX_goal_generic_propaganda
+		x = 17
+		y = 12
+		cost = 10
+		prerequisite = { focus = dsa_pei_something_to_stay_for }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.02
+			if = { limit = { country_exists = NVS } NVS = { add_opinion_modifier = { target = ROOT modifier = dsa_pei_friend } } }
+			if = { limit = { country_exists = NBR } NBR = { add_opinion_modifier = { target = ROOT modifier = dsa_pei_friend } } }
+			if = { limit = { country_exists = QUE } QUE = { add_opinion_modifier = { target = ROOT modifier = dsa_pei_friend } } }
+			if = { limit = { country_exists = MNE } MNE = { add_opinion_modifier = { target = ROOT modifier = dsa_pei_friend } } }
+		}
+	}
+
+	focus = {
+		id = dsa_pei_eight_hundred_men
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 1
+		y = 10
+		cost = 10
+		prerequisite = { focus = dsa_ca_the_military_district }
+		allow_branch = {
+			original_tag = PEI
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			army_experience = 15
+			dsa_ca_strengthen_militia = yes
+		}
+	}
+
+	focus = {
+		id = dsa_pei_a_name_on_every_rifle
+		icon = GFX_goal_generic_small_arms
+		x = 0
+		y = 11
+		cost = 10
+		prerequisite = { focus = dsa_pei_eight_hundred_men }
+		mutually_exclusive = { focus = dsa_pei_nobody_overseas }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			dsa_pei_j_david_stewart_arrives = yes
+			add_ideas = dsa_pei_known_men_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_pei_nobody_overseas
+		icon = GFX_goal_generic_neutrality_focus
+		x = 2
+		y = 11
+		cost = 10
+		prerequisite = { focus = dsa_pei_eight_hundred_men }
+		mutually_exclusive = { focus = dsa_pei_a_name_on_every_rifle }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			base = 3
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_ideas = dsa_pei_nobody_overseas_spirit
+			dsa_pei_more_hands = yes
+		}
+	}
+
+	focus = {
+		id = dsa_pei_the_battery_at_the_harbor
+		icon = GFX_goal_generic_fortify_city
+		x = 1
+		y = 12
+		cost = 10
+		prerequisite = { focus = dsa_pei_a_name_on_every_rifle focus = dsa_pei_nobody_overseas }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			1233 = { add_building_construction = { type = coastal_bunker level = 1 instant_build = yes province = 4360 } }
+			add_tech_bonus = { name = dsa_pei_the_battery_at_the_harbor bonus = 0.5 uses = 1 category = artillery }
+		}
+	}
+
+	focus = {
+		id = dsa_pei_the_ledger_of_1873
+		icon = GFX_focus_CHL_endorse_the_constitution
+		x = 24
+		y = 7
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 16 }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.02
+		}
+	}
+
+	focus = {
+		id = dsa_pei_conference_at_charlottetown
+		icon = GFX_focus_generic_conference
+		x = 24
+		y = 8
+		cost = 7
+		prerequisite = { focus = dsa_pei_the_ledger_of_1873 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			custom_effect_tooltip = dsa_pei_tt_ask_neighbors
+			if = { limit = { country_exists = NVS } NVS = { country_event = { id = dsa_pei.26 days = 3 } } }
+			if = { limit = { country_exists = NBR } NBR = { country_event = { id = dsa_pei.26 days = 3 } } }
+		}
+	}
+
+	focus = {
+		id = dsa_pei_better_terms_or_none
+		icon = GFX_focus_generic_treaty
+		x = 22
+		y = 9
+		cost = 10
+		prerequisite = { focus = dsa_pei_conference_at_charlottetown }
+		mutually_exclusive = { focus = dsa_pei_we_did_without_them_before }
+		available = {
+			is_subject_of = CAN
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			dsa_ca_raise_standing = yes
+			custom_effect_tooltip = dsa_ca_tt_terms_easier
+			hidden_effect = { set_country_flag = dsa_ca_at_the_table }
+		}
+	}
+
+	focus = {
+		id = dsa_pei_the_boat_in_writing
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 22
+		y = 10
+		cost = 10
+		prerequisite = { focus = dsa_pei_better_terms_or_none }
+		available = {
+			is_subject_of = CAN
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			1233 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			add_stability = 0.03
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_pei_union_our_way
+		icon = GFX_goal_generic_alliance
+		x = 24
+		y = 9
+		cost = 10
+		prerequisite = { focus = dsa_pei_conference_at_charlottetown }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			custom_effect_tooltip = dsa_pei_tt_ask_neighbors
+			if = { limit = { country_exists = NVS } NVS = { country_event = { id = dsa_pei.29 days = 3 } } }
+			if = { limit = { country_exists = NBR } NBR = { country_event = { id = dsa_pei.29 days = 3 } } }
+		}
+	}
+
+	focus = {
+		id = dsa_pei_a_friend_of_everybody
+		icon = GFX_goal_generic_improve_relations
+		x = 24
+		y = 10
+		cost = 10
+		prerequisite = { focus = dsa_pei_union_our_way }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			custom_effect_tooltip = dsa_pei_tt_ask_guarantee
+			if = { limit = { country_exists = ENG } ENG = { country_event = { id = dsa_pei.32 days = 3 } } }
+			if = { limit = { country_exists = CAN } CAN = { country_event = { id = dsa_pei.32 days = 3 } } }
+		}
+	}
+
+	focus = {
+		id = dsa_pei_we_did_without_them_before
+		icon = GFX_focus_generic_self_management
+		x = 26
+		y = 9
+		cost = 10
+		prerequisite = { focus = dsa_pei_conference_at_charlottetown }
+		mutually_exclusive = { focus = dsa_pei_better_terms_or_none }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 2 }
+		completion_reward = {
+			dsa_ca_lower_standing = yes
+			custom_effect_tooltip = dsa_ca_tt_vote_easier
+			hidden_effect = { set_country_flag = dsa_ca_ready_to_leave }
+			add_war_support = 0.03
+		}
+	}
+
+	focus = {
+		id = dsa_pei_eighty_eight_thousand
+		icon = GFX_goal_generic_major_alliance
+		x = 26
+		y = 10
+		cost = 10
+		prerequisite = { focus = dsa_pei_we_did_without_them_before }
+		available = {
+			has_country_flag = dsa_ca_walked_out
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_ideas = dsa_pei_dominion_spirit
+			add_stability = 0.05
+			dsa_pei_more_hands = yes
+		}
+	}
+
+}

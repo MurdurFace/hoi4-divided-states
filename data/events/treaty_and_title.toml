@@ -1,0 +1,951 @@
+# Treaty and Title: what First Nations, Métis and Inuit asked of the provinces (docs/design/treaty_and_title.md). Sources are
+# the numbers of docs/research/ca/first_nations_metis_inuit.md. The system that sends the demands is data/world/treaty_and_title.toml.
+#
+# No text here names a community. Bodies are named only where the dossier confirms them. Numbers: 1 to 10 the treaty or title demand
+# of BCL, ABA, SKW, MNB, ONT, QUE, NVS, NBR, PEI and NFL; 20 to 23 the Métis demands; 30 to 33 Ottawa and London; 40 leaving
+# the Crown's arrangement; 50 and 51 Ungava.
+
+namespace = "dsa_title"
+
+[[on_action]]
+hook = "on_startup"
+effect = """
+if = { limit = { country_exists = ABA } ABA = { country_event = { id = dsa_title.20 days = 45 } } }
+if = { limit = { country_exists = QUE } QUE = { country_event = { id = dsa_title.50 days = 160 } country_event = { id = dsa_title.51 days = 1190 } } }
+"""
+
+# BCL. Native Brotherhood [19]; the Allied Tribes' question [1] [20]; the claims ban of 1927 [1] [4].
+[[event]]
+n = 1
+title = "Land Nobody Bought"
+desc = "The Native Brotherhood has sent a delegation of fishermen, teachers and ministers. Its petition speaks of schools, of fishing grounds, and of timber cut off the reserves. It does not speak of the land, because for years it has been an offense to collect money to speak of the land, and people have learned to be careful in offices.\\n\\nThe attorney-general asks whether there is anything else. The oldest of them says that there is one thing, and that everybody in the room knows what it is. In most of this province the Crown never made a treaty. He would like to know how we came to own it."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Let the courts hear the claim, and open the fishing grounds."
+ai_chance = """
+base = 35
+modifier = { factor = 0.57 has_government = neutrality }
+modifier = { factor = 0.00 has_government = fascism }
+modifier = { factor = 2.43 has_government = communism }
+modifier = { factor = 4 has_country_flag = dsa_bcl_ccf_governs }
+"""
+effect = """
+dsa_title_grant_treaty = yes
+add_ideas = dsa_title_before_the_courts_spirit
+if = { limit = { has_idea = dsa_bcl_unsurrendered_land_spirit } remove_ideas = dsa_bcl_unsurrendered_land_spirit }
+"""
+
+[[event.option]]
+name = "Send them to Ottawa. It has charge of these matters."
+trigger = "is_subject_of = CAN NOT = { has_country_flag = dsa_title_asked_ottawa }"
+ai_chance = """
+base = 35
+modifier = { factor = 1.14 has_government = neutrality }
+modifier = { factor = 0.57 has_government = fascism }
+modifier = { factor = 0.29 has_government = communism }
+"""
+effect = """
+dsa_title_send_the_bill = yes
+"""
+
+[[event.option]]
+name = "Thank them for the petition. Say nothing about the land."
+ai_chance = """
+base = 28
+modifier = { factor = 1.25 has_government = neutrality }
+modifier = { factor = 1.07 has_government = fascism }
+modifier = { factor = 0.18 has_government = communism }
+"""
+effect = """
+dsa_title_refuse_treaty = yes
+"""
+
+[[event.option]]
+name = "Have the delegates arrested."
+ai_chance = """
+base = 2
+modifier = { factor = 2.50 has_government = neutrality }
+modifier = { factor = 25.00 has_government = fascism }
+modifier = { factor = 0.00 has_government = communism }
+"""
+effect = """
+dsa_title_suppress_treaty = yes
+"""
+
+# ABA. The transfer agreement of 1930 [40]; the League's requests of 1931 [1]. The fines are invented examples.
+[[event]]
+n = 2
+title = "In All Seasons"
+desc = "In 1930 Alberta was given its Crown land. In return it promised that the treaty nations might hunt, trap and fish for food on it, in all seasons. The game wardens have not been told.\\n\\nThe League of Indians has brought the agreement, a list of men fined for shooting a moose out of season, and a list of the surrenders that its members were pressed to sign. It asks us to keep the first and stop the other two."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Tell the wardens. No more surrenders."
+ai_chance = """
+base = 35
+modifier = { factor = 0.57 has_government = neutrality }
+modifier = { factor = 0.00 has_government = fascism }
+modifier = { factor = 2.43 has_government = communism }
+"""
+effect = """
+dsa_title_grant_treaty = yes
+add_ideas = dsa_title_treaties_kept_spirit
+"""
+
+[[event.option]]
+name = "The treaties are Ottawa's. So is the debt."
+trigger = "is_subject_of = CAN NOT = { has_country_flag = dsa_title_asked_ottawa }"
+ai_chance = """
+base = 35
+modifier = { factor = 1.14 has_government = neutrality }
+modifier = { factor = 0.57 has_government = fascism }
+modifier = { factor = 0.29 has_government = communism }
+"""
+effect = """
+dsa_title_send_the_bill = yes
+"""
+
+[[event.option]]
+name = "The season opens when it opens."
+ai_chance = """
+base = 28
+modifier = { factor = 1.25 has_government = neutrality }
+modifier = { factor = 1.07 has_government = fascism }
+modifier = { factor = 0.18 has_government = communism }
+"""
+effect = """
+dsa_title_refuse_treaty = yes
+"""
+
+[[event.option]]
+name = "Have the police attend their next meeting."
+ai_chance = """
+base = 2
+modifier = { factor = 2.50 has_government = neutrality }
+modifier = { factor = 25.00 has_government = fascism }
+modifier = { factor = 0.00 has_government = communism }
+"""
+effect = """
+dsa_title_suppress_treaty = yes
+"""
+
+# SKW. League [1] [14]; treaty protection association [17]; the 1930 agreement [40].
+[[event]]
+n = 3
+title = "The Same Promise, Twice"
+desc = "The treaty nations of Saskatchewan have it in writing from the Queen, in the 1870s, and from this province, in 1930: food from the land, in every season, for as long as anyone needs to eat. The treaty protection association and the League have come together, which they do not always do.\\n\\nThey ask for the hunting, for rations that the old can live on, and for a school on the reserve that sends the children home at night."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Keep both promises, and build the school."
+ai_chance = """
+base = 35
+modifier = { factor = 0.57 has_government = neutrality }
+modifier = { factor = 0.00 has_government = fascism }
+modifier = { factor = 2.43 has_government = communism }
+"""
+effect = """
+dsa_title_grant_treaty = yes
+add_ideas = dsa_title_treaties_kept_spirit
+"""
+
+[[event.option]]
+name = "One of the promises was Ottawa's. Begin there."
+trigger = "is_subject_of = CAN NOT = { has_country_flag = dsa_title_asked_ottawa }"
+ai_chance = """
+base = 35
+modifier = { factor = 1.14 has_government = neutrality }
+modifier = { factor = 0.57 has_government = fascism }
+modifier = { factor = 0.29 has_government = communism }
+"""
+effect = """
+dsa_title_send_the_bill = yes
+"""
+
+[[event.option]]
+name = "The province has no money for its own schools."
+ai_chance = """
+base = 28
+modifier = { factor = 1.25 has_government = neutrality }
+modifier = { factor = 1.07 has_government = fascism }
+modifier = { factor = 0.18 has_government = communism }
+"""
+effect = """
+dsa_title_refuse_treaty = yes
+"""
+
+[[event.option]]
+name = "Forbid the meetings."
+ai_chance = """
+base = 2
+modifier = { factor = 2.50 has_government = neutrality }
+modifier = { factor = 25.00 has_government = fascism }
+modifier = { factor = 0.00 has_government = communism }
+"""
+effect = """
+dsa_title_suppress_treaty = yes
+"""
+
+# MNB. Treaties 1 to 5 and the 1930 agreement [40]. No provincial body of the 1930s was found, so none is named.
+[[event]]
+n = 4
+title = "The Oldest Numbers"
+desc = "Treaty No. 1 was made in Manitoba, and so were the next few. The people who signed them were promised land by the family, and some of it has never been measured out. When the province took over its Crown land in 1930 it agreed to make good what was still owed.\\n\\nThe chiefs have brought a surveyor's map with blank places on it. They would like us to fill them in before somebody else does."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Send the surveyors, and honor the hunting."
+ai_chance = """
+base = 35
+modifier = { factor = 0.57 has_government = neutrality }
+modifier = { factor = 0.00 has_government = fascism }
+modifier = { factor = 2.43 has_government = communism }
+"""
+effect = """
+dsa_title_grant_treaty = yes
+add_ideas = dsa_title_treaties_kept_spirit
+"""
+
+[[event.option]]
+name = "Ottawa kept the books. Ottawa can find the land."
+trigger = "is_subject_of = CAN NOT = { has_country_flag = dsa_title_asked_ottawa }"
+ai_chance = """
+base = 35
+modifier = { factor = 1.14 has_government = neutrality }
+modifier = { factor = 0.57 has_government = fascism }
+modifier = { factor = 0.29 has_government = communism }
+"""
+effect = """
+dsa_title_send_the_bill = yes
+"""
+
+[[event.option]]
+name = "The map will have to wait."
+ai_chance = """
+base = 28
+modifier = { factor = 1.25 has_government = neutrality }
+modifier = { factor = 1.07 has_government = fascism }
+modifier = { factor = 0.18 has_government = communism }
+"""
+effect = """
+dsa_title_refuse_treaty = yes
+"""
+
+[[event.option]]
+name = "Arrest whoever paid for the map."
+ai_chance = """
+base = 2
+modifier = { factor = 2.50 has_government = neutrality }
+modifier = { factor = 25.00 has_government = fascism }
+modifier = { factor = 0.00 has_government = communism }
+"""
+effect = """
+dsa_title_suppress_treaty = yes
+"""
+
+# ONT. Grand General Indian Council and the expenses ruling of 1936 [1]; the 1905 agreement [41]. Six Nations is left out until its readers have been asked.
+[[event]]
+n = 5
+title = "The Delegates' Train Fare"
+desc = "The Grand General Indian Council of Ontario has met since 1870. It passes resolutions about hunting, about schools and about treaty payments that have not grown since the treaties did. The department has lately ruled that a band may not pay its delegate's train fare out of the band's own money.\\n\\nIt would cost Ontario nothing to say that it may. The delegates point out that Ontario agreed in 1905 to pay its share of one treaty. They have brought that resolution as well."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Pay the fares, honor the treaties, and answer the resolutions."
+ai_chance = """
+base = 35
+modifier = { factor = 0.57 has_government = neutrality }
+modifier = { factor = 0.00 has_government = fascism }
+modifier = { factor = 2.43 has_government = communism }
+"""
+effect = """
+dsa_title_grant_treaty = yes
+add_ideas = dsa_title_treaties_kept_spirit
+"""
+
+[[event.option]]
+name = "The ruling was Ottawa's. Let Ottawa explain it."
+trigger = "is_subject_of = CAN NOT = { has_country_flag = dsa_title_asked_ottawa }"
+ai_chance = """
+base = 35
+modifier = { factor = 1.14 has_government = neutrality }
+modifier = { factor = 0.57 has_government = fascism }
+modifier = { factor = 0.29 has_government = communism }
+"""
+effect = """
+dsa_title_send_the_bill = yes
+"""
+
+[[event.option]]
+name = "The Council may write to us."
+ai_chance = """
+base = 28
+modifier = { factor = 1.25 has_government = neutrality }
+modifier = { factor = 1.07 has_government = fascism }
+modifier = { factor = 0.18 has_government = communism }
+"""
+effect = """
+dsa_title_refuse_treaty = yes
+"""
+
+[[event.option]]
+name = "Close the Council."
+ai_chance = """
+base = 2
+modifier = { factor = 2.50 has_government = neutrality }
+modifier = { factor = 25.00 has_government = fascism }
+modifier = { factor = 0.00 has_government = communism }
+"""
+effect = """
+dsa_title_suppress_treaty = yes
+"""
+
+# QUE. The 1912 terms [39]; Algonquin petitions on hunting land [56]. The club with a flagpole is invented; leases to clubs were real.
+[[event]]
+n = 6
+title = "The Terms of 1912"
+desc = "Quebec was given its north in 1912 on terms. It was to recognize the rights of the people who lived there, obtain a surrender, and pay for it. It has the north. It has not done any of the other three.\\n\\nFarther south, hunters have found their grounds leased to a club with a cook and a flagpole. They have sent a petition with a map, and the names of the families whose land it is. Some of the names are older than Quebec."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "End the leases, and begin the talks owed since 1912."
+ai_chance = """
+base = 35
+modifier = { factor = 0.57 has_government = neutrality }
+modifier = { factor = 0.00 has_government = fascism }
+modifier = { factor = 2.43 has_government = communism }
+"""
+effect = """
+dsa_title_grant_treaty = yes
+add_ideas = dsa_title_before_the_courts_spirit
+"""
+
+[[event.option]]
+name = "The trusteeship stayed with Ottawa. Forward the map."
+trigger = "is_subject_of = CAN NOT = { has_country_flag = dsa_title_asked_ottawa }"
+ai_chance = """
+base = 35
+modifier = { factor = 1.14 has_government = neutrality }
+modifier = { factor = 0.57 has_government = fascism }
+modifier = { factor = 0.29 has_government = communism }
+"""
+effect = """
+dsa_title_send_the_bill = yes
+"""
+
+[[event.option]]
+name = "The club has paid until 1945."
+ai_chance = """
+base = 28
+modifier = { factor = 1.25 has_government = neutrality }
+modifier = { factor = 1.07 has_government = fascism }
+modifier = { factor = 0.18 has_government = communism }
+"""
+effect = """
+dsa_title_refuse_treaty = yes
+"""
+
+[[event.option]]
+name = "Send wardens to clear the hunters off."
+ai_chance = """
+base = 2
+modifier = { factor = 2.50 has_government = neutrality }
+modifier = { factor = 25.00 has_government = fascism }
+modifier = { factor = 0.00 has_government = communism }
+"""
+effect = """
+dsa_title_suppress_treaty = yes
+"""
+
+# NVS. The case of the late 1920s on the treaty of 1752, and Maloney's defence of 1934 and 1935 [55].
+[[event]]
+n = 7
+title = "The Treaty of 1752"
+desc = "The magistrate asked whether the accused had a license to hunt. The accused said that his was signed in 1752. The Grand Council supported him in court once, and the court said that the treaty was not a treaty. Since then no lawyer has taken a case, because the law of 1927 punished a lawyer for being paid.\\n\\nThe Grand Council is older than Nova Scotia. It asks us to tell the game wardens what the governor of the day promised: peace, friendship, and the hunting."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Tell the wardens. A treaty is a treaty."
+ai_chance = """
+base = 35
+modifier = { factor = 0.57 has_government = neutrality }
+modifier = { factor = 0.00 has_government = fascism }
+modifier = { factor = 2.43 has_government = communism }
+"""
+effect = """
+dsa_title_grant_treaty = yes
+add_ideas = dsa_title_peace_and_friendship_spirit
+"""
+
+[[event.option]]
+name = "Refer the treaty to Ottawa."
+trigger = "is_subject_of = CAN NOT = { has_country_flag = dsa_title_asked_ottawa }"
+ai_chance = """
+base = 35
+modifier = { factor = 1.14 has_government = neutrality }
+modifier = { factor = 0.57 has_government = fascism }
+modifier = { factor = 0.29 has_government = communism }
+"""
+effect = """
+dsa_title_send_the_bill = yes
+"""
+
+[[event.option]]
+name = "The court has ruled."
+ai_chance = """
+base = 28
+modifier = { factor = 1.25 has_government = neutrality }
+modifier = { factor = 1.07 has_government = fascism }
+modifier = { factor = 0.18 has_government = communism }
+"""
+effect = """
+dsa_title_refuse_treaty = yes
+"""
+
+[[event.option]]
+name = "Prosecute the next one harder."
+ai_chance = """
+base = 2
+modifier = { factor = 2.50 has_government = neutrality }
+modifier = { factor = 25.00 has_government = fascism }
+modifier = { factor = 0.00 has_government = communism }
+"""
+effect = """
+dsa_title_suppress_treaty = yes
+"""
+
+# NBR. Peace and friendship treaties, no cession [55]. Nothing organized was found, so none is claimed; the teacher is invented.
+[[event]]
+n = 8
+title = "No Land Was Mentioned"
+desc = "A schoolteacher has written to the premier. She has read the old peace and friendship treaties, all of them, and cannot find the place where anybody gave New Brunswick any land. She thought that he would wish to know.\\n\\nThe hunters who are fined every autumn have been saying it for some time. No organization has come forward. A number of people have, with their summonses in their hands."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Withdraw the summonses, and honor the treaties."
+ai_chance = """
+base = 35
+modifier = { factor = 0.57 has_government = neutrality }
+modifier = { factor = 0.00 has_government = fascism }
+modifier = { factor = 2.43 has_government = communism }
+"""
+effect = """
+dsa_title_grant_treaty = yes
+add_ideas = dsa_title_peace_and_friendship_spirit
+"""
+
+[[event.option]]
+name = "Ask Ottawa whether it has the missing page."
+trigger = "is_subject_of = CAN NOT = { has_country_flag = dsa_title_asked_ottawa }"
+ai_chance = """
+base = 35
+modifier = { factor = 1.14 has_government = neutrality }
+modifier = { factor = 0.57 has_government = fascism }
+modifier = { factor = 0.29 has_government = communism }
+"""
+effect = """
+dsa_title_send_the_bill = yes
+"""
+
+[[event.option]]
+name = "File the letter."
+ai_chance = """
+base = 28
+modifier = { factor = 1.25 has_government = neutrality }
+modifier = { factor = 1.07 has_government = fascism }
+modifier = { factor = 0.18 has_government = communism }
+"""
+effect = """
+dsa_title_refuse_treaty = yes
+"""
+
+[[event.option]]
+name = "Collect the fines, with the police."
+ai_chance = """
+base = 2
+modifier = { factor = 2.50 has_government = neutrality }
+modifier = { factor = 25.00 has_government = fascism }
+modifier = { factor = 0.00 has_government = communism }
+"""
+effect = """
+dsa_title_suppress_treaty = yes
+"""
+
+# PEI. Treaties as in Nova Scotia; nothing organized was found. The minister and the page are invented. The lottery: prince_edward_island.md.
+[[event]]
+n = 9
+title = "A Question from a Small Island"
+desc = "In 1767 this island was shared out in London in an afternoon, by lottery, among gentlemen who had not seen it. The people who lived here were not told about the lottery.\\n\\nTheir descendants are few, and nobody has asked for much on their behalf. A minister has now brought a page of requests: firewood, a nurse, the shellfish, and the old treaties read aloud in the House, once, so that they are in the record."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Read them, and then do what they say."
+ai_chance = """
+base = 35
+modifier = { factor = 0.57 has_government = neutrality }
+modifier = { factor = 0.00 has_government = fascism }
+modifier = { factor = 2.43 has_government = communism }
+"""
+effect = """
+dsa_title_grant_treaty = yes
+add_ideas = dsa_title_peace_and_friendship_spirit
+"""
+
+[[event.option]]
+name = "Ottawa has a department for this."
+trigger = "is_subject_of = CAN NOT = { has_country_flag = dsa_title_asked_ottawa }"
+ai_chance = """
+base = 35
+modifier = { factor = 1.14 has_government = neutrality }
+modifier = { factor = 0.57 has_government = fascism }
+modifier = { factor = 0.29 has_government = communism }
+"""
+effect = """
+dsa_title_send_the_bill = yes
+"""
+
+[[event.option]]
+name = "There is no time in this session."
+ai_chance = """
+base = 28
+modifier = { factor = 1.25 has_government = neutrality }
+modifier = { factor = 1.07 has_government = fascism }
+modifier = { factor = 0.18 has_government = communism }
+"""
+effect = """
+dsa_title_refuse_treaty = yes
+"""
+
+[[event.option]]
+name = "Tell the minister to keep to his sermons."
+ai_chance = """
+base = 2
+modifier = { factor = 2.50 has_government = neutrality }
+modifier = { factor = 25.00 has_government = fascism }
+modifier = { factor = 0.00 has_government = communism }
+"""
+effect = """
+dsa_title_suppress_treaty = yes
+"""
+
+# NFL. No recognition and no provision [50]; the company's trade and the Rangers of 1935 [51]; the boundary of 1927 [53]. The report is invented; no movement was found and none is claimed.
+[[event]]
+n = 10
+title = "A Ranger's Report"
+desc = "The Newfoundland Rangers have been in Labrador for a year. One of them has sent St. John's a report that was meant to be about dogs. It is about families who trade with one company, at that company's prices, and go hungry on them. It is about hunting grounds crossed by a boundary that nobody there was told of.\\n\\nThe government recognizes no treaty with these people, keeps no department for them and has no page for them in its accounts. The ranger asks where he should send the next report."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Here. With a budget, and with their own names in it."
+ai_chance = """
+base = 35
+modifier = { factor = 0.57 has_government = neutrality }
+modifier = { factor = 0.00 has_government = fascism }
+modifier = { factor = 2.43 has_government = communism }
+"""
+effect = """
+dsa_title_grant_treaty = yes
+add_ideas = dsa_title_a_page_in_the_accounts_spirit
+"""
+
+[[event.option]]
+name = "London governs here. Send it to London."
+trigger = "country_exists = ENG NOT = { has_war_with = ENG } NOT = { has_country_flag = dsa_title_asked_ottawa }"
+ai_chance = """
+base = 35
+modifier = { factor = 1.14 has_government = neutrality }
+modifier = { factor = 0.57 has_government = fascism }
+modifier = { factor = 0.29 has_government = communism }
+"""
+effect = """
+dsa_title_send_the_bill = yes
+"""
+
+[[event.option]]
+name = "File it under dogs."
+ai_chance = """
+base = 28
+modifier = { factor = 1.25 has_government = neutrality }
+modifier = { factor = 1.07 has_government = fascism }
+modifier = { factor = 0.18 has_government = communism }
+"""
+effect = """
+dsa_title_refuse_treaty = yes
+"""
+
+[[event.option]]
+name = "Transfer the ranger."
+ai_chance = """
+base = 2
+modifier = { factor = 2.50 has_government = neutrality }
+modifier = { factor = 25.00 has_government = fascism }
+modifier = { factor = 0.00 has_government = communism }
+"""
+effect = """
+dsa_title_suppress_treaty = yes
+"""
+
+# ABA, 15 February 1936, the real date [23]. The association and its officers [25] [26] [27] [28]. The Act really came in 1938 [29].
+[[event]]
+n = 20
+title = "The Commission Reports"
+desc = "The Ewing Commission signed its report today. It was appointed to look into the condition of the Métis of Alberta, and it found them poor, sick and without land. It recommends farm colonies in the north. The Crown would keep the title. The settlers' councils would advise. It would all be a favor, the commissioners say, and not a right.\\n\\nThe Métis association has read it too. Joseph Dion, Malcolm Norris and James Brady had asked for land of their people's own, for traplines, schools and doctors, and for councils that decide things. The commission's figures are taken from them. Its conclusions are not."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Give them the land, and councils that decide."
+ai_chance = """
+base = 25
+modifier = { factor = 0.60 has_government = neutrality }
+modifier = { factor = 0.00 has_government = fascism }
+modifier = { factor = 3.40 has_government = communism }
+"""
+effect = """
+dsa_title_grant_metis = yes
+add_ideas = dsa_title_metis_land_spirit
+add_cic = -100
+"""
+
+[[event.option]]
+name = "Adopt the report. Colonies, as a favor."
+ai_chance = """
+base = 45
+modifier = { factor = 1.00 has_government = neutrality }
+modifier = { factor = 0.44 has_government = fascism }
+modifier = { factor = 0.22 has_government = communism }
+"""
+effect = """
+add_political_power = -25
+set_country_flag = { flag = dsa_title_metis_waiting value = 1 days = 730 }
+add_ideas = dsa_title_colonies_spirit
+"""
+
+[[event.option]]
+name = "Put it on the shelf with the others."
+ai_chance = """
+base = 28
+modifier = { factor = 1.36 has_government = neutrality }
+modifier = { factor = 1.79 has_government = fascism }
+modifier = { factor = 0.18 has_government = communism }
+"""
+effect = """
+dsa_title_refuse_metis = yes
+"""
+
+[[event.option]]
+name = "Send the police to the association's next meeting."
+ai_chance = """
+base = 1
+modifier = { factor = 2.00 has_government = neutrality }
+modifier = { factor = 30.00 has_government = fascism }
+modifier = { factor = 0.00 has_government = communism }
+"""
+effect = """
+dsa_title_suppress_metis = yes
+"""
+
+# ABA, afterwards. As for event 20.
+[[event]]
+n = 21
+title = "Not a Favor"
+desc = "The Métis association is back. Some of its people have looked at what the province offers, and others have had no offer at all. The secretary has a new list. It is the old list, retyped.\\n\\nLand held by the Métis themselves. Traplines. Schools, and a doctor within a day's travel. Councils that nobody in Edmonton can overrule by letter."
+picture = "GFX_report_event_generic_rally"
+
+[[event.option]]
+name = "Sign it. The land is theirs to run."
+ai_chance = """
+base = 35
+modifier = { factor = 0.57 has_government = neutrality }
+modifier = { factor = 0.00 has_government = fascism }
+modifier = { factor = 2.43 has_government = communism }
+"""
+effect = """
+dsa_title_grant_metis = yes
+add_ideas = dsa_title_metis_land_spirit
+if = { limit = { has_idea = dsa_title_colonies_spirit } remove_ideas = dsa_title_colonies_spirit }
+"""
+
+[[event.option]]
+name = "They have had their commission."
+ai_chance = """
+base = 28
+modifier = { factor = 1.25 has_government = neutrality }
+modifier = { factor = 1.07 has_government = fascism }
+modifier = { factor = 0.18 has_government = communism }
+"""
+effect = """
+dsa_title_refuse_metis = yes
+"""
+
+[[event.option]]
+name = "Raid the association's office."
+ai_chance = """
+base = 2
+modifier = { factor = 2.50 has_government = neutrality }
+modifier = { factor = 25.00 has_government = fascism }
+modifier = { factor = 0.00 has_government = communism }
+"""
+effect = """
+dsa_title_suppress_metis = yes
+"""
+
+# SKW. The society of 1935 [30] [65]; scrip and speculators [23] [34]. Life on the road allowances: saskatchewan.md.
+[[event]]
+n = 22
+title = "The Road Allowance"
+desc = "A new Métis society has been organized in Regina. Many of its members live on the road allowance, the strip that the surveyors left between one man's farm and the next, because it is the only land that nobody has sold.\\n\\nThey ask for homes that cannot be moved for a grader, for land to work and for a school that will take their children. Paper claims to land were handed out here once. Most of the land ended up with the men who bought the paper."
+picture = "GFX_report_event_generic_rally"
+
+[[event.option]]
+name = "Set aside land, in their own name."
+ai_chance = """
+base = 35
+modifier = { factor = 0.57 has_government = neutrality }
+modifier = { factor = 0.00 has_government = fascism }
+modifier = { factor = 2.43 has_government = communism }
+"""
+effect = """
+dsa_title_grant_metis = yes
+add_ideas = dsa_title_metis_land_spirit
+"""
+
+[[event.option]]
+name = "The road allowance belongs to the road."
+ai_chance = """
+base = 28
+modifier = { factor = 1.25 has_government = neutrality }
+modifier = { factor = 1.07 has_government = fascism }
+modifier = { factor = 0.18 has_government = communism }
+"""
+effect = """
+dsa_title_refuse_metis = yes
+"""
+
+[[event.option]]
+name = "Move them along."
+ai_chance = """
+base = 2
+modifier = { factor = 2.50 has_government = neutrality }
+modifier = { factor = 25.00 has_government = fascism }
+modifier = { factor = 0.00 has_government = communism }
+"""
+effect = """
+dsa_title_suppress_metis = yes
+"""
+
+# MNB. The terms of 1870 [32] [33] [34]; the northern association and the muskrat leases, early 1930s [24].
+[[event]]
+n = 23
+title = "The Bargain of 1870"
+desc = "In 1870 a government at Red River, most of it Métis, agreed to bring Manitoba into Canada. The terms included 1.4 million acres for the Métis children. The children are dead now, and so are most of theirs. The land went to other people.\\n\\nA northern association has come about something smaller. The muskrat marshes its members trap have been leased to a company, and they would like the title to their own houses. If the bargain of 1870 is off, they add, they would be interested to hear who has their part of it."
+picture = "GFX_report_event_generic_rally"
+
+[[event.option]]
+name = "Cancel the leases, and give title to the homes."
+ai_chance = """
+base = 35
+modifier = { factor = 0.57 has_government = neutrality }
+modifier = { factor = 0.00 has_government = fascism }
+modifier = { factor = 2.43 has_government = communism }
+"""
+effect = """
+dsa_title_grant_metis = yes
+add_ideas = dsa_title_metis_land_spirit
+"""
+
+[[event.option]]
+name = "1870 was a long time ago."
+ai_chance = """
+base = 28
+modifier = { factor = 1.25 has_government = neutrality }
+modifier = { factor = 1.07 has_government = fascism }
+modifier = { factor = 0.18 has_government = communism }
+"""
+effect = """
+dsa_title_refuse_metis = yes
+"""
+
+[[event.option]]
+name = "Have the wardens clear the marshes."
+ai_chance = """
+base = 2
+modifier = { factor = 2.50 has_government = neutrality }
+modifier = { factor = 25.00 has_government = fascism }
+modifier = { factor = 0.00 has_government = communism }
+"""
+effect = """
+dsa_title_suppress_metis = yes
+"""
+
+# CAN. The five answers (Who inherits a treaty with the Crown?), and the trust fund of 1935 [2].
+[[event]]
+n = 30
+title = "A Bill for the Treaties"
+desc = "[FROM.GetNameDefCap] has sent us a delegation, or rather the delegation's train tickets. The treaties were made in the name of the Crown, the letter says, and Ottawa has been their trustee since 1867. The province has the land. It is quite clear that it does not have the debt.\\n\\nThe department still holds the nations' trust money. That is theirs, and not ours to be generous with. Anything we pay must come out of the vault."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "We are still the trustee. Pay it."
+trigger = "check_variable = { dsa_ca_gold > 15 }"
+ai_chance = 65
+effect = """
+custom_effect_tooltip = dsa_title_tt_ottawa_pays
+hidden_effect = { subtract_from_variable = { dsa_ca_gold = 5 } }
+add_stability = 0.01
+FROM = { country_event = { id = dsa_title.32 days = 5 } }
+"""
+
+[[event.option]]
+name = "There is no money. Say so."
+ai_chance = 35
+effect = """
+add_political_power = 25
+add_stability = -0.02
+FROM = { country_event = { id = dsa_title.33 days = 5 } }
+"""
+
+# ENG. Petitions were sent back for years; Newfoundland is where London cannot pass the question on.
+[[event]]
+n = 31
+title = "A Report from Labrador"
+desc = "Newfoundland is governed from London, by commission, and has forwarded a ranger's report on hunger in Labrador. It is usual to send such papers back to the government concerned. An official has pointed out that, in this case, the government concerned is us."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Then we had better read it."
+ai_chance = 70
+effect = """
+add_political_power = -15
+FROM = { country_event = { id = dsa_title.32 days = 10 } }
+"""
+
+[[event.option]]
+name = "Send it back anyway."
+ai_chance = 30
+effect = """
+FROM = { country_event = { id = dsa_title.33 days = 10 } }
+"""
+
+# The province, when Ottawa or London pays.
+[[event]]
+n = 32
+title = "The Money Comes"
+desc = "It came with a covering letter and a form to sign. The payments will be made this year at the old rate, and there will be rations, and a nurse. The delegation has thanked us politely for forwarding its letter. It notes that what it asked for was to do with the land, and that the land is ours."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "It will keep the peace for a while."
+ai_chance = 1
+effect = """
+add_timed_idea = { idea = dsa_title_somebody_elses_money_spirit days = 730 }
+set_country_flag = { flag = dsa_title_treaty_waiting value = 1 days = 730 }
+if = { limit = { is_subject_of = CAN } dsa_ca_raise_standing = yes }
+"""
+
+# The province, when Ottawa or London refuses. The demand comes straight back, without the option to pass it on.
+[[event]]
+n = 33
+title = "Returned to Sender"
+desc = "They regret. They say that the matter is properly one for the government that holds the land, and that they have the highest regard for it. The delegation did not go home. It is sitting in the corridor, and has been there since the letter was opened."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Ask them in again."
+ai_chance = 1
+effect = """
+if = { limit = { is_subject_of = CAN } dsa_ca_lower_standing = yes }
+hidden_effect = { dsa_title_demand_treaty = yes }
+"""
+
+# Any treaty province that leaves Canada. A cost of leaving, as the dossier recommends (When the question becomes the American one).
+[[event]]
+n = 40
+title = "A Promise Made by the King"
+desc = "We have left Confederation. The treaties were not made with Confederation. They were made with the Crown, by people who gave it their word and expected one back.\\n\\nThe chiefs have not come to congratulate us. They would like to know who we say we are, and whether whoever we are is bound by it. One of them remarks that he has now outlived two governments that called him a ward."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "We hold the land, so we hold the promise."
+ai_chance = """
+base = 65
+modifier = { factor = 0.69 has_government = neutrality }
+modifier = { factor = 0.00 has_government = fascism }
+modifier = { factor = 1.15 has_government = communism }
+"""
+effect = """
+add_political_power = -100
+add_stability = 0.03
+"""
+
+[[event.option]]
+name = "The promise was the King's. It left with him."
+ai_chance = """
+base = 35
+modifier = { factor = 1.57 has_government = neutrality }
+modifier = { factor = 2.86 has_government = fascism }
+modifier = { factor = 0.71 has_government = communism }
+"""
+effect = """
+dsa_title_the_promise_is_dropped = yes
+"""
+
+# QUE, June 1936. The dispute over relief, open until the Supreme Court ruled in April 1939 [44]. The boat is invented. No Inuit organization was found and none is claimed.
+[[event]]
+n = 50
+title = "The Boat to Ungava"
+desc = "The supply boat for the northern posts sails in a few weeks. Fox furs have fallen, the traders have stopped giving credit, and Inuit families there are hungry. For some years Quebec and Ottawa have each had a legal opinion showing that the other one pays.\\n\\nThe boat can carry flour or it can carry the opinions."
+picture = "GFX_report_event_merchant_ship_01"
+
+[[event.option]]
+name = "Load the flour. Argue afterward."
+ai_chance = 45
+effect = """
+add_cic = -50
+add_stability = 0.02
+"""
+
+[[event.option]]
+name = "Load the flour, and send Ottawa the receipt."
+trigger = "is_subject_of = CAN"
+ai_chance = 40
+effect = """
+add_cic = -50
+add_political_power = 15
+dsa_ca_lower_standing = yes
+"""
+
+[[event.option]]
+name = "The law is not settled. Neither is the boat."
+ai_chance = 15
+effect = """
+add_ideas = dsa_title_the_boat_sailed_empty_spirit
+add_stability = -0.03
+"""
+
+# QUE, 5 April 1939 [44]. Only while Quebec is still under Ottawa's courts.
+[[event]]
+n = 51
+title = "The Court Decides about Ungava"
+desc = "The Supreme Court of Canada has ruled that the Inuit of northern Quebec are the federal government's responsibility. It took the lawyers a good many years. Nobody from Ungava was called to give evidence, and the ruling has been sent north by the next boat, in English and French."
+picture = "GFX_report_event_generic_parliament"
+trigger = """
+is_subject_of = CAN
+"""
+
+[[event.option]]
+name = "Then let Ottawa load the boat."
+trigger = "is_subject_of = CAN"
+ai_chance = 60
+effect = """
+add_cic = 50
+add_political_power = 25
+"""
+
+[[event.option]]
+name = "Keep loading ours until Ottawa's arrives."
+ai_chance = 40
+effect = """
+add_cic = -50
+add_stability = 0.02
+"""

@@ -39,6 +39,7 @@ def load(name: str) -> dict:
 NATIONS = {t: n for t, n in load("nations.toml")["nations"].items()}
 HOME = {t: len(n["states"]) for t, n in NATIONS.items() if t not in OUTSIDE}
 TIERS = {t: n.get("tier") for t, n in load("blocs.toml")["nations"].items() if t not in OUTSIDE}
+PROVINCES = set(load("canada.toml")["nations"]) if (DATA / "canada.toml").exists() else set()
 GRADES = {k: v.get("grade") for k, v in load("disputes.toml")["disputes"].items()}
 
 
@@ -50,6 +51,7 @@ class Run:
             raise SystemExit(f"{folder}: no summary.csv, or an empty one")
         self.states = [r | {"d": date(r["date"])} for r in self.table(folder / "states.csv")]
         self.blocs = [r | {"d": date(r["date"])} for r in self.table(folder / "blocs.csv")]
+        self.powers = [r | {"d": date(r["date"])} for r in self.table(folder / "powers.csv")]
         # The targets are for January 1945. A run left going longer is judged on that month, not on where it ended;
         # only error.log is read to the end.
         self.stopped = self.rows[-1]["d"]
@@ -264,6 +266,19 @@ def judge(r: Run) -> list[tuple[str, str, bool | None, str]]:
     middle = statistics.median(last.values()) if last else 0
     slow = sorted(t for t, k in last.items() if k < middle * 0.6)
     add("No state's AI is stuck in its focus tree", "all", bool(last) and r.reached(D(1938, 1, 1)), not slow,
+        f"median {middle:.0f} focuses; behind: " + (", ".join(f"{t} {last[t]}" for t in slow) or "none"))
+    # The Canadian provinces (docs/testing_1_2.md). A run from before 1.2 has none.
+    provinces = [x for x in r.powers if x["tag"] in PROVINCES]
+    done = {how: [f"{m[1]} {d}" for d, x in r.log for m in [re.match(rf"confederation (\w+) {how}", x)] if m and d < D(1941, 1, 1)]
+            for how in ("left", "signed", "returned")}
+    told = "; ".join(f"{how}: {', '.join(v) or 'none'}" for how, v in done.items())
+    ready = bool(provinces) and from_start and r.reached(D(1941, 1, 1)) and r.has_log
+    add("Two to four provinces leave Confederation by 1941", "most", ready, 2 <= len({x[:3] for x in done["left"]}) <= 4, told)
+    add("At least two provinces sign new terms by 1941", "most", ready, len({x[:3] for x in done["signed"]}) >= 2, f"{len(done['signed'])}")
+    last = {x["tag"]: int(x["focuses"]) for x in provinces if x["d"] <= r.end}
+    middle = statistics.median(last.values()) if last else 0
+    slow = sorted(t for t, k in last.items() if k < middle * 0.6)
+    add("No province's AI is stuck in its focus tree", "all", bool(last) and r.reached(D(1938, 1, 1)), not slow,
         f"median {middle:.0f} focuses; behind: " + (", ".join(f"{t} {last[t]}" for t in slow) or "none"))
     e = r.errors or []
     add("No Divided States errors in error.log", "all", r.errors is not None, not e, f"{len(e)} lines" + (f", first: {e[0][:140]}" if e else ""))

@@ -1,0 +1,517 @@
+# British Columbia's own rule: the customers for the coast (docs/design/BCL_tree.md section 2). Built by tools/pacific.py,
+# which explains the format. Events are in data/events/BCL.toml, spirits in data/ideas/BCL.toml.
+#
+# Four variables on BCL, each 0 to 100, say how far a customer trusts the province:
+#   dsa_bcl_tokyo       Japan
+#   dsa_bcl_crown       Britain, and Ottawa with it
+#   dsa_bcl_california  whoever speaks for the Pacific coast (@PACIFIC), usually California
+#   dsa_bcl_olympia     Washington state
+# A deal raises one by 10 and lowers the two who mind by 5 each, so the four together never rise by dealing:
+#   Tokyo      is minded by the Crown and California (two navies)
+#   the Crown  is minded by Tokyo and Washington state (a British base across the strait from Bremerton)
+#   California is minded by the Crown and Washington state (an American fleet, and a rival's lumber)
+#   Olympia    is minded by Tokyo and California (union docks, and a combination of mills)
+# California minds less while it sells Japan oil itself (dsa_oil_agreement, data/world/pacific.toml).
+# From 60 a customer signs a standing contract (a spirit); at 20 or less it turns on the province (a spirit, and an event).
+# Every month each drifts 1 towards its resting place: 40, or what One Flag on the Coast has made it (flags dsa_bcl_flag_*).
+
+[[startup]]
+effect = """
+BCL = {
+	set_variable = { dsa_bcl_tokyo = 35 }
+	set_variable = { dsa_bcl_crown = 55 }
+	set_variable = { dsa_bcl_california = 35 }
+	set_variable = { dsa_bcl_olympia = 35 }
+	set_variable = { dsa_bcl_rest_tokyo = 40 }
+	set_variable = { dsa_bcl_rest_crown = 40 }
+	set_variable = { dsa_bcl_rest_california = 40 }
+	set_variable = { dsa_bcl_rest_olympia = 40 }
+}
+"""
+
+# ------------------------------------------------------------------- the measure ----
+
+[[effect]]
+id = "dsa_bcl_deal_tokyo"
+body = """
+custom_effect_tooltip = dsa_bcl_tt_deal_tokyo
+hidden_effect = {
+	add_to_variable = { dsa_bcl_tokyo = 10 }
+	subtract_from_variable = { dsa_bcl_crown = 5 }
+	if = {
+		limit = { NOT = { JAP = { has_country_flag = dsa_oil_agreement } } }
+		subtract_from_variable = { dsa_bcl_california = 5 }
+	}
+	dsa_bcl_count_customers = yes
+	if = {
+		limit = { country_exists = CHI country_exists = JAP CHI = { has_war_with = JAP } }
+		CHI = { add_opinion_modifier = { target = PREV modifier = dsa_sold_to_tokyo } }
+	}
+}
+"""
+
+[[effect]]
+id = "dsa_bcl_deal_crown"
+body = """
+custom_effect_tooltip = dsa_bcl_tt_deal_crown
+hidden_effect = {
+	add_to_variable = { dsa_bcl_crown = 10 }
+	subtract_from_variable = { dsa_bcl_tokyo = 5 }
+	subtract_from_variable = { dsa_bcl_olympia = 5 }
+	dsa_bcl_count_customers = yes
+}
+"""
+
+[[effect]]
+id = "dsa_bcl_deal_california"
+body = """
+custom_effect_tooltip = dsa_bcl_tt_deal_california
+hidden_effect = {
+	add_to_variable = { dsa_bcl_california = 10 }
+	subtract_from_variable = { dsa_bcl_crown = 5 }
+	subtract_from_variable = { dsa_bcl_olympia = 5 }
+	dsa_bcl_count_customers = yes
+}
+"""
+
+[[effect]]
+id = "dsa_bcl_deal_olympia"
+body = """
+custom_effect_tooltip = dsa_bcl_tt_deal_olympia
+hidden_effect = {
+	add_to_variable = { dsa_bcl_olympia = 10 }
+	subtract_from_variable = { dsa_bcl_tokyo = 5 }
+	subtract_from_variable = { dsa_bcl_california = 5 }
+	dsa_bcl_count_customers = yes
+}
+"""
+
+[[effect]]
+id = "dsa_bcl_lose_tokyo"
+body = """
+custom_effect_tooltip = dsa_bcl_tt_lose_tokyo
+hidden_effect = { subtract_from_variable = { dsa_bcl_tokyo = 10 } dsa_bcl_count_customers = yes }
+"""
+
+[[effect]]
+id = "dsa_bcl_lose_crown"
+body = """
+custom_effect_tooltip = dsa_bcl_tt_lose_crown
+hidden_effect = { subtract_from_variable = { dsa_bcl_crown = 10 } dsa_bcl_count_customers = yes }
+"""
+
+[[effect]]
+id = "dsa_bcl_lose_california"
+body = """
+custom_effect_tooltip = dsa_bcl_tt_lose_california
+hidden_effect = { subtract_from_variable = { dsa_bcl_california = 10 } dsa_bcl_count_customers = yes }
+"""
+
+[[effect]]
+id = "dsa_bcl_lose_olympia"
+body = """
+custom_effect_tooltip = dsa_bcl_tt_lose_olympia
+hidden_effect = { subtract_from_variable = { dsa_bcl_olympia = 10 } dsa_bcl_count_customers = yes }
+"""
+
+# Keeps the four within 0 to 100, and gives or takes away the spirits that go with them. A contract is signed at 60 and lasts
+# down to 50; bad blood starts at 20 and ends at 30, so that neither flickers from month to month.
+[[effect]]
+id = "dsa_bcl_count_customers"
+body = """
+clamp_variable = { var = dsa_bcl_tokyo min = 0 max = 100 }
+clamp_variable = { var = dsa_bcl_crown min = 0 max = 100 }
+clamp_variable = { var = dsa_bcl_california min = 0 max = 100 }
+clamp_variable = { var = dsa_bcl_olympia min = 0 max = 100 }
+if = {
+	limit = { country_exists = JAP NOT = { has_war_with = JAP } }
+	if = {
+		limit = { check_variable = { dsa_bcl_tokyo > 59 } NOT = { has_idea = dsa_bcl_yokohama_contract_spirit } }
+		add_ideas = dsa_bcl_yokohama_contract_spirit
+	}
+	if = { limit = { check_variable = { dsa_bcl_tokyo < 50 } } remove_ideas = dsa_bcl_yokohama_contract_spirit }
+	if = {
+		limit = { check_variable = { dsa_bcl_tokyo < 21 } NOT = { has_idea = dsa_bcl_surtax_again_spirit } }
+		add_ideas = dsa_bcl_surtax_again_spirit
+	}
+	if = { limit = { check_variable = { dsa_bcl_tokyo > 29 } } remove_ideas = dsa_bcl_surtax_again_spirit }
+}
+else = {
+	remove_ideas = dsa_bcl_yokohama_contract_spirit
+	remove_ideas = dsa_bcl_surtax_again_spirit
+}
+if = {
+	limit = { country_exists = ENG NOT = { has_war_with = ENG } }
+	if = {
+		limit = { check_variable = { dsa_bcl_crown > 59 } NOT = { has_idea = dsa_bcl_imperial_preference_spirit } }
+		add_ideas = dsa_bcl_imperial_preference_spirit
+	}
+	if = { limit = { check_variable = { dsa_bcl_crown < 50 } } remove_ideas = dsa_bcl_imperial_preference_spirit }
+	if = {
+		limit = { check_variable = { dsa_bcl_crown < 21 } NOT = { has_idea = dsa_bcl_london_shops_elsewhere_spirit } }
+		add_ideas = dsa_bcl_london_shops_elsewhere_spirit
+	}
+	if = { limit = { check_variable = { dsa_bcl_crown > 29 } } remove_ideas = dsa_bcl_london_shops_elsewhere_spirit }
+}
+else = {
+	remove_ideas = dsa_bcl_imperial_preference_spirit
+	remove_ideas = dsa_bcl_london_shops_elsewhere_spirit
+}
+if = {
+	limit = { dsa_pacific_speaks = yes NOT = { has_war_with = @PACIFIC } }
+	if = {
+		limit = { check_variable = { dsa_bcl_california > 59 } NOT = { has_idea = dsa_bcl_san_pedro_run_spirit } }
+		add_ideas = dsa_bcl_san_pedro_run_spirit
+	}
+	if = { limit = { check_variable = { dsa_bcl_california < 50 } } remove_ideas = dsa_bcl_san_pedro_run_spirit }
+	if = {
+		limit = { check_variable = { dsa_bcl_california < 21 } NOT = { has_idea = dsa_bcl_gray_ships_spirit } }
+		add_ideas = dsa_bcl_gray_ships_spirit
+	}
+	if = { limit = { check_variable = { dsa_bcl_california > 29 } } remove_ideas = dsa_bcl_gray_ships_spirit }
+}
+else = {
+	remove_ideas = dsa_bcl_san_pedro_run_spirit
+	remove_ideas = dsa_bcl_gray_ships_spirit
+}
+if = {
+	limit = { country_exists = WSH NOT = { has_war_with = WSH } }
+	if = {
+		limit = { check_variable = { dsa_bcl_olympia > 59 } NOT = { has_idea = dsa_bcl_open_strait_spirit } }
+		add_ideas = dsa_bcl_open_strait_spirit
+	}
+	if = { limit = { check_variable = { dsa_bcl_olympia < 50 } } remove_ideas = dsa_bcl_open_strait_spirit }
+	if = {
+		limit = { check_variable = { dsa_bcl_olympia < 21 } NOT = { has_idea = dsa_bcl_nobody_loads_spirit } }
+		add_ideas = dsa_bcl_nobody_loads_spirit
+	}
+	if = { limit = { check_variable = { dsa_bcl_olympia > 29 } } remove_ideas = dsa_bcl_nobody_loads_spirit }
+}
+else = {
+	remove_ideas = dsa_bcl_open_strait_spirit
+	remove_ideas = dsa_bcl_nobody_loads_spirit
+}
+"""
+
+# What a buyer gets out of it, in the buyer's scope.
+[[effect]]
+id = "dsa_bcl_cargo_arrives"
+body = "add_timed_idea = { idea = dsa_bcl_coast_cargo_spirit days = 365 }"
+
+[[monthly]]
+tag = "BCL"
+effect = """
+if = { limit = { check_variable = { dsa_bcl_tokyo > dsa_bcl_rest_tokyo } } subtract_from_variable = { dsa_bcl_tokyo = 1 } }
+else_if = { limit = { check_variable = { dsa_bcl_tokyo < dsa_bcl_rest_tokyo } } add_to_variable = { dsa_bcl_tokyo = 1 } }
+if = { limit = { check_variable = { dsa_bcl_crown > dsa_bcl_rest_crown } } subtract_from_variable = { dsa_bcl_crown = 1 } }
+else_if = { limit = { check_variable = { dsa_bcl_crown < dsa_bcl_rest_crown } } add_to_variable = { dsa_bcl_crown = 1 } }
+if = { limit = { check_variable = { dsa_bcl_california > dsa_bcl_rest_california } } subtract_from_variable = { dsa_bcl_california = 1 } }
+else_if = { limit = { check_variable = { dsa_bcl_california < dsa_bcl_rest_california } } add_to_variable = { dsa_bcl_california = 1 } }
+if = { limit = { check_variable = { dsa_bcl_olympia > dsa_bcl_rest_olympia } } subtract_from_variable = { dsa_bcl_olympia = 1 } }
+else_if = { limit = { check_variable = { dsa_bcl_olympia < dsa_bcl_rest_olympia } } add_to_variable = { dsa_bcl_olympia = 1 } }
+dsa_bcl_count_customers = yes
+# A customer that has turned on the province says so, at most once every two years.
+if = {
+	limit = { has_idea = dsa_bcl_surtax_again_spirit NOT = { has_country_flag = dsa_bcl_tokyo_spoke } }
+	set_country_flag = { flag = dsa_bcl_tokyo_spoke value = 1 days = 730 }
+	country_event = { id = dsa_bcl.9 days = 5 }
+}
+if = {
+	limit = { has_idea = dsa_bcl_london_shops_elsewhere_spirit NOT = { has_country_flag = dsa_bcl_crown_spoke } }
+	set_country_flag = { flag = dsa_bcl_crown_spoke value = 1 days = 730 }
+	country_event = { id = dsa_bcl.10 days = 5 }
+}
+if = {
+	limit = { has_idea = dsa_bcl_gray_ships_spirit dsa_pacific_speaks = yes NOT = { has_country_flag = dsa_bcl_california_spoke } }
+	set_country_flag = { flag = dsa_bcl_california_spoke value = 1 days = 730 }
+	country_event = { id = dsa_bcl.11 days = 5 }
+}
+if = {
+	limit = { has_idea = dsa_bcl_nobody_loads_spirit NOT = { has_country_flag = dsa_bcl_olympia_spoke } }
+	set_country_flag = { flag = dsa_bcl_olympia_spoke value = 1 days = 730 }
+	country_event = { id = dsa_bcl.12 days = 5 }
+}
+# Ottawa hears what London hears.
+if = {
+	limit = { has_idea = dsa_bcl_london_shops_elsewhere_spirit is_subject_of = CAN }
+	subtract_from_variable = { dsa_ca_standing = 1 }
+	clamp_variable = { var = dsa_ca_standing min = 0 max = 100 }
+}
+# The pickets, once, when Japan goes to war in China.
+if = {
+	limit = {
+		country_exists = JAP
+		country_exists = CHI
+		JAP = { has_war_with = CHI }
+		NOT = { has_country_flag = dsa_bcl_pickets_seen }
+		NOT = { has_war_with = JAP }
+	}
+	set_country_flag = dsa_bcl_pickets_seen
+	country_event = { id = dsa_bcl.8 days = 20 random_days = 40 }
+}
+# The council was never going to last.
+if = {
+	limit = { has_government = fascism has_country_flag = dsa_bcl_the_twelve NOT = { has_country_flag = dsa_bcl_twelve_split } has_stability < 0.25 }
+	random = {
+		chance = 10
+		set_country_flag = dsa_bcl_twelve_split
+		country_event = { id = dsa_bcl.40 days = 5 }
+	}
+}
+"""
+
+[[opinion]]
+id = "dsa_bcl_grain_fee_op"
+name = "Taxed our grain at the pier"
+value = -25
+[[opinion]]
+id = "dsa_bcl_divide_op"
+name = "The Great Divide agreement"
+value = 25
+[[opinion]]
+id = "dsa_bcl_road_op"
+name = "Built the road with us"
+value = 25
+
+# ------------------------------------------------------------------ the customers ----
+
+[[category]]
+id = "dsa_bcl_customers_category"
+tag = "BCL"
+name = "Customers for the Coast"
+desc = "We have the only Pacific harbor in Canada, and four customers who would each like to be the only one. How far each of them trusts us, out of 100:\\n\\nJapan §Y[?dsa_bcl_tokyo|0]§!\\nBritain and Ottawa §Y[?dsa_bcl_crown|0]§!\\nCalifornia §Y[?dsa_bcl_california|0]§!\\nWashington state §Y[?dsa_bcl_olympia|0]§!\\n\\nAt §G60§! a customer signs a standing contract. At §R20§! it turns on us. A deal with one makes two of the others nervous, and what nobody attends to drifts back to the middle."
+icon = "GFX_decision_category_generic_trade"
+
+[[decision]]
+category = "dsa_bcl_customers_category"
+id = "dsa_bcl_sell_tokyo"
+name = "Cargoes for Yokohama"
+desc = "Lumber, logs and concentrate, for whatever Japan will pay. The navy in Esquimalt and the navy in San Pedro both read the shipping news."
+icon = "generic_consumer_goods"
+cost = 25
+cooldown = 180
+visible = "country_exists = JAP NOT = { has_country_flag = dsa_bcl_embargo }"
+available = "NOT = { has_war_with = JAP } NOT = { has_idea = dsa_bcl_surtax_again_spirit }"
+effect = "JAP = { country_event = { id = dsa_bcl.30 days = 3 } }"
+ai = """
+base = 0
+modifier = { add = 6 check_variable = { dsa_bcl_tokyo < 65 } check_variable = { dsa_bcl_crown > 30 } check_variable = { dsa_bcl_california > 27 } }
+modifier = { factor = 0 has_country_flag = dsa_bcl_flag_crown }
+modifier = { factor = 0.3 has_government = communism }
+"""
+
+[[decision]]
+category = "dsa_bcl_customers_category"
+id = "dsa_bcl_sell_crown"
+name = "Timber for London"
+desc = "The Ottawa agreements of 1932 let our lumber into Britain ahead of the Americans'. Send another season of it, and an invitation to the Admiral. Tokyo and Olympia will both count the masts."
+icon = "generic_naval"
+cost = 25
+cooldown = 180
+visible = "country_exists = ENG"
+available = "NOT = { has_war_with = ENG } ENG = { has_capitulated = no }"
+effect = "ENG = { country_event = { id = dsa_bcl.31 days = 3 } }"
+ai = """
+base = 0
+modifier = { add = 8 check_variable = { dsa_bcl_crown < 65 } check_variable = { dsa_bcl_tokyo > 27 } check_variable = { dsa_bcl_olympia > 27 } }
+modifier = { factor = 0 has_country_flag = dsa_bcl_flag_tokyo }
+modifier = { factor = 0.3 has_government = communism }
+"""
+
+[[decision]]
+category = "dsa_bcl_customers_category"
+id = "dsa_bcl_sell_california"
+name = "Lumber for San Pedro"
+desc = "[dsa_pacific_voice.GetNameDefCap] is building again and has cut most of what it had. Olympia's mills would like that trade for themselves, and London will wonder whose fleet is ordering the planks."
+icon = "generic_forestry"
+cost = 25
+cooldown = 180
+visible = "dsa_pacific_speaks = yes"
+available = "NOT = { has_war_with = @PACIFIC }"
+effect = "@PACIFIC = { country_event = { id = dsa_bcl.32 days = 3 } }"
+ai = """
+base = 0
+modifier = { add = 5 check_variable = { dsa_bcl_california < 65 } check_variable = { dsa_bcl_crown > 30 } check_variable = { dsa_bcl_olympia > 27 } }
+"""
+
+[[decision]]
+category = "dsa_bcl_customers_category"
+id = "dsa_bcl_sell_olympia"
+name = "One Rule for the Strait"
+desc = "The dockers of Seattle and Vancouver already talk to one another. Let the governments try it: the same pilots, the same hours, the same pay on both sides. Tokyo does not care for union piers, and California does not care for a combination of its suppliers."
+icon = "generic_civil_support"
+cost = 25
+cooldown = 180
+visible = "country_exists = WSH"
+available = "NOT = { has_war_with = WSH }"
+effect = "WSH = { country_event = { id = dsa_bcl.33 days = 3 } }"
+ai = """
+base = 0
+modifier = { add = 5 check_variable = { dsa_bcl_olympia < 65 } check_variable = { dsa_bcl_tokyo > 27 } check_variable = { dsa_bcl_california > 27 } }
+modifier = { factor = 2 has_government = communism }
+"""
+
+[[decision]]
+category = "dsa_bcl_customers_category"
+id = "dsa_bcl_an_envoy_to_the_most_nervous"
+name = "An Envoy to the Most Nervous"
+desc = "A former minister with good manners and nothing to do will be sent, with a crate of salmon, to every customer who has stopped answering our letters. Each one whose trust is at §Y25§! or less rises by §G10§!."
+icon = "generic_political_discourse"
+cost = 60
+cooldown = 365
+available = """
+OR = {
+	check_variable = { dsa_bcl_tokyo < 26 }
+	check_variable = { dsa_bcl_crown < 26 }
+	check_variable = { dsa_bcl_california < 26 }
+	check_variable = { dsa_bcl_olympia < 26 }
+}
+"""
+effect = """
+custom_effect_tooltip = dsa_bcl_tt_envoy
+hidden_effect = {
+	if = { limit = { check_variable = { dsa_bcl_tokyo < 26 } } add_to_variable = { dsa_bcl_tokyo = 10 } }
+	if = { limit = { check_variable = { dsa_bcl_crown < 26 } } add_to_variable = { dsa_bcl_crown = 10 } }
+	if = { limit = { check_variable = { dsa_bcl_california < 26 } } add_to_variable = { dsa_bcl_california = 10 } }
+	if = { limit = { check_variable = { dsa_bcl_olympia < 26 } } add_to_variable = { dsa_bcl_olympia = 10 } }
+	dsa_bcl_count_customers = yes
+}
+"""
+ai = "base = 6"
+
+# ------------------------------------------------------------- Alberta, and the mountains ----
+
+[[category]]
+id = "dsa_bcl_mountain_rate_category"
+tag = "BCL"
+name = "The Mountain Rate"
+desc = "It costs more to haul a ton of freight through the mountains than across the prairie, and somebody has to pay the difference. Alberta's grain comes down to our elevators over those passes, and Alberta thinks the somebody is us."
+icon = "GFX_decision_category_generic_economy"
+
+[[decision]]
+category = "dsa_bcl_mountain_rate_category"
+id = "dsa_bcl_press_alberta"
+name = "Press Alberta on the Freight Rate"
+desc = "Ask [ABA.GetNameDef] to split the cost of the mountain haul. If it refuses we shall know where we stand, and so will the grain."
+icon = "generic_political_address"
+cost = 35
+cooldown = 365
+visible = "country_exists = ABA NOT = { has_country_flag = dsa_bcl_divide_signed } NOT = { has_country_flag = dsa_bcl_grain_fee }"
+available = "date > 1936.4.1 NOT = { has_war_with = ABA }"
+effect = "ABA = { country_event = { id = dsa_bcl.34 days = 3 } }"
+ai = "base = 4"
+
+[[decision]]
+category = "dsa_bcl_mountain_rate_category"
+id = "dsa_bcl_a_fee_on_prairie_grain"
+name = "A Fee on Prairie Grain"
+desc = "So many cents a bushel at the elevator, until Alberta pays its share of the mountains. It will bring in money, and it will bring in a letter from Edmonton."
+icon = "generic_confiscation"
+cost = 50
+cooldown = 730
+visible = "country_exists = ABA has_country_flag = dsa_bcl_rate_refused NOT = { has_country_flag = dsa_bcl_divide_signed } NOT = { has_country_flag = dsa_bcl_grain_fee }"
+available = "NOT = { has_war_with = ABA }"
+effect = """
+set_country_flag = dsa_bcl_grain_fee
+add_ideas = dsa_bcl_grain_fee_spirit
+ABA = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_bcl_grain_fee_op }
+	country_event = { id = dsa_bcl.35 days = 3 }
+}
+"""
+ai = """
+base = 2
+modifier = { factor = 0.3 has_government = democratic has_stability < 0.4 }
+"""
+
+[[decision]]
+category = "dsa_bcl_mountain_rate_category"
+id = "dsa_bcl_meet_at_the_divide"
+name = "Meet at the Great Divide"
+desc = "The line between the two provinces runs along the top of the mountains, and there is a railway siding there. Bring a draft: a joint rate, a grain terminal open to both, and no fees. Neither side will get what it asked for."
+icon = "generic_political_discourse"
+cost = 50
+cooldown = 365
+visible = "country_exists = ABA NOT = { has_country_flag = dsa_bcl_divide_signed } OR = { has_country_flag = dsa_bcl_rate_refused has_country_flag = dsa_bcl_grain_fee }"
+available = "NOT = { has_war_with = ABA }"
+effect = "ABA = { country_event = { id = dsa_bcl.36 days = 3 } }"
+ai = """
+base = 3
+modifier = { factor = 2 has_country_flag = dsa_bcl_alberta_answered }
+"""
+
+# ---------------------------------------------------------------------- the AI ----
+
+[[strategy]]
+id = "dsa_bcl_leave_the_neighbors_alone"
+tag = "BCL"
+when = "NOT = { has_war_with = WSH } NOT = { has_war_with = ABA }"
+does = [["conquer", "WSH", -200], ["conquer", "ABA", -200], ["conquer", "ALK", -200]]
+
+[[strategy]]
+id = "dsa_bcl_kings_harbor_friends"
+tag = "BCL"
+when = "has_country_flag = dsa_bcl_flag_crown"
+does = [["befriend", "ENG", 75]]
+
+[[strategy]]
+id = "dsa_bcl_one_shore_friends"
+tag = "BCL"
+when = "has_country_flag = dsa_bcl_flag_shore"
+does = [["befriend", "WSH", 75], ["befriend", "CAL", 75]]
+
+# -------------------------------------------------------- called from events and the tree ----
+
+# Ottawa has already agreed (dsa_bcl.14); this is the signing.
+[[effect]]
+id = "dsa_bcl_take_yukon"
+body = """
+transfer_state = 864
+set_country_flag = dsa_bcl_holds_yukon
+"""
+
+# The council goes, and a caretaker cabinet without parties calls an election. The harm it did takes longer to go.
+[[effect]]
+id = "dsa_bcl_the_twelve_go"
+body = """
+clr_country_flag = dsa_bcl_the_twelve
+if = { limit = { has_idea = dsa_bcl_council_sits_spirit } remove_ideas = dsa_bcl_council_sits_spirit }
+if = { limit = { has_idea = dsa_bcl_scapegoats_spirit } remove_ideas = dsa_bcl_scapegoats_spirit }
+add_popularity = { ideology = fascism popularity = -0.40 }
+set_politics = { ruling_party = neutrality elections_allowed = yes }
+promote_character = dsa_bcl_rolf_bruhn
+"""
+
+# Opinions of the shared Pacific and Canadian systems, for the tree: a tree's own [opinion] table would define them twice.
+
+[[effect]]
+id = "dsa_bcl_china_is_grateful"
+body = """
+if = { limit = { country_exists = CHI } CHI = { add_opinion_modifier = { target = PREV modifier = dsa_stopped_the_tankers } } }
+"""
+
+[[effect]]
+id = "dsa_bcl_china_remembers"
+body = """
+if = { limit = { country_exists = CHI } CHI = { add_opinion_modifier = { target = PREV modifier = dsa_sold_to_tokyo } } }
+"""
+
+[[effect]]
+id = "dsa_bcl_london_is_pleased"
+body = """
+if = { limit = { country_exists = ENG } ENG = { add_opinion_modifier = { target = PREV modifier = dsa_ca_loyal_to_the_crown } } }
+"""
+
+[[effect]]
+id = "dsa_bcl_the_shore_is_pleased"
+body = """
+if = { limit = { country_exists = WSH } WSH = { add_opinion_modifier = { target = PREV modifier = dsa_ca_good_neighbor } } }
+if = { limit = { dsa_pacific_speaks = yes } @PACIFIC = { add_opinion_modifier = { target = PREV modifier = dsa_ca_good_neighbor } } }
+"""
+
+[[effect]]
+id = "dsa_bcl_the_clause_is_struck_out"
+body = """
+if = { limit = { country_exists = CHI } CHI = { add_opinion_modifier = { target = PREV modifier = dsa_ended_exclusion } } }
+if = { limit = { country_exists = JAP } JAP = { add_opinion_modifier = { target = PREV modifier = dsa_ended_exclusion } } }
+"""

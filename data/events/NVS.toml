@@ -1,0 +1,725 @@
+# Events for Nova Scotia (data/focus/NVS.toml, data/world/NVS.toml; docs/design/NVS_tree.md section 5). FROM is the sender.
+# 1 to 6 dated from the start: Moose River, Davis Day, the 1937 election, Trenton, McLachlan's funeral, Ottawa sends for the premier
+# 7 the One Union vote   8 McLachlan's letter   9 Cape Breton after the province leaves
+# 10 CAN: Nova Scotia names its price   11, 12 answers   13, 14, 15 NFL: the ore contract and answers
+# 16, 17, 18 NBR and PEI: the three premiers   19, 20, 21 ENG: the delegation   22, 23, 24 ENG: the lease
+# 25, 26, 27 MAS: the Boston market   28, 29, 30 NBR: the winter trade   31, 32, 33 NBR and PEI: the Maritime Union
+
+namespace = "dsa_nvs"
+
+# ---- The dated events: Moose River 12 April 1936, Davis Day 11 June 1936, the election 29 June 1937, Trenton October 1937, McLachlan 3 November 1937, Ottawa July 1940 ----
+
+[[on_action]]
+hook = "on_startup"
+effect = """
+if = {
+	limit = { country_exists = NVS }
+	NVS = {
+		country_event = { id = dsa_nvs.1 days = 102 }
+		country_event = { id = dsa_nvs.2 days = 162 }
+		country_event = { id = dsa_nvs.3 days = 545 }
+		country_event = { id = dsa_nvs.4 days = 652 }
+		country_event = { id = dsa_nvs.5 days = 672 }
+		country_event = { id = dsa_nvs.6 days = 1653 }
+	}
+}
+"""
+
+[[event]]
+n = 1
+title = "Three Men at Moose River"
+desc = "The roof has come down in an old gold mine at Moose River with three men below it. A line has been lowered down a drill hole, and somebody at the other end has answered. A broadcaster is speaking for a few minutes at a time to anybody who will listen, which appears to be everybody."
+picture = "GFX_report_event_generic_construction_site"
+
+[[event.option]]
+name = "Send every miner in Stellarton who will go."
+ai_chance = 60
+effect = """
+add_political_power = -25
+add_stability = 0.04
+dsa_ca_strengthen_relief = yes
+"""
+
+[[event.option]]
+name = "Send the miners, and an extra telephone line for the broadcaster."
+ai_chance = 30
+effect = """
+add_political_power = -50
+add_stability = 0.03
+add_war_support = 0.03
+if = { limit = { country_exists = CAN is_subject_of = CAN } dsa_ca_raise_standing = yes }
+"""
+
+[[event.option]]
+name = "It is a private mine. Offer the owners our sympathy."
+ai_chance = 10
+effect = """
+add_political_power = 25
+add_stability = -0.04
+add_popularity = { ideology = communism popularity = 0.02 }
+"""
+
+[[event]]
+n = 2
+title = "The Eleventh of June"
+desc = "Eleven years ago today, company police fired on a crowd at Waterford Lake and killed William Davis, who had a large family and was not armed. No pit in the province is working. The bands are forming up at Glace Bay. The company has asked whether the government intends to send constables, and the miners have asked whether it intends to send a wreath."
+picture = "GFX_report_event_generic_rally"
+
+[[event.option]]
+name = "The premier will walk behind the band."
+ai_chance = 55
+effect = """
+add_stability = 0.04
+add_political_power = -25
+if = { limit = { has_idea = dsa_nvs_two_unions_spirit } add_stability = 0.02 }
+"""
+
+[[event.option]]
+name = "Send the wreath, and stay in Halifax."
+ai_chance = 40
+effect = "add_political_power = 15"
+
+[[event.option]]
+name = "Keep the pits open. A contract is a contract."
+ai_chance = 5
+effect = """
+add_stability = -0.06
+add_popularity = { ideology = communism popularity = 0.05 }
+add_political_power = 40
+"""
+
+[[event]]
+n = 3
+title = "The June Election"
+desc = "It is a warm day and the lists are correct, for the first time in some years. Mr. Macdonald is running on pavement and pensions. Colonel Harrington, who had the bad luck to be premier in 1930, is running on the fact that it was not his fault. Both of them are respected and only one can win."
+picture = "GFX_report_event_election_vote"
+trigger = "has_government = democratic"
+
+[[event.option]]
+name = "Macdonald, with twenty-five seats of thirty."
+ai_chance = 90
+effect = """
+add_political_power = 75
+add_stability = 0.05
+add_popularity = { ideology = democratic popularity = 0.03 }
+"""
+
+[[event.option]]
+name = "Harrington. The mill towns want another look at him."
+ai_chance = 10
+effect = """
+dsa_nvs_gordon_harrington_arrives = yes
+promote_character = dsa_nvs_gordon_harrington
+add_political_power = 50
+add_war_support = 0.05
+dsa_nvs_raise_threat = yes
+"""
+
+[[event]]
+n = 4
+title = "A House in Trenton"
+desc = "A Black man bought a house on a white street in Trenton. A crowd stoned it. The police sent them home, and the next night there were hundreds, and they destroyed it, and then two more. No rioter has been arrested. The only person charged is a Black man who struck back. The town would prefer that Halifax did not take an interest."
+picture = "GFX_report_event_generic_ruins"
+
+[[event.option]]
+name = "Charge the men who did it, by name, in Halifax."
+ai_chance = 45
+effect = """
+add_stability = -0.04
+add_political_power = -25
+add_popularity = { ideology = democratic popularity = 0.04 }
+dsa_ca_strengthen_government = yes
+"""
+
+[[event.option]]
+name = "Drop the one charge. Pay for the houses. Say as little as possible."
+ai_chance = 40
+effect = """
+add_political_power = -25
+add_stability = -0.01
+"""
+
+[[event.option]]
+name = "It is a local matter."
+ai_chance = 15
+effect = """
+add_stability = -0.03
+add_manpower = -500
+if = { limit = { has_idea = dsa_nvs_common_schools_spirit } remove_ideas = dsa_nvs_common_schools_spirit }
+"""
+
+[[event]]
+n = 5
+title = "The Funeral at Glace Bay"
+desc = "J. B. McLachlan is dead, of tuberculosis, at sixty-eight. He had fallen out with the company, the Americans, the premier and lately with his own party. They have all sent someone, and they are standing a little apart from one another. The miners are not standing apart from anybody. There are thousands of them."
+picture = "GFX_report_event_generic_funeral"
+
+[[event.option]]
+name = "Close the pits for the day."
+effect = """
+add_stability = 0.03
+if = {
+	limit = { has_country_leader = { character = dsa_nvs_j_b_mclachlan } }
+	dsa_nvs_john_alex_macdonald_arrives = yes
+	promote_character = dsa_nvs_john_alex_macdonald
+}
+retire_character = dsa_nvs_j_b_mclachlan
+"""
+
+[[event]]
+n = 6
+title = "Ottawa Sends for the Premier"
+desc = "The Prime Minister wants a minister for the navy, and says that he can think of only one man for it. He has said this before of other posts and other men. But it is wartime weather in every newspaper, and the navy is in our harbor. Stirling MacMillan has built most of the roads in the province and could look after it until the premier is home."
+picture = "GFX_report_event_generic_read_write"
+trigger = "has_government = democratic is_subject_of = CAN has_country_leader = { character = dsa_nvs_angus_macdonald }"
+
+[[event.option]]
+name = "Let him go. MacMillan will mind the shop."
+ai_chance = 70
+effect = """
+add_country_leader_role = {
+	character = dsa_nvs_stirling_macmillan
+	promote_leader = yes
+	country_leader = {
+		ideology = liberalism
+		expire = "1965.1.1.1"
+		id = -1
+		traits = { }
+	}
+}
+dsa_ca_raise_standing = yes
+dsa_ca_raise_standing = yes
+navy_experience = 25
+add_equipment_to_stockpile = { type = convoy_1 amount = 10 producer = NVS }
+"""
+
+[[event.option]]
+name = "We have a harbor of our own to run. He stays."
+ai_chance = 30
+effect = """
+add_political_power = 75
+add_stability = 0.02
+dsa_ca_lower_standing = yes
+"""
+
+# ---- The coalfield ----
+
+[[event]]
+n = 7
+title = "The Vote on One Union"
+desc = "The rank and file of both unions want to go back together, and the Americans have sent their terms. Everybody returns with full rights. The officers of the smaller union must sign an oath that they were never really against the larger one. There is an argument in every kitchen in New Waterford. The government has been asked for its opinion, and has a day to decide whether to have one."
+picture = "GFX_report_event_generic_strike"
+
+[[event.option]]
+name = "Sign the oaths. One union is worth a signature."
+ai_chance = 60
+effect = """
+if = { limit = { has_idea = dsa_nvs_two_unions_spirit } remove_ideas = dsa_nvs_two_unions_spirit }
+add_ideas = dsa_nvs_one_union_spirit
+add_popularity = { ideology = communism popularity = -0.02 }
+"""
+
+[[event.option]]
+name = "No oaths. The province will vouch for them."
+ai_chance = 40
+effect = """
+if = { limit = { has_idea = dsa_nvs_two_unions_spirit } remove_ideas = dsa_nvs_two_unions_spirit }
+add_ideas = dsa_nvs_one_union_spirit
+add_political_power = -50
+add_popularity = { ideology = communism popularity = 0.03 }
+add_stability = 0.02
+"""
+
+[[event]]
+n = 8
+title = "A Letter to the Party"
+desc = "J. B. McLachlan has left the Communist Party because it has moved to the right, and he has not. That leaves the party's best-known member running a government the party no longer agrees with. His cough is worse."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "The pit committees stay with him."
+ai_chance = 70
+effect = """
+add_stability = 0.02
+add_political_power = 25
+"""
+
+[[event.option]]
+name = "Ask him to keep it out of the papers."
+ai_chance = 30
+effect = """
+add_political_power = 50
+add_stability = -0.02
+"""
+
+[[event]]
+n = 9
+title = "The Meeting at the Court House"
+desc = "In May 1886 a meeting at Sydney resolved that if Nova Scotia ever left Canada, Cape Breton would leave Nova Scotia. Tonight the same court house is full, and somebody has brought the minutes. Canada's tariff has sold their coal for fifty years. They do not hate us. They would just rather not come."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Guarantee every ton, and give the island a say of its own."
+ai_chance = 65
+effect = """
+add_political_power = -75
+add_timed_idea = { idea = dsa_nvs_shorter_shift_spirit days = 365 }
+dsa_nvs_lower_threat = yes
+"""
+
+[[event.option]]
+name = "The province left. Cape Breton is in the province."
+ai_chance = 35
+effect = """
+add_ideas = dsa_nvs_cape_breton_stays_spirit
+set_country_flag = dsa_nvs_cape_breton_wants_canada
+"""
+
+# ---- The threat to leave ----
+
+[[event]]
+n = 10
+title = "Nova Scotia Names Its Price"
+desc = "They voted against Confederation in 1867 and again in 1886, and in 1923 a member moved it once more. Each time they stayed, for better terms. The premier has written to say that feeling is running high again. He is sorry about it. He encloses a figure."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Pay it. It is cheaper than a province."
+ai_chance = """
+base = 45
+modifier = { factor = 2 FROM = { check_variable = { dsa_nvs_threat > 59 } } }
+modifier = { factor = 0.4 check_variable = { dsa_ca_gold < 40 } }
+modifier = { factor = 0.7 FROM = { check_variable = { dsa_nvs_times > 2 } } }
+"""
+effect = """
+subtract_from_variable = { dsa_ca_gold = 10 }
+clamp_variable = { var = dsa_ca_gold min = 0 max = 400 }
+FROM = { country_event = { id = dsa_nvs.11 days = 1 } }
+"""
+
+[[event.option]]
+name = "They have never once meant it."
+ai_chance = 45
+effect = """
+add_political_power = 25
+FROM = { country_event = { id = dsa_nvs.12 days = 1 } }
+"""
+
+[[event]]
+n = 11
+title = "Better Terms"
+desc = "Ottawa has agreed to it, 'in recognition of the special position of the province,' which is how Ottawa spells yes. The money is real. So is the look on the faces of the men from the Finance Department, who have now seen how it is done."
+picture = "GFX_report_event_generic_sign_treaty2"
+
+[[event.option]]
+name = "Pocket it. Look injured."
+ai_chance = 65
+effect = """
+dsa_nvs_grant_terms = yes
+add_political_power = 25
+"""
+
+[[event.option]]
+name = "Pocket it, and say thank you."
+ai_chance = 35
+effect = """
+dsa_nvs_grant_terms = yes
+dsa_ca_raise_standing = yes
+"""
+
+[[event]]
+n = 12
+title = "They Do Not Believe Us"
+desc = "The reply is two lines long. Ottawa has read the resolution with interest and looks forward to hearing how the province gets on. The benches along the shore are on their feet. The member for Cape Breton is not, and he is asking what happens to the tariff on coal."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Say that we were misunderstood."
+ai_chance = 88
+effect = """
+clr_country_flag = dsa_nvs_asked_relief
+clr_country_flag = dsa_nvs_asked_freight
+clr_country_flag = dsa_nvs_asked_coal
+clr_country_flag = dsa_nvs_asked_harbor
+dsa_nvs_lower_threat = yes
+add_stability = -0.03
+"""
+
+[[event.option]]
+name = "Then ask the people. This time, mean it."
+ai_chance = 12
+effect = """
+clr_country_flag = dsa_nvs_asked_relief
+clr_country_flag = dsa_nvs_asked_freight
+clr_country_flag = dsa_nvs_asked_coal
+clr_country_flag = dsa_nvs_asked_harbor
+custom_effect_tooltip = dsa_ca_tt_vote_easier
+hidden_effect = { set_country_flag = dsa_ca_ready_to_leave }
+dsa_ca_lower_standing = yes
+add_war_support = 0.05
+add_stability = -0.03
+"""
+
+# ---- Newfoundland's ore ----
+
+[[event]]
+n = 13
+title = "Sydney Wants the Ore"
+desc = "Nova Scotia has the coal and we have the iron. It offers a contract for five years of Bell Island ore, at a price which it describes as fair and which its own steel company will be sorry to have seen in print. The mine has been on short time since 1931."
+picture = "GFX_report_event_merchant_ship_01"
+
+[[event.option]]
+name = "Sign it."
+ai_chance = 75
+effect = """
+add_ideas = dsa_nvs_ore_contract_nfl_spirit
+FROM = { country_event = { id = dsa_nvs.14 days = 1 } }
+"""
+
+[[event.option]]
+name = "The price is not fair. Send it back."
+ai_chance = 25
+effect = """
+add_political_power = 25
+FROM = { country_event = { id = dsa_nvs.15 days = 1 } }
+"""
+
+[[event]]
+n = 14
+title = "The Ore Boats"
+desc = "The first boat came up the harbor on Tuesday, red to the waterline. The furnace men at Sydney lit number three and stood around it, being critical of the ore."
+picture = "GFX_report_event_merchant_ship_01"
+
+[[event.option]]
+name = "Keep it coming."
+effect = """
+add_ideas = dsa_nvs_ore_contract_spirit
+add_opinion_modifier = { target = FROM modifier = dsa_nvs_ore_contract }
+"""
+
+[[event]]
+n = 15
+title = "No Ore"
+desc = "Newfoundland has declined. It points out that Nova Scotia has bought its iron cheaply for thirty years, and has sold it back as nails."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Buy a little, at their price."
+ai_chance = 70
+effect = """
+add_political_power = -25
+add_resource = { type = steel amount = 1 state = 1230 }
+"""
+
+[[event.option]]
+name = "Then the furnaces can wait."
+ai_chance = 30
+effect = """
+add_political_power = 25
+add_stability = -0.02
+"""
+
+# ---- The neighbors and London ----
+
+[[event]]
+n = 16
+title = "A Letter From Halifax"
+desc = "Nova Scotia has invited us to a meeting of the three Maritime governments. There would be one agenda, one set of figures for Ottawa and one bill for lunch. Halifax would like it understood that this is not about anybody taking anybody over. Nobody had said that it was."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Go. Take our own figures."
+ai_chance = 75
+effect = """
+add_opinion_modifier = { target = FROM modifier = dsa_nvs_maritime_friends }
+if = { limit = { is_subject_of = CAN } dsa_ca_raise_standing = yes }
+FROM = { country_event = { id = dsa_nvs.17 days = 1 } }
+"""
+
+[[event.option]]
+name = "We can write our own letters."
+ai_chance = 25
+effect = """
+add_political_power = 25
+FROM = { country_event = { id = dsa_nvs.18 days = 1 } }
+"""
+
+[[event]]
+n = 17
+title = "[FROM.GetNameDefCap] Will Come"
+desc = "They came, and they brought their own figures, which were better than ours. The joint letter to Ottawa was drafted by midnight. The communiqué about fish took until Thursday."
+picture = "GFX_report_event_generic_handshake"
+
+[[event.option]]
+name = "One more signature on the page."
+effect = """
+dsa_nvs_raise_threat = yes
+add_opinion_modifier = { target = FROM modifier = dsa_nvs_maritime_friends }
+"""
+
+[[event]]
+n = 18
+title = "[FROM.GetNameDefCap] Sends Regrets"
+desc = "The reply is friendly. It says that they would be glad to be told afterward what was decided."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "We will tell them."
+effect = "add_political_power = 25"
+
+[[event]]
+n = 19
+title = "A Delegation From Nova Scotia"
+desc = "They came in 1866 and again in 1868, and both times the Colonial Office told them that it could not be done. This lot have waited a week in a hotel near Euston. They want to know whether the King would mind having one more dominion. The Admiralty has sent a note, asking everyone to remember where Halifax is."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "The terms of 1867 are not ours to alter."
+ai_chance = 60
+effect = "FROM = { country_event = { id = dsa_nvs.20 days = 1 } }"
+
+[[event.option]]
+name = "We would not stand in the way. We would like to discuss the harbor."
+ai_chance = 40
+effect = """
+add_opinion_modifier = { target = FROM modifier = dsa_nvs_harbor_lease }
+FROM = { country_event = { id = dsa_nvs.21 days = 1 } }
+"""
+
+[[event]]
+n = 20
+title = "London Says No, for the Third Time"
+desc = "They were received with great courtesy and given tea. The answer was the same one that Howe got. The delegation has come home with a cold and a signed photograph."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Howe at least got a seat in the cabinet."
+ai_chance = 60
+effect = """
+add_political_power = 50
+add_stability = -0.02
+"""
+
+[[event.option]]
+name = "We were not asking permission."
+ai_chance = 40
+effect = """
+add_war_support = 0.05
+dsa_nvs_raise_threat = yes
+"""
+
+[[event]]
+n = 21
+title = "London Does Not Mind"
+desc = "Nobody said yes. An Under-Secretary said that he could see no objection which would survive a good dinner, and then talked about Halifax for forty minutes."
+picture = "GFX_report_event_generic_handshake"
+
+[[event.option]]
+name = "Print that in Ottawa."
+effect = """
+dsa_nvs_raise_threat = yes
+custom_effect_tooltip = dsa_ca_tt_vote_easier
+hidden_effect = { set_country_flag = dsa_ca_ready_to_leave }
+"""
+
+[[event]]
+n = 22
+title = "Halifax Is for Rent"
+desc = "Nova Scotia offers the Royal Navy a berth, a coaling station and the use of the dockyard. It is one of the great harbors of the Atlantic, and we gave it away in 1906 to save the cost of the garrison. The Treasury would like that sentence taken out of the minutes."
+picture = "GFX_report_event_generic_naval_treaty"
+
+[[event.option]]
+name = "Take the berth, and pay the rent."
+ai_chance = 75
+effect = """
+if = {
+	limit = { NOT = { is_in_faction_with = FROM } }
+	add_opinion_modifier = { target = FROM modifier = dsa_nvs_harbor_lease }
+}
+diplomatic_relation = { country = FROM relation = docking_rights active = yes }
+FROM = { country_event = { id = dsa_nvs.23 days = 1 } }
+"""
+
+[[event.option]]
+name = "Not at that price."
+ai_chance = 25
+effect = "FROM = { country_event = { id = dsa_nvs.24 days = 1 } }"
+
+[[event]]
+n = 23
+title = "Bluejackets on Barrington Street"
+desc = "The first cruiser tied up at noon. By evening the tailors had put up their prices, and three churches had announced dances. An officer with a chart asked very politely if we could move the ferry."
+picture = "GFX_report_event_generic_naval_treaty"
+
+[[event.option]]
+name = "Welcome back."
+effect = """
+add_ideas = dsa_nvs_harbor_lease_spirit
+random_owned_controlled_state = {
+	limit = { state = 464 }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = dockyard level = 1 instant_build = yes }
+}
+"""
+
+[[event]]
+n = 24
+title = "The Treasury Regrets"
+desc = "The Admiralty was delighted. The Treasury was then consulted."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Then we will find our own ships."
+effect = """
+add_political_power = 50
+add_tech_bonus = { name = dsa_nvs.24 bonus = 0.5 uses = 1 category = dd_tech }
+"""
+
+[[event]]
+n = 25
+title = "Fish for Boston"
+desc = "Nova Scotia would like to land fresh fish at the Boston pier without paying a duty. Half the men on the pier were born there, and the other half are in Gloucester and against it. In return our own goods would go into Halifax on the same terms."
+picture = "GFX_report_event_merchant_ship_01"
+
+[[event.option]]
+name = "Open the pier."
+ai_chance = 65
+effect = """
+add_opinion_modifier = { target = FROM modifier = dsa_nvs_boston_boats }
+add_stability = -0.01
+add_political_power = 25
+FROM = { country_event = { id = dsa_nvs.26 days = 1 } }
+"""
+
+[[event.option]]
+name = "Gloucester votes here. Yarmouth does not."
+ai_chance = 35
+effect = """
+add_stability = 0.02
+FROM = { country_event = { id = dsa_nvs.27 days = 1 } }
+"""
+
+[[event]]
+n = 26
+title = "Fish on the Boston Pier"
+desc = "The first Yarmouth boat since the tariff tied up at five in the morning. The skipper's sister works in the fish exchange, his brother drives the truck, and his uncle was the customs officer."
+picture = "GFX_report_event_generic_handshake"
+
+[[event.option]]
+name = "It never really closed."
+effect = "add_ideas = dsa_nvs_boston_market_spirit"
+
+[[event]]
+n = 27
+title = "Gloucester Objects"
+desc = "Massachusetts is sorry, but it has fishermen too. They have been to see the governor. They did not wipe their boots."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Sell it salted to someone else."
+effect = "add_political_power = 25"
+
+[[event]]
+n = 28
+title = "Halifax Bids for the Winter Mails"
+desc = "When the St. Lawrence freezes, Canada's trade goes out through Saint John or Halifax, and has done well by letting us hate each other. Halifax has now cut its wharf charges to nothing, and has written to every line that calls here. The longshoremen want to know what we are going to do about it."
+picture = "GFX_report_event_merchant_ship_01"
+
+[[event.option]]
+name = "Split the winter between us, and settle it in Moncton."
+ai_chance = 50
+effect = """
+add_ideas = dsa_nvs_shared_winter_trade_spirit
+FROM = { country_event = { id = dsa_nvs.29 days = 1 } }
+"""
+
+[[event.option]]
+name = "Cut ours as well."
+ai_chance = 50
+effect = """
+add_ideas = dsa_nvs_rate_war_spirit
+add_opinion_modifier = { target = FROM modifier = dsa_nvs_winter_trade }
+FROM = { country_event = { id = dsa_nvs.30 days = 1 } }
+"""
+
+[[event]]
+n = 29
+title = "The Moncton Table"
+desc = "Saint John will take the grain and we will take the mails. It was settled in one afternoon, halfway between, by two harbor masters who had not spoken since 1922 and turned out to have the same bad knee."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "Put it in writing before they get home."
+effect = """
+add_ideas = dsa_nvs_shared_winter_trade_spirit
+add_stability = 0.02
+"""
+
+[[event]]
+n = 30
+title = "A War of Rates"
+desc = "Saint John has cut its charges below ours, and we have cut ours below what the wharf costs to light. The steamship agents have sent both harbor masters a fruit basket."
+picture = "GFX_report_event_merchant_ship_01"
+
+[[event.option]]
+name = "Hold on. They will give way by spring."
+ai_chance = 40
+effect = """
+add_ideas = dsa_nvs_rate_war_spirit
+add_equipment_to_stockpile = { type = convoy_1 amount = 5 producer = NVS }
+add_political_power = 25
+"""
+
+[[event.option]]
+name = "This is silly. Put them back up."
+ai_chance = 60
+effect = """
+add_political_power = -25
+add_stability = -0.01
+"""
+
+[[event]]
+n = 31
+title = "A Maritime Union"
+desc = "Halifax has put Fielding's old plan on paper. Three legislatures would go on sitting, and one office would buy the coal, run the hospital for the chest and speak for the fishermen. It is smaller than a country and larger than a promise. Halifax has not said where the office would be, which we noticed."
+picture = "GFX_report_event_generic_sign_treaty3"
+
+[[event.option]]
+name = "Join, if the office is in Moncton."
+ai_chance = 60
+effect = """
+add_ideas = dsa_nvs_maritime_union_spirit
+add_opinion_modifier = { target = FROM modifier = dsa_nvs_maritime_friends }
+FROM = { country_event = { id = dsa_nvs.32 days = 1 } }
+"""
+
+[[event.option]]
+name = "We were promised this in 1864."
+ai_chance = 40
+effect = """
+add_political_power = 25
+FROM = { country_event = { id = dsa_nvs.33 days = 1 } }
+"""
+
+[[event]]
+n = 32
+title = "[FROM.GetNameDefCap] Joins"
+desc = "They signed. The office will be in Moncton, which nobody wanted and everybody can reach."
+picture = "GFX_report_event_generic_sign_treaty2"
+
+[[event.option]]
+name = "It only took seventy years."
+effect = """
+if = { limit = { NOT = { has_idea = dsa_nvs_maritime_union_spirit } } add_ideas = dsa_nvs_maritime_union_spirit }
+else = { add_political_power = 50 }
+"""
+
+[[event]]
+n = 33
+title = "[FROM.GetNameDefCap] Declines"
+desc = "They thanked us for the thought, and mentioned 1864."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Leave the page open."
+effect = "add_political_power = 25"
