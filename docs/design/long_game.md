@@ -26,7 +26,7 @@ of the Union. An army that wants to go home. A factory town built on war orders.
 - A state's own past decides what happens to it, and the player can see it: how many arms plants it runs, whom it has recognised, how
   much it has grown. Nothing is drawn by lot except the day an event arrives.
 - Consent, as in [federation.md](federation.md) section 2. A human player answers for their own state, and an event never
-  takes land or a claim from one.
+  takes land from one. A player's claim is lost only by their own answer, by losing a war over it, or by becoming a subject.
 - Nothing here makes conquest or a proclamation harder. The secession rule and elections are untouched.
 - No New Deal programmes or laws, including those of the 1940s: help for veterans is the state's own.
 
@@ -65,15 +65,16 @@ A branch of its own under foreign policy and the agendas, from *What Is the Stat
 | | Gives | Asks |
 | --- | --- | --- |
 | **The League Comes First** | Stability and power for every member; at the end, members and leaders readier to become one nation | To be in a league |
-| **An Open Table** | Trade, goodwill from every neighbour, a factory | Slower war goals |
+| **An Open Table** | Trade, goodwill from every neighbour, two factories | Slower war goals |
 | **A Hard Border** | Core defence, forts, reserves; at the end, the state may press its settled disputes again | Worse trade |
 
 Two more are open to every state: *The Men Come Home* (1945) and *Since the Union* (1949).
 
 **The test: could a player take everything worth having?** No. A state gets 10 of the 24. It cannot have the research slot and the
 arms plants, or reopen its disputes and lead its league into one nation. The 10 take about two years of focus time, and their
-dates spread them from 1943 to 1949. The rest of a small state's time goes on what is left of the old tree, continuous focuses and
-the decisions below. States with trees of their own do not see this branch: most of them still have focuses left in 1950.
+dates spread them from 1943 to 1949. On paper (`tools/audit_trees.py --until 1950`) they halve the idle time of a state on this
+tree but do not end it: five states checked against the old tree go from 1,480 to 1,880 idle days by 1950 down to 700 to 1,090.
+The rest of a small state's time goes on continuous focuses and the decisions below. States with trees of their own do not see this branch: most of them still have focuses left in 1950.
 
 ## 5. After the war
 
@@ -105,12 +106,13 @@ From 1946, in the decision category *The Question of the Union*.
 **Win Over a Region** (40) gives a state of any size a faster way to compliance in a region it has taken. It makes conquest pay sooner.
 
 A war over a claim follows the rules for wars outside the disputes (stalemate after six months, a limit of two years) until
-someone capitulates. Then choice C applies, between AI states only. A player gets the game's own peace conference, on either side.
+someone capitulates. Then choice C applies, between AI states only. A player gets the game's own peace conference, on either side,
+and a claimant that capitulates in such a war loses its claim. Washington and Columbus never lose theirs: they lose 20 legitimacy.
 
 ## 7. Public works
 
-From 1943: the State Highway (100), the River Works (150), the State Laboratories (200) and the Great Terminal (250).
-Each once. The AI buys one only when it has 75 more than the price, so its disputes and leagues come first.
+From 1943, in *At the Capitol*: the State Highway (100), a dam on the river (150), the State Laboratories (200) and the Great Terminal (250).
+Each once, finished after 180 days. An AI saving for a claim or for the Congress puts these, the letters and the regions off. The AI buys one only when it has 75 more than the price, so its disputes and leagues come first.
 
 ## 8. Columbus
 
@@ -139,8 +141,9 @@ The cause, from the monthly faction lists of 0.10f:
    Chesapeake League for 22 months.
 
 What changed: a subject cannot convene the Compact. Washington takes the lead back only in a faction that was its Compact. When it convenes
-again, a Compact that went on without it is wound up and its members are asked back, unless a human player leads
-it. Then it keeps its members and becomes the Compact of the States.
+again, a Compact that went on without it is wound up and its members are asked back, unless it is at war or a human player is
+in it. Then it keeps its members and becomes the Compact of the States. Members that left for a dispute war are also taken back only
+into the Compact, not into whatever faction Washington is in.
 
 ## 10. What a test run should look at
 
@@ -151,7 +154,7 @@ it. Then it keeps its members and becomes the Compact of the States.
 | At least two claimants by 1948, and no more than six | most |
 | One to four wars over a claim between 1947 and 1955 | most |
 | Median unspent political power in January 1948 under 400 (782 a year earlier in 1.0c) | most |
-| No state on the shared tree without a focus to take for the whole of 1945 to 1949 | all |
+| No state on the shared tree out of focuses for good before 1949 | all |
 | No state holds a third of the lower 48 by 1955 | most |
 | One Union Compact at a time | all |
 

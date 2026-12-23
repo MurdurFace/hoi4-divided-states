@@ -45,6 +45,10 @@ be added later.
    (alternative bloc). The leader answers by event.
 4. Small states can ask their home bloc's leader for a guarantee instead.
 
+## After 1943
+
+24 late focuses, of which a state gets 10: [long_game.md](long_game.md) section 4.
+
 ## Not built yet
 
 - **Movements** now exist as a shared system ([movements.md](movements.md)); since 0.9 the politics paths draw on

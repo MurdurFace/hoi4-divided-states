@@ -83,6 +83,10 @@ def build(c) -> None:
         f"{p}_lg_backs_a_claimant = {{\n\tOR = {{\n\t\thas_country_flag = {backer}\n\t\thas_country_flag = {REC_W}\n\t\thas_country_flag = {REC_C}\n\t}}\n}}\n",
         # In a great power's faction overseas.
         f"{p}_lg_in_foreign_alliance = {{\n\tis_in_faction = yes\n\tany_country = {{ is_faction_leader = yes is_in_faction_with = PREV NOT = {{ {state} }} }}\n}}\n",
+        # An AI saving up for a claim or for the Congress leaves the smaller things alone (short() below).
+        f"{p}_lg_saving_up = {{\n\tNOT = {{ has_political_power > {u['congress_cost'] + 50} }}\n\tNOT = {{ has_global_flag = {congress} }}\n\tOR = {{\n"
+        f"\t\tAND = {{ date > {u['from']} has_country_flag = {p}_giant NOT = {{ {claimant} }} NOT = {{ has_country_flag = {renounced} }} NOT = {{ tag = {FED} }} NOT = {{ has_country_flag = {begun} }} }}\n"
+        f"\t\tAND = {{ date > {u['congress_from']} {claimant} check_variable = {{ var = {support} value = {needed} compare = greater_than_or_equals }} }}\n\t}}\n}}\n",
         # In the capitulating country's scope: it lost a war over a claim that only AI states fought.
         f"{p}_lg_war_lost = {{\n\thas_country_flag = {war}\n\t{p}_ai_only_war = yes\n\tNOT = {{ {p}_in_dispute_war = yes }}\n"
         f"\tany_country = {{ has_country_flag = {war} has_war_with = PREV }}\n}}\n"])
@@ -398,7 +402,7 @@ def build(c) -> None:
     # A league claimant's backers. Washington and Columbus have conventions of their own (federal.py, columbus_union.py).
     ripe = (f"has_country_flag = {{ flag = {backer} days > {u['place_after']} }} check_variable = {{ {heir} = ROOT }} "
             f"NOT = {{ has_country_flag = {declined} }}")
-    short = lambda n: f"modifier = {{ factor = 0 NOT = {{ has_political_power > {n} }} }}"
+    short = lambda n: f"modifier = {{ factor = 0 OR = {{ NOT = {{ has_political_power > {n} }} {p}_lg_saving_up = yes }} }}"
     dec = [f"{cat} = {{",
            *decision("claim_the_succession", "Claim the Succession",
                      f"The United States left no will. We hold more of it than most, and possession is said to be nine points of the law. Other states can then recognize us, and after a year be asked to enter our nation. A state that loses its claim waits {u['renounced_days'] // 365} years to make another.",
@@ -415,7 +419,7 @@ def build(c) -> None:
                      "generic_political_discourse", u["ask_cost"], f"{opens} {claimant}", "is_subject = no NOT = { has_war_with = FROM }",
                      [f"FROM = {{ country_event = {{ id = {NS}.1 days = 2 }} }}", log("[ROOT.GetTag] asked [FROM.GetTag] for recognition")],
                      f"base = 4 modifier = {{ factor = 3 FROM = {{ is_in_faction_with = ROOT }} }} modifier = {{ factor = 2 FROM = {{ is_neighbor_of = ROOT }} }} "
-                     + short(u["ask_cost"] + 50), u["ask_cooldown"],
+                     + short(u["ask_cost"] + u["contest_cost"]), u["ask_cooldown"],
                      f"{other} is_subject = no NOT = {{ {claimant} }} NOT = {{ {backs('ROOT')} }}"),
            *decision("offer_a_place", "Offer [From.GetNameDef] a Place in the Nation",
                      f"They have called us the heir to the Union for {u['place_after']} days or more. Ask them to come in. If they accept, their land, their people and their Guard are ours, with their consent.",

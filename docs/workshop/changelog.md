@@ -2,6 +2,24 @@
 
 Paste the newest entry into the Workshop change notes box when uploading.
 
+## 1.3.0 - the long game (draft)
+
+Not yet tested in the game. Finish a game you have running before you update.
+
+- Somebody will be the Union again. From 1946 a state that has outgrown its neighbors can claim to be the heir to the United
+  States. It can ask others for recognition, offer its backers a place in its nation, contest a rival's claim, and with half of the
+  unclaimed states behind it call a Continental Congress. Every state answers for itself.
+- The war ends. Your army will ask to come home, and nine months later the war orders stop. If you built more arms plants
+  than factories, that is a slump. If you did not, it is a boom.
+- Foreign powers send missions again, with a loan, a treaty and some advice.
+- 24 late focuses for states on the shared tree, from 1943 to 1949. Choose to be a workshop, an army or a school, and then to
+  put your league first, keep an open table or close the border. You can take 10 of them.
+- Something to spend political power on: a highway, a dam, laboratories and a great terminal, once each, and Win Over a Region, which
+  raises compliance.
+- Columbus can finish the job. If Ohio is the only Union left, it can ask Washington's friends to recognize it, call
+  Conventions of the States and settle disputes.
+- There is only one Union Compact at a time. Washington no longer takes over leagues that are not its own.
+
 ## 1.1.0 - the Pacific
 
 Tested in AI-only games to 1945. Still not tested in multiplayer. Finish a game you have running before you update.
