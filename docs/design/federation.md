@@ -52,7 +52,7 @@ State, a state in the Compact after 1940 and one that fears another giant accept
 
 The leader keeps its own flag under the new name until a federation has one of its own.
 
-**By conquest (1.0.1, untested in game).** From 1938 a state that owns three fifths of a league's home regions, and at least
+**By conquest (1.0.1; Texas did it in runs 1.0b and 1.0d, Virginia in 1.0c).** From 1938 a state that owns three fifths of a league's home regions, and at least
 one more than any one state began with, can **Proclaim** that league's nation without asking anyone (`[proclaim]` in the data
 file, `tools/proclaim.py`). Only a state whose home or second league it is can do so, so two can never proclaim the same one.
 It costs 150 political power, takes 180 days at peace, and costs 10% stability on the day and two years of Proclaimed, Not

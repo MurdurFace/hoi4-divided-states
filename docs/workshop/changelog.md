@@ -2,7 +2,9 @@
 
 Paste the newest entry into the Workshop change notes box when uploading.
 
-## 1.0.1 (draft)
+## 1.0.1 - what the first players asked for
+
+Tested in AI-only games to 1945. Still not tested in multiplayer. Finish a game you have running before you update.
 
 - The Philippines are independent from the start. They were still a colony of the old United States, which holds no land,
   so a Japanese attack on Manila was a war on a country that no longer exists.
