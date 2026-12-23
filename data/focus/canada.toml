@@ -1,0 +1,868 @@
+# The shared tree of the Canadian provinces (docs/design/canada_shared.md). A province without a tree of its own uses the whole
+# of it, and so may a breakaway or a free city. A province's own tree keeps whole branches with [[include]], as the
+# states' trees do with shared.toml. Its roots, and the columns each branch takes:
+#   dsa_ca_the_suspension        politics        x 1-13    own trees replace this one
+#   dsa_ca_the_provincial_books  economy         x 17-27
+#   dsa_ca_the_military_district militia         x 32-38
+#   dsa_ca_the_ottawa_question   Confederation   x 44-50   hidden from Newfoundland
+# Fields as in shared.toml.
+
+[tree]
+id = "dsa_canada_tree"
+assign = "dsa_uses_province_tree = yes"
+initial = "dsa_ca_the_suspension"
+
+[loc]
+dsa_ca_tt_terms_easier = "Ottawa will be §Gmuch readier§! to sign new terms with us."
+dsa_ca_tt_standing_up = "Our §Ystanding with Ottawa§! rises by §G10§!."
+dsa_ca_tt_standing_down = "Our §Ystanding with Ottawa§! falls by §R10§!."
+dsa_ca_tt_vote_easier = "A vote on leaving Confederation will cost us §Gless§!."
+
+[[focus]]
+id = "dsa_ca_the_suspension"
+name = "Confederation Suspended"
+desc = "The governments agreed to stop pretending. The terms of 1867 are suspended until somebody can pay for them, and each premier has gone home to find out what he is premier of."
+icon = "GFX_goal_generic_national_unity"
+x = 7
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 50
+add_stability = 0.05
+"""
+
+[[focus]]
+id = "dsa_ca_the_house_sits"
+name = "The House Sits"
+desc = "Recall the members, read the throne speech, and argue about it. Whatever else is suspended, the legislature is not."
+icon = "GFX_focus_ARG_defense_and_democracy"
+x = 1
+y = 1
+requires = ["dsa_ca_the_suspension"]
+exclusive = ["dsa_ca_the_emergency_act", "dsa_ca_a_leader_and_a_movement", "dsa_ca_the_councils"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = democratic democratic > 0.20 }
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = democratic }
+modifier = { factor = 3 democratic > 0.30 }
+"""
+reward = """
+add_popularity = { ideology = democratic popularity = 0.1 }
+add_stability = 0.05
+"""
+
+[[focus]]
+id = "dsa_ca_a_public_accounts_committee"
+name = "A Public Accounts Committee"
+desc = "Every contract, every appointment and every load of gravel, read aloud in a hot room to members of both parties."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 1
+y = 2
+requires = ["dsa_ca_the_house_sits"]
+filters = ["POLITICAL"]
+ai = 1
+reward = """
+add_stability = 0.05
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_ca_relief_without_the_camps"
+name = "Close the Relief Camps"
+desc = "Single men have been sent to camps in the bush to clear land for twenty cents a day. Shut the camps, and pay wages for work that needs doing."
+icon = "GFX_focus_generic_self_management"
+x = 1
+y = 3
+requires = ["dsa_ca_a_public_accounts_committee"]
+filters = ["POLITICAL"]
+ai = 1
+reward = """
+add_stability = 0.03
+dsa_ca_strengthen_relief = yes
+"""
+
+[[focus]]
+id = "dsa_ca_a_province_that_keeps_its_word"
+name = "A Province That Keeps Its Word"
+desc = "The promises made on election night are read out again at the end of the session, with the results beside them."
+icon = "GFX_goal_generic_national_unity"
+x = 1
+y = 4
+requires = ["dsa_ca_relief_without_the_camps"]
+filters = ["POLITICAL"]
+ai = 1
+reward = """
+add_political_power = 100
+add_stability = 0.05
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_ca_the_emergency_act"
+name = "The Emergency Act"
+desc = "The House votes itself a long holiday and leaves the cabinet to govern by order. The Act has no closing date. A member asked about that, and was told it was an oversight."
+icon = "GFX_focus_generic_conference"
+x = 5
+y = 1
+requires = ["dsa_ca_the_suspension"]
+exclusive = ["dsa_ca_the_house_sits", "dsa_ca_a_leader_and_a_movement", "dsa_ca_the_councils"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = neutrality has_stability < 0.40 }
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = neutrality }
+modifier = { factor = 3 neutrality > 0.30 }
+"""
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.15 }
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_ca_government_by_order"
+name = "Government by Order in Council"
+desc = "A union government of whoever would join it. It decides quickly, it explains little, and there is nobody left whose job is to ask."
+icon = "GFX_focus_generic_court"
+x = 5
+y = 2
+requires = ["dsa_ca_the_emergency_act"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = neutrality neutrality > 0.30 }
+"""
+ai = 1
+reward = """
+set_politics = { ruling_party = neutrality elections_allowed = no }
+dsa_promote_real_leader = yes
+add_ideas = dsa_ca_emergency_rule_spirit
+"""
+
+[[focus]]
+id = "dsa_ca_the_businessmen_are_consulted"
+name = "The Businessmen Are Consulted"
+desc = "A committee of bankers, contractors and shippers now meets on Tuesdays. The minutes are not published, and the contracts are."
+icon = "GFX_focus_generic_concessions"
+x = 5
+y = 3
+requires = ["dsa_ca_government_by_order"]
+filters = ["POLITICAL", "INDUSTRY"]
+ai = 1
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_stability = -0.02
+"""
+
+[[focus]]
+id = "dsa_ca_lift_the_act"
+name = "Lift the Act"
+desc = "Name a day for an election, and keep to it. The emergency was real, and so is the habit of ruling without being asked questions."
+icon = "GFX_goal_generic_national_unity"
+x = 5
+y = 4
+requires = ["dsa_ca_the_businessmen_are_consulted"]
+filters = ["POLITICAL"]
+available = """
+date > 1938.6.1
+"""
+ai = 1
+reward = """
+if = { limit = { has_idea = dsa_ca_emergency_rule_spirit } remove_ideas = dsa_ca_emergency_rule_spirit }
+set_politics = { ruling_party = neutrality elections_allowed = yes }
+add_stability = 0.05
+"""
+
+[[focus]]
+id = "dsa_ca_a_leader_and_a_movement"
+name = "Shirts in the Street"
+desc = "A few hundred men in matching shirts have found that nobody stops them. They have a list of enemies, most of whom have lived here all their lives, and a lawyer who says it is only talk."
+icon = "GFX_focus_generic_conspiracy"
+x = 9
+y = 1
+requires = ["dsa_ca_the_suspension"]
+exclusive = ["dsa_ca_the_house_sits", "dsa_ca_the_emergency_act", "dsa_ca_the_councils"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = fascism fascism > 0.10 }
+"""
+ai_raw = """
+base = 0
+modifier = { add = 20 has_government = fascism }
+modifier = { add = 3 fascism > 0.30 }
+"""
+reward = """
+add_popularity = { ideology = fascism popularity = 0.15 }
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_ca_the_committee_takes_the_building"
+name = "The Committee Takes the Building"
+desc = "The sergeant-at-arms was seventy-one and had one arm. By morning there is a committee in the cabinet room, and no list of its members."
+icon = "GFX_focus_generic_annex_country"
+x = 9
+y = 2
+requires = ["dsa_ca_a_leader_and_a_movement"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = fascism fascism > 0.30 }
+"""
+ai = 1
+reward = """
+set_politics = { ruling_party = fascism elections_allowed = no }
+dsa_promote_real_leader = yes
+add_stability = -0.08
+add_war_support = 0.10
+"""
+
+[[focus]]
+id = "dsa_ca_everyone_is_registered"
+name = "Everyone Is Registered"
+desc = "Name, address, church, birthplace of father. People who can leave are leaving, and they are the doctors, the machinists and the teachers. The committee calls this a success."
+icon = "GFX_focus_generic_crush_the_military"
+x = 9
+y = 3
+requires = ["dsa_ca_the_committee_takes_the_building"]
+filters = ["POLITICAL"]
+ai = 1
+reward = """
+add_political_power = 25
+add_stability = -0.05
+add_manpower = -2000
+"""
+
+[[focus]]
+id = "dsa_ca_what_the_committee_built"
+name = "What the Committee Built"
+desc = "A drill hall, a radio station and a great many fences. The mills are short of hands, the neighbors are arming, and the committee has started to look for enemies in its own ranks."
+icon = "GFX_goal_generic_construct_military"
+x = 9
+y = 4
+requires = ["dsa_ca_everyone_is_registered"]
+filters = ["POLITICAL", "INDUSTRY"]
+ai = 1
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+}
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_ca_the_councils"
+name = "The On-to-Ottawa Men Come Home"
+desc = "The men who rode the boxcars toward Ottawa in 1935 were stopped at Regina. They came home knowing how to organize a camp, a kitchen and a march."
+icon = "GFX_goal_generic_war_with_comintern"
+x = 13
+y = 1
+requires = ["dsa_ca_the_suspension"]
+exclusive = ["dsa_ca_the_house_sits", "dsa_ca_the_emergency_act", "dsa_ca_a_leader_and_a_movement"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = communism communism > 0.10 }
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = communism }
+modifier = { factor = 3 communism > 0.30 }
+"""
+reward = """
+add_popularity = { ideology = communism popularity = 0.15 }
+add_war_support = 0.03
+"""
+
+[[focus]]
+id = "dsa_ca_the_halls_govern"
+name = "The Halls Govern"
+desc = "The legislature is still there, and people still visit it. The decisions are made at the union hall, by show of hands, usually after midnight."
+icon = "GFX_focus_generic_communist"
+x = 13
+y = 2
+requires = ["dsa_ca_the_councils"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = communism communism > 0.30 }
+"""
+ai = 1
+reward = """
+set_politics = { ruling_party = communism elections_allowed = no }
+dsa_promote_real_leader = yes
+add_ideas = dsa_ca_workers_councils_spirit
+"""
+
+[[focus]]
+id = "dsa_ca_open_the_company_books"
+name = "Open the Company Books"
+desc = "The mines, mills and packing houses go on running. Their accounts are pinned to the notice board, and several managers have taken early retirement in the south."
+icon = "GFX_focus_generic_communist_industry"
+x = 13
+y = 3
+requires = ["dsa_ca_the_halls_govern"]
+filters = ["POLITICAL", "INDUSTRY"]
+ai = 1
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_stability = -0.02
+"""
+
+[[focus]]
+id = "dsa_ca_a_ballot_in_every_hall"
+name = "A Ballot in Every Hall"
+desc = "Delegates can be recalled, the count is public, and the Party can lose. Some comrades think this is a mistake. They are outvoted."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 13
+y = 4
+requires = ["dsa_ca_open_the_company_books"]
+filters = ["POLITICAL"]
+ai = 1
+reward = """
+add_stability = 0.08
+dsa_ca_strengthen_relief = yes
+"""
+
+[[focus]]
+id = "dsa_ca_the_provincial_books"
+name = "Open the Provincial Books"
+desc = "The treasurer has asked for the ministers to be seated before he begins. The debt is larger than the revenue, and the interest is larger than the schools."
+icon = "GFX_goal_generic_trade"
+x = 21
+y = 0
+cost = 5
+filters = ["INDUSTRY"]
+ai = 20
+reward = """
+add_political_power = 25
+add_cic = 200
+"""
+
+[[focus]]
+id = "dsa_ca_pay_the_bondholders"
+name = "Pay the Bondholders"
+desc = "Every coupon met on the day, whatever has to be cut to meet it. London and Montreal notice, and so do the teachers."
+icon = "GFX_focus_generic_currency_reforms"
+x = 19
+y = 1
+requires = ["dsa_ca_the_provincial_books"]
+exclusive = ["dsa_ca_stop_the_coupons"]
+filters = ["INDUSTRY"]
+ai = 3
+reward = """
+add_ideas = dsa_balanced_books_spirit
+add_stability = -0.02
+"""
+
+[[focus]]
+id = "dsa_ca_stop_the_coupons"
+name = "Stop the Coupons"
+desc = "A coupon is a promise to a man in London. A pay packet is a promise to a man down the road. We can keep one of them this year. Nobody will lend to us again for some time."
+icon = "GFX_focus_generic_devaluation"
+x = 23
+y = 1
+requires = ["dsa_ca_the_provincial_books"]
+exclusive = ["dsa_ca_pay_the_bondholders"]
+filters = ["INDUSTRY"]
+ai = 2
+reward = """
+add_ideas = dsa_ca_defaulted_spirit
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_ca_wages_paid_in_money"
+name = "Wages Paid in Money"
+desc = "Public works at the going rate, paid in cash on Friday. It is the most popular thing any government here has done in years."
+icon = "GFX_focus_generic_self_management"
+x = 21
+y = 2
+requires_any = ["dsa_ca_pay_the_bondholders", "dsa_ca_stop_the_coupons"]
+filters = ["INDUSTRY"]
+ai = 20
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+dsa_ca_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_ca_the_primary_producer"
+name = "The Primary Producer"
+desc = "Most people here grow, catch, cut or dig something and sell it at a price set somewhere else. Lend them enough to reach the next season."
+icon = "GFX_focus_generic_agricultural_subsidies"
+x = 17
+y = 3
+requires = ["dsa_ca_wages_paid_in_money"]
+filters = ["INDUSTRY"]
+ai = 3
+reward = """
+add_stability = 0.03
+dsa_ca_strengthen_primary = yes
+"""
+
+[[focus]]
+id = "dsa_ca_a_marketing_board"
+name = "A Marketing Board"
+desc = "One seller for everybody, so that the buyers can no longer play one shed off against the next."
+icon = "GFX_focus_generic_coffee"
+x = 17
+y = 4
+requires = ["dsa_ca_the_primary_producer"]
+filters = ["INDUSTRY"]
+ai = 3
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+dsa_ca_strengthen_primary = yes
+"""
+
+[[focus]]
+id = "dsa_ca_roads_and_rails"
+name = "Roads and Rails"
+desc = "Most of the province is a long way from the rest of it. Gravel the roads, and keep the branch lines the railways want to close."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 21
+y = 3
+requires = ["dsa_ca_wages_paid_in_money"]
+filters = ["INDUSTRY"]
+ai = 3
+reward = """
+every_owned_state = {
+	limit = { is_controlled_by = ROOT infrastructure < 4 }
+	add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+}
+dsa_ca_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_ca_the_power_line"
+name = "The Power Line"
+desc = "The rivers fall a long way before they reach the sea. A line of poles brings some of that to the mill towns and, eventually, to the farms."
+icon = "GFX_goal_generic_construct_civ_factory"
+x = 21
+y = 4
+requires = ["dsa_ca_roads_and_rails"]
+filters = ["INDUSTRY"]
+ai = 4
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_ca_branch_plants"
+name = "The Branch Plants"
+desc = "American firms built plants here to get behind the tariff. Their head offices are in countries that no longer agree with one another, and the plants still work."
+icon = "GFX_goal_generic_construction2"
+x = 25
+y = 3
+requires = ["dsa_ca_wages_paid_in_money"]
+filters = ["INDUSTRY"]
+ai = 3
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_ca_a_provincial_arsenal"
+name = "A Provincial Arsenal"
+desc = "Canada made shells by the million in the last war. The gauges are in a crate at the back of somebody's shed."
+icon = "GFX_goal_generic_construct_mil_factory"
+x = 25
+y = 4
+requires = ["dsa_ca_branch_plants"]
+filters = ["INDUSTRY"]
+ai = 4
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_ca_the_university_laboratory"
+name = "The University Laboratory"
+desc = "Insulin came out of a borrowed room in Toronto in 1921. Give our own people a room, and a door that locks."
+icon = "GFX_goal_generic_scientific_exchange"
+x = 19
+y = 5
+requires = ["dsa_ca_the_power_line"]
+filters = ["RESEARCH"]
+ai = 5
+reward = """
+add_research_slot = 1
+"""
+
+[[focus]]
+id = "dsa_ca_the_second_shift"
+name = "The Second Shift"
+desc = "The plants that reopened on short time now run two shifts, and the bunkhouses have sheets."
+icon = "GFX_goal_generic_construction2"
+x = 23
+y = 5
+requires = ["dsa_ca_the_power_line"]
+filters = ["INDUSTRY"]
+ai = 3
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_tech_bonus = { name = dsa_ca_the_second_shift bonus = 0.5 uses = 1 category = industry }
+"""
+
+[[focus]]
+id = "dsa_ca_tools_of_our_own"
+name = "Tools of Our Own"
+desc = "Lathes, gauges, pumps and presses, made here rather than ordered from a country that may not exist next year."
+icon = "GFX_goal_generic_construct_mil_factory"
+x = 27
+y = 5
+requires = ["dsa_ca_a_provincial_arsenal"]
+filters = ["INDUSTRY"]
+ai = 3
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+}
+add_tech_bonus = { name = dsa_ca_tools_of_our_own bonus = 0.5 uses = 1 category = construction_tech }
+"""
+
+[[focus]]
+id = "dsa_ca_the_military_district"
+name = "The Military District"
+desc = "The Non-Permanent Active Militia trains on weekday evenings and buys some of its own boots. The district commander still reports to Ottawa. He also lives here."
+icon = "GFX_focus_BRA_national_guard"
+x = 34
+y = 0
+cost = 5
+filters = ["ARMY_XP"]
+ai = 10
+reward = """
+army_experience = 10
+dsa_ca_strengthen_militia = yes
+"""
+
+[[focus]]
+id = "dsa_ca_the_old_battalions"
+name = "The Old Battalions"
+desc = "Every town has a cenotaph and men who will not talk about Vimy. Some of them will teach, if they are asked properly."
+icon = "GFX_goal_generic_allies_build_infantry"
+x = 32
+y = 1
+requires = ["dsa_ca_the_military_district"]
+exclusive = ["dsa_ca_a_militia_of_specialists"]
+filters = ["ARMY_XP"]
+ai = 2
+reward = """
+army_experience = 15
+add_manpower = 3000
+dsa_ca_strengthen_militia = yes
+"""
+
+[[focus]]
+id = "dsa_ca_a_militia_of_specialists"
+name = "A Militia of Specialists"
+desc = "We will never have many soldiers. Let each of them know how to do something difficult."
+icon = "GFX_focus_generic_advanced_military_studies"
+x = 36
+y = 1
+requires = ["dsa_ca_the_military_district"]
+exclusive = ["dsa_ca_the_old_battalions"]
+filters = ["ARMY_XP"]
+ai = 2
+reward = """
+army_experience = 25
+dsa_ca_strengthen_camps = yes
+"""
+
+[[focus]]
+id = "dsa_ca_lee_enfields"
+name = "Lee-Enfields and Lewis Guns"
+desc = "The rifles are from 1916 and in good order. It is the ammunition that is from 1916 as well that worries people."
+icon = "GFX_goal_generic_small_arms"
+x = 32
+y = 2
+requires_any = ["dsa_ca_the_old_battalions", "dsa_ca_a_militia_of_specialists"]
+filters = ["RESEARCH"]
+ai = 3
+reward = """
+add_tech_bonus = { name = dsa_ca_lee_enfields bonus = 1.0 uses = 1 category = infantry_weapons }
+"""
+
+[[focus]]
+id = "dsa_ca_the_gunners"
+name = "The Gunners"
+desc = "McNaughton of McGill made the Canadian Corps' guns the best on the Western Front, by treating them as a problem in physics."
+icon = "GFX_goal_generic_army_artillery"
+x = 32
+y = 3
+requires = ["dsa_ca_lee_enfields"]
+filters = ["RESEARCH"]
+ai = 2
+reward = """
+add_tech_bonus = { name = dsa_ca_the_gunners bonus = 1.0 uses = 1 category = artillery }
+"""
+
+[[focus]]
+id = "dsa_ca_trucks_and_tracks"
+name = "Trucks and Bad Roads"
+desc = "A militia this small has to be in the right place, and the right place is usually three hundred miles away."
+icon = "GFX_goal_generic_army_motorized"
+x = 36
+y = 2
+requires_any = ["dsa_ca_the_old_battalions", "dsa_ca_a_militia_of_specialists"]
+filters = ["RESEARCH"]
+ai = 2
+reward = """
+add_tech_bonus = { name = dsa_ca_trucks_and_tracks bonus = 1.0 uses = 1 category = motorized_equipment }
+"""
+
+[[focus]]
+id = "dsa_ca_a_provincial_police"
+name = "A Provincial Police"
+desc = "The Mounted Police belong to Ottawa. If they are called home, somebody has to answer the telephone."
+icon = "GFX_goal_generic_position_armies"
+x = 36
+y = 3
+requires = ["dsa_ca_trucks_and_tracks"]
+filters = ["POLITICAL"]
+ai = 2
+reward = """
+add_ideas = dsa_ca_provincial_police_spirit
+"""
+
+[[focus]]
+id = "dsa_ca_the_bush_pilots"
+name = "The Bush Pilots"
+desc = "Men who land on lakes in a snowstorm to deliver mail would make useful airmen. They would also like to be paid."
+icon = "GFX_goal_generic_air_fighter"
+x = 38
+y = 3
+requires = ["dsa_ca_trucks_and_tracks"]
+filters = ["RESEARCH"]
+ai = 2
+reward = """
+air_experience = 25
+add_tech_bonus = { name = dsa_ca_the_bush_pilots bonus = 1.0 uses = 1 category = light_fighter }
+"""
+
+[[focus]]
+id = "dsa_ca_winter_training"
+name = "Winter Training"
+desc = "Everybody here knows how to be cold. Write down how it is done and teach it."
+icon = "GFX_focus_generic_defensive_reorganization"
+x = 34
+y = 4
+requires_any = ["dsa_ca_the_gunners", "dsa_ca_a_provincial_police"]
+filters = ["ARMY_XP"]
+ai = 3
+reward = """
+army_experience = 25
+dsa_ca_strengthen_camps = yes
+"""
+
+[[focus]]
+id = "dsa_ca_works_on_the_line"
+name = "Works on the Line"
+desc = "The longest undefended border in the world was undefended because there was one country on the other side of it."
+icon = "GFX_goal_generic_fortify_city"
+x = 32
+y = 5
+requires = ["dsa_ca_winter_training"]
+filters = ["ARMY_XP"]
+ai = 2
+reward = """
+random_owned_controlled_state = {
+	limit = { any_neighbor_state = { owner = { dsa_is_state_nation = yes } } }
+	add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_border = yes } }
+}
+dsa_ca_strengthen_militia = yes
+"""
+
+[[focus]]
+id = "dsa_ca_a_staff_of_our_own"
+name = "A Staff of Our Own"
+desc = "A room with maps in it, and officers who have thought about what they would do before they are asked."
+icon = "GFX_goal_generic_military_deal"
+x = 36
+y = 5
+requires = ["dsa_ca_winter_training"]
+filters = ["ARMY_XP"]
+ai = 3
+reward = """
+army_experience = 25
+add_command_power = 25
+add_tech_bonus = { name = dsa_ca_a_staff_of_our_own bonus = 0.5 uses = 1 category = land_doctrine }
+"""
+
+[[focus]]
+id = "dsa_ca_the_ottawa_question"
+name = "The Ottawa Question"
+desc = "Confederation is suspended, not dead. Sooner or later every province has to decide whether to mend it, live beside it, or leave."
+icon = "GFX_focus_generic_conference"
+x = 47
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+allow_branch = "NOT = { tag = NFL }"
+ai = 8
+reward = """
+add_political_power = 25
+dsa_ca_raise_standing = yes
+"""
+
+[[focus]]
+id = "dsa_ca_telegrams_to_every_premier"
+name = "Telegrams to Every Premier"
+desc = "Nine premiers, nine complaints, and one telegraph bill. It turns out that most of the complaints are the same."
+icon = "GFX_focus_generic_commission"
+x = 44
+y = 1
+requires = ["dsa_ca_the_ottawa_question"]
+exclusive = ["dsa_ca_our_own_affairs"]
+filters = ["POLITICAL"]
+available = """
+is_subject_of = CAN
+"""
+ai_raw = """
+base = 3
+modifier = { factor = 0.3 has_country_flag = dsa_ca_walked_out }
+modifier = { factor = 2 has_government = democratic }
+"""
+reward = """
+dsa_ca_raise_standing = yes
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_ca_a_seat_at_the_table"
+name = "A Seat at the Table"
+desc = "The province goes to Ottawa with its own draft in its own briefcase, and does not mean to come home with somebody else's."
+icon = "GFX_goal_generic_major_alliance"
+x = 44
+y = 2
+requires = ["dsa_ca_telegrams_to_every_premier"]
+filters = ["POLITICAL"]
+available = """
+is_subject_of = CAN
+"""
+ai = 5
+reward = """
+add_stability = 0.05
+dsa_ca_raise_standing = yes
+custom_effect_tooltip = dsa_ca_tt_terms_easier
+hidden_effect = { set_country_flag = dsa_ca_at_the_table }
+"""
+
+[[focus]]
+id = "dsa_ca_defend_the_dominion"
+name = "Defend the Dominion"
+desc = "If Confederation is worth keeping, it is worth a regiment."
+icon = "GFX_goal_generic_allies_build_infantry"
+x = 44
+y = 3
+requires = ["dsa_ca_a_seat_at_the_table"]
+filters = ["POLITICAL", "ARMY_XP"]
+available = """
+is_subject_of = CAN
+"""
+ai = 2
+reward = """
+army_experience = 20
+add_war_support = 0.05
+dsa_ca_strengthen_militia = yes
+"""
+
+[[focus]]
+id = "dsa_ca_our_own_affairs"
+name = "Our Own Affairs"
+desc = "Stop asking. Collect the taxes that can be collected here, answer the letters that matter, and let Ottawa find out how much it was really doing."
+icon = "GFX_focus_generic_self_management"
+x = 50
+y = 1
+requires = ["dsa_ca_the_ottawa_question"]
+exclusive = ["dsa_ca_telegrams_to_every_premier"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 2
+modifier = { factor = 2 NOT = { has_government = democratic } }
+modifier = { factor = 3 has_country_flag = dsa_ca_walked_out }
+"""
+reward = """
+add_political_power = 50
+dsa_ca_lower_standing = yes
+"""
+
+[[focus]]
+id = "dsa_ca_a_province_apart"
+name = "A Province Apart"
+desc = "The customs shed has been repainted. Whether this is a province with ambitions or a country with manners is left, for the moment, to the reader."
+icon = "GFX_focus_generic_annex_country_2"
+x = 50
+y = 2
+requires = ["dsa_ca_our_own_affairs"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_stability = 0.05
+custom_effect_tooltip = dsa_ca_tt_vote_easier
+hidden_effect = { set_country_flag = dsa_ca_ready_to_leave }
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_ca_friends_across_the_line"
+name = "Friends Across the Line"
+desc = "There are more people within a day's drive on the American side than in the whole of the province. Some of their governments would like to talk."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 50
+y = 3
+requires = ["dsa_ca_a_province_apart"]
+filters = ["POLITICAL"]
+ai = 2
+reward = """
+add_ideas = dsa_ca_trade_across_the_line_spirit
+every_neighbor_country = {
+	limit = { dsa_is_state_nation = yes }
+	add_opinion_modifier = { target = ROOT modifier = dsa_ca_good_neighbor }
+}
+"""
+
+[[focus]]
+id = "dsa_ca_the_crown_and_the_province"
+name = "The Crown and the Province"
+desc = "The King is King of this province whatever becomes of Ottawa. London would rather not discuss it, which means that it can be discussed."
+icon = "GFX_focus_generic_british_trade"
+x = 47
+y = 4
+requires_any = ["dsa_ca_defend_the_dominion", "dsa_ca_friends_across_the_line"]
+filters = ["POLITICAL"]
+ai = 2
+reward = """
+add_political_power = 75
+if = { limit = { country_exists = ENG } ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_ca_loyal_to_the_crown } } }
+"""
+

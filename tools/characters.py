@@ -83,7 +83,7 @@ def build(c) -> None:
     for stem, data in load_dir("characters"):
         tag = stem
         where = f"data/characters/{stem}.toml"
-        if tag not in c.nations:
+        if tag not in c.countries:
             c.errors.append(f"{where}: {tag} is not a generated nation")
             continue
         blocks, recruits = [], []
@@ -123,7 +123,7 @@ def build(c) -> None:
                     if ideo not in ideologies:
                         c.errors.append(f"{where}: {cid} ideology '{ideo}' is not a sub-ideology")
                     else:
-                        if ch.get("recruit", True) and ideologies[ideo] == c.nations[tag].get("ruling_party"):
+                        if ch.get("recruit", True) and ideologies[ideo] == c.countries[tag].get("ruling_party"):
                             c.character_leader.add(tag)
                         if not (DATA / "focus" / f"{tag}.toml").exists():
                             promote.setdefault(tag, {}).setdefault(ideologies[ideo], (cid, later))

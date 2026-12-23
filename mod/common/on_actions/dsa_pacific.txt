@@ -4,6 +4,11 @@ on_actions = {
 	on_startup = {
 		effect = {
 			FED = { dsa_find_voices = yes }
+			CAN = { set_variable = { dsa_ca_gold = 180.5 } set_variable = { dsa_ca_signed_count = 0 } }
+			every_country = {
+				limit = { dsa_ca_founding_province = yes }
+				set_variable = { dsa_ca_standing = 50 }
+			}
 			if = { limit = { country_exists = JAP } JAP = { country_event = { id = dsa_pacific.1 days = 5 } } }
 			if = { limit = { country_exists = PHI } PHI = { country_event = { id = dsa_pacific.20 days = 4 } } }
 			if = { limit = { country_exists = CHI } CHI = { country_event = { id = dsa_pacific.40 days = 7 } } }
@@ -22,6 +27,31 @@ on_actions = {
 	}
 	on_monthly = {
 		effect = {
+			if = {
+				limit = { OR = { original_tag = ONT original_tag = QUE original_tag = ABA original_tag = SKW original_tag = MNB original_tag = BCL original_tag = NVS original_tag = NBR original_tag = PEI } }
+			dsa_find_voices = yes
+			if = {
+				limit = { is_subject_of = CAN NOT = { has_country_flag = dsa_ca_signed } }
+				subtract_from_variable = { dsa_ca_standing = 1 }
+				clamp_variable = { var = dsa_ca_standing min = 0 max = 100 }
+			}
+			}
+			if = {
+				limit = { original_tag = CAN }
+			dsa_find_voices = yes
+			# Ontario pays over half of Ottawa's income tax, so its remittance is what fills the vault.
+			if = {
+				limit = { ONT = { is_subject_of = CAN } }
+				add_to_variable = { dsa_ca_gold = 2 }
+			}
+			else = { subtract_from_variable = { dsa_ca_gold = 3 } }
+			clamp_variable = { var = dsa_ca_gold min = 0 max = 400 }
+			set_variable = { dsa_ca_signed_count = 0 }
+			every_subject_country = {
+				limit = { has_country_flag = dsa_ca_signed }
+				CAN = { add_to_variable = { dsa_ca_signed_count = 1 } }
+			}
+			}
 			if = {
 				limit = { original_tag = JAP }
 			dsa_find_voices = yes

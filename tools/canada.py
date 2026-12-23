@@ -88,11 +88,11 @@ def federal_militia(text: str, keep: int, home: int, where: str) -> str:
     return "".join(out) + text[i:]
 
 
-def build(game, emit, prefix: str, state_text: dict, pending_states: dict, flag_art, name_list_body) -> None:
+def build(game, emit, prefix: str, state_text: dict, pending_states: dict, flag_art, name_list_body, content) -> None:
     table = load()
     nations, ottawa = table["nations"], table["ottawa"]
     vanilla = set((DATA / "vanilla_tags.txt").read_text(encoding="utf-8").split())
-    tags, names, loc = [], [], []
+    tags, names, loc, loc_words = [], [], [], []
     ours = lambda overlord: [t for t, n in nations.items() if n["overlord"] == overlord]  # noqa: E731
 
     for tag, n in nations.items():
@@ -117,13 +117,16 @@ def build(game, emit, prefix: str, state_text: dict, pending_states: dict, flag_
         emit(f"history/units/{tag}_1936.txt", militia(n))
         emit(f"history/countries/{tag} - {file}.txt", (
             f"capital = {n['capital']}\n\n" + (f'oob = "{tag}_1936"\n\n' if n["militia"] else "")
+            + (f"add_ideas = {{ {' '.join(content.start_ideas[tag])} }}\n\n" if content.start_ideas.get(tag) else "")
             + f"set_research_slots = {n['research_slots']}\nset_stability = {n['stability']}\n"
             f"set_war_support = {n['war_support']}\nset_convoys = {n['convoys']}\n\n"
             "set_technology = {\n" + "".join(f"\t{t} = 1\n" for t in n["technologies"]) + "}\n\n"
             f"set_politics = {{\n\truling_party = {n['ruling_party']}\n\tlast_election = \"{n['last_election']}\"\n"
             f"\telection_frequency = {n['election_frequency']}\n\telections_allowed = {'yes' if n['elections_allowed'] else 'no'}\n}}\n\n"
             "set_popularities = {\n" + "".join(f"\t{k} = {v}\n" for k, v in n["popularities"].items()) + "}\n\n"
-            f'create_country_leader = {{\n\tname = "{n["leader"]}"\n\tdesc = ""\n\tideology = {n["leader_ideology"]}\n\ttraits = {{ }}\n}}\n'
+            + ("" if tag in content.character_leader else
+               f'create_country_leader = {{\n\tname = "{n["leader"]}"\n\tdesc = ""\n\tideology = {n["leader_ideology"]}\n\ttraits = {{ }}\n}}\n')
+            + "".join(line + "\n" for line in content.character_history.get(tag, []))
             + n["history_script"]))
         for ideo in IDEOLOGIES:
             full = n["names"][ideo]
@@ -152,6 +155,21 @@ def build(game, emit, prefix: str, state_text: dict, pending_states: dict, flag_
     loc += [f' {PROVINCE}: "Province"',
             f' {PROVINCE}_desc: "A province of Canada. It governs itself at home, while Ottawa decides war and peace."']
     emit(f"localisation/english/replace/{prefix}_canada_l_english.yml", "l_english:\n" + "\n".join(loc) + "\n", bom=True)
+
+    # Words for text that American states, provinces and foreign countries share (data/ideas/disputes.toml).
+    words = {"GetDsaTroops": ("Guard", "Militia", "Troops"), "GetDsaTheTroops": ("the Guard", "the militia", "the army"),
+             "GetDsaTheHead": ("the governor", "the premier", "the government")}
+    out = []
+    for name, (state, province, other) in words.items():
+        stem = f"{prefix}_word_{name[6:].lower()}"
+        out.append(f"defined_text = {{\n\tname = {name}\n"
+                   f"\ttext = {{\n\t\ttrigger = {{ {prefix}_is_province = yes }}\n\t\tlocalization_key = {stem}_province\n\t}}\n"
+                   f"\ttext = {{\n\t\ttrigger = {{ {prefix}_is_state_nation = yes }}\n\t\tlocalization_key = {stem}_state\n\t}}\n"
+                   f"\ttext = {{\n\t\tlocalization_key = {stem}_other\n\t}}\n}}\n")
+        content_words = {"state": state, "province": province, "other": other}
+        loc_words += [f' {stem}_{k}: "{v}"' for k, v in content_words.items()]
+    emit(f"common/scripted_localisation/{prefix}_words.txt", "\n".join(out))
+    emit(f"localisation/english/{prefix}_words_l_english.yml", "l_english:\n" + "\n".join(loc_words) + "\n", bom=True)
 
     # ------------------------------------------------------------ Canada and Britain ----
     src = next((game / "history" / "countries").glob("CAN - *.txt"))

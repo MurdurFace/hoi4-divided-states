@@ -1,6 +1,6 @@
 """Spirits that grow in steps, so that a focus can leave something lasting without adding another icon.
 
-Each ladder in LADDERS is a run of spirits from data/ideas/shared.toml. Its effect gives a country the first one, or
+Each ladder in LADDERS is a run of spirits from data/ideas/shared.toml or canada.toml. Its effect gives a country the first one, or
 swaps the one it holds for the next; at the top it pays `full` instead. Any focus, event or decision may call it:
 
   dsa_strengthen_government   political power, +5% a step
@@ -11,6 +11,9 @@ swaps the one it holds for the next; at the top it pays `full` instead. Any focu
   dsa_strengthen_farms        fewer consumer goods factories
   dsa_strengthen_order        stability, and quieter occupied regions
   dsa_strengthen_standing     relations and trade with other states
+
+The Canadian provinces have dsa_ca_strengthen_government, _militia (manpower), _camps (training), _relief, _works and _primary
+(farms, fish and forests), with spirits written for them in data/ideas/canada.toml.
 
 For a story that moves people more than the state, dsa_push_<movement> and dsa_calm_<movement> raise or lower a movement of
 data/movements.toml by PUSH.
@@ -34,6 +37,13 @@ LADDERS = {
     "strengthen_farms": ("farm_support", "add_stability = 0.03"),
     "strengthen_order": ("state_police", "add_stability = 0.03"),
     "strengthen_standing": ("state_envoys", "add_political_power = 25"),
+    # The Canadian provinces' own, from data/ideas/canada.toml.
+    "ca_strengthen_government": ("ca_government", "add_political_power = 25"),
+    "ca_strengthen_militia": ("ca_militia", "add_manpower = 1000"),
+    "ca_strengthen_camps": ("ca_camps", "army_experience = 10"),
+    "ca_strengthen_relief": ("ca_relief", "add_stability = 0.03"),
+    "ca_strengthen_works": ("ca_works", "add_political_power = 25"),
+    "ca_strengthen_primary": ("ca_primary", "add_stability = 0.03"),
 }
 
 

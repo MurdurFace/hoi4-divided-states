@@ -1,6 +1,7 @@
 """How countries outside America react to its collapse (docs/design/world.md), from data/world/*.toml.
 
-One file for each region. Its events and spirits are ordinary ones (data/events, data/ideas); this builds the rest:
+One file for each region, and one for each Canadian province whose own rule needs decisions. A `tag` below may also be a
+list of tags, or "PROVINCES" for the Canadian provinces and Newfoundland. Its events and spirits are ordinary ones (data/events, data/ideas); this builds the rest:
   [[category]]  id, tag, name, desc, icon                 a decision category only that country sees
   [[decision]]  category, id, name, desc, icon, cost, effect, ai (the body of ai_will_do); optional visible,
                 available, cooldown (days) or once = true
@@ -44,6 +45,13 @@ def hold_the_south(c) -> None:
         if not listed or not plans or "focus_factors" in src.read_text(encoding="utf-8-sig", errors="replace"):
             c.errors.append(f"tools/pacific.py: {name} has changed in the base game; check hold_the_south")
         c.emit(f"common/ai_strategy_plans/{name}", "# The base game's file, changed by tools/pacific.py (hold_the_south). Do not edit.\n\n" + text)
+
+
+def country(tag: str | list[str], prefix: str) -> str:
+    """The trigger for the country, or countries, an entry belongs to."""
+    if tag == "PROVINCES":
+        return f"{prefix}_is_province = yes"
+    return f"original_tag = {tag}" if isinstance(tag, str) else "OR = { " + " ".join(f"original_tag = {t}" for t in tag) + " }"
 
 
 def build(c) -> None:
@@ -96,8 +104,8 @@ def build(c) -> None:
         name = f"data/world/{path.name}"
         tag_of = {}
         for k in data.get("category", []):
-            tag_of[k["id"]] = k["tag"]
-            cats.append(f"{k['id']} = {{\n\ticon = {k['icon']}\n\tallowed = {{ original_tag = {k['tag']} }}\n}}\n")
+            tag_of[k["id"]] = country(k["tag"], p)
+            cats.append(f"{k['id']} = {{\n\ticon = {k['icon']}\n\tallowed = {{ {tag_of[k['id']]} }}\n}}\n")
             c.loc += [f' {k["id"]}: "{k["name"]}"', f' {k["id"]}_desc: "{k["desc"]}"']
         for cat in tag_of:
             out = [f"{cat} = {{"]
@@ -105,7 +113,7 @@ def build(c) -> None:
                 where = f"{name}: {d['id']}"
                 if f"GFX_decision_{d['icon']}" not in c.refs.gfx:
                     c.errors.append(f"{where}: icon {d['icon']} does not exist")
-                out += [f"\t{d['id']} = {{", f"\t\ticon = {d['icon']}", f"\t\tallowed = {{ original_tag = {tag_of[cat]} }}"]
+                out += [f"\t{d['id']} = {{", f"\t\ticon = {d['icon']}", f"\t\tallowed = {{ {tag_of[cat]} }}"]
                 for key in ("visible", "available"):
                     if d.get(key):
                         out += [f"\t\t{key} = {{", put(d[key], 3, f"{where} {key}"), "\t\t}"]
@@ -124,10 +132,10 @@ def build(c) -> None:
                 c.errors.append(f"{name}: {d['id']} has unknown category {d['category']}")
         for s in data.get("strategy", []):
             does = "\n".join("\tai_strategy = { type = %s %svalue = %s }" % (t, f'id = "{who}" ' if who else "", v) for t, who, v in s["does"])
-            ai.append(f"{s['id']} = {{\n\tallowed = {{ original_tag = {s['tag']} }}\n\tenable = {{\n{put(s['when'], 2, s['id'])}\n\t}}\n"
+            ai.append(f"{s['id']} = {{\n\tallowed = {{ {country(s['tag'], p)} }}\n\tenable = {{\n{put(s['when'], 2, s['id'])}\n\t}}\n"
                       f"\tabort_when_not_enabled = yes\n{does}\n}}\n")
         for m in data.get("monthly", []):
-            monthly.setdefault(m["tag"], []).append(put(m["effect"], 3, f"{name} monthly {m['tag']}"))
+            monthly.setdefault(country(m["tag"], p), []).append(put(m["effect"], 3, f"{name} monthly {m['tag']}"))
         for s in data.get("startup", []):
             startup.append(put(s["effect"], 3, f"{name} startup"))
         for kind, out in (("effect", effects), ("trigger", triggers)):
@@ -147,6 +155,6 @@ def build(c) -> None:
     # Each country finds the voices again before its own monthly checks, so they never depend on another one surviving.
     hooks = ["\ton_startup = {\n\t\teffect = {\n" + "\n".join(startup) + "\n\t\t}\n\t}",
              "\ton_monthly = {\n\t\teffect = {\n"
-             + "\n".join(f"\t\t\tif = {{\n\t\t\t\tlimit = {{ original_tag = {t} }}\n\t\t\t{p}_find_voices = yes\n" + "\n".join(b) + "\n\t\t\t}" for t, b in monthly.items())
+             + "\n".join(f"\t\t\tif = {{\n\t\t\t\tlimit = {{ {t} }}\n\t\t\t{p}_find_voices = yes\n" + "\n".join(b) + "\n\t\t\t}" for t, b in monthly.items())
              + "\n\t\t}\n\t}"]
     c.emit(f"common/on_actions/{p}_pacific.txt", head + "on_actions = {\n" + "\n".join(hooks) + "\n}\n")

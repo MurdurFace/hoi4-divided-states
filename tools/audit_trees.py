@@ -25,7 +25,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from check_script import parse  # noqa: E402
+from canada import load as load_canada  # noqa: E402
 from common import DATA, IDEOLOGIES, MOD  # noqa: E402
+
+PROVINCES = load_canada()["nations"]
 
 FACTORIES = {"industrial_complex", "arms_factory", "dockyard"}
 BUDGET = {1: (6, 8), 2: (7, 9), 3: (8, 10), 4: (8, 10), 5: (6, 8)}
@@ -174,7 +177,7 @@ class World:
             collect(read(folder))
 
     def focuses(self, tag: str) -> dict[str, list]:
-        tree = self.trees.get(f"dsa_{tag.lower()}_tree", self.trees["dsa_shared_tree"])
+        tree = self.trees.get(f"dsa_{tag.lower()}_tree", self.trees["dsa_canada_tree" if tag in PROVINCES else "dsa_shared_tree"])
         out = {dict(v)["id"]: v for k, v in tree if k == "focus"}
         roots = [v for k, v in tree if k == "shared_focus"]
         if roots:   # a shared root brings every focus that hangs from it
@@ -258,6 +261,8 @@ def main() -> None:
     args = ap.parse_args()
     nations = tomllib.loads((DATA / "nations.toml").read_text(encoding="utf-8"))["nations"]
     tiers = {t: n.get("tier") for t, n in tomllib.loads((DATA / "blocs.toml").read_text(encoding="utf-8"))["nations"].items()}
+    nations |= PROVINCES
+    tiers |= {t: n["tier"] for t, n in PROVINCES.items()}
     until = datetime.date(args.until, 1, 1)
     with concurrent.futures.ProcessPoolExecutor(min(8, os.cpu_count() or 1), initializer=start) as pool:
         jobs = {t: pool.submit(games_of, t, n, until, args.runs) for t, n in nations.items() if not args.tags or t in args.tags}

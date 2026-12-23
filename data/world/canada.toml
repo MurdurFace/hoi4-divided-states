@@ -1,0 +1,295 @@
+# The suspended Confederation (docs/design/canada_shared.md): what every province may ask of Ottawa, and what Ottawa may do about it.
+# Built by tools/pacific.py. Each province's own rule is in a file of its own beside this one.
+#
+# dsa_ca_standing     0 to 100, on each province: how far it and Ottawa trust each other. Starts at 50, falls by 1 a month until
+#                     the province has signed new terms. Change it with dsa_ca_raise_standing and dsa_ca_lower_standing (10 each).
+# dsa_ca_gold         on CAN: the Bank of Canada's gold in millions of dollars. 180.5 on 31 December 1935 (Ontario's dossier).
+# Flags on a province: dsa_ca_at_the_table, dsa_ca_ready_to_leave (from the shared tree), dsa_ca_signed (new terms),
+# dsa_ca_walked_out (it has left). Global: dsa_ca_new_confederation.
+# dsa_ca_leave        the province leaves Canada, its wars and the Allies. Run it in the province's scope.
+# dsa_ca_come_back    the opposite.
+
+[[startup]]
+effect = """
+CAN = { set_variable = { dsa_ca_gold = 180.5 } set_variable = { dsa_ca_signed_count = 0 } }
+every_country = {
+	limit = { dsa_ca_founding_province = yes }
+	set_variable = { dsa_ca_standing = 50 }
+}
+"""
+
+[[trigger]]
+id = "dsa_ca_founding_province"
+body = "OR = { original_tag = ONT original_tag = QUE original_tag = ABA original_tag = SKW original_tag = MNB original_tag = BCL original_tag = NVS original_tag = NBR original_tag = PEI }"
+
+[[trigger]]
+id = "dsa_ca_in_confederation"
+body = "is_subject_of = CAN"
+
+[[effect]]
+id = "dsa_ca_raise_standing"
+body = """
+custom_effect_tooltip = dsa_ca_tt_standing_up
+hidden_effect = {
+	add_to_variable = { dsa_ca_standing = 10 }
+	clamp_variable = { var = dsa_ca_standing min = 0 max = 100 }
+}
+"""
+
+[[effect]]
+id = "dsa_ca_lower_standing"
+body = """
+custom_effect_tooltip = dsa_ca_tt_standing_down
+hidden_effect = {
+	subtract_from_variable = { dsa_ca_standing = 10 }
+	clamp_variable = { var = dsa_ca_standing min = 0 max = 100 }
+}
+"""
+
+[[effect]]
+id = "dsa_ca_leave"
+body = """
+if = {
+	limit = { is_subject_of = CAN }
+	CAN = { set_autonomy = { target = PREV autonomy_state = autonomy_free } }
+}
+if = { limit = { is_in_faction = yes } leave_faction = yes }
+set_country_flag = dsa_ca_walked_out
+clr_country_flag = dsa_ca_signed
+if = { limit = { has_idea = dsa_ca_suspended_spirit } remove_ideas = dsa_ca_suspended_spirit }
+if = { limit = { has_idea = dsa_ca_new_terms_spirit } remove_ideas = dsa_ca_new_terms_spirit }
+if = { limit = { has_idea = dsa_ca_new_confederation_spirit } remove_ideas = dsa_ca_new_confederation_spirit }
+if = { limit = { has_idea = dsa_ca_ottawa_loan_spirit } remove_ideas = dsa_ca_ottawa_loan_spirit }
+add_timed_idea = { idea = dsa_ca_on_our_own_spirit days = 730 }
+CAN = { country_event = { id = dsa_confederation.8 days = 1 } }
+every_other_country = {
+	limit = { dsa_ca_founding_province = yes is_subject_of = CAN }
+	country_event = { id = dsa_confederation.9 days = 2 }
+}
+"""
+
+[[effect]]
+id = "dsa_ca_come_back"
+body = """
+CAN = { set_autonomy = { target = PREV autonomy_state = autonomy_dsa_province } }
+if = {
+	limit = { is_in_faction = no ENG = { is_faction_leader = yes } CAN = { is_in_faction_with = ENG } }
+	ENG = { add_to_faction = PREV }
+}
+clr_country_flag = dsa_ca_walked_out
+clr_country_flag = dsa_ca_ready_to_leave
+if = { limit = { has_idea = dsa_ca_cut_off_spirit } remove_ideas = dsa_ca_cut_off_spirit }
+if = { limit = { has_idea = dsa_ca_on_our_own_spirit } remove_ideas = dsa_ca_on_our_own_spirit }
+set_country_flag = dsa_ca_signed
+set_variable = { dsa_ca_standing = 60 }
+add_ideas = dsa_ca_new_terms_spirit
+"""
+
+[[opinion]]
+id = "dsa_ca_good_neighbor"
+name = "Good neighbors across the line"
+value = 25
+
+[[opinion]]
+id = "dsa_ca_loyal_to_the_crown"
+name = "Loyal to the Crown"
+value = 30
+
+[[opinion]]
+id = "dsa_ca_held_us_up"
+name = "Paid our wages when nobody else would"
+value = 25
+
+[[opinion]]
+id = "dsa_ca_left_us"
+name = "Walked out of Confederation"
+value = -30
+
+[[monthly]]
+tag = ["ONT", "QUE", "ABA", "SKW", "MNB", "BCL", "NVS", "NBR", "PEI"]
+effect = """
+if = {
+	limit = { is_subject_of = CAN NOT = { has_country_flag = dsa_ca_signed } }
+	subtract_from_variable = { dsa_ca_standing = 1 }
+	clamp_variable = { var = dsa_ca_standing min = 0 max = 100 }
+}
+"""
+
+[[monthly]]
+tag = "CAN"
+effect = """
+# Ontario pays over half of Ottawa's income tax, so its remittance is what fills the vault.
+if = {
+	limit = { ONT = { is_subject_of = CAN } }
+	add_to_variable = { dsa_ca_gold = 2 }
+}
+else = { subtract_from_variable = { dsa_ca_gold = 3 } }
+clamp_variable = { var = dsa_ca_gold min = 0 max = 400 }
+set_variable = { dsa_ca_signed_count = 0 }
+every_subject_country = {
+	limit = { has_country_flag = dsa_ca_signed }
+	CAN = { add_to_variable = { dsa_ca_signed_count = 1 } }
+}
+"""
+
+# ---------------------------------------------------------------- a province's side ----
+
+[[category]]
+id = "dsa_ca_confederation_category"
+tag = ["ONT", "QUE", "ABA", "SKW", "MNB", "BCL", "NVS", "NBR", "PEI"]
+name = "The Suspended Confederation"
+desc = "The terms of 1867 are suspended, and nobody has written new ones. Our standing with Ottawa is §Y[?dsa_ca_standing|0]§! out of 100, and falls a little every month that nothing is settled. The Bank of Canada holds §Y$[?CAN.dsa_ca_gold|0] million§! in gold. We can ask for some of it, sign new terms, or put the question of leaving to the people."
+icon = "GFX_decision_category_generic_independence"
+
+[[decision]]
+category = "dsa_ca_confederation_category"
+id = "dsa_ca_ask_for_a_loan"
+name = "Ask Ottawa for a Loan"
+desc = "The province cannot meet its wages this winter. The Bank of Canada can, if the Prime Minister asks it to. He will want something in return, or he will want to be seen not asking for it."
+icon = "generic_fundraising"
+cost = 25
+cooldown = 365
+visible = "is_subject_of = CAN"
+available = "CAN = { check_variable = { dsa_ca_gold > 15 } }"
+effect = "CAN = { country_event = { id = dsa_confederation.1 days = 5 } }"
+ai = """
+base = 5
+modifier = { factor = 0 has_idea = dsa_ca_ottawa_loan_spirit }
+modifier = { factor = 0 has_country_flag = dsa_ca_ready_to_leave }
+"""
+
+[[decision]]
+category = "dsa_ca_confederation_category"
+id = "dsa_ca_ask_for_new_terms"
+name = "Ask for New Terms"
+desc = "Resources, taxes, the debt and who pays for relief: put the province's draft on the table and ask Ottawa to sign it. It will be readier to if it trusts us."
+icon = "generic_political_address"
+cost = 75
+cooldown = 180
+visible = "is_subject_of = CAN NOT = { has_country_flag = dsa_ca_signed }"
+available = "date > 1936.4.1 check_variable = { dsa_ca_standing > 39 }"
+effect = "CAN = { country_event = { id = dsa_confederation.4 days = 7 } }"
+ai = """
+base = 5
+modifier = { factor = 3 has_country_flag = dsa_ca_at_the_table }
+modifier = { factor = 0 has_country_flag = dsa_ca_ready_to_leave }
+"""
+
+[[decision]]
+category = "dsa_ca_confederation_category"
+id = "dsa_ca_vote_on_leaving"
+name = "A Vote on Leaving"
+desc = "One question, one day, and every polling station open until eight. Leaving Confederation means leaving Canada's wars and Canada's friends as well."
+icon = "generic_independence"
+cost = 100
+cooldown = 730
+visible = "is_subject_of = CAN date > 1936.10.1"
+available = """
+OR = {
+	check_variable = { dsa_ca_standing < 40 }
+	has_country_flag = dsa_ca_ready_to_leave
+	NOT = { has_government = democratic }
+}
+has_capitulated = no
+"""
+effect = """
+if = { limit = { NOT = { has_country_flag = dsa_ca_ready_to_leave } } add_stability = -0.05 }
+country_event = { id = dsa_confederation.7 days = 40 }
+"""
+ai = """
+base = 0
+modifier = { add = 4 has_country_flag = dsa_ca_ready_to_leave }
+modifier = { add = 4 check_variable = { dsa_ca_standing < 20 } NOT = { has_country_flag = dsa_ca_at_the_table } }
+modifier = { add = 2 has_government = communism }
+modifier = { add = 2 has_government = fascism }
+modifier = { factor = 0 has_country_flag = dsa_ca_signed }
+modifier = { factor = 0 date < 1937.3.1 }
+modifier = { factor = 0 surrender_progress > 0.05 }
+"""
+
+[[decision]]
+category = "dsa_ca_confederation_category"
+id = "dsa_ca_return_to_confederation"
+name = "Go Back to Confederation"
+desc = "We left, we managed, and we could still go back. Ottawa would have to agree, and we would want it in writing."
+icon = "generic_form_nation"
+cost = 50
+cooldown = 365
+visible = "has_country_flag = dsa_ca_walked_out is_subject = no"
+available = "has_war = no country_exists = CAN CAN = { has_capitulated = no }"
+effect = "CAN = { country_event = { id = dsa_confederation.12 days = 5 } }"
+ai = """
+base = 0
+modifier = { add = 3 has_government = democratic has_global_flag = dsa_ca_new_confederation }
+modifier = { add = 3 has_government = democratic is_in_faction = no has_stability < 0.35 }
+"""
+
+# ------------------------------------------------------------------- Ottawa's side ----
+
+[[category]]
+id = "dsa_ca_ottawa_category"
+tag = "CAN"
+name = "Holding Confederation Together"
+desc = "The federal government has the ministries, the Mounted Police, the Crown and a railway hotel with a good view of the river. It has very little of Canada. The Bank holds §Y$[?dsa_ca_gold|0] million§! in gold, which Ontario's remittance tops up, and §Y[?dsa_ca_signed_count|0]§! provinces have signed new terms. With five, a new Confederation can be proclaimed."
+icon = "GFX_decision_category_generic_political_actions"
+
+[[decision]]
+category = "dsa_ca_ottawa_category"
+id = "dsa_ca_dominion_provincial_conference"
+name = "A Dominion-Provincial Conference"
+desc = "The premiers met here in December 1935 and agreed on very little. Pay their train fares and try again."
+icon = "generic_political_discourse"
+cost = 75
+cooldown = 365
+available = "check_variable = { dsa_ca_gold > 10 } any_subject_country = { dsa_ca_founding_province = yes }"
+effect = """
+subtract_from_variable = { dsa_ca_gold = 10 }
+every_subject_country = {
+	limit = { dsa_ca_founding_province = yes }
+	dsa_ca_raise_standing = yes
+}
+"""
+ai = "base = 10"
+
+[[decision]]
+category = "dsa_ca_ottawa_category"
+id = "dsa_ca_wheat_and_wages"
+name = "Send the Gold Where It Is Needed"
+desc = "Do not wait to be asked. Find the province that trusts us least and pay its relief bill until spring."
+icon = "generic_welfare"
+cost = 50
+cooldown = 180
+available = "check_variable = { dsa_ca_gold > 25 } any_subject_country = { dsa_ca_founding_province = yes check_variable = { dsa_ca_standing < 45 } }"
+effect = """
+subtract_from_variable = { dsa_ca_gold = 15 }
+random_subject_country = {
+	limit = { dsa_ca_founding_province = yes check_variable = { dsa_ca_standing < 45 } }
+	dsa_ca_raise_standing = yes
+	add_timed_idea = { idea = dsa_ca_ottawa_loan_spirit days = 365 }
+	add_opinion_modifier = { target = CAN modifier = dsa_ca_held_us_up }
+}
+"""
+ai = "base = 6"
+
+[[decision]]
+category = "dsa_ca_ottawa_category"
+id = "dsa_ca_proclaim_the_new_confederation"
+name = "Proclaim the New Confederation"
+desc = "Five provinces have signed for themselves. Put their terms into one act, invite whoever has left to read it, and ask the King to say it aloud."
+icon = "generic_form_nation"
+cost = 100
+once = true
+available = "check_variable = { dsa_ca_signed_count > 4 }"
+effect = """
+set_global_flag = dsa_ca_new_confederation
+add_ideas = dsa_ca_new_confederation_spirit
+every_subject_country = {
+	limit = { has_country_flag = dsa_ca_signed }
+	add_ideas = dsa_ca_new_confederation_spirit
+}
+every_country = {
+	limit = { dsa_ca_founding_province = yes }
+	country_event = { id = dsa_confederation.10 days = 2 }
+}
+"""
+ai = "base = 50"
