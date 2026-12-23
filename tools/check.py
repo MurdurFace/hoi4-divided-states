@@ -191,6 +191,20 @@ def check_late_promotions() -> None:
                         f"{m.group(1)}_arrives = yes before it")
 
 
+def check_portraits() -> None:
+    """Every portrait of ours that a leader names has a sprite, and the sprite has its picture."""
+    gfx = (MOD / "interface" / "dsa_portraits.gfx").read_text(encoding="utf-8-sig")
+    sprites = dict(re.findall(r'name = "(GFX_portrait_dsa_\w+)"\s+texturefile = "([^"]+)"', gfx))
+    for name, texture in sprites.items():
+        if not (MOD / texture).exists():
+            err(f"portrait {name}: {texture} is missing")
+    for folder in ("common/characters", "history/countries"):
+        for f in sorted((MOD / folder).glob("*.txt")):
+            for name in sorted(set(re.findall(r"GFX_portrait_dsa_\w+", f.read_text(encoding="utf-8-sig")))):
+                if name not in sprites:
+                    err(f"{f.relative_to(MOD)}: {name} is not in interface/dsa_portraits.gfx")
+
+
 def check_shared_standard() -> None:
     """The shared-tree standard's hard requirements (docs/roadmap.md), from tools/audit_shared.py: every state on the
     shared tree keeps its dossier, two to four starting spirits, an agenda, three to six dated historical events, and
@@ -209,6 +223,7 @@ def main() -> None:
     check_provinces()
     check_byte_order_marks()
     check_late_promotions()
+    check_portraits()
     check_shared_standard()
     check_nations(check_localisation())
     if errors:

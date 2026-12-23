@@ -18,6 +18,7 @@ Finish a game you have running before you update: the map has changed.
 - Alberta, Saskatchewan and Manitoba can form a Prairie Union, if each agrees.
 - First Nations and Métis organizations bring demands over treaties, land and hunting. Grant them, refuse them, suppress them, or
   send them to Ottawa.
+- 33 of the Canadian leaders have portraits from period photographs.
 - The American states still have their border disputes with Canada.
 - The mod now also changes Canada's map and history, so it will clash with other mods that do.
 

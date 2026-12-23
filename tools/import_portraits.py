@@ -6,6 +6,8 @@ Usage:
   python tools/import_portraits.py               download the chosen files and convert them
   (needs Pillow: pip install pillow)
 
+[people] in data/portraits.toml holds the photographs of leaders named in data/characters: TAG_name = { name, file }.
+
 Only public-domain files on Wikimedia Commons are accepted. Writes assets/portraits/TAG.tga (156x210, the
 game's leader portrait size) and assets/portraits/SOURCES.md. The generator turns these into portrait sprites.
 """
@@ -81,15 +83,20 @@ def is_public_domain(licence: str) -> bool:
     return "public domain" in l or l.startswith("pd") or l in ("cc0", "no restrictions")
 
 
-def crop_portrait(img: Image.Image, zoom: float = 1.0, centre_x: float = 0.5) -> Image.Image:
+def crop_portrait(img: Image.Image, zoom: float = 1.0, centre_x: float = 0.5, top: float = 0.03) -> Image.Image:
     """Crop to the game's 156:210 shape, biased towards the top of the photo where the face usually is.
-    zoom below 1 keeps only that fraction of the photo first (for full-length shots); centre_x moves it sideways."""
-    img = ImageOps.exif_transpose(img).convert("RGB")
+    zoom below 1 keeps only that fraction of the photo first (for full-length shots); centre_x moves it sideways and
+    top is where it starts from the top."""
+    img = ImageOps.exif_transpose(img)
+    if img.mode.startswith("I"):             # 16-bit grey scans, which convert() would turn white
+        img = img.convert("I").point(lambda v: v / 257).convert("L")
+    img = img.convert("RGB")
     w, h = img.size
     if zoom < 1:
         zw, zh = int(w * zoom), int(h * zoom)
         left = min(max(int(w * centre_x - zw / 2), 0), w - zw)
-        img = img.crop((left, int(h * 0.03), left + zw, int(h * 0.03) + zh))
+        start = min(int(h * top), h - zh)
+        img = img.crop((left, start, left + zw, start + zh))
         w, h = img.size
     target = SIZE[0] / SIZE[1]
     if w / h > target:                       # too wide: crop the sides around the centre
@@ -124,8 +131,11 @@ def write_table(table: dict) -> None:
     lines += ["", "[files]"]
     lines += [f'{t} = "{v}"' for t, v in sorted(table.get("files", {}).items())]
     if table.get("zoom"):
-        lines += ["", "# [zoom] tag = [fraction of the photo to keep, horizontal centre] for full-length shots", "[zoom]"]
+        lines += ["", "# [zoom] tag = [fraction of the photo to keep, horizontal centre, top (optional)] for full-length shots", "[zoom]"]
         lines += [f"{t} = {v}" for t, v in sorted(table["zoom"].items())]
+    if table.get("people"):
+        lines += ["", "# [people] a leader in data/characters/TAG.toml: portrait = \"GFX_portrait_dsa_<key>\"", "[people]"]
+        lines += [f'{k} = {{ name = "{v["name"]}", file = "{v["file"]}" }}' for k, v in table["people"].items()]
     TABLE.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
@@ -159,6 +169,9 @@ def main() -> None:
 
     rows, missing = [], []
     files = {t: f for t, f in table["files"].items() if f and t in nations}
+    names = {t: nations[t]["leader"] for t in files}
+    for key, person in table.get("people", {}).items():      # leaders named in data/characters
+        files[key], names[key] = person["file"], person["name"]
     titles = [f"File:{f}" for f in files.values()]
     info = {}
     for i in range(0, len(titles), 40):
@@ -191,7 +204,7 @@ def main() -> None:
             time.sleep(2)
         zoom = table.get("zoom", {}).get(tag, [1.0, 0.5])
         (OUT / f"{tag}.tga").write_bytes(tga(crop_portrait(Image.open(io.BytesIO(source.read_bytes())), *zoom)))
-        rows.append(f"| {tag} | {nations[tag]['leader']} | [{fname}]({ii['descriptionurl']}) | {licence} |")
+        rows.append(f"| {tag} | {names[tag]} | [{fname}]({ii['descriptionurl']}) | {licence} |")
     (OUT / "SOURCES.md").write_text(
         "# Portrait sources\n\nDownloaded from Wikimedia Commons by tools/import_portraits.py. Public domain only.\n\n"
         "| Tag | Leader | File | Licence |\n| --- | --- | --- | --- |\n" + "\n".join(sorted(rows)) + "\n",

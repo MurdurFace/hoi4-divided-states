@@ -4,9 +4,17 @@ Downloaded from Wikimedia Commons by tools/import_portraits.py. Public domain on
 
 | Tag | Leader | File | Licence |
 | --- | --- | --- | --- |
+| ABA_aberhart | William Aberhart | [W aberhart.jpg](https://commons.wikimedia.org/wiki/File:W_aberhart.jpg) | Public domain |
+| ABA_duggan | David Milwyn Duggan | [David Milwyn Duggan.JPG](https://commons.wikimedia.org/wiki/File:David_Milwyn_Duggan.JPG) | Public domain |
+| ABA_irvine | William Irvine | [William Irvine Canada.jpg](https://commons.wikimedia.org/wiki/File:William_Irvine_Canada.jpg) | Public domain |
+| ABA_manning | Ernest Manning | [Ernest Manning.jpg](https://commons.wikimedia.org/wiki/File:Ernest_Manning.jpg) | Public domain |
 | ALA | Bibb Graves | [Bibb Graves.jpg](https://commons.wikimedia.org/wiki/File:Bibb_Graves.jpg) | Public domain |
 | ARK | J. Marion Futrell | [Junius Marion Futrell.jpg](https://commons.wikimedia.org/wiki/File:Junius_Marion_Futrell.jpg) | Public domain |
 | ARZ | B. B. Moeur | [Benjamin Baker Moeur (Arizona Governor).jpg](https://commons.wikimedia.org/wiki/File:Benjamin_Baker_Moeur_(Arizona_Governor).jpg) | Public domain |
+| BCL_connell | Robert Connell | [Rev. Robert Connell 1936.jpg](https://commons.wikimedia.org/wiki/File:Rev._Robert_Connell_1936.jpg) | Public domain |
+| BCL_evans | Arthur 'Slim' Evans | [Slim Evans.jpg](https://commons.wikimedia.org/wiki/File:Slim_Evans.jpg) | Public domain |
+| BCL_hart | John Hart | [Canadian politician John Hart.png](https://commons.wikimedia.org/wiki/File:Canadian_politician_John_Hart.png) | Public domain |
+| BCL_pattullo | Duff Pattullo | [Thomas Dufferin Pattullo (cropped).jpg](https://commons.wikimedia.org/wiki/File:Thomas_Dufferin_Pattullo_(cropped).jpg) | Public domain |
 | CAL | Frank F. Merriam | [Frank F. Merriam, 1924.jpg](https://commons.wikimedia.org/wiki/File:Frank_F._Merriam,_1924.jpg) | Public domain |
 | CLR | Edwin C. Johnson | [Edwin Johnson.jpg](https://commons.wikimedia.org/wiki/File:Edwin_Johnson.jpg) | Public domain |
 | DEL | C. Douglass Buck | [C. Douglass Buck.jpg](https://commons.wikimedia.org/wiki/File:C._Douglass_Buck.jpg) | Public domain |
@@ -22,26 +30,51 @@ Downloaded from Wikimedia Commons by tools/import_portraits.py. Public domain on
 | MAS | James Michael Curley | [CURLEY, J.M. HONORABLE LCCN2016858342 (a).tif](https://commons.wikimedia.org/wiki/File:CURLEY,_J.M._HONORABLE_LCCN2016858342_(a).tif) | Public domain |
 | MCH | Frank D. Fitzgerald | [Frank D. Fitzgerald.jpg](https://commons.wikimedia.org/wiki/File:Frank_D._Fitzgerald.jpg) | Public domain |
 | MIN | Floyd B. Olson | [Floyd Olson (cropped) Edit.jpg](https://commons.wikimedia.org/wiki/File:Floyd_Olson_(cropped)_Edit.jpg) | Public domain |
+| MNB_bracken | John Bracken | [John Bracken circa 1941.jpg](https://commons.wikimedia.org/wiki/File:John_Bracken_circa_1941.jpg) | Public domain |
+| MNB_farmer | Seymour J. Farmer | [Seymour James Farmer 1932-1936.jpg](https://commons.wikimedia.org/wiki/File:Seymour_James_Farmer_1932-1936.jpg) | Public domain |
+| MNB_garson | Stuart Garson | [Stuart Garson.jpg](https://commons.wikimedia.org/wiki/File:Stuart_Garson.jpg) | Public domain |
+| MNB_litterick | James Litterick | [James Litterick.jpg](https://commons.wikimedia.org/wiki/File:James_Litterick.jpg) | Public domain |
 | MNE | Louis J. Brann | [Louis J. Brann (Maine Governor) 2.jpg](https://commons.wikimedia.org/wiki/File:Louis_J._Brann_(Maine_Governor)_2.jpg) | Public domain |
 | MRY | Harry W. Nice | [Harry Whinna Nice, photo portrait head and shoulders.jpg](https://commons.wikimedia.org/wiki/File:Harry_Whinna_Nice,_photo_portrait_head_and_shoulders.jpg) | Public domain |
 | MSO | Guy B. Park | [Guy Brasfield Park 1933.jpg](https://commons.wikimedia.org/wiki/File:Guy_Brasfield_Park_1933.jpg) | Public domain |
 | MSP | Mike Conner | [Governor Martin S. Conner, Jan. 19, 1932 to Jan. 21, 1936 (14123298914).jpg](https://commons.wikimedia.org/wiki/File:Governor_Martin_S._Conner,_Jan._19,_1932_to_Jan._21,_1936_(14123298914).jpg) | No restrictions |
 | MTA | W. Elmer Holt | [W. Elmer Holt (Montana governor).jpg](https://commons.wikimedia.org/wiki/File:W._Elmer_Holt_(Montana_governor).jpg) | Public domain |
+| NBR_dysart | Allison Dysart | [Allison Dysart newspaper1938.png](https://commons.wikimedia.org/wiki/File:Allison_Dysart_newspaper1938.png) | Public domain |
+| NBR_mcnair | John B. McNair | [John B. McNair 1944 newspaper.png](https://commons.wikimedia.org/wiki/File:John_B._McNair_1944_newspaper.png) | Public domain |
 | NCA | J. C. B. Ehringhaus | [JohnEhringhaus.jpg](https://commons.wikimedia.org/wiki/File:JohnEhringhaus.jpg) | Public domain |
 | NDK | Walter Welford | [Walter Welford 1935 Edit.jpg](https://commons.wikimedia.org/wiki/File:Walter_Welford_1935_Edit.jpg) | Public domain |
 | NEB | Roy L. Cochran | [Gov. Roy L. Cochran.jpg](https://commons.wikimedia.org/wiki/File:Gov._Roy_L._Cochran.jpg) | Public domain |
 | NEV | Richard Kirman | [Richard Kirman Sr. (Nevada Governor).jpg](https://commons.wikimedia.org/wiki/File:Richard_Kirman_Sr._(Nevada_Governor).jpg) | Public domain |
+| NFL_anderson | Sir David Murray Anderson | [David Murray Anderson.jpg](https://commons.wikimedia.org/wiki/File:David_Murray_Anderson.jpg) | Public domain |
+| NFL_squires | Sir Richard Squires | [Sir Richard Squires LOC npcc.05059 (cropped).jpg](https://commons.wikimedia.org/wiki/File:Sir_Richard_Squires_LOC_npcc.05059_(cropped).jpg) | Public domain |
+| NFL_walwyn | Sir Humphrey Walwyn | [Humphrey T. Walwyn.jpg](https://commons.wikimedia.org/wiki/File:Humphrey_T._Walwyn.jpg) | Public domain |
 | NHA | H. Styles Bridges | [Styles Bridges (1939).jpg](https://commons.wikimedia.org/wiki/File:Styles_Bridges_(1939).jpg) | Public domain |
 | NJE | Harold G. Hoffman | [Harold G. Hoffman (New Jersey Governor).jpg](https://commons.wikimedia.org/wiki/File:Harold_G._Hoffman_(New_Jersey_Governor).jpg) | Public domain |
 | NMX | Clyde Tingley | [Clyde Tingley.png](https://commons.wikimedia.org/wiki/File:Clyde_Tingley.png) | Public domain |
+| NVS_harrington | Gordon S. Harrington | [Gordon Sidney Harrington.jpg](https://commons.wikimedia.org/wiki/File:Gordon_Sidney_Harrington.jpg) | Public domain |
+| NVS_macdonald | Angus L. Macdonald | [Angus L Macdonald portrait.jpg](https://commons.wikimedia.org/wiki/File:Angus_L_Macdonald_portrait.jpg) | Public domain |
+| NVS_mclachlan | J. B. McLachlan | [James Bryson (J.B.) McLachlan.png](https://commons.wikimedia.org/wiki/File:James_Bryson_(J.B.)_McLachlan.png) | Public domain |
 | NYK | Herbert H. Lehman | [Herbert Lehman (D-NY) (cropped).jpg](https://commons.wikimedia.org/wiki/File:Herbert_Lehman_(D-NY)_(cropped).jpg) | Public domain |
 | OHI | Martin L. Davey | [MartinDavey.jpg](https://commons.wikimedia.org/wiki/File:MartinDavey.jpg) | Public domain |
 | OKL | E. W. Marland | [E. W. Marland Solomon Trompetter Portrait circa 1927 Edit.jpg](https://commons.wikimedia.org/wiki/File:E._W._Marland_Solomon_Trompetter_Portrait_circa_1927_Edit.jpg) | Public domain |
+| ONT_drew | George Drew | [GeorgeDrew.jpg](https://commons.wikimedia.org/wiki/File:GeorgeDrew.jpg) | Public domain |
+| ONT_hepburn | Mitchell Hepburn | [Mitchell Hepburn1.jpg](https://commons.wikimedia.org/wiki/File:Mitchell_Hepburn1.jpg) | Public domain |
+| ONT_nixon | Harry Nixon | [Harry Nixon MLA.jpg](https://commons.wikimedia.org/wiki/File:Harry_Nixon_MLA.jpg) | Public domain |
 | ORE | Charles H. Martin | [Charles Henry Martin, 9-14-23 LCCN2016847949 (cropped).jpg](https://commons.wikimedia.org/wiki/File:Charles_Henry_Martin,_9-14-23_LCCN2016847949_(cropped).jpg) | Public domain |
+| PEI_campbell | Thane A. Campbell | [Thane Campbell.jpg](https://commons.wikimedia.org/wiki/File:Thane_Campbell.jpg) | Public domain |
+| PEI_lea | Walter M. Lea | [Walter Maxfield Lea.jpg](https://commons.wikimedia.org/wiki/File:Walter_Maxfield_Lea.jpg) | Public domain |
+| PEI_macmillan | W. J. P. MacMillan | [William Macmillan.jpg](https://commons.wikimedia.org/wiki/File:William_Macmillan.jpg) | Public domain |
 | PEN | George H. Earle III | [EARLE, GEORGE H. GOVERNOR LCCN2016862736 Trim.jpg](https://commons.wikimedia.org/wiki/File:EARLE,_GEORGE_H._GOVERNOR_LCCN2016862736_Trim.jpg) | Public domain |
+| QUE_duplessis | Maurice Duplessis | [Maurice Duplessis, 1938.png](https://commons.wikimedia.org/wiki/File:Maurice_Duplessis,_1938.png) | Public domain |
+| QUE_godbout | Adélard Godbout | [Adélard Godbout, vers 1944.jpg](https://commons.wikimedia.org/wiki/File:Ad%C3%A9lard_Godbout,_vers_1944.jpg) | Public domain |
+| QUE_gouin | Paul Gouin | [Paul Gouin 1945.jpg](https://commons.wikimedia.org/wiki/File:Paul_Gouin_1945.jpg) | Public domain |
+| QUE_taschereau | Louis-Alexandre Taschereau | [Louis-Alexandre Taschereau - 1930 02.png](https://commons.wikimedia.org/wiki/File:Louis-Alexandre_Taschereau_-_1930_02.png) | Public domain |
 | RIS | Theodore F. Green | [Theodore Green.jpg](https://commons.wikimedia.org/wiki/File:Theodore_Green.jpg) | Public domain |
 | SCA | Olin D. Johnston | [JOHNSTON, OLIN D. GOVERNOR LCCN2016862698 (cropped).jpg](https://commons.wikimedia.org/wiki/File:JOHNSTON,_OLIN_D._GOVERNOR_LCCN2016862698_(cropped).jpg) | Public domain |
 | SDK | Tom Berry | [Tom Berry.jpg](https://commons.wikimedia.org/wiki/File:Tom_Berry.jpg) | Public domain |
+| SKW_diefenbaker | John G. Diefenbaker | [John Diefenbaker, MP (1940).jpg](https://commons.wikimedia.org/wiki/File:John_Diefenbaker,_MP_(1940).jpg) | Public domain |
+| SKW_douglas | Tommy Douglas | [Tommycropped.jpg](https://commons.wikimedia.org/wiki/File:Tommycropped.jpg) | Public domain |
+| SKW_williams | George Hara Williams | [George Hara Williams in 1944.jpg](https://commons.wikimedia.org/wiki/File:George_Hara_Williams_in_1944.jpg) | Public domain |
 | TEN | Hill McAlister | [Hill McAlister.jpg](https://commons.wikimedia.org/wiki/File:Hill_McAlister.jpg) | Public domain |
 | TEX | James V. Allred | [James V. Allred, 1934.jpg](https://commons.wikimedia.org/wiki/File:James_V._Allred,_1934.jpg) | Public domain |
 | UTA | Henry H. Blood | [Henry H. Blood.jpg](https://commons.wikimedia.org/wiki/File:Henry_H._Blood.jpg) | Public domain |

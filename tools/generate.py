@@ -303,6 +303,11 @@ def main() -> None:
             n["portrait"] = f"GFX_portrait_{prefix}_{tag}"
             sprites.append(f'\tspriteType = {{\n\t\tname = "{n["portrait"]}"\n'
                            f'\t\ttexturefile = "gfx/leaders/{prefix}/{tag}.tga"\n\t}}')
+    # The other leaders' photographs, TAG_name.tga, which data/characters/TAG.toml names itself.
+    for photo in sorted((ROOT / "assets" / "portraits").glob("???_*.tga")):
+        emit(f"gfx/leaders/{prefix}/{photo.name}", photo.read_bytes())
+        sprites.append(f'\tspriteType = {{\n\t\tname = "GFX_portrait_{prefix}_{photo.stem}"\n'
+                       f'\t\ttexturefile = "gfx/leaders/{prefix}/{photo.name}"\n\t}}')
     if sprites:
         emit(f"interface/{prefix}_portraits.gfx", "spriteTypes = {\n" + "\n".join(sprites) + "\n}\n")
 

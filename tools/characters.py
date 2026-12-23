@@ -103,6 +103,9 @@ def build(c) -> None:
             if pic:
                 if pic not in c.refs.gfx and not pic.startswith(f"GFX_portrait_{c.prefix}_"):
                     c.errors.append(f"{where}: {cid} portrait {pic} does not exist")
+                photo = pic.removeprefix(f"GFX_portrait_{c.prefix}_")
+                if pic != photo and "_" in photo and not (DATA.parent / "assets" / "portraits" / f"{photo}.tga").exists():
+                    c.errors.append(f"{where}: {cid} has no photograph assets/portraits/{photo}.tga")
                 small = ch.get("portrait_small", pic)
                 lines += ["\t\tportraits = {", f"\t\t\tcivilian = {{ large = {pic} small = {small} }}",
                           f"\t\t\tarmy = {{ large = {pic} small = {small} }}", "\t\t}"]
