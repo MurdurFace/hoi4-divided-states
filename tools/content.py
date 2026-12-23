@@ -132,6 +132,9 @@ class Content:
         self.game, self.emit, self.prefix = game, emit, prefix
         self.nations = nations          # tag -> merged nation table (only generated nations)
         self.state_text = state_text    # state id -> (file name, bytes)
+        import canada
+        self.provinces = canada.load()["nations"]   # tag -> its table: the Canadian provinces and Newfoundland
+        self.countries = nations | self.provinces   # every country whose content is written in data/
         self.refs = GameRefs(game)
         self.blocs = load(DATA / "blocs.toml") if (DATA / "blocs.toml").exists() else {"blocs": {}, "nations": {}}
         self.errors: list[str] = []
@@ -152,7 +155,7 @@ class Content:
 
     def derived_traits(self, tag: str) -> set[str]:
         traits = set()
-        for sid in self.nations[tag]["states"]:
+        for sid in self.countries[tag]["states"]:
             text = self.state_text[sid][1].decode("latin-1")
             text = re.sub(r"#[^\n]*", "", text)
             for r in RESOURCES:
@@ -211,6 +214,10 @@ class Content:
         trig(f"{self.prefix}_at_war_abroad", f"any_enemy_country = {{ NOT = {{ {self.prefix}_is_state_nation = yes }} "
              + " ".join(f"NOT = {{ tag = {t} }}" for t in rebels) + " }")
         own_tree = {d["tree"]["tag"] for _, d in self.focus_trees()[1]}
+        # The provinces are not state nations: the American leagues, movements and wars over disputes do not reach them.
+        trig(f"{self.prefix}_is_province", "OR = { " + " ".join(f"original_tag = {t}" for t in self.provinces) + " }")
+        trig(f"{self.prefix}_uses_province_tree", "OR = { " + " ".join(
+            f"tag = {t}" for t in self.provinces if t not in own_tree) + " }" if set(self.provinces) - own_tree else "always = no")
         trig(f"{self.prefix}_uses_shared_tree", tag_or(t for t in valid if t not in own_tree))
         for tier in range(1, 6):
             trig(f"{self.prefix}_tier_{tier}", tag_or(t for t in valid if members[t].get("tier") == tier))
@@ -279,7 +286,7 @@ class Content:
                 self.known_ideas.add(iid)
                 self.idea_meta[iid] = {"file": stem, **idea}
                 for tag in idea.get("start_for", []):
-                    if tag not in self.nations:
+                    if tag not in self.countries:
                         self.errors.append(f"data/ideas/{stem}.toml: {iid} starts for {tag}, which is not a generated nation")
                     self.start_ideas.setdefault(tag, []).append(iid)
                 for fid in idea.get("removed_by", []):
@@ -362,14 +369,15 @@ class Content:
 
     # ------------------------------------------------------------- focus trees ----
 
-    def focus_trees(self) -> tuple[tuple[str, dict] | None, list[tuple[str, dict]]]:
-        """The shared tree (data/focus/shared.toml) and the state trees (any file whose [tree] names a tag)."""
-        shared, states = None, []
+    def focus_trees(self) -> tuple[list[tuple[str, dict]], list[tuple[str, dict]]]:
+        """The shared trees (data/focus/shared.toml for the states, canada.toml for the provinces) and the trees of one
+        country (any file whose [tree] names a tag)."""
+        shared, states = [], []
         for stem, data in load_dir("focus"):
             if data["tree"].get("tag"):
                 states.append((stem, data))
             else:
-                shared = (stem, data)
+                shared.append((stem, data))
         return shared, states
 
     def check_focuses(self, where: str, focuses: list[dict], known: dict[str, dict]) -> dict[str, set[str]]:
@@ -550,16 +558,19 @@ class Content:
         """The shared tree is written as shared focuses (the game's own way of using one branch in several trees),
         and its focus tree pulls in their roots. A state tree pulls in the shared roots it keeps, moved aside by an
         offset if asked, hides the shared focuses it replaces, and adds its own (docs/design/TEX_tree.md section 5)."""
-        shared_file, state_files = self.focus_trees()
-        if not shared_file:
+        shared_files, state_files = self.focus_trees()
+        if not shared_files:
             self.errors.append("data/focus: no shared tree")
             return
-        stem, data = shared_file
-        where = f"data/focus/{stem}.toml"
-        shared = data.get("focus", [])
-        sbyid = {f["id"]: f for f in shared}
-        sexcl = self.check_focuses(where, shared, sbyid)
-        roots = [f["id"] for f in shared if not f.get("requires") and not f.get("requires_any")]
+        sbyid, sexcl, home = {}, {}, {}   # home: focus id -> the shared file it is in
+        for stem, data in shared_files:
+            where = f"data/focus/{stem}.toml"
+            for fid in {f["id"] for f in data["focus"]} & set(sbyid):
+                self.errors.append(f"{where}: {fid} is also in another shared tree")
+            sbyid |= {f["id"]: f for f in data["focus"]}
+            sexcl |= self.check_focuses(where, data["focus"], {f["id"]: f for f in data["focus"]})
+            home |= {f["id"]: stem for f in data["focus"]}
+        roots = [fid for fid, f in sbyid.items() if not f.get("requires") and not f.get("requires_any")]
 
         memo: dict[str, set[str]] = {}
 
@@ -570,14 +581,16 @@ class Content:
                 memo[fid] = {fid} if not ps else set().union(*(ancestors_roots(p) for p in ps if p in sbyid))
             return memo[fid]
         root_of = {}
-        for f in shared:
+        for f in sbyid.values():
+            where = f"data/focus/{home[f['id']]}.toml"
             rs = ancestors_roots(f["id"])
             if len(rs) != 1:
                 self.errors.append(f"{where}: {f['id']} descends from {len(rs)} roots; a shared branch must have one")
             else:
                 root_of[f["id"]] = next(iter(rs))
         subtree = {r: [fid for fid, rr in root_of.items() if rr == r] for r in roots}
-        self.check_positions(where, [(f["id"], f["x"], f["y"]) for f in shared])
+        for stem, data in shared_files:
+            self.check_positions(f"data/focus/{stem}.toml", [(f["id"], f["x"], f["y"]) for f in data["focus"]])
 
         # What each state tree does to the shared focuses.
         hidden_by: dict[str, list[str]] = {}
@@ -588,7 +601,7 @@ class Content:
             swhere = f"data/focus/{sstem}.toml"
             tree = sdata["tree"]
             tag = tree["tag"]
-            if tag not in self.nations:
+            if tag not in self.countries:
                 self.errors.append(f"{swhere}: tree for {tag}, which is not a generated nation")
             include = sdata.get("include", [])
             for inc in include:
@@ -610,27 +623,34 @@ class Content:
                         offsets.setdefault(fid, []).append((tag, x - sbyid[fid]["x"], y - sbyid[fid]["y"]))
             state_trees.append((sstem, sdata, swhere))
 
-        # The shared focuses, then the shared tree.
-        out = [f"# Generated by tools/content.py from {where}: the shared focuses, used by the shared tree and by",
-               "# state trees. Do not edit.", ""]
+        # The shared focuses, then the shared trees.
         growth = self.growth_focuses(sbyid, sexcl)
-        for f in shared:
-            branch = f.get("allow_branch", "")
-            if f["id"] in hidden_by:
-                branch = (branch.strip() + "\n" if branch.strip() else "") + \
-                    "NOT = { " + " ".join(f"tag = {t}" for t in sorted(hidden_by[f["id"]])) + " }"
-            self.focus_branch[f["id"]] = f.get("allow_branch", "")
-            own_tree = f"NOT = {{ {self.prefix}_uses_shared_tree = yes }} NOT = {{ tag = FED }}"
-            lean = (growth[f["id"]], own_tree) if f["id"] in growth else \
-                (LEAGUE_FACTOR, f"{self.prefix}_is_bloc_leader = yes is_in_faction = no {own_tree}") if f["id"] in LEAGUE else None
-            out += self.focus_block(f, sexcl[f["id"]], "shared_focus", 0, branch, offsets.get(f["id"], []), lean)
-        self.emit(f"common/national_focus/{self.prefix}_00_shared_focuses.txt", "\n".join(out) + "\n")
-        tree = data["tree"]
-        lines = self.tree_header(tree, tree["assign"]) + [f"\tshared_focus = {r}" for r in roots] + ["}"]
-        self.emit(f"common/national_focus/{self.prefix}_{stem}.txt", "\n".join(lines) + "\n")
-        for k, v in data.get("loc", {}).items():
-            self.loc.append(f' {k}: "{v}"')
-        self.tree_of = {t: set(sbyid) for t in self.nations}
+        self.tree_of = {}
+        for stem, data in shared_files:
+            canadian = stem != "shared"
+            out = [f"# Generated by tools/content.py from data/focus/{stem}.toml: the shared focuses, used by the shared tree",
+                   "# and by single countries' trees. Do not edit.", ""]
+            plain = f"{self.prefix}_uses_province_tree" if canadian else f"{self.prefix}_uses_shared_tree"
+            for f in data["focus"]:
+                branch = f.get("allow_branch", "")
+                if f["id"] in hidden_by:
+                    branch = (branch.strip() + "\n" if branch.strip() else "") + \
+                        "NOT = { " + " ".join(f"tag = {t}" for t in sorted(hidden_by[f["id"]])) + " }"
+                self.focus_branch[f["id"]] = f.get("allow_branch", "")
+                own_tree = f"NOT = {{ {plain} = yes }}" + ("" if canadian else " NOT = { tag = FED }")
+                lean = (growth[f["id"]], own_tree) if f["id"] in growth else \
+                    (LEAGUE_FACTOR, f"{self.prefix}_is_bloc_leader = yes is_in_faction = no {own_tree}") if f["id"] in LEAGUE else None
+                out += self.focus_block(f, sexcl[f["id"]], "shared_focus", 0, branch, offsets.get(f["id"], []), lean)
+            part = f"{stem}_" if canadian else ""
+            self.emit(f"common/national_focus/{self.prefix}_00_{part}shared_focuses.txt", "\n".join(out) + "\n")
+            tree = data["tree"]
+            own_roots = [r for r in roots if home[r] == stem]
+            lines = self.tree_header(tree, tree["assign"]) + [f"\tshared_focus = {r}" for r in own_roots] + ["}"]
+            self.emit(f"common/national_focus/{self.prefix}_{stem}.txt", "\n".join(lines) + "\n")
+            for k, v in data.get("loc", {}).items():
+                self.loc.append(f' {k}: "{v}"')
+            for t in self.provinces if canadian else self.nations:
+                self.tree_of[t] = {f["id"] for f in data["focus"]}
 
         # The state trees.
         for sstem, sdata, swhere in state_trees:
@@ -690,7 +710,7 @@ class Content:
     def check_starting_spirits(self) -> None:
         """Every negative starting spirit needs a way out (docs/standards.md section 6): a focus that removes it
         and that each nation starting with it can actually see."""
-        trait_sets = {t: self.traits(t) for t in self.nations if t in self.blocs["nations"]}
+        trait_sets = {t: self.traits(t) for t in self.countries if t in self.blocs["nations"] or t in self.provinces}
         members = self.blocs["nations"]
         leaders = {b["leader"] for b in self.blocs["blocs"].values()}
         for iid, meta in self.idea_meta.items():

@@ -434,7 +434,7 @@ def main() -> None:
             art = ROOT / "assets" / "flags" / sub / f"{tag}.tga"
             emit(f"gfx/flags/{sub}{tag}.tga", art.read_bytes() if art.exists() else tga(w, h, placeholder_flag(n["color"])))
 
-    canada.build(game, emit, prefix, state_text, pending_states, flag_art, name_list_body)
+    canada.build(game, emit, prefix, state_text, pending_states, flag_art, name_list_body, built)
 
     for sname, raw in pending_states.values():
         emit(f"history/states/{sname}", raw)

@@ -11,6 +11,57 @@ dsa_find_voices = {
 	else = { 371 = { controller = { if = { limit = { dsa_is_state_nation = yes } save_global_event_target_as = dsa_gulf_voice } } } }
 }
 
+dsa_ca_raise_standing = {
+	custom_effect_tooltip = dsa_ca_tt_standing_up
+	hidden_effect = {
+		add_to_variable = { dsa_ca_standing = 10 }
+		clamp_variable = { var = dsa_ca_standing min = 0 max = 100 }
+	}
+}
+
+dsa_ca_lower_standing = {
+	custom_effect_tooltip = dsa_ca_tt_standing_down
+	hidden_effect = {
+		subtract_from_variable = { dsa_ca_standing = 10 }
+		clamp_variable = { var = dsa_ca_standing min = 0 max = 100 }
+	}
+}
+
+dsa_ca_leave = {
+	if = {
+		limit = { is_subject_of = CAN }
+		CAN = { set_autonomy = { target = PREV autonomy_state = autonomy_free } }
+	}
+	if = { limit = { is_in_faction = yes } leave_faction = yes }
+	set_country_flag = dsa_ca_walked_out
+	clr_country_flag = dsa_ca_signed
+	if = { limit = { has_idea = dsa_ca_suspended_spirit } remove_ideas = dsa_ca_suspended_spirit }
+	if = { limit = { has_idea = dsa_ca_new_terms_spirit } remove_ideas = dsa_ca_new_terms_spirit }
+	if = { limit = { has_idea = dsa_ca_new_confederation_spirit } remove_ideas = dsa_ca_new_confederation_spirit }
+	if = { limit = { has_idea = dsa_ca_ottawa_loan_spirit } remove_ideas = dsa_ca_ottawa_loan_spirit }
+	add_timed_idea = { idea = dsa_ca_on_our_own_spirit days = 730 }
+	CAN = { country_event = { id = dsa_confederation.8 days = 1 } }
+	every_other_country = {
+		limit = { dsa_ca_founding_province = yes is_subject_of = CAN }
+		country_event = { id = dsa_confederation.9 days = 2 }
+	}
+}
+
+dsa_ca_come_back = {
+	CAN = { set_autonomy = { target = PREV autonomy_state = autonomy_dsa_province } }
+	if = {
+		limit = { is_in_faction = no ENG = { is_faction_leader = yes } CAN = { is_in_faction_with = ENG } }
+		ENG = { add_to_faction = PREV }
+	}
+	clr_country_flag = dsa_ca_walked_out
+	clr_country_flag = dsa_ca_ready_to_leave
+	if = { limit = { has_idea = dsa_ca_cut_off_spirit } remove_ideas = dsa_ca_cut_off_spirit }
+	if = { limit = { has_idea = dsa_ca_on_our_own_spirit } remove_ideas = dsa_ca_on_our_own_spirit }
+	set_country_flag = dsa_ca_signed
+	set_variable = { dsa_ca_standing = 60 }
+	add_ideas = dsa_ca_new_terms_spirit
+}
+
 dsa_end_pacific_oil = {
 	remove_ideas = dsa_jap_california_oil_spirit
 	clr_country_flag = dsa_oil_agreement
