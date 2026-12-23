@@ -66,7 +66,8 @@ def build(c) -> None:
                     f"\t\tOHI = {{ exists = yes has_country_flag = {p}_columbus_proclaimed }}\n\t}}\n}}\n")
 
     cats, decs, ai, opinions = [], [], [], []
-    startup, monthly = [f"\t\t\t{p}_find_voices = yes"], {}
+    # on_startup has no scope of its own, and the triggers in find_voices need one.
+    startup, monthly = [f"\t\t\tFED = {{ {p}_find_voices = yes }}"], {}
     for path in files:
         with open(path, "rb") as fh:
             data = tomllib.load(fh)
