@@ -1,0 +1,723 @@
+# The Vancouver focus tree. Design: docs/design/canada_breakaways.md, citing section 13 of docs/research/ca/british_columbia.md.
+# Region: 473 (Vancouver, province 1408). No fascist path: the dossier prefers the slot empty.
+
+[tree]
+layout = "stacked"   # placed by tools/focus_layout.py: x here only orders the focuses
+id = "dsa_vcv_tree"
+tag = "VCV"
+initial = "dsa_vcv_a_creature_of_the_province"
+
+[[include]]
+root = "dsa_ca_the_military_district"
+dx = 40
+
+[opinion]
+dsa_vcv_wheat_road = 25
+dsa_vcv_the_inlet = 15
+dsa_vcv_the_provinces_port = 25
+
+[loc]
+dsa_vcv_wheat_road = "The road for the wheat"
+dsa_vcv_the_inlet = "Trades through the free port"
+dsa_vcv_the_provinces_port = "The province and its port"
+
+# ==================== A creature of the province ==================================
+
+[[focus]]
+id = "dsa_vcv_a_creature_of_the_province"
+name = "A Creature of the Province"
+desc = "That is what the law calls a city. The mayor had told a conference of mayors that it was impossible, and then went home and proved it."
+icon = "GFX_goal_generic_national_unity"
+x = 2
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 50
+add_stability = 0.05
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_vcv_mcgeer_has_a_plan"
+name = "McGeer Has a Plan"
+desc = "Gerry McGeer has fought the railways, the bankers and the constitution, usually in the same speech. He has a plan for a free city. It is four hundred pages long, and there is a chapter on Abraham Lincoln."
+icon = "GFX_focus_generic_election"
+x = 4
+y = 1
+requires = ["dsa_vcv_a_creature_of_the_province"]
+exclusive = ["dsa_vcv_the_board_takes_the_chair", "dsa_vcv_the_waterfront_votes"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = democratic democratic > 0.20 }
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = democratic }
+modifier = { factor = 3 democratic > 0.35 }
+"""
+reward = """
+add_popularity = { ideology = democratic popularity = 0.10 }
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_vcv_a_charter_in_plain_english"
+name = "A Charter in Plain English"
+desc = "No province may tax it, suspend it or dissolve it. The mayor wrote the preamble. The council cut the preamble to one page, over his objections, which were longer."
+icon = "GFX_focus_generic_court"
+x = 6
+y = 2
+requires = ["dsa_vcv_mcgeer_has_a_plan"]
+filters = ["POLITICAL"]
+ai = 3
+reward = """
+if = {
+	limit = { NOT = { has_government = democratic } }
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+	dsa_promote_real_leader = yes
+}
+dsa_ca_strengthen_government = yes
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_vcv_the_doctors_turn"
+name = "The Doctor's Turn"
+desc = "Lyle Telford is a physician, a socialist and a voice on the radio. The voters have had some years of McGeer, and would like somebody to look at their chest."
+icon = "GFX_focus_generic_field_hostpital"
+x = 8
+y = 3
+requires = ["dsa_vcv_a_charter_in_plain_english"]
+exclusive = ["dsa_vcv_city_hall_jubilee"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 2
+reward = """
+promote_character = dsa_vcv_lyle_telford
+dsa_ca_strengthen_relief = yes
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_vcv_city_hall_jubilee"
+name = "A Fountain and a Soup Kitchen"
+desc = "In the jubilee summer of 1936 the mayor gave the city a fountain, while the relief line stood outside. He stays. The next thing he unveils is to have a roof and beds."
+icon = "GFX_focus_generic_public_works"
+x = 10
+y = 3
+requires = ["dsa_vcv_a_charter_in_plain_english"]
+exclusive = ["dsa_vcv_the_doctors_turn"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+dsa_ca_strengthen_works = yes
+add_political_power = 50
+add_stability = 0.02
+"""
+
+[[focus]]
+id = "dsa_vcv_powell_street_and_pender_street"
+name = "Powell Street and Pender Street"
+desc = "Japanese and Chinese Canadians have paid this city's taxes and been refused its vote. That was the province's rule, and we have left the province. It takes one afternoon and a rather ashamed debate."
+icon = "GFX_focus_generic_universal_suffrage"
+x = 12
+y = 4
+requires_any = ["dsa_vcv_the_doctors_turn", "dsa_vcv_city_hall_jubilee"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 5
+reward = """
+add_ideas = dsa_vcv_the_vote_on_powell_street_spirit
+"""
+
+[[focus]]
+id = "dsa_vcv_the_board_takes_the_chair"
+name = "The Board Takes the Chair"
+desc = "The Shipping Federation has always said that the port was the city. It is now asked to run the rest: schools, drains, dogs. It wonders whether the dogs could be put out to tender."
+icon = "GFX_focus_generic_industrialists"
+x = 14
+y = 1
+requires = ["dsa_vcv_a_creature_of_the_province"]
+exclusive = ["dsa_vcv_mcgeer_has_a_plan", "dsa_vcv_the_waterfront_votes"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = neutrality neutrality > 0.09 }
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = neutrality }
+modifier = { factor = 3 neutrality > 0.35 }
+"""
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.15 }
+add_cic = 150
+"""
+
+[[focus]]
+id = "dsa_vcv_government_by_tonnage"
+name = "Government by Tonnage"
+desc = "Everything is counted in tons. The hospitals reported nine hundred of these, and an inspector was sent to find out of what."
+icon = "GFX_focus_generic_commission"
+x = 16
+y = 2
+requires = ["dsa_vcv_the_board_takes_the_chair"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = neutrality neutrality > 0.28 }
+"""
+ai = 3
+reward = """
+if = {
+	limit = { NOT = { has_government = neutrality } }
+	set_politics = { ruling_party = neutrality elections_allowed = yes }
+	dsa_promote_real_leader = yes
+}
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_vcv_lunch_with_the_other_side"
+name = "Lunch With the Other Side"
+desc = "It was held at a neutral restaurant. The board had the salmon. The longshoremen had caught it."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 18
+y = 3
+requires = ["dsa_vcv_government_by_tonnage"]
+filters = ["STABILITY"]
+ai = 3
+reward = """
+add_stability = 0.06
+dsa_ca_strengthen_relief = yes
+"""
+
+[[focus]]
+id = "dsa_vcv_the_board_steps_down"
+name = "The Board Declares a Dividend"
+desc = "Order has been restored and the port is paying. The board returns the city to its shareholders, by which, it has come to understand, it means everyone."
+icon = "GFX_focus_generic_vote"
+x = 20
+y = 4
+requires = ["dsa_vcv_lunch_with_the_other_side"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+set_politics = { ruling_party = neutrality elections_allowed = yes }
+add_stability = 0.08
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_vcv_the_waterfront_votes"
+name = "The Waterfront Votes"
+desc = "In 1935 they marched to the pier and were met with tear gas. This time they have marched to City Hall, and it was unlocked."
+icon = "GFX_focus_generic_workers"
+x = 22
+y = 1
+requires = ["dsa_vcv_a_creature_of_the_province"]
+exclusive = ["dsa_vcv_mcgeer_has_a_plan", "dsa_vcv_the_board_takes_the_chair"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = communism communism > 0.20 }
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = communism }
+modifier = { factor = 3 communism > 0.35 }
+"""
+reward = """
+add_popularity = { ideology = communism popularity = 0.15 }
+add_war_support = 0.03
+"""
+
+[[focus]]
+id = "dsa_vcv_the_strike_committee_sits"
+name = "The Strike Committee Sits"
+desc = "It has a mandate, a mimeograph and the use of the mayor's bath. The bath is on a rota."
+icon = "GFX_focus_generic_worker_administration"
+x = 24
+y = 2
+requires = ["dsa_vcv_the_waterfront_votes"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = communism communism > 0.30 }
+"""
+ai = 3
+reward = """
+if = {
+	limit = { NOT = { has_government = communism } }
+	set_politics = { ruling_party = communism elections_allowed = no }
+	dsa_promote_real_leader = yes
+}
+dsa_ca_strengthen_camps = yes
+"""
+
+[[focus]]
+id = "dsa_vcv_the_elevators_and_the_docks"
+name = "The Elevators and the Docks"
+desc = "They belong to the city now. The first shipload under the new management went out a day early, to make a point, and had to come back for the captain."
+icon = "GFX_focus_generic_communist_industry"
+x = 26
+y = 3
+requires = ["dsa_vcv_the_strike_committee_sits"]
+filters = ["INDUSTRY", "POLITICAL"]
+ai = 3
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_vcv_the_museum_rule"
+name = "The Museum Rule"
+desc = "When the relief camp men took over the museum in 1935, they held it for eight hours and then gave it back. The committee has adopted this as its theory of the state. There will be an election."
+icon = "GFX_focus_generic_freedom_council"
+x = 28
+y = 4
+requires = ["dsa_vcv_the_elevators_and_the_docks"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+add_stability = 0.08
+dsa_ca_strengthen_relief = yes
+add_political_power = 50
+"""
+
+# ==================== Money and work ==============================================
+
+[[focus]]
+id = "dsa_vcv_the_bankers_come_to_city_hall"
+name = "The Bankers Come to City Hall"
+desc = "The city asked its bondholders to take less interest. They have come in person, by train, over four sets of mountains, to say no. It is raining. They have been given the good chairs, underneath the leak."
+icon = "GFX_focus_generic_currency_reforms"
+x = 30
+y = 0
+cost = 5
+filters = ["INDUSTRY"]
+ai = 20
+reward = """
+add_cic = 300
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_vcv_baby_bonds_for_everyone"
+name = "Baby Bonds"
+desc = "McGeer built the new City Hall by selling small bonds to people who would have to look at it. Do that again, and for something more useful than a clock."
+icon = "GFX_goal_generic_consumer_goods"
+x = 32
+y = 1
+requires = ["dsa_vcv_the_bankers_come_to_city_hall"]
+exclusive = ["dsa_vcv_the_conquest_of_poverty"]
+filters = ["INDUSTRY"]
+ai = 6
+reward = """
+add_ideas = dsa_vcv_baby_bonds_spirit
+add_cic = 200
+"""
+
+[[focus]]
+id = "dsa_vcv_the_conquest_of_poverty"
+name = "The Conquest of Poverty"
+desc = "It is the title of the mayor's book, and is about to become the currency. The economists say that it may work for a year. The mayor has asked them what else has."
+icon = "GFX_focus_generic_currency_reforms"
+x = 34
+y = 1
+requires = ["dsa_vcv_the_bankers_come_to_city_hall"]
+exclusive = ["dsa_vcv_baby_bonds_for_everyone"]
+filters = ["INDUSTRY"]
+ai = 2
+reward = """
+add_ideas = dsa_vcv_burrard_dollars_spirit
+add_cic = 400
+add_stability = -0.02
+"""
+
+[[focus]]
+id = "dsa_vcv_work_and_wages"
+name = "Work and Wages"
+desc = "That was the whole demand, in 1935, of the men from the relief camps. They set out for Ottawa to ask for it, on the roofs of boxcars. It turns out to cost less than the police did."
+icon = "GFX_focus_generic_public_works"
+x = 36
+y = 2
+requires_any = ["dsa_vcv_baby_bonds_for_everyone", "dsa_vcv_the_conquest_of_poverty"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 8
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+dsa_ca_strengthen_works = yes
+dsa_ca_strengthen_relief = yes
+"""
+
+[[focus]]
+id = "dsa_vcv_a_mill_on_false_creek"
+name = "The Mills on False Creek"
+desc = "Sawdust, steam and a smell that the west side complains of. Those who live beside it have not had the leisure."
+icon = "GFX_goal_generic_construct_civ_factory"
+x = 38
+y = 3
+requires = ["dsa_vcv_work_and_wages"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_tech_bonus = { name = dsa_vcv_a_mill_on_false_creek bonus = 0.5 uses = 1 category = industry }
+"""
+
+[[focus]]
+id = "dsa_vcv_the_canneries"
+name = "The Canneries"
+desc = "Salmon in at one end and tins out at the other. The women on the line speak five languages, and are paid in one."
+icon = "GFX_goal_generic_construction2"
+x = 40
+y = 3
+requires = ["dsa_vcv_work_and_wages"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+dsa_ca_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_vcv_the_burrard_yards"
+name = "The Yards on the Inlet"
+desc = "They have been building ferries and tugboats. They are given a drawing of something longer."
+icon = "GFX_goal_generic_construct_naval_dockyard"
+x = 42
+y = 4
+requires = ["dsa_vcv_a_mill_on_false_creek"]
+filters = ["INDUSTRY", "NAVY_XP"]
+ai = 5
+reward = """
+if = {
+	limit = { owns_state = 473 }
+	473 = {
+		add_extra_state_shared_building_slots = 1
+		add_building_construction = { type = dockyard level = 1 instant_build = yes }
+	}
+}
+navy_experience = 10
+"""
+
+[[focus]]
+id = "dsa_vcv_the_shed_by_the_harbor"
+name = "The Shed by the Harbor"
+desc = "There was a small aircraft works here with a well-known name, whose owners are in Seattle and whose machines are not. The machines have not been told that they are abroad."
+icon = "GFX_goal_generic_air_production"
+x = 44
+y = 5
+requires = ["dsa_vcv_the_burrard_yards"]
+filters = ["INDUSTRY", "RESEARCH"]
+ai = 4
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+}
+add_tech_bonus = { name = dsa_vcv_the_shed_by_the_harbor bonus = 0.5 uses = 1 category = air_equipment }
+"""
+
+[[focus]]
+id = "dsa_vcv_the_university_on_the_point"
+name = "The University on the Point"
+desc = "The students marched to have it built. It is the only university in the world with a cairn put up in honor of a petition."
+icon = "GFX_focus_generic_university_1"
+x = 46
+y = 4
+requires = ["dsa_vcv_the_canneries"]
+filters = ["RESEARCH"]
+ai = 6
+reward = """
+add_research_slot = 1
+add_tech_bonus = { name = dsa_vcv_the_university_on_the_point bonus = 0.5 uses = 1 category = electronics }
+"""
+
+[[focus]]
+id = "dsa_vcv_fish_flour_and_apples"
+name = "Flour, Fish and Apples"
+desc = "The valley grows vegetables and the sea is full of fish. A city would have to try quite hard to starve here. Some have managed it, which is what the relief office is for."
+icon = "GFX_focus_generic_farmland"
+x = 48
+y = 3
+requires = ["dsa_vcv_work_and_wages"]
+filters = ["INDUSTRY"]
+ai = 7
+reward = """
+dsa_city_better_supply = yes
+"""
+
+# ==================== The port ====================================================
+
+[[focus]]
+id = "dsa_vcv_the_port_is_open"
+name = "The Port Is Open"
+desc = "Two railways end here, and an ocean starts. Everybody inland needs this harbor. It is as close to a foreign policy as we have got."
+icon = "GFX_focus_generic_merchant_fleet"
+x = 50
+y = 0
+cost = 5
+filters = ["INDUSTRY"]
+ai = 18
+reward = """
+dsa_city_fill_stores = yes
+add_equipment_to_stockpile = { type = convoy_1 amount = 10 producer = VCV }
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_vcv_a_hall_of_their_own"
+name = "A Hall of Their Own"
+desc = "A union hall, a list in turns, and an end to the quarrel. The employers foretold ruin. The first ship was turned round in two days, which used to take three."
+icon = "GFX_focus_generic_self_management"
+x = 52
+y = 1
+requires = ["dsa_vcv_the_port_is_open"]
+exclusive = ["dsa_vcv_the_federations_list"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 6
+reward = """
+add_ideas = dsa_vcv_hiring_hall_spirit
+dsa_ca_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_vcv_the_federations_list"
+name = "The Federation's List"
+desc = "The employers keep the list, and the gate. The port is quiet. So is a man who is holding his breath."
+icon = "GFX_focus_generic_industrialists"
+x = 54
+y = 1
+requires = ["dsa_vcv_the_port_is_open"]
+exclusive = ["dsa_vcv_a_hall_of_their_own"]
+filters = ["INDUSTRY"]
+ai = 1
+reward = """
+add_cic = 400
+add_stability = -0.05
+remove_ideas = dsa_vcv_the_waterfront_quarrel_spirit
+"""
+
+[[focus]]
+id = "dsa_vcv_free_port_on_burrard_inlet"
+name = "The Free Port on Burrard Inlet"
+desc = "Deal with San Francisco, Yokohama and Sydney ourselves, in whatever they are using for money. Each has sent a consul. The consuls have all taken rooms with a view of the ships."
+icon = "GFX_focus_generic_british_trade"
+x = 56
+y = 2
+requires_any = ["dsa_vcv_a_hall_of_their_own", "dsa_vcv_the_federations_list"]
+filters = ["INDUSTRY"]
+ai = 7
+reward = """
+add_ideas = dsa_vcv_free_port_burrard_spirit
+if = {
+	limit = { country_exists = CAL }
+	CAL = { add_opinion_modifier = { target = ROOT modifier = dsa_vcv_the_inlet } }
+	add_opinion_modifier = { target = CAL modifier = dsa_vcv_the_inlet }
+}
+if = {
+	limit = { country_exists = JAP }
+	JAP = { add_opinion_modifier = { target = ROOT modifier = dsa_vcv_the_inlet } }
+	add_opinion_modifier = { target = JAP modifier = dsa_vcv_the_inlet }
+}
+"""
+
+[[focus]]
+id = "dsa_vcv_prairie_grain_pacific_ships"
+name = "Prairie Grain, Pacific Ships"
+desc = "A treaty with the prairies, who have the wheat, and have never seen a ship. A delegation is brought to look at one. They were silent for some time, and then asked how you would turn it round at the end of the field."
+icon = "GFX_focus_generic_railroad"
+x = 58
+y = 2
+requires_any = ["dsa_vcv_a_hall_of_their_own", "dsa_vcv_the_federations_list"]
+filters = ["INDUSTRY"]
+ai = 8
+reward = """
+add_ideas = dsa_vcv_prairie_grain_spirit
+dsa_city_better_supply = yes
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+if = {
+	limit = { country_exists = ABA }
+	ABA = { add_opinion_modifier = { target = ROOT modifier = dsa_vcv_wheat_road } }
+	add_opinion_modifier = { target = ABA modifier = dsa_vcv_wheat_road }
+}
+if = {
+	limit = { country_exists = SKW }
+	SKW = { add_opinion_modifier = { target = ROOT modifier = dsa_vcv_wheat_road } }
+	add_opinion_modifier = { target = SKW modifier = dsa_vcv_wheat_road }
+}
+"""
+
+[[focus]]
+id = "dsa_vcv_cold_storage"
+name = "Ballantyne Cold Storage"
+desc = "The pier remembers other things. It may as well also be remembered for butter."
+icon = "GFX_focus_generic_supply_line"
+x = 60
+y = 3
+requires = ["dsa_vcv_prairie_grain_pacific_ships"]
+filters = ["INDUSTRY"]
+ai = 6
+reward = """
+dsa_city_better_supply = yes
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_vcv_who_needs_whom"
+name = "Who Needs Whom?"
+desc = "Every road and railway behind us belongs to somebody else. Every ship in front of them belongs to us. It is time to sit down with a map and be reasonable."
+icon = "GFX_focus_generic_treaty"
+x = 62
+y = 3
+requires = ["dsa_vcv_free_port_on_burrard_inlet"]
+filters = ["POLITICAL"]
+available = """
+ NOT = { has_idea = dsa_br_first_year_spirit }
+"""
+ai = 9
+reward = """
+add_political_power = 25
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_vcv_the_harbor_and_the_hills"
+name = "Victoria Will Take the Ferry"
+desc = "The province may have its port back if it will come across and ask for it, and leave the charter as it is. It is a pleasant crossing. We have sent the timetable."
+icon = "GFX_goal_generic_improve_relations"
+x = 64
+y = 4
+requires = ["dsa_vcv_who_needs_whom"]
+exclusive = ["dsa_vcv_the_mayors_province", "dsa_vcv_a_port_without_a_flag"]
+filters = ["POLITICAL"]
+available = """
+ country_exists = BCL
+"""
+ai = 7
+reward = """
+custom_effect_tooltip = dsa_br_tt_open_home
+set_country_flag = dsa_br_may_go_home
+if = {
+	limit = { country_exists = BCL }
+	BCL = { add_opinion_modifier = { target = ROOT modifier = dsa_vcv_the_provinces_port } }
+	add_opinion_modifier = { target = BCL modifier = dsa_vcv_the_provinces_port }
+}
+add_stability = 0.05
+"""
+
+[[focus]]
+id = "dsa_vcv_the_mayors_province"
+name = "The Mayors Had a Point"
+desc = "In 1935 the mayors of Canada said that there was no room for cities in the constitution. There is a good deal of room in it now. Move in before somebody tidies up."
+icon = "GFX_goal_generic_major_alliance"
+x = 66
+y = 4
+requires = ["dsa_vcv_who_needs_whom"]
+exclusive = ["dsa_vcv_the_harbor_and_the_hills", "dsa_vcv_a_port_without_a_flag"]
+filters = ["POLITICAL"]
+available = """
+ country_exists = CAN
+"""
+ai = 4
+reward = """
+custom_effect_tooltip = dsa_br_tt_open_canada
+set_country_flag = dsa_br_may_join_canada
+if = {
+	limit = { country_exists = CAN }
+	CAN = { add_opinion_modifier = { target = ROOT modifier = dsa_vcv_the_provinces_port } }
+	add_opinion_modifier = { target = CAN modifier = dsa_vcv_the_provinces_port }
+}
+"""
+
+[[focus]]
+id = "dsa_vcv_a_port_without_a_flag"
+name = "A Port Without a Quarrel"
+desc = "We buy from everyone and sell to everyone, and would be grateful if they fought somewhere else."
+icon = "GFX_goal_generic_neutrality_focus"
+x = 68
+y = 4
+requires = ["dsa_vcv_who_needs_whom"]
+exclusive = ["dsa_vcv_the_harbor_and_the_hills", "dsa_vcv_the_mayors_province"]
+filters = ["POLITICAL"]
+ai = 3
+reward = """
+add_political_power = 100
+dsa_city_better_supply = yes
+add_equipment_to_stockpile = { type = convoy_1 amount = 10 producer = VCV }
+"""
+
+[[focus]]
+id = "dsa_vcv_across_the_inlet"
+name = "Across the Inlet"
+desc = "There were people on this inlet before there was a city on it. They never signed it away, they live just across the water, and they have kept very good notes. The council will go to them, and for once will not bring the minutes already typed."
+icon = "GFX_focus_generic_sympathetic_judges"
+x = 70
+y = 4
+requires = ["dsa_vcv_who_needs_whom"]
+filters = ["STABILITY"]
+ai = 4
+reward = """
+add_stability = 0.05
+add_political_power = -25
+dsa_ca_strengthen_relief = yes
+"""
+
+[[focus]]
+id = "dsa_vcv_guns_for_the_narrows"
+name = "Guns for the Narrows"
+desc = "The city has a park, a lighthouse and a gun that goes off every night at nine, so that people can set their watches. It has been pointed out that this is the only one."
+icon = "GFX_focus_generic_coastal_fort"
+x = 72
+y = 4
+requires = ["dsa_vcv_who_needs_whom"]
+filters = ["ARMY_XP", "NAVY_XP"]
+ai = 4
+reward = """
+if = {
+	limit = { owns_state = 473 }
+	473 = { add_building_construction = { type = coastal_bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } } }
+}
+if = {
+	limit = { owns_state = 473 }
+	473 = { add_building_construction = { type = coastal_bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } } }
+}
+add_tech_bonus = { name = dsa_vcv_guns_for_the_narrows bonus = 0.5 uses = 1 category = artillery }
+"""
+
+[[focus]]
+id = "dsa_vcv_the_seaforths"
+name = "The Seaforths Turn Out"
+desc = "They have a new armoury by the bridge and more pipers than machine guns. One of these can be changed by an order in council."
+icon = "GFX_focus_generic_reinforcing_the_supply_network"
+x = 74
+y = 5
+requires = ["dsa_vcv_guns_for_the_narrows"]
+filters = ["ARMY_XP", "MANPOWER"]
+ai = 3
+reward = """
+dsa_ca_strengthen_militia = yes
+add_manpower = 2000
+add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 500 producer = VCV }
+"""

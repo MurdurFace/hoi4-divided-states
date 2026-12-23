@@ -1,0 +1,726 @@
+focus_tree = {
+	id = dsa_wnd_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = WND
+		}
+	}
+	default = no
+	reset_on_civilwar = no
+	initial_show_position = { focus = dsa_wnd_four_towns_one_debt }
+	continuous_focus_position = { x = 50 y = 1660 }
+
+	shared_focus = dsa_ca_the_military_district
+
+	focus = {
+		id = dsa_wnd_four_towns_one_debt
+		icon = GFX_goal_generic_national_unity
+		x = 2
+		y = 0
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 20
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.05
+			dsa_ca_strengthen_government = yes
+		}
+	}
+
+	focus = {
+		id = dsa_wnd_the_preacher_at_city_hall
+		icon = GFX_focus_generic_election
+		x = 0
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_wnd_four_towns_one_debt }
+		mutually_exclusive = { focus = dsa_wnd_the_accountants_dine focus = dsa_wnd_the_line_stops }
+		available = {
+			OR = { has_government = democratic democratic > 0.20 }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 20 has_government = democratic }
+			modifier = { factor = 3 democratic > 0.35 }
+		}
+		completion_reward = {
+			add_popularity = { ideology = democratic popularity = 0.10 }
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = dsa_wnd_the_council_has_the_keys
+		icon = GFX_focus_generic_court
+		x = 0
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_wnd_the_preacher_at_city_hall }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_government = democratic } }
+				set_politics = { ruling_party = democratic elections_allowed = yes }
+				dsa_promote_real_leader = yes
+			}
+			dsa_ca_strengthen_government = yes
+			add_political_power = 25
+			if = { limit = { has_idea = dsa_wnd_the_commission_counts_spirit } remove_ideas = dsa_wnd_the_commission_counts_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_wnd_four_wards_no_seams
+		icon = GFX_focus_generic_public_meetings
+		x = 0
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_wnd_the_council_has_the_keys }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_stability = 0.05
+			dsa_ca_strengthen_relief = yes
+		}
+	}
+
+	focus = {
+		id = dsa_wnd_crolls_welfare_office
+		icon = GFX_focus_generic_welfare
+		x = 0
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_wnd_four_wards_no_seams }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			dsa_ca_strengthen_relief = yes
+			add_political_power = 50
+			dsa_ca_strengthen_government = yes
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = dsa_wnd_the_accountants_dine
+		icon = GFX_focus_generic_stockpile_currency
+		x = 2
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_wnd_four_towns_one_debt }
+		mutually_exclusive = { focus = dsa_wnd_the_line_stops focus = dsa_wnd_the_preacher_at_city_hall }
+		available = {
+			OR = { has_government = neutrality neutrality > 0.20 }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 20 has_government = neutrality }
+			modifier = { factor = 3 neutrality > 0.35 }
+		}
+		completion_reward = {
+			add_popularity = { ideology = neutrality popularity = 0.15 }
+			add_cic = 150
+		}
+	}
+
+	focus = {
+		id = dsa_wnd_the_accountants_govern
+		icon = GFX_focus_generic_commission
+		x = 2
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_wnd_the_accountants_dine }
+		available = {
+			OR = { has_government = neutrality neutrality > 0.28 }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_government = neutrality } }
+				set_politics = { ruling_party = neutrality elections_allowed = yes }
+				dsa_promote_real_leader = yes
+			}
+			dsa_ca_strengthen_government = yes
+			if = { limit = { has_idea = dsa_wnd_the_commission_counts_spirit } remove_ideas = dsa_wnd_the_commission_counts_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_wnd_the_human_column
+		icon = GFX_focus_generic_field_hostpital
+		x = 2
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_wnd_the_accountants_govern }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			dsa_ca_strengthen_relief = yes
+			add_stability = 0.06
+		}
+	}
+
+	focus = {
+		id = dsa_wnd_the_audit_is_closed
+		icon = GFX_focus_generic_vote
+		x = 2
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_wnd_the_human_column }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			set_politics = { ruling_party = neutrality elections_allowed = yes }
+			add_stability = 0.07
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = dsa_wnd_the_line_stops
+		icon = GFX_focus_generic_workers
+		x = 4
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_wnd_four_towns_one_debt }
+		mutually_exclusive = { focus = dsa_wnd_the_accountants_dine focus = dsa_wnd_the_preacher_at_city_hall }
+		available = {
+			OR = { has_government = communism communism > 0.20 }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 20 has_government = communism }
+			modifier = { factor = 3 communism > 0.35 }
+		}
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.15 }
+			add_war_support = 0.03
+		}
+	}
+
+	focus = {
+		id = dsa_wnd_the_stewards_vote
+		icon = GFX_focus_generic_worker_administration
+		x = 4
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_wnd_the_line_stops }
+		available = {
+			OR = { has_government = communism communism > 0.30 }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 3
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_government = communism } }
+				set_politics = { ruling_party = communism elections_allowed = no }
+				dsa_promote_real_leader = yes
+			}
+			dsa_ca_strengthen_camps = yes
+			if = { limit = { has_idea = dsa_wnd_the_commission_counts_spirit } remove_ideas = dsa_wnd_the_commission_counts_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_wnd_the_plant_committee
+		icon = GFX_focus_generic_communist_industry
+		x = 4
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_wnd_the_stewards_vote }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 3
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_stability = -0.03
+		}
+	}
+
+	focus = {
+		id = dsa_wnd_the_wives_council
+		icon = GFX_focus_generic_women_in_military
+		x = 4
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_wnd_the_plant_committee }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_stability = 0.08
+			dsa_ca_strengthen_relief = yes
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = dsa_wnd_the_plants_reopen
+		icon = GFX_goal_generic_production
+		x = 10
+		y = 0
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 20
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_political_power = 25
+			dsa_ca_strengthen_works = yes
+		}
+	}
+
+	focus = {
+		id = dsa_wnd_tool_and_die
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 8
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_wnd_the_plants_reopen }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 6
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_tech_bonus = { name = dsa_wnd_tool_and_die bonus = 0.5 uses = 1 category = industry }
+		}
+	}
+
+	focus = {
+		id = dsa_wnd_the_distillery_town
+		icon = GFX_goal_generic_consumer_goods
+		x = 10
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_wnd_the_plants_reopen }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			add_cic = 300
+			dsa_ca_strengthen_works = yes
+			if = { limit = { has_idea = dsa_wnd_one_trade_spirit } remove_ideas = dsa_wnd_one_trade_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_wnd_something_besides_cars
+		icon = GFX_focus_generic_refit_civilian_ships
+		x = 7
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_wnd_tool_and_die }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			dsa_ca_strengthen_works = yes
+			add_stability = 0.03
+			if = { limit = { has_idea = dsa_wnd_one_trade_spirit } remove_ideas = dsa_wnd_one_trade_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_wnd_trucks_for_everybody
+		icon = GFX_focus_generic_truck
+		x = 9
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_wnd_tool_and_die }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_tech_bonus = { name = dsa_wnd_trucks_for_everybody bonus = 0.5 uses = 1 category = motorized_equipment }
+		}
+	}
+
+	focus = {
+		id = dsa_wnd_the_salt_under_the_river
+		icon = GFX_focus_generic_mineral_prospecting
+		x = 7
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_wnd_something_besides_cars }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_tech_bonus = { name = dsa_wnd_the_salt_under_the_river bonus = 0.5 uses = 1 category = industry }
+		}
+	}
+
+	focus = {
+		id = dsa_wnd_night_classes
+		icon = GFX_focus_generic_education
+		x = 9
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_wnd_trucks_for_everybody }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 6
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_research_slot = 1
+			add_tech_bonus = { name = dsa_wnd_night_classes bonus = 0.5 uses = 1 category = motorized_equipment }
+		}
+	}
+
+	focus = {
+		id = dsa_wnd_relief_in_kind
+		icon = GFX_focus_generic_farmland
+		x = 12
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_wnd_the_plants_reopen }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			dsa_city_better_supply = yes
+			dsa_ca_strengthen_relief = yes
+		}
+	}
+
+	focus = {
+		id = dsa_wnd_the_river_is_open
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 13
+		y = 5
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 18
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			dsa_city_fill_stores = yes
+			add_political_power = 25
+			if = {
+				limit = { country_exists = MCH }
+				MCH = { add_opinion_modifier = { target = ROOT modifier = dsa_wnd_the_parts } }
+				add_opinion_modifier = { target = MCH modifier = dsa_wnd_the_parts }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_wnd_tolls_both_ways
+		icon = GFX_focus_generic_concessions
+		x = 12
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_wnd_the_river_is_open }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 7
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_ideas = dsa_wnd_the_tolls_spirit
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_wnd_essex_county_market
+		icon = GFX_focus_generic_truck
+		x = 14
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_wnd_the_river_is_open }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 8
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			dsa_city_better_supply = yes
+			if = {
+				limit = { country_exists = ONT }
+				ONT = { add_opinion_modifier = { target = ROOT modifier = dsa_wnd_border_home } }
+				add_opinion_modifier = { target = ONT modifier = dsa_wnd_border_home }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_wnd_no_tariff_on_parts
+		icon = GFX_goal_generic_trade
+		x = 12
+		y = 7
+		cost = 10
+		prerequisite = { focus = dsa_wnd_tolls_both_ways }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 7
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_ideas = dsa_wnd_the_open_border_spirit
+			if = {
+				limit = { country_exists = MCH }
+				MCH = { add_opinion_modifier = { target = ROOT modifier = dsa_wnd_the_parts } }
+				add_opinion_modifier = { target = MCH modifier = dsa_wnd_the_parts }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_wnd_eastern_market
+		icon = GFX_focus_generic_supply_line
+		x = 14
+		y = 7
+		cost = 10
+		prerequisite = { focus = dsa_wnd_essex_county_market }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 6
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			dsa_city_better_supply = yes
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_wnd_which_way_is_home
+		icon = GFX_focus_generic_treaty
+		x = 12
+		y = 8
+		cost = 10
+		prerequisite = { focus = dsa_wnd_no_tariff_on_parts }
+		available = {
+			NOT = { has_idea = dsa_br_first_year_spirit }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 9
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_political_power = 25
+			dsa_ca_strengthen_government = yes
+		}
+	}
+
+	focus = {
+		id = dsa_wnd_home_rule_for_the_border
+		icon = GFX_goal_generic_improve_relations
+		x = 7
+		y = 9
+		cost = 10
+		prerequisite = { focus = dsa_wnd_which_way_is_home }
+		mutually_exclusive = { focus = dsa_wnd_a_seat_by_the_bridge focus = dsa_wnd_an_open_city focus = dsa_wnd_one_river }
+		available = {
+			country_exists = ONT
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			custom_effect_tooltip = dsa_br_tt_open_home
+			set_country_flag = dsa_br_may_go_home
+			add_ideas = dsa_wnd_a_budget_of_its_own_spirit
+			if = {
+				limit = { country_exists = ONT }
+				ONT = { add_opinion_modifier = { target = ROOT modifier = dsa_wnd_border_home } }
+				add_opinion_modifier = { target = ONT modifier = dsa_wnd_border_home }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_wnd_one_river
+		icon = GFX_goal_generic_dangerous_deal
+		x = 9
+		y = 9
+		cost = 10
+		prerequisite = { focus = dsa_wnd_which_way_is_home }
+		mutually_exclusive = { focus = dsa_wnd_a_seat_by_the_bridge focus = dsa_wnd_an_open_city focus = dsa_wnd_home_rule_for_the_border }
+		available = {
+			country_exists = MCH
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 1 }
+		completion_reward = {
+			add_ideas = dsa_wnd_one_river_spirit
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			if = {
+				limit = { country_exists = MCH }
+				MCH = { add_opinion_modifier = { target = ROOT modifier = dsa_wnd_the_parts } }
+				add_opinion_modifier = { target = MCH modifier = dsa_wnd_the_parts }
+			}
+			if = {
+				limit = { country_exists = ONT }
+				ONT = { add_opinion_modifier = { target = ROOT modifier = dsa_wnd_tied_itself } }
+				add_opinion_modifier = { target = ONT modifier = dsa_wnd_tied_itself }
+			}
+			add_stability = -0.05
+		}
+	}
+
+	focus = {
+		id = dsa_wnd_a_seat_by_the_bridge
+		icon = GFX_goal_generic_major_alliance
+		x = 11
+		y = 9
+		cost = 10
+		prerequisite = { focus = dsa_wnd_which_way_is_home }
+		mutually_exclusive = { focus = dsa_wnd_an_open_city focus = dsa_wnd_home_rule_for_the_border focus = dsa_wnd_one_river }
+		available = {
+			country_exists = CAN
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			custom_effect_tooltip = dsa_br_tt_open_canada
+			set_country_flag = dsa_br_may_join_canada
+			if = {
+				limit = { country_exists = CAN }
+				CAN = { add_opinion_modifier = { target = ROOT modifier = dsa_wnd_border_home } }
+				add_opinion_modifier = { target = CAN modifier = dsa_wnd_border_home }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_wnd_an_open_city
+		icon = GFX_focus_generic_self_management
+		x = 13
+		y = 9
+		cost = 10
+		prerequisite = { focus = dsa_wnd_which_way_is_home }
+		mutually_exclusive = { focus = dsa_wnd_a_seat_by_the_bridge focus = dsa_wnd_home_rule_for_the_border focus = dsa_wnd_one_river }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_political_power = 100
+			dsa_city_better_supply = yes
+			dsa_ca_strengthen_militia = yes
+		}
+	}
+
+	focus = {
+		id = dsa_wnd_one_card_two_cities
+		icon = GFX_focus_generic_social_democracy
+		x = 15
+		y = 9
+		cost = 10
+		prerequisite = { focus = dsa_wnd_which_way_is_home }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_ideas = dsa_wnd_two_cities_one_union_spirit
+			if = {
+				limit = { country_exists = MCH }
+				MCH = { add_opinion_modifier = { target = ROOT modifier = dsa_wnd_the_parts } }
+				add_opinion_modifier = { target = MCH modifier = dsa_wnd_the_parts }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_wnd_the_essex_scottish
+		icon = GFX_focus_generic_reinforcing_the_supply_network
+		x = 17
+		y = 9
+		cost = 10
+		prerequisite = { focus = dsa_wnd_which_way_is_home }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_MANPOWER }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			dsa_ca_strengthen_militia = yes
+			add_manpower = 1500
+			add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 500 producer = WND }
+		}
+	}
+
+}
