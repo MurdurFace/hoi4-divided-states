@@ -1,0 +1,793 @@
+focus_tree = {
+	id = dsa_mtl_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = MTL
+		}
+	}
+	default = no
+	reset_on_civilwar = no
+	initial_show_position = { focus = dsa_mtl_the_city_is_bankrupt }
+	continuous_focus_position = { x = 50 y = 1660 }
+
+	shared_focus = dsa_ca_the_military_district
+
+	focus = {
+		id = dsa_mtl_the_city_is_bankrupt
+		icon = GFX_goal_generic_national_unity
+		x = 2
+		y = 0
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 20
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.05
+			dsa_ca_strengthen_government = yes
+		}
+	}
+
+	focus = {
+		id = dsa_mtl_houde_takes_the_stairs
+		icon = GFX_focus_generic_public_meetings
+		x = 0
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_mtl_the_city_is_bankrupt }
+		mutually_exclusive = { focus = dsa_mtl_the_needle_trades focus = dsa_mtl_the_port_and_the_city }
+		available = {
+			OR = { has_government = neutrality neutrality > 0.20 }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 20 has_government = neutrality }
+			modifier = { factor = 3 neutrality > 0.35 }
+		}
+		completion_reward = {
+			add_popularity = { ideology = neutrality popularity = 0.10 }
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = dsa_mtl_a_plate_for_everyone
+		icon = GFX_focus_generic_welfare
+		x = 0
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_mtl_houde_takes_the_stairs }
+		available = {
+			OR = { has_government = neutrality neutrality > 0.28 }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_government = neutrality } }
+				set_politics = { ruling_party = neutrality elections_allowed = yes }
+				dsa_promote_real_leader = yes
+			}
+			dsa_ca_strengthen_relief = yes
+		}
+	}
+
+	focus = {
+		id = dsa_mtl_the_mayor_crosses_the_main
+		icon = GFX_goal_generic_dangerous_deal
+		x = 0
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_mtl_a_plate_for_everyone }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = -25
+			dsa_ca_strengthen_government = yes
+		}
+	}
+
+	focus = {
+		id = dsa_mtl_the_mayor_stands_again
+		icon = GFX_focus_generic_vote
+		x = 0
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_mtl_the_mayor_crosses_the_main }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			set_politics = { ruling_party = neutrality elections_allowed = yes }
+			add_stability = 0.05
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = dsa_mtl_the_port_and_the_city
+		icon = GFX_focus_generic_election
+		x = 2
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_mtl_the_city_is_bankrupt }
+		mutually_exclusive = { focus = dsa_mtl_houde_takes_the_stairs focus = dsa_mtl_the_needle_trades }
+		available = {
+			OR = { has_government = democratic democratic > 0.20 }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 20 has_government = democratic }
+			modifier = { factor = 3 democratic > 0.35 }
+		}
+		completion_reward = {
+			add_popularity = { ideology = democratic popularity = 0.10 }
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = dsa_mtl_the_commission_governs
+		icon = GFX_focus_generic_commission
+		x = 2
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_mtl_the_port_and_the_city }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_government = democratic } }
+				set_politics = { ruling_party = democratic elections_allowed = yes }
+				dsa_promote_real_leader = yes
+			}
+			dsa_ca_strengthen_government = yes
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_mtl_an_elected_council
+		icon = GFX_focus_generic_universal_suffrage
+		x = 2
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_mtl_the_commission_governs }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_stability = 0.06
+			dsa_ca_strengthen_relief = yes
+		}
+	}
+
+	focus = {
+		id = dsa_mtl_the_open_books
+		icon = GFX_focus_generic_court
+		x = 2
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_mtl_an_elected_council }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.04
+			dsa_ca_strengthen_government = yes
+		}
+	}
+
+	focus = {
+		id = dsa_mtl_the_needle_trades
+		icon = GFX_focus_generic_workers
+		x = 4
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_mtl_the_city_is_bankrupt }
+		mutually_exclusive = { focus = dsa_mtl_houde_takes_the_stairs focus = dsa_mtl_the_port_and_the_city }
+		available = {
+			OR = { has_government = communism communism > 0.08 }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 20 has_government = communism }
+			modifier = { factor = 3 communism > 0.35 }
+		}
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.15 }
+			add_war_support = 0.03
+		}
+	}
+
+	focus = {
+		id = dsa_mtl_the_labor_council
+		icon = GFX_focus_generic_worker_administration
+		x = 4
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_mtl_the_needle_trades }
+		available = {
+			OR = { has_government = communism communism > 0.28 }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 3
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_government = communism } }
+				set_politics = { ruling_party = communism elections_allowed = no }
+				dsa_promote_real_leader = yes
+			}
+			dsa_ca_strengthen_camps = yes
+		}
+	}
+
+	focus = {
+		id = dsa_mtl_the_shops_elect
+		icon = GFX_focus_generic_communist_industry
+		x = 4
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_mtl_the_labor_council }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 3
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_stability = -0.03
+		}
+	}
+
+	focus = {
+		id = dsa_mtl_nothing_is_padlocked
+		icon = GFX_focus_generic_freedom_council
+		x = 4
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_mtl_the_shops_elect }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_stability = 0.08
+			dsa_ca_strengthen_relief = yes
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = dsa_mtl_bread_light_and_the_rent
+		icon = GFX_focus_generic_price_controls
+		x = 10
+		y = 0
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 20
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			dsa_city_fill_stores = yes
+			add_political_power = 25
+			add_cic = 200
+		}
+	}
+
+	focus = {
+		id = dsa_mtl_bread_at_a_fixed_price
+		icon = GFX_focus_generic_farmland
+		x = 8
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_mtl_bread_light_and_the_rent }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 7
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_ideas = dsa_mtl_bread_first_spirit
+			dsa_ca_strengthen_relief = yes
+			if = { limit = { has_idea = dsa_mtl_three_in_ten_spirit } remove_ideas = dsa_mtl_three_in_ten_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_mtl_the_chalet_on_the_mountain
+		icon = GFX_focus_generic_public_works
+		x = 12
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_mtl_bread_light_and_the_rent }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 7
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			dsa_ca_strengthen_works = yes
+			if = { limit = { has_idea = dsa_mtl_three_in_ten_spirit } remove_ideas = dsa_mtl_three_in_ten_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_mtl_the_bonds_are_honored
+		icon = GFX_focus_generic_stockpile_currency
+		x = 7
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_mtl_bread_at_a_fixed_price }
+		mutually_exclusive = { focus = dsa_mtl_the_bonds_are_stopped }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_ideas = dsa_mtl_saint_james_street_spirit
+			add_political_power = -25
+			add_cic = 300
+			if = { limit = { has_idea = dsa_mtl_the_deficit_spirit } remove_ideas = dsa_mtl_the_deficit_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_mtl_the_bonds_are_stopped
+		icon = GFX_focus_generic_crush_capitalism
+		x = 9
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_mtl_bread_at_a_fixed_price }
+		mutually_exclusive = { focus = dsa_mtl_the_bonds_are_honored }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 3
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_stability = 0.03
+			add_political_power = 25
+			if = { limit = { has_idea = dsa_mtl_the_deficit_spirit } remove_ideas = dsa_mtl_the_deficit_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_mtl_the_rolling_stock_works
+		icon = GFX_focus_generic_railroad
+		x = 11
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_mtl_the_chalet_on_the_mountain }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_tech_bonus = { name = dsa_mtl_the_rolling_stock_works bonus = 0.5 uses = 1 category = industry }
+		}
+	}
+
+	focus = {
+		id = dsa_mtl_the_shirt_and_the_shoe
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 13
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_mtl_the_chalet_on_the_mountain }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			dsa_ca_strengthen_works = yes
+		}
+	}
+
+	focus = {
+		id = dsa_mtl_the_flying_boats
+		icon = GFX_goal_generic_air_production
+		x = 11
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_mtl_the_rolling_stock_works }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_tech_bonus = { name = dsa_mtl_the_flying_boats bonus = 0.5 uses = 1 category = air_equipment }
+		}
+	}
+
+	focus = {
+		id = dsa_mtl_two_universities
+		icon = GFX_focus_generic_university_1
+		x = 13
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_mtl_the_shirt_and_the_shoe }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 6
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_research_slot = 1
+			add_tech_bonus = { name = dsa_mtl_two_universities bonus = 0.5 uses = 1 category = electronics }
+		}
+	}
+
+	focus = {
+		id = dsa_mtl_the_other_banks
+		icon = GFX_focus_generic_monetary_union
+		x = 8
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_mtl_the_bonds_are_honored focus = dsa_mtl_the_bonds_are_stopped }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_stability = 0.02
+		}
+	}
+
+	focus = {
+		id = dsa_mtl_a_room_with_a_bath
+		icon = GFX_focus_generic_low_cost_housing
+		x = 13
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_mtl_two_universities }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			dsa_ca_strengthen_relief = yes
+		}
+	}
+
+	focus = {
+		id = dsa_mtl_the_harbor_opens
+		icon = GFX_focus_generic_merchant_fleet
+		x = 4
+		y = 6
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 15
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_equipment_to_stockpile = { type = convoy_1 amount = 10 producer = MTL }
+			dsa_city_fill_stores = yes
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_mtl_the_dues_are_ours
+		icon = GFX_focus_generic_concessions
+		x = 1
+		y = 7
+		cost = 10
+		prerequisite = { focus = dsa_mtl_the_harbor_opens }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 7
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_ideas = dsa_mtl_the_port_dues_spirit
+			if = {
+				limit = { country_exists = SKW }
+				SKW = { add_opinion_modifier = { target = ROOT modifier = dsa_mtl_the_grain } }
+				add_opinion_modifier = { target = SKW modifier = dsa_mtl_the_grain }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_mtl_two_languages_on_the_door
+		icon = GFX_focus_generic_court
+		x = 7
+		y = 7
+		cost = 10
+		prerequisite = { focus = dsa_mtl_the_harbor_opens }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 8
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_ideas = dsa_mtl_the_guarantees_spirit
+			add_political_power = -25
+		}
+	}
+
+	focus = {
+		id = dsa_mtl_a_contract_for_the_rivers
+		icon = GFX_focus_generic_hydroelectric_energy
+		x = 0
+		y = 8
+		cost = 10
+		prerequisite = { focus = dsa_mtl_the_dues_are_ours }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 7
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_ideas = dsa_mtl_power_agreement_spirit
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			if = {
+				limit = { country_exists = QUE }
+				QUE = { add_opinion_modifier = { target = ROOT modifier = dsa_mtl_the_switch } }
+				add_opinion_modifier = { target = QUE modifier = dsa_mtl_the_switch }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_mtl_market_boats
+		icon = GFX_focus_generic_farmland
+		x = 2
+		y = 8
+		cost = 10
+		prerequisite = { focus = dsa_mtl_the_dues_are_ours }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 8
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			dsa_city_better_supply = yes
+			if = {
+				limit = { country_exists = ONT }
+				ONT = { add_opinion_modifier = { target = ROOT modifier = dsa_mtl_the_grain } }
+				add_opinion_modifier = { target = ONT modifier = dsa_mtl_the_grain }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_mtl_the_grain_elevators
+		icon = GFX_focus_generic_supply_line
+		x = 2
+		y = 9
+		cost = 10
+		prerequisite = { focus = dsa_mtl_market_boats }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 6
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			dsa_city_better_supply = yes
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_mtl_the_question_after_bread
+		icon = GFX_focus_generic_treaty
+		x = 7
+		y = 8
+		cost = 10
+		prerequisite = { focus = dsa_mtl_two_languages_on_the_door }
+		available = {
+			NOT = { has_idea = dsa_br_first_year_spirit }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 9
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_political_power = 25
+			dsa_ca_strengthen_government = yes
+		}
+	}
+
+	focus = {
+		id = dsa_mtl_the_metropolis_comes_home
+		icon = GFX_goal_generic_improve_relations
+		x = 4
+		y = 9
+		cost = 10
+		prerequisite = { focus = dsa_mtl_the_question_after_bread }
+		mutually_exclusive = { focus = dsa_mtl_a_province_on_an_island focus = dsa_mtl_everybodys_harbor }
+		available = {
+			country_exists = QUE
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			custom_effect_tooltip = dsa_br_tt_open_home
+			set_country_flag = dsa_br_may_go_home
+			if = {
+				limit = { country_exists = QUE }
+				QUE = { add_opinion_modifier = { target = ROOT modifier = dsa_mtl_the_metropolis } }
+				add_opinion_modifier = { target = QUE modifier = dsa_mtl_the_metropolis }
+			}
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = dsa_mtl_a_province_on_an_island
+		icon = GFX_goal_generic_major_alliance
+		x = 6
+		y = 9
+		cost = 10
+		prerequisite = { focus = dsa_mtl_the_question_after_bread }
+		mutually_exclusive = { focus = dsa_mtl_everybodys_harbor focus = dsa_mtl_the_metropolis_comes_home }
+		available = {
+			country_exists = CAN
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			custom_effect_tooltip = dsa_br_tt_open_canada
+			set_country_flag = dsa_br_may_join_canada
+			if = {
+				limit = { country_exists = CAN }
+				CAN = { add_opinion_modifier = { target = ROOT modifier = dsa_mtl_the_metropolis } }
+				add_opinion_modifier = { target = CAN modifier = dsa_mtl_the_metropolis }
+			}
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_mtl_everybodys_harbor
+		icon = GFX_goal_generic_neutrality_focus
+		x = 8
+		y = 9
+		cost = 10
+		prerequisite = { focus = dsa_mtl_the_question_after_bread }
+		mutually_exclusive = { focus = dsa_mtl_a_province_on_an_island focus = dsa_mtl_the_metropolis_comes_home }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 2 }
+		completion_reward = {
+			add_ideas = dsa_mtl_everyones_port_spirit
+			dsa_city_better_supply = yes
+			add_equipment_to_stockpile = { type = convoy_1 amount = 10 producer = MTL }
+		}
+	}
+
+	focus = {
+		id = dsa_mtl_the_regiments_of_the_city
+		icon = GFX_focus_generic_reinforcing_the_supply_network
+		x = 10
+		y = 9
+		cost = 10
+		prerequisite = { focus = dsa_mtl_the_question_after_bread }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			dsa_ca_strengthen_militia = yes
+			add_manpower = 2500
+			add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 500 producer = MTL }
+		}
+	}
+
+	focus = {
+		id = dsa_mtl_the_river_below_the_city
+		icon = GFX_focus_generic_coastal_fort
+		x = 10
+		y = 10
+		cost = 10
+		prerequisite = { focus = dsa_mtl_the_regiments_of_the_city }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 3
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			if = {
+				limit = { owns_state = 1226 }
+				1226 = { add_building_construction = { type = bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } }
+			}
+			if = {
+				limit = { owns_state = 1226 }
+				1226 = { add_building_construction = { type = bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } }
+			}
+			add_tech_bonus = { name = dsa_mtl_the_river_below_the_city bonus = 0.5 uses = 1 category = artillery }
+		}
+	}
+
+}

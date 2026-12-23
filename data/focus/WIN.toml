@@ -1,0 +1,621 @@
+# The Winnipeg focus tree. Design: docs/design/canada_breakaways.md, citing section 12 of docs/research/ca/manitoba.md.
+# Region: 1234 (Winnipeg, province 4872). No fascist path: the dossier found nobody. 'Commune' is the word of the city's enemies.
+# The water supply is left out of the text: the dossier says whose land it came from, and that it must not be written as a triumph.
+
+[tree]
+layout = "stacked"   # placed by tools/focus_layout.py: x here only orders the focuses
+id = "dsa_win_tree"
+tag = "WIN"
+initial = "dsa_win_this_time_from_the_inside"
+
+[[include]]
+root = "dsa_ca_the_military_district"
+dx = 40
+
+[opinion]
+dsa_win_elevators = 20
+dsa_win_settled_up = 30
+
+[loc]
+dsa_win_elevators = "Ships its grain through Winnipeg"
+dsa_win_settled_up = "Settled its quarrel with the city"
+
+# ==================== This time from the inside ===================================
+
+[[focus]]
+id = "dsa_win_this_time_from_the_inside"
+name = "This Time From the Inside"
+desc = "In 1919 the strike committee ran the city for six weeks, and its members were then sent to prison for it. In 1936 one of them was mayor. He has the keys, a casting vote and a very clear memory of the food in jail."
+icon = "GFX_goal_generic_national_unity"
+x = 2
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 50
+add_stability = 0.05
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_win_the_mayor_stays_in_his_chair"
+name = "The Mayor Stays in His Chair"
+desc = "John Queen was convicted of sedition and then elected to nearly everything. He is a moderate, careful with money, and difficult to frighten with an order in council."
+icon = "GFX_focus_generic_election"
+x = 4
+y = 1
+requires = ["dsa_win_this_time_from_the_inside"]
+exclusive = ["dsa_win_the_citizens_ask_for_calm", "dsa_win_the_strike_vote"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = democratic democratic > 0.20 }
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = democratic }
+modifier = { factor = 3 democratic > 0.35 }
+"""
+reward = """
+add_popularity = { ideology = democratic popularity = 0.10 }
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_win_the_charter_of_the_city"
+name = "The Charter of the City"
+desc = "The city was a creature of the province: that is the phrase the lawyers use. The new charter begins by saying whose creature it is now, and gives a list of names and streets."
+icon = "GFX_focus_generic_court"
+x = 6
+y = 2
+requires = ["dsa_win_the_mayor_stays_in_his_chair"]
+filters = ["POLITICAL"]
+ai = 3
+reward = """
+if = {
+	limit = { NOT = { has_government = democratic } }
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+	dsa_promote_real_leader = yes
+}
+dsa_ca_strengthen_government = yes
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_win_every_adult_a_vote"
+name = "Every Adult a Vote"
+desc = "The city asked for this in 1935, and the province refused. There is nobody left to refuse. The clerk has ordered thirty thousand extra ballots and a second pencil."
+icon = "GFX_focus_generic_universal_suffrage"
+x = 8
+y = 3
+requires = ["dsa_win_the_charter_of_the_city"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+add_ideas = dsa_win_every_adult_spirit
+"""
+
+[[focus]]
+id = "dsa_win_hymans_law"
+name = "The Law Against Slander"
+desc = "Marcus Hyman got a law passed in 1934 that let people sue when their whole race or creed was libeled in print. It has already been tried on one newspaper that needed it. The city writes it into the charter."
+icon = "GFX_focus_generic_sympathetic_judges"
+x = 10
+y = 4
+requires = ["dsa_win_every_adult_a_vote"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+add_stability = 0.05
+dsa_ca_strengthen_government = yes
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_win_the_citizens_ask_for_calm"
+name = "The Citizens Ask for Calm"
+desc = "A meeting of business and professional men, who would like it known that this is not the committee of 1919. Several of them were on the committee of 1919."
+icon = "GFX_focus_generic_conference"
+x = 12
+y = 1
+requires = ["dsa_win_this_time_from_the_inside"]
+exclusive = ["dsa_win_the_mayor_stays_in_his_chair", "dsa_win_the_strike_vote"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = neutrality neutrality > 0.20 }
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = neutrality }
+modifier = { factor = 3 neutrality > 0.35 }
+"""
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.15 }
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_win_keys_and_ledgers"
+name = "Keys and Ledgers"
+desc = "Frederick Warriner is a dentist. He says that the city's books are painful, that waiting will make them worse, and that he has never yet had a patient thank him in advance."
+icon = "GFX_focus_generic_commission"
+x = 14
+y = 2
+requires = ["dsa_win_the_citizens_ask_for_calm"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = neutrality neutrality > 0.30 }
+"""
+ai = 3
+reward = """
+if = {
+	limit = { NOT = { has_government = neutrality } }
+	set_politics = { ruling_party = neutrality elections_allowed = yes }
+	dsa_promote_real_leader = yes
+}
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_win_the_other_side_of_the_tracks"
+name = "The Other Side of the Tracks"
+desc = "The rail yards cut the city in two. The new administration has crossed them, by streetcar, to ask what the North End would like. It would like a bridge."
+icon = "GFX_focus_generic_public_works"
+x = 16
+y = 3
+requires = ["dsa_win_keys_and_ledgers"]
+filters = ["STABILITY"]
+ai = 3
+reward = """
+dsa_ca_strengthen_relief = yes
+add_stability = 0.05
+"""
+
+[[focus]]
+id = "dsa_win_the_citizens_stand_down"
+name = "The Citizens Stand Down"
+desc = "The books balance and the emergency is over. The administration calls an election, and says that it looks forward to losing with dignity. It has not decided what it will do if it wins."
+icon = "GFX_focus_generic_vote"
+x = 18
+y = 4
+requires = ["dsa_win_the_other_side_of_the_tracks"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+set_politics = { ruling_party = neutrality elections_allowed = yes }
+add_stability = 0.08
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_win_the_strike_vote"
+name = "The Strike Vote"
+desc = "The halls vote on whether to do it again. The count takes all night, since everybody wishes to explain."
+icon = "GFX_focus_generic_workers"
+x = 20
+y = 1
+requires = ["dsa_win_this_time_from_the_inside"]
+exclusive = ["dsa_win_the_mayor_stays_in_his_chair", "dsa_win_the_citizens_ask_for_calm"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = communism communism > 0.20 }
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = communism }
+modifier = { factor = 3 communism > 0.35 }
+"""
+reward = """
+add_popularity = { ideology = communism popularity = 0.15 }
+add_war_support = 0.03
+"""
+
+[[focus]]
+id = "dsa_win_a_council_of_the_halls"
+name = "The Commune They Warned Of"
+desc = "In 1919 the newspapers said that there was a commune in Winnipeg. There was a milk schedule. For eighteen years people have been told about it so often that Jacob Penner feels it would be a pity to disappoint them."
+icon = "GFX_focus_generic_worker_administration"
+x = 22
+y = 2
+requires = ["dsa_win_the_strike_vote"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = communism communism > 0.30 }
+"""
+ai = 3
+reward = """
+if = {
+	limit = { NOT = { has_government = communism } }
+	set_politics = { ruling_party = communism elections_allowed = no }
+	dsa_promote_real_leader = yes
+}
+dsa_ca_strengthen_camps = yes
+"""
+
+[[focus]]
+id = "dsa_win_the_railway_shops"
+name = "The Railway Shops"
+desc = "The men who repair the engines now run the shops, and have found the good paint that the superintendent was keeping for himself."
+icon = "GFX_focus_generic_communist_industry"
+x = 24
+y = 3
+requires = ["dsa_win_a_council_of_the_halls"]
+filters = ["INDUSTRY", "POLITICAL"]
+ai = 3
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_win_the_party_loses_a_vote"
+name = "The Party Loses a Vote"
+desc = "It was about streetcar fares. The delegates voted the leadership down, eighty-one to forty. The leadership looked at its hands for a while, and then changed the fares."
+icon = "GFX_focus_generic_vote"
+x = 26
+y = 4
+requires = ["dsa_win_the_railway_shops"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+add_stability = 0.08
+dsa_ca_strengthen_relief = yes
+add_political_power = 50
+"""
+
+# ==================== Bread, light and wages ======================================
+
+[[focus]]
+id = "dsa_win_the_strike_committees_lists"
+name = "The Strike Committee's Lists"
+desc = "Which bakeries, which dairies, which wards have small children. All of it was worked out in 1919, by people who had two days to do it. The lists still hold good, apart from the horses."
+icon = "GFX_focus_generic_commission"
+x = 28
+y = 0
+cost = 5
+filters = ["INDUSTRY"]
+ai = 20
+reward = """
+add_ideas = dsa_win_permitted_by_spirit
+dsa_city_fill_stores = yes
+"""
+
+[[focus]]
+id = "dsa_win_cash_not_vouchers"
+name = "Cash, Not Vouchers"
+desc = "Relief is paid in money, on Friday, in an envelope. A committee was formed to find out what people spent it on. It was groceries."
+icon = "GFX_focus_generic_currency_reforms"
+x = 30
+y = 1
+requires = ["dsa_win_the_strike_committees_lists"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 8
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+dsa_ca_strengthen_relief = yes
+"""
+
+[[focus]]
+id = "dsa_win_light_at_cost"
+name = "Light at Cost"
+desc = "City Hydro sells power for what it costs to make, which has been a source of distress to its competitor since 1911. Run the lines out to the workshops."
+icon = "GFX_focus_generic_hydroelectric_energy"
+x = 32
+y = 2
+requires = ["dsa_win_cash_not_vouchers"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+add_ideas = dsa_win_city_power_spirit
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_win_the_garment_lofts"
+name = "The Garment Lofts"
+desc = "Four hundred sewing machines above a hardware store. The women who run them have been on strike more often than the men in the yards, and with better results."
+icon = "GFX_focus_generic_women_in_military"
+x = 34
+y = 3
+requires = ["dsa_win_light_at_cost"]
+filters = ["INDUSTRY"]
+ai = 4
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_tech_bonus = { name = dsa_win_the_garment_lofts bonus = 0.5 uses = 1 category = industry }
+"""
+
+[[focus]]
+id = "dsa_win_work_for_the_unemployed"
+name = "A Day's Work at a Day's Wage"
+desc = "A bridge, an underpass and a sewer. The relief camps offered twenty cents a day. The city pays the union rate, and has a waiting list for shovels."
+icon = "GFX_focus_generic_public_works"
+x = 36
+y = 2
+requires = ["dsa_win_cash_not_vouchers"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+dsa_ca_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_win_locomotives_and_other_things"
+name = "Locomotives and Other Things"
+desc = "Three railways repaired their engines here, and there are now rather more railways than that. They all need boilers."
+icon = "GFX_focus_generic_railroad"
+x = 38
+y = 3
+requires = ["dsa_win_work_for_the_unemployed"]
+filters = ["INDUSTRY"]
+ai = 4
+reward = """
+if = {
+	limit = { owns_state = 1234 }
+	1234 = {
+		add_extra_state_shared_building_slots = 1
+		add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+	}
+}
+add_tech_bonus = { name = dsa_win_locomotives_and_other_things bonus = 0.5 uses = 1 category = industry }
+"""
+
+[[focus]]
+id = "dsa_win_a_shell_shop"
+name = "A Quiet Corner of the Shops"
+desc = "It is behind the wheel foundry, and it makes something that is not wheels. The men agreed to it by a narrow vote, and on condition that it shut when the danger did."
+icon = "GFX_goal_generic_construct_mil_factory"
+x = 40
+y = 4
+requires = ["dsa_win_locomotives_and_other_things"]
+filters = ["INDUSTRY"]
+ai = 3
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+}
+army_experience = 5
+"""
+
+[[focus]]
+id = "dsa_win_the_night_school"
+name = "The Labor Church Library"
+desc = "The Labor Church met in theaters after the strike, and lent books. Make it a college, open in the evening, for people who have already done a day's work."
+icon = "GFX_focus_generic_education"
+x = 42
+y = 4
+requires = ["dsa_win_the_garment_lofts"]
+filters = ["RESEARCH"]
+ai = 6
+reward = """
+add_research_slot = 1
+add_tech_bonus = { name = dsa_win_the_night_school bonus = 0.5 uses = 1 category = electronics }
+"""
+
+[[focus]]
+id = "dsa_win_gardens_on_the_boulevards"
+name = "Potatoes on the Boulevard"
+desc = "Every vacant lot, every park and the lawn of the Legislative Building. The statue on the dome is carrying a sheaf of wheat, and is felt to be setting an example."
+icon = "GFX_focus_generic_farmland"
+x = 44
+y = 1
+requires = ["dsa_win_the_strike_committees_lists"]
+filters = ["INDUSTRY"]
+ai = 6
+reward = """
+dsa_city_better_supply = yes
+add_stability = 0.02
+"""
+
+# ==================== A city with no fields =======================================
+
+[[focus]]
+id = "dsa_win_a_city_with_no_fields"
+name = "A City With No Fields"
+desc = "Everything we eat is grown by people who live in the province that we left. They have started to charge for parking."
+icon = "GFX_focus_generic_supply_line"
+x = 46
+y = 0
+cost = 5
+filters = ["INDUSTRY"]
+ai = 15
+reward = """
+add_political_power = 25
+dsa_city_fill_stores = yes
+"""
+
+[[focus]]
+id = "dsa_win_the_exchange_stays_open"
+name = "The Exchange Stays Open"
+desc = "The whole West sells its wheat on one trading floor, and that floor is ours. A labor government is going to protect the grain merchants. Each is as embarrassed about it as the other."
+icon = "GFX_goal_generic_trade"
+x = 48
+y = 1
+requires = ["dsa_win_a_city_with_no_fields"]
+exclusive = ["dsa_win_the_pit_is_closed"]
+filters = ["INDUSTRY"]
+ai = 6
+reward = """
+add_ideas = dsa_win_the_grain_exchange_spirit
+add_cic = 300
+if = {
+	limit = { country_exists = SKW }
+	SKW = { add_opinion_modifier = { target = ROOT modifier = dsa_win_elevators } }
+	add_opinion_modifier = { target = SKW modifier = dsa_win_elevators }
+}
+"""
+
+[[focus]]
+id = "dsa_win_the_pit_is_closed"
+name = "The Pit Is Closed"
+desc = "The farmers have hated the Exchange for thirty years. Close it, sell their wheat through one board, and find out whether they hate that less."
+icon = "GFX_focus_generic_price_controls"
+x = 50
+y = 1
+requires = ["dsa_win_a_city_with_no_fields"]
+exclusive = ["dsa_win_the_exchange_stays_open"]
+filters = ["INDUSTRY"]
+ai = 2
+reward = """
+add_ideas = dsa_win_the_wheat_board_spirit
+dsa_ca_strengthen_primary = yes
+if = {
+	limit = { country_exists = SKW }
+	SKW = { add_opinion_modifier = { target = ROOT modifier = dsa_win_elevators } }
+	add_opinion_modifier = { target = SKW modifier = dsa_win_elevators }
+}
+"""
+
+[[focus]]
+id = "dsa_win_the_milk_run"
+name = "The Milk Run"
+desc = "City trucks go to the farms, pay at the gate, and are home by five in the morning. The province has not forbidden it. The province drinks milk too."
+icon = "GFX_focus_generic_truck"
+x = 52
+y = 2
+requires_any = ["dsa_win_the_exchange_stays_open", "dsa_win_the_pit_is_closed"]
+filters = ["INDUSTRY"]
+ai = 8
+reward = """
+dsa_city_better_supply = yes
+if = {
+	limit = { country_exists = MNB }
+	MNB = { add_opinion_modifier = { target = ROOT modifier = dsa_win_elevators } }
+	add_opinion_modifier = { target = MNB modifier = dsa_win_elevators }
+}
+"""
+
+[[focus]]
+id = "dsa_win_bonds_for_the_elevator"
+name = "Cold Storage"
+desc = "A winter's worth of meat, butter and eggs, in a building that looks like a cathedral and is a good deal colder. It is what independence is made of."
+icon = "GFX_goal_generic_construction2"
+x = 54
+y = 3
+requires = ["dsa_win_the_milk_run"]
+filters = ["INDUSTRY"]
+ai = 6
+reward = """
+dsa_city_better_supply = yes
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_win_whose_city"
+name = "Whose City Is It?"
+desc = "We did not leave because we wanted a flag. We left because of an order. The order may be withdrawn, and then we shall have to think of another reason, or go home."
+icon = "GFX_focus_generic_treaty"
+x = 56
+y = 3
+requires = ["dsa_win_the_milk_run"]
+filters = ["POLITICAL"]
+available = """
+ NOT = { has_idea = dsa_br_first_year_spirit }
+"""
+ai = 8
+reward = """
+add_political_power = 25
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_win_bargain_with_bracken"
+name = "A Bargain With the Province"
+desc = "John Bracken has governed Manitoba since 1922 by never quite disagreeing with anyone. Whoever sits in that office now, start from there: the city keeps its charter, its vote and its hydro, and the province gets its city back."
+icon = "GFX_goal_generic_improve_relations"
+x = 58
+y = 4
+requires = ["dsa_win_whose_city"]
+exclusive = ["dsa_win_a_seat_for_the_city", "dsa_win_the_free_city"]
+filters = ["POLITICAL"]
+available = """
+ country_exists = MNB
+"""
+ai = 9
+reward = """
+add_ideas = dsa_win_the_bargain_spirit
+custom_effect_tooltip = dsa_br_tt_open_home
+set_country_flag = dsa_br_may_go_home
+if = {
+	limit = { country_exists = MNB }
+	MNB = { add_opinion_modifier = { target = ROOT modifier = dsa_win_settled_up } }
+	add_opinion_modifier = { target = MNB modifier = dsa_win_settled_up }
+}
+"""
+
+[[focus]]
+id = "dsa_win_a_seat_for_the_city"
+name = "A Seat for the City"
+desc = "There has never been a province that you can cross by streetcar. The British North America Act does not say that there cannot be one. We looked twice."
+icon = "GFX_goal_generic_major_alliance"
+x = 60
+y = 4
+requires = ["dsa_win_whose_city"]
+exclusive = ["dsa_win_bargain_with_bracken", "dsa_win_the_free_city"]
+filters = ["POLITICAL"]
+available = """
+ country_exists = CAN
+"""
+ai = 4
+reward = """
+custom_effect_tooltip = dsa_br_tt_open_canada
+set_country_flag = dsa_br_may_join_canada
+if = {
+	limit = { country_exists = CAN }
+	CAN = { add_opinion_modifier = { target = ROOT modifier = dsa_win_settled_up } }
+	add_opinion_modifier = { target = CAN modifier = dsa_win_settled_up }
+}
+"""
+
+[[focus]]
+id = "dsa_win_the_free_city"
+name = "The Free City"
+desc = "A quarter of a million people, a trading floor and a very large railway station. Let everyone who comes through it know that they have changed countries. Then sell them a sandwich."
+icon = "GFX_focus_generic_self_management"
+x = 62
+y = 4
+requires = ["dsa_win_whose_city"]
+exclusive = ["dsa_win_bargain_with_bracken", "dsa_win_a_seat_for_the_city"]
+filters = ["POLITICAL"]
+ai = 2
+reward = """
+add_political_power = 100
+dsa_ca_strengthen_militia = yes
+dsa_city_better_supply = yes
+"""
+
+[[focus]]
+id = "dsa_win_the_home_guard"
+name = "Constables Without Clubs"
+desc = "In 1919 the city dismissed its police and hired special constables, with wagon spokes for clubs. Nobody who was there wants to see that again. The new city guard is drawn from every ward, and trained by people who can read."
+icon = "GFX_goal_generic_defence"
+x = 64
+y = 4
+requires = ["dsa_win_whose_city"]
+filters = ["ARMY_XP", "MANPOWER"]
+ai = 4
+reward = """
+dsa_ca_strengthen_militia = yes
+add_manpower = 1500
+add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 500 producer = WIN }
+"""

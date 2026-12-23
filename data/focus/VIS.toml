@@ -1,0 +1,600 @@
+# The Vancouver Island focus tree. Design: docs/design/canada_breakaways.md, citing section 11 of docs/research/ca/british_columbia.md.
+# Region: 740 (Victoria, province 7259). No fascist path: the dossier found nobody, and rules out the April Fool about McKelvie.
+
+[tree]
+layout = "stacked"   # placed by tools/focus_layout.py: x here only orders the focuses
+id = "dsa_vis_tree"
+tag = "VIS"
+initial = "dsa_vis_undo_1866"
+
+[[include]]
+root = "dsa_ca_the_provincial_books"
+dx = 40
+
+[[include]]
+root = "dsa_ca_the_military_district"
+dx = 80
+
+[opinion]
+dsa_vis_pianos = 15
+dsa_vis_the_lease = 30
+dsa_vis_the_boat = 15
+
+[loc]
+dsa_vis_pianos = "Buys at the free port"
+dsa_vis_the_lease = "The lease at Esquimalt"
+dsa_vis_the_boat = "The afternoon boat"
+
+# ==================== Undo 1866 ===================================================
+
+[[focus]]
+id = "dsa_vis_undo_1866"
+name = "Undo 1866"
+desc = "Two colonies were joined in 1866 because neither could pay its debts. The Island's own assembly was against it, and an old governor compared the salute that day to a funeral. The salute has been fired again, in the other direction."
+icon = "GFX_goal_generic_national_unity"
+x = 2
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 50
+add_stability = 0.05
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_vis_the_association_forms_a_government"
+name = "The Association Forms a Government"
+desc = "It has a constitution, seventeen branches and a few hundred members who have paid. Harold Twigg has met most of its bills out of his own pocket. He now finds that he may be allowed to stop."
+icon = "GFX_focus_generic_election"
+x = 4
+y = 1
+requires = ["dsa_vis_undo_1866"]
+exclusive = ["dsa_vis_the_editor_sits_down", "dsa_vis_the_miners_have_a_question"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = democratic democratic > 0.20 }
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = democratic }
+modifier = { factor = 3 democratic > 0.35 }
+"""
+reward = """
+add_popularity = { ideology = democratic popularity = 0.10 }
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_vis_an_island_assembly"
+name = "An Island Assembly"
+desc = "It sits in the old legislature, which was built for a province eight times the size. Members have a committee room each. Several have two."
+icon = "GFX_goal_generic_political_pressure"
+x = 6
+y = 2
+requires = ["dsa_vis_the_association_forms_a_government"]
+filters = ["POLITICAL"]
+ai = 3
+reward = """
+if = {
+	limit = { NOT = { has_government = democratic } }
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+	dsa_promote_real_leader = yes
+}
+dsa_ca_strengthen_government = yes
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_vis_the_colonial_seal"
+name = "The Lawyers Find a Precedent"
+desc = "The Association always held that the British North America Act allowed a new province. Its lawyers have looked again, now that it matters, and are pleased to say that they still think so."
+icon = "GFX_focus_generic_court"
+x = 8
+y = 3
+requires = ["dsa_vis_an_island_assembly"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+add_stability = 0.04
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_vis_everyone_on_the_island"
+name = "Everyone on the Island"
+desc = "The vote goes to every adult who lives here, including the Chinese and Japanese families who worked the mines, the mills and the boats, and have paid the taxes since before the Parliament Buildings had a roof."
+icon = "GFX_focus_generic_universal_suffrage"
+x = 10
+y = 4
+requires = ["dsa_vis_the_colonial_seal"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+add_stability = 0.06
+dsa_ca_strengthen_relief = yes
+add_manpower = 500
+"""
+
+[[focus]]
+id = "dsa_vis_the_editor_sits_down"
+name = "The Editor Sits Down"
+desc = "Bruce McKelvie wrote the articles that began it. The movement has now succeeded, which happens to very few editorials, and he has been asked what the second paragraph was going to say."
+icon = "GFX_focus_generic_printing_press"
+x = 12
+y = 1
+requires = ["dsa_vis_undo_1866"]
+exclusive = ["dsa_vis_the_association_forms_a_government", "dsa_vis_the_miners_have_a_question"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = neutrality neutrality > 0.15 }
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = neutrality }
+modifier = { factor = 3 neutrality > 0.35 }
+"""
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.15 }
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_vis_government_by_editorial"
+name = "Government by Editorial"
+desc = "No parties, no whips and a statement every morning on page four. Corrections are printed the next day, and there have been a few."
+icon = "GFX_focus_generic_radio_communication"
+x = 14
+y = 2
+requires = ["dsa_vis_the_editor_sits_down"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = neutrality neutrality > 0.28 }
+"""
+ai = 3
+reward = """
+if = {
+	limit = { NOT = { has_government = neutrality } }
+	set_politics = { ruling_party = neutrality elections_allowed = yes }
+	dsa_promote_real_leader = yes
+}
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_vis_the_letters_page"
+name = "The Letters Page"
+desc = "Everybody writes in. The cabinet reads the letters aloud on Fridays, and has learned a great deal about drains."
+icon = "GFX_focus_generic_public_meetings"
+x = 16
+y = 3
+requires = ["dsa_vis_government_by_editorial"]
+filters = ["STABILITY"]
+ai = 3
+reward = """
+add_stability = 0.05
+dsa_ca_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_vis_back_to_the_ballot"
+name = "The Editor Puts It to a Vote"
+desc = "A newspaper can start a country, but it ought not to be one. An election is called. McKelvie has promised to print the result, whoever wins, above the fold."
+icon = "GFX_focus_generic_vote"
+x = 18
+y = 4
+requires = ["dsa_vis_the_letters_page"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+set_politics = { ruling_party = neutrality elections_allowed = yes }
+add_stability = 0.08
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_vis_the_miners_have_a_question"
+name = "The Miners Have a Question"
+desc = "The question is who owns the coal, now that nobody owns the Island. It was put very politely, by four hundred men, on the steps of the assembly."
+icon = "GFX_focus_generic_workers"
+x = 20
+y = 1
+requires = ["dsa_vis_undo_1866"]
+exclusive = ["dsa_vis_the_association_forms_a_government", "dsa_vis_the_editor_sits_down"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = communism communism > 0.09 }
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = communism }
+modifier = { factor = 3 communism > 0.35 }
+"""
+reward = """
+add_popularity = { ideology = communism popularity = 0.15 }
+add_war_support = 0.03
+"""
+
+[[focus]]
+id = "dsa_vis_the_council_at_nanaimo"
+name = "The Council at Nanaimo"
+desc = "The government of the Island has moved seventy miles north, into a hall with a stove. Victoria has been told that it may send delegates, and that it will be able to get a cup of tea."
+icon = "GFX_focus_generic_worker_administration"
+x = 22
+y = 2
+requires = ["dsa_vis_the_miners_have_a_question"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = communism communism > 0.28 }
+"""
+ai = 3
+reward = """
+if = {
+	limit = { NOT = { has_government = communism } }
+	set_politics = { ruling_party = communism elections_allowed = no }
+	dsa_promote_real_leader = yes
+}
+dsa_ca_strengthen_camps = yes
+"""
+
+[[focus]]
+id = "dsa_vis_coal_logs_and_boats"
+name = "Coal, Logs and Boats"
+desc = "Mines, camps and canneries elect their own boards. The Empress Hotel has elected one too. The orchestra is on it."
+icon = "GFX_focus_generic_communist_industry"
+x = 24
+y = 3
+requires = ["dsa_vis_the_council_at_nanaimo"]
+filters = ["INDUSTRY", "POLITICAL"]
+ai = 3
+reward = """
+dsa_ca_strengthen_works = yes
+dsa_ca_strengthen_primary = yes
+add_political_power = 25
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_vis_the_garden_question"
+name = "The Garden Question"
+desc = "A comrade moved to dig up the ornamental gardens and plant potatoes. After debate it was agreed to plant the potatoes somewhere else, and to open the gate. Attendance has been remarkable."
+icon = "GFX_focus_generic_self_management"
+x = 26
+y = 4
+requires = ["dsa_vis_coal_logs_and_boats"]
+filters = ["STABILITY"]
+ai = 3
+reward = """
+add_stability = 0.08
+dsa_ca_strengthen_relief = yes
+"""
+
+# ==================== The Island's living =========================================
+
+[[focus]]
+id = "dsa_vis_free_port_of_victoria"
+name = "The Free Port of Victoria"
+desc = "Victoria was a free port when it was a colony, and has not stopped mentioning it. No duties, no questions and a wharf with a brass band. The treasury asks what it is to live on, and is told: rent."
+icon = "GFX_focus_generic_merchant_fleet"
+x = 28
+y = 0
+cost = 5
+filters = ["INDUSTRY"]
+ai = 20
+reward = """
+add_ideas = dsa_vis_free_port_spirit
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_vis_the_monte_carlo_of_the_west"
+name = "The Monte Carlo of the West"
+desc = "McKelvie said it first, and half in jest: the Parliament Buildings would make a very good casino. The dome is already lit at night. The clergy have asked for a meeting, and been offered the ballroom."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 30
+y = 1
+requires = ["dsa_vis_free_port_of_victoria"]
+exclusive = ["dsa_vis_an_island_of_gardens"]
+filters = ["INDUSTRY"]
+ai = 2
+reward = """
+add_ideas = dsa_vis_the_casino_spirit
+add_cic = 400
+"""
+
+[[focus]]
+id = "dsa_vis_an_island_of_gardens"
+name = "An Island for Visitors"
+desc = "Roads, hotels, a decent ferry and salmon that may be caught by a retired colonel. It earns less than roulette. Nobody has to explain it to the bishop."
+icon = "GFX_focus_generic_happy_cheer"
+x = 32
+y = 1
+requires = ["dsa_vis_free_port_of_victoria"]
+exclusive = ["dsa_vis_the_monte_carlo_of_the_west"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 4
+reward = """
+add_stability = 0.05
+if = { limit = { owns_state = 740 } 740 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+add_cic = 200
+"""
+
+[[focus]]
+id = "dsa_vis_the_amusement_park_king"
+name = "Mr. Eslick's Offer"
+desc = "T. H. Eslick builds amusement parks, and has promised the movement money before. This time the treasurer has asked for it in advance. It has been a revelation to both of them."
+icon = "GFX_focus_generic_industrialists"
+x = 34
+y = 2
+requires_any = ["dsa_vis_the_monte_carlo_of_the_west", "dsa_vis_an_island_of_gardens"]
+filters = ["INDUSTRY"]
+ai = 3
+reward = """
+add_cic = 300
+add_political_power = -15
+"""
+
+[[focus]]
+id = "dsa_vis_a_day_in_nanaimo"
+name = "A Day in Nanaimo"
+desc = "The whole cabinet goes up-Island by train, and is kept there until it has been down a mine. The minister of finance has asked to have the shaft described to him instead."
+icon = "GFX_focus_generic_railroad"
+x = 36
+y = 2
+requires_any = ["dsa_vis_the_monte_carlo_of_the_west", "dsa_vis_an_island_of_gardens"]
+filters = ["STABILITY"]
+ai = 5
+reward = """
+add_stability = 0.05
+dsa_ca_strengthen_relief = yes
+if = { limit = { owns_state = 740 } 740 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+"""
+
+[[focus]]
+id = "dsa_vis_doors_not_logs"
+name = "Doors, Not Logs"
+desc = "Every raft of logs towed off to a mill on the mainland is somebody's wages, floating away at two knots. Saw it here."
+icon = "GFX_goal_generic_construct_civ_factory"
+x = 38
+y = 3
+requires = ["dsa_vis_a_day_in_nanaimo"]
+filters = ["INDUSTRY"]
+ai = 4
+reward = """
+add_ideas = dsa_vis_our_own_timber_spirit
+dsa_ca_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_vis_coal_for_the_boats"
+name = "Coal for the Boats"
+desc = "Nanaimo coal once fed half the steamers on the coast. Then came oil. The Island has no oil, and has remembered the coal."
+icon = "GFX_focus_generic_coal_mining"
+x = 40
+y = 3
+requires = ["dsa_vis_a_day_in_nanaimo"]
+filters = ["INDUSTRY"]
+ai = 3
+reward = """
+if = {
+	limit = { owns_state = 740 }
+	add_resource = { type = coal amount = 6 state = 740 }
+}
+add_tech_bonus = { name = dsa_vis_coal_for_the_boats bonus = 0.5 uses = 1 category = industry }
+"""
+
+[[focus]]
+id = "dsa_vis_a_yard_at_esquimalt"
+name = "A Yard at Esquimalt"
+desc = "The dry dock was built for much larger navies than ours, and is mostly used by gulls. Hire back the shipwrights, and evict the gulls."
+icon = "GFX_goal_generic_construct_naval_dockyard"
+x = 42
+y = 4
+requires = ["dsa_vis_doors_not_logs"]
+filters = ["INDUSTRY", "NAVY_XP"]
+ai = 4
+reward = """
+if = {
+	limit = { owns_state = 740 }
+	740 = {
+		add_extra_state_shared_building_slots = 1
+		add_building_construction = { type = dockyard level = 1 instant_build = yes }
+	}
+}
+navy_experience = 10
+"""
+
+[[focus]]
+id = "dsa_vis_one_island"
+name = "One Island, Two Capitals"
+desc = "The assembly will sit in Nanaimo every summer. The members from Victoria have been assured that there is a hotel. It has not been described to them."
+icon = "GFX_goal_generic_improve_relations"
+x = 44
+y = 4
+requires = ["dsa_vis_coal_for_the_boats"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+add_ideas = dsa_vis_a_real_island_spirit
+"""
+
+# ==================== Province or Crown Colony ====================================
+
+[[focus]]
+id = "dsa_vis_province_or_crown_colony"
+name = "Province or Crown Colony?"
+desc = "The movement never settled this, on the ground that it would not come up. It has come up. Half of the Association wants a premier, the other half wants a governor with a hat, and both have brought sandwiches."
+icon = "GFX_focus_generic_treaty"
+x = 46
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+available = """
+ NOT = { has_idea = dsa_br_first_year_spirit }
+"""
+ai = 10
+reward = """
+add_political_power = 25
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_vis_the_tenth_province"
+name = "An Equal, at Last"
+desc = "Go back to Ottawa, and not by way of Vancouver. The Island would sit at the table as itself, for the first time since there was a table."
+icon = "GFX_goal_generic_major_alliance"
+x = 48
+y = 1
+requires = ["dsa_vis_province_or_crown_colony"]
+exclusive = ["dsa_vis_the_governors_hat", "dsa_vis_the_afternoon_boat", "dsa_vis_nobodys_island"]
+filters = ["POLITICAL"]
+available = """
+ country_exists = CAN
+"""
+ai = 6
+reward = """
+custom_effect_tooltip = dsa_br_tt_open_canada
+set_country_flag = dsa_br_may_join_canada
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_vis_the_governors_hat"
+name = "The Governor's Hat"
+desc = "Some of the Association only ever wanted to be a Crown colony again. London has fewer volunteers than it used to, and may be touched."
+icon = "GFX_focus_generic_monarchy_1"
+x = 50
+y = 1
+requires = ["dsa_vis_province_or_crown_colony"]
+exclusive = ["dsa_vis_the_tenth_province", "dsa_vis_the_afternoon_boat", "dsa_vis_nobodys_island"]
+filters = ["POLITICAL"]
+available = """
+ country_exists = ENG
+"""
+ai = 7
+reward = """
+custom_effect_tooltip = dsa_br_tt_open_london
+set_country_flag = dsa_br_may_ask_london
+add_war_support = 0.03
+"""
+
+[[focus]]
+id = "dsa_vis_the_afternoon_boat"
+name = "The Afternoon Boat"
+desc = "The mainland has the wheat, the doctors and most of our cousins. We could go home on terms: an Island budget, voted by Island members, and the capital left where it is."
+icon = "GFX_focus_generic_british_trade"
+x = 52
+y = 1
+requires = ["dsa_vis_province_or_crown_colony"]
+exclusive = ["dsa_vis_the_tenth_province", "dsa_vis_the_governors_hat", "dsa_vis_nobodys_island"]
+filters = ["POLITICAL"]
+available = """
+ country_exists = BCL
+"""
+ai = 3
+reward = """
+custom_effect_tooltip = dsa_br_tt_open_home
+set_country_flag = dsa_br_may_go_home
+if = {
+	limit = { country_exists = BCL }
+	BCL = { add_opinion_modifier = { target = ROOT modifier = dsa_vis_the_boat } }
+	add_opinion_modifier = { target = BCL modifier = dsa_vis_the_boat }
+}
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_vis_nobodys_island"
+name = "Nobody's Island"
+desc = "A small country with a good climate and no quarrels. It has worked for others. They had more mountains, and fewer navies wanting to rent the harbor."
+icon = "GFX_goal_generic_neutrality_focus"
+x = 54
+y = 1
+requires = ["dsa_vis_province_or_crown_colony"]
+exclusive = ["dsa_vis_the_tenth_province", "dsa_vis_the_governors_hat", "dsa_vis_the_afternoon_boat"]
+filters = ["POLITICAL"]
+ai = 2
+reward = """
+add_political_power = 100
+add_stability = 0.03
+dsa_ca_strengthen_militia = yes
+"""
+
+[[focus]]
+id = "dsa_vis_lease_esquimalt"
+name = "Lease Esquimalt"
+desc = "The finest anchorage on the coast, with two big guns and a view. We cannot afford to sail out of it, so rent it to a navy that can. The lease names the tenants it allows. It is a short list, and Tokyo is not on it."
+icon = "GFX_focus_generic_merchant_fleet"
+x = 56
+y = 2
+requires_any = ["dsa_vis_the_tenth_province", "dsa_vis_the_governors_hat", "dsa_vis_the_afternoon_boat", "dsa_vis_nobodys_island"]
+filters = ["NAVY_XP", "INDUSTRY"]
+ai = 5
+reward = """
+add_ideas = dsa_vis_the_naval_lease_spirit
+if = {
+	limit = { country_exists = ENG }
+	ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_vis_the_lease } }
+	add_opinion_modifier = { target = ENG modifier = dsa_vis_the_lease }
+}
+if = {
+	limit = { country_exists = CAN }
+	CAN = { add_opinion_modifier = { target = ROOT modifier = dsa_vis_the_lease } }
+	add_opinion_modifier = { target = CAN modifier = dsa_vis_the_lease }
+}
+"""
+
+[[focus]]
+id = "dsa_vis_the_douglas_purchases"
+name = "Remember the Purchases"
+desc = "The old colony signed purchases for some of its land, and the governments after it forgot what they had promised. The papers still exist. Have them read by a court, with the people whose grandfathers signed them in the room."
+icon = "GFX_focus_generic_sympathetic_judges"
+x = 58
+y = 2
+requires_any = ["dsa_vis_the_tenth_province", "dsa_vis_the_governors_hat", "dsa_vis_the_afternoon_boat", "dsa_vis_nobodys_island"]
+filters = ["STABILITY"]
+ai = 3
+reward = """
+add_stability = 0.05
+add_political_power = -25
+dsa_ca_strengthen_relief = yes
+"""
+
+[[focus]]
+id = "dsa_vis_guns_on_the_strait"
+name = "Guns on the Strait"
+desc = "Whoever holds the strait decides who sees Vancouver. We hold one side of it, with a telescope."
+icon = "GFX_focus_generic_coastal_fort"
+x = 60
+y = 3
+requires = ["dsa_vis_lease_esquimalt"]
+filters = ["ARMY_XP", "NAVY_XP"]
+ai = 3
+reward = """
+if = {
+	limit = { owns_state = 740 }
+	740 = { add_building_construction = { type = coastal_bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } } }
+}
+if = {
+	limit = { owns_state = 740 }
+	740 = { add_building_construction = { type = coastal_bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } } }
+}
+add_tech_bonus = { name = dsa_vis_guns_on_the_strait bonus = 0.5 uses = 1 category = artillery }
+"""
+
+[[focus]]
+id = "dsa_vis_the_islands_scottish"
+name = "The Island's Scottish"
+desc = "The regiment has kilts, a drill hall and more retired officers than any other on earth. Ask some of them to stop being retired."
+icon = "GFX_focus_generic_reinforcing_the_supply_network"
+x = 62
+y = 3
+requires = ["dsa_vis_lease_esquimalt"]
+filters = ["ARMY_XP", "MANPOWER"]
+ai = 3
+reward = """
+dsa_ca_strengthen_militia = yes
+add_manpower = 1000
+add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 500 producer = VIS }
+"""

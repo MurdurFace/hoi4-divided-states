@@ -1,0 +1,669 @@
+focus_tree = {
+	id = dsa_cbr_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = CBR
+		}
+	}
+	default = no
+	reset_on_civilwar = no
+	initial_show_position = { focus = dsa_cbr_the_court_house_again }
+	continuous_focus_position = { x = 50 y = 1660 }
+
+	shared_focus = dsa_ca_the_provincial_books
+	shared_focus = dsa_ca_the_military_district
+
+	focus = {
+		id = dsa_cbr_the_court_house_again
+		icon = GFX_goal_generic_national_unity
+		x = 2
+		y = 0
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 20
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.05
+			dsa_ca_strengthen_government = yes
+		}
+	}
+
+	focus = {
+		id = dsa_cbr_glace_bay_has_a_mayor
+		icon = GFX_focus_generic_election
+		x = 0
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_cbr_the_court_house_again }
+		mutually_exclusive = { focus = dsa_cbr_the_towns_agree focus = dsa_cbr_the_wash_house_meeting }
+		available = {
+			OR = { has_government = democratic democratic > 0.20 }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 20 has_government = democratic }
+			modifier = { factor = 3 democratic > 0.35 }
+		}
+		completion_reward = {
+			add_popularity = { ideology = democratic popularity = 0.10 }
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = dsa_cbr_the_checkoff_and_the_charter
+		icon = GFX_focus_generic_court
+		x = 0
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_cbr_glace_bay_has_a_mayor }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_government = democratic } }
+				set_politics = { ruling_party = democratic elections_allowed = yes }
+				dsa_promote_real_leader = yes
+			}
+			dsa_ca_strengthen_government = yes
+			add_political_power = 25
+			if = { limit = { has_idea = dsa_cbr_two_unions_spirit } remove_ideas = dsa_cbr_two_unions_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_cbr_one_member_one_lamp
+		icon = GFX_focus_generic_vote
+		x = 0
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_cbr_the_checkoff_and_the_charter }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_stability = 0.05
+			dsa_ca_strengthen_relief = yes
+		}
+	}
+
+	focus = {
+		id = dsa_cbr_the_opposition_is_seated
+		icon = GFX_focus_generic_freedom_council
+		x = 0
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_cbr_one_member_one_lamp }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.04
+			dsa_ca_strengthen_government = yes
+		}
+	}
+
+	focus = {
+		id = dsa_cbr_the_towns_agree
+		icon = GFX_focus_generic_conference
+		x = 2
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_cbr_the_court_house_again }
+		mutually_exclusive = { focus = dsa_cbr_glace_bay_has_a_mayor focus = dsa_cbr_the_wash_house_meeting }
+		available = {
+			OR = { has_government = neutrality neutrality > 0.20 }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 20 has_government = neutrality }
+			modifier = { factor = 3 neutrality > 0.35 }
+		}
+		completion_reward = {
+			add_popularity = { ideology = neutrality popularity = 0.15 }
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_cbr_the_council_of_towns
+		icon = GFX_focus_generic_commission
+		x = 2
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_cbr_the_towns_agree }
+		available = {
+			OR = { has_government = neutrality neutrality > 0.30 }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 3
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_government = neutrality } }
+				set_politics = { ruling_party = neutrality elections_allowed = yes }
+				dsa_promote_real_leader = yes
+			}
+			dsa_ca_strengthen_government = yes
+		}
+	}
+
+	focus = {
+		id = dsa_cbr_the_sewer_party
+		icon = GFX_focus_generic_low_cost_housing
+		x = 2
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_cbr_the_council_of_towns }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 3
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			dsa_ca_strengthen_relief = yes
+		}
+	}
+
+	focus = {
+		id = dsa_cbr_the_mayors_go_to_the_voters
+		icon = GFX_focus_generic_universal_suffrage
+		x = 2
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_cbr_the_sewer_party }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			set_politics = { ruling_party = neutrality elections_allowed = yes }
+			add_stability = 0.08
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = dsa_cbr_the_wash_house_meeting
+		icon = GFX_focus_generic_workers
+		x = 4
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_cbr_the_court_house_again }
+		mutually_exclusive = { focus = dsa_cbr_glace_bay_has_a_mayor focus = dsa_cbr_the_towns_agree }
+		available = {
+			OR = { has_government = communism communism > 0.20 }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 20 has_government = communism }
+			modifier = { factor = 3 communism > 0.35 }
+		}
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.15 }
+			add_war_support = 0.03
+		}
+	}
+
+	focus = {
+		id = dsa_cbr_the_left_wins_the_vote
+		icon = GFX_focus_generic_worker_administration
+		x = 4
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_cbr_the_wash_house_meeting }
+		available = {
+			OR = { has_government = communism communism > 0.30 }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_government = communism } }
+				set_politics = { ruling_party = communism elections_allowed = no }
+				dsa_promote_real_leader = yes
+			}
+			dsa_ca_strengthen_camps = yes
+			if = { limit = { has_idea = dsa_cbr_two_unions_spirit } remove_ideas = dsa_cbr_two_unions_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_cbr_the_pits_are_ours
+		icon = GFX_focus_generic_communist_industry
+		x = 4
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_cbr_the_left_wins_the_vote }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_ideas = dsa_cbr_our_pits_spirit
+			add_stability = -0.03
+			if = { limit = { has_idea = dsa_cbr_hundred_days_spirit } remove_ideas = dsa_cbr_hundred_days_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_cbr_the_executive_can_lose
+		icon = GFX_focus_generic_vote
+		x = 4
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_cbr_the_pits_are_ours }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_stability = 0.08
+			add_political_power = 50
+			dsa_ca_strengthen_relief = yes
+		}
+	}
+
+	focus = {
+		id = dsa_cbr_the_company_or_the_country
+		icon = GFX_focus_generic_coal_mining
+		x = 10
+		y = 0
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 20
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_political_power = 25
+			add_cic = 200
+			dsa_ca_strengthen_works = yes
+			if = { limit = { has_idea = dsa_cbr_hundred_days_spirit } remove_ideas = dsa_cbr_hundred_days_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_cbr_a_contract_for_coal
+		icon = GFX_focus_generic_concessions
+		x = 9
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_cbr_the_company_or_the_country }
+		mutually_exclusive = { focus = dsa_cbr_a_public_mine_board }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_ideas = dsa_cbr_steady_work_spirit
+			add_cic = 300
+			if = { limit = { has_idea = dsa_cbr_hundred_days_spirit } remove_ideas = dsa_cbr_hundred_days_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_cbr_a_public_mine_board
+		icon = GFX_focus_generic_mining_industry
+		x = 11
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_cbr_the_company_or_the_country }
+		mutually_exclusive = { focus = dsa_cbr_a_contract_for_coal }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 3
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			dsa_ca_strengthen_works = yes
+			if = {
+				limit = { owns_state = 1230 }
+				add_resource = { type = coal amount = 8 state = 1230 }
+			}
+			add_political_power = -25
+		}
+	}
+
+	focus = {
+		id = dsa_cbr_one_union_again
+		icon = GFX_focus_generic_workers
+		x = 7
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_cbr_a_contract_for_coal focus = dsa_cbr_a_public_mine_board }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 25
+			if = { limit = { has_idea = dsa_cbr_two_unions_spirit } remove_ideas = dsa_cbr_two_unions_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_cbr_the_steel_plant_relit
+		icon = GFX_focus_generic_steel
+		x = 11
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_cbr_a_contract_for_coal focus = dsa_cbr_a_public_mine_board }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			if = {
+				limit = { owns_state = 1230 }
+				add_resource = { type = steel amount = 8 state = 1230 }
+			}
+			add_tech_bonus = { name = dsa_cbr_the_steel_plant_relit bonus = 0.5 uses = 1 category = industry }
+		}
+	}
+
+	focus = {
+		id = dsa_cbr_ore_across_the_water
+		icon = GFX_focus_generic_merchant_fleet
+		x = 11
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_cbr_the_steel_plant_relit }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_ideas = dsa_cbr_ore_from_bell_island_spirit
+			if = {
+				limit = { country_exists = NFL }
+				NFL = { add_opinion_modifier = { target = ROOT modifier = dsa_cbr_ore } }
+				add_opinion_modifier = { target = NFL modifier = dsa_cbr_ore }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_cbr_the_study_clubs
+		icon = GFX_focus_generic_education
+		x = 9
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_cbr_a_contract_for_coal focus = dsa_cbr_a_public_mine_board }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			add_ideas = dsa_cbr_co_operative_island_spirit
+			dsa_ca_strengthen_primary = yes
+		}
+	}
+
+	focus = {
+		id = dsa_cbr_gaelic_and_french
+		icon = GFX_focus_generic_printing_press
+		x = 9
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_cbr_the_study_clubs }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_stability = 0.04
+			dsa_ca_strengthen_relief = yes
+		}
+	}
+
+	focus = {
+		id = dsa_cbr_the_eleventh_of_june
+		icon = GFX_focus_generic_happy_cheer
+		x = 7
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_cbr_one_union_again }
+		prerequisite = { focus = dsa_cbr_the_study_clubs }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			add_ideas = dsa_cbr_eleventh_of_june_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_cbr_rails_nails_and_wire
+		icon = GFX_focus_generic_steel_mill
+		x = 10
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_cbr_ore_across_the_water }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			army_experience = 5
+		}
+	}
+
+	focus = {
+		id = dsa_cbr_a_winter_harbor
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 12
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_cbr_ore_across_the_water }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 3 }
+		completion_reward = {
+			if = {
+				limit = { owns_state = 1230 }
+				1230 = { add_building_construction = { type = naval_base level = 1 instant_build = yes province = 4430 } }
+			}
+			add_equipment_to_stockpile = { type = convoy_1 amount = 5 producer = CBR }
+		}
+	}
+
+	focus = {
+		id = dsa_cbr_whose_island
+		icon = GFX_focus_generic_treaty
+		x = 17
+		y = 0
+		cost = 5
+		available = {
+			NOT = { has_idea = dsa_br_first_year_spirit }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_political_power = 25
+			dsa_ca_strengthen_government = yes
+		}
+	}
+
+	focus = {
+		id = dsa_cbr_the_promise_of_1886
+		icon = GFX_goal_generic_improve_relations
+		x = 15
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_cbr_whose_island }
+		mutually_exclusive = { focus = dsa_cbr_a_commonwealth_of_miners focus = dsa_cbr_home_by_the_ferry }
+		available = {
+			country_exists = CAN
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 8
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			custom_effect_tooltip = dsa_br_tt_open_canada
+			set_country_flag = dsa_br_may_join_canada
+			if = {
+				limit = { country_exists = CAN }
+				CAN = { add_opinion_modifier = { target = ROOT modifier = dsa_cbr_court_house } }
+				add_opinion_modifier = { target = CAN modifier = dsa_cbr_court_house }
+			}
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_cbr_home_by_the_ferry
+		icon = GFX_focus_generic_british_trade
+		x = 17
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_cbr_whose_island }
+		mutually_exclusive = { focus = dsa_cbr_a_commonwealth_of_miners focus = dsa_cbr_the_promise_of_1886 }
+		available = {
+			country_exists = NVS
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 6
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			custom_effect_tooltip = dsa_br_tt_open_home
+			set_country_flag = dsa_br_may_go_home
+			if = {
+				limit = { country_exists = NVS }
+				NVS = { add_opinion_modifier = { target = ROOT modifier = dsa_cbr_coal_customer } }
+				add_opinion_modifier = { target = NVS modifier = dsa_cbr_coal_customer }
+			}
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = dsa_cbr_a_commonwealth_of_miners
+		icon = GFX_focus_generic_self_management
+		x = 19
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_cbr_whose_island }
+		mutually_exclusive = { focus = dsa_cbr_home_by_the_ferry focus = dsa_cbr_the_promise_of_1886 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_political_power = 100
+			dsa_ca_strengthen_militia = yes
+			dsa_ca_strengthen_works = yes
+		}
+	}
+
+	focus = {
+		id = dsa_cbr_customers_for_the_coal
+		icon = GFX_goal_generic_trade
+		x = 16
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_cbr_the_promise_of_1886 focus = dsa_cbr_home_by_the_ferry focus = dsa_cbr_a_commonwealth_of_miners }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_cic = 400
+			add_tech_bonus = { name = dsa_cbr_customers_for_the_coal bonus = 0.5 uses = 1 category = industry }
+			add_equipment_to_stockpile = { type = convoy_1 amount = 5 producer = CBR }
+		}
+	}
+
+	focus = {
+		id = dsa_cbr_the_highlanders
+		icon = GFX_focus_generic_reinforcing_the_supply_network
+		x = 18
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_cbr_the_promise_of_1886 focus = dsa_cbr_home_by_the_ferry focus = dsa_cbr_a_commonwealth_of_miners }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			base = 3
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			dsa_ca_strengthen_militia = yes
+			add_manpower = 1500
+			add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 500 producer = CBR }
+		}
+	}
+
+	focus = {
+		id = dsa_cbr_guns_at_the_harbor_mouth
+		icon = GFX_focus_generic_coastal_fort
+		x = 18
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_cbr_the_highlanders }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 3
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			if = {
+				limit = { owns_state = 1230 }
+				1230 = { add_building_construction = { type = coastal_bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } } }
+			}
+			if = {
+				limit = { owns_state = 1230 }
+				1230 = { add_building_construction = { type = coastal_bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } } }
+			}
+			add_tech_bonus = { name = dsa_cbr_guns_at_the_harbor_mouth bonus = 0.5 uses = 1 category = artillery }
+		}
+	}
+
+}

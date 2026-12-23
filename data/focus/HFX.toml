@@ -1,0 +1,644 @@
+# The Halifax focus tree. Design: docs/design/canada_breakaways.md, citing the Halifax section of docs/research/ca/nova_scotia.md.
+# Region: 464 (Halifax, province 7361). An imposed settlement: nobody in the 1930s is known to have asked for a free Halifax.
+# No fascist path: the dossier found nobody. Nothing here jokes about the explosion of 1917.
+
+[tree]
+layout = "stacked"   # placed by tools/focus_layout.py: x here only orders the focuses
+id = "dsa_hfx_tree"
+tag = "HFX"
+initial = "dsa_hfx_the_city_has_been_leased"
+
+[[include]]
+root = "dsa_ca_the_military_district"
+dx = 40
+
+[opinion]
+dsa_hfx_the_coal = 20
+dsa_hfx_the_anchorage = 30
+dsa_hfx_the_capital = 25
+
+[loc]
+dsa_hfx_the_coal = "The coal agreement"
+dsa_hfx_the_anchorage = "The use of the harbor"
+dsa_hfx_the_capital = "The old capital"
+
+# ==================== Who the harbor is for =======================================
+
+[[focus]]
+id = "dsa_hfx_the_city_has_been_leased"
+name = "The City Has Been Leased"
+desc = "Until the question of Confederation is settled, says the agreement, the harbor will be held apart. It is modeled on Danzig, about which people had been reading, and not with envy. There is no clause that says what the city is to do in the meantime."
+icon = "GFX_focus_generic_conference"
+x = 2
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 50
+add_stability = 0.05
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_hfx_the_commissioners_unpack"
+name = "The Commissioners Unpack"
+desc = "Three gentlemen with good luggage. One is from London, one is from Ottawa and one is from here, and it is the third who has been given the smallest office."
+icon = "GFX_focus_generic_commission"
+x = 4
+y = 1
+requires = ["dsa_hfx_the_city_has_been_leased"]
+exclusive = ["dsa_hfx_the_council_reads_the_lease", "dsa_hfx_the_piers_have_a_say"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = neutrality neutrality > 0.20 }
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = neutrality }
+modifier = { factor = 3 neutrality > 0.35 }
+"""
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.10 }
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_hfx_the_commissions_first_report"
+name = "The Commission's First Report"
+desc = "It finds that the harbor is deep. It goes on to find that the people are poor, that the houses are old and that nobody has been asked. This part was written by the man in the smallest office."
+icon = "GFX_focus_generic_stockpile_currency"
+x = 6
+y = 2
+requires = ["dsa_hfx_the_commissioners_unpack"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = neutrality neutrality > 0.28 }
+"""
+ai = 3
+reward = """
+if = {
+	limit = { NOT = { has_government = neutrality } }
+	set_politics = { ruling_party = neutrality elections_allowed = yes }
+	dsa_promote_real_leader = yes
+}
+dsa_ca_strengthen_government = yes
+add_cic = 200
+"""
+
+[[focus]]
+id = "dsa_hfx_seats_for_the_city"
+name = "Seats for the City"
+desc = "Four commissioners are to be elected by the wards. London has no objection. Ottawa has no objection in principle, which took it a further three weeks."
+icon = "GFX_focus_generic_conference"
+x = 8
+y = 3
+requires = ["dsa_hfx_the_commissions_first_report"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+add_stability = 0.06
+dsa_ca_strengthen_relief = yes
+"""
+
+[[focus]]
+id = "dsa_hfx_the_commission_votes_itself_out"
+name = "The Commission Votes Itself Out"
+desc = "There will be an election, and the commission will advise whoever wins it. The gentleman from London says that he has never been dismissed so pleasantly."
+icon = "GFX_focus_generic_vote"
+x = 10
+y = 4
+requires = ["dsa_hfx_seats_for_the_city"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+set_politics = { ruling_party = neutrality elections_allowed = yes }
+add_stability = 0.08
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_hfx_the_council_reads_the_lease"
+name = "The Council Reads the Lease"
+desc = "It asks for a copy. It is sent a copy. It reads it aloud, in the council chamber, to a gallery which had come for a debate on dog licenses."
+icon = "GFX_focus_generic_court"
+x = 12
+y = 1
+requires = ["dsa_hfx_the_city_has_been_leased"]
+exclusive = ["dsa_hfx_the_commissioners_unpack", "dsa_hfx_the_piers_have_a_say"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = democratic democratic > 0.20 }
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = democratic }
+modifier = { factor = 3 democratic > 0.35 }
+"""
+reward = """
+add_popularity = { ideology = democratic popularity = 0.15 }
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_hfx_the_city_governs_itself"
+name = "The City Governs Itself"
+desc = "If the harbor cannot belong to the province, and may not belong to either navy, then there is a short list of people left. The council has moved to add the city's name to the lease."
+icon = "GFX_focus_generic_election"
+x = 14
+y = 2
+requires = ["dsa_hfx_the_council_reads_the_lease"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = democratic democratic > 0.30 }
+"""
+ai = 3
+reward = """
+if = {
+	limit = { NOT = { has_government = democratic } }
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+	dsa_promote_real_leader = yes
+}
+dsa_ca_strengthen_government = yes
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_hfx_every_ward_and_beyond"
+name = "Every Ward, and Beyond"
+desc = "The vote no longer depends on property, or on which side of the last streetlamp a person lives. The clerk was sent out with a new list, and stout shoes."
+icon = "GFX_focus_generic_universal_suffrage"
+x = 16
+y = 3
+requires = ["dsa_hfx_the_city_governs_itself"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+add_stability = 0.06
+dsa_ca_strengthen_relief = yes
+add_manpower = 500
+"""
+
+[[focus]]
+id = "dsa_hfx_the_two_mayors"
+name = "Dartmouth Would Like a Word"
+desc = "It is across the harbor, it has nine thousand people, and nobody had remembered to put it in the lease. It is offered a seat, a ferry timetable and an apology."
+icon = "GFX_focus_generic_public_meetings"
+x = 18
+y = 4
+requires = ["dsa_hfx_every_ward_and_beyond"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+add_political_power = 75
+add_stability = 0.04
+dsa_ca_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_hfx_the_piers_have_a_say"
+name = "The Piers Have a Say"
+desc = "A harbor is a hole with water in it. It is the men on the piers who make it a port. They have stopped for an hour, so that this can be appreciated."
+icon = "GFX_focus_generic_workers"
+x = 20
+y = 1
+requires = ["dsa_hfx_the_city_has_been_leased"]
+exclusive = ["dsa_hfx_the_commissioners_unpack", "dsa_hfx_the_council_reads_the_lease"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = communism communism > 0.09 }
+"""
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = communism }
+modifier = { factor = 3 communism > 0.35 }
+"""
+reward = """
+add_popularity = { ideology = communism popularity = 0.15 }
+add_war_support = 0.03
+"""
+
+[[focus]]
+id = "dsa_hfx_the_port_workers_committee"
+name = "The Port Workers' Committee"
+desc = "It meets in a shed, between tides. London has asked with whom it should correspond. It was told Pier Two."
+icon = "GFX_focus_generic_worker_administration"
+x = 22
+y = 2
+requires = ["dsa_hfx_the_piers_have_a_say"]
+filters = ["POLITICAL"]
+available = """
+OR = { has_government = communism communism > 0.28 }
+"""
+ai = 3
+reward = """
+if = {
+	limit = { NOT = { has_government = communism } }
+	set_politics = { ruling_party = communism elections_allowed = no }
+	dsa_promote_real_leader = yes
+}
+dsa_ca_strengthen_camps = yes
+"""
+
+[[focus]]
+id = "dsa_hfx_the_ships_are_unloaded"
+name = "The Ships Are Still Unloaded"
+desc = "Both navies had expected the cranes to stop. The cranes did not stop. The foremen did, and it has saved eleven minutes a ship."
+icon = "GFX_focus_generic_communist_industry"
+x = 24
+y = 3
+requires = ["dsa_hfx_the_port_workers_committee"]
+filters = ["INDUSTRY", "POLITICAL"]
+ai = 3
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_hfx_the_committee_goes_ashore"
+name = "The Committee Goes Ashore"
+desc = "Clerks, teachers and fishermen have asked who speaks for them. The port workers looked at one another, and called an election for the other half of the committee."
+icon = "GFX_focus_generic_freedom_council"
+x = 26
+y = 4
+requires = ["dsa_hfx_the_ships_are_unloaded"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 3
+reward = """
+add_stability = 0.08
+dsa_ca_strengthen_relief = yes
+add_political_power = 50
+"""
+
+# ==================== Coal, piers and houses ======================================
+
+[[focus]]
+id = "dsa_hfx_the_coal_agreement"
+name = "The Coal Agreement"
+desc = "Cape Breton has coal and wants buyers. We have stoves. Two countries have seldom understood each other so well, and there is no need for either to say anything about 1820."
+icon = "GFX_focus_generic_coal_mining"
+x = 28
+y = 0
+cost = 5
+filters = ["INDUSTRY"]
+ai = 20
+reward = """
+dsa_city_fill_stores = yes
+add_political_power = 25
+if = {
+	limit = { country_exists = CBR }
+	CBR = { add_opinion_modifier = { target = ROOT modifier = dsa_hfx_the_coal } }
+	add_opinion_modifier = { target = CBR modifier = dsa_hfx_the_coal }
+}
+"""
+
+[[focus]]
+id = "dsa_hfx_the_potato_boats"
+name = "The Potato Boats"
+desc = "Prince Edward Island grows potatoes and will sell them to anyone who has a wharf. They come over by schooner. So does the news, and it is about potatoes."
+icon = "GFX_focus_generic_farmland"
+x = 30
+y = 1
+requires = ["dsa_hfx_the_coal_agreement"]
+filters = ["INDUSTRY"]
+ai = 8
+reward = """
+dsa_city_better_supply = yes
+if = {
+	limit = { country_exists = PEI }
+	PEI = { add_opinion_modifier = { target = ROOT modifier = dsa_hfx_the_coal } }
+	add_opinion_modifier = { target = PEI modifier = dsa_hfx_the_coal }
+}
+"""
+
+[[focus]]
+id = "dsa_hfx_hiring_by_the_list"
+name = "Hiring by the List"
+desc = "Longshoremen have always been picked at the gate, by a man who knew them, or did not. Now there is a list. The man at the gate has been put on it."
+icon = "GFX_focus_generic_self_management"
+x = 32
+y = 1
+requires = ["dsa_hfx_the_coal_agreement"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 6
+reward = """
+add_ideas = dsa_hfx_every_pier_spirit
+dsa_ca_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_hfx_ocean_terminals"
+name = "The Ocean Terminals"
+desc = "The new piers were built for liners, and a grain ship looks out of place at them. It pays the same dues. A sign has been put up asking crews not to feed the gulls from the first-class gangway."
+icon = "GFX_focus_generic_merchant_fleet"
+x = 34
+y = 1
+requires = ["dsa_hfx_the_coal_agreement"]
+filters = ["INDUSTRY"]
+ai = 7
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_equipment_to_stockpile = { type = convoy_1 amount = 10 producer = HFX }
+"""
+
+[[focus]]
+id = "dsa_hfx_the_refinery"
+name = "The Refinery Across the Water"
+desc = "It stands on the Dartmouth side, and turns crude from the south into everything that a ship drinks. It is the only thing in the harbor that both navies ask after by name."
+icon = "GFX_focus_generic_energy"
+x = 36
+y = 2
+requires = ["dsa_hfx_ocean_terminals"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_tech_bonus = { name = dsa_hfx_the_refinery bonus = 0.5 uses = 1 category = industry }
+if = {
+	limit = { owns_state = 464 }
+	add_resource = { type = oil amount = 2 state = 464 }
+}
+"""
+
+[[focus]]
+id = "dsa_hfx_the_shipyard"
+name = "The Shipyard Takes Orders"
+desc = "Repairs, mostly. Then trawlers, then something that looks like a trawler and carries a gun. The yard has not remarked on the difference."
+icon = "GFX_goal_generic_construct_naval_dockyard"
+x = 38
+y = 2
+requires = ["dsa_hfx_ocean_terminals"]
+filters = ["INDUSTRY", "NAVY_XP"]
+ai = 6
+reward = """
+if = {
+	limit = { owns_state = 464 }
+	464 = {
+		add_extra_state_shared_building_slots = 1
+		add_building_construction = { type = dockyard level = 1 instant_build = yes }
+	}
+}
+navy_experience = 10
+"""
+
+[[focus]]
+id = "dsa_hfx_a_cold_store"
+name = "A Cold Store on the Wharf"
+desc = "Fish going out, beef coming in. In a siege it would last the city three months. The commission has asked that the word 'siege' be taken off the door."
+icon = "GFX_goal_generic_construction2"
+x = 40
+y = 2
+requires = ["dsa_hfx_the_potato_boats"]
+filters = ["INDUSTRY"]
+ai = 6
+reward = """
+dsa_city_better_supply = yes
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_hfx_houses_first"
+name = "Houses First"
+desc = "Too many of the houses are damp, and the rest are full. If the ships come back there will be twice as many people. Build now, while there is someone in the room who remembers what it is like not to have."
+icon = "GFX_focus_generic_low_cost_housing"
+x = 42
+y = 2
+requires = ["dsa_hfx_hiring_by_the_list"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 5
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+dsa_ca_strengthen_relief = yes
+"""
+
+[[focus]]
+id = "dsa_hfx_water_for_africville"
+name = "Water for Africville"
+desc = "Africville pays city taxes, on the shore of the Basin. It has no water main, no sewer, and more rail lines than it asked for. It has petitioned for the first two for years. Lay the pipe, pave the road, and leave the village where it is."
+icon = "GFX_focus_generic_welfare"
+x = 44
+y = 3
+requires = ["dsa_hfx_houses_first"]
+filters = ["STABILITY"]
+ai = 6
+reward = """
+add_ideas = dsa_hfx_water_on_every_street_spirit
+add_political_power = -15
+"""
+
+[[focus]]
+id = "dsa_hfx_the_marine_laboratory"
+name = "The Marine Laboratory"
+desc = "Dalhousie has the scientists and the harbor has the problem. Fit a listening device to a wharf and ask what it hears. So far it has heard cod."
+icon = "GFX_goal_generic_scientific_exchange"
+x = 46
+y = 3
+requires = ["dsa_hfx_the_shipyard"]
+filters = ["RESEARCH"]
+ai = 6
+reward = """
+add_research_slot = 1
+add_tech_bonus = { name = dsa_hfx_the_marine_laboratory bonus = 0.5 uses = 1 category = naval_equipment }
+"""
+
+[[focus]]
+id = "dsa_hfx_a_machine_shop_by_the_yard"
+name = "The Dockyard Machine Shops"
+desc = "Somebody has to make the guns that go on the trawlers that are not trawlers."
+icon = "GFX_goal_generic_construct_mil_factory"
+x = 48
+y = 3
+requires = ["dsa_hfx_the_shipyard"]
+filters = ["INDUSTRY"]
+ai = 4
+reward = """
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+}
+army_experience = 5
+"""
+
+# ==================== Whose harbor ================================================
+
+[[focus]]
+id = "dsa_hfx_whose_harbor"
+name = "Whose Harbor?"
+desc = "The commission calls it a settlement. The navies call it an anchorage, and the province calls it a theft. The people who live here call it Halifax, and would like to know what else they are to be called."
+icon = "GFX_focus_generic_treaty"
+x = 50
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+available = """
+ NOT = { has_idea = dsa_br_first_year_spirit }
+"""
+ai = 12
+reward = """
+add_political_power = 25
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_hfx_the_kings_harbor"
+name = "The King's Harbor"
+desc = "The Royal Navy went home in 1906, and has been sending postcards ever since. Let it come back, on a lease that we have written, with a rent, and a clause about noise on Saturday nights."
+icon = "GFX_focus_generic_british_trade"
+x = 52
+y = 1
+requires = ["dsa_hfx_whose_harbor"]
+exclusive = ["dsa_hfx_the_open_harbor", "dsa_hfx_the_old_capital"]
+filters = ["POLITICAL", "NAVY_XP"]
+available = """
+ country_exists = ENG
+"""
+ai = 6
+reward = """
+custom_effect_tooltip = dsa_br_tt_open_london
+set_country_flag = dsa_br_may_ask_london
+add_ideas = dsa_hfx_two_ensigns_spirit
+if = {
+	limit = { country_exists = ENG }
+	ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_hfx_the_anchorage } }
+	add_opinion_modifier = { target = ENG modifier = dsa_hfx_the_anchorage }
+}
+"""
+
+[[focus]]
+id = "dsa_hfx_the_open_harbor"
+name = "The Open Harbor"
+desc = "Any flag, any cargo, no questions, and no warships for longer than a day. Neutrality is a trade like any other. The skill is in never being caught at home."
+icon = "GFX_goal_generic_neutrality_focus"
+x = 54
+y = 1
+requires = ["dsa_hfx_whose_harbor"]
+exclusive = ["dsa_hfx_the_kings_harbor", "dsa_hfx_the_old_capital"]
+filters = ["POLITICAL"]
+ai = 4
+reward = """
+add_ideas = dsa_hfx_the_free_port_spirit
+dsa_city_better_supply = yes
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_hfx_the_old_capital"
+name = "The Old Capital"
+desc = "The legislature is still here, with its good chairs. The province has been governing from a hotel. Ask it back, on condition that nobody ever again leases a city without telling it."
+icon = "GFX_goal_generic_improve_relations"
+x = 56
+y = 1
+requires = ["dsa_hfx_whose_harbor"]
+exclusive = ["dsa_hfx_the_kings_harbor", "dsa_hfx_the_open_harbor"]
+filters = ["POLITICAL"]
+available = """
+ country_exists = NVS
+"""
+ai = 7
+reward = """
+custom_effect_tooltip = dsa_br_tt_open_home
+set_country_flag = dsa_br_may_go_home
+if = {
+	limit = { country_exists = NVS }
+	NVS = { add_opinion_modifier = { target = ROOT modifier = dsa_hfx_the_capital } }
+	add_opinion_modifier = { target = NVS modifier = dsa_hfx_the_capital }
+}
+add_stability = 0.05
+"""
+
+[[focus]]
+id = "dsa_hfx_a_dominions_dockyard"
+name = "A Dominion's Dockyard"
+desc = "Canada has four destroyers, and used to keep two of them here. It would like somewhere to put them. A seat at the table in Ottawa might be found for a landlord."
+icon = "GFX_goal_generic_major_alliance"
+x = 58
+y = 2
+requires_any = ["dsa_hfx_the_kings_harbor", "dsa_hfx_the_open_harbor", "dsa_hfx_the_old_capital"]
+filters = ["NAVY_XP", "POLITICAL"]
+available = """
+ country_exists = CAN
+"""
+ai = 4
+reward = """
+custom_effect_tooltip = dsa_br_tt_open_canada
+set_country_flag = dsa_br_may_join_canada
+if = {
+	limit = { country_exists = CAN }
+	CAN = { add_opinion_modifier = { target = ROOT modifier = dsa_hfx_the_anchorage } }
+	add_opinion_modifier = { target = CAN modifier = dsa_hfx_the_anchorage }
+}
+navy_experience = 10
+"""
+
+[[focus]]
+id = "dsa_hfx_the_convoy_table"
+name = "The Convoy Table"
+desc = "In the last war the merchant ships gathered in the Basin, forty at a time, and went over together. Nobody wants to do it again. The charts have been taken out and dusted, all the same."
+icon = "GFX_focus_generic_supply_line"
+x = 60
+y = 2
+requires_any = ["dsa_hfx_the_kings_harbor", "dsa_hfx_the_open_harbor", "dsa_hfx_the_old_capital"]
+filters = ["NAVY_XP"]
+ai = 5
+reward = """
+add_ideas = dsa_hfx_convoy_office_spirit
+random_owned_controlled_state = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_equipment_to_stockpile = { type = convoy_1 amount = 10 producer = HFX }
+"""
+
+[[focus]]
+id = "dsa_hfx_the_harbor_forts"
+name = "The Harbor Forts"
+desc = "There have been guns at the harbor mouth since the city was founded, and in all that time they have hardly been fired at anybody. That is the best that can be said of any gun."
+icon = "GFX_focus_generic_coastal_fort"
+x = 62
+y = 3
+requires = ["dsa_hfx_the_convoy_table"]
+filters = ["ARMY_XP", "NAVY_XP"]
+ai = 3
+reward = """
+if = {
+	limit = { owns_state = 464 }
+	464 = { add_building_construction = { type = coastal_bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } } }
+}
+if = {
+	limit = { owns_state = 464 }
+	464 = { add_building_construction = { type = coastal_bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } } }
+}
+add_tech_bonus = { name = dsa_hfx_the_harbor_forts bonus = 0.5 uses = 1 category = artillery }
+"""
+
+[[focus]]
+id = "dsa_hfx_the_halifax_rifles"
+name = "The Halifax Rifles"
+desc = "Founded in 1860, and at present somewhat below strength. The recruiting office has moved next door to the employment office, and has knocked a door through."
+icon = "GFX_focus_generic_reinforcing_the_supply_network"
+x = 64
+y = 3
+requires = ["dsa_hfx_the_convoy_table"]
+filters = ["ARMY_XP", "MANPOWER"]
+ai = 3
+reward = """
+dsa_ca_strengthen_militia = yes
+add_manpower = 1000
+add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 500 producer = HFX }
+"""

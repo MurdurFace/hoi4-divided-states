@@ -1,0 +1,118 @@
+# The Columbia convention and its treaty (docs/design/canada_breakaways.md). FROM is the sender; data/world/CSD.toml sends them.
+#   1 WSH, ORE: send delegates?   2 BCL: what the convention proposes   4 partner: join Columbia?
+#   5, 6 CSD: a partner joins, declines
+
+namespace = "dsa_columbia"
+
+[[event]]
+n = 1
+title = "An Invitation to the Columbia Convention"
+desc = "British Columbia would like to talk about the river. It rises in their mountains, runs through our orchards and reaches the sea past a great many people with nets. The invitation mentions salmon eleven times, and the price of lumber four. On the last page, in a smaller hand, it mentions a country."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Send delegates, and somebody who understands fish."
+ai_chance = """
+base = 50
+modifier = { factor = 0.3 has_government = fascism }
+modifier = { factor = 0.4 has_war = yes }
+"""
+effect = """
+custom_effect_tooltip = dsa_csd_tt_delegates
+set_country_flag = dsa_csd_delegate
+"""
+
+[[event.option]]
+name = "We know where the river is."
+ai_chance = 45
+effect = "add_political_power = 25"
+
+[[event]]
+n = 2
+title = "What the Convention Proposes"
+desc = "It met for three weeks, in a hotel, in the rain. It has agreed on the fish. It has agreed on the river, apart from the dams. On the last night it was proposed that the thing they had been describing was a country, and somebody asked what it would be called. The draft would have British Columbia become Columbia, with the states that came as its partners by treaty, each under its own government. It would go to a vote."
+picture = "GFX_report_event_generic_conference"
+trigger = "owns_state = 473 has_capitulated = no"
+
+[[event.option]]
+name = "Put it to the voters. Columbia it is."
+trigger = "has_war = no is_subject = no any_other_country = { has_country_flag = dsa_csd_delegate }"
+ai_chance = 70
+effect = "dsa_csd_proclaim = yes"
+
+[[event.option]]
+name = "Keep the fish treaty. Leave the country out of it."
+trigger = "any_other_country = { has_country_flag = dsa_csd_delegate }"
+ai_chance = 30
+effect = """
+add_stability = 0.03
+add_cic = 300
+every_other_country = {
+	limit = { has_country_flag = dsa_csd_delegate }
+	add_opinion_modifier = { target = ROOT modifier = dsa_csd_partners }
+}
+"""
+
+[[event.option]]
+name = "Nobody came. Thank the hotel."
+trigger = "NOT = { any_other_country = { has_country_flag = dsa_csd_delegate } }"
+ai_chance = 100
+effect = "add_political_power = 25"
+
+[[event]]
+n = 4
+title = "Columbia Asks a Larger Question"
+desc = "The treaty has worked, which nobody had planned for. Columbia now asks whether we would care to stop being partners and become the same country. We would send members to one assembly, keep our own courts and schools, and stop being on the map in our own color. Yes would be the end of our own government. No would change nothing at all, and the letter says so, twice."
+picture = "GFX_report_event_generic_sign_treaty1"
+trigger = "has_idea = dsa_csd_treaty_partner_spirit"
+
+[[event.option]]
+name = "We value the treaty, and our own front door."
+ai_chance = 70
+effect = "FROM = { country_event = { id = dsa_columbia.6 days = 1 } }"
+
+[[event.option]]
+name = "Put it to the voters, and go in together."
+trigger = "has_war = no is_in_faction = no is_subject = no FROM = { exists = yes has_war = no }"
+ai_chance = """
+base = 15
+modifier = { factor = 2 has_stability < 0.4 }
+modifier = { factor = 0.3 has_stability > 0.7 }
+"""
+effect = """
+custom_effect_tooltip = dsa_csd_tt_join
+hidden_effect = {
+	every_owned_state = { limit = { is_core_of = ROOT } add_core_of = FROM }
+	FROM = { country_event = { id = dsa_columbia.5 days = 1 } }
+	FROM = { annex_country = { target = ROOT transfer_troops = yes } }
+}
+"""
+
+[[event.option]]
+name = "End the treaty as well. They have started measuring the curtains."
+ai_chance = 5
+effect = """
+remove_ideas = dsa_csd_treaty_partner_spirit
+add_political_power = 25
+FROM = { country_event = { id = dsa_columbia.6 days = 1 } }
+"""
+
+[[event]]
+n = 5
+title = "The River Is All One Color"
+desc = "They voted, and they are coming in. The surveyors have gone down to take out the boundary posts. One of them has asked to keep the last, for his garden."
+picture = "GFX_report_event_generic_rally2"
+
+[[event.option]]
+name = "Let him have it."
+effect = "add_stability = 0.05"
+
+[[event]]
+n = 6
+title = "The Partners Decline"
+desc = "It is a warm letter, and it is a no. They remain fond of us, and of their own flag, and have enclosed a very large fish."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Frame the letter. Eat the fish."
+effect = "add_political_power = 25"

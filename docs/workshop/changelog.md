@@ -2,6 +2,16 @@
 
 Paste the newest entry into the Workshop change notes box when uploading.
 
+## 1.2.1 - Canada can come apart too
+
+- A province that loses the trust of one of its own regions may be asked to let it go: Cape Breton, Vancouver Island, Northern
+  Ontario or Acadia.
+- Its cities may ask as well, when somebody has given them cause: Winnipeg, Montreal, Halifax, Windsor, Vancouver and Toronto.
+- The answer is always yours: home rule, goodbye, or no. Nobody goes to war over it.
+- Each new country has its own leaders, flag and focus tree. It can go home with a charter, join Canada or stay as it is. Cities
+  have to be fed.
+- Late in the game, British Columbia may invite Washington and Oregon to talk about a river.
+
 ## 1.2.0 - Canada
 
 Finish a game you have running before you update: the map has changed.

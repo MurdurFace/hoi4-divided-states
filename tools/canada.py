@@ -188,12 +188,12 @@ def build(game, emit, prefix: str, state_text: dict, pending_states: dict, flag_
 
     # Words for text that American states, provinces and foreign countries share (data/ideas/disputes.toml).
     words = {"GetDsaTroops": ("Guard", "Militia", "Troops"), "GetDsaTheTroops": ("the Guard", "the militia", "the army"),
-             "GetDsaTheHead": ("the governor", "the premier", "the government")}
+             "GetDsaTheHead": ("the governor", "the premier", "the government")}   # a breakaway speaks as a province does
     out = []
     for name, (state, province, other) in words.items():
         stem = f"{prefix}_word_{name[6:].lower()}"
         out.append(f"defined_text = {{\n\tname = {name}\n"
-                   f"\ttext = {{\n\t\ttrigger = {{ {prefix}_is_province = yes }}\n\t\tlocalization_key = {stem}_province\n\t}}\n"
+                   f"\ttext = {{\n\t\ttrigger = {{ OR = {{ {prefix}_is_province = yes {prefix}_br_is_breakaway = yes }} }}\n\t\tlocalization_key = {stem}_province\n\t}}\n"
                    f"\ttext = {{\n\t\ttrigger = {{ {prefix}_is_state_nation = yes }}\n\t\tlocalization_key = {stem}_state\n\t}}\n"
                    f"\ttext = {{\n\t\tlocalization_key = {stem}_other\n\t}}\n}}\n")
         content_words = {"state": state, "province": province, "other": other}
