@@ -832,6 +832,8 @@ class Content:
         capitol.build(self)
         import growth
         growth.build(self)
+        import works
+        works.build(self)
         import world
         world.build(self)
         import machines

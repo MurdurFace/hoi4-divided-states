@@ -1,0 +1,71 @@
+# Putting the unemployed to work (docs/design/works.md): how a small country gets its first factories. Read by tools/works.py.
+#
+# [settings]   the same rules for everyone
+# [ways.X]     one decision each: what it costs, how long it takes, who may see it, what it does at once (`start`)
+#              and whether it leaves a bill (`owed`)
+[settings]
+enough = 5            # civilian factories, from which nobody needs this any more
+bill_days = 540       # from the first unpaid work to the bill for it
+settle = [60, 120, 200]   # political power to settle one, two, or three and more works
+light_days = 365
+heavy_days = 1095
+
+[ways.wage]
+name = "Pay the Going Wage"
+desc = "Half the men in the relief line have built something before. There is a site, a set of plans and a payroll. It is dear, and the men will be able to say what they were paid."
+cost = 50
+days = 180
+start = "add_stability = 0.02"
+ai = "base = 15 modifier = { factor = 2 has_government = democratic } modifier = { factor = 0.3 has_government = fascism }"
+
+[ways.relief]
+name = "Pay Relief Rates"
+desc = "The work is the same and the pay is less, and it comes as a grocery order. Who gets it, and how much, is up to the relief office. In a good many places that depends on the color of the man asking."
+cost = 25
+days = 270
+start = """
+add_stability = -0.02
+if = { limit = { dsa_is_state_nation = yes } dsa_push_industrial_unions = yes }
+else = { add_popularity = { ideology = communism popularity = 0.02 } }
+"""
+ai = "base = 8 modifier = { factor = 3 has_stability < 0.45 } modifier = { factor = 2 NOT = { has_political_power > 75 } }"
+
+# Only where prisoners worked the roads in the 1930s and we have a source for it (docs/design/works.md).
+[ways.gangs]
+name = "Send the Prisoners"
+desc = "The counties already work their prisoners on the roads, in chains, and most of them are Black men on short sentences for small offenses. A foundation is dug the same way as a ditch. It costs almost nothing this year."
+cost = 10
+days = 90
+owed = true
+visible = "OR = { tag = GRG tag = NCA tag = FLA } NOT = { has_completed_focus = dsa_grg_end_the_chain_gang }"
+ai = "base = 3 modifier = { factor = 10 has_government = fascism } modifier = { factor = 2 has_stability < 0.35 }"
+
+# The provinces the federal relief camps reached, 1932 to 1936.
+[ways.camps]
+name = "Send the Men From the Camps"
+desc = "Single men without work were sent to camps in the bush, for a bunk, three meals and twenty cents a day. They may leave when they like, and then they may not have relief. They can be moved to the site by Monday."
+cost = 10
+days = 90
+owed = true
+visible = "OR = { original_tag = ONT original_tag = QUE original_tag = ABA original_tag = SKW original_tag = MNB original_tag = BCL original_tag = NVS original_tag = NBR } NOT = { has_completed_focus = dsa_ca_relief_without_the_camps }"
+ai = "base = 3 modifier = { factor = 10 has_government = fascism } modifier = { factor = 2 has_stability < 0.35 }"
+
+[ways.compelled]
+name = "Give Them No Choice"
+desc = "A man without work is now an offender, and an offender can be told where to dig. The site will be finished early. The names are kept on cards, and the cards are not shown to anyone."
+cost = 10
+days = 90
+owed = true
+visible = "has_government = fascism"
+ai = "base = 40"
+
+[bill]
+title = "What the Work Cost"
+desc = "The buildings are up, and they were cheap. Now a doctor has written down what he saw in the bunkhouses, and a newspaper has printed it. The list has names on it, and ages. Some of the men have come home, and some of their families have been told where to collect them. Those who can leave are leaving, and those who can't have started to meet."
+picture = "generic_rally2"
+settle = "Pay the men and the families, and close it down."
+deny = "The buildings speak for themselves."
+
+[category]
+name = "Put the Unemployed to Work"
+desc = "A country with hardly any industry can't wait for industry to build it more. There are plenty of people who want work and plenty that needs building. What they are paid is for us to decide.\n\nOpen to countries with fewer than §Y{enough}§! civilian factories. One site at a time."

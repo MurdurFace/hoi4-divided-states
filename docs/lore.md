@@ -103,8 +103,11 @@ in events and focus paths, instead of leaving them out as the base game does.
   Nothing is presented as admirable, heroic or funny, and there are no slurs.
 - **Costs are modelled.** Entrenchment carries lasting penalties that reflect the history: lost manpower and
   workforce, unrest and resistance, emigration, damaged relations. It is never the efficient choice dressed up as a hard one.
-- **Violence against civilians is never a resource.** No mechanic converts killing, expulsion or forced labour
-  into factories, manpower or other rewards.
+- **Violence against civilians is never a resource.** No mechanic converts killing or expulsion into factories,
+  manpower or other rewards.
+- **Forced labour may pay at first, and never in the end.** Changed on 23 December 2026; it used to be barred like
+  the rest. A government may take the quick gain, because real ones did. The bill comes later, it is larger than
+  what was saved, it grows with use, and the player is told that it is coming ([design/works.md](design/works.md)).
 - **Accuracy over invention.** Use real organisations, laws and people, with sources in the dossier. Do not
   invent atrocities for states that have no record of them.
 - **Workshop rules apply.** Descriptions and screenshots on the Steam page follow Steam's content rules.
