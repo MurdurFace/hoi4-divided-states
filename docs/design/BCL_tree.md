@@ -11,7 +11,7 @@ British Columbia is tier 3. Other provinces look at Ottawa. This one looks at th
 ## 1. The rule: four customers
 
 Four buyers want the coast, and each sale to one makes others nervous. The player sees four numbers from 0 to 100 in the decision
-category *Four Customers*.
+category *Customers for the Coast*.
 
 | Customer | Starts at | Selling to it (+10) costs 5 each with | At 60 it signs | At 20 it turns |
 | --- | ---: | --- | --- | --- |
@@ -35,8 +35,8 @@ California's oil agreement with Japan and writes nothing into the 1.1 Pacific sy
 ## 2. The branches
 
 74 focuses are the province's own and 106 are seen, counting the shared economy, militia and Ottawa branches. The shared politics
-branch is replaced. Budget: 8 factories in the audit (7 shared, 1 at Trail), at most 9 with the yard on Burrard Inlet, against 8 to
-10 for the tier.
+branch is replaced. Budget: about 8 factories in the audit (7 shared, 1 at Trail), 9 with the yard on Burrard Inlet and 10 if
+the communist path also occupies the mills, against 8 to 10 for the tier.
 
 | Branch | Own focuses | What it asks | Sources |
 | --- | ---: | --- | --- |
