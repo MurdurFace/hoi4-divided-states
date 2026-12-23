@@ -287,6 +287,13 @@ def judge(r: Run) -> list[tuple[str, str, bool | None, str]]:
     slow = sorted(t for t, k in last.items() if k < middle * 0.6)
     add("No province's AI is stuck in its focus tree", "all", bool(last) and r.reached(D(1938, 1, 1)), not slow,
         f"median {middle:.0f} focuses; behind: " + (", ".join(f"{t} {last[t]}" for t in slow) or "none"))
+    # World News pop-ups (docs/design/headlines.md). A run from before 1.2.1 has none.
+    news = [m.groups() for _, x in r.log for m in [re.match(r"headline (\w+) about (\w+)", x)] if m]
+    kinds = Counter(kind for kind, _ in news)
+    add("Ten to twenty-four headlines by 1945", "most", bool(news) and from_start and r.reached(late), 10 <= len(news) <= 24,
+        f"{len(news)}: " + ", ".join(f"{k} {n}" for k, n in kinds.most_common()) if news else "none logged")
+    twice = [f"{k} {t} x{n}" for (k, t), n in Counter(x for x in news if x[0] not in ("takeover", "bloc_war")).items() if n > 1]
+    add("No headline is printed twice", "all", bool(news), not twice, ", ".join(twice) or "none")
     e = r.errors or []
     add("No Divided States errors in error.log", "all", r.errors is not None, not e, f"{len(e)} lines" + (f", first: {e[0][:140]}" if e else ""))
     return out

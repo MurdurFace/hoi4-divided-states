@@ -197,7 +197,7 @@ def build(c) -> None:
                   f"diplomatic_relation = {{ country = {tag} relation = non_aggression_pact active = yes }}",
                   f"{tag} = {{ {p}_br_start_{tag.lower()} = yes }}", *ours,
                   f"set_country_flag = {flag(tag, 'lost')}", f"set_variable = {{ var = {var(tag)} value = 0 }}",
-                  log(f"{host} lets {tag} go"), "}"]
+                  log(f"{host} lets {tag} go"), f"{tag} = {{ {p}_hl_country = yes }}", "}"]
         eff.append(f"{p}_br_release_{tag.lower()} = {{\n" + "\n".join("\t" + x for x in lines) + "\n}\n")
         loc.append(f' {p}_br_tt_go_{tag.lower()}: "§Y{n["region"]}§! becomes a country of its own, §Y{article(n["names"][ideo_of(n)])}§!, with its '
                    f'factories and its people. It does not become our enemy."')

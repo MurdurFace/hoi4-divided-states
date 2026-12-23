@@ -1,0 +1,139 @@
+# World News for North America (docs/design/headlines.md): the few moments that the whole world reads about. Read by
+# tools/headlines.py, which also holds the script that fires each one.
+#
+# [settings]      what counts as large, and what is not news twice
+# [headlines.X]   kind = how the log and tools/score_run.py count it
+#                 about, with = the event targets named in the text as {about} and {with}
+#                 In title and desc, {about}, {About} and {with}, {With} become the country's name, with a capital or without.
+#                 {faction} is the bloc led by `about`. {place} is the plain name of a large state, one text for each.
+#                 options = [who reads it, the button]. The first that fits the reader is the only one shown (tools/headlines.py, WHO).
+#                 The last must be "world", which fits everyone.
+[settings]
+large_states = ["NYK", "PEN", "ILL", "OHI", "TEX", "CAL"]   # the states with more than five million people in the census of 1930
+bloc_members = 5                 # a bloc this large going to war is news
+world_members = 3                # a bloc this large in the war overseas is news
+war_again_days = 730             # the same bloc is not news again for this long
+giant_after_federation = false   # true: a nation whose founding was a headline gets another when it has grown
+
+# ------------------------------------------------------------------ annexations ----
+[headlines.annex_first]
+kind = "annexed"
+about = "dsa_hl_annexed_state"
+with = "dsa_hl_annexer"
+title = "{About} Is Annexed"
+desc = "{With} has annexed {about}. The seat of government has been closed, its records are being moved, and its soldiers have been told whose orders to take. It is the first state of the old Union to be taken whole without being asked. Governments that had thought of their borders as a matter for lawyers are looking at them again."
+picture = "generic_army"
+options = [["with", "The matter is closed."], ["neighbor_with", "That border is ours now, too."], ["american", "How far is it from here?"], ["world", "The American states have begun to eat each other."]]
+
+[headlines.annex_large]
+kind = "annexed"
+about = "dsa_hl_annexed_state"
+with = "dsa_hl_annexer"
+title = "{About} Falls"
+desc = "{About} no longer exists. {With} has taken its cities, its factories and its debts. More than five million people lived there when the Union broke up, and few maps drawn that year allowed for this. The last trains out were full, and so were the first ones in."
+picture = "generic_ruins"
+options = [["with", "It is ours to govern now, all of it."], ["neighbor_with", "Then nobody is too large."], ["american", "Then nobody is too large."], ["world", "That was a bigger country than most in Europe."]]
+
+[headlines.annex_washington]
+kind = "annexed"
+about = "dsa_hl_annexed_state"
+with = "dsa_hl_annexer"
+title = "Washington Falls"
+desc = "{With} has annexed {about}. The Capitol, the archives and what was left in the vaults of the Treasury have changed hands. For more than a century that was where the country was governed from. If there is ever to be a Union again, somebody else will have to begin it, somewhere else."
+picture = "generic_ruins"
+options = [["with", "Keep the archives dry."], ["recognizes_washington", "We still had their letters to answer."], ["american", "It was only a city, in the end."], ["world", "To whom do we send the ambassador?"]]
+
+# ------------------------------------------------------------------- new nations ----
+[headlines.federation]
+kind = "federation"
+about = "dsa_hl_federation_leader"
+with = "dsa_hl_federation_member"
+title = "Two States Become One Nation"
+desc = "{With} has given up its own government and entered {about}. There is to be one legislature, one Guard and one debt. The two were allies in a league until now, and nobody has had to be conquered. The other members of the league have been asked the same question."
+picture = "generic_sign_treaty1"
+options = [["about", "We enter it as equals."], ["bloc", "Our own answer is another matter."], ["american", "Who will be next?"], ["world", "One fewer embassy to pay for."]]
+
+[headlines.union]
+kind = "union"
+about = "dsa_hl_union_capital"
+title = "The Union Is Restored"
+desc = "Washington has proclaimed the Union again, as {about}. It governs the ground it holds, and claims every state that used to belong to it. Some capitals have hung out the old flag. Others have not taken it out of the drawer. No state has been told that it must answer today."
+picture = "generic_parliament"
+options = [["about", "Now for the rest of it."], ["recognizes_washington", "We never sold the flag."], ["american", "They may claim what they like."], ["world", "The United States, then. Again."]]
+
+[headlines.province]
+kind = "province"
+about = "dsa_hl_leaving_province"
+title = "{About} Leaves Canada"
+desc = "{About} has left Confederation. Ottawa has not tried to prevent it by force. Customs posts are going up on the provincial line, and the two governments will now have to decide who owes what to whom. The provinces that remain are doing the same arithmetic."
+picture = "canada_patriation"
+options = [["about", "We are on our own now."], ["ottawa", "The door is not locked."], ["province_of_canada", "What would our share have come to?"], ["american", "We know how this begins."], ["london", "His Majesty's Government regrets it."], ["world", "Canada as well?"]]
+
+[headlines.country]
+kind = "country"
+about = "dsa_hl_new_country"
+with = "dsa_hl_old_province"
+title = "{About} Goes Its Own Way"
+desc = "{With} has let part of itself go, and {about} is now a country. No shot was fired. It has a government, a flag and very few soldiers, and the two sides have promised not to attack each other. Post offices abroad have asked what to write on the envelopes."
+picture = "generic_rally"
+options = [["about", "Now we have to run it."], ["with", "We wish them well."], ["ottawa", "Provinces come apart too, it seems."], ["american", "Nobody is too small to leave."], ["world", "Where is that, exactly?"]]
+
+[headlines.columbia]
+kind = "country"
+about = "dsa_hl_new_country"
+title = "Columbia Is Proclaimed"
+desc = "British Columbia has given up its name and its old government for a new country, {about}, on the Pacific coast. The convention that agreed to it was called to discuss a river and the fish in it. Any American state that sent delegates keeps its own government, and is bound to the new one only by treaty."
+picture = "generic_sign_treaty2"
+options = [["about", "One river, one coast."], ["ottawa", "They might have kept the first word."], ["american", "All that, over salmon."], ["world", "Another name for the atlas."]]
+
+[headlines.giant]
+kind = "giant"
+about = "dsa_hl_the_giant"
+title = "{About} Outgrows Its Neighbors"
+desc = "{About} holds a good deal more ground than it did when the Union broke up, and has the roads, the mills and the recruits that came with it. Its smaller neighbors are counting their own soldiers. Several have begun to count each other's."
+picture = "military_planning"
+options = [["about", "They will get used to it."], ["neighbor_about", "Keep the Guard awake."], ["american", "As long as it stops there."], ["world", "That one is worth an ambassador."]]
+
+# --------------------------------------------------------------- seizures of power ----
+[headlines.takeover_right]
+kind = "takeover"
+about = "dsa_hl_seized_state"
+title = "Dictatorship in {place}"
+desc = "The far right governs {place}. The legislature has been dissolved and there will be no more elections. Opponents who could reach the state line have crossed it. Others have been arrested, and their families have not been told where they are held. The newspapers that reported this were printed in other states."
+picture = "generic_riot"
+options = [["about", "There will be no more debates."], ["neighbor_about", "Leave the lights on at the border."], ["american", "People said it could not happen here."], ["world", "There, too."]]
+
+[headlines.takeover_left]
+kind = "takeover"
+about = "dsa_hl_seized_state"
+title = "Revolution in {place}"
+desc = "A revolutionary government has taken power in {place}. The legislature has been sent home and no election has been promised. Pickets guard the statehouse, the banks and the rail yards, and decide who may pass. Some people are singing in the streets. Others are packing, and a few have already been stopped on the road."
+picture = "generic_strike"
+options = [["about", "The work begins tomorrow."], ["neighbor_about", "Watch our own rail yards."], ["american", "It will be in our papers by morning, and in our mills by night."], ["world", "In America, of all places."]]
+
+[headlines.takeover_decree]
+kind = "takeover"
+about = "dsa_hl_seized_state"
+title = "Rule by Decree in {place}"
+desc = "The legislature of {place} no longer meets, and the state is governed by decree. There will be no election while the emergency lasts. Who decides how long it lasts is set out in the same decree, and it is not the voters."
+picture = "generic_parliament"
+options = [["about", "The emergency is real enough."], ["neighbor_about", "They used to answer our letters."], ["american", "We have an emergency of our own."], ["world", "It is always temporary."]]
+
+# --------------------------------------------------------------------- blocs at war ----
+[headlines.bloc_war]
+kind = "bloc_war"
+about = "dsa_hl_bloc_leader"
+with = "dsa_hl_bloc_enemy"
+title = "The {faction} Goes to War"
+desc = "The {faction} is at war with {with}. Its members signed for their common defense, and most of them had hoped to be the ones defended. Trains that carried grain and coal last week are carrying soldiers. The states outside the quarrel are closing their roads to both sides."
+picture = "generic_army"
+options = [["side_about", "We signed it, and we will keep it."], ["side_with", "Then let them come."], ["american", "Not on our roads."], ["world", "They are fighting each other again."]]
+
+[headlines.world_war]
+kind = "world_war"
+about = "dsa_hl_bloc_leader"
+with = "dsa_hl_bloc_enemy"
+title = "The {faction} Enters the World War"
+desc = "The {faction} is at war with {with}. The war that began overseas now has a league of American states in it. None of them has fought abroad under its own flag before, and there is some doubt about who is to pay for the ships."
+picture = "soldiers_marching"
+options = [["side_about", "Then we had better win it."], ["side_with", "They have come a long way for this."], ["american", "It is not our war. Not yet."], ["world", "The Americans are coming. Some of them."]]

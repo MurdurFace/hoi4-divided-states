@@ -11,6 +11,7 @@ from __future__ import annotations
 import tomllib
 
 from common import DATA, ROOT
+from headlines import by_consent
 
 FED = "FED"
 
@@ -194,11 +195,10 @@ def build(c, union_states: list[int]) -> None:
             f"\t\t\tevery_state = {{ limit = {{ {p}_is_union_state = yes is_owned_by = ROOT }} add_core_of = ROOT }}",
             f"\t\t\tevery_state = {{ limit = {{ {p}_is_union_state = yes NOT = {{ is_owned_by = ROOT }} }} add_claim_by = ROOT }}",
             "\t\t\tadd_stability = 0.10", "\t\t\tadd_war_support = 0.10",
-            f"\t\t\tevery_country = {{ limit = {{ {p}_is_state_nation = yes NOT = {{ tag = {FED} }} }} country_event = {{ id = {p}_compact.2 }} }}",
             # Ohio's rival restoration must answer (tools/columbus.py).
             f"\t\t\tif = {{ limit = {{ country_exists = OHI OHI = {{ has_country_flag = {p}_columbus_restoration }} "
             f"NOT = {{ is_in_faction_with = OHI }} }} country_event = {{ id = {p}_columbus.4 days = 2 }} }}",
-            "\t\t}", "\t\tai_will_do = { base = 50 }", "\t}"]
+            f"\t\t\t{p}_hl_union = yes", "\t\t}", "\t\tai_will_do = { base = 50 }", "\t}"]
     c.loc += [f' {proclaim}: "Proclaim the Restored Union"',
               f' {proclaim}_desc: "With the Compact behind us and the continent\'s consent, Washington declares the United States of America restored, with a claim to every state of the old Union."']
     # Admission by consent (docs/design/dynamics.md section 12.4). In the fourth 0.6 run Washington proclaimed in July
@@ -308,9 +308,6 @@ def build(c, union_states: list[int]) -> None:
                      "\toption = {", f"\t\tname = {p}_compact.1.b", "\t\tai_chance = { base = 50 }",
                      f"\t\t{add(s['declined'])}",
                      f"\t\tset_country_flag = {{ flag = {p}_compact_declined value = 1 days = {s['declined_days']} }}", "\t}", "}\n"]),
-          "\n".join(["country_event = {", f"\tid = {p}_compact.2", f"\ttitle = {p}_compact.2.t", f"\tdesc = {p}_compact.2.d",
-                     "\tpicture = GFX_report_event_generic_parliament", "\tis_triggered_only = yes",
-                     "\toption = {", f"\t\tname = {p}_compact.2.a", "\t}", "}\n"]),
           # Admission to the Union (dsa_fed_offer_admission). FROM is Washington.
           "\n".join(["country_event = {", f"\tid = {p}_compact.3", f"\ttitle = {p}_compact.3.t", f"\tdesc = {p}_compact.3.d",
                      "\tpicture = GFX_report_event_generic_parliament", "\tis_triggered_only = yes",
@@ -329,7 +326,7 @@ def build(c, union_states: list[int]) -> None:
                      "modifier = { factor = 2 has_stability < 0.3 } }",
                      f'\t\tlog = "DSA-LOG [GetDateText] admitted to the Union [ROOT.GetTag]"',
                      f"\t\tevery_owned_state = {{ limit = {{ is_core_of = ROOT }} add_core_of = {FED} }}",
-                     f"\t\t{FED} = {{ annex_country = {{ target = ROOT transfer_troops = yes }} }}", "\t}",
+                     "\t\t" + by_consent(p, f"{FED} = {{ annex_country = {{ target = ROOT transfer_troops = yes }} }}"), "\t}",
                      "\toption = {", f"\t\tname = {p}_compact.3.b", "\t\tai_chance = { base = 40 }",
                      f'\t\tlog = "DSA-LOG [GetDateText] declined admission to the Union [ROOT.GetTag]"',
                      f"\t\tset_country_flag = {{ flag = {p}_admission_declined value = 1 days = {s['admit_declined_days']} }}", "\t}",
@@ -357,7 +354,7 @@ def build(c, union_states: list[int]) -> None:
         f'\t\tlog = "DSA-LOG [GetDateText] refused Washington\'s envoys [ROOT.GetTag]"',
         f"\t\tset_country_flag = {{ flag = {p}_envoys_refused value = 1 days = 730 }}", "\t}", "}\n"]))
     c.emit(f"events/{p}_compact.txt", "\n".join(ev))
-    c.known_events.update({f"{p}_compact.1", f"{p}_compact.2", f"{p}_compact.3", f"{p}_compact.4"})
+    c.known_events.update({f"{p}_compact.1", f"{p}_compact.3", f"{p}_compact.4"})
     c.loc += [f' {p}_compact.4.t: "Envoys from Washington"',
               f' {p}_compact.4.d: "Envoys from the caretaker government have come to our capital with the old flag, offers of '
               f'trade and a request: that we recognise Washington as the lawful successor to the Union. It asks nothing more of '
@@ -368,9 +365,6 @@ def build(c, union_states: list[int]) -> None:
               f' {p}_compact.1.d: "Washington has convened a Union Compact of the states that recognise it, and invites us to join: a common defence, a common market and, one day, a common government again. Joining binds us to Washington\'s wars and its hopes, and a state in a regional league must leave it to join."',
               f' {p}_compact.1.a: "Join the Compact."',
               f' {p}_compact.1.b: "Not yet."',
-              f' {p}_compact.2.t: "The Union Proclaimed in Washington"',
-              f' {p}_compact.2.d: "Washington has declared the United States of America restored and claims every state of the old Union as its own. Some will celebrate. Others will fight."',
-              f' {p}_compact.2.a: "So it begins again."',
               f' {p}_compact.3.t: "Admission to the Union"',
               f' {p}_compact.3.d: "Washington invites us to enter the restored United States as a state of it again: our '
               f'counties, our Guard and our people under the old flag and a single government. Our legislature and our '

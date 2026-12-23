@@ -12,9 +12,10 @@ country_event = {
 		ai_chance = { base = 11 modifier = { factor = 2 has_country_flag = dsa_agenda_join_bloc } modifier = { factor = 1.6 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.5 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.4 has_country_flag = dsa_agenda_build_bloc } modifier = { factor = 0.2 has_country_flag = dsa_agenda_expand } modifier = { factor = 1.5 has_opinion = { target = FROM value > 25 } } modifier = { factor = 0.3 has_opinion = { target = FROM value < 0 } } modifier = { factor = 0.3 OR = { dsa_tier_1 = yes dsa_tier_2 = yes } } modifier = { factor = 1.5 has_stability < 0.4 } modifier = { factor = 2.5 has_country_flag = dsa_threatened } modifier = { factor = 0.7 FROM = { has_country_flag = dsa_giant } } modifier = { factor = 1.2 dsa_charter_values_1 = yes } modifier = { factor = 1.2 dsa_charter_values_2 = yes } modifier = { factor = 1.2 dsa_charter_values_3 = yes } }
 		log = "DSA-LOG [GetDateText] entered the federation of [FROM.GetTag] [ROOT.GetTag]"
 		every_owned_state = { limit = { is_core_of = ROOT } add_core_of = FROM }
-		FROM = { save_event_target_as = dsa_the_federation dsa_federation_grows = yes }
-		every_country = { limit = { is_ai = no dsa_is_state_nation = yes NOT = { tag = ROOT } } country_event = { id = dsa_federation.3 } }
-		FROM = { annex_country = { target = ROOT transfer_troops = yes } }
+		FROM = { save_event_target_as = dsa_the_federation }
+		if = { limit = { FROM = { has_country_flag = dsa_federated } } every_country = { limit = { is_ai = no dsa_is_state_nation = yes NOT = { tag = ROOT } } country_event = { id = dsa_federation.3 } } }
+		FROM = { dsa_federation_grows = yes }
+		hidden_effect = { set_global_flag = { flag = dsa_hl_by_consent value = 1 days = 1 } } FROM = { annex_country = { target = ROOT transfer_troops = yes } } hidden_effect = { clr_global_flag = dsa_hl_by_consent }
 	}
 	option = {
 		name = dsa_federation.1.b
