@@ -1,0 +1,1348 @@
+# The Nova Scotia focus tree. Design, sources and layout: docs/design/NVS_tree.md, citing docs/research/ca/nova_scotia.md.
+# Rules: docs/standards.md. Fields as in data/focus/TEX.toml; the kept shared branches are in data/focus/canada.toml.
+
+[tree]
+layout = "stacked"   # placed by tools/focus_layout.py: x here only orders the focuses
+id = "dsa_nvs_tree"
+tag = "NVS"
+initial = "dsa_nvs_province_house"
+hide = [
+	"dsa_ca_branch_plants",   # replaced by Coal and Steel (takes A Provincial Arsenal and Tools of Our Own with it)
+	"dsa_ca_a_marketing_board",   # replaced by The Lobster Factories
+]
+
+[[include]]
+root = "dsa_ca_the_provincial_books"
+dx = 40
+
+[[include]]
+root = "dsa_ca_the_military_district"
+dx = 60
+
+[[include]]
+root = "dsa_ca_the_ottawa_question"
+dx = 80
+
+[opinion]
+dsa_nvs_ore_contract = 25
+dsa_nvs_boston_boats = 20
+dsa_nvs_maritime_friends = 25
+dsa_nvs_winter_trade = -20
+dsa_nvs_harbor_lease = 40
+dsa_nvs_closed_harbor = -25
+
+[loc]
+dsa_nvs_ore_contract = "Ore from Bell Island"
+dsa_nvs_boston_boats = "Fish on the Boston pier"
+dsa_nvs_maritime_friends = "Three premiers, one letter"
+dsa_nvs_winter_trade = "Took our winter trade"
+dsa_nvs_harbor_lease = "A berth at Halifax"
+dsa_nvs_closed_harbor = "Closed the harbor"
+dsa_nvs_tt_threat_up = "Our §Ythreat to leave§! rises by §G10§!, up to its ceiling."
+dsa_nvs_tt_threat_down = "Our §Ythreat to leave§! falls by §R10§!."
+dsa_nvs_tt_threat_used = "The §Ythreat to leave§! falls by §R25§!, and its ceiling falls by §R15§! for good."
+dsa_nvs_tt_ask_nfl = "Newfoundland decides whether to sell."
+dsa_nvs_tt_ask_premiers = "New Brunswick and Prince Edward Island each decide whether to come."
+dsa_nvs_tt_ask_london = "London decides what to say."
+dsa_nvs_tt_ask_boston = "Massachusetts decides whether to open its market."
+dsa_nvs_tt_union_vote = "The miners will §Yvote§! on going back to one union."
+dsa_nvs_tt_mclachlan = "J. B. McLachlan leads, for as long as he lives."
+dsa_nvs_tt_lasting = "§RNo focus removes this spirit.§!"
+
+# ---- Province House: politics ----
+
+[[focus]]
+id = "dsa_nvs_province_house"
+name = "Province House"
+desc = "The Assembly sits in a small stone building on Hollis Street and is older than the country that suspended itself in December. Its members have been called back to ask what they are now a province of."
+icon = "GFX_focus_AFG_revive_the_1923_constitution"
+x = 13
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 50
+add_stability = 0.05
+"""
+
+[[focus]]
+id = "dsa_nvs_a_law_professor"
+name = "A Law Professor from Dunvegan"
+desc = "Angus L. Macdonald was wounded in the last week of one war and taught law until the next slump. He was elected to clear up a scandal about voters' lists, and he still reads things before he signs them."
+icon = "GFX_focus_ARG_defense_and_democracy"
+x = 4
+y = 1
+cost = 7
+requires = ["dsa_nvs_province_house"]
+exclusive = ["dsa_nvs_the_assembly_cannot_agree", "dsa_nvs_who_hired_the_hall", "dsa_nvs_a_hall_in_glace_bay"]
+filters = ["POLITICAL"]
+available = "OR = { has_government = democratic democratic > 0.20 }"
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = democratic }
+modifier = { factor = 3 democratic > 0.30 }
+"""
+reward = """
+add_popularity = { ideology = democratic popularity = 0.05 }
+add_political_power = 50
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_nvs_pensions_and_pavement"
+name = "Pensions and Pavement"
+desc = "The first old-age pensions were paid in 1934. The first paved roads ran out at about the same place as the last government's money. Go on with both."
+icon = "GFX_focus_generic_welfare"
+x = 4
+y = 2
+cost = 7
+requires = ["dsa_nvs_a_law_professor"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 6
+reward = """
+add_stability = 0.03
+dsa_ca_strengthen_relief = yes
+dsa_ca_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_nvs_the_highland_province"
+name = "The Highland Province"
+desc = "A piper at the border, a cairn at the lookout and a Scottish name on the hotel. Fewer than a third of the people here have a Scottish grandparent, but the visitors do not ask to see the census."
+icon = "GFX_goal_generic_consumer_goods"
+x = 2
+y = 3
+requires = ["dsa_nvs_pensions_and_pavement"]
+exclusive = ["dsa_nvs_gaelic_in_the_schools"]
+filters = ["POLITICAL", "INDUSTRY"]
+ai = 5
+reward = """
+random_owned_controlled_state = {
+	limit = { state = 1232 }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_ideas = dsa_nvs_highland_spirit
+"""
+
+[[focus]]
+id = "dsa_nvs_gaelic_in_the_schools"
+name = "Gaelic in the Schools"
+desc = "Children were strapped for speaking it, and it is now the thing the tourists are promised. Teach it to the grandchildren of the people who were strapped, and pay the teachers. It will not sell a single hotel room."
+icon = "GFX_focus_ARG_universidad_de_buenos_aires"
+x = 6
+y = 3
+requires = ["dsa_nvs_pensions_and_pavement"]
+exclusive = ["dsa_nvs_the_highland_province"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 2
+reward = """
+add_stability = 0.05
+add_ideas = dsa_nvs_gaelic_spirit
+"""
+
+[[focus]]
+id = "dsa_nvs_a_trade_union_act"
+name = "A Trade Union Act"
+desc = "An employer must deal with the union his men have chosen. Several employers have asked whether it was meant to be read out loud."
+icon = "GFX_focus_NOR_a_resurgent_labor_movement"
+x = 4
+y = 4
+requires_any = ["dsa_nvs_the_highland_province", "dsa_nvs_gaelic_in_the_schools"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 5
+reward = """
+add_stability = 0.05
+add_popularity = { ideology = communism popularity = -0.02 }
+add_ideas = dsa_nvs_trade_union_act_spirit
+"""
+
+[[focus]]
+id = "dsa_nvs_clean_voters_lists"
+name = "Clean Voters' Lists"
+desc = "In 1933 thousands of Liberals found that they had been left off the lists, and a judge put them back. The next lists will be printed in good time and posted where people can read them. This includes the names of Conservatives."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 2
+y = 5
+requires = ["dsa_nvs_a_trade_union_act"]
+filters = ["POLITICAL"]
+ai = 4
+reward = """
+add_popularity = { ideology = democratic popularity = 0.05 }
+add_political_power = 50
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_nvs_need_not_population"
+name = "Need, Not Population"
+desc = "Ottawa matched whatever a province could spend on relief, so the poorest got the least. The premier's law school brief says that a grant should follow need. It is a simple idea, and it took him ninety pages."
+icon = "GFX_focus_generic_vote"
+x = 6
+y = 5
+requires = ["dsa_nvs_a_trade_union_act"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_stability = 0.03
+dsa_nvs_raise_threat = yes
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_nvs_the_assembly_and_the_island"
+name = "A Speech in Two Accents"
+desc = "The premier speaks at Halifax in the accent of the law courts and at Glace Bay in his own. The promises are the same in both places. That is why people compare notes."
+icon = "GFX_goal_generic_national_unity"
+x = 4
+y = 6
+requires = ["dsa_nvs_clean_voters_lists", "dsa_nvs_need_not_population"]
+filters = ["POLITICAL"]
+available = "has_government = democratic"
+ai = 4
+reward = """
+add_stability = 0.05
+add_war_support = 0.05
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_nvs_the_assembly_cannot_agree"
+name = "The Assembly Cannot Agree"
+desc = "The budget has been defeated twice and nobody can form a cabinet. The Lieutenant-Governor has asked his secretary for the exact wording of his powers."
+icon = "GFX_focus_generic_conference"
+x = 11
+y = 1
+cost = 7
+requires = ["dsa_nvs_province_house"]
+exclusive = ["dsa_nvs_a_law_professor", "dsa_nvs_who_hired_the_hall", "dsa_nvs_a_hall_in_glace_bay"]
+filters = ["POLITICAL"]
+available = "OR = { has_government = neutrality has_stability < 0.40 }"
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = neutrality }
+modifier = { factor = 3 neutrality > 0.30 }
+"""
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.15 }
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_nvs_the_governor_in_council"
+name = "The Governor in Council"
+desc = "Walter Covert is seventy, a corporation lawyer, and had expected the post to be mostly garden parties. He will sign orders until the Assembly can sit again. He says so in the first order."
+icon = "GFX_focus_generic_court"
+x = 11
+y = 2
+cost = 7
+requires = ["dsa_nvs_the_assembly_cannot_agree"]
+filters = ["POLITICAL"]
+available = "OR = { has_government = neutrality neutrality > 0.25 }"
+ai = 5
+reward = """
+set_politics = { ruling_party = neutrality elections_allowed = no }
+dsa_nvs_walter_covert_arrives = yes
+promote_character = dsa_nvs_walter_covert
+add_ideas = dsa_nvs_orders_in_council_spirit
+"""
+
+[[focus]]
+id = "dsa_nvs_the_governors_other_office"
+name = "The Governor's Other Office"
+desc = "He is also president of the light and power company. The lights in the government offices have never been better. The rates have been reviewed, and were found by the reviewer to be fair."
+icon = "GFX_focus_generic_concessions"
+x = 11
+y = 3
+requires = ["dsa_nvs_the_governor_in_council"]
+filters = ["POLITICAL", "INDUSTRY"]
+ai = 5
+reward = """
+random_owned_controlled_state = {
+	limit = { state = 464 }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_nvs_the_book_london_sends"
+name = "Ask London for a Bookkeeper"
+desc = "Newfoundland has six commissioners from the Treasury school of thought and a balanced ledger. Ask for one, on loan. He will want to see every receipt since 1928."
+icon = "GFX_focus_generic_british_trade"
+x = 9
+y = 4
+requires = ["dsa_nvs_the_governors_other_office"]
+filters = ["POLITICAL"]
+ai = 4
+reward = """
+add_political_power = 75
+add_stability = -0.02
+add_ideas = dsa_nvs_london_bookkeeper_spirit
+"""
+
+[[focus]]
+id = "dsa_nvs_no_meetings_at_the_pithead"
+name = "No Meetings at the Pithead"
+desc = "An order forbids gatherings of more than ten at the colliery gates. A shift is four hundred men. The constables have been asked to use their judgment, and the miners have been using theirs."
+icon = "GFX_goal_generic_position_armies"
+x = 13
+y = 4
+requires = ["dsa_nvs_the_governors_other_office"]
+filters = ["POLITICAL"]
+ai = 3
+reward = """
+add_stability = -0.05
+add_popularity = { ideology = communism popularity = 0.05 }
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_nvs_call_the_assembly_back"
+name = "Call the Assembly Back"
+desc = "The Governor always said that he was keeping the chair warm. There is some surprise when he gets out of it."
+icon = "GFX_goal_generic_national_unity"
+x = 11
+y = 5
+requires_any = ["dsa_nvs_the_book_london_sends", "dsa_nvs_no_meetings_at_the_pithead"]
+filters = ["POLITICAL"]
+available = "date > 1938.1.1"
+ai = 8
+reward = """
+if = { limit = { has_idea = dsa_nvs_orders_in_council_spirit } remove_ideas = dsa_nvs_orders_in_council_spirit }
+set_politics = { ruling_party = neutrality elections_allowed = yes }
+add_stability = 0.08
+"""
+
+[[focus]]
+id = "dsa_nvs_who_hired_the_hall"
+name = "Nobody Knows Who Hired the Hall"
+desc = "The meeting was advertised as a lecture on order. There were two hundred chairs, four speakers and no chairman, and nobody would say whose money had paid for the bus from Truro."
+icon = "GFX_focus_generic_conspiracy"
+x = 18
+y = 1
+cost = 7
+requires = ["dsa_nvs_province_house"]
+exclusive = ["dsa_nvs_a_law_professor", "dsa_nvs_the_assembly_cannot_agree", "dsa_nvs_a_hall_in_glace_bay"]
+filters = ["POLITICAL"]
+available = "OR = { has_government = fascism fascism > 0.10 }"
+ai_raw = """
+base = 0
+modifier = { add = 20 has_government = fascism }
+modifier = { add = 3 fascism > 0.30 }
+"""
+reward = """
+add_popularity = { ideology = fascism popularity = 0.15 }
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_nvs_the_executive_committee"
+name = "The Provisional Executive Committee"
+desc = "After the second failed strike and the third failed budget, a committee is found to be running the province. It has a letterhead. It has not given out the names of its members, and people have stopped asking at the desk."
+icon = "GFX_focus_generic_annex_country"
+x = 18
+y = 2
+requires = ["dsa_nvs_who_hired_the_hall"]
+filters = ["POLITICAL"]
+available = "OR = { has_government = fascism fascism > 0.30 }"
+ai = 5
+reward = """
+set_politics = { ruling_party = fascism elections_allowed = no }
+dsa_nvs_executive_committee_arrives = yes
+promote_character = dsa_nvs_executive_committee
+add_stability = -0.08
+add_war_support = 0.05
+"""
+
+[[focus]]
+id = "dsa_nvs_no_unions_no_papers"
+name = "No Unions, No Papers"
+desc = "Both miners' unions are dissolved on the same afternoon, which is the first thing they have agreed about. Two newspapers have closed. The third prints the committee's announcements and the tide tables."
+icon = "GFX_focus_generic_strike_at_democracy2"
+x = 18
+y = 3
+requires = ["dsa_nvs_the_executive_committee"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_ideas = dsa_nvs_committee_rule_spirit
+add_popularity = { ideology = communism popularity = 0.05 }
+add_political_power = 25
+custom_effect_tooltip = dsa_nvs_tt_lasting
+"""
+
+[[focus]]
+id = "dsa_nvs_a_list_of_names"
+name = "A List of Names"
+desc = "It began with union officers. It goes on to clergymen, schoolteachers, storekeepers with foreign names and a Black family in Halifax who had written to the papers about the water. Nobody on it has been charged with anything."
+icon = "GFX_focus_generic_strike_at_democracy3"
+x = 18
+y = 4
+requires = ["dsa_nvs_no_unions_no_papers"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_political_power = 25
+add_stability = -0.05
+add_manpower = -2000
+"""
+
+[[focus]]
+id = "dsa_nvs_the_boats_leave_at_night"
+name = "The Boats Leave at Night"
+desc = "Half the province has a cousin in Boston, and a schooner needs no ticket office. The doctors went first, then the machinists. The committee has posted guards on the wharves, and some of the guards have gone too."
+icon = "GFX_focus_generic_immigration"
+x = 18
+y = 5
+requires = ["dsa_nvs_a_list_of_names"]
+filters = ["POLITICAL", "MANPOWER"]
+ai = 5
+reward = """
+add_manpower = -4000
+add_stability = -0.03
+army_experience = 10
+"""
+
+[[focus]]
+id = "dsa_nvs_what_is_left_to_guard"
+name = "What Is Left to Guard"
+desc = "The committee has built a wall around the government offices. Behind it are the files, a generator and a very large map of the province, with nobody on it."
+icon = "GFX_goal_generic_fortify_city"
+x = 18
+y = 6
+requires = ["dsa_nvs_the_boats_leave_at_night"]
+filters = ["POLITICAL", "ARMY_XP"]
+ai = 5
+reward = """
+464 = { add_building_construction = { type = coastal_bunker level = 1 instant_build = yes province = 7361 } }
+add_stability = -0.03
+add_war_support = -0.05
+"""
+
+[[focus]]
+id = "dsa_nvs_a_hall_in_glace_bay"
+name = "A Hall in Glace Bay"
+desc = "In a coal town of twenty thousand, more than one voter in four chose a Communist in October. He is an old miner, born in Scotland, who has been to jail for something he wrote. They have known him for thirty years."
+icon = "GFX_focus_generic_red_flags"
+x = 24
+y = 1
+cost = 7
+requires = ["dsa_nvs_province_house"]
+exclusive = ["dsa_nvs_a_law_professor", "dsa_nvs_the_assembly_cannot_agree", "dsa_nvs_who_hired_the_hall"]
+filters = ["POLITICAL"]
+available = "OR = { has_government = communism communism > 0.05 }"
+ai_raw = """
+base = 1
+modifier = { factor = 20 has_government = communism }
+modifier = { factor = 3 communism > 0.30 }
+"""
+reward = """
+add_popularity = { ideology = communism popularity = 0.15 }
+add_war_support = 0.03
+"""
+
+[[focus]]
+id = "dsa_nvs_the_pit_committees_govern"
+name = "The Pit Committees Govern"
+desc = "The steelworkers came out behind the miners, the longshoremen behind the steelworkers, and in the end the trainmen would not carry the troops. The first order of the new government is that company store debts are cancelled."
+icon = "GFX_focus_generic_communist"
+x = 24
+y = 2
+cost = 7
+requires = ["dsa_nvs_a_hall_in_glace_bay"]
+filters = ["POLITICAL"]
+available = "OR = { has_government = communism communism > 0.30 }"
+ai = 5
+reward = """
+set_politics = { ruling_party = communism elections_allowed = no }
+dsa_nvs_j_b_mclachlan_arrives = yes
+promote_character = dsa_nvs_j_b_mclachlan
+add_ideas = dsa_ca_workers_councils_spirit
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_nvs_the_unity_line"
+name = "The Unity Line"
+desc = "The party has decided that everyone must now be friends with the American union. It decided this in Toronto. The union's officers are asked to come in, sign a loyalty oath and bring their members with them."
+icon = "GFX_focus_generic_soviet_politics"
+x = 22
+y = 3
+requires = ["dsa_nvs_the_pit_committees_govern"]
+exclusive = ["dsa_nvs_mclachlan_will_not_move"]
+filters = ["POLITICAL"]
+ai = 4
+reward = """
+dsa_nvs_john_alex_macdonald_arrives = yes
+promote_character = dsa_nvs_john_alex_macdonald
+if = { limit = { has_idea = dsa_nvs_two_unions_spirit } remove_ideas = dsa_nvs_two_unions_spirit }
+add_stability = 0.05
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_nvs_mclachlan_will_not_move"
+name = "McLachlan Will Not Move"
+desc = "He has been put out of one union by an American and is not going to be put back in by a Canadian. He writes the party a letter. It is short, for him."
+icon = "GFX_focus_ITA_workers_unions"
+x = 26
+y = 3
+requires = ["dsa_nvs_the_pit_committees_govern"]
+exclusive = ["dsa_nvs_the_unity_line"]
+filters = ["POLITICAL"]
+available = "date < 1937.11.1"
+ai = 3
+reward = """
+country_event = { id = dsa_nvs.8 days = 1 }
+add_war_support = 0.05
+add_stability = -0.03
+custom_effect_tooltip = dsa_nvs_tt_mclachlan
+"""
+
+[[focus]]
+id = "dsa_nvs_the_company_store_is_closed"
+name = "The Company Store Is Closed"
+desc = "In 1925 they looted the company stores because the company had cut off the credit. This time the shelves are inventoried first. The store opens again on Monday, and belongs to the people who owe it money."
+icon = "GFX_focus_generic_communist_industry"
+x = 24
+y = 4
+requires_any = ["dsa_nvs_the_unity_line", "dsa_nvs_mclachlan_will_not_move"]
+filters = ["POLITICAL", "INDUSTRY"]
+ai = 5
+reward = """
+random_owned_controlled_state = {
+	limit = { state = 1230 }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+dsa_ca_strengthen_relief = yes
+"""
+
+[[focus]]
+id = "dsa_nvs_a_ballot_at_every_pithead"
+name = "A Ballot at Every Pithead"
+desc = "The miners voted twice on the Duncan report in one spring, and thought that was about right. Delegates are chosen for a year, and can be recalled in a morning."
+icon = "GFX_focus_ARG_the_clean_election"
+x = 22
+y = 5
+requires = ["dsa_nvs_the_company_store_is_closed"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_stability = 0.08
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_nvs_fish_and_coal_and_steel"
+name = "Fish, Coal and Steel"
+desc = "A government of miners has to be explained to people who fish. The delegates sent to Lunenburg were given a hearing, a good dinner and a list of forty questions, most of them about boats."
+icon = "GFX_focus_generic_workers_and_farmers_rise"
+x = 26
+y = 5
+requires = ["dsa_nvs_the_company_store_is_closed"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 5
+reward = """
+add_stability = 0.05
+add_manpower = 2000
+dsa_ca_strengthen_primary = yes
+"""
+
+# ---- Coal and steel ----
+
+[[focus]]
+id = "dsa_nvs_one_coalfield"
+name = "One Coalfield, Two Unions"
+desc = "The United Mine Workers have 6,604 cards and the Amalgamated Mine Workers have 6,066. They work the same seams, ride the same rakes and sit on opposite sides of the church. The company finds this restful."
+icon = "GFX_focus_generic_coal_mining"
+x = 32
+y = 0
+cost = 5
+filters = ["INDUSTRY", "STABILITY"]
+ai = 18
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_nvs_the_unity_committee"
+name = "The Unity Committee"
+desc = "Men from both unions have started meeting without their officers. They want one union, and they do not much mind whose name is on the banner so long as the dues are the same."
+icon = "GFX_focus_ITA_workers_unions"
+x = 30
+y = 1
+cost = 7
+requires = ["dsa_nvs_one_coalfield"]
+exclusive = ["dsa_nvs_the_card_count"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 6
+reward = """
+custom_effect_tooltip = dsa_nvs_tt_union_vote
+country_event = { id = dsa_nvs.7 days = 20 }
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_nvs_the_card_count"
+name = "The Card Count"
+desc = "The law of 1934 says that the union with more cards does the talking. It has more by 538. Count them again, close the file, and let six thousand men work out what to do with the other card."
+icon = "GFX_focus_generic_sympathetic_judges"
+x = 34
+y = 1
+cost = 7
+requires = ["dsa_nvs_one_coalfield"]
+exclusive = ["dsa_nvs_the_unity_committee"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 3
+reward = """
+if = { limit = { has_idea = dsa_nvs_two_unions_spirit } remove_ideas = dsa_nvs_two_unions_spirit }
+add_ideas = dsa_nvs_one_union_by_law_spirit
+add_popularity = { ideology = communism popularity = 0.03 }
+"""
+
+[[focus]]
+id = "dsa_nvs_open_doscos_books"
+name = "Open the Company's Books"
+desc = "The Dominion Steel and Coal Corporation owns the pits, the mill, the car works, the shipyard and the store. Two of its parts are in receivership and pay less for it. An auditor has been sent to find out where one pocket ends."
+icon = "GFX_focus_generic_commission"
+x = 32
+y = 2
+requires_any = ["dsa_nvs_the_unity_committee", "dsa_nvs_the_card_count"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+add_political_power = 50
+dsa_ca_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_nvs_public_mines"
+name = "Public Mines"
+desc = "Pay the bondholders something, and put up a sign that says the pits belong to the province. The coal is the same and so is the water in it. The manager's house is now a clinic. Nobody will lend us money for a while."
+icon = "GFX_focus_IRQ_found_the_state_company_for_iron_and_steel"
+x = 30
+y = 3
+requires = ["dsa_nvs_open_doscos_books"]
+exclusive = ["dsa_nvs_a_guaranteed_contract"]
+filters = ["INDUSTRY"]
+ai = 3
+reward = """
+random_owned_controlled_state = {
+	limit = { state = 1230 }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_ideas = dsa_nvs_public_mines_spirit
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_nvs_a_guaranteed_contract"
+name = "A Guaranteed Contract"
+desc = "The province will buy so many tons at such a price every year, and the company will keep so many men on the books. The company has asked for it in writing. So have the men."
+icon = "GFX_focus_generic_concessions"
+x = 34
+y = 3
+requires = ["dsa_nvs_open_doscos_books"]
+exclusive = ["dsa_nvs_public_mines"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+random_owned_controlled_state = {
+	limit = { state = 1230 }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+}
+add_ideas = dsa_nvs_guaranteed_contract_spirit
+"""
+
+[[focus]]
+id = "dsa_nvs_ore_from_bell_island"
+name = "Ore From Bell Island"
+desc = "Sydney makes steel out of Cape Breton coal and Newfoundland iron. Without the second it makes a great deal of smoke. Until December both ends were run from one head office; now there is a government at each."
+icon = "GFX_focus_generic_mineral_prospecting"
+x = 32
+y = 4
+requires_any = ["dsa_nvs_public_mines", "dsa_nvs_a_guaranteed_contract"]
+filters = ["INDUSTRY", "INTERNATIONAL_TRADE"]
+ai = 8
+reward = """
+custom_effect_tooltip = dsa_nvs_tt_ask_nfl
+if = { limit = { country_exists = NFL } NFL = { country_event = { id = dsa_nvs.13 days = 3 } } }
+"""
+
+[[focus]]
+id = "dsa_nvs_the_trenton_works"
+name = "The Trenton Works"
+desc = "Trenton builds railway cars, axles and forgings, and made shells in the last war. The shops have been on two days a week. The forge men kept their tools."
+icon = "GFX_goal_generic_construct_mil_factory"
+x = 29
+y = 5
+requires = ["dsa_nvs_ore_from_bell_island"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+random_owned_controlled_state = {
+	limit = { state = 1231 }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+}
+army_experience = 10
+"""
+
+[[focus]]
+id = "dsa_nvs_plate_for_the_shipyard"
+name = "Plate for the Shipyard"
+desc = "The same company rolls the plate at Sydney and rivets it at Halifax, and for years it has done neither. Order a ship. It hardly matters which."
+icon = "GFX_goal_generic_construct_naval_dockyard"
+x = 32
+y = 5
+requires = ["dsa_nvs_ore_from_bell_island"]
+filters = ["INDUSTRY"]
+ai = 6
+reward = """
+random_owned_controlled_state = {
+	limit = { state = 464 }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = dockyard level = 1 instant_build = yes }
+}
+add_resource = { type = steel amount = 2 state = 1230 }
+"""
+
+[[focus]]
+id = "dsa_nvs_new_machines"
+name = "New Machines"
+desc = "One machine at the coal face does the work of nine men and does not need a pension. The company would like forty of them. The union would like to know about the other eight men."
+icon = "GFX_focus_CONGO_bakwanga_mine"
+x = 35
+y = 5
+requires = ["dsa_nvs_ore_from_bell_island"]
+exclusive = ["dsa_nvs_the_shorter_shift"]
+filters = ["INDUSTRY"]
+ai = 3
+reward = """
+add_ideas = dsa_nvs_new_machines_spirit
+add_tech_bonus = { name = dsa_nvs_new_machines bonus = 0.5 uses = 1 category = industry }
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_nvs_the_shorter_shift"
+name = "The Shorter Shift"
+desc = "In 1932 the average miner had 102 days' work in the year. Share it out: shorter shifts, more of them, and nobody sent home. It will cost more a ton, and the towns will still be there."
+icon = "GFX_focus_generic_workers"
+x = 38
+y = 5
+requires = ["dsa_nvs_ore_from_bell_island"]
+exclusive = ["dsa_nvs_new_machines"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 3
+reward = """
+add_stability = 0.05
+add_ideas = dsa_nvs_shorter_shift_spirit
+"""
+
+[[focus]]
+id = "dsa_nvs_davis_day"
+name = "The Eleventh of June"
+desc = "On 11 June 1925 company police shot William Davis dead at Waterford Lake. No miner in the province has worked that day since. Make it a holiday in law, and read his name in the Assembly."
+icon = "GFX_focus_CHL_mobilize_the_veteran_legionaries"
+x = 34
+y = 6
+requires_any = ["dsa_nvs_new_machines", "dsa_nvs_the_shorter_shift"]
+filters = ["STABILITY"]
+ai = 4
+reward = """
+add_stability = 0.05
+add_political_power = 25
+dsa_ca_strengthen_relief = yes
+"""
+
+# ---- Masters of their own destiny: the co-operatives ----
+
+[[focus]]
+id = "dsa_nvs_study_clubs"
+name = "A Study Club in Every Parish"
+desc = "Father Coady of Antigonish thinks that a man who can read a balance sheet cannot be cheated by one. There were 1,500 members of the study clubs in 1932. There are now over ten thousand, and they meet in kitchens."
+icon = "GFX_focus_generic_self_management"
+x = 43
+y = 0
+cost = 7
+filters = ["STABILITY", "INDUSTRY"]
+ai = 14
+reward = """
+add_stability = 0.02
+if = {
+	limit = { has_idea = dsa_nvs_antigonish_spirit }
+	swap_ideas = { remove_idea = dsa_nvs_antigonish_spirit add_idea = dsa_nvs_antigonish_2_spirit }
+}
+else = { add_ideas = dsa_nvs_antigonish_2_spirit }
+"""
+
+[[focus]]
+id = "dsa_nvs_credit_unions"
+name = "The People's Bank"
+desc = "Eight credit unions have become forty-five in three years. The capital of the first one was kept in a cocoa tin. The head offices on Barrington Street have begun to be polite about them."
+icon = "GFX_focus_CHL_strengthen_the_central_bank"
+x = 41
+y = 1
+requires = ["dsa_nvs_study_clubs"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+add_cic = 300
+dsa_ca_strengthen_primary = yes
+"""
+
+[[focus]]
+id = "dsa_nvs_the_glace_bay_office"
+name = "The Glace Bay Office"
+desc = "The college opened an office in the coalfield in 1932 and put an ex-Communist in charge of it. He runs the same kind of meeting that he used to, with better coffee."
+icon = "GFX_focus_generic_support_the_left_right"
+x = 45
+y = 1
+requires = ["dsa_nvs_study_clubs"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 4
+reward = """
+add_popularity = { ideology = communism popularity = -0.03 }
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_nvs_no_trawlers"
+name = "No Trawlers"
+desc = "A steam trawler takes in a night what forty dories take in a week, and forty dories feed a village. Keep them out. The fish will cost more, and there will be somebody here to catch it."
+icon = "GFX_focus_generic_farmland"
+x = 40
+y = 2
+requires = ["dsa_nvs_credit_unions"]
+exclusive = ["dsa_nvs_let_the_trawlers_in"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 4
+reward = """
+add_stability = 0.05
+add_manpower = 2000
+add_ideas = dsa_nvs_inshore_fleet_spirit
+"""
+
+[[focus]]
+id = "dsa_nvs_let_the_trawlers_in"
+name = "Let the Trawlers In"
+desc = "The whole world is going over to steam and fresh fish, and Lunenburg is still salting cod for the West Indies. License the trawlers and build the ice plants. The villages without a harbor deep enough will have to do something else."
+icon = "GFX_focus_generic_refit_civilian_ships"
+x = 44
+y = 2
+requires = ["dsa_nvs_credit_unions"]
+exclusive = ["dsa_nvs_no_trawlers"]
+filters = ["INDUSTRY"]
+ai = 3
+reward = """
+random_owned_controlled_state = {
+	limit = { state = 464 }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_equipment_to_stockpile = { type = convoy_1 amount = 10 producer = NVS }
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_nvs_the_lobster_factories"
+name = "The Lobster Factories"
+desc = "The packer set the price, sold the rope and held the mortgage on the boat. Now the men who set the traps own the cannery. The first season's minutes run to a hundred pages. The first season's profit was real."
+icon = "GFX_goal_generic_construct_civ_factory"
+x = 42
+y = 3
+requires_any = ["dsa_nvs_no_trawlers", "dsa_nvs_let_the_trawlers_in"]
+filters = ["INDUSTRY"]
+ai = 5
+reward = """
+random_owned_controlled_state = {
+	limit = { state = 1232 }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_nvs_the_schoolhouse_ships"
+name = "A Laboratory for Fish"
+desc = "Lobster meat turns black in the can, and nobody at the cannery can say why. Two chemists from Dalhousie have a bench, a hot plate and more lobster than they had expected to see in their careers."
+icon = "GFX_goal_generic_scientific_exchange"
+x = 40
+y = 4
+requires = ["dsa_nvs_the_lobster_factories"]
+filters = ["RESEARCH"]
+ai = 4
+reward = """
+add_tech_bonus = { name = dsa_nvs_the_schoolhouse_ships bonus = 0.75 uses = 1 category = industry }
+dsa_ca_strengthen_primary = yes
+"""
+
+[[focus]]
+id = "dsa_nvs_coal_and_fish_under_one_roof"
+name = "Coal and Fish Under One Roof"
+desc = "The miners' store at Glace Bay buys its fish from Canso, and the fishermen buy their coal from the miners. No company is involved at any point. Professors have started coming from abroad to look at it."
+icon = "GFX_goal_generic_major_alliance"
+x = 44
+y = 4
+requires = ["dsa_nvs_the_lobster_factories", "dsa_nvs_the_glace_bay_office"]
+filters = ["STABILITY", "INDUSTRY"]
+available = "NOT = { has_idea = dsa_nvs_two_unions_spirit }"
+ai = 4
+reward = """
+if = {
+	limit = { has_idea = dsa_nvs_antigonish_2_spirit }
+	swap_ideas = { remove_idea = dsa_nvs_antigonish_2_spirit add_idea = dsa_nvs_antigonish_3_spirit }
+}
+else = { add_ideas = dsa_nvs_antigonish_3_spirit }
+add_stability = 0.03
+"""
+
+# ---- The harbor ----
+
+[[focus]]
+id = "dsa_nvs_the_half_empty_harbor"
+name = "The Half-Empty Harbor"
+desc = "The whole of the Royal Navy could anchor in Bedford Basin, and once it more or less did. The garrison sailed away after 1906. The piers are new, the view is excellent, and there is a man paid to paint the bollards."
+icon = "GFX_focus_generic_large_navy"
+x = 52
+y = 0
+cost = 5
+filters = ["NAVY_XP"]
+ai = 14
+reward = """
+navy_experience = 10
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_nvs_lease_the_harbor"
+name = "A Berth for the Royal Navy"
+desc = "London would like Halifax back on the terms of 1905: its ships, its rules and our coal. It is short of money. So it will have to offer something else, and it is waiting for us to say what."
+icon = "GFX_focus_generic_british_trade"
+x = 49
+y = 1
+requires = ["dsa_nvs_the_half_empty_harbor"]
+exclusive = ["dsa_nvs_our_own_dockyard", "dsa_nvs_the_closed_port"]
+filters = ["NAVY_XP", "INTERNATIONAL_TRADE"]
+ai = 4
+reward = """
+custom_effect_tooltip = dsa_nvs_tt_ask_london
+if = { limit = { country_exists = ENG } ENG = { country_event = { id = dsa_nvs.22 days = 5 } } }
+"""
+
+[[focus]]
+id = "dsa_nvs_our_own_dockyard"
+name = "Our Own Dockyard"
+desc = "The destroyers belong to Ottawa and the memories to London, but the machine shops are on our side of the fence. Put them to work for whoever is in the harbor with a leaking boiler and a checkbook."
+icon = "GFX_goal_generic_construct_naval_dockyard"
+x = 52
+y = 1
+requires = ["dsa_nvs_the_half_empty_harbor"]
+exclusive = ["dsa_nvs_lease_the_harbor", "dsa_nvs_the_closed_port"]
+filters = ["NAVY_XP", "INDUSTRY"]
+ai = 5
+reward = """
+random_owned_controlled_state = {
+	limit = { state = 464 }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = dockyard level = 1 instant_build = yes }
+}
+add_ideas = dsa_nvs_our_own_dockyard_spirit
+"""
+
+[[focus]]
+id = "dsa_nvs_the_closed_port"
+name = "The Closed Port"
+desc = "No warship of any flag above the narrows, except our own, of which there are none. In the last war the harbor was the reason that the war came here. It will also be quiet, and quiet does not pay longshoremen."
+icon = "GFX_goal_generic_neutrality_focus"
+x = 56
+y = 1
+requires = ["dsa_nvs_the_half_empty_harbor"]
+exclusive = ["dsa_nvs_lease_the_harbor", "dsa_nvs_our_own_dockyard"]
+filters = ["NAVY_XP", "STABILITY"]
+ai = 1
+reward = """
+add_ideas = dsa_nvs_closed_port_spirit
+hidden_effect = { set_country_flag = dsa_nvs_harbor_closed }
+if = { limit = { country_exists = ENG } ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_nvs_closed_harbor } } }
+add_stability = 0.05
+"""
+
+[[focus]]
+id = "dsa_nvs_a_schooner_navy"
+name = "A Schooner Navy"
+desc = "During American prohibition a good many of our schooners learned to run without lights and to outsail a cutter. The men are available. They would like it understood that they were never convicted of anything."
+icon = "GFX_goal_generic_navy_cruiser"
+x = 50
+y = 2
+requires_any = ["dsa_nvs_lease_the_harbor", "dsa_nvs_our_own_dockyard", "dsa_nvs_the_closed_port"]
+filters = ["NAVY_XP", "MANPOWER"]
+ai = 5
+reward = """
+navy_experience = 25
+add_equipment_to_stockpile = { type = convoy_1 amount = 15 producer = NVS }
+add_tech_bonus = { name = dsa_nvs_a_schooner_navy bonus = 0.5 uses = 1 category = dd_tech }
+add_ideas = dsa_nvs_schooner_navy_spirit
+"""
+
+[[focus]]
+id = "dsa_nvs_flying_boats_at_dartmouth"
+name = "Flying Boats at Dartmouth"
+desc = "Number 5 Squadron has flown from Dartmouth since 1934 to look for smugglers. It found several, waved, and noted the weather. Give it something with a longer range."
+icon = "GFX_goal_generic_air_naval_bomber"
+x = 54
+y = 2
+requires_any = ["dsa_nvs_lease_the_harbor", "dsa_nvs_our_own_dockyard", "dsa_nvs_the_closed_port"]
+filters = ["AIR_XP", "RESEARCH"]
+ai = 4
+reward = """
+air_experience = 20
+add_tech_bonus = { name = dsa_nvs_flying_boats_at_dartmouth bonus = 1.0 uses = 1 category = naval_bomber }
+"""
+
+[[focus]]
+id = "dsa_nvs_the_net_at_the_narrows"
+name = "The Net at the Narrows"
+desc = "In the last war a steel net was hung across the harbor mouth. Somebody has found it in a shed, and most of it is still net."
+icon = "GFX_goal_generic_navy_anti_submarine"
+x = 50
+y = 3
+requires = ["dsa_nvs_a_schooner_navy"]
+filters = ["NAVY_XP", "RESEARCH"]
+ai = 4
+reward = """
+464 = { add_building_construction = { type = coastal_bunker level = 2 instant_build = yes province = 7361 } }
+add_tech_bonus = { name = dsa_nvs_the_net_at_the_narrows bonus = 1.0 uses = 1 category = asw_tech }
+"""
+
+[[focus]]
+id = "dsa_nvs_the_convoy_port"
+name = "The Convoy Port"
+desc = "Eighty ships can form up in the Basin out of sight of the sea and leave on one tide. It has been done before. If there is another war the work will come here whether we are ready or not. Dredge now."
+icon = "GFX_goal_generic_navy_doctrines_tactics"
+x = 54
+y = 3
+requires = ["dsa_nvs_flying_boats_at_dartmouth"]
+filters = ["NAVY_XP", "INDUSTRY"]
+ai = 4
+reward = """
+464 = { add_building_construction = { type = naval_base level = 2 instant_build = yes province = 7361 } }
+add_equipment_to_stockpile = { type = convoy_1 amount = 20 producer = NVS }
+add_ideas = dsa_nvs_convoy_port_spirit
+"""
+
+[[focus]]
+id = "dsa_nvs_the_militia_mergers"
+name = "The Militia Mergers"
+desc = "Eight infantry regiments and enough men for four. Annapolis is to share a cap badge with Lunenburg, and Cumberland with Colchester. The rifles were the easy part. The badge took from January to December."
+icon = "GFX_goal_generic_allies_build_infantry"
+x = 66
+y = 2
+requires = ["dsa_ca_the_military_district"]
+filters = ["ARMY_XP"]
+ai = 5
+reward = """
+army_experience = 20
+dsa_ca_strengthen_militia = yes
+dsa_ca_strengthen_camps = yes
+"""
+
+[[focus]]
+id = "dsa_nvs_citadel_hill"
+name = "Citadel Hill"
+desc = "The fort on the hill has never fired a shot in anger and has fired one every day at noon. The batteries at the harbor mouth are newer, in the sense that the Crimean War is."
+icon = "GFX_goal_generic_fortify_city"
+x = 68
+y = 3
+requires = ["dsa_nvs_the_militia_mergers"]
+filters = ["ARMY_XP"]
+ai = 4
+reward = """
+464 = { add_building_construction = { type = coastal_bunker level = 1 instant_build = yes province = 7361 } add_building_construction = { type = anti_air_building level = 1 instant_build = yes } }
+add_ideas = dsa_nvs_fortress_halifax_spirit
+"""
+
+# ---- Confederation or not ----
+
+[[focus]]
+id = "dsa_nvs_the_jones_report"
+name = "The Jones Report"
+desc = "A royal commission under Professor Jones added up in 1934 what Confederation had cost this province. The bill has been in a drawer. Print it, post it, and send a copy to Ottawa with the total underlined."
+icon = "GFX_goal_generic_scientific_exchange"
+x = 72
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 16
+reward = """
+dsa_nvs_raise_threat = yes
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_nvs_the_three_premiers"
+name = "The Three Premiers"
+desc = "The last time the three Maritime governments met to discuss a union, some Canadians asked if they could come too, and one thing led to another. Invite only the two neighbors this time."
+icon = "GFX_focus_generic_conference"
+x = 72
+y = 1
+cost = 7
+requires = ["dsa_nvs_the_jones_report"]
+filters = ["POLITICAL"]
+ai = 6
+reward = """
+custom_effect_tooltip = dsa_nvs_tt_ask_premiers
+if = { limit = { country_exists = NBR } NBR = { country_event = { id = dsa_nvs.16 days = 3 } } }
+if = { limit = { country_exists = PEI } PEI = { country_event = { id = dsa_nvs.16 days = 3 } } }
+"""
+
+[[focus]]
+id = "dsa_nvs_a_better_place"
+name = "A Better Place in Canada"
+desc = "Maritime Rights was never a way out. It was a complaint about the room. Lower freight rates, fair grants and somebody in Ottawa who can find us on the map would settle nearly all of it."
+icon = "GFX_goal_generic_improve_relations"
+x = 70
+y = 2
+requires = ["dsa_nvs_the_three_premiers"]
+exclusive = ["dsa_nvs_the_repeal_resolution"]
+filters = ["POLITICAL"]
+available = "is_subject_of = CAN"
+ai = 5
+reward = """
+dsa_ca_raise_standing = yes
+add_ideas = dsa_nvs_better_place_spirit
+dsa_nvs_lower_threat = yes
+"""
+
+[[focus]]
+id = "dsa_nvs_subsidies_in_writing"
+name = "Subsidies in Writing"
+desc = "Joseph Howe fought Confederation for two years and then took better terms and a seat in the cabinet. People here have never decided whether to forgive him. This time, get the figures into the Act."
+icon = "GFX_focus_generic_treaty"
+x = 70
+y = 3
+requires = ["dsa_nvs_a_better_place"]
+filters = ["POLITICAL"]
+available = "is_subject_of = CAN"
+ai = 5
+reward = """
+add_stability = 0.05
+add_political_power = 50
+custom_effect_tooltip = dsa_ca_tt_terms_easier
+hidden_effect = { set_country_flag = dsa_ca_at_the_table }
+"""
+
+[[focus]]
+id = "dsa_nvs_the_long_wharf"
+name = "The Long Wharf"
+desc = "Grain for Europe goes by way of Portland and Boston half the year, because the rate is lower and somebody decided it should be. With the rate mended, the elevators at the Ocean Terminals might see some."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 68
+y = 4
+requires = ["dsa_nvs_subsidies_in_writing"]
+filters = ["INDUSTRY"]
+ai = 4
+reward = """
+464 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+add_equipment_to_stockpile = { type = convoy_1 amount = 10 producer = NVS }
+dsa_ca_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_nvs_the_repeal_resolution"
+name = "The Repeal Resolution"
+desc = "Fielding moved it in 1886 and won an election on it. Then the coal counties looked at the tariff, and it was allowed to drop. The motion is taken out and read again, word for word. The fishing benches cheer, and the coal benches do sums."
+icon = "GFX_focus_generic_self_management"
+x = 74
+y = 2
+requires = ["dsa_nvs_the_three_premiers"]
+exclusive = ["dsa_nvs_a_better_place"]
+filters = ["POLITICAL"]
+ai = 3
+reward = """
+dsa_nvs_raise_threat = yes
+dsa_nvs_raise_threat = yes
+dsa_ca_lower_standing = yes
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_nvs_ask_london_first"
+name = "Ask London First"
+desc = "Howe's delegation sailed in 1866 and another in 1868. Both were received with courtesy and told no. The third takes the same line across, second class, and carries a chart of the harbor."
+icon = "GFX_focus_generic_annex_country_2"
+x = 74
+y = 3
+requires = ["dsa_nvs_the_repeal_resolution"]
+filters = ["POLITICAL", "INTERNATIONAL_TRADE"]
+ai = 5
+reward = """
+custom_effect_tooltip = dsa_nvs_tt_ask_london
+if = { limit = { country_exists = ENG } ENG = { country_event = { id = dsa_nvs.19 days = 8 } } }
+"""
+
+[[focus]]
+id = "dsa_nvs_the_dominion_of_nova_scotia"
+name = "The Dominion of Nova Scotia"
+desc = "The blue cross on white has flown from fishing boats for eighty years, and does not need to be redesigned. The King is still the King. Everything else will have to be found by Friday."
+icon = "GFX_goal_generic_national_unity"
+x = 73
+y = 4
+requires = ["dsa_nvs_ask_london_first"]
+filters = ["POLITICAL"]
+available = "has_country_flag = dsa_ca_walked_out"
+ai = 6
+reward = """
+add_ideas = dsa_nvs_dominion_spirit
+add_stability = 0.05
+dsa_ca_strengthen_government = yes
+dsa_ca_strengthen_militia = yes
+"""
+
+[[focus]]
+id = "dsa_nvs_the_boston_road"
+name = "The Boston Road"
+desc = "More Nova Scotians are said to live around Boston than in Halifax. They went for the work, and the fish used to follow. Offer Massachusetts fresh fish without a duty, and see who still picks up the telephone."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 76
+y = 4
+requires = ["dsa_nvs_ask_london_first"]
+filters = ["POLITICAL", "INTERNATIONAL_TRADE"]
+ai = 4
+reward = """
+custom_effect_tooltip = dsa_nvs_tt_ask_boston
+if = { limit = { country_exists = MAS } MAS = { country_event = { id = dsa_nvs.25 days = 3 } } }
+"""
+
+[[focus]]
+id = "dsa_nvs_the_maritime_union"
+name = "The Maritime Union"
+desc = "This is what Fielding wanted: three small governments sharing one hospital, one penitentiary and one position on fish. It was to have been settled at Charlottetown in 1864, before the Canadians arrived with the champagne."
+icon = "GFX_goal_generic_alliance"
+x = 72
+y = 2
+requires = ["dsa_nvs_the_three_premiers"]
+filters = ["POLITICAL"]
+ai = 4
+reward = """
+custom_effect_tooltip = dsa_nvs_tt_ask_premiers
+if = { limit = { country_exists = NBR } NBR = { country_event = { id = dsa_nvs.31 days = 3 } } }
+if = { limit = { country_exists = PEI } PEI = { country_event = { id = dsa_nvs.31 days = 3 } } }
+add_political_power = 25
+"""
+
+# ---- Justice at home ----
+
+[[focus]]
+id = "dsa_nvs_the_treaty_in_court"
+name = "The Treaty in Court"
+desc = "In 1928 a man charged with hunting out of season showed the court a treaty of 1752, signed by the Crown. The court did not think it counted. It was the Crown's own court. The province now has to say what it thinks."
+icon = "GFX_focus_generic_court"
+x = 92
+y = 0
+cost = 7
+filters = ["POLITICAL"]
+ai = 6
+reward = "add_political_power = 25"
+
+[[focus]]
+id = "dsa_nvs_the_treaties_bind_us"
+name = "The Treaties Bind Us"
+desc = "The treaties of peace and friendship were made with governments that kept their half. Honor ours: the hunting, the fishing, and no more moving people off their land because a town has grown up beside it. Some sportsmen are furious."
+icon = "GFX_focus_CHL_endorse_the_constitution"
+x = 90
+y = 1
+requires = ["dsa_nvs_the_treaty_in_court"]
+exclusive = ["dsa_nvs_the_matter_is_closed"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 4
+reward = """
+add_stability = -0.02
+add_popularity = { ideology = democratic popularity = 0.03 }
+add_ideas = dsa_nvs_treaties_kept_spirit
+"""
+
+[[focus]]
+id = "dsa_nvs_the_matter_is_closed"
+name = "The Matter Is Closed"
+desc = "The Attorney General's office takes the view that the judgment speaks for itself. Families are encouraged to move to fewer and larger reserves, where it will be easier to forget them. It saves a little money and it is wrong, and both are on file."
+icon = "GFX_focus_generic_sympathetic_judges"
+x = 94
+y = 1
+requires = ["dsa_nvs_the_treaty_in_court"]
+exclusive = ["dsa_nvs_the_treaties_bind_us"]
+filters = ["POLITICAL"]
+ai = 1
+reward = """
+add_political_power = 50
+add_ideas = dsa_nvs_matter_closed_spirit
+custom_effect_tooltip = dsa_nvs_tt_lasting
+"""
+
+[[focus]]
+id = "dsa_nvs_close_the_school"
+name = "Close the School"
+desc = "The residential school opened in 1930. In June 1934 its principal had nineteen boys flogged. Children are taken there from their families by law, and some have run a long way to get home. Take the law off the books, and take the children home."
+icon = "GFX_focus_AST_department_of_aboriginal_affairs"
+x = 90
+y = 2
+requires = ["dsa_nvs_the_treaties_bind_us"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 4
+reward = """
+add_stability = 0.03
+add_popularity = { ideology = democratic popularity = 0.03 }
+dsa_ca_strengthen_relief = yes
+"""
+
+[[focus]]
+id = "dsa_nvs_common_schools"
+name = "Common Schools"
+desc = "A law of 1836 lets a school board keep Black children in a separate school. In most places that has meant one room, one stove and the books the other school had finished with. Strike out the clause. There will be meetings about it."
+icon = "GFX_focus_ARG_alvears_democracy"
+x = 92
+y = 3
+requires_any = ["dsa_nvs_close_the_school", "dsa_nvs_the_matter_is_closed"]
+filters = ["POLITICAL", "STABILITY"]
+available = "NOT = { has_government = fascism }"
+ai = 4
+reward = """
+add_ideas = dsa_nvs_common_schools_spirit
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_nvs_water_for_africville"
+name = "Water for Africville"
+desc = "Africville has had a church since 1849, and its people pay taxes to the city of Halifax. The city has given them a prison, a hospital for infectious diseases and three lines of railway track. They had asked for a water main."
+icon = "GFX_focus_generic_land_reclamation"
+x = 91
+y = 4
+requires = ["dsa_nvs_common_schools"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 4
+reward = """
+add_stability = 0.05
+dsa_ca_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_nvs_french_on_two_shores"
+name = "French on Two Shores"
+desc = "Thirty-nine thousand people here speak French at home, at opposite ends of the province. J. Willie Comeau has sat in the Assembly for them for a long time and has asked for the same schoolbooks every year. Print them."
+icon = "GFX_focus_ARG_universidad_de_buenos_aires"
+x = 94
+y = 4
+requires = ["dsa_nvs_common_schools"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 4
+reward = """
+add_stability = 0.03
+add_political_power = 25
+dsa_ca_strengthen_government = yes
+"""
