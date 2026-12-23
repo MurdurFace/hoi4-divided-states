@@ -88,7 +88,7 @@ def build(c) -> None:
             f"\t\t\thidden_effect = {{ {waits(spoke, g['cooldown'])} "
             f'log = "DSA-LOG [GetDateText] legislature addressed by [ROOT.GetTag]" }}', "\t\t}",
             "\t\tai_will_do = {", "\t\t\tbase = 0",
-            f"\t\t\tmodifier = {{ add = 3 NOT = {{ has_political_power > {g['ai_power_below']} }} has_stability > 0.55 }}",
+            f"\t\t\tmodifier = {{ add = 3 date > {d['ai_from']} NOT = {{ has_political_power > {g['ai_power_below']} }} has_stability > 0.55 }}",
             "\t\t}", "\t}"]
     c.loc += [f' {dec}: "Address the Legislature"',
               f' {dec}_desc: "Go down to the chamber, ask for the votes, and promise what it takes. The bills will pass. The '
@@ -110,7 +110,7 @@ def build(c) -> None:
             f"\t\t\thidden_effect = {{ {waits(owed, f['cooldown'])} "
             f'log = "DSA-LOG [GetDateText] favors called in by [ROOT.GetTag]" }}', "\t\t}",
             "\t\tai_will_do = {", "\t\t\tbase = 0",
-            f"\t\t\tmodifier = {{ add = 3 NOT = {{ has_political_power > {f['ai_power_below']} }} {ruling(f['ai_popularity'])} }}",
+            f"\t\t\tmodifier = {{ add = 3 date > {d['ai_from']} NOT = {{ has_political_power > {f['ai_power_below']} }} {ruling(f['ai_popularity'])} }}",
             "\t\t}", "\t}", "}"]
     c.loc += [f' {dec}: "Call in Favors"',
               f' {dec}_desc: "Every appointment, road contract and pardon was a favor, and somebody kept a list. Collect on it. '
