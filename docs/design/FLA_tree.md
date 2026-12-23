@@ -28,7 +28,7 @@ meter, which became the Three Cities choice, and any claim on Cuba or the Bahama
 | Foreign policy | **Kept**, less Old Claims | No live claim; the Caribbean Door replaces it |
 | Agendas | **Kept** | Florida's agenda is `survive` |
 
-Size: 62 focuses of its own, 116 seen, about 55 done by 1945 in the audit's estimate, with about 8 factories.
+Size: 62 focuses of its own, 117 seen, about 55 done by 1945 in the audit's estimate, with about 8 factories.
 
 ## 2. The branches
 
