@@ -8,7 +8,29 @@ import tomllib
 
 from common import DATA
 
+# The strip of filter buttons holds eight of the game's own, unseen, before ours: seven continents and "new content". It is too
+# narrow for thirteen, so ours came out squeezed together at its right end (seen in the game, 23 December 2026).
+STRIP = """			name = "filters"
+			position = { x = 22 y = 321 }
+			size = { x = 1181 y = 32 }"""
+HIDDEN, BUTTON, GAP = 8, 149, 14
+
 TOP, DESC = 7, 330   # what the screen has room for: large flags beside the "other countries" entry, and characters
+
+
+def window(gui: str) -> str:
+    """The game's frontendgamesetupview.gui with that strip made long enough for every button, and moved so that ours are in
+    the middle of the window. A copy of the whole file: the game cannot take one element."""
+    with open(DATA / "start_screen.toml", "rb") as f:
+        ours = len(tomllib.load(f)["regions"])
+    if gui.count(STRIP) != 1:
+        raise SystemExit("Start screen: the game's frontendgamesetupview.gui has changed. Look at its \"filters\" strip again, "
+                         "and at STRIP in tools/start_screen.py")
+    step = BUTTON + GAP
+    middle = 22 + 1181 // 2
+    left = middle - (ours * step - GAP) // 2 - HIDDEN * step
+    new = STRIP.replace("x = 22 ", f"x = {left} ").replace("x = 1181 ", f"x = {(HIDDEN + ours) * step - GAP} ")
+    return gui.replace(STRIP, new)
 
 
 def build(files: dict[str, str], prefix: str, mod_name: str) -> tuple[str, list[str]]:

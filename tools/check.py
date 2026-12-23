@@ -210,6 +210,8 @@ def check_portraits() -> None:
                 err(f"{f.relative_to(MOD)}: {cid} is a commander with no portrait")
             elif "advisor = {" in body and "small = " not in body:
                 err(f"{f.relative_to(MOD)}: {cid} is an advisor with no portrait")
+            elif "country_leader = {" in body and "civilian = " not in body:
+                err(f"{f.relative_to(MOD)}: {cid} is a country leader with no portrait")
     # Advisors who arrive later get the role from an effect, and the picture from their own entry all the same.
     late = (MOD / "common/scripted_effects/dsa_characters.txt").read_text(encoding="utf-8-sig")
     entries = "".join(f.read_text(encoding="utf-8-sig") for f in sorted((MOD / "common/characters").glob("*.txt")))
