@@ -4,6 +4,11 @@ on_actions = {
 	on_startup = {
 		effect = {
 			FED = { dsa_find_voices = yes }
+			if = { limit = { country_exists = MEX } MEX = { country_event = { id = dsa_americas.1 days = 6 } } }
+			if = { limit = { country_exists = BRA } BRA = { country_event = { id = dsa_americas.10 days = 11 } } }
+			if = { limit = { country_exists = ARG } ARG = { country_event = { id = dsa_americas.20 days = 12 } } }
+			if = { limit = { country_exists = CUB } CUB = { country_event = { id = dsa_americas.30 days = 5 } } }
+			if = { limit = { country_exists = PAN } PAN = { country_event = { id = dsa_americas.40 days = 5 } } }
 			if = { limit = { country_exists = ENG } ENG = { country_event = { id = dsa_europe.1 days = 6 } } }
 			if = { limit = { country_exists = FRA } FRA = { country_event = { id = dsa_europe.10 days = 8 } } }
 			if = { limit = { country_exists = GER } GER = { country_event = { id = dsa_europe.20 days = 9 } } }
@@ -26,6 +31,84 @@ on_actions = {
 	}
 	on_monthly = {
 		effect = {
+			if = {
+				limit = { original_tag = MEX }
+			dsa_find_voices = yes
+			if = {
+				limit = { has_capitulated = no dsa_union_is_back = yes NOT = { has_country_flag = dsa_union_noticed } }
+				set_country_flag = dsa_union_noticed
+				country_event = { id = dsa_americas.50 days = 9 }
+			}
+			}
+			if = {
+				limit = { original_tag = BRA }
+			dsa_find_voices = yes
+			if = {
+				limit = { has_capitulated = no dsa_union_is_back = yes NOT = { has_country_flag = dsa_union_noticed } }
+				set_country_flag = dsa_union_noticed
+				country_event = { id = dsa_americas.50 days = 9 }
+			}
+			}
+			if = {
+				limit = { original_tag = ARG }
+			dsa_find_voices = yes
+			# The Inter-American Conference really met in Buenos Aires in December 1936.
+			if = {
+				limit = { date > 1936.10.20 date < 1937.6.1 has_war = no NOT = { has_country_flag = dsa_arg_conference_asked } }
+				set_country_flag = dsa_arg_conference_asked
+				country_event = { id = dsa_americas.22 days = 10 random_days = 10 }
+			}
+			if = {
+				limit = { has_capitulated = no dsa_union_is_back = yes NOT = { has_country_flag = dsa_union_noticed } }
+				set_country_flag = dsa_union_noticed
+				country_event = { id = dsa_americas.50 days = 9 }
+			}
+			}
+			if = {
+				limit = { original_tag = CUB }
+			dsa_find_voices = yes
+			if = {
+				limit = { has_capitulated = no dsa_union_is_back = yes NOT = { has_country_flag = dsa_union_noticed } }
+				set_country_flag = dsa_union_noticed
+				country_event = { id = dsa_americas.50 days = 9 }
+			}
+			}
+			if = {
+				limit = { original_tag = PAN }
+			dsa_find_voices = yes
+			# Someone strong and grasping looks at the Canal. Once only, and only while nobody has promised to defend it.
+			if = {
+				limit = {
+					date > 1938.1.1
+					controls_state = 685
+					is_in_faction = no
+					has_war = no
+					NOT = { has_country_flag = dsa_canal_protected }
+					NOT = { has_country_flag = dsa_canal_coveted }
+				}
+				random_list = {
+					10 = {
+						random_other_country = {
+							limit = {
+								dsa_is_state_nation = yes
+								has_country_flag = dsa_agenda_expand
+								has_war = no
+								has_navy_size = { size > 15 }
+								num_of_military_factories > 10
+							}
+							PAN = { set_country_flag = dsa_canal_coveted }
+							country_event = { id = dsa_americas.42 days = 10 random_days = 20 }
+						}
+					}
+					90 = { }
+				}
+			}
+			if = {
+				limit = { has_capitulated = no dsa_union_is_back = yes NOT = { has_country_flag = dsa_union_noticed } }
+				set_country_flag = dsa_union_noticed
+				country_event = { id = dsa_americas.50 days = 9 }
+			}
+			}
 			if = {
 				limit = { original_tag = ENG }
 			dsa_find_voices = yes

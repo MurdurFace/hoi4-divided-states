@@ -1,0 +1,758 @@
+# The Americas without the United States (docs/design/world.md section 5; facts from docs/research/foreign/MEX.md, BRA.md,
+# ARG.md, CUB.md, PAN.md). Fired by data/world/americas.toml. FROM is the country that asks. Events sent to another nation
+# leave the choice to its player; ai_chance only steers the AI. The plain answers "agrees" and "declines" are dsa_pacific.3
+# and dsa_pacific.4. Portrayal: holding the Canal by force is never the efficient choice (docs/lore.md). People without names
+# are invented.
+
+namespace = "dsa_americas"
+
+# ============================================================== Mexico ====
+
+[[event]]
+n = 1
+title = "Nobody to Land at Veracruz"
+desc = "The consulates along the border report flags they have never seen. In Laredo, Nogales and El Paso the customs men are still at their desks and are not sure for whom.\\n\\nThe marines landed at Veracruz in 1914, and people here remember which streets. Now there is nobody to send them. There is nobody to send a note, either, or to decide which Mexican government is the real one, or to lend it money. President Cárdenas has asked for a list of who is up there. General Calles is believed to be making a list as well."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Find out who will settle the border."
+ai_chance = 40
+effect = """
+set_country_flag = dsa_mex_settles
+add_political_power = 25
+"""
+
+[[event.option]]
+name = "Find out how our people are treated up there."
+ai_chance = 30
+effect = """
+set_country_flag = dsa_mex_looks_after_its_own
+add_stability = 0.03
+"""
+
+[[event.option]]
+name = "Never mind the north. Watch the generals."
+ai_chance = 30
+effect = "army_experience = 10"
+
+[[event]]
+n = 2
+title = "A Gentleman About Some Rifles"
+desc = "There is a war in Mexico, and [From.GetNameDef] has sent a gentleman about some rifles. He has cash. A second gentleman, from the other side, is staying at a hotel across the street, and the two of them have been taking care not to use the same elevator. The hardware merchants would sell to both. The families in the west of the town, who have cousins on every side of it, would like the river left open and the guns left here."
+picture = "GFX_report_event_mex_civil_war"
+
+[[event.option]]
+name = "Sell him the rifles."
+ai_chance = """
+base = 40
+modifier = { factor = 2 FROM = { has_government = ROOT } }
+modifier = { factor = 0.4 has_war = yes }
+"""
+effect = """
+set_country_flag = dsa_mex_side_taken
+add_cic = 250
+add_equipment_to_stockpile = { type = infantry_equipment amount = -500 }
+FROM = {
+	set_country_flag = dsa_mex_northern_friend
+	add_equipment_to_stockpile = { type = infantry_equipment amount = 1500 producer = ROOT }
+	add_timed_idea = { idea = dsa_mex_northern_rifles_spirit days = 365 }
+	add_opinion_modifier = { target = ROOT modifier = dsa_armed_our_side }
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+every_other_country = {
+	limit = { original_tag = MEX has_war_with = FROM }
+	add_opinion_modifier = { target = ROOT modifier = dsa_armed_the_rebels }
+}
+"""
+
+[[event.option]]
+name = "No rifles. But we can close the river to the other side."
+ai_chance = """
+base = 25
+modifier = { factor = 2 FROM = { has_government = ROOT } }
+"""
+effect = """
+set_country_flag = dsa_mex_side_taken
+add_political_power = -15
+FROM = {
+	set_country_flag = dsa_mex_northern_friend
+	add_stability = 0.03
+	add_opinion_modifier = { target = ROOT modifier = dsa_armed_our_side }
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+every_other_country = {
+	limit = { original_tag = MEX has_war_with = FROM }
+	add_stability = -0.03
+	add_equipment_to_stockpile = { type = infantry_equipment amount = -500 }
+	add_opinion_modifier = { target = ROOT modifier = dsa_armed_the_rebels }
+}
+"""
+
+[[event.option]]
+name = "Guns for nobody. The river stays open."
+ai_chance = 35
+effect = """
+add_stability = 0.02
+FROM = { country_event = { id = dsa_pacific.4 days = 1 } }
+"""
+
+[[event]]
+n = 3
+title = "The Border Table"
+desc = "Mexico would like to sit down. The list is long: the river, which moves; the cattle, which also move; the hours of the crossings. At the bottom are the families. Hundreds of thousands of people were sent or frightened south in the bad years, and a great many had been born here. Mexico asks that they be let back in, and that those who stayed be let alone. A girl of eleven, born in San Antonio, has written her own letter about it, in English."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "All of it, starting with the families."
+ai_chance = """
+base = 35
+modifier = { factor = 0.2 has_government = fascism }
+modifier = { factor = 0.4 has_country_flag = dsa_agenda_expand }
+"""
+effect = """
+add_political_power = -25
+add_stability = 0.03
+add_manpower = 4000
+add_timed_idea = { idea = dsa_mex_quiet_border_spirit days = 1095 }
+add_opinion_modifier = { target = FROM modifier = dsa_border_table_opinion }
+FROM = {
+	set_country_flag = dsa_border_table_held
+	add_timed_idea = { idea = dsa_mex_quiet_border_spirit days = 1095 }
+	add_opinion_modifier = { target = ROOT modifier = dsa_border_table_opinion }
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "The river and the cattle."
+ai_chance = 35
+effect = """
+add_cic = 150
+FROM = {
+	set_country_flag = dsa_border_table_held
+	add_cic = 150
+	add_stability = -0.01
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "There is nothing to discuss."
+ai_chance = """
+base = 25
+modifier = { factor = 2 has_government = fascism }
+"""
+effect = """
+add_stability = -0.02
+FROM = { add_opinion_modifier = { target = ROOT modifier = dsa_refused_us } country_event = { id = dsa_pacific.4 days = 1 } }
+"""
+
+# ============================================================== Brazil ====
+
+[[event]]
+n = 10
+title = "The Chair at the Head of the Table"
+desc = "For a hundred years a gentleman from Washington has come to every conference of the American republics, sat at the head of the table, and explained what was good for the hemisphere. There will be a conference this year. The chair is empty.\\n\\nPresident Vargas has noticed, and has also noticed that the gentleman's country bought most of our coffee. Buenos Aires has certainly noticed the chair. In the north-east, where it has not rained properly for years, people have noticed neither."
+picture = "GFX_report_event_BRA_us_cooperation"
+
+[[event.option]]
+name = "Sit in it."
+ai_chance = 30
+effect = """
+set_country_flag = dsa_bra_leads
+add_ideas = dsa_bra_coffee_spirit
+add_political_power = 25
+"""
+
+[[event.option]]
+name = "Sell it to the highest bidder."
+ai_chance = 40
+effect = """
+set_country_flag = dsa_bra_sells
+add_ideas = dsa_bra_coffee_spirit
+add_cic = 300
+"""
+
+[[event.option]]
+name = "Think about the north-east."
+ai_chance = 30
+effect = """
+set_country_flag = dsa_bra_looks_inward
+add_ideas = dsa_bra_coffee_spirit
+add_stability = 0.04
+"""
+
+[[event]]
+n = 11
+title = "Coffee, at Any Price"
+desc = "Brazil has so much coffee that it is burning it. Our people have so little money that they are making it out of chicory. The importers on Front Street say that something between those two facts could be done with a modest line of credit, and have offered to explain what a modest line of credit is."
+picture = "GFX_report_event_generic_stock_traders"
+
+[[event.option]]
+name = "Extend the credit. Put the kettle on."
+ai_chance = """
+base = 75
+modifier = { factor = 0.6 has_war = yes }
+"""
+effect = """
+add_political_power = -10
+add_stability = 0.02
+FROM = {
+	remove_ideas = dsa_bra_coffee_spirit
+	add_cic = 200
+	add_opinion_modifier = { target = ROOT modifier = dsa_good_customer }
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "Chicory will do."
+ai_chance = 25
+effect = "FROM = { country_event = { id = dsa_pacific.4 days = 1 } }"
+
+[[event]]
+n = 12
+title = "Coffee for Marks"
+desc = "Brazil will sell coffee and cotton for marks that it can only spend here, on goods we choose, at prices we set. The Economics Ministry considers this a triumph. A junior official has written in the margin that the Brazilians may simply be out of matches."
+picture = "GFX_report_event_generic_handshake"
+
+[[event.option]]
+name = "Agree."
+ai_chance = 80
+effect = """
+add_political_power = -10
+if = { limit = { has_idea = dsa_ger_lost_cotton_spirit } remove_ideas = dsa_ger_lost_cotton_spirit }
+FROM = {
+	remove_ideas = dsa_bra_coffee_spirit
+	add_equipment_to_stockpile = { type = infantry_equipment amount = 500 producer = ROOT }
+	add_opinion_modifier = { target = ROOT modifier = dsa_good_customer }
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "We have no use for so much coffee."
+ai_chance = 20
+effect = "FROM = { country_event = { id = dsa_pacific.4 days = 1 } }"
+
+[[event]]
+n = 13
+title = "Two Bids for a Steel Mill"
+desc = "Krupp's proposal is bound in leather and has a photograph of Essen in it. The one from Cleveland is typed. Krupp would like to be paid in cotton and would like to supply the army as well. Cleveland would like to be paid in money, and has asked who will train the workers, and whether they will be allowed a union. President Vargas has not said which he prefers. He has said it, separately, to both."
+picture = "GFX_report_event_generic_construction_site"
+
+[[event.option]]
+name = "Cleveland."
+trigger = "dsa_lakes_speaks = yes"
+ai_chance = 55
+effect = "event_target:dsa_lakes_voice = { country_event = { id = dsa_americas.14 days = 6 } }"
+
+[[event.option]]
+name = "Krupp."
+trigger = "country_exists = GER GER = { has_war = no }"
+ai_chance = """
+base = 45
+modifier = { factor = 1.5 has_country_flag = dsa_bra_sells }
+modifier = { factor = 1.5 has_government = fascism }
+"""
+effect = "GER = { country_event = { id = dsa_americas.15 days = 6 } }"
+
+[[event.option]]
+name = "Neither. Build it slowly, ourselves."
+ai_chance = 10
+effect = """
+add_political_power = -50
+add_stability = 0.02
+add_timed_idea = { idea = dsa_bra_steel_mill_spirit days = 730 }
+"""
+
+[[event]]
+n = 14
+title = "A Mill for Brazil"
+desc = "Brazil has chosen the Cleveland engineers to build its first great steel mill. The plans are ready and the rolling mills would be made here. All it needs is for somebody to lend Brazil the money to pay us, which the engineers describe as the usual arrangement."
+picture = "GFX_report_event_generic_construction_site"
+
+[[event.option]]
+name = "Lend it. Those are our jobs."
+ai_chance = """
+base = 70
+modifier = { factor = 0.5 has_war = yes }
+"""
+effect = """
+add_political_power = -15
+add_cic = 300
+dsa_strengthen_works = yes
+FROM = {
+	add_ideas = dsa_bra_steel_mill_spirit
+	add_opinion_modifier = { target = ROOT modifier = dsa_good_customer }
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "There are steel towns here with no work."
+ai_chance = 30
+effect = """
+add_stability = 0.01
+FROM = { add_political_power = 40 country_event = { id = dsa_pacific.4 days = 1 } }
+"""
+
+[[event]]
+n = 15
+title = "Essen on the Paraíba"
+desc = "Brazil has chosen Krupp. The mill would take four years and a good deal of steel that the army has already spoken for. In return there would be cotton, coffee, iron ore, and a large South American country with our gauges on its machines."
+picture = "GFX_report_event_generic_factory"
+
+[[event.option]]
+name = "Build it."
+ai_chance = 60
+effect = """
+add_political_power = -25
+if = { limit = { has_idea = dsa_ger_lost_cotton_spirit } remove_ideas = dsa_ger_lost_cotton_spirit }
+add_opinion_modifier = { target = FROM modifier = dsa_good_customer }
+FROM = {
+	add_ideas = dsa_bra_steel_mill_spirit
+	add_opinion_modifier = { target = ROOT modifier = dsa_good_customer }
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+if = { limit = { country_exists = ENG } ENG = { add_opinion_modifier = { target = FROM modifier = dsa_feeds_berlin } } }
+"""
+
+[[event.option]]
+name = "The army needs the steel."
+ai_chance = 40
+effect = "FROM = { add_political_power = 40 country_event = { id = dsa_pacific.4 days = 1 } }"
+
+[[event]]
+n = 16
+title = "The Airfield at Natal"
+desc = "The town has a river, a fort shaped like a star, and an airfield that the mail pilots use. Three governments have offered to improve it. None of them has mentioned the mail."
+picture = "GFX_report_event_generic_bombers"
+
+[[event.option]]
+name = "Let the British improve it."
+trigger = "country_exists = ENG NOT = { has_war_with = ENG } ENG = { has_capitulated = no }"
+ai_chance = 45
+effect = "ENG = { country_event = { id = dsa_americas.17 days = 5 } }"
+
+[[event.option]]
+name = "Let the Germans improve it."
+trigger = "country_exists = GER NOT = { has_war_with = GER } NOT = { has_war_with = ENG }"
+ai_chance = """
+base = 10
+modifier = { factor = 4 has_government = fascism }
+"""
+effect = "GER = { country_event = { id = dsa_americas.17 days = 5 } }"
+
+[[event.option]]
+name = "Improve it ourselves, and lease it to nobody."
+ai_chance = 45
+effect = """
+add_political_power = -25
+air_experience = 15
+add_stability = 0.03
+"""
+
+[[event]]
+n = 17
+title = "A Runway in Brazil"
+desc = "Brazil will let us extend the airfield at Natal and keep a few men there in civilian clothes. It is the closest point in the Americas to Africa. The rent is payable quarterly. The mayor would like a band for the opening."
+picture = "GFX_report_event_generic_sign_treaty2"
+
+[[event.option]]
+name = "Pay the rent. Send a band."
+ai_chance = 75
+effect = """
+add_political_power = -30
+navy_experience = 10
+air_experience = 10
+add_opinion_modifier = { target = FROM modifier = dsa_good_customer }
+FROM = {
+	add_cic = 500
+	give_military_access = ROOT
+	add_opinion_modifier = { target = ROOT modifier = dsa_good_customer }
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "It is a long way to send a band."
+ai_chance = 25
+effect = "FROM = { country_event = { id = dsa_pacific.4 days = 1 } }"
+
+[[event]]
+n = 18
+title = "First Together"
+desc = "[From.GetNameDefCap] proposes an understanding. No new battleships for either of us, the frontier garrisons halved, and the chair at the head of the table taken in turns. The admirals say that it is a trick. The admirals said the same about the last three proposals, and are asking for two battleships."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Take turns."
+ai_chance = """
+base = 45
+modifier = { factor = 0.4 has_country_flag = dsa_arg_leads }
+modifier = { factor = 0.4 has_country_flag = dsa_bra_leads }
+modifier = { factor = 0.4 has_government = fascism }
+"""
+effect = """
+set_country_flag = dsa_southern_peace
+if = { limit = { has_idea = dsa_first_in_the_south_spirit } remove_ideas = dsa_first_in_the_south_spirit }
+add_ideas = dsa_southern_understanding_spirit
+diplomatic_relation = { country = FROM relation = non_aggression_pact active = yes }
+add_opinion_modifier = { target = FROM modifier = dsa_southern_understanding }
+FROM = {
+	set_country_flag = dsa_southern_peace
+	if = { limit = { has_idea = dsa_first_in_the_south_spirit } remove_ideas = dsa_first_in_the_south_spirit }
+	add_ideas = dsa_southern_understanding_spirit
+	add_opinion_modifier = { target = ROOT modifier = dsa_southern_understanding }
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "There is only one chair."
+ai_chance = 55
+effect = """
+add_war_support = 0.02
+FROM = { add_opinion_modifier = { target = ROOT modifier = dsa_took_first_place } country_event = { id = dsa_pacific.4 days = 1 } }
+"""
+
+# ============================================================== Argentina ====
+
+[[event]]
+n = 20
+title = "Nobody Left to Refuse"
+desc = "Dr. Saavedra Lamas has spent four years at the Foreign Ministry declining things that Washington proposed. He is extremely good at it and wears a very high collar. This morning there was nothing to decline.\\n\\nPresident Justo's government, which was elected with some help from its own police, is left with one customer. The British take the beef, set the quota and own a good many of the railroads that carry it. Without the Americans to be rude to, somebody may start asking about the British."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Then the continent will want leading."
+ai_chance = 40
+effect = """
+set_country_flag = dsa_arg_leads
+add_ideas = dsa_arg_one_customer_spirit
+add_political_power = 25
+"""
+
+[[event.option]]
+name = "Then we had better find a second customer."
+ai_chance = 30
+effect = """
+set_country_flag = dsa_arg_sells
+add_ideas = dsa_arg_one_customer_spirit
+add_cic = 300
+"""
+
+[[event.option]]
+name = "Then we had better be nice to the first."
+ai_chance = 30
+effect = """
+set_country_flag = dsa_arg_keeps_faith
+add_ideas = dsa_arg_one_customer_spirit
+if = {
+	limit = { country_exists = ENG }
+	add_opinion_modifier = { target = ENG modifier = dsa_good_customer }
+	ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_common_worry } }
+}
+"""
+
+[[event]]
+n = 21
+title = "What Was Wrong with the Cows?"
+desc = "Argentina is offering fresh beef at a price our butchers had to read twice. The old government in Washington kept it out, for reasons of animal health that the ranchers of the western states found very convincing. There is a line outside the relief kitchen on the corner. Nobody in it has asked about the health of the cows."
+picture = "GFX_report_event_american_hunger_march"
+
+[[event.option]]
+name = "Let the ship unload."
+ai_chance = 65
+effect = """
+add_stability = 0.03
+add_political_power = -10
+FROM = {
+	remove_ideas = dsa_arg_one_customer_spirit
+	add_cic = 200
+	add_opinion_modifier = { target = ROOT modifier = dsa_good_customer }
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "Our own ranchers first."
+ai_chance = 35
+effect = """
+add_political_power = 15
+FROM = { add_opinion_modifier = { target = ROOT modifier = dsa_would_not_sell } country_event = { id = dsa_pacific.4 days = 1 } }
+"""
+
+[[event]]
+n = 22
+title = "The Buenos Aires Conference"
+desc = "The American republics are meeting here in December to discuss how to keep the peace. It was Washington's idea. Twenty delegations have booked rooms. The question before the committee on arrangements is what to do about the twenty-first, since eleven different governments have written to say that they are it.\\n\\nThe Bolivians and Paraguayans, who have just stopped killing each other in the Chaco, have asked only not to be seated together."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Leave the place empty. Argentina will preside."
+ai_chance = """
+base = 40
+modifier = { factor = 2 has_country_flag = dsa_arg_leads }
+"""
+effect = """
+dsa_take_first_place = yes
+add_political_power = 25
+if = { limit = { country_exists = BRA } BRA = { country_event = { id = dsa_americas.23 days = 10 } } }
+"""
+
+[[event.option]]
+name = "Seat every one of them."
+ai_chance = 35
+effect = """
+add_stability = 0.03
+every_other_country = {
+	limit = { dsa_is_state_nation = yes has_government = democratic }
+	add_opinion_modifier = { target = ROOT modifier = dsa_common_worry }
+}
+"""
+
+[[event.option]]
+name = "Ask Brazil to share the chair."
+trigger = "country_exists = BRA NOT = { has_country_flag = dsa_southern_peace } NOT = { has_war_with = BRA }"
+ai_chance = """
+base = 25
+modifier = { factor = 0.3 has_country_flag = dsa_arg_leads }
+"""
+effect = "BRA = { country_event = { id = dsa_americas.18 days = 3 } }"
+
+[[event]]
+n = 23
+title = "A Seat Some Way Down the Table"
+desc = "The conference at Buenos Aires has opened with a speech by Dr. Saavedra Lamas on the unity of the continent. It lasted an hour and forty minutes. Brazil was mentioned once, among the countries that produce coffee."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Applaud, and remember it."
+ai_chance = 60
+effect = "add_political_power = 25"
+
+[[event.option]]
+name = "Leave before the banquet."
+ai_chance = 40
+effect = """
+add_war_support = 0.03
+add_opinion_modifier = { target = FROM modifier = dsa_took_first_place }
+"""
+
+# ============================================================== Cuba ====
+
+[[event]]
+n = 30
+title = "Sugar and Sovereignty"
+desc = "The right of the United States to send troops to Cuba has ended, along with the United States. There was dancing in Havana. In the cane towns there was some dancing too, until the mill managers came back from the telegraph office.\\n\\nThere is an election in a few days, the first in which women may vote. The army is run by Colonel Batista, who was a sergeant until 1933 and has not gone back to being one. Everybody agrees that Cuba is free. Nobody has agreed on what it will live on."
+picture = "GFX_report_event_generic_rally"
+
+[[event.option]]
+name = "Free, and nobody's friend in particular."
+ai_chance = 45
+effect = """
+set_country_flag = dsa_cub_neutral
+add_ideas = dsa_cub_unsold_sugar_spirit
+add_stability = 0.05
+"""
+
+[[event.option]]
+name = "Free, and looking for a friend with money."
+ai_chance = 55
+effect = """
+set_country_flag = dsa_cub_wants_a_friend
+add_ideas = dsa_cub_unsold_sugar_spirit
+add_political_power = 50
+"""
+
+[[event]]
+n = 31
+title = "The Cuban Harvest"
+desc = "Cuba will sell its sugar for whatever we would care to offer. That is nearly how the telegram puts it. A second telegram, from the cane cutters' union, asks that the contract say something about wages, and that it cover the Haitians and Jamaicans who do much of the cutting."
+picture = "GFX_report_event_generic_calm_farmers"
+
+[[event.option]]
+name = "Buy it, with the clause about wages."
+ai_chance = """
+base = 40
+modifier = { factor = 0.3 has_government = fascism }
+"""
+effect = """
+add_political_power = -15
+FROM = {
+	remove_ideas = dsa_cub_unsold_sugar_spirit
+	add_stability = 0.03
+	add_opinion_modifier = { target = ROOT modifier = dsa_good_customer }
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "Buy it cheap."
+ai_chance = 30
+effect = """
+add_cic = 100
+FROM = {
+	remove_ideas = dsa_cub_unsold_sugar_spirit
+	add_stability = -0.03
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "We have sugar."
+ai_chance = 30
+effect = "FROM = { country_event = { id = dsa_pacific.4 days = 1 } }"
+
+[[event]]
+n = 32
+title = "The Lease on Guantánamo Bay"
+desc = "Cuba is offering the bay, the coaling station, the baseball field and about four hundred sailors who have not been paid since December. The lease would run ten years and then stop, a detail the old one left out. In return we would promise to defend the island. It is a very good harbor. It is also a promise."
+picture = "GFX_report_event_generic_naval_treaty"
+
+[[event.option]]
+name = "Sign, and pay the sailors."
+ai_chance = """
+base = 45
+modifier = { factor = 0.4 has_war = yes }
+"""
+effect = """
+add_political_power = -30
+navy_experience = 15
+give_guarantee = FROM
+FROM = {
+	set_country_flag = dsa_cub_bay_settled
+	give_military_access = ROOT
+	add_cic = 100
+	add_stability = -0.02
+	add_opinion_modifier = { target = ROOT modifier = dsa_common_worry }
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "We have enough harbors to defend."
+ai_chance = 55
+effect = "FROM = { country_event = { id = dsa_pacific.4 days = 1 } }"
+
+# ============================================================== Panama ====
+
+[[event]]
+n = 40
+title = "Whose Canal"
+desc = "A better treaty was nearly ready. It had taken years. It is still on the table in Washington, as far as anyone knows, and so is the table.\\n\\nOn Tuesday the pilots and lock tenders came to work as usual and put nineteen ships through. At noon a policeman from Panama City walked across Fourth of July Avenue into the Canal Zone, which he was not allowed to do, and stood there for a while. Nobody stopped him. A lock tender from Barbados, who has worked there since 1907, asked him who would be paying them on Friday."
+picture = "GFX_report_event_generic_naval_treaty"
+
+[[event.option]]
+name = "We will. The Canal is ours, and open to everyone."
+ai_chance = 60
+effect = """
+set_country_flag = dsa_pan_neutral
+add_ideas = dsa_pan_tolls_spirit
+add_stability = 0.05
+"""
+
+[[event.option]]
+name = "We will, until we find somebody with a navy."
+ai_chance = 40
+effect = """
+set_country_flag = dsa_pan_wants_a_friend
+add_ideas = dsa_pan_tolls_spirit
+add_political_power = 50
+"""
+
+[[event]]
+n = 41
+title = "Panama Asks for a Promise"
+desc = "Panama owns the Canal and could not defend it from a determined yacht club. It is asking us to promise that nobody will take it. It adds that the promise should include ourselves. If we say yes, ships of every flag go on using it, and we go on being able to."
+picture = "GFX_report_event_generic_sign_treaty3"
+
+[[event.option]]
+name = "Promise. Ourselves included."
+ai_chance = """
+base = 55
+modifier = { factor = 0.4 has_war = yes }
+modifier = { factor = 0.4 has_country_flag = dsa_agenda_expand }
+"""
+effect = """
+add_political_power = -30
+navy_experience = 10
+give_guarantee = FROM
+FROM = {
+	set_country_flag = dsa_canal_protected
+	add_opinion_modifier = { target = ROOT modifier = dsa_keeps_the_canal_open }
+	country_event = { id = dsa_pacific.3 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "Wish them luck."
+ai_chance = 45
+effect = "FROM = { country_event = { id = dsa_pacific.4 days = 1 } }"
+
+[[event]]
+n = 42
+title = "Forty Miles of Water"
+desc = "The Canal has been on the General Staff's map for some time. It now has a pin in it. Panama has no navy and no protector, and one of the younger officers has pointed out that it could be ours by the weekend.\\n\\nAn older one asked who would work the locks. They are forty miles of machinery, run by people who can walk home. Every trading country in the world uses them and would be our enemy by Monday."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Take out the pin, and offer Panama our protection."
+ai_chance = 45
+effect = """
+add_political_power = -20
+add_stability = 0.03
+dsa_strengthen_standing = yes
+give_guarantee = PAN
+PAN = { set_country_flag = dsa_canal_protected add_opinion_modifier = { target = ROOT modifier = dsa_keeps_the_canal_open } }
+"""
+
+[[event.option]]
+name = "Leave the Canal alone."
+ai_chance = 45
+effect = "add_political_power = 25"
+
+[[event.option]]
+name = "Demand it."
+ai_chance = """
+base = 10
+modifier = { factor = 0.3 is_historical_focus_on = yes }
+modifier = { factor = 0.3 has_government = democratic }
+"""
+effect = """
+add_political_power = -75
+add_stability = -0.08
+create_wargoal = { type = take_state_focus target = PAN generator = { 685 } expire = 365 }
+PAN = { add_opinion_modifier = { target = ROOT modifier = dsa_wants_the_canal } }
+if = { limit = { country_exists = ENG NOT = { tag = ENG } } ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_wants_the_canal } } }
+every_other_country = {
+	limit = { dsa_is_state_nation = yes }
+	add_opinion_modifier = { target = ROOT modifier = dsa_wants_the_canal }
+}
+"""
+
+# ============================================================== the Union, seen from the south ====
+
+[[event]]
+n = 50
+title = "The North Is One Country Again"
+desc = "The United States has been proclaimed for the second time. Its first note to this capital was friendly and spoke of old ties. We have been reading friendly notes from there for more than a century, and have a cabinet for them. In the last few years, for once, nobody sent us any."
+picture = "GFX_report_event_generic_usa_treaty"
+
+[[event.option]]
+name = "Congratulate them, as one republic to another."
+ai_chance = 50
+effect = """
+add_political_power = 25
+if = { limit = { country_exists = FED } FED = { add_opinion_modifier = { target = ROOT modifier = dsa_common_worry } } }
+"""
+
+[[event.option]]
+name = "Congratulate them, and say what has changed."
+ai_chance = 50
+effect = """
+add_stability = 0.04
+add_war_support = 0.03
+"""

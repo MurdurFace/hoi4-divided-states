@@ -26,6 +26,7 @@ still work, because the people who work them still come in. Who owns them is a q
 ## 4. Dealings with America, 1929 to 1941
 
 - **The Zone.** Run by an American governor. Gold and silver rolls divided its workers, in practice by race [4].
+- **Fourth of July Avenue** was the street between Panama City and the Zone **(unverified)**.
 - **A third set of locks** was begun in 1939, for bigger warships [5]. Not here.
 
 ## 5. What the collapse changes
