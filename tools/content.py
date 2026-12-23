@@ -15,6 +15,7 @@ game's own documentation of effects, triggers and modifiers, so typos are caught
 """
 from __future__ import annotations
 
+import functools
 import re
 import textwrap
 import tomllib
@@ -49,6 +50,7 @@ class GameRefs:
     """Names the game recognises, read from its documentation and interface files."""
 
     def __init__(self, game: Path):
+        self.game = game
         doc = game / "documentation"
         self.effects = self._doc_names(doc / "effects_documentation.md")
         self.triggers = self._doc_names(doc / "triggers_documentation.md")
@@ -62,7 +64,22 @@ class GameRefs:
         self.gfx = gfx
 
     def is_modifier(self, name: str) -> bool:
-        return name in self.modifiers or any(p.match(name) for p in self.patterns)
+        # A template that opens with its blank, such as <ModifierStat>_factor, fits nearly any name. So a name that fits no
+        # other must also be one the base game uses: naval_base_speed_factor passed here and failed in the game.
+        fits = [p for p in self.patterns if p.match(name)]
+        return (name in self.modifiers or any(not p.pattern.startswith("^[") for p in fits)
+                or (bool(fits) and name in self.used_names))
+
+    @functools.cached_property
+    def used_names(self) -> set[str]:
+        """Every name the base game gives a number, in the folders that hold modifiers."""
+        names: set[str] = set()
+        for folder in ("ideas", "national_focus", "dynamic_modifiers", "modifiers", "country_leader", "technologies",
+                       "autonomous_states", "military_industrial_organization", "buildings", "special_projects",
+                       "decisions", "unit_leader", "static_modifiers", "doctrines", "characters"):
+            for f in (self.game / "common" / folder).rglob("*.txt"):
+                names.update(re.findall(r"\b([a-z][a-z0-9_]*)\s*=\s*-?[\d.]", f.read_text(encoding="utf-8-sig", errors="replace")))
+        return names
 
     def is_known(self, name: str) -> bool:
         return (name in self.effects or name in self.triggers or name in self.modifiers
