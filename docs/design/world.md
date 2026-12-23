@@ -203,6 +203,15 @@ attack back until *The Southern Question* has been put and answered.
 - The Asiatic Fleet gives experience and men, not ships, so nobody gains free warships.
 - The Portland fliers, a purchase of aircraft and the labour treaty are left out.
 
+**Run 1.1a (AI only, to January 1945; not counted).** Japan never declared war on `USA`, and no foreign power held land in the
+lower 48. But the southern war began on 18 September 1941, the day it did in most earlier runs, though Japan had not
+answered event 12 with a yes: the base game's southern focus gives war goals and the AI uses them the next day, whatever
+the `conquer` strategies say. An AI Japan no longer takes that focus; a yes to event 12 unlocks it. China fell in late 1944.
+Moscow agreed to be China's patron three times and left within months each time; China no longer asks while Moscow has a
+pact with Tokyo or is losing at home. The Asiatic Fleet's event could not fire (a startup scope error, fixed).
+States refused 131 rights demands, against 56 in run 1.0d, at 3% of stability each for good; eleven governments fell by force
+before 1942 and median stability was 46% in January 1944. The 3% now lasts a year, with the rest of the refusal.
+
 **To look at in the first run**
 - When the southern war starts, and whether the restraint holds: the log has `world JAP`, and `powers.csv` the wars.
 - Whether Japan still declares war on `USA`.
