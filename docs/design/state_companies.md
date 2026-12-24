@@ -225,7 +225,8 @@ whether the game's growth signal fires for a firm the AI runs.
 1. **How far?** Names only; names and one home firm that can rise (**recommended**); or a written tree for every firm, which is several times the work.
 2. **The giants. Decided:** the base game's companies get a modest buff, set out in section 5. The figures are still to tune.
 3. **The reward for rising.** A choice between a factory and a cheaper path (**recommended**), or only a better firm and no factory at all.
-4. **Ottawa's nine firms.** Move them to the provinces (**recommended**), or leave them with Ottawa as a claim it can no longer enforce.
+4. **Ottawa's nine firms. Decided:** they go to the provinces that have the works.
 5. **Hard histories.** Use firms with ugly records and say so (**recommended**), or prefer clean ones where there is a choice.
 6. **The Navajo nation.** Name the sawmill as its home firm, saying plainly that the Indian Service ran it in 1936 and making the nation's own control
    of it the event (**recommended**), or have no home firm there.
+7. **Invented names. Decided:** use them where no real firm was found, 285 of the 536 slots, each marked as invented in the data.
