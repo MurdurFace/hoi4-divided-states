@@ -384,6 +384,14 @@ dsa_haw_count_gap = {
 	set_variable = { var = dsa_haw_gap value = dsa_haw_need }
 	subtract_from_variable = { var = dsa_haw_gap value = dsa_haw_fields }
 	subtract_from_variable = { var = dsa_haw_gap value = dsa_landed }
+	# How long the stores last at this rate, for the panel: a sixth of the gap goes each month, less while the garrison is paid.
+	if = {
+		limit = { check_variable = { dsa_haw_gap > 0 } }
+		set_variable = { var = dsa_haw_months value = dsa_haw_stores }
+		multiply_variable = { var = dsa_haw_months value = 6 }
+		divide_variable = { var = dsa_haw_months value = dsa_haw_gap }
+		if = { limit = { has_country_flag = dsa_haw_garrison_paid } divide_variable = { var = dsa_haw_months value = 0.75 } }
+	}
 }
 
 dsa_haw_hunger_check = {
