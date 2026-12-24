@@ -28,7 +28,8 @@ MOVES = ["share_our_wealth", "social_justice", "farmer_labor", "production_for_u
          "civil_rights", "technocracy", "black_self_determination", "mexican_american_rights", "native_sovereignty",
          "pacific_labor", "nazi_boycott"]
 POWERS = ["JAP", "CHI", "PHI", "PRC", "HOL", "INS", "ENG", "FRA", "GER", "ITA", "SOV", "USA",
-          "CAN", "ONT", "QUE", "ABA", "SKW", "MNB", "BCL", "NVS", "NBR", "PEI", "NFL"]   # powers.csv
+          "CAN", "ONT", "QUE", "ABA", "SKW", "MNB", "BCL", "NVS", "NBR", "PEI", "NFL",
+          "MEX", "BRA", "ARG", "CUB", "PAN"]   # powers.csv
 
 TAG_RE = re.compile(r"\n\t([A-Z][A-Z0-9]{2})=\{")
 DSP_RE = re.compile(r"\b(dsa_dsp_\w+?_(?:press|standoff|young|war|truce_wait|settled|attacker|no_surrender))=")

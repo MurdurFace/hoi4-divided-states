@@ -63,6 +63,11 @@ on_actions = {
 				set_variable = { dsa_skw_care = 0 }
 				set_variable = { dsa_skw_markets = 0 }
 			}
+			if = { limit = { country_exists = MEX } MEX = { country_event = { id = dsa_americas.1 days = 6 } } }
+			if = { limit = { country_exists = BRA } BRA = { country_event = { id = dsa_americas.10 days = 11 } } }
+			if = { limit = { country_exists = ARG } ARG = { country_event = { id = dsa_americas.20 days = 12 } } }
+			if = { limit = { country_exists = CUB } CUB = { country_event = { id = dsa_americas.30 days = 5 } } }
+			if = { limit = { country_exists = PAN } PAN = { country_event = { id = dsa_americas.40 days = 5 } } }
 			CAN = { set_variable = { dsa_ca_gold = 180.5 } set_variable = { dsa_ca_signed_count = 0 } }
 			every_country = {
 				limit = { dsa_ca_founding_province = yes }
@@ -83,6 +88,10 @@ on_actions = {
 				limit = { dsa_ca_founding_province = yes has_country_flag = dsa_ca_wary }
 				log = "DSA-LOG [GetDateText] confederation [THIS.GetTag] wary"
 			}
+			if = { limit = { country_exists = ENG } ENG = { country_event = { id = dsa_europe.1 days = 6 } } }
+			if = { limit = { country_exists = FRA } FRA = { country_event = { id = dsa_europe.10 days = 8 } } }
+			if = { limit = { country_exists = GER } GER = { country_event = { id = dsa_europe.20 days = 9 } } }
+			if = { limit = { country_exists = SOV } SOV = { country_event = { id = dsa_europe.30 days = 10 } } }
 			if = { limit = { country_exists = JAP } JAP = { country_event = { id = dsa_pacific.1 days = 5 } } }
 			if = { limit = { country_exists = PHI } PHI = { country_event = { id = dsa_pacific.20 days = 4 } } }
 			if = { limit = { country_exists = CHI } CHI = { country_event = { id = dsa_pacific.40 days = 7 } } }
@@ -394,6 +403,84 @@ on_actions = {
 			dsa_skw_settle_members = yes
 			}
 			if = {
+				limit = { original_tag = MEX }
+			dsa_find_voices = yes
+			if = {
+				limit = { has_capitulated = no dsa_union_is_back = yes NOT = { has_country_flag = dsa_union_noticed } }
+				set_country_flag = dsa_union_noticed
+				country_event = { id = dsa_americas.50 days = 9 }
+			}
+			}
+			if = {
+				limit = { original_tag = BRA }
+			dsa_find_voices = yes
+			if = {
+				limit = { has_capitulated = no dsa_union_is_back = yes NOT = { has_country_flag = dsa_union_noticed } }
+				set_country_flag = dsa_union_noticed
+				country_event = { id = dsa_americas.50 days = 9 }
+			}
+			}
+			if = {
+				limit = { original_tag = ARG }
+			dsa_find_voices = yes
+			# The Inter-American Conference really met in Buenos Aires in December 1936.
+			if = {
+				limit = { date > 1936.10.20 date < 1937.6.1 has_war = no NOT = { has_country_flag = dsa_arg_conference_asked } }
+				set_country_flag = dsa_arg_conference_asked
+				country_event = { id = dsa_americas.22 days = 10 random_days = 10 }
+			}
+			if = {
+				limit = { has_capitulated = no dsa_union_is_back = yes NOT = { has_country_flag = dsa_union_noticed } }
+				set_country_flag = dsa_union_noticed
+				country_event = { id = dsa_americas.50 days = 9 }
+			}
+			}
+			if = {
+				limit = { original_tag = CUB }
+			dsa_find_voices = yes
+			if = {
+				limit = { has_capitulated = no dsa_union_is_back = yes NOT = { has_country_flag = dsa_union_noticed } }
+				set_country_flag = dsa_union_noticed
+				country_event = { id = dsa_americas.50 days = 9 }
+			}
+			}
+			if = {
+				limit = { original_tag = PAN }
+			dsa_find_voices = yes
+			# Someone strong and grasping looks at the Canal. Once only, and only while nobody has promised to defend it.
+			if = {
+				limit = {
+					date > 1938.1.1
+					controls_state = 685
+					is_in_faction = no
+					has_war = no
+					NOT = { has_country_flag = dsa_canal_protected }
+					NOT = { has_country_flag = dsa_canal_coveted }
+				}
+				random_list = {
+					10 = {
+						random_other_country = {
+							limit = {
+								dsa_is_state_nation = yes
+								has_country_flag = dsa_agenda_expand
+								has_war = no
+								has_navy_size = { size > 15 }
+								num_of_military_factories > 10
+							}
+							PAN = { set_country_flag = dsa_canal_coveted }
+							country_event = { id = dsa_americas.42 days = 10 random_days = 20 }
+						}
+					}
+					90 = { }
+				}
+			}
+			if = {
+				limit = { has_capitulated = no dsa_union_is_back = yes NOT = { has_country_flag = dsa_union_noticed } }
+				set_country_flag = dsa_union_noticed
+				country_event = { id = dsa_americas.50 days = 9 }
+			}
+			}
+			if = {
 				limit = { OR = { original_tag = WIN original_tag = MTL original_tag = HFX original_tag = WND original_tag = VCV original_tag = TOR } }
 			dsa_find_voices = yes
 			dsa_city_count_stores = yes
@@ -439,6 +526,73 @@ on_actions = {
 			every_subject_country = {
 				limit = { has_country_flag = dsa_ca_signed }
 				CAN = { add_to_variable = { dsa_ca_signed_count = 1 } }
+			}
+			}
+			if = {
+				limit = { original_tag = ENG }
+			dsa_find_voices = yes
+			# When France falls its American orders are still being built (the real Britain took them over).
+			if = {
+				limit = {
+					has_capitulated = no
+					has_war_with = GER
+					NOT = { has_country_flag = dsa_french_orders_asked }
+					country_exists = FRA
+					FRA = { has_capitulated = yes has_country_flag = dsa_fra_has_orders }
+				}
+				set_country_flag = dsa_french_orders_asked
+				country_event = { id = dsa_europe.6 days = 3 }
+			}
+			if = {
+				limit = { has_capitulated = no dsa_union_is_back = yes NOT = { has_country_flag = dsa_union_noticed } }
+				set_country_flag = dsa_union_noticed
+				country_event = { id = dsa_europe.7 days = 8 }
+			}
+			}
+			if = {
+				limit = { original_tag = FRA }
+			dsa_find_voices = yes
+			if = {
+				limit = { has_capitulated = no dsa_union_is_back = yes NOT = { has_country_flag = dsa_union_noticed } }
+				set_country_flag = dsa_union_noticed
+				country_event = { id = dsa_europe.16 days = 9 }
+			}
+			}
+			if = {
+				limit = { original_tag = GER }
+			dsa_find_voices = yes
+			# The conference of November 1937, with a different question on the table.
+			if = {
+				limit = {
+					date > 1937.10.20
+					date < 1939.1.1
+					has_government = fascism
+					has_war = no
+					NOT = { has_country_flag = dsa_ger_time_asked }
+				}
+				set_country_flag = dsa_ger_time_asked
+				country_event = { id = dsa_europe.24 days = 5 random_days = 10 }
+			}
+			if = {
+				limit = { has_capitulated = no dsa_union_is_back = yes NOT = { has_country_flag = dsa_union_noticed } }
+				set_country_flag = dsa_union_noticed
+				country_event = { id = dsa_europe.25 days = 7 }
+			}
+			}
+			if = {
+				limit = { original_tag = SOV }
+			dsa_find_voices = yes
+			# The Terror reaches the Americans who went to build socialism. Their families write to the governments they now have.
+			if = {
+				limit = { date > 1937.9.1 date < 1939.1.1 has_government = communism NOT = { has_country_flag = dsa_petrozavodsk_asked } }
+				set_country_flag = dsa_petrozavodsk_asked
+				if = { limit = { country_exists = MIN } MIN = { country_event = { id = dsa_europe.35 days = 10 random_days = 60 } } }
+				if = { limit = { country_exists = MCH } MCH = { country_event = { id = dsa_europe.35 days = 10 random_days = 60 } } }
+			}
+			if = {
+				limit = { has_capitulated = no dsa_union_is_back = yes NOT = { has_country_flag = dsa_union_noticed } }
+				set_country_flag = dsa_union_noticed
+				country_event = { id = dsa_europe.38 days = 9 }
 			}
 			}
 			if = {

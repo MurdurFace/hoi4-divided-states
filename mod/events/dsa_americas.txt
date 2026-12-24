@@ -1,0 +1,714 @@
+add_namespace = dsa_americas
+
+country_event = {
+	id = dsa_americas.1
+	title = dsa_americas.1.t
+	desc = dsa_americas.1.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_americas.1.a
+		ai_chance = { base = 40 }
+		set_country_flag = dsa_mex_settles
+		add_political_power = 25
+	}
+	option = {
+		name = dsa_americas.1.b
+		ai_chance = { base = 30 }
+		set_country_flag = dsa_mex_looks_after_its_own
+		add_stability = 0.03
+	}
+	option = {
+		name = dsa_americas.1.c
+		ai_chance = { base = 30 }
+		army_experience = 10
+	}
+}
+
+country_event = {
+	id = dsa_americas.2
+	title = dsa_americas.2.t
+	desc = dsa_americas.2.d
+	picture = GFX_report_event_mex_civil_war
+	is_triggered_only = yes
+	option = {
+		name = dsa_americas.2.a
+		ai_chance = {
+			base = 40
+			modifier = { factor = 2 FROM = { has_government = ROOT } }
+			modifier = { factor = 0.4 has_war = yes }
+		}
+		set_country_flag = dsa_mex_side_taken
+		add_cic = 250
+		add_equipment_to_stockpile = { type = infantry_equipment amount = -500 }
+		FROM = {
+			set_country_flag = dsa_mex_northern_friend
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 1500 producer = ROOT }
+			add_timed_idea = { idea = dsa_mex_northern_rifles_spirit days = 365 }
+			add_opinion_modifier = { target = ROOT modifier = dsa_armed_our_side }
+			country_event = { id = dsa_pacific.3 days = 1 }
+		}
+		every_other_country = {
+			limit = { original_tag = MEX has_war_with = FROM }
+			add_opinion_modifier = { target = ROOT modifier = dsa_armed_the_rebels }
+		}
+	}
+	option = {
+		name = dsa_americas.2.b
+		ai_chance = {
+			base = 25
+			modifier = { factor = 2 FROM = { has_government = ROOT } }
+		}
+		set_country_flag = dsa_mex_side_taken
+		add_political_power = -15
+		FROM = {
+			set_country_flag = dsa_mex_northern_friend
+			add_stability = 0.03
+			add_opinion_modifier = { target = ROOT modifier = dsa_armed_our_side }
+			country_event = { id = dsa_pacific.3 days = 1 }
+		}
+		every_other_country = {
+			limit = { original_tag = MEX has_war_with = FROM }
+			add_stability = -0.03
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -500 }
+			add_opinion_modifier = { target = ROOT modifier = dsa_armed_the_rebels }
+		}
+	}
+	option = {
+		name = dsa_americas.2.c
+		ai_chance = { base = 35 }
+		add_stability = 0.02
+		FROM = { country_event = { id = dsa_pacific.4 days = 1 } }
+	}
+}
+
+country_event = {
+	id = dsa_americas.3
+	title = dsa_americas.3.t
+	desc = dsa_americas.3.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_americas.3.a
+		ai_chance = {
+			base = 35
+			modifier = { factor = 0.2 has_government = fascism }
+			modifier = { factor = 0.4 has_country_flag = dsa_agenda_expand }
+		}
+		add_political_power = -25
+		add_stability = 0.03
+		add_manpower = 4000
+		add_timed_idea = { idea = dsa_mex_quiet_border_spirit days = 1095 }
+		add_opinion_modifier = { target = FROM modifier = dsa_border_table_opinion }
+		FROM = {
+			set_country_flag = dsa_border_table_held
+			add_timed_idea = { idea = dsa_mex_quiet_border_spirit days = 1095 }
+			add_opinion_modifier = { target = ROOT modifier = dsa_border_table_opinion }
+			country_event = { id = dsa_pacific.3 days = 1 }
+		}
+	}
+	option = {
+		name = dsa_americas.3.b
+		ai_chance = { base = 35 }
+		add_cic = 150
+		FROM = {
+			set_country_flag = dsa_border_table_held
+			add_cic = 150
+			add_stability = -0.01
+			country_event = { id = dsa_pacific.3 days = 1 }
+		}
+	}
+	option = {
+		name = dsa_americas.3.c
+		ai_chance = {
+			base = 25
+			modifier = { factor = 2 has_government = fascism }
+		}
+		add_stability = -0.02
+		FROM = { add_opinion_modifier = { target = ROOT modifier = dsa_refused_us } country_event = { id = dsa_pacific.4 days = 1 } }
+	}
+}
+
+country_event = {
+	id = dsa_americas.10
+	title = dsa_americas.10.t
+	desc = dsa_americas.10.d
+	picture = GFX_report_event_BRA_us_cooperation
+	is_triggered_only = yes
+	option = {
+		name = dsa_americas.10.a
+		ai_chance = { base = 30 }
+		set_country_flag = dsa_bra_leads
+		add_ideas = dsa_bra_coffee_spirit
+		add_political_power = 25
+	}
+	option = {
+		name = dsa_americas.10.b
+		ai_chance = { base = 40 }
+		set_country_flag = dsa_bra_sells
+		add_ideas = dsa_bra_coffee_spirit
+		add_cic = 300
+	}
+	option = {
+		name = dsa_americas.10.c
+		ai_chance = { base = 30 }
+		set_country_flag = dsa_bra_looks_inward
+		add_ideas = dsa_bra_coffee_spirit
+		add_stability = 0.04
+	}
+}
+
+country_event = {
+	id = dsa_americas.11
+	title = dsa_americas.11.t
+	desc = dsa_americas.11.d
+	picture = GFX_report_event_generic_stock_traders
+	is_triggered_only = yes
+	option = {
+		name = dsa_americas.11.a
+		ai_chance = {
+			base = 75
+			modifier = { factor = 0.6 has_war = yes }
+		}
+		add_political_power = -10
+		add_stability = 0.02
+		FROM = {
+			remove_ideas = dsa_bra_coffee_spirit
+			add_cic = 200
+			add_opinion_modifier = { target = ROOT modifier = dsa_good_customer }
+			country_event = { id = dsa_pacific.3 days = 1 }
+		}
+	}
+	option = {
+		name = dsa_americas.11.b
+		ai_chance = { base = 25 }
+		FROM = { country_event = { id = dsa_pacific.4 days = 1 } }
+	}
+}
+
+country_event = {
+	id = dsa_americas.12
+	title = dsa_americas.12.t
+	desc = dsa_americas.12.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = dsa_americas.12.a
+		ai_chance = { base = 80 }
+		add_political_power = -10
+		if = { limit = { has_idea = dsa_ger_lost_cotton_spirit } remove_ideas = dsa_ger_lost_cotton_spirit }
+		FROM = {
+			remove_ideas = dsa_bra_coffee_spirit
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 500 producer = ROOT }
+			add_opinion_modifier = { target = ROOT modifier = dsa_good_customer }
+			country_event = { id = dsa_pacific.3 days = 1 }
+		}
+	}
+	option = {
+		name = dsa_americas.12.b
+		ai_chance = { base = 20 }
+		FROM = { country_event = { id = dsa_pacific.4 days = 1 } }
+	}
+}
+
+country_event = {
+	id = dsa_americas.13
+	title = dsa_americas.13.t
+	desc = dsa_americas.13.d
+	picture = GFX_report_event_generic_construction_site
+	is_triggered_only = yes
+	option = {
+		name = dsa_americas.13.a
+		trigger = {
+			dsa_lakes_speaks = yes
+		}
+		ai_chance = { base = 55 }
+		event_target:dsa_lakes_voice = { country_event = { id = dsa_americas.14 days = 6 } }
+	}
+	option = {
+		name = dsa_americas.13.b
+		trigger = {
+			country_exists = GER GER = { has_war = no }
+		}
+		ai_chance = {
+			base = 45
+			modifier = { factor = 1.5 has_country_flag = dsa_bra_sells }
+			modifier = { factor = 1.5 has_government = fascism }
+		}
+		GER = { country_event = { id = dsa_americas.15 days = 6 } }
+	}
+	option = {
+		name = dsa_americas.13.c
+		ai_chance = { base = 10 }
+		add_political_power = -50
+		add_stability = 0.02
+		add_timed_idea = { idea = dsa_bra_steel_mill_spirit days = 730 }
+	}
+}
+
+country_event = {
+	id = dsa_americas.14
+	title = dsa_americas.14.t
+	desc = dsa_americas.14.d
+	picture = GFX_report_event_generic_construction_site
+	is_triggered_only = yes
+	option = {
+		name = dsa_americas.14.a
+		ai_chance = {
+			base = 70
+			modifier = { factor = 0.5 has_war = yes }
+		}
+		add_political_power = -15
+		add_cic = 300
+		dsa_strengthen_works = yes
+		FROM = {
+			add_ideas = dsa_bra_steel_mill_spirit
+			add_opinion_modifier = { target = ROOT modifier = dsa_good_customer }
+			country_event = { id = dsa_pacific.3 days = 1 }
+		}
+	}
+	option = {
+		name = dsa_americas.14.b
+		ai_chance = { base = 30 }
+		add_stability = 0.01
+		FROM = { add_political_power = 40 country_event = { id = dsa_pacific.4 days = 1 } }
+	}
+}
+
+country_event = {
+	id = dsa_americas.15
+	title = dsa_americas.15.t
+	desc = dsa_americas.15.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	option = {
+		name = dsa_americas.15.a
+		ai_chance = { base = 60 }
+		add_political_power = -25
+		if = { limit = { has_idea = dsa_ger_lost_cotton_spirit } remove_ideas = dsa_ger_lost_cotton_spirit }
+		add_opinion_modifier = { target = FROM modifier = dsa_good_customer }
+		FROM = {
+			add_ideas = dsa_bra_steel_mill_spirit
+			add_opinion_modifier = { target = ROOT modifier = dsa_good_customer }
+			country_event = { id = dsa_pacific.3 days = 1 }
+		}
+		if = { limit = { country_exists = ENG } ENG = { add_opinion_modifier = { target = FROM modifier = dsa_feeds_berlin } } }
+	}
+	option = {
+		name = dsa_americas.15.b
+		ai_chance = { base = 40 }
+		FROM = { add_political_power = 40 country_event = { id = dsa_pacific.4 days = 1 } }
+	}
+}
+
+country_event = {
+	id = dsa_americas.16
+	title = dsa_americas.16.t
+	desc = dsa_americas.16.d
+	picture = GFX_report_event_generic_bombers
+	is_triggered_only = yes
+	option = {
+		name = dsa_americas.16.a
+		trigger = {
+			country_exists = ENG NOT = { has_war_with = ENG } ENG = { has_capitulated = no }
+		}
+		ai_chance = { base = 45 }
+		ENG = { country_event = { id = dsa_americas.17 days = 5 } }
+	}
+	option = {
+		name = dsa_americas.16.b
+		trigger = {
+			country_exists = GER NOT = { has_war_with = GER } NOT = { has_war_with = ENG }
+		}
+		ai_chance = {
+			base = 10
+			modifier = { factor = 4 has_government = fascism }
+		}
+		GER = { country_event = { id = dsa_americas.17 days = 5 } }
+	}
+	option = {
+		name = dsa_americas.16.c
+		ai_chance = { base = 45 }
+		add_political_power = -25
+		air_experience = 15
+		add_stability = 0.03
+	}
+}
+
+country_event = {
+	id = dsa_americas.17
+	title = dsa_americas.17.t
+	desc = dsa_americas.17.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+	option = {
+		name = dsa_americas.17.a
+		ai_chance = { base = 75 }
+		add_political_power = -30
+		navy_experience = 10
+		air_experience = 10
+		add_opinion_modifier = { target = FROM modifier = dsa_good_customer }
+		FROM = {
+			add_cic = 500
+			give_military_access = ROOT
+			add_opinion_modifier = { target = ROOT modifier = dsa_good_customer }
+			country_event = { id = dsa_pacific.3 days = 1 }
+		}
+	}
+	option = {
+		name = dsa_americas.17.b
+		ai_chance = { base = 25 }
+		FROM = { country_event = { id = dsa_pacific.4 days = 1 } }
+	}
+}
+
+country_event = {
+	id = dsa_americas.18
+	title = dsa_americas.18.t
+	desc = dsa_americas.18.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_americas.18.a
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.4 has_country_flag = dsa_arg_leads }
+			modifier = { factor = 0.4 has_country_flag = dsa_bra_leads }
+			modifier = { factor = 0.4 has_government = fascism }
+		}
+		set_country_flag = dsa_southern_peace
+		if = { limit = { has_idea = dsa_first_in_the_south_spirit } remove_ideas = dsa_first_in_the_south_spirit }
+		add_ideas = dsa_southern_understanding_spirit
+		diplomatic_relation = { country = FROM relation = non_aggression_pact active = yes }
+		add_opinion_modifier = { target = FROM modifier = dsa_southern_understanding }
+		FROM = {
+			set_country_flag = dsa_southern_peace
+			if = { limit = { has_idea = dsa_first_in_the_south_spirit } remove_ideas = dsa_first_in_the_south_spirit }
+			add_ideas = dsa_southern_understanding_spirit
+			add_opinion_modifier = { target = ROOT modifier = dsa_southern_understanding }
+			country_event = { id = dsa_pacific.3 days = 1 }
+		}
+	}
+	option = {
+		name = dsa_americas.18.b
+		ai_chance = { base = 55 }
+		add_war_support = 0.02
+		FROM = { add_opinion_modifier = { target = ROOT modifier = dsa_took_first_place } country_event = { id = dsa_pacific.4 days = 1 } }
+	}
+}
+
+country_event = {
+	id = dsa_americas.20
+	title = dsa_americas.20.t
+	desc = dsa_americas.20.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_americas.20.a
+		ai_chance = { base = 40 }
+		set_country_flag = dsa_arg_leads
+		add_ideas = dsa_arg_one_customer_spirit
+		add_political_power = 25
+	}
+	option = {
+		name = dsa_americas.20.b
+		ai_chance = { base = 30 }
+		set_country_flag = dsa_arg_sells
+		add_ideas = dsa_arg_one_customer_spirit
+		add_cic = 300
+	}
+	option = {
+		name = dsa_americas.20.c
+		ai_chance = { base = 30 }
+		set_country_flag = dsa_arg_keeps_faith
+		add_ideas = dsa_arg_one_customer_spirit
+		if = {
+			limit = { country_exists = ENG }
+			add_opinion_modifier = { target = ENG modifier = dsa_good_customer }
+			ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_common_worry } }
+		}
+	}
+}
+
+country_event = {
+	id = dsa_americas.21
+	title = dsa_americas.21.t
+	desc = dsa_americas.21.d
+	picture = GFX_report_event_american_hunger_march
+	is_triggered_only = yes
+	option = {
+		name = dsa_americas.21.a
+		ai_chance = { base = 65 }
+		add_stability = 0.03
+		add_political_power = -10
+		FROM = {
+			remove_ideas = dsa_arg_one_customer_spirit
+			add_cic = 200
+			add_opinion_modifier = { target = ROOT modifier = dsa_good_customer }
+			country_event = { id = dsa_pacific.3 days = 1 }
+		}
+	}
+	option = {
+		name = dsa_americas.21.b
+		ai_chance = { base = 35 }
+		add_political_power = 15
+		FROM = { add_opinion_modifier = { target = ROOT modifier = dsa_would_not_sell } country_event = { id = dsa_pacific.4 days = 1 } }
+	}
+}
+
+country_event = {
+	id = dsa_americas.22
+	title = dsa_americas.22.t
+	desc = dsa_americas.22.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_americas.22.a
+		ai_chance = {
+			base = 40
+			modifier = { factor = 2 has_country_flag = dsa_arg_leads }
+		}
+		dsa_take_first_place = yes
+		add_political_power = 25
+		if = { limit = { country_exists = BRA } BRA = { country_event = { id = dsa_americas.23 days = 10 } } }
+	}
+	option = {
+		name = dsa_americas.22.b
+		ai_chance = { base = 35 }
+		add_stability = 0.03
+		every_other_country = {
+			limit = { dsa_is_state_nation = yes has_government = democratic }
+			add_opinion_modifier = { target = ROOT modifier = dsa_common_worry }
+		}
+	}
+	option = {
+		name = dsa_americas.22.c
+		trigger = {
+			country_exists = BRA NOT = { has_country_flag = dsa_southern_peace } NOT = { has_war_with = BRA }
+		}
+		ai_chance = {
+			base = 25
+			modifier = { factor = 0.3 has_country_flag = dsa_arg_leads }
+		}
+		BRA = { country_event = { id = dsa_americas.18 days = 3 } }
+	}
+}
+
+country_event = {
+	id = dsa_americas.23
+	title = dsa_americas.23.t
+	desc = dsa_americas.23.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_americas.23.a
+		ai_chance = { base = 60 }
+		add_political_power = 25
+	}
+	option = {
+		name = dsa_americas.23.b
+		ai_chance = { base = 40 }
+		add_war_support = 0.03
+		add_opinion_modifier = { target = FROM modifier = dsa_took_first_place }
+	}
+}
+
+country_event = {
+	id = dsa_americas.30
+	title = dsa_americas.30.t
+	desc = dsa_americas.30.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = dsa_americas.30.a
+		ai_chance = { base = 45 }
+		set_country_flag = dsa_cub_neutral
+		add_ideas = dsa_cub_unsold_sugar_spirit
+		add_stability = 0.05
+	}
+	option = {
+		name = dsa_americas.30.b
+		ai_chance = { base = 55 }
+		set_country_flag = dsa_cub_wants_a_friend
+		add_ideas = dsa_cub_unsold_sugar_spirit
+		add_political_power = 50
+	}
+}
+
+country_event = {
+	id = dsa_americas.31
+	title = dsa_americas.31.t
+	desc = dsa_americas.31.d
+	picture = GFX_report_event_generic_calm_farmers
+	is_triggered_only = yes
+	option = {
+		name = dsa_americas.31.a
+		ai_chance = {
+			base = 40
+			modifier = { factor = 0.3 has_government = fascism }
+		}
+		add_political_power = -15
+		FROM = {
+			remove_ideas = dsa_cub_unsold_sugar_spirit
+			add_stability = 0.03
+			add_opinion_modifier = { target = ROOT modifier = dsa_good_customer }
+			country_event = { id = dsa_pacific.3 days = 1 }
+		}
+	}
+	option = {
+		name = dsa_americas.31.b
+		ai_chance = { base = 30 }
+		add_cic = 100
+		FROM = {
+			remove_ideas = dsa_cub_unsold_sugar_spirit
+			add_stability = -0.03
+			country_event = { id = dsa_pacific.3 days = 1 }
+		}
+	}
+	option = {
+		name = dsa_americas.31.c
+		ai_chance = { base = 30 }
+		FROM = { country_event = { id = dsa_pacific.4 days = 1 } }
+	}
+}
+
+country_event = {
+	id = dsa_americas.32
+	title = dsa_americas.32.t
+	desc = dsa_americas.32.d
+	picture = GFX_report_event_generic_naval_treaty
+	is_triggered_only = yes
+	option = {
+		name = dsa_americas.32.a
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.4 has_war = yes }
+		}
+		add_political_power = -30
+		navy_experience = 15
+		give_guarantee = FROM
+		FROM = {
+			set_country_flag = dsa_cub_bay_settled
+			give_military_access = ROOT
+			add_cic = 100
+			add_stability = -0.02
+			add_opinion_modifier = { target = ROOT modifier = dsa_common_worry }
+			country_event = { id = dsa_pacific.3 days = 1 }
+		}
+	}
+	option = {
+		name = dsa_americas.32.b
+		ai_chance = { base = 55 }
+		FROM = { country_event = { id = dsa_pacific.4 days = 1 } }
+	}
+}
+
+country_event = {
+	id = dsa_americas.40
+	title = dsa_americas.40.t
+	desc = dsa_americas.40.d
+	picture = GFX_report_event_generic_naval_treaty
+	is_triggered_only = yes
+	option = {
+		name = dsa_americas.40.a
+		ai_chance = { base = 60 }
+		set_country_flag = dsa_pan_neutral
+		add_ideas = dsa_pan_tolls_spirit
+		add_stability = 0.05
+	}
+	option = {
+		name = dsa_americas.40.b
+		ai_chance = { base = 40 }
+		set_country_flag = dsa_pan_wants_a_friend
+		add_ideas = dsa_pan_tolls_spirit
+		add_political_power = 50
+	}
+}
+
+country_event = {
+	id = dsa_americas.41
+	title = dsa_americas.41.t
+	desc = dsa_americas.41.d
+	picture = GFX_report_event_generic_sign_treaty3
+	is_triggered_only = yes
+	option = {
+		name = dsa_americas.41.a
+		ai_chance = {
+			base = 55
+			modifier = { factor = 0.4 has_war = yes }
+			modifier = { factor = 0.4 has_country_flag = dsa_agenda_expand }
+		}
+		add_political_power = -30
+		navy_experience = 10
+		give_guarantee = FROM
+		FROM = {
+			set_country_flag = dsa_canal_protected
+			add_opinion_modifier = { target = ROOT modifier = dsa_keeps_the_canal_open }
+			country_event = { id = dsa_pacific.3 days = 1 }
+		}
+	}
+	option = {
+		name = dsa_americas.41.b
+		ai_chance = { base = 45 }
+		FROM = { country_event = { id = dsa_pacific.4 days = 1 } }
+	}
+}
+
+country_event = {
+	id = dsa_americas.42
+	title = dsa_americas.42.t
+	desc = dsa_americas.42.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_americas.42.a
+		ai_chance = { base = 45 }
+		add_political_power = -20
+		add_stability = 0.03
+		dsa_strengthen_standing = yes
+		give_guarantee = PAN
+		PAN = { set_country_flag = dsa_canal_protected add_opinion_modifier = { target = ROOT modifier = dsa_keeps_the_canal_open } }
+	}
+	option = {
+		name = dsa_americas.42.b
+		ai_chance = { base = 45 }
+		add_political_power = 25
+	}
+	option = {
+		name = dsa_americas.42.c
+		ai_chance = {
+			base = 10
+			modifier = { factor = 0.3 is_historical_focus_on = yes }
+			modifier = { factor = 0.3 has_government = democratic }
+		}
+		add_political_power = -75
+		add_stability = -0.08
+		create_wargoal = { type = take_state_focus target = PAN generator = { 685 } expire = 365 }
+		PAN = { add_opinion_modifier = { target = ROOT modifier = dsa_wants_the_canal } }
+		if = { limit = { country_exists = ENG NOT = { tag = ENG } } ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_wants_the_canal } } }
+		every_other_country = {
+			limit = { dsa_is_state_nation = yes }
+			add_opinion_modifier = { target = ROOT modifier = dsa_wants_the_canal }
+		}
+	}
+}
+
+country_event = {
+	id = dsa_americas.50
+	title = dsa_americas.50.t
+	desc = dsa_americas.50.d
+	picture = GFX_report_event_generic_usa_treaty
+	is_triggered_only = yes
+	option = {
+		name = dsa_americas.50.a
+		ai_chance = { base = 50 }
+		add_political_power = 25
+		if = { limit = { country_exists = FED } FED = { add_opinion_modifier = { target = ROOT modifier = dsa_common_worry } } }
+	}
+	option = {
+		name = dsa_americas.50.b
+		ai_chance = { base = 50 }
+		add_stability = 0.04
+		add_war_support = 0.03
+	}
+}

@@ -193,7 +193,7 @@ map files, and two mods that change the same file cannot both load.
 | **1.1** | The World Without America: the Pacific | Japan, the Philippines and China ([design/world.md](design/world.md)); five movements for rights and self-government. **Released on 23 December 2026**, after runs 1.1a to 1.1c; the multiplayer test is still to come |
 | **1.2** | Canada | Ten playable provinces, then ten breakaways and free cities and Columbia in 1.2.1, all with their own trees ([design/canada.md](design/canada.md)). **Released on 23 December 2026**, 1.2.1 included; the runs are in [testing_1_2.md](testing_1_2.md) |
 | **1.3** | Local companies | Eight companies of its own for every state and province, and one home firm each that can rise ([design/state_companies.md](design/state_companies.md)). **Released on 23 December 2026**; the run is in [testing_1_3.md](testing_1_3.md) |
-| **1.4** | The World Without America: the rest | Britain, France, Germany, the Soviet Union, Mexico's AI and Latin America; historical or random AI |
+| **1.4** | The World Without America: the rest | Britain, France, Germany, the Soviet Union, Mexico's AI and Latin America; historical or random AI. Built, not yet run in the game |
 | **1.5** | Alaska, Hawaii and the Pacific islands | Their research is done, and they matter more once Japan has a policy in the Pacific |
 | **1.6** | The other half of the map | Focuses for the 23 states still on the shared tree |
 | **1.7** | New breakaways | Superior, Franklin, Lincoln and Chicago; federations that can split |
@@ -224,7 +224,8 @@ movement system, and Civil Rights can demand nothing. It is repaired in 1.0.1. F
 where China and the Philippines already look to their communities in the American states.
 
 **1.4, historical or random AI,** is switched by the base game's "historical focuses" setting
-([decisions_for_1_0.md](decisions_for_1_0.md), question 5). It needs its own balance run and multiplayer check.
+([decisions_for_1_0.md](decisions_for_1_0.md), question 5), and is built, as is the rest of the release ([design/world.md](design/world.md)
+section 10). With the setting off it needs its own balance run and multiplayer check.
 
 **1.8, the long game.** Moved behind 1.7 on 23 December 2026. Its test runs have to reach 1955, which takes about three times as long as
 a run to January 1945, and nothing in 1.4 to 1.7 needs it. Coming last, it is also tested once against the finished map: the trees of

@@ -1,0 +1,567 @@
+# Mexico, Brazil, Argentina, Cuba and Panama after the collapse (docs/design/world.md section 5). Built by tools/pacific.py,
+# which explains the format. Events are in data/events/americas.toml and spirits in data/ideas/americas.toml. Mexico's civil war and
+# its oil are in tools/foreign.py. Cuba and Panama are light on purpose: release 2.0 makes the Caribbean a region of its own.
+# The AI takes any decision weighted above zero, so each `ai` starts from 0 or carries a reason.
+
+# ------------------------------------------------------------------------- opening ----
+
+[[startup]]
+effect = """
+if = { limit = { country_exists = MEX } MEX = { country_event = { id = dsa_americas.1 days = 6 } } }
+if = { limit = { country_exists = BRA } BRA = { country_event = { id = dsa_americas.10 days = 11 } } }
+if = { limit = { country_exists = ARG } ARG = { country_event = { id = dsa_americas.20 days = 12 } } }
+if = { limit = { country_exists = CUB } CUB = { country_event = { id = dsa_americas.30 days = 5 } } }
+if = { limit = { country_exists = PAN } PAN = { country_event = { id = dsa_americas.40 days = 5 } } }
+"""
+
+# ------------------------------------------------------------------------- shared effects ----
+
+# First place in the south: only one country can be seen to hold it.
+[[effect]]
+id = "dsa_take_first_place"
+body = """
+every_other_country = {
+	limit = { has_idea = dsa_first_in_the_south_spirit }
+	remove_ideas = dsa_first_in_the_south_spirit
+	add_stability = -0.02
+	add_opinion_modifier = { target = ROOT modifier = dsa_took_first_place }
+}
+add_ideas = dsa_first_in_the_south_spirit
+set_country_flag = { flag = dsa_first_place_secure value = 1 days = 365 }
+"""
+
+# ------------------------------------------------------------------------- opinions ----
+
+[[opinion]]
+id = "dsa_armed_our_side"
+name = "Sold us rifles when it mattered"
+value = 40
+[[opinion]]
+id = "dsa_armed_the_rebels"
+name = "Armed the other side"
+value = -40
+[[opinion]]
+id = "dsa_border_table_opinion"
+name = "Sat down at the border table"
+value = 30
+[[opinion]]
+id = "dsa_took_first_place"
+name = "Acts as if it owned the continent"
+value = -20
+[[opinion]]
+id = "dsa_southern_understanding"
+name = "An understanding between equals"
+value = 40
+[[opinion]]
+id = "dsa_keeps_the_canal_open"
+name = "Keeps the Canal open"
+value = 30
+[[opinion]]
+id = "dsa_wants_the_canal"
+name = "Wants the Canal"
+value = -50
+
+# ------------------------------------------------------------------------- Mexico ----
+
+[[category]]
+id = "dsa_mexico_and_the_north_category"
+tag = "MEX"
+name = "What Is North of Us"
+desc = "There were two thousand miles of border and one government on the other side of it. Now there are several governments. None of them can land marines at Veracruz, and any of them might sell rifles."
+icon = "GFX_decision_category_generic_foreign_policy"
+
+[[decision]]
+category = "dsa_mexico_and_the_north_category"
+id = "dsa_mex_look_to_the_border"
+name = "Send Someone to San Antonio"
+desc = "Every Mexican revolution has bought its rifles in San Antonio. [dsa_border_voice.GetNameDefCap] holds it now. Whoever gets there first may get the rifles, and may get the border closed to the other side."
+icon = "generic_military"
+cost = 30
+cooldown = 120
+visible = "has_civil_war = yes dsa_border_speaks = yes NOT = { has_country_flag = dsa_mex_northern_friend }"
+available = "NOT = { has_war_with = @BORDER } @BORDER = { NOT = { has_country_flag = dsa_mex_side_taken } }"
+effect = "@BORDER = { country_event = { id = dsa_americas.2 days = 3 } }"
+ai = "base = 25"
+
+[[decision]]
+category = "dsa_mexico_and_the_north_category"
+id = "dsa_mex_look_to_california"
+name = "Send Someone to Los Angeles"
+desc = "Half the exiles of the Revolution live in Los Angeles, on both sides of every question. [dsa_pacific_voice.GetNameDefCap] has rifles, ships, and a border with Baja California."
+icon = "generic_military"
+cost = 30
+cooldown = 120
+visible = "has_civil_war = yes dsa_pacific_speaks = yes NOT = { has_country_flag = dsa_mex_northern_friend }"
+available = "NOT = { has_war_with = @PACIFIC } @PACIFIC = { NOT = { has_country_flag = dsa_mex_side_taken } }"
+effect = "@PACIFIC = { country_event = { id = dsa_americas.2 days = 3 } }"
+ai = "base = 20"
+
+[[decision]]
+category = "dsa_mexico_and_the_north_category"
+id = "dsa_mex_border_table"
+name = "The Border Table"
+desc = "Invite [dsa_border_voice.GetNameDef] to sit down about the river, the crossings, the cattle, and the Mexican families who were put on trains south in the bad years, many of them citizens of the country that did it. Open quarrels over land are for another table."
+icon = "generic_civil_support"
+cost = 50
+cooldown = 540
+visible = "has_civil_war = no dsa_border_speaks = yes NOT = { has_country_flag = dsa_border_table_held }"
+available = "date > 1936.6.1 NOT = { has_war_with = @BORDER }"
+effect = "@BORDER = { country_event = { id = dsa_americas.3 days = 4 } }"
+ai = """
+base = 8
+modifier = { factor = 2 has_country_flag = dsa_mex_settles }
+modifier = { factor = 0.3 has_government = fascism }
+"""
+
+[[strategy]]
+id = "dsa_mex_one_war_at_a_time"
+tag = "MEX"
+when = "has_civil_war = yes"
+does = [["conquer", "TEX", -400], ["conquer", "NMX", -400], ["conquer", "ARZ", -400], ["conquer", "CAL", -400]]
+
+[[strategy]]
+id = "dsa_mex_careful_of_texas"
+tag = "MEX"
+when = "has_civil_war = no country_exists = TEX NOT = { has_war_with = TEX } is_neighbor_of = TEX TEX = { strength_ratio = { tag = MEX ratio > 1.2 } }"
+does = [["conquer", "TEX", -200], ["befriend", "TEX", 30]]
+
+[[strategy]]
+id = "dsa_mex_watches_texas"
+tag = "MEX"
+when = "country_exists = TEX NOT = { has_war_with = TEX } is_neighbor_of = TEX TEX = { OR = { has_country_flag = dsa_agenda_expand has_government = fascism } } NOT = { has_government = fascism }"
+does = [["contain", "TEX", 40]]
+
+[[strategy]]
+id = "dsa_mex_careful_of_new_mexico"
+tag = "MEX"
+when = "has_civil_war = no country_exists = NMX NOT = { has_war_with = NMX } is_neighbor_of = NMX NMX = { strength_ratio = { tag = MEX ratio > 1.2 } }"
+does = [["conquer", "NMX", -200], ["befriend", "NMX", 30]]
+
+[[strategy]]
+id = "dsa_mex_watches_new_mexico"
+tag = "MEX"
+when = "country_exists = NMX NOT = { has_war_with = NMX } is_neighbor_of = NMX NMX = { OR = { has_country_flag = dsa_agenda_expand has_government = fascism } } NOT = { has_government = fascism }"
+does = [["contain", "NMX", 40]]
+
+[[strategy]]
+id = "dsa_mex_careful_of_arizona"
+tag = "MEX"
+when = "has_civil_war = no country_exists = ARZ NOT = { has_war_with = ARZ } is_neighbor_of = ARZ ARZ = { strength_ratio = { tag = MEX ratio > 1.2 } }"
+does = [["conquer", "ARZ", -200], ["befriend", "ARZ", 30]]
+
+[[strategy]]
+id = "dsa_mex_watches_arizona"
+tag = "MEX"
+when = "country_exists = ARZ NOT = { has_war_with = ARZ } is_neighbor_of = ARZ ARZ = { OR = { has_country_flag = dsa_agenda_expand has_government = fascism } } NOT = { has_government = fascism }"
+does = [["contain", "ARZ", 40]]
+
+[[strategy]]
+id = "dsa_mex_careful_of_california"
+tag = "MEX"
+when = "has_civil_war = no country_exists = CAL NOT = { has_war_with = CAL } is_neighbor_of = CAL CAL = { strength_ratio = { tag = MEX ratio > 1.2 } }"
+does = [["conquer", "CAL", -200], ["befriend", "CAL", 30]]
+
+[[strategy]]
+id = "dsa_mex_watches_california"
+tag = "MEX"
+when = "country_exists = CAL NOT = { has_war_with = CAL } is_neighbor_of = CAL CAL = { OR = { has_country_flag = dsa_agenda_expand has_government = fascism } } NOT = { has_government = fascism }"
+does = [["contain", "CAL", 40]]
+
+[[monthly]]
+tag = "MEX"
+effect = """
+if = {
+	limit = { has_capitulated = no dsa_union_is_back = yes NOT = { has_country_flag = dsa_union_noticed } }
+	set_country_flag = dsa_union_noticed
+	country_event = { id = dsa_americas.50 days = 9 }
+}
+"""
+
+# ------------------------------------------------------------------------- Brazil ----
+
+[[category]]
+id = "dsa_brazil_after_america_category"
+tag = "BRA"
+name = "To the Highest Bidder"
+desc = "There used to be two great powers to play against each other. There are now a good many buyers, and Argentina."
+icon = "GFX_decision_category_generic_trade"
+
+[[decision]]
+category = "dsa_brazil_after_america_category"
+id = "dsa_bra_coffee_new_york"
+name = "Coffee for New York"
+desc = "[dsa_atlantic_voice.GetNameDefCap] still gets up in the morning. We have been burning the stuff for five years. Surely something can be arranged."
+icon = "generic_consumer_goods"
+cost = 35
+cooldown = 365
+visible = "dsa_atlantic_speaks = yes has_idea = dsa_bra_coffee_spirit"
+available = "NOT = { has_war_with = @ATLANTIC }"
+effect = "@ATLANTIC = { country_event = { id = dsa_americas.11 days = 4 } }"
+ai = "base = 15"
+
+[[decision]]
+category = "dsa_brazil_after_america_category"
+id = "dsa_bra_coffee_for_marks"
+name = "Coffee for Marks"
+desc = "Germany will take coffee and cotton and pay in marks that can only be spent in Germany. It is not money. It is not a bonfire, either."
+icon = "generic_fundraising"
+cost = 35
+cooldown = 365
+visible = "country_exists = GER has_idea = dsa_bra_coffee_spirit"
+available = "date > 1936.6.1 NOT = { has_war_with = GER } GER = { has_war = no }"
+effect = "GER = { country_event = { id = dsa_americas.12 days = 4 } }"
+ai = """
+base = 8
+modifier = { factor = 1.5 has_country_flag = dsa_bra_sells }
+"""
+
+[[decision]]
+category = "dsa_brazil_after_america_category"
+id = "dsa_bra_steel_mill"
+name = "Two Bids for a Steel Mill"
+desc = "The largest country on the continent imports its rails. Krupp has a proposal. So has a firm of engineers in Cleveland, which planned one for the Russians. Let each hear about the other."
+icon = "generic_factory"
+cost = 60
+once = true
+visible = "OR = { country_exists = GER dsa_lakes_speaks = yes }"
+available = "date > 1937.6.1 has_capitulated = no"
+effect = "country_event = { id = dsa_americas.13 days = 5 }"
+ai = "base = 12"
+
+[[decision]]
+category = "dsa_brazil_after_america_category"
+id = "dsa_bra_natal_airfield"
+name = "The Airfield at Natal"
+desc = "The shoulder of Brazil is eighteen hundred miles from Africa, which makes it the shortest way across the ocean for anyone with an aircraft and a reason. Several people have a reason."
+icon = "generic_air"
+cost = 50
+once = true
+visible = "controls_state = 498"
+available = "date > 1938.1.1 is_in_faction = no has_capitulated = no"
+effect = "country_event = { id = dsa_americas.16 days = 5 }"
+ai = """
+base = 5
+modifier = { factor = 2 has_country_flag = dsa_bra_sells }
+"""
+
+[[decision]]
+category = "dsa_brazil_after_america_category"
+id = "dsa_bra_first_place"
+name = "First in the South"
+desc = "Call the ambassadors together, propose something for the good of the continent, and sit at the head of the table while it is discussed. Buenos Aires will be livid."
+icon = "generic_political_rally"
+cost = 75
+cooldown = 365
+visible = "NOT = { has_idea = dsa_first_in_the_south_spirit } NOT = { has_country_flag = dsa_southern_peace }"
+available = "date > 1936.9.1 has_war = no has_stability > 0.4 NOT = { any_other_country = { has_country_flag = dsa_first_place_secure } }"
+effect = "dsa_take_first_place = yes"
+ai = """
+base = 3
+modifier = { factor = 3 has_country_flag = dsa_bra_leads }
+"""
+
+[[decision]]
+category = "dsa_brazil_after_america_category"
+id = "dsa_bra_understanding"
+name = "An Understanding with Buenos Aires"
+desc = "There is no referee any more. Two large countries can go on buying battleships at each other, or they can agree to be first together."
+icon = "generic_political_discourse"
+cost = 50
+cooldown = 540
+visible = "country_exists = ARG NOT = { has_country_flag = dsa_southern_peace }"
+available = "date > 1937.1.1 NOT = { has_war_with = ARG }"
+effect = "ARG = { country_event = { id = dsa_americas.18 days = 5 } }"
+ai = """
+base = 5
+modifier = { factor = 0.3 has_country_flag = dsa_bra_leads }
+"""
+
+[[monthly]]
+tag = "BRA"
+effect = """
+if = {
+	limit = { has_capitulated = no dsa_union_is_back = yes NOT = { has_country_flag = dsa_union_noticed } }
+	set_country_flag = dsa_union_noticed
+	country_event = { id = dsa_americas.50 days = 9 }
+}
+"""
+
+# ------------------------------------------------------------------------- Argentina ----
+
+[[category]]
+id = "dsa_argentina_after_america_category"
+tag = "ARG"
+name = "Nobody Left to Refuse"
+desc = "Argentina's foreign policy was to say no to Washington, politely and in excellent French. It will need another one."
+icon = "GFX_decision_category_generic_foreign_policy"
+
+[[decision]]
+category = "dsa_argentina_after_america_category"
+id = "dsa_arg_beef_without_a_treaty"
+name = "Beef Without a Treaty"
+desc = "Washington kept our fresh beef out and blamed the cows. [dsa_atlantic_voice.GetNameDefCap] has a harbor, a great many hungry people, and no opinion yet about the cows. It would be a customer who is not Britain."
+icon = "generic_consumer_goods"
+cost = 35
+cooldown = 365
+visible = "dsa_atlantic_speaks = yes has_idea = dsa_arg_one_customer_spirit"
+available = "NOT = { has_war_with = @ATLANTIC }"
+effect = "@ATLANTIC = { country_event = { id = dsa_americas.21 days = 4 } }"
+ai = """
+base = 12
+modifier = { factor = 0.5 has_country_flag = dsa_arg_keeps_faith }
+"""
+
+[[decision]]
+category = "dsa_argentina_after_america_category"
+id = "dsa_arg_first_place"
+name = "First in the South"
+desc = "Call the ambassadors together, propose something for the good of the continent, and sit at the head of the table while it is discussed. Rio will be livid."
+icon = "generic_political_rally"
+cost = 75
+cooldown = 365
+visible = "NOT = { has_idea = dsa_first_in_the_south_spirit } NOT = { has_country_flag = dsa_southern_peace }"
+available = "date > 1936.9.1 has_war = no has_stability > 0.4 NOT = { any_other_country = { has_country_flag = dsa_first_place_secure } }"
+effect = "dsa_take_first_place = yes"
+ai = """
+base = 3
+modifier = { factor = 3 has_country_flag = dsa_arg_leads }
+"""
+
+[[decision]]
+category = "dsa_argentina_after_america_category"
+id = "dsa_arg_understanding"
+name = "An Understanding with Rio"
+desc = "There is no referee any more. Two large countries can go on buying battleships at each other, or they can agree to be first together."
+icon = "generic_political_discourse"
+cost = 50
+cooldown = 540
+visible = "country_exists = BRA NOT = { has_country_flag = dsa_southern_peace }"
+available = "date > 1937.1.1 NOT = { has_war_with = BRA }"
+effect = "BRA = { country_event = { id = dsa_americas.18 days = 5 } }"
+ai = """
+base = 5
+modifier = { factor = 0.3 has_country_flag = dsa_arg_leads }
+"""
+
+[[monthly]]
+tag = "ARG"
+effect = """
+# The Inter-American Conference really met in Buenos Aires in December 1936.
+if = {
+	limit = { date > 1936.10.20 date < 1937.6.1 has_war = no NOT = { has_country_flag = dsa_arg_conference_asked } }
+	set_country_flag = dsa_arg_conference_asked
+	country_event = { id = dsa_americas.22 days = 10 random_days = 10 }
+}
+if = {
+	limit = { has_capitulated = no dsa_union_is_back = yes NOT = { has_country_flag = dsa_union_noticed } }
+	set_country_flag = dsa_union_noticed
+	country_event = { id = dsa_americas.50 days = 9 }
+}
+"""
+
+# ------------------------------------------------------------------------- Cuba ----
+
+[[category]]
+id = "dsa_cuba_after_america_category"
+tag = "CUB"
+name = "Sugar and Sovereignty"
+desc = "Nobody has the right to land troops here any more. Nobody has the money to buy the sugar, either."
+icon = "GFX_decision_category_generic_independence"
+
+[[decision]]
+category = "dsa_cuba_after_america_category"
+id = "dsa_cub_sugar_gulf"
+name = "Sugar for New Orleans"
+desc = "[dsa_gulf_voice.GetNameDefCap] has refineries, and sugar growers of its own who would rather it did not."
+icon = "generic_consumer_goods"
+cost = 30
+cooldown = 365
+visible = "dsa_gulf_speaks = yes has_idea = dsa_cub_unsold_sugar_spirit"
+available = "NOT = { has_war_with = @GULF }"
+effect = "@GULF = { country_event = { id = dsa_americas.31 days = 3 } }"
+ai = "base = 10"
+
+[[decision]]
+category = "dsa_cuba_after_america_category"
+id = "dsa_cub_sugar_atlantic"
+name = "Sugar for New York"
+desc = "[dsa_atlantic_voice.GetNameDefCap] refined most of our crop and owned a good part of it. It may still think that it does."
+icon = "generic_consumer_goods"
+cost = 30
+cooldown = 365
+visible = "dsa_atlantic_speaks = yes has_idea = dsa_cub_unsold_sugar_spirit"
+available = "NOT = { has_war_with = @ATLANTIC }"
+effect = "@ATLANTIC = { country_event = { id = dsa_americas.31 days = 3 } }"
+ai = "base = 12"
+
+[[decision]]
+category = "dsa_cuba_after_america_category"
+id = "dsa_cub_sugar_london"
+name = "Sugar for Liverpool"
+desc = "Britain has an empire full of sugar. It also has a memory of the last war, when it ran out."
+icon = "generic_consumer_goods"
+cost = 30
+cooldown = 365
+visible = "country_exists = ENG has_idea = dsa_cub_unsold_sugar_spirit"
+available = "NOT = { has_war_with = ENG }"
+effect = "ENG = { country_event = { id = dsa_americas.31 days = 3 } }"
+ai = "base = 6"
+
+[[decision]]
+category = "dsa_cuba_after_america_category"
+id = "dsa_cub_our_own_bay"
+name = "Our Own Flag at Guantánamo"
+desc = "The lease was two thousand dollars a year, in gold, to a government that is not there. Send a sergeant, a flag and a bugler. The sailors who stayed behind have asked whether they may keep the baseball field."
+icon = "generic_naval"
+cost = 35
+once = true
+visible = "controls_state = 315 NOT = { has_country_flag = dsa_cub_bay_settled }"
+effect = """
+set_country_flag = dsa_cub_bay_settled
+add_stability = 0.05
+add_war_support = 0.03
+navy_experience = 5
+"""
+ai = """
+base = 10
+modifier = { factor = 0.3 has_country_flag = dsa_cub_wants_a_friend }
+"""
+
+[[decision]]
+category = "dsa_cuba_after_america_category"
+id = "dsa_cub_lease_the_bay"
+name = "Lease the Bay Again"
+desc = "Offer Guantánamo to [dsa_gulf_voice.GetNameDef], on a lease with an end date this time, in return for a promise to defend the island. The students will march. The sugar growers will not."
+icon = "generic_naval"
+cost = 35
+cooldown = 365
+visible = "controls_state = 315 dsa_gulf_speaks = yes NOT = { has_country_flag = dsa_cub_bay_settled }"
+available = "is_in_faction = no NOT = { has_war_with = @GULF }"
+effect = "@GULF = { country_event = { id = dsa_americas.32 days = 4 } }"
+ai = """
+base = 5
+modifier = { factor = 3 has_country_flag = dsa_cub_wants_a_friend }
+"""
+
+[[monthly]]
+tag = "CUB"
+effect = """
+if = {
+	limit = { has_capitulated = no dsa_union_is_back = yes NOT = { has_country_flag = dsa_union_noticed } }
+	set_country_flag = dsa_union_noticed
+	country_event = { id = dsa_americas.50 days = 9 }
+}
+"""
+
+# ------------------------------------------------------------------------- Panama ----
+
+[[category]]
+id = "dsa_panama_after_america_category"
+tag = "PAN"
+name = "The Canal"
+desc = "It is forty miles long, it belongs to us, and we have no navy. The locks work because the people who work them still come in."
+icon = "GFX_decision_category_generic_naval"
+
+[[decision]]
+category = "dsa_panama_after_america_category"
+id = "dsa_pan_protector_london"
+name = "Ask London"
+desc = "Britain once had a treaty about this canal, before there was one. It uses it more than most, and wants nobody else to have it."
+icon = "generic_protection"
+cost = 35
+cooldown = 365
+visible = "country_exists = ENG controls_state = 685 NOT = { has_country_flag = dsa_canal_protected }"
+available = "is_in_faction = no NOT = { has_war_with = ENG }"
+effect = "ENG = { country_event = { id = dsa_americas.41 days = 4 } }"
+ai = """
+base = 8
+modifier = { factor = 0.3 has_country_flag = dsa_pan_neutral }
+modifier = { factor = 2 has_country_flag = dsa_pan_wants_a_friend }
+"""
+
+[[decision]]
+category = "dsa_panama_after_america_category"
+id = "dsa_pan_protector_gulf"
+name = "Ask the Gulf"
+desc = "[dsa_gulf_voice.GetNameDefCap] sends its oil through here. It is near, which is an advantage, and it is near."
+icon = "generic_protection"
+cost = 35
+cooldown = 365
+visible = "dsa_gulf_speaks = yes controls_state = 685 NOT = { has_country_flag = dsa_canal_protected }"
+available = "is_in_faction = no NOT = { has_war_with = @GULF }"
+effect = "@GULF = { country_event = { id = dsa_americas.41 days = 4 } }"
+ai = """
+base = 6
+modifier = { factor = 0.3 has_country_flag = dsa_pan_neutral }
+modifier = { factor = 2 has_country_flag = dsa_pan_wants_a_friend }
+"""
+
+[[decision]]
+category = "dsa_panama_after_america_category"
+id = "dsa_pan_protector_pacific"
+name = "Ask the Pacific Coast"
+desc = "[dsa_pacific_voice.GetNameDefCap] has the battleships. Without the Canal they are a very long way from anything."
+icon = "generic_protection"
+cost = 35
+cooldown = 365
+visible = "dsa_pacific_speaks = yes controls_state = 685 NOT = { has_country_flag = dsa_canal_protected }"
+available = "is_in_faction = no NOT = { has_war_with = @PACIFIC }"
+effect = "@PACIFIC = { country_event = { id = dsa_americas.41 days = 4 } }"
+ai = """
+base = 6
+modifier = { factor = 0.3 has_country_flag = dsa_pan_neutral }
+modifier = { factor = 2 has_country_flag = dsa_pan_wants_a_friend }
+"""
+
+[[decision]]
+category = "dsa_panama_after_america_category"
+id = "dsa_pan_one_roll"
+name = "One Roll"
+desc = "The Zone paid white Americans in gold and the West Indians who dug the Canal in silver, and built separate shops, schools and drinking fountains to go with it. Pay everyone from one roll and take down the signs. It will cost money, and some of the people it annoys are ours."
+icon = "generic_civil_support"
+cost = 50
+once = true
+visible = "controls_state = 685"
+effect = """
+add_stability = -0.02
+add_timed_idea = { idea = dsa_pan_one_roll_spirit days = 1095 }
+add_popularity = { ideology = democratic popularity = 0.03 }
+"""
+ai = "base = 12"
+
+[[monthly]]
+tag = "PAN"
+effect = """
+# Someone strong and grasping looks at the Canal. Once only, and only while nobody has promised to defend it.
+if = {
+	limit = {
+		date > 1938.1.1
+		controls_state = 685
+		is_in_faction = no
+		has_war = no
+		NOT = { has_country_flag = dsa_canal_protected }
+		NOT = { has_country_flag = dsa_canal_coveted }
+	}
+	random_list = {
+		10 = {
+			random_other_country = {
+				limit = {
+					dsa_is_state_nation = yes
+					has_country_flag = dsa_agenda_expand
+					has_war = no
+					has_navy_size = { size > 15 }
+					num_of_military_factories > 10
+				}
+				PAN = { set_country_flag = dsa_canal_coveted }
+				country_event = { id = dsa_americas.42 days = 10 random_days = 20 }
+			}
+		}
+		90 = { }
+	}
+}
+if = {
+	limit = { has_capitulated = no dsa_union_is_back = yes NOT = { has_country_flag = dsa_union_noticed } }
+	set_country_flag = dsa_union_noticed
+	country_event = { id = dsa_americas.50 days = 9 }
+}
+"""
