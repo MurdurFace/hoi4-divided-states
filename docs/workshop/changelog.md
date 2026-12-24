@@ -22,7 +22,7 @@ Finish a game you have running before you update.
 - Elections now go differently from game to game. The same states used to change hands in the same order every time.
 - A state can no longer join a bloc that it is at war with.
 - Focuses and foreign military missions that promised help with a military doctrine did nothing. Now they make the next doctrine cheaper.
-- Kentucky's gift of light tanks also arrives with No Step Back.
+- Kentucky's gift of light tanks now arrives with or without No Step Back, and Missouri's anti-aircraft guns arrive too.
 - Latin America's Monroe Doctrine spirit no longer promises help from a United States that is gone.
 
 ## 1.3.0 - companies of your own

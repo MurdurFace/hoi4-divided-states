@@ -121,6 +121,7 @@ SCRIPT_WORDS = {
     "target_trigger",   # targeted decisions
     "slot",   # remove_advisor_role
     "unit", "random_days",   # has_navy_size, country_event
+    "basic_light_tank", "interwar_antiair",   # set_technology before a gift of the equipment
 }
 # Search filters the base game defines for focuses (FOCUS_FILTER_<name>).
 FOCUS_FILTERS = {"POLITICAL", "RESEARCH", "INDUSTRY", "STABILITY", "WAR_SUPPORT", "MANPOWER", "ANNEXATION",
