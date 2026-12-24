@@ -87,6 +87,11 @@ promised help from the United States; now it is the Post-Monroe Doctrine. With t
 that the United States is missing. One was called "The Baltimore Accords", after the main city of the old capital's state; now it is the
 Washington Accords again. The opening event's photo showed an American visitor; now it shows a conference.
 
+**Read for what each DLC changes, 24 December 2026.** Both versions exist for starting tanks, ships, aircraft and their designs, transport ships, the
+company system, colonies, the Statue of Liberty and the naval headquarters. Older fighters and the new airframes share a family, so aircraft firms
+help with either. Two faults: 15 focuses and the patrons' military mission gave doctrine help through `add_tech_bonus`, which the base game never
+uses for doctrines (all players; `check_script.py` now refuses it), and Kentucky's tanks did not suit No Step Back. Not played with a newer DLC yet.
+
 **To watch:** how many provinces leave (four in 1.3a, six in 1.4a, five in 1.4b).
 
 **With historical AI off, in the background:** a hands-off start ignores the settings file and switches the setting on. The runner plays the first two

@@ -250,6 +250,8 @@ class Walker:
             for a, b in val:
                 if a == "category" and b not in self.cats:
                     self.err(f"technology category {b} does not exist")
+                if a == "category" and b.endswith("_doctrine"):
+                    self.err(f"add_tech_bonus does nothing for {b}: doctrines are not technologies; use add_doctrine_cost_reduction")
                 if a == "technology" and b not in self.techs:
                     self.err(f"technology {b} does not exist")
             if not {"category", "technology"} & {a for a, _ in val}:

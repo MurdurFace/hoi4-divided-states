@@ -130,7 +130,7 @@ FOCUS_FILTERS = {"POLITICAL", "RESEARCH", "INDUSTRY", "STABILITY", "WAR_SUPPORT"
 # What makes a state grow: the AI of a state with its own tree leans towards these (Content.growth_focuses).
 # At 3, own trees gave 10 factories on average by mid-1944 in the 0.10b run, over the budget (docs/design/shared_tree.md).
 GROWTH = ((2, re.compile(r"type = (?:industrial_complex|arms_factory|dockyard)\b")),
-          (2, re.compile(r"add_tech_bonus|add_research_slot")))
+          (2, re.compile(r"add_tech_bonus|add_doctrine_cost_reduction|add_research_slot")))
 
 # The way to a league, for a state with its own tree that would lead one. In the 0.10b run four leagues were founded by
 # 1940 where the 0.10a run had thirteen, and Washington's Compact took twenty states. On paper both builds found them
