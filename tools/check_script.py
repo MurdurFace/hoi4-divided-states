@@ -375,6 +375,9 @@ def main() -> None:
         for m in re.finditer(r"add_equipment_to_stockpile\s*=\s*\{[^}]*type\s*=\s*(anti_air_\w+|anti_tank_\w+|\w*tank_equipment\w*|\w*(?:airframe|fighter|bomber|CAS)\w*)", t):
             if "history" not in f.parts and "set_technology" not in t[max(0, m.start() - 120):m.start()]:
                 errors[f"{f.name}: a gift of {m[1]} is lost unless set_technology comes just before it"] += 1
+        for m in re.finditer(r"add_equipment_to_stockpile\s*=\s*\{[^}]*type\s*=\s*(\w*tank\w*chassis\w*)[^}]*\}", t):
+            if "variant_name" not in m[0]:
+                errors[f"{f.name}: a gift of {m[1]} with no variant_name is a hull without a gun"] += 1
     words = collections.Counter(re.findall(r"\b\w+(?:\.\d+)?\b", everything))
     arrivals = set(re.findall(r"\b(\w+)_arrives\s*=\s*yes", everything))
     w.set_flags["country"] |= set(re.findall(r"set_country_flag\s*=\s*(?:\{\s*flag\s*=\s*)?([\w.@]+)", everything))

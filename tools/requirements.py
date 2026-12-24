@@ -17,7 +17,8 @@ TOKEN = re.compile(r'"[^"\n]*"|#[^\n]*|[{}]|[<>=!]+|[^\s{}<>=!"#]+')
 FLAGS = {"has_country_flag", "has_global_flag", "has_state_flag"}
 SHOWN = {"available", "bypass", "cancel_trigger", "remove_trigger"}   # the blocks whose conditions are listed for the player
 HIDDEN = {"custom_trigger_tooltip", "custom_override_tooltip", "hidden_trigger"}
-FOLDERS = ("common/decisions/", "common/national_focus/", "common/characters/", "common/ideas/")
+FOLDERS = ("common/decisions/", "common/national_focus/", "common/characters/", "common/ideas/",
+           "common/military_industrial_organization/")
 COMPARE = {">": "greater_than", "<": "less_than", "=": "equals"}
 
 
