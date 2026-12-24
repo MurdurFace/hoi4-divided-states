@@ -146,7 +146,7 @@ def build(c) -> None:
                     f"{gain(tre, pay['loan'], pay['max'])} add_timed_idea = {{ idea = {p}_fed_foreign_creditors_spirit days = 730 }}",
                     once=True, visible=f"has_country_flag = {p}_fed_london_recognised",
                     name="A Loan from London",
-                    desc=f"London has recognised us; the City will lend against the federal bonds, on its terms. Treasury +{pay['loan']}.")
+                    desc=f"London has recognized us; the City will lend against the federal bonds, on its terms. Treasury +{pay['loan']}.")
     dec += decision(f"{p}_fed_assess_members", "generic_factory", 50,
                     f"every_country = {{ limit = {{ {is_member} }} ROOT = {{ {gain(tre, pay['assess'], pay['max'])} }} }} {gain(legit, -1)}",
                     cooldown=365, available=f"{at_least(legit, lad['member_legitimacy'])} any_country = {{ {is_member} }}",
@@ -166,7 +166,7 @@ def build(c) -> None:
     c.loc += [f' {ccat}: "Federal Claims"',
               f' {ccat}_desc: "Washington cannot simply make war on the states. It may reclaim the property of the United States, '
               f'answer a state that appeals to it, and answer any state that attacks it or a Compact member. Wars of choice cost '
-              f'legitimacy; wars of defence earn it."',
+              f'legitimacy; wars of defense earn it."',
               f' {p}_fed_claim_cost: "£pol_power {cl["cost"]} (or {cl["cost_army"]} after Reclaim the Bases)"',
               f' {p}_fed_claim_legit_tt: "Legitimacy at least {cl["legitimacy"]} (or {cl["legitimacy_army"]} after Reclaim the Bases; any after Reunion by Decree)"',
               f' {p}_fed_claim_cost_tt: "Legitimacy -{cl["legitimacy_cost"]}, unless the Directorate rules by decree."']
@@ -211,7 +211,7 @@ def build(c) -> None:
             "else = { create_wargoal = { type = topple_government target = FROM } }",
             f'\t\t\tlog = "DSA-LOG [GetDateText] Washington answers an appeal from [FROM.GetTag]"',
             "\t\t}", "\t\tai_will_do = { base = 3 }", "\t}"]
-    c.loc += [f' {appeal}: "Answer an Appeal from [FROM.GetName]"',
+    c.loc += [f' {appeal}: "Answer an Appeal from [FROM.GetNameDef]"',
               f' {appeal}_desc: "[FROM.GetNameDefCap] is torn by civil war, or ruled by men who took power by force, and loyal citizens '
               f'there have asked the United States for help. A war goal against the rebels or the junta; legitimacy +{cl["appeal_gain"]}."']
 
@@ -234,8 +234,8 @@ def build(c) -> None:
               f' {union}_desc: "The Commune will not beg the governors for a compact. It calls the workers\' republics of the continent '
               f'into a union of their own; each decides for itself."',
               f' {p.upper()}_WORKERS_UNION: "Union of Workers\' Republics"',
-              f' {p}_fed_call_councils: "Call on the Councils of [FROM.GetName]"',
-              f' {p}_fed_call_councils_desc: "Send organisers, money and speakers to the councils and unions of [FROM.GetNameDef]. '
+              f' {p}_fed_call_councils: "Call on the Councils of [FROM.GetNameDef]"',
+              f' {p}_fed_call_councils_desc: "Send organizers, money and speakers to the councils and unions of [FROM.GetNameDef]. '
               f'Its government decides whether to tolerate them or put them down."']
 
     # The ladder: offer Member State status to a member a year in the Compact.
@@ -252,7 +252,7 @@ def build(c) -> None:
             f"\t\t\tif = {{ limit = {{ has_country_flag = {p}_fed_articles }} add_political_power = -25 }} else = {{ add_political_power = -50 }}",
             f"\t\t\tFROM = {{ country_event = {{ id = {p}_fed.7 days = 1 }} }}", "\t\t}",
             "\t\tai_will_do = { base = 5 }", "\t}"]
-    c.loc += [f' {offer}: "Offer Member State Status to [FROM.GetName]"',
+    c.loc += [f' {offer}: "Offer Member State Status to [FROM.GetNameDef]"',
               f' {offer}_desc: "Invite [FROM.GetNameDef], a year and more in the Compact, to become a Member State: its own laws and '
               f'governor, but war, peace and a share of its industry under the common government. Its government decides."',
               f' {offer}_cost: "£pol_power 50 (25 after the Articles of Reunion)"']

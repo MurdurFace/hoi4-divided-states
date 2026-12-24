@@ -75,7 +75,7 @@ def build(c) -> None:
     for idea in (MARTIAL, DECREE, SUSPENDED, JUNTA):
         if idea not in c.known_ideas:
             c.errors.append(f"tools/politics.py: spirit {idea} is missing from data/ideas/politics.toml")
-    for pic in ("GFX_report_event_generic_rally", "GFX_report_event_generic_riot", "GFX_report_event_generic_strike",
+    for pic in ("GFX_report_event_election_vote", "GFX_report_event_generic_riot", "GFX_report_event_generic_strike",
                 "GFX_report_event_generic_military_parade"):
         if c.refs.gfx and pic not in c.refs.gfx:
             c.errors.append(f"tools/politics.py: event picture {pic} does not exist in the game")
@@ -135,7 +135,7 @@ def build(c) -> None:
                  "\t\tadd_popularity = { ideology = democratic popularity = -0.05 }", "\t}"]
         descs = "\n".join(f"\tdesc = {{ text = {ns}.{eid}.d_{i} trigger = {{ has_country_flag = {p}_won_{i} }} }}" for i in IDEOLOGIES)
         ev.append("\n".join(["country_event = {", f"\tid = {ns}.{eid}", f"\ttitle = {ns}.{eid}.t", descs,
-                             "\tpicture = GFX_report_event_generic_rally", "\tis_triggered_only = yes",
+                             "\tpicture = GFX_report_event_election_vote", "\tis_triggered_only = yes",
                              *opts, "}\n"]))
         # The scheduled event only says that the day has come. An event scheduled from on_startup rolls the same dice in every new game
         # (tools/random_ai.py), so for as long as .3 and .4 drew the winner the same governors won each time. The state's next daily
@@ -149,7 +149,7 @@ def build(c) -> None:
                              *[f"\t\tclr_country_flag = {p}_won_{i}" for i in IDEOLOGIES], weights(),
                              f"\t\tcountry_event = {{ id = {ns}.{eid} }}", "\t}",
                              "\toption = {", f"\t\tname = {ns}.{eid + 4}.a", "\t}", "}\n"]))
-    loc += [f' {ns}.1.t: "Election Day in [ROOT.GetName]"',
+    loc += [f' {ns}.1.t: "Election Day in [ROOT.GetNameDef]"',
             f' {ns}.1.d_democratic: "The polls have closed and the count is in: the voters have chosen one of the old parties to govern [ROOT.GetNameDef], under the constitution as it stands."',
             f' {ns}.1.d_neutrality: "The polls have closed and the count is in: the voters have turned to a strong governor who promises order, relief and an end to talk. The parties of the old Union have lost the statehouse."',
             f' {ns}.1.d_fascism: "The polls have closed and the count is in: a slate of shirted men and legion posts, who say the ballot is a means and not an end, has won [ROOT.GetNameDef]."',
@@ -160,7 +160,7 @@ def build(c) -> None:
             f' {ns}.1.fascism: "Hand over the statehouse."',
             f' {ns}.1.communism: "Hand over the statehouse."',
             f' {ns}.1.postpone: "Postpone the election. The emergency is not over."',
-            f' {ns}.2.t: "The Primary in [ROOT.GetName]"',
+            f' {ns}.2.t: "The Primary in [ROOT.GetNameDef]"',
             f' {ns}.2.d_democratic: "In [ROOT.GetNameDef] the Democratic primary is the real election. The reform wing has carried it, against the courthouse rings and the demagogues."',
             f' {ns}.2.d_neutrality: "In [ROOT.GetNameDef] the Democratic primary is the real election. The machine and its strong man have carried it, and the general election is a formality."',
             f' {ns}.2.d_fascism: "In [ROOT.GetNameDef] the Democratic primary is the real election. A demagogue of the far right has carried it, with the legion posts and the night riders behind him."',
@@ -284,7 +284,7 @@ def build(c) -> None:
     place = " and ".join(sorted(set(places.values())))
     loc += [f' {ns}.20.t: "Martial Law at {place}"',
             f' {ns}.20.d: "Martial law has held at {place} since the general strike of July 1935. The strike is long over, the '
-            f'labour papers want the troops gone, and the courts want their county back. The governor\'s men say the Guard is the '
+            f'labor papers want the troops gone, and the courts want their county back. The governor\'s men say the Guard is the '
             f'only thing holding the state together now that the Union is gone."',
             f' {ns}.20.a: "Lift it. Send the Guard home."',
             f' {ns}.20.b: "Keep it. The emergency is not over."']

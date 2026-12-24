@@ -68,7 +68,7 @@ def main() -> None:
     if "remote_file_id" in descriptor:
         notes.append("Updating the existing Workshop item " + re.search(r'remote_file_id="(\d+)"', descriptor).group(1))
     else:
-        notes.append("No Workshop ID yet: this upload will create a new Workshop item. Afterwards, record its ID "
+        notes.append("No Workshop ID yet: this upload will create a new Workshop item. Afterward, record its ID "
                      "as workshop_id in data/nations.toml.")
 
     if problems:

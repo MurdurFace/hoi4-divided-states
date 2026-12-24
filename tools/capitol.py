@@ -51,7 +51,7 @@ def build(c) -> None:
                 f"\t\t\tmodifier = {{ add = 4 has_idea = {STANDOFF} }}",
                 f"\t\t\tmodifier = {{ factor = 0 num_divisions > {r['ai_army_max'] - 1} }}", "\t\t}", "\t}"]
         c.loc += [f' {dec}: "Raise a Regiment"',
-                  f' {dec}_desc: "Enrol a regiment of the state\'s own: officers from the old Guard, men from the relief rolls, '
+                  f' {dec}_desc: "Enroll a regiment of the state\'s own: officers from the old Guard, men from the relief rolls, '
                   f'and about half the rifles they need. It reports for duty at once.\\n\\nTakes {r["manpower"]:,} men. '
                   f'Available every {r["cooldown"]} days, and dearer as the army grows."']
         low = tier["below"]

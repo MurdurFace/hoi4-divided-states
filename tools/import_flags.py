@@ -123,7 +123,7 @@ def main() -> None:
 
     (OUT / "SOURCES.md").write_text(
         "# Flag sources\n\nDownloaded from Wikimedia Commons by tools/import_flags.py. Public domain only.\n\n"
-        "| Tag | File | Licence |\n| --- | --- | --- |\n" + "\n".join(sorted(rows)) + "\n",
+        "| Tag | File | License |\n| --- | --- | --- |\n" + "\n".join(sorted(rows)) + "\n",
         encoding="utf-8", newline="\n")
     if problems:
         print("\n".join(problems))

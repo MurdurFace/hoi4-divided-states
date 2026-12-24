@@ -116,7 +116,7 @@ def build(c) -> None:
         f"\t\tcountry_event = {{ id = {ns}.3 days = {s['stand_aside_days']} }}",
         f"\t\t{log('strike left alone in [ROOT.GetTag]')}", "\t}",
         "}\n"]))
-    loc += [f' {ns}.1.t: "General Strike in [ROOT.GetName]"',
+    loc += [f' {ns}.1.t: "General Strike in [ROOT.GetNameDef]"',
             f' {ns}.1.a: "Arbitrate. Give them the union and the rise."',
             f' {ns}.1.b: "Send in the Guard."',
             f' {ns}.1.c: "Stand aside. Let it burn itself out."']
@@ -148,7 +148,7 @@ def build(c) -> None:
             f' {ns}.2.d: "The strike committee no longer asks the statehouse for anything. It issues permits for milk and coal, '
             f'runs a commissary for the strikers\' families and keeps order with its own pickets, as Seattle\'s did in 1919. '
             f'Delegates from the shops and the docks now sit as a council and call themselves the only government the workers '
-            f'recognise. Some of the Guard have gone over; most are waiting."',
+            f'recognize. Some of the Guard have gone over; most are waiting."',
             f' {ns}.2.a: "Hand the state to the councils."',
             f' {ns}.2.b: "Resign, and let the voters decide."',
             f' {ns}.2.c: "Crush the councils, whatever it costs."']

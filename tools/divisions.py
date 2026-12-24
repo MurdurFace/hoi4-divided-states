@@ -93,7 +93,7 @@ def build(c) -> None:
                 "\t\tai_will_do = { base = 4 "
                 + " ".join(f"modifier = {{ factor = 0.3 is_in_faction_with = {t} }}" for t in others(d, hq)) + " }", "\t}"]
         c.loc += [f' {name}: "Claim the {n}"',
-                  f' {name}_desc: "{d["desc"]} Its headquarters is ours, so the division is ours: its staff, its colours and '
+                  f' {name}_desc: "{d["desc"]} Its headquarters is ours, so the division is ours: its staff, its colors and '
                   f'its name. The other states will not forgive it."']
         for us in d["members"]:
             name = f"{p}_div_{did}_joint_{us}"
@@ -147,7 +147,7 @@ def build(c) -> None:
                      "\tpicture = GFX_report_event_generic_sign_treaty1", "\tis_triggered_only = yes",
                      "\toption = {", f"\t\tname = {ns}.3.a", "\t}", "}\n"])]
     c.loc += [f' {ns}.1.t: "[From.GetNameDefCap] Claims Our Division"',
-              f' {ns}.1.d: "[From.GetNameDefCap] has taken the old division for itself: the staff, the colours and the name. '
+              f' {ns}.1.d: "[From.GetNameDefCap] has taken the old division for itself: the staff, the colors and the name. '
               f'Our regiments are still ours, but the division they served in now answers to another state."',
               f' {ns}.1.a: "We will remember this."',
               f' {ns}.1.b: "Let it go."',

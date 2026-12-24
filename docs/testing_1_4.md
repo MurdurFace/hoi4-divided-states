@@ -127,6 +127,13 @@ on an airplane. Not tried on screen: the bombers from Baltimore and El Segundo, 
 marked as done for Britain, France, the Netherlands and Australia, and nobody received free ships. The focuses were unlocked by script, so
 the decision has not been seen in a real war with Japan.
 
+**Played as New York with every DLC, 24 December 2026:** the requests from Cuba, Brazil, Manila, China, Germany, Japan, France and Moscow, New York's own events and New Jersey's militia
+name the right countries, with no new errors to October 1937. Fixed: New Jersey asked to join a league New York had not founded, and the only
+answer was no; "the" was missing before full names in about 80 texts; Armed Neutrality's either/or line ran through *Look to Another League* in every
+state tree, and the same fault stood in four provincial trees; the Create Faction button asked for a national spirit; spirits
+showed other countries' emblems; elections and five of the six rights movements shared one crowd picture; the base game's Panay headline spoke of the American
+government, and its capitulation headline left out "the". None of these fixes has been seen on screen yet.
+
 **To watch:** how many provinces leave (four in 1.3a, six in 1.4a, five in 1.4b).
 
 **With historical AI off, in the background:** a hands-off start ignores the settings file and switches the setting on. The runner plays the first two

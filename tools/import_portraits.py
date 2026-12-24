@@ -207,7 +207,7 @@ def main() -> None:
         rows.append(f"| {tag} | {names[tag]} | [{fname}]({ii['descriptionurl']}) | {licence} |")
     (OUT / "SOURCES.md").write_text(
         "# Portrait sources\n\nDownloaded from Wikimedia Commons by tools/import_portraits.py. Public domain only.\n\n"
-        "| Tag | Leader | File | Licence |\n| --- | --- | --- | --- |\n" + "\n".join(sorted(rows)) + "\n",
+        "| Tag | Leader | File | License |\n| --- | --- | --- | --- |\n" + "\n".join(sorted(rows)) + "\n",
         encoding="utf-8", newline="\n")
     print(f"{len(rows)} portraits converted")
     if missing:

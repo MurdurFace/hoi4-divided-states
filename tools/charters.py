@@ -289,14 +289,14 @@ def build(c) -> None:
         option(f"{NS}.12.b", "base = 30 modifier = { factor = 2 has_political_power < 50 }",
                f"FROM = {{ {p}_charter_walk_out = yes }}", f"{p}_charter_after_loss = yes")]))
     c.loc += [f' {NS}.12.t: "[From.GetNameDefCap] Is Wavering"',
-              f' {NS}.12.d: "A larger neighbour is courting [From.GetNameDef], and its government has let us know that it is '
+              f' {NS}.12.d: "A larger neighbor is courting [From.GetNameDef], and its government has let us know that it is '
               f'listening. We can match the offer, with lower rail rates, contracts and a better seat on the joint staff, at a '
               f'price to our own treasury. Or we can let them go, and see whether our league holds without them."',
               f' {NS}.12.a: "Meet their terms."',
               f' {NS}.12.b: "Let them go."']
     ev.append(event(f"{NS}.13", "GFX_report_event_generic_sign_treaty1", [option(f"{NS}.13.a", "base = 1")]))
     c.loc += [f' {NS}.13.t: "Our League Meets Our Terms"',
-              f' {NS}.13.d: "[From.GetNameDefCap] has matched the larger neighbour\'s offer. We stay, on better terms than before."',
+              f' {NS}.13.d: "[From.GetNameDefCap] has matched the larger neighbor\'s offer. We stay, on better terms than before."',
               f' {NS}.13.a: "A good bargain."']
 
     # .21 onwards: quotas for each resource (FROM the bloc leader); .29 the leader answers a refusal.
