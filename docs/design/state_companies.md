@@ -222,7 +222,9 @@ whether the game's growth signal fires for a firm the AI runs.
 
 ## 8. Choices for the user
 
-1. **How far?** Names only; names and one home firm that can rise (**recommended**); or a written tree for every firm, which is several times the work.
+Choices 3, 5 and 6 are still open. The build follows the recommendation in each unless the user says otherwise.
+
+1. **How far? Decided:** names for every slot, and one home firm for each country that can rise once.
 2. **The giants. Decided:** the base game's companies get a modest buff, set out in section 5. The figures are still to tune.
 3. **The reward for rising.** A choice between a factory and a cheaper path (**recommended**), or only a better firm and no factory at all.
 4. **Ottawa's nine firms. Decided:** they go to the provinces that have the works.
