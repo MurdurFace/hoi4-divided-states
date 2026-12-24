@@ -35,10 +35,10 @@ Home firm, as well as these: Goudy & Stevens.
 
 | Field | Company |
 | --- | --- |
-| Tanks | *Penobscot Tractor and Log Hauler Works* (invented) |
+| Tanks | *Penobscot Tractor* (invented) |
 | Ships | Bath Iron Works, Bath |
-| Aircraft | *Casco Bay Flying Boat Company* (invented) |
-| Trucks | *Aroostook Truck and Wagon Company* (invented) |
+| Aircraft | *Casco Flying Boats* (invented) |
+| Trucks | *Aroostook Truck* (invented) |
 | Infantry weapons | Bushmaster Firearms, Windham (later: 1973) [1] |
 | Artillery | Portland Company, Portland [2] |
 | Electronics | *Dirigo Radio Company* (invented) |
@@ -50,12 +50,12 @@ Home firm, as well as these: Scott & Williams.
 
 | Field | Company |
 | --- | --- |
-| Tanks | *White Mountain Tractor Works* (invented) |
+| Tanks | *White Mt. Tractor* (invented) |
 | Ships | *Piscataqua Boat Yard* (invented) |
-| Aircraft | *Monadnock Aircraft Company* (invented) |
+| Aircraft | *Monadnock Aircraft* (invented) |
 | Trucks | Abbot-Downing Company, Concord (earlier: closed 1925) [3] |
 | Infantry weapons | Thompson/Center Arms, Rochester (later: 1965) [4] |
-| Artillery | *Merrimack Gun Foundry* (invented) |
+| Artillery | *Merrimack Guns* (invented) |
 | Electronics | Sanders Associates, Nashua (later: 1951) [5] |
 | Industry | Brown Company, Berlin |
 
@@ -65,13 +65,13 @@ Home firm, as well as these: Fellows Gear Shaper Company.
 
 | Field | Company |
 | --- | --- |
-| Tanks | *Otter Creek Tractor Company* (invented) |
-| Ships | *Champlain Boat and Barge Works* (invented) |
-| Aircraft | *Mad River Aeroplane Company* (invented) |
+| Tanks | *Otter Creek Tractor* (invented) |
+| Ships | *Champlain Boats* (invented) |
+| Aircraft | *Mad River Aeroplane* (invented) |
 | Trucks | *Winooski Motor Works* (invented) |
 | Infantry weapons | Robbins & Lawrence, Windsor (earlier: 1840s and 1850s) [6] |
 | Artillery | Cone Automatic Machine Company, Windsor |
-| Electronics | *Green Mountain Instrument Company* (invented) |
+| Electronics | *Green Mountain Radio* (invented) |
 | Industry | Jones & Lamson Machine Company, Springfield |
 
 ## Massachusetts (MAS)
@@ -80,12 +80,12 @@ Home firm, as well as these: George Lawley & Son.
 
 | Field | Company |
 | --- | --- |
-| Tanks | *Blackstone Valley Tank and Tractor Works* (invented) |
+| Tanks | *Blackstone Tank* (invented) |
 | Ships | Bethlehem Shipbuilding, Fore River yard, Quincy |
 | Aircraft | Granville Brothers Aircraft, Springfield (earlier: 1929, bankrupt in the 1930s) [7] |
 | Trucks | Indian Motocycle Company, Springfield |
 | Infantry weapons | Harrington & Richardson Arms Company, Worcester |
-| Artillery | *Old Colony Ordnance Foundry* (invented) |
+| Artillery | *Old Colony Guns* (invented) |
 | Electronics | Raytheon Manufacturing Company, Cambridge [8] |
 | Industry | United Shoe Machinery Corporation, Beverly [9] |
 
@@ -95,13 +95,13 @@ Home firm, as well as these: Herreshoff Manufacturing Company.
 
 | Field | Company |
 | --- | --- |
-| Tanks | *Pawtuxet Armoured Vehicle Company* (invented) |
+| Tanks | *Pawtuxet Armor* (invented) |
 | Ships | Blount Marine, Warren (later: 1949) [10] |
-| Aircraft | *Narragansett Seaplane Company* (invented) |
-| Trucks | *Woonsocket Motor Body Company* (invented) |
+| Aircraft | *Narragansett Air* (invented) |
+| Trucks | *Woonsocket Motor* (invented) |
 | Infantry weapons | Gorham Manufacturing Company, Providence |
-| Artillery | *Blackstone River Gun Foundry* (invented) |
-| Electronics | *Little Rhody Instrument Works* (invented) |
+| Artillery | *Blackstone Guns* (invented) |
+| Electronics | *Little Rhody Radio* (invented) |
 | Industry | Brown & Sharpe Manufacturing Company, Providence |
 
 ## Connecticut (CNT)
@@ -110,8 +110,8 @@ Home firm, as well as these: A. C. Gilbert Company.
 
 | Field | Company |
 | --- | --- |
-| Tanks | *Naugatuck Valley Armour Company* (invented) |
-| Ships | **Electric Boat** (base game). Beside it: *Thimble Islands Boat Works* (invented) |
+| Tanks | *Naugatuck Armor* (invented) |
+| Ships | **Electric Boat** (base game). Beside it: *Thimble Island Boats* (invented) |
 | Aircraft | **Sikorsky** (base game). Beside it: Kaman Aircraft, Bloomfield (later) |
 | Trucks | Pope Manufacturing Company, Hartford (earlier: closed 1918) [11] |
 | Infantry weapons | High Standard Manufacturing Company, New Haven |
@@ -130,7 +130,7 @@ Home firm, as well as these: Ward LaFrance Truck Corporation.
 | Aircraft | **Grumman** (base game). Beside it: Republic Aviation, Farmingdale (later) |
 | Trucks | Brockway Motor Company, Cortland [15] |
 | Infantry weapons | Ithaca Gun Company, Ithaca |
-| Artillery | *Mohawk Valley Gun Works* (invented) |
+| Artillery | *Mohawk Valley Guns* (invented) |
 | Electronics | **General Electric** (base game). Beside it: Sperry Gyroscope Company, Brooklyn |
 | Industry | Corning Glass Works, Corning [16] |
 
@@ -140,11 +140,11 @@ Home firm, as well as these: Lionel Corporation.
 
 | Field | Company |
 | --- | --- |
-| Tanks | *Passaic Armour and Tractor Company* (invented) |
+| Tanks | *Passaic Tractor* (invented) |
 | Ships | Elco, Bayonne |
 | Aircraft | Wright Aeronautical Corporation, Paterson [17] |
 | Trucks | Mercer Automobile Company, Trenton (earlier: closed in the 1920s) [18] |
-| Infantry weapons | *Pine Barrens Small Arms Company* (invented) |
+| Infantry weapons | *Pine Barrens Arms* (invented) |
 | Artillery | Worthington Pump and Machinery, Harrison [19] |
 | Electronics | RCA Victor, Camden [20] |
 | Industry | John A. Roebling's Sons Company, Trenton and Roebling |
@@ -161,7 +161,7 @@ Baldwin Locomotive (base game) is its train company, a slot the generic list doe
 | Ships | Sun Shipbuilding & Drydock Company, Chester [22] |
 | Aircraft | Taylor Aircraft Company, Bradford |
 | Trucks | Autocar Company, Ardmore |
-| Infantry weapons | *Conestoga Rifle Works* (invented) |
+| Infantry weapons | *Conestoga Rifles* (invented) |
 | Artillery | Bethlehem Steel, Bethlehem [23] |
 | Electronics | Philco, Philadelphia [24] |
 | Industry | Jones & Laughlin Steel Company, Pittsburgh [25] |
@@ -172,11 +172,11 @@ Home firm, as well as these: Triumph Fusee and Fireworks Company.
 
 | Field | Company |
 | --- | --- |
-| Tanks | *Patapsco Tank and Boiler Works* (invented) |
+| Tanks | *Patapsco Tank* (invented) |
 | Ships | M. M. Davis & Son, Solomons |
 | Aircraft | Fairchild Aircraft, Hagerstown |
-| Trucks | *Catoctin Truck Company* (invented) |
-| Infantry weapons | *Antietam Arms Company* (invented) |
+| Trucks | *Catoctin Truck* (invented) |
+| Infantry weapons | *Antietam Arms* (invented) |
 | Artillery | Bartlett-Hayward Company, Baltimore [26] |
 | Electronics | Bendix Radio, Baltimore (founded 1937) [27] |
 | Industry | Black & Decker, Towson [28] |
@@ -187,13 +187,13 @@ Home firm, as well as these: Vinyard Shipbuilding Company.
 
 | Field | Company |
 | --- | --- |
-| Tanks | *Brandywine Armour Works* (invented) |
+| Tanks | *Brandywine Armor* (invented) |
 | Ships | Pusey & Jones Corporation, Wilmington |
 | Aircraft | Bellanca Aircraft Corporation, New Castle |
-| Trucks | *Diamond State Motor Company* (invented) |
-| Infantry weapons | *Blue Hen Arms Company* (invented) |
-| Artillery | *Christina River Foundry* (invented) |
-| Electronics | *Rehoboth Radio Company* (invented) |
+| Trucks | *Diamond State Motor* (invented) |
+| Infantry weapons | *Blue Hen Arms* (invented) |
+| Artillery | *Christina Foundry* (invented) |
+| Electronics | *Rehoboth Radio* (invented) |
 | Industry | E. I. du Pont de Nemours & Company, Wilmington |
 
 ## Federal District (FED)
@@ -202,13 +202,13 @@ Home firm, as well as these: Engineering and Research Corporation.
 
 | Field | Company |
 | --- | --- |
-| Tanks | *Anacostia Vehicle Works* (invented) |
-| Ships | *Potomac Launch and Barge Company* (invented) |
-| Aircraft | *Potomac Seaplane Company* (invented) |
-| Trucks | *Rock Creek Motor Body Company* (invented) |
-| Infantry weapons | *Foggy Bottom Arms Company* (invented) |
-| Artillery | *Tiber Creek Ordnance Company* (invented) |
-| Electronics | *Capital Signal Company* (invented) |
+| Tanks | *Anacostia Vehicle* (invented) |
+| Ships | *Potomac Launch* (invented) |
+| Aircraft | *Potomac Seaplane* (invented) |
+| Trucks | *Rock Creek Motor* (invented) |
+| Infantry weapons | *Foggy Bottom Arms* (invented) |
+| Artillery | *Tiber Creek Ordnance* (invented) |
+| Electronics | *Capital Signal* (invented) |
 | Industry | Government Printing Office, Washington, D.C. |
 
 ## Virginia (VIR)
@@ -217,13 +217,13 @@ Home firm, as well as these: Craddock-Terry Shoe Company.
 
 | Field | Company |
 | --- | --- |
-| Tanks | *Shenandoah Armour Works* (invented) |
-| Ships | **Newport News** (base game). Beside it: *Rappahannock Boat Works* (invented) |
-| Aircraft | *Tidewater Aircraft Company* (invented) |
+| Tanks | *Shenandoah Armor* (invented) |
+| Ships | **Newport News** (base game). Beside it: *Rappahannock Boats* (invented) |
+| Aircraft | *Tidewater Aircraft* (invented) |
 | Trucks | Kline Kar Corporation, Richmond (earlier: closed 1924) [29] |
 | Infantry weapons | Virginia Manufactory of Arms, Richmond (earlier: closed 1821) [30] |
 | Artillery | Tredegar Iron Works, Richmond [31] |
-| Electronics | *Blue Ridge Radio Company* (invented) |
+| Electronics | *Blue Ridge Radio* (invented) |
 | Industry | Lynchburg Foundry Company, Lynchburg and Radford |
 
 ## West Virginia (WVA)
@@ -232,13 +232,13 @@ Home firm, as well as these: Marietta Manufacturing Company.
 
 | Field | Company |
 | --- | --- |
-| Tanks | *Kanawha Valley Tank Works* (invented) |
-| Ships | *Little Kanawha Boat Yard* (invented) |
-| Aircraft | *Greenbrier Aircraft Company* (invented) |
-| Trucks | *Monongahela Truck Company* (invented) |
+| Tanks | *Kanawha Valley Tank* (invented) |
+| Ships | *Little Kanawha Boats* (invented) |
+| Aircraft | *Greenbrier Aircraft* (invented) |
+| Trucks | *Monongahela Truck* (invented) |
 | Infantry weapons | Kelly Axe and Tool Works, Charleston |
-| Artillery | *Cheat River Gun Foundry* (invented) |
-| Electronics | *Mountain State Mine Signal Company* (invented) |
+| Artillery | *Cheat River Guns* (invented) |
+| Electronics | *Mine Signal & Radio* (invented) |
 | Industry | Weirton Steel Company, Weirton |
 
 ## North Carolina (NCA)
@@ -247,13 +247,13 @@ Home firm, as well as these: Barbour Boat Works.
 
 | Field | Company |
 | --- | --- |
-| Tanks | *Yadkin Tractor and Tank Company* (invented) |
+| Tanks | *Yadkin Tractor* (invented) |
 | Ships | Elizabeth City Iron Works and Supply Company, Elizabeth City |
 | Aircraft | Piedmont Aviation, Winston-Salem (later: 1948) [32] |
 | Trucks | Perley A. Thomas Car Works, High Point |
-| Infantry weapons | *Uwharrie Rifle Company* (invented) |
-| Artillery | *Cape Fear Gun Foundry* (invented) |
-| Electronics | *Tar Heel Radio Company* (invented) |
+| Infantry weapons | *Uwharrie Rifle* (invented) |
+| Artillery | *Cape Fear Guns* (invented) |
+| Electronics | *Tar Heel Radio* (invented) |
 | Industry | Cannon Mills, Kannapolis [33] |
 
 ## South Carolina (SCA)
@@ -262,13 +262,13 @@ Home firm, as well as these: Charleston Dry Dock Company.
 
 | Field | Company |
 | --- | --- |
-| Tanks | *Congaree Tractor Works* (invented) |
-| Ships | *Winyah Bay Boat Works* (invented) |
-| Aircraft | *Palmetto Aeroplane Company* (invented) |
+| Tanks | *Congaree Tractor* (invented) |
+| Ships | *Winyah Bay Boats* (invented) |
+| Aircraft | *Palmetto Aeroplane* (invented) |
 | Trucks | Anderson Motor Company, Rock Hill (earlier: closed 1926) [34] |
-| Infantry weapons | *Swamp Fox Arms Company* (invented) |
-| Artillery | *Broad River Gun Foundry* (invented) |
-| Electronics | *Santee Electric Instrument Company* (invented) |
+| Infantry weapons | *Swamp Fox Arms* (invented) |
+| Artillery | *Broad River Guns* (invented) |
+| Electronics | *Santee Instruments* (invented) |
 | Industry | Sonoco Products Company, Hartsville |
 
 ## Georgia (GRG)
@@ -277,10 +277,10 @@ Home firm, as well as these: Blue Bird Body Company.
 
 | Field | Company |
 | --- | --- |
-| Tanks | *Ocmulgee Tractor and Tank Works* (invented) |
+| Tanks | *Ocmulgee Tractor* (invented) |
 | Ships | Savannah Machine and Foundry Company, Savannah |
-| Aircraft | *Chattahoochee Aircraft Company* (invented) |
-| Trucks | *Okefenokee Truck and Body Company* (invented) |
+| Aircraft | *Chattahoochee Air* (invented) |
+| Trucks | *Okefenokee Truck* (invented) |
 | Infantry weapons | *Etowah Arms Company* (invented) |
 | Artillery | Goldens' Foundry and Machine Company, Columbus |
 | Electronics | Scientific Atlanta, Atlanta (later: 1951) [35] |
@@ -295,9 +295,9 @@ Home firm, as well as these: Roebling Alligator workshop.
 | Tanks | Food Machinery Corporation, Florida plants, Dunedin and Lakeland |
 | Ships | Huckins Yacht Corporation, Jacksonville |
 | Aircraft | Embry-Riddle Company, Miami (later: Miami from about 1939) [36] |
-| Trucks | *Suwannee Truck and Body Company* (invented) |
-| Infantry weapons | *Everglades Arms Company* (invented) |
-| Artillery | *Hillsborough Bay Ordnance Works* (invented) |
+| Trucks | *Suwannee Truck* (invented) |
+| Infantry weapons | *Everglades Arms* (invented) |
+| Artillery | *Hillsborough Guns* (invented) |
 | Electronics | Radiation Incorporated, Melbourne (later: 1950) [37] |
 | Industry | St. Joe Paper Company, Port St. Joe [38] |
 
@@ -307,11 +307,11 @@ Home firm, as well as these: American Cast Iron Pipe Company.
 
 | Field | Company |
 | --- | --- |
-| Tanks | *Red Mountain Tank Works* (invented) |
+| Tanks | *Red Mountain Tank* (invented) |
 | Ships | Alabama Dry Dock and Shipbuilding Company, Mobile |
-| Aircraft | *Tallapoosa Aircraft Company* (invented) |
-| Trucks | *Black Warrior Truck Company* (invented) |
-| Infantry weapons | *Coosa Valley Arms Company* (invented) |
+| Aircraft | *Tallapoosa Aircraft* (invented) |
+| Trucks | *Black Warrior Truck* (invented) |
+| Infantry weapons | *Coosa Valley Arms* (invented) |
 | Artillery | Continental Gin Company, Birmingham and Prattville |
 | Electronics | SCI Systems, Huntsville (later: 1961) [39] |
 | Industry | Tennessee Coal, Iron and Railroad Company, Birmingham and Fairfield |
@@ -322,13 +322,13 @@ Home firm, as well as these: Fulton Sylphon Company.
 
 | Field | Company |
 | --- | --- |
-| Tanks | *Cumberland Plateau Tank Works* (invented) |
+| Tanks | *Cumberland Tank* (invented) |
 | Ships | Nashville Bridge Company, Nashville |
-| Aircraft | *Chickamauga Aircraft Company* (invented) |
+| Aircraft | *Chickamauga Aircraft* (invented) |
 | Trucks | Marathon Motor Works, Nashville (earlier: closed in the 1910s) [40] |
-| Infantry weapons | *Overmountain Rifle Company* (invented) |
-| Artillery | *Nolichucky Gun Foundry* (invented) |
-| Electronics | *Clinch Valley Electric Company* (invented) |
+| Infantry weapons | *Overmountain Rifle* (invented) |
+| Artillery | *Nolichucky Guns* (invented) |
+| Electronics | *Clinch Electric* (invented) |
 | Industry | Aluminum Company of America, Tennessee works, Alcoa |
 
 ## Kentucky (KTY)
@@ -337,13 +337,13 @@ Home firm, as well as these: Hillerich & Bradsby Company.
 
 | Field | Company |
 | --- | --- |
-| Tanks | *Bluegrass Tank and Tractor Works* (invented) |
-| Ships | *Licking River Boat Works* (invented) |
-| Aircraft | *Pennyrile Aircraft Company* (invented) |
+| Tanks | *Bluegrass Tank* (invented) |
+| Ships | *Licking River Boats* (invented) |
+| Aircraft | *Pennyrile Aircraft* (invented) |
 | Trucks | Kentucky Wagon Manufacturing Company, Louisville (earlier: built cars from 1916) [41] |
-| Infantry weapons | *Long Rifle Arms Company* (invented) |
-| Artillery | *Red River Gorge Gun Foundry* (invented) |
-| Electronics | *Green River Radio Company* (invented) |
+| Infantry weapons | *Long Rifle Arms* (invented) |
+| Artillery | *Red River Gorge Guns* (invented) |
+| Electronics | *Green River Radio* (invented) |
 | Industry | Henry Vogt Machine Company, Louisville |
 
 ## Mississippi (MSP)
@@ -352,13 +352,13 @@ Home firm, as well as these: Masonite Corporation.
 
 | Field | Company |
 | --- | --- |
-| Tanks | *Yazoo Delta Tractor Works* (invented) |
+| Tanks | *Yazoo Delta Tractor* (invented) |
 | Ships | Covacevich Shipyard, Biloxi |
-| Aircraft | *Natchez Trace Aircraft Company* (invented) |
-| Trucks | *Pearl River Truck Company* (invented) |
-| Infantry weapons | *Tombigbee Arms Company* (invented) |
-| Artillery | *Big Black River Gun Foundry* (invented) |
-| Electronics | *Magnolia Radio Company* (invented) |
+| Aircraft | *Natchez Trace Air* (invented) |
+| Trucks | *Pearl River Truck* (invented) |
+| Infantry weapons | *Tombigbee Arms* (invented) |
+| Artillery | *Big Black Guns* (invented) |
+| Electronics | *Magnolia Radio* (invented) |
 | Industry | Laurel Machine and Foundry Company, Laurel |
 
 ## Louisiana (LOU)
@@ -367,13 +367,13 @@ Home firm, as well as these: Higgins Industries.
 
 | Field | Company |
 | --- | --- |
-| Tanks | *Atchafalaya Marsh Tractor Company* (invented) |
+| Tanks | *Atchafalaya Tractor* (invented) |
 | Ships | Avondale Marine Ways, Avondale (founded 1938) [42] |
 | Aircraft | Wedell-Williams Air Service Corporation, Patterson |
-| Trucks | *Pelican Motor Truck Company* (invented) |
-| Infantry weapons | *Bayou Teche Arms Company* (invented) |
-| Artillery | *Red River Gun Foundry* (invented) |
-| Electronics | *Crescent Radio and Signal Company* (invented) |
+| Trucks | *Pelican Motor Truck* (invented) |
+| Infantry weapons | *Bayou Teche Arms* (invented) |
+| Artillery | *Red River Guns* (invented) |
+| Electronics | *Crescent Radio* (invented) |
 | Industry | Standard Oil Company of Louisiana, Baton Rouge |
 
 ## Arkansas (ARK)
@@ -382,13 +382,13 @@ Home firm, as well as these: Ward Body Works.
 
 | Field | Company |
 | --- | --- |
-| Tanks | *Ouachita Tractor Works* (invented) |
-| Ships | *White River Boat Company* (invented) |
+| Tanks | *Ouachita Tractor* (invented) |
+| Ships | *White River Boats* (invented) |
 | Aircraft | Command-Aire, Little Rock (earlier: 1926, bankrupt) [43] |
 | Trucks | Climber Motor Car Company, Little Rock (earlier: closed 1924) [44] |
-| Infantry weapons | *Buffalo River Rifle Company* (invented) |
-| Artillery | *Petit Jean Gun Foundry* (invented) |
-| Electronics | *Arkansas Valley Radio Company* (invented) |
+| Infantry weapons | *Buffalo River Rifle* (invented) |
+| Artillery | *Petit Jean Guns* (invented) |
+| Electronics | *Arkansas Radio* (invented) |
 | Industry | Aluminum Company of America, Bauxite mines, Bauxite |
 
 ## Texas (TEX)
@@ -397,11 +397,11 @@ Home firm, as well as these: Lufkin Foundry and Machine Company.
 
 | Field | Company |
 | --- | --- |
-| Tanks | *Brazos Tank and Tractor Company* (invented) |
+| Tanks | *Brazos Tank* (invented) |
 | Ships | Levingston Shipbuilding Company, Orange |
 | Aircraft | Texas Engineering and Manufacturing Company (Temco), Dallas (later: 1946) [45] |
-| Trucks | *Llano Estacado Truck Company* (invented) |
-| Infantry weapons | *Pedernales Arms Company* (invented) |
+| Trucks | *Llano Estacado Truck* (invented) |
+| Infantry weapons | *Pedernales Arms* (invented) |
 | Artillery | Cameron Iron Works, Houston |
 | Electronics | Geophysical Service Incorporated, Dallas |
 | Industry | Hughes Tool Company, Houston [46] |
@@ -412,13 +412,13 @@ Home firm, as well as these: George E. Failing Company.
 
 | Field | Company |
 | --- | --- |
-| Tanks | *Cimarron Tractor Works* (invented) |
-| Ships | *Verdigris River Boat Works* (invented) |
+| Tanks | *Cimarron Tractor* (invented) |
+| Ships | *Verdigris Boats* (invented) |
 | Aircraft | Spartan Aircraft Company, Tulsa |
 | Trucks | Geronimo Motor Company, Enid (earlier: closed in the 1920s) [47] |
 | Infantry weapons | Hinderliter Tool Company, Tulsa |
 | Artillery | *Washita Gun Foundry* (invented) |
-| Electronics | *Sooner Geophysical Radio Company* (invented) |
+| Electronics | *Sooner Radio* (invented) |
 | Industry | Halliburton Oil Well Cementing Company, Duncan |
 
 ## Ohio (OHI)
@@ -442,12 +442,12 @@ Home firm, as well as these: Marmon-Herrington.
 
 | Field | Company |
 | --- | --- |
-| Tanks | **Marmon-Herrington** (base game). Beside it: *Whitewater Valley Tank Works* (invented) |
+| Tanks | **Marmon-Herrington** (base game). Beside it: *Whitewater Tank* (invented) |
 | Ships | Howard Ship Yards, Jeffersonville |
 | Aircraft | Allison Engineering Company, Indianapolis [53] |
 | Trucks | Studebaker, South Bend |
-| Infantry weapons | *Tippecanoe Arms Company* (invented) |
-| Artillery | *Wabash Valley Gun Foundry* (invented) |
+| Infantry weapons | *Tippecanoe Arms* (invented) |
+| Artillery | *Wabash Valley Guns* (invented) |
 | Electronics | Magnavox, Fort Wayne [54] |
 | Industry | Columbia Conserve Company, Indianapolis |
 
@@ -458,7 +458,7 @@ Home firm, as well as these: Rock-Ola Manufacturing Corporation.
 | Field | Company |
 | --- | --- |
 | Tanks | Caterpillar Tractor Company, Peoria [55] |
-| Ships | *Starved Rock Boat and Barge Works* (invented) |
+| Ships | *Starved Rock Boats* (invented) |
 | Aircraft | Howard Aircraft Corporation, Chicago (later: 1937) [56] |
 | Trucks | Diamond T Motor Car Company, Chicago [57] |
 | Infantry weapons | Western Cartridge Company, East Alton |
@@ -491,7 +491,7 @@ Home firm, as well as these: Four Wheel Drive Auto Company.
 | Ships | Manitowoc Shipbuilding Corporation, Manitowoc |
 | Aircraft | Hamilton Metalplane Company, Milwaukee (earlier: closed by the early 1930s) [63] |
 | Trucks | Harley-Davidson, Milwaukee [64] |
-| Infantry weapons | *Kickapoo Valley Arms Company* (invented) |
+| Infantry weapons | *Kickapoo Valley Arms* (invented) |
 | Artillery | Bucyrus-Erie, South Milwaukee [65] |
 | Electronics | Allen-Bradley, Milwaukee [66] |
 | Industry | Kohler Company, Kohler |
@@ -504,7 +504,7 @@ Home firm, as well as these: Northern Pump Company.
 | --- | --- |
 | Tanks | Polaris Industries, Roseau (later: 1954) [67] |
 | Ships | Lund Boat Company, New York Mills (later: 1948) [68] |
-| Aircraft | *Lake of the Woods Seaplane Company* (invented) |
+| Aircraft | *Northwest Angle Air* (invented) |
 | Trucks | Minneapolis-Moline Power Implement Company, Minneapolis |
 | Infantry weapons | Federal Cartridge Corporation, Anoka |
 | Artillery | American Hoist & Derrick, St. Paul [69] |
@@ -518,10 +518,10 @@ Home firm, as well as these: Dubuque Boat and Boiler Works.
 | Field | Company |
 | --- | --- |
 | Tanks | John Deere Tractor Company, Waterloo, Waterloo |
-| Ships | *Council Bluffs Boat Works* (invented) |
-| Aircraft | *Loess Hills Aircraft Company* (invented) |
+| Ships | *Council Bluffs Boats* (invented) |
+| Aircraft | *Loess Hills Aircraft* (invented) |
 | Trucks | Winnebago Industries, Forest City (later: 1958) [71] |
-| Infantry weapons | *Des Moines Valley Arms Company* (invented) |
+| Infantry weapons | *Des Moines Arms* (invented) |
 | Artillery | Bettendorf Company, Bettendorf [72] |
 | Electronics | Collins Radio Company, Cedar Rapids |
 | Industry | Maytag Company, Newton |
@@ -533,10 +533,10 @@ Home firm, as well as these: St. Louis Car Company.
 | Field | Company |
 | --- | --- |
 | Tanks | American Car and Foundry, St. Charles, St. Charles [21] |
-| Ships | *Hannibal Boat and Barge Works* (invented) |
+| Ships | *Hannibal Boats* (invented) |
 | Aircraft | McDonnell Aircraft, St. Louis (later: 1939) [73] |
 | Trucks | Moon Motor Car Company, St. Louis (earlier: closed by 1930) [74] |
-| Infantry weapons | *Gasconade Rifle Company* (invented) |
+| Infantry weapons | *Gasconade Rifle* (invented) |
 | Artillery | *Meramec Gun Foundry* (invented) |
 | Electronics | Emerson Electric Manufacturing Company, St. Louis |
 | Industry | Butler Manufacturing Company, Kansas City |
@@ -548,12 +548,12 @@ Home firm, as well as these: Fargo Foundry Company.
 | Field | Company |
 | --- | --- |
 | Tanks | Steiger Tractor, Fargo (later: 1950s) [75] |
-| Ships | *Devils Lake Boat Works* (invented) |
-| Aircraft | *Red River of the North Aircraft Company* (invented) |
+| Ships | *Devils Lake Boats* (invented) |
+| Aircraft | *Red River Aircraft* (invented) |
 | Trucks | Melroe Manufacturing Company (Bobcat), Gwinner (later: 1947) [76] |
-| Infantry weapons | *Badlands Arms Company* (invented) |
+| Infantry weapons | *Badlands Arms* (invented) |
 | Artillery | *Sheyenne Gun Foundry* (invented) |
-| Electronics | *Peace Garden Radio Company* (invented) |
+| Electronics | *Peace Garden Radio* (invented) |
 | Industry | Hebron Brick Company, Hebron |
 
 ## South Dakota (SDK)
@@ -562,12 +562,12 @@ Home firm, as well as these: Homestake Mining Company.
 
 | Field | Company |
 | --- | --- |
-| Tanks | *James River Valley Tractor Works* (invented) |
-| Ships | *Yankton Landing Boat Works* (invented) |
+| Tanks | *James River Tractor* (invented) |
+| Ships | *Yankton Boats* (invented) |
 | Aircraft | Raven Industries, Sioux Falls (later: 1956) [77] |
-| Trucks | *Big Sioux Motor Truck Company* (invented) |
-| Infantry weapons | *Belle Fourche Arms Company* (invented) |
-| Artillery | *Cheyenne River Gun Foundry* (invented) |
+| Trucks | *Big Sioux Motor* (invented) |
+| Infantry weapons | *Belle Fourche Arms* (invented) |
+| Artillery | *Cheyenne River Guns* (invented) |
 | Electronics | Daktronics, Brookings (later: 1968) [78] |
 | Industry | South Dakota State Cement Plant, Rapid City |
 
@@ -577,13 +577,13 @@ Home firm, as well as these: Dempster Mill Manufacturing Company.
 
 | Field | Company |
 | --- | --- |
-| Tanks | *Platte Valley Tractor and Tank Company* (invented) |
-| Ships | *Brownville Boat and Barge Works* (invented) |
+| Tanks | *Platte Tractor* (invented) |
+| Ships | *Brownville Boats* (invented) |
 | Aircraft | Arrow Aircraft and Motors, Lincoln |
 | Trucks | Cushman Motor Works, Lincoln |
 | Infantry weapons | Hornady Manufacturing Company, Grand Island (later: 1949) [79] |
 | Artillery | *Niobrara Gun Foundry* (invented) |
-| Electronics | *Sandhills Radio Company* (invented) |
+| Electronics | *Sandhills Radio* (invented) |
 | Industry | **Union Pacific (railways)** (base game). Beside it: Omaha Steel Works, Omaha |
 
 ## Kansas (KNS)
@@ -592,11 +592,11 @@ Home firm, as well as these: Darby Steel Corporation.
 
 | Field | Company |
 | --- | --- |
-| Tanks | *Flint Hills Tractor Works* (invented) |
-| Ships | *Kaw River Boat Company* (invented) |
+| Tanks | *Flint Hills Tractor* (invented) |
+| Ships | *Kaw River Boats* (invented) |
 | Aircraft | Beech Aircraft Company, Wichita |
-| Trucks | *Sunflower Motor Truck Company* (invented) |
-| Infantry weapons | *Smoky Hill Arms Company* (invented) |
+| Trucks | *Sunflower Motor* (invented) |
+| Infantry weapons | *Smoky Hill Arms* (invented) |
 | Artillery | *Neosho Gun Foundry* (invented) |
 | Electronics | King Radio Corporation, Olathe (later: 1959) [80] |
 | Industry | Missouri Valley Bridge & Iron Company, Leavenworth |
@@ -609,10 +609,10 @@ Home firm, as well as these: Skagit Steel & Iron Works.
 | --- | --- |
 | Tanks | Pacific Car and Foundry, Renton |
 | Ships | Lake Washington Shipyard, Houghton [81] |
-| Aircraft | **Boeing** (base game). Beside it: *Olympic Peninsula Aircraft Company* (invented) |
+| Aircraft | **Boeing** (base game). Beside it: *Olympic Aircraft* (invented) |
 | Trucks | Kenworth Motor Truck Corporation, Seattle |
-| Infantry weapons | *Snoqualmie Arms Company* (invented) |
-| Artillery | *Grays Harbor Gun Foundry* (invented) |
+| Infantry weapons | *Snoqualmie Arms* (invented) |
+| Artillery | *Grays Harbor Guns* (invented) |
 | Electronics | John Fluke Manufacturing Company, Everett (later: 1948) [82] |
 | Industry | Weyerhaeuser Timber Company, Tacoma [83] |
 
@@ -622,9 +622,9 @@ Home firm, as well as these: Iron Fireman Manufacturing Company.
 
 | Field | Company |
 | --- | --- |
-| Tanks | *Deschutes Tractor Works* (invented) |
+| Tanks | *Deschutes Tractor* (invented) |
 | Ships | Astoria Shipbuilding, Astoria |
-| Aircraft | *Columbia Gorge Aircraft Company* (invented) |
+| Aircraft | *Gorge Aircraft* (invented) |
 | Trucks | Willamette Hyster Company, Portland |
 | Infantry weapons | Leupold & Stevens, Beaverton [84] |
 | Artillery | ESCO (Electric Steel Foundry Company), Portland [85] |
@@ -652,13 +652,13 @@ Home firm, as well as these: J. R. Simplot.
 
 | Field | Company |
 | --- | --- |
-| Tanks | *Palouse Hillside Tractor Company* (invented) |
-| Ships | *Lake Pend Oreille Boat Works* (invented) |
-| Aircraft | *Sawtooth Aircraft Company* (invented) |
-| Trucks | *Snake River Truck Company* (invented) |
+| Tanks | *Palouse Tractor* (invented) |
+| Ships | *Pend Oreille Boats* (invented) |
+| Aircraft | *Sawtooth Aircraft* (invented) |
+| Trucks | *Snake River Truck* (invented) |
 | Infantry weapons | Cascade Cartridge Inc. (CCI), Lewiston (later: 1951) [92] |
-| Artillery | *Clearwater Gun Foundry* (invented) |
-| Electronics | *Gem State Radio Company* (invented) |
+| Artillery | *Clearwater Guns* (invented) |
+| Electronics | *Gem State Radio* (invented) |
 | Industry | Wood Briquettes, Inc., Lewiston |
 
 ## Montana (MTA)
@@ -667,13 +667,13 @@ Home firm, as well as these: Caird Engineering Works.
 
 | Field | Company |
 | --- | --- |
-| Tanks | *Judith Basin Tractor Works* (invented) |
+| Tanks | *Judith Basin Tractor* (invented) |
 | Ships | StanCraft Boats, Lakeside |
 | Aircraft | Johnson Flying Service, Missoula |
-| Trucks | *Yellowstone Truck Company* (invented) |
-| Infantry weapons | *Bitterroot Rifle Company* (invented) |
-| Artillery | *Copper City Gun Foundry* (invented) |
-| Electronics | *Hi-Line Radio Company* (invented) |
+| Trucks | *Yellowstone Truck* (invented) |
+| Infantry weapons | *Bitterroot Rifle* (invented) |
+| Artillery | *Copper City Guns* (invented) |
+| Electronics | *Hi-Line Radio* (invented) |
 | Industry | Anaconda Copper Mining Company, Butte and Anaconda |
 
 ## Wyoming (WYO)
@@ -682,13 +682,13 @@ Home firm, as well as these: United Air Lines overhaul base.
 
 | Field | Company |
 | --- | --- |
-| Tanks | *Powder River Tractor Company* (invented) |
-| Ships | *Flaming Gorge Boat Works* (invented) |
-| Aircraft | *Wind River Aircraft Company* (invented) |
-| Trucks | *Medicine Bow Truck Company* (invented) |
-| Infantry weapons | *South Pass Arms Company* (invented) |
-| Artillery | *Sweetwater Gun Foundry* (invented) |
-| Electronics | *Laramie Plains Radio Company* (invented) |
+| Tanks | *Powder River Tractor* (invented) |
+| Ships | *Flaming Gorge Boats* (invented) |
+| Aircraft | *Wind River Aircraft* (invented) |
+| Trucks | *Medicine Bow Truck* (invented) |
+| Infantry weapons | *South Pass Arms* (invented) |
+| Artillery | *Sweetwater Guns* (invented) |
+| Electronics | *Laramie Plains Radio* (invented) |
 | Industry | Wyoming Tie and Timber Company, Riverton and Dubois |
 
 ## Colorado (CLR)
@@ -697,12 +697,12 @@ Home firm, as well as these: Thompson Pipe & Steel.
 
 | Field | Company |
 | --- | --- |
-| Tanks | *Arkansas Valley Tractor and Tank Company* (invented) |
-| Ships | *Grand Lake Boat Works* (invented) |
+| Tanks | *Pueblo Tractor* (invented) |
+| Ships | *Grand Lake Boats* (invented) |
 | Aircraft | Aircraft Mechanics, Inc., Colorado Springs |
 | Trucks | Gates Rubber Company, Denver |
-| Infantry weapons | *Front Range Arms Company* (invented) |
-| Artillery | *Pikes Peak Gun Foundry* (invented) |
+| Infantry weapons | *Front Range Arms* (invented) |
+| Artillery | *Pikes Peak Guns* (invented) |
 | Electronics | Coors Porcelain Company, Golden |
 | Industry | Colorado Fuel and Iron, Pueblo |
 
@@ -712,12 +712,12 @@ Home firm, as well as these: Goddard rocket workshop.
 
 | Field | Company |
 | --- | --- |
-| Tanks | *Jornada Tractor Works* (invented) |
-| Ships | *Elephant Butte Boat Works* (invented) |
-| Aircraft | *Sandia Peak Aircraft Company* (invented) |
-| Trucks | *Camino Real Truck Company* (invented) |
+| Tanks | *Jornada Tractor* (invented) |
+| Ships | *Elephant Butte Boats* (invented) |
+| Aircraft | *Sandia Peak Aircraft* (invented) |
+| Trucks | *Camino Real Truck* (invented) |
 | Infantry weapons | *Mimbres Arms Company* (invented) |
-| Artillery | *Organ Mountain Gun Foundry* (invented) |
+| Artillery | *Organ Mountain Guns* (invented) |
 | Electronics | *Zia Radio Company* (invented) |
 | Industry | Albuquerque Foundry and Machine Works, Albuquerque |
 
@@ -727,12 +727,12 @@ Home firm, as well as these: Apache Powder Company.
 
 | Field | Company |
 | --- | --- |
-| Tanks | *Salt River Valley Tractor Works* (invented) |
-| Ships | *Yuma Landing Boat Works* (invented) |
-| Aircraft | *Sonoran Aircraft Company* (invented) |
-| Trucks | *Mogollon Truck Company* (invented) |
-| Infantry weapons | *Superstition Arms Company* (invented) |
-| Artillery | *Globe and Miami Gun Foundry* (invented) |
+| Tanks | *Salt River Tractor* (invented) |
+| Ships | *Yuma Landing Boats* (invented) |
+| Aircraft | *Sonoran Aircraft* (invented) |
+| Trucks | *Mogollon Truck* (invented) |
+| Infantry weapons | *Superstition Arms* (invented) |
+| Artillery | *Globe-Miami Guns* (invented) |
 | Electronics | Burr-Brown Research Corporation, Tucson (later: 1956) [93] |
 | Industry | Phelps Dodge, Bisbee and Douglas |
 
@@ -742,10 +742,10 @@ Home firm, as well as these: Eimco.
 
 | Field | Company |
 | --- | --- |
-| Tanks | *Bonneville Tractor and Tank Company* (invented) |
-| Ships | *Great Salt Lake Boat Company* (invented) |
-| Aircraft | *Wasatch Aircraft Company* (invented) |
-| Trucks | *Beehive Motor Truck Company* (invented) |
+| Tanks | *Bonneville Tractor* (invented) |
+| Ships | *Salt Lake Boats* (invented) |
+| Aircraft | *Wasatch Aircraft* (invented) |
+| Trucks | *Beehive Motor Truck* (invented) |
 | Infantry weapons | Browning Arms Company, Ogden |
 | Artillery | *Oquirrh Gun Foundry* (invented) |
 | Electronics | Evans & Sutherland, Salt Lake City (later: 1968) [94] |
@@ -757,11 +757,11 @@ Home firm, as well as these: Nevada-Massachusetts Company.
 
 | Field | Company |
 | --- | --- |
-| Tanks | *Black Rock Desert Tractor Company* (invented) |
+| Tanks | *Black Rock Tractor* (invented) |
 | Ships | *Lake Mead Boat Works* (invented) |
-| Aircraft | *Truckee Meadows Aircraft Company* (invented) |
-| Trucks | *Carson Valley Truck Company* (invented) |
-| Infantry weapons | *Battle Born Arms Company* (invented) |
+| Aircraft | *Truckee Aircraft* (invented) |
+| Trucks | *Carson Valley Truck* (invented) |
+| Infantry weapons | *Battle Born Arms* (invented) |
 | Artillery | *Comstock Gun Foundry* (invented) |
 | Electronics | Bently Nevada, Minden (later: 1961) [95] |
 | Industry | Union Iron Works, Reno |
@@ -772,11 +772,11 @@ Home firm, as well as these: Navajo sawmill.
 
 | Field | Company |
 | --- | --- |
-| Tanks | *Chinle Valley Tractor Works* (invented) |
-| Ships | *San Juan River Boat Shop* (invented) |
-| Aircraft | *Shiprock Flying Service* (invented) |
-| Trucks | *Window Rock Truck and Wagon Shop* (invented) |
-| Infantry weapons | *Fort Defiance Arms Shop* (invented) |
+| Tanks | *Chinle Tractor* (invented) |
+| Ships | *San Juan River Boats* (invented) |
+| Aircraft | *Shiprock Flying* (invented) |
+| Trucks | *Window Rock Truck* (invented) |
+| Infantry weapons | *Fort Defiance Arms* (invented) |
 | Artillery | *Black Mesa Foundry* (invented) |
 | Electronics | *Tuba City Radio Shop* (invented) |
 | Industry | Hubbell Trading Post, Ganado |
@@ -787,13 +787,13 @@ Home firm, as well as these: Sitka boat shops.
 
 | Field | Company |
 | --- | --- |
-| Tanks | *Tanana Valley Tractor Company* (invented) |
+| Tanks | *Tanana Tractor* (invented) |
 | Ships | *Kodiak Boat Works* (invented) |
 | Aircraft | Wien Airways of Alaska, Fairbanks |
-| Trucks | *Richardson Trail Truck Company* (invented) |
+| Trucks | *Richardson Truck* (invented) |
 | Infantry weapons | *Kenai Arms Company* (invented) |
 | Artillery | *Chugach Gun Foundry* (invented) |
-| Electronics | *Aurora Radio and Telegraph Company* (invented) |
+| Electronics | *Aurora Radio* (invented) |
 | Industry | Fairbanks Exploration Company, Fairbanks |
 
 ## Hawaii (HAW)
@@ -802,13 +802,13 @@ Home firm, as well as these: Hawaiian Tuna Packers and Kewalo Shipyard.
 
 | Field | Company |
 | --- | --- |
-| Tanks | *Ewa Plain Tractor Works* (invented) |
-| Ships | *Kaneohe Bay Boat Works* (invented) |
+| Tanks | *Ewa Plain Tractor* (invented) |
+| Ships | *Kaneohe Bay Boats* (invented) |
 | Aircraft | Inter-Island Airways, Honolulu [96] |
-| Trucks | *Diamond Head Truck Company* (invented) |
+| Trucks | *Diamond Head Truck* (invented) |
 | Infantry weapons | *Koolau Arms Company* (invented) |
 | Artillery | *Hilo Gun Foundry* (invented) |
-| Electronics | *Mauna Kea Radio Company* (invented) |
+| Electronics | *Mauna Kea Radio* (invented) |
 | Industry | Honolulu Iron Works, Honolulu |
 
 ## Puerto Rico (PUE)
@@ -817,13 +817,13 @@ Home firm, as well as these: Porto Rico Iron Works.
 
 | Field | Company |
 | --- | --- |
-| Tanks | *Talleres Blindados del Caribe* (invented) |
-| Ships | *Astilleros de la Bahía de San Juan* (invented) |
+| Tanks | *Blindados del Caribe* (invented) |
+| Ships | *Astilleros San Juan* (invented) |
 | Aircraft | Caribbean Atlantic Airlines (Caribair), San Juan (later: 1939) [97] |
 | Trucks | *Camiones Borinquen* (invented) |
 | Infantry weapons | *Armería El Yunque* (invented) |
-| Artillery | *Fundición de Cañones de Mayagüez* (invented) |
-| Electronics | *Radio Industrial de Arecibo* (invented) |
+| Artillery | *Cañones de Mayagüez* (invented) |
+| Electronics | *Radio Arecibo* (invented) |
 | Industry | Destilería Serrallés, Ponce |
 
 ## Ontario (ONT)
@@ -836,7 +836,7 @@ Home firm, as well as these: Fleet Aircraft of Canada.
 | Ships | **Kingston Shipbuilding** (base game). Beside it: Collingwood Shipyards, Collingwood |
 | Aircraft | **de Havilland Canada; Canadian Car and Foundry** (base game). Beside it: National Steel Car, Hamilton |
 | Trucks | General Motors of Canada, Oshawa |
-| Infantry weapons | **John Inglis; Small Arms Limited** (base game). Beside it: *Muskoka Rifle Company* (invented) |
+| Infantry weapons | **John Inglis; Small Arms Limited** (base game). Beside it: *Muskoka Rifle* (invented) |
 | Artillery | Massey-Harris, Toronto [99] |
 | Electronics | Rogers Vacuum Tube Company, Toronto [100] |
 | Industry | **Polymer Corporation** (base game). Beside it: Steel Company of Canada, Hamilton |
@@ -850,8 +850,8 @@ Home firm, as well as these: Garage Bombardier.
 | Tanks | **Vickers-Armstrongs Canada** (base game). Beside it: Angus Shops, Montreal |
 | Ships | Davie Shipbuilding, Lauzon [101] |
 | Aircraft | **Fairchild Canada; Handley Page** (base game). Beside it: Noorduyn Aviation, Montreal |
-| Trucks | *Camions Saint-Laurent* (invented) |
-| Infantry weapons | *Manufacture d'armes des Bois-Francs* (invented) |
+| Trucks | *Camions St-Laurent* (invented) |
+| Infantry weapons | *Armes Bois-Francs* (invented) |
 | Artillery | Chantiers Manseau, Sorel |
 | Electronics | **Montreal Laboratory** (base game). Beside it: Northern Electric Company, Montreal |
 | Industry | **Canadian Pacific Railway** (base game). Beside it: Dominion Textile, Montreal |
@@ -862,13 +862,13 @@ Home firm, as well as these: Lunenburg Foundry.
 
 | Field | Company |
 | --- | --- |
-| Tanks | *Cobequid Armoured Vehicle Works* (invented) |
+| Tanks | *Cobequid Armor* (invented) |
 | Ships | **Halifax Shipyards** (base game). Beside it: Smith & Rhuland, Lunenburg |
-| Aircraft | *Annapolis Basin Seaplane Company* (invented) |
-| Trucks | *Cobequid Motor Truck Company* (invented) |
+| Aircraft | *Annapolis Seaplanes* (invented) |
+| Trucks | *Cobequid Motor Truck* (invented) |
 | Infantry weapons | *Pictou Arms Company* (invented) |
 | Artillery | Eastern Car Company and the Trenton steel works, Trenton |
-| Electronics | *Fundy Wireless Company* (invented) |
+| Electronics | *Fundy Wireless* (invented) |
 | Industry | Dominion Steel and Coal Corporation, Sydney |
 
 ## New Brunswick (NBR)
@@ -877,13 +877,13 @@ Home firm, as well as these: Chestnut Canoe Company.
 
 | Field | Company |
 | --- | --- |
-| Tanks | *Miramichi Tractor Works* (invented) |
+| Tanks | *Miramichi Tractor* (invented) |
 | Ships | Saint John Dry Dock and Shipbuilding Company, Saint John |
-| Aircraft | *Kennebecasis Seaplane Company* (invented) |
-| Trucks | *Petitcodiac Motor Truck Company* (invented) |
-| Infantry weapons | *Restigouche Rifle Company* (invented) |
+| Aircraft | *Kennebecasis Air* (invented) |
+| Trucks | *Petitcodiac Motor* (invented) |
+| Infantry weapons | *Restigouche Rifle* (invented) |
 | Artillery | T. McAvity and Sons, Saint John |
-| Electronics | *Reversing Falls Wireless Company* (invented) |
+| Electronics | *Falls Wireless* (invented) |
 | Industry | Enterprise Foundry Company, Sackville |
 
 ## Prince Edward Island (PEI)
@@ -892,13 +892,13 @@ Home firm, as well as these: Bruce Stewart and Company.
 
 | Field | Company |
 | --- | --- |
-| Tanks | *Red Sands Tractor Works* (invented) |
-| Ships | *Malpeque Bay Shipyard* (invented) |
-| Aircraft | *Northumberland Strait Air Works* (invented) |
-| Trucks | *Summerside Motor Body Company* (invented) |
-| Infantry weapons | *Hillsborough River Arms Company* (invented) |
-| Artillery | *Georgetown Gun Foundry* (invented) |
-| Electronics | *Abegweit Wireless Company* (invented) |
+| Tanks | *Red Sands Tractor* (invented) |
+| Ships | *Malpeque Shipyard* (invented) |
+| Aircraft | *Northumberland Air* (invented) |
+| Trucks | *Summerside Motor* (invented) |
+| Infantry weapons | *Hillsborough Arms* (invented) |
+| Artillery | *Georgetown Guns* (invented) |
+| Electronics | *Abegweit Wireless* (invented) |
 | Industry | Hall Manufacturing and Cold Storage Company, Summerside |
 
 ## Newfoundland (NFL)
@@ -907,13 +907,13 @@ Home firm, as well as these: Fishermen's Union Trading Company.
 
 | Field | Company |
 | --- | --- |
-| Tanks | *Gander River Tractor Company* (invented) |
+| Tanks | *Gander River Tractor* (invented) |
 | Ships | Newfoundland Dockyard, St. John's |
-| Aircraft | *Exploits River Seaplane Company* (invented) |
-| Trucks | *Avalon Motor Body Company* (invented) |
+| Aircraft | *Exploits Seaplanes* (invented) |
+| Trucks | *Avalon Motor Body* (invented) |
 | Infantry weapons | *Humber Arms Company* (invented) |
-| Artillery | *Signal Hill Gun Foundry* (invented) |
-| Electronics | *Trinity Bay Cable and Wireless Works* (invented) |
+| Artillery | *Signal Hill Guns* (invented) |
+| Electronics | *Trinity Bay Wireless* (invented) |
 | Industry | United Nail and Foundry Company, St. John's |
 
 ## Manitoba (MNB)
@@ -926,10 +926,10 @@ Home firm, as well as these: Manitoba Rolling Mills.
 | Ships | Purvis Brothers, Selkirk |
 | Aircraft | MacDonald Brothers Aircraft, Winnipeg |
 | Trucks | Fort Garry Motor Body and Paint Works, Winnipeg |
-| Infantry weapons | *Riding Mountain Rifle Company* (invented) |
-| Artillery | *Assiniboine Gun Foundry* (invented) |
-| Electronics | *Portage Radio Company* (invented) |
-| Industry | *Interlake Limestone and Cement Company* (invented) |
+| Infantry weapons | *Riding Mountain Arms* (invented) |
+| Artillery | *Assiniboine Guns* (invented) |
+| Electronics | *Portage Radio* (invented) |
+| Industry | *Interlake Limestone* (invented) |
 
 ## Saskatchewan (SKW)
 
@@ -937,11 +937,11 @@ Home firm, as well as these: John East Iron Works.
 
 | Field | Company |
 | --- | --- |
-| Tanks | *Qu'Appelle Valley Tractor Works* (invented) |
-| Ships | *Last Mountain Lake Boat Works* (invented) |
-| Aircraft | *Wascana Aircraft Company* (invented) |
-| Trucks | *Moose Mountain Truck Company* (invented) |
-| Infantry weapons | *Cypress Hills Arms Company* (invented) |
+| Tanks | *Qu'Appelle Tractor* (invented) |
+| Ships | *Last Mountain Boats* (invented) |
+| Aircraft | *Wascana Aircraft* (invented) |
+| Trucks | *Moose Mountain Truck* (invented) |
+| Infantry weapons | *Cypress Hills Arms* (invented) |
 | Artillery | General Motors Regina assembly plant, Regina |
 | Electronics | SED Systems, Saskatoon (later: 1965) [103] |
 | Industry | Claybank Brick Plant, Claybank |
@@ -952,13 +952,13 @@ Home firm, as well as these: Alberta Foundry and Machine Shop.
 
 | Field | Company |
 | --- | --- |
-| Tanks | *Peace River Tractor Company* (invented) |
-| Ships | *Athabasca River Boat Works* (invented) |
+| Tanks | *Peace River Tractor* (invented) |
+| Ships | *Athabasca Boats* (invented) |
 | Aircraft | Northwest Industries, Edmonton (later: 1940s) [104] |
-| Trucks | *Chinook Motor Truck Company* (invented) |
-| Infantry weapons | *Kananaskis Rifle Company* (invented) |
+| Trucks | *Chinook Motor Truck* (invented) |
+| Infantry weapons | *Kananaskis Rifle* (invented) |
 | Artillery | CPR Ogden Shops, Calgary |
-| Electronics | *Foothills Radio Company* (invented) |
+| Electronics | *Foothills Radio* (invented) |
 | Industry | Royalite Oil Company, Turner Valley |
 
 ## British Columbia (BCL)
@@ -967,40 +967,40 @@ Home firm, as well as these: S. M. Simpson Limited.
 
 | Field | Company |
 | --- | --- |
-| Tanks | *Cariboo Tractor and Tank Works* (invented) |
+| Tanks | *Cariboo Tractor* (invented) |
 | Ships | Atagi Boatworks, Steveston |
 | Aircraft | Boeing Aircraft of Canada, Vancouver |
 | Trucks | Hayes Manufacturing Company, Vancouver |
-| Infantry weapons | *Kootenay Rifle Company* (invented) |
-| Artillery | *Fraser Canyon Gun Foundry* (invented) |
-| Electronics | *Howe Sound Wireless Company* (invented) |
+| Infantry weapons | *Kootenay Rifle* (invented) |
+| Artillery | *Fraser Canyon Guns* (invented) |
+| Electronics | *Howe Sound Wireless* (invented) |
 | Industry | Consolidated Mining and Smelting (Cominco), Trail [105] |
 
 ## Canada (Ottawa) (CAN)
 
 | Field | Company |
 | --- | --- |
-| Tanks | *Gatineau Tractor and Tank Works* (invented) |
-| Ships | *Mackenzie River Boat Works* (invented) |
-| Aircraft | *Yellowknife Bay Air Works* (invented) |
-| Trucks | *Rideau Motor Body Company* (invented) |
-| Infantry weapons | *Carleton Rifle Company* (invented) |
-| Artillery | *Chaudière Gun Foundry* (invented) |
-| Electronics | *Dominion Capital Wireless Company* (invented) |
-| Industry | *Yukon and Mackenzie Development Company* (invented) |
+| Tanks | *Gatineau Tractor* (invented) |
+| Ships | *Mackenzie Boats* (invented) |
+| Aircraft | *Yellowknife Air* (invented) |
+| Trucks | *Rideau Motor Body* (invented) |
+| Infantry weapons | *Carleton Rifle* (invented) |
+| Artillery | *Chaudière Guns* (invented) |
+| Electronics | *Capital Wireless* (invented) |
+| Industry | *Yukon Development* (invented) |
 
 ## Guam (GUM)
 
 | Field | Company |
 | --- | --- |
 | Tanks | *Tiyan Tractor Shop* (invented) |
-| Ships | *Apra Harbour Boat Works* (invented) |
-| Aircraft | *Orote Seaplane Service* (invented) |
-| Trucks | *Agana Motor Body Shop* (invented) |
+| Ships | *Apra Harbor Boats* (invented) |
+| Aircraft | *Orote Seaplanes* (invented) |
+| Trucks | *Agana Motor* (invented) |
 | Infantry weapons | *Umatac Arms Shop* (invented) |
 | Artillery | *Piti Ordnance Shop* (invented) |
-| Electronics | *Mount Lamlam Radio Company* (invented) |
-| Industry | *Marianas Copra and Trading Company* (invented) |
+| Electronics | *Mount Lamlam Radio* (invented) |
+| Industry | *Marianas Copra* (invented) |
 
 ## American Samoa (SAM)
 
@@ -1008,25 +1008,25 @@ Home firm, as well as these: S. M. Simpson Limited.
 | --- | --- |
 | Tanks | *Tafuna Tractor Shop* (invented) |
 | Ships | *Pago Pago Boat Works* (invented) |
-| Aircraft | *Tutuila Seaplane Service* (invented) |
-| Trucks | *Fagatogo Motor Body Shop* (invented) |
+| Aircraft | *Tutuila Seaplanes* (invented) |
+| Trucks | *Fagatogo Motor* (invented) |
 | Infantry weapons | *Leone Arms Shop* (invented) |
-| Artillery | *Blunts Point Ordnance Shop* (invented) |
-| Electronics | *Mount Alava Radio Company* (invented) |
+| Artillery | *Blunts Point Guns* (invented) |
+| Electronics | *Mount Alava Radio* (invented) |
 | Industry | *Manua Copra Company* (invented) |
 
 ## Panama (PAN)
 
 | Field | Company |
 | --- | --- |
-| Tanks | *Talleres Blindados del Istmo* (invented) |
-| Ships | *Astilleros de Bahía Limón* (invented) |
-| Aircraft | *Talleres Aéreos de Chiriquí* (invented) |
-| Trucks | *Carrocerías de Panamá Viejo* (invented) |
+| Tanks | *Blindados del Istmo* (invented) |
+| Ships | *Astilleros Limón* (invented) |
+| Aircraft | *Aéreos de Chiriquí* (invented) |
+| Trucks | *Carrocerías Panamá* (invented) |
 | Infantry weapons | *Armería del Darién* (invented) |
-| Artillery | *Fundición de Cañones de Portobelo* (invented) |
-| Electronics | *Radio Industrial del Istmo* (invented) |
-| Industry | *Compañía Industrial de Azuero* (invented) |
+| Artillery | *Cañones de Portobelo* (invented) |
+| Electronics | *Radio del Istmo* (invented) |
+| Industry | *Industrial de Azuero* (invented) |
 
 ## Sources
 
