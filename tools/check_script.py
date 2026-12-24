@@ -124,6 +124,8 @@ class Walker:
         if k.startswith("prev"):
             n = k.count("prev") + 1
             return stack[-n] if len(stack) >= n else "?"
+        if k.startswith("mio:"):       # a military industrial organisation (tools/companies.py)
+            return "INDUSTRIAL_ORG"
         if k.startswith("from") or k.startswith(("event_target:", "var:", "global.")):
             return "?"
         if k in ("owner", "controller", "overlord", "faction_leader", "occupied"):
@@ -282,7 +284,7 @@ def main() -> None:
     text = {f: f.read_text(encoding="utf-8-sig") for f in (MOD).rglob("*.txt")}
     char_files = [t for f, t in text.items() if "/common/characters/" in f.as_posix()]
     Walker.chars = {c for t in char_files for c in re.findall(r"^\t(dsa_\w+)\s*=\s*\{", t, re.M)}
-    events_defined, ideas_defined = {}, {}
+    events_defined, ideas_defined, ideas_known = {}, {}, set()
     C = ["COUNTRY"]
     for f, t in sorted(text.items()):
         rel = f.relative_to(MOD).as_posix()
@@ -354,8 +356,14 @@ def main() -> None:
                 w.where = f"scripted trigger {name}"
                 w.triggers(body, ["?"])
         elif rel.startswith("common/ideas/"):
-            for name in re.findall(r"^\t\t(\w+)\s*=\s*\{", t, re.M):
-                ideas_defined[name] = rel
+            slot = ""
+            for sub, name in re.findall(r"^\t(\t)?(\w+)\s*=\s*\{", t, re.M):
+                if not sub:
+                    slot = name
+                    continue
+                ideas_known.add(name)
+                if not slot.endswith(("_manufacturer", "_concern")):     # a company is hired from its slot, and nothing need give it
+                    ideas_defined[name] = rel
         elif rel.startswith("history/"):
             w.given |= set(re.findall(r"\b(dsa_\w+)\b", t))
     # Only script counts as a use: the map folders are large and name none of this.
@@ -380,6 +388,9 @@ def main() -> None:
     for i, rel in sorted(ideas_defined.items()):
         if i.startswith("dsa_") and i not in w.given and words[i] < 2:
             errors[f"spirit {i} ({rel}) is never given"] += 1
+    for i in sorted(w.given - ideas_known):
+        if i.startswith("dsa_") and i.endswith("_spirit"):
+            errors[f"spirit {i} is given but not defined"] += 1
     ideas_only_read = [i for i in ideas_defined if i.startswith("dsa_") and i not in w.given]
     for i in sorted(ideas_only_read):
         notes[f"spirit {i} is not seen being given by a walked effect"] += 1

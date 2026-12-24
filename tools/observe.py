@@ -1,6 +1,6 @@
 """Watch the game's autosave during an observer run and record what the scorer needs.
 
-Usage: python3 tools/observe.py <run name> [--saves DIR] [--out DIR] [--once]
+Usage: python3 tools/observe.py <run name> [--game DIR] [--saves DIR] [--out DIR] [--once]
 
 Writes to ~/.cache/divided-states/runs/<run name>/ (or --out):
   summary.csv   one row per autosave: Washington, the Compact, wars, annexed states, regions that changed hands
@@ -10,6 +10,7 @@ Writes to ~/.cache/divided-states/runs/<run name>/ (or --out):
                 focuses finished, our flags
   events.txt    Divided States events, the first time each is seen fired
   game.log, error.log   copies of the game's own logs, refreshed with each autosave (the game wipes its own at start)
+--game is the game's user folder, for a game started with a folder of its own (-userdir).
 --once reads the autosave that is there now and stops. Saves must be plain text (not Ironman). It only reads the
 game's files and never copies a save. Score the result with tools/score_run.py; docs/testing_1_0.md is the plan.
 """
@@ -198,15 +199,15 @@ def append(path, rows):
         w.writerows(rows)
 
 
-def copy_logs(out):
+def copy_logs(out, game):
     for name in ("game.log", "error.log"):
-        src = GAME / "logs" / name
+        src = game / "logs" / name
         if src.exists():
             with src.open("rb") as fh:
                 (out / name).write_bytes(fh.read(LOG_LIMIT))
 
 
-def record(text, out, seen_events):
+def record(text, out, seen_events, game):
     summary, states, fired = parse(text)
     append(out / "summary.csv", [summary])
     if states:
@@ -219,7 +220,7 @@ def record(text, out, seen_events):
         with (out / "events.txt").open("a") as fh:
             fh.write(f"{summary['date']}: {' '.join(new)}\n")
         seen_events.update(new)
-    copy_logs(out)
+    copy_logs(out, game)
     print(f"{time.strftime('%H:%M:%S')} {summary['date']} legitimacy={summary['fed_legitimacy']} "
           f"compact={summary['compact_size']} annexed=[{summary['annexed_nations']}] wars=[{summary['state_wars']}] "
           f"disputes=[{summary['dispute_globals']}]", flush=True)
@@ -228,18 +229,19 @@ def record(text, out, seen_events):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("run")
-    ap.add_argument("--saves", type=Path, default=GAME / "save games")
+    ap.add_argument("--game", type=Path, default=GAME)
+    ap.add_argument("--saves", type=Path)
     ap.add_argument("--out", type=Path)
     ap.add_argument("--once", action="store_true")
     args = ap.parse_args()
-    save = args.saves / "autosave.hoi4"
+    save = (args.saves or args.game / "save games") / "autosave.hoi4"
     out = args.out or Path.home() / ".cache/divided-states/runs" / args.run
     if (out / "summary.csv").exists():
         raise SystemExit(f"{out} already holds a run; give this one another name")
     out.mkdir(parents=True, exist_ok=True)
     seen_events, last_sig = set(), None
     if args.once:
-        record(save.read_text(encoding="utf-8", errors="replace"), out, seen_events)
+        record(save.read_text(encoding="utf-8", errors="replace"), out, seen_events, args.game)
         return
     if save.exists():   # skip the autosave left over from an earlier game
         last_sig = (save.stat().st_mtime, save.stat().st_size)
@@ -256,7 +258,7 @@ def main():
                 text = save.read_text(encoding="utf-8", errors="replace")
                 last_sig = sig
                 if text.startswith("HOI4txt"):
-                    record(text, out, seen_events)
+                    record(text, out, seen_events, args.game)
                 else:
                     print("Autosave is not plain text (binary or Ironman); skipping", flush=True)
         except FileNotFoundError:

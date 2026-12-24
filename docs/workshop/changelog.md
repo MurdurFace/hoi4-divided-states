@@ -2,6 +2,16 @@
 
 Paste the newest entry into the Workshop change notes box when uploading.
 
+## 1.3.0 - companies of your own (draft)
+
+Finish a game you have running before you update: companies are handed out when a game starts.
+
+- Every state and province has eight companies of its own. Nearly half are real, like Bath Iron Works in Maine and Allison's aircraft
+  engines in Indiana. Where we found none, we made one up.
+- The famous firms of the base game belong to the states and provinces that had their works, and research a little faster.
+- Each country also has one home firm that can rise once, if you hire it for a year and have the military factories. Build it a works, let
+  it grow on its own or share the work around.
+
 ## 1.2.1 - Canada can come apart too
 
 Finish a game you have running before you update: there are new countries in it.
