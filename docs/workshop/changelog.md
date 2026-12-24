@@ -4,6 +4,8 @@ Paste the newest entry into the Workshop change notes box when uploading.
 
 ## 1.2.1 - Canada can come apart too
 
+Finish a game you have running before you update: there are new countries in it.
+
 - A province that loses the trust of one of its own regions may be asked to let it go: Cape Breton, Vancouver Island, Northern
   Ontario or Acadia.
 - Its cities may ask as well, when somebody has given them cause: Winnipeg, Montreal, Halifax, Windsor, Vancouver and Toronto.

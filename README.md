@@ -15,7 +15,8 @@ shared story and its portrayal rules are in [docs/lore.md](docs/lore.md).
 
 ## What is in the mod
 
-The released version is 1.2.0. The ten provinces of Canada are playable, each with a focus tree of its own.
+The released version is 1.2.1. The ten provinces of Canada are playable, each with a focus tree of its own, and ten of their
+regions and cities may ask to become countries themselves.
 The plan is in [docs/roadmap.md](docs/roadmap.md), and what each release added is in
 [docs/workshop/changelog.md](docs/workshop/changelog.md).
 
@@ -116,7 +117,7 @@ and change notes are in `docs/workshop/`.
 | --- | --- | --- |
 | 1 | Lower 48 states | Playable since 0.2. Finished at 1.0 ([docs/roadmap.md](docs/roadmap.md)). |
 | 2 | Alaska and Hawaii | Research done; content in 1.5 ([docs/roadmap.md](docs/roadmap.md), "After 1.0"). |
-| 3 | Canada | Research done for the foreign disputes; ten [playable provinces](docs/design/canada.md) since 1.2. Breakaways and free cities follow. |
+| 3 | Canada | Research done for the foreign disputes; ten [playable provinces](docs/design/canada.md) since 1.2, [breakaways and free cities](docs/design/canada_breakaways.md) since 1.2.1. |
 | 4 | Mexico | Research done for the foreign disputes; keeps the base game's civil war, its AI is part of [the World Without America](docs/design/world.md). |
 | 5 | Caribbean: Puerto Rico, Cuba, Hispaniola, the British, French and Dutch islands, and the US Virgin Islands | Planned for 2.0. Puerto Rico research done. |
 | 6 | Pacific territories: Guam, Wake, American Samoa and the Hawaiian outlying islands | Research done; content in 1.5. |
