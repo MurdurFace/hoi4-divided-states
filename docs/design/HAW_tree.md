@@ -38,7 +38,7 @@ Decisions and a patron come on top. That is close to the plan's target, "most by
 | Unions | 35 | 35 | building, dockyards | the fields |
 
 Trust moves the modifier by up to three steps, up or down, and power makes the step larger. An interest with power above 59
-and trust below 25 gives a warning of 120 days. Then:
+(the sugar companies: 49, as every new field costs them some) and trust below 25 gives a warning of 120 days. Then:
 
 - **the companies, the garrison or the unions rise**, a civil war on the islands they hold. They take more of the army the
   stronger they are; interests that trust the government keep theirs at home. The player may refuse and pay in stability;
