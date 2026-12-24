@@ -59,6 +59,9 @@ dsa_tt_haw_nothing_good = "§RNothing good comes of this. Each step can be refus
 dsa_tt_haw_islands_fed = "Food grown at home and brought by ship covers the need"
 dsa_tt_haw_window_open = "The Stockpile is not empty"
 DSA_HAW_CONFEDERATION = "Pacific Confederation"
+DSA_HAW_LEAGUE = "Pan-Pacific League"
+dsa_tt_haw_not_the_crown = "The Commonwealth, the sugar companies, the garrison or the unions govern Hawaii. The Crown has §YA Deed of 1887§! instead"
+dsa_tt_haw_league_letters = "Samoa, Guam and the Philippines are invited to join if they are independent, in no faction and not at war with us. Each decides for itself. Members defend each other, so an attack on one is an attack on all."
 dsa_haw_companies_party = "Big Five"
 dsa_haw_companies_party_long = "The Five Sugar Companies"
 dsa_tt_haw_government_of_statehood = "§YThe Commonwealth§! governs Hawaii."
@@ -1310,6 +1313,49 @@ reward = """
 dsa_strengthen_standing = yes
 every_other_country = { limit = { OR = { dsa_is_state_nation = yes tag = PHI tag = AST tag = NZL } } add_opinion_modifier = { target = ROOT modifier = dsa_haw_island_consuls } }
 dsa_haw_ships_up_5 = yes
+"""
+
+# The league of the four governments that are not the Crown, which has the confederation of 1887 instead.
+[[focus]]
+id = "dsa_haw_the_pan_pacific_league"
+name = "The Pan-Pacific League"
+desc = "Honolulu has been holding conferences on the Pacific since 1920, first for scientists and then for teachers. The halls are booked, the interpreters are trained and the hotel knows how to spell the names. This year the delegates are asked to bring their generals."
+icon = "GFX_focus_generic_western_pacific_agreement"
+x = 54
+y = 3
+cost = 10
+requires = ["dsa_haw_a_consul_from_everywhere"]
+available = """
+is_subject = no
+is_in_faction = no
+custom_trigger_tooltip = {
+	tooltip = dsa_tt_haw_not_the_crown
+	OR = {
+		has_country_flag = dsa_haw_ruled_by_statehood
+		has_country_flag = dsa_haw_ruled_by_sugar
+		has_country_flag = dsa_haw_ruled_by_garrison
+		has_country_flag = dsa_haw_ruled_by_unions
+	}
+}
+custom_trigger_tooltip = { tooltip = dsa_tt_haw_islands_fed check_variable = { dsa_haw_gap < 1 } }
+"""
+filters = ["INTERNATIONAL_TRADE"]
+ai = 15
+reward = """
+create_faction = DSA_HAW_LEAGUE
+add_ideas = dsa_haw_league_spirit
+custom_effect_tooltip = dsa_tt_haw_league_letters
+hidden_effect = {
+	every_other_country = {
+		limit = {
+			OR = { tag = SAM tag = GUM tag = PHI }
+			is_subject = no
+			is_in_faction = no
+			NOT = { has_war_with = ROOT }
+		}
+		country_event = { id = dsa_haw.35 days = 3 }
+	}
+}
 """
 
 [[focus]]
