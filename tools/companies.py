@@ -23,20 +23,20 @@ from common import DATA, enabled_nations, load_table
 
 AAT = 'has_dlc = "Arms Against Tyranny"'
 FIELDS = ("tank", "ship", "air", "motor", "inf", "art", "elec", "ind")
-# field -> the companies it needs: id suffix, slot, picture, what it researches, trait, and the end of its name
+# field -> the companies it needs: id suffix, slot, picture, what it researches and its trait
 KINDS = {
-    "tank": [("", "tank_manufacturer", "generic_tank_manufacturer_1", "armor", "tank_manufacturer", "")],
-    "ship": [("", "naval_manufacturer", "generic_naval_manufacturer_1", "naval_equipment", "naval_manufacturer", "")],
-    "air": [("_light", "aircraft_manufacturer", "generic_air_manufacturer_1", "air_equipment", "light_aircraft_manufacturer", ", Light Aircraft"),
-            ("_medium", "aircraft_manufacturer", "generic_air_manufacturer_3", "air_equipment", "medium_aircraft_manufacturer", ", Medium Aircraft"),
-            ("_heavy", "aircraft_manufacturer", "generic_air_manufacturer_2", "air_equipment", "heavy_aircraft_manufacturer", ", Heavy Aircraft"),
-            ("_naval", "aircraft_manufacturer", "generic_naval_manufacturer_2", "air_equipment", "naval_aircraft_manufacturer", ", Naval Aircraft")],
-    "motor": [("", "materiel_manufacturer", "generic_motorized_equipment_manufacturer_3", "motorized_equipment", "motorized_equipment_manufacturer", "")],
-    "inf": [("", "materiel_manufacturer", "generic_infantry_equipment_manufacturer_2", "infantry_weapons", "infantry_equipment_manufacturer", "")],
-    "art": [("", "materiel_manufacturer", "generic_artillery_manufacturer_2", "artillery", "artillery_manufacturer", "")],
-    "elec": [("", "industrial_concern", "generic_electronics_concern_1", "electronics", "electronics_concern", "")],
-    "ind": [("", "industrial_concern", "generic_industrial_concern_1", "industry", "industrial_concern", "")],
-    "support": [("", "materiel_manufacturer", "generic_infantry_equipment_manufacturer_1", "support_tech", "support_equipment_manufacturer", "")],
+    "tank": [("", "tank_manufacturer", "generic_tank_manufacturer_1", "armor", "tank_manufacturer")],
+    "ship": [("", "naval_manufacturer", "generic_naval_manufacturer_1", "naval_equipment", "naval_manufacturer")],
+    "air": [("_light", "aircraft_manufacturer", "generic_air_manufacturer_1", "air_equipment", "light_aircraft_manufacturer"),
+            ("_medium", "aircraft_manufacturer", "generic_air_manufacturer_3", "air_equipment", "medium_aircraft_manufacturer"),
+            ("_heavy", "aircraft_manufacturer", "generic_air_manufacturer_2", "air_equipment", "heavy_aircraft_manufacturer"),
+            ("_naval", "aircraft_manufacturer", "generic_naval_manufacturer_2", "air_equipment", "naval_aircraft_manufacturer")],
+    "motor": [("", "materiel_manufacturer", "generic_motorized_equipment_manufacturer_3", "motorized_equipment", "motorized_equipment_manufacturer")],
+    "inf": [("", "materiel_manufacturer", "generic_infantry_equipment_manufacturer_2", "infantry_weapons", "infantry_equipment_manufacturer")],
+    "art": [("", "materiel_manufacturer", "generic_artillery_manufacturer_2", "artillery", "artillery_manufacturer")],
+    "elec": [("", "industrial_concern", "generic_electronics_concern_1", "electronics", "electronics_concern")],
+    "ind": [("", "industrial_concern", "generic_industrial_concern_1", "industry", "industrial_concern")],
+    "support": [("", "materiel_manufacturer", "generic_infantry_equipment_manufacturer_1", "support_tech", "support_equipment_manufacturer")],
 }
 # field -> the generic organisation, and a free place for the gold trait in the top row of its tree
 ORGS = {"tank": ("tank", 3), "ship": ("escort_ship", 3), "air": ("general_aircraft", 0), "motor": ("motorized_mechanized", 9),
@@ -65,6 +65,7 @@ INVENTED = {
     "elec": "A new firm, founded since the break-up to make radio sets and instruments.",
     "ind": "A new firm, founded since the break-up to make at home what used to come by rail.",
 }
+NAME_FITS = 20      # letters of a name that the game's list of companies has room for
 OPTIONS = ("Build them a proper works.", "Let them grow their own way.", "Spread the work around.")
 
 
@@ -150,6 +151,8 @@ def build(c) -> None:
                 c.errors.append(f"{where}: {tag} {field}: unknown origin {f['origin']}")
             if (f["origin"] == "invented") == bool(f.get("desc")):
                 c.errors.append(f"{where}: {tag} {field}: a real firm needs a desc, and an invented one must have none")
+            if f["origin"] == "invented" and len(f["name"]) > NAME_FITS:
+                c.errors.append(f"{where}: {tag} {field}: {f['name']} is cut off after {NAME_FITS} letters in the game")
     for tag, name in [(t, f["name"]) for t, fs in firms.items() for f in fs.values()] + [(t, h["name"]) for t, h in homes.items()]:
         if name in names:
             c.errors.append(f"{where}: {name} is used for {names[name]} and {tag}")
@@ -197,11 +200,11 @@ def build(c) -> None:
         users = [tag, *leavers.get(tag, [])]
         for field, f in fields.items():
             if tag != "CAN" or field in OTTAWA_OPEN:
-                for suffix, slot, picture, research, trait, end in KINDS[field]:
+                for suffix, slot, picture, research, trait in KINDS[field]:
                     iid = f"{p}_firm_{tag.lower()}_{field}{suffix}"
                     idea(slot, iid, f"picture = {picture}", f"allowed = {{ {who(*users)} }}", "cost = 150", "removal_cost = 10",
                          f"research_bonus = {{ {research} = {s['research']} }}", f"traits = {{ {trait} }}")
-                    words(iid, f["name"] + end, f.get("desc") or INVENTED[field])
+                    words(iid, f["name"], f.get("desc") or INVENTED[field])
             if field in ORGS:
                 for t in users:
                     words(f"{t}_generic_{ORGS[field][0]}_organization", f["name"])
@@ -258,7 +261,7 @@ def build(c) -> None:
     monthly, start, events = [], [], [f"add_namespace = {ns}\n"]
     for n, (tag, h) in enumerate(homes.items(), 1):
         iid, oid, field, small = f"{p}_home_{tag.lower()}", f"{p}_home_{tag.lower()}_organization", h["field"], tiers.get(tag, 0) >= 4
-        _, slot, picture, research, trait, _ = KINDS[field][0]
+        _, slot, picture, research, trait = KINDS[field][0]
         first = s["research"]
         if h.get("famous"):
             entry = dict(parts(block(source["usa"][0], h["famous"])))

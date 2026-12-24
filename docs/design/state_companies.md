@@ -84,7 +84,7 @@ Every company slot gets a name that belongs to its country, chosen in this order
 1. **The base game's companies** go to their natural state or province, with the modest buff of section 5.
 2. **The real firms found in the research,** for the other slots.
 3. **A real firm from later history,** or now and then an earlier one, where 1936 has nothing suitable: Hewlett-Packard, Hornady, McDonnell, Polaris.
-4. **An invented name that suits the place** where there is nothing real: *Penobscot Tractor and Log Hauler Works*, *Astilleros de la Bahía de San Juan*.
+4. **An invented name that suits the place** where there is nothing real: *Penobscot Tractor*, *Astilleros San Juan*.
 
 The whole list is in [research/companies/names.md](../research/companies/names.md): eight fields for 67 countries, 536 slots. 22 come from the base game,
 123 from the research, 106 are other real firms (35 of them later and 15 gone by 1936), and **285 are invented**. Small and rural countries lean on
