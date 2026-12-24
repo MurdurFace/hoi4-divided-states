@@ -183,6 +183,8 @@ Every tree covers these five areas. Names and content vary; the areas do not.
 - Every unique focus, spirit and event cites its dossier source in the design notes (not in game text).
 - Game text is plain, period-appropriate English. No modern slang, no jokes at the expense of real victims.
 - Real names, places, organisations and dates wherever possible; invented ones are marked invented in the notes.
+- Name who is missing. "Nobody is left to pay them" is weaker than "the Treasury cannot pay them". Use "nobody", "somebody" and "everybody" only where
+  no office, group or person would be truer, and do not close a sentence on ", and nobody ...". (The text had 526 in December 2026.)
 - Fascist and communist paths are written critically: what the regime does, to whom, and at what cost.
 
 ## 12. Checklist: definition of done for a nation
