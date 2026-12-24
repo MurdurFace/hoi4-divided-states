@@ -144,3 +144,5 @@ Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). The research 
 Tools are MIT-licensed; the mod's original writing and design are CC BY-NC-SA 4.0; game-derived files belong to
 Paradox Interactive and the flags are public domain. Details: [LICENSE.md](LICENSE.md). Divided States is a fan-made
 mod, not affiliated with or endorsed by Paradox Interactive.
+
+Divided States is free and always will be. If you'd like to buy me a coffee: [ko-fi.com/murdurface](https://ko-fi.com/murdurface).
