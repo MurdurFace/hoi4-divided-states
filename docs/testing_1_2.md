@@ -36,3 +36,14 @@ New game, not Ironman, monthly autosaves, then `observe` in the console, speed 5
 
 - A Canadian reader for each province's text, and a French speaker for Quebec's.
 - The release checks (`python3 tools/release.py`), then the upload as usual.
+
+## Results for 1.2.1
+
+| Run | Reached | Result |
+| --- | --- | --- |
+| 1.2.1a, observer | January 1945 | 20 of 21 targets. No new Canadian country appeared, so the AI was made likelier to let one go. |
+| Manitoba, by hand | March 1938 | The works decisions, their bill, Winnipeg's request, loading as Winnipeg and its stores all worked. |
+| 1.2.1b, observer | January 1945 | 22 of 24 targets, no Divided States errors. Northern Ontario left Ontario on 1 January 1939, and there were 19 headlines. Missed: 39 states left (15 to 32) and 23% of disputes settled (25%). |
+
+**To watch in the next runs:** the states left in 1945. The last six runs ended with 26, 28, 27, 34, 30 and 39. If it stays above 32,
+look first at the works decisions, which 1.2.1 gave to every small country.
