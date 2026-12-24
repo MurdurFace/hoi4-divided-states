@@ -10,6 +10,7 @@ Japan ever declared war on the old `USA`, and which agendas the states drew with
 | 1.4b, in the background | Off | January 1945, in 25 minutes | **Does not count:** no country took any of its political paths, because their weights came to 0. Fixed after it. Otherwise every target but one, and no Divided States errors: 26 states left, 16 in federations, 6 governments fell by force. Missed: five provinces left Confederation by 1941 (2 to 4). |
 | 1.4c, in the background | Off | January 1945, in 29 minutes | Every target but one, no Divided States errors. 47 countries took a path: 29 democratic, 10 non-aligned, 5 fascist, 3 communist (with the setting on it was 42 and 4). Germany waited and still fought Britain and France from June 1939. Missed: 34 states left (15 to 32). |
 | 1.4d, in the background | Off | January 1945, in 35 minutes | No Divided States errors, 47 countries took a path, 26 states left. **The same game as 1.4b until 1938:** hands-off runs start from the same random seed. Runs from 1.4e on get their own. Missed: five provinces left by 1941 (2 to 4), the restored United States held 28% of the lower 48 (under 25%), 30 headlines (10 to 24), 13 of them about wars. |
+| 1.4e, in the background | Off | January 1945, in 33 minutes | The first run with the new dice: 34 of 50 states drew another agenda than in 1.4b. No Divided States errors, 46 countries took a path. Missed: 34 states left (15 to 32), 25 headlines (10 to 24), and five provinces left (2 to 4), but six of nine were set to be wary, against three or four on average. |
 
 **Fixed after 1.4a**
 - The error: Mexico's decision to look to San Antonio asked for a state that no longer spoke for the border. Every such decision now asks
@@ -30,6 +31,10 @@ states. Nobody demanded the Canal. Moscow sent no aid, though North Carolina had
 **Seen in 1.4b:** Germany, on its own timetable, attacked Austria in July 1938 and France and the Soviet Union that September, and was a
 democracy at peace by July 1941. Britain only came in that spring. The restored United States let the communists into power in December 1941, when
 their movement demanded it.
+
+**Fixed after 1.4d:** every roll of ours now follows the game's own seed (`tools/dice.py`). A hands-off game always starts from the same seed, so in
+1.4a to 1.4e the first day's rolls, such as which provinces are wary of Confederation, came out the same or nearly so. From 1.4f on the runner throws a random
+number of dice first. Count how many provinces leave from 1.4f only.
 
 **To watch:** how many provinces leave (four in 1.3a, six in 1.4a, five in 1.4b).
 
