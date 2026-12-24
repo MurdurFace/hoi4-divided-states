@@ -11,7 +11,7 @@ With it, all but the industrial concerns are military industrial organisations. 
 
 Country flags: dsa_home_firm_hired (without the expansion), _asked, _risen.
 
-Writes common/ideas/dsa_companies.txt, common/military_industrial_organization/organizations/dsa_companies.txt,
+Writes common/ideas/dsa_firms.txt (dsa_companies.txt there comes from data/ideas/companies.toml), common/military_industrial_organization/organizations/dsa_companies.txt,
 common/on_actions/dsa_companies.txt, events/dsa_companies.txt and two localisation files: its own, and Ottawa's names in replace/.
 """
 from __future__ import annotations
@@ -340,7 +340,7 @@ def build(c) -> None:
     on = "on_actions = {\n" + (f"\ton_startup = {{\n\t\teffect = {{\n\t\t\tif = {{\n\t\t\t\tlimit = {{ {AAT} }}\n"
                                + "".join(f"\t\t\t\t{x}\n" for x in start) + "\t\t\t}\n\t\t}\n\t}\n" if start else "") + "\n".join(monthly) + "\n}\n"
     ev = "\n".join(events)
-    for rel, text in ((f"common/ideas/{ns}.txt", ideas), (f"common/on_actions/{ns}.txt", on), (f"events/{ns}.txt", ev),
+    for rel, text in ((f"common/ideas/{p}_firms.txt", ideas), (f"common/on_actions/{ns}.txt", on), (f"events/{ns}.txt", ev),
                       (f"common/military_industrial_organization/organizations/{ns}.txt", "\n".join(orgs))):
         c.emit(rel, head + text)
         if text.count("{") != text.count("}"):
