@@ -422,7 +422,83 @@ dsa_haw_hunger_check = {
 	}
 }
 
+dsa_haw_who_holds_the_palace = {
+	if = {
+		limit = { has_country_flag = dsa_haw_turned_out NOT = { OR = { has_country_flag = dsa_haw_ruled_by_statehood has_country_flag = dsa_haw_ruled_by_crown has_country_flag = dsa_haw_ruled_by_sugar has_country_flag = dsa_haw_ruled_by_garrison has_country_flag = dsa_haw_ruled_by_unions } } }
+		if = {
+			limit = { has_country_flag = dsa_haw_ousted_statehood has_government = democratic }
+			set_country_flag = dsa_haw_ruled_by_statehood
+			log = "DSA-LOG [GetDateText] Hawaii: statehood back in the palace"
+		}
+		else_if = {
+			limit = { has_country_flag = dsa_haw_ousted_crown OR = { has_government = neutrality AND = { has_country_flag = dsa_haw_unbound has_government = fascism } } }
+			set_country_flag = dsa_haw_ruled_by_crown
+			log = "DSA-LOG [GetDateText] Hawaii: crown back in the palace"
+		}
+		else_if = {
+			limit = { has_country_flag = dsa_haw_ousted_sugar has_government = neutrality }
+			set_country_flag = dsa_haw_ruled_by_sugar
+			log = "DSA-LOG [GetDateText] Hawaii: sugar back in the palace"
+		}
+		else_if = {
+			limit = { has_country_flag = dsa_haw_ousted_garrison has_government = fascism }
+			set_country_flag = dsa_haw_ruled_by_garrison
+			log = "DSA-LOG [GetDateText] Hawaii: garrison back in the palace"
+		}
+		else_if = {
+			limit = { has_country_flag = dsa_haw_ousted_unions has_government = communism }
+			set_country_flag = dsa_haw_ruled_by_unions
+			log = "DSA-LOG [GetDateText] Hawaii: unions back in the palace"
+		}
+	}
+	if = {
+		limit = { has_country_flag = dsa_haw_turned_out OR = { has_country_flag = dsa_haw_ruled_by_statehood has_country_flag = dsa_haw_ruled_by_crown has_country_flag = dsa_haw_ruled_by_sugar has_country_flag = dsa_haw_ruled_by_garrison has_country_flag = dsa_haw_ruled_by_unions } }
+			clr_country_flag = dsa_haw_turned_out
+			clr_country_flag = dsa_haw_ousted_statehood
+			clr_country_flag = dsa_haw_ousted_crown
+			clr_country_flag = dsa_haw_ousted_sugar
+			clr_country_flag = dsa_haw_ousted_garrison
+			clr_country_flag = dsa_haw_ousted_unions
+	}
+	if = {
+		limit = { has_country_flag = dsa_haw_ruled_by_statehood NOT = { has_government = democratic } }
+		clr_country_flag = dsa_haw_ruled_by_statehood
+		set_country_flag = dsa_haw_ousted_statehood
+		set_country_flag = dsa_haw_turned_out
+		log = "DSA-LOG [GetDateText] Hawaii: statehood turned out of the palace"
+	}
+	if = {
+		limit = { has_country_flag = dsa_haw_ruled_by_crown NOT = { OR = { has_government = neutrality AND = { has_country_flag = dsa_haw_unbound has_government = fascism } } } }
+		clr_country_flag = dsa_haw_ruled_by_crown
+		set_country_flag = dsa_haw_ousted_crown
+		set_country_flag = dsa_haw_turned_out
+		log = "DSA-LOG [GetDateText] Hawaii: crown turned out of the palace"
+	}
+	if = {
+		limit = { has_country_flag = dsa_haw_ruled_by_sugar NOT = { has_government = neutrality } }
+		clr_country_flag = dsa_haw_ruled_by_sugar
+		set_country_flag = dsa_haw_ousted_sugar
+		set_country_flag = dsa_haw_turned_out
+		log = "DSA-LOG [GetDateText] Hawaii: sugar turned out of the palace"
+	}
+	if = {
+		limit = { has_country_flag = dsa_haw_ruled_by_garrison NOT = { has_government = fascism } }
+		clr_country_flag = dsa_haw_ruled_by_garrison
+		set_country_flag = dsa_haw_ousted_garrison
+		set_country_flag = dsa_haw_turned_out
+		log = "DSA-LOG [GetDateText] Hawaii: garrison turned out of the palace"
+	}
+	if = {
+		limit = { has_country_flag = dsa_haw_ruled_by_unions NOT = { has_government = communism } }
+		clr_country_flag = dsa_haw_ruled_by_unions
+		set_country_flag = dsa_haw_ousted_unions
+		set_country_flag = dsa_haw_turned_out
+		log = "DSA-LOG [GetDateText] Hawaii: unions turned out of the palace"
+	}
+}
+
 dsa_haw_month = {
+	dsa_haw_who_holds_the_palace = yes
 	# The stockpile falls by a sixth of the gap each month, slower while the garrison is paid, or fills again.
 	dsa_haw_count_gap = yes
 	set_temp_variable = { var = dsa_draw value = dsa_haw_gap }
