@@ -96,9 +96,10 @@ uses for doctrines (all players; `check_script.py` now refuses it), and Kentucky
 one half of the second: see below.
 
 **DLC combinations, 24 December 2026.** Ten expansions and country packs were tested: La Résistance, Battle for the Bosporus, No Step Back, By Blood Alone, Arms
-Against Tyranny, Trial of Allegiance, Götterdämmerung, Graveyard of Empires, Peace for Our Time and Thunder at Our Gates. Not owned, so not
-tested: No Compromise, No Surrender (at least 17 of the Philippines' focuses need the old United States). To the
-Bitter End came later the same day and got three short games: alone, with all the others, and all the others without it. No errors of ours.
+Against Tyranny, Trial of Allegiance, Götterdämmerung, Graveyard of Empires, Peace for Our Time and Thunder at Our Gates. Not owned at first, so not
+in the 22 games: No Compromise, No Surrender (at least 17 of the Philippines' focuses need the old United States). To the
+Bitter End came later the same day and got three short games: alone, with all the others, and all the others without it. No errors of ours. No Compromise, No Surrender got the same three games, with the same
+result; Japan, China and the Philippines have not been played to the war with it.
 
 - 22 short games of five weeks: none, all, each alone and all but each, which is every on and off combination of any three. Each ran about 6,000
   of our focus rewards, spirits and decisions. No crash, and no error of ours that depends on a DLC. The same games without the mod gave the
