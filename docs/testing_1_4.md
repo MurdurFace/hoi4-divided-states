@@ -33,4 +33,4 @@ their movement demanded it.
 **To watch:** how many provinces leave (four in 1.3a, six in 1.4a, five in 1.4b).
 
 **With historical AI off, in the background:** a hands-off start ignores the settings file and switches the setting on. The runner plays the first two
-weeks, writes `historical=0` into the autosave and goes on from there. Its copy of the mod draws the agendas on day 28, not day 3.
+weeks, writes `historical=0` into the autosave and goes on from there. Its copy of the mod draws the agendas on day 28 (day 45 from 1.4e on), not day 3.
