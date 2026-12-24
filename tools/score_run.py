@@ -294,6 +294,20 @@ def judge(r: Run) -> list[tuple[str, str, bool | None, str]]:
         f"{len(news)}: " + ", ".join(f"{k} {n}" for k, n in kinds.most_common()) if news else "none logged")
     twice = [f"{k} {t} x{n}" for (k, t), n in Counter(x for x in news if x[0] not in ("takeover", "bloc_war")).items() if n > 1]
     add("No headline is printed twice", "all", bool(news), not twice, ", ".join(twice) or "none")
+    # The world (docs/design/world.md section 6).
+    foes = {}
+    for x in r.powers:
+        for foe in x["at_war_with"].split():
+            foes.setdefault((x["tag"], foe), x["d"])
+    if r.powers:
+        first = min((d for (a, b), d in foes.items() if a == "GER" and b in ("ENG", "FRA")), default=None)
+        poland = foes.get(("GER", "POL"))
+        answer = next((m[1] for _, x in r.log for m in [re.match(r"Germany in 1937: (.*)", x)] if m), "not logged")
+        add("A general war in Europe begins between 1938 and 1941", "most", from_start and r.reached(D(1942, 1, 1)),
+            first is not None and D(1938, 1, 1) <= first < D(1942, 1, 1), f"{first}; Poland {poland}; Germany's answer: {answer}")
+        add("Japan never declares war on the old USA", "all", True, ("JAP", "USA") not in foes, str(foes.get(("JAP", "USA"), "none")))
+    drawn = Counter(m[1] for _, x in r.log for m in [re.match(r"random AI: \w+ wants (\w+)", x)] if m)
+    print("Historical AI: " + ("off; agendas " + ", ".join(f"{k} {n}" for k, n in drawn.most_common()) if drawn else "on"))
     e = r.errors or []
     add("No Divided States errors in error.log", "all", r.errors is not None, not e, f"{len(e)} lines" + (f", first: {e[0][:140]}" if e else ""))
     return out
