@@ -249,7 +249,7 @@ def build(c) -> None:
            f"{p}_br_home_rule_modifier = {{\n\ticon = GFX_idea_generic_political_support\n\tlocal_factories = -0.15\n\trecruitable_population_factor = -0.2\n}}\n\n"
            f"{p}_br_stopped_modifier = {{\n\ticon = GFX_idea_FRA_factory_strikes\n\tlocal_factories = -0.6\n\tlocal_resources_factor = -0.6\n"
            "\trecruitable_population_factor = -0.5\n}\n")
-    loc += [f' {p}_br_home_rule_modifier: "Home Rule"', f' {p}_br_stopped_modifier: "Nobody Goes to Work"']
+    loc += [f' {p}_br_home_rule_modifier: "Home Rule"', f' {p}_br_stopped_modifier: "The Stay-at-Home"']
 
     # Two ways to belong without being swallowed: a charter under the old province, and a colony of the Crown.
     for aid, name, desc, over in (
@@ -273,7 +273,7 @@ def build(c) -> None:
     loc += [f' {cat}: "Parts of the Province"',
             f' {cat}_desc: "If the country can come apart, so can we. Each figure is how many people in that place would now go, out of 100. At '
             f'§Y{s["threshold"]}§! they may ask, and every answer will be ours to give. Money and a fair hearing bring the figure down. '
-            f'Nobody has suggested a way in which the police would."']
+            f'The police do not."']
     dec = [f"{cat} = {{"]
     ev = [f"add_namespace = {ns}\n"]
     for i, (tag, n) in enumerate(movements.items(), 1):

@@ -221,7 +221,7 @@ def build(c) -> None:
         f' {NS}.3.a: "The map is changing."',
         f' {NS}.4.t: "A Giant Among the States"',
         f' {NS}.4.d: "[{p}_the_giant.GetNameDefCap] holds far more ground than it did in 1936, and its army is a good deal larger than '
-        f'ours. Nobody in our capital believes it is finished. A state our size can find friends, find a protector, or find sandbags."',
+        f'ours. Our own capital does not believe it is finished. A state our size can find friends, find a protector, or find sandbags."',
         f' {NS}.4.a: "Ask the nearest league to take us in."', f' {NS}.4.b: "Washington is a long way off, but it asks for less."',
         f' {NS}.4.c: "Our league will stand guard over our neighbors."', f' {NS}.4.e: "Dig in on the state line."',
         f' {NS}.5.t: "The Conference Reopens"',
