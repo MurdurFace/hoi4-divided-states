@@ -15,7 +15,7 @@ shared story and its portrayal rules are in [docs/lore.md](docs/lore.md).
 
 ## What is in the mod
 
-The released version is 1.2.1. The ten provinces of Canada are playable, each with a focus tree of its own, and ten of their
+The released version is 1.3.0. The ten provinces of Canada are playable, each with a focus tree of its own, and ten of their
 regions and cities may ask to become countries themselves.
 The plan is in [docs/roadmap.md](docs/roadmap.md), and what each release added is in
 [docs/workshop/changelog.md](docs/workshop/changelog.md).
@@ -36,6 +36,7 @@ The plan is in [docs/roadmap.md](docs/roadmap.md), and what each release added i
 - **Movements**: twelve cross-state movements (Share Our Wealth, Social Justice, Farmer-Labor and others) that
   spread between neighbours, open political paths and can demand power. Six secession movements (Absaroka,
   Jefferson, Sequoyah, the Iron Range, Egypt and the Free City of New York) can take a region out as a new nation.
+- **Local companies**: eight for every state and province, nearly half of them real, and one home firm each that can rise.
 - **Machine politics**: Tammany, Pendergast's Kansas City, Hague's Jersey City, Crump's Memphis, the Kelly-Nash
   organisation in Chicago, Byrd's Virginia, Gardner's Shelby and three more, each with a strength and an exposure. A machine pays in political power and asks for
   jobs and contracts in return.
@@ -69,6 +70,7 @@ Most of `mod/` is generated from data files by Python tools. Edit `data/` or `to
 | `data/disputes.toml`, `data/foreign.toml` | Disputes between states, and with Mexico and Canada. |
 | `data/politics.toml` | Elections on real dates, emergency rule and coups. |
 | `data/movements.toml`, `data/secessions.toml`, `data/strikes.toml` | Cross-state movements, secession movements and the nations they create, and general strikes. |
+| `data/companies.toml` | Each country's own companies, its home firm, and who has the base game's famous ones. |
 | `data/machines.toml`, `data/installations.toml` | Machine politics and the inherited federal installations. |
 | `data/charters.toml`, `data/patrons.toml` | Bloc charters and fault lines, and foreign patrons. |
 | `data/federation.toml` | Leagues that become nations, and what makes a state a giant. |
