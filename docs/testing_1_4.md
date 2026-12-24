@@ -112,6 +112,8 @@ result; Japan, China and the Philippines have not been played to the war with it
 - **Two gifts were lost without an error.** The game drops equipment that the country has not researched: Kentucky's tanks without No Step Back,
   and Missouri's anti-aircraft guns for everybody. The technology now comes first, and `check_script.py` asks for it. All 22 short games were
   played again afterwards, with the same result.
+- **On the final version, all twelve in 26 games:** none, all, each alone and all but each, with Washington's embassies and Cedillo in place. Every
+  game ran to the end, and no error of ours depends on a DLC. (Sikorsky is missing with Arms Against Tyranny and without Götterdämmerung, by design.)
 - The game only sees the DLCs while Steam is running.
 
 **Seen on screen as Texas with every DLC, 24 December 2026:** Lufkin's tree, its event and its upgrade all work (research 10% to 12%), and so does
