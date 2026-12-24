@@ -124,6 +124,8 @@ class Walker:
         if k.startswith("prev"):
             n = k.count("prev") + 1
             return stack[-n] if len(stack) >= n else "?"
+        if k.startswith("mio:"):       # a military industrial organisation (tools/companies.py)
+            return "INDUSTRIAL_ORG"
         if k.startswith("from") or k.startswith(("event_target:", "var:", "global.")):
             return "?"
         if k in ("owner", "controller", "overlord", "faction_leader", "occupied"):
@@ -354,8 +356,12 @@ def main() -> None:
                 w.where = f"scripted trigger {name}"
                 w.triggers(body, ["?"])
         elif rel.startswith("common/ideas/"):
-            for name in re.findall(r"^\t\t(\w+)\s*=\s*\{", t, re.M):
-                ideas_defined[name] = rel
+            slot = ""
+            for sub, name in re.findall(r"^\t(\t)?(\w+)\s*=\s*\{", t, re.M):
+                if not sub:
+                    slot = name
+                elif not slot.endswith(("_manufacturer", "_concern")):     # a company is hired from its slot, and nothing need give it
+                    ideas_defined[name] = rel
         elif rel.startswith("history/"):
             w.given |= set(re.findall(r"\b(dsa_\w+)\b", t))
     # Only script counts as a use: the map folders are large and name none of this.
