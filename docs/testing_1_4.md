@@ -17,6 +17,7 @@ Japan ever declared war on the old `USA`, and which agendas the states drew with
 | 1.4i, in the background | Off | January 1945, in 31 minutes | No Divided States errors. **The Axis conquered much of America.** Britain left democracy in 1937 and joined Germany in 1939; Washington's bloc, with communist France in it, went to war with them that November and lost. The peace of June 1943 ended 16 states at once, after Texas in March. In 1945 there were 19 states left, Britain held 36% of the lower 48, and Washington was fascist. Missed: that 36%, and five provinces left (three wary). |
 | 1.4j, in the background | On | January 1945, in 29 minutes | 27 states left, 13 in federations. Germany waited a winter: war in February 1940. One error of ours: Washington State took Oregon into its bloc while Oregon was at war with the bloc. Missed too: 19% of disputes settled by agreement (a quarter), and seven provinces left (three wary). |
 | 1.4k, in the background | Off | January 1945, in 29 minutes | No Divided States errors, 33 states left (one over), 8 in federations, 48 countries took a path. Three provinces left and five signed. Ontario let Windsor go at the third asking. Everything else met. |
+| 1.4l, in the background | Off | January 1945, in 30 minutes | No Divided States errors, and nobody joined a bloc it was at war with. A quiet game: 5 wars to 1942 (0.9 a year, under two), 33 states left (one over), 5 in federations, the restored United States at 28%. Five provinces were wary; two left and six signed. |
 
 **Fixed after 1.4a**
 - The error: Mexico's decision to look to San Antonio asked for a state that no longer spoke for the border. Every such decision now asks
@@ -53,7 +54,11 @@ from 1.4h on every run has its own dice.
 
 **Fixed after 1.4j:** a state at war with a bloc, or with any member of it, can no longer join it.
 
-**For a decision: Canada loses too many provinces.** From 1.4f to 1.4j 4, 4, 8, 5 and 7 left. All 20 wary ones did, as meant, and so did 10 of the 25 others.
+**Fixed after 1.4l: elections.** Every general election and primary was scheduled from the start, so the winner was drawn with the same dice each
+time: Florida, Maine, Missouri, Maine again, South Carolina, Oklahoma and Oregon changed hands in that order in six runs out of twelve. Players of 1.0 to 1.3
+have had this too. The day now only sets a flag, and the state's next daily pulse draws the winner.
+
+**For a decision: Canada may lose too many provinces.** From 1.4f to 1.4l 4, 4, 8, 5, 7, 3 and 2 left: 4.7 on average. Up to 1.4j all 20 wary ones did, and so did 10 of the 25 others.
 Standing falls by 1 a month from 50, new terms can only be asked for at 40 or more, and a vote on leaving only needs less than 40. A province that has not
 asked by the end of 1936 mostly drifts out. Letting provinces ask at 25 or more would give them a way back.
 
