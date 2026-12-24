@@ -315,7 +315,7 @@ The base game puts the eight main islands in one state (629) of five provinces. 
 | At least three different governments in 1940 across five runs | the set |
 | A royalist Hawaii brings in Samoa | some |
 | Hawaii holds New Zealand | never, unless a player does it |
-| The AI never chooses the deportation branch of section 5 | all |
+| The AI starts the deportation branch of section 5 | very few, and only under the Crown Unbound (decided on 24 December 2026) |
 
 ## 10. Open
 
