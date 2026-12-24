@@ -194,7 +194,7 @@ desc = "Engineers who would replace politicians and prices with energy accountin
 # kind = "secession" (docs/design/movements.md, "Secession movements (0.9)"; tools/secessions.py): a movement that
 # wants one region out of its host state. It lives only in the hosts named in `regions`, pushes no ideology, never
 # spreads, and demands secession instead of power. `ideology` is the ruling party of the nation it would create,
-# `release` that nation's tag (defined in data/secessions.toml), `regions` the region it wants from each host (a state
+# `release` that nation's tag (defined in data/secessions.toml), `regions` the region it wants from each host (`also`: further regions that leave with it) (a state
 # from data/splits.toml), in the order the hosts are tried. Starting strengths are in [strength.TAG] below.
 # [[movements.X.grievance]] its own grievance: a raw trigger checked monthly in the host, the monthly change while it
 # holds, and once = true for a one-time change the first month it holds.
@@ -788,3 +788,55 @@ industrial_unions = 12
 native_sovereignty = 22
 pacific_labor = 14
 civil_rights = 3
+
+[strength.HAW]
+outer_islands = 12
+share_our_wealth = 0
+social_justice = 0
+farmer_labor = 0
+production_for_use = 0
+townsend = 0
+industrial_unions = 0
+business_federation = 0
+veterans_legions = 0
+far_right = 0
+communist_left = 0
+civil_rights = 0
+technocracy = 0
+
+# Kept at the end of the file: events are numbered in the order of the movements, so a new one goes after the others.
+[movements.outer_islands]
+name = "The Outer Islands"
+kind = "secession"
+ideology = "neutrality"
+protest = false
+default = 0
+release = "HWO"
+regions = { HAW = 1244 }
+also = { HAW = [1245, 1246] }
+desc = "Hilo, Wailuku and Lihue have more land for each person than Honolulu and fewer soldiers. If Honolulu will not have a kingdom, or cannot feed one, they can keep their own."
+
+[[movements.outer_islands.grievance]]
+trigger = "check_variable = { dsa_haw_trust_crown < 30 }"
+amount = 1.5
+note = "The royalists have given up on Honolulu (docs/design/HAW_tree.md)."
+
+[[movements.outer_islands.grievance]]
+trigger = "check_variable = { dsa_haw_trust_crown > 59 }"
+amount = -1.5
+note = "The royalists trust the government."
+
+[[movements.outer_islands.grievance]]
+trigger = "dsa_haw_is_hungry = yes"
+amount = 0.8
+note = "Honolulu is taking food it did not grow."
+
+[[movements.outer_islands.grievance]]
+trigger = "OR = { has_country_flag = dsa_haw_ruled_by_garrison has_country_flag = dsa_haw_ruled_by_sugar }"
+amount = 1
+note = "A junta or a board of directors in Honolulu."
+
+[[movements.outer_islands.grievance]]
+trigger = "has_country_flag = dsa_haw_ruled_by_crown"
+amount = -2
+note = "The kingdom is restored."

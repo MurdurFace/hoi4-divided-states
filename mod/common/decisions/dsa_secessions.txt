@@ -293,4 +293,46 @@ dsa_movements_category = {
 		}
 		ai_will_do = { base = 0 modifier = { add = 2 strength_ratio = { tag = NYC ratio > 3 } } modifier = { factor = 0 has_war = yes } }
 	}
+	dsa_sec_concede_outer_islands = {
+		icon = generic_political_discourse
+		allowed = { OR = { tag = HAW } }
+		visible = { OR = { AND = { tag = HAW owns_state = 1244 } } check_variable = { dsa_mv_outer_islands > 14 } }
+		cost = 50
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			subtract_from_variable = { var = dsa_mv_outer_islands value = 10 } clamp_variable = { var = dsa_mv_outer_islands min = 0 max = 100 }
+			set_country_flag = dsa_sec_outer_islands_conceded
+			log = "DSA-LOG [GetDateText] secession outer_islands concessions by [ROOT.GetTag]"
+		}
+		ai_will_do = { base = 0 modifier = { add = 3 check_variable = { dsa_mv_outer_islands > 44 } } }
+	}
+	dsa_sec_crack_down_outer_islands = {
+		icon = generic_police_action
+		allowed = { OR = { tag = HAW } }
+		visible = { OR = { AND = { tag = HAW owns_state = 1244 } } check_variable = { dsa_mv_outer_islands > 14 } }
+		cost = 50
+		fire_only_once = no
+		days_re_enable = 90
+		complete_effect = {
+			subtract_from_variable = { var = dsa_mv_outer_islands value = 20 } clamp_variable = { var = dsa_mv_outer_islands min = 0 max = 100 }
+			add_stability = -0.03
+			log = "DSA-LOG [GetDateText] secession outer_islands crackdown by [ROOT.GetTag]"
+		}
+		ai_will_do = { base = 0 modifier = { add = 3 check_variable = { dsa_mv_outer_islands > 49 } has_stability > 0.6 } }
+	}
+	dsa_sec_reclaim_outer_islands_HAW = {
+		icon = generic_prepare_civil_war
+		allowed = { tag = HAW }
+		visible = { has_country_flag = dsa_sec_outer_islands_lost country_exists = HWO HWO = { owns_state = 1244 } }
+		available = { NOT = { has_country_flag = dsa_sec_outer_islands_lost_recent } NOT = { has_war_with = HWO } NOT = { is_in_faction_with = HWO } }
+		cost = 75
+		fire_only_once = no
+		days_re_enable = 365
+		complete_effect = {
+			if = { limit = { is_ai = yes } set_country_flag = dsa_sec_outer_islands_rising set_country_flag = { flag = dsa_sec_outer_islands_rising_young value = 1 days = 365 } declare_war_on = { target = HWO type = take_state_focus generator = { 1244 } } log = "DSA-LOG [GetDateText] secession outer_islands HAW goes to war to reclaim 1244" }
+			else = { create_wargoal = { type = take_state_focus target = HWO generator = { 1244 } expire = 365 } log = "DSA-LOG [GetDateText] secession outer_islands HAW prepares to reclaim 1244" }
+		}
+		ai_will_do = { base = 0 modifier = { add = 2 strength_ratio = { tag = HWO ratio > 3 } } modifier = { factor = 0 has_war = yes } }
+	}
 }

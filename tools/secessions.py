@@ -157,6 +157,9 @@ def build(c) -> None:
         for host, sid in m.get("regions", {}).items():
             if owner.get(sid) != host:
                 c.errors.append(f"{where}: region {sid} is not {host}'s at start (owner {owner.get(sid)})")
+            for r in m.get("also", {}).get(host, []):
+                if owner.get(r) != host:
+                    c.errors.append(f"{where}: {r} (also) is not {host}'s at start")
             if host not in nations[tag].get("hosts", {}):
                 c.errors.append(f"data/secessions.toml: {tag} has no entry for host {host}")
         for g in m.get("grievance", []):
@@ -263,8 +266,12 @@ def build(c) -> None:
                      "}\n"]
             eff.append("\n".join(setup))
             # Release or join, shared by letting go and by a rising.
+            # Regions that go with it (`also`), if the host still has them.
+            more = [f"if = {{ limit = {{ owns_state = {r} }} {r} = {{ add_core_of = {tag} }} {tag} = {{ transfer_state = {r} }} }}"
+                    for r in m.get("also", {}).get(host, [])]
             core = [f"if = {{ limit = {{ country_exists = {tag} }} {tag} = {{ transfer_state = {sid} }} {sid} = {{ add_core_of = {tag} }} }}",
                     f"else = {{ {sid} = {{ add_core_of = {tag} }} release = {tag} {tag} = {{ {p}_sec_{mid}_setup_{host} = yes }} }}",
+                    *more,
                     f"{tag} = {{ {p}_sec_{mid}_claims = yes }}",
                     f"set_variable = {{ var = {v} value = 0 }}",
                     f"set_country_flag = {flag(mid, 'lost')}",
@@ -294,6 +301,8 @@ def build(c) -> None:
                 f"\t\t{log(f'{mid} {sid} rises against {host} as {tag}')}",
                 "\t}", "}\n"]))
             region = region_name(sid)
+            if m.get("also", {}).get(host):
+                region = ", ".join([region] + [region_name(r) for r in m["also"][host]])
             the, the_short = f"the {n['names'][ideo]}", n["name"]
             loc += [f' {p}_sec_tt_release_{mid}_{host}: "§Y{region}§! leaves us: it becomes §Y{the}§!, or joins it if '
                     f'{the_short} already exists, with its factories and its people. We keep our claim and may try to take it back."',

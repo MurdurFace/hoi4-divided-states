@@ -1,0 +1,202 @@
+# Guam: a naval station whose paymaster has vanished (tools/pacific.py). Its spirits are in data/ideas/GUM.toml, its events
+# in data/events/GUM.toml. Facts: docs/research/us/GUM.md; what is invented is marked there in section 10.
+# Captain Alexander stays: the officer who really relieved him in March 1936 was sent by a Navy Department that is gone.
+
+[loc]
+dsa_tt_gum_protector = "Their government decides whether to guarantee our independence."
+dsa_tt_gum_under_japan = "§RGuam becomes a subject of Japan.§!"
+
+[[startup]]
+effect = """
+GUM = {
+	set_politics = { ruling_party = neutrality elections_allowed = no }
+	set_popularities = { democratic = 45 neutrality = 53 fascism = 1 communism = 1 }
+	create_country_leader = { name = "Baltazar J. Bordallo" desc = "" picture = "gfx/leaders/USA/Portrait_USA_Generic_3.dds" expire = "1965.1.1.1" ideology = liberalism traits = { } }
+	create_country_leader = { name = "George A. Alexander" desc = "" picture = "gfx/leaders/USA/Portrait_USA_Generic_2.dds" expire = "1965.1.1.1" ideology = despotism traits = { } }
+	add_ideas = { dsa_gum_captains_island_spirit dsa_gum_unfortified_spirit dsa_gum_nationals_spirit dsa_gum_clipper_stop_spirit }
+	country_event = { id = dsa_gum.1 days = 9 }
+}
+"""
+
+[[monthly]]
+tag = "GUM"
+effect = """
+if = {
+	limit = { date > 1936.8.1 NOT = { has_country_flag = dsa_gum_e2 } }
+	set_country_flag = dsa_gum_e2
+	country_event = { id = dsa_gum.2 days = 8 }
+}
+if = {
+	limit = { date > 1936.10.1 NOT = { has_country_flag = dsa_gum_e3 } }
+	set_country_flag = dsa_gum_e3
+	country_event = { id = dsa_gum.3 days = 20 }
+}
+if = {
+	limit = { date > 1936.11.1 NOT = { has_country_flag = dsa_gum_e4 } }
+	set_country_flag = dsa_gum_e4
+	country_event = { id = dsa_gum.4 days = 6 }
+}
+"""
+
+[[monthly]]
+tag = "JAP"
+effect = """
+if = {
+	limit = {
+		date > 1938.6.1
+		country_exists = GUM
+		NOT = { has_global_flag = dsa_gum_note_considered }
+		NOT = { has_war_with = GUM }
+		GUM = { is_subject = no is_in_faction = no controls_state = 638 NOT = { has_country_flag = dsa_gum_protected } }
+	}
+	set_global_flag = dsa_gum_note_considered
+	country_event = { id = dsa_gum.5 days = 9 }
+}
+"""
+
+[[category]]
+id = "dsa_gum_category"
+tag = "GUM"
+name = "The Captain's Island"
+icon = "generic_political_discourse"
+desc = "Twenty thousand people, one captain, some Marines, a minesweeper and a cargo ship with a very good radio. Saipan is a day's sail away and belongs to Japan."
+
+[[decision]]
+category = "dsa_gum_category"
+id = "dsa_gum_ask_hawaii"
+name = "Ask Honolulu"
+desc = "The nearest government that knows what a navy captain is for. It has captains to spare, and no flour."
+icon = "generic_political_address"
+cost = 35
+once = true
+visible = """
+country_exists = HAW
+is_subject = no
+NOT = { has_country_flag = dsa_gum_protected }
+"""
+available = """
+NOT = { has_war_with = HAW }
+"""
+effect = """
+custom_effect_tooltip = dsa_tt_gum_protector
+HAW = { country_event = { id = dsa_gum.8 days = 3 } }
+"""
+ai = """
+base = 5
+"""
+
+[[decision]]
+category = "dsa_gum_category"
+id = "dsa_gum_ask_california"
+name = "Ask San Francisco"
+desc = "The Pacific Fleet lies in California now. We were the reason it kept a chart of these waters."
+icon = "generic_political_address"
+cost = 35
+once = true
+visible = """
+country_exists = CAL
+is_subject = no
+NOT = { has_country_flag = dsa_gum_protected }
+"""
+available = """
+NOT = { has_war_with = CAL }
+"""
+effect = """
+custom_effect_tooltip = dsa_tt_gum_protector
+CAL = { country_event = { id = dsa_gum.8 days = 3 } }
+"""
+ai = """
+base = 5
+"""
+
+[[decision]]
+category = "dsa_gum_category"
+id = "dsa_gum_ask_manila"
+name = "Ask Manila"
+desc = "Manila is three days west, speaks our prayers and has a government that was also a colony once."
+icon = "generic_political_address"
+cost = 35
+once = true
+visible = """
+country_exists = PHI
+is_subject = no
+NOT = { has_country_flag = dsa_gum_protected }
+"""
+available = """
+NOT = { has_war_with = PHI }
+"""
+effect = """
+custom_effect_tooltip = dsa_tt_gum_protector
+PHI = { country_event = { id = dsa_gum.8 days = 3 } }
+"""
+ai = """
+base = 5
+"""
+
+[[decision]]
+category = "dsa_gum_category"
+id = "dsa_gum_the_battery_goes_back"
+name = "The Battery Goes Back"
+desc = "The guns were taken off the hill at Orote to please a treaty. Both parties to the argument have since left the room."
+icon = "generic_military"
+cost = 50
+once = true
+visible = """
+has_idea = dsa_gum_unfortified_spirit
+"""
+effect = """
+if = { limit = { has_idea = dsa_gum_unfortified_spirit } remove_ideas = dsa_gum_unfortified_spirit }
+638 = { add_building_construction = { type = anti_air_building level = 1 instant_build = yes } }
+if = { limit = { country_exists = JAP } JAP = { add_opinion_modifier = { target = ROOT modifier = dsa_gum_fortified } } }
+"""
+ai = """
+base = 6
+"""
+
+[[decision]]
+category = "dsa_gum_category"
+id = "dsa_gum_restore_the_language"
+name = "Restore the Language"
+desc = "In 1922 the naval government banned Chamorro from the schools and had the dictionaries destroyed. The teachers may use it again. They never stopped, but may now do it above a whisper."
+icon = "generic_speech"
+cost = 35
+once = true
+effect = """
+add_stability = 0.05
+add_popularity = { ideology = democratic popularity = 0.05 }
+"""
+ai = """
+base = 4
+modifier = { factor = 5 has_government = democratic }
+"""
+
+[[decision]]
+category = "dsa_gum_category"
+id = "dsa_gum_ask_them_back"
+name = "Open the Congress Again"
+desc = "Mr. Bordallo was sent home by the captain. The captain has now read the whole regulation, and would like him back."
+icon = "generic_political_rally"
+cost = 50
+once = true
+visible = """
+has_country_flag = dsa_gum_congress_dismissed
+"""
+available = "date > 1937.6.1"
+effect = """
+if = { limit = { has_idea = dsa_gum_captains_island_spirit } remove_ideas = dsa_gum_captains_island_spirit }
+if = { limit = { has_idea = dsa_gum_nationals_spirit } remove_ideas = dsa_gum_nationals_spirit }
+add_ideas = dsa_gum_congress_spirit
+set_politics = { ruling_party = democratic elections_allowed = yes }
+add_popularity = { ideology = democratic popularity = 0.2 }
+"""
+ai = "base = 5"
+
+[[opinion]]
+id = "dsa_gum_fortified"
+name = "Guns on Guam"
+value = -25
+
+[[opinion]]
+id = "dsa_gum_grateful"
+name = "Took us under protection"
+value = 40

@@ -356,6 +356,706 @@ dsa_csd_proclaim = {
 	}
 }
 
+dsa_haw_engine_start = {
+	set_country_flag = dsa_haw_engine
+	set_variable = { var = dsa_haw_need value = 100 }
+	set_variable = { var = dsa_haw_gap value = 45 }
+	set_variable = { var = dsa_haw_passages value = 0 }
+	set_variable = { var = dsa_haw_mod_goods value = 0 }
+	set_variable = { var = dsa_haw_mod_trade value = 0 }
+	set_variable = { var = dsa_haw_mod_org value = 0 }
+	set_variable = { var = dsa_haw_mod_training value = 0 }
+	set_variable = { var = dsa_haw_mod_politics value = 0 }
+	set_variable = { var = dsa_haw_mod_order value = 0 }
+	set_variable = { var = dsa_haw_mod_recruits value = 0 }
+	set_variable = { var = dsa_haw_mod_building value = 0 }
+	set_variable = { var = dsa_haw_mod_output value = 0 }
+	dsa_haw_meters_start = yes
+	add_dynamic_modifier = { modifier = dsa_haw_five_interests_modifier }
+	dsa_haw_refresh = yes
+}
+
+dsa_haw_count_gap = {
+	set_temp_variable = { var = dsa_landed value = dsa_haw_ships }
+	if = {
+		limit = { country_exists = JAP has_war_with = JAP }
+		divide_temp_variable = { var = dsa_landed value = 2 }
+	}
+	set_variable = { var = dsa_haw_gap value = dsa_haw_need }
+	subtract_from_variable = { var = dsa_haw_gap value = dsa_haw_fields }
+	subtract_from_variable = { var = dsa_haw_gap value = dsa_landed }
+}
+
+dsa_haw_hunger_check = {
+	dsa_haw_count_gap = yes
+	if = {
+		limit = {
+			check_variable = { dsa_haw_stores < 1 }
+			check_variable = { dsa_haw_gap > 35 }
+		}
+		remove_ideas = dsa_haw_short_commons_spirit
+		remove_ideas = dsa_haw_hunger_spirit
+		if = { limit = { NOT = { has_idea = dsa_haw_famine_spirit } } add_ideas = dsa_haw_famine_spirit }
+	}
+	else_if = {
+		limit = {
+			check_variable = { dsa_haw_stores < 1 }
+			check_variable = { dsa_haw_gap > 15 }
+		}
+		remove_ideas = dsa_haw_short_commons_spirit
+		remove_ideas = dsa_haw_famine_spirit
+		if = { limit = { NOT = { has_idea = dsa_haw_hunger_spirit } } add_ideas = dsa_haw_hunger_spirit }
+	}
+	else_if = {
+		limit = {
+			check_variable = { dsa_haw_stores < 1 }
+			check_variable = { dsa_haw_gap > 0 }
+		}
+		remove_ideas = dsa_haw_hunger_spirit
+		remove_ideas = dsa_haw_famine_spirit
+		if = { limit = { NOT = { has_idea = dsa_haw_short_commons_spirit } } add_ideas = dsa_haw_short_commons_spirit }
+	}
+	else = {
+		remove_ideas = dsa_haw_short_commons_spirit
+		remove_ideas = dsa_haw_hunger_spirit
+		remove_ideas = dsa_haw_famine_spirit
+	}
+}
+
+dsa_haw_month = {
+	# The stockpile falls by a sixth of the gap each month, slower while the garrison is paid, or fills again.
+	dsa_haw_count_gap = yes
+	set_temp_variable = { var = dsa_draw value = dsa_haw_gap }
+	divide_temp_variable = { var = dsa_draw value = 6 }
+	if = {
+		limit = { has_country_flag = dsa_haw_garrison_paid check_variable = { dsa_haw_gap > 0 } }
+		multiply_temp_variable = { var = dsa_draw value = 0.75 }
+	}
+	subtract_from_variable = { var = dsa_haw_stores value = dsa_draw }
+	clamp_variable = { var = dsa_haw_stores min = 0 max = 100 }
+
+	# Power follows what it rests on, a tenth of the way each month.
+	set_temp_variable = { var = dsa_to value = dsa_haw_fields }
+	multiply_temp_variable = { var = dsa_to value = -0.8 }
+	add_to_temp_variable = { var = dsa_to value = 90 }
+	if = { limit = { has_country_flag = dsa_haw_companies_broken } set_temp_variable = { var = dsa_to value = 5 } }
+	subtract_from_temp_variable = { var = dsa_to value = dsa_haw_power_sugar }
+	divide_temp_variable = { var = dsa_to value = 10 }
+	add_to_variable = { var = dsa_haw_power_sugar value = dsa_to }
+
+	set_temp_variable = { var = dsa_to value = dsa_haw_stores }
+	multiply_temp_variable = { var = dsa_to value = 0.55 }
+	add_to_temp_variable = { var = dsa_to value = 20 }
+	if = { limit = { has_country_flag = dsa_haw_garrison_settled } set_temp_variable = { var = dsa_to value = 45 } }
+	if = { limit = { has_country_flag = dsa_haw_garrison_gone } set_temp_variable = { var = dsa_to value = 10 } }
+	subtract_from_temp_variable = { var = dsa_to value = dsa_haw_power_garrison }
+	divide_temp_variable = { var = dsa_to value = 10 }
+	add_to_variable = { var = dsa_haw_power_garrison value = dsa_to }
+
+	set_temp_variable = { var = dsa_to value = 45 }
+	if = { limit = { has_country_flag = dsa_haw_harbor_with_america } add_to_temp_variable = { var = dsa_to value = 15 } }
+	if = { limit = { dsa_union_is_back = yes } add_to_temp_variable = { var = dsa_to value = 15 } }
+	subtract_from_temp_variable = { var = dsa_to value = dsa_haw_power_statehood }
+	divide_temp_variable = { var = dsa_to value = 10 }
+	add_to_variable = { var = dsa_haw_power_statehood value = dsa_to }
+
+	set_temp_variable = { var = dsa_to value = dsa_haw_fields }
+	multiply_temp_variable = { var = dsa_to value = 0.25 }
+	add_to_temp_variable = { var = dsa_to value = 28 }
+	if = { limit = { NOT = { owns_state = 1244 } } subtract_from_temp_variable = { var = dsa_to value = 20 } }
+	subtract_from_temp_variable = { var = dsa_to value = dsa_haw_power_crown }
+	divide_temp_variable = { var = dsa_to value = 10 }
+	add_to_variable = { var = dsa_haw_power_crown value = dsa_to }
+
+	set_temp_variable = { var = dsa_to value = dsa_haw_fields }
+	multiply_temp_variable = { var = dsa_to value = 0.35 }
+	add_to_temp_variable = { var = dsa_to value = 28 }
+	subtract_from_temp_variable = { var = dsa_to value = dsa_haw_power_unions }
+	divide_temp_variable = { var = dsa_to value = 10 }
+	add_to_variable = { var = dsa_haw_power_unions value = dsa_to }
+
+	# Hunger costs every government the trust of everyone.
+	if = { limit = { has_idea = dsa_haw_short_commons_spirit } hidden_effect = { dsa_haw_trust_sugar_down_1 = yes dsa_haw_trust_garrison_down_1 = yes dsa_haw_trust_statehood_down_1 = yes dsa_haw_trust_crown_down_1 = yes dsa_haw_trust_unions_down_1 = yes } }
+	if = { limit = { has_idea = dsa_haw_hunger_spirit } hidden_effect = { dsa_haw_trust_sugar_down_2 = yes dsa_haw_trust_garrison_down_2 = yes dsa_haw_trust_statehood_down_2 = yes dsa_haw_trust_crown_down_2 = yes dsa_haw_trust_unions_down_2 = yes } }
+	if = { limit = { has_idea = dsa_haw_famine_spirit } hidden_effect = { dsa_haw_trust_sugar_down_3 = yes dsa_haw_trust_garrison_down_3 = yes dsa_haw_trust_statehood_down_3 = yes dsa_haw_trust_crown_down_3 = yes dsa_haw_trust_unions_down_3 = yes } }
+	# Unpaid soldiers lose patience.
+	if = {
+		limit = {
+			NOT = { has_country_flag = dsa_haw_garrison_paid }
+			NOT = { has_country_flag = dsa_haw_garrison_settled }
+			NOT = { has_country_flag = dsa_haw_garrison_gone }
+			NOT = { has_country_flag = dsa_haw_ruled_by_garrison }
+		}
+		hidden_effect = { dsa_haw_trust_garrison_down_2 = yes }
+	}
+	dsa_haw_refresh = yes
+
+	# What has changed this month.
+	if = {
+		limit = { check_variable = { dsa_haw_stores < 50 } NOT = { has_country_flag = dsa_haw_half_told } }
+		set_country_flag = dsa_haw_half_told
+		country_event = { id = dsa_haw.3 }
+	}
+	if = {
+		limit = { dsa_haw_is_hungry = yes NOT = { has_country_flag = dsa_haw_hunger_told } }
+		set_country_flag = dsa_haw_hunger_told
+		country_event = { id = dsa_haw.4 }
+	}
+	if = {
+		limit = {
+			check_variable = { dsa_haw_stores < 1 }
+			NOT = { has_country_flag = dsa_haw_garrison_settled }
+			NOT = { has_country_flag = dsa_haw_garrison_gone }
+			NOT = { has_country_flag = dsa_haw_ruled_by_garrison }
+		}
+		country_event = { id = dsa_haw.8 days = 3 }
+	}
+	if = {
+		limit = {
+			check_variable = { dsa_haw_gap < 1 }
+			dsa_haw_trust_garrison_over_54 = yes
+			NOT = { has_country_flag = dsa_haw_garrison_settled }
+			NOT = { has_country_flag = dsa_haw_garrison_gone }
+			NOT = { has_country_flag = dsa_haw_ruled_by_garrison }
+		}
+		country_event = { id = dsa_haw.9 days = 3 }
+	}
+	if = {
+		limit = { check_variable = { dsa_haw_fields > 99 } NOT = { has_country_flag = dsa_haw_feeds_itself } }
+		set_country_flag = dsa_haw_feeds_itself
+		country_event = { id = dsa_haw.10 days = 1 }
+	}
+
+	# A patron who is gone, or an enemy, brings no more ships.
+	if = {
+		limit = {
+			has_country_flag = dsa_haw_harbor_let
+			OR = {
+				NOT = { has_event_target = dsa_haw_patron }
+				event_target:dsa_haw_patron = { OR = { exists = no has_war_with = ROOT } }
+			}
+		}
+		dsa_haw_end_the_deal = yes
+		country_event = { id = dsa_haw.14 }
+	}
+
+	# The outer islands take their fields with them.
+	if = {
+		limit = { NOT = { owns_state = 1244 } NOT = { has_country_flag = dsa_haw_outer_gone } }
+		set_country_flag = dsa_haw_outer_gone
+		hidden_effect = { dsa_haw_fields_down_15 = yes }
+	}
+	else_if = {
+		limit = { owns_state = 1244 has_country_flag = dsa_haw_outer_gone }
+		clr_country_flag = dsa_haw_outer_gone
+		hidden_effect = { dsa_haw_fields_up_15 = yes }
+	}
+
+	# Strong and distrustful: a warning first, never a rising out of nowhere.
+	if = {
+		limit = { has_civil_war = no date > 1936.4.1 NOT = { has_country_flag = dsa_haw_rising_rest } }
+		dsa_haw_watch = yes
+	}
+	if = {
+		limit = { has_civil_war = yes NOT = { has_country_flag = dsa_haw_rising_young } }
+		set_country_flag = { flag = dsa_haw_rising_young value = 1 days = 180 }
+		country_event = { id = dsa_haw.13 }
+	}
+
+	# Three years after the first islands came over, they may vote.
+	if = {
+		limit = {
+			has_completed_focus = dsa_haw_the_wider_ocean
+			NOT = { has_country_flag = dsa_haw_three_years }
+			NOT = { has_country_flag = dsa_haw_counting_years }
+		}
+		if = {
+			limit = { has_country_flag = dsa_haw_years_begun }
+			set_country_flag = dsa_haw_three_years
+		}
+		else = {
+			set_country_flag = dsa_haw_years_begun
+			set_country_flag = { flag = dsa_haw_counting_years value = 1 days = 1095 }
+		}
+	}
+
+	# Hunger may bring an offer from Tokyo.
+	if = {
+		limit = {
+			has_idea = dsa_haw_famine_spirit
+			country_exists = JAP
+			NOT = { has_war_with = JAP }
+			NOT = { has_country_flag = dsa_haw_harbor_let }
+			NOT = { has_country_flag = dsa_haw_tokyo_called }
+		}
+		set_country_flag = dsa_haw_tokyo_called
+		country_event = { id = dsa_haw.23 days = 10 }
+	}
+
+	# The homestead money is voted again every year.
+	if = {
+		limit = { has_country_flag = dsa_haw_homesteads NOT = { has_country_flag = dsa_haw_homesteads_voted } has_civil_war = no }
+		set_country_flag = { flag = dsa_haw_homesteads_voted value = 1 days = 365 }
+		country_event = { id = dsa_haw.18 }
+	}
+	# Work a government sends its people to do by order is done worse every year.
+	if = {
+		limit = { has_idea = dsa_haw_requisition_spirit dsa_haw_fields_over_30 = yes }
+		hidden_effect = { dsa_haw_fields_down_1 = yes }
+	}
+}
+
+dsa_haw_watch = {
+	if = {
+		limit = {
+			dsa_haw_power_sugar_over_59 = yes
+			dsa_haw_trust_sugar_under_25 = yes
+			NOT = { has_country_flag = dsa_haw_ruled_by_sugar }
+			NOT = { has_active_mission = dsa_haw_warning_sugar }
+		}
+		activate_mission = dsa_haw_warning_sugar
+	}
+	if = {
+		limit = {
+			dsa_haw_power_garrison_over_59 = yes
+			dsa_haw_trust_garrison_under_25 = yes
+			NOT = { has_country_flag = dsa_haw_ruled_by_garrison }
+			NOT = { has_active_mission = dsa_haw_warning_garrison }
+		}
+		activate_mission = dsa_haw_warning_garrison
+	}
+	if = {
+		limit = {
+			dsa_haw_power_unions_over_59 = yes
+			dsa_haw_trust_unions_under_25 = yes
+			NOT = { has_country_flag = dsa_haw_ruled_by_unions }
+			NOT = { has_active_mission = dsa_haw_warning_unions }
+		}
+		activate_mission = dsa_haw_warning_unions
+	}
+	if = {
+		limit = {
+			dsa_haw_power_statehood_over_45 = yes
+			dsa_haw_trust_statehood_under_25 = yes
+			NOT = { has_country_flag = dsa_haw_ruled_by_statehood }
+		}
+		set_country_flag = { flag = dsa_haw_rising_rest value = 1 days = 365 }
+		country_event = { id = dsa_haw.12 }
+	}
+}
+
+dsa_haw_government_of_statehood = {
+	custom_effect_tooltip = dsa_tt_haw_government_of_statehood
+	hidden_effect = {
+		clr_country_flag = dsa_haw_ruled_by_sugar
+		clr_country_flag = dsa_haw_ruled_by_garrison
+		clr_country_flag = dsa_haw_ruled_by_crown
+		clr_country_flag = dsa_haw_ruled_by_unions
+		set_country_flag = dsa_haw_ruled_by_statehood
+		set_politics = { ruling_party = democratic elections_allowed = yes }
+		add_popularity = { ideology = democratic popularity = 0.25 }
+		promote_character = dsa_haw_lawrence_judd
+		drop_cosmetic_tag = yes
+	}
+	dsa_haw_trust_statehood_up_15 = yes
+	dsa_haw_trust_crown_down_5 = yes
+}
+
+dsa_haw_government_of_crown = {
+	custom_effect_tooltip = dsa_tt_haw_government_of_crown
+	hidden_effect = {
+		clr_country_flag = dsa_haw_ruled_by_sugar
+		clr_country_flag = dsa_haw_ruled_by_garrison
+		clr_country_flag = dsa_haw_ruled_by_statehood
+		clr_country_flag = dsa_haw_ruled_by_unions
+		set_country_flag = dsa_haw_ruled_by_crown
+		set_politics = { ruling_party = neutrality elections_allowed = no }
+		add_popularity = { ideology = neutrality popularity = 0.25 }
+		if = { limit = { NOT = { has_country_flag = dsa_haw_abigail_kawananakoa_arrived } } dsa_haw_abigail_kawananakoa_arrives = yes }
+		promote_character = dsa_haw_abigail_kawananakoa
+		drop_cosmetic_tag = yes
+	}
+	dsa_haw_trust_crown_up_20 = yes
+	dsa_haw_trust_statehood_down_15 = yes
+	dsa_haw_trust_sugar_down_10 = yes
+}
+
+dsa_haw_government_of_sugar = {
+	custom_effect_tooltip = dsa_tt_haw_government_of_sugar
+	hidden_effect = {
+		clr_country_flag = dsa_haw_ruled_by_garrison
+		clr_country_flag = dsa_haw_ruled_by_statehood
+		clr_country_flag = dsa_haw_ruled_by_crown
+		clr_country_flag = dsa_haw_ruled_by_unions
+		set_country_flag = dsa_haw_ruled_by_sugar
+		set_politics = { ruling_party = neutrality elections_allowed = no }
+		add_popularity = { ideology = neutrality popularity = 0.25 }
+		if = { limit = { NOT = { has_country_flag = dsa_haw_walter_dillingham_arrived } } dsa_haw_walter_dillingham_arrives = yes }
+		promote_character = dsa_haw_walter_dillingham
+		set_cosmetic_tag = HAW_COMPANY
+	}
+	dsa_haw_trust_sugar_up_20 = yes
+	dsa_haw_trust_unions_down_15 = yes
+	dsa_haw_trust_crown_down_10 = yes
+}
+
+dsa_haw_government_of_garrison = {
+	custom_effect_tooltip = dsa_tt_haw_government_of_garrison
+	hidden_effect = {
+		clr_country_flag = dsa_haw_ruled_by_sugar
+		clr_country_flag = dsa_haw_ruled_by_statehood
+		clr_country_flag = dsa_haw_ruled_by_crown
+		clr_country_flag = dsa_haw_ruled_by_unions
+		set_country_flag = dsa_haw_ruled_by_garrison
+		set_politics = { ruling_party = fascism elections_allowed = no }
+		add_popularity = { ideology = fascism popularity = 0.25 }
+		if = { limit = { NOT = { has_country_flag = dsa_haw_the_department_arrived } } dsa_haw_the_department_arrives = yes }
+		promote_character = dsa_haw_the_department
+		drop_cosmetic_tag = yes
+	}
+	dsa_haw_trust_garrison_up_20 = yes
+	dsa_haw_trust_statehood_down_15 = yes
+	dsa_haw_trust_crown_down_15 = yes
+	dsa_haw_trust_unions_down_15 = yes
+	dsa_haw_trust_sugar_down_5 = yes
+}
+
+dsa_haw_government_of_unions = {
+	custom_effect_tooltip = dsa_tt_haw_government_of_unions
+	hidden_effect = {
+		clr_country_flag = dsa_haw_ruled_by_sugar
+		clr_country_flag = dsa_haw_ruled_by_garrison
+		clr_country_flag = dsa_haw_ruled_by_statehood
+		clr_country_flag = dsa_haw_ruled_by_crown
+		set_country_flag = dsa_haw_ruled_by_unions
+		set_politics = { ruling_party = communism elections_allowed = no }
+		add_popularity = { ideology = communism popularity = 0.25 }
+		if = { limit = { NOT = { has_country_flag = dsa_haw_the_union_council_arrived } } dsa_haw_the_union_council_arrives = yes }
+		promote_character = dsa_haw_the_union_council
+		drop_cosmetic_tag = yes
+	}
+	dsa_haw_trust_unions_up_20 = yes
+	dsa_haw_trust_sugar_down_25 = yes
+	dsa_haw_trust_garrison_down_10 = yes
+}
+
+dsa_haw_rising_of_sugar = {
+	custom_effect_tooltip = dsa_tt_haw_rising_of_sugar
+	hidden_effect = {
+		set_country_flag = dsa_haw_rising_sugar
+		set_country_flag = { flag = dsa_haw_rising_young value = 1 days = 300 }
+		set_country_flag = { flag = dsa_haw_rising_rest value = 1 days = 730 }
+		if = {
+			limit = { dsa_haw_power_sugar_over_74 = yes NOT = { dsa_haw_trust_garrison_over_54 = yes } }
+			if = {
+				limit = { has_government = neutrality }
+				start_civil_war = {
+					ideology = democratic
+					size = 0.55
+					states = { 1245 1246 }
+					keep_all_characters = yes
+					set_country_flag = dsa_haw_rebels
+					create_country_leader = { name = "The Committee of Safety" desc = "" picture = "gfx/leaders/USA/Portrait_USA_Generic_1.dds" ideology = conservatism traits = { } }
+				}
+			}
+			else = {
+				start_civil_war = {
+					ideology = neutrality
+					size = 0.55
+					states = { 1245 1246 }
+					keep_all_characters = yes
+					set_country_flag = dsa_haw_rebels
+					create_country_leader = { name = "The Committee of Safety" desc = "" picture = "gfx/leaders/USA/Portrait_USA_Generic_1.dds" ideology = oligarchism traits = { } }
+				}
+			}
+		}
+		else_if = {
+			limit = { OR = { NOT = { dsa_haw_trust_garrison_over_54 = yes } NOT = { dsa_haw_trust_statehood_over_54 = yes } } }
+			if = {
+				limit = { has_government = neutrality }
+				start_civil_war = {
+					ideology = democratic
+					size = 0.4
+					states = { 1245 1246 }
+					keep_all_characters = yes
+					set_country_flag = dsa_haw_rebels
+					create_country_leader = { name = "The Committee of Safety" desc = "" picture = "gfx/leaders/USA/Portrait_USA_Generic_1.dds" ideology = conservatism traits = { } }
+				}
+			}
+			else = {
+				start_civil_war = {
+					ideology = neutrality
+					size = 0.4
+					states = { 1245 1246 }
+					keep_all_characters = yes
+					set_country_flag = dsa_haw_rebels
+					create_country_leader = { name = "The Committee of Safety" desc = "" picture = "gfx/leaders/USA/Portrait_USA_Generic_1.dds" ideology = oligarchism traits = { } }
+				}
+			}
+		}
+		else = {
+			if = {
+				limit = { has_government = neutrality }
+				start_civil_war = {
+					ideology = democratic
+					size = 0.25
+					states = { 1245 1246 }
+					keep_all_characters = yes
+					set_country_flag = dsa_haw_rebels
+					create_country_leader = { name = "The Committee of Safety" desc = "" picture = "gfx/leaders/USA/Portrait_USA_Generic_1.dds" ideology = conservatism traits = { } }
+				}
+			}
+			else = {
+				start_civil_war = {
+					ideology = neutrality
+					size = 0.25
+					states = { 1245 1246 }
+					keep_all_characters = yes
+					set_country_flag = dsa_haw_rebels
+					create_country_leader = { name = "The Committee of Safety" desc = "" picture = "gfx/leaders/USA/Portrait_USA_Generic_1.dds" ideology = oligarchism traits = { } }
+				}
+			}
+		}
+	}
+}
+
+dsa_haw_rising_of_garrison = {
+	custom_effect_tooltip = dsa_tt_haw_rising_of_garrison
+	hidden_effect = {
+		set_country_flag = dsa_haw_rising_garrison
+		set_country_flag = { flag = dsa_haw_rising_young value = 1 days = 300 }
+		set_country_flag = { flag = dsa_haw_rising_rest value = 1 days = 730 }
+		if = { limit = { owns_state = 1244 } set_capital = { state = 1244 } }
+		if = {
+			limit = { dsa_haw_power_garrison_over_74 = yes NOT = { dsa_haw_trust_unions_over_54 = yes } }
+			if = {
+				limit = { has_government = fascism }
+				start_civil_war = {
+					ideology = neutrality
+					size = 0.55
+					states = { 629 }
+					keep_all_characters = yes
+					set_country_flag = dsa_haw_rebels
+					create_country_leader = { name = "The Department" desc = "" picture = "gfx/leaders/USA/Portrait_USA_Generic_1.dds" ideology = despotism traits = { } }
+				}
+			}
+			else = {
+				start_civil_war = {
+					ideology = fascism
+					size = 0.55
+					states = { 629 }
+					keep_all_characters = yes
+					set_country_flag = dsa_haw_rebels
+					create_country_leader = { name = "The Department" desc = "" picture = "gfx/leaders/USA/Portrait_USA_Generic_1.dds" ideology = fascism_ideology traits = { } }
+				}
+			}
+		}
+		else_if = {
+			limit = { OR = { NOT = { dsa_haw_trust_unions_over_54 = yes } NOT = { dsa_haw_trust_statehood_over_54 = yes } } }
+			if = {
+				limit = { has_government = fascism }
+				start_civil_war = {
+					ideology = neutrality
+					size = 0.4
+					states = { 629 }
+					keep_all_characters = yes
+					set_country_flag = dsa_haw_rebels
+					create_country_leader = { name = "The Department" desc = "" picture = "gfx/leaders/USA/Portrait_USA_Generic_1.dds" ideology = despotism traits = { } }
+				}
+			}
+			else = {
+				start_civil_war = {
+					ideology = fascism
+					size = 0.4
+					states = { 629 }
+					keep_all_characters = yes
+					set_country_flag = dsa_haw_rebels
+					create_country_leader = { name = "The Department" desc = "" picture = "gfx/leaders/USA/Portrait_USA_Generic_1.dds" ideology = fascism_ideology traits = { } }
+				}
+			}
+		}
+		else = {
+			if = {
+				limit = { has_government = fascism }
+				start_civil_war = {
+					ideology = neutrality
+					size = 0.25
+					states = { 629 }
+					keep_all_characters = yes
+					set_country_flag = dsa_haw_rebels
+					create_country_leader = { name = "The Department" desc = "" picture = "gfx/leaders/USA/Portrait_USA_Generic_1.dds" ideology = despotism traits = { } }
+				}
+			}
+			else = {
+				start_civil_war = {
+					ideology = fascism
+					size = 0.25
+					states = { 629 }
+					keep_all_characters = yes
+					set_country_flag = dsa_haw_rebels
+					create_country_leader = { name = "The Department" desc = "" picture = "gfx/leaders/USA/Portrait_USA_Generic_1.dds" ideology = fascism_ideology traits = { } }
+				}
+			}
+		}
+	}
+}
+
+dsa_haw_rising_of_unions = {
+	custom_effect_tooltip = dsa_tt_haw_rising_of_unions
+	hidden_effect = {
+		set_country_flag = dsa_haw_rising_unions
+		set_country_flag = { flag = dsa_haw_rising_young value = 1 days = 300 }
+		set_country_flag = { flag = dsa_haw_rising_rest value = 1 days = 730 }
+		if = {
+			limit = { dsa_haw_power_unions_over_74 = yes NOT = { dsa_haw_trust_garrison_over_54 = yes } }
+			if = {
+				limit = { has_government = communism }
+				start_civil_war = {
+					ideology = democratic
+					size = 0.55
+					states = { 1244 }
+					keep_all_characters = yes
+					set_country_flag = dsa_haw_rebels
+					create_country_leader = { name = "The Strike Committee" desc = "" picture = "gfx/leaders/USA/Portrait_USA_Generic_1.dds" ideology = socialism traits = { } }
+				}
+			}
+			else = {
+				start_civil_war = {
+					ideology = communism
+					size = 0.55
+					states = { 1244 }
+					keep_all_characters = yes
+					set_country_flag = dsa_haw_rebels
+					create_country_leader = { name = "The Strike Committee" desc = "" picture = "gfx/leaders/USA/Portrait_USA_Generic_1.dds" ideology = marxism traits = { } }
+				}
+			}
+		}
+		else_if = {
+			limit = { OR = { NOT = { dsa_haw_trust_garrison_over_54 = yes } NOT = { dsa_haw_trust_crown_over_54 = yes } } }
+			if = {
+				limit = { has_government = communism }
+				start_civil_war = {
+					ideology = democratic
+					size = 0.4
+					states = { 1244 }
+					keep_all_characters = yes
+					set_country_flag = dsa_haw_rebels
+					create_country_leader = { name = "The Strike Committee" desc = "" picture = "gfx/leaders/USA/Portrait_USA_Generic_1.dds" ideology = socialism traits = { } }
+				}
+			}
+			else = {
+				start_civil_war = {
+					ideology = communism
+					size = 0.4
+					states = { 1244 }
+					keep_all_characters = yes
+					set_country_flag = dsa_haw_rebels
+					create_country_leader = { name = "The Strike Committee" desc = "" picture = "gfx/leaders/USA/Portrait_USA_Generic_1.dds" ideology = marxism traits = { } }
+				}
+			}
+		}
+		else = {
+			if = {
+				limit = { has_government = communism }
+				start_civil_war = {
+					ideology = democratic
+					size = 0.25
+					states = { 1244 }
+					keep_all_characters = yes
+					set_country_flag = dsa_haw_rebels
+					create_country_leader = { name = "The Strike Committee" desc = "" picture = "gfx/leaders/USA/Portrait_USA_Generic_1.dds" ideology = socialism traits = { } }
+				}
+			}
+			else = {
+				start_civil_war = {
+					ideology = communism
+					size = 0.25
+					states = { 1244 }
+					keep_all_characters = yes
+					set_country_flag = dsa_haw_rebels
+					create_country_leader = { name = "The Strike Committee" desc = "" picture = "gfx/leaders/USA/Portrait_USA_Generic_1.dds" ideology = marxism traits = { } }
+				}
+			}
+		}
+	}
+}
+
+dsa_haw_rising_put_down = {
+	set_capital = { state = 629 }
+	if = {
+		limit = { has_country_flag = dsa_haw_rising_sugar }
+		clr_country_flag = dsa_haw_rising_sugar
+		set_country_flag = dsa_haw_companies_broken
+		dsa_haw_power_sugar_down_50 = yes
+		dsa_haw_trust_sugar_up_15 = yes
+		dsa_haw_fields_down_10 = yes
+	}
+	if = {
+		limit = { has_country_flag = dsa_haw_rising_garrison }
+		clr_country_flag = dsa_haw_rising_garrison
+		set_country_flag = dsa_haw_garrison_gone
+		dsa_haw_power_garrison_down_50 = yes
+		dsa_haw_trust_garrison_up_15 = yes
+		dsa_haw_stores_down_25 = yes
+	}
+	if = {
+		limit = { has_country_flag = dsa_haw_rising_unions }
+		clr_country_flag = dsa_haw_rising_unions
+		dsa_haw_power_unions_down_25 = yes
+		dsa_haw_trust_unions_up_15 = yes
+		dsa_haw_fields_down_10 = yes
+	}
+}
+
+dsa_haw_rebels_won = {
+	if = { limit = { NOT = { has_country_flag = dsa_haw_engine } } dsa_haw_engine_start = yes }
+	set_capital = { state = 629 }
+	clr_country_flag = dsa_haw_ruled_by_statehood
+	clr_country_flag = dsa_haw_ruled_by_crown
+	clr_country_flag = dsa_haw_ruled_by_sugar
+	clr_country_flag = dsa_haw_ruled_by_garrison
+	clr_country_flag = dsa_haw_ruled_by_unions
+	if = { limit = { has_government = fascism } set_country_flag = dsa_haw_ruled_by_garrison dsa_haw_trust_garrison_up_20 = yes }
+	else_if = { limit = { has_government = communism } set_country_flag = dsa_haw_ruled_by_unions dsa_haw_trust_unions_up_20 = yes }
+	else = { set_country_flag = dsa_haw_ruled_by_sugar set_cosmetic_tag = HAW_COMPANY dsa_haw_trust_sugar_up_20 = yes }
+}
+
+dsa_haw_end_the_deal = {
+	custom_effect_tooltip = dsa_tt_haw_end_the_deal
+	hidden_effect = {
+		if = {
+			limit = { has_event_target = dsa_haw_patron event_target:dsa_haw_patron = { exists = yes } }
+			diplomatic_relation = { country = event_target:dsa_haw_patron relation = docking_rights active = no }
+		}
+		clear_global_event_target = dsa_haw_patron
+		clr_country_flag = dsa_haw_harbor_let
+		clr_country_flag = dsa_haw_harbor_with_america
+		remove_ideas = dsa_haw_harbor_lease_spirit
+	}
+	dsa_haw_ships_down_40 = yes
+}
+
+dsa_haw_let_the_harbor = {
+	set_country_flag = dsa_haw_harbor_let
+	FROM = { save_global_event_target_as = dsa_haw_patron }
+	diplomatic_relation = { country = FROM relation = docking_rights active = yes }
+	add_ideas = dsa_haw_harbor_lease_spirit
+	dsa_haw_ships_up_40 = yes
+	dsa_haw_stores_up_15 = yes
+	if = {
+		limit = { FROM = { dsa_is_state_nation = yes } }
+		set_country_flag = dsa_haw_harbor_with_america
+		dsa_haw_trust_statehood_up_15 = yes
+		dsa_haw_trust_sugar_up_5 = yes
+		dsa_haw_trust_crown_down_10 = yes
+	}
+	else = {
+		dsa_haw_trust_statehood_down_10 = yes
+		dsa_haw_trust_crown_down_5 = yes
+		dsa_haw_trust_sugar_up_5 = yes
+	}
+}
+
 dsa_mnb_partners_willing = {
 	hidden_effect = { set_country_flag = dsa_mnb_willing }
 }

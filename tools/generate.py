@@ -191,10 +191,22 @@ def find_workshop_id(settings: dict) -> str:
     return ""
 
 
+def country_names(tag: str, name: str, n: dict) -> list[str]:
+    adj, out = n["adjective"], []
+    for ideo in IDEOLOGIES:
+        full = n["names"][ideo].format(name=name)
+        out += [f' {tag}_{ideo}: "{full}"', f' {tag}_{ideo}_DEF: "the {full}"', f' {tag}_{ideo}_ADJ: "{adj}"']
+    return out + [f' {tag}: "{name}"', f' {tag}_DEF: "{name}"', f' {tag}_ADJ: "{adj}"']
+
+
 def emit_territory_forces(game: Path, tag: str, n: dict, federal) -> None:
     """A territory that keeps its base game country gets that country's history plus the federal forces
     based on its soil, and the technology their templates need."""
     army = federal.army.get(tag)
+    raw = next((game / "history" / "countries").glob(f"{tag} - *.txt")).read_bytes().decode("utf-8-sig")
+    own = re.sub(r"(?m)^capital = \d+", f"capital = {n['capital']}", raw, count=1)
+    if own != raw and not (army or tag in federal.naval or tag in federal.air):   # its capital lies in another country
+        emit(f"history/countries/{next((game / 'history' / 'countries').glob(f'{tag} - *.txt')).name}", own)
     if not (army or tag in federal.naval or tag in federal.air):
         return
     src = next((game / "history" / "countries").glob(f"{tag} - *.txt"))
@@ -346,6 +358,7 @@ def main() -> None:
         raise SystemExit("Content problems:\n  " + "\n  ".join(built.errors))
 
     tag_lines, loc = [], []
+    vanilla_loc: list[str] = []   # names of base game countries, which only a file in replace/ can change
 
     for tag, n in nations.items():
         name = n["name"]
@@ -364,6 +377,8 @@ def main() -> None:
         # plus any federal forces based there.
         if n.get("content") == "states_only":
             emit_territory_forces(game, tag, n, federal)
+            if "adjective" in n:   # a territory with content of its own (data/world/<TAG>.toml) also has names of its own
+                vanilla_loc += country_names(tag, name, n)
             continue
         adj = n["adjective"]
         n["color"] = n.get("color") or auto_color(tag)
@@ -430,15 +445,14 @@ def main() -> None:
         ))
 
         # Names
-        for ideo in IDEOLOGIES:
-            full = n["names"][ideo].format(name=name)
-            loc += [f' {tag}_{ideo}: "{full}"', f' {tag}_{ideo}_DEF: "the {full}"', f' {tag}_{ideo}_ADJ: "{adj}"']
-        loc += [f' {tag}: "{name}"', f' {tag}_DEF: "{name}"', f' {tag}_ADJ: "{adj}"']
+        (vanilla_loc if n.get("vanilla_tag") else loc).extend(country_names(tag, name, n))
 
         # Flags: the 1936 flag from assets/flags/ (tools/import_flags.py); a nation with no flag on record draws its
         # `flag` design (as data/secessions.toml does, tools/secessions.py); otherwise a placeholder.
         for sub, (w, h) in FLAG_SIZES.items():
             art = ROOT / "assets" / "flags" / sub / f"{tag}.tga"
+            if n.get("vanilla_tag") and not art.exists():
+                continue   # the base game's own flags stand
             pixel = secessions.flag_pixel(n["flag"], w / h) if n.get("flag") else placeholder_flag(n["color"])
             emit(f"gfx/flags/{sub}{tag}.tga", art.read_bytes() if art.exists() else tga(w, h, pixel))
 
@@ -485,6 +499,8 @@ def main() -> None:
     loc += words
     gui = "interface/frontendgamesetupview.gui"
     emit(gui, start_screen.window((game / gui).read_bytes().decode("utf-8-sig").replace("\r\n", "\n")))
+    if vanilla_loc:
+        emit(f"localisation/english/replace/{prefix}_names_l_english.yml", "l_english:\n" + "\n".join(vanilla_loc) + "\n", bom=True)
     emit(f"localisation/english/{prefix}_l_english.yml", "l_english:\n" + "\n".join(loc) + "\n", bom=True)
 
     # Readable words for the flags and numbers that requirements show (data/requirements.toml).

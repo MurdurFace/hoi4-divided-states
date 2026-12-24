@@ -236,6 +236,38 @@ dsa_secessions_monthly = {
 			}
 		}
 	}
+	if = {
+		limit = { tag = HAW }
+		if = { limit = { owns_state = 1244 NOT = { has_country_flag = dsa_sec_outer_islands_rising } }
+			if = { limit = { has_stability < 0.5 } add_to_variable = { var = dsa_mv_outer_islands value = 0.5 } }
+			if = { limit = { has_war = yes } add_to_variable = { var = dsa_mv_outer_islands value = 0.5 } }
+			if = { limit = { OR = { has_idea = dsa_martial_law_spirit has_idea = dsa_rule_by_decree_spirit has_idea = dsa_suspended_constitution_spirit has_idea = dsa_government_by_coup_spirit } } add_to_variable = { var = dsa_mv_outer_islands value = 0.5 } }
+			if = { limit = { OR = { has_idea = dsa_dispute_lost_spirit has_idea = dsa_water_rights_lost_spirit } } add_to_variable = { var = dsa_mv_outer_islands value = 0.5 } }
+			if = { limit = { check_variable = { dsa_haw_trust_crown < 30 } } add_to_variable = { var = dsa_mv_outer_islands value = 1.5 } }
+			if = { limit = { check_variable = { dsa_haw_trust_crown > 59 } } subtract_from_variable = { var = dsa_mv_outer_islands value = 1.5 } }
+			if = { limit = { dsa_haw_is_hungry = yes } add_to_variable = { var = dsa_mv_outer_islands value = 0.8 } }
+			if = { limit = { OR = { has_country_flag = dsa_haw_ruled_by_garrison has_country_flag = dsa_haw_ruled_by_sugar } } add_to_variable = { var = dsa_mv_outer_islands value = 1 } }
+			if = { limit = { has_country_flag = dsa_haw_ruled_by_crown } subtract_from_variable = { var = dsa_mv_outer_islands value = 2 } }
+			clamp_variable = { var = dsa_mv_outer_islands min = 0 max = 100 }
+			if = { limit = { date > 1936.12.31 check_variable = { dsa_mv_outer_islands > 49 } NOT = { has_country_flag = dsa_sec_outer_islands_home_rule } NOT = { has_country_flag = dsa_sec_outer_islands_pending } } random = { chance = 15 country_event = { id = dsa_secession.71 } } }
+		}
+		if = { limit = { has_country_flag = dsa_sec_outer_islands_rising }
+			if = { limit = { OR = { NOT = { country_exists = HWO } owns_state = 1244 } }
+				clr_country_flag = dsa_sec_outer_islands_rising set_variable = { var = dsa_mv_outer_islands value = 10 } log = "DSA-LOG [GetDateText] secession outer_islands rising ends, HAW holds the region"
+			}
+			else_if = { limit = { has_war_with = HWO HWO = { has_capitulated = yes } }
+				annex_country = { target = HWO transfer_troops = no }
+				clr_country_flag = dsa_sec_outer_islands_rising set_variable = { var = dsa_mv_outer_islands value = 10 } log = "DSA-LOG [GetDateText] secession outer_islands rising crushed by HAW"
+			}
+			else_if = { limit = { NOT = { has_war_with = HWO } }
+				clr_country_flag = dsa_sec_outer_islands_rising log = "DSA-LOG [GetDateText] secession outer_islands rising holds against HAW (peace)"
+			}
+			else_if = { limit = { NOT = { has_country_flag = dsa_sec_outer_islands_rising_young } 1244 = { is_controlled_by = HWO } }
+				white_peace = { tag = HWO }
+				clr_country_flag = dsa_sec_outer_islands_rising log = "DSA-LOG [GetDateText] secession outer_islands rising holds against HAW (white peace)"
+			}
+		}
+	}
 }
 
 dsa_sec_absaroka_claims = {
@@ -607,5 +639,56 @@ dsa_sec_free_city_rise_NYK = {
 		set_country_flag = dsa_sec_free_city_rising
 		set_country_flag = { flag = dsa_sec_free_city_rising_young value = 1 days = 365 }
 		log = "DSA-LOG [GetDateText] secession free_city 1151 rises against NYK as NYC"
+	}
+}
+
+dsa_sec_outer_islands_claims = {
+}
+
+dsa_sec_outer_islands_setup_HAW = {
+	set_capital = { state = 1244 }
+	set_politics = { ruling_party = neutrality elections_allowed = no }
+	set_popularities = { neutrality = 55 democratic = 25 fascism = 12 communism = 8 }
+	create_country_leader = { name = "The Hilo Council" desc = "" picture = "gfx/leaders/USA/Portrait_USA_Generic_1.dds" ideology = despotism traits = { } }
+	add_timed_idea = { idea = dsa_newly_independent_spirit days = 730 }
+}
+
+dsa_sec_outer_islands_release_HAW = {
+	custom_effect_tooltip = dsa_sec_tt_release_outer_islands_HAW
+	add_stability = -0.05
+	hidden_effect = {
+
+		if = { limit = { NOT = { country_exists = HWO } } set_country_flag = dsa_sec_outer_islands_released_new }
+		if = { limit = { country_exists = HWO } HWO = { transfer_state = 1244 } 1244 = { add_core_of = HWO } }
+		else = { 1244 = { add_core_of = HWO } release = HWO HWO = { dsa_sec_outer_islands_setup_HAW = yes } }
+		if = { limit = { owns_state = 1245 } 1245 = { add_core_of = HWO } HWO = { transfer_state = 1245 } }
+		if = { limit = { owns_state = 1246 } 1246 = { add_core_of = HWO } HWO = { transfer_state = 1246 } }
+		HWO = { dsa_sec_outer_islands_claims = yes }
+		set_variable = { var = dsa_mv_outer_islands value = 0 }
+		set_country_flag = dsa_sec_outer_islands_lost
+		set_country_flag = { flag = dsa_sec_outer_islands_lost_recent value = 1 days = 365 }
+		if = { limit = { has_country_flag = dsa_sec_outer_islands_released_new } HWO = { load_oob = "HWO_HAW" } clr_country_flag = dsa_sec_outer_islands_released_new }
+		log = "DSA-LOG [GetDateText] secession outer_islands HAW lets 1244 go to HWO"
+	}
+}
+
+dsa_sec_outer_islands_rise_HAW = {
+	custom_effect_tooltip = dsa_sec_tt_rise_outer_islands_HAW
+	add_stability = -0.1
+	hidden_effect = {
+
+		if = { limit = { country_exists = HWO } HWO = { transfer_state = 1244 } 1244 = { add_core_of = HWO } }
+		else = { 1244 = { add_core_of = HWO } release = HWO HWO = { dsa_sec_outer_islands_setup_HAW = yes } }
+		if = { limit = { owns_state = 1245 } 1245 = { add_core_of = HWO } HWO = { transfer_state = 1245 } }
+		if = { limit = { owns_state = 1246 } 1246 = { add_core_of = HWO } HWO = { transfer_state = 1246 } }
+		HWO = { dsa_sec_outer_islands_claims = yes }
+		set_variable = { var = dsa_mv_outer_islands value = 0 }
+		set_country_flag = dsa_sec_outer_islands_lost
+		set_country_flag = { flag = dsa_sec_outer_islands_lost_recent value = 1 days = 365 }
+		HWO = { load_oob = "HWO_HAW_rising" }
+		declare_war_on = { target = HWO type = annex_everything }
+		set_country_flag = dsa_sec_outer_islands_rising
+		set_country_flag = { flag = dsa_sec_outer_islands_rising_young value = 1 days = 365 }
+		log = "DSA-LOG [GetDateText] secession outer_islands 1244 rises against HAW as HWO"
 	}
 }
