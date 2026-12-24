@@ -35,6 +35,6 @@ def build(c) -> None:
     c.emit(f"localisation/english/replace/{p}_world_l_english.yml", "l_english:\n"
            ' USA_monroe_doctrine_idea: "Post-Monroe Doctrine"\n'
            ' USA_monroe_doctrine_idea_desc: "For a century the United States promised to keep foreign powers out of this hemisphere. '
-           'Now there is no United States, and nobody has agreed on what the rule is."\n'
+           'Now there is no United States..."\n'
            # A focus of Trial of Allegiance names the capital of USA, whose state has Baltimore as its main city here.
            ' BRA_washington_accords: "The Washington Accords"\n')

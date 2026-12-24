@@ -114,6 +114,10 @@ result; Japan, China and the Philippines have not been played to the war with it
   played again afterwards, with the same result.
 - The game only sees the DLCs while Steam is running.
 
+**Seen on screen as Texas with every DLC, 24 December 2026:** Lufkin's tree, its event and its upgrade all work (research 10% to 12%), and so does
+the tank designer. Each company has a built-in 5% research on top of our figures; Chrysler shows 12%. Fixed: the locked upgrade showed the name of a
+flag, and Kentucky's tanks were hulls without guns with No Step Back. States start without military factories, so production cannot grow a home firm at first.
+
 **To watch:** how many provinces leave (four in 1.3a, six in 1.4a, five in 1.4b).
 
 **With historical AI off, in the background:** a hands-off start ignores the settings file and switches the setting on. The runner plays the first two
