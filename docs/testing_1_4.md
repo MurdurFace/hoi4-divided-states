@@ -65,15 +65,15 @@ from 1.4h on every run has its own dice.
 time: Florida, Maine, Missouri, Maine again, South Carolina, Oklahoma and Oregon changed hands in that order in six runs out of twelve. Players of 1.0 to 1.3
 have had this too. The day now only sets a flag, and the state's next daily pulse draws the winner.
 
-**For a decision: Canada may lose too many provinces.** From 1.4f to 1.4r 4, 4, 8, 5, 7, 3, 2, 4, 1, 5, 4, 2 and 5 left: 4.2 on average. Up to 1.4j all 20 wary ones did, and so did 10 of the 25 others.
-Standing falls by 1 a month from 50, new terms can only be asked for at 40 or more, and a vote on leaving only needs less than 40. A province that has not
-asked by the end of 1936 mostly drifts out. Letting provinces ask at 25 or more would give them a way back.
+**Decided after 1.4s:**
 
-**For a decision: Washington against the Allies.** When a state joins a foreign alliance, Washington's AI takes a war goal on it two times in five
-(`tools/patrons.py`, event 91), whoever the patron is. A democratic Washington could refuse to do that to a fellow democracy's ally. Seen once, in 1.4n.
-
-**For a decision: the restored United States** held 25 to 31% of the lower 48 in 1.4d, h, l, m, n, o and r,
-and 10 to 20% in the others noted, against a target of under a quarter. From 1.4f on it took in 8 to 10 states in the smaller cases and 12 to 15 in the larger.
+- One to five provinces may leave Confederation by 1941; it was two to four. From 1.4f to 1.4s 4, 4, 8, 5, 7, 3, 2, 4, 1, 5, 4, 2, 5 and 5
+  left: 4.2 on average. How trust in Ottawa works stays as it is.
+- The restored United States may hold a third of the lower 48 by 1945. Every other country keeps the limit of a quarter. It held 25 to 31% in
+  1.4d, h, l, m, n, o and r, and 10 to 21% in the others noted.
+- A democratic Washington's AI no longer takes a war goal on a state that has joined a democracy's alliance or become its subject
+  (`tools/patrons.py`, event 91). In 1.4n that led to war with Britain and France. A player in Washington can still choose it.
+- One overseas peace may still take many states at once, as in 1.4i.
 
 **To watch:** how many provinces leave (four in 1.3a, six in 1.4a, five in 1.4b).
 

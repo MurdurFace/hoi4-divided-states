@@ -88,7 +88,7 @@ and the war ends as a rising does. A player still gets the war goal.
 | --- | --- |
 | At least two states enter a federation by 1945 | most |
 | Fifteen to thirty-two of the lower 48's nations left in 1945 | most |
-| No state holds a quarter of the lower 48 by 1945 | most |
+| No state holds a quarter of the lower 48 by 1945, or the restored United States a third (since 1.4) | most |
 
 The first target had an upper limit of fourteen until the 0.10f run. The scorer counts 50 nations at the start, so 32 left
 means at least 18 gone, and in the 0.10b to 0.10f runs no more than four a run went any other way than by federating. The

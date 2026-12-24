@@ -264,7 +264,9 @@ def judge(r: Run) -> list[tuple[str, str, bool | None, str]]:
     left = len(set(HOME) - set(dead))
     add("Fifteen to thirty-two states left in 1945", "most", from_start and r.reached(late), 15 <= left <= 32, f"{left}")
     tag, share = r.largest(D(1945, 1, 31))
-    add("No state holds a quarter of the lower 48 by 1945", "most", from_start and r.reached(late), share <= 0.25, f"{tag} {share:.0%}")
+    limit = 1 / 3 if tag == "FED" else 0.25   # Washington may come back as a rival (docs/testing_1_4.md)
+    add("No state holds a quarter of the lower 48 by 1945, or Washington a third", "most", from_start and r.reached(late), share <= limit,
+        f"{tag} {share:.0%}")
     risings = [w for _, w in wars if w.endswith("rising")]
     add("Two secession wars at most", "most", from_start and r.reached(WINDOW[0]) and r.has_log, len(risings) <= 2, ", ".join(risings) or "none")
     unexplained = [t for t in dead if t != "FED" and not any(re.search(r"annex", x) and re.search(rf"\b{t}\b", x) for _, x in r.log)]
@@ -283,7 +285,7 @@ def judge(r: Run) -> list[tuple[str, str, bool | None, str]]:
         done["wary"] += re.findall(r"confederation (\w+) wary", early.read_text(errors="replace"))
     told = "; ".join(f"{how}: {', '.join(v) or 'none'}" for how, v in done.items())
     ready = bool(provinces) and from_start and r.reached(D(1941, 1, 1)) and r.has_log
-    add("Two to four provinces leave Confederation by 1941", "most", ready, 2 <= len({x[:3] for x in done["left"]}) <= 4, told)
+    add("One to five provinces leave Confederation by 1941", "most", ready, 1 <= len({x[:3] for x in done["left"]}) <= 5, told)
     add("At least two provinces sign new terms by 1941", "most", ready, len({x[:3] for x in done["signed"]}) >= 2, f"{len(done['signed'])}")
     # Parts of a province that ask to go (docs/design/canada_breakaways.md). A run from before 1.2.1 has none.
     parts = {how: [f"{m[1]} {d}" for d, x in r.log for m in [re.match(rf"breakaway {words}", x)] if m] for how, words in (

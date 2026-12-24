@@ -186,10 +186,15 @@ def build(c) -> None:
     c.check_script(text, "tools/patrons.py decisions")
 
     if fed:
+        # A democratic Washington does not go to war with a democracy's alliance over one state.
+        friends = f"has_government = democratic NOT = {{ {p}_is_state_nation = yes }}"
+        spare = (f"modifier = {{ factor = 0 has_government = democratic FROM = {{ OR = {{ "
+                 f"any_allied_country = {{ is_faction_leader = yes {friends} }} "
+                 f"AND = {{ is_subject = yes OVERLORD = {{ {friends} }} }} }} }} }}")
         ev.append("\n".join(["country_event = {", f"\tid = {ns}.91", f"\ttitle = {ns}.91.t", f"\tdesc = {ns}.91.d",
                              "\tpicture = GFX_report_event_generic_parliament", "\tis_triggered_only = yes",
                              "\toption = {", f"\t\tname = {ns}.91.a",
-                             "\t\tai_chance = { base = 40 modifier = { factor = 0 has_political_power < 25 } }",
+                             f"\t\tai_chance = {{ base = 40 modifier = {{ factor = 0 has_political_power < 25 }} {spare} }}",
                              "\t\tadd_political_power = -25", "\t\tcreate_wargoal = { type = topple_government target = FROM expire = 365 }",
                              f"\t\t{log('Washington took a war goal on [FROM.GetTag]')}", "\t}",
                              "\toption = {", f"\t\tname = {ns}.91.b", "\t\tai_chance = { base = 60 }", "\t}", "}\n"]))
