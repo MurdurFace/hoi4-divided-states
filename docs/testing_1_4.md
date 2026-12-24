@@ -8,6 +8,7 @@ Japan ever declared war on the old `USA`, and which agendas the states drew with
 | --- | --- | --- | --- |
 | 1.4a, in the background | On | January 1945, in 30 minutes | 24 of 26 targets. 25 states left, 15 states in federations, 2 governments fell by force. Germany answered *One more winter* and the hold worked: war came on 21 March 1940 instead of September 1939, through the Low Countries first, and Poland that summer. Missed: six provinces left Confederation (2 to 4), and 26 lines of one error (below). |
 | 1.4b, in the background | Off | January 1945, in 25 minutes | **Does not count:** no country took any of its political paths, because their weights came to 0. Fixed after it. Otherwise every target but one, and no Divided States errors: 26 states left, 16 in federations, 6 governments fell by force. Missed: five provinces left Confederation by 1941 (2 to 4). |
+| 1.4c, in the background | Off | January 1945, in 29 minutes | Every target but one, no Divided States errors. 47 countries took a path: 29 democratic, 10 non-aligned, 5 fascist, 3 communist (with the setting on it was 42 and 4). Germany waited and still fought Britain and France from June 1939. Missed: 34 states left (15 to 32). |
 
 **Fixed after 1.4a**
 - The error: Mexico's decision to look to San Antonio asked for a state that no longer spoke for the border. Every such decision now asks
