@@ -65,17 +65,19 @@ def loosen_paths(focuses: list[dict]) -> set[str]:
 
     With the setting on, every modifier stands as written. With it off, those that go by government or popularity are left out and
     the weight starts from LEVEL, so that a root whose own base is 0 gets its chance too. The rest, such as flags, always count.
+    Never clear the weight with factor = 0 and add to it after: the game kept the 0, and in run 1.4b no state took any path.
     """
     roots = path_roots(focuses)
     for f, gov in roots:
         raw = f.get("ai_raw") or f"base = {f.get('ai', 1)}"
-        lines, rest = [f"base = {BASE.search(raw)[1]}"], []
+        base = float(BASE.search(raw)[1])
+        lines, rest = [f"base = {base:g}"], []
         for mod in modifiers(raw):
             if BY_GOVERNMENT.search(mod) and not FLAGS.search(mod):
                 lines.append(f"modifier = {{ {mod} is_historical_focus_on = yes }}")
             else:
                 rest.append(f"modifier = {{ {mod} }}")
-        lines += ["modifier = { factor = 0 is_historical_focus_on = no }", f"modifier = {{ add = {LEVEL} is_historical_focus_on = no }}",
+        lines += [f"modifier = {{ add = {LEVEL - base:g} is_historical_focus_on = no }}",
                   f"modifier = {{ factor = {FITS} is_historical_focus_on = no has_government = {gov} }}"]
         f["ai_raw"] = "\n".join(lines + rest) + "\n"
     return {f["id"] for f, _ in roots}
