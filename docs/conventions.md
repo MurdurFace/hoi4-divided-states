@@ -8,7 +8,7 @@ These keep one state's content from breaking another's, and keep multiplayer in 
 - **Avoid replacing base game files.** Add new files where the game allows it. The generated state history files are the one deliberate exception.
 - **Gate expansion-only features** with `has_dlc` checks so players without an expansion can still join.
 - **The base game is enough, and every DLC should work.** Nothing in the mod may need a DLC. Where one changes a system the mod uses (tanks, aircraft,
-  ships, firms, spies), handle both cases. Tested in combinations on 24 December 2026 (`testing_1_4.md`), except No Compromise, No Surrender.
+  ships, firms, spies), handle both cases. Tested in combinations on 24 December 2026 (`testing_1_4.md`).
 - **Give the technology before the equipment.** A gift of equipment that the country has not researched is dropped, and nothing is logged. No state
   starts with tanks (without No Step Back), anti-aircraft guns or modern aircraft. `check_script.py` asks for `set_technology` just before it.
 - **No randomness outside the game's own random effects.** Anything that could differ between players' machines causes desyncs.
