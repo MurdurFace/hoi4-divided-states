@@ -103,7 +103,8 @@ def check_nations(loc_keys: set[str]) -> None:
         if states_only:
             continue
         for sub in ("", "medium/", "small/"):
-            if not (MOD / "gfx" / "flags" / f"{sub}{tag}.tga").exists():
+            # a base game country may keep the base game's flags
+            if not n.get("vanilla_tag") and not (MOD / "gfx" / "flags" / f"{sub}{tag}.tga").exists():
                 err(f"{tag}: missing flag gfx/flags/{sub}{tag}.tga")
         for ideo in IDEOLOGIES:
             for suffix in ("", "_DEF", "_ADJ"):

@@ -1,0 +1,956 @@
+# The Alaska focus tree. Design, sources and layout: docs/design/ALK_tree.md, from docs/research/us/ALK.md section 10.
+# The format is described at the top of data/focus/TEX.toml. Decisions and dated events: data/world/ALK.toml.
+
+[tree]
+layout = "stacked"
+id = "dsa_alk_tree"
+tag = "ALK"
+initial = "dsa_alk_no_one_to_appoint_him"
+hide = [
+	"dsa_farm_relief",
+	"dsa_old_claims",
+	"dsa_open_the_state_lines",   # there is no state on the other side
+	"dsa_border_fortifications",
+]
+
+[[include]]
+root = "dsa_the_great_collapse"
+dx = 40
+
+[[include]]
+root = "dsa_the_guard_answers_to_the_state"
+dx = 46
+
+[[include]]
+root = "dsa_a_sovereign_state"
+dx = 52
+
+[[include]]
+root = "dsa_ag_weather_the_storm"
+dx = 58
+
+[opinion]
+dsa_alk_took_the_canneries = -30
+dsa_alk_shipping_treaty = 20
+dsa_alk_road_partners = 25
+dsa_alk_signs_in_the_windows = -15
+
+[loc]
+dsa_tt_alk_foreign_owned = "Unlocks §YForeign-Owned Alaska§! in the decisions: tax or take over what is owned elsewhere."
+dsa_tt_alk_offer_washington = "The State of Washington decides whether to accept."
+dsa_tt_alk_offer_north = "British Columbia, or Canada, decides whether to accept."
+dsa_tt_alk_lasting = "§RNo focus removes this spirit.§!"
+dsa_tt_alk_one_school_choice = "Closes §YCitizens of the Territory§!. Nothing is gained by it."
+dsa_tt_alk_cannot_sail = "§RThe canneries' owners will not forget it.§!"
+dsa_tt_alk_paid_for_gravel = "The road may go ahead at our expense."
+dsa_alk_took_the_canneries = "Seized our canneries"
+dsa_alk_shipping_treaty = "The shipping treaty"
+dsa_alk_road_partners = "The North Road"
+dsa_alk_signs_in_the_windows = "Signs in the windows"
+
+# ================================================================== WHO GOVERNS? ====
+
+[[focus]]
+id = "dsa_alk_no_one_to_appoint_him"
+name = "No One to Appoint Him"
+desc = "Governor Parks was sent north by one President and kept on by another. His term is up in the autumn of 1937, or was up on the first of January, or never ends. He is a mining engineer and would like to see it written down."
+icon = "GFX_goal_generic_national_unity"
+x = 8
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 30
+reward = """
+add_political_power = 50
+dsa_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_alk_the_convention_at_juneau"
+name = "The Convention at Juneau"
+desc = "Delegates from all four divisions, by steamer, by train and by ski plane. The one from Nome started before he was elected, to be sure of arriving."
+icon = "GFX_goal_support_democracy"
+x = 3
+y = 1
+cost = 10
+requires = ["dsa_alk_no_one_to_appoint_him"]
+exclusive = ["dsa_alk_the_owners_dinner", "dsa_alk_the_caretaker_stays", "dsa_alk_the_fish_strike"]
+filters = ["POLITICAL"]
+ai = 30
+reward = """
+add_popularity = { ideology = democratic popularity = 0.05 }
+dsa_movements_boost_democratic = yes
+country_event = { id = dsa_alk.4 days = 3 }
+"""
+
+[[focus]]
+id = "dsa_alk_the_delegate_from_valdez"
+name = "The Delegate from Valdez"
+desc = "Anthony Dimond is the only man alive whom all Alaska has voted for. He spent three years in a Congress where he could speak and not vote, and has a good deal left to say."
+icon = "GFX_goal_generic_political_pressure"
+x = 1
+y = 2
+cost = 10
+requires = ["dsa_alk_the_convention_at_juneau"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+if = {
+	limit = { has_character = dsa_alk_anthony_dimond }
+	remove_advisor_role = { character = dsa_alk_anthony_dimond slot = political_advisor }
+	add_country_leader_role = {
+		character = dsa_alk_anthony_dimond
+		promote_leader = yes
+		country_leader = {
+			ideology = liberalism
+			expire = "1953.5.28.1"
+			traits = { }
+		}
+	}
+}
+add_stability = 0.05
+"""
+
+[[focus]]
+id = "dsa_alk_four_divisions"
+name = "Four Divisions"
+desc = "The panhandle once talked of leaving the other three. It is offered the same number of seats as Nome, and is thinking about it."
+icon = "GFX_goal_generic_forceful_treaty"
+x = 3
+y = 2
+cost = 10
+requires = ["dsa_alk_the_convention_at_juneau"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_stability = 0.05
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_alk_a_constitution_for_the_north"
+name = "A Constitution for the North"
+desc = "An elected governor, a court of our own, and fish and game under the people who live next to them. It fits on eleven pages, because the paper had to come from Seattle."
+icon = "GFX_goal_generic_national_unity"
+x = 2
+y = 3
+cost = 10
+requires = ["dsa_alk_the_delegate_from_valdez", "dsa_alk_four_divisions"]
+filters = ["POLITICAL"]
+ai = 30
+reward = """
+if = { limit = { has_idea = dsa_alk_rule_by_appointment_spirit } remove_ideas = dsa_alk_rule_by_appointment_spirit }
+set_politics = { ruling_party = democratic elections_allowed = yes }
+add_ideas = dsa_alk_constitution_spirit
+"""
+
+[[focus]]
+id = "dsa_alk_juneau_or_the_railbelt"
+name = "Juneau or the Railbelt"
+desc = "The capital can be reached from the rest of the country by water, by air, and by patience. Anchorage has offered a site beside the railroad."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 1
+y = 4
+cost = 10
+requires = ["dsa_alk_a_constitution_for_the_north"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+463 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+dsa_strengthen_works = yes
+add_political_power = -25
+"""
+
+[[focus]]
+id = "dsa_alk_sixty_days_is_not_enough"
+name = "Sixty Days Is Not Enough"
+desc = "The legislature used to meet for sixty days every other year, which was thought to limit the damage. It will now sit until it has finished."
+icon = "GFX_goal_generic_political_pressure"
+x = 3
+y = 4
+cost = 10
+requires = ["dsa_alk_a_constitution_for_the_north"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_political_power = 100
+dsa_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_alk_the_caretaker_stays"
+name = "The Caretaker Stays"
+desc = "Parks will go on signing things until somebody tells him to stop. The mails are answered, the trails are kept open, and nobody is quite sure by what right."
+icon = "GFX_goal_generic_neutrality_focus"
+x = 7
+y = 1
+cost = 10
+requires = ["dsa_alk_no_one_to_appoint_him"]
+exclusive = ["dsa_alk_the_convention_at_juneau", "dsa_alk_the_owners_dinner", "dsa_alk_the_fish_strike"]
+filters = ["POLITICAL"]
+ai = 8
+reward = """
+set_politics = { ruling_party = neutrality elections_allowed = no }
+add_popularity = { ideology = neutrality popularity = 0.15 }
+dsa_movements_boost_neutrality = yes
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_alk_the_road_commission_governs"
+name = "The Road Commission Governs"
+desc = "Outside the towns the only government anyone has met is Ike Taylor's road crew. It has twenty-six airfields, some mules, and more goodwill than Juneau."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 6
+y = 2
+cost = 10
+requires = ["dsa_alk_the_caretaker_stays"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+463 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+dsa_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_alk_a_council_of_the_divisions"
+name = "A Council of the Divisions"
+desc = "The four judges are asked to send two sensible people each. Three of them send one, and a letter explaining the difficulty."
+icon = "GFX_goal_generic_military_sphere"
+x = 8
+y = 2
+cost = 10
+requires = ["dsa_alk_the_caretaker_stays"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_stability = 0.05
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_alk_a_government_by_habit"
+name = "A Government by Habit"
+desc = "Nobody voted for it and nobody has stopped it. After three winters that begins to look like consent."
+icon = "GFX_goal_generic_national_unity"
+x = 7
+y = 3
+cost = 10
+requires = ["dsa_alk_the_road_commission_governs", "dsa_alk_a_council_of_the_divisions"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+if = { limit = { has_idea = dsa_alk_rule_by_appointment_spirit } remove_ideas = dsa_alk_rule_by_appointment_spirit }
+add_ideas = dsa_alk_caretaker_state_spirit
+"""
+
+[[focus]]
+id = "dsa_alk_the_owners_dinner"
+name = "The Owners' Dinner"
+desc = "Cap Lathrop owns the cinemas, the coal and a newspaper, and does not see why he should pay a legislature to tax them. He has invited some people to dinner who feel the same."
+icon = "GFX_goal_generic_trade"
+x = 12
+y = 1
+cost = 10
+requires = ["dsa_alk_no_one_to_appoint_him"]
+exclusive = ["dsa_alk_the_convention_at_juneau", "dsa_alk_the_caretaker_stays", "dsa_alk_the_fish_strike"]
+filters = ["POLITICAL"]
+ai = 5
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.2 }
+dsa_movements_suppress_democratic = yes
+add_political_power = 50
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_alk_the_development_authority"
+name = "The Development Authority"
+desc = "The territory will be run as a property, by people who understand property. Seats are allotted by investment. The canneries of San Francisco have sent a man with a proxy."
+icon = "GFX_goal_generic_construct_civ_factory"
+x = 12
+y = 2
+cost = 10
+requires = ["dsa_alk_the_owners_dinner"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+if = { limit = { has_idea = dsa_alk_rule_by_appointment_spirit } remove_ideas = dsa_alk_rule_by_appointment_spirit }
+set_politics = { ruling_party = neutrality elections_allowed = no }
+dsa_alk_austin_lathrop_arrives = yes
+promote_character = dsa_alk_austin_lathrop
+add_ideas = dsa_alk_development_authority_spirit
+"""
+
+[[focus]]
+id = "dsa_alk_no_new_taxes"
+name = "No New Taxes"
+desc = "The first act of the Authority is to repeal eleven acts. The second is to raise the fare."
+icon = "GFX_goal_generic_consumer_goods"
+x = 11
+y = 3
+cost = 10
+requires = ["dsa_alk_the_development_authority"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+463 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+add_stability = -0.03
+add_popularity = { ideology = communism popularity = 0.03 }
+"""
+
+[[focus]]
+id = "dsa_alk_coal_from_healy"
+name = "Coal from Healy"
+desc = "The seam at Suntrana can feed the railroad, the dredges and the lights of Fairbanks. Mr. Lathrop knows this because it is his seam."
+icon = "GFX_focus_generic_coal_mining"
+x = 13
+y = 3
+cost = 10
+requires = ["dsa_alk_the_development_authority"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+463 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+dsa_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_alk_the_fish_strike"
+name = "The Fish Strike"
+desc = "The run lasts six weeks. A strike in February is a grievance, and a strike in July is a government."
+icon = "GFX_goal_support_communism"
+x = 16
+y = 1
+cost = 10
+requires = ["dsa_alk_no_one_to_appoint_him"]
+exclusive = ["dsa_alk_the_convention_at_juneau", "dsa_alk_the_caretaker_stays", "dsa_alk_the_owners_dinner"]
+available = """
+communism > 0.05
+"""
+filters = ["POLITICAL"]
+ai = 2
+reward = """
+add_popularity = { ideology = communism popularity = 0.15 }
+dsa_push_industrial_unions = yes
+dsa_movements_boost_communism = yes
+add_stability = -0.05
+"""
+
+[[focus]]
+id = "dsa_alk_one_hall_on_the_dock"
+name = "One Hall on the Dock"
+desc = "Fishermen, miners, and the cannery crews that Seattle used to hire by the head, all in one hall. The contractor came to complain and was offered a card."
+icon = "GFX_goal_generic_propaganda"
+x = 16
+y = 2
+cost = 10
+requires = ["dsa_alk_the_fish_strike"]
+filters = ["POLITICAL"]
+ai = 30
+reward = """
+add_popularity = { ideology = communism popularity = 0.2 }
+dsa_push_pacific_labor = yes
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_alk_the_fishermens_commonwealth"
+name = "The Fishermen's Commonwealth"
+desc = "The committee has taken over the capitol, the cold store and the harbor lights. It has kept the lighthouse keepers, who were running a commune already."
+icon = "GFX_goal_generic_national_unity"
+x = 16
+y = 3
+cost = 10
+requires = ["dsa_alk_one_hall_on_the_dock"]
+available = """
+date > 1937.6.1
+"""
+filters = ["POLITICAL"]
+ai = 30
+reward = """
+if = { limit = { has_idea = dsa_alk_rule_by_appointment_spirit } remove_ideas = dsa_alk_rule_by_appointment_spirit }
+set_politics = { ruling_party = communism elections_allowed = no }
+add_popularity = { ideology = communism popularity = 0.2 }
+add_ideas = dsa_alk_fishermens_commonwealth_spirit
+"""
+
+# ================================================================== BREAK THE SEATTLE MONOPOLY ====
+
+[[focus]]
+id = "dsa_alk_everything_comes_from_seattle"
+name = "Everything Comes from Seattle"
+desc = "Flour, boots, dynamite, eggs. The eggs are described as fresh, and come with the date scratched out."
+icon = "GFX_goal_generic_construct_naval_dockyard"
+x = 22
+y = 0
+cost = 5
+filters = ["INTERNATIONAL_TRADE"]
+ai = 35
+reward = """
+add_political_power = 25
+custom_effect_tooltip = dsa_tt_alk_foreign_owned
+"""
+
+[[focus]]
+id = "dsa_alk_a_treaty_with_washington"
+name = "A Treaty with Olympia"
+desc = "Fixed rates, a printed timetable, and a promise that the last boat before the ice will actually sail."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 20
+y = 1
+cost = 10
+requires = ["dsa_alk_everything_comes_from_seattle"]
+exclusive = ["dsa_alk_ships_through_prince_rupert"]
+available = """
+country_exists = WSH
+"""
+filters = ["INTERNATIONAL_TRADE"]
+ai = 20
+reward = """
+custom_effect_tooltip = dsa_tt_alk_offer_washington
+if = { limit = { country_exists = WSH } WSH = { country_event = { id = dsa_alk.10 days = 2 } } }
+"""
+
+[[focus]]
+id = "dsa_alk_ships_through_prince_rupert"
+name = "Ships through Prince Rupert"
+desc = "The law that kept Canadian ships out of our ports was passed by a Congress that can no longer enforce it. Prince Rupert is a day closer than Seattle and has heard the news."
+icon = "GFX_goal_generic_construct_naval_dockyard"
+x = 22
+y = 1
+cost = 10
+requires = ["dsa_alk_everything_comes_from_seattle"]
+exclusive = ["dsa_alk_a_treaty_with_washington"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 15
+reward = """
+if = { limit = { has_idea = dsa_alk_seattles_icebox_spirit } remove_ideas = dsa_alk_seattles_icebox_spirit }
+add_ideas = dsa_alk_canadian_bottoms_spirit
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_alk_a_territorial_steamship_line"
+name = "A Territorial Steamship Line"
+desc = "Four old steamers, bought with gold, painted blue and named after mountains. One of them has already hit something named after a captain."
+icon = "GFX_goal_generic_construct_naval_dockyard"
+x = 21
+y = 2
+cost = 10
+requires_any = ["dsa_alk_a_treaty_with_washington", "dsa_alk_ships_through_prince_rupert"]
+filters = ["INTERNATIONAL_TRADE"]
+ai = 20
+reward = """
+if = { limit = { has_idea = dsa_alk_seattles_icebox_spirit } remove_ideas = dsa_alk_seattles_icebox_spirit }
+if = { limit = { has_idea = dsa_alk_canadian_bottoms_spirit } remove_ideas = dsa_alk_canadian_bottoms_spirit }
+add_ideas = dsa_alk_steamship_line_spirit
+add_equipment_to_stockpile = { type = convoy_1 amount = 10 }
+"""
+
+[[focus]]
+id = "dsa_alk_a_yard_at_ketchikan"
+name = "A Yard at Ketchikan"
+desc = "The town mends every fishing boat between Dixon Entrance and Icy Strait. It rains there most of the time, so nobody will notice the launchings."
+icon = "GFX_goal_generic_build_navy"
+x = 21
+y = 3
+cost = 10
+requires = ["dsa_alk_a_territorial_steamship_line"]
+filters = ["INDUSTRY", "NAVY_XP"]
+ai = 10
+reward = """
+463 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+"""
+
+[[focus]]
+id = "dsa_alk_abolish_the_traps"
+name = "Abolish the Traps"
+desc = "A fish trap belongs to a company in San Francisco, works all night and never asks for wages. The fishermen have been robbing them for years and would like to be able to stop."
+icon = "GFX_focus_PHI_rally_the_fisherfolk"
+x = 25
+y = 1
+cost = 10
+requires = ["dsa_alk_everything_comes_from_seattle"]
+available = """
+NOT = { has_idea = dsa_alk_development_authority_spirit }
+"""
+filters = ["INDUSTRY"]
+ai = 20
+reward = """
+if = { limit = { has_idea = dsa_alk_absentee_pack_spirit } remove_ideas = dsa_alk_absentee_pack_spirit }
+add_ideas = dsa_alk_open_streams_spirit
+add_stability = 0.05
+if = { limit = { country_exists = CAL } CAL = { add_opinion_modifier = { target = ROOT modifier = dsa_alk_took_the_canneries } } }
+custom_effect_tooltip = dsa_tt_alk_cannot_sail
+"""
+
+[[focus]]
+id = "dsa_alk_canneries_of_our_own"
+name = "Canneries of Our Own"
+desc = "The same salmon, in the same can, with our name on the label. San Francisco has written to say that the color red is theirs."
+icon = "GFX_goal_generic_construct_civ_factory"
+x = 25
+y = 2
+cost = 10
+requires = ["dsa_alk_abolish_the_traps"]
+filters = ["INDUSTRY"]
+ai = 15
+reward = """
+463 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+dsa_strengthen_farms = yes
+"""
+
+[[focus]]
+id = "dsa_alk_a_government_that_pays_in_gold"
+name = "A Government That Pays in Gold"
+desc = "There are a dozen kinds of money on the continent now, and most of them are only paper. We have a mountain behind the capitol with metal in it."
+icon = "GFX_focus_generic_expand_gold_mining"
+x = 28
+y = 1
+cost = 10
+requires = ["dsa_alk_everything_comes_from_seattle"]
+filters = ["INDUSTRY", "INTERNATIONAL_TRADE"]
+ai = 25
+reward = """
+add_ideas = dsa_alk_pays_in_gold_spirit
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_alk_the_dredges_of_fairbanks"
+name = "The Dredges of Fairbanks"
+desc = "Each one floats in a pond it digs in front of itself and fills in behind. It is the only thing in Alaska that has never had to wait for a boat."
+icon = "GFX_focus_generic_mineral_prospecting"
+x = 27
+y = 2
+cost = 10
+requires = ["dsa_alk_a_government_that_pays_in_gold"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+463 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+add_tech_bonus = { name = dsa_alk_dredges bonus = 0.5 uses = 1 category = excavation_tech }
+"""
+
+[[focus]]
+id = "dsa_alk_after_kennecott"
+name = "After Kennecott"
+desc = "The copper will be gone in a year or two. The hotel, the hospital and a railroad across a glacier will not, and somebody ought to think about it before the last train."
+icon = "GFX_focus_generic_railroad"
+x = 29
+y = 2
+cost = 10
+requires = ["dsa_alk_a_government_that_pays_in_gold"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+dsa_strengthen_works = yes
+add_stability = 0.03
+463 = { add_resource = { type = chromium amount = 2 } }
+"""
+
+# ================================================================== THE NORTH ROAD ====
+
+[[focus]]
+id = "dsa_alk_the_north_road"
+name = "The North Road"
+desc = "President Hoover's commission drew a highway from here to the States and then put it in a drawer. We have the drawer."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 34
+y = 0
+cost = 5
+filters = ["INDUSTRY"]
+ai = 25
+reward = """
+add_political_power = 25
+dsa_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_alk_letters_to_the_neighbors"
+name = "Letters to the Neighbors"
+desc = "A road south must go through somebody. We have written to Victoria and to Ottawa, and asked each not to mention it to the other."
+icon = "GFX_goal_generic_improve_relations"
+x = 33
+y = 1
+cost = 10
+requires = ["dsa_alk_the_north_road"]
+filters = ["INDUSTRY", "INTERNATIONAL_TRADE"]
+ai = 20
+reward = """
+custom_effect_tooltip = dsa_tt_alk_offer_north
+if = {
+	limit = { country_exists = BCL }
+	BCL = { country_event = { id = dsa_alk.6 days = 2 } }
+}
+else_if = {
+	limit = { country_exists = CAN }
+	CAN = { country_event = { id = dsa_alk.6 days = 2 } }
+}
+"""
+
+[[focus]]
+id = "dsa_alk_the_first_two_hundred_miles"
+name = "The First Two Hundred Miles"
+desc = "It begins at the Richardson Highway, crosses eleven rivers and ends at a stake with a hat on it. The hat is the surveyor's, and marks where he turned round."
+icon = "GFX_focus_generic_railroad"
+x = 33
+y = 2
+cost = 14
+requires = ["dsa_alk_letters_to_the_neighbors"]
+filters = ["INDUSTRY"]
+ai = 15
+reward = """
+463 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+add_ideas = dsa_alk_road_gangs_spirit
+"""
+
+[[focus]]
+id = "dsa_alk_open_to_traffic"
+name = "Open to Traffic"
+desc = "A truck left Fairbanks with mail and arrived in the south with mail. The driver has been asked for his autograph, and for his springs."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 33
+y = 3
+cost = 14
+requires = ["dsa_alk_the_first_two_hundred_miles"]
+available = """
+has_country_flag = dsa_alk_road_agreed
+"""
+filters = ["INDUSTRY"]
+ai = 25
+reward = """
+if = { limit = { has_idea = dsa_alk_road_gangs_spirit } remove_ideas = dsa_alk_road_gangs_spirit }
+add_ideas = dsa_alk_north_road_spirit
+463 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+"""
+
+[[focus]]
+id = "dsa_alk_a_chain_of_airfields"
+name = "A Chain of Airfields"
+desc = "Every hundred miles a windsock, a barrel of fuel and a man who is glad to see you."
+icon = "GFX_goal_generic_air_production"
+x = 35
+y = 1
+cost = 10
+requires = ["dsa_alk_the_north_road"]
+filters = ["AIR_XP"]
+ai = 18
+reward = """
+463 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+air_experience = 10
+"""
+
+[[focus]]
+id = "dsa_alk_the_bush_pilots"
+name = "The Bush Pilots"
+desc = "Noel Wien lands where there is no field and Bob Reeve lands where there is no ground. They have been asked to write down how. The page is short."
+icon = "GFX_goal_generic_air_fighter"
+x = 35
+y = 2
+cost = 10
+requires = ["dsa_alk_a_chain_of_airfields"]
+filters = ["AIR_XP"]
+ai = 10
+reward = """
+air_experience = 20
+add_tech_bonus = { name = dsa_alk_bush bonus = 0.5 uses = 1 category = air_equipment }
+"""
+
+[[focus]]
+id = "dsa_alk_school_of_the_cold"
+name = "School of the Cold"
+desc = "The university at Fairbanks opened with six students. It knows more than anyone about frozen ground, frozen engines and frozen students."
+icon = "GFX_goal_generic_scientific_exchange"
+x = 37
+y = 1
+cost = 10
+requires = ["dsa_alk_the_north_road"]
+filters = ["RESEARCH"]
+ai = 25
+reward = """
+add_research_slot = 1
+"""
+
+[[focus]]
+id = "dsa_alk_the_railroad_shops"
+name = "The Railroad Shops"
+desc = "The shops at Anchorage are the only place in Alaska where anything heavier than a sled is made. They have agreed to look at a drawing of a mortar."
+icon = "GFX_goal_generic_construct_mil_factory"
+x = 37
+y = 2
+cost = 10
+requires = ["dsa_alk_school_of_the_cold"]
+filters = ["INDUSTRY"]
+ai = 12
+reward = """
+463 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+"""
+
+# ================================================================== CITIZENS OF THE TERRITORY ====
+
+[[focus]]
+id = "dsa_alk_half_the_people"
+name = "Half the People"
+desc = "Nearly half of Alaska was here before Alaska was. By law it may vote if it reads English well enough, send its children to a school of their own, and sit upstairs at the pictures."
+icon = "GFX_goal_generic_political_pressure"
+x = 43
+y = 0
+cost = 5
+filters = ["INTERNAL_AFFAIRS"]
+ai = 25
+reward = """
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_alk_repeal_the_literacy_law"
+name = "Repeal the Literacy Law"
+desc = "The law of 1925 was aimed at William Paul's voters. He answered it with a piece of card to lay over the ballot. The law may now be retired, and the card has been framed."
+icon = "GFX_goal_support_democracy"
+x = 42
+y = 1
+cost = 10
+requires = ["dsa_alk_half_the_people"]
+exclusive = ["dsa_alk_the_signs_stay_up"]
+filters = ["INTERNAL_AFFAIRS", "MANPOWER"]
+ai = 30
+reward = """
+add_stability = 0.03
+add_manpower = 1000
+dsa_push_native_sovereignty = yes
+"""
+
+[[focus]]
+id = "dsa_alk_one_school"
+name = "One School"
+desc = "There were two school systems, one for children who led what the law called a civilized life. The children never could tell which they were leading."
+icon = "GFX_goal_generic_scientific_exchange"
+x = 41
+y = 2
+cost = 10
+requires = ["dsa_alk_repeal_the_literacy_law"]
+filters = ["INTERNAL_AFFAIRS"]
+ai = 20
+reward = """
+dsa_strengthen_relief = yes
+add_stability = 0.02
+add_political_power = -25
+"""
+
+[[focus]]
+id = "dsa_alk_the_wrangell_claim"
+name = "The Wrangell Claim"
+desc = "The Tlingit and Haida have asked who sold their forest. Nobody did, and we have looked. The streams and the villages go back, with rent for the years between."
+icon = "GFX_goal_generic_forceful_treaty"
+x = 43
+y = 2
+cost = 10
+requires = ["dsa_alk_repeal_the_literacy_law"]
+filters = ["INTERNAL_AFFAIRS"]
+ai = 18
+reward = """
+if = { limit = { NOT = { has_idea = dsa_treaties_kept_spirit } } add_ideas = dsa_treaties_kept_spirit }
+dsa_calm_native_sovereignty = yes
+add_political_power = -75
+"""
+
+[[focus]]
+id = "dsa_alk_equal_rights"
+name = "The Equal Rights Act"
+desc = "The signs come out of the windows. A shopkeeper in Douglas asked what he should put there instead, and it was suggested that he try goods."
+icon = "GFX_goal_generic_national_unity"
+x = 42
+y = 3
+cost = 10
+requires = ["dsa_alk_one_school"]
+filters = ["INTERNAL_AFFAIRS", "STABILITY"]
+ai = 25
+reward = """
+set_country_flag = dsa_alk_equal_rights
+add_ideas = dsa_alk_equal_rights_spirit
+add_stability = 0.05
+"""
+
+[[focus]]
+id = "dsa_alk_a_seat_for_every_village"
+name = "A Seat for Every Village"
+desc = "The capitol has heard Tlingit before, outside the door. It will now hear it from the floor, with Yup'ik, Inupiaq and Unangam Tunuu, and a tired interpreter."
+icon = "GFX_goal_generic_political_pressure"
+x = 42
+y = 4
+cost = 10
+requires = ["dsa_alk_equal_rights", "dsa_alk_the_wrangell_claim"]
+filters = ["INTERNAL_AFFAIRS", "MANPOWER"]
+ai = 20
+reward = """
+add_manpower = 2000
+dsa_strengthen_government = yes
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_alk_the_signs_stay_up"
+name = "The Signs Stay Up"
+desc = "The town councils have asked that nothing be changed. The people who were not asked have started buying their coffee, their nets and their passage somewhere else."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 45
+y = 1
+cost = 10
+requires = ["dsa_alk_half_the_people"]
+exclusive = ["dsa_alk_repeal_the_literacy_law"]
+filters = ["INTERNAL_AFFAIRS"]
+ai_raw = """
+base = 1
+modifier = { factor = 5 has_idea = dsa_alk_development_authority_spirit }
+"""
+reward = """
+add_ideas = dsa_alk_signs_stay_up_spirit
+custom_effect_tooltip = dsa_tt_alk_lasting
+custom_effect_tooltip = dsa_tt_alk_one_school_choice
+dsa_push_native_sovereignty = yes
+add_stability = -0.05
+every_other_country = { limit = { has_government = democratic dsa_is_state_nation = yes } add_opinion_modifier = { target = ROOT modifier = dsa_alk_signs_in_the_windows } }
+country_event = { id = dsa_alk.5 days = 60 }
+"""
+
+# ================================================================== GUARD THE NORTHERN GATE ====
+
+[[focus]]
+id = "dsa_alk_two_companies_at_chilkoot"
+name = "Two Companies at Chilkoot"
+desc = "The whole army is at Haines, where it can see every ship that comes up the canal and catch none of them."
+icon = "GFX_goal_generic_position_armies"
+x = 50
+y = 0
+cost = 5
+filters = ["ARMY_XP"]
+ai = 25
+reward = """
+army_experience = 5
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_alk_the_territorial_guard"
+name = "The Territorial Guard"
+desc = "A rifle, an armband and a stretch of beach the guardsman has hunted since he was nine. The Guard costs very little, and sees everything."
+icon = "GFX_goal_generic_military_sphere"
+x = 49
+y = 1
+cost = 10
+requires = ["dsa_alk_two_companies_at_chilkoot"]
+available = """
+has_completed_focus = dsa_alk_repeal_the_literacy_law
+NOT = { has_idea = dsa_alk_signs_stay_up_spirit }
+"""
+filters = ["MANPOWER", "ARMY_XP"]
+ai = 30
+reward = """
+add_ideas = dsa_alk_territorial_guard_spirit
+army_experience = 10
+add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 1000 }
+"""
+
+[[focus]]
+id = "dsa_alk_scouts_of_the_north"
+name = "Scouts of the North"
+desc = "Trappers, fishermen and one professor. They live off the country, and the country has started to complain."
+icon = "GFX_focus_generic_winter_warfare"
+x = 49
+y = 2
+cost = 10
+requires = ["dsa_alk_the_territorial_guard"]
+filters = ["ARMY_XP"]
+ai = 15
+reward = """
+army_experience = 15
+add_tech_bonus = { name = dsa_alk_scouts bonus = 1 uses = 1 category = mountaineers_tech }
+add_ideas = dsa_alk_scouts_spirit
+"""
+
+[[focus]]
+id = "dsa_alk_hired_regulars"
+name = "Hired Regulars"
+desc = "There are soldiers all over the continent whose paymaster has gone. We can pay in gold, and warn them about February."
+icon = "GFX_goal_generic_small_arms"
+x = 51
+y = 1
+cost = 10
+requires = ["dsa_alk_two_companies_at_chilkoot"]
+filters = ["MANPOWER", "ARMY_XP"]
+ai = 12
+reward = """
+add_manpower = 1500
+add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 1000 }
+add_political_power = -50
+"""
+
+[[focus]]
+id = "dsa_alk_seaplanes_at_sitka"
+name = "Seaplanes at Sitka"
+desc = "An island in the harbor, two hangars and a slipway. The eagles have been informed."
+icon = "GFX_goal_generic_air_naval_bomber"
+x = 51
+y = 2
+cost = 10
+requires_any = ["dsa_alk_the_territorial_guard", "dsa_alk_hired_regulars"]
+filters = ["AIR_XP", "NAVY_XP"]
+ai = 14
+reward = """
+463 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+add_tech_bonus = { name = dsa_alk_seaplanes bonus = 0.5 uses = 1 category = naval_air }
+"""
+
+[[focus]]
+id = "dsa_alk_kodiak_and_dutch_harbor"
+name = "Kodiak and Dutch Harbor"
+desc = "Between Seattle and Yokohama there is one good harbor with nobody in it. Seventeen people live there, and they are quite clear that they are somebody."
+icon = "GFX_goal_generic_fortify_city"
+x = 50
+y = 3
+cost = 10
+requires = ["dsa_alk_seaplanes_at_sitka"]
+filters = ["NAVY_XP"]
+ai = 14
+reward = """
+463 = { add_building_construction = { type = radar_station level = 1 instant_build = yes } }
+463 = { add_building_construction = { type = anti_air_building level = 2 instant_build = yes } }
+navy_experience = 10
+"""
+
+[[focus]]
+id = "dsa_alk_the_last_island"
+name = "The Last Island"
+desc = "Attu has one village, one church and a schoolteacher with a radio. It lies nearer to Japan than to Juneau. We will ask the village what it wants before we ask what it is worth."
+icon = "GFX_focus_generic_western_pacific"
+x = 50
+y = 4
+cost = 10
+requires = ["dsa_alk_kodiak_and_dutch_harbor"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = """
+650 = { add_building_construction = { type = air_base level = 1 instant_build = yes } }
+army_experience = 10
+add_war_support = 0.05
+"""
+
+[[focus]]
+id = "dsa_alk_whoever_holds_alaska"
+name = "Whoever Holds Alaska"
+desc = "General Mitchell told Congress that whoever holds Alaska will hold the world. We hold Alaska, and are still waiting to hear about the rest."
+icon = "GFX_goal_generic_military_deal"
+x = 53
+y = 3
+cost = 10
+requires = ["dsa_alk_seaplanes_at_sitka"]
+filters = ["WAR_SUPPORT"]
+ai = 8
+reward = """
+add_war_support = 0.05
+dsa_strengthen_standing = yes
+add_political_power = 50
+"""
+

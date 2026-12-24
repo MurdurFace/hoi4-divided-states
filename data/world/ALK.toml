@@ -1,0 +1,147 @@
+# Alaska: what is owned elsewhere, and the events that arrive with the calendar (tools/pacific.py). Design:
+# docs/design/ALK_tree.md; facts: docs/research/us/ALK.md sections 3, 6 and 10.
+
+[[startup]]
+effect = """
+ALK = { country_event = { id = dsa_alk.1 days = 12 } }
+"""
+
+[[monthly]]
+tag = "ALK"
+effect = """
+if = {
+	limit = { date > 1938.11.20 NOT = { has_country_flag = dsa_alk_refuge_asked } country_exists = GER }
+	set_country_flag = dsa_alk_refuge_asked
+	country_event = { id = dsa_alk.2 days = 5 }
+}
+if = {
+	limit = { date > 1940.3.1 has_country_flag = dsa_alk_refuge NOT = { has_country_flag = dsa_alk_second_boat } }
+	set_country_flag = dsa_alk_second_boat
+	country_event = { id = dsa_alk.3 days = 5 }
+}
+"""
+
+[[category]]
+id = "dsa_alk_foreign_owned_category"
+tag = "ALK"
+name = "Foreign-Owned Alaska"
+icon = "generic_economy"
+desc = "The ships belong to Seattle, the canneries to San Francisco and the big mines to shareholders whom nobody here has met. Each can be left alone, taxed, or taken over. Taxes make enemies slowly, and taking makes them at once."
+
+[[decision]]
+category = "dsa_alk_foreign_owned_category"
+id = "dsa_alk_tax_the_canneries"
+name = "Tax the Pack"
+desc = "A cent a can. The canners reply that it will ruin them, in a letter that cost more than a cent."
+icon = "generic_industry"
+cost = 35
+once = true
+visible = """
+has_completed_focus = dsa_alk_everything_comes_from_seattle
+NOT = { has_country_flag = dsa_alk_pack_dealt_with }
+"""
+effect = """
+set_country_flag = dsa_alk_pack_dealt_with
+add_stability = -0.02
+add_timed_idea = { idea = dsa_alk_levy_spirit days = 730 }
+"""
+ai = """
+base = 5
+"""
+
+[[decision]]
+category = "dsa_alk_foreign_owned_category"
+id = "dsa_alk_take_the_canneries"
+name = "Take Over the Canneries"
+desc = "Change the locks in October, when the owners have gone south and the watchman is asleep. San Francisco will object in the spring."
+icon = "generic_industry"
+cost = 100
+once = true
+visible = """
+has_completed_focus = dsa_alk_everything_comes_from_seattle
+NOT = { has_country_flag = dsa_alk_pack_dealt_with }
+NOT = { has_idea = dsa_alk_development_authority_spirit }
+"""
+effect = """
+set_country_flag = dsa_alk_pack_dealt_with
+add_stability = -0.03
+if = { limit = { has_idea = dsa_alk_absentee_pack_spirit } remove_ideas = dsa_alk_absentee_pack_spirit }
+463 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+if = { limit = { country_exists = CAL } CAL = { add_opinion_modifier = { target = ROOT modifier = dsa_alk_took_the_canneries } } }
+if = { limit = { country_exists = WSH } WSH = { add_opinion_modifier = { target = ROOT modifier = dsa_alk_took_the_canneries } } }
+"""
+ai = """
+base = 1
+modifier = { factor = 5 has_government = communism }
+"""
+
+[[decision]]
+category = "dsa_alk_foreign_owned_category"
+id = "dsa_alk_tax_the_mines"
+name = "Tax the Mines"
+desc = "The Alaska Juneau mill runs day and night in plain hearing of the legislature, which has begun to count the tons."
+icon = "generic_fundraising"
+cost = 35
+once = true
+visible = """
+has_completed_focus = dsa_alk_everything_comes_from_seattle
+NOT = { has_country_flag = dsa_alk_mines_dealt_with }
+"""
+available = """
+NOT = { has_idea = dsa_alk_levy_spirit }
+"""
+effect = """
+set_country_flag = dsa_alk_mines_dealt_with
+add_stability = -0.02
+add_timed_idea = { idea = dsa_alk_levy_spirit days = 730 }
+"""
+ai = """
+base = 4
+"""
+
+[[decision]]
+category = "dsa_alk_foreign_owned_category"
+id = "dsa_alk_take_the_mines"
+name = "Take Over the Mines"
+desc = "The gold is ours if we can keep the pumps running. The engineers will stay for wages, and the shareholders for compensation."
+icon = "generic_fundraising"
+cost = 120
+once = true
+visible = """
+has_completed_focus = dsa_alk_everything_comes_from_seattle
+NOT = { has_country_flag = dsa_alk_mines_dealt_with }
+NOT = { has_idea = dsa_alk_development_authority_spirit }
+"""
+effect = """
+set_country_flag = dsa_alk_mines_dealt_with
+add_stability = -0.05
+add_ideas = dsa_alk_public_mines_spirit
+if = { limit = { country_exists = CAL } CAL = { add_opinion_modifier = { target = ROOT modifier = dsa_alk_took_the_canneries } } }
+"""
+ai = """
+base = 1
+modifier = { factor = 5 has_government = communism }
+"""
+
+[[decision]]
+category = "dsa_alk_foreign_owned_category"
+id = "dsa_alk_charter_the_steamers"
+name = "Charter the Idle Steamers"
+desc = "Three old ships are laid up in Lake Union for want of cargo. Their owners will let them go to a country that pays in metal, and will not ask what for."
+icon = "generic_naval"
+cost = 50
+once = true
+visible = """
+has_completed_focus = dsa_alk_everything_comes_from_seattle
+"""
+available = """
+country_exists = WSH
+NOT = { has_war_with = WSH }
+"""
+effect = """
+add_equipment_to_stockpile = { type = convoy_1 amount = 10 }
+add_political_power = -10
+"""
+ai = """
+base = 5
+"""

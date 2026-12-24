@@ -1,0 +1,173 @@
+# Guam's events. Facts: docs/research/us/GUM.md; the proposals are in its section 10. Fired by data/world/GUM.toml.
+# The Japanese note is a threat and is written as one: accepting it brings no bonus.
+
+namespace = "dsa_gum"
+
+[[event]]
+n = 1
+title = "No Pay Ship"
+desc = "The pay ship is nine days late, and Washington has replied that it is aware. The Insular Force, the island's own sailors, have always been paid half of what a Navy man gets for the same work.\\n\\nThe paymaster proposes scrip. He asks whether he should print it in two sizes, as before."
+picture = "GFX_report_event_merchant_ship_01"
+
+[[event.option]]
+name = "Print one size. Same work, same pay."
+ai_chance = 60
+effect = """
+add_political_power = -25
+add_stability = 0.05
+add_popularity = { ideology = democratic popularity = 0.05 }
+"""
+
+[[event.option]]
+name = "Two sizes. That is the regulation."
+ai_chance = 40
+effect = """
+add_political_power = 15
+add_stability = -0.03
+"""
+
+[[event]]
+n = 2
+title = "The Congress Will Not Adjourn"
+desc = "The Guam Congress meets to advise the governor, and the governor thanks it. This time Mr. Bordallo did not move to adjourn. He asked by whose authority the island is governed, since the Navy Department has not answered a letter all year.\\n\\nCaptain Alexander looked for the regulation. It says to refer the matter to Washington."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Hand over the seal, and stay on as harbormaster."
+ai_chance = 55
+effect = """
+if = { limit = { has_idea = dsa_gum_captains_island_spirit } remove_ideas = dsa_gum_captains_island_spirit }
+if = { limit = { has_idea = dsa_gum_nationals_spirit } remove_ideas = dsa_gum_nationals_spirit }
+add_ideas = dsa_gum_congress_spirit
+set_politics = { ruling_party = democratic elections_allowed = yes }
+add_popularity = { ideology = democratic popularity = 0.2 }
+"""
+
+[[event.option]]
+name = "Dismiss them. An island needs a captain."
+ai_chance = 45
+effect = """
+add_stability = -0.05
+add_political_power = 50
+set_country_flag = dsa_gum_congress_dismissed
+"""
+
+[[event]]
+n = 3
+title = "The Clipper Lands at Sumay"
+desc = "A flying boat has come down in Apra Harbor with paying passengers. They had crossed the Pacific in a few days and wished to know what there was to see.\\n\\nThe village of Sumay showed them the church, the cable station and the bill."
+picture = "GFX_report_event_generic_bombers"
+
+[[event.option]]
+name = "Build a second jetty."
+ai_chance = 1
+effect = """
+add_political_power = 15
+air_experience = 5
+add_stability = 0.02
+"""
+
+[[event]]
+n = 4
+title = "Two Delegates Take Ship"
+desc = "B. J. Bordallo and F. B. Leon Guerrero are going to ask somebody to recognize us. The fare was raised by collection in every village, and Mr. Leon Guerrero sold some family land to make up the rest.\\n\\nThey had meant to go to Washington. The purser has asked where they would like to go instead."
+picture = "GFX_report_event_merchant_ship_01"
+
+[[event.option]]
+name = "Honolulu. They know what it is to be a harbor."
+ai_chance = 50
+effect = """
+add_political_power = 25
+if = { limit = { country_exists = HAW } HAW = { add_opinion_modifier = { target = ROOT modifier = dsa_gum_grateful } } }
+add_popularity = { ideology = democratic popularity = 0.05 }
+"""
+
+[[event.option]]
+name = "Manila. They know what it is to be a colony."
+ai_chance = 50
+effect = """
+add_political_power = 25
+if = { limit = { country_exists = PHI } PHI = { add_opinion_modifier = { target = ROOT modifier = dsa_gum_grateful } } }
+add_popularity = { ideology = democratic popularity = 0.05 }
+"""
+
+[[event]]
+n = 5
+title = "The Island in the Way"
+desc = "Guam lies in the middle of our mandated islands like a stone in a shoe. The Americans who held it are gone, and a naval captain with a few Marines is not a fleet.\\n\\nThe Naval Staff has drafted a note offering him our protection. It is a short note. The cruiser that will deliver it is longer."
+picture = "GFX_report_event_generic_naval_treaty"
+
+[[event.option]]
+name = "Send the cruiser."
+ai_chance = 40
+effect = """
+add_political_power = -25
+GUM = { country_event = { id = dsa_gum.6 days = 5 } }
+"""
+
+[[event.option]]
+name = "Leave it. A stone can wait."
+ai_chance = 60
+effect = """
+add_political_power = 10
+"""
+
+[[event]]
+n = 6
+title = "Ships off Orote Point"
+desc = "A Japanese cruiser is lying outside the reef. Its captain has sent in a note, two boxes of oranges and a deadline.\\n\\nThe note offers protection. Our people have cousins on Saipan, twenty years under the same protection, and know what the word covers: whose language is taught, whose land is needed, who does the digging."
+picture = "GFX_report_event_generic_naval_treaty"
+
+[[event.option]]
+name = "Return the oranges."
+ai_chance = 85
+effect = """
+add_war_support = 0.10
+add_stability = 0.05
+FROM = { create_wargoal = { type = annex_everything target = ROOT expire = 730 } }
+"""
+
+[[event.option]]
+name = "Take down the flag. There are twenty thousand of us."
+ai_chance = 15
+effect = """
+add_stability = -0.20
+add_war_support = -0.20
+custom_effect_tooltip = dsa_tt_gum_under_japan
+FROM = { country_event = { id = dsa_gum.7 days = 2 } }
+"""
+
+[[event]]
+n = 7
+title = "Guam Accepts"
+desc = "The captain on Guam has accepted our protection. He asked that the schools be left alone. The request has been filed."
+picture = "GFX_report_event_generic_naval_treaty"
+
+[[event.option]]
+name = "Raise the flag."
+ai_chance = 1
+effect = """
+puppet = FROM
+"""
+
+[[event]]
+n = 8
+title = "A Letter from Guam"
+desc = "The government of Guam asks for our protection. It has a good harbor, no guns, and Japanese islands on every side. It does not claim to be a bargain.\\n\\nThe letter came by way of the cargo ship Gold Star, whose radio room hears a good deal of Japanese traffic, and offers to share it."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Give them our word."
+ai_chance = 50
+effect = """
+add_political_power = -25
+give_guarantee = FROM
+FROM = { set_country_flag = dsa_gum_protected add_opinion_modifier = { target = ROOT modifier = dsa_gum_grateful } }
+"""
+
+[[event.option]]
+name = "Send our best wishes."
+ai_chance = 50
+effect = """
+add_political_power = 5
+"""

@@ -1,0 +1,191 @@
+# American Samoa's events. Facts: docs/research/us/SAM.md; the proposals are in its section 10. Fired by
+# data/world/SAM.toml. The record is of deportation, dismissal and imprisonment, not killing, and none is invented here.
+
+namespace = "dsa_sam"
+
+[[event]]
+n = 1
+title = "No Ship at the Wharf"
+desc = "Captain Dowling was to be relieved on the fifteenth of January. The band turned out, the trunk was carried down, and no ship came.\\n\\nFor three years the Eastern District has asked that no law be made unless the Fono has agreed to it. Two governors told it that only Congress could decide such a thing. Tuiasosopo Mariota has called again. He mentioned, politely, that there is no Congress."
+picture = "GFX_report_event_merchant_ship_01"
+
+[[event.option]]
+name = "Then the Fono decides. Carry the trunk back up."
+ai_chance = 55
+effect = """
+if = { limit = { has_idea = dsa_sam_relief_ship_spirit } remove_ideas = dsa_sam_relief_ship_spirit }
+add_ideas = dsa_sam_fono_spirit
+set_politics = { ruling_party = democratic elections_allowed = yes }
+add_popularity = { ideology = democratic popularity = 0.2 }
+"""
+
+[[event.option]]
+name = "The captain stays until he is relieved."
+ai_chance = 45
+effect = """
+add_political_power = 50
+add_stability = -0.05
+set_country_flag = dsa_sam_captain_stays
+"""
+
+[[event]]
+n = 2
+title = "A Fono Opens in Apia"
+desc = "Across the water in Western Samoa an elected Fono has opened. In 1929 the police there fired on the Mau, and killed Tupua Tamasese Lealofi. Now Olaf Nelson has come home from exile, and the new government in Wellington has sent its greetings.\\n\\nEverybody here has a cousin who was in the crowd, both times."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Send a fine mat, and a delegation."
+ai_chance = 70
+effect = """
+add_political_power = -15
+add_popularity = { ideology = democratic popularity = 0.05 }
+add_stability = 0.03
+if = { limit = { country_exists = NZL } NZL = { add_opinion_modifier = { target = ROOT modifier = dsa_sam_grateful } } }
+"""
+
+[[event.option]]
+name = "It is New Zealand's affair."
+ai_chance = 30
+effect = """
+add_stability = -0.03
+add_political_power = 15
+"""
+
+[[event]]
+n = 3
+title = "A Flying Boat in the Harbor"
+desc = "A Pan American Clipper has come down in Pago Pago Bay on its way to Auckland. The harbor is long, deep and shut in by mountains, which is perfect for ships. The pilot, Captain Musick, described it differently."
+picture = "GFX_report_event_generic_bombers"
+
+[[event.option]]
+name = "Sell them fuel, and lay a mooring."
+ai_chance = 1
+effect = """
+air_experience = 5
+add_political_power = 15
+set_country_flag = dsa_sam_clipper
+"""
+
+[[event]]
+n = 4
+title = "The Hurricane"
+desc = "A film company wishes to photograph the island. The picture is about a storm in the South Seas, and they have brought a good deal of their own weather.\\n\\nThey need some hundreds of people to run about, and propose to pay them in goods."
+picture = "GFX_report_event_generic_dancing"
+
+[[event.option]]
+name = "In money, please, like the other actors."
+ai_chance = 60
+effect = """
+add_stability = 0.02
+add_political_power = 10
+"""
+
+[[event.option]]
+name = "Goods will do."
+ai_chance = 40
+effect = """
+add_political_power = 25
+add_stability = -0.01
+"""
+
+[[event]]
+n = 5
+title = "The Clipper Is Lost"
+desc = "The Samoan Clipper took off this morning and exploded in the air not far from the harbor. Captain Musick and six men were aboard.\\n\\nThe boats have been out all day. They found some of the cargo."
+picture = "GFX_report_event_generic_funeral"
+
+[[event.option]]
+name = "Bring in what can be found, and ring the bell."
+ai_chance = 1
+effect = """
+add_stability = -0.01
+add_political_power = 5
+"""
+
+[[event]]
+n = 6
+title = "Ripley at the Dock"
+desc = "Samuel Ripley came down the gangway this morning. The last time he tried, in 1921, a guard was waiting to stop him. A guard was waiting today as well, and presented arms.\\n\\nHe said that he had prepared some questions."
+picture = "GFX_report_event_generic_handshake"
+
+[[event.option]]
+name = "Give him a chair, and somebody to write down the answers."
+ai_chance = 1
+effect = """
+add_political_power = 25
+add_manpower = 200
+"""
+
+[[event]]
+n = 8
+title = "A Letter from Pago Pago"
+desc = "The government at Pago Pago asks for our protection. It offers the best harbor between Honolulu and Auckland, a hundred guardsmen, and a request to be left to govern itself, which it has underlined."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Give them our word, underlining included."
+ai_chance = 55
+effect = """
+add_political_power = -25
+give_guarantee = FROM
+FROM = { set_country_flag = dsa_sam_protected add_opinion_modifier = { target = ROOT modifier = dsa_sam_grateful } }
+"""
+
+[[event.option]]
+name = "Decline, with thanks for the letter."
+ai_chance = 45
+effect = """
+add_political_power = 5
+"""
+
+[[event]]
+n = 9
+title = "One Samoa?"
+desc = "The Fono at Pago Pago has written about the line that was drawn through Samoa in 1899. It does not make a claim. It asks whether the people in Apia might be asked.\\n\\nThe Mau has asked us for something like it since before this government was elected."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Ask them. Then let them go."
+ai_chance = 25
+effect = """
+add_political_power = 50
+add_stability = 0.02
+FROM = { transfer_state = 726 add_stability = 0.10 }
+FROM = { country_event = { id = dsa_sam.10 days = 2 } }
+"""
+
+[[event.option]]
+name = "Not while the world is as it is."
+ai_chance = 75
+effect = """
+add_political_power = 10
+FROM = { country_event = { id = dsa_sam.11 days = 2 } }
+"""
+
+[[event]]
+n = 10
+title = "The Line Is Gone"
+desc = "They were asked, and they said yes. Boats have been crossing from Apia since before dawn, most of them carrying aunts."
+picture = "GFX_report_event_generic_dancing"
+
+[[event.option]]
+name = "One Samoa."
+ai_chance = 1
+effect = """
+add_political_power = 100
+add_popularity = { ideology = democratic popularity = 0.10 }
+"""
+
+[[event]]
+n = 11
+title = "Not Yet"
+desc = "Wellington has answered. It was a kind letter, and it said no."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Keep a copy. We shall need the wording."
+ai_chance = 1
+effect = """
+add_political_power = 25
+"""

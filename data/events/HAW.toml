@@ -1,0 +1,972 @@
+# Hawaii's events (docs/design/HAW_tree.md). Facts: docs/research/us/HAW.md and HAW_land.md. Fired by the monthly count
+# (data/world/HAW.toml), the warnings (data/islands/HAW.toml) and the focus tree (data/focus/HAW.toml).
+# Portrayal (docs/lore.md): nothing here rewards expulsion, and events 50 to 55 say what it does to people.
+
+namespace = "dsa_haw"
+
+[[event]]
+n = 1
+title = "The Last Cable"
+desc = "The last cable from Washington asked for the quarterly returns. Governor Judd sent them, and asked who would be paying the garrison. There has been no other cable.\\n\\nHe was appointed by a President whose orders now stop at the Potomac. The sugar is sold to a market that has become a dozen foreign countries. The division at Schofield Barracks is owed for December. The islands grow about a third of what they eat. A few ships still come, for cash. The sheds on the Honolulu waterfront and the Army's stores can make up the rest for perhaps a year, if everybody is careful, and the Matson office does not expect everybody to be careful.\\n\\nA clerk in the harbormaster's office, whose wife had asked him how things stood, worked it out on the back of a manifest and then burned the manifest."
+picture = "GFX_report_event_merchant_ship_01"
+
+[[event.option]]
+name = "Count the stores. Then count them again."
+ai_chance = 1
+effect = """
+custom_effect_tooltip = dsa_tt_haw_the_stockpile
+custom_effect_tooltip = dsa_tt_haw_the_interests
+"""
+
+[[event]]
+n = 2
+title = "The Lava Stops"
+desc = "The lava from Mauna Loa has stopped short of Hilo. On 27 December Army bombers dropped their bombs on the flow, on a plan drawn up by a lieutenant colonel named Patton, and six days later it stopped.\\n\\nThe Army considers the connection obvious. Hilo is grateful and has said so in a resolution. Several older women who had gone up the mountain to speak to Pele were not consulted by the Army, and consider the connection obvious too."
+picture = "GFX_report_event_generic_military_parade"
+
+[[event.option]]
+name = "Thank the Army."
+ai_chance = 50
+effect = """
+dsa_haw_trust_garrison_up_5 = yes
+"""
+
+[[event.option]]
+name = "Thank everybody, Pele included."
+ai_chance = 50
+effect = """
+dsa_haw_trust_crown_up_5 = yes
+add_stability = 0.02
+"""
+
+[[event]]
+n = 3
+title = "The Quartermaster's Count"
+desc = "Half the stockpile is gone. The quartermaster at Fort Shafter sent the figure to the governor in a sealed envelope, and by evening the price of rice had doubled in Chinatown.\\n\\nEach of the five interests has called to explain that this is what it has been saying all along. They were not saying the same thing."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Publish the figure. People can count."
+ai_chance = 50
+effect = """
+add_stability = -0.02
+dsa_haw_trust_unions_up_5 = yes
+dsa_haw_trust_crown_up_3 = yes
+"""
+
+[[event.option]]
+name = "Seal the next one better."
+ai_chance = 50
+effect = """
+add_political_power = 15
+dsa_haw_trust_unions_down_5 = yes
+"""
+
+[[event]]
+n = 4
+title = "The Sheds Are Swept"
+desc = "This morning the men at Pier 11 swept out the last of the sheds. They kept the sweepings.\\n\\nFrom today the islands eat what they grow and what the ships bring, and the two do not add up. The governor's cook has been asked not to throw anything away where it can be seen."
+picture = "GFX_report_event_generic_calm_farmers"
+
+[[event.option]]
+name = "Everybody will be asked to eat less."
+ai_chance = 1
+effect = """
+add_stability = -0.02
+"""
+
+[[event]]
+n = 5
+title = "The Committee of Safety"
+desc = "There was a Committee of Safety in 1893. It was made up of businessmen, it met for three days, and at the end of the third there was no more kingdom.\\n\\nThe new committee has borrowed the name, the office and one of the pens. It holds the mills on Maui and Kauai and some hundreds of hired rifles, and it has cabled the Coast for help. Its terms are that the government should become the committee. It would like an answer by the close of business."
+picture = "GFX_report_event_generic_riot"
+
+[[event.option]]
+name = "Let them have the palace. They have the bank already."
+ai_chance = 20
+effect = """
+dsa_haw_government_of_sugar = yes
+add_stability = -0.05
+add_political_power = -50
+"""
+
+[[event.option]]
+name = "Pay what it costs to be believed."
+trigger = """
+has_political_power > 99
+"""
+ai_chance = 45
+effect = """
+add_political_power = -100
+dsa_haw_trust_sugar_up_20 = yes
+dsa_haw_power_sugar_up_5 = yes
+"""
+
+[[event.option]]
+name = "No. This happened once."
+trigger = """
+owns_state = 1245 owns_state = 1246
+"""
+ai_chance = 35
+effect = """
+dsa_haw_rising_of_sugar = yes
+"""
+
+[[event.option]]
+name = "Refuse, and bolt the doors."
+trigger = """
+NOT = { AND = { owns_state = 1245 owns_state = 1246 } }
+"""
+ai_chance = 30
+effect = """
+add_stability = -0.15
+add_political_power = -50
+dsa_haw_trust_sugar_up_10 = yes
+"""
+
+[[event]]
+n = 6
+title = "Lights at Schofield"
+desc = "A little after four in the morning the lights went on in every barracks at Schofield. By five there were trucks on the Pearl City road. An aide in pressed khaki has come to the palace to say that the Department is assuming responsibility for order, food and the press, for as long as necessary.\\n\\nHe was asked how long that was. He said that he had not been given that page."
+picture = "GFX_report_event_generic_military_parade"
+
+[[event.option]]
+name = "Stand aside, and ask for a receipt."
+ai_chance = 35
+effect = """
+dsa_haw_government_of_garrison = yes
+add_stability = -0.05
+add_political_power = -50
+"""
+
+[[event.option]]
+name = "Pay what it costs to be believed."
+trigger = """
+has_political_power > 99
+"""
+ai_chance = 45
+effect = """
+add_political_power = -100
+dsa_haw_trust_garrison_up_20 = yes
+dsa_haw_power_garrison_up_5 = yes
+"""
+
+[[event.option]]
+name = "Move the government to Hilo and fight."
+trigger = """
+owns_state = 1244
+"""
+ai_chance = 20
+effect = """
+dsa_haw_rising_of_garrison = yes
+"""
+
+[[event.option]]
+name = "Refuse, and bolt the doors."
+trigger = """
+NOT = { AND = { owns_state = 1244 } }
+"""
+ai_chance = 30
+effect = """
+add_stability = -0.15
+add_political_power = -50
+dsa_haw_trust_garrison_up_10 = yes
+"""
+
+[[event]]
+n = 7
+title = "The Whistle Does Not Blow"
+desc = "No whistle has blown on the Hamakua coast this morning. The strikers hold the Hilo docks, the railway and the police station, where they have released two drunks and kept the sergeant on, since he knows where everything is.\\n\\nTheir committee has eleven members and seven languages. It says that it did not want the government, but that somebody will have to do it."
+picture = "GFX_report_event_generic_riot"
+
+[[event.option]]
+name = "Let them try governing."
+ai_chance = 20
+effect = """
+dsa_haw_government_of_unions = yes
+add_stability = -0.05
+add_political_power = -50
+"""
+
+[[event.option]]
+name = "Pay what it costs to be believed."
+trigger = """
+has_political_power > 99
+"""
+ai_chance = 50
+effect = """
+add_political_power = -100
+dsa_haw_trust_unions_up_20 = yes
+dsa_haw_power_unions_up_5 = yes
+"""
+
+[[event.option]]
+name = "Clear the docks."
+trigger = """
+owns_state = 1244
+"""
+ai_chance = 30
+effect = """
+dsa_haw_rising_of_unions = yes
+"""
+
+[[event.option]]
+name = "Refuse, and bolt the doors."
+trigger = """
+NOT = { AND = { owns_state = 1244 } }
+"""
+ai_chance = 30
+effect = """
+add_stability = -0.15
+add_political_power = -50
+dsa_haw_trust_unions_up_10 = yes
+"""
+
+[[event]]
+n = 8
+title = "The Last Payday"
+desc = "There is nothing left at Schofield to pay the men with, and nothing much to feed them. No order was given. A company of the 27th Infantry was found one morning to consist of a captain and a dog.\\n\\nThe rest were on the roads, looking for work or for a ship. The strongest army in the Pacific is about to become fifteen thousand unemployed men, and it would be as well to decide what kind."
+picture = "GFX_report_event_generic_military_parade"
+
+[[event.option]]
+name = "Take them into the Guard."
+ai_chance = 45
+effect = """
+set_country_flag = dsa_haw_garrison_settled
+add_manpower = 1500
+add_political_power = -50
+dsa_haw_trust_garrison_up_15 = yes
+dsa_haw_power_garrison_down_20 = yes
+"""
+
+[[event.option]]
+name = "Find them berths home."
+ai_chance = 25
+effect = """
+set_country_flag = dsa_haw_garrison_gone
+add_political_power = -25
+add_war_support = -0.05
+add_to_variable = { var = dsa_haw_need value = -4 }
+custom_effect_tooltip = dsa_tt_haw_passage_home
+dsa_haw_power_garrison_down_50 = yes
+dsa_haw_trust_statehood_up_5 = yes
+"""
+
+[[event.option]]
+name = "Give them seed and a few acres."
+ai_chance = 30
+effect = """
+set_country_flag = dsa_haw_garrison_gone
+dsa_haw_power_garrison_down_50 = yes
+dsa_haw_fields_up_6 = yes
+dsa_haw_trust_garrison_up_10 = yes
+dsa_haw_trust_crown_down_8 = yes
+"""
+
+[[event]]
+n = 9
+title = "The Garrison Unpacks"
+desc = "The men at Schofield have been paid, the stores hold, and nobody has asked for a while when the transports are coming. A sergeant of the 19th has married in Wahiawa. The post exchange has started stocking poi.\\n\\nThe general commanding would like to know what flag he should salute. He asks it as a practical question."
+picture = "GFX_report_event_generic_military_parade"
+
+[[event.option]]
+name = "Ours."
+ai_chance = 1
+effect = """
+set_country_flag = dsa_haw_garrison_settled
+dsa_haw_trust_garrison_up_10 = yes
+dsa_haw_power_garrison_down_10 = yes
+add_stability = 0.05
+army_experience = 15
+"""
+
+[[event]]
+n = 10
+title = "The First Full Harvest"
+desc = "The harvest is in, and for the first time in living memory nobody needs to know what day the ship arrives. A Matson steamer came round Diamond Head on Thursday and the crowd on the wharf was there for the band.\\n\\nThe clerk in the harbormaster's office did the sum again, on a new manifest. He took this one home and had it framed."
+picture = "GFX_report_event_generic_calm_farmers"
+
+[[event.option]]
+name = "Let everyone eat."
+ai_chance = 1
+effect = """
+add_ideas = dsa_haw_self_sufficient_spirit
+add_political_power = 100
+dsa_haw_trust_crown_up_5 = yes
+dsa_haw_trust_unions_up_5 = yes
+dsa_haw_trust_statehood_up_5 = yes
+"""
+
+[[event]]
+n = 12
+title = "The Officials Resign"
+desc = "The statehood men do not have rifles. They have the courts, the schools, the customs house and the water board, and at noon today they resigned from all of them.\\n\\nThey have hired a hall and are drafting a constitution in it. By the evening the water board had been asked, privately, whether somebody could come back for an hour and show the new man the valves."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Hand the palace to their convention."
+ai_chance = 25
+effect = """
+dsa_haw_government_of_statehood = yes
+add_stability = -0.03
+add_political_power = -25
+"""
+
+[[event.option]]
+name = "Promise them a vote, and mean it."
+trigger = """
+has_political_power > 74
+"""
+ai_chance = 50
+effect = """
+add_political_power = -75
+dsa_haw_trust_statehood_up_20 = yes
+"""
+
+[[event.option]]
+name = "We will find the valves ourselves."
+ai_chance = 25
+effect = """
+add_stability = -0.08
+add_political_power = -50
+dsa_haw_trust_statehood_up_5 = yes
+dsa_haw_power_statehood_down_15 = yes
+"""
+
+[[event]]
+n = 13
+title = "Nobody Can Cross the Channel"
+desc = "The war in the islands has come to the water's edge and stopped there. Neither side has the ships to finish it. Both sides are fishing in the same channel, and have begun to exchange tobacco.\\n\\nA schoolteacher has carried a letter across under a tablecloth. The rebels would lay down their arms for an amnesty and half of what they asked for. It is the half they were always going to get."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Sign the amnesty."
+ai_chance = 80
+effect = """
+custom_effect_tooltip = dsa_tt_haw_amnesty
+add_political_power = -75
+add_stability = -0.05
+hidden_effect = { every_other_country = { limit = { original_tag = HAW has_war_with = ROOT } ROOT = { annex_country = { target = PREV transfer_troops = yes } } } dsa_haw_rising_put_down = yes }
+"""
+
+[[event.option]]
+name = "Not while they hold a yard of it."
+ai_chance = 20
+effect = """
+add_war_support = 0.03
+add_stability = -0.05
+"""
+
+[[event]]
+n = 14
+title = "No Ships Today"
+desc = "The power that held Pearl Harbor no longer does, and its ships have gone with it. The flour that was due on Tuesday is on its way to somebody else, or at the bottom of something.\\n\\nThe harbor is the finest in the Pacific, and once again it is empty."
+picture = "GFX_report_event_merchant_ship_01"
+
+[[event.option]]
+name = "Back to the ledger."
+ai_chance = 1
+effect = """
+add_stability = -0.03
+"""
+
+[[event]]
+n = 15
+title = "Another Mahele"
+desc = "The deeds we gave out by the thousand are coming back by the thousand. The new owners could not pay for a survey, and without one they could not borrow, and without borrowing they could not pay the tax. A polite young man from Merchant Street has been driving round the valleys with a cashbox.\\n\\nAn old woman in Waipio sold him her four acres and asked him to wait. She came back with a paper from 1850, on which her grandfather had made the same mark for the same reason."
+picture = "GFX_report_event_generic_calm_farmers"
+
+[[event.option]]
+name = "We were warned. We were in a hurry."
+ai_chance = 60
+effect = """
+remove_ideas = dsa_haw_quick_reform_spirit
+dsa_haw_power_sugar_up_25 = yes
+dsa_haw_trust_crown_down_15 = yes
+dsa_haw_trust_unions_down_10 = yes
+dsa_haw_fields_down_10 = yes
+"""
+
+[[event.option]]
+name = "Buy the deeds back from the young man."
+trigger = """
+has_political_power > 99
+"""
+ai_chance = 40
+effect = """
+remove_ideas = dsa_haw_quick_reform_spirit
+add_political_power = -100
+add_timed_idea = { idea = dsa_haw_land_debt_spirit days = 365 }
+dsa_haw_power_sugar_up_5 = yes
+dsa_haw_trust_crown_up_5 = yes
+"""
+
+[[event]]
+n = 16
+title = "Two Just Claims"
+desc = "Two families came to the land office on the same morning about the same field.\\n\\nThe first had farmed it since before there was a land office. In the time of the great division they had to file a claim by a certain day and pay for a survey, and by the time they had found the money the day had gone. The second family bought the field in 1902, with a loan, from a man who had bought it from the kingdom. They have the deed. They planted the windbreak.\\n\\nBoth have brought their children. The clerk has read both files, and both are true."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Uphold every title. A deed is a deed."
+ai_chance = """
+base = 25
+modifier = { factor = 3 has_country_flag = dsa_haw_ruled_by_sugar }
+modifier = { factor = 0.2 has_country_flag = dsa_haw_ruled_by_unions }
+"""
+effect = """
+set_country_flag = dsa_haw_answer_titles
+add_ideas = dsa_haw_titles_upheld_spirit
+dsa_haw_trust_sugar_up_10 = yes
+dsa_haw_trust_statehood_up_5 = yes
+dsa_haw_trust_crown_down_15 = yes
+"""
+
+[[event.option]]
+name = "Buy the land back at a fair price."
+trigger = """
+has_political_power > 74
+"""
+ai_chance = """
+base = 25
+modifier = { factor = 2 has_country_flag = dsa_haw_ruled_by_statehood }
+"""
+effect = """
+set_country_flag = dsa_haw_answer_bought
+add_political_power = -75
+add_timed_idea = { idea = dsa_haw_land_debt_spirit days = 1095 }
+dsa_haw_fields_up_12 = yes
+dsa_haw_trust_crown_up_12 = yes
+dsa_haw_trust_unions_up_5 = yes
+dsa_haw_trust_statehood_up_3 = yes
+dsa_haw_power_sugar_down_10 = yes
+"""
+
+[[event.option]]
+name = "Take it back. It was taken."
+ai_chance = """
+base = 6
+modifier = { factor = 5 has_country_flag = dsa_haw_ruled_by_unions }
+modifier = { factor = 0 has_country_flag = dsa_haw_ruled_by_sugar }
+"""
+effect = """
+set_country_flag = dsa_haw_answer_taken
+dsa_haw_fields_up_12 = yes
+add_stability = -0.05
+dsa_haw_trust_sugar_down_60 = yes
+dsa_haw_trust_statehood_down_10 = yes
+dsa_haw_trust_crown_up_10 = yes
+dsa_haw_trust_unions_up_12 = yes
+custom_effect_tooltip = dsa_tt_haw_the_owners_may_arm
+"""
+
+[[event.option]]
+name = "Fund homesteads on public land."
+ai_chance = """
+base = 30
+modifier = { factor = 0.3 has_country_flag = dsa_haw_ruled_by_sugar }
+"""
+effect = """
+set_country_flag = dsa_haw_answer_homesteads
+set_country_flag = dsa_haw_homesteads
+set_country_flag = { flag = dsa_haw_homesteads_voted value = 1 days = 365 }
+add_ideas = dsa_haw_homesteads_spirit
+dsa_haw_fields_up_5 = yes
+dsa_haw_trust_crown_up_5 = yes
+dsa_haw_trust_unions_up_3 = yes
+custom_effect_tooltip = dsa_tt_haw_yearly_vote
+"""
+
+[[event]]
+n = 17
+title = "The Kingdom's Debts"
+desc = "Two families came to the land office on the same morning about the same field.\\n\\nThe first had farmed it since before there was a land office. In the time of the great division they had to file a claim by a certain day and pay for a survey, and by the time they had found the money the day had gone. The second family bought the field in 1902, with a loan, from a man who had bought it from the kingdom. They have the deed. They planted the windbreak.\\n\\nBoth have brought their children. The clerk has read both files, and both are true.\\n\\nAny other government could say that the kingdom's mistakes died with the kingdom. This one cannot. The deed carries the royal seal, and so does the law that emptied the field. The seal is on the clerk's desk, next to the ink."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "The Crown's word was given. Every title stands."
+ai_chance = 25
+effect = """
+set_country_flag = dsa_haw_answer_titles
+add_ideas = dsa_haw_titles_upheld_spirit
+dsa_haw_trust_sugar_up_10 = yes
+dsa_haw_trust_statehood_up_5 = yes
+dsa_haw_trust_crown_down_15 = yes
+dsa_haw_trust_crown_down_5 = yes
+"""
+
+[[event.option]]
+name = "The Crown will pay its debts, to both."
+trigger = """
+has_political_power > 74
+"""
+ai_chance = 45
+effect = """
+set_country_flag = dsa_haw_answer_bought
+add_political_power = -75
+add_timed_idea = { idea = dsa_haw_land_debt_spirit days = 1095 }
+dsa_haw_fields_up_12 = yes
+dsa_haw_trust_crown_up_12 = yes
+dsa_haw_trust_unions_up_5 = yes
+dsa_haw_trust_statehood_up_3 = yes
+dsa_haw_power_sugar_down_10 = yes
+dsa_haw_trust_crown_up_5 = yes
+"""
+
+[[event.option]]
+name = "The Crown takes back what is the Crown's."
+ai_chance = 10
+effect = """
+set_country_flag = dsa_haw_answer_taken
+dsa_haw_fields_up_12 = yes
+add_stability = -0.05
+dsa_haw_trust_sugar_down_60 = yes
+dsa_haw_trust_statehood_down_10 = yes
+dsa_haw_trust_crown_up_10 = yes
+dsa_haw_trust_unions_up_12 = yes
+custom_effect_tooltip = dsa_tt_haw_the_owners_may_arm
+"""
+
+[[event.option]]
+name = "Homesteads on the Crown's own land."
+ai_chance = 30
+effect = """
+set_country_flag = dsa_haw_answer_homesteads
+set_country_flag = dsa_haw_homesteads
+set_country_flag = { flag = dsa_haw_homesteads_voted value = 1 days = 365 }
+add_ideas = dsa_haw_homesteads_spirit
+dsa_haw_fields_up_5 = yes
+dsa_haw_trust_crown_up_5 = yes
+dsa_haw_trust_unions_up_3 = yes
+custom_effect_tooltip = dsa_tt_haw_yearly_vote
+"""
+
+[[event]]
+n = 18
+title = "The Homestead Vote"
+desc = "The homestead money is up for its yearly vote. It is the same sum as last year, and it is opposed by the same men, who again support the principle.\\n\\nThe families on the lots have learned to plant whatever can be harvested before the session ends."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Vote the money."
+ai_chance = 75
+effect = """
+add_political_power = -30
+dsa_haw_trust_crown_up_4 = yes
+dsa_haw_trust_unions_up_2 = yes
+dsa_haw_fields_up_2 = yes
+"""
+
+[[event.option]]
+name = "Not this year."
+ai_chance = 25
+effect = """
+dsa_haw_trust_crown_down_10 = yes
+dsa_haw_trust_unions_down_3 = yes
+add_political_power = 10
+"""
+
+[[event]]
+n = 19
+title = "Quick or Careful"
+desc = "The survey office can do it two ways. It can stamp the deeds now, as fast as the boys can blot them, and sort out the boundaries when people have eaten. Or it can send free surveyors to every valley, print the notices in Hawaiian, and wait until the last old man on the last ridge has been told.\\n\\nThe head surveyor favors the second. He was asked how long it would take, and answered honestly, which did not help him."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Quickly. People are hungry now."
+ai_chance = """
+base = 40
+modifier = { factor = 2.5 dsa_haw_is_hungry = yes }
+"""
+effect = """
+set_country_flag = dsa_haw_reform_quick
+add_ideas = dsa_haw_quick_reform_spirit
+dsa_haw_fields_up_12 = yes
+dsa_haw_trust_crown_up_5 = yes
+dsa_haw_trust_unions_up_5 = yes
+country_event = { id = dsa_haw.15 days = 900 random_days = 200 }
+"""
+
+[[event.option]]
+name = "Carefully. We know how the other way ends."
+ai_chance = 60
+effect = """
+set_country_flag = dsa_haw_reform_careful
+add_political_power = -75
+add_ideas = dsa_haw_careful_reform_spirit
+dsa_haw_fields_up_5 = yes
+dsa_haw_trust_crown_up_12 = yes
+dsa_haw_power_sugar_down_5 = yes
+"""
+
+[[event]]
+n = 20
+title = "The Finest Empty Harbor in the Pacific"
+desc = "[From.GetNameDefCap] offers us Pearl Harbor. The dry dock, the submarine base, the fuel tanks and the only deep anchorage for two thousand miles are ours to use. In exchange they want food, delivered monthly, and a promise.\\n\\nThe Navy staff has already unrolled the chart. The Treasury would like to know how much three hundred and seventy thousand people eat."
+picture = "GFX_report_event_usa_pearl_harbor_airphoto"
+
+[[event.option]]
+name = "Send the ships."
+ai_chance = """
+base = 65
+modifier = { factor = 0.3 has_war = yes }
+modifier = { factor = 1.5 tag = JAP }
+"""
+effect = """
+add_political_power = -25
+navy_experience = 15
+give_guarantee = FROM
+add_opinion_modifier = { target = FROM modifier = dsa_haw_harbor_opened }
+FROM = { country_event = { id = dsa_haw.21 days = 3 } }
+"""
+
+[[event.option]]
+name = "We have harbors enough."
+ai_chance = 35
+effect = """
+FROM = { country_event = { id = dsa_haw.22 days = 3 } }
+"""
+
+[[event]]
+n = 21
+title = "Bread at Pier 11"
+desc = "[From.GetNameDefCap] agrees. The first ship tied up at Pier 11 this morning and began to unload flour before the ropes were fast. A gray cruiser went past her into Pearl Harbor without stopping.\\n\\nThe band played. There was some discussion beforehand about what, and in the end they played a hula."
+picture = "GFX_report_event_usa_destroyers"
+
+[[event.option]]
+name = "Unload the flour."
+ai_chance = 1
+effect = """
+dsa_haw_let_the_harbor = yes
+add_opinion_modifier = { target = FROM modifier = dsa_haw_ships_of_bread }
+"""
+
+[[event]]
+n = 22
+title = "A Courteous Reply"
+desc = "[From.GetNameDefCap] has considered our offer with great interest and regrets that it cannot take on new commitments at present. The reply came on very good paper."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Ask somebody hungrier for harbors."
+ai_chance = 1
+effect = """
+clr_country_flag = dsa_haw_harbor_asked
+"""
+
+[[event]]
+n = 23
+title = "Tokyo's Terms"
+desc = "The consul general of Japan called without an appointment and stayed for tea. His government is distressed by the reports of hunger. It would send rice for everyone, at once, and for as long as needed, if Hawaii were to place its foreign affairs in Tokyo's hands. He used the word protection four times.\\n\\nMost of the people of Japanese descent in these islands are citizens, born here, and nobody has asked them. Fred Makino's paper asked them this afternoon, and printed the letters. They read much like everyone else's."
+picture = "GFX_report_event_japanese_officers"
+
+[[event.option]]
+name = "We are hungry. We are not for sale."
+ai_chance = 97
+effect = """
+add_political_power = 25
+add_war_support = 0.05
+"""
+
+[[event.option]]
+name = "Sign it, and eat."
+ai_chance = 3
+effect = """
+custom_effect_tooltip = dsa_tt_haw_tokyo_protects
+dsa_haw_ships_up_40 = yes
+add_stability = -0.10
+dsa_haw_trust_statehood_down_25 = yes
+dsa_haw_trust_crown_down_25 = yes
+hidden_effect = { JAP = { puppet = ROOT } }
+"""
+
+[[event]]
+n = 30
+title = "A Deed Fifty Years Old"
+desc = "A schooner has brought a letter from Honolulu, with a photograph of another letter. The second is dated 17 February 1887 and signed by Malietoa Laupepa. In it he enters a confederation with Hawaii and promises to keep it for ever.\\n\\n[From.GetNameDefCap] writes that so far as it can discover, nobody ever canceled it. It proposes to keep it better this time: as equals, each with its own government."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "Our word is our word. We join."
+ai_chance = 70
+effect = """
+add_political_power = 25
+add_opinion_modifier = { target = FROM modifier = dsa_haw_the_deed_renewed }
+FROM = { country_event = { id = dsa_haw.31 days = 2 } }
+"""
+
+[[event.option]]
+name = "That was a long time ago."
+ai_chance = 30
+effect = """
+FROM = { country_event = { id = dsa_haw.32 days = 2 } }
+"""
+
+[[event]]
+n = 31
+title = "Countersigned"
+desc = "[From.GetNameDefCap] has countersigned. The delegates arrived with mats, speeches and a great deal of luggage, and the speeches were longer than the confederation has so far lasted."
+picture = "GFX_report_event_generic_sign_treaty2"
+
+[[event.option]]
+name = "Two flags on one mast."
+ai_chance = 1
+effect = """
+if = { limit = { is_in_faction = no } create_faction = DSA_HAW_CONFEDERATION }
+if = { limit = { is_faction_leader = yes FROM = { is_in_faction = no } } add_to_faction = FROM }
+add_opinion_modifier = { target = FROM modifier = dsa_haw_the_deed_renewed }
+add_political_power = 50
+if = { limit = { NOT = { has_idea = dsa_haw_confederation_spirit } } add_ideas = dsa_haw_confederation_spirit }
+"""
+
+[[event]]
+n = 32
+title = "Not This Year"
+desc = "[From.GetNameDefCap] thanks us for our letter. They will think about it. The messenger says that they really will, and that it may take a while."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "The ocean is patient."
+ai_chance = 1
+
+[[event]]
+n = 33
+title = "An Offer for Some Islands"
+desc = "[From.GetNameDefCap] would like to buy the islands we administer in the central Pacific, or be given them, or take over the paperwork. They enclose a draft in three versions.\\n\\nThe Colonial Office looked up what the islands bring in each year, and then looked up what the paperwork costs."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Let them have the paperwork."
+ai_chance = """
+base = 15
+modifier = { factor = 3 has_war = yes }
+modifier = { factor = 3 surrender_progress > 0.2 }
+"""
+effect = """
+custom_effect_tooltip = dsa_tt_haw_islands_sold
+add_political_power = 50
+hidden_effect = { FROM = { country_event = { id = dsa_haw.34 days = 3 } } }
+"""
+
+[[event.option]]
+name = "The flag stays where it is."
+ai_chance = 85
+effect = """
+FROM = { country_event = { id = dsa_haw.32 days = 3 } }
+"""
+
+[[event]]
+n = 34
+title = "The Wider Ocean"
+desc = "The transfer took eleven minutes, on a beach, in the rain. One flag came down and another went up, and the magistrate, who is staying on, asked which stamps to use."
+picture = "GFX_report_event_generic_sign_treaty3"
+
+[[event.option]]
+name = "Print some stamps."
+ai_chance = 1
+effect = """
+custom_effect_tooltip = dsa_tt_haw_islands_bought
+add_political_power = -50
+hidden_effect = {
+if = { limit = { 639 = { is_owned_by = FROM } } ROOT = { transfer_state = 639 } }
+if = { limit = { 643 = { is_owned_by = FROM } } ROOT = { transfer_state = 643 } }
+if = { limit = { 636 = { is_owned_by = FROM } } ROOT = { transfer_state = 636 } }
+if = { limit = { 641 = { is_owned_by = FROM } } ROOT = { transfer_state = 641 } }
+if = { limit = { 726 = { is_owned_by = FROM } } ROOT = { transfer_state = 726 } }
+}
+"""
+
+[[event]]
+n = 38
+title = "A Seat for New Zealand"
+desc = "[From.GetNameDefCap] invites us to join its Pacific Confederation as an equal. The Prime Minister's first remark was that it was a remarkable thing to be asked by a country the size of Christchurch and Dunedin put together. His second, after a look at the news from Europe, was to ask when the next boat was."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "The ocean is our neighborhood now."
+ai_chance = """
+base = 35
+modifier = { factor = 2 threat > 0.5 }
+"""
+effect = """
+add_political_power = 25
+add_opinion_modifier = { target = FROM modifier = dsa_haw_the_deed_renewed }
+FROM = { country_event = { id = dsa_haw.39 days = 3 } }
+"""
+
+[[event.option]]
+name = "We are spoken for."
+ai_chance = 65
+effect = """
+FROM = { country_event = { id = dsa_haw.32 days = 3 } }
+"""
+
+[[event]]
+n = 39
+title = "Wellington Accepts"
+desc = "New Zealand joins the confederation. Its delegation includes a Maori officer whose great-uncle once held a trench against a brigade of British regulars, and who has already asked, very politely, who dug ours."
+picture = "GFX_report_event_generic_sign_treaty2"
+
+[[event.option]]
+name = "Ask him to stay."
+ai_chance = 1
+effect = """
+set_country_flag = dsa_haw_new_zealand_joined
+if = { limit = { is_in_faction = no } create_faction = DSA_HAW_CONFEDERATION }
+if = { limit = { is_faction_leader = yes FROM = { is_in_faction = no } } add_to_faction = FROM }
+add_opinion_modifier = { target = FROM modifier = dsa_haw_the_deed_renewed }
+add_political_power = 50
+if = { limit = { NOT = { has_idea = dsa_haw_confederation_spirit } } add_ideas = dsa_haw_confederation_spirit }
+"""
+
+[[event]]
+n = 50
+title = "The Register"
+desc = "Each household is to fill in a form. It asks for the names of the grandparents and where they were born. The clerks have been told to be courteous.\\n\\nIn the camps they talked about it at night. Some families have been here for three generations, and some have a Hawaiian grandmother who was never written down, because at the time nobody could imagine why anyone would ask."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "File the forms."
+ai_chance = 0
+effect = """
+add_ideas = dsa_haw_register_spirit
+set_country_flag = dsa_haw_register
+dsa_haw_fields_down_10 = yes
+dsa_haw_trust_unions_down_25 = yes
+dsa_haw_trust_statehood_down_20 = yes
+dsa_haw_trust_sugar_down_15 = yes
+dsa_haw_trust_crown_down_10 = yes
+"""
+
+[[event.option]]
+name = "Burn them."
+ai_chance = 100
+effect = """
+add_political_power = -25
+add_stability = 0.03
+dsa_haw_trust_crown_up_5 = yes
+"""
+
+[[event]]
+n = 51
+title = "Struck from the Rolls"
+desc = "By decree, those on the second list may not vote, own land or hold office. There was a line at the savings bank before it opened. The doctor's patients in Aala found his door locked and stood in front of it for a while, holding the baby.\\n\\nOne of the old men who carried a rifle for the Queen in 1895 has sent back his medal. He writes that her cabinet had foreigners in it and so did her guard, and that he does not know whose kingdom this is."
+picture = "GFX_report_event_generic_riot"
+
+[[event.option]]
+name = "Post the decree."
+ai_chance = 0
+effect = """
+swap_ideas = { remove_idea = dsa_haw_register_spirit add_idea = dsa_haw_struck_from_the_rolls_spirit }
+set_country_flag = dsa_haw_struck
+add_stability = -0.05
+dsa_haw_fields_down_15 = yes
+dsa_haw_ships_down_10 = yes
+dsa_haw_trust_unions_down_25 = yes
+dsa_haw_trust_statehood_down_25 = yes
+dsa_haw_trust_crown_down_15 = yes
+"""
+
+[[event.option]]
+name = "Stop here. What is done is done badly enough."
+ai_chance = 100
+effect = """
+add_political_power = -50
+dsa_haw_trust_crown_up_5 = yes
+"""
+
+[[event]]
+n = 52
+title = "The Ships"
+desc = "They were given two suitcases each. The police had lists, and the lists had mistakes, and there was nobody to tell. A girl from Waipahu, born there, as was her mother, asked a policeman where she was being sent. He looked at his paper and read it to her, and she asked him where that was.\\n\\nBy evening the camps were empty. Lights had been left on. In Kakaako somebody's dinner was still on the stove, and the policeman who found it turned off the gas and stood there.\\n\\nThere are about a third as many people in the islands as there were. The taro is ready to pull."
+picture = "GFX_report_event_merchant_ship_01"
+
+[[event.option]]
+name = "There is no one left to answer to."
+ai_chance = 0
+effect = """
+swap_ideas = { remove_idea = dsa_haw_struck_from_the_rolls_spirit add_idea = dsa_haw_empty_camps_spirit }
+set_country_flag = dsa_haw_emptied
+add_manpower = -20000
+add_stability = -0.15
+add_political_power = -100
+dsa_haw_fields_down_30 = yes
+dsa_haw_ships_down_20 = yes
+dsa_haw_trust_unions_down_40 = yes
+dsa_haw_trust_statehood_down_40 = yes
+dsa_haw_trust_sugar_down_40 = yes
+dsa_haw_trust_crown_down_25 = yes
+every_other_country = { limit = { OR = { tag = JAP tag = PHI tag = CHI tag = POR dsa_is_state_nation = yes } } add_opinion_modifier = { target = ROOT modifier = dsa_haw_people_sent_away } }
+if = { limit = { country_exists = JAP } JAP = { country_event = { id = dsa_haw.53 days = 7 } } }
+"""
+
+[[event.option]]
+name = "Send the ships away empty."
+ai_chance = 100
+effect = """
+add_political_power = -75
+add_stability = 0.05
+dsa_haw_trust_crown_up_5 = yes
+"""
+
+[[event]]
+n = 53
+title = "The Honolulu Expulsions"
+desc = "The first of the ships from Honolulu has reached Yokohama. Most of the passengers were born in Hawaii and have never seen Japan. The newspapers have their photographs and the Navy has a plan."
+picture = "GFX_report_event_japanese_officers"
+
+[[event.option]]
+name = "Demand Pearl Harbor as a guarantee."
+ai_chance = """
+base = 60
+modifier = { factor = 0.4 has_war = yes }
+"""
+effect = """
+FROM = { country_event = { id = dsa_haw.54 days = 3 } }
+"""
+
+[[event.option]]
+name = "Protest, and find them houses."
+ai_chance = 40
+effect = """
+add_manpower = 10000
+add_political_power = 25
+"""
+
+[[event]]
+n = 54
+title = "A Squadron off Barbers Point"
+desc = "Japan demands protection for its subjects, of whom there are now rather few here, and the use of Pearl Harbor to provide it from. The note is polite. The squadron that brought it is lying off Barbers Point with its lights on.\\n\\nThe Privy Council has sent for the harbor defenses' order of battle, and then for the men named in it, a number of whom have been deported."
+picture = "GFX_report_event_japanese_officers"
+
+[[event.option]]
+name = "Let them in."
+ai_chance = 60
+effect = """
+custom_effect_tooltip = dsa_tt_haw_tokyo_protects
+add_stability = -0.10
+hidden_effect = { JAP = { puppet = ROOT } }
+"""
+
+[[event.option]]
+name = "Man the guns."
+ai_chance = 40
+effect = """
+add_war_support = 0.10
+JAP = { create_wargoal = { type = puppet_wargoal_focus target = ROOT expire = 365 } }
+"""
+
+[[event]]
+n = 55
+title = "The Old Royalists"
+desc = "Seven old men in black coats came to the palace. All of them had petitioned against annexation in 1897 and two had been to prison for the Queen. They had come to say that she gave up her throne sooner than see people shot for it, and that they had read the new decrees twice, to be sure.\\n\\nThey were thanked for coming. They left their hats on."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Show them out."
+ai_chance = 1
+effect = """
+dsa_haw_trust_crown_down_20 = yes
+add_political_power = 25
+"""
+

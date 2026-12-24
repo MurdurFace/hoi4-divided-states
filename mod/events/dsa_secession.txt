@@ -327,3 +327,44 @@ country_event = {
 		dsa_sec_free_city_rise_NYK = yes
 	}
 }
+
+country_event = {
+	id = dsa_secession.71
+	title = { text = dsa_secession.71.t trigger = { NOT = { country_exists = HWO } } }
+	title = { text = dsa_secession.71.tj trigger = { country_exists = HWO } }
+	desc = { text = dsa_secession.71.d trigger = { NOT = { country_exists = HWO } } }
+	desc = { text = dsa_secession.71.dj trigger = { country_exists = HWO } }
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	trigger = { owns_state = 1244 }
+	immediate = { set_country_flag = { flag = dsa_sec_outer_islands_pending value = 1 days = 60 } log = "DSA-LOG [GetDateText] secession outer_islands demand in HAW at [?dsa_mv_outer_islands]" }
+	option = {
+		name = dsa_secession.71.a
+		ai_chance = { base = 60 modifier = { factor = 0.3 has_country_flag = dsa_sec_outer_islands_home_rule_granted } modifier = { factor = 0.5 has_political_power < 50 } }
+		add_political_power = -50
+		subtract_from_variable = { var = dsa_mv_outer_islands value = 20 } clamp_variable = { var = dsa_mv_outer_islands min = 0 max = 100 }
+		set_country_flag = { flag = dsa_sec_outer_islands_home_rule value = 1 days = 365 }
+		set_country_flag = dsa_sec_outer_islands_home_rule_granted
+		1244 = { add_dynamic_modifier = { modifier = dsa_home_rule_modifier days = 730 } }
+		log = "DSA-LOG [GetDateText] secession outer_islands HAW grants home rule"
+	}
+	option = {
+		name = dsa_secession.71.b
+		ai_chance = { base = 10 modifier = { factor = 4 has_stability < 0.35 } modifier = { factor = 4 has_war = yes } modifier = { factor = 4 has_country_flag = dsa_sec_outer_islands_home_rule_granted } }
+		dsa_sec_outer_islands_release_HAW = yes
+	}
+	option = {
+		name = dsa_secession.71.c
+		trigger = { check_variable = { dsa_mv_outer_islands < 70 } }
+		ai_chance = { base = 35 }
+		add_stability = -0.1
+		subtract_from_variable = { var = dsa_mv_outer_islands value = 15 } clamp_variable = { var = dsa_mv_outer_islands min = 0 max = 100 }
+		log = "DSA-LOG [GetDateText] secession outer_islands HAW refuses"
+	}
+	option = {
+		name = dsa_secession.71.e
+		trigger = { check_variable = { dsa_mv_outer_islands > 69 } }
+		ai_chance = { base = 10 }
+		dsa_sec_outer_islands_rise_HAW = yes
+	}
+}

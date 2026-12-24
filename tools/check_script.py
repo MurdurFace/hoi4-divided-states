@@ -83,7 +83,7 @@ class Walker:
         head = r"^([A-Za-z_][\w.]*)\s*=\s*\{"
         self.seff = {n.lower() for n in names(game / se, head) | names(MOD / se, head)}
         self.stri = {n.lower() for n in names(game / st, head) | names(MOD / st, head)}
-        tech = "\n".join(f.read_text(encoding="utf-8-sig", errors="replace") for f in (game / "common/technologies").glob("*.txt"))
+        tech = "\n".join(f.read_text(encoding="utf-8-sig", errors="replace") for root in (game, MOD) for f in (root / "common/technologies").glob("*.txt"))
         self.techs = set(re.findall(r"^\t(\w+)\s*=\s*\{", tech, re.M))
         self.cats = names(game / "common/technology_tags", r"^\s*(\w+)")
         for m in re.finditer(r"categories\s*=\s*\{([^}]*)\}", tech):

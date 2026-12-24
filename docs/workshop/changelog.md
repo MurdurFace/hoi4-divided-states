@@ -2,6 +2,26 @@
 
 Paste the newest entry into the Workshop change notes box when uploading.
 
+## 1.5.0 - the islands and the north (draft)
+
+Not tested in the game yet. Finish a game you have running before you update.
+
+Most of the ideas for Hawaii came from the_metal_waffle. Thank you.
+
+- **Hawaii has a focus tree,** and a problem: it grows a third of its food and the ships have stopped. You have about a year in
+  store. Plant, fish, trade, or let somebody have Pearl Harbor.
+- Five interests want the islands: the sugar companies, the garrison, the statehood supporters, the royalists and the unions. Each has trust
+  and power. Lose the trust of a powerful one and it warns you, and then it rises.
+- Five governments, each with its own answer to who owns the land. The old kingdom can come back as a modern state or without any limits
+  on the crown, and the two are very different places to live.
+- The modern kingdom can take up the Pacific confederation it began in 1887. Samoa, New Zealand, Britain and France each decide for themselves.
+- Hawaii is four regions on the map. The outer islands can leave together, as a kingdom of their own.
+- Hawaii can arm its fishing boats: a warship that needs no steel and should avoid other warships.
+- **Alaska has a focus tree** of 51 focuses: who governs a territory nobody appoints a governor to, Seattle's ships, San
+  Francisco's canneries, a road south, equal rights, and a very long coast.
+- **Guam and Samoa** have their real governors, four spirits each, events and decisions. Either can put its own congress
+  in charge, and either can ask a neighbor for protection.
+
 ## 1.4.0 - the rest of the world
 
 Finish a game you have running before you update.

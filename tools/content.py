@@ -705,7 +705,7 @@ class Content:
             never = {fid for fid in kept if not self.branch_visible(sbyid[fid].get("allow_branch", ""), tag, self.traits(tag),
                                                                     self.blocs["nations"].get(tag, {}), leaders)}
             unseen = self.gone(kept, never | hidden, sbyid)    # also those whose branch never opens for this country
-            if not random_ai.loosen_paths(own) and not (paths and paths <= set(visible)) and tag != "FED":
+            if not random_ai.loosen_paths(own) and not (paths and paths <= set(visible)) and tag not in ("FED", "HAW"):   # Hawaii draws its own leaning (data/world/HAW.toml)
                 self.errors.append(f"{swhere}: no path roots found for the random AI (tools/random_ai.py)")
             for f in own:
                 every, some = f.get("requires", []), f.get("requires_any", [])
@@ -823,7 +823,7 @@ class Content:
         secessions.build(self)
         import breakaways
         breakaways.build(self)
-        union = sorted({sid for tag, n in self.nations.items() if tag != "ALK" for sid in n["states"]})
+        union = sorted({sid for tag, n in self.nations.items() if tag not in ("ALK", "HAW") for sid in n["states"]})
         federal.build(self, union)
         import columbus
         columbus.build(self)
@@ -870,6 +870,10 @@ class Content:
         self.build_events()
         import pacific
         pacific.build(self)          # after the events and spirits it checks against
+        import islands
+        islands.build(self)
+        import patrol_craft
+        patrol_craft.build(self)
         import history
         history.build(self)
         import washington

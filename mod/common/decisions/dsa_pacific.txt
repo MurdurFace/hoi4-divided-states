@@ -153,6 +153,117 @@ dsa_aba_faith_and_credit_category = {
 	}
 }
 
+dsa_alk_foreign_owned_category = {
+	dsa_alk_tax_the_canneries = {
+		icon = generic_industry
+		allowed = { original_tag = ALK }
+		visible = {
+			has_completed_focus = dsa_alk_everything_comes_from_seattle
+			NOT = { has_country_flag = dsa_alk_pack_dealt_with }
+		}
+		cost = 35
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = dsa_alk_pack_dealt_with
+			add_stability = -0.02
+			add_timed_idea = { idea = dsa_alk_levy_spirit days = 730 }
+			log = "DSA-LOG [GetDateText] world [ROOT.GetTag] alk_tax_the_canneries"
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+	dsa_alk_take_the_canneries = {
+		icon = generic_industry
+		allowed = { original_tag = ALK }
+		visible = {
+			has_completed_focus = dsa_alk_everything_comes_from_seattle
+			NOT = { has_country_flag = dsa_alk_pack_dealt_with }
+			NOT = { has_idea = dsa_alk_development_authority_spirit }
+		}
+		cost = 100
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = dsa_alk_pack_dealt_with
+			add_stability = -0.03
+			if = { limit = { has_idea = dsa_alk_absentee_pack_spirit } remove_ideas = dsa_alk_absentee_pack_spirit }
+			463 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			if = { limit = { country_exists = CAL } CAL = { add_opinion_modifier = { target = ROOT modifier = dsa_alk_took_the_canneries } } }
+			if = { limit = { country_exists = WSH } WSH = { add_opinion_modifier = { target = ROOT modifier = dsa_alk_took_the_canneries } } }
+			log = "DSA-LOG [GetDateText] world [ROOT.GetTag] alk_take_the_canneries"
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 5 has_government = communism }
+		}
+	}
+	dsa_alk_tax_the_mines = {
+		icon = generic_fundraising
+		allowed = { original_tag = ALK }
+		visible = {
+			has_completed_focus = dsa_alk_everything_comes_from_seattle
+			NOT = { has_country_flag = dsa_alk_mines_dealt_with }
+		}
+		available = {
+			NOT = { has_idea = dsa_alk_levy_spirit }
+		}
+		cost = 35
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = dsa_alk_mines_dealt_with
+			add_stability = -0.02
+			add_timed_idea = { idea = dsa_alk_levy_spirit days = 730 }
+			log = "DSA-LOG [GetDateText] world [ROOT.GetTag] alk_tax_the_mines"
+		}
+		ai_will_do = {
+			base = 4
+		}
+	}
+	dsa_alk_take_the_mines = {
+		icon = generic_fundraising
+		allowed = { original_tag = ALK }
+		visible = {
+			has_completed_focus = dsa_alk_everything_comes_from_seattle
+			NOT = { has_country_flag = dsa_alk_mines_dealt_with }
+			NOT = { has_idea = dsa_alk_development_authority_spirit }
+		}
+		cost = 120
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = dsa_alk_mines_dealt_with
+			add_stability = -0.05
+			add_ideas = dsa_alk_public_mines_spirit
+			if = { limit = { country_exists = CAL } CAL = { add_opinion_modifier = { target = ROOT modifier = dsa_alk_took_the_canneries } } }
+			log = "DSA-LOG [GetDateText] world [ROOT.GetTag] alk_take_the_mines"
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 5 has_government = communism }
+		}
+	}
+	dsa_alk_charter_the_steamers = {
+		icon = generic_naval
+		allowed = { original_tag = ALK }
+		visible = {
+			has_completed_focus = dsa_alk_everything_comes_from_seattle
+		}
+		available = {
+			country_exists = WSH
+			NOT = { has_war_with = WSH }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			add_equipment_to_stockpile = { type = convoy_1 amount = 10 }
+			add_political_power = -10
+			log = "DSA-LOG [GetDateText] world [ROOT.GetTag] alk_charter_the_steamers"
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+}
+
 dsa_bcl_customers_category = {
 	dsa_bcl_sell_tokyo = {
 		icon = generic_consumer_goods
@@ -404,6 +515,432 @@ dsa_csd_union_category = {
 		}
 		ai_will_do = {
 			base = 5
+		}
+	}
+}
+
+dsa_gum_category = {
+	dsa_gum_ask_hawaii = {
+		icon = generic_political_address
+		allowed = { original_tag = GUM }
+		visible = {
+			country_exists = HAW
+			is_subject = no
+			NOT = { has_country_flag = dsa_gum_protected }
+		}
+		available = {
+			NOT = { has_war_with = HAW }
+		}
+		cost = 35
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = dsa_tt_gum_protector
+			HAW = { country_event = { id = dsa_gum.8 days = 3 } }
+			log = "DSA-LOG [GetDateText] world [ROOT.GetTag] gum_ask_hawaii"
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+	dsa_gum_ask_california = {
+		icon = generic_political_address
+		allowed = { original_tag = GUM }
+		visible = {
+			country_exists = CAL
+			is_subject = no
+			NOT = { has_country_flag = dsa_gum_protected }
+		}
+		available = {
+			NOT = { has_war_with = CAL }
+		}
+		cost = 35
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = dsa_tt_gum_protector
+			CAL = { country_event = { id = dsa_gum.8 days = 3 } }
+			log = "DSA-LOG [GetDateText] world [ROOT.GetTag] gum_ask_california"
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+	dsa_gum_ask_manila = {
+		icon = generic_political_address
+		allowed = { original_tag = GUM }
+		visible = {
+			country_exists = PHI
+			is_subject = no
+			NOT = { has_country_flag = dsa_gum_protected }
+		}
+		available = {
+			NOT = { has_war_with = PHI }
+		}
+		cost = 35
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = dsa_tt_gum_protector
+			PHI = { country_event = { id = dsa_gum.8 days = 3 } }
+			log = "DSA-LOG [GetDateText] world [ROOT.GetTag] gum_ask_manila"
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+	dsa_gum_the_battery_goes_back = {
+		icon = generic_military
+		allowed = { original_tag = GUM }
+		visible = {
+			has_idea = dsa_gum_unfortified_spirit
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			if = { limit = { has_idea = dsa_gum_unfortified_spirit } remove_ideas = dsa_gum_unfortified_spirit }
+			638 = { add_building_construction = { type = anti_air_building level = 1 instant_build = yes } }
+			if = { limit = { country_exists = JAP } JAP = { add_opinion_modifier = { target = ROOT modifier = dsa_gum_fortified } } }
+			log = "DSA-LOG [GetDateText] world [ROOT.GetTag] gum_the_battery_goes_back"
+		}
+		ai_will_do = {
+			base = 6
+		}
+	}
+	dsa_gum_restore_the_language = {
+		icon = generic_speech
+		allowed = { original_tag = GUM }
+		cost = 35
+		fire_only_once = yes
+		complete_effect = {
+			add_stability = 0.05
+			add_popularity = { ideology = democratic popularity = 0.05 }
+			log = "DSA-LOG [GetDateText] world [ROOT.GetTag] gum_restore_the_language"
+		}
+		ai_will_do = {
+			base = 4
+			modifier = { factor = 5 has_government = democratic }
+		}
+	}
+	dsa_gum_ask_them_back = {
+		icon = generic_political_rally
+		allowed = { original_tag = GUM }
+		visible = {
+			has_country_flag = dsa_gum_congress_dismissed
+		}
+		available = {
+			date > 1937.6.1
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			if = { limit = { has_idea = dsa_gum_captains_island_spirit } remove_ideas = dsa_gum_captains_island_spirit }
+			if = { limit = { has_idea = dsa_gum_nationals_spirit } remove_ideas = dsa_gum_nationals_spirit }
+			add_ideas = dsa_gum_congress_spirit
+			set_politics = { ruling_party = democratic elections_allowed = yes }
+			add_popularity = { ideology = democratic popularity = 0.2 }
+			log = "DSA-LOG [GetDateText] world [ROOT.GetTag] gum_ask_them_back"
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+}
+
+dsa_haw_islands_category = {
+	dsa_haw_cane_to_food = {
+		icon = generic_civil_support
+		allowed = { original_tag = HAW }
+		visible = {
+			check_variable = { dsa_haw_fields < 100 }
+		}
+		cost = 35
+		fire_only_once = no
+		days_re_enable = 100
+		complete_effect = {
+			dsa_haw_fields_up_6 = yes
+			dsa_haw_trust_sugar_down_6 = yes
+			dsa_haw_trust_unions_up_2 = yes
+			add_timed_idea = { idea = dsa_haw_fields_in_transition_spirit days = 180 }
+			log = "DSA-LOG [GetDateText] world [ROOT.GetTag] haw_cane_to_food"
+		}
+		ai_will_do = {
+			base = 3
+			modifier = { factor = 0 dsa_haw_trust_sugar_under_30 = yes dsa_haw_power_sugar_over_55 = yes }
+			modifier = { factor = 0 has_country_flag = dsa_haw_ruled_by_sugar NOT = { dsa_haw_is_hungry = yes } }
+			modifier = { factor = 3 dsa_haw_is_hungry = yes }
+		}
+	}
+	dsa_haw_passage_home = {
+		icon = generic_welfare
+		allowed = { original_tag = HAW }
+		visible = {
+			check_variable = { dsa_haw_passages < 4 }
+			NOT = { has_country_flag = dsa_haw_feeds_itself }
+		}
+		available = {
+			has_manpower > 1500
+		}
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			add_manpower = -1500
+			add_to_variable = { var = dsa_haw_need value = -4 }
+			add_to_variable = { var = dsa_haw_passages value = 1 }
+			custom_effect_tooltip = dsa_tt_haw_passage_home
+			dsa_haw_trust_unions_up_3 = yes
+			dsa_haw_trust_sugar_down_3 = yes
+			dsa_haw_refresh = yes
+			log = "DSA-LOG [GetDateText] world [ROOT.GetTag] haw_passage_home"
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 3 dsa_haw_is_hungry = yes }
+			modifier = { factor = 0 has_manpower < 4000 }
+		}
+	}
+	dsa_haw_pay_the_garrison = {
+		icon = generic_fundraising
+		allowed = { original_tag = HAW }
+		visible = {
+			NOT = { has_country_flag = dsa_haw_garrison_settled }
+			NOT = { has_country_flag = dsa_haw_garrison_gone }
+			NOT = { has_country_flag = dsa_haw_ruled_by_garrison }
+		}
+		cost = 30
+		fire_only_once = no
+		days_re_enable = 90
+		complete_effect = {
+			set_country_flag = { flag = dsa_haw_garrison_paid value = 1 days = 95 }
+			custom_effect_tooltip = dsa_tt_haw_garrison_paid
+			dsa_haw_trust_garrison_up_8 = yes
+			log = "DSA-LOG [GetDateText] world [ROOT.GetTag] haw_pay_the_garrison"
+		}
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 3 dsa_haw_trust_garrison_under_35 = yes }
+		}
+	}
+	dsa_haw_hear_sugar = {
+		icon = generic_consumer_goods
+		allowed = { original_tag = HAW }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 120
+		complete_effect = {
+			dsa_haw_trust_sugar_up_6 = yes
+			dsa_haw_trust_unions_down_2 = yes
+			log = "DSA-LOG [GetDateText] world [ROOT.GetTag] haw_hear_sugar"
+		}
+		ai_will_do = {
+			base = 0
+			modifier = { add = 2 dsa_haw_trust_sugar_under_30 = yes }
+			modifier = { add = 2 has_country_flag = dsa_haw_leans_sugar dsa_haw_trust_sugar_under_65 = yes }
+		}
+	}
+	dsa_haw_hear_garrison = {
+		icon = generic_military
+		allowed = { original_tag = HAW }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 120
+		complete_effect = {
+			dsa_haw_trust_garrison_up_6 = yes
+			dsa_haw_trust_crown_down_2 = yes
+			log = "DSA-LOG [GetDateText] world [ROOT.GetTag] haw_hear_garrison"
+		}
+		ai_will_do = {
+			base = 0
+			modifier = { add = 2 dsa_haw_trust_garrison_under_30 = yes }
+			modifier = { add = 2 has_country_flag = dsa_haw_leans_garrison dsa_haw_trust_garrison_under_65 = yes }
+		}
+	}
+	dsa_haw_hear_statehood = {
+		icon = generic_political_address
+		allowed = { original_tag = HAW }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 120
+		complete_effect = {
+			dsa_haw_trust_statehood_up_6 = yes
+			dsa_haw_trust_crown_down_2 = yes
+			log = "DSA-LOG [GetDateText] world [ROOT.GetTag] haw_hear_statehood"
+		}
+		ai_will_do = {
+			base = 0
+			modifier = { add = 2 dsa_haw_trust_statehood_under_30 = yes }
+		}
+	}
+	dsa_haw_hear_crown = {
+		icon = generic_monarchy
+		allowed = { original_tag = HAW }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 120
+		complete_effect = {
+			dsa_haw_trust_crown_up_6 = yes
+			dsa_haw_trust_statehood_down_2 = yes
+			log = "DSA-LOG [GetDateText] world [ROOT.GetTag] haw_hear_crown"
+		}
+		ai_will_do = {
+			base = 0
+			modifier = { add = 2 dsa_haw_trust_crown_under_30 = yes }
+			modifier = { add = 2 has_country_flag = dsa_haw_leans_crown dsa_haw_trust_crown_under_65 = yes }
+		}
+	}
+	dsa_haw_hear_unions = {
+		icon = generic_political_rally
+		allowed = { original_tag = HAW }
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 120
+		complete_effect = {
+			dsa_haw_trust_unions_up_6 = yes
+			dsa_haw_trust_sugar_down_2 = yes
+			log = "DSA-LOG [GetDateText] world [ROOT.GetTag] haw_hear_unions"
+		}
+		ai_will_do = {
+			base = 0
+			modifier = { add = 2 dsa_haw_trust_unions_under_30 = yes }
+			modifier = { add = 2 has_country_flag = dsa_haw_leans_unions dsa_haw_trust_unions_under_65 = yes }
+		}
+	}
+	dsa_haw_offer_california = {
+		icon = generic_naval
+		allowed = { original_tag = HAW }
+		visible = {
+			NOT = { has_country_flag = dsa_haw_harbor_let }
+			NOT = { has_country_flag = dsa_haw_harbor_asked }
+			has_completed_focus = dsa_haw_the_empty_harbor
+		}
+		available = {
+			dsa_pacific_speaks = yes
+			event_target:dsa_pacific_voice = { NOT = { tag = ROOT } NOT = { has_war_with = ROOT } }
+		}
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			set_country_flag = { flag = dsa_haw_harbor_asked value = 1 days = 60 }
+			event_target:dsa_pacific_voice = { country_event = { id = dsa_haw.20 hours = 6 } }
+			custom_effect_tooltip = dsa_tt_haw_harbor_offer
+			log = "DSA-LOG [GetDateText] world [ROOT.GetTag] haw_offer_california"
+		}
+		ai_will_do = {
+			base = 3
+			modifier = { add = 4 check_variable = { dsa_haw_stores < 40 } }
+			modifier = { factor = 0 has_country_flag = dsa_haw_feeds_itself }
+			modifier = { factor = 0.3 has_country_flag = dsa_haw_ruled_by_crown }
+		}
+	}
+	dsa_haw_offer_britain = {
+		icon = generic_naval
+		allowed = { original_tag = HAW }
+		visible = {
+			NOT = { has_country_flag = dsa_haw_harbor_let }
+			NOT = { has_country_flag = dsa_haw_harbor_asked }
+			has_completed_focus = dsa_haw_the_empty_harbor
+		}
+		available = {
+			country_exists = ENG
+			ENG = { NOT = { has_war_with = ROOT } }
+		}
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			set_country_flag = { flag = dsa_haw_harbor_asked value = 1 days = 60 }
+			ENG = { country_event = { id = dsa_haw.20 hours = 6 } }
+			custom_effect_tooltip = dsa_tt_haw_harbor_offer
+			log = "DSA-LOG [GetDateText] world [ROOT.GetTag] haw_offer_britain"
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { add = 2 check_variable = { dsa_haw_stores < 40 } }
+			modifier = { factor = 0 has_country_flag = dsa_haw_feeds_itself }
+			modifier = { factor = 3 has_country_flag = dsa_haw_ruled_by_crown }
+		}
+	}
+	dsa_haw_offer_japan = {
+		icon = generic_naval
+		allowed = { original_tag = HAW }
+		visible = {
+			NOT = { has_country_flag = dsa_haw_harbor_let }
+			NOT = { has_country_flag = dsa_haw_harbor_asked }
+			has_completed_focus = dsa_haw_the_empty_harbor
+		}
+		available = {
+			country_exists = JAP
+			JAP = { NOT = { has_war_with = ROOT } }
+		}
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			set_country_flag = { flag = dsa_haw_harbor_asked value = 1 days = 60 }
+			JAP = { country_event = { id = dsa_haw.20 hours = 6 } }
+			custom_effect_tooltip = dsa_tt_haw_harbor_offer
+			log = "DSA-LOG [GetDateText] world [ROOT.GetTag] haw_offer_japan"
+		}
+		ai_will_do = {
+			base = 0
+			modifier = { add = 1 check_variable = { dsa_haw_stores < 40 } }
+			modifier = { factor = 0 has_country_flag = dsa_haw_feeds_itself }
+			modifier = { factor = 0 NOT = { dsa_haw_is_hungry = yes } }
+		}
+	}
+	dsa_haw_close_the_harbor = {
+		icon = generic_break_treaty
+		allowed = { original_tag = HAW }
+		visible = {
+			has_country_flag = dsa_haw_harbor_let
+		}
+		available = {
+			has_event_target = dsa_haw_patron
+		}
+		cost = 50
+		fire_only_once = no
+		days_re_enable = 365
+		complete_effect = {
+			event_target:dsa_haw_patron = { add_opinion_modifier = { target = ROOT modifier = dsa_haw_harbor_closed } }
+			dsa_haw_end_the_deal = yes
+			dsa_haw_trust_crown_up_10 = yes
+			log = "DSA-LOG [GetDateText] world [ROOT.GetTag] haw_close_the_harbor"
+		}
+		ai_will_do = {
+			base = 0
+			modifier = { add = 1 has_country_flag = dsa_haw_feeds_itself has_country_flag = dsa_haw_ruled_by_crown }
+		}
+	}
+	dsa_haw_island_vote = {
+		icon = generic_form_nation
+		allowed = { original_tag = HAW }
+		visible = {
+			has_completed_focus = dsa_haw_the_wider_ocean
+			any_owned_state = {
+				OR = { state = 639 state = 643 state = 636 state = 641 state = 726 }
+				NOT = { is_core_of = ROOT }
+			}
+		}
+		available = {
+			has_country_flag = dsa_haw_modern
+			has_country_flag = dsa_haw_three_years
+			has_war = no
+			has_stability > 0.5
+		}
+		cost = 75
+		fire_only_once = no
+		days_re_enable = 365
+		complete_effect = {
+			random_owned_state = {
+				limit = {
+					OR = { state = 639 state = 643 state = 636 state = 641 state = 726 }
+					NOT = { is_core_of = ROOT }
+				}
+				add_core_of = ROOT
+			}
+			log = "DSA-LOG [GetDateText] world [ROOT.GetTag] haw_island_vote"
+		}
+		ai_will_do = {
+			base = 10
 		}
 	}
 }
@@ -1901,6 +2438,113 @@ dsa_que_neighbors_category = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 dsa_que_knife_edge = yes }
+		}
+	}
+}
+
+dsa_sam_category = {
+	dsa_sam_ask_hawaii = {
+		icon = generic_political_address
+		allowed = { original_tag = SAM }
+		visible = {
+			country_exists = HAW
+			is_subject = no
+			NOT = { has_country_flag = dsa_sam_protected }
+		}
+		available = {
+			NOT = { has_war_with = HAW }
+		}
+		cost = 35
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = dsa_tt_sam_protector
+			HAW = { country_event = { id = dsa_sam.8 days = 3 } }
+			log = "DSA-LOG [GetDateText] world [ROOT.GetTag] sam_ask_hawaii"
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+	dsa_sam_ask_wellington = {
+		icon = generic_political_address
+		allowed = { original_tag = SAM }
+		visible = {
+			country_exists = NZL
+			is_subject = no
+			NOT = { has_country_flag = dsa_sam_protected }
+		}
+		available = {
+			NOT = { has_war_with = NZL }
+		}
+		cost = 35
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = dsa_tt_sam_protector
+			NZL = { country_event = { id = dsa_sam.8 days = 3 } }
+			log = "DSA-LOG [GetDateText] world [ROOT.GetTag] sam_ask_wellington"
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+	dsa_sam_bring_ripley_home = {
+		icon = generic_welfare
+		allowed = { original_tag = SAM }
+		cost = 35
+		fire_only_once = yes
+		complete_effect = {
+			add_stability = 0.05
+			add_popularity = { ideology = democratic popularity = 0.10 }
+			country_event = { id = dsa_sam.6 days = 30 }
+			log = "DSA-LOG [GetDateText] world [ROOT.GetTag] sam_bring_ripley_home"
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+	dsa_sam_one_samoa = {
+		icon = generic_form_nation
+		allowed = { original_tag = SAM }
+		visible = {
+			country_exists = NZL
+			NZL = { owns_state = 726 }
+		}
+		available = {
+			has_government = democratic
+			date > 1938.1.1
+			NOT = { has_war_with = NZL }
+		}
+		cost = 75
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = dsa_tt_sam_one_samoa
+			NZL = { country_event = { id = dsa_sam.9 days = 5 } }
+			log = "DSA-LOG [GetDateText] world [ROOT.GetTag] sam_one_samoa"
+		}
+		ai_will_do = {
+			base = 4
+		}
+	}
+	dsa_sam_ask_them_back = {
+		icon = generic_political_rally
+		allowed = { original_tag = SAM }
+		visible = {
+			has_country_flag = dsa_sam_captain_stays
+		}
+		available = {
+			date > 1937.6.1
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			if = { limit = { has_idea = dsa_sam_relief_ship_spirit } remove_ideas = dsa_sam_relief_ship_spirit }
+			add_ideas = dsa_sam_fono_spirit
+			set_politics = { ruling_party = democratic elections_allowed = yes }
+			add_popularity = { ideology = democratic popularity = 0.2 }
+			log = "DSA-LOG [GetDateText] world [ROOT.GetTag] sam_ask_them_back"
+		}
+		ai_will_do = {
+			base = 5
 		}
 	}
 }

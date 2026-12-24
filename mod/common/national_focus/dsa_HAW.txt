@@ -1,0 +1,1643 @@
+focus_tree = {
+	id = dsa_haw_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = HAW
+		}
+	}
+	default = no
+	reset_on_civilwar = no
+	initial_show_position = { focus = dsa_haw_whose_islands }
+	continuous_focus_position = { x = 50 y = 1920 }
+
+	shared_focus = dsa_the_great_collapse
+	shared_focus = dsa_the_guard_answers_to_the_state
+	shared_focus = dsa_a_sovereign_state
+	shared_focus = dsa_ag_weather_the_storm
+
+	focus = {
+		id = dsa_haw_whose_islands
+		icon = GFX_goal_generic_national_unity
+		x = 15
+		y = 0
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 80
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_political_power = 60
+			dsa_strengthen_government = yes
+		}
+	}
+
+	focus = {
+		id = dsa_haw_the_convention
+		icon = GFX_goal_support_democracy
+		x = 1
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_haw_whose_islands }
+		available = {
+			dsa_haw_open_to_statehood = yes
+			dsa_haw_trust_statehood_over_49 = yes
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 50
+			modifier = { factor = 10 has_country_flag = dsa_haw_ruled_by_statehood }
+			modifier = { factor = 0.1 OR = { has_country_flag = dsa_haw_leans_crown has_country_flag = dsa_haw_leans_sugar has_country_flag = dsa_haw_leans_unions has_country_flag = dsa_haw_leans_garrison } date < 1937.6.1 }
+		}
+		completion_reward = {
+			dsa_haw_government_of_statehood = yes
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = dsa_haw_the_delegate_comes_home
+		icon = GFX_goal_generic_political_pressure
+		x = 0
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_haw_the_convention }
+		mutually_exclusive = { focus = dsa_haw_the_engineer_of_the_pali_road }
+		available = {
+			has_country_flag = dsa_haw_ruled_by_statehood
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 12 }
+		completion_reward = {
+			dsa_haw_samuel_wilder_king_arrives = yes
+			promote_character = dsa_haw_samuel_wilder_king
+			dsa_haw_trust_statehood_up_10 = yes
+			dsa_haw_trust_crown_up_3 = yes
+		}
+	}
+
+	focus = {
+		id = dsa_haw_the_engineer_of_the_pali_road
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 2
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_haw_the_convention }
+		mutually_exclusive = { focus = dsa_haw_the_delegate_comes_home }
+		available = {
+			has_country_flag = dsa_haw_ruled_by_statehood
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			dsa_haw_john_wilson_arrives = yes
+			promote_character = dsa_haw_john_wilson
+			dsa_haw_trust_unions_up_10 = yes
+			dsa_haw_trust_crown_up_5 = yes
+		}
+	}
+
+	focus = {
+		id = dsa_haw_an_elected_governor
+		icon = GFX_goal_generic_national_unity
+		x = 1
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_haw_the_delegate_comes_home focus = dsa_haw_the_engineer_of_the_pali_road }
+		available = {
+			has_country_flag = dsa_haw_ruled_by_statehood
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 40 }
+		completion_reward = {
+			add_ideas = dsa_haw_commonwealth_spirit
+			set_politics = { ruling_party = democratic elections_allowed = yes }
+			dsa_haw_trust_unions_up_5 = yes
+			dsa_haw_trust_crown_up_5 = yes
+		}
+	}
+
+	focus = {
+		id = dsa_haw_the_star_that_waited
+		icon = GFX_goal_generic_improve_relations
+		x = 0
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_haw_an_elected_governor }
+		available = {
+			has_country_flag = dsa_haw_ruled_by_statehood
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			dsa_strengthen_standing = yes
+			if = { limit = { dsa_pacific_speaks = yes event_target:dsa_pacific_voice = { NOT = { tag = ROOT } } } event_target:dsa_pacific_voice = { add_opinion_modifier = { target = ROOT modifier = dsa_haw_readmission } } }
+			if = { limit = { FED = { exists = yes } } FED = { add_opinion_modifier = { target = ROOT modifier = dsa_haw_readmission } } }
+			dsa_haw_ships_up_10 = yes
+			dsa_haw_trust_statehood_up_10 = yes
+		}
+	}
+
+	focus = {
+		id = dsa_haw_a_civil_service_for_the_islands
+		icon = GFX_goal_generic_production2
+		x = 2
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_haw_an_elected_governor }
+		available = {
+			has_country_flag = dsa_haw_ruled_by_statehood
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_political_power = 75
+			dsa_strengthen_government = yes
+			dsa_haw_power_sugar_down_10 = yes
+		}
+	}
+
+	focus = {
+		id = dsa_haw_the_crown_returns
+		icon = GFX_focus_generic_monarchy_1
+		x = 7
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_haw_whose_islands }
+		available = {
+			dsa_haw_open_to_crown = yes
+			dsa_haw_trust_crown_over_54 = yes
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 6 has_country_flag = dsa_haw_leans_crown }
+			modifier = { factor = 10 has_country_flag = dsa_haw_ruled_by_crown }
+			modifier = { factor = 0.3 dsa_haw_trust_crown_under_55 = yes }
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			dsa_haw_government_of_crown = yes
+			add_stability = 0.05
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = dsa_haw_the_modern_kingdom
+		icon = GFX_focus_generic_monarchy_2
+		x = 5
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_haw_the_crown_returns }
+		mutually_exclusive = { focus = dsa_haw_the_crown_unbound }
+		available = {
+			has_country_flag = dsa_haw_ruled_by_crown
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			add_ideas = dsa_haw_modern_kingdom_spirit
+			set_country_flag = dsa_haw_modern
+			dsa_haw_trust_sugar_up_10 = yes
+			dsa_haw_trust_statehood_up_10 = yes
+			dsa_haw_trust_unions_down_5 = yes
+		}
+	}
+
+	focus = {
+		id = dsa_haw_treaties_with_the_powers
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 4
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_haw_the_modern_kingdom }
+		available = {
+			has_country_flag = dsa_haw_ruled_by_crown
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			dsa_strengthen_standing = yes
+			every_other_country = { limit = { OR = { tag = ENG tag = FRA tag = JAP } } add_opinion_modifier = { target = ROOT modifier = dsa_haw_treaty_of_friendship } }
+			dsa_haw_ships_up_10 = yes
+		}
+	}
+
+	focus = {
+		id = dsa_haw_the_king_who_went_round_the_world
+		icon = GFX_goal_generic_scientific_exchange
+		x = 4
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_haw_treaties_with_the_powers }
+		available = {
+			has_country_flag = dsa_haw_ruled_by_crown
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = dsa_haw_the_heirs_regiment
+		icon = GFX_goal_generic_military_sphere
+		x = 6
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_haw_the_modern_kingdom }
+		available = {
+			has_country_flag = dsa_haw_ruled_by_crown
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			dsa_haw_david_kawananakoa_arrives = yes
+			promote_character = dsa_haw_david_kawananakoa
+			add_manpower = 2000
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = dsa_haw_the_crown_unbound
+		icon = GFX_goal_support_fascism
+		x = 9
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_haw_the_crown_returns }
+		mutually_exclusive = { focus = dsa_haw_the_modern_kingdom }
+		available = {
+			has_country_flag = dsa_haw_ruled_by_crown
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 1 }
+		completion_reward = {
+			add_ideas = dsa_haw_crown_unbound_spirit
+			set_country_flag = dsa_haw_unbound
+			set_politics = { ruling_party = fascism elections_allowed = no }
+			add_popularity = { ideology = fascism popularity = 0.2 }
+			dsa_haw_the_privy_council_arrives = yes
+			promote_character = dsa_haw_the_privy_council
+			dsa_haw_trust_sugar_down_15 = yes
+			dsa_haw_trust_garrison_down_10 = yes
+			dsa_haw_trust_statehood_down_25 = yes
+			dsa_haw_trust_unions_down_20 = yes
+		}
+	}
+
+	focus = {
+		id = dsa_haw_one_loyal_guard
+		icon = GFX_goal_generic_military_deal
+		x = 8
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_haw_the_crown_unbound }
+		available = {
+			has_country_flag = dsa_haw_ruled_by_crown
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			army_experience = 20
+			add_manpower = 1500
+			dsa_haw_trust_garrison_down_10 = yes
+			country_event = { id = dsa_haw.55 days = 20 }
+		}
+	}
+
+	focus = {
+		id = dsa_haw_hawaii_for_the_hawaiians
+		icon = GFX_goal_generic_dangerous_deal
+		x = 10
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_haw_the_crown_unbound }
+		available = {
+			has_country_flag = dsa_haw_ruled_by_crown
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 0 }
+		completion_reward = {
+			custom_effect_tooltip = dsa_tt_haw_nothing_good
+			country_event = { id = dsa_haw.50 }
+		}
+	}
+
+	focus = {
+		id = dsa_haw_the_second_list
+		icon = GFX_goal_generic_propaganda
+		x = 10
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_haw_hawaii_for_the_hawaiians }
+		available = {
+			has_country_flag = dsa_haw_ruled_by_crown
+			has_country_flag = dsa_haw_register
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 0 }
+		completion_reward = {
+			custom_effect_tooltip = dsa_tt_haw_nothing_good
+			country_event = { id = dsa_haw.51 }
+		}
+	}
+
+	focus = {
+		id = dsa_haw_the_ships_at_pier_seven
+		icon = GFX_goal_generic_occupy_states_coastal
+		x = 10
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_haw_the_second_list }
+		available = {
+			has_country_flag = dsa_haw_ruled_by_crown
+			has_country_flag = dsa_haw_struck
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 0 }
+		completion_reward = {
+			custom_effect_tooltip = dsa_tt_haw_nothing_good
+			country_event = { id = dsa_haw.52 }
+		}
+	}
+
+	focus = {
+		id = dsa_haw_the_board_meets
+		icon = GFX_goal_generic_trade
+		x = 13
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_haw_whose_islands }
+		available = {
+			dsa_haw_open_to_sugar = yes
+			dsa_haw_trust_sugar_over_49 = yes
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 6
+			modifier = { factor = 6 has_country_flag = dsa_haw_leans_sugar }
+			modifier = { factor = 10 has_country_flag = dsa_haw_ruled_by_sugar }
+			modifier = { factor = 0.3 dsa_haw_trust_sugar_under_55 = yes }
+		}
+		completion_reward = {
+			dsa_haw_government_of_sugar = yes
+			add_ideas = dsa_haw_company_republic_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_haw_one_shipping_line
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 12
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_haw_the_board_meets }
+		available = {
+			has_country_flag = dsa_haw_ruled_by_sugar
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			dsa_haw_ships_up_15 = yes
+			add_political_power = 25
+			dsa_haw_trust_statehood_up_5 = yes
+		}
+	}
+
+	focus = {
+		id = dsa_haw_company_stores
+		icon = GFX_goal_generic_consumer_goods
+		x = 14
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_haw_the_board_meets }
+		available = {
+			has_country_flag = dsa_haw_ruled_by_sugar
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			dsa_haw_stores_up_15 = yes
+			add_political_power = 50
+			dsa_haw_trust_unions_down_10 = yes
+		}
+	}
+
+	focus = {
+		id = dsa_haw_a_republic_of_shareholders
+		icon = GFX_goal_generic_forceful_treaty
+		x = 13
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_haw_one_shipping_line }
+		prerequisite = { focus = dsa_haw_company_stores }
+		available = {
+			has_country_flag = dsa_haw_ruled_by_sugar
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			dsa_strengthen_government = yes
+			add_stability = -0.03
+			add_political_power = 100
+			dsa_haw_trust_crown_down_10 = yes
+			dsa_haw_trust_unions_down_10 = yes
+			dsa_haw_trust_sugar_up_10 = yes
+		}
+	}
+
+	focus = {
+		id = dsa_haw_orders_from_the_department
+		icon = GFX_goal_generic_position_armies
+		x = 18
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_haw_whose_islands }
+		available = {
+			dsa_haw_open_to_garrison = yes
+			custom_trigger_tooltip = { tooltip = dsa_tt_haw_window_open check_variable = { dsa_haw_stores > 0 } }
+			dsa_haw_power_garrison_over_49 = yes
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 3
+			modifier = { factor = 6 has_country_flag = dsa_haw_leans_garrison }
+			modifier = { factor = 10 has_country_flag = dsa_haw_ruled_by_garrison }
+			modifier = { factor = 0.3 dsa_haw_trust_garrison_under_55 = yes }
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			dsa_haw_government_of_garrison = yes
+			set_country_flag = dsa_haw_garrison_settled
+			add_ideas = dsa_haw_provost_courts_spirit
+			add_stability = -0.05
+			if = { limit = { has_idea = dsa_haw_garrison_without_a_country_spirit } remove_ideas = dsa_haw_garrison_without_a_country_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_haw_the_department_takes_the_mills
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 16
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_haw_orders_from_the_department }
+		available = {
+			has_country_flag = dsa_haw_ruled_by_garrison
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			629 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+			dsa_haw_trust_sugar_down_15 = yes
+			dsa_haw_power_sugar_down_20 = yes
+			if = { limit = { has_idea = dsa_haw_big_five_spirit } remove_ideas = dsa_haw_big_five_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_haw_curfew
+		icon = GFX_goal_generic_propaganda
+		x = 20
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_haw_orders_from_the_department }
+		available = {
+			has_country_flag = dsa_haw_ruled_by_garrison
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_political_power = 75
+			army_experience = 15
+			add_stability = -0.03
+			dsa_haw_trust_unions_down_10 = yes
+			dsa_haw_trust_statehood_down_10 = yes
+		}
+	}
+
+	focus = {
+		id = dsa_haw_hand_back_the_keys
+		icon = GFX_goal_support_democracy
+		x = 18
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_haw_orders_from_the_department }
+		available = {
+			has_country_flag = dsa_haw_ruled_by_garrison
+			date > 1937.6.1
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			if = { limit = { has_idea = dsa_haw_provost_courts_spirit } remove_ideas = dsa_haw_provost_courts_spirit }
+			add_stability = 0.10
+			dsa_haw_government_of_statehood = yes
+			dsa_haw_trust_unions_up_10 = yes
+			dsa_haw_trust_crown_up_10 = yes
+		}
+	}
+
+	focus = {
+		id = dsa_haw_one_union
+		icon = GFX_goal_support_communism
+		x = 23
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_haw_whose_islands }
+		available = {
+			dsa_haw_open_to_unions = yes
+			dsa_haw_trust_unions_over_54 = yes
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 8
+			modifier = { factor = 6 has_country_flag = dsa_haw_leans_unions }
+			modifier = { factor = 10 has_country_flag = dsa_haw_ruled_by_unions }
+			modifier = { factor = 0.3 dsa_haw_trust_unions_under_55 = yes }
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			dsa_haw_government_of_unions = yes
+			add_ideas = dsa_haw_workers_commonwealth_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_haw_minutes_in_seven_languages
+		icon = GFX_goal_generic_propaganda
+		x = 22
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_haw_one_union }
+		available = {
+			has_country_flag = dsa_haw_ruled_by_unions
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			dsa_strengthen_relief = yes
+			dsa_haw_trust_unions_up_5 = yes
+			dsa_haw_trust_crown_up_5 = yes
+		}
+	}
+
+	focus = {
+		id = dsa_haw_the_docks_hire_themselves
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 24
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_haw_one_union }
+		available = {
+			has_country_flag = dsa_haw_ruled_by_unions
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			629 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+			dsa_haw_power_sugar_down_10 = yes
+		}
+	}
+
+	focus = {
+		id = dsa_haw_a_commonwealth_of_labor
+		icon = GFX_goal_generic_national_unity
+		x = 23
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_haw_minutes_in_seven_languages }
+		prerequisite = { focus = dsa_haw_the_docks_hire_themselves }
+		available = {
+			has_country_flag = dsa_haw_ruled_by_unions
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			dsa_strengthen_government = yes
+			add_stability = 0.05
+			add_political_power = 50
+			dsa_haw_trust_statehood_up_10 = yes
+		}
+	}
+
+	focus = {
+		id = dsa_haw_who_may_vote
+		icon = GFX_goal_generic_political_pressure
+		x = 28
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_haw_whose_islands }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 14 }
+		completion_reward = {
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = dsa_haw_citizens_of_the_islands
+		icon = GFX_goal_generic_national_unity
+		x = 27
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_haw_who_may_vote }
+		mutually_exclusive = { focus = dsa_haw_the_loyalty_campaign }
+		available = {
+			NOT = { has_country_flag = dsa_haw_ruled_by_garrison }
+			NOT = { has_country_flag = dsa_haw_unbound }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_MANPOWER }
+		ai_will_do = { base = 30 }
+		completion_reward = {
+			add_stability = 0.05
+			add_manpower = 3000
+			dsa_haw_trust_unions_up_12 = yes
+			dsa_haw_trust_sugar_down_5 = yes
+			if = { limit = { has_idea = dsa_haw_no_majority_spirit } remove_ideas = dsa_haw_no_majority_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_haw_the_language_schools
+		icon = GFX_goal_generic_scientific_exchange
+		x = 26
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_haw_citizens_of_the_islands }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			dsa_strengthen_relief = yes
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_haw_commissions_open_to_all
+		icon = GFX_goal_generic_military_sphere
+		x = 28
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_haw_citizens_of_the_islands }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_ideas = dsa_haw_open_ranks_spirit
+			army_experience = 15
+			dsa_haw_trust_garrison_down_5 = yes
+		}
+	}
+
+	focus = {
+		id = dsa_haw_the_loyalty_campaign
+		icon = GFX_goal_generic_intelligence_exchange
+		x = 29
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_haw_who_may_vote }
+		mutually_exclusive = { focus = dsa_haw_citizens_of_the_islands }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS }
+		ai_will_do = { base = 0 }
+		completion_reward = {
+			add_ideas = dsa_haw_register_spirit
+			add_stability = -0.05
+			dsa_haw_trust_unions_down_20 = yes
+			dsa_haw_trust_crown_down_5 = yes
+			if = { limit = { country_exists = JAP } JAP = { add_opinion_modifier = { target = ROOT modifier = dsa_haw_people_sent_away } } }
+		}
+	}
+
+	focus = {
+		id = dsa_haw_the_sheds_at_pier_eleven
+		icon = GFX_goal_generic_consumer_goods
+		x = 42
+		y = 0
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS }
+		ai_will_do = {
+			base = 90
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			dsa_haw_stores_up_10 = yes
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_haw_emergency_planting
+		icon = GFX_focus_generic_farmland
+		x = 41
+		y = 1
+		cost = 5
+		prerequisite = { focus = dsa_haw_the_sheds_at_pier_eleven }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS }
+		ai_will_do = {
+			base = 90
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			dsa_haw_fields_up_10 = yes
+			dsa_haw_trust_unions_up_5 = yes
+			dsa_haw_trust_sugar_down_3 = yes
+		}
+	}
+
+	focus = {
+		id = dsa_haw_the_fishing_fleet
+		icon = GFX_focus_PHI_rally_the_fisherfolk
+		x = 43
+		y = 1
+		cost = 5
+		prerequisite = { focus = dsa_haw_the_sheds_at_pier_eleven }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS }
+		ai_will_do = { base = 60 }
+		completion_reward = {
+			dsa_haw_fields_up_5 = yes
+			dsa_haw_trust_unions_up_3 = yes
+		}
+	}
+
+	focus = {
+		id = dsa_haw_survey_the_land
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 40
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_haw_emergency_planting }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS }
+		ai_will_do = {
+			base = 80
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			country_event = { id = dsa_haw.19 }
+		}
+	}
+
+	focus = {
+		id = dsa_haw_two_just_claims
+		icon = GFX_focus_generic_land_redistribution
+		x = 40
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_haw_survey_the_land }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS }
+		ai_will_do = {
+			base = 70
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			if = { limit = { has_country_flag = dsa_haw_ruled_by_crown } country_event = { id = dsa_haw.17 } }
+			else = { country_event = { id = dsa_haw.16 } }
+		}
+	}
+
+	focus = {
+		id = dsa_haw_break_the_agencies
+		icon = GFX_goal_generic_demand_territory
+		x = 42
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_haw_emergency_planting }
+		available = {
+			NOT = { has_country_flag = dsa_haw_ruled_by_sugar }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 8
+			modifier = { factor = 0.2 dsa_haw_trust_sugar_under_45 = yes dsa_haw_power_sugar_over_55 = yes }
+		}
+		completion_reward = {
+			add_political_power = -50
+			dsa_haw_power_sugar_down_25 = yes
+			dsa_haw_trust_sugar_down_15 = yes
+			dsa_haw_trust_unions_up_8 = yes
+			dsa_haw_trust_statehood_up_3 = yes
+			if = { limit = { has_idea = dsa_haw_big_five_spirit } remove_ideas = dsa_haw_big_five_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_haw_homesteads_and_harbors
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 33
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_haw_two_just_claims }
+		available = {
+			has_country_flag = dsa_haw_ruled_by_statehood
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 80
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_ideas = dsa_haw_homestead_harbors_spirit
+			dsa_haw_fields_up_12 = yes
+			dsa_haw_trust_statehood_up_5 = yes
+		}
+	}
+
+	focus = {
+		id = dsa_haw_small_farms
+		icon = GFX_focus_generic_farmland
+		x = 32
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_haw_homesteads_and_harbors }
+		available = {
+			has_country_flag = dsa_haw_ruled_by_statehood
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 70 }
+		completion_reward = {
+			dsa_haw_fields_up_20 = yes
+			dsa_haw_trust_crown_up_5 = yes
+			dsa_haw_trust_unions_up_5 = yes
+		}
+	}
+
+	focus = {
+		id = dsa_haw_mainland_money
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 34
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_haw_homesteads_and_harbors }
+		available = {
+			has_country_flag = dsa_haw_ruled_by_statehood
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			629 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+			dsa_haw_ships_up_10 = yes
+		}
+	}
+
+	focus = {
+		id = dsa_haw_king_cane
+		icon = GFX_goal_generic_consumer_goods
+		x = 36
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_haw_two_just_claims }
+		available = {
+			has_country_flag = dsa_haw_ruled_by_sugar
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = {
+			base = 80
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_ideas = dsa_haw_king_cane_spirit
+			1245 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			dsa_haw_ships_up_15 = yes
+			dsa_haw_trust_sugar_up_10 = yes
+			dsa_haw_trust_unions_down_15 = yes
+			if = { limit = { has_idea = dsa_haw_big_five_spirit } remove_ideas = dsa_haw_big_five_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_haw_doles_island
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 36
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_haw_king_cane }
+		available = {
+			has_country_flag = dsa_haw_ruled_by_sugar
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 40
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			1245 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			dsa_haw_ships_up_10 = yes
+			dsa_haw_trust_sugar_up_5 = yes
+		}
+	}
+
+	focus = {
+		id = dsa_haw_the_crown_lands
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 38
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_haw_two_just_claims }
+		mutually_exclusive = { focus = dsa_haw_mountains_to_the_sea }
+		available = {
+			has_country_flag = dsa_haw_ruled_by_crown
+			has_country_flag = dsa_haw_modern
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 40 }
+		completion_reward = {
+			add_ideas = dsa_haw_crown_lands_spirit
+			629 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			dsa_haw_fields_up_8 = yes
+			dsa_haw_trust_unions_down_10 = yes
+			dsa_haw_trust_sugar_up_5 = yes
+			if = { limit = { has_idea = dsa_haw_big_five_spirit } remove_ideas = dsa_haw_big_five_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_haw_the_iron_works_of_the_kingdom
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 38
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_haw_the_crown_lands }
+		available = {
+			has_country_flag = dsa_haw_ruled_by_crown
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 25
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			629 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = dsa_haw_mountains_to_the_sea
+		icon = GFX_focus_generic_land_redistribution
+		x = 41
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_haw_two_just_claims }
+		mutually_exclusive = { focus = dsa_haw_the_crown_lands }
+		available = {
+			has_country_flag = dsa_haw_ruled_by_crown
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 60 }
+		completion_reward = {
+			add_ideas = dsa_haw_mountains_to_the_sea_spirit
+			if = { limit = { has_idea = dsa_haw_big_five_spirit } remove_ideas = dsa_haw_big_five_spirit }
+			dsa_haw_fields_up_20 = yes
+			dsa_haw_power_sugar_down_15 = yes
+			dsa_haw_trust_crown_up_8 = yes
+			dsa_haw_trust_sugar_down_8 = yes
+		}
+	}
+
+	focus = {
+		id = dsa_haw_the_fishponds
+		icon = GFX_focus_PHI_rally_the_fisherfolk
+		x = 40
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_haw_mountains_to_the_sea }
+		available = {
+			has_country_flag = dsa_haw_ruled_by_crown
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS }
+		ai_will_do = { base = 60 }
+		completion_reward = {
+			dsa_haw_fields_up_12 = yes
+			dsa_strengthen_farms = yes
+		}
+	}
+
+	focus = {
+		id = dsa_haw_land_for_the_people
+		icon = GFX_goal_generic_national_unity
+		x = 42
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_haw_mountains_to_the_sea }
+		available = {
+			has_country_flag = dsa_haw_ruled_by_crown
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 60 }
+		completion_reward = {
+			dsa_haw_fields_up_12 = yes
+			add_manpower = 3000
+			add_stability = 0.05
+			dsa_haw_trust_unions_up_15 = yes
+			dsa_haw_trust_crown_up_5 = yes
+		}
+	}
+
+	focus = {
+		id = dsa_haw_the_fields_to_those_who_work_them
+		icon = GFX_goal_support_communism
+		x = 44
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_haw_two_just_claims }
+		available = {
+			has_country_flag = dsa_haw_ruled_by_unions
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS }
+		ai_will_do = {
+			base = 80
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_ideas = dsa_haw_worked_in_common_spirit
+			dsa_haw_fields_up_20 = yes
+			dsa_haw_power_sugar_down_30 = yes
+			dsa_haw_trust_sugar_down_25 = yes
+			dsa_haw_ships_down_10 = yes
+			if = { limit = { has_idea = dsa_haw_big_five_spirit } remove_ideas = dsa_haw_big_five_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_haw_the_mill_at_waipahu
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 44
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_haw_the_fields_to_those_who_work_them }
+		available = {
+			has_country_flag = dsa_haw_ruled_by_unions
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 60
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			629 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			dsa_haw_fields_up_12 = yes
+			dsa_strengthen_works = yes
+		}
+	}
+
+	focus = {
+		id = dsa_haw_requisition
+		icon = GFX_goal_generic_military_deal
+		x = 46
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_haw_two_just_claims }
+		available = {
+			OR = { has_country_flag = dsa_haw_ruled_by_garrison has_country_flag = dsa_haw_unbound }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS }
+		ai_will_do = { base = 70 }
+		completion_reward = {
+			add_ideas = dsa_haw_requisition_spirit
+			dsa_haw_fields_up_20 = yes
+			dsa_haw_stores_up_15 = yes
+			dsa_haw_trust_unions_down_15 = yes
+			dsa_haw_trust_crown_down_10 = yes
+			dsa_haw_trust_sugar_down_10 = yes
+		}
+	}
+
+	focus = {
+		id = dsa_haw_fair_price
+		icon = GFX_goal_generic_trade
+		x = 46
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_haw_small_farms focus = dsa_haw_doles_island focus = dsa_haw_the_iron_works_of_the_kingdom focus = dsa_haw_land_for_the_people focus = dsa_haw_the_mill_at_waipahu focus = dsa_haw_requisition }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS }
+		ai_will_do = { base = 50 }
+		completion_reward = {
+			dsa_haw_fields_up_12 = yes
+			add_political_power = -50
+			dsa_haw_power_sugar_down_15 = yes
+			dsa_haw_trust_crown_up_5 = yes
+			dsa_haw_trust_unions_up_5 = yes
+			if = { limit = { has_idea = dsa_haw_big_five_spirit } remove_ideas = dsa_haw_big_five_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_haw_the_empty_harbor
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		x = 52
+		y = 0
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = {
+			base = 70
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			custom_effect_tooltip = dsa_tt_haw_harbor_decisions
+			navy_experience = 10
+		}
+	}
+
+	focus = {
+		id = dsa_haw_fuel_farms_on_the_ridge
+		icon = GFX_goal_generic_oil_refinery
+		x = 49
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_haw_the_empty_harbor }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_fuel = 50000
+			add_political_power = 25
+			if = { limit = { has_idea = dsa_haw_everything_comes_by_ship_spirit } remove_ideas = dsa_haw_everything_comes_by_ship_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_haw_an_inter_island_line
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 51
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_haw_the_empty_harbor }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_offsite_building = { type = industrial_complex level = 1 }
+			dsa_haw_fields_up_3 = yes
+			dsa_haw_trust_crown_up_3 = yes
+			if = { limit = { has_idea = dsa_haw_everything_comes_by_ship_spirit } remove_ideas = dsa_haw_everything_comes_by_ship_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_haw_the_navy_yard
+		icon = GFX_goal_generic_build_navy
+		x = 54
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_haw_the_empty_harbor }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			629 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+			navy_experience = 10
+		}
+	}
+
+	focus = {
+		id = dsa_haw_a_consul_from_everywhere
+		icon = GFX_goal_generic_improve_relations
+		x = 51
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_haw_an_inter_island_line }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			dsa_strengthen_standing = yes
+			every_other_country = { limit = { OR = { dsa_is_state_nation = yes tag = PHI tag = AST tag = NZL } } add_opinion_modifier = { target = ROOT modifier = dsa_haw_island_consuls } }
+			dsa_haw_ships_up_5 = yes
+		}
+	}
+
+	focus = {
+		id = dsa_haw_midway_and_johnston
+		icon = GFX_focus_generic_western_pacific
+		x = 55
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_haw_the_navy_yard }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = {
+			base = 12
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			631 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+			630 = { add_building_construction = { type = air_base level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = dsa_haw_the_patrol_wing
+		icon = GFX_goal_generic_air_naval_bomber
+		x = 55
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_haw_midway_and_johnston }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_ideas = dsa_haw_patrol_wing_spirit
+			air_experience = 15
+			add_tech_bonus = { name = dsa_haw_patrol bonus = 0.5 uses = 1 category = naval_air }
+		}
+	}
+
+	focus = {
+		id = dsa_haw_yarnells_exercise
+		icon = GFX_goal_generic_navy_carrier
+		x = 53
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_haw_the_navy_yard }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			navy_experience = 25
+			add_doctrine_cost_reduction = { name = dsa_haw_yarnell cost_reduction = 0.5 uses = 2 category = naval_doctrine }
+		}
+	}
+
+	focus = {
+		id = dsa_haw_the_islands_own_army
+		icon = GFX_goal_generic_military_sphere
+		x = 51
+		y = 5
+		cost = 10
+		available = {
+			OR = { has_country_flag = dsa_haw_garrison_settled has_country_flag = dsa_haw_garrison_gone dsa_haw_trust_garrison_over_59 = yes }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 20
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			set_country_flag = dsa_haw_garrison_settled
+			army_experience = 20
+			dsa_strengthen_training = yes
+			dsa_haw_trust_garrison_up_10 = yes
+			if = { limit = { has_idea = dsa_haw_garrison_without_a_country_spirit } remove_ideas = dsa_haw_garrison_without_a_country_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_haw_island_marines
+		icon = GFX_goal_generic_special_forces
+		x = 49
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_haw_the_islands_own_army }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 14
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_ideas = dsa_haw_island_marines_spirit
+			add_tech_bonus = { name = dsa_haw_marines bonus = 1 uses = 1 category = marine_tech }
+		}
+	}
+
+	focus = {
+		id = dsa_haw_landing_boats
+		icon = GFX_focus_generic_naval_invasion
+		x = 49
+		y = 7
+		cost = 10
+		prerequisite = { focus = dsa_haw_island_marines }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_NAVY_XP }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_tech_bonus = { name = dsa_haw_landing bonus = 1 uses = 1 category = tp_tech }
+			navy_experience = 10
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = dsa_haw_the_forts_of_oahu
+		icon = GFX_goal_generic_fortify_city
+		x = 51
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_haw_the_islands_own_army }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_ideas = dsa_haw_forts_of_oahu_spirit
+			629 = { add_building_construction = { type = anti_air_building level = 2 instant_build = yes } add_building_construction = { type = coastal_bunker level = 2 province = 4180 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = dsa_haw_the_small_craft
+		icon = GFX_focus_PHI_mosquito_fleet
+		x = 53
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_haw_the_islands_own_army }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		ai_will_do = { base = 14 }
+		completion_reward = {
+			add_ideas = dsa_haw_small_craft_spirit
+			dsa_haw_arm_the_small_craft = yes
+			navy_experience = 15
+		}
+	}
+
+	focus = {
+		id = dsa_haw_hire_the_sampans
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 52
+		y = 7
+		cost = 10
+		prerequisite = { focus = dsa_haw_the_small_craft }
+		mutually_exclusive = { focus = dsa_haw_seize_the_sampans }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			add_political_power = -40
+			dsa_haw_fields_down_3 = yes
+			add_equipment_to_stockpile = { type = convoy_1 amount = 15 }
+			dsa_haw_trust_unions_up_10 = yes
+		}
+	}
+
+	focus = {
+		id = dsa_haw_seize_the_sampans
+		icon = GFX_goal_generic_military_deal
+		x = 54
+		y = 7
+		cost = 10
+		prerequisite = { focus = dsa_haw_the_small_craft }
+		mutually_exclusive = { focus = dsa_haw_hire_the_sampans }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		ai_will_do = { base = 1 }
+		completion_reward = {
+			dsa_haw_fields_down_6 = yes
+			add_equipment_to_stockpile = { type = convoy_1 amount = 10 }
+			dsa_haw_trust_unions_down_20 = yes
+			add_stability = -0.03
+		}
+	}
+
+	focus = {
+		id = dsa_haw_a_deed_of_1887
+		icon = GFX_focus_PHI_malayo_polynesia
+		x = 8
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_haw_treaties_with_the_powers focus = dsa_haw_one_loyal_guard }
+		available = {
+			has_country_flag = dsa_haw_ruled_by_crown
+			custom_trigger_tooltip = { tooltip = dsa_tt_haw_islands_fed check_variable = { dsa_haw_gap < 1 } }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE FOCUS_FILTER_ANNEXATION }
+		ai_will_do = { base = 60 }
+		completion_reward = {
+			add_political_power = 50
+			navy_experience = 10
+			642 = { add_building_construction = { type = air_base level = 1 instant_build = yes } }
+			727 = { add_building_construction = { type = air_base level = 1 instant_build = yes } }
+			dsa_haw_trust_crown_up_5 = yes
+		}
+	}
+
+	focus = {
+		id = dsa_haw_a_letter_to_samoa
+		icon = GFX_goal_generic_national_unity
+		x = 7
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_haw_a_deed_of_1887 }
+		available = {
+			has_country_flag = dsa_haw_ruled_by_crown
+			has_country_flag = dsa_haw_modern
+			country_exists = SAM
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 25 }
+		completion_reward = {
+			custom_effect_tooltip = dsa_tt_haw_offer_samoa
+			if = { limit = { country_exists = SAM } SAM = { country_event = { id = dsa_haw.30 days = 2 } } }
+		}
+	}
+
+	focus = {
+		id = dsa_haw_the_wider_ocean
+		icon = GFX_focus_generic_western_pacific
+		x = 6
+		y = 7
+		cost = 10
+		prerequisite = { focus = dsa_haw_a_letter_to_samoa }
+		available = {
+			has_country_flag = dsa_haw_ruled_by_crown
+			has_country_flag = dsa_haw_modern
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			custom_effect_tooltip = dsa_tt_haw_offer_powers
+			if = { limit = { country_exists = ENG } ENG = { country_event = { id = dsa_haw.33 days = 2 } } }
+			if = { limit = { country_exists = FRA } FRA = { country_event = { id = dsa_haw.33 days = 4 } } }
+			custom_effect_tooltip = dsa_tt_haw_island_vote
+		}
+	}
+
+	focus = {
+		id = dsa_haw_a_seat_for_new_zealand
+		icon = GFX_focus_generic_new_zealand
+		x = 8
+		y = 7
+		cost = 10
+		prerequisite = { focus = dsa_haw_a_letter_to_samoa }
+		available = {
+			has_country_flag = dsa_haw_ruled_by_crown
+			has_country_flag = dsa_haw_modern
+			country_exists = NZL
+			NZL = { is_in_faction = no }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			custom_effect_tooltip = dsa_tt_haw_offer_new_zealand
+			if = { limit = { country_exists = NZL } NZL = { country_event = { id = dsa_haw.38 days = 2 } } }
+		}
+	}
+
+	focus = {
+		id = dsa_haw_lessons_of_the_pa
+		icon = GFX_goal_generic_fortify_city
+		x = 8
+		y = 8
+		cost = 10
+		prerequisite = { focus = dsa_haw_a_seat_for_new_zealand }
+		available = {
+			has_country_flag = dsa_haw_new_zealand_joined
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { base = 30 }
+		completion_reward = {
+			add_ideas = dsa_haw_lessons_of_the_pa_spirit
+			army_experience = 25
+		}
+	}
+
+	focus = {
+		id = dsa_haw_the_fortified_village
+		icon = GFX_goal_generic_construct_military
+		x = 8
+		y = 9
+		cost = 10
+		prerequisite = { focus = dsa_haw_lessons_of_the_pa }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			add_ideas = dsa_haw_fortified_village_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_haw_take_what_was_promised
+		icon = GFX_goal_generic_occupy_start_war
+		x = 10
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_haw_a_deed_of_1887 }
+		available = {
+			has_country_flag = dsa_haw_ruled_by_crown
+			has_country_flag = dsa_haw_unbound
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		ai_will_do = { base = 1 }
+		completion_reward = {
+			if = { limit = { country_exists = NZL } NZL = { save_event_target_as = dsa_haw_target } create_wargoal = { type = take_state_focus target = NZL generator = { 726 } expire = 730 } }
+			add_war_support = 0.05
+			add_stability = -0.05
+		}
+	}
+
+	focus = {
+		id = dsa_haw_the_long_voyage_south
+		icon = GFX_focus_generic_naval_invasion
+		x = 10
+		y = 7
+		cost = 10
+		prerequisite = { focus = dsa_haw_take_what_was_promised }
+		available = {
+			has_country_flag = dsa_haw_ruled_by_crown
+			has_country_flag = dsa_haw_unbound
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		ai_will_do = { base = 0 }
+		completion_reward = {
+			if = { limit = { country_exists = NZL } create_wargoal = { type = annex_everything target = NZL expire = 730 } NZL = { add_ideas = dsa_haw_lessons_of_the_pa_spirit } }
+			add_stability = -0.05
+		}
+	}
+
+}
