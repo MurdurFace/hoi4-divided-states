@@ -19,6 +19,7 @@ Japan ever declared war on the old `USA`, and which agendas the states drew with
 | 1.4k, in the background | Off | January 1945, in 29 minutes | No Divided States errors, 33 states left (one over), 8 in federations, 48 countries took a path. Three provinces left and five signed. Ontario let Windsor go at the third asking. Everything else met. |
 | 1.4l, in the background | Off | January 1945, in 30 minutes | No Divided States errors, and nobody joined a bloc it was at war with. A quiet game: 5 wars to 1942 (0.9 a year, under two), 33 states left (one over), 5 in federations, the restored United States at 28%. Five provinces were wary; two left and six signed. |
 | 1.4m, in the background | Off | January 1945, in 29 minutes | The first run with elections that vary: North Dakota, New York, Arkansas, New Mexico and Minnesota changed hands. No Divided States errors, 26 states left, 10 in federations, 7 governments fell by force. Germany moved sooner: war in Europe in August 1938. All four wary provinces left and five signed. Missed: Oregon was gone by the end of 1938, and the restored United States held 26%. |
+| 1.4n, in the background | On | January 1945, in 30 minutes | No Divided States errors, 32 states left, 5 in federations. Two provinces were wary; only Quebec left and seven signed, so one short of the target. The restored United States held 27%. It attacked North Dakota in April 1944, two days after that state joined the Allies, and so was at war with Britain and France. |
 
 **Fixed after 1.4a**
 - The error: Mexico's decision to look to San Antonio asked for a state that no longer spoke for the border. Every such decision now asks
@@ -59,9 +60,14 @@ from 1.4h on every run has its own dice.
 time: Florida, Maine, Missouri, Maine again, South Carolina, Oklahoma and Oregon changed hands in that order in six runs out of twelve. Players of 1.0 to 1.3
 have had this too. The day now only sets a flag, and the state's next daily pulse draws the winner.
 
-**For a decision: Canada may lose too many provinces.** From 1.4f to 1.4l 4, 4, 8, 5, 7, 3 and 2 left: 4.7 on average. Up to 1.4j all 20 wary ones did, and so did 10 of the 25 others.
+**For a decision: Canada may lose too many provinces.** From 1.4f to 1.4n 4, 4, 8, 5, 7, 3, 2, 4 and 1 left: 4.2 on average. Up to 1.4j all 20 wary ones did, and so did 10 of the 25 others.
 Standing falls by 1 a month from 50, new terms can only be asked for at 40 or more, and a vote on leaving only needs less than 40. A province that has not
 asked by the end of 1936 mostly drifts out. Letting provinces ask at 25 or more would give them a way back.
+
+**For a decision: Washington against the Allies.** When a state joins a foreign alliance, Washington's AI takes a war goal on it two times in five
+(`tools/patrons.py`, event 91), whoever the patron is. A democratic Washington could refuse to do that to a fellow democracy's ally. Seen once, in 1.4n.
+
+**For a decision: the restored United States** held 25 to 28% of the lower 48 in 1.4d, h, l, m and n, against a target of under a quarter.
 
 **To watch:** how many provinces leave (four in 1.3a, six in 1.4a, five in 1.4b).
 
