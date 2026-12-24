@@ -21,7 +21,11 @@ Most of the ideas for Hawaii came from the_metal_waffle. Thank you.
   Francisco's canneries, a road south, equal rights, and a very long coast.
 - **Guam and Samoa** have their real governors, four spirits each, events and decisions. Either can put its own congress
   in charge, and either can ask a neighbor for protection.
-- **If your game is not in English,** you now see our text in English. You used to see countries without names and codes in place of words.
+
+## 1.4.1 - text in other languages
+
+- If your game is not in English, you now see the mod's text in English. You used to see countries without names and codes in place of words. Sorry about that.
+- Nothing else has changed, and games you have running can go on.
 
 ## 1.4.0 - the rest of the world
 
