@@ -13,6 +13,8 @@ is in [tools/headlines.py](../../tools/headlines.py).
 | `annexed` | A state is taken by force: the first one in the game, any large state, and Washington | Once for the first; once for each large state and for Washington | `on_annex` |
 | `federation` | A bloc's first member enters its leader's new nation | Once per federation, never for later members | `dsa_federation_grows` |
 | `union` | Washington proclaims the Union restored | Once | the decision in `tools/federal.py` |
+| `congress` | A Continental Congress names the Union's lawful heir (1.3) | Once, unless that heir is gone and another Congress is called | the decision in `tools/long_game.py` |
+| `claim_war` | A claimant goes to war with a rival over the Union (1.3) | Each time | event `dsa_long_game.4` |
 | `province` | A Canadian province leaves Ottawa | Once per province | `dsa_ca_leave` |
 | `country` | Part of a province becomes a country, or British Columbia becomes Columbia | Once per country | `dsa_br_release_*`, `dsa_csd_proclaim` |
 | `giant` | One power outgrows the rest | Once per country, and not if its founding as a federation was news | the monthly check in `tools/federation.py` |

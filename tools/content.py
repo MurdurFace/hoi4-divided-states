@@ -120,6 +120,7 @@ SCRIPT_WORDS = {
     "target_trigger",   # targeted decisions
     "slot",   # remove_advisor_role
     "unit", "random_days",   # has_navy_size, country_event
+    "targets", "num_owned_states", "controller", "arms_factory",   # targeted decisions, and comparisons (tools/long_game.py)
 }
 # Search filters the base game defines for focuses (FOCUS_FILTER_<name>).
 FOCUS_FILTERS = {"POLITICAL", "RESEARCH", "INDUSTRY", "STABILITY", "WAR_SUPPORT", "MANPOWER", "ANNEXATION",
@@ -826,6 +827,10 @@ class Content:
         federation.build(self)
         import proclaim
         proclaim.build(self)
+        import columbus_union
+        columbus_union.build(self)
+        import long_game
+        long_game.build(self)
         import politics
         politics.build(self)
         import strikes

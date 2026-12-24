@@ -148,7 +148,8 @@ the 0.10 runs, so the AI now signs more readily, most of all between even sides 
 ## 12. Open
 
 - By 1960 three leagues were called the Union Compact, and the save listed Washington in two of them and in the Allies.
-  The cause is not known. It begins in 1949, after the period the targets cover.
+  Fixed in 1.3 ([long_game.md](long_game.md) section 9): Washington convened again while its old Compact went on without it, and a monthly
+  rule made it leader of whatever faction it was in. Not yet seen in a run.
 
 - Flags for the federations.
 - Whether a federation should be able to break up again. Today it cannot.

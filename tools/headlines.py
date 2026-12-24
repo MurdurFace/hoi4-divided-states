@@ -140,6 +140,10 @@ def build(c) -> None:
         "federation": ("the leader, as the first state enters; ROOT is that state",
                        f"\t\tset_country_flag = {founded}\n\t\t{save('federation')} ROOT = {{ {save('federation', 'with')} }} {fire('federation')}"),
         "union": ("Washington", f"\t\t{save('union')} {fire('union')}"),
+        "congress": ("the claimant that a Continental Congress has named the heir", f"\t\t{save('congress')} {fire('congress')}"),
+        # The flag keeps the weekly check from reporting the same war again as one between blocs.
+        "claim_war": ("the challenger; FROM is the rival it has gone to war with",
+                      f"\t\t{save('claim_war')} set_country_flag = {p}_hl_at_war FROM = {{ {save('claim_war', 'with')} set_country_flag = {p}_hl_at_war }} {fire('claim_war')}"),
         "province": ("the province, as it leaves", "\t\t" + once(f"{p}_hl_province_told", f"{save('province')} {fire('province')}")),
         "country": ("the new country; PREV is the province that let it go",
                     f"\t\tPREV = {{ {save('country', 'with')} }} {save('country')} {fire('country')}"),
