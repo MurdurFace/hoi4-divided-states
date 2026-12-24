@@ -13,7 +13,7 @@ history, then an invented name that suits the place.
 | Real, but gone by 1936 | 15 | Marked. The mod can say an old name was revived |
 | **Invented** | 285 | In italics and marked. Never to be described as history |
 
-**How far this was checked.** Each added real firm was looked up on Wikipedia, and its town appears on the page cited. That is a light check: dates come from
+**How far this was checked.** The texts in the game were checked again in [fact_check.md](fact_check.md). For the names, each added real firm was looked up on Wikipedia, and its town appears on the page cited. That is a light check: dates come from
 the same pages or from general knowledge, and should be read again before a description is written. The fit of a firm to its field is
 often ours: Harley-Davidson made motorcycles, not trucks, and Polaris made snowmobiles. Thirteen other real firms were dropped because no page confirmed them.
 Invented names were compared with Wikipedia titles only, so a small real firm could still share one.
@@ -178,7 +178,7 @@ Home firm, as well as these: Triumph Fusee and Fireworks Company.
 | Trucks | *Catoctin Truck Company* (invented) |
 | Infantry weapons | *Antietam Arms Company* (invented) |
 | Artillery | Bartlett-Hayward Company, Baltimore [26] |
-| Electronics | Bendix Radio, Towson [27] |
+| Electronics | Bendix Radio, Baltimore (founded 1937) [27] |
 | Industry | Black & Decker, Towson [28] |
 
 ## Delaware (DEL)
@@ -368,7 +368,7 @@ Home firm, as well as these: Higgins Industries.
 | Field | Company |
 | --- | --- |
 | Tanks | *Atchafalaya Marsh Tractor Company* (invented) |
-| Ships | Avondale Marine Ways, Avondale [42] |
+| Ships | Avondale Marine Ways, Avondale (founded 1938) [42] |
 | Aircraft | Wedell-Williams Air Service Corporation, Patterson |
 | Trucks | *Pelican Motor Truck Company* (invented) |
 | Infantry weapons | *Bayou Teche Arms Company* (invented) |
