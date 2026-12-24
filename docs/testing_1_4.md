@@ -6,3 +6,16 @@ Japan ever declared war on the old `USA`, and which agendas the states drew with
 
 | Run | Historical AI | Reached | Result |
 | --- | --- | --- | --- |
+| 1.4a, in the background | On | January 1945, in 30 minutes | 24 of 26 targets. 25 states left, 15 states in federations, 2 governments fell by force. Germany answered *One more winter* and the hold worked: war came on 21 March 1940 instead of September 1939, through the Low Countries first, and Poland that summer. Missed: six provinces left Confederation (2 to 4), and 26 lines of one error (below). |
+
+**Fixed after 1.4a**
+- The error: Mexico's decision to look to San Antonio asked for a state that no longer spoke for the border. Every such decision now asks
+  whether somebody speaks first.
+- France bought no aircraft in ten years, though it could pay for them. Its AI is now likelier to, twice as much while its squadrons
+  are short.
+
+**Seen in 1.4a:** Britain bought trucks and shells six times, patrol aircraft once and three loans. Germany asked for a promise to sell to nobody
+three times, and nobody gave one. The restored Union came into the war against Germany in March 1940 with eight member
+states. Nobody demanded the Canal, and Moscow found no workers' government to help. The Soviet Union was still fighting in 1945.
+
+**To watch:** how many provinces leave (four in 1.3a, six here).

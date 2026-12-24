@@ -134,7 +134,10 @@ def build(c) -> None:
                 out += [f"\t{d['id']} = {{", f"\t\ticon = {d['icon']}", f"\t\tallowed = {{ {tag_of[cat]} }}"]
                 for key in ("visible", "available"):
                     if d.get(key):
-                        out += [f"\t\t{key} = {{", put(d[key], 3, f"{where} {key}"), "\t\t}"]
+                        # The game can test `available` when `visible` is false, so a voice that has fallen silent is asked for first.
+                        asks = sorted({v.lower() for v in re.findall(r"@([A-Z]+)", d[key])}) if key == "available" else []
+                        guard = [f"\t\t\thidden_trigger = {{ {' '.join(f'{p}_{v}_speaks = yes' for v in asks)} }}"] if asks else []
+                        out += [f"\t\t{key} = {{", *guard, put(d[key], 3, f"{where} {key}"), "\t\t}"]
                 out += [f"\t\tcost = {d['cost']}", f"\t\tfire_only_once = {'yes' if d.get('once') else 'no'}"]
                 if d.get("cooldown"):
                     out.append(f"\t\tdays_re_enable = {d['cooldown']}")
