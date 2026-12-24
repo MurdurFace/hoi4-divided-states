@@ -87,3 +87,10 @@ def state_files(game: Path) -> dict[int, Path]:
         if m:
             out[int(m.group(1))] = f
     return out
+
+
+def cost_words(key: str, usual: int, other: int, when: str) -> list[str]:
+    """The text of a decision's custom_cost_text. The game asks for three: the price, the price of somebody who cannot pay
+    it (without that line it shows the bare key), and the tooltip. The price sits beside the decision's name, so it is short."""
+    return [f' {key}: "£pol_power §Y{usual}/{other}§!"', f' {key}_blocked: "£pol_power §R{usual}/{other}§!"',
+            f' {key}_tooltip: "It costs £pol_power §Y{usual}§!, or §Y{other}§! {when}, to take the decision"']

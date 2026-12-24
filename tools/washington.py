@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import tomllib
 
-from common import DATA
+from common import DATA, cost_words
 
 FED = "FED"
 MEMBER = "autonomy_dsa_member_state"
@@ -167,7 +167,7 @@ def build(c) -> None:
               f' {ccat}_desc: "Washington cannot simply make war on the states. It may reclaim the property of the United States, '
               f'answer a state that appeals to it, and answer any state that attacks it or a Compact member. Wars of choice cost '
               f'legitimacy; wars of defense earn it."',
-              f' {p}_fed_claim_cost: "£pol_power {cl["cost"]} (or {cl["cost_army"]} after Reclaim the Bases)"',
+              *cost_words(f"{p}_fed_claim_cost", cl["cost"], cl["cost_army"], "after Reclaim the Bases"),
               f' {p}_fed_claim_legit_tt: "Legitimacy at least {cl["legitimacy"]} (or {cl["legitimacy_army"]} after Reclaim the Bases; any after Reunion by Decree)"',
               f' {p}_fed_claim_cost_tt: "Legitimacy -{cl["legitimacy_cost"]}, unless the Directorate rules by decree."']
     dec = [f"{ccat} = {{"]
@@ -255,7 +255,7 @@ def build(c) -> None:
     c.loc += [f' {offer}: "Offer Member State Status to [FROM.GetNameDef]"',
               f' {offer}_desc: "Invite [FROM.GetNameDef], a year and more in the Compact, to become a Member State: its own laws and '
               f'governor, but war, peace and a share of its industry under the common government. Its government decides."',
-              f' {offer}_cost: "£pol_power 50 (25 after the Articles of Reunion)"']
+              *cost_words(f"{offer}_cost", 50, 25, "after the Articles of Reunion")]
     dec.append("}")
     c.emit(f"common/decisions/{p}_washington_claims.txt", "\n".join(dec) + "\n")
     c.check_script("\n".join(dec), "tools/washington.py claims")
