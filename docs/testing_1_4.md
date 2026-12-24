@@ -78,6 +78,11 @@ have had this too. The day now only sets a flag, and the state's next daily puls
 - A state or breakaway at war with another may still join an overseas alliance. In 1.4t Jefferson seems to have joined the Allies ten days
   into Oregon's war to reclaim it, which set Washington against Britain and France. Left as it is.
 
+**Played as Brazil without Trial of Allegiance, to July 1937:** the opening event, coffee for New York, first place in the south, Argentina's
+offer of an understanding and the steel mill with Ohio all worked, and their texts and pictures fit. The base game's Monroe Doctrine spirit still
+promised help from the United States; now it is the Post-Monroe Doctrine. With that DLC, 6 of Brazil's 171 focuses and at least 6 of Argentina's
+150 cannot be taken here, because they need the old United States.
+
 **To watch:** how many provinces leave (four in 1.3a, six in 1.4a, five in 1.4b).
 
 **With historical AI off, in the background:** a hands-off start ignores the settings file and switches the setting on. The runner plays the first two

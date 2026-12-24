@@ -21,6 +21,7 @@ Finish a game you have running before you update.
   know. Turn it off and AI states may take other political paths, and may want different things.
 - Elections now go differently from game to game. The same states used to change hands in the same order every time.
 - A state can no longer join a bloc that it is at war with.
+- Latin America's Monroe Doctrine spirit no longer promises help from a United States that is gone.
 
 ## 1.3.0 - companies of your own
 
