@@ -22,6 +22,7 @@ import guard  # noqa: E402
 import requirements  # noqa: E402
 import secessions  # noqa: E402
 import splits  # noqa: E402
+import languages  # noqa: E402
 import start_screen  # noqa: E402
 from common import (  # noqa: E402
     DATA, IDEOLOGIES, MANIFEST, MOD, ROOT, VANILLA_TAGS,
@@ -497,6 +498,7 @@ def main() -> None:
          "l_english:\n" + "".join(f' {k}: "{v}"\n' for k, v in sorted(words.items())))
 
     write_all()
+    languages.write()
     MANIFEST.write_text(
         "\n".join(sorted(p.relative_to(ROOT).as_posix() for p in written)) + "\n", encoding="utf-8", newline="\n"
     )
