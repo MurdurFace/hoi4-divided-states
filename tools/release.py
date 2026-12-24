@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import languages  # noqa: E402
 from common import MOD, ROOT, load_table  # noqa: E402
 
 
@@ -32,6 +33,10 @@ def main() -> None:
     chk = run([sys.executable, "tools/check.py"])
     if chk.returncode:
         problems.append("tools/check.py failed:\n" + chk.stdout[-2000:])
+
+    old = languages.stale()
+    if old:
+        problems.append(f"{len(old)} text files for other languages are missing or out of date: run tools/generate.py")
 
     script = run([sys.executable, "tools/check_script.py"])
     if script.returncode:
