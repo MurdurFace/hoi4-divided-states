@@ -1,6 +1,6 @@
 # Local companies
 
-Status: **proposal, nothing built.** For a release after 1.2.1. The 246 firms, with sources and the best one for each
+Status: **built, not yet run in the game.** For a release after 1.2.1. What was built, and where it differs from the plan below, is in [section 9](#9-as-built). The 246 firms, with sources and the best one for each
 country, start at [research/companies/us.md](../research/companies/us.md); Canada is in [ca.md](../research/companies/ca.md). Base game facts were read from the files of version 1.20 on
 23 December 2026. Anything marked **to test** has not been tried in the game.
 
@@ -222,7 +222,7 @@ whether the game's growth signal fires for a firm the AI runs.
 
 ## 8. Choices for the user
 
-Choices 3, 5 and 6 are still open. The build follows the recommendation in each unless the user says otherwise.
+Choices 3, 5 and 6 were never answered. The build follows the recommendation in each, and they can still be changed.
 
 1. **How far? Decided:** names for every slot, and one home firm for each country that can rise once.
 2. **The giants. Decided:** the base game's companies get a modest buff, set out in section 5. The figures are still to tune.
@@ -232,3 +232,38 @@ Choices 3, 5 and 6 are still open. The build follows the recommendation in each 
 6. **The Navajo nation.** Name the sawmill as its home firm, saying plainly that the Indian Service ran it in 1936 and making the nation's own control
    of it the event (**recommended**), or have no home firm there.
 7. **Invented names. Decided:** use them where no real firm was found, 285 of the 536 slots, each marked as invented in the data.
+
+## 9. As built
+
+`data/companies.toml` holds every firm, and `tools/companies.py` writes both systems from it. The generator and both checks pass. **Nothing has been seen in the game yet.**
+
+| Piece | Built |
+| --- | --- |
+| Local firms | 536, one for each field and country. Aircraft make four ideas each without the expansion |
+| Famous firms | 15 American and 12 Canadian, copied from the game's own files each time the mod is generated. Marmon-Herrington is Indiana's home firm |
+| Home firms | 63, each with an improved twin, or a gold trait with the expansion, and an event of its own |
+
+**Where it differs from the plan**
+
+- **Ottawa keeps the base game's ids under new names.** Its focuses and its starting army name those companies, so taking them away would have broken both. The
+  provinces get copies under the real names. Ottawa's focus *Fund Fairchild's Development* is now *Fund Aircraft Development*. The focus called *Canadian Pacific Railway* keeps
+  its name, though the company it opens is now Ottawa's own.
+- **A local firm beside each famous one.** The game goes on offering its plain company next to a specialised one, so that slot has a name too.
+- **Spreading the work** gives 3% stability and a year of civilian factories built 10% faster anywhere, not progress in one chosen region.
+- **The firm's size is read once a month,** and the game's own growth signal is not used. So it does not matter whether that signal fires for the AI.
+- **The swap when the firm is not hired** is avoided: the better version simply takes the first one's place in the list.
+- **General Motors** gives 3% factory output where the base game gives 5%, because Michigan can hire it at the start and America had to be on a war footing.
+- **America's own focus conditions** are gone from the copied firms, and so are the traits that needed them (Baldwin's tank works).
+- **What a risen home firm gains besides research:** its product 5% cheaper, or 3% factory output for the concerns.
+- **A dockyard** is only built where the firm's region is on the coast. Elsewhere a shipbuilder's works is a military factory.
+- **A famous firm whose works stand in a region that can break away** is also open to the new country. The old one does not lose it.
+
+**To see in the game, without the expansion**
+
+1. The names stand in the company lists, and the plain *Armor Company* and its like are gone.
+2. A home firm hired for a year, in a country with enough military factories, brings its event, and each choice does what it says.
+3. The better version takes the place of the first, hired or not.
+4. `error.log` has nothing new.
+5. An observer run: how many home firms rise, when, and how many factories they add.
+
+**With the expansion** the names of the generic organisations, the copied trees and the gold trait all need someone who owns it.

@@ -21,6 +21,12 @@ Invented names were compared with Wikipedia titles only, so a small real firm co
 **Invented names** use rivers, ranges, trades and nicknames of the place, in Spanish for Puerto Rico and Panama and in French for Quebec. The Navajo names use
 place names only; someone from the nation would choose better ones.
 
+**Beside a base game company** stands a local firm, because the game goes on offering its plain company next to a specialised one, and that would have shown as
+"Armor Company" beside Chrysler. These 22 were added when the table was built: 17 real firms and five invented ones, not counted above. Their towns were found on Wikipedia, except the
+five from the research. The mod reads all of this from `data/companies.toml`, which is the list to change.
+
+**Ottawa** keeps the base game's own ids, so its twelve companies have twelve names; the extra ones are invented too and are in `[ottawa]` in the same file.
+
 **Breakaway nations** use the list of the country they left.
 
 ## Maine (MNE)
@@ -105,8 +111,8 @@ Home firm, as well as these: A. C. Gilbert Company.
 | Field | Company |
 | --- | --- |
 | Tanks | *Naugatuck Valley Armour Company* (invented) |
-| Ships | **Electric Boat** (base game) |
-| Aircraft | **Sikorsky** (base game) |
+| Ships | **Electric Boat** (base game). Beside it: *Thimble Islands Boat Works* (invented) |
+| Aircraft | **Sikorsky** (base game). Beside it: Kaman Aircraft, Bloomfield (later) |
 | Trucks | Pope Manufacturing Company, Hartford (earlier: closed 1918) [11] |
 | Infantry weapons | High Standard Manufacturing Company, New Haven |
 | Artillery | *Saybrook Gun Foundry* (invented) |
@@ -121,11 +127,11 @@ Home firm, as well as these: Ward LaFrance Truck Corporation.
 | --- | --- |
 | Tanks | American Locomotive Company, Schenectady [13] |
 | Ships | Greenport Basin and Construction Company, Greenport [14] |
-| Aircraft | **Grumman** (base game) |
+| Aircraft | **Grumman** (base game). Beside it: Republic Aviation, Farmingdale (later) |
 | Trucks | Brockway Motor Company, Cortland [15] |
 | Infantry weapons | Ithaca Gun Company, Ithaca |
 | Artillery | *Mohawk Valley Gun Works* (invented) |
-| Electronics | **General Electric** (base game) |
+| Electronics | **General Electric** (base game). Beside it: Sperry Gyroscope Company, Brooklyn |
 | Industry | Corning Glass Works, Corning [16] |
 
 ## New Jersey (NJE)
@@ -212,7 +218,7 @@ Home firm, as well as these: Craddock-Terry Shoe Company.
 | Field | Company |
 | --- | --- |
 | Tanks | *Shenandoah Armour Works* (invented) |
-| Ships | **Newport News** (base game) |
+| Ships | **Newport News** (base game). Beside it: *Rappahannock Boat Works* (invented) |
 | Aircraft | *Tidewater Aircraft Company* (invented) |
 | Trucks | Kline Kar Corporation, Richmond (earlier: closed 1924) [29] |
 | Infantry weapons | Virginia Manufactory of Arms, Richmond (earlier: closed 1821) [30] |
@@ -436,7 +442,7 @@ Home firm, as well as these: Marmon-Herrington.
 
 | Field | Company |
 | --- | --- |
-| Tanks | **Marmon-Herrington** (base game) |
+| Tanks | **Marmon-Herrington** (base game). Beside it: *Whitewater Valley Tank Works* (invented) |
 | Ships | Howard Ship Yards, Jeffersonville |
 | Aircraft | Allison Engineering Company, Indianapolis [53] |
 | Trucks | Studebaker, South Bend |
@@ -466,14 +472,14 @@ Home firm, as well as these: Defoe Boat and Motor Works.
 
 | Field | Company |
 | --- | --- |
-| Tanks | **Chrysler** (base game) |
+| Tanks | **Chrysler** (base game). Beside it: Fisher Body, Detroit |
 | Ships | Chris-Craft, Algonac |
 | Aircraft | Stinson Aircraft Corporation, Wayne |
-| Trucks | **Ford** (base game) |
+| Trucks | **Ford** (base game). Beside it: Checker Cab Manufacturing Corporation, Kalamazoo |
 | Infantry weapons | Daisy Manufacturing Company, Plymouth [59] |
 | Artillery | Hudson Motor Car Company, Detroit [60] |
 | Electronics | Heath Company, Benton Harbor [61] |
-| Industry | **General Motors** (base game) |
+| Industry | **General Motors** (base game). Beside it: Dow Chemical Company, Midland |
 
 ## Wisconsin (WSC)
 
@@ -578,7 +584,7 @@ Home firm, as well as these: Dempster Mill Manufacturing Company.
 | Infantry weapons | Hornady Manufacturing Company, Grand Island (later: 1949) [79] |
 | Artillery | *Niobrara Gun Foundry* (invented) |
 | Electronics | *Sandhills Radio Company* (invented) |
-| Industry | **Union Pacific (railways)** (base game) |
+| Industry | **Union Pacific (railways)** (base game). Beside it: Omaha Steel Works, Omaha |
 
 ## Kansas (KNS)
 
@@ -603,7 +609,7 @@ Home firm, as well as these: Skagit Steel & Iron Works.
 | --- | --- |
 | Tanks | Pacific Car and Foundry, Renton |
 | Ships | Lake Washington Shipyard, Houghton [81] |
-| Aircraft | **Boeing** (base game) |
+| Aircraft | **Boeing** (base game). Beside it: *Olympic Peninsula Aircraft Company* (invented) |
 | Trucks | Kenworth Motor Truck Corporation, Seattle |
 | Infantry weapons | *Snoqualmie Arms Company* (invented) |
 | Artillery | *Grays Harbor Gun Foundry* (invented) |
@@ -633,12 +639,12 @@ Home firm, as well as these: Joshua Hendy Iron Works.
 | --- | --- |
 | Tanks | Food Machinery Corporation, San Jose |
 | Ships | Stephens Brothers, Stockton |
-| Aircraft | **North American; Lockheed; Douglas** (base game) |
+| Aircraft | **North American; Lockheed; Douglas** (base game). Beside it: Northrop Corporation, El Segundo |
 | Trucks | Peterbilt, Oakland (later: 1939) [88] |
 | Infantry weapons | Weatherby, South Gate (later: 1945) [89] |
 | Artillery | Consolidated Steel Corporation, Los Angeles [90] |
 | Electronics | Hewlett-Packard, Palo Alto (later: 1939) [91] |
-| Industry | **Standard Oil of California** (base game) |
+| Industry | **Standard Oil of California** (base game). Beside it: Kaiser Steel, Fontana (later) |
 
 ## Idaho (IDA)
 
@@ -827,13 +833,13 @@ Home firm, as well as these: Fleet Aircraft of Canada.
 | Field | Company |
 | --- | --- |
 | Tanks | Ford Motor Company of Canada, Windsor [98] |
-| Ships | **Kingston Shipbuilding** (base game) |
-| Aircraft | **de Havilland Canada; Canadian Car and Foundry** (base game) |
+| Ships | **Kingston Shipbuilding** (base game). Beside it: Collingwood Shipyards, Collingwood |
+| Aircraft | **de Havilland Canada; Canadian Car and Foundry** (base game). Beside it: National Steel Car, Hamilton |
 | Trucks | General Motors of Canada, Oshawa |
-| Infantry weapons | **John Inglis; Small Arms Limited** (base game) |
+| Infantry weapons | **John Inglis; Small Arms Limited** (base game). Beside it: *Muskoka Rifle Company* (invented) |
 | Artillery | Massey-Harris, Toronto [99] |
 | Electronics | Rogers Vacuum Tube Company, Toronto [100] |
-| Industry | **Polymer Corporation** (base game) |
+| Industry | **Polymer Corporation** (base game). Beside it: Steel Company of Canada, Hamilton |
 
 ## Quebec (QUE)
 
@@ -841,14 +847,14 @@ Home firm, as well as these: Garage Bombardier.
 
 | Field | Company |
 | --- | --- |
-| Tanks | **Vickers-Armstrongs Canada** (base game) |
+| Tanks | **Vickers-Armstrongs Canada** (base game). Beside it: Angus Shops, Montreal |
 | Ships | Davie Shipbuilding, Lauzon [101] |
-| Aircraft | **Fairchild Canada; Handley Page** (base game) |
+| Aircraft | **Fairchild Canada; Handley Page** (base game). Beside it: Noorduyn Aviation, Montreal |
 | Trucks | *Camions Saint-Laurent* (invented) |
 | Infantry weapons | *Manufacture d'armes des Bois-Francs* (invented) |
 | Artillery | Chantiers Manseau, Sorel |
-| Electronics | **Montreal Laboratory** (base game) |
-| Industry | **Canadian Pacific Railway** (base game) |
+| Electronics | **Montreal Laboratory** (base game). Beside it: Northern Electric Company, Montreal |
+| Industry | **Canadian Pacific Railway** (base game). Beside it: Dominion Textile, Montreal |
 
 ## Nova Scotia (NVS)
 
@@ -857,7 +863,7 @@ Home firm, as well as these: Lunenburg Foundry.
 | Field | Company |
 | --- | --- |
 | Tanks | *Cobequid Armoured Vehicle Works* (invented) |
-| Ships | **Halifax Shipyards** (base game) |
+| Ships | **Halifax Shipyards** (base game). Beside it: Smith & Rhuland, Lunenburg |
 | Aircraft | *Annapolis Basin Seaplane Company* (invented) |
 | Trucks | *Cobequid Motor Truck Company* (invented) |
 | Infantry weapons | *Pictou Arms Company* (invented) |
