@@ -46,6 +46,7 @@ GRADES = {k: v.get("grade") for k, v in load("disputes.toml")["disputes"].items(
 class Run:
     def __init__(self, folder: Path):
         self.name = folder.name
+        self.folder = folder
         self.rows = [r | {"d": date(r["date"])} for r in self.table(folder / "summary.csv")]
         if not self.rows:
             raise SystemExit(f"{folder}: no summary.csv, or an empty one")
@@ -277,6 +278,9 @@ def judge(r: Run) -> list[tuple[str, str, bool | None, str]]:
     provinces = [x for x in r.powers if x["tag"] in PROVINCES]
     done = {how: [f"{m[1]} {d}" for d, x in r.log for m in [re.match(rf"confederation (\w+) {how}", x)] if m and d < D(1941, 1, 1)]
             for how in ("wary", "left", "signed", "returned")}
+    early = r.folder / "first_week.log"   # a background run starts twice, and the provinces are rolled for in the first
+    if early.exists():
+        done["wary"] = re.findall(r"confederation (\w+) wary", early.read_text(errors="replace"))
     told = "; ".join(f"{how}: {', '.join(v) or 'none'}" for how, v in done.items())
     ready = bool(provinces) and from_start and r.reached(D(1941, 1, 1)) and r.has_log
     add("Two to four provinces leave Confederation by 1941", "most", ready, 2 <= len({x[:3] for x in done["left"]}) <= 4, told)
