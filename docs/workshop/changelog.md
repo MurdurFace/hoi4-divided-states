@@ -2,7 +2,7 @@
 
 Paste the newest entry into the Workshop change notes box when uploading.
 
-## 1.4.0 - the rest of the world (draft)
+## 1.4.0 - the rest of the world
 
 Finish a game you have running before you update.
 
@@ -19,7 +19,7 @@ Finish a game you have running before you update.
 - With Thunder at Our Gates, the Allied command in the Pacific can buy six old destroyers from California or another state with
   a navy. That stands in for the focus only the United States could take, so the last focus of that branch can be reached.
 - Washington can ask eleven foreign governments to recognize it as the United States. They may agree, decline, or name a price.
-- General Cedillo now leads a third side in Mexico's civil war. His army used to go to Calles.
+- General Cedillo now leads a third side in Mexico's civil war. His army used to go to Calles. The war should no longer drag on for years.
 - Your state is always asked before it sells anything to anyone.
 - "Historical AI focuses" in the game's rules now matters to the states. Leave it on for the paths and agendas you
   know. Turn it off and AI states may take other political paths, and may want different things.
