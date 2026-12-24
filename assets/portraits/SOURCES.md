@@ -2,13 +2,17 @@
 
 Downloaded from Wikimedia Commons by tools/import_portraits.py. Public domain only.
 
-| Tag | Leader | File | Licence |
+| Tag | Leader | File | License |
 | --- | --- | --- | --- |
 | ABA_aberhart | William Aberhart | [W aberhart.jpg](https://commons.wikimedia.org/wiki/File:W_aberhart.jpg) | Public domain |
 | ABA_duggan | David Milwyn Duggan | [David Milwyn Duggan.JPG](https://commons.wikimedia.org/wiki/File:David_Milwyn_Duggan.JPG) | Public domain |
 | ABA_irvine | William Irvine | [William Irvine Canada.jpg](https://commons.wikimedia.org/wiki/File:William_Irvine_Canada.jpg) | Public domain |
 | ABA_manning | Ernest Manning | [Ernest Manning.jpg](https://commons.wikimedia.org/wiki/File:Ernest_Manning.jpg) | Public domain |
 | ALA | Bibb Graves | [Bibb Graves.jpg](https://commons.wikimedia.org/wiki/File:Bibb_Graves.jpg) | Public domain |
+| ALK_bunnell | Charles E. Bunnell | [Charles E. Bunnell during his judicial tenure.jpg](https://commons.wikimedia.org/wiki/File:Charles_E._Bunnell_during_his_judicial_tenure.jpg) | Public domain |
+| ALK_dimond | Anthony J. Dimond | [Anthony Dimond Portrait.png](https://commons.wikimedia.org/wiki/File:Anthony_Dimond_Portrait.png) | Public domain |
+| ALK_parks | George A. Parks | [George Alexander Parks.jpg](https://commons.wikimedia.org/wiki/File:George_Alexander_Parks.jpg) | Public domain |
+| ALK_wickersham | James Wickersham | [Hon. James Wickersham.jpg](https://commons.wikimedia.org/wiki/File:Hon._James_Wickersham.jpg) | Public domain |
 | ARK | J. Marion Futrell | [Junius Marion Futrell.jpg](https://commons.wikimedia.org/wiki/File:Junius_Marion_Futrell.jpg) | Public domain |
 | ARZ | B. B. Moeur | [Benjamin Baker Moeur (Arizona Governor).jpg](https://commons.wikimedia.org/wiki/File:Benjamin_Baker_Moeur_(Arizona_Governor).jpg) | Public domain |
 | BCL_connell | Robert Connell | [Rev. Robert Connell 1936.jpg](https://commons.wikimedia.org/wiki/File:Rev._Robert_Connell_1936.jpg) | Public domain |
@@ -21,6 +25,16 @@ Downloaded from Wikimedia Commons by tools/import_portraits.py. Public domain on
 | FED | Charles Curtis | [Charles Curtis-portrait.jpg](https://commons.wikimedia.org/wiki/File:Charles_Curtis-portrait.jpg) | Public domain |
 | FLA | David Sholtz | [David Sholtz.jpg](https://commons.wikimedia.org/wiki/File:David_Sholtz.jpg) | Public domain |
 | GRG | Eugene Talmadge | [Eugene Talmadge circa 1935.jpg](https://commons.wikimedia.org/wiki/File:Eugene_Talmadge_circa_1935.jpg) | Public domain |
+| HAW_abigail | Abigail Kawananakoa | [Abigail Campbell Kawananakoa (PP-97-16-002, original) (cropped).png](https://commons.wikimedia.org/wiki/File:Abigail_Campbell_Kawananakoa_(PP-97-16-002,_original)_(cropped).png) | Public domain |
+| HAW_dillingham | Walter F. Dillingham | [Walter Francis Dillingham (vol. 2, 1921).jpg](https://commons.wikimedia.org/wiki/File:Walter_Francis_Dillingham_(vol._2,_1921).jpg) | Public domain |
+| HAW_farrington | Joseph R. Farrington | [Joseph rider farrington.PNG](https://commons.wikimedia.org/wiki/File:Joseph_rider_farrington.PNG) | Public domain |
+| HAW_judd | Lawrence M. Judd | [Lawrence M. Judd (PP-74-3-025).jpg](https://commons.wikimedia.org/wiki/File:Lawrence_M._Judd_(PP-74-3-025).jpg) | Public domain |
+| HAW_king | Samuel Wilder King | [Samuel Wilder King (PP-74-9-002).jpg](https://commons.wikimedia.org/wiki/File:Samuel_Wilder_King_(PP-74-9-002).jpg) | Public domain |
+| HAW_mccandless | Lincoln L. McCandless | [Lincoln Loy McCandless (vol. 2, 1921).jpg](https://commons.wikimedia.org/wiki/File:Lincoln_Loy_McCandless_(vol._2,_1921).jpg) | Public domain |
+| HAW_moses | Andrew Moses | [26-Maj. Gen. Andrew Moses.jpg](https://commons.wikimedia.org/wiki/File:26-Maj._Gen._Andrew_Moses.jpg) | Public domain |
+| HAW_peabody | Hume Peabody | [Hume Peabody.jpg](https://commons.wikimedia.org/wiki/File:Hume_Peabody.jpg) | Public domain |
+| HAW_wilson | John H. Wilson | [John H. Wilson (vol. 2, 1921).jpg](https://commons.wikimedia.org/wiki/File:John_H._Wilson_(vol._2,_1921).jpg) | Public domain |
+| HAW_yarnell | Harry E. Yarnell | [Adm Harry Yarnell.svg](https://commons.wikimedia.org/wiki/File:Adm_Harry_Yarnell.svg) | Public domain |
 | IDA | C. Ben Ross | [C. Ben Ross (Idaho Governor).jpg](https://commons.wikimedia.org/wiki/File:C._Ben_Ross_(Idaho_Governor).jpg) | Public domain |
 | IDN | Paul V. McNutt | [McNutt calls at White House. Washington, D.C., July 6. Paul McNutt, Governor General of the Philippines, arrives at the White House for a luncheon appointment with President Roosevelt. LCCN2016875891 Crop.jpg](https://commons.wikimedia.org/wiki/File:McNutt_calls_at_White_House._Washington,_D.C.,_July_6._Paul_McNutt,_Governor_General_of_the_Philippines,_arrives_at_the_White_House_for_a_luncheon_appointment_with_President_Roosevelt._LCCN2016875891_Crop.jpg) | Public domain |
 | ILL | Henry Horner | [Henry Horner (Illinois Blue Book Portrait 1934-1935) (cropped2).jpg](https://commons.wikimedia.org/wiki/File:Henry_Horner_(Illinois_Blue_Book_Portrait_1934-1935)_(cropped2).jpg) | Public domain |
