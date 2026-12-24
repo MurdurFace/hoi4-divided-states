@@ -1,0 +1,218 @@
+# Notes for Hearts of Iron IV modders
+
+What we learned about the game while making Divided States, written for people who make other mods. None of it depends on ours.
+Everything was found on version 1.20 (December 2026) on Linux, and a patch can change any of it.
+
+Each finding says how we know:
+
+- **Tested:** we changed one thing and compared games, or tried it until it worked.
+- **Seen:** it happened in our games or logs. The cause is our best reading.
+- **Read:** it is in the game's own files. We have not tried to break it.
+
+Corrections are welcome as issues. `my_mod` and `XXX` below stand for your own prefix and tag.
+
+## The short list
+
+1. Dice rolled at the start of a game fall the same way in every new game. Roll them in a daily or weekly pulse. ([1](#1-chance))
+2. An AI weight set to 0 stays 0, whatever you add after it. ([2](#2-the-ai))
+3. The AI may never take a decision that weighs far less than its others. ([2](#2-the-ai))
+4. Equipment given to a country that has not researched it is dropped, and nothing is logged. ([3](#3-effects-that-fail-quietly))
+5. A country cannot have two civil wars at once. ([4](#4-civil-wars-and-new-countries))
+6. A new country without land is gone before your next line runs. ([4](#4-civil-wars-and-new-countries))
+7. Without Steam running, the game has none of the DLCs you bought. ([6](#6-dlcs))
+
+## 1. Chance
+
+**Dice at the start are not dice.** Tested, in short games from one start with only the game's seed changed:
+
+| Roll | Differs from game to game |
+| --- | --- |
+| A plain `random_list` from a daily, weekly or monthly pulse, or in an event that such a pulse fires | Yes |
+| The same with `seed = random`, or `set_variable_to_random` | No: the result followed the country and the date |
+| Anything rolled in an event scheduled from `on_startup`, however far ahead | No: the event keeps a random state that is the same in every new game |
+
+This holds for players too. In our first releases the same six states changed hands, in the same order, in six test games out of
+twelve, because every election day had been scheduled at the start.
+
+What works is to let the scheduled event set only a flag, and to roll from the next pulse:
+
+```
+# common/on_actions
+on_actions = {
+	on_daily_XXX = {
+		effect = {
+			if = {
+				limit = { has_country_flag = my_mod_election_day }
+				clr_country_flag = my_mod_election_day
+				random_list = {
+					60 = { country_event = my_mod.1 }
+					40 = { country_event = my_mod.2 }
+				}
+			}
+		}
+	}
+}
+```
+
+The AI's own choice between the options of an event scheduled at the start does vary. Only the dice inside the script do not.
+
+**Hands-off games start from the same seed.** Tested: two of our test games were the same game until 1938. If you compare
+several, give each its own seed in the save ([section 7](#7-testing-without-playing)).
+
+## 2. The AI
+
+**Never clear a weight with 0 and add to it.** Tested. The game keeps the 0, so this never fires:
+
+```
+ai_will_do = {
+	base = 5
+	modifier = { factor = 0 is_historical_focus_on = no }
+	modifier = { add = 10 is_historical_focus_on = no }      # still 0
+}
+```
+
+Write the difference: `modifier = { add = 5 is_historical_focus_on = no }`. We lost a whole test game to this. No country took
+any political path, and nothing was logged.
+
+**A decision has to compete.** Seen, twice. A country whose other decisions weighed 5 to 50 almost never took ours at 1 to 3,
+even with the political power to spare. At 10 to 25 it did. If the AI ignores a decision, look at the weights around it before its triggers.
+
+**`NOT` with several entries means none of them.** Read, and easy to get wrong in tools: `NOT = { tag = AAA tag = BBB }` is true for a
+country that is neither. For "not both at once", write `NOT = { AND = { ... } }`.
+
+**The setting for historical focuses can be read** with `is_historical_focus_on`, in triggers and in AI weights. You do not need a game rule of
+your own for "historical or random AI".
+
+## 3. Effects that fail quietly
+
+**Give the technology before the equipment.** Tested. `add_equipment_to_stockpile` with something the country has not researched does
+nothing and logs nothing. Put `set_technology` in front of it. Tanks are the usual trap, as the technology differs with and
+without No Step Back.
+
+**`add_tech_bonus` does nothing for doctrines.** Read, and corrected in our mod after an audit: the base game never uses it for them. Use
+`add_doctrine_cost_reduction`.
+
+**`create_unit` wants a state scope.** Tested. The documentation allows any scope, but from a country the game logs an invalid scope. Go through a state
+and name the country as the owner:
+
+```
+capital_scope = {
+	create_unit = {
+		division = "name = \"Militia\" division_template = \"Militia\" start_experience_factor = 0.1 start_equipment_factor = 0.5"
+		owner = PREV
+	}
+}
+```
+
+**Recruit characters in the history files.** Seen: recruiting advisors from `on_startup` logged an error for each, and none could be appointed.
+In `history/countries` the same characters worked.
+
+**A country at war cannot leave or join a faction.** Seen: a scripted merger left both sides outside every faction, as they were at war that
+week. Check `has_war = no` first, and try again later if it fails.
+
+**Files load in alphabetical order.** Tested, for equipment. A hull in `my_mod_boats.txt` could not find its archetype in `ship_hull_light.txt`, and lost
+an inherited module slot. In `ship_hull_patrol_my_mod.txt` it worked. The log said "Malformed token" and named only our file.
+
+**A new equipment type logs a reminder** that it is missing from `script_enums.txt`. Seen: the equipment loaded all the same. A mod can
+only replace that file whole, so we leave the reminder alone.
+
+## 4. Civil wars and new countries
+
+**One civil war at a time.** Tested: `start_civil_war` is refused if the country is already in one. We only noticed that a second rising never
+came because its ten divisions had gone to the first. For a third side, create a country and declare war.
+
+**A dynamic country needs land at once.** Tested. Without a state and a reservation it was gone before the next line, which then had an invalid target.
+This worked:
+
+```
+create_dynamic_country = {
+	original_tag = MEX
+	copy_tag = MEX
+	reserve_dynamic_country = yes
+	transfer_state = 479
+	save_global_event_target_as = my_mod_rebels
+}
+event_target:my_mod_rebels = { ... }
+```
+
+**Give every new country a leader with a picture**, or the game logs an error for each one. Seen.
+
+**A wrong start can crash the game.** Seen on the first day: a fleet without ships, and a dockyard in a state whose only shore is a lake. The
+coastal column in `map/definition.csv` tells you which provinces count.
+
+## 5. Text and pictures
+
+**`GetNameDef` and `GetNameDefCap`** give a country's name with "the" where it belongs, and with a capital to open a sentence. `GetName`
+does not. Read, and used in all our text.
+
+**Effects in `immediate` are printed under the event.** Seen: whatever stands there outside `hidden_effect` is listed below the description, as if it
+were an option's result.
+
+**Name your visible flags.** A requirement that shows `has_country_flag = my_mod_x` shows the bare id unless the localisation has a line
+`my_mod_x: "..."`. The game puts "Not:" in front of a negated one, so write a statement that reads well both ways.
+
+**Commanders without a portrait are half blank.** Seen: the game fills in a face on some screens and leaves others empty. Name a generic portrait yourself.
+
+**Many base game icons carry a flag or an emblem.** Look at the picture and not at the name before you borrow one.
+
+**Base game text can be replaced** from `localisation/english/replace/`, one line at a time.
+
+**Some files can only be replaced whole**, `.gui` files among them. We generate ours from the installed game, so that a patch is picked up, and stop
+the build when the part we change no longer looks the same.
+
+**A deep focus tree covers the continuous focuses.** Set `continuous_focus_position` below your last row. The grid is 96 by 130 pixels.
+
+## 6. DLCs
+
+**Every DLC's script ships with the base game.** Read. You can read all of it, and write for a DLC, without owning it. The purchase only switches it on.
+
+**The game asks Steam.** Tested: with Steam closed it starts with only the built-in expansions. The one sign is "Could not find DLC" in
+the log.
+
+**Test combinations, not only all and none.** With twelve DLCs, 26 short games are enough: none, all, each alone, and all but each. Any three are
+then seen in every combination of on and off. It takes us about five minutes, three games at a time. `disabled_dlcs` in
+`dlc_load.json` does the switching.
+
+**Run the same games without your mod too.** The base game logs errors of its own, and some depend on the DLC. You need the list to subtract.
+
+## 7. Testing without playing
+
+The game can play itself, and most of the above was found that way. A game from 1936 to 1945 takes us about half an hour.
+
+```
+./hoi4 -userdir="/somewhere/else/" -start_tag=XXX -debug_mode -start_speed=5 -mr_hands_off -nofilewatcher
+```
+
+- **`-userdir`** keeps settings, saves and logs away from your own. Put a `dlc_load.json` there with your mod in `enabled_mods`.
+- **Copy the mod first**, so that you can go on working while the game runs.
+- **Speed:** put a file in the copy's `common/defines` with
+  `NDefines.NGame.GAME_SPEED_SECONDS = { 0.0, 0.0, 0.0, 0.0, 0.0 }`, then turn off vsync and use a small window.
+- **It may sit paused.** We press space when the log has been silent for a while.
+- **A hands-off game switches historical AI on**, whatever the settings file says. Let it write its first autosave, change `historical=1` to `0` in it, and start
+  again with `-continuelastsave`. The seeds are in the first lines of the same file (`game_unique_seed`, `multiplayer_random_seed`,
+  `multiplayer_random_count`): give each game its own.
+- **Autosaves are plain text** unless you have changed the setting, so a script can read who holds what.
+- **Three games at a time** need about 16 GB of memory between them.
+
+**Log what you want to know.** `log = "MYMOD [GetDateText] [ROOT.GetTag] took the loan"` in an effect lands in `logs/game.log`. For numbers, an event
+that fires itself again every 60 days can print variables: `[?my_variable|0]`. We score each long game against written targets, such as
+"26 to 32 countries left in 1945", and only then decide what to change.
+
+**Judge by several games.** One game says very little. When a result repeats to the day, suspect the script and not the AI.
+
+**A clean error log is not proof.** The worst faults here logged nothing: the zero weights, the lost equipment, the
+identical dice, the second civil war. Ask of every feature whether it ever happened.
+
+## 8. Tools you can take
+
+Everything in [tools/](../tools/) is under the MIT licence. It is written for this mod, so expect to adapt it.
+
+| Tool | What it does |
+| --- | --- |
+| [check_script.py](../tools/check_script.py) | Walks the script with its scopes, and finds unknown triggers, flags nothing sets, spirits never given and gifts without their technology |
+| [audit_trees.py](../tools/audit_trees.py) | Plays focus trees on paper by the AI's weights, and counts factories, research and idle days |
+| [observe.py](../tools/observe.py), [score_run.py](../tools/score_run.py) | Record a hands-off game and score it against targets |
+| [random_ai.py](../tools/random_ai.py) | "Historical or random AI" for political paths |
+| [requirements.py](../tools/requirements.py) | Readable words for flags and numbers in tooltips |
+
+For checking script while you write, there is also [CWTools](https://marketplace.visualstudio.com/items/tboby.cwtools-vscode), which is not ours.
