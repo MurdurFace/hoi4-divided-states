@@ -94,6 +94,8 @@ def build(c) -> None:
             less = f"modifier = {{ factor = {SMALL_EXPAND} OR = {{ {small} }} }} " if a == "expand" and small else ""
             body.append(f"\t\t\t\t{OTHER} = {{ {less}{setter(a)} }}")
         body += ["\t\t\t}", "\t\t}"]
+    # Says that the setting is off, and what each state was dealt.
+    body += [f'\t\tif = {{ limit = {{ has_country_flag = {flag(a)} }} log = "DSA-LOG [GetDateText] random AI: [ROOT.GetTag] wants {a}" }}' for a in START]
     text = "\n".join(body)
     c.check_script(text, "tools/random_ai.py")
     ns = f"{p}_random"
