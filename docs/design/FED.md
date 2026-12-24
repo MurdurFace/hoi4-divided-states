@@ -183,7 +183,7 @@ the AI's willingness to join, and the strength of Maryland's and Virginia's clai
 - **Maryland and Virginia** get custom events and the option to seize the city early, at a cost.
 - **The shared state focus tree** (roadmap step 4) needs a branch for "Join the Compact" and one for
   "Reject Washington", so every state has a real choice.
-- **Foreign powers:** recognition decisions for Britain, Canada and Mexico when their phases arrive.
+- **Foreign powers:** recognition, asked for one government at a time (section 11).
 
 ## 9. What has to change elsewhere
 
@@ -208,3 +208,28 @@ Settled by the user on 21 December 2026, from the research in [docs/research/us/
    President the line ran through the cabinet, starting with the Secretary of State; the Speaker was not in it until
    1947. So Henry Stimson, kept on as Secretary of State in Hoover's second term, becomes Acting President, and the
    rump Congress confirms him rather than electing a Speaker. The design's tree is in [FED_tree.md](FED_tree.md).
+
+## 11. Recognition from abroad (1.4)
+
+Washington still calls itself the United States, and in 1.4 it can ask eleven governments whether they agree: Mexico, Canada,
+Cuba and Panama from February 1936; Brazil, Argentina, France and China from 20 legitimacy; Japan, Germany and the Soviet
+Union from 35. Britain is still asked by the focus Recognition from London. The decisions are in `data/world/washington.toml`, the
+answers in `data/events/embassies.toml`.
+
+- **Each country answers for itself:** it recognises Washington, names a price, or deals only with the states. Canada and Brazil
+  name no price. After a refusal Washington may ask again in a year.
+- **A yes** is worth 1 legitimacy, or 2 from a major power, and 25 opinion on both sides. States that reject Washington think 10
+  less of the country that recognised it. The gains are small because the AI already ends most runs above 80 legitimacy.
+- **The prices** are old quarrels: the Bucareli talks (Mexico), the Platt Amendment, which was never repealed here because
+  Roosevelt was never president (Cuba), the Canal treaty (Panama), the beef ban (Argentina), the war debt (France), the
+  American court in Shanghai (China), and recognition itself (the Soviet Union, for the same reason as Cuba).
+- **Two prices are bad bargains by design.** Recognising Manchukuo for Japan, or keeping quiet about Germany's persecution of the
+  Jews, costs 4 legitimacy, more than the recognition returns, and China closes its embassy over the first.
+- **The democracies close their embassies** if the Directorate takes over.
+
+Checked on 24 December 2026: the magistrate who freed five of the six men held over the *Bremen*'s flag in September 1935
+(https://www.jta.org/archive/german-government-protests-brodsky-ruling), Canada's first legation abroad, opened in Washington in 1927
+(https://history.state.gov/countries/canada), and Washington's recognition of Brazil on 26 May 1824
+(https://history.state.gov/countries/brazil). Argentina may have been first, in 1823, so the text says "one of the first". The beef ban was
+section 306 of the Tariff Act of 1930 (https://history.state.gov/historicaldocuments/frus1933v04/d787). Bucareli is in the Mexican
+dossier. The lawyer from Frankfurt and other people without names are invented.

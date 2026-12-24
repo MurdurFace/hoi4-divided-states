@@ -718,9 +718,9 @@ def build_mexico(c, s: dict, mx: str, pictures: dict, log, option, event) -> Non
         return " ".join(f"if = {{ limit = {{ country_exists = {t} }} {t} = {{ country_event = {{ id = {mx}.{eid} days = 2 }} }} }}" for t in companies)
 
     # The Callista rising. Calles will not get on the plane: Sonora, Sinaloa, Baja California and Chihuahua rise for
-    # him, and Cedillo takes the moment to raise San Luis Potosí and the north-east (the base game's own revolt,
-    # mexico.1, which also stands down its Cedillo mission). The centre keeps the capital and the south. If Mexico
-    # took "Jefe Máximo", Calles is inside the government and only Cedillo rises.
+    # him, and Cedillo takes the moment to raise San Luis Potosí and the north-east (.15 below). The centre keeps the
+    # capital and the south. If Mexico took "Jefe Máximo", Calles is inside the government and only Cedillo rises, with
+    # the base game's own event, mexico.1.
     calles = (f"random_other_country = {{ limit = {{ original_tag = MEX has_war_with = ROOT owns_state = {s['callista_states'][0]} }} "
               f"save_event_target_as = {p}_callistas }} "
               f"if = {{ limit = {{ has_event_target = {p}_callistas }} "
@@ -733,13 +733,15 @@ def build_mexico(c, s: dict, mx: str, pictures: dict, log, option, event) -> Non
               f"if = {{ limit = {{ has_government = fascism }} start_civil_war = {{ ideology = neutrality size = {s['callista_size']} states = {{ {callistas} }} keep_all_characters = yes }} }} "
               f"else = {{ start_civil_war = {{ ideology = fascism size = {s['callista_size']} states = {{ {callistas} }} keep_all_characters = yes }} }} "
               f"{calles} }} "
-              f"if = {{ limit = {{ NOT = {{ has_global_flag = flag_mexico_cedillo_has_revolted }} }} country_event = {{ id = mexico.1 days = 3 }} }}")
+              f"if = {{ limit = {{ NOT = {{ has_global_flag = flag_mexico_cedillo_has_revolted }} }} "
+              f"if = {{ limit = {{ has_completed_focus = MEX_focus_jefe_maximo }} country_event = {{ id = mexico.1 days = 3 }} }} "
+              f"else = {{ country_event = {{ id = {mx}.15 days = 3 }} }} }}")
     ev = [f"add_namespace = {mx}\n"]
     ev.append(event(1, "war", [
         option(f"{mx}.1.a", "base = 50", "add_manpower = 20000", "add_stability = -0.05", namespace=mx),
         option(f"{mx}.1.b", "base = 50", "army_experience = 10", "add_war_support = 0.05", "add_political_power = -50", namespace=mx)],
         trigger=f"tag = MEX NOT = {{ has_global_flag = {RISING} }}", namespace=mx,
-        extra=f"\tfire_only_once = yes\n\timmediate = {{ {rising} }}"))
+        extra=f"\tfire_only_once = yes\n\timmediate = {{ hidden_effect = {{ {rising} }} }}"))   # hidden: or the event lists the script line by line
     c.loc += [f' {mx}.1.t: "The General Will Not Go"',
               f' {mx}.1.d: "The order went out to put Plutarco Elías Calles on a plane to the north, as we did with Morones and León. The '
               f'Jefe Máximo refused it. Sonora, where his family ruled for a decade, has declared for him; Sinaloa, Chihuahua and '
@@ -747,6 +749,51 @@ def build_mexico(c, s: dict, mx: str, pictures: dict, log, option, event) -> Non
               f'Potosí General Cedillo has his own agrarian army and his own ambitions. The north will not be given back without a war."',
               f' {mx}.1.a: "Arm the agrarian reserves."',
               f' {mx}.1.b: "The army will do its duty."']
+
+    # .15 Cedillo's rising. The game refuses a second civil war in a country that has one, and the base game's event then
+    # gave his ten divisions to Calles, in all 42 runs up to 1.4v. So he gets a country of his own, at war with the
+    # government and not with Calles. The flag stands down the base game's Cedillo mission and its event.
+    CED = f"event_target:{p}_cedillistas"
+    unit = ("random_owned_controlled_state = { create_unit = { division = \"division_template = \\\"Brigada de Infantería\\\" "
+            "start_experience_factor = 0.2 force_equipment_variants = { infantry_equipment_0 = { owner = \\\"%s\\\" } }\" owner = PREV } }")
+    cedillo = "\n\t\t".join([
+        "set_global_flag = flag_mexico_cedillo_has_revolted",
+        *[f"if = {{ limit = {{ has_idea = {i} }} remove_ideas = {i} }}" for i in ("MEX_cedillo_tension", "MEX_cedillo_tension_2",
+                                                                                   "MEX_cedillo_tension_3", "MEX_cedillo_tension_4")],
+        # Reserved, and with its regions from the first moment: a new country without land is gone before the next line runs.
+        "create_dynamic_country = {", "\toriginal_tag = MEX", "\tcopy_tag = MEX", "\treserve_dynamic_country = yes",
+        f"\tsave_global_event_target_as = {p}_cedillistas",
+        *[f"\tif = {{ limit = {{ {st} = {{ is_owned_by = ROOT }} }} transfer_state = {st} }}" for st in s["cedillo_states"]], "}",
+        f"every_state = {{ limit = {{ is_core_of = ROOT }} add_core_of = {CED} }}",
+        f"MEX_saturnino_cedillo = {{ set_nationality = {CED} }}",
+        f"{CED} = {{",
+        f"\tset_cosmetic_tag = {p.upper()}_CEDILLISTAS",
+        "\tset_politics = { ruling_party = neutrality elections_allowed = no }",
+        "\tset_popularities = { neutrality = 70 fascism = 15 communism = 5 democratic = 10 }",
+        "\tset_stability = 0.5", "\tset_war_support = 0.5",
+        "\tadd_country_leader_role = { character = MEX_saturnino_cedillo country_leader = { expire = \"1965.1.1\" ideology = despotism "
+        "traits = { strongman_of_san_luis_potosi } } promote_leader = yes }",
+        "\tadd_field_marshal_role = { character = MEX_saturnino_cedillo traits = { trait_reckless } skill = 3 attack_skill = 4 "
+        "defense_skill = 2 planning_skill = 2 logistics_skill = 2 }",
+        "\tdivision_template = { name = \"Brigada de Infantería\" division_names_group = SPAN_INFB_01 regiments = { "
+        "infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } } priority = 0 }",
+        *["\t" + unit % ("GER", "ENG")[k % 2] for k in range(s["cedillo_divisions"])],
+        "\tadd_equipment_to_stockpile = { type = infantry_equipment amount = 1000 producer = ENG }",
+        "\tdeclare_war_on = { target = ROOT type = civil_war }",
+        "\t" + log("Cedillo rose as [This.GetTag]"), "}"])
+    owns = " ".join(f"owns_state = {st}" for st in s["cedillo_states"])
+    ev.append(event(15, "war", [option(f"{mx}.15.a", "base = 1", namespace=mx)],
+                    trigger=f"tag = MEX NOT = {{ has_global_flag = flag_mexico_cedillo_has_revolted }} OR = {{ {owns} }}", namespace=mx,
+                    extra=f"\tfire_only_once = yes\n\timmediate = {{ hidden_effect = {{\n\t\t{cedillo}\n\t}} }}"))
+    c.loc += [f' {mx}.15.t: "General Cedillo Stops Waiting"',
+              f' {mx}.15.d: "In March General Cedillo was for the president, and told everyone so. He has an army of his own, veterans with '
+              f'rifles on land that he gave them himself, and he was waiting to see how things went in Sonora. He has stopped waiting.\\n\\n'
+              f'Tamaulipas and Coahuila are his as of this morning. He says that he is not for Calles. He is for the farmer who owns his own '
+              f'field, and nobody in the capital has asked him what else he wants. He has a list."',
+              f' {mx}.15.a: "Traitor!"']
+    for i in ("", "_neutrality", "_democratic", "_fascism", "_communism"):
+        c.loc += [f' {p.upper()}_CEDILLISTAS{i}: "Cedillista Mexico"', f' {p.upper()}_CEDILLISTAS{i}_DEF: "Cedillista Mexico"',
+                  f' {p.upper()}_CEDILLISTAS{i}_ADJ: "Cedillista"']
 
     # Fallback: if Mexico finishes "Exile Calles" before the date, the rising comes then.
     weekly = [f"{p}_mexico_weekly = {{",
@@ -770,8 +817,8 @@ def build_mexico(c, s: dict, mx: str, pictures: dict, log, option, event) -> Non
         trigger=oil_open, namespace=mx))
     c.loc += [f' {mx}.10.t: "The Oil Strike"',
               f' {mx}.10.d: "The oil workers\' union has struck against the foreign companies at Tampico, Poza Rica and Minatitlán, demanding '
-              f'a single contract. The companies say they cannot pay. In other years Washington would have sent a note; there is no one in '
-              f'Washington to send one now."',
+              f'a single contract. The companies say they cannot pay. In other years a note from Washington would have '
+              f'had marines behind it. The one that came this week had a stamp."',
               f' {mx}.10.a: "The government stands with the workers."',
               f' {mx}.10.b: "Send it to the labor board."']
     # .11 to a company's state: the strike.
@@ -790,10 +837,10 @@ def build_mexico(c, s: dict, mx: str, pictures: dict, log, option, event) -> Non
         option(f"{mx}.12.a", f"base = 70 modifier = {{ factor = 0.5 has_country_flag = {BOARD} }}",
                f"complete_national_focus = {NATIONALIZE}", namespace=mx),
         option(f"{mx}.12.b", "base = 30", "add_political_power = 25", namespace=mx)], trigger=oil_open, namespace=mx))
-    c.loc += [f' {mx}.12.t: "No Note from Washington"',
-              f' {mx}.12.d: "The companies have refused every award. In 1927 Washington talked of intervention over less; today there is '
-              f'no Washington to talk. A decree of expropriation would give Mexico its oil, and leave the companies\' governments, '
-              f'London and a handful of American states, to answer it as best they can."',
+    c.loc += [f' {mx}.12.t: "Only a Note from Washington"',
+              f' {mx}.12.d: "The companies have refused every award. In 1927 Washington talked of intervention over less. Today it '
+              f'can only write. A decree of expropriation would give Mexico its oil, and leave London, a handful of American states and whoever '
+              f'speaks for Washington to answer it as best they can."',
               f' {mx}.12.a: "Decree the expropriation."',
               f' {mx}.12.b: "Not yet."']
     # .13 to a company's state: Mexico has taken the oil. Protest, demand compensation, or accept.

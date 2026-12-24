@@ -1,0 +1,230 @@
+# Washington asks the world whether it is still the United States (docs/design/FED.md section 11). Built by tools/pacific.py, which
+# explains the format. The events are in data/events/embassies.toml. Britain is asked by the focus Recognition from London. The gains
+# are small on purpose: the states, not the embassies, decide whether there is a Union.
+
+[[effect]]
+id = "dsa_open_embassy"        # in the scope of the country that recognizes Washington
+body = """
+set_country_flag = dsa_recognizes_fed
+add_opinion_modifier = { target = FED modifier = dsa_embassy_open }
+FED = { add_opinion_modifier = { target = PREV modifier = dsa_embassy_open } }
+custom_effect_tooltip = dsa_tt_fed_embassy
+hidden_effect = {
+	FED = {
+		add_to_variable = { var = dsa_fed_embassies value = 1 }
+		add_to_variable = { var = dsa_fed_legitimacy value = 1 }
+	}
+	if = { limit = { is_major = yes } FED = { add_to_variable = { var = dsa_fed_legitimacy value = 1 } } }
+	FED = { clamp_variable = { var = dsa_fed_legitimacy min = 0 max = 100 } }
+	every_other_country = {
+		limit = { dsa_is_state_nation = yes has_country_flag = dsa_rejects_washington }
+		add_opinion_modifier = { target = PREV modifier = dsa_embassy_in_washington }
+	}
+	log = "DSA-LOG [GetDateText] [THIS.GetTag] recognized Washington"
+}
+"""
+
+[[effect]]
+id = "dsa_close_embassy"       # in the scope of the country that takes it back
+body = """
+clr_country_flag = dsa_recognizes_fed
+remove_opinion_modifier = { target = FED modifier = dsa_embassy_open }
+hidden_effect = {
+	FED = {
+		add_to_variable = { var = dsa_fed_embassies value = -1 }
+		add_to_variable = { var = dsa_fed_legitimacy value = -1 }
+		clamp_variable = { var = dsa_fed_legitimacy min = 0 max = 100 }
+	}
+	log = "DSA-LOG [GetDateText] [THIS.GetTag] closed its embassy in Washington"
+}
+"""
+
+[loc]
+dsa_tt_fed_embassy = "Washington gains §G+1§! legitimacy, or §G+2§! if it is recognized by a major power. The states that reject Washington will think less of whoever recognized it."
+dsa_tt_fed_manchukuo = "Legitimacy §R-4§!. If China has recognized us, it will close its embassy."
+dsa_tt_fed_quiet = "Legitimacy §R-4§!"
+dsa_tt_fed_ask_far = "Legitimacy of at least §Y20§!"
+dsa_tt_fed_ask_powers = "Legitimacy of at least §Y35§!"
+
+[[opinion]]
+id = "dsa_embassy_open"
+name = "Kept an embassy in Washington"
+value = 25
+[[opinion]]
+id = "dsa_embassy_in_washington"
+name = "Recognized Washington, and not us"
+value = -10
+[[opinion]]
+id = "dsa_recognized_manchukuo"
+name = "Recognized Manchukuo"
+value = -50
+
+[[category]]
+id = "dsa_fed_embassies_category"
+tag = "FED"
+name = "The Embassies Are Still Here"
+desc = "The embassies are still on their avenue, and most of them still have their lights on. None has said what it is an embassy to. We can ask, one government at a time. Governments that have recognized us: [?dsa_fed_embassies|0]."
+icon = "GFX_decision_category_generic_foreign_policy"
+
+[[monthly]]
+tag = "FED"
+effect = """
+# Count again, since a country that recognized Washington may have been annexed.
+set_variable = { var = dsa_fed_embassies value = 0 }
+every_other_country = {
+	limit = { has_country_flag = dsa_recognizes_fed }
+	FED = { add_to_variable = { var = dsa_fed_embassies value = 1 } }
+}
+# The democracies will not keep an embassy to the Directorate.
+if = {
+	limit = { has_country_flag = dsa_fed_directorate NOT = { has_country_flag = dsa_embassies_closed } }
+	set_country_flag = dsa_embassies_closed
+	if = {
+		limit = { any_other_country = { has_country_flag = dsa_recognizes_fed has_government = democratic } }
+		country_event = { id = dsa_embassies.40 days = 5 }
+	}
+}
+"""
+
+[[decision]]
+category = "dsa_fed_embassies_category"
+id = "dsa_fed_ask_mex"
+name = "A Note to Mexico City"
+desc = "Washington kept General Obregón waiting three years for recognition, and made him talk about oil first. Now it is our turn to ask, and they remember."
+icon = "generic_political_discourse"
+cost = 25
+cooldown = 365
+visible = "dsa_union_is_back = no country_exists = MEX MEX = { NOT = { has_country_flag = dsa_recognizes_fed } }"
+available = "date > 1936.2.15 NOT = { has_war_with = MEX } MEX = { has_capitulated = no }"
+effect = "MEX = { country_event = { id = dsa_embassies.1 days = 5 random_days = 5 } }"
+ai = "base = 3"
+
+[[decision]]
+category = "dsa_fed_embassies_category"
+id = "dsa_fed_ask_can"
+name = "A Note to Ottawa"
+desc = "Canada opened its legation in Washington in 1927. It was the first one it ever had, and it has been careful with it."
+icon = "generic_political_discourse"
+cost = 25
+cooldown = 365
+visible = "dsa_union_is_back = no country_exists = CAN CAN = { NOT = { has_country_flag = dsa_recognizes_fed } }"
+available = "date > 1936.2.15 NOT = { has_war_with = CAN } CAN = { has_capitulated = no }"
+effect = "CAN = { country_event = { id = dsa_embassies.2 days = 5 random_days = 5 } }"
+ai = "base = 3"
+
+[[decision]]
+category = "dsa_fed_embassies_category"
+id = "dsa_fed_ask_cub"
+name = "A Note to Havana"
+desc = "Under the Platt Amendment we may land troops in Cuba whenever we think it best. We have no troops to land. Cuba may think that a good moment to talk."
+icon = "generic_political_discourse"
+cost = 25
+cooldown = 365
+visible = "dsa_union_is_back = no country_exists = CUB CUB = { NOT = { has_country_flag = dsa_recognizes_fed } }"
+available = "date > 1936.2.15 NOT = { has_war_with = CUB } CUB = { has_capitulated = no }"
+effect = "CUB = { country_event = { id = dsa_embassies.3 days = 5 random_days = 5 } }"
+ai = "base = 3"
+
+[[decision]]
+category = "dsa_fed_embassies_category"
+id = "dsa_fed_ask_pan"
+name = "A Note to Panama"
+desc = "The Canal treaty of 1903 was signed for Panama by a Frenchman. The better one has been on our table for months."
+icon = "generic_political_discourse"
+cost = 25
+cooldown = 365
+visible = "dsa_union_is_back = no country_exists = PAN PAN = { NOT = { has_country_flag = dsa_recognizes_fed } }"
+available = "date > 1936.2.15 NOT = { has_war_with = PAN } PAN = { has_capitulated = no }"
+effect = "PAN = { country_event = { id = dsa_embassies.4 days = 5 random_days = 5 } }"
+ai = "base = 3"
+
+[[decision]]
+category = "dsa_fed_embassies_category"
+id = "dsa_fed_ask_bra"
+name = "A Note to Rio de Janeiro"
+desc = "The United States was one of the first countries to recognize the Empire of Brazil, in 1824. It seems fair to mention it."
+icon = "generic_political_discourse"
+cost = 25
+cooldown = 365
+visible = "dsa_union_is_back = no country_exists = BRA BRA = { NOT = { has_country_flag = dsa_recognizes_fed } }"
+available = "date > 1936.2.15 custom_trigger_tooltip = { tooltip = dsa_tt_fed_ask_far check_variable = { dsa_fed_legitimacy > 19.99 } } NOT = { has_war_with = BRA } BRA = { has_capitulated = no }"
+effect = "BRA = { country_event = { id = dsa_embassies.5 days = 5 random_days = 5 } }"
+ai = "base = 3"
+
+[[decision]]
+category = "dsa_fed_embassies_category"
+id = "dsa_fed_ask_arg"
+name = "A Note to Buenos Aires"
+desc = "We kept their fresh beef out for years, and blamed the cows. They have not forgotten the cows."
+icon = "generic_political_discourse"
+cost = 25
+cooldown = 365
+visible = "dsa_union_is_back = no country_exists = ARG ARG = { NOT = { has_country_flag = dsa_recognizes_fed } }"
+available = "date > 1936.2.15 custom_trigger_tooltip = { tooltip = dsa_tt_fed_ask_far check_variable = { dsa_fed_legitimacy > 19.99 } } NOT = { has_war_with = ARG } ARG = { has_capitulated = no }"
+effect = "ARG = { country_event = { id = dsa_embassies.6 days = 5 random_days = 5 } }"
+ai = "base = 3"
+
+[[decision]]
+category = "dsa_fed_embassies_category"
+id = "dsa_fed_ask_fra"
+name = "A Note to Paris"
+desc = "France was the first to recognize the United States, in 1778. It also owes us a great deal of money and stopped paying in 1932. Paris will remember one of these."
+icon = "generic_political_discourse"
+cost = 25
+cooldown = 365
+visible = "dsa_union_is_back = no country_exists = FRA FRA = { NOT = { has_country_flag = dsa_recognizes_fed } }"
+available = "date > 1936.2.15 custom_trigger_tooltip = { tooltip = dsa_tt_fed_ask_far check_variable = { dsa_fed_legitimacy > 19.99 } } NOT = { has_war_with = FRA } FRA = { has_capitulated = no }"
+effect = "FRA = { country_event = { id = dsa_embassies.7 days = 5 random_days = 5 } }"
+ai = "base = 3"
+
+[[decision]]
+category = "dsa_fed_embassies_category"
+id = "dsa_fed_ask_chi"
+name = "A Note to Nanjing"
+desc = "We still have the right to try Americans in China under American law, in a court of our own in Shanghai. We are no longer sure which law."
+icon = "generic_political_discourse"
+cost = 25
+cooldown = 365
+visible = "dsa_union_is_back = no country_exists = CHI CHI = { NOT = { has_country_flag = dsa_recognizes_fed } }"
+available = "date > 1936.2.15 custom_trigger_tooltip = { tooltip = dsa_tt_fed_ask_far check_variable = { dsa_fed_legitimacy > 19.99 } } NOT = { has_war_with = CHI } CHI = { has_capitulated = no }"
+effect = "CHI = { country_event = { id = dsa_embassies.8 days = 5 random_days = 5 } }"
+ai = "base = 3"
+
+[[decision]]
+category = "dsa_fed_embassies_category"
+id = "dsa_fed_ask_jap"
+name = "A Note to Tokyo"
+desc = "In 1932 Washington announced that it would never recognize Manchukuo. Tokyo will bring this up."
+icon = "generic_political_discourse"
+cost = 25
+cooldown = 365
+visible = "dsa_union_is_back = no country_exists = JAP JAP = { NOT = { has_country_flag = dsa_recognizes_fed } }"
+available = "date > 1936.2.15 custom_trigger_tooltip = { tooltip = dsa_tt_fed_ask_powers check_variable = { dsa_fed_legitimacy > 34.99 } } NOT = { has_war_with = JAP } JAP = { has_capitulated = no }"
+effect = "JAP = { country_event = { id = dsa_embassies.9 days = 5 random_days = 5 } }"
+ai = "base = 3"
+
+[[decision]]
+category = "dsa_fed_embassies_category"
+id = "dsa_fed_ask_ger"
+name = "A Note to Berlin"
+desc = "Berlin will want something for it, and it will not be money."
+icon = "generic_political_discourse"
+cost = 25
+cooldown = 365
+visible = "dsa_union_is_back = no country_exists = GER GER = { NOT = { has_country_flag = dsa_recognizes_fed } }"
+available = "date > 1936.2.15 custom_trigger_tooltip = { tooltip = dsa_tt_fed_ask_powers check_variable = { dsa_fed_legitimacy > 34.99 } } NOT = { has_war_with = GER } GER = { has_capitulated = no }"
+effect = "GER = { country_event = { id = dsa_embassies.10 days = 5 random_days = 5 } }"
+ai = "base = 3"
+
+[[decision]]
+category = "dsa_fed_embassies_category"
+id = "dsa_fed_ask_sov"
+name = "A Note to Moscow"
+desc = "We have refused to recognize the Soviet Union since 1917, on the ground that it could not last. It has."
+icon = "generic_political_discourse"
+cost = 25
+cooldown = 365
+visible = "dsa_union_is_back = no country_exists = SOV SOV = { NOT = { has_country_flag = dsa_recognizes_fed } }"
+available = "date > 1936.2.15 custom_trigger_tooltip = { tooltip = dsa_tt_fed_ask_powers check_variable = { dsa_fed_legitimacy > 34.99 } } NOT = { has_war_with = SOV } SOV = { has_capitulated = no }"
+effect = "SOV = { country_event = { id = dsa_embassies.11 days = 5 random_days = 5 } }"
+ai = "base = 3"

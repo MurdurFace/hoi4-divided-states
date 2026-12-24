@@ -35,7 +35,7 @@ def build(c) -> None:
     c.emit(f"localisation/english/replace/{p}_world_l_english.yml", "l_english:\n"
            ' USA_monroe_doctrine_idea: "Post-Monroe Doctrine"\n'
            ' USA_monroe_doctrine_idea_desc: "For a century the United States promised to keep foreign powers out of this hemisphere. '
-           'Now there is no United States..."\n'
+           'Washington still makes the promise..."\n'
            # A focus of Trial of Allegiance names the capital of USA, whose state has Baltimore as its main city here.
            ' BRA_washington_accords: "The Washington Accords"\n'
            # The greyed out Create Faction button asked for a national spirit that no state can have. The line is the same for
@@ -46,9 +46,9 @@ def build(c) -> None:
            # game (dsa_pacific.30 to .32), so the text leaves it open.
            ' news.334.d: "Two gunboats came under Japanese fire on the Yangzi today, while the war between [JAP.GetNameDef] and '
            '[CHI.GetNameDef] was driving foreigners out by river. HMS Ladybird was shelled from the bank, and one British sailor was '
-           'killed. The Panay, an American gunboat that has outlived the navy it was built for, was bombed from the air and sunk with '
+           'killed. The Panay, an American gunboat a long way from whoever is paying for it this month, was bombed from the air and sunk with '
            'refugees on board. An Italian journalist is among the dead.\\n\\nLondon has protested. Tokyo calls it a mistake and has asked '
-           'where to send its apology for the Panay. Nobody is quite sure."\n'
+           'where to send its apology for the Panay. More than one American government has offered an address."\n'
            ' news.124.d: "Manila, capital of the Philippines, has fallen to the Japanese, and its Filipino defenders have withdrawn. The '
            'entrance to Manila Bay remained contested for some time after the city fell. The heavy guns that the Americans left on '
            'Corregidor went on firing until a concerted Japanese attack silenced them.\\n\\nWith Manila under Japanese control, the '

@@ -15,7 +15,7 @@ shared story and its portrayal rules are in [docs/lore.md](docs/lore.md).
 
 ## What is in the mod
 
-The released version is 1.3.0. The ten provinces of Canada are playable, each with a focus tree of its own, and ten of their
+The released version is 1.4.0. The ten provinces of Canada are playable, each with a focus tree of its own, and ten of their
 regions and cities may ask to become countries themselves.
 The plan is in [docs/roadmap.md](docs/roadmap.md), and what each release added is in
 [docs/workshop/changelog.md](docs/workshop/changelog.md).
@@ -50,6 +50,9 @@ The plan is in [docs/roadmap.md](docs/roadmap.md), and what each release added i
   larger neighbour's pull. Every state has an agenda (survive, restore the Union, expand, build a bloc, join one).
   Washington earns legitimacy, convenes a Union Compact and can proclaim the restored Union, while Ohio's Columbus
   Restoration offers a rival road back. States can also court a foreign patron.
+- **The rest of the world**: Britain, France, Germany, the Soviet Union, Japan, China, the Philippines, Mexico, Brazil, Argentina,
+  Cuba and Panama each react to the collapse with events and decisions of their own, and Washington can ask foreign governments to
+  recognise it.
 - **Federations and giants**: from 1940 a league can become one nation, if its members agree, and states league together or
   arm when a neighbour outgrows them.
 - **The real 1936 forces**: every state's National Guard regiment by regiment, and the Army, Navy and air units

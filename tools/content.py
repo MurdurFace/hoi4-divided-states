@@ -123,7 +123,8 @@ SCRIPT_WORDS = {
     "unit", "random_days",   # has_navy_size, country_event
     "basic_light_tank", "interwar_antiair",   # set_technology before a gift of the equipment
     "modules", "variant_name", "main_armament_slot", "turret_type_slot", "suspension_type_slot", "armor_type_slot",   # create_equipment_variant
-    "exclude_refitting",   # transfer_ship
+    "exclude_refitting", "reserve_dynamic_country", "copy_tag", "force_equipment_variants", "division_names_group", "infantry_equipment_0", "attack_skill", "defense_skill",
+    "planning_skill", "logistics_skill", "MEX_saturnino_cedillo",   # transfer_ship
     "engine_type_slot", "special_type_slot_1", "special_type_slot_2",
 }
 # Search filters the base game defines for focuses (FOCUS_FILTER_<name>).
