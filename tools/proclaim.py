@@ -66,7 +66,7 @@ def build(c) -> None:
                 "\t\tai_will_do = { base = 20 modifier = { factor = 0 has_stability < 0.35 } "
                 "modifier = { factor = 0.5 has_country_flag = dsa_agenda_restore } }", "\t}"]
         c.loc += [f' {dec}: "Proclaim the {name}"',
-                  f' {dec}_desc: "We hold most of the ground the league was meant to join, and nobody has to be asked. Give the '
+                  f' {dec}_desc: "We hold most of the ground the league was meant to join, and its members can be told rather than asked. Give the '
                   f'lawyers {s["days"]} days and they will find that the {name} already exists.\\n\\nNo region becomes a core by it. Each must be '
                   f'won over afterward, and the unrest will be worse than if its people had voted."']
         eff.append(f"{done} = {{\n\tset_country_flag = {p}_federated\n\tset_cosmetic_tag = {tag}\n\tadd_stability = -{s['stability']}\n"

@@ -114,7 +114,7 @@ def build(c) -> None:
             f"\t\t\tmodifier = {{ add = 3 date > {d['ai_from']} NOT = {{ has_political_power > {f['ai_power_below']} }} {ruling(f['ai_popularity'])} }}",
             "\t\t}", "\t}", "}"]
     c.loc += [f' {dec}: "Call in Favors"',
-              f' {dec}_desc: "Every appointment, road contract and pardon was a favor, and somebody kept a list. Collect on it. '
+              f' {dec}_desc: "Every appointment, road contract and pardon was a favor, and the clerks kept a list. Collect on it. '
               f'The bosses will pay up, and the voters will notice who came to dinner.\\n\\nAvailable every {f["cooldown"]} days."',
               f' {dec}_tt: "The ruling party has more than §Y{f["popularity_floor"]:.0%}§! popularity"']
     c.emit(f"common/decisions/categories/{p}_capitol.txt",

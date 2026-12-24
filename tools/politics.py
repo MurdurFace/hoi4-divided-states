@@ -192,7 +192,7 @@ def build(c) -> None:
            f"\tvisible = {{ OR = {{ has_government = democratic has_government = neutrality }} }}\n}}\n")
     loc += [f' {cat}: "Emergency Rule"',
             f' {cat}_desc: "Governors of this state have ruled by martial law before: against strikers, against officials '
-            f'who would not obey, against the courts. With no Union above us there is no one to stop it now."']
+            f'who would not obey, against the courts. With no Union above us there is no federal court to stop it now."']
     hard = strong(HARD_MOVEMENTS, 40)
     steps = [
         ("martial_law", f"NOT = {{ check_variable = {{ {EMERG} > 0 }} }} NOT = {{ has_country_flag = {p}_emergency_ended }}", 50,
@@ -321,7 +321,7 @@ def build(c) -> None:
         f = k["faction"]
         loc += [f' {ns}.{eid}.t: "{f[0].upper() + f[1:]} Move"',
                 f' {ns}.{eid}.d: "Before dawn, {f} occupied the statehouse steps and the radio station, with Guardsmen among them. '
-                f'They say the government has failed and must step aside. Some of the Guard will obey us; how many, nobody knows."',
+                f'They say the government has failed and must step aside. Some of the Guard will obey us; the colonels cannot say how many."',
                 f' {ns}.{eid}.a: "Step aside. Spare the state a war in its streets."',
                 f' {ns}.{eid}.b: "Buy off the officers."',
                 f' {ns}.{eid}.c: "Call out the loyal Guard."']
