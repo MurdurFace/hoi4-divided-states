@@ -1012,15 +1012,16 @@ dsa_skw_harvest = {
 	else = { set_variable = { dsa_skw_crop = 2.25 } }
 	if = {
 		limit = { date > 1938.1.1 }
-		random_list = { seed = random
+		random_list = {
 			25 = { add_to_variable = { dsa_skw_crop = 0.75 } }
 			50 = { }
 			25 = { subtract_from_variable = { dsa_skw_crop = 0.75 } }
 		}
 		# Rust, unless the seed laboratory has bred it out.
-		random_list = { seed = random 15 = {
+		random = {
+			chance = 15
 			if = { limit = { NOT = { has_country_flag = dsa_skw_rust_beaten } } subtract_from_variable = { dsa_skw_crop = 1 } }
-		} 85 = { } }
+		}
 	}
 	# What people do.
 	set_temp_variable = { dsa_skw_kept = dsa_skw_care }
@@ -1128,6 +1129,24 @@ dsa_city_check_shelves = {
 	if = {
 		limit = { check_variable = { dsa_city_stores < 60 } has_idea = dsa_city_full_shelves_spirit }
 		remove_ideas = dsa_city_full_shelves_spirit
+	}
+}
+
+dsa_ca_who_is_wary = {
+	# Which provinces, played by the AI, mean to leave this time: three or four of nine on average, and different ones each game.
+	# In the 1.2a run every one of them asked for terms until Ottawa signed, and none left.
+	QUE = { random = { chance = 55 set_country_flag = dsa_ca_wary } }
+	ABA = { random = { chance = 55 set_country_flag = dsa_ca_wary } }
+	NVS = { random = { chance = 45 set_country_flag = dsa_ca_wary } }
+	BCL = { random = { chance = 45 set_country_flag = dsa_ca_wary } }
+	SKW = { random = { chance = 35 set_country_flag = dsa_ca_wary } }
+	ONT = { random = { chance = 35 set_country_flag = dsa_ca_wary } }
+	MNB = { random = { chance = 25 set_country_flag = dsa_ca_wary } }
+	NBR = { random = { chance = 25 set_country_flag = dsa_ca_wary } }
+	PEI = { random = { chance = 25 set_country_flag = dsa_ca_wary } }
+	every_country = {
+		limit = { dsa_ca_founding_province = yes has_country_flag = dsa_ca_wary }
+		log = "DSA-LOG [GetDateText] confederation [THIS.GetTag] wary"
 	}
 }
 
