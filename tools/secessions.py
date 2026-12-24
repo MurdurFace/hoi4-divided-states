@@ -360,7 +360,7 @@ def build(c) -> None:
                 f' {p}_sec_concede_{mid}_desc: "{m["desc"]} Roads, seats on the state boards and a share of the revenue for the region '
                 f'weaken the movement by {s["concession_amount"]} at no cost to order."',
                 f' {p}_sec_crack_down_{mid}: "Crack Down on {name} ([?{v}|0])"',
-                f' {p}_sec_crack_down_{mid}_desc: "Arrest the organisers and close the halls. The movement loses {s["crackdown_amount"]}; '
+                f' {p}_sec_crack_down_{mid}_desc: "Arrest the organizers and close the halls. The movement loses {s["crackdown_amount"]}; '
                 f'the region remembers."']
         settle = n.get("settlement")
         if settle:

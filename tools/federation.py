@@ -223,7 +223,7 @@ def build(c) -> None:
         f' {NS}.4.d: "[{p}_the_giant.GetNameDefCap] holds far more ground than it did in 1936, and its army is a good deal larger than '
         f'ours. Nobody in our capital believes it is finished. A state our size can find friends, find a protector, or find sandbags."',
         f' {NS}.4.a: "Ask the nearest league to take us in."', f' {NS}.4.b: "Washington is a long way off, but it asks for less."',
-        f' {NS}.4.c: "Our league will stand guard over our neighbours."', f' {NS}.4.e: "Dig in on the state line."',
+        f' {NS}.4.c: "Our league will stand guard over our neighbors."', f' {NS}.4.e: "Dig in on the state line."',
         f' {NS}.5.t: "The Conference Reopens"',
         f' {NS}.5.d: "[From.GetNameDefCap] has reopened its league\'s conference and kept a chair for us. The charter is already '
         f'written; we would be signing what others agreed."',
@@ -261,7 +261,7 @@ def build(c) -> None:
     c.loc += [f' {propose}: "Propose One Nation"',
               f' {propose}_desc: "Ask every member that has lived a year under our charter to become one nation with us. Each answers for '
               f'itself, and only a state whose government could live under ours will be asked. Those that enter bring their land, their people and their '
-              f'Guard. Those that refuse may leave the league, and our neighbours will count our regions."',
+              f'Guard. Those that refuse may leave the league, and our neighbors will count our regions."',
               f' {reopen}: "Reopen the Conference"',
               f' {reopen}_desc: "Invite the free states on our league\'s borders, and any whose own league has no other member, to sign our charter."']
 

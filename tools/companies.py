@@ -360,7 +360,7 @@ def build(c) -> None:
             c.errors.append(f"tools/companies.py: picture {name} does not exist")
     for name in sorted(set(re.findall(r"include = (\w+)", ideas_and_orgs))):
         if not re.search(rf"(?m)^{name}\s*=", organisations):
-            c.errors.append(f"tools/companies.py: organisation {name} does not exist")
+            c.errors.append(f"tools/companies.py: organization {name} does not exist")
     for name in sorted(set(re.findall(r"traits = \{ (\w+) \}", ideas))):
         if not re.search(rf"(?m)^\s*{name}\s*=\s*\{{", traits):
             c.errors.append(f"tools/companies.py: trait {name} does not exist")

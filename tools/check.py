@@ -10,6 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import IDEOLOGIES, MOD, ROOT, VANILLA_TAGS, enabled_nations, load_table  # noqa: E402
+from spelling import american
 
 errors: list[str] = []
 
@@ -64,6 +65,9 @@ def check_localisation() -> set[str]:
                 err(f"{rel}:{i}: duplicate key {m.group(1)}")
             else:
                 keys.add(m.group(1))
+                if american(m.group(2)) != m.group(2):
+                    british = [w for w in re.findall(r"[A-Za-z]+", m.group(2)) if american(w) != w]
+                    err(f"{rel}:{i}: {m.group(1)} has British spelling ({', '.join(british)}); see tools/spelling.py")
     return keys
 
 

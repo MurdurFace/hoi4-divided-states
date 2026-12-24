@@ -68,7 +68,7 @@ def build(c) -> None:
         c.loc += [f' {dec}: "Proclaim the {name}"',
                   f' {dec}_desc: "We hold most of the ground the league was meant to join, and nobody has to be asked. Give the '
                   f'lawyers {s["days"]} days and they will find that the {name} already exists.\\n\\nNo region becomes a core by it. Each must be '
-                  f'won over afterwards, and the unrest will be worse than if its people had voted."']
+                  f'won over afterward, and the unrest will be worse than if its people had voted."']
         eff.append(f"{done} = {{\n\tset_country_flag = {p}_federated\n\tset_cosmetic_tag = {tag}\n\tadd_stability = -{s['stability']}\n"
                    f"\tadd_timed_idea = {{ idea = {unrest} days = {s['unrest_days']} }}\n\t{log(f'proclaimed {bid} by conquest [ROOT.GetTag]')}\n"
                    f"\thidden_effect = {{ save_event_target_as = {p}_the_federation every_country = {{ limit = {{ {p}_is_state_nation = yes NOT = {{ tag = ROOT }} "

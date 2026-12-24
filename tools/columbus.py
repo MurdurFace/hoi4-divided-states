@@ -143,7 +143,7 @@ def build(c) -> None:
             f"\t\t\t{invite}", f"\t\t\t{log('Columbus Compact convened by [ROOT.GetTag]')}", "\t\t}",
             "\t\tai_will_do = { base = 20 }", "\t}"]
     c.loc += [f' {convene}: "Convene the Columbus Compact"',
-              f' {convene}_desc: "Invite every state that recognises Columbus into a compact for common defence under the Union\'s forms."',
+              f' {convene}_desc: "Invite every state that recognizes Columbus into a compact for common defense under the Union\'s forms."',
               f' {compact}: "Columbus Compact"']
 
     crisis = f"{ns}.3"
@@ -193,10 +193,10 @@ def build(c) -> None:
     c.check_script(text, "tools/columbus.py state decisions")
     c.loc += [f' {scat}: "Columbus"',
               f' {scat}_desc: "Ohio claims to keep the Union\'s forms alive in Columbus, against Washington\'s caretakers. '
-              f'A state can recognise one restoration or the other, not both."',
-              f' {sdec}: "Recognise the Columbus Restoration"',
-              f' {sdec}_desc: "Send delegates to Columbus and recognise Ohio\'s restoration as the lawful keeper of the Union\'s forms. '
-              f'We cannot then recognise Washington."']
+              f'A state can recognize one restoration or the other, not both."',
+              f' {sdec}: "Recognize the Columbus Restoration"',
+              f' {sdec}_desc: "Send delegates to Columbus and recognize Ohio\'s restoration as the lawful keeper of the Union\'s forms. '
+              f'We cannot then recognize Washington."']
 
     # -------------------------------------------------------------- events ----
     def event(n: int, pic: str, options: list[list[str]]) -> str:
@@ -239,8 +239,8 @@ def build(c) -> None:
     c.check_script(text, "tools/columbus.py events")
     c.known_events.update({f"{ns}.{n}" for n in range(1, 5)})
     c.loc += [f' {ns}.1.t: "The Columbus Compact"',
-              f' {ns}.1.d: "Columbus has convened a compact of the states that recognise its restoration, and invites us in: '
-              f'a common defence under the Union\'s old forms, with Ohio\'s Guard and Ohio\'s steel behind it."',
+              f' {ns}.1.d: "Columbus has convened a compact of the states that recognize its restoration, and invites us in: '
+              f'a common defense under the Union\'s old forms, with Ohio\'s Guard and Ohio\'s steel behind it."',
               f' {ns}.1.a: "Join the Compact."', f' {ns}.1.b: "Not yet."',
               f' {ns}.2.t: "The Union Proclaimed in Columbus"',
               f' {ns}.2.d: "Ohio has declared the Union restored under its old forms, with its capital at Columbus. It claims '

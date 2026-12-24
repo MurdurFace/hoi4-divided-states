@@ -57,7 +57,7 @@ def build(c) -> None:
     c.emit(f"common/decisions/categories/{p}_militia.txt",
            f"{cat} = {{\n\ticon = GFX_decision_category_generic_fortification\n\tallowed = {{ {p}_is_state_nation = yes }}\n}}\n")
     c.loc += [f' {cat}: "Militia"',
-              f' {cat}_desc: "The Guard alone cannot hold the borders. Every state can call out its militia, and every neighbour will see it."']
+              f' {cat}_desc: "The Guard alone cannot hold the borders. Every state can call out its militia, and every neighbor will see it."']
 
     # One decision per muster, so each can cost more than the last (a decision's cost is a fixed number). In the
     # fourth observer run a yearly muster with no cap reached 153 militia divisions by mid-1938, eight in one state.
@@ -85,8 +85,8 @@ def build(c) -> None:
         nth = ["", "Again", "a Third Time"][k] if k < 3 else f"({k + 1})"
         c.loc += [f' {dec}: "Call Out the Militia{(" " + nth) if nth else ""}"',
                   f' {dec}_desc: "Raise {s["divisions"]} militia divisions from the unemployed and the county rifle clubs. '
-                  f'Every neighbouring state will hear of it and may answer in kind. A state can call out its militia '
-                  f'{len(costs)} times in all, counting answers to its neighbours, and each time costs more."']
+                  f'Every neighboring state will hear of it and may answer in kind. A state can call out its militia '
+                  f'{len(costs)} times in all, counting answers to its neighbors, and each time costs more."']
     blocks.append("}")
     text = "\n".join(blocks)
     c.emit(f"common/decisions/{p}_militia.txt", text + "\n")

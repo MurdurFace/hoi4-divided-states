@@ -74,7 +74,7 @@ def build(c) -> None:
            f"\tallowed = {{ {p}_is_state_nation = yes }}\n\tvisible = {{ {any_channel} }}\n}}\n")
     c.loc += [f' {cat}: "Foreign Patrons"',
               f' {cat}_desc: "The great powers are watching the divided continent. Some of them have friends here already. '
-              f'A patron can make us stronger, and every step towards one makes our neighbours and Washington more afraid of us."']
+              f'A patron can make us stronger, and every step toward one makes our neighbors and Washington more afraid of us."']
     costs = {1: s["consulate_cost"], 2: s["trade_cost"], 3: s["mission_cost"], 4: s["align_cost"]}
     dec = [f"{cat} = {{"]
     ev = [f"add_namespace = {ns}\n"]
@@ -113,9 +113,9 @@ def build(c) -> None:
                     f"\t\tai_will_do = {{ {weight} }}", "\t}"]
             title = {1: f"Open a Consulate for {cap}", 2: f"A Trade Agreement with {cap}",
                      3: f"A Military Mission from {cap}", 4: f"Align with {cap}"}[step]
-            desc = {1: f"Invite {name} to open a consulate in our capital. Its friends here are already organised; a consulate makes them respectable.",
+            desc = {1: f"Invite {name} to open a consulate in our capital. Its friends here are already organized; a consulate makes them respectable.",
                     2: f"Offer {name} {pt['wants']}, for credit and factories while the Depression lasts.",
-                    3: f"Ask {name} for rifles, instructors and staff officers. Our neighbours will take it as a threat, and Washington as treason.",
+                    3: f"Ask {name} for rifles, instructors and staff officers. Our neighbors will take it as a threat, and Washington as treason.",
                     4: (f"Join {name}'s alliance" + (", or, while our economy is still in collapse, accept its protection as a dependency" if pt.get("protector") else "")
                         + ". We will be safer, and we will be at war whenever it is.")}[step]
             c.loc += [f' {did}: "{title}"', f' {did}_desc: "{desc}"']
@@ -175,8 +175,8 @@ def build(c) -> None:
             asks = {1: "asks us to open a consulate in its capital", 2: f"offers us {pt['wants']} in a trade agreement",
                     3: "asks for a military mission: rifles, instructors and staff officers",
                     4: "asks to be taken under our wing" + (", as an ally or, if it must, as a dependency" if pt.get("protector") else ", as a member of our alliance")}[step]
-            c.loc += [f' {eid}.t: "[From.GetName] Looks to Us"',
-                      f' {eid}.d: "[From.GetNameDefCap], one of the states of the old American Union, {asks}. Its neighbours '
+            c.loc += [f' {eid}.t: "[From.GetNameDefCap] Looks to Us"',
+                      f' {eid}.d: "[From.GetNameDefCap], one of the states of the old American Union, {asks}. Its neighbors '
                       f'will notice, and so will Washington."',
                       f' {eid}.a: "Agree."', f' {eid}.b: "Not now."']
             c.known_events.add(eid)
@@ -199,7 +199,7 @@ def build(c) -> None:
                              "\t\tadd_political_power = -25", "\t\tcreate_wargoal = { type = topple_government target = FROM expire = 365 }",
                              f"\t\t{log('Washington took a war goal on [FROM.GetTag]')}", "\t}",
                              "\toption = {", f"\t\tname = {ns}.91.b", "\t\tai_chance = { base = 60 }", "\t}", "}\n"]))
-        c.loc += [f' {ns}.91.t: "A Foreign Flag over [From.GetName]"',
+        c.loc += [f' {ns}.91.t: "A Foreign Flag over [From.GetNameDef]"',
                   f' {ns}.91.d: "[From.GetNameDefCap] has put itself under a foreign power. Every state that feared this now '
                   f'looks to Washington. We can declare that the Union will not stand for it, and keep the right to act."',
                   f' {ns}.91.a: "The Union will liberate it."', f' {ns}.91.b: "Not yet."']

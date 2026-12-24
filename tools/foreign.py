@@ -411,7 +411,7 @@ def build(c) -> None:
            f"\t{p}_fx_oil_protest = {{\n\t\tvalue = -25\n\t\tdecay = 1\n\t}}\n"
            f"\t{p}_fx_oil_accepted = {{\n\t\tvalue = 15\n\t}}\n"
            "}\n")
-    c.loc += [f' {p}_fx_old_grievance: "Old border grievances"', f' {p}_fx_good_neighbour: "Good neighbours"',
+    c.loc += [f' {p}_fx_old_grievance: "Old border grievances"', f' {p}_fx_good_neighbour: "Good neighbors"',
               f' {p}_fx_sided_against: "Took the other side over the border waters"',
               f' {p}_fx_london_terms: "Sacrificed by London"', f' {p}_fx_oil_protest: "The oil quarrel"',
               f' {p}_fx_oil_accepted: "Accepted the oil decree"']
@@ -458,7 +458,7 @@ def build(c) -> None:
                 strong = f"strength_ratio = {{ tag = {S} ratio > 1.2 }}"
                 weak = f"strength_ratio = {{ tag = {S} ratio < 0.7 }}"
                 mood_bold, mood_meek = HARD, SOFT
-                who = f"[{S}.GetName]"
+                who = f"[{S}.GetNameDef]"
                 tell = lambda ev: f"{S} = {{ country_event = {{ id = {ns}.{ev} }} }}"
             sfx = "s" if side == "S" else "f"
             grade_c = old if d["grade"] == "C" else ""
@@ -573,7 +573,7 @@ def build(c) -> None:
             option(f"{ns}.{e + 1}.b", "base = 25", f"FROM = {{ country_event = {{ id = {ns}.{e + 3} }} }}"),
             option(f"{ns}.{e + 1}.c", f"base = 5 modifier = {{ factor = 3 strength_ratio = {{ tag = FROM ratio < 0.5 }} }}",
                    act(did, win(did, "F"), win(did, "S")))]))
-        c.loc += [f' {ns}.{e + 1}.t: "{n}: [From.GetName] Presses a Claim"',
+        c.loc += [f' {ns}.{e + 1}.t: "{n}: [From.GetNameDefCap] Presses a Claim"',
                   f' {ns}.{e + 1}.d: "{d["desc"]} Now [From.GetNameDef] has laid formal claim to what is ours and demands an answer."',
                   f' {ns}.{e + 1}.a: "Our claim is the better one."',
                   f' {ns}.{e + 1}.b: "Propose {d["treaty"]}."',
@@ -634,9 +634,9 @@ def build(c) -> None:
                        f"add_political_power = -{s['defend_cost']}", f"set_global_flag = {flag(did, 'defended')}", join),
                 option(f"{ns}.{e + 6}.b", "base = 20", f"{p}_fed_stood_aside = yes")]))
             c.loc += [f' {ns}.{e + 6}.t: "{n}: A Member at War with {power}"',
-                      f' {ns}.{e + 6}.d: "[{S}.GetName], a member of our Union Compact, is at war with {power} over {short}. The other members have '
+                      f' {ns}.{e + 6}.d: "[{S}.GetNameDefCap], a member of our Union Compact, is at war with {power} over {short}. The other members have '
                       f'stood their troops down. The Monroe Doctrine was the Union\'s word to the world: we can bring the whole Compact in, or leave '
-                      f'[{S}.GetName] to settle it alone."',
+                      f'[{S}.GetNameDef] to settle it alone."',
                       f' {ns}.{e + 6}.a: "The Compact stands together against a foreign power."',
                       f' {ns}.{e + 6}.b: "It is a border quarrel. Let them settle it."']
             events.append(e + 6)
@@ -657,7 +657,7 @@ def build(c) -> None:
                       f'claims by force. Ottawa cannot declare war, and looks to London. In 1903 we gave the Americans the Alaska boundary rather '
                       f'than quarrel with them; we can do the same now, stand by Canada and fight, or send the question to a joint commission."',
                       f' {ns}.{e + 7}.a: "Canada is the King\'s dominion. We stand by it."',
-                      f' {ns}.{e + 7}.b: "Settle it from London, in the Americans\' favour."',
+                      f' {ns}.{e + 7}.b: "Settle it from London, in the Americans\' favor."',
                       f' {ns}.{e + 7}.c: "Refer it to a joint commission."']
             ev.append(event(e + 8, "crisis", [
                 option(f"{ns}.{e + 8}.a", "base = 70 modifier = { factor = 0.5 NOT = { has_government = democratic } }",
@@ -665,7 +665,7 @@ def build(c) -> None:
                        "if = { limit = { has_government = democratic } add_stability = -0.03 } else = { add_stability = -0.05 }"),
                 option(f"{ns}.{e + 8}.b", "base = 30", treaty_signed(did), "add_political_power = -25")]))
             c.loc += [f' {ns}.{e + 8}.t: "London\'s Terms: {n}"',
-                      f' {ns}.{e + 8}.d: "London has decided {short} over our heads, as it decided the Alaska boundary in 1903: [{S}.GetName] is '
+                      f' {ns}.{e + 8}.d: "London has decided {short} over our heads, as it decided the Alaska boundary in 1903: [{S}.GetNameDef] is '
                       f'to have its way, for the sake of peace in North America. We can submit, and the country will not soon forgive Britain '
                       f'for it, or refuse and insist on a joint commission, which will split the difference."',
                       f' {ns}.{e + 8}.a: "We submit, under protest."',
@@ -773,7 +773,7 @@ def build_mexico(c, s: dict, mx: str, pictures: dict, log, option, event) -> Non
               f'a single contract. The companies say they cannot pay. In other years Washington would have sent a note; there is no one in '
               f'Washington to send one now."',
               f' {mx}.10.a: "The government stands with the workers."',
-              f' {mx}.10.b: "Send it to the labour board."']
+              f' {mx}.10.b: "Send it to the labor board."']
     # .11 to a company's state: the strike.
     ev.append(event(11, "oil", [
         option(f"{mx}.11.a", "base = 40", f"add_opinion_modifier = {{ target = FROM modifier = {p}_fx_oil_protest }}",
@@ -821,7 +821,7 @@ def build_mexico(c, s: dict, mx: str, pictures: dict, log, option, event) -> Non
     c.loc += [f' {mx}.14.t: "A Claim for the Wells"',
               f' {mx}.14.d: "[From.GetNameDefCap] demands compensation for its companies\' wells. Paying buys goodwill north of the river '
               f'and costs us dearly; refusing is popular here and will not be forgotten there."',
-              f' {mx}.14.a: "Agree to pay, in instalments."',
+              f' {mx}.14.a: "Agree to pay, in installments."',
               f' {mx}.14.b: "The oil belongs to the nation."']
     c.known_events.update(f"{mx}.{k}" for k in (1, 9, 10, 11, 12, 13, 14))
     text = "\n".join(ev)

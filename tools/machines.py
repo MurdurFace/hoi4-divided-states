@@ -12,7 +12,7 @@ is broken. The boss asks for things now and then, and a machine that survives an
 Writes:
   common/scripted_effects/dsa_machines.txt     the effects below, and dsa_machine_init and dsa_machine_update
   common/scripted_triggers/dsa_machines.txt    dsa_machine_active, dsa_machine_strong, dsa_machine_exposed
-  common/dynamic_modifiers/dsa_machines.txt    "The Organisation": patronage and its price
+  common/dynamic_modifiers/dsa_machines.txt    "The Organization": patronage and its price
   common/decisions/dsa_machines.txt            the machine's decisions (and their category)
   events/dsa_machine.txt                       .1 the boss asks, .2 the organisation fights back, .3 the machine broken
   common/on_actions/dsa_machines.txt           on_startup: strengths; on_monthly: relief, fading exposure, demands
@@ -201,14 +201,14 @@ def build(c) -> None:
            f"{mod} = {{\n\ticon = GFX_idea_ARG_political_corruption_modifier\n"
            f"\tpolitical_power_gain = {p}_machine_pp\n\tstability_factor = {p}_machine_stab\n"
            f"\tproduction_speed_buildings_factor = {p}_machine_build\n}}\n")
-    loc.append(f' {mod}: "The Organisation"')
+    loc.append(f' {mod}: "The Organization"')
 
     # ----------------------------------------------------------- decisions ----
     cat = f"{p}_machine_category"
     c.emit(f"common/decisions/categories/{p}_machines.txt",
            f"{cat} = {{\n\ticon = GFX_decision_category_generic_political_actions\n"
            f"\tallowed = {{ {p}_is_state_nation = yes }}\n\tvisible = {{ has_country_flag = {on} }}\n}}\n")
-    loc += [f' {cat}: "The Organisation"',
+    loc += [f' {cat}: "The Organization"',
             f' {cat}_desc: "The machine behind the government: strength [?{v}|0] out of 100, exposure [?{ex}|0]. Strength is its '
             f'patronage and its price; exposure is what the papers and the prosecutors know. A boss indicted when his machine is '
             f'weaker than its exposure is finished; one indicted too soon fights back."']
@@ -263,7 +263,7 @@ def build(c) -> None:
          f"{log('machine boss indicted in [ROOT.GetTag]')}",
          f"base = 0 modifier = {{ add = 10 {reform_ai} }}",
          "Indict the Boss",
-         f"A special prosecutor and a grand jury for the man behind the organisation. Strength -{s['indict_strength']}; if that "
+         f"A special prosecutor and a grand jury for the man behind the organization. Strength -{s['indict_strength']}; if that "
          f"leaves the machine weaker than its exposure, it is broken. If not, it fights back."),
     ]
     dec = [f"{cat} = {{"]
@@ -295,7 +295,7 @@ def build(c) -> None:
     # .1 the boss asks
     ev.append("\n".join([
         "country_event = {", f"\tid = {ns}.1", f"\ttitle = {ns}.1.t",
-        descs(1, "The organisation's county chairmen have sent word through the governor's secretary: they want the "
+        descs(1, "The organization's county chairmen have sent word through the governor's secretary: they want the "
                  "state's road contracts let to their friends, and their own men in the relief offices. They have delivered "
                  "the votes; now they expect to be paid.",
               lambda m: f"Word has come from {m['seat']}. {m['asks']} {m['name'][0].upper() + m['name'][1:]} delivered the "
@@ -323,7 +323,7 @@ def build(c) -> None:
     # .2 the organisation fights back
     ev.append("\n".join([
         "country_event = {", f"\tid = {ns}.2", f"\ttitle = {ns}.2.t",
-        descs(2, "The indictment has not broken the organisation. Its men in the courts delay, its men in the legislature "
+        descs(2, "The indictment has not broken the organization. Its men in the courts delay, its men in the legislature "
                  "threaten the budget, and its precinct captains tell the wards that the government has turned on its own "
                  "voters. The prosecutor says he needs another year.",
               lambda m: f"The indictment has not broken {m['name']}. Its friends in the courts delay, its friends in the "
@@ -338,7 +338,7 @@ def build(c) -> None:
         f"\t\tcustom_effect_tooltip = {p}_tt_machine_deal",
         f"\t\t{log('machine deal struck in [ROOT.GetTag]')}", "\t}",
         "}\n"]))
-    loc += [f' {ns}.2.t: "The Organisation Fights Back"', f' {ns}.2.a: "Ride it out. The case goes on."',
+    loc += [f' {ns}.2.t: "The Organization Fights Back"', f' {ns}.2.a: "Ride it out. The case goes on."',
             f' {ns}.2.b: "Drop the case, and make a deal."',
             f' {p}_tt_machine_deal: "The machine\'s strength rises by §Y15§!, its exposure falls to §Y0§!, and the government stops '
             f'calling itself a reformer."']
@@ -346,7 +346,7 @@ def build(c) -> None:
     # .3 the machine broken
     ev.append("\n".join([
         "country_event = {", f"\tid = {ns}.3", f"\ttitle = {ns}.3.t",
-        descs(3, "The organisation is finished. Its county chairmen are under indictment or out of the state, its district "
+        descs(3, "The organization is finished. Its county chairmen are under indictment or out of the state, its district "
                  "clubs are empty in the evenings, and the men who once sold the relief cards are queuing for them.",
               lambda m: f"{m['name'][0].upper() + m['name'][1:]} is finished. Its men are under indictment or gone, the "
                         f"district clubs of {m['seat']} are empty in the evenings, and the men who once handed out the relief "

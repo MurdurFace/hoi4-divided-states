@@ -13,3 +13,9 @@ These keep one state's content from breaking another's, and keep multiplayer in 
   starts with tanks (without No Step Back), anti-aircraft guns or modern aircraft. `check_script.py` asks for `set_technology` just before it.
 - **No randomness outside the game's own random effects.** Anything that could differ between players' machines causes desyncs.
 - **Localisation files** are UTF-8 with BOM and start with `l_english:`.
+
+## American spelling in the game
+
+Everything the player reads is in American spelling, in Canada too. Names keep their own: the Department of National Defence, Grey County.
+`tools/check.py` refuses the British forms listed in `tools/spelling.py`; add a name to `KEEP` there if it needs one. The documentation
+stays in British spelling. Script words are not text: the game's resource is called `aluminium`.

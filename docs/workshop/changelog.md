@@ -26,6 +26,12 @@ Finish a game you have running before you update.
 - Focuses and foreign military missions that promised help with a military doctrine did nothing. Now they make the next doctrine cheaper.
 - Kentucky's gift of light tanks now arrives with or without No Step Back, as finished tanks with guns, and Missouri's anti-aircraft guns arrive too.
 - Latin America's Monroe Doctrine spirit no longer promises help from a United States that is gone.
+- A state now waits for a league to exist before it asks to join. It used to ask leaders who had not founded one, who could only refuse.
+- The greyed out Create Faction button now names the focus that founds a league.
+- National spirits no longer show other countries' emblems.
+- World News about the Panay and the fall of Manila no longer speaks for a United States that is gone.
+- Focus trees no longer draw an either/or line through a focus that has no part in the choice.
+- American spelling throughout, and full names where "the" was missing: Election Day in the Empire State of New York.
 
 ## 1.3.0 - companies of your own
 

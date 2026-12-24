@@ -121,7 +121,7 @@ def build(c, union_states: list[int]) -> None:
     c.loc += [f' {cat}: "Federal Legitimacy"',
               f' {cat}_desc: "How far the continent accepts Washington as the government of the United States: '
               f'[?{legit}|0] out of 100. At {s["compact_threshold"]} the Union Compact can be convened; at '
-              f'{s["proclaim_threshold"]}, with a third of the states still standing recognising it (never more than {s["proclaim_recognising"]}) or {s["proclaim_states"]} states held, '
+              f'{s["proclaim_threshold"]}, with a third of the states still standing recognizing it (never more than {s["proclaim_recognising"]}) or {s["proclaim_states"]} states held, '
               f'the Union can be proclaimed again."']
     dec = [f"{cat} = {{"]
     for d in decisions:
@@ -172,9 +172,9 @@ def build(c, union_states: list[int]) -> None:
             f"\t\t\tset_country_flag = {{ flag = {p}_compact_reinvite_wait value = 1 days = {s['reinvite_days']} }}", f"\t\t\t{invites}", "\t\t}",
             "\t\tai_will_do = { base = 20 }", "\t}"]
     c.loc += [f' {compact}: "Convene the Union Compact"',
-              f' {compact}_desc: "Invite every state that has recognised Washington into a compact for common defence and a common government, under the old flag."',
+              f' {compact}_desc: "Invite every state that has recognized Washington into a compact for common defense and a common government, under the old flag."',
               f' {p.upper()}_UNION_COMPACT: "Union Compact"',
-              f' {p}_fed_recognisers_tt: "At least [?{p}_fed_recognisers_needed|0] states, a third of those still standing ({s["proclaim_recognising"]} at most), recognise Washington (now [?{p}_fed_recognisers|0])"']
+              f' {p}_fed_recognisers_tt: "At least [?{p}_fed_recognisers_needed|0] states, a third of those still standing ({s["proclaim_recognising"]} at most), recognize Washington (now [?{p}_fed_recognisers|0])"']
 
     proclaim = f"{p}_fed_proclaim_the_union"
     dec += [f"\t{proclaim} = {{", "\t\ticon = generic_form_nation", f"\t\tallowed = {{ tag = {FED} }}",
@@ -237,7 +237,7 @@ def build(c, union_states: list[int]) -> None:
     c.loc += [f' {admit}: "Call a Convention of the States"',
               f' {p}_tt_convention: "Up to §Y{s["admit_at_once"]}§! states are asked to enter the Union, Member States first. Each decides for itself."',
               f' {admit}_desc: "Seat delegates from up to {s["admit_at_once"]} states that have stood with us in the Compact for '
-              f'{s["admit_member_days"] // 365} years, or recognised us for {s["admit_recognised_days"] // 365}, and ask each to enter the '
+              f'{s["admit_member_days"] // 365} years, or recognized us for {s["admit_recognised_days"] // 365}, and ask each to enter the '
               f'restored Union as a state of it again. A convention costs {s["admit_cost"]} legitimacy whoever accepts, and can be called every '
               f'{s["admit_cooldown"]} days. A state at war can enter if we are fighting the same enemies."']
     dec.append("}")
@@ -283,9 +283,9 @@ def build(c, union_states: list[int]) -> None:
     c.check_script("\n".join(wdec), "tools/federal.py state decisions")
     c.loc += [f' {wcat}: "Washington"',
               f' {wcat}_desc: "The caretaker government in Washington claims to be the government of the United States. '
-              f'States that recognise it can send their quarrels there to be settled, and may be invited into its Union Compact."',
-              f' {rec}: "Recognise the Provisional Government"',
-              f' {rec}_desc: "Send an envoy to Washington and recognise the caretaker government as the lawful successor to the Union. '
+              f'States that recognize it can send their quarrels there to be settled, and may be invited into its Union Compact."',
+              f' {rec}: "Recognize the Provisional Government"',
+              f' {rec}_desc: "Send an envoy to Washington and recognize the caretaker government as the lawful successor to the Union. '
               f'A state that rejected it, or defied its award, pays twice as much to change its mind, and must wait a year after defying it."',
               f' {rec}_cost: "£pol_power {s["recognise_cost"]} (or {2 * s["recognise_cost"]} after rejecting it)"']
 
@@ -357,12 +357,12 @@ def build(c, union_states: list[int]) -> None:
     c.known_events.update({f"{p}_compact.1", f"{p}_compact.3", f"{p}_compact.4"})
     c.loc += [f' {p}_compact.4.t: "Envoys from Washington"',
               f' {p}_compact.4.d: "Envoys from the caretaker government have come to our capital with the old flag, offers of '
-              f'trade and a request: that we recognise Washington as the lawful successor to the Union. It asks nothing more of '
+              f'trade and a request: that we recognize Washington as the lawful successor to the Union. It asks nothing more of '
               f'us yet."',
-              f' {p}_compact.4.a: "Recognise the Provisional Government."',
+              f' {p}_compact.4.a: "Recognize the Provisional Government."',
               f' {p}_compact.4.b: "Send them home with our respects."']
     c.loc += [f' {p}_compact.1.t: "The Union Compact"',
-              f' {p}_compact.1.d: "Washington has convened a Union Compact of the states that recognise it, and invites us to join: a common defence, a common market and, one day, a common government again. Joining binds us to Washington\'s wars and its hopes, and a state in a regional league must leave it to join."',
+              f' {p}_compact.1.d: "Washington has convened a Union Compact of the states that recognize it, and invites us to join: a common defense, a common market and, one day, a common government again. Joining binds us to Washington\'s wars and its hopes, and a state in a regional league must leave it to join."',
               f' {p}_compact.1.a: "Join the Compact."',
               f' {p}_compact.1.b: "Not yet."',
               f' {p}_compact.3.t: "Admission to the Union"',

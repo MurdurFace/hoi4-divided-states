@@ -175,7 +175,7 @@ def build(c) -> None:
            f"\tallowed = {{ {p}_is_state_nation = yes }}\n}}\n")
     lines_desc = "\\n".join(f"{m['name']}: [?{var(mid)}|0]" for mid, m in ordinary.items())
     c.loc += [f' {cat}: "Movements"',
-              f' {cat}_desc: "The political movements organising across state lines, and how strong each is here (0 to 100).\\n\\n{lines_desc}"']
+              f' {cat}_desc: "The political movements organizing across state lines, and how strong each is here (0 to 100).\\n\\n{lines_desc}"']
     dec = [f"{cat} = {{"]
     for mid, m in ordinary.items():
         v = var(mid)
@@ -220,7 +220,7 @@ def build(c) -> None:
         c.loc += [f' {p}_crack_down_{mid}: "Crack Down on {m["name"]}"',
                   f' {p}_crack_down_{mid}_desc: "Police, the Guard and the courts against {m["name"]}. It weakens the movement; it also makes enemies."',
                   f' {p}_court_{mid}: "Court {m["name"]}"',
-                  f' {p}_court_{mid}_desc: "Speeches, appointments and favours for {m["name"]}. It strengthens the movement and its cause."',
+                  f' {p}_court_{mid}_desc: "Speeches, appointments and favors for {m["name"]}. It strengthens the movement and its cause."',
                   f' {p}_mv_{mid}_name: "{m["name"]}"']
     dec.append("}")
     c.emit(f"common/decisions/{p}_movements.txt", "\n".join(dec) + "\n")
@@ -312,10 +312,10 @@ def pull_effects(c, s: dict, movements: dict, pulls: dict, var) -> tuple[str, li
             "}\n"]))
         name, league = movements[mid]["name"], blocs[pull["bloc"]]["name"]
         c.loc += [f' {eid}.t: "{name} Wants the League"',
-                  f' {eid}.d: "{name} is now the strongest organisation in half our counties, and its people look to [{leader}.GetNameDef] '
+                  f' {eid}.d: "{name} is now the strongest organization in half our counties, and its people look to [{leader}.GetNameDef] '
                   f'and the {league}. Its speakers say the state should join, and they fill the halls when they say it. '
                   f'Joining would please them; refusing will cost us."',
-                  f' {eid}.a: "Send delegates to [{leader}.GetName]."',
+                  f' {eid}.a: "Send delegates to [{leader}.GetNameDef]."',
                   f' {eid}.b: "Our future is decided here."']
     if pulls:
         c.emit(f"common/opinion_modifiers/{p}_movements.txt",

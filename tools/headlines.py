@@ -84,9 +84,9 @@ def build(c) -> None:
         for part, letter in (("title", "t"), ("desc", "d")):
             text = fill(h[part])
             if "{place}" in h["title"] + h["desc"]:      # the plain name: a new government has just changed the official one
-                for tag in large:
+                for tag in c.provinces if h.get("places") == "provinces" else large:
                     block.append(f"\t{part} = {{ text = {eid}.{letter}_{tag} trigger = {{ event_target:{h['about']} = {{ tag = {tag} }} }} }}")
-                    c.loc.append(f' {eid}.{letter}_{tag}: "{text.replace("{place}", c.nations[tag]["name"])}"')
+                    c.loc.append(f' {eid}.{letter}_{tag}: "{text.replace("{place}", c.countries[tag]["name"])}"')
             else:
                 block.append(f"\t{part} = {eid}.{letter}")
                 c.loc.append(f' {eid}.{letter}: "{text}"')

@@ -300,7 +300,9 @@ class Content:
     # ------------------------------------------------------------------- ideas ----
 
     def build_ideas(self) -> None:
+        foreign = load(DATA / "foreign_icons.toml")["spirits"]
         for stem, data in load_dir("ideas"):
+            canadian = stem.removeprefix("start_") in ("canada", "ABA", "SKW", "MNB", "BCL", "ONT", "QUE", "NBR", "NVS", "PEI", "NFL")
             blocks = []
             for idea in data.get("idea", []):
                 iid = idea["id"]
@@ -319,6 +321,9 @@ class Content:
                 pic = idea.get("picture")
                 if pic and f"GFX_idea_{pic}" not in self.refs.gfx:
                     self.errors.append(f"data/ideas/{stem}.toml: {iid} picture GFX_idea_{pic} does not exist")
+                if pic in foreign and not (pic == "RAJ_loyal_government" and canadian):
+                    self.errors.append(f"data/ideas/{stem}.toml: {iid} picture {pic} shows another country; {foreign[pic]} usually does "
+                                       "instead (data/foreign_icons.toml)")
                 mods = idea.get("modifiers", {})
                 for m in mods:
                     if self.refs.modifiers and not self.refs.is_modifier(m):

@@ -221,6 +221,14 @@ def crossings(focuses: dict[str, dict], place: dict[str, tuple[int, int]]) -> li
     out = [f"the line from {p} to {i} passes {q}" for p, i, q in passes(focuses, place)]
     out += [f"{i} does not stand below {p}" for i, f in focuses.items() for p in parents(f)
             if p in place and place[i][1] <= place[p][1]]
+    # The red either/or line between two focuses on a row runs through the title of whatever stands between them. In a row
+    # where each excludes all the others nothing else is possible, and the line says what is true of the one in the middle.
+    apart = {frozenset((a, b)) for a, f in focuses.items() for b in f.get("exclusive", [])}
+    for a, f in focuses.items():
+        for b in f.get("exclusive", []):
+            if a in place and b in place and place[a][1] == place[b][1] and place[a][0] < place[b][0]:
+                out += [f"the either/or line from {a} to {b} runs through {q}" for q, (x, y) in place.items()
+                        if y == place[a][1] and place[a][0] < x < place[b][0] and not {frozenset((a, q)), frozenset((q, b))} <= apart]
     # Under each row, the lines across: two parents that share no child must not share a stretch.
     span: dict[int, list[tuple[int, int, str, set[str]]]] = {}
     for p, (x, y) in place.items():

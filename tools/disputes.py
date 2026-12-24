@@ -500,7 +500,7 @@ def build(c) -> None:
            f"{cat} = {{\n\ticon = GFX_decision_category_generic_foreign_policy\n"
            f"\tallowed = {{ OR = {{ {' '.join(f'tag = {t}' for t in parties)} }} }}\n}}\n")
     c.loc += [f' {cat}: "Disputes"',
-              f' {cat}_desc: "Old quarrels with our neighbours that no Congress or Supreme Court will settle now. '
+              f' {cat}_desc: "Old quarrels with our neighbors that no Congress or Supreme Court will settle now. '
               f'Press a claim, put the Guard on the line, offer a compact or, after {s["earliest_war"].replace(".", "-")}, go to war over it."']
     dec = [f"{cat} = {{"]
     for i, (did, d) in enumerate(disputes.items(), 1):
@@ -537,7 +537,7 @@ def build(c) -> None:
                     f"modifier = {{ factor = 0.3 {strength(them, '<', 0.7)} }} "
                     f"modifier = {{ factor = 0.3 is_in_faction_with = {them} }} {peace} }}", "\t}"]
               c.loc += [f' {name}: "Press Our Claim: {d["name"]}"',
-                        f' {name}_desc: "{d["desc"]} We will claim what is ours and make [{them}.GetName] answer for it. '
+                        f' {name}_desc: "{d["desc"]} We will claim what is ours and make [{them}.GetNameDef] answer for it. '
                         f'A state of our size can press {budget(us)} claim{"s" if budget(us) > 1 else ""} at a time."']
 
             name = f"{p}_dsp_{did}_standoff_{us}"
@@ -553,7 +553,7 @@ def build(c) -> None:
                     f"\t\tai_will_do = {{ base = {grade * 10} modifier = {{ factor = 2 {strength(them, '>', 1.3)} }} "
                     f"modifier = {{ factor = 0 {strength(them, '<', 0.8)} }} {peace} }}", "\t}"]
             c.loc += [f' {name}: "Guard on the Line: {d["name"]}"',
-                      f' {name}_desc: "Send the Guard to the border and dare [{them}.GetName] to do something about it. '
+                      f' {name}_desc: "Send the Guard to the border and dare [{them}.GetNameDef] to do something about it. '
                       f'If they hold their ground too, after {s["standoff_days"]} days the quarrel can become a war."']
 
             name = f"{p}_dsp_{did}_escalate_{us}"
@@ -601,7 +601,7 @@ def build(c) -> None:
                     f"\t\tai_will_do = {{ base = {grade * 4} modifier = {{ factor = 2 {strength(them, '>', 1.3)} }} "
                     f"modifier = {{ factor = 0 {strength(them, '<', 0.9)} }} modifier = {{ factor = 0.1 has_war = yes }} {BOLD} }}", "\t}"]
             c.loc += [f' {name}: "Settle It by Force: {d["name"]}"',
-                      f' {name}_desc: "The standoff has gone on long enough. We will take what we claim from [{them}.GetName]. '
+                      f' {name}_desc: "The standoff has gone on long enough. We will take what we claim from [{them}.GetNameDef]. '
                       f'After {s["truce_days"]} days of war we will be offered terms; a side close to collapse may concede the dispute. '
                       f'{stakes(did)}"']
 
@@ -616,7 +616,7 @@ def build(c) -> None:
                     f"\t\tai_will_do = {{ base = 1 modifier = {{ factor = 3 {strength(them, '<', 0.7)} }} "
                     f"modifier = {{ factor = 0.3 {strength(them, '>', 1.3)} }} {MEEK} }}", "\t}"]
             c.loc += [f' {name}: "Offer a Compact: {d["name"]}"',
-                      f' {name}_desc: "Propose an interstate compact to [{them}.GetName]: both sides drop their claims and the dispute is closed for three years."']
+                      f' {name}_desc: "Propose an interstate compact to [{them}.GetNameDef]: both sides drop their claims and the dispute is closed for three years."']
 
             if fed:
                 name = f"{p}_dsp_{did}_arbitrate_{us}"
@@ -633,7 +633,7 @@ def build(c) -> None:
                         f"\t\tai_will_do = {{ base = 10 modifier = {{ factor = 3 {strength(them, '<', 0.8)} }} "
                         f"modifier = {{ factor = 0.3 {strength(them, '>', 1.3)} }} {MEEK} }}", "\t}"]
                 c.loc += [f' {name}: "Send It to Washington: {d["name"]}"',
-                          f' {name}_desc: "Both we and [{them}.GetName] recognise the Provisional Government. Ask Washington to '
+                          f' {name}_desc: "Both we and [{them}.GetNameDef] recognize the Provisional Government. Ask Washington to '
                           f'arbitrate, as the Supreme Court once did between states. Its award ends the dispute, if the loser abides by it."']
 
             name = f"{p}_dsp_{did}_break_{us}"
@@ -646,7 +646,7 @@ def build(c) -> None:
                     f"\t\t\telse = {{ leave_faction = yes }}", "\t\t}",
                     f"\t\tai_will_do = {{ base = {grade * 5} modifier = {{ factor = 0 {strength(them, '<', 1.0)} }} }}", "\t}"]
             c.loc += [f' {name}: "Break with the Bloc: {d["name"]}"',
-                      f' {name}_desc: "No bloc is worth giving way to [{them}.GetName]. If we lead it, they are out; if not, we are."']
+                      f' {name}_desc: "No bloc is worth giving way to [{them}.GetNameDef]. If we lead it, they are out; if not, we are."']
     dec.append("}")
     dec = add_decision_logs(dec, log)
     c.emit(f"common/decisions/{p}_disputes.txt", "\n".join(dec) + "\n")
@@ -690,7 +690,7 @@ def build(c) -> None:
                       f"NOT = {{ has_global_flag = {flag(did, 'arbitration')} }} }}",
                       f"set_global_flag = {{ flag = {flag(did, 'arbitration')} value = 1 days = 180 }} set_global_flag = {flag(did, 'in_court')}",
                       f"FED = {{ country_event = {{ id = {ans}.{e + 1} days = 1 }} }}")] if fed else [])]))
-        c.loc += [f' {ns}.{e + 1}.t: "{n}: [From.GetName] Presses a Claim"',
+        c.loc += [f' {ns}.{e + 1}.t: "{n}: [From.GetNameDefCap] Presses a Claim"',
                   f' {ns}.{e + 1}.d: "{d["desc"]} Now [From.GetNameDef] has laid formal claim to what is ours and demands an answer."',
                   f' {ns}.{e + 1}.a: "Our claim is the older one."',
                   f' {ns}.{e + 1}.b: "Propose a compact."',
@@ -785,10 +785,10 @@ def build(c) -> None:
             option(f"{ns}.{e + 6}.stay", "base = 15 modifier = { factor = 2 has_country_flag = dsa_agenda_expand }",
                    "add_stability = -0.02", log(f"{did} bloc leader stayed out [ROOT.GetTag]"))]))
         c.loc += [f' {ns}.{e + 6}.t: "{n}: A Quarrel Inside the Bloc"',
-                  f' {ns}.{e + 6}.d: "{d["desc"]} Now [{a}.GetName] and [{b}.GetName], both members of our bloc, are at each '
+                  f' {ns}.{e + 6}.d: "{d["desc"]} Now [{a}.GetNameDef] and [{b}.GetNameDef], both members of our bloc, are at each '
                   f'other\'s throats over it, and both look to us. Whatever we decide, one of them will not forgive it."',
-                  f' {ns}.{e + 6}.a: "Rule for [{a}.GetName]."',
-                  f' {ns}.{e + 6}.b: "Rule for [{b}.GetName]."',
+                  f' {ns}.{e + 6}.a: "Rule for [{a}.GetNameDef]."',
+                  f' {ns}.{e + 6}.b: "Rule for [{b}.GetNameDef]."',
                   f' {ns}.{e + 6}.c: "Impose a compact on both."',
                   f' {ns}.{e + 6}.stay: "It is their quarrel, not ours."']
 
@@ -829,11 +829,11 @@ def build(c) -> None:
                    f"{a} = {{ add_stability = 0.02 }}", f"{b} = {{ add_stability = 0.02 }}",
                    f"{p}_fed_arbitrated = yes", log(f"{did} Washington split the difference"))], ans, in_court))
         c.loc += [f' {ans}.{e + 1}.t: "{n}: A Case for Washington"',
-                  f' {ans}.{e + 1}.d: "{d["desc"]} [{a}.GetName] and [{b}.GetName] both recognise us, and one of them has asked '
+                  f' {ans}.{e + 1}.d: "{d["desc"]} [{a}.GetNameDefCap] and [{b}.GetNameDef] both recognize us, and one of them has asked '
                   f'us to settle it, as the Supreme Court once settled quarrels between states. Our award is only as good as '
                   f'their willingness to abide by it, and every award that holds makes us more of a government."',
-                  f' {ans}.{e + 1}.a: "Award it to [{a}.GetName]."',
-                  f' {ans}.{e + 1}.b: "Award it to [{b}.GetName]."',
+                  f' {ans}.{e + 1}.a: "Award it to [{a}.GetNameDef]."',
+                  f' {ans}.{e + 1}.b: "Award it to [{b}.GetNameDef]."',
                   f' {ans}.{e + 1}.c: "Split the difference: both drop their claims."']
 
         def ruled(us: str, them: str, did=did) -> str:
@@ -863,7 +863,7 @@ def build(c) -> None:
                    log(f"{did} Washington mediated")),
             option(f"{ans}.{e + 3}.b", "base = 20", f"{p}_fed_stood_aside = yes", log(f"{did} Washington stood aside"))], ans))
         c.loc += [f' {ans}.{e + 3}.t: "{n}: War Between Our Friends"',
-                  f' {ans}.{e + 3}.d: "[{a}.GetName] and [{b}.GetName] both recognise us as the government of the Union, '
+                  f' {ans}.{e + 3}.d: "[{a}.GetNameDefCap] and [{b}.GetNameDef] both recognize us as the government of the Union, '
                   f'and now they are at war over {n.removeprefix("The ")}. If we cannot stop it, what does our recognition mean? '
                   f'Our envoys can impose an armistice and close the dispute, at a price."',
                   f' {ans}.{e + 3}.a: "Send envoys and impose an armistice."',
@@ -890,7 +890,7 @@ def build(c) -> None:
                    f"add_political_power = -{s['defend_cost']}", stand, log(f"{did} Washington brought in the Compact")),
             option(f"{ans}.{e + 4}.c", "base = 20", f"{p}_fed_stood_aside = yes", log(f"{did} Washington left the members to it"))], ans))
         c.loc += [f' {ans}.{e + 4}.t: "{n}: A Member at War"',
-                  f' {ans}.{e + 4}.d: "[{a}.GetName] and [{b}.GetName] are at war over {n.removeprefix("The ")}, and one of them '
+                  f' {ans}.{e + 4}.d: "[{a}.GetNameDefCap] and [{b}.GetNameDef] are at war over {n.removeprefix("The ")}, and one of them '
                   f'is a member of our Union Compact. The other members have stood their troops down rather than fight a war '
                   f'across the continent over a border. We can demand an armistice, bring the whole Compact in, or leave them to settle it."',
                   f' {ans}.{e + 4}.a: "Demand an armistice."',
