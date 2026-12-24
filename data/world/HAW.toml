@@ -131,7 +131,14 @@ id = "dsa_haw_who_holds_the_palace"
 body = """
 if = {
 	limit = { has_country_flag = dsa_haw_turned_out NOT = { OR = { has_country_flag = dsa_haw_ruled_by_statehood has_country_flag = dsa_haw_ruled_by_crown has_country_flag = dsa_haw_ruled_by_sugar has_country_flag = dsa_haw_ruled_by_garrison has_country_flag = dsa_haw_ruled_by_unions } } }
+	# Back in the Union under an elected government: what the statehood supporters asked for, whoever governed before.
 	if = {
+		limit = { has_government = democratic is_subject_of = FED }
+		set_country_flag = dsa_haw_ruled_by_statehood
+		drop_cosmetic_tag = yes
+		log = "DSA-LOG [GetDateText] Hawaii: statehood in the palace, back in the Union"
+	}
+	else_if = {
 		limit = { has_country_flag = dsa_haw_ousted_statehood has_government = democratic }
 		set_country_flag = dsa_haw_ruled_by_statehood
 		log = "DSA-LOG [GetDateText] Hawaii: statehood back in the palace"
