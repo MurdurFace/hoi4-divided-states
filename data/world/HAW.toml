@@ -73,6 +73,14 @@ if = {
 set_variable = { var = dsa_haw_gap value = dsa_haw_need }
 subtract_from_variable = { var = dsa_haw_gap value = dsa_haw_fields }
 subtract_from_variable = { var = dsa_haw_gap value = dsa_landed }
+# How long the stores last at this rate, for the panel: a sixth of the gap goes each month, less while the garrison is paid.
+if = {
+	limit = { check_variable = { dsa_haw_gap > 0 } }
+	set_variable = { var = dsa_haw_months value = dsa_haw_stores }
+	multiply_variable = { var = dsa_haw_months value = 6 }
+	divide_variable = { var = dsa_haw_months value = dsa_haw_gap }
+	if = { limit = { has_country_flag = dsa_haw_garrison_paid } divide_variable = { var = dsa_haw_months value = 0.75 } }
+}
 """
 
 # With the stores empty, the size of the gap decides how hungry the islands are.
@@ -1012,7 +1020,7 @@ id = "dsa_haw_islands_category"
 tag = "HAW"
 name = "The Islands"
 icon = "generic_crisis"
-desc = "[dsa_haw_ruler_line]\\n\\nOf every hundred meals the islands need [?dsa_haw_need|0]. They grow [?dsa_haw_fields|0] and ships bring [?dsa_haw_ships|0]. [dsa_haw_ships_line] In the Stockpile: [?dsa_haw_stores|0] of 100.\\n[dsa_haw_food_line]\\n\\n§YTrust and power§!\\nSugar companies: trust [?dsa_haw_trust_sugar|0], power [?dsa_haw_power_sugar|0]\\nGarrison: trust [?dsa_haw_trust_garrison|0], power [?dsa_haw_power_garrison|0]\\nStatehood supporters: trust [?dsa_haw_trust_statehood|0], power [?dsa_haw_power_statehood|0]\\nRoyalists: trust [?dsa_haw_trust_crown|0], power [?dsa_haw_power_crown|0]\\nUnions: trust [?dsa_haw_trust_unions|0], power [?dsa_haw_power_unions|0]\\n\\nTrust helps the country, distrust hurts it, and power makes both larger. An interest with trust below 25 and power above 59 prepares to act; the sugar companies need only 49. The royalists do not march on Honolulu: when they despair of it, the outer islands leave."
+desc = "[dsa_haw_ruler_line]\\n\\n§YFood§!\\nEaten each month: [?dsa_haw_need|0]\\nGrown here: [?dsa_haw_fields|0]\\nBrought by ship: [?dsa_haw_ships|0]. [dsa_haw_ships_line]\\nIn store: [?dsa_haw_stores|0] of 100\\n[dsa_haw_food_line]\\n\\n§YWho trusts you, and how strong they are§!\\nSugar companies: trust [?dsa_haw_trust_sugar|0], power [?dsa_haw_power_sugar|0]\\nGarrison: trust [?dsa_haw_trust_garrison|0], power [?dsa_haw_power_garrison|0]\\nStatehood supporters: trust [?dsa_haw_trust_statehood|0], power [?dsa_haw_power_statehood|0]\\nRoyalists: trust [?dsa_haw_trust_crown|0], power [?dsa_haw_power_crown|0]\\nUnions: trust [?dsa_haw_trust_unions|0], power [?dsa_haw_power_unions|0]\\n\\nGroups that trust you help the country, and the strong ones help most. Keep everyone's trust above 25. Below that, the garrison or the unions rise if their power is 60 or more, and the sugar companies if theirs is 50. Angry royalists take the outer islands out instead, and angry statehood supporters resign."
 
 [[decision]]
 category = "dsa_haw_islands_category"
