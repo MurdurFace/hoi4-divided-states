@@ -9,5 +9,6 @@ The factory rule for home firms stays as it is. The first run had looked too str
 **States left in 1945**, over the last seven runs: 26, 28, 27, 34, 30, 39 and 33. The last two are the runs since the works decisions
 reached the AI in 1.2.1 as released, so those are the first thing to look at if the next run is above 32 as well.
 
-**By hand, before release:** the company lists of a state and a province, and whether the better home firm is offered after the first was let go.
+**By hand:** the company lists of Maine and Ontario were looked at on screen on 23 December 2026. Long names were cut off, and were shortened.
+Not tested: whether the better home firm is offered after the first was let go.
 With Arms Against Tyranny the companies have never been seen, because nobody testing owns it.

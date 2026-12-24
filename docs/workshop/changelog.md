@@ -2,7 +2,7 @@
 
 Paste the newest entry into the Workshop change notes box when uploading.
 
-## 1.3.0 - companies of your own (draft)
+## 1.3.0 - companies of your own
 
 Finish a game you have running before you update: companies are handed out when a game starts.
 
