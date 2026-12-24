@@ -16,6 +16,6 @@ Japan ever declared war on the old `USA`, and which agendas the states drew with
 
 **Seen in 1.4a:** Britain bought trucks and shells six times, patrol aircraft once and three loans. Germany asked for a promise to sell to nobody
 three times, and nobody gave one. The restored Union came into the war against Germany in March 1940 with eight member
-states. Nobody demanded the Canal, and Moscow found no workers' government to help. The Soviet Union was still fighting in 1945.
+states. Nobody demanded the Canal. Moscow sent no aid, though North Carolina had a communist government for a while. The Soviet Union was still fighting in 1945.
 
 **To watch:** how many provinces leave (four in 1.3a, six here).
