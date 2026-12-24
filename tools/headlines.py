@@ -57,7 +57,7 @@ def build(c) -> None:
             "side_about": f"OR = {{ tag = {a} is_in_faction_with = {a} }}", "side_with": f"OR = {{ tag = {b} is_in_faction_with = {b} }}",
             "neighbor_about": f"{american} = yes is_neighbor_of = {a}", "neighbor_with": f"{american} = yes is_neighbor_of = {b}",
             "recognizes_washington": f"has_country_flag = {p}_recognises_washington",
-            "ottawa": "tag = CAN", "province_of_canada": f"{p}_is_province = yes is_subject_of = CAN", "london": "tag = ENG",
+            "ottawa": "tag = CAN", "province_of_canada": f"{p}_is_province = yes is_subject_of = CAN", "london": "tag = ENG", "tokyo": "tag = JAP",
             "american": f"{american} = yes", "world": "",
         }[reader]
 
@@ -143,6 +143,7 @@ def build(c) -> None:
         "province": ("the province, as it leaves", "\t\t" + once(f"{p}_hl_province_told", f"{save('province')} {fire('province')}")),
         "country": ("the new country; PREV is the province that let it go",
                     f"\t\tPREV = {{ {save('country', 'with')} }} {save('country')} {fire('country')}"),
+        "expulsion": ("the country that has sent its own people away", f"\t\t{save('expulsion')} {fire('expulsion')}"),
         "columbia": ("Columbia", f"\t\t{save('columbia')} {fire('columbia')}"),
         "giant": ("the giant", f"\t\tif = {{ limit = {{ {fresh}NOT = {{ has_country_flag = {p}_hl_giant_told }} }} "
                                f"set_country_flag = {p}_hl_giant_told {save('giant')} {fire('giant')} }}"),

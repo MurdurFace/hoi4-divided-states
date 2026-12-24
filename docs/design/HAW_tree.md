@@ -61,7 +61,7 @@ government still opens its branch; each needs trust, and no other interest may g
 | The unions | One Union; Minutes in Seven Languages; The Docks Hire Themselves; A Commonwealth of Labor | The union council |
 
 **The Crown Unbound** is the fascist road, led by an invented Privy Council and never by a real person. Three focuses there lead to
-a register, the loss of citizenship and expulsion. The AI weight is 0, each step can be refused, and each one only costs: food,
+a register, the loss of citizenship and expulsion. The AI may take them, seldom (section 6), each step can be refused, and each one only costs: food,
 hands, stability, trust and standing abroad. There is no mechanic for killing.
 
 **Citizens of the Islands (5).** Citizenship for the first generation, the language schools and commissions open to all; or the
@@ -114,7 +114,7 @@ The recommendation is built in each case.
 | # | Question | Built | The alternative |
 | --- | --- | --- | --- |
 | 1 | What do angry statehood supporters do? | They resign, and stability and power suffer | A civil war, like the other three |
-| 2 | Is the expulsion branch in the tree at all? **Decided on 24 December 2026: it stays** | Yes: hidden from no one, never taken by the AI, only losses | Leave the three focuses out; the Loyalty Campaign stays |
+| 2 | Is the expulsion branch in the tree at all? **Decided on 24 December 2026: it stays** | Yes: hidden from no one, only losses. An AI under the Crown Unbound takes it seldom and usually stops at the register or the decree; the ships are World News | Leave the three focuses out; the Loyalty Campaign stays |
 | 3 | Can a player refuse a rising? | Yes, for 15% stability | The war always comes |
 | 4 | May the Crown Unbound farm the old way? | Yes | Only the Modern Kingdom |
 | 5 | Does the mosquito fleet ship in 1.5? | Yes, as its own commit | Hold it until it has been tested alone |
@@ -126,7 +126,7 @@ The recommendation is built in each case.
 The targets are in the plan, section 10. First: does the famine end or a patron come by the end of 1938 in most runs; are there
 at least three different governments in 1940 across five runs; does a rising happen in some and not in all; does the civil
 war give the rebels the right islands and end with one Hawaii; do the outer islands leave together. The register, the lists and
-the ships must never appear in an AI game.
+the ships should be very rare in an AI game, and never appear without the Crown Unbound.
 
 ## 8. Later
 
