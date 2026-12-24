@@ -788,7 +788,7 @@ def build_mexico(c, s: dict, mx: str, pictures: dict, log, option, event) -> Non
     c.loc += [f' {mx}.15.t: "General Cedillo Stops Waiting"',
               f' {mx}.15.d: "In March General Cedillo was for the president, and told everyone so. He has an army of his own, veterans with '
               f'rifles on land that he gave them himself, and he was waiting to see how things went in Sonora. He has stopped waiting.\\n\\n'
-              f'Tamaulipas and Coahuila are his as of this morning. He says that he is not for Calles. He is for the farmer who owns his own '
+              f'San Luis Potosí and Tamaulipas are his as of this morning. He says that he is not for Calles. He is for the farmer who owns his own '
               f'field, and nobody in the capital has asked him what else he wants. He has a list."',
               f' {mx}.15.a: "Traitor!"']
     for i in ("", "_neutrality", "_democratic", "_fascism", "_communism"):

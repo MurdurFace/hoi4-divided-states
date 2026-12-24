@@ -28,6 +28,7 @@ Japan ever declared war on the old `USA`, and which agendas the states drew with
 | 1.4t, in the background | On | January 1945, in 32 minutes | No Divided States errors, 25 states left, 14 in federations. Two wary provinces left and four signed. Disputes settled by agreement: 15% (a quarter), the only miss. Washington was at war with Britain and France from June 1943: Oregon had gone to war to reclaim Jefferson, and Britain came in 11 days later. |
 | 1.4u, in the background, with every DLC below | Off | January 1945, in 35 minutes | Every target, no Divided States errors. 26 states left, 12 in federations; three provinces left and four signed. The restored United States held 27%. War in Europe in July 1939. |
 | 1.4v, in the background, with only Arms Against Tyranny, No Step Back and By Blood Alone added | On | January 1945, in 31 minutes | Every target, no Divided States errors. 26 states left, 15 in federations. Two provinces left and seven signed. War in Europe on 1 September 1939. |
+| 1.4w, in the background, with every DLC | On | January 1945, in 34 minutes | Every target, no Divided States errors. 26 states left, 14 in federations. Quebec left and seven provinces signed. War in Europe in May 1940. Washington's AI asked nobody for recognition, and Mexico's government had fallen by January 1940: both fixed below. |
 
 **Fixed after 1.4a**
 - The error: Mexico's decision to look to San Antonio asked for a state that no longer spoke for the border. Every such decision now asks
@@ -143,6 +144,14 @@ country of his own. In a short game he rose three days after Calles with Tamauli
 
 **Washington's recognition campaign, in two short games with every DLC:** each government was asked and each price brought back. Legitimacy, the count
 of embassies and the opinions moved as designed, with nothing in the error log.
+
+**Fixed after 1.4w, tried in six games to June 1939, three at a time:**
+
+- **Washington's requests** had a weight of 3 and were always outbid. With 25, seven to eleven governments recognised it in each game.
+- **Mexico.** The logs of earlier runs show the Junta still at war in 1941 or later in six of seven, so the civil war was already getting stuck. With both
+  regions and 4 divisions Cedillo took nearly the whole country; with 6 and 8 nobody had won by June 1939. He held most of Mexico's few
+  factories. With Tamaulipas and San Luis Potosí alone the government won all three wars within about a year (6 divisions, 4 divisions, and 6 with a smaller army
+  for Calles). The first of these is in the release.
 
 **To watch:** who wins in Mexico, and when; how fast recognition abroad raises Washington's legitimacy; how many provinces leave (four in 1.3a, six in 1.4a, five in 1.4b).
 
