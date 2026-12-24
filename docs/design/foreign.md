@@ -278,10 +278,10 @@ Settled with the user on 21 December 2026, when the item was built for 0.8:
 5. **The struggle between Cárdenas and Calles as the lore has it, in full.** On 10 April 1936, the day Calles was really flown
    into exile, or when Mexico finishes "Exile Calles" if sooner, Calles refuses to go: Sonora, Sinaloa, Baja
    California and Chihuahua rise for him (a breakaway Mexico with Calles as leader, in the fascist slot, as the base
-   game's own Calles leader is), and three days later Cedillo raises Tamaulipas and Coahuila (`dsa_mexico.15`). The game
-   refuses a second civil war in a country that has one, so he gets a country of his own, Cedillista Mexico, with ten
+   game's own Calles leader is), and three days later Cedillo raises San Luis Potosí and Tamaulipas (`dsa_mexico.15`). The game
+   refuses a second civil war in a country that has one, so he gets a country of his own, Cedillista Mexico, with six
    divisions, at war with the government and not with Calles. Until 1.4 the base game's revolt, `mexico.1`, was used, and gave
-   his divisions to Calles. The centre keeps the capital and the south. If Mexico took "Jefe Máximo", Calles is in the government
+   his divisions to Calles. Coahuila stays with the government: with its factories Cedillo outlasted it or won. The centre keeps the capital and the south. If Mexico took "Jefe Máximo", Calles is in the government
    and only Cedillo rises, by the base game's event. **Invented:** the rising, Chihuahua's side and Cedillo's timing (he backed Cárdenas in 1936
    and rose only in May 1938 [MEX] section 5).
 
