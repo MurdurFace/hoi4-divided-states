@@ -1,0 +1,610 @@
+# The answers to Washington's request for recognition (docs/design/FED.md section 11). .1 to .11 go to the country asked, which may
+# recognize Washington, name a price or decline; .21 to .29 bring the price back to Washington. FROM is the other side. A player
+# decides for their own country; ai_chance only steers the AI. Portrayal: recognizing a conquest or keeping quiet about persecution
+# costs more legitimacy than the recognition brings. People without names are invented.
+
+namespace = "dsa_embassies"
+
+[[event]]
+n = 1
+title = "Washington Would Like to Be Recognized"
+desc = "The note is on the old paper, with the eagle. Washington asks Mexico to go on treating it as the government of the United States.\\n\\nIn 1920 General Obregón asked Washington for the same thing. He waited three years, and got his answer after a summer of talks on Bucareli Street about American oil and American land. Somebody has found the minutes. They are being passed around the ministry, and people are laughing in the corridors."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Recognize them. We are not like that."
+ai_chance = """
+base = 30
+modifier = { factor = 0.4 has_government = democratic FROM = { NOT = { has_government = democratic } } }
+modifier = { factor = 1.5 FROM = { check_variable = { dsa_fed_legitimacy > 49.99 } } }
+modifier = { factor = 0.4 has_civil_war = yes }
+"""
+effect = """
+dsa_open_embassy = yes
+FROM = { country_event = { id = dsa_embassies.30 days = 2 } }
+"""
+
+[[event.option]]
+name = "Certainly. After a talk about Bucareli Street."
+ai_chance = 45
+effect = "FROM = { country_event = { id = dsa_embassies.21 days = 2 } }"
+
+[[event.option]]
+name = "Three years sounds about right."
+ai_chance = 25
+effect = """
+add_political_power = 15
+FROM = { country_event = { id = dsa_embassies.31 days = 2 } }
+"""
+
+[[event]]
+n = 2
+title = "The First Legation"
+desc = "Canada opened a legation in Washington in 1927, its first in any foreign country. It is a handsome house and the lease is paid. Washington asks whether we mean to stay in it.\\n\\nThe minister says that the caretakers are decent people, that the garrison is thin, and that Canada now has about a dozen American borders to look after, none of them Washington's. The cabinet would like to know what London thinks. London has asked what we think."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "We stay in the house."
+ai_chance = """
+base = 50
+modifier = { factor = 0.4 has_government = democratic FROM = { NOT = { has_government = democratic } } }
+modifier = { factor = 1.5 FROM = { check_variable = { dsa_fed_legitimacy > 49.99 } } }
+modifier = { factor = 2.5 FROM = { has_country_flag = dsa_fed_london_recognised } }
+"""
+effect = """
+dsa_open_embassy = yes
+FROM = { country_event = { id = dsa_embassies.30 days = 2 } }
+"""
+
+[[event.option]]
+name = "Keep the house. Take down the plate."
+ai_chance = 50
+effect = """
+add_political_power = 15
+FROM = { country_event = { id = dsa_embassies.31 days = 2 } }
+"""
+
+[[event]]
+n = 3
+title = "The Amendment"
+desc = "Since 1901 there has been a paragraph in our constitution, written in Washington, which says that Washington may land troops here when it sees fit. It has seen fit several times.\\n\\nToday it asks whether Cuba would be good enough to recognize it. The minister read the note twice, to be sure who was asking whom, and then sent for the paragraph."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Recognize them. It costs us nothing."
+ai_chance = """
+base = 20
+modifier = { factor = 0.4 has_government = democratic FROM = { NOT = { has_government = democratic } } }
+modifier = { factor = 1.5 FROM = { check_variable = { dsa_fed_legitimacy > 49.99 } } }
+"""
+effect = """
+dsa_open_embassy = yes
+FROM = { country_event = { id = dsa_embassies.30 days = 2 } }
+"""
+
+[[event.option]]
+name = "When the paragraph is gone."
+ai_chance = 55
+effect = "FROM = { country_event = { id = dsa_embassies.22 days = 2 } }"
+
+[[event.option]]
+name = "Let them see how it feels."
+ai_chance = 25
+effect = """
+add_political_power = 15
+FROM = { country_event = { id = dsa_embassies.31 days = 2 } }
+"""
+
+[[event]]
+n = 4
+title = "Signed by a Frenchman"
+desc = "The treaty that gave away the Canal Zone was signed for Panama in 1903 by a Frenchman, in Washington, before anyone from Panama could get there. The next one has been nearly ready for years.\\n\\nNow Washington asks us to recognize it. The minister points out that a government which is not the United States cannot sign for the United States, and that one which is, can. He has brought a pen."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Recognize them, and be friends."
+ai_chance = """
+base = 20
+modifier = { factor = 0.4 has_government = democratic FROM = { NOT = { has_government = democratic } } }
+modifier = { factor = 1.5 FROM = { check_variable = { dsa_fed_legitimacy > 49.99 } } }
+"""
+effect = """
+dsa_open_embassy = yes
+FROM = { country_event = { id = dsa_embassies.30 days = 2 } }
+"""
+
+[[event.option]]
+name = "Recognize them when they sign."
+ai_chance = 60
+effect = "FROM = { country_event = { id = dsa_embassies.23 days = 2 } }"
+
+[[event.option]]
+name = "There is nothing left to sign for."
+ai_chance = 20
+effect = """
+add_political_power = 15
+FROM = { country_event = { id = dsa_embassies.31 days = 2 } }
+"""
+
+[[event]]
+n = 5
+title = "The Favor of 1824"
+desc = "In 1824 Brazil was two years old and had an emperor nobody in Europe would write to. Washington wrote to him. It was among the first, and the note that arrived this morning mentions it in the second sentence.\\n\\nItamaraty is a polite ministry with a long memory. It is also aware that the coffee goes to New York and New Orleans, and that both of them read the newspapers."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "We remember. The ambassador stays."
+ai_chance = """
+base = 55
+modifier = { factor = 0.4 has_government = democratic FROM = { NOT = { has_government = democratic } } }
+modifier = { factor = 1.5 FROM = { check_variable = { dsa_fed_legitimacy > 49.99 } } }
+modifier = { factor = 0.6 has_country_flag = dsa_arg_leads }
+"""
+effect = """
+dsa_open_embassy = yes
+FROM = { country_event = { id = dsa_embassies.30 days = 2 } }
+"""
+
+[[event.option]]
+name = "We remember. The coffee goes elsewhere."
+ai_chance = 45
+effect = """
+add_political_power = 15
+FROM = { country_event = { id = dsa_embassies.31 days = 2 } }
+"""
+
+[[event]]
+n = 6
+title = "What Was Said About the Cows"
+desc = "Washington shut out our fresh beef, and said it was on account of the cows. Every rancher in the province of Buenos Aires took it personally, and so, as far as could be told, did the cows.\\n\\nNow Washington would like to be recognized. Dr. Saavedra Lamas has had the note framed. He says that he will certainly answer it, and is in no hurry to take it down from the wall."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Recognize them, graciously."
+ai_chance = """
+base = 20
+modifier = { factor = 0.4 has_government = democratic FROM = { NOT = { has_government = democratic } } }
+modifier = { factor = 1.5 FROM = { check_variable = { dsa_fed_legitimacy > 49.99 } } }
+"""
+effect = """
+dsa_open_embassy = yes
+FROM = { country_event = { id = dsa_embassies.30 days = 2 } }
+"""
+
+[[event.option]]
+name = "First they apologize to the cows."
+ai_chance = 40
+effect = "FROM = { country_event = { id = dsa_embassies.24 days = 2 } }"
+
+[[event.option]]
+name = "Leave it on the wall."
+ai_chance = 40
+effect = """
+add_political_power = 15
+FROM = { country_event = { id = dsa_embassies.31 days = 2 } }
+"""
+
+[[event]]
+n = 7
+title = "Franklin's Successor"
+desc = "In 1778 an old man in a fur hat came to Paris from a country that hardly existed, and France recognized it. The gentleman who came this morning has a better hat and much the same request.\\n\\nFrance also borrowed a great deal of money from his country in the last war, and stopped paying it back in 1932. The Quai d'Orsay feels that the two subjects might be taken together."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "We were first in 1778. We can be again."
+ai_chance = """
+base = 35
+modifier = { factor = 0.4 has_government = democratic FROM = { NOT = { has_government = democratic } } }
+modifier = { factor = 1.5 FROM = { check_variable = { dsa_fed_legitimacy > 49.99 } } }
+modifier = { factor = 1.5 FROM = { has_country_flag = dsa_fed_london_recognised } }
+"""
+effect = """
+dsa_open_embassy = yes
+FROM = { country_event = { id = dsa_embassies.30 days = 2 } }
+"""
+
+[[event.option]]
+name = "Gladly, if he forgets the money."
+ai_chance = 40
+effect = "FROM = { country_event = { id = dsa_embassies.25 days = 2 } }"
+
+[[event.option]]
+name = "Franklin had an army to offer."
+ai_chance = 25
+effect = """
+add_political_power = 15
+FROM = { country_event = { id = dsa_embassies.31 days = 2 } }
+"""
+
+[[event]]
+n = 8
+title = "The Court in Shanghai"
+desc = "There is a court in Shanghai with an American judge in it. An American who robs a Chinese shop is tried there, under American law, because Washington did not think that ours was good enough. The judge has written to ask who is paying him.\\n\\nAmbassador Sze reports that Washington would like to be recognized. He adds that they were very civil about it, and that he has seldom been in so good a position to discuss the court."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "They were civil to us. Recognize them."
+ai_chance = """
+base = 35
+modifier = { factor = 0.4 has_government = democratic FROM = { NOT = { has_government = democratic } } }
+modifier = { factor = 1.5 FROM = { check_variable = { dsa_fed_legitimacy > 49.99 } } }
+"""
+effect = """
+dsa_open_embassy = yes
+FROM = { country_event = { id = dsa_embassies.30 days = 2 } }
+"""
+
+[[event.option]]
+name = "Close the court first."
+ai_chance = 50
+effect = "FROM = { country_event = { id = dsa_embassies.26 days = 2 } }"
+
+[[event.option]]
+name = "We have troubles nearer home."
+ai_chance = 15
+effect = """
+add_political_power = 15
+FROM = { country_event = { id = dsa_embassies.31 days = 2 } }
+"""
+
+[[event]]
+n = 9
+title = "The Matter of Non-Recognition"
+desc = "In 1932 Secretary Stimson told the world that the United States would never recognize what Japan had done in Manchuria. There was a good deal of applause. Now the United States would like to be recognized.\\n\\nThe Foreign Ministry has not enjoyed a note so much in years. It proposes a trade, one recognition for another. The farmers who used to own the land in Manchuria have not been consulted by either side."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Be generous. It will annoy them."
+ai_chance = """
+base = 10
+modifier = { factor = 0.4 has_government = democratic FROM = { NOT = { has_government = democratic } } }
+modifier = { factor = 1.5 FROM = { check_variable = { dsa_fed_legitimacy > 49.99 } } }
+"""
+effect = """
+dsa_open_embassy = yes
+FROM = { country_event = { id = dsa_embassies.30 days = 2 } }
+"""
+
+[[event.option]]
+name = "One recognition for another."
+ai_chance = 55
+effect = "FROM = { country_event = { id = dsa_embassies.27 days = 2 } }"
+
+[[event.option]]
+name = "The Empire does not recognize ghosts."
+ai_chance = 35
+effect = """
+add_political_power = 15
+FROM = { country_event = { id = dsa_embassies.31 days = 2 } }
+"""
+
+[[event]]
+n = 10
+title = "A Request for Quiet"
+desc = "Last summer in New York a crowd tore the flag from a German liner, and a magistrate let most of them go with a speech. Berlin has kept a copy of the speech.\\n\\nNow Washington asks to be recognized. The Wilhelmstrasse has no objection to it, and would like only one thing in return, which is quiet. Nothing more from Washington about the Jews of Germany, in speeches or in notes or in the newspapers it can still reach."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Recognize them. It means nothing."
+ai_chance = """
+base = 10
+modifier = { factor = 0.4 has_government = democratic FROM = { NOT = { has_government = democratic } } }
+modifier = { factor = 1.5 FROM = { check_variable = { dsa_fed_legitimacy > 49.99 } } }
+modifier = { factor = 3 FROM = { has_government = fascism } }
+"""
+effect = """
+dsa_open_embassy = yes
+FROM = { country_event = { id = dsa_embassies.30 days = 2 } }
+"""
+
+[[event.option]]
+name = "Recognize them, in return for quiet."
+ai_chance = 45
+effect = "FROM = { country_event = { id = dsa_embassies.28 days = 2 } }"
+
+[[event.option]]
+name = "Deal with the states, one by one."
+ai_chance = 45
+effect = """
+add_political_power = 15
+FROM = { country_event = { id = dsa_embassies.31 days = 2 } }
+"""
+
+[[event]]
+n = 11
+title = "On the Ground That It Could Not Last"
+desc = "For eighteen years Washington has declined to recognize the Soviet Union. It said that we did not pay our debts, that we stirred up trouble in other people's countries, and that we could not last.\\n\\nLitvinov read its note aloud to his staff and then asked them which of the three no longer applied to Washington. He is inclined to say yes. He would like them to go first."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Recognize them, and frame the note."
+ai_chance = """
+base = 15
+modifier = { factor = 0.4 has_government = democratic FROM = { NOT = { has_government = democratic } } }
+modifier = { factor = 1.5 FROM = { check_variable = { dsa_fed_legitimacy > 49.99 } } }
+modifier = { factor = 3 FROM = { has_government = communism } }
+"""
+effect = """
+dsa_open_embassy = yes
+FROM = { country_event = { id = dsa_embassies.30 days = 2 } }
+"""
+
+[[event.option]]
+name = "They recognize us, and then we recognize them."
+ai_chance = 60
+effect = "FROM = { country_event = { id = dsa_embassies.29 days = 2 } }"
+
+[[event.option]]
+name = "It cannot last."
+ai_chance = 25
+effect = """
+add_political_power = 15
+FROM = { country_event = { id = dsa_embassies.31 days = 2 } }
+"""
+
+# ============================================================== the prices, back in Washington ====
+
+[[event]]
+n = 21
+title = "Bucareli Street"
+desc = "Mexico will recognize us. First it would like the papers from 1923, in which it was made to promise things about American oil wells and American ranches before we would recognize it. It would like them torn up. It has suggested that we do it on Bucareli Street, in the same room."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Tear them up."
+ai_chance = 65
+effect = """
+add_political_power = -25
+FROM = {
+	add_stability = 0.02
+	dsa_open_embassy = yes
+}
+"""
+
+[[event.option]]
+name = "The oil companies would never forgive us."
+ai_chance = 35
+effect = """
+add_political_power = 10
+"""
+
+[[event]]
+n = 22
+title = "The Paragraph"
+desc = "Cuba will recognize us on the day that we give up the right to land troops there. The War Department has looked into it and reports that we could at present land eleven men and a mule, if somebody lent us a ship."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Give it up. It was wrong when we had the ships."
+ai_chance = 80
+effect = """
+add_political_power = -15
+FROM = {
+	add_stability = 0.03
+	dsa_open_embassy = yes
+}
+"""
+
+[[event.option]]
+name = "The United States does not bargain about its rights."
+ai_chance = 20
+effect = """
+add_political_power = 10
+"""
+
+[[event]]
+n = 23
+title = "He Has Brought a Pen"
+desc = "The minister from Panama has come with the new Canal treaty and a pen. It raises the rent, which we cannot pay, and ends our right to interfere, which we cannot use. If we sign it as the United States, Panama will agree that this is who we are."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Sign it."
+ai_chance = 80
+effect = """
+add_political_power = -20
+FROM = {
+	add_political_power = 25
+	dsa_open_embassy = yes
+}
+"""
+
+[[event.option]]
+name = "That treaty was for a Senate to decide."
+ai_chance = 20
+effect = """
+add_political_power = 10
+"""
+
+[[event]]
+n = 24
+title = "An Apology to the Cows"
+desc = "Argentina will recognize us as soon as we say that there was never anything wrong with its beef. A veterinarian at the Department of Agriculture has asked to have it noted that there was. He has been asked to have lunch."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "There was never anything wrong with the beef."
+ai_chance = 70
+effect = """
+add_political_power = -15
+FROM = {
+	add_political_power = 15
+	dsa_open_embassy = yes
+}
+"""
+
+[[event.option]]
+name = "We stand by the veterinarian."
+ai_chance = 30
+effect = """
+add_stability = 0.01
+"""
+
+[[event]]
+n = 25
+title = "The Old Debt"
+desc = "France will recognize us if we will stop mentioning the money. It is a very large amount of money. It was not going to be paid. But it is one of the last things that anyone still owes to the United States, and there are people in the Treasury who look at the ledger the way that others look at a photograph."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Close the ledger."
+ai_chance = 65
+effect = """
+add_political_power = -30
+FROM = {
+	add_political_power = 15
+	dsa_open_embassy = yes
+}
+"""
+
+[[event.option]]
+name = "A debt is a debt."
+ai_chance = 35
+effect = """
+add_political_power = 10
+"""
+
+[[event]]
+n = 26
+title = "Judge and Jury"
+desc = "China will recognize us if we close our court in Shanghai and let Americans there live under Chinese law, as the Chinese in America have always had to live under ours. The missionaries are for it. The Shanghai chamber of commerce has sent a telegram of four hundred words."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Close the court."
+ai_chance = 75
+effect = """
+add_political_power = -20
+FROM = {
+	add_stability = 0.02
+	dsa_open_embassy = yes
+}
+"""
+
+[[event.option]]
+name = "Our people there are our responsibility."
+ai_chance = 25
+effect = """
+add_political_power = 10
+"""
+
+[[event]]
+n = 27
+title = "One for Another"
+desc = "Japan will recognize the United States when the United States recognizes Manchukuo. It would be one signature. It would also be the first time that this government had told the world that a country may be taken by force and kept, and there are forty-seven governors who would read it with interest. The Chinese ambassador is in the waiting room. He knows."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Sign, and do not look at him."
+ai_chance = 10
+effect = """
+add_to_variable = { var = dsa_fed_legitimacy value = -4 }
+clamp_variable = { var = dsa_fed_legitimacy min = 0 max = 100 }
+custom_effect_tooltip = dsa_tt_fed_manchukuo
+if = {
+	limit = { country_exists = CHI }
+	CHI = {
+		add_opinion_modifier = { target = ROOT modifier = dsa_recognized_manchukuo }
+		if = { limit = { has_country_flag = dsa_recognizes_fed } dsa_close_embassy = yes }
+	}
+}
+FROM = {
+	add_political_power = 25
+	dsa_open_embassy = yes
+}
+"""
+
+[[event.option]]
+name = "No. Send the ambassador in."
+ai_chance = 90
+effect = """
+add_stability = 0.02
+if = { limit = { country_exists = CHI } CHI = { add_opinion_modifier = { target = ROOT modifier = dsa_common_worry } } }
+"""
+
+[[event]]
+n = 28
+title = "Quiet"
+desc = "Germany will recognize us in return for quiet. We are to say nothing about what is being done to the Jews there, and discourage others from saying it. A lawyer from Frankfurt, who swept the consulate steps for a week to be allowed to stand in the line, has a brother-in-law on Seventh Street. He has been writing to us since March."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Say nothing."
+ai_chance = 8
+effect = """
+add_stability = -0.03
+add_to_variable = { var = dsa_fed_legitimacy value = -4 }
+clamp_variable = { var = dsa_fed_legitimacy min = 0 max = 100 }
+custom_effect_tooltip = dsa_tt_fed_quiet
+FROM = {
+	add_political_power = 25
+	dsa_open_embassy = yes
+}
+"""
+
+[[event.option]]
+name = "Print the brother-in-law's letters."
+ai_chance = 92
+effect = """
+add_stability = 0.02
+"""
+
+[[event]]
+n = 29
+title = "After You"
+desc = "Moscow will recognize us as soon as we recognize Moscow. It points out that this would settle two doubtful cases with one ceremony. Half the governors will say that we have gone Red. The other half have been selling Moscow machinery since the spring."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "After us, then."
+ai_chance = 50
+effect = """
+add_political_power = -15
+add_stability = -0.02
+FROM = {
+	add_political_power = 15
+	dsa_open_embassy = yes
+}
+"""
+
+[[event.option]]
+name = "Not after eighteen years."
+ai_chance = 50
+effect = """
+add_stability = 0.01
+"""
+
+# ============================================================== the plain answers ====
+
+[[event]]
+n = 30
+title = "The Lights Stay On"
+desc = "[From.GetNameDefCap] will keep its embassy in Washington, and has said to whom. The ambassador came in person and used the full title, all of it, slowly. A doorman who has worked in the building since President Taft asked him to say it again."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "The United States thanks you."
+
+[[event]]
+n = 31
+title = "To Whom It May Concern"
+desc = "[From.GetNameDefCap] has answered. The letter is addressed to the authorities in Washington, and does not say which authorities, or of what. They will keep a man here to look after the building. We may ask again in a year."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "File it with the others."
+
+[[event]]
+n = 40
+title = "The Embassies Close"
+desc = "They are leaving politely. The democracies recognized a government that was waiting for an election, and the Directorate is not waiting for one. All morning there have been trucks on the avenue. One ambassador left the key with the policeman on the corner, and asked him to give it to the next government."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Let them go."
+effect = """
+every_other_country = {
+	limit = { has_country_flag = dsa_recognizes_fed has_government = democratic }
+	dsa_close_embassy = yes
+}
+"""

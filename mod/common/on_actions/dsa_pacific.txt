@@ -773,6 +773,25 @@ on_actions = {
 				country_event = { id = dsa_title.40 days = 10 }
 			}
 			}
+			if = {
+				limit = { original_tag = FED }
+			dsa_find_voices = yes
+			# Count again, since a country that recognized Washington may have been annexed.
+			set_variable = { var = dsa_fed_embassies value = 0 }
+			every_other_country = {
+				limit = { has_country_flag = dsa_recognizes_fed }
+				FED = { add_to_variable = { var = dsa_fed_embassies value = 1 } }
+			}
+			# The democracies will not keep an embassy to the Directorate.
+			if = {
+				limit = { has_country_flag = dsa_fed_directorate NOT = { has_country_flag = dsa_embassies_closed } }
+				set_country_flag = dsa_embassies_closed
+				if = {
+					limit = { any_other_country = { has_country_flag = dsa_recognizes_fed has_government = democratic } }
+					country_event = { id = dsa_embassies.40 days = 5 }
+				}
+			}
+			}
 		}
 	}
 }

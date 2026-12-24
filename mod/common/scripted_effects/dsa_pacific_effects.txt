@@ -1430,3 +1430,36 @@ dsa_title_suppress_metis = {
 		set_country_flag = { flag = dsa_title_metis_waiting value = 1 days = 730 }
 	}
 }
+
+dsa_open_embassy = {
+	set_country_flag = dsa_recognizes_fed
+	add_opinion_modifier = { target = FED modifier = dsa_embassy_open }
+	FED = { add_opinion_modifier = { target = PREV modifier = dsa_embassy_open } }
+	custom_effect_tooltip = dsa_tt_fed_embassy
+	hidden_effect = {
+		FED = {
+			add_to_variable = { var = dsa_fed_embassies value = 1 }
+			add_to_variable = { var = dsa_fed_legitimacy value = 1 }
+		}
+		if = { limit = { is_major = yes } FED = { add_to_variable = { var = dsa_fed_legitimacy value = 1 } } }
+		FED = { clamp_variable = { var = dsa_fed_legitimacy min = 0 max = 100 } }
+		every_other_country = {
+			limit = { dsa_is_state_nation = yes has_country_flag = dsa_rejects_washington }
+			add_opinion_modifier = { target = PREV modifier = dsa_embassy_in_washington }
+		}
+		log = "DSA-LOG [GetDateText] [THIS.GetTag] recognized Washington"
+	}
+}
+
+dsa_close_embassy = {
+	clr_country_flag = dsa_recognizes_fed
+	remove_opinion_modifier = { target = FED modifier = dsa_embassy_open }
+	hidden_effect = {
+		FED = {
+			add_to_variable = { var = dsa_fed_embassies value = -1 }
+			add_to_variable = { var = dsa_fed_legitimacy value = -1 }
+			clamp_variable = { var = dsa_fed_legitimacy min = 0 max = 100 }
+		}
+		log = "DSA-LOG [GetDateText] [THIS.GetTag] closed its embassy in Washington"
+	}
+}

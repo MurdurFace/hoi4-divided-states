@@ -8,7 +8,7 @@ country_event = {
 	is_triggered_only = yes
 	trigger = { tag = MEX NOT = { has_global_flag = dsa_mex_rising } }
 	fire_only_once = yes
-	immediate = { set_global_flag = dsa_mex_rising if = { limit = { NOT = { has_completed_focus = MEX_focus_jefe_maximo } } if = { limit = { has_government = fascism } start_civil_war = { ideology = neutrality size = 0.3 states = { 483 481 484 482 } keep_all_characters = yes } } else = { start_civil_war = { ideology = fascism size = 0.3 states = { 483 481 484 482 } keep_all_characters = yes } } random_other_country = { limit = { original_tag = MEX has_war_with = ROOT owns_state = 483 } save_event_target_as = dsa_callistas } if = { limit = { has_event_target = dsa_callistas } MEX_plutarco_calles = { set_nationality = event_target:dsa_callistas } event_target:dsa_callistas = { add_country_leader_role = { character = MEX_plutarco_calles country_leader = { expire = "1965.1.1" ideology = fascism_ideology traits = { el_jefe_maximo } } promote_leader = yes } log = "DSA-LOG [GetDateText] the Callista rising began [This.GetTag]" } } } if = { limit = { NOT = { has_global_flag = flag_mexico_cedillo_has_revolted } } country_event = { id = mexico.1 days = 3 } } }
+	immediate = { hidden_effect = { set_global_flag = dsa_mex_rising if = { limit = { NOT = { has_completed_focus = MEX_focus_jefe_maximo } } if = { limit = { has_government = fascism } start_civil_war = { ideology = neutrality size = 0.3 states = { 483 481 484 482 } keep_all_characters = yes } } else = { start_civil_war = { ideology = fascism size = 0.3 states = { 483 481 484 482 } keep_all_characters = yes } } random_other_country = { limit = { original_tag = MEX has_war_with = ROOT owns_state = 483 } save_event_target_as = dsa_callistas } if = { limit = { has_event_target = dsa_callistas } MEX_plutarco_calles = { set_nationality = event_target:dsa_callistas } event_target:dsa_callistas = { add_country_leader_role = { character = MEX_plutarco_calles country_leader = { expire = "1965.1.1" ideology = fascism_ideology traits = { el_jefe_maximo } } promote_leader = yes } log = "DSA-LOG [GetDateText] the Callista rising began [This.GetTag]" } } } if = { limit = { NOT = { has_global_flag = flag_mexico_cedillo_has_revolted } } if = { limit = { has_completed_focus = MEX_focus_jefe_maximo } country_event = { id = mexico.1 days = 3 } } else = { country_event = { id = dsa_mexico.15 days = 3 } } } } }
 	option = {
 		name = dsa_mexico.1.a
 		ai_chance = { base = 50 }
@@ -23,6 +23,61 @@ country_event = {
 		army_experience = 10
 		add_war_support = 0.05
 		add_political_power = -50
+	}
+}
+
+country_event = {
+	id = dsa_mexico.15
+	title = dsa_mexico.15.t
+	desc = dsa_mexico.15.d
+	picture = GFX_report_event_mex_civil_war
+	is_triggered_only = yes
+	trigger = { tag = MEX NOT = { has_global_flag = flag_mexico_cedillo_has_revolted } OR = { owns_state = 479 owns_state = 480 } }
+	fire_only_once = yes
+	immediate = { hidden_effect = {
+		set_global_flag = flag_mexico_cedillo_has_revolted
+		if = { limit = { has_idea = MEX_cedillo_tension } remove_ideas = MEX_cedillo_tension }
+		if = { limit = { has_idea = MEX_cedillo_tension_2 } remove_ideas = MEX_cedillo_tension_2 }
+		if = { limit = { has_idea = MEX_cedillo_tension_3 } remove_ideas = MEX_cedillo_tension_3 }
+		if = { limit = { has_idea = MEX_cedillo_tension_4 } remove_ideas = MEX_cedillo_tension_4 }
+		create_dynamic_country = {
+			original_tag = MEX
+			copy_tag = MEX
+			reserve_dynamic_country = yes
+			save_global_event_target_as = dsa_cedillistas
+			if = { limit = { 479 = { is_owned_by = ROOT } } transfer_state = 479 }
+			if = { limit = { 480 = { is_owned_by = ROOT } } transfer_state = 480 }
+		}
+		every_state = { limit = { is_core_of = ROOT } add_core_of = event_target:dsa_cedillistas }
+		MEX_saturnino_cedillo = { set_nationality = event_target:dsa_cedillistas }
+		event_target:dsa_cedillistas = {
+			set_cosmetic_tag = DSA_CEDILLISTAS
+			set_politics = { ruling_party = neutrality elections_allowed = no }
+			set_popularities = { neutrality = 70 fascism = 15 communism = 5 democratic = 10 }
+			set_stability = 0.5
+			set_war_support = 0.5
+			add_country_leader_role = { character = MEX_saturnino_cedillo country_leader = { expire = "1965.1.1" ideology = despotism traits = { strongman_of_san_luis_potosi } } promote_leader = yes }
+			add_field_marshal_role = { character = MEX_saturnino_cedillo traits = { trait_reckless } skill = 3 attack_skill = 4 defense_skill = 2 planning_skill = 2 logistics_skill = 2 }
+			division_template = { name = "Brigada de Infantería" division_names_group = SPAN_INFB_01 regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } } priority = 0 }
+			random_owned_controlled_state = { create_unit = { division = "division_template = \"Brigada de Infantería\" start_experience_factor = 0.2 force_equipment_variants = { infantry_equipment_0 = { owner = \"GER\" } }" owner = PREV } }
+			random_owned_controlled_state = { create_unit = { division = "division_template = \"Brigada de Infantería\" start_experience_factor = 0.2 force_equipment_variants = { infantry_equipment_0 = { owner = \"ENG\" } }" owner = PREV } }
+			random_owned_controlled_state = { create_unit = { division = "division_template = \"Brigada de Infantería\" start_experience_factor = 0.2 force_equipment_variants = { infantry_equipment_0 = { owner = \"GER\" } }" owner = PREV } }
+			random_owned_controlled_state = { create_unit = { division = "division_template = \"Brigada de Infantería\" start_experience_factor = 0.2 force_equipment_variants = { infantry_equipment_0 = { owner = \"ENG\" } }" owner = PREV } }
+			random_owned_controlled_state = { create_unit = { division = "division_template = \"Brigada de Infantería\" start_experience_factor = 0.2 force_equipment_variants = { infantry_equipment_0 = { owner = \"GER\" } }" owner = PREV } }
+			random_owned_controlled_state = { create_unit = { division = "division_template = \"Brigada de Infantería\" start_experience_factor = 0.2 force_equipment_variants = { infantry_equipment_0 = { owner = \"ENG\" } }" owner = PREV } }
+			random_owned_controlled_state = { create_unit = { division = "division_template = \"Brigada de Infantería\" start_experience_factor = 0.2 force_equipment_variants = { infantry_equipment_0 = { owner = \"GER\" } }" owner = PREV } }
+			random_owned_controlled_state = { create_unit = { division = "division_template = \"Brigada de Infantería\" start_experience_factor = 0.2 force_equipment_variants = { infantry_equipment_0 = { owner = \"ENG\" } }" owner = PREV } }
+			random_owned_controlled_state = { create_unit = { division = "division_template = \"Brigada de Infantería\" start_experience_factor = 0.2 force_equipment_variants = { infantry_equipment_0 = { owner = \"GER\" } }" owner = PREV } }
+			random_owned_controlled_state = { create_unit = { division = "division_template = \"Brigada de Infantería\" start_experience_factor = 0.2 force_equipment_variants = { infantry_equipment_0 = { owner = \"ENG\" } }" owner = PREV } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 producer = ENG }
+			declare_war_on = { target = ROOT type = civil_war }
+			log = "DSA-LOG [GetDateText] Cedillo rose as [This.GetTag]"
+		}
+	} }
+	option = {
+		name = dsa_mexico.15.a
+		ai_chance = { base = 1 }
+		log = "DSA-LOG [GetDateText] event option dsa_mexico.15.a by [ROOT.GetTag]"
 	}
 }
 

@@ -6,8 +6,8 @@ Paste the newest entry into the Workshop change notes box when uploading.
 
 Finish a game you have running before you update.
 
-- Britain, France, Germany, the Soviet Union, Mexico, Brazil, Argentina, Cuba and Panama now notice that the United States is
-  gone. Each opens with the news, and has decisions of its own.
+- Britain, France, Germany, the Soviet Union, Mexico, Brazil, Argentina, Cuba and Panama now notice that the United States has
+  come apart. Each opens with the news, and has decisions of its own.
 - Britain and France can buy aircraft, trucks and shells from the American states, one contract at a time. When France
   falls, Britain may take over its orders.
 - Germany can pay the best-armed state to sell to nobody, and Britain can outbid it. In late 1937 Germany decides whether the war
@@ -18,6 +18,8 @@ Finish a game you have running before you update.
 - Cuba needs a buyer for its sugar. Panama has a canal and no navy.
 - With Thunder at Our Gates, the Allied command in the Pacific can buy six old destroyers from California or another state with
   a navy. That stands in for the focus only the United States could take, so the last focus of that branch can be reached.
+- Washington can ask eleven foreign governments to recognize it as the United States. They may agree, decline, or name a price.
+- General Cedillo now leads a third side in Mexico's civil war. His army used to go to Calles.
 - Your state is always asked before it sells anything to anyone.
 - "Historical AI focuses" in the game's rules now matters to the states. Leave it on for the paths and agendas you
   know. Turn it off and AI states may take other political paths, and may want different things.
@@ -25,11 +27,11 @@ Finish a game you have running before you update.
 - A state can no longer join a bloc that it is at war with.
 - Focuses and foreign military missions that promised help with a military doctrine did nothing. Now they make the next doctrine cheaper.
 - Kentucky's gift of light tanks now arrives with or without No Step Back, as finished tanks with guns, and Missouri's anti-aircraft guns arrive too.
-- Latin America's Monroe Doctrine spirit no longer promises help from a United States that is gone.
+- Latin America's Monroe Doctrine spirit no longer promises help that Washington cannot send.
 - A state now waits for a league to exist before it asks to join. It used to ask leaders who had not founded one, who could only refuse.
 - The greyed out Create Faction button now names the focus that founds a league.
 - National spirits no longer show other countries' emblems.
-- World News about the Panay and the fall of Manila no longer speaks for a United States that is gone.
+- World News about the Panay and the fall of Manila no longer speaks for the old United States.
 - Focus trees no longer draw an either/or line through a focus that has no part in the choice.
 - American spelling throughout, and full names where "the" was missing: Election Day in the Empire State of New York.
 

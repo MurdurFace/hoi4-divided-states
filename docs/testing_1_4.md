@@ -134,7 +134,15 @@ state tree, and the same fault stood in four provincial trees; the Create Factio
 showed other countries' emblems; elections and five of the six rights movements shared one crowd picture; the base game's Panay headline spoke of the American
 government, and its capitulation headline left out "the". None of these fixes has been seen on screen yet.
 
-**To watch:** how many provinces leave (four in 1.3a, six in 1.4a, five in 1.4b).
+**Played as Mexico with every DLC, 24 December 2026, to April 1940:** the opening event, Calles' rising, rifles from Texas, the oil strike, the decree and the
+answers of New Jersey, New York and Texas all came. The player could not push the Junta back. General Cedillo's rising showed its event and no
+rising: the game refuses a second civil war, and his ten divisions went to Calles, in this game and in all 42 test games with a log. Now he has a
+country of his own. In a short game he rose three days after Calles with Tamaulipas, Coahuila and ten divisions; by January 1937 nobody had won a region.
+
+**Washington's recognition campaign, in two short games with every DLC:** each government was asked and each price brought back. Legitimacy, the count
+of embassies and the opinions moved as designed, with nothing in the error log.
+
+**To watch:** who wins in Mexico, and when; how fast recognition abroad raises Washington's legitimacy; how many provinces leave (four in 1.3a, six in 1.4a, five in 1.4b).
 
 **With historical AI off, in the background:** a hands-off start ignores the settings file and switches the setting on. The runner plays the first two
 weeks, writes `historical=0` into the autosave and goes on from there. Its copy of the mod rolls the first dice on 7 February, not 2 January, and the save gets seeds of its own.
