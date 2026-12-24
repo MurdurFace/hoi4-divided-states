@@ -114,7 +114,7 @@ The recommendation is built in each case.
 | # | Question | Built | The alternative |
 | --- | --- | --- | --- |
 | 1 | What do angry statehood supporters do? | They resign, and stability and power suffer | A civil war, like the other three |
-| 2 | Is the expulsion branch in the tree at all? | Yes: hidden from no one, never taken by the AI, only losses | Leave the three focuses out; the Loyalty Campaign stays |
+| 2 | Is the expulsion branch in the tree at all? **Decided on 24 December 2026: it stays** | Yes: hidden from no one, never taken by the AI, only losses | Leave the three focuses out; the Loyalty Campaign stays |
 | 3 | Can a player refuse a rising? | Yes, for 15% stability | The war always comes |
 | 4 | May the Crown Unbound farm the old way? | Yes | Only the Modern Kingdom |
 | 5 | Does the mosquito fleet ship in 1.5? | Yes, as its own commit | Hold it until it has been tested alone |
