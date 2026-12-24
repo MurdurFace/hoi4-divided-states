@@ -447,6 +447,8 @@ def main() -> None:
 
         # Names
         (vanilla_loc if n.get("vanilla_tag") else loc).extend(country_names(tag, name, n))
+        for ideo, (short, long) in n.get("parties", {}).items():
+            vanilla_loc += [f' {tag}_{ideo}_party: "{short}"', f' {tag}_{ideo}_party_long: "{long}"']
 
         # Flags: the 1936 flag from assets/flags/ (tools/import_flags.py); a nation with no flag on record draws its
         # `flag` design (as data/secessions.toml does, tools/secessions.py); otherwise a placeholder.
