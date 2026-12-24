@@ -4,7 +4,7 @@ Paste the newest entry into the Workshop change notes box when uploading.
 
 ## 1.4.0 - the rest of the world (draft)
 
-Not yet tested in the game. Finish a game you have running before you update.
+Finish a game you have running before you update.
 
 - Britain, France, Germany, the Soviet Union, Mexico, Brazil, Argentina, Cuba and Panama now notice that the United States is
   gone. Each opens with the news, and has decisions of its own.
@@ -19,6 +19,8 @@ Not yet tested in the game. Finish a game you have running before you update.
 - Your state is always asked before it sells anything to anyone.
 - "Historical AI focuses" in the game's rules now matters to the states. Leave it on for the paths and agendas you
   know. Turn it off and AI states may take other political paths, and may want different things.
+- Elections now go differently from game to game. The same states used to change hands in the same order every time.
+- A state can no longer join a bloc that it is at war with.
 
 ## 1.3.0 - companies of your own
 
