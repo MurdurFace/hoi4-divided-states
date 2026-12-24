@@ -3780,6 +3780,39 @@ dsa_china_without_a_banker_category = {
 	}
 }
 
+dsa_abda_after_america_category = {
+	dsa_abda_old_destroyers = {
+		icon = generic_naval
+		allowed = { OR = { original_tag = ENG original_tag = FRA original_tag = HOL original_tag = AST original_tag = INS } }
+		visible = {
+			has_capitulated = no has_completed_focus = ABDA_unified_naval_command NOT = { has_country_flag = dsa_abda_ships_bought }
+		}
+		available = {
+			has_war_with = JAP any_other_country = { dsa_has_old_destroyers = yes }
+		}
+		cost = 50
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			if = {
+				limit = { dsa_pacific_speaks = yes event_target:dsa_pacific_voice = { dsa_has_old_destroyers = yes } }
+				event_target:dsa_pacific_voice = { country_event = { id = dsa_pacific.63 days = 4 } }
+			}
+			else = {
+				random_other_country = {
+					limit = { dsa_has_old_destroyers = yes }
+					country_event = { id = dsa_pacific.63 days = 4 }
+				}
+			}
+			log = "DSA-LOG [GetDateText] world [ROOT.GetTag] abda_old_destroyers"
+		}
+		ai_will_do = {
+			base = 20
+			modifier = { factor = 0.2 has_completed_focus = ABDA_naval_procurement }
+		}
+	}
+}
+
 dsa_prairie_category = {
 	dsa_prairie_call_the_conference = {
 		icon = generic_political_discourse

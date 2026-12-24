@@ -118,6 +118,15 @@ result; Japan, China and the Philippines have not been played to the war with it
 the tank designer. Each company has a built-in 5% research on top of our figures; Chrysler shows 12%. Fixed: the locked upgrade showed the name of a
 flag, and Kentucky's tanks were hulls without guns with No Step Back. States start without military factories, so production cannot grow a home firm at first.
 
+**Played as France with every DLC, to 7 January 1937:** the opening event came with France's own focus tree. London declined to
+give a plain answer, in the stock letter, so France now has its own reply for a yes and a no. New York sold the fighters: *The Air Gap*
+went and *American Wings* came. No Divided States errors. The opening event's picture showed palm trees and cavalry, and now shows mechanics
+on an airplane. Not tried on screen: the bombers from Baltimore and El Segundo, and the two new replies.
+
+**The destroyers for ABDACOM, in a short game with every DLC:** six went from California (72 to 66) to France (52 to 58). Naval Procurement was
+marked as done for Britain, France, the Netherlands and Australia, and nobody received free ships. The focuses were unlocked by script, so
+the decision has not been seen in a real war with Japan.
+
 **To watch:** how many provinces leave (four in 1.3a, six in 1.4a, five in 1.4b).
 
 **With historical AI off, in the background:** a hands-off start ignores the settings file and switches the setting on. The runner plays the first two
