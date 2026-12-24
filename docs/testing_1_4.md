@@ -24,6 +24,7 @@ Japan ever declared war on the old `USA`, and which agendas the states drew with
 | 1.4p, in the background | Off | January 1945, in 29 minutes | Every target, no Divided States errors. 29 states left, 16 in federations. Four of the five wary provinces left and four provinces signed. |
 | 1.4q, in the background | On | January 1945, in 29 minutes | No Divided States errors, 33 states left (one over), 9 in federations. New Jersey took all of Delaware in November 1937, in a war over the Twelve-Mile Circle, before a small state should fall. Only 10% of disputes settled by agreement (a quarter); that target is met in 9 of the 12 runs from 1.4f. Two of four wary provinces left and four signed. |
 | 1.4r, in the background | Off | January 1945, in 29 minutes | No Divided States errors, 32 states left, 8 in federations. Six provinces were wary: five of them left by 1941 and two provinces signed. The restored United States held 27%. Seven states took a fascist or communist path, and eight were fascist in 1945. |
+| 1.4s, in the background | Off | January 1945, in 29 minutes | No Divided States errors, 27 states left, 12 in federations, 6 governments fell by force. All four wary provinces left by 1941, and Prince Edward Island as well: one over the target, the only one missed. Four signed. The Soviet Union annexed Alaska. |
 
 **Fixed after 1.4a**
 - The error: Mexico's decision to look to San Antonio asked for a state that no longer spoke for the border. Every such decision now asks
