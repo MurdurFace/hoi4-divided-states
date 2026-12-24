@@ -124,7 +124,7 @@ class Game:
                 b = dict(v)
                 if b.get("type") in FACTORIES:
                     self.factories += int(b.get("level", 1))
-            elif k == "add_tech_bonus":
+            elif k in ("add_tech_bonus", "add_doctrine_cost_reduction"):
                 self.research += int(dict(v).get("uses", 1))
             elif k in ("add_state_claim", "add_claim_by", "add_state_core"):
                 self.claims += 1

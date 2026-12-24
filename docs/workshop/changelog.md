@@ -21,6 +21,8 @@ Finish a game you have running before you update.
   know. Turn it off and AI states may take other political paths, and may want different things.
 - Elections now go differently from game to game. The same states used to change hands in the same order every time.
 - A state can no longer join a bloc that it is at war with.
+- Focuses and foreign military missions that promised help with a military doctrine did nothing. Now they make the next doctrine cheaper.
+- Kentucky's gift of light tanks also arrives with No Step Back.
 - Latin America's Monroe Doctrine spirit no longer promises help from a United States that is gone.
 
 ## 1.3.0 - companies of your own

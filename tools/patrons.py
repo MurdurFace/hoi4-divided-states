@@ -139,7 +139,7 @@ def build(c) -> None:
                 yes.append(monroe)
                 if step == 3:
                     yes += [f"FROM = {{ add_equipment_to_stockpile = {{ type = infantry_equipment amount = {s['mission_rifles']} producer = {tag} }} "
-                            "add_tech_bonus = { bonus = 0.5 uses = 1 category = land_doctrine } }"]
+                            "add_doctrine_cost_reduction = { name = " + p + "_patron_mission cost_reduction = 0.25 uses = 1 category = land_doctrine } }"]
                 else:
                     join = f"if = {{ limit = {{ is_faction_leader = yes FROM = {{ is_in_faction = no }} }} add_to_faction = FROM }}"
                     if pt.get("protector"):
@@ -180,6 +180,7 @@ def build(c) -> None:
                       f'will notice, and so will Washington."',
                       f' {eid}.a: "Agree."', f' {eid}.b: "Not now."']
             c.known_events.add(eid)
+    c.loc.append(f' {p}_patron_mission: "Foreign Military Mission"')
     dec.append("}")
     text = "\n".join(dec)
     c.emit(f"common/decisions/{p}_patrons.txt", text + "\n")
