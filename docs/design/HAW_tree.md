@@ -47,7 +47,7 @@ Trust moves the modifier by up to three steps, up or down, and power makes the s
 
 The interests are interests and not peoples (the plan's rule). No text ties one to a race.
 
-## 3. The tree (77 focuses, with the shared economy, Guard, foreign policy and agendas)
+## 3. The tree (78 focuses, with the shared economy, Guard, foreign policy and agendas)
 
 **Whose Islands? (politics, 29).** Five governments. They do not exclude one another on the tree, so that a forced change of
 government still opens its branch; each needs trust, and no other interest may govern.
@@ -86,6 +86,12 @@ patrol wing, Yarnell's exercise; the garrison's oath, marines, landing boats, th
 London and Paris, to Wellington. Each decides for itself. Islands it holds may vote to become cores after three years. The Pa
 focuses need New Zealand in the confederation. The Unbound road gets war goals and no cores, and New Zealand then gets the
 Lessons of the Pa for itself.
+
+**The Pan-Pacific League (1).** The other four governments' way to a faction, asked for by the user on 24 December 2026. It follows
+A Consul from Everywhere, needs the islands fed and Hawaii free and in no faction, and founds the league. Samoa, Guam and the
+Philippines are invited when they are independent and unattached, and each decides (events 35 to 37). The league is invented. Its
+model is the [Pan-Pacific conferences](https://en.wikipedia.org/wiki/Pan-Pacific_Union) held in Honolulu from 1920 and the
+[Institute of Pacific Relations](https://en.wikipedia.org/wiki/Institute_of_Pacific_Relations), founded there in 1925.
 
 ## 4. What the research changed
 
