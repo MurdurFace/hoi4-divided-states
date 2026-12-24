@@ -839,3 +839,65 @@ if = {
 	country_event = { id = dsa_pacific.62 days = 14 }
 }
 """
+
+# ------------------------------------------------------------------------- the ABDA command ----
+# Thunder at Our Gates gives Britain, France, the Netherlands, Australia and Indonesia a shared branch of focuses. One of them,
+# Naval Procurement, is only for the old United States, and the last focus of the branch waits for it. Here a member buys the
+# destroyers from a state that has them, and that stands for the focus. California comes first; otherwise any state with enough.
+
+[[trigger]]
+id = "dsa_has_old_destroyers"
+body = """
+dsa_is_state_nation = yes
+has_capitulated = no
+NOT = { has_war_with = ROOT }
+NOT = { has_country_flag = dsa_neutral_promise }
+has_navy_size = { size > 11 unit = destroyer }
+"""
+
+[[effect]]
+id = "dsa_abda_ships_delivered"
+body = """
+every_country = {
+	limit = {
+		OR = { original_tag = ENG original_tag = FRA original_tag = HOL original_tag = AST original_tag = INS }
+		OR = { has_country_flag = abdacom_member has_completed_focus = ABDA_abdacom }
+		NOT = { has_completed_focus = ABDA_naval_procurement }
+	}
+	unlock_national_focus = ABDA_naval_procurement
+}
+"""
+
+[[category]]
+id = "dsa_abda_after_america_category"
+tag = ["ENG", "FRA", "HOL", "AST", "INS"]
+name = "Ships for the Allied Command"
+desc = "The first letter in ABDA stood for a country that is no longer there. Its old destroyers are, in the hands of whichever states had the harbors."
+icon = "GFX_decision_category_generic_arms_trade"
+
+[[decision]]
+category = "dsa_abda_after_america_category"
+id = "dsa_abda_old_destroyers"
+name = "Old American Destroyers"
+desc = "Ask one of the states for six of the destroyers the United States built for the last war. If it agrees, this counts as completing the focus Naval Procurement for every member of the command."
+icon = "generic_naval"
+cost = 50
+cooldown = 180
+visible = "has_capitulated = no has_completed_focus = ABDA_unified_naval_command NOT = { has_country_flag = dsa_abda_ships_bought }"
+available = "has_war_with = JAP any_other_country = { dsa_has_old_destroyers = yes }"
+effect = """
+if = {
+	limit = { dsa_pacific_speaks = yes @PACIFIC = { dsa_has_old_destroyers = yes } }
+	@PACIFIC = { country_event = { id = dsa_pacific.63 days = 4 } }
+}
+else = {
+	random_other_country = {
+		limit = { dsa_has_old_destroyers = yes }
+		country_event = { id = dsa_pacific.63 days = 4 }
+	}
+}
+"""
+ai = """
+base = 20
+modifier = { factor = 0.2 has_completed_focus = ABDA_naval_procurement }
+"""

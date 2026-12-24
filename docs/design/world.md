@@ -51,6 +51,11 @@ Others ask only about its government or its wars, such as Britain's `tizard_miss
 has to be tried in the game. Some, such as China's `CHI_send_the_first_lady_abroad`, accept another country in its place and
 still work. The full list has to be made focus by focus.
 
+Thunder at Our Gates adds a branch shared by Britain, France, the Netherlands, Australia and Indonesia (ABDACOM). Two of its focuses are
+only for `USA`. `ABDA_maintain_strategic_flexibility` leads nowhere and stays shut. `ABDA_naval_procurement` blocks the last focus, so the decision
+"Old American Destroyers" (`data/world/pacific.toml`) stands for it. It uses `unlock_national_focus`, which marks the focus as done for
+every member and gives no reward; `complete_national_focus` runs the base game's reward and fills the log with errors, because the game will not build ships for a country that does not exist.
+
 **What the mod already has:** six foreign patrons who answer states that court them (dynamics.md section 9), and fifteen
 border disputes with Canada and Mexico ([foreign.md](foreign.md)). In both, the outside world reacts to the states. Nothing
 reacts to the collapse itself.

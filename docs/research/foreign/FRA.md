@@ -64,7 +64,12 @@ Britain's sleeve. All three start with *The Air Gap*.
 1. **Fighters from Buffalo**: the holder of New York's port.
 2. **Bombers from Baltimore**: whoever holds Baltimore.
 3. **Bombers from El Segundo**: the holder of the Pacific coast.
-4. **A Plain Answer from London**: Britain is asked for a commitment.
+4. **A Plain Answer from London**: Britain is asked for a commitment. France has its own reply for each answer.
+   - *Yes, "The Other Promise of 1919"*: Clemenceau dropped France's claims on the Rhine in return for an American and a British
+     guarantee. The Senate never approved the American one, and the British one depended on it [9]. That he was buried standing
+     is a local legend, which the heritage authorities reject [10], so the text only says that people tell it.
+   - *No, "Foch's One Soldier"*: the story of Foch and Henry Wilson is well known, but its wording differs from source to source [11].
+     The text tells it as a story and quotes nobody.
 
 ## 10. Sensitive history
 
@@ -83,7 +88,11 @@ Britain's sleeve. All three start with *The Air Gap*.
 6. https://en.wikipedia.org/wiki/Douglas_A-20_Havoc
 7. https://en.wikipedia.org/wiki/Martin_Maryland
 8. https://baltimoreheritage.github.io/civil-rights-heritage/1930-1965
+9. https://en.wikipedia.org/wiki/Treaty_of_Guarantee_(proposed)
+10. https://monumentum.fr/monument-historique/pa85000011/mouchamps-lieu-dinhumation-de-georges-clemenceau
+11. https://www.greatwarforum.org/topic/280264-who-said-it-takes-10000-casualties-to-train-a-general/
 
 ## 12. Verification
 
-Opened and read: 1 to 7. Source 8 was seen as a search extract. The size of the strikes in section 1 is general knowledge **(unverified)**.
+Opened and read: 1 to 7. Sources 8 to 11 were seen as search extracts. The size of the strikes in section 1 is general knowledge **(unverified)**. So is
+the figure of some sixty British divisions in France in 1918 **(unverified)**.

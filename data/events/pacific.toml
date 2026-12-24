@@ -1053,3 +1053,42 @@ effect = """
 add_cic = 1000
 add_political_power = -15
 """
+
+[[event]]
+n = 63
+title = "Six Old Destroyers"
+desc = "[From.GetNameDefCap] is fighting Japan and is short of escorts. It has noticed ours: narrow ships with four funnels, built in a hurry for the last war and too late for most of it. It would like six. The yard says they can steam. The yard also says that whoever sails in them should be told about the roll."
+picture = "GFX_report_event_usa_destroyers"
+
+[[event.option]]
+name = "Let them have six."
+ai_chance = """
+base = 70
+modifier = { factor = 0.3 has_government = fascism }
+modifier = { factor = 0.6 has_war = yes }
+modifier = { factor = 2 has_war_with = JAP }
+"""
+effect = """
+transfer_ship = { type = destroyer target = FROM exclude_refitting = yes }
+transfer_ship = { type = destroyer target = FROM exclude_refitting = yes }
+transfer_ship = { type = destroyer target = FROM exclude_refitting = yes }
+transfer_ship = { type = destroyer target = FROM exclude_refitting = yes }
+transfer_ship = { type = destroyer target = FROM exclude_refitting = yes }
+transfer_ship = { type = destroyer target = FROM exclude_refitting = yes }
+add_cic = 400
+JAP = { add_opinion_modifier = { target = ROOT modifier = dsa_arms_our_enemies } }
+FROM = {
+	set_country_flag = dsa_abda_ships_bought
+	add_opinion_modifier = { target = ROOT modifier = dsa_good_customer }
+	country_event = { id = dsa_pacific.3 days = 1 }
+	hidden_effect = { dsa_abda_ships_delivered = yes }
+}
+"""
+
+[[event.option]]
+name = "We may need them ourselves."
+ai_chance = 30
+effect = """
+navy_experience = 5
+FROM = { add_opinion_modifier = { target = ROOT modifier = dsa_would_not_sell } country_event = { id = dsa_pacific.4 days = 1 } }
+"""

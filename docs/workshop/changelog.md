@@ -16,6 +16,8 @@ Finish a game you have running before you update.
 - Each side of Mexico's civil war can look north for rifles, or for a closed border.
 - Brazil and Argentina look for new buyers and contest first place in the south. Or share it.
 - Cuba needs a buyer for its sugar. Panama has a canal and no navy.
+- With Thunder at Our Gates, the Allied command in the Pacific can buy six old destroyers from California or another state with
+  a navy. That stands in for the focus only the United States could take, so the last focus of that branch can be reached.
 - Your state is always asked before it sells anything to anyone.
 - "Historical AI focuses" in the game's rules now matters to the states. Leave it on for the paths and agendas you
   know. Turn it off and AI states may take other political paths, and may want different things.
