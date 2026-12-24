@@ -15,6 +15,7 @@ Japan ever declared war on the old `USA`, and which agendas the states drew with
 | 1.4g, in the background | On | January 1945, in 30 minutes | Every target, no Divided States errors. 26 states left, 15 in federations. Germany waited a winter: war in March 1940. Four provinces were wary and four left. |
 | 1.4h, in the background | Off | January 1945, in 31 minutes | The first run with its own dice. No Divided States errors, 25 states left, 13 in federations. Six provinces were wary (about one game in thirteen has six or more) and eight left, so only one signed. Also missed: 24% of disputes settled by agreement (a quarter), 29 headlines, eight of them those provinces, and the restored United States at 25%. |
 | 1.4i, in the background | Off | January 1945, in 31 minutes | No Divided States errors. **The Axis conquered much of America.** Britain left democracy in 1937 and joined Germany in 1939; Washington's bloc, with communist France in it, went to war with them that November and lost. The peace of June 1943 ended 16 states at once, after Texas in March. In 1945 there were 19 states left, Britain held 36% of the lower 48, and Washington was fascist. Missed: that 36%, and five provinces left (three wary). |
+| 1.4j, in the background | On | January 1945, in 29 minutes | 27 states left, 13 in federations. Germany waited a winter: war in February 1940. One error of ours: Washington State took Oregon into its bloc while Oregon was at war with the bloc. Missed too: 19% of disputes settled by agreement (a quarter), and seven provinces left (three wary). |
 
 **Fixed after 1.4a**
 - The error: Mexico's decision to look to San Antonio asked for a state that no longer spoke for the border. Every such decision now asks
@@ -48,6 +49,12 @@ The agendas and the provinces wary of Confederation are now rolled plainly in Ca
 states drew differently. The AI's answers to events scheduled at the start do vary: 34 of 36 in 1.4a to 1.4g. A `seed = random` on every roll of ours was tried
 in 1.4e to 1.4g and taken out again. A hands-off game also starts from the same seed each time, so 1.4a to 1.4e are not independent of each other;
 from 1.4h on every run has its own dice.
+
+**Fixed after 1.4j:** a state at war with a bloc, or with any member of it, can no longer join it.
+
+**For a decision: Canada loses too many provinces.** From 1.4f to 1.4j 4, 4, 8, 5 and 7 left. All 20 wary ones did, as meant, and so did 10 of the 25 others.
+Standing falls by 1 a month from 50, new terms can only be asked for at 40 or more, and a vote on leaving only needs less than 40. A province that has not
+asked by the end of 1936 mostly drifts out. Letting provinces ask at 25 or more would give them a way back.
 
 **To watch:** how many provinces leave (four in 1.3a, six in 1.4a, five in 1.4b).
 
