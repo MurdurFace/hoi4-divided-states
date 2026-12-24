@@ -26,6 +26,8 @@ Japan ever declared war on the old `USA`, and which agendas the states drew with
 | 1.4r, in the background | Off | January 1945, in 29 minutes | No Divided States errors, 32 states left, 8 in federations. Six provinces were wary: five of them left by 1941 and two provinces signed. The restored United States held 27%. Seven states took a fascist or communist path, and eight were fascist in 1945. |
 | 1.4s, in the background | Off | January 1945, in 29 minutes | No Divided States errors, 27 states left, 12 in federations, 6 governments fell by force. All four wary provinces left by 1941, and Prince Edward Island as well: one over the target, the only one missed. Four signed. The Soviet Union annexed Alaska. |
 | 1.4t, in the background | On | January 1945, in 32 minutes | No Divided States errors, 25 states left, 14 in federations. Two wary provinces left and four signed. Disputes settled by agreement: 15% (a quarter), the only miss. Washington was at war with Britain and France from June 1943: Oregon had gone to war to reclaim Jefferson, and Britain came in 11 days later. |
+| 1.4u, in the background, with every DLC below | Off | January 1945, in 35 minutes | Every target, no Divided States errors. 26 states left, 12 in federations; three provinces left and four signed. The restored United States held 27%. War in Europe in July 1939. |
+| 1.4v, in the background, with only Arms Against Tyranny, No Step Back and By Blood Alone added | On | January 1945, in 31 minutes | Every target, no Divided States errors. 26 states left, 15 in federations. Two provinces left and seven signed. War in Europe on 1 September 1939. |
 
 **Fixed after 1.4a**
 - The error: Mexico's decision to look to San Antonio asked for a state that no longer spoke for the border. Every such decision now asks
@@ -90,7 +92,25 @@ Washington Accords again. The opening event's photo showed an American visitor; 
 **Read for what each DLC changes, 24 December 2026.** Both versions exist for starting tanks, ships, aircraft and their designs, transport ships, the
 company system, colonies, the Statue of Liberty and the naval headquarters. Older fighters and the new airframes share a family, so aircraft firms
 help with either. Two faults: 15 focuses and the patrons' military mission gave doctrine help through `add_tech_bonus`, which the base game never
-uses for doctrines (all players; `check_script.py` now refuses it), and Kentucky's tanks did not suit No Step Back. Not played with a newer DLC yet.
+uses for doctrines (all players; `check_script.py` now refuses it), and Kentucky's tanks did not suit No Step Back. The reading missed
+one half of the second: see below.
+
+**DLC combinations, 24 December 2026.** Ten expansions and country packs were tested: La Résistance, Battle for the Bosporus, No Step Back, By Blood Alone, Arms
+Against Tyranny, Trial of Allegiance, Götterdämmerung, Graveyard of Empires, Peace for Our Time and Thunder at Our Gates. Not owned, so not
+tested: No Compromise, No Surrender (at least 17 of the Philippines' focuses need the old United States) and To the Bitter End.
+
+- 22 short games of five weeks: none, all, each alone and all but each, which is every on and off combination of any three. Each ran about 6,000
+  of our focus rewards, spirits and decisions. No crash, and no error of ours that depends on a DLC. The same games without the mod gave the
+  base game's own errors to compare with.
+- With Arms Against Tyranny every company exists (Sikorsky only with Götterdämmerung, as in the base game), and all 49 home firms asked for
+  their event at size 2. The upgrade came with it wherever the work was not shared out.
+- Every country starts with the matching technologies in the older and the newer systems.
+- The doctrine rewards are in the saved game, with and without the DLCs.
+- Two long games, 1.4u and 1.4v in the table, reached January 1945 and met every target.
+- **Two gifts were lost without an error.** The game drops equipment that the country has not researched: Kentucky's tanks without No Step Back,
+  and Missouri's anti-aircraft guns for everybody. The technology now comes first, and `check_script.py` asks for it. All 22 short games were
+  played again afterwards, with the same result.
+- The game only sees the DLCs while Steam is running.
 
 **To watch:** how many provinces leave (four in 1.3a, six in 1.4a, five in 1.4b).
 
