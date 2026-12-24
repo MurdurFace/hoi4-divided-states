@@ -75,6 +75,8 @@ have had this too. The day now only sets a flag, and the state's next daily puls
 - A democratic Washington's AI no longer takes a war goal on a state that has joined a democracy's alliance or become its subject
   (`tools/patrons.py`, event 91). In 1.4n that led to war with Britain and France. A player in Washington can still choose it.
 - One overseas peace may still take many states at once, as in 1.4i.
+- A state or breakaway at war with another may still join an overseas alliance. In 1.4t Jefferson seems to have joined the Allies ten days
+  into Oregon's war to reclaim it, which set Washington against Britain and France. Left as it is.
 
 **To watch:** how many provinces leave (four in 1.3a, six in 1.4a, five in 1.4b).
 
