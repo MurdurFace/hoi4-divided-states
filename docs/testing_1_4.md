@@ -83,6 +83,10 @@ offer of an understanding and the steel mill with Ohio all worked, and their tex
 promised help from the United States; now it is the Post-Monroe Doctrine. With that DLC, 6 of Brazil's 171 focuses and at least 6 of Argentina's
 150 cannot be taken here, because they need the old United States.
 
+**Played as Brazil with Trial of Allegiance, to 12 January 1936:** Brazil has its own tree and our event still came. The closed focuses say
+that the United States is missing. One was called "The Baltimore Accords", after the main city of the old capital's state; now it is the
+Washington Accords again. The opening event's photo showed an American visitor; now it shows a conference.
+
 **To watch:** how many provinces leave (four in 1.3a, six in 1.4a, five in 1.4b).
 
 **With historical AI off, in the background:** a hands-off start ignores the settings file and switches the setting on. The runner plays the first two
