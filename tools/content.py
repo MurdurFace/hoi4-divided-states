@@ -8,6 +8,7 @@ Reads:
   data/history/*.toml      historical events for every state (tools/history.py)
   data/characters/*.toml   leaders, advisors and generals (tools/characters.py)
   data/machines.toml       machine politics (tools/machines.py)
+  data/companies.toml      the companies of every country (tools/companies.py)
 Writes game script and localisation through the generator's emit(), and returns a list of problems.
 
 Game script inside the data files (rewards, triggers) is written as raw script; it is checked against the
@@ -838,6 +839,8 @@ class Content:
         growth.build(self)
         import works
         works.build(self)
+        import companies
+        companies.build(self)
         import world
         world.build(self)
         import machines

@@ -43,6 +43,8 @@ def emit(rel: str, text: str | bytes, bom: bool = False) -> None:
     pending[path] = data
     if path not in written:
         written.append(path)
+    elif rel.startswith(("common/ideas/", "events/")):     # two tools with one file name: the second would silently win
+        raise SystemExit(f"{rel} is written twice")
 
 
 def write_all() -> None:
