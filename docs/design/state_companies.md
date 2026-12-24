@@ -6,7 +6,7 @@ country, start at [research/companies/us.md](../research/companies/us.md); Canad
 
 ## In short
 
-Give countries the names of their own firms, in the company slots the game already has, wherever an honest one was found. Then give each country one **home firm**, usually the
+Give every country the names of its own firms, in the company slots the game already has. The base game's companies go to their natural states. Then give each country one **home firm**, usually the
 local surprise and not the giant, that can rise once if it is given real work. Growth is measured by what the game already tracks, so there is no
 new counter and no new button. It works without any expansion.
 
@@ -71,23 +71,32 @@ states and small ones.** Four of them (Brooklyn, Norfolk, Rock Island and Spring
 Canada's nine firms are tied to the tag CAN, which in this mod is only Ottawa and the northern territories. So Ottawa still
 commands Halifax Shipyards, de Havilland and John Inglis, whose works stand in Nova Scotia and Ontario. That is worth putting right whatever
 else is done: close them to Ottawa and open them to the province that has the works. The base game's Canadian focuses name some of them, so
-those need checking first.
+those need checking first. By place: Kingston Shipbuilding, de Havilland, Canadian Car and Foundry, Inglis, Small Arms Limited and the Polymer
+concern go to Ontario; Vickers-Armstrong, Fairchild, Handley Page, Canadian Pacific and the Montreal Laboratory to Quebec; Halifax Shipyard to Nova
+Scotia. Handley Page was a British firm with no home here, so Quebec is a judgement. Ottawa gets names of its own.
 
 ## 2. The proposal
 
 ### Step one: names
 
-A generic company takes the name of a real firm in that country, where the research found one. The numbers stay as they are.
+Every company slot gets a name that belongs to its country, chosen in this order (decided by the user):
 
-**That is not every slot.** Counting eight roles (tank, ships, aircraft, motorised, infantry weapons, artillery, industry, electronics) in 63 countries,
-and leaving out government yards and the home firms of step two, 124 of 504 have a real name: about two a country. Ships and industry are well
-covered; tanks, electronics and infantry weapons are not. Puerto Rico, Prince Edward Island and the Navajo nation have none and rely on their home firm.
+1. **The base game's companies** go to their natural state or province, with the modest buff of section 5.
+2. **The real firms found in the research,** for the other slots.
+3. **A real firm from later history,** or now and then an earlier one, where 1936 has nothing suitable: Hewlett-Packard, Hornady, McDonnell, Polaris.
+4. **An invented name that suits the place** where there is nothing real: *Penobscot Tractor and Log Hauler Works*, *Astilleros de la Bahía de San Juan*.
+
+The whole list is in [research/companies/names.md](../research/companies/names.md): eight fields for 67 countries, 536 slots. 22 come from the base game,
+123 from the research, 106 are other real firms (35 of them later and 15 gone by 1936), and **285 are invented**. Small and rural countries lean on
+invented names most, above all for tanks, artillery and infantry weapons.
 
 - **With the expansion** this needs only text. The game looks for a country's own name before the plain one. It does this itself for Slovakia, whose
-  generic escort ship manufacturer is called *Prístav Bratislava*. One line each: `ARK_generic_motorized_mechanized_organization: "Ward Body Works"`.
+  generic escort ship manufacturer is called *Prístav Bratislava*. One line each: `ARK_generic_motorized_mechanized_organization: "Climber Motor Car Company"`.
 - **Without it** each named firm is a small idea with the generic one's numbers. The generic one then hides itself, because the game already withholds
   it from a country that has its own firm of that kind. The generator writes both from one table.
-- **Where no honest firm was found** the game's own label stays. "Artillery Company" is better than an invented name.
+- **An invented firm is never passed off as history.** The data marks where each name comes from. A real firm's description says what it made; an invented
+  one's speaks only of the place. A later firm's says that it came early in this world.
+- **The four aircraft slots without the expansion** (light, medium, heavy, naval) share one name, told apart by department.
 - **Government yards and arsenals are left out.** They are installations, with their own upkeep and rules.
 - Each firm's description says in two or three sentences what it really made in 1936. If its history is ugly, it says that too.
 
@@ -188,9 +197,9 @@ unchanged would barely be noticed. The proposal, with figures **to tune**:
 
 | Piece | Amount |
 | --- | --- |
-| `data/companies.toml` | One table entry per firm: country, name, town, region, field, description. About 190: 124 named slots and 63 home firms |
+| `data/companies.toml` | One table entry per firm: country, name, town, region, field, description. About 600: 536 named slots and 63 home firms. Each says whether it is real, later or invented |
 | `tools/companies.py` | Writes the ideas, organisations, names, event and checks, like the other generators |
-| Names (step one) | Text for the expansion, about 125 small ideas without it |
+| Names (step one) | Text for the expansion, about 700 small ideas without it, since aircraft needs four each. All generated |
 | Home firms (step two) | 63: one trait, one improved twin and three or four sentences of event text each |
 | Base game companies | 16 American and nine Canadian: opened to the state that has the works, with the small buff |
 | Pictures | None needed. The game's generic company pictures and its own for the famous firms |
@@ -199,7 +208,7 @@ unchanged would barely be noticed. The proposal, with figures **to tune**:
 
 Step one is the smaller half and carries most of the flavour. Step two needs the event writing and the balance run.
 
-**To test first, before writing 190 entries:** the country's own name for a generic organisation; one idea hiding its generic twin; the swap; and
+**To test first, before writing 600 entries:** the country's own name for a generic organisation; one idea hiding its generic twin; the swap; and
 whether the game's growth signal fires for a firm the AI runs.
 
 ## 7. Left out on purpose
@@ -207,8 +216,8 @@ whether the game's growth signal fires for a firm the AI runs.
 - **A contracts screen,** with bids, budgets or a favour meter. More clicks, and an arbitrary counter.
 - **Firms that change hands** when a state is conquered or federates. The game fixes at the start which countries may ever hold a firm. It can be
   done, as for Brazil's invited companies, but not simply.
-- **Breakaway nations.** The research lists which firms stand in regions that can break away, so they can be named in a later pass. Until then those nations
-  keep the generic labels. John Inglis (Toronto), MacDonald Brothers (Winnipeg) and Atagi Boatworks (Vancouver) are the ones worth having.
+- **Breakaway nations.** The research lists which firms stand in regions that can break away, so they can have lists of their own in a later pass. Until then they
+  use the names of the country they left.
 - **Firms founded later** (Ingalls at Pascagoula, 1938, for example). Not at the start. A state's own focus can bring them.
 
 ## 8. Choices for the user
@@ -219,4 +228,4 @@ whether the game's growth signal fires for a firm the AI runs.
 4. **Ottawa's nine firms.** Move them to the provinces (**recommended**), or leave them with Ottawa as a claim it can no longer enforce.
 5. **Hard histories.** Use firms with ugly records and say so (**recommended**), or prefer clean ones where there is a choice.
 6. **The Navajo nation.** Name the sawmill as its home firm, saying plainly that the Indian Service ran it in 1936 and making the nation's own control
-   of it the event (**recommended**), or leave the generic labels.
+   of it the event (**recommended**), or have no home firm there.

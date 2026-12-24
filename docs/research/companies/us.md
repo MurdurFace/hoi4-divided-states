@@ -11,6 +11,7 @@ United States and its territories and 41 in Canada and Newfoundland.
 | [us_midwest.md](us_midwest.md) | Ohio to the Dakotas and Kansas, with Missouri |
 | [us_west.md](us_west.md) | The mountain and Pacific states, the Navajo nation, Alaska, Hawaii and Puerto Rico |
 | [ca.md](ca.md) | The provinces and Newfoundland |
+| [names.md](names.md) | A company name for every slot in every country, including later and invented ones, each marked |
 
 ## The labels
 
