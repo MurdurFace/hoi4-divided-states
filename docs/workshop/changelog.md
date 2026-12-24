@@ -2,6 +2,11 @@
 
 Paste the newest entry into the Workshop change notes box when uploading.
 
+## 1.4.1 - text in other languages
+
+- If your game is not in English, you now see the mod's text in English. You used to see countries without names and codes in place of words. Sorry about that.
+- Nothing else has changed, and games you have running can go on.
+
 ## 1.4.0 - the rest of the world
 
 Finish a game you have running before you update.
