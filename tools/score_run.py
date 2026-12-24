@@ -280,7 +280,7 @@ def judge(r: Run) -> list[tuple[str, str, bool | None, str]]:
             for how in ("wary", "left", "signed", "returned")}
     early = r.folder / "first_week.log"   # a background run starts twice, and the provinces are rolled for in the first
     if early.exists():
-        done["wary"] = re.findall(r"confederation (\w+) wary", early.read_text(errors="replace"))
+        done["wary"] += re.findall(r"confederation (\w+) wary", early.read_text(errors="replace"))
     told = "; ".join(f"{how}: {', '.join(v) or 'none'}" for how, v in done.items())
     ready = bool(provinces) and from_start and r.reached(D(1941, 1, 1)) and r.has_log
     add("Two to four provinces leave Confederation by 1941", "most", ready, 2 <= len({x[:3] for x in done["left"]}) <= 4, told)
