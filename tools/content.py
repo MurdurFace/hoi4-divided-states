@@ -104,7 +104,7 @@ SCRIPT_WORDS = {
     "add_idea", "target", "modifier", "factor", "base", "add", "tooltip", "text", "free_building_slots",
     "random_owned_controlled_state", "every_owned_state", "random_owned_state", "every_country", "any_country",
     "any_owned_state", "has_government", "count", "is_capital", "always", "date", "has_completed_focus",
-    "long_name", "trigger", "resource", "state", "ai_chance", "custom_effect_tooltip", "effect_tooltip",
+    "long_name", "trigger", "resource", "focus", "state", "ai_chance", "custom_effect_tooltip", "effect_tooltip",
     "hidden_effect", "has_country_flag", "set_country_flag", "infrastructure",
     "democratic", "neutrality", "fascism", "communism",   # popularity comparisons, e.g. democratic > 0.25
     # event structure, and parameters of strength_ratio, add_timed_idea and declare_war_on
@@ -585,11 +585,13 @@ class Content:
         if not shared_files:
             self.errors.append("data/focus: no shared tree")
             return
-        sbyid, sexcl, home = {}, {}, {}   # home: focus id -> the shared file it is in
+        import random_ai
+        sbyid, sexcl, home, paths = {}, {}, {}, set()   # home: focus id -> the shared file it is in
         for stem, data in shared_files:
             where = f"data/focus/{stem}.toml"
             for fid in {f["id"] for f in data["focus"]} & set(sbyid):
                 self.errors.append(f"{where}: {fid} is also in another shared tree")
+            paths |= random_ai.loosen_paths(data["focus"])   # the political paths, for the game's historical AI setting
             sbyid |= {f["id"]: f for f in data["focus"]}
             sexcl |= self.check_focuses(where, data["focus"], {f["id"]: f for f in data["focus"]})
             home |= {f["id"]: stem for f in data["focus"]}
@@ -693,6 +695,8 @@ class Content:
             never = {fid for fid in kept if not self.branch_visible(sbyid[fid].get("allow_branch", ""), tag, self.traits(tag),
                                                                     self.blocs["nations"].get(tag, {}), leaders)}
             unseen = self.gone(kept, never | hidden, sbyid)    # also those whose branch never opens for this country
+            if not random_ai.loosen_paths(own) and not (paths and paths <= set(visible)) and tag != "FED":
+                self.errors.append(f"{swhere}: no path roots found for the random AI (tools/random_ai.py)")
             for f in own:
                 every, some = f.get("requires", []), f.get("requires_any", [])
                 for p in every + some:
@@ -851,6 +855,8 @@ class Content:
         agendas.build(self)
         import headlines
         headlines.build(self)
+        import random_ai
+        random_ai.build(self)
         self.build_events()
         import pacific
         pacific.build(self)          # after the events and spirits it checks against
