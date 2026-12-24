@@ -1,6 +1,7 @@
 # Conventions for hand-written content
 
-These keep one state's content from breaking another's, and keep multiplayer in sync.
+These keep one state's content from breaking another's, and keep multiplayer in sync. What the game itself does and does not do is in
+[modding_notes.md](modding_notes.md).
 
 - **One file per state per kind of content.** For example `mod/common/national_focus/dsa_TEX.txt`, `mod/events/dsa_TEX.txt`.
 - **Prefix everything with `dsa_` or the tag.** File names, focus IDs (`TEX_...`), event namespaces (`dsa_tex`), idea names, flags and variables.

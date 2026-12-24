@@ -112,6 +112,9 @@ Other tools: `import_flags.py` and `import_portraits.py` fetch public-domain ima
 ## Multiplayer and releases
 
 Every player needs identical files, so play from the Steam Workshop release, not from a working copy.
+Making a mod of your own? [docs/modding_notes.md](docs/modding_notes.md) has what we learned about the game: dice that never change,
+AI weights, effects that fail without a word, DLCs and testing without playing.
+
 To publish a release, follow [docs/workshop/releasing.md](docs/workshop/releasing.md): `python tools/release.py`
 regenerates the mod, runs every check and confirms the version, change notes and Workshop ID are ready. Page text
 and change notes are in `docs/workshop/`.
