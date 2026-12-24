@@ -16,7 +16,6 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import canada
-import dice
 import content  # noqa: E402
 import forces  # noqa: E402
 import guard  # noqa: E402
@@ -40,8 +39,6 @@ def emit(rel: str, text: str | bytes, bom: bool = False) -> None:
     # The game requires a byte-order mark on localisation files and rejects it in some script folders
     # (common/ideas fails to load with one), so the rule is decided here by file type, not by the caller.
     bom = path.suffix == ".yml"
-    if path.suffix == ".txt" and isinstance(text, str):
-        text = dice.shake(text)
     data = text if isinstance(text, bytes) else ((BOM if bom else "") + text).encode("utf-8")
     pending[path] = data
     if path not in written:

@@ -73,21 +73,6 @@ on_actions = {
 				limit = { dsa_ca_founding_province = yes }
 				set_variable = { dsa_ca_standing = 50 }
 			}
-			# Which provinces, played by the AI, mean to leave this time: three or four of nine on average, and different ones each game.
-			# In the 1.2a run every one of them asked for terms until Ottawa signed, and none left.
-			QUE = { random_list = { seed = random 55 = { set_country_flag = dsa_ca_wary } 45 = { } } }
-			ABA = { random_list = { seed = random 55 = { set_country_flag = dsa_ca_wary } 45 = { } } }
-			NVS = { random_list = { seed = random 45 = { set_country_flag = dsa_ca_wary } 55 = { } } }
-			BCL = { random_list = { seed = random 45 = { set_country_flag = dsa_ca_wary } 55 = { } } }
-			SKW = { random_list = { seed = random 35 = { set_country_flag = dsa_ca_wary } 65 = { } } }
-			ONT = { random_list = { seed = random 35 = { set_country_flag = dsa_ca_wary } 65 = { } } }
-			MNB = { random_list = { seed = random 25 = { set_country_flag = dsa_ca_wary } 75 = { } } }
-			NBR = { random_list = { seed = random 25 = { set_country_flag = dsa_ca_wary } 75 = { } } }
-			PEI = { random_list = { seed = random 25 = { set_country_flag = dsa_ca_wary } 75 = { } } }
-			every_country = {
-				limit = { dsa_ca_founding_province = yes has_country_flag = dsa_ca_wary }
-				log = "DSA-LOG [GetDateText] confederation [THIS.GetTag] wary"
-			}
 			if = { limit = { country_exists = ENG } ENG = { country_event = { id = dsa_europe.1 days = 6 } } }
 			if = { limit = { country_exists = FRA } FRA = { country_event = { id = dsa_europe.10 days = 8 } } }
 			if = { limit = { country_exists = GER } GER = { country_event = { id = dsa_europe.20 days = 9 } } }
@@ -222,10 +207,11 @@ on_actions = {
 			# The council was never going to last.
 			if = {
 				limit = { has_government = fascism has_country_flag = dsa_bcl_the_twelve NOT = { has_country_flag = dsa_bcl_twelve_split } has_stability < 0.25 }
-				random_list = { seed = random 10 = {
+				random = {
+					chance = 10
 					set_country_flag = dsa_bcl_twelve_split
 					country_event = { id = dsa_bcl.40 days = 5 }
-				} 90 = { } }
+				}
 			}
 			if = {
 				limit = { country_exists = WSH NOT = { has_war_with = WSH } }
@@ -456,7 +442,7 @@ on_actions = {
 					NOT = { has_country_flag = dsa_canal_protected }
 					NOT = { has_country_flag = dsa_canal_coveted }
 				}
-				random_list = { seed = random
+				random_list = {
 					10 = {
 						random_other_country = {
 							limit = {
@@ -642,7 +628,7 @@ on_actions = {
 						date > 1942.1.1
 					}
 				}
-				random_list = { seed = random
+				random_list = {
 					10 = {
 						modifier = { factor = 2 HOL = { has_capitulated = yes } }
 						modifier = { factor = 1.5 FRA = { has_capitulated = yes } }
@@ -677,7 +663,7 @@ on_actions = {
 					NOT = { has_idea = dsa_phi_constabulary_spirit }
 					has_war = no
 				}
-				random_list = { seed = random 20 = { set_country_flag = { flag = dsa_phi_commission_sits value = 1 days = 60 } country_event = { id = dsa_pacific.26 days = 5 } } 80 = { } }
+				random = { chance = 20 set_country_flag = { flag = dsa_phi_commission_sits value = 1 days = 60 } country_event = { id = dsa_pacific.26 days = 5 } }
 			}
 			if = {
 				limit = { has_country_flag = dsa_tokyo_treaty OR = { has_war_with = JAP NOT = { country_exists = JAP } } }
@@ -757,10 +743,11 @@ on_actions = {
 				clamp_variable = { var = dsa_title_metis min = 0 max = 60 }
 				if = {
 					limit = { check_variable = { dsa_title_metis > 24 } date > 1936.3.1 NOT = { has_country_flag = dsa_title_metis_waiting } }
-					random_list = { seed = random 10 = {
+					random = {
+						chance = 10
 						set_country_flag = { flag = dsa_title_metis_waiting value = 1 days = 60 }
 						dsa_title_demand_metis = yes
-					} 90 = { } }
+					}
 				}
 			}
 			}
@@ -773,10 +760,11 @@ on_actions = {
 				clamp_variable = { var = dsa_title_treaty min = 0 max = 60 }
 				if = {
 					limit = { check_variable = { dsa_title_treaty > 24 } date > 1936.3.1 NOT = { has_country_flag = dsa_title_treaty_waiting } }
-					random_list = { seed = random 10 = {
+					random = {
+						chance = 10
 						set_country_flag = { flag = dsa_title_treaty_waiting value = 1 days = 60 }
 						dsa_title_demand_treaty = yes
-					} 90 = { } }
+					}
 				}
 			}
 			if = {
