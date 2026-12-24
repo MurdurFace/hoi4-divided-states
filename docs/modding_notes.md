@@ -158,6 +158,9 @@ were an option's result.
 **A government needs some support to last.** Tested: `set_politics` to an ideology with 4% support was undone within a month, back to the party with the
 most. With 29% it held for as long as we watched, two months. Give the new party `add_popularity` in the same effect.
 
+**A custom decision cost needs three texts.** Seen: a decision with `custom_cost_text = my_cost` shows the bare key `my_cost_blocked` to anyone who cannot
+pay. Write `my_cost`, `my_cost_blocked` and `my_cost_tooltip`, and keep the first two short: they sit on top of the decision's name.
+
 **Text in one language only is missing in the others.** Tested: with the game in French, our English-only mod had countries with no name at all and a leader
 called `dsa_nyk_herbert_lehman`. The game does not fall back to English. Copy your files for every language, with the folder, the file name's ending
 and the first line changed (`l_french:`). [languages.py](../tools/languages.py) does it at each build.

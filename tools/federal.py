@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import tomllib
 
-from common import DATA, ROOT
+from common import DATA, ROOT, cost_words
 from headlines import by_consent
 
 FED = "FED"
@@ -287,7 +287,7 @@ def build(c, union_states: list[int]) -> None:
               f' {rec}: "Recognize the Provisional Government"',
               f' {rec}_desc: "Send an envoy to Washington and recognize the caretaker government as the lawful successor to the Union. '
               f'A state that rejected it, or defied its award, pays twice as much to change its mind, and must wait a year after defying it."',
-              f' {rec}_cost: "£pol_power {s["recognise_cost"]} (or {2 * s["recognise_cost"]} after rejecting it)"']
+              *cost_words(f"{rec}_cost", s["recognise_cost"], 2 * s["recognise_cost"], "for a state that has rejected Washington")]
 
     # Events: the Compact invitation, and news of the proclamation.
     ev = [f"add_namespace = {p}_compact\n",

@@ -253,6 +253,11 @@ def main() -> None:
     check_portraits()
     check_shared_standard()
     loc_keys = check_localisation()
+    for f in (MOD / "common" / "decisions").glob("*.txt"):   # a missing one shows as a bare key
+        for key in set(re.findall(r"custom_cost_text = (\w+)", f.read_text(encoding="utf-8-sig"))):
+            for k in (key, key + "_blocked", key + "_tooltip"):
+                if k not in loc_keys:
+                    err(f"{f.relative_to(ROOT)}: no text for {k}")
     check_requirements(loc_keys)
     check_nations(loc_keys)
     if errors:
