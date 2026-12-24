@@ -155,6 +155,9 @@ were an option's result.
 
 **Many base game icons carry a flag or an emblem.** Look at the picture and not at the name before you borrow one.
 
+**A government needs some support to last.** Tested: `set_politics` to an ideology with 4% support was undone within a month, back to the party with the
+most. With 29% it held for as long as we watched, two months. Give the new party `add_popularity` in the same effect.
+
 **Text in one language only is missing in the others.** Tested: with the game in French, our English-only mod had countries with no name at all and a leader
 called `dsa_nyk_herbert_lehman`. The game does not fall back to English. Copy your files for every language, with the folder, the file name's ending
 and the first line changed (`l_french:`). [languages.py](../tools/languages.py) does it at each build.
