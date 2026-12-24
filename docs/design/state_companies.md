@@ -1,6 +1,6 @@
 # Local companies
 
-Status: **built, not yet run in the game.** For a release after 1.2.1. What was built, and where it differs from the plan below, is in [section 9](#9-as-built). The 246 firms, with sources and the best one for each
+Status: **built, and tested in the game without the expansion.** For a release after 1.2.1. What was built, and where it differs from the plan below, is in [section 9](#9-as-built). The 246 firms, with sources and the best one for each
 country, start at [research/companies/us.md](../research/companies/us.md); Canada is in [ca.md](../research/companies/ca.md). Base game facts were read from the files of version 1.20 on
 23 December 2026. Anything marked **to test** has not been tried in the game.
 
@@ -235,7 +235,7 @@ Choices 3, 5 and 6 were never answered. The build follows the recommendation in 
 
 ## 9. As built
 
-`data/companies.toml` holds every firm, and `tools/companies.py` writes both systems from it. The generator and both checks pass. **Nothing has been seen in the game yet.**
+`data/companies.toml` holds every firm, and `tools/companies.py` writes both systems from it. The generator and both checks pass. What a first run in the game showed is at the end of this section.
 
 | Piece | Built |
 | --- | --- |
@@ -258,12 +258,23 @@ Choices 3, 5 and 6 were never answered. The build follows the recommendation in 
 - **A dockyard** is only built where the firm's region is on the coast. Elsewhere a shipbuilder's works is a military factory.
 - **A famous firm whose works stand in a region that can break away** is also open to the new country. The old one does not lose it.
 
-**To see in the game, without the expansion**
+**Seen in the game, without the expansion**
 
-1. The names stand in the company lists, and the plain *Armor Company* and its like are gone.
-2. A home firm hired for a year, in a country with enough military factories, brings its event, and each choice does what it says.
-3. The better version takes the place of the first, hired or not.
-4. `error.log` has nothing new.
-5. An observer run: how many home firms rise, when, and how many factories they add.
+- One local firm in a field is enough to hide the game's plain one. This was read by script for eleven countries. The lists themselves have not been looked at.
+- With 49 home firms hired by script and the year cut to 60 days, all 49 had their event, and all three answers were used. The better version took the first one's place, the works
+  was a dockyard on the coast and an arms factory elsewhere, and sharing the work left the firm as it was.
+- Countries that had not hired their firm had no event.
+- The first run found the two spirits of the event missing, because two tools wrote the same file. That is mended, and both the generator and `check_script.py` now catch it.
+- `error.log` names nothing of ours.
+
+**What the AI does with them**, in one hands-off run to March 1938 with nothing hired by script and the full year to wait:
+
+- It hires them, slowly. 26 countries had a firm by January 1937 and 54 by March 1938, with 105 firms between them. 43 of those were home firms, its usual first choice.
+- Six home firms had their event: Arizona and North Dakota in September 1937, Puerto Rico in November, New York and Nebraska in December, and the Navajo Nation in March 1938.
+  Few others could yet meet the second condition.
+- That condition is three military factories, or three dockyards, or a war. In March 1938, 48 of the 67 countries had no military factory at all, and ten had three of either.
+  So the event is a thing of the later game for most. **Whether that is too late is an open question** for a longer run.
+
+**Still to look at by hand:** the company lists, and the better version offered when the first had already been let go.
 
 **With the expansion** the names of the generic organisations, the copied trees and the gold trait all need someone who owns it.
