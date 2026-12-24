@@ -13,6 +13,7 @@ Japan ever declared war on the old `USA`, and which agendas the states drew with
 | 1.4e, in the background | Off | January 1945, in 33 minutes | No Divided States errors, 46 countries took a path. Missed: 34 states left (15 to 32), 25 headlines (10 to 24), and five provinces left (2 to 4), but six of nine were set to be wary, against three or four on average. |
 | 1.4f, in the background | Off | January 1945, in 29 minutes | Every target, no Divided States errors. 32 states left, 8 in federations, 47 countries took a path. Four provinces were wary and four left. The agendas were the same as in 1.4e. |
 | 1.4g, in the background | On | January 1945, in 30 minutes | Every target, no Divided States errors. 26 states left, 15 in federations. Germany waited a winter: war in March 1940. Four provinces were wary and four left. |
+| 1.4h, in the background | Off | January 1945, in 31 minutes | The first run with its own dice. No Divided States errors, 25 states left, 13 in federations. Six provinces were wary (about one game in thirteen has six or more) and eight left, so only one signed. Also missed: 24% of disputes settled by agreement (a quarter), 29 headlines, eight of them those provinces, and the restored United States at 25%. |
 
 **Fixed after 1.4a**
 - The error: Mexico's decision to look to San Antonio asked for a state that no longer spoke for the border. Every such decision now asks
