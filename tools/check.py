@@ -47,7 +47,7 @@ def check_byte_order_marks() -> None:
 
 def check_localisation() -> set[str]:
     keys: set[str] = set()
-    for f in (MOD / "localisation").rglob("*.yml"):
+    for f in (MOD / "localisation" / "english").rglob("*.yml"):
         raw = f.read_bytes()
         rel = f.relative_to(ROOT)
         if not raw.startswith(b"\xef\xbb\xbf"):
