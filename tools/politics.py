@@ -108,7 +108,7 @@ def build(c) -> None:
     ev = [f"add_namespace = {ns}\n"]
 
     # ------------------------------------------------------------ elections ----
-    # .1 general election, .2 primary. The winner is drawn first by hidden events .3 and .4 and kept in a flag for
+    # .1 general election, .2 primary. The winner is drawn first by hidden events .5 and .6 and kept in a flag for
     # the options: the game picks an event's valid options before its immediate block runs, so drawing it there left
     # no valid option (28 "No valid option for event" errors and no elections in the tenth observer run).
     def weights() -> str:
@@ -137,12 +137,18 @@ def build(c) -> None:
         ev.append("\n".join(["country_event = {", f"\tid = {ns}.{eid}", f"\ttitle = {ns}.{eid}.t", descs,
                              "\tpicture = GFX_report_event_generic_rally", "\tis_triggered_only = yes",
                              *opts, "}\n"]))
+        # The scheduled event only says that the day has come. An event scheduled from on_startup rolls the same dice in every new game
+        # (tools/random_ai.py), so for as long as .3 and .4 drew the winner the same governors won each time. The state's next daily
+        # pulse sends .5 or .6, which draws it.
         ev.append("\n".join(["country_event = {", f"\tid = {ns}.{eid + 2}", "\thidden = yes", "\tis_triggered_only = yes",
+                             f"\timmediate = {{ set_country_flag = {p}_{kind}_election_due }}",
+                             "\toption = {", f"\t\tname = {ns}.{eid + 2}.a", "\t}", "}\n"]))
+        ev.append("\n".join(["country_event = {", f"\tid = {ns}.{eid + 4}", "\thidden = yes", "\tis_triggered_only = yes",
                              "\ttrigger = { has_elections = yes }",
                              "\timmediate = {",
                              *[f"\t\tclr_country_flag = {p}_won_{i}" for i in IDEOLOGIES], weights(),
                              f"\t\tcountry_event = {{ id = {ns}.{eid} }}", "\t}",
-                             "\toption = {", f"\t\tname = {ns}.{eid + 2}.a", "\t}", "}\n"]))
+                             "\toption = {", f"\t\tname = {ns}.{eid + 4}.a", "\t}", "}\n"]))
     loc += [f' {ns}.1.t: "Election Day in [ROOT.GetName]"',
             f' {ns}.1.d_democratic: "The polls have closed and the count is in: the voters have chosen one of the old parties to govern [ROOT.GetNameDef], under the constitution as it stands."',
             f' {ns}.1.d_neutrality: "The polls have closed and the count is in: the voters have turned to a strong governor who promises order, relief and an end to talk. The parties of the old Union have lost the statehouse."',
@@ -166,9 +172,12 @@ def build(c) -> None:
             f' {ns}.2.communism: "The insurgents take the statehouse."',
             f' {ns}.2.postpone: "Postpone the primary. The emergency is not over."']
 
-    startup = []
+    startup, daily = [], []
     for tag, dates in elections.items():
-        eid = 4 if tag in primaries else 3
+        eid, kind = (4, "primary") if tag in primaries else (3, "general")
+        due = f"{p}_{kind}_election_due"
+        daily.append(f"\ton_daily_{tag} = {{\n\t\teffect = {{\n\t\t\tif = {{ limit = {{ has_country_flag = {due} }} "
+                     f"clr_country_flag = {due} country_event = {{ id = {ns}.{eid + 2} }} }}\n\t\t}}\n\t}}\n")
         sched = " ".join(f"country_event = {{ id = {ns}.{eid} days = {(day(d) - START).days} }}" for d in dates)
         startup.append(f"\t\t\tif = {{ limit = {{ country_exists = {tag} }} {tag} = {{ {sched} }} }}")
 
@@ -321,9 +330,10 @@ def build(c) -> None:
     text = "\n".join(ev)
     c.emit(f"events/{ns}.txt", text)
     c.check_script(text, "tools/politics.py events")
-    c.known_events.update(f"{ns}.{k}" for k in (1, 2, 3, 4, 11, 20))
+    c.known_events.update(f"{ns}.{k}" for k in (1, 2, 3, 4, 5, 6, 11, 20))
     c.emit(f"common/on_actions/{p}_politics.txt",
            "on_actions = {\n"
            "\ton_startup = {\n\t\teffect = {\n" + "\n".join(startup) + "\n\t\t}\n\t}\n"
            "\ton_monthly = {\n\t\teffect = {\n" + "\n".join(monthly) + "\n\t\t}\n\t}\n"
+           + "".join(daily) +
            "}\n")

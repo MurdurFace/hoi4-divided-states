@@ -81,7 +81,7 @@ def build(c) -> None:
             f"if = {{ limit = {{ has_elections = no }} {keep} }} "
             "add_popularity = { ideology = communism popularity = 0.10 } add_popularity = { ideology = democratic popularity = 0.05 } "
             f"{move('industrial_unions', 5)} {p}_movements_update_drift = yes "
-            f"country_event = {{ id = {p}_politics.3 days = {s['election_days']} }} "
+            f"country_event = {{ id = {p}_politics.5 days = {s['election_days']} }} "
             f"{log('strike government falls in [ROOT.GetTag]')}")
     settle = (f"{end} {move('industrial_unions', 10)} {move('communist_left', -10)} {move('business_federation', -10)} "
               f"add_popularity = {{ ideology = democratic popularity = 0.03 }} {p}_movements_update_drift = yes")
