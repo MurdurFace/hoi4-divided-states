@@ -203,6 +203,12 @@ def alive_past_1938(r: Run) -> set[str]:
             and not (t in r.dead() and r.dead()[t] < D(1939, 1, 1))}
 
 
+def path_roots() -> dict[str, str]:
+    """The root of each political path, and the government it suits."""
+    import random_ai
+    return {f["id"]: gov for path in sorted(DATA.glob("focus/*.toml")) for f, gov in random_ai.path_roots(tomllib.loads(path.read_text())["focus"])}
+
+
 def judge(r: Run) -> list[tuple[str, str, bool | None, str]]:
     """(target, how many runs it is asked of, did this run meet it, detail)"""
     out = []
@@ -294,6 +300,14 @@ def judge(r: Run) -> list[tuple[str, str, bool | None, str]]:
         f"{len(news)}: " + ", ".join(f"{k} {n}" for k, n in kinds.most_common()) if news else "none logged")
     twice = [f"{k} {t} x{n}" for (k, t), n in Counter(x for x in news if x[0] not in ("takeover", "bloc_war")).items() if n > 1]
     add("No headline is printed twice", "all", bool(news), not twice, ", ".join(twice) or "none")
+    # The four political paths, which a fault in their weights can close without another sign (run 1.4b).
+    roots = path_roots()
+    took = {}
+    for row in r.states:
+        if row["current_focus"] in roots:
+            took.setdefault(row["tag"], roots[row["current_focus"]])
+    add("At least thirty countries take a political path by 1939", "all", from_start and r.reached(D(1939, 1, 1)), len(took) >= 30,
+        f"{len(took)}: " + ", ".join(f"{k} {n}" for k, n in Counter(took.values()).most_common()))
     # The world (docs/design/world.md section 6).
     foes = {}
     for x in r.powers:
