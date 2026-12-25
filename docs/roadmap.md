@@ -195,7 +195,7 @@ map files, and two mods that change the same file cannot both load.
 | **1.3** | Local companies | Eight companies of its own for every state and province, and one home firm each that can rise ([design/state_companies.md](design/state_companies.md)). **Released on 23 December 2026**; the run is in [testing_1_3.md](testing_1_3.md) |
 | **1.4** | The World Without America: the rest | Britain, France, Germany, the Soviet Union, Mexico's AI and Latin America; historical or random AI, Washington's recognition campaign and a three-sided war in Mexico. **Released on 24 December 2026**; the runs are in [testing_1_4.md](testing_1_4.md) |
 | **1.5** | Alaska, Hawaii and the Pacific islands | Built and tested: Hawaii ([design/HAW_tree.md](design/HAW_tree.md)), Alaska ([design/ALK_tree.md](design/ALK_tree.md)), Guam and Samoa |
-| **1.6** | The other half of the map | Focuses for the 23 states still on the shared tree; the real officers of 1936 |
+| **1.6** | The other half of the map | Focuses for the 23 states still on the shared tree; the real officers of 1936; news, cables and orders in the style of the time |
 | **1.7** | New breakaways | Superior, Franklin, Lincoln and Chicago; federations that can split, and that choose what they are for |
 | **1.8** | The long game | Something to do after 1945: a contest over who is the Union's heir, the end of the war economy, late focuses. Built on the branch `dev/long-game`, moved here from 1.3 on 23 December 2026 |
 | **2.0** | The Caribbean | Puerto Rico, Cuba, Hispaniola and the Canal |
@@ -259,6 +259,10 @@ description and change note when it ships. Still wanted: readers from Hawaii.
 **1.6, by region.** Twenty-three trees would be slow to build, and many of these states are absorbed early. So the plan is about
 four regional branches on the shared tree (New England, the Plains, the Mountain West and the Deep South), and trees of their own
 for the strongest few, such as Connecticut, Maryland and Florida.
+
+**1.6, texts that read like papers of the 1930s.** New texts follow [writing_standard.md](writing_standard.md) from the start. Of the
+old ones, World News is rewritten first, then the events between governments and those about troops. Most focuses and spirits stay
+plain narration and are only trimmed where a closing line adds nothing.
 
 **1.6, the officers of 1936.** Find the people who really commanded the units and posts we start with, and give each a short, true
 service note. The Guard's senior officer in each state comes first, then the commanders of regiments already in the mod, then Regular
