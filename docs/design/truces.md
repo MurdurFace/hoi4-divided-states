@@ -38,5 +38,14 @@ For every state, Washington, every province and every breakaway:
    not blamed, and neither is the side that was already fighting.
 3. **A truce kept** brings 2% stability and 15 political power, at most once in 180 days, and goodwill on both sides.
 
+The first full games found three gaps, closed on 25 December 2026:
+
+- **Blame.** A country joined the war if it was not yet fighting an ally of the other side. The first rule blamed eight states when
+  Germany joined Virginia's war against them (run 1.5k).
+- **New allies.** The list of refused allies is renewed the hour anyone joins a faction, not only weekly. A new member's call ended
+  five months of refusals by Missouri (run 1.5k).
+- **New leagues.** A country also refuses whoever is at war with its truce partners, ally or not. New York had truces with 45
+  countries, joined Romania's league against them, and was at war at once (run 1.5j).
+
 The charge itself is a define, which the game reads once for the whole world. It is now 10 instead of 200. The great powers'
 AI does not weigh it either, so what changes for them is what they pay, not what they decide.

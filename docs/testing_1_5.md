@@ -26,6 +26,9 @@ scored as in [testing_1_4.md](testing_1_4.md). What to look at is in [design/HAW
 | 1.5g, historical AI on | January 1945, complete | No errors of ours. One target missed: 42 states left. Washington never proclaimed the Union and ended with 26 legitimacy. One truce was broken in America in nine years |
 | 1.5h, historical AI off | January 1945, complete | First with the truce rules. No errors of ours. One target missed: 37 states left. The states noted 1,746 truces, kept 1,380 and broke one, in 1938; 55 times a state refused its allies' calls. Washington turned communist in March 1936 and restored the Union in April 1940, but only two states would enter it. Nine federated |
 | 1.5i, historical AI on | January 1945, complete | No errors of ours, and every target met: 29 states left, ten of them gone into a Union restored in September 1938 and eleven federated. One truce broken |
+| 1.5j, historical AI off | January 1945, complete | First with federations in wartime. No errors of ours. One target missed: Delaware and North Dakota were lost by 1938. 21 states left, 14 of them gone into a Union restored in December 1937 and 15 federated. Truces broke in bursts in 1941 and 1942, some of them blamed on the wrong side: see design/truces.md |
+| 1.5k, historical AI on | January 1945, complete | No errors of ours. One target missed: 6 of 26 disputes settled by agreement. 32 states left. Washington restored the Union in June 1939, was fascist from June 1940 to February 1941, and only three states entered it |
+| Truce rules, two harder forced games | May 1936 | A new ally's call, a third league at war with a truce partner, and Germany joining an ally's war: nobody goes back to war early and nobody is blamed wrongly |
 
 ## Why more states are left
 
