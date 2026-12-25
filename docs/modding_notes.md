@@ -77,6 +77,25 @@ any political path, and nothing was logged.
 **A decision has to compete.** Seen, twice. A country whose other decisions weighed 5 to 50 almost never took ours at 1 to 3,
 even with the political power to spare. At 10 to 25 it did. If the AI ignores a decision, look at the weights around it before its triggers.
 
+Watch the other side too. At 25, one cheap decision with a small gain used up a country's political power and starved the
+dear ones that mattered at 5. Give such a decision a floor: `modifier = { factor = 0 has_political_power < 125 }`.
+
+**To keep an AI country out of an ally's war, refuse the calls, from every ally.** Tested, ten short games. This works, and can be
+taken back with the opposite value:
+
+```
+add_ai_strategy = { type = diplo_action_acceptance id = ENG target = call_allies value = -1000 }
+add_ai_strategy = { type = diplo_action_desire id = ENG target = join_allies value = -1000 }
+```
+
+Set it for each member of the faction. An ally that is called in calls its own allies at once, so refusing only the leader does
+nothing. `dont_join_wars_with` did nothing at any value, and neither did the rule `can_decline_call_to_war`. The modifier
+`ai_join_ally_desire_factor` works too, but against every war.
+
+**The AI does not weigh the charge for breaking a truce.** Tested. With `TRUCE_BREAK_COST_PP` at 200 and at 10, the same countries
+answered the same call at the same hour. The charge can put a country hundreds of points in debt. In `on_war_relation_added`
+`has_truce_with` is still true, so a mod can find the breach there and give its own answer.
+
 **`NOT` with several entries means none of them.** Read, and easy to get wrong in tools: `NOT = { tag = AAA tag = BBB }` is true for a
 country that is neither. For "not both at once", write `NOT = { AND = { ... } }`.
 

@@ -21,6 +21,8 @@ scored as in [testing_1_4.md](testing_1_4.md). What to look at is in [design/HAW
 | Forced risings, one each by the garrison, the unions and the sugar companies | May 1937 | The capital moves to Hilo when the garrison rises, and the rebels hold the islands they should. The garrison took Kauai and Maui within weeks and then stuck; the amnesty ended it by December. The sugar companies' rebels were called the Kingdom of Hawaii under the Royalists: now the Republic of Hawaii under the Big Five, seen in a fourth game |
 | 1.5d, historical AI off | January 1945, complete | No errors of ours. Every target met but one: 42 states left. Columbus annexed Washington in February 1940, and not one state entered the Union after it: only Washington can offer admission. The unions governed Hawaii, which let the harbor in October 1937, fed itself by May 1938 and stayed independent |
 | 1.5e, historical AI on | January 1945, complete | No errors of ours. Three targets missed: 40 states left, 9 governments changed by force (1 to 8), and 6 of 26 disputes settled by agreement, just under a quarter. Washington restored the Union only in July 1943, so five states entered it. The Crown governed Hawaii, then the statehood supporters from January 1941, and Hawaii rejoined the Union in August 1943 |
+| Truce rules, fourteen short forced games | May 1936 | See [design/truces.md](design/truces.md). In the last two the AI refuses the calls, a forced breach is found and punished, a truce kept is rewarded, and the state answers calls again afterwards |
+| 1.5g, historical AI on | January 1945, complete | No errors of ours. One target missed: 42 states left. Washington never proclaimed the Union and ended with 26 legitimacy. One truce was broken in America in nine years |
 
 ## Why more states are left
 
@@ -37,3 +39,14 @@ cannot admit states (1.5d), and Washington came late or not at all (1.5e; in 1.5
 Since then a Union proclaimed in Columbus can admit states. Two short forced games, to June 1936: Columbus annexes Washington, its legitimacy rises to
 80, and it asks three states at a time, Washington's old recognisers among them. At normal odds six states declined; with the answer forced to yes three
 entered, and the Restored Union went from 6 regions to 18.
+
+**The main cause, found on 24 December 2026.** Washington's campaign for recognition abroad came with 1.4.0, after the last of those eight runs. The AI
+weighed each request at 25 and a session of Congress or envoys to the states at 5, so it spent 275 to 525 political power a game abroad for one or two
+legitimacy a time.
+
+| Runs | Requests abroad | Proclaimed the Union | Offers of admission |
+| --- | --- | --- | --- |
+| 1.4p to 1.4w, eight | none | all eight, February 1938 to April 1940 | 12 to 23 |
+| 1.5a to 1.5e and 1.5g, six | 11 to 21 | four, November 1937 to July 1943 | 0, 0, 0, 6, 15, 15 |
+
+Now it asks abroad only with 125 political power in hand. Runs from 1.5h on have this and the truce rules.

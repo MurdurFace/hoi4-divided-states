@@ -24,6 +24,9 @@ Most of the ideas for Hawaii came from the_metal_waffle. Thank you.
   in charge, and either can ask a neighbor for protection.
 - Period photographs for ten people of Hawaii and for Alaska's James Wickersham.
 - **Ohio:** if you proclaim the Union restored in Columbus, or beat Washington for it, you can now invite states to join it. Each decides for itself.
+- **Truces:** breaking one now costs a state or province a year of "A Broken Word" and the other side's trust, and very little political power.
+  Keeping one to the end brings some stability. The AI keeps its truces when an ally calls it back to war.
+- **Washington** asks the states for support before it asks foreign capitals, so it restores the Union more often when the AI plays it.
 - Much of the mod's older text has been rewritten to say who is meant.
 
 ## 1.4.1 - text in other languages
