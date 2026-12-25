@@ -1,0 +1,1406 @@
+focus_tree = {
+	id = dsa_fla_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = FLA
+		}
+	}
+	default = no
+	reset_on_civilwar = no
+	initial_show_position = { focus = dsa_fla_the_legislature_comes_to_town }
+	continuous_focus_position = { x = 50 y = 2050 }
+
+	shared_focus = dsa_the_great_collapse
+	shared_focus = dsa_the_guard_answers_to_the_state
+	shared_focus = dsa_a_sovereign_state
+	shared_focus = dsa_ag_weather_the_storm
+	shared_focus = dsa_ag_keep_the_unions_forms
+	shared_focus = dsa_ag_our_rightful_borders
+	shared_focus = dsa_ag_lead_the_region
+	shared_focus = dsa_ag_look_to_our_neighbours
+
+	focus = {
+		id = dsa_fla_the_legislature_comes_to_town
+		icon = GFX_goal_generic_political_pressure
+		x = 5
+		y = 0
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 20
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.05
+			dsa_strengthen_government = yes
+		}
+	}
+
+	focus = {
+		id = dsa_fla_the_free_schoolbook
+		icon = GFX_focus_generic_flight_instructors
+		x = 1
+		y = 1
+		cost = 7
+		prerequisite = { focus = dsa_fla_the_legislature_comes_to_town }
+		mutually_exclusive = { focus = dsa_fla_county_men focus = dsa_fla_the_night_riders focus = dsa_fla_the_readers_return }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 20
+			modifier = { factor = 3 has_government = democratic is_historical_focus_on = yes }
+			modifier = { add = -10 is_historical_focus_on = no }
+			modifier = { factor = 2 is_historical_focus_on = no has_government = democratic }
+		}
+		completion_reward = {
+			add_popularity = { ideology = democratic popularity = 0.1 }
+			dsa_movements_boost_democratic = yes
+		}
+	}
+
+	focus = {
+		id = dsa_fla_a_tax_that_can_be_collected
+		icon = GFX_focus_CHL_strengthen_the_central_bank
+		x = 1
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_fla_the_free_schoolbook }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_political_power = 25
+			add_stability = -0.02
+			if = {
+				limit = { has_idea = dsa_fla_bust_before_the_crash_spirit }
+				remove_ideas = dsa_fla_bust_before_the_crash_spirit
+			}
+			if = { limit = { has_idea = dsa_fla_bust_before_the_crash_spirit } remove_ideas = dsa_fla_bust_before_the_crash_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_fla_seats_for_the_peninsula
+		icon = GFX_focus_generic_vote
+		x = 1
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_fla_a_tax_that_can_be_collected }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			add_popularity = { ideology = democratic popularity = 0.05 }
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_fla_the_republic_of_florida
+		icon = GFX_focus_generic_treaty
+		x = 1
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_fla_seats_for_the_peninsula }
+		available = {
+			date > 1936.11.3
+			OR = {
+				has_government = democratic
+				democratic > 0.5
+			}
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 20 }
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_government = democratic } }
+				set_politics = { ruling_party = democratic elections_allowed = yes }
+			}
+			add_ideas = dsa_fla_republic_of_florida_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_fla_pepper_barnstorms
+		icon = GFX_focus_generic_election
+		x = 0
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_fla_the_republic_of_florida }
+		mutually_exclusive = { focus = dsa_fla_holland_takes_the_wheel }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 12 }
+		completion_reward = {
+			if = {
+				limit = { has_character = dsa_fla_claude_pepper }
+				remove_advisor_role = { character = dsa_fla_claude_pepper slot = political_advisor }
+			}
+			add_country_leader_role = {
+				character = dsa_fla_claude_pepper
+				promote_leader = yes
+				country_leader = {
+					ideology = liberalism
+					expire = "1965.1.1.1"
+					traits = { }
+				}
+			}
+			if = {
+				limit = { has_character = dsa_fla_david_sholtz }
+				retire_character = dsa_fla_david_sholtz
+			}
+			custom_effect_tooltip = dsa_tt_fla_sholtz_steps_aside
+			add_ideas = dsa_fla_pension_state_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_fla_holland_takes_the_wheel
+		icon = GFX_focus_ARG_defense_and_democracy
+		x = 2
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_fla_the_republic_of_florida }
+		mutually_exclusive = { focus = dsa_fla_pepper_barnstorms }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 12 }
+		completion_reward = {
+			if = {
+				limit = { has_character = dsa_fla_spessard_holland }
+				remove_advisor_role = { character = dsa_fla_spessard_holland slot = political_advisor }
+			}
+			add_country_leader_role = {
+				character = dsa_fla_spessard_holland
+				promote_leader = yes
+				country_leader = {
+					ideology = conservatism
+					expire = "1965.1.1.1"
+					traits = { }
+				}
+			}
+			if = {
+				limit = { has_character = dsa_fla_david_sholtz }
+				retire_character = dsa_fla_david_sholtz
+			}
+			custom_effect_tooltip = dsa_tt_fla_sholtz_steps_aside
+			add_ideas = dsa_fla_steady_hand_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_fla_county_men
+		icon = GFX_goal_generic_neutrality_focus
+		x = 4
+		y = 1
+		cost = 7
+		prerequisite = { focus = dsa_fla_the_legislature_comes_to_town }
+		mutually_exclusive = { focus = dsa_fla_the_free_schoolbook focus = dsa_fla_the_night_riders focus = dsa_fla_the_readers_return }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 6
+			modifier = { factor = 4 has_government = neutrality is_historical_focus_on = yes }
+			modifier = { add = 4 is_historical_focus_on = no }
+			modifier = { factor = 2 is_historical_focus_on = no has_government = neutrality }
+		}
+		completion_reward = {
+			add_popularity = { ideology = neutrality popularity = 0.1 }
+			dsa_movements_boost_neutrality = yes
+		}
+	}
+
+	focus = {
+		id = dsa_fla_lower_the_budget
+		icon = GFX_focus_generic_currency_reforms
+		x = 4
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_fla_county_men }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 6
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_political_power = 75
+			add_popularity = { ideology = neutrality popularity = 0.05 }
+			add_stability = -0.02
+		}
+	}
+
+	focus = {
+		id = dsa_fla_mr_balls_telephone
+		icon = GFX_focus_INS_work_with_oil_barons
+		x = 4
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_fla_lower_the_budget }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 9
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_popularity = { ideology = neutrality popularity = 0.05 }
+			dsa_push_business_federation = yes
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 0 } }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_fla_the_commonwealth_of_florida
+		icon = GFX_goal_generic_neutrality_focus
+		x = 4
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_fla_mr_balls_telephone }
+		available = {
+			date > 1936.6.24
+			OR = {
+				has_government = neutrality
+				neutrality > 0.3
+			}
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			set_politics = { ruling_party = neutrality elections_allowed = no }
+			dsa_fla_fred_cone_arrives = yes
+			promote_character = dsa_fla_fred_cone
+			if = {
+				limit = { has_character = dsa_fla_david_sholtz }
+				retire_character = dsa_fla_david_sholtz
+			}
+			custom_effect_tooltip = dsa_tt_fla_sholtz_steps_aside
+			add_ideas = dsa_fla_commonwealth_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_fla_the_highway_patrol
+		icon = GFX_focus_generic_manpower
+		x = 4
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_fla_the_commonwealth_of_florida }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			dsa_strengthen_order = yes
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = dsa_fla_the_banker_and_the_trust
+		icon = GFX_focus_generic_improve_the_administration
+		x = 4
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_fla_the_highway_patrol }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 6 }
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 25
+			dsa_calm_business_federation = yes
+		}
+	}
+
+	focus = {
+		id = dsa_fla_the_night_riders
+		icon = GFX_focus_CZE_unify_the_fascist_parties
+		x = 6
+		y = 1
+		cost = 7
+		prerequisite = { focus = dsa_fla_the_legislature_comes_to_town }
+		mutually_exclusive = { focus = dsa_fla_county_men focus = dsa_fla_the_free_schoolbook focus = dsa_fla_the_readers_return }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 5 has_government = fascism is_historical_focus_on = yes }
+			modifier = { add = 9 is_historical_focus_on = no }
+			modifier = { factor = 2 is_historical_focus_on = no has_government = fascism }
+		}
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = 0.05 }
+			add_to_variable = { var = dsa_mv_far_right value = 5 }
+			clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+			dsa_movements_update_drift = yes
+		}
+	}
+
+	focus = {
+		id = dsa_fla_the_robes_in_the_groves
+		icon = GFX_goal_generic_dangerous_deal
+		x = 6
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_fla_the_night_riders }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = 0.05 }
+			add_stability = -0.04
+			add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+			clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+			dsa_movements_update_drift = yes
+		}
+	}
+
+	focus = {
+		id = dsa_fla_the_committee_of_twenty_five
+		icon = GFX_focus_generic_conspiracy
+		x = 6
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_fla_the_robes_in_the_groves }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = 0.05 }
+			add_stability = -0.03
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_fla_the_florida_legion_state
+		icon = GFX_focus_generic_military_dictatorship
+		x = 6
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_fla_the_committee_of_twenty_five }
+		available = {
+			date > 1938.1.1
+			OR = {
+				has_government = fascism
+				fascism > 0.3
+			}
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			set_politics = { ruling_party = fascism elections_allowed = no }
+			dsa_fla_citizens_committee_arrives = yes
+			promote_character = dsa_fla_citizens_committee
+			if = {
+				limit = { has_character = dsa_fla_david_sholtz }
+				retire_character = dsa_fla_david_sholtz
+			}
+			custom_effect_tooltip = dsa_tt_fla_sholtz_exile
+			add_ideas = dsa_fla_legion_state_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_fla_empty_cigar_benches
+		icon = GFX_focus_generic_strike_at_democracy2
+		x = 6
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_fla_the_florida_legion_state }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 5 }
+		completion_reward = {
+			add_stability = -0.05
+			add_ideas = dsa_fla_empty_benches_spirit
+			custom_effect_tooltip = dsa_tt_fla_lasting
+			every_country = {
+				limit = { OR = { tag = CUB tag = ENG tag = NYK tag = PEN } }
+				add_opinion_modifier = { target = ROOT modifier = dsa_fla_legion }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_fla_no_one_picks_the_oranges
+		icon = GFX_focus_generic_strike_at_democracy3
+		x = 6
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_fla_empty_cigar_benches }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = -0.04
+			add_manpower = -2000
+		}
+	}
+
+	focus = {
+		id = dsa_fla_the_readers_return
+		icon = GFX_focus_generic_red_flags
+		x = 8
+		y = 1
+		cost = 7
+		prerequisite = { focus = dsa_fla_the_legislature_comes_to_town }
+		mutually_exclusive = { focus = dsa_fla_county_men focus = dsa_fla_the_free_schoolbook focus = dsa_fla_the_night_riders }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 5 has_government = communism is_historical_focus_on = yes }
+			modifier = { add = 9 is_historical_focus_on = no }
+			modifier = { factor = 2 is_historical_focus_on = no has_government = communism }
+		}
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.05 }
+			dsa_movements_boost_communism = yes
+		}
+	}
+
+	focus = {
+		id = dsa_fla_three_languages_one_union
+		icon = GFX_focus_generic_workers
+		x = 8
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_fla_the_readers_return }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.1 }
+			add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+			clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+			dsa_movements_update_drift = yes
+		}
+	}
+
+	focus = {
+		id = dsa_fla_the_phosphate_pits
+		icon = GFX_focus_generic_mining_industry
+		x = 8
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_fla_three_languages_one_union }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.1 }
+			dsa_push_civil_rights = yes
+		}
+	}
+
+	focus = {
+		id = dsa_fla_general_strike_in_tampa
+		icon = GFX_focus_generic_strike_at_democracy1
+		x = 8
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_fla_the_phosphate_pits }
+		available = {
+			date > 1936.12.14
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.1 }
+			add_stability = -0.05
+		}
+	}
+
+	focus = {
+		id = dsa_fla_the_florida_workers_republic
+		icon = GFX_focus_GER_proletarian_dictatorship
+		x = 8
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_fla_general_strike_in_tampa }
+		available = {
+			date > 1937.6.1
+			OR = {
+				has_government = communism
+				communism > 0.3
+			}
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			set_politics = { ruling_party = communism elections_allowed = no }
+			dsa_fla_communist_party_arrives = yes
+			promote_character = dsa_fla_communist_party
+			if = {
+				limit = { has_character = dsa_fla_david_sholtz }
+				retire_character = dsa_fla_david_sholtz
+			}
+			custom_effect_tooltip = dsa_tt_fla_sholtz_exile
+			add_ideas = dsa_workers_commonwealth_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_fla_the_trusts_timber
+		icon = GFX_focus_generic_self_management
+		x = 8
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_fla_the_florida_workers_republic }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 0 } }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_political_power = -25
+			dsa_strengthen_farms = yes
+		}
+	}
+
+	focus = {
+		id = dsa_fla_one_newspaper
+		icon = GFX_focus_generic_radio_communication
+		x = 8
+		y = 7
+		cost = 10
+		prerequisite = { focus = dsa_fla_the_trusts_timber }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 4 }
+		completion_reward = {
+			add_political_power = 75
+			add_stability = -0.05
+			add_to_variable = { var = dsa_mv_communist_left value = 5 }
+			clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+			dsa_movements_update_drift = yes
+		}
+	}
+
+	focus = {
+		id = dsa_fla_the_shoemaker_files
+		icon = GFX_focus_generic_court
+		x = 38
+		y = 4
+		cost = 5
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 12 }
+		completion_reward = {
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_fla_a_special_prosecutor
+		icon = GFX_focus_generic_sympathetic_judges
+		x = 36
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_fla_the_shoemaker_files }
+		mutually_exclusive = { focus = dsa_fla_let_tampa_heal }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 12
+			modifier = { factor = 0.1 has_government = fascism }
+		}
+		completion_reward = {
+			dsa_calm_far_right = yes
+			add_political_power = -25
+			add_stability = -0.02
+			add_ideas = dsa_fla_clean_county_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_fla_let_tampa_heal
+		icon = GFX_focus_generic_strike_at_democracy2
+		x = 38
+		y = 5
+		cost = 10
+		prerequisite = { focus = dsa_fla_the_shoemaker_files }
+		mutually_exclusive = { focus = dsa_fla_a_special_prosecutor }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 6
+			modifier = { factor = 4 has_government = fascism }
+		}
+		completion_reward = {
+			add_political_power = 75
+			add_to_variable = { var = dsa_mv_far_right value = 8 }
+			clamp_variable = { var = dsa_mv_far_right min = 0 max = 100 }
+			add_to_variable = { var = dsa_mv_industrial_unions value = 5 }
+			clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 }
+			dsa_movements_update_drift = yes
+			add_stability = -0.03
+		}
+	}
+
+	focus = {
+		id = dsa_fla_a_law_for_marianna
+		icon = GFX_focus_generic_improve_the_administration
+		x = 36
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_fla_a_special_prosecutor }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			custom_effect_tooltip = dsa_tt_fla_marianna
+			country_event = { id = dsa_fla.10 days = 10 }
+			dsa_push_civil_rights = yes
+		}
+	}
+
+	focus = {
+		id = dsa_fla_the_two_dollar_vote
+		icon = GFX_focus_generic_vote
+		x = 35
+		y = 7
+		cost = 10
+		prerequisite = { focus = dsa_fla_a_law_for_marianna }
+		mutually_exclusive = { focus = dsa_fla_leave_the_rolls_alone }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 0.1 has_government = fascism }
+		}
+		completion_reward = {
+			add_political_power = -25
+			dsa_push_civil_rights = yes
+			add_stability = -0.02
+			dsa_strengthen_government = yes
+		}
+	}
+
+	focus = {
+		id = dsa_fla_bethunes_night_school
+		icon = GFX_focus_ARG_universidad_de_buenos_aires
+		x = 35
+		y = 8
+		cost = 10
+		prerequisite = { focus = dsa_fla_the_two_dollar_vote }
+		available = {
+			NOT = { has_government = fascism }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_MANPOWER }
+		ai_will_do = { base = 16 }
+		completion_reward = {
+			if = {
+				limit = { has_idea = dsa_fla_white_primary_spirit }
+				remove_ideas = dsa_fla_white_primary_spirit
+			}
+			if = {
+				limit = { NOT = { has_idea = dsa_franchise_restored_spirit } }
+				add_ideas = dsa_franchise_restored_spirit
+			}
+			if = {
+				limit = { has_idea = dsa_rights_refused_spirit }
+				remove_ideas = dsa_rights_refused_spirit
+			}
+			add_manpower = 2000
+			if = { limit = { has_idea = dsa_fla_white_primary_spirit } remove_ideas = dsa_fla_white_primary_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_fla_equal_pay_in_brevard
+		icon = GFX_focus_generic_flight_instructors
+		x = 35
+		y = 9
+		cost = 10
+		prerequisite = { focus = dsa_fla_bethunes_night_school }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_stability = 0.04
+			dsa_strengthen_relief = yes
+		}
+	}
+
+	focus = {
+		id = dsa_fla_leave_the_rolls_alone
+		icon = GFX_focus_generic_strike_at_democracy3
+		x = 37
+		y = 7
+		cost = 10
+		prerequisite = { focus = dsa_fla_a_law_for_marianna }
+		mutually_exclusive = { focus = dsa_fla_the_two_dollar_vote }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 4 has_government = fascism }
+		}
+		completion_reward = {
+			add_political_power = 50
+			add_stability = -0.04
+			dsa_push_civil_rights = yes
+			swap_ideas = { remove_idea = dsa_fla_white_primary_spirit add_idea = dsa_fla_closed_primary_spirit }
+			if = { limit = { has_idea = dsa_fla_white_primary_spirit } remove_ideas = dsa_fla_white_primary_spirit }
+		}
+	}
+
+	focus = {
+		id = dsa_fla_open_the_club
+		icon = GFX_focus_generic_sympathetic_judges
+		x = 37
+		y = 8
+		cost = 14
+		prerequisite = { focus = dsa_fla_leave_the_rolls_alone }
+		available = {
+			NOT = { has_government = fascism }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 16 }
+		completion_reward = {
+			if = {
+				limit = { has_idea = dsa_fla_closed_primary_spirit }
+				remove_ideas = dsa_fla_closed_primary_spirit
+			}
+			if = {
+				limit = { NOT = { has_idea = dsa_franchise_restored_spirit } }
+				add_ideas = dsa_franchise_restored_spirit
+			}
+			add_political_power = -50
+		}
+	}
+
+	focus = {
+		id = dsa_fla_the_men_in_the_glades
+		icon = GFX_focus_generic_diverse_army
+		x = 40
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_fla_the_shoemaker_files }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			custom_effect_tooltip = dsa_tt_fla_glades
+			country_event = { id = dsa_fla.8 days = 7 }
+		}
+	}
+
+	focus = {
+		id = dsa_fla_three_cities
+		icon = GFX_goal_generic_production
+		x = 15
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_public_works }
+		allow_branch = {
+			original_tag = FLA
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 22
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			dsa_strengthen_standing = yes
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_fla_jacksonville_first
+		icon = GFX_focus_generic_railroad
+		x = 13
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_fla_three_cities }
+		mutually_exclusive = { focus = dsa_fla_miami_first focus = dsa_fla_tampa_first }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 20
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			if = {
+				limit = { 366 = { is_owned_and_controlled_by = ROOT } }
+				366 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			}
+			if = {
+				limit = { 366 = { is_owned_and_controlled_by = ROOT } }
+				366 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+			add_ideas = dsa_fla_gateway_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_fla_tampa_first
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 15
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_fla_three_cities }
+		mutually_exclusive = { focus = dsa_fla_jacksonville_first focus = dsa_fla_miami_first }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 24
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			if = {
+				limit = { 1134 = { is_owned_and_controlled_by = ROOT } }
+				1134 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+			}
+			if = {
+				limit = { 1134 = { is_owned_and_controlled_by = ROOT } }
+				1134 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			}
+			add_ideas = dsa_fla_working_harbor_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_fla_miami_first
+		icon = GFX_goal_generic_trade
+		x = 17
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_fla_three_cities }
+		mutually_exclusive = { focus = dsa_fla_jacksonville_first focus = dsa_fla_tampa_first }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = {
+			base = 18
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			if = {
+				limit = { 1135 = { is_owned_and_controlled_by = ROOT } }
+				1135 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			}
+			if = {
+				limit = { 1135 = { is_owned_and_controlled_by = ROOT } }
+				1135 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+			}
+			add_ideas = dsa_fla_winter_season_spirit
+		}
+	}
+
+	focus = {
+		id = dsa_fla_bone_valley
+		icon = GFX_focus_generic_mining_industry
+		x = 25
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_reopen_the_mills }
+		allow_branch = {
+			original_tag = FLA
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = {
+			base = 22
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 0 } }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			dsa_strengthen_standing = yes
+		}
+	}
+
+	focus = {
+		id = dsa_fla_the_paper_mill
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 27
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_reopen_the_mills }
+		allow_branch = {
+			original_tag = FLA
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 24
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			if = {
+				limit = { 1110 = { is_owned_and_controlled_by = ROOT } }
+				1110 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			}
+			dsa_push_business_federation = yes
+		}
+	}
+
+	focus = {
+		id = dsa_fla_citrus_by_the_carload
+		icon = GFX_focus_generic_farmland
+		x = 11
+		y = 4
+		cost = 10
+		prerequisite = { focus = dsa_emergency_relief }
+		allow_branch = {
+			original_tag = FLA
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { base = 8 }
+		completion_reward = {
+			dsa_strengthen_farms = yes
+			add_stability = 0.02
+		}
+	}
+
+	focus = {
+		id = dsa_fla_a_railroad_out_of_court
+		icon = GFX_focus_generic_railroad
+		x = 21
+		y = 6
+		cost = 10
+		prerequisite = { focus = dsa_industrial_expansion }
+		allow_branch = {
+			original_tag = FLA
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 12 }
+		completion_reward = {
+			if = {
+				limit = { 1135 = { is_owned_and_controlled_by = ROOT } }
+				1135 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+			if = {
+				limit = { 1134 = { is_owned_and_controlled_by = ROOT } }
+				1134 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+			add_political_power = -25
+		}
+	}
+
+	focus = {
+		id = dsa_fla_wings_of_gold
+		icon = GFX_focus_generic_flight_instructors
+		x = 15
+		y = 11
+		cost = 10
+		prerequisite = { focus = dsa_state_air_service }
+		allow_branch = {
+			original_tag = FLA
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = {
+			base = 14
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			air_experience = 25
+			dsa_strengthen_training = yes
+		}
+	}
+
+	focus = {
+		id = dsa_fla_cadets_from_every_state
+		icon = GFX_goal_generic_scientific_exchange
+		x = 14
+		y = 12
+		cost = 10
+		prerequisite = { focus = dsa_fla_wings_of_gold }
+		mutually_exclusive = { focus = dsa_fla_the_florida_air_arm }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = {
+			base = 11
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_ideas = dsa_fla_cadet_fees_spirit
+			dsa_strengthen_standing = yes
+		}
+	}
+
+	focus = {
+		id = dsa_fla_the_florida_air_arm
+		icon = GFX_goal_generic_air_fighter
+		x = 16
+		y = 12
+		cost = 10
+		prerequisite = { focus = dsa_fla_wings_of_gold }
+		mutually_exclusive = { focus = dsa_fla_cadets_from_every_state }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 24
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_ideas = dsa_fla_air_arm_spirit
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = arms_factory size > 0 } }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_fla_the_boats_at_dinner_key
+		icon = GFX_goal_generic_air_naval_bomber
+		x = 13
+		y = 13
+		cost = 10
+		prerequisite = { focus = dsa_fla_cadets_from_every_state focus = dsa_fla_the_florida_air_arm }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 8
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_tech_bonus = { name = dsa_fla_the_boats_at_dinner_key bonus = 1.0 uses = 1 category = naval_bomber }
+			dsa_strengthen_standing = yes
+		}
+	}
+
+	focus = {
+		id = dsa_fla_the_range_at_valparaiso
+		icon = GFX_goal_generic_air_bomber
+		x = 15
+		y = 13
+		cost = 10
+		prerequisite = { focus = dsa_fla_cadets_from_every_state focus = dsa_fla_the_florida_air_arm }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
+		ai_will_do = {
+			base = 8
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_tech_bonus = { name = dsa_fla_the_range_at_valparaiso bonus = 0.5 uses = 1 category = air_equipment category = cas_bomber }
+			air_experience = 15
+		}
+	}
+
+	focus = {
+		id = dsa_fla_carriers_or_nothing
+		icon = GFX_goal_generic_navy_carrier
+		x = 17
+		y = 14
+		cost = 10
+		prerequisite = { focus = dsa_fla_the_florida_air_arm }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_NAVY_XP }
+		ai_will_do = {
+			base = 6
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_tech_bonus = { name = dsa_fla_carriers_or_nothing bonus = 0.5 uses = 1 category = cv_tech category = naval_air }
+			navy_experience = 15
+		}
+	}
+
+	focus = {
+		id = dsa_fla_pensacolas_shops
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		x = 17
+		y = 11
+		cost = 10
+		prerequisite = { focus = dsa_state_air_service }
+		allow_branch = {
+			original_tag = FLA
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = { base = 12 }
+		completion_reward = {
+			dsa_fi_open_pensacola_air_station = yes
+			if = {
+				limit = { 1110 = { is_owned_and_controlled_by = ROOT } }
+				1110 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_fla_the_general_at_bartow
+		icon = GFX_focus_generic_manpower
+		x = 22
+		y = 9
+		cost = 10
+		prerequisite = { focus = dsa_the_guard_answers_to_the_state }
+		allow_branch = {
+			original_tag = FLA
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 12
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			army_experience = 15
+			dsa_strengthen_training = yes
+		}
+	}
+
+	focus = {
+		id = dsa_fla_camp_blanding
+		icon = GFX_goal_generic_army_doctrines
+		x = 22
+		y = 10
+		cost = 10
+		prerequisite = { focus = dsa_fla_the_general_at_bartow }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			base = 8
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			dsa_strengthen_reserves = yes
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = dsa_fla_write_to_the_regiments
+		icon = GFX_goal_generic_alliance
+		x = 21
+		y = 11
+		cost = 10
+		prerequisite = { focus = dsa_fla_camp_blanding }
+		mutually_exclusive = { focus = dsa_fla_a_peninsula_army }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = {
+			base = 11
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			dsa_strengthen_standing = yes
+			every_country = {
+				limit = { OR = { tag = ALA tag = MSP tag = LOU tag = GRG } }
+				add_opinion_modifier = { target = ROOT modifier = dsa_fla_dixie }
+			}
+			add_doctrine_cost_reduction = { name = dsa_fla_write_to_the_regiments cost_reduction = 0.5 uses = 1 category = land_doctrine }
+		}
+	}
+
+	focus = {
+		id = dsa_fla_a_peninsula_army
+		icon = GFX_focus_generic_truck
+		x = 23
+		y = 11
+		cost = 10
+		prerequisite = { focus = dsa_fla_camp_blanding }
+		mutually_exclusive = { focus = dsa_fla_write_to_the_regiments }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_tech_bonus = { name = dsa_fla_a_peninsula_army bonus = 1.0 uses = 1 category = motorized_equipment }
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = dsa_fla_the_coast_guns
+		icon = GFX_focus_generic_coastal_fort
+		x = 28
+		y = 10
+		cost = 10
+		prerequisite = { focus = dsa_recruit_the_regulars }
+		allow_branch = {
+			original_tag = FLA
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 8
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			if = {
+				limit = { 1110 = { is_owned_and_controlled_by = ROOT } }
+				1110 = { add_building_construction = { type = anti_air_building level = 1 instant_build = yes } }
+			}
+			add_tech_bonus = { name = dsa_fla_the_coast_guns bonus = 0.5 uses = 1 category = cat_anti_air category = artillery }
+		}
+	}
+
+	focus = {
+		id = dsa_fla_swamp_school
+		icon = GFX_goal_generic_amphibious_assault
+		x = 30
+		y = 10
+		cost = 10
+		prerequisite = { focus = dsa_recruit_the_regulars }
+		allow_branch = {
+			original_tag = FLA
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 6
+			modifier = { factor = 2 always = yes }
+		}
+		completion_reward = {
+			add_tech_bonus = { name = dsa_fla_swamp_school bonus = 1.0 uses = 1 category = marine_tech }
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = dsa_fla_ninety_miles
+		icon = GFX_focus_generic_conference
+		x = 49
+		y = 1
+		cost = 5
+		prerequisite = { focus = dsa_a_sovereign_state }
+		allow_branch = {
+			original_tag = FLA
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 12 }
+		completion_reward = {
+			add_political_power = 25
+			dsa_strengthen_standing = yes
+		}
+	}
+
+	focus = {
+		id = dsa_fla_a_road_to_the_keys
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 47
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_fla_ninety_miles }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			if = {
+				limit = { 1135 = { is_owned_and_controlled_by = ROOT } }
+				1135 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = dsa_fla_the_havana_boat
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 49
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_fla_ninety_miles }
+		mutually_exclusive = { focus = dsa_fla_the_georgia_road }
+		available = {
+			country_exists = CUB
+			NOT = { has_war_with = CUB }
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 12 }
+		completion_reward = {
+			custom_effect_tooltip = dsa_tt_fla_offer_cuba
+			if = {
+				limit = { country_exists = CUB }
+				CUB = { country_event = { id = dsa_fla.11 days = 1 } }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_fla_the_georgia_road
+		icon = GFX_goal_generic_major_alliance
+		x = 51
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_fla_ninety_miles }
+		mutually_exclusive = { focus = dsa_fla_the_havana_boat }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_ideas = dsa_fla_georgia_road_spirit
+			if = {
+				limit = { country_exists = GRG }
+				GRG = { add_opinion_modifier = { target = ROOT modifier = dsa_fla_georgia } }
+				add_opinion_modifier = { target = GRG modifier = dsa_fla_georgia }
+			}
+		}
+	}
+
+	focus = {
+		id = dsa_fla_the_line_at_the_perdido
+		icon = GFX_focus_generic_treaty
+		x = 45
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_a_sovereign_state }
+		allow_branch = {
+			original_tag = FLA
+		}
+		available = {
+			country_exists = ALA
+			NOT = { has_war_with = ALA }
+		}
+		bypass = {
+			has_global_flag = dsa_dsp_west_florida_settled
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = { base = 12 }
+		completion_reward = {
+			custom_effect_tooltip = dsa_tt_fla_offer_ala
+			ALA = { country_event = { id = dsa_fla.14 days = 1 } }
+		}
+	}
+
+}

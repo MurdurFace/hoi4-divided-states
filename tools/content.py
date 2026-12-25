@@ -591,6 +591,24 @@ class Content:
                           if not any(i in a for a in agendas.values())})]
         return place
 
+    def regional(self, where: str, data: dict) -> None:
+        """The regional branches of the shared tree (docs/design/regional_branches.md). A focus with `region` is seen by the
+        states [regions] lists for it, and one with `tags` by those states alone. Both become an allow_branch, on every focus
+        of the branch. States that never see each other's focuses may have them in the same place."""
+        regions = data.get("regions", {})
+        for f in data["focus"]:
+            if f.get("region") not in (None, *regions):
+                self.errors.append(f"{where}: {f['id']} has unknown region {f['region']}")
+                continue
+            tags = f.get("tags") or regions.get(f.get("region"))
+            if not tags:
+                continue
+            for t in set(tags) - set(regions.get(f.get("region"), tags)):
+                self.errors.append(f"{where}: {f['id']} is for {t}, which is not in its region")
+            f["only"] = tuple(tags)
+            only = "OR = { " + " ".join(f"tag = {t}" for t in tags) + " }"
+            f["allow_branch"] = "\n".join(x for x in (only, f.get("allow_branch", "").strip()) if x)
+
     def check_positions(self, where: str, placed: list[tuple[str, int, int]]) -> None:
         """Focuses on one row must stand at least two columns apart, or the game draws their titles over each other."""
         rows: dict[int, list[tuple[int, str]]] = {}
@@ -614,6 +632,7 @@ class Content:
         sbyid, sexcl, home, paths = {}, {}, {}, set()   # home: focus id -> the shared file it is in
         for stem, data in shared_files:
             where = f"data/focus/{stem}.toml"
+            self.regional(where, data)
             for fid in {f["id"] for f in data["focus"]} & set(sbyid):
                 self.errors.append(f"{where}: {fid} is also in another shared tree")
             paths |= random_ai.loosen_paths(data["focus"])   # the political paths, for the game's historical AI setting
@@ -640,7 +659,9 @@ class Content:
                 root_of[f["id"]] = next(iter(rs))
         subtree = {r: [fid for fid, rr in root_of.items() if rr == r] for r in roots}
         for stem, data in shared_files:
-            self.check_positions(f"data/focus/{stem}.toml", [(f["id"], f["x"], f["y"]) for f in data["focus"]])
+            for tag in [None, *sorted({t for ts in data.get("regions", {}).values() for t in ts})]:   # no state sees two regions
+                self.check_positions(f"data/focus/{stem}.toml" + (f" as {tag} sees it" if tag else ""), [
+                    (f["id"], f["x"], f["y"]) for f in data["focus"] if tag in f.get("only", (tag,))])
 
         # What each state tree does to the shared focuses.
         hidden_by: dict[str, list[str]] = {}
@@ -792,6 +813,8 @@ class Content:
         """A simple reading of the shared tree's allow_branch conditions."""
         if not branch.strip():
             return True
+        if any(tag not in only.split() for only in re.findall(r"^OR = \{ ((?:tag = [A-Z]{3} )+)\}", branch, re.M)):
+            return False
         for tr in re.findall(rf"{self.prefix}_trait_(\w+)\s*=\s*yes", branch):
             if tr not in traits:
                 return False
