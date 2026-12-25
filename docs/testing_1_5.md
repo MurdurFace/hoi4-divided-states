@@ -41,6 +41,9 @@ scored as in [testing_1_4.md](testing_1_4.md). What to look at is in [design/HAW
 | 1.5s, historical AI on | January 1945, complete | No errors of ours. One target missed: 36 states left. Seven entered the Union (restored April 1938), five federated. One truce broken, 183 kept |
 | 1.5t, historical AI off | January 1945, complete | First with conventions every 210 days and members more willing. Every target met, no errors of ours. 27 states left. Twelve entered the Union (restored September 1938), ten federated. Washington held 25% of the lower 48. Two truces broken, 580 kept |
 | 1.5u, historical AI on | January 1945, complete | No errors of ours. 32 states left. One target missed: Washington's legitimacy peaked at 34 under General Craig's military administration. Seventeen states federated, none entered the Union. No truce broken, 226 kept |
+| 1.5v, historical AI off | January 1945, complete | Same rules as 1.5t. Every target met, no errors of ours. 27 states left. Fifteen entered the Union (restored June 1937), seven federated. Washington held 30% of the lower 48. One truce broken, 193 kept |
+| 1.5w, historical AI on | January 1945, complete | Every target met, no errors of ours. 28 states left. Nine entered the Union (restored November 1938), eleven federated. Washington held 20%. One truce broken, 437 kept |
+| The 26 DLC combinations, with the rules of 1.5t | February 1936 | All 26 started and reached every stage, with only the known harmless lines |
 
 ## Why more states are left
 
@@ -91,3 +94,5 @@ between conventions went from 270 days to 210, and a Compact member's added weig
 Washington was non-aligned from its first month in 1.5d, 1.5g, 1.5q and 1.5u. That is the opening event's third answer, General Craig's
 military administration, with a weight of 8. It came up in none of 23 games of 1.4 and four of 21 of 1.5, 4 in 44 together, so this is
 chance. Civilian rule returned in 1.5d and 1.5g; in the other two Washington never came near the 60 legitimacy it needs.
+
+On the rules of 1.5t, three games of four met every target (27, 27 and 28 states left) and the fourth, 1.5u, ended at 32 under military rule.
