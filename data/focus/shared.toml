@@ -1589,3 +1589,2867 @@ random_owned_controlled_state = {
 	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 }
 """
+
+# =========================================================== REGIONAL BRANCHES ====
+# 1.6, docs/design/regional_branches.md. Each focus here has `region`, and is seen only by the states [regions] lists for it;
+# `tags` narrows it to the states named. No state sees two regions, so the four use the same columns, 88 to 108.
+
+[regions]
+new_england = ["MNE", "NHA", "VMT", "RIS", "DEL"]
+plains = ["NEB", "IOW", "NDK", "SDK"]
+mountain = ["NMX", "CLR", "WYO", "NEV", "IDA", "ORE"]
+south = ["SCA", "MSP", "ARK"]
+
+# ------------------------------------------------- New England, and Delaware ----
+
+[[focus]]
+id = "dsa_rg_ne_small_states"
+name = "The Small States"
+desc = "A big state can afford a mistake. This one has a few hundred thousand people, some old industries and larger neighbors on every side. It will have to be clever."
+icon = "GFX_goal_generic_national_unity"
+x = 98
+y = 0
+cost = 5
+region = "new_england"
+filters = ["POLITICAL"]
+ai = 7
+reward = """
+add_political_power = 25
+add_stability = 0.02
+"""
+
+[[focus]]
+id = "dsa_rg_ne_empty_mills"
+name = "The Empty Mills"
+desc = "The textile trade has been going south for years. The Amoskeag at Manchester, once the largest of them all, closed on Christmas Eve. Every river town in New England is asking who is next, and what the state means to do."
+icon = "GFX_goal_generic_consumer_goods"
+x = 91
+y = 1
+cost = 8
+requires = ["dsa_rg_ne_small_states"]
+region = "new_england"
+tags = ["MNE", "NHA", "VMT", "RIS"]
+filters = ["INDUSTRY", "INTERNAL_AFFAIRS"]
+ai = 7
+reward = """
+add_political_power = 25
+dsa_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_rg_ne_let_the_floors"
+name = "Let the Floors"
+desc = "Buy the dead mills cheap and let them a floor at a time to anyone with a machine and an idea. Nobody will ever again employ the whole town, and nobody will ever again be able to close it."
+icon = "GFX_goal_generic_construction"
+x = 89
+y = 2
+cost = 8
+requires = ["dsa_rg_ne_empty_mills"]
+exclusive = ["dsa_rg_ne_keep_the_looms"]
+region = "new_england"
+tags = ["MNE", "NHA", "VMT", "RIS"]
+filters = ["INDUSTRY"]
+ai_raw = """
+base = 10
+modifier = { factor = 1.5 has_government = democratic }
+"""
+reward = """
+add_ideas = dsa_rg_ne_many_tenants_spirit
+dsa_push_business_federation = yes
+"""
+
+[[focus]]
+id = "dsa_rg_ne_keep_the_looms"
+name = "Keep the Looms Running"
+desc = "The skill is in the hands of the people who are already here. The state will pay part of the wage bill to keep the old mills open, and it will want to see the books."
+icon = "GFX_goal_generic_production"
+x = 93
+y = 2
+cost = 8
+requires = ["dsa_rg_ne_empty_mills"]
+region = "new_england"
+tags = ["MNE", "NHA", "VMT", "RIS"]
+filters = ["INDUSTRY"]
+ai_raw = """
+base = 8
+modifier = { factor = 3 has_government = communism }
+"""
+reward = """
+add_ideas = dsa_rg_ne_looms_spirit
+dsa_push_industrial_unions = yes
+"""
+
+[[focus]]
+id = "dsa_rg_ne_small_shops"
+name = "Small Shops, Many Owners"
+desc = "Shoes on the first floor, thread on the second, metal stampings on the third. The rents pay for the roof."
+icon = "GFX_goal_generic_construct_civ_factory"
+x = 89
+y = 3
+cost = 8
+requires = ["dsa_rg_ne_let_the_floors"]
+region = "new_england"
+tags = ["MNE", "NHA", "VMT", "RIS"]
+filters = ["INDUSTRY"]
+ai = 16
+reward = """
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = industrial_complex size > 0 } }
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_rg_ne_cloth_for_regiments"
+name = "Cloth for the Regiments"
+desc = "Every new army on the continent needs uniforms and blankets. The state will sell them, and the looms will have work that does not depend on fashion."
+icon = "GFX_goal_generic_construct_civ_factory"
+x = 93
+y = 3
+cost = 8
+requires = ["dsa_rg_ne_keep_the_looms"]
+region = "new_england"
+tags = ["MNE", "NHA", "VMT", "RIS"]
+filters = ["INDUSTRY"]
+ai = 16
+reward = """
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = industrial_complex size > 0 } }
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_rg_ne_machinists_stay"
+name = "The Machinists Stay"
+desc = "When a mill closes its machinists leave first, because anyone will hire them. Give them a shop of their own at a fair rent and they will stay, and invent things."
+icon = "GFX_goal_generic_scientific_exchange"
+x = 89
+y = 4
+cost = 8
+requires = ["dsa_rg_ne_small_shops"]
+region = "new_england"
+tags = ["MNE", "NHA", "VMT", "RIS"]
+filters = ["RESEARCH"]
+ai = 7
+reward = """
+add_tech_bonus = { name = dsa_rg_ne_machinists_stay bonus = 0.5 uses = 1 category = industry }
+"""
+
+[[focus]]
+id = "dsa_rg_ne_union_at_the_table"
+name = "The Union at the Table"
+desc = "If the public pays part of the wages, the people who earn them will have a say. A union sits on the board of every mill that takes the state's money."
+icon = "GFX_focus_FIN_finnish_federation_of_trade_unions"
+x = 93
+y = 4
+cost = 8
+requires = ["dsa_rg_ne_cloth_for_regiments"]
+region = "new_england"
+tags = ["MNE", "NHA", "VMT", "RIS"]
+filters = ["STABILITY"]
+ai = 7
+reward = """
+dsa_push_industrial_unions = yes
+dsa_strengthen_relief = yes
+"""
+
+[[focus]]
+id = "dsa_rg_ne_a_pay_envelope"
+name = "A Pay Envelope on Every Street"
+desc = "One way or the other, the whistle blows in the morning again. It is less money than it was. It is money."
+icon = "GFX_goal_generic_consumer_goods"
+x = 91
+y = 5
+cost = 8
+requires_any = ["dsa_rg_ne_machinists_stay", "dsa_rg_ne_union_at_the_table"]
+region = "new_england"
+tags = ["MNE", "NHA", "VMT", "RIS"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 7
+reward = """
+add_stability = 0.03
+dsa_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_rg_ne_dams_on_the_upper_rivers"
+name = "Dams on the Upper Rivers"
+desc = "In March 1936 the rivers came down on every mill town at once. Hold the water back in the hills, where few people live, and let it go when the towns can bear it."
+icon = "GFX_focus_generic_hydroelectric_energy"
+x = 91
+y = 6
+cost = 8
+requires = ["dsa_rg_ne_a_pay_envelope"]
+region = "new_england"
+tags = ["MNE", "NHA", "VMT", "RIS"]
+filters = ["INDUSTRY"]
+available = "date > 1936.3.20"
+ai = 7
+reward = """
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = infrastructure size > 0 } }
+	add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+}
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_rg_ne_the_governors_meet"
+name = "The Governors Meet"
+desc = "The governors of the northeastern states have begun to dine together and complain. The question behind the complaints is whether small states should lean on Massachusetts and New York, or lean away."
+icon = "GFX_focus_generic_conference"
+x = 106
+y = 1
+cost = 8
+requires = ["dsa_rg_ne_small_states"]
+region = "new_england"
+filters = ["POLITICAL"]
+ai = 7
+reward = """
+add_political_power = 25
+dsa_strengthen_standing = yes
+"""
+
+[[focus]]
+id = "dsa_rg_ne_bostons_table"
+name = "A Chair at Boston's Table"
+desc = "We will share roads, markets and drill grounds with our larger neighbors, and take the chair they offer. It is better to be outvoted in the room than ignored outside it."
+icon = "GFX_goal_generic_alliance"
+x = 104
+y = 2
+cost = 8
+requires = ["dsa_rg_ne_the_governors_meet"]
+exclusive = ["dsa_rg_ne_nobodys_county"]
+region = "new_england"
+filters = ["POLITICAL"]
+ai_raw = """
+base = 12
+modifier = { factor = 1.5 has_government = democratic }
+"""
+reward = """
+add_ideas = dsa_rg_ne_bostons_table_spirit
+"""
+
+[[focus]]
+id = "dsa_rg_ne_nobodys_county"
+name = "Nobody's County"
+desc = "Every scheme for the good of the region ends with an office in Boston. We have been told for three hundred years that we are too small to last."
+icon = "GFX_goal_generic_demand_territory"
+x = 108
+y = 2
+cost = 8
+requires = ["dsa_rg_ne_the_governors_meet"]
+region = "new_england"
+filters = ["POLITICAL"]
+ai_raw = """
+base = 8
+modifier = { factor = 1.5 has_government = neutrality }
+"""
+reward = """
+add_ideas = dsa_rg_ne_nobodys_county_spirit
+"""
+
+[[focus]]
+id = "dsa_rg_ne_one_drill_book"
+name = "One Drill Book"
+desc = "The old National Guard divisions here were always made of several states' regiments. Train them from one book again, whoever they answer to."
+icon = "GFX_focus_generic_manpower"
+x = 104
+y = 3
+cost = 8
+requires = ["dsa_rg_ne_bostons_table"]
+region = "new_england"
+filters = ["ARMY_XP"]
+ai = 7
+reward = """
+army_experience = 15
+dsa_strengthen_training = yes
+"""
+
+[[focus]]
+id = "dsa_rg_ne_one_timetable"
+name = "One Tariff, One Timetable"
+desc = "A crate of shoes should not stop three times between the bench and the ship. The states will share one tariff and one freight timetable."
+icon = "GFX_focus_generic_railroad"
+x = 104
+y = 4
+cost = 8
+requires = ["dsa_rg_ne_one_drill_book"]
+region = "new_england"
+filters = ["INDUSTRY", "INTERNATIONAL_TRADE"]
+ai = 7
+reward = """
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = infrastructure size > 0 } }
+	add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+}
+dsa_strengthen_standing = yes
+"""
+
+[[focus]]
+id = "dsa_rg_ne_every_town_a_company"
+name = "Every Town a Company"
+desc = "These towns raised companies before there was a Union to raise them for. The muster rolls are in the same drawer as the tax rolls."
+icon = "GFX_focus_generic_limited_social_mobilization"
+x = 108
+y = 3
+cost = 8
+requires = ["dsa_rg_ne_nobodys_county"]
+region = "new_england"
+filters = ["MANPOWER"]
+ai = 7
+reward = """
+dsa_strengthen_reserves = yes
+add_manpower = 1000
+"""
+
+[[focus]]
+id = "dsa_rg_ne_friends_further_off"
+name = "Friends Further Off"
+desc = "A neighbor who can swallow you is a poor protector. Look for friends who are a long way off and need something we make."
+icon = "GFX_goal_generic_trade"
+x = 108
+y = 4
+cost = 8
+requires = ["dsa_rg_ne_every_town_a_company"]
+region = "new_england"
+filters = ["INTERNATIONAL_TRADE"]
+ai = 7
+reward = """
+dsa_strengthen_standing = yes
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_rg_ne_the_town_meeting"
+name = "The Town Meeting"
+desc = "Whatever is agreed with other governments, it will be read out loud in a cold hall in March, and somebody's uncle will object."
+icon = "GFX_focus_generic_vote"
+x = 106
+y = 5
+cost = 8
+requires_any = ["dsa_rg_ne_one_timetable", "dsa_rg_ne_friends_further_off"]
+region = "new_england"
+filters = ["POLITICAL", "STABILITY"]
+ai = 7
+reward = """
+dsa_strengthen_government = yes
+add_stability = 0.02
+"""
+
+[[focus]]
+id = "dsa_rg_ne_small_enough_to_last"
+name = "Small Enough to Last"
+desc = "Larger states have broken in half since the Union ended. This one is still here, and it has had time to learn what it is."
+icon = "GFX_focus_ARG_defense_and_democracy"
+x = 106
+y = 6
+cost = 10
+requires = ["dsa_rg_ne_the_town_meeting"]
+region = "new_england"
+filters = ["WAR_SUPPORT", "MANPOWER"]
+available = "date > 1938.12.31"
+ai = 7
+reward = """
+dsa_strengthen_reserves = yes
+add_war_support = 0.05
+army_experience = 15
+"""
+
+[[focus]]
+id = "dsa_rg_ne_destroyers_from_bath"
+name = "Destroyers from Bath"
+desc = "The Bath Iron Works came back from receivership to build destroyers for a Navy that no longer exists. The yard is still the best in the trade, and there are other navies."
+icon = "GFX_focus_generic_destroyer"
+x = 98
+y = 1
+cost = 8
+requires = ["dsa_rg_ne_small_states"]
+region = "new_england"
+tags = ["MNE"]
+filters = ["RESEARCH", "NAVY_XP"]
+ai = 7
+reward = """
+add_tech_bonus = { name = dsa_rg_ne_destroyers_from_bath bonus = 1.0 uses = 1 category = dd_tech }
+navy_experience = 15
+"""
+
+[[focus]]
+id = "dsa_rg_ne_submarines_at_kittery"
+name = "The Ways at Kittery"
+desc = "The Portsmouth Navy Yard stands on islands in the Piscataqua, on the Maine side of the river. Its trade is submarines, and it builds them from its own plans."
+icon = "GFX_goal_generic_navy_submarine"
+x = 96
+y = 2
+cost = 8
+requires = ["dsa_rg_ne_destroyers_from_bath"]
+region = "new_england"
+tags = ["MNE"]
+filters = ["RESEARCH", "NAVY_XP"]
+available = "owns_state = 1082"
+ai = 7
+reward = """
+add_tech_bonus = { name = dsa_rg_ne_submarines_at_kittery bonus = 1.0 uses = 1 category = ss_tech }
+navy_experience = 10
+"""
+
+[[focus]]
+id = "dsa_rg_ne_the_shoe_towns"
+name = "The Shoe Towns"
+desc = "Lewiston and Auburn make shoes, in French as much as in English, for wages that would shame a poorer state. Let the unions into the shops before there is a strike instead of after one."
+icon = "GFX_focus_generic_workers"
+x = 100
+y = 2
+cost = 8
+requires = ["dsa_rg_ne_destroyers_from_bath"]
+region = "new_england"
+tags = ["MNE"]
+filters = ["STABILITY"]
+ai = 7
+reward = """
+dsa_push_industrial_unions = yes
+dsa_strengthen_relief = yes
+add_political_power = -25
+"""
+
+[[focus]]
+id = "dsa_rg_ne_the_woods_and_the_potatoes"
+name = "The Woods and the Potato Fields"
+desc = "Pulp and paper from the forest, potatoes from Aroostook. The north of the state feeds and pays for the south, and waits a week for a train."
+icon = "GFX_focus_generic_railroad"
+x = 98
+y = 3
+cost = 8
+requires_any = ["dsa_rg_ne_submarines_at_kittery", "dsa_rg_ne_the_shoe_towns"]
+region = "new_england"
+tags = ["MNE"]
+filters = ["INDUSTRY"]
+ai = 7
+reward = """
+if = {
+	limit = { 1177 = { is_owned_and_controlled_by = ROOT } }
+	1177 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+dsa_strengthen_farms = yes
+"""
+
+[[focus]]
+id = "dsa_rg_ne_shoes_for_a_regiment"
+name = "Shoes for a Regiment"
+desc = "The J. F. McElwain company makes shoes in more towns than any other employer in the state. An army needs boots before it needs almost anything else, and boots can be traded for rifles."
+icon = "GFX_goal_generic_allies_build_infantry"
+x = 98
+y = 1
+cost = 8
+requires = ["dsa_rg_ne_small_states"]
+region = "new_england"
+tags = ["NHA"]
+filters = ["INDUSTRY", "ARMY_XP"]
+ai = 7
+reward = """
+add_equipment_to_stockpile = { type = infantry_equipment amount = 500 }
+dsa_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_rg_ne_a_law_on_hours"
+name = "A Law on Hours"
+desc = "John Winant was a Republican governor who thought a working week should have an end. His friends in Concord still think so, and the Amoskeag has made them easier to hear."
+icon = "GFX_focus_generic_improve_the_administration"
+x = 96
+y = 2
+cost = 8
+requires = ["dsa_rg_ne_shoes_for_a_regiment"]
+region = "new_england"
+tags = ["NHA"]
+filters = ["STABILITY"]
+ai = 7
+reward = """
+dsa_push_industrial_unions = yes
+dsa_strengthen_relief = yes
+"""
+
+[[focus]]
+id = "dsa_rg_ne_paper_and_timber"
+name = "Paper from the North"
+desc = "The mills in the north of the state make paper from its own trees. Better roads and a siding or two would let them sell it somewhere besides Boston."
+icon = "GFX_focus_generic_railroad"
+x = 100
+y = 2
+cost = 8
+requires = ["dsa_rg_ne_shoes_for_a_regiment"]
+region = "new_england"
+tags = ["NHA"]
+filters = ["INDUSTRY"]
+ai = 7
+reward = """
+if = {
+	limit = { 1083 = { is_owned_and_controlled_by = ROOT } }
+	1083 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_rg_ne_the_captains_of_portsmouth"
+name = "The State's One Harbor"
+desc = "The seacoast is a day's walk from end to end and has one harbor. It is enough to need a navy, and barely enough to hold one."
+icon = "GFX_goal_generic_navy_cruiser"
+x = 98
+y = 3
+cost = 8
+requires_any = ["dsa_rg_ne_a_law_on_hours", "dsa_rg_ne_paper_and_timber"]
+region = "new_england"
+tags = ["NHA"]
+filters = ["NAVY_XP", "INDUSTRY"]
+ai = 7
+reward = """
+navy_experience = 15
+if = {
+	limit = { 1178 = { is_owned_and_controlled_by = ROOT } }
+	1178 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_rg_ne_farmers_and_the_power_company"
+name = "The Farmers and the Power Company"
+desc = "George Aiken, the lieutenant governor, speaks for the hill farmers and does not care for the marble company, the railroads or the electric utilities. The Proctors, who own the marble, do not care for him. The party cannot belong to both."
+icon = "GFX_focus_generic_farmland"
+x = 98
+y = 1
+cost = 5
+requires = ["dsa_rg_ne_small_states"]
+region = "new_england"
+tags = ["VMT"]
+filters = ["POLITICAL"]
+ai = 7
+reward = """
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_rg_ne_power_for_the_barns"
+name = "Power for the Barns"
+desc = "The rivers belong to the state, and so will the lines. A farm at the end of a dirt road pays the same rate as a bank in Rutland."
+icon = "GFX_focus_generic_hydroelectric_energy"
+x = 96
+y = 2
+cost = 8
+requires = ["dsa_rg_ne_farmers_and_the_power_company"]
+exclusive = ["dsa_rg_ne_keep_the_quarries"]
+region = "new_england"
+tags = ["VMT"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 12
+reward = """
+dsa_strengthen_farms = yes
+dsa_strengthen_government = yes
+dsa_calm_business_federation = yes
+"""
+
+[[focus]]
+id = "dsa_rg_ne_keep_the_quarries"
+name = "Keep the Quarries Working"
+desc = "The marble company employs whole towns and pays its taxes in cash. Let the utilities build where it pays them to, and let the farmers wait a little longer."
+icon = "GFX_focus_generic_mining_industry"
+x = 100
+y = 2
+cost = 8
+requires = ["dsa_rg_ne_farmers_and_the_power_company"]
+region = "new_england"
+tags = ["VMT"]
+filters = ["POLITICAL", "INDUSTRY"]
+ai = 8
+reward = """
+dsa_strengthen_works = yes
+dsa_push_business_federation = yes
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_rg_ne_springfields_machine_tools"
+name = "Springfield's Machine Tools"
+desc = "Jones and Lamson of Springfield, Vermont, make the lathes that other factories are made of. Ralph Flanders, who runs it, thinks the state should notice."
+icon = "GFX_goal_generic_scientific_exchange"
+x = 98
+y = 3
+cost = 8
+requires_any = ["dsa_rg_ne_power_for_the_barns", "dsa_rg_ne_keep_the_quarries"]
+region = "new_england"
+tags = ["VMT"]
+filters = ["RESEARCH"]
+ai = 7
+reward = """
+add_tech_bonus = { name = dsa_rg_ne_springfields_machine_tools bonus = 1.0 uses = 1 category = industry category = construction_tech }
+"""
+
+[[focus]]
+id = "dsa_rg_ne_the_torpedo_station"
+name = "The Torpedo Station"
+desc = "The Navy made its torpedoes on Goat Island, off Newport, and Rhode Island's congressmen saw to it that no one else could. There is no Navy, and there are no congressmen. There is still Goat Island."
+icon = "GFX_goal_generic_navy_submarine"
+x = 98
+y = 1
+cost = 8
+requires = ["dsa_rg_ne_small_states"]
+region = "new_england"
+tags = ["RIS"]
+filters = ["RESEARCH", "NAVY_XP"]
+ai = 16
+reward = """
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = arms_factory size > 0 } }
+	add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+}
+add_tech_bonus = { name = dsa_rg_ne_the_torpedo_station bonus = 0.5 uses = 1 category = ss_tech category = naval_equipment }
+navy_experience = 10
+"""
+
+[[focus]]
+id = "dsa_rg_ne_saylesville_answered"
+name = "Saylesville Answered"
+desc = "In September 1934 the Guard fired into the pickets at Saylesville and killed Charles Gorcynski, who was eighteen, and William Blackwood, who was forty-four. The state will say so, pay their families, and forbid the Guard to be used in a strike again."
+icon = "GFX_focus_generic_court"
+x = 96
+y = 2
+cost = 8
+requires = ["dsa_rg_ne_the_torpedo_station"]
+region = "new_england"
+tags = ["RIS"]
+filters = ["STABILITY"]
+ai = 7
+reward = """
+dsa_push_industrial_unions = yes
+add_stability = 0.03
+add_political_power = -25
+"""
+
+[[focus]]
+id = "dsa_rg_ne_one_town_one_senator"
+name = "One Town, One Senator"
+desc = "Until a year ago a village of a few hundred had the same voice in the Senate as Providence. The seizure of 1935 broke that system without replacing it. Write the replacement down."
+icon = "GFX_focus_generic_treaty"
+x = 100
+y = 2
+cost = 8
+requires = ["dsa_rg_ne_the_torpedo_station"]
+region = "new_england"
+tags = ["RIS"]
+filters = ["POLITICAL"]
+ai = 7
+reward = """
+dsa_strengthen_government = yes
+add_popularity = { ideology = democratic popularity = 0.05 }
+"""
+
+[[focus]]
+id = "dsa_rg_ne_the_war_college"
+name = "The College at Newport"
+desc = "The Naval War College still has its war games and its faculty. Officers of any friendly navy may enroll. The fees are reasonable."
+icon = "GFX_goal_generic_navy_doctrines_tactics"
+x = 98
+y = 3
+cost = 8
+requires_any = ["dsa_rg_ne_saylesville_answered", "dsa_rg_ne_one_town_one_senator"]
+region = "new_england"
+tags = ["RIS"]
+filters = ["NAVY_XP"]
+ai = 7
+reward = """
+add_doctrine_cost_reduction = { name = dsa_rg_ne_the_war_college cost_reduction = 0.5 uses = 1 category = naval_doctrine }
+navy_experience = 10
+"""
+
+[[focus]]
+id = "dsa_rg_ne_one_companys_state"
+name = "One Company's State"
+desc = "The du Pont company makes the state's living, the du Ponts pay a large part of its taxes, and one of them collects the taxes. It is a well-run arrangement. It is not quite a republic."
+icon = "GFX_focus_INS_work_with_oil_barons"
+x = 98
+y = 1
+cost = 5
+requires = ["dsa_rg_ne_small_states"]
+region = "new_england"
+tags = ["DEL"]
+filters = ["POLITICAL"]
+ai = 7
+reward = """
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_rg_ne_tax_the_fortune"
+name = "Tax the Fortune"
+desc = "Schools and relief should not depend on whether a rich man is in a good mood. Pass a tax on great fortunes, in a state where everybody knows whose fortunes are meant."
+icon = "GFX_focus_CHL_strengthen_the_central_bank"
+x = 96
+y = 2
+cost = 8
+requires = ["dsa_rg_ne_one_companys_state"]
+exclusive = ["dsa_rg_ne_ask_the_company"]
+region = "new_england"
+tags = ["DEL"]
+filters = ["INDUSTRY", "STABILITY"]
+ai_raw = """
+base = 9
+modifier = { factor = 4 has_government = communism }
+"""
+reward = """
+add_ideas = dsa_rg_ne_fortune_taxed_spirit
+dsa_calm_business_federation = yes
+add_political_power = -25
+"""
+
+[[focus]]
+id = "dsa_rg_ne_ask_the_company"
+name = "Ask the Company"
+desc = "The company has engineers, chemists and accountants, and the state has a stamp. Lend them the stamp."
+icon = "GFX_goal_generic_military_deal"
+x = 100
+y = 2
+cost = 8
+requires = ["dsa_rg_ne_one_companys_state"]
+region = "new_england"
+tags = ["DEL"]
+filters = ["INDUSTRY", "RESEARCH"]
+ai_raw = """
+base = 9
+modifier = { factor = 2 has_government = neutrality }
+"""
+reward = """
+add_ideas = dsa_rg_ne_company_state_spirit
+dsa_push_business_federation = yes
+"""
+
+[[focus]]
+id = "dsa_rg_ne_neoprene"
+name = "Neoprene"
+desc = "Wallace Carothers and his group at the Experimental Station made a synthetic rubber in 1930 and a synthetic silk in 1935. Rubber comes from the other side of the world, and the other side of the world may close."
+icon = "GFX_goal_generic_oil_refinery"
+x = 100
+y = 3
+cost = 8
+requires = ["dsa_rg_ne_one_companys_state"]
+region = "new_england"
+tags = ["DEL"]
+filters = ["RESEARCH"]
+ai = 7
+reward = """
+add_tech_bonus = { name = dsa_rg_ne_neoprene bonus = 1.0 uses = 1 category = cat_synth_rubber category = synth_resources }
+"""
+
+[[focus]]
+id = "dsa_rg_ne_relief_is_not_charity"
+name = "Relief Is Not Charity"
+desc = "Delaware has left its hungry to private kindness, and private kindness has kept lists of who deserves it. Open a public office with a public budget."
+icon = "GFX_focus_generic_welfare"
+x = 96
+y = 3
+cost = 8
+requires = ["dsa_rg_ne_one_companys_state"]
+region = "new_england"
+tags = ["DEL"]
+filters = ["STABILITY"]
+ai = 7
+reward = """
+dsa_strengthen_relief = yes
+dsa_strengthen_relief = yes
+"""
+
+[[focus]]
+id = "dsa_rg_ne_guns_at_fort_dupont"
+name = "The Guns below the City"
+desc = "Fort DuPont watches the river below Wilmington, and the 198th Coast Artillery drills for a raid from the air. For a state this size it is a respectable army."
+icon = "GFX_focus_generic_coastal_fort"
+x = 98
+y = 4
+cost = 8
+requires_any = ["dsa_rg_ne_neoprene", "dsa_rg_ne_relief_is_not_charity"]
+region = "new_england"
+tags = ["DEL"]
+filters = ["ARMY_XP", "RESEARCH"]
+ai = 7
+reward = """
+army_experience = 10
+add_tech_bonus = { name = dsa_rg_ne_guns_at_fort_dupont bonus = 0.5 uses = 1 category = artillery }
+"""
+
+[[focus]]
+id = "dsa_rg_ne_the_schools_he_built"
+name = "The Schools He Built"
+desc = "Pierre du Pont paid for school buildings all over Delaware, eighty-six of them for Black children, because the state would not. The buildings are good. The state still runs two sets of them."
+icon = "GFX_focus_ARG_universidad_de_buenos_aires"
+x = 91
+y = 1
+cost = 8
+requires = ["dsa_rg_ne_small_states"]
+region = "new_england"
+tags = ["DEL"]
+filters = ["POLITICAL", "RESEARCH"]
+ai = 7
+reward = """
+dsa_strengthen_government = yes
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_rg_ne_one_set_of_schools"
+name = "One Set of Schools"
+desc = "Louis Redding is the only Black lawyer at the Delaware bar, and he has read the state constitution more closely than the people who wrote separate schools into it. Strike the clause out."
+icon = "GFX_focus_ARG_universidad_de_buenos_aires"
+x = 91
+y = 2
+cost = 8
+requires = ["dsa_rg_ne_the_schools_he_built"]
+region = "new_england"
+tags = ["DEL"]
+filters = ["STABILITY", "MANPOWER"]
+ai = 6
+reward = """
+dsa_push_civil_rights = yes
+add_tech_bonus = { name = dsa_rg_ne_one_set_of_schools bonus = 0.5 uses = 1 category = industry }
+add_manpower = 1000
+add_stability = -0.02
+"""
+
+# ---------------------------------------------------------------- The Plains ----
+
+[[focus]]
+id = "dsa_rg_pl_the_middle"
+name = "The Middle of the Continent"
+desc = "Wheat, corn, cattle and debt, and not enough rain. Nobody has ever wanted to conquer this country. Everybody has always wanted to eat."
+icon = "GFX_goal_generic_national_unity"
+x = 98
+y = 0
+cost = 5
+region = "plains"
+filters = ["POLITICAL"]
+ai = 7
+reward = """
+add_political_power = 25
+add_stability = 0.02
+"""
+
+[[focus]]
+id = "dsa_rg_pl_the_farm_debt"
+name = "The Note on the Farm"
+desc = "Half the farms are mortgaged for more than they would fetch. In some counties the neighbors stand around the auctioneer with a rope and bid a penny. The state cannot be on both sides of that crowd."
+icon = "GFX_focus_generic_farmland"
+x = 91
+y = 1
+cost = 8
+requires = ["dsa_rg_pl_the_middle"]
+region = "plains"
+filters = ["INDUSTRY"]
+ai = 7
+reward = """
+add_political_power = 25
+dsa_strengthen_farms = yes
+"""
+
+[[focus]]
+id = "dsa_rg_pl_farmer_keeps"
+name = "The Farmer Keeps the Farm"
+desc = "Make the moratorium permanent. No family that works its land will be put off it for debt, and the bank may wait, or take the matter up with the rope."
+icon = "GFX_focus_generic_farmland"
+x = 89
+y = 2
+cost = 8
+requires = ["dsa_rg_pl_the_farm_debt"]
+exclusive = ["dsa_rg_pl_note_is_good"]
+region = "plains"
+filters = ["STABILITY"]
+ai_raw = """
+base = 12
+modifier = { factor = 2 has_government = communism }
+modifier = { factor = 1.5 has_government = neutrality }
+"""
+reward = """
+add_ideas = dsa_rg_pl_farmer_keeps_spirit
+dsa_push_farmer_labor = yes
+"""
+
+[[focus]]
+id = "dsa_rg_pl_note_is_good"
+name = "The Note Is Good"
+desc = "A state whose debts are not paid will not be lent to twice. The sales go on, with a deputy at each, and the money comes here and not next door."
+icon = "GFX_focus_CHL_strengthen_the_central_bank"
+x = 93
+y = 2
+cost = 8
+requires = ["dsa_rg_pl_the_farm_debt"]
+region = "plains"
+filters = ["INDUSTRY"]
+ai_raw = """
+base = 8
+modifier = { factor = 1.5 has_government = fascism }
+"""
+reward = """
+add_ideas = dsa_rg_pl_note_is_good_spirit
+dsa_push_business_federation = yes
+dsa_calm_farmer_labor = yes
+"""
+
+[[focus]]
+id = "dsa_rg_pl_cost_of_production"
+name = "Cost of Production"
+desc = "The Farm Holiday men have asked for one thing for four years: that a bushel fetch what it costs to raise. Set the price by law and send inspectors to the elevators."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 89
+y = 3
+cost = 8
+requires = ["dsa_rg_pl_farmer_keeps"]
+region = "plains"
+filters = ["STABILITY"]
+ai = 7
+reward = """
+dsa_strengthen_farms = yes
+dsa_push_farmer_labor = yes
+"""
+
+[[focus]]
+id = "dsa_rg_pl_cooperative_elevators"
+name = "Cooperative Elevators"
+desc = "The farmers will own the elevator, the creamery and the oil station, and vote on who runs them."
+icon = "GFX_goal_generic_construct_civ_factory"
+x = 89
+y = 4
+cost = 8
+requires = ["dsa_rg_pl_cost_of_production"]
+region = "plains"
+filters = ["INDUSTRY"]
+ai = 16
+reward = """
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = industrial_complex size > 0 } }
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_rg_pl_money_for_machine_shops"
+name = "Money for the Machine Shops"
+desc = "Banks that are sure of their money will lend it. Lend it first to the shops that mend tractors, because they can also make other things."
+icon = "GFX_goal_generic_construct_civ_factory"
+x = 93
+y = 3
+cost = 8
+requires = ["dsa_rg_pl_note_is_good"]
+region = "plains"
+filters = ["INDUSTRY"]
+ai = 16
+reward = """
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = industrial_complex size > 0 } }
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_rg_pl_fewer_farms"
+name = "Fewer Farms, Larger Ones"
+desc = "One man with a tractor can work the land of four families. The other three load a truck and go west. The books balance, and there is room now in the schoolhouse."
+icon = "GFX_goal_generic_army_motorized"
+x = 93
+y = 4
+cost = 8
+requires = ["dsa_rg_pl_money_for_machine_shops"]
+region = "plains"
+filters = ["INDUSTRY"]
+ai = 6
+reward = """
+dsa_strengthen_works = yes
+add_political_power = 50
+add_manpower = -1000
+"""
+
+[[focus]]
+id = "dsa_rg_pl_grass_on_blown_land"
+name = "Grass on the Blown Land"
+desc = "Some of this ground should never have been plowed. Pay for contour furrows and windbreaks, and put the worst of it back into grass. The state will do it, because there is nobody else."
+icon = "GFX_focus_generic_land_reclamation"
+x = 91
+y = 5
+cost = 10
+requires_any = ["dsa_rg_pl_cooperative_elevators", "dsa_rg_pl_fewer_farms"]
+region = "plains"
+filters = ["INDUSTRY", "STABILITY"]
+ai = 7
+reward = """
+add_stability = 0.03
+dsa_strengthen_farms = yes
+"""
+
+[[focus]]
+id = "dsa_rg_pl_who_sells_the_wheat"
+name = "Who Sells the Wheat?"
+desc = "In 1933 North Dakota shut its borders to wheat until the price rose. It rose a little. The embargo failed because nobody else joined it. Everybody remembers both halves of the lesson."
+icon = "GFX_goal_generic_trade"
+x = 106
+y = 1
+cost = 8
+requires = ["dsa_rg_pl_the_middle"]
+region = "plains"
+filters = ["INTERNATIONAL_TRADE"]
+ai = 7
+reward = """
+add_political_power = 25
+dsa_strengthen_standing = yes
+"""
+
+[[focus]]
+id = "dsa_rg_pl_wheat_pool"
+name = "A Pool of the Wheat States"
+desc = "Sell together or do not sell. A floor under the price, agreed between governments, with every state's share written down so that nobody can cheat quietly."
+icon = "GFX_goal_generic_alliance"
+x = 104
+y = 2
+cost = 8
+requires = ["dsa_rg_pl_who_sells_the_wheat"]
+exclusive = ["dsa_rg_pl_open_market"]
+region = "plains"
+filters = ["INTERNATIONAL_TRADE"]
+ai_raw = """
+base = 10
+modifier = { factor = 1.5 has_government = neutrality }
+modifier = { factor = 1.5 has_government = communism }
+"""
+reward = """
+add_ideas = dsa_rg_pl_wheat_pool_spirit
+"""
+
+[[focus]]
+id = "dsa_rg_pl_open_market"
+name = "Sell to Whoever Pays"
+desc = "Others may hold their wheat back and be noble. We will sell ours while they do it."
+icon = "GFX_focus_generic_concessions"
+x = 108
+y = 2
+cost = 8
+requires = ["dsa_rg_pl_who_sells_the_wheat"]
+region = "plains"
+filters = ["INTERNATIONAL_TRADE"]
+ai_raw = """
+base = 10
+modifier = { factor = 1.2 has_government = democratic }
+"""
+reward = """
+add_ideas = dsa_rg_pl_open_market_spirit
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_rg_pl_one_scale_for_all"
+name = "One Scale for Every State"
+desc = "The same grade, the same weight and the same freight rate from here to the lakes. It sounds dull, and farmers have gone to jail for less."
+icon = "GFX_focus_generic_railroad"
+x = 104
+y = 3
+cost = 8
+requires = ["dsa_rg_pl_wheat_pool"]
+region = "plains"
+filters = ["INDUSTRY", "INTERNATIONAL_TRADE"]
+ai = 7
+reward = """
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = infrastructure size > 0 } }
+	add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+}
+dsa_strengthen_standing = yes
+"""
+
+[[focus]]
+id = "dsa_rg_pl_bulls_and_wagons"
+name = "The Red Bull and the Santa Fe"
+desc = "The 34th and the 35th Divisions were each raised from several of these states, and their men still know one another. States that sell together can drill together."
+icon = "GFX_focus_generic_manpower"
+x = 104
+y = 4
+cost = 8
+requires = ["dsa_rg_pl_one_scale_for_all"]
+region = "plains"
+filters = ["ARMY_XP"]
+ai = 7
+reward = """
+army_experience = 20
+dsa_strengthen_training = yes
+"""
+
+[[focus]]
+id = "dsa_rg_pl_a_buyer_overseas"
+name = "A Buyer Overseas"
+desc = "Europe's harvests are poor and its armies are growing. There is a ship at New Orleans and another at Duluth, and both captains have cash."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 108
+y = 3
+cost = 8
+requires = ["dsa_rg_pl_open_market"]
+region = "plains"
+filters = ["INTERNATIONAL_TRADE"]
+ai = 7
+reward = """
+dsa_strengthen_standing = yes
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_rg_pl_guards_on_the_state_line"
+name = "Guards on the State Line"
+desc = "Trucks of cheap grain cross at night. So do men looking for a harvest to join and a state to vote in. Put a man on each road."
+icon = "GFX_focus_generic_military_mission"
+x = 108
+y = 4
+cost = 8
+requires = ["dsa_rg_pl_a_buyer_overseas"]
+region = "plains"
+filters = ["MANPOWER"]
+ai = 7
+reward = """
+dsa_strengthen_reserves = yes
+add_manpower = 1000
+"""
+
+[[focus]]
+id = "dsa_rg_pl_a_bad_year_stored"
+name = "A Bad Year in Storage"
+desc = "There will be another dry summer. When it comes there will be a year's bread in the elevators, and it will not be for sale."
+icon = "GFX_goal_generic_consumer_goods"
+x = 106
+y = 5
+cost = 8
+requires_any = ["dsa_rg_pl_bulls_and_wagons", "dsa_rg_pl_guards_on_the_state_line"]
+region = "plains"
+filters = ["STABILITY"]
+ai = 7
+reward = """
+add_stability = 0.03
+dsa_strengthen_relief = yes
+"""
+
+[[focus]]
+id = "dsa_rg_pl_roads_without_hills"
+name = "Roads Without Hills"
+desc = "There is nothing on the plains to stop an army and nowhere for it to hide. It will be won by whoever has engines, and every farm boy here can fix one."
+icon = "GFX_goal_generic_army_motorized"
+x = 106
+y = 6
+cost = 10
+requires = ["dsa_rg_pl_a_bad_year_stored"]
+region = "plains"
+filters = ["RESEARCH", "ARMY_XP"]
+available = "date > 1938.12.31"
+ai = 7
+reward = """
+add_tech_bonus = { name = dsa_rg_pl_roads_without_hills bonus = 0.5 uses = 1 category = motorized_equipment category = armor }
+army_experience = 15
+"""
+
+[[focus]]
+id = "dsa_rg_pl_public_power"
+name = "Power Owned by the Public"
+desc = "George Norris has argued for most of his life that a river belongs to everyone who drinks from it. Let each district own its lines and its plant, and send no dividends to Chicago."
+icon = "GFX_focus_generic_hydroelectric_energy"
+x = 98
+y = 1
+cost = 8
+requires = ["dsa_rg_pl_the_middle"]
+region = "plains"
+tags = ["NEB"]
+filters = ["INDUSTRY", "POLITICAL"]
+ai = 7
+reward = """
+dsa_strengthen_works = yes
+add_political_power = 25
+dsa_calm_business_federation = yes
+"""
+
+[[focus]]
+id = "dsa_rg_pl_a_dam_on_the_platte"
+name = "A Dam on the Platte"
+desc = "A great earth dam on the North Platte would hold three dry years' water for the farms below it. It was meant to be built with Washington's money. It will be built with ours, and slowly."
+icon = "GFX_focus_generic_land_reclamation"
+x = 96
+y = 2
+cost = 12
+requires = ["dsa_rg_pl_public_power"]
+region = "plains"
+tags = ["NEB"]
+filters = ["INDUSTRY"]
+ai = 16
+reward = """
+if = {
+	limit = { 1200 = { is_owned_and_controlled_by = ROOT } }
+	1200 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = industrial_complex size > 0 } }
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_rg_pl_the_near_north_side"
+name = "The Near North Side"
+desc = "Black families in Omaha live where the deeds let them, and the deeds let them live in one district. Void the covenants, and let a packinghouse worker buy a house on any street he can afford."
+icon = "GFX_focus_generic_low_cost_housing"
+x = 100
+y = 2
+cost = 8
+requires = ["dsa_rg_pl_public_power"]
+region = "plains"
+tags = ["NEB"]
+filters = ["STABILITY", "MANPOWER"]
+ai = 7
+reward = """
+dsa_push_civil_rights = yes
+dsa_strengthen_relief = yes
+add_manpower = 1000
+add_stability = -0.02
+"""
+
+[[focus]]
+id = "dsa_rg_pl_the_army_building"
+name = "The Army Building in Omaha"
+desc = "The Seventh Corps Area had its headquarters in Omaha, with maps, clerks and a staff that knew every regiment on the Plains. They have not been paid. Pay them."
+icon = "GFX_goal_generic_army_doctrines"
+x = 98
+y = 3
+cost = 8
+requires_any = ["dsa_rg_pl_a_dam_on_the_platte", "dsa_rg_pl_the_near_north_side"]
+region = "plains"
+tags = ["NEB"]
+filters = ["ARMY_XP"]
+ai = 7
+reward = """
+add_doctrine_cost_reduction = { name = dsa_rg_pl_the_army_building cost_reduction = 0.5 uses = 1 category = land_doctrine }
+dsa_strengthen_training = yes
+"""
+
+[[focus]]
+id = "dsa_rg_pl_the_granary"
+name = "The Ever-Normal Granary"
+desc = "Henry Wallace of Des Moines edits a farm paper, breeds corn and quotes Joseph on the seven fat years. His idea is simple: buy in the good years, store it, and sell in the bad ones."
+icon = "GFX_goal_generic_consumer_goods"
+x = 98
+y = 1
+cost = 8
+requires = ["dsa_rg_pl_the_middle"]
+region = "plains"
+tags = ["IOW"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 7
+reward = """
+dsa_strengthen_farms = yes
+dsa_strengthen_farms = yes
+"""
+
+[[focus]]
+id = "dsa_rg_pl_tractors_into_transmissions"
+name = "Tractors into Transmissions"
+desc = "The Deere works at Waterloo can cut a gear for a tractor. A tank needs the same gear, with less patience for mistakes."
+icon = "GFX_goal_generic_army_motorized"
+x = 96
+y = 2
+cost = 8
+requires = ["dsa_rg_pl_the_granary"]
+region = "plains"
+tags = ["IOW"]
+filters = ["RESEARCH"]
+ai = 7
+reward = """
+add_tech_bonus = { name = dsa_rg_pl_tractors_into_transmissions bonus = 1.0 uses = 1 category = armor category = motorized_equipment }
+add_equipment_to_stockpile = { type = motorized_equipment amount = 100 }
+"""
+
+[[focus]]
+id = "dsa_rg_pl_the_law_of_1884"
+name = "The Law of 1884"
+desc = "Iowa has had a civil rights act for fifty years. It forbids a restaurant to turn away a Black customer, and restaurants do it every day. Prosecute one."
+icon = "GFX_focus_generic_improve_the_administration"
+x = 100
+y = 2
+cost = 8
+requires = ["dsa_rg_pl_the_granary"]
+region = "plains"
+tags = ["IOW"]
+filters = ["STABILITY", "MANPOWER"]
+ai = 7
+reward = """
+dsa_push_civil_rights = yes
+dsa_strengthen_government = yes
+add_manpower = 1000
+add_stability = -0.02
+"""
+
+[[focus]]
+id = "dsa_rg_pl_radios_from_cedar_rapids"
+name = "Radios from Cedar Rapids"
+desc = "The Collins company in Cedar Rapids builds some of the best radio sets on the continent. An army that spreads itself over these distances needs a good many of them."
+icon = "GFX_focus_generic_radio_communication"
+x = 98
+y = 3
+cost = 8
+requires_any = ["dsa_rg_pl_tractors_into_transmissions", "dsa_rg_pl_the_law_of_1884"]
+region = "plains"
+tags = ["IOW"]
+filters = ["RESEARCH", "ARMY_XP"]
+ai = 7
+reward = """
+add_tech_bonus = { name = dsa_rg_pl_radios_from_cedar_rapids bonus = 0.5 uses = 1 category = electronics category = radar_tech }
+army_experience = 10
+"""
+
+[[focus]]
+id = "dsa_rg_pl_a_bank_that_issues_money"
+name = "A Bank That Issues Money"
+desc = "Everyone else is inventing a state bank in a hurry. The Bank of North Dakota has been open since 1919, and it has already learned what not to do."
+icon = "GFX_focus_CHL_strengthen_the_central_bank"
+x = 98
+y = 1
+cost = 8
+requires = ["dsa_rg_pl_the_middle"]
+region = "plains"
+tags = ["NDK"]
+filters = ["INDUSTRY"]
+ai = 7
+reward = """
+add_political_power = 50
+dsa_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_rg_pl_the_mill_sets_the_price"
+name = "The Mill Sets the Price"
+desc = "The State Mill at Grand Forks can pay more for wheat than it is worth and call it policy. The other buyers must then match it or go home."
+icon = "GFX_goal_generic_production"
+x = 96
+y = 2
+cost = 8
+requires = ["dsa_rg_pl_a_bank_that_issues_money"]
+region = "plains"
+tags = ["NDK"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 7
+reward = """
+dsa_strengthen_farms = yes
+dsa_push_farmer_labor = yes
+add_tech_bonus = { name = dsa_rg_pl_the_mill_sets_the_price bonus = 0.5 uses = 1 category = industry }
+"""
+
+[[focus]]
+id = "dsa_rg_pl_not_a_munition_maker"
+name = "Not a Munitions Maker among Us"
+desc = "Gerald Nye spent two years asking arms makers how much they had made from the last war. His own state has none, and thinks better of itself for it. It will defend its line and lend nobody a regiment."
+icon = "GFX_goal_generic_neutrality_focus"
+x = 100
+y = 2
+cost = 8
+requires = ["dsa_rg_pl_a_bank_that_issues_money"]
+region = "plains"
+tags = ["NDK"]
+filters = ["MANPOWER", "STABILITY"]
+ai = 7
+reward = """
+dsa_strengthen_reserves = yes
+add_manpower = 1000
+add_war_support = -0.03
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_rg_pl_the_bottomlands_stay"
+name = "The Bottomlands Are Not for Sale"
+desc = "The Mandan, Hidatsa and Arikara farm the best land on the Missouri, and engineers keep drawing dams across it. Put it in a treaty between governments that the land is theirs and the water will not be raised over it."
+icon = "GFX_focus_generic_diverse_army"
+x = 98
+y = 3
+cost = 8
+requires_any = ["dsa_rg_pl_the_mill_sets_the_price", "dsa_rg_pl_not_a_munition_maker"]
+region = "plains"
+tags = ["NDK"]
+filters = ["STABILITY"]
+ai = 8
+reward = """
+dsa_push_native_sovereignty = yes
+dsa_strengthen_standing = yes
+add_stability = 0.02
+"""
+
+[[focus]]
+id = "dsa_rg_pl_the_homestake_question"
+name = "The Homestake Question"
+desc = "The largest gold mine in the hemisphere is at Lead, in a continent that has run out of money. Its owners live elsewhere. East of the Missouri they would like to tax the ore. West of it they would like to keep their jobs."
+icon = "GFX_focus_usa_reestablish_the_gold_standard"
+x = 98
+y = 1
+cost = 5
+requires = ["dsa_rg_pl_the_middle"]
+region = "plains"
+tags = ["SDK"]
+filters = ["POLITICAL"]
+ai = 7
+reward = """
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_rg_pl_tax_the_ore"
+name = "Tax the Ore"
+desc = "Every ton pays, and the money goes to the counties that are blowing away. The Black Hills will remember who voted for it."
+icon = "GFX_focus_CHL_strengthen_the_central_bank"
+x = 96
+y = 2
+cost = 8
+requires = ["dsa_rg_pl_the_homestake_question"]
+exclusive = ["dsa_rg_pl_a_royalty_bargain"]
+region = "plains"
+tags = ["SDK"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 11
+reward = """
+dsa_strengthen_relief = yes
+dsa_strengthen_farms = yes
+dsa_push_farmer_labor = yes
+dsa_push_absaroka = yes
+"""
+
+[[focus]]
+id = "dsa_rg_pl_a_royalty_bargain"
+name = "A Bargain at Lead"
+desc = "The company sells its gold through the state and pays a fixed royalty. In return nobody in Pierre says the word tax again. It is less money, and it comes every month."
+icon = "GFX_goal_generic_military_deal"
+x = 100
+y = 2
+cost = 8
+requires = ["dsa_rg_pl_the_homestake_question"]
+region = "plains"
+tags = ["SDK"]
+filters = ["INDUSTRY", "INTERNATIONAL_TRADE"]
+ai = 9
+reward = """
+dsa_strengthen_works = yes
+dsa_strengthen_standing = yes
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_rg_pl_the_treaty_of_1868"
+name = "The Treaty of 1868"
+desc = "The Black Hills were promised to the Lakota by treaty and taken nine years later. The government that broke the treaty is gone, and the people it was made with are not. Sit down with them as one government with another, and begin with the land."
+icon = "GFX_focus_generic_diverse_army"
+x = 98
+y = 3
+cost = 8
+requires_any = ["dsa_rg_pl_tax_the_ore", "dsa_rg_pl_a_royalty_bargain"]
+region = "plains"
+tags = ["SDK"]
+filters = ["STABILITY", "MANPOWER"]
+ai = 8
+reward = """
+dsa_push_native_sovereignty = yes
+add_manpower = 1000
+add_stability = 0.03
+add_political_power = -25
+"""
+
+# --------------------------------------------- The Mountain West, and Oregon ----
+
+[[focus]]
+id = "dsa_rg_mw_the_public_domain"
+name = "What the Union Left Behind"
+desc = "Most of the land in the West belonged to Washington: range, forest, ore, dam sites and rivers. On one December day it became ours. So did the leases, the lawsuits and the fires."
+icon = "GFX_goal_generic_national_unity"
+x = 98
+y = 0
+cost = 5
+region = "mountain"
+filters = ["POLITICAL"]
+ai = 7
+reward = """
+add_political_power = 25
+add_stability = 0.02
+"""
+
+[[focus]]
+id = "dsa_rg_mw_who_owns_the_west"
+name = "Who Owns the West?"
+desc = "Two crowds are waiting outside the land office. One wants the ground kept for everybody. The other has brought drilling rigs. Both of them voted for the governor."
+icon = "GFX_focus_generic_land_reclamation"
+x = 91
+y = 1
+cost = 8
+requires = ["dsa_rg_mw_the_public_domain"]
+region = "mountain"
+filters = ["POLITICAL", "INDUSTRY"]
+ai = 7
+reward = """
+add_political_power = 25
+dsa_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_rg_mw_the_landlord"
+name = "The State Is the Landlord"
+desc = "Nothing is sold. The land is let for a term, at a rent, with conditions, and the rent builds the roads."
+icon = "GFX_focus_generic_treaty"
+x = 89
+y = 2
+cost = 8
+requires = ["dsa_rg_mw_who_owns_the_west"]
+exclusive = ["dsa_rg_mw_ninety_nine_years"]
+region = "mountain"
+filters = ["INDUSTRY", "POLITICAL"]
+ai_raw = """
+base = 10
+modifier = { factor = 3 has_government = communism }
+modifier = { factor = 1.2 has_government = democratic }
+"""
+reward = """
+add_ideas = dsa_rg_mw_landlord_spirit
+dsa_calm_business_federation = yes
+"""
+
+[[focus]]
+id = "dsa_rg_mw_ninety_nine_years"
+name = "Lease It to Those Who Can Dig"
+desc = "The state cannot run a mine and knows it. Give the companies long leases and get out of their way. We will be rich, and we will be told what to do."
+icon = "GFX_focus_INS_work_with_oil_barons"
+x = 93
+y = 2
+cost = 8
+requires = ["dsa_rg_mw_who_owns_the_west"]
+region = "mountain"
+filters = ["INDUSTRY"]
+ai_raw = """
+base = 10
+modifier = { factor = 1.5 has_government = neutrality }
+modifier = { factor = 1.5 has_government = fascism }
+"""
+reward = """
+add_ideas = dsa_rg_mw_leases_spirit
+dsa_push_business_federation = yes
+"""
+
+[[focus]]
+id = "dsa_rg_mw_a_public_power_district"
+name = "A Public Power District"
+desc = "The dam sites are public, so the power will be too. A sawmill, a pump and a kitchen light all come off the same line."
+icon = "GFX_focus_generic_hydroelectric_energy"
+x = 89
+y = 3
+cost = 8
+requires = ["dsa_rg_mw_the_landlord"]
+region = "mountain"
+filters = ["INDUSTRY"]
+ai = 16
+reward = """
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = industrial_complex size > 0 } }
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_rg_mw_rent_from_the_range"
+name = "Rent from the Range"
+desc = "Every steer on public grass pays by the month, and a board of ranchers decides how many the grass can stand. They are harder on one another than any inspector would be."
+icon = "GFX_goal_generic_cavalry"
+x = 89
+y = 4
+cost = 8
+requires = ["dsa_rg_mw_a_public_power_district"]
+region = "mountain"
+filters = ["INDUSTRY", "STABILITY"]
+ai = 7
+reward = """
+dsa_strengthen_farms = yes
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_rg_mw_a_spur_to_the_mine"
+name = "A Spur to Every Mine"
+desc = "The companies will build the railroad if they may own it. It goes from the pit to the smelter, and it stops at the store."
+icon = "GFX_focus_generic_railroad"
+x = 93
+y = 3
+cost = 8
+requires = ["dsa_rg_mw_ninety_nine_years"]
+region = "mountain"
+filters = ["INDUSTRY"]
+ai = 16
+reward = """
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = infrastructure size > 0 } }
+	add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+}
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = industrial_complex size > 0 } }
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_rg_mw_smelters_relit"
+name = "Smelters Relit"
+desc = "There is smoke over the camps again. Where there is smoke there is a payroll, and where there is a payroll there will be a union, whatever the lease says."
+icon = "GFX_focus_generic_steel_mill"
+x = 93
+y = 4
+cost = 8
+requires = ["dsa_rg_mw_a_spur_to_the_mine"]
+region = "mountain"
+filters = ["RESEARCH"]
+ai = 7
+reward = """
+add_tech_bonus = { name = dsa_rg_mw_smelters_relit bonus = 0.5 uses = 1 category = industry }
+dsa_push_industrial_unions = yes
+"""
+
+[[focus]]
+id = "dsa_rg_mw_a_map_of_what_we_own"
+name = "A Map of What We Own"
+desc = "The geologists who worked for the federal survey have maps, mules and no employer. Hire them before the companies do."
+icon = "GFX_goal_generic_scientific_exchange"
+x = 91
+y = 5
+cost = 8
+requires_any = ["dsa_rg_mw_rent_from_the_range", "dsa_rg_mw_smelters_relit"]
+region = "mountain"
+filters = ["RESEARCH"]
+ai = 7
+reward = """
+add_tech_bonus = { name = dsa_rg_mw_a_map_of_what_we_own bonus = 1.0 uses = 1 category = excavation_tech }
+"""
+
+[[focus]]
+id = "dsa_rg_mw_no_court_for_the_river"
+name = "The River Has No Court"
+desc = "For thirty years the western states sued one another over water, and the Supreme Court divided it by the bucket. The Supreme Court cannot enforce that now. There is less water than there was."
+icon = "GFX_focus_generic_court"
+x = 106
+y = 1
+cost = 8
+requires = ["dsa_rg_mw_the_public_domain"]
+region = "mountain"
+filters = ["INTERNATIONAL_TRADE"]
+ai = 7
+reward = """
+add_political_power = 25
+dsa_strengthen_standing = yes
+"""
+
+[[focus]]
+id = "dsa_rg_mw_river_compact"
+name = "A Compact of the Rivers"
+desc = "Everyone on the river signs, or the compact is worth nothing. Each state gets less than it says it needs, which is how you know it is fair."
+icon = "GFX_focus_generic_treaty"
+x = 104
+y = 2
+cost = 8
+requires = ["dsa_rg_mw_no_court_for_the_river"]
+exclusive = ["dsa_rg_mw_our_water"]
+region = "mountain"
+filters = ["INTERNATIONAL_TRADE"]
+ai_raw = """
+base = 12
+modifier = { factor = 1.5 has_government = democratic }
+"""
+reward = """
+add_ideas = dsa_rg_mw_river_compact_spirit
+"""
+
+[[focus]]
+id = "dsa_rg_mw_our_water"
+name = "What Falls Here Is Ours"
+desc = "The snow falls on our mountains. If the people downstream would like some, they can make an offer."
+icon = "GFX_goal_generic_demand_territory"
+x = 108
+y = 2
+cost = 8
+requires = ["dsa_rg_mw_no_court_for_the_river"]
+region = "mountain"
+filters = ["WAR_SUPPORT", "INTERNATIONAL_TRADE"]
+ai_raw = """
+base = 8
+modifier = { factor = 1.5 has_government = neutrality }
+modifier = { factor = 2 has_government = fascism }
+"""
+reward = """
+add_ideas = dsa_rg_mw_our_water_spirit
+add_war_support = 0.05
+"""
+
+[[focus]]
+id = "dsa_rg_mw_gauges_on_every_ditch"
+name = "Gauges on Every Ditch"
+desc = "Nobody will trust a promise about water. They may trust a brass gauge that both sides can read."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 104
+y = 3
+cost = 8
+requires = ["dsa_rg_mw_river_compact"]
+region = "mountain"
+filters = ["INDUSTRY"]
+ai = 7
+reward = """
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = infrastructure size > 0 } }
+	add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+}
+dsa_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_rg_mw_the_old_divisions"
+name = "The Old Divisions"
+desc = "The Guard regiments of the mountain states used to camp together every summer, in divisions no single one of them could fill. The camps are still there, and so are the men."
+icon = "GFX_focus_generic_manpower"
+x = 104
+y = 4
+cost = 8
+requires = ["dsa_rg_mw_gauges_on_every_ditch"]
+region = "mountain"
+filters = ["ARMY_XP"]
+ai = 7
+reward = """
+army_experience = 20
+dsa_strengthen_training = yes
+"""
+
+[[focus]]
+id = "dsa_rg_mw_riders_at_the_headgates"
+name = "Riders at the Headgates"
+desc = "Every headgate gets a lock and a man to stand by it. Men have been shot over a headgate for less than this summer will bring."
+icon = "GFX_focus_generic_military_mission"
+x = 108
+y = 3
+cost = 8
+requires = ["dsa_rg_mw_our_water"]
+region = "mountain"
+filters = ["MANPOWER"]
+ai = 7
+reward = """
+dsa_strengthen_reserves = yes
+add_manpower = 1000
+"""
+
+[[focus]]
+id = "dsa_rg_mw_dams_of_our_own"
+name = "Dams of Our Own"
+desc = "Water that is still in the mountains is still ours. Keep it there as long as we can."
+icon = "GFX_focus_generic_land_reclamation"
+x = 108
+y = 4
+cost = 8
+requires = ["dsa_rg_mw_riders_at_the_headgates"]
+region = "mountain"
+filters = ["INDUSTRY"]
+ai = 7
+reward = """
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = infrastructure size > 0 } }
+	add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+}
+dsa_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_rg_mw_mountain_men"
+name = "Men Who Know the Snow"
+desc = "Packers, trappers, miners and ski runners can already do what a flatland army would need two years to learn."
+icon = "GFX_goal_generic_fortify_city"
+x = 106
+y = 5
+cost = 8
+requires_any = ["dsa_rg_mw_the_old_divisions", "dsa_rg_mw_dams_of_our_own"]
+region = "mountain"
+filters = ["RESEARCH", "ARMY_XP"]
+ai = 7
+reward = """
+add_tech_bonus = { name = dsa_rg_mw_mountain_men bonus = 1.0 uses = 1 category = mountaineers_tech }
+army_experience = 10
+"""
+
+[[focus]]
+id = "dsa_rg_mw_the_passes_hold"
+name = "The Passes Hold"
+desc = "There are only so many ways across these mountains, and we have driven a truck over every one of them. Decide now which bridges go first."
+icon = "GFX_goal_generic_defence"
+x = 106
+y = 6
+cost = 10
+requires = ["dsa_rg_mw_mountain_men"]
+region = "mountain"
+filters = ["WAR_SUPPORT", "RESEARCH"]
+available = "date > 1938.12.31"
+ai = 7
+reward = """
+add_war_support = 0.05
+add_tech_bonus = { name = dsa_rg_mw_the_passes_hold bonus = 0.5 uses = 1 category = cat_fortification category = engineers_tech }
+"""
+
+[[focus]]
+id = "dsa_rg_mw_rockets_at_roswell"
+name = "Rockets at Roswell"
+desc = "Robert Goddard fires rockets into the desert sky on another man's money, and that money is now in another country. The state can afford about one such professor."
+icon = "GFX_goal_generic_scientific_exchange"
+x = 98
+y = 1
+cost = 8
+requires = ["dsa_rg_mw_the_public_domain"]
+region = "mountain"
+tags = ["NMX"]
+filters = ["RESEARCH"]
+ai = 7
+reward = """
+add_tech_bonus = { name = dsa_rg_mw_rockets_at_roswell bonus = 1.0 uses = 1 category = rocketry }
+add_political_power = -25
+"""
+
+[[focus]]
+id = "dsa_rg_mw_the_gallup_prisoners"
+name = "The Gallup Prisoners"
+desc = "The coal towns have been under soldiers, and miners' families have been put across the border for a riot most of them only watched. Open the cells, take the troops out, and let the families come home."
+icon = "GFX_focus_generic_court"
+x = 96
+y = 2
+cost = 8
+requires = ["dsa_rg_mw_rockets_at_roswell"]
+region = "mountain"
+tags = ["NMX"]
+filters = ["STABILITY"]
+ai = 7
+reward = """
+dsa_push_industrial_unions = yes
+dsa_push_mexican_american_rights = yes
+add_stability = 0.03
+add_political_power = -25
+"""
+
+[[focus]]
+id = "dsa_rg_mw_potash_and_oil"
+name = "Potash and Oil"
+desc = "Potash at Carlsbad and oil at Hobbs are the only things the state sells that anybody is short of. Sell them for things we are short of."
+icon = "GFX_goal_generic_oil_refinery"
+x = 100
+y = 2
+cost = 8
+requires = ["dsa_rg_mw_rockets_at_roswell"]
+region = "mountain"
+tags = ["NMX"]
+filters = ["INDUSTRY", "INTERNATIONAL_TRADE"]
+ai = 7
+reward = """
+random_owned_controlled_state = {
+	limit = { has_resources_amount = { resource = oil amount > 0 } }
+	add_resource = { type = oil amount = 4 }
+}
+dsa_strengthen_standing = yes
+"""
+
+[[focus]]
+id = "dsa_rg_mw_the_vote_at_isleta"
+name = "The Vote at Isleta"
+desc = "The Pueblos were governing themselves here before there was a Spain. The state constitution calls them Indians not taxed and keeps them from the polls. Take the words out."
+icon = "GFX_focus_generic_vote"
+x = 98
+y = 3
+cost = 8
+requires_any = ["dsa_rg_mw_the_gallup_prisoners", "dsa_rg_mw_potash_and_oil"]
+region = "mountain"
+tags = ["NMX"]
+filters = ["STABILITY", "MANPOWER"]
+ai = 8
+reward = """
+dsa_push_native_sovereignty = yes
+add_manpower = 1000
+add_stability = 0.02
+"""
+
+[[focus]]
+id = "dsa_rg_mw_the_mountain_of_molybdenum"
+name = "A Mountain of Molybdenum"
+desc = "Three-quarters of the world's molybdenum comes out of one mountain at Climax. Every steelmaker who wants armor plate has to be polite to Denver."
+icon = "GFX_focus_generic_mining_industry"
+x = 98
+y = 1
+cost = 8
+requires = ["dsa_rg_mw_the_public_domain"]
+region = "mountain"
+tags = ["CLR"]
+filters = ["INDUSTRY", "INTERNATIONAL_TRADE"]
+ai = 7
+reward = """
+dsa_strengthen_standing = yes
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_rg_mw_the_inquiry_at_ludlow"
+name = "The Inquiry at Ludlow"
+desc = "In 1914 the Guard burned a tent colony at Ludlow, and women and children died in a pit beneath it. In 1927 police fired on pickets at the Columbine. No one answered for either. Hold the inquiry, in public, with the families in the front row."
+icon = "GFX_focus_generic_court"
+x = 96
+y = 2
+cost = 8
+requires = ["dsa_rg_mw_the_mountain_of_molybdenum"]
+region = "mountain"
+tags = ["CLR"]
+filters = ["STABILITY"]
+ai = 7
+reward = """
+dsa_push_industrial_unions = yes
+dsa_strengthen_relief = yes
+add_political_power = -25
+"""
+
+[[focus]]
+id = "dsa_rg_mw_a_tunnel_to_grand_lake"
+name = "A Tunnel from Grand Lake"
+desc = "The water falls on the west side of the Divide, and the beet fields are on the east. A long tunnel would settle it, if the west side is given a reservoir of its own first."
+icon = "GFX_goal_generic_construct_infrastructure"
+x = 100
+y = 2
+cost = 8
+requires = ["dsa_rg_mw_the_mountain_of_molybdenum"]
+region = "mountain"
+tags = ["CLR"]
+filters = ["INDUSTRY"]
+ai = 7
+reward = """
+if = {
+	limit = { 382 = { is_owned_and_controlled_by = ROOT } }
+	382 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+dsa_strengthen_farms = yes
+"""
+
+[[focus]]
+id = "dsa_rg_mw_soldiers_on_skis"
+name = "Soldiers on Skis"
+desc = "Teach a regiment to live above the timberline all winter. No one else on the continent has one, and no one else has the winter."
+icon = "GFX_goal_generic_fortify_city"
+x = 98
+y = 3
+cost = 8
+requires_any = ["dsa_rg_mw_the_inquiry_at_ludlow", "dsa_rg_mw_a_tunnel_to_grand_lake"]
+region = "mountain"
+tags = ["CLR"]
+filters = ["ARMY_XP"]
+ai = 7
+reward = """
+add_doctrine_cost_reduction = { name = dsa_rg_mw_soldiers_on_skis cost_reduction = 0.5 uses = 1 category = land_doctrine }
+army_experience = 15
+"""
+
+[[focus]]
+id = "dsa_rg_mw_teapot_dome_is_ours"
+name = "Teapot Dome Is Ours"
+desc = "A cabinet secretary went to prison for leasing the Navy's oil at Teapot Dome. The Navy is gone and the oil is still there. This time the lease will be read aloud first."
+icon = "GFX_goal_generic_oil_refinery"
+x = 98
+y = 1
+cost = 8
+requires = ["dsa_rg_mw_the_public_domain"]
+region = "mountain"
+tags = ["WYO"]
+filters = ["INDUSTRY"]
+ai = 7
+reward = """
+random_owned_controlled_state = {
+	limit = { has_resources_amount = { resource = oil amount > 0 } }
+	add_resource = { type = oil amount = 4 }
+}
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_rg_mw_pay_fort_warren"
+name = "Pay Fort Warren"
+desc = "There are more regular soldiers outside Cheyenne than the state could ever have raised, and they are waiting for a paymaster. Pay them out of the oil, and swear them in."
+icon = "GFX_goal_generic_army_doctrines"
+x = 96
+y = 2
+cost = 8
+requires = ["dsa_rg_mw_teapot_dome_is_ours"]
+region = "mountain"
+tags = ["WYO"]
+filters = ["ARMY_XP"]
+ai = 7
+reward = """
+army_experience = 20
+dsa_strengthen_training = yes
+add_political_power = -25
+"""
+
+[[focus]]
+id = "dsa_rg_mw_a_road_to_sheridan"
+name = "A Road to Sheridan"
+desc = "The north talks of leaving to form a state called Absaroka, and it means about half of it. Build the roads it was promised before it means the rest."
+icon = "GFX_focus_generic_road_investment"
+x = 100
+y = 2
+cost = 8
+requires = ["dsa_rg_mw_teapot_dome_is_ours"]
+region = "mountain"
+tags = ["WYO"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 7
+reward = """
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = infrastructure size > 0 } }
+	add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+}
+dsa_calm_absaroka = yes
+dsa_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_rg_mw_wind_river"
+name = "Wind River"
+desc = "In 1878 the Army settled the Northern Arapaho on the Eastern Shoshone's land and asked neither. The claim has sat in a court that has closed. Settle it with both nations at the table, in land and in money."
+icon = "GFX_focus_generic_diverse_army"
+x = 98
+y = 3
+cost = 8
+requires_any = ["dsa_rg_mw_pay_fort_warren", "dsa_rg_mw_a_road_to_sheridan"]
+region = "mountain"
+tags = ["WYO"]
+filters = ["STABILITY"]
+ai = 8
+reward = """
+dsa_push_native_sovereignty = yes
+dsa_strengthen_relief = yes
+add_stability = 0.02
+"""
+
+[[focus]]
+id = "dsa_rg_mw_the_keys_to_the_dam"
+name = "The Keys to the Dam"
+desc = "The contractors have finished the greatest dam in the world and are looking for somebody to give the keys to. Half of it stands in Nevada. Half of Nevada has come to look at it."
+icon = "GFX_focus_generic_hydroelectric_energy"
+x = 98
+y = 1
+cost = 5
+requires = ["dsa_rg_mw_the_public_domain"]
+region = "mountain"
+tags = ["NEV"]
+filters = ["INDUSTRY"]
+ai = 7
+reward = """
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_rg_mw_power_for_los_angeles"
+name = "Power for Los Angeles"
+desc = "Los Angeles will buy every kilowatt, pay on the first of the month, and take a friendly interest in Nevada's borders."
+icon = "GFX_goal_generic_trade"
+x = 96
+y = 2
+cost = 8
+requires = ["dsa_rg_mw_the_keys_to_the_dam"]
+exclusive = ["dsa_rg_mw_power_for_las_vegas"]
+region = "mountain"
+tags = ["NEV"]
+filters = ["INDUSTRY", "INTERNATIONAL_TRADE"]
+ai = 9
+reward = """
+dsa_strengthen_standing = yes
+dsa_strengthen_works = yes
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_rg_mw_power_for_las_vegas"
+name = "Power for Las Vegas"
+desc = "Keep the current at home. Las Vegas is a railroad stop with a few thousand people. It could be a factory town, if anyone can be persuaded to work in that heat."
+icon = "GFX_goal_generic_construct_civ_factory"
+x = 100
+y = 2
+cost = 8
+requires = ["dsa_rg_mw_the_keys_to_the_dam"]
+region = "mountain"
+tags = ["NEV"]
+filters = ["INDUSTRY", "RESEARCH"]
+ai = 16
+reward = """
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = industrial_complex size > 0 } }
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_tech_bonus = { name = dsa_rg_mw_power_for_las_vegas bonus = 0.5 uses = 1 category = industry }
+"""
+
+[[focus]]
+id = "dsa_rg_mw_the_magazines_at_hawthorne"
+name = "The Magazines at Hawthorne"
+desc = "The Navy kept its ammunition for the Pacific in bunkers at Hawthorne, guarded by a few Marines. It is the largest stock of anything in the state. Some of it can be swapped for rifles."
+icon = "GFX_goal_generic_small_arms"
+x = 98
+y = 3
+cost = 8
+requires_any = ["dsa_rg_mw_power_for_los_angeles", "dsa_rg_mw_power_for_las_vegas"]
+region = "mountain"
+tags = ["NEV"]
+filters = ["ARMY_XP"]
+ai = 7
+reward = """
+add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 }
+add_equipment_to_stockpile = { type = support_equipment amount = 50 }
+army_experience = 10
+"""
+
+[[focus]]
+id = "dsa_rg_mw_morrison_and_knudsen"
+name = "Morrison and Knudsen"
+desc = "The Boise firm of Morrison-Knudsen helped to build the great dam on the Colorado. It would like something to build at home."
+icon = "GFX_goal_generic_construction2"
+x = 98
+y = 1
+cost = 8
+requires = ["dsa_rg_mw_the_public_domain"]
+region = "mountain"
+tags = ["IDA"]
+filters = ["INDUSTRY", "RESEARCH"]
+ai = 7
+reward = """
+dsa_strengthen_works = yes
+add_tech_bonus = { name = dsa_rg_mw_morrison_and_knudsen bonus = 1.0 uses = 1 category = construction_tech }
+"""
+
+[[focus]]
+id = "dsa_rg_mw_the_sunshine_mine"
+name = "The Sunshine Mine"
+desc = "Nobody in Washington will ever buy silver again. Everyone else is printing scrip that needs something behind it. The Sunshine has the something."
+icon = "GFX_focus_usa_reestablish_the_gold_standard"
+x = 96
+y = 2
+cost = 8
+requires = ["dsa_rg_mw_morrison_and_knudsen"]
+region = "mountain"
+tags = ["IDA"]
+filters = ["INDUSTRY", "INTERNATIONAL_TRADE"]
+ai = 7
+reward = """
+dsa_strengthen_standing = yes
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_rg_mw_five_dollars_a_day"
+name = "Five Dollars a Day in the Woods"
+desc = "The loggers want five dollars a day and a bunk that is not on top of another man's. The governor has met such requests with the Guard before. Try meeting this one with a table."
+icon = "GFX_focus_FIN_finnish_federation_of_trade_unions"
+x = 100
+y = 2
+cost = 8
+requires = ["dsa_rg_mw_morrison_and_knudsen"]
+region = "mountain"
+tags = ["IDA"]
+filters = ["STABILITY"]
+ai = 7
+reward = """
+dsa_push_industrial_unions = yes
+dsa_strengthen_relief = yes
+add_stability = 0.02
+add_political_power = -25
+"""
+
+[[focus]]
+id = "dsa_rg_mw_a_road_to_the_panhandle"
+name = "A Road to the Panhandle"
+desc = "It is quicker to go from Boise to Coeur d'Alene through two other states than through Idaho. The Panhandle has noticed, and Spokane has noticed the Panhandle."
+icon = "GFX_focus_generic_road_investment"
+x = 98
+y = 3
+cost = 8
+requires_any = ["dsa_rg_mw_the_sunshine_mine", "dsa_rg_mw_five_dollars_a_day"]
+region = "mountain"
+tags = ["IDA"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 7
+reward = """
+if = {
+	limit = { 1112 = { is_owned_and_controlled_by = ROOT } }
+	1112 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+if = {
+	limit = { 1128 = { is_owned_and_controlled_by = ROOT } }
+	1128 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+add_stability = 0.02
+"""
+
+[[focus]]
+id = "dsa_rg_mw_a_dam_at_bonneville"
+name = "A Dam at Bonneville"
+desc = "In 1929 the Army's engineers counted ten good places to dam the Columbia, and nobody built one. The first place on the list is Bonneville. Begin."
+icon = "GFX_focus_generic_hydroelectric_energy"
+x = 98
+y = 1
+cost = 8
+requires = ["dsa_rg_mw_the_public_domain"]
+region = "mountain"
+tags = ["ORE"]
+filters = ["INDUSTRY"]
+ai = 7
+reward = """
+dsa_strengthen_works = yes
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_rg_mw_power_for_the_granges"
+name = "Power for the Granges"
+desc = "The Grange has wanted public power since before there was a dam to make it. Sell at cost, and to farmers first."
+icon = "GFX_focus_generic_farmland"
+x = 96
+y = 2
+cost = 8
+requires = ["dsa_rg_mw_a_dam_at_bonneville"]
+exclusive = ["dsa_rg_mw_let_the_utilities"]
+region = "mountain"
+tags = ["ORE"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 10
+reward = """
+dsa_strengthen_farms = yes
+dsa_push_production_for_use = yes
+dsa_calm_business_federation = yes
+"""
+
+[[focus]]
+id = "dsa_rg_mw_let_the_utilities"
+name = "Let the Utilities Have It"
+desc = "The private companies have the lines, the customers and the cash. They will take the whole output and send Salem a check."
+icon = "GFX_focus_INS_work_with_oil_barons"
+x = 100
+y = 2
+cost = 8
+requires = ["dsa_rg_mw_a_dam_at_bonneville"]
+region = "mountain"
+tags = ["ORE"]
+filters = ["INDUSTRY"]
+ai = 16
+reward = """
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = industrial_complex size > 0 } }
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+dsa_push_business_federation = yes
+add_stability = -0.02
+"""
+
+[[focus]]
+id = "dsa_rg_mw_recognize_the_timber_workers"
+name = "Recognize the Timber Workers"
+desc = "Two men in three were out of work in the woods at the bottom of the slump, and the ones who struck in 1935 met the state police. Sign with them, and set crews to replanting the Tillamook burn."
+icon = "GFX_focus_generic_workers"
+x = 98
+y = 3
+cost = 8
+requires_any = ["dsa_rg_mw_power_for_the_granges", "dsa_rg_mw_let_the_utilities"]
+region = "mountain"
+tags = ["ORE"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 7
+reward = """
+dsa_push_industrial_unions = yes
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = infrastructure size > 0 } }
+	add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+}
+add_stability = 0.02
+"""
+
+#  The Deep South. Written under docs/lore.md, Portrayal of sensitive history ----
+
+[[focus]]
+id = "dsa_rg_so_land_and_the_vote"
+name = "Land and the Vote"
+desc = "Two questions were settled here a long time ago by the people who profited from the answers: who keeps the accounts of a tenant's crop, and who may vote. Washington cannot be blamed for either now."
+icon = "GFX_goal_generic_national_unity"
+x = 98
+y = 0
+cost = 5
+region = "south"
+filters = ["POLITICAL"]
+ai = 7
+reward = """
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_rg_so_who_keeps_the_books"
+name = "Who Keeps the Books?"
+desc = "A sharecropper buys seed, meal and shoes on credit from the man who owns the land, sells him the cotton, and is told in December what is left. There is usually nothing left. The tenants' union wants to see the figures."
+icon = "GFX_focus_generic_farmland"
+x = 91
+y = 1
+cost = 8
+requires = ["dsa_rg_so_land_and_the_vote"]
+region = "south"
+filters = ["STABILITY"]
+ai = 7
+reward = """
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_rg_so_a_contract_in_writing"
+name = "A Contract in Writing"
+desc = "Every tenant gets a written lease, a receipt for the cotton, and the right to join the Southern Tenant Farmers' Union, whose members are Black and white and meet in the same room. Planters will say it cannot be done. It is done everywhere else."
+icon = "GFX_focus_generic_improve_the_administration"
+x = 89
+y = 2
+cost = 8
+requires = ["dsa_rg_so_who_keeps_the_books"]
+exclusive = ["dsa_rg_so_the_planters_settlement"]
+region = "south"
+filters = ["STABILITY", "MANPOWER"]
+ai_raw = """
+base = 10
+modifier = { factor = 2 has_government = communism }
+modifier = { factor = 0.2 has_government = fascism }
+"""
+reward = """
+add_ideas = dsa_rg_so_written_lease_spirit
+dsa_push_industrial_unions = yes
+add_political_power = -25
+"""
+
+[[focus]]
+id = "dsa_rg_so_the_planters_settlement"
+name = "The Planter's Settlement"
+desc = "The landlord's figures stand, as they always have. The families who thought the state might read them have their answer. Some of them will be in Memphis by the weekend, and Chicago by spring."
+icon = "GFX_focus_usa_honor_the_confederacy"
+x = 93
+y = 2
+cost = 8
+requires = ["dsa_rg_so_who_keeps_the_books"]
+region = "south"
+filters = ["POLITICAL"]
+ai_raw = """
+base = 6
+modifier = { factor = 2 has_government = fascism }
+modifier = { factor = 1.5 has_government = neutrality }
+"""
+reward = """
+add_ideas = dsa_rg_so_planters_book_spirit
+dsa_push_business_federation = yes
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_rg_so_a_tenancy_court"
+name = "A Tenancy Court"
+desc = "A judge rides the cotton counties in settlement week with a scale and an adding machine. He is offered a good many dinners, and declines them."
+icon = "GFX_focus_generic_court"
+x = 89
+y = 3
+cost = 8
+requires = ["dsa_rg_so_a_contract_in_writing"]
+region = "south"
+filters = ["STABILITY"]
+ai = 7
+reward = """
+dsa_strengthen_order = yes
+dsa_strengthen_farms = yes
+"""
+
+[[focus]]
+id = "dsa_rg_so_land_for_those_who_work_it"
+name = "Land for Those Who Work It"
+desc = "The state holds farms forfeited for taxes. Sell them in forty-acre pieces, on long terms, to the families who have been working them, with a cooperative gin to share."
+icon = "GFX_focus_generic_farmland"
+x = 89
+y = 4
+cost = 8
+requires = ["dsa_rg_so_a_tenancy_court"]
+region = "south"
+filters = ["INDUSTRY", "STABILITY"]
+ai = 16
+reward = """
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = industrial_complex size > 0 } }
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_rg_so_the_december_reckoning"
+name = "The December Reckoning"
+desc = "The crop moves to the compress on better roads, and the profits move with it. The cabins empty. Labor agents from the north wait at the depots, and the sheriffs cannot arrest them all."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 93
+y = 3
+cost = 8
+requires = ["dsa_rg_so_the_planters_settlement"]
+region = "south"
+filters = ["INDUSTRY"]
+ai = 6
+reward = """
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = infrastructure size > 0 } }
+	add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+}
+dsa_push_industrial_unions = yes
+dsa_push_civil_rights = yes
+"""
+
+[[focus]]
+id = "dsa_rg_so_machines_for_the_missing"
+name = "Machines for the Missing"
+desc = "There are no longer enough hands to pick the cotton, so the larger planters are buying tractors. They cost more than an honest settlement would have."
+icon = "GFX_goal_generic_army_motorized"
+x = 93
+y = 4
+cost = 8
+requires = ["dsa_rg_so_the_december_reckoning"]
+region = "south"
+filters = ["INDUSTRY"]
+ai = 6
+reward = """
+dsa_strengthen_farms = yes
+add_manpower = -1500
+"""
+
+[[focus]]
+id = "dsa_rg_so_besides_cotton"
+name = "Something Besides Cotton"
+desc = "Peas, cattle, pine and peaches. A state that lives on one crop does whatever the price of that crop tells it to."
+icon = "GFX_goal_generic_scientific_exchange"
+x = 91
+y = 5
+cost = 8
+requires_any = ["dsa_rg_so_land_for_those_who_work_it", "dsa_rg_so_machines_for_the_missing"]
+region = "south"
+filters = ["RESEARCH"]
+ai = 7
+reward = """
+add_tech_bonus = { name = dsa_rg_so_besides_cotton bonus = 0.5 uses = 1 category = industry }
+dsa_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_rg_so_the_rolls"
+name = "The Rolls"
+desc = "The poll tax must be paid months before the election. The registrar may ask a Black teacher to explain a clause of the constitution, and may ask a white farmer nothing. The party that always wins does not let Black citizens vote in its primary. Every part of it was designed."
+icon = "GFX_focus_generic_vote"
+x = 105
+y = 1
+cost = 8
+requires = ["dsa_rg_so_land_and_the_vote"]
+region = "south"
+filters = ["POLITICAL"]
+ai = 7
+reward = """
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_rg_so_open_the_rolls"
+name = "Open the Rolls"
+desc = "Suspend the poll tax and tell the registrars to register. The teachers and preachers who have been trying for years will be at the courthouse door when it opens. So will others, who mean to stop them. The Guard will be there as well."
+icon = "GFX_focus_generic_treaty"
+x = 103
+y = 2
+cost = 10
+requires = ["dsa_rg_so_the_rolls"]
+exclusive = ["dsa_rg_so_keep_the_rolls_closed"]
+region = "south"
+filters = ["POLITICAL", "STABILITY"]
+ai_raw = """
+base = 6
+modifier = { factor = 3 has_government = communism }
+modifier = { factor = 0 has_government = fascism }
+"""
+reward = """
+dsa_push_civil_rights = yes
+dsa_push_far_right = yes
+add_stability = -0.04
+add_political_power = -25
+"""
+
+[[focus]]
+id = "dsa_rg_so_keep_the_rolls_closed"
+name = "Keep the Rolls Closed"
+desc = "Write the old rules into the new constitution. A great part of the people of the state will be governed without being asked, taxed for schools their children may not enter, and conscripted by a government they cannot remove. Nothing is gained by it that was not already held."
+icon = "GFX_focus_generic_strike_at_democracy2"
+x = 107
+y = 2
+cost = 10
+requires = ["dsa_rg_so_the_rolls"]
+region = "south"
+filters = ["POLITICAL"]
+ai_raw = """
+base = 1
+modifier = { factor = 4 has_government = fascism }
+"""
+reward = """
+add_ideas = dsa_rg_so_closed_rolls_spirit
+dsa_push_civil_rights = yes
+dsa_push_far_right = yes
+add_political_power = -25
+"""
+
+[[focus]]
+id = "dsa_rg_so_registrars_who_register"
+name = "Registrars Who Register"
+desc = "A registrar who turns away a citizen loses the post and pays a fine to the person refused. After the third fine the lines move faster."
+icon = "GFX_focus_generic_manpower"
+x = 103
+y = 3
+cost = 8
+requires = ["dsa_rg_so_open_the_rolls"]
+region = "south"
+filters = ["STABILITY", "MANPOWER"]
+ai = 7
+reward = """
+dsa_push_civil_rights = yes
+dsa_strengthen_order = yes
+add_manpower = 1000
+"""
+
+[[focus]]
+id = "dsa_rg_so_one_primary"
+name = "One Primary for Everyone"
+desc = "The white primary is abolished, and candidates discover that they have several hundred thousand new constituents. It is remarkable how quickly some of them say they were always in favor."
+icon = "GFX_focus_generic_sympathetic_judges"
+x = 103
+y = 4
+cost = 10
+requires = ["dsa_rg_so_registrars_who_register"]
+region = "south"
+filters = ["POLITICAL", "MANPOWER"]
+ai = 7
+reward = """
+if = { limit = { NOT = { has_idea = dsa_franchise_restored_spirit } } add_ideas = dsa_franchise_restored_spirit }
+if = { limit = { has_idea = dsa_rg_so_closed_rolls_spirit } remove_ideas = dsa_rg_so_closed_rolls_spirit }
+add_popularity = { ideology = democratic popularity = 0.05 }
+add_stability = 0.02
+"""
+
+[[focus]]
+id = "dsa_rg_so_the_northbound_trains"
+name = "The Northbound Trains"
+desc = "They leave on Saturday nights with a suitcase and an address in Detroit. The teachers went first, then the carpenters. Now the army cannot find men and the sawmills cannot either, and at last somebody in the capitol asks why."
+icon = "GFX_focus_generic_railroad"
+x = 107
+y = 3
+cost = 8
+requires = ["dsa_rg_so_keep_the_rolls_closed"]
+region = "south"
+filters = ["MANPOWER"]
+ai = 8
+reward = """
+dsa_push_civil_rights = yes
+add_manpower = -2000
+"""
+
+[[focus]]
+id = "dsa_rg_so_open_them_after_all"
+name = "Open Them after All"
+desc = "The rules can be struck out by the same assembly that wrote them, and with more shame. Those who left will not all come back. Those who stayed will vote, and they will remember who it was that made them wait."
+icon = "GFX_focus_generic_sympathetic_judges"
+x = 107
+y = 4
+cost = 14
+requires = ["dsa_rg_so_the_northbound_trains"]
+region = "south"
+filters = ["POLITICAL", "MANPOWER"]
+available = "NOT = { has_government = fascism }"
+ai = 12
+reward = """
+if = { limit = { has_idea = dsa_rg_so_closed_rolls_spirit } remove_ideas = dsa_rg_so_closed_rolls_spirit }
+if = { limit = { NOT = { has_idea = dsa_franchise_restored_spirit } } add_ideas = dsa_franchise_restored_spirit }
+add_stability = -0.05
+add_political_power = -50
+"""
+
+[[focus]]
+id = "dsa_rg_so_the_sheriffs_prisoner"
+name = "The Sheriff's Prisoner"
+desc = "A mob needs a sheriff who looks away. Under the new law, a sheriff who loses a prisoner to a mob loses his badge the same day and his bond with it, and the county pays the family. The Association of Southern Women for the Prevention of Lynching has been asking sheriffs for that promise since 1930."
+icon = "GFX_focus_generic_sympathetic_judges"
+x = 105
+y = 3
+cost = 8
+requires = ["dsa_rg_so_the_rolls"]
+region = "south"
+filters = ["STABILITY"]
+ai = 8
+reward = """
+dsa_strengthen_order = yes
+dsa_push_civil_rights = yes
+dsa_calm_far_right = yes
+add_political_power = -25
+"""
+
+[[focus]]
+id = "dsa_rg_so_a_different_south"
+name = "A Different South"
+desc = "Nobody would call it finished. But there are Black jurors in the county courthouse, a tenant has bought the field he plowed, and last month a train came south with people on it."
+icon = "GFX_goal_generic_national_unity"
+x = 98
+y = 6
+cost = 10
+requires = ["dsa_rg_so_besides_cotton", "dsa_rg_so_one_primary"]
+region = "south"
+filters = ["STABILITY", "MANPOWER"]
+available = "date > 1938.12.31"
+ai = 7
+reward = """
+add_stability = 0.05
+add_war_support = 0.05
+dsa_strengthen_standing = yes
+add_manpower = 2000
+"""
+
+[[focus]]
+id = "dsa_rg_so_white_coal"
+name = "White Coal"
+desc = "Dam the Santee, send its water down the Cooper, and Charleston will have power and Columbia a port. Families live where the lake will be, many of them Black farmers with little to show in writing. They must be paid what the land is worth to them, before the water rises."
+icon = "GFX_focus_generic_hydroelectric_energy"
+x = 98
+y = 1
+cost = 8
+requires = ["dsa_rg_so_land_and_the_vote"]
+region = "south"
+tags = ["SCA"]
+filters = ["INDUSTRY"]
+ai = 7
+reward = """
+if = {
+	limit = { 1169 = { is_owned_and_controlled_by = ROOT } }
+	1169 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+dsa_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_rg_so_the_field_at_honea_path"
+name = "The Field at Honea Path"
+desc = "Seven men were shot dead outside the Chiquola mill in September 1934, most of them in the back. The governor grew up a few miles from there and once worked in a mill. Reopen the cases, and end the blacklist."
+icon = "GFX_focus_generic_workers"
+x = 96
+y = 2
+cost = 8
+requires = ["dsa_rg_so_white_coal"]
+region = "south"
+tags = ["SCA"]
+filters = ["STABILITY"]
+ai = 7
+reward = """
+dsa_push_industrial_unions = yes
+add_stability = 0.03
+add_political_power = -25
+"""
+
+[[focus]]
+id = "dsa_rg_so_a_hull_for_charleston"
+name = "A Hull for Charleston"
+desc = "The navy yard has cranes, a dry dock and nothing on the ways. Lay down something small and finish it."
+icon = "GFX_goal_generic_construct_naval_dockyard"
+x = 100
+y = 2
+cost = 8
+requires = ["dsa_rg_so_white_coal"]
+region = "south"
+tags = ["SCA"]
+filters = ["NAVY_XP", "RESEARCH"]
+ai = 16
+reward = """
+random_owned_controlled_state = {
+	limit = { is_coastal = yes free_building_slots = { building = dockyard size > 0 } }
+	add_building_construction = { type = dockyard level = 1 instant_build = yes }
+}
+navy_experience = 15
+"""
+
+[[focus]]
+id = "dsa_rg_so_nurses_for_the_low_country"
+name = "Nurses for the Low Country"
+desc = "Modjeska Simkins has spent five years driving to Black churches and schools with a tuberculosis test and no budget. Give the work a budget."
+icon = "GFX_focus_generic_welfare"
+x = 98
+y = 3
+cost = 8
+requires_any = ["dsa_rg_so_the_field_at_honea_path", "dsa_rg_so_a_hull_for_charleston"]
+region = "south"
+tags = ["SCA"]
+filters = ["STABILITY"]
+ai = 8
+reward = """
+dsa_strengthen_relief = yes
+dsa_push_civil_rights = yes
+add_manpower = 500
+"""
+
+[[focus]]
+id = "dsa_rg_so_bonds_for_factories"
+name = "Factories Bought with Bonds"
+desc = "Hugh White was elected on a promise to bring factories to a state that has hardly any. A town votes the bonds, builds the factory and leases it cheaply to anyone from the north who will run it. The question his brochures avoid is who will be hired."
+icon = "GFX_goal_generic_construction"
+x = 98
+y = 1
+cost = 8
+requires = ["dsa_rg_so_land_and_the_vote"]
+region = "south"
+tags = ["MSP"]
+filters = ["INDUSTRY"]
+ai = 7
+reward = """
+dsa_strengthen_works = yes
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_rg_so_hire_whoever_can_work"
+name = "Hire Whoever Can Work"
+desc = "A town that votes the bonds must open the door to everyone in the town. Some towns would sooner go without. Enough of them would not."
+icon = "GFX_goal_generic_construct_civ_factory"
+x = 96
+y = 2
+cost = 8
+requires = ["dsa_rg_so_bonds_for_factories"]
+exclusive = ["dsa_rg_so_hire_as_before"]
+region = "south"
+tags = ["MSP"]
+filters = ["INDUSTRY"]
+ai = 16
+reward = """
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = industrial_complex size > 0 } }
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+dsa_push_civil_rights = yes
+add_stability = -0.02
+"""
+
+[[focus]]
+id = "dsa_rg_so_hire_as_before"
+name = "The Bargain in the Brochure"
+desc = "The jobs are for white hands only, as the investors were promised. Half the workforce is shut out of the only new work in the state, so the plants open short of hands, wages stay at the bottom, and the depot is busy."
+icon = "GFX_focus_generic_strike_at_democracy2"
+x = 100
+y = 2
+cost = 8
+requires = ["dsa_rg_so_bonds_for_factories"]
+region = "south"
+tags = ["MSP"]
+filters = ["POLITICAL"]
+ai_raw = """
+base = 5
+modifier = { factor = 0.7 has_government = democratic }
+"""
+reward = """
+add_political_power = 25
+dsa_push_civil_rights = yes
+add_manpower = -1000
+add_stability = -0.02
+"""
+
+[[focus]]
+id = "dsa_rg_so_camp_shelby"
+name = "Camp Shelby"
+desc = "The state owns a camp south of Hattiesburg that once trained a division. It has pine barrens, rail sidings and room for ten times the army Mississippi has."
+icon = "GFX_goal_generic_army_doctrines"
+x = 98
+y = 3
+cost = 8
+requires_any = ["dsa_rg_so_hire_whoever_can_work", "dsa_rg_so_hire_as_before"]
+region = "south"
+tags = ["MSP"]
+filters = ["ARMY_XP"]
+ai = 7
+reward = """
+dsa_strengthen_training = yes
+army_experience = 15
+add_manpower = 500
+"""
+
+[[focus]]
+id = "dsa_rg_so_the_bauxite_stays"
+name = "The Bauxite Stays Here"
+desc = "Nearly all the continent's bauxite comes out of two Arkansas counties and goes to Pittsburgh by rail. Without it nobody builds an airplane. Ask for more than the freight."
+icon = "GFX_focus_generic_mining_industry"
+x = 98
+y = 1
+cost = 8
+requires = ["dsa_rg_so_land_and_the_vote"]
+region = "south"
+tags = ["ARK"]
+filters = ["INDUSTRY"]
+ai = 16
+reward = """
+if = {
+	limit = { 372 = { is_owned_and_controlled_by = ROOT } }
+	372 = { add_resource = { type = aluminium amount = 6 } }
+}
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = industrial_complex size > 0 } }
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_rg_so_the_marshal_of_earle"
+name = "The Case of the Marshal of Earle"
+desc = "Paul Peacher, town marshal of Earle, arrested Black men for having no job and worked them under guard on his own farm. That is slavery, and there is a law against it. Try him in a state court, and then look at the next county."
+icon = "GFX_focus_generic_court"
+x = 96
+y = 2
+cost = 8
+requires = ["dsa_rg_so_the_bauxite_stays"]
+region = "south"
+tags = ["ARK"]
+filters = ["STABILITY"]
+available = "date > 1936.5.15"
+ai = 7
+reward = """
+dsa_strengthen_order = yes
+dsa_push_civil_rights = yes
+add_manpower = 500
+"""
+
+[[focus]]
+id = "dsa_rg_so_strike_out_nineteen"
+name = "Strike Out Nineteen and Twenty"
+desc = "Amendment 19 forbids the state to raise a tax without three-quarters of the legislature. Amendment 20 forbids it to borrow without a referendum. They were meant to stop a bankrupt state from spending. They are now stopping it from recovering."
+icon = "GFX_focus_generic_improve_the_administration"
+x = 100
+y = 2
+cost = 8
+requires = ["dsa_rg_so_the_bauxite_stays"]
+region = "south"
+tags = ["ARK"]
+filters = ["POLITICAL", "INDUSTRY"]
+ai = 7
+reward = """
+dsa_strengthen_government = yes
+dsa_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_rg_so_the_206th_looks_up"
+name = "The 206th Looks Up"
+desc = "The state's antiaircraft regiment has batteries in towns that have never seen an enemy airplane, and few of any other kind. Give it something to aim at."
+icon = "GFX_goal_generic_army_artillery"
+x = 98
+y = 3
+cost = 8
+requires_any = ["dsa_rg_so_the_marshal_of_earle", "dsa_rg_so_strike_out_nineteen"]
+region = "south"
+tags = ["ARK"]
+filters = ["RESEARCH", "ARMY_XP"]
+ai = 7
+reward = """
+add_tech_bonus = { name = dsa_rg_so_the_206th_looks_up bonus = 1.0 uses = 1 category = cat_anti_air }
+army_experience = 15
+"""

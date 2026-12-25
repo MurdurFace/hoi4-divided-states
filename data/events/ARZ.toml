@@ -1,0 +1,357 @@
+# Events for the Arizona focus tree (docs/design/ARZ_tree.md). FROM is the country that sent the event. The state's dated
+# events stay in data/history/ARZ.toml.
+
+namespace = "dsa_arz"
+
+[[on_action]]
+hook = "on_startup"
+effect = """
+if = {
+	limit = { country_exists = ARZ }
+	ARZ = { country_event = { id = dsa_arz.16 days = 100 random_days = 40 } }
+}
+"""
+
+# ---- Half a River ----
+
+[[event]]
+n = 1
+title = "Arizona Proposes to Share the River"
+desc = "Phoenix offers a compact for Parker Dam. We would get our aqueduct and their consent to the end of it that stands on their bank. They would get power, a canal and an equal seat over the books. The Guardsmen have been told to stop pointing the machine gun at our cement mixer."
+picture = "GFX_report_event_generic_handshake"
+
+[[event.option]]
+name = "Sign. Los Angeles is thirsty."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 55
+modifier = { factor = 1.5 has_country_flag = dsa_agenda_survive }
+modifier = { factor = 0.4 has_country_flag = dsa_agenda_expand }
+modifier = { factor = 0 has_war_with = FROM }
+"""
+effect = """
+dsa_dsp_parker_dam_settle = yes
+set_global_flag = { flag = dsa_dsp_parker_dam_settled value = 1 days = 1095 }
+add_opinion_modifier = { target = FROM modifier = dsa_arz_parker }
+FROM = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_arz_parker }
+	country_event = { id = dsa_arz.2 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "We were first at the tap, and we have the bigger glass."
+ai_chance = 45
+effect = """
+FROM = { country_event = { id = dsa_arz.3 days = 1 } }
+"""
+
+[[event]]
+n = 2
+title = "California Signs"
+desc = "The river has been divided to the nearest hundred acre-feet. Both delegations went out afterward to look at it, in case it had changed."
+picture = "GFX_report_event_generic_sign_treaty1"
+
+[[event.option]]
+name = "It is the same color as before."
+effect = """
+add_stability = 0.03
+"""
+
+[[event]]
+n = 3
+title = "California Declines"
+desc = "Sacramento answers that California has a prior right to the water, a larger need of it, and most of the pipe."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Then the Guard stays where it is."
+effect = """
+add_war_support = 0.03
+add_political_power = 25
+"""
+
+# ---- A Door on the Gulf ----
+
+[[event]]
+n = 4
+title = "Arizona Asks for a Pier"
+desc = "Arizona would like to rent some sand. Phoenix proposes a pier on the coast of Sonora, a railroad to reach it, and a strip on each side of the line under its own customs men. The rent is good. Our officers recall that the last Americans who wanted only a railroad through here ended by buying the ground."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "Rent it to them, by the year."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 45
+modifier = { factor = 0.3 FROM = { has_country_flag = dsa_arz_watershed } }
+modifier = { factor = 0 has_war_with = FROM }
+"""
+effect = """
+add_political_power = 75
+add_opinion_modifier = { target = FROM modifier = dsa_arz_pier }
+FROM = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_arz_pier }
+	country_event = { id = dsa_arz.5 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "Mexico has sold enough of its north."
+ai_chance = 55
+effect = """
+add_stability = 0.02
+FROM = { country_event = { id = dsa_arz.6 days = 1 } }
+"""
+
+[[event]]
+n = 5
+title = "A Pier of Our Own"
+desc = "The pier is open. The first train brought the band, the governor and four hundred people in bathing suits, some of whom had never seen a wave and went back to report on it."
+picture = "GFX_report_event_generic_train"
+
+[[event.option]]
+name = "Arizona-by-the-Sea."
+effect = """
+add_ideas = dsa_arz_pier_on_the_gulf_spirit
+"""
+
+[[event]]
+n = 6
+title = "Mexico Declines"
+desc = "Mexico City regrets that no part of Sonora is for rent. The letter mentions 1853 twice."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "We can see the water from here."
+effect = """
+add_political_power = 25
+set_country_flag = dsa_arz_gulf_refused
+if = {
+	limit = { has_country_flag = dsa_arz_watershed }
+	add_war_support = 0.03
+}
+"""
+
+# ---- The Council at Window Rock ----
+
+[[event]]
+n = 7
+title = "Arizona Offers a Treaty"
+desc = "Phoenix asks the council for a treaty between equals. It would return grazing land on our southern and western lines, let our people in Arizona vote there, and promise to defend our border. The older members of the council have seen treaties. They have asked that this one be read out twice."
+picture = "GFX_report_event_generic_conference"
+
+[[event.option]]
+name = "We will sign, and we will keep the first copy."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 65
+modifier = { factor = 0 has_war_with = FROM }
+"""
+effect = """
+add_opinion_modifier = { target = FROM modifier = dsa_arz_window_rock }
+add_stability = 0.05
+add_manpower = 500
+FROM = {
+	add_opinion_modifier = { target = ROOT modifier = dsa_arz_window_rock }
+	country_event = { id = dsa_arz.8 days = 1 }
+}
+"""
+
+[[event.option]]
+name = "Let them mend their own law first, and then ask."
+ai_chance = 35
+effect = """
+add_political_power = 25
+FROM = { country_event = { id = dsa_arz.9 days = 1 } }
+"""
+
+[[event]]
+n = 8
+title = "The Treaty of Window Rock"
+desc = "The council has signed. A clerk asked what the treaty was to be called after, and was shown the hole in the rock."
+picture = "GFX_report_event_generic_sign_treaty2"
+
+[[event.option]]
+name = "Our word is on it."
+effect = """
+give_guarantee = FROM
+dsa_push_native_sovereignty = yes
+add_stability = 0.02
+"""
+
+[[event]]
+n = 9
+title = "The Council Declines"
+desc = "The council thanks Arizona for its letter. It notes that Arizona has been a state for a quarter of a century, that the Navajo could vote in none of it, and that it will wait to see the first ballot."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "That is fair."
+effect = """
+dsa_push_native_sovereignty = yes
+"""
+
+# ---- A Bill for Los Angeles ----
+
+[[event]]
+n = 10
+title = "A Bill for the Water"
+desc = "Arizona has read the meter on the Los Angeles aqueduct. The bill is itemized, and polite. It adds that the valve is an old one, and may need to be shut for repairs in the hottest part of the summer."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Pay it."
+trigger = "FROM = { exists = yes }"
+ai_chance = """
+base = 60
+modifier = { factor = 0 has_war_with = FROM }
+"""
+effect = """
+add_political_power = -75
+add_stability = -0.02
+FROM = { country_event = { id = dsa_arz.11 days = 1 } }
+"""
+
+[[event.option]]
+name = "We do not pay ransom for a river."
+ai_chance = 40
+effect = """
+add_timed_idea = { idea = dsa_water_rights_lost_spirit days = 730 }
+add_war_support = 0.05
+add_opinion_modifier = { target = FROM modifier = dsa_arz_water_bill }
+FROM = { country_event = { id = dsa_arz.12 days = 1 } }
+"""
+
+[[event]]
+n = 11
+title = "Los Angeles Pays"
+desc = "The check cleared."
+picture = "GFX_report_event_generic_stock_traders"
+
+[[event.option]]
+name = "Open the valve."
+effect = """
+add_timed_idea = { idea = dsa_arz_los_angeles_pays_spirit days = 730 }
+"""
+
+[[event]]
+n = 12
+title = "The Valve Needs Repairs"
+desc = "California will not pay. The valve has been closed for maintenance. Lawns are turning brown in Beverly Hills, and a studio has postponed a picture about the Flood."
+picture = "GFX_report_event_generic_construction_site"
+
+[[event.option]]
+name = "These old valves are a trial."
+effect = """
+add_political_power = 25
+add_war_support = 0.02
+"""
+
+# ---- The Whole Watershed ----
+
+[[event]]
+n = 13
+title = "Arizona Publishes a Map"
+desc = "A map has arrived from Phoenix. It shows the Colorado River and everything that drains into it in one color, with ARIZONA printed across the middle in capitals. Some of our towns are under the letter Z."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Send the Guard to the headgates."
+ai_chance = 55
+effect = """
+add_war_support = 0.04
+army_experience = 5
+"""
+
+[[event.option]]
+name = "Hang it in the lobby. People will want to see it."
+ai_chance = 45
+effect = """
+add_stability = 0.02
+"""
+
+# ---- Greater Arizona ----
+
+[[event]]
+n = 14
+title = "Greater Arizona"
+desc = "Arizona has finished. It holds the Colorado from the snowfields to the desert, and has declared the river a single country. Twenty-odd years ago Congress was not sure that the place was ready to be a state."
+picture = "GFX_report_event_generic_parliament"
+
+[[event.option]]
+name = "Then it was the smallest thing on the map."
+ai_chance = 50
+effect = """
+add_war_support = 0.03
+"""
+
+[[event.option]]
+name = "We are glad to live on another river."
+ai_chance = 50
+effect = """
+add_stability = 0.01
+"""
+
+# ---- Cheap Hands ----
+
+[[event]]
+n = 15
+title = "The Pickers Sit Down"
+desc = "The pickers have been offered less than last year, for the second year. This morning they went to the rows as usual and sat down in them. The growers want deputies by noon. The lettuce will not wait much longer than that."
+picture = "GFX_report_event_aggressive_farmers"
+trigger = "has_idea = dsa_arz_cheap_hands_spirit"
+
+[[event.option]]
+name = "Pay them. It was going to cost this in the end."
+ai_chance = 60
+effect = """
+add_political_power = -100
+swap_ideas = { remove_idea = dsa_arz_cheap_hands_spirit add_idea = dsa_arz_settled_pickers_spirit }
+dsa_push_farmer_labor = yes
+"""
+
+[[event.option]]
+name = "Give the growers their deputies."
+ai_chance = 40
+effect = """
+remove_ideas = dsa_arz_cheap_hands_spirit
+add_timed_idea = { idea = dsa_arz_rotting_crop_spirit days = 730 }
+add_stability = -0.05
+dsa_push_farmer_labor = yes
+dsa_push_far_right = yes
+"""
+
+# ---- Parker Dam again, 1936 (ARZ section 5: 1934 [2][29]; the second voyage is invented) ----
+
+[[event]]
+n = 16
+title = "The Navy Sails Again"
+desc = "California's crews are back at Parker, and one end of the cable is on our bank. Nellie Bush reports that both ferries have steam up. The last time they sailed, one of them ran foul of the cable and had to be freed by the men it had come to stop."
+picture = "GFX_report_event_generic_construction_site"
+trigger = "NOT = { has_global_flag = dsa_dsp_parker_dam_settled }"
+
+[[event.option]]
+name = "Send the fleet."
+ai_chance = 40
+effect = """
+add_war_support = 0.03
+army_experience = 5
+add_stability = -0.01
+"""
+
+[[event.option]]
+name = "Send a lawyer, on the first ferry."
+ai_chance = 40
+effect = """
+add_political_power = -25
+add_stability = 0.02
+"""
+
+[[event.option]]
+name = "Let them build. Cement is not an army."
+ai_chance = 20
+effect = """
+add_political_power = 25
+add_war_support = -0.03
+"""
