@@ -24,6 +24,8 @@ scored as in [testing_1_4.md](testing_1_4.md). What to look at is in [design/HAW
 | Truce rules, fourteen short forced games | May 1936 | See [design/truces.md](design/truces.md). In the last two the AI refuses the calls, a forced breach is found and punished, a truce kept is rewarded, and the state answers calls again afterwards |
 | 1.5f, historical AI off | January 1945, complete | No errors of ours. Three targets missed: 36 states left, six provinces gone from Confederation (one to five) and one signed new terms (two). Germany went to war in December 1938 and the world war reached most of North America. Nineteen American states had broken truces by January 1941, four of them more than 400 political power in debt, and only two states entered a federation. Washington restored the Union in January 1939 |
 | 1.5g, historical AI on | January 1945, complete | No errors of ours. One target missed: 42 states left. Washington never proclaimed the Union and ended with 26 legitimacy. One truce was broken in America in nine years |
+| 1.5h, historical AI off | January 1945, complete | First with the truce rules. No errors of ours. One target missed: 37 states left. The states noted 1,746 truces, kept 1,380 and broke one, in 1938; 55 times a state refused its allies' calls. Washington turned communist in March 1936 and restored the Union in April 1940, but only two states would enter it. Nine federated |
+| 1.5i, historical AI on | January 1945, complete | No errors of ours, and every target met: 29 states left, ten of them gone into a Union restored in September 1938 and eleven federated. One truce broken |
 
 ## Why more states are left
 
@@ -48,6 +50,6 @@ legitimacy a time.
 | Runs | Requests abroad | Proclaimed the Union | Offers of admission |
 | --- | --- | --- | --- |
 | 1.4p to 1.4w, eight | none | all eight, February 1938 to April 1940 | 12 to 23 |
-| 1.5a to 1.5e and 1.5g, six | 11 to 21 | four, November 1937 to July 1943 | 0, 0, 0, 6, 15, 15 |
+| 1.5a to 1.5g, seven | 11 to 21 | five, November 1937 to July 1943 | 0, 0, 0, 6, 15, 15, 15 |
 
-Now it asks abroad only with 125 political power in hand. Runs from 1.5h on have this and the truce rules.
+In 1.5h and 1.5i it asked abroad only with 125 political power in hand, and never did. Now it asks one capital in 300 days.
