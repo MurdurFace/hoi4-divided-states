@@ -8,6 +8,23 @@ Alaska is tier 5: about 65,000 people, no army to speak of, and an economy owned
 belongs to now. It has 51 focuses of its own beside the shared economy, Guard and foreign policy. The shared politics, the farms,
 Old Claims, the state lines and border fortifications are left out.
 
+## The land
+
+The mainland is four regions, by the four judicial divisions of the time [ALK 2], and the capital is Juneau. Attu is a fifth, as in
+the base game.
+
+| Region | State | Towns on the map | What the tree builds there |
+| --- | --- | --- | --- |
+| The Panhandle | 1247 | Juneau, Ketchikan | The yard, the canneries, the seaplanes at Sitka |
+| The South Coast | 463 | Anchorage, Unalaska | The railroad shops, Kennecott's leavings, Kodiak and Dutch Harbor |
+| The Interior | 1248 | Fairbanks | The dredges, Healy's coal, the North Road |
+| Nome and the Northwest | 1249 | Nome | An airfield. It has no room for industry |
+
+The provinces follow the divisions only roughly. The division populations add up to the census total but were not checked against
+the printed table. Building slots add up to three, against two when the mainland was one region. A reward goes only to a region Alaska
+still owns. The base game's Soviet claim names state 463 and Attu; a monthly hook adds the other three. Its Soviet and Austrian demands
+still hand over only those two.
+
 ## 1. Starting spirits
 
 Rule by Appointment, Seattle's Icebox, The Absentee Pack (new) and Sourdoughs and Bush Pilots. The first three have a way out.
