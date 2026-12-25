@@ -18,6 +18,7 @@ Finish a game you have running before you update.
 - In the Deep South, keeping the voting rolls closed is playable and is a loss on every line.
 - States can offer treaties to Virginia, Delaware, Cuba, Alabama, Massachusetts, New York, Colorado and Missouri. The other
   side always decides.
+- The Workshop thumbnail now shows the game's own map.
 
 ## 1.5.0 - the islands and the north
 
