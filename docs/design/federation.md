@@ -47,7 +47,7 @@ political power), and also leagues of one, which dissolve if their leader accept
 
 Washington has no charter and does not use this. It admits states by its own ladder (dynamics.md section 12.4). In run 1.0b
 it led eighteen states, sixteen of them Member States, and had merged with two by 1945, because it asked one state at a
-time and most said no. Now, once the Union is proclaimed, it can **Call a Convention of the States** every 270 days (50
+time and most said no. Now, once the Union is proclaimed, it can **Call a Convention of the States** every 210 days (50
 political power, 15 legitimacy). Up to three states are asked, Member States first, and each decides for itself. A Member
 State, a state in the Compact after 1940 and one that fears another giant accept more often.
 
