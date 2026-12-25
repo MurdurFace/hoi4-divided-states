@@ -29,6 +29,9 @@ scored as in [testing_1_4.md](testing_1_4.md). What to look at is in [design/HAW
 | 1.5j, historical AI off | January 1945, complete | First with federations in wartime. No errors of ours. One target missed: Delaware and North Dakota were lost by 1938. 21 states left, 14 of them gone into a Union restored in December 1937 and 15 federated. Truces broke in bursts in 1941 and 1942, some of them blamed on the wrong side: see design/truces.md |
 | 1.5k, historical AI on | January 1945, complete | No errors of ours. One target missed: 6 of 26 disputes settled by agreement. 32 states left. Washington restored the Union in June 1939, was fascist from June 1940 to February 1941, and only three states entered it |
 | Truce rules, two harder forced games | May 1936 | A new ally's call, a third league at war with a truce partner, and Germany joining an ally's war: nobody goes back to war early and nobody is blamed wrongly |
+| 1.5l, historical AI off | January 1945, complete | First with the three gaps in the truce rules closed: no truce broken, 1,828 kept. No errors of ours. Two targets missed: Montana lost before 1939, and 38 states left. Eight entered the Union (restored October 1937), three federated |
+| 1.5m, historical AI on | January 1945, complete | No truce broken, 3,084 kept. No errors of ours. One target missed: 35 states left. Five entered the Union (restored December 1940), eleven federated |
+| Leagues and Britain's alliance, a forced game | May 1936 | Ten states lead leagues of two and are pushed to join Britain at war. The five leagues made the old way were all in Britain's alliance within a day, the five from the mod's own template never |
 
 ## Why more states are left
 
@@ -56,3 +59,15 @@ legitimacy a time.
 | 1.5a to 1.5g, seven | 11 to 21 | five, November 1937 to July 1943 | 0, 0, 0, 6, 15, 15, 15 |
 
 In 1.5h and 1.5i it asked abroad only with 125 political power in hand, and never did. Now it asks one capital in 300 days.
+
+## Leagues that vanish into a great power's alliance
+
+Found on 25 December 2026 from the monthly bloc lists. At the start of 1941 an average of 8.7 states stood in the alliance of a great
+power in the 1.5 runs (a to m), against 2.6 in 1.4p to 1.4w; at the start of 1942 it was 11 against 3. Most did not choose it. The base
+game lets a faction's leader join another faction, which dissolves its own and invites the members along: in September 1940 of 1.5m
+Minnesota, Texas and Illinois took nine states into Britain's alliance that way. Such states cannot federate with each other or join
+the Union Compact, and they inherit every war of the great power.
+
+Now a league founded by an AI state comes from the template `faction_template_dsa_league`, the base game's default with
+`can_leader_join_other_factions = no`. States without a league, members and players choose as before. Hawaii's league and the leagues of
+Washington and Columbus are unchanged. Why 1.5 has more of it than 1.4 is not known.
