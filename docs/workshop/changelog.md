@@ -18,7 +18,7 @@ Most of the ideas for Hawaii came from the_metal_waffle. Thank you.
   The other four governments can found a Pan-Pacific League with Samoa, Guam and the Philippines.
 - Hawaii is four regions on the map. The outer islands can leave together, as a kingdom of their own.
 - Hawaii can arm its fishing boats: a warship that needs no steel and should avoid other warships.
-- **Alaska has a focus tree** of 51 focuses: who governs a territory nobody appoints a governor to, Seattle's ships, San
+- **Alaska has a focus tree** of 54 focuses: who governs a territory nobody appoints a governor to, Seattle's ships, San
   Francisco's canneries, a road south, equal rights, and a very long coast.
 - Alaska's mainland is four regions on the map: the Panhandle, the South Coast, the Interior, and Nome and the Northwest. The capital is
   Juneau. All of it is now a core of Alaska; the game had been treating the mainland as occupied land.

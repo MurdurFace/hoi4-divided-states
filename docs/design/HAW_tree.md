@@ -115,9 +115,9 @@ commit, which can be reverted by itself.
 **To confirm in the first test:** that a hull may cost no steel when its archetype costs two; that the game only logs a reminder
 for a hull missing from `script_enums.txt`; that the AI builds it.
 
-## 6. Choices for you
+## 6. Choices
 
-The recommendation is built in each case.
+Decided on 25 December 2026: all as built.
 
 | # | Question | Built | The alternative |
 | --- | --- | --- | --- |
