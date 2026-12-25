@@ -195,7 +195,7 @@ map files, and two mods that change the same file cannot both load.
 | **1.3** | Local companies | Eight companies of its own for every state and province, and one home firm each that can rise ([design/state_companies.md](design/state_companies.md)). **Released on 23 December 2026**; the run is in [testing_1_3.md](testing_1_3.md) |
 | **1.4** | The World Without America: the rest | Britain, France, Germany, the Soviet Union, Mexico's AI and Latin America; historical or random AI, Washington's recognition campaign and a three-sided war in Mexico. **Released on 24 December 2026**; the runs are in [testing_1_4.md](testing_1_4.md) |
 | **1.5** | Alaska, Hawaii and the Pacific islands | Built, untested in the game: Hawaii ([design/HAW_tree.md](design/HAW_tree.md)), Alaska ([design/ALK_tree.md](design/ALK_tree.md)), Guam and Samoa |
-| **1.6** | The other half of the map | Focuses for the 23 states still on the shared tree |
+| **1.6** | The other half of the map | Focuses for the 23 states still on the shared tree; the real officers of 1936 |
 | **1.7** | New breakaways | Superior, Franklin, Lincoln and Chicago; federations that can split |
 | **1.8** | The long game | Something to do after 1945: a contest over who is the Union's heir, the end of the war economy, late focuses. Built on the branch `dev/long-game`, moved here from 1.3 on 23 December 2026 |
 | **2.0** | The Caribbean | Puerto Rico, Cuba, Hispaniola and the Canal |
@@ -260,6 +260,18 @@ from Hawaii.
 **1.6, by region.** Twenty-three trees would be slow to build, and many of these states are absorbed early. So the plan is about
 four regional branches on the shared tree (New England, the Plains, the Mountain West and the Deep South), and trees of their own
 for the strongest few, such as Connecticut, Maryland and Florida.
+
+**1.6, the officers of 1936.** Find the people who really commanded the units and posts we start with, and give each a short, true
+service note. The Guard's senior officer in each state comes first, then the commanders of regiments already in the mod, then Regular
+Army posts such as Chilkoot Barracks, whose commander we have not found. Try three or four states first, Alaska among them, and see how
+much turns up before doing all 48.
+
+- **Sources to try, none checked yet:** Clay's *US Army Order of Battle, 1919-1941*; the Army List and Directory near January 1936; the
+  Official National Guard Register, state adjutant generals' reports and Guard yearbooks; the Official Army Register; Cullum's
+  Register; local newspapers; the censuses of 1930 and 1940; unit rosters at the National Archives.
+- **Rules:** a sourced birth date, death date and post in 1936 for everyone, and no one we cannot confirm. They are written as soldiers: no
+  invented politics or misdeeds. Officers follow their home states. Photographs only where the rights are clear.
+- **For Alaska:** Major Marston of the Territorial Guard could join with that focus, if we can establish where he was before 1942.
 
 **In every release:** a batch of portraits, which nearly every tree's notes still ask for, and small items from those notes, such
 as the forts and arsenals missing from the installations list.
