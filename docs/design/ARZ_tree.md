@@ -1,6 +1,6 @@
 # The Arizona focus tree
 
-Status: **first version built for 1.6, run in five short games** (section 7), not yet in a full one. The tree is in data/focus/ARZ.toml, its spirits in data/ideas/ARZ.toml, its events
+Status: **first version built for 1.6, run in five short games and one full one** (section 7). The tree is in data/focus/ARZ.toml, its spirits in data/ideas/ARZ.toml, its events
 in data/events/ARZ.toml and its wars in data/world/arizona.toml. Source: the Arizona dossier
 [docs/research/us/ARZ.md](../research/us/ARZ.md), cited as [ARZ n] for its numbered sources and "ARZ section n" for its
 sections. Rules: [standards.md](../standards.md), [lore.md](../lore.md).
@@ -105,5 +105,14 @@ four governments. No script errors from Arizona's files.
 - Since then a fascist Arizona can no longer take the focuses that repair the vote, the trains, Bisbee, Huachuca and the treaty
   with the Navajo. Script checks only.
 
-Not seen yet: the AI choosing its own way to 1945, the claims' dates and strength limits at work, a war fought to its peace
+The same evening, one full game (1.6az) to February 1945 with historical AI off. No Divided States line in the error log.
+
+- Arizona finished 51 focuses, 20 of them its own, against 51 for Utah and Kansas and 50 for California.
+- It chose the treaty, and California refused. California then took the Parker Dam dispute by war in February 1938.
+- Arizona joined the Allies in April 1939 and was overrun in November 1939 and again in May 1943. It owned its four regions
+  at the end, with 15 civilian and 13 military factories and no divisions.
+- Its political power sat between -255 and -500 from January 1940. That is not the tree: the base game charges up to 200 for
+  each truce broken by joining a war, and other states in the Allies paid it too.
+
+Not seen yet: the AI on the watershed road, the claims' dates and strength limits at work, a river war fought to its peace
 conference, and the tree and its texts on a screen.
