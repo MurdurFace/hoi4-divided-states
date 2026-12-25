@@ -20,7 +20,8 @@ Most of the ideas for Hawaii came from the_metal_waffle. Thank you.
 - Hawaii can arm its fishing boats: a warship that needs no steel and should avoid other warships.
 - **Alaska has a focus tree** of 51 focuses: who governs a territory nobody appoints a governor to, Seattle's ships, San
   Francisco's canneries, a road south, equal rights, and a very long coast.
-- Alaska's mainland is now a core of Alaska. The game had been treating it as occupied land.
+- Alaska's mainland is four regions on the map: the Panhandle, the South Coast, the Interior, and Nome and the Northwest. The capital is
+  Juneau. All of it is now a core of Alaska; the game had been treating the mainland as occupied land.
 - **Guam and Samoa** have their real governors, four spirits each, events and decisions. Either can put its own congress
   in charge, and either can ask a neighbor for protection.
 - Period photographs for ten people of Hawaii and for Alaska's James Wickersham.

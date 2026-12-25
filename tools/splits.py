@@ -49,8 +49,9 @@ class ProvinceMap:
 
     def at(self, x: float, z: float) -> int | None:
         # Bottom-up bitmap: row 0 is the bottom of the map, which matches the game's z axis.
-        xi = min(max(int(x), 0), self.width - 1)
-        zi = min(max(int(z), 0), self.height - 1)
+        xi, zi = int(x), int(z)
+        if not (0 <= x <= self.width - 1 and 0 <= z <= self.height - 1):
+            return None   # off the map: a building placed there crashes the game as it starts (Alaska reaches the edge)
         i = self.offset + zi * self.row + xi * 3
         b, g, r = self.raw[i], self.raw[i + 1], self.raw[i + 2]
         return self.colour_to_id.get((r, g, b))

@@ -194,8 +194,8 @@ Notes:
 - **C6** folds the Roseau, the Red River and the Lake of the Woods levels into one water dispute. The Northwest Angle
   itself is too small to cut and was settled in 1842 and 1925 [CAN][23][26]; it is flavour for C6, not a stake.
 - **C7** is the smallest and can wait.
-- **C8 needs a new map state** cut from 463 (Alaska), touching 471 (Prince Rupert) and 864 (Yukon); not checked
-  against the provinces. Only a Canada with a changed government, or a British Columbia that has left Confederation
+- **C8 has its map state** since 1.5: the Panhandle, 1247, touching 471 (Prince Rupert) and 864 (Yukon). The
+  dispute itself is not built. Only a Canada with a changed government, or a British Columbia that has left Confederation
   under the lore, presses it. Alaska's need for a road through Canada [CAN][101] is the compact.
 - **C9** is the memory of the one boundary that brought militias to the line [CAN] 8.7, available to an expansionist
   Maine; its stake would be the Penobscot and Aroostook region on the Maine side if Canada answers with a counter-claim.

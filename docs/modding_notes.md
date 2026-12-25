@@ -170,6 +170,9 @@ event_target:my_mod_rebels = { ... }
 
 **Give every new country a leader with a picture**, or the game logs an error for each one. Seen.
 
+**Keep buildings on the map.** A line in `map/buildings.txt` whose position lies past the edge of the map crashes the game as it starts,
+with nothing in the log. We met it when a new state in Alaska reached the northern edge.
+
 **A wrong start can crash the game.** Seen on the first day: a fleet without ships, and a dockyard in a state whose only shore is a lake. The
 coastal column in `map/definition.csv` tells you which provinces count.
 
