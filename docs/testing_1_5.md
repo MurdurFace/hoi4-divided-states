@@ -35,6 +35,8 @@ scored as in [testing_1_4.md](testing_1_4.md). What to look at is in [design/HAW
 | 1.5n, historical AI off | January 1945, complete | Same rules as 1.5l. No errors of ours. One target missed: 34 states left. Five entered the Union (restored January 1939), six federated. 7,669 truces kept, 31 breaches logged, nearly all in three bursts blamed on the wrong side |
 | 1.5o, historical AI on | January 1945, complete | No errors of ours. One target missed: 36 states left. Ten entered the Union (restored November 1938), five federated. 1,410 truces kept, three broken |
 | Truce rules, two more forced games | May 1936 | With the blame judged an hour later: the attacker and the state that joined a war are blamed, the attacked state and the one whose war Germany joined are not |
+| 1.5p, historical AI off | January 1945, complete | First with leagues kept whole. No errors of ours. One target missed: 34 states left. No state stood in a great power's alliance at any new year. Seventeen federations proposed and twelve states entered one; six entered the Union (restored January 1940). No truce broken, 108 kept |
+| 1.5q, historical AI on | January 1945, complete | No errors of ours. Two targets missed: Washington's legitimacy peaked at 33, under a non-aligned government from its first month, and 35 states left. 26 federations proposed, fourteen states entered one. One truce broken, 169 kept |
 
 ## Why more states are left
 
@@ -74,3 +76,7 @@ the Union Compact, and they inherit every war of the great power.
 Now a league founded by an AI state comes from the template `faction_template_dsa_league`, the base game's default with
 `can_leader_join_other_factions = no`. States without a league, members and players choose as before. Hawaii's league and the leagues of
 Washington and Columbus are unchanged. Why 1.5 has more of it than 1.4 is not known.
+
+In 1.5p and 1.5q, the first two games with the template, the great powers' alliances held no American state at the start of any year to
+1943, and two at most after. Federations are back at the level of 1.4 (12 and 14 states entered one, against 12.6 on average). What is
+still short is entry into the Union: 10.2 states a game in 1.4p to 1.4w, 5.2 in 1.5n to 1.5q.
