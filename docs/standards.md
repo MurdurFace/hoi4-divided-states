@@ -181,6 +181,8 @@ Every tree covers these five areas. Names and content vary; the areas do not.
 
 ## 11. Writing and flavour
 
+How news, cables, orders and reports should sound is proposed in [writing_standard.md](writing_standard.md).
+
 - Every unique focus, spirit and event cites its dossier source in the design notes (not in game text).
 - Game text is plain, period-appropriate English. No modern slang, no jokes at the expense of real victims.
 - Real names, places, organisations and dates wherever possible; invented ones are marked invented in the notes.
