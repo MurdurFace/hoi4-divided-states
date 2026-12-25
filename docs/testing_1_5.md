@@ -39,6 +39,8 @@ scored as in [testing_1_4.md](testing_1_4.md). What to look at is in [design/HAW
 | 1.5q, historical AI on | January 1945, complete | No errors of ours. Two targets missed: Washington's legitimacy peaked at 33, under a non-aligned government from its first month, and 35 states left. 26 federations proposed, fourteen states entered one. One truce broken, 169 kept |
 | 1.5r, historical AI off | January 1945, complete | First with a broken truce judged an hour later. No errors of ours. One target missed: 34 states left. Seven entered the Union (restored August 1938), ten federated. The only breaches are Tennessee's, which joined an alliance at war with seventeen truce partners in January 1945 |
 | 1.5s, historical AI on | January 1945, complete | No errors of ours. One target missed: 36 states left. Seven entered the Union (restored April 1938), five federated. One truce broken, 183 kept |
+| 1.5t, historical AI off | January 1945, complete | First with conventions every 210 days and members more willing. Every target met, no errors of ours. 27 states left. Twelve entered the Union (restored September 1938), ten federated. Washington held 25% of the lower 48. Two truces broken, 580 kept |
+| 1.5u, historical AI on | January 1945, complete | No errors of ours. 32 states left. One target missed: Washington's legitimacy peaked at 34 under General Craig's military administration. Seventeen states federated, none entered the Union. No truce broken, 226 kept |
 
 ## Why more states are left
 
@@ -85,3 +87,7 @@ still short is entry into the Union: 10.2 states a game in 1.4p to 1.4w, 5.2 in 
 
 1.5r and 1.5s also ended above the limit, with Washington near 100 legitimacy from 1939 and seven states in the Union. After them the wait
 between conventions went from 270 days to 210, and a Compact member's added weight for entering from 15 to 25 (`data/federal.toml`).
+
+Washington was non-aligned from its first month in 1.5d, 1.5g, 1.5q and 1.5u. That is the opening event's third answer, General Craig's
+military administration, with a weight of 8. It came up in none of 23 games of 1.4 and four of 21 of 1.5, 4 in 44 together, so this is
+chance. Civilian rule returned in 1.5d and 1.5g; in the other two Washington never came near the 60 legitimacy it needs.
