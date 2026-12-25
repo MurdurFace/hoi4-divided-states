@@ -138,6 +138,11 @@ only replace that file whole, so we leave the reminder alone.
 **A country that joins a faction by script may leave within a week.** Tested. `add_to_faction` works, and then the AI, which never wanted the alliance, walks
 out. Give each member an AI strategy that runs while it is in: `alliance` toward the leader at 200 and `befriend` at 100 kept every member in.
 
+**A faction's leader can join another faction, and takes its members along.** Tested. The base game's templates have
+`can_leader_join_other_factions = yes`, and a faction made with the old `create_faction` acts the same: its leader asks to join, its own faction
+dissolves, and the members are invited too. Five of five forced leaders did so within a day. With `can_leader_join_other_factions = no` in a
+template of your own, none of five did.
+
 **Take a dominion out of its faction in steps.** Tested with New Zealand, a British dominion in the Allies: `set_autonomy` to free with
 `end_wars = yes` and `end_civil_wars = no`, then `white_peace` with every enemy, then `leave_faction`, and `add_to_faction` for the new one some hours later.
 
