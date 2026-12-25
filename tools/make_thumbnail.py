@@ -1,67 +1,101 @@
-"""Make the Workshop and launcher thumbnail: a grid of the 1936 state flags with the mod's title.
+"""Make the Workshop and launcher thumbnail: the game's own map of the divided states, with the mod's title.
 
-Usage:  python tools/make_thumbnail.py     (needs Pillow: pip install pillow)
+Usage:  python tools/make_thumbnail.py                                    (needs Pillow: pip install pillow)
+        python tools/make_thumbnail.py --shot SHOT.png --crop X,Y,SIZE    (take the map from a new screenshot)
 
-Writes assets/thumbnail.png (512x512, well under the launcher's 1 MB limit). The generator copies it into the
-mod. Re-run after the flags change.
+The map is a square cut from a screenshot of the running game, kept in assets/workshop/thumbnail_map.png. Take the
+screenshot with the interface hidden (console: debug_nogui) and the country names off (console: mapnames). The
+states belong in the upper part of the square, because the title covers the lower part.
+
+Writes assets/thumbnail.png (512x512, under the launcher's 1 MB limit). The generator copies it into the mod.
 """
 from __future__ import annotations
 
+import argparse
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import ROOT, enabled_nations, load_table  # noqa: E402
+from common import ROOT, load_table  # noqa: E402
 
 try:
-    from PIL import Image, ImageDraw, ImageFilter, ImageFont
+    from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 except ImportError:
     raise SystemExit("This tool needs Pillow: pip install pillow")
 
 SIZE = 512
-FONTS = [r"C:\Windows\Fonts\BOOKOSB.TTF", r"C:\Windows\Fonts\georgiab.ttf", r"C:\Windows\Fonts\cambriab.ttf",
-         "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"]
+LIMIT = 1024 * 1024
+MAP = ROOT / "assets" / "workshop" / "thumbnail_map.png"
+FONTS = ["/usr/share/fonts/noto/NotoSans-Black.ttf", "/usr/share/fonts/truetype/noto/NotoSans-Black.ttf",
+         r"C:\Windows\Fonts\ariblk.ttf"]
+DARK = (10, 11, 14)
+CREAM = (240, 234, 215)
+TITLE_WIDTH = 452
+TITLE_BOTTOM = 490
+LINE_GAP = 13
+STRETCH = 1.12          # the letters are drawn a little taller than the typeface, as on a poster
 
 
 def font(size: int):
     for f in FONTS:
         if Path(f).exists():
             return ImageFont.truetype(f, size)
-    return ImageFont.load_default(size=size)
+    raise SystemExit("No heavy typeface found. Install Noto Sans Black, or add a font to FONTS.")
+
+
+def word(text: str) -> Image.Image:
+    """One word of the title as a mask, exactly TITLE_WIDTH wide."""
+    f = font(300)
+    left, top, right, bottom = f.getbbox(text)
+    mask = Image.new("L", (right - left, bottom - top))
+    ImageDraw.Draw(mask).text((-left, -top), text, font=f, fill=255)
+    height = round(mask.height * TITLE_WIDTH / mask.width * STRETCH)
+    return mask.resize((TITLE_WIDTH, height), Image.LANCZOS)
 
 
 def main() -> None:
-    settings = load_table()["settings"]
-    # The Workshop thumbnail is the face of the Steam page: under the portrayal rules (docs/lore.md) it leaves out
-    # Mississippi's 1894 flag with its Confederate canton, which still flies in game.
-    leave_out = {"FED", "MSP"}
-    tags = [t for t, n in enabled_nations(load_table()).items() if n.get("content") != "states_only" and t not in leave_out]
-    flags = [Image.open(ROOT / "assets" / "flags" / "source" / f"{t}.png").convert("RGBA")
-             for t in tags if (ROOT / "assets" / "flags" / "source" / f"{t}.png").exists()]
-    cols = 7
-    rows = (len(flags) + cols - 1) // cols
-    cw, ch = SIZE // cols, SIZE // rows
-    img = Image.new("RGBA", (SIZE, SIZE), (20, 20, 24, 255))
-    for i, f in enumerate(flags):
-        white = Image.new("RGBA", f.size, (255, 255, 255, 255))
-        white.alpha_composite(f)
-        img.paste(white.resize((cw - 2, ch - 2), Image.LANCZOS), ((i % cols) * cw + 1, (i // cols) * ch + 1))
-    # Dim and soften the grid, then a dark band for the title.
-    img = Image.blend(img, Image.new("RGBA", img.size, (12, 12, 16, 255)), 0.45).filter(ImageFilter.GaussianBlur(0.6))
-    d = ImageDraw.Draw(img)
-    band_top, band_bottom = 176, 336
-    d.rectangle([0, band_top, SIZE, band_bottom], fill=(10, 10, 14, 225))
-    d.line([0, band_top, SIZE, band_top], fill=(190, 160, 90, 255), width=3)
-    d.line([0, band_bottom, SIZE, band_bottom], fill=(190, 160, 90, 255), width=3)
-    title = settings["mod_name"].upper()
-    size = 60
-    while d.textlength(title, font=font(size)) > SIZE - 48:
-        size -= 2
-    d.text((SIZE // 2, 238), title, font=font(size), fill=(240, 232, 210, 255), anchor="mm")
-    d.text((SIZE // 2, 298), "1936  -  THE UNION IS GONE", font=font(24), fill=(190, 160, 90, 255), anchor="mm")
-    out = ROOT / "assets" / "thumbnail.png"
-    img.convert("RGB").save(out, optimize=True)
-    print(f"Wrote {out} ({out.stat().st_size // 1024} KB)")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--shot", type=Path, help="a screenshot of the game to cut the map from")
+    ap.add_argument("--crop", help="X,Y,SIZE of the square in the screenshot")
+    ap.add_argument("--out", type=Path, default=ROOT / "assets" / "thumbnail.png")
+    args = ap.parse_args()
+    if bool(args.shot) != bool(args.crop):
+        ap.error("--shot and --crop go together")
+    if args.shot:
+        x, y, side = (int(n) for n in args.crop.split(","))
+        with Image.open(args.shot) as shot:
+            if x < 0 or y < 0 or x + side > shot.width or y + side > shot.height:
+                ap.error(f"the square runs outside the screenshot ({shot.width}x{shot.height})")
+            shot.convert("RGB").crop((x, y, x + side, y + side)).save(MAP, optimize=True)
+        if side < SIZE:
+            print(f"Note: the square is {side} pixels wide and is enlarged to {SIZE}. A closer screenshot is sharper.")
+
+    img = Image.open(MAP).convert("RGB").resize((SIZE, SIZE), Image.LANCZOS)
+    img = ImageEnhance.Contrast(ImageEnhance.Color(img).enhance(1.35)).enhance(1.15)
+    img = img.filter(ImageFilter.UnsharpMask(2, 90, 2))
+
+    words = [word(w) for w in load_table()["settings"]["mod_name"].upper().split()]
+    top = TITLE_BOTTOM - sum(w.height for w in words) - LINE_GAP * (len(words) - 1)
+
+    # The map fades to dark behind the title.
+    fade = Image.new("L", (1, SIZE))
+    for y in range(SIZE):
+        fade.putpixel((0, y), max(0, min(235, round(235 * (y - top + 60) / 90))))
+    img.paste(DARK, (0, 0), fade.resize((SIZE, SIZE)))
+
+    letters = Image.new("L", (SIZE, SIZE))
+    y = top
+    for w in words:
+        letters.paste(w, ((SIZE - TITLE_WIDTH) // 2, y))
+        y += w.height + LINE_GAP
+    img.paste(DARK, (0, 0), letters.filter(ImageFilter.MaxFilter(7)))
+    img.paste(CREAM, (0, 0), letters)
+
+    img.save(args.out, optimize=True)
+    size = args.out.stat().st_size
+    if size > LIMIT:
+        raise SystemExit(f"{args.out} is {size // 1024} KB; the launcher takes at most 1 MB")
+    print(f"Wrote {args.out} ({size // 1024} KB)")
 
 
 if __name__ == "__main__":
