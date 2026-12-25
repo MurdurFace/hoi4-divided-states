@@ -102,6 +102,11 @@ def check_nations(loc_keys: set[str]) -> None:
                 err(f"{tag}: no generated state file for state {sid} - run tools/generate.py")
         if states_only:
             continue
+        for sid in n.get("states", []):
+            for f in (MOD / "history" / "states").glob(f"{sid}[- ]*.txt"):
+                live = re.sub(r"#.*", "", f.read_text(encoding="latin-1"))   # a commented-out core is no core
+                if not re.search(rf"\badd_core_of\s*=\s*{tag}\b", live):
+                    err(f"{tag}: state {sid} is not its core in {f.name}")
         for sub in ("", "medium/", "small/"):
             # a base game country may keep the base game's flags
             if not n.get("vanilla_tag") and not (MOD / "gfx" / "flags" / f"{sub}{tag}.tga").exists():

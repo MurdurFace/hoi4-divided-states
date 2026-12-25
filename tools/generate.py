@@ -88,6 +88,7 @@ def parse_state(text: str) -> dict:
 
 def patch_state(raw: bytes, former: str, tag: str, keep_cores: bool) -> bytes:
     text = raw.decode("latin-1")  # byte-preserving round trip; base files are not all valid UTF-8
+    text = re.sub(r"(?m)^[ \t]*#[ \t]*add_core_of\b[^\n]*\n", "", text)  # Alaska's core is commented out in the base game
     text, n = re.subn(rf"(\bowner\s*=\s*){former}\b", rf"\g<1>{tag}", text)
     if n == 0:
         raise SystemExit(f"State file has no 'owner = {former}' to replace for {tag}")
