@@ -19,3 +19,17 @@ scored as in [testing_1_4.md](testing_1_4.md). What to look at is in [design/HAW
 | Played by hand as Hawaii | September 1938 | Clean, and busy throughout. California took Pearl Harbor in March 1936. The garrison's warning ran out on 1 June 1937, the first rising anyone met in an ordinary game. Two faults no test game could show: at full speed the warning went by unread, and the player never saw that the palace was there to be taken. Now events tell of both |
 | Hawaii's new events, two short games | April 1936 | The five callers, the reminder and the three warnings all open |
 | Forced risings, one each by the garrison, the unions and the sugar companies | May 1937 | The capital moves to Hilo when the garrison rises, and the rebels hold the islands they should. The garrison took Kauai and Maui within weeks and then stuck; the amnesty ended it by December. The sugar companies' rebels were called the Kingdom of Hawaii under the Royalists: now the Republic of Hawaii under the Big Five, seen in a fourth game |
+| 1.5d, historical AI off | January 1945, complete | No errors of ours. Every target met but one: 42 states left. Columbus annexed Washington in February 1940, and not one state entered the Union after it: only Washington can offer admission. The unions governed Hawaii, which let the harbor in October 1937, fed itself by May 1938 and stayed independent |
+| 1.5e, historical AI on | January 1945, complete | No errors of ours. Three targets missed: 40 states left, 9 governments changed by force (1 to 8), and 6 of 26 disputes settled by agreement, just under a quarter. Washington restored the Union only in July 1943, so five states entered it. The Crown governed Hawaii, then the statehood supporters from January 1941, and Hawaii rejoined the Union in August 1943 |
+
+## Why more states are left
+
+The last eight runs of 1.4 left fewer states than the five of 1.5 (23, 33, 36, 42, 40). Counted from the logs, by how a state came to an end:
+
+| Runs | Entered the Union, average | Annexed any other way, Germany apart (most by federating) |
+| --- | --- | --- |
+| 1.4p to 1.4w, eight | 10.6 | 12.8 (8 to 15) |
+| 1.5a to 1.5e, five | 4.8 | 7.6 (6 to 12) |
+
+The rules for federations and admission have not changed since 1.4.1, and nothing in 1.5's changes to the mainland explains it. Two causes are known: Columbus
+cannot admit states (1.5d), and Washington came late or not at all (1.5e; in 1.5a Germany annexed it). Fewer federations may be chance. More runs will tell.
