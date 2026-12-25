@@ -47,7 +47,7 @@ One text uses one form. If a second voice is needed, give it its own paragraph a
 stops after one sentence still has the news.
 
 - **Dateline** for a story from elsewhere: the city in capitals, then the story. `HARRISBURG. The legislature today ...`
-  A period follows the city; the papers used a dash. Leave it off local news.
+  A period follows the city; the papers used a dash. Leave it off local news, and wherever the city is not certain.
 - **Past tense**, and "today", "last night", "this morning". Never a fixed date in an event that can fire at any time.
 - **Say who says so.** "Governor Earle said", "the police reported", "according to travelers from Toledo". Put it after the fact,
   not at the start of the sentence. Doubtful claims always carry a source.
@@ -66,7 +66,8 @@ stops after one sentence still has the news.
 | An Election Will Be Held | State to Vote in November |
 | The Banks Were Closed | Banks Closed |
 
-Use the passive only when the person it happened to is the news: "Governor Stricken". Keep an article where its loss confuses.
+Use the passive only when the one it happened to is the news ("Governor Stricken"), or when naming both sides would make the title too
+long for its line. Keep an article where its loss confuses.
 
 **Example.** World News, Washington proclaims the Union again.
 

@@ -24,6 +24,11 @@ is in [tools/headlines.py](../../tools/headlines.py).
 census of 1930. The first list was New York, Texas, California and Illinois. Pennsylvania was larger than three of those four and Ohio
 larger than Texas, so leaving them out would have been hard to explain to a player.
 
+The texts are written as news stories ([writing_standard.md](../writing_standard.md), section 3), rewritten for 1.6. A story has a dateline only
+where the city is certain: Washington, Honolulu, and the capitals of the six large states and the provinces (`[datelines]`). The story of a
+far-right seizure has none, because it comes from people who crossed the state line and not from the state's own papers.
+Titles drop the article, and stay short because a country's full name can be long.
+
 ## 2. What is not
 
 - Any other annexation. A game can have twenty, and most are states entering a federation or the Union by consent.
