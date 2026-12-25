@@ -26,6 +26,9 @@ Most of the ideas for Hawaii came from the_metal_waffle. Thank you.
 - Alaska mines a little coal at Healy, and the focus about it now adds more.
 - **Guam and Samoa** have their real governors, four spirits each, events and decisions. Either can put its own congress
   in charge, and either can ask a neighbor for protection.
+- Guam flies its own flag, not the Northern Marianas'.
+- La Guardia and seven other leaders of breakaway states no longer wear a hammer and sickle.
+- About thirty texts said that Congress, the Supreme Court or Washington no longer existed. They are weak and short of money, and the texts now say so.
 - Period photographs for ten people of Hawaii and for Alaska's James Wickersham.
 - **Ohio:** if you proclaim the Union restored in Columbus, or beat Washington for it, you can now invite states to join it. Each decides for itself.
 - **Washington or Columbus:** a state now makes that choice under one heading, "Restoring the Union", which shows how each claim stands.

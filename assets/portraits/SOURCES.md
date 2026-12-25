@@ -25,6 +25,7 @@ Downloaded from Wikimedia Commons by tools/import_portraits.py. Public domain on
 | FED | Charles Curtis | [Charles Curtis-portrait.jpg](https://commons.wikimedia.org/wiki/File:Charles_Curtis-portrait.jpg) | Public domain |
 | FLA | David Sholtz | [David Sholtz.jpg](https://commons.wikimedia.org/wiki/File:David_Sholtz.jpg) | Public domain |
 | GRG | Eugene Talmadge | [Eugene Talmadge circa 1935.jpg](https://commons.wikimedia.org/wiki/File:Eugene_Talmadge_circa_1935.jpg) | Public domain |
+| GUM_alexander | George A. Alexander | [George A. Alexander.jpg](https://commons.wikimedia.org/wiki/File:George_A._Alexander.jpg) | Public domain |
 | HAW_abigail | Abigail Kawananakoa | [Abigail Campbell Kawananakoa (PP-97-16-002, original) (cropped).png](https://commons.wikimedia.org/wiki/File:Abigail_Campbell_Kawananakoa_(PP-97-16-002,_original)_(cropped).png) | Public domain |
 | HAW_dillingham | Walter F. Dillingham | [Walter Francis Dillingham (vol. 2, 1921).jpg](https://commons.wikimedia.org/wiki/File:Walter_Francis_Dillingham_(vol._2,_1921).jpg) | Public domain |
 | HAW_farrington | Joseph R. Farrington | [Joseph rider farrington.PNG](https://commons.wikimedia.org/wiki/File:Joseph_rider_farrington.PNG) | Public domain |

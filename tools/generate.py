@@ -381,6 +381,13 @@ def main() -> None:
             emit_territory_forces(game, tag, n, federal)
             if "adjective" in n:   # a territory with content of its own (data/world/<TAG>.toml) also has names of its own
                 vanilla_loc += country_names(tag, name, n)
+                for ideo, (short, long) in n.get("parties", {}).items():
+                    vanilla_loc += [f' {tag}_{ideo}_party: "{short}"', f' {tag}_{ideo}_party_long: "{long}"']
+            for sub in FLAG_SIZES:   # a flag of its own in assets/flags/, over the base game's and that of its democrats
+                art = ROOT / "assets" / "flags" / sub / f"{tag}.tga"
+                if art.exists():
+                    emit(f"gfx/flags/{sub}{tag}.tga", art.read_bytes())
+                    emit(f"gfx/flags/{sub}{tag}_democratic.tga", art.read_bytes())
             continue
         adj = n["adjective"]
         n["color"] = n.get("color") or auto_color(tag)
