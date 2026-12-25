@@ -42,10 +42,16 @@ The first full games found three gaps, closed on 25 December 2026:
 
 - **Blame.** A country joined the war if it was not yet fighting an ally of the other side. The first rule blamed eight states when
   Germany joined Virginia's war against them (run 1.5k).
+  Now a breach is judged an hour after it happens, because a state that joins an alliance is at war before the game counts it as a
+  member (run 1.5n). The side that attacked, or that was not yet fighting an ally of the other, is blamed.
 - **New allies.** The list of refused allies is renewed the hour anyone joins a faction, not only weekly. A new member's call ended
   five months of refusals by Missouri (run 1.5k).
 - **New leagues.** A country also refuses whoever is at war with its truce partners, ally or not. New York had truces with 45
   countries, joined Romania's league against them, and was at war at once (run 1.5j).
+
+An AI state may still join an alliance that is at war with its truce partners. Telling it not to want to (`diplo_action_desire` and
+`diplo_action_acceptance` with `join_faction`) only delayed eight of eight forced states by some weeks. It is left as a choice with a
+price: A Broken Word.
 
 The charge itself is a define, which the game reads once for the whole world. It is now 10 instead of 200. The great powers'
 AI does not weigh it either, so what changes for them is what they pay, not what they decide.

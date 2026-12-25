@@ -32,6 +32,9 @@ scored as in [testing_1_4.md](testing_1_4.md). What to look at is in [design/HAW
 | 1.5l, historical AI off | January 1945, complete | First with the three gaps in the truce rules closed: no truce broken, 1,828 kept. No errors of ours. One target missed: 38 states left. Eight entered the Union (restored October 1937), three federated |
 | 1.5m, historical AI on | January 1945, complete | No truce broken, 3,084 kept. No errors of ours. One target missed: 35 states left. Five entered the Union (restored December 1940), eleven federated |
 | Leagues and Britain's alliance, a forced game | May 1936 | Ten states lead leagues of two and are pushed to join Britain at war. The five leagues made the old way were all in Britain's alliance within a day, the five from the mod's own template never |
+| 1.5n, historical AI off | January 1945, complete | Same rules as 1.5l. No errors of ours. One target missed: 34 states left. Five entered the Union (restored January 1939), six federated. 7,669 truces kept, 31 breaches logged, nearly all in three bursts blamed on the wrong side |
+| 1.5o, historical AI on | January 1945, complete | No errors of ours. One target missed: 36 states left. Ten entered the Union (restored November 1938), five federated. 1,410 truces kept, three broken |
+| Truce rules, two more forced games | May 1936 | With the blame judged an hour later: the attacker and the state that joined a war are blamed, the attacked state and the one whose war Germany joined are not |
 
 ## Why more states are left
 
