@@ -4,7 +4,7 @@ Paste the newest entry into the Workshop change notes box when uploading.
 
 ## 1.6.0 - the other half of the map (draft)
 
-Not tested in the game yet. Finish a game you have running before you update.
+Finish a game you have running before you update.
 
 - The 23 states that had no focuses of their own now have some.
 - Maryland, Florida, Connecticut, Kansas and Arizona have trees of their own, with new spirits, events and leaders.
