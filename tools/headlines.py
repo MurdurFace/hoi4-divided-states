@@ -75,22 +75,26 @@ def build(c) -> None:
         if any("—" in t or "–" in t for t in (h["title"], h["desc"], *(o[1] for o in h["options"]))):
             c.errors.append(f"{where}: {key}: has a long dash")
 
-        def fill(text: str) -> str:
+        def fill(text: str, title: bool) -> str:
             for word in ("about", "with"):
-                if word in h:
+                if word in h and title:             # headlines drop the article: "State of Ohio", not "the State of Ohio"
+                    text = text.replace(f"{{{word}}}", f"[{h[word]}.GetName]")
+                elif word in h:
                     text = text.replace(f"{{{word}}}", f"[{h[word]}.GetNameDef]").replace(f"{{{word.capitalize()}}}", f"[{h[word]}.GetNameDefCap]")
             return text.replace("{faction}", f"[{h['about']}.GetFactionName]")
         block = ["news_event = {", f"\tid = {eid}"]
         for part, letter in (("title", "t"), ("desc", "d")):
-            text = fill(h[part])
+            text = fill(h[part], part == "title")
             if "{place}" in h["title"] + h["desc"]:      # the plain name: a new government has just changed the official one
                 for tag in c.provinces if h.get("places") == "provinces" else large:
                     block.append(f"\t{part} = {{ text = {eid}.{letter}_{tag} trigger = {{ event_target:{h['about']} = {{ tag = {tag} }} }} }}")
-                    c.loc.append(f' {eid}.{letter}_{tag}: "{text.replace("{place}", c.countries[tag]["name"])}"')
+                    c.loc.append(f' {eid}.{letter}_{tag}: "{text.replace("{place}", c.countries[tag]["name"]).replace("{CITY}", d["datelines"].get(tag, ""))}"')
+                    if "{CITY}" in text and tag not in d["datelines"]:
+                        c.errors.append(f"{where}: {key}: [datelines] has no city for {tag}")
             else:
                 block.append(f"\t{part} = {eid}.{letter}")
                 c.loc.append(f' {eid}.{letter}: "{text}"')
-            if re.search(r"\{(?!place)", text):
+            if re.search(r"\{(?!place|CITY)", text):
                 c.errors.append(f"{where}: {key}: unknown name in {part}")
         block += [f"\tpicture = GFX_news_event_{h['picture']}", "\tmajor = yes", "\tis_triggered_only = yes"]
         before = []
