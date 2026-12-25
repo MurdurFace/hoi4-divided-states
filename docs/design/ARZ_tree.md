@@ -1,6 +1,6 @@
 # The Arizona focus tree
 
-Status: **first version built for 1.6.** The tree is in data/focus/ARZ.toml, its spirits in data/ideas/ARZ.toml, its events
+Status: **first version built for 1.6, run in five short games** (section 7), not yet in a full one. The tree is in data/focus/ARZ.toml, its spirits in data/ideas/ARZ.toml, its events
 in data/events/ARZ.toml and its wars in data/world/arizona.toml. Source: the Arizona dossier
 [docs/research/us/ARZ.md](../research/us/ARZ.md), cited as [ARZ n] for its numbered sources and "ARZ section n" for its
 sections. Rules: [standards.md](../standards.md), [lore.md](../lore.md).
@@ -90,3 +90,20 @@ government that has claimed the watershed.
 
 Arizona needs an entry in data/start_screen.toml, which this branch does not have yet, like the other new trees of 1.6. The
 name Greater Arizona can then move to a `[[name]]` in data/world/arizona.toml.
+
+## 7. Tests
+
+24 December 2026, five games to April 1936 with the focuses forced: the watershed road, and the treaty road under each of the
+four governments. No script errors from Arizona's files.
+
+- Every claim gave its war. With all seven regions handed over, Bring the Water made each a core with a factory, and Greater
+  Arizona took its name.
+- California signed the river compact once in four; Mexico leased the pier four times in four; the Navajo Nation signed three
+  times in four.
+- The forced Loyalty State fell within a week, because the base game turns a government out when over half the country backs
+  democracy. The real focus needs 30% support or a fascist government. The spirit of the fallen government stayed behind.
+- Since then a fascist Arizona can no longer take the focuses that repair the vote, the trains, Bisbee, Huachuca and the treaty
+  with the Navajo. Script checks only.
+
+Not seen yet: the AI choosing its own way to 1945, the claims' dates and strength limits at work, a war fought to its peace
+conference, and the tree and its texts on a screen.
