@@ -10,7 +10,7 @@ focus_tree = {
 	default = no
 	reset_on_civilwar = no
 	initial_show_position = { focus = dsa_alk_no_one_to_appoint_him }
-	continuous_focus_position = { x = 50 y = 1920 }
+	continuous_focus_position = { x = 50 y = 2050 }
 
 	shared_focus = dsa_the_great_collapse
 	shared_focus = dsa_the_guard_answers_to_the_state
@@ -20,7 +20,7 @@ focus_tree = {
 	focus = {
 		id = dsa_alk_no_one_to_appoint_him
 		icon = GFX_goal_generic_national_unity
-		x = 7
+		x = 8
 		y = 0
 		cost = 5
 		available_if_capitulated = yes
@@ -42,7 +42,7 @@ focus_tree = {
 		y = 1
 		cost = 10
 		prerequisite = { focus = dsa_alk_no_one_to_appoint_him }
-		mutually_exclusive = { focus = dsa_alk_the_caretaker_stays focus = dsa_alk_the_fish_strike focus = dsa_alk_the_owners_dinner }
+		mutually_exclusive = { focus = dsa_alk_the_caretaker_stays focus = dsa_alk_the_citizens_committee focus = dsa_alk_the_fish_strike focus = dsa_alk_the_owners_dinner }
 		available_if_capitulated = yes
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
@@ -160,7 +160,7 @@ focus_tree = {
 		y = 1
 		cost = 10
 		prerequisite = { focus = dsa_alk_no_one_to_appoint_him }
-		mutually_exclusive = { focus = dsa_alk_the_convention_at_juneau focus = dsa_alk_the_fish_strike focus = dsa_alk_the_owners_dinner }
+		mutually_exclusive = { focus = dsa_alk_the_citizens_committee focus = dsa_alk_the_convention_at_juneau focus = dsa_alk_the_fish_strike focus = dsa_alk_the_owners_dinner }
 		available_if_capitulated = yes
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
@@ -233,7 +233,7 @@ focus_tree = {
 		y = 1
 		cost = 10
 		prerequisite = { focus = dsa_alk_no_one_to_appoint_him }
-		mutually_exclusive = { focus = dsa_alk_the_caretaker_stays focus = dsa_alk_the_convention_at_juneau focus = dsa_alk_the_fish_strike }
+		mutually_exclusive = { focus = dsa_alk_the_caretaker_stays focus = dsa_alk_the_citizens_committee focus = dsa_alk_the_convention_at_juneau focus = dsa_alk_the_fish_strike }
 		available_if_capitulated = yes
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
@@ -319,7 +319,7 @@ focus_tree = {
 		y = 1
 		cost = 10
 		prerequisite = { focus = dsa_alk_no_one_to_appoint_him }
-		mutually_exclusive = { focus = dsa_alk_the_caretaker_stays focus = dsa_alk_the_convention_at_juneau focus = dsa_alk_the_owners_dinner }
+		mutually_exclusive = { focus = dsa_alk_the_caretaker_stays focus = dsa_alk_the_citizens_committee focus = dsa_alk_the_convention_at_juneau focus = dsa_alk_the_owners_dinner }
 		available = {
 			communism > 0.05
 		}
@@ -378,9 +378,74 @@ focus_tree = {
 	}
 
 	focus = {
+		id = dsa_alk_the_citizens_committee
+		icon = GFX_goal_support_fascism
+		x = 14
+		y = 1
+		cost = 10
+		prerequisite = { focus = dsa_alk_no_one_to_appoint_him }
+		mutually_exclusive = { focus = dsa_alk_the_caretaker_stays focus = dsa_alk_the_convention_at_juneau focus = dsa_alk_the_fish_strike focus = dsa_alk_the_owners_dinner }
+		available = {
+			fascism > 0.05
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 1
+			modifier = { add = 9 is_historical_focus_on = no }
+			modifier = { factor = 2 is_historical_focus_on = no has_government = fascism }
+		}
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = 0.15 }
+			dsa_push_far_right = yes
+			dsa_movements_boost_fascism = yes
+			add_stability = -0.05
+		}
+	}
+
+	focus = {
+		id = dsa_alk_a_patrol_on_every_dock
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		x = 14
+		y = 2
+		cost = 10
+		prerequisite = { focus = dsa_alk_the_citizens_committee }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 30 }
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = 0.2 }
+			army_experience = 5
+			add_stability = -0.03
+		}
+	}
+
+	focus = {
+		id = dsa_alk_until_the_emergency_ends
+		icon = GFX_goal_generic_dangerous_deal
+		x = 14
+		y = 3
+		cost = 10
+		prerequisite = { focus = dsa_alk_a_patrol_on_every_dock }
+		available = {
+			date > 1937.6.1
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { base = 30 }
+		completion_reward = {
+			if = { limit = { has_idea = dsa_alk_rule_by_appointment_spirit } remove_ideas = dsa_alk_rule_by_appointment_spirit }
+			set_politics = { ruling_party = fascism elections_allowed = no }
+			add_popularity = { ideology = fascism popularity = 0.2 }
+			add_ideas = dsa_alk_government_by_committee_spirit
+			if = { limit = { has_idea = dsa_alk_rule_by_appointment_spirit } remove_ideas = dsa_alk_rule_by_appointment_spirit }
+		}
+	}
+
+	focus = {
 		id = dsa_alk_everything_comes_from_seattle
 		icon = GFX_goal_generic_construct_naval_dockyard
-		x = 19
+		x = 21
 		y = 0
 		cost = 5
 		available_if_capitulated = yes
@@ -398,7 +463,7 @@ focus_tree = {
 	focus = {
 		id = dsa_alk_a_treaty_with_washington
 		icon = GFX_goal_generic_positive_trade_relations
-		x = 15
+		x = 17
 		y = 1
 		cost = 10
 		prerequisite = { focus = dsa_alk_everything_comes_from_seattle }
@@ -421,7 +486,7 @@ focus_tree = {
 	focus = {
 		id = dsa_alk_ships_through_prince_rupert
 		icon = GFX_goal_generic_construct_naval_dockyard
-		x = 17
+		x = 19
 		y = 1
 		cost = 10
 		prerequisite = { focus = dsa_alk_everything_comes_from_seattle }
@@ -443,7 +508,7 @@ focus_tree = {
 	focus = {
 		id = dsa_alk_a_territorial_steamship_line
 		icon = GFX_goal_generic_construct_naval_dockyard
-		x = 16
+		x = 18
 		y = 2
 		cost = 10
 		prerequisite = { focus = dsa_alk_a_treaty_with_washington focus = dsa_alk_ships_through_prince_rupert }
@@ -465,7 +530,7 @@ focus_tree = {
 	focus = {
 		id = dsa_alk_a_yard_at_ketchikan
 		icon = GFX_goal_generic_build_navy
-		x = 16
+		x = 18
 		y = 3
 		cost = 10
 		prerequisite = { focus = dsa_alk_a_territorial_steamship_line }
@@ -483,7 +548,7 @@ focus_tree = {
 	focus = {
 		id = dsa_alk_abolish_the_traps
 		icon = GFX_focus_PHI_rally_the_fisherfolk
-		x = 19
+		x = 21
 		y = 1
 		cost = 10
 		prerequisite = { focus = dsa_alk_everything_comes_from_seattle }
@@ -509,7 +574,7 @@ focus_tree = {
 	focus = {
 		id = dsa_alk_canneries_of_our_own
 		icon = GFX_goal_generic_construct_civ_factory
-		x = 19
+		x = 21
 		y = 2
 		cost = 10
 		prerequisite = { focus = dsa_alk_abolish_the_traps }
@@ -528,7 +593,7 @@ focus_tree = {
 	focus = {
 		id = dsa_alk_a_government_that_pays_in_gold
 		icon = GFX_focus_generic_expand_gold_mining
-		x = 22
+		x = 24
 		y = 1
 		cost = 10
 		prerequisite = { focus = dsa_alk_everything_comes_from_seattle }
@@ -547,7 +612,7 @@ focus_tree = {
 	focus = {
 		id = dsa_alk_the_dredges_of_fairbanks
 		icon = GFX_focus_generic_mineral_prospecting
-		x = 21
+		x = 23
 		y = 2
 		cost = 10
 		prerequisite = { focus = dsa_alk_a_government_that_pays_in_gold }
@@ -566,7 +631,7 @@ focus_tree = {
 	focus = {
 		id = dsa_alk_after_kennecott
 		icon = GFX_focus_generic_railroad
-		x = 23
+		x = 25
 		y = 2
 		cost = 10
 		prerequisite = { focus = dsa_alk_a_government_that_pays_in_gold }
@@ -583,7 +648,7 @@ focus_tree = {
 	focus = {
 		id = dsa_alk_the_north_road
 		icon = GFX_goal_generic_construct_infrastructure
-		x = 17
+		x = 19
 		y = 5
 		cost = 5
 		available_if_capitulated = yes
@@ -601,7 +666,7 @@ focus_tree = {
 	focus = {
 		id = dsa_alk_letters_to_the_neighbors
 		icon = GFX_goal_generic_improve_relations
-		x = 15
+		x = 17
 		y = 6
 		cost = 10
 		prerequisite = { focus = dsa_alk_the_north_road }
@@ -624,7 +689,7 @@ focus_tree = {
 	focus = {
 		id = dsa_alk_the_first_two_hundred_miles
 		icon = GFX_focus_generic_railroad
-		x = 15
+		x = 17
 		y = 7
 		cost = 14
 		prerequisite = { focus = dsa_alk_letters_to_the_neighbors }
@@ -640,7 +705,7 @@ focus_tree = {
 	focus = {
 		id = dsa_alk_open_to_traffic
 		icon = GFX_goal_generic_construct_infrastructure
-		x = 15
+		x = 17
 		y = 8
 		cost = 14
 		prerequisite = { focus = dsa_alk_the_first_two_hundred_miles }
@@ -660,7 +725,7 @@ focus_tree = {
 	focus = {
 		id = dsa_alk_a_chain_of_airfields
 		icon = GFX_goal_generic_air_production
-		x = 17
+		x = 19
 		y = 6
 		cost = 10
 		prerequisite = { focus = dsa_alk_the_north_road }
@@ -680,7 +745,7 @@ focus_tree = {
 	focus = {
 		id = dsa_alk_the_bush_pilots
 		icon = GFX_goal_generic_air_fighter
-		x = 17
+		x = 19
 		y = 7
 		cost = 10
 		prerequisite = { focus = dsa_alk_a_chain_of_airfields }
@@ -699,7 +764,7 @@ focus_tree = {
 	focus = {
 		id = dsa_alk_school_of_the_cold
 		icon = GFX_goal_generic_scientific_exchange
-		x = 19
+		x = 21
 		y = 6
 		cost = 10
 		prerequisite = { focus = dsa_alk_the_north_road }
@@ -717,7 +782,7 @@ focus_tree = {
 	focus = {
 		id = dsa_alk_the_railroad_shops
 		icon = GFX_goal_generic_construct_mil_factory
-		x = 19
+		x = 21
 		y = 7
 		cost = 10
 		prerequisite = { focus = dsa_alk_school_of_the_cold }
@@ -735,8 +800,8 @@ focus_tree = {
 	focus = {
 		id = dsa_alk_half_the_people
 		icon = GFX_goal_generic_political_pressure
-		x = 28
-		y = 0
+		x = 26
+		y = 5
 		cost = 5
 		available_if_capitulated = yes
 		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS }
@@ -749,11 +814,14 @@ focus_tree = {
 	focus = {
 		id = dsa_alk_repeal_the_literacy_law
 		icon = GFX_goal_support_democracy
-		x = 27
-		y = 1
+		x = 25
+		y = 6
 		cost = 10
 		prerequisite = { focus = dsa_alk_half_the_people }
 		mutually_exclusive = { focus = dsa_alk_the_signs_stay_up }
+		available = {
+			NOT = { has_government = fascism }
+		}
 		available_if_capitulated = yes
 		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS FOCUS_FILTER_MANPOWER }
 		ai_will_do = { base = 30 }
@@ -767,8 +835,8 @@ focus_tree = {
 	focus = {
 		id = dsa_alk_one_school
 		icon = GFX_goal_generic_scientific_exchange
-		x = 26
-		y = 2
+		x = 24
+		y = 7
 		cost = 10
 		prerequisite = { focus = dsa_alk_repeal_the_literacy_law }
 		available_if_capitulated = yes
@@ -784,8 +852,8 @@ focus_tree = {
 	focus = {
 		id = dsa_alk_the_wrangell_claim
 		icon = GFX_goal_generic_forceful_treaty
-		x = 28
-		y = 3
+		x = 26
+		y = 8
 		cost = 10
 		prerequisite = { focus = dsa_alk_repeal_the_literacy_law }
 		available_if_capitulated = yes
@@ -801,8 +869,8 @@ focus_tree = {
 	focus = {
 		id = dsa_alk_equal_rights
 		icon = GFX_goal_generic_national_unity
-		x = 26
-		y = 3
+		x = 24
+		y = 8
 		cost = 10
 		prerequisite = { focus = dsa_alk_one_school }
 		available_if_capitulated = yes
@@ -818,8 +886,8 @@ focus_tree = {
 	focus = {
 		id = dsa_alk_a_seat_for_every_village
 		icon = GFX_goal_generic_political_pressure
-		x = 28
-		y = 4
+		x = 26
+		y = 9
 		cost = 10
 		prerequisite = { focus = dsa_alk_equal_rights }
 		prerequisite = { focus = dsa_alk_the_wrangell_claim }
@@ -836,8 +904,8 @@ focus_tree = {
 	focus = {
 		id = dsa_alk_the_signs_stay_up
 		icon = GFX_goal_generic_dangerous_deal
-		x = 29
-		y = 1
+		x = 27
+		y = 6
 		cost = 10
 		prerequisite = { focus = dsa_alk_half_the_people }
 		mutually_exclusive = { focus = dsa_alk_repeal_the_literacy_law }

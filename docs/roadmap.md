@@ -252,7 +252,7 @@ memory for one game at a time. What a run cannot show is looked at by hand: pict
 from the plan in [design/hawaii.md](design/hawaii.md)): a famine from the first day, and five interests to balance: sugar companies,
 garrison, statehood supporters, royalists and unions. A powerful, angry one can start a civil war, the outer islands can leave
 together, and a restored kingdom has two roads, one of which takes up the confederation of 1887. Land reform is its theme. The map
-state is split into four. **Alaska** ([design/ALK_tree.md](design/ALK_tree.md)) has a tree of 51 focuses. **Guam and Samoa** have
+state is split into four. **Alaska** ([design/ALK_tree.md](design/ALK_tree.md)) has a tree of 54 focuses. **Guam and Samoa** have
 leaders, spirits, events and decisions, and no tree. The ideas for Hawaii are the_metal_waffle's, to be credited in the Workshop
 description and change note when it ships. Still to do: test runs against the targets in the two notes, portraits, and readers
 from Hawaii.

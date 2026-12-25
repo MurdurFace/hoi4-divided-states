@@ -5,7 +5,7 @@ Cited as [ALK n]. Rules: [standards.md](../standards.md), [lore.md](../lore.md).
 data/events, data/history, data/characters and data/world.
 
 Alaska is tier 5: about 65,000 people, no army to speak of, and an economy owned elsewhere. The question of the tree is who it
-belongs to now. It has 51 focuses of its own beside the shared economy, Guard and foreign policy. The shared politics, the farms,
+belongs to now. It has 54 focuses of its own beside the shared economy, Guard and foreign policy. The shared politics, the farms,
 Old Claims, the state lines and border fortifications are left out.
 
 ## The land
@@ -38,7 +38,7 @@ George Parks governs, because Hoover had kept him and Roosevelt's man never came
 
 ## 2. The branches
 
-**Who Governs? (18).** Four roads that exclude one another.
+**Who Governs? (21).** Five roads that exclude one another.
 
 | Road | Focuses | Ends in |
 | --- | --- | --- |
@@ -46,6 +46,7 @@ George Parks governs, because Hoover had kept him and Roosevelt's man never came
 | The Caretaker Stays (non-aligned) | The Road Commission Governs, A Council of the Divisions, A Government by Habit | Parks, unelected and tolerated |
 | The Owners' Dinner (non-aligned) | The Development Authority, No New Taxes, Coal from Healy | Austin Lathrop's government of owners: factories, less stability, fewer recruits. He opposed statehood in fact [ALK 21][ALK 55]; the government is invented, and he is not written as a fascist |
 | The Fish Strike (communist) | One Hall on the Dock, The Fishermen's Commonwealth | An invented council: no communist organisation was found in Alaska. Needs communism above 5% |
+| The Citizens' Committee (fascist) | A Patrol on Every Dock, Until the Emergency Ends | An invented committee and a leader the game makes up, because no fascist organisation was found. Needs fascism above 5%. More political power and war support; less stability, fewer recruits, worse trade. The literacy law cannot be repealed under it |
 
 **Break the Seattle Monopoly (10).** A shipping treaty that the State of Washington answers, or Canadian ships through Prince Rupert; then a line of
 our own and a yard at Ketchikan. The end of the fish traps [ALK 78]. Gold as money [ALK 42], and work after Kennecott.
@@ -69,20 +70,20 @@ sequel, The Chair (Wickersham), The Shops Are Empty, and the answers to the road
 data/history stay; the arrest in Nome and the bill of 1945 no longer come once equal rights are law. The dossier's event on the
 Tlingit and Haida claim is left out, because the Native sovereignty movement already brings that demand ([movements.md](movements.md)).
 
-## 4. Choices for you
+## 4. Choices
 
-The recommendation is built in each case.
+Decided on 25 December 2026: all as built, except that a generic fascist road was added.
 
 | # | Question | Built | The alternative |
 | --- | --- | --- | --- |
 | 1 | Is Lathrop a head of government? | Yes, non-aligned, by a focus the AI seldom takes | An invented board, with no real name |
-| 2 | A fascist road? | None, as none is on record | A generic one, for symmetry |
+| 2 | A fascist road? | A generic one, with an invented committee | None, as none is on record |
 | 3 | A communist road? | A short one, with an invented council | None |
 | 4 | Must the Territorial Guard wait for the vote? | Yes: the villages are the Guard | Open to every government |
 | 5 | May a refused road be built anyway? | Yes, for 100 political power | No road without a neighbour |
 
 ## 5. Budget and test
 
-On paper an AI game sees 88 focuses and finishes 52, never runs dry, and gains 6.7 factories against a budget of 6 to 8. It ends
+On paper an AI game sees 89 focuses and finishes 52, never runs dry, and gains 7.2 factories against a budget of 6 to 8. It ends
 democratic in about 70% of games. A test run should look at whether Washington and British Columbia (or Canada) answer, whether
 the road is ever finished, and whether anyone lands at Attu.
