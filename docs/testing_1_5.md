@@ -37,6 +37,8 @@ scored as in [testing_1_4.md](testing_1_4.md). What to look at is in [design/HAW
 | Truce rules, two more forced games | May 1936 | With the blame judged an hour later: the attacker and the state that joined a war are blamed, the attacked state and the one whose war Germany joined are not |
 | 1.5p, historical AI off | January 1945, complete | First with leagues kept whole. No errors of ours. One target missed: 34 states left. No state stood in a great power's alliance at any new year. Seventeen federations proposed and twelve states entered one; six entered the Union (restored January 1940). No truce broken, 108 kept |
 | 1.5q, historical AI on | January 1945, complete | No errors of ours. Two targets missed: Washington's legitimacy peaked at 33, under a non-aligned government from its first month, and 35 states left. 26 federations proposed, fourteen states entered one. One truce broken, 169 kept |
+| 1.5r, historical AI off | January 1945, complete | First with a broken truce judged an hour later. No errors of ours. One target missed: 34 states left. Seven entered the Union (restored August 1938), ten federated. The only breaches are Tennessee's, which joined an alliance at war with seventeen truce partners in January 1945 |
+| 1.5s, historical AI on | January 1945, complete | No errors of ours. One target missed: 36 states left. Seven entered the Union (restored April 1938), five federated. One truce broken, 183 kept |
 
 ## Why more states are left
 
@@ -80,3 +82,6 @@ Washington and Columbus are unchanged. Why 1.5 has more of it than 1.4 is not kn
 In 1.5p and 1.5q, the first two games with the template, the great powers' alliances held no American state at the start of any year to
 1943, and two at most after. Federations are back at the level of 1.4 (12 and 14 states entered one, against 12.6 on average). What is
 still short is entry into the Union: 10.2 states a game in 1.4p to 1.4w, 5.2 in 1.5n to 1.5q.
+
+1.5r and 1.5s also ended above the limit, with Washington near 100 legitimacy from 1939 and seven states in the Union. After them the wait
+between conventions went from 270 days to 210, and a Compact member's added weight for entering from 15 to 25 (`data/federal.toml`).

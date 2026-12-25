@@ -317,7 +317,7 @@ def build(c, union_states: list[int]) -> None:
                      "modifier = { add = 15 OR = { has_country_flag = dsa_agenda_survive has_country_flag = dsa_agenda_join_bloc } } "
                      # Years in the Compact and a giant next door (tools/federation.py). In the 0.10a run Washington held
                      # 100 legitimacy for years and admitted three states in nine.
-                     f"modifier = {{ add = 15 date > 1940.1.1 is_in_faction_with = {FED} }} "
+                     f"modifier = {{ add = {s['admit_compact_weight']} date > 1940.1.1 is_in_faction_with = {FED} }} "
                      # A Member State has already taken most of the step.
                      f"modifier = {{ add = 20 is_subject_of = {FED} }} "
                      # Fear of another giant brings a state in; fear of Washington itself does not.

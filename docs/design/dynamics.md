@@ -894,7 +894,7 @@ restorations raises Ohio's legitimacy to 80, enough for a first convention.
   small region got past 10% in two to four months, so Green Bay and Share Our Wealth were drawn.
 - **Conventions** replaced the single offer below after run 1.0b: up to three states at once ([federation.md](federation.md)).
 - **Admission by consent** (D1, `tools/federal.py`): after the proclamation Washington can "Offer Admission to the
-  Union" every 270 days (`admit_cooldown`) at 80 legitimacy or more, spending 15 whether or not the offer is accepted. It
+  Union" every 210 days (`admit_cooldown`) at 80 legitimacy or more, spending 15 whether or not the offer is accepted. It
   goes to a state no one else's subject that has been in the Compact for two years or recognised Washington
   for three, and shares Washington's ideology (any non-aligned state if Washington is not democratic); restorers
   first. The state accepts (annexed into the Union with its troops) or declines and is not asked for two years
