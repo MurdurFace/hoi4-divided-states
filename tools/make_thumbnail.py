@@ -5,7 +5,8 @@ Usage:  python tools/make_thumbnail.py                                    (needs
 
 The map is a square cut from a screenshot of the running game, kept in assets/workshop/thumbnail_map.png. Take the
 screenshot with the interface hidden (console: debug_nogui) and the country names off (console: mapnames). The
-states belong in the upper part of the square, because the title covers the lower part.
+states belong in the upper part of the square, because the title covers the lower part; the square may run past the
+bottom of the screenshot, and the rest stays dark.
 
 Writes assets/thumbnail.png (512x512, under the launcher's 1 MB limit). The generator copies it into the mod.
 """
@@ -64,23 +65,33 @@ def main() -> None:
     if args.shot:
         x, y, side = (int(n) for n in args.crop.split(","))
         with Image.open(args.shot) as shot:
-            if x < 0 or y < 0 or x + side > shot.width or y + side > shot.height:
+            if x < 0 or y < 0 or x + side > shot.width or y >= shot.height:
                 ap.error(f"the square runs outside the screenshot ({shot.width}x{shot.height})")
-            shot.convert("RGB").crop((x, y, x + side, y + side)).save(MAP, optimize=True)
+            cut = shot.convert("RGB").crop((x, y, x + side, min(y + side, shot.height)))
+            if side > 2 * SIZE:
+                cut = cut.resize((2 * SIZE, round(cut.height * 2 * SIZE / side)), Image.LANCZOS)
+            cut.save(MAP, optimize=True)
         if side < SIZE:
             print(f"Note: the square is {side} pixels wide and is enlarged to {SIZE}. A closer screenshot is sharper.")
 
-    img = Image.open(MAP).convert("RGB").resize((SIZE, SIZE), Image.LANCZOS)
+    img = Image.open(MAP).convert("RGB")
+    img = img.resize((SIZE, round(img.height * SIZE / img.width)), Image.LANCZOS)
     img = ImageEnhance.Contrast(ImageEnhance.Color(img).enhance(1.35)).enhance(1.15)
     img = img.filter(ImageFilter.UnsharpMask(2, 90, 2))
+
+    canvas = Image.new("RGB", (SIZE, SIZE), DARK)
+    canvas.paste(img, (0, 0))
+    shown, img = img.height, canvas
 
     words = [word(w) for w in load_table()["settings"]["mod_name"].upper().split()]
     top = TITLE_BOTTOM - sum(w.height for w in words) - LINE_GAP * (len(words) - 1)
 
-    # The map fades to dark behind the title.
+    # The map fades to dark behind the title, and fully before the picture ends if it is shorter than the square.
+    full = 235 if shown >= SIZE else 255
+    start, end = (top - 60, top + 30) if shown >= SIZE else (shown - 40, shown - 2)
     fade = Image.new("L", (1, SIZE))
     for y in range(SIZE):
-        fade.putpixel((0, y), max(0, min(235, round(235 * (y - top + 60) / 90))))
+        fade.putpixel((0, y), max(0, min(full, round(full * (y - start) / (end - start)))))
     img.paste(DARK, (0, 0), fade.resize((SIZE, SIZE)))
 
     letters = Image.new("L", (SIZE, SIZE))
