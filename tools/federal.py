@@ -146,7 +146,14 @@ def build(c, union_states: list[int]) -> None:
                         f"NOT = {{ has_country_flag = {p}_recognises_washington }} NOT = {{ has_country_flag = {p}_recognises_columbus }} "
                         f"NOT = {{ has_country_flag = {p}_defied_washington }} NOT = {{ has_country_flag = {p}_envoys_refused }} "
                         f"NOT = {{ has_country_flag = {p}_agenda_expand }} }} country_event = {{ id = {p}_compact.4 days = 3 }} }}")
-        block += ["\t\tcomplete_effect = {"] + [f"\t\t\t{b}" for b in body] + ["\t\t}", "\t\tai_will_do = { base = 5 }", "\t}"]
+        weight = "base = 5"
+        if d["id"] == "envoys_to_the_states":
+            # Washington's AI comes to them first when recognition is all it lacks. In runs 1.5y and 1.5z it had the legitimacy
+            # from 1939, stood one or two states short until 1942 and 1943, and sent envoys once and six times.
+            weight += (f" modifier = {{ factor = 12 NOT = {{ has_country_flag = {p}_union_proclaimed }} "
+                       f"check_variable = {{ {legit} > {s['proclaim_threshold'] - 1} }} "
+                       f"check_variable = {{ var = {p}_fed_recognisers value = {p}_fed_recognisers_needed compare = less_than }} }}")
+        block += ["\t\tcomplete_effect = {"] + [f"\t\t\t{b}" for b in body] + ["\t\t}", f"\t\tai_will_do = {{ {weight} }}", "\t}"]
         dec += block
         c.loc += [f' {did}: "{d["name"]}"', f' {did}_desc: "{d["desc"]}"']
         if d.get("removes") and d["removes"] not in c.known_ideas:
