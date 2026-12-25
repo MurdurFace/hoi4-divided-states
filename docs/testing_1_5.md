@@ -52,6 +52,7 @@ scored as in [testing_1_4.md](testing_1_4.md). What to look at is in [design/HAW
 | 1.5ad, historical AI off, General Craig forced into power | January 1945, complete | The AI waits two years between property claims. Every target met, no errors of ours. **23 states left.** Two claims; civilian rule again in the first half of 1940 and the Union restored in June. Five entered it, twenty-two federated. Washington held 14%. No truce broken, 80 kept |
 | 1.5ae, historical AI on | January 1945, complete | The same build. Every target met, no errors of ours. **21 states left.** Fourteen entered the Union, restored in September 1939; sixteen federated. Washington held 28%. Two truces broken, 157 kept |
 | The 26 DLC combinations, on 06d65a8 | February 1936 | All 26 started and reached every stage, with only the known harmless lines |
+| The 26 DLC combinations, on the release build | February 1936 | All 26 started and reached every stage, with only the known harmless lines |
 | The 26 DLC combinations, with the rules of 1.5t | February 1936 | All 26 started and reached every stage, with only the known harmless lines |
 
 ## Why more states are left
