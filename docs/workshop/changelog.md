@@ -2,7 +2,7 @@
 
 Paste the newest entry into the Workshop change notes box when uploading.
 
-## 1.5.0 - the islands and the north (draft)
+## 1.5.0 - the islands and the north
 
 Finish a game you have running before you update.
 
@@ -29,7 +29,7 @@ Most of the ideas for Hawaii came from the_metal_waffle. Thank you.
 - Guam flies its own flag, not the Northern Marianas'.
 - La Guardia and seven other leaders of breakaway states no longer wear a hammer and sickle.
 - About thirty texts said that Congress, the Supreme Court or Washington no longer existed. They are weak and short of money, and the texts now say so.
-- Period photographs for ten people of Hawaii and for Alaska's James Wickersham.
+- Period photographs for ten people of Hawaii, Alaska's James Wickersham and Guam's Captain Alexander.
 - **Ohio:** if you proclaim the Union restored in Columbus, or beat Washington for it, you can now invite states to join it. Each decides for itself.
 - **Washington or Columbus:** a state now makes that choice under one heading, "Restoring the Union", which shows how each claim stands.
 - **Truces:** breaking one now costs a state or province a year of "A Broken Word" and the other side's trust, and very little political power.

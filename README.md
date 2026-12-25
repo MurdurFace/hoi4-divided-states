@@ -15,17 +15,18 @@ shared story and its portrayal rules are in [docs/lore.md](docs/lore.md).
 
 ## What is in the mod
 
-The released version is 1.4.1. The ten provinces of Canada are playable, each with a focus tree of its own, and ten of their
+The released version is 1.5.0. The ten provinces of Canada are playable, each with a focus tree of its own, and ten of their
 regions and cities may ask to become countries themselves.
 The plan is in [docs/roadmap.md](docs/roadmap.md), and what each release added is in
 [docs/workshop/changelog.md](docs/workshop/changelog.md).
 
 - **Every state of the lower 48 as a nation**, plus Washington, D.C. as the federal remnant and the Navajo Nation.
   New England and Maryland are split into their real states, larger states are split into regions along real lines,
-  and Toledo, the Upper Peninsula and Kansas City are states of their own. Alaska, Hawaii, Puerto Rico, Guam and
-  Samoa start independent, with no custom content yet.
+  and Toledo, the Upper Peninsula and Kansas City are states of their own. Alaska and Hawaii have
+  focus trees of their own, Guam and Samoa their own events and decisions. Puerto Rico starts independent, with no custom
+  content yet.
 - **The ten provinces of Canada**, Newfoundland included, each with a focus tree and a rule of its own, and a small Ottawa beside them.
-- **Unique focus trees** for Washington and twenty-five states: Alabama, California, Georgia, Illinois, Indiana,
+- **Unique focus trees** for Washington, Hawaii, Alaska and twenty-five states of the lower 48: Alabama, California, Georgia, Illinois, Indiana,
   Kentucky, Louisiana, Massachusetts, Michigan, Minnesota, Missouri, Montana, New Jersey, New York, North Carolina, Ohio, Oklahoma,
   Pennsylvania, Tennessee, Texas, Utah, Virginia, Washington, West Virginia and Wisconsin. Every other state uses the shared tree, whose
   branches appear only where they fit (oil, steel, shipyards, mining, farm unrest, a machine, an agenda).
@@ -124,11 +125,11 @@ and change notes are in `docs/workshop/`.
 | Phase | Area | Status |
 | --- | --- | --- |
 | 1 | Lower 48 states | Playable since 0.2. Finished at 1.0 ([docs/roadmap.md](docs/roadmap.md)). |
-| 2 | Alaska and Hawaii | Research done; content in 1.5 ([docs/roadmap.md](docs/roadmap.md), "After 1.0"). |
+| 2 | Alaska and Hawaii | Playable since 1.5, each with a focus tree: [Hawaii](docs/design/HAW_tree.md), [Alaska](docs/design/ALK_tree.md). |
 | 3 | Canada | Research done for the foreign disputes; ten [playable provinces](docs/design/canada.md) since 1.2, [breakaways and free cities](docs/design/canada_breakaways.md) since 1.2.1. |
 | 4 | Mexico | Research done for the foreign disputes; keeps the base game's civil war, its AI is part of [the World Without America](docs/design/world.md). |
 | 5 | Caribbean: Puerto Rico, Cuba, Hispaniola, the British, French and Dutch islands, and the US Virgin Islands | Planned for 2.0. Puerto Rico research done. |
-| 6 | Pacific territories: Guam, Wake, American Samoa and the Hawaiian outlying islands | Research done; content in 1.5. |
+| 6 | Pacific territories: Guam, Wake, American Samoa and the Hawaiian outlying islands | Guam and American Samoa have content since 1.5; the outlying islands have research only. |
 
 Until their phase arrives, places outside the lower 48 that the USA held in 1936 start as independent countries
 with no custom content. Mexico and the Caribbean are the base game's, apart from the disputes with the
