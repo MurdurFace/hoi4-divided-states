@@ -52,6 +52,9 @@ Same steps. The launcher's ID field now comes prefilled with the Workshop ID (38
 **leave it as it is**, which makes the upload update the existing item. Do not type the version number into that
 field or any other launcher field. Subscribers get the update automatically the next time Steam updates mods.
 
+**Credit players' ideas.** When something in a release began as a comment on the Steam page, its change notes say so and name the
+commenter by the name shown on Steam. Until then the name stays beside the idea in the [roadmap](../roadmap.md).
+
 **Do not update in the middle of a multiplayer campaign.** An update can break saves, and players on different
 versions cannot join the same game until everyone has restarted Steam and the launcher.
 

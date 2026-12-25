@@ -277,8 +277,8 @@ much turns up before doing all 48.
   Scouts, the Territorial Guard, and four invented Division Rifles.
 - **For Alaska:** Major Marston of the Territorial Guard could join with that focus, if we can establish where he was before 1942.
 
-**1.7, what a federation is for.** A player on Steam suggested on 25 December 2026 that regional nations be a stepping stone to
-something larger. A league can already become one nation, by consent from 1940 or by conquest from 1938
+**1.7, what a federation is for.** Luigi IV von Limingly suggested in a Steam comment on 25 December 2026 that regional nations be
+a stepping stone to something larger, and is to be credited in the 1.7 change notes. A league can already become one nation, by consent from 1940 or by conquest from 1938
 ([design/federation.md](design/federation.md)), but then has little of its own to do. Its leader would choose one direction. Not
 designed yet:
 
