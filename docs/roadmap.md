@@ -194,7 +194,7 @@ map files, and two mods that change the same file cannot both load.
 | **1.2** | Canada | Ten playable provinces, then ten breakaways and free cities and Columbia in 1.2.1, all with their own trees ([design/canada.md](design/canada.md)). **Released on 23 December 2026**, 1.2.1 included; the runs are in [testing_1_2.md](testing_1_2.md) |
 | **1.3** | Local companies | Eight companies of its own for every state and province, and one home firm each that can rise ([design/state_companies.md](design/state_companies.md)). **Released on 23 December 2026**; the run is in [testing_1_3.md](testing_1_3.md) |
 | **1.4** | The World Without America: the rest | Britain, France, Germany, the Soviet Union, Mexico's AI and Latin America; historical or random AI, Washington's recognition campaign and a three-sided war in Mexico. **Released on 24 December 2026**; the runs are in [testing_1_4.md](testing_1_4.md) |
-| **1.5** | Alaska, Hawaii and the Pacific islands | Built, untested in the game: Hawaii ([design/HAW_tree.md](design/HAW_tree.md)), Alaska ([design/ALK_tree.md](design/ALK_tree.md)), Guam and Samoa |
+| **1.5** | Alaska, Hawaii and the Pacific islands | Built and tested: Hawaii ([design/HAW_tree.md](design/HAW_tree.md)), Alaska ([design/ALK_tree.md](design/ALK_tree.md)), Guam and Samoa |
 | **1.6** | The other half of the map | Focuses for the 23 states still on the shared tree; the real officers of 1936 |
 | **1.7** | New breakaways | Superior, Franklin, Lincoln and Chicago; federations that can split, and that choose what they are for |
 | **1.8** | The long game | Something to do after 1945: a contest over who is the Union's heir, the end of the war economy, late focuses. Built on the branch `dev/long-game`, moved here from 1.3 on 23 December 2026 |
@@ -248,14 +248,13 @@ memory for one game at a time. What a run cannot show is looked at by hand: pict
 | 1.8 | Two to January 1955 |
 | 2.0 | Two, and a look at the subjects it touches |
 
-**1.5, the islands and the north.** Built on 23 December 2026 and not yet run in the game. **Hawaii** ([design/HAW_tree.md](design/HAW_tree.md),
+**1.5, the islands and the north.** Built on 23 December 2026, tested on 24 and 25 December. **Hawaii** ([design/HAW_tree.md](design/HAW_tree.md),
 from the plan in [design/hawaii.md](design/hawaii.md)): a famine from the first day, and five interests to balance: sugar companies,
 garrison, statehood supporters, royalists and unions. A powerful, angry one can start a civil war, the outer islands can leave
 together, and a restored kingdom has two roads, one of which takes up the confederation of 1887. Land reform is its theme. The map
 state is split into four. **Alaska** ([design/ALK_tree.md](design/ALK_tree.md)) has a tree of 54 focuses. **Guam and Samoa** have
 leaders, spirits, events and decisions, and no tree. The ideas for Hawaii are the_metal_waffle's, to be credited in the Workshop
-description and change note when it ships. Still to do: test runs against the targets in the two notes, portraits, and readers
-from Hawaii.
+description and change note when it ships. Still wanted: readers from Hawaii.
 
 **1.6, by region.** Twenty-three trees would be slow to build, and many of these states are absorbed early. So the plan is about
 four regional branches on the shared tree (New England, the Plains, the Mountain West and the Deep South), and trees of their own
