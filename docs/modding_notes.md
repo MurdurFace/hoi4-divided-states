@@ -116,7 +116,16 @@ an inherited module slot. In `ship_hull_patrol_my_mod.txt` it worked. The log sa
 **A new equipment type logs a reminder** that it is missing from `script_enums.txt`. Seen: the equipment loaded all the same. A mod can
 only replace that file whole, so we leave the reminder alone.
 
+**A country that joins a faction by script may leave within a week.** Tested. `add_to_faction` works, and then the AI, which never wanted the alliance, walks
+out. Give each member an AI strategy that runs while it is in: `alliance` toward the leader at 200 and `befriend` at 100 kept every member in.
+
+**Take a dominion out of its faction in steps.** Tested with New Zealand, a British dominion in the Allies: `set_autonomy` to free with
+`end_wars = yes` and `end_civil_wars = no`, then `white_peace` with every enemy, then `leave_faction`, and `add_to_faction` for the new one some hours later.
+
 ## 4. Civil wars and new countries
+
+**The rebels take the name and party of their new ideology.** Seen: planters who rose under neutrality fought as our kingdom, led by its royalists.
+`set_cosmetic_tag` and `set_party_name` work inside the `start_civil_war` block, next to `set_country_flag`.
 
 **One civil war at a time.** Tested: `start_civil_war` is refused if the country is already in one. We only noticed that a second rising never
 came because its ten divisions had gone to the first. For a third side, create a country and declare war.
@@ -147,6 +156,11 @@ does not. Read, and used in all our text.
 
 **Effects in `immediate` are printed under the event.** Seen: whatever stands there outside `hidden_effect` is listed below the description, as if it
 were an option's result.
+
+**A requirement on an event target shows its raw name.** Seen: a decision's tooltip read "my_mod_target is set". Put such conditions in `visible`, not `available`.
+
+**A mission is easy to miss.** Seen: a player at full speed did not notice a warning that ran for 120 days. If the player must act, open an event as well,
+for `is_ai = no` only.
 
 **Name your visible flags.** A requirement that shows `has_country_flag = my_mod_x` shows the bare id unless the localisation has a line
 `my_mod_x: "..."`. The game puts "Not:" in front of a negated one, so write a statement that reads well both ways.
