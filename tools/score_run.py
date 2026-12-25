@@ -271,7 +271,7 @@ def judge(r: Run) -> list[tuple[str, str, bool | None, str]]:
         f"{tag} {share:.0%}")
     risings = [w for _, w in wars if w.endswith("rising")]
     add("Two secession wars at most", "most", from_start and r.reached(WINDOW[0]) and r.has_log, len(risings) <= 2, ", ".join(risings) or "none")
-    unexplained = [t for t in dead if t != "FED" and not any(re.search(r"annex", x) and re.search(rf"\b{t}\b", x) for _, x in r.log)]
+    unexplained = [t for t in dead if t != "FED" and not any(re.search(r"annex|admitted to the Union", x) and re.search(rf"\b{t}\b", x) for _, x in r.log)]
     add("Every annexation is explained in the log", "all", from_start and r.has_log and bool(dead), not unexplained, ", ".join(unexplained) or "all explained")
     last = {x["tag"]: int(x.get("focuses") or 0) for x in r.states if x["d"] == r.end and x["alive"] and x["tag"] in HOME}
     middle = statistics.median(last.values()) if last else 0
