@@ -246,6 +246,13 @@ def check_requirements(loc_keys: set[str]) -> None:
         err(problem)
 
 
+def check_dead_ends() -> None:
+    """No focus locks for good in the middle of a branch (tools/dead_ends.py)."""
+    from dead_ends import problems
+    for problem in problems():
+        err(problem)
+
+
 def main() -> None:
     if not (MOD / "descriptor.mod").exists():
         err("mod/descriptor.mod is missing - run tools/generate.py")
@@ -264,6 +271,7 @@ def main() -> None:
                 if k not in loc_keys:
                     err(f"{f.relative_to(ROOT)}: no text for {k}")
     check_requirements(loc_keys)
+    check_dead_ends()
     check_nations(loc_keys)
     if errors:
         print("\n".join(errors))

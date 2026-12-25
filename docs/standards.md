@@ -108,7 +108,8 @@ Every tree covers these five areas. Names and content vary; the areas do not.
 ### Each focus
 - Does something tangible; no empty focuses.
 - Has an AI weight, search filters, a 2 to 4 sentence description in period voice, and a bypass where the
-  goal can already be met.
+  goal can already be met. One that needs a country or an open dispute, with more focuses after it, also needs a bypass
+  for when that is gone (`tools/dead_ends.py` checks).
 - Shows hidden effects in its tooltip.
 - Uses `available` conditions to make sense, not to hide content.
 - Ideology paths are mutually exclusive; at least two other points in the tree force a choice.
