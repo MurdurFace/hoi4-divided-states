@@ -8,37 +8,22 @@ Finish a game you have running before you update.
 
 Most of the ideas for Hawaii came from the_metal_waffle. Thank you.
 
-- **Hawaii has a focus tree,** and a problem: it grows a third of its food and the ships have stopped. You have about a year in
-  store. Plant, fish, trade, or let somebody have Pearl Harbor.
-- Five interests want the islands: the sugar companies, the garrison, the statehood supporters, the royalists and the unions. Each has trust
-  and power. One of them will govern, and you choose which. Lose the trust of a powerful one and it warns you, and then it rises.
-- Five governments, each with its own answer to who owns the land. The old kingdom can come back as a modern state or without any limits
-  on the crown, and the two are very different places to live.
-- The modern kingdom can take up the Pacific confederation it began in 1887. Samoa, New Zealand, Britain and France each decide for themselves.
-  The other four governments can found a Pan-Pacific League with Samoa, Guam and the Philippines.
-- Hawaii is four regions on the map. The outer islands can leave together, as a kingdom of their own.
-- Hawaii can arm its fishing boats: a warship that needs no steel and should avoid other warships.
-- **Alaska has a focus tree** of 54 focuses: who governs a territory nobody appoints a governor to, Seattle's ships, San
-  Francisco's canneries, a road south, equal rights, and a very long coast.
-- Alaska's mainland is four regions on the map: the Panhandle, the South Coast, the Interior, and Nome and the Northwest. The capital is
-  Juneau. All of it is now a core of Alaska; the game had been treating the mainland as occupied land.
-- Alaska starts with one battalion at Chilkoot Barracks. It used to have a full division and a brigade on Attu that it could never fill.
-- Alaska mines a little coal at Healy, and the focus about it now adds more.
-- **Guam and Samoa** have their real governors, four spirits each, events and decisions. Either can put its own congress
-  in charge, and either can ask a neighbor for protection.
-- Guam flies its own flag, not the Northern Marianas'.
-- La Guardia and seven other leaders of breakaway states no longer wear a hammer and sickle.
-- About thirty texts said that Congress, the Supreme Court or Washington no longer existed. They are weak and short of money, and the texts now say so.
-- Period photographs for ten people of Hawaii, Alaska's James Wickersham and Guam's Captain Alexander.
-- **Ohio:** if you proclaim the Union restored in Columbus, or beat Washington for it, you can now invite states to join it. Each decides for itself.
-- **Washington or Columbus:** a state now makes that choice under one heading, "Restoring the Union", which shows how each claim stands.
-- **Truces:** breaking one now costs a state or province a year of "A Broken Word" and the other side's trust, and very little political power.
-  Keeping one to the end brings some stability. The AI keeps its truces when an ally calls it back to war.
-- **Washington** asks the states for support before it asks foreign capitals, and keeps asking when it is a state or two short, so it restores the Union more often when the AI plays it.
-- **Washington under General Craig** makes fewer claims on old federal property when the AI plays it, so it can earn its way back to civilian rule.
-- **Leagues** can become one nation during a war, if the members are fighting it together. The AI no longer takes a whole league into a great power's alliance.
-- **Focus trees:** in Hawaii, New Jersey, Ontario and Washington, a focus about a neighbor no longer blocks the ones after it when that neighbor is gone.
-- Much of the mod's older text has been rewritten to say who is meant.
+- Hawaii has a focus tree, and a problem: it grows a third of its food and the ships have stopped. You have about a year in store.
+- Five interests want the islands: the sugar companies, the garrison, the statehood supporters, the royalists and the unions. You choose which one governs. A powerful one that loses its trust in you warns you, and then it rises.
+- The old kingdom can come back, as a modern state or with no limits on the crown. The modern one can take up the Pacific confederation it began in 1887.
+- Hawaii is now four regions, and the outer islands can leave together. It can also arm its fishing boats.
+- Alaska has a focus tree of 54 focuses: who governs the territory, Seattle's ships, San Francisco's canneries, a road south and equal rights.
+- Alaska's mainland is now four regions with Juneau as the capital, and all of it is a core. It starts with one battalion it can fill, and a little coal.
+- Guam and Samoa have their real governors, spirits, events and decisions. Guam flies its own flag.
+- Period photographs for people of Hawaii, Alaska and Guam.
+- Ohio: if you restore the Union from Columbus, you can invite states to join it. Each decides for itself.
+- The choice between Washington and Columbus is now under one heading, "Restoring the Union", which shows how each claim stands.
+- Truces: breaking one costs a state or province a year of "A Broken Word" and the other side's trust, and very little political power. Keeping one to the end brings some stability.
+- Leagues can become one nation during a war, if the members are fighting it together.
+- The AI restores the Union from Washington more often, and no longer takes a whole league into a great power's alliance.
+- A focus about a neighbor no longer blocks the ones after it when that neighbor is gone (Hawaii, New Jersey, Ontario and Washington).
+- La Guardia and several other leaders of breakaway states no longer wear a hammer and sickle.
+- Many older texts are rewritten. Several said that Congress or Washington no longer existed; they are weak and short of money, and the texts now say so.
 
 ## 1.4.1 - text in other languages
 
