@@ -200,8 +200,10 @@ class Run:
 
 
 def alive_past_1938(r: Run) -> set[str]:
+    # A state that accepted Washington's offer to enter the Union was not lost (Delaware, North Dakota and Montana in 1.5j and 1.5l).
+    entered = {x.split()[-1] for _, x in r.log if x.startswith("admitted to the Union")}
     return {t for t, tier in TIERS.items() if tier in (4, 5) and t != "FED"
-            and not (t in r.dead() and r.dead()[t] < D(1939, 1, 1))}
+            and not (t in r.dead() and r.dead()[t] < D(1939, 1, 1) and t not in entered)}
 
 
 def path_roots() -> dict[str, str]:
