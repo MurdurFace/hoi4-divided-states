@@ -43,6 +43,8 @@ scored as in [testing_1_4.md](testing_1_4.md). What to look at is in [design/HAW
 | 1.5u, historical AI on | January 1945, complete | No errors of ours. 32 states left. One target missed: Washington's legitimacy peaked at 34 under General Craig's military administration. Seventeen states federated, none entered the Union. No truce broken, 226 kept |
 | 1.5v, historical AI off | January 1945, complete | Same rules as 1.5t. Every target met, no errors of ours. 27 states left. Fifteen entered the Union (restored June 1937), seven federated. Washington held 30% of the lower 48. One truce broken, 193 kept |
 | 1.5w, historical AI on | January 1945, complete | Every target met, no errors of ours. 28 states left. Nine entered the Union (restored November 1938), eleven federated. Washington held 20%. One truce broken, 437 kept |
+| 1.5x, historical AI off | January 1945, complete | First pair with Alaska in four regions. Every target met, no errors of ours. 30 states left. Fourteen entered the Union (restored February 1938), seven federated. Washington held 21%. No truce broken, 324 kept |
+| 1.5y, historical AI on | January 1945, complete | No errors of ours. **38 states left**, above the limit of 32. Two entered the Union, which was restored only in June 1942; ten federated. No truce broken, 190 kept |
 | The 26 DLC combinations, with the rules of 1.5t | February 1936 | All 26 started and reached every stage, with only the known harmless lines |
 
 ## Why more states are left
@@ -96,3 +98,14 @@ military administration, with a weight of 8. It came up in none of 23 games of 1
 chance. Civilian rule returned in 1.5d and 1.5g; in the other two Washington never came near the 60 legitimacy it needs.
 
 On the rules of 1.5t, three games of four met every target (27, 27 and 28 states left) and the fourth, 1.5u, ended at 32 under military rule.
+
+## Alaska in four regions
+
+Before 1.5x the mainland was split and given its missing core ([design/ALK_tree.md](design/ALK_tree.md)). Alaska was independent in 1945 in both
+games and finished its tree at the usual pace. It ended with 15 and 14 factories and dockyards (9 to 14 in three earlier games), 4 and 7
+divisions (3 before) and 2,300 and 3,700 men free (about 3,000 before), so the core has not made it strong. In 1.5y Japan held Attu from
+1941 at the latest and took nothing else. All 26 DLC combinations reached all 171 stages.
+
+1.5y is over the limit because Washington could not proclaim the Union. It had the legitimacy from 1939, but at the start of 1941 it had 14 of the 15
+recognitions it needs, a third of the states standing. No rule was changed for one game. The six games on the present rules (1.5t to 1.5y)
+left 27, 32, 27, 28, 30 and 38.

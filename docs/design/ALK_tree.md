@@ -1,6 +1,6 @@
 # The Alaska focus tree
 
-Status: **first version built, untested in game.** Built for 1.5 from [the dossier](../research/us/ALK.md), section 10 above all.
+Status: **built; AI games run cleanly, not yet played by hand.** Built for 1.5 from [the dossier](../research/us/ALK.md), section 10 above all.
 Cited as [ALK n]. Rules: [standards.md](../standards.md), [lore.md](../lore.md). Files: `ALK.toml` in data/focus, data/ideas,
 data/events, data/history, data/characters and data/world.
 
