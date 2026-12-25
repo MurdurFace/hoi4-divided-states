@@ -26,8 +26,9 @@ them.
 ## 3. Leagues that become nations
 
 From 1940 the leader of a league with a charter ([blocs.md](blocs.md#bloc-charters-09)) can **Propose One Nation** (100
-political power, once a year, at peace). Every member that has been in the league a year, is at peace and has a
-compatible government is asked. Elected and traditional governments can live under one constitution; fascist and communist ones only
+political power, once a year). Every member that has been in the league a year and has a compatible government is asked. Until
+24 December 2026 both sides had to be at peace, so the world war stopped federations for years. Now members that fight beside the
+leader, and have no enemy of their own, are asked too; never during a war over a dispute. Elected and traditional governments can live under one constitution; fascist and communist ones only
 with their own kind.
 
 Each member can:
