@@ -212,7 +212,7 @@ def build(c) -> None:
               f' {p}_tt_columbus_convention: "Up to §Y{terms["admit_at_once"]}§! states are asked to enter the Union, our allies first. Each decides for itself."',
               f' {admit}_desc: "Set out chairs in the statehouse for up to {terms["admit_at_once"]} states, and ask each to enter the Restored '
               f'Union. We can ask states that have recognized Columbus for {terms["admit_recognised_days"] // 365} years, or for '
-              f'{terms["admit_member_days"] // 365} if they are in our compact. If Washington is gone, the states that recognized it '
+              f'{terms["admit_member_days"] // 365} if they are in our compact. If Washington has fallen, the states that recognized it '
               f'count as well. A convention costs {terms["admit_cost"]} legitimacy whoever accepts, and can be called every {terms["admit_cooldown"]} days."']
     dec.append("}")
     text = "\n".join(dec)

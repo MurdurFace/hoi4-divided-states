@@ -2,7 +2,7 @@
 
 Usage:  python tools/import_flags.py [--refresh]   (needs Pillow: pip install pillow)
 
-Only public-domain files are accepted. Writes:
+Only public-domain and CC0 files are accepted. Writes:
   assets/flags/source/TAG.png      the downloaded image
   assets/flags/TAG.tga             82x52, plus medium/ (41x26) and small/ (10x7), in the game's format
   assets/flags/SOURCES.md          file, URL and licence for every flag
@@ -75,9 +75,12 @@ def download(url: str) -> bytes:
 
 
 def main() -> None:
-    nations = {t: n for t, n in enabled_nations(load_table()).items() if n.get("content") != "states_only"}
+    nations = {t: n for t, n in enabled_nations(load_table()).items()
+               if n.get("content") != "states_only" and not n.get("vanilla_tag")}
     with open(DATA / "flags.toml", "rb") as fh:
         overrides = tomllib.load(fh).get("files", {})
+    # A base game country keeps its own flags unless data/flags.toml names one.
+    nations |= {t: n for t, n in enabled_nations(load_table()).items() if t in overrides}
     wanted = {tag: overrides.get(tag, f"Flag of {n['name']}.svg") for tag, n in nations.items()}
 
     info = {}
@@ -99,7 +102,7 @@ def main() -> None:
             continue
         ii = page["imageinfo"][0]
         licence = ii["extmetadata"].get("LicenseShortName", {}).get("value", "unknown")
-        if "public domain" not in licence.lower():
+        if "public domain" not in licence.lower() and licence != "CC0":
             problems.append(f"{tag}: File:{fname} is {licence}, not public domain")
             continue
         source = OUT / "source" / f"{tag}.png"
@@ -122,8 +125,8 @@ def main() -> None:
         print(f"{tag}: {fname}")
 
     (OUT / "SOURCES.md").write_text(
-        "# Flag sources\n\nDownloaded from Wikimedia Commons by tools/import_flags.py. Public domain only.\n\n"
-        "| Tag | File | License |\n| --- | --- | --- |\n" + "\n".join(sorted(rows)) + "\n",
+        "# Flag sources\n\nDownloaded from Wikimedia Commons by tools/import_flags.py. Public domain and CC0 only.\n\n"
+        "| Tag | File | Licence |\n| --- | --- | --- |\n" + "\n".join(sorted(rows)) + "\n",
         encoding="utf-8", newline="\n")
     if problems:
         print("\n".join(problems))

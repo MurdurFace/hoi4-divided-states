@@ -188,6 +188,10 @@ Every tree covers these five areas. Names and content vary; the areas do not.
   no office, group or person would be truer, and do not close a sentence on ", and nobody ...". (The text had 526 in December 2026.) The same goes for a run of sentences that end ", and X has not ...".
 - Fascist and communist paths are written critically: what the regime does, to whom, and at what cost.
 
+**Washington is weak, not gone.** A caretaker government still sits there, with a Congress that cannot raise a quorum
+([lore.md](lore.md)). Say that it cannot pay, enforce or decide; never that there is no Congress, Senate, Supreme Court or
+Washington. `tools/check.py` looks for the plain cases.
+
 ## 12. Checklist: definition of done for a nation
 
 - [ ] Dossier complete and verified; design notes cite it for every unique item.

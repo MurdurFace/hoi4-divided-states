@@ -1,6 +1,6 @@
 # Flag sources
 
-Downloaded from Wikimedia Commons by tools/import_flags.py. Public domain only.
+Downloaded from Wikimedia Commons by tools/import_flags.py. Public domain and CC0 only.
 
 | Tag | File | Licence |
 | --- | --- | --- |
@@ -15,6 +15,7 @@ Downloaded from Wikimedia Commons by tools/import_flags.py. Public domain only.
 | FED | [Flag of the United States (1912–1959).svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States_(1912-1959).svg) | Public domain |
 | FLA | [Flag of Florida (1900–1985).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Florida_(1900%E2%80%931985).svg) | Public domain |
 | GRG | [Flag of the State of Georgia (1920–1956).svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_State_of_Georgia_(1920%E2%80%931956).svg) | Public domain |
+| GUM | [Flag of Guam (1917-1948).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Guam_(1917-1948).svg) | CC0 |
 | IDA | [Flag of Idaho.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Idaho.svg) | Public domain |
 | IDN | [Flag of Indiana.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Indiana.svg) | Public domain |
 | ILL | [Flag of Illinois (1915–1969).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Illinois_(1915%E2%80%931969).svg) | Public domain |

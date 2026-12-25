@@ -35,6 +35,10 @@ LOST = ("dsa_dispute_lost_spirit", "dsa_water_rights_lost_spirit")
 FLAG_SIZES = {"": (82, 52), "medium/": (41, 26), "small/": (10, 7)}
 
 
+COUNCIL = "gfx/leaders/ARG/portrait_south_america_generic_leader_1.dds"
+CIVILIAN = "gfx/leaders/USA/Portrait_USA_Generic_2.dds"
+
+
 def tga(width: int, height: int, pixel) -> bytes:
     """Uncompressed 32-bit TGA, the format the game expects for flags (as tools/generate.py writes them)."""
     header = struct.pack("<BBBHHBHHHHBB", 0, 0, 2, 0, 0, 0, 0, 0, width, height, 32, 8)
@@ -260,7 +264,8 @@ def build(c) -> None:
                      f"\tset_popularities = {{ {pops} }}",
                      # The base game's generic American portrait: without a picture the game logs an error for every
                      # new nation (first seen when the Iron Range left Minnesota in the third 0.9 run).
-                     f'\tcreate_country_leader = {{ name = "{h["leader"]}" desc = "" picture = "gfx/leaders/USA/Portrait_USA_Generic_1.dds" '
+                     # Not Portrait_USA_Generic_1, which wears a hammer and sickle: a man whose face cannot be seen stands for a council.
+                     f'\tcreate_country_leader = {{ name = "{h["leader"]}" desc = "" picture = "{h.get("picture") or (COUNCIL if h["leader"].startswith("The ") else CIVILIAN)}" '
                      f'ideology = {h["ideology"]} traits = {{ }} }}',
                      f"\tadd_timed_idea = {{ idea = {p}_newly_independent_spirit days = {s['newly_independent_days']} }}",
                      "}\n"]

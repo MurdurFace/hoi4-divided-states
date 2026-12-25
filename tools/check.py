@@ -253,6 +253,25 @@ def check_dead_ends() -> None:
         err(problem)
 
 
+def check_red_badge() -> None:
+    """Portrait_USA_Generic_1 wears a hammer and sickle: for a communist leader only."""
+    for f in [*(MOD / "common").rglob("*.txt"), *(MOD / "events").glob("*.txt")]:
+        for name, ideo in re.findall(r'create_country_leader = \{ name = "([^"]+)"[^{}]*Portrait_USA_Generic_1\.dds"[^{}]*?ideology = (\w+)',
+                                     f.read_text(encoding="utf-8-sig")):
+            if ideo not in ("marxism", "leninism", "stalinism", "anti_revisionism", "anarchist_communism"):
+                err(f"{f.relative_to(ROOT)}: {name} ({ideo}) has the portrait with a hammer and sickle")
+
+
+def check_remnant() -> None:
+    """A weak government still sits in Washington (docs/lore.md): no text may say that it is gone."""
+    gone = re.compile(r"\b(?:there (?:is|was) no(?: longer a)? (?:Congress|Senate|Supreme Court|Treasury|War Department|Navy Department|Washington|"
+                      r"federal government)\b(?! \w+ing)|(?:Washington|Congress|The Treasury|The Senate) is gone)", re.I)
+    for f in (MOD / "localisation" / "english").rglob("*.yml"):
+        for line in f.read_text(encoding="utf-8-sig").splitlines():
+            if m := gone.search(line):
+                err(f"{f.relative_to(ROOT)}: {line.split(':')[0].strip()} says \"{m[0]}\"; Washington is weak, not gone (docs/lore.md)")
+
+
 def main() -> None:
     if not (MOD / "descriptor.mod").exists():
         err("mod/descriptor.mod is missing - run tools/generate.py")
@@ -272,6 +291,8 @@ def main() -> None:
                     err(f"{f.relative_to(ROOT)}: no text for {k}")
     check_requirements(loc_keys)
     check_dead_ends()
+    check_red_badge()
+    check_remnant()
     check_nations(loc_keys)
     if errors:
         print("\n".join(errors))
