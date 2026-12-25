@@ -33,3 +33,7 @@ The last eight runs of 1.4 left fewer states than the five of 1.5 (23, 33, 36, 4
 
 The rules for federations and admission have not changed since 1.4.1, and nothing in 1.5's changes to the mainland explains it. Two causes are known: Columbus
 cannot admit states (1.5d), and Washington came late or not at all (1.5e; in 1.5a Germany annexed it). Fewer federations may be chance. More runs will tell.
+
+Since then a Union proclaimed in Columbus can admit states. Two short forced games, to June 1936: Columbus annexes Washington, its legitimacy rises to
+80, and it asks three states at a time, Washington's old recognisers among them. At normal odds six states declined; with the answer forced to yes three
+entered, and the Restored Union went from 6 regions to 18.
