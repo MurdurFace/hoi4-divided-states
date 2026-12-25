@@ -28,9 +28,8 @@ The original content of this mod is released under the Creative Commons Attribut
 International licence (<https://creativecommons.org/licenses/by-nc-sa/4.0/>). That covers:
 
 - the research dossiers, lore, standards and design documents in `docs/`;
-- the data files in `data/` (nations, blocs, splits, focus trees, national spirits, events, flag choices);
-- the in-game text and game script generated from them in `mod/`, except as described in section 3;
-- `assets/thumbnail.png`.
+- the data files in `data/` (nations, blocs, splits, focus trees, national spirits, events, flag choices); and
+- the in-game text and game script generated from them in `mod/`, except as described in section 3.
 
 In short, you may share and adapt this material for non-commercial purposes, if you credit "Divided States" with
 a link to this repository and release your adaptation under the same licence.
@@ -42,6 +41,8 @@ a link to this repository and release your adaptation under the same licence.
   positions file (`mod/map/buildings.txt`), and the divisions, ships, aircraft and ship and aircraft designs
   adapted from the base game's 1936 United States order of battle. You need a copy of the game to use them, and
   they may not be redistributed outside a Hearts of Iron IV mod.
+- **Screenshots of the game**, and `assets/thumbnail.png`, which is made from one, show Paradox Interactive's map
+  and are used under the same terms.
 - **State flags** in `assets/flags/` and `mod/gfx/flags/` are public domain works from Wikimedia Commons. Their
   sources are listed in `assets/flags/SOURCES.md`.
 - **Sources cited in the research dossiers** remain under their own terms. The dossiers summarise them in their
