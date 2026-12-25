@@ -161,6 +161,9 @@ class Walker:
                 if k == "tooltip" and isinstance(val, str):
                     self.tooltip(val)
                 continue
+            if k in ("any_of_scopes", "all_of_scopes") and isinstance(val, list):    # `array` names the list they go through
+                self.triggers([x for x in val if x[0].lower() != "array"], stack)
+                continue
             if k in FLOW_T:
                 self.triggers(val, stack)
                 continue
@@ -199,6 +202,8 @@ class Walker:
             elif k == "custom_effect_tooltip":
                 if isinstance(val, str):
                     self.tooltip(val)
+            elif k == "for_each_scope_loop" and isinstance(val, list):      # `array` names the list it goes through
+                self.effects([x for x in val if x[0].lower() != "array"], stack)
             elif k in FLOW_E and isinstance(val, list):
                 self.effects(val, stack)
             elif k in IGNORE or k == "log":

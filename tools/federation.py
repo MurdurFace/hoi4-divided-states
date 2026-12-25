@@ -18,6 +18,7 @@ from __future__ import annotations
 import tomllib
 
 from common import DATA, IDEOLOGIES, ROOT
+import truces
 from headlines import by_consent
 
 NS = "dsa_federation"
@@ -146,6 +147,7 @@ def build(c) -> None:
                             "modifier = { factor = 1.5 has_stability < 0.4 } "
                             f"modifier = {{ factor = 2.5 has_country_flag = {threatened} }} "
                             f"modifier = {{ factor = 0.7 FROM = {{ has_country_flag = {giant} }} }} "
+                            f"modifier = {{ factor = {truces.settings()['distrust']} FROM = {{ has_idea = {truces.SPIRIT} }} }} "
                             + " ".join(f"modifier = {{ factor = 1.2 {p}_charter_values_{n} = yes }}" for n in upto),
                      log("entered the federation of [FROM.GetTag] [ROOT.GetTag]"),
                      "every_owned_state = { limit = { is_core_of = ROOT } add_core_of = FROM }",

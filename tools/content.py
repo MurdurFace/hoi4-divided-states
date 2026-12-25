@@ -97,7 +97,7 @@ class GameRefs:
 # commands, scopes and logic words. Unknown keys are reported as warnings, not errors.
 SCRIPT_WORDS = {
     "limit", "if", "else", "else_if", "AND", "OR", "NOT", "ROOT", "FROM", "PREV", "THIS", "OVERLORD", "capital_scope",
-    "winner_scope", "loser_scope",   # start_peace_conference (effects_documentation.md gives them only in its example)
+    "array", "winner_scope", "loser_scope",   # start_peace_conference (effects_documentation.md gives them only in its example)
     "type", "level", "instant_build", "province", "all_provinces", "limit_to_border", "limit_to_coastal",
     "name", "priority", "industrial_complex", "dockyard", "log", "has_template", "hidden", "custom_cost_trigger", "custom_cost_text", "producer", "expire", "bonus", "uses", "category", "cost_reduction", "ideology", "popularity", "ruling_party",
     "elections_allowed", "id", "days", "hours", "amount", "building", "size", "value", "var", "remove_idea",
@@ -831,6 +831,8 @@ class Content:
         disputes.build(self)
         import foreign
         foreign.build(self)
+        import truces
+        truces.build(self)
         import militia
         militia.build(self)
         import divisions
