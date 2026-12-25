@@ -25,6 +25,12 @@ the printed table. Building slots add up to three, against two when the mainland
 still owns. The base game's Soviet claim names state 463 and Attu; a monthly hook adds the other three. Its Soviet and Austrian demands
 still hand over only those two.
 
+Alaska starts with one battalion, Chilkoot Barracks, at Juneau. The base game's division and its brigade on Attu wanted about 12,000 men,
+and Alaska can raise 1,010 at first, so they took every recruit for years.
+
+The Interior mines 1 coal from the start, at Healy, and Coal from Healy adds 2 to its factory. After Kennecott adds 2 chromium on the
+South Coast. There is no oil: the one field at Katalla had stopped by 1936.
+
 ## 1. Starting spirits
 
 Rule by Appointment, Seattle's Icebox, The Absentee Pack (new) and Sourdoughs and Bush Pilots. The first three have a way out.

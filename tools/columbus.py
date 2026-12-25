@@ -220,17 +220,14 @@ def build(c) -> None:
     c.check_script(text, "tools/columbus.py decisions")
 
     # ------------------------------------------------ the states' decision ----
-    scat = f"{p}_columbus_states_category"
-    c.emit(f"common/decisions/categories/{p}_columbus_states.txt",
-           f"{scat} = {{\n\ticon = GFX_decision_category_generic_democracy\n"
-           f"\tallowed = {{ {p}_is_state_nation = yes NOT = {{ tag = {OHI} }} }}\n"
-           f"\tvisible = {{ country_exists = {OHI} {OHI} = {{ has_country_flag = {begun} }} }}\n}}\n")
+    scat = f"{p}_washington_category"   # one heading for both claims to the Union; tools/federal.py writes it
     home = c.blocs["nations"].get(OHI, {}).get("home")
     valley = sorted(t for t, n in c.blocs["nations"].items() if home and n.get("home") == home and t != OHI and t in c.nations)
     valley_or = "OR = { " + " ".join(f"tag = {t}" for t in valley) + " }" if valley else "always = no"
     sdec = f"{p}_recognise_columbus_decision"
     sd = [f"{scat} = {{", f"\t{sdec} = {{", "\t\ticon = generic_political_discourse",
-          f"\t\tvisible = {{ NOT = {{ has_country_flag = {rec} }} }}",
+          f"\t\tallowed = {{ NOT = {{ tag = {OHI} }} }}",
+          f"\t\tvisible = {{ country_exists = {OHI} {OHI} = {{ has_country_flag = {begun} }} NOT = {{ has_country_flag = {rec} }} }}",
           f"\t\tavailable = {{ if = {{ limit = {{ country_exists = {FED} }} NOT = {{ has_country_flag = {p}_recognises_washington }} }} }}",
           f"\t\tcost = {s['recognise_cost']}", "\t\tfire_only_once = no", "\t\tcomplete_effect = {",
           f"\t\t\t{p}_col_recognise = yes", "\t\t}",
@@ -242,10 +239,7 @@ def build(c) -> None:
     text = "\n".join(sd)
     c.emit(f"common/decisions/{p}_columbus_states.txt", text + "\n")
     c.check_script(text, "tools/columbus.py state decisions")
-    c.loc += [f' {scat}: "Columbus"',
-              f' {scat}_desc: "Ohio claims to keep the Union\'s forms alive in Columbus, against Washington\'s caretakers. '
-              f'A state can recognize one restoration or the other, not both."',
-              f' {sdec}: "Recognize the Columbus Restoration"',
+    c.loc += [f' {sdec}: "Recognize the Columbus Restoration"',
               f' {sdec}_desc: "Send delegates to Columbus and recognize Ohio\'s restoration as the lawful keeper of the Union\'s forms. '
               f'We cannot then recognize Washington."']
 

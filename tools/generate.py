@@ -403,7 +403,7 @@ def main() -> None:
         received = federal.army.get(tag, {"templates": {}, "divisions": []})
         if tag in guard_data.get("guard", {}):
             # The state's own Guard from data/guard.toml replaces the formula and the base game's Guard divisions.
-            kept = [d for d in received["divisions"] if guard.NG_MARK not in d]
+            kept = [d for d in received["divisions"] if guard.NG_MARK not in d and guard_data["guard"][tag].get("federal", True)]
             used = {t for d in kept for t in re.findall(r'division_template\s*=\s*"([^"]+)"', d)}
             templates, units, _ = guard.army(guard_data, tag, adj, spots, manpower)
             templates += "".join(f"division_template = {{{body}}}\n\n"
