@@ -13,8 +13,18 @@ on_actions = {
 	}
 	on_declare_war = {
 		effect = {
-			ROOT = { if = { limit = { dsa_tr_american = yes } set_country_flag = dsa_tr_fighting } }
-			FROM = { if = { limit = { dsa_tr_american = yes } set_country_flag = dsa_tr_fighting } }
+			if = { limit = { dsa_tr_american = yes } add_to_array = { ROOT.dsa_tr_enemies = FROM } }
+			FROM = { if = { limit = { dsa_tr_american = yes } add_to_array = { FROM.dsa_tr_enemies = ROOT } } }
+		}
+	}
+	on_join_faction = {
+		effect = {
+			every_country = { limit = { dsa_tr_american = yes has_country_flag = dsa_tr_refusing OR = { is_in_faction_with = ROOT is_in_faction_with = FROM } } country_event = { id = dsa_truce.3 hours = 1 } }
+		}
+	}
+	on_offer_join_faction = {
+		effect = {
+			every_country = { limit = { dsa_tr_american = yes has_country_flag = dsa_tr_refusing OR = { is_in_faction_with = ROOT is_in_faction_with = FROM } } country_event = { id = dsa_truce.3 hours = 1 } }
 		}
 	}
 	on_war_relation_added = {
