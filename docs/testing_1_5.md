@@ -47,6 +47,8 @@ scored as in [testing_1_4.md](testing_1_4.md). What to look at is in [design/HAW
 | 1.5y, historical AI on | January 1945, complete | No errors of ours. **38 states left**, above the limit of 32. Two entered the Union, which was restored only in June 1942; ten federated. No truce broken, 190 kept |
 | 1.5z, historical AI off | January 1945, complete | The Chilkoot battalion and Healy's coal. No errors of ours. **40 states left**, above the limit. Four entered the Union, restored only in November 1943; seven federated. Washington held 4%. No truce broken, 372 kept |
 | 1.5aa, historical AI on | January 1945, complete | The same build. No errors of ours. **34 states left**, above the limit. Five entered the Union, restored in June 1941; eleven federated. Washington held 11%. Six provinces left Canada, one over. One truce broken, 212 kept |
+| 1.5ab, historical AI off | January 1945, complete | The first pair with the envoys first. No errors of ours. **37 states left**, above the limit. Washington was under military rule from March 1936 and never passed 35 legitimacy, so no Union; thirteen federated. No province left Canada and eight signed new terms. Two truces broken, 88 kept |
+| 1.5ac, historical AI on | January 1945, complete | Every target met, no errors of ours. **22 states left.** Twelve entered the Union, restored in March 1939; sixteen federated. Washington held 24%. No truce broken, 100 kept |
 | The 26 DLC combinations, on 06d65a8 | February 1936 | All 26 started and reached every stage, with only the known harmless lines |
 | The 26 DLC combinations, with the rules of 1.5t | February 1936 | All 26 started and reached every stage, with only the known harmless lines |
 
@@ -81,8 +83,13 @@ In 1.5h and 1.5i it asked abroad only with 125 political power in hand, and neve
 November 1943 in 1.5z and June 1941 in 1.5aa. Washington had the legitimacy from 1939 or 1940 and lacked one or two of the states that
 must recognize it. Its envoys are the main way to win them, and the AI weighed them no higher than a session of Congress: they were
 answered once in 1.5y, six times in 1.5z and nine times in 1.5aa. Now they come first when recognition is all that is missing. In a short
-forced game the envoys had their answer by the end of March 1936, and without the change they were not sent by June. No full game has
-been played with it yet.
+forced game the envoys had their answer by the end of March 1936, and without the change they were not sent by June. In 1.5ac, the first
+full game with it where it could apply, five of six visits were answered with yes and the Union was back in March 1939.
+
+**A military Washington that spends what it earns (25 December 2026).** In 1.5g, 1.5q, 1.5u and 1.5ab Washington never restored the Union.
+General Craig may hand over to civilians at 60 legitimacy, but from 25 the AI claimed old federal property, 17 to 25 times a game at 5
+legitimacy each. Now the AI waits two years between claims; a player may claim as before. In a short forced game it made one claim
+where it had made six, and stood at 59 legitimacy where it had stood at 32.
 
 ## Leagues that vanish into a great power's alliance
 

@@ -180,7 +180,9 @@ def build(c) -> None:
                 f"\t\tvisible = {{ has_country_flag = {p}_fed_{'gold_claims' if prop.get('flag') == 'gold' else 'property_register'} "
                 f"{sid} = {{ NOT = {{ is_owned_by = {FED} }} }} }}",
                 f"\t\tavailable = {{ date > {frm} {legit_ok} {sid} = {{ owner = {{ NOT = {{ is_in_faction_with = {FED} }} "
-                f"NOT = {{ is_subject_of = {FED} }} }} }} }}",
+                f"NOT = {{ is_subject_of = {FED} }} }} }} "
+                # In the condition, not the AI's weight: the AI takes several of these within the same hour, all weighed at once.
+                f"if = {{ limit = {{ is_ai = yes }} NOT = {{ has_country_flag = {p}_fed_claimed }} }} }}",
                 f"\t\tcustom_cost_trigger = {{ OR = {{ has_political_power > {cl['cost'] - 1} AND = {{ has_country_flag = {p}_fed_reclaim_bases "
                 f"has_political_power > {cl['cost_army'] - 1} }} }} }}",
                 f"\t\tcustom_cost_text = {p}_fed_claim_cost",
@@ -191,6 +193,9 @@ def build(c) -> None:
                 f"\t\t\tcustom_effect_tooltip = {p}_fed_claim_cost_tt",
                 f"\t\t\thidden_effect = {{ if = {{ limit = {{ NOT = {{ has_country_flag = {p}_fed_decree }} }} {gain(legit, -cl['legitimacy_cost'])} }} }}",
                 f"\t\t\t{sid} = {{ owner = {{ ROOT = {{ create_wargoal = {{ type = take_state_focus target = PREV generator = {{ {sid} }} }} }} }} }}",
+                # Its AI waits two years between claims. In runs 1.5g, q, u and ab a military Washington claimed 17 to 25 times, as often as
+                # it had 25 legitimacy, and never came near the 60 that Return to Civilian Rule needs.
+                f"\t\t\thidden_effect = {{ if = {{ limit = {{ is_ai = yes NOT = {{ has_country_flag = {p}_fed_decree }} }} set_country_flag = {{ flag = {p}_fed_claimed value = 1 days = {cl['ai_wait']} }} }} }}",
                 f'\t\t\tlog = "DSA-LOG [GetDateText] Washington claims federal property in state {sid}"',
                 "\t\t}",
                 "\t\tai_will_do = { base = 2 modifier = { factor = 0 has_country_flag = dsa_fed_path_constitutional } "
