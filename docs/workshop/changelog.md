@@ -22,7 +22,7 @@ Most of the ideas for Hawaii came from the_metal_waffle. Thank you.
   Francisco's canneries, a road south, equal rights, and a very long coast.
 - **Guam and Samoa** have their real governors, four spirits each, events and decisions. Either can put its own congress
   in charge, and either can ask a neighbor for protection.
-- Photographs for most of the leaders and advisors of Hawaii and Alaska.
+- Period photographs for ten people of Hawaii and for Alaska's James Wickersham.
 - Much of the mod's older text has been rewritten to say who is meant.
 
 ## 1.4.1 - text in other languages
