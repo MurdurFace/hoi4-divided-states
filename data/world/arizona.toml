@@ -1,0 +1,506 @@
+# Arizona's wars over the Colorado (docs/design/ARZ_tree.md section 3). Built by tools/pacific.py, which explains the format.
+# The focuses of The River set the flags that open these decisions. A claim is made on whoever owns the region at the time.
+# A player gets a war goal to use within a year; the AI goes to war at once, and only on a weaker country.
+# The Navajo regions are never claimed: a treaty covers them (dsa_arz.7).
+
+[[category]]
+id = "dsa_arz_river_category"
+tag = "ARZ"
+name = "The Colorado River"
+desc = "The river rises in Wyoming and Colorado, runs through Utah, and passes Nevada and California on its way to Mexico. All of them have been taking water out of it.\\n\\nClaim one stretch at a time. Once a stretch is ours and its people have settled down, bring the water to it: the region becomes a core, with one more factory. When we own every stretch, the focus §YGreater Arizona§! can be taken."
+icon = "GFX_decision_category_generic_formable_nations"
+
+[[trigger]]
+id = "dsa_arz_holds_the_river"
+body = """
+custom_trigger_tooltip = {
+	tooltip = dsa_tt_arz_holds_the_river
+	OR = { owns_state = 1127 1127 = { owner = { is_subject_of = ROOT } } }
+	OR = { owns_state = 1173 1173 = { owner = { is_subject_of = ROOT } } }
+	OR = { owns_state = 1118 1118 = { owner = { is_subject_of = ROOT } } }
+	OR = { owns_state = 1125 1125 = { owner = { is_subject_of = ROOT } } }
+	OR = { owns_state = 1124 1124 = { owner = { is_subject_of = ROOT } } }
+	OR = { owns_state = 1122 1122 = { owner = { is_subject_of = ROOT } } }
+	OR = { owns_state = 1203 1203 = { owner = { is_subject_of = ROOT } } }
+	owns_state = 377
+	owns_state = 1207
+	owns_state = 1208
+	owns_state = 1209
+}
+"""
+
+# ------------------------------------------------------------------------- claims ----
+
+[[decision]]
+category = "dsa_arz_river_category"
+id = "dsa_arz_claim_the_other_bank"
+name = "Claim the Other Bank"
+desc = "Las Vegas is a railroad stop with a casino license and half of our dam. It was in Arizona Territory once, before Congress gave it to Nevada for company."
+icon = "generic_nationalism"
+cost = 50
+cooldown = 365
+visible = "has_country_flag = dsa_arz_claims_lower NOT = { owns_state = 1127 }"
+available = """
+date > 1937.7.1
+has_war = no
+is_subject = no
+1127 = { owner = { NOT = { is_subject_of = ROOT } NOT = { is_in_faction_with = ROOT } } }
+"""
+effect = """
+1127 = { add_claim_by = ROOT }
+1127 = {
+	owner = {
+		ROOT = {
+			if = {
+				limit = { is_ai = yes }
+				declare_war_on = { target = PREV type = take_state_focus generator = { 1127 } }
+			}
+			else = { create_wargoal = { type = take_state_focus target = PREV generator = { 1127 } expire = 365 } }
+		}
+	}
+}
+add_stability = -0.02
+"""
+ai = """
+base = 15
+modifier = {
+	factor = 0
+	NOT = {
+		1127 = { owner = { strength_ratio = { tag = ROOT ratio < 0.8 } } }
+	}
+}
+modifier = { factor = 0 has_stability < 0.4 }
+"""
+
+[[decision]]
+category = "dsa_arz_river_category"
+id = "dsa_arz_claim_the_desert"
+name = "Claim the Colorado Desert"
+desc = "The Imperial Valley is irrigated from our river, the aqueduct starts in it, and its oranges have been winning our prizes at the fair. California is a large country and will want all three back."
+icon = "generic_nationalism"
+cost = 50
+cooldown = 365
+visible = "has_country_flag = dsa_arz_claims_lower NOT = { owns_state = 1173 }"
+available = """
+date > 1937.7.1
+has_war = no
+is_subject = no
+1173 = { owner = { NOT = { is_subject_of = ROOT } NOT = { is_in_faction_with = ROOT } } }
+NOT = { has_global_flag = dsa_dsp_parker_dam_settled }
+"""
+effect = """
+1173 = { add_claim_by = ROOT }
+1173 = {
+	owner = {
+		ROOT = {
+			if = {
+				limit = { is_ai = yes }
+				declare_war_on = { target = PREV type = take_state_focus generator = { 1173 } }
+			}
+			else = { create_wargoal = { type = take_state_focus target = PREV generator = { 1173 } expire = 365 } }
+		}
+	}
+}
+add_stability = -0.02
+"""
+ai = """
+base = 15
+modifier = {
+	factor = 0
+	NOT = {
+		1173 = { owner = { strength_ratio = { tag = ROOT ratio < 0.8 } } }
+	}
+}
+modifier = { factor = 0 has_stability < 0.4 }
+"""
+
+[[decision]]
+category = "dsa_arz_river_category"
+id = "dsa_arz_claim_the_gila"
+name = "Claim the Headwaters of the Gila"
+desc = "The convention at Mesilla voted in 1861 to call this country Arizona. It has been called New Mexico since, through an oversight."
+icon = "generic_nationalism"
+cost = 50
+cooldown = 365
+visible = "has_country_flag = dsa_arz_claims_gila NOT = { owns_state = 1118 }"
+available = """
+date > 1937.7.1
+has_war = no
+is_subject = no
+1118 = { owner = { NOT = { is_subject_of = ROOT } NOT = { is_in_faction_with = ROOT } } }
+"""
+effect = """
+1118 = { add_claim_by = ROOT }
+1118 = {
+	owner = {
+		ROOT = {
+			if = {
+				limit = { is_ai = yes }
+				declare_war_on = { target = PREV type = take_state_focus generator = { 1118 } }
+			}
+			else = { create_wargoal = { type = take_state_focus target = PREV generator = { 1118 } expire = 365 } }
+		}
+	}
+}
+add_stability = -0.02
+"""
+ai = """
+base = 15
+modifier = {
+	factor = 0
+	NOT = {
+		1118 = { owner = { strength_ratio = { tag = ROOT ratio < 0.8 } } }
+	}
+}
+modifier = { factor = 0 has_stability < 0.4 }
+"""
+
+[[decision]]
+category = "dsa_arz_river_category"
+id = "dsa_arz_claim_the_canyons"
+name = "Claim the Canyon Country"
+desc = "The Green, the San Rafael, the Escalante and the Virgin all come down out of Utah to us. We are going up to meet them."
+icon = "generic_nationalism"
+cost = 50
+cooldown = 365
+visible = "has_country_flag = dsa_arz_claims_canyons NOT = { AND = { owns_state = 1125 owns_state = 1124 } }"
+available = """
+date > 1938.1.1
+has_war = no
+is_subject = no
+OR = {
+	AND = { NOT = { owns_state = 1125 } 1125 = { owner = { NOT = { is_subject_of = ROOT } NOT = { is_in_faction_with = ROOT } } } }
+	AND = { owns_state = 1125 1124 = { owner = { NOT = { is_subject_of = ROOT } NOT = { is_in_faction_with = ROOT } } } }
+}
+"""
+effect = """
+if = {
+	limit = { NOT = { owns_state = 1125 } }
+	1125 = { add_claim_by = ROOT } 1124 = { add_claim_by = ROOT }
+	1125 = {
+		owner = {
+			ROOT = {
+				if = {
+					limit = { is_ai = yes }
+					declare_war_on = { target = PREV type = take_state_focus generator = { 1125 1124 } }
+				}
+				else = { create_wargoal = { type = take_state_focus target = PREV generator = { 1125 1124 } expire = 365 } }
+			}
+		}
+	}
+}
+else = {
+	1124 = { add_claim_by = ROOT }
+	1124 = {
+		owner = {
+			ROOT = {
+				if = {
+					limit = { is_ai = yes }
+					declare_war_on = { target = PREV type = take_state_focus generator = { 1124 } }
+				}
+				else = { create_wargoal = { type = take_state_focus target = PREV generator = { 1124 } expire = 365 } }
+			}
+		}
+	}
+}
+add_stability = -0.02
+"""
+ai = """
+base = 15
+modifier = {
+	factor = 0
+	NOT = {
+		OR = {
+		AND = { NOT = { owns_state = 1125 } 1125 = { owner = { strength_ratio = { tag = ROOT ratio < 0.8 } } } }
+		AND = { owns_state = 1125 1124 = { owner = { strength_ratio = { tag = ROOT ratio < 0.8 } } } }
+	}
+	}
+}
+modifier = { factor = 0 has_stability < 0.4 }
+"""
+
+[[decision]]
+category = "dsa_arz_river_category"
+id = "dsa_arz_claim_the_western_slope"
+name = "Claim the Western Slope"
+desc = "More of the river falls on Colorado's western mountains than anywhere else. Denver is on the other side of them, and has been drilling a tunnel to steal it."
+icon = "generic_nationalism"
+cost = 50
+cooldown = 365
+visible = "has_country_flag = dsa_arz_claims_headwaters NOT = { owns_state = 1122 }"
+available = """
+date > 1939.1.1
+has_war = no
+is_subject = no
+1122 = { owner = { NOT = { is_subject_of = ROOT } NOT = { is_in_faction_with = ROOT } } }
+"""
+effect = """
+1122 = { add_claim_by = ROOT }
+1122 = {
+	owner = {
+		ROOT = {
+			if = {
+				limit = { is_ai = yes }
+				declare_war_on = { target = PREV type = take_state_focus generator = { 1122 } }
+			}
+			else = { create_wargoal = { type = take_state_focus target = PREV generator = { 1122 } expire = 365 } }
+		}
+	}
+}
+add_stability = -0.02
+"""
+ai = """
+base = 15
+modifier = {
+	factor = 0
+	NOT = {
+		1122 = { owner = { strength_ratio = { tag = ROOT ratio < 0.8 } } }
+	}
+}
+modifier = { factor = 0 has_stability < 0.4 }
+"""
+
+[[decision]]
+category = "dsa_arz_river_category"
+id = "dsa_arz_claim_the_green"
+name = "Claim the Green River"
+desc = "Wyoming has the first of the river and hardly uses it. The Green goes by Rock Springs without stopping. We only want what they are not looking at."
+icon = "generic_nationalism"
+cost = 50
+cooldown = 365
+visible = "has_country_flag = dsa_arz_claims_headwaters NOT = { owns_state = 1203 }"
+available = """
+date > 1939.1.1
+has_war = no
+is_subject = no
+1203 = { owner = { NOT = { is_subject_of = ROOT } NOT = { is_in_faction_with = ROOT } } }
+"""
+effect = """
+1203 = { add_claim_by = ROOT }
+1203 = {
+	owner = {
+		ROOT = {
+			if = {
+				limit = { is_ai = yes }
+				declare_war_on = { target = PREV type = take_state_focus generator = { 1203 } }
+			}
+			else = { create_wargoal = { type = take_state_focus target = PREV generator = { 1203 } expire = 365 } }
+		}
+	}
+}
+add_stability = -0.02
+"""
+ai = """
+base = 15
+modifier = {
+	factor = 0
+	NOT = {
+		1203 = { owner = { strength_ratio = { tag = ROOT ratio < 0.8 } } }
+	}
+}
+modifier = { factor = 0 has_stability < 0.4 }
+"""
+
+[[decision]]
+category = "dsa_arz_river_category"
+id = "dsa_arz_claim_sonora"
+name = "Claim the Delta"
+desc = "Mexico would not rent us a pier. It holds the last sixty miles of the river, and a coast. We have a map that shows the river getting there."
+icon = "generic_nationalism"
+cost = 50
+cooldown = 365
+visible = "has_country_flag = dsa_arz_claims_lower has_country_flag = dsa_arz_gulf_refused NOT = { owns_state = 483 }"
+available = """
+date > 1938.1.1
+has_war = no
+is_subject = no
+483 = { owner = { NOT = { is_subject_of = ROOT } NOT = { is_in_faction_with = ROOT } } }
+"""
+effect = """
+483 = { add_claim_by = ROOT }
+483 = {
+	owner = {
+		ROOT = {
+			if = {
+				limit = { is_ai = yes }
+				declare_war_on = { target = PREV type = take_state_focus generator = { 483 } }
+			}
+			else = { create_wargoal = { type = take_state_focus target = PREV generator = { 483 } expire = 365 } }
+		}
+	}
+}
+add_stability = -0.02
+"""
+ai = """
+base = 15
+modifier = {
+	factor = 0
+	NOT = {
+		483 = { owner = { strength_ratio = { tag = ROOT ratio < 0.8 } } }
+	}
+}
+modifier = { factor = 0 has_stability < 0.4 }
+"""
+
+# ------------------------------------------------------------------------- water ----
+
+[[decision]]
+category = "dsa_arz_river_category"
+id = "dsa_arz_water_1127"
+name = "Bring the Water to Clark County"
+desc = "The power has always gone to Las Vegas from the dam. Now the water can too. The first lawn is being guarded."
+icon = "generic_civil_support"
+cost = 60
+once = true
+visible = "has_country_flag = dsa_arz_watershed owns_state = 1127"
+available = """
+has_war = no
+owns_state = 1127
+1127 = { is_fully_controlled_by = ROOT compliance > 35 }
+"""
+effect = """
+1127 = {
+	add_core_of = ROOT
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+ai = "base = 40"
+
+[[decision]]
+category = "dsa_arz_river_category"
+id = "dsa_arz_water_1173"
+name = "Bring the Water to the Colorado Desert"
+desc = "The groves at Riverside and the melons at Brawley drink from the same river as Yuma. Put them on the same ditch, the same bill and the same ballot."
+icon = "generic_civil_support"
+cost = 60
+once = true
+visible = "has_country_flag = dsa_arz_watershed owns_state = 1173"
+available = """
+has_war = no
+owns_state = 1173
+1173 = { is_fully_controlled_by = ROOT compliance > 35 }
+"""
+effect = """
+1173 = {
+	add_core_of = ROOT
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+ai = "base = 40"
+
+[[decision]]
+category = "dsa_arz_river_category"
+id = "dsa_arz_water_1118"
+name = "Bring the Water to the Mesilla Valley"
+desc = "Chiles, cotton and pecans, and an old quarrel with Texas about who is upstream. The farmers would like a dam. They would have liked one from Santa Fe."
+icon = "generic_civil_support"
+cost = 60
+once = true
+visible = "has_country_flag = dsa_arz_watershed owns_state = 1118"
+available = """
+has_war = no
+owns_state = 1118
+1118 = { is_fully_controlled_by = ROOT compliance > 35 }
+"""
+effect = """
+1118 = {
+	add_core_of = ROOT
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+ai = "base = 40"
+
+[[decision]]
+category = "dsa_arz_river_category"
+id = "dsa_arz_water_1125"
+name = "Bring the Water to Dixie"
+desc = "The Mormons around St. George planted cotton there and called it Dixie. They know more about ditches than our engineers do, and have offered to show them."
+icon = "generic_civil_support"
+cost = 60
+once = true
+visible = "has_country_flag = dsa_arz_watershed owns_state = 1125"
+available = """
+has_war = no
+owns_state = 1125
+1125 = { is_fully_controlled_by = ROOT compliance > 35 }
+"""
+effect = """
+1125 = {
+	add_core_of = ROOT
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+ai = "base = 40"
+
+[[decision]]
+category = "dsa_arz_river_category"
+id = "dsa_arz_water_1124"
+name = "Bring the Water to the Uinta Basin"
+desc = "Coal towns full of Greeks and Italians, and hay meadows above them. They ask for a reservoir, a road, and a judge who comes more than twice a year."
+icon = "generic_civil_support"
+cost = 60
+once = true
+visible = "has_country_flag = dsa_arz_watershed owns_state = 1124"
+available = """
+has_war = no
+owns_state = 1124
+1124 = { is_fully_controlled_by = ROOT compliance > 35 }
+"""
+effect = """
+1124 = {
+	add_core_of = ROOT
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+ai = "base = 40"
+
+[[decision]]
+category = "dsa_arz_river_category"
+id = "dsa_arz_water_1122"
+name = "Bring the Water to Grand Junction"
+desc = "The peaches at Palisade are said to be the best in the world, mostly by people from Palisade. Give them a canal along the bluff and let them prove it."
+icon = "generic_civil_support"
+cost = 60
+once = true
+visible = "has_country_flag = dsa_arz_watershed owns_state = 1122"
+available = """
+has_war = no
+owns_state = 1122
+1122 = { is_fully_controlled_by = ROOT compliance > 35 }
+"""
+effect = """
+1122 = {
+	add_core_of = ROOT
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+ai = "base = 40"
+
+[[decision]]
+category = "dsa_arz_river_category"
+id = "dsa_arz_water_1203"
+name = "Bring the Water to Rock Springs"
+desc = "It is too high and too cold for oranges. The delegation has asked for a crate of them anyway, and for a school."
+icon = "generic_civil_support"
+cost = 60
+once = true
+visible = "has_country_flag = dsa_arz_watershed owns_state = 1203"
+available = """
+has_war = no
+owns_state = 1203
+1203 = { is_fully_controlled_by = ROOT compliance > 35 }
+"""
+effect = """
+1203 = {
+	add_core_of = ROOT
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+ai = "base = 40"
