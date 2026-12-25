@@ -196,7 +196,7 @@ map files, and two mods that change the same file cannot both load.
 | **1.4** | The World Without America: the rest | Britain, France, Germany, the Soviet Union, Mexico's AI and Latin America; historical or random AI, Washington's recognition campaign and a three-sided war in Mexico. **Released on 24 December 2026**; the runs are in [testing_1_4.md](testing_1_4.md) |
 | **1.5** | Alaska, Hawaii and the Pacific islands | Built, untested in the game: Hawaii ([design/HAW_tree.md](design/HAW_tree.md)), Alaska ([design/ALK_tree.md](design/ALK_tree.md)), Guam and Samoa |
 | **1.6** | The other half of the map | Focuses for the 23 states still on the shared tree; the real officers of 1936 |
-| **1.7** | New breakaways | Superior, Franklin, Lincoln and Chicago; federations that can split |
+| **1.7** | New breakaways | Superior, Franklin, Lincoln and Chicago; federations that can split, and that choose what they are for |
 | **1.8** | The long game | Something to do after 1945: a contest over who is the Union's heir, the end of the war economy, late focuses. Built on the branch `dev/long-game`, moved here from 1.3 on 23 December 2026 |
 | **2.0** | The Caribbean | Puerto Rico, Cuba, Hispaniola and the Canal |
 
@@ -276,6 +276,18 @@ much turns up before doing all 48.
   no Confederate units. Alaska's are ready in [its dossier](research/us/ALK.md): Chilkoot Barracks, the 297th Infantry, the Alaska
   Scouts, the Territorial Guard, and four invented Division Rifles.
 - **For Alaska:** Major Marston of the Territorial Guard could join with that focus, if we can establish where he was before 1942.
+
+**1.7, what a federation is for.** A player on Steam suggested on 25 December 2026 that regional nations be a stepping stone to
+something larger. A league can already become one nation, by consent from 1940 or by conquest from 1938
+([design/federation.md](design/federation.md)), but then has little of its own to do. Its leader would choose one direction. Not
+designed yet:
+
+- **Rejoin the Union:** the whole region enters together, on terms agreed with Washington or Columbus.
+- **Lead a new Union** of its own, as Ohio can.
+- **Stay a separate nation**, and build a looser confederation with its neighbours.
+
+A revived Confederacy is a different thing. [lore.md](lore.md) allows a Southern bloc to try it under the portrayal rules; it is not
+part of this.
 
 **In every release:** a batch of portraits, which nearly every tree's notes still ask for, and small items from those notes, such
 as the forts and arsenals missing from the installations list.
