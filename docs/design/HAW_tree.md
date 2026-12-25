@@ -83,7 +83,9 @@ Break Up the Agencies, then the land branch of whoever governs, and A Fair Price
 patrol wing, Yarnell's exercise; the garrison's oath, marines, landing boats, the forts and the small craft.
 
 **The Pacific Confederation (8).** Only for the Crown, and only once the islands are fed. The Modern Kingdom writes: to Samoa, to
-London and Paris, to Wellington. Each decides for itself. Islands it holds may vote to become cores after three years. The Pa
+London and Paris, to Wellington. Each decides for itself. Wellington can be asked once Britain is losing at home or New Zealand is
+already free; if it accepts, it leaves Britain, the Allies and their wars and joins as an equal ally (decided by the user on 24 December
+2026). Islands it holds may vote to become cores after three years. The Pa
 focuses need New Zealand in the confederation. The Unbound road gets war goals and no cores, and New Zealand then gets the
 Lessons of the Pa for itself.
 
@@ -125,7 +127,7 @@ The recommendation is built in each case.
 | 4 | May the Crown Unbound farm the old way? | Yes | Only the Modern Kingdom |
 | 5 | Does the mosquito fleet ship in 1.5? | Yes, as its own commit | Hold it until it has been tested alone |
 | 6 | Hawaii's flag | The base game's flags stay; the company republic has its own | Our own drawing for each government |
-| 7 | New Zealand | Joins as an ally with its own government | A subject of Hawaii, as the plan's first draft had it |
+| 7 | New Zealand (decided 24 December 2026: an ally) | Joins as an ally with its own government | A subject of Hawaii, as the plan's first draft had it |
 
 ## 7. What a test run should look at
 

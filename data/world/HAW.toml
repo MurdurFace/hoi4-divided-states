@@ -556,6 +556,43 @@ dsa_haw_trust_garrison_down_10 = yes
 
 # May a government of this kind be formed? Nothing has been settled yet, or it already holds the palace.
 [[trigger]]
+id = "dsa_haw_new_zealand_may_come"
+body = """
+custom_trigger_tooltip = {
+	tooltip = dsa_tt_haw_new_zealand_may_come
+	country_exists = NZL
+	NZL = {
+		NOT = { has_war_with = ROOT }
+		OR = {
+			AND = { is_subject = no is_in_faction = no }
+			AND = {
+				OR = { is_subject = no is_subject_of = ENG }
+				OR = {
+					NOT = { country_exists = ENG }
+					ENG = { OR = { has_capitulated = yes surrender_progress > 0.1 } }
+				}
+			}
+		}
+	}
+}
+"""
+
+# A country at war cannot leave a faction, so New Zealand makes its peace first. Its scope.
+[[effect]]
+id = "dsa_haw_new_zealand_goes_its_own_way"
+body = """
+if = {
+	limit = { is_subject_of = ENG }
+	ENG = { set_autonomy = { target = PREV autonomy_state = autonomy_free end_wars = yes end_civil_wars = no } }
+}
+every_other_country = {
+	limit = { has_war_with = PREV }
+	white_peace = { tag = PREV }
+}
+if = { limit = { is_in_faction = yes } leave_faction = yes }
+"""
+
+[[trigger]]
 id = "dsa_haw_open_to_sugar"
 body = """
 custom_trigger_tooltip = {
