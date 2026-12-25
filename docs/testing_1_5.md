@@ -102,7 +102,7 @@ On the rules of 1.5t, three games of four met every target (27, 27 and 28 states
 ## Alaska in four regions
 
 Before 1.5x the mainland was split and given its missing core ([design/ALK_tree.md](design/ALK_tree.md)). Alaska was independent in 1945 in both
-games and finished its tree at the usual pace. It ended with 15 and 14 factories and dockyards (9 to 14 in three earlier games), 4 and 7
+games. It ended with 15 and 14 factories and dockyards (9 to 14 in three earlier games), 4 and 7
 divisions (3 before) and 2,300 and 3,700 men free (about 3,000 before), so the core has not made it strong. In 1.5y Japan held Attu from
 1941 at the latest and took nothing else. All 26 DLC combinations reached all 171 stages.
 
