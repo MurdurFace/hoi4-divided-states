@@ -10,9 +10,9 @@ sections. What a focus lets a government do is invented for the mod, in line wit
 |---|---|---|
 | New England | Maine, New Hampshire, Vermont, Rhode Island, **Delaware** | Small states whose mills are closing beside a neighbour who could run them |
 | The Plains | Nebraska, Iowa, North Dakota, South Dakota | Who carries the debt on a farm in a drought, and who sells the wheat |
-| The Mountain West | New Mexico, Arizona, Colorado, Wyoming, Nevada, Idaho, **Oregon** | Who owns what the Union left behind: rivers, metals, range and dams |
+| The Mountain West | New Mexico, Colorado, Wyoming, Nevada, Idaho, **Oregon** | Who owns what the Union left behind: rivers, metals, range and dams |
 | The Deep South | South Carolina, Mississippi, Arkansas | Land and the vote: whether half the people are citizens |
-| Trees of their own | Maryland, Florida, Connecticut, Kansas | Section 7 |
+| Trees of their own | Maryland, Florida, Connecticut, Kansas, Arizona | Section 7 |
 
 The list was checked against `data/focus/`: these are the state nations without a file there. The Navajo Nation and Alaska
 use the shared tree too, but they are not among the 23, and Alaska belongs to 1.5.
@@ -77,7 +77,7 @@ South Dakota (Homestake's gold, the treaty of 1868).
 them public; *lease it to those who can dig* gives them to the companies. **The river.** *A compact of the rivers* against
 *what falls here is ours*: the interstate decrees have no court behind them [WYO 8, CLR 8].
 
-Own rows: New Mexico (Goddard, potash, Gallup), Arizona (copper, the river, the vote refused in 1928), Colorado (molybdenum, the tunnel,
+Own rows: New Mexico (Goddard, potash, Gallup), Colorado (molybdenum, the tunnel,
 Ludlow), Wyoming (Teapot Dome, Fort Warren), Nevada (the dam, Hawthorne), Idaho (silver, Morrison-Knudsen, a road north),
 Oregon (Bonneville, the timber workers).
 
@@ -107,3 +107,4 @@ Chosen for strength, for what their dossiers hold, and for being different from 
 - **Connecticut** ([CNT_tree.md](CNT_tree.md)), tier 3: the continent's gun shops and its submarine yard, between New York and Boston.
 - **Kansas** ([KNS_tree.md](KNS_tree.md)), tier 4: the only solvent state, with the Army's staff college and Wichita, and its
   western third blowing away.
+- **Arizona** ([ARZ_tree.md](ARZ_tree.md)), tier 4: copper, oranges and a claim to the whole Colorado River. Asked for by a player.
