@@ -56,6 +56,28 @@ country_event = {
 }
 
 country_event = {
+	id = dsa_columbus.5
+	title = dsa_columbus.5.t
+	desc = dsa_columbus.5.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { country_exists = OHI dsa_may_enter_columbus = yes OR = { is_subject = no is_subject_of = OHI } }
+	option = {
+		name = dsa_columbus.5.a
+		ai_chance = { base = 2 modifier = { add = 58 has_country_flag = dsa_agenda_restore } modifier = { add = 15 OR = { has_country_flag = dsa_agenda_survive has_country_flag = dsa_agenda_join_bloc } } modifier = { add = 15 date > 1940.1.1 is_in_faction_with = OHI } modifier = { add = 20 is_subject_of = OHI } modifier = { factor = 2 has_country_flag = dsa_threatened NOT = { has_country_flag = dsa_fears_OHI } } modifier = { factor = 0.6 has_country_flag = dsa_fears_OHI } modifier = { factor = 2 has_stability < 0.3 } }
+		log = "DSA-LOG [GetDateText] admitted to the Columbus Union [ROOT.GetTag]"
+		every_owned_state = { limit = { is_core_of = ROOT } add_core_of = OHI }
+		hidden_effect = { set_global_flag = { flag = dsa_hl_by_consent value = 1 days = 1 } } OHI = { annex_country = { target = ROOT transfer_troops = yes } } hidden_effect = { clr_global_flag = dsa_hl_by_consent }
+	}
+	option = {
+		name = dsa_columbus.5.b
+		ai_chance = { base = 40 }
+		log = "DSA-LOG [GetDateText] declined admission to the Columbus Union [ROOT.GetTag]"
+		set_country_flag = { flag = dsa_columbus_declined value = 1 days = 730 }
+	}
+}
+
+country_event = {
 	id = dsa_columbus.4
 	hidden = yes
 	is_triggered_only = yes

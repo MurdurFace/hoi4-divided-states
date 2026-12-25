@@ -846,6 +846,11 @@ calls them) and **D1** alone (admission by consent; no subject stage, no war of 
 decided: a stake ladder keeps its exception to A3, so a winner that took one rung may press for the next after
 `rematch_days` while the loser still holds one.
 
+**D4 added on 24 December 2026.** In run 1.5d Columbus annexed Washington in February 1940 and then had no way to admit a state.
+Now a Union proclaimed in Columbus seats conventions on Washington's terms, and each state decides for itself. Once Washington is
+gone, a state that recognised it counts as recognising the Union that is left, and may recognise Columbus too. Winning the war of the
+restorations raises Ohio's legitimacy to 80, enough for a first convention.
+
 ### 12.7 Built in 0.7 (untested in game)
 
 - **Stake ladders** (`tools/disputes.py`): `stake` in `data/disputes.toml` takes one state or a list. Pressing claims,
