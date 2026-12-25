@@ -32,6 +32,7 @@ Most of the ideas for Hawaii came from the_metal_waffle. Thank you.
 - **Truces:** breaking one now costs a state or province a year of "A Broken Word" and the other side's trust, and very little political power.
   Keeping one to the end brings some stability. The AI keeps its truces when an ally calls it back to war.
 - **Washington** asks the states for support before it asks foreign capitals, and keeps asking when it is a state or two short, so it restores the Union more often when the AI plays it.
+- **Washington under General Craig** makes fewer claims on old federal property when the AI plays it, so it can earn its way back to civilian rule.
 - **Leagues** can become one nation during a war, if the members are fighting it together. The AI no longer takes a whole league into a great power's alliance.
 - **Focus trees:** in Hawaii, New Jersey, Ontario and Washington, a focus about a neighbor no longer blocks the ones after it when that neighbor is gone.
 - Much of the mod's older text has been rewritten to say who is meant.
