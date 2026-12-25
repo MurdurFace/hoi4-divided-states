@@ -41,6 +41,7 @@ def units(entry: dict) -> list[tuple[str, str]]:
     cn = entry.get("cavalry_names", [])
     out += [("Guard Cavalry", cn[i] if i < len(cn) else "") for i in range(cav)]
     out += [("Guard Detachment", n) for n in entry.get("detachment_names", [])]
+    out += [("Garrison Battalion", n) for n in entry.get("battalion_names", [])]
     if not out:
         out.append(("Guard Detachment", names[0] if names else ""))
     return out

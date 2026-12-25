@@ -13,7 +13,7 @@ import tomllib
 from common import DATA, ROOT, cost_words
 from headlines import by_consent
 
-FED = "FED"
+FED, OHI = "FED", "OHI"
 
 
 def build(c, union_states: list[int]) -> None:
@@ -250,10 +250,31 @@ def build(c, union_states: list[int]) -> None:
     c.emit(f"common/decisions/categories/{p}_washington.txt",
            f"{wcat} = {{\n\ticon = GFX_decision_category_generic_democracy\n"
            f"\tallowed = {{ {p}_is_state_nation = yes NOT = {{ tag = {FED} }} }}\n"
-           f"\tvisible = {{ country_exists = {FED} }}\n}}\n")
+           f"\tvisible = {{ OR = {{ country_exists = {FED} AND = {{ country_exists = {OHI} {OHI} = {{ has_country_flag = {p}_columbus_restoration }} }} }} }}\n}}\n")
+    # How each claim stands, and what we have said to it, in the heading's description.
+    claims = {"Washington": [(f"country_exists = {FED}", f"§YWashington§!: the caretaker government has [?{FED}.{p}_fed_legitimacy|0] legitimacy out of 100. "
+                              "It can settle quarrels between the states that recognize it, and invites them into its Union Compact."),
+                             ("", "§YWashington§!: the caretaker government has fallen.")],
+              "Columbus": [(f"country_exists = {OHI} {OHI} = {{ has_country_flag = {p}_columbus_restoration }}",
+                            f"§YColumbus§!: Ohio's restoration has [?{OHI}.{p}_col_legitimacy|0] legitimacy out of 100. It claims to keep the Union's forms "
+                            "alive against Washington's caretakers."),
+                           ("", "§YColumbus§!: Ohio makes no claim to the Union.")],
+              "Ours": [(f"has_country_flag = {p}_recognises_washington", "We recognize Washington."),
+                       (f"has_country_flag = {p}_recognises_columbus", "We recognize Columbus."),
+                       (f"tag = {OHI} has_country_flag = {p}_columbus_restoration", "We are one of the two."),
+                       ("", "We recognize neither.")]}
+    texts = []
+    for name, cases in claims.items():
+        body = []
+        for i, (when, words) in enumerate(cases):
+            key = f"{p}_union_{name.lower()}_{i}"
+            body.append("\ttext = {\n" + (f"\t\ttrigger = {{ {when} }}\n" if when else "") + f"\t\tlocalization_key = {key}\n\t}}\n")
+            c.loc.append(f' {key}: "{words}"')
+        texts.append(f"defined_text = {{\n\tname = GetDsaUnion{name}\n{''.join(body)}}}\n")
+    c.emit(f"common/scripted_localisation/{p}_union.txt", "\n".join(texts))
     rec = f"{p}_recognise_washington_decision"
     wdec = [f"{wcat} = {{", f"\t{rec} = {{", "\t\ticon = generic_political_discourse",
-            f"\t\tvisible = {{ NOT = {{ has_country_flag = {p}_recognises_washington }} }}",
+            f"\t\tvisible = {{ country_exists = {FED} NOT = {{ has_country_flag = {p}_recognises_washington }} }}",
             f"\t\tavailable = {{ country_exists = {FED} NOT = {{ has_country_flag = {p}_defied_washington }} "
             f"NOT = {{ has_country_flag = {p}_recognises_columbus }} }}",
             f"\t\tcustom_cost_trigger = {{ OR = {{ AND = {{ has_country_flag = {p}_rejects_washington "
@@ -281,9 +302,9 @@ def build(c, union_states: list[int]) -> None:
             "modifier = { factor = 0 has_country_flag = dsa_agenda_expand } }", "\t}", "}"]
     c.emit(f"common/decisions/{p}_washington.txt", "\n".join(wdec) + "\n")
     c.check_script("\n".join(wdec), "tools/federal.py state decisions")
-    c.loc += [f' {wcat}: "Washington"',
-              f' {wcat}_desc: "The caretaker government in Washington claims to be the government of the United States. '
-              f'States that recognize it can send their quarrels there to be settled, and may be invited into its Union Compact."',
+    c.loc += [f' {wcat}: "Restoring the Union"',
+              f' {wcat}_desc: "Who speaks for the old Union? A state can recognize one claim, not two.\\n\\n'
+              f'[GetDsaUnionWashington]\\n\\n[GetDsaUnionColumbus]\\n\\n[GetDsaUnionOurs]"',
               f' {rec}: "Recognize the Provisional Government"',
               f' {rec}_desc: "Send an envoy to Washington and recognize the caretaker government as the lawful successor to the Union. '
               f'A state that rejected it, or defied its award, pays twice as much to change its mind, and must wait a year after defying it."',

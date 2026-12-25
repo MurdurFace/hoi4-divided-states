@@ -22,10 +22,13 @@ Most of the ideas for Hawaii came from the_metal_waffle. Thank you.
   Francisco's canneries, a road south, equal rights, and a very long coast.
 - Alaska's mainland is four regions on the map: the Panhandle, the South Coast, the Interior, and Nome and the Northwest. The capital is
   Juneau. All of it is now a core of Alaska; the game had been treating the mainland as occupied land.
+- Alaska starts with one battalion at Chilkoot Barracks. It used to have a full division and a brigade on Attu that it could never fill.
+- Alaska mines a little coal at Healy, and the focus about it now adds more.
 - **Guam and Samoa** have their real governors, four spirits each, events and decisions. Either can put its own congress
   in charge, and either can ask a neighbor for protection.
 - Period photographs for ten people of Hawaii and for Alaska's James Wickersham.
 - **Ohio:** if you proclaim the Union restored in Columbus, or beat Washington for it, you can now invite states to join it. Each decides for itself.
+- **Washington or Columbus:** a state now makes that choice under one heading, "Restoring the Union", which shows how each claim stands.
 - **Truces:** breaking one now costs a state or province a year of "A Broken Word" and the other side's trust, and very little political power.
   Keeping one to the end brings some stability. The AI keeps its truces when an ally calls it back to war.
 - **Washington** asks the states for support before it asks foreign capitals, so it restores the Union more often when the AI plays it.
