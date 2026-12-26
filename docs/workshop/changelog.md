@@ -2,6 +2,10 @@
 
 Paste the newest entry into the Workshop change notes box when uploading.
 
+## 1.6.1 - the major powers (draft)
+
+- Germany, the United Kingdom, France, Italy, the Soviet Union and Japan are back on the country selection screen, with a button of their own.
+
 ## 1.6.0 - the other half of the map
 
 Finish a game you have running before you update. Division names only show in a new game.
