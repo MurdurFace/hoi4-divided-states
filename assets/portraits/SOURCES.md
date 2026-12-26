@@ -25,6 +25,7 @@ Downloaded from Wikimedia Commons by tools/import_portraits.py. Public domain on
 | FED | Charles Curtis | [Charles Curtis-portrait.jpg](https://commons.wikimedia.org/wiki/File:Charles_Curtis-portrait.jpg) | Public domain |
 | FLA | David Sholtz | [David Sholtz.jpg](https://commons.wikimedia.org/wiki/File:David_Sholtz.jpg) | Public domain |
 | GRG | Eugene Talmadge | [Eugene Talmadge circa 1935.jpg](https://commons.wikimedia.org/wiki/File:Eugene_Talmadge_circa_1935.jpg) | Public domain |
+| GRG_woodward | Clark H. Woodward | [Clark h woodward.jpg](https://commons.wikimedia.org/wiki/File:Clark_h_woodward.jpg) | Public domain |
 | GUM_alexander | George A. Alexander | [George A. Alexander.jpg](https://commons.wikimedia.org/wiki/File:George_A._Alexander.jpg) | Public domain |
 | HAW_abigail | Abigail Kawananakoa | [Abigail Campbell Kawananakoa (PP-97-16-002, original) (cropped).png](https://commons.wikimedia.org/wiki/File:Abigail_Campbell_Kawananakoa_(PP-97-16-002,_original)_(cropped).png) | Public domain |
 | HAW_dillingham | Walter F. Dillingham | [Walter Francis Dillingham (vol. 2, 1921).jpg](https://commons.wikimedia.org/wiki/File:Walter_Francis_Dillingham_(vol._2,_1921).jpg) | Public domain |
@@ -42,6 +43,7 @@ Downloaded from Wikimedia Commons by tools/import_portraits.py. Public domain on
 | IOW | Clyde L. Herring | [Clyde Herring (cropped).jpg](https://commons.wikimedia.org/wiki/File:Clyde_Herring_(cropped).jpg) | Public domain |
 | KTY | A. B. Chandler | [Happy Chandler - Harris and Ewing Crop.jpg](https://commons.wikimedia.org/wiki/File:Happy_Chandler_-_Harris_and_Ewing_Crop.jpg) | Public domain |
 | LOU | Huey P. Long | [HueyPLongGesture.jpg](https://commons.wikimedia.org/wiki/File:HueyPLongGesture.jpg) | Public domain |
+| LOU_cluverius | Wat T. Cluverius | [Cluverius.jpeg](https://commons.wikimedia.org/wiki/File:Cluverius.jpeg) | Public domain |
 | MAS | James Michael Curley | [CURLEY, J.M. HONORABLE LCCN2016858342 (a).tif](https://commons.wikimedia.org/wiki/File:CURLEY,_J.M._HONORABLE_LCCN2016858342_(a).tif) | Public domain |
 | MCH | Frank D. Fitzgerald | [Frank D. Fitzgerald.jpg](https://commons.wikimedia.org/wiki/File:Frank_D._Fitzgerald.jpg) | Public domain |
 | MIN | Floyd B. Olson | [Floyd Olson (cropped) Edit.jpg](https://commons.wikimedia.org/wiki/File:Floyd_Olson_(cropped)_Edit.jpg) | Public domain |
@@ -50,6 +52,7 @@ Downloaded from Wikimedia Commons by tools/import_portraits.py. Public domain on
 | MNB_garson | Stuart Garson | [Stuart Garson.jpg](https://commons.wikimedia.org/wiki/File:Stuart_Garson.jpg) | Public domain |
 | MNB_litterick | James Litterick | [James Litterick.jpg](https://commons.wikimedia.org/wiki/File:James_Litterick.jpg) | Public domain |
 | MNE | Louis J. Brann | [Louis J. Brann (Maine Governor) 2.jpg](https://commons.wikimedia.org/wiki/File:Louis_J._Brann_(Maine_Governor)_2.jpg) | Public domain |
+| MNE_fairfield | Arthur P. Fairfield | [Arthur P. Fairfield (2).jpg](https://commons.wikimedia.org/wiki/File:Arthur_P._Fairfield_(2).jpg) | Public domain |
 | MRY | Harry W. Nice | [Harry Whinna Nice, photo portrait head and shoulders.jpg](https://commons.wikimedia.org/wiki/File:Harry_Whinna_Nice,_photo_portrait_head_and_shoulders.jpg) | Public domain |
 | MSO | Guy B. Park | [Guy Brasfield Park 1933.jpg](https://commons.wikimedia.org/wiki/File:Guy_Brasfield_Park_1933.jpg) | Public domain |
 | MSP | Mike Conner | [Governor Martin S. Conner, Jan. 19, 1932 to Jan. 21, 1936 (14123298914).jpg](https://commons.wikimedia.org/wiki/File:Governor_Martin_S._Conner,_Jan._19,_1932_to_Jan._21,_1936_(14123298914).jpg) | No restrictions |
@@ -57,6 +60,7 @@ Downloaded from Wikimedia Commons by tools/import_portraits.py. Public domain on
 | NBR_dysart | Allison Dysart | [Allison Dysart newspaper1938.png](https://commons.wikimedia.org/wiki/File:Allison_Dysart_newspaper1938.png) | Public domain |
 | NBR_mcnair | John B. McNair | [John B. McNair 1944 newspaper.png](https://commons.wikimedia.org/wiki/File:John_B._McNair_1944_newspaper.png) | Public domain |
 | NCA | J. C. B. Ehringhaus | [JohnEhringhaus.jpg](https://commons.wikimedia.org/wiki/File:JohnEhringhaus.jpg) | Public domain |
+| NCA_foote | Percy W. Foote | [FOOTE, PERCY W. COMDR. U.S.N. LCCN2016869456.jpg](https://commons.wikimedia.org/wiki/File:FOOTE,_PERCY_W._COMDR._U.S.N._LCCN2016869456.jpg) | Public domain |
 | NDK | Walter Welford | [Walter Welford 1935 Edit.jpg](https://commons.wikimedia.org/wiki/File:Walter_Welford_1935_Edit.jpg) | Public domain |
 | NEB | Roy L. Cochran | [Gov. Roy L. Cochran.jpg](https://commons.wikimedia.org/wiki/File:Gov._Roy_L._Cochran.jpg) | Public domain |
 | NEV | Richard Kirman | [Richard Kirman Sr. (Nevada Governor).jpg](https://commons.wikimedia.org/wiki/File:Richard_Kirman_Sr._(Nevada_Governor).jpg) | Public domain |
@@ -64,6 +68,9 @@ Downloaded from Wikimedia Commons by tools/import_portraits.py. Public domain on
 | NFL_squires | Sir Richard Squires | [Sir Richard Squires LOC npcc.05059 (cropped).jpg](https://commons.wikimedia.org/wiki/File:Sir_Richard_Squires_LOC_npcc.05059_(cropped).jpg) | Public domain |
 | NFL_walwyn | Sir Humphrey Walwyn | [Humphrey T. Walwyn.jpg](https://commons.wikimedia.org/wiki/File:Humphrey_T._Walwyn.jpg) | Public domain |
 | NHA | H. Styles Bridges | [Styles Bridges (1939).jpg](https://commons.wikimedia.org/wiki/File:Styles_Bridges_(1939).jpg) | Public domain |
+| NHA_crosley | Walter S. Crosley | [Walter S. Crosley.jpg](https://commons.wikimedia.org/wiki/File:Walter_S._Crosley.jpg) | Public domain |
+| NHA_fassett | William M. Fassett | [William M. Fassett (2).jpg](https://commons.wikimedia.org/wiki/File:William_M._Fassett_(2).jpg) | Public domain |
+| NHA_kinkaid | Thomas C. Kinkaid | [Thomas C. Kinkaid.jpg](https://commons.wikimedia.org/wiki/File:Thomas_C._Kinkaid.jpg) | Public domain |
 | NJE | Harold G. Hoffman | [Harold G. Hoffman (New Jersey Governor).jpg](https://commons.wikimedia.org/wiki/File:Harold_G._Hoffman_(New_Jersey_Governor).jpg) | Public domain |
 | NMX | Clyde Tingley | [Clyde Tingley.png](https://commons.wikimedia.org/wiki/File:Clyde_Tingley.png) | Public domain |
 | NVS_harrington | Gordon S. Harrington | [Gordon Sidney Harrington.jpg](https://commons.wikimedia.org/wiki/File:Gordon_Sidney_Harrington.jpg) | Public domain |
@@ -76,10 +83,12 @@ Downloaded from Wikimedia Commons by tools/import_portraits.py. Public domain on
 | ONT_hepburn | Mitchell Hepburn | [Mitchell Hepburn1.jpg](https://commons.wikimedia.org/wiki/File:Mitchell_Hepburn1.jpg) | Public domain |
 | ONT_nixon | Harry Nixon | [Harry Nixon MLA.jpg](https://commons.wikimedia.org/wiki/File:Harry_Nixon_MLA.jpg) | Public domain |
 | ORE | Charles H. Martin | [Charles Henry Martin, 9-14-23 LCCN2016847949 (cropped).jpg](https://commons.wikimedia.org/wiki/File:Charles_Henry_Martin,_9-14-23_LCCN2016847949_(cropped).jpg) | Public domain |
+| ORE_ghormley | Robert L. Ghormley | [Ghormley;g12864.jpg](https://commons.wikimedia.org/wiki/File:Ghormley;g12864.jpg) | Public domain |
 | PEI_campbell | Thane A. Campbell | [Thane Campbell.jpg](https://commons.wikimedia.org/wiki/File:Thane_Campbell.jpg) | Public domain |
 | PEI_lea | Walter M. Lea | [Walter Maxfield Lea.jpg](https://commons.wikimedia.org/wiki/File:Walter_Maxfield_Lea.jpg) | Public domain |
 | PEI_macmillan | W. J. P. MacMillan | [William Macmillan.jpg](https://commons.wikimedia.org/wiki/File:William_Macmillan.jpg) | Public domain |
 | PEN | George H. Earle III | [EARLE, GEORGE H. GOVERNOR LCCN2016862736 Trim.jpg](https://commons.wikimedia.org/wiki/File:EARLE,_GEORGE_H._GOVERNOR_LCCN2016862736_Trim.jpg) | Public domain |
+| PEN_watts | William C. Watts | [Capt W C Watts - NARA - 55174808 (cropped).jpg](https://commons.wikimedia.org/wiki/File:Capt_W_C_Watts_-_NARA_-_55174808_(cropped).jpg) | Public domain |
 | QUE_duplessis | Maurice Duplessis | [Maurice Duplessis, 1938.png](https://commons.wikimedia.org/wiki/File:Maurice_Duplessis,_1938.png) | Public domain |
 | QUE_godbout | Adélard Godbout | [Adélard Godbout, vers 1944.jpg](https://commons.wikimedia.org/wiki/File:Ad%C3%A9lard_Godbout,_vers_1944.jpg) | Public domain |
 | QUE_gouin | Paul Gouin | [Paul Gouin 1945.jpg](https://commons.wikimedia.org/wiki/File:Paul_Gouin_1945.jpg) | Public domain |
@@ -93,6 +102,7 @@ Downloaded from Wikimedia Commons by tools/import_portraits.py. Public domain on
 | TEN | Hill McAlister | [Hill McAlister.jpg](https://commons.wikimedia.org/wiki/File:Hill_McAlister.jpg) | Public domain |
 | TEX | James V. Allred | [James V. Allred, 1934.jpg](https://commons.wikimedia.org/wiki/File:James_V._Allred,_1934.jpg) | Public domain |
 | UTA | Henry H. Blood | [Henry H. Blood.jpg](https://commons.wikimedia.org/wiki/File:Henry_H._Blood.jpg) | Public domain |
+| UTA_cole | William E. Cole | [William E. Cole.jpg](https://commons.wikimedia.org/wiki/File:William_E._Cole.jpg) | Public domain |
 | VIR | George C. Peery | [GeorgeCPeery.jpg](https://commons.wikimedia.org/wiki/File:GeorgeCPeery.jpg) | Public domain |
 | VMT | Charles M. Smith | [Charles Manley Smith 2.jpg](https://commons.wikimedia.org/wiki/File:Charles_Manley_Smith_2.jpg) | Public domain |
 | WSC | Philip F. La Follette | [Philip La Follette (1935) Edit.jpg](https://commons.wikimedia.org/wiki/File:Philip_La_Follette_(1935)_Edit.jpg) | Public domain |
