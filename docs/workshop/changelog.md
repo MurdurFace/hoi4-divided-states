@@ -9,6 +9,7 @@ Paste the newest entry into the Workshop change notes box when uploading.
 - Germany, the United Kingdom, France, Italy, the Soviet Union, Japan and China have large flags on the Rest of the World list. The other countries are sorted by region.
 - Ohio has joined the top row for North America, with its own road back to the Union.
 - The states and provinces under each region are now listed by strength, and a Hard Starts button collects five difficult ones, the Navajo Nation among them.
+- The Workshop thumbnail is new: a wooden map with a flag on every piece.
 
 ## 1.6.0 - the other half of the map
 

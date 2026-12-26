@@ -41,8 +41,10 @@ a link to this repository and release your adaptation under the same licence.
   positions file (`mod/map/buildings.txt`), and the divisions, ships, aircraft and ship and aircraft designs
   adapted from the base game's 1936 United States order of battle. You need a copy of the game to use them, and
   they may not be redistributed outside a Hearts of Iron IV mod.
-- **Screenshots of the game**, and `assets/thumbnail.png`, which is made from one, show Paradox Interactive's map
-  and are used under the same terms.
+- **Screenshots of the game** show Paradox Interactive's map and are used under the same terms. So is
+  `assets/thumbnail.png`, a render whose outlines, terrain and few base game flags come from the game's files.
+- **Alaska's outline** in `assets/workshop/alaska_outline.json` is from the United States Census Bureau's
+  cartographic boundary files (cb_2018_us_state_20m) and is in the public domain.
 - **State flags** in `assets/flags/` and `mod/gfx/flags/` are public domain works from Wikimedia Commons. Their
   sources are listed in `assets/flags/SOURCES.md`.
 - **Sources cited in the research dossiers** remain under their own terms. The dossiers summarise them in their
