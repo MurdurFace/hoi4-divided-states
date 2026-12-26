@@ -70,7 +70,7 @@ def check(data: dict, nations: dict) -> list[str]:
 
 
 def army(data: dict, tag: str, called: str, spots: list[int], population: int,
-         groups: dict[str, str], listed: dict[str, int]) -> tuple[str, str, int]:
+         groups: dict[str, str], listed: dict[str, int], militia_base: int = 0) -> tuple[str, str, int]:
     """(template blocks, division blocks, division count) for one nation's Guard. `groups` gives the names group for
     "militia" and "infantry" templates, `listed` the units that take their name from it (tools/unit_names.py)."""
     s, templates = data["settings"], data["templates"]
@@ -90,7 +90,7 @@ def army(data: dict, tag: str, called: str, spots: list[int], population: int,
         name = name or f"{ordinal(counts[tmpl])} {called} {tmpl}"
         own = m if tmpl == m["template"] else s
         if tmpl == m["template"]:    # from the militia group too, so the next one trained is not a second 1st
-            listed = {**listed, name: counts[tmpl]}
+            listed = {**listed, name: militia_base + counts[tmpl]}
         called_so = (f"division_name = {{ is_name_ordered = yes name_order = {listed[name]} }}" if name in listed and names(tmpl)
                      else f'name = "{name}"')
         divs.append(f'\tdivision = {{\n\t\t{called_so}\n\t\tlocation = {spots[i % len(spots)]}\n'

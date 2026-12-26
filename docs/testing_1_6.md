@@ -8,6 +8,8 @@ the merge ([design/ARZ_tree.md](design/ARZ_tree.md)).
 | Start test of the merge | April 1936 | No errors of ours |
 | 1.6a, historical AI off | January 1945, complete | No errors of ours. Every target met. 29 states left. Washington restored the Union in September 1937 and held 21% of the lower 48 at the end, twelve states admitted by consent |
 | 1.6b, historical AI on | January 1945, complete | No errors of ours. 29 states left. One target missed by one: nine governments fell by force, against eight at most. Two were in states with new trees: Kansas turned fascist and Maryland non-aligned for half a year |
+| 1.6c, historical AI off | January 1945, complete | With the courting effects and seventeen unit lists. Only the two known patrol craft lines in the log. Every target met. 31 states left. Washington restored the Union in late 1937 and held 23% of the lower 48 at the end |
+| 1.6d, historical AI on | January 1945, complete | The same two lines. 20 states left, eight federations in the headlines. One target missed by one: six provinces left Canada by the end of 1940, against five at most |
 
 ## The five new trees
 
@@ -23,4 +25,28 @@ None ran dry or grew too strong. On paper (`tools/audit_trees.py`) the new trees
 bring 4 to 8, Connecticut most with 11.3 against a budget of 8 to 10. In the AI's hands it does not matter, as Connecticut is gone by
 1940. It does for a player, so it is left until somebody has played it.
 
-To watch: Maryland was still there in 1941 or later in the last seven runs of 1.5, and rejoined Washington in 1939 in both of these.
+To watch: Maryland was still there in 1941 or later in the last seven runs of 1.5, and rejoined Washington in 1939 in both of these. In 1.6c and 1.6d it
+stayed until May 1942.
+
+## The Far Right is stronger than in 1.5
+
+In 1.6b, 1.6c and 1.6d Washington handed power to the Far Right (December 1943, May 1943, January 1945). It was fascist at some point
+in two of the 26 games of 1.5. When a movement above its threshold demands power, the AI concedes three times in ten, whatever the
+party's popularity; Washington's fascists stood at about 20% in 1.6c.
+
+| January 1944 | Last sixteen games of 1.5 | 1.6a to 1.6d |
+| --- | --- | --- |
+| The Far Right in Washington | 17 to 44 | 40 to 53 |
+| Average of the other states | 24 to 36 | 38 to 41 |
+
+It was so before the courting change (1.6a, 1.6b), so courting is not the cause. By 1938 to 1940 the rise is largest in Ohio and the
+Carolinas, and a movement above 40 spreads to its neighbours. Which new focus or event starts it has not been found.
+
+## Courting and unit names
+
+A short game to December 1936 took all seventeen courting decisions at once: the sixteen spirits came and were gone within 90 to 100
+days, and the boycott changed the three opinions. Guard regiments and new divisions take their names from the lists. Two faults showed:
+a militia refitted as a Guard regiment kept its number and took a name from the other list (or shared a number with a real regiment),
+and New York's later divisions had no list, being built from the regular Army's template. Both are changed in the generator. A game to February
+1941 confirmed it: militia keep their names, and New York's thirteen new divisions there use the list. A few numbers still come twice
+(two 8th Connecticut Infantry). When a state joins another, its units take names from the new state's list under their old numbers.
