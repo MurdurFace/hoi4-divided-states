@@ -1,7 +1,7 @@
 # Unit names
 
 What the divisions of a state are called, and why. Data: `data/unit_names.toml` and `data/guard.toml`; code: `tools/unit_names.py` and
-`tools/guard.py`. Started for 1.6 with Connecticut and Alaska; the other states follow (section 4).
+`tools/guard.py`. Written so far: Alaska and the six New England states; the others follow (section 4).
 
 ## 1. The problem
 
@@ -25,5 +25,6 @@ Until 1.6 no state had a list of names. A newly trained division was numbered by
 
 ## 4. Still to do
 
-The other 49 countries with a Guard, a few at a time, then the Canadian provinces (their lists need Canadian sources). Cavalry has no
+The other countries with a Guard, a few at a time, then the Canadian provinces (their lists need Canadian sources). New Hampshire's
+Guard on the map is still the invented "New Hampshire Guard": the real one was artillery. Cavalry has no
 list yet: New York's and Texas's Guard Cavalry units on the map still have invented numbers.
