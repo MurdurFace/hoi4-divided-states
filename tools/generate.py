@@ -317,10 +317,11 @@ def main() -> None:
     if problems:
         raise SystemExit("data/guard.toml problems:\n  " + "\n  ".join(problems))
     unit_data = unit_names.load()
-    problems = unit_names.check(unit_data, nations)
+    canadians = canada.load()["nations"]
+    problems = unit_names.check(unit_data, nations, canadians)
     if problems:
         raise SystemExit("data/unit_names.toml problems:\n  " + "\n  ".join(problems))
-    names_text, unit_loc = unit_names.build(unit_data, nations, [t for t in nations if t in guard_data["guard"]])
+    names_text, unit_loc = unit_names.build(unit_data, nations, [t for t in nations if t in guard_data["guard"]], canadians)
     emit(f"common/units/names_divisions/{prefix}_names_divisions.txt", names_text)
     emit(f"localisation/english/{prefix}_units_l_english.yml", "l_english:\n" + "\n".join(unit_loc) + "\n", bom=True)
     naval_bases = {int(p) for _, raw in state_text.values()
@@ -493,7 +494,7 @@ def main() -> None:
             emit(f"gfx/flags/{sub}{tag}.tga", art.read_bytes() if art.exists() else
                  tga(w, h, draw(n["flag"], w / h) if n.get("flag") else placeholder_flag(n["color"])))
 
-    canada.build(game, emit, prefix, state_text, pending_states, flag_art, name_list_body, built)
+    canada.build(game, emit, prefix, state_text, pending_states, flag_art, name_list_body, built, unit_data)
 
     for sname, raw in pending_states.values():
         emit(f"history/states/{sname}", raw)
