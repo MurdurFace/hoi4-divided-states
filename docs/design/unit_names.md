@@ -1,7 +1,7 @@
 # Unit names
 
 What the divisions of a state are called, and why. Data: `data/unit_names.toml` and `data/guard.toml`; code: `tools/unit_names.py` and
-`tools/guard.py`. Written so far: Alaska and the six New England states; the others follow (section 4).
+`tools/guard.py`. Written so far: Alaska, the six New England states, New York, New Jersey, Pennsylvania, Maryland and Delaware; the others follow (section 4).
 
 ## 1. The problem
 
@@ -22,6 +22,11 @@ Until 1.6 no state had a list of names. A newly trained division was numbered by
   and of 1917, and the Union regiments raised there, Black and white. The generator refuses the word.
 - Units formed after January 1936 may be listed. Their line begins "In another history", as elsewhere.
 - No unit is named after an act against civilians or a strike, and no line boasts of one.
+
+- Two real regiments can share a number (the 1st Delaware of 1775 and of 1861). The list has one place for each number, so one of
+  them goes under a free number with a name that shows none (Haslet's Delaware Regiment), or is left out.
+- The regiments of the United States Colored Troops keep their official name and stand in the list of the state that raised them.
+- Large states have a choice of their regiments, not all of them. The invented numbers begin above the highest real one in the list.
 
 ## 4. Still to do
 

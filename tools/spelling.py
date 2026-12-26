@@ -24,7 +24,7 @@ _WORDS = {
     "marvellous": "marvelous", "jewellery": "jewelry", "axeman": "axman", "traveller": "traveler", "armourer": "armorer", "armoury": "armory", "armouries": "armories",
     "enrolment": "enrollment", "instalment": "installment", "fulfilment": "fulfillment", "skilfully": "skillfully",
 }
-KEEP = ["National Defence", "Defence Scheme", "Grey County", "Majestic Theatre", "Palmetto Aeroplane", "Mad River Aeroplane"]
+KEEP = ["National Defence", "Defence Scheme", "Grey County", "Centre County", "Majestic Theatre", "Palmetto Aeroplane", "Mad River Aeroplane"]
 
 
 def _table() -> dict[str, str]:
