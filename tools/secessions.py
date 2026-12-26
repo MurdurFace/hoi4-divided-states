@@ -102,6 +102,16 @@ def load() -> dict[str, dict]:
     return out
 
 
+TAKES_THE = ("Upper Peninsula", "Inland Empire", "Iron Range")
+
+
+def in_sentence(region: str) -> str:
+    """The region's map name as it reads inside a sentence: "the Upper Peninsula", "the Far North"."""
+    if region.startswith("The "):
+        return "the " + region[4:]
+    return f"the {region}" if region.startswith(TAKES_THE) else region
+
+
 def build(c) -> None:
     path = DATA / "secessions.toml"
     if not path.exists():
@@ -302,6 +312,9 @@ def build(c) -> None:
                      f"\tadd_timed_idea = {{ idea = {p}_newly_independent_spirit days = {s['newly_independent_days']} }}",
                      *[f"\tadd_ideas = {i}" for i in c.start_ideas.get(tag, [])],
                      # The game chooses a tree when a country first appears; said again here so that it cannot keep the generic one.
+                     # Regions without a factory could not build one. The flag keeps a nation that comes back from getting a second.
+                     *([f"\tif = {{ limit = {{ NOT = {{ has_country_flag = {p}_sec_first_factory }} }} set_country_flag = {p}_sec_first_factory "
+                        "add_offsite_building = { type = industrial_complex level = 1 } }"] if n.get("first_factory") else []),
                      *([f"\tload_focus_tree = {p}_{tag.lower()}_tree"] if (DATA / "focus" / f"{tag}.toml").exists() else []),
                      "}\n"]
             eff.append("\n".join(setup))
@@ -475,6 +488,7 @@ def build(c) -> None:
         for host, sid in m["regions"].items():
             eid = event_id(mid, host)
             region = region_name(sid)
+            inside = in_sentence(region)
             granted = flag(mid, "home_rule_granted")
             let_go = (f"base = {s['ai_let_go']} modifier = {{ factor = 4 has_stability < 0.35 }} modifier = {{ factor = 4 has_war = yes }} "
                       f"modifier = {{ factor = 4 has_country_flag = {granted} }}") if n.get("ai_lets_go", True) else "base = 0"
@@ -516,13 +530,13 @@ def build(c) -> None:
                 "\t}", "}\n"]))
             loc += [f' {eid}.t: "{name} Demands Independence"',
                     f' {eid}.tj: "{region} Demands to Join the {n["names"][m["ideology"]]}"',
-                    f' {eid}.d: "{m["desc"]}\\n\\nThe movement now speaks for {region} at every meeting and in every county office, and '
+                    f' {eid}.d: "{m["desc"]}\\n\\nThe movement now speaks for {inside} at every meeting and in every county office, and '
                     f'its leaders have sent us their terms: home rule, or a state of their own. If we refuse a movement this strong, '
                     f'the region may rise."',
-                    f' {eid}.dj: "{m["desc"]}\\n\\n[{tag}.GetNameDefCap] is already a nation, and {region} wants to join it. The movement\'s '
+                    f' {eid}.dj: "{m["desc"]}\\n\\n[{tag}.GetNameDefCap] is already a nation, and the movement in {inside} wants to join it. Its '
                     f'leaders ask for home rule at the least; refusing a movement this strong may make the region rise."',
                     f' {eid}.a: "Grant home rule ({s["home_rule_cost"]} political power)."',
-                    f' {eid}.b: "Let {region} go."',
+                    f' {eid}.b: "Let {inside} go."',
                     f' {eid}.c: "Refuse."',
                     f' {eid}.e: "Refuse. Let them try."']
         if (DATA / "focus" / f"{tag}.toml").exists():
@@ -537,9 +551,9 @@ def build(c) -> None:
                 f"\t\thidden_effect = {{ {log(f'{mid} the player goes with {tag}')} {tag} = {{ change_tag_from = ROOT }} }}",
                 "\t}", "}\n"]))
             loc += [f' {eid}.t: "Two Governments"',
-                    f' {eid}.d: "[{tag}.GetNameDefCap] has a flag, a convention and very little else. Some of the people in this building '
-                    f'come from there, and are clearing their desks tonight. Which country is yours?"',
-                    f' {eid}.a: "This one."', f' {eid}.b: "Go with [{tag}.GetNameDef]."']
+                    f' {eid}.d: "[{tag}.GetNameDefCap] has declared its independence, and a convention there is forming a government. Several '
+                    f'officials who come from the region resigned today to join it. They ask whether you will go with them."',
+                    f' {eid}.a: "Stay with [ROOT.GetNameDef]."', f' {eid}.b: "Go with [{tag}.GetNameDef]."']
     loc.append(f' {p}_sec_tt_go_with: "§YYou play the new country from now on.§! The old one is left to the computer."')
     c.check_script("\n".join(ev), "tools/secessions.py events")
     c.emit(f"events/{p}_secession.txt", "\n".join(ev))

@@ -14,6 +14,9 @@ from common import DATA
 
 
 def build(c) -> None:
+    # Regions that seceded (Superior, Franklin and the rest) often start without a factory, so they need the works most.
+    with open(DATA / "secessions.toml", "rb") as fh:
+        rebels = " ".join(f"tag = {t}" for t in sorted(tomllib.load(fh)["nations"]))
     p, ns = c.prefix, f"{c.prefix}_works"
     with open(DATA / "works.toml", "rb") as fh:
         d = tomllib.load(fh)
@@ -80,7 +83,7 @@ def build(c) -> None:
                       (f"events/{ns}.txt", ev),
                       (f"common/decisions/categories/{ns}.txt",
                        f"{cat} = {{\n\ticon = GFX_decision_category_generic_industry\n\tallowed = {{ OR = {{ {p}_is_state_nation = yes "
-                       f"{p}_is_province = yes {p}_br_is_breakaway = yes tag = CAN }} }}\n"
+                       f"{p}_is_province = yes {p}_br_is_breakaway = yes tag = CAN {rebels} }} }}\n"
                        f"\tvisible = {{ OR = {{ {few} has_country_flag = {busy} }} }}\n}}\n")):
         c.emit(rel, head + text)
         c.check_script(text, f"tools/works.py {rel}")
