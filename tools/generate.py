@@ -423,8 +423,10 @@ def main() -> None:
             used = {t for d in kept for t in re.findall(r'division_template\s*=\s*"([^"]+)"', d)}
             templates, units, _ = guard.army(guard_data, tag, unit_name(n), spots, manpower,
                                              {"militia": unit_names.militia_group(tag), "infantry": unit_names.infantry_group(unit_data, tag)},
-                                             unit_names.numbers(unit_data, tag))
-            templates += "".join(f"division_template = {{{body}}}\n\n"
+                                             unit_names.numbers(unit_data, tag), unit_names.militia_base(unit_data, tag))
+            # The Army's own template gets the state's names too: the AI builds its later divisions from it.
+            own = unit_names.infantry_group(unit_data, tag)
+            templates += "".join(f"division_template = {{" + (f"\n\tdivision_names_group = {own}" if own and "cavalry" not in body else "") + f"{body}}}\n\n"
                                  for name, body in received["templates"].items() if name in used)
             units += "".join(d + "\n" for d in kept)
         else:
