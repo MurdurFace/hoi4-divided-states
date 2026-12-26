@@ -2,8 +2,9 @@
 
 Every nation with a Guard gets a militia group, TAG_MIL_01: 1st Connecticut Militia, 2nd Connecticut Militia. A nation
 listed in the data also gets TAG_INF_01: its real regiments under their own numbers, each with a line of history, and
-then invented ones from `then` upwards. A Canadian province has no Guard: it gets TAG_INF_01 only. The game hands out the lowest free number first. A Guard regiment on the map
-whose number is in the list takes its name from there (tools/guard.py), so the list never offers it a second time.
+then invented ones from `then` upwards. A Canadian province has no Guard, so it gets TAG_INF_01 only. The game hands out
+the lowest free number first. A Guard regiment on the map whose number is in the list takes its name from there
+(tools/guard.py), so the list never offers it a second time.
 
 A division refitted to another template keeps its number and takes its name from the new template's group. A state with a
 list therefore numbers its militia from 501 in both groups: the 1st Maine Militia stays that when it is refitted as a
