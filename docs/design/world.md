@@ -194,7 +194,7 @@ New York's port, or the stronger of Houston and New Orleans, found again every m
 "Who can sell arms" from section 4 is not built, since nothing in the Pacific asks it yet.
 
 **Japan's southern war.** The base game's plan still takes its southern focus in September 1941. An AI strategy now holds the
-attack back until *The Southern Question* has been put and answered.
+attack back until *The Southern Plan* has been put and answered.
 - From January 1940, once Europe is at war, the question has a chance to come up each month. The base is 10 in 100. The fall of the
   Netherlands or France, a refusal in Batavia and a navy-first Japan raise it. Californian oil, a Dutch quota and the war in China
   lower it.
