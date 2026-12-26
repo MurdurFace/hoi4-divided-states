@@ -12,6 +12,9 @@ the merge ([design/ARZ_tree.md](design/ARZ_tree.md)).
 | 1.6d, historical AI on | January 1945, complete | The same two lines. 20 states left, eight federations in the headlines. One target missed by one: six provinces left Canada by the end of 1940, against five at most |
 | 1.6e, historical AI off | January 1945, complete | With the AI pushed to end the slump in the five states with new trees. The same two lines. Every target met. 25 states left. Washington turned fascist in March 1944 |
 | 1.6f, historical AI on | January 1945, complete | The same. The same two lines. 27 states left, 23 headlines. One target missed: Delaware was lost before the end of 1938 |
+| Names, officers and texts merged | January 1942 | Nothing new of ours in the log. All 102 new officers and all 112 name lists are in the save |
+| The final build, with the new trees' texts rewritten | January 1937 | Only the two patrol craft lines are ours |
+| 26 combinations of the expansions, every event forced | February 1936 | All 26 reached the date. No kind of error that 1.5 did not have |
 
 ## The five new trees
 
