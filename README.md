@@ -15,7 +15,7 @@ shared story and its portrayal rules are in [docs/lore.md](docs/lore.md).
 
 ## What is in the mod
 
-The released version is 1.6.0. The ten provinces of Canada are playable, each with a focus tree of its own, and ten of their
+The released version is 1.6.1. The ten provinces of Canada are playable, each with a focus tree of its own, and ten of their
 regions and cities may ask to become countries themselves.
 The plan is in [docs/roadmap.md](docs/roadmap.md), and what each release added is in
 [docs/workshop/changelog.md](docs/workshop/changelog.md).
