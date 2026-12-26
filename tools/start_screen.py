@@ -33,8 +33,30 @@ def window(gui: str) -> str:
     return gui.replace(STRIP, new)
 
 
-def build(files: dict[str, str], prefix: str, mod_name: str) -> tuple[str, list[str]]:
-    """(the bookmark file, its localisation lines). `files` holds the pending script files by their path in the mod."""
+def majors(bookmark: str, tags: list[str], label: str) -> str:
+    """The game's own entries for these countries, every version of each, so that the text, spirits and focuses follow the
+    player's expansions. Made small flags, as our row of large ones is full."""
+    bookmark = re.sub(r"#[^\n]*", "", bookmark.replace("\r", ""))
+    out = []
+    for tag in tags:
+        found = list(re.finditer(rf'^\t\t"?{tag}"?\s*=\s*\{{', bookmark, re.M))
+        if not found:
+            raise SystemExit(f"Start screen: the game's the_gathering_storm.txt has no entry for {tag}")
+        for m in found:
+            end, depth = m.end(), 1
+            while depth:
+                depth += {"{": 1, "}": -1}.get(bookmark[end], 0)
+                end += 1
+            body = re.sub(r"\n\s*\n", "\n", bookmark[m.end():end - 1]).rstrip()
+            if re.search(r"^\t{3}(minor|label)\b", body, re.M):
+                raise SystemExit(f"Start screen: the game's entry for {tag} has changed. Look at majors() in tools/start_screen.py")
+            out.append(f'\t\t"{tag}" = {{\n\t\t\tminor = yes\n\t\t\tlabel = {{ {label} }}{body}\n\t\t}}\n')
+    return "".join(out)
+
+
+def build(files: dict[str, str], prefix: str, mod_name: str, bookmark: str) -> tuple[str, list[str]]:
+    """(the bookmark file, its localisation lines). `files` holds the pending script files by their path in the mod, `bookmark`
+    is the game's own list for 1936."""
     with open(DATA / "start_screen.toml", "rb") as f:
         data = tomllib.load(f)
     key, regions, countries = prefix.upper(), data["regions"], data["country"]
@@ -87,6 +109,7 @@ def build(files: dict[str, str], prefix: str, mod_name: str) -> tuple[str, list[
         f"\t\tfilters = {{ label }}\n\t\tlabel_order = {{ {order} }}\n\t\tsort_unplayed_first = no\n\n"
         + "".join(top)
         + f'\t\t"---" = {{\n\t\t\thistory = "{key}_BOOKMARK_OTHER_DESC"\n\t\t}}\n\n'
+        + majors(bookmark, data["majors"]["tags"], f"{prefix}_region_{data['majors']['region']}")
         + "".join(rest)
         + "\n\t\teffect = {\n\t\t\trandomize_weather = 22345\n\t\t}\n\t}\n}\n"
     )
@@ -94,5 +117,7 @@ def build(files: dict[str, str], prefix: str, mod_name: str) -> tuple[str, list[
             f' {key}_BOOKMARK_DESC: "The Depression broke the Union. In 1936 every state is a nation of its own."',
             f' {key}_BOOKMARK_OTHER_DESC: "Every other state is playable too, and so is the rest of the world. Pick any country on the map."']
     for r, name in regions.items():
-        loc += [f' {prefix}_region_{r}: "{name}"', f' {prefix}_region_{r}_tt: "Show the countries of this region: {name}."']
+        loc += [f' {prefix}_region_{r}: "{name}"', f' {prefix}_region_{r}_tt: "'
+                + ("Show the major powers of the rest of the world." if r == data["majors"]["region"]
+                   else f"Show the countries of this region: {name}.") + '"']
     return text, loc
