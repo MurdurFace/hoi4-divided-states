@@ -2,7 +2,7 @@
 
 Paste the newest entry into the Workshop change notes box when uploading.
 
-## 1.6.1 - where will you play? (draft)
+## 1.6.1 - where will you play?
 
 - A new game now begins with a choice between two lists of countries, North America and the Rest of the World. Both start the same game on the same day.
 - The Back button on the country selection screen now takes you back to the main menu.
