@@ -10,6 +10,8 @@ the merge ([design/ARZ_tree.md](design/ARZ_tree.md)).
 | 1.6b, historical AI on | January 1945, complete | No errors of ours. 29 states left. One target missed by one: nine governments fell by force, against eight at most. Two were in states with new trees: Kansas turned fascist and Maryland non-aligned for half a year |
 | 1.6c, historical AI off | January 1945, complete | With the courting effects and seventeen unit lists. Only the two known patrol craft lines in the log. Every target met. 31 states left. Washington restored the Union in late 1937 and held 23% of the lower 48 at the end |
 | 1.6d, historical AI on | January 1945, complete | The same two lines. 20 states left, eight federations in the headlines. One target missed by one: six provinces left Canada by the end of 1940, against five at most |
+| 1.6e, historical AI off | January 1945, complete | With the AI pushed to end the slump in the five states with new trees. The same two lines. Every target met. 25 states left. Washington turned fascist in March 1944 |
+| 1.6f, historical AI on | January 1945, complete | The same. The same two lines. 27 states left, 23 headlines. One target missed: Delaware was lost before the end of 1938 |
 
 ## The five new trees
 
@@ -40,7 +42,23 @@ party's popularity; Washington's fascists stood at about 20% in 1.6c.
 | Average of the other states | 24 to 36 | 38 to 41 |
 
 It was so before the courting change (1.6a, 1.6b), so courting is not the cause. By 1938 to 1940 the rise is largest in Ohio and the
-Carolinas, and a movement above 40 spreads to its neighbours. Which new focus or event starts it has not been found.
+Carolinas, and a movement above 40 spreads to its neighbours.
+
+**The cause found: the slump did not end in the five states with new trees.** Their own focuses crowded out the shared ones that end
+it, and the Far Right grows in a state for as long as the slump lasts. By January 1943 it was over in 83% of cases in 1.5 and 20% in
+1.6a to 1.6d; states with a regional branch (85%) and with older trees (38%) had not changed. The AI of Arizona, Connecticut, Florida,
+Kansas and Maryland now gives the five focuses that lead out of it three times the weight. Luck had a part as well: the AI conceded 25
+of 48 demands at odds of 30%, and an early event in Michigan went the Far Right's way in all four games.
+
+| Average strength of the Far Right, all states | January 1941 | January 1944 |
+| --- | --- | --- |
+| Thirty games of 1.5 | 25.5 | 27.6 |
+| 1.6a to 1.6d | 28.0 | 34.3 |
+| 1.6e | 27.1 | 29.8 |
+| 1.6f | 22.7 | 24.6 |
+
+The slump was over in nine of the ten cases by the end of 1940 and in all ten by the end of 1941, sooner than in 1.5 (54% by the end
+of 1940). The average is back in the range of 1.5; two games cannot say more. Washington still turned fascist in one of them.
 
 ## Courting and unit names
 

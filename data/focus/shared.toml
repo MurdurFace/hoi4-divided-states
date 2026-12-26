@@ -508,6 +508,9 @@ add_tech_bonus = { name = dsa_a_workers_commonwealth bonus = 0.5 uses = 1 catego
 
 # ==================================================================== ECONOMY ====
 
+# The way out of the slump. In the first four full games of 1.6 the AI of the five states with a tree of their own since 1.6
+# hardly ever finished it: their own focuses crowded it out, and the slump feeds the Far Right. It counts three times there.
+
 [[focus]]
 id = "dsa_the_great_collapse"
 name = "Taking Stock of the Collapse"
@@ -517,7 +520,10 @@ x = 24
 y = 0
 cost = 5
 filters = ["INDUSTRY"]
-ai = 20
+ai_raw = """
+base = 20
+modifier = { factor = 3 OR = { tag = ARZ tag = CNT tag = FLA tag = KNS tag = MRY } }
+"""
 reward = """
 add_political_power = 25
 dsa_strengthen_government = yes
@@ -558,7 +564,10 @@ x = 24
 y = 2
 requires_any = ["dsa_issue_state_scrip", "dsa_hold_to_gold"]
 filters = ["INDUSTRY"]
-ai = 10
+ai_raw = """
+base = 10
+modifier = { factor = 3 OR = { tag = ARZ tag = CNT tag = FLA tag = KNS tag = MRY } }
+"""
 reward = "add_ideas = dsa_state_bank_spirit"
 
 [[focus]]
@@ -570,7 +579,10 @@ x = 19
 y = 1
 requires = ["dsa_the_great_collapse"]
 filters = ["STABILITY"]
-ai = 15
+ai_raw = """
+base = 15
+modifier = { factor = 3 OR = { tag = ARZ tag = CNT tag = FLA tag = KNS tag = MRY } }
+"""
 reward = """
 if = {
 	limit = { has_idea = dsa_great_collapse_spirit }
@@ -627,7 +639,10 @@ x = 20
 y = 4
 requires = ["dsa_emergency_relief", "dsa_reopen_the_mills"]
 filters = ["STABILITY", "INDUSTRY"]
-ai = 15
+ai_raw = """
+base = 15
+modifier = { factor = 3 OR = { tag = ARZ tag = CNT tag = FLA tag = KNS tag = MRY } }
+"""
 reward = """
 if = {
 	limit = { has_idea = dsa_collapse_easing_spirit }
@@ -665,7 +680,10 @@ x = 24
 y = 3
 requires = ["dsa_charter_a_state_bank"]
 filters = ["INDUSTRY"]
-ai = 15
+ai_raw = """
+base = 15
+modifier = { factor = 3 OR = { tag = ARZ tag = CNT tag = FLA tag = KNS tag = MRY } }
+"""
 reward = """
 random_owned_controlled_state = {
 	limit = { free_building_slots = { building = industrial_complex size > 0 } }
