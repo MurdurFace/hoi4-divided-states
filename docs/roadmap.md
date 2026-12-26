@@ -276,7 +276,7 @@ much turns up before doing all 48.
   Register; local newspapers; the censuses of 1930 and 1940; unit rosters at the National Archives.
 - **Rules:** a sourced birth date, death date and post in 1936 for everyone, and no one we cannot confirm. They are written as soldiers: no
   invented politics or misdeeds. Officers follow their home states. Photographs only where the rights are clear.
-- **Unit names:** no state or province has a list of historical division names, so units get plain numbered ones. The same records name the
+- **Unit names** (started: Connecticut and Alaska, and militia names everywhere; [unit_names.md](design/unit_names.md)). The same records name the
   regiments: give every state a list (`common/units/names_divisions`), each real name with a line of history, invented names last, and
   no Confederate units. Alaska's are ready in [its dossier](research/us/ALK.md): Chilkoot Barracks, the 297th Infantry, the Alaska
   Scouts, the Territorial Guard, and four invented Division Rifles.

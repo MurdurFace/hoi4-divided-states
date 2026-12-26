@@ -18,6 +18,10 @@ Finish a game you have running before you update.
 - In the Deep South, keeping the voting rolls closed is playable and is a loss on every line.
 - States can offer treaties to Virginia, Delaware, Cuba, Alabama, Massachusetts, New York, Colorado and Missouri. The other
   side always decides.
+- Courting a movement now brings something of its own for 90 days, in every state: factory output from the unions, faster building from
+  business, recruits from Civil Rights. The Veterans' Leagues and the Far Right cost stability.
+- New divisions in Connecticut and Alaska take the names of real regiments, each with a line of history. Every state's militia now has a
+  proper name: 1st Connecticut Militia.
 - The Workshop thumbnail now shows the game's own map.
 
 ## 1.5.0 - the islands and the north

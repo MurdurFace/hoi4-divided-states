@@ -176,6 +176,20 @@ def build(c) -> None:
     lines_desc = "\\n".join(f"{m['name']}: [?{var(mid)}|0]" for mid, m in ordinary.items())
     c.loc += [f' {cat}: "Movements"',
               f' {cat}_desc: "The political movements organizing across state lines, and how strong each is here (0 to 100).\\n\\n{lines_desc}"']
+
+    def courted(mid: str, m: dict) -> list[str]:
+        """What this movement gives besides votes: a spirit from data/ideas/courting.toml, or the opinion of other countries."""
+        if not m.get("court_opinion"):
+            return [f"\t\t\tadd_timed_idea = {{ idea = {p}_court_{mid}_spirit days = {s['decision_cooldown']} }}"]
+        out = []
+        for tag, value in m["court_opinion"].items():
+            mod = f"{p}_court_{mid}_{'good' if value > 0 else 'bad'}"
+            if mod not in opinions:
+                c.loc.append(f' {mod}: "{m["court_opinion_name"]}"')
+            opinions[mod] = value
+            out.append(f"\t\t\tif = {{ limit = {{ country_exists = {tag} }} {tag} = {{ add_opinion_modifier = {{ target = ROOT modifier = {mod} }} }} }}")
+        return out
+    opinions: dict[str, int] = {}
     dec = [f"{cat} = {{"]
     for mid, m in ordinary.items():
         v = var(mid)
@@ -210,6 +224,7 @@ def build(c) -> None:
                 f"\t\t\tadd_to_variable = {{ var = {v} value = {s['court_amount']} }}",
                 f"\t\t\tclamp_variable = {{ var = {v} min = 0 max = 100 }}",
                 f"\t\t\tadd_popularity = {{ ideology = {ideo} popularity = 0.03 }}",
+                *courted(mid, m),
                 f"\t\t\t{p}_movements_update_drift = yes",
                 "\t\t}",
                 "\t\tai_will_do = {",
@@ -225,6 +240,8 @@ def build(c) -> None:
     dec.append("}")
     c.emit(f"common/decisions/{p}_movements.txt", "\n".join(dec) + "\n")
     c.check_script("\n".join(dec), "tools/movements.py decisions")
+    c.emit(f"common/opinion_modifiers/{p}_courting.txt", "opinion_modifiers = {\n" + "".join(
+        f"\t{mod} = {{\n\t\tvalue = {v}\n\t\tdays = {2 * s['decision_cooldown']}\n\t}}\n" for mod, v in opinions.items()) + "}\n")
 
     # --------------------------------------------------------------- events ----
     ev = [f"add_namespace = {p}_movement\n"]

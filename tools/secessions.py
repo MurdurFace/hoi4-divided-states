@@ -26,7 +26,7 @@ import re
 import struct
 import tomllib
 
-from common import DATA, IDEOLOGIES, VANILLA_TAGS, load_table
+from common import DATA, IDEOLOGIES, VANILLA_TAGS, load_table, ordinal, unit_name
 
 ELECTIONS = {"democratic": "yes", "neutrality": "no", "fascism": "no", "communism": "no"}
 EMERGENCY = ("dsa_martial_law_spirit", "dsa_rule_by_decree_spirit", "dsa_suspended_constitution_spirit",
@@ -516,13 +516,13 @@ def build(c) -> None:
         for sub, (w, hgt) in FLAG_SIZES.items():
             c.emit(f"gfx/flags/{sub}{tag}.tga", tga(w, hgt, flag_pixel(n["flag"], w / hgt)))
         # Militia for a peaceful release and for a rising, at the region's capital province.
-        template = f"{n['adjective']} Militia"
+        template = f"{unit_name(n)} Militia"
         regiments = "".join(f"\t\tinfantry = {{ x = {x} y = {y} }}\n" for x in range(2) for y in range(2))
         for host, sid in m["regions"].items():
             where = parts[sid]["capital"]
             for suffix, count, equip in (("", s["divisions"], 0.6), ("_rising", s["rising_divisions"], 0.5)):
-                tname = template if not suffix else f"{n['adjective']} Rising"
-                units = "".join(f'\tdivision = {{\n\t\tname = "{i + 1}. {tname}"\n\t\tlocation = {where}\n'
+                tname = template if not suffix else f"{unit_name(n)} Rising"
+                units = "".join(f'\tdivision = {{\n\t\tname = "{ordinal(i + 1)} {tname}"\n\t\tlocation = {where}\n'
                                 f'\t\tdivision_template = "{tname}"\n\t\tstart_experience_factor = 0.1\n'
                                 f'\t\tstart_equipment_factor = {equip}\n\t}}\n' for i in range(count))
                 c.emit(f"history/units/{tag}_{host}{suffix}.txt",

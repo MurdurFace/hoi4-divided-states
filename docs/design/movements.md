@@ -34,6 +34,10 @@ in every state**, seeded from the dossiers, and the strengths change every month
 A "Movements" decision category lists every movement's strength in the state. For each movement at 15 or more:
 - **Crack down** (50 political power): strength falls by 20, stability by 3%. Usable again after 90 days.
 - **Court** (25 political power): strength rises by 15 and its ideology gains 3% popularity. Usable again after 90 days.
+  Each movement also gives something of its own for those 90 days (from 1.6; [courting.toml](../../data/ideas/courting.toml)):
+  Industrial Unions 4% factory output, the Business Federation 5% construction speed, Civil Rights 5% recruitable population. The
+  boycott wins opinion in Britain and France and loses it in Germany. The Veterans' Leagues and the Far Right cost stability.
+  A game as Connecticut showed why: the movements it could court all gave the same thing.
 
 A movement for rights cannot be cracked down on this way (from 1.0.1). It was the cheap way round the price of suppressing its
 demand.
