@@ -18,7 +18,7 @@ country_event = {
 	desc = dsa_split.2.d
 	picture = GFX_report_event_generic_conference
 	is_triggered_only = yes
-	trigger = { has_country_flag = dsa_restless }
+	trigger = { has_country_flag = dsa_restless dsa_restless_member_here = yes }
 	option = {
 		name = dsa_split.2.a
 		ai_chance = { base = 60 modifier = { factor = 0.4 has_political_power < 75 } }
@@ -30,14 +30,21 @@ country_event = {
 		name = dsa_split.2.b
 		ai_chance = { base = 15 modifier = { factor = 2 has_war = yes } modifier = { factor = 2 has_stability < 0.3 } }
 		custom_effect_tooltip = dsa_tt_member_leaves
-		hidden_effect = { dsa_release_restless_member = yes every_country = { limit = { is_ai = no NOT = { tag = ROOT } } country_event = { id = dsa_split.3 } } if = { limit = { is_ai = no } country_event = { id = dsa_split.4 days = 1 } } }
+		hidden_effect = { dsa_release_restless_member = yes }
 	}
 	option = {
 		name = dsa_split.2.c
-		ai_chance = { base = 25 }
+		ai_chance = { base = 20 }
 		add_stability = -0.08
 		custom_effect_tooltip = dsa_tt_member_held
 		hidden_effect = { dsa_hold_restless_member = yes dsa_rest_restless_member = yes log = "DSA-LOG [GetDateText] holds a member against its will [ROOT.GetTag]" }
+	}
+	option = {
+		name = dsa_split.2.e
+		ai_chance = { base = 8 modifier = { factor = 3 OR = { has_government = fascism has_government = communism } } modifier = { factor = 0 has_war = yes } modifier = { factor = 0 has_stability < 0.35 } }
+		add_stability = -0.04
+		custom_effect_tooltip = dsa_tt_member_guard
+		hidden_effect = { random_list = { 50 = { dsa_restless_member_rises = yes } 50 = { dsa_rest_restless_member = yes log = "DSA-LOG [GetDateText] the Guard keeps a member in [ROOT.GetTag]" if = { limit = { is_ai = no } country_event = { id = dsa_split.6 days = 5 } } } } }
 	}
 }
 
@@ -69,5 +76,29 @@ country_event = {
 		ai_chance = { base = 0 }
 		custom_effect_tooltip = dsa_sec_tt_go_with
 		hidden_effect = { event_target:dsa_split_member = { change_tag_from = ROOT } }
+	}
+}
+
+country_event = {
+	id = dsa_split.5
+	title = dsa_split.5.t
+	desc = dsa_split.5.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = dsa_split.5.a
+		ai_chance = { base = 1 }
+	}
+}
+
+country_event = {
+	id = dsa_split.6
+	title = dsa_split.6.t
+	desc = dsa_split.6.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_split.6.a
+		ai_chance = { base = 1 }
 	}
 }

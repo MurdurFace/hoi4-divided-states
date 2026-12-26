@@ -284,8 +284,8 @@ much turns up before doing all 48.
 
 **1.7, what a federation is for.** Luigi IV von Limingly suggested in a Steam comment on 25 December 2026 that regional nations be
 a stepping stone to something larger, and is to be credited in the 1.7 change notes. A league can already become one nation, by consent from 1940 or by conquest from 1938
-([design/federation.md](design/federation.md)), but then has little of its own to do. Its leader would choose one direction. Not
-designed yet:
+([design/federation.md](design/federation.md)), but then has little of its own to do. Its leader would choose one direction.
+Designed in [design/federation_directions.md](design/federation_directions.md), not built:
 
 - **Rejoin the Union:** the whole region enters together, on terms agreed with Washington or Columbus.
 - **Lead a new Union** of its own, as Ohio can.

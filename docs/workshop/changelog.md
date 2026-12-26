@@ -12,9 +12,9 @@ Not tested in a game yet.
 - If your country loses a region to one of the four, you are asked whether to go with it and play the new country.
 - A new country can ask its old capital for recognition, ask for terms to come home, or ask a neighboring league for a seat.
 - Illinois can redraw its legislative districts to keep Chicago. The south will not like it.
-- A state that joined your federation by its own vote may ask to leave if you turn to emergency rule or to a government it
-  never agreed to. You have half a year to put it right, and then the answer is yours. It never starts a war, and land you
-  took by conquest is not affected.
+- A state that joined your federation by its own vote may ask to leave if you treat it badly: emergency rule, a government it never
+  agreed to, a war nobody wants, a harsh draft, people jailed for asking for their rights, and more. You have half a year to put
+  it right. Then you can restore its terms, let it go, refuse by law, or send the Guard and risk a rising.
 
 ## 1.6.1 - where will you play?
 

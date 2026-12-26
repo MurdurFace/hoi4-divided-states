@@ -86,17 +86,24 @@ city's flag of 1917), and every treaty. **Left out as unverified:** any 1930s le
 See `federation.md` for how a state enters one. From 1.7 each member that entered by consent is remembered, with the kind
 of government it entered under.
 
-- **Cause.** A member is badly treated only while the federation is under emergency rule or a coup, or has a government
-  opposed to the one the member entered under. Elected and unelected-but-ordinary governments count as compatible. The
-  player can see the cause, and there is no counter.
+- **Cause** (widened on 26 December 2026: these are uncertain times, and people will take their chance). A member is badly treated while
+  the federation has a government opposed to the one the member entered under (elected and unelected-but-ordinary governments
+  count as compatible); is under emergency rule or a coup it never agreed to; has an enemy army in the member's regions; has less than 35%
+  stability; is at war with less than 30% war support; has lately lost a dispute; drafts beyond Extensive Conscription; has jailed or
+  driven out people who asked for their rights; or has an open bill for forced work. The list is `[[split.wrong]]` in
+  `data/federation.toml`. The mission shows every line and which are not met. There is no counter.
 - **Never in the first two years after a member enters, and never for conquered land.** Conquest and proclamation are not
   touched. Only consent can be withdrawn.
 - **Warning.** One restless member at a time gets a visible mission of 180 days. It ends by itself if the cause ends. A
   decision (50 political power) buys three quiet years. An AI takes it unless it is at war or below 45 percent stability.
   If the cause ends by itself, the matter rests for a year and a half.
-- **The question.** If the time runs out, the federation's government is asked: restore the member's terms (75 political
-  power, three quiet years), let it go in peace, or refuse. Refusing costs 8 percent stability and the matter rests for a
-  year and a half. It never starts a war or a rising, and nothing leaves without the federation's answer.
+- **The question.** If the time runs out, the federation's government is asked. It can restore the member's terms (75 political power,
+  three quiet years), let it go in peace, or refuse in one of two ways:
+  - **By law:** 8 percent stability, and the member's regions are Held Without Consent for a year and a half (fewer factories, less ore,
+    fewer recruits). It never becomes a war.
+  - **With the Guard:** 4 percent stability and nothing held, but an even chance that the member rises in arms with four divisions. A rising works
+    like a region's: beaten, its land is held by conquest, without cores; if it still has its capital after a year, there is peace and it is
+    free. The AI does this seldom, never at war, and more often under a fascist or communist government.
 - **The member's player.** A state that enters a federation is annexed, so its player no longer has a country, and the
   federation's player decides. If the federation's player lets the member go, they are asked whether to go with it.
 - **The map still consolidates.** A federation that keeps an elected government never meets the rule. An AI restores the
@@ -128,10 +135,8 @@ The recommended option is built.
 3. **Does an AI Illinois let Chicago go?** (a) **Recommended: no, as New York and the Free City.** Illinois would lose
    half its people and most of its factories. (b) Yes, for a livelier map: remove `ai_lets_go = false`.
 4. **Playing a breakaway.** (a) **Recommended: the host's player is asked whether to go with it.** (b) Never ask.
-5. **A refused member of a federation.** (a) **Recommended: stability only.** (b) It may rise in arms, as a secession
-   can. More dramatic, but it works against consolidation.
-6. **What counts as bad treatment.** (a) **Recommended: emergency rule or an opposed government.** (b) Also a lost war or
-   very low stability, which would split federations more often and for reasons the player cannot always help.
+5. **A refused member of a federation.** **Decided on 26 December 2026: both**, as two ways to refuse.
+6. **What counts as bad treatment.** **Decided on 26 December 2026: more than was built**, listed in section 5.
 
 ## 7. Sources from the web
 

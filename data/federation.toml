@@ -44,12 +44,50 @@ warning_days = 180             # the mission: time to end the cause or to send c
 soothe_cost = 50               # political power: the commissioners
 restore_cost = 75              # political power: restoring the terms once the member has asked to leave
 settled_days = 1095            # quiet after either
-refuse_stability = 0.08
-refused_days = 540             # Held Without Consent, and quiet, after a refusal or once a cause has ended by itself
-divisions = 2                  # what a member that leaves has for an army
+refuse_stability = 0.08        # refusing by law: the member stays, Held Without Consent
+refused_days = 540             # how long that lasts, and quiet, after a refusal or once a cause has ended by itself
+guard_stability = 0.04         # sending the Guard: cheaper today...
+rise_chance = 50               # ...and in this many cases of a hundred the member rises in arms
+rising_divisions = 4
+rising_hold_days = 365         # a rising that still holds its capital after this long ends in a white peace
+divisions = 2                  # what a member that leaves in peace has for an army
 ai_restore = 60
 ai_let_go = 15                 # x2 at war, x2 below 30% stability
-ai_refuse = 25
+ai_refuse = 20
+ai_guard = 8                   # x3 for a fascist or communist government, never at war or below 35% stability
+
+# What a member counts as bad treatment, besides a government opposed to the one it entered under, emergency rule, and an enemy in
+# its own regions, which tools/federation_split.py reads for each member. `trigger` is true while the wrong lasts, in the
+# federation's scope; `text` is the line the player sees, true once it is put right.
+[[split.wrong]]
+id = "unrest"
+trigger = "has_stability < 0.35"
+text = "Our stability is at least §Y35%§!"
+
+[[split.wrong]]
+id = "unwanted_war"
+trigger = "has_war = yes has_war_support < 0.3"
+text = "We are at peace, or our war support is at least §Y30%§!"
+
+[[split.wrong]]
+id = "lost_dispute"
+trigger = "OR = { has_idea = dsa_dispute_lost_spirit has_idea = dsa_water_rights_lost_spirit }"
+text = "We have not lately §Ylost a dispute§! with a neighbor"
+
+[[split.wrong]]
+id = "draft"
+trigger = "OR = { has_idea = service_by_requirement has_idea = all_adults_serve has_idea = scraping_the_barrel }"
+text = "Our draft goes no further than §YExtensive Conscription§!"
+
+[[split.wrong]]
+id = "suppression"
+trigger = "OR = { has_idea = dsa_rights_suppressed_spirit has_idea = dsa_self_rule_suppressed_spirit has_idea = dsa_midnight_trains_spirit has_idea = dsa_treaty_broken_spirit has_idea = dsa_vigilante_summer_spirit has_idea = dsa_boycott_suppressed_spirit }"
+text = "Nobody has lately been §Yjailed or driven out§! for asking for their rights"
+
+[[split.wrong]]
+id = "unpaid_work"
+trigger = "has_country_flag = dsa_works_bill_coming"
+text = "No bill is open for §Yforced work§!"
 
 # The name a league takes as one nation, by league (data/blocs.toml): name, adjective.
 [names]

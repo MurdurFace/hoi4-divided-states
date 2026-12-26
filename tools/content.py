@@ -782,7 +782,7 @@ class Content:
             if opinion:
                 self.emit(f"common/opinion_modifiers/{self.prefix}_{sstem}.txt", "opinion_modifiers = {\n" + "".join(
                     f"\t{k} = {{\n\t\tvalue = {v}\n\t}}\n" for k, v in opinion.items()) + "}\n")
-                for k in set(opinion) - set(sdata.get("loc", {})):
+                for k in sorted(set(opinion) - set(sdata.get("loc", {}))):
                     self.loc.append(f' {k}: "{tag}: {k.removeprefix(self.prefix + "_").replace("_", " ")}"')
             used = set(re.findall(r"modifier\s*=\s*(\w+)", "\n".join(f.get("reward", "") for f in own)))
             for m in used - set(opinion):
