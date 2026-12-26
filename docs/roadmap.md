@@ -195,7 +195,7 @@ map files, and two mods that change the same file cannot both load.
 | **1.3** | Local companies | Eight companies of its own for every state and province, and one home firm each that can rise ([design/state_companies.md](design/state_companies.md)). **Released on 23 December 2026**; the run is in [testing_1_3.md](testing_1_3.md) |
 | **1.4** | The World Without America: the rest | Britain, France, Germany, the Soviet Union, Mexico's AI and Latin America; historical or random AI, Washington's recognition campaign and a three-sided war in Mexico. **Released on 24 December 2026**; the runs are in [testing_1_4.md](testing_1_4.md) |
 | **1.5** | Alaska, Hawaii and the Pacific islands | Built and tested: Hawaii ([design/HAW_tree.md](design/HAW_tree.md)), Alaska ([design/ALK_tree.md](design/ALK_tree.md)), Guam and Samoa |
-| **1.6** | The other half of the map | Focuses for the 23 states still on the shared tree: four regional branches ([design/regional_branches.md](design/regional_branches.md)) and trees for Arizona, Connecticut, Florida, Kansas and Maryland, built; the real officers of 1936; news, cables and orders in the style of the time |
+| **1.6** | The other half of the map | Focuses for the 23 states that had none: four regional branches ([design/regional_branches.md](design/regional_branches.md)) and trees for Arizona, Connecticut, Florida, Kansas and Maryland; 102 real officers of 1936 ([design/officers.md](design/officers.md)); real names for divisions ([design/unit_names.md](design/unit_names.md)); news, cables and orders in the style of the time. Built and tested; the runs are in [testing_1_6.md](testing_1_6.md) |
 | **1.7** | New breakaways | Superior, Franklin, Lincoln and Chicago; federations that can split, and that choose what they are for |
 | **1.8** | The long game | Something to do after 1945: a contest over who is the Union's heir, the end of the war economy, late focuses. Built on the branch `dev/long-game`, moved here from 1.3 on 23 December 2026 |
 | **2.0** | The Caribbean | Puerto Rico, Cuba, Hispaniola and the Canal |
@@ -257,26 +257,26 @@ leaders, spirits, events and decisions, and no tree. The ideas for Hawaii are th
 description and change note when it ships. Still wanted: readers from Hawaii.
 
 **1.6, by region** ([design/regional_branches.md](design/regional_branches.md)). Twenty-three trees would have been slow to
-build, and many of these states are absorbed early. So 19 of them share four regional branches on the shared tree (New
-England, the Plains, the Mountain West and the Deep South), and four have trees of their own: Maryland, Florida,
-Connecticut and Kansas. All of it is built and none of it has been run in the game yet. Nebraska is the next candidate for
+build, and many of these states are absorbed early. So 18 of them share four regional branches on the shared tree (New
+England, the Plains, the Mountain West and the Deep South), and five have trees of their own: Maryland, Florida,
+Connecticut, Kansas and Arizona. All of it is built, and has been through six full games. Nebraska is the next candidate for
 a tree.
 
 **1.6, texts that read like papers of the 1930s.** New texts follow [writing_standard.md](writing_standard.md) from the start. Of the
 old ones, World News is rewritten first, then the events between governments and those about troops. Most focuses and spirits stay
 plain narration and are only trimmed where a closing line adds nothing.
 
-**1.6, the officers of 1936.** Find the people who really commanded the units and posts we start with, and give each a short, true
+**1.6, the officers of 1936.** Done for every state ([design/officers.md](design/officers.md)); the plan was: find the people who really commanded the units and posts we start with, and give each a short, true
 service note. The Guard's senior officer in each state comes first, then the commanders of regiments already in the mod, then Regular
 Army posts such as Chilkoot Barracks, whose commander we have not found. Try three or four states first, Alaska among them, and see how
 much turns up before doing all 48.
 
-- **Sources to try, none checked yet:** Clay's *US Army Order of Battle, 1919-1941*; the Army List and Directory near January 1936; the
+- **Sources first listed:** Clay's *US Army Order of Battle, 1919-1941*; the Army List and Directory near January 1936; the
   Official National Guard Register, state adjutant generals' reports and Guard yearbooks; the Official Army Register; Cullum's
   Register; local newspapers; the censuses of 1930 and 1940; unit rosters at the National Archives.
 - **Rules:** a sourced birth date, death date and post in 1936 for everyone, and no one we cannot confirm. They are written as soldiers: no
   invented politics or misdeeds. Officers follow their home states. Photographs only where the rights are clear.
-- **Unit names** (started: Connecticut and Alaska, and militia names everywhere; [unit_names.md](design/unit_names.md)). The same records name the
+- **Unit names** (done, except Idaho and Nevada; [unit_names.md](design/unit_names.md)). The same records name the
   regiments: give every state a list (`common/units/names_divisions`), each real name with a line of history, invented names last, and
   no Confederate units. Alaska's are ready in [its dossier](research/us/ALK.md): Chilkoot Barracks, the 297th Infantry, the Alaska
   Scouts, the Territorial Guard, and four invented Division Rifles.
