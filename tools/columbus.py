@@ -277,7 +277,7 @@ def build(c) -> None:
                "modifier = { add = 15 OR = { has_country_flag = dsa_agenda_survive has_country_flag = dsa_agenda_join_bloc } } "
                f"modifier = {{ add = 15 date > 1940.1.1 is_in_faction_with = {OHI} }} modifier = {{ add = 20 is_subject_of = {OHI} }} "
                f"modifier = {{ factor = 2 has_country_flag = {p}_threatened NOT = {{ has_country_flag = {p}_fears_{OHI} }} }} "
-               f"modifier = {{ factor = 0.6 has_country_flag = {p}_fears_{OHI} }} modifier = {{ factor = 2 has_stability < 0.3 }}",
+               f"modifier = {{ factor = 0.6 has_country_flag = {p}_fears_{OHI} }} modifier = {{ factor = 2 has_stability < 0.3 }} modifier = {{ factor = 0.3 has_country_flag = {p}_rejoined }}",
                log("admitted to the Columbus Union [ROOT.GetTag]"),
                f"every_owned_state = {{ limit = {{ is_core_of = ROOT }} add_core_of = {OHI} }}",
                by_consent(p, f"{OHI} = {{ annex_country = {{ target = ROOT transfer_troops = yes }} }}")],

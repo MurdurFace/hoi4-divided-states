@@ -926,6 +926,8 @@ class Content:
         history.build(self)
         import washington
         washington.build(self)
+        import federation_roads
+        federation_roads.build(self)      # after washington.py, whose Member States it copies for Columbus
         import installations
         installations.build(self)
         self.build_focus_trees()

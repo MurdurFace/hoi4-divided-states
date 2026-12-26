@@ -1,0 +1,292 @@
+add_namespace = dsa_road
+
+country_event = {
+	id = dsa_road.1
+	title = dsa_road.1.t
+	desc = dsa_road.1.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	trigger = { has_country_flag = dsa_federated is_subject = no NOT = { has_country_flag = dsa_columbus_restoration } }
+	option = {
+		name = dsa_road.1.a
+		trigger = { OR = { has_government = democratic has_government = neutrality } NOT = { has_country_flag = dsa_road_rejoin } OR = { country_exists = FED OHI = { exists = yes has_country_flag = dsa_columbus_restoration } } }
+		ai_chance = { base = 10 modifier = { factor = 3 is_historical_focus_on = yes OR = { has_country_flag = dsa_recognises_washington has_country_flag = dsa_recognises_columbus } } modifier = { factor = 3 is_historical_focus_on = yes OR = { has_country_flag = dsa_agenda_restore } } modifier = { factor = 0.5 is_historical_focus_on = yes OR = { has_country_flag = dsa_agenda_expand has_country_flag = dsa_agenda_build_bloc } } modifier = { factor = 1.5 is_historical_focus_on = yes has_country_flag = dsa_threatened } modifier = { factor = 0.3 is_historical_focus_on = yes NOT = { OR = { FED = { exists = yes has_country_flag = dsa_union_proclaimed } OHI = { exists = yes has_country_flag = dsa_columbus_proclaimed } } } } }
+		custom_effect_tooltip = dsa_tt_road_rejoin hidden_effect = { dsa_road_clear = yes set_country_flag = dsa_road_rejoin set_country_flag = dsa_road_chosen log = "DSA-LOG [GetDateText] road: [ROOT.GetTag] chooses rejoin" }
+	}
+	option = {
+		name = dsa_road.1.b
+		trigger = { NOT = { has_country_flag = dsa_road_union } NOT = { has_global_flag = dsa_third_union_proclaimed } }
+		ai_chance = { base = 8 modifier = { factor = 0 is_historical_focus_on = yes OR = { has_country_flag = dsa_recognises_washington has_country_flag = dsa_recognises_columbus } } modifier = { factor = 3 is_historical_focus_on = yes OR = { has_country_flag = dsa_agenda_expand has_country_flag = dsa_agenda_build_bloc } } modifier = { factor = 0.3 is_historical_focus_on = yes OR = { has_country_flag = dsa_agenda_survive } } }
+		custom_effect_tooltip = dsa_tt_road_union hidden_effect = { dsa_road_clear = yes set_country_flag = dsa_road_union set_country_flag = dsa_road_chosen log = "DSA-LOG [GetDateText] road: [ROOT.GetTag] chooses union" if = { limit = { has_country_flag = dsa_recognises_washington } clr_country_flag = dsa_recognises_washington dsa_fed_rejected = yes } clr_country_flag = dsa_recognises_columbus }
+	}
+	option = {
+		name = dsa_road.1.c
+		trigger = { NOT = { has_country_flag = dsa_road_separate } }
+		ai_chance = { base = 10 modifier = { factor = 0.3 is_historical_focus_on = yes OR = { has_country_flag = dsa_agenda_restore } } modifier = { factor = 2 is_historical_focus_on = yes OR = { has_country_flag = dsa_agenda_survive } } modifier = { factor = 1.5 is_historical_focus_on = yes has_country_flag = dsa_threatened } modifier = { factor = 2 is_historical_focus_on = yes NOT = { OR = { has_government = democratic has_government = neutrality } } } }
+		custom_effect_tooltip = dsa_tt_road_separate hidden_effect = { dsa_road_clear = yes set_country_flag = dsa_road_separate set_country_flag = dsa_road_chosen log = "DSA-LOG [GetDateText] road: [ROOT.GetTag] chooses separate" dsa_pacts_look_around = yes }
+	}
+	option = {
+		name = dsa_road.1.e
+		trigger = { is_ai = no NOT = { OR = { has_country_flag = dsa_road_rejoin has_country_flag = dsa_road_union has_country_flag = dsa_road_separate } } }
+		ai_chance = { base = 0 }
+		set_country_flag = { flag = dsa_road_asked value = 1 days = 365 }
+	}
+}
+
+country_event = {
+	id = dsa_road.2
+	title = dsa_road.2.t
+	desc = dsa_road.2.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_road.2.a
+		ai_chance = { base = 10 }
+		custom_effect_tooltip = dsa_tt_pact_customs hidden_effect = { event_target:dsa_pact_with = { clr_country_flag = dsa_offer_customs clr_country_flag = dsa_offer_rails clr_country_flag = dsa_offer_defense set_country_flag = { flag = dsa_offer_customs value = 1 days = 30 } country_event = { id = dsa_road.3 days = 3 } } log = "DSA-LOG [GetDateText] road: [ROOT.GetTag] offers a treaty (customs) to [dsa_pact_with.GetTag]" }
+	}
+	option = {
+		name = dsa_road.2.b
+		ai_chance = { base = 10 }
+		custom_effect_tooltip = dsa_tt_pact_rails hidden_effect = { event_target:dsa_pact_with = { clr_country_flag = dsa_offer_customs clr_country_flag = dsa_offer_rails clr_country_flag = dsa_offer_defense set_country_flag = { flag = dsa_offer_rails value = 1 days = 30 } country_event = { id = dsa_road.3 days = 3 } } log = "DSA-LOG [GetDateText] road: [ROOT.GetTag] offers a treaty (rails) to [dsa_pact_with.GetTag]" }
+	}
+	option = {
+		name = dsa_road.2.c
+		trigger = { is_subject = no event_target:dsa_pact_with = { is_subject = no } }
+		ai_chance = { base = 10 modifier = { factor = 2 has_country_flag = dsa_threatened } }
+		custom_effect_tooltip = dsa_tt_pact_defense hidden_effect = { event_target:dsa_pact_with = { clr_country_flag = dsa_offer_customs clr_country_flag = dsa_offer_rails clr_country_flag = dsa_offer_defense set_country_flag = { flag = dsa_offer_defense value = 1 days = 30 } country_event = { id = dsa_road.3 days = 3 } } log = "DSA-LOG [GetDateText] road: [ROOT.GetTag] offers a treaty (defense) to [dsa_pact_with.GetTag]" }
+	}
+}
+
+country_event = {
+	id = dsa_road.3
+	title = dsa_road.3.t
+	desc = dsa_road.3.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	trigger = { FROM = { exists = yes } NOT = { has_war_with = FROM } has_capitulated = no }
+	option = {
+		name = dsa_road.3.a
+		ai_chance = { base = 55 modifier = { factor = 2 has_country_flag = dsa_threatened } modifier = { factor = 0.5 dsa_ideology_differs_from_from = yes } modifier = { factor = 0.5 has_country_flag = dsa_agenda_expand } modifier = { factor = 1.5 has_opinion = { target = FROM value > 25 } } modifier = { factor = 0.4 has_opinion = { target = FROM value < -10 } } }
+		add_opinion_modifier = { target = FROM modifier = dsa_signed_treaty } FROM = { add_opinion_modifier = { target = ROOT modifier = dsa_signed_treaty } } custom_effect_tooltip = dsa_tt_sign_here hidden_effect = { if = { limit = { has_country_flag = dsa_offer_customs } add_to_array = { ROOT.dsa_pact_customs = FROM } add_to_array = { FROM.dsa_pact_customs = ROOT } log = "DSA-LOG [GetDateText] road: treaty (customs) signed by [FROM.GetTag] and [ROOT.GetTag]" } if = { limit = { has_country_flag = dsa_offer_rails } add_to_array = { ROOT.dsa_pact_rails = FROM } add_to_array = { FROM.dsa_pact_rails = ROOT } log = "DSA-LOG [GetDateText] road: treaty (rails) signed by [FROM.GetTag] and [ROOT.GetTag]" } if = { limit = { has_country_flag = dsa_offer_defense } add_to_array = { ROOT.dsa_pact_defense = FROM } add_to_array = { FROM.dsa_pact_defense = ROOT } log = "DSA-LOG [GetDateText] road: treaty (defense) signed by [FROM.GetTag] and [ROOT.GetTag]" diplomatic_relation = { country = FROM relation = non_aggression_pact active = yes } give_guarantee = FROM FROM = { give_guarantee = ROOT } } dsa_pacts_recount = yes FROM = { dsa_pacts_recount = yes if = { limit = { is_ai = no } country_event = { id = dsa_road.4 days = 1 } } } }
+	}
+	option = {
+		name = dsa_road.3.b
+		ai_chance = { base = 45 }
+		hidden_effect = { set_country_flag = { flag = dsa_pact_refused value = 1 days = 540 } FROM = { if = { limit = { is_ai = no } country_event = { id = dsa_road.5 days = 1 } } } log = "DSA-LOG [GetDateText] road: [ROOT.GetTag] declines a treaty with [FROM.GetTag]" }
+	}
+}
+
+country_event = {
+	id = dsa_road.4
+	title = dsa_road.4.t
+	desc = dsa_road.4.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = dsa_road.4.a
+		ai_chance = { base = 1 }
+	}
+}
+
+country_event = {
+	id = dsa_road.5
+	title = dsa_road.5.t
+	desc = dsa_road.5.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_road.5.a
+		ai_chance = { base = 1 }
+	}
+}
+
+country_event = {
+	id = dsa_road.6
+	title = dsa_road.6.t
+	desc = dsa_road.6.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	trigger = { FROM = { exists = yes is_subject = no } }
+	option = {
+		name = dsa_road.6.a
+		ai_chance = { base = 40 modifier = { factor = 2 tag = FED check_variable = { dsa_fed_legitimacy < 60 } } modifier = { factor = 0.5 tag = FED check_variable = { dsa_fed_legitimacy > 90 } } modifier = { factor = 2 tag = OHI check_variable = { dsa_col_legitimacy < 60 } } modifier = { factor = 0.5 tag = OHI check_variable = { dsa_col_legitimacy > 90 } } }
+		hidden_effect = { if = { limit = { FROM = { has_country_flag = dsa_term_guard } } FROM = { set_country_flag = dsa_granted_guard } } if = { limit = { FROM = { has_country_flag = dsa_term_courts } } FROM = { set_country_flag = dsa_granted_courts } } if = { limit = { FROM = { has_country_flag = dsa_term_mills } } FROM = { set_country_flag = dsa_granted_mills } } if = { limit = { FROM = { has_country_flag = dsa_term_voice } } FROM = { set_country_flag = dsa_granted_voice } } FROM = { country_event = { id = dsa_road.7 days = 3 } } log = "DSA-LOG [GetDateText] road: [ROOT.GetTag] accepts both terms of [FROM.GetTag]" }
+	}
+	option = {
+		name = dsa_road.6.b
+		trigger = { FROM = { has_country_flag = dsa_term_guard } }
+		ai_chance = { base = 12 }
+		hidden_effect = { FROM = { set_country_flag = dsa_granted_guard } FROM = { country_event = { id = dsa_road.7 days = 3 } } log = "DSA-LOG [GetDateText] road: [ROOT.GetTag] accepts one term of [FROM.GetTag]: guard" }
+	}
+	option = {
+		name = dsa_road.6.c
+		trigger = { FROM = { has_country_flag = dsa_term_courts } }
+		ai_chance = { base = 12 }
+		hidden_effect = { FROM = { set_country_flag = dsa_granted_courts } FROM = { country_event = { id = dsa_road.7 days = 3 } } log = "DSA-LOG [GetDateText] road: [ROOT.GetTag] accepts one term of [FROM.GetTag]: courts" }
+	}
+	option = {
+		name = dsa_road.6.e
+		trigger = { FROM = { has_country_flag = dsa_term_mills } }
+		ai_chance = { base = 12 }
+		hidden_effect = { FROM = { set_country_flag = dsa_granted_mills } FROM = { country_event = { id = dsa_road.7 days = 3 } } log = "DSA-LOG [GetDateText] road: [ROOT.GetTag] accepts one term of [FROM.GetTag]: mills" }
+	}
+	option = {
+		name = dsa_road.6.f
+		trigger = { FROM = { has_country_flag = dsa_term_voice } }
+		ai_chance = { base = 12 }
+		hidden_effect = { FROM = { set_country_flag = dsa_granted_voice } FROM = { country_event = { id = dsa_road.7 days = 3 } } log = "DSA-LOG [GetDateText] road: [ROOT.GetTag] accepts one term of [FROM.GetTag]: voice" }
+	}
+	option = {
+		name = dsa_road.6.h
+		ai_chance = { base = 15 }
+		hidden_effect = { FROM = { country_event = { id = dsa_road.8 days = 3 } } log = "DSA-LOG [GetDateText] road: [ROOT.GetTag] refuses the terms of [FROM.GetTag]" }
+	}
+}
+
+country_event = {
+	id = dsa_road.7
+	title = dsa_road.7.t
+	desc = dsa_road.7.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_road.7.a
+		trigger = { has_war = no is_subject = no FROM = { exists = yes } }
+		ai_chance = { base = 60 modifier = { factor = 3 OR = { AND = { has_country_flag = dsa_granted_guard has_country_flag = dsa_granted_courts } AND = { has_country_flag = dsa_granted_guard has_country_flag = dsa_granted_mills } AND = { has_country_flag = dsa_granted_guard has_country_flag = dsa_granted_voice } AND = { has_country_flag = dsa_granted_courts has_country_flag = dsa_granted_mills } AND = { has_country_flag = dsa_granted_courts has_country_flag = dsa_granted_voice } AND = { has_country_flag = dsa_granted_mills has_country_flag = dsa_granted_voice } } } modifier = { factor = 0.6 FROM = { has_war = yes } } }
+		custom_effect_tooltip = dsa_tt_enter_union hidden_effect = { dsa_enter_union_on_terms = yes }
+	}
+	option = {
+		name = dsa_road.7.b
+		ai_chance = { base = 40 }
+		hidden_effect = { clr_country_flag = dsa_granted_guard clr_country_flag = dsa_granted_courts clr_country_flag = dsa_granted_mills clr_country_flag = dsa_granted_voice log = "DSA-LOG [GetDateText] road: [ROOT.GetTag] will not enter on the terms offered" }
+	}
+}
+
+country_event = {
+	id = dsa_road.8
+	title = dsa_road.8.t
+	desc = dsa_road.8.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_road.8.a
+		ai_chance = { base = 1 }
+	}
+}
+
+country_event = {
+	id = dsa_road.9
+	title = dsa_road.9.t
+	desc = dsa_road.9.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_country_flag = dsa_rejoined is_subject = yes }
+	option = {
+		name = dsa_road.9.a
+		ai_chance = { base = 60 }
+		custom_effect_tooltip = dsa_tt_leave_union hidden_effect = { if = { limit = { is_subject_of = FED } FED = { end_puppet = ROOT } } if = { limit = { is_subject_of = OHI } OHI = { end_puppet = ROOT } } every_enemy_country = { limit = { OR = { has_war_with = FED has_war_with = OHI } } ROOT = { white_peace = { tag = PREV } } } if = { limit = { is_in_faction = yes is_faction_leader = no has_war = no } leave_faction = yes } dsa_terms_end = yes log = "DSA-LOG [GetDateText] road: [ROOT.GetTag] leaves the Union over its terms" }
+	}
+	option = {
+		name = dsa_road.9.b
+		ai_chance = { base = 40 }
+		add_stability = -0.03
+	}
+}
+
+country_event = {
+	id = dsa_road.10
+	title = dsa_road.10.t
+	desc = dsa_road.10.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = dsa_road.10.a
+		trigger = { FROM = { exists = yes has_capitulated = no } is_subject = no has_capitulated = no NOT = { dsa_in_dispute_war = yes } OR = { AND = { has_war = no FROM = { has_war = no } } AND = { has_war = yes NOT = { any_enemy_country = { NOT = { has_war_with = FROM } } } } } }
+		ai_chance = { base = 14 modifier = { factor = 2 has_country_flag = dsa_agenda_join_bloc } modifier = { factor = 1.6 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.3 has_country_flag = dsa_agenda_restore } modifier = { factor = 0.2 has_country_flag = dsa_agenda_expand } modifier = { factor = 1.5 has_opinion = { target = FROM value > 25 } } modifier = { factor = 0.4 has_opinion = { target = FROM value < 0 } } modifier = { factor = 1.5 has_stability < 0.4 } modifier = { factor = 2 has_country_flag = dsa_threatened NOT = { is_neighbor_of = FED } } modifier = { factor = 1.3 FROM = { has_country_flag = dsa_constitution_states } } }
+		log = "DSA-LOG [GetDateText] road: [ROOT.GetTag] enters the constitution of [FROM.GetTag]" if = { limit = { is_in_faction = yes NOT = { is_in_faction_with = FROM } } random_other_country = { limit = { is_faction_leader = yes is_in_faction_with = ROOT } add_opinion_modifier = { target = FROM modifier = dsa_courted_our_member } } } every_owned_state = { limit = { is_core_of = ROOT } add_core_of = FROM } dsa_remember_member = yes FROM = { dsa_federation_grows = yes } hidden_effect = { set_global_flag = { flag = dsa_hl_by_consent value = 1 days = 1 } } FROM = { annex_country = { target = ROOT transfer_troops = yes } } hidden_effect = { clr_global_flag = dsa_hl_by_consent }
+	}
+	option = {
+		name = dsa_road.10.b
+		ai_chance = { base = 40 }
+		hidden_effect = { set_country_flag = { flag = dsa_union_declined value = 1 days = 730 } FROM = { if = { limit = { is_ai = no } country_event = { id = dsa_road.11 days = 1 } } } log = "DSA-LOG [GetDateText] road: [ROOT.GetTag] declines the constitution of [FROM.GetTag]" }
+	}
+}
+
+country_event = {
+	id = dsa_road.11
+	title = dsa_road.11.t
+	desc = dsa_road.11.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_road.11.a
+		ai_chance = { base = 1 }
+	}
+}
+
+country_event = {
+	id = dsa_road.12
+	title = dsa_road.12.t
+	desc = dsa_road.12.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = dsa_road.12.a
+		ai_chance = { base = 1 }
+	}
+}
+
+country_event = {
+	id = dsa_road.13
+	title = dsa_road.13.t
+	desc = dsa_road.13.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_road.13.a
+		ai_chance = { base = 1 }
+		country_event = { id = dsa_road.1 days = 1 }
+	}
+}
+
+country_event = {
+	id = dsa_road.14
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_country_flag = dsa_third_union }
+	immediate = {
+		if = { limit = { country_exists = FED FED = { is_subject = no NOT = { is_in_faction_with = ROOT } NOT = { has_country_flag = dsa_answered_third_union }  } } if = { limit = { has_war = no FED = { has_war = no } } FED = { set_country_flag = dsa_answered_third_union country_event = { id = dsa_road.16 } } } else = { set_country_flag = dsa_must_ask_again } } if = { limit = { country_exists = OHI OHI = { is_subject = no NOT = { is_in_faction_with = ROOT } NOT = { has_country_flag = dsa_answered_third_union } has_country_flag = dsa_columbus_restoration } } if = { limit = { has_war = no OHI = { has_war = no } } OHI = { set_country_flag = dsa_answered_third_union country_event = { id = dsa_road.16 } } } else = { set_country_flag = dsa_must_ask_again } }
+		if = { limit = { has_country_flag = dsa_must_ask_again } clr_country_flag = dsa_must_ask_again country_event = { id = dsa_road.14 days = 30 } }
+	}
+}
+
+country_event = {
+	id = dsa_road.15
+	title = dsa_road.15.t
+	desc = dsa_road.15.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = dsa_road.15.a
+		ai_chance = { base = 1 }
+	}
+}
+
+country_event = {
+	id = dsa_road.16
+	title = dsa_road.16.t
+	desc = dsa_road.16.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { FROM = { exists = yes } }
+	option = {
+		name = dsa_road.16.a
+		ai_chance = { base = 15 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.5 } } modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio > 1.5 } } }
+		if = { limit = { is_faction_leader = yes } dismantle_faction = yes } else_if = { limit = { is_in_faction = yes } leave_faction = yes } if = { limit = { FROM = { is_faction_leader = yes } } FROM = { add_to_faction = ROOT } } else = { diplomatic_relation = { country = FROM relation = non_aggression_pact active = yes } } if = { limit = { tag = OHI } clr_country_flag = dsa_columbus_restoration } log = "DSA-LOG [GetDateText] road: [ROOT.GetTag] merges into the new Union"
+	}
+	option = {
+		name = dsa_road.16.b
+		ai_chance = { base = 45 }
+		create_wargoal = { type = topple_government target = FROM } FROM = { create_wargoal = { type = topple_government target = ROOT } } log = "DSA-LOG [GetDateText] road: [ROOT.GetTag] refuses the new Union"
+	}
+}

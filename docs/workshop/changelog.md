@@ -15,6 +15,9 @@ Not tested in a game yet.
 - A state that joined your federation by its own vote may ask to leave if you treat it badly: emergency rule, a government it never
   agreed to, a war nobody wants, a harsh draft, people jailed for asking for their rights, and more. You have half a year to put
   it right. Then you can restore its terms, let it go, refuse by law, or send the Guard and risk a rising.
+- A federation now chooses what it is for. Rejoin the Union on terms you write and keep playing your country. Lead a new Union with
+  its own constitution, and face the old ones. Or stay a separate nation, sign treaties with your neighbors and found a
+  confederation. Based on an idea from Luigi IV von Limingly. Thank you!
 
 ## 1.6.1 - where will you play?
 

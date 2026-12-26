@@ -50,7 +50,7 @@ def build(c) -> None:
         trig.append(f"{holds} = {{\n\tcustom_trigger_tooltip = {{\n\t\ttooltip = {tip}\n\t\tcount_triggers = {{ amount = {need} "
                     + " ".join(f"owns_state = {r}" for r in regions) + " }\n\t}\n}\n")
         c.loc.append(f' {tip}: "Owns at least §Y{need}§! of the §Y{len(regions)}§! regions of the {name}"')
-        own_regions.append(f"AND = {{ has_cosmetic_tag = {tag} FROM = {{ {inside} }} }}")
+        own_regions.append(f"AND = {{ OR = {{ has_cosmetic_tag = {tag} has_cosmetic_tag = {p.upper()}_UNION_{bid} }} FROM = {{ {inside} }} }}")
         free = (f"NOT = {{ has_country_flag = {p}_federated }} NOT = {{ has_country_flag = {p}_columbus_restoration }} "
                 f"NOT = {{ any_other_country = {{ has_cosmetic_tag = {tag} }} }}")
         dec, done = f"{p}_proclaim_{bid}", f"{p}_proclaim_now_{bid}"

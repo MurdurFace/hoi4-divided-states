@@ -61,7 +61,7 @@ ai_guard = 8                   # x3 for a fascist or communist government, never
 # federation's scope; `text` is the line the player sees, true once it is put right.
 [[split.wrong]]
 id = "unrest"
-trigger = "has_stability < 0.35"
+trigger = "has_stability < 0.35 NOT = { has_country_flag = dsa_constitution_states }"
 text = "Our stability is at least §Y35%§!"
 
 [[split.wrong]]
@@ -71,7 +71,7 @@ text = "We are at peace, or our war support is at least §Y30%§!"
 
 [[split.wrong]]
 id = "lost_dispute"
-trigger = "OR = { has_idea = dsa_dispute_lost_spirit has_idea = dsa_water_rights_lost_spirit }"
+trigger = "OR = { has_idea = dsa_dispute_lost_spirit has_idea = dsa_water_rights_lost_spirit } NOT = { has_country_flag = dsa_constitution_states }"
 text = "We have not lately §Ylost a dispute§! with a neighbor"
 
 [[split.wrong]]
@@ -88,6 +88,11 @@ text = "Nobody has lately been §Yjailed or driven out§! for asking for their r
 id = "unpaid_work"
 trigger = "has_country_flag = dsa_works_bill_coming"
 text = "No bill is open for §Yforced work§!"
+
+[[split.wrong]]
+id = "broken_faith"
+trigger = "has_country_flag = dsa_road_changed_lately"
+text = "We have not in the last year §Ychanged what our federation is for§!"
 
 # The name a league takes as one nation, by league (data/blocs.toml): name, adjective.
 [names]
@@ -107,3 +112,72 @@ ROCKY_MOUNTAIN = ["Rocky Mountain Federation", "Rocky Mountain"]
 DESERET = ["Commonwealth of Deseret", "Deseret"]
 PACIFIC = ["Pacific Federation", "Pacific"]
 COLUMBIA = ["Columbia Federation", "Columbian"]
+
+# What a federation is for (tools/federation_roads.py, docs/design/federation_directions.md): one of three roads.
+[roads]
+ask_days = 90                  # after the first member enters
+change_days = 730              # on a road before it can be changed, once
+change_cost = 100
+change_stability = 0.10
+broken_faith_days = 365        # how long the members count the change as bad treatment
+later_days = 365               # a player who leaves the question open is asked again after this
+
+[roads.weights]                # the AI's starting weights; the leanings are in the tool
+rejoin = 10
+union = 8
+separate = 10
+
+[roads.separate]
+offer_cost = 25
+offer_cooldown = 45
+envoy_days = 60                # one envoy is out at a time, for this long
+partners = 4                   # treaties a federation may ask for
+needed = 3                     # treaties that make a confederation
+found_cost = 75
+refused_days = 540
+answer = 55                    # the AI neighbor's weight for signing, against 45 for refusing
+giant_strength = 3.0           # partners fear a giant only from this ratio (others from settings.giant_strength)
+
+[roads.separate.effects]       # what one treaty of each kind gives both sides
+customs = { consumer_goods_factor = -0.04, trade_opinion_factor = 0.10 }
+rails = { production_speed_buildings_factor = 0.04, supply_node_range = 0.05 }
+defense = { army_core_defence_factor = 0.03 }
+
+[roads.rejoin]
+send_cost = 50
+again_days = 365
+voice_per_member = 2           # legitimacy for the Union, per member state
+voice_least = 6
+mills = 3                      # factories, one a year
+broken_below = 40              # legitimacy under which the Union cannot keep its word
+
+[roads.union]
+write_cost = 100
+write_days = 180
+invite_cost = 75
+invite_cooldown = 365
+invite_at_once = 3
+declined_days = 730
+answer = 14                    # an invited state's weight for entering, against 40 for refusing
+regions = 15
+members = 5
+proclaim_cost = 100
+
+# The name of the new Union, by the league it grew from.
+[union_names]
+NEW_ENGLAND = "Union of New England and the North"
+PORT = "Union of the Hudson"
+DELAWARE_VALLEY = "Union of the Middle States"
+CHESAPEAKE = "Union of the Chesapeake"
+OHIO_VALLEY = "Union of the Ohio Valley"
+GREAT_LAKES = "Union of the Great Lakes"
+COOPERATIVE = "Union of Cooperative States"
+MISSOURI_VALLEY = "Union of the Missouri"
+SOUTHEAST = "Union of the Southeastern States"
+SHARE_OUR_WEALTH = "Union of the Gulf States"
+OIL = "Union of the Red River"
+SOUTHWEST = "Union of the Southwest"
+ROCKY_MOUNTAIN = "Union of the Rocky Mountains"
+DESERET = "Union of the Great Basin"
+PACIFIC = "Union of the Pacific States"
+COLUMBIA = "Union of the Columbia"

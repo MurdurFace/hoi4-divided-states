@@ -1,6 +1,7 @@
 # What a federation is for (1.7)
 
-Status: **design, 26 December 2026. Nothing here is built.** The idea is Luigi IV von Limingly's, from a Steam comment on
+Status: **built on 26 December 2026** with the recommended choice in all five questions of section 8, in `tools/federation_roads.py`
+and `[roads]` of `data/federation.toml`. The idea is Luigi IV von Limingly's, from a Steam comment on
 25 December 2026: regional nations should be a stepping stone to something larger. To be credited in the 1.7 change notes.
 
 ## 1. The problem
@@ -43,25 +44,26 @@ it has proclaimed the Union, Columbus once it has proclaimed its own.
    - *Work for our mills:* one civilian factory a year for three years, paid for by the Union in consumer goods.
    - *A voice for each state:* every member state counts as a recognition, so the Union gains more legitimacy.
 2. **Send them.** The Union accepts both, accepts one, or refuses. A Union with little legitimacy accepts more readily, because
-   it needs the region more than the region needs it. After a refusal the terms can be sent again in a year.
+   it needs the region more than the region needs it. If it accepts only one, the federation decides whether that is enough. After a refusal the terms can be sent again in a year.
 3. **Enter as a Member State.** The federation becomes one, under the same status that Washington's Compact members can already
    take: it keeps its government, its focus tree and **its player**. Full admission stays a separate step that it may refuse.
 
-If the Union breaks a term, the federation may leave without a war. If its legitimacy collapses, the region is asked whether to
-stay, as Member States are now.
+The Union has broken its word if it has a fascist or communist government, if its legitimacy is under 40, or, where *our own courts* was
+agreed, if it rules by emergency order. The federation may then leave without a war.
 
-Columbus has no Member State status today. It would need the same one under another name, which is the largest piece of new work
-on this road.
+Columbus has the same status for this road (`autonomy_dsa_columbus_member`). An AI federation inside a Union on terms accepts full
+admission a third as readily as other states.
 
 ## 4. Lead a new Union
 
-For a federation that does not recognise either restoration, and has at least two members or eight regions.
+For any federation, until somebody else has proclaimed a new Union. A federation that recognises Washington or Columbus gives that
+up by choosing this road; the AI never does.
 
 1. **Write a constitution.** 100 political power and 180 days. The choice in it is strong states or a strong center: the first
    makes members less easily restless, the second gives more political power and factories.
 2. **Invite beyond the league.** Today only members of the league can enter. With a constitution, up to three neighbors in other
    leagues or in none can be invited once a year. Each decides for itself, and its league leader takes offense.
-3. **Proclaim it.** At fifteen regions and five member states, all by consent. The federation takes a new name, such as the Union of the
+3. **Proclaim it.** At fifteen regions, with five states that entered by consent. The federation takes a new name, such as the Union of the
    Great Lakes, and is counted as a restoration beside Washington and Columbus.
 4. **The other Unions answer.** The crisis that Washington and Columbus already send each other: merge, or refuse. A refusal gives both
    a war goal. The war that follows decides which of them is the Union.
@@ -74,16 +76,16 @@ state are the likely cause of the odd peaces in runs 0.10f and 0.10g.)
 
 For any federation. It gives up admitting more states and turns to its neighbors, including Canadian provinces and Mexico.
 
-1. **Offer a treaty** to one neighbor at a time, up to four in all, 25 political power each. Both sides choose one kind:
+1. **Offer a treaty** to one neighbor at a time, up to four in all, 25 political power each. The neighbors of a partner count too. The kind is one of three:
    - *Customs:* trade and a little less spent on consumer goods, for both.
-   - *Rivers and rails:* faster building and better supply near the shared border, for both.
+   - *Rivers and rails:* faster building and longer supply range, for both.
    - *Defense:* a guarantee each way, and non-aggression.
 2. **Found the confederation** with three treaties. It takes a name, and its countries get a small stability and war support bonus.
    It is a set of treaties, not a new army: a partner is not called into an attack that another partner began.
-3. **Stand together.** While it lasts, partners that fear a giant count each other's armies when the game asks whether they are
-   threatened ([federation.md](federation.md) section 4).
+3. **Stand together.** While it lasts, a partner fears a giant only if its army is three times as strong as the partner's own, and not one and a half
+   times ([federation.md](federation.md) section 4).
 
-The reward is safety and steadiness, not size. A partner that attacks another partner ends its treaties.
+The reward is safety and steadiness, not size. A treaty ends if its two sides go to war, and a partner that attacks another partner loses its treaty.
 
 ## 6. What the AI does
 
@@ -97,10 +99,15 @@ The reward is safety and steadiness, not size. A partner that attacks another pa
 | Fascist or communist government | never | x1 | x2 |
 
 The aim is that no road takes more than half of the federations over several runs. With the historical setting off, all three weigh
-the same.
+about the same.
 
 **Targets for the runs.** The map targets do not change (15 to 32 states left in 1945; nobody but the Union above a quarter). In most
 runs at least two different roads are taken, and a new Union is proclaimed in no more than one run in three.
+
+**First two full games (1.7a, 1.7b, 26 December 2026).** Fifteen choices, five for each road. Two federations entered the Union on terms
+and one of them left again; two confederations were founded; no new Union was proclaimed, because a constitution came late and any
+war stopped the invitations. Since then a state fighting the same enemies can be invited, an AI accepts terms it wrote itself more
+often, and a federation on a road seldom enters another. 25 states were left in 1945 in both, Washington held 22 and 24 percent.
 
 ## 7. Portrayal
 

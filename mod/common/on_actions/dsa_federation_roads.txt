@@ -1,0 +1,13 @@
+on_actions = {
+	on_monthly = {
+		effect = {
+			if = { limit = { check_variable = { dsa_pacts > 0 } } dsa_pacts_monthly = yes }
+			if = { limit = { dsa_is_state_nation = yes OR = { has_country_flag = dsa_federated has_country_flag = dsa_rejoined OR = { has_country_flag = dsa_road_rejoin has_country_flag = dsa_road_union has_country_flag = dsa_road_separate } } } dsa_roads_monthly = yes }
+		}
+	}
+	on_capitulation_immediate = {
+		effect = {
+			if = { limit = { dsa_third_union_war_lost = yes } if = { limit = { has_country_flag = dsa_third_union } random_enemy_country = { limit = { OR = { tag = FED AND = { tag = OHI has_country_flag = dsa_columbus_restoration } } } save_event_target_as = dsa_union_winner } } else = { random_enemy_country = { limit = { has_country_flag = dsa_third_union } save_event_target_as = dsa_union_winner } } every_owned_state = { limit = { is_core_of = ROOT } add_core_of = event_target:dsa_union_winner } event_target:dsa_union_winner = { log = "DSA-LOG [GetDateText] road: war of the Unions: [THIS.GetTag] annexed [ROOT.GetTag]" annex_country = { target = ROOT transfer_troops = yes } add_stability = 0.10 every_country = { limit = { dsa_is_state_nation = yes has_war_with = PREV } PREV = { white_peace = { tag = PREV } } } } }
+		}
+	}
+}

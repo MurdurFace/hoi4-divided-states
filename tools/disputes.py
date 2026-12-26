@@ -447,7 +447,7 @@ def build(c) -> None:
                 f"\t\tif = {{ limit = {{ check_variable = {{ var = {ground} value = held compare = equals }} }} add_to_variable = {{ var = {stalled} value = 7 }} }}\n"
                 f"\t\telse = {{ set_variable = {{ var = {ground} value = held }} set_variable = {{ var = {stalled} value = 0 }} }}\n"
                 f"\t\tif = {{ limit = {{ check_variable = {{ var = {stalled} value = {s['stalemate_days'] - 1} compare = greater_than }} "
-                f"NOT = {{ {p}_in_restorations_war = yes }} }}\n"
+                f"NOT = {{ {p}_in_restorations_war = yes }} NOT = {{ {p}_in_third_union_war = yes }} }}\n"
                 f"\t\t\tclr_country_flag = {marker} clr_country_flag = {clock}\n"
                 f"\t\t\t{log('stalemate ended the war of [ROOT.GetTag]')} {peace_all}\n\t\t}}\n\t}}\n}}\n")
     c.emit(f"common/scripted_effects/{p}_war_effects.txt", wars_eff)
@@ -466,7 +466,7 @@ def build(c) -> None:
            # Mexico vanished into Colorado in a dispute war and no rule logged anything, so the path is unknown.
            f"\ton_capitulation_immediate = {{\n\t\teffect = {{\n\t\t\tif = {{ limit = {{ {p}_is_state_nation = yes }} "
            f"{log('capitulation of [ROOT.GetTag] to [FROM.GetTag]')} }}\n"
-           f"\t\t\tif = {{ limit = {{ {p}_is_state_nation = yes NOT = {{ {p}_restorations_war_lost = yes }} "
+           f"\t\t\tif = {{ limit = {{ {p}_is_state_nation = yes NOT = {{ {p}_restorations_war_lost = yes }} NOT = {{ {p}_third_union_war_lost = yes }} "
            f"NOT = {{ {p}_in_dispute_war = yes }} any_country = {{ {p}_is_state_nation = yes has_war_with = ROOT }} "
            f"NOT = {{ any_country = {{ is_ai = no has_war_with = ROOT }} }} }} "
            f"{log('capitulated outside the disputes [ROOT.GetTag]')} "

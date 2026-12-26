@@ -34,6 +34,7 @@ def build(c) -> None:
     p, s, names = c.prefix, data["settings"], data["names"]
     blocs, nations = c.blocs["blocs"], c.blocs["nations"]
     states = {t: len(c.nations[t]["states"]) for t in nations if t in c.nations}
+    near = data["roads"]["separate"]["giant_strength"]   # for a state in a confederation (tools/federation_roads.py)
     convention, shadow = f"{p}_federal_convention_spirit", f"{p}_under_the_shadow_spirit"
     for idea in (convention, shadow):
         if idea not in c.known_ideas:
@@ -89,6 +90,7 @@ def build(c) -> None:
         fears.append(
             f"\tif = {{ limit = {{ NOT = {{ tag = {t} }} country_exists = {t} "
             f"{t} = {{ has_country_flag = {giant} strength_ratio = {{ tag = ROOT ratio > {s['giant_strength']} }} }} "
+            f"OR = {{ NOT = {{ has_idea = {p}_confederation_spirit }} {t} = {{ strength_ratio = {{ tag = ROOT ratio > {near} }} }} }} "
             f"NOT = {{ is_in_faction_with = {t} }}{consent} "
             f"OR = {{ is_neighbor_of = {t} any_neighbor_country = {{ {p}_is_state_nation = yes is_neighbor_of = {t} }} }} }}\n"
             f"\t\tset_country_flag = {{ flag = {p}_fears_{t} value = 1 days = 40 }} set_country_flag = {{ flag = {threatened} value = 1 days = 40 }}\n"
@@ -152,6 +154,8 @@ def build(c) -> None:
                             "modifier = { factor = 0.5 has_country_flag = dsa_agenda_restore } "
                             "modifier = { factor = 0.4 has_country_flag = dsa_agenda_build_bloc } "
                             "modifier = { factor = 0.2 has_country_flag = dsa_agenda_expand } "
+                            # A nation that has settled what it is for (tools/federation_roads.py) seldom gives itself up to another.
+                            f"modifier = {{ factor = 0.2 OR = {{ has_country_flag = {p}_road_rejoin has_country_flag = {p}_road_union has_country_flag = {p}_road_separate }} }} "
                             "modifier = { factor = 1.5 has_opinion = { target = FROM value > 25 } } "
                             "modifier = { factor = 0.3 has_opinion = { target = FROM value < 0 } } "
                             f"modifier = {{ factor = 0.3 OR = {{ {p}_tier_1 = yes {p}_tier_2 = yes }} }} "
@@ -256,7 +260,7 @@ def build(c) -> None:
     text = "\n".join([
         f"{cat} = {{",
         f"\t{propose} = {{", "\t\ticon = generic_form_nation", f"\t\tvisible = {{ {leads} date > {s['federate_from']} }}",
-        f"\t\tavailable = {{ {p}_may_lead_a_federation = yes any_country = {{ {ripe} }} }}", f"\t\tcost = {s['propose_cost']}", "\t\tfire_only_once = no",
+        f"\t\tavailable = {{ NOT = {{ has_country_flag = {p}_road_separate }} {p}_may_lead_a_federation = yes any_country = {{ {ripe} }} }}", f"\t\tcost = {s['propose_cost']}", "\t\tfire_only_once = no",
         f"\t\tdays_re_enable = {s['propose_cooldown']}", "\t\tcomplete_effect = {",
         f"\t\t\t{log('federation proposed by [ROOT.GetTag]')}",
         f"\t\t\tevery_country = {{ limit = {{ {ripe} }} set_country_flag = {{ flag = {asked} value = 1 days = {s['propose_cooldown'] - 10} }} "

@@ -176,8 +176,8 @@ def build(c) -> None:
     cat = f"{p}_federation_category"
     c.emit(f"common/decisions/categories/{p}_federation.txt",
            f"{cat} = {{\n\ticon = GFX_decision_category_generic_political_actions\n\tallowed = {{ {p}_is_state_nation = yes }}\n"
-           f"\tvisible = {{ has_country_flag = {restless} }}\n}}\n")
-    c.loc += [f' {cat}: "Our Federation"', f' {cat}_desc: "The states that entered our nation by their own vote remember the terms."']
+           f"\tvisible = {{ OR = {{ has_country_flag = {restless} has_country_flag = {p}_federated has_country_flag = {p}_rejoined }} }}\n}}\n")
+    c.loc += [f' {cat}: "Our Federation"', f' {cat}_desc: "[ROOT.GetDsaRoad]"']
     text = "\n".join([
         f"{cat} = {{",
         f"\t{mission} = {{", "\t\ticon = generic_political_discourse", "\t\tallowed = { always = yes }", "\t\tactivation = { always = no }",

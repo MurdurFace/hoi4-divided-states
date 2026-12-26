@@ -351,7 +351,7 @@ def build(c, union_states: list[int]) -> None:
                      # Fear of another giant brings a state in; fear of Washington itself does not.
                      f"modifier = {{ factor = 2 has_country_flag = {p}_threatened NOT = {{ has_country_flag = {p}_fears_{FED} }} }} "
                      f"modifier = {{ factor = 0.6 has_country_flag = {p}_fears_{FED} }} "
-                     "modifier = { factor = 2 has_stability < 0.3 } }",
+                     "modifier = { factor = 2 has_stability < 0.3 } modifier = { factor = 0.3 has_country_flag = dsa_rejoined } }",
                      f'\t\tlog = "DSA-LOG [GetDateText] admitted to the Union [ROOT.GetTag]"',
                      f"\t\tevery_owned_state = {{ limit = {{ is_core_of = ROOT }} add_core_of = {FED} }}",
                      "\t\t" + by_consent(p, f"{FED} = {{ annex_country = {{ target = ROOT transfer_troops = yes }} }}"), "\t}",
