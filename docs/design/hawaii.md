@@ -1,9 +1,9 @@
 # Hawaii: land, famine and a lost kingdom
 
 Status: **the plan for release 1.5, as of 22 December 2026; nothing here is built.** Most of its ideas came from
-**the_metal_waffle**, a player who lives in Hawaii: the famine, Oahu against the outer islands, the garrison's short
+**TheMetalWaffle**, a player who lives in Hawaii: the famine, Oahu against the outer islands, the garrison's short
 window, the interests modelled on Bulgaria, the Crown's two roads, the confederation, the lessons of the pā, and land as
-the theme. "The same player" below is the_metal_waffle. Facts are from [docs/research/us/HAW.md](../research/us/HAW.md),
+the theme. "The same player" below is TheMetalWaffle. Facts are from [docs/research/us/HAW.md](../research/us/HAW.md),
 by section. It joins that dossier's own proposals (its section 10).
 
 **In short.** Hawaii cannot feed itself, because of who owns the land and what they grow on it. Every government so far

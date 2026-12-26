@@ -140,7 +140,7 @@ states and Mexico's civil war of 1936.
 
 ## Thanks
 
-- **the_metal_waffle**, for most of the ideas behind Hawaii ([docs/design/hawaii.md](docs/design/hawaii.md)): the famine, the
+- **TheMetalWaffle**, for most of the ideas behind Hawaii ([docs/design/hawaii.md](docs/design/hawaii.md)): the famine, the
   five interests, the garrison's short window, the restored kingdom and its Pacific confederation, and land reform as the theme.
 
 ## Contributing and licence

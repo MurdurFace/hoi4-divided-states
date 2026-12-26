@@ -3,7 +3,7 @@
 Status: **first version built, untested in game.** Built for 1.5 from the plan in [hawaii.md](hawaii.md) (its newest version is on
 the branch `claude/hawaii-confederation`). Sources: [HAW.md](../research/us/HAW.md) and
 [HAW_land.md](../research/us/HAW_land.md), cited as [HAW n] and [land n]. Rules: [standards.md](../standards.md),
-[lore.md](../lore.md). Most of the ideas are the_metal_waffle's.
+[lore.md](../lore.md). Most of the ideas are TheMetalWaffle's.
 
 | What | Where |
 | --- | --- |
