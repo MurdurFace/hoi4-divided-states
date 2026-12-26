@@ -14,6 +14,7 @@ from __future__ import annotations
 import re
 import tomllib
 
+import unit_names
 from common import DATA, IDEOLOGIES
 
 PROVINCE = "autonomy_dsa_province"
@@ -85,11 +86,13 @@ def flag_pixel(spec: dict, aspect: float):
     return pixel
 
 
-def militia(n: dict) -> str:
+def militia(n: dict, names_group: str = "") -> str:
+    """A province's order of battle. Its infantry templates name later divisions from `names_group` (data/unit_names.toml)."""
     out = []
     for name in dict.fromkeys(t for _, _, t in n["militia"]):
         body = "".join(f"\t\t{kind} = {{ x = {x} y = {y} }}\n" for kind, x, y in TEMPLATES[name])
-        out.append(f'division_template = {{\n\tname = "{name}"\n\tregiments = {{\n{body}\t}}\n}}\n\n')
+        group = f"\tdivision_names_group = {names_group}\n" if names_group and TEMPLATES[name][0][0] == "infantry" else ""
+        out.append(f'division_template = {{\n\tname = "{name}"\n{group}\tregiments = {{\n{body}\t}}\n}}\n\n')
     out.append("units = {\n")
     for name, place, template in n["militia"]:
         out.append(f'\tdivision = {{\n\t\tname = "{name}"\n\t\tlocation = {place}\n\t\tdivision_template = "{template}"\n'
@@ -116,7 +119,8 @@ def federal_militia(text: str, keep: int, home: int, where: str) -> str:
     return "".join(out) + text[i:]
 
 
-def build(game, emit, prefix: str, state_text: dict, pending_states: dict, flag_art, name_list_body, content) -> None:
+def build(game, emit, prefix: str, state_text: dict, pending_states: dict, flag_art, name_list_body, content,
+          unit_data: dict) -> None:
     table = load()
     nations, ottawa = table["nations"], table["ottawa"]
     vanilla = set((DATA / "vanilla_tags.txt").read_text(encoding="utf-8").split())
@@ -142,7 +146,7 @@ def build(game, emit, prefix: str, state_text: dict, pending_states: dict, flag_
             r, g, b = n["color"]
             emit(f"common/countries/{file}.txt", f'graphical_culture = {n["graphical_culture"]}\n'
                  f'graphical_culture_2d = {n["graphical_culture_2d"]}\n\ncolor = rgb {{ {r} {g} {b} }}\n')
-        emit(f"history/units/{tag}_1936.txt", militia(n))
+        emit(f"history/units/{tag}_1936.txt", militia(n, unit_names.infantry_group(unit_data, tag)))
         emit(f"history/countries/{tag} - {file}.txt", (
             f"capital = {n['capital']}\n\n" + (f'oob = "{tag}_1936"\n\n' if n["militia"] else "")
             + (f"add_ideas = {{ {' '.join(content.start_ideas[tag])} }}\n\n" if content.start_ideas.get(tag) else "")
