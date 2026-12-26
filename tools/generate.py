@@ -273,6 +273,7 @@ def main() -> None:
         f'name="{settings["mod_name"]}"\n'
         'picture="thumbnail.png"\n'
         f'supported_version="{settings["supported_game_version"]}"\n'
+        + ("dependencies={\n" + "".join(f'\t"{m}"\n' for m in settings["load_after"]) + "}\n" if settings.get("load_after") else "")
         + (f'remote_file_id="{workshop_id}"\n' if workshop_id else "")
     ))
     thumb = ROOT / "assets" / "thumbnail.png"

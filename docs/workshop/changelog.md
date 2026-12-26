@@ -20,6 +20,7 @@ Finish a game you have running before you update. Division names only show in a 
 - New divisions carry the names of real regiments in nearly every state and all ten Canadian provinces, each with a line of its history. Every state's militia has a proper name too: 1st Connecticut Militia.
 - Courting a movement now brings something of its own for 90 days: factory output from the unions, faster building from business, recruits from Civil Rights. The Veterans' Leagues and the Far Right cost stability.
 - News, cables and orders now read more like papers of the 1930s.
+- Map Immersion Overhaul no longer crashes the game with this mod, in any load order.
 - The Workshop thumbnail now shows the game's own map.
 
 ## 1.5.0 - the islands and the north

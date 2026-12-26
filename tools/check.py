@@ -275,6 +275,8 @@ def check_remnant() -> None:
 def main() -> None:
     if not (MOD / "descriptor.mod").exists():
         err("mod/descriptor.mod is missing - run tools/generate.py")
+    elif 'dependencies={\n\t"Map Immersion Overhaul"' not in (MOD / "descriptor.mod").read_text(encoding="utf-8"):
+        err("mod/descriptor.mod does not name Map Immersion Overhaul: loaded after us, that mod crashes the game (docs/modding_notes.md)")
     check_braces()
     check_flags()
     check_politics()

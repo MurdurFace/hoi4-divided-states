@@ -71,3 +71,22 @@ a militia refitted as a Guard regiment kept its number and took a name from the 
 and New York's later divisions had no list, being built from the regular Army's template. Both are changed in the generator. A game to February
 1941 confirmed it: militia keep their names, and New York's thirteen new divisions there use the list. A few numbers still come twice
 (two 8th Connecticut Infantry). When a state joins another, its units take names from the new state's list under their old numbers.
+
+## With other mods
+
+Tested on 26 December 2026 with short games, the mods loaded side by side as the launcher does it. "Declared" means that our
+`descriptor.mod` names Map Immersion Overhaul under `dependencies`.
+
+| Mods, in the order listed | Not declared | Declared |
+| --- | --- | --- |
+| Ours, then Map Immersion Overhaul | Crash before the first day | Played to 1937 |
+| Map Immersion Overhaul, then ours | Played to 1937 | Played to 1937 |
+| FPS Map, Modifier Icons, Extended Projects, Large Combat View, Map Immersion, then ours | Crash on the first day, twice | Played to 1937 |
+| The same with Majors Tank Blueprints, and Map Immersion last | Not tried | Played to October 1937 |
+| The first four, then ours | Played to 1937 | Played to 1937 |
+| Ours alone | (every other test) | Played to 1937 |
+
+So it is declared. Map Immersion's `map/buildings.txt` has none of our 168 added states, and is the only file it shares with us. The
+other five share none. With ours loaded after it, its connected lines of bunkers go back to the base game's places. We do not know why the third order
+crashed when ours was last. The map has not been looked at on screen in these games, and the launcher's own handling of the line is untested.
+Kaiserreich and KaiserreduX replace whole folders and would remove about 1,260 of our files; they are not supported.
