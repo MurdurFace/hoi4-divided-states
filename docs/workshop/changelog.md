@@ -20,7 +20,7 @@ Finish a game you have running before you update.
   side always decides.
 - Courting a movement now brings something of its own for 90 days, in every state: factory output from the unions, faster building from
   business, recruits from Civil Rights. The Veterans' Leagues and the Far Right cost stability.
-- New divisions in Alaska and the six New England states take the names of real regiments, each with a line of history. Every state's militia now has a
+- New divisions in Alaska and eleven northeastern states, from Maine to Maryland, take the names of real regiments, each with a line of history. Every state's militia now has a
   proper name: 1st Connecticut Militia.
 - The Workshop thumbnail now shows the game's own map.
 
