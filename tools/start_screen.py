@@ -18,7 +18,43 @@ HIDDEN, BUTTON, GAP = 8, 149, 14
 TOP, DESC = 7, 330   # what the screen has room for: large flags beside the "other countries" entry, and characters
 
 
-def window(gui: str) -> str:
+# The screen before it, where one of the two starts is chosen. The game calls them scenarios and prints the date on each card, but
+# ours are two lists of countries in the same world on the same day (confusing, seen in the game, 26 December 2026). So the dates
+# are moved out of sight, a label is laid over each card, and the title, the heading and the button say what is chosen.
+def choice(prefix: str) -> list[tuple[str, str]]:
+    label = """		containerWindowType = {{
+			name = "{prefix}_start_{n}"
+			position = {{ x = {x} y = 202 }}
+			size = {{ width = 185 height = 20 }}
+			instantTextBoxType = {{
+				name = "label"
+				position = {{ x = 0 y = 0 }}
+				font = "hoi_20b"
+				text = "{prefix}_start_{n}"
+				maxWidth = 185
+				maxHeight = 20
+				fixedsize = yes
+				format = centre
+				alwaystransparent = yes
+			}}
+		}}
+"""
+    history = """		instantTextBoxType = {
+			name = "history_title"
+			position = { x = 110 y = 274 }"""
+    return [
+        ("""			name = "date"
+			position = { x = 22 y = 147 }""", """			name = "date"
+			position = { x = 100000 y = 100000 }"""),
+        ('\t\t\ttext = "FE_SELECT_SCENARIO"', f'\t\t\ttext = "{prefix}_start_title"'),
+        ('\t\t\tbuttonText = "FE_SELECT_SCENARIO"', '\t\t\tbuttonText = "FE_SELECT_COUNTRY"'),
+        ('"FE_CHANGE_SCENARIO"', f'"{prefix}_start_change"'),
+        ('"BM_HISTORY_TITLE"', f'"{prefix}_start_heading"'),
+        (history, "".join(label.format(prefix=prefix, n=n, x=x) for n, x in ((1, 65), (2, 325))) + history),
+    ]
+
+
+def window(gui: str, prefix: str) -> str:
     """The game's frontendgamesetupview.gui with that strip made long enough for every button, and moved so that ours are in
     the middle of the window. A copy of the whole file: the game cannot take one element."""
     with open(DATA / "start_screen.toml", "rb") as f:
@@ -26,6 +62,11 @@ def window(gui: str) -> str:
     if gui.count(STRIP) != 1:
         raise SystemExit("Start screen: the game's frontendgamesetupview.gui has changed. Look at its \"filters\" strip again, "
                          "and at STRIP in tools/start_screen.py")
+    for old, new in choice(prefix):
+        if gui.count(old) != 1:
+            raise SystemExit(f"Start screen: the game's frontendgamesetupview.gui has changed. Look at choice() in "
+                             f"tools/start_screen.py for {old.strip()!r}")
+        gui = gui.replace(old, new)
     step = BUTTON + GAP
     middle = 22 + 1181 // 2
     left = middle - (ours * step - GAP) // 2 - HIDDEN * step
@@ -33,28 +74,34 @@ def window(gui: str) -> str:
     return gui.replace(STRIP, new)
 
 
-def majors(bookmark: str, tags: list[str], label: str) -> str:
-    """The game's own entries for these countries, every version of each, so that the text, spirits and focuses follow the
-    player's expansions. Made small flags, as our row of large ones is full."""
+END = "\n\t\teffect = {\n\t\t\trandomize_weather = 22345\n\t\t}\n\t}\n"
+
+
+def vanilla(bookmark: str) -> dict[str, list[str]]:
+    """The game's own entries by country, every version of each: the text, spirits and focuses then follow the player's
+    expansions. Without their `minor` line, as which flags are large is ours to say."""
     bookmark = re.sub(r"#[^\n]*", "", bookmark.replace("\r", ""))
-    out = []
-    for tag in tags:
-        found = list(re.finditer(rf'^\t\t"?{tag}"?\s*=\s*\{{', bookmark, re.M))
-        if not found:
-            raise SystemExit(f"Start screen: the game's the_gathering_storm.txt has no entry for {tag}")
-        for m in found:
-            end, depth = m.end(), 1
-            while depth:
-                depth += {"{": 1, "}": -1}.get(bookmark[end], 0)
-                end += 1
-            body = re.sub(r"\n\s*\n", "\n", bookmark[m.end():end - 1]).rstrip()
-            if re.search(r"^\t{3}(minor|label)\b", body, re.M):
-                raise SystemExit(f"Start screen: the game's entry for {tag} has changed. Look at majors() in tools/start_screen.py")
-            out.append(f'\t\t"{tag}" = {{\n\t\t\tminor = yes\n\t\t\tlabel = {{ {label} }}{body}\n\t\t}}\n')
-    return "".join(out)
+    out: dict[str, list[str]] = {}
+    for m in re.finditer(r'^\t\t"?([A-Z]{3})"?\s*=\s*\{', bookmark, re.M):
+        end, depth = m.end(), 1
+        while depth:
+            depth += {"{": 1, "}": -1}.get(bookmark[end], 0)
+            end += 1
+        body = re.sub(r"^\s*minor\s*=\s*yes[ \t]*\n", "", bookmark[m.end():end - 1], flags=re.M)
+        if re.search(r"\b(minor|label)\b", body):
+            raise SystemExit(f"Start screen: the game's entry for {m[1]} has changed. Look at vanilla() in tools/start_screen.py")
+        out.setdefault(m[1], []).append(re.sub(r"\n\s*\n", "\n", body).strip("\n").rstrip())
+    return out
 
 
-def build(files: dict[str, str], prefix: str, mod_name: str, bookmark: str) -> tuple[str, list[str]]:
+def world_entry(game: dict[str, list[str]], tag: str, labels: list[str], large: bool) -> str:
+    if tag not in game:
+        raise SystemExit(f"Start screen: the game's the_gathering_storm.txt has no entry for {tag}")
+    head = ("" if large else "\t\t\tminor = yes\n") + f"\t\t\tlabel = {{ {' '.join(labels)} }}\n"
+    return "".join(f'\t\t"{tag}" = {{\n{head}{body}\n\t\t}}\n' for body in game[tag])
+
+
+def build(files: dict[str, str], prefix: str, bookmark: str) -> tuple[str, list[str]]:
     """(the bookmark file, its localisation lines). `files` holds the pending script files by their path in the mod, `bookmark`
     is the game's own list for 1936."""
     with open(DATA / "start_screen.toml", "rb") as f:
@@ -99,6 +146,7 @@ def build(files: dict[str, str], prefix: str, mod_name: str, bookmark: str) -> t
     rest = [entry(c) for c in countries if not c.get("top")]
     if problems:
         raise SystemExit("Start screen problems (data/start_screen.toml):\n  " + "\n  ".join(problems))
+    game, world = vanilla(bookmark), data["world"]
     first = next(c["tag"] for c in countries if c.get("top"))
     order = " ".join(f"{prefix}_region_{r}" for r in regions)
     text = (
@@ -109,14 +157,43 @@ def build(files: dict[str, str], prefix: str, mod_name: str, bookmark: str) -> t
         f"\t\tfilters = {{ label }}\n\t\tlabel_order = {{ {order} }}\n\t\tsort_unplayed_first = no\n\n"
         + "".join(top)
         + f'\t\t"---" = {{\n\t\t\thistory = "{key}_BOOKMARK_OTHER_DESC"\n\t\t}}\n\n'
-        + majors(bookmark, data["majors"]["tags"], f"{prefix}_region_{data['majors']['region']}")
+        + "".join(world_entry(game, t, [f"{prefix}_region_{data['majors']['region']}"], False) for t in data["majors"]["tags"])
         + "".join(rest)
-        + "\n\t\teffect = {\n\t\t\trandomize_weather = 22345\n\t\t}\n\t}\n}\n"
+        + END
     )
-    loc += [f' {key}_BOOKMARK_NAME: "{mod_name}"',
-            f' {key}_BOOKMARK_DESC: "The Depression broke the Union. In 1936 every state is a nation of its own."',
+
+    # The second start.
+    groups = world["regions"]
+    of = {t: [r for r, tags in groups.items() if t in tags] for t in game}
+    for t in data["majors"]["tags"]:
+        of[t] = [data["majors"]["region"]]
+    lost = [t for t in game if not of[t] and t not in world["without"]]
+    odd = sorted({t for tags in groups.values() for t in tags} - set(game))
+    if lost or odd or len(groups) != len(regions) or set(groups) != set(world["names"]) or len(world["top"]) > TOP:
+        raise SystemExit(f"Start screen, the second start: in no region {lost}; not in the game's list {odd}; it needs "
+                         f"{len(regions)} regions, each with a name, and at most {TOP} large flags")
+    labels = {t: [f"{prefix}_region_{r}" for r in rs] for t, rs in of.items()}
+    small = [t for tags in groups.values() for t in tags if t not in world["top"]]
+    text += (
+        f'\tbookmark = {{\n\t\tname = "{key}_WORLD_NAME"\n\t\tdesc = "{key}_WORLD_DESC"\n'
+        '\t\tdate = 1936.1.1.12\n\t\tpicture = "GFX_select_date_1939"\n\t\tdefault = no\n'
+        f'\t\tdefault_country = "{world["top"][0]}"\n'
+        f"\t\tfilters = {{ label }}\n\t\tlabel_order = {{ {' '.join(f'{prefix}_region_{r}' for r in groups)} }}\n"
+        "\t\tsort_unplayed_first = no\n\n"
+        + "".join(world_entry(game, t, labels[t], True) for t in world["top"])
+        + f'\t\t"---" = {{\n\t\t\thistory = "{key}_WORLD_OTHER_DESC"\n\t\t}}\n\n'
+        + "".join(world_entry(game, t, labels[t], False) for t in small)
+        + END + "}\n"
+    )
+    loc += [f' {key}_WORLD_NAME: "{world["name"]}"', f' {key}_WORLD_DESC: "{world["desc"]}"',
+            f' {key}_WORLD_OTHER_DESC: "{world["other"]}"']
+    start = data["start"]
+    loc += [f' {prefix}_start_title: "{start["title"]}"', f' {prefix}_start_heading: "{start["heading"]}"',
+            f' {prefix}_start_change: "{start["change"]}"',
+            f' {prefix}_start_1: "{start["name"]}"', f' {prefix}_start_2: "{world["name"]}"',
+            f' {key}_BOOKMARK_NAME: "{start["name"]}"', f' {key}_BOOKMARK_DESC: "{start["desc"]}"',
             f' {key}_BOOKMARK_OTHER_DESC: "Every other state is playable too, and so is the rest of the world. Pick any country on the map."']
-    for r, name in regions.items():
+    for r, name in {**regions, **world["names"]}.items():
         loc += [f' {prefix}_region_{r}: "{name}"', f' {prefix}_region_{r}_tt: "'
                 + ("Show the major powers of the rest of the world." if r == data["majors"]["region"]
                    else f"Show the countries of this region: {name}.") + '"']
