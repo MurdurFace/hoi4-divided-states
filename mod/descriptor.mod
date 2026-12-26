@@ -7,4 +7,7 @@ tags={
 name="Divided States"
 picture="thumbnail.png"
 supported_version="1.20.*"
+dependencies={
+	"Map Immersion Overhaul"
+}
 remote_file_id="3860129801"

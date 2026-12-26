@@ -176,6 +176,11 @@ with nothing in the log. We met it when a new state in Alaska reached the northe
 **A wrong start can crash the game.** Seen on the first day: a fleet without ships, and a dockyard in a state whose only shore is a lake. The
 coastal column in `map/definition.csv` tells you which provinces count.
 
+**Two mods with the same map file.** The game takes one mod's `map/buildings.txt` whole. If it lacks the states another mod added, the game
+crashes before the first day. Script cannot help: map files are read before any script runs, and script cannot see which mods are loaded.
+A line in `descriptor.mod` can: `dependencies={ "Exact Name Of The Other Mod" }` makes yours load after it, whatever order the player
+sets, and we saw no harm when the other mod was missing. With several mods loaded, being last in the list was not enough. Seen.
+
 ## 5. Text and pictures
 
 **`GetNameDef` and `GetNameDefCap`** give a country's name with "the" where it belongs, and with a capital to open a sentence. `GetName`
