@@ -253,7 +253,7 @@ from the plan in [design/hawaii.md](design/hawaii.md)): a famine from the first 
 garrison, statehood supporters, royalists and unions. A powerful, angry one can start a civil war, the outer islands can leave
 together, and a restored kingdom has two roads, one of which takes up the confederation of 1887. Land reform is its theme. The map
 state is split into four. **Alaska** ([design/ALK_tree.md](design/ALK_tree.md)) has a tree of 54 focuses. **Guam and Samoa** have
-leaders, spirits, events and decisions, and no tree. The ideas for Hawaii are the_metal_waffle's, to be credited in the Workshop
+leaders, spirits, events and decisions, and no tree. The ideas for Hawaii are TheMetalWaffle's, to be credited in the Workshop
 description and change note when it ships. Still wanted: readers from Hawaii.
 
 **1.6, by region** ([design/regional_branches.md](design/regional_branches.md)). Twenty-three trees would have been slow to

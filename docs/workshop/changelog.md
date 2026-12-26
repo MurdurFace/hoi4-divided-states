@@ -27,7 +27,7 @@ Finish a game you have running before you update. Division names only show in a 
 
 Finish a game you have running before you update.
 
-Most of the ideas for Hawaii came from the_metal_waffle. Thank you.
+Most of the ideas for Hawaii came from TheMetalWaffle. Thank you.
 
 - Hawaii has a focus tree, and a problem: it grows a third of its food and the ships have stopped. You have about a year in store.
 - Five interests want the islands: the sugar companies, the garrison, the statehood supporters, the royalists and the unions. You choose which one governs. A powerful one that loses its trust in you warns you, and then it rises.
