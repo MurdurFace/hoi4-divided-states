@@ -2,26 +2,24 @@
 
 Paste the newest entry into the Workshop change notes box when uploading.
 
-## 1.6.0 - the other half of the map (draft)
+## 1.6.0 - the other half of the map
 
-Finish a game you have running before you update.
+Finish a game you have running before you update. Division names only show in a new game.
 
 - The 23 states that had no focuses of their own now have some.
-- Maryland, Florida, Connecticut, Kansas and Arizona have trees of their own, with new spirits, events and leaders.
+- Maryland, Florida, Connecticut, Kansas and Arizona have focus trees of their own, with new spirits, events and leaders.
   - Maryland has steel, bombers and two arsenals, and its only way to the sea runs past Virginia.
   - Florida has the Navy's flight school, three cities that want the same money, and a treaty to offer Cuba.
-  - Connecticut makes the continent's guns and submarines, and sits between New York and New England.
-  - Kansas is solvent. Its western counties are blowing away.
-  - Arizona has copper, oranges and a two-ferry navy, and can share the Colorado River or go to war for all of it.
-- The other 18 share four regional branches: New England with Delaware, the Plains, the Mountain West with Oregon, and the
-  Deep South. Each has two choices that cannot both be taken, and focuses for each state by name.
-- In the Deep South, keeping the voting rolls closed is playable and is a loss on every line.
-- States can offer treaties to Virginia, Delaware, Cuba, Alabama, Massachusetts, New York, Colorado and Missouri. The other
-  side always decides.
-- Courting a movement now brings something of its own for 90 days, in every state: factory output from the unions, faster building from
-  business, recruits from Civil Rights. The Veterans' Leagues and the Far Right cost stability.
-- New divisions in Alaska and every state on the Atlantic, from Maine to Florida, take the names of real regiments, each with a line of history. Every state's militia now has a
-  proper name: 1st Connecticut Militia.
+  - Connecticut makes guns, engines and submarines, and sits between New York and New England.
+  - Kansas has money in the treasury, and its western counties are blowing away.
+  - Arizona has copper and a navy of two ferryboats. It can share the Colorado River, or go to war for all of it.
+- The other 18 share four regional branches: New England with Delaware, the Plains, the Mountain West with Oregon, and the Deep South. Each has two choices that cannot both be taken, and focuses for each state by name.
+- In the Deep South, keeping the voting rolls closed is playable, and it costs you on every line.
+- States can offer treaties to Virginia, Delaware, Cuba, Alabama, Massachusetts, New York, Colorado and Missouri. The other side always decides.
+- 102 new generals and admirals, real officers of the 1930s. Every state has at least four generals to choose from.
+- New divisions carry the names of real regiments in nearly every state and all ten Canadian provinces, each with a line of its history. Every state's militia has a proper name too: 1st Connecticut Militia.
+- Courting a movement now brings something of its own for 90 days: factory output from the unions, faster building from business, recruits from Civil Rights. The Veterans' Leagues and the Far Right cost stability.
+- News, cables and orders now read more like papers of the 1930s.
 - The Workshop thumbnail now shows the game's own map.
 
 ## 1.5.0 - the islands and the north

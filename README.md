@@ -15,7 +15,7 @@ shared story and its portrayal rules are in [docs/lore.md](docs/lore.md).
 
 ## What is in the mod
 
-The released version is 1.5.0. The ten provinces of Canada are playable, each with a focus tree of its own, and ten of their
+The released version is 1.6.0. The ten provinces of Canada are playable, each with a focus tree of its own, and ten of their
 regions and cities may ask to become countries themselves.
 The plan is in [docs/roadmap.md](docs/roadmap.md), and what each release added is in
 [docs/workshop/changelog.md](docs/workshop/changelog.md).
@@ -26,15 +26,18 @@ The plan is in [docs/roadmap.md](docs/roadmap.md), and what each release added i
   focus trees of their own, Guam and Samoa their own events and decisions. Puerto Rico starts independent, with no custom
   content yet.
 - **The ten provinces of Canada**, Newfoundland included, each with a focus tree and a rule of its own, and a small Ottawa beside them.
-- **Unique focus trees** for Washington, Hawaii, Alaska and twenty-five states of the lower 48: Alabama, California, Georgia, Illinois, Indiana,
-  Kentucky, Louisiana, Massachusetts, Michigan, Minnesota, Missouri, Montana, New Jersey, New York, North Carolina, Ohio, Oklahoma,
-  Pennsylvania, Tennessee, Texas, Utah, Virginia, Washington, West Virginia and Wisconsin. Every other state uses the shared tree, whose
-  branches appear only where they fit (oil, steel, shipyards, mining, farm unrest, a machine, an agenda).
+- **Unique focus trees** for Washington, Hawaii, Alaska and thirty states of the lower 48: Alabama, Arizona, California, Connecticut,
+  Florida, Georgia, Illinois, Indiana, Kansas, Kentucky, Louisiana, Maryland, Massachusetts, Michigan, Minnesota, Missouri, Montana, New Jersey, New York, North Carolina, Ohio, Oklahoma,
+  Pennsylvania, Tennessee, Texas, Utah, Virginia, Washington, West Virginia and Wisconsin. The other eighteen use the shared tree, whose
+  branches appear only where they fit (oil, steel, shipyards, mining, farm unrest, a machine, an agenda), with a branch for
+  their region and focuses for each state by name.
 - **Real people**: each state's governor on 1 January 1936, a real leader for each kind of government it can turn
-  to, and advisors and generals from its own record.
+  to, and advisors and generals from its own record. Every state has at least four generals
+  ([docs/design/officers.md](docs/design/officers.md)), and nearly every one names its divisions after real regiments
+  ([docs/design/unit_names.md](docs/design/unit_names.md)).
 - **Politics that change**: elections and Southern primaries on their real dates, emergency rule where governors
   used martial law, coups, and the left's own road, where a general strike can become workers' councils.
-- **Movements**: twelve cross-state movements (Share Our Wealth, Social Justice, Farmer-Labor and others) that
+- **Movements**: seventeen cross-state movements (Share Our Wealth, Social Justice, Farmer-Labor and others) that
   spread between neighbours, open political paths and can demand power. Six secession movements (Absaroka,
   Jefferson, Sequoyah, the Iron Range, Egypt and the Free City of New York) can take a region out as a new nation.
 - **Local companies**: eight for every state and province, nearly half of them real, and one home firm each that can rise.
