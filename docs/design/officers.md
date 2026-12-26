@@ -77,12 +77,15 @@ W. Griesinger (Essex Scottish). Dear keeps the `winter_specialist` trait the pla
 
 ## Doubtful cases
 
-- Alaska: the ranks and 1936 posts of Taylor, Leehey and Houser are not legible in the scan.
-- The Register of July 1936 names other Adjutants General than the mod in several states, among them Mississippi
-  (John A. O'Keefe; the mod has Grayson) and West Virginia (Francis G. Ash; the mod has Pierce). Some took office
-  during the year, so nothing was changed.
 - James E. Edmonds (Louisiana) and Earl C. Webster (Rhode Island) reached the posts named only in 1936. The entries
   give the dates. J. C. Stewart took command at London, Ontario, on 26 January 1936.
-- Rodney (Delaware) and Fassett (New Hampshire) were on the retired list.
 - Manitoba's district commander was an airman, Air Commodore J. L. Gordon. He is not added as a general.
 - John Downes, born in Massachusetts, commanded at Great Lakes in Illinois in 1935.
+
+## Decided by the user
+
+- Alaska keeps Taylor, Leehey and Houser, though their ranks and 1936 posts are not legible in the scan.
+- Rodney (Delaware) and Fassett (New Hampshire) were on the retired list. They stay, as men who came out of retirement.
+- The Adjutants General named in the Register of July 1936 were added where the mod did not have them: Coleman
+  (Alabama), Morehead (California), O'Keefe (Mississippi), Brown (Missouri), Kerr (Pennsylvania), Ballew (Tennessee) and
+  Ash (West Virginia). Nobody was removed for them. O'Keefe took office on 22 January 1936.
