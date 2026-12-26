@@ -520,12 +520,12 @@ def main() -> None:
 
     # The country selection screen (data/start_screen.toml).
     script = {p.relative_to(MOD).as_posix(): d.decode("utf-8-sig") for p, d in pending.items() if p.suffix == ".txt"}
-    bookmark, words = start_screen.build(script, prefix, settings["mod_name"],
+    bookmark, words = start_screen.build(script, prefix,
                                          (game / "common/bookmarks/the_gathering_storm.txt").read_bytes().decode("utf-8-sig"))
     emit(f"common/bookmarks/{prefix}_bookmark.txt", bookmark)
     loc += words
     gui = "interface/frontendgamesetupview.gui"
-    emit(gui, start_screen.window((game / gui).read_bytes().decode("utf-8-sig").replace("\r\n", "\n")))
+    emit(gui, start_screen.window((game / gui).read_bytes().decode("utf-8-sig").replace("\r\n", "\n"), prefix))
     if vanilla_loc:
         emit(f"localisation/english/replace/{prefix}_names_l_english.yml", "l_english:\n" + "\n".join(vanilla_loc) + "\n", bom=True)
     emit(f"localisation/english/{prefix}_l_english.yml", "l_english:\n" + "\n".join(loc) + "\n", bom=True)
