@@ -88,5 +88,7 @@ Tested on 26 December 2026 with short games, the mods loaded side by side as the
 
 So it is declared. Map Immersion's `map/buildings.txt` has none of our 168 added states, and is the only file it shares with us. The
 other five share none. With ours loaded after it, its connected lines of bunkers go back to the base game's places. We do not know why the third order
-crashed when ours was last. The map has not been looked at on screen in these games, and the launcher's own handling of the line is untested.
+crashed when ours was last. These games ran hidden. A
+game started from the launcher the same day, with ours listed before Map Immersion Overhaul and FPS Map, loaded without a crash, and the map
+looked right zoomed in and out. Not tested: what the launcher shows a player who does not have Map Immersion.
 Kaiserreich and KaiserreduX replace whole folders and would remove about 1,260 of our files; they are not supported.
