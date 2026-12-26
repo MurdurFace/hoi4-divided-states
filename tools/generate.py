@@ -24,7 +24,9 @@ import secessions  # noqa: E402
 import splits  # noqa: E402
 import languages  # noqa: E402
 import start_screen  # noqa: E402
+import unit_names  # noqa: E402
 from common import (  # noqa: E402
+    ordinal, unit_name,
     DATA, IDEOLOGIES, MANIFEST, MOD, ROOT, VANILLA_TAGS,
     enabled_nations, game_dir, load_table, read_vanilla_tags, state_files,
 )
@@ -314,6 +316,13 @@ def main() -> None:
     problems = guard.check(guard_data, nations)
     if problems:
         raise SystemExit("data/guard.toml problems:\n  " + "\n  ".join(problems))
+    unit_data = unit_names.load()
+    problems = unit_names.check(unit_data, nations)
+    if problems:
+        raise SystemExit("data/unit_names.toml problems:\n  " + "\n  ".join(problems))
+    names_text, unit_loc = unit_names.build(unit_data, nations, [t for t in nations if t in guard_data["guard"]])
+    emit(f"common/units/names_divisions/{prefix}_names_divisions.txt", names_text)
+    emit(f"localisation/english/{prefix}_units_l_english.yml", "l_english:\n" + "\n".join(unit_loc) + "\n", bom=True)
     naval_bases = {int(p) for _, raw in state_text.values()
                    for p in re.findall(r"\b(\d+)\s*=\s*\{[^{}]*\bnaval_base\s*=\s*[1-9]", raw.decode("latin-1"))}
     force_problems = federal.verify()
@@ -412,7 +421,9 @@ def main() -> None:
             # The state's own Guard from data/guard.toml replaces the formula and the base game's Guard divisions.
             kept = [d for d in received["divisions"] if guard.NG_MARK not in d and guard_data["guard"][tag].get("federal", True)]
             used = {t for d in kept for t in re.findall(r'division_template\s*=\s*"([^"]+)"', d)}
-            templates, units, _ = guard.army(guard_data, tag, adj, spots, manpower)
+            templates, units, _ = guard.army(guard_data, tag, unit_name(n), spots, manpower,
+                                             {"militia": unit_names.militia_group(tag), "infantry": unit_names.infantry_group(unit_data, tag)},
+                                             unit_names.numbers(unit_data, tag))
             templates += "".join(f"division_template = {{{body}}}\n\n"
                                  for name, body in received["templates"].items() if name in used)
             units += "".join(d + "\n" for d in kept)
@@ -420,7 +431,7 @@ def main() -> None:
             count = max(n["min_divisions"] - len(received["divisions"]), count - len(received["divisions"]), 0)
             template = f"{adj} Guard"
             units = "".join(
-                f'\tdivision = {{\n\t\tname = "{i + 1}. {adj} Guard Division"\n\t\tlocation = {spots[i % len(spots)]}\n'
+                f'\tdivision = {{\n\t\tname = "{ordinal(i + 1)} {unit_name(n)} Guard Division"\n\t\tlocation = {spots[i % len(spots)]}\n'
                 f'\t\tdivision_template = "{template}"\n\t\tstart_experience_factor = 0.1\n\t\tstart_equipment_factor = 0.8\n\t}}\n'
                 for i in range(count)
             ) + "".join(d + "\n" for d in received["divisions"])

@@ -25,6 +25,16 @@ STEAM_GUESSES = [
 IDEOLOGIES = ["democratic", "neutrality", "fascism", "communism"]
 
 
+def ordinal(n: int) -> str:
+    """1st, 2nd, 3rd, 11th, 21st: how American units write their numbers."""
+    return f"{n}{'th' if n % 100 in (11, 12, 13) else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+
+
+def unit_name(nation: dict) -> str:
+    """What a nation's units are called after: "1st Connecticut Militia", and not "1. Connecticuter Militia"."""
+    return nation.get("unit_name", nation["name"])
+
+
 def load_table() -> dict:
     with open(DATA / "nations.toml", "rb") as fh:
         return tomllib.load(fh)

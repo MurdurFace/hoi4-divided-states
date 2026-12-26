@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import tomllib
 
-from common import DATA
+from common import DATA, ordinal
 
 PATH = DATA / "guard.toml"
 NG_MARK = "(National Guard)"   # how the base game names its Guard divisions
@@ -69,22 +69,31 @@ def check(data: dict, nations: dict) -> list[str]:
     return problems
 
 
-def army(data: dict, tag: str, adj: str, spots: list[int], population: int) -> tuple[str, str, int]:
-    """(template blocks, division blocks, division count) for one nation's Guard."""
+def army(data: dict, tag: str, called: str, spots: list[int], population: int,
+         groups: dict[str, str], listed: dict[str, int]) -> tuple[str, str, int]:
+    """(template blocks, division blocks, division count) for one nation's Guard. `groups` gives the names group for
+    "militia" and "infantry" templates, `listed` the units that take their name from it (tools/unit_names.py)."""
     s, templates = data["settings"], data["templates"]
     made = units(data["guard"][tag])
     m = data["militia"]
-    made += [(m["template"], f"{i + 1}. {adj} Militia") for i in range(data["guard"][tag].get("militia", militia(data, len(made), population)))]
+    made += [(m["template"], f"{ordinal(i + 1)} {called} Militia") for i in range(data["guard"][tag].get("militia", militia(data, len(made), population)))]
     used = sorted({t for t, _ in made})
-    blocks = "".join(f'division_template = {{\n\tname = "{t}"\n\tregiments = {{ {templates[t]["regiments"]} }}\n}}\n\n'
+    def names(t: str) -> str:
+        g = groups["militia"] if t == m["template"] else "" if "cavalry = {" in templates[t]["regiments"] else groups["infantry"]
+        return f"\tdivision_names_group = {g}\n" if g else ""
+    blocks = "".join(f'division_template = {{\n\tname = "{t}"\n{names(t)}\tregiments = {{ {templates[t]["regiments"]} }}\n}}\n\n'
                      for t in used)
     counts: dict[str, int] = {}
     divs = []
     for i, (tmpl, name) in enumerate(made):
         counts[tmpl] = counts.get(tmpl, 0) + 1
-        name = name or f"{counts[tmpl]}. {adj} {tmpl}"
+        name = name or f"{ordinal(counts[tmpl])} {called} {tmpl}"
         own = m if tmpl == m["template"] else s
-        divs.append(f'\tdivision = {{\n\t\tname = "{name}"\n\t\tlocation = {spots[i % len(spots)]}\n'
+        if tmpl == m["template"]:    # from the militia group too, so the next one trained is not a second 1st
+            listed = {**listed, name: counts[tmpl]}
+        called_so = (f"division_name = {{ is_name_ordered = yes name_order = {listed[name]} }}" if name in listed and names(tmpl)
+                     else f'name = "{name}"')
+        divs.append(f'\tdivision = {{\n\t\t{called_so}\n\t\tlocation = {spots[i % len(spots)]}\n'
                     f'\t\tdivision_template = "{tmpl}"\n\t\tstart_experience_factor = {own["experience"]}\n'
                     f'\t\tstart_equipment_factor = {own["equipment"]}\n\t}}\n')
     return blocks, "".join(divs), len(made)
