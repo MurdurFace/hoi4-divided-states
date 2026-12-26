@@ -1,0 +1,550 @@
+# The Franklin focus tree: Sevier's lost state, and the convention of 1861.
+# Design, sources and choices: docs/design/breakaways_1_7.md. The format is described at the top of data/focus/TEX.toml.
+# x only orders the focuses; tools/focus_layout.py places them.
+
+[tree]
+layout = "stacked"
+id = "dsa_frk_tree"
+tag = "FRK"
+initial = "dsa_frk_seviers_other_state"
+hide = []
+
+[[include]]
+root = "dsa_the_great_collapse"
+dx = 100
+
+[[include]]
+root = "dsa_the_guard_answers_to_the_state"
+dx = 140
+
+[opinion]
+dsa_frk_nobodys_war_op = 20
+dsa_frk_kin_op = 15
+
+[loc]
+dsa_tt_frk_recognition = "Nashville is asked to recognize us. If it signs, it §Ydrops its claim§! and we have a non-aggression pact."
+dsa_tt_frk_home = "Nashville is asked to take us back with §Yhome rule§!. If it accepts, §Rour country ends§!."
+dsa_tt_frk_league = "The leader of a neighboring league is asked for a seat. It may refuse."
+
+# ---- The convention ----
+
+[[focus]]
+id = "dsa_frk_seviers_other_state"
+name = "Sevier's Other State"
+desc = "John Sevier governed the State of Franklin from these valleys before there was a Tennessee, and paid his officials partly in deerskins. It lasted about four years. The convention hopes to do better."
+icon = "GFX_goal_generic_national_unity"
+x = 0
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 50
+add_stability = 0.03
+"""
+
+# ---- The courthouse republic ----
+
+[[focus]]
+id = "dsa_frk_the_courthouse_republic"
+name = "The Courthouse Republic"
+desc = "Every county seat has a courthouse, a bench outside it and forty men with opinions. The republic will be governed from there, with as little as possible in the middle."
+icon = "GFX_focus_generic_court"
+x = 0
+y = 1
+requires = ["dsa_frk_seviers_other_state"]
+exclusive = ["dsa_frk_the_valley_and_its_plants", "dsa_frk_the_mountain_neutrals"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 12
+reward = """
+add_stability = 0.05
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_frk_no_poll_tax"
+name = "No Poll Tax Here"
+desc = "In Memphis one man bought the poll tax receipts by the block. In Franklin nobody will pay to vote, Black or white, and the rolls are open at the courthouse for anyone to read."
+icon = "GFX_focus_generic_vote"
+x = 0
+y = 2
+requires = ["dsa_frk_the_courthouse_republic"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_popularity = { ideology = democratic popularity = 0.1 }
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_frk_the_sheriffs_accounts"
+name = "The Sheriff's Accounts"
+desc = "A mountain sheriff was paid in fees for every arrest, and arrested accordingly. He gets a salary now, and an auditor."
+icon = "GFX_goal_generic_political_pressure"
+x = 2
+y = 2
+requires = ["dsa_frk_the_courthouse_republic"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+dsa_strengthen_order = yes
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_frk_two_parties_one_bench"
+name = "Two Parties, One Bench"
+desc = "The mountains have voted Republican since the war of the sixties, and the towns have not. The new assembly seats them alternately, so that everyone has to pass the water to an enemy."
+icon = "GFX_goal_generic_improve_relations"
+x = 0
+y = 3
+requires = ["dsa_frk_no_poll_tax", "dsa_frk_the_sheriffs_accounts"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 10
+reward = """
+dsa_strengthen_government = yes
+if = { limit = { has_idea = dsa_frk_old_quarrels_spirit } remove_ideas = dsa_frk_old_quarrels_spirit }
+"""
+
+[[focus]]
+id = "dsa_frk_the_free_state_of_franklin"
+name = "The State of Franklin"
+desc = "Admitted by nobody and governed by its neighbors, in the old sense of the word. The deerskins have been discontinued."
+icon = "GFX_focus_generic_treaty"
+x = 0
+y = 4
+requires = ["dsa_frk_two_parties_one_bench"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 10
+reward = """
+if = { limit = { has_idea = dsa_newly_independent_spirit } remove_ideas = dsa_newly_independent_spirit }
+add_ideas = dsa_frk_courthouse_spirit
+"""
+
+# ---- The valley and its plants ----
+
+[[focus]]
+id = "dsa_frk_the_valley_and_its_plants"
+name = "The Valley and Its Plants"
+desc = "Aluminum at Alcoa, film and chemicals at Kingsport, rayon at Elizabethton. The country is small, and its factories are not. The convention invites their managers and their unions to the same table."
+icon = "GFX_goal_generic_construct_civ_factory"
+x = 2
+y = 1
+requires = ["dsa_frk_seviers_other_state"]
+exclusive = ["dsa_frk_the_courthouse_republic", "dsa_frk_the_mountain_neutrals"]
+filters = ["INDUSTRY", "POLITICAL"]
+ai = 9
+reward = """
+dsa_strengthen_works = yes
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_frk_alcoas_smelter"
+name = "The Smelter at Alcoa"
+desc = "The company built the town and gave it its name in the 1910s. The state needs the metal and the company needs a state that will leave the furnaces lit. Both sides hire lawyers."
+icon = "GFX_goal_generic_production"
+x = 4
+y = 2
+requires = ["dsa_frk_the_valley_and_its_plants"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+if = {
+	limit = { 1165 = { is_owned_and_controlled_by = ROOT } }
+	1165 = { add_resource = { type = aluminium amount = 8 } }
+}
+"""
+
+[[focus]]
+id = "dsa_frk_thirty_hours_two_shifts"
+name = "Thirty Hours, More Hands"
+desc = "The smelter had already cut the week to thirty hours to spread the work. The state asks every plant to do the same until the lines at the gate are gone."
+icon = "GFX_focus_generic_workers"
+x = 6
+y = 2
+requires = ["dsa_frk_the_valley_and_its_plants"]
+filters = ["STABILITY", "INDUSTRY"]
+ai = 10
+reward = """
+add_stability = 0.05
+dsa_strengthen_relief = yes
+"""
+
+[[focus]]
+id = "dsa_frk_the_right_to_organize"
+name = "A Union at the Gate"
+desc = "The rayon workers of Elizabethton walked out in 1929 and met soldiers. This time the state sends a clerk to count the ballots."
+icon = "GFX_focus_generic_workers"
+x = 2
+y = 3
+requires = ["dsa_frk_alcoas_smelter", "dsa_frk_thirty_hours_two_shifts"]
+filters = ["STABILITY", "INDUSTRY"]
+ai = 10
+reward = """
+if = { limit = { has_idea = dsa_frk_company_towns_spirit } remove_ideas = dsa_frk_company_towns_spirit }
+add_stability = 0.05
+"""
+
+[[focus]]
+id = "dsa_frk_the_plant_compact"
+name = "The Plant Compact"
+desc = "Managers, unions and the state sign one paper: steady work, steady wages, and no private police. All three complain about it, which is held to be a good sign."
+icon = "GFX_focus_generic_self_management"
+x = 2
+y = 4
+requires = ["dsa_frk_the_right_to_organize"]
+filters = ["POLITICAL", "INDUSTRY"]
+ai = 10
+reward = """
+if = { limit = { has_idea = dsa_newly_independent_spirit } remove_ideas = dsa_newly_independent_spirit }
+add_ideas = dsa_frk_plant_compact_spirit
+if = { limit = { has_idea = dsa_frk_old_quarrels_spirit } remove_ideas = dsa_frk_old_quarrels_spirit }
+"""
+
+# ---- The mountain neutrals ----
+
+[[focus]]
+id = "dsa_frk_the_mountain_neutrals"
+name = "The Mountain Neutrals"
+desc = "In 1861 these counties refused to join a war that was none of their making, and had it brought to them anyway. The new state writes the refusal into law."
+icon = "GFX_goal_generic_neutrality_focus"
+x = 4
+y = 1
+requires = ["dsa_frk_seviers_other_state"]
+exclusive = ["dsa_frk_the_courthouse_republic", "dsa_frk_the_valley_and_its_plants", "dsa_frk_a_seat_at_the_table"]
+filters = ["POLITICAL"]
+ai = 8
+reward = """
+add_war_support = -0.05
+add_stability = 0.08
+"""
+
+[[focus]]
+id = "dsa_frk_gaps_and_passes"
+name = "The Gaps and Passes"
+desc = "There are few ways into these valleys, and every one of them was fought over once. The militia maps them all and digs in at the ones that matter."
+icon = "GFX_goal_generic_fortify_city"
+x = 8
+y = 2
+requires = ["dsa_frk_the_mountain_neutrals"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = """
+if = {
+	limit = { 1165 = { is_owned_and_controlled_by = ROOT } }
+	1165 = { add_building_construction = { type = bunker level = 2 instant_build = yes province = 10657 } }
+}
+"""
+
+[[focus]]
+id = "dsa_frk_nobodys_war"
+name = "Nobody's War"
+desc = "Commissioners carry the same letter to every neighbor: Franklin will fight for Franklin, and for nothing else."
+icon = "GFX_focus_generic_treaty"
+x = 10
+y = 2
+requires = ["dsa_frk_the_mountain_neutrals"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+every_neighbor_country = { add_opinion_modifier = { target = ROOT modifier = dsa_frk_nobodys_war_op } }
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_frk_the_armed_neutrality"
+name = "The Armed Neutrality"
+desc = "Every household has a rifle and a view of the road. That is the whole of the war plan, and it has been printed."
+icon = "GFX_goal_generic_defence"
+x = 4
+y = 3
+requires = ["dsa_frk_gaps_and_passes", "dsa_frk_nobodys_war"]
+filters = ["POLITICAL", "ARMY_XP"]
+ai = 10
+reward = """
+if = { limit = { has_idea = dsa_newly_independent_spirit } remove_ideas = dsa_newly_independent_spirit }
+add_ideas = dsa_frk_armed_neutrality_spirit
+if = { limit = { has_idea = dsa_frk_old_quarrels_spirit } remove_ideas = dsa_frk_old_quarrels_spirit }
+"""
+
+# ---- Power and the valley ----
+
+[[focus]]
+id = "dsa_frk_what_the_valley_has"
+name = "What the Valley Has"
+desc = "Coal in the hills, falling water in every valley, and more engineers than anyone expected. The convention orders an inventory before it orders anything else."
+icon = "GFX_goal_generic_production"
+x = 2
+y = 0
+cost = 5
+filters = ["INDUSTRY"]
+ai = 20
+reward = """
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_frk_cove_creek"
+name = "The Dam at Cove Creek"
+desc = "Washington surveyed the site on the Clinch and never built there. The state has the drawings, the river and a great many men who can pour concrete."
+icon = "GFX_focus_generic_hydroelectric_energy"
+x = 6
+y = 1
+requires = ["dsa_frk_what_the_valley_has"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+if = {
+	limit = { 1165 = { is_owned_and_controlled_by = ROOT } }
+	1165 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+if = { limit = { has_idea = dsa_frk_unlit_valley_spirit } remove_ideas = dsa_frk_unlit_valley_spirit }
+"""
+
+[[focus]]
+id = "dsa_frk_fair_price_for_the_valley_floor"
+name = "A Fair Price for the Valley Floor"
+desc = "A lake covers farms, churches and graves. The families are asked first, paid at the price of good land, and moved with their dead."
+icon = "GFX_focus_generic_welfare"
+x = 12
+y = 2
+requires = ["dsa_frk_cove_creek"]
+filters = ["STABILITY"]
+ai = 10
+reward = """
+add_stability = 0.05
+add_political_power = -25
+"""
+
+[[focus]]
+id = "dsa_frk_wires_up_the_hollows"
+name = "Wires Up the Hollows"
+desc = "The power companies said there were too few houses on the ridge to pay for the poles. The state strings the wire and sends a small bill."
+icon = "GFX_focus_generic_hydroelectric_energy"
+x = 6
+y = 3
+requires = ["dsa_frk_fair_price_for_the_valley_floor"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+dsa_strengthen_works = yes
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_frk_the_camera_works"
+name = "The Film Works at Kingsport"
+desc = "Kingsport makes acetate for cameras. The same chemists can make a great many other things, and they have been told so."
+icon = "GFX_goal_generic_scientific_exchange"
+x = 8
+y = 1
+requires = ["dsa_frk_what_the_valley_has"]
+filters = ["RESEARCH", "INDUSTRY"]
+ai = 10
+reward = """
+add_tech_bonus = { name = dsa_frk_the_camera_works bonus = 1.0 uses = 1 category = industry }
+"""
+
+[[focus]]
+id = "dsa_frk_a_rolling_mill"
+name = "A Rolling Mill on the Holston"
+desc = "Ingots leave the valley and come back as wings. One rolling mill will keep some of them here."
+icon = "GFX_goal_generic_construct_mil_factory"
+x = 14
+y = 2
+requires = ["dsa_frk_cove_creek", "dsa_frk_the_camera_works"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+if = {
+	limit = { 1165 = { is_owned_and_controlled_by = ROOT } }
+	1165 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_frk_clinch_river_coal"
+name = "Coal on Our Own Account"
+desc = "The mines above the Clinch sold to whoever would take the coal at any price. The state buys first, pays by the honest ton and sells to its neighbors."
+icon = "GFX_focus_generic_mining_industry"
+x = 10
+y = 1
+requires = ["dsa_frk_what_the_valley_has"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+if = {
+	limit = { 1165 = { is_owned_and_controlled_by = ROOT } }
+	1165 = { add_resource = { type = coal amount = 6 } }
+}
+if = {
+	limit = { 1165 = { is_owned_and_controlled_by = ROOT } }
+	1165 = { add_resource = { type = steel amount = 3 } }
+}
+"""
+
+[[focus]]
+id = "dsa_frk_the_smokies"
+name = "The Smokies"
+desc = "The loggers left the high coves to the rain. A park was marked out before the Union ended. The state keeps the promise, and lets the families who still live there stay for life."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 16
+y = 2
+requires = ["dsa_frk_clinch_river_coal"]
+filters = ["STABILITY"]
+ai = 10
+reward = """
+add_stability = 0.03
+add_political_power = 25
+"""
+
+# ---- Nashville and the neighbors ----
+
+[[focus]]
+id = "dsa_frk_the_nashville_road"
+name = "The Nashville Road"
+desc = "It is two hundred miles to Nashville and has always felt longer. The convention sends its commissioners by the front road, in daylight, with their hats on."
+icon = "GFX_goal_generic_improve_relations"
+x = 4
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 25
+dsa_strengthen_standing = yes
+"""
+
+[[focus]]
+id = "dsa_frk_recognition"
+name = "The Line at the Plateau"
+desc = "The Cumberland Plateau was always the border; it only wanted a treaty. We take our share of the debt and ask Nashville to sign."
+icon = "GFX_focus_generic_treaty"
+x = 12
+y = 1
+requires = ["dsa_frk_the_nashville_road"]
+exclusive = ["dsa_frk_terms_of_return"]
+filters = ["POLITICAL"]
+available = """
+OR = {
+	TEN = { exists = yes has_country_flag = dsa_sec_franklin_lost NOT = { has_war_with = ROOT } }
+}
+"""
+ai = 15
+reward = """
+if = {
+	limit = { TEN = { exists = yes has_country_flag = dsa_sec_franklin_lost NOT = { has_war_with = ROOT } } }
+	TEN = { country_event = { id = dsa_state_breakaway.1 days = 1 } }
+}
+custom_effect_tooltip = dsa_tt_frk_recognition
+"""
+
+[[focus]]
+id = "dsa_frk_terms_of_return"
+name = "The Third Star"
+desc = "There are three stars on the Tennessee flag, and one of them is ours. If Nashville will let the East govern itself, the star can stay where it is."
+icon = "GFX_focus_generic_conference"
+x = 14
+y = 1
+requires = ["dsa_frk_the_nashville_road"]
+exclusive = ["dsa_frk_recognition"]
+filters = ["POLITICAL"]
+available = """
+has_war = no
+OR = {
+	TEN = { exists = yes has_country_flag = dsa_sec_franklin_lost NOT = { has_war_with = ROOT } has_war = no }
+}
+"""
+ai = 1
+reward = """
+if = {
+	limit = { TEN = { exists = yes has_country_flag = dsa_sec_franklin_lost NOT = { has_war_with = ROOT } } }
+	TEN = { country_event = { id = dsa_state_breakaway.2 days = 1 } }
+}
+custom_effect_tooltip = dsa_tt_frk_home
+"""
+
+[[focus]]
+id = "dsa_frk_kin_across_the_line"
+name = "Kin Across the Line"
+desc = "Half the county has cousins in Carolina, and the other half has them in Kentucky. The border posts are told to let the funerals and the weddings through."
+icon = "GFX_goal_generic_improve_relations"
+x = 16
+y = 1
+requires = ["dsa_frk_the_nashville_road"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+every_neighbor_country = { add_opinion_modifier = { target = ROOT modifier = dsa_frk_kin_op } }
+"""
+
+[[focus]]
+id = "dsa_frk_a_seat_at_the_table"
+name = "A Seat at the Table"
+desc = "The mountains have never liked joining things. They like being surrounded a good deal less."
+icon = "GFX_goal_generic_alliance"
+x = 18
+y = 2
+requires = ["dsa_frk_kin_across_the_line"]
+exclusive = ["dsa_frk_the_mountain_neutrals"]
+filters = ["POLITICAL"]
+available = """
+is_in_faction = no
+any_neighbor_country = { is_faction_leader = yes NOT = { has_war_with = ROOT } }
+"""
+ai = 12
+reward = """
+random_neighbor_country = {
+	limit = { is_faction_leader = yes NOT = { has_war_with = ROOT } }
+	country_event = { id = dsa_state_breakaway.3 days = 1 }
+}
+custom_effect_tooltip = dsa_tt_frk_league
+"""
+
+# ---- The mountains ----
+
+[[focus]]
+id = "dsa_frk_the_117th"
+name = "The 117th Infantry"
+desc = "The mountain companies of the 117th fought in France in 1918 and came home to no work. They are the army now. Their first standing order is that they will not be sent to a plant gate again."
+icon = "GFX_focus_generic_manpower"
+x = 20
+y = 2
+requires = ["dsa_frk_kin_across_the_line"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = """
+army_experience = 15
+dsa_strengthen_training = yes
+if = { limit = { has_idea = dsa_frk_company_towns_spirit } remove_ideas = dsa_frk_company_towns_spirit }
+"""
+
+[[focus]]
+id = "dsa_frk_squirrel_rifles"
+name = "Men Who Can Shoot"
+desc = "Marksmanship is not a course here. The camps teach drill, radio and dry socks, and leave the rest alone."
+icon = "GFX_goal_generic_small_arms"
+x = 8
+y = 3
+requires = ["dsa_frk_the_117th"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = """
+add_tech_bonus = { name = dsa_frk_squirrel_rifles bonus = 1.0 uses = 1 category = infantry_weapons }
+"""
+
+[[focus]]
+id = "dsa_frk_the_county_schools"
+name = "The Songs and the Schools"
+desc = "Mission schools, ballad collectors and night classes for miners have all come up these roads to improve the mountains. The state gives the money to the county teachers and asks them what they need."
+icon = "GFX_focus_generic_welfare"
+x = 22
+y = 2
+requires = ["dsa_frk_kin_across_the_line"]
+filters = ["STABILITY", "RESEARCH"]
+ai = 10
+reward = """
+dsa_strengthen_relief = yes
+add_political_power = 25
+"""

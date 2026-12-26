@@ -28,8 +28,11 @@ from check_script import parse  # noqa: E402
 from breakaways import load as load_breakaways  # noqa: E402
 from canada import load as load_canada  # noqa: E402
 from common import DATA, IDEOLOGIES, MOD  # noqa: E402
+from secessions import load as load_secessions  # noqa: E402
 
 PROVINCES = load_canada()["nations"] | load_breakaways()["nations"]   # the breakaways are played from 1936 here too
+# Nations that exist only once a region leaves a state, if they have their own tree. On paper they start in 1938, as tier 5.
+BREAKAWAYS = {t: n | {"start": "1938.1.1"} for t, n in load_secessions().items() if (DATA / "focus" / f"{t}.toml").exists()}
 
 FACTORIES = {"industrial_complex", "arms_factory", "dockyard"}
 BUDGET = {1: (6, 8), 2: (7, 9), 3: (8, 10), 4: (8, 10), 5: (6, 8)}
@@ -65,7 +68,7 @@ class Game:
         self.gov = nation.get("ruling_party", "democratic")
         self.pop = {i: pops.get(i, 0) / 100 for i in IDEOLOGIES}
         self.flags, self.done, self.ideas = set(), set(), set()
-        self.day = datetime.date(1936, 1, 1)
+        self.day = date(nation.get("start", "1936.1.1"))
         self.factories = self.research = self.claims = 0
 
     def all(self, block: list) -> bool | None:
@@ -262,8 +265,8 @@ def main() -> None:
     args = ap.parse_args()
     nations = tomllib.loads((DATA / "nations.toml").read_text(encoding="utf-8"))["nations"]
     tiers = {t: n.get("tier") for t, n in tomllib.loads((DATA / "blocs.toml").read_text(encoding="utf-8"))["nations"].items()}
-    nations |= PROVINCES
-    tiers |= {t: n["tier"] for t, n in PROVINCES.items()}
+    nations |= PROVINCES | BREAKAWAYS
+    tiers |= {t: n["tier"] for t, n in PROVINCES.items()} | {t: 5 for t in BREAKAWAYS}
     until = datetime.date(args.until, 1, 1)
     with concurrent.futures.ProcessPoolExecutor(min(8, os.cpu_count() or 1), initializer=start) as pool:
         jobs = {t: pool.submit(games_of, t, n, until, args.runs) for t, n in nations.items() if not args.tags or t in args.tags}

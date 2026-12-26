@@ -162,6 +162,7 @@ def build(c) -> None:
                             + " ".join(f"modifier = {{ factor = 1.2 {p}_charter_values_{n} = yes }}" for n in upto),
                      log("entered the federation of [FROM.GetTag] [ROOT.GetTag]"),
                      "every_owned_state = { limit = { is_core_of = ROOT } add_core_of = FROM }",
+                     f"{p}_remember_member = yes",   # tools/federation_split.py: a member may leave if it is treated badly
                      f"FROM = {{ save_event_target_as = {p}_the_federation }}",
                      # The first member is World News (tools/headlines.py), so only later ones get this report.
                      f"if = {{ limit = {{ FROM = {{ has_country_flag = {p}_federated }} }} every_country = {{ limit = {{ is_ai = no "

@@ -313,6 +313,140 @@ amount = -15
 once = true
 note = "A constitutional settlement between city and state sets the movement back."
 
+# --- 1.7 (docs/design/breakaways_1_7.md). `[movements.X.cause]`, by host: a movement with nothing on record in the 1930s
+# sleeps in that host until the trigger is first met. It then wakes at `strength` and the host gets `event`.
+
+[movements.superior]
+name = "Superior"
+kind = "secession"
+ideology = "democratic"
+protest = true
+default = 0
+release = "SUP"
+regions = { MCH = 1090, WSC = 1188 }
+desc = "The iron and copper country on Lake Superior, two days from Lansing in winter. A convention at Ontonagon asked for a state of its own in 1858."
+
+[movements.superior.cause.MCH]
+trigger = """NOT = { has_completed_focus = dsa_mch_invest_in_the_north }
+OR = { has_completed_focus = dsa_mch_police_the_ranges NOT = { has_government = democratic } has_idea = dsa_martial_law_spirit has_idea = dsa_rule_by_decree_spirit has_idea = dsa_suspended_constitution_spirit has_idea = dsa_government_by_coup_spirit }"""
+strength = 40
+event = "dsa_state_breakaway.10"
+
+[movements.superior.cause.WSC]
+trigger = "country_exists = SUP"
+strength = 35
+event = "dsa_state_breakaway.11"
+
+[[movements.superior.grievance]]
+host = "MCH"
+trigger = "NOT = { has_completed_focus = dsa_mch_invest_in_the_north } OR = { has_completed_focus = dsa_mch_police_the_ranges NOT = { has_government = democratic } }"
+amount = 1
+note = "Lansing sent police and no money, or is no longer elected [MCH][27][53][54]."
+
+[[movements.superior.grievance]]
+host = "MCH"
+trigger = "has_completed_focus = dsa_mch_invest_in_the_north"
+amount = -15
+once = true
+note = "Roads, ferries and a share of the money [MCH] section 5."
+
+[[movements.superior.grievance]]
+host = "WSC"
+trigger = "has_completed_focus = dsa_wsc_superior_harbour"
+amount = -10
+once = true
+note = "Wisconsin rebuilt the ore docks [WSC][55]."
+
+[movements.franklin]
+name = "Franklin"
+kind = "secession"
+ideology = "democratic"
+protest = false
+default = 0
+release = "FRK"
+regions = { TEN = 1165 }
+desc = "East Tennessee governed itself as the State of Franklin in the 1780s and asked to leave Tennessee in 1861. Memphis runs the state now, and the mountains did not vote for it."
+
+[movements.franklin.cause.TEN]
+trigger = """OR = { has_country_flag = dsa_ten_convention_closed AND = { has_idea = dsa_ten_grand_divisions_spirit OR = { NOT = { has_government = democratic } has_idea = dsa_martial_law_spirit has_idea = dsa_rule_by_decree_spirit has_idea = dsa_suspended_constitution_spirit has_idea = dsa_government_by_coup_spirit } } }"""
+strength = 40
+event = "dsa_state_breakaway.12"
+
+[[movements.franklin.grievance]]
+trigger = "has_idea = dsa_ten_grand_divisions_spirit"
+amount = 0.5
+note = "The three Grand Divisions are still unreconciled [TEN] section 5."
+
+[[movements.franklin.grievance]]
+trigger = "OR = { has_country_flag = dsa_ten_convention_closed NOT = { has_government = democratic } }"
+amount = 0.5
+note = "The Guard closed the convention at Greeneville, or Nashville is no longer elected [TEN][49]."
+
+[[movements.franklin.grievance]]
+trigger = "has_completed_focus = dsa_ten_mountain_republicans"
+amount = -15
+once = true
+note = "The mountain Republicans hold offices in Nashville."
+
+[movements.lincoln]
+name = "Lincoln"
+kind = "secession"
+ideology = "democratic"
+protest = true
+default = 0
+release = "LNC"
+regions = { IDA = 1112, WSH = 1130 }
+desc = "Eastern Washington and northern Idaho bank in Spokane and are governed from the far side of two mountain ranges. A State of Lincoln was proposed in 1901, 1907, 1915 and 1921."
+
+[[movements.lincoln.grievance]]
+host = "IDA"
+trigger = "NOT = { has_country_flag = dsa_sec_lincoln_conceded }"
+amount = 0.5
+note = "Until Boise makes a first concession: no railway runs from the Panhandle to the south [IDA][65][11]."
+
+[[movements.lincoln.grievance]]
+host = "WSH"
+trigger = "has_completed_focus = dsa_wsh_the_pumpers"
+amount = 0.5
+note = "Olympia chose the pumpers' dam over Spokane's canal [WSH][52]."
+
+[[movements.lincoln.grievance]]
+host = "WSH"
+trigger = "has_completed_focus = dsa_wsh_spokanes_hinterland"
+amount = -15
+once = true
+note = "Olympia built Spokane's roads [WSH][38]."
+
+[[movements.lincoln.grievance]]
+trigger = "country_exists = LNC"
+amount = 0.5
+note = "The other half already has a state."
+
+[movements.chicago]
+name = "The State of Chicago"
+kind = "secession"
+ideology = "neutrality"
+protest = true
+default = 0
+release = "CHC"
+regions = { ILL = 1162 }
+desc = "More than half the people of Illinois live around Chicago, under legislative districts drawn in 1901. In 1925 the City Council voted without a dissent to study how the city might leave."
+
+[[movements.chicago.grievance]]
+trigger = "has_idea = dsa_ill_springfield_city_hall_spirit"
+amount = 0.4
+note = "The governor and City Hall at war [ILL][2][3]."
+
+[[movements.chicago.grievance]]
+trigger = "NOT = { has_country_flag = dsa_ill_machine_rules } OR = { has_completed_focus = dsa_ill_judges_republic has_government = fascism has_idea = dsa_martial_law_spirit has_idea = dsa_rule_by_decree_spirit has_idea = dsa_suspended_constitution_spirit has_idea = dsa_government_by_coup_spirit }"
+amount = 0.6
+note = "Downstate has won, or the state is ruled without the city's votes [ILL][3]."
+
+[[movements.chicago.grievance]]
+trigger = "has_country_flag = dsa_ill_machine_rules"
+amount = -1
+note = "The Organization governs Illinois and has no reason to leave it [ILL][22][23]."
+
 # ---------------------------------------------------------------- movements and blocs ----
 # [pulls.MOVEMENT] a movement that is the backbone of a bloc pulls other states towards that bloc's leader.
 
@@ -547,6 +681,7 @@ black_self_determination = 13
 nazi_boycott = 18
 
 [strength.ILL]
+chicago = 15
 egypt = 15
 social_justice = 15
 industrial_unions = 30
@@ -722,6 +857,7 @@ pacific_labor = 24
 nazi_boycott = 12
 
 [strength.WSH]
+lincoln = 20
 production_for_use = 45
 townsend = 20
 industrial_unions = 35
@@ -743,6 +879,7 @@ pacific_labor = 13
 nazi_boycott = 4
 
 [strength.IDA]
+lincoln = 25
 townsend = 15
 farmer_labor = 12
 native_sovereignty = 6

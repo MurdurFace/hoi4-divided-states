@@ -237,6 +237,201 @@ dsa_secessions_monthly = {
 		}
 	}
 	if = {
+		limit = { tag = MCH }
+		if = { limit = { owns_state = 1090 NOT = { has_country_flag = dsa_sec_superior_rising } }
+			if = { limit = { NOT = { has_country_flag = dsa_sec_superior_awake } NOT = { has_completed_focus = dsa_mch_invest_in_the_north } OR = { has_completed_focus = dsa_mch_police_the_ranges NOT = { has_government = democratic } has_idea = dsa_martial_law_spirit has_idea = dsa_rule_by_decree_spirit has_idea = dsa_suspended_constitution_spirit has_idea = dsa_government_by_coup_spirit } } set_country_flag = dsa_sec_superior_awake add_to_variable = { var = dsa_mv_superior value = 40 } country_event = { id = dsa_state_breakaway.10 days = 2 } log = "DSA-LOG [GetDateText] secession superior wakes in MCH" }
+			else_if = { limit = { has_country_flag = dsa_sec_superior_awake }
+				if = { limit = { OR = { has_idea = dsa_great_collapse_spirit has_idea = dsa_collapse_easing_spirit } } add_to_variable = { var = dsa_mv_superior value = 0.3 } }
+				else = { subtract_from_variable = { var = dsa_mv_superior value = 0.2 } }
+				if = { limit = { has_stability < 0.5 } add_to_variable = { var = dsa_mv_superior value = 0.5 } }
+				if = { limit = { has_war = yes } add_to_variable = { var = dsa_mv_superior value = 0.5 } }
+				if = { limit = { OR = { has_idea = dsa_martial_law_spirit has_idea = dsa_rule_by_decree_spirit has_idea = dsa_suspended_constitution_spirit has_idea = dsa_government_by_coup_spirit } } add_to_variable = { var = dsa_mv_superior value = 0.5 } }
+				if = { limit = { OR = { has_idea = dsa_dispute_lost_spirit has_idea = dsa_water_rights_lost_spirit } } add_to_variable = { var = dsa_mv_superior value = 0.5 } }
+				if = { limit = { NOT = { has_completed_focus = dsa_mch_invest_in_the_north } OR = { has_completed_focus = dsa_mch_police_the_ranges NOT = { has_government = democratic } } } add_to_variable = { var = dsa_mv_superior value = 1 } }
+				if = { limit = { has_completed_focus = dsa_mch_invest_in_the_north NOT = { has_country_flag = dsa_sec_superior_grievance_1 } } subtract_from_variable = { var = dsa_mv_superior value = 15 } set_country_flag = dsa_sec_superior_grievance_1 }
+				clamp_variable = { var = dsa_mv_superior min = 0 max = 100 }
+				if = { limit = { date > 1936.12.31 check_variable = { dsa_mv_superior > 49 } NOT = { has_country_flag = dsa_sec_superior_home_rule } NOT = { has_country_flag = dsa_sec_superior_pending } } random = { chance = 15 country_event = { id = dsa_secession.71 } } }
+			}
+		}
+		if = { limit = { has_country_flag = dsa_sec_superior_rising }
+			if = { limit = { OR = { NOT = { country_exists = SUP } owns_state = 1090 } }
+				clr_country_flag = dsa_sec_superior_rising set_variable = { var = dsa_mv_superior value = 10 } log = "DSA-LOG [GetDateText] secession superior rising ends, MCH holds the region"
+			}
+			else_if = { limit = { has_war_with = SUP SUP = { has_capitulated = yes } }
+				annex_country = { target = SUP transfer_troops = no }
+				clr_country_flag = dsa_sec_superior_rising set_variable = { var = dsa_mv_superior value = 10 } log = "DSA-LOG [GetDateText] secession superior rising crushed by MCH"
+			}
+			else_if = { limit = { NOT = { has_war_with = SUP } }
+				clr_country_flag = dsa_sec_superior_rising log = "DSA-LOG [GetDateText] secession superior rising holds against MCH (peace)"
+			}
+			else_if = { limit = { NOT = { has_country_flag = dsa_sec_superior_rising_young } 1090 = { is_controlled_by = SUP } }
+				white_peace = { tag = SUP }
+				clr_country_flag = dsa_sec_superior_rising log = "DSA-LOG [GetDateText] secession superior rising holds against MCH (white peace)"
+			}
+		}
+	}
+	if = {
+		limit = { tag = WSC }
+		if = { limit = { owns_state = 1188 NOT = { has_country_flag = dsa_sec_superior_rising } }
+			if = { limit = { NOT = { has_country_flag = dsa_sec_superior_awake } country_exists = SUP } set_country_flag = dsa_sec_superior_awake add_to_variable = { var = dsa_mv_superior value = 35 } country_event = { id = dsa_state_breakaway.11 days = 2 } log = "DSA-LOG [GetDateText] secession superior wakes in WSC" }
+			else_if = { limit = { has_country_flag = dsa_sec_superior_awake }
+				if = { limit = { OR = { has_idea = dsa_great_collapse_spirit has_idea = dsa_collapse_easing_spirit } } add_to_variable = { var = dsa_mv_superior value = 0.3 } }
+				else = { subtract_from_variable = { var = dsa_mv_superior value = 0.2 } }
+				if = { limit = { has_stability < 0.5 } add_to_variable = { var = dsa_mv_superior value = 0.5 } }
+				if = { limit = { has_war = yes } add_to_variable = { var = dsa_mv_superior value = 0.5 } }
+				if = { limit = { OR = { has_idea = dsa_martial_law_spirit has_idea = dsa_rule_by_decree_spirit has_idea = dsa_suspended_constitution_spirit has_idea = dsa_government_by_coup_spirit } } add_to_variable = { var = dsa_mv_superior value = 0.5 } }
+				if = { limit = { OR = { has_idea = dsa_dispute_lost_spirit has_idea = dsa_water_rights_lost_spirit } } add_to_variable = { var = dsa_mv_superior value = 0.5 } }
+				if = { limit = { has_completed_focus = dsa_wsc_superior_harbour NOT = { has_country_flag = dsa_sec_superior_grievance_2 } } subtract_from_variable = { var = dsa_mv_superior value = 10 } set_country_flag = dsa_sec_superior_grievance_2 }
+				clamp_variable = { var = dsa_mv_superior min = 0 max = 100 }
+				if = { limit = { date > 1936.12.31 check_variable = { dsa_mv_superior > 49 } NOT = { has_country_flag = dsa_sec_superior_home_rule } NOT = { has_country_flag = dsa_sec_superior_pending } } random = { chance = 15 country_event = { id = dsa_secession.72 } } }
+			}
+		}
+		if = { limit = { has_country_flag = dsa_sec_superior_rising }
+			if = { limit = { OR = { NOT = { country_exists = SUP } owns_state = 1188 } }
+				clr_country_flag = dsa_sec_superior_rising set_variable = { var = dsa_mv_superior value = 10 } log = "DSA-LOG [GetDateText] secession superior rising ends, WSC holds the region"
+			}
+			else_if = { limit = { has_war_with = SUP SUP = { has_capitulated = yes } }
+				annex_country = { target = SUP transfer_troops = no }
+				clr_country_flag = dsa_sec_superior_rising set_variable = { var = dsa_mv_superior value = 10 } log = "DSA-LOG [GetDateText] secession superior rising crushed by WSC"
+			}
+			else_if = { limit = { NOT = { has_war_with = SUP } }
+				clr_country_flag = dsa_sec_superior_rising log = "DSA-LOG [GetDateText] secession superior rising holds against WSC (peace)"
+			}
+			else_if = { limit = { NOT = { has_country_flag = dsa_sec_superior_rising_young } 1188 = { is_controlled_by = SUP } }
+				white_peace = { tag = SUP }
+				clr_country_flag = dsa_sec_superior_rising log = "DSA-LOG [GetDateText] secession superior rising holds against WSC (white peace)"
+			}
+		}
+	}
+	if = {
+		limit = { tag = TEN }
+		if = { limit = { owns_state = 1165 NOT = { has_country_flag = dsa_sec_franklin_rising } }
+			if = { limit = { NOT = { has_country_flag = dsa_sec_franklin_awake } OR = { has_country_flag = dsa_ten_convention_closed AND = { has_idea = dsa_ten_grand_divisions_spirit OR = { NOT = { has_government = democratic } has_idea = dsa_martial_law_spirit has_idea = dsa_rule_by_decree_spirit has_idea = dsa_suspended_constitution_spirit has_idea = dsa_government_by_coup_spirit } } } } set_country_flag = dsa_sec_franklin_awake add_to_variable = { var = dsa_mv_franklin value = 40 } country_event = { id = dsa_state_breakaway.12 days = 2 } log = "DSA-LOG [GetDateText] secession franklin wakes in TEN" }
+			else_if = { limit = { has_country_flag = dsa_sec_franklin_awake }
+				if = { limit = { has_stability < 0.5 } add_to_variable = { var = dsa_mv_franklin value = 0.5 } }
+				if = { limit = { has_war = yes } add_to_variable = { var = dsa_mv_franklin value = 0.5 } }
+				if = { limit = { OR = { has_idea = dsa_martial_law_spirit has_idea = dsa_rule_by_decree_spirit has_idea = dsa_suspended_constitution_spirit has_idea = dsa_government_by_coup_spirit } } add_to_variable = { var = dsa_mv_franklin value = 0.5 } }
+				if = { limit = { OR = { has_idea = dsa_dispute_lost_spirit has_idea = dsa_water_rights_lost_spirit } } add_to_variable = { var = dsa_mv_franklin value = 0.5 } }
+				if = { limit = { has_idea = dsa_ten_grand_divisions_spirit } add_to_variable = { var = dsa_mv_franklin value = 0.5 } }
+				if = { limit = { OR = { has_country_flag = dsa_ten_convention_closed NOT = { has_government = democratic } } } add_to_variable = { var = dsa_mv_franklin value = 0.5 } }
+				if = { limit = { has_completed_focus = dsa_ten_mountain_republicans NOT = { has_country_flag = dsa_sec_franklin_grievance_2 } } subtract_from_variable = { var = dsa_mv_franklin value = 15 } set_country_flag = dsa_sec_franklin_grievance_2 }
+				clamp_variable = { var = dsa_mv_franklin min = 0 max = 100 }
+				if = { limit = { date > 1936.12.31 check_variable = { dsa_mv_franklin > 49 } NOT = { has_country_flag = dsa_sec_franklin_home_rule } NOT = { has_country_flag = dsa_sec_franklin_pending } } random = { chance = 15 country_event = { id = dsa_secession.81 } } }
+			}
+		}
+		if = { limit = { has_country_flag = dsa_sec_franklin_rising }
+			if = { limit = { OR = { NOT = { country_exists = FRK } owns_state = 1165 } }
+				clr_country_flag = dsa_sec_franklin_rising set_variable = { var = dsa_mv_franklin value = 10 } log = "DSA-LOG [GetDateText] secession franklin rising ends, TEN holds the region"
+			}
+			else_if = { limit = { has_war_with = FRK FRK = { has_capitulated = yes } }
+				annex_country = { target = FRK transfer_troops = no }
+				clr_country_flag = dsa_sec_franklin_rising set_variable = { var = dsa_mv_franklin value = 10 } log = "DSA-LOG [GetDateText] secession franklin rising crushed by TEN"
+			}
+			else_if = { limit = { NOT = { has_war_with = FRK } }
+				clr_country_flag = dsa_sec_franklin_rising log = "DSA-LOG [GetDateText] secession franklin rising holds against TEN (peace)"
+			}
+			else_if = { limit = { NOT = { has_country_flag = dsa_sec_franklin_rising_young } 1165 = { is_controlled_by = FRK } }
+				white_peace = { tag = FRK }
+				clr_country_flag = dsa_sec_franklin_rising log = "DSA-LOG [GetDateText] secession franklin rising holds against TEN (white peace)"
+			}
+		}
+	}
+	if = {
+		limit = { tag = IDA }
+		if = { limit = { owns_state = 1112 NOT = { has_country_flag = dsa_sec_lincoln_rising } }
+			if = { limit = { OR = { has_idea = dsa_great_collapse_spirit has_idea = dsa_collapse_easing_spirit } } add_to_variable = { var = dsa_mv_lincoln value = 0.3 } }
+			else = { subtract_from_variable = { var = dsa_mv_lincoln value = 0.2 } }
+			if = { limit = { has_stability < 0.5 } add_to_variable = { var = dsa_mv_lincoln value = 0.5 } }
+			if = { limit = { has_war = yes } add_to_variable = { var = dsa_mv_lincoln value = 0.5 } }
+			if = { limit = { OR = { has_idea = dsa_martial_law_spirit has_idea = dsa_rule_by_decree_spirit has_idea = dsa_suspended_constitution_spirit has_idea = dsa_government_by_coup_spirit } } add_to_variable = { var = dsa_mv_lincoln value = 0.5 } }
+			if = { limit = { OR = { has_idea = dsa_dispute_lost_spirit has_idea = dsa_water_rights_lost_spirit } } add_to_variable = { var = dsa_mv_lincoln value = 0.5 } }
+			if = { limit = { NOT = { has_country_flag = dsa_sec_lincoln_conceded } } add_to_variable = { var = dsa_mv_lincoln value = 0.5 } }
+			if = { limit = { country_exists = LNC } add_to_variable = { var = dsa_mv_lincoln value = 0.5 } }
+			clamp_variable = { var = dsa_mv_lincoln min = 0 max = 100 }
+			if = { limit = { date > 1936.12.31 check_variable = { dsa_mv_lincoln > 49 } NOT = { has_country_flag = dsa_sec_lincoln_home_rule } NOT = { has_country_flag = dsa_sec_lincoln_pending } } random = { chance = 15 country_event = { id = dsa_secession.91 } } }
+		}
+		if = { limit = { has_country_flag = dsa_sec_lincoln_rising }
+			if = { limit = { OR = { NOT = { country_exists = LNC } owns_state = 1112 } }
+				clr_country_flag = dsa_sec_lincoln_rising set_variable = { var = dsa_mv_lincoln value = 10 } log = "DSA-LOG [GetDateText] secession lincoln rising ends, IDA holds the region"
+			}
+			else_if = { limit = { has_war_with = LNC LNC = { has_capitulated = yes } }
+				annex_country = { target = LNC transfer_troops = no }
+				clr_country_flag = dsa_sec_lincoln_rising set_variable = { var = dsa_mv_lincoln value = 10 } log = "DSA-LOG [GetDateText] secession lincoln rising crushed by IDA"
+			}
+			else_if = { limit = { NOT = { has_war_with = LNC } }
+				clr_country_flag = dsa_sec_lincoln_rising log = "DSA-LOG [GetDateText] secession lincoln rising holds against IDA (peace)"
+			}
+			else_if = { limit = { NOT = { has_country_flag = dsa_sec_lincoln_rising_young } 1112 = { is_controlled_by = LNC } }
+				white_peace = { tag = LNC }
+				clr_country_flag = dsa_sec_lincoln_rising log = "DSA-LOG [GetDateText] secession lincoln rising holds against IDA (white peace)"
+			}
+		}
+	}
+	if = {
+		limit = { tag = WSH }
+		if = { limit = { owns_state = 1130 NOT = { has_country_flag = dsa_sec_lincoln_rising } }
+			if = { limit = { OR = { has_idea = dsa_great_collapse_spirit has_idea = dsa_collapse_easing_spirit } } add_to_variable = { var = dsa_mv_lincoln value = 0.3 } }
+			else = { subtract_from_variable = { var = dsa_mv_lincoln value = 0.2 } }
+			if = { limit = { has_stability < 0.5 } add_to_variable = { var = dsa_mv_lincoln value = 0.5 } }
+			if = { limit = { has_war = yes } add_to_variable = { var = dsa_mv_lincoln value = 0.5 } }
+			if = { limit = { OR = { has_idea = dsa_martial_law_spirit has_idea = dsa_rule_by_decree_spirit has_idea = dsa_suspended_constitution_spirit has_idea = dsa_government_by_coup_spirit } } add_to_variable = { var = dsa_mv_lincoln value = 0.5 } }
+			if = { limit = { OR = { has_idea = dsa_dispute_lost_spirit has_idea = dsa_water_rights_lost_spirit } } add_to_variable = { var = dsa_mv_lincoln value = 0.5 } }
+			if = { limit = { has_completed_focus = dsa_wsh_the_pumpers } add_to_variable = { var = dsa_mv_lincoln value = 0.5 } }
+			if = { limit = { has_completed_focus = dsa_wsh_spokanes_hinterland NOT = { has_country_flag = dsa_sec_lincoln_grievance_2 } } subtract_from_variable = { var = dsa_mv_lincoln value = 15 } set_country_flag = dsa_sec_lincoln_grievance_2 }
+			if = { limit = { country_exists = LNC } add_to_variable = { var = dsa_mv_lincoln value = 0.5 } }
+			clamp_variable = { var = dsa_mv_lincoln min = 0 max = 100 }
+			if = { limit = { date > 1936.12.31 check_variable = { dsa_mv_lincoln > 49 } NOT = { has_country_flag = dsa_sec_lincoln_home_rule } NOT = { has_country_flag = dsa_sec_lincoln_pending } } random = { chance = 15 country_event = { id = dsa_secession.92 } } }
+		}
+		if = { limit = { has_country_flag = dsa_sec_lincoln_rising }
+			if = { limit = { OR = { NOT = { country_exists = LNC } owns_state = 1130 } }
+				clr_country_flag = dsa_sec_lincoln_rising set_variable = { var = dsa_mv_lincoln value = 10 } log = "DSA-LOG [GetDateText] secession lincoln rising ends, WSH holds the region"
+			}
+			else_if = { limit = { has_war_with = LNC LNC = { has_capitulated = yes } }
+				annex_country = { target = LNC transfer_troops = no }
+				clr_country_flag = dsa_sec_lincoln_rising set_variable = { var = dsa_mv_lincoln value = 10 } log = "DSA-LOG [GetDateText] secession lincoln rising crushed by WSH"
+			}
+			else_if = { limit = { NOT = { has_war_with = LNC } }
+				clr_country_flag = dsa_sec_lincoln_rising log = "DSA-LOG [GetDateText] secession lincoln rising holds against WSH (peace)"
+			}
+			else_if = { limit = { NOT = { has_country_flag = dsa_sec_lincoln_rising_young } 1130 = { is_controlled_by = LNC } }
+				white_peace = { tag = LNC }
+				clr_country_flag = dsa_sec_lincoln_rising log = "DSA-LOG [GetDateText] secession lincoln rising holds against WSH (white peace)"
+			}
+		}
+	}
+	if = {
+		limit = { tag = ILL }
+		if = { limit = { owns_state = 1162 NOT = { has_country_flag = dsa_sec_chicago_rising } }
+			if = { limit = { OR = { has_idea = dsa_great_collapse_spirit has_idea = dsa_collapse_easing_spirit } } add_to_variable = { var = dsa_mv_chicago value = 0.3 } }
+			else = { subtract_from_variable = { var = dsa_mv_chicago value = 0.2 } }
+			if = { limit = { has_stability < 0.5 } add_to_variable = { var = dsa_mv_chicago value = 0.5 } }
+			if = { limit = { has_war = yes } add_to_variable = { var = dsa_mv_chicago value = 0.5 } }
+			if = { limit = { OR = { has_idea = dsa_martial_law_spirit has_idea = dsa_rule_by_decree_spirit has_idea = dsa_suspended_constitution_spirit has_idea = dsa_government_by_coup_spirit } } add_to_variable = { var = dsa_mv_chicago value = 0.5 } }
+			if = { limit = { OR = { has_idea = dsa_dispute_lost_spirit has_idea = dsa_water_rights_lost_spirit } } add_to_variable = { var = dsa_mv_chicago value = 0.5 } }
+			if = { limit = { has_idea = dsa_ill_springfield_city_hall_spirit } add_to_variable = { var = dsa_mv_chicago value = 0.4 } }
+			if = { limit = { NOT = { has_country_flag = dsa_ill_machine_rules } OR = { has_completed_focus = dsa_ill_judges_republic has_government = fascism has_idea = dsa_martial_law_spirit has_idea = dsa_rule_by_decree_spirit has_idea = dsa_suspended_constitution_spirit has_idea = dsa_government_by_coup_spirit } } add_to_variable = { var = dsa_mv_chicago value = 0.6 } }
+			if = { limit = { has_country_flag = dsa_ill_machine_rules } subtract_from_variable = { var = dsa_mv_chicago value = 1 } }
+			clamp_variable = { var = dsa_mv_chicago min = 0 max = 100 }
+			if = { limit = { date > 1936.12.31 check_variable = { dsa_mv_chicago > 49 } NOT = { has_country_flag = dsa_sec_chicago_home_rule } NOT = { has_country_flag = dsa_sec_chicago_pending } } random = { chance = 15 country_event = { id = dsa_secession.101 } } }
+		}
+		if = { limit = { has_country_flag = dsa_sec_chicago_rising }
+			if = { limit = { OR = { NOT = { country_exists = CHC } owns_state = 1162 } }
+				clr_country_flag = dsa_sec_chicago_rising set_variable = { var = dsa_mv_chicago value = 10 } log = "DSA-LOG [GetDateText] secession chicago rising ends, ILL holds the region"
+			}
+			else_if = { limit = { has_war_with = CHC CHC = { has_capitulated = yes } }
+				annex_country = { target = CHC transfer_troops = no }
+				clr_country_flag = dsa_sec_chicago_rising set_variable = { var = dsa_mv_chicago value = 10 } log = "DSA-LOG [GetDateText] secession chicago rising crushed by ILL"
+			}
+			else_if = { limit = { NOT = { has_war_with = CHC } }
+				clr_country_flag = dsa_sec_chicago_rising log = "DSA-LOG [GetDateText] secession chicago rising holds against ILL (peace)"
+			}
+			else_if = { limit = { NOT = { has_country_flag = dsa_sec_chicago_rising_young } 1162 = { is_controlled_by = CHC } }
+				white_peace = { tag = CHC }
+				clr_country_flag = dsa_sec_chicago_rising log = "DSA-LOG [GetDateText] secession chicago rising holds against ILL (white peace)"
+			}
+		}
+	}
+	if = {
 		limit = { tag = HAW }
 		if = { limit = { owns_state = 1244 NOT = { has_country_flag = dsa_sec_outer_islands_rising } }
 			if = { limit = { has_stability < 0.5 } add_to_variable = { var = dsa_mv_outer_islands value = 0.5 } }
@@ -249,7 +444,7 @@ dsa_secessions_monthly = {
 			if = { limit = { OR = { has_country_flag = dsa_haw_ruled_by_garrison has_country_flag = dsa_haw_ruled_by_sugar } } add_to_variable = { var = dsa_mv_outer_islands value = 1 } }
 			if = { limit = { has_country_flag = dsa_haw_ruled_by_crown } subtract_from_variable = { var = dsa_mv_outer_islands value = 2 } }
 			clamp_variable = { var = dsa_mv_outer_islands min = 0 max = 100 }
-			if = { limit = { date > 1936.12.31 check_variable = { dsa_mv_outer_islands > 49 } NOT = { has_country_flag = dsa_sec_outer_islands_home_rule } NOT = { has_country_flag = dsa_sec_outer_islands_pending } } random = { chance = 15 country_event = { id = dsa_secession.71 } } }
+			if = { limit = { date > 1936.12.31 check_variable = { dsa_mv_outer_islands > 49 } NOT = { has_country_flag = dsa_sec_outer_islands_home_rule } NOT = { has_country_flag = dsa_sec_outer_islands_pending } } random = { chance = 15 country_event = { id = dsa_secession.111 } } }
 		}
 		if = { limit = { has_country_flag = dsa_sec_outer_islands_rising }
 			if = { limit = { OR = { NOT = { country_exists = HWO } owns_state = 1244 } }
@@ -639,6 +834,313 @@ dsa_sec_free_city_rise_NYK = {
 		set_country_flag = dsa_sec_free_city_rising
 		set_country_flag = { flag = dsa_sec_free_city_rising_young value = 1 days = 365 }
 		log = "DSA-LOG [GetDateText] secession free_city 1151 rises against NYK as NYC"
+	}
+}
+
+dsa_sec_superior_claims = {
+}
+
+dsa_sec_superior_setup_MCH = {
+	set_capital = { state = 1090 }
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+	set_popularities = { democratic = 55 neutrality = 25 fascism = 12 communism = 8 }
+	create_country_leader = { name = "The Ontonagon Convention" desc = "" picture = "gfx/leaders/ARG/portrait_south_america_generic_leader_1.dds" ideology = liberalism traits = { } }
+	add_timed_idea = { idea = dsa_newly_independent_spirit days = 730 }
+	add_ideas = dsa_sup_dead_shafts_spirit
+	add_ideas = dsa_sup_long_winter_spirit
+	load_focus_tree = dsa_sup_tree
+}
+
+dsa_sec_superior_release_MCH = {
+	custom_effect_tooltip = dsa_sec_tt_release_superior_MCH
+	add_stability = -0.05
+	hidden_effect = {
+
+		if = { limit = { NOT = { country_exists = SUP } } set_country_flag = dsa_sec_superior_released_new }
+		if = { limit = { is_ai = no NOT = { country_exists = SUP } } country_event = { id = dsa_secession.907 days = 1 } }
+		if = { limit = { country_exists = SUP } SUP = { transfer_state = 1090 } 1090 = { add_core_of = SUP } }
+		else = { 1090 = { add_core_of = SUP } release = SUP SUP = { dsa_sec_superior_setup_MCH = yes } }
+		SUP = { dsa_sec_superior_claims = yes }
+		set_variable = { var = dsa_mv_superior value = 0 }
+		set_country_flag = dsa_sec_superior_lost
+		set_country_flag = { flag = dsa_sec_superior_lost_recent value = 1 days = 365 }
+		if = { limit = { has_country_flag = dsa_sec_superior_released_new } SUP = { load_oob = "SUP_MCH" } clr_country_flag = dsa_sec_superior_released_new }
+		log = "DSA-LOG [GetDateText] secession superior MCH lets 1090 go to SUP"
+	}
+}
+
+dsa_sec_superior_rise_MCH = {
+	custom_effect_tooltip = dsa_sec_tt_rise_superior_MCH
+	add_stability = -0.1
+	hidden_effect = {
+
+		if = { limit = { is_ai = no NOT = { country_exists = SUP } } country_event = { id = dsa_secession.907 days = 1 } }
+		if = { limit = { country_exists = SUP } SUP = { transfer_state = 1090 } 1090 = { add_core_of = SUP } }
+		else = { 1090 = { add_core_of = SUP } release = SUP SUP = { dsa_sec_superior_setup_MCH = yes } }
+		SUP = { dsa_sec_superior_claims = yes }
+		set_variable = { var = dsa_mv_superior value = 0 }
+		set_country_flag = dsa_sec_superior_lost
+		set_country_flag = { flag = dsa_sec_superior_lost_recent value = 1 days = 365 }
+		SUP = { load_oob = "SUP_MCH_rising" }
+		declare_war_on = { target = SUP type = annex_everything }
+		set_country_flag = dsa_sec_superior_rising
+		set_country_flag = { flag = dsa_sec_superior_rising_young value = 1 days = 365 }
+		log = "DSA-LOG [GetDateText] secession superior 1090 rises against MCH as SUP"
+	}
+}
+
+dsa_sec_superior_setup_WSC = {
+	set_capital = { state = 1188 }
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+	set_popularities = { democratic = 55 neutrality = 25 fascism = 12 communism = 8 }
+	create_country_leader = { name = "The Ashland Convention" desc = "" picture = "gfx/leaders/ARG/portrait_south_america_generic_leader_1.dds" ideology = liberalism traits = { } }
+	add_timed_idea = { idea = dsa_newly_independent_spirit days = 730 }
+	add_ideas = dsa_sup_dead_shafts_spirit
+	add_ideas = dsa_sup_long_winter_spirit
+	load_focus_tree = dsa_sup_tree
+}
+
+dsa_sec_superior_release_WSC = {
+	custom_effect_tooltip = dsa_sec_tt_release_superior_WSC
+	add_stability = -0.05
+	hidden_effect = {
+
+		if = { limit = { NOT = { country_exists = SUP } } set_country_flag = dsa_sec_superior_released_new }
+		if = { limit = { is_ai = no NOT = { country_exists = SUP } } country_event = { id = dsa_secession.907 days = 1 } }
+		if = { limit = { country_exists = SUP } SUP = { transfer_state = 1188 } 1188 = { add_core_of = SUP } }
+		else = { 1188 = { add_core_of = SUP } release = SUP SUP = { dsa_sec_superior_setup_WSC = yes } }
+		SUP = { dsa_sec_superior_claims = yes }
+		set_variable = { var = dsa_mv_superior value = 0 }
+		set_country_flag = dsa_sec_superior_lost
+		set_country_flag = { flag = dsa_sec_superior_lost_recent value = 1 days = 365 }
+		if = { limit = { has_country_flag = dsa_sec_superior_released_new } SUP = { load_oob = "SUP_WSC" } clr_country_flag = dsa_sec_superior_released_new }
+		log = "DSA-LOG [GetDateText] secession superior WSC lets 1188 go to SUP"
+	}
+}
+
+dsa_sec_superior_rise_WSC = {
+	custom_effect_tooltip = dsa_sec_tt_rise_superior_WSC
+	add_stability = -0.1
+	hidden_effect = {
+
+		if = { limit = { is_ai = no NOT = { country_exists = SUP } } country_event = { id = dsa_secession.907 days = 1 } }
+		if = { limit = { country_exists = SUP } SUP = { transfer_state = 1188 } 1188 = { add_core_of = SUP } }
+		else = { 1188 = { add_core_of = SUP } release = SUP SUP = { dsa_sec_superior_setup_WSC = yes } }
+		SUP = { dsa_sec_superior_claims = yes }
+		set_variable = { var = dsa_mv_superior value = 0 }
+		set_country_flag = dsa_sec_superior_lost
+		set_country_flag = { flag = dsa_sec_superior_lost_recent value = 1 days = 365 }
+		SUP = { load_oob = "SUP_WSC_rising" }
+		declare_war_on = { target = SUP type = annex_everything }
+		set_country_flag = dsa_sec_superior_rising
+		set_country_flag = { flag = dsa_sec_superior_rising_young value = 1 days = 365 }
+		log = "DSA-LOG [GetDateText] secession superior 1188 rises against WSC as SUP"
+	}
+}
+
+dsa_sec_franklin_claims = {
+}
+
+dsa_sec_franklin_setup_TEN = {
+	set_capital = { state = 1165 }
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+	set_popularities = { democratic = 55 neutrality = 25 fascism = 12 communism = 8 }
+	create_country_leader = { name = "The Greeneville Convention" desc = "" picture = "gfx/leaders/ARG/portrait_south_america_generic_leader_1.dds" ideology = conservatism traits = { } }
+	add_timed_idea = { idea = dsa_newly_independent_spirit days = 730 }
+	add_ideas = dsa_frk_unlit_valley_spirit
+	add_ideas = dsa_frk_old_quarrels_spirit
+	add_ideas = dsa_frk_company_towns_spirit
+	load_focus_tree = dsa_frk_tree
+}
+
+dsa_sec_franklin_release_TEN = {
+	custom_effect_tooltip = dsa_sec_tt_release_franklin_TEN
+	add_stability = -0.05
+	hidden_effect = {
+
+		if = { limit = { NOT = { country_exists = FRK } } set_country_flag = dsa_sec_franklin_released_new }
+		if = { limit = { is_ai = no NOT = { country_exists = FRK } } country_event = { id = dsa_secession.908 days = 1 } }
+		if = { limit = { country_exists = FRK } FRK = { transfer_state = 1165 } 1165 = { add_core_of = FRK } }
+		else = { 1165 = { add_core_of = FRK } release = FRK FRK = { dsa_sec_franklin_setup_TEN = yes } }
+		FRK = { dsa_sec_franklin_claims = yes }
+		set_variable = { var = dsa_mv_franklin value = 0 }
+		set_country_flag = dsa_sec_franklin_lost
+		set_country_flag = { flag = dsa_sec_franklin_lost_recent value = 1 days = 365 }
+		if = { limit = { has_country_flag = dsa_sec_franklin_released_new } FRK = { load_oob = "FRK_TEN" } clr_country_flag = dsa_sec_franklin_released_new }
+		log = "DSA-LOG [GetDateText] secession franklin TEN lets 1165 go to FRK"
+	}
+}
+
+dsa_sec_franklin_rise_TEN = {
+	custom_effect_tooltip = dsa_sec_tt_rise_franklin_TEN
+	add_stability = -0.1
+	hidden_effect = {
+
+		if = { limit = { is_ai = no NOT = { country_exists = FRK } } country_event = { id = dsa_secession.908 days = 1 } }
+		if = { limit = { country_exists = FRK } FRK = { transfer_state = 1165 } 1165 = { add_core_of = FRK } }
+		else = { 1165 = { add_core_of = FRK } release = FRK FRK = { dsa_sec_franklin_setup_TEN = yes } }
+		FRK = { dsa_sec_franklin_claims = yes }
+		set_variable = { var = dsa_mv_franklin value = 0 }
+		set_country_flag = dsa_sec_franklin_lost
+		set_country_flag = { flag = dsa_sec_franklin_lost_recent value = 1 days = 365 }
+		FRK = { load_oob = "FRK_TEN_rising" }
+		declare_war_on = { target = FRK type = annex_everything }
+		set_country_flag = dsa_sec_franklin_rising
+		set_country_flag = { flag = dsa_sec_franklin_rising_young value = 1 days = 365 }
+		log = "DSA-LOG [GetDateText] secession franklin 1165 rises against TEN as FRK"
+	}
+}
+
+dsa_sec_lincoln_claims = {
+}
+
+dsa_sec_lincoln_setup_IDA = {
+	set_capital = { state = 1112 }
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+	set_popularities = { democratic = 55 neutrality = 25 fascism = 12 communism = 8 }
+	create_country_leader = { name = "The Lewiston Convention" desc = "" picture = "gfx/leaders/ARG/portrait_south_america_generic_leader_1.dds" ideology = conservatism traits = { } }
+	add_timed_idea = { idea = dsa_newly_independent_spirit days = 730 }
+	add_ideas = dsa_lnc_two_cities_spirit
+	add_ideas = dsa_lnc_scrip_spirit
+	load_focus_tree = dsa_lnc_tree
+}
+
+dsa_sec_lincoln_release_IDA = {
+	custom_effect_tooltip = dsa_sec_tt_release_lincoln_IDA
+	add_stability = -0.05
+	hidden_effect = {
+
+		if = { limit = { NOT = { country_exists = LNC } } set_country_flag = dsa_sec_lincoln_released_new }
+		if = { limit = { is_ai = no NOT = { country_exists = LNC } } country_event = { id = dsa_secession.909 days = 1 } }
+		if = { limit = { country_exists = LNC } LNC = { transfer_state = 1112 } 1112 = { add_core_of = LNC } }
+		else = { 1112 = { add_core_of = LNC } release = LNC LNC = { dsa_sec_lincoln_setup_IDA = yes } }
+		LNC = { dsa_sec_lincoln_claims = yes }
+		set_variable = { var = dsa_mv_lincoln value = 0 }
+		set_country_flag = dsa_sec_lincoln_lost
+		set_country_flag = { flag = dsa_sec_lincoln_lost_recent value = 1 days = 365 }
+		if = { limit = { has_country_flag = dsa_sec_lincoln_released_new } LNC = { load_oob = "LNC_IDA" } clr_country_flag = dsa_sec_lincoln_released_new }
+		log = "DSA-LOG [GetDateText] secession lincoln IDA lets 1112 go to LNC"
+	}
+}
+
+dsa_sec_lincoln_rise_IDA = {
+	custom_effect_tooltip = dsa_sec_tt_rise_lincoln_IDA
+	add_stability = -0.1
+	hidden_effect = {
+
+		if = { limit = { is_ai = no NOT = { country_exists = LNC } } country_event = { id = dsa_secession.909 days = 1 } }
+		if = { limit = { country_exists = LNC } LNC = { transfer_state = 1112 } 1112 = { add_core_of = LNC } }
+		else = { 1112 = { add_core_of = LNC } release = LNC LNC = { dsa_sec_lincoln_setup_IDA = yes } }
+		LNC = { dsa_sec_lincoln_claims = yes }
+		set_variable = { var = dsa_mv_lincoln value = 0 }
+		set_country_flag = dsa_sec_lincoln_lost
+		set_country_flag = { flag = dsa_sec_lincoln_lost_recent value = 1 days = 365 }
+		LNC = { load_oob = "LNC_IDA_rising" }
+		declare_war_on = { target = LNC type = annex_everything }
+		set_country_flag = dsa_sec_lincoln_rising
+		set_country_flag = { flag = dsa_sec_lincoln_rising_young value = 1 days = 365 }
+		log = "DSA-LOG [GetDateText] secession lincoln 1112 rises against IDA as LNC"
+	}
+}
+
+dsa_sec_lincoln_setup_WSH = {
+	set_capital = { state = 1130 }
+	set_politics = { ruling_party = democratic elections_allowed = yes }
+	set_popularities = { democratic = 55 neutrality = 25 fascism = 12 communism = 8 }
+	create_country_leader = { name = "The Spokane Convention" desc = "" picture = "gfx/leaders/ARG/portrait_south_america_generic_leader_1.dds" ideology = conservatism traits = { } }
+	add_timed_idea = { idea = dsa_newly_independent_spirit days = 730 }
+	add_ideas = dsa_lnc_two_cities_spirit
+	add_ideas = dsa_lnc_scrip_spirit
+	load_focus_tree = dsa_lnc_tree
+}
+
+dsa_sec_lincoln_release_WSH = {
+	custom_effect_tooltip = dsa_sec_tt_release_lincoln_WSH
+	add_stability = -0.05
+	hidden_effect = {
+
+		if = { limit = { NOT = { country_exists = LNC } } set_country_flag = dsa_sec_lincoln_released_new }
+		if = { limit = { is_ai = no NOT = { country_exists = LNC } } country_event = { id = dsa_secession.909 days = 1 } }
+		if = { limit = { country_exists = LNC } LNC = { transfer_state = 1130 } 1130 = { add_core_of = LNC } }
+		else = { 1130 = { add_core_of = LNC } release = LNC LNC = { dsa_sec_lincoln_setup_WSH = yes } }
+		LNC = { dsa_sec_lincoln_claims = yes }
+		set_variable = { var = dsa_mv_lincoln value = 0 }
+		set_country_flag = dsa_sec_lincoln_lost
+		set_country_flag = { flag = dsa_sec_lincoln_lost_recent value = 1 days = 365 }
+		if = { limit = { has_country_flag = dsa_sec_lincoln_released_new } LNC = { load_oob = "LNC_WSH" } clr_country_flag = dsa_sec_lincoln_released_new }
+		log = "DSA-LOG [GetDateText] secession lincoln WSH lets 1130 go to LNC"
+	}
+}
+
+dsa_sec_lincoln_rise_WSH = {
+	custom_effect_tooltip = dsa_sec_tt_rise_lincoln_WSH
+	add_stability = -0.1
+	hidden_effect = {
+
+		if = { limit = { is_ai = no NOT = { country_exists = LNC } } country_event = { id = dsa_secession.909 days = 1 } }
+		if = { limit = { country_exists = LNC } LNC = { transfer_state = 1130 } 1130 = { add_core_of = LNC } }
+		else = { 1130 = { add_core_of = LNC } release = LNC LNC = { dsa_sec_lincoln_setup_WSH = yes } }
+		LNC = { dsa_sec_lincoln_claims = yes }
+		set_variable = { var = dsa_mv_lincoln value = 0 }
+		set_country_flag = dsa_sec_lincoln_lost
+		set_country_flag = { flag = dsa_sec_lincoln_lost_recent value = 1 days = 365 }
+		LNC = { load_oob = "LNC_WSH_rising" }
+		declare_war_on = { target = LNC type = annex_everything }
+		set_country_flag = dsa_sec_lincoln_rising
+		set_country_flag = { flag = dsa_sec_lincoln_rising_young value = 1 days = 365 }
+		log = "DSA-LOG [GetDateText] secession lincoln 1130 rises against WSH as LNC"
+	}
+}
+
+dsa_sec_chicago_claims = {
+}
+
+dsa_sec_chicago_setup_ILL = {
+	set_capital = { state = 1162 }
+	set_politics = { ruling_party = neutrality elections_allowed = no }
+	set_popularities = { neutrality = 55 democratic = 25 fascism = 12 communism = 8 }
+	create_country_leader = { name = "Edward J. Kelly" desc = "" picture = "gfx/leaders/USA/Portrait_USA_Generic_2.dds" ideology = oligarchism traits = { } }
+	add_timed_idea = { idea = dsa_newly_independent_spirit days = 730 }
+	add_ideas = dsa_chc_unpaid_city_spirit
+	add_ideas = dsa_chc_covenants_spirit
+	load_focus_tree = dsa_chc_tree
+}
+
+dsa_sec_chicago_release_ILL = {
+	custom_effect_tooltip = dsa_sec_tt_release_chicago_ILL
+	add_stability = -0.05
+	hidden_effect = {
+		if = { limit = { has_character = dsa_ill_edward_kelly } retire_character = dsa_ill_edward_kelly set_country_flag = dsa_ill_edward_kelly_arrived }
+		if = { limit = { NOT = { country_exists = CHC } } set_country_flag = dsa_sec_chicago_released_new }
+		if = { limit = { is_ai = no NOT = { country_exists = CHC } } country_event = { id = dsa_secession.910 days = 1 } }
+		if = { limit = { country_exists = CHC } CHC = { transfer_state = 1162 } 1162 = { add_core_of = CHC } }
+		else = { 1162 = { add_core_of = CHC } release = CHC CHC = { dsa_sec_chicago_setup_ILL = yes } }
+		CHC = { dsa_sec_chicago_claims = yes }
+		set_variable = { var = dsa_mv_chicago value = 0 }
+		set_country_flag = dsa_sec_chicago_lost
+		set_country_flag = { flag = dsa_sec_chicago_lost_recent value = 1 days = 365 }
+		if = { limit = { has_country_flag = dsa_sec_chicago_released_new } CHC = { load_oob = "CHC_ILL" } clr_country_flag = dsa_sec_chicago_released_new }
+		log = "DSA-LOG [GetDateText] secession chicago ILL lets 1162 go to CHC"
+	}
+}
+
+dsa_sec_chicago_rise_ILL = {
+	custom_effect_tooltip = dsa_sec_tt_rise_chicago_ILL
+	add_stability = -0.1
+	hidden_effect = {
+		if = { limit = { has_character = dsa_ill_edward_kelly } retire_character = dsa_ill_edward_kelly set_country_flag = dsa_ill_edward_kelly_arrived }
+		if = { limit = { is_ai = no NOT = { country_exists = CHC } } country_event = { id = dsa_secession.910 days = 1 } }
+		if = { limit = { country_exists = CHC } CHC = { transfer_state = 1162 } 1162 = { add_core_of = CHC } }
+		else = { 1162 = { add_core_of = CHC } release = CHC CHC = { dsa_sec_chicago_setup_ILL = yes } }
+		CHC = { dsa_sec_chicago_claims = yes }
+		set_variable = { var = dsa_mv_chicago value = 0 }
+		set_country_flag = dsa_sec_chicago_lost
+		set_country_flag = { flag = dsa_sec_chicago_lost_recent value = 1 days = 365 }
+		CHC = { load_oob = "CHC_ILL_rising" }
+		declare_war_on = { target = CHC type = annex_everything }
+		set_country_flag = dsa_sec_chicago_rising
+		set_country_flag = { flag = dsa_sec_chicago_rising_young value = 1 days = 365 }
+		log = "DSA-LOG [GetDateText] secession chicago 1162 rises against ILL as CHC"
 	}
 }
 

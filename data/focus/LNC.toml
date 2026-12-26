@@ -1,0 +1,580 @@
+# The Lincoln focus tree: the Inland Empire of eastern Washington and northern Idaho.
+# Design, sources and choices: docs/design/breakaways_1_7.md. The format is described at the top of data/focus/TEX.toml.
+# x only orders the focuses; tools/focus_layout.py places them.
+
+[tree]
+layout = "stacked"
+id = "dsa_lnc_tree"
+tag = "LNC"
+initial = "dsa_lnc_fifth_time_of_asking"
+hide = []
+
+[[include]]
+root = "dsa_the_great_collapse"
+dx = 100
+
+[[include]]
+root = "dsa_the_guard_answers_to_the_state"
+dx = 140
+
+[opinion]
+dsa_lnc_freight_op = 10
+dsa_lnc_treaty_op = 10
+dsa_lnc_speakers_op = -15
+
+[loc]
+dsa_tt_lnc_recognition = "Our old capital is asked to recognize us. If it signs, it §Ydrops its claim§! and we have a non-aggression pact."
+dsa_tt_lnc_home = "Our old capital is asked to take us back with §Yhome rule§!. If it accepts, §Rour country ends§!."
+dsa_tt_lnc_league = "The leader of a neighboring league is asked for a seat. It may refuse."
+dsa_tt_lnc_other_half = "The movement for §YLincoln§! grows by 15 in the half that has not left. Its state decides what to do about it."
+
+# ---- The convention ----
+
+[[focus]]
+id = "dsa_lnc_fifth_time_of_asking"
+name = "The Fifth Time of Asking"
+desc = "A State of Lincoln was proposed in 1901, in 1907, in 1915 and in 1921. The legislatures laughed, buried it, forgot it and lost the file. Nobody is left to ask, so the convention has stopped asking."
+icon = "GFX_goal_generic_national_unity"
+x = 0
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 50
+add_stability = 0.03
+"""
+
+# ---- Two valleys, one state ----
+
+[[focus]]
+id = "dsa_lnc_between_two_ranges"
+name = "Between Two Ranges"
+desc = "The Cascades on one side and the Bitterroots on the other. Everything between them ships, banks and quarrels together, and now it will govern together."
+icon = "GFX_focus_generic_treaty"
+x = 0
+y = 1
+requires = ["dsa_lnc_fifth_time_of_asking"]
+exclusive = ["dsa_lnc_the_chamber_of_commerce", "dsa_lnc_one_big_union"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 12
+reward = """
+add_stability = 0.05
+dsa_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_lnc_the_archives_of_lewiston"
+name = "The Archives of Lewiston"
+desc = "In the winter of 1864 the seal and the papers of Idaho were carried off from Lewiston to Boise, and Lewiston has not forgiven it. A polite letter asks for them back."
+icon = "GFX_goal_generic_propaganda"
+x = 0
+y = 2
+requires = ["dsa_lnc_between_two_ranges"]
+filters = ["POLITICAL"]
+ai = 10
+reward = """
+add_political_power = 50
+add_stability = 0.02
+"""
+
+[[focus]]
+id = "dsa_lnc_wheat_and_silver"
+name = "Wheat and Silver"
+desc = "Growers want a low freight rate and miners want a high silver price, and each suspects the other of getting both. A joint board sets the rates in public."
+icon = "GFX_focus_generic_farmland"
+x = 2
+y = 2
+requires = ["dsa_lnc_between_two_ranges"]
+filters = ["INDUSTRY", "STABILITY"]
+ai = 10
+reward = """
+dsa_strengthen_farms = yes
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_lnc_a_capital_that_moves"
+name = "A Capital That Moves"
+desc = "The assembly will meet in Spokane one year and in Lewiston the next. It is absurd, it is expensive, and it is the only motion that passed without a fight."
+icon = "GFX_focus_generic_conference"
+x = 0
+y = 3
+requires = ["dsa_lnc_the_archives_of_lewiston", "dsa_lnc_wheat_and_silver"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 10
+reward = """
+if = { limit = { has_idea = dsa_lnc_two_cities_spirit } remove_ideas = dsa_lnc_two_cities_spirit }
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_lnc_the_state_of_lincoln"
+name = "The State of Lincoln"
+desc = "A president's name on a country he would have refused to recognize. The convention noticed, argued for an evening and kept it."
+icon = "GFX_goal_generic_political_pressure"
+x = 0
+y = 4
+requires = ["dsa_lnc_a_capital_that_moves"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 10
+reward = """
+if = { limit = { has_idea = dsa_newly_independent_spirit } remove_ideas = dsa_newly_independent_spirit }
+add_ideas = dsa_lnc_state_of_lincoln_spirit
+"""
+
+# ---- The Spokane businessmen ----
+
+[[focus]]
+id = "dsa_lnc_the_chamber_of_commerce"
+name = "The Chamber's Country"
+desc = "Spokane's Chamber of Commerce canvassed the idea in 1921 and found the towns around it polite and unconvinced. The Chamber has now stopped canvassing and started governing."
+icon = "GFX_goal_generic_trade"
+x = 2
+y = 1
+requires = ["dsa_lnc_fifth_time_of_asking"]
+exclusive = ["dsa_lnc_between_two_ranges", "dsa_lnc_one_big_union"]
+filters = ["POLITICAL", "INDUSTRY"]
+ai = 7
+reward = """
+add_popularity = { ideology = neutrality popularity = 0.12 }
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_lnc_hub_of_the_inland_empire"
+name = "Hub of the Inland Empire"
+desc = "Five railroads meet at Spokane, and every one of them charged more to stop there than to go through to the coast. The new country writes its own freight rates."
+icon = "GFX_focus_generic_railroad"
+x = 4
+y = 2
+requires = ["dsa_lnc_the_chamber_of_commerce"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+if = {
+	limit = { 1130 = { is_owned_and_controlled_by = ROOT } }
+	1130 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+every_neighbor_country = { add_opinion_modifier = { target = ROOT modifier = dsa_lnc_freight_op } }
+"""
+
+[[focus]]
+id = "dsa_lnc_the_power_company"
+name = "The Power Company's Terms"
+desc = "Washington Water Power lights the city and would like to light everything else. It will lend the treasury what it needs, and it would like a word about public dams."
+icon = "GFX_goal_generic_dangerous_deal"
+x = 6
+y = 2
+requires = ["dsa_lnc_the_chamber_of_commerce"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+add_political_power = 75
+add_stability = -0.03
+dsa_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_lnc_a_board_of_directors"
+name = "A Board of Directors"
+desc = "The country is run like a sound bank: a small board, a quarterly statement, and no elections until business improves."
+icon = "GFX_goal_generic_neutrality_focus"
+x = 2
+y = 3
+requires = ["dsa_lnc_hub_of_the_inland_empire", "dsa_lnc_the_power_company"]
+filters = ["POLITICAL", "INDUSTRY"]
+available = """
+OR = {
+	has_government = neutrality
+	neutrality > 0.30
+}
+"""
+ai = 5
+reward = """
+create_country_leader = { name = "The Spokane Board" desc = "" picture = "gfx/leaders/USA/Portrait_USA_Generic_2.dds" ideology = oligarchism traits = { } }
+set_politics = { ruling_party = neutrality elections_allowed = no }
+if = { limit = { has_idea = dsa_newly_independent_spirit } remove_ideas = dsa_newly_independent_spirit }
+add_ideas = dsa_lnc_board_spirit
+add_stability = -0.05
+if = { limit = { has_idea = dsa_lnc_two_cities_spirit } remove_ideas = dsa_lnc_two_cities_spirit }
+"""
+
+# ---- The woods and the mines ----
+
+[[focus]]
+id = "dsa_lnc_one_big_union"
+name = "One Big Union"
+desc = "The IWW filled Spokane's jail in 1909 until the city gave up and let it speak. Its old halls in the woods and the mines are open again, and the bunkhouses are listening."
+icon = "GFX_focus_generic_support_the_left_right"
+x = 4
+y = 1
+requires = ["dsa_lnc_fifth_time_of_asking"]
+exclusive = ["dsa_lnc_between_two_ranges", "dsa_lnc_the_chamber_of_commerce"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 5
+reward = """
+add_popularity = { ideology = communism popularity = 0.12 }
+add_stability = -0.03
+"""
+
+[[focus]]
+id = "dsa_lnc_clean_sheets"
+name = "Clean Sheets and Eight Hours"
+desc = "In 1917 the loggers struck for eight hours, clean bedding and a bath. They got most of it and lost it again. The camps are inspected now, by men who have slept in them."
+icon = "GFX_focus_generic_workers"
+x = 8
+y = 2
+requires = ["dsa_lnc_one_big_union"]
+filters = ["STABILITY"]
+ai = 10
+reward = """
+dsa_strengthen_relief = yes
+add_stability = 0.05
+"""
+
+[[focus]]
+id = "dsa_lnc_the_bullpens"
+name = "What the Bullpens Taught"
+desc = "In 1899 soldiers penned the miners of the Coeur d'Alenes in barns and boxcars for months without trial. The union's first law is that no government here may ever do it again, including this one."
+icon = "GFX_focus_generic_court"
+x = 10
+y = 2
+requires = ["dsa_lnc_one_big_union"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 10
+reward = """
+add_popularity = { ideology = communism popularity = 0.1 }
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_lnc_council_of_woods_and_mines"
+name = "The Council of Woods and Mines"
+desc = "One delegate for each camp, each shaft and each threshing crew, and any of them can be called home by the men who sent him. The farmers are asked to send delegates too, and some do."
+icon = "GFX_focus_generic_red_flags"
+x = 4
+y = 3
+requires = ["dsa_lnc_clean_sheets", "dsa_lnc_the_bullpens"]
+filters = ["POLITICAL"]
+available = """
+OR = {
+	has_government = communism
+	communism > 0.25
+}
+"""
+ai = 6
+reward = """
+create_country_leader = { name = "The Council of Woods and Mines" desc = "" picture = "gfx/leaders/USA/Portrait_USA_Generic_2.dds" ideology = anarchist_communism traits = { } }
+set_politics = { ruling_party = communism elections_allowed = no }
+if = { limit = { has_idea = dsa_newly_independent_spirit } remove_ideas = dsa_newly_independent_spirit }
+add_ideas = dsa_lnc_council_spirit
+add_stability = -0.05
+if = { limit = { has_idea = dsa_lnc_two_cities_spirit } remove_ideas = dsa_lnc_two_cities_spirit }
+"""
+
+# ---- Silver, pine and wheat ----
+
+[[focus]]
+id = "dsa_lnc_the_coeur_dalenes"
+name = "The Coeur d'Alenes"
+desc = "One narrow valley in the Panhandle holds some of the richest silver and lead in the world. For fifty years it has made fortunes in New York and Spokane, and widows in Wallace."
+icon = "GFX_focus_generic_mining_industry"
+x = 2
+y = 0
+cost = 5
+filters = ["INDUSTRY"]
+ai = 20
+reward = """
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_lnc_bunker_hill_smelter"
+name = "The Smelter at Kellogg"
+desc = "Bunker Hill smelts its own lead and refines its own zinc. The new country has little else that is finished before it leaves."
+icon = "GFX_goal_generic_production"
+x = 6
+y = 1
+requires = ["dsa_lnc_the_coeur_dalenes"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+if = {
+	limit = { 1112 = { is_owned_and_controlled_by = ROOT } }
+	1112 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+}
+"""
+
+[[focus]]
+id = "dsa_lnc_clean_water_below_the_mines"
+name = "Clean Water Below the Mines"
+desc = "The river below the smelter runs the color of milk, and horses die in the bottomland. A commission studied it for two years. The state builds the settling ponds the commission asked for."
+icon = "GFX_focus_generic_welfare"
+x = 12
+y = 2
+requires = ["dsa_lnc_bunker_hill_smelter"]
+filters = ["STABILITY"]
+ai = 10
+reward = """
+add_stability = 0.05
+add_political_power = -25
+"""
+
+[[focus]]
+id = "dsa_lnc_sunshine_silver"
+name = "Sunshine Silver"
+desc = "The Sunshine mine is digging more silver than any other in the world. A country with silver can print money that people will take."
+icon = "GFX_focus_CHL_strengthen_the_central_bank"
+x = 8
+y = 1
+requires = ["dsa_lnc_the_coeur_dalenes"]
+filters = ["INDUSTRY", "POLITICAL"]
+ai = 10
+reward = """
+if = { limit = { has_idea = dsa_lnc_scrip_spirit } remove_ideas = dsa_lnc_scrip_spirit }
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_lnc_white_pine"
+name = "White Pine"
+desc = "The last great stands of white pine are in these hills, and the company at Lewiston has begun to cut as if it meant to stay. The state writes the habit into law: no cutting without planting."
+icon = "GFX_goal_generic_construction"
+x = 14
+y = 2
+requires = ["dsa_lnc_bunker_hill_smelter", "dsa_lnc_sunshine_silver"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+dsa_strengthen_works = yes
+add_stability = 0.02
+"""
+
+[[focus]]
+id = "dsa_lnc_palouse_wheat"
+name = "The Palouse"
+desc = "Hills like a green sea, and the deepest wheat soil on the continent. The growers want an elevator that does not belong to the railroad."
+icon = "GFX_focus_generic_farmland"
+x = 10
+y = 1
+requires = ["dsa_lnc_the_coeur_dalenes"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+dsa_strengthen_farms = yes
+add_political_power = 25
+"""
+
+[[focus]]
+id = "dsa_lnc_the_ditch"
+name = "The Ditch"
+desc = "Spokane always wanted a canal from the Pend Oreille to water the dry country, and the coast always wanted a dam. The survey stakes are still in the ground. We begin at our own end."
+icon = "GFX_focus_generic_hydroelectric_energy"
+x = 16
+y = 2
+requires = ["dsa_lnc_palouse_wheat"]
+filters = ["INDUSTRY"]
+ai = 10
+reward = """
+if = {
+	limit = { 1130 = { is_owned_and_controlled_by = ROOT } }
+	1130 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+}
+dsa_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_lnc_the_treaty_of_1855"
+name = "The Treaty of 1855"
+desc = "The Nez Perce treaty of 1855 promised them this country, and the one that followed took nine tenths of it. The state recognizes the treaty rights to fish and hunt, and asks the tribe's council what else it owes."
+icon = "GFX_focus_generic_diverse_army"
+x = 6
+y = 3
+requires = ["dsa_lnc_white_pine"]
+filters = ["POLITICAL", "STABILITY"]
+ai = 10
+reward = """
+add_stability = 0.05
+add_political_power = -25
+every_neighbor_country = { add_opinion_modifier = { target = ROOT modifier = dsa_lnc_treaty_op } }
+"""
+
+# ---- Boise, Olympia and the neighbors ----
+
+[[focus]]
+id = "dsa_lnc_two_old_capitals"
+name = "Two Old Capitals"
+desc = "We have left two states or hope to, and neither is on speaking terms with us. A commissioner goes to Boise by way of Spokane, since there is still no other way to go."
+icon = "GFX_goal_generic_improve_relations"
+x = 4
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+ai = 20
+reward = """
+add_political_power = 25
+dsa_strengthen_standing = yes
+"""
+
+[[focus]]
+id = "dsa_lnc_recognition"
+name = "The Summit Line"
+desc = "The border should run along the mountains, where any schoolchild would have drawn it. We offer to pay our share of the debts for a signature."
+icon = "GFX_focus_generic_treaty"
+x = 12
+y = 1
+requires = ["dsa_lnc_two_old_capitals"]
+exclusive = ["dsa_lnc_terms_of_return"]
+filters = ["POLITICAL"]
+available = """
+OR = {
+	IDA = { exists = yes has_country_flag = dsa_sec_lincoln_lost NOT = { has_war_with = ROOT } }
+	WSH = { exists = yes has_country_flag = dsa_sec_lincoln_lost NOT = { has_war_with = ROOT } }
+}
+"""
+ai = 15
+reward = """
+if = {
+	limit = { IDA = { exists = yes has_country_flag = dsa_sec_lincoln_lost NOT = { has_war_with = ROOT } } }
+	IDA = { country_event = { id = dsa_state_breakaway.1 days = 1 } }
+}
+if = {
+	limit = { WSH = { exists = yes has_country_flag = dsa_sec_lincoln_lost NOT = { has_war_with = ROOT } } }
+	WSH = { country_event = { id = dsa_state_breakaway.1 days = 1 } }
+}
+custom_effect_tooltip = dsa_tt_lnc_recognition
+"""
+
+[[focus]]
+id = "dsa_lnc_terms_of_return"
+name = "A Railroad South"
+desc = "No railroad ever joined the Panhandle to the rest of Idaho, and no pass stays open to the coast. If they will build one and leave us our own courts, we will talk about going home."
+icon = "GFX_focus_generic_conference"
+x = 14
+y = 1
+requires = ["dsa_lnc_two_old_capitals"]
+exclusive = ["dsa_lnc_recognition"]
+filters = ["POLITICAL"]
+available = """
+has_war = no
+OR = {
+	IDA = { exists = yes has_country_flag = dsa_sec_lincoln_lost NOT = { has_war_with = ROOT } has_war = no }
+	WSH = { exists = yes has_country_flag = dsa_sec_lincoln_lost NOT = { has_war_with = ROOT } has_war = no }
+}
+"""
+ai = 1
+reward = """
+if = {
+	limit = { IDA = { exists = yes has_country_flag = dsa_sec_lincoln_lost NOT = { has_war_with = ROOT } } }
+	IDA = { country_event = { id = dsa_state_breakaway.2 days = 1 } }
+}
+else_if = {
+	limit = { WSH = { exists = yes has_country_flag = dsa_sec_lincoln_lost NOT = { has_war_with = ROOT } } }
+	WSH = { country_event = { id = dsa_state_breakaway.2 days = 1 } }
+}
+custom_effect_tooltip = dsa_tt_lnc_home
+"""
+
+[[focus]]
+id = "dsa_lnc_the_other_half"
+name = "The Other Half"
+desc = "Lewiston without Spokane is a river port with no bank, and Spokane without the Panhandle is a bank with no mines. Speakers cross the state line every weekend to say so."
+icon = "GFX_goal_generic_propaganda"
+x = 16
+y = 1
+requires = ["dsa_lnc_two_old_capitals"]
+filters = ["POLITICAL"]
+available = """
+OR = {
+	IDA = { owns_state = 1112 }
+	WSH = { owns_state = 1130 }
+}
+"""
+ai = 10
+reward = """
+if = {
+	limit = { IDA = { owns_state = 1112 } }
+	IDA = { add_to_variable = { var = dsa_mv_lincoln value = 15 } clamp_variable = { var = dsa_mv_lincoln min = 0 max = 100 } add_opinion_modifier = { target = ROOT modifier = dsa_lnc_speakers_op } }
+}
+if = {
+	limit = { WSH = { owns_state = 1130 } }
+	WSH = { add_to_variable = { var = dsa_mv_lincoln value = 15 } clamp_variable = { var = dsa_mv_lincoln min = 0 max = 100 } add_opinion_modifier = { target = ROOT modifier = dsa_lnc_speakers_op } }
+}
+custom_effect_tooltip = dsa_tt_lnc_other_half
+"""
+
+[[focus]]
+id = "dsa_lnc_a_seat_at_the_table"
+name = "A Seat at the Table"
+desc = "We have a border with everybody and a harbor on nothing. A league would give us somebody else's port."
+icon = "GFX_goal_generic_alliance"
+x = 18
+y = 1
+requires = ["dsa_lnc_two_old_capitals"]
+filters = ["POLITICAL"]
+available = """
+is_in_faction = no
+any_neighbor_country = { is_faction_leader = yes NOT = { has_war_with = ROOT } }
+"""
+ai = 12
+reward = """
+random_neighbor_country = {
+	limit = { is_faction_leader = yes NOT = { has_war_with = ROOT } }
+	country_event = { id = dsa_state_breakaway.3 days = 1 }
+}
+custom_effect_tooltip = dsa_tt_lnc_league
+"""
+
+# ---- Fort and field ----
+
+[[focus]]
+id = "dsa_lnc_the_161st"
+name = "The Guard at Fort Wright"
+desc = "The army's infantry left Fort George Wright when there was no longer an army to pay it. The Guard has the parade ground, the stables and the view."
+icon = "GFX_focus_generic_manpower"
+x = 20
+y = 1
+requires = ["dsa_lnc_two_old_capitals"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = """
+army_experience = 15
+dsa_strengthen_reserves = yes
+"""
+
+[[focus]]
+id = "dsa_lnc_felts_field"
+name = "Felts Field"
+desc = "The Guard flew its observation planes from Felts Field on the Spokane River. The mail pilots, the mechanics and the crop dusters are all still there."
+icon = "GFX_goal_generic_build_airforce"
+x = 18
+y = 2
+requires = ["dsa_lnc_the_161st"]
+filters = ["AIR_XP"]
+ai = 10
+reward = """
+air_experience = 15
+add_tech_bonus = { name = dsa_lnc_felts_field bonus = 1.0 uses = 1 category = air_equipment }
+"""
+
+[[focus]]
+id = "dsa_lnc_passes_and_tunnels"
+name = "Passes and Tunnels"
+desc = "Whoever wants this country must come through a tunnel, a canyon or a snowdrift. Miners know what to do about tunnels."
+icon = "GFX_goal_generic_fortify_city"
+x = 20
+y = 2
+requires = ["dsa_lnc_the_161st"]
+filters = ["ARMY_XP"]
+ai = 10
+reward = """
+if = {
+	limit = { 1112 = { is_owned_and_controlled_by = ROOT } }
+	1112 = { add_building_construction = { type = bunker level = 1 instant_build = yes province = 4778 } }
+}
+if = {
+	limit = { 1130 = { is_owned_and_controlled_by = ROOT } }
+	1130 = { add_building_construction = { type = bunker level = 1 instant_build = yes province = 1690 } }
+}
+"""

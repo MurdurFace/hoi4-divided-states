@@ -166,7 +166,9 @@ class Content:
         import breakaways
         import canada
         self.provinces = canada.load()["nations"]   # tag -> its table: the Canadian provinces and Newfoundland
-        self.countries = nations | self.provinces | breakaways.load()["nations"]   # every country whose content is written in data/
+        import secessions
+        self.breakaways = secessions.load()         # tag -> its table: nations that exist only once a region leaves a state
+        self.countries = nations | self.provinces | breakaways.load()["nations"] | self.breakaways   # every country whose content is written in data/
         self.refs = GameRefs(game)
         self.blocs = load(DATA / "blocs.toml") if (DATA / "blocs.toml").exists() else {"blocs": {}, "nations": {}}
         self.errors: list[str] = []
@@ -201,6 +203,8 @@ class Content:
         return traits
 
     def traits(self, tag: str) -> set[str]:
+        if tag in self.breakaways:
+            return set()   # the generated trait triggers list only the states, so the game hides these branches from it
         hand = set(self.blocs["nations"].get(tag, {}).get("traits", []))
         unknown = hand - set(HAND_TRAITS)
         if unknown:
@@ -741,7 +745,9 @@ class Content:
             never = {fid for fid in kept if not self.branch_visible(sbyid[fid].get("allow_branch", ""), tag, self.traits(tag),
                                                                     self.blocs["nations"].get(tag, {}), leaders)}
             unseen = self.gone(kept, never | hidden, sbyid)    # also those whose branch never opens for this country
-            if not random_ai.loosen_paths(own) and not (paths and paths <= set(visible)) and tag not in ("FED", "HAW"):   # Hawaii draws its own leaning (data/world/HAW.toml)
+            # Hawaii draws its own leaning (data/world/HAW.toml), and the roads of a state's breakaway weigh the same under any government.
+            free = tag in ("FED", "HAW") or tag in self.breakaways
+            if not random_ai.loosen_paths(own) and not (paths and paths <= set(visible)) and not free:
                 self.errors.append(f"{swhere}: no path roots found for the random AI (tools/random_ai.py)")
             for f in own:
                 every, some = f.get("requires", []), f.get("requires_any", [])
@@ -788,7 +794,7 @@ class Content:
     def check_starting_spirits(self) -> None:
         """Every negative starting spirit needs a way out (docs/standards.md section 6): a focus that removes it
         and that each nation starting with it can actually see."""
-        trait_sets = {t: self.traits(t) for t in self.countries if t in self.blocs["nations"] or t in self.provinces}
+        trait_sets = {t: self.traits(t) for t in self.countries if t in self.blocs["nations"] or t in self.provinces or t in self.breakaways}
         members = self.blocs["nations"]
         leaders = {b["leader"] for b in self.blocs["blocs"].values()}
         for iid, meta in self.idea_meta.items():
@@ -879,6 +885,8 @@ class Content:
         charters.build(self)
         import federation
         federation.build(self)
+        import federation_split
+        federation_split.build(self)
         import proclaim
         proclaim.build(self)
         import politics

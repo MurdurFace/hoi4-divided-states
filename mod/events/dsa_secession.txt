@@ -330,16 +330,338 @@ country_event = {
 
 country_event = {
 	id = dsa_secession.71
-	title = { text = dsa_secession.71.t trigger = { NOT = { country_exists = HWO } } }
-	title = { text = dsa_secession.71.tj trigger = { country_exists = HWO } }
-	desc = { text = dsa_secession.71.d trigger = { NOT = { country_exists = HWO } } }
-	desc = { text = dsa_secession.71.dj trigger = { country_exists = HWO } }
+	title = { text = dsa_secession.71.t trigger = { NOT = { country_exists = SUP } } }
+	title = { text = dsa_secession.71.tj trigger = { country_exists = SUP } }
+	desc = { text = dsa_secession.71.d trigger = { NOT = { country_exists = SUP } } }
+	desc = { text = dsa_secession.71.dj trigger = { country_exists = SUP } }
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	trigger = { owns_state = 1090 }
+	immediate = { set_country_flag = { flag = dsa_sec_superior_pending value = 1 days = 60 } log = "DSA-LOG [GetDateText] secession superior demand in MCH at [?dsa_mv_superior]" }
+	option = {
+		name = dsa_secession.71.a
+		ai_chance = { base = 60 modifier = { factor = 0.3 has_country_flag = dsa_sec_superior_home_rule_granted } modifier = { factor = 0.5 has_political_power < 50 } }
+		add_political_power = -50
+		subtract_from_variable = { var = dsa_mv_superior value = 20 } clamp_variable = { var = dsa_mv_superior min = 0 max = 100 }
+		set_country_flag = { flag = dsa_sec_superior_home_rule value = 1 days = 365 }
+		set_country_flag = dsa_sec_superior_home_rule_granted
+		1090 = { add_dynamic_modifier = { modifier = dsa_home_rule_modifier days = 730 } }
+		log = "DSA-LOG [GetDateText] secession superior MCH grants home rule"
+	}
+	option = {
+		name = dsa_secession.71.b
+		ai_chance = { base = 10 modifier = { factor = 4 has_stability < 0.35 } modifier = { factor = 4 has_war = yes } modifier = { factor = 4 has_country_flag = dsa_sec_superior_home_rule_granted } }
+		dsa_sec_superior_release_MCH = yes
+	}
+	option = {
+		name = dsa_secession.71.c
+		trigger = { check_variable = { dsa_mv_superior < 70 } }
+		ai_chance = { base = 35 }
+		add_stability = -0.1
+		subtract_from_variable = { var = dsa_mv_superior value = 15 } clamp_variable = { var = dsa_mv_superior min = 0 max = 100 }
+		log = "DSA-LOG [GetDateText] secession superior MCH refuses"
+	}
+	option = {
+		name = dsa_secession.71.e
+		trigger = { check_variable = { dsa_mv_superior > 69 } }
+		ai_chance = { base = 10 }
+		dsa_sec_superior_rise_MCH = yes
+	}
+}
+
+country_event = {
+	id = dsa_secession.72
+	title = { text = dsa_secession.72.t trigger = { NOT = { country_exists = SUP } } }
+	title = { text = dsa_secession.72.tj trigger = { country_exists = SUP } }
+	desc = { text = dsa_secession.72.d trigger = { NOT = { country_exists = SUP } } }
+	desc = { text = dsa_secession.72.dj trigger = { country_exists = SUP } }
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	trigger = { owns_state = 1188 }
+	immediate = { set_country_flag = { flag = dsa_sec_superior_pending value = 1 days = 60 } log = "DSA-LOG [GetDateText] secession superior demand in WSC at [?dsa_mv_superior]" }
+	option = {
+		name = dsa_secession.72.a
+		ai_chance = { base = 60 modifier = { factor = 0.3 has_country_flag = dsa_sec_superior_home_rule_granted } modifier = { factor = 0.5 has_political_power < 50 } }
+		add_political_power = -50
+		subtract_from_variable = { var = dsa_mv_superior value = 20 } clamp_variable = { var = dsa_mv_superior min = 0 max = 100 }
+		set_country_flag = { flag = dsa_sec_superior_home_rule value = 1 days = 365 }
+		set_country_flag = dsa_sec_superior_home_rule_granted
+		1188 = { add_dynamic_modifier = { modifier = dsa_home_rule_modifier days = 730 } }
+		log = "DSA-LOG [GetDateText] secession superior WSC grants home rule"
+	}
+	option = {
+		name = dsa_secession.72.b
+		ai_chance = { base = 10 modifier = { factor = 4 has_stability < 0.35 } modifier = { factor = 4 has_war = yes } modifier = { factor = 4 has_country_flag = dsa_sec_superior_home_rule_granted } }
+		dsa_sec_superior_release_WSC = yes
+	}
+	option = {
+		name = dsa_secession.72.c
+		trigger = { check_variable = { dsa_mv_superior < 70 } }
+		ai_chance = { base = 35 }
+		add_stability = -0.1
+		subtract_from_variable = { var = dsa_mv_superior value = 15 } clamp_variable = { var = dsa_mv_superior min = 0 max = 100 }
+		log = "DSA-LOG [GetDateText] secession superior WSC refuses"
+	}
+	option = {
+		name = dsa_secession.72.e
+		trigger = { check_variable = { dsa_mv_superior > 69 } }
+		ai_chance = { base = 10 }
+		dsa_sec_superior_rise_WSC = yes
+	}
+}
+
+country_event = {
+	id = dsa_secession.907
+	title = dsa_secession.907.t
+	desc = dsa_secession.907.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	trigger = { is_ai = no country_exists = SUP }
+	option = {
+		name = dsa_secession.907.a
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = dsa_secession.907.b
+		ai_chance = { base = 0 }
+		custom_effect_tooltip = dsa_sec_tt_go_with
+		hidden_effect = { log = "DSA-LOG [GetDateText] secession superior the player goes with SUP" SUP = { change_tag_from = ROOT } }
+	}
+}
+
+country_event = {
+	id = dsa_secession.81
+	title = { text = dsa_secession.81.t trigger = { NOT = { country_exists = FRK } } }
+	title = { text = dsa_secession.81.tj trigger = { country_exists = FRK } }
+	desc = { text = dsa_secession.81.d trigger = { NOT = { country_exists = FRK } } }
+	desc = { text = dsa_secession.81.dj trigger = { country_exists = FRK } }
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	trigger = { owns_state = 1165 }
+	immediate = { set_country_flag = { flag = dsa_sec_franklin_pending value = 1 days = 60 } log = "DSA-LOG [GetDateText] secession franklin demand in TEN at [?dsa_mv_franklin]" }
+	option = {
+		name = dsa_secession.81.a
+		ai_chance = { base = 60 modifier = { factor = 0.3 has_country_flag = dsa_sec_franklin_home_rule_granted } modifier = { factor = 0.5 has_political_power < 50 } }
+		add_political_power = -50
+		subtract_from_variable = { var = dsa_mv_franklin value = 20 } clamp_variable = { var = dsa_mv_franklin min = 0 max = 100 }
+		set_country_flag = { flag = dsa_sec_franklin_home_rule value = 1 days = 365 }
+		set_country_flag = dsa_sec_franklin_home_rule_granted
+		1165 = { add_dynamic_modifier = { modifier = dsa_home_rule_modifier days = 730 } }
+		log = "DSA-LOG [GetDateText] secession franklin TEN grants home rule"
+	}
+	option = {
+		name = dsa_secession.81.b
+		ai_chance = { base = 10 modifier = { factor = 4 has_stability < 0.35 } modifier = { factor = 4 has_war = yes } modifier = { factor = 4 has_country_flag = dsa_sec_franklin_home_rule_granted } }
+		dsa_sec_franklin_release_TEN = yes
+	}
+	option = {
+		name = dsa_secession.81.c
+		trigger = { check_variable = { dsa_mv_franklin < 70 } }
+		ai_chance = { base = 35 }
+		add_stability = -0.1
+		subtract_from_variable = { var = dsa_mv_franklin value = 15 } clamp_variable = { var = dsa_mv_franklin min = 0 max = 100 }
+		log = "DSA-LOG [GetDateText] secession franklin TEN refuses"
+	}
+	option = {
+		name = dsa_secession.81.e
+		trigger = { check_variable = { dsa_mv_franklin > 69 } }
+		ai_chance = { base = 10 }
+		dsa_sec_franklin_rise_TEN = yes
+	}
+}
+
+country_event = {
+	id = dsa_secession.908
+	title = dsa_secession.908.t
+	desc = dsa_secession.908.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	trigger = { is_ai = no country_exists = FRK }
+	option = {
+		name = dsa_secession.908.a
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = dsa_secession.908.b
+		ai_chance = { base = 0 }
+		custom_effect_tooltip = dsa_sec_tt_go_with
+		hidden_effect = { log = "DSA-LOG [GetDateText] secession franklin the player goes with FRK" FRK = { change_tag_from = ROOT } }
+	}
+}
+
+country_event = {
+	id = dsa_secession.91
+	title = { text = dsa_secession.91.t trigger = { NOT = { country_exists = LNC } } }
+	title = { text = dsa_secession.91.tj trigger = { country_exists = LNC } }
+	desc = { text = dsa_secession.91.d trigger = { NOT = { country_exists = LNC } } }
+	desc = { text = dsa_secession.91.dj trigger = { country_exists = LNC } }
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	trigger = { owns_state = 1112 }
+	immediate = { set_country_flag = { flag = dsa_sec_lincoln_pending value = 1 days = 60 } log = "DSA-LOG [GetDateText] secession lincoln demand in IDA at [?dsa_mv_lincoln]" }
+	option = {
+		name = dsa_secession.91.a
+		ai_chance = { base = 60 modifier = { factor = 0.3 has_country_flag = dsa_sec_lincoln_home_rule_granted } modifier = { factor = 0.5 has_political_power < 50 } }
+		add_political_power = -50
+		subtract_from_variable = { var = dsa_mv_lincoln value = 20 } clamp_variable = { var = dsa_mv_lincoln min = 0 max = 100 }
+		set_country_flag = { flag = dsa_sec_lincoln_home_rule value = 1 days = 365 }
+		set_country_flag = dsa_sec_lincoln_home_rule_granted
+		1112 = { add_dynamic_modifier = { modifier = dsa_home_rule_modifier days = 730 } }
+		log = "DSA-LOG [GetDateText] secession lincoln IDA grants home rule"
+	}
+	option = {
+		name = dsa_secession.91.b
+		ai_chance = { base = 10 modifier = { factor = 4 has_stability < 0.35 } modifier = { factor = 4 has_war = yes } modifier = { factor = 4 has_country_flag = dsa_sec_lincoln_home_rule_granted } }
+		dsa_sec_lincoln_release_IDA = yes
+	}
+	option = {
+		name = dsa_secession.91.c
+		trigger = { check_variable = { dsa_mv_lincoln < 70 } }
+		ai_chance = { base = 35 }
+		add_stability = -0.1
+		subtract_from_variable = { var = dsa_mv_lincoln value = 15 } clamp_variable = { var = dsa_mv_lincoln min = 0 max = 100 }
+		log = "DSA-LOG [GetDateText] secession lincoln IDA refuses"
+	}
+	option = {
+		name = dsa_secession.91.e
+		trigger = { check_variable = { dsa_mv_lincoln > 69 } }
+		ai_chance = { base = 10 }
+		dsa_sec_lincoln_rise_IDA = yes
+	}
+}
+
+country_event = {
+	id = dsa_secession.92
+	title = { text = dsa_secession.92.t trigger = { NOT = { country_exists = LNC } } }
+	title = { text = dsa_secession.92.tj trigger = { country_exists = LNC } }
+	desc = { text = dsa_secession.92.d trigger = { NOT = { country_exists = LNC } } }
+	desc = { text = dsa_secession.92.dj trigger = { country_exists = LNC } }
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	trigger = { owns_state = 1130 }
+	immediate = { set_country_flag = { flag = dsa_sec_lincoln_pending value = 1 days = 60 } log = "DSA-LOG [GetDateText] secession lincoln demand in WSH at [?dsa_mv_lincoln]" }
+	option = {
+		name = dsa_secession.92.a
+		ai_chance = { base = 60 modifier = { factor = 0.3 has_country_flag = dsa_sec_lincoln_home_rule_granted } modifier = { factor = 0.5 has_political_power < 50 } }
+		add_political_power = -50
+		subtract_from_variable = { var = dsa_mv_lincoln value = 20 } clamp_variable = { var = dsa_mv_lincoln min = 0 max = 100 }
+		set_country_flag = { flag = dsa_sec_lincoln_home_rule value = 1 days = 365 }
+		set_country_flag = dsa_sec_lincoln_home_rule_granted
+		1130 = { add_dynamic_modifier = { modifier = dsa_home_rule_modifier days = 730 } }
+		log = "DSA-LOG [GetDateText] secession lincoln WSH grants home rule"
+	}
+	option = {
+		name = dsa_secession.92.b
+		ai_chance = { base = 10 modifier = { factor = 4 has_stability < 0.35 } modifier = { factor = 4 has_war = yes } modifier = { factor = 4 has_country_flag = dsa_sec_lincoln_home_rule_granted } }
+		dsa_sec_lincoln_release_WSH = yes
+	}
+	option = {
+		name = dsa_secession.92.c
+		trigger = { check_variable = { dsa_mv_lincoln < 70 } }
+		ai_chance = { base = 35 }
+		add_stability = -0.1
+		subtract_from_variable = { var = dsa_mv_lincoln value = 15 } clamp_variable = { var = dsa_mv_lincoln min = 0 max = 100 }
+		log = "DSA-LOG [GetDateText] secession lincoln WSH refuses"
+	}
+	option = {
+		name = dsa_secession.92.e
+		trigger = { check_variable = { dsa_mv_lincoln > 69 } }
+		ai_chance = { base = 10 }
+		dsa_sec_lincoln_rise_WSH = yes
+	}
+}
+
+country_event = {
+	id = dsa_secession.909
+	title = dsa_secession.909.t
+	desc = dsa_secession.909.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	trigger = { is_ai = no country_exists = LNC }
+	option = {
+		name = dsa_secession.909.a
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = dsa_secession.909.b
+		ai_chance = { base = 0 }
+		custom_effect_tooltip = dsa_sec_tt_go_with
+		hidden_effect = { log = "DSA-LOG [GetDateText] secession lincoln the player goes with LNC" LNC = { change_tag_from = ROOT } }
+	}
+}
+
+country_event = {
+	id = dsa_secession.101
+	title = { text = dsa_secession.101.t trigger = { NOT = { country_exists = CHC } } }
+	title = { text = dsa_secession.101.tj trigger = { country_exists = CHC } }
+	desc = { text = dsa_secession.101.d trigger = { NOT = { country_exists = CHC } } }
+	desc = { text = dsa_secession.101.dj trigger = { country_exists = CHC } }
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	trigger = { owns_state = 1162 }
+	immediate = { set_country_flag = { flag = dsa_sec_chicago_pending value = 1 days = 60 } log = "DSA-LOG [GetDateText] secession chicago demand in ILL at [?dsa_mv_chicago]" }
+	option = {
+		name = dsa_secession.101.a
+		ai_chance = { base = 60 modifier = { factor = 0.3 has_country_flag = dsa_sec_chicago_home_rule_granted } modifier = { factor = 0.5 has_political_power < 50 } }
+		add_political_power = -50
+		subtract_from_variable = { var = dsa_mv_chicago value = 20 } clamp_variable = { var = dsa_mv_chicago min = 0 max = 100 }
+		set_country_flag = { flag = dsa_sec_chicago_home_rule value = 1 days = 365 }
+		set_country_flag = dsa_sec_chicago_home_rule_granted
+		1162 = { add_dynamic_modifier = { modifier = dsa_home_rule_modifier days = 730 } }
+		log = "DSA-LOG [GetDateText] secession chicago ILL grants home rule"
+	}
+	option = {
+		name = dsa_secession.101.b
+		ai_chance = { base = 0 }
+		dsa_sec_chicago_release_ILL = yes
+	}
+	option = {
+		name = dsa_secession.101.c
+		trigger = { check_variable = { dsa_mv_chicago < 70 } }
+		ai_chance = { base = 35 }
+		add_stability = -0.1
+		subtract_from_variable = { var = dsa_mv_chicago value = 15 } clamp_variable = { var = dsa_mv_chicago min = 0 max = 100 }
+		log = "DSA-LOG [GetDateText] secession chicago ILL refuses"
+	}
+	option = {
+		name = dsa_secession.101.e
+		trigger = { check_variable = { dsa_mv_chicago > 69 } }
+		ai_chance = { base = 10 }
+		dsa_sec_chicago_rise_ILL = yes
+	}
+}
+
+country_event = {
+	id = dsa_secession.910
+	title = dsa_secession.910.t
+	desc = dsa_secession.910.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	trigger = { is_ai = no country_exists = CHC }
+	option = {
+		name = dsa_secession.910.a
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = dsa_secession.910.b
+		ai_chance = { base = 0 }
+		custom_effect_tooltip = dsa_sec_tt_go_with
+		hidden_effect = { log = "DSA-LOG [GetDateText] secession chicago the player goes with CHC" CHC = { change_tag_from = ROOT } }
+	}
+}
+
+country_event = {
+	id = dsa_secession.111
+	title = { text = dsa_secession.111.t trigger = { NOT = { country_exists = HWO } } }
+	title = { text = dsa_secession.111.tj trigger = { country_exists = HWO } }
+	desc = { text = dsa_secession.111.d trigger = { NOT = { country_exists = HWO } } }
+	desc = { text = dsa_secession.111.dj trigger = { country_exists = HWO } }
 	picture = GFX_report_event_generic_rally
 	is_triggered_only = yes
 	trigger = { owns_state = 1244 }
 	immediate = { set_country_flag = { flag = dsa_sec_outer_islands_pending value = 1 days = 60 } log = "DSA-LOG [GetDateText] secession outer_islands demand in HAW at [?dsa_mv_outer_islands]" }
 	option = {
-		name = dsa_secession.71.a
+		name = dsa_secession.111.a
 		ai_chance = { base = 60 modifier = { factor = 0.3 has_country_flag = dsa_sec_outer_islands_home_rule_granted } modifier = { factor = 0.5 has_political_power < 50 } }
 		add_political_power = -50
 		subtract_from_variable = { var = dsa_mv_outer_islands value = 20 } clamp_variable = { var = dsa_mv_outer_islands min = 0 max = 100 }
@@ -349,12 +671,12 @@ country_event = {
 		log = "DSA-LOG [GetDateText] secession outer_islands HAW grants home rule"
 	}
 	option = {
-		name = dsa_secession.71.b
+		name = dsa_secession.111.b
 		ai_chance = { base = 10 modifier = { factor = 4 has_stability < 0.35 } modifier = { factor = 4 has_war = yes } modifier = { factor = 4 has_country_flag = dsa_sec_outer_islands_home_rule_granted } }
 		dsa_sec_outer_islands_release_HAW = yes
 	}
 	option = {
-		name = dsa_secession.71.c
+		name = dsa_secession.111.c
 		trigger = { check_variable = { dsa_mv_outer_islands < 70 } }
 		ai_chance = { base = 35 }
 		add_stability = -0.1
@@ -362,7 +684,7 @@ country_event = {
 		log = "DSA-LOG [GetDateText] secession outer_islands HAW refuses"
 	}
 	option = {
-		name = dsa_secession.71.e
+		name = dsa_secession.111.e
 		trigger = { check_variable = { dsa_mv_outer_islands > 69 } }
 		ai_chance = { base = 10 }
 		dsa_sec_outer_islands_rise_HAW = yes

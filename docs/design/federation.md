@@ -152,4 +152,6 @@ the 0.10 runs, so the AI now signs more readily, most of all between even sides 
   The cause is not known. It begins in 1949, after the period the targets cover.
 
 - Flags for the federations.
-- Whether a federation should be able to break up again. Today it cannot.
+- Whether a federation should be able to break up again. Until 1.7 it could not. Now a member that entered by consent may
+  ask to leave a federation that treats it badly, and the federation answers: see [breakaways_1_7.md](breakaways_1_7.md)
+  section 5.

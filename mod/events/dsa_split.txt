@@ -1,0 +1,73 @@
+add_namespace = dsa_split
+
+country_event = {
+	id = dsa_split.1
+	title = dsa_split.1.t
+	desc = dsa_split.1.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = dsa_split.1.a
+		ai_chance = { base = 1 }
+	}
+}
+
+country_event = {
+	id = dsa_split.2
+	title = dsa_split.2.t
+	desc = dsa_split.2.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	trigger = { has_country_flag = dsa_restless }
+	option = {
+		name = dsa_split.2.a
+		ai_chance = { base = 60 modifier = { factor = 0.4 has_political_power < 75 } }
+		add_political_power = -75
+		custom_effect_tooltip = dsa_tt_member_quiet
+		hidden_effect = { dsa_settle_restless_member = yes log = "DSA-LOG [GetDateText] restores the terms of a member [ROOT.GetTag]" }
+	}
+	option = {
+		name = dsa_split.2.b
+		ai_chance = { base = 15 modifier = { factor = 2 has_war = yes } modifier = { factor = 2 has_stability < 0.3 } }
+		custom_effect_tooltip = dsa_tt_member_leaves
+		hidden_effect = { dsa_release_restless_member = yes every_country = { limit = { is_ai = no NOT = { tag = ROOT } } country_event = { id = dsa_split.3 } } if = { limit = { is_ai = no } country_event = { id = dsa_split.4 days = 1 } } }
+	}
+	option = {
+		name = dsa_split.2.c
+		ai_chance = { base = 25 }
+		add_stability = -0.08
+		custom_effect_tooltip = dsa_tt_member_held
+		hidden_effect = { dsa_hold_restless_member = yes dsa_rest_restless_member = yes log = "DSA-LOG [GetDateText] holds a member against its will [ROOT.GetTag]" }
+	}
+}
+
+country_event = {
+	id = dsa_split.3
+	title = dsa_split.3.t
+	desc = dsa_split.3.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = dsa_split.3.a
+		ai_chance = { base = 1 }
+	}
+}
+
+country_event = {
+	id = dsa_split.4
+	title = dsa_split.4.t
+	desc = dsa_split.4.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = dsa_split.4.a
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = dsa_split.4.b
+		trigger = { is_ai = no }
+		ai_chance = { base = 0 }
+		custom_effect_tooltip = dsa_sec_tt_go_with
+		hidden_effect = { event_target:dsa_split_member = { change_tag_from = ROOT } }
+	}
+}

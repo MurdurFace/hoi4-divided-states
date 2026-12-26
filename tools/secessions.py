@@ -8,12 +8,17 @@ secession (event dsa_secession.<n*10 + h> for the n-th movement and its h-th hos
 deciding, grants home rule, lets the region go (it becomes the new nation, or joins it if it already exists), or
 refuses; refusing at rising_at or more makes the region rise, released at war with the host.
 
+A movement with a `cause` for a host sleeps there until the trigger is first met (flag dsa_sec_<id>_awake). A new nation
+with its own data/focus/<TAG>.toml gets that tree, and the spirits that start for it, in its setup effect
+(docs/design/breakaways_1_7.md).
+
 Writes, through the content builder:
   common/scripted_effects/dsa_secessions_effects.txt   the monthly update, release, rising and setup effects
   common/on_actions/dsa_secessions.txt                 on_monthly for the host states
   common/decisions/dsa_secessions.txt                  concessions, crackdowns, settlements and reclaiming (in the
                                                        Movements category)
   common/dynamic_modifiers/dsa_secessions.txt          the region's Home Rule modifier
+  common/opinion_modifiers/dsa_secessions.txt          the opinion of an old capital that recognises the breakaway
   events/dsa_secession.txt
   the new nations: common/country_tags/dsa_secessions.txt, common/countries/dsa_<Name>.txt, history/countries,
   history/units (militia for a release and a rising), gfx/flags (drawn from the design), common/names
@@ -79,6 +84,22 @@ def name_list_body(game, source_tag: str) -> str:
         depth -= text[i] == "}"
         i += 1
     return text[m.end():i - 1]
+
+
+def load() -> dict[str, dict]:
+    """The nations a secession can create, as tools/content.py sees a country: the regions it may have, the ruling party it
+    starts with. One of them may have its own focus tree, spirits and characters (docs/design/breakaways_1_7.md)."""
+    with open(DATA / "secessions.toml", "rb") as fh:
+        nations = tomllib.load(fh)["nations"]
+    with open(DATA / "movements.toml", "rb") as fh:
+        movements = tomllib.load(fh)["movements"]
+    out = {}
+    for tag, n in nations.items():
+        m = movements[n["movement"]]
+        others = [i for i in IDEOLOGIES if i != m["ideology"]]
+        out[tag] = {"states": list(m["regions"].values()), "ruling_party": m["ideology"],
+                    "popularities": {m["ideology"]: 55, **dict(zip(others, (25, 12, 8)))}}
+    return out
 
 
 def build(c) -> None:
@@ -170,6 +191,10 @@ def build(c) -> None:
             if g.get("host") and g["host"] not in m["regions"]:
                 c.errors.append(f"{where}: grievance for {g['host']}, which is not a host")
             c.check_script(g["trigger"], f"{where} grievance")
+        for host, cause in m.get("cause", {}).items():
+            if host not in m["regions"]:
+                c.errors.append(f"{where}: cause for {host}, which is not a host")
+            c.check_script(cause["trigger"], f"{where} cause")
     if c.errors:
         return
 
@@ -217,6 +242,13 @@ def build(c) -> None:
                      f"if = {{ limit = {{ date > {before} check_variable = {{ {v} > {s['demand_threshold'] - 1} }} "
                      f"NOT = {{ has_country_flag = {flag(mid, 'home_rule')} }} NOT = {{ has_country_flag = {flag(mid, 'pending')} }} }} "
                      f"random = {{ chance = {s['demand_chance']} country_event = {{ id = {event_id(mid, host)} }} }} }}"]
+            cause = m.get("cause", {}).get(host)
+            if cause:   # nothing on record in the 1930s: the movement sleeps until something in play wakes it
+                awake = flag(mid, "awake")
+                tell = f"country_event = {{ id = {cause['event']} days = 2 }} " if cause.get("event") else ""
+                body = [f"if = {{ limit = {{ NOT = {{ has_country_flag = {awake} }} {' '.join(cause['trigger'].split())} }} set_country_flag = {awake} "
+                        f"add_to_variable = {{ var = {v} value = {cause['strength']} }} {tell}{log(f'{mid} wakes in {host}')} }}",
+                        f"else_if = {{ limit = {{ has_country_flag = {awake} }}", *[f"\t{line}" for line in body], "}"]
             rising = [
                 f"if = {{ limit = {{ has_country_flag = {flag(mid, 'rising')} }}",
                 f"\tif = {{ limit = {{ OR = {{ NOT = {{ country_exists = {tag} }} owns_state = {sid} }} }}",
@@ -268,8 +300,14 @@ def build(c) -> None:
                      f'\tcreate_country_leader = {{ name = "{h["leader"]}" desc = "" picture = "{h.get("picture") or (COUNCIL if h["leader"].startswith("The ") else CIVILIAN)}" '
                      f'ideology = {h["ideology"]} traits = {{ }} }}',
                      f"\tadd_timed_idea = {{ idea = {p}_newly_independent_spirit days = {s['newly_independent_days']} }}",
+                     *[f"\tadd_ideas = {i}" for i in c.start_ideas.get(tag, [])],
+                     # The game chooses a tree when a country first appears; said again here so that it cannot keep the generic one.
+                     *([f"\tload_focus_tree = {p}_{tag.lower()}_tree"] if (DATA / "focus" / f"{tag}.toml").exists() else []),
                      "}\n"]
             eff.append("\n".join(setup))
+            # A human host may play on as a new nation that has a tree of its own.
+            offer = (f"if = {{ limit = {{ is_ai = no NOT = {{ country_exists = {tag} }} }} country_event = {{ id = {ns}.{900 + order.index(mid) + 1} days = 1 }} }}"
+                     if (DATA / "focus" / f"{tag}.toml").exists() else "")
             # Release or join, shared by letting go and by a rising.
             # Regions that go with it (`also`), if the host still has them.
             more = [f"if = {{ limit = {{ owns_state = {r} }} {r} = {{ add_core_of = {tag} }} {tag} = {{ transfer_state = {r} }} }}"
@@ -288,6 +326,7 @@ def build(c) -> None:
                 "\thidden_effect = {",
                 f"\t\t{retire}" if retire else "",
                 f"\t\tif = {{ limit = {{ NOT = {{ country_exists = {tag} }} }} set_country_flag = {flag(mid, 'released_new')} }}",
+                *([f"\t\t{offer}"] if offer else []),
                 *[f"\t\t{line}" for line in core],
                 f"\t\tif = {{ limit = {{ has_country_flag = {flag(mid, 'released_new')} }} {tag} = {{ load_oob = \"{tag}_{host}\" }} clr_country_flag = {flag(mid, 'released_new')} }}",
                 f"\t\t{log(f'{mid} {host} lets {sid} go to {tag}')}",
@@ -298,6 +337,7 @@ def build(c) -> None:
                 f"\tadd_stability = -{s['refuse_stability']}",
                 "\thidden_effect = {",
                 f"\t\t{retire}" if retire else "",
+                *([f"\t\t{offer}"] if offer else []),
                 *[f"\t\t{line}" for line in core],
                 f"\t\t{tag} = {{ load_oob = \"{tag}_{host}_rising\" }}",
                 f"\t\tdeclare_war_on = {{ target = {tag} type = annex_everything }}",
@@ -331,6 +371,10 @@ def build(c) -> None:
            f"{hr} = {{\n\ticon = GFX_idea_generic_political_support\n\tlocal_factories = -0.2\n"
            f"\tlocal_resources_factor = -0.2\n\trecruitable_population_factor = -0.2\n}}\n")
     loc.append(f' {hr}: "Home Rule"')
+    recognised = f"{p}_breakaway_recognised"   # given by the old capital that signs (data/events/state_breakaways.toml)
+    c.emit(f"common/opinion_modifiers/{p}_secessions.txt",
+           f"opinion_modifiers = {{\n\t{recognised} = {{\n\t\tvalue = 30\n\t}}\n}}\n")
+    loc.append(f' {recognised}: "Recognized our independence"')
 
     # ------------------------------------------------------------ decisions ----
     cat = f"{p}_movements_category"
@@ -481,9 +525,26 @@ def build(c) -> None:
                     f' {eid}.b: "Let {region} go."',
                     f' {eid}.c: "Refuse."',
                     f' {eid}.e: "Refuse. Let them try."']
+        if (DATA / "focus" / f"{tag}.toml").exists():
+            eid = f"{ns}.{900 + order.index(mid) + 1}"
+            ev.append("\n".join([
+                "country_event = {", f"\tid = {eid}", f"\ttitle = {eid}.t", f"\tdesc = {eid}.d",
+                "\tpicture = GFX_report_event_generic_read_write", "\tis_triggered_only = yes",
+                f"\ttrigger = {{ is_ai = no country_exists = {tag} }}",
+                "\toption = {", f"\t\tname = {eid}.a", "\t\tai_chance = { base = 100 }", "\t}",
+                "\toption = {", f"\t\tname = {eid}.b", "\t\tai_chance = { base = 0 }",
+                f"\t\tcustom_effect_tooltip = {p}_sec_tt_go_with",
+                f"\t\thidden_effect = {{ {log(f'{mid} the player goes with {tag}')} {tag} = {{ change_tag_from = ROOT }} }}",
+                "\t}", "}\n"]))
+            loc += [f' {eid}.t: "Two Governments"',
+                    f' {eid}.d: "[{tag}.GetNameDefCap] has a flag, a convention and very little else. Some of the people in this building '
+                    f'come from there, and are clearing their desks tonight. Which country is yours?"',
+                    f' {eid}.a: "This one."', f' {eid}.b: "Go with [{tag}.GetNameDef]."']
+    loc.append(f' {p}_sec_tt_go_with: "§YYou play the new country from now on.§! The old one is left to the computer."')
     c.check_script("\n".join(ev), "tools/secessions.py events")
     c.emit(f"events/{p}_secession.txt", "\n".join(ev))
     c.known_events.update(event_id(mid, h) for mid, m in movements.items() for h in m["regions"])
+    c.known_events.update(f"{ns}.{900 + i + 1}" for i, mid in enumerate(order) if (DATA / "focus" / f"{by_movement[mid]}.toml").exists())
 
     # ---------------------------------------------------------- the nations ----
     tag_lines = []
@@ -508,6 +569,7 @@ def build(c) -> None:
             f"set_technology = {{\n{techs}}}\n\n"
             f"set_politics = {{\n\truling_party = {ideo}\n\tlast_election = \"1932.11.8\"\n\telection_frequency = 48\n"
             f"\telections_allowed = {ELECTIONS[ideo]}\n}}\n\nset_popularities = {{\n{pops}}}\n"
+            + ("\n" + "\n".join(c.character_history[tag]) + "\n" if c.character_history.get(tag) else "")
             + ("\n" + defaults["history_script"].strip() + "\n" if defaults.get("history_script") else "")))
         for ideology in IDEOLOGIES:
             full = n["names"][ideology]

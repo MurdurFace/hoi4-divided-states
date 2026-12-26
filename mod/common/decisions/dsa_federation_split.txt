@@ -1,0 +1,23 @@
+dsa_federation_category = {
+	dsa_members_restless = {
+		icon = generic_political_discourse
+		allowed = { always = yes }
+		activation = { always = no }
+		available = { custom_trigger_tooltip = { tooltip = dsa_tt_restless_cause NOT = { dsa_restless_member_wronged = yes } } }
+		is_good = no
+		fire_only_once = no
+		selectable_mission = no
+		days_mission_timeout = 180
+		complete_effect = { hidden_effect = { dsa_rest_restless_member = yes log = "DSA-LOG [GetDateText] restless member calmed, the cause has ended [ROOT.GetTag]" } }
+		timeout_effect = { custom_effect_tooltip = dsa_tt_restless_timeout hidden_effect = { country_event = { id = dsa_split.2 hours = 6 } } }
+	}
+	dsa_soothe_member = {
+		icon = generic_civil_support
+		allowed = { always = yes }
+		visible = { has_country_flag = dsa_restless has_active_mission = dsa_members_restless }
+		cost = 50
+		fire_only_once = no
+		complete_effect = { custom_effect_tooltip = dsa_tt_member_quiet hidden_effect = { remove_mission = dsa_members_restless dsa_settle_restless_member = yes log = "DSA-LOG [GetDateText] restless member satisfied by [ROOT.GetTag]" } }
+		ai_will_do = { base = 5 modifier = { factor = 0 has_stability < 0.45 } modifier = { factor = 0 has_war = yes } }
+	}
+}
