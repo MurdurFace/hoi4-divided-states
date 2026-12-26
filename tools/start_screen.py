@@ -157,7 +157,6 @@ def build(files: dict[str, str], prefix: str, bookmark: str) -> tuple[str, list[
         f"\t\tfilters = {{ label }}\n\t\tlabel_order = {{ {order} }}\n\t\tsort_unplayed_first = no\n\n"
         + "".join(top)
         + f'\t\t"---" = {{\n\t\t\thistory = "{key}_BOOKMARK_OTHER_DESC"\n\t\t}}\n\n'
-        + "".join(world_entry(game, t, [f"{prefix}_region_{data['majors']['region']}"], False) for t in data["majors"]["tags"])
         + "".join(rest)
         + END
     )
@@ -165,8 +164,6 @@ def build(files: dict[str, str], prefix: str, bookmark: str) -> tuple[str, list[
     # The second start.
     groups = world["regions"]
     of = {t: [r for r, tags in groups.items() if t in tags] for t in game}
-    for t in data["majors"]["tags"]:
-        of[t] = [data["majors"]["region"]]
     lost = [t for t in game if not of[t] and t not in world["without"]]
     odd = sorted({t for tags in groups.values() for t in tags} - set(game))
     if lost or odd or len(groups) != len(regions) or set(groups) != set(world["names"]) or len(world["top"]) > TOP:
@@ -195,6 +192,7 @@ def build(files: dict[str, str], prefix: str, bookmark: str) -> tuple[str, list[
             f' {key}_BOOKMARK_OTHER_DESC: "Every other state is playable too, and so is the rest of the world. Pick any country on the map."']
     for r, name in {**regions, **world["names"]}.items():
         loc += [f' {prefix}_region_{r}: "{name}"', f' {prefix}_region_{r}_tt: "'
-                + ("Show the major powers of the rest of the world." if r == data["majors"]["region"]
-                   else f"Show the countries of this region: {name}.") + '"']
+                + {"world": "Show the major powers of the rest of the world.",
+                   "hard": "Show countries with a weak start: little industry, few people or strong neighbors."}.get(
+                       r, f"Show the countries of this region: {name}.") + '"']
     return text, loc

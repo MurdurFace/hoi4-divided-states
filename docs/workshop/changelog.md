@@ -2,9 +2,13 @@
 
 Paste the newest entry into the Workshop change notes box when uploading.
 
-## 1.6.1 - the major powers (draft)
+## 1.6.1 - where will you play? (draft)
 
-- Germany, the United Kingdom, France, Italy, the Soviet Union and Japan are back on the country selection screen, with a button of their own.
+- A new game now begins with a choice between two lists of countries, North America and the Rest of the World. Both start the same game on the same day.
+- The Back button on the country selection screen now takes you back to the main menu.
+- Germany, the United Kingdom, France, Italy, the Soviet Union, Japan and China have large flags on the Rest of the World list. The other countries are sorted by region.
+- Ohio has joined the top row for North America, with its own road back to the Union.
+- The states and provinces under each region are now listed by strength, and a Hard Starts button collects five difficult ones, the Navajo Nation among them.
 
 ## 1.6.0 - the other half of the map
 
