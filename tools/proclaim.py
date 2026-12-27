@@ -58,9 +58,9 @@ def build(c) -> None:
                 "\t\tallowed = { OR = { " + " ".join(f"tag = {t}" for t in able) + " } }",
                 # Shown once a region of the league has been taken, so that nobody starts with a list of dreams.
                 f"\t\tvisible = {{ date > {s['from']} {free} any_owned_state = {{ {inside} NOT = {{ is_core_of = ROOT }} }} }}",
-                f"\t\tavailable = {{ {holds} = yes has_war = no is_subject = no }}",
+                f"\t\tavailable = {{ {holds} = yes has_war = no is_subject = no has_capitulated = no }}",
                 f"\t\tcost = {s['cost']}", "\t\tfire_only_once = no", f"\t\tdays_remove = {s['days']}",
-                f"\t\tcancel_trigger = {{ NOT = {{ {holds} = yes }} }}",
+                f"\t\tcancel_trigger = {{ OR = {{ has_capitulated = yes NOT = {{ {holds} = yes }} }} }}",
                 "\t\tcomplete_effect = {", f"\t\t\t{log(f'proclamation of {bid} begun by [ROOT.GetTag]')}", "\t\t}",
                 "\t\tremove_effect = {", f"\t\t\tif = {{ limit = {{ {free} }} {done} = yes }}", "\t\t}",
                 "\t\tai_will_do = { base = 20 modifier = { factor = 0 has_stability < 0.35 } "

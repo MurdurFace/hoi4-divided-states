@@ -21,6 +21,7 @@ import forces  # noqa: E402
 import guard  # noqa: E402
 import requirements  # noqa: E402
 import secessions  # noqa: E402
+import hubs  # noqa: E402
 import splits  # noqa: E402
 import languages  # noqa: E402
 import start_screen  # noqa: E402
@@ -290,6 +291,13 @@ def main() -> None:
     if split_loc:
         emit(f"localisation/english/replace/{prefix}_states_l_english.yml",
              "l_english:\n" + "\n".join(split_loc) + "\n", bom=True)
+
+    # Supply hubs in the capitals (tools/hubs.py).
+    regions = {tag: set(parse_state(state_text[n["capital"]][1].decode("latin-1"))["provinces"])
+               for tag, n in {**nations, **canada.load()["nations"]}.items() if n["states"] and n["capital"] in n["states"]}
+    nodes_txt, railways_txt = hubs.apply(game, regions)
+    emit("map/supply_nodes.txt", nodes_txt)
+    emit("map/railways.txt", railways_txt)
 
     # Who owns each state and province at game start, for sharing out the federal forces (tools/forces.py).
     state_owner: dict[int, str | None] = {}

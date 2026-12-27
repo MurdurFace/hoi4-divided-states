@@ -135,6 +135,7 @@ def parse_parent(text: str) -> dict:
         "provinces": [int(x) for x in (block(clean, "provinces") or "").split()],
         "manpower": int(get(r"manpower\s*=\s*(\d+)")),
         "local_supplies": get(r"local_supplies\s*=\s*([\d.]+)"),
+        "resources": {k: round(float(v)) for k, v in re.findall(r"(\w+)\s*=\s*([\d.]+)", block(clean, "resources") or "")},
         "max_factor": get(r"buildings_max_level_factor\s*=\s*([\d.]+)"),
     }
 
@@ -191,6 +192,7 @@ def apply(game: Path, vanilla_states: dict[int, Path]) -> tuple[dict[int, tuple[
     loc: list[str] = []
     part_of: dict[int, int] = {}      # province -> part state id
     split_parents: dict[int, dict] = {}
+    balance: dict[str, int] = {}      # resources of all parts less those of their parents
 
     for sp in splits:
         pid = sp["parent"]
@@ -208,6 +210,11 @@ def apply(game: Path, vanilla_states: dict[int, Path]) -> tuple[dict[int, tuple[
             dupes = {p for p in listed if listed.count(p) > 1}
             raise SystemExit(f"Split of {pid}: provinces do not match the parent. "
                              f"Missing {sorted(missing)}, not in parent {sorted(extra)}, listed twice {sorted(dupes)}")
+        for k, v in parent["resources"].items():
+            balance[k] = balance.get(k, 0) - v
+        for part in parts:
+            for k, v in part.get("resources", {}).items():
+                balance[k] = balance.get(k, 0) + v
         counted = sum(p["population"] for p in parts if p.get("in_parent", True))
         for part in parts:
             if part is not parts[0]:
@@ -224,6 +231,11 @@ def apply(game: Path, vanilla_states: dict[int, Path]) -> tuple[dict[int, tuple[
             for p in part["provinces"]:
                 part_of[p] = part["id"]
         split_parents[pid] = {"parts": parts, "parent": parent}
+
+    # Until 1.6.1 a split whose parts named no resources lost the parent's without a word: Pennsylvania had no coal or steel.
+    lost = {k: -v for k, v in balance.items() if v < 0}
+    if lost:
+        raise SystemExit(f"data/splits.toml: the parts have less than their base game states: {lost}. Name them in `resources`")
 
     # New state IDs continue the base game's numbering with no gaps. They need not follow file order, so a split
     # can gain a part later (Maryland's Delaware, Missouri's St. Louis) without renumbering the states after it.

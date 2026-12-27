@@ -57,6 +57,10 @@ def build(c, union_states: list[int]) -> None:
                # ours, and logs "failed to set rule" if the rule is set by script, so only the lead is restored.)
                f"\tif = {{ limit = {{ has_country_flag = {p}_compact_convened is_in_faction = yes is_faction_leader = no }}\n"
                f"\t\tset_faction_leader = yes\n\t}}\n"
+               # A state that enters as a subject, or through a call to war, never answers the invitation that marks a member, so no
+               # convention would ever ask it to enter the Union (North Carolina and Texas in the first multiplayer match).
+               f"\tevery_country = {{ limit = {{ {p}_is_state_nation = yes NOT = {{ tag = {FED} }} is_in_faction_with = {FED} "
+               f"NOT = {{ has_country_flag = {p}_compact_member }} }} set_country_flag = {p}_compact_member }}\n"
                # Members that left for a dispute war come back once it is settled and they are at peace.
                f"\tif = {{ limit = {{ is_in_faction = yes }}\n"
                f"\t\tevery_country = {{ limit = {{ has_country_flag = {p}_compact_readmit is_in_faction = no has_war = no }}\n"

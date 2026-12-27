@@ -104,7 +104,7 @@ def found_league(prefix: str, name: str) -> str:
 
 
 SCRIPT_WORDS = {
-    "limit", "if", "else", "else_if", "AND", "OR", "NOT", "ROOT", "FROM", "PREV", "THIS", "OVERLORD", "capital_scope",
+    "limit", "if", "else", "else_if", "AND", "OR", "NOT", "ROOT", "FROM", "PREV", "THIS", "OVERLORD", "capital_scope", "controller",
     "array", "template", "winner_scope", "loser_scope",   # start_peace_conference (effects_documentation.md gives them only in its example)
     "type", "level", "instant_build", "province", "all_provinces", "limit_to_border", "limit_to_coastal",
     "name", "priority", "industrial_complex", "dockyard", "log", "has_template", "hidden", "custom_cost_trigger", "custom_cost_text", "producer", "expire", "bonus", "uses", "category", "cost_reduction", "ideology", "popularity", "ruling_party",
@@ -691,6 +691,12 @@ class Content:
                     self.errors.append(f"{swhere}: hides unknown shared focus {fid}")
                 else:
                     hidden_by.setdefault(fid, []).append(tag)
+            # A focus below a hidden one goes with it only if it has no allow_branch of its own: California saw the navy
+            # branch it had replaced, drawn over its agenda.
+            below = {fid for inc in include for fid in subtree.get(inc["root"], [])}
+            for fid in self.gone(dict.fromkeys(below, 0), set(tree.get("hide", [])), sbyid) - set(tree.get("hide", [])):
+                if sbyid[fid].get("allow_branch", "").strip():
+                    hidden_by.setdefault(fid, []).append(tag)
             if tree.get("layout") == "stacked":
                 place = stacked[tag] = self.stacked_layout(swhere, sdata, sbyid, subtree)
                 for fid, (x, y) in place.items():
@@ -940,5 +946,5 @@ class Content:
 
 
 # Base game laws that focuses may switch to with add_ideas.
-LAW_IDEAS = {"volunteer_only", "limited_conscription", "extensive_conscription", "civilian_economy",
+LAW_IDEAS = {"volunteer_only", "disarmed_nation", "limited_conscription", "extensive_conscription", "civilian_economy",
              "low_economic_mobilisation", "partial_economic_mobilisation"}
