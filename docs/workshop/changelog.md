@@ -19,6 +19,8 @@ Not tested in a game yet.
   its own constitution, and face the old ones. Or stay a separate nation, sign treaties with your neighbors and found a
   confederation. Based on an idea from Luigi IV von Limingly. Thank you!
 - 440 focuses that give only a little now take 35 days, down from 70.
+- Washington's Federal Legitimacy panel has a gauge. It shows what each month brings and what to do next, and pointing at it lists what raises and lowers legitimacy.
+- Henry Stimson has a proper portrait as leader of Washington.
 
 ## 1.6.1 - where will you play?
 

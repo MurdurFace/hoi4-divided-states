@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import tomllib
 
+import panels
 from common import DATA, ROOT, cost_words
 from headlines import by_consent
 
@@ -117,12 +118,10 @@ def build(c, union_states: list[int]) -> None:
     # Decisions
     cat = f"{p}_federal_category"
     c.emit(f"common/decisions/categories/{p}_federal.txt",
-           f"{cat} = {{\n\ticon = GFX_decision_category_generic_democracy\n\tallowed = {{ tag = {FED} }}\n}}\n")
+           f"{cat} = {{\n\ticon = GFX_decision_category_generic_democracy\n\tscripted_gui = {panels.federal(c, s, FED)}\n\tallowed = {{ tag = {FED} }}\n}}\n")
     c.loc += [f' {cat}: "Federal Legitimacy"',
-              f' {cat}_desc: "How far the continent accepts Washington as the government of the United States: '
-              f'[?{legit}|0] out of 100. At {s["compact_threshold"]} the Union Compact can be convened; at '
-              f'{s["proclaim_threshold"]}, with a third of the states still standing recognizing it (never more than {s["proclaim_recognising"]}) or {s["proclaim_states"]} states held, '
-              f'the Union can be proclaimed again."']
+              f' {cat}_desc: "How far the continent accepts Washington as the government of the United States. '
+              'Point at the gauge to see what raises and lowers it."']
     dec = [f"{cat} = {{"]
     for d in decisions:
         did = f"{p}_fed_{d['id']}"

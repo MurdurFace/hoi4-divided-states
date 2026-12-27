@@ -23,6 +23,7 @@ Downloaded from Wikimedia Commons by tools/import_portraits.py. Public domain on
 | CLR | Edwin C. Johnson | [Edwin Johnson.jpg](https://commons.wikimedia.org/wiki/File:Edwin_Johnson.jpg) | Public domain |
 | DEL | C. Douglass Buck | [C. Douglass Buck.jpg](https://commons.wikimedia.org/wiki/File:C._Douglass_Buck.jpg) | Public domain |
 | FED | Charles Curtis | [Charles Curtis-portrait.jpg](https://commons.wikimedia.org/wiki/File:Charles_Curtis-portrait.jpg) | Public domain |
+| FED_stimson | Henry L. Stimson | [Henry Stimson, Harris & Ewing bw photo portrait, 1929.jpg](https://commons.wikimedia.org/wiki/File:Henry_Stimson,_Harris_%26_Ewing_bw_photo_portrait,_1929.jpg) | Public domain |
 | FLA | David Sholtz | [David Sholtz.jpg](https://commons.wikimedia.org/wiki/File:David_Sholtz.jpg) | Public domain |
 | GRG | Eugene Talmadge | [Eugene Talmadge circa 1935.jpg](https://commons.wikimedia.org/wiki/File:Eugene_Talmadge_circa_1935.jpg) | Public domain |
 | GRG_woodward | Clark H. Woodward | [Clark h woodward.jpg](https://commons.wikimedia.org/wiki/File:Clark_h_woodward.jpg) | Public domain |

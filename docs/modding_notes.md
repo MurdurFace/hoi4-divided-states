@@ -272,3 +272,11 @@ Everything in [tools/](../tools/) is under the MIT licence. It is written for th
 | [requirements.py](../tools/requirements.py) | Readable words for flags and numbers in tooltips |
 
 For checking script while you write, there is also [CWTools](https://marketplace.visualstudio.com/items/tboby.cwtools-vscode), which is not ours.
+
+## A panel inside a decision category
+
+- `scripted_gui = <name>` in the category attaches a GUI with `context_type = decision_category`. It is drawn below the category's
+  description and above its decisions. The base game does it for the Soviet paranoia meter and the United States Congress.
+- An icon's `frame` has to be a variable of the country. A text box can hold live values and scripted localisation, so only the
+  picture needs an effect (`on_daily_<TAG>`) to keep it up to date.
+- `[?var|+=2]` shows a plus sign and two decimals; `[?var|2+]` only colors the number.
