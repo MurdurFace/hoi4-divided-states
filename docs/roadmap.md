@@ -328,6 +328,30 @@ from the game's own peace files, not copied from the Workshop mod Player-Led Pea
   and players' demands cost 1% of the normal price, as in that mod.
 - To test: with and without that mod loaded, one player and several, on the winning and on the losing side.
 
+**Leagues the player founds** (asked for on 26 December 2026, after the first multiplayer match; planned for 1.7). The user:
+"I want players to be able to found their own faction/alliance/bloc/league, name it, invite other countries to it, etc. The mod
+currently feels a bit convoluted in this area." Today only 15 or so leading states can found a league, by one focus, with a fixed
+name. Every other state can only join, and Create Faction stays gray all game.
+
+- **The game's own tools first.** A player founds a league with Create Faction, types its name there, and invites countries from the
+  diplomacy screen, as in any other game. Ours adds to that and never replaces it.
+- **Any state may found one.** A shared focus open to all, early and short, gives the permission. A state alone in the world is the
+  case to serve, so no rule about being the leading state of a region.
+- **Any country may be invited,** in America or outside it. The other side still decides for itself.
+- **The same features for every league:** the charter, inviting the free states on its borders, proposing one nation. They follow the
+  founder's mark, not the league's name, so a league made with the button only needs that mark.
+- **Naming a federation.** The nation a self-named league becomes needs a name of its own. A script cannot read what the player
+  typed as a country's name, so offer three or four for the region.
+- **AI states** keep the regional leagues and their names.
+- **One word, one meaning.** League: an alliance of states (the game's faction). Compact: Washington's league only. Federation or
+  Commonwealth: a merged nation only. Settlement: the end of a border dispute. So the Oil Compact, the Port Compact, the Deseret
+  Compact, the Columbia Federation, the New England Confederation and the Cooperative Commonwealth need other names as leagues.
+- **Say it in the game:** the first league focus tells what a league is, what it can become and what comes next.
+- To test: whether a league made with the button can be given the founder's mark; whether the AI answers an invitation sensibly;
+  with and without the DLC that adds the larger faction screen.
+- Decided on 26 December 2026: no limit on how many leagues there are, how small they are or whom they drag into a war. In the user's
+  words, "If players want a bunch of tiny wars and entangling alliances, that's their prerogative."
+
 ## The shared-tree standard
 
 Writing a unique tree for every state is not realistic before 1.0, so a state on the shared tree is finished when
