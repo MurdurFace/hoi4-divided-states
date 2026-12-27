@@ -364,14 +364,27 @@ def build(c) -> None:
     # A one-state nation goes from little surrender progress to capitulation in one step when its capital falls,
     # so the weekly concession offer never comes (Maine, South Carolina and Georgia were annexed that way). A
     # capitulation in a dispute war therefore ends it as a lost dispute before a peace conference can annex.
-    capitulate = []
+    # Two steps, because the game marks the loser as capitulated just after this hook and then holds its own conference.
+    # The peace is made in the hook: an hour later that conference has already given the whole state to the victor (Ohio,
+    # Washington and Tennessee in runs 1.6i and 1.6k). The mark then stays with no war to clear it, and the victor keeps
+    # the ground for good (New York in the first multiplayer match), so an hour later the land goes back, which clears it.
+    surrender, ceded = f"{p}_surrender", f"{p}_ceded_after_surrender"
+    home = "every_owned_state = { limit = { NOT = { is_controlled_by = ROOT } controller = { NOT = { has_war_with = ROOT } } } set_state_controller_to = ROOT }"
+    capitulate, fallen = [], []
     for did, d in disputes.items():
         a, b = d["parties"]
 
-        def lose(us: str, them: str, did=did) -> str:
+        def fall(us: str, them: str, did=did) -> str:
             return (f"if = {{ limit = {{ has_war_with = {them} }} {log(f'{did} capitulated {us}')} dsa_agenda_after_collapse = yes "
-                    f"{overrun(them)} {end_war(them, us)} {win(did, them, us, war=True)} {take(them)} }}")
-        capitulate.append(f"\t\t\tif = {{ limit = {{ has_global_flag = {flag(did, 'war')} OR = {{ tag = {a} tag = {b} }} }} {vs(did, lose)} }}")
+                    f"{overrun(them)} set_variable = {{ {flag(did, 'overrun')} = {p}_overrun }} "
+                    f"{end_war(them, us)} set_country_flag = {flag(did, 'fell')} country_event = {{ id = {surrender}.2 hours = 1 }} }}")
+
+        def lose(us: str, them: str, did=did) -> str:
+            return (f"if = {{ limit = {{ has_country_flag = {flag(did, 'fell')} }} clr_country_flag = {flag(did, 'fell')} set_temp_variable = {{ {p}_overrun = {flag(did, 'overrun')} }} "
+                    f"{home} {win(did, them, us, war=True)} {take(them)} }}")
+        when = f"limit = {{ has_global_flag = {flag(did, 'war')} OR = {{ tag = {a} tag = {b} }} }}"
+        capitulate.append(f"\t\t\tif = {{ {when} {vs(did, fall)} }}")
+        fallen.append(f"\t\tif = {{ {when} {vs(did, lose)} }}")
 
     parties = sorted({t for d in disputes.values() for t in d["parties"]})
     c.emit(f"common/on_actions/{p}_disputes.txt",
@@ -467,7 +480,8 @@ def build(c) -> None:
            f"\ton_capitulation_immediate = {{\n\t\teffect = {{\n\t\t\tif = {{ limit = {{ {p}_is_state_nation = yes }} "
            f"{log('capitulation of [ROOT.GetTag] to [FROM.GetTag]')} }}\n"
            f"\t\t\tif = {{ limit = {{ {p}_is_state_nation = yes NOT = {{ {p}_restorations_war_lost = yes }} "
-           f"NOT = {{ {p}_in_dispute_war = yes }} any_country = {{ {p}_is_state_nation = yes has_war_with = ROOT }} "
+           # Nor for a player who loses: the war is theirs to end either way.
+           f"NOT = {{ {p}_in_dispute_war = yes }} is_ai = yes any_country = {{ {p}_is_state_nation = yes has_war_with = ROOT }} "
            f"NOT = {{ any_country = {{ is_ai = no has_war_with = ROOT }} }} }} "
            f"{log('capitulated outside the disputes [ROOT.GetTag]')} "
            # The victor is the state holding the capital if one does, so the overrun is measured against the state
@@ -478,9 +492,16 @@ def build(c) -> None:
            f"else_if = {{ limit = {{ any_country = {{ {p}_is_state_nation = yes has_war_with = ROOT is_neighbor_of = ROOT }} }} "
            f"random_country = {{ limit = {{ {p}_is_state_nation = yes has_war_with = ROOT is_neighbor_of = ROOT }} save_event_target_as = {p}_victor }} }} "
            f"else = {{ random_country = {{ limit = {{ {p}_is_state_nation = yes has_war_with = ROOT }} save_event_target_as = {p}_victor }} }} "
-           f"{overrun(f'event_target:{p}_victor')} "
+           f"{overrun(f'event_target:{p}_victor')} set_variable = {{ {p}_state_war_overrun = {p}_overrun }} "
+           # Short of an overrun the victor keeps one region it holds next to its own, never the capital. Without it such a
+           # war settled nothing once the peace gave the land back: in run 1.6i West Virginia, with four regions, fell four
+           # times in nineteen months and kept them all.
+           f"every_owned_state = {{ limit = {{ has_state_flag = {ceded} }} clr_state_flag = {ceded} }} "
+           f"if = {{ limit = {{ check_variable = {{ {p}_overrun = 0 }} event_target:{p}_victor = {{ exists = yes is_ai = yes }} }} "
+           f"random_owned_state = {{ limit = {{ is_capital = no is_controlled_by = event_target:{p}_victor "
+           f"any_neighbor_state = {{ is_owned_by = event_target:{p}_victor }} }} set_state_flag = {ceded} }} }} "
            f"every_country = {{ limit = {{ {p}_is_state_nation = yes has_war_with = ROOT }} {peace('ROOT')} }} "
-           f"{take(f'event_target:{p}_victor')} }}\n\t\t}}\n\t}}\n"
+           f"country_event = {{ id = {surrender}.1 hours = 1 }} }}\n\t\t}}\n\t}}\n"
            # Not every war starts with a declaration the game reports: Washington's on Michigan in 1938 and 1939 and
            # Michigan's on Washington as an Axis member in November 1939 never reached on_declare_war, so that war had
            # no clock. Now a state at war with another state outside a dispute, with no clock running, starts one.
@@ -494,6 +515,22 @@ def build(c) -> None:
            f"{log('war outside the disputes found for [ROOT.GetTag]')} }}\n"
            f"\t\t\tif = {{ limit = {{ has_country_flag = {marker} }} {p}_state_wars_weekly = yes }}\n\t\t}}\n\t}}\n"
            "}\n")
+    # What follows the peace, an hour after the surrender (see above).
+    text = "\n".join([
+        "# Generated by tools/disputes.py. Do not edit.", f"add_namespace = {surrender}", "",
+        "country_event = {", f"\tid = {surrender}.1", "\thidden = yes", "\tis_triggered_only = yes", "\timmediate = {",
+        f"\t\tif = {{ limit = {{ exists = yes }} set_temp_variable = {{ {p}_overrun = {p}_state_war_overrun }} {home} "
+        f"{take(f'event_target:{p}_victor')} "
+        f"if = {{ limit = {{ exists = yes event_target:{p}_victor = {{ exists = yes }} any_owned_state = {{ has_state_flag = {ceded} }} }} "
+        f"random_owned_state = {{ limit = {{ has_state_flag = {ceded} }} clr_state_flag = {ceded} "
+        f"{log('region ceded by [ROOT.GetTag]: [THIS.GetName]')} "
+        f"event_target:{p}_victor = {{ transfer_state = PREV {log('the region goes to [THIS.GetTag]')} }} }} }} }}", "\t}", "}", "",
+        "country_event = {", f"\tid = {surrender}.2", "\thidden = yes", "\tis_triggered_only = yes", "\timmediate = {",
+        *fallen, "\t}", "}", ""])
+    c.known_events.update((f"{surrender}.1", f"{surrender}.2"))
+    c.emit(f"events/{surrender}.txt", text)
+    c.check_script(text, "tools/disputes.py surrender events")
+
     # ----------------------------------------------------------- decisions ----
     cat = f"{p}_disputes_category"
     c.emit(f"common/decisions/categories/{p}_disputes.txt",
@@ -741,11 +778,37 @@ def build(c) -> None:
                     f"else_if = {{ limit = {{ surrender_progress > 0.1 {them} = {{ surrender_progress < 0.1 }} }} "
                     f"{end_war(them, us)} {win(did, them, us, war=True)} }} "
                     f"else = {{ {end_war(us, them)} {log(f'{did} drawn {us} {them}')} {flag(did, 'settle')} = yes }}")
+        # Where a player is on the other side, the other side is asked as well: in the first multiplayer match a player's
+        # war ended without a word, and the ground they held went back.
+        def ask(eid: int, otherwise, did=did):
+            return lambda us, them: (f"if = {{ limit = {{ {them} = {{ is_ai = no }} }} {them} = {{ country_event = {{ id = {ns}.{eid} }} }} }} "
+                                     f"else = {{ {otherwise(us, them)} }}")
+
+        def answer(eid: int, kind: str, accept, refuse: str, did=did) -> str:
+            live = f"limit = {{ has_global_flag = {flag(did, 'war')} }}"
+            return event(eid, kind, [
+                "\n".join(["\toption = {", f"\t\tname = {ns}.{eid}.a", "\t\tai_chance = { base = 80 }",
+                           f"\t\t{log(f'{did} peace accepted by [ROOT.GetTag]')}", f"\t\tif = {{ {live} {vs(did, accept)} }}", "\t}"]),
+                "\n".join(["\toption = {", f"\t\tname = {ns}.{eid}.b", "\t\tai_chance = { base = 20 }",
+                           f"\t\t{log(f'{did} peace refused by [ROOT.GetTag]')}", f"\t\t{refuse}", "\t}"])])
+        ev.append(answer(500 + i, "concede", lambda us, them, did=did: f"{end_war(us, them)} {win(did, us, them, war=True)}",
+                         f"FROM = {{ set_country_flag = {{ flag = {flag(did, 'no_surrender')} value = 1 days = 60 }} }}"))
+        ev.append(answer(600 + i, "truce", terms, f"set_global_flag = {{ flag = {flag(did, 'truce_wait')} value = 1 days = {s['truce_retry_days']} }}"))
+        c.known_events.update((f"{ns}.{500 + i}", f"{ns}.{600 + i}"))
+        c.loc += [f' {ns}.{500 + i}.t: "{n}: An Offer to Concede"',
+                  f' {ns}.{500 + i}.d: "[From.GetNameDefCap] has asked for peace and will give up {n.removeprefix("The ")}. {stakes(did)} '
+                  f'All other ground our troops hold goes back to its owner. If we refuse, the war goes on."',
+                  f' {ns}.{500 + i}.a: "Accept, and bring the troops home."', f' {ns}.{500 + i}.b: "Refuse. We fight on."',
+                  f' {ns}.{600 + i}.t: "{n}: Terms Offered"',
+                  f' {ns}.{600 + i}.d: "Mediators have brought an armistice over {n.removeprefix("The ")}, and [From.GetNameDef] is ready to sign. '
+                  f'A side holding the ground it fights for keeps it. Otherwise whichever side is closer to breaking gives up the dispute, and '
+                  f'if neither is, both drop their claims. All other ground goes back to its owner."',
+                  f' {ns}.{600 + i}.a: "Accept the armistice."', f' {ns}.{600 + i}.b: "Fight on."']
         ev.append(event(e + 4, "truce", [
             # Each answer acts only while the war is on. In the fourth 0.9 run New Mexico conceded Raton Pass and Colorado
             # accepted terms on the same day, so the dispute was both won and drawn.
             option(f"{ns}.{e + 4}.a", "base = 60 modifier = { factor = 2 surrender_progress > 0.1 }",
-                   f"if = {{ limit = {{ has_global_flag = {flag(did, 'war')} }} {vs(did, terms)} }}"),
+                   f"if = {{ limit = {{ has_global_flag = {flag(did, 'war')} }} {vs(did, ask(600 + i, terms))} }}"),
             option(f"{ns}.{e + 4}.b", "base = 40",
                    f"set_global_flag = {{ flag = {flag(did, 'truce_wait')} value = 1 days = {s['truce_retry_days']} }}")]))
         c.loc += [f' {ns}.{e + 4}.t: "{n}: Terms Offered"',
@@ -760,7 +823,7 @@ def build(c) -> None:
             return f"{end_war(them, us)} {win(did, them, us, war=True)}"
         ev.append(event(e + 5, "concede", [
             option(f"{ns}.{e + 5}.a", "base = 60 modifier = { factor = 3 surrender_progress > 0.5 }",
-                   f"if = {{ limit = {{ has_global_flag = {flag(did, 'war')} }} {vs(did, concede)} }}"),
+                   f"if = {{ limit = {{ has_global_flag = {flag(did, 'war')} }} {vs(did, ask(500 + i, concede))} }}"),
             # Refusing holds for 60 days, so a state that would not concede early is asked again as the front breaks.
             option(f"{ns}.{e + 5}.b", "base = 40",
                    f"set_country_flag = {{ flag = {flag(did, 'no_surrender')} value = 1 days = 60 }}", "add_war_support = 0.05")]))

@@ -146,6 +146,18 @@ template of your own, none of five did.
 **Take a dominion out of its faction in steps.** Tested with New Zealand, a British dominion in the Allies: `set_autonomy` to free with
 `end_wars = yes` and `end_civil_wars = no`, then `white_peace` with every enemy, then `leave_faction`, and `add_to_faction` for the new one some hours later.
 
+**A white peace inside `on_capitulation_immediate` leaves the loser capitulated.** The game marks a country as capitulated
+just after that hook has run. If the hook has already ended the war, the mark stays with no war to clear it: the country
+owns its regions, the victor controls them, and nothing ever gives them back. Waiting an hour with the peace is no cure:
+where nobody else fights on, the game's own peace conference runs in the same hour as the surrender and can annex the
+whole country first. Make the peace in the hook, and fire a hidden event from it with `hours = 1` that gives every region
+back with `set_state_controller_to`: the mark clears and the country is free the same day. Event targets saved in the hook
+carry over to the event, but measure who controls what in the hook itself and keep it in a variable of the country (not a
+temporary one).
+
+**A shared focus with its own `allow_branch` shows even when the focus above it is hidden.** It is then drawn at its raw
+position, over whatever is there. Exclude the country on every such focus below the hidden one.
+
 ## 4. Civil wars and new countries
 
 **The rebels take the name and party of their new ideology.** Seen: planters who rose under neutrality fought as our kingdom, led by its royalists.

@@ -1205,7 +1205,7 @@ shared_focus = {
 	offset = { x = -10 y = 0 trigger = { tag = MAS } }
 	offset = { x = -9 y = 0 trigger = { tag = MRY } }
 	offset = { x = -4 y = 0 trigger = { tag = NYK } }
-	offset = { x = -4 y = 0 trigger = { tag = PEN } }
+	offset = { x = -5 y = 0 trigger = { tag = PEN } }
 	offset = { x = -9 y = 0 trigger = { tag = VIR } }
 	offset = { x = 3 y = 7 trigger = { tag = WSH } }
 	cost = 10
@@ -1301,6 +1301,7 @@ shared_focus = {
 	offset = { x = -5 y = 0 trigger = { tag = MCH } }
 	offset = { x = -4 y = 0 trigger = { tag = NYK } }
 	offset = { x = -3 y = 0 trigger = { tag = OHI } }
+	offset = { x = -5 y = 0 trigger = { tag = PEN } }
 	offset = { x = 15 y = 0 trigger = { tag = TEN } }
 	offset = { x = -5 y = 0 trigger = { tag = WSC } }
 	cost = 10
@@ -1359,7 +1360,7 @@ shared_focus = {
 	offset = { x = -4 y = 0 trigger = { tag = NYK } }
 	offset = { x = -3 y = 0 trigger = { tag = OHI } }
 	offset = { x = -8 y = 0 trigger = { tag = OKL } }
-	offset = { x = -4 y = 0 trigger = { tag = PEN } }
+	offset = { x = -5 y = 0 trigger = { tag = PEN } }
 	offset = { x = 15 y = 0 trigger = { tag = TEN } }
 	offset = { x = -8 y = 0 trigger = { tag = TEX } }
 	offset = { x = -9 y = 0 trigger = { tag = UTA } }
@@ -1416,7 +1417,6 @@ shared_focus = {
 	offset = { x = 5 y = 0 trigger = { tag = NYK } }
 	offset = { x = 4 y = 0 trigger = { tag = OHI } }
 	offset = { x = -9 y = 0 trigger = { tag = OKL } }
-	offset = { x = -1 y = 0 trigger = { tag = PEN } }
 	offset = { x = 15 y = 0 trigger = { tag = TEN } }
 	offset = { x = -9 y = 0 trigger = { tag = TEX } }
 	offset = { x = -11 y = 0 trigger = { tag = VIR } }
@@ -1466,7 +1466,7 @@ shared_focus = {
 	offset = { x = 2 y = 0 trigger = { tag = NYK } }
 	offset = { x = 3 y = 0 trigger = { tag = OHI } }
 	offset = { x = -9 y = 0 trigger = { tag = OKL } }
-	offset = { x = -2 y = 0 trigger = { tag = PEN } }
+	offset = { x = -1 y = 0 trigger = { tag = PEN } }
 	offset = { x = 15 y = 0 trigger = { tag = TEN } }
 	offset = { x = -9 y = 0 trigger = { tag = TEX } }
 	offset = { x = -1 y = 0 trigger = { tag = UTA } }
@@ -1495,7 +1495,6 @@ shared_focus = {
 	offset = { x = -22 y = 8 trigger = { tag = ALA } }
 	offset = { x = -5 y = 0 trigger = { tag = KTY } }
 	offset = { x = -4 y = 0 trigger = { tag = MTA } }
-	offset = { x = -1 y = 0 trigger = { tag = PEN } }
 	offset = { x = -1 y = 0 trigger = { tag = WVA } }
 	cost = 10
 	prerequisite = { focus = dsa_charter_a_state_bank }
@@ -1553,7 +1552,7 @@ shared_focus = {
 	prerequisite = { focus = dsa_black_gold }
 	allow_branch = {
 		dsa_trait_oil = yes
-		NOT = { tag = LOU tag = OKL tag = TEX }
+		NOT = { tag = CAL tag = CNT tag = FLA tag = LOU tag = OKL tag = TEX }
 	}
 	available_if_capitulated = yes
 	search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -1662,7 +1661,11 @@ shared_focus = {
 		modifier = { factor = 2 NOT = { dsa_uses_shared_tree = yes } NOT = { tag = FED } }
 	}
 	completion_reward = {
-		add_ideas = limited_conscription
+		if = {
+			limit = { OR = { has_idea = volunteer_only has_idea = disarmed_nation } }
+			add_ideas = limited_conscription
+		}
+		else = { add_manpower = 5000 }
 		if = { limit = { has_idea = dsa_mry_free_state_spirit } remove_ideas = dsa_mry_free_state_spirit }
 		if = { limit = { has_idea = dsa_mry_borrowed_regiments_spirit } remove_ideas = dsa_mry_borrowed_regiments_spirit }
 		if = { limit = { has_idea = dsa_nmx_state_of_villages_spirit } remove_ideas = dsa_nmx_state_of_villages_spirit }
@@ -2224,6 +2227,7 @@ shared_focus = {
 	prerequisite = { focus = dsa_state_navy }
 	allow_branch = {
 		dsa_trait_coastal = yes
+		NOT = { tag = CAL tag = HAW }
 	}
 	available_if_capitulated = yes
 	search_filters = { FOCUS_FILTER_RESEARCH }
@@ -2263,6 +2267,7 @@ shared_focus = {
 	prerequisite = { focus = dsa_coastal_defence }
 	allow_branch = {
 		dsa_trait_coastal = yes
+		NOT = { tag = CAL tag = HAW }
 	}
 	available_if_capitulated = yes
 	search_filters = { FOCUS_FILTER_RESEARCH }
@@ -2297,6 +2302,7 @@ shared_focus = {
 	prerequisite = { focus = dsa_light_forces }
 	allow_branch = {
 		dsa_trait_coastal = yes
+		NOT = { tag = CAL tag = HAW }
 	}
 	available_if_capitulated = yes
 	search_filters = { FOCUS_FILTER_RESEARCH }
@@ -2338,7 +2344,7 @@ shared_focus = {
 	offset = { x = -14 y = 12 trigger = { tag = NYK } }
 	offset = { x = -19 y = 8 trigger = { tag = OHI } }
 	offset = { x = -31 y = 7 trigger = { tag = OKL } }
-	offset = { x = -14 y = 0 trigger = { tag = PEN } }
+	offset = { x = -13 y = 0 trigger = { tag = PEN } }
 	offset = { x = -34 y = 8 trigger = { tag = TEN } }
 	offset = { x = -25 y = 8 trigger = { tag = TEX } }
 	offset = { x = -43 y = 9 trigger = { tag = UTA } }
@@ -2374,7 +2380,7 @@ shared_focus = {
 	offset = { x = -34 y = 7 trigger = { tag = MSO } }
 	offset = { x = -16 y = 12 trigger = { tag = NYK } }
 	offset = { x = -20 y = 8 trigger = { tag = OHI } }
-	offset = { x = -17 y = 0 trigger = { tag = PEN } }
+	offset = { x = -16 y = 0 trigger = { tag = PEN } }
 	offset = { x = -28 y = 8 trigger = { tag = TEX } }
 	offset = { x = -48 y = 9 trigger = { tag = UTA } }
 	offset = { x = -48 y = 8 trigger = { tag = VIR } }
@@ -2414,7 +2420,7 @@ shared_focus = {
 	offset = { x = -35 y = 7 trigger = { tag = MSO } }
 	offset = { x = -17 y = 12 trigger = { tag = NYK } }
 	offset = { x = -20 y = 8 trigger = { tag = OHI } }
-	offset = { x = -17 y = 0 trigger = { tag = PEN } }
+	offset = { x = -16 y = 0 trigger = { tag = PEN } }
 	offset = { x = -29 y = 8 trigger = { tag = TEX } }
 	offset = { x = -49 y = 9 trigger = { tag = UTA } }
 	offset = { x = -49 y = 8 trigger = { tag = VIR } }
@@ -2455,7 +2461,7 @@ shared_focus = {
 	offset = { x = -35 y = 7 trigger = { tag = MSO } }
 	offset = { x = -17 y = 12 trigger = { tag = NYK } }
 	offset = { x = -20 y = 8 trigger = { tag = OHI } }
-	offset = { x = -17 y = 0 trigger = { tag = PEN } }
+	offset = { x = -16 y = 0 trigger = { tag = PEN } }
 	offset = { x = -27 y = 8 trigger = { tag = TEX } }
 	offset = { x = -47 y = 9 trigger = { tag = UTA } }
 	offset = { x = -49 y = 8 trigger = { tag = VIR } }
@@ -2545,7 +2551,7 @@ shared_focus = {
 	offset = { x = -18 y = 12 trigger = { tag = NYK } }
 	offset = { x = -22 y = 8 trigger = { tag = OHI } }
 	offset = { x = -39 y = 7 trigger = { tag = OKL } }
-	offset = { x = -19 y = 0 trigger = { tag = PEN } }
+	offset = { x = -18 y = 0 trigger = { tag = PEN } }
 	offset = { x = -35 y = 8 trigger = { tag = TEN } }
 	offset = { x = -30 y = 8 trigger = { tag = TEX } }
 	offset = { x = -50 y = 9 trigger = { tag = UTA } }
@@ -2621,7 +2627,7 @@ shared_focus = {
 	offset = { x = -18 y = 12 trigger = { tag = NYK } }
 	offset = { x = -22 y = 8 trigger = { tag = OHI } }
 	offset = { x = -39 y = 7 trigger = { tag = OKL } }
-	offset = { x = -19 y = 0 trigger = { tag = PEN } }
+	offset = { x = -18 y = 0 trigger = { tag = PEN } }
 	offset = { x = -35 y = 8 trigger = { tag = TEN } }
 	offset = { x = -30 y = 8 trigger = { tag = TEX } }
 	offset = { x = -50 y = 9 trigger = { tag = UTA } }
@@ -2673,7 +2679,7 @@ shared_focus = {
 	offset = { x = -19 y = 12 trigger = { tag = NYK } }
 	offset = { x = -23 y = 8 trigger = { tag = OHI } }
 	offset = { x = -40 y = 7 trigger = { tag = OKL } }
-	offset = { x = -20 y = 0 trigger = { tag = PEN } }
+	offset = { x = -19 y = 0 trigger = { tag = PEN } }
 	offset = { x = -36 y = 8 trigger = { tag = TEN } }
 	offset = { x = -31 y = 8 trigger = { tag = TEX } }
 	offset = { x = -51 y = 9 trigger = { tag = UTA } }
@@ -2748,7 +2754,7 @@ shared_focus = {
 	offset = { x = -19 y = 12 trigger = { tag = NYK } }
 	offset = { x = -23 y = 8 trigger = { tag = OHI } }
 	offset = { x = -37 y = 7 trigger = { tag = OKL } }
-	offset = { x = -20 y = 0 trigger = { tag = PEN } }
+	offset = { x = -19 y = 0 trigger = { tag = PEN } }
 	offset = { x = -36 y = 8 trigger = { tag = TEN } }
 	offset = { x = -31 y = 8 trigger = { tag = TEX } }
 	offset = { x = -51 y = 9 trigger = { tag = UTA } }
@@ -2799,7 +2805,7 @@ shared_focus = {
 	offset = { x = -19 y = 12 trigger = { tag = NYK } }
 	offset = { x = -23 y = 8 trigger = { tag = OHI } }
 	offset = { x = -37 y = 7 trigger = { tag = OKL } }
-	offset = { x = -20 y = 0 trigger = { tag = PEN } }
+	offset = { x = -19 y = 0 trigger = { tag = PEN } }
 	offset = { x = -36 y = 8 trigger = { tag = TEN } }
 	offset = { x = -31 y = 8 trigger = { tag = TEX } }
 	offset = { x = -51 y = 9 trigger = { tag = UTA } }
@@ -2857,7 +2863,7 @@ shared_focus = {
 	offset = { x = -19 y = 12 trigger = { tag = NYK } }
 	offset = { x = -23 y = 8 trigger = { tag = OHI } }
 	offset = { x = -37 y = 7 trigger = { tag = OKL } }
-	offset = { x = -20 y = 0 trigger = { tag = PEN } }
+	offset = { x = -19 y = 0 trigger = { tag = PEN } }
 	offset = { x = -36 y = 8 trigger = { tag = TEN } }
 	offset = { x = -31 y = 8 trigger = { tag = TEX } }
 	offset = { x = -51 y = 9 trigger = { tag = UTA } }
@@ -2911,7 +2917,7 @@ shared_focus = {
 	offset = { x = -20 y = 0 trigger = { tag = NYK } }
 	offset = { x = -36 y = 12 trigger = { tag = OHI } }
 	offset = { x = -65 y = 8 trigger = { tag = OKL } }
-	offset = { x = -33 y = 5 trigger = { tag = PEN } }
+	offset = { x = -32 y = 5 trigger = { tag = PEN } }
 	offset = { x = -56 y = 9 trigger = { tag = TEN } }
 	offset = { x = -35 y = 4 trigger = { tag = TEX } }
 	offset = { x = -29 y = 10 trigger = { tag = UTA } }
@@ -2961,7 +2967,7 @@ shared_focus = {
 	offset = { x = -20 y = 0 trigger = { tag = NYK } }
 	offset = { x = -36 y = 12 trigger = { tag = OHI } }
 	offset = { x = -65 y = 8 trigger = { tag = OKL } }
-	offset = { x = -33 y = 5 trigger = { tag = PEN } }
+	offset = { x = -32 y = 5 trigger = { tag = PEN } }
 	offset = { x = -56 y = 9 trigger = { tag = TEN } }
 	offset = { x = -35 y = 4 trigger = { tag = TEX } }
 	offset = { x = -29 y = 10 trigger = { tag = UTA } }
@@ -3012,7 +3018,7 @@ shared_focus = {
 	offset = { x = -20 y = 0 trigger = { tag = NYK } }
 	offset = { x = -36 y = 12 trigger = { tag = OHI } }
 	offset = { x = -65 y = 8 trigger = { tag = OKL } }
-	offset = { x = -33 y = 5 trigger = { tag = PEN } }
+	offset = { x = -32 y = 5 trigger = { tag = PEN } }
 	offset = { x = -56 y = 9 trigger = { tag = TEN } }
 	offset = { x = -35 y = 4 trigger = { tag = TEX } }
 	offset = { x = -29 y = 10 trigger = { tag = UTA } }
@@ -3062,7 +3068,7 @@ shared_focus = {
 	offset = { x = -24 y = 0 trigger = { tag = NYK } }
 	offset = { x = -40 y = 12 trigger = { tag = OHI } }
 	offset = { x = -69 y = 8 trigger = { tag = OKL } }
-	offset = { x = -37 y = 5 trigger = { tag = PEN } }
+	offset = { x = -36 y = 5 trigger = { tag = PEN } }
 	offset = { x = -60 y = 9 trigger = { tag = TEN } }
 	offset = { x = -39 y = 4 trigger = { tag = TEX } }
 	offset = { x = -33 y = 10 trigger = { tag = UTA } }
@@ -3110,7 +3116,7 @@ shared_focus = {
 	offset = { x = -24 y = 0 trigger = { tag = NYK } }
 	offset = { x = -40 y = 12 trigger = { tag = OHI } }
 	offset = { x = -69 y = 8 trigger = { tag = OKL } }
-	offset = { x = -37 y = 5 trigger = { tag = PEN } }
+	offset = { x = -36 y = 5 trigger = { tag = PEN } }
 	offset = { x = -60 y = 9 trigger = { tag = TEN } }
 	offset = { x = -39 y = 4 trigger = { tag = TEX } }
 	offset = { x = -33 y = 10 trigger = { tag = UTA } }
@@ -3160,7 +3166,7 @@ shared_focus = {
 	offset = { x = -24 y = 0 trigger = { tag = NYK } }
 	offset = { x = -40 y = 12 trigger = { tag = OHI } }
 	offset = { x = -69 y = 8 trigger = { tag = OKL } }
-	offset = { x = -37 y = 5 trigger = { tag = PEN } }
+	offset = { x = -36 y = 5 trigger = { tag = PEN } }
 	offset = { x = -60 y = 9 trigger = { tag = TEN } }
 	offset = { x = -39 y = 4 trigger = { tag = TEX } }
 	offset = { x = -33 y = 10 trigger = { tag = UTA } }
@@ -3208,7 +3214,7 @@ shared_focus = {
 	offset = { x = -28 y = 0 trigger = { tag = NYK } }
 	offset = { x = -44 y = 12 trigger = { tag = OHI } }
 	offset = { x = -73 y = 8 trigger = { tag = OKL } }
-	offset = { x = -41 y = 5 trigger = { tag = PEN } }
+	offset = { x = -40 y = 5 trigger = { tag = PEN } }
 	offset = { x = -64 y = 9 trigger = { tag = TEN } }
 	offset = { x = -43 y = 4 trigger = { tag = TEX } }
 	offset = { x = -37 y = 10 trigger = { tag = UTA } }
@@ -3255,7 +3261,7 @@ shared_focus = {
 	offset = { x = -28 y = 0 trigger = { tag = NYK } }
 	offset = { x = -44 y = 12 trigger = { tag = OHI } }
 	offset = { x = -73 y = 8 trigger = { tag = OKL } }
-	offset = { x = -41 y = 5 trigger = { tag = PEN } }
+	offset = { x = -40 y = 5 trigger = { tag = PEN } }
 	offset = { x = -64 y = 9 trigger = { tag = TEN } }
 	offset = { x = -43 y = 4 trigger = { tag = TEX } }
 	offset = { x = -37 y = 10 trigger = { tag = UTA } }
@@ -3303,7 +3309,7 @@ shared_focus = {
 	offset = { x = -28 y = 0 trigger = { tag = NYK } }
 	offset = { x = -44 y = 12 trigger = { tag = OHI } }
 	offset = { x = -73 y = 8 trigger = { tag = OKL } }
-	offset = { x = -41 y = 5 trigger = { tag = PEN } }
+	offset = { x = -40 y = 5 trigger = { tag = PEN } }
 	offset = { x = -64 y = 9 trigger = { tag = TEN } }
 	offset = { x = -43 y = 4 trigger = { tag = TEX } }
 	offset = { x = -37 y = 10 trigger = { tag = UTA } }
@@ -3353,7 +3359,7 @@ shared_focus = {
 	offset = { x = -32 y = 0 trigger = { tag = NYK } }
 	offset = { x = -48 y = 12 trigger = { tag = OHI } }
 	offset = { x = -77 y = 8 trigger = { tag = OKL } }
-	offset = { x = -45 y = 5 trigger = { tag = PEN } }
+	offset = { x = -44 y = 5 trigger = { tag = PEN } }
 	offset = { x = -68 y = 9 trigger = { tag = TEN } }
 	offset = { x = -47 y = 4 trigger = { tag = TEX } }
 	offset = { x = -41 y = 10 trigger = { tag = UTA } }
@@ -3404,7 +3410,7 @@ shared_focus = {
 	offset = { x = -32 y = 0 trigger = { tag = NYK } }
 	offset = { x = -48 y = 12 trigger = { tag = OHI } }
 	offset = { x = -77 y = 8 trigger = { tag = OKL } }
-	offset = { x = -45 y = 5 trigger = { tag = PEN } }
+	offset = { x = -44 y = 5 trigger = { tag = PEN } }
 	offset = { x = -68 y = 9 trigger = { tag = TEN } }
 	offset = { x = -47 y = 4 trigger = { tag = TEX } }
 	offset = { x = -41 y = 10 trigger = { tag = UTA } }
@@ -3458,7 +3464,7 @@ shared_focus = {
 	offset = { x = -32 y = 0 trigger = { tag = NYK } }
 	offset = { x = -48 y = 12 trigger = { tag = OHI } }
 	offset = { x = -77 y = 8 trigger = { tag = OKL } }
-	offset = { x = -45 y = 5 trigger = { tag = PEN } }
+	offset = { x = -44 y = 5 trigger = { tag = PEN } }
 	offset = { x = -68 y = 9 trigger = { tag = TEN } }
 	offset = { x = -47 y = 4 trigger = { tag = TEX } }
 	offset = { x = -41 y = 10 trigger = { tag = UTA } }
@@ -3506,7 +3512,7 @@ shared_focus = {
 	offset = { x = -36 y = 0 trigger = { tag = NYK } }
 	offset = { x = -52 y = 12 trigger = { tag = OHI } }
 	offset = { x = -81 y = 8 trigger = { tag = OKL } }
-	offset = { x = -49 y = 5 trigger = { tag = PEN } }
+	offset = { x = -48 y = 5 trigger = { tag = PEN } }
 	offset = { x = -72 y = 9 trigger = { tag = TEN } }
 	offset = { x = -51 y = 4 trigger = { tag = TEX } }
 	offset = { x = -45 y = 10 trigger = { tag = UTA } }
@@ -3557,7 +3563,7 @@ shared_focus = {
 	offset = { x = -36 y = 0 trigger = { tag = NYK } }
 	offset = { x = -52 y = 12 trigger = { tag = OHI } }
 	offset = { x = -81 y = 8 trigger = { tag = OKL } }
-	offset = { x = -49 y = 5 trigger = { tag = PEN } }
+	offset = { x = -48 y = 5 trigger = { tag = PEN } }
 	offset = { x = -72 y = 9 trigger = { tag = TEN } }
 	offset = { x = -51 y = 4 trigger = { tag = TEX } }
 	offset = { x = -45 y = 10 trigger = { tag = UTA } }
@@ -3613,7 +3619,7 @@ shared_focus = {
 	offset = { x = -36 y = 0 trigger = { tag = NYK } }
 	offset = { x = -52 y = 12 trigger = { tag = OHI } }
 	offset = { x = -81 y = 8 trigger = { tag = OKL } }
-	offset = { x = -49 y = 5 trigger = { tag = PEN } }
+	offset = { x = -48 y = 5 trigger = { tag = PEN } }
 	offset = { x = -72 y = 9 trigger = { tag = TEN } }
 	offset = { x = -51 y = 4 trigger = { tag = TEX } }
 	offset = { x = -45 y = 10 trigger = { tag = UTA } }

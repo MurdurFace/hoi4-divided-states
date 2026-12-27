@@ -871,7 +871,8 @@ restorations raises Ohio's legitimacy to 80, enough for a first convention.
   dispute war or any other, the winner annexes it if the war ended in an overrun: the winner holds the loser's capital
   and more than half its regions, and the loser has no more than `annex_max_states` (3) regions. It is measured at
   capitulation, before the peace hands occupied regions back, and costs the winner `annex_stability_cost` (0.05)
-  stability. Anything short of an overrun ends as before, with the dispute lost and a white peace. A human player's
+  stability. Anything short of an overrun ends as before, with the dispute lost and a white peace. In a war outside the disputes
+  the winner then keeps one region it holds next to its own, never the capital (1.6.2, asked for by the user on 26 December 2026). A human player's
   state is never annexed this way. A stability floor for the winner was tried and dropped in testing: a state that
   has just fought a war is rarely above half, so it blocked nearly every annexation. The victor of a war outside the
   disputes is the state holding the loser's capital.

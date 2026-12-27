@@ -2,6 +2,21 @@
 
 Paste the newest entry into the Workshop change notes box when uploading.
 
+## 1.6.2 - fixes from the first multiplayer match
+
+Games you have running will load, but the coal, the steel and the new supply hubs only appear in a new game.
+
+- A state that surrendered to AI states could stay occupied for the rest of the game, even after peace was signed. Now it gets its land back, or loses it for good.
+- When one AI state beats another, the winner keeps one border region of the loser, never its capital. A small state that is overrun is still annexed.
+- Pennsylvania has its coal and steel again: 160 coal and 44 steel that went missing when the large states were split into regions. Ohio, North Dakota, Alabama, Montana, Wyoming, Kansas, Utah and Ontario get back smaller amounts, mostly coal.
+- 27 mainland capitals that had no supply hub now have one, so a state is supplied from its own capital: Wisconsin from Madison, no longer from Detroit. Eleven of them get a short railway to go with it. Capitals on islands and in Alaska still use their ports, and British Columbia is supplied from Vancouver.
+- When the other side wants to end a border war, you are now asked first. Before, your war could end without a word and the ground you held went back.
+- The State Army Act, and A Law of Service in Quebec, no longer lower a stricter draft law. You get 5,000 recruits instead.
+- States that entered the Union Compact as Washington's subjects can now be invited into the restored Union, after the same two years as everyone else.
+- A country that has surrendered can no longer proclaim a federation.
+- California and Hawaii no longer see the shared navy focuses that their own fleets replace. In California they were drawn over other focuses.
+- The World News headline about a growing power no longer runs into the story below it.
+
 ## 1.6.1 - where will you play?
 
 - A new game now begins with a choice between two lists of countries, North America and the Rest of the World. Both start the same game on the same day.
