@@ -32,7 +32,7 @@ in every state**, seeded from the dossiers, and the strengths change every month
 ## What a government can do
 
 The Movements panel (from 1.7, [tools/movement_panel.py](../../tools/movement_panel.py)) shows the six strongest movements in the
-state, strongest first: a bar, a gold mark where the movement makes its demand, an arrow while it grows or fades by itself, and a
+state, strongest first: a brass dial laid flat with a needle, a red line where the movement makes its demand, an arrow while it grows or fades by itself, and a
 word on what comes next. Pointing at a row tells who they are and what moves them; the last line lists all of them. The rows
 change places once a week, never after a click, so that the next click does not hit another movement.
 
@@ -45,11 +45,70 @@ movement at 15 or more:
   boycott wins opinion in Britain and France and loses it in Germany. The Veterans' Leagues and the Far Right cost stability.
   A game as Connecticut showed why: the movements it could court all gave the same thing.
 
-A movement for rights cannot be cracked down on this way (from 1.0.1). It was the cheap way round the price of suppressing its
-demand.
+**Movements for rights** have a Crack Down button of their own (added 27 December 2026, not yet tried in the game). From 1.0.1 until then they had
+none: the ordinary crackdown was cheaper than suppressing their demand. That left even a fascist government waiting for the demand
+before it could act, which players found odd. The button now does exactly what suppressing the demand does, at the same price: strength
+falls by 15, stability by 8%, and the movement's suppression spirit runs for 730 days, during which neither can be repeated. It is open from a strength of
+15 while a demand is unmet, and a communist government does not have it, as in the event. The AI has no such decision: it suppresses by
+answering the demand.
 
 The AI cracks down on a movement of another ideology once it reaches 50, and courts a movement of its own
 ideology only while it is below 40.
+
+## Movements and Political Actions
+
+Status: **built on 27 December 2026, not yet tried in the game**; whether it ships in 1.7 or 1.7.1 is open. Code:
+[tools/movements.py](../../tools/movements.py) (`BANS`, `CENSORSHIP`), numbers in `[settings]` of
+[movements.toml](../../data/movements.toml).
+
+### What the base game's actions do
+
+Read in `common/decisions/political_decisions.txt`, version 1.20.2. None of them knew of our movements.
+
+| Action | Offered to a state when | Cost | Effect |
+| --- | --- | --- | --- |
+| Ban Fascism, Ban Communism, Ban Democratic Parties | another ideology governs and the party has more than 0% (visible) but less than 20% (usable) | 100 political power, and stability of 0.66 times the popularity it wipes out: up to 13% | popularity to nothing at once, then -0.05 a day, until that ideology comes to power |
+| Outlaw the non-aligned party | **never:** only countries on the generic focus tree get it, and no state uses that tree | | |
+| Institute Press Censorship | always, one for the ideology in power | 150 political power | for 360 days: +0.03 a day for the ruling side, -0.01 for each other side |
+
+**The AI never takes any of them in our states:** their AI weight is 0 except for a few named countries.
+
+### Where popularity and strength touch
+
+| Direction | Where |
+| --- | --- |
+| Strength moves popularity | the daily drift; the Rally focuses of the shared tree; Court, whose 3% comes with the click and not from strength |
+| Strength decides on power | demands for power, whatever the party's popularity; the shared tree's "strong" and "dominant" conditions; the general strike |
+| Both at once, by the same event or focus | the unique trees, events, strikes, emergency rule |
+| Popularity moves strength | nowhere, and still nowhere: what a government does to a party now reaches its movement, how many vote for it does not |
+
+### The rule
+
+- **While a party is banned**, the movements of its side that want to govern lose 0.5 a month.
+- **While the press is censored**, the movements of every other side that want to govern lose 0.2 a month. This follows the
+  decision that is running, not the government of the day, as the censorship's own effect on popularity does.
+- **Neither takes a movement below 20.** What is left goes underground. A banned movement can still demand power.
+- **"Want to govern"** is `demands = true`: Share Our Wealth, Social Justice, Farmer-Labor, Production for Use, the Veterans' Leagues,
+  the Far Right and the Communist Left. Unions, pension clubs and employers are not parties, and a ban that weakened the unions would have
+  paid a government in fewer strikes. Movements for rights are not touched: they are not parties that seek office, and cracking down on them has its own full price.
+
+**It is not the efficient way.** 0.5 a month is what one strong neighbour adds; against the slump's 0.3 it leaves a loss of 0.2. A ban costs
+as much political power as two crackdowns, which take 40 points at once. A ban needs 40 months to take 20 from a
+movement, and then stops at the floor. Censorship takes 2.4 a year from a movement for 150 political power.
+
+**In the panel:** a line under the rows says both directions, and pointing at it shows the drift of each side today. A row
+names the ban and the censorship among the things it falls with, its arrow follows them, and its last word is "Party banned" when nothing
+more urgent stands there. The demand event no longer claims that the movement has "much of the vote".
+
+### Why this way
+
+| Option | Verdict |
+| --- | --- |
+| **(a) Bans and censorship also weaken movements** | **Chosen.** The game can tell us that a decision is running (`has_decision`), so the monthly update only has to ask. No base file is replaced, no other country is touched, other mods' changes to the file survive, and there is no new button. |
+| (b) The party actions inside the Movements panel, hidden from Political Actions | Not possible without replacing the base game's decision file or its category file, which every country and many mods use. |
+| (c) Both | The same, and copies of the buttons in the panel without hiding the originals would put one action in two places. |
+
+The AI goes on with its own hidden Court and Crack Down decisions. It never bans or censors, so games between AI states are unchanged.
 
 ## Links to the shared focus tree
 

@@ -2,28 +2,29 @@
 
 Paste the newest entry into the Workshop change notes box when uploading.
 
-## 1.7.0 - new breakaways (draft)
+## 1.7.0 - new breakaways
 
-Not tested in a game yet.
+Finish a game you have running before you update.
 
-- Four new countries can break away: Superior, Franklin, Lincoln and Chicago. Each has its own focus tree and its own flag.
-- Superior and Franklin appear only if Michigan or Tennessee gives them a reason. Lincoln and Chicago were asked for in the
-  1920s, and both start weak.
-- If your country loses a region to one of the four, you are asked whether to go with it and play the new country.
-- A new country can ask its old capital for recognition, ask for terms to come home, or ask a neighboring league for a seat.
-- Illinois can redraw its legislative districts to keep Chicago. The south will not like it.
-- A state that joined your federation by its own vote may ask to leave if you treat it badly: emergency rule, a government it never
-  agreed to, a war nobody wants, a harsh draft, people jailed for asking for their rights, and more. You have half a year to put
-  it right. Then you can restore its terms, let it go, refuse by law, or send the Guard and risk a rising.
-- A federation now chooses what it is for. Rejoin the Union on terms you write and keep playing your country. Lead a new Union with
-  its own constitution, and face the old ones. Or stay a separate nation, sign treaties with your neighbors and found a
-  confederation. Based on an idea from Luigi IV von Limingly. Thank you!
+- Four new countries can break away: Superior, Franklin, Lincoln and Chicago, each with a focus tree and a flag. If your country loses a region to one, you can go with it and play it.
+- A state that joined your federation by its own vote may ask to leave if you treat it badly. You have half a year to put it right. Then restore its terms, let it go, refuse by law, or send the Guard and risk a rising.
+- A federation chooses what it is for: rejoin the Union on terms you write, lead a new Union, or stay a separate nation with its own treaties. Based on an idea from Luigi IV von Limingly. Thank you!
+- Every state can found its own league. Take the decision Found a League of Our Own, then name it with Create Faction and invite any country. It can write a charter and become one nation.
+- When players win a war, the players divide the spoils. Demands cost almost nothing and AI allies ask for nothing. You no longer need Player-Led Peace Conferences.
+- A state that surrenders now goes to the game's own peace conference and can be annexed. The offers to settle before that are unchanged.
+- A small state threatened by a stronger one can ask a league for protection, recognize Washington, ask a neighbor for a guarantee, or ask for terms: the disputed claim, its resources, or submission.
+- Twelve new disputes, so every state in the lower 48 has at least one. They sleep until an event in early 1936 stirs them up, and not all wake in every game.
+- On Our Own Feet, a new panel at the top of your decisions, shows what a new country still needs and where to get it: work, arms, a Guard, friends, and an answer to Washington.
+- A country with no military factory can now commandeer a plant. Nevada, New Hampshire, Vermont, Idaho, Montana and Wyoming start with a civilian factory.
+- Every state can now follow the race for the Union. Restoring the Union shows Washington, Columbus and any new Union side by side, with who recognizes them and what they still need.
+- Conquered Land, a new panel: grant a region home rule for more recruits and calmer streets, and take it in as a core once compliance reaches 35.
+- Federal Legitimacy has a gauge, and the Movements panel shows your six strongest movements as bars with Court and Crack Down buttons.
+- Party bans and press censorship now slowly weaken the movements that want to govern. The Movements panel, now near the top, explains the link.
+- You can crack down on a movement for rights without waiting for its demand, at the full price of suppressing it: 8% stability and a two-year penalty.
 - 440 focuses that give only a little now take 35 days, down from 70.
-- A state that surrenders now goes to the game's own peace conference and can be annexed. Before, the mod ended the war itself and gave most of the land back. The offers to settle before it comes to that are unchanged.
-- Twelve new disputes, so that every state in the lower 48 has at least one. They sleep until something in the first half of 1936 stirs them up, such as the March floods or the Los Angeles police at the Oregon border. Not all of them wake in every game.
-- Washington's Federal Legitimacy panel has a gauge. It shows what each month brings and what to do next, and pointing at it lists what raises and lowers legitimacy.
-- The Movements panel shows your six strongest movements as bars, with a mark where each makes its demand. Point at one to see what moves it. Court and Crack Down are now buttons on each row.
-- Henry Stimson has a proper portrait as leader of Washington.
+- Illinois can redraw its districts to keep Chicago.
+- The news of an annexation names the country that took the land, and the Mexican oil strike comes in May 1937, as in history.
+- Henry Stimson has a proper portrait.
 
 ## 1.6.2 - fixes from the first multiplayer match
 

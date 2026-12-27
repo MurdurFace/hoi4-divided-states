@@ -74,12 +74,14 @@ def build(c) -> None:
                    f"\thidden_effect = {{ save_event_target_as = {p}_the_federation every_country = {{ limit = {{ {p}_is_state_nation = yes NOT = {{ tag = ROOT }} "
                    f"OR = {{ is_ai = no is_neighbor_of = ROOT }} }} country_event = {{ id = {ns}.1 days = 1 }} }} }}\n}}\n")
 
+    # ROOT holds the name of a league's nation, and FROM is a region of that league. Used here and in tools/conquest.py.
+    trig.append(f"{p}_from_is_league_land = {{\n\tOR = {{\n" + "".join(f"\t\t{x}\n" for x in own_regions) + "\t}\n}\n")
     # --- Seat its delegates: a taken region of the nation becomes a core, however the nation was formed.
     seat = f"{p}_seat_the_delegates"
     out += [f"\t{seat} = {{", "\t\ticon = generic_civil_support", "\t\tstate_target = yes", "\t\ttarget_array = controlled_states",
             f"\t\ttarget_root_trigger = {{ has_country_flag = {p}_federated }}",
             "\t\ttarget_trigger = {", "\t\t\tFROM = { is_fully_controlled_by = ROOT NOT = { is_core_of = ROOT } }",
-            "\t\t\tOR = {", *[f"\t\t\t\t{x}" for x in own_regions], "\t\t\t}", "\t\t}",
+            f"\t\t\t{p}_from_is_league_land = yes", "\t\t}",
             f"\t\tavailable = {{ has_war = no FROM = {{ compliance > {s['seat_compliance']} }} }}",
             "\t\ton_map_mode = map_and_decisions_view", f"\t\tcost = {s['seat_cost']}", "\t\tfire_only_once = no",
             f"\t\tdays_remove = {s['seat_days']}",

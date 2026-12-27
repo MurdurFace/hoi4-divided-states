@@ -123,6 +123,10 @@ def build(c) -> None:
     annexed = "\n".join([
         f"\t\t\tif = {{ limit = {{ FROM = {{ {p}_is_state_nation = yes }} NOT = {{ has_global_flag = {consent} }} }}",
         f"\t\t\t\t{save('annex_first', 'with')} FROM = {{ {save('annex_first')} }}",
+        # The game's ROOT led the war, and another winner may have taken the land. Then the news names that one.
+        "\t\t\t\tif = { limit = { NOT = { any_owned_state = { is_core_of = FROM } } } random_other_country = { "
+        f"limit = {{ NOT = {{ tag = FROM }} any_owned_state = {{ is_core_of = FROM }} }} {save('annex_first', 'with')} "
+        "log = \"DSA-LOG [GetDateText] annexation of [FROM.GetTag] taken by [THIS.GetTag]\" } }",
         f"\t\t\t\tif = {{ limit = {{ FROM = {{ tag = FED }} }} {fire('annex_washington', 'FROM')} }}",
         f"\t\t\t\telse_if = {{ limit = {{ FROM = {{ {any_large} }} }} {fire('annex_large', 'FROM')} }}",
         f"\t\t\t\telse_if = {{ limit = {{ NOT = {{ has_global_flag = {first} }} }} {fire('annex_first', 'FROM')} }}",
@@ -142,7 +146,7 @@ def build(c) -> None:
     effects = {
         # Run by the country named here.
         "federation": ("the leader, as the first state enters; ROOT is that state",
-                       f"\t\tset_country_flag = {founded}\n\t\t{save('federation')} ROOT = {{ {save('federation', 'with')} }} {fire('federation')}"),
+                       "\t\t" + once(founded, f"{save('federation')} ROOT = {{ {save('federation', 'with')} }} {fire('federation')}")),
         "union": ("Washington", f"\t\t{save('union')} {fire('union')}"),
         "province": ("the province, as it leaves", "\t\t" + once(f"{p}_hl_province_told", f"{save('province')} {fire('province')}")),
         "country": ("the new country; PREV is the province that let it go",

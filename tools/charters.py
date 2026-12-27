@@ -254,8 +254,8 @@ def build(c) -> None:
         c.loc.append(f' {NS}.1.{aid}: "{a["name"]}."')
     ev.append(event(f"{NS}.1", "GFX_report_event_generic_sign_treaty1", opts))
     c.loc += [f' {NS}.1.t: "The Charter Convention"',
-              f' {NS}.1.d: "The governors\' delegates have gathered in our capital to write the league\'s charter. Before a single '
-              f'invitation goes out, the charter must set down {s["founding_articles"]} articles, and every state we invite will read '
+              f' {NS}.1.d: "The governors\' delegates have gathered in our capital to write the league\'s charter. It must '
+              f'set down {s["founding_articles"]} articles before the league invites its neighbors, and every state will read '
               f'them before it signs. Each binds the members, and us, as much as it helps them; and any state that later walks out '
               f'of an article will pay for leaving it. (Adopted so far: [?{count}|0].)"']
 

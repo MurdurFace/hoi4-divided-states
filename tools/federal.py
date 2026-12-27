@@ -258,14 +258,19 @@ def build(c, union_states: list[int]) -> None:
     # (arbitration of its disputes) or changed its mind. In the 0.5 release run one state of 48 recognised it.
     wcat = f"{p}_washington_category"
     c.emit(f"common/decisions/categories/{p}_washington.txt",
-           f"{wcat} = {{\n\ticon = GFX_decision_category_generic_democracy\n"
+           f"{wcat} = {{\n\tpriority = 105\n\ticon = GFX_decision_category_generic_democracy\n\tscripted_gui = {p}_claims_ui\n"      # tools/claims.py
            f"\tallowed = {{ {p}_is_state_nation = yes NOT = {{ tag = {FED} }} }}\n"
-           f"\tvisible = {{ OR = {{ country_exists = {FED} AND = {{ country_exists = {OHI} {OHI} = {{ has_country_flag = {p}_columbus_restoration }} }} }} }}\n}}\n")
-    # How each claim stands, and what we have said to it, in the heading's description.
-    claims = {"Washington": [(f"country_exists = {FED}", f"§YWashington§!: the caretaker government has [?{FED}.{p}_fed_legitimacy|0] legitimacy out of 100. "
+           f"\tvisible = {{ OR = {{ country_exists = {FED} AND = {{ country_exists = {OHI} {OHI} = {{ has_country_flag = {p}_columbus_restoration }} }} "
+           f"AND = {{ is_ai = no check_variable = {{ {p}_un_new_frame > 0 }} }} }} }}\n}}\n")
+    # How each claim stands (in the tooltips of tools/claims.py), and what we have said to it, in the heading's description.
+    claims = {"Washington": [(f"country_exists = {FED} {FED} = {{ has_country_flag = {p}_union_proclaimed }}", f"§YWashington§!: the restored Union has "
+                              f"[?{FED}.{p}_fed_legitimacy|0] legitimacy out of 100. It calls conventions to bring more states in."),
+                             (f"country_exists = {FED}", f"§YWashington§!: the caretaker government has [?{FED}.{p}_fed_legitimacy|0] legitimacy out of 100. "
                               "It can settle quarrels between the states that recognize it, and invites them into its Union Compact."),
                              ("", "§YWashington§!: the caretaker government has fallen.")],
-              "Columbus": [(f"country_exists = {OHI} {OHI} = {{ has_country_flag = {p}_columbus_restoration }}",
+              "Columbus": [(f"country_exists = {OHI} {OHI} = {{ has_country_flag = {p}_columbus_proclaimed }}", f"§YColumbus§!: the Union that Ohio proclaimed has "
+                            f"[?{OHI}.{p}_col_legitimacy|0] legitimacy out of 100. It calls conventions to bring more states in."),
+                           (f"country_exists = {OHI} {OHI} = {{ has_country_flag = {p}_columbus_restoration }}",
                             f"§YColumbus§!: Ohio's restoration has [?{OHI}.{p}_col_legitimacy|0] legitimacy out of 100. It claims to keep the Union's forms "
                             "alive against Washington's caretakers."),
                            ("", "§YColumbus§!: Ohio makes no claim to the Union.")],
@@ -313,8 +318,7 @@ def build(c, union_states: list[int]) -> None:
     c.emit(f"common/decisions/{p}_washington.txt", "\n".join(wdec) + "\n")
     c.check_script("\n".join(wdec), "tools/federal.py state decisions")
     c.loc += [f' {wcat}: "Restoring the Union"',
-              f' {wcat}_desc: "Who speaks for the old Union? A state can recognize one claim, not two.\\n\\n'
-              f'[GetDsaUnionWashington]\\n\\n[GetDsaUnionColumbus]\\n\\n[GetDsaUnionOurs]"',
+              f' {wcat}_desc: "Who speaks for the old Union? A state can recognize Washington or Columbus, not both. [GetDsaUnionOurs]"',
               f' {rec}: "Recognize the Provisional Government"',
               f' {rec}_desc: "Send an envoy to Washington and recognize the caretaker government as the lawful successor to the Union. '
               f'A state that rejected it, or defied its award, pays twice as much to change its mind, and must wait a year after defying it."',

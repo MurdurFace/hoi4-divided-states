@@ -270,9 +270,9 @@ Settled with the user on 21 December 2026, when the item was built for 0.8:
 3. **A human Canada may refuse London's terms.** "Settle it from London" sends Canada the terms as an event: submit
    (the state wins, Canada resents Britain) or refuse, and the dispute goes to a joint commission. This keeps the
    standard that an event affecting a nation gives its player a choice. No separate request decision.
-4. **The full oil chain.** The strike of 28 May 1936 lets Mexico back the union, and half a year later decree the
+4. **The full oil chain.** The strike of 28 May 1937 lets Mexico back the union, and half a year later decree the
    expropriation with no Washington to object; or send it to the labour board, which brings the same decree in
-   December 1937 as history did. The decree completes the base game's "Nationalize the Oil Fields", so its reward and
+   March 1938 as history did. The decree completes the base game's "Nationalize the Oil Fields", so its reward and
    Britain's answer follow, and Texas, New York and New Jersey answer: protest, demand compensation (Mexico pays or
    refuses) or accept.
 5. **The struggle between Cárdenas and Calles as the lore has it, in full.** On 10 April 1936, the day Calles was really flown

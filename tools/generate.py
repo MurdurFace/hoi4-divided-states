@@ -505,7 +505,14 @@ def main() -> None:
 
     canada.build(game, emit, prefix, state_text, pending_states, flag_art, name_list_body, built, unit_data)
 
-    for sname, raw in pending_states.values():
+    with open(ROOT / "data" / "works.toml", "rb") as fh:
+        first = {sid: tag for tag, sid in tomllib.load(fh)["start"].items()}
+    for sid, (sname, raw) in pending_states.items():
+        if sid in first:
+            raw = raw.decode("latin-1") if isinstance(raw, bytes) else raw
+            if "industrial_complex" in raw or sid not in nations[first[sid]]["states"]:
+                raise SystemExit(f"data/works.toml [start]: region {sid} has a factory already, or is not {first[sid]}'s")
+            raw = re.sub(r"(\n(\s*)buildings\s*=\s*\{)", r"\1\n\2\tindustrial_complex = 1", raw, count=1)
         emit(f"history/states/{sname}", raw)
 
     # Naval and air orders of battle for every nation that inherited ships or aircraft.

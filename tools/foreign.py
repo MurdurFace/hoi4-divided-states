@@ -865,7 +865,7 @@ def build_mexico(c, s: dict, mx: str, pictures: dict, log, option, event) -> Non
         trigger="country_exists = MEX", namespace=mx))
     c.loc += [f' {mx}.13.t: "Mexico Takes the Oil"',
               f' {mx}.13.d: "Mexico has expropriated the foreign oil companies, ours among them. Their wells, refineries and tankers are now '
-              f'the nation\'s. The companies want us to make Mexico pay; we have no navy to send and no Secretary of State to send it."',
+              f'the nation\'s. The companies want us to make Mexico pay; we have no navy to send, and Washington\'s protest will carry no more weight than ours."',
               f' {mx}.13.a: "Protest in the strongest terms."',
               f' {mx}.13.b: "Demand compensation."',
               f' {mx}.13.c: "Accept it, and trade with Mexico as before."']

@@ -143,6 +143,9 @@ def build(c) -> None:
         if c.refs.gfx and pic not in c.refs.gfx:
             c.errors.append(f"tools/disputes.py: event picture {pic} does not exist in the game")
 
+    with open(DATA / "danger.toml", "rb") as fh:
+        deters = tomllib.load(fh)["settings"]["league_deters"]
+
     def states(tag: str) -> list[int]:
         return c.nations[tag]["states"]
 
@@ -313,6 +316,9 @@ def build(c) -> None:
                          + " ".join(f"clr_country_flag = {flag(did, f)}" for f in ("press", "attacker", "asked", "no_surrender"))
                          + f" {unclaim} if = {{ limit = {{ has_idea = {STANDOFF} }} remove_ideas = {STANDOFF} }} }} }}")
         lines.append("}\n")
+        # The loser buys peace (tools/danger.py): what a war would have cost it, without the war.
+        for us, them in ((a, b), (b, a)):
+            lines.append(f"{flag(did, 'yield_to')}_{us} = {{\n\t{spoils(did, us, them)}\n\t{win(did, us, them)}\n}}\n")
         eff.append("\n".join(lines))
         if fed:
             # The Compact is a continental faction, so the base game called all fifteen members into any war against
@@ -535,6 +541,7 @@ def build(c) -> None:
                     "\t\tavailable = {", f"\t\t\tNOT = {{ has_global_flag = {flag(did, 'young')} }}",
                     f"\t\t\tdate > {s['earliest_war']}",
                     f"\t\t\tNOT = {{ is_in_faction_with = {them} }}", f"\t\t\tNOT = {{ has_war_with = {them} }}",
+                    f"\t\t\tNOT = {{ has_non_aggression_pact_with = {them} }}",
                     # Not while the other side is in another war. In the third 0.9 run Utah and Virginia went to war
                     # with Compact members already fighting Michigan beside Washington; the game folded each into that
                     # war, so the attacker found itself at war with the whole Compact and was out within a week, and
@@ -567,7 +574,8 @@ def build(c) -> None:
                        f"\t\t\telse_if = {{ limit = {{ has_country_flag = {REC} {them} = {{ has_country_flag = {REC} }} country_exists = FED }} "
                        f"FED = {{ country_event = {{ id = {ans}.{i * 10 + 3} days = 3 }} }} }}"] if fed else []), "\t\t}",
                     f"\t\tai_will_do = {{ base = {grade * 4} modifier = {{ factor = 2 {strength(them, '>', 1.3)} }} "
-                    f"modifier = {{ factor = 0 {strength(them, '<', 0.9)} }} modifier = {{ factor = 0.1 has_war = yes }} {BOLD} }}", "\t}"]
+                    f"modifier = {{ factor = 0 {strength(them, '<', 0.9)} }} modifier = {{ factor = 0.1 has_war = yes }} "
+                    f"modifier = {{ factor = {deters} {them} = {{ is_in_faction = yes }} }} {BOLD} }}", "\t}"]
             c.loc += [f' {name}: "Settle It by Force: {d["name"]}"',
                       f' {name}_desc: "The standoff has gone on long enough. We will take what we claim from [{them}.GetNameDef]. '
                       f'After {s["truce_days"]} days of war we will be offered terms; a side close to collapse may concede the dispute. '

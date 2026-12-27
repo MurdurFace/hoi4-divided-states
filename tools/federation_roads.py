@@ -397,7 +397,7 @@ def build(c) -> None:
            f"{tell('pact_defense', 'If signed, for both: ' + per('defense') + ', a non-aggression pact, and each guarantees the other')} {offer('defense')}", f"is_subject = no {pact_with} = {{ is_subject = no }}"))
     sign = " ".join(
         f"if = {{ limit = {{ has_country_flag = {p}_offer_{k} }} add_to_array = {{ ROOT.{p}_pact_{k} = FROM }} add_to_array = {{ FROM.{p}_pact_{k} = ROOT }} {log(f'treaty ({k}) signed by [FROM.GetTag] and [ROOT.GetTag]')}"
-        + (" diplomatic_relation = { country = FROM relation = non_aggression_pact active = yes } give_guarantee = FROM FROM = { give_guarantee = ROOT }" if k == "defense" else "") + " }" for k in KINDS)
+        + (" if = { limit = { NOT = { has_non_aggression_pact_with = FROM } } diplomatic_relation = { country = FROM relation = non_aggression_pact active = yes } } give_guarantee = FROM FROM = { give_guarantee = ROOT }" if k == "defense" else "") + " }" for k in KINDS)
     event(3, "sign_treaty1", "[From.GetNameDefCap] Proposes Treaty", "An envoy of [From.GetNameDef] arrived this morning with a draft of [ROOT.GetDsaPactKind]. It binds both countries to the same things and says nothing about joining "
           "the federation. The secretary of state has read it twice and found no hidden clause. The envoy will wait for an answer until the end of the week.",
           ("Sign it.", f"base = {sep['answer']} modifier = {{ factor = 2 has_country_flag = {p}_threatened }} modifier = {{ factor = 0.5 {p}_ideology_differs_from_from = yes }} modifier = {{ factor = 0.5 has_country_flag = dsa_agenda_expand }} "
@@ -473,7 +473,7 @@ def build(c) -> None:
           "name, foreign banks and foreign armies will choose between them. We can bring our friends into theirs, or tell the continent that there is only one Union.",
           ("Merge into theirs.", "base = 15 modifier = { factor = 3 strength_ratio = { tag = FROM ratio < 0.5 } } modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio > 1.5 } }",
            "if = { limit = { is_faction_leader = yes } dismantle_faction = yes } else_if = { limit = { is_in_faction = yes } leave_faction = yes } "
-           "if = { limit = { FROM = { is_faction_leader = yes } } FROM = { add_to_faction = ROOT } } else = { diplomatic_relation = { country = FROM relation = non_aggression_pact active = yes } } "
+           "if = { limit = { FROM = { is_faction_leader = yes } } FROM = { add_to_faction = ROOT } } else_if = { limit = { NOT = { has_non_aggression_pact_with = FROM } } diplomatic_relation = { country = FROM relation = non_aggression_pact active = yes } } "
            f"if = {{ limit = {{ tag = {OHI} }} clr_country_flag = {begun} }} {log('[ROOT.GetTag] merges into the new Union')}"),
           ("There is only one Union, and it is ours.", "base = 45", "create_wargoal = { type = topple_government target = FROM } FROM = { create_wargoal = { type = topple_government target = ROOT } } "
            f"{log('[ROOT.GetTag] refuses the new Union')}"), trigger="FROM = { exists = yes }")

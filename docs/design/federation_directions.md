@@ -136,3 +136,17 @@ often, and a federation on a road seldom enters another. 25 states were left in 
 3. *Rejoin the Union,* first with Washington, then with Columbus.
 4. *Lead a new Union,* last, because it touches the crisis between the restorations.
 5. Two full games side by side after each road, scored against section 6.
+
+## The scoreboard
+
+From 1.7 the panel *Restoring the Union*, third in the decisions of every state, shows the claims side by side ([tools/claims.py](../../tools/claims.py)):
+
+| Row | The bar | Beside it |
+| --- | --- | --- |
+| Washington | Legitimacy out of 100, with a mark at 80, where it can proclaim | States that recognize it, share of the old Union's regions it owns |
+| Columbus | The same, once Ohio makes its claim | The same |
+| A New Union | States that joined by consent, out of the five it needs | Those states, and its regions out of 15 |
+
+The third row shows the federation that has proclaimed a new Union, or else the one on that road with the most members. A claim that does not exist keeps
+its row and says so. Pointing at a row tells what the claim still needs and names the states that recognize it. The numbers are counted once a day, for people
+only. The panel shows things and changes nothing: recognizing a claim is still an ordinary decision under the rows. Washington keeps its own gauge.

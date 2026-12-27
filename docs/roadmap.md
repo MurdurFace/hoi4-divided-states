@@ -196,7 +196,7 @@ map files, and two mods that change the same file cannot both load.
 | **1.4** | The World Without America: the rest | Britain, France, Germany, the Soviet Union, Mexico's AI and Latin America; historical or random AI, Washington's recognition campaign and a three-sided war in Mexico. **Released on 24 December 2026**; the runs are in [testing_1_4.md](testing_1_4.md) |
 | **1.5** | Alaska, Hawaii and the Pacific islands | Built and tested: Hawaii ([design/HAW_tree.md](design/HAW_tree.md)), Alaska ([design/ALK_tree.md](design/ALK_tree.md)), Guam and Samoa. **Released on 25 December 2026** |
 | **1.6** | The other half of the map | Focuses for the 23 states that had none: four regional branches ([design/regional_branches.md](design/regional_branches.md)) and trees for Arizona, Connecticut, Florida, Kansas and Maryland; 102 real officers of 1936 ([design/officers.md](design/officers.md)); real names for divisions ([design/unit_names.md](design/unit_names.md)); news, cables and orders in the style of the time. Built and tested; the runs are in [testing_1_6.md](testing_1_6.md). **Released on 26 December 2026** |
-| **1.7** | New breakaways | Superior, Franklin, Lincoln and Chicago, each with its own tree; federations that can split ([design/breakaways_1_7.md](design/breakaways_1_7.md)). A federation chooses what it is for (still to design). **The breakaways are built, not yet played** |
+| **1.7** | New breakaways | Superior, Franklin, Lincoln and Chicago, each with its own tree; federations that can split ([design/breakaways_1_7.md](design/breakaways_1_7.md)). A federation chooses what it is for. Leagues a player founds, peace conferences led by the players, protection for threatened states, and a panel for what a new country needs first ([design/works.md](design/works.md)); the version of it drawn with bars and buttons is for 1.7.1. Built; the runs are in [testing_1_7.md](testing_1_7.md) |
 | **1.8** | The long game | Something to do after 1945: a contest over who is the Union's heir, the end of the war economy, late focuses. Built on the branch `dev/long-game`, moved here from 1.3 on 23 December 2026 |
 | **2.0** | The Caribbean | Puerto Rico, Cuba, Hispaniola and the Canal |
 
@@ -298,8 +298,8 @@ part of this.
 [multiplayer_notes_1_6_1.md](multiplayer_notes_1_6_1.md)). 1.6.2 is merged first, except for the short focuses, which do not need it.
 
 - **Short focuses:** a 70-day focus that gives only a little takes 35 days (`tools/small_focuses.py`). Number 10.
-- **Conquered land:** any state can win over a region it conquered, and conquered land gives more manpower as compliance
-  rises. Number 27.
+- **Conquered land** (built 27 December 2026, `tools/conquest.py`): home rule makes a conquered region give more manpower and comply
+  sooner, and at 35 compliance any state can take it in as a core. A league's nation needs 25 for its own regions. Number 27.
 - **Clearer panels:** each says what raises its number, what comes next and what it costs. Numbers 3, 6, 12, 14, 18, 20 and 22.
 - **Player-led peace conferences:** see below. Number 23.
 
@@ -316,8 +316,8 @@ as the forts and arsenals missing from the installations list.
 **Not planned:** Mexico as a full rebuild, navigable Great Lakes, and a ship-by-ship fleet list. The wartime removal of
 Japanese Americans needs its own careful review before anyone writes it.
 
-**Player-led peace conferences** (asked for on 26 December 2026, during the first multiplayer match; planned
-for 1.7). Where players win a war, the players divide the spoils and their AI allies ask for nothing against them. Written by us
+**Player-led peace conferences** (asked for on 26 December 2026, during the first multiplayer match; built
+for 1.7 in `tools/peace.py`). Where players win a war, the players divide the spoils and their AI allies ask for nothing against them. Written by us
 from the game's own peace files, not copied from the Workshop mod Player-Led Peace Conferences, which that match used.
 
 - First the fault it must rest on: a state that surrenders to AI winners alone stays occupied for good
@@ -326,9 +326,11 @@ from the game's own peace files, not copied from the Workshop mod Player-Led Pea
 - Wars among AI countries keep our own rules.
 - Decided on 26 December 2026: it is always on, with no game rule to switch it off; it covers the whole world, not only North America;
   and players' demands cost 1% of the normal price, as in that mod.
-- To test: with and without that mod loaded, one player and several, on the winning and on the losing side.
+- Tested on screen on 27 December 2026 with one player as a winner beside an AI ally, with and without that mod loaded: the ally asked
+  for nothing, and all four regions of Utah cost 4 points. Not yet tested: several players at one conference, and a player who loses.
 
-**Leagues the player founds** (asked for on 26 December 2026, after the first multiplayer match; planned for 1.7). The user:
+**Leagues the player founds** (asked for on 26 December 2026, after the first multiplayer match; built for 1.7 in `tools/leagues.py`,
+with a decision for the permission. Still open: the regional leagues whose names use a word that means something else). The user:
 "I want players to be able to found their own faction/alliance/bloc/league, name it, invite other countries to it, etc. The mod
 currently feels a bit convoluted in this area." Today only 15 or so leading states can found a league, by one focus, with a fixed
 name. Every other state can only join, and Create Faction stays gray all game.

@@ -29,6 +29,7 @@ def settings() -> dict:
 def build(c) -> None:
     s, p = settings(), c.prefix
     ns, truces, ended, enemies = f"{p}_truce", f"{p}_truces", f"{p}_truces_ended", f"{p}_tr_enemies"
+    still = f"{p}_truces_still"
     pending, attackers = f"{p}_tr_pending", f"{p}_tr_attackers"
     american, soon = f"{p}_tr_american", f"{p}_tr_sweep_soon"
     refused, refusing, wanted = f"{p}_tr_refused", f"{p}_tr_refusing", f"{p}_tr_wanted"
@@ -68,14 +69,19 @@ def build(c) -> None:
         f"\t\tadd_to_array = {{ ROOT.{truces} = THIS }}",
         f"\t\t{log('truce noted by [ROOT.GetTag] with [THIS.GetTag]')}",
         "\t}",
+        # The list is built anew. Taking the ended ones out by value missed a country whose tag a civil war had swapped (Brazil in run 1.7m), and
+        # its truce was kept again every week.
         f"\tclear_temp_array = {ended}",
+        f"\tclear_temp_array = {still}",
         f"\tfor_each_scope_loop = {{",
         f"\t\tarray = ROOT.{truces}",
         f"\t\tif = {{ limit = {{ OR = {{ exists = no has_war_with = ROOT NOT = {{ has_truce_with = ROOT }} }} }} add_to_temp_array = {{ {ended} = THIS }} }}",
+        f"\t\telse = {{ add_to_temp_array = {{ {still} = THIS }} }}",
         "\t}",
+        f"\tclear_array = ROOT.{truces}",
+        f"\tfor_each_scope_loop = {{ array = {still} add_to_array = {{ ROOT.{truces} = THIS }} }}",
         f"\tfor_each_scope_loop = {{",
         f"\t\tarray = {ended}",
-        f"\t\tremove_from_array = {{ array = ROOT.{truces} value = THIS }}",
         f"\t\tif = {{",
         f"\t\t\tlimit = {{ exists = yes NOT = {{ has_war_with = ROOT }} }}",
         f"\t\t\tadd_opinion_modifier = {{ target = ROOT modifier = {kept} }}",

@@ -330,7 +330,6 @@ Typical of northern and central Mexico in the period (compiled by judgement, not
 - 27 Feb 1936: Gold Shirts dissolved by decree [18].
 - 9 to 10 Apr 1936: Calles, Morones, León and Ortega deported to the United States; Calles settles in San Diego [2][5].
 - 19 May 1936: Archbishop Pascual Díaz dies; Luis María Martínez succeeds [8][33].
-- 28 May 1936: oil workers' strike, 12 days [44].
 - 11 Aug 1936: Nicolás Rodríguez flown to Ciudad Juárez and expelled to El Paso; he later sets up the ARM's headquarters
   at Mission, Texas, writing for the *McAllen Monitor*, with money from American and Mexican donors including Texas
   oilmen [18][20].
@@ -341,6 +340,8 @@ Typical of northern and central Mexico in the period (compiled by judgement, not
 - 9 Jan 1937: Trotsky lands at Tampico [108].
 - 27 Jan 1937: the "Asalto a las Tierras" in the Mexicali valley; about 102,000 hectares of Colorado River Land Company
   land are taken for ejidos, and the company sells over 200,000 hectares to the government in 1937 [53][54].
+- 28 May 1937: oil workers' strike, suspended on 9 June [44]; the date is confirmed by the State Department's papers
+  (*Foreign Relations*, 1937, volume V). Earlier versions of this file had 1936.
 - 23 Jun 1937: railways nationalised **(unverified date)**.
 - 27 Oct 1937: Yaqui valley agrarian decree; the US vice-consul expects 45,000 hectares of American land to be taken
   [56].

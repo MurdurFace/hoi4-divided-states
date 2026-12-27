@@ -155,3 +155,22 @@ the 0.10 runs, so the AI now signs more readily, most of all between even sides 
 - Whether a federation should be able to break up again. Until 1.7 it could not. Now a member that entered by consent may
   ask to leave a federation that treats it badly, and the federation answers: see [breakaways_1_7.md](breakaways_1_7.md)
   section 5.
+
+## 13. Protection and terms (1.7)
+
+The giant of section 4 comes late: in the four merged 1.7 runs the first one appeared between September 1938 and February 1940. A small state
+had no answer to a stronger neighbor before that. `tools/danger.py` adds one, from `data/danger.toml`.
+
+- **When:** every week, for a state at peace and in no league, if a country with an army at least 1.3 times as strong presses a claim on
+  it, is justifying a war against it or already has a war goal. One event in 150 days.
+- **Protection:** ask a league that borders the state, or has a member that does; recognize Washington and ask for the Compact; or ask a stronger
+  neighbor for a guarantee. A league answers in two days. An AI leader says yes about nine times in ten, less often to another
+  form of government or a disliked state. A league that refuses is not asked again for a year, and the state looks for another the next week.
+- **Terms:** ask the stronger country what it would accept. It can ask for the claim, for rights to the state's resources, or,
+  from 2.5 times the strength, for submission, or it can refuse to give terms. Accepting brings the game's own non-aggression pact, which runs four years and cannot be
+  broken in the first, and closes every dispute between the two. Nothing here is a mechanic of our own: the regions, the
+  resource rights, the subject status and the pact are the base game's, and so is the shape, taken from the Soviet demands on the Baltic states.
+- **Deterrence:** an AI is a quarter less eager (`league_deters`) to take a dispute to war against a state in a league, and cannot while a pact holds.
+
+Tried in a short game on 27 December 2026 with every kind of terms forced once: Oregon gave up Jefferson, West Virginia its resource rights, and Nevada
+its independence, the first two with a pact. Leagues took in Indiana and Wisconsin two days after they asked.

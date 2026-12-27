@@ -124,7 +124,8 @@ def build(c) -> None:
                 "\t\tevery_owned_state = { limit = { is_core_of = PREV } remove_core_of = ROOT }",
                 f'\t\tif = {{ limit = {{ NOT = {{ has_template = "{template}" }} }} division_template = {{ name = "{template}" regiments = {{ '
                 + " ".join(f"infantry = {{ x = {x} y = {y} }}" for x in range(2) for y in range(2)) + " } } }",
-                "\t\tcapital_scope = { " + " ".join([f"create_unit = {{ {unit} owner = PREV }}"] * s["rising_divisions" if arms else "divisions"]) + " }",
+                # No volunteers while an enemy holds the capital: the game cannot place them (run 1.7q).
+                "\t\tcapital_scope = { if = { limit = { is_controlled_by = PREV } " + " ".join([f"create_unit = {{ {unit} owner = PREV }}"] * s["rising_divisions" if arms else "divisions"]) + " } }",
                 "\t}"]
         if arms:
             out += [f"\tset_country_flag = {rising}", f"\tset_country_flag = {{ flag = {rising}_young value = 1 days = {s['rising_hold_days']} }}",

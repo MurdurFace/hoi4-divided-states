@@ -1,10 +1,11 @@
-"""Putting the unemployed to work (docs/design/works.md): decisions that give a country with hardly any industry its first factories.
+"""On Our Own Feet (docs/design/works.md): the panel that says what a new country needs first, and the decisions that give one with hardly
+any industry its first factories.
 
 The game keeps one civilian factory back for consumer goods, so a country with one can build nothing at all. Reads data/works.toml.
 The honest ways cost more at once. Unpaid work is cheap and quick, and the bill for it comes a year and a half later, larger for
 every site that was built so.
 
-Writes common/decisions/dsa_works.txt with its category, common/scripted_effects/dsa_works_effects.txt and events/dsa_works.txt.
+Writes common/decisions/dsa_works.txt with its category, common/scripted_localisation/dsa_works.txt (the rows of the panel), common/scripted_effects/dsa_works_effects.txt and events/dsa_works.txt.
 """
 from __future__ import annotations
 
@@ -31,7 +32,8 @@ def build(c) -> None:
     named = " ".join(f"NOT = {{ AND = {{ {w['visible']} }} }}" for k, w in d["ways"].items() if k in ("gangs", "camps"))
     for key, w in d["ways"].items():
         dec = f"{ns}_{key}"
-        visible = " ".join(x for x in (w.get("visible", ""), named if key == "compelled" else "") if x)
+        # The panel also shows for a country with enough civilian factories: these are not for it.
+        visible = " ".join(x for x in (f"OR = {{ {few} has_country_flag = {busy} }}", w.get("visible", ""), named if key == "compelled" else "") if x)
         start = w.get("start", "").split("\n")
         if w.get("owed"):
             start = [f"custom_effect_tooltip = {p}_tt_works_owed", "hidden_effect = {",
@@ -48,6 +50,39 @@ def build(c) -> None:
                 "\t\tremove_effect = {", f"\t\t\t{ns}_finish = yes", "\t\t}",
                 f"\t\tai_will_do = {{ {w['ai']} modifier = {{ factor = 0 has_war = yes surrender_progress > 0.1 }} }}", "\t}"]
         c.loc += [f' {dec}: "{w["name"]}"', f' {dec}_desc: "{w["desc"]}"']
+    z = d["seize"]
+    seizing, seized, unarmed, closed = f"{ns}_seizing", f"{ns}_seized", "num_of_military_factories < 1", f"{ns}_closed"
+    out += [f"\t{ns}_seize = {{", "\t\ticon = generic_prepare_civil_war", f"\t\tvisible = {{ {unarmed} NOT = {{ has_country_flag = {seized} }} }}",
+            f"\t\tavailable = {{ {unarmed} }}", f"\t\tcost = {z['cost']}", "\t\tfire_only_once = no", f"\t\tdays_remove = {z['days']}",
+            "\t\tcomplete_effect = {", f"\t\t\tadd_stability = {z['stability']}",
+            f"\t\t\thidden_effect = {{ set_country_flag = {seized} set_country_flag = {seizing} }}",
+            '\t\t\tlog = "DSA-LOG [GetDateText] works plant commandeered by [ROOT.GetTag]"', "\t\t}",
+            "\t\tremove_effect = {", f"\t\t\t{ns}_arm = yes", "\t\t}",
+            f"\t\tai_will_do = {{ {z['ai']} modifier = {{ factor = 0 has_war = yes surrender_progress > 0.1 }} }}", "\t}",
+            # The list closes by itself once every row is done. A player who does not want the rest may close it earlier.
+            f"\t{ns}_close = {{", "\t\ticon = generic_political_discourse",
+            f"\t\tvisible = {{ is_ai = no NOT = {{ {few} }} NOT = {{ {unarmed} }} NOT = {{ has_country_flag = {busy} }} NOT = {{ has_country_flag = {seizing} }} }}",
+            "\t\tcost = 0", f"\t\tcomplete_effect = {{ hidden_effect = {{ set_country_flag = {closed} }} }}", "\t\tai_will_do = { base = 0 }", "\t}"]
+    c.loc += [f' {ns}_seize: "{z["name"]}"', f' {ns}_seize_desc: "[GetDsaCommandeerLaw]"', f' {ns}_close: "{d["category"]["close"]}"',
+              f' {ns}_close_desc: "{d["category"]["close_desc"]}"', f' {ns}_law_canadian: "{z["canadian"]}"', f' {ns}_law_american: "{z["american"]}"', f' {ns}_law_federal: "{z["federal"]}"',
+              f' {p}_tt_works_arms: "Gives §Y1§! £mil_factory  military factory, with a building slot for it, in one of our own regions."']
+    # The panel: one text for each row, by where the country stands.
+    texts = [f"defined_text = {{\n\tname = GetDsaCommandeerLaw\n\ttext = {{\n\t\ttrigger = {{ OR = {{ {p}_is_province = yes {p}_br_is_breakaway = yes tag = CAN }} }}\n"
+             f"\t\tlocalization_key = {ns}_law_canadian\n\t}}\n\ttext = {{\n\t\ttrigger = {{ tag = FED }}\n\t\tlocalization_key = {ns}_law_federal\n\t}}\n\ttext = {{\n\t\tlocalization_key = {ns}_law_american\n\t}}\n}}\n"]
+    rows, unfinished = [], []
+    for i, row in enumerate(d["row"], 1):
+        ours = " ".join([*([f"{p}_is_state_nation = yes"] if row.get("states") else []), *(f"NOT = {{ tag = {t} }}" for t in row.get("without", []))])
+        body = [f"\ttext = {{\n\t\ttrigger = {{ NOT = {{ AND = {{ {ours} }} }} }}\n\t\tlocalization_key = {ns}_row_none\n\t}}\n"] if ours else []
+        now = f" {row['now']}" if row["now"] else ""
+        for j, (when, words, color) in enumerate([(row["done"], row["done_text"], "G"), *((w, x, "Y") for w, x in row["next"])]):
+            body.append("\ttext = {\n" + (f"\t\ttrigger = {{ {when} }}\n" if when else "") + f"\t\tlocalization_key = {ns}_row_{i}_{j}\n\t}}\n")
+            c.loc.append(f' {ns}_row_{i}_{j}: "\\n§{color}{row["name"]}:§!{now} {words.replace("{enough}", str(s["enough"]))}"')
+        texts.append(f"defined_text = {{\n\tname = GetDsaFeetRow{i}\n{''.join(body)}}}\n")
+        rows.append(f"[GetDsaFeetRow{i}]")
+        unfinished.append(f"AND = {{ {ours} NOT = {{ {row['done']} }} }}")
+        c.check_script(" ".join([ours, row["done"], *(w for w, _ in row["next"])]), f"data/works.toml row {row['name']}")
+    c.loc.append(f' {ns}_row_none: ""')
+    c.emit(f"common/scripted_localisation/{ns}.txt", head + "\n".join(texts))
     out.append("}")
     core = "is_core_of = ROOT is_controlled_by = ROOT"
     raise_it = "add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes }"
@@ -55,6 +90,12 @@ def build(c) -> None:
               f"\t\tif = {{\n\t\t\tlimit = {{ any_owned_state = {{ {core} }} }}\n"
               f"\t\t\trandom_owned_state = {{ limit = {{ {core} }} {raise_it} }}\n\t\t}}\n"
               f"\t\telse = {{ random_owned_state = {{ limit = {{ is_controlled_by = ROOT }} {raise_it} }} }}\n\t}}\n}}\n")
+    plant = raise_it.replace("industrial_complex", "arms_factory")
+    finish += (f"\n{ns}_arm = {{\n\tcustom_effect_tooltip = {p}_tt_works_arms\n\thidden_effect = {{\n\t\tclr_country_flag = {seizing}\n"
+               f"\t\tif = {{\n\t\t\tlimit = {{ any_owned_state = {{ {core} }} }}\n"
+               f"\t\t\trandom_owned_state = {{ limit = {{ {core} }} {plant} }}\n\t\t}}\n"
+               f"\t\telse = {{ random_owned_state = {{ limit = {{ is_controlled_by = ROOT }} {plant} }} }}\n\t}}\n"
+               f"\tadd_equipment_to_stockpile = {{ type = infantry_equipment amount = {z['rifles']} }}\n}}\n")
     b, (one, two, three) = d["bill"], s["settle"]
     push = (f"if = {{ limit = {{ {p}_is_state_nation = yes }} {p}_push_civil_rights = yes {p}_push_industrial_unions = yes }}",
             "else = { add_popularity = { ideology = communism popularity = 0.05 } }")
@@ -75,15 +116,16 @@ def build(c) -> None:
                     *[f"\t\t{x}" for x in push], f"\t\t{done}", "\t}", "}\n"])
     c.known_events.add(f"{ns}.1")
     c.loc += [f' {ns}.1.t: "{b["title"]}"', f' {ns}.1.d: "{b["desc"]}"', f' {ns}.1.a: "{b["settle"]}"', f' {ns}.1.b: "{b["deny"]}"',
-              f' {cat}: "{d["category"]["name"]}"', f' {cat}_desc: "' + d["category"]["desc"].replace("\n", "\\n").replace("{enough}", str(s["enough"])) + '"',
+              f' {cat}: "{d["category"]["name"]}"', f' {cat}_desc: "{d["category"]["desc"]}\\n{"".join(rows)}"',
               f' {p}_tt_works_one_site: "No other site is being built"',
               f' {p}_tt_works_factory: "Builds §Y1§! £civ_factory  civilian factory, with a building slot for it, in one of our own regions."',
               f' {p}_tt_works_owed: "Nothing more to pay today. §RIn about a year and a half we will be asked how this was built, and every site built this way makes the answer cost more.§!"']
     for rel, text in ((f"common/scripted_effects/{ns}_effects.txt", finish), (f"common/decisions/{ns}.txt", "\n".join(out) + "\n"),
                       (f"events/{ns}.txt", ev),
                       (f"common/decisions/categories/{ns}.txt",
-                       f"{cat} = {{\n\ticon = GFX_decision_category_generic_industry\n\tallowed = {{ OR = {{ {p}_is_state_nation = yes "
+                       f"{cat} = {{\n\tpriority = 120\n\ticon = GFX_decision_category_generic_industry\n\tallowed = {{ OR = {{ {p}_is_state_nation = yes "
                        f"{p}_is_province = yes {p}_br_is_breakaway = yes tag = CAN {rebels} }} }}\n"
-                       f"\tvisible = {{ OR = {{ {few} has_country_flag = {busy} }} }}\n}}\n")):
+                       f"\tvisible = {{ OR = {{ has_country_flag = {busy} has_country_flag = {seizing} {few} {unarmed} "
+                       f"AND = {{ is_ai = no NOT = {{ has_country_flag = {closed} }} OR = {{ {' '.join(unfinished)} }} }} }} }}\n}}\n")):
         c.emit(rel, head + text)
         c.check_script(text, f"tools/works.py {rel}")

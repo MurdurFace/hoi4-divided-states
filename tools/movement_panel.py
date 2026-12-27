@@ -10,10 +10,12 @@ from __future__ import annotations
 import tomllib
 
 from common import DATA, ROOT
+from movements import BANS, wants_to_govern
 from panels import text_box
 
 SHOWN, TOP, STEP = 6, 6, 27                        # rows, where the first one is, and the distance between them
-BAR_X, BAR_WIDTH, FRAMES = 196, 102, 51            # tools/make_bars.py's numbers
+BAR_X, FRAMES = 196, 51                            # where the scale of a bar begins
+BAR_LEFT, BAR_UP = 6, 4                            # how far its picture reaches past that, by tools/make_bars.py's numbers
 SMALL = 15                                         # below this a movement is too small to court or to crack down on
 IDEOLOGY = {"democratic": "democratic", "neutrality": "non-aligned", "fascism": "fascist", "communism": "communist"}
 # What a spirit of data/ideas/courting.toml does, in words, and whether more of it is good.
@@ -24,7 +26,8 @@ MODIFIERS = {
     "production_speed_buildings_factor": ("construction speed", 1), "industrial_capacity_factory": ("factory output", 1),
     "training_time_factor": ("training time", -1), "conscription_factor": ("recruitable population", 1),
     "monthly_population": ("monthly population", 1), "local_resources_factor": ("resources gained at home", 1),
-    "research_speed_factor": ("research speed", 1),
+    "research_speed_factor": ("research speed", 1), "industrial_capacity_dockyard": ("dockyard output", 1),
+    "political_power_gain": ("political power a day", 1),
 }
 
 
@@ -42,7 +45,17 @@ def build(c) -> None:
     data, p = load("movements.toml"), c.prefix
     s = data["settings"]
     movements = {mid: m for mid, m in data["movements"].items() if m.get("kind") != "secession"}
-    spirits = {i["id"]: i for i in load("ideas/courting.toml")["idea"]}
+    spirits = {i["id"]: i for path in sorted((DATA / "ideas").glob("*.toml")) for i in load(f"ideas/{path.name}").get("idea", [])}
+
+    def in_words(idea: str) -> str:
+        words = []
+        for mod, amount in spirits[idea]["modifiers"].items():
+            if mod not in MODIFIERS:
+                c.errors.append(f"tools/movement_panel.py: no words for the modifier {mod}")
+                continue
+            label, good = MODIFIERS[mod]
+            words.append(f"{'§G' if amount * good > 0 else '§R'}{f'{amount:+g}' if mod == 'political_power_gain' else f'{amount * 100:+g}%'}§! {label}")
+        return ", ".join(words)
     leaders = {}
     for ch in data.get("leader", []):
         leaders.setdefault(ch["movement"], []).append(ch)
@@ -77,9 +90,10 @@ def build(c) -> None:
                    "\t\tround_temp_variable = frame", "\t\tadd_to_temp_variable = { frame = 1 }", f"\t\tclamp_temp_variable = {{ var = frame min = 1 max = {FRAMES} }}",
                    f"\t\tset_variable = {{ {p}_mv_bar^{i} = frame }}"]
         for what in ("court", "crack"):
+            longest = c.rights[mid]["suppress_days"] if what == "crack" and mid in c.rights else days
             update += [f"\t\tset_variable = {{ {p}_mv_{what}_wait^{i} = {p}_mv_{what}_until_{mid} }}",
                        f"\t\tsubtract_from_variable = {{ {p}_mv_{what}_wait^{i} = global.num_days }}",
-                       f"\t\tclamp_variable = {{ var = {p}_mv_{what}_wait^{i} min = 0 max = {days} }}"]
+                       f"\t\tclamp_variable = {{ var = {p}_mv_{what}_wait^{i} min = 0 max = {longest} }}"]
     sort.append(f"\t\tclear_array = {p}_mv_shown")
     for _ in range(SHOWN):
         sort += ["\t\tfind_highest_in_array = { array = strengths value = highest index = at }",
@@ -116,13 +130,26 @@ def build(c) -> None:
                         (f"check_variable = {{ {v} > {at - 11} }} {asks}", f"§YDemand at {at}§!")]
         if rights:
             options.append((f"NOT = {{ {unmet} }}", "§GSettled§!"))
+        if wants_to_govern(m) and ideo in BANS:
+            options.append((f"{p}_party_banned_{ideo} = yes", "Party banned"))
         options += [(f"check_variable = {{ {v} > {s['spread_threshold'] - 1} }}", "Spreading"), ("", "")]
         status = choose(f"{key}_status", options)
 
+        # The arrows. A ban outweighs the slump (ban_fade over depression_growth); censorship does not.
         up, down = [], []
+        falling = []
         if m.get("protest"):
             up.append(slump)
-            down.append(f"NOT = {{ {slump} }} check_variable = {{ {v} > 0 }}")
+            falling.append(f"NOT = {{ {slump} }} check_variable = {{ {v} > 0 }}")
+        if wants_to_govern(m):
+            above = f"check_variable = {{ {v} > {s['suppress_floor']} }}"
+            falling.append(f"{p}_press_against_{ideo} = yes {above}" + (f" NOT = {{ {slump} }}" if m.get("protest") else ""))
+            if ideo in BANS:
+                banned = f"{p}_party_banned_{ideo} = yes {above}"
+                falling.append(banned)
+                up = [f"{when} NOT = {{ AND = {{ {banned} }} }}" for when in up]
+        if falling:
+            down.append("OR = { " + " ".join(f"AND = {{ {w} }}" for w in falling) + " }")
         if rights:
             up.append(f"check_variable = {{ {v} > {rights['growth_from'] - 1} }} check_variable = {{ {v} < {rights['growth_cap']} }} {unmet}")
 
@@ -131,7 +158,11 @@ def build(c) -> None:
             + ([f"Its demand unmet: §Y+{rights['growth']:g}§! a month"] if rights else []) \
             + [f"Strong in a neighboring state: §Y+{s['spread_amount']:g}§! a month for each", f"Our government courts it: §Y+{s['court_amount']}§!"]
         falls = ([f"The slump ends: §Y-{s['recovery_fade']:g}§! a month"] if m.get("protest") else []) \
-            + ([f"We suppress its demand: §Y-{rights['suppress']}§!"] if rights else [f"We crack down: §Y-{s['crackdown_amount']}§!"])
+            + ([f"We crack down, now or when it makes its demand: §Y-{rights['suppress']}§!"] if rights else [f"We crack down: §Y-{s['crackdown_amount']}§!"])
+        if wants_to_govern(m):
+            if ideo in BANS:
+                falls.append(f"Its party is banned: §Y-{s['ban_fade']:g}§! a month, down to {s['suppress_floor']}")
+            falls.append(f"The press is censored for another side: §Y-{s['censor_fade']:g}§! a month, down to {s['suppress_floor']}")
         does = [f"Always: draws people to the {IDEOLOGY[ideo]} side, a little every day"]
         if at and rights:
             does.append(f"At {at}: puts its demand for rights to the government")
@@ -142,7 +173,7 @@ def build(c) -> None:
             does.append(f"At {at}: may demand the government, if it is not {IDEOLOGY[ideo]} already")
         listed = "\\n".join(f"§Y{head}§!\\n" + "\\n".join(f"  {x}" for x in lines) for head, lines in (("Rises with", rises), ("Falls with", falls), ("What it does", does)))
         if rights:
-            listed += "\\n\\nThere is no crackdown to order here. It asks for rights, and we answer when its demand comes."
+            listed += "\\n\\nIt asks for rights, not for power. Party bans and press censorship do not touch it."
         if not m.get("desc"):
             c.errors.append(f"data/movements.toml: {mid} has no desc, which the panel shows")
         c.loc += [f' {key}_name: "{m["name"]}"', f' {key}_value: "§Y[?{v}|0]§!"', f' {key}_status: "{status}"',
@@ -151,16 +182,16 @@ def build(c) -> None:
         tip = f"\t\t\t\tpdx_tooltip = \"{key}_tooltip\"\n"
         row = [icon(f"{mid}_ideology", f"GFX_ideology_{ideo}_group", 12, 0, "\t\t\t\tscale = 0.32\n" + tip),
                text_box(f"{mid}_name", 38, 3, 158, f"{key}_name", height=18).replace("\t\t}\n", f"{tip}\t\t}}\n"),
-               icon(f"{mid}_bar", f"GFX_{p}_bar_{ideo}", BAR_X, 6, tip)]
+               icon(f"{mid}_bar", f"GFX_{p}_bar_{ideo}", BAR_X - BAR_LEFT, 6 - BAR_UP, tip)]
         properties.append(f"\t\t\t{mid}_bar = {{ frame = {p}_mv_bar^{i} }}\n")
         if at:
-            row.append(icon(f"{mid}_mark", f"GFX_{p}_bar_mark", BAR_X + at * BAR_WIDTH // 100 - 1, 3, tip))
+            row.append(icon(f"{mid}_mark", f"GFX_{p}_bar_mark", BAR_X + at - 3, 6 - BAR_UP, tip))
             if rights:
                 triggers.append(f"\t\t\t{mid}_mark_visible = {{ {unmet} }}\n")
-        row.append(text_box(f"{mid}_value", BAR_X + 104, 3, 26, f"{key}_value", align="right", height=18))
+        row.append(text_box(f"{mid}_value", BAR_X + 107, 3, 26, f"{key}_value", align="right", height=18))
         for way, when in (("up", up), ("down", down)):
             if when:
-                row.append(icon(f"{mid}_{way}", f"GFX_{p}_trend_{way}", BAR_X + 135, 7, tip))
+                row.append(icon(f"{mid}_{way}", f"GFX_{p}_trend_{way}", BAR_X + 137, 7, tip))
                 triggers.append(f"\t\t\t{mid}_{way}_visible = {{ {when[0]} }}\n")
         row.append(text_box(f"{mid}_status", BAR_X + 151, 3, 100, f"{key}_status", height=18))
 
@@ -168,35 +199,40 @@ def build(c) -> None:
         if m.get("court_opinion"):
             brings = ", ".join(f"{'§G' if o > 0 else '§R'}{o:+d}§! opinion of us in [{t}.GetNameDef]" for t, o in m["court_opinion"].items())
         else:
-            words = []
-            for mod, amount in spirits[f"{p}_court_{mid}_spirit"]["modifiers"].items():
-                if mod not in MODIFIERS:
-                    c.errors.append(f"tools/movement_panel.py: no words for the modifier {mod}")
-                    continue
-                label, good = MODIFIERS[mod]
-                words.append(f"{'§G' if amount * good > 0 else '§R'}{amount * 100:+g}%§! {label}")
-            brings = ", ".join(words)
+            brings = in_words(f"{p}_court_{mid}_spirit")
         said = f"For {2 * days if m.get('court_opinion') else days} days: {brings}"
         actions = [("court", s["court_cost"], BAR_X + 247, f"Court {m['name']}", f"Speeches, appointments and favors for {m['name']}.",
                     f"It gains §Y{s['court_amount']}§!, and the {IDEOLOGY[ideo]} side §Y3%§! popularity.\\n{said}")]
-        if not rights:
+        if rights:       # the same effect, and the same price, as suppressing its demand (tools/rights.py)
+            actions.append(("crack", 0, BAR_X + 278, f"Crack Down on {m['name']}", "Raids, arrests and trials for people who ask for their rights.",
+                            f"It loses §Y{rights['suppress']}§!, and we lose §R{rights['suppress_stability'] * 100:g}%§! stability.\\n"
+                            f"For {rights['suppress_days']} days: {in_words(rights['suppressed'])}"))
+        else:
             actions.append(("crack", s["crackdown_cost"], BAR_X + 278, f"Crack Down on {m['name']}", f"Police, the Guard and the courts against {m['name']}. It also makes enemies.",
                             f"It loses §G{s['crackdown_amount']}§!, and we lose §R3%§! stability."))
         for what, cost, x, title, desc, result in actions:
             button = f"{mid}_{what}"
             free = f"check_variable = {{ {v} > {SMALL - 1} }} check_variable = {{ {p}_mv_{what}_wait^{i} < 1 }} has_political_power > {cost - 0.1:g}"
+            wait, price, locks = days, f" (£pol_power {cost})", []
+            if rights and what == "crack":
+                wait, price = rights["suppress_days"], ""
+                free = (f"check_variable = {{ {v} > {SMALL - 1} }} check_variable = {{ {p}_mv_{what}_wait^{i} < 1 }} "
+                        f"NOT = {{ has_government = communism }} NOT = {{ has_idea = {rights['suppressed']} }} {unmet}")
+                locks = [(f"has_idea = {rights['suppressed']}", "§RThe last crackdown is still costing us.§!"),
+                         (f"NOT = {{ {unmet} }}", "§RIt has no demand open here.§!")]
+                triggers.append(f"\t\t\t{button}_visible = {{ NOT = {{ has_government = communism }} }}\n")   # as in the event
             why = choose(f"{key}_{what}_why", [
                 (f"check_variable = {{ {p}_mv_{what}_wait^{i} > 0 }}", f"§RAgain in [?{p}_mv_{what}_wait^{i}|0] days.§!"),
-                (f"check_variable = {{ {v} < {SMALL} }}", f"§RIt is too small here. This opens at {SMALL}.§!"),
-                (f"NOT = {{ has_political_power > {cost - 0.1:g} }}", f"§RWe need {cost} political power.§!"), ("", "§GClick to do it.§!")])
+                (f"check_variable = {{ {v} < {SMALL} }}", f"§RIt is too small here. This opens at {SMALL}.§!"), *locks,
+                *([(f"NOT = {{ has_political_power > {cost - 0.1:g} }}", f"§RWe need {cost} political power.§!")] if cost else []), ("", "§GClick to do it.§!")])
             row.append(f"\t\t\tbuttonType = {{\n\t\t\t\tname = \"{button}\"\n\t\t\t\tspriteType = \"GFX_{p}_{what}_button\"\n\t\t\t\tposition = {{ x = {x} y = 0 }}\n"
                        f"\t\t\t\tscale = 0.8\n\t\t\t\tpdx_tooltip = \"{key}_{what}_tooltip\"\n\t\t\t}}\n")
             triggers.append(f"\t\t\t{button}_click_enabled = {{ {free} }}\n")
             act = f"{p}_court_{mid}" if what == "court" else f"{p}_crack_down_{mid}"
-            effects.append(f"\t\t\t{button}_click = {{\n\t\t\t\tif = {{ limit = {{ {free} }}\n\t\t\t\t\tadd_political_power = -{cost}\n\t\t\t\t\t{act}_effect = yes\n"
-                           f"\t\t\t\t\tset_variable = {{ {p}_mv_{what}_until_{mid} = global.num_days }}\n\t\t\t\t\tadd_to_variable = {{ {p}_mv_{what}_until_{mid} = {days} }}\n"
+            effects.append(f"\t\t\t{button}_click = {{\n\t\t\t\tif = {{ limit = {{ {free} }}\n" + (f"\t\t\t\t\tadd_political_power = -{cost}\n" if cost else "") + f"\t\t\t\t\t{act}_effect = yes\n"
+                           f"\t\t\t\t\tset_variable = {{ {p}_mv_{what}_until_{mid} = global.num_days }}\n\t\t\t\t\tadd_to_variable = {{ {p}_mv_{what}_until_{mid} = {wait} }}\n"
                            f"\t\t\t\t\t{p}_movements_panel_update = yes\n\t\t\t\t}}\n\t\t\t}}\n")
-            c.loc.append(f' {key}_{what}_tooltip: "§Y{title}§! (£pol_power {cost})\\n{desc}\\n\\n{result}\\nOnce in {days} days.\\n\\n{why}"')
+            c.loc.append(f' {key}_{what}_tooltip: "§Y{title}§!{price}\\n{desc}\\n\\n{result}\\nOnce in {wait} days.\\n\\n{why}"')
         rows.append(f"\tcontainerWindowType = {{\n\t\tname = \"{key}_row\"\n\t\tposition = {{ x = 0 y = 0 }}\n\t\tsize = {{ width = 508 height = {STEP} }}\n\n"
                     + "".join(row) + "\t}\n")
 
@@ -208,8 +244,18 @@ def build(c) -> None:
     every = "\\n".join(f"{m['name']}: §Y[?{p}_mv_{mid}|0]§!" for mid, m in sorted(movements.items(), key=lambda x: x[1]["name"]))
     c.loc += [f' {gui}_all: "Point here for all {n} movements."', f' {gui}_all_tooltip: "{every}"']
     footer = text_box("all_movements", 14, foot, 480, f"{gui}_all", height=18).replace("\t\t}\n", f"\t\t\tpdx_tooltip = \"{gui}_all_tooltip\"\n\t\t}}\n")
+    # Movements and party support, in one line; the rules and today's numbers are in its tooltip.
+    spared = [m["name"] for m in movements.values() if not wants_to_govern(m) and m.get("kind") != "rights"]
+    sides = "\\n".join(f"  {word[0].upper() + word[1:]}: [?{p}_mv_drift_{i}|+=3]" for i, word in IDEOLOGY.items())
+    c.loc += [f' {gui}_parties: "Each point of strength adds {s["drift_per_point"]:g} a day to the support of its side. Party bans and press censorship wear movements down."',
+              f' {gui}_parties_tooltip: "§YWhat movements do to party support§!\\nEach point of strength adds {s["drift_per_point"]:g} a day to the support of its side. '
+              f'All of them together, each day:\\n{sides}\\n\\n§YWhat Political Actions do to movements§!\\nThey weaken the movements that want to govern.\\n'
+              f'  Ban a party: those of its side lose §Y{s["ban_fade"]:g}§! a month\\n  Press censorship: those of every other side lose §Y{s["censor_fade"]:g}§! a month\\n'
+              f'Neither takes a movement below {s["suppress_floor"]}, and one whose party is banned can still demand power.\\n\\n'
+              f'Not touched: {", ".join(spared)}, and every movement that asks for rights."']
+    footer += text_box("parties", 14, foot + 20, 480, f"{gui}_parties", height=36).replace("\t\t}\n", f"\t\t\tpdx_tooltip = \"{gui}_parties_tooltip\"\n\t\t}}\n")
     c.emit(f"interface/{gui}.gui", f"guiTypes = {{\n\tcontainerWindowType = {{\n\t\tname = \"{gui}_window\"\n\t\tposition = {{ x = 0 y = 0 }}\n"
-           f"\t\tsize = {{ width = 100% height = {foot + 24} }}\n\n\t\tgridboxType = {{\n\t\t\tname = \"{p}_mv_rows\"\n\t\t\tposition = {{ x = 0 y = {TOP} }}\n"
+           f"\t\tsize = {{ width = 100% height = {foot + 62} }}\n\n\t\tgridboxType = {{\n\t\t\tname = \"{p}_mv_rows\"\n\t\t\tposition = {{ x = 0 y = {TOP} }}\n"
            f"\t\t\tsize = {{ width = 508 height = {SHOWN * STEP} }}\n\t\t\tslotsize = {{ width = 508 height = {STEP} }}\n\t\t\tmax_slots_horizontal = 1\n"
            f"\t\t\tformat = \"UPPER_LEFT\"\n\t\t}}\n" + footer + "\t}\n\n" + "\n".join(rows) + "}\n")
     c.emit(f"common/scripted_guis/{gui}.txt",

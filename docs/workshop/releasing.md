@@ -63,9 +63,8 @@ versions cannot join the same game until everyone has restarted Steam and the la
 Share the item's link. Each player subscribes, then in the launcher creates a playset with the same mods in the
 same order, for example:
 1. Divided States
-2. Player-Led Peace Conferences
-3. State Transfer Tool MP Updated
-4. (UPDATED) 50 Building Slots
+2. State Transfer Tool MP Updated
+3. (UPDATED) 50 Building Slots
 
 None of these mods replace each other's files, so the order between them does not matter, but every player
 should use the same list. Each player must also be on the same game version (1.20.x).

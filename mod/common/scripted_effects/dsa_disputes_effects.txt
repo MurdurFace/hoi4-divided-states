@@ -15,6 +15,16 @@ dsa_dsp_red_river_settle = {
 	if = { limit = { country_exists = TEX } TEX = { if = { limit = { has_country_flag = dsa_dsp_red_river_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_red_river_press clr_country_flag = dsa_dsp_red_river_attacker clr_country_flag = dsa_dsp_red_river_asked clr_country_flag = dsa_dsp_red_river_no_surrender remove_state_claim = 1096 remove_state_claim = 1097 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
 }
 
+dsa_dsp_red_river_yield_to_OKL = {
+	if = { limit = { TEX = { owns_state = 1097 } } OKL = { transfer_state = 1097 } set_global_flag = { flag = dsa_dsp_red_river_moved value = 1 days = 1 } } else_if = { limit = { TEX = { owns_state = 1096 } } OKL = { transfer_state = 1096 } set_global_flag = { flag = dsa_dsp_red_river_moved value = 1 days = 1 } }
+	OKL = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } TEX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] red_river won without war OKL lost TEX" dsa_dsp_red_river_settle = yes TEX = { clr_country_flag = dsa_dsp_red_river_satisfied } OKL = { set_country_flag = dsa_dsp_red_river_satisfied }
+}
+
+dsa_dsp_red_river_yield_to_TEX = {
+	if = { limit = { OKL = { owns_state = 1096 } } TEX = { transfer_state = 1096 } set_global_flag = { flag = dsa_dsp_red_river_moved value = 1 days = 1 } } else_if = { limit = { OKL = { owns_state = 1097 } } TEX = { transfer_state = 1097 } set_global_flag = { flag = dsa_dsp_red_river_moved value = 1 days = 1 } }
+	TEX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } OKL = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] red_river won without war TEX lost OKL" dsa_dsp_red_river_settle = yes OKL = { clr_country_flag = dsa_dsp_red_river_satisfied } TEX = { set_country_flag = dsa_dsp_red_river_satisfied }
+}
+
 dsa_dsp_red_river_release = {
 	if = { limit = { country_exists = FED OR = { OKL = { is_in_faction_with = FED } TEX = { is_in_faction_with = FED } } NOT = { has_global_flag = dsa_dsp_red_river_defended } }
 		every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = OKL } NOT = { tag = TEX } }
@@ -36,6 +46,16 @@ dsa_dsp_parker_dam_settle = {
 	set_global_flag = { flag = dsa_dsp_parker_dam_settled value = 1 days = 730 }
 	if = { limit = { country_exists = ARZ } ARZ = { if = { limit = { has_country_flag = dsa_dsp_parker_dam_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_parker_dam_press clr_country_flag = dsa_dsp_parker_dam_attacker clr_country_flag = dsa_dsp_parker_dam_asked clr_country_flag = dsa_dsp_parker_dam_no_surrender remove_state_claim = 378 remove_state_claim = 1170 remove_state_claim = 1171 remove_state_claim = 1172 remove_state_claim = 1173 remove_state_claim = 1174 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
 	if = { limit = { country_exists = CAL } CAL = { if = { limit = { has_country_flag = dsa_dsp_parker_dam_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_parker_dam_press clr_country_flag = dsa_dsp_parker_dam_attacker clr_country_flag = dsa_dsp_parker_dam_asked clr_country_flag = dsa_dsp_parker_dam_no_surrender remove_state_claim = 377 remove_state_claim = 1207 remove_state_claim = 1208 remove_state_claim = 1209 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
+}
+
+dsa_dsp_parker_dam_yield_to_ARZ = {
+	CAL = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } ARZ = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+	ARZ = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } CAL = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] parker_dam won without war ARZ lost CAL" dsa_dsp_parker_dam_settle = yes CAL = { clr_country_flag = dsa_dsp_parker_dam_satisfied } ARZ = { set_country_flag = dsa_dsp_parker_dam_satisfied }
+}
+
+dsa_dsp_parker_dam_yield_to_CAL = {
+	ARZ = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } CAL = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+	CAL = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } ARZ = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] parker_dam won without war CAL lost ARZ" dsa_dsp_parker_dam_settle = yes ARZ = { clr_country_flag = dsa_dsp_parker_dam_satisfied } CAL = { set_country_flag = dsa_dsp_parker_dam_satisfied }
 }
 
 dsa_dsp_parker_dam_release = {
@@ -61,6 +81,16 @@ dsa_dsp_raton_pass_settle = {
 	if = { limit = { country_exists = CLR } CLR = { if = { limit = { has_country_flag = dsa_dsp_raton_pass_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_raton_pass_press clr_country_flag = dsa_dsp_raton_pass_attacker clr_country_flag = dsa_dsp_raton_pass_asked clr_country_flag = dsa_dsp_raton_pass_no_surrender remove_state_claim = 1098 remove_state_claim = 1100 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
 }
 
+dsa_dsp_raton_pass_yield_to_NMX = {
+	if = { limit = { CLR = { owns_state = 1100 } } NMX = { transfer_state = 1100 } set_global_flag = { flag = dsa_dsp_raton_pass_moved value = 1 days = 1 } } else_if = { limit = { CLR = { owns_state = 1098 } } NMX = { transfer_state = 1098 } set_global_flag = { flag = dsa_dsp_raton_pass_moved value = 1 days = 1 } }
+	NMX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } CLR = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] raton_pass won without war NMX lost CLR" dsa_dsp_raton_pass_settle = yes CLR = { clr_country_flag = dsa_dsp_raton_pass_satisfied } NMX = { set_country_flag = dsa_dsp_raton_pass_satisfied }
+}
+
+dsa_dsp_raton_pass_yield_to_CLR = {
+	if = { limit = { NMX = { owns_state = 1098 } } CLR = { transfer_state = 1098 } set_global_flag = { flag = dsa_dsp_raton_pass_moved value = 1 days = 1 } } else_if = { limit = { NMX = { owns_state = 1100 } } CLR = { transfer_state = 1100 } set_global_flag = { flag = dsa_dsp_raton_pass_moved value = 1 days = 1 } }
+	CLR = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NMX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] raton_pass won without war CLR lost NMX" dsa_dsp_raton_pass_settle = yes NMX = { clr_country_flag = dsa_dsp_raton_pass_satisfied } CLR = { set_country_flag = dsa_dsp_raton_pass_satisfied }
+}
+
 dsa_dsp_raton_pass_release = {
 	if = { limit = { country_exists = FED OR = { NMX = { is_in_faction_with = FED } CLR = { is_in_faction_with = FED } } NOT = { has_global_flag = dsa_dsp_raton_pass_defended } }
 		every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = NMX } NOT = { tag = CLR } }
@@ -82,6 +112,16 @@ dsa_dsp_oyster_wars_settle = {
 	set_global_flag = { flag = dsa_dsp_oyster_wars_settled value = 1 days = 730 }
 	if = { limit = { country_exists = MRY } MRY = { if = { limit = { has_country_flag = dsa_dsp_oyster_wars_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_oyster_wars_press clr_country_flag = dsa_dsp_oyster_wars_attacker clr_country_flag = dsa_dsp_oyster_wars_asked clr_country_flag = dsa_dsp_oyster_wars_no_surrender remove_state_claim = 1101 remove_state_claim = 1093 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
 	if = { limit = { country_exists = VIR } VIR = { if = { limit = { has_country_flag = dsa_dsp_oyster_wars_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_oyster_wars_press clr_country_flag = dsa_dsp_oyster_wars_attacker clr_country_flag = dsa_dsp_oyster_wars_asked clr_country_flag = dsa_dsp_oyster_wars_no_surrender remove_state_claim = 1093 remove_state_claim = 1101 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
+}
+
+dsa_dsp_oyster_wars_yield_to_MRY = {
+	if = { limit = { VIR = { owns_state = 1101 } } MRY = { transfer_state = 1101 } set_global_flag = { flag = dsa_dsp_oyster_wars_moved value = 1 days = 1 } } else_if = { limit = { VIR = { owns_state = 1093 } } MRY = { transfer_state = 1093 } set_global_flag = { flag = dsa_dsp_oyster_wars_moved value = 1 days = 1 } }
+	MRY = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } VIR = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] oyster_wars won without war MRY lost VIR" dsa_dsp_oyster_wars_settle = yes VIR = { clr_country_flag = dsa_dsp_oyster_wars_satisfied } MRY = { set_country_flag = dsa_dsp_oyster_wars_satisfied }
+}
+
+dsa_dsp_oyster_wars_yield_to_VIR = {
+	if = { limit = { MRY = { owns_state = 1093 } } VIR = { transfer_state = 1093 } set_global_flag = { flag = dsa_dsp_oyster_wars_moved value = 1 days = 1 } } else_if = { limit = { MRY = { owns_state = 1101 } } VIR = { transfer_state = 1101 } set_global_flag = { flag = dsa_dsp_oyster_wars_moved value = 1 days = 1 } }
+	VIR = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MRY = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] oyster_wars won without war VIR lost MRY" dsa_dsp_oyster_wars_settle = yes MRY = { clr_country_flag = dsa_dsp_oyster_wars_satisfied } VIR = { set_country_flag = dsa_dsp_oyster_wars_satisfied }
 }
 
 dsa_dsp_oyster_wars_release = {
@@ -107,6 +147,16 @@ dsa_dsp_twelve_mile_circle_settle = {
 	if = { limit = { country_exists = DEL } DEL = { if = { limit = { has_country_flag = dsa_dsp_twelve_mile_circle_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_twelve_mile_circle_press clr_country_flag = dsa_dsp_twelve_mile_circle_attacker clr_country_flag = dsa_dsp_twelve_mile_circle_asked clr_country_flag = dsa_dsp_twelve_mile_circle_no_surrender remove_state_claim = 1092 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
 }
 
+dsa_dsp_twelve_mile_circle_yield_to_NJE = {
+	if = { limit = { DEL = { owns_state = 1092 } } NJE = { transfer_state = 1092 } set_global_flag = { flag = dsa_dsp_twelve_mile_circle_moved value = 1 days = 1 } }
+	NJE = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } DEL = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] twelve_mile_circle won without war NJE lost DEL" dsa_dsp_twelve_mile_circle_settle = yes DEL = { clr_country_flag = dsa_dsp_twelve_mile_circle_satisfied } NJE = { set_country_flag = dsa_dsp_twelve_mile_circle_satisfied }
+}
+
+dsa_dsp_twelve_mile_circle_yield_to_DEL = {
+	if = { limit = { NJE = { owns_state = 1092 } } DEL = { transfer_state = 1092 } set_global_flag = { flag = dsa_dsp_twelve_mile_circle_moved value = 1 days = 1 } }
+	DEL = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NJE = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] twelve_mile_circle won without war DEL lost NJE" dsa_dsp_twelve_mile_circle_settle = yes NJE = { clr_country_flag = dsa_dsp_twelve_mile_circle_satisfied } DEL = { set_country_flag = dsa_dsp_twelve_mile_circle_satisfied }
+}
+
 dsa_dsp_twelve_mile_circle_release = {
 	if = { limit = { country_exists = FED OR = { NJE = { is_in_faction_with = FED } DEL = { is_in_faction_with = FED } } NOT = { has_global_flag = dsa_dsp_twelve_mile_circle_defended } }
 		every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = NJE } NOT = { tag = DEL } }
@@ -128,6 +178,16 @@ dsa_dsp_toledo_strip_settle = {
 	set_global_flag = { flag = dsa_dsp_toledo_strip_settled value = 1 days = 730 }
 	if = { limit = { country_exists = MCH } MCH = { if = { limit = { has_country_flag = dsa_dsp_toledo_strip_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_toledo_strip_press clr_country_flag = dsa_dsp_toledo_strip_attacker clr_country_flag = dsa_dsp_toledo_strip_asked clr_country_flag = dsa_dsp_toledo_strip_no_surrender remove_state_claim = 1089 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
 	if = { limit = { country_exists = OHI } OHI = { if = { limit = { has_country_flag = dsa_dsp_toledo_strip_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_toledo_strip_press clr_country_flag = dsa_dsp_toledo_strip_attacker clr_country_flag = dsa_dsp_toledo_strip_asked clr_country_flag = dsa_dsp_toledo_strip_no_surrender remove_state_claim = 1089 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
+}
+
+dsa_dsp_toledo_strip_yield_to_MCH = {
+	if = { limit = { OHI = { owns_state = 1089 } } MCH = { transfer_state = 1089 } set_global_flag = { flag = dsa_dsp_toledo_strip_moved value = 1 days = 1 } }
+	MCH = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } OHI = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] toledo_strip won without war MCH lost OHI" dsa_dsp_toledo_strip_settle = yes OHI = { clr_country_flag = dsa_dsp_toledo_strip_satisfied } MCH = { set_country_flag = dsa_dsp_toledo_strip_satisfied }
+}
+
+dsa_dsp_toledo_strip_yield_to_OHI = {
+	if = { limit = { MCH = { owns_state = 1089 } } OHI = { transfer_state = 1089 } set_global_flag = { flag = dsa_dsp_toledo_strip_moved value = 1 days = 1 } }
+	OHI = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MCH = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] toledo_strip won without war OHI lost MCH" dsa_dsp_toledo_strip_settle = yes MCH = { clr_country_flag = dsa_dsp_toledo_strip_satisfied } OHI = { set_country_flag = dsa_dsp_toledo_strip_satisfied }
 }
 
 dsa_dsp_toledo_strip_release = {
@@ -153,6 +213,16 @@ dsa_dsp_green_bay_settle = {
 	if = { limit = { country_exists = MCH } MCH = { if = { limit = { has_country_flag = dsa_dsp_green_bay_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_green_bay_press clr_country_flag = dsa_dsp_green_bay_attacker clr_country_flag = dsa_dsp_green_bay_asked clr_country_flag = dsa_dsp_green_bay_no_surrender remove_state_claim = 1090 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
 }
 
+dsa_dsp_green_bay_yield_to_WSC = {
+	if = { limit = { MCH = { owns_state = 1090 } } WSC = { transfer_state = 1090 } set_global_flag = { flag = dsa_dsp_green_bay_moved value = 1 days = 1 } }
+	WSC = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MCH = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] green_bay won without war WSC lost MCH" dsa_dsp_green_bay_settle = yes MCH = { clr_country_flag = dsa_dsp_green_bay_satisfied } WSC = { set_country_flag = dsa_dsp_green_bay_satisfied }
+}
+
+dsa_dsp_green_bay_yield_to_MCH = {
+	if = { limit = { WSC = { owns_state = 1090 } } MCH = { transfer_state = 1090 } set_global_flag = { flag = dsa_dsp_green_bay_moved value = 1 days = 1 } }
+	MCH = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WSC = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] green_bay won without war MCH lost WSC" dsa_dsp_green_bay_settle = yes WSC = { clr_country_flag = dsa_dsp_green_bay_satisfied } MCH = { set_country_flag = dsa_dsp_green_bay_satisfied }
+}
+
 dsa_dsp_green_bay_release = {
 	if = { limit = { country_exists = FED OR = { WSC = { is_in_faction_with = FED } MCH = { is_in_faction_with = FED } } NOT = { has_global_flag = dsa_dsp_green_bay_defended } }
 		every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = WSC } NOT = { tag = MCH } }
@@ -174,6 +244,16 @@ dsa_dsp_muscle_shoals_settle = {
 	set_global_flag = { flag = dsa_dsp_muscle_shoals_settled value = 1 days = 730 }
 	if = { limit = { country_exists = TEN } TEN = { if = { limit = { has_country_flag = dsa_dsp_muscle_shoals_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_muscle_shoals_press clr_country_flag = dsa_dsp_muscle_shoals_attacker clr_country_flag = dsa_dsp_muscle_shoals_asked clr_country_flag = dsa_dsp_muscle_shoals_no_surrender remove_state_claim = 367 remove_state_claim = 1136 remove_state_claim = 1137 remove_state_claim = 1138 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
 	if = { limit = { country_exists = ALA } ALA = { if = { limit = { has_country_flag = dsa_dsp_muscle_shoals_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_muscle_shoals_press clr_country_flag = dsa_dsp_muscle_shoals_attacker clr_country_flag = dsa_dsp_muscle_shoals_asked clr_country_flag = dsa_dsp_muscle_shoals_no_surrender remove_state_claim = 368 remove_state_claim = 1102 remove_state_claim = 1164 remove_state_claim = 1165 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
+}
+
+dsa_dsp_muscle_shoals_yield_to_TEN = {
+	ALA = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } TEN = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+	TEN = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } ALA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] muscle_shoals won without war TEN lost ALA" dsa_dsp_muscle_shoals_settle = yes ALA = { clr_country_flag = dsa_dsp_muscle_shoals_satisfied } TEN = { set_country_flag = dsa_dsp_muscle_shoals_satisfied }
+}
+
+dsa_dsp_muscle_shoals_yield_to_ALA = {
+	TEN = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } ALA = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+	ALA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } TEN = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] muscle_shoals won without war ALA lost TEN" dsa_dsp_muscle_shoals_settle = yes TEN = { clr_country_flag = dsa_dsp_muscle_shoals_satisfied } ALA = { set_country_flag = dsa_dsp_muscle_shoals_satisfied }
 }
 
 dsa_dsp_muscle_shoals_release = {
@@ -199,6 +279,16 @@ dsa_dsp_thirty_fifth_parallel_settle = {
 	if = { limit = { country_exists = TEN } TEN = { if = { limit = { has_country_flag = dsa_dsp_thirty_fifth_parallel_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_thirty_fifth_parallel_press clr_country_flag = dsa_dsp_thirty_fifth_parallel_attacker clr_country_flag = dsa_dsp_thirty_fifth_parallel_asked clr_country_flag = dsa_dsp_thirty_fifth_parallel_no_surrender remove_state_claim = 1102 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
 }
 
+dsa_dsp_thirty_fifth_parallel_yield_to_GRG = {
+	if = { limit = { TEN = { owns_state = 1102 } } GRG = { transfer_state = 1102 } set_global_flag = { flag = dsa_dsp_thirty_fifth_parallel_moved value = 1 days = 1 } }
+	GRG = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } TEN = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] thirty_fifth_parallel won without war GRG lost TEN" dsa_dsp_thirty_fifth_parallel_settle = yes TEN = { clr_country_flag = dsa_dsp_thirty_fifth_parallel_satisfied } GRG = { set_country_flag = dsa_dsp_thirty_fifth_parallel_satisfied }
+}
+
+dsa_dsp_thirty_fifth_parallel_yield_to_TEN = {
+	if = { limit = { GRG = { owns_state = 1102 } } TEN = { transfer_state = 1102 } set_global_flag = { flag = dsa_dsp_thirty_fifth_parallel_moved value = 1 days = 1 } }
+	TEN = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } GRG = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] thirty_fifth_parallel won without war TEN lost GRG" dsa_dsp_thirty_fifth_parallel_settle = yes GRG = { clr_country_flag = dsa_dsp_thirty_fifth_parallel_satisfied } TEN = { set_country_flag = dsa_dsp_thirty_fifth_parallel_satisfied }
+}
+
 dsa_dsp_thirty_fifth_parallel_release = {
 	if = { limit = { country_exists = FED OR = { GRG = { is_in_faction_with = FED } TEN = { is_in_faction_with = FED } } NOT = { has_global_flag = dsa_dsp_thirty_fifth_parallel_defended } }
 		every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = GRG } NOT = { tag = TEN } }
@@ -220,6 +310,16 @@ dsa_dsp_rio_grande_settle = {
 	set_global_flag = { flag = dsa_dsp_rio_grande_settled value = 1 days = 730 }
 	if = { limit = { country_exists = NMX } NMX = { if = { limit = { has_country_flag = dsa_dsp_rio_grande_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_rio_grande_press clr_country_flag = dsa_dsp_rio_grande_attacker clr_country_flag = dsa_dsp_rio_grande_asked clr_country_flag = dsa_dsp_rio_grande_no_surrender remove_state_claim = 375 remove_state_claim = 1097 remove_state_claim = 1115 remove_state_claim = 1116 remove_state_claim = 1117 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
 	if = { limit = { country_exists = TEX } TEX = { if = { limit = { has_country_flag = dsa_dsp_rio_grande_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_rio_grande_press clr_country_flag = dsa_dsp_rio_grande_attacker clr_country_flag = dsa_dsp_rio_grande_asked clr_country_flag = dsa_dsp_rio_grande_no_surrender remove_state_claim = 376 remove_state_claim = 1098 remove_state_claim = 1099 remove_state_claim = 1118 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
+}
+
+dsa_dsp_rio_grande_yield_to_NMX = {
+	NMX = { add_timed_idea = { idea = dsa_water_rights_won_spirit days = 730 } } TEX = { add_timed_idea = { idea = dsa_water_rights_lost_spirit days = 730 } }
+	NMX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } TEX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] rio_grande won without war NMX lost TEX" dsa_dsp_rio_grande_settle = yes TEX = { clr_country_flag = dsa_dsp_rio_grande_satisfied } NMX = { set_country_flag = dsa_dsp_rio_grande_satisfied }
+}
+
+dsa_dsp_rio_grande_yield_to_TEX = {
+	TEX = { add_timed_idea = { idea = dsa_water_rights_won_spirit days = 730 } } NMX = { add_timed_idea = { idea = dsa_water_rights_lost_spirit days = 730 } }
+	TEX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NMX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] rio_grande won without war TEX lost NMX" dsa_dsp_rio_grande_settle = yes NMX = { clr_country_flag = dsa_dsp_rio_grande_satisfied } TEX = { set_country_flag = dsa_dsp_rio_grande_satisfied }
 }
 
 dsa_dsp_rio_grande_release = {
@@ -245,6 +345,16 @@ dsa_dsp_arkansas_river_settle = {
 	if = { limit = { country_exists = CLR } CLR = { if = { limit = { has_country_flag = dsa_dsp_arkansas_river_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_arkansas_river_press clr_country_flag = dsa_dsp_arkansas_river_attacker clr_country_flag = dsa_dsp_arkansas_river_asked clr_country_flag = dsa_dsp_arkansas_river_no_surrender remove_state_claim = 383 remove_state_claim = 1197 remove_state_claim = 1198 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
 }
 
+dsa_dsp_arkansas_river_yield_to_KNS = {
+	KNS = { add_timed_idea = { idea = dsa_water_rights_won_spirit days = 730 } } CLR = { add_timed_idea = { idea = dsa_water_rights_lost_spirit days = 730 } }
+	KNS = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } CLR = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] arkansas_river won without war KNS lost CLR" dsa_dsp_arkansas_river_settle = yes CLR = { clr_country_flag = dsa_dsp_arkansas_river_satisfied } KNS = { set_country_flag = dsa_dsp_arkansas_river_satisfied }
+}
+
+dsa_dsp_arkansas_river_yield_to_CLR = {
+	CLR = { add_timed_idea = { idea = dsa_water_rights_won_spirit days = 730 } } KNS = { add_timed_idea = { idea = dsa_water_rights_lost_spirit days = 730 } }
+	CLR = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } KNS = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] arkansas_river won without war CLR lost KNS" dsa_dsp_arkansas_river_settle = yes KNS = { clr_country_flag = dsa_dsp_arkansas_river_satisfied } CLR = { set_country_flag = dsa_dsp_arkansas_river_satisfied }
+}
+
 dsa_dsp_arkansas_river_release = {
 	if = { limit = { country_exists = FED OR = { KNS = { is_in_faction_with = FED } CLR = { is_in_faction_with = FED } } NOT = { has_global_flag = dsa_dsp_arkansas_river_defended } }
 		every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = KNS } NOT = { tag = CLR } }
@@ -266,6 +376,16 @@ dsa_dsp_columbia_settle = {
 	set_global_flag = { flag = dsa_dsp_columbia_settled value = 1 days = 730 }
 	if = { limit = { country_exists = ORE } ORE = { if = { limit = { has_country_flag = dsa_dsp_columbia_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_columbia_press clr_country_flag = dsa_dsp_columbia_attacker clr_country_flag = dsa_dsp_columbia_asked clr_country_flag = dsa_dsp_columbia_no_surrender remove_state_claim = 386 remove_state_claim = 1114 remove_state_claim = 1129 remove_state_claim = 1130 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
 	if = { limit = { country_exists = WSH } WSH = { if = { limit = { has_country_flag = dsa_dsp_columbia_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_columbia_press clr_country_flag = dsa_dsp_columbia_attacker clr_country_flag = dsa_dsp_columbia_asked clr_country_flag = dsa_dsp_columbia_no_surrender remove_state_claim = 385 remove_state_claim = 1131 remove_state_claim = 1132 remove_state_claim = 1133 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
+}
+
+dsa_dsp_columbia_yield_to_ORE = {
+	WSH = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } ORE = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+	ORE = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WSH = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] columbia won without war ORE lost WSH" dsa_dsp_columbia_settle = yes WSH = { clr_country_flag = dsa_dsp_columbia_satisfied } ORE = { set_country_flag = dsa_dsp_columbia_satisfied }
+}
+
+dsa_dsp_columbia_yield_to_WSH = {
+	ORE = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } WSH = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+	WSH = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } ORE = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] columbia won without war WSH lost ORE" dsa_dsp_columbia_settle = yes ORE = { clr_country_flag = dsa_dsp_columbia_satisfied } WSH = { set_country_flag = dsa_dsp_columbia_satisfied }
 }
 
 dsa_dsp_columbia_release = {
@@ -291,6 +411,16 @@ dsa_dsp_virginia_debt_settle = {
 	if = { limit = { country_exists = WVA } WVA = { if = { limit = { has_country_flag = dsa_dsp_virginia_debt_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_virginia_debt_press clr_country_flag = dsa_dsp_virginia_debt_attacker clr_country_flag = dsa_dsp_virginia_debt_asked clr_country_flag = dsa_dsp_virginia_debt_no_surrender remove_state_claim = 1103 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
 }
 
+dsa_dsp_virginia_debt_yield_to_VIR = {
+	if = { limit = { WVA = { owns_state = 1103 } } VIR = { transfer_state = 1103 } set_global_flag = { flag = dsa_dsp_virginia_debt_moved value = 1 days = 1 } }
+	VIR = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WVA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] virginia_debt won without war VIR lost WVA" dsa_dsp_virginia_debt_settle = yes WVA = { clr_country_flag = dsa_dsp_virginia_debt_satisfied } VIR = { set_country_flag = dsa_dsp_virginia_debt_satisfied }
+}
+
+dsa_dsp_virginia_debt_yield_to_WVA = {
+	if = { limit = { VIR = { owns_state = 1103 } } WVA = { transfer_state = 1103 } set_global_flag = { flag = dsa_dsp_virginia_debt_moved value = 1 days = 1 } }
+	WVA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } VIR = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] virginia_debt won without war WVA lost VIR" dsa_dsp_virginia_debt_settle = yes VIR = { clr_country_flag = dsa_dsp_virginia_debt_satisfied } WVA = { set_country_flag = dsa_dsp_virginia_debt_satisfied }
+}
+
 dsa_dsp_virginia_debt_release = {
 	if = { limit = { country_exists = FED OR = { VIR = { is_in_faction_with = FED } WVA = { is_in_faction_with = FED } } NOT = { has_global_flag = dsa_dsp_virginia_debt_defended } }
 		every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = VIR } NOT = { tag = WVA } }
@@ -312,6 +442,16 @@ dsa_dsp_north_platte_settle = {
 	set_global_flag = { flag = dsa_dsp_north_platte_settled value = 1 days = 730 }
 	if = { limit = { country_exists = NEB } NEB = { if = { limit = { has_country_flag = dsa_dsp_north_platte_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_north_platte_press clr_country_flag = dsa_dsp_north_platte_attacker clr_country_flag = dsa_dsp_north_platte_asked clr_country_flag = dsa_dsp_north_platte_no_surrender remove_state_claim = 381 remove_state_claim = 1201 remove_state_claim = 1202 remove_state_claim = 1203 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
 	if = { limit = { country_exists = WYO } WYO = { if = { limit = { has_country_flag = dsa_dsp_north_platte_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_north_platte_press clr_country_flag = dsa_dsp_north_platte_attacker clr_country_flag = dsa_dsp_north_platte_asked clr_country_flag = dsa_dsp_north_platte_no_surrender remove_state_claim = 384 remove_state_claim = 1199 remove_state_claim = 1200 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
+}
+
+dsa_dsp_north_platte_yield_to_NEB = {
+	NEB = { add_timed_idea = { idea = dsa_water_rights_won_spirit days = 730 } } WYO = { add_timed_idea = { idea = dsa_water_rights_lost_spirit days = 730 } }
+	NEB = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WYO = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] north_platte won without war NEB lost WYO" dsa_dsp_north_platte_settle = yes WYO = { clr_country_flag = dsa_dsp_north_platte_satisfied } NEB = { set_country_flag = dsa_dsp_north_platte_satisfied }
+}
+
+dsa_dsp_north_platte_yield_to_WYO = {
+	WYO = { add_timed_idea = { idea = dsa_water_rights_won_spirit days = 730 } } NEB = { add_timed_idea = { idea = dsa_water_rights_lost_spirit days = 730 } }
+	WYO = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NEB = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] north_platte won without war WYO lost NEB" dsa_dsp_north_platte_settle = yes NEB = { clr_country_flag = dsa_dsp_north_platte_satisfied } WYO = { set_country_flag = dsa_dsp_north_platte_satisfied }
 }
 
 dsa_dsp_north_platte_release = {
@@ -337,6 +477,16 @@ dsa_dsp_savannah_river_settle = {
 	if = { limit = { country_exists = SCA } SCA = { if = { limit = { has_country_flag = dsa_dsp_savannah_river_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_savannah_river_press clr_country_flag = dsa_dsp_savannah_river_attacker clr_country_flag = dsa_dsp_savannah_river_asked clr_country_flag = dsa_dsp_savannah_river_no_surrender remove_state_claim = 1104 remove_state_claim = 1105 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
 }
 
+dsa_dsp_savannah_river_yield_to_GRG = {
+	if = { limit = { SCA = { owns_state = 1105 } } GRG = { transfer_state = 1105 } set_global_flag = { flag = dsa_dsp_savannah_river_moved value = 1 days = 1 } } else_if = { limit = { SCA = { owns_state = 1104 } } GRG = { transfer_state = 1104 } set_global_flag = { flag = dsa_dsp_savannah_river_moved value = 1 days = 1 } }
+	GRG = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } SCA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] savannah_river won without war GRG lost SCA" dsa_dsp_savannah_river_settle = yes SCA = { clr_country_flag = dsa_dsp_savannah_river_satisfied } GRG = { set_country_flag = dsa_dsp_savannah_river_satisfied }
+}
+
+dsa_dsp_savannah_river_yield_to_SCA = {
+	if = { limit = { GRG = { owns_state = 1104 } } SCA = { transfer_state = 1104 } set_global_flag = { flag = dsa_dsp_savannah_river_moved value = 1 days = 1 } } else_if = { limit = { GRG = { owns_state = 1105 } } SCA = { transfer_state = 1105 } set_global_flag = { flag = dsa_dsp_savannah_river_moved value = 1 days = 1 } }
+	SCA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } GRG = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] savannah_river won without war SCA lost GRG" dsa_dsp_savannah_river_settle = yes GRG = { clr_country_flag = dsa_dsp_savannah_river_satisfied } SCA = { set_country_flag = dsa_dsp_savannah_river_satisfied }
+}
+
 dsa_dsp_savannah_river_release = {
 	if = { limit = { country_exists = FED OR = { GRG = { is_in_faction_with = FED } SCA = { is_in_faction_with = FED } } NOT = { has_global_flag = dsa_dsp_savannah_river_defended } }
 		every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = GRG } NOT = { tag = SCA } }
@@ -358,6 +508,16 @@ dsa_dsp_portsmouth_yard_settle = {
 	set_global_flag = { flag = dsa_dsp_portsmouth_yard_settled value = 1 days = 730 }
 	if = { limit = { country_exists = NHA } NHA = { if = { limit = { has_country_flag = dsa_dsp_portsmouth_yard_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_portsmouth_yard_press clr_country_flag = dsa_dsp_portsmouth_yard_attacker clr_country_flag = dsa_dsp_portsmouth_yard_asked clr_country_flag = dsa_dsp_portsmouth_yard_no_surrender remove_state_claim = 1082 remove_state_claim = 1177 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
 	if = { limit = { country_exists = MNE } MNE = { if = { limit = { has_country_flag = dsa_dsp_portsmouth_yard_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_portsmouth_yard_press clr_country_flag = dsa_dsp_portsmouth_yard_attacker clr_country_flag = dsa_dsp_portsmouth_yard_asked clr_country_flag = dsa_dsp_portsmouth_yard_no_surrender remove_state_claim = 1083 remove_state_claim = 1178 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
+}
+
+dsa_dsp_portsmouth_yard_yield_to_NHA = {
+	MNE = { random_owned_state = { limit = { dockyard > 0 } remove_building = { type = dockyard level = 1 } } } NHA = { random_owned_controlled_state = { limit = { is_coastal = yes } add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } }
+	NHA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MNE = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] portsmouth_yard won without war NHA lost MNE" dsa_dsp_portsmouth_yard_settle = yes MNE = { clr_country_flag = dsa_dsp_portsmouth_yard_satisfied } NHA = { set_country_flag = dsa_dsp_portsmouth_yard_satisfied }
+}
+
+dsa_dsp_portsmouth_yard_yield_to_MNE = {
+	NHA = { random_owned_state = { limit = { dockyard > 0 } remove_building = { type = dockyard level = 1 } } } MNE = { random_owned_controlled_state = { limit = { is_coastal = yes } add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } }
+	MNE = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NHA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] portsmouth_yard won without war MNE lost NHA" dsa_dsp_portsmouth_yard_settle = yes NHA = { clr_country_flag = dsa_dsp_portsmouth_yard_satisfied } MNE = { set_country_flag = dsa_dsp_portsmouth_yard_satisfied }
 }
 
 dsa_dsp_portsmouth_yard_release = {
@@ -383,6 +543,16 @@ dsa_dsp_ohio_river_settle = {
 	if = { limit = { country_exists = IDN } IDN = { if = { limit = { has_country_flag = dsa_dsp_ohio_river_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_ohio_river_press clr_country_flag = dsa_dsp_ohio_river_attacker clr_country_flag = dsa_dsp_ohio_river_asked clr_country_flag = dsa_dsp_ohio_river_no_surrender remove_state_claim = 1106 remove_state_claim = 1107 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
 }
 
+dsa_dsp_ohio_river_yield_to_KTY = {
+	if = { limit = { IDN = { owns_state = 1107 } } KTY = { transfer_state = 1107 } set_global_flag = { flag = dsa_dsp_ohio_river_moved value = 1 days = 1 } } else_if = { limit = { IDN = { owns_state = 1106 } } KTY = { transfer_state = 1106 } set_global_flag = { flag = dsa_dsp_ohio_river_moved value = 1 days = 1 } }
+	KTY = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } IDN = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] ohio_river won without war KTY lost IDN" dsa_dsp_ohio_river_settle = yes IDN = { clr_country_flag = dsa_dsp_ohio_river_satisfied } KTY = { set_country_flag = dsa_dsp_ohio_river_satisfied }
+}
+
+dsa_dsp_ohio_river_yield_to_IDN = {
+	if = { limit = { KTY = { owns_state = 1106 } } IDN = { transfer_state = 1106 } set_global_flag = { flag = dsa_dsp_ohio_river_moved value = 1 days = 1 } } else_if = { limit = { KTY = { owns_state = 1107 } } IDN = { transfer_state = 1107 } set_global_flag = { flag = dsa_dsp_ohio_river_moved value = 1 days = 1 } }
+	IDN = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } KTY = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] ohio_river won without war IDN lost KTY" dsa_dsp_ohio_river_settle = yes KTY = { clr_country_flag = dsa_dsp_ohio_river_satisfied } IDN = { set_country_flag = dsa_dsp_ohio_river_satisfied }
+}
+
 dsa_dsp_ohio_river_release = {
 	if = { limit = { country_exists = FED OR = { KTY = { is_in_faction_with = FED } IDN = { is_in_faction_with = FED } } NOT = { has_global_flag = dsa_dsp_ohio_river_defended } }
 		every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = KTY } NOT = { tag = IDN } }
@@ -404,6 +574,16 @@ dsa_dsp_kansas_city_settle = {
 	set_global_flag = { flag = dsa_dsp_kansas_city_settled value = 1 days = 730 }
 	if = { limit = { country_exists = KNS } KNS = { if = { limit = { has_country_flag = dsa_dsp_kansas_city_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_kansas_city_press clr_country_flag = dsa_dsp_kansas_city_attacker clr_country_flag = dsa_dsp_kansas_city_asked clr_country_flag = dsa_dsp_kansas_city_no_surrender remove_state_claim = 1091 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
 	if = { limit = { country_exists = MSO } MSO = { if = { limit = { has_country_flag = dsa_dsp_kansas_city_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_kansas_city_press clr_country_flag = dsa_dsp_kansas_city_attacker clr_country_flag = dsa_dsp_kansas_city_asked clr_country_flag = dsa_dsp_kansas_city_no_surrender remove_state_claim = 1091 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
+}
+
+dsa_dsp_kansas_city_yield_to_KNS = {
+	if = { limit = { MSO = { owns_state = 1091 } } KNS = { transfer_state = 1091 } set_global_flag = { flag = dsa_dsp_kansas_city_moved value = 1 days = 1 } }
+	KNS = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MSO = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] kansas_city won without war KNS lost MSO" dsa_dsp_kansas_city_settle = yes MSO = { clr_country_flag = dsa_dsp_kansas_city_satisfied } KNS = { set_country_flag = dsa_dsp_kansas_city_satisfied }
+}
+
+dsa_dsp_kansas_city_yield_to_MSO = {
+	if = { limit = { KNS = { owns_state = 1091 } } MSO = { transfer_state = 1091 } set_global_flag = { flag = dsa_dsp_kansas_city_moved value = 1 days = 1 } }
+	MSO = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } KNS = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] kansas_city won without war MSO lost KNS" dsa_dsp_kansas_city_settle = yes KNS = { clr_country_flag = dsa_dsp_kansas_city_satisfied } MSO = { set_country_flag = dsa_dsp_kansas_city_satisfied }
 }
 
 dsa_dsp_kansas_city_release = {
@@ -429,6 +609,16 @@ dsa_dsp_truckee_settle = {
 	if = { limit = { country_exists = CAL } CAL = { if = { limit = { has_country_flag = dsa_dsp_truckee_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_truckee_press clr_country_flag = dsa_dsp_truckee_attacker clr_country_flag = dsa_dsp_truckee_asked clr_country_flag = dsa_dsp_truckee_no_surrender remove_state_claim = 379 remove_state_claim = 1109 remove_state_claim = 1126 remove_state_claim = 1127 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
 }
 
+dsa_dsp_truckee_yield_to_NEV = {
+	NEV = { add_timed_idea = { idea = dsa_water_rights_won_spirit days = 730 } } CAL = { add_timed_idea = { idea = dsa_water_rights_lost_spirit days = 730 } }
+	NEV = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } CAL = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] truckee won without war NEV lost CAL" dsa_dsp_truckee_settle = yes CAL = { clr_country_flag = dsa_dsp_truckee_satisfied } NEV = { set_country_flag = dsa_dsp_truckee_satisfied }
+}
+
+dsa_dsp_truckee_yield_to_CAL = {
+	CAL = { add_timed_idea = { idea = dsa_water_rights_won_spirit days = 730 } } NEV = { add_timed_idea = { idea = dsa_water_rights_lost_spirit days = 730 } }
+	CAL = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NEV = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] truckee won without war CAL lost NEV" dsa_dsp_truckee_settle = yes NEV = { clr_country_flag = dsa_dsp_truckee_satisfied } CAL = { set_country_flag = dsa_dsp_truckee_satisfied }
+}
+
 dsa_dsp_truckee_release = {
 	if = { limit = { country_exists = FED OR = { NEV = { is_in_faction_with = FED } CAL = { is_in_faction_with = FED } } NOT = { has_global_flag = dsa_dsp_truckee_defended } }
 		every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = NEV } NOT = { tag = CAL } }
@@ -450,6 +640,16 @@ dsa_dsp_texas_republic_settle = {
 	set_global_flag = { flag = dsa_dsp_texas_republic_settled value = 1 days = 730 }
 	if = { limit = { country_exists = TEX } TEX = { if = { limit = { has_country_flag = dsa_dsp_texas_republic_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_texas_republic_press clr_country_flag = dsa_dsp_texas_republic_attacker clr_country_flag = dsa_dsp_texas_republic_asked clr_country_flag = dsa_dsp_texas_republic_no_surrender remove_state_claim = 1099 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
 	if = { limit = { country_exists = NMX } NMX = { if = { limit = { has_country_flag = dsa_dsp_texas_republic_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_texas_republic_press clr_country_flag = dsa_dsp_texas_republic_attacker clr_country_flag = dsa_dsp_texas_republic_asked clr_country_flag = dsa_dsp_texas_republic_no_surrender remove_state_claim = 1099 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
+}
+
+dsa_dsp_texas_republic_yield_to_TEX = {
+	if = { limit = { NMX = { owns_state = 1099 } } TEX = { transfer_state = 1099 } set_global_flag = { flag = dsa_dsp_texas_republic_moved value = 1 days = 1 } }
+	TEX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NMX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] texas_republic won without war TEX lost NMX" dsa_dsp_texas_republic_settle = yes NMX = { clr_country_flag = dsa_dsp_texas_republic_satisfied } TEX = { set_country_flag = dsa_dsp_texas_republic_satisfied }
+}
+
+dsa_dsp_texas_republic_yield_to_NMX = {
+	if = { limit = { TEX = { owns_state = 1099 } } NMX = { transfer_state = 1099 } set_global_flag = { flag = dsa_dsp_texas_republic_moved value = 1 days = 1 } }
+	NMX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } TEX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] texas_republic won without war NMX lost TEX" dsa_dsp_texas_republic_settle = yes TEX = { clr_country_flag = dsa_dsp_texas_republic_satisfied } NMX = { set_country_flag = dsa_dsp_texas_republic_satisfied }
 }
 
 dsa_dsp_texas_republic_release = {
@@ -475,6 +675,16 @@ dsa_dsp_deseret_settle = {
 	if = { limit = { country_exists = NEV } NEV = { if = { limit = { has_country_flag = dsa_dsp_deseret_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_deseret_press clr_country_flag = dsa_dsp_deseret_attacker clr_country_flag = dsa_dsp_deseret_asked clr_country_flag = dsa_dsp_deseret_no_surrender remove_state_claim = 1109 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
 }
 
+dsa_dsp_deseret_yield_to_UTA = {
+	if = { limit = { NEV = { owns_state = 1109 } } UTA = { transfer_state = 1109 } set_global_flag = { flag = dsa_dsp_deseret_moved value = 1 days = 1 } }
+	UTA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NEV = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] deseret won without war UTA lost NEV" dsa_dsp_deseret_settle = yes NEV = { clr_country_flag = dsa_dsp_deseret_satisfied } UTA = { set_country_flag = dsa_dsp_deseret_satisfied }
+}
+
+dsa_dsp_deseret_yield_to_NEV = {
+	if = { limit = { UTA = { owns_state = 1109 } } NEV = { transfer_state = 1109 } set_global_flag = { flag = dsa_dsp_deseret_moved value = 1 days = 1 } }
+	NEV = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } UTA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] deseret won without war NEV lost UTA" dsa_dsp_deseret_settle = yes UTA = { clr_country_flag = dsa_dsp_deseret_satisfied } NEV = { set_country_flag = dsa_dsp_deseret_satisfied }
+}
+
 dsa_dsp_deseret_release = {
 	if = { limit = { country_exists = FED OR = { UTA = { is_in_faction_with = FED } NEV = { is_in_faction_with = FED } } NOT = { has_global_flag = dsa_dsp_deseret_defended } }
 		every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = UTA } NOT = { tag = NEV } }
@@ -496,6 +706,16 @@ dsa_dsp_west_florida_settle = {
 	set_global_flag = { flag = dsa_dsp_west_florida_settled value = 1 days = 730 }
 	if = { limit = { country_exists = ALA } ALA = { if = { limit = { has_country_flag = dsa_dsp_west_florida_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_west_florida_press clr_country_flag = dsa_dsp_west_florida_attacker clr_country_flag = dsa_dsp_west_florida_asked clr_country_flag = dsa_dsp_west_florida_no_surrender remove_state_claim = 1110 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
 	if = { limit = { country_exists = FLA } FLA = { if = { limit = { has_country_flag = dsa_dsp_west_florida_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_west_florida_press clr_country_flag = dsa_dsp_west_florida_attacker clr_country_flag = dsa_dsp_west_florida_asked clr_country_flag = dsa_dsp_west_florida_no_surrender remove_state_claim = 1110 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
+}
+
+dsa_dsp_west_florida_yield_to_ALA = {
+	if = { limit = { FLA = { owns_state = 1110 } } ALA = { transfer_state = 1110 } set_global_flag = { flag = dsa_dsp_west_florida_moved value = 1 days = 1 } }
+	ALA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } FLA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] west_florida won without war ALA lost FLA" dsa_dsp_west_florida_settle = yes FLA = { clr_country_flag = dsa_dsp_west_florida_satisfied } ALA = { set_country_flag = dsa_dsp_west_florida_satisfied }
+}
+
+dsa_dsp_west_florida_yield_to_FLA = {
+	if = { limit = { ALA = { owns_state = 1110 } } FLA = { transfer_state = 1110 } set_global_flag = { flag = dsa_dsp_west_florida_moved value = 1 days = 1 } }
+	FLA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } ALA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] west_florida won without war FLA lost ALA" dsa_dsp_west_florida_settle = yes ALA = { clr_country_flag = dsa_dsp_west_florida_satisfied } FLA = { set_country_flag = dsa_dsp_west_florida_satisfied }
 }
 
 dsa_dsp_west_florida_release = {
@@ -521,6 +741,16 @@ dsa_dsp_lower_delaware_settle = {
 	if = { limit = { country_exists = DEL } DEL = { if = { limit = { has_country_flag = dsa_dsp_lower_delaware_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_lower_delaware_press clr_country_flag = dsa_dsp_lower_delaware_attacker clr_country_flag = dsa_dsp_lower_delaware_asked clr_country_flag = dsa_dsp_lower_delaware_no_surrender remove_state_claim = 1092 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
 }
 
+dsa_dsp_lower_delaware_yield_to_PEN = {
+	if = { limit = { DEL = { owns_state = 1092 } } PEN = { transfer_state = 1092 } set_global_flag = { flag = dsa_dsp_lower_delaware_moved value = 1 days = 1 } }
+	PEN = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } DEL = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] lower_delaware won without war PEN lost DEL" dsa_dsp_lower_delaware_settle = yes DEL = { clr_country_flag = dsa_dsp_lower_delaware_satisfied } PEN = { set_country_flag = dsa_dsp_lower_delaware_satisfied }
+}
+
+dsa_dsp_lower_delaware_yield_to_DEL = {
+	if = { limit = { PEN = { owns_state = 1092 } } DEL = { transfer_state = 1092 } set_global_flag = { flag = dsa_dsp_lower_delaware_moved value = 1 days = 1 } }
+	DEL = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } PEN = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] lower_delaware won without war DEL lost PEN" dsa_dsp_lower_delaware_settle = yes PEN = { clr_country_flag = dsa_dsp_lower_delaware_satisfied } DEL = { set_country_flag = dsa_dsp_lower_delaware_satisfied }
+}
+
 dsa_dsp_lower_delaware_release = {
 	if = { limit = { country_exists = FED OR = { PEN = { is_in_faction_with = FED } DEL = { is_in_faction_with = FED } } NOT = { has_global_flag = dsa_dsp_lower_delaware_defended } }
 		every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = PEN } NOT = { tag = DEL } }
@@ -542,6 +772,16 @@ dsa_dsp_hudson_waterfront_settle = {
 	set_global_flag = { flag = dsa_dsp_hudson_waterfront_settled value = 1 days = 730 }
 	if = { limit = { country_exists = NYK } NYK = { if = { limit = { has_country_flag = dsa_dsp_hudson_waterfront_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_hudson_waterfront_press clr_country_flag = dsa_dsp_hudson_waterfront_attacker clr_country_flag = dsa_dsp_hudson_waterfront_asked clr_country_flag = dsa_dsp_hudson_waterfront_no_surrender remove_state_claim = 359 remove_state_claim = 1111 remove_state_claim = 1216 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
 	if = { limit = { country_exists = NJE } NJE = { if = { limit = { has_country_flag = dsa_dsp_hudson_waterfront_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_hudson_waterfront_press clr_country_flag = dsa_dsp_hudson_waterfront_attacker clr_country_flag = dsa_dsp_hudson_waterfront_asked clr_country_flag = dsa_dsp_hudson_waterfront_no_surrender remove_state_claim = 358 remove_state_claim = 1151 remove_state_claim = 1152 remove_state_claim = 1153 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
+}
+
+dsa_dsp_hudson_waterfront_yield_to_NYK = {
+	NJE = { random_owned_state = { limit = { dockyard > 0 } remove_building = { type = dockyard level = 1 } } } NYK = { random_owned_controlled_state = { limit = { is_coastal = yes } add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } }
+	NYK = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NJE = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] hudson_waterfront won without war NYK lost NJE" dsa_dsp_hudson_waterfront_settle = yes NJE = { clr_country_flag = dsa_dsp_hudson_waterfront_satisfied } NYK = { set_country_flag = dsa_dsp_hudson_waterfront_satisfied }
+}
+
+dsa_dsp_hudson_waterfront_yield_to_NJE = {
+	NYK = { random_owned_state = { limit = { dockyard > 0 } remove_building = { type = dockyard level = 1 } } } NJE = { random_owned_controlled_state = { limit = { is_coastal = yes } add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } }
+	NJE = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NYK = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] hudson_waterfront won without war NJE lost NYK" dsa_dsp_hudson_waterfront_settle = yes NYK = { clr_country_flag = dsa_dsp_hudson_waterfront_satisfied } NJE = { set_country_flag = dsa_dsp_hudson_waterfront_satisfied }
 }
 
 dsa_dsp_hudson_waterfront_release = {
@@ -567,6 +807,16 @@ dsa_dsp_lincoln_settle = {
 	if = { limit = { country_exists = IDA } IDA = { if = { limit = { has_country_flag = dsa_dsp_lincoln_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_lincoln_press clr_country_flag = dsa_dsp_lincoln_attacker clr_country_flag = dsa_dsp_lincoln_asked clr_country_flag = dsa_dsp_lincoln_no_surrender remove_state_claim = 1112 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
 }
 
+dsa_dsp_lincoln_yield_to_WSH = {
+	if = { limit = { IDA = { owns_state = 1112 } } WSH = { transfer_state = 1112 } set_global_flag = { flag = dsa_dsp_lincoln_moved value = 1 days = 1 } }
+	WSH = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } IDA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] lincoln won without war WSH lost IDA" dsa_dsp_lincoln_settle = yes IDA = { clr_country_flag = dsa_dsp_lincoln_satisfied } WSH = { set_country_flag = dsa_dsp_lincoln_satisfied }
+}
+
+dsa_dsp_lincoln_yield_to_IDA = {
+	if = { limit = { WSH = { owns_state = 1112 } } IDA = { transfer_state = 1112 } set_global_flag = { flag = dsa_dsp_lincoln_moved value = 1 days = 1 } }
+	IDA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WSH = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] lincoln won without war IDA lost WSH" dsa_dsp_lincoln_settle = yes WSH = { clr_country_flag = dsa_dsp_lincoln_satisfied } IDA = { set_country_flag = dsa_dsp_lincoln_satisfied }
+}
+
 dsa_dsp_lincoln_release = {
 	if = { limit = { country_exists = FED OR = { WSH = { is_in_faction_with = FED } IDA = { is_in_faction_with = FED } } NOT = { has_global_flag = dsa_dsp_lincoln_defended } }
 		every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = WSH } NOT = { tag = IDA } }
@@ -588,6 +838,16 @@ dsa_dsp_share_our_wealth_settle = {
 	set_global_flag = { flag = dsa_dsp_share_our_wealth_settled value = 1 days = 730 }
 	if = { limit = { country_exists = LOU } LOU = { if = { limit = { has_country_flag = dsa_dsp_share_our_wealth_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_share_our_wealth_press clr_country_flag = dsa_dsp_share_our_wealth_attacker clr_country_flag = dsa_dsp_share_our_wealth_asked clr_country_flag = dsa_dsp_share_our_wealth_no_surrender remove_state_claim = 1113 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
 	if = { limit = { country_exists = MSP } MSP = { if = { limit = { has_country_flag = dsa_dsp_share_our_wealth_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_share_our_wealth_press clr_country_flag = dsa_dsp_share_our_wealth_attacker clr_country_flag = dsa_dsp_share_our_wealth_asked clr_country_flag = dsa_dsp_share_our_wealth_no_surrender remove_state_claim = 1113 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
+}
+
+dsa_dsp_share_our_wealth_yield_to_LOU = {
+	if = { limit = { MSP = { owns_state = 1113 } } LOU = { transfer_state = 1113 } set_global_flag = { flag = dsa_dsp_share_our_wealth_moved value = 1 days = 1 } }
+	LOU = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MSP = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] share_our_wealth won without war LOU lost MSP" dsa_dsp_share_our_wealth_settle = yes MSP = { clr_country_flag = dsa_dsp_share_our_wealth_satisfied } LOU = { set_country_flag = dsa_dsp_share_our_wealth_satisfied }
+}
+
+dsa_dsp_share_our_wealth_yield_to_MSP = {
+	if = { limit = { LOU = { owns_state = 1113 } } MSP = { transfer_state = 1113 } set_global_flag = { flag = dsa_dsp_share_our_wealth_moved value = 1 days = 1 } }
+	MSP = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } LOU = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] share_our_wealth won without war MSP lost LOU" dsa_dsp_share_our_wealth_settle = yes LOU = { clr_country_flag = dsa_dsp_share_our_wealth_satisfied } MSP = { set_country_flag = dsa_dsp_share_our_wealth_satisfied }
 }
 
 dsa_dsp_share_our_wealth_release = {
@@ -613,6 +873,16 @@ dsa_dsp_bootheel_settle = {
 	if = { limit = { country_exists = MSO } MSO = { if = { limit = { has_country_flag = dsa_dsp_bootheel_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_bootheel_press clr_country_flag = dsa_dsp_bootheel_attacker clr_country_flag = dsa_dsp_bootheel_asked clr_country_flag = dsa_dsp_bootheel_no_surrender remove_state_claim = 1095 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
 }
 
+dsa_dsp_bootheel_yield_to_ARK = {
+	if = { limit = { MSO = { owns_state = 1095 } } ARK = { transfer_state = 1095 } set_global_flag = { flag = dsa_dsp_bootheel_moved value = 1 days = 1 } }
+	ARK = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MSO = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] bootheel won without war ARK lost MSO" dsa_dsp_bootheel_settle = yes MSO = { clr_country_flag = dsa_dsp_bootheel_satisfied } ARK = { set_country_flag = dsa_dsp_bootheel_satisfied }
+}
+
+dsa_dsp_bootheel_yield_to_MSO = {
+	if = { limit = { ARK = { owns_state = 1095 } } MSO = { transfer_state = 1095 } set_global_flag = { flag = dsa_dsp_bootheel_moved value = 1 days = 1 } }
+	MSO = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } ARK = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] bootheel won without war MSO lost ARK" dsa_dsp_bootheel_settle = yes ARK = { clr_country_flag = dsa_dsp_bootheel_satisfied } MSO = { set_country_flag = dsa_dsp_bootheel_satisfied }
+}
+
 dsa_dsp_bootheel_release = {
 	if = { limit = { country_exists = FED OR = { ARK = { is_in_faction_with = FED } MSO = { is_in_faction_with = FED } } NOT = { has_global_flag = dsa_dsp_bootheel_defended } }
 		every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = ARK } NOT = { tag = MSO } }
@@ -634,6 +904,16 @@ dsa_dsp_clark_county_settle = {
 	set_global_flag = { flag = dsa_dsp_clark_county_settled value = 1 days = 730 }
 	if = { limit = { country_exists = ORE } ORE = { if = { limit = { has_country_flag = dsa_dsp_clark_county_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_clark_county_press clr_country_flag = dsa_dsp_clark_county_attacker clr_country_flag = dsa_dsp_clark_county_asked clr_country_flag = dsa_dsp_clark_county_no_surrender remove_state_claim = 1114 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
 	if = { limit = { country_exists = WSH } WSH = { if = { limit = { has_country_flag = dsa_dsp_clark_county_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_clark_county_press clr_country_flag = dsa_dsp_clark_county_attacker clr_country_flag = dsa_dsp_clark_county_asked clr_country_flag = dsa_dsp_clark_county_no_surrender remove_state_claim = 1114 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
+}
+
+dsa_dsp_clark_county_yield_to_ORE = {
+	if = { limit = { WSH = { owns_state = 1114 } } ORE = { transfer_state = 1114 } set_global_flag = { flag = dsa_dsp_clark_county_moved value = 1 days = 1 } }
+	ORE = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WSH = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] clark_county won without war ORE lost WSH" dsa_dsp_clark_county_settle = yes WSH = { clr_country_flag = dsa_dsp_clark_county_satisfied } ORE = { set_country_flag = dsa_dsp_clark_county_satisfied }
+}
+
+dsa_dsp_clark_county_yield_to_WSH = {
+	if = { limit = { ORE = { owns_state = 1114 } } WSH = { transfer_state = 1114 } set_global_flag = { flag = dsa_dsp_clark_county_moved value = 1 days = 1 } }
+	WSH = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } ORE = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] clark_county won without war WSH lost ORE" dsa_dsp_clark_county_settle = yes ORE = { clr_country_flag = dsa_dsp_clark_county_satisfied } WSH = { set_country_flag = dsa_dsp_clark_county_satisfied }
 }
 
 dsa_dsp_clark_county_release = {
@@ -659,6 +939,16 @@ dsa_dsp_quabbin_settle = {
 	if = { limit = { country_exists = MAS } MAS = { if = { limit = { has_country_flag = dsa_dsp_quabbin_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_quabbin_press clr_country_flag = dsa_dsp_quabbin_attacker clr_country_flag = dsa_dsp_quabbin_asked clr_country_flag = dsa_dsp_quabbin_no_surrender remove_state_claim = 1086 remove_state_claim = 1179 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
 }
 
+dsa_dsp_quabbin_yield_to_CNT = {
+	CNT = { add_timed_idea = { idea = dsa_water_rights_won_spirit days = 730 } } MAS = { add_timed_idea = { idea = dsa_water_rights_lost_spirit days = 730 } }
+	CNT = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MAS = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] quabbin won without war CNT lost MAS" dsa_dsp_quabbin_settle = yes MAS = { clr_country_flag = dsa_dsp_quabbin_satisfied } CNT = { set_country_flag = dsa_dsp_quabbin_satisfied }
+}
+
+dsa_dsp_quabbin_yield_to_MAS = {
+	MAS = { add_timed_idea = { idea = dsa_water_rights_won_spirit days = 730 } } CNT = { add_timed_idea = { idea = dsa_water_rights_lost_spirit days = 730 } }
+	MAS = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } CNT = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] quabbin won without war MAS lost CNT" dsa_dsp_quabbin_settle = yes CNT = { clr_country_flag = dsa_dsp_quabbin_satisfied } MAS = { set_country_flag = dsa_dsp_quabbin_satisfied }
+}
+
 dsa_dsp_quabbin_release = {
 	if = { limit = { country_exists = FED OR = { CNT = { is_in_faction_with = FED } MAS = { is_in_faction_with = FED } } NOT = { has_global_flag = dsa_dsp_quabbin_defended } }
 		every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = CNT } NOT = { tag = MAS } }
@@ -680,6 +970,16 @@ dsa_dsp_upriver_dams_settle = {
 	set_global_flag = { flag = dsa_dsp_upriver_dams_settled value = 1 days = 730 }
 	if = { limit = { country_exists = MAS } MAS = { if = { limit = { has_country_flag = dsa_dsp_upriver_dams_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_upriver_dams_press clr_country_flag = dsa_dsp_upriver_dams_attacker clr_country_flag = dsa_dsp_upriver_dams_asked clr_country_flag = dsa_dsp_upriver_dams_no_surrender remove_state_claim = 1084 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
 	if = { limit = { country_exists = VMT } VMT = { if = { limit = { has_country_flag = dsa_dsp_upriver_dams_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_upriver_dams_press clr_country_flag = dsa_dsp_upriver_dams_attacker clr_country_flag = dsa_dsp_upriver_dams_asked clr_country_flag = dsa_dsp_upriver_dams_no_surrender remove_state_claim = 357 remove_state_claim = 1175 remove_state_claim = 1176 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
+}
+
+dsa_dsp_upriver_dams_yield_to_MAS = {
+	MAS = { add_timed_idea = { idea = dsa_water_rights_won_spirit days = 730 } } VMT = { add_timed_idea = { idea = dsa_water_rights_lost_spirit days = 730 } }
+	MAS = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } VMT = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] upriver_dams won without war MAS lost VMT" dsa_dsp_upriver_dams_settle = yes VMT = { clr_country_flag = dsa_dsp_upriver_dams_satisfied } MAS = { set_country_flag = dsa_dsp_upriver_dams_satisfied }
+}
+
+dsa_dsp_upriver_dams_yield_to_VMT = {
+	VMT = { add_timed_idea = { idea = dsa_water_rights_won_spirit days = 730 } } MAS = { add_timed_idea = { idea = dsa_water_rights_lost_spirit days = 730 } }
+	VMT = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MAS = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] upriver_dams won without war VMT lost MAS" dsa_dsp_upriver_dams_settle = yes MAS = { clr_country_flag = dsa_dsp_upriver_dams_satisfied } VMT = { set_country_flag = dsa_dsp_upriver_dams_satisfied }
 }
 
 dsa_dsp_upriver_dams_release = {
@@ -705,6 +1005,16 @@ dsa_dsp_fall_river_settle = {
 	if = { limit = { country_exists = MAS } MAS = { if = { limit = { has_country_flag = dsa_dsp_fall_river_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_fall_river_press clr_country_flag = dsa_dsp_fall_river_attacker clr_country_flag = dsa_dsp_fall_river_asked clr_country_flag = dsa_dsp_fall_river_no_surrender remove_state_claim = 1085 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
 }
 
+dsa_dsp_fall_river_yield_to_RIS = {
+	MAS = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } RIS = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+	RIS = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MAS = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] fall_river won without war RIS lost MAS" dsa_dsp_fall_river_settle = yes MAS = { clr_country_flag = dsa_dsp_fall_river_satisfied } RIS = { set_country_flag = dsa_dsp_fall_river_satisfied }
+}
+
+dsa_dsp_fall_river_yield_to_MAS = {
+	RIS = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } MAS = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+	MAS = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } RIS = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] fall_river won without war MAS lost RIS" dsa_dsp_fall_river_settle = yes RIS = { clr_country_flag = dsa_dsp_fall_river_satisfied } MAS = { set_country_flag = dsa_dsp_fall_river_satisfied }
+}
+
 dsa_dsp_fall_river_release = {
 	if = { limit = { country_exists = FED OR = { RIS = { is_in_faction_with = FED } MAS = { is_in_faction_with = FED } } NOT = { has_global_flag = dsa_dsp_fall_river_defended } }
 		every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = RIS } NOT = { tag = MAS } }
@@ -726,6 +1036,16 @@ dsa_dsp_line_of_1764_settle = {
 	set_global_flag = { flag = dsa_dsp_line_of_1764_settled value = 1 days = 730 }
 	if = { limit = { country_exists = SCA } SCA = { if = { limit = { has_country_flag = dsa_dsp_line_of_1764_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_line_of_1764_press clr_country_flag = dsa_dsp_line_of_1764_attacker clr_country_flag = dsa_dsp_line_of_1764_asked clr_country_flag = dsa_dsp_line_of_1764_no_surrender remove_state_claim = 1195 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
 	if = { limit = { country_exists = NCA } NCA = { if = { limit = { has_country_flag = dsa_dsp_line_of_1764_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_line_of_1764_press clr_country_flag = dsa_dsp_line_of_1764_attacker clr_country_flag = dsa_dsp_line_of_1764_asked clr_country_flag = dsa_dsp_line_of_1764_no_surrender remove_state_claim = 1195 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
+}
+
+dsa_dsp_line_of_1764_yield_to_SCA = {
+	if = { limit = { NCA = { owns_state = 1195 } } SCA = { transfer_state = 1195 } set_global_flag = { flag = dsa_dsp_line_of_1764_moved value = 1 days = 1 } }
+	SCA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NCA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] line_of_1764 won without war SCA lost NCA" dsa_dsp_line_of_1764_settle = yes NCA = { clr_country_flag = dsa_dsp_line_of_1764_satisfied } SCA = { set_country_flag = dsa_dsp_line_of_1764_satisfied }
+}
+
+dsa_dsp_line_of_1764_yield_to_NCA = {
+	if = { limit = { SCA = { owns_state = 1195 } } NCA = { transfer_state = 1195 } set_global_flag = { flag = dsa_dsp_line_of_1764_moved value = 1 days = 1 } }
+	NCA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } SCA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] line_of_1764 won without war NCA lost SCA" dsa_dsp_line_of_1764_settle = yes SCA = { clr_country_flag = dsa_dsp_line_of_1764_satisfied } NCA = { set_country_flag = dsa_dsp_line_of_1764_satisfied }
 }
 
 dsa_dsp_line_of_1764_release = {
@@ -751,6 +1071,16 @@ dsa_dsp_slick_rock_settle = {
 	if = { limit = { country_exists = TEN } TEN = { if = { limit = { has_country_flag = dsa_dsp_slick_rock_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_slick_rock_press clr_country_flag = dsa_dsp_slick_rock_attacker clr_country_flag = dsa_dsp_slick_rock_asked clr_country_flag = dsa_dsp_slick_rock_no_surrender remove_state_claim = 1194 remove_state_claim = 1165 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
 }
 
+dsa_dsp_slick_rock_yield_to_NCA = {
+	if = { limit = { TEN = { owns_state = 1165 } } NCA = { transfer_state = 1165 } set_global_flag = { flag = dsa_dsp_slick_rock_moved value = 1 days = 1 } } else_if = { limit = { TEN = { owns_state = 1194 } } NCA = { transfer_state = 1194 } set_global_flag = { flag = dsa_dsp_slick_rock_moved value = 1 days = 1 } }
+	NCA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } TEN = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] slick_rock won without war NCA lost TEN" dsa_dsp_slick_rock_settle = yes TEN = { clr_country_flag = dsa_dsp_slick_rock_satisfied } NCA = { set_country_flag = dsa_dsp_slick_rock_satisfied }
+}
+
+dsa_dsp_slick_rock_yield_to_TEN = {
+	if = { limit = { NCA = { owns_state = 1194 } } TEN = { transfer_state = 1194 } set_global_flag = { flag = dsa_dsp_slick_rock_moved value = 1 days = 1 } } else_if = { limit = { NCA = { owns_state = 1165 } } TEN = { transfer_state = 1165 } set_global_flag = { flag = dsa_dsp_slick_rock_moved value = 1 days = 1 } }
+	TEN = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NCA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] slick_rock won without war TEN lost NCA" dsa_dsp_slick_rock_settle = yes NCA = { clr_country_flag = dsa_dsp_slick_rock_satisfied } TEN = { set_country_flag = dsa_dsp_slick_rock_satisfied }
+}
+
 dsa_dsp_slick_rock_release = {
 	if = { limit = { country_exists = FED OR = { NCA = { is_in_faction_with = FED } TEN = { is_in_faction_with = FED } } NOT = { has_global_flag = dsa_dsp_slick_rock_defended } }
 		every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = NCA } NOT = { tag = TEN } }
@@ -772,6 +1102,16 @@ dsa_dsp_upper_missouri_settle = {
 	set_global_flag = { flag = dsa_dsp_upper_missouri_settled value = 1 days = 730 }
 	if = { limit = { country_exists = MTA } MTA = { if = { limit = { has_country_flag = dsa_dsp_upper_missouri_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_upper_missouri_press clr_country_flag = dsa_dsp_upper_missouri_attacker clr_country_flag = dsa_dsp_upper_missouri_asked clr_country_flag = dsa_dsp_upper_missouri_no_surrender remove_state_claim = 389 remove_state_claim = 1210 remove_state_claim = 1211 remove_state_claim = 1212 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
 	if = { limit = { country_exists = NDK } NDK = { if = { limit = { has_country_flag = dsa_dsp_upper_missouri_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_upper_missouri_press clr_country_flag = dsa_dsp_upper_missouri_attacker clr_country_flag = dsa_dsp_upper_missouri_asked clr_country_flag = dsa_dsp_upper_missouri_no_surrender remove_state_claim = 388 remove_state_claim = 1204 remove_state_claim = 1205 remove_state_claim = 1206 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
+}
+
+dsa_dsp_upper_missouri_yield_to_MTA = {
+	MTA = { add_timed_idea = { idea = dsa_water_rights_won_spirit days = 730 } } NDK = { add_timed_idea = { idea = dsa_water_rights_lost_spirit days = 730 } }
+	MTA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NDK = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] upper_missouri won without war MTA lost NDK" dsa_dsp_upper_missouri_settle = yes NDK = { clr_country_flag = dsa_dsp_upper_missouri_satisfied } MTA = { set_country_flag = dsa_dsp_upper_missouri_satisfied }
+}
+
+dsa_dsp_upper_missouri_yield_to_NDK = {
+	NDK = { add_timed_idea = { idea = dsa_water_rights_won_spirit days = 730 } } MTA = { add_timed_idea = { idea = dsa_water_rights_lost_spirit days = 730 } }
+	NDK = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MTA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] upper_missouri won without war NDK lost MTA" dsa_dsp_upper_missouri_settle = yes MTA = { clr_country_flag = dsa_dsp_upper_missouri_satisfied } NDK = { set_country_flag = dsa_dsp_upper_missouri_satisfied }
 }
 
 dsa_dsp_upper_missouri_release = {
@@ -797,6 +1137,16 @@ dsa_dsp_black_hills_line_settle = {
 	if = { limit = { country_exists = WYO } WYO = { if = { limit = { has_country_flag = dsa_dsp_black_hills_line_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_black_hills_line_press clr_country_flag = dsa_dsp_black_hills_line_attacker clr_country_flag = dsa_dsp_black_hills_line_asked clr_country_flag = dsa_dsp_black_hills_line_no_surrender remove_state_claim = 1202 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
 }
 
+dsa_dsp_black_hills_line_yield_to_SDK = {
+	if = { limit = { WYO = { owns_state = 1202 } } SDK = { transfer_state = 1202 } set_global_flag = { flag = dsa_dsp_black_hills_line_moved value = 1 days = 1 } }
+	SDK = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WYO = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] black_hills_line won without war SDK lost WYO" dsa_dsp_black_hills_line_settle = yes WYO = { clr_country_flag = dsa_dsp_black_hills_line_satisfied } SDK = { set_country_flag = dsa_dsp_black_hills_line_satisfied }
+}
+
+dsa_dsp_black_hills_line_yield_to_WYO = {
+	if = { limit = { SDK = { owns_state = 1202 } } WYO = { transfer_state = 1202 } set_global_flag = { flag = dsa_dsp_black_hills_line_moved value = 1 days = 1 } }
+	WYO = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } SDK = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] black_hills_line won without war WYO lost SDK" dsa_dsp_black_hills_line_settle = yes SDK = { clr_country_flag = dsa_dsp_black_hills_line_satisfied } WYO = { set_country_flag = dsa_dsp_black_hills_line_satisfied }
+}
+
 dsa_dsp_black_hills_line_release = {
 	if = { limit = { country_exists = FED OR = { SDK = { is_in_faction_with = FED } WYO = { is_in_faction_with = FED } } NOT = { has_global_flag = dsa_dsp_black_hills_line_defended } }
 		every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = SDK } NOT = { tag = WYO } }
@@ -818,6 +1168,16 @@ dsa_dsp_honey_war_settle = {
 	set_global_flag = { flag = dsa_dsp_honey_war_settled value = 1 days = 730 }
 	if = { limit = { country_exists = IOW } IOW = { if = { limit = { has_country_flag = dsa_dsp_honey_war_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_honey_war_press clr_country_flag = dsa_dsp_honey_war_attacker clr_country_flag = dsa_dsp_honey_war_asked clr_country_flag = dsa_dsp_honey_war_no_surrender remove_state_claim = 373 remove_state_claim = 1091 remove_state_claim = 1094 remove_state_claim = 1095 remove_state_claim = 1142 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
 	if = { limit = { country_exists = MSO } MSO = { if = { limit = { has_country_flag = dsa_dsp_honey_war_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_honey_war_press clr_country_flag = dsa_dsp_honey_war_attacker clr_country_flag = dsa_dsp_honey_war_asked clr_country_flag = dsa_dsp_honey_war_no_surrender remove_state_claim = 392 remove_state_claim = 1192 remove_state_claim = 1193 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
+}
+
+dsa_dsp_honey_war_yield_to_IOW = {
+	MSO = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } IOW = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+	IOW = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MSO = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] honey_war won without war IOW lost MSO" dsa_dsp_honey_war_settle = yes MSO = { clr_country_flag = dsa_dsp_honey_war_satisfied } IOW = { set_country_flag = dsa_dsp_honey_war_satisfied }
+}
+
+dsa_dsp_honey_war_yield_to_MSO = {
+	IOW = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } MSO = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+	MSO = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } IOW = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] honey_war won without war MSO lost IOW" dsa_dsp_honey_war_settle = yes IOW = { clr_country_flag = dsa_dsp_honey_war_satisfied } MSO = { set_country_flag = dsa_dsp_honey_war_satisfied }
 }
 
 dsa_dsp_honey_war_release = {
@@ -843,6 +1203,16 @@ dsa_dsp_carter_lake_settle = {
 	if = { limit = { country_exists = NEB } NEB = { if = { limit = { has_country_flag = dsa_dsp_carter_lake_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_carter_lake_press clr_country_flag = dsa_dsp_carter_lake_attacker clr_country_flag = dsa_dsp_carter_lake_asked clr_country_flag = dsa_dsp_carter_lake_no_surrender remove_state_claim = 392 remove_state_claim = 1192 remove_state_claim = 1193 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
 }
 
+dsa_dsp_carter_lake_yield_to_IOW = {
+	NEB = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } IOW = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+	IOW = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } NEB = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] carter_lake won without war IOW lost NEB" dsa_dsp_carter_lake_settle = yes NEB = { clr_country_flag = dsa_dsp_carter_lake_satisfied } IOW = { set_country_flag = dsa_dsp_carter_lake_satisfied }
+}
+
+dsa_dsp_carter_lake_yield_to_NEB = {
+	IOW = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } NEB = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+	NEB = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } IOW = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] carter_lake won without war NEB lost IOW" dsa_dsp_carter_lake_settle = yes IOW = { clr_country_flag = dsa_dsp_carter_lake_satisfied } NEB = { set_country_flag = dsa_dsp_carter_lake_satisfied }
+}
+
 dsa_dsp_carter_lake_release = {
 	if = { limit = { country_exists = FED OR = { IOW = { is_in_faction_with = FED } NEB = { is_in_faction_with = FED } } NOT = { has_global_flag = dsa_dsp_carter_lake_defended } }
 		every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = IOW } NOT = { tag = NEB } }
@@ -864,6 +1234,16 @@ dsa_dsp_twin_ports_settle = {
 	set_global_flag = { flag = dsa_dsp_twin_ports_settled value = 1 days = 730 }
 	if = { limit = { country_exists = MIN } MIN = { if = { limit = { has_country_flag = dsa_dsp_twin_ports_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_twin_ports_press clr_country_flag = dsa_dsp_twin_ports_attacker clr_country_flag = dsa_dsp_twin_ports_asked clr_country_flag = dsa_dsp_twin_ports_no_surrender remove_state_claim = 394 remove_state_claim = 1186 remove_state_claim = 1187 remove_state_claim = 1188 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
 	if = { limit = { country_exists = WSC } WSC = { if = { limit = { has_country_flag = dsa_dsp_twin_ports_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_twin_ports_press clr_country_flag = dsa_dsp_twin_ports_attacker clr_country_flag = dsa_dsp_twin_ports_asked clr_country_flag = dsa_dsp_twin_ports_no_surrender remove_state_claim = 391 remove_state_claim = 1189 remove_state_claim = 1190 remove_state_claim = 1191 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
+}
+
+dsa_dsp_twin_ports_yield_to_MIN = {
+	WSC = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } MIN = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+	MIN = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WSC = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] twin_ports won without war MIN lost WSC" dsa_dsp_twin_ports_settle = yes WSC = { clr_country_flag = dsa_dsp_twin_ports_satisfied } MIN = { set_country_flag = dsa_dsp_twin_ports_satisfied }
+}
+
+dsa_dsp_twin_ports_yield_to_WSC = {
+	MIN = { random_owned_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } } } WSC = { capital_scope = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+	WSC = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } MIN = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] twin_ports won without war WSC lost MIN" dsa_dsp_twin_ports_settle = yes MIN = { clr_country_flag = dsa_dsp_twin_ports_satisfied } WSC = { set_country_flag = dsa_dsp_twin_ports_satisfied }
 }
 
 dsa_dsp_twin_ports_release = {
@@ -889,6 +1269,16 @@ dsa_dsp_chicago_gates_settle = {
 	if = { limit = { country_exists = ILL } ILL = { if = { limit = { has_country_flag = dsa_dsp_chicago_gates_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_chicago_gates_press clr_country_flag = dsa_dsp_chicago_gates_attacker clr_country_flag = dsa_dsp_chicago_gates_asked clr_country_flag = dsa_dsp_chicago_gates_no_surrender remove_state_claim = 394 remove_state_claim = 1186 remove_state_claim = 1187 remove_state_claim = 1188 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
 }
 
+dsa_dsp_chicago_gates_yield_to_WSC = {
+	WSC = { add_timed_idea = { idea = dsa_water_rights_won_spirit days = 730 } } ILL = { add_timed_idea = { idea = dsa_water_rights_lost_spirit days = 730 } }
+	WSC = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } ILL = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] chicago_gates won without war WSC lost ILL" dsa_dsp_chicago_gates_settle = yes ILL = { clr_country_flag = dsa_dsp_chicago_gates_satisfied } WSC = { set_country_flag = dsa_dsp_chicago_gates_satisfied }
+}
+
+dsa_dsp_chicago_gates_yield_to_ILL = {
+	ILL = { add_timed_idea = { idea = dsa_water_rights_won_spirit days = 730 } } WSC = { add_timed_idea = { idea = dsa_water_rights_lost_spirit days = 730 } }
+	ILL = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } WSC = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] chicago_gates won without war ILL lost WSC" dsa_dsp_chicago_gates_settle = yes WSC = { clr_country_flag = dsa_dsp_chicago_gates_satisfied } ILL = { set_country_flag = dsa_dsp_chicago_gates_satisfied }
+}
+
 dsa_dsp_chicago_gates_release = {
 	if = { limit = { country_exists = FED OR = { WSC = { is_in_faction_with = FED } ILL = { is_in_faction_with = FED } } NOT = { has_global_flag = dsa_dsp_chicago_gates_defended } }
 		every_country = { limit = { OR = { tag = FED is_in_faction_with = FED } NOT = { tag = WSC } NOT = { tag = ILL } }
@@ -910,6 +1300,16 @@ dsa_dsp_state_line_police_settle = {
 	set_global_flag = { flag = dsa_dsp_state_line_police_settled value = 1 days = 730 }
 	if = { limit = { country_exists = ORE } ORE = { if = { limit = { has_country_flag = dsa_dsp_state_line_police_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_state_line_police_press clr_country_flag = dsa_dsp_state_line_police_attacker clr_country_flag = dsa_dsp_state_line_police_asked clr_country_flag = dsa_dsp_state_line_police_no_surrender remove_state_claim = 1174 remove_state_claim = 1132 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
 	if = { limit = { country_exists = CAL } CAL = { if = { limit = { has_country_flag = dsa_dsp_state_line_police_press } subtract_from_variable = { var = dsa_claims_pressed value = 1 } clamp_variable = { var = dsa_claims_pressed min = 0 } } clr_country_flag = dsa_dsp_state_line_police_press clr_country_flag = dsa_dsp_state_line_police_attacker clr_country_flag = dsa_dsp_state_line_police_asked clr_country_flag = dsa_dsp_state_line_police_no_surrender remove_state_claim = 1132 remove_state_claim = 1174 if = { limit = { has_idea = dsa_border_standoff_spirit } remove_ideas = dsa_border_standoff_spirit } } }
+}
+
+dsa_dsp_state_line_police_yield_to_ORE = {
+	if = { limit = { CAL = { owns_state = 1174 } } ORE = { transfer_state = 1174 } set_global_flag = { flag = dsa_dsp_state_line_police_moved value = 1 days = 1 } } else_if = { limit = { CAL = { owns_state = 1132 } } ORE = { transfer_state = 1132 } set_global_flag = { flag = dsa_dsp_state_line_police_moved value = 1 days = 1 } }
+	ORE = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } CAL = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] state_line_police won without war ORE lost CAL" dsa_dsp_state_line_police_settle = yes CAL = { clr_country_flag = dsa_dsp_state_line_police_satisfied } ORE = { set_country_flag = dsa_dsp_state_line_police_satisfied }
+}
+
+dsa_dsp_state_line_police_yield_to_CAL = {
+	if = { limit = { ORE = { owns_state = 1132 } } CAL = { transfer_state = 1132 } set_global_flag = { flag = dsa_dsp_state_line_police_moved value = 1 days = 1 } } else_if = { limit = { ORE = { owns_state = 1174 } } CAL = { transfer_state = 1174 } set_global_flag = { flag = dsa_dsp_state_line_police_moved value = 1 days = 1 } }
+	CAL = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } } ORE = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } }  log = "DSA-LOG [GetDateText] state_line_police won without war CAL lost ORE" dsa_dsp_state_line_police_settle = yes ORE = { clr_country_flag = dsa_dsp_state_line_police_satisfied } CAL = { set_country_flag = dsa_dsp_state_line_police_satisfied }
 }
 
 dsa_dsp_state_line_police_release = {

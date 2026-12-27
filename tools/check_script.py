@@ -387,12 +387,16 @@ def main() -> None:
     arrivals = set(re.findall(r"\b(\w+)_arrives\s*=\s*yes", everything))
     w.set_flags["country"] |= set(re.findall(r"set_country_flag\s*=\s*(?:\{\s*flag\s*=\s*)?([\w.@]+)", everything))
     w.set_flags["global"] |= set(re.findall(r"set_global_flag\s*=\s*(?:\{\s*flag\s*=\s*)?([\w.@]+)", everything))
+    if re.search(r"= *\{\{", everything):   # a Python format string that was not one: the game stops reading the file there
+        errors["doubled opening braces in the script"] += 1
+    # flag@ROOT and flag@FROM are one family: the country behind the @ is read when the script runs.
+    families = {x.split("@")[0] for x in w.set_flags["country"] if "@" in x}
     # A dispute that can never come to war shares its script with the others, war flags included.
     with open(DATA / "foreign.toml", "rb") as fh:
         peaceful = [d for d, v in tomllib.load(fh)["disputes"].items() if v.get("war") is False]
     for kind, flags in w.read_flags.items():
         for name, where in sorted(flags.items()):
-            if name not in w.set_flags[kind] and name.startswith("dsa_") and not any(f"_{d}_" in name for d in peaceful):
+            if name not in w.set_flags[kind] and not ("@" in name and name.split("@")[0] in families) and name.startswith("dsa_") and not any(f"_{d}_" in name for d in peaceful):
                 errors[f"{where}: reads {kind} flag {name}, which nothing sets"] += 1
     for e in sorted(w.fired - set(events_defined)):
         if e.startswith("dsa_"):

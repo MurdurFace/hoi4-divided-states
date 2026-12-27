@@ -891,10 +891,18 @@ class Content:
         charters.build(self)
         import federation
         federation.build(self)
+        import danger
+        danger.build(self)
+        import leagues
+        leagues.build(self)
+        import peace
+        peace.build(self)
         import federation_split
         federation_split.build(self)
         import proclaim
         proclaim.build(self)
+        import conquest
+        conquest.build(self)
         import politics
         politics.build(self)
         import strikes
@@ -936,6 +944,8 @@ class Content:
         washington.build(self)
         import federation_roads
         federation_roads.build(self)      # after washington.py, whose Member States it copies for Columbus
+        import claims
+        claims.build(self)
         import installations
         installations.build(self)
         self.build_focus_trees()

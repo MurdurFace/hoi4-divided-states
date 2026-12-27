@@ -1,6 +1,6 @@
-"""Build the brass gauge and render it. Runs in Blender (tools/make_gauge.py).
+"""Build the brass gauge, or the bars that go with it, and render them. Runs in Blender (tools/make_gauge.py, tools/make_bars.py).
 
-Arguments: the work folder, pixels per unit, samples, "body" or the needle's readings with commas, and optionally a .blend file.
+Arguments: the work folder, pixels per unit, samples, "body", "bars" or the needle's readings with commas, and optionally a .blend file.
 The dial's radius is one unit and its pin is at the origin; the camera looks straight down, so the game can turn a value into
 a needle picture without any perspective."""
 import math
@@ -13,6 +13,9 @@ from mathutils import Vector
 ARGS = sys.argv[sys.argv.index("--") + 1:]
 WORK, SCALE, SAMPLES, WHAT = Path(ARGS[0]), int(ARGS[1]), int(ARGS[2]), ARGS[3]
 WIDTH, TOP, FOOT = 2.48, 1.24, -.30             # what the camera sees, in units
+# The bars: a dial laid out flat. One unit is 40 pixels of the panel, the scale runs from -1.25 to 1.25.
+BAR_VIEW, BAR_HALF = (2.8, .5), (1.34, .215)
+BAR_COLOURS = {"democratic": "2F62C4", "neutrality": "66665F", "fascism": "A85A20", "communism": "B0241C"}
 BANDS = [(0, 40, "8E3B2C"), (40, 80, "C08A2E"), (80, 100, "4E7A46")]
 
 
@@ -120,6 +123,42 @@ def needle(value: float, steel, brass) -> None:
         plate("pin", [arc(radius, 0, 360, 64)[:-1]], z, .012, .014, mat)
 
 
+def oblong(w: float, h: float, r: float) -> list[tuple[float, float]]:
+    return [(sx * (w - r) + r * math.cos(math.radians(turn + a)), sy * (h - r) + r * math.sin(math.radians(turn + a)))
+            for sx, sy, turn in ((1, 1, 0), (-1, 1, 90), (-1, -1, 180), (1, -1, 270)) for a in range(0, 91, 9)]
+
+
+def strip(x0: float, x1: float, y0: float, y1: float, z: float, mat) -> None:
+    plate("strip", [[(x0, y0), (x1, y0), (x1, y1), (x0, y1)]], z, .001, 0, mat)
+
+
+def along_bar(value: float) -> float:
+    return -1.25 + value / 40
+
+
+def bars(brass, face, ink, steel) -> None:
+    """The empty bar, a full one in each colour, the needle at 50 and the mark at 50. tools/make_bars.py puts the readings together."""
+    w, h = BAR_HALF
+    plate("face", [oblong(w - .01, h - .01, .05)], 0, .004, 0, face)
+    plate("bezel", [oblong(w, h, .06), oblong(w - .035, h - .035, .035)], .05, .035, .016, brass)
+    for v in range(0, 101, 5):
+        strip(along_bar(v) - .007, along_bar(v) + .007, .06 if v % 25 == 0 else .095 if v % 10 == 0 else .125, .17, .010, ink)
+    strip(-1.28, 1.28, -.012, -.002, .010, ink)
+    render("bar_empty.png")
+    for name, code in BAR_COLOURS.items():
+        strip(-1.28, 1.28, -.165, -.02, .006, material("band", code, 0, .55, .15))
+        render(f"bar_{name}.png")
+        bpy.data.objects.remove(bpy.context.scene.collection.objects[-1])
+    for o in list(bpy.context.scene.collection.objects):
+        if o.type == "CURVE":
+            bpy.data.objects.remove(o)
+    plate("needle", [[(-.026, -.17), (.026, -.17), (.010, .17), (-.010, .17)]], .10, .008, .006, steel)
+    render("bar_needle.png")
+    bpy.data.objects.remove(bpy.context.scene.collection.objects[-1])
+    strip(-.022, .022, -.165, .17, .013, material("mark", "8E2B20", 0, .5))
+    render("bar_mark.png")
+
+
 def lamp(at_, energy: float, size: float, tint) -> None:
     light = bpy.data.lights.new("lamp", "AREA")
     light.energy, light.size, light.color = energy, size, tint
@@ -136,7 +175,8 @@ def render(name: str) -> None:
 def main() -> None:
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
-    bpy.data.fonts.load(str(WORK / "gauge.ttf")).name = "gauge"
+    if WHAT != "bars":
+        bpy.data.fonts.load(str(WORK / "gauge.ttf")).name = "gauge"
     brass = material("brass", "C2A468", 1, .33, .6, "4B3A22")
     trim = material("trim", "DCC48C", 1, .2, .2, "5A4628")
     face = material("face", "F0E2B8", 0, .55, .28, "B0925A")
@@ -171,16 +211,20 @@ def main() -> None:
 
     lens = bpy.data.cameras.new("camera")
     scene.camera = link("camera", lens)
-    lens.type, lens.ortho_scale = "ORTHO", WIDTH
-    scene.camera.location = 0, (TOP + FOOT) / 2, 6
+    view = BAR_VIEW if WHAT == "bars" else (WIDTH, TOP - FOOT)
+    lens.type, lens.ortho_scale = "ORTHO", view[0]
+    scene.camera.location = 0, 0 if WHAT == "bars" else (TOP + FOOT) / 2, 6
     scene.render.engine = "CYCLES"
     scene.cycles.samples, scene.cycles.use_denoising = SAMPLES, True
     scene.render.film_transparent = True
-    scene.render.resolution_x, scene.render.resolution_y = round(WIDTH * SCALE), round((TOP - FOOT) * SCALE)
+    scene.render.resolution_x, scene.render.resolution_y = round(view[0] * SCALE), round(view[1] * SCALE)
     scene.render.image_settings.color_mode = "RGBA"
     scene.render.threads_mode, scene.render.threads = "FIXED", 6            # leave room for a game that is running
     scene.view_settings.view_transform = "AgX"
     scene.view_settings.look = "AgX - Medium High Contrast"
+    if WHAT == "bars":
+        bars(brass, face, ink, steel)
+        return
     if WHAT == "body":
         if len(ARGS) > 4:
             needle(34, steel, trim)

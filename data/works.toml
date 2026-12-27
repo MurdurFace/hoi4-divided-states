@@ -10,6 +10,27 @@ settle = [60, 120, 200]   # political power to settle one, two, or three and mor
 light_days = 365
 heavy_days = 1095
 
+# A country without a military factory cannot make a rifle. Once, and only while it has none, it may take a plant over.
+[seize]
+name = "Commandeer a Plant"
+cost = 35
+days = 60
+stability = -0.03
+rifles = 500
+ai = "base = 60 modifier = { factor = 0.2 has_stability < 0.35 }"
+american = "The defense law of 1916 let the President take over any plant that refused a war order. The state now claims that power for itself. One factory will turn out rifles, whatever its owners say, and other owners are watching."
+federal = "The defense law of 1916 lets the President take over any plant that refuses a war order, and Congress never repealed it. One factory will turn out rifles for the Army, whatever its owners say, and other owners are watching."
+canadian = "The War Measures Act of 1914 let Ottawa take control of any property the war needed. The country is not at war, and the power is used all the same. One factory will turn out rifles, whatever its owners say, and other owners are watching."
+
+# Six states had no civilian factory in any region, so they could build nothing. Each starts with one, in the region named.
+[start]
+NEV = 379     # Reno and Carson City
+NHA = 1083    # Manchester's mills
+VMT = 1084    # Springfield's machine tools
+IDA = 387     # Boise
+MTA = 1205    # the works at Great Falls
+WYO = 1201    # Casper's refineries
+
 [ways.wage]
 name = "Pay the Going Wage"
 desc = "Half the men in the relief line have built something before. There is a site, a set of plans and a payroll. It is dear, and the men will be able to say what they were paid."
@@ -67,5 +88,68 @@ settle = "Pay the men and the families, and close it down."
 deny = "The buildings speak for themselves."
 
 [category]
-name = "Put the Unemployed to Work"
-desc = "A country with hardly any industry can't wait for industry to build it more. There are plenty of people who want work and plenty that needs building. What they are paid is for us to decide.\n\nOpen to countries with fewer than §Y{enough}§! civilian factories. One site at a time."
+name = "On Our Own Feet"
+desc = "What a new country needs first. Gold rows still need something from us; green rows are done."
+close = "Put the List Away"
+close_desc = "The country can stand by itself. This panel closes for good. Everything it points to stays where it is, in the other panels and in the focus tree."
+
+# The rows of the panel, in order. `done` is a trigger. `states` rows are for the American states only. The first of `next` whose
+# trigger holds is shown while the row is open. {enough} is from [settings].
+[[row]]
+name = "Work"
+now = "Civilian factories: [?num_of_civilian_factories|0]."
+done = "num_of_civilian_factories > 4"
+done_text = "Enough to build on."
+next = [
+  ["has_country_flag = dsa_works_under_way", "A site is being built."],
+  ["num_of_civilian_factories < 2", "One is always kept for consumer goods, so we need two to build anything. Pay for a site below."],
+  ["", "With fewer than {enough}, we can still pay for a site below."],
+]
+
+[[row]]
+name = "Arms"
+now = "Military factories: [?num_of_military_factories|0]."
+done = "num_of_military_factories > 0"
+done_text = "We can make our own rifles."
+next = [
+  ["has_country_flag = dsa_works_seizing", "The plant is being refitted."],
+  ["NOT = { has_country_flag = dsa_works_seized }", "Without one we cannot make a rifle. Commandeer a plant below."],
+  ["dsa_is_state_nation = yes", "Without one we cannot make a rifle. Build one, or take the focus A State Arsenal."],
+  ["", "Without one we cannot make a rifle. Build one."],
+]
+
+[[row]]
+name = "The Guard"
+states = true
+now = "Divisions: [?num_divisions|0]. Rifles in store: [?num_equipment@infantry_equipment|0]."
+done = "num_divisions > 3"
+done_text = "Enough to hold a line."
+next = [
+  ["dsa_fi_holds_any = yes", "Call out the militia in the Militia panel, or reopen a post in Federal Installations."],
+  ["", "Train a division, or call out the militia in the Militia panel."],
+]
+
+[[row]]
+name = "Friends"
+states = true
+without = ["FED", "HAW"]
+now = ""
+done = "OR = { is_in_faction = yes is_subject = yes has_completed_focus = dsa_armed_neutrality }"
+done_text = "We have chosen where we stand."
+next = [
+  ["has_rule = can_create_factions", "We may found a league: use Create Faction on our own political screen."],
+  ["dsa_is_bloc_leader = yes", "We stand alone. Our neighbors expect us to lead: take the focus Convene the Regional Conference."],
+  ["dsa_has_home_bloc = yes", "We stand alone. Ask for a seat with the focus Send Delegates to the Conference, or found a league in the Leagues panel."],
+  ["", "We stand alone. Found a league in the Leagues panel."],
+]
+
+[[row]]
+name = "The Old Union"
+states = true
+without = ["FED"]
+now = ""
+done = """OR = { has_country_flag = dsa_recognises_washington has_country_flag = dsa_rejects_washington has_country_flag = dsa_recognises_columbus has_country_flag = dsa_columbus_restoration NOT = { country_exists = FED } }"""
+done_text = "We have given our answer."
+next = [
+  ["", "Washington still asks to be recognized. Answer in the Restoring the Union panel, or refuse with the focus Reject Federal Authority."],
+]

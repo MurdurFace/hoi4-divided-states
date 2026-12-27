@@ -41,7 +41,7 @@ def build(c) -> None:
            # The greyed out Create Faction button asked for a national spirit that no state can have. The line is the same for
            # every country in the world, so it has to be true for Germany as well.
            ' DIPLOMACY_CREATE_FACTION_NOT_RULE: "We cannot create a faction without a focus or national spirit that allows it. '
-           'In America, the leading state of each region founds its league with the focus §YConvene the Regional Conference§!."\n'
+           'In America, any state can get leave with the decision §YFound a League of Our Own§!."\n'
            # Two base game headlines that do not ask whether the United States exists. Who pays the gunboats differs from game to
            # game (dsa_pacific.30 to .32), so the text leaves it open.
            ' news.334.d: "Two gunboats came under Japanese fire on the Yangzi today, while the war between [JAP.GetNameDef] and '
