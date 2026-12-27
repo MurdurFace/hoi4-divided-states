@@ -294,6 +294,17 @@ Built as in [design/federation_directions.md](design/federation_directions.md):
 A revived Confederacy is a different thing. [lore.md](lore.md) allows a Southern bloc to try it under the portrayal rules; it is not
 part of this.
 
+**1.7, from the first multiplayer match** (agreed on 26 December 2026; the notes are in
+[multiplayer_notes_1_6_1.md](multiplayer_notes_1_6_1.md)). 1.6.2 is merged first, except for the short focuses, which do not need it.
+
+- **Short focuses:** a 70-day focus that gives only a little takes 35 days (`tools/small_focuses.py`). Number 10.
+- **Conquered land:** any state can win over a region it conquered, and conquered land gives more manpower as compliance
+  rises. Number 27.
+- **Clearer panels:** each says what raises its number, what comes next and what it costs. Numbers 3, 6, 12, 14, 18, 20 and 22.
+- **Player-led peace conferences:** see below. Number 23.
+
+Left until after 1.7: border skirmishes, the all-volunteer army, a Union founded at Philadelphia, and the missing military staff.
+
 **1.7, new breakaways** ([design/breakaways_1_7.md](design/breakaways_1_7.md)). Superior and Franklin have no basis in the 1930s,
 so each sleeps until its state gives it a reason. Lincoln and Chicago, asked for in the 1920s, start awake and weak. A player
 who loses a region to one of the four may go with it. A member that entered a federation by consent may ask to leave if it is
@@ -304,6 +315,18 @@ as the forts and arsenals missing from the installations list.
 
 **Not planned:** Mexico as a full rebuild, navigable Great Lakes, and a ship-by-ship fleet list. The wartime removal of
 Japanese Americans needs its own careful review before anyone writes it.
+
+**Player-led peace conferences** (asked for on 26 December 2026, during the first multiplayer match; planned
+for 1.7). Where players win a war, the players divide the spoils and their AI allies ask for nothing against them. Written by us
+from the game's own peace files, not copied from the Workshop mod Player-Led Peace Conferences, which that match used.
+
+- First the fault it must rest on: a state that surrenders to AI winners alone stays occupied for good
+  ([multiplayer_notes_1_6_1.md](multiplayer_notes_1_6_1.md), number 16).
+- Cover the wars that mod leaves out: a player who loses to AI countries alone gets a real settlement.
+- Wars among AI countries keep our own rules.
+- Decided on 26 December 2026: it is always on, with no game rule to switch it off; it covers the whole world, not only North America;
+  and players' demands cost 1% of the normal price, as in that mod.
+- To test: with and without that mod loaded, one player and several, on the winning and on the losing side.
 
 ## The shared-tree standard
 

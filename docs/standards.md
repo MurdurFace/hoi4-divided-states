@@ -91,7 +91,8 @@ controls more than a quarter of the lower 48 by 1940 in most runs. Washington ha
 - **Shared tree:** 60 to 80 focuses, used by every state without a unique tree, with state-specific branches
   unlocked by what the state has.
 - **Unique tree:** 80 to 120 focuses, with about half reachable in one playthrough.
-- **Lengths:** 70 days standard; 35 days for quick political steps; 105 days only for major projects.
+- **Lengths:** 70 days standard; 35 days for quick political steps and for any focus whose whole reward is small
+  (`tools/small_focuses.py` lists those still at 70 and says what counts as small); 105 days only for major projects.
 - **The first 10 focuses** must answer the state's starting crisis, and be reachable by mid-1937.
 
 ### Branches

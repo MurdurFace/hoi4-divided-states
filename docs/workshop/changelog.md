@@ -18,6 +18,7 @@ Not tested in a game yet.
 - A federation now chooses what it is for. Rejoin the Union on terms you write and keep playing your country. Lead a new Union with
   its own constitution, and face the old ones. Or stay a separate nation, sign treaties with your neighbors and found a
   confederation. Based on an idea from Luigi IV von Limingly. Thank you!
+- 440 focuses that give only a little now take 35 days, down from 70.
 
 ## 1.6.1 - where will you play?
 
