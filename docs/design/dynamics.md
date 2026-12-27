@@ -184,6 +184,11 @@ Oregon against Washington.
 | Texarkana and the Missouri Bootheel | ARK | **Design** [ARK] |
 | Clark County, Washington | ORE | **Design** [ORE] |
 
+**Woken in 1936 (from 1.7).** Eight states had no claim on anyone, so twelve more disputes sleep until an event between February and
+June 1936 wakes them (`spark` in `data/disputes.toml`, sources in [quarrels_1936.md](../research/quarrels_1936.md)). A hidden event rolls
+the chance on the day, so each game wakes a different set. The state can press at once and for free, offer a compact, or let the matter
+rest for good. From then on it is an ordinary dispute.
+
 ### 3.5 Shared Guard divisions
 
 Multi-state divisions are the most immediate prizes: each is a ready-made alliance and a ready-made quarrel
@@ -555,9 +560,8 @@ human player is in it on either side (a player makes peace through the game's ow
   territory, never a capital, and then make peace.
 
 When a war ends either way, everyone on the other side and their blocs make peace with every state they fight outside
-a dispute, so states that joined later cannot keep it going. A state that capitulates in such a war gets a white
-peace with every state it was fighting, as in a dispute war, unless a human player is fighting it, who gets the
-game's peace conference; so no AI state annexes another outside the disputes. Where a white peace cannot end it,
+a dispute, so states that joined later cannot keep it going. A state that capitulates goes to the game's own peace
+conference, whoever is fighting (from 1.7, section 12.8). Where a white peace cannot end a war,
 because another country leads one side (a state in the Axis or the Allies), a limited peace conference with nothing
 to share takes the loser out of the war alone. In the third 0.9 run Michigan joined the Axis through its German
 patron, and Washington, the Compact and most of Michigan's neighbours stayed at war with it from November 1939 into
@@ -584,8 +588,7 @@ can leave or expel it. After 60 days of war the attacker is offered an armistice
 holds the stake it fights for takes it (from 0.7, section 12.7), otherwise the side nearer surrender loses the dispute,
 or both drop their claims. A side a quarter of the way to surrender can concede the dispute; a refusal holds for 60 days. A compact closes a dispute for three years (five froze the map through 1939); a dispute won or lost reopens after two, when the loser's
 spirit wears off, and only the loser may press it (from 0.10, section 12.7). Ending a dispute war makes peace between both sides' blocs, allies against allies included. A capitulation in a
-dispute war (a one-state nation goes from little surrender progress to collapse when its capital falls) ends it as a
-lost dispute through `on_capitulation_immediate`, before a peace conference can annex. The winner and
+dispute war goes to the game's own peace conference, and the dispute closes behind it (from 1.7, section 12.8). The winner and
 loser get timed spirits for two years. AI
 weights follow `strength_ratio`, and an ai_strategy file has each party antagonise the other while pressing and try
 to conquer it while at war. Parker Dam starts pressed by Arizona. The Toledo, Upper Peninsula and Kansas City splits
@@ -867,7 +870,7 @@ restorations raises Ohio's legitimacy to 80, enough for a first convention.
   each side has won once stays open to the last loser. Foreign disputes follow the same rule. A grade C claim
   that wins is closed for good, as only its claimant can press it. **Watch:** two to four of
   the nine to eleven dispute wars in each 0.10 run grew from such a repeat, so wars may become fewer.
-- **Overrun** (B2, after the fifth 0.9 run): when an AI state capitulates to an AI state in a war between states, a
+- **Overrun** (B2, after the fifth 0.9 run; removed in 1.7, section 12.8): when an AI state capitulates to an AI state in a war between states, a
   dispute war or any other, the winner annexes it if the war ended in an overrun: the winner holds the loser's capital
   and more than half its regions, and the loser has no more than `annex_max_states` (3) regions. It is measured at
   capitulation, before the peace hands occupied regions back, and costs the winner `annex_stability_cost` (0.05)
@@ -907,3 +910,19 @@ restorations raises Ohio's legitimacy to 80, enough for a first convention.
   within days, which barred every Compact member from admission, so none entered by 1945. A state at war can now be
   admitted when each of its enemies is at war with Washington or allied to a country that is. Any other war would vanish
   with the state, so a state in one waits, as does a party to a dispute war or a state that has capitulated.
+
+### 12.8 Surrenders belong to the game (1.7)
+
+Decided by the user on 27 December 2026: a small neighbor annexed by an aggressive one is a realistic outcome, and the mod should not
+fight the game's own rules to prevent it.
+
+- **Removed:** the peace made in `on_capitulation_immediate`, the hidden event an hour later that gave the land back, the overrun rule and
+  the ceded region. They caused two bugs in which a state stayed occupied for good: New York in the first multiplayer match, and Ohio in
+  run 1.7e, where the weekly check closed the dispute in the hour between the two steps. A state that surrenders goes to the game's peace
+  conference, in dispute wars, other wars between states and foreign disputes alike.
+- **Kept:** the armistice after 60 days, the offer to concede before a surrender, the peace after 180 days of stalemate and the
+  limit of two years, all between states that have not surrendered. Where one of those settlements ends a war with a state that has surrendered
+  (an ally of the loser, say), a peace conference is held between the two alone, because a white peace would leave it occupied.
+  The wars that decide which Union is the Union still end in annexation (section 5 and `tools/federation_roads.py`).
+- **Next:** protection that is quick to find (fear of a stronger neighbor that claims land or justifies a war, and leagues that answer in
+  days), and ways to appease a stronger neighbor built from the game's own pacts, resource rights and subjects.

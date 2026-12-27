@@ -24,7 +24,7 @@ import datetime
 import tomllib
 
 from common import DATA, ROOT
-from disputes import KINDS, LOST, PRIZES, STANDOFF, WATER_LOST, WATER_WON, WON, add_decision_logs
+from disputes import KINDS, LOST, PEACE_WITH_PREV, PRIZES, STANDOFF, WATER_LOST, WATER_WON, WON, add_decision_logs
 
 # Agendas (tools/agendas.py) for the state side, as in tools/disputes.py.
 BOLD = ("modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } "
@@ -215,7 +215,7 @@ def build(c) -> None:
         compact = (f" AND = {{ has_global_flag = {flag(did, 'defended')} OR = {{ tag = FED is_in_faction_with = FED }} }}" if fed else "")
         return foe(did, f"every_country = {{ limit = {{ OR = {{ tag = PREV is_in_faction_with = PREV has_guaranteed = PREV }} }} "
                         f"every_country = {{ limit = {{ has_war_with = PREV OR = {{ tag = {S} is_in_faction_with = {S} has_guaranteed = {S}{compact} }} }} "
-                        f"white_peace = {{ tag = PREV }} }} }}")
+                        f"{PEACE_WITH_PREV} }} }}")
 
     def spoils(did: str, winner: str) -> str:
         d, days = disputes[did], s["outcome_days"]
@@ -344,7 +344,7 @@ def build(c) -> None:
     for did, d in disputes.items():
         S = d["state"]
         i = index[did]
-        # Run from the state's scope; a foreign party's own capitulation is caught by on_capitulation_immediate.
+        # Run from the state's scope. A surrender goes to the game's own peace conference, and this closes the dispute after it.
         weekly.append(
             f"\tif = {{ limit = {{ tag = {S} has_global_flag = {flag(did, 'war')} }} "
             f"if = {{ limit = {{ NOT = {{ {any_foe(did, f'has_war_with = {S}')} }} }} {log(f'{did} war ended outside the dispute')} {flag(did, 'settle')} = yes }} "
@@ -352,7 +352,7 @@ def build(c) -> None:
             f"if = {{ limit = {{ NOT = {{ has_global_flag = {flag(did, 'truce_wait')} }} }} "
             f"set_global_flag = {{ flag = {flag(did, 'truce_wait')} value = 1 days = 14 }} "
             f"every_country = {{ limit = {{ has_country_flag = {flag(did, 'attacker')} }} country_event = {{ id = {ns}.{i * 10 + 4} }} }} }} "
-            f"every_country = {{ limit = {{ OR = {{ tag = {S} {is_foe(did)} }} surrender_progress > {s['sue_progress']} "
+            f"every_country = {{ limit = {{ OR = {{ tag = {S} {is_foe(did)} }} has_capitulated = no surrender_progress > {s['sue_progress']} "
             f"NOT = {{ has_country_flag = {flag(did, 'no_surrender')} }} NOT = {{ has_country_flag = {flag(did, 'asked')} }} }} "
             f"set_country_flag = {{ flag = {flag(did, 'asked')} value = 1 days = 14 }} country_event = {{ id = {ns}.{i * 10 + 5} }} }} }} }}")
         # The state is gone (annexed in some other war): the dispute closes.
@@ -364,22 +364,6 @@ def build(c) -> None:
     c.check_script(text, "tools/foreign.py effects")
 
     # ------------------------------------------------------- on_actions ----
-    # Peace in the hook, the land back an hour later: see tools/disputes.py.
-    surrender = f"{p}_fx_surrender"
-    capitulate, fallen = [], []
-    for did, d in disputes.items():
-        S = d["state"]
-        if not can_war(did):
-            continue
-        # Only a capitulation in this war: a Mexico that collapses in its civil war has not lost the Chamizal.
-        when = (f"has_global_flag = {flag(did, 'war')} OR = {{ AND = {{ tag = {S} {any_foe(did, f'has_war_with = {S}')} }} "
-                f"AND = {{ {is_foe(did)} has_war_with = {S} }} }}")
-        capitulate.append(f"\t\t\tif = {{ limit = {{ {when} }} {log(f'{did} capitulated [ROOT.GetTag]')} "
-                          f"{end_war(did)} set_country_flag = {flag(did, 'fell')} country_event = {{ id = {surrender}.1 hours = 1 }} }}")
-        fallen.append(f"\t\tif = {{ limit = {{ has_country_flag = {flag(did, 'fell')} }} clr_country_flag = {flag(did, 'fell')} "
-                      "every_owned_state = { limit = { NOT = { is_controlled_by = ROOT } controller = { NOT = { has_war_with = ROOT } } } "
-                      "set_state_controller_to = ROOT } "
-                      + act(did, win(did, "F", war=True), win(did, "S", war=True)) + " }")
     startup = []
     for tag, table in data.get("opinion", {}).items():
         for t, v in table.items():
@@ -399,18 +383,11 @@ def build(c) -> None:
            + f"\n\t\t\tif = {{ limit = {{ country_exists = MEX }} MEX = {{ country_event = {{ id = {mx}.9 days = 1 }} "
            f"country_event = {{ id = {mx}.1 days = {days_from_start(s['calles_rising'])} }} "
            f"country_event = {{ id = {mx}.10 days = {days_from_start(s['oil_strike'])} }} }} }}\n\t\t}}\n\t}}\n"
-           "\ton_capitulation_immediate = {\n\t\teffect = {\n" + "\n".join(capitulate) + "\n\t\t}\n\t}\n"
            f"\ton_weekly = {{\n\t\teffect = {{\n"
            f"\t\t\tif = {{ limit = {{ OR = {{ {' '.join(f'tag = {t}' for t in states_)} {' '.join(f'original_tag = {t}' for t in holder_tags)} }} }} "
            f"{p}_foreign_weekly = yes }}\n"
            f"\t\t\tif = {{ limit = {{ tag = MEX }} {p}_mexico_weekly = yes }}\n\t\t}}\n\t}}\n"
            "}\n")
-    c.check_script("\n".join(capitulate), "tools/foreign.py capitulation")
-    text = "\n".join(["# Generated by tools/foreign.py. Do not edit.", f"add_namespace = {surrender}", "",
-                      "country_event = {", f"\tid = {surrender}.1", "\thidden = yes", "\tis_triggered_only = yes", "\timmediate = {",
-                      *fallen, "\t}", "}", ""])
-    c.known_events.add(f"{surrender}.1")
-    c.emit(f"events/{surrender}.txt", text)
     c.check_script(text, "tools/foreign.py surrender event")
 
     c.emit(f"common/opinion_modifiers/{p}_foreign.txt",

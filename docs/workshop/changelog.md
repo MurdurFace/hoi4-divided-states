@@ -19,6 +19,8 @@ Not tested in a game yet.
   its own constitution, and face the old ones. Or stay a separate nation, sign treaties with your neighbors and found a
   confederation. Based on an idea from Luigi IV von Limingly. Thank you!
 - 440 focuses that give only a little now take 35 days, down from 70.
+- A state that surrenders now goes to the game's own peace conference and can be annexed. Before, the mod ended the war itself and gave most of the land back. The offers to settle before it comes to that are unchanged.
+- Twelve new disputes, so that every state in the lower 48 has at least one. They sleep until something in the first half of 1936 stirs them up, such as the March floods or the Los Angeles police at the Oregon border. Not all of them wake in every game.
 - Washington's Federal Legitimacy panel has a gauge. It shows what each month brings and what to do next, and pointing at it lists what raises and lowers legitimacy.
 - The Movements panel shows your six strongest movements as bars, with a mark where each makes its demand. Point at one to see what moves it. Court and Crack Down are now buttons on each row.
 - Henry Stimson has a proper portrait as leader of Washington.

@@ -89,6 +89,8 @@ def build(c) -> None:
     if path.exists():
         with open(path, "rb") as fh:
             for d in tomllib.load(fh)["disputes"].values():
+                if "spark" in d:   # asleep until 1936 wakes it, and perhaps never; tools/disputes.py antagonises once it is pressed
+                    continue
                 x, y = d["parties"]
                 rivals.setdefault(x, set()).add(y)
                 rivals.setdefault(y, set()).add(x)

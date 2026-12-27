@@ -46,7 +46,7 @@ The plan is in [docs/roadmap.md](docs/roadmap.md), and what each release added i
   jobs and contracts in return.
 - **Inherited federal installations**: twenty-nine navy yards, arsenals, posts, depots and air fields that a state can
   reopen for an upkeep, lay up, or strip for good.
-- **Disputes and wars**: nineteen real quarrels between states, nine old claims and fifteen disputes with Mexico and
+- **Disputes and wars**: twenty-seven real quarrels between states, thirteen old claims and fifteen disputes with Mexico and
   Canada, each pressed up a ladder from claim to standoff to war. Wars between states are limited: they settle the
   dispute, and only a small state that is overrun is annexed. The rules are in
   [docs/design/dynamics.md](docs/design/dynamics.md).

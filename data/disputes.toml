@@ -20,6 +20,9 @@
 #   since    year the quarrel dates from (optional; only where a dossier gives it)
 #   start_pressed  optional: the party already pressing its claim on 1 January 1936
 #   desc     one or two sentences, in our own words, for the decision and events
+#   spark    optional: the dispute sleeps until an event of 1936 wakes it. `to` the party that gets the event, `from` the
+#            earliest day (it comes within three weeks), `chance` in percent (100 if absent), `title`, `desc`, and `press`,
+#            the words on the button that claims. The event also offers to bargain, or to let it go for good
 #
 # Facts and citations: docs/design/dynamics.md section 3.4.
 
@@ -50,11 +53,6 @@ war_limit_days = 730          # a backstop: after this long the war ends on the 
 settle_regions = 2            # at the backstop, each side keeps at most this many enemy states it holds next to its own
 compact_days = 1095           # a dispute settled by compact stays closed this long (five years froze the map in 1939)
 
-# Overrun (docs/design/dynamics.md section 12.2). An AI state that capitulates to an AI state is annexed when the war
-# ended in an overrun: the winner holds its capital and more than half its regions, and it has no more than
-# annex_max_states regions. The winner loses annex_stability_cost stability for it.
-annex_max_states = 3
-annex_stability_cost = 0.05
 
 # A Union Compact member's dispute war (section 12.3): the other members stand aside, and Washington chooses.
 armistice_cost = 50           # political power for Washington to demand an armistice of the attacker
@@ -341,3 +339,202 @@ stake = 1114                     # Lower Columbia
 grade = "C"
 sources = ["ORE"]
 desc = "Vancouver sits across the river from Portland and lives off it. Salem has never thought a river a good reason to divide one city's hinterland."
+
+# -------------------------------------------------------------------- woken in 1936 ----
+# Old quarrels that something in the first half of 1936 wakes (`spark` above). The background of each is in
+# docs/research/quarrels_1936.md; the sparks are ours, except the March floods and the Los Angeles police at the state line.
+
+[disputes.quabbin]
+name = "The Quabbin Waters"
+parties = ["CNT", "MAS"]
+kind = "water"
+grade = "B"
+sources = ["NWE"]
+since = 1931
+desc = "Boston is damming the Swift River to fill its taps, and the water would otherwise reach the Connecticut. Hartford sued. In 1931 the Supreme Court let the work go on, and left Connecticut free to come back if it could show harm."
+[disputes.quabbin.spark]
+to = "CNT"
+from = "1936.3.21"
+title = "Record Flood Swamps Hartford"
+desc = "HARTFORD. The Connecticut River crested at 37.6 feet, the highest ever measured here, and put much of the city under water. State engineers said Boston's half-built dam on the Swift River could have been used to hold some of it back. Massachusetts, they said, takes the river in dry years and sends it down in wet ones."
+press = "Boston does not own the river."
+
+[disputes.upriver_dams]
+name = "The Upriver Dams"
+parties = ["MAS", "VMT"]
+kind = "water"
+grade = "B"
+sources = ["NWE"]
+since = 1936
+desc = "The March floods of 1936 came down the Connecticut from the northern hills. Springfield wants reservoirs built up there to stop the next one, on farms that belong to Vermont."
+[disputes.upriver_dams.spark]
+to = "MAS"
+from = "1936.4.6"
+chance = 60
+title = "Springfield Asks for Dams in Vermont"
+desc = "The mayors of the river towns petition the State. The March flood, they write, began as snow in the northern hills and was in their streets two days later. No wall at Springfield will stop another. They ask the State to have reservoirs built on the upper river, where the valleys are in Vermont, and to obtain the land by whatever means it can."
+press = "Tell Montpelier we need those valleys."
+
+[disputes.fall_river]
+name = "The Line of 1862"
+parties = ["RIS", "MAS"]
+by = "RIS"
+kind = "territory"
+grade = "C"
+sources = ["NWE"]
+since = 1862
+desc = "A Supreme Court decree redrew the border in 1862. Massachusetts got the south end of Fall River with its mills, and Rhode Island got Pawtucket. Providence has not forgotten which was worth more."
+[disputes.fall_river.spark]
+to = "RIS"
+from = "1936.2.20"
+title = "South End of Fall River Petitions Providence"
+desc = "Householders of the south end of Fall River write to the State House. Their mills are shut, and Boston has sent no relief since the New Year. Their grandfathers paid taxes to Rhode Island until 1862, when the border was moved over their heads. They ask to be taken back, with the mills and what is still in them."
+press = "They were ours before 1862."
+
+[disputes.line_of_1764]
+name = "The Line of 1764"
+parties = ["SCA", "NCA"]
+by = "SCA"
+kind = "territory"
+stake = 1195                     # Charlotte and the Mill Country
+grade = "C"
+sources = ["SCA", "NCA"]
+since = 1764
+desc = "The surveyors of 1764 ran the line too far south and gave North Carolina more than 600 square miles. The two states called it even in 1813. Columbia has begun to say that they did not."
+[disputes.line_of_1764.spark]
+to = "SCA"
+from = "1936.4.20"
+chance = 70
+title = "Border Mill Towns Ask for a New Survey"
+desc = "The merchants of Rock Hill and Fort Mill petition the State. Charlotte's banks have called in their loans, and Charlotte's police turn back mill hands who cross the line for work. They enclose the survey of 1764, which left more than 600 square miles on the wrong side. They ask that the line be run again, and correctly."
+press = "Send surveyors to the old line."
+
+[disputes.slick_rock]
+name = "The Smokies Line"
+parties = ["NCA", "TEN"]
+kind = "territory"
+stake = { NCA = 1194, TEN = 1165 } # The Mountains, and East Tennessee
+grade = "B"
+sources = ["NCA", "TEN"]
+since = 1914
+desc = "North Carolina and Tennessee took their mountain border to the Supreme Court, which ruled in 1914 on the basins of the Tellico and Slick Rock Creek. Since then they have bought the high Smokies together for a park, and have not agreed whose wardens police it."
+[disputes.slick_rock.spark]
+to = "NCA"
+from = "1936.5.10"
+chance = 70
+title = "Rangers Held at Newfound Gap"
+desc = "From the Guard post at Bryson City. Four of our wardens were stopped at Newfound Gap at 2:30 p.m. by armed men, who said they were deputies of Tennessee and that the whole park was in their charge. The wardens were disarmed and sent back on foot. No shots fired. Strength at the gap about twenty, with two trucks."
+press = "The ridge is ours. Take it back."
+
+[disputes.upper_missouri]
+name = "The Upper Missouri"
+parties = ["MTA", "NDK"]
+kind = "water"
+grade = "B"
+sources = ["MTA", "NDK"]
+desc = "The Missouri leaves Montana for North Dakota with most of the water either state will see in a dry year. Washington is too weak to divide it, so whoever builds first decides how much goes on downstream."
+[disputes.upper_missouri.spark]
+to = "MTA"
+from = "1936.4.12"
+title = "Bismarck Objects to Survey at Fort Peck"
+desc = "Our agent at Bismarck reports: The government here has learned that our engineers are surveying a dam site on the Missouri near Fort Peck. After the drought and the coldest winter on its books it will not hear of losing water. A note is being drafted that calls the river common property. I am told informally that farmers have offered to pull up the survey stakes."
+press = "The river rises here. We will use it."
+
+[disputes.black_hills_line]
+name = "The Black Hills Line"
+parties = ["SDK", "WYO"]
+by = "SDK"
+kind = "territory"
+stake = 1202                     # Absaroka
+grade = "C"
+sources = ["SDK", "WYO"]
+since = 1935
+desc = "The state line cuts the Black Hills in two. In 1935 men in Sheridan began to talk of a new state, Absaroka, that would take in both sides. Pierre would sooner have both sides itself."
+[disputes.black_hills_line.spark]
+to = "SDK"
+from = "1936.5.4"
+title = "Wyoming Stockmen Ask Pierre for Help"
+desc = "Ranchers from the country between Sheridan and Sundance petition the State. They lost much of their stock in February, and Cheyenne has answered none of their letters. They sell their cattle and buy their feed in the Black Hills. If Cheyenne has no use for the north, they write, they would as soon belong to the state that does."
+press = "The Hills are one country."
+
+[disputes.honey_war]
+name = "The Honey War Line"
+parties = ["IOW", "MSO"]
+by = "IOW"
+kind = "territory"
+grade = "C"
+sources = ["IOW", "MSO"]
+since = 1839
+desc = "In 1839 Iowa and Missouri called out their militias over a strip of border and some bee trees. The Supreme Court drew the line in 1849. The farmers on either side still tell the story as if their own side had won."
+[disputes.honey_war.spark]
+to = "IOW"
+from = "1936.6.8"
+chance = 70
+title = "Farm Pickets Fired On at Missouri Line"
+desc = "KEOSAUQUA. Missouri deputies fired over the heads of farm pickets on the state line last night and hauled away six truckloads of their hogs, the sheriff of Van Buren County said. The pickets had closed the road to hold up prices. The deputies said they were in Missouri. The farmers said the line runs farther south, and has since 1839."
+press = "We want the hogs back, and the line."
+
+[disputes.carter_lake]
+name = "The Shifting Missouri"
+parties = ["IOW", "NEB"]
+kind = "territory"
+grade = "B"
+sources = ["IOW", "NEB"]
+since = 1890
+desc = "The Missouri is the border, and the Missouri moves. One jump of the river left the Iowa town of Carter Lake on the Omaha side. Nebraska sued in 1890 and the Supreme Court left the town to Iowa. Other bends have never been settled."
+[disputes.carter_lake.spark]
+to = "NEB"
+from = "1936.3.28"
+chance = 70
+title = "Missouri Cuts New Channel Below Omaha"
+desc = "OMAHA. The Missouri broke through a neck of land south of the city as the ice went out this week, and left some 3,000 acres of Iowa farmland on the Nebraska shore. The county assessor went out this morning to list the property. He met an Iowa sheriff there on the same errand. Both men declined to leave."
+press = "Land on our bank is our land."
+
+[disputes.twin_ports]
+name = "The Twin Ports"
+parties = ["MIN", "WSC"]
+kind = "prize"
+grade = "B"
+sources = ["MIN", "WSC"]
+since = 1920
+desc = "Duluth and Superior share one harbor, and the ore of the Iron Range leaves through it. The Supreme Court drew the state line down the channel in 1920, straight through some of Duluth's docks."
+[disputes.twin_ports.spark]
+to = "MIN"
+from = "1936.4.27"
+chance = 60
+title = "Wisconsin Levies Toll on Duluth Ore Docks"
+desc = "DULUTH. Wisconsin officers boarded the first ore boat of the season today and collected a toll on every ton, on the ground that the end of the dock lies in Wisconsin. The harbor master confirmed that the line of 1920 crosses the pier. The mining companies said they would pay under protest and send the bill to St. Paul."
+press = "It is our ore and our dock."
+
+[disputes.chicago_gates]
+name = "The Chicago Gates"
+parties = ["WSC", "ILL"]
+kind = "water"
+grade = "B"
+sources = ["WSC", "ILL"]
+since = 1930
+desc = "Chicago sends Lake Michigan down its canal to carry off its sewage, and the lake falls. Wisconsin sued. In 1930 the Supreme Court ordered the flow cut in steps by the end of 1938, and Washington is too weak to enforce the last of them."
+[disputes.chicago_gates.spark]
+to = "WSC"
+from = "1936.5.18"
+chance = 60
+title = "Chicago Opens Canal Gates Wide"
+desc = "MILWAUKEE. The Sanitary District of Chicago has opened the gates of its canal beyond the limit set by the Supreme Court, shipping men here said today. The harbor gauge has fallen for nine days running. A spokesman in Chicago said that the city had typhoid to think of, and asked who proposed to serve the writ."
+press = "Close the gates, or we will."
+
+[disputes.state_line_police]
+name = "The Siskiyou Line"
+parties = ["ORE", "CAL"]
+kind = "territory"
+stake = { ORE = 1132, CAL = 1174 } # Jefferson, and the Far North
+grade = "B"
+sources = ["CAL", "ORE"]
+since = 1936
+desc = "In February 1936 Los Angeles sent its own police 700 miles to the Oregon border to turn back the poor. California's attorney general called it illegal. The counties on both sides of the line have been asking since then whose border it is."
+[disputes.state_line_police.spark]
+to = "ORE"
+from = "1936.2.6"
+chance = 60
+title = "Los Angeles Police Close Oregon Border"
+desc = "ASHLAND. Officers of the Los Angeles police took up posts on the Pacific Highway this week and turned back every traveler without money or a job waiting. Several had been born in California. The city sent 136 men to sixteen crossings on three state lines. The sheriff here said he had forty stranded people in his jail, for want of anywhere else."
+press = "Send the Guard to the pass."
