@@ -28,6 +28,7 @@ def build(c) -> None:
             focuses |= {f["id"] for f in tomllib.load(fh).get("focus", [])}
     s, p = data["settings"], c.prefix
     ns = f"{p}_rights"
+    c.rights = {}        # movement -> when its demand stands and what moves it, for the panel (tools/movement_panel.py)
     ev, monthly, n = [f"add_namespace = {ns}\n"], [], 0
     for mid, m in data["movements"].items():
         where = f"data/rights.toml: {mid}"
@@ -41,6 +42,8 @@ def build(c) -> None:
         pending = f"{p}_rights_{mid}_answered"      # set while an answer still holds, so the demand is not repeated
         if known[mid].get("kind") != "rights":
             c.errors.append(f"{where}: needs kind = \"rights\" in data/movements.toml")
+        c.rights[mid] = {"open": [], "pending": pending, "demand_at": m["demand_at"], "suppress": s["suppress_amount"],
+                         **{k: s[k] for k in ("growth", "growth_from", "growth_cap")}}
         # Every state where it is strong enough to grow must have something to ask for.
         covered = {t for d in m["demand"] for t in d["states"]} if all(d["states"] != "others" for d in m["demand"]) else None
         for t, values in strength.items():
@@ -62,6 +65,7 @@ def build(c) -> None:
                 if fid not in focuses:
                     c.errors.append(f"{where}: unknown focus {fid}")
                 here += f" NOT = {{ has_completed_focus = {fid} }}"
+            c.rights[mid]["open"].append(here)
             keep = f"clamp_variable = {{ var = {v} min = 0 max = 100 }} {p}_movements_update_drift = yes"
             monthly += [f"\t\t\t\tif = {{ limit = {{ {here} }}",
                         f"\t\t\t\t\tif = {{ limit = {{ check_variable = {{ {v} > {s['growth_from'] - 1} }} check_variable = {{ {v} < {s['growth_cap']} }} }} "

@@ -20,6 +20,7 @@ Not tested in a game yet.
   confederation. Based on an idea from Luigi IV von Limingly. Thank you!
 - 440 focuses that give only a little now take 35 days, down from 70.
 - Washington's Federal Legitimacy panel has a gauge. It shows what each month brings and what to do next, and pointing at it lists what raises and lowers legitimacy.
+- The Movements panel shows your six strongest movements as bars, with a mark where each makes its demand. Point at one to see what moves it. Court and Crack Down are now buttons on each row.
 - Henry Stimson has a proper portrait as leader of Washington.
 
 ## 1.6.1 - where will you play?

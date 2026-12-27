@@ -280,3 +280,11 @@ For checking script while you write, there is also [CWTools](https://marketplace
 - An icon's `frame` has to be a variable of the country. A text box can hold live values and scripted localisation, so only the
   picture needs an effect (`on_daily_<TAG>`) to keep it up to date.
 - `[?var|+=2]` shows a plus sign and two decimals; `[?var|2+]` only colors the number.
+- A list whose length or order changes: a `gridboxType` in the window and a `dynamic_lists` entry over an array. `entry_container`
+  takes scripted localisation, which can read the entry (`check_variable = { v = 3 }`) and name a window for it. Moving or hiding a
+  nested window with `properties` and `triggers` did nothing in our test (1.20).
+- `<button>_click` under `effects` and `<button>_click_enabled` under `triggers` make a button act. Check the conditions again inside
+  the effect: a second click can arrive before the panel has refreshed. The tooltip has to say the cost and the reason for a lock itself.
+- A sprite with `effectFile = "gfx/FX/buttonstate.lua"` greys out while its button is locked.
+- `$other_key$` is not filled in inside a `pdx_tooltip` that also calls scripted localisation. Write the text out.
+- `visible_when_empty = yes` keeps a category on screen when none of its decisions is visible.

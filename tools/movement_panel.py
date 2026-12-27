@@ -1,0 +1,224 @@
+"""The Movements panel: the strongest movements of a state as rows with a bar, sorted, each with its two actions as buttons
+(docs/design/movements.md, "The panel").
+
+Every movement has a small window of its own. Once a week an effect writes the numbers of the strongest SHOWN movements into an
+array, and the game's list draws their windows in that order. Not after a click: the rows would move under the pointer, and the
+next click would hit another movement. Bars and waiting times follow every day and after each click. This happens only for countries that people play. The AI goes on using the decisions in
+tools/movements.py, which people no longer see; button and decision run the same effect."""
+from __future__ import annotations
+
+import tomllib
+
+from common import DATA, ROOT
+from panels import text_box
+
+SHOWN, TOP, STEP = 6, 6, 27                        # rows, where the first one is, and the distance between them
+BAR_X, BAR_WIDTH, FRAMES = 196, 102, 51            # tools/make_bars.py's numbers
+SMALL = 15                                         # below this a movement is too small to court or to crack down on
+IDEOLOGY = {"democratic": "democratic", "neutrality": "non-aligned", "fascism": "fascist", "communism": "communist"}
+# What a spirit of data/ideas/courting.toml does, in words, and whether more of it is good.
+MODIFIERS = {
+    "stability_factor": ("stability", 1), "war_support_factor": ("war support", 1), "consumer_goods_factor": ("consumer goods factories", -1),
+    "trade_opinion_factor": ("opinion of us among trading partners", 1), "political_power_factor": ("political power gain", 1),
+    "production_speed_industrial_complex_factor": ("civilian factory construction speed", 1),
+    "production_speed_buildings_factor": ("construction speed", 1), "industrial_capacity_factory": ("factory output", 1),
+    "training_time_factor": ("training time", -1), "conscription_factor": ("recruitable population", 1),
+    "monthly_population": ("monthly population", 1), "local_resources_factor": ("resources gained at home", 1),
+    "research_speed_factor": ("research speed", 1),
+}
+
+
+def icon(name: str, sprite: str, x: int, y: int, more: str) -> str:
+    return (f"\t\t\ticonType = {{\n\t\t\t\tname = \"{name}\"\n\t\t\t\tspriteType = \"{sprite}\"\n"
+            f"\t\t\t\tposition = {{ x = {x} y = {y} }}\n{more}\t\t\t}}\n")
+
+
+def load(name: str) -> dict:
+    with open(DATA / name, "rb") as fh:
+        return tomllib.load(fh)
+
+
+def build(c) -> None:
+    data, p = load("movements.toml"), c.prefix
+    s = data["settings"]
+    movements = {mid: m for mid, m in data["movements"].items() if m.get("kind") != "secession"}
+    spirits = {i["id"]: i for i in load("ideas/courting.toml")["idea"]}
+    leaders = {}
+    for ch in data.get("leader", []):
+        leaders.setdefault(ch["movement"], []).append(ch)
+    gui, days = f"{p}_movements_ui", s["decision_cooldown"]
+    slump = f"OR = {{ has_idea = {p}_great_collapse_spirit has_idea = {p}_collapse_easing_spirit }}"
+
+    # -------------------------------------------------------------- the sprites ----
+    sprites = []
+
+    def sprite(name: str, file: str, frames: int = 1, extra: str = "") -> None:
+        sprites.append(f"\tspriteType = {{\n\t\tname = \"GFX_{p}_{name}\"\n\t\ttexturefile = \"{file}\"\n\t\tlegacy_lazy_load = no\n"
+                       f"\t\tnoOfFrames = {frames}\n{extra}\t}}\n")
+    for part, frames in [(f"bar_{i}", FRAMES) for i in IDEOLOGY] + [("bar_mark", 1), ("trend_up", 1), ("trend_down", 1)]:
+        c.emit(f"gfx/interface/{p}/{part}.tga", (ROOT / "assets" / "gui" / f"{part}.tga").read_bytes())
+        sprite(part, f"gfx/interface/{p}/{part}.tga", frames)
+    # The base game's decision icons, with its shader that lights a button under the pointer and greys a locked one.
+    state = "\t\teffectFile = \"gfx/FX/buttonstate.lua\"\n"
+    sprite("court_button", "gfx/interface/decisions/decision_generic_political_rally.dds", 1, state)
+    sprite("crack_button", "gfx/interface/decisions/decision_generic_police_action.dds", 1, state)
+    c.emit(f"interface/{p}_movements_panel.gfx", "spriteTypes = {\n" + "".join(sprites) + "}\n")
+
+    # ------------------------------------------------- the effect behind the rows ----
+    n = len(movements)
+    update = [f"{p}_movements_panel_update = {{",
+              f"\tif = {{ limit = {{ is_ai = no {p}_is_state_nation = yes }}",
+              f"\t\tresize_array = {{ array = {p}_mv_bar value = 1 size = {n} }}",
+              f"\t\tresize_array = {{ array = {p}_mv_court_wait value = 0 size = {n} }}", f"\t\tresize_array = {{ array = {p}_mv_crack_wait value = 0 size = {n} }}"]
+    sort = [f"{p}_movements_panel_sort = {{", f"\tif = {{ limit = {{ is_ai = no {p}_is_state_nation = yes }}", "\t\tclear_temp_array = strengths"]
+    for i, mid in enumerate(movements):
+        sort.append(f"\t\tadd_to_temp_array = {{ strengths = {p}_mv_{mid} }}")
+        update += [f"\t\tset_temp_variable = {{ frame = {p}_mv_{mid} }}", f"\t\tdivide_temp_variable = {{ frame = {100 / (FRAMES - 1):g} }}",
+                   "\t\tround_temp_variable = frame", "\t\tadd_to_temp_variable = { frame = 1 }", f"\t\tclamp_temp_variable = {{ var = frame min = 1 max = {FRAMES} }}",
+                   f"\t\tset_variable = {{ {p}_mv_bar^{i} = frame }}"]
+        for what in ("court", "crack"):
+            update += [f"\t\tset_variable = {{ {p}_mv_{what}_wait^{i} = {p}_mv_{what}_until_{mid} }}",
+                       f"\t\tsubtract_from_variable = {{ {p}_mv_{what}_wait^{i} = global.num_days }}",
+                       f"\t\tclamp_variable = {{ var = {p}_mv_{what}_wait^{i} min = 0 max = {days} }}"]
+    sort.append(f"\t\tclear_array = {p}_mv_shown")
+    for _ in range(SHOWN):
+        sort += ["\t\tfind_highest_in_array = { array = strengths value = highest index = at }",
+                   f"\t\tadd_to_array = {{ {p}_mv_shown = at }}", "\t\tset_temp_variable = { strengths^at = -1 }"]
+    update += [f"\t\tif = {{ limit = {{ check_variable = {{ {p}_mv_shown^num < 1 }} }} {p}_movements_panel_sort = yes }}", "\t}", "}\n"]
+    sort += ["\t}", "}\n"]
+    eff = ["# Generated by tools/movement_panel.py. Do not edit.\n", "\n".join(sort), "\n".join(update)]
+
+    # ------------------------------------------------- the rows, one per movement ----
+    rows, triggers, effects, properties, texts = [], [], [], [], []
+
+    def choose(name: str, options: list[tuple[str, str]]) -> str:
+        """A scripted localisation: the first option whose trigger holds."""
+        body = []
+        for k, (when, words) in enumerate(options):
+            body.append("\ttext = {\n" + (f"\t\ttrigger = {{ {when} }}\n" if when else "") + f"\t\tlocalization_key = {name}_{k}\n\t}}\n")
+            c.loc.append(f' {name}_{k}: "{words}"')
+            c.check_script(when, f"tools/movement_panel.py {name}")
+        texts.append(f"defined_text = {{\n\tname = {name}\n{''.join(body)}}}\n")
+        return f"[{name}]"
+
+    for i, (mid, m) in enumerate(movements.items()):
+        v, key, ideo = f"{p}_mv_{mid}", f"{p}_mvp_{mid}", m["ideology"]
+        rights = c.rights.get(mid)
+        unmet = f"OR = {{ {' '.join(f'AND = {{ {w} }}' for w in rights['open'])} }}" if rights else ""
+        at = rights["demand_at"] if rights else m.get("demand_threshold", s["demand_threshold"]) if m.get("demands") else None
+        asks = f"{unmet} NOT = {{ has_country_flag = {rights['pending']} }}" if rights else \
+            f"NOT = {{ has_government = {ideo} }} NOT = {{ has_country_flag = {p}_movement_demand_pending }}"
+
+        # What it is about to do, in a word or two.
+        options = []
+        if at:
+            options += [(f"check_variable = {{ {v} > {at - 1} }} {asks}", "§RDemand due§!"),
+                        (f"check_variable = {{ {v} > {at - 11} }} {asks}", f"§YDemand at {at}§!")]
+        if rights:
+            options.append((f"NOT = {{ {unmet} }}", "§GSettled§!"))
+        options += [(f"check_variable = {{ {v} > {s['spread_threshold'] - 1} }}", "Spreading"), ("", "")]
+        status = choose(f"{key}_status", options)
+
+        up, down = [], []
+        if m.get("protest"):
+            up.append(slump)
+            down.append(f"NOT = {{ {slump} }} check_variable = {{ {v} > 0 }}")
+        if rights:
+            up.append(f"check_variable = {{ {v} > {rights['growth_from'] - 1} }} check_variable = {{ {v} < {rights['growth_cap']} }} {unmet}")
+
+        # The tooltip of the row: who they are, what moves them, what they do.
+        rises = ([f"The Depression: §Y+{s['depression_growth']:g}§! a month"] if m.get("protest") else []) \
+            + ([f"Its demand unmet: §Y+{rights['growth']:g}§! a month"] if rights else []) \
+            + [f"Strong in a neighboring state: §Y+{s['spread_amount']:g}§! a month for each", f"Our government courts it: §Y+{s['court_amount']}§!"]
+        falls = ([f"The slump ends: §Y-{s['recovery_fade']:g}§! a month"] if m.get("protest") else []) \
+            + ([f"We suppress its demand: §Y-{rights['suppress']}§!"] if rights else [f"We crack down: §Y-{s['crackdown_amount']}§!"])
+        does = [f"Always: draws people to the {IDEOLOGY[ideo]} side, a little every day"]
+        if at and rights:
+            does.append(f"At {at}: puts its demand for rights to the government")
+        if leaders.get(mid):         # only its own leader is of use to a state
+            does[0] += choose(f"{key}_leader", [(f"tag = {ch['tag']}", f"\\n  At {s['leader_at']}: {ch['name']} can be an advisor") for ch in leaders[mid]] + [("", "")])
+        does.append(f"At {s['spread_threshold']}: spreads to neighboring states")
+        if at and not rights:
+            does.append(f"At {at}: may demand the government, if it is not {IDEOLOGY[ideo]} already")
+        listed = "\\n".join(f"§Y{head}§!\\n" + "\\n".join(f"  {x}" for x in lines) for head, lines in (("Rises with", rises), ("Falls with", falls), ("What it does", does)))
+        if rights:
+            listed += "\\n\\nThere is no crackdown to order here. It asks for rights, and we answer when its demand comes."
+        if not m.get("desc"):
+            c.errors.append(f"data/movements.toml: {mid} has no desc, which the panel shows")
+        c.loc += [f' {key}_name: "{m["name"]}"', f' {key}_value: "§Y[?{v}|0]§!"', f' {key}_status: "{status}"',
+                  f' {key}_tooltip: "§Y{m["name"]}§!: [?{v}|1] of 100\\n{m.get("desc", "")}\\n\\n{listed}"']
+
+        tip = f"\t\t\t\tpdx_tooltip = \"{key}_tooltip\"\n"
+        row = [icon(f"{mid}_ideology", f"GFX_ideology_{ideo}_group", 12, 0, "\t\t\t\tscale = 0.32\n" + tip),
+               text_box(f"{mid}_name", 38, 3, 158, f"{key}_name", height=18).replace("\t\t}\n", f"{tip}\t\t}}\n"),
+               icon(f"{mid}_bar", f"GFX_{p}_bar_{ideo}", BAR_X, 6, tip)]
+        properties.append(f"\t\t\t{mid}_bar = {{ frame = {p}_mv_bar^{i} }}\n")
+        if at:
+            row.append(icon(f"{mid}_mark", f"GFX_{p}_bar_mark", BAR_X + at * BAR_WIDTH // 100 - 1, 3, tip))
+            if rights:
+                triggers.append(f"\t\t\t{mid}_mark_visible = {{ {unmet} }}\n")
+        row.append(text_box(f"{mid}_value", BAR_X + 104, 3, 26, f"{key}_value", align="right", height=18))
+        for way, when in (("up", up), ("down", down)):
+            if when:
+                row.append(icon(f"{mid}_{way}", f"GFX_{p}_trend_{way}", BAR_X + 135, 7, tip))
+                triggers.append(f"\t\t\t{mid}_{way}_visible = {{ {when[0]} }}\n")
+        row.append(text_box(f"{mid}_status", BAR_X + 151, 3, 100, f"{key}_status", height=18))
+
+        # The two actions.
+        if m.get("court_opinion"):
+            brings = ", ".join(f"{'§G' if o > 0 else '§R'}{o:+d}§! opinion of us in [{t}.GetNameDef]" for t, o in m["court_opinion"].items())
+        else:
+            words = []
+            for mod, amount in spirits[f"{p}_court_{mid}_spirit"]["modifiers"].items():
+                if mod not in MODIFIERS:
+                    c.errors.append(f"tools/movement_panel.py: no words for the modifier {mod}")
+                    continue
+                label, good = MODIFIERS[mod]
+                words.append(f"{'§G' if amount * good > 0 else '§R'}{amount * 100:+g}%§! {label}")
+            brings = ", ".join(words)
+        said = f"For {2 * days if m.get('court_opinion') else days} days: {brings}"
+        actions = [("court", s["court_cost"], BAR_X + 247, f"Court {m['name']}", f"Speeches, appointments and favors for {m['name']}.",
+                    f"It gains §Y{s['court_amount']}§!, and the {IDEOLOGY[ideo]} side §Y3%§! popularity.\\n{said}")]
+        if not rights:
+            actions.append(("crack", s["crackdown_cost"], BAR_X + 278, f"Crack Down on {m['name']}", f"Police, the Guard and the courts against {m['name']}. It also makes enemies.",
+                            f"It loses §G{s['crackdown_amount']}§!, and we lose §R3%§! stability."))
+        for what, cost, x, title, desc, result in actions:
+            button = f"{mid}_{what}"
+            free = f"check_variable = {{ {v} > {SMALL - 1} }} check_variable = {{ {p}_mv_{what}_wait^{i} < 1 }} has_political_power > {cost - 0.1:g}"
+            why = choose(f"{key}_{what}_why", [
+                (f"check_variable = {{ {p}_mv_{what}_wait^{i} > 0 }}", f"§RAgain in [?{p}_mv_{what}_wait^{i}|0] days.§!"),
+                (f"check_variable = {{ {v} < {SMALL} }}", f"§RIt is too small here. This opens at {SMALL}.§!"),
+                (f"NOT = {{ has_political_power > {cost - 0.1:g} }}", f"§RWe need {cost} political power.§!"), ("", "§GClick to do it.§!")])
+            row.append(f"\t\t\tbuttonType = {{\n\t\t\t\tname = \"{button}\"\n\t\t\t\tspriteType = \"GFX_{p}_{what}_button\"\n\t\t\t\tposition = {{ x = {x} y = 0 }}\n"
+                       f"\t\t\t\tscale = 0.8\n\t\t\t\tpdx_tooltip = \"{key}_{what}_tooltip\"\n\t\t\t}}\n")
+            triggers.append(f"\t\t\t{button}_click_enabled = {{ {free} }}\n")
+            act = f"{p}_court_{mid}" if what == "court" else f"{p}_crack_down_{mid}"
+            effects.append(f"\t\t\t{button}_click = {{\n\t\t\t\tif = {{ limit = {{ {free} }}\n\t\t\t\t\tadd_political_power = -{cost}\n\t\t\t\t\t{act}_effect = yes\n"
+                           f"\t\t\t\t\tset_variable = {{ {p}_mv_{what}_until_{mid} = global.num_days }}\n\t\t\t\t\tadd_to_variable = {{ {p}_mv_{what}_until_{mid} = {days} }}\n"
+                           f"\t\t\t\t\t{p}_movements_panel_update = yes\n\t\t\t\t}}\n\t\t\t}}\n")
+            c.loc.append(f' {key}_{what}_tooltip: "§Y{title}§! (£pol_power {cost})\\n{desc}\\n\\n{result}\\nOnce in {days} days.\\n\\n{why}"')
+        rows.append(f"\tcontainerWindowType = {{\n\t\tname = \"{key}_row\"\n\t\tposition = {{ x = 0 y = 0 }}\n\t\tsize = {{ width = 508 height = {STEP} }}\n\n"
+                    + "".join(row) + "\t}\n")
+
+    # ------------------------------------------------------------ the window ----
+    texts.append("defined_text = {\n\tname = GetDsaMvRow\n" + "".join(
+        f"\ttext = {{\n\t\ttrigger = {{ check_variable = {{ v = {i} }} }}\n\t\tlocalization_key = {p}_mvp_{mid}_row\n\t}}\n" for i, mid in enumerate(movements)) + "}\n")
+    c.loc += [f' {p}_mvp_{mid}_row: "{p}_mvp_{mid}_row"' for mid in movements]
+    foot = TOP + SHOWN * STEP + 2
+    every = "\\n".join(f"{m['name']}: §Y[?{p}_mv_{mid}|0]§!" for mid, m in sorted(movements.items(), key=lambda x: x[1]["name"]))
+    c.loc += [f' {gui}_all: "Point here for all {n} movements."', f' {gui}_all_tooltip: "{every}"']
+    footer = text_box("all_movements", 14, foot, 480, f"{gui}_all", height=18).replace("\t\t}\n", f"\t\t\tpdx_tooltip = \"{gui}_all_tooltip\"\n\t\t}}\n")
+    c.emit(f"interface/{gui}.gui", f"guiTypes = {{\n\tcontainerWindowType = {{\n\t\tname = \"{gui}_window\"\n\t\tposition = {{ x = 0 y = 0 }}\n"
+           f"\t\tsize = {{ width = 100% height = {foot + 24} }}\n\n\t\tgridboxType = {{\n\t\t\tname = \"{p}_mv_rows\"\n\t\t\tposition = {{ x = 0 y = {TOP} }}\n"
+           f"\t\t\tsize = {{ width = 508 height = {SHOWN * STEP} }}\n\t\t\tslotsize = {{ width = 508 height = {STEP} }}\n\t\t\tmax_slots_horizontal = 1\n"
+           f"\t\t\tformat = \"UPPER_LEFT\"\n\t\t}}\n" + footer + "\t}\n\n" + "\n".join(rows) + "}\n")
+    c.emit(f"common/scripted_guis/{gui}.txt",
+           f"scripted_gui = {{\n\t{gui} = {{\n\t\tcontext_type = decision_category\n\t\twindow_name = \"{gui}_window\"\n\t\tvisible = {{ is_ai = no }}\n"
+           f"\t\tai_enabled = {{ always = no }}\n\t\tdynamic_lists = {{\n\t\t\t{p}_mv_rows = {{ array = {p}_mv_shown value = v entry_container = \"[GetDsaMvRow]\" }}\n\t\t}}\n\t\tproperties = {{\n{''.join(properties)}\t\t}}\n\t\ttriggers = {{\n{''.join(triggers)}\t\t}}\n"
+           f"\t\teffects = {{\n{''.join(effects)}\t\t}}\n\t}}\n}}\n")
+    c.emit(f"common/scripted_localisation/{gui}.txt", "\n".join(texts))
+    c.emit(f"common/scripted_effects/{gui}_effects.txt", "\n".join(eff))
+    c.emit(f"common/on_actions/{gui}.txt",
+           f"on_actions = {{\n\ton_startup = {{\n\t\teffect = {{ every_country = {{ limit = {{ is_ai = no }} {p}_movements_panel_update = yes }} }}\n\t}}\n"
+           f"\ton_daily = {{\n\t\teffect = {{ if = {{ limit = {{ is_ai = no }} {p}_movements_panel_update = yes }} }}\n\t}}\n"
+           f"\ton_weekly = {{\n\t\teffect = {{ if = {{ limit = {{ is_ai = no }} {p}_movements_panel_sort = yes }} }}\n\t}}\n}}\n")

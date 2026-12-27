@@ -31,7 +31,13 @@ in every state**, seeded from the dossiers, and the strengths change every month
 
 ## What a government can do
 
-A "Movements" decision category lists every movement's strength in the state. For each movement at 15 or more:
+The Movements panel (from 1.7, [tools/movement_panel.py](../../tools/movement_panel.py)) shows the six strongest movements in the
+state, strongest first: a bar, a gold mark where the movement makes its demand, an arrow while it grows or fades by itself, and a
+word on what comes next. Pointing at a row tells who they are and what moves them; the last line lists all of them. The rows
+change places once a week, never after a click, so that the next click does not hit another movement.
+
+People act with the two buttons on a row. The AI uses decisions that people no longer see, and both run the same effects. For each
+movement at 15 or more:
 - **Crack down** (50 political power): strength falls by 20, stability by 3%. Usable again after 90 days.
 - **Court** (25 political power): strength rises by 15 and its ideology gains 3% popularity. Usable again after 90 days.
   Each movement also gives something of its own for those 90 days (from 1.6; [courting.toml](../../data/ideas/courting.toml)):

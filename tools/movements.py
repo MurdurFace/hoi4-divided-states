@@ -172,10 +172,10 @@ def build(c) -> None:
     cat = f"{p}_movements_category"
     c.emit(f"common/decisions/categories/{p}_movements.txt",
            f"{cat} = {{\n\ticon = GFX_decision_category_generic_political_actions\n"
-           f"\tallowed = {{ {p}_is_state_nation = yes }}\n}}\n")
-    lines_desc = "\\n".join(f"{m['name']}: [?{var(mid)}|0]" for mid, m in ordinary.items())
+           f"\tallowed = {{ {p}_is_state_nation = yes }}\n\tvisible_when_empty = yes\n"
+           f"\tscripted_gui = {p}_movements_ui\n}}\n")       # tools/movement_panel.py
     c.loc += [f' {cat}: "Movements"',
-              f' {cat}_desc: "The political movements organizing across state lines, and how strong each is here (0 to 100).\\n\\n{lines_desc}"']
+              f' {cat}_desc: "The political movements organizing here, strongest first. Point at one to see what moves it. The buttons court it or crack down on it."']
 
     def courted(mid: str, m: dict) -> list[str]:
         """What this movement gives besides votes: a spirit from data/ideas/courting.toml, or the opinion of other countries."""
@@ -190,24 +190,28 @@ def build(c) -> None:
             out.append(f"\t\t\tif = {{ limit = {{ country_exists = {tag} }} {tag} = {{ add_opinion_modifier = {{ target = ROOT modifier = {mod} }} }} }}")
         return out
     opinions: dict[str, int] = {}
-    dec = [f"{cat} = {{"]
+    dec, acts = [f"{cat} = {{"], []
     for mid, m in ordinary.items():
         v = var(mid)
         ideo = m["ideology"]
+        # The effects are shared with the buttons of the panel (tools/movement_panel.py).
+        acts.append("\n".join([
+            f"{p}_court_{mid}_effect = {{", f"\tadd_to_variable = {{ var = {v} value = {s['court_amount']} }}",
+            f"\tclamp_variable = {{ var = {v} min = 0 max = 100 }}", f"\tadd_popularity = {{ ideology = {ideo} popularity = 0.03 }}",
+            *(line[2:] for line in courted(mid, m)), f"\t{p}_movements_update_drift = yes", "}\n"]))
+        if m.get("kind") != "rights":
+            acts.append("\n".join([
+                f"{p}_crack_down_{mid}_effect = {{", f"\tsubtract_from_variable = {{ var = {v} value = {s['crackdown_amount']} }}",
+                f"\tclamp_variable = {{ var = {v} min = 0 max = 100 }}", "\tadd_stability = -0.03", f"\t{p}_movements_update_drift = yes", "}\n"]))
         if m.get("kind") != "rights":   # suppressing one of those is an answer to its demand (tools/rights.py)
             dec += [f"\t{p}_crack_down_{mid} = {{",
                     "\t\ticon = generic_police_action",
                     f"\t\tallowed = {{ {p}_is_state_nation = yes }}",
-                    f"\t\tvisible = {{ check_variable = {{ {v} > 14 }} }}",
+                    f"\t\tvisible = {{ is_ai = yes check_variable = {{ {v} > 14 }} }}",   # people have the panel
                     f"\t\tcost = {s['crackdown_cost']}",
                     "\t\tfire_only_once = no",
                     f"\t\tdays_re_enable = {s['decision_cooldown']}",
-                    "\t\tcomplete_effect = {",
-                    f"\t\t\tsubtract_from_variable = {{ var = {v} value = {s['crackdown_amount']} }}",
-                    f"\t\t\tclamp_variable = {{ var = {v} min = 0 max = 100 }}",
-                    "\t\t\tadd_stability = -0.03",
-                    f"\t\t\t{p}_movements_update_drift = yes",
-                    "\t\t}",
+                    f"\t\tcomplete_effect = {{ {p}_crack_down_{mid}_effect = yes }}",
                     "\t\tai_will_do = {",
                     "\t\t\tbase = 0",
                     f"\t\t\tmodifier = {{ add = 5 check_variable = {{ {v} > 49 }} NOT = {{ has_government = {ideo} }} }}",
@@ -216,17 +220,11 @@ def build(c) -> None:
         dec += [f"\t{p}_court_{mid} = {{",
                 "\t\ticon = generic_political_rally",
                 f"\t\tallowed = {{ {p}_is_state_nation = yes }}",
-                f"\t\tvisible = {{ check_variable = {{ {v} > 14 }} }}",
+                f"\t\tvisible = {{ is_ai = yes check_variable = {{ {v} > 14 }} }}",
                 f"\t\tcost = {s['court_cost']}",
                 "\t\tfire_only_once = no",
                 f"\t\tdays_re_enable = {s['decision_cooldown']}",
-                "\t\tcomplete_effect = {",
-                f"\t\t\tadd_to_variable = {{ var = {v} value = {s['court_amount']} }}",
-                f"\t\t\tclamp_variable = {{ var = {v} min = 0 max = 100 }}",
-                f"\t\t\tadd_popularity = {{ ideology = {ideo} popularity = 0.03 }}",
-                *courted(mid, m),
-                f"\t\t\t{p}_movements_update_drift = yes",
-                "\t\t}",
+                f"\t\tcomplete_effect = {{ {p}_court_{mid}_effect = yes }}",
                 "\t\tai_will_do = {",
                 "\t\t\tbase = 0",
                 f"\t\t\tmodifier = {{ add = 3 has_government = {ideo} check_variable = {{ {v} < {s['ai_court_below']} }} }}",
@@ -240,6 +238,8 @@ def build(c) -> None:
     dec.append("}")
     c.emit(f"common/decisions/{p}_movements.txt", "\n".join(dec) + "\n")
     c.check_script("\n".join(dec), "tools/movements.py decisions")
+    c.emit(f"common/scripted_effects/{p}_movements_actions.txt", "\n".join(acts))
+    c.check_script("\n".join(acts), "tools/movements.py actions")
     c.emit(f"common/opinion_modifiers/{p}_courting.txt", "opinion_modifiers = {\n" + "".join(
         f"\t{mod} = {{\n\t\tvalue = {v}\n\t\tdays = {2 * s['decision_cooldown']}\n\t}}\n" for mod, v in opinions.items()) + "}\n")
 

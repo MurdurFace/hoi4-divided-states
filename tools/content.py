@@ -895,6 +895,8 @@ class Content:
         strikes.build(self)
         import rights
         rights.build(self)
+        import movement_panel
+        movement_panel.build(self)
         import capitol
         capitol.build(self)
         import growth
