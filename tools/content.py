@@ -117,7 +117,7 @@ SCRIPT_WORDS = {
     "democratic", "neutrality", "fascism", "communism",   # popularity comparisons, e.g. democratic > 0.25
     # event structure, and parameters of strength_ratio, add_timed_idea and declare_war_on
     "add_namespace", "title", "desc", "picture", "is_triggered_only", "ratio", "idea", "generator",
-    "regiments", "infantry", "x", "y", "division", "owner",   # division_template and create_unit
+    "regiments", "infantry", "x", "y", "division", "owner", "division_names_group",   # division_template and create_unit
     # decision and event structure, and parameters of documented effects
     "chance", "min", "max", "cost", "days_re_enable", "days_remove", "cancel_trigger", "on_map_mode", "state_target", "target_array", "target_root_trigger", "target_trigger", "fire_only_once", "icon", "visible", "available",
     "allowed", "complete_effect", "remove_effect", "ai_will_do", "immediate", "option", "flag", "compare",

@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import tomllib
 
+import unit_names
 from common import DATA, IDEOLOGIES
 
 STANDOFF = "dsa_border_standoff_spirit"
@@ -33,11 +34,15 @@ def build(c) -> None:
         first = out.index("\t\tcomplete_effect = {", out.index(f"\t{name} = {{")) + 1
         return [x.strip() for x in out[first:out.index("\t\t}", first)]]
     # --- Raise a Regiment: one decision per price, of which a state sees one. create_unit needs a state scope and an
-    # existing template, as in tools/militia.py.
+    # existing template, as in tools/militia.py. It is given no name, so it takes the next free one from the state's list.
     raised = f"{p}_regiment_raised"
     t = r["template_name"]
-    unit = (f'"name = \\"{t}\\" division_template = \\"{t}\\" start_experience_factor = {r["experience"]} '
+    lists = unit_names.load()
+    unit_names.template_maker(c, f"{p}_make_regiment_template", t, f'regiments = {{ {templates[t]["regiments"]} }}', lambda tag: unit_names.infantry_group(lists, tag))
+    unit = (f'"division_template = \\"{t}\\" start_experience_factor = {r["experience"]} '
             f'start_equipment_factor = {r["equipment"]}"')
+    listed = "OR = { " + " ".join(f"original_tag = {tag}" for tag in lists["units"] if tag in c.nations) + " }"
+    named = unit.replace('"', f'"name = \\"{t}\\" ', 1)         # the states without a list
     low, tiers = 0, []
     for k, tier in enumerate(r["tiers"], 1):
         size = [f"num_divisions < {tier['below']}"] + ([f"num_divisions > {low - 1}"] if low else [])
@@ -47,9 +52,9 @@ def build(c) -> None:
                 "capital_scope = { is_controlled_by = PREV } }",
                 f"\t\tcost = {tier['cost']}", "\t\tfire_only_once = no", "\t\tcomplete_effect = {",
                 f'\t\t\tlog = "DSA-LOG [GetDateText] regiment raised by [ROOT.GetTag]"',
-                f'\t\t\tif = {{ limit = {{ NOT = {{ has_template = "{t}" }} }} division_template = {{ name = "{t}" '
-                f'regiments = {{ {templates[t]["regiments"]} }} }} }}',
-                f"\t\t\tcapital_scope = {{ create_unit = {{ division = {unit} owner = PREV }} }}",
+                f"\t\t\t{p}_make_regiment_template = yes",
+                f"\t\t\tif = {{ limit = {{ {listed} }} capital_scope = {{ create_unit = {{ division = {unit} owner = PREV }} }} }} "
+                f"else = {{ capital_scope = {{ create_unit = {{ division = {named} owner = PREV }} }} }}",
                 f"\t\t\tadd_manpower = -{r['manpower']}",
                 f"\t\t\thidden_effect = {{ if = {{ limit = {{ is_ai = yes }} {waits(raised, r['ai_cooldown'])} }} "
                 f"else = {{ {waits(raised, r['cooldown'])} }} }}", "\t\t}",

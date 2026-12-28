@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import tomllib
 
+import unit_names
 from common import DATA
 
 SPIRIT = "dsa_militia_under_arms_spirit"
@@ -38,11 +39,13 @@ def build(c) -> None:
     # Priority 0 (to stop the AI training more militia) made the AI scrap the template and retrain the divisions
     # in the eighth observer run: 85 musters and answers left 18 militia divisions. So the AI may train a few
     # extra militia from it; that is the lesser problem.
-    make_template = (f'if = {{ limit = {{ NOT = {{ has_template = "{s["template_name"]}" }} }} '
-                     f'division_template = {{ name = "{s["template_name"]}" {regiments} }} }}')
+    # The template is made with the state's own list of militia names (tools/unit_names.py), and the divisions are given
+    # no name, so each takes the next free one: 3rd Connecticut Militia. Until 1.7.2 all of them were "State Militia".
+    unit_names.template_maker(c, f"{p}_make_militia_template", s["template_name"], regiments, unit_names.militia_group)
+    make_template = f"{p}_make_militia_template = yes"
 
     def raise_units(n: int) -> str:
-        unit = (f'division = "name = \\"{s["template_name"]}\\" division_template = \\"{s["template_name"]}\\" '
+        unit = (f'division = "division_template = \\"{s["template_name"]}\\" '
                 f'start_experience_factor = {s["experience"]} start_equipment_factor = {s["equipment"]}"')
         # create_unit only works from a state scope (the documentation says any scope; the game logs "invalid
         # scope state" otherwise), with the country as PREV, as the base game's own uses do.

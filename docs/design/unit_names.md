@@ -17,6 +17,9 @@ Until 1.6 no state had a list of names. A newly trained division was numbered by
 - **Infantry, Canadian provinces:** the battalions of 1914 to 1918 under their own numbers, with the place that raised them (49th
   Battalion (Edmonton)), then the militia regiments of 1936 under their names. A province has no Guard and no militia list: its militia
   on the map keeps the names of the military districts.
+- Militia called out and regiments raised with the buttons in Affairs of State take the next free name from these lists (from 1.7.2;
+  before, all of them were called "State Militia" or "Guard Rifle Regiment"). Idaho and Nevada have no infantry list, so their raised
+  regiments keep the plain name.
 - The Guard regiments on the map at the start take their names from the same list, so the game cannot hand out a second 102nd Infantry.
 
 ## 3. Rules

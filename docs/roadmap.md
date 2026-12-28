@@ -357,8 +357,7 @@ name. Every other state can only join, and Create Faction stays gray all game.
 - Decided on 26 December 2026: no limit on how many leagues there are, how small they are or whom they drag into a war. In the user's
   words, "If players want a bunch of tiny wars and entangling alliances, that's their prerogative."
 
-**Left for 1.7.2 or 1.8:** the Militia; texts of its
-own for each movement; a build check that every panel with a number explains it; balance fixes from players' reports; and, last, a short guide on Steam.
+**Left for 1.7.2 or 1.8:** texts of its own for each movement; a build check that every panel with a number explains it; balance fixes from players' reports; and, last, a short guide on Steam.
 
 ## The shared-tree standard
 
