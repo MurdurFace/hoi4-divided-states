@@ -1,6 +1,6 @@
-"""Build the brass gauge, or the bars that go with it, and render them. Runs in Blender (tools/make_gauge.py, tools/make_bars.py).
+"""Build the brass gauge, or the bars, buttons and lamps that go with it, and render them. Runs in Blender (tools/make_gauge.py, make_bars.py, make_keys.py).
 
-Arguments: the work folder, pixels per unit, samples, "body", "bars" or the needle's readings with commas, and optionally a .blend file.
+Arguments: the work folder, pixels per unit, samples, "body", "bars", "keys" or the needle's readings with commas, and optionally a .blend file.
 The dial's radius is one unit and its pin is at the origin; the camera looks straight down, so the game can turn a value into
 a needle picture without any perspective."""
 import math
@@ -159,6 +159,37 @@ def bars(brass, face, ink, steel) -> None:
     render("bar_mark.png")
 
 
+KEYS = {"key": "2C2B26", "key_run": "5A4012"}                 # the ground of a button, ready and running
+LAMPS = {"lamp_on": ("D07A08", .10), "lamp_off": ("2A2A28", 0)}
+
+
+def keys(brass) -> None:
+    """The buttons and lamps of the panel Affairs of State, in panel pixels: 114 x 24 and 16 x 16 (drawn at 24 x 24)."""
+    def shot(name: str, w: int, h: int) -> None:
+        bpy.context.scene.camera.data.ortho_scale = w / 40
+        bpy.context.scene.render.resolution_x, bpy.context.scene.render.resolution_y = round(w / 40 * SCALE), round(h / 40 * SCALE)
+        render(f"{name}.png")
+        for o in list(bpy.context.scene.collection.objects):
+            if o.type in ("CURVE", "MESH"):
+                bpy.data.objects.remove(o)
+    for name, code in KEYS.items():
+        w, h = 1.405, .28
+        plate("ground", [oblong(w - .02, h - .02, .05)], .02, .01, .008, material(name, code, 0, .5, .2, "0A0A0A"))
+        plate("rim", [oblong(w, h, .06), oblong(w - .022, h - .022, .045)], .04, .015, .008, brass)
+        shot(name, 114, 24)
+    for name, (code, glow) in LAMPS.items():
+        glass = material(name, code, 0, .08)
+        s = next(n for n in glass.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+        s.inputs["Coat Weight"].default_value, s.inputs["Emission Strength"].default_value = 1, glow
+        s.inputs["Emission Color"].default_value = colour(code)
+        plate("ring", [arc(.26, 0, 360, 64)[:-1], arc(.185, 0, 360, 64)[:-1]], .05, .04, .018, brass)
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=.2, location=(0, 0, .02))
+        bpy.context.object.scale = 1, 1, .55
+        bpy.context.object.data.materials.append(glass)
+        bpy.ops.object.shade_smooth()
+        shot(name, 24, 24)
+
+
 def lamp(at_, energy: float, size: float, tint) -> None:
     light = bpy.data.lights.new("lamp", "AREA")
     light.energy, light.size, light.color = energy, size, tint
@@ -175,7 +206,7 @@ def render(name: str) -> None:
 def main() -> None:
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
-    if WHAT != "bars":
+    if WHAT not in ("bars", "keys"):
         bpy.data.fonts.load(str(WORK / "gauge.ttf")).name = "gauge"
     brass = material("brass", "C2A468", 1, .33, .6, "4B3A22")
     trim = material("trim", "DCC48C", 1, .2, .2, "5A4628")
@@ -213,7 +244,7 @@ def main() -> None:
     scene.camera = link("camera", lens)
     view = BAR_VIEW if WHAT == "bars" else (WIDTH, TOP - FOOT)
     lens.type, lens.ortho_scale = "ORTHO", view[0]
-    scene.camera.location = 0, 0 if WHAT == "bars" else (TOP + FOOT) / 2, 6
+    scene.camera.location = 0, 0 if WHAT in ("bars", "keys") else (TOP + FOOT) / 2, 6
     scene.render.engine = "CYCLES"
     scene.cycles.samples, scene.cycles.use_denoising = SAMPLES, True
     scene.render.film_transparent = True
@@ -222,6 +253,9 @@ def main() -> None:
     scene.render.threads_mode, scene.render.threads = "FIXED", 6            # leave room for a game that is running
     scene.view_settings.view_transform = "AgX"
     scene.view_settings.look = "AgX - Medium High Contrast"
+    if WHAT == "keys":
+        keys(brass)
+        return
     if WHAT == "bars":
         bars(brass, face, ink, steel)
         return

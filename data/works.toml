@@ -87,69 +87,65 @@ picture = "generic_rally2"
 settle = "Pay the men and the families, and close it down."
 deny = "The buildings speak for themselves."
 
-[category]
-name = "On Our Own Feet"
-desc = "What a new country needs first. Gold rows still need something from us; green rows are done."
-close = "Put the List Away"
-close_desc = "The country can stand by itself. This panel closes for good. Everything it points to stays where it is, in the other panels and in the focus tree."
+# The panel (tools/own_feet.py). Buttons run the same effects as the decisions of the AI, which are in data/works.toml, capitol.toml and militia.toml.
+[panel]
+name = "Affairs of State"
+state = "Decisions to build factories, raise troops and find allies. Prices in £pol_power"
+federal = "Decisions to build factories and raise troops. Prices in £pol_power"
+other = "Decisions to build the first factories. Prices in £pol_power"
 
-# The rows of the panel, in order. `done` is a trigger. `states` rows are for the American states only. The first of `next` whose
-# trigger holds is shown while the row is open. {enough} is from [settings].
+# One line under the name of each row: the first whose trigger holds.
 [[row]]
-name = "Work"
-now = "Civilian factories: [?num_of_civilian_factories|0]."
-done = "num_of_civilian_factories > 4"
-done_text = "Enough to build on."
-next = [
-  ["has_country_flag = dsa_works_under_way", "A site is being built."],
-  ["num_of_civilian_factories < 2", "One is always kept for consumer goods, so we need two to build anything. Pay for a site below."],
-  ["", "With fewer than {enough}, we can still pay for a site below."],
-]
+id = "works"
+name = "Public Works"
+tooltip = "The country has almost no industry, and too many people without work. A site puts them to work, and in the end we have a civilian factory and the ground it stands on. One site at a time, until we have {enough} factories."
+status = [["has_country_flag = dsa_works_under_way", "A site is going up"], ["", "No site is open"]]
 
 [[row]]
-name = "Arms"
-now = "Military factories: [?num_of_military_factories|0]."
-done = "num_of_military_factories > 0"
-done_text = "We can make our own rifles."
-next = [
-  ["has_country_flag = dsa_works_seizing", "The plant is being refitted."],
-  ["NOT = { has_country_flag = dsa_works_seized }", "Without one we cannot make a rifle. Commandeer a plant below."],
-  ["dsa_is_state_nation = yes", "Without one we cannot make a rifle. Build one, or take the focus A State Arsenal."],
-  ["", "Without one we cannot make a rifle. Build one."],
-]
+id = "plant"
+name = "A Plant for Arms"
+tooltip = "A country without a military factory cannot make a rifle. Once, it may take over a private plant and refit it."
+status = [["has_country_flag = dsa_works_seizing", "It is being refitted"], ["", "No rifles made here"]]
 
 [[row]]
+id = "guard"
 name = "The Guard"
-states = true
-now = "Divisions: [?num_divisions|0]. Rifles in store: [?num_equipment@infantry_equipment|0]."
-done = "num_divisions > 3"
-done_text = "Enough to hold a line."
-next = [
-  ["dsa_fi_holds_any = yes", "Call out the militia in the Militia panel, or reopen a post in Federal Installations."],
-  ["", "Train a division, or call out the militia in the Militia panel."],
-]
+tooltip = "Regiments are quick to raise and alarm nobody. The militia brings more men at once, but every neighboring state hears of it and may call out its own. Volunteers fill the ranks for both."
+status = [["has_idea = dsa_militia_under_arms_spirit", "The militia is out"], ["NOT = { has_manpower > 3499 }", "Too few men"], ["", "Ready to grow"]]
 
 [[row]]
-name = "Friends"
-states = true
-without = ["FED", "HAW"]
-now = ""
-done = "OR = { is_in_faction = yes is_subject = yes has_completed_focus = dsa_armed_neutrality }"
-done_text = "We have chosen where we stand."
-next = [
-  ["has_rule = can_create_factions", "We may found a league: use Create Faction on our own political screen."],
-  ["dsa_is_bloc_leader = yes", "We stand alone. Our neighbors expect us to lead: take the focus Convene the Regional Conference."],
-  ["dsa_has_home_bloc = yes", "We stand alone. Ask for a seat with the focus Send Delegates to the Conference, or found a league in the Leagues panel."],
-  ["", "We stand alone. Found a league in the Leagues panel."],
-]
+id = "capitol"
+name = "The Capitol"
+tooltip = "The governor can trade goodwill for political power: the public's, by pushing bills through the legislature, or the party's own, by collecting on its favors."
+status = [["has_country_flag = dsa_legislature_addressed has_country_flag = dsa_favors_called", "Nothing left to ask"], ["", "Goodwill for power"]]
 
 [[row]]
-name = "The Old Union"
-states = true
-without = ["FED"]
-now = ""
-done = """OR = { has_country_flag = dsa_recognises_washington has_country_flag = dsa_rejects_washington has_country_flag = dsa_recognises_columbus has_country_flag = dsa_columbus_restoration NOT = { country_exists = FED } }"""
-done_text = "We have given our answer."
-next = [
-  ["", "Washington still asks to be recognized. Answer in the Restoring the Union panel, or refuse with the focus Reject Federal Authority."],
-]
+id = "league"
+name = "A League of Our Own"
+tooltip = "A league is an alliance of states: an attack on one is an attack on all. Every state may found one, of any size and with any country.\n\nThe legislature has to allow it first. Then choose Create Faction on our own political screen, and pick a name and an insignia. A league with a charter can invite free neighbors from 1938 and vote to become one nation from 1940."
+status = [["has_rule = can_create_factions", "Use Create Faction"], ["", "We stand alone"]]
+
+# The other panels of the mod, in the line at the foot. `lit` is a trigger; {movements} is filled in by tools/movement_panel.py.
+[[also]]
+id = "movements"
+name = "Movements"
+tooltip = "What people here are organizing for, and how to court it or crack down on it. The lamp is lit when a movement is close to making a demand."
+lit = "{movements}"
+
+[[also]]
+id = "union"
+name = "The Union"
+tooltip = "Who claims to be the United States, and what each claim still needs: see Restoring the Union. The lamp is lit while Washington waits for our answer. Recognize it there, or refuse with the focus Reject Federal Authority."
+lit = "NOT = { tag = FED } country_exists = FED NOT = { has_country_flag = dsa_recognises_washington } NOT = { has_country_flag = dsa_rejects_washington } NOT = { has_country_flag = dsa_recognises_columbus } NOT = { has_country_flag = dsa_columbus_restoration }"
+
+[[also]]
+id = "disputes"
+name = "Disputes"
+tooltip = "The old quarrels with our neighbors, and what can be done about them. The lamp is lit while the Guard stands on the line."
+lit = "has_idea = dsa_border_standoff_spirit"
+
+[[also]]
+id = "posts"
+name = "Installations"
+tooltip = "The navy yards, arsenals and air fields Washington left behind. The lamp is lit when we hold one: see Federal Installations."
+lit = "dsa_fi_holds_any = yes"

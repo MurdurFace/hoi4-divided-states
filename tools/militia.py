@@ -55,14 +55,14 @@ def build(c) -> None:
 
     cat = f"{p}_militia_category"
     c.emit(f"common/decisions/categories/{p}_militia.txt",
-           f"{cat} = {{\n\ticon = GFX_decision_category_generic_fortification\n\tallowed = {{ {p}_is_state_nation = yes }}\n}}\n")
+           f"{cat} = {{\n\ticon = GFX_decision_category_generic_fortification\n\tallowed = {{ {p}_is_state_nation = yes }}\n\tvisible = {{ is_ai = yes }}\n}}\n")       # people have the panel
     c.loc += [f' {cat}: "Militia"',
               f' {cat}_desc: "The Guard alone cannot hold the borders. Every state can call out its militia, and every neighbor will see it."']
 
     # One decision per muster, so each can cost more than the last (a decision's cost is a fixed number). In the
     # fourth observer run a yearly muster with no cap reached 153 militia divisions by mid-1938, eight in one state.
     costs = s["costs"]
-    blocks = [f"{cat} = {{"]
+    blocks, tiers = [f"{cat} = {{"], []
     for k, cost in enumerate(costs):
         dec = f"{p}_call_out_the_militia" + (f"_{k + 1}" if k else "")
         blocks += [
@@ -82,12 +82,21 @@ def build(c) -> None:
             "\t\t\tmodifier = { add = 5 has_war = yes }",
             f"\t\t\tmodifier = {{ add = 3 any_neighbor_country = {{ has_idea = {SPIRIT} }} }}",
             "\t\t\tmodifier = { factor = 0.5 has_stability < 0.4 }", "\t\t}", "\t}"]
+        tiers.append((f"check_variable = {{ {COUNT} = {k} }}" if k else f"NOT = {{ check_variable = {{ {COUNT} > 0 }} }}", cost,
+                      [x.strip() for x in blocks[blocks.index("\t\tcomplete_effect = {", blocks.index(f"\t{dec} = {{")) + 1:blocks.index("\t\t}", blocks.index(f"\t{dec} = {{"))]]))
         nth = ["", "Again", "a Third Time"][k] if k < 3 else f"({k + 1})"
         c.loc += [f' {dec}: "Call Out the Militia{(" " + nth) if nth else ""}"',
                   f' {dec}_desc: "Raise {s["divisions"]} militia divisions from the unemployed and the county rifle clubs. '
                   f'Every neighboring state will hear of it and may answer in kind. A state can call out its militia '
                   f'{len(costs)} times in all, counting answers to its neighbors, and each time costs more."']
     blocks.append("}")
+    men = s["manpower"] * s["divisions"]
+    c.feet["militia"] = {"row": "guard", "slot": 2, "running": f"has_idea = {SPIRIT}", "wait": s["spirit_days"], "title": "Call Out the Militia", "tiers": tiers, "spirit": SPIRIT,
+                         "free": f"NOT = {{ has_idea = {SPIRIT} }} has_manpower > {men - 1} NOT = {{ check_variable = {{ {COUNT} > {len(costs) - 1} }} }}",
+                         "over": f"check_variable = {{ {COUNT} > {len(costs) - 1} }}",
+                         "desc": "The unemployed and the county rifle clubs, handed rifles and marched to the county seats. Every neighboring state will hear of it and may answer in kind.",
+                         "result": f"Raises §Y{s['divisions']}§! militia divisions at our capital, and takes §Y{men:,}§! men.\\n{len(costs)} times in all, counting answers to our neighbors. Each costs more.",
+                         "locks": [(f"check_variable = {{ {COUNT} > {len(costs) - 1} }}", "§RThe militia has been called out too often to come again.§!"), (f"NOT = {{ has_manpower > {men - 1} }}", f"§RWe need {men:,} men.§!")]}
     text = "\n".join(blocks)
     c.emit(f"common/decisions/{p}_militia.txt", text + "\n")
     c.check_script(text, "tools/militia.py decisions")

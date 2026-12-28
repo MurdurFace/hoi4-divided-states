@@ -104,6 +104,7 @@ def build(c) -> None:
 
     # ------------------------------------------------- the rows, one per movement ----
     rows, triggers, effects, properties, texts = [], [], [], [], []
+    c.mv_calls, c.in_words = [], in_words
 
     def choose(name: str, options: list[tuple[str, str]]) -> str:
         """A scripted localisation: the first option whose trigger holds."""
@@ -126,6 +127,7 @@ def build(c) -> None:
         # What it is about to do, in a word or two.
         options = []
         if at:
+            c.mv_calls.append(f"AND = {{ check_variable = {{ {v} > {at - 11} }} {asks} }}")          # the lamp in tools/own_feet.py
             options += [(f"check_variable = {{ {v} > {at - 1} }} {asks}", "§RDemand due§!"),
                         (f"check_variable = {{ {v} > {at - 11} }} {asks}", f"§YDemand at {at}§!")]
         if rights:

@@ -883,6 +883,7 @@ class Content:
         foreign.build(self)
         import truces
         truces.build(self)
+        self.feet = {}               # the buttons of the panel Affairs of State, by the modules that own them (tools/own_feet.py)
         import militia
         militia.build(self)
         import divisions
@@ -917,6 +918,8 @@ class Content:
         growth.build(self)
         import works
         works.build(self)
+        import own_feet
+        own_feet.build(self)
         import companies
         companies.build(self)
         import world

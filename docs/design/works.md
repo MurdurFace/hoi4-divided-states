@@ -1,23 +1,28 @@
-# On Our Own Feet
+# Affairs of State
 
-Status: **the sites are in the game since 1.2.1, the panel and the plant since 1.7.** `data/works.toml`, `tools/works.py` and
+Status: **the sites are in the game since 1.2.1, the panel and the plant since 1.7.** The panel's present form is for 1.7.1. `data/works.toml`, `tools/works.py` and
 `data/ideas/works.toml`. Until 1.7 the panel was called Put the Unemployed to Work.
 
 ## The panel
 
-It says what a new country needs first, at the top of the decisions, in five rows of text that follow the country's state:
+Rebuilt for 1.7.1, when it was renamed from On Our Own Feet. The first version was a checklist with the number of factories and divisions, which the game shows elsewhere. The panel now shows what the
+mod adds, one row for each mechanic, with a button for every decision that helps a new country start (`tools/own_feet.py`, words in `data/works.toml`):
 
-| Row | Done when | Who sees it |
+| Row | Buttons | Who sees it, and until when |
 | --- | --- | --- |
-| Work | Five civilian factories | All |
-| Arms | One military factory | All |
-| The Guard | Four divisions | States |
-| Friends | In a league, somebody's subject, or Armed Neutrality taken | States, but not Hawaii or Washington |
-| The Old Union | Washington or Columbus recognized, or Washington rejected, or gone | States, but not Washington |
+| Public Works | Going Wage, Relief Rate, and the unpaid way where there is one | All, below five civilian factories |
+| A Plant for Arms | Commandeer | All, until the plant is taken or they have a military factory |
+| The Guard | Volunteers, Regiment, Militia | States and Washington, always |
+| The Capitol | Legislature, Favors | States and Washington, always |
+| A League of Our Own | Found One | States without an alliance, but not Hawaii or Washington |
 
-A gold row names the next step, and the focus or panel it is in; a green row is done. Finishing brings no reward. Once every row is done the panel
-goes away. A player with the factories may close it sooner (*Put the List Away*). It comes back if the last military factory is lost, or if fewer
-than five civilian ones are left. The AI only has it while there is something in it to decide.
+It took in the panels At the Capitol, Militia and Leagues. A button is one line: its name, and its price in political power or, after a click, the days left. The icon stands once, in the first line, because one on each button was clutter. The pictures come from `tools/make_keys.py`. The line at the foot names the mod's other panels; a lamp
+is lit when a movement is close to a demand, Washington waits for an answer, the Guard stands on a disputed line, or we hold a federal installation.
+
+The AI has the same things as decisions, which people do not see; both run the same effects, prices and waiting times. A person's site or plant is
+finished by a hidden event (`dsa_works.2` and `.3`). The game gives a category one window of a fixed height, so there is a category for each number of rows.
+
+Seen in the game as Nevada, Georgia, Manitoba and Washington on 27 December 2026: every button except the camps and No Choice.
 
 ## Commandeer a Plant
 
