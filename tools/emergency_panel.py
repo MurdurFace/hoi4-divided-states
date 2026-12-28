@@ -55,7 +55,7 @@ def build(c) -> None:
     # ----------------------------------------------------------------- the way back ----
     held = flag("martial_law_held")
     b.row("back", f"OR = {{ {at(1)} {at(2)} }}", "§YThe Way Back§!", [(f"{at(1)} {held}", f"§gIn [?{wait['martial_law_held']}|0] days§!"), ("", "Open")],
-          f"§YThe Way Back§!\\nWe can return to the law from martial law and from rule by decree. Martial law cannot be declared again for {s['emergency_cooldown_days']} days after that.")
+          f"§YThe Way Back§!\\nWe can return to the law from martial law and from rule by decree. Martial law has to stand for {s['emergency_cooldown_days']} days before it can be lifted, and cannot be declared again for {s['emergency_cooldown_days']} days after that.")
     b.button("lift", 0, "Lift It", "Lift Martial Law", "The Guard goes home and the courts sit again.\\nStability: §R-3%§!\\nSupport for democracy: §G+2%§!",
              f"{at(1)} NOT = {{ {held} }}", does("lift_martial_law"), shown=at(1), locks=[(held, f"§RIt was declared too recently. It can be lifted in [?{wait['martial_law_held']}|0] days.§!")])
     b.button("restore", 0, "Restore", "Restore Constitutional Government", "The boards go back to the legislature and the courts to the judges.\\nStability: §R-8%§!\\nSupport for democracy: §G+5%§!",

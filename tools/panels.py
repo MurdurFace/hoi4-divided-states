@@ -12,19 +12,21 @@ GAUGE_X, GAUGE_Y, GAUGE_WIDTH, FRAMES = 28, 4, 158, 51     # its top left corner
 TEXT_X, TEXT_WIDTH = 214, 284
 
 
-def text_box(name: str, x: int, y: int, width: int, text: str, font: str = "hoi_16mbs", align: str = "left", height: int = 20) -> str:
+def text_box(name: str, x: int, y: int, width: int, text: str, font: str = "hoi_16mbs", align: str = "left", height: int = 20, tip: str = "") -> str:
+    """`tip` is the key of its tooltip. A box that shows a number needs one (tools/check_panels.py)."""
+    tip = f"\t\t\tpdx_tooltip = \"{tip}\"\n" if tip else ""
     return (f"\t\tinstantTextBoxType = {{\n\t\t\tname = \"{name}\"\n\t\t\tposition = {{ x = {x} y = {y} }}\n\t\t\tfont = \"{font}\"\n"
-            f"\t\t\ttext = \"{text}\"\n\t\t\tformat = {align}\n\t\t\tmaxWidth = {width}\n\t\t\tmaxHeight = {height}\n\t\t\tfixedsize = yes\n\t\t}}\n")
+            f"\t\t\ttext = \"{text}\"\n\t\t\tformat = {align}\n\t\t\tmaxWidth = {width}\n\t\t\tmaxHeight = {height}\n\t\t\tfixedsize = yes\n{tip}\t\t}}\n")
 
 
 def gauge_window(name: str, key: str) -> str:
     """The panel: the gauge and its number on the left, three lines of text on the right."""
     out = [f"\t\ticonType = {{\n\t\t\tname = \"{part}\"\n\t\t\tspriteType = \"GFX_dsa_gauge_{part}\"\n"
            f"\t\t\tposition = {{ x = {GAUGE_X} y = {GAUGE_Y} }}\n\t\t\tpdx_tooltip = \"{key}_tooltip\"\n\t\t}}\n" for part in ("body", "needle")]
-    out += [text_box("value", GAUGE_X, GAUGE_Y + 98, GAUGE_WIDTH, f"{key}_value", "hoi_18mbs", "center", 24),
-            text_box("month", TEXT_X, 14, TEXT_WIDTH, f"{key}_month"),
-            text_box("support", TEXT_X, 34, TEXT_WIDTH, f"{key}_support"),
-            text_box("next", TEXT_X, 58, TEXT_WIDTH, f"{key}_next", height=64)]
+    out += [text_box("value", GAUGE_X, GAUGE_Y + 98, GAUGE_WIDTH, f"{key}_value", "hoi_18mbs", "center", 24, f"{key}_tooltip"),
+            text_box("month", TEXT_X, 14, TEXT_WIDTH, f"{key}_month", tip=f"{key}_tooltip"),
+            text_box("support", TEXT_X, 34, TEXT_WIDTH, f"{key}_support", tip=f"{key}_tooltip"),
+            text_box("next", TEXT_X, 58, TEXT_WIDTH, f"{key}_next", height=64, tip=f"{key}_tooltip")]
     return (f"guiTypes = {{\n\tcontainerWindowType = {{\n\t\tname = \"{name}\"\n\t\tposition = {{ x = 0 y = 0 }}\n"
             f"\t\tsize = {{ width = 100% height = 126 }}\n\n" + "\n".join(out) + "\t}\n}\n")
 
@@ -110,7 +112,9 @@ def federal(c, s: dict, tag: str) -> str:
         f' {key}_month: "Each month: [?{key}_change|+=2]"',
         f' {key}_support: "States that recognize us: §Y[?{p}_fed_recognisers|0]§! of [?{p}_fed_recognisers_needed|0] needed"',
         f' {key}_next: "[GetDsaFedNextStep]"',
-        f' {key}_tooltip: "§YRises every month§!\\n' + each([
+        f' {key}_tooltip: "§YLegitimacy§!: [?{legit}|1] of 100\\nHow far the states accept Washington as the government of the Union. '
+        f'§Y[?{p}_fed_recognisers|0]§! states recognize us, and proclaiming the Union restored takes §Y[?{p}_fed_recognisers_needed|0]§!.\\n\\n'
+        f'§YEach month§!, now [?{key}_change|+=2]\\n' + each([
             ("Always", s["monthly_gain"]), (f"Stability above {s['stable_above']:.0%}", s["stable_gain"]),
             ("Each member of the Compact", s["member_gain"]), ("Each state that recognizes us", s["recognition_gain"])])
         + "\\n\\n§YRises when§!\\n" + each([
@@ -118,7 +122,7 @@ def federal(c, s: dict, tag: str) -> str:
             ("States accept our ruling in a dispute", s["arbitrated"]), ("We end a war between states that recognize us", s["mediated"]),
             ("The Compact wins a member's war", s["defended_won"])])
         + "\\n\\n§YFalls when§!\\n" + each([
-            ("A state declines the Compact", s["declined"]), ("A state rejects our authority", s["rejected"]),
+            ("The Army governs, each month", -0.3), ("A state declines the Compact", s["declined"]), ("A state rejects our authority", s["rejected"]),
             ("A state defies our ruling", s["defied"]), ("We stand aside from a war we could end", s["stood_aside"]),
             ("We claim federal property by force", -5), ("The Compact loses a member's war", s["defended_lost"]),
             ("We call a Convention of the States", -s["admit_cost"])])

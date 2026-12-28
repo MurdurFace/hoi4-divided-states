@@ -10,6 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import IDEOLOGIES, MOD, ROOT, VANILLA_TAGS, enabled_nations, load_table  # noqa: E402
+import check_panels  # noqa: E402
 from spelling import american
 
 errors: list[str] = []
@@ -294,6 +295,7 @@ def main() -> None:
     check_requirements(loc_keys)
     check_dead_ends()
     check_red_badge()
+    check_panels.check(err)
     check_remnant()
     check_nations(loc_keys)
     if errors:

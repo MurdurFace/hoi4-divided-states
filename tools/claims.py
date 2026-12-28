@@ -131,7 +131,7 @@ def build(c) -> None:
             c.loc.append(f' {key}_value: "§Y[?{tag}.{legit[tag]}|0]§!"')
         else:
             c.loc.append(f' {key}_value: ""')
-        rows.append(text_box(f"{key}_value", BAR_X + 67, y + 3, 26, f"{key}_value", align="right", height=18))
+        rows.append(text_box(f"{key}_value", BAR_X + 67, y + 3, 26, f"{key}_value", align="right", height=18, tip=f"{key}_tooltip"))
         rows.append(text_box(f"{key}_status", BAR_X + 104, y + 3, 206, f"{key}_status", height=18).replace("\t\t}\n", f"{tip}\t\t}}\n"))
         properties.append(f"\t\t\t{key}_bar = {{ frame = {p}_un_{tag.lower()}_frame }}\n")
         triggers += [f"\t\t\t{x}_visible = {{ {stands[tag]} }}\n" for x in shown]

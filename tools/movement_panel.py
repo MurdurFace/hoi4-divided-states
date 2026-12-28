@@ -197,12 +197,12 @@ def build(c) -> None:
             row.append(icon(f"{mid}_mark", f"GFX_{p}_bar_mark", BAR_X + at - 3, 6 - BAR_UP, tip))
             if rights:
                 triggers.append(f"\t\t\t{mid}_mark_visible = {{ {unmet} }}\n")
-        row.append(text_box(f"{mid}_value", BAR_X + 107, 3, 26, f"{key}_value", align="right", height=18))
+        row.append(text_box(f"{mid}_value", BAR_X + 107, 3, 26, f"{key}_value", align="right", height=18, tip=f"{key}_tooltip"))
         for way, when in (("up", up), ("down", down)):
             if when:
                 row.append(icon(f"{mid}_{way}", f"GFX_{p}_trend_{way}", BAR_X + 137, 7, tip))
                 triggers.append(f"\t\t\t{mid}_{way}_visible = {{ {when[0]} }}\n")
-        row.append(text_box(f"{mid}_status", BAR_X + 151, 3, 100, f"{key}_status", height=18))
+        row.append(text_box(f"{mid}_status", BAR_X + 151, 3, 100, f"{key}_status", height=18, tip=f"{key}_tooltip"))
 
         # The two actions.
         if m.get("court_opinion"):

@@ -110,9 +110,9 @@ class Board:
                        f' {key}_next: "{self.choose("gauge_step", steps)}"', f' {key}_tooltip: "{tip}"']
         pointed = f"\t\t\tpdx_tooltip = \"{key}_tooltip\"\n"
         self.head = [icon("gauge_face", f"GFX_{self.p}_gauge_{face}", GAUGE_X, GAUGE_Y, pointed), icon("gauge_needle", f"GFX_{self.p}_gauge_needle", GAUGE_X, GAUGE_Y, pointed),
-                     text_box("gauge_value", GAUGE_X, GAUGE_Y + 98, GAUGE_WIDTH, f"{key}_value", "hoi_18mbs", "center", 24),
-                     *(text_box(f"gauge_line_{n}", TEXT_X, 14 + 20 * n, TEXT_WIDTH, f"{key}_line_{n}") for n in range(len(lines))),
-                     text_box("gauge_next", TEXT_X, 18 + 20 * len(lines), TEXT_WIDTH, f"{key}_next", height=64)]
+                     text_box("gauge_value", GAUGE_X, GAUGE_Y + 98, GAUGE_WIDTH, f"{key}_value", "hoi_18mbs", "center", 24, f"{key}_tooltip"),
+                     *(text_box(f"gauge_line_{n}", TEXT_X, 14 + 20 * n, TEXT_WIDTH, f"{key}_line_{n}", tip=f"{key}_tooltip") for n in range(len(lines))),
+                     text_box("gauge_next", TEXT_X, 18 + 20 * len(lines), TEXT_WIDTH, f"{key}_next", height=64, tip=f"{key}_tooltip")]
 
     def button(self, bid: str, slot: int, label: str, title: str, desc: str, free: str, effect: str, *, cost: int = 0, shown: str = "", lit: str = "",
                second: list[tuple[str, str]] = (), locks: list[tuple[str, str]] = (), small: bool = False, wide: bool = False, closing: str = "§GClick to do it.§!") -> None:

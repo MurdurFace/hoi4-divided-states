@@ -10,6 +10,7 @@ Not released yet.
 - The Columbus Restoration has a gauge like Washington's, with the Ohio Statehouse on its face. Beside it stand what each month brings, how many states recognize Columbus and the next step.
 - Militia you call out and regiments you raise have names of their own, such as 3rd Connecticut Militia. Until now they all shared one name.
 - Every movement has texts of its own: what courting it means, what a crackdown does and to whom, and what it says when it demands power or wants a league. The effects are unchanged.
+- Point at any number in our panels and it now says what it is, including both gauges, the movements and the rival claims. Washington's gauge also shows what the Army's rule costs each month.
 - The first league focuses and Found a League of Our Own now explain what a league is, what comes next and what it can become.
 
 ## 1.7.1 - your decisions at a glance
