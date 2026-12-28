@@ -212,6 +212,13 @@ def build(c) -> None:
         return out
     opinions: dict[str, int] = {}
     dec, acts = [f"{cat} = {{"], []
+    pulled = data.get("pulls", {})
+    missing = []
+    for mid, m in movements.items():         # each says its own thing: until 1.7.2 they shared one text with the name changed
+        needs = ["crack_down", "court" if mid in ordinary else "concede", *(["demand"] if m.get("demands") else []), *(["league"] if mid in pulled else [])]
+        missing += [f"data/movements.toml: {mid} has no text for {x}" for x in needs if not m.get(x)]
+    if missing:
+        raise SystemExit("\n".join(["Content problems:", *missing]))
     for mid, m in ordinary.items():
         v = var(mid)
         ideo = m["ideology"]
@@ -252,9 +259,9 @@ def build(c) -> None:
                 "\t\t}",
                 "\t}"]
         c.loc += [f' {p}_crack_down_{mid}: "Crack Down on {m["name"]}"',
-                  f' {p}_crack_down_{mid}_desc: "Police, the Guard and the courts against {m["name"]}. It weakens the movement; it also makes enemies."',
+                  f' {p}_crack_down_{mid}_desc: "{m["crack_down"]}"',
                   f' {p}_court_{mid}: "Court {m["name"]}"',
-                  f' {p}_court_{mid}_desc: "Speeches, appointments and favors for {m["name"]}. It strengthens the movement and its cause."',
+                  f' {p}_court_{mid}_desc: "{m["court"]}"',
                   f' {p}_mv_{mid}_name: "{m["name"]}"']
     dec.append("}")
     c.emit(f"common/decisions/{p}_movements.txt", "\n".join(dec) + "\n")
@@ -287,10 +294,10 @@ def build(c) -> None:
             f"\t\tclamp_variable = {{ var = {var(mid)} min = 0 max = 100 }}",
             f"\t\t{p}_movements_update_drift = yes",
             "\t}", "}\n"]))
-        c.loc += [f' {eid}.t: "{m["name"]} Demands Power"',
-                  f' {eid}.d: "{m["name"]} now commands the streets, and its leaders demand that the government step aside. Conceding means a change of government; refusing means confrontation."',
-                  f' {eid}.a: "Hand over power."',
-                  f' {eid}.b: "Refuse, and hold the line."']
+        c.loc += [f' {eid}.t: "{m["demand"]["title"]}"',
+                  f' {eid}.d: "{m["demand"]["text"]}"',
+                  f' {eid}.a: "{m["demand"]["yes"]}"',
+                  f' {eid}.b: "{m["demand"]["no"]}"']
     ev += pull_events
     c.emit(f"events/{p}_movement.txt", "\n".join(ev))
     c.known_events.update(f"{p}_movement.{n}" for n in range(1, len(movements) + 1))
@@ -348,11 +355,9 @@ def pull_effects(c, s: dict, movements: dict, pulls: dict, var) -> tuple[str, li
             "\toption = {", f"\t\tname = {eid}.b", "\t\tai_chance = { base = 50 }",
             f"\t\t{down} add_stability = -0.03 {p}_movements_update_drift = yes", "\t}",
             "}\n"]))
-        name, league = movements[mid]["name"], blocs[pull["bloc"]]["name"]
-        c.loc += [f' {eid}.t: "{name} Wants the League"',
-                  f' {eid}.d: "{name} is now the strongest organization in half our counties, and its people look to [{leader}.GetNameDef] '
-                  f'and the {league}. Its speakers say the state should join, and they fill the halls when they say it. '
-                  f'Joining would please them; refusing will cost us."',
+        words, league = movements[mid].get("league", {"title": "", "text": ""}), blocs[pull["bloc"]]["name"]
+        c.loc += [f' {eid}.t: "{words["title"]}"',
+                  f' {eid}.d: "{words["text"].format(leader=f"[{leader}.GetNameDef]", league=league)}"',
                   f' {eid}.a: "Send delegates to [{leader}.GetNameDef]."',
                   f' {eid}.b: "Our future is decided here."']
     if pulls:

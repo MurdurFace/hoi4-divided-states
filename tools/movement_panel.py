@@ -210,14 +210,14 @@ def build(c) -> None:
         else:
             brings = in_words(f"{p}_court_{mid}_spirit")
         said = f"For {2 * days if m.get('court_opinion') else days} days: {brings}"
-        actions = [("court", s["court_cost"], BAR_X + 247, f"Court {m['name']}", f"Speeches, appointments and favors for {m['name']}.",
+        actions = [("court", s["court_cost"], BAR_X + 247, f"Court {m['name']}", m["court"],
                     f"It gains §Y{s['court_amount']}§!, and the {IDEOLOGY[ideo]} side §Y3%§! popularity.\\n{said}")]
         if rights:       # the same effect, and the same price, as suppressing its demand (tools/rights.py)
-            actions.append(("crack", 0, BAR_X + 278, f"Crack Down on {m['name']}", "Raids, arrests and trials for people who ask for their rights.",
+            actions.append(("crack", 0, BAR_X + 278, f"Crack Down on {m['name']}", m["crack_down"],
                             f"It loses §Y{rights['suppress']}§!, and we lose §R{rights['suppress_stability'] * 100:g}%§! stability.\\n"
                             f"For {rights['suppress_days']} days: {in_words(rights['suppressed'])}"))
         else:
-            actions.append(("crack", s["crackdown_cost"], BAR_X + 278, f"Crack Down on {m['name']}", f"Police, the Guard and the courts against {m['name']}. It also makes enemies.",
+            actions.append(("crack", s["crackdown_cost"], BAR_X + 278, f"Crack Down on {m['name']}", m["crack_down"],
                             f"It loses §G{s['crackdown_amount']}§!, and we lose §R3%§! stability."))
         for what, cost, x, title, desc, result in actions:
             button = f"{mid}_{what}"
