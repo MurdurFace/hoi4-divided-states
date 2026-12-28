@@ -11,7 +11,7 @@ mod adds, one row for each mechanic, with a button for every decision that helps
 | Row | Buttons | Who sees it, and until when |
 | --- | --- | --- |
 | Public Works | Going Wage, Relief Rate, and the unpaid way where there is one | All, below five civilian factories |
-| A Plant for Arms | Commandeer | All, until the plant is taken or they have a military factory |
+| A Plant for Arms | Take Over | All, until the plant is taken or they have a military factory |
 | The Guard | Volunteers, Regiment, Militia | States and Washington, always |
 | The Capitol | Legislature, Favors | States and Washington, always |
 | A League of Our Own | Found One | States without an alliance, but not Hawaii or Washington |
@@ -24,7 +24,7 @@ finished by a hidden event (`dsa_works.2` and `.3`). The game gives a category o
 
 Seen in the game as Nevada, Georgia, Manitoba and Washington on 27 December 2026: every button except the camps and No Choice.
 
-## Commandeer a Plant
+## Take Over a Plant
 
 Eight states start with a military factory, and until 1.7 the others got one by focus, after half a year or more. Now a country without one may take over a
 plant, once: 35 political power, 3% stability and 60 days, for one military factory with its building slot and 500 rifles. The AI wants it early,

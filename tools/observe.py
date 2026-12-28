@@ -38,6 +38,12 @@ FOCUS_RE = re.compile(r"\n\t\tfocus=\{(.*?)\n\t\t\}", re.S)
 NATIONS = Path(__file__).resolve().parent.parent / "data" / "nations.toml"
 
 
+def faction_name(block: str) -> str:
+    """Its own name, or for the base game's alliances, which have none in the save, their template's. Spymasters have names too, further in."""
+    own = re.search(r'(?m)^\tname="([^"]*)"', block) or re.search(r'(?m)^\ttemplate="(?:faction_template_)?([^"]*)"', block)
+    return own[1] if own else ""
+
+
 def home_states():
     """state id -> the nation it starts with, from the mod's data."""
     import tomllib
@@ -157,7 +163,7 @@ def blocs(text, states):
     for f in re.finditer(r"\nfaction=\{(.*?)\n\}", text, re.S):
         mem = re.search(r"members=\{([^}]*)\}", f.group(1))
         mem = re.findall(r'"(\w+)"', mem.group(1)) if mem else []
-        name = (re.search(r'name="([^"]*)"', f.group(1)) or [None, ""])[1]
+        name = faction_name(f.group(1))
         inside.update(mem)
         rows.append({"date": date, "faction": name, "members": " ".join(mem), "size": len(mem),
                      "recognising_fed": " ".join(sorted(t for t in mem if t in rec))})
@@ -172,7 +178,7 @@ def powers(text):
     faction = {}
     for f in re.finditer(r"\nfaction=\{(.*?)\n\}", text, re.S):
         mem = re.search(r"members=\{([^}]*)\}", f.group(1))
-        name = (re.search(r'name="([^"]*)"', f.group(1)) or [None, ""])[1]
+        name = faction_name(f.group(1))
         faction |= {t: name for t in re.findall(r'"(\w+)"', mem.group(1) if mem else "")}
     wars = WAR_RE.findall(text)
     start = text.find("\ncountries={")

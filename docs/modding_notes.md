@@ -300,3 +300,10 @@ For checking script while you write, there is also [CWTools](https://marketplace
 - A sprite with `effectFile = "gfx/FX/buttonstate.lua"` greys out while its button is locked.
 - `$other_key$` is not filled in inside a `pdx_tooltip` that also calls scripted localisation. Write the text out.
 - `visible_when_empty = yes` keeps a category on screen when none of its decisions is visible.
+- The window of a category has a fixed height. For a panel that grows and shrinks, make one category for each number of rows, each with its own
+  window, and let a variable choose the one that is visible.
+- A text box laid over a button takes the pointer from it but passes a click on. Give the text the button's tooltip as well. An icon laid over a
+  button takes the click too, unless it has `alwaystransparent = yes`.
+- A flag from `[TAG.GetFlag]` or `[?var.GetFlag]` works inside a text box.
+- The effects of a button get no automatic tooltip, unlike those of a decision. Everything it does has to be put into words.
+- Measure a label before you place it: the `.fnt` files under `gfx/fonts` give the width of each letter (`xadvance`).

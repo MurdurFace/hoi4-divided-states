@@ -255,7 +255,7 @@ def panel(c, d: dict, where: str, decisions: dict) -> None:
                 c.errors.append(f"{where}: {did}: no words for the {u}")
             if x.get("note"):
                 lines.append(x["note"])
-            locks, second, free = [*manual, *auto], [tuple(y) for y in x.get("second", [])], " ".join(filter(None, (seen, script(needs))))
+            locks, second, free = [*manual, *auto], [tuple(y) for y in x.get("second", [])], " ".join(filter(None, ("" if shown == seen else seen, script(needs))))
             after = ""
             if wait:
                 rest = f"has_country_flag = {did}_rest"
