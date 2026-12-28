@@ -373,6 +373,10 @@ def build(c) -> None:
                 f"NOT = {{ has_country_flag = {flag(did, 'no_surrender')} }} NOT = {{ has_country_flag = {flag(did, 'asked')} }} }} "
                 f"set_country_flag = {{ flag = {flag(did, 'asked')} value = 1 days = 14 }} country_event = {{ id = {ns}.{i * 10 + 5} }} }} }}")
         weekly.append(f"\tif = {{ limit = {{ has_global_flag = {flag(did, 'war')} OR = {{ tag = {a} tag = {b} }} }} {vs(did, check)} }}")
+        # One side is gone, or serves the other: a standoff has nobody to end it, and its spirit would stay for good.
+        for us, them in ((a, b), (b, a)):
+            weekly.append(f"\tif = {{ limit = {{ tag = {us} has_global_flag = {flag(did, 'standoff')} NOT = {{ has_global_flag = {flag(did, 'war')} }} "
+                          f"OR = {{ NOT = {{ country_exists = {them} }} is_subject_of = {them} }} }} {log(f'{did} standoff closed {them}')} {flag(did, 'settle')} = yes }}")
     weekly.append("}\n")
     eff.append("\n".join(weekly))
 

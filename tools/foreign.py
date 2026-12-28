@@ -361,7 +361,11 @@ def build(c) -> None:
             f"NOT = {{ has_country_flag = {flag(did, 'no_surrender')} }} NOT = {{ has_country_flag = {flag(did, 'asked')} }} }} "
             f"set_country_flag = {{ flag = {flag(did, 'asked')} value = 1 days = 14 }} country_event = {{ id = {ns}.{i * 10 + 5} }} }} }} }}")
         # The state is gone (annexed in some other war): the dispute closes.
-        weekly.append(f"\tif = {{ limit = {{ has_global_flag = {flag(did, 'war')} NOT = {{ country_exists = {S} }} {is_foe(did)} }} {flag(did, 'settle')} = yes }}")
+        weekly.append(f"\tif = {{ limit = {{ OR = {{ has_global_flag = {flag(did, 'war')} has_global_flag = {flag(did, 'standoff')} }} NOT = {{ country_exists = {S} }} {is_foe(did)} }} {flag(did, 'settle')} = yes }}")
+        # Nobody on the other side any more, or one side serves the other.
+        weekly.append(f"\tif = {{ limit = {{ tag = {S} has_global_flag = {flag(did, 'standoff')} NOT = {{ has_global_flag = {flag(did, 'war')} }} "
+                      f"OR = {{ NOT = {{ {any_foe(did)} }} {any_foe(did, f'OR = {{ is_subject_of = {S} {S} = {{ is_subject_of = PREV }} }}')} }} }} "
+                      f"{log(f'{did} standoff closed')} {flag(did, 'settle')} = yes }}")
     weekly.append("}\n")
     eff.append("\n".join(weekly))
     text = "\n".join(eff)
