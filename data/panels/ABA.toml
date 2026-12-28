@@ -1,0 +1,69 @@
+key = "aba"
+who = "original_tag = ABA"
+title = "Faith and Credit"
+says = "Whether people believe in our $25 a month, and in our paper. Prices in £pol_power"
+icon = "GFX_decision_category_generic_economy"
+priority = 112
+replaces = ["dsa_aba_faith_and_credit_category"]
+names = { dsa_aba_credit = "Credit" }
+
+[[row]]
+id = "faith"
+name = "Faith"
+status = [["has_country_flag = dsa_aba_promise_over", "[?dsa_aba_faith|0], promise dropped"], ["check_variable = { dsa_aba_faith < 30 }", "§R[?dsa_aba_faith|0], too low§!"], ["check_variable = { dsa_aba_faith > 59.9 }", "§G[?dsa_aba_faith|0], high§!"], ["", "[?dsa_aba_faith|0], high at 60"]]
+meter = { var = "dsa_aba_faith", mark = 60, color = "democratic" }
+tip = "How far people believe that they will get their $25 a month, from 0 to 100: §Y[?dsa_aba_faith|1]§! now.\\n\\nEach month: no dividend §R-2§!, five dollars §G+1§!, twenty-five dollars §G+3§!, oil §G+0.5§!. Once the promise is dropped it drifts to 50.\\n\\nFrom 60, where the mark is: @dsa_aba_faith_high_spirit@.\\nBelow 30: @dsa_aba_faith_low_spirit@.\\nBelow 10 the backbenchers revolt."
+[[row.button]]
+id = "dsa_aba_sunday_broadcast"
+label = "Radio"
+
+[[row]]
+id = "credit"
+name = "Credit"
+status = [["check_variable = { dsa_aba_credit < 25 }", "§R[?dsa_aba_credit|0], too low§!"], ["check_variable = { dsa_aba_credit > 59.9 }", "§G[?dsa_aba_credit|0], high§!"], ["", "[?dsa_aba_credit|0], high at 60"]]
+meter = { var = "dsa_aba_credit", mark = 60 }
+tip = "Whether our paper is taken for money, from 0 to 100: §Y[?dsa_aba_credit|1]§! now.\\n\\nEach month: a dividend of five dollars §R-1§!, of twenty-five dollars §R-7§!, a debt in default §R-0.5§!, balanced books §G+0.5§!, oil §G+0.5§!.\\n\\nFrom 60, where the mark is: @dsa_aba_credit_high_spirit@.\\nBelow 25: @dsa_aba_credit_low_spirit@.\\nBelow 10 the shops shut."
+[[row.button]]
+id = "dsa_aba_pay_a_coupon"
+label = "Pay Debt"
+
+[[row]]
+id = "dividend"
+name = "The Dividend"
+shown = "always = yes"
+status = [["has_idea = dsa_aba_dividend_25_spirit", "§G$25 a month§!"], ["has_idea = dsa_aba_dividend_5_spirit", "§Y$5 a month§!"], ["has_country_flag = dsa_aba_dividend_open", "Not paid"], ["", "A focus allows it"]]
+tip = "The government promised every adult $25 a month. Five dollars need Credit at 55, and twenty-five need it at 25."
+[[row.button]]
+id = "dsa_aba_pay_five_dollars"
+label = "Pay $5"
+slot = 0
+[[row.button]]
+id = "dsa_aba_pay_twenty_five_dollars"
+label = "Pay $25"
+slot = 1
+[[row.button]]
+id = "dsa_aba_stop_the_dividend"
+label = "Stop"
+slot = 2
+
+[[row]]
+id = "paper"
+name = "Certificates"
+shown = "has_country_flag = dsa_aba_certificates_open"
+status = [["has_idea = dsa_aba_certificates_spirit", "§YIn use§!"], ["", "None in use"]]
+tip = "Paper the province prints itself, which has to be stamped every week to stay good. It needs Credit at 25."
+[[row.button]]
+id = "dsa_aba_issue_certificates"
+label = "Issue"
+
+[[row]]
+id = "debts"
+name = "Private Debts"
+shown = "always = yes"
+status = [["has_idea = dsa_aba_debt_moratorium_spirit", "§GOn hold§!"], ["has_country_flag = dsa_aba_bill_debts", "§YOttawa is deciding§!"], ["", "Must be paid"]]
+tip = "What farmers and shops owe to the banks. A law can put it on hold for a year."
+[[row.button]]
+id = "dsa_aba_a_holiday_from_debt"
+label = "Put Off"
+locks = [["has_country_flag = dsa_aba_bill_debts", "The bill is before Ottawa."]]
+does = "While we are a province, Ottawa decides within 5 days. If the bill becomes law we gain @dsa_aba_debt_moratorium_spirit@ for 365 days.\\n§YFaith§! rises by §G10§!, §YCredit§! falls by §R10§!."

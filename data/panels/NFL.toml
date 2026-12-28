@@ -1,0 +1,100 @@
+key = "nfl"
+who = "original_tag = NFL"
+title = "Solvency and Consent"
+says = "What London wants to see before we govern ourselves again. Prices in £pol_power"
+icon = "GFX_decision_category_generic_independence"
+priority = 112
+replaces = ["dsa_nfl_future_category", "dsa_nfl_ore_category", "dsa_nfl_labrador_category"]
+names = { dsa_nfl_solvency = "Solvency", dsa_nfl_consent = "Consent" }
+
+[[row]]
+id = "solvency"
+name = "Solvency"
+status = [["OR = { has_country_flag = dsa_nfl_dominion_restored has_country_flag = dsa_nfl_joined_canada }", "[?dsa_nfl_solvency|0] of 100"],
+          ["check_variable = { dsa_nfl_solvency > 59.9 }", "§G[?dsa_nfl_solvency|0], enough§!"], ["", "[?dsa_nfl_solvency|0] of 60 needed"]]
+meter = { var = "dsa_nfl_solvency", mark = 60 }
+tip = "How nearly the country pays its own way, from 0 to 100: §Y[?dsa_nfl_solvency|1]§! now. A National Convention needs 60, where the mark is.\\n\\nEach month:\\n  The ore is under contract: §G+1§!\\n  We are at war: §G+1§!\\n  The country is on the dole: §R-0.5§!\\n\\nFocuses and events move it too."
+[[row.button]]
+id = "dsa_nfl_ask_for_a_grant"
+label = "Grant"
+does = "London decides within 5 days."
+
+[[row]]
+id = "consent"
+name = "Consent"
+status = [["OR = { has_country_flag = dsa_nfl_dominion_restored has_country_flag = dsa_nfl_joined_canada }", "[?dsa_nfl_consent|0] of 100"],
+          ["check_variable = { dsa_nfl_consent > 59.9 }", "§G[?dsa_nfl_consent|0], enough§!"], ["", "[?dsa_nfl_consent|0] of 60 needed"]]
+meter = { var = "dsa_nfl_consent", mark = 60, color = "democratic" }
+tip = "How far the people agree to the way they are governed, from 0 to 100: §Y[?dsa_nfl_consent|1]§! now. A National Convention needs 60, where the mark is.\\n\\nEach month:\\n  A democratic government: §G+1§!\\n  A non-aligned or fascist one, while Consent is above 30: §R-0.5§!\\n\\nFocuses and events move it too."
+[[row.button]]
+id = "dsa_nfl_a_public_meeting"
+label = "Meeting"
+
+[[row]]
+id = "convention"
+name = "The Convention"
+shown = "NOT = { has_country_flag = dsa_nfl_dominion_restored } NOT = { has_country_flag = dsa_nfl_joined_canada }"
+status = [["has_country_flag = dsa_nfl_put_off", "London said not yet"], ["has_country_flag = dsa_nfl_the_national_convention_used", "§GIt has been called§!"],
+          ["date < 1937.3.1", "From March 1937"], ["AND = { check_variable = { dsa_nfl_solvency > 59 } check_variable = { dsa_nfl_consent > 59 } }", "§GReady§!"], ["", "Not ready"]]
+tip = "Elected members decide what the country may vote on: the Commission as it is, our own government again, or union with a neighbor. The vote is final.\\n\\nIt needs Solvency and Consent at 60, peace, and a date after March 1, 1937. A focus lowers the Solvency it needs to 50."
+[[row.button]]
+id = "dsa_nfl_the_national_convention"
+label = "Call It"
+does = "The members sit within 60 days, and then the country votes.\\nStability: §R-3%§!"
+locks = [["NOT = { OR = { check_variable = { dsa_nfl_solvency > 59 } AND = { has_country_flag = dsa_nfl_question_asked check_variable = { dsa_nfl_solvency > 49 } } } }", "Solvency must be 60 or more."]]
+[[row.button]]
+id = "dsa_nfl_ask_again"
+label = "Ask Again"
+does = "London decides within 5 days whether we become a dominion again."
+
+[[row]]
+id = "ore"
+name = "Bell Island Ore"
+status = [["has_idea = dsa_nfl_ore_germany_spirit", "Sold to Germany"], ["has_idea = dsa_nfl_ore_britain_spirit", "Sold to Britain"],
+          ["dsa_nfl_ore_contracted = yes", "Sold to Sydney"], ["", "§RNo buyer§!"]]
+tip = "The iron mine at Wabana sells its ore to one buyer at a time, for a year. While there is a contract, Solvency rises by 1 a month."
+[[row.button]]
+id = "dsa_nfl_ore_for_germany"
+label = "Germany"
+locks = [["dsa_nfl_ore_contracted = yes", "The ore is sold already."], ["ENG = { has_war_with = GER }", "Britain is at war with Germany."]]
+does = "@dsa_nfl_ore_germany_spirit@ for 360 days.\\n§YSolvency§! rises by §G10§!.\\nFrom 1938 Britain will hold it against us."
+[[row.button]]
+id = "dsa_nfl_ore_to_sydney"
+label = "Sydney"
+locks = [["dsa_nfl_ore_contracted = yes", "The ore is sold already."]]
+does = "Nova Scotia decides within 3 days whether to buy."
+[[row.button]]
+id = "dsa_nfl_ore_for_britain"
+label = "Britain"
+locks = [["dsa_nfl_ore_contracted = yes", "The ore is sold already."]]
+
+[[row]]
+id = "labrador"
+name = "Labrador"
+shown = "has_country_flag = dsa_nfl_labrador_for_sale owns_state = 332"
+status = [["", "§YOpen to offers§!"]]
+tip = "Labrador can be sold to Quebec for good, or pledged for a loan. Each can be tried once."
+[[row.button]]
+id = "dsa_nfl_sell_labrador"
+label = "Sell It"
+does = "Quebec decides within 5 days whether to buy.\\n§YConsent§! falls by §R10§!."
+[[row.button]]
+id = "dsa_nfl_pledge_to_ottawa"
+label = "Ottawa"
+does = "Ottawa decides within 5 days whether to lend."
+locks = [["NOT = { CAN = { check_variable = { dsa_ca_gold > 30 } } }", "The Bank of Canada has less than $30 million in gold."]]
+[[row.button]]
+id = "dsa_nfl_pledge_to_new_york"
+label = "New York"
+does = "The government that holds New York decides within 5 days whether to lend."
+
+[[row]]
+id = "boundary"
+name = "The Boundary"
+status = [["", "Disputed by Quebec"]]
+shown = "has_country_flag = dsa_nfl_height_of_land owns_state = 332"
+tip = "The award of 1927 gave us Labrador up to the height of land. Quebec has never accepted it."
+[[row.button]]
+id = "dsa_nfl_mark_the_boundary"
+label = "Mark It"
+does = "Quebec answers within 10 days."

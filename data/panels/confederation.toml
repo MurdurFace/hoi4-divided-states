@@ -1,0 +1,79 @@
+key = "cnf"
+who = "OR = { dsa_ca_founding_province = yes original_tag = CSD }"
+title = "The Suspended Confederation"
+says = "Where we stand with Ottawa and with the other provinces. Prices in £pol_power"
+icon = "GFX_decision_category_generic_foreign_policy"
+priority = 113
+replaces = ["dsa_ca_confederation_category", "dsa_br_left_behind_category", "dsa_prairie_category"]
+names = { dsa_ca_standing = "Our standing" }
+
+[[row]]
+id = "standing"
+name = "Our Standing"
+shown = "is_subject_of = CAN"
+status = [["has_country_flag = dsa_ca_signed", "§G[?dsa_ca_standing|0], terms signed§!"], ["check_variable = { dsa_ca_standing < 40 }", "§R[?dsa_ca_standing|0]§! of 40 for terms"], ["", "§G[?dsa_ca_standing|0]§!, enough for terms"]]
+meter = { var = "dsa_ca_standing", mark = 40 }
+tip = "Our standing with Ottawa, from 0 to 100: §Y[?dsa_ca_standing|0]§! now. Until we sign new terms it falls by §R1§! a month.\\n\\nFrom 40, where the mark is, we can ask for new terms. Below 40 the province can vote on leaving. A government that is not democratic can call that vote at any standing."
+[[row.button]]
+id = "dsa_ca_ask_for_new_terms"
+label = "Terms"
+[[row.button]]
+id = "dsa_ca_vote_on_leaving"
+label = "Vote"
+locks = [["NOT = { OR = { check_variable = { dsa_ca_standing < 40 } has_country_flag = dsa_ca_ready_to_leave NOT = { has_government = democratic } } }", "Our standing with Ottawa must be below 40."]]
+does = "The province votes in 40 days on leaving Canada.\\nStability: §R-5%§!, unless a focus has prepared the vote"
+
+[[row]]
+id = "gold"
+name = "The Bank of Canada"
+shown = "is_subject_of = CAN"
+status = [["CAN = { check_variable = { dsa_ca_gold > 15 } }", "$[?CAN.dsa_ca_gold|0] million in gold"], ["", "§R$[?CAN.dsa_ca_gold|0] million in gold§!"]]
+tip = "The gold that Ottawa can lend from: §Y$[?CAN.dsa_ca_gold|0] million§!. It lends while it has more than $15 million."
+[[row.button]]
+id = "dsa_ca_ask_for_a_loan"
+label = "Loan"
+locks = [["NOT = { CAN = { check_variable = { dsa_ca_gold > 15 } } }", "The Bank of Canada has no more than $15 million."]]
+
+[[row]]
+id = "back"
+name = "Confederation"
+status = [["", "We have left it"]]
+tip = "We have left Canada. Ottawa may take us back."
+[[row.button]]
+id = "dsa_ca_return_to_confederation"
+label = "Go Back"
+locks = [["CAN = { has_capitulated = yes }", "Canada has lost its war."]]
+
+[[row]]
+id = "prairie"
+name = "Prairie Conference"
+status = [["has_country_flag = dsa_prairie_united", "§GOne legislature§!"], ["has_country_flag = dsa_prairie_member", "§GWe are a member§!"], ["has_global_flag = dsa_prairie_table_broken", "§RBroken up§!"], ["", "Not called yet"]]
+tip = "Alberta, Saskatchewan and Manitoba can share a health board, a wheat office and the cost of relief. Members gain @dsa_prairie_pool_spirit@.\\n\\nAfter a year as a member we can propose one legislature. A war between members breaks the conference up for three years."
+[[row.button]]
+id = "dsa_prairie_call_the_conference"
+label = "Call"
+locks = [["has_global_flag = dsa_prairie_table_broken", "A war between members broke the conference up."], ["NOT = { dsa_prairie_someone_to_ask = yes }", "There is no other prairie government to invite."]]
+does = "The other prairie governments answer within 7 days."
+[[row.button]]
+id = "dsa_prairie_propose_one_legislature"
+label = "Unite"
+locks = [["has_global_flag = dsa_prairie_table_broken", "A war between members broke the conference up."], ["NOT = { has_country_flag = { flag = dsa_prairie_member days > 365 } }", "We must have been a member for a year."], ["NOT = { dsa_prairie_someone_at_the_table = yes }", "No other member is at peace."]]
+does = "The other members vote within 14 days."
+[[row.button]]
+id = "dsa_prairie_leave_the_conference"
+label = "Leave"
+does = "Ends @dsa_prairie_pool_spirit@."
+
+[[row]]
+id = "left"
+name = "The Ones Who Left"
+status = [["", "Independent of us"]]
+tip = "Part of our country has left it and has a government of its own."
+[[row.button]]
+id = "dsa_br_invite_them_home"
+label = "Invite"
+does = "Each of them answers within 4 days. Those who agree come back with a charter and a government of their own."
+[[row.button]]
+id = "dsa_br_close_the_road"
+label = "Blockade"
+does = "The city loses §R4§! of its stores a month while the road is closed.\\nStability: §R-8%§!\\nWe gain @dsa_br_farmers_without_customers_spirit@ for 180 days."

@@ -1,0 +1,96 @@
+key = "nvs"
+who = "original_tag = NVS"
+title = "The Threat to Leave"
+says = "What the threat to leave Canada is worth, and what it buys. Prices in £pol_power"
+icon = "GFX_decision_category_generic_independence"
+priority = 112
+replaces = ["dsa_nvs_threat_category", "dsa_nvs_harbor_category"]
+
+[[row]]
+id = "threat"
+name = "The Threat"
+shown = "is_subject_of = CAN"
+status = [["check_variable = { dsa_nvs_threat > 39.9 }", "§G[?dsa_nvs_threat|0], believed§!"], ["", "[?dsa_nvs_threat|0] of 40 needed"]]
+meter = { var = "dsa_nvs_threat", mark = 40, color = "fascism" }
+tip = "How far Ottawa believes that we would leave, from 0 to 100: §Y[?dsa_nvs_threat|0]§! now. Asking for better terms needs 40, where the mark is.\\n\\nIt falls by §R1§! a month. Each request costs §R25§! of it, and lowers the most it can ever be by §R15§!: §Y[?dsa_nvs_ceiling|0]§! now. We have used it §Y[?dsa_nvs_times|0]§! times."
+[[row.button]]
+id = "dsa_nvs_a_repeal_meeting"
+label = "Rally"
+locks = [["NOT = { check_variable = { dsa_nvs_ceiling > dsa_nvs_threat } }", "The threat is as high as it can go."]]
+
+[[row]]
+id = "terms"
+name = "Better Terms"
+shown = "is_subject_of = CAN"
+status = [["dsa_nvs_has_asked = yes", "§YOttawa is deciding§!"], ["AND = { has_country_flag = dsa_nvs_won_relief has_country_flag = dsa_nvs_won_freight has_country_flag = dsa_nvs_won_coal has_country_flag = dsa_nvs_won_harbor }", "§GAll four won§!"],
+          ["check_variable = { dsa_nvs_threat > 39 }", "Ottawa will listen"], ["", "The threat is too low"]]
+tip = "Four things we can ask of Ottawa, one at a time. A request that is granted lights up. Each needs the threat at 40."
+[[row.button]]
+id = "dsa_nvs_ask_relief"
+label = "Relief"
+small = true
+shown = "is_subject_of = CAN"
+lit = "has_country_flag = dsa_nvs_won_relief"
+locks = [["has_country_flag = dsa_nvs_won_relief", "Ottawa has granted this."], ["dsa_nvs_has_asked = yes", "Ottawa has not answered our last request."], ["NOT = { check_variable = { dsa_nvs_threat > 39 } }", "The threat must be 40 or more."]]
+does = "Ottawa decides within 5 days. If it agrees we gain @dsa_nvs_relief_by_need_spirit@.\\nThe threat falls by §R25§!, and the most it can be by §R15§!."
+quiet = true
+[[row.button]]
+id = "dsa_nvs_ask_freight"
+label = "Freight"
+small = true
+shown = "is_subject_of = CAN"
+lit = "has_country_flag = dsa_nvs_won_freight"
+locks = [["has_country_flag = dsa_nvs_won_freight", "Ottawa has granted this."], ["dsa_nvs_has_asked = yes", "Ottawa has not answered our last request."], ["NOT = { check_variable = { dsa_nvs_threat > 39 } }", "The threat must be 40 or more."]]
+does = "Ottawa decides within 5 days. If it agrees we gain @dsa_nvs_freight_rates_spirit@.\\nThe threat falls by §R25§!, and the most it can be by §R15§!."
+quiet = true
+[[row.button]]
+id = "dsa_nvs_ask_coal"
+label = "Coal"
+small = true
+shown = "is_subject_of = CAN"
+lit = "has_country_flag = dsa_nvs_won_coal"
+locks = [["has_country_flag = dsa_nvs_won_coal", "Ottawa has granted this."], ["dsa_nvs_has_asked = yes", "Ottawa has not answered our last request."], ["NOT = { check_variable = { dsa_nvs_threat > 39 } }", "The threat must be 40 or more."]]
+does = "Ottawa decides within 5 days. If it agrees we gain @dsa_nvs_coal_subvention_spirit@.\\nThe threat falls by §R25§!, and the most it can be by §R15§!."
+quiet = true
+[[row.button]]
+id = "dsa_nvs_ask_harbor"
+label = "Harbor"
+small = true
+shown = "is_subject_of = CAN"
+lit = "has_country_flag = dsa_nvs_won_harbor"
+locks = [["has_country_flag = dsa_nvs_won_harbor", "Ottawa has granted this."], ["dsa_nvs_has_asked = yes", "Ottawa has not answered our last request."], ["NOT = { check_variable = { dsa_nvs_threat > 39 } }", "The threat must be 40 or more."]]
+does = "Ottawa decides within 5 days. If it agrees Halifax gains a naval base level and a level of infrastructure, and we gain §G10§! convoys.\\nThe threat falls by §R25§!, and the most it can be by §R15§!."
+quiet = true
+
+[[row]]
+id = "sydney"
+name = "Cape Breton"
+status = [["", "§RIt would stay§!"]]
+tip = "Cape Breton did not want to leave Canada with us, and may break away."
+[[row.button]]
+id = "dsa_nvs_settle_with_sydney"
+label = "Settle"
+
+[[row]]
+id = "winter"
+name = "The Winter Trade"
+shown = "country_exists = NBR"
+status = [["has_idea = dsa_nvs_rate_war_spirit", "§RA rate war§!"], ["has_idea = dsa_nvs_shared_winter_trade_spirit", "§GShared§!"], ["", "Saint John has it"]]
+tip = "When the St. Lawrence freezes, Canada's mails and grain go out by Halifax or by Saint John."
+[[row.button]]
+id = "dsa_nvs_the_winter_trade"
+label = "Bid"
+does = "New Brunswick answers within 4 days. It may share the trade with us or start a rate war."
+[[row.button]]
+id = "dsa_nvs_end_the_rate_war"
+label = "End It"
+does = "The rate war ends here and in New Brunswick."
+
+[[row]]
+id = "coal"
+name = "Bunker Coal"
+status = [["has_idea = dsa_nvs_two_unions_spirit", "§RThe mines are split§!"], ["", "For passing ships"]]
+tip = "Ships that cross the Atlantic can fill their bunkers at Halifax."
+[[row.button]]
+id = "dsa_nvs_bunker_coal"
+label = "Offer It"

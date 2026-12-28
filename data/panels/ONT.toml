@@ -1,0 +1,51 @@
+key = "ont"
+who = "original_tag = ONT"
+title = "Carrying Confederation"
+says = "What we pay to Ottawa each quarter, and where we buy power. Prices in £pol_power"
+icon = "GFX_decision_category_generic_industry"
+priority = 112
+daily = ["set_variable = { dsa_ont_until = 3 } subtract_from_variable = { dsa_ont_until = dsa_ont_month }"]
+replaces = ["dsa_ont_share_category", "dsa_ont_power_category"]
+
+[[row]]
+id = "share"
+name = "Our Taxes"
+shown = "is_subject_of = CAN"
+status = [["AND = { has_country_flag = dsa_ont_withholds check_variable = { dsa_ont_withheld > 1 } }", "§RKept, [?dsa_ont_withheld|0] quarters§!"], ["has_country_flag = dsa_ont_withholds", "§RKept§!"],
+          ["has_idea = dsa_ont_half_share_spirit", "§YHalf sent§!"], ["", "§GSent to Ottawa§!"]]
+tip = "More than half of the federal income tax is collected in Ontario. At the end of each quarter we send it, send half and bargain, or keep it.\\n\\nThe next quarter ends in §Y[?dsa_ont_until|0]§! months. The Bank of Canada holds §Y$[?CAN.dsa_ca_gold|0] million§!. After more than four quarters kept in a row, the other provinces buy elsewhere: @dsa_ont_no_customers_spirit@.\\n\\nA standing instruction repeats the last answer each quarter without asking."
+[[row.button]]
+id = "dsa_ont_give_a_standing_instruction"
+label = "Repeat It"
+quiet = true
+does = "Each quarter does the same as the last, and we are not asked."
+[[row.button]]
+id = "dsa_ont_withdraw_the_instruction"
+label = "Ask Again"
+slot = 0
+quiet = true
+does = "We are asked again at the end of each quarter."
+
+[[row]]
+id = "neighbor"
+name = "The Provinces"
+status = [["any_other_country = { dsa_ca_founding_province = yes is_subject_of = CAN check_variable = { dsa_ca_standing < 40 } }", "§ROne is in need§!"], ["", "None is in need"]]
+shown = "is_subject_of = CAN"
+tip = "A province is in need when its standing with Ottawa is below 40. We can pay for its winter, unless we keep our taxes from Ottawa."
+[[row.button]]
+id = "dsa_ont_carry_a_neighbor"
+label = "Help One"
+locks = [["has_country_flag = dsa_ont_withholds", "We are keeping our taxes from Ottawa."], ["NOT = { any_other_country = { dsa_ca_founding_province = yes is_subject_of = CAN check_variable = { dsa_ca_standing < 40 } } }", "No province is in need."]]
+
+[[row]]
+id = "power"
+name = "Hydro"
+shown = "always = yes"
+status = [["has_idea = dsa_ont_void_contracts_spirit", "§RContracts void§!"], ["has_idea = dsa_ont_niagara_alone_spirit", "Niagara alone"], ["has_idea = dsa_ont_contracts_settled_spirit", "§GSettled§!"], ["", "Power at cost"]]
+tip = "In April 1935 the legislature declared its contracts with four Quebec power companies void. The current is needed again."
+[[row.button]]
+id = "dsa_ont_buy_a_winters_current"
+label = "Quebec"
+[[row.button]]
+id = "dsa_ont_sell_the_night_load"
+label = "Buffalo"

@@ -1,0 +1,66 @@
+key = "col"
+who = "tag = OHI"
+title = "The Columbus Restoration"
+says = "How far the states accept a Union led from Columbus. Prices in £pol_power"
+icon = "GFX_decision_category_generic_democracy"
+priority = 106
+replaces = ["dsa_columbus_category"]
+
+[[row]]
+id = "claim"
+name = "Our Legitimacy"
+shown = "has_country_flag = dsa_columbus_restoration"
+status = [["has_country_flag = dsa_columbus_proclaimed", "§G[?dsa_col_legitimacy|0], proclaimed§!"], ["check_variable = { dsa_col_legitimacy > 79 }", "§G[?dsa_col_legitimacy|0], enough§!"], ["check_variable = { dsa_col_legitimacy > 39 }", "[?dsa_col_legitimacy|0], next at 80"], ["", "[?dsa_col_legitimacy|0], next at 40"]]
+meter = { var = "dsa_col_legitimacy", mark = 80, color = "democratic" }
+tip = "How far the states accept Columbus as the seat of the Union, from 0 to 100: §Y[?dsa_col_legitimacy|1]§! now.\\n\\nEach month: §G+0.2§!, and §G+0.15§! for each state that recognizes us. A new recognition adds §G3§!.\\n\\nAt 40 we can form the Columbus Compact. At 80, where the mark is, we can proclaim the Union."
+[[row.button]]
+id = "dsa_col_constitutional_convention"
+label = "Convene"
+does = "Our legitimacy rises by §G6§!."
+
+[[row]]
+id = "work"
+name = "In the States"
+shown = "has_country_flag = dsa_columbus_restoration"
+status = [["", "To gain recognition"]]
+tip = "Two smaller ways to raise our legitimacy. Each adds 3."
+[[row.button]]
+id = "dsa_col_fifth_corps_area"
+label = "The Guard"
+does = "Our legitimacy rises by §G3§!."
+[[row.button]]
+id = "dsa_col_envoys_from_columbus"
+label = "Envoys"
+does = "Our legitimacy rises by §G3§!."
+
+[[row]]
+id = "compact"
+name = "Columbus Compact"
+shown = "has_country_flag = dsa_columbus_restoration"
+status = [["has_country_flag = dsa_col_convene_used", "§GFormed§!"], ["check_variable = { dsa_col_legitimacy > 39 }", "§GReady to form§!"], ["", "Needs legitimacy 40"]]
+tip = "An alliance led by Ohio. Every state that recognizes Columbus and has no other alliance is invited."
+[[row.button]]
+id = "dsa_col_convene"
+label = "Form It"
+locks = [["NOT = { check_variable = { dsa_col_legitimacy > 39 } }", "Our legitimacy must be 40 or more."], ["NOT = { OR = { is_in_faction = no is_faction_leader = yes } }", "We are a member of another alliance."]]
+does = "We lead the Columbus Compact, and invite every state that recognizes us and has no alliance."
+
+[[row]]
+id = "union"
+name = "The Union"
+shown = "has_country_flag = dsa_columbus_restoration"
+status = [["has_country_flag = dsa_columbus_proclaimed", "§GProclaimed§!"], ["check_variable = { dsa_col_legitimacy > 79 }", "Needs 8 members"], ["", "Needs legitimacy 80"]]
+tip = "The United States, restored from Columbus. It needs legitimacy 80, and 8 members in our alliance or 8 regions under our control.\\n\\nAfterward states can be admitted to it one at a time."
+[[row.button]]
+id = "dsa_col_proclaim"
+label = "Proclaim"
+slot = 0
+locks = [["NOT = { check_variable = { dsa_col_legitimacy > 79 } }", "Our legitimacy must be 80 or more."], ["NOT = { OR = { num_faction_members > 7 num_of_controlled_states > 7 } }", "We need 8 members in our alliance, or 8 regions."]]
+does = "Columbus proclaims the Union.\\nStability: §G+10%§!\\nWar support: §G+5%§!\\nEvery state decides what it thinks of it."
+shown = "NOT = { has_country_flag = dsa_columbus_proclaimed }"
+[[row.button]]
+id = "dsa_col_offer_admission"
+label = "Admit"
+slot = 0
+locks = [["NOT = { check_variable = { dsa_col_legitimacy > 79 } }", "Our legitimacy must be 80 or more."]]
+does = "Our legitimacy falls by §R15§!.\\nOne state that may enter is asked to join the Union."

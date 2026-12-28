@@ -50,7 +50,7 @@ def build(c) -> None:
                 f"\t\tevery_controlled_state = {{ limit = {{ {ours} has_state_flag = {flag} }} {keep} }}",
                 f"\t\tevery_controlled_state = {{ limit = {{ {ours} NOT = {{ has_state_flag = {flag} }} {ready} }} {keep} }}",
                 f"\t\tevery_controlled_state = {{ limit = {{ {ours} NOT = {{ has_state_flag = {flag} }} NOT = {{ {ready} }} }} {keep} }}", "\t}"]
-    b.row("delegates", f"check_variable = {{ {more} > 0 }}", "§YThe Delegates§!", [(f"check_variable = {{ {more} = 1 }}", "One region without seats"), ("", f"[?{more}|0] regions without seats")],
+    b.row("delegates", f"check_variable = {{ {more} > 0 }}", "§YThe Delegates§!", [(f"check_variable = {{ {more} = 1 }}", "One without seats"), ("", f"[?{more}|0] without seats")],
           f"§YThe Delegates§!\\nTaken regions of our nation that are not cores yet. Once a region's compliance is above §Y{s['seat_compliance']}%§!, we can give its people seats in the legislature, and after "
           f"{s['seat_days']} days it becomes a core.\\n\\nAt most {SEATS} are listed, the ready ones first.")
     for i in range(SEATS):

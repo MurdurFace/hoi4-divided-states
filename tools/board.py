@@ -5,11 +5,25 @@ The game gives a category one window of a fixed height, so there is a category f
 Which rows show is worked out once a day and after each click; what a button says and whether it is open is read live."""
 from __future__ import annotations
 
+import re
+
+from movement_panel import BAR_LEFT, BAR_UP, FRAMES
 from own_feet import KEY_STEP, KEY_WIDTH, KEY_X, KEY_Y, STEP, TOP
 from movement_panel import icon
 from panels import text_box
 
 SMALL_WIDTH, SMALL_STEP = 84, 88
+FONT: dict[str, int] = {}
+
+
+def width_of(c, words: str) -> int:
+    """How wide a line is in the panels' font, in pixels. A number counts as three digits; a name filled in by the game counts as nothing."""
+    if not FONT:
+        text = (c.game / "gfx" / "fonts" / "hoi_16mbs.fnt").read_text(encoding="utf-8", errors="replace")
+        FONT.update({chr(int(i)): int(w) for i, w in re.findall(r"char id=(\d+)\s.*?xadvance=(\d+)", text)})
+    words = re.sub(r"£\w+", "MM", re.sub(r"\[(?!\?)[^\]]*\]", "", re.sub(r"\[\?[^\]]*\.Get\w+\]", "", re.sub(r"§.", "", words))))
+    words = re.sub(r"\[\?(?:\w+_)?(?:members|num_owned_states)\|0\]", "00", words)       # never more than two digits
+    return sum(FONT.get(ch, 9) for ch in re.sub(r"\[\?[^\]]*\]", "000", words))
 
 
 class Board:
@@ -17,6 +31,12 @@ class Board:
         """`who` is the trigger for the countries that have the panel; the AI never sees it."""
         self.c, self.k, self.title, self.says, self.who, self.picture, self.priority = c, f"{c.prefix}_{key}", title, says, who, picture, priority
         self.p, self.rows, self.texts, self.triggers, self.effects, self.daily = c.prefix, [], [], [], [], []
+        self.frames: list[str] = []
+        self.fits(says, 460, "the line at the top")
+
+    def fits(self, words: str, most: int, what: str) -> None:
+        if (w := width_of(self.c, words)) > most:
+            self.c.errors.append(f"{self.k}: {what}, '{words}', is {w} pixels wide and has room for {most}")
 
     def choose(self, name: str, options: list[tuple[str, str]]) -> str:
         """Words that change: the first option whose trigger holds, and nothing if none does."""
@@ -39,9 +59,23 @@ class Board:
 
     def row(self, rid: str, shown: str, name: str, status: list[tuple[str, str]], tip: str) -> None:
         key = f"{self.k}_{rid}"
+        for words in (name, *(w for _, w in status)):
+            self.fits(words, 144, f"row {rid}")
         self.c.loc += [f' {key}_name: "{name}"', f' {key}_status: "{self.choose(f"{rid}_state", status)}"', f' {key}_tooltip: "{tip}"']
         self.rows.append((rid, shown, [self.tipped(text_box(f"{rid}_name", 14, 1, 144, f"{key}_name", height=18), f"{key}_tooltip"),
                                        self.tipped(text_box(f"{rid}_status", 14, 17, 144, f"{key}_status", height=18), f"{key}_tooltip")]))
+
+    def meter(self, var: str, *, full: int = 100, mark: int | None = None, color: str = "neutrality") -> None:
+        """A bar in the first button's place of the last row, with a mark at the number that matters."""
+        rid, _, parts = self.rows[-1]
+        name, tip = f"m_{rid}", f"\t\t\t\tpdx_tooltip = \"{self.k}_{rid}_tooltip\"\n"
+        frame = f"{self.k}_{rid}_frame"
+        self.daily.append(f"\tset_variable = {{ {frame} = {var} }} divide_variable = {{ {frame} = {full / (FRAMES - 1):g} }} round_variable = {frame} "
+                          f"add_to_variable = {{ {frame} = 1 }} clamp_variable = {{ var = {frame} min = 1 max = {FRAMES} }}")
+        parts.append(icon(f"{name}_bar", f"GFX_{self.p}_bar_{color}", KEY_X - BAR_LEFT + 5, KEY_Y + 5 - BAR_UP, tip))
+        if mark is not None:
+            parts.append(icon(f"{name}_mark", f"GFX_{self.p}_bar_mark", KEY_X + 5 + round(mark * 100 / full) - 3, KEY_Y + 5 - BAR_UP, tip))
+        self.frames.append(f"\t\t\t{name}_bar = {{ frame = {frame} }}\n")
 
     def button(self, bid: str, slot: int, label: str, title: str, desc: str, free: str, effect: str, *, cost: int = 0, shown: str = "", lit: str = "",
                second: list[tuple[str, str]] = (), locks: list[tuple[str, str]] = (), small: bool = False, wide: bool = False, closing: str = "§GClick to do it.§!") -> None:
@@ -54,6 +88,9 @@ class Board:
         poor = f"NOT = {{ has_political_power > {cost - 0.1:g} }}"
         open_ = f"{free} has_political_power > {cost - 0.1:g}" if cost else free
         price = [*second, *([(open_, f"§Y{cost}§!"), (poor, f"§R{cost}§!"), ("", f"§g{cost}§!")] if cost else [])]
+        room = width - (10 if wide else 16)
+        beside = max((width_of(self.c, words) for _, words in price), default=0)
+        self.fits(label, room - (beside + 3 if beside else 0), f"button {bid}, beside {beside} pixels")
         why = [*locks, *([(poor, f"§RWe need {cost} political power.§!")] if cost else []), (open_, closing)]
         self.c.loc += [f' {key}_label: "{self.choose(f"{bid}_name", [(open_, label), *([(lit, label)] if lit else []), ("", f"§g{label}§!")])}"',
                        f' {key}_second: "{self.choose(f"{bid}_price", price) if price else ""}"',
@@ -95,7 +132,8 @@ class Board:
                            f"\t\tgridboxType = {{\n\t\t\tname = \"{k}_rows\"\n\t\t\tposition = {{ x = 0 y = {TOP} }}\n\t\t\tsize = {{ width = 508 height = {n * STEP} }}\n"
                            f"\t\t\tslotsize = {{ width = 508 height = {STEP} }}\n\t\t\tmax_slots_horizontal = 1\n\t\t\tformat = \"UPPER_LEFT\"\n\t\t}}\n\t}}\n")
             guis.append(f"\t{gui} = {{\n\t\tcontext_type = decision_category\n\t\twindow_name = \"{gui}_window\"\n\t\tvisible = {{ is_ai = no }}\n\t\tai_enabled = {{ always = no }}\n"
-                        f"\t\tdynamic_lists = {{\n\t\t\t{k}_rows = {{ array = {k}_shown value = v entry_container = \"[{k}_which_row]\" }}\n\t\t}}\n"
+                        f"\t\tdynamic_lists = {{\n\t\t\t{k}_rows = {{ array = {k}_shown value = v entry_container = \"[{k}_which_row]\" }}\n\t\t}}\n" +
+                        (f"\t\tproperties = {{\n{''.join(self.frames)}\t\t}}\n" if self.frames else "") +
                         f"\t\ttriggers = {{\n{''.join(self.triggers)}\t\t}}\n\t\teffects = {{\n{''.join(self.effects)}\t\t}}\n\t}}\n")
             cats.append(f"{cat} = {{\n\tpriority = {self.priority}\n\ticon = {self.picture}\n\tallowed = {{ always = yes }}\n"
                         f"\tvisible = {{ is_ai = no {self.who} check_variable = {{ {k}_rows = {n} }} }}\n\tvisible_when_empty = yes\n\tscripted_gui = {gui}\n}}\n")

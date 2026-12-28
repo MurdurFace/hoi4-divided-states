@@ -1,0 +1,102 @@
+key = "mnb"
+who = "original_tag = MNB"
+title = "The Broker"
+says = "Our agreements with the neighbors, and our votes in the House. Prices in £pol_power"
+icon = "GFX_decision_category_generic_trade"
+priority = 112
+replaces = ["dsa_mnb_broker_category"]
+
+[[row]]
+id = "agreements"
+name = "Agreements"
+shown = "always = yes"
+status = [["check_variable = { dsa_mnb_agreements > 4 }", "§G[?dsa_mnb_agreements|0] of 6, best terms§!"], ["check_variable = { dsa_mnb_agreements > 2 }", "§G[?dsa_mnb_agreements|0]§! of 6, next at 5"], ["check_variable = { dsa_mnb_agreements > 0 }", "§G[?dsa_mnb_agreements|0]§! of 6, next at 3"], ["", "None yet"]]
+tip = "Agreements in force: §Y[?dsa_mnb_agreements|0]§! of 6. Each lasts until a war ends it. A button lights up while its agreement holds.\\n\\nAt 1: @dsa_mnb_broker_1_spirit@.\\nAt 3: @dsa_mnb_broker_2_spirit@.\\nAt 5: @dsa_mnb_broker_3_spirit@."
+[[row.button]]
+id = "dsa_mnb_offer_skw"
+label = "Sask."
+slot = 0
+quiet = true
+shown = "country_exists = SKW"
+lit = "has_country_flag = dsa_mnb_deal_skw"
+locks = [["has_country_flag = dsa_mnb_deal_skw", "We have an agreement already."]]
+[[row.button]]
+id = "dsa_mnb_offer_aba"
+label = "Alberta"
+slot = 1
+quiet = true
+shown = "country_exists = ABA"
+lit = "has_country_flag = dsa_mnb_deal_aba"
+locks = [["has_country_flag = dsa_mnb_deal_aba", "We have an agreement already."]]
+[[row.button]]
+id = "dsa_mnb_offer_ont"
+label = "Ontario"
+slot = 2
+quiet = true
+shown = "country_exists = ONT"
+lit = "has_country_flag = dsa_mnb_deal_ont"
+locks = [["has_country_flag = dsa_mnb_deal_ont", "We have an agreement already."]]
+
+[[row]]
+id = "abroad"
+name = "Beyond Canada"
+status = [["OR = { has_country_flag = dsa_mnb_deal_ndk has_country_flag = dsa_mnb_deal_min has_country_flag = dsa_mnb_deal_eng }", "§GTrading§!"], ["", "No agreement"]]
+tip = "Agreements with countries outside Canada count like the others."
+[[row.button]]
+id = "dsa_mnb_offer_ndk"
+label = "N. Dakota"
+slot = 0
+quiet = true
+shown = "country_exists = NDK"
+lit = "has_country_flag = dsa_mnb_deal_ndk"
+locks = [["has_country_flag = dsa_mnb_deal_ndk", "We have an agreement already."]]
+[[row.button]]
+id = "dsa_mnb_offer_min"
+label = "Minnesota"
+slot = 1
+quiet = true
+shown = "country_exists = MIN"
+lit = "has_country_flag = dsa_mnb_deal_min"
+locks = [["has_country_flag = dsa_mnb_deal_min", "We have an agreement already."]]
+[[row.button]]
+id = "dsa_mnb_offer_eng"
+label = "Britain"
+slot = 2
+quiet = true
+shown = "country_exists = ENG"
+lit = "has_country_flag = dsa_mnb_deal_eng"
+locks = [["has_country_flag = dsa_mnb_deal_eng", "We have an agreement already."]]
+
+[[row]]
+id = "house"
+name = "The House"
+shown = "always = yes"
+status = [["NOT = { has_government = democratic }", "It has no say"], ["has_country_flag = dsa_mnb_all_party", "§GAll parties§!"], ["has_country_flag = dsa_mnb_labor_leads", "§GLabor leads§!"], ["check_variable = { dsa_mnb_votes < 28 }", "§R[?dsa_mnb_votes|0]§! of 55, needs 28"], ["", "§G[?dsa_mnb_votes|0]§! of 55, needs 28"]]
+tip = "The House has 55 members and a government needs 28 of them. Ours has §Y[?dsa_mnb_votes|0]§!. With fewer: @dsa_mnb_one_vote_short_spirit@.\\n\\nAfter an election without a winner, one other party can lend us its votes, and will want something for them."
+[[row.button]]
+id = "dsa_mnb_ask_social_credit"
+label = "S. Credit"
+slot = 0
+shown = "dsa_mnb_may_change_partners = yes"
+lit = "has_country_flag = dsa_mnb_with_social_credit"
+quiet = true
+locks = [["has_country_flag = dsa_mnb_with_social_credit", "This party lends us its votes already."]]
+does = "They lend us §G5§! votes, in place of any other party. We gain @dsa_mnb_partner_social_credit_spirit@."
+[[row.button]]
+id = "dsa_mnb_ask_the_conservatives"
+label = "Cons."
+slot = 1
+shown = "dsa_mnb_may_change_partners = yes"
+lit = "has_country_flag = dsa_mnb_with_conservatives"
+quiet = true
+locks = [["has_country_flag = dsa_mnb_with_conservatives", "This party lends us its votes already."]]
+does = "They lend us §G16§! votes, in place of any other party. We gain @dsa_mnb_partner_conservatives_spirit@."
+[[row.button]]
+id = "dsa_mnb_ask_labor"
+label = "Labor"
+slot = 2
+shown = "dsa_mnb_may_change_partners = yes"
+lit = "has_country_flag = dsa_mnb_with_labor"
+quiet = true
+locks = [["has_country_flag = dsa_mnb_with_labor", "This party lends us its votes already."]]
+does = "They lend us §G7§! votes, in place of any other party. We gain @dsa_mnb_partner_labor_spirit@."

@@ -1,0 +1,41 @@
+key = "ott"
+who = "original_tag = CAN"
+title = "Holding Confederation Together"
+says = "The gold in the Bank, and the provinces that sign new terms. Prices in £pol_power"
+icon = "GFX_decision_category_generic_foreign_policy"
+priority = 112
+replaces = ["dsa_ca_ottawa_category"]
+names = { dsa_ca_gold = "The gold, in millions of dollars," }
+
+[[row]]
+id = "gold"
+name = "The Bank of Canada"
+status = [["check_variable = { dsa_ca_gold < 26 }", "§R$[?dsa_ca_gold|0] million in gold§!"], ["", "§G$[?dsa_ca_gold|0] million in gold§!"]]
+tip = "The gold in the Bank of Canada: §Y$[?dsa_ca_gold|0] million§!.\\n\\nEach month: §G+2§! while Ontario is a province and sends its taxes, §R-3§! otherwise.\\n\\nLoans, conferences and new terms are paid from it."
+
+[[row]]
+id = "provinces"
+name = "The Provinces"
+status = [["any_subject_country = { dsa_ca_founding_province = yes check_variable = { dsa_ca_standing < 45 } }", "§RSome are restless§!"], ["", "No urgent need"]]
+tip = "A province with a standing below 45 is restless, and below 40 it can vote on leaving. The standing of a province without new terms falls by 1 a month."
+[[row.button]]
+id = "dsa_ca_dominion_provincial_conference"
+label = "Meet All"
+locks = [["NOT = { any_subject_country = { dsa_ca_founding_province = yes } }", "No province is left in Canada."]]
+does = "Costs §R$10 million§! in gold.\\nThe standing of every province in Canada rises by §G10§!."
+[[row.button]]
+id = "dsa_ca_wheat_and_wages"
+label = "Help One"
+locks = [["NOT = { any_subject_country = { dsa_ca_founding_province = yes check_variable = { dsa_ca_standing < 45 } } }", "No province has a standing below 45."]]
+does = "Costs §R$15 million§! in gold.\\nOne province with a standing below 45 gains §G10§! and @dsa_ca_ottawa_loan_spirit@ for a year."
+
+[[row]]
+id = "terms"
+name = "New Terms"
+status = [["has_idea = dsa_ca_new_confederation_spirit", "§GProclaimed§!"], ["check_variable = { dsa_ca_signed_count > 4 }", "§G[?dsa_ca_signed_count|0] signed, enough§!"], ["", "[?dsa_ca_signed_count|0] of 5 signed"]]
+tip = "Provinces that have signed new terms: §Y[?dsa_ca_signed_count|0]§!. With 5 a new Confederation can be proclaimed. The provinces ask for terms, and we answer."
+[[row.button]]
+id = "dsa_ca_proclaim_the_new_confederation"
+locks = [["NOT = { check_variable = { dsa_ca_signed_count > 4 } }", "Five provinces have to sign new terms first."]]
+label = "Proclaim"
+does = "We and every province that has signed gain @dsa_ca_new_confederation_spirit@."

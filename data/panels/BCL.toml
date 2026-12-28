@@ -1,0 +1,96 @@
+key = "bcl"
+who = "original_tag = BCL"
+title = "Customers for the Coast"
+says = "How far our four customers trust us, and what we sell them. Prices in £pol_power"
+icon = "GFX_decision_category_generic_naval"
+priority = 112
+replaces = ["dsa_bcl_customers_category", "dsa_bcl_mountain_rate_category", "dsa_csd_convention_category"]
+
+[[row]]
+id = "tokyo"
+name = "Japan"
+shown = "country_exists = JAP"
+status = [["has_war_with = JAP", "§RAt war§!"], ["has_country_flag = dsa_bcl_embargo", "§RWe do not sell§!"], ["has_idea = dsa_bcl_surtax_again_spirit", "§R[?dsa_bcl_tokyo|0], against us§!"], ["has_idea = dsa_bcl_yokohama_contract_spirit", "§G[?dsa_bcl_tokyo|0], a contract§!"], ["", "[?dsa_bcl_tokyo|0] of 60 needed"]]
+meter = { var = "dsa_bcl_tokyo", mark = 60 }
+tip = "How far Japan trusts us, from 0 to 100: §Y[?dsa_bcl_tokyo|0]§! now. It drifts by 1 a month toward §Y[?dsa_bcl_rest_tokyo|0]§!.\\n\\nAt §G60§!, until it falls below 50: @dsa_bcl_yokohama_contract_spirit@.\\nAt §R20§!, until it reaches 30: @dsa_bcl_surtax_again_spirit@.\\n\\nDeals with Britain and with Washington state cost §R5§! each."
+[[row.button]]
+id = "dsa_bcl_sell_tokyo"
+label = "Sell"
+note = "If Japan agrees, it trusts us §G10§! more. Britain and California trust us §R5§! less each."
+
+[[row]]
+id = "crown"
+name = "Britain"
+shown = "country_exists = ENG"
+status = [["has_war_with = ENG", "§RAt war§!"], ["has_idea = dsa_bcl_london_shops_elsewhere_spirit", "§R[?dsa_bcl_crown|0], against us§!"], ["has_idea = dsa_bcl_imperial_preference_spirit", "§G[?dsa_bcl_crown|0], a contract§!"], ["", "[?dsa_bcl_crown|0] of 60 needed"]]
+meter = { var = "dsa_bcl_crown", mark = 60 }
+tip = "How far Britain and Ottawa trust us, from 0 to 100: §Y[?dsa_bcl_crown|0]§! now. It drifts by 1 a month toward §Y[?dsa_bcl_rest_crown|0]§!.\\n\\nAt §G60§!, until it falls below 50: @dsa_bcl_imperial_preference_spirit@.\\nAt §R20§!, until it reaches 30: @dsa_bcl_london_shops_elsewhere_spirit@.\\n\\nDeals with Japan and with California cost §R5§! each."
+[[row.button]]
+id = "dsa_bcl_sell_crown"
+label = "Sell"
+locks = [["ENG = { has_capitulated = yes }", "Britain has lost its war."]]
+note = "If Britain agrees, it trusts us §G10§! more. Japan and Washington state trust us §R5§! less each."
+
+[[row]]
+id = "california"
+name = "California"
+shown = "dsa_pacific_speaks = yes"
+status = [["has_war_with = @PACIFIC", "§RAt war§!"], ["has_idea = dsa_bcl_gray_ships_spirit", "§R[?dsa_bcl_california|0], against us§!"], ["has_idea = dsa_bcl_san_pedro_run_spirit", "§G[?dsa_bcl_california|0], a contract§!"], ["", "[?dsa_bcl_california|0] of 60 needed"]]
+meter = { var = "dsa_bcl_california", mark = 60 }
+tip = "How far [dsa_pacific_voice.GetNameDef] trusts us, from 0 to 100: §Y[?dsa_bcl_california|0]§! now. It drifts by 1 a month toward §Y[?dsa_bcl_rest_california|0]§!.\\n\\nAt §G60§!, until it falls below 50: @dsa_bcl_san_pedro_run_spirit@.\\nAt §R20§!, until it reaches 30: @dsa_bcl_gray_ships_spirit@.\\n\\nDeals with Japan and with Washington state cost §R5§! each."
+[[row.button]]
+id = "dsa_bcl_sell_california"
+label = "Sell"
+note = "If it agrees, it trusts us §G10§! more. Britain and Washington state trust us §R5§! less each."
+
+[[row]]
+id = "olympia"
+name = "Washington State"
+shown = "country_exists = WSH"
+status = [["has_war_with = WSH", "§RAt war§!"], ["has_idea = dsa_bcl_nobody_loads_spirit", "§R[?dsa_bcl_olympia|0], against us§!"], ["has_idea = dsa_bcl_open_strait_spirit", "§G[?dsa_bcl_olympia|0], a contract§!"], ["", "[?dsa_bcl_olympia|0] of 60 needed"]]
+meter = { var = "dsa_bcl_olympia", mark = 60 }
+tip = "How far Washington state trusts us, from 0 to 100: §Y[?dsa_bcl_olympia|0]§! now. It drifts by 1 a month toward §Y[?dsa_bcl_rest_olympia|0]§!.\\n\\nAt §G60§!, until it falls below 50: @dsa_bcl_open_strait_spirit@.\\nAt §R20§!, until it reaches 30: @dsa_bcl_nobody_loads_spirit@.\\n\\nDeals with Britain and with California cost §R5§! each."
+[[row.button]]
+id = "dsa_bcl_sell_olympia"
+label = "Agree"
+note = "If it agrees, it trusts us §G10§! more. Japan and California trust us §R5§! less each."
+
+[[row]]
+id = "envoy"
+name = "The Most Nervous"
+shown = "always = yes"
+status = [["OR = { check_variable = { dsa_bcl_tokyo < 26 } check_variable = { dsa_bcl_crown < 26 } check_variable = { dsa_bcl_california < 26 } check_variable = { dsa_bcl_olympia < 26 } }", "§ROne is at 25 or less§!"], ["", "None at 25 or less"]]
+tip = "An envoy can calm every customer that trusts us 25 or less, before it turns on us at 20."
+[[row.button]]
+id = "dsa_bcl_an_envoy_to_the_most_nervous"
+label = "Envoy"
+locks = [["NOT = { OR = { check_variable = { dsa_bcl_tokyo < 26 } check_variable = { dsa_bcl_crown < 26 } check_variable = { dsa_bcl_california < 26 } check_variable = { dsa_bcl_olympia < 26 } } }", "No customer trusts us so little."]]
+
+[[row]]
+id = "rate"
+name = "The Mountain Rate"
+status = [["has_country_flag = dsa_bcl_grain_fee", "We charge a fee"], ["has_country_flag = dsa_bcl_rate_refused", "§RAlberta refused§!"], ["", "We pay for it"]]
+tip = "It costs more to haul freight through the mountains than across the prairie, and one province or the other has to pay the difference."
+[[row.button]]
+id = "dsa_bcl_press_alberta"
+label = "Press"
+slot = 0
+[[row.button]]
+id = "dsa_bcl_a_fee_on_prairie_grain"
+label = "Fee"
+slot = 1
+[[row.button]]
+id = "dsa_bcl_meet_at_the_divide"
+label = "Meet"
+slot = 2
+
+[[row]]
+id = "columbia"
+name = "Columbia"
+status = [["OR = { has_country_flag = dsa_csd_salmon_signed has_country_flag = dsa_csd_smoke_signed }", "§GA treaty stands§!"], ["", "No river treaty yet"]]
+tip = "One river, one run of salmon and one coast, under three governments. The convention asks Washington state and Oregon to join in one."
+[[row.button]]
+id = "dsa_csd_call_the_convention"
+does = "Washington state and Oregon answer within 6 days, and the convention closes after 30."
+label = "Call It"
+locks = [["NOT = { OR = { country_exists = WSH country_exists = ORE } }", "Neither neighbor is there to ask."]]

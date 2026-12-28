@@ -1,0 +1,72 @@
+key = "brk"
+who = "dsa_br_is_breakaway = yes"
+title = "Whose Country Is This?"
+says = "Our food, and the countries that we could belong to. Prices in £pol_power"
+icon = "GFX_decision_category_generic_independence"
+priority = 112
+replaces = ["dsa_city_stores_category", "dsa_br_belonging_category"]
+names = { dsa_city_stores = "The stores" }
+
+[[row]]
+id = "stores"
+name = "The Stores"
+shown = "dsa_br_is_free_city = yes"
+status = [["has_idea = dsa_city_empty_shelves_spirit", "§R[?dsa_city_stores|0], shelves empty§!"], ["has_idea = dsa_city_full_shelves_spirit", "§G[?dsa_city_stores|0], full§!"], ["", "[?dsa_city_stores|0], [?dsa_city_change|+0] a month"]]
+meter = { var = "dsa_city_stores", mark = 75 }
+tip = "How full the warehouses are, from 0 to 100: §Y[?dsa_city_stores|0]§! now, and [?dsa_city_change|+0] each month.\\n\\nThe city eats: §R-3§!\\nThe old province sells to us: §G+3§!\\nThe neighbors sell to us: §G+3§!\\nWe belong to a larger country: §G+3§!\\nThe road is closed: §R-4§!\\nFocuses add to it.\\n\\nFrom 75, where the mark is: @dsa_city_full_shelves_spirit@.\\nAt 0, until it reaches 25: @dsa_city_empty_shelves_spirit@."
+[[row.button]]
+id = "dsa_city_buy_food"
+label = "Buy"
+locks = [["NOT = { dsa_city_can_trade = yes }", "We cannot trade."]]
+does = "The stores rise by §G15§!.\\nCivilian production: §R-150§!"
+[[row.button]]
+id = "dsa_city_ration"
+label = "Ration"
+does = "The stores rise by §G15§!.\\nStability: §R-3%§!"
+
+[[row]]
+id = "sellers"
+name = "Who Sells Food"
+shown = "dsa_br_is_free_city = yes"
+status = [["has_country_flag = dsa_city_road_closed", "§RThe road is closed§!"], ["AND = { has_country_flag = dsa_city_province_sells has_country_flag = dsa_city_supplier_sells }", "§GProvince and neighbors§!"], ["has_country_flag = dsa_city_province_sells", "§GThe old province§!"], ["has_country_flag = dsa_city_supplier_sells", "§GThe neighbors§!"], ["", "§RNo regular seller§!"]]
+tip = "Those who grow food can agree to sell it to us regularly. Each brings 3 a month."
+[[row.button]]
+id = "dsa_city_ask_the_province"
+label = "Province"
+slot = 0
+does = "The old province decides within days."
+[[row.button]]
+id = "dsa_city_ask_the_neighbors"
+label = "Neighbors"
+slot = 1
+does = "The nearest country that grows food decides within days."
+
+[[row]]
+id = "home"
+name = "Whom We Join"
+status = [["", "We stand alone"]]
+tip = "A charter from the old province, a seat beside the other provinces or a governor from London would each leave us our own government. A focus decides which of them we may ask for."
+[[row.button]]
+id = "dsa_br_ask_to_go_home"
+label = "Province"
+slot = 0
+does = "The old province decides whether to give us a charter."
+[[row.button]]
+id = "dsa_br_ask_ottawa"
+label = "Ottawa"
+slot = 1
+[[row.button]]
+id = "dsa_br_ask_london"
+label = "London"
+slot = 2
+
+[[row]]
+id = "notice"
+name = "Our Overlord"
+status = [["", "We answer to another"]]
+tip = "We have our own government, and answer to another country in the rest."
+[[row.button]]
+id = "dsa_br_go_our_own_way"
+label = "Leave"
+locks = [["has_country_flag = dsa_br_new_here", "We have only just joined."]]
+does = "We are independent again.\\nStability: §R-5%§!"

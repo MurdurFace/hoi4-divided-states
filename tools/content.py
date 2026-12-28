@@ -858,6 +858,13 @@ class Content:
     # ------------------------------------------------------------------ build ----
 
     def build(self) -> None:
+        self.out: dict[str, str | bytes] = {}       # every file so far, for the tools that read what another has written
+        emit = self.emit
+
+        def keep(rel: str, text: str | bytes, **more) -> None:
+            self.out[rel] = text
+            emit(rel, text, **more)
+        self.emit = keep
         for tag, n in self.nations.items():
             if n.get("portrait") and n["portrait"] not in self.refs.gfx \
                     and not n["portrait"].startswith(f"GFX_portrait_{self.prefix}_"):
@@ -955,6 +962,8 @@ class Content:
         proclaim_panel.build(self)
         import emergency_panel
         emergency_panel.build(self)
+        import country_panels
+        country_panels.build(self)
         import claims
         claims.build(self)
         import installations
