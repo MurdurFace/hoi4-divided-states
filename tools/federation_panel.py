@@ -92,7 +92,7 @@ def build(c) -> None:
         b.button(f"write_{kind}", i, label, title, f"In §Y{uni['write_days']}§! days: {w(f'{p}_constitution_{kind}_spirit')}{more}", f"{on['union']} {no(third)} {no(written)} {no(has('drafting'))}",
                  f"set_country_flag = {{ flag = {p}_drafting value = 1 days = {uni['write_days'] + 5} }} set_country_flag = {p}_drafts_{kind} country_event = {{ id = {p}_road.17 days = {uni['write_days']} }} "
                  f"set_variable = {{ {p}_draft_until = global.num_days }} add_to_variable = {{ {p}_draft_until = {uni['write_days']} }}",
-                 cost=uni["write_cost"], lit=f"OR = {{ {done} {busy} }}", second=[(done, "§GDone§!"), (busy, f"§Y[?{draft}|0]d§!")],
+                 cost=uni["write_cost"], shown=f"OR = {{ {no(written)} {done} }}", lit=f"OR = {{ {done} {busy} }}", second=[(done, "§GDone§!"), (busy, f"§Y[?{draft}|0]d§!")],
                  locks=[(done, "§GThis is our constitution.§!"), (busy, f"§YReady in [?{draft}|0] days.§!"), (written, "§ROur constitution is written.§!"), (has("drafting"), "§RThe convention is writing the other one.§!")])
     invite = b.days("invite", f"{p}_invite_until", uni["invite_cooldown"])
     b.row("new_union", f"{on['union']} {no(third)}", "§YThe New Union§!", [("", f"States [?{p}_members|0]/{uni['members']}, land [?num_owned_states|0]/{uni['regions']}")],
