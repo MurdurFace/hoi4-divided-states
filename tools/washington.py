@@ -64,20 +64,23 @@ def build(c) -> None:
               f'governor, but Washington decides war and peace and takes a share of its industry."']
 
     # ------------------------------------------------------------ monthly ----
-    monthly = [f"{p}_fed_washington_monthly = {{",
+    # What Federal Pay brings in and costs a month, kept for the panel (data/panels/FED.toml)
+    income, upkeep = f"{p}_fed_pay_income", f"{p}_fed_pay_upkeep"
+    monthly = [f"{p}_fed_count_the_pay = {{",
+               f"\tset_variable = {{ {income} = {pay['base_income']} }}",
+               f"\tset_temp_variable = {{ var = members value = 0 }}",
+               f"\tevery_country = {{ limit = {{ {is_member} }} {FED} = {{ add_to_variable = {{ {income} = {pay['member_income']} }} "
+               f"if = {{ limit = {{ has_country_flag = {p}_fed_taxation }} add_to_variable = {{ {income} = {pay['tax_income']} }} }} }} }}",
+               f"\tif = {{ limit = {{ is_faction_leader = yes }} set_temp_variable = {{ var = members value = num_faction_members }} "
+               f"multiply_temp_variable = {{ var = members value = {pay['compact_income']} }} add_to_variable = {{ {income} = members }} }}",
+               f"\tevery_controlled_state = {{ limit = {{ is_coastal = yes }} {FED} = {{ add_to_variable = {{ {income} = {pay['port_income']} }} }} }}",
+               f"\tif = {{ limit = {{ has_country_flag = {p}_fed_dollar }} add_to_variable = {{ {income} = {pay['dollar_income']} }} }}",
+               f"\tset_variable = {{ {upkeep} = num_divisions }}", f"\tmultiply_variable = {{ {upkeep} = {pay['division_upkeep']} }}",
+               f"\tadd_to_variable = {{ {upkeep} = {pay['base_upkeep']} }}", "}\n",
+               f"{p}_fed_washington_monthly = {{",
                # Federal Pay
-               f"\tif = {{ limit = {{ has_country_flag = {p}_fed_treasury_open }}",
-               f"\t\tset_temp_variable = {{ var = income value = {pay['base_income']} }}",
-               f"\t\tevery_country = {{ limit = {{ {is_member} }} add_to_temp_variable = {{ var = income value = {pay['member_income']} }} "
-               f"if = {{ limit = {{ {FED} = {{ has_country_flag = {p}_fed_taxation }} }} add_to_temp_variable = {{ var = income value = {pay['tax_income']} }} }} }}",
-               f"\t\tif = {{ limit = {{ is_faction_leader = yes }} set_temp_variable = {{ var = members value = num_faction_members }} "
-               f"multiply_temp_variable = {{ var = members value = {pay['compact_income']} }} add_to_temp_variable = {{ var = income value = members }} }}",
-               f"\t\tevery_controlled_state = {{ limit = {{ is_coastal = yes }} add_to_temp_variable = {{ var = income value = {pay['port_income']} }} }}",
-               f"\t\tif = {{ limit = {{ has_country_flag = {p}_fed_dollar }} add_to_temp_variable = {{ var = income value = {pay['dollar_income']} }} }}",
-               "\t\tset_temp_variable = { var = upkeep value = num_divisions }",
-               f"\t\tmultiply_temp_variable = {{ var = upkeep value = {pay['division_upkeep']} }}",
-               f"\t\tadd_to_temp_variable = {{ var = upkeep value = {pay['base_upkeep']} }}",
-               f"\t\tadd_to_variable = {{ var = {tre} value = income }}", f"\t\tsubtract_from_variable = {{ var = {tre} value = upkeep }}",
+               f"\tif = {{ limit = {{ has_country_flag = {p}_fed_treasury_open }}", f"\t\t{p}_fed_count_the_pay = yes",
+               f"\t\tadd_to_variable = {{ {tre} = {income} }}", f"\t\tsubtract_from_variable = {{ {tre} = {upkeep} }}",
                f"\t\tclamp_variable = {{ var = {tre} min = 0 max = {pay['max']} }}",
                f"\t\tif = {{ limit = {{ check_variable = {{ {tre} < 0.01 }} }}",
                f"\t\t\tset_country_flag = {p}_fed_army_unpaid",

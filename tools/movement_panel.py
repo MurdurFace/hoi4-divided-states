@@ -25,6 +25,8 @@ MODIFIERS = {
     "army_org_factor": ("division organization", 1),
     "production_speed_infrastructure_factor": ("infrastructure construction speed", 1), "convoy_escort_efficiency": ("convoy escort efficiency", 1),
     "resistance_growth_on_our_occupied_states": ("resistance growth in the regions we occupy", -1),
+    "command_power_gain_mult": ("command power gain", 1), "experience_gain_army_factor": ("army experience gain", 1), "planning_speed": ("planning speed", 1),
+    "defensive_war_stability_factor": ("stability in a defensive war", 1), "offensive_war_stability_factor": ("stability in an offensive war", 1),
     "stability_factor": ("stability", 1), "war_support_factor": ("war support", 1), "consumer_goods_factor": ("consumer goods factories", -1),
     "trade_opinion_factor": ("opinion of us among trading partners", 1), "political_power_factor": ("political power gain", 1),
     "production_speed_industrial_complex_factor": ("civilian factory construction speed", 1),

@@ -1,0 +1,44 @@
+# Washington's Treasury (tools/washington.py).
+key = "pay"
+who = "tag = FED has_country_flag = dsa_fed_treasury_open"
+title = "The Treasury"
+says = "The money that pays the Army, and where to find more. Prices in £pol_power"
+icon = "GFX_decision_category_generic_economy"
+priority = 104
+replaces = ["dsa_fed_treasury_category"]
+daily = ["dsa_fed_count_the_pay = yes set_variable = { dsa_fed_pay_net = dsa_fed_pay_income } subtract_from_variable = { dsa_fed_pay_net = dsa_fed_pay_upkeep }"]
+
+[[row]]
+id = "treasury"
+name = "The Treasury"
+status = [["check_variable = { dsa_fed_treasury < 0.01 }", "§REmpty, the Army unpaid§!"], ["check_variable = { dsa_fed_pay_net < 0 }", "[?dsa_fed_treasury|0], §R[?dsa_fed_pay_net|1]§! a month"],
+          ["", "[?dsa_fed_treasury|0], §G+[?dsa_fed_pay_net|1]§! a month"]]
+meter = { var = "dsa_fed_treasury", full = 200, color = "neutrality" }
+tip = "What Washington has to spend, up to 200: §Y[?dsa_fed_treasury|1]§! now.\\n\\nEach month:\\n  Income: §G+[?dsa_fed_pay_income|1]§!, from the Member States, the Compact and the ports we hold\\n  Pay of the Army: §R-[?dsa_fed_pay_upkeep|1]§!, 1 and 0.2 for each division\\n\\nAt nothing the Army goes unpaid, and each month it may mutiny."
+[[row.button]]
+id = "dsa_fed_customs"
+label = "Customs"
+does = "Treasury: §G+10§!"
+locks = [["NOT = { any_controlled_state = { is_coastal = yes } }", "We hold no port."]]
+[[row.button]]
+id = "dsa_fed_print_notes"
+label = "Print"
+shown = "always = yes"
+does = "Treasury: §G+25§!\\nStability: §R-5%§!\\nPrinted [?dsa_fed_notes_printed|0] of 4 times."
+
+[[row]]
+id = "lenders"
+name = "Others' Money"
+status = [["", "Members and lenders"]]
+tip = "Once the Union is respected again, its Member States can be assessed for their share. Once London recognizes us, the City will lend against the federal bonds, once."
+[[row.button]]
+id = "dsa_fed_assess_members"
+label = "Assess"
+does = "Treasury: §G+5§! for each Member State\\nLegitimacy: §R-1§!"
+locks = [["check_variable = { dsa_fed_legitimacy < 60 }", "Our legitimacy must be 60 or more."], ["NOT = { any_country = { is_subject_of = FED has_autonomy_state = autonomy_dsa_member_state } }", "No state has joined us as a Member State."]]
+[[row.button]]
+id = "dsa_fed_london_loan"
+label = "Loan"
+shown = "always = yes"
+does = "Treasury: §G+50§!\\n@dsa_fed_foreign_creditors_spirit@ for 730 days."
+locks = [["NOT = { has_country_flag = dsa_fed_london_recognised }", "London has not recognized us."]]

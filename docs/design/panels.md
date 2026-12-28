@@ -28,11 +28,13 @@ paragraph above the list. The panels put the number, what it means and the butto
 | Movements, Restoring the Union | everyone it concerns | `tools/movement_panel.py`, `tools/claims.py` |
 | The rules of one country or a few | see `data/panels/` | `tools/country_panels.py` |
 
-`data/panels/` holds the nine provinces, Newfoundland, Ottawa, the shared Confederation panel of the provinces, the breakaways and free cities,
-Columbia, the Columbus Restoration, Arizona's river and Hawaii's islands.
+`data/panels/` holds the nine provinces, Newfoundland, Ottawa, the shared Confederation panel of the provinces, the parts of a province that may
+leave it, the breakaways and free cities, Columbia, the Columbus Restoration, the charter of a league, Washington's treasury, Arizona's river
+and Hawaii's islands.
 
 **Left as the game's own rows:** Alaska, Guam, Samoa, the installations, foreign trade, divisions, machines, treaties and title, and the
-countries overseas. They are lists of single choices with no number behind them, and their longer names and texts are the point.
+countries overseas, and Washington's embassies. They are lists of single choices with no number behind them, and their longer names and texts are the point.
+Conquered Land and Federal Claims are lists as well, because they are chosen on the map.
 
 ## How a file in `data/panels/` works
 
