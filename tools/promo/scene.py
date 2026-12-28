@@ -18,8 +18,8 @@ import scene as desk  # noqa: E402
 
 JOB = json.loads(Path(desk.ARGS[4]).read_text())
 VIEW = 10.12                                    # units the picture is wide, at the desk
-PANEL, PANEL_AT, TURN = 5.2, (-1.88, .98), 1.2       # the shot's width, its middle, and how far it is turned, in degrees
-PIECE_AT, PLATE_AT, PLATE = (3.02, 1.42), (3.02, -.84), (3.1, .86)
+PANEL, TALLEST, PANEL_AT, TURN = 5.2, 3.1, (-1.88, .72), 1.2       # the shot's width and most height, its middle, and its turn in degrees
+PIECE_AT, PLATE_AT, PLATE = (3.02, 1.4), (3.02, -.84), (3.1, .86)
 BOARD_TOP, TITLE_FOOT = -1.56, -2.62
 
 
@@ -83,7 +83,8 @@ def main() -> None:
     glass.surface.inputs["Base Color"].default_value = desk.colour("050505")
 
     # the frame: black steel with a brass line at its outer and its inner edge
-    w, h = PANEL / 2, PANEL / 2 * JOB["shape"]
+    w = min(PANEL, TALLEST / JOB["shape"]) / 2
+    h = w * JOB["shape"]
     panel = holder("panel", PANEL_AT, TURN)
     slab("glass", [box(w + .02, h + .02)], .10, .005, 0, glass.made, panel)
     slab("steel", [box(w + .2, h + .2, .07), box(w + .02, h + .02)], .11, .09, .018, black, panel)
@@ -116,7 +117,7 @@ def main() -> None:
         o = desk.link("words", t)
         o.parent, o.location = plate, (0, ((len(JOB["lines"]) - 1) / 2 - i) * .31, .102)
 
-    desk.lay_word(JOB["title"], TITLE_FOOT, typeface, desk.plywood("title", paint=desk.colour("E8D7AC")), size=.74, width=9.2, thick=.1)
+    desk.lay_word(JOB["title"], TITLE_FOOT, typeface, desk.plywood("title", paint=desk.colour("E8D7AC")), size=.74, width=9.2, thick=.1, natural=True)
     desk.lay_board(BOARD_TOP)
     desk.lay_cloth()
 

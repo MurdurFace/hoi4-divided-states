@@ -197,7 +197,8 @@ def lay_piece(tag: str, rings: list, cover: list) -> None:
         o.rotation_euler = Euler(map(math.radians, (3, -2, -3)))
 
 
-def lay_word(text: str, foot: float, typeface, material, size: float = LETTER, width: float = TITLE_WIDTH, thick: float = .16) -> None:
+def lay_word(text: str, foot: float, typeface, material, size: float = LETTER, width: float = TITLE_WIDTH, thick: float = .16, natural: bool = False) -> None:
+    """As wide as `width`; with `natural`, no wider than the letters are drawn."""
     def letter(char: str, thick: float = 0):
         t = bpy.data.curves.new(char, "FONT")
         t.body, t.font, t.size, t.extrude = char, typeface, 1, thick
@@ -216,6 +217,8 @@ def lay_word(text: str, foot: float, typeface, material, size: float = LETTER, w
     capital, gap = bounds("I")[2], .045
     sides = [bounds(c)[:2] for c in text]
     stretch = width / (sum(b - a + gap for a, b in sides) - gap)
+    if natural and stretch > size / capital:
+        width, stretch = width * size / capital / stretch, size / capital
     x = -width / 2
     for char, (a, b) in zip(text, sides):
         if char == " ":
