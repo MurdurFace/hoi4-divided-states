@@ -50,8 +50,8 @@ The plan is in [docs/roadmap.md](docs/roadmap.md), and what each release added i
   Canada, each pressed up a ladder from claim to standoff to war. Wars between states are limited: they settle the
   dispute, and only a small state that is overrun is annexed. The rules are in
   [docs/design/dynamics.md](docs/design/dynamics.md).
-- **Blocs and Washington**: sixteen regional blocs with charters their founders choose, which can break under a
-  larger neighbour's pull. Every state has an agenda (survive, restore the Union, expand, build a bloc, join one).
+- **Leagues and Washington**: sixteen regional leagues with charters their founders choose, which can break under a
+  larger neighbour's pull. Every state has an agenda (survive, restore the Union, expand, build a league, join one).
   Washington earns legitimacy, convenes a Union Compact and can proclaim the restored Union, while Ohio's Columbus
   Restoration offers a rival road back. States can also court a foreign patron.
 - **The rest of the world**: Britain, France, Germany, the Soviet Union, Japan, China, the Philippines, Mexico, Brazil, Argentina,
@@ -70,7 +70,7 @@ Most of `mod/` is generated from data files by Python tools. Edit `data/` or `to
 | Folder | What it holds |
 | --- | --- |
 | `data/nations.toml` | The table of nations: names, leaders, politics, states, and the mod's settings (version, Workshop ID). |
-| `data/blocs.toml` | The sixteen blocs, and each nation's tier, home and alternative bloc, agenda and traits. |
+| `data/blocs.toml` | The sixteen leagues (blocs in the files), and each nation's tier, home and alternative league, agenda and traits. |
 | `data/focus/`, `data/ideas/`, `data/events/` | Focus trees (the shared tree and one file per unique tree), national spirits and events. |
 | `data/history/` | Each state's historical events from its dossier, for states with or without a unique tree. |
 | `data/characters/` | Leaders, advisors and generals for each nation. |
@@ -79,7 +79,7 @@ Most of `mod/` is generated from data files by Python tools. Edit `data/` or `to
 | `data/movements.toml`, `data/secessions.toml`, `data/strikes.toml` | Cross-state movements, secession movements and the nations they create, and general strikes. |
 | `data/companies.toml` | Each country's own companies, its home firm, and who has the base game's famous ones. |
 | `data/machines.toml`, `data/installations.toml` | Machine politics and the inherited federal installations. |
-| `data/charters.toml`, `data/patrons.toml` | Bloc charters and fault lines, and foreign patrons. |
+| `data/charters.toml`, `data/patrons.toml` | League charters and fault lines, and foreign patrons. |
 | `data/federation.toml` | Leagues that become nations, and what makes a state a giant. |
 | `data/federal.toml`, `data/washington.toml`, `data/columbus.toml` | Washington's legitimacy and Union Compact, its pay, claims and autonomy ladder, and Ohio's Columbus Restoration. |
 | `data/splits.toml` | Base game states split into new states and regions. |

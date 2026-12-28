@@ -106,8 +106,8 @@ def build(c) -> None:
                     f"\t\t\t{tell(d, us, 2)}", "\t\t}",
                     "\t\tai_will_do = { base = 10 }", "\t}"]
             c.loc += [f' {name}: "Joint Command of the {n}"',
-                      f' {name}_desc: "{d["desc"]} Every state that fills it is in our bloc now. Put it under a joint '
-                      f'command, and it will fight as one division again. If any member leaves the bloc, the command lapses."']
+                      f' {name}_desc: "{d["desc"]} Every state that fills it is in our league now. Put it under a joint '
+                      f'command, and it will fight as one division again. If any member leaves the league, the command lapses."']
             name = f"{p}_div_{did}_split_{us}"
             dec += [f"\t{name} = {{", "\t\ticon = generic_break_treaty", f"\t\tallowed = {{ tag = {us} }}",
                     f"\t\tvisible = {{ {open_} }}", "\t\tcost = 25", "\t\tfire_only_once = no",
@@ -152,8 +152,8 @@ def build(c) -> None:
               f' {ns}.1.a: "We will remember this."',
               f' {ns}.1.b: "Let it go."',
               f' {ns}.2.t: "A Joint Command"',
-              f' {ns}.2.d: "[From.GetNameDefCap] has put our old division under a joint command of the bloc. Our regiments '
-              f'will train and fight beside theirs again, for as long as the bloc holds."',
+              f' {ns}.2.d: "[From.GetNameDefCap] has put our old division under a joint command of the league. Our regiments '
+              f'will train and fight beside theirs again, for as long as the league holds."',
               f' {ns}.2.a: "Good."',
               f' {ns}.3.t: "The Division Is Split"',
               f' {ns}.3.d: "[From.GetNameDefCap] has proposed, and the other states agreed, that our old division be retired '

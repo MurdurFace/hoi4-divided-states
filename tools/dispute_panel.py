@@ -3,10 +3,11 @@ and what can be done now. The first button is always the next step up: press the
 we share). The second offers a compact, the third asks Washington. The AI has the same steps as decisions (tools/disputes.py), which people do not see."""
 from __future__ import annotations
 
+from board import LABEL_ROOM, width_of
 from own_feet import KEY_STEP, KEY_WIDTH, KEY_X, KEY_Y, STEP, TOP
 from panels import text_box
 
-NAMES = {"press": "Press Claim", "standoff": "Send Guard", "escalate": "Go to War", "break": "Leave Bloc", "compact": "Compact", "arbitrate": "Washington"}
+NAMES = {"press": "Press Claim", "standoff": "Send Guard", "escalate": "Go to War", "break": "Break Ties", "compact": "Compact", "arbitrate": "Washington"}
 SLOTS = {"press": 0, "standoff": 0, "escalate": 0, "break": 0, "compact": 1, "arbitrate": 2}
 SAYS = "Quarrels with our neighbors, and what we can do about each. Prices in £pol_power"
 MONTHS = "January February March April May June July August September October November December".split()
@@ -86,6 +87,9 @@ def build(c) -> None:
             if act == "arbitrate" and not d["fed"]:
                 continue
             cost = s["break_cost"] if act == "break" else s[f"{act}_cost"]
+            room = min(LABEL_ROOM, KEY_WIDTH - 19 - width_of(c, str(cost)))      # as in tools/board.py
+            if width_of(c, label) > room:
+                c.errors.append(f"tools/dispute_panel.py: '{label}' is {width_of(c, label)} pixels wide and has room for {room}")
             poor = f"NOT = {{ has_political_power > {cost - 0.1:g} }}"
             shows, frees, why, result = [], [], [], []
             for us, them in sides:
@@ -138,13 +142,13 @@ def build(c) -> None:
                     "press": f"We claim what is ours, and {it} must answer: claim back, offer a compact, or give way.\\n\\nIf they give way, we win: {won}, for {s['outcome_days'] // 365} years. No land changes hands without a war.{size}",
                     "standoff": f"The Guard goes to the border, and {it} must hold the line or back down.\\n\\nWhile it stands there: {line}\\nIf they back down, we win: {won}, for {s['outcome_days'] // 365} years.\\nIf they hold, after {s['standoff_days']} days either side can go to war.",
                     "escalate": f"§RDeclares war on {it}.§!\\n\\n{d['stakes'](did)}\\nThe loser: {lost}, for {s['outcome_days'] // 365} years.\\nAfter {s['truce_days']} days we are offered terms.",
-                    "break": f"We share a bloc with {it}, and cannot fight them inside it. If we lead it, they are put out. If not, we leave.",
+                    "break": f"We share a league with {it}, and cannot fight them inside it. If we lead it, they are put out. If not, we leave.",
                     "compact": f"We offer {it} a compact. If they sign, both sides drop their claims, the dispute is closed for {s['compact_days'] // 365} years, and each side gains §G2%§! stability.\\nOnce in {s['compact_cooldown']} days.",
                     "arbitrate": f"We ask Washington to judge between us and {it}, as the Supreme Court once did. It can find for either side or split the difference, and the loser may refuse the award."}[act]))
             shown, free = trigger(f"{key}_{act}_shown", shows), trigger(f"{key}_{act}_free", frees)
             why += [(poor, f"§RWe need {cost} political power.§!"), ("", "§GClick to do it.§!")]
             count = {"escalate": [(young, f"§g{days('young')}d§!")], "compact": [(young, f"§g{days('young')}d§!"), (wait, f"§g{days('wait')}d§!")]}.get(act, [])
-            titles = {"press": "Press Our Claim", "standoff": "Put the Guard on the Line", "escalate": "Settle It by Force", "break": "Break with the Bloc",
+            titles = {"press": "Press Our Claim", "standoff": "Put the Guard on the Line", "escalate": "Settle It by Force", "break": "Break with the League",
                       "compact": "Offer a Compact", "arbitrate": "Send It to Washington"}
             c.loc += [f' {key}_{act}_name: "{choose(f"{key}_{act}_label", [(free, label), ("", f"§g{label}§!")])}"',
                       f' {key}_{act}_second: "{choose(f"{key}_{act}_price", [*count, (free, f"§Y{cost}§!"), (poor, f"§R{cost}§!"), ("", f"§g{cost}§!")])}"',

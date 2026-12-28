@@ -13,6 +13,7 @@ from movement_panel import icon
 from panels import text_box
 
 SMALL_WIDTH, SMALL_STEP = 84, 88
+LABEL_ROOM = 78      # the box of a button's name is 80 wide, and the game cuts a name that fills it
 FONT: dict[str, int] = {}
 
 
@@ -107,7 +108,8 @@ class Board:
         price = [*second, *([(open_, f"§Y{cost}§!"), (poor, f"§R{cost}§!"), ("", f"§g{cost}§!")] if cost else [])]
         room = width - (10 if wide else 16)
         beside = max((width_of(self.c, words) for _, words in price), default=0)
-        self.fits(label, room - (beside + 3 if beside else 0), f"button {bid}, beside {beside} pixels")
+        most = room - (beside + 3 if beside else 0)
+        self.fits(label, most if small or wide else min(LABEL_ROOM, most), f"button {bid}, beside {beside} pixels")
         why = [*locks, *([(poor, f"§RWe need {cost} political power.§!")] if cost else []), (open_, closing)]
         self.c.loc += [f' {key}_label: "{self.choose(f"{bid}_name", [(open_, label), *([(lit, label)] if lit else []), ("", f"§g{label}§!")])}"',
                        f' {key}_second: "{self.choose(f"{bid}_price", price) if price else ""}"',

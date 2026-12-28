@@ -13,6 +13,9 @@ import tomllib
 from common import DATA
 
 COST = 25
+# The same words stand in the first league focuses (data/focus/shared.toml, dsa_tt_what_a_league_is).
+WHAT = ("§YA league§! is an alliance of states. Each member keeps its own government, and the members fight side by side. "
+        "From §Y1940§! the state that leads it can ask its members to become one nation.")
 
 
 def build(c) -> None:
@@ -32,7 +35,7 @@ def build(c) -> None:
     c.feet["league"] = {"row": "league", "slot": 0, "free": f"{mine} {alone} NOT = {{ has_rule = can_create_factions }}", "over": "has_rule = can_create_factions", "title": "Found a League of Our Own",
                         "tiers": [("", COST, ["hidden_effect = { set_rule = { can_create_factions = yes } }", log("may found a league [ROOT.GetTag]")])],
                         "desc": "The legislature authorizes the governor to sign an alliance with any country that will have one.",
-                        "result": "Opens §YCreate Faction§! on our own political screen, for good. The league takes the name we type there.",
+                        "result": "Opens §YCreate Faction§! on our own political screen, for good. The league takes the name we type there.\\n\\n" + WHAT,
                         "locks": [("has_rule = can_create_factions", "§GWe have leave. Use Create Faction on our own political screen.§!")]}
     c.feet_league = f"{mine} {alone}"
     c.emit(f"common/on_actions/{p}_leagues.txt", head + "on_actions = {\n\ton_weekly = {\n\t\teffect = {\n"

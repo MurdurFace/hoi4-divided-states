@@ -29,8 +29,10 @@ OUT = ROOT / "assets" / "workshop"
 W, H = 1600, 900
 INK, PAPER, GOLD = (236, 228, 206), (18, 20, 26), (190, 160, 90)
 SEA, OTHER_LAND = (42, 62, 86), (92, 92, 88)
-FONTS = [r"C:\Windows\Fonts\BOOKOSB.TTF", r"C:\Windows\Fonts\georgiab.ttf", r"C:\Windows\Fonts\cambriab.ttf"]
-SANS = [r"C:\Windows\Fonts\bahnschrift.ttf", r"C:\Windows\Fonts\segoeui.ttf", r"C:\Windows\Fonts\arial.ttf"]
+FONTS = [r"C:\Windows\Fonts\BOOKOSB.TTF", r"C:\Windows\Fonts\georgiab.ttf", r"C:\Windows\Fonts\cambriab.ttf",
+         "/usr/share/fonts/noto/NotoSerif-Bold.ttf"]
+SANS = [r"C:\Windows\Fonts\bahnschrift.ttf", r"C:\Windows\Fonts\segoeui.ttf", r"C:\Windows\Fonts\arial.ttf",
+        "/usr/share/fonts/noto/NotoSans-Medium.ttf", "/usr/share/fonts/noto/NotoSans-Bold.ttf"]
 
 
 def font(size: int, serif: bool = True):
@@ -190,8 +192,8 @@ def main() -> None:
     bloc_ids = list(blocs["blocs"])
     bloc_col = {b: palette[i % len(palette)] for i, b in enumerate(bloc_ids)}
     home = {t: blocs["nations"].get(t, {}).get("home") for t in tags}
-    m = render_map(game, lambda t: bloc_col.get(home.get(t), (70, 70, 70)), {}, tags, reserve=95)
-    img = frame("Sixteen Regional Blocs", "Built on real 1935 ties: shared Guard divisions, Army corps areas, interstate compacts", m)
+    m = render_map(game, lambda t: bloc_col.get(home.get(t), (70, 70, 70)), {}, tags, reserve=120)
+    img = frame("Sixteen Regional Leagues", "Built on real 1935 ties: shared Guard divisions, Army corps areas, interstate compacts", m)
     d = ImageDraw.Draw(img)
     f = font(15, serif=False)
     for i, b in enumerate(bloc_ids):

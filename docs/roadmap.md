@@ -347,17 +347,18 @@ name. Every other state can only join, and Create Faction stays gray all game.
   typed as a country's name, so offer three or four for the region.
 - **AI states** keep the regional leagues and their names.
 - **One word, one meaning.** League: an alliance of states (the game's faction). Compact: Washington's league only. Federation or
-  Commonwealth: a merged nation only. Settlement: the end of a border dispute. So the Oil Compact, the Port Compact, the Deseret
-  Compact, the Columbia Federation, the New England Confederation and the Cooperative Commonwealth need other names as leagues.
-- **Say it in the game:** the first league focus tells what a league is, what it can become and what comes next.
+  Commonwealth: a merged nation only. Settlement: the end of a border dispute. Built for 1.7.2: the Oil States
+  League, the Hudson League, the Deseret League, the Columbia River League, the New England League, the Farm Belt League, the Rocky
+  Mountain Pact and the Pacific Coast Pact, and "league" for "bloc" in the game's texts. A deal between two states over a river or a city
+  keeps the word compact, as in the 1930s.
+- **Say it in the game:** the first league focus tells what a league is, what it can become and what comes next. Built for 1.7.2.
 - To test: whether a league made with the button can be given the founder's mark; whether the AI answers an invitation sensibly;
   with and without the DLC that adds the larger faction screen.
 - Decided on 26 December 2026: no limit on how many leagues there are, how small they are or whom they drag into a war. In the user's
   words, "If players want a bunch of tiny wars and entangling alliances, that's their prerogative."
 
-**Left out of 1.7.1, for a later 1.7 release or 1.8:** a gauge for Columbus like Washington's, with an Ohio emblem; the Militia; texts of its
-own for each movement; a build check that every panel with a number explains it; other names for the leagues above; a first league focus
-that says what a league is; balance fixes from players' reports; and, last, a short guide on Steam.
+**Left for 1.7.2 or 1.8:** a gauge for Columbus like Washington's, with an Ohio emblem; the Militia; texts of its
+own for each movement; a build check that every panel with a number explains it; balance fixes from players' reports; and, last, a short guide on Steam.
 
 ## The shared-tree standard
 

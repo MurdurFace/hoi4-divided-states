@@ -650,8 +650,8 @@ def build(c) -> None:
                     f"\t\t\telse_if = {{ limit = {{ {them} = {{ is_faction_leader = yes }} }} leave_faction = yes }}",
                     f"\t\t\telse = {{ leave_faction = yes }}", "\t\t}",
                     f"\t\tai_will_do = {{ base = {grade * 5} modifier = {{ factor = 0 {strength(them, '<', 1.0)} }} }}", "\t}"]
-            c.loc += [f' {name}: "Break with the Bloc: {d["name"]}"',
-                      f' {name}_desc: "No bloc is worth giving way to [{them}.GetNameDef]. If we lead it, they are out; if not, we are."']
+            c.loc += [f' {name}: "Break with the League: {d["name"]}"',
+                      f' {name}_desc: "No league is worth giving way to [{them}.GetNameDef]. If we lead it, they are out; if not, we are."']
     dec.append("}")
     dec = add_decision_logs(dec, log)
     decisions, acts, actions = split_actions(dec)
@@ -845,8 +845,8 @@ def build(c) -> None:
                    "add_political_power = -50", log(f"{did} bloc compact ordered by [ROOT.GetTag]")),
             option(f"{ns}.{e + 6}.stay", "base = 15 modifier = { factor = 2 has_country_flag = dsa_agenda_expand }",
                    "add_stability = -0.02", log(f"{did} bloc leader stayed out [ROOT.GetTag]"))]))
-        c.loc += [f' {ns}.{e + 6}.t: "{n}: A Quarrel Inside the Bloc"',
-                  f' {ns}.{e + 6}.d: "{d["desc"]} Now [{a}.GetNameDef] and [{b}.GetNameDef], both members of our bloc, are at each '
+        c.loc += [f' {ns}.{e + 6}.t: "{n}: A Quarrel Inside the League"',
+                  f' {ns}.{e + 6}.d: "{d["desc"]} Now [{a}.GetNameDef] and [{b}.GetNameDef], both members of our league, are at each '
                   f'other\'s throats over it, and both look to us. Whatever we decide, one of them will not forgive it."',
                   f' {ns}.{e + 6}.a: "Rule for [{a}.GetNameDef]."',
                   f' {ns}.{e + 6}.b: "Rule for [{b}.GetNameDef]."',
@@ -864,11 +864,11 @@ def build(c) -> None:
                    # A bloc builder left with no one to lead turns to expansion (section 5).
                    "FROM = { if = { limit = { has_country_flag = dsa_agenda_build_bloc num_faction_members < 2 } "
                    "dsa_set_agenda_expand = yes } }")]))
-        c.loc += [f' {ns}.{e + 7}.t: "{n}: The Bloc Rules Against Us"',
+        c.loc += [f' {ns}.{e + 7}.t: "{n}: The League Rules Against Us"',
                   f' {ns}.{e + 7}.d: "[From.GetNameDefCap] has heard both sides over {n.removeprefix("The ")} and found for our rival. '
-                  f'We can abide by the ruling and keep our place in the bloc, or walk out and settle this ourselves."',
+                  f'We can abide by the ruling and keep our place in the league, or walk out and settle this ourselves."',
                   f' {ns}.{e + 7}.a: "Abide by the ruling."',
-                  f' {ns}.{e + 7}.b: "Leave the bloc."']
+                  f' {ns}.{e + 7}.b: "Leave the league."']
         c.known_events.update(f"{ns}.{e + k}" for k in range(1, 8))
 
         if not fed:

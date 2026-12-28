@@ -71,6 +71,10 @@ once. In game they become **movement strength** values per state (section 7).
 
 ## 5. The blocs
 
+Since 1.7.2 the game calls a bloc a league, and eight have other names than the ones used here: the New England League (Confederation), the
+Hudson League (Port Compact), the Farm Belt League (Cooperative Commonwealth), the Oil States League (Oil Compact), the Deseret League
+(Deseret Compact), the Columbia River League (Columbia Federation), the Rocky Mountain Pact and the Pacific Coast Pact (Unions).
+
 Sixteen regional blocs grow out of the frames above, plus Washington's Union Compact (decided: keep all sixteen). Several overlap on purpose: a state can only be in one in-game
 faction at a time, so overlapping memberships become contested choices in its tree.
 

@@ -2,6 +2,13 @@
 
 Paste the newest entry into the Workshop change notes box when uploading.
 
+## 1.7.2 - leagues, explained
+
+Not released yet.
+
+- Leagues have clearer names. Compact, Union and Federation now mean what they say: Washington's alliance, a restored United States and a merged nation. New England League, Hudson League, Farm Belt League, Oil States League, Deseret League, Columbia River League, Rocky Mountain Pact and Pacific Coast Pact are the new ones. What the game called a bloc is now a league everywhere.
+- The first league focuses and Found a League of Our Own now explain what a league is, what comes next and what it can become.
+
 ## 1.7.1 - your decisions at a glance
 
 Your saved games from 1.7.0 will load.
