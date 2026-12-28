@@ -20,6 +20,7 @@ SMALL = 15                                         # below this a movement is to
 IDEOLOGY = {"democratic": "democratic", "neutrality": "non-aligned", "fascism": "fascist", "communism": "communist"}
 # What a spirit of data/ideas/courting.toml does, in words, and whether more of it is good.
 MODIFIERS = {
+    "resistance_growth_on_our_occupied_states": ("resistance growth in the regions we occupy", -1),
     "stability_factor": ("stability", 1), "war_support_factor": ("war support", 1), "consumer_goods_factor": ("consumer goods factories", -1),
     "trade_opinion_factor": ("opinion of us among trading partners", 1), "political_power_factor": ("political power gain", 1),
     "production_speed_industrial_complex_factor": ("civilian factory construction speed", 1),

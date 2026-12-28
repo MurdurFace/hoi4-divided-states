@@ -951,6 +951,8 @@ class Content:
         federation_roads.build(self)      # after washington.py, whose Member States it copies for Columbus
         import federation_panel
         federation_panel.build(self)
+        import proclaim_panel
+        proclaim_panel.build(self)
         import claims
         claims.build(self)
         import installations

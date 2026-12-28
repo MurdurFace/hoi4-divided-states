@@ -143,3 +143,19 @@ dsa_proclaim_now_COLUMBIA = {
 	log = "DSA-LOG [GetDateText] proclaimed COLUMBIA by conquest [ROOT.GetTag]"
 	hidden_effect = { save_event_target_as = dsa_the_federation every_country = { limit = { dsa_is_state_nation = yes NOT = { tag = ROOT } OR = { is_ai = no is_neighbor_of = ROOT } } country_event = { id = dsa_proclaim.1 days = 1 } } }
 }
+
+# A taken region gets its seats, and becomes a core.
+dsa_seat_the_delegates_here = {
+	CONTROLLER = {
+		PREV = { add_core_of = PREV }
+		add_stability = -0.02
+		log = "DSA-LOG [GetDateText] delegates seated by [THIS.GetTag] from [PREV.GetName]"
+	}
+}
+
+# A person starts that work (tools/proclaim_panel.py).
+dsa_begin_the_seats = {
+	set_state_flag = { flag = dsa_seating value = 1 days = 65 }
+	set_variable = { dsa_seat_until = global.num_days }
+	add_to_variable = { dsa_seat_until = 60 }
+}
