@@ -10,6 +10,7 @@ import re
 import tomllib
 from pathlib import Path
 
+import borders
 from common import DATA
 from splits import ProvinceMap, unit_positions
 
@@ -33,7 +34,7 @@ def apply(game: Path, regions: dict[str, set[int]]) -> tuple[str, str]:
         config = tomllib.load(fh)
     nodes_txt = (game / "map" / "supply_nodes.txt").read_text(encoding="latin-1").rstrip()
     nodes = {int(m) for m in re.findall(r"(?m)^\d+\s+(\d+)", nodes_txt)}
-    lines = [line.rstrip() for line in (game / "map" / "railways.txt").read_text(encoding="latin-1").splitlines()]
+    lines = [line.rstrip() for line in borders.railways((game / "map" / "railways.txt").read_text(encoding="latin-1")).splitlines()]
     kept = [[int(n) for n in line.split()] for line in lines if re.match(r"\d+\s+\d+", line)]
     railed = {p for line in kept for p in line[2:]}
     pmap, spots = ProvinceMap(game), unit_positions(game)

@@ -14,6 +14,7 @@ import struct
 import tomllib
 from pathlib import Path
 
+import borders
 from common import DATA
 
 
@@ -37,7 +38,7 @@ class ProvinceMap:
             if len(parts) > 4 and parts[0].isdigit():
                 colour_to_id[(int(parts[1]), int(parts[2]), int(parts[3]))] = int(parts[0])
         self.colour_to_id = colour_to_id
-        raw = (game / "map" / "provinces.bmp").read_bytes()
+        raw = borders.bitmap(game)
         offset = struct.unpack_from("<I", raw, 10)[0]
         self.width, height = struct.unpack_from("<ii", raw, 18)
         bpp = struct.unpack_from("<H", raw, 28)[0]
@@ -71,7 +72,7 @@ def nearest_inside(pmap: "ProvinceMap", provinces: set[int], x: float, z: float)
 def unit_positions(game: Path) -> dict[int, tuple[float, float, float]]:
     """A representative point (x, height, z) per province, from map/unitstacks.txt."""
     out = {}
-    for line in (game / "map" / "unitstacks.txt").read_text(encoding="latin-1").splitlines():
+    for line in borders.unitstacks(game).splitlines():
         p = line.split(";")
         if len(p) > 4 and p[1] == "0":
             out[int(p[0])] = (float(p[2]), float(p[3]), float(p[4]))
@@ -266,7 +267,7 @@ def rewrite_buildings(game: Path, split_parents: dict, part_of: dict[int, int]) 
     province they sit in; each part gets its own set of state-level entries, moved to its capital."""
     pmap = ProvinceMap(game)
     upos = unit_positions(game)
-    src = (game / "map" / "buildings.txt").read_text(encoding="latin-1").splitlines()
+    src = borders.buildings(game, (game / "map" / "buildings.txt").read_text(encoding="latin-1").splitlines(), STATE_LEVEL)
     out: list[str] = []
     by_parent: dict[int, list[list[str]]] = {}
     for line in src:

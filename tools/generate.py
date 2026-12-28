@@ -15,6 +15,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import borders
 import canada
 import content  # noqa: E402
 import forces  # noqa: E402
@@ -288,6 +289,9 @@ def main() -> None:
     pending_states = {sid: state_text[sid] for sid in split_states}
     if buildings_txt:
         emit("map/buildings.txt", buildings_txt)
+    if borders.load():                          # provinces with another border (tools/borders.py)
+        emit("map/provinces.bmp", borders.bitmap(game))
+        emit("map/unitstacks.txt", borders.unitstacks(game).encode("latin-1"))
     if split_loc:
         emit(f"localisation/english/replace/{prefix}_states_l_english.yml",
              "l_english:\n" + "\n".join(split_loc) + "\n", bom=True)
