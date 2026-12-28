@@ -100,5 +100,5 @@ settled before the update shows "Closed" without its days.
 
 A save of February 1945 made by 1.7.0, loaded in this build, crashed twice while the console command `tag` moved the player through eight countries.
 Both times the stack was the same, in the game's own military AI (its general and theatre managers), with four games running at once. The same
-steps then ran 14 times in this build and 14 times in 1.7.0 without a crash, 12 of those rounds under the same load. Untouched, the save ran
+steps then ran 16 times in this build and 16 times in 1.7.0 without a crash, eight rounds of each with four games running. Untouched, the save ran
 twice, to April and July 1945. No game without `tag` has crashed. The reports are not in the repository.

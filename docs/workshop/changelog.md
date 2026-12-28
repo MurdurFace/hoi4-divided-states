@@ -4,7 +4,7 @@ Paste the newest entry into the Workshop change notes box when uploading.
 
 ## 1.7.1 - your decisions at a glance
 
-Not released yet. Your running games will load.
+Your saved games from 1.7.0 will load.
 
 - The decisions window has new panels. Each rule of the mod gets one line with its name, where it stands and its buttons, with the price on the button. Point at anything to see what it does, or why you can't use it yet.
 - Affairs of State (called On Our Own Feet in 1.7) holds public works, plants for arms, the Guard, the Capitol and founding a league.

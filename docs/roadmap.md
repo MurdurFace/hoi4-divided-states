@@ -244,7 +244,7 @@ memory for one game at a time. What a run cannot show is looked at by hand: pict
 | --- | --- |
 | 1.3 | One |
 | 1.4 | One with historical AI on, two with it off, which has never been tried |
-| 1.5, 1.6, 1.7 | One or two each |
+| 1.5, 1.6, 1.7 | One or two each; four for 1.7.1 |
 | 1.8 | Two to January 1955 |
 | 2.0 | Two, and a look at the subjects it touches |
 
@@ -354,6 +354,10 @@ name. Every other state can only join, and Create Faction stays gray all game.
   with and without the DLC that adds the larger faction screen.
 - Decided on 26 December 2026: no limit on how many leagues there are, how small they are or whom they drag into a war. In the user's
   words, "If players want a bunch of tiny wars and entangling alliances, that's their prerogative."
+
+**Left out of 1.7.1, for a later 1.7 release or 1.8:** a gauge for Columbus like Washington's, with an Ohio emblem; the Militia; texts of its
+own for each movement; a build check that every panel with a number explains it; other names for the leagues above; a first league focus
+that says what a league is; balance fixes from players' reports; and, last, a short guide on Steam.
 
 ## The shared-tree standard
 
