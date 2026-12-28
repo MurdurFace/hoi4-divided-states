@@ -141,7 +141,7 @@ def build(c) -> None:
                 "§YSend an Envoy§!\\nThe countries that could sign with us: our neighbors, and the neighbors of our partners. We send one envoy at a time.")
         b.button(f"to_{i}", n, f"[?{who}.GetFlag][?{who}.{b.k}_brief]", f"Offer a Treaty to [?{who}.GetNameDef]", "Our envoy asks what to put in the draft:\\n" + "\\n".join(
             f"§Y{name}§!: {acts['offer_treaty']['gives'][k]}{', a non-aggression pact, and each guarantees the other' if k == 'defense' else ''}" for k, name in KINDS.items()) + "\\nIf they sign, both sides get it.",
-            f"{on['separate']} {exists} {no(out)} {no(full)} var:{who} = {{ {acts['offer_treaty']['signable']} }}",
+            f"{on['separate']} {exists} {no(out)} {no(full)} var:{who} = {{ {acts['offer_treaty']['signable']} }} has_political_power > {sep['offer_cost'] - 0.1:g}",
             f"set_country_flag = {{ flag = {p}_envoy_out value = 1 days = {sep['envoy_days']} }} set_variable = {{ {p}_envoy_until = global.num_days }} add_to_variable = {{ {p}_envoy_until = {sep['envoy_days']} }} "
             f"var:{who} = {{ save_event_target_as = {p}_pact_with }} add_political_power = -{sep['offer_cost']} country_event = {{ id = {p}_road.2 }}",
             shown=exists, wide=True, locks=[(out, f"§RAn envoy of ours is out. The next can leave in [?{envoy}|0] days.§!"), (full, f"§RWe have {sep['partners']} treaties, and no room for more.§!"),

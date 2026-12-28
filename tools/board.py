@@ -102,6 +102,8 @@ class Board:
         run = f"GFX_{self.p}_key" + ("_small" if small else "") + "_run"
         poor = f"NOT = {{ has_political_power > {cost - 0.1:g} }}"
         open_ = f"{free} has_political_power > {cost - 0.1:g}" if cost else free
+        if "add_political_power = -" in effect and "has_political_power" not in open_:
+            self.c.errors.append(f"{self.k}: button {bid} takes political power without asking whether there is any")
         price = [*second, *([(open_, f"§Y{cost}§!"), (poor, f"§R{cost}§!"), ("", f"§g{cost}§!")] if cost else [])]
         room = width - (10 if wide else 16)
         beside = max((width_of(self.c, words) for _, words in price), default=0)

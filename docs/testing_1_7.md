@@ -65,9 +65,10 @@ The night of 27 December 2026, all in hidden games. The full games are scored as
 | Games | What was tested | Result |
 | --- | --- | --- |
 | 1.7y, 1.7z | Full games to January 1945, before Across the Border had its panel | 28 and 27 states left, 2.2 wars a year in both, Washington 31% and 20%. Every target met |
-| mk1, mk2, st1 to st5 | Every country with a panel presses open buttons at random each month, with stages forced in st1 to st5 | About 28,700 presses, no crash |
+| 1.7aa, 1.7ab | Full games to January 1945 with every panel | 30 and 31 states left, 2.4 and 3.8 wars a year, Washington 29% and 11%. Every target met |
+| mk1 to mk3, st1 to st5 | Every country with a panel presses open buttons at random each month, with stages forced in st1 to st5 | About 32,400 presses, no crash |
 | ev | What each button does, run once for every country it is meant for, whether it was open or not | 875 runs, no error a player could cause |
-| tips, st4, st5 | The texts of the panels written out and searched for broken words | About 60,000 texts, nothing broken |
+| tips, st5, mk3 | The texts of the panels written out and searched for broken words | About 90,000 texts, nothing broken |
 
 ## Stages seen on screen
 
@@ -86,6 +87,18 @@ The night of 27 December 2026, all in hidden games. The full games are scored as
 - When one side of a standoff was annexed or became the other's puppet, the survivor kept the spirit of the standoff for good.
 - British Columbia stayed on the map when Columbia was proclaimed.
 - Several closed buttons gave no reason. Generation now stops on a lock that hides its own reason.
+- An envoy could be sent without the 25 political power it costs, which left a debt. Generation now stops on a button that takes political power without checking for it.
 - The Disputes lamp in Affairs of State was dark during a dispute war.
 - The quarrels with Mexico and Canada, the charter of a league, Washington's Treasury and the parts of a province were still plain lists.
 
+## Saves
+
+Saves from the released 1.7.0 (January 1941 and February 1945) and from this build (January 1941) load, and their panels read right. A quarrel
+settled before the update shows "Closed" without its days.
+
+## One crash not explained
+
+A save of February 1945 made by 1.7.0, loaded in this build, crashed twice while the console command `tag` moved the player through eight countries.
+Both times the stack was the same, in the game's own military AI (its general and theatre managers), with four games running at once. The same
+steps then ran 14 times in this build and 14 times in 1.7.0 without a crash, 12 of those rounds under the same load. Untouched, the save ran
+twice, to April and July 1945. No game without `tag` has crashed. The reports are not in the repository.
