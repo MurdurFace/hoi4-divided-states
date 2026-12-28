@@ -181,7 +181,7 @@ the same day as other pieces of 1.8.
 | Part | How it works |
 | --- | --- |
 | The alarm | An overseas country takes a region of the mainland from an American owner it is at war with. Five days later the owner is asked whether to call for help |
-| What is overseas | Any country that is neither American nor seated in North America. The islands (Hawaii, Puerto Rico, Guam, Samoa, Panama, Attu) and Newfoundland are not the mainland |
+| What is overseas | Any country that is neither American nor seated in North or South America. The islands (Hawaii, Puerto Rico, Guam, Samoa, Panama, Attu) and Newfoundland are not the mainland |
 | The rings | Neighbors and allies at once; their neighbors after 8 weeks; all of North America after 17, or once the invader takes ground from a second country |
 | The answers | Join, send 1,000 rifles, keep the truce and guard the coast, or stay out. An American ally of the invader chooses between leaving the alliance to join, leaving it to fight neither, and staying |
 | Who agrees | Both sides, always. A truce holds only between countries that joined or chose to guard their coast. The invaded country agrees by calling for help. If it did not call, it is asked once more when the first neighbor acts, and until it agrees its other wars go on. The peace follows the game's own rule: a member of a league signs for itself, and the leader of a league signs for all of it |
@@ -220,5 +220,8 @@ now leaves a war with the invader alone.
   Michigan 31% in 1945, above the quarter aimed at, and eleven governments fell by force where eight is the most aimed at. The front did not take part in either.
 - A country that was just being annexed has no capital, and the test for an overseas country wrote an error for it. It now looks for a capital in
   North America among the regions a country owns.
+
+In run 1.8c the alarm sounded over Nicaragua, which held ground of Cedillo's Mexico in June 1944. The map counts Central America and the Caribbean as South America, so the
+test for an overseas country had taken them for one from the start. It now leaves out both American continents.
 
 Not seen yet: a front with a player in it.

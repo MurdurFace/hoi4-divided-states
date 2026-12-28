@@ -907,6 +907,8 @@ class Content:
         front.build(self)
         import peace
         peace.build(self)
+        import spared
+        spared.build(self)
         import federation_split
         federation_split.build(self)
         import proclaim

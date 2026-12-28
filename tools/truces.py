@@ -143,6 +143,8 @@ def build(c) -> None:
         f"\t\t\t\texists = yes",
         f"\t\t\t\thas_war_with = ROOT",
         f"\t\t\t\tROOT = {{ is_subject = no }}",
+        # A beaten league's ally that fights on never signed the peace (tools/spared.py).
+        f"\t\t\t\tROOT = {{ NOT = {{ has_country_flag = {p}_spared_fights }} }}",
         f"\t\t\t\tNOT = {{ is_in_array = {{ ROOT.{attackers} = THIS }} }}",
         f"\t\t\t\tNOT = {{ any_country = {{ is_in_array = {{ ROOT.{enemies} = THIS }} is_in_faction_with = PREV NOT = {{ tag = PREV }} }} }}",
         "\t\t\t}",

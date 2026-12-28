@@ -46,8 +46,8 @@ def build(c) -> None:
     ground -= islands
     trig = (f"{f}_american = {{\n\tOR = {{ {p}_is_state_nation = yes {p}_is_province = yes {p}_br_is_breakaway = yes "
             + " ".join(f"original_tag = {t}" for t in [*OVERSEAS_AMERICANS, *c.breakaways]) + " }\n}\n\n"
-            f"# A country whose army here is a foreign one: neither American nor from the lands around the Caribbean.\n"
-            f"{f}_overseas = {{\n\texists = yes\n\tNOT = {{ {f}_american = yes }}\n\tNOT = {{ any_owned_state = {{ is_capital = yes is_on_continent = north_america }} }}\n}}\n\n"
+            f"# A country whose army here is a foreign one: from another part of the world. The map counts Central America and the Caribbean as South America.\n"
+            f"{f}_overseas = {{\n\texists = yes\n\tNOT = {{ {f}_american = yes }}\n\tNOT = {{ any_owned_state = {{ is_capital = yes OR = {{ is_on_continent = north_america is_on_continent = south_america }} }} }}\n}}\n\n"
             f"{f}_mainland = {{\n\tOR = {{ {' '.join(f'state = {i}' for i in sorted(ground))} }}\n}}\n\n"
             f"# State scope: an overseas country holds it, against its American owner.\n"
             f"{f}_held = {{\n\t{f}_mainland = yes\n\tcontroller = {{ {f}_overseas = yes PREV = {{ owner = {{ {f}_american = yes has_war_with = PREV.PREV }} }} }}\n}}\n\n"
