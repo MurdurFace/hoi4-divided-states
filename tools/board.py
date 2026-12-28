@@ -16,6 +16,19 @@ SMALL_WIDTH, SMALL_STEP = 84, 88
 FONT: dict[str, int] = {}
 
 
+def neither(cond: str) -> str:
+    """The inside of a `NOT = { A B }` that is the whole of a reason, where one failing condition should be enough to show it."""
+    if not (m := re.fullmatch(r"\s*NOT = \{(.*)\}\s*", cond, re.S)):
+        return ""
+    depth, count = 0, 0
+    for sign in re.findall(r"[{}]|(?:>|<|=)", m[1]):
+        count += depth == 0 and sign in "<>="
+        depth += {"{": 1, "}": -1}.get(sign, 0)
+        if depth < 0:       # the first NOT ended before the last bracket
+            return ""
+    return m[1].strip() if count > 1 else ""
+
+
 def width_of(c, words: str) -> int:
     """How wide a line is in the panels' font, in pixels. A number counts as three digits; a name filled in by the game counts as nothing."""
     if not FONT:
@@ -45,6 +58,8 @@ class Board:
             body.append("\ttext = {\n" + (f"\t\ttrigger = {{ {cond} }}\n" if cond else "") + f"\t\tlocalization_key = {name}_{n}\n\t}}\n")
             self.c.loc.append(f' {name}_{n}: "{words}"')
             self.c.check_script(cond, f"tools/board.py {name}")
+            if name.endswith("_why") and (several := neither(cond)):
+                self.c.errors.append(f"{name}: 'NOT = {{ {several} }}' holds only if none of these does; write NOT = {{ AND = {{ ... }} }}")
         self.texts.append(f"defined_text = {{\n\tname = {name}\n{''.join(body)}}}\n")
         return f"[{name}]"
 
