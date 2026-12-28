@@ -210,4 +210,15 @@ now leaves a war with the invader alone.
 - Played again from June with the second question: New York, Pennsylvania, Maryland, Washington, Tennessee, West Virginia, Missouri and Franklin joined on one day, New York took the
   command two weeks later, and California came at the end of the month. Germany held between 7 and 11 regions from then to May 1942, and did not get past northern Virginia and Maryland.
 
-Not seen yet: a victory won by the present version, how often the alarm sounds in a whole game, and a front with a player in it.
+**What two whole games showed** (1.8a and 1.8b, February 1936 to February 1945, AI only, no crash):
+
+- 1.8a, historical AI off: no alarm. No general war began in Europe, and no overseas army held American ground.
+- 1.8b, historical AI on: two alarms, both over Germany. In March 1941 the ground was free again before the call went out, so nobody was asked. On
+  11 November 1944 it was Canada's. Canada called its neighbors on the 16th, Wisconsin joined and took the command, Ontario sent arms, and Mexico,
+  an ally of Germany, changed sides. The front had won by 12 December.
+- The rest was as in 1.7: 29 and 30 states left, 1.8 and 3.1 wars a year, 23 and 22 headlines. In 1.8b Ohio held 29% of the lower 48 in 1940 and
+  Michigan 31% in 1945, above the quarter aimed at, and eleven governments fell by force where eight is the most aimed at. The front did not take part in either.
+- A country that was just being annexed has no capital, and the test for an overseas country wrote an error for it. It now looks for a capital in
+  North America among the regions a country owns.
+
+Not seen yet: a front with a player in it.
