@@ -1,7 +1,8 @@
 """Trace the thumbnail's pieces from the game's province map. Runs in Blender, for its numpy (tools/make_thumbnail.py).
 
 Arguments: the repository, the game, the work folder. Writes outlines.json (rings of map pixels by tag) and the
-terrain's shading for each part of the map, relief_*.raw.
+terrain's shading for each part of the map, relief_*.raw. A window (four numbers) and a list of tags may follow, to trace
+those alone over another part of the map (tools/make_region_images.py).
 """
 import json
 import re
@@ -10,9 +11,13 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT, GAME, WORK = map(Path, sys.argv[sys.argv.index("--") + 1:])
+ARGS = sys.argv[sys.argv.index("--") + 1:]
+ROOT, GAME, WORK = map(Path, ARGS[:3])
+ONLY = ARGS[7].split(",") if len(ARGS) > 7 else None
 WIDTH, HEIGHT = 5632, 2048
 MAIN, HAWAII = (690, 1890, 150, 900), (300, 460, 925, 1100)         # the parts of the map in use: x and y, from and to
+if ONLY:
+    MAIN = tuple(map(int, ARGS[3:7]))
 STATES = """TEX MTA CAL MCH NEV ORE WYO CLR NMX MIN IDA ARZ NDK SDK UTA WSH KNS NEB MSO OKL WSC NYK IOW ILL OHI GRG
 ARK PEN FLA NCA ALA MSP LOU TEN VIR KTY MNE IDN SCA WVA DIN VMT NHA MAS NJE MRY CNT DEL FED RIS""".split()
 PROVINCES = "BCL ABA SKW MNB ONT QUE NBR NVS PEI NFL".split()
@@ -22,7 +27,8 @@ JOINS = {1: [(3, 2)], 2: [(2, 1)], 3: [(3, 1)], 4: [(1, 0)], 5: [(3, 0), (1, 2)]
 
 
 def bitmap(name: str, channels: int):
-    raw = (GAME / "map" / name).read_bytes()
+    # a redrawn map in the work folder, or the mod's own, comes before the game's
+    raw = next(p for p in (WORK / name, ROOT / "mod" / "map" / name, GAME / "map" / name) if p.exists()).read_bytes()
     start = int.from_bytes(raw[10:14], "little")
     return np.frombuffer(raw, np.uint8, WIDTH * HEIGHT * channels, start).reshape(HEIGHT, WIDTH, channels)[::-1]
 
@@ -117,9 +123,10 @@ def trace(mask, window, least: float) -> list:
 
 
 ids, land = province_ids(), owned()
-pieces = {tag: trace(np.isin(ids, land[tag]), MAIN, 0.02) for tag in [*STATES, *PROVINCES, "MEX"]}
-pieces["ALK"] = json.loads((ROOT / "assets" / "workshop" / "alaska_outline.json").read_text())
-pieces["HAW"] = trace(np.isin(ids, land["HAW"]), HAWAII, 0.004)
+pieces = {tag: trace(np.isin(ids, land[tag]), MAIN, 0.02) for tag in ONLY or [*STATES, *PROVINCES, "MEX"]}
+if not ONLY:
+    pieces["ALK"] = json.loads((ROOT / "assets" / "workshop" / "alaska_outline.json").read_text())
+    pieces["HAW"] = trace(np.isin(ids, land["HAW"]), HAWAII, 0.004)
 (WORK / "outlines.json").write_text(json.dumps(pieces))
 
 heights = bitmap("heightmap.bmp", 1)[..., 0].astype(float)

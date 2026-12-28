@@ -15,6 +15,7 @@ import canada  # noqa: E402
 from common import ROOT  # noqa: E402
 
 GAME, WORK = map(Path, sys.argv[1:3])
+OTHER = tuple(map(int, sys.argv[3:7]))             # another part of the map (tools/make_region_images.py)
 SEEN = (835, 1785, 205, 735)                    # what the camera sees of the map: x and y, from and to
 WINDOWS = {"main": (690, 1890, 150, 900), "HAW": (300, 460, 925, 1100)}
 PROVINCES = "BCL ABA SKW MNB ONT QUE NBR NVS PEI NFL".split()
@@ -33,6 +34,8 @@ EMBLEMS = {t: v if isinstance(v, tuple) else (0.5, 0.5, v) for t, v in dict(
 SHIFTS = {"GRG": (.07, 0, 1.02), "TEX": (.06, .05, 1.04), "FLA": (.12, -.05, 1.0)}
 SHOWN = {"ONT": (1330, 1580, 215, 385), "MNB": (1218, 1335, 205, 329), "BCL": (838, 972, 205, 325),
          "MEX": (1010, 1262, 625, 770)}
+if OTHER:
+    SEEN, SHOWN, WINDOWS["main"] = OTHER, {}, OTHER
 
 
 def bands(small: Image.Image, upright: bool) -> Image.Image:

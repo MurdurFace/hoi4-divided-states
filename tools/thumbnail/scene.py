@@ -19,6 +19,7 @@ UNIT = 100
 SPREAD = .08                                    # how far the pieces are pulled apart
 THICK, BEVEL = .075, .014
 PROVINCES = "BCL ABA SKW MNB ONT QUE NBR NVS PEI NFL".split()
+NUDGE = {t: (.04, .1) for t in ("MNE", "NHA", "VMT", "MAS", "CNT", "RIS")}   # up, or Connecticut lies on Long Island
 INSETS = {"ALK": (-4.52, -1.42, .205), "HAW": (-3.72, -2.4, 1.05)}      # x, y, scale
 TITLE = ("DIVIDED", "STATES")
 TITLE_WIDTH, LETTER, LINE_GAP, TITLE_FOOT, BOARD = 9.15, 1.56, .24, -6.45, .30
@@ -190,6 +191,7 @@ def lay_piece(tag: str, rings: list, cover: list) -> None:
                   thick + BEVEL)
     o.location.y += .08 if tag in PROVINCES else -.1 if tag == "MEX" else 0
     o.rotation_euler = 0, 0, math.radians(random.uniform(-2, 2) * (.3 if big else .7))
+    o.location.x, o.location.y = (a + b for a, b in zip(o.location.xy, NUDGE.get(tag, (0, 0))))
     if inset:
         o.location.xy, o.rotation_euler = inset[:2], (0, 0, 0)
     if tag == "TEX":                            # propped on its neighbours
