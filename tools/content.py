@@ -964,6 +964,8 @@ class Content:
         emergency_panel.build(self)
         import country_panels
         country_panels.build(self)
+        import border_panel
+        border_panel.build(self)
         import claims
         claims.build(self)
         import installations

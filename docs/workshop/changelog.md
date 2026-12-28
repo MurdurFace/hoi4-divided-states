@@ -8,7 +8,7 @@ Not released yet. Your running games will load.
 
 - The decisions window has new panels. Each rule of the mod gets one line with its name, where it stands and its buttons, with the price on the button. Point at anything to see what it does, or why you can't use it yet.
 - Affairs of State (called On Our Own Feet in 1.7) holds public works, plants for arms, the Guard, the Capitol and founding a league.
-- Disputes shows each quarrel with a neighbor, how far it has gone and the next step.
+- Disputes and Across the Border show each quarrel with a neighbor, how far it has gone and the next step.
 - Our Federation shows the road you chose, the terms you ask for, your treaties and the states that joined you.
 - The Proclamation counts the days and the regions while you wait to be ratified. Emergency Rule shows how long yours lasts.
 - New panels for the nine Canadian provinces, Newfoundland, Ottawa, Columbia, Winnipeg and the other breakaways, Hawaii, Arizona's river and the Columbus Restoration, with bars for standing, food, water and legitimacy.

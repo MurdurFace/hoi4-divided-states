@@ -123,6 +123,11 @@ def build(c) -> None:
     def flag(did: str, what: str) -> str:
         return f"{p}_fx_{did}_{what}"
 
+    def until(did: str, what: str, days: int) -> str:
+        """The day a flag runs out, for the panel (tools/border_panel.py)."""
+        v = f"global.{flag(did, what)}_until"
+        return f"set_variable = {{ {v} = global.num_days }} add_to_variable = {{ {v} = {days} }}"
+
     def pw(did: str) -> dict:
         return powers[disputes[did]["foreign"]]
 
@@ -272,7 +277,7 @@ def build(c) -> None:
         d = disputes[did]
         gain = (f"if = {{ limit = {{ country_exists = FED {d['state']} = {{ has_country_flag = {REC} }} }} {p}_fed_arbitrated = yes }}"
                 if fed and d.get("confirms") else "")
-        return (f"{flag(did, 'settle')} = yes set_global_flag = {{ flag = {flag(did, 'settled')} value = 1 days = {s['compact_days']} }} "
+        return (f"{flag(did, 'settle')} = yes set_global_flag = {{ flag = {flag(did, 'settled')} value = 1 days = {s['compact_days']} }} {until(did, 'settled', s['compact_days'])} "
                 f"{d['state']} = {{ add_stability = 0.02 }} {foe(did, 'add_stability = 0.02')} {gain} {log(f'{did} treaty signed')}")
 
     def start_war(did: str, attacker: str) -> str:
@@ -320,7 +325,7 @@ def build(c) -> None:
                          f"{S} = {{ clr_country_flag = {flag(did, 'suspended')} }} "
                          f"if = {{ limit = {{ country_exists = FED FED = {{ is_in_faction = yes }} {S} = {{ is_in_faction = no }} }} "
                          f"FED = {{ add_to_faction = {S} }} }} }}")
-        lines.append(f"\tset_global_flag = {{ flag = {flag(did, 'settled')} value = 1 days = {s['rematch_days']} }}")
+        lines.append(f"\tset_global_flag = {{ flag = {flag(did, 'settled')} value = 1 days = {s['rematch_days']} }} {until(did, 'settled', s['rematch_days'])}")
         unclaim = " ".join(f"remove_state_claim = {sid}" for sid in d.get("front", []) + stakes(did))
         lines.append(f"\tevery_country = {{ limit = {{ has_country_flag = {flag(did, 'press')} }} "
                      f"subtract_from_variable = {{ var = {CLAIMS} value = 1 }} clamp_variable = {{ var = {CLAIMS} min = 0 }} }}")
@@ -408,7 +413,8 @@ def build(c) -> None:
     cat = f"{p}_foreign_category"
     c.emit(f"common/decisions/categories/{p}_foreign.txt",
            f"{cat} = {{\n\ticon = GFX_decision_category_generic_foreign_policy\n"
-           f"\tallowed = {{ OR = {{ {' '.join(f'tag = {t}' for t in states_)} {' '.join(f'original_tag = {t}' for t in holder_tags)} }} }}\n}}\n")
+           f"\tallowed = {{ OR = {{ {' '.join(f'tag = {t}' for t in states_)} {' '.join(f'original_tag = {t}' for t in holder_tags)} }} }}\n"
+           f"\tvisible = {{ is_ai = yes }}     # people have a panel (tools/border_panel.py)\n}}\n")
     c.loc += [f' {cat}: "Across the Border"',
               f' {cat}_desc: "Every quarrel on the Mexican and Canadian borders was Washington\'s to manage, by treaty and by joint '
               f'commission. Now each has one state on the American side of the table. Press a claim, put troops on the line, '
@@ -425,9 +431,12 @@ def build(c) -> None:
         not_done = f"NOT = {{ has_country_flag = {flag(did, 'satisfied')} }} NOT = {{ has_country_flag = {flag(did, 'humbled')} }}"
         canada = not pw(did)["war"]
         for side in ("S", "F"):
+            # A subject and its overlord have no quarrel to press (as in tools/disputes.py), and a puppet state none with anybody.
+            free = ""
             if side == "S":
                 allowed = f"tag = {S}"
-                there = f"{any_foe(did)}"
+                free = "is_subject = no"
+                there = any_foe(did, f"NOT = {{ is_subject_of = {S} }}")
                 them_press = any_foe(did, f"has_country_flag = {flag(did, 'press')}")
                 at_war = any_foe(did, f"has_war_with = {S}")
                 bud = budget(S)
@@ -438,7 +447,7 @@ def build(c) -> None:
                 tell = lambda ev: foe(did, f"country_event = {{ id = {ns}.{ev} }}")
             else:
                 allowed = holders(did)
-                there = f"owns_state = {seat} country_exists = {S}"
+                there = f"owns_state = {seat} country_exists = {S} NOT = {{ is_subject_of = {S} }}"
                 them_press = f"{S} = {{ has_country_flag = {flag(did, 'press')} }}"
                 at_war = f"has_war_with = {S}"
                 bud = budget_power(pw(did), s)
@@ -455,7 +464,7 @@ def build(c) -> None:
                 nm = f"{flag(did, 'press')}_{sfx}"
                 dec += [f"\t{nm} = {{", "\t\ticon = generic_political_discourse", f"\t\tallowed = {{ {allowed} }}",
                         f"\t\tvisible = {{ {there} {base_open} NOT = {{ has_country_flag = {flag(did, 'press')} }} {holds(did)} {grade_c} {not_done} }}",
-                        f"\t\tavailable = {{ NOT = {{ {at_war} }} NOT = {{ check_variable = {{ {CLAIMS} > {bud - 1} }} }} }}",
+                        f"\t\tavailable = {{ {free} NOT = {{ {at_war} }} NOT = {{ check_variable = {{ {CLAIMS} > {bud - 1} }} }} }}",
                         f"\t\tcost = {s['foreign_press_cost']}", "\t\tfire_only_once = no",
                         "\t\tcomplete_effect = {", f"\t\t\t{press(did, side)}", f"\t\t\t{tell(e + 1)}", "\t\t}",
                         f"\t\tai_will_do = {{ base = {8 if not canada else 4} modifier = {{ factor = 1.5 {strong} }} "
@@ -474,11 +483,11 @@ def build(c) -> None:
                     lever = (f"if = {{ limit = {{ date > {lt} }} " + foe(did, f"add_timed_idea = {{ idea = {WATER_LOST} days = {s['lever_days']} }}") + " }")
             dec += [f"\t{nm} = {{", "\t\ticon = generic_fortification", f"\t\tallowed = {{ {allowed} }}",
                     f"\t\tvisible = {{ {there} {base_open} has_country_flag = {flag(did, 'press')} NOT = {{ has_global_flag = {flag(did, 'standoff')} }} }}",
-                    f"\t\tavailable = {{ NOT = {{ {at_war} }} }}",
+                    f"\t\tavailable = {{ {free} NOT = {{ {at_war} }} }}",
                     f"\t\tcost = {s['standoff_cost']}", "\t\tfire_only_once = no",
                     "\t\tcomplete_effect = {",
                     f"\t\t\tset_global_flag = {flag(did, 'standoff')}",
-                    f"\t\t\tset_global_flag = {{ flag = {flag(did, 'young')} value = 1 days = {s['standoff_days']} }}",
+                    f"\t\t\tset_global_flag = {{ flag = {flag(did, 'young')} value = 1 days = {s['standoff_days']} }} {until(did, 'young', s['standoff_days'])}",
                     f"\t\t\tadd_timed_idea = {{ idea = {STANDOFF} days = 365 }}", f"\t\t\t{lever}", f"\t\t\t{tell(e + 2)}", "\t\t}",
                     f"\t\tai_will_do = {{ base = {10 if not canada else 3} modifier = {{ factor = 2 {strong} }} "
                     f"modifier = {{ factor = 0 {weak} }} modifier = {{ factor = 0.2 has_war = yes }} {mood_bold} }}", "\t}"]
@@ -514,7 +523,7 @@ def build(c) -> None:
                 dec += [f"\t{nm} = {{", "\t\ticon = generic_military", f"\t\tallowed = {{ {allowed} }}",
                         f"\t\tvisible = {{ {there} {base_open} has_global_flag = {flag(did, 'standoff')} {holds(did)} }}",
                         "\t\tavailable = {", f"\t\t\tNOT = {{ has_global_flag = {flag(did, 'young')} }}", f"\t\t\tdate > {s['earliest_war']}",
-                        f"\t\t\t{faction}", f"\t\t\tNOT = {{ {at_war} }}", f"\t\t\t{extra}", "\t\t}",
+                        f"\t\t\t{faction} {free}", f"\t\t\tNOT = {{ {at_war} }}", f"\t\t\t{extra}", "\t\t}",
                         f"\t\tcost = {s['escalate_cost']}", "\t\tfire_only_once = no",
                         "\t\tcomplete_effect = {", *[f"\t\t\t{x}" for x in effect], "\t\t}",
                         f"\t\tai_will_do = {{ {weight} }}", "\t}"]
@@ -706,6 +715,8 @@ def build(c) -> None:
                     f'\tai_strategy = {{ type = conquer id = "{them}" value = 150 }}', "}\n"]))
     c.emit(f"common/ai_strategy/{p}_foreign.txt", "\n".join(ai))
 
+    c.foreign = {"settings": s, "all": disputes, "power": pw, "flag": flag, "is_foe": is_foe, "any_foe": any_foe, "stakes": stakes, "holds": holds,
+                 "budget": lambda did, side: budget(disputes[did]["state"]) if side == "S" else budget_power(pw(did), s)}
     build_mexico(c, s, mx, pictures, log, option, event)
 
 

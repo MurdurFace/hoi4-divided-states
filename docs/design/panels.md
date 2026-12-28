@@ -21,6 +21,7 @@ paragraph above the list. The panels put the number, what it means and the butto
 | --- | --- | --- |
 | Affairs of State | every state and province | `tools/own_feet.py` |
 | Disputes | states with a quarrel | `tools/dispute_panel.py` |
+| Across the Border | states, Mexico and provinces with a quarrel over the border | `tools/border_panel.py` |
 | Our Federation, A Restless Member | members and leaders of a federation | `tools/federation_panel.py` |
 | The Proclamation | a state that has announced a Union | `tools/proclaim_panel.py` |
 | Emergency Rule | states that may declare martial law | `tools/emergency_panel.py` |
