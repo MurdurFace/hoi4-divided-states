@@ -57,3 +57,35 @@ Not seen: press censorship at work, and On Our Own Feet closing once every row i
 4. Taking in a conquered region as a core, from home rule to the end.
 5. The Court and Crack Down buttons in the Movements panel in multiplayer.
 6. Whether anyone desyncs at the start. The cause of the desync in the match of 26 December 2026 is not known.
+
+# Testing 1.7.1, the panels in the decisions window
+
+The night of 27 December 2026, all in hidden games. The full games are scored as above.
+
+| Games | What was tested | Result |
+| --- | --- | --- |
+| 1.7y, 1.7z | Full games to January 1945, before Across the Border had its panel | 28 and 27 states left, 2.2 wars a year in both, Washington 31% and 20%. Every target met |
+| mk1, mk2, st1 to st5 | Every country with a panel presses open buttons at random each month, with stages forced in st1 to st5 | About 28,700 presses, no crash |
+| ev | What each button does, run once for every country it is meant for, whether it was open or not | 875 runs, no error a player could cause |
+| tips, st4, st5 | The texts of the panels written out and searched for broken words | About 60,000 texts, nothing broken |
+
+## Stages seen on screen
+
+| Country | Stages |
+| --- | --- |
+| Georgia, Ontario, Hawaii | Puppeted, freed, fascist, at war, at peace, communist, in a civil war, annexed, released, puppeted as soon as released, freed again |
+| Texas with Oklahoma | A dispute from quiet to war, peace, closed again. As the founder of a league: two, three and four members, a third article, a repeal, war, puppeted, a member of another league, annexed, released |
+| Georgia | A federation on each of its three roads: terms sent and accepted, a restless member, a constitution, a new Union. By conquest: announced, the regions lost and won back, proclaimed, seats given, war, low compliance |
+| Washington | A Treasury that is full, taxed, empty with the Army unpaid, lent to by London, at war, puppeted, annexed, released |
+| New York, Mexico, California, Ontario, Texas, Washington State | Quarrels across the border |
+| Columbia, Winnipeg, Toronto, Montreal, Halifax, Acadia | As new countries |
+
+## Found and fixed
+
+- A puppet could press a claim and go to war over it, and an overlord could do so to its own puppet.
+- When one side of a standoff was annexed or became the other's puppet, the survivor kept the spirit of the standoff for good.
+- British Columbia stayed on the map when Columbia was proclaimed.
+- Several closed buttons gave no reason. Generation now stops on a lock that hides its own reason.
+- The Disputes lamp in Affairs of State was dark during a dispute war.
+- The quarrels with Mexico and Canada, the charter of a league, Washington's Treasury and the parts of a province were still plain lists.
+

@@ -13,6 +13,8 @@ Not released yet. Your running games will load.
 - The Proclamation counts the days and the regions while you wait to be ratified. Emergency Rule shows how long yours lasts.
 - New panels for the nine Canadian provinces, Newfoundland, Ottawa, Columbia, Winnipeg and the other breakaways, Hawaii, Arizona's river, the Columbus Restoration, the charter of a league and Washington's Treasury, with bars for standing, food, water, money and legitimacy.
 - A puppet can no longer press a claim or go to war over a dispute, and nobody can do that to their own puppet.
+- A standoff ends when the other side is annexed or becomes your puppet. Before, its penalty stayed for good.
+- When Columbia is proclaimed, British Columbia now joins it.
 
 ## 1.7.0 - new breakaways
 
