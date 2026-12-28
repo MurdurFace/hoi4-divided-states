@@ -175,6 +175,8 @@ def build(c) -> None:
                         f"NOT = {{ {war} }} NOT = {{ {closed} }} NOT = {{ {stand} }} NOT = {{ {claim} }}", f"NOT = {{ {war} }} {closed}"][stage]
                 awake = f"has_global_flag = {f}_awake " if "spark" in disputes[did] else ""
                 update.append(f"\t\tif = {{ limit = {{ country_exists = {them} NOT = {{ is_subject_of = {them} }} NOT = {{ {them} = {{ is_subject_of = ROOT }} }} {awake}{cond} }} add_to_array = {{ {k}_shown = {i} }} }}")
+            if stage == 2:       # everything so far is a war, a standoff or an open claim: the lamp in Affairs of State
+                update.append(f"\t\tset_variable = {{ {k}_open = {k}_shown^num }}")
         for _, did, _ in rows:
             for what, until in (("closed", f"global.{p}_dsp_{did}_settled_until"), ("young", f"global.{p}_dsp_{did}_young_until"), ("wait", f"{k}_until_{did}")):
                 v = f"{k}_{what}_{did}"
