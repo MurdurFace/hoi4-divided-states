@@ -235,6 +235,8 @@ section 10). With the setting off it needs its own balance run and multiplayer c
 a run to January 1945, and nothing in 1.4 to 1.7 needs it. Coming last, it is also tested once against the finished map: the trees of
 1.6 and the federations that can split in 1.7. Still to add before it ships: something after 1945 for the Canadian provinces, which run out
 of focuses before 1950.
+Discussed on 28 December 2026 and not built: the states rally when an overseas power takes American ground, or when a state brings one in
+([design/common_front.md](design/common_front.md)). Its three risks were tested the same day.
 
 **Test runs, from 1.3 on.** One observer run to January 1945 for each release, about 35 minutes, and another after any fix that
 changes the balance. The game can run by itself in the background with its own user folder, so nobody has to sit with it, but this machine has
