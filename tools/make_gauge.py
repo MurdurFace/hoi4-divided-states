@@ -22,6 +22,7 @@ WORK = Path.home() / ".cache" / "divided-states" / "gauge-render"
 OUT = ROOT / "assets" / "gui"
 SIZE = 158, 98                                  # in the panel; panels.py knows the same numbers
 FRAMES = 51
+BODIES = "body", "body_columbus"                # Washington's face and Columbus's; they share the needle
 SCALE, SHADOW = 270, (9, 13)                    # pixels per unit in the render, and where the lamp throws the shadow
 
 
@@ -37,6 +38,7 @@ def small(img: Image.Image) -> Image.Image:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--blender", help="the command that starts Blender")
+    ap.add_argument("--only", choices=list(BODIES), help="render just this face, and leave the other pictures alone")
     ap.add_argument("--blend", type=Path, help="also keep the scene, to open in Blender")
     args = ap.parse_args()
     typeface = next((f for f in FONTS if Path(f).exists()), None)
@@ -47,13 +49,18 @@ def main() -> None:
     values = [i * 100 / (FRAMES - 1) for i in range(FRAMES)]
     command = [*blender(args.blender), "-b", "--factory-startup", "--python-exit-code", "1", "--python",
                str(ROOT / "tools" / "gauge" / "scene.py"), "--", str(WORK), str(SCALE)]
-    for more in (["64", "body", *([str(args.blend.resolve())] if args.blend else [])], ["24", ",".join(f"{v:g}" for v in values)]):
+    bodies = [args.only] if args.only else BODIES
+    keep = [str(args.blend.resolve())] if args.blend else []
+    for more in [*(["64", body, *(keep if body == bodies[0] else [])] for body in bodies), *([] if args.only else [["24", ",".join(f"{v:g}" for v in values)]])]:
         run = subprocess.run(command + more, capture_output=True, text=True)
         if run.returncode:
             raise SystemExit(f"scene.py failed:\n{(run.stdout + run.stderr)[-3000:]}")
 
     OUT.mkdir(parents=True, exist_ok=True)
-    small(Image.open(WORK / "body.png").convert("RGBA")).save(OUT / "gauge_body.tga")
+    for body in bodies:
+        small(Image.open(WORK / f"{body}.png").convert("RGBA")).save(OUT / f"gauge_{body}.tga")
+    if args.only:
+        return
     strip = Image.new("RGBA", (SIZE[0] * FRAMES, SIZE[1]))
     for i, v in enumerate(values):
         needle = Image.open(WORK / f"needle_{v:05.1f}.png").convert("RGBA")

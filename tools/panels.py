@@ -35,7 +35,7 @@ def federal(c, s: dict, tag: str) -> str:
     legit, key, gui = f"{p}_fed_legitimacy", f"{p}_fed_gauge", f"{p}_fed_gauge_ui"
     c.emit(f"interface/{gui}.gui", gauge_window(f"{gui}_window", key))
     sprites = []
-    for part, frames in (("body", 1), ("needle", FRAMES)):
+    for part, frames in (("body", 1), ("body_columbus", 1), ("needle", FRAMES)):
         c.emit(f"gfx/interface/{p}/gauge_{part}.tga", (ROOT / "assets" / "gui" / f"gauge_{part}.tga").read_bytes())
         sprites.append(f"\tspriteType = {{\n\t\tname = \"GFX_dsa_gauge_{part}\"\n\t\ttexturefile = \"gfx/interface/{p}/gauge_{part}.tga\"\n"
                        f"\t\tlegacy_lazy_load = no\n\t\tnoOfFrames = {frames}\n\t}}\n")

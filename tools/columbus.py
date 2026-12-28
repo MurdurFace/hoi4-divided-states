@@ -53,9 +53,7 @@ def build(c) -> None:
 
     # ------------------------------------------------------------- monthly ----
     monthly = (f"if = {{ limit = {{ tag = {OHI} has_country_flag = {begun} }} "
-               f"add_to_variable = {{ var = {legit} value = {s['monthly_gain']} }} "
-               f"every_country = {{ limit = {{ {stands_with} NOT = {{ tag = {OHI} }} }} "
-               f"{OHI} = {{ add_to_variable = {{ var = {legit} value = {s['recognition_gain']} }} }} }} "
+               f"{p}_col_count_the_month = yes add_to_variable = {{ var = {legit} value = {p}_col_change }} "
                f"clamp_variable = {{ var = {legit} min = 0 max = 100 }} }}")
     # ------------------------------------------------------ the restorations' war ----
     # A war between the two restorations decides which of them is the Union, so the side that capitulates is annexed
@@ -122,6 +120,11 @@ def build(c) -> None:
             f"value = {s['fed_denied']} }} clamp_variable = {{ var = {p}_fed_legitimacy min = 0 max = 100 }} }} }}") if fed else ""
     recognise_eff = " ".join([f"set_country_flag = {rec}", add(s["recognised"]), deny, log("recognised Columbus [ROOT.GetTag]")])
     effects = f"{start} = {{\n\t{begin_eff}\n}}\n{p}_col_recognise = {{\n\t{recognise_eff}\n}}\n"
+    # What a month brings, and how many states recognize Columbus: for the month itself and for the panel (data/panels/columbus.toml).
+    effects += (f"{p}_col_count_the_month = {{\n\tset_variable = {{ var = {p}_col_recognisers value = 0 }}\n"
+                f"\tevery_country = {{ limit = {{ {stands_with} NOT = {{ tag = {OHI} }} }} {OHI} = {{ add_to_variable = {{ var = {p}_col_recognisers value = 1 }} }} }}\n"
+                f"\tset_variable = {{ var = {p}_col_change value = {p}_col_recognisers }}\n\tmultiply_variable = {{ var = {p}_col_change value = {s['recognition_gain']} }}\n"
+                f"\tadd_to_variable = {{ var = {p}_col_change value = {s['monthly_gain']} }}\n}}\n")
     c.emit(f"common/scripted_effects/{p}_columbus_effects.txt", effects)
     c.check_script(effects, "tools/columbus.py scripted effects")
     # With begin_focus set, a focus begins the Restoration and the decision is not generated.

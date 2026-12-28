@@ -1,6 +1,6 @@
 """Build the brass gauge, or the bars, buttons and lamps that go with it, and render them. Runs in Blender (tools/make_gauge.py, make_bars.py, make_keys.py).
 
-Arguments: the work folder, pixels per unit, samples, "body", "bars", "keys" or the needle's readings with commas, and optionally a .blend file.
+Arguments: the work folder, pixels per unit, samples, "body", "body_columbus", "bars", "keys" or the needle's readings with commas, and optionally a .blend file.
 The dial's radius is one unit and its pin is at the origin; the camera looks straight down, so the game can turn a value into
 a needle picture without any perspective."""
 import math
@@ -114,6 +114,25 @@ def capitol(z: float, mat) -> None:
     bar(foot + .50, foot + .575, .022, .006)
 
 
+def statehouse(z: float, mat) -> None:
+    """The Ohio Statehouse at Columbus: columns across the front and, above them, a drum with windows under a low cone. It has no dome."""
+    def block(x0, x1, y0, y1):
+        plate("house", [[(x0, y0), (x1, y0), (x1, y1), (x0, y1)]], z, .001, 0, mat)
+    foot = .19
+    block(-.34, .34, foot, foot + .032)
+    for i in range(8):                                            # the columns of the west front
+        x = -.2625 + i * .075
+        block(x - .017, x + .017, foot + .045, foot + .175)
+    block(-.32, .32, foot + .188, foot + .235)
+    block(-.145, .145, foot + .248, foot + .272)
+    for i in range(6):                                            # the piers of the drum, with windows between them
+        x = -.1125 + i * .045
+        block(x - .014, x + .014, foot + .272, foot + .385)
+    block(-.145, .145, foot + .385, foot + .415)
+    plate("house", [[(-.158, foot + .428), (.158, foot + .428), (.035, foot + .505), (-.035, foot + .505)]], z, .001, 0, mat)
+    block(-.012, .012, foot + .505, foot + .56)
+
+
 def needle(value: float, steel, brass) -> None:
     a = at(value)
     along, across = Vector((math.cos(a), math.sin(a))), Vector((-math.sin(a), math.cos(a)))
@@ -203,6 +222,9 @@ def render(name: str) -> None:
     bpy.ops.render.render(write_still=True)
 
 
+EMBLEMS = {"body": capitol, "body_columbus": statehouse}              # the faces of the gauge: Washington's and Columbus's
+
+
 def main() -> None:
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
@@ -214,7 +236,7 @@ def main() -> None:
     ink, faint = material("ink", "2A2119", 0, .7), material("faint", "A08A62", 0, .8)
     steel = material("steel", "20242B", .85, .3)
 
-    if WHAT == "body":
+    if WHAT in EMBLEMS:
         plate("face", [dome_shape(1.09, -.15, .03)], 0, .004, 0, face)
         plate("bezel", [dome_shape(1.18, -.235, .07), dome_shape(1.07, -.135, .03)], .06, .05, .028, brass)
         plate("lip", [dome_shape(1.085, -.150, .035), dome_shape(1.055, -.120, .03)], .13, .008, .012, trim)
@@ -228,7 +250,7 @@ def main() -> None:
             numeral(str(v), .655 * math.cos(at(v)), .655 * math.sin(at(v)), .235, .010, ink)
         numeral("0", -.73, .07, .19, .010, ink)
         numeral("100", .64, .07, .19, .010, ink)
-        capitol(.008, faint)
+        EMBLEMS[WHAT](.008, faint)
         for x in (-1.09, 1.09):
             plate("screw", [[(x + px, -.165 + py) for px, py in arc(.036, 0, 360, 32)[:-1]]], .15, .006, .008, trim)
 
@@ -259,14 +281,14 @@ def main() -> None:
     if WHAT == "bars":
         bars(brass, face, ink, steel)
         return
-    if WHAT == "body":
+    if WHAT in EMBLEMS:
         if len(ARGS) > 4:
             needle(34, steel, trim)
             bpy.ops.file.pack_all()
             bpy.ops.wm.save_as_mainfile(filepath=ARGS[4], compress=True)
             for o in [o for o in scene.collection.objects if o.name.startswith(("needle", "pin"))]:
                 bpy.data.objects.remove(o)
-        render("body.png")
+        render(f"{WHAT}.png")
         return
     for value in map(float, WHAT.split(",")):
         needle(value, steel, trim)

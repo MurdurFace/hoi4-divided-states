@@ -6,24 +6,33 @@ icon = "GFX_decision_category_generic_democracy"
 priority = 106
 replaces = ["dsa_columbus_category"]
 
+daily = ["dsa_col_count_the_month = yes"]
+
+[gauge]
+var = "dsa_col_legitimacy"
+face = "body_columbus"
+lines = ["Each month: [?dsa_col_change|+=2]", "States that recognize us: §Y[?dsa_col_recognisers|0]§!"]
+steps = [
+    ["has_country_flag = dsa_columbus_proclaimed check_variable = { dsa_col_legitimacy > 79 }", "§GReady:§! ask a state to enter the Union, for 15 legitimacy."],
+    ["has_country_flag = dsa_columbus_proclaimed", "§YAt 80:§! ask another state to enter the Union."],
+    ["check_variable = { dsa_col_legitimacy > 79 } OR = { num_faction_members > 7 num_of_controlled_states > 7 }", "§GReady:§! proclaim the restored Union."],
+    ["check_variable = { dsa_col_legitimacy > 79 }", "§YStill needed:§! 8 members in our alliance, or 8 regions held."],
+    ["has_country_flag = dsa_col_convene_used", "§YAt 80:§! proclaim the restored Union, with 8 members in our alliance or 8 regions held."],
+    ["check_variable = { dsa_col_legitimacy > 39 }", "§GReady:§! form the Columbus Compact."],
+    ["", "§YAt 40:§! form the Columbus Compact, our alliance with the states that recognize us."],
+]
+tip = "How far the states accept Columbus as the seat of the Union.\\n\\n§YRises every month§!\\n  Always: §G+0.2§!\\n  Each state that recognizes us: §G+0.15§!\\n\\n§YRises when§!\\n  A state recognizes us: §G+3§!\\n\\n§YFalls when§!\\n  We ask a state to enter the Union: §R-15§!\\n\\nThe buttons below, focuses and events move it too."
+
 [[row]]
-id = "claim"
-name = "Our Legitimacy"
+id = "work"
+name = "Raise It"
 shown = "has_country_flag = dsa_columbus_restoration"
-status = [["has_country_flag = dsa_columbus_proclaimed", "§G[?dsa_col_legitimacy|0], proclaimed§!"], ["check_variable = { dsa_col_legitimacy > 79 }", "§G[?dsa_col_legitimacy|0], enough§!"], ["check_variable = { dsa_col_legitimacy > 39 }", "[?dsa_col_legitimacy|0], next at 80"], ["", "[?dsa_col_legitimacy|0], next at 40"]]
-meter = { var = "dsa_col_legitimacy", mark = 80, color = "democratic" }
-tip = "How far the states accept Columbus as the seat of the Union, from 0 to 100: §Y[?dsa_col_legitimacy|1]§! now.\\n\\nEach month: §G+0.2§!, and §G+0.15§! for each state that recognizes us. A new recognition adds §G3§!.\\n\\nAt 40 we can form the Columbus Compact. At 80, where the mark is, we can proclaim the Union."
+status = [["", "Three ways to do it"]]
+tip = "Three ways to raise our legitimacy without waiting for the month."
 [[row.button]]
 id = "dsa_col_constitutional_convention"
 label = "Convene"
 does = "Our legitimacy rises by §G6§!."
-
-[[row]]
-id = "work"
-name = "In the States"
-shown = "has_country_flag = dsa_columbus_restoration"
-status = [["", "To gain recognition"]]
-tip = "Two smaller ways to raise our legitimacy. Each adds 3."
 [[row.button]]
 id = "dsa_col_fifth_corps_area"
 label = "The Guard"

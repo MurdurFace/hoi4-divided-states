@@ -6,6 +6,7 @@ is laid out and what the game cannot say for itself:
 
   key, who (a trigger), title, says (one line), icon, priority, replaces (the decision categories people no longer see)
   names = { variable = "The threat" }     what a number is called when it keeps a button shut
+  [gauge]  var, face, lines, steps = [[trigger, words], ...], tip     the brass gauge above the rows, with lines and the next step beside it
   [[row]]  id, name, tip, status = [[trigger, words], ...]; optional shown (else: always with a meter or no button, or while one of its buttons shows)
      meter = { var, mark, full, color }   a bar in the first button's place
      [[row.button]]  id (the decision), label; optional slot, small, shown, lit, second, locks, does (words for the effects), note, wait = false
@@ -217,6 +218,8 @@ def panel(c, d: dict, where: str, decisions: dict) -> None:
         return re.sub(r"@(\w+)@", lambda m: f"§Y{c.loc_words[m[1]]}§! ({c.in_words(m[1])})", words)
     b = Board(c, f"p_{d['key']}", d["title"], d["says"], d["who"], d["icon"], d["priority"])
     b.daily += [f"\t{line}" for line in d.get("daily", [])]
+    if g := d.get("gauge"):
+        b.gauge(g["var"], g["face"], g["lines"], [tuple(x) for x in g["steps"]], g["tip"])
     for row in d["row"]:
         rid, meter = row["id"], row.get("meter")
         shows, buttons = [], []

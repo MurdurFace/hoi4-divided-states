@@ -10,9 +10,11 @@ import re
 from movement_panel import BAR_LEFT, BAR_UP, FRAMES
 from own_feet import KEY_STEP, KEY_WIDTH, KEY_X, KEY_Y, STEP, TOP
 from movement_panel import icon
-from panels import text_box
+from panels import FRAMES as READINGS
+from panels import GAUGE_WIDTH, GAUGE_X, GAUGE_Y, TEXT_WIDTH, TEXT_X, text_box
 
 SMALL_WIDTH, SMALL_STEP = 84, 88
+GAUGE_HEIGHT = 126   # what a gauge takes above the rows, with its number
 LABEL_ROOM = 78      # the box of a button's name is 80 wide, and the game cuts a name that fills it
 FONT: dict[str, int] = {}
 
@@ -46,6 +48,7 @@ class Board:
         self.c, self.k, self.title, self.says, self.who, self.picture, self.priority = c, f"{c.prefix}_{key}", title, says, who, picture, priority
         self.p, self.rows, self.texts, self.triggers, self.effects, self.daily = c.prefix, [], [], [], [], []
         self.frames: list[str] = []
+        self.head: list[str] = []         # what stands above the rows
         self.fits(says, 460, "the line at the top")
 
     def fits(self, words: str, most: int, what: str) -> None:
@@ -92,6 +95,24 @@ class Board:
         if mark is not None:
             parts.append(icon(f"{name}_mark", f"GFX_{self.p}_bar_mark", KEY_X + 5 + round(mark * 100 / full) - 3, KEY_Y + 5 - BAR_UP, tip))
         self.frames.append(f"\t\t\t{name}_bar = {{ frame = {frame} }}\n")
+
+    def gauge(self, var: str, face: str, lines: list[str], steps: list[tuple[str, str]], tip: str) -> None:
+        """The brass gauge above the rows (tools/make_gauge.py), with two lines and the next step beside it, as Washington has in tools/panels.py."""
+        key = f"{self.k}_gauge"
+        self.daily.append(f"\tset_variable = {{ {key}_frame = {var} }} divide_variable = {{ {key}_frame = {100 / (READINGS - 1):g} }} round_variable = {key}_frame "
+                          f"add_to_variable = {{ {key}_frame = 1 }} clamp_variable = {{ var = {key}_frame min = 1 max = {READINGS} }}")
+        self.frames.append(f"\t\t\tgauge_needle = {{ frame = {key}_frame }}\n")
+        for n, words in enumerate(lines):
+            self.fits(words, TEXT_WIDTH, f"line {n + 1} beside the gauge")
+        for _, words in steps:
+            self.fits(words, 3 * TEXT_WIDTH - 60, "the next step beside the gauge")          # three lines, less what the line breaks waste
+        self.c.loc += [f' {key}_value: "§Y[?{var}|0]§! of 100"', *(f' {key}_line_{n}: "{words}"' for n, words in enumerate(lines)),
+                       f' {key}_next: "{self.choose("gauge_step", steps)}"', f' {key}_tooltip: "{tip}"']
+        pointed = f"\t\t\tpdx_tooltip = \"{key}_tooltip\"\n"
+        self.head = [icon("gauge_face", f"GFX_{self.p}_gauge_{face}", GAUGE_X, GAUGE_Y, pointed), icon("gauge_needle", f"GFX_{self.p}_gauge_needle", GAUGE_X, GAUGE_Y, pointed),
+                     text_box("gauge_value", GAUGE_X, GAUGE_Y + 98, GAUGE_WIDTH, f"{key}_value", "hoi_18mbs", "center", 24),
+                     *(text_box(f"gauge_line_{n}", TEXT_X, 14 + 20 * n, TEXT_WIDTH, f"{key}_line_{n}") for n in range(len(lines))),
+                     text_box("gauge_next", TEXT_X, 18 + 20 * len(lines), TEXT_WIDTH, f"{key}_next", height=64)]
 
     def button(self, bid: str, slot: int, label: str, title: str, desc: str, free: str, effect: str, *, cost: int = 0, shown: str = "", lit: str = "",
                second: list[tuple[str, str]] = (), locks: list[tuple[str, str]] = (), small: bool = False, wide: bool = False, closing: str = "§GClick to do it.§!") -> None:
@@ -144,11 +165,11 @@ class Board:
         c.loc += [f' {k}_{rid}_row: "{k}_{rid}_row"' for rid, _, _ in self.rows]
         windows = [f"\tcontainerWindowType = {{\n\t\tname = \"{k}_{rid}_row\"\n\t\tposition = {{ x = 0 y = 0 }}\n\t\tsize = {{ width = 508 height = {STEP} }}\n\n{''.join(parts)}\t}}\n"
                    for rid, _, parts in self.rows]
-        guis, cats = [], []
+        guis, cats, top = [], [], TOP + (GAUGE_HEIGHT if self.head else 0)
         for n in range(1, most + 1):
             gui, cat = f"{k}_ui_{n}", f"{k}_category_{n}"
-            windows.append(f"\tcontainerWindowType = {{\n\t\tname = \"{gui}_window\"\n\t\tposition = {{ x = 0 y = 0 }}\n\t\tsize = {{ width = 100% height = {TOP + n * STEP + 4} }}\n\n"
-                           f"\t\tgridboxType = {{\n\t\t\tname = \"{k}_rows\"\n\t\t\tposition = {{ x = 0 y = {TOP} }}\n\t\t\tsize = {{ width = 508 height = {n * STEP} }}\n"
+            windows.append(f"\tcontainerWindowType = {{\n\t\tname = \"{gui}_window\"\n\t\tposition = {{ x = 0 y = 0 }}\n\t\tsize = {{ width = 100% height = {top + n * STEP + 4} }}\n\n{''.join(self.head)}"
+                           f"\t\tgridboxType = {{\n\t\t\tname = \"{k}_rows\"\n\t\t\tposition = {{ x = 0 y = {top} }}\n\t\t\tsize = {{ width = 508 height = {n * STEP} }}\n"
                            f"\t\t\tslotsize = {{ width = 508 height = {STEP} }}\n\t\t\tmax_slots_horizontal = 1\n\t\t\tformat = \"UPPER_LEFT\"\n\t\t}}\n\t}}\n")
             guis.append(f"\t{gui} = {{\n\t\tcontext_type = decision_category\n\t\twindow_name = \"{gui}_window\"\n\t\tvisible = {{ is_ai = no }}\n\t\tai_enabled = {{ always = no }}\n"
                         f"\t\tdynamic_lists = {{\n\t\t\t{k}_rows = {{ array = {k}_shown value = v entry_container = \"[{k}_which_row]\" }}\n\t\t}}\n" +
