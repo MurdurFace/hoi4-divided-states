@@ -953,6 +953,8 @@ class Content:
         federation_panel.build(self)
         import proclaim_panel
         proclaim_panel.build(self)
+        import emergency_panel
+        emergency_panel.build(self)
         import claims
         claims.build(self)
         import installations

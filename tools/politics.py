@@ -189,16 +189,21 @@ def build(c) -> None:
     c.emit(f"common/decisions/categories/{p}_emergency.txt",
            f"{cat} = {{\n\ticon = GFX_decision_category_generic_crisis\n"
            f"\tallowed = {{ OR = {{ {' '.join(f'tag = {t}' for t in ladder)} }} }}\n"
-           f"\tvisible = {{ OR = {{ has_government = democratic has_government = neutrality }} }}\n}}\n")
+           f"\tvisible = {{ is_ai = yes OR = {{ has_government = democratic has_government = neutrality }} }}\n}}\n")      # people have tools/emergency_panel.py
     loc += [f' {cat}: "Emergency Rule"',
             f' {cat}_desc: "Governors of this state have ruled by martial law before: against strikers, against officials '
             f'who would not obey, against the courts. With no Union above us there is no federal court to stop it now."']
     hard = strong(HARD_MOVEMENTS, 40)
+
+    def clock(name: str, days: int) -> str:
+        """The flag that holds a step back, and the day it ends, for the panel."""
+        return (f"set_country_flag = {{ flag = {p}_{name} value = 1 days = {days} }} set_variable = {{ {p}_{name}_until = global.num_days }} "
+                f"add_to_variable = {{ {p}_{name}_until = {days} }}")
     steps = [
         ("martial_law", f"NOT = {{ check_variable = {{ {EMERG} > 0 }} }} NOT = {{ has_country_flag = {p}_emergency_ended }}", 50,
          [f"add_ideas = {MARTIAL}", f"set_variable = {{ var = {EMERG} value = 1 }}",
-          f"set_country_flag = {{ flag = {p}_martial_law_held value = 1 days = {s['emergency_cooldown_days']} }}",
-          f"set_country_flag = {{ flag = {young('martial_law')} value = 1 days = {s['martial_law_days']} }}",
+          clock("martial_law_held", s["emergency_cooldown_days"]),
+          clock("martial_law_young", s["martial_law_days"]),
           "add_popularity = { ideology = democratic popularity = -0.03 }", weaken(TARGETED, 5)],
          f"base = 0 modifier = {{ add = 4 has_stability < 0.55 }} modifier = {{ add = 4 {hard} }} "
          f"modifier = {{ add = 2 has_government = neutrality }} modifier = {{ factor = 0 has_stability > 0.7 }}",
@@ -206,13 +211,13 @@ def build(c) -> None:
          "Put the Guard on the streets and the strike leaders in the stockade. The county courts will not interfere."),
         ("lift_martial_law", f"check_variable = {{ {EMERG} = 1 }} NOT = {{ has_country_flag = {p}_martial_law_held }}", 0,
          [f"remove_ideas = {MARTIAL}", f"set_variable = {{ var = {EMERG} value = 0 }}", "add_stability = -0.03",
-          f"set_country_flag = {{ flag = {p}_emergency_ended value = 1 days = {s['emergency_cooldown_days']} }}",
+          clock("emergency_ended", s["emergency_cooldown_days"]),
           "add_popularity = { ideology = democratic popularity = 0.02 }"],
          f"base = 0 modifier = {{ add = 3 has_stability > 0.65 NOT = {{ {hard} }} }}",
          "Lift Martial Law", "Send the Guard home and let the courts sit again. Some will call it weakness."),
         ("rule_by_decree", f"check_variable = {{ {EMERG} = 1 }} NOT = {{ has_country_flag = {young('martial_law')} }}", 75,
          [f"remove_ideas = {MARTIAL}", f"add_ideas = {DECREE}", f"set_variable = {{ var = {EMERG} value = 2 }}",
-          f"set_country_flag = {{ flag = {young('decree')} value = 1 days = {s['decree_days']} }}",
+          clock("decree_young", s["decree_days"]),
           "add_popularity = { ideology = democratic popularity = -0.05 }"],
          f"base = 0 modifier = {{ add = 4 has_stability < 0.5 }} modifier = {{ add = 4 {strong(HARD_MOVEMENTS, 50)} }} "
          f"modifier = {{ add = 2 has_government = neutrality }} modifier = {{ factor = 0 has_stability > 0.65 }}",
@@ -220,7 +225,7 @@ def build(c) -> None:
          "Govern by executive order and put every board under the governor. Elections can wait until the emergency is over."),
         ("restore_rule", f"check_variable = {{ {EMERG} = 2 }}", 0,
          [f"remove_ideas = {DECREE}", f"set_variable = {{ var = {EMERG} value = 0 }}", "add_stability = -0.08",
-          f"set_country_flag = {{ flag = {p}_emergency_ended value = 1 days = {s['emergency_cooldown_days']} }}",
+          clock("emergency_ended", s["emergency_cooldown_days"]),
           "add_popularity = { ideology = democratic popularity = 0.05 }"],
          f"base = 0 modifier = {{ add = 2 has_stability > 0.7 NOT = {{ {hard} }} }}",
          "Restore Constitutional Government", "Return the boards to the legislature and the courts to the judges."),
@@ -237,15 +242,18 @@ def build(c) -> None:
          "Suspend the Constitution",
          "Dissolve the legislature and govern alone. There will be no more elections in this state while the emergency lasts, and it will last."),
     ]
-    dec = [f"{cat} = {{"]
+    dec, done = [f"{cat} = {{"], []
     for key, visible, cost, effects, ai, title, desc in steps:
         name = f"{p}_{key}"
         dec += [f"\t{name} = {{", "\t\ticon = generic_police_action", f"\t\tvisible = {{ {visible} }}",
                 "\t\tavailable = { OR = { has_government = democratic has_government = neutrality } }",
                 f"\t\tcost = {cost}", "\t\tfire_only_once = no",
-                "\t\tcomplete_effect = {", f"\t\t\t{log(f'emergency {key} by [ROOT.GetTag]')}",
-                *[f"\t\t\t{e}" for e in effects], "\t\t}", f"\t\tai_will_do = {{ {ai} }}", "\t}"]
+                f"\t\tcomplete_effect = {{ {name}_do = yes }}", f"\t\tai_will_do = {{ {ai} }}", "\t}"]
+        done.append("\n\t".join([f"{name}_do = {{", log(f"emergency {key} by [ROOT.GetTag]"), *effects]) + "\n}\n")
         loc += [f' {name}: "{title}"', f' {name}_desc: "{desc}"']
+    c.check_script("\n".join(done), "tools/politics.py steps")
+    c.emit(f"common/scripted_effects/{p}_emergency_actions.txt", "\n".join(done))
+    c.emergency = {"tags": ladder, "settings": s, "targeted": TARGETED, "elections": elections}
     dec.append("}")
     text = "\n".join(dec)
     c.emit(f"common/decisions/{p}_emergency.txt", text + "\n")
@@ -267,7 +275,7 @@ def build(c) -> None:
     for tag, m in start_ml.items():
         startup.append(f"\t\t\tif = {{ limit = {{ country_exists = {tag} }} {tag} = {{ add_ideas = {MARTIAL} "
                        f"set_variable = {{ var = {EMERG} value = 1 }} "
-                       f"set_country_flag = {{ flag = {young('martial_law')} value = 1 days = {s['martial_law_days']} }} "
+                       f"{clock('martial_law_young', s['martial_law_days'])} "
                        f"country_event = {{ id = {ns}.20 days = {(day(m['event_date']) - START).days} }} }} }}")
     ev.append("\n".join(["country_event = {", f"\tid = {ns}.20", f"\ttitle = {ns}.20.t", f"\tdesc = {ns}.20.d",
                          "\tpicture = GFX_report_event_generic_strike", "\tis_triggered_only = yes",

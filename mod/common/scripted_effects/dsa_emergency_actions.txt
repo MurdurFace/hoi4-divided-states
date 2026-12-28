@@ -1,0 +1,46 @@
+dsa_martial_law_do = {
+	log = "DSA-LOG [GetDateText] emergency martial_law by [ROOT.GetTag]"
+	add_ideas = dsa_martial_law_spirit
+	set_variable = { var = dsa_emergency value = 1 }
+	set_country_flag = { flag = dsa_martial_law_held value = 1 days = 365 } set_variable = { dsa_martial_law_held_until = global.num_days } add_to_variable = { dsa_martial_law_held_until = 365 }
+	set_country_flag = { flag = dsa_martial_law_young value = 1 days = 90 } set_variable = { dsa_martial_law_young_until = global.num_days } add_to_variable = { dsa_martial_law_young_until = 90 }
+	add_popularity = { ideology = democratic popularity = -0.03 }
+	subtract_from_variable = { var = dsa_mv_farmer_labor value = 5 } clamp_variable = { var = dsa_mv_farmer_labor min = 0 max = 100 } subtract_from_variable = { var = dsa_mv_industrial_unions value = 5 } clamp_variable = { var = dsa_mv_industrial_unions min = 0 max = 100 } subtract_from_variable = { var = dsa_mv_civil_rights value = 5 } clamp_variable = { var = dsa_mv_civil_rights min = 0 max = 100 } subtract_from_variable = { var = dsa_mv_communist_left value = 5 } clamp_variable = { var = dsa_mv_communist_left min = 0 max = 100 }
+}
+
+dsa_lift_martial_law_do = {
+	log = "DSA-LOG [GetDateText] emergency lift_martial_law by [ROOT.GetTag]"
+	remove_ideas = dsa_martial_law_spirit
+	set_variable = { var = dsa_emergency value = 0 }
+	add_stability = -0.03
+	set_country_flag = { flag = dsa_emergency_ended value = 1 days = 365 } set_variable = { dsa_emergency_ended_until = global.num_days } add_to_variable = { dsa_emergency_ended_until = 365 }
+	add_popularity = { ideology = democratic popularity = 0.02 }
+}
+
+dsa_rule_by_decree_do = {
+	log = "DSA-LOG [GetDateText] emergency rule_by_decree by [ROOT.GetTag]"
+	remove_ideas = dsa_martial_law_spirit
+	add_ideas = dsa_rule_by_decree_spirit
+	set_variable = { var = dsa_emergency value = 2 }
+	set_country_flag = { flag = dsa_decree_young value = 1 days = 180 } set_variable = { dsa_decree_young_until = global.num_days } add_to_variable = { dsa_decree_young_until = 180 }
+	add_popularity = { ideology = democratic popularity = -0.05 }
+}
+
+dsa_restore_rule_do = {
+	log = "DSA-LOG [GetDateText] emergency restore_rule by [ROOT.GetTag]"
+	remove_ideas = dsa_rule_by_decree_spirit
+	set_variable = { var = dsa_emergency value = 0 }
+	add_stability = -0.08
+	set_country_flag = { flag = dsa_emergency_ended value = 1 days = 365 } set_variable = { dsa_emergency_ended_until = global.num_days } add_to_variable = { dsa_emergency_ended_until = 365 }
+	add_popularity = { ideology = democratic popularity = 0.05 }
+}
+
+dsa_suspend_constitution_do = {
+	log = "DSA-LOG [GetDateText] emergency suspend_constitution by [ROOT.GetTag]"
+	remove_ideas = dsa_rule_by_decree_spirit
+	add_ideas = dsa_suspended_constitution_spirit
+	set_variable = { var = dsa_emergency value = 3 }
+	if = { limit = { OR = { check_variable = { dsa_mv_far_right > 39 } fascism > 0.25 } } set_country_leader_ideology = fascism_ideology if = { limit = { fascism < 0.3 } add_popularity = { ideology = fascism popularity = 0.3 } } set_politics = { ruling_party = fascism elections_allowed = no } dsa_movements_update_drift = yes } else = { set_country_leader_ideology = despotism if = { limit = { neutrality < 0.3 } add_popularity = { ideology = neutrality popularity = 0.3 } } set_politics = { ruling_party = neutrality elections_allowed = no } dsa_movements_update_drift = yes }
+	dsa_agenda_after_seizure = yes
+	every_neighbor_country = { limit = { has_country_flag = dsa_recognises_washington } country_event = { id = dsa_politics.11 days = 1 } }
+}

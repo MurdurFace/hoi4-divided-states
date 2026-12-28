@@ -303,6 +303,9 @@ Mechanic: a three-step **emergency rule** ladder in states with such a record (a
 
 The AI climbs the ladder only in states with the trait, low stability and a strong non-democratic movement.
 
+People climb and step back in the panel Emergency Rule (`tools/emergency_panel.py`), which also shows the waiting times and the next election.
+The AI keeps its decisions; both run the same effects (`dsa_emergency_actions.txt`).
+
 ### 4.3 Coups
 
 A coup event can fire when a state's veterans' leagues or far right are strong, stability is low and its Guard or

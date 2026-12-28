@@ -20,6 +20,7 @@ SMALL = 15                                         # below this a movement is to
 IDEOLOGY = {"democratic": "democratic", "neutrality": "non-aligned", "fascism": "fascist", "communism": "communist"}
 # What a spirit of data/ideas/courting.toml does, in words, and whether more of it is good.
 MODIFIERS = {
+    "democratic_drift": ("support for democracy a day", 1),
     "resistance_growth_on_our_occupied_states": ("resistance growth in the regions we occupy", -1),
     "stability_factor": ("stability", 1), "war_support_factor": ("war support", 1), "consumer_goods_factor": ("consumer goods factories", -1),
     "trade_opinion_factor": ("opinion of us among trading partners", 1), "political_power_factor": ("political power gain", 1),
@@ -55,7 +56,7 @@ def build(c) -> None:
                 c.errors.append(f"tools/movement_panel.py: no words for the modifier {mod}")
                 continue
             label, good = MODIFIERS[mod]
-            words.append(f"{'§G' if amount * good > 0 else '§R'}{f'{amount:+g}' if mod == 'political_power_gain' else f'{amount * 100:+g}%'}§! {label}")
+            words.append(f"{'§G' if amount * good > 0 else '§R'}{f'{amount:+g}' if mod in ('political_power_gain', 'democratic_drift') else f'{amount * 100:+g}%'}§! {label}")
         return ", ".join(words)
     leaders = {}
     for ch in data.get("leader", []):
