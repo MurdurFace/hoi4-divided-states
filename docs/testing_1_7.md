@@ -19,6 +19,11 @@ seized plants, the starting factories of six states, party bans and censorship, 
 a crash and without a new error of ours. The full games
 1.7w and 1.7x followed after the release: no crash, no new error of ours, and every target for wars and the map met.
 
+Two more full games, 1.7ac and 1.7ad, played the build of 1.7.2 before Rhode Island's border was moved: 29 and 31 states left, 3.8 and 3.1 wars
+a year, no crash and no new error of ours. In 1.7ad seven provinces left Canada by 1941 where five is the most we aim for; in the five games before it, two
+to four did. Nothing was changed for it. The new border was tested on 28 December 2026 in a new game to May 1936 and in a save of January 1941 made with the
+old border, which ran on to July.
+
 ## What the runs showed
 
 - **No region stayed occupied** after a war between states had ended, which was the reason for the change in 1.7k. Michigan (1.7q) and North

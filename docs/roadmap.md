@@ -357,7 +357,8 @@ name. Every other state can only join, and Create Faction stays gray all game.
 - Decided on 26 December 2026: no limit on how many leagues there are, how small they are or whom they drag into a war. In the user's
   words, "If players want a bunch of tiny wars and entangling alliances, that's their prerogative."
 
-**Left for 1.7.2 or 1.8:** balance fixes from players' reports; and, last, a short guide on Steam.
+**Done in 1.7.2:** the clearer league names, Columbus's gauge, militia names, texts for each movement, an explanation on every panel number,
+Rhode Island's border (`data/borders.toml`) and the [guide on Steam](workshop/guide.md). **Left for later:** balance fixes from players' reports.
 
 ## The shared-tree standard
 

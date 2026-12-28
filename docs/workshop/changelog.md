@@ -4,13 +4,14 @@ Paste the newest entry into the Workshop change notes box when uploading.
 
 ## 1.7.2 - leagues, explained
 
-Not released yet.
+Your saved games from 1.7.1 will load.
 
 - Leagues have clearer names. Compact, Union and Federation now mean what they say: Washington's alliance, a restored United States and a merged nation. New England League, Hudson League, Farm Belt League, Oil States League, Deseret League, Columbia River League, Rocky Mountain Pact and Pacific Coast Pact are the new ones. What the game called a bloc is now a league everywhere.
 - The Columbus Restoration has a gauge like Washington's, with the Ohio Statehouse on its face. Beside it stand what each month brings, how many states recognize Columbus and the next step.
 - Militia you call out and regiments you raise have names of their own, such as 3rd Connecticut Militia. Until now they all shared one name.
 - Every movement has texts of its own: what courting it means, what a crackdown does and to whom, and what it says when it demands power or wants a league. The effects are unchanged.
 - Point at any number in our panels and it now says what it is, including both gauges, the movements and the rival claims. Washington's gauge also shows what the Army's rule costs each month.
+- Rhode Island is on the right side of Connecticut and touches Massachusetts, at about a quarter of Connecticut's size. The base game's map had it as a box inside eastern Connecticut. The mod now carries its own province map for this, so it can't be combined with another mod that has one.
 - The first league focuses and Found a League of Our Own now explain what a league is, what comes next and what it can become.
 
 ## 1.7.1 - your decisions at a glance
