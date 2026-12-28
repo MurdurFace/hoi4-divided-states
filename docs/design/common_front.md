@@ -1,6 +1,6 @@
 # Foreign armies in North America (1.8)
 
-Status: **a design, discussed on 28 December 2026. Nothing is built. Its three risks were tested the same day (section 9).** Everything here is **invented**. It adds the outside world to
+Status: **the landing is built for 1.8 (section 11), the guest is not. Discussed and tested on 28 December 2026 (section 9).** Everything here is **invented**. It adds the outside world to
 the long game, whose first design (`docs/design/long_game.md` on the branch `dev/long-game`) is almost wholly about who inherits the Union.
 Names of decisions and events are working titles.
 
@@ -155,7 +155,7 @@ Carolina, Washington and California are added to the war against Germany alone, 
 - A front fights the invader's whole alliance, whoever in it lands first. The call must say so, and an AI should weigh the strength of the alliance, not of the invader alone.
 - American members of that alliance become enemies of the front at once. Each needs the choice of section 3 on the day it is formed: leave the
   alliance, or fight.
-- A distant country sends a fixed force through the event, paid for in its own manpower and rifles, and set up behind the front. Its own army stays at home.
+- A distant country sends a fixed force through the event, set up behind the front. Its own army stays at home.
 - The guest is the rarer and smaller story while Germany is busy at sea. If it is to matter, the host needs a decision that asks for
   divisions.
 
@@ -173,3 +173,41 @@ Rules that bind all of it: a player's answer is always the player's, no event ta
 
 **Not part of this:** American armies sent to Europe or Asia by choice, and great powers that back rival claimants after the war. Both were discussed
 the same day as other pieces of 1.8.
+
+## 11. The landing, as built
+
+`data/front.toml` holds the numbers and `tools/front.py` writes the script. It starts with the game, not with the long game.
+
+| Part | How it works |
+| --- | --- |
+| The alarm | An overseas country takes a region of the mainland from an American owner it is at war with. Five days later the owner is asked whether to call for help |
+| What is overseas | Any country that is neither American nor seated in North America. The islands (Hawaii, Puerto Rico, Guam, Samoa, Panama, Attu) and Newfoundland are not the mainland |
+| The rings | Neighbors and allies at once; their neighbors after 8 weeks; all of North America after 17, or once the invader takes ground from a second country |
+| The answers | Join, send 1,000 rifles, keep the truce and guard the coast, or stay out. An American ally of the invader chooses between leaving the alliance to join, leaving it to fight neither, and staying |
+| Who agrees | Both sides, always. A truce holds only between countries that joined or chose to guard their coast. The invaded country agrees by calling for help. If it did not call, it is asked once more when the first neighbor acts, and until it agrees its other wars go on. The peace follows the game's own rule: a member of a league signs for itself, and the leader of a league signs for all of it |
+| A second question | Whoever did not join is asked again when the fighting reaches its border or it is at war with the invader anyway: after 30 days, then every 120 |
+| The truce | A year, renewed every half year while the front lasts. Members' wars with one another end in a white peace, and passage is opened |
+| A distant member | An AI country moves two, four or six of its own divisions behind the front, by the size of its army. A player sends their own: the land is open to them |
+| The command | The member with the most divisions. After six weeks a member 1.3 times as strong as the leader may ask for it. Refused, it can stay or go home |
+| The end | Two weeks with no ground held. Each member carries on the war or makes its own peace. If the invader was given ground by treaty the front ends without a victory, and after two years it falls apart |
+| Afterwards | Ground a member holds goes back to its owner. The leader gets 100 political power and the flag `dsa_front_led`, for the contest over the Union. If it leads a league, members without one are asked to join |
+
+One front at a time. Ground lost to another power during a front, or in the 120 days after it, raises its own alarm later.
+
+**Not built from the sections above:** a country that was annexed is not set up again by the front, the lasting cause over ground given by treaty (the
+front ends with an event), and everything about guests (section 3).
+
+**A rule that had to give way.** In the first staged game that ran to the end, the war was over in July although Germany still held the coast. The rule that
+ends a war between states after 180 quiet days had found one between Virginia and Ohio, which was in the Axis, and took both alliances out. It
+now leaves a war with the invader alone.
+
+**What the staged games showed** (save of January 1941, Germany lands 12 divisions in North Carolina, AI only):
+
+- The first two versions looked right in the log and were not: most members had joined the front but were not at war. `add_to_war` takes a tag or a relative
+  scope such as `PREV`, and does nothing, without an error, when it is given an event target.
+- With that repaired, twelve countries had joined by May. Germany broke out all the same and held 19 regions in November, Washington, D.C. among them, and
+  11 in February 1942. Pennsylvania, New York and Washington had declined in February 1941 and were not asked again.
+- Played again from June with the second question: New York, Pennsylvania, Maryland, Washington, Tennessee, West Virginia, Missouri and Franklin joined on one day, New York took the
+  command two weeks later, and California came at the end of the month. Germany held between 7 and 11 regions from then to May 1942, and did not get past northern Virginia and Maryland.
+
+Not seen yet: a victory won by the present version, how often the alarm sounds in a whole game, and a front with a player in it.

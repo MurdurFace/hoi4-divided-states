@@ -455,7 +455,9 @@ def build(c) -> None:
                 f"\tif = {{ limit = {{ NOT = {{ any_country = {{ {p}_is_state_nation = yes has_war_with = ROOT }} }} }}\n"
                 f"\t\tclr_country_flag = {marker} clr_country_flag = {clock}\n\t}}\n"
                 # A human is in it: the war is theirs to end.
-                f"\telse_if = {{ limit = {{ NOT = {{ {p}_ai_only_war = yes }} }}\n\t\tset_variable = {{ var = {stalled} value = 0 }}\n\t}}\n"
+                # Neither rule ends a war against an overseas army on American ground (tools/front.py). In the first staged landing a quiet line between
+                # Virginia and Ohio, an ally of Germany, ended the whole war while Germany still held the coast.
+                f"\telse_if = {{ limit = {{ OR = {{ NOT = {{ {p}_ai_only_war = yes }} {p}_front_at_war = yes }} }}\n\t\tset_variable = {{ var = {stalled} value = 0 }}\n\t}}\n"
                 # The backstop: the lines as they stand.
                 f"\telse_if = {{ limit = {{ NOT = {{ has_country_flag = {clock} }} }}\n"
                 f"\t\tclr_country_flag = {marker}\n"

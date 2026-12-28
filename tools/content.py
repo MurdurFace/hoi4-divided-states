@@ -903,6 +903,8 @@ class Content:
         danger.build(self)
         import leagues
         leagues.build(self)
+        import front
+        front.build(self)
         import peace
         peace.build(self)
         import federation_split

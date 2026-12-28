@@ -56,8 +56,8 @@ def parse(text: str) -> list:
 
 def doc(path: Path) -> dict[str, set[str]]:
     out: dict[str, set[str]] = {}
-    for m in re.finditer(r"^## (\S+)\n\n\* Supported Scopes: ([^\n]+)", path.read_text(encoding="utf-8"), re.M):
-        out.setdefault(m[1].lower(), set()).update(s.strip() for s in m[2].split(","))
+    for m in re.finditer(r"^## (\S+)\n\n\* Supported Scopes: ([^\n]*)", path.read_text(encoding="utf-8"), re.M):
+        out.setdefault(m[1].lower(), set()).update(s.strip() for s in (m[2].strip() or "any").split(","))
     return out
 
 

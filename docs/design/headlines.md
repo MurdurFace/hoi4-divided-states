@@ -19,6 +19,7 @@ is in [tools/headlines.py](../../tools/headlines.py).
 | `takeover` | A large state loses its elections to the far right, a revolution or rule by decree | Not again for the same kind of rule within two years, unless another came between | `dsa_agenda_after_seizure`, and the focuses and events that end elections |
 | `bloc_war` | A bloc of five or more goes to war | Not again for the same leader within two years | weekly check |
 | `world_war` | A bloc of three or more is at war with a great power that is itself fighting another | Once per bloc | weekly check |
+| `landing` | An overseas army holds American ground and the country invaded calls for help | Once | `dsa_front.1`, the event of the common front |
 
 **Large states** are New York, Pennsylvania, Illinois, Ohio, Texas and California: those with more than five million people in the
 census of 1930. The first list was New York, Texas, California and Illinois. Pennsylvania was larger than three of those four and Ohio

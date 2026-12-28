@@ -559,7 +559,8 @@ it from early 1938 to 1941: a patron step can be asked 180 days after the last w
 expire after 180 days unused and Washington's after a year. A war between states that no dispute started, while no
 human player is in it on either side (a player makes peace through the game's own peace screen), ends:
 - in a white peace once neither side has gained or lost a state for `stalemate_days` (180), measured weekly as the
-  states the first declarer and its bloc control;
+  states the first declarer and its bloc control. Neither this rule nor the next counts while the country is at war with an overseas army on
+  American ground ([common_front.md](common_front.md));
 - otherwise after `war_limit_days` (730, counted from `on_declare_war`, or from the first week a state is found at
   war with another state with no clock running) on the lines as they stand: the first
   declarer and each state fighting it keep at most `settle_regions` (2) enemy states they control next to their own

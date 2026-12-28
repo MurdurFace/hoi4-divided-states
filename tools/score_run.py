@@ -308,6 +308,14 @@ def judge(r: Run) -> list[tuple[str, str, bool | None, str]]:
     kinds = Counter(kind for kind, _ in news)
     add("Ten to twenty-four headlines by 1945", "most", bool(news) and from_start and r.reached(late), 10 <= len(news) <= 24,
         f"{len(news)}: " + ", ".join(f"{k} {n}" for k, n in kinds.most_common()) if news else "none logged")
+    # The common front (docs/design/common_front.md). Any number is right; every second year or more would end the wars between the states.
+    front = [x[7:] for _, x in r.log if x.startswith("front: ")]
+    calls = [x for x in front if x.startswith("alarm")]
+    if calls:
+        ends = Counter(x.split(" by ")[0] for x in front if x.startswith(("won", "fell apart", "ended by", "over before")))
+        add("At most four alarms over an overseas army", "most", from_start and r.reached(late), len(calls) <= 4,
+            f"{len(calls)}: {', '.join(x.split(', ')[1].split()[0] for x in calls)}; joined {sum(x.endswith(' joins') and 'breaks' not in x for x in front)}; "
+            + (", ".join(f"{k} {n}" for k, n in ends.items()) or "not over"))
     twice = [f"{k} {t} x{n}" for (k, t), n in Counter(x for x in news if x[0] not in ("takeover", "bloc_war")).items() if n > 1]
     add("No headline is printed twice", "all", bool(news), not twice, ", ".join(twice) or "none")
     # The four political paths, which a fault in their weights can close without another sign (run 1.4b).
