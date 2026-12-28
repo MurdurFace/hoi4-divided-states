@@ -18,6 +18,9 @@ SHORT = {"wage": "Going Wage", "relief": "Relief Rate", "gangs": "Prisoners", "c
 RESULTS = {"wage": "Stability: §G+2%§!", "relief": "Stability: §R-2%§!\\nThe labor movement grows.", "seize": "Stability: §R-3%§!"}
 
 
+LAMPS = "\t\t\talso_"
+
+
 def build(c) -> None:
     with open(DATA / "works.toml", "rb") as fh:
         d = tomllib.load(fh)
@@ -158,18 +161,20 @@ def build(c) -> None:
     # ----------------------------------------------- a window and a category per height ----
     says = choose(f"{k}_says", [("tag = FED", d["panel"]["federal"]), (state, d["panel"]["state"]), ("", d["panel"]["other"])])
     guis, cats, wins = [], [], []
-    for n in range(1, len(rows) + 1):
-        gui, y = f"{k}_ui_{n}", TOP + n * STEP
-        wins.append(f"\tcontainerWindowType = {{\n\t\tname = \"{gui}_window\"\n\t\tposition = {{ x = 0 y = 0 }}\n\t\tsize = {{ width = 100% height = {y + 28} }}\n\n"
+    # Only the states have the line of lamps; a province or a free city has a window without its height.
+    for n, bare in [(n, False) for n in range(1, len(rows) + 1)] + [(n, True) for n in range(1, len(rows) + 1)]:
+        end = f"{n}_bare" if bare else str(n)
+        gui, y = f"{k}_ui_{end}", TOP + n * STEP
+        wins.append(f"\tcontainerWindowType = {{\n\t\tname = \"{gui}_window\"\n\t\tposition = {{ x = 0 y = 0 }}\n\t\tsize = {{ width = 100% height = {y + (4 if bare else 28)} }}\n\n"
                     f"\t\tgridboxType = {{\n\t\t\tname = \"{k}_rows\"\n\t\t\tposition = {{ x = 0 y = {TOP} }}\n\t\t\tsize = {{ width = 508 height = {n * STEP} }}\n"
                     f"\t\t\tslotsize = {{ width = 508 height = {STEP} }}\n\t\t\tmax_slots_horizontal = 1\n\t\t\tformat = \"UPPER_LEFT\"\n\t\t}}\n"
-                    + "".join(f.replace("y = 3 }", f"y = {y + 3} }}").replace("y = 4 }", f"y = {y + 4} }}") for f in foot) + "\t}\n")
+                    + "".join(f.replace("y = 3 }", f"y = {y + 3} }}").replace("y = 4 }", f"y = {y + 4} }}") for f in ([] if bare else foot)) + "\t}\n")
         guis.append(f"\t{gui} = {{\n\t\tcontext_type = decision_category\n\t\twindow_name = \"{gui}_window\"\n\t\tvisible = {{ is_ai = no }}\n\t\tai_enabled = {{ always = no }}\n"
                     f"\t\tdynamic_lists = {{\n\t\t\t{k}_rows = {{ array = {k}_shown value = v entry_container = \"[GetDsaFeetRow]\" }}\n\t\t}}\n"
-                    f"\t\ttriggers = {{\n{''.join(triggers)}\t\t}}\n\t\teffects = {{\n{''.join(effects)}\t\t}}\n\t}}\n")
-        cat = f"{k}_category_{n}"
+                    f"\t\ttriggers = {{\n{''.join(x for x in triggers if not bare or not x.startswith(LAMPS))}\t\t}}\n\t\teffects = {{\n{''.join(effects)}\t\t}}\n\t}}\n")
+        cat = f"{k}_category_{end}"
         cats.append(f"{cat} = {{\n\tpriority = 120\n\ticon = GFX_decision_category_generic_industry\n\tallowed = {{ {c.feet_for} }}\n"
-                    f"\tvisible = {{ is_ai = no check_variable = {{ {k}_rows = {n} }} }}\n\tvisible_when_empty = yes\n\tscripted_gui = {gui}\n}}\n")
+                    f"\tvisible = {{ is_ai = no {f"NOT = {{ {state} }}" if bare else state} check_variable = {{ {k}_rows = {n} }} }}\n\tvisible_when_empty = yes\n\tscripted_gui = {gui}\n}}\n")
         c.loc += [f' {cat}: "{d["panel"]["name"]}"', f' {cat}_desc: "{says}"']
     c.check_script("\n".join(scripted), "tools/own_feet.py effects")
     c.emit(f"interface/{k}.gui", "guiTypes = {\n" + "\n".join(wins + windows) + "}\n")

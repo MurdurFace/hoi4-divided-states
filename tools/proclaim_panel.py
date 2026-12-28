@@ -37,7 +37,7 @@ def build(c) -> None:
                  f"set_country_flag = {k}_{bid} set_variable = {{ {until} = global.num_days }} add_to_variable = {{ {until} = {s['days']} }}",
                  cost=s["cost"], lit=busy, second=[(busy, f"§Y[?{left}|0]d§!")],
                  locks=[(busy, f"§YReady in [?{left}|0] days.§! It fails if we lose the regions."), (f"NOT = {{ {x['holds']} = yes }}", f"§RWe need {need} of its regions. We own [?{held}|0].§!"),
-                        ("has_war = yes", "§RNot while we are at war.§!"), (f"NOT = {{ {peace} }}", "§RWe are not free to decide.§!")])
+                        ("has_war = yes", "§RNot while we are at war.§!"), (f"NOT = {{ AND = {{ {peace} }} }}", "§RWe are not free to decide.§!")])
 
     # -------------------------------------------------- seats for taken regions ----
     seats, lefts, comps, more = f"{k}_seats", f"{k}_lefts", f"{k}_comps", f"{k}_waiting"

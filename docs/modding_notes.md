@@ -163,6 +163,9 @@ position, over whatever is there. Exclude the country on every such focus below 
 **The rebels take the name and party of their new ideology.** Seen: planters who rose under neutrality fought as our kingdom, led by its royalists.
 `set_cosmetic_tag` and `set_party_name` work inside the `start_civil_war` block, next to `set_country_flag`.
 
+**`change_tag_from` ends its scope.** Seen: in `NEW = { change_tag_from = OLD annex_country = { target = OLD } }` the annexation had no scope, and the
+old country lived on beside the new one. Close the block after `change_tag_from` and open another.
+
 **One civil war at a time.** Tested: `start_civil_war` is refused if the country is already in one. We only noticed that a second rising never
 came because its ten divisions had gone to the first. For a third side, create a country and declare war.
 
@@ -299,6 +302,8 @@ For checking script while you write, there is also [CWTools](https://marketplace
   the effect: a second click can arrive before the panel has refreshed. The tooltip has to say the cost and the reason for a lock itself.
 - A sprite with `effectFile = "gfx/FX/buttonstate.lua"` greys out while its button is locked.
 - `$other_key$` is not filled in inside a `pdx_tooltip` that also calls scripted localisation. Write the text out.
+- `NOT = { A B }` in a scripted localisation's trigger means that neither holds, as everywhere. A lock that should show when one of them
+  fails is `NOT = { AND = { A B } }`.
 - `visible_when_empty = yes` keeps a category on screen when none of its decisions is visible.
 - The window of a category has a fixed height. For a panel that grows and shrinks, make one category for each number of rows, each with its own
   window, and let a variable choose the one that is visible.

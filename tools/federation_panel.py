@@ -109,7 +109,7 @@ def build(c) -> None:
              locks=[(f"has_global_flag = {p}_third_union_proclaimed", "§RAnother federation has proclaimed a new Union.§!"), (no(written), "§RWe need a constitution first.§!"),
                     (f"check_variable = {{ {p}_members < {uni['members']} }}", f"§RWe need {uni['members']} states that entered by their own vote. We have [?{p}_members|0].§!"),
                     (f"check_variable = {{ num_owned_states < {uni['regions']} }}", f"§RWe need {uni['regions']} regions. We have [?num_owned_states|0].§!"),
-                    (no(f"{p}_may_lead_a_federation = yes is_subject = no"), "§RWe are in no position to lead a federation now.§!")])
+                    (no(f"AND = {{ {p}_may_lead_a_federation = yes is_subject = no }}"), "§RWe are in no position to lead a federation now.§!")])
 
     # ------------------------------------------------------- a separate nation ----
     pacts, near = f"{p}_pacts", f"{p}_pact_near"
