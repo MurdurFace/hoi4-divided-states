@@ -172,11 +172,11 @@ def keys(brass) -> None:
         for o in list(bpy.context.scene.collection.objects):
             if o.type in ("CURVE", "MESH"):
                 bpy.data.objects.remove(o)
-    for name, code in KEYS.items():
-        w, h = 1.405, .28
+    for (name, code), wide in [(x, y) for x in KEYS.items() for y in (114, 84)]:
+        name, w, h = name if wide == 114 else name.replace("key", "key_small"), wide / 80 - .02, .28
         plate("ground", [oblong(w - .02, h - .02, .05)], .02, .01, .008, material(name, code, 0, .5, .2, "0A0A0A"))
         plate("rim", [oblong(w, h, .06), oblong(w - .022, h - .022, .045)], .04, .015, .008, brass)
-        shot(name, 114, 24)
+        shot(name, wide, 24)
     for name, (code, glow) in LAMPS.items():
         glass = material(name, code, 0, .08)
         s = next(n for n in glass.node_tree.nodes if n.type == "BSDF_PRINCIPLED")

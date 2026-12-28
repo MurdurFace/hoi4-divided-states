@@ -150,3 +150,10 @@ From 1.7 the panel *Restoring the Union*, third in the decisions of every state,
 The third row shows the federation that has proclaimed a new Union, or else the one on that road with the most members. A claim that does not exist keeps
 its row and says so. Pointing at a row tells what the claim still needs and names the states that recognize it. The numbers are counted once a day, for people
 only. The panel shows things and changes nothing: recognizing a claim is still an ordinary decision under the rows. Washington keeps its own gauge.
+
+## The panel
+
+People see the road, its steps and the member states in one panel of rows and buttons, Our Federation (`tools/federation_panel.py`, on the
+shared `tools/board.py`). The AI keeps the decisions; both run the same effects (`dsa_federation_actions.txt`). The complaints of a restless
+member stay a mission, in a category that people see only while one is running. A person's constitution ends with the hidden event
+`dsa_road.17`.

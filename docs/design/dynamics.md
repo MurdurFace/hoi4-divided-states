@@ -103,6 +103,9 @@ mention it.
 ### 3.3 The escalation ladder
 
 Each dispute shows in a "Disputes" decision category for both parties.
+Since 1.7.1 people see it as a panel (`tools/dispute_panel.py`), the hottest quarrel first: the other side's flag, where the dispute stands, and up to
+three buttons. The first is always the next step up (Press Claim, Send Guard, Go to War, or Leave Bloc when we share one), the second a compact, the
+third Washington. The AI keeps the decisions, and both run the same effects.
 
 1. **Grievance.** The dispute exists and is listed. No effect.
 2. **Press the claim** (decision or focus; political power and a little stability). Adds a claim on the state at

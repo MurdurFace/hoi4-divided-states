@@ -16,7 +16,7 @@ from make_thumbnail import blender  # noqa: E402
 from PIL import Image, ImageFilter  # noqa: E402
 
 WORK = Path.home() / ".cache" / "divided-states" / "key-render"
-SIZES = {"key": (114, 24), "key_run": (114, 24), "lamp_on": (16, 16), "lamp_off": (16, 16)}
+SIZES = {"key": (114, 24), "key_run": (114, 24), "key_small": (84, 24), "key_small_run": (84, 24), "lamp_on": (16, 16), "lamp_off": (16, 16)}
 
 
 def main() -> None:

@@ -920,6 +920,8 @@ class Content:
         works.build(self)
         import own_feet
         own_feet.build(self)
+        import dispute_panel
+        dispute_panel.build(self)
         import companies
         companies.build(self)
         import world
@@ -947,6 +949,8 @@ class Content:
         washington.build(self)
         import federation_roads
         federation_roads.build(self)      # after washington.py, whose Member States it copies for Columbus
+        import federation_panel
+        federation_panel.build(self)
         import claims
         claims.build(self)
         import installations

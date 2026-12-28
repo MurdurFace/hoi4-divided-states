@@ -291,8 +291,9 @@ Built as in [design/federation_directions.md](design/federation_directions.md):
 - **Lead a new Union** of its own, as Ohio can.
 - **Stay a separate nation**, and build a looser confederation with its neighbours.
 
-A revived Confederacy is a different thing. [lore.md](lore.md) allows a Southern bloc to try it under the portrayal rules; it is not
-part of this.
+A revived Confederacy is a different thing and not part of this. It is likely for a later release, not yet placed (27 December 2026):
+a narrow path, perhaps at the end of the fascist branch of some Southern states. [lore.md](lore.md) allows it under the portrayal rules, and
+[design/blocs.md](design/blocs.md) lists what it has to cost. The panel Our Federation already has a place for a fourth road.
 
 **1.7, from the first multiplayer match** (agreed on 26 December 2026; the notes are in
 [multiplayer_notes_1_6_1.md](multiplayer_notes_1_6_1.md)). 1.6.2 is merged first, except for the short focuses, which do not need it.

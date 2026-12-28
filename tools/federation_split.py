@@ -88,7 +88,7 @@ def build(c) -> None:
         eff.append(f"\t{'else_' if k else ''}if = {{ limit = {{ has_country_flag = {flag(t)} NOT = {{ has_country_flag = {p}_member_quiet_{t} }} "
                    f"NOT = {{ country_exists = {t} }} owns_state = {n['capital']} {cause(t)} }} "
                    f"set_country_flag = {restless} set_country_flag = {restless}_{t} {log(f'restless member {t} in the federation of [ROOT.GetTag]')} }}")
-    eff += [f"\tif = {{ limit = {{ has_country_flag = {restless} }} activate_mission = {mission} "
+    eff += [f"\tif = {{ limit = {{ has_country_flag = {restless} }} activate_mission = {mission} set_variable = {{ {restless}_until = global.num_days }} add_to_variable = {{ {restless}_until = {s['warning_days']} }} "
             f"if = {{ limit = {{ is_ai = no }} country_event = {{ id = {NS}.1 }} }} }}", "}\n"]
 
     # The matter rests: `quiet` days by the answer given. The flag that named the member goes last.
@@ -97,6 +97,7 @@ def build(c) -> None:
         eff += [f"\tif = {{ limit = {{ has_country_flag = {restless}_{t} }} clr_country_flag = {restless}_{t} {quiet(t, days)} }}" for t in states]
         eff += [f"\tclr_country_flag = {restless}", "}\n"]
 
+    eff.append(f"{soothe}_do = {{\n\tremove_mission = {mission} {p}_settle_restless_member = yes {log('restless member satisfied by [ROOT.GetTag]')}\n}}\n")
     eff.append(f"{p}_hold_restless_member = {{")
     eff += [f"\tif = {{ limit = {{ has_country_flag = {restless}_{t} }} every_owned_state = {{ limit = {{ is_core_of = {t} }} "
             f"add_dynamic_modifier = {{ modifier = {held} days = {s['refused_days']} }} }} }}" for t in states]
@@ -176,9 +177,9 @@ def build(c) -> None:
     # Its own category: the charter's is hidden once the last member has entered and the league itself is gone.
     cat = f"{p}_federation_category"
     c.emit(f"common/decisions/categories/{p}_federation.txt",
-           f"{cat} = {{\n\ticon = GFX_decision_category_generic_political_actions\n\tallowed = {{ {p}_is_state_nation = yes }}\n"
-           f"\tvisible = {{ OR = {{ has_country_flag = {restless} has_country_flag = {p}_federated has_country_flag = {p}_rejoined }} }}\n}}\n")
-    c.loc += [f' {cat}: "Our Federation"', f' {cat}_desc: "[ROOT.GetDsaRoad]"']
+           f"{cat} = {{\n\tpriority = 113\n\ticon = GFX_decision_category_generic_political_actions\n\tallowed = {{ {p}_is_state_nation = yes }}\n"
+           f"\tvisible = {{ OR = {{ has_country_flag = {restless} AND = {{ is_ai = yes OR = {{ has_country_flag = {p}_federated has_country_flag = {p}_rejoined }} }} }} }}\n}}\n")
+    c.loc += [f' {cat}: "A Restless Member"', f' {cat}_desc: "A state that joined us by its own vote has complaints. They must end in time, or it asks to leave."']
     text = "\n".join([
         f"{cat} = {{",
         f"\t{mission} = {{", "\t\ticon = generic_political_discourse", "\t\tallowed = { always = yes }", "\t\tactivation = { always = no }",
@@ -188,9 +189,8 @@ def build(c) -> None:
         f"\t\tcomplete_effect = {{ hidden_effect = {{ {p}_rest_restless_member = yes {log('restless member calmed, the cause has ended [ROOT.GetTag]')} }} }}",
         f"\t\ttimeout_effect = {{ custom_effect_tooltip = {p}_tt_restless_timeout hidden_effect = {{ country_event = {{ id = {NS}.2 hours = 6 }} }} }}", "\t}",
         f"\t{soothe} = {{", "\t\ticon = generic_civil_support", "\t\tallowed = { always = yes }",
-        f"\t\tvisible = {{ has_country_flag = {restless} has_active_mission = {mission} }}", f"\t\tcost = {s['soothe_cost']}", "\t\tfire_only_once = no",
-        f"\t\tcomplete_effect = {{ custom_effect_tooltip = {p}_tt_member_quiet hidden_effect = {{ remove_mission = {mission} "
-        f"{p}_settle_restless_member = yes {log('restless member satisfied by [ROOT.GetTag]')} }} }}",
+        f"\t\tvisible = {{ is_ai = yes has_country_flag = {restless} has_active_mission = {mission} }}", f"\t\tcost = {s['soothe_cost']}", "\t\tfire_only_once = no",
+        f"\t\tcomplete_effect = {{ {soothe}_do = yes }}",
         # An AI in real trouble does not get round to it, so some federations do split.
         "\t\tai_will_do = { base = 5 modifier = { factor = 0 has_stability < 0.45 } modifier = { factor = 0 has_war = yes } }", "\t}", "}"])
     fields = ("activation", "is_good", "selectable_mission", "days_mission_timeout")   # of a mission; not in the documentation

@@ -13,7 +13,7 @@ from movement_panel import icon
 from panels import text_box
 
 TOP, STEP, KEY_X, KEY_Y, KEY_WIDTH, KEY_STEP = 4, 37, 158, 6, 114, 117
-SHORT = {"wage": "Going Wage", "relief": "Relief Rate", "gangs": "Prisoners", "camps": "Camp Men", "compelled": "No Choice", "seize": "Commandeer",
+SHORT = {"wage": "Going Wage", "relief": "Relief Rate", "gangs": "Prisoners", "camps": "Camp Men", "compelled": "No Choice", "seize": "Take Over",
          "volunteers": "Volunteers", "regiment": "Regiment", "militia": "Militia", "legislature": "Legislature", "favors": "Favors", "league": "Found One"}
 RESULTS = {"wage": "Stability: §G+2%§!", "relief": "Stability: §R-2%§!\\nThe labor movement grows.", "seize": "Stability: §R-3%§!"}
 
@@ -42,7 +42,7 @@ def build(c) -> None:
 
     # ---------------------------------------------------------------- the pictures ----
     sprites = []
-    for part, more in (("key", "\t\teffectFile = \"gfx/FX/buttonstate.lua\"\n"), ("key_run", ""), ("lamp_on", ""), ("lamp_off", "")):
+    for part, more in (*((x, "\t\teffectFile = \"gfx/FX/buttonstate.lua\"\n") for x in ("key", "key_small")), ("key_run", ""), ("key_small_run", ""), ("lamp_on", ""), ("lamp_off", "")):
         c.emit(f"gfx/interface/{p}/{part}.tga", (ROOT / "assets" / "gui" / f"{part}.tga").read_bytes())
         sprites.append(f"\tspriteType = {{\n\t\tname = \"GFX_{p}_{part}\"\n\t\ttexturefile = \"gfx/interface/{p}/{part}.tga\"\n\t\tlegacy_lazy_load = no\n{more}\t}}\n")
     c.emit(f"interface/{k}.gfx", "spriteTypes = {\n" + "".join(sprites) + "}\n")

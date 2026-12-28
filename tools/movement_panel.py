@@ -27,7 +27,7 @@ MODIFIERS = {
     "training_time_factor": ("training time", -1), "conscription_factor": ("recruitable population", 1),
     "monthly_population": ("monthly population", 1), "local_resources_factor": ("resources gained at home", 1),
     "research_speed_factor": ("research speed", 1), "industrial_capacity_dockyard": ("dockyard output", 1),
-    "political_power_gain": ("political power a day", 1),
+    "political_power_gain": ("political power a day", 1), "army_core_defence_factor": ("division defense on our own ground", 1),
 }
 
 

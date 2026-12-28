@@ -11,19 +11,19 @@ country_event = {
 		name = dsa_road.1.a
 		trigger = { OR = { has_government = democratic has_government = neutrality } NOT = { has_country_flag = dsa_road_rejoin } OR = { country_exists = FED OHI = { exists = yes has_country_flag = dsa_columbus_restoration } } }
 		ai_chance = { base = 10 modifier = { factor = 3 is_historical_focus_on = yes OR = { has_country_flag = dsa_recognises_washington has_country_flag = dsa_recognises_columbus } } modifier = { factor = 3 is_historical_focus_on = yes OR = { has_country_flag = dsa_agenda_restore } } modifier = { factor = 0.5 is_historical_focus_on = yes OR = { has_country_flag = dsa_agenda_expand has_country_flag = dsa_agenda_build_bloc } } modifier = { factor = 1.5 is_historical_focus_on = yes has_country_flag = dsa_threatened } modifier = { factor = 0.3 is_historical_focus_on = yes NOT = { OR = { FED = { exists = yes has_country_flag = dsa_union_proclaimed } OHI = { exists = yes has_country_flag = dsa_columbus_proclaimed } } } } }
-		custom_effect_tooltip = dsa_tt_road_rejoin hidden_effect = { dsa_road_clear = yes set_country_flag = dsa_road_rejoin set_country_flag = dsa_road_chosen log = "DSA-LOG [GetDateText] road: [ROOT.GetTag] chooses rejoin" }
+		custom_effect_tooltip = dsa_tt_road_rejoin hidden_effect = { dsa_road_clear = yes set_country_flag = dsa_road_rejoin set_country_flag = dsa_road_chosen set_variable = { dsa_road_until = global.num_days } add_to_variable = { dsa_road_until = 730 } log = "DSA-LOG [GetDateText] road: [ROOT.GetTag] chooses rejoin" }
 	}
 	option = {
 		name = dsa_road.1.b
 		trigger = { NOT = { has_country_flag = dsa_road_union } NOT = { has_global_flag = dsa_third_union_proclaimed } }
 		ai_chance = { base = 8 modifier = { factor = 0 is_historical_focus_on = yes OR = { has_country_flag = dsa_recognises_washington has_country_flag = dsa_recognises_columbus } } modifier = { factor = 3 is_historical_focus_on = yes OR = { has_country_flag = dsa_agenda_expand has_country_flag = dsa_agenda_build_bloc } } modifier = { factor = 0.3 is_historical_focus_on = yes OR = { has_country_flag = dsa_agenda_survive } } }
-		custom_effect_tooltip = dsa_tt_road_union hidden_effect = { dsa_road_clear = yes set_country_flag = dsa_road_union set_country_flag = dsa_road_chosen log = "DSA-LOG [GetDateText] road: [ROOT.GetTag] chooses union" if = { limit = { has_country_flag = dsa_recognises_washington } clr_country_flag = dsa_recognises_washington dsa_fed_rejected = yes } clr_country_flag = dsa_recognises_columbus }
+		custom_effect_tooltip = dsa_tt_road_union hidden_effect = { dsa_road_clear = yes set_country_flag = dsa_road_union set_country_flag = dsa_road_chosen set_variable = { dsa_road_until = global.num_days } add_to_variable = { dsa_road_until = 730 } log = "DSA-LOG [GetDateText] road: [ROOT.GetTag] chooses union" if = { limit = { has_country_flag = dsa_recognises_washington } clr_country_flag = dsa_recognises_washington dsa_fed_rejected = yes } clr_country_flag = dsa_recognises_columbus }
 	}
 	option = {
 		name = dsa_road.1.c
 		trigger = { NOT = { has_country_flag = dsa_road_separate } }
 		ai_chance = { base = 10 modifier = { factor = 0.3 is_historical_focus_on = yes OR = { has_country_flag = dsa_agenda_restore } } modifier = { factor = 2 is_historical_focus_on = yes OR = { has_country_flag = dsa_agenda_survive } } modifier = { factor = 1.5 is_historical_focus_on = yes has_country_flag = dsa_threatened } modifier = { factor = 2 is_historical_focus_on = yes NOT = { OR = { has_government = democratic has_government = neutrality } } } }
-		custom_effect_tooltip = dsa_tt_road_separate hidden_effect = { dsa_road_clear = yes set_country_flag = dsa_road_separate set_country_flag = dsa_road_chosen log = "DSA-LOG [GetDateText] road: [ROOT.GetTag] chooses separate" dsa_pacts_look_around = yes }
+		custom_effect_tooltip = dsa_tt_road_separate hidden_effect = { dsa_road_clear = yes set_country_flag = dsa_road_separate set_country_flag = dsa_road_chosen set_variable = { dsa_road_until = global.num_days } add_to_variable = { dsa_road_until = 730 } log = "DSA-LOG [GetDateText] road: [ROOT.GetTag] chooses separate" dsa_pacts_look_around = yes }
 	}
 	option = {
 		name = dsa_road.1.e
@@ -258,6 +258,13 @@ country_event = {
 		if = { limit = { country_exists = FED FED = { is_subject = no NOT = { is_in_faction_with = ROOT } NOT = { has_country_flag = dsa_answered_third_union }  } } if = { limit = { has_war = no FED = { has_war = no } } FED = { set_country_flag = dsa_answered_third_union country_event = { id = dsa_road.16 } } } else = { set_country_flag = dsa_must_ask_again } } if = { limit = { country_exists = OHI OHI = { is_subject = no NOT = { is_in_faction_with = ROOT } NOT = { has_country_flag = dsa_answered_third_union } has_country_flag = dsa_columbus_restoration } } if = { limit = { has_war = no OHI = { has_war = no } } OHI = { set_country_flag = dsa_answered_third_union country_event = { id = dsa_road.16 } } } else = { set_country_flag = dsa_must_ask_again } }
 		if = { limit = { has_country_flag = dsa_must_ask_again } clr_country_flag = dsa_must_ask_again country_event = { id = dsa_road.14 days = 30 } }
 	}
+}
+
+country_event = {
+	id = dsa_road.17
+	hidden = yes
+	is_triggered_only = yes
+	immediate = { if = { limit = { has_country_flag = dsa_drafts_states } clr_country_flag = dsa_drafts_states if = { limit = { has_country_flag = dsa_road_union NOT = { has_country_flag = dsa_third_union } } add_ideas = dsa_constitution_states_spirit set_country_flag = dsa_constitution_states } } if = { limit = { has_country_flag = dsa_drafts_center } clr_country_flag = dsa_drafts_center if = { limit = { has_country_flag = dsa_road_union NOT = { has_country_flag = dsa_third_union } } add_ideas = dsa_constitution_center_spirit set_country_flag = dsa_constitution_center } } clr_country_flag = dsa_drafting }
 }
 
 country_event = {

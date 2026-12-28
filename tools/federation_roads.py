@@ -203,30 +203,23 @@ def build(c) -> None:
         return ([(f"has_country_flag = {p}_{flag}_{a} has_country_flag = {p}_{flag}_{b}", f"{TERMS[a][1]} and {TERMS[b][1]}") for a, b in pairs]
                 + [(f"has_country_flag = {p}_{flag}_{a}", TERMS[a][1]) for a in TERMS] + [("", "nothing yet")])
     write(f"common/scripted_localisation/{p}_federation_roads.txt", "\n".join([
-        defined("GetDsaRoad", [
-            (f"has_country_flag = {third}", "We have proclaimed a new Union. The others must decide what they are."),
-            (f"has_country_flag = {p}_rejoined", "We have §Yrejoined the Union§! on terms: [ROOT.GetDsaTermsGranted]."),
-            (f"has_country_flag = {road['rejoin']}", "Our road: §Yrejoin the Union§!. Write the terms, send them, and enter as a Member State.\\n\\nWe ask for [ROOT.GetDsaTermsAsked]."),
-            (f"has_country_flag = {road['union']}", f"Our road: §Ylead a new Union§!. Write a constitution, invite states from outside our league, and proclaim the Union with §Y{uni['regions']}§! regions "
-             f"and §Y{uni['members']}§! states that entered by consent.\\n\\nStates that entered by consent: §Y[?{p}_members|0]§!. Regions: §Y[?num_owned_states|0]§!."),
-            (f"has_country_flag = {founded}", f"Our road: §Ystay a separate nation§!. We lead a confederation, which lasts while we have §Y{sep['needed']}§! treaties.\\n\\nTreaties in force: §Y[?{pacts}|0]§!."),
-            (f"has_country_flag = {road['separate']}", f"Our road: §Ystay a separate nation§!. Sign treaties with up to §Y{sep['partners']}§! neighbors. §Y{sep['needed']}§! are enough for a confederation.\\n\\nTreaties in force: §Y[?{pacts}|0]§!."),
-            (f"has_country_flag = {p}_federated", "Our delegates have not yet settled what the federation is for."),
-            ("", "The states that entered our nation by their own vote remember the terms.")]),
         defined("GetDsaTermsAsked", of_terms("term")), defined("GetDsaTermsGranted", of_terms("granted")),
         defined("GetDsaPactKind", [(f"has_country_flag = {p}_offer_customs", "a customs treaty"), (f"has_country_flag = {p}_offer_rails", "a treaty on rivers and rails"),
                                    ("", "a defense treaty")])]))
 
     # ----------------------------------------------------------- decisions ----
     cat = f"{p}_federation_category"     # written by tools/federation_split.py
-    dec = [f"{cat} = {{"]
+    dec = [f"{cat} = {{"]            # for the AI; people have the panel (tools/federation_panel.py), whose buttons run the same effects
+    acts, named = {}, []
 
     def decision(did: str, icon: str, cost: int, effects: str, name: str, desc: str, *, visible: str = "", available: str = "", ai: str = "base = 10",
                  cooldown: int = 0, extra: str = "") -> None:
         dec.extend([f"\t{p}_{did} = {{", f"\t\ticon = {icon}", "\t\tallowed = { always = yes }", *([f"\t\t{extra}"] if extra else []),
-                    *([f"\t\tvisible = {{ {visible} }}"] if visible else []), *([f"\t\tavailable = {{ {available} }}"] if available else []),
+                    f"\t\tvisible = {{ is_ai = yes {visible} }}", *([f"\t\tavailable = {{ {available} }}"] if available else []),
                     f"\t\tcost = {cost}", "\t\tfire_only_once = no", *([f"\t\tdays_re_enable = {cooldown}"] if cooldown else []),
-                    f"\t\tcomplete_effect = {{ {effects} }}", f"\t\tai_will_do = {{ {ai} }}", "\t}"])
+                    f"\t\tcomplete_effect = {{ {p}_{did}_do = yes }}", f"\t\tai_will_do = {{ {ai} }}", "\t}"])
+        named.append(f"{p}_{did}_do = {{\n\t{effects}\n}}\n")
+        acts[did] = {"free": f"{visible} {available}".strip()}
         c.loc.extend([f' {p}_{did}: "{name}"', f' {p}_{did}_desc: "{desc}"'])
 
     def tip(key: str, words: str, trigger: str) -> str:
@@ -322,7 +315,7 @@ def build(c) -> None:
     # A separate nation.
     alone = f"has_country_flag = {road['separate']}"
     dec += [f"\t{p}_offer_treaty = {{", "\t\ticon = generic_political_discourse", "\t\tallowed = { always = yes }", f"\t\ttarget_array = {near}",
-            f"\t\ttarget_root_trigger = {{ {alone} }}", f"\t\ttarget_trigger = {{ FROM = {{ exists = yes {signable} }} }}",
+            f"\t\ttarget_root_trigger = {{ is_ai = yes {alone} }}", f"\t\ttarget_trigger = {{ FROM = {{ exists = yes {signable} }} }}",
             f"\t\tavailable = {{ {tip('four_treaties', '''We have fewer than §Y''' + str(sep['partners']) + '''§! treaties''', f'check_variable = {{ {pacts} < {sep['partners']} }}')} {tip('one_envoy', 'No other envoy of ours is waiting for an answer', f'NOT = {{ has_country_flag = {p}_envoy_out }}')} NOT = {{ has_war_with = FROM }} }}",
             f"\t\tcost = {sep['offer_cost']}", "\t\tfire_only_once = no", f"\t\tdays_re_enable = {sep['offer_cooldown']}",
             f"\t\tcomplete_effect = {{ {tell('offer_treaty', 'We choose the kind of treaty: customs, rivers and rails, or defense. [From.GetNameDefCap] decides whether to sign.')} "
@@ -342,6 +335,10 @@ def build(c) -> None:
     text = "\n".join(dec)
     c.check_script(text, "tools/federation_roads.py decisions")
     write(f"common/decisions/{p}_federation_roads.txt", text + "\n")
+    c.check_script("\n".join(named), "tools/federation_roads.py actions")
+    write(f"common/scripted_effects/{p}_federation_actions.txt", "\n".join(named))
+    acts["union_invite"]["guest"], acts["offer_treaty"] = guest, {"signable": signable}
+    c.road_acts = {**acts}
 
     # -------------------------------------------------------------- events ----
     ev = [f"add_namespace = {NS}\n"]
@@ -364,7 +361,7 @@ def build(c) -> None:
 
     recognises = f"OR = {{ has_country_flag = {p}_recognises_washington has_country_flag = {p}_recognises_columbus }}"
     any_union = f"OR = {{ {FED} = {{ exists = yes has_country_flag = {proclaimed[FED]} }} {OHI} = {{ exists = yes has_country_flag = {proclaimed[OHI]} }} }}"
-    take = lambda r: f"hidden_effect = {{ {p}_road_clear = yes set_country_flag = {road[r]} set_country_flag = {p}_road_chosen {log(f'[ROOT.GetTag] chooses {r}')}"
+    take = lambda r: f"hidden_effect = {{ {p}_road_clear = yes set_country_flag = {road[r]} set_country_flag = {p}_road_chosen set_variable = {{ {p}_road_until = global.num_days }} add_to_variable = {{ {p}_road_until = {s['change_days']} }} {log(f'[ROOT.GetTag] chooses {r}')}"
     agenda = lambda *names: "OR = { " + " ".join(f"has_country_flag = dsa_agenda_{n}" for n in names) + " }"
     event(1, "conference", "Delegates Ask What the Federation Is For",
           "The union of our states is in force, and the delegates have begun to disagree about its purpose. One group wants to take the whole region back into the old Union, on terms of our own. Another says the old "
@@ -389,6 +386,7 @@ def build(c) -> None:
     per = lambda k: ", ".join(f"{words} §G{abs(x):.0%}§!" for m, x in sep["effects"][k].items() for words in [
         {"consumer_goods_factor": "consumer goods needed down", "trade_opinion_factor": "trade opinion up", "production_speed_buildings_factor": "construction speed up",
          "supply_node_range": "supply range up", "army_core_defence_factor": "division defense on our own ground up"}[m]])
+    acts["offer_treaty"]["gives"] = {k: per(k) for k in KINDS}
     event(2, "read_write", "An Envoy for a Treaty", f"The envoy to {other} leaves tomorrow and has asked what to put in the draft. The commerce department wants the customs posts taken off the roads. The highway "
           "engineers want bridges, river locks and track repaired on both sides at the same time. The adjutant general wants a promise that neither will attack the other and that each will help if a third country does.",
           ("Customs. Take the posts off the roads.", "base = 10", f"{tell('pact_customs', 'If signed, for both: ' + per('customs'))} {offer('customs')}"),
@@ -467,6 +465,10 @@ def build(c) -> None:
     ev.append("\n".join(["country_event = {", f"\tid = {NS}.14", "\thidden = yes", "\tis_triggered_only = yes", f"\ttrigger = {{ has_country_flag = {third} }}", "\timmediate = {", f"\t\t{ask}",
                          f"\t\tif = {{ limit = {{ has_country_flag = {p}_must_ask_again }} clr_country_flag = {p}_must_ask_again country_event = {{ id = {NS}.14 days = 30 }} }}", "\t}", "}\n"]))
     c.known_events.add(f"{NS}.14")
+    # Hidden: a person's convention has finished (the AI's decision ends by itself).
+    ready = " ".join(f"if = {{ limit = {{ has_country_flag = {p}_drafts_{k} }} clr_country_flag = {p}_drafts_{k} if = {{ limit = {{ {leads} }} add_ideas = {p}_constitution_{k}_spirit set_country_flag = {p}_constitution_{k} }} }}" for k in ("states", "center"))
+    ev.append(f"country_event = {{\n\tid = {NS}.17\n\thidden = yes\n\tis_triggered_only = yes\n\timmediate = {{ {ready} {clear(f'{p}_drafting')} }}\n}}\n")
+    c.known_events.add(f"{NS}.17")
     event(15, "sign_treaty1", "[From.GetNameDefCap] Founds Confederation", "The countries that have treaties with [From.GetNameDef], ours among them, will now meet twice a year under one name. No parliament comes with it and no common army. The first meeting is to "
           "deal with grain prices, the inspection of trucks and what to do about a larger neighbor.", ("Send a minister.", "base = 1", ""))
     event(16, "parliament", "A New Union Proclaimed", "[From.GetNameDefCap] has proclaimed a Union of its own, by the consent of the states inside it. It does not claim ours. It does say that it is what the old Union should have been. If two governments bear that "
