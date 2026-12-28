@@ -102,6 +102,8 @@ def build(c) -> None:
                 holds = d["holds"](did, them)
                 n = d["budget"](us)
                 locks = [(f"has_war_with = {them}", f"§RWe are already at war with {it}.§!")]
+                if act in ("press", "standoff", "escalate"):
+                    locks += [("is_subject = yes", "§RWe answer to another country, which speaks for us abroad.§!")]
                 if act == "press":
                     if x.get("by", us) != us:
                         locks = [("", f"§RThis is an old claim of {it}. Only they can press it.§!")]
@@ -172,7 +174,7 @@ def build(c) -> None:
                 cond = [war, f"NOT = {{ {war} }} NOT = {{ {closed} }} {stand}", f"NOT = {{ {war} }} NOT = {{ {closed} }} NOT = {{ {stand} }} {claim}",
                         f"NOT = {{ {war} }} NOT = {{ {closed} }} NOT = {{ {stand} }} NOT = {{ {claim} }}", f"NOT = {{ {war} }} {closed}"][stage]
                 awake = f"has_global_flag = {f}_awake " if "spark" in disputes[did] else ""
-                update.append(f"\t\tif = {{ limit = {{ country_exists = {them} {awake}{cond} }} add_to_array = {{ {k}_shown = {i} }} }}")
+                update.append(f"\t\tif = {{ limit = {{ country_exists = {them} NOT = {{ is_subject_of = {them} }} NOT = {{ {them} = {{ is_subject_of = ROOT }} }} {awake}{cond} }} add_to_array = {{ {k}_shown = {i} }} }}")
         for _, did, _ in rows:
             for what, until in (("closed", f"global.{p}_dsp_{did}_settled_until"), ("young", f"global.{p}_dsp_{did}_young_until"), ("wait", f"{k}_until_{did}")):
                 v = f"{k}_{what}_{did}"

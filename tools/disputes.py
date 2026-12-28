@@ -493,6 +493,8 @@ def build(c) -> None:
            "}\n")
 
     # ----------------------------------------------------------- decisions ----
+    # A subject has no quarrels of its own, and nobody quarrels with their own subject.
+    own = lambda them: f"is_subject = no {them} = {{ NOT = {{ is_subject_of = ROOT }} }}"
     cat = f"{p}_disputes_category"
     c.emit(f"common/decisions/categories/{p}_disputes.txt",
            f"{cat} = {{\n\ticon = GFX_decision_category_generic_foreign_policy\n"
@@ -520,7 +522,7 @@ def build(c) -> None:
               dec += [f"\t{name} = {{", "\t\ticon = generic_political_discourse", f"\t\tallowed = {{ tag = {us} }}",
                     f"\t\tvisible = {{ {open_} NOT = {{ has_country_flag = {flag(did, 'press')} }} {holds(did, them)} {old} "
                     f"NOT = {{ has_country_flag = {flag(did, 'satisfied')} }} NOT = {{ has_country_flag = {flag(did, 'humbled')} }} }}",
-                    f"\t\tavailable = {{ NOT = {{ has_war_with = {them} }} "
+                    f"\t\tavailable = {{ {own(them)} NOT = {{ has_war_with = {them} }} "
                     f"NOT = {{ check_variable = {{ {CLAIMS} > {budget(us) - 1} }} }} }}",
                     f"\t\tcost = {s['press_cost']}", "\t\tfire_only_once = no",
                     "\t\tcomplete_effect = {", f"\t\t\t{press(did, us, them)}",
@@ -540,7 +542,7 @@ def build(c) -> None:
             name = f"{p}_dsp_{did}_standoff_{us}"
             dec += [f"\t{name} = {{", "\t\ticon = generic_fortification", f"\t\tallowed = {{ tag = {us} }}",
                     f"\t\tvisible = {{ {open_} has_country_flag = {flag(did, 'press')} NOT = {{ has_global_flag = {flag(did, 'standoff')} }} }}",
-                    f"\t\tavailable = {{ NOT = {{ has_war_with = {them} }} }}",
+                    f"\t\tavailable = {{ {own(them)} NOT = {{ has_war_with = {them} }} }}",
                     f"\t\tcost = {s['standoff_cost']}", "\t\tfire_only_once = no",
                     "\t\tcomplete_effect = {",
                     f"\t\t\tset_global_flag = {flag(did, 'standoff')}",
@@ -562,7 +564,7 @@ def build(c) -> None:
             dec += [f"\t{name} = {{", "\t\ticon = generic_military", f"\t\tallowed = {{ tag = {us} }}",
                     f"\t\tvisible = {{ {open_} has_global_flag = {flag(did, 'standoff')} {holds(did, them)} }}",
                     "\t\tavailable = {", f"\t\t\tNOT = {{ has_global_flag = {flag(did, 'young')} }}",
-                    f"\t\t\tdate > {s['earliest_war']}",
+                    f"\t\t\t{own(them)}", f"\t\t\tdate > {s['earliest_war']}",
                     f"\t\t\tNOT = {{ is_in_faction_with = {them} }}", f"\t\t\tNOT = {{ has_war_with = {them} }}",
                     f"\t\t\tNOT = {{ has_non_aggression_pact_with = {them} }}",
                     # Not while the other side is in another war. In the third 0.9 run Utah and Virginia went to war
