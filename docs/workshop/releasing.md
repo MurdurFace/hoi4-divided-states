@@ -46,6 +46,9 @@ them on the item's Steam page with **Add/edit images & videos**. In-game screens
 map at game start, a bloc forming) are worth adding too; Steam lets you upload screenshots taken in game
 directly from your Steam screenshot library.
 
+`python tools/make_promo.py NAME SHOT.png OUT.jpg` frames a shot of a decision panel on the thumbnail's desk. The title, the text on the
+plate and the state's piece are in `data/promo.toml`. The shot is a real one from the game.
+
 ## Later uploads (updates the same item)
 
 Same steps. The launcher's ID field now comes prefilled with the Workshop ID (3860129801) from the descriptor:

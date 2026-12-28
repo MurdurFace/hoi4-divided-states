@@ -197,7 +197,7 @@ def lay_piece(tag: str, rings: list, cover: list) -> None:
         o.rotation_euler = Euler(map(math.radians, (3, -2, -3)))
 
 
-def lay_word(text: str, foot: float, typeface, material) -> None:
+def lay_word(text: str, foot: float, typeface, material, size: float = LETTER, width: float = TITLE_WIDTH, thick: float = .16) -> None:
     def letter(char: str, thick: float = 0):
         t = bpy.data.curves.new(char, "FONT")
         t.body, t.font, t.size, t.extrude = char, typeface, 1, thick
@@ -206,6 +206,8 @@ def lay_word(text: str, foot: float, typeface, material) -> None:
         return link(char, t)
 
     def bounds(char: str) -> tuple[float, float, float]:
+        if char == " ":
+            return 0, .3, 0
         o = letter(char)
         out = min(p[0] for p in o.bound_box), max(p[0] for p in o.bound_box), max(p[1] for p in o.bound_box)
         bpy.data.objects.remove(o)
@@ -213,14 +215,17 @@ def lay_word(text: str, foot: float, typeface, material) -> None:
 
     capital, gap = bounds("I")[2], .045
     sides = [bounds(c)[:2] for c in text]
-    stretch = TITLE_WIDTH / (sum(b - a + gap for a, b in sides) - gap)
-    x = -TITLE_WIDTH / 2
+    stretch = width / (sum(b - a + gap for a, b in sides) - gap)
+    x = -width / 2
     for char, (a, b) in zip(text, sides):
-        o = solid(letter(char, .16), material)
+        if char == " ":
+            x += (b - a + gap) * stretch
+            continue
+        o = solid(letter(char, thick), material)
         for v in o.data.vertices:
-            v.co.x, v.co.y = (v.co.x - (a + b) / 2) * stretch, (v.co.y - capital / 2) * LETTER / capital
+            v.co.x, v.co.y = (v.co.x - (a + b) / 2) * stretch, (v.co.y - capital / 2) * size / capital
         o.location = (x + (b - a) / 2 * stretch + random.uniform(-.012, .012),
-                      foot + LETTER / 2 + random.uniform(-.02, .02), .167 + BOARD)
+                      foot + size / 2 + random.uniform(-.02, .02), thick + .007 + BOARD)
         o.rotation_euler = 0, 0, math.radians(random.uniform(-.8, .8))
         x += (b - a + gap) * stretch
 
@@ -303,4 +308,5 @@ def main() -> None:
     bpy.ops.render.render(write_still=True)
 
 
-main()
+if __name__ == "__main__":
+    main()
