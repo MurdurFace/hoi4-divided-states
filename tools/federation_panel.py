@@ -84,7 +84,8 @@ def build(c) -> None:
     draft = b.days("draft", f"{p}_draft_until", uni["write_days"])
     b.row("constitution", on["union"], "§YConstitution§!", [
         (has("constitution_states"), "Strong states"), (has("constitution_center"), "A strong center"), (has("drafting"), "The convention sits"), ("", "Not written")],
-        f"§YConstitution§!\\nA new Union needs one before it can invite states or be proclaimed. There are two kinds, and we write one of them. The convention needs {uni['write_days']} days.")
+        f"§YConstitution§!\\nA new Union needs one before it can invite states or be proclaimed. There are two kinds, and we write one of them. The convention needs {uni['write_days']} days." + b.choose("constitution_ours", [
+            (has(f"constitution_{x}"), f"\\n\\nOurs: {w(f'{p}_constitution_{x}_spirit')}") for x in ("states", "center")] + [("", "")]))
     for i, (kind, label, title, more) in enumerate((
             ("states", "For States", "Write a Constitution of Strong States", "\\nLow stability and lost disputes no longer count as bad treatment of our member states."),
             ("center", "For Center", "Write a Constitution with a Strong Center", ""))):
@@ -92,7 +93,7 @@ def build(c) -> None:
         b.button(f"write_{kind}", i, label, title, f"In §Y{uni['write_days']}§! days: {w(f'{p}_constitution_{kind}_spirit')}{more}", f"{on['union']} {no(third)} {no(written)} {no(has('drafting'))}",
                  f"set_country_flag = {{ flag = {p}_drafting value = 1 days = {uni['write_days'] + 5} }} set_country_flag = {p}_drafts_{kind} country_event = {{ id = {p}_road.17 days = {uni['write_days']} }} "
                  f"set_variable = {{ {p}_draft_until = global.num_days }} add_to_variable = {{ {p}_draft_until = {uni['write_days']} }}",
-                 cost=uni["write_cost"], shown=f"OR = {{ {no(written)} {done} }}", lit=f"OR = {{ {done} {busy} }}", second=[(done, "§GDone§!"), (busy, f"§Y[?{draft}|0]d§!")],
+                 cost=uni["write_cost"], shown=no(written), lit=f"OR = {{ {done} {busy} }}", second=[(done, "§GDone§!"), (busy, f"§Y[?{draft}|0]d§!")],
                  locks=[(done, "§GThis is our constitution.§!"), (busy, f"§YReady in [?{draft}|0] days.§!"), (written, "§ROur constitution is written.§!"), (has("drafting"), "§RThe convention is writing the other one.§!")])
     invite = b.days("invite", f"{p}_invite_until", uni["invite_cooldown"])
     b.row("new_union", f"{on['union']} {no(third)}", "§YThe New Union§!", [("", f"States [?{p}_members|0]/{uni['members']}, land [?num_owned_states|0]/{uni['regions']}")],
