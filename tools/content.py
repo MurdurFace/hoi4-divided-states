@@ -679,6 +679,12 @@ class Content:
             tag = tree["tag"]
             if tag not in self.countries:
                 self.errors.append(f"{swhere}: tree for {tag}, which is not a generated nation")
+            # The late focuses (1943 to 1949) stand at the right end of every state's tree. Until 1.8f only the shared tree had them, and half the
+            # states left in January 1949 had nothing more to choose. All of those have trees of their own.
+            late = f"{self.prefix}_lg_what_is_the_state_for"
+            if late in subtree and tag in self.nations and tag not in self.provinces and tag not in self.breakaways:
+                right = max((f["x"] for f in sdata.get("focus", [])), default=0)
+                sdata.setdefault("include", []).append({"root": late, "dx": max(right, 120) + 20})
             include = sdata.get("include", [])
             for inc in include:
                 if inc["root"] not in subtree:

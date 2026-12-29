@@ -360,9 +360,10 @@ def build(c, union_states: list[int]) -> None:
                      f"\t\ttrigger = {{ {free} {FED} = {{ is_faction_leader = yes }} }}",
                      f"\t\tif = {{ limit = {{ is_in_faction = yes }} leave_faction = yes "
                      f'log = "DSA-LOG [GetDateText] left its league for the Compact [ROOT.GetTag]" }}',
-                     f"\t\t{FED} = {{ add_to_faction = ROOT }}", f"\t\t{add(s['joined'])}",
-                     # Counted for admission to the Union (dsa_fed_offer_admission).
-                     f"\t\tset_country_flag = {p}_compact_member", "\t}",
+                     f"\t\t{FED} = {{ add_to_faction = ROOT }}",
+                     # The game refuses a new ally at war with one of the alliance (West Virginia in run 1.8h): then nothing is counted.
+                     # The flag counts for admission to the Union (dsa_fed_offer_admission).
+                     f"\t\tif = {{ limit = {{ is_in_faction_with = {FED} }} {add(s['joined'])} set_country_flag = {p}_compact_member }}", "\t}",
                      "\toption = {", f"\t\tname = {p}_compact.1.b", "\t\tai_chance = { base = 50 }",
                      f"\t\t{add(s['declined'])}",
                      f"\t\tset_country_flag = {{ flag = {p}_compact_declined value = 1 days = {s['declined_days']} }}", "\t}", "}\n"]),

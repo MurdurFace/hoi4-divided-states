@@ -80,13 +80,13 @@ dsa_lg_lose_claim = {
 }
 
 dsa_lg_monthly = {
-	if = { limit = { has_country_flag = dsa_lg_union_war has_war = no } clr_country_flag = dsa_lg_union_war }
+	if = { limit = { has_country_flag = dsa_lg_union_war dsa_lg_quiet_at_home = yes } clr_country_flag = dsa_lg_union_war }
 	if = { limit = { has_country_flag = dsa_lg_claim is_subject = yes } dsa_lg_lose_claim = yes }
 	if = { limit = { dsa_lg_claimant = yes } dsa_lg_count = yes }
 	if = { limit = { has_country_flag = dsa_lg_backer OR = { has_country_flag = dsa_recognises_washington has_country_flag = dsa_recognises_columbus dsa_lg_claimant = yes NOT = { has_variable = dsa_lg_heir } NOT = { var:dsa_lg_heir = { exists = yes dsa_lg_claimant = yes } } } } if = { limit = { has_country_flag = dsa_lg_backer } clr_country_flag = dsa_lg_backer clear_variable = dsa_lg_heir } }
 	if = { limit = { has_global_flag = dsa_lg_congress NOT = { any_country = { has_country_flag = dsa_lg_lawful_heir exists = yes } } } clr_global_flag = dsa_lg_congress log = "DSA-LOG [GetDateText] long game: no lawful heir is left" }
 	if = { limit = { date > 1945.6.1 has_war = no NOT = { has_country_flag = dsa_lg_demobilised } NOT = { has_country_flag = dsa_lg_trains_due } } set_country_flag = { flag = dsa_lg_trains_due value = 1 days = 150 } country_event = { id = dsa_long_game.6 days = 5 random_days = 110 } }
-	if = { limit = { date > 1946.6.1 has_war = no is_subject = no NOT = { dsa_lg_in_foreign_alliance = yes } NOT = { has_country_flag = dsa_lg_mission_wait } }
+	if = { limit = { date > 1946.6.1 dsa_lg_quiet_at_home = yes is_subject = no NOT = { dsa_lg_in_foreign_alliance = yes } NOT = { has_country_flag = dsa_lg_mission_wait } }
 		random = { chance = 10 set_country_flag = { flag = dsa_lg_mission_wait value = 1 days = 900 } random_country = { limit = { is_major = yes is_ai = yes has_capitulated = no is_subject = no NOT = { dsa_is_state_nation = yes } NOT = { has_war_with = ROOT } } country_event = { id = dsa_long_game.20 } } }
 	}
 }

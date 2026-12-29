@@ -57,6 +57,9 @@ def build(c) -> None:
     renounced, declined, seated = f"{p}_lg_renounced", f"{p}_lg_place_declined", f"{p}_lg_place_offered"
     REC_W, REC_C = f"{p}_recognises_washington", f"{p}_recognises_columbus"
     begun, loser = f"{p}_columbus_restoration", f"{p}_lg_loser"
+    # Asked of a claim, the Congress and a place in the nation. Until 1.8f it was "at peace", and Washington was at war with Japan from 1941 to 1955.
+    quiet = f"{p}_lg_quiet_at_home = yes"
+    quiet_tt = f"custom_trigger_tooltip = {{ tooltip = {p}_lg_tt_quiet {quiet} }}"
 
     def idea(name: str) -> str:
         full = f"{p}_lg_{name}_spirit"
@@ -82,6 +85,8 @@ def build(c) -> None:
         f"{OHI} = {{ has_country_flag = {begun} has_country_flag = {p}_columbus_proclaimed }} }} }} }}\n"
         f"\t\tAND = {{ tag = {OHI} has_country_flag = {begun} has_country_flag = {p}_columbus_proclaimed }}\n\t}}\n}}\n",
         f"{p}_lg_backs_a_claimant = {{\n\tOR = {{\n\t\thas_country_flag = {backer}\n\t\thas_country_flag = {REC_W}\n\t\thas_country_flag = {REC_C}\n\t}}\n}}\n",
+        # No war with another state. A war overseas does not close the question.
+        f"{p}_lg_quiet_at_home = {{\n\tNOT = {{ any_enemy_country = {{ {state} }} }}\n}}\n",
         # In a great power's faction overseas.
         f"{p}_lg_in_foreign_alliance = {{\n\tis_in_faction = yes\n\tany_country = {{ is_faction_leader = yes is_in_faction_with = PREV NOT = {{ {state} }} }}\n}}\n",
         # An AI saving up for a claim or for the Congress leaves the smaller things alone (short() below).
@@ -125,7 +130,7 @@ def build(c) -> None:
         + f"\tclr_country_flag = {lawful}\n\tadd_stability = -0.05\n\t{log('[THIS.GetTag] lost its claim')}\n}}\n",
         # Every state, every month.
         f"{p}_lg_monthly = {{\n"
-        f"\tif = {{ limit = {{ has_country_flag = {war} has_war = no }} clr_country_flag = {war} }}\n"
+        f"\tif = {{ limit = {{ has_country_flag = {war} {quiet} }} clr_country_flag = {war} }}\n"
         f"\tif = {{ limit = {{ has_country_flag = {claim} is_subject = yes }} {p}_lg_lose_claim = yes }}\n"
         f"\tif = {{ limit = {{ {claimant} }} {p}_lg_count = yes }}\n"
         # A backing ends when the claimant is gone or gives up, or when the state recognises a restoration or claims itself.
@@ -136,7 +141,7 @@ def build(c) -> None:
         f"\tif = {{ limit = {{ date > {w['demobilise_from']} has_war = no NOT = {{ has_country_flag = {p}_lg_demobilised }} "
         f"NOT = {{ has_country_flag = {p}_lg_trains_due }} }} set_country_flag = {{ flag = {p}_lg_trains_due value = 1 days = 150 }} "
         f"country_event = {{ id = {NS}.6 days = 5 random_days = 110 }} }}\n"
-        f"\tif = {{ limit = {{ date > {w['mission_from']} has_war = no is_subject = no NOT = {{ {p}_lg_in_foreign_alliance = yes }} "
+        f"\tif = {{ limit = {{ date > {w['mission_from']} {quiet} is_subject = no NOT = {{ {p}_lg_in_foreign_alliance = yes }} "
         f"NOT = {{ has_country_flag = {p}_lg_mission_wait }} }}\n"
         f"\t\trandom = {{ chance = {w['mission_chance']} set_country_flag = {{ flag = {p}_lg_mission_wait value = 1 days = {w['mission_days']} }} "
         # The power fires the event, so that it is FROM there. A player's great power sends nobody.
@@ -180,7 +185,7 @@ def build(c) -> None:
     plant = ("random_owned_controlled_state = { limit = { is_core_of = ROOT } add_extra_state_shared_building_slots = 1 "
              "add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }")
     drift = " ".join(f"if = {{ limit = {{ FROM = {{ has_government = {i} }} }} add_popularity = {{ ideology = {i} popularity = 0.05 }} }}" for i in IDEOLOGIES)
-    enter_ok = (f"has_war = no is_subject = no FROM = {{ exists = yes has_war = no {claimant} }} {compatible('FROM')}")
+    enter_ok = (f"{quiet} is_subject = no FROM = {{ exists = yes {quiet} {claimant} }} {compatible('FROM')}")
     # The state that loses a claim is shown in the news of it as an event target, since either side may be the one.
     falls = lambda who, other: (f"{who} = {{ save_event_target_as = {loser} {p}_lg_lose_claim = yes country_event = {{ id = {NS}.13 days = 1 }} }} "
                                 f"{other} = {{ add_stability = 0.05 add_political_power = 50 country_event = {{ id = {NS}.12 days = 1 }} }}")
@@ -232,16 +237,17 @@ def build(c) -> None:
                      log("[ROOT.GetTag] stepped down for [FROM.GetTag]"), falls("ROOT", "FROM"),
                      # Washington and Columbus lose standing, and back nobody.
                      f"if = {{ limit = {{ NOT = {{ {claimant} }} }} {p}_lg_back_from = yes }}"),
-              extra=f"trigger = {{ {claimant} has_war = no FROM = {{ exists = yes {claimant} }} }}"),
+              extra=f"trigger = {{ {claimant} {quiet} FROM = {{ exists = yes {claimant} }} }}"),
         # .4 the rival (FROM) will not hear of it. The challenger decides whether it meant it.
         event(4, "army",
               option("4.a", "base = 40 modifier = { factor = 0.4 has_country_flag = dsa_agenda_expand }", "add_stability = -0.03", "add_war_support = -0.03",
                      log("[ROOT.GetTag] let the claim of [FROM.GetTag] stand")),
               option("4.b", "base = 35 modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.4 } } "
-                            "modifier = { factor = 0.2 strength_ratio = { tag = FROM ratio < 1 } } modifier = { factor = 0.4 has_war_support < 0.3 }",
+                            "modifier = { factor = 0.2 strength_ratio = { tag = FROM ratio < 1 } } modifier = { factor = 0.4 has_war_support < 0.3 } "
+                            "modifier = { factor = 0.4 has_war = yes }",
                      f"set_country_flag = {war}", f"FROM = {{ set_country_flag = {war} }}", log("[ROOT.GetTag] went to war with [FROM.GetTag] over the Union"),
                      "declare_war_on = { target = FROM type = topple_government }", f"{p}_hl_claim_war = yes",
-                     trigger=f"has_war = no FROM = {{ exists = yes has_war = no {claimant} }} NOT = {{ is_in_faction_with = FROM }}")),
+                     trigger=f"{quiet} FROM = {{ exists = yes {quiet} {claimant} }} NOT = {{ is_in_faction_with = FROM }}")),
         # .5 the Congress has met and named FROM the heir. We hold a claim too.
         event(5, "parliament",
               option("5.a", "base = 50 modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 0.8 } }", timed("standing_apart", 1095),
@@ -376,7 +382,7 @@ def build(c) -> None:
     opens = f"date > {u['from']}"
     to_players = lambda n: f"every_country = {{ limit = {{ is_ai = no {state} NOT = {{ tag = ROOT }} }} country_event = {{ id = {NS}.{n} days = 1 }} }}"
     offer = f"country_event = {{ id = {NS}.2 days = 2 }}"
-    fits = f"is_subject = no has_war = no {compatible('ROOT')}"
+    fits = f"is_subject = no {quiet} {compatible('ROOT')}"
     # A league claimant's backers. Washington and Columbus admit states in their own ways (federal.py, columbus.py).
     ripe = (f"has_country_flag = {{ flag = {backer} days > {u['place_after']} }} check_variable = {{ {heir} = ROOT }} "
             f"NOT = {{ has_country_flag = {declined} }}")
@@ -386,29 +392,29 @@ def build(c) -> None:
                      f"The United States left no will. We hold more of it than most, and possession is said to be nine points of the law. Other states can then recognize us, and after a year be asked to enter our nation. A state that loses its claim waits {u['renounced_days'] // 365} years to make another.",
                      "generic_form_nation", u["claim_cost"],
                      f"{opens} NOT = {{ {claimant} }} NOT = {{ {restoring} }} has_country_flag = {p}_giant",
-                     f"has_war = no is_subject = no NOT = {{ has_country_flag = {renounced} }} NOT = {{ has_global_flag = {congress} }}",
+                     f"{quiet_tt} is_subject = no NOT = {{ has_country_flag = {renounced} }} NOT = {{ has_global_flag = {congress} }}",
                      [f"{p}_lg_drop_backing = yes", f"set_country_flag = {claim}", f"add_ideas = {idea('claimant')}",
                       f"hidden_effect = {{ {p}_lg_count = yes {to_players(11)} }}", log("[ROOT.GetTag] claimed the succession")],
-                     # An AI leaves the claim to a much stronger rival, or to one whose league it is in.
-                     f"base = 20 modifier = {{ factor = 0 any_other_country = {{ {claimant} OR = {{ is_in_faction_with = ROOT "
-                     f"strength_ratio = {{ tag = ROOT ratio > {1 / u['rival_strength']:.2f} }} }} }} }}"),
+                     # An AI leaves the claim to one whose league it is in, and thinks longer about it beside a much stronger rival.
+                     f"base = 20 modifier = {{ factor = 0 any_other_country = {{ {claimant} is_in_faction_with = ROOT }} }} modifier = {{ factor = {u['rival_weight']} "
+                     f"any_other_country = {{ {claimant} strength_ratio = {{ tag = ROOT ratio > {1 / u['rival_strength']:.2f} }} }} }}"),
            *decision("ask_for_recognition", "Ask [From.GetNameDef] for Recognition",
                      "Send a letter, an envoy and a crate of something local. They are free to say no, and free to change their minds later.",
                      "generic_political_discourse", u["ask_cost"], f"{opens} {claimant}", "is_subject = no NOT = { has_war_with = FROM }",
                      [f"FROM = {{ country_event = {{ id = {NS}.1 days = 2 }} }}", log("[ROOT.GetTag] asked [FROM.GetTag] for recognition")],
                      f"base = 4 modifier = {{ factor = 3 FROM = {{ is_in_faction_with = ROOT }} }} modifier = {{ factor = 2 FROM = {{ is_neighbor_of = ROOT }} }} "
-                     + short(u["ask_cost"] + u["contest_cost"]), u["ask_cooldown"],
+                     + short(u["ask_cost"] + u["ask_spare"]), u["ask_cooldown"],
                      f"{other} is_subject = no NOT = {{ {claimant} }} NOT = {{ {backs('ROOT')} }}"),
            *decision("offer_a_place", "Offer [From.GetNameDef] a Place in the Nation",
                      f"They have called us the heir to the Union for {u['place_after']} days or more. Ask them to come in. If they accept, their land, their people and their Guard are ours, with their consent.",
                      "generic_form_nation", u["place_cost"], f"{opens} {claimant} NOT = {{ {restoring} }}",
-                     f"has_war = no FROM = {{ {fits} }}",
+                     f"{quiet_tt} FROM = {{ {fits} }}",
                      [f"FROM = {{ set_country_flag = {{ flag = {seated} value = 1 days = 30 }} {offer} }}", log("[ROOT.GetTag] offered [FROM.GetTag] a place in its nation")],
                      "base = 20", 180, f"{other} {ripe} NOT = {{ has_country_flag = {seated} }}"),
            *decision("contest_a_claim", "Contest the Claim of [From.GetNameDef]",
                      "There cannot be two heirs. Say so, and see whether they step down, put it to the states or refuse. If they refuse, we must fight for it or look foolish.",
                      "generic_political_address", u["contest_cost"], f"date > {u['contest_from']} {claimant}",
-                     f"has_war = no is_subject = no FROM = {{ has_war = no }} NOT = {{ is_in_faction_with = FROM }}",
+                     f"{quiet_tt} is_subject = no FROM = {{ {quiet} }} NOT = {{ is_in_faction_with = FROM }}",
                      [f"FROM = {{ country_event = {{ id = {NS}.3 days = 2 }} }}", log("[ROOT.GetTag] contested the claim of [FROM.GetTag]")],
                      f"base = 8 modifier = {{ factor = 0.2 NOT = {{ FROM = {{ is_neighbor_of = ROOT }} }} }} modifier = {{ factor = 0 strength_ratio = {{ tag = FROM ratio < {u['contest_strength']} }} }} "
                      "modifier = { factor = 0.5 has_stability < 0.4 }", u["contest_cooldown"],
@@ -417,7 +423,7 @@ def build(c) -> None:
            *decision("call_the_congress", "Call the Continental Congress",
                      f"Half of the states that hold no claim must be behind us. We have §Y[?{support}|0]§! and need §Y[?{needed}|0]§!. The Congress names us the lawful heir. Every state behind us is offered a place in the nation, and every rival must acknowledge us or stand apart.",
                      "generic_civil_support", u["congress_cost"], f"date > {u['congress_from']} {claimant} NOT = {{ has_global_flag = {congress} }}",
-                     f"has_war = no is_subject = no custom_trigger_tooltip = {{ tooltip = {p}_lg_tt_half check_variable = {{ var = {support} value = {needed} compare = greater_than_or_equals }} }}",
+                     f"{quiet_tt} is_subject = no custom_trigger_tooltip = {{ tooltip = {p}_lg_tt_half check_variable = {{ var = {support} value = {needed} compare = greater_than_or_equals }} }}",
                      [f"set_global_flag = {congress}", f"set_country_flag = {lawful}",
                       f"if = {{ limit = {{ has_idea = {idea('claimant')} }} remove_ideas = {idea('claimant')} }}", f"add_ideas = {idea('lawful_heir')}",
                       f"custom_effect_tooltip = {p}_lg_tt_congress",
@@ -443,8 +449,9 @@ def build(c) -> None:
     c.emit(f"common/decisions/{p}_long_game.txt", text + "\n")
     c.check_script(text, "tools/long_game.py decisions")
     c.loc += [f' {cat}: "The Question of the Union"',
-              f' {cat}_desc: "The war overseas is over and the old question is not. Somebody will be the Union again, or nobody will. A state that has outgrown its neighbors can claim to be its heir. The others can choose one, or go on without."',
+              f' {cat}_desc: "Whatever becomes of the war overseas, the question of the Union is open again. A state that has outgrown its neighbors can claim to be its heir. The others can choose one, or go on without."',
               f' {p}_lg_tt_half: "At least [?{needed}|0] states back us, half of those with no claim of their own (now [?{support}|0], counted monthly)"',
+              f' {p}_lg_tt_quiet: "Not at war with another state"',
               f' {p}_lg_tt_congress: "Every state that backs us is offered a place in our nation, if our governments could share one. Every other claimant must acknowledge us or stand apart."']
 
     # -------------------------------------------------- At the Capitol, and the plants ----
@@ -463,7 +470,7 @@ def build(c) -> None:
     cap += [f"\t{win} = {{", "\t\ticon = generic_welfare", "\t\tstate_target = yes", "\t\ttarget_array = controlled_states",
             f"\t\ttarget_root_trigger = {{ date > {works['from']} }}",
             "\t\ttarget_trigger = { FROM = { is_fully_controlled_by = ROOT NOT = { is_core_of = ROOT } NOT = { compliance > 80 } } }",
-            f"\t\tavailable = {{ has_war = no FROM = {{ NOT = {{ has_state_flag = {won} }} }} }}",
+            f"\t\tavailable = {{ {quiet_tt} FROM = {{ NOT = {{ has_state_flag = {won} }} }} }}",
             "\t\ton_map_mode = map_and_decisions_view", f"\t\tcost = {r['cost']}", "\t\tfire_only_once = no",
             "\t\tcomplete_effect = {", f"\t\t\tFROM = {{ add_compliance = {r['compliance']} set_state_flag = {{ flag = {won} value = 1 days = {r['cooldown']} }} }}",
             f"\t\t\t{log('[ROOT.GetTag] won over [FROM.GetName]')}", "\t\t}", f"\t\tai_will_do = {{ base = 3 {short(r['ai_power'])} }}", "\t}"]

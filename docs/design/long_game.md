@@ -79,7 +79,8 @@ Two more are open to every state: *The Men Come Home* (1945) and *Since the Unio
 arms plants, or reopen its disputes and lead its league into one nation. The 10 take about two years of focus time, and their
 dates spread them from 1943 to 1949. On paper (`tools/audit_trees.py --until 1950`) they halve the idle time of a state on this
 tree but do not end it: five states checked against the old tree go from 1,480 to 1,880 idle days by 1950 down to 700 to 1,090.
-The rest of a small state's time goes on continuous focuses and the decisions below. States with trees of their own do not see this branch: most of them still have focuses left in 1950.
+The rest of a small state's time goes on continuous focuses and the decisions below. Since 1.8 the branch also stands at the end of every state's own tree: in run 1.8f 14 of the 27 states left in January 1949 had no focus to take, all of them with trees of their own.
+Provinces and breakaways do not have it.
 
 ## 5. After the war
 
@@ -95,9 +96,11 @@ For every state, whatever its tree.
 
 ## 6. The question of the Union
 
-From 1946, in the decision category *The Question of the Union*.
+From 1946, in the decision category *The Question of the Union*. The contest asks for quiet at home, not for full peace: a state may not be
+at war with another state, a war overseas does not matter. In run 1.8f the world war never ended, and nobody could claim anything.
+Sending the men home, the slump and boom and the reconversion still need full peace.
 
-- **Claim the Succession** (150 political power). A giant, at peace and no one's subject. Washington and Columbus hold a claim
+- **Claim the Succession** (100 political power). A giant, at peace with the other states and no one's subject. Washington and Columbus hold a claim
   once they have proclaimed, without paying.
 - **Ask for Recognition** (50). Any state with no claim of its own can back one claimant, and is free to refuse or to change its mind.
   Recognising Washington or Columbus counts as backing it. A state that turns to another claimant withdraws that.
@@ -105,7 +108,7 @@ From 1946, in the decision category *The Question of the Union*.
   league's member can. Washington and Columbus have their conventions for this.
 - **Contest a Rival's Claim** (100, from 1947). The rival can step down, put it to the states (whoever has more backers keeps its
   claim), or refuse. After a refusal the challenger chooses: war, or lose face.
-- **Call the Continental Congress** (200). With half of the states that hold no claim behind it, a claimant is the lawful heir.
+- **Call the Continental Congress** (150). With half of the states that hold no claim behind it, a claimant is the lawful heir.
   Its backers are all offered a place at once. Each rival claimant acknowledges it or stands apart.
 
 **Win Over a Region** (40) gives a state of any size a faster way to compliance in a region it has taken. It makes conquest pay sooner.
@@ -165,8 +168,9 @@ If the contest is too quiet, lower `rival_strength`. If it eats the map, lower `
 
 ## 11. Open
 
-- Late focuses for the 25 unique trees. The decisions reach those states, the focuses do not. This matters more than it looks: all 17
-  nations left in run 1.0c in November 1949 had a tree of their own, and 14 of them still had a focus to take. The late branch is
-  therefore mostly for a player, or for a small state that survives.
+- States still run out of focuses in the 1950s: 20 of 35 in January 1952 in run 1.8g, 12 of 16 in run 1.8h.
+- No war over a claim in runs 1.8f to 1.8i. Congresses met in three of them, and in 1.8h three of four rivals gave up their claims there.
+- Washington held 53% of the lower 48 at the end of 1.8h, nearly all by admission after its Congress. Whether that should count against the
+  target of a third is not decided.
 - Whether a federation should be able to split: yes, since 1.7.
 - Portrayal: the State Under Arms is a real choice with a price. It gives nothing for using the army on the state's own people.

@@ -36,7 +36,7 @@ country_event = {
 	}
 	option = {
 		name = dsa_long_game.2.b
-		trigger = { has_war = no is_subject = no FROM = { exists = yes has_war = no dsa_lg_claimant = yes } OR = { AND = { OR = { has_government = democratic has_government = neutrality } FROM = { OR = { has_government = democratic has_government = neutrality } } } AND = { has_government = fascism FROM = { has_government = fascism } } AND = { has_government = communism FROM = { has_government = communism } } } }
+		trigger = { dsa_lg_quiet_at_home = yes is_subject = no FROM = { exists = yes dsa_lg_quiet_at_home = yes dsa_lg_claimant = yes } OR = { AND = { OR = { has_government = democratic has_government = neutrality } FROM = { OR = { has_government = democratic has_government = neutrality } } } AND = { has_government = fascism FROM = { has_government = fascism } } AND = { has_government = communism FROM = { has_government = communism } } } }
 		ai_chance = { base = 14 modifier = { factor = 2 is_in_faction_with = FROM } modifier = { factor = 1.6 OR = { has_country_flag = dsa_agenda_survive has_country_flag = dsa_agenda_join_bloc } } modifier = { factor = 1.5 has_country_flag = dsa_threatened } modifier = { factor = 1.5 FROM = { has_country_flag = dsa_lg_lawful_heir } } modifier = { factor = 0.3 OR = { dsa_tier_1 = yes dsa_tier_2 = yes } } modifier = { factor = 0.2 OR = { has_country_flag = dsa_giant has_country_flag = dsa_agenda_expand } } modifier = { factor = 2 OR = { has_country_flag = dsa_lg_one_house FROM = { has_country_flag = dsa_lg_one_house } } } }
 		log = "DSA-LOG [GetDateText] long game: [ROOT.GetTag] entered the nation of [FROM.GetTag]"
 		every_owned_state = { limit = { is_core_of = ROOT } add_core_of = FROM }
@@ -52,7 +52,7 @@ country_event = {
 	desc = dsa_long_game.3.d
 	picture = GFX_report_event_generic_parliament
 	is_triggered_only = yes
-	trigger = { dsa_lg_claimant = yes has_war = no FROM = { exists = yes dsa_lg_claimant = yes } }
+	trigger = { dsa_lg_claimant = yes dsa_lg_quiet_at_home = yes FROM = { exists = yes dsa_lg_claimant = yes } }
 	option = {
 		name = dsa_long_game.3.a
 		ai_chance = { base = 35 modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.2 } } modifier = { factor = 0.3 strength_ratio = { tag = FROM ratio < 0.7 } } }
@@ -90,8 +90,8 @@ country_event = {
 	}
 	option = {
 		name = dsa_long_game.4.b
-		trigger = { has_war = no FROM = { exists = yes has_war = no dsa_lg_claimant = yes } NOT = { is_in_faction_with = FROM } }
-		ai_chance = { base = 35 modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.4 } } modifier = { factor = 0.2 strength_ratio = { tag = FROM ratio < 1 } } modifier = { factor = 0.4 has_war_support < 0.3 } }
+		trigger = { dsa_lg_quiet_at_home = yes FROM = { exists = yes dsa_lg_quiet_at_home = yes dsa_lg_claimant = yes } NOT = { is_in_faction_with = FROM } }
+		ai_chance = { base = 35 modifier = { factor = 2 strength_ratio = { tag = FROM ratio > 1.4 } } modifier = { factor = 0.2 strength_ratio = { tag = FROM ratio < 1 } } modifier = { factor = 0.4 has_war_support < 0.3 } modifier = { factor = 0.4 has_war = yes } }
 		set_country_flag = dsa_lg_union_war
 		FROM = { set_country_flag = dsa_lg_union_war }
 		log = "DSA-LOG [GetDateText] long game: [ROOT.GetTag] went to war with [FROM.GetTag] over the Union"
