@@ -167,6 +167,8 @@ def build(c) -> None:
                             f"modifier = {{ factor = 2.5 has_country_flag = {threatened} }} "
                             f"modifier = {{ factor = 0.7 FROM = {{ has_country_flag = {giant} }} }} "
                             f"modifier = {{ factor = {truces.settings()['distrust']} FROM = {{ has_idea = {truces.SPIRIT} }} }} "
+                            # One House, on the shared tree (docs/design/long_game.md section 4), for a member or its leader.
+                            f"modifier = {{ factor = 2 OR = {{ has_country_flag = {p}_lg_one_house FROM = {{ has_country_flag = {p}_lg_one_house }} }} }} "
                             + " ".join(f"modifier = {{ factor = 1.2 {p}_charter_values_{n} = yes }}" for n in upto),
                      log("entered the federation of [FROM.GetTag] [ROOT.GetTag]"),
                      "every_owned_state = { limit = { is_core_of = ROOT } add_core_of = FROM }",

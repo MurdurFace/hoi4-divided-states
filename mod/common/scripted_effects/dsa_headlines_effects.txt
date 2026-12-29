@@ -14,52 +14,66 @@ dsa_hl_union = {
 	}
 }
 
+# the claimant that a Continental Congress has named the heir
+dsa_hl_congress = {
+	hidden_effect = {
+		save_event_target_as = dsa_hl_lawful_heir log = "DSA-LOG [GetDateText] headline congress about [THIS.GetTag]" news_event = { id = dsa_headline.6 }
+	}
+}
+
+# the challenger; FROM is the rival it has gone to war with
+dsa_hl_claim_war = {
+	hidden_effect = {
+		save_event_target_as = dsa_hl_challenger set_country_flag = dsa_hl_at_war FROM = { save_event_target_as = dsa_hl_rival_heir set_country_flag = dsa_hl_at_war } log = "DSA-LOG [GetDateText] headline claim_war about [THIS.GetTag]" news_event = { id = dsa_headline.7 }
+	}
+}
+
 # the province, as it leaves
 dsa_hl_province = {
 	hidden_effect = {
-		if = { limit = { NOT = { has_country_flag = dsa_hl_province_told } } set_country_flag = dsa_hl_province_told save_event_target_as = dsa_hl_leaving_province log = "DSA-LOG [GetDateText] headline province about [THIS.GetTag]" news_event = { id = dsa_headline.6 } }
+		if = { limit = { NOT = { has_country_flag = dsa_hl_province_told } } set_country_flag = dsa_hl_province_told save_event_target_as = dsa_hl_leaving_province log = "DSA-LOG [GetDateText] headline province about [THIS.GetTag]" news_event = { id = dsa_headline.8 } }
 	}
 }
 
 # the new country; PREV is the province that let it go
 dsa_hl_country = {
 	hidden_effect = {
-		PREV = { save_event_target_as = dsa_hl_old_province } save_event_target_as = dsa_hl_new_country log = "DSA-LOG [GetDateText] headline country about [THIS.GetTag]" news_event = { id = dsa_headline.7 }
+		PREV = { save_event_target_as = dsa_hl_old_province } save_event_target_as = dsa_hl_new_country log = "DSA-LOG [GetDateText] headline country about [THIS.GetTag]" news_event = { id = dsa_headline.9 }
 	}
 }
 
 # the country that has sent its own people away
 dsa_hl_expulsion = {
 	hidden_effect = {
-		save_event_target_as = dsa_hl_expeller log = "DSA-LOG [GetDateText] headline expulsion about [THIS.GetTag]" news_event = { id = dsa_headline.17 }
+		save_event_target_as = dsa_hl_expeller log = "DSA-LOG [GetDateText] headline expulsion about [THIS.GetTag]" news_event = { id = dsa_headline.19 }
 	}
 }
 
 # the country invaded, as it calls for help (tools/front.py)
 dsa_hl_landing = {
 	hidden_effect = {
-		if = { limit = { NOT = { has_global_flag = dsa_hl_landing_told } } set_global_flag = dsa_hl_landing_told log = "DSA-LOG [GetDateText] headline landing about [THIS.GetTag]" news_event = { id = dsa_headline.15 } }
+		if = { limit = { NOT = { has_global_flag = dsa_hl_landing_told } } set_global_flag = dsa_hl_landing_told log = "DSA-LOG [GetDateText] headline landing about [THIS.GetTag]" news_event = { id = dsa_headline.17 } }
 	}
 }
 
 # the country set up again by a common front (tools/front.py)
 dsa_hl_restored = {
 	hidden_effect = {
-		save_event_target_as = dsa_hl_restored log = "DSA-LOG [GetDateText] headline restored about [THIS.GetTag]" news_event = { id = dsa_headline.16 }
+		save_event_target_as = dsa_hl_restored log = "DSA-LOG [GetDateText] headline restored about [THIS.GetTag]" news_event = { id = dsa_headline.18 }
 	}
 }
 
 # Columbia
 dsa_hl_columbia = {
 	hidden_effect = {
-		save_event_target_as = dsa_hl_new_country log = "DSA-LOG [GetDateText] headline country about [THIS.GetTag]" news_event = { id = dsa_headline.8 }
+		save_event_target_as = dsa_hl_new_country log = "DSA-LOG [GetDateText] headline country about [THIS.GetTag]" news_event = { id = dsa_headline.10 }
 	}
 }
 
 # the giant
 dsa_hl_giant = {
 	hidden_effect = {
-		if = { limit = { NOT = { has_country_flag = dsa_hl_federation_told } NOT = { has_country_flag = dsa_hl_giant_told } } set_country_flag = dsa_hl_giant_told save_event_target_as = dsa_hl_the_giant log = "DSA-LOG [GetDateText] headline giant about [THIS.GetTag]" news_event = { id = dsa_headline.9 } }
+		if = { limit = { NOT = { has_country_flag = dsa_hl_federation_told } NOT = { has_country_flag = dsa_hl_giant_told } } set_country_flag = dsa_hl_giant_told save_event_target_as = dsa_hl_the_giant log = "DSA-LOG [GetDateText] headline giant about [THIS.GetTag]" news_event = { id = dsa_headline.11 } }
 	}
 }
 
@@ -68,13 +82,13 @@ dsa_hl_takeover = {
 	hidden_effect = {
 		if = { limit = { OR = { tag = NYK tag = PEN tag = ILL tag = OHI tag = TEX tag = CAL } }
 			if = { limit = { has_government = fascism }
-				if = { limit = { NOT = { has_country_flag = dsa_hl_right_rule } } set_country_flag = { flag = dsa_hl_right_rule value = 1 days = 730 } clr_country_flag = dsa_hl_left_rule clr_country_flag = dsa_hl_decree_rule save_event_target_as = dsa_hl_seized_state log = "DSA-LOG [GetDateText] headline takeover about [THIS.GetTag]" news_event = { id = dsa_headline.10 } }
+				if = { limit = { NOT = { has_country_flag = dsa_hl_right_rule } } set_country_flag = { flag = dsa_hl_right_rule value = 1 days = 730 } clr_country_flag = dsa_hl_left_rule clr_country_flag = dsa_hl_decree_rule save_event_target_as = dsa_hl_seized_state log = "DSA-LOG [GetDateText] headline takeover about [THIS.GetTag]" news_event = { id = dsa_headline.12 } }
 			}
 			else_if = { limit = { has_government = communism }
-				if = { limit = { NOT = { has_country_flag = dsa_hl_left_rule } } set_country_flag = { flag = dsa_hl_left_rule value = 1 days = 730 } clr_country_flag = dsa_hl_right_rule clr_country_flag = dsa_hl_decree_rule save_event_target_as = dsa_hl_seized_state log = "DSA-LOG [GetDateText] headline takeover about [THIS.GetTag]" news_event = { id = dsa_headline.11 } }
+				if = { limit = { NOT = { has_country_flag = dsa_hl_left_rule } } set_country_flag = { flag = dsa_hl_left_rule value = 1 days = 730 } clr_country_flag = dsa_hl_right_rule clr_country_flag = dsa_hl_decree_rule save_event_target_as = dsa_hl_seized_state log = "DSA-LOG [GetDateText] headline takeover about [THIS.GetTag]" news_event = { id = dsa_headline.13 } }
 			}
 			else_if = { limit = { has_government = neutrality }
-				if = { limit = { NOT = { has_country_flag = dsa_hl_decree_rule } } set_country_flag = { flag = dsa_hl_decree_rule value = 1 days = 730 } clr_country_flag = dsa_hl_right_rule clr_country_flag = dsa_hl_left_rule save_event_target_as = dsa_hl_seized_state log = "DSA-LOG [GetDateText] headline takeover about [THIS.GetTag]" news_event = { id = dsa_headline.12 } }
+				if = { limit = { NOT = { has_country_flag = dsa_hl_decree_rule } } set_country_flag = { flag = dsa_hl_decree_rule value = 1 days = 730 } clr_country_flag = dsa_hl_right_rule clr_country_flag = dsa_hl_left_rule save_event_target_as = dsa_hl_seized_state log = "DSA-LOG [GetDateText] headline takeover about [THIS.GetTag]" news_event = { id = dsa_headline.14 } }
 			}
 		}
 	}
@@ -89,7 +103,7 @@ dsa_hl_blocs_weekly = {
 				set_country_flag = dsa_hl_at_war_overseas
 				if = { limit = { is_faction_leader = yes num_faction_members > 2 NOT = { has_country_flag = dsa_hl_world_war_told } }
 					set_country_flag = dsa_hl_world_war_told set_country_flag = dsa_hl_at_war
-					save_event_target_as = dsa_hl_bloc_leader random_enemy_country = { limit = { is_major = yes NOT = { dsa_hl_is_american = yes } any_enemy_country = { is_major = yes NOT = { dsa_hl_is_american = yes } } } save_event_target_as = dsa_hl_bloc_enemy } log = "DSA-LOG [GetDateText] headline world_war about [THIS.GetTag]" news_event = { id = dsa_headline.14 }
+					save_event_target_as = dsa_hl_bloc_leader random_enemy_country = { limit = { is_major = yes NOT = { dsa_hl_is_american = yes } any_enemy_country = { is_major = yes NOT = { dsa_hl_is_american = yes } } } save_event_target_as = dsa_hl_bloc_enemy } log = "DSA-LOG [GetDateText] headline world_war about [THIS.GetTag]" news_event = { id = dsa_headline.16 }
 				}
 			}
 			if = { limit = { NOT = { has_country_flag = dsa_hl_at_war } }
@@ -98,7 +112,7 @@ dsa_hl_blocs_weekly = {
 					set_country_flag = { flag = dsa_hl_bloc_war_told value = 1 days = 730 } save_event_target_as = dsa_hl_bloc_leader
 					if = { limit = { any_enemy_country = { is_faction_leader = yes } } random_enemy_country = { limit = { is_faction_leader = yes } save_event_target_as = dsa_hl_bloc_enemy } }
 					else = { random_enemy_country = { save_event_target_as = dsa_hl_bloc_enemy } }
-					log = "DSA-LOG [GetDateText] headline bloc_war about [THIS.GetTag]" news_event = { id = dsa_headline.13 }
+					log = "DSA-LOG [GetDateText] headline bloc_war about [THIS.GetTag]" news_event = { id = dsa_headline.15 }
 				}
 			}
 		}

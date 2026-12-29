@@ -55,7 +55,9 @@ class Run:
         self.powers = [r | {"d": date(r["date"])} for r in self.table(folder / "powers.csv")]
         # The targets are for January 1945. A run left going longer is judged on that month, not on where it ended;
         # only error.log is read to the end.
+        # Only the targets of 1.8 (late_game()) look at the whole run.
         self.stopped = self.rows[-1]["d"]
+        self.all_rows, self.all_states, self.all_blocs = self.rows, self.states, self.blocs
         self.rows, self.states, self.blocs = ([r for r in t if r["d"] <= LAST] for t in (self.rows, self.states, self.blocs))
         self.start, self.end = self.rows[0]["d"], self.rows[-1]["d"]
         self.log, self.has_log = [], (folder / "game.log").exists()
@@ -67,7 +69,7 @@ class Run:
                     if self.log and day < self.log[-1][0] - datetime.timedelta(days=60):
                         self.log = []   # the game was restarted or an earlier save loaded: what came before is another run
                     self.log.append((day, m[2].strip()))
-            self.log = [(d, x) for d, x in self.log if d <= LAST]
+        self.all_log, self.log = self.log, [(d, x) for d, x in self.log if d <= LAST]
         err = folder / "error.log"
         self.errors = None if not err.exists() else [
             x for x in err.read_text(encoding="utf-8", errors="replace").splitlines()
@@ -96,7 +98,7 @@ class Run:
         """The largest share of the lower 48's regions any nation held in an autosave up to a date."""
         best = ("", 0.0)
         total = sum(HOME.values())
-        for r in self.rows:
+        for r in self.all_rows:
             if r["d"] > by:
                 break
             held = Counter(HOME)
@@ -316,7 +318,7 @@ def judge(r: Run) -> list[tuple[str, str, bool | None, str]]:
         add("At most four alarms over an overseas army", "most", from_start and r.reached(late), len(calls) <= 4,
             f"{len(calls)}: {', '.join(x.split(', ')[1].split()[0] for x in calls)}; joined {sum(x.endswith(' joins') and 'breaks' not in x for x in front)}; "
             + (", ".join(f"{k} {n}" for k, n in ends.items()) or "not over"))
-    twice = [f"{k} {t} x{n}" for (k, t), n in Counter(x for x in news if x[0] not in ("takeover", "bloc_war")).items() if n > 1]
+    twice = [f"{k} {t} x{n}" for (k, t), n in Counter(x for x in news if x[0] not in ("takeover", "bloc_war", "claim_war", "congress")).items() if n > 1]
     add("No headline is printed twice", "all", bool(news), not twice, ", ".join(twice) or "none")
     # The four political paths, which a fault in their weights can close without another sign (run 1.4b).
     roots = path_roots()
@@ -340,9 +342,29 @@ def judge(r: Run) -> list[tuple[str, str, bool | None, str]]:
         add("Japan never declares war on the old USA", "all", True, ("JAP", "USA") not in foes, str(foes.get(("JAP", "USA"), "none")))
     drawn = Counter(m[1] for _, x in r.log for m in [re.match(r"random AI: \w+ wants (\w+)", x)] if m)
     print("Historical AI: " + ("off; agendas " + ", ".join(f"{k} {n}" for k, n in drawn.most_common()) if drawn else "on"))
+    late_game(r, add, from_start)
     e = r.errors or []
     add("No Divided States errors in error.log", "all", r.errors is not None, not e, f"{len(e)} lines" + (f", first: {e[0][:140]}" if e else ""))
     return out
+
+
+def late_game(r: Run, add, from_start: bool) -> None:
+    """The targets of 1.8 (docs/design/long_game.md section 10), for a run left going past 1945. A run from before 1.8 has none."""
+    lines = [(d, x.removeprefix("long game: ")) for d, x in r.all_log if x.startswith("long game: ")]
+    ran = lambda day: bool(lines) and from_start and r.stopped >= day
+    claims = [(d, m[1]) for d, x in lines for m in [re.match(r"(\w+) claimed the succession", x)] if m]
+    by48 = sorted({t for d, t in claims if d < D(1948, 1, 1)})
+    add("Two to six states claim the succession by 1948", "most", ran(D(1948, 1, 1)), 2 <= len(by48) <= 6, ", ".join(by48) or "none")
+    wars = [f"{m[1]} on {m[2]} {d}" for d, x in lines for m in [re.match(r"(\w+) went to war with (\w+) over the Union", x)] if m]
+    ends = [f"{x} {d}" for d, x in lines if "lost the war over the claim" in x or "Continental Congress" in x]
+    add("One to four wars over a claim by 1955", "most", ran(D(1955, 1, 1)), 1 <= len(wars) <= 4, "; ".join(wars + ends) or "none")
+    power = [float(x["political_power"]) for x in r.all_states if x["d"] == D(1948, 1, 1) and x["alive"] and x["tag"] in HOME]
+    add("Median unspent political power under 400 in January 1948", "most", ran(D(1948, 1, 1)) and bool(power),
+        bool(power) and statistics.median(power) < 400, f"{statistics.median(power):.0f}" if power else "no autosave")
+    tag, share = r.largest(D(1955, 1, 1))
+    add("No state holds a third of the lower 48 by 1955", "most", ran(D(1955, 1, 1)), share <= 1 / 3, f"{tag} {share:.0%}")
+    two = sorted({str(d) for (d, f), n in Counter((x["d"], x["faction"]) for x in r.all_blocs if x["faction"].startswith("Union Compact")).items() if n > 1})
+    add("One Union Compact at a time", "all", bool(lines), not two, f"two at once on {two[0]}" if two else "never two")
 
 
 NEED = {"most": 0.5, "some": 0.0, "nearly all": 0.95, "all": 1.0}

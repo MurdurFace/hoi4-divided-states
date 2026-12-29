@@ -134,6 +134,7 @@ SCRIPT_WORDS = {
     "exclude_refitting", "reserve_dynamic_country", "copy_tag", "force_equipment_variants", "division_names_group", "infantry_equipment_0", "attack_skill", "defense_skill",
     "planning_skill", "logistics_skill", "MEX_saturnino_cedillo",   # transfer_ship
     "engine_type_slot", "special_type_slot_1", "special_type_slot_2",
+    "targets", "num_owned_states", "controller", "arms_factory",   # targeted decisions, and comparisons (tools/long_game.py)
 }
 # Search filters the base game defines for focuses (FOCUS_FILTER_<name>).
 FOCUS_FILTERS = {"POLITICAL", "RESEARCH", "INDUSTRY", "STABILITY", "WAR_SUPPORT", "MANPOWER", "ANNEXATION",
@@ -917,6 +918,10 @@ class Content:
         proclaim.build(self)
         import conquest
         conquest.build(self)
+        import columbus_union
+        columbus_union.build(self)
+        import long_game
+        long_game.build(self)
         import politics
         politics.build(self)
         import strikes

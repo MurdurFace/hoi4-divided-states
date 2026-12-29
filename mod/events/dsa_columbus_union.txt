@@ -1,0 +1,2168 @@
+add_namespace = dsa_columbus_union
+
+country_event = {
+	id = dsa_columbus_union.1
+	title = dsa_columbus_union.1.t
+	desc = dsa_columbus_union.1.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	trigger = { dsa_columbus_is_the_union = yes has_country_flag = dsa_recognises_washington }
+	option = {
+		name = dsa_columbus_union.1.a
+		ai_chance = { base = 35 modifier = { factor = 2 has_country_flag = dsa_agenda_expand } }
+		if = { limit = { NOT = { country_exists = FED } } clr_country_flag = dsa_recognises_washington }
+		log = "DSA-LOG [GetDateText] long game: [ROOT.GetTag] would not recognise Columbus in Washington's place"
+	}
+	option = {
+		name = dsa_columbus_union.1.b
+		ai_chance = { base = 50 modifier = { factor = 2 has_country_flag = dsa_agenda_restore } modifier = { factor = 2 is_in_faction_with = OHI } modifier = { factor = 0.4 has_opinion = { target = OHI value < 0 } } }
+		clr_country_flag = dsa_recognises_washington
+		dsa_col_recognise = yes
+		log = "DSA-LOG [GetDateText] long game: [ROOT.GetTag] recognised Columbus in Washington's place"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.11
+	title = dsa_columbus_union.11.t
+	desc = dsa_columbus_union.11.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_red_river_in_court country_exists = OKL country_exists = TEX }
+	option = {
+		name = dsa_columbus_union.11.c
+		ai_chance = { base = 40 }
+		dsa_dsp_red_river_settle = yes
+		set_global_flag = { flag = dsa_dsp_red_river_settled value = 1 days = 1095 }
+		OKL = { add_stability = 0.02 }
+		TEX = { add_stability = 0.02 }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		log = "DSA-LOG [GetDateText] long game: red_river Columbus split the difference"
+	}
+	option = {
+		name = dsa_columbus_union.11.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 OKL = { strength_ratio = { tag = TEX ratio < 0.8 } } } }
+		TEX = { country_event = { id = dsa_columbus_union.12 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: red_river Columbus awarded to OKL"
+	}
+	option = {
+		name = dsa_columbus_union.11.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 TEX = { strength_ratio = { tag = OKL ratio < 0.8 } } } }
+		OKL = { country_event = { id = dsa_columbus_union.12 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: red_river Columbus awarded to TEX"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.12
+	title = dsa_columbus_union.12.t
+	desc = dsa_columbus_union.12.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_red_river_in_court }
+	option = {
+		name = dsa_columbus_union.12.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		if = { limit = { tag = OKL } TEX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_red_river_satisfied } OKL = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_red_river_satisfied } dsa_dsp_red_river_settle = yes log = "DSA-LOG [GetDateText] long game: red_river settled by Columbus, TEX won OKL lost" } else = { OKL = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_red_river_satisfied } TEX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_red_river_satisfied } dsa_dsp_red_river_settle = yes log = "DSA-LOG [GetDateText] long game: red_river settled by Columbus, OKL won TEX lost" }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+	}
+	option = {
+		name = dsa_columbus_union.12.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = -3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_columbus
+		clr_global_flag = dsa_dsp_red_river_in_court
+		log = "DSA-LOG [GetDateText] long game: red_river [ROOT.GetTag] defied Columbus"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.21
+	title = dsa_columbus_union.21.t
+	desc = dsa_columbus_union.21.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_parker_dam_in_court country_exists = ARZ country_exists = CAL }
+	option = {
+		name = dsa_columbus_union.21.c
+		ai_chance = { base = 40 }
+		dsa_dsp_parker_dam_settle = yes
+		set_global_flag = { flag = dsa_dsp_parker_dam_settled value = 1 days = 1095 }
+		ARZ = { add_stability = 0.02 }
+		CAL = { add_stability = 0.02 }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		log = "DSA-LOG [GetDateText] long game: parker_dam Columbus split the difference"
+	}
+	option = {
+		name = dsa_columbus_union.21.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 ARZ = { strength_ratio = { tag = CAL ratio < 0.8 } } } }
+		CAL = { country_event = { id = dsa_columbus_union.22 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: parker_dam Columbus awarded to ARZ"
+	}
+	option = {
+		name = dsa_columbus_union.21.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 CAL = { strength_ratio = { tag = ARZ ratio < 0.8 } } } }
+		ARZ = { country_event = { id = dsa_columbus_union.22 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: parker_dam Columbus awarded to CAL"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.22
+	title = dsa_columbus_union.22.t
+	desc = dsa_columbus_union.22.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_parker_dam_in_court }
+	option = {
+		name = dsa_columbus_union.22.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		if = { limit = { tag = ARZ } CAL = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_parker_dam_satisfied } ARZ = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_parker_dam_satisfied } dsa_dsp_parker_dam_settle = yes log = "DSA-LOG [GetDateText] long game: parker_dam settled by Columbus, CAL won ARZ lost" } else = { ARZ = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_parker_dam_satisfied } CAL = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_parker_dam_satisfied } dsa_dsp_parker_dam_settle = yes log = "DSA-LOG [GetDateText] long game: parker_dam settled by Columbus, ARZ won CAL lost" }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+	}
+	option = {
+		name = dsa_columbus_union.22.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = -3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_columbus
+		clr_global_flag = dsa_dsp_parker_dam_in_court
+		log = "DSA-LOG [GetDateText] long game: parker_dam [ROOT.GetTag] defied Columbus"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.31
+	title = dsa_columbus_union.31.t
+	desc = dsa_columbus_union.31.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_raton_pass_in_court country_exists = NMX country_exists = CLR }
+	option = {
+		name = dsa_columbus_union.31.c
+		ai_chance = { base = 40 }
+		dsa_dsp_raton_pass_settle = yes
+		set_global_flag = { flag = dsa_dsp_raton_pass_settled value = 1 days = 1095 }
+		NMX = { add_stability = 0.02 }
+		CLR = { add_stability = 0.02 }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		log = "DSA-LOG [GetDateText] long game: raton_pass Columbus split the difference"
+	}
+	option = {
+		name = dsa_columbus_union.31.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 NMX = { strength_ratio = { tag = CLR ratio < 0.8 } } } }
+		CLR = { country_event = { id = dsa_columbus_union.32 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: raton_pass Columbus awarded to NMX"
+	}
+	option = {
+		name = dsa_columbus_union.31.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 CLR = { strength_ratio = { tag = NMX ratio < 0.8 } } } }
+		NMX = { country_event = { id = dsa_columbus_union.32 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: raton_pass Columbus awarded to CLR"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.32
+	title = dsa_columbus_union.32.t
+	desc = dsa_columbus_union.32.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_raton_pass_in_court }
+	option = {
+		name = dsa_columbus_union.32.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		if = { limit = { tag = NMX } CLR = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_raton_pass_satisfied } NMX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_raton_pass_satisfied } dsa_dsp_raton_pass_settle = yes log = "DSA-LOG [GetDateText] long game: raton_pass settled by Columbus, CLR won NMX lost" } else = { NMX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_raton_pass_satisfied } CLR = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_raton_pass_satisfied } dsa_dsp_raton_pass_settle = yes log = "DSA-LOG [GetDateText] long game: raton_pass settled by Columbus, NMX won CLR lost" }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+	}
+	option = {
+		name = dsa_columbus_union.32.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = -3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_columbus
+		clr_global_flag = dsa_dsp_raton_pass_in_court
+		log = "DSA-LOG [GetDateText] long game: raton_pass [ROOT.GetTag] defied Columbus"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.41
+	title = dsa_columbus_union.41.t
+	desc = dsa_columbus_union.41.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_oyster_wars_in_court country_exists = MRY country_exists = VIR }
+	option = {
+		name = dsa_columbus_union.41.c
+		ai_chance = { base = 40 }
+		dsa_dsp_oyster_wars_settle = yes
+		set_global_flag = { flag = dsa_dsp_oyster_wars_settled value = 1 days = 1095 }
+		MRY = { add_stability = 0.02 }
+		VIR = { add_stability = 0.02 }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		log = "DSA-LOG [GetDateText] long game: oyster_wars Columbus split the difference"
+	}
+	option = {
+		name = dsa_columbus_union.41.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 MRY = { strength_ratio = { tag = VIR ratio < 0.8 } } } }
+		VIR = { country_event = { id = dsa_columbus_union.42 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: oyster_wars Columbus awarded to MRY"
+	}
+	option = {
+		name = dsa_columbus_union.41.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 VIR = { strength_ratio = { tag = MRY ratio < 0.8 } } } }
+		MRY = { country_event = { id = dsa_columbus_union.42 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: oyster_wars Columbus awarded to VIR"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.42
+	title = dsa_columbus_union.42.t
+	desc = dsa_columbus_union.42.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_oyster_wars_in_court }
+	option = {
+		name = dsa_columbus_union.42.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		if = { limit = { tag = MRY } VIR = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_oyster_wars_satisfied } MRY = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_oyster_wars_satisfied } dsa_dsp_oyster_wars_settle = yes log = "DSA-LOG [GetDateText] long game: oyster_wars settled by Columbus, VIR won MRY lost" } else = { MRY = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_oyster_wars_satisfied } VIR = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_oyster_wars_satisfied } dsa_dsp_oyster_wars_settle = yes log = "DSA-LOG [GetDateText] long game: oyster_wars settled by Columbus, MRY won VIR lost" }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+	}
+	option = {
+		name = dsa_columbus_union.42.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = -3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_columbus
+		clr_global_flag = dsa_dsp_oyster_wars_in_court
+		log = "DSA-LOG [GetDateText] long game: oyster_wars [ROOT.GetTag] defied Columbus"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.51
+	title = dsa_columbus_union.51.t
+	desc = dsa_columbus_union.51.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_twelve_mile_circle_in_court country_exists = NJE country_exists = DEL }
+	option = {
+		name = dsa_columbus_union.51.c
+		ai_chance = { base = 40 }
+		dsa_dsp_twelve_mile_circle_settle = yes
+		set_global_flag = { flag = dsa_dsp_twelve_mile_circle_settled value = 1 days = 1095 }
+		NJE = { add_stability = 0.02 }
+		DEL = { add_stability = 0.02 }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		log = "DSA-LOG [GetDateText] long game: twelve_mile_circle Columbus split the difference"
+	}
+	option = {
+		name = dsa_columbus_union.51.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 NJE = { strength_ratio = { tag = DEL ratio < 0.8 } } } }
+		DEL = { country_event = { id = dsa_columbus_union.52 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: twelve_mile_circle Columbus awarded to NJE"
+	}
+	option = {
+		name = dsa_columbus_union.51.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 DEL = { strength_ratio = { tag = NJE ratio < 0.8 } } } }
+		NJE = { country_event = { id = dsa_columbus_union.52 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: twelve_mile_circle Columbus awarded to DEL"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.52
+	title = dsa_columbus_union.52.t
+	desc = dsa_columbus_union.52.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_twelve_mile_circle_in_court }
+	option = {
+		name = dsa_columbus_union.52.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		if = { limit = { tag = NJE } DEL = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_twelve_mile_circle_satisfied } NJE = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_twelve_mile_circle_satisfied } dsa_dsp_twelve_mile_circle_settle = yes log = "DSA-LOG [GetDateText] long game: twelve_mile_circle settled by Columbus, DEL won NJE lost" } else = { NJE = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_twelve_mile_circle_satisfied } DEL = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_twelve_mile_circle_satisfied } dsa_dsp_twelve_mile_circle_settle = yes log = "DSA-LOG [GetDateText] long game: twelve_mile_circle settled by Columbus, NJE won DEL lost" }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+	}
+	option = {
+		name = dsa_columbus_union.52.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = -3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_columbus
+		clr_global_flag = dsa_dsp_twelve_mile_circle_in_court
+		log = "DSA-LOG [GetDateText] long game: twelve_mile_circle [ROOT.GetTag] defied Columbus"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.71
+	title = dsa_columbus_union.71.t
+	desc = dsa_columbus_union.71.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_green_bay_in_court country_exists = WSC country_exists = MCH }
+	option = {
+		name = dsa_columbus_union.71.c
+		ai_chance = { base = 40 }
+		dsa_dsp_green_bay_settle = yes
+		set_global_flag = { flag = dsa_dsp_green_bay_settled value = 1 days = 1095 }
+		WSC = { add_stability = 0.02 }
+		MCH = { add_stability = 0.02 }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		log = "DSA-LOG [GetDateText] long game: green_bay Columbus split the difference"
+	}
+	option = {
+		name = dsa_columbus_union.71.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 WSC = { strength_ratio = { tag = MCH ratio < 0.8 } } } }
+		MCH = { country_event = { id = dsa_columbus_union.72 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: green_bay Columbus awarded to WSC"
+	}
+	option = {
+		name = dsa_columbus_union.71.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 MCH = { strength_ratio = { tag = WSC ratio < 0.8 } } } }
+		WSC = { country_event = { id = dsa_columbus_union.72 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: green_bay Columbus awarded to MCH"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.72
+	title = dsa_columbus_union.72.t
+	desc = dsa_columbus_union.72.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_green_bay_in_court }
+	option = {
+		name = dsa_columbus_union.72.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		if = { limit = { tag = WSC } MCH = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_green_bay_satisfied } WSC = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_green_bay_satisfied } dsa_dsp_green_bay_settle = yes log = "DSA-LOG [GetDateText] long game: green_bay settled by Columbus, MCH won WSC lost" } else = { WSC = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_green_bay_satisfied } MCH = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_green_bay_satisfied } dsa_dsp_green_bay_settle = yes log = "DSA-LOG [GetDateText] long game: green_bay settled by Columbus, WSC won MCH lost" }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+	}
+	option = {
+		name = dsa_columbus_union.72.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = -3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_columbus
+		clr_global_flag = dsa_dsp_green_bay_in_court
+		log = "DSA-LOG [GetDateText] long game: green_bay [ROOT.GetTag] defied Columbus"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.81
+	title = dsa_columbus_union.81.t
+	desc = dsa_columbus_union.81.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_muscle_shoals_in_court country_exists = TEN country_exists = ALA }
+	option = {
+		name = dsa_columbus_union.81.c
+		ai_chance = { base = 40 }
+		dsa_dsp_muscle_shoals_settle = yes
+		set_global_flag = { flag = dsa_dsp_muscle_shoals_settled value = 1 days = 1095 }
+		TEN = { add_stability = 0.02 }
+		ALA = { add_stability = 0.02 }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		log = "DSA-LOG [GetDateText] long game: muscle_shoals Columbus split the difference"
+	}
+	option = {
+		name = dsa_columbus_union.81.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 TEN = { strength_ratio = { tag = ALA ratio < 0.8 } } } }
+		ALA = { country_event = { id = dsa_columbus_union.82 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: muscle_shoals Columbus awarded to TEN"
+	}
+	option = {
+		name = dsa_columbus_union.81.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 ALA = { strength_ratio = { tag = TEN ratio < 0.8 } } } }
+		TEN = { country_event = { id = dsa_columbus_union.82 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: muscle_shoals Columbus awarded to ALA"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.82
+	title = dsa_columbus_union.82.t
+	desc = dsa_columbus_union.82.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_muscle_shoals_in_court }
+	option = {
+		name = dsa_columbus_union.82.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		if = { limit = { tag = TEN } ALA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_muscle_shoals_satisfied } TEN = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_muscle_shoals_satisfied } dsa_dsp_muscle_shoals_settle = yes log = "DSA-LOG [GetDateText] long game: muscle_shoals settled by Columbus, ALA won TEN lost" } else = { TEN = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_muscle_shoals_satisfied } ALA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_muscle_shoals_satisfied } dsa_dsp_muscle_shoals_settle = yes log = "DSA-LOG [GetDateText] long game: muscle_shoals settled by Columbus, TEN won ALA lost" }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+	}
+	option = {
+		name = dsa_columbus_union.82.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = -3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_columbus
+		clr_global_flag = dsa_dsp_muscle_shoals_in_court
+		log = "DSA-LOG [GetDateText] long game: muscle_shoals [ROOT.GetTag] defied Columbus"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.91
+	title = dsa_columbus_union.91.t
+	desc = dsa_columbus_union.91.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_thirty_fifth_parallel_in_court country_exists = GRG country_exists = TEN }
+	option = {
+		name = dsa_columbus_union.91.c
+		ai_chance = { base = 40 }
+		dsa_dsp_thirty_fifth_parallel_settle = yes
+		set_global_flag = { flag = dsa_dsp_thirty_fifth_parallel_settled value = 1 days = 1095 }
+		GRG = { add_stability = 0.02 }
+		TEN = { add_stability = 0.02 }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		log = "DSA-LOG [GetDateText] long game: thirty_fifth_parallel Columbus split the difference"
+	}
+	option = {
+		name = dsa_columbus_union.91.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 GRG = { strength_ratio = { tag = TEN ratio < 0.8 } } } }
+		TEN = { country_event = { id = dsa_columbus_union.92 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: thirty_fifth_parallel Columbus awarded to GRG"
+	}
+	option = {
+		name = dsa_columbus_union.91.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 TEN = { strength_ratio = { tag = GRG ratio < 0.8 } } } }
+		GRG = { country_event = { id = dsa_columbus_union.92 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: thirty_fifth_parallel Columbus awarded to TEN"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.92
+	title = dsa_columbus_union.92.t
+	desc = dsa_columbus_union.92.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_thirty_fifth_parallel_in_court }
+	option = {
+		name = dsa_columbus_union.92.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		if = { limit = { tag = GRG } TEN = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_thirty_fifth_parallel_satisfied } GRG = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_thirty_fifth_parallel_satisfied } dsa_dsp_thirty_fifth_parallel_settle = yes log = "DSA-LOG [GetDateText] long game: thirty_fifth_parallel settled by Columbus, TEN won GRG lost" } else = { GRG = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_thirty_fifth_parallel_satisfied } TEN = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_thirty_fifth_parallel_satisfied } dsa_dsp_thirty_fifth_parallel_settle = yes log = "DSA-LOG [GetDateText] long game: thirty_fifth_parallel settled by Columbus, GRG won TEN lost" }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+	}
+	option = {
+		name = dsa_columbus_union.92.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = -3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_columbus
+		clr_global_flag = dsa_dsp_thirty_fifth_parallel_in_court
+		log = "DSA-LOG [GetDateText] long game: thirty_fifth_parallel [ROOT.GetTag] defied Columbus"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.101
+	title = dsa_columbus_union.101.t
+	desc = dsa_columbus_union.101.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_rio_grande_in_court country_exists = NMX country_exists = TEX }
+	option = {
+		name = dsa_columbus_union.101.c
+		ai_chance = { base = 40 }
+		dsa_dsp_rio_grande_settle = yes
+		set_global_flag = { flag = dsa_dsp_rio_grande_settled value = 1 days = 1095 }
+		NMX = { add_stability = 0.02 }
+		TEX = { add_stability = 0.02 }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		log = "DSA-LOG [GetDateText] long game: rio_grande Columbus split the difference"
+	}
+	option = {
+		name = dsa_columbus_union.101.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 NMX = { strength_ratio = { tag = TEX ratio < 0.8 } } } }
+		TEX = { country_event = { id = dsa_columbus_union.102 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: rio_grande Columbus awarded to NMX"
+	}
+	option = {
+		name = dsa_columbus_union.101.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 TEX = { strength_ratio = { tag = NMX ratio < 0.8 } } } }
+		NMX = { country_event = { id = dsa_columbus_union.102 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: rio_grande Columbus awarded to TEX"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.102
+	title = dsa_columbus_union.102.t
+	desc = dsa_columbus_union.102.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_rio_grande_in_court }
+	option = {
+		name = dsa_columbus_union.102.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		if = { limit = { tag = NMX } TEX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_rio_grande_satisfied } NMX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_rio_grande_satisfied } dsa_dsp_rio_grande_settle = yes log = "DSA-LOG [GetDateText] long game: rio_grande settled by Columbus, TEX won NMX lost" } else = { NMX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_rio_grande_satisfied } TEX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_rio_grande_satisfied } dsa_dsp_rio_grande_settle = yes log = "DSA-LOG [GetDateText] long game: rio_grande settled by Columbus, NMX won TEX lost" }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+	}
+	option = {
+		name = dsa_columbus_union.102.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = -3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_columbus
+		clr_global_flag = dsa_dsp_rio_grande_in_court
+		log = "DSA-LOG [GetDateText] long game: rio_grande [ROOT.GetTag] defied Columbus"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.111
+	title = dsa_columbus_union.111.t
+	desc = dsa_columbus_union.111.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_arkansas_river_in_court country_exists = KNS country_exists = CLR }
+	option = {
+		name = dsa_columbus_union.111.c
+		ai_chance = { base = 40 }
+		dsa_dsp_arkansas_river_settle = yes
+		set_global_flag = { flag = dsa_dsp_arkansas_river_settled value = 1 days = 1095 }
+		KNS = { add_stability = 0.02 }
+		CLR = { add_stability = 0.02 }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		log = "DSA-LOG [GetDateText] long game: arkansas_river Columbus split the difference"
+	}
+	option = {
+		name = dsa_columbus_union.111.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 KNS = { strength_ratio = { tag = CLR ratio < 0.8 } } } }
+		CLR = { country_event = { id = dsa_columbus_union.112 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: arkansas_river Columbus awarded to KNS"
+	}
+	option = {
+		name = dsa_columbus_union.111.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 CLR = { strength_ratio = { tag = KNS ratio < 0.8 } } } }
+		KNS = { country_event = { id = dsa_columbus_union.112 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: arkansas_river Columbus awarded to CLR"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.112
+	title = dsa_columbus_union.112.t
+	desc = dsa_columbus_union.112.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_arkansas_river_in_court }
+	option = {
+		name = dsa_columbus_union.112.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		if = { limit = { tag = KNS } CLR = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_arkansas_river_satisfied } KNS = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_arkansas_river_satisfied } dsa_dsp_arkansas_river_settle = yes log = "DSA-LOG [GetDateText] long game: arkansas_river settled by Columbus, CLR won KNS lost" } else = { KNS = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_arkansas_river_satisfied } CLR = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_arkansas_river_satisfied } dsa_dsp_arkansas_river_settle = yes log = "DSA-LOG [GetDateText] long game: arkansas_river settled by Columbus, KNS won CLR lost" }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+	}
+	option = {
+		name = dsa_columbus_union.112.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = -3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_columbus
+		clr_global_flag = dsa_dsp_arkansas_river_in_court
+		log = "DSA-LOG [GetDateText] long game: arkansas_river [ROOT.GetTag] defied Columbus"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.121
+	title = dsa_columbus_union.121.t
+	desc = dsa_columbus_union.121.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_columbia_in_court country_exists = ORE country_exists = WSH }
+	option = {
+		name = dsa_columbus_union.121.c
+		ai_chance = { base = 40 }
+		dsa_dsp_columbia_settle = yes
+		set_global_flag = { flag = dsa_dsp_columbia_settled value = 1 days = 1095 }
+		ORE = { add_stability = 0.02 }
+		WSH = { add_stability = 0.02 }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		log = "DSA-LOG [GetDateText] long game: columbia Columbus split the difference"
+	}
+	option = {
+		name = dsa_columbus_union.121.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 ORE = { strength_ratio = { tag = WSH ratio < 0.8 } } } }
+		WSH = { country_event = { id = dsa_columbus_union.122 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: columbia Columbus awarded to ORE"
+	}
+	option = {
+		name = dsa_columbus_union.121.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 WSH = { strength_ratio = { tag = ORE ratio < 0.8 } } } }
+		ORE = { country_event = { id = dsa_columbus_union.122 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: columbia Columbus awarded to WSH"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.122
+	title = dsa_columbus_union.122.t
+	desc = dsa_columbus_union.122.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_columbia_in_court }
+	option = {
+		name = dsa_columbus_union.122.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		if = { limit = { tag = ORE } WSH = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_columbia_satisfied } ORE = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_columbia_satisfied } dsa_dsp_columbia_settle = yes log = "DSA-LOG [GetDateText] long game: columbia settled by Columbus, WSH won ORE lost" } else = { ORE = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_columbia_satisfied } WSH = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_columbia_satisfied } dsa_dsp_columbia_settle = yes log = "DSA-LOG [GetDateText] long game: columbia settled by Columbus, ORE won WSH lost" }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+	}
+	option = {
+		name = dsa_columbus_union.122.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = -3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_columbus
+		clr_global_flag = dsa_dsp_columbia_in_court
+		log = "DSA-LOG [GetDateText] long game: columbia [ROOT.GetTag] defied Columbus"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.131
+	title = dsa_columbus_union.131.t
+	desc = dsa_columbus_union.131.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_virginia_debt_in_court country_exists = VIR country_exists = WVA }
+	option = {
+		name = dsa_columbus_union.131.c
+		ai_chance = { base = 40 }
+		dsa_dsp_virginia_debt_settle = yes
+		set_global_flag = { flag = dsa_dsp_virginia_debt_settled value = 1 days = 1095 }
+		VIR = { add_stability = 0.02 }
+		WVA = { add_stability = 0.02 }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		log = "DSA-LOG [GetDateText] long game: virginia_debt Columbus split the difference"
+	}
+	option = {
+		name = dsa_columbus_union.131.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 VIR = { strength_ratio = { tag = WVA ratio < 0.8 } } } }
+		WVA = { country_event = { id = dsa_columbus_union.132 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: virginia_debt Columbus awarded to VIR"
+	}
+	option = {
+		name = dsa_columbus_union.131.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 WVA = { strength_ratio = { tag = VIR ratio < 0.8 } } } }
+		VIR = { country_event = { id = dsa_columbus_union.132 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: virginia_debt Columbus awarded to WVA"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.132
+	title = dsa_columbus_union.132.t
+	desc = dsa_columbus_union.132.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_virginia_debt_in_court }
+	option = {
+		name = dsa_columbus_union.132.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		if = { limit = { tag = VIR } WVA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_virginia_debt_satisfied } VIR = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_virginia_debt_satisfied } dsa_dsp_virginia_debt_settle = yes log = "DSA-LOG [GetDateText] long game: virginia_debt settled by Columbus, WVA won VIR lost" } else = { VIR = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_virginia_debt_satisfied } WVA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_virginia_debt_satisfied } dsa_dsp_virginia_debt_settle = yes log = "DSA-LOG [GetDateText] long game: virginia_debt settled by Columbus, VIR won WVA lost" }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+	}
+	option = {
+		name = dsa_columbus_union.132.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = -3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_columbus
+		clr_global_flag = dsa_dsp_virginia_debt_in_court
+		log = "DSA-LOG [GetDateText] long game: virginia_debt [ROOT.GetTag] defied Columbus"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.141
+	title = dsa_columbus_union.141.t
+	desc = dsa_columbus_union.141.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_north_platte_in_court country_exists = NEB country_exists = WYO }
+	option = {
+		name = dsa_columbus_union.141.c
+		ai_chance = { base = 40 }
+		dsa_dsp_north_platte_settle = yes
+		set_global_flag = { flag = dsa_dsp_north_platte_settled value = 1 days = 1095 }
+		NEB = { add_stability = 0.02 }
+		WYO = { add_stability = 0.02 }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		log = "DSA-LOG [GetDateText] long game: north_platte Columbus split the difference"
+	}
+	option = {
+		name = dsa_columbus_union.141.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 NEB = { strength_ratio = { tag = WYO ratio < 0.8 } } } }
+		WYO = { country_event = { id = dsa_columbus_union.142 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: north_platte Columbus awarded to NEB"
+	}
+	option = {
+		name = dsa_columbus_union.141.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 WYO = { strength_ratio = { tag = NEB ratio < 0.8 } } } }
+		NEB = { country_event = { id = dsa_columbus_union.142 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: north_platte Columbus awarded to WYO"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.142
+	title = dsa_columbus_union.142.t
+	desc = dsa_columbus_union.142.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_north_platte_in_court }
+	option = {
+		name = dsa_columbus_union.142.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		if = { limit = { tag = NEB } WYO = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_north_platte_satisfied } NEB = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_north_platte_satisfied } dsa_dsp_north_platte_settle = yes log = "DSA-LOG [GetDateText] long game: north_platte settled by Columbus, WYO won NEB lost" } else = { NEB = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_north_platte_satisfied } WYO = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_north_platte_satisfied } dsa_dsp_north_platte_settle = yes log = "DSA-LOG [GetDateText] long game: north_platte settled by Columbus, NEB won WYO lost" }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+	}
+	option = {
+		name = dsa_columbus_union.142.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = -3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_columbus
+		clr_global_flag = dsa_dsp_north_platte_in_court
+		log = "DSA-LOG [GetDateText] long game: north_platte [ROOT.GetTag] defied Columbus"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.151
+	title = dsa_columbus_union.151.t
+	desc = dsa_columbus_union.151.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_savannah_river_in_court country_exists = GRG country_exists = SCA }
+	option = {
+		name = dsa_columbus_union.151.c
+		ai_chance = { base = 40 }
+		dsa_dsp_savannah_river_settle = yes
+		set_global_flag = { flag = dsa_dsp_savannah_river_settled value = 1 days = 1095 }
+		GRG = { add_stability = 0.02 }
+		SCA = { add_stability = 0.02 }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		log = "DSA-LOG [GetDateText] long game: savannah_river Columbus split the difference"
+	}
+	option = {
+		name = dsa_columbus_union.151.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 GRG = { strength_ratio = { tag = SCA ratio < 0.8 } } } }
+		SCA = { country_event = { id = dsa_columbus_union.152 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: savannah_river Columbus awarded to GRG"
+	}
+	option = {
+		name = dsa_columbus_union.151.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 SCA = { strength_ratio = { tag = GRG ratio < 0.8 } } } }
+		GRG = { country_event = { id = dsa_columbus_union.152 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: savannah_river Columbus awarded to SCA"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.152
+	title = dsa_columbus_union.152.t
+	desc = dsa_columbus_union.152.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_savannah_river_in_court }
+	option = {
+		name = dsa_columbus_union.152.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		if = { limit = { tag = GRG } SCA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_savannah_river_satisfied } GRG = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_savannah_river_satisfied } dsa_dsp_savannah_river_settle = yes log = "DSA-LOG [GetDateText] long game: savannah_river settled by Columbus, SCA won GRG lost" } else = { GRG = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_savannah_river_satisfied } SCA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_savannah_river_satisfied } dsa_dsp_savannah_river_settle = yes log = "DSA-LOG [GetDateText] long game: savannah_river settled by Columbus, GRG won SCA lost" }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+	}
+	option = {
+		name = dsa_columbus_union.152.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = -3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_columbus
+		clr_global_flag = dsa_dsp_savannah_river_in_court
+		log = "DSA-LOG [GetDateText] long game: savannah_river [ROOT.GetTag] defied Columbus"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.161
+	title = dsa_columbus_union.161.t
+	desc = dsa_columbus_union.161.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_portsmouth_yard_in_court country_exists = NHA country_exists = MNE }
+	option = {
+		name = dsa_columbus_union.161.c
+		ai_chance = { base = 40 }
+		dsa_dsp_portsmouth_yard_settle = yes
+		set_global_flag = { flag = dsa_dsp_portsmouth_yard_settled value = 1 days = 1095 }
+		NHA = { add_stability = 0.02 }
+		MNE = { add_stability = 0.02 }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		log = "DSA-LOG [GetDateText] long game: portsmouth_yard Columbus split the difference"
+	}
+	option = {
+		name = dsa_columbus_union.161.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 NHA = { strength_ratio = { tag = MNE ratio < 0.8 } } } }
+		MNE = { country_event = { id = dsa_columbus_union.162 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: portsmouth_yard Columbus awarded to NHA"
+	}
+	option = {
+		name = dsa_columbus_union.161.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 MNE = { strength_ratio = { tag = NHA ratio < 0.8 } } } }
+		NHA = { country_event = { id = dsa_columbus_union.162 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: portsmouth_yard Columbus awarded to MNE"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.162
+	title = dsa_columbus_union.162.t
+	desc = dsa_columbus_union.162.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_portsmouth_yard_in_court }
+	option = {
+		name = dsa_columbus_union.162.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		if = { limit = { tag = NHA } MNE = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_portsmouth_yard_satisfied } NHA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_portsmouth_yard_satisfied } dsa_dsp_portsmouth_yard_settle = yes log = "DSA-LOG [GetDateText] long game: portsmouth_yard settled by Columbus, MNE won NHA lost" } else = { NHA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_portsmouth_yard_satisfied } MNE = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_portsmouth_yard_satisfied } dsa_dsp_portsmouth_yard_settle = yes log = "DSA-LOG [GetDateText] long game: portsmouth_yard settled by Columbus, NHA won MNE lost" }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+	}
+	option = {
+		name = dsa_columbus_union.162.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = -3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_columbus
+		clr_global_flag = dsa_dsp_portsmouth_yard_in_court
+		log = "DSA-LOG [GetDateText] long game: portsmouth_yard [ROOT.GetTag] defied Columbus"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.171
+	title = dsa_columbus_union.171.t
+	desc = dsa_columbus_union.171.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_ohio_river_in_court country_exists = KTY country_exists = IDN }
+	option = {
+		name = dsa_columbus_union.171.c
+		ai_chance = { base = 40 }
+		dsa_dsp_ohio_river_settle = yes
+		set_global_flag = { flag = dsa_dsp_ohio_river_settled value = 1 days = 1095 }
+		KTY = { add_stability = 0.02 }
+		IDN = { add_stability = 0.02 }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		log = "DSA-LOG [GetDateText] long game: ohio_river Columbus split the difference"
+	}
+	option = {
+		name = dsa_columbus_union.171.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 KTY = { strength_ratio = { tag = IDN ratio < 0.8 } } } }
+		IDN = { country_event = { id = dsa_columbus_union.172 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: ohio_river Columbus awarded to KTY"
+	}
+	option = {
+		name = dsa_columbus_union.171.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 IDN = { strength_ratio = { tag = KTY ratio < 0.8 } } } }
+		KTY = { country_event = { id = dsa_columbus_union.172 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: ohio_river Columbus awarded to IDN"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.172
+	title = dsa_columbus_union.172.t
+	desc = dsa_columbus_union.172.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_ohio_river_in_court }
+	option = {
+		name = dsa_columbus_union.172.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		if = { limit = { tag = KTY } IDN = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_ohio_river_satisfied } KTY = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_ohio_river_satisfied } dsa_dsp_ohio_river_settle = yes log = "DSA-LOG [GetDateText] long game: ohio_river settled by Columbus, IDN won KTY lost" } else = { KTY = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_ohio_river_satisfied } IDN = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_ohio_river_satisfied } dsa_dsp_ohio_river_settle = yes log = "DSA-LOG [GetDateText] long game: ohio_river settled by Columbus, KTY won IDN lost" }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+	}
+	option = {
+		name = dsa_columbus_union.172.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = -3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_columbus
+		clr_global_flag = dsa_dsp_ohio_river_in_court
+		log = "DSA-LOG [GetDateText] long game: ohio_river [ROOT.GetTag] defied Columbus"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.181
+	title = dsa_columbus_union.181.t
+	desc = dsa_columbus_union.181.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_kansas_city_in_court country_exists = KNS country_exists = MSO }
+	option = {
+		name = dsa_columbus_union.181.c
+		ai_chance = { base = 40 }
+		dsa_dsp_kansas_city_settle = yes
+		set_global_flag = { flag = dsa_dsp_kansas_city_settled value = 1 days = 1095 }
+		KNS = { add_stability = 0.02 }
+		MSO = { add_stability = 0.02 }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		log = "DSA-LOG [GetDateText] long game: kansas_city Columbus split the difference"
+	}
+	option = {
+		name = dsa_columbus_union.181.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 KNS = { strength_ratio = { tag = MSO ratio < 0.8 } } } }
+		MSO = { country_event = { id = dsa_columbus_union.182 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: kansas_city Columbus awarded to KNS"
+	}
+	option = {
+		name = dsa_columbus_union.181.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 MSO = { strength_ratio = { tag = KNS ratio < 0.8 } } } }
+		KNS = { country_event = { id = dsa_columbus_union.182 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: kansas_city Columbus awarded to MSO"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.182
+	title = dsa_columbus_union.182.t
+	desc = dsa_columbus_union.182.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_kansas_city_in_court }
+	option = {
+		name = dsa_columbus_union.182.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		if = { limit = { tag = KNS } MSO = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_kansas_city_satisfied } KNS = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_kansas_city_satisfied } dsa_dsp_kansas_city_settle = yes log = "DSA-LOG [GetDateText] long game: kansas_city settled by Columbus, MSO won KNS lost" } else = { KNS = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_kansas_city_satisfied } MSO = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_kansas_city_satisfied } dsa_dsp_kansas_city_settle = yes log = "DSA-LOG [GetDateText] long game: kansas_city settled by Columbus, KNS won MSO lost" }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+	}
+	option = {
+		name = dsa_columbus_union.182.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = -3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_columbus
+		clr_global_flag = dsa_dsp_kansas_city_in_court
+		log = "DSA-LOG [GetDateText] long game: kansas_city [ROOT.GetTag] defied Columbus"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.191
+	title = dsa_columbus_union.191.t
+	desc = dsa_columbus_union.191.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_truckee_in_court country_exists = NEV country_exists = CAL }
+	option = {
+		name = dsa_columbus_union.191.c
+		ai_chance = { base = 40 }
+		dsa_dsp_truckee_settle = yes
+		set_global_flag = { flag = dsa_dsp_truckee_settled value = 1 days = 1095 }
+		NEV = { add_stability = 0.02 }
+		CAL = { add_stability = 0.02 }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		log = "DSA-LOG [GetDateText] long game: truckee Columbus split the difference"
+	}
+	option = {
+		name = dsa_columbus_union.191.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 NEV = { strength_ratio = { tag = CAL ratio < 0.8 } } } }
+		CAL = { country_event = { id = dsa_columbus_union.192 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: truckee Columbus awarded to NEV"
+	}
+	option = {
+		name = dsa_columbus_union.191.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 CAL = { strength_ratio = { tag = NEV ratio < 0.8 } } } }
+		NEV = { country_event = { id = dsa_columbus_union.192 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: truckee Columbus awarded to CAL"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.192
+	title = dsa_columbus_union.192.t
+	desc = dsa_columbus_union.192.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_truckee_in_court }
+	option = {
+		name = dsa_columbus_union.192.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		if = { limit = { tag = NEV } CAL = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_truckee_satisfied } NEV = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_truckee_satisfied } dsa_dsp_truckee_settle = yes log = "DSA-LOG [GetDateText] long game: truckee settled by Columbus, CAL won NEV lost" } else = { NEV = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_truckee_satisfied } CAL = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_truckee_satisfied } dsa_dsp_truckee_settle = yes log = "DSA-LOG [GetDateText] long game: truckee settled by Columbus, NEV won CAL lost" }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+	}
+	option = {
+		name = dsa_columbus_union.192.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = -3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_columbus
+		clr_global_flag = dsa_dsp_truckee_in_court
+		log = "DSA-LOG [GetDateText] long game: truckee [ROOT.GetTag] defied Columbus"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.201
+	title = dsa_columbus_union.201.t
+	desc = dsa_columbus_union.201.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_texas_republic_in_court country_exists = TEX country_exists = NMX }
+	option = {
+		name = dsa_columbus_union.201.c
+		ai_chance = { base = 40 }
+		dsa_dsp_texas_republic_settle = yes
+		set_global_flag = { flag = dsa_dsp_texas_republic_settled value = 1 days = 1095 }
+		TEX = { add_stability = 0.02 }
+		NMX = { add_stability = 0.02 }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		log = "DSA-LOG [GetDateText] long game: texas_republic Columbus split the difference"
+	}
+	option = {
+		name = dsa_columbus_union.201.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 TEX = { strength_ratio = { tag = NMX ratio < 0.8 } } } }
+		NMX = { country_event = { id = dsa_columbus_union.202 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: texas_republic Columbus awarded to TEX"
+	}
+	option = {
+		name = dsa_columbus_union.201.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 NMX = { strength_ratio = { tag = TEX ratio < 0.8 } } } }
+		TEX = { country_event = { id = dsa_columbus_union.202 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: texas_republic Columbus awarded to NMX"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.202
+	title = dsa_columbus_union.202.t
+	desc = dsa_columbus_union.202.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_texas_republic_in_court }
+	option = {
+		name = dsa_columbus_union.202.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		if = { limit = { tag = TEX } NMX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_texas_republic_satisfied } TEX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_texas_republic_satisfied } dsa_dsp_texas_republic_settle = yes log = "DSA-LOG [GetDateText] long game: texas_republic settled by Columbus, NMX won TEX lost" } else = { TEX = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_texas_republic_satisfied } NMX = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_texas_republic_satisfied } dsa_dsp_texas_republic_settle = yes log = "DSA-LOG [GetDateText] long game: texas_republic settled by Columbus, TEX won NMX lost" }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+	}
+	option = {
+		name = dsa_columbus_union.202.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = -3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_columbus
+		clr_global_flag = dsa_dsp_texas_republic_in_court
+		log = "DSA-LOG [GetDateText] long game: texas_republic [ROOT.GetTag] defied Columbus"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.211
+	title = dsa_columbus_union.211.t
+	desc = dsa_columbus_union.211.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_deseret_in_court country_exists = UTA country_exists = NEV }
+	option = {
+		name = dsa_columbus_union.211.c
+		ai_chance = { base = 40 }
+		dsa_dsp_deseret_settle = yes
+		set_global_flag = { flag = dsa_dsp_deseret_settled value = 1 days = 1095 }
+		UTA = { add_stability = 0.02 }
+		NEV = { add_stability = 0.02 }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		log = "DSA-LOG [GetDateText] long game: deseret Columbus split the difference"
+	}
+	option = {
+		name = dsa_columbus_union.211.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 UTA = { strength_ratio = { tag = NEV ratio < 0.8 } } } }
+		NEV = { country_event = { id = dsa_columbus_union.212 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: deseret Columbus awarded to UTA"
+	}
+	option = {
+		name = dsa_columbus_union.211.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 NEV = { strength_ratio = { tag = UTA ratio < 0.8 } } } }
+		UTA = { country_event = { id = dsa_columbus_union.212 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: deseret Columbus awarded to NEV"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.212
+	title = dsa_columbus_union.212.t
+	desc = dsa_columbus_union.212.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_deseret_in_court }
+	option = {
+		name = dsa_columbus_union.212.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		if = { limit = { tag = UTA } NEV = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_deseret_satisfied } UTA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_deseret_satisfied } dsa_dsp_deseret_settle = yes log = "DSA-LOG [GetDateText] long game: deseret settled by Columbus, NEV won UTA lost" } else = { UTA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_deseret_satisfied } NEV = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_deseret_satisfied } dsa_dsp_deseret_settle = yes log = "DSA-LOG [GetDateText] long game: deseret settled by Columbus, UTA won NEV lost" }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+	}
+	option = {
+		name = dsa_columbus_union.212.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = -3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_columbus
+		clr_global_flag = dsa_dsp_deseret_in_court
+		log = "DSA-LOG [GetDateText] long game: deseret [ROOT.GetTag] defied Columbus"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.221
+	title = dsa_columbus_union.221.t
+	desc = dsa_columbus_union.221.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_west_florida_in_court country_exists = ALA country_exists = FLA }
+	option = {
+		name = dsa_columbus_union.221.c
+		ai_chance = { base = 40 }
+		dsa_dsp_west_florida_settle = yes
+		set_global_flag = { flag = dsa_dsp_west_florida_settled value = 1 days = 1095 }
+		ALA = { add_stability = 0.02 }
+		FLA = { add_stability = 0.02 }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		log = "DSA-LOG [GetDateText] long game: west_florida Columbus split the difference"
+	}
+	option = {
+		name = dsa_columbus_union.221.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 ALA = { strength_ratio = { tag = FLA ratio < 0.8 } } } }
+		FLA = { country_event = { id = dsa_columbus_union.222 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: west_florida Columbus awarded to ALA"
+	}
+	option = {
+		name = dsa_columbus_union.221.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 FLA = { strength_ratio = { tag = ALA ratio < 0.8 } } } }
+		ALA = { country_event = { id = dsa_columbus_union.222 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: west_florida Columbus awarded to FLA"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.222
+	title = dsa_columbus_union.222.t
+	desc = dsa_columbus_union.222.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_west_florida_in_court }
+	option = {
+		name = dsa_columbus_union.222.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		if = { limit = { tag = ALA } FLA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_west_florida_satisfied } ALA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_west_florida_satisfied } dsa_dsp_west_florida_settle = yes log = "DSA-LOG [GetDateText] long game: west_florida settled by Columbus, FLA won ALA lost" } else = { ALA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_west_florida_satisfied } FLA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_west_florida_satisfied } dsa_dsp_west_florida_settle = yes log = "DSA-LOG [GetDateText] long game: west_florida settled by Columbus, ALA won FLA lost" }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+	}
+	option = {
+		name = dsa_columbus_union.222.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = -3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_columbus
+		clr_global_flag = dsa_dsp_west_florida_in_court
+		log = "DSA-LOG [GetDateText] long game: west_florida [ROOT.GetTag] defied Columbus"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.231
+	title = dsa_columbus_union.231.t
+	desc = dsa_columbus_union.231.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_lower_delaware_in_court country_exists = PEN country_exists = DEL }
+	option = {
+		name = dsa_columbus_union.231.c
+		ai_chance = { base = 40 }
+		dsa_dsp_lower_delaware_settle = yes
+		set_global_flag = { flag = dsa_dsp_lower_delaware_settled value = 1 days = 1095 }
+		PEN = { add_stability = 0.02 }
+		DEL = { add_stability = 0.02 }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		log = "DSA-LOG [GetDateText] long game: lower_delaware Columbus split the difference"
+	}
+	option = {
+		name = dsa_columbus_union.231.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 PEN = { strength_ratio = { tag = DEL ratio < 0.8 } } } }
+		DEL = { country_event = { id = dsa_columbus_union.232 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: lower_delaware Columbus awarded to PEN"
+	}
+	option = {
+		name = dsa_columbus_union.231.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 DEL = { strength_ratio = { tag = PEN ratio < 0.8 } } } }
+		PEN = { country_event = { id = dsa_columbus_union.232 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: lower_delaware Columbus awarded to DEL"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.232
+	title = dsa_columbus_union.232.t
+	desc = dsa_columbus_union.232.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_lower_delaware_in_court }
+	option = {
+		name = dsa_columbus_union.232.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		if = { limit = { tag = PEN } DEL = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_lower_delaware_satisfied } PEN = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_lower_delaware_satisfied } dsa_dsp_lower_delaware_settle = yes log = "DSA-LOG [GetDateText] long game: lower_delaware settled by Columbus, DEL won PEN lost" } else = { PEN = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_lower_delaware_satisfied } DEL = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_lower_delaware_satisfied } dsa_dsp_lower_delaware_settle = yes log = "DSA-LOG [GetDateText] long game: lower_delaware settled by Columbus, PEN won DEL lost" }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+	}
+	option = {
+		name = dsa_columbus_union.232.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = -3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_columbus
+		clr_global_flag = dsa_dsp_lower_delaware_in_court
+		log = "DSA-LOG [GetDateText] long game: lower_delaware [ROOT.GetTag] defied Columbus"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.241
+	title = dsa_columbus_union.241.t
+	desc = dsa_columbus_union.241.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_hudson_waterfront_in_court country_exists = NYK country_exists = NJE }
+	option = {
+		name = dsa_columbus_union.241.c
+		ai_chance = { base = 40 }
+		dsa_dsp_hudson_waterfront_settle = yes
+		set_global_flag = { flag = dsa_dsp_hudson_waterfront_settled value = 1 days = 1095 }
+		NYK = { add_stability = 0.02 }
+		NJE = { add_stability = 0.02 }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		log = "DSA-LOG [GetDateText] long game: hudson_waterfront Columbus split the difference"
+	}
+	option = {
+		name = dsa_columbus_union.241.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 NYK = { strength_ratio = { tag = NJE ratio < 0.8 } } } }
+		NJE = { country_event = { id = dsa_columbus_union.242 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: hudson_waterfront Columbus awarded to NYK"
+	}
+	option = {
+		name = dsa_columbus_union.241.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 NJE = { strength_ratio = { tag = NYK ratio < 0.8 } } } }
+		NYK = { country_event = { id = dsa_columbus_union.242 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: hudson_waterfront Columbus awarded to NJE"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.242
+	title = dsa_columbus_union.242.t
+	desc = dsa_columbus_union.242.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_hudson_waterfront_in_court }
+	option = {
+		name = dsa_columbus_union.242.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		if = { limit = { tag = NYK } NJE = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_hudson_waterfront_satisfied } NYK = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_hudson_waterfront_satisfied } dsa_dsp_hudson_waterfront_settle = yes log = "DSA-LOG [GetDateText] long game: hudson_waterfront settled by Columbus, NJE won NYK lost" } else = { NYK = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_hudson_waterfront_satisfied } NJE = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_hudson_waterfront_satisfied } dsa_dsp_hudson_waterfront_settle = yes log = "DSA-LOG [GetDateText] long game: hudson_waterfront settled by Columbus, NYK won NJE lost" }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+	}
+	option = {
+		name = dsa_columbus_union.242.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = -3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_columbus
+		clr_global_flag = dsa_dsp_hudson_waterfront_in_court
+		log = "DSA-LOG [GetDateText] long game: hudson_waterfront [ROOT.GetTag] defied Columbus"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.251
+	title = dsa_columbus_union.251.t
+	desc = dsa_columbus_union.251.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_lincoln_in_court country_exists = WSH country_exists = IDA }
+	option = {
+		name = dsa_columbus_union.251.c
+		ai_chance = { base = 40 }
+		dsa_dsp_lincoln_settle = yes
+		set_global_flag = { flag = dsa_dsp_lincoln_settled value = 1 days = 1095 }
+		WSH = { add_stability = 0.02 }
+		IDA = { add_stability = 0.02 }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		log = "DSA-LOG [GetDateText] long game: lincoln Columbus split the difference"
+	}
+	option = {
+		name = dsa_columbus_union.251.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 WSH = { strength_ratio = { tag = IDA ratio < 0.8 } } } }
+		IDA = { country_event = { id = dsa_columbus_union.252 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: lincoln Columbus awarded to WSH"
+	}
+	option = {
+		name = dsa_columbus_union.251.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 IDA = { strength_ratio = { tag = WSH ratio < 0.8 } } } }
+		WSH = { country_event = { id = dsa_columbus_union.252 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: lincoln Columbus awarded to IDA"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.252
+	title = dsa_columbus_union.252.t
+	desc = dsa_columbus_union.252.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_lincoln_in_court }
+	option = {
+		name = dsa_columbus_union.252.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		if = { limit = { tag = WSH } IDA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_lincoln_satisfied } WSH = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_lincoln_satisfied } dsa_dsp_lincoln_settle = yes log = "DSA-LOG [GetDateText] long game: lincoln settled by Columbus, IDA won WSH lost" } else = { WSH = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_lincoln_satisfied } IDA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_lincoln_satisfied } dsa_dsp_lincoln_settle = yes log = "DSA-LOG [GetDateText] long game: lincoln settled by Columbus, WSH won IDA lost" }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+	}
+	option = {
+		name = dsa_columbus_union.252.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = -3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_columbus
+		clr_global_flag = dsa_dsp_lincoln_in_court
+		log = "DSA-LOG [GetDateText] long game: lincoln [ROOT.GetTag] defied Columbus"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.261
+	title = dsa_columbus_union.261.t
+	desc = dsa_columbus_union.261.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_share_our_wealth_in_court country_exists = LOU country_exists = MSP }
+	option = {
+		name = dsa_columbus_union.261.c
+		ai_chance = { base = 40 }
+		dsa_dsp_share_our_wealth_settle = yes
+		set_global_flag = { flag = dsa_dsp_share_our_wealth_settled value = 1 days = 1095 }
+		LOU = { add_stability = 0.02 }
+		MSP = { add_stability = 0.02 }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		log = "DSA-LOG [GetDateText] long game: share_our_wealth Columbus split the difference"
+	}
+	option = {
+		name = dsa_columbus_union.261.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 LOU = { strength_ratio = { tag = MSP ratio < 0.8 } } } }
+		MSP = { country_event = { id = dsa_columbus_union.262 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: share_our_wealth Columbus awarded to LOU"
+	}
+	option = {
+		name = dsa_columbus_union.261.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 MSP = { strength_ratio = { tag = LOU ratio < 0.8 } } } }
+		LOU = { country_event = { id = dsa_columbus_union.262 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: share_our_wealth Columbus awarded to MSP"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.262
+	title = dsa_columbus_union.262.t
+	desc = dsa_columbus_union.262.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_share_our_wealth_in_court }
+	option = {
+		name = dsa_columbus_union.262.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		if = { limit = { tag = LOU } MSP = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_share_our_wealth_satisfied } LOU = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_share_our_wealth_satisfied } dsa_dsp_share_our_wealth_settle = yes log = "DSA-LOG [GetDateText] long game: share_our_wealth settled by Columbus, MSP won LOU lost" } else = { LOU = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_share_our_wealth_satisfied } MSP = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_share_our_wealth_satisfied } dsa_dsp_share_our_wealth_settle = yes log = "DSA-LOG [GetDateText] long game: share_our_wealth settled by Columbus, LOU won MSP lost" }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+	}
+	option = {
+		name = dsa_columbus_union.262.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = -3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_columbus
+		clr_global_flag = dsa_dsp_share_our_wealth_in_court
+		log = "DSA-LOG [GetDateText] long game: share_our_wealth [ROOT.GetTag] defied Columbus"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.271
+	title = dsa_columbus_union.271.t
+	desc = dsa_columbus_union.271.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_bootheel_in_court country_exists = ARK country_exists = MSO }
+	option = {
+		name = dsa_columbus_union.271.c
+		ai_chance = { base = 40 }
+		dsa_dsp_bootheel_settle = yes
+		set_global_flag = { flag = dsa_dsp_bootheel_settled value = 1 days = 1095 }
+		ARK = { add_stability = 0.02 }
+		MSO = { add_stability = 0.02 }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		log = "DSA-LOG [GetDateText] long game: bootheel Columbus split the difference"
+	}
+	option = {
+		name = dsa_columbus_union.271.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 ARK = { strength_ratio = { tag = MSO ratio < 0.8 } } } }
+		MSO = { country_event = { id = dsa_columbus_union.272 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: bootheel Columbus awarded to ARK"
+	}
+	option = {
+		name = dsa_columbus_union.271.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 MSO = { strength_ratio = { tag = ARK ratio < 0.8 } } } }
+		ARK = { country_event = { id = dsa_columbus_union.272 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: bootheel Columbus awarded to MSO"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.272
+	title = dsa_columbus_union.272.t
+	desc = dsa_columbus_union.272.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_bootheel_in_court }
+	option = {
+		name = dsa_columbus_union.272.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		if = { limit = { tag = ARK } MSO = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_bootheel_satisfied } ARK = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_bootheel_satisfied } dsa_dsp_bootheel_settle = yes log = "DSA-LOG [GetDateText] long game: bootheel settled by Columbus, MSO won ARK lost" } else = { ARK = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_bootheel_satisfied } MSO = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_bootheel_satisfied } dsa_dsp_bootheel_settle = yes log = "DSA-LOG [GetDateText] long game: bootheel settled by Columbus, ARK won MSO lost" }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+	}
+	option = {
+		name = dsa_columbus_union.272.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = -3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_columbus
+		clr_global_flag = dsa_dsp_bootheel_in_court
+		log = "DSA-LOG [GetDateText] long game: bootheel [ROOT.GetTag] defied Columbus"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.281
+	title = dsa_columbus_union.281.t
+	desc = dsa_columbus_union.281.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_clark_county_in_court country_exists = ORE country_exists = WSH }
+	option = {
+		name = dsa_columbus_union.281.c
+		ai_chance = { base = 40 }
+		dsa_dsp_clark_county_settle = yes
+		set_global_flag = { flag = dsa_dsp_clark_county_settled value = 1 days = 1095 }
+		ORE = { add_stability = 0.02 }
+		WSH = { add_stability = 0.02 }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		log = "DSA-LOG [GetDateText] long game: clark_county Columbus split the difference"
+	}
+	option = {
+		name = dsa_columbus_union.281.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 ORE = { strength_ratio = { tag = WSH ratio < 0.8 } } } }
+		WSH = { country_event = { id = dsa_columbus_union.282 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: clark_county Columbus awarded to ORE"
+	}
+	option = {
+		name = dsa_columbus_union.281.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 WSH = { strength_ratio = { tag = ORE ratio < 0.8 } } } }
+		ORE = { country_event = { id = dsa_columbus_union.282 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: clark_county Columbus awarded to WSH"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.282
+	title = dsa_columbus_union.282.t
+	desc = dsa_columbus_union.282.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_clark_county_in_court }
+	option = {
+		name = dsa_columbus_union.282.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		if = { limit = { tag = ORE } WSH = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_clark_county_satisfied } ORE = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_clark_county_satisfied } dsa_dsp_clark_county_settle = yes log = "DSA-LOG [GetDateText] long game: clark_county settled by Columbus, WSH won ORE lost" } else = { ORE = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_clark_county_satisfied } WSH = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_clark_county_satisfied } dsa_dsp_clark_county_settle = yes log = "DSA-LOG [GetDateText] long game: clark_county settled by Columbus, ORE won WSH lost" }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+	}
+	option = {
+		name = dsa_columbus_union.282.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = -3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_columbus
+		clr_global_flag = dsa_dsp_clark_county_in_court
+		log = "DSA-LOG [GetDateText] long game: clark_county [ROOT.GetTag] defied Columbus"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.291
+	title = dsa_columbus_union.291.t
+	desc = dsa_columbus_union.291.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_quabbin_in_court country_exists = CNT country_exists = MAS }
+	option = {
+		name = dsa_columbus_union.291.c
+		ai_chance = { base = 40 }
+		dsa_dsp_quabbin_settle = yes
+		set_global_flag = { flag = dsa_dsp_quabbin_settled value = 1 days = 1095 }
+		CNT = { add_stability = 0.02 }
+		MAS = { add_stability = 0.02 }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		log = "DSA-LOG [GetDateText] long game: quabbin Columbus split the difference"
+	}
+	option = {
+		name = dsa_columbus_union.291.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 CNT = { strength_ratio = { tag = MAS ratio < 0.8 } } } }
+		MAS = { country_event = { id = dsa_columbus_union.292 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: quabbin Columbus awarded to CNT"
+	}
+	option = {
+		name = dsa_columbus_union.291.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 MAS = { strength_ratio = { tag = CNT ratio < 0.8 } } } }
+		CNT = { country_event = { id = dsa_columbus_union.292 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: quabbin Columbus awarded to MAS"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.292
+	title = dsa_columbus_union.292.t
+	desc = dsa_columbus_union.292.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_quabbin_in_court }
+	option = {
+		name = dsa_columbus_union.292.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		if = { limit = { tag = CNT } MAS = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_quabbin_satisfied } CNT = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_quabbin_satisfied } dsa_dsp_quabbin_settle = yes log = "DSA-LOG [GetDateText] long game: quabbin settled by Columbus, MAS won CNT lost" } else = { CNT = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_quabbin_satisfied } MAS = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_quabbin_satisfied } dsa_dsp_quabbin_settle = yes log = "DSA-LOG [GetDateText] long game: quabbin settled by Columbus, CNT won MAS lost" }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+	}
+	option = {
+		name = dsa_columbus_union.292.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = -3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_columbus
+		clr_global_flag = dsa_dsp_quabbin_in_court
+		log = "DSA-LOG [GetDateText] long game: quabbin [ROOT.GetTag] defied Columbus"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.301
+	title = dsa_columbus_union.301.t
+	desc = dsa_columbus_union.301.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_upriver_dams_in_court country_exists = MAS country_exists = VMT }
+	option = {
+		name = dsa_columbus_union.301.c
+		ai_chance = { base = 40 }
+		dsa_dsp_upriver_dams_settle = yes
+		set_global_flag = { flag = dsa_dsp_upriver_dams_settled value = 1 days = 1095 }
+		MAS = { add_stability = 0.02 }
+		VMT = { add_stability = 0.02 }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		log = "DSA-LOG [GetDateText] long game: upriver_dams Columbus split the difference"
+	}
+	option = {
+		name = dsa_columbus_union.301.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 MAS = { strength_ratio = { tag = VMT ratio < 0.8 } } } }
+		VMT = { country_event = { id = dsa_columbus_union.302 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: upriver_dams Columbus awarded to MAS"
+	}
+	option = {
+		name = dsa_columbus_union.301.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 VMT = { strength_ratio = { tag = MAS ratio < 0.8 } } } }
+		MAS = { country_event = { id = dsa_columbus_union.302 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: upriver_dams Columbus awarded to VMT"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.302
+	title = dsa_columbus_union.302.t
+	desc = dsa_columbus_union.302.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_upriver_dams_in_court }
+	option = {
+		name = dsa_columbus_union.302.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		if = { limit = { tag = MAS } VMT = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_upriver_dams_satisfied } MAS = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_upriver_dams_satisfied } dsa_dsp_upriver_dams_settle = yes log = "DSA-LOG [GetDateText] long game: upriver_dams settled by Columbus, VMT won MAS lost" } else = { MAS = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_upriver_dams_satisfied } VMT = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_upriver_dams_satisfied } dsa_dsp_upriver_dams_settle = yes log = "DSA-LOG [GetDateText] long game: upriver_dams settled by Columbus, MAS won VMT lost" }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+	}
+	option = {
+		name = dsa_columbus_union.302.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = -3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_columbus
+		clr_global_flag = dsa_dsp_upriver_dams_in_court
+		log = "DSA-LOG [GetDateText] long game: upriver_dams [ROOT.GetTag] defied Columbus"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.311
+	title = dsa_columbus_union.311.t
+	desc = dsa_columbus_union.311.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_fall_river_in_court country_exists = RIS country_exists = MAS }
+	option = {
+		name = dsa_columbus_union.311.c
+		ai_chance = { base = 40 }
+		dsa_dsp_fall_river_settle = yes
+		set_global_flag = { flag = dsa_dsp_fall_river_settled value = 1 days = 1095 }
+		RIS = { add_stability = 0.02 }
+		MAS = { add_stability = 0.02 }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		log = "DSA-LOG [GetDateText] long game: fall_river Columbus split the difference"
+	}
+	option = {
+		name = dsa_columbus_union.311.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 RIS = { strength_ratio = { tag = MAS ratio < 0.8 } } } }
+		MAS = { country_event = { id = dsa_columbus_union.312 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: fall_river Columbus awarded to RIS"
+	}
+	option = {
+		name = dsa_columbus_union.311.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 MAS = { strength_ratio = { tag = RIS ratio < 0.8 } } } }
+		RIS = { country_event = { id = dsa_columbus_union.312 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: fall_river Columbus awarded to MAS"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.312
+	title = dsa_columbus_union.312.t
+	desc = dsa_columbus_union.312.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_fall_river_in_court }
+	option = {
+		name = dsa_columbus_union.312.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		if = { limit = { tag = RIS } MAS = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_fall_river_satisfied } RIS = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_fall_river_satisfied } dsa_dsp_fall_river_settle = yes log = "DSA-LOG [GetDateText] long game: fall_river settled by Columbus, MAS won RIS lost" } else = { RIS = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_fall_river_satisfied } MAS = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_fall_river_satisfied } dsa_dsp_fall_river_settle = yes log = "DSA-LOG [GetDateText] long game: fall_river settled by Columbus, RIS won MAS lost" }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+	}
+	option = {
+		name = dsa_columbus_union.312.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = -3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_columbus
+		clr_global_flag = dsa_dsp_fall_river_in_court
+		log = "DSA-LOG [GetDateText] long game: fall_river [ROOT.GetTag] defied Columbus"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.321
+	title = dsa_columbus_union.321.t
+	desc = dsa_columbus_union.321.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_line_of_1764_in_court country_exists = SCA country_exists = NCA }
+	option = {
+		name = dsa_columbus_union.321.c
+		ai_chance = { base = 40 }
+		dsa_dsp_line_of_1764_settle = yes
+		set_global_flag = { flag = dsa_dsp_line_of_1764_settled value = 1 days = 1095 }
+		SCA = { add_stability = 0.02 }
+		NCA = { add_stability = 0.02 }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		log = "DSA-LOG [GetDateText] long game: line_of_1764 Columbus split the difference"
+	}
+	option = {
+		name = dsa_columbus_union.321.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 SCA = { strength_ratio = { tag = NCA ratio < 0.8 } } } }
+		NCA = { country_event = { id = dsa_columbus_union.322 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: line_of_1764 Columbus awarded to SCA"
+	}
+	option = {
+		name = dsa_columbus_union.321.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 NCA = { strength_ratio = { tag = SCA ratio < 0.8 } } } }
+		SCA = { country_event = { id = dsa_columbus_union.322 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: line_of_1764 Columbus awarded to NCA"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.322
+	title = dsa_columbus_union.322.t
+	desc = dsa_columbus_union.322.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_line_of_1764_in_court }
+	option = {
+		name = dsa_columbus_union.322.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		if = { limit = { tag = SCA } NCA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_line_of_1764_satisfied } SCA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_line_of_1764_satisfied } dsa_dsp_line_of_1764_settle = yes log = "DSA-LOG [GetDateText] long game: line_of_1764 settled by Columbus, NCA won SCA lost" } else = { SCA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_line_of_1764_satisfied } NCA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_line_of_1764_satisfied } dsa_dsp_line_of_1764_settle = yes log = "DSA-LOG [GetDateText] long game: line_of_1764 settled by Columbus, SCA won NCA lost" }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+	}
+	option = {
+		name = dsa_columbus_union.322.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = -3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_columbus
+		clr_global_flag = dsa_dsp_line_of_1764_in_court
+		log = "DSA-LOG [GetDateText] long game: line_of_1764 [ROOT.GetTag] defied Columbus"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.331
+	title = dsa_columbus_union.331.t
+	desc = dsa_columbus_union.331.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_slick_rock_in_court country_exists = NCA country_exists = TEN }
+	option = {
+		name = dsa_columbus_union.331.c
+		ai_chance = { base = 40 }
+		dsa_dsp_slick_rock_settle = yes
+		set_global_flag = { flag = dsa_dsp_slick_rock_settled value = 1 days = 1095 }
+		NCA = { add_stability = 0.02 }
+		TEN = { add_stability = 0.02 }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		log = "DSA-LOG [GetDateText] long game: slick_rock Columbus split the difference"
+	}
+	option = {
+		name = dsa_columbus_union.331.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 NCA = { strength_ratio = { tag = TEN ratio < 0.8 } } } }
+		TEN = { country_event = { id = dsa_columbus_union.332 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: slick_rock Columbus awarded to NCA"
+	}
+	option = {
+		name = dsa_columbus_union.331.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 TEN = { strength_ratio = { tag = NCA ratio < 0.8 } } } }
+		NCA = { country_event = { id = dsa_columbus_union.332 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: slick_rock Columbus awarded to TEN"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.332
+	title = dsa_columbus_union.332.t
+	desc = dsa_columbus_union.332.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_slick_rock_in_court }
+	option = {
+		name = dsa_columbus_union.332.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		if = { limit = { tag = NCA } TEN = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_slick_rock_satisfied } NCA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_slick_rock_satisfied } dsa_dsp_slick_rock_settle = yes log = "DSA-LOG [GetDateText] long game: slick_rock settled by Columbus, TEN won NCA lost" } else = { NCA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_slick_rock_satisfied } TEN = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_slick_rock_satisfied } dsa_dsp_slick_rock_settle = yes log = "DSA-LOG [GetDateText] long game: slick_rock settled by Columbus, NCA won TEN lost" }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+	}
+	option = {
+		name = dsa_columbus_union.332.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = -3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_columbus
+		clr_global_flag = dsa_dsp_slick_rock_in_court
+		log = "DSA-LOG [GetDateText] long game: slick_rock [ROOT.GetTag] defied Columbus"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.341
+	title = dsa_columbus_union.341.t
+	desc = dsa_columbus_union.341.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_upper_missouri_in_court country_exists = MTA country_exists = NDK }
+	option = {
+		name = dsa_columbus_union.341.c
+		ai_chance = { base = 40 }
+		dsa_dsp_upper_missouri_settle = yes
+		set_global_flag = { flag = dsa_dsp_upper_missouri_settled value = 1 days = 1095 }
+		MTA = { add_stability = 0.02 }
+		NDK = { add_stability = 0.02 }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		log = "DSA-LOG [GetDateText] long game: upper_missouri Columbus split the difference"
+	}
+	option = {
+		name = dsa_columbus_union.341.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 MTA = { strength_ratio = { tag = NDK ratio < 0.8 } } } }
+		NDK = { country_event = { id = dsa_columbus_union.342 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: upper_missouri Columbus awarded to MTA"
+	}
+	option = {
+		name = dsa_columbus_union.341.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 NDK = { strength_ratio = { tag = MTA ratio < 0.8 } } } }
+		MTA = { country_event = { id = dsa_columbus_union.342 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: upper_missouri Columbus awarded to NDK"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.342
+	title = dsa_columbus_union.342.t
+	desc = dsa_columbus_union.342.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_upper_missouri_in_court }
+	option = {
+		name = dsa_columbus_union.342.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		if = { limit = { tag = MTA } NDK = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_upper_missouri_satisfied } MTA = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_upper_missouri_satisfied } dsa_dsp_upper_missouri_settle = yes log = "DSA-LOG [GetDateText] long game: upper_missouri settled by Columbus, NDK won MTA lost" } else = { MTA = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_upper_missouri_satisfied } NDK = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_upper_missouri_satisfied } dsa_dsp_upper_missouri_settle = yes log = "DSA-LOG [GetDateText] long game: upper_missouri settled by Columbus, MTA won NDK lost" }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+	}
+	option = {
+		name = dsa_columbus_union.342.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = -3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_columbus
+		clr_global_flag = dsa_dsp_upper_missouri_in_court
+		log = "DSA-LOG [GetDateText] long game: upper_missouri [ROOT.GetTag] defied Columbus"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.351
+	title = dsa_columbus_union.351.t
+	desc = dsa_columbus_union.351.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_black_hills_line_in_court country_exists = SDK country_exists = WYO }
+	option = {
+		name = dsa_columbus_union.351.c
+		ai_chance = { base = 40 }
+		dsa_dsp_black_hills_line_settle = yes
+		set_global_flag = { flag = dsa_dsp_black_hills_line_settled value = 1 days = 1095 }
+		SDK = { add_stability = 0.02 }
+		WYO = { add_stability = 0.02 }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		log = "DSA-LOG [GetDateText] long game: black_hills_line Columbus split the difference"
+	}
+	option = {
+		name = dsa_columbus_union.351.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 SDK = { strength_ratio = { tag = WYO ratio < 0.8 } } } }
+		WYO = { country_event = { id = dsa_columbus_union.352 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: black_hills_line Columbus awarded to SDK"
+	}
+	option = {
+		name = dsa_columbus_union.351.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 WYO = { strength_ratio = { tag = SDK ratio < 0.8 } } } }
+		SDK = { country_event = { id = dsa_columbus_union.352 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: black_hills_line Columbus awarded to WYO"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.352
+	title = dsa_columbus_union.352.t
+	desc = dsa_columbus_union.352.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_black_hills_line_in_court }
+	option = {
+		name = dsa_columbus_union.352.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		if = { limit = { tag = SDK } WYO = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_black_hills_line_satisfied } SDK = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_black_hills_line_satisfied } dsa_dsp_black_hills_line_settle = yes log = "DSA-LOG [GetDateText] long game: black_hills_line settled by Columbus, WYO won SDK lost" } else = { SDK = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_black_hills_line_satisfied } WYO = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_black_hills_line_satisfied } dsa_dsp_black_hills_line_settle = yes log = "DSA-LOG [GetDateText] long game: black_hills_line settled by Columbus, SDK won WYO lost" }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+	}
+	option = {
+		name = dsa_columbus_union.352.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = -3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_columbus
+		clr_global_flag = dsa_dsp_black_hills_line_in_court
+		log = "DSA-LOG [GetDateText] long game: black_hills_line [ROOT.GetTag] defied Columbus"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.361
+	title = dsa_columbus_union.361.t
+	desc = dsa_columbus_union.361.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_honey_war_in_court country_exists = IOW country_exists = MSO }
+	option = {
+		name = dsa_columbus_union.361.c
+		ai_chance = { base = 40 }
+		dsa_dsp_honey_war_settle = yes
+		set_global_flag = { flag = dsa_dsp_honey_war_settled value = 1 days = 1095 }
+		IOW = { add_stability = 0.02 }
+		MSO = { add_stability = 0.02 }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		log = "DSA-LOG [GetDateText] long game: honey_war Columbus split the difference"
+	}
+	option = {
+		name = dsa_columbus_union.361.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 IOW = { strength_ratio = { tag = MSO ratio < 0.8 } } } }
+		MSO = { country_event = { id = dsa_columbus_union.362 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: honey_war Columbus awarded to IOW"
+	}
+	option = {
+		name = dsa_columbus_union.361.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 MSO = { strength_ratio = { tag = IOW ratio < 0.8 } } } }
+		IOW = { country_event = { id = dsa_columbus_union.362 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: honey_war Columbus awarded to MSO"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.362
+	title = dsa_columbus_union.362.t
+	desc = dsa_columbus_union.362.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_honey_war_in_court }
+	option = {
+		name = dsa_columbus_union.362.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		if = { limit = { tag = IOW } MSO = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_honey_war_satisfied } IOW = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_honey_war_satisfied } dsa_dsp_honey_war_settle = yes log = "DSA-LOG [GetDateText] long game: honey_war settled by Columbus, MSO won IOW lost" } else = { IOW = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_honey_war_satisfied } MSO = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_honey_war_satisfied } dsa_dsp_honey_war_settle = yes log = "DSA-LOG [GetDateText] long game: honey_war settled by Columbus, IOW won MSO lost" }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+	}
+	option = {
+		name = dsa_columbus_union.362.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = -3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_columbus
+		clr_global_flag = dsa_dsp_honey_war_in_court
+		log = "DSA-LOG [GetDateText] long game: honey_war [ROOT.GetTag] defied Columbus"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.371
+	title = dsa_columbus_union.371.t
+	desc = dsa_columbus_union.371.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_carter_lake_in_court country_exists = IOW country_exists = NEB }
+	option = {
+		name = dsa_columbus_union.371.c
+		ai_chance = { base = 40 }
+		dsa_dsp_carter_lake_settle = yes
+		set_global_flag = { flag = dsa_dsp_carter_lake_settled value = 1 days = 1095 }
+		IOW = { add_stability = 0.02 }
+		NEB = { add_stability = 0.02 }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		log = "DSA-LOG [GetDateText] long game: carter_lake Columbus split the difference"
+	}
+	option = {
+		name = dsa_columbus_union.371.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 IOW = { strength_ratio = { tag = NEB ratio < 0.8 } } } }
+		NEB = { country_event = { id = dsa_columbus_union.372 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: carter_lake Columbus awarded to IOW"
+	}
+	option = {
+		name = dsa_columbus_union.371.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 NEB = { strength_ratio = { tag = IOW ratio < 0.8 } } } }
+		IOW = { country_event = { id = dsa_columbus_union.372 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: carter_lake Columbus awarded to NEB"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.372
+	title = dsa_columbus_union.372.t
+	desc = dsa_columbus_union.372.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_carter_lake_in_court }
+	option = {
+		name = dsa_columbus_union.372.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		if = { limit = { tag = IOW } NEB = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_carter_lake_satisfied } IOW = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_carter_lake_satisfied } dsa_dsp_carter_lake_settle = yes log = "DSA-LOG [GetDateText] long game: carter_lake settled by Columbus, NEB won IOW lost" } else = { IOW = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_carter_lake_satisfied } NEB = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_carter_lake_satisfied } dsa_dsp_carter_lake_settle = yes log = "DSA-LOG [GetDateText] long game: carter_lake settled by Columbus, IOW won NEB lost" }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+	}
+	option = {
+		name = dsa_columbus_union.372.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = -3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_columbus
+		clr_global_flag = dsa_dsp_carter_lake_in_court
+		log = "DSA-LOG [GetDateText] long game: carter_lake [ROOT.GetTag] defied Columbus"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.381
+	title = dsa_columbus_union.381.t
+	desc = dsa_columbus_union.381.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_twin_ports_in_court country_exists = MIN country_exists = WSC }
+	option = {
+		name = dsa_columbus_union.381.c
+		ai_chance = { base = 40 }
+		dsa_dsp_twin_ports_settle = yes
+		set_global_flag = { flag = dsa_dsp_twin_ports_settled value = 1 days = 1095 }
+		MIN = { add_stability = 0.02 }
+		WSC = { add_stability = 0.02 }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		log = "DSA-LOG [GetDateText] long game: twin_ports Columbus split the difference"
+	}
+	option = {
+		name = dsa_columbus_union.381.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 MIN = { strength_ratio = { tag = WSC ratio < 0.8 } } } }
+		WSC = { country_event = { id = dsa_columbus_union.382 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: twin_ports Columbus awarded to MIN"
+	}
+	option = {
+		name = dsa_columbus_union.381.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 WSC = { strength_ratio = { tag = MIN ratio < 0.8 } } } }
+		MIN = { country_event = { id = dsa_columbus_union.382 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: twin_ports Columbus awarded to WSC"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.382
+	title = dsa_columbus_union.382.t
+	desc = dsa_columbus_union.382.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_twin_ports_in_court }
+	option = {
+		name = dsa_columbus_union.382.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		if = { limit = { tag = MIN } WSC = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_twin_ports_satisfied } MIN = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_twin_ports_satisfied } dsa_dsp_twin_ports_settle = yes log = "DSA-LOG [GetDateText] long game: twin_ports settled by Columbus, WSC won MIN lost" } else = { MIN = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_twin_ports_satisfied } WSC = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_twin_ports_satisfied } dsa_dsp_twin_ports_settle = yes log = "DSA-LOG [GetDateText] long game: twin_ports settled by Columbus, MIN won WSC lost" }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+	}
+	option = {
+		name = dsa_columbus_union.382.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = -3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_columbus
+		clr_global_flag = dsa_dsp_twin_ports_in_court
+		log = "DSA-LOG [GetDateText] long game: twin_ports [ROOT.GetTag] defied Columbus"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.391
+	title = dsa_columbus_union.391.t
+	desc = dsa_columbus_union.391.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_chicago_gates_in_court country_exists = WSC country_exists = ILL }
+	option = {
+		name = dsa_columbus_union.391.c
+		ai_chance = { base = 40 }
+		dsa_dsp_chicago_gates_settle = yes
+		set_global_flag = { flag = dsa_dsp_chicago_gates_settled value = 1 days = 1095 }
+		WSC = { add_stability = 0.02 }
+		ILL = { add_stability = 0.02 }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		log = "DSA-LOG [GetDateText] long game: chicago_gates Columbus split the difference"
+	}
+	option = {
+		name = dsa_columbus_union.391.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 WSC = { strength_ratio = { tag = ILL ratio < 0.8 } } } }
+		ILL = { country_event = { id = dsa_columbus_union.392 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: chicago_gates Columbus awarded to WSC"
+	}
+	option = {
+		name = dsa_columbus_union.391.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 ILL = { strength_ratio = { tag = WSC ratio < 0.8 } } } }
+		WSC = { country_event = { id = dsa_columbus_union.392 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: chicago_gates Columbus awarded to ILL"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.392
+	title = dsa_columbus_union.392.t
+	desc = dsa_columbus_union.392.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_chicago_gates_in_court }
+	option = {
+		name = dsa_columbus_union.392.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		if = { limit = { tag = WSC } ILL = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_chicago_gates_satisfied } WSC = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_chicago_gates_satisfied } dsa_dsp_chicago_gates_settle = yes log = "DSA-LOG [GetDateText] long game: chicago_gates settled by Columbus, ILL won WSC lost" } else = { WSC = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_chicago_gates_satisfied } ILL = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_chicago_gates_satisfied } dsa_dsp_chicago_gates_settle = yes log = "DSA-LOG [GetDateText] long game: chicago_gates settled by Columbus, WSC won ILL lost" }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+	}
+	option = {
+		name = dsa_columbus_union.392.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = -3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_columbus
+		clr_global_flag = dsa_dsp_chicago_gates_in_court
+		log = "DSA-LOG [GetDateText] long game: chicago_gates [ROOT.GetTag] defied Columbus"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.401
+	title = dsa_columbus_union.401.t
+	desc = dsa_columbus_union.401.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_state_line_police_in_court country_exists = ORE country_exists = CAL }
+	option = {
+		name = dsa_columbus_union.401.c
+		ai_chance = { base = 40 }
+		dsa_dsp_state_line_police_settle = yes
+		set_global_flag = { flag = dsa_dsp_state_line_police_settled value = 1 days = 1095 }
+		ORE = { add_stability = 0.02 }
+		CAL = { add_stability = 0.02 }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		log = "DSA-LOG [GetDateText] long game: state_line_police Columbus split the difference"
+	}
+	option = {
+		name = dsa_columbus_union.401.a
+		ai_chance = { base = 30 modifier = { factor = 1.5 ORE = { strength_ratio = { tag = CAL ratio < 0.8 } } } }
+		CAL = { country_event = { id = dsa_columbus_union.402 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: state_line_police Columbus awarded to ORE"
+	}
+	option = {
+		name = dsa_columbus_union.401.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 CAL = { strength_ratio = { tag = ORE ratio < 0.8 } } } }
+		ORE = { country_event = { id = dsa_columbus_union.402 days = 1 } }
+		log = "DSA-LOG [GetDateText] long game: state_line_police Columbus awarded to CAL"
+	}
+}
+
+country_event = {
+	id = dsa_columbus_union.402
+	title = dsa_columbus_union.402.t
+	desc = dsa_columbus_union.402.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = { has_global_flag = dsa_dsp_state_line_police_in_court }
+	option = {
+		name = dsa_columbus_union.402.a
+		ai_chance = { base = 60 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.5 has_war_support > 0.6 } }
+		if = { limit = { tag = ORE } CAL = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_state_line_police_satisfied } ORE = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_state_line_police_satisfied } dsa_dsp_state_line_police_settle = yes log = "DSA-LOG [GetDateText] long game: state_line_police settled by Columbus, CAL won ORE lost" } else = { ORE = { add_timed_idea = { idea = dsa_dispute_won_spirit days = 730 } set_country_flag = dsa_dsp_state_line_police_satisfied } CAL = { add_timed_idea = { idea = dsa_dispute_lost_spirit days = 730 } clr_country_flag = dsa_dsp_state_line_police_satisfied } dsa_dsp_state_line_police_settle = yes log = "DSA-LOG [GetDateText] long game: state_line_police settled by Columbus, ORE won CAL lost" }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = 3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+	}
+	option = {
+		name = dsa_columbus_union.402.b
+		ai_chance = { base = 30 modifier = { factor = 1.5 has_country_flag = dsa_agenda_expand } }
+		if = { limit = { country_exists = OHI } OHI = { add_to_variable = { var = dsa_col_legitimacy value = -3 } clamp_variable = { var = dsa_col_legitimacy min = 0 max = 100 } } }
+		add_stability = -0.03
+		clr_country_flag = dsa_recognises_columbus
+		clr_global_flag = dsa_dsp_state_line_police_in_court
+		log = "DSA-LOG [GetDateText] long game: state_line_police [ROOT.GetTag] defied Columbus"
+	}
+}
