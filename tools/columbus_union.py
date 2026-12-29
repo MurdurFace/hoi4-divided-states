@@ -73,9 +73,9 @@ def build(c) -> None:
                               f"modifier = {{ factor = 2 is_in_faction_with = {OHI} }} modifier = {{ factor = 0.4 has_opinion = {{ target = {OHI} value < 0 }} }}",
                        f"clr_country_flag = {REC_W}", f"{p}_col_recognise = yes",
                        log("[ROOT.GetTag] recognised Columbus in Washington's place")))]
-    c.loc += [f' {NS}.1.t: "The Other Restoration"',
-              f' {NS}.1.d: "We recognized Washington, and Washington has gone. Columbus writes to say that the Union has not. It has the constitution, the seal and a very full calendar, and it asks whether our recognition was of a city or of a country."',
-              f' {NS}.1.a: "It was of that city."', f' {NS}.1.b: "It was of the Union. Recognize Columbus."']
+    c.loc += [f' {NS}.1.t: "Columbus Asks for Our Recognition"',
+              f' {NS}.1.d: "A note from Columbus observes that Washington, which we recognized, no longer speaks for the Union. It states that the government at Columbus continues the United States under the same Constitution, and that our recognition was given to the country and not to the city. It asks that we confirm this in writing.\\n\\nThe attorney general advises that we are not bound to agree."',
+              f' {NS}.1.a: "Decline. We recognized Washington."', f' {NS}.1.b: "Recognize Columbus."']
 
     # ----------------------------------------------------------------- arbitration ----
     dec = [f"{p}_disputes_category = {{"]   # written by tools/disputes.py
@@ -97,7 +97,7 @@ def build(c) -> None:
                     f"\t\tai_will_do = {{ base = 10 modifier = {{ factor = 3 strength_ratio = {{ tag = {them} ratio < 0.8 }} }} "
                     f"modifier = {{ factor = 0.3 strength_ratio = {{ tag = {them} ratio > 1.3 }} }} modifier = {{ factor = 0.5 has_country_flag = dsa_agenda_expand }} }}", "\t}"]
             c.loc += [f' {name}: "Send It to Columbus: {n}"',
-                      f' {name}_desc: "Both we and [{them}.GetName] recognize Columbus. It has a court, a bench and very little on the docket. Its award ends the dispute, if the loser abides by it."']
+                      f' {name}_desc: "Both we and [{them}.GetName] recognize Columbus, and its court can hear the dispute. The award ends the matter if the loser abides by it."']
 
         def keeps(winner: str, loser: str, flag=flag, did=did) -> str:
             """The loser abides: as a dispute won without war (win() in tools/disputes.py)."""
@@ -121,12 +121,12 @@ def build(c) -> None:
                             add(s["defied"]), "add_stability = -0.03", f"clr_country_flag = {REC}", f"clr_global_flag = {flag('in_court')}",
                             log(f"{did} [ROOT.GetTag] defied Columbus")))]
         c.loc += [f' {NS}.{e + 1}.t: "{n}: A Case for Columbus"',
-                  f' {NS}.{e + 1}.d: "{d["desc"]} [{a}.GetName] and [{b}.GetName] both recognize us, and have sent us the maps, the old letters and two sets of lawyers. An award that is kept makes us more of a government."',
+                  f' {NS}.{e + 1}.d: "{d["desc"]} [{a}.GetName] and [{b}.GetName] both recognize us, and have sent counsel to argue the case here. An award that is kept will raise our legitimacy. One that is defied will lower it."',
                   f' {NS}.{e + 1}.a: "Award it to [{a}.GetName]."', f' {NS}.{e + 1}.b: "Award it to [{b}.GetName]."',
                   f' {NS}.{e + 1}.c: "Split the difference: both drop their claims."',
                   f' {NS}.{e + 2}.t: "{n}: Columbus Rules Against Us"',
-                  f' {NS}.{e + 2}.d: "Columbus has heard the case over {short} and found for our rival, in forty pages. We can abide by the award, or keep the quarrel and take back our recognition with it."',
-                  f' {NS}.{e + 2}.a: "Abide by the award."', f' {NS}.{e + 2}.b: "Forty pages, and not one of them right."']
+                  f' {NS}.{e + 2}.d: "Columbus has heard the case over {short} and found for the other side. The clerk of the court has sent us the opinion and asks when we will comply. We can abide by the award, or reject it and withdraw our recognition of Columbus."',
+                  f' {NS}.{e + 2}.a: "Abide by the award."', f' {NS}.{e + 2}.b: "Reject the award."']
     dec.append("}")
     for rel, text in ((f"events/{NS}.txt", "\n".join(ev)), (f"common/decisions/{p}_columbus_union.txt", "\n".join(dec) + "\n")):
         c.emit(rel, text)
