@@ -8,6 +8,8 @@ scripted. Launcher menu names change between versions, so the wording below may 
 
 ## Before each upload
 
+What to test first, and when to look at other mods again, is in [maintenance.md](../maintenance.md).
+
 1. Raise `mod_version` in `data/nations.toml` (for example 0.2.0 to 0.3.0).
 2. Add an entry for that version at the top of `docs/workshop/changelog.md`.
 3. Commit everything.

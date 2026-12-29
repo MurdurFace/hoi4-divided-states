@@ -109,6 +109,7 @@ If the game is not in a standard Steam location, copy `local.example.toml` to `l
 `generate.py` checks the game script written in the data files against the game's own documentation of effects,
 triggers and modifiers, so most typos fail there before the game sees them. After a game patch, re-run it so the
 state files pick up the base game's changes, then check the result in game.
+The full list of steps, and how we deal with other mods, is in [docs/maintenance.md](docs/maintenance.md).
 
 Other tools: `import_flags.py` and `import_portraits.py` fetch public-domain images (they need Pillow), and
 `make_workshop_images.py` and `make_thumbnail.py` (which also needs Blender) render the Workshop images.
